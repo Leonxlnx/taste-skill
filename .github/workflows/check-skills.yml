@@ -56,8 +56,19 @@ jobs:
           target="$(readlink -f "$link")"
           case "$target" in */skills/taste-skill) ;; *) echo "unexpected target: $target"; exit 1 ;; esac
           if ! test -f "$link/SKILL.md"; then echo "the link does not reach the skill: $link"; exit 1; fi
-          # a second install re-links instead of skipping quietly
+          # a second install re-links instead of skipping quietly: point the link at a
+          # stale target inside this repo's skills/ (as an old checkout would), install
+          # again, and require the link to come back to the real skill folder
+          ln -sfn "$PWD/skills/taste-skill/SKILL.md" "$link"
           ./install.sh
+          target="$(readlink -f "$link")"
+          case "$target" in */skills/taste-skill) ;; *) echo "re-install left a stale link: $target"; exit 1 ;; esac
+          if ! test -f "$link/SKILL.md"; then echo "the re-linked install does not reach the skill: $link"; exit 1; fi
+          # a link owned by another install is left alone and fails the run, never overwritten
+          ln -sfn /etc/hosts "$link"
+          if ./install.sh >/dev/null 2>&1; then echo "a foreign symlink was overwritten or the run did not fail"; exit 1; fi
+          if [ "$(readlink "$link")" != "/etc/hosts" ]; then echo "a foreign symlink was touched"; exit 1; fi
+          rm "$link"   # the foreign link was ours; uninstall itself only ever removes links into this repo
           ./install.sh --uninstall
           if test -e "$link"; then echo "uninstall left the link behind: $link"; exit 1; fi
           # uninstall on a clean home is quiet and successful
