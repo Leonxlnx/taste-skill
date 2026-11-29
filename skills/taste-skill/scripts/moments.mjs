@@ -252,6 +252,9 @@ export function deal(moments, { count = 1, seed, history = [], exclude = [], kin
 }
 function cmdPick(a) {
   const idx = readIndex();
+  // --count is 1 or 2 (references/moments.md); a non-numeric value used to propagate NaN through
+  // Math.min/Math.max and silently deal zero moments with exit 0.
+  if (a.count != null && a.count !== true && !/^[12]$/.test(String(a.count))) die('pick: --count must be 1 or 2');
   const count = Math.max(1, Math.min(2, +(a.count || 1)));
   const pg = pageKind(a.page || a.type);
   if (!pg) die(`pick: pass --page <kind>, one of ${PAGES.join(', ')} (SKILL.md section 1). Every kind gets one moment, two on a long page.`);

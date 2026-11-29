@@ -196,6 +196,11 @@ async function pick(a) {
   // --palette is required: only effects made for the page's ground (meta.palettes) are dealt. The
   // dealing itself is assets/effects/pick.js, which the gallery runs in the browser too.
   if (!a.palette || a.palette === true) die('pick: pass --palette light, dark or colour (the kind of the page\'s ground)');
+  // count is fed to pick.js's deal loop; a non-numeric or huge value there hangs or deals nonsense.
+  if (a.count != null && a.count !== true) {
+    const n = Number(a.count);
+    if (!Number.isSafeInteger(n) || n < 1 || n > 100) die('pick: --count must be a whole number from 1 to 100');
+  }
   // the page's kind gates the deal: no shader for a cafe, a shop, a guesthouse or a service page (moments.mjs and backgrounds/pick.mjs refuse the same way)
   const pgWord = a.page != null && a.page !== true ? a.page : a.type;
   if (pgWord == null || pgWord === true) die('pick: pass --page tech|gaming|software (the page\'s kind). A place, shop, cafe or service page gets no effect; a product with a technical subject: --page product --tech-subject.');
@@ -221,7 +226,7 @@ async function pick(a) {
   const { seed } = dealt;
   const out = dealt.picks.map(p => p.id);
   if (slots) for (let i = 0; i < slots.length; i++) slots[i] = dealt.slots[i]; // 'hero:dotted-globe' -> 'hero'
-  if (a.history) {
+  if (a.history && a.history !== true) {
     const at = new Date().toISOString();
     hist.picks.push(...out.map(id => ({ id, at, seed })));
     hist.picks = hist.picks.slice(-500);
