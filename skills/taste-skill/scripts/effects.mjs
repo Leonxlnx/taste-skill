@@ -196,6 +196,15 @@ async function pick(a) {
   // --palette is required: only effects made for the page's ground (meta.palettes) are dealt. The
   // dealing itself is assets/effects/pick.js, which the gallery runs in the browser too.
   if (!a.palette || a.palette === true) die('pick: pass --palette light, dark or colour (the kind of the page\'s ground)');
+  // count is fed to pick.js's deal loop, which parseInt()s its own argument. Pass the validated
+  // number, not the raw string: Number('1e9e-9') is 1 but parseInt('1e9e-9', 10) is 1000000000,
+  // which would still hang the loop. A plain decimal integer is the accepted syntax.
+  let count = 1;
+  if (a.count != null && a.count !== true) {
+    if (!/^[0-9]+$/.test(String(a.count))) die('pick: --count must be a whole number from 1 to 100');
+    count = Number(a.count);
+    if (!Number.isSafeInteger(count) || count < 1 || count > 100) die('pick: --count must be a whole number from 1 to 100');
+  }
   // the page's kind gates the deal: no shader for a cafe, a shop, a guesthouse or a service page (moments.mjs and backgrounds/pick.mjs refuse the same way)
   const pgWord = a.page != null && a.page !== true ? a.page : a.type;
   if (pgWord == null || pgWord === true) die('pick: pass --page tech|gaming|software (the page\'s kind). A place, shop, cafe or service page gets no effect; a product with a technical subject: --page product --tech-subject.');
@@ -212,7 +221,7 @@ async function pick(a) {
   let dealt;
   try {
     dealt = dealEffects(idx.effects, {
-      palette: a.palette || undefined, slots, count: a.count, on: a.on, interactive: !!a.interactive, quiet: !!a.quiet,
+      palette: a.palette || undefined, slots, count, on: a.on, interactive: !!a.interactive, quiet: !!a.quiet,
       seed: a.seed != null && a.seed !== true ? String(a.seed) : undefined, history: hist.picks.map(p => p.id),
       exclude: a.exclude && a.exclude !== true ? a.exclude : undefined, motion: a.motion, family: a.family, cost: a.cost,
     });
@@ -221,7 +230,7 @@ async function pick(a) {
   const { seed } = dealt;
   const out = dealt.picks.map(p => p.id);
   if (slots) for (let i = 0; i < slots.length; i++) slots[i] = dealt.slots[i]; // 'hero:dotted-globe' -> 'hero'
-  if (a.history) {
+  if (a.history && a.history !== true) {
     const at = new Date().toISOString();
     hist.picks.push(...out.map(id => ({ id, at, seed })));
     hist.picks = hist.picks.slice(-500);
