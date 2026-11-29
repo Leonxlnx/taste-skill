@@ -22,7 +22,7 @@ CI runs three steps; run them before opening a PR:
 npm install --no-save --no-package-lock yaml@2.6.1
 node tests/frontmatter.mjs     # every SKILL.md frontmatter parses the way agents parse it
 node tests/text-encoding.mjs   # no double-encoded text
-node --check skills/taste-skill/scripts/*.mjs   # scripts parse (CI walks scripts/ and assets/)
+find skills/taste-skill tests \( -name '*.mjs' -o -name '*.js' \) -print0 | xargs -0 -n1 node --check   # every script parses -- one --check per file: node --check reads only the first path it is given
 ```
 
 If your change touches the page kit (`assets/layout`, `assets/motion`, the checker itself), the kit's own page models must still pass the checker:
@@ -37,7 +37,7 @@ node tests/kit-clean.mjs       # needs Chrome; one page takes one to three minut
 
 - **Commits:** `fix(scope): …`, `feat(scope): …`, `docs: …`, with the scope the area touched (`fix(photos):`, `fix(gate):`, `fix(copy-lint):` …). One logical change per commit.
 - **Scripts:** Node 22+, no npm packages, `#!/usr/bin/env node` with a comment block that documents every subcommand and flag — the block is printed as the help text. Errors go to `stderr` as `script: message`, usage errors exit 2, failures exit 1.
-- **Versions:** user-facing changes bump the version everywhere it lives — `SKILL.md` (description), `.claude-plugin/marketplace.json`, `.codex-plugin/plugin.json` — and get a `CHANGELOG.md` heading. Experimental pre-releases iterate freely; stable releases lock the API (see the changelog's note).
+- **Versions:** user-facing changes bump the version everywhere it lives — `SKILL.md` (description), `README.md` (the line under the header), `.claude-plugin/marketplace.json`, `.codex-plugin/plugin.json` — and get a `CHANGELOG.md` heading. Experimental pre-releases iterate freely; stable releases lock the API (see the changelog's note).
 - **Skill prose:** the references and `SKILL.md` are written the way the skill writes pages — plain, specific, no filler. Match the surrounding voice.
 - **Windows:** `install.sh` must keep working on Git Bash (symlinks, junction fallback). If you touch it, test on macOS/Linux and reason through the Windows paths; CI covers the POSIX side.
 
