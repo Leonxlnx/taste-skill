@@ -200,8 +200,15 @@ async function pick(a) {
   const pgWord = a.page != null && a.page !== true ? a.page : a.type;
   if (pgWord == null || pgWord === true) die('pick: pass --page tech|gaming|software (the page\'s kind). A place, shop, cafe or service page gets no effect; a product with a technical subject: --page product --tech-subject.');
   const pg = pageKind(pgWord);
-  if (!pg.page && !(a['tech-subject'] && /^(product|tech-?product|hardware|device)$/i.test(String(pgWord)))) {
-    const why = String(pg.none).replace('moments are dealt only on', 'effects are dealt only on').replace('gets no moment', 'gets no effect');
+  // only tech, gaming and software pages carry effects (a product with a technical subject with
+  // --tech-subject); a place, shop, cafe, service or other product page gets an empty deal. pageKind
+  // maps cafe/shop -> place and brand/goods -> product, so checking !pg.page alone lets them through.
+  const TECH = ['tech', 'gaming', 'software'];
+  const techProduct = !!(a['tech-subject'] && /^(product|tech-?product|hardware|device)$/i.test(String(pgWord)));
+  if (!(pg.page && TECH.includes(pg.page)) && !techProduct) {
+    const why = pg.none
+      ? String(pg.none).replace('moments are dealt only on', 'effects are dealt only on').replace('gets no moment', 'gets no effect')
+      : `"${String(pgWord)}" gets no effect: effects are dealt only on tech, gaming and software pages (and a product with a technical subject: --page product --tech-subject); a place, shop, cafe, service or other product page gets an empty deal (house rule: effects fit the trade).`;
     console.error(why);
     if (a.json) console.log(JSON.stringify({ seed: null, page: String(pgWord), picks: [], reason: why })); else console.log('no effect: ' + why);
     return;
