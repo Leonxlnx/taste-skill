@@ -891,13 +891,13 @@ async function fetchCmd() {
       } else {
         const big = Math.min(isHero ? 1920 : 1280, p.width || 1920);
         const sizes = [...STEPS.filter((w) => w < big), big];
-        ensureDir();
         for (const w of sizes) {
           let buf = await download(fileUrl(p, w));
           const webp = toWebp(buf); // WebP when ffmpeg is on the path (PH-27), else the JPEG as served
           if (webp) buf = webp;
           const ext = webp ? '.webp' : '.jpg';
           const file = w === big ? 'photo-' + id + ext : 'photo-' + id + '-' + w + ext;
+          ensureDir(); // after the download, so a failed fetch leaves no folder behind
           fs.writeFileSync(path.join(dir, file), buf);
           files.push({ file, w, kb: Math.round(buf.length / 1024) });
           if (p.source === 'commons') await sleep(700); // Commons answers 429 to quick runs
