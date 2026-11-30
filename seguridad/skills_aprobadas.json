@@ -1,0 +1,180 @@
+{
+ "skills": {
+  "academy-guide": {
+   "origen": "anthropics/skills@e4bb5d9",
+   "sha256": "77e436efcd52eedb08c577ed808d923b2048be8f64be705875157597a3802cac"
+  },
+  "accessibility": {
+   "origen": "addyosmani/web-quality-skills@afa8da9",
+   "sha256": "c8d5c13c7beef6d3fec5b66d8d2da7ce92f62c801c7c880c035260b5efdc55ce"
+  },
+  "agents-sdk": {
+   "origen": "cloudflare/skills@ff191de",
+   "sha256": "1ccd4fc09d03b82d557002c87ac26768e686966cd201f168a09d837fa59ec97c"
+  },
+  "algorithmic-art": {
+   "origen": "anthropics/skills@e4bb5d9",
+   "sha256": "d23255bd0f00c8024d4344da1857849a9a88d8d3f8667cb046d9950dc6e4e7f6"
+  },
+  "basin": {
+   "origen": "cloudflare/skills@ff191de",
+   "sha256": "d21da439769fba571b8b0f15d54bfef77a61d6098a13cbd812d2fbe1734eb006"
+  },
+  "best-practices": {
+   "origen": "addyosmani/web-quality-skills@afa8da9",
+   "sha256": "c494db5bb450fd8532e0c00f5bb7eddceba1bdad863f4ebcdb996c2387df64b3"
+  },
+  "brand-guidelines": {
+   "origen": "anthropics/skills@e4bb5d9",
+   "sha256": "431d48f1a9d3a842d77bdec731df7e8aa233287fd24833b8c5592e371e4bd834"
+  },
+  "canvas-design": {
+   "origen": "anthropics/skills@e4bb5d9",
+   "sha256": "b9ae310f12090043d02f69749c78436707c50258051bfd4fe6219041552c8193"
+  },
+  "cf-cli": {
+   "origen": "cloudflare/skills@ff191de",
+   "sha256": "f66fbe85f0224443a60bb4296789fb8d3a54b39355c468f95805de64f4c54693"
+  },
+  "cloudflare": {
+   "origen": "cloudflare/skills@ff191de",
+   "sha256": "e51b34cd9cdfc4c4b0ee1a680e6f7ff158a8648b9b039e0ff56c9065c6f6ebaa"
+  },
+  "cloudflare-email-service": {
+   "origen": "cloudflare/skills@ff191de",
+   "sha256": "52b33aa38fe5d9990f35be5cb620308d3379a2c91570e90aa0f5cb9aa9f46419"
+  },
+  "cloudflare-one": {
+   "origen": "cloudflare/skills@ff191de",
+   "sha256": "66106e34da5355b75990e346a7899aad4046b2fd8b135011f6261ac2068687d5"
+  },
+  "cloudflare-one-migrations": {
+   "origen": "cloudflare/skills@ff191de",
+   "sha256": "9a0b6975eea53648a6216efdc13fb37d894c1453b4e7d96c11aa37c05844699d"
+  },
+  "core-web-vitals": {
+   "origen": "addyosmani/web-quality-skills@afa8da9",
+   "sha256": "15eb8c98cfa5553882bea344bd6739d8fc2ee9583982a7daf78713ae316695aa"
+  },
+  "derecho-caso-practico": {
+   "origen": "propia (escrita en este repositorio)",
+   "sha256": "fcbd8d895e6881b635bbd410027a0adfbecd1fc7fe257f492c98eb8a5c2ea9bf"
+  },
+  "derecho-esquema": {
+   "origen": "propia (escrita en este repositorio)",
+   "sha256": "c0a2d141cf24ca7f63cace46d52b326925a3673dab89e25f83d43dd43f32dc58"
+  },
+  "derecho-presentacion": {
+   "origen": "propia (escrita en este repositorio)",
+   "sha256": "094662c6bac1cf4e2e06f0e43b14e818e8b5fa54930e4a6f45918dfed092e5be"
+  },
+  "derecho-test": {
+   "origen": "propia (escrita en este repositorio)",
+   "sha256": "6b53793fcb96851d49262e973c060a79b09c0ced5d3bb91510b369db299876c9"
+  },
+  "discernment-nudge": {
+   "origen": "anthropics/skills@e4bb5d9",
+   "sha256": "8a7fa1ca44e3bd800b4d07739543d6afc27fece893c66d4f9487ddd09038269f"
+  },
+  "doc-coauthoring": {
+   "origen": "anthropics/skills@e4bb5d9",
+   "sha256": "c5f02f64a32ef7b61092370fd85e142cda7e4dcf429289f422d3c6c1eb3a81e9"
+  },
+  "durable-objects": {
+   "origen": "cloudflare/skills@ff191de",
+   "sha256": "3a7d5e1d8fb2a083291616555195ee1eefa6a2da58d823a8addd766e0af0da7c"
+  },
+  "frontend-design": {
+   "origen": "anthropics/skills@e4bb5d9",
+   "sha256": "d43ace63d22e3502ab5c53b63138dafd0431ed5fd2fa63320285c8167ab27de6"
+  },
+  "gateway-workers": {
+   "origen": "cloudflare/skills@ff191de",
+   "sha256": "e00daac88b1d18c68f3bd762e432f6a7f285ab63c3d8e62915d54a253c154443"
+  },
+  "internal-comms": {
+   "origen": "anthropics/skills@e4bb5d9",
+   "sha256": "7f6f64a9647d855240a83a7bd96967339a1704c8b25f1410d699f793d1d1c5d4"
+  },
+  "k2": {
+   "origen": "cloudflare/skills@ff191de",
+   "sha256": "93857ee66ac4a19bc0583140490da6880d1b64c68aec65f4f4dd814e167c0f6a"
+  },
+  "mcp-builder": {
+   "origen": "anthropics/skills@e4bb5d9",
+   "sha256": "f8e859b421059ba94694ae55e7132475f25ddc61bb14150340cad9d67b474c34"
+  },
+  "performance": {
+   "origen": "addyosmani/web-quality-skills@afa8da9",
+   "sha256": "f2353947aab0818c551c151100e1337d8c7a7c3405e29f5bd23454c23e63c09c"
+  },
+  "sandbox-migrate-to-next": {
+   "origen": "cloudflare/skills@ff191de",
+   "sha256": "0db95ad86389dff3c97959231e6f19925d3c1550479e7315c5c09d8ab302dfe6"
+  },
+  "sandbox-next": {
+   "origen": "cloudflare/skills@ff191de",
+   "sha256": "8997dbfc6185268f3fe22269ae2344c2f5961277244342f3b8b5baa424246f9d"
+  },
+  "sandbox-stable": {
+   "origen": "cloudflare/skills@ff191de",
+   "sha256": "03272bea579ac71eda396e4df4a57ef3796ba1e806cd33ed7333a55933737ad2"
+  },
+  "seo": {
+   "origen": "addyosmani/web-quality-skills@afa8da9",
+   "sha256": "a1d9c068fc1269766034c20151ccea2c8993717a8525e90ba9ad20a6a5a4eb66"
+  },
+  "slack-gif-creator": {
+   "origen": "anthropics/skills@e4bb5d9",
+   "sha256": "1c839cfdff180be343f5ec0d625c817506c37876a1a8671c21d9e8020f9bb983"
+  },
+  "theme-factory": {
+   "origen": "anthropics/skills@e4bb5d9",
+   "sha256": "4fa601e9ee98cee8b46ab5c1cdec298cf91a88aab5fae6b8123e9e3d0e94598a"
+  },
+  "vercel-composition-patterns": {
+   "origen": "vercel-labs/agent-skills@5a37a63",
+   "sha256": "7c66753e83dae9afedc0fda25694fbaed8d9ac80bec2b8022e298eb0fb19d185"
+  },
+  "vercel-react-best-practices": {
+   "origen": "vercel-labs/agent-skills@5a37a63",
+   "sha256": "bb6e0b8c9463da1d8712a88d2903ae4c915f1a5037bc2bf22fd59a0adccf8f11"
+  },
+  "vercel-react-native-skills": {
+   "origen": "vercel-labs/agent-skills@5a37a63",
+   "sha256": "54c634e195fe37af0cde3aab03e988f6a501b6f6ed34f67b2dadd604baa9e0ef"
+  },
+  "vercel-react-view-transitions": {
+   "origen": "vercel-labs/agent-skills@5a37a63",
+   "sha256": "0e81d0755610531c2087f2f1a29d68421e08c8c21c6f25fe2842204d67331fd9"
+  },
+  "web-artifacts-builder": {
+   "origen": "anthropics/skills@e4bb5d9",
+   "sha256": "65e2d003a783b68c0525fa194e21550d4d63218234d8399a92a0cd5f2953cf85"
+  },
+  "web-perf": {
+   "origen": "cloudflare/skills@ff191de",
+   "sha256": "91e3614f3cf8394eb6087c29687f994e3220291815fe8edd4263125318d8defa"
+  },
+  "web-quality-audit": {
+   "origen": "addyosmani/web-quality-skills@afa8da9",
+   "sha256": "424187d7f328758ef4f67037cd00ef78573c3f421ffc6bfaf5e6520fc5c63d50"
+  },
+  "webapp-testing": {
+   "origen": "anthropics/skills@e4bb5d9",
+   "sha256": "3ded4688bd2037c39fe7f604a7e0ae8abac53fd95861e6b3c829baad25b29482"
+  },
+  "workers-best-practices": {
+   "origen": "cloudflare/skills@ff191de",
+   "sha256": "cfb141821f70940a10d415b2d859af5527ae20260904232b90a93a625c87de86"
+  },
+  "workers-profiling": {
+   "origen": "cloudflare/skills@ff191de",
+   "sha256": "b3070f861e3c3c479c838bdcb1fcc94176a2d3020d4c04afa036e4331732456f"
+  },
+  "wrangler": {
+   "origen": "cloudflare/skills@ff191de",
+   "sha256": "b5969526733ff90d57ad499a6ebdc2547bb070d37e017dd695b0fa08fedc9707"
+  }
+ }
+}

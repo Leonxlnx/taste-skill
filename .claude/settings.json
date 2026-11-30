@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(.venv/bin/python -I scripts/*)",
+      "Bash(.venv/bin/python -I -m unittest *)",
+      "Bash(bash scripts/preparar_entorno.sh)",
+      "Bash(scripts/preparar_entorno.sh)",
+      "Read(./docs/**)",
+      "Read(./output/**)",
+      "Read(./.indice/**)",
+      "Edit(./output/**)",
+      "Write(./output/**)"
+    ],
+    "ask": [
+      "Bash(npm install -g *)",
+      "Bash(npm i -g *)",
+      "Bash(npx *)",
+      "Bash(pnpm *)",
+      "Bash(wrangler *)",
+      "Bash(vercel *)",
+      "Bash(bash .claude/skills/*)",
+      "Bash(python .claude/skills/*)",
+      "Bash(python3 .claude/skills/*)",
+      "Bash(sudo *)",
+      "Bash(git push --force*)",
+      "Bash(git push -f*)"
+    ],
+    "deny": [
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.gnupg/**)",
+      "Read(~/.config/gh/**)",
+      "Read(~/.config/gcloud/**)",
+      "Read(~/.docker/config.json)",
+      "Read(~/.netrc)",
+      "Read(~/.npmrc)",
+      "Read(~/.pypirc)",
+      "Read(~/.wrangler/**)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Bash(curl * | sh*)",
+      "Bash(curl * | bash*)",
+      "Bash(wget * | sh*)",
+      "Bash(wget * | bash*)",
+      "Bash(ssh *)",
+      "Bash(scp *)",
+      "Bash(printenv*)",
+      "Bash(./install.sh*)",
+      "Bash(bash install.sh*)"
+    ],
+    "disableBypassPermissionsMode": "disable"
+  },
+  "enableAllProjectMcpServers": false
+}

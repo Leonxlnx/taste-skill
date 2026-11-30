@@ -1,0 +1,11 @@
+# Dependencias del sistema de estudio jurídico — versiones EXACTAS, auditadas con pip-audit
+# (0 vulnerabilidades conocidas a 30/11/2026). Origen: PyPI oficial.
+# Directas
+pypdf==7.2.0          # lectura de PDF (6.17.0 tenía +15 CVE; no bajar de versión)
+python-docx==1.2.0    # lectura/escritura de Word
+python-pptx==1.0.2    # generación de PowerPoint
+# Transitivas (fijadas también para que la instalación sea reproducible)
+lxml==6.2.1
+pillow==13.0.0
+typing_extensions==4.16.0
+xlsxwriter==3.3.5
