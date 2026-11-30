@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+/*
+ * Butaca: la sala a oscuras y la luz del proyector.
+ * Fondo casi negro, superficies un tono más claras (sin bordes ni sombras),
+ * blanco de pantalla para el texto y un ámbar plano para notas y acciones.
+ */
+@theme {
+  --color-ground: #0b0c0f;
+  --color-surface: #15171c;
+  --color-raised: #1e2128;
+  --color-well: #272b33;
+  --color-ink: #efe9df;
+  --color-muted: #a8a299;
+  --color-faint: #7a756d;
+  --color-amber: #f2b33d;
+  --color-amber-ink: #1b1306;
+  --color-danger: #f07167;
+
+  --font-display: "Big Shoulders Display Variable", "Arial Narrow", sans-serif;
+  --font-sans: "Figtree Variable", system-ui, sans-serif;
+
+  --radius-box: 3px;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-ground);
+  }
+  body {
+    background: var(--color-ground);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "tnum" 0;
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-amber);
+    color: var(--color-amber-ink);
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
