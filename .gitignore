@@ -2,3 +2,21 @@
 node_modules/
 .DS_Store
 Thumbs.db
+
+# ── Sistema de estudio jurídico ────────────────────────────────────────────
+# El repositorio es PÚBLICO: tus apuntes, normativa y resultados NUNCA se suben.
+/docs/**
+!/docs/**/
+!/docs/README.md
+!/docs/**/.gitkeep
+/output/**
+!/output/**/
+!/output/README.md
+!/output/**/.gitkeep
+/.indice/
+/.venv/
+/.venv-auditoria/
+__pycache__/
+*.pyc
+.env
+.env.*
