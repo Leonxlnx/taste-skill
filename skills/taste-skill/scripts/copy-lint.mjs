@@ -168,7 +168,9 @@ function declaredKind(raw) {
 // a heading named Footer
 const DRAFT_LABEL = /^((the )?(hero|footer|prices?|faq|about|story|close|closing|nav|header|buttons|microcopy|meta)|(copy )?draft\b.*)$/i;
 const CARD = /^(voice|register|pairs|person|sentences|humou?r|house words|never|tone|reader|notes?)\s*:/i;
-const INLINE_CODE = /``[^`\n](?:[^\n]*?[^`\n])?``|`[^`\n]+`/g;
+// a code span opens on a backtick with an even run of backslashes before it; an escaped backtick (\`) is a literal
+// backtick, so the words between two of them stay copy. Inside a span a backslash is literal (`C:\temp\`).
+const INLINE_CODE = /(?<=(?:^|[^\\])(?:\\\\)*)(?:``[^`\n](?:[^\n]*?[^`\n])?``|`[^`\n]+`)/g;
 function readText(raw) {
   const ls = []; let fence = false;
   for (const l0 of tidy(raw).split(/\r?\n/)) {
