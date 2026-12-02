@@ -6449,8 +6449,13 @@ function lib() {
       const name = decodeURIComponent(src.split(/[?#]/)[0].split('/').pop() || '').slice(0, 60);
       if (k * (devicePixelRatio || 1) > 1 / 0.75) add(out, 'photo-upscale', 'FAIL', el, `${name}: ${nw}x${nh} shown at ${Math.round(r.width)}x${Math.round(r.height)}, blown up ${k.toFixed(2)}x`, [r]);
       if (vw < 700 && fit === 'cover' && el.tagName === 'IMG') {
-        const sx = (el.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight)) / nw;
-        const sy = (el.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom)) / nh;
+        // object-fit uses the fractional content box before transforms.
+        let width = parseFloat(style.width), height = parseFloat(style.height);
+        if (style.boxSizing === 'border-box') {
+          width -= parseFloat(style.paddingLeft) + parseFloat(style.paddingRight) + parseFloat(style.borderLeftWidth) + parseFloat(style.borderRightWidth);
+          height -= parseFloat(style.paddingTop) + parseFloat(style.paddingBottom) + parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth);
+        }
+        const sx = width / nw, sy = height / nh;
         // Cover fills one dimension completely and clips the other.
         const visible = Math.min(sx, sy) / Math.max(sx, sy);
         if (visible > 0 && visible < 0.6) add(out, 'photo-crop', 'WARN', el, `${name}: the phone frame shows about ${Math.floor(visible * 100)}% of the source image`, [r]);
