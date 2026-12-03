@@ -21,6 +21,8 @@ jobs:
         run: node tests/text-encoding.mjs
       - name: photos.mjs writes whole WebP files (skipped without ffmpeg)
         run: node tests/photos-webp.mjs
+      - name: Bowtie diagrams pulse every destination
+        run: node tests/diagram-bowtie.mjs
       - name: Shell installer reads skill names
         run: node tests/install.mjs
       - name: Static toolbox exports
