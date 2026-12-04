@@ -88,6 +88,39 @@ ${band('start', 'Try Lumen free')}${band('mid', 'Book a call review')}${band('to
   }
 }
 
+// ---------------------------------------------------------------- 16: two dealt combinations, as dealt
+// The kit's own split hero with hero--peek and data-headline="across" (layout.css pushed the picture down by the
+// side-by-side split's offset: 341 of the 420 px the peek needs at 1440x900), and the kit's close--form (a form panel
+// across the whole .wrap: a band inside the section, SR-4). Built from the kit's hero-split demo as a builder would.
+if (want('dealt-layouts') && browser) {
+  let page = fs.readFileSync(path.join(SKILL, 'assets/layout/hero-split.html'), 'utf8')
+    .replace('href="../system.css"', 'href="assets/system.css"').replace('href="../ui/cards.css"', 'href="assets/ui/cards.css"')
+    .replace('href="layout.css"', 'href="assets/layout/layout.css"').replaceAll('src="img/', 'src="assets/layout/img/')
+    .replace('src="layout.js"', 'src="assets/layout/layout.js"').replace('src="../system.js"', 'src="assets/system.js"')
+    .split('\n').filter((l) => !/fonts\.(googleapis|gstatic)/.test(l)).join('\n')
+    .replace('<section class="hero hero--split" data-enter="still"', '<section class="hero hero--split hero--peek" data-headline="across" data-enter="still"');
+  assert.ok(page.includes('hero--peek" data-headline="across"'), 'the demo hero took the dealt classes');
+  const form = '<div class="closing__cta close--form"><div class="section-head"><h2 id="close-h">Saturdays in June are half booked</h2><p>We reply within a day with the date and the price.</p></div>' +
+    '<form class="form close__form" action="mailto:book@saltmarsh.example" method="post" enctype="text/plain" novalidate>' +
+    ['Name:name:text', 'Email:email:email', 'Date:date:date', 'Guests:guests:text'].map((f) => { const [l, n, t] = f.split(':'); return `<div class="field"><label for="f-${n}">${l}</label><input id="f-${n}" name="${n}" type="${t}" required></div>`; }).join('') +
+    '<div class="btn-row"><button class="btn btn--primary" type="submit">Ask for a date</button></div><p class="terms">Opens your email with the request filled in.</p></form></div>';
+  const at = page.indexOf('<div class="closing__cta close--type">'), end = page.indexOf('</section>', at);
+  const cut = page.lastIndexOf('</div>', page.lastIndexOf('</div>', end) - 1);
+  page = page.slice(0, at) + form + page.slice(cut + 6);
+  assert.ok(page.includes('close--form') && !page.includes('close--type'), 'the demo close is the form close');
+  const file = path.join(TMP, 'dealt-layouts.html');
+  fs.writeFileSync(file, page);
+  const r = await runCheck([path.join(SKILL, 'assets/layout/check.mjs'), '--url', file, '--profile', profile, '--sizes', '1440x900,390x844', '--json', '--no-stress', '--still'], TMP, 300000);
+  assert.ok(!r.timedOut && [0, 1].includes(r.status), 'check.mjs ran: ' + (r.error || r.stderr));
+  const rows = JSON.parse(r.stdout);
+  const fold = rows.flatMap((row) => row.findings.filter((f) => /hero-fold|hero-screen/.test(f.rule)).map((f) => row.size + ' ' + f.rule + ': ' + f.detail));
+  assert.deepEqual(fold, [], 'the peek hero with the headline across shows its window as dealt');
+  const f = await consistency('dealt-layouts', fs.readFileSync(file, 'utf8'), ['--page', 'service']);
+  const sr = f.filter((x) => ['hero-screen', 'one-section'].includes(x.check) && x.sev === 'FAIL');
+  assert.deepEqual(sr.map((x) => x.check + ': ' + x.msg), [], 'the dealt peek hero and close--form pass SR-1 and SR-4');
+  ok('the kit\'s peek hero with the headline across and its close--form pass the gate as dealt (1440x900, 390)');
+}
+
 if (browser) {
   // the kit link first, alone (a non-recursive rmdir removes a junction, never what it points at), then the scratch
   try { fs.rmdirSync(path.join(TMP, 'assets')); } catch { try { fs.unlinkSync(path.join(TMP, 'assets')); } catch { /* gone */ } }
