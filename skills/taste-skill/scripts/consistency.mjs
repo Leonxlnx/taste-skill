@@ -47,7 +47,8 @@
 //   visuals    no-visual, card-visual (3+ text-only cards), hidden-visual (a picture only on hover), card-family (cards
 //              of one class in two title faces, 4+ siblings in two fills used twice each, striped rows two ways), ui-fit (a
 //              fragment's parts past its box or slot), ui-centre (a compact fragment off its panel's middle),
-//              dark-ground (on a dark card, the ground behind UI under 3:1), photo-upscale, photo-set, photo-credit
+//              dark-ground (on a dark card, the ground behind UI under 3:1), photo-upscale, photo-set, photo-credit,
+//              photo-crop (a phone frame showing under 60% of the file, WARN)
 //   copy       copy-headline (the h1 names the category, and the buyer or the place), copy-fact (a number, price,
 //              date, place, platform or game genre on the first screen), copy-headings (stock labels and repeated openings), copy-buttons (a verb
 //              and an object; never "Learn more"), copy-actions (2 in the hero, 10 labels, one wording)
@@ -6477,7 +6478,15 @@ function lib(itemContext) {
     }
   }
 
-  // photographs: upscaled ones (photo-upscale), library sources (photo-credit) and the ones to grade (photo-set)
+  // photographs: resolution (photo-upscale), phone crops (photo-crop), library sources (photo-credit) and the ones to grade (photo-set)
+  // the file's own pixels: a picture chosen from a srcset reports its size over the density the browser picked, rounded
+  // (a 1200x900 file for sizes="390px" says 390x292), so the file is read again through a plain Image, which the
+  // browser answers at once from its memory cache; a picture without a srcset already reports its file
+  const fileSize = (el, nw, nh) => {
+    if (el.tagName !== 'IMG' || !el.currentSrc || !(el.getAttribute('srcset') || (el.parentElement && el.parentElement.tagName === 'PICTURE'))) return [nw, nh];
+    const i = new Image(); i.src = el.currentSrc;
+    return i.naturalWidth && i.naturalHeight ? [i.naturalWidth, i.naturalHeight] : [nw, nh];
+  };
   const LIBRARY = /wikimedia|wikipedia|unsplash|pexels|pixabay|picsum|flickr|shutterstock|istockphoto|gettyimages|stocksnap|burst\.shopify|placehold|loremflickr|placekitten/i;
   function collectPhotos(view, first, out, vw, vh) {
     for (const [el, r] of view) {
@@ -6486,10 +6495,23 @@ function lib(itemContext) {
       const src = el.currentSrc || el.src || ''; if (/\.svg(\?|#|$)/i.test(src) || /^data:image\/svg/i.test(src)) continue;
       const nw = el.tagName === 'IMG' ? el.naturalWidth : el.videoWidth, nh = el.tagName === 'IMG' ? el.naturalHeight : el.videoHeight;
       if (!nw || !nh || r.width < 120 || r.height < 80) continue;
-      const fit = CS(el).objectFit;
+      const style = CS(el), fit = style.objectFit;
       const k = fit === 'contain' || fit === 'scale-down' ? Math.min(r.width / nw, r.height / nh) : Math.max(r.width / nw, r.height / nh);
       const name = decodeURIComponent(src.split(/[?#]/)[0].split('/').pop() || '').slice(0, 60);
-      if (!['pixelated','crisp-edges'].includes(CS(el).imageRendering) && k * (devicePixelRatio || 1) > 1 / 0.75) add(out, 'photo-upscale', 'FAIL', el, `${name}: ${nw}x${nh} shown at ${Math.round(r.width)}x${Math.round(r.height)}, blown up ${k.toFixed(2)}x`, [r]);
+      if (!['pixelated','crisp-edges'].includes(style.imageRendering) && k * (devicePixelRatio || 1) > 1 / 0.75) add(out, 'photo-upscale', 'FAIL', el, `${name}: ${nw}x${nh} shown at ${Math.round(r.width)}x${Math.round(r.height)}, blown up ${k.toFixed(2)}x`, [r]);
+      // photo-crop (PR #220): on a phone a cover frame that shows under 60% of the file cuts most of the photograph away.
+      // object-fit works on the fractional content box before transforms, so the box comes from the computed style (an
+      // exact 60% passes); cover fills one side and cuts the other, so the share shown is the smaller scale over the larger
+      if (vw < 700 && fit === 'cover' && el.tagName === 'IMG') {
+        const [fw, fh] = fileSize(el, nw, nh);
+        let width = parseFloat(style.width), height = parseFloat(style.height);
+        if (style.boxSizing === 'border-box') {
+          width -= parseFloat(style.paddingLeft) + parseFloat(style.paddingRight) + parseFloat(style.borderLeftWidth) + parseFloat(style.borderRightWidth);
+          height -= parseFloat(style.paddingTop) + parseFloat(style.paddingBottom) + parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth);
+        }
+        const sx = width / fw, sy = height / fh, shown = Math.min(sx, sy) / Math.max(sx, sy);
+        if (shown > 0 && shown < 0.6) add(out, 'photo-crop', 'WARN', el, `${name}: the phone frame shows about ${Math.floor(shown * 100)}% of the source image`, [r]);
+      }
       if (LIBRARY.test(src)) out.credits.push({ id: idOf(el), sel: sel(el), name, host: (src.match(LIBRARY) || [''])[0] });
       const v = clipRect(el, r);
       if (v.width * v.height >= 0.7 * r.width * r.height && v.top >= 0 && v.bottom <= vh && el.tagName === 'IMG') out.photos.push({ id: idOf(el), sel: sel(el), name, rect: R(v) });
@@ -9550,6 +9572,7 @@ const FIX = {
   forms: 'give the form an action that sends the request (an endpoint, or a mailto) and confirm it on the page',
   'photo-set': 'compare the photographs under one grade with tools/grade.mjs, then recheck light, colour and warmth',
   'photo-upscale': 'use a source at least as wide as the picture is shown (twice that for sharp screens)',
+  'photo-crop': 'check the subject at this width; give the picture a phone crop in <picture> or a frame closer to its shape',
   'photo-credit': 'confirm the library photograph shows the client\'s own product, place or people; otherwise replace it',
   'ui-fit': 'give the fragment the width it needs (its meta.json size), or use a smaller fragment',
   'ui-centre': 'centre the fragment (equal side gaps), or anchor it at a corner and cut it by the panel\'s edge',
@@ -10420,7 +10443,7 @@ function groupSame(F) {
   }
   for (const g of firsts.values()) if (g.more.length) g.f.msg += ` (and ${g.more.length} more like it: ${g.more.slice(0, 4).map((x) => (x.text ? `"${x.text.slice(0, 24)}"` : x.sel.split(' > ').pop())).join(', ')}${g.more.length > 4 ? ', ...' : ''})`;
 }
-const ORDER = ['assets', 'builder-words', 'footer-thin', 'heading-pair', 'shader-lint', 'gl-fallback', 'empty-visual', 'hero-fill', 'flush', 'placeholder', 'sample-label', 'caption', 'credit-wall', 'nav', 'nav-covers', 'spill', 'off-viewport', 'fold-card', 'hover-spill', 'overlap-text', 'row-gap', 'cut-text', 'fold-cut', 'marquee', 'scroll-linked', 'scroll-reveal', 'pinned', 'loop-pause', 'reduced-motion', 'webgl', 'no-visual', 'text-only', 'card-visual', 'hidden-visual', 'card-family', 'card-layout', 'nesting', 'effect-repeat', 'ui-fit', 'ui-centre', 'dark-ground', 'button-styles', 'button-shape', 'same-action', 'button-picture', 'cta', 'pricing-tiers', 'copy-headline', 'copy-fact', 'copy-headings', 'copy-buttons', 'copy-actions', 'heading-scale', 'stagger', 'top-stagger', 'off-grid', 'col-edge', 'right-edge', 'centre-axis', 'tilt', 'contrast', 'text-contrast', 'body-size', 'busy-ground', 'section-gaps', 'proximity', 'hole', 'links', 'forms', 'photo-upscale', 'photo-set', 'photo-credit', 'nav-family', 'nav-labels', 'link-styles', 'heading-align', 'label-centre', 'fake-button', 'stranded-action', 'orphan', 'unit-break', 'tab-wrap', 'effects-fit', 'fade-cut', 'photo-weight', 'copy-length', 'progress-bar', 'photo-repeat', 'button-contrast', 'photo-print', 'grounds', 'split-align', 'fact-agree', 'fold-action', 'action-count', 'hover', 'product-shown', 'same-object', 'font-load'];
+const ORDER = ['assets', 'builder-words', 'footer-thin', 'heading-pair', 'shader-lint', 'gl-fallback', 'empty-visual', 'hero-fill', 'flush', 'placeholder', 'sample-label', 'caption', 'credit-wall', 'nav', 'nav-covers', 'spill', 'off-viewport', 'fold-card', 'hover-spill', 'overlap-text', 'row-gap', 'cut-text', 'fold-cut', 'marquee', 'scroll-linked', 'scroll-reveal', 'pinned', 'loop-pause', 'reduced-motion', 'webgl', 'no-visual', 'text-only', 'card-visual', 'hidden-visual', 'card-family', 'card-layout', 'nesting', 'effect-repeat', 'ui-fit', 'ui-centre', 'dark-ground', 'button-styles', 'button-shape', 'same-action', 'button-picture', 'cta', 'pricing-tiers', 'copy-headline', 'copy-fact', 'copy-headings', 'copy-buttons', 'copy-actions', 'heading-scale', 'stagger', 'top-stagger', 'off-grid', 'col-edge', 'right-edge', 'centre-axis', 'tilt', 'contrast', 'text-contrast', 'body-size', 'busy-ground', 'section-gaps', 'proximity', 'hole', 'links', 'forms', 'photo-upscale', 'photo-crop', 'photo-set', 'photo-credit', 'nav-family', 'nav-labels', 'link-styles', 'heading-align', 'label-centre', 'fake-button', 'stranded-action', 'orphan', 'unit-break', 'tab-wrap', 'effects-fit', 'fade-cut', 'photo-weight', 'copy-length', 'progress-bar', 'photo-repeat', 'button-contrast', 'photo-print', 'grounds', 'split-align', 'fact-agree', 'fold-action', 'action-count', 'hover', 'product-shown', 'same-object', 'font-load'];
 ORDER.push('half-empty','view-thin','picture-sparse','headline-narrow','accent-wide','arrow-links','rule-heavy');
 ORDER.splice(ORDER.indexOf('reduced-motion') + 1, 0, 'hidden-content');
 ORDER.splice(ORDER.indexOf('hover') + 1, 0, 'hover-shift', 'entrance-heavy', 'reveal-heavy');
@@ -11444,7 +11467,7 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
     // a fault inside a scroll-linked animation is caught mid-way: a WARN (the animation is the FAIL, told on its own);
     // with --quick, the same for anything in a held section or a scroll scene, whose motion was not checked
     // (what does not depend on where a moving part was caught keeps its severity: sizes, words, links, pictures, loops)
-    const told = new Set(['placeholder', 'sample-label', 'caption', 'effect-repeat', 'card-layout', 'nesting', 'pricing-tiers', 'col-edge', 'text-contrast', 'body-size', 'text-only', 'scroll-linked', 'scroll-reveal', 'pinned', 'no-visual', 'assets', 'heading-scale', 'copy-headline', 'copy-fact', 'copy-headings', 'copy-buttons', 'copy-actions', 'nav-labels', 'links', 'forms', 'font-load', 'cta', 'photo-upscale', 'photo-set', 'photo-credit', 'button-picture', 'loop-pause', 'webgl', 'marquee', 'hole', 'card-visual', 'hidden-visual', 'card-family', 'link-styles', 'heading-align', 'hero-fill', 'shader-lint', 'gl-fallback', 'credit-wall', 'unit-break', 'tab-wrap', 'flush', 'photo-weight', 'copy-length', 'progress-bar', 'photo-repeat', 'photo-print', 'grounds', 'split-align', 'fact-agree', 'fold-action', 'action-count', 'hover', 'product-shown', 'same-object']);
+    const told = new Set(['placeholder', 'sample-label', 'caption', 'effect-repeat', 'card-layout', 'nesting', 'pricing-tiers', 'col-edge', 'text-contrast', 'body-size', 'text-only', 'scroll-linked', 'scroll-reveal', 'pinned', 'no-visual', 'assets', 'heading-scale', 'copy-headline', 'copy-fact', 'copy-headings', 'copy-buttons', 'copy-actions', 'nav-labels', 'links', 'forms', 'font-load', 'cta', 'photo-upscale', 'photo-crop', 'photo-set', 'photo-credit', 'button-picture', 'loop-pause', 'webgl', 'marquee', 'hole', 'card-visual', 'hidden-visual', 'card-family', 'link-styles', 'heading-align', 'hero-fill', 'shader-lint', 'gl-fallback', 'credit-wall', 'unit-break', 'tab-wrap', 'flush', 'photo-weight', 'copy-length', 'progress-bar', 'photo-repeat', 'photo-print', 'grounds', 'split-align', 'fact-agree', 'fold-action', 'action-count', 'hover', 'product-shown', 'same-object']);
     for (const M of MODULES) for (const c of M.checks) told.add(c.id);
     const ids = F.map((f) => (told.has(f.check) ? 0 : f.id || 0));
     const inside = (await safe('inside', () => tab.eval(`window.__cc.insideMoving(${JSON.stringify(ids)})`))) || [];
