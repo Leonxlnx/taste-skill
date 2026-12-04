@@ -7,7 +7,8 @@
 //     where a heading names a product its photograph does not show;
 //  2. a check that throws is a WARN (gate-check) naming it, and the run still reaches its verdict;
 //  3. an ERROR counts a round and the run after the fix checks again; at the last round it closes the build, and a
-//     hook stop after an ERROR blocks once for that page, then lets the session stop;
+//     hook stop after an ERROR blocks once for that page, then lets the session stop; a checker that dies before its
+//     report is ERROR, never graded on the report.json an earlier run left (PR #222);
 //  4. after a PASS a run on the unchanged page is GATE: OFF, a run on a changed page reopens the build for one more
 //     round, and the hook does the same but lets the session stop in the end, however often the page changes;
 //  5. after --done the hook never reopens the build, a run by hand on a changed page does;
@@ -45,7 +46,8 @@ fs.writeFileSync(GATE, gateSrc);
 const STUB = "import fs from 'node:fs';\nconst s = JSON.parse(fs.readFileSync(process.env.GATE_STUB, 'utf8'));\n";
 fs.writeFileSync(path.join(SKILL, 'scripts', 'consistency.mjs'), STUB +
   "if (s.consistency === 'crash') { console.error('Error: a stand-in crash'); process.exit(2); }\n" +
-  "const f = s.consistency === 'fail' ? [{ check: 'contrast', sev: 'FAIL', sel: 'section#board h2', text: 'The keyboard', msg: 'a stand-in FAIL', fix: 'a stand-in fix' }] : [];\n" +
+  "if (s.consistency === 'die') process.exit(1);\n" +
+  "const f =s.consistency === 'fail' ? [{ check: 'contrast', sev: 'FAIL', sel: 'section#board h2', text: 'The keyboard', msg: 'a stand-in FAIL', fix: 'a stand-in fix' }] : [];\n" +
   "if (s.consistency === 'pair') for (const sel of ['picture.hero__bg','picture.hero__bg > img']) f.push({check:'container-edges',sev:'FAIL',sel,msg:'split photo',fix:'check the slot'});\n" +
   "console.log(JSON.stringify({ widths: [{ width: 1440, findings: f, frame:s.frame, previewEvidence:s.previewEvidence }, { width: 390, findings: [] }] }));\n");
 fs.writeFileSync(path.join(SKILL, 'scripts', 'copy-lint.mjs'), "console.log(JSON.stringify({ files: [{ findings: [] }] }));\n");
@@ -143,6 +145,20 @@ for (const [line, h2, alt, noun] of LINES) {
   stub(d2, 'ok'); touch(d2, 1);
   r = gate(d2, []);
   check(r.last === 'GATE: PASS' && /checks it again, round 2 of 2/.test(r.out), `  a changed page after it is checked again, one more round (${r.last})`, r.out);
+}
+
+// ---------------------------------------------------------------- 3b. a checker that dies before its report (PR #222)
+// is ERROR: the report.json an earlier run left in .taste-skill/gate/consistency is never read as this run's
+{
+  const dir = project('the keyboard', 'The keyboard', 'a keyboard');
+  gate(dir, ['--start', 'index.html']);
+  const old = path.join(dir, '.taste-skill', 'gate', 'consistency');
+  fs.mkdirSync(old, { recursive: true });
+  fs.writeFileSync(path.join(old, 'report.json'), JSON.stringify({ widths: [{ width: 1440, findings: [{ check: 'contrast', sev: 'FAIL', sel: 'section#stale h2', text: 'A stale heading', msg: 'a FAIL from an earlier run', fix: 'none' }] }, { width: 390, findings: [] }] }));
+  stub(dir, 'die');
+  const r = gate(dir, []);
+  check(r.code === 2 && /^GATE: ERROR \(consistency\.mjs gave no report \(exit 1/.test(r.last) && !/stale heading|earlier run/.test(r.out), `a checker that dies before its report is ERROR, not the earlier run's findings (${r.last})`, r.out);
+  check(!fs.existsSync(path.join(old, 'report.json')), '  and the earlier report.json is gone');
 }
 
 // ---------------------------------------------------------------- 4. after a PASS: OFF while unchanged, one more round when changed

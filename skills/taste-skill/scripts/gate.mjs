@@ -951,7 +951,8 @@ async function browserChecks(target, proj, opts, gateDir) {
   // consistency.mjs, with what step 6 passes it
   {
     const prof = freshProfile('consistency'), out = path.join(gateDir, 'consistency'), t = Date.now();
-    try { fs.rmSync(path.join(out, 'rendered.html'), { force: true }); } catch { /* none */ }
+    // an earlier run's files: a run that dies before it writes its own must not be read as this one
+    for (const f of ['rendered.html', 'report.json']) { try { fs.rmSync(path.join(out, f), { force: true }); } catch { /* none */ } }
     let products = '', askIds = [];
     try {
       const notes = fs.readFileSync(path.join(gateDir, '..', 'copy.md'), 'utf8');
