@@ -119,8 +119,8 @@ Ask these of every visual in a 2x close-up.
 
 ## How to look at your own work
 
-1. Render the page at device pixel ratio 2 (`scripts/shoot.mjs`).
-2. Crop each visual to itself. Judge the crop, not the page.
+1. Render the page at device pixel ratio 2 and crop each visual to itself: `scripts/inspect.mjs index.html --round` writes the crops, contact sheets and measured hints. Judge the crop, not the page.
+2. Answer the finish questions for its kind (`references/craft-checklist.json`).
 3. Open the pair of the same kind in `assets/craft/pairs/` and set your crop beside its finished half at the same size.
 4. Write down what reads cheaper in yours, in measurable terms: tones, shadows, size in frame, rows, weights.
 5. Fix those things only. Render and look again. Three rounds is normal; the first render is never the finished one.
