@@ -1,3 +1,5 @@
+**English** · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/taste-skill-wordmark-dark.png" />
@@ -71,7 +73,7 @@
 
 <p align="center"><sub>Want to sponsor? Send an inquiry to <a href="mailto:leon@tasteskill.dev">leon@tasteskill.dev</a></sub></p>
 
-**Taste Skill** (`tasteskill 2.5.1`) is an Agent Skill that makes coding agents build professional company websites at the `figma.com` and `x.ai` level instead of assembling a generic landing page. Every build uses plain copy, one design system, one section per screen, equal left and right edges, real photographs (licensed stand-ins when the client has none), real brand icons and real product UI, a hero entrance and one or two dealt moments on every page, quiet micro-interactions, and shader effects and scroll scenes kept strictly for tech, gaming and software pages, all verified in a real browser by a checker and a finish gate that enforce the rules.
+**Taste Skill** (`tasteskill 2.5.4`) is an Agent Skill that makes coding agents build professional company websites instead of assembling a generic landing page. Every build uses plain copy, one design system, one section per screen, equal left and right edges, real photographs (licensed stand-ins when the client has none), real brand icons and real product UI, a hero entrance and one or two dealt moments on every page, quiet micro-interactions, and shader effects and scroll scenes kept strictly for tech, gaming and software pages, all verified in a real browser by a checker and a finish gate that enforce the rules.
 
 Pages built from a single brief in earlier v2 runs:
 
@@ -96,7 +98,7 @@ npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-fro
 
 That installs the skill with the [`npx skills`](https://github.com/vercel-labs/agent-skills) CLI.
 
-The skill runs its scripts with **Node 22+** and an installed **Chrome, Edge or Chromium** (set `CHROME_PATH` if it is in a non-standard place). Optional: **ffmpeg** on the PATH, for WebP output and the phone crop of a hero photograph in `photos.mjs`. It installs nothing and needs no API keys. Bundled Wikimedia Commons photographs work offline; fetching additional photographs or icons uses network access.
+The skill runs its scripts with **Node 22+** and an installed **Chrome, Edge or Chromium** (set `CHROME_PATH` if it is in a non-standard place). Optional: **ffmpeg** on the PATH, for WebP output and the phone crop of a hero photograph in `photos.mjs`. It installs nothing and needs no API keys. Bundled Wikimedia Commons photographs work offline. The scripts use the network only when you ask them to fetch more photographs or icons; the browser checks load whatever the checked page references (fonts, a library from a CDN), also when the finish gate runs as the Claude Code Stop hook. [SECURITY.md](SECURITY.md) lists every request, process and file.
 
 <details>
 <summary>Claude Code plugin</summary>
@@ -108,7 +110,7 @@ Run these inside Claude Code. The skill is namespaced under `taste-skill:`, so i
 /plugin install taste-skill@taste-skill
 ```
 
-`/plugin update` upgrades it later.
+`/plugin update` upgrades it later. On claude.ai, add the repository as a marketplace under **Customize > Plugins > Manage marketplaces** (`https://github.com/Leonxlnx/taste-skill`) and install taste-skill from it. Uploading the repository's zip does not work there: claude.ai takes at most 30 MB and 200 files, and the skill is about 40 MB in over 2,000 files.
 
 </details>
 
@@ -121,6 +123,21 @@ codex plugin add taste-skill@taste-skill
 ```
 
 Start a new Codex session afterwards so the skill is loaded.
+
+</details>
+
+<details>
+<summary>Pi Agent</summary>
+
+Install the skill with Pi's package manager:
+
+```bash
+pi install git:github.com/Leonxlnx/taste-skill
+```
+
+Start a new Pi session or run `/reload` in an open session. Use `/skill:design-taste-frontend` to invoke the skill explicitly.
+
+Pi does not run the Claude Code stop hook. Run `scripts/gate.mjs` directly as described in the skill instructions to validate your page.
 
 </details>
 
@@ -138,7 +155,7 @@ Already have the skill? Run the install command again; the install name did not 
 Use it by asking your agent to build or redesign a company site; the agent loads the skill, copies `assets/` into the project, starts from `assets/starter.html` and runs the checker before it hands the page over. Every build starts by classifying the client's business (`software`, `gaming`, `tech`, `product`, `service` or `place`) and planning the page screen by screen before writing markup:
 
 1. **Deal tokens and layout.** `scripts/start.mjs` deals a palette made for the trade and a Google Fonts pairing for the page kind (`library/palettes.json`, `library/type.json`), and `assets/layout/deal.mjs` deals a hero layout (`split`, `centred`, `product`, `photo`, `place`, `collage`, `editorial`, `word`, `film`, `statement` or `triptych`).
-2. **Start from one system.** `assets/starter.html`, `assets/system.css` and `assets/layout/layout.css` enforce one section per screen at desktop (`1440x900`), equal left and right content edges, a fixed navigation bar and a single-screen closing footer (`footer.closing`).
+2. **Start from one system.** `assets/starter.html`, `assets/system.css` and `assets/layout/layout.css` give the hero the whole first screen and every other section the height of its content with the same generous air between them (`1440x900`: 256px), equal left and right content edges, a fixed navigation bar and a closing footer (`footer.closing`).
 3. **Show real product UI and real photographs.** Software and tech pages populate lit feature cards (`assets/ui/cards.css`) with rewritten HTML UI fragments (`assets/ui/`) and node-and-line diagrams (`assets/diagrams/`), with real brand and interface SVGs resolved locally by `scripts/icons.mjs`. Place, shop, hospitality and non-technical product pages lead with curated photographs (`scripts/photos.mjs`, `assets/photos/`), typography and flat colour, crediting sources in one expandable footer line with no captions under images.
 4. **Keep effects for tech and gaming pages.** Shader grounds (`scripts/effects.mjs`), scroll scenes (`assets/scenes/`) and procedural 3D prints (`assets/objects/`) are dealt only on `software`, `tech` and `gaming` pages within a four-context WebGL cap, with static fallbacks for phones and reduced motion. Every page gets a hero entrance and one or two moments from `scripts/moments.mjs`; cafes, hotels, shops, studios and services get only the photo- and type-led ones, and zero WebGL.
 5. **Check in a real browser over HTTP.** `scripts/consistency.mjs`, `assets/layout/check.mjs`, `scripts/perf.mjs` and `scripts/shoot.mjs` render the built page in headless Chrome across `1440`, `1024`, `768` and `390`, catching empty visuals, broken shaders, contrast drops, misaligned columns, section-height drift, placeholder text, invented street numbers and slow-network image gaps before the build ships. `scripts/gate.mjs` then holds the finish until no fixable FAIL is left, three rounds at most.
@@ -182,7 +199,7 @@ npx skills add https://github.com/Leonxlnx/taste-skill-classics --skill "high-en
 ## Common Questions
 
 **What does the skill need?**  
-Node 22 or newer and Chrome, Edge or Chromium; ffmpeg is optional (WebP photographs and the phone crop of a hero photograph). It installs nothing and uses no API keys. Bundled Commons photographs are stored locally; network access is used only when downloading additional photographs, Google Fonts or brand icons.
+Node 22 or newer and Chrome, Edge or Chromium; ffmpeg is optional (WebP photographs and the phone crop of a hero photograph). It installs nothing and uses no API keys. Bundled Commons photographs are stored locally. The skill's own scripts use the network only when you ask them to download more photographs (Wikimedia Commons, Lorem Picsum) or brand icons (jsDelivr). Checking a page is different: headless Chrome loads everything the page references, such as its Google Fonts and, on a page with a classic scene, the GSAP library from jsDelivr. That also happens when the finish gate runs automatically as the Claude Code Stop hook on a build armed in that folder; in a folder with no armed build the hook does nothing. [SECURITY.md](SECURITY.md) lists every request, process and file.
 
 **Where do the pictures come from, and can I use them?**  
 From the skill's vetted photograph library (`assets/photos/photos.json`, including bundled Wikimedia Commons WebP sets and Unsplash photographs) dealt by `scripts/photos.mjs`. Library frames are used for trade and material details (or marked explicitly as draft stand-ins when the client has no photographs yet), never passed off as the client's own room, staff or product, and credited in one expandable footer line (`photos.mjs credits`).

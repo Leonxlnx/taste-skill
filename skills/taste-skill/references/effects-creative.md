@@ -6,21 +6,23 @@ map. The parts are in `assets/components/` (a folder each: `component.html`, `.c
 `meta.json`); `index.html` there shows them live with a palette switcher, starting each part only
 while it is near the screen.
 
-**Tech pages only** (site-kind software, gaming or tech: hardware), except `fx-photo` (every kind, as
-a plain photograph) and `fx-map` (every kind with a door, a place included, baked still, and only
-for a street the brief gives). What each kind may carry: `effects-usage.md`. `fx-band` is out: a
+**By fit** (`effects-usage.md`, The fit rule): a part that holds a WebGL context or reads as a screen
+(the dither object, the globe, the prompt glow) goes on the kinds that take WebGL
+and the tech tone (software, gaming, tech: hardware, and a product passed as `--tech-subject`);
+`fx-photo` (every kind, as a plain photograph) and `fx-map` (every kind with a door, a place
+included, baked still, and only for a street the brief gives) go on every kind. A place, service or
+product page takes its motion from the dealt moments and the scene instead (no WebGL there). `fx-band` is out: a
 drawn band between sections is not a section. `fx-logos` is out: real logos show in their full
 colours and never move (rule 7, MO-57; `sections-library.md` logo-row).
 
 ## Under the one-effect rule
 
 - **Every part that holds a WebGL context is the page's one effect** (`effects-usage.md`): the
-  dither object, a filled headline or stat, the globe, the avatar ring, the logo light, the progress
-  light, the prompt glow, the edge-glow plan, `fx-spotlight`, and `fx-button`'s fill (on the one
-  primary call to action, or one pair, fading in on hover or focus). It sits in the hero or the one
+  dither object, a filled headline or stat, the globe, the avatar ring, the progress
+  light, the prompt glow, the edge-glow plan and `fx-spotlight`. It sits in the hero or the one
   `[data-visual]` frame, or serves a dealt moment in its own section; never beside a live hero
   ground. Painted panels in a 2x2 are card grounds drawn still, not the effect.
-- **One pointer effect a page:** `fx-button`, `fx-spotlight`, a turning object, or a hover or liquid
+- **One pointer effect a page:** `fx-spotlight`, a turning object, or a hover or liquid
   moment (`moments.md`), never two. The street map and a photograph are content, not effects.
 - Everything else stays **quiet**: a search glow only while focused, one ring on the recommended
   plan, chips with a still grain. **One lit border a page** (`fx-prompt` or `fx-pricing`).
@@ -29,8 +31,7 @@ colours and never move (rule 7, MO-57; `sections-library.md` logo-row).
   only once, on a click or as a hero reveal, inside the `[data-visual]`; scroll-driven only as a
   dealt section moment. Ray marching only in a dark hero, at half resolution; halftone and dither
   only as a still ground, never on a photograph.
-- Nothing moves with scroll; a card never moves by itself. Motion lives inside a visual: a pointer
-  clicking in a UI window, rotors that spin up under the pointer, a seat that swivels after it.
+- Keep the effect inside its visual. A pointer can work a UI, turn a seat or spin the rotors. For motion built into an own section, see `compose.md`.
 
 ## Cost: light enough for a laptop's integrated GPU
 
@@ -55,8 +56,7 @@ A laptop's graphics chip shares about 2 GB with everything else; too many live c
 - **Everything pauses** off screen and in a hidden tab (fx.js does it for every mounted effect), and
   a loop that runs on its own for more than about 5 s has a pause button.
 - What holds a context on a page: `fx-dither-object` (20 fps), `fx-prompt`, `fx-globe`, `fx-avatar`
-  and `fx-progress`, each only while near the screen; `fx-button` only while
-  pointed at (freed 4 s later), `fx-search` only while focused. A page carries one of these (the
+  and `fx-progress`, each only while near the screen. `fx-search` runs only while focused. A page carries one of these (the
   effect). Every other part is a still, and so is the dither object under reduced motion. `fx-map`
   (plain SVG) and `fx-photo` (the photograph itself) hold no context at all.
 
@@ -66,8 +66,7 @@ The card reviewers point at, as x.ai and Figma build it: a 2x2 of cards, each a 
 then an inset panel with its own 8px margin (radius = card radius - margin). The panel holds a bright
 ground and one UI window that runs out through the panel's bottom edge.
 
-- Ground: `painterly-landscape` (default) or `grain-gradient`, still, drawn once as pictures (the
-  cards hold no context at rest).
+- Ground: use the page surface for a product window. A game-world panel can use a still landscape when the plan calls for it.
 - A landscape is a picture, so it takes a natural light near the page, never one hue over everything.
   Each panel names its light in `data-cx-scene` and its composition in `data-cx-params` (horizon,
   side, slope), so no two panels look alike:
@@ -106,11 +105,7 @@ picture or the visual of one split section.
   turns, the rotors spin up into discs and the drone lifts off its legs and tips toward the pointer.
 - The accent paints one part: the ear cups, the seat and back, the camera's body band and shutter,
   the drone's shell; their shaded side is a deep accent, never grey.
-- Only an object the product really is or sells, on a tech page (a drone, a camera, headphones as
-  hardware). One per page, with no caption under the stage: the section
-  heading or copy says what it is and gives one real fact from the client.
-- A product none of the four fits gets its own photographs or a render from `assets/objects`, never
-  the nearest of these four and never mood stock in its place.
+- Only use the object the product really is or sells. Use the picture ladder in `photos.md` for other subjects. Any product facts follow `copy.md`.
 - The print is the render to use. `data-cx-render="studio"` (the same form as a smooth shaded render)
   is not for pages yet: at one sample per CSS pixel its edges stair-step, and next to a real product
   shot its forms read as toys. Never pick it for a shop or a product page; use the print, or the
@@ -155,9 +150,7 @@ colours: the judges marked a contour pattern standing in for a map as a fake dra
 
 ## A photograph with copy (`fx-photo`)
 
-- The client's photograph in its natural colour, the copy on its calm, dark corner (white type, no
-  scrim), as figma.com and x.ai show theirs; in a link it zooms 1.02 to 1.03 inside its frame
-  (`motion.md`). Words on a photograph only in the hero and one band a page, never on a place.
+- Put type on a calm part of the client's photograph. Check both crops and contrast (`photos.md`). Keep hover inside the frame (`motion.md`).
 - No filter over it: no halftone, dither, dissolve, print, duotone or blur (`data-cx-grade` stays
   off).
 - The photographer's credit goes in the page's one footer credit line, never under the picture.
@@ -202,7 +195,7 @@ colours: the judges marked a contour pattern standing in for a map as a fake dra
 
 ## Picking the effect
 
-- **Panels in feature cards:** `painterly-landscape` (with a scene), `grain-gradient`;
+- **Panels in feature cards:** `painterly-landscape` for a game-world scene, `grain-gradient` for an inset panel;
   `ruled-grounds` for a technical product's panel that holds no UI (never behind a window or fragment, `cards.md`).
 - **Inside letters and digits:** `silk-folds`, `aurora-curtains` (dark and colour pages), still. On a
   light page, stat digits get a plain ink fade instead (an effect in digits on white reads as scratched
@@ -240,6 +233,4 @@ and a green mixed into the land). Never violet or lavender.
 
 Link `system.css`, `components/base.css` and the part's `component.css`, paste its markup, then
 `const part = init(root)` from its `component.js` (`part.destroy()` to remove). Text, controls and
-data stay real HTML; the effect is the picture or the light on them. Replace every number, name and
-the stand-in photograph with the client's own; a figure the brief does not give is left out, never
-invented and never tagged "sample" (`copy.md`).
+data stay real HTML; the effect is the picture or the light on them. Use the client's own names, photographs and figures for factual claims. For example data inside a working object, follow `copy.md`.

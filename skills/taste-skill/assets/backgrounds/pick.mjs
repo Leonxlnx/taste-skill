@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
-  taste-skill backgrounds pick.mjs - deals a page's grounds at random, in a calm rhythm.
+  taste-skill backgrounds pick.mjs - samples CSS grounds for the library. A production page takes its section map from start.mjs plan.
 
     node <skill>/assets/backgrounds/pick.mjs --type software --sections hero-split,logo-row,features-2x2,bento,quote-stat,pricing-three,faq,closing-band
                                              [--roles hero,body,body,proof,close] [--effect] [--seed S] [--mode light|dark] [--history .taste-skill/bg-history.json] [--json]
@@ -30,8 +30,10 @@
   field also fit by role when the plan has none of their ids, so every plan gets its colour. Dusk
   melts into the page at both ends, so it needs no particular neighbour.
 */
+import '../../scripts/lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import fs from 'node:fs';
 import path from 'node:path';
+import { writeFile } from '../../scripts/lib/files.mjs';
 import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -190,8 +192,7 @@ if (process.argv[1] && realOf(process.argv[1]) === realOf(fileURLToPath(import.m
     const at = new Date().toISOString();
     hist.grounds.push(...out.picks.filter(p => p.ground).map(p => ({ id: p.ground, at, seed: out.seed })));
     hist.grounds = hist.grounds.slice(-200);
-    fs.mkdirSync(path.dirname(path.resolve(histFile)), { recursive: true });
-    fs.writeFileSync(histFile, JSON.stringify(hist, null, 1) + '\n');
+    writeFile(histFile, JSON.stringify(hist, null, 1) + '\n');
   }
   if (opt('json')) console.log(JSON.stringify(out));
   else {

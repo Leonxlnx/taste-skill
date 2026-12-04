@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- layout v4 demo: hero-centred (references/layout-v4.md, heroes.json "centred"). type: software. fonts: instrument. dark page. ground: painterly-landscape (assets/effects), CSS fallback under it. -->
+<!-- layout v4 demo: hero-centred (references/layout-v4.md, heroes.json "centred"). type: software. fonts: instrument. dark page. ground: the page surface. -->
 <html lang="en" data-type="software" data-radius="round" data-ground="painting" data-buttons="pill">
 <head>
 <meta charset="utf-8">
@@ -15,19 +15,14 @@
 <link rel="stylesheet" href="demo.css">
 <style>
 :root {
-  --p-bg: #0c0d0f; --p-surface: #16181b; --p-ink: #f2f2f0; --p-muted: #9ea2a7;
+  --p-bg: #0c0d0f; --p-surface: #16181b; --p-ink: #f2f2f0; --p-muted: #afafaf;
   --p-accent: #8fbcff; --p-accent-ink: #0c0d0f; --p-action: #f2f2f0; --p-action-ink: #0c0d0f;
-  --p-inv-bg: #f2f2f0; --p-inv-surface: #e6e6e3; --p-inv-ink: #0c0d0f; --p-inv-muted: #5b5e62;
+  --p-inv-bg: #f2f2f0; --p-inv-surface: #e6e6e3; --p-inv-ink: #0c0d0f; --p-inv-muted: #424242;
   --p-inv-accent: #2f6fd6; --p-inv-accent-ink: #ffffff; --p-inv-action: #0c0d0f; --p-inv-action-ink: #f2f2f0;
   --font-display: "Instrument Sans", system-ui, sans-serif; --font-text: "Instrument Sans", system-ui, sans-serif;
-  --display-weight: 500; --display-tracking: -0.03em; --display-tracking-xl: -0.042em; --display-stretch: 92%; --ly-scale: 1.04;
+  --display-weight: 500; --display-tracking: -0.03em; --display-tracking-xl: -.012em; --display-stretch: 92%; --ly-scale: 1.04;
 }
-/* the frame's painted ground when WebGL is not there: sky, far hills, a lit near hill */
-.hero__window { background:
-  radial-gradient(120% 60% at 70% 118%, #6f7f3a 0 40%, transparent 41%),
-  radial-gradient(90% 50% at 10% 108%, #57703f 0 42%, transparent 43%),
-  radial-gradient(80% 40% at 60% 92%, #9fb2c4 0 40%, transparent 41%),
-  linear-gradient(#5f93cc, #a9c7e4 70%, #c8d6dd); }
+.hero__window { background: var(--p-surface); }
 .d-win--dark .d-win__body { grid-template-columns: 250px 1fr; min-height: 420px; }
 .d-win--dark .d-win__bar b { color: #eceef0; font-weight: 500; } .d-win--dark .d-win__bar .sp { flex: 1; }
 /* the exchange stands in the window's top 260px: one-line question, the tool line, a two-line answer, its actions */
@@ -69,7 +64,7 @@
 .d-stars { display: flex; gap: 2px; margin-bottom: 8px; color: #f3c98b; } .d-stars svg { width: 14px; height: 14px; }
 /* three cards across from 1024 (their fragments are made to fit a 220px panel, so the kit's 1024-1279
    two-up rule for span-4 panels is not needed: these cards carry no span class); text beside the panel
-   from 640 to 1023; stacked with a 148px panel on a phone: the section stays one screen (1.3 at most) */
+   from 640 to 1023; stacked with a 148px panel on a phone, so three cards stay a short read */
 .stat-cards > .card { grid-column: 1 / -1; }
 @media (min-width: 1024px) { .stat-cards > .card { grid-column: auto / span 4; } }
 @media (min-width: 640px) and (max-width: 1023px) {
@@ -79,9 +74,8 @@
 }
 @media (max-width: 639px) { .stat-cards .panel { --p-h: 148px; } .stage > .at-rise { --ay-sm: 20px; } .stat-cards > .card > .panel { margin-top: var(--s-5); } }
 @media (max-width: 639px) { .d-win--dark .d-win__body { grid-template-columns: 1fr; } .inbox { display: none; } .hero__window .d-chat { font-size: 13px; padding: 12px 14px; } }
-/* a phone keeps the exchange inside the frame (its draft note and the tool line go, so the whole answer ends
-   above the fade) and two of the four times in the 148px panel */
-@media (max-width: 639px) { .hero__window .d-msg--bot small, .hero__window .d-tool { display: none; } .stat-cards .d-times span:nth-child(n+3) { display: none; } }
+/* The compact statistic keeps two times. The conversation above it stays complete. */
+@media (max-width: 639px) { .stat-cards .d-times span:nth-child(n+3) { display: none; } }
 </style>
 </head>
 <body>
@@ -111,15 +105,15 @@
 </header>
 
 <main id="top">
-  <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
+  <section class="hero hero--centred hero--peek" data-enter="still" aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text">
       <div class="hero__c">
         <a class="pill" href="#numbers"><span>Relay 2 is here</span><span class="muted">Read the launch post</span></a>
-        <h1 id="hero-h" aria-label="Relay answers your support inbox"><span class="ly-mark" aria-hidden="true"></span> Relay answers your support inbox</h1>
+        <h1 id="hero-h">Relay answers your support inbox</h1>
         <p class="hero__lead">It answers the questions it is sure about, drafts the rest for your team and learns from every reply. Works inside Zendesk, Front and Help Scout.</p>
         <div class="btn-row"><a class="btn btn--primary" href="#numbers">Start free for 14 days</a><a class="btn btn--secondary" href="#numbers">Contact sales</a></div>
       </div>
-      <div class="hero__window" data-fx="painterly-landscape" data-fx-seed="7" role="img" aria-label="Relay drafting a reply to a customer about a late order">
+      <div class="hero__window" data-matte="flat" role="img" aria-label="Relay drafting a reply to a customer about a late order">
         <div class="ly-piece d-win d-win--dark" aria-hidden="true">
           <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span><b>Heike Brandt</b> · Order 4468</span><span class="sp"></span><span>Shopify · DHL</span></div>
           <div class="d-win__body">
@@ -183,14 +177,16 @@
       </div>
     </div>
   </section>
-</main>
-
-<footer class="footer closing footer--dark ground-inverse" aria-labelledby="close-h">
+<section class="section closing ground-inverse" data-family="closing-action" aria-labelledby="close-h">
   <div class="wrap">
     <div class="closing__cta close--type">
       <div class="section-head"><h2 id="close-h">Start free for 14 days</h2></div>
-      <a class="btn btn--primary btn--xl btn--wide" href="#numbers">Start free for 14 days<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      <a class="btn btn--primary btn--xl btn--wide" href="#numbers">Start free for 14 days</a>
     </div>
+  </div>
+</section>
+</main>
+<footer class="footer footer--dark ground-inverse" aria-label="Footer"><div class="wrap">
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-5"><a class="footer__mark" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>Relay</a></div>

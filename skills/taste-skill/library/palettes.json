@@ -15,10 +15,10 @@
    "retail"
   ],
   "bg": "#ffffff",
-  "surface": "#f4f4f4",
+  "surface": "#ebebeb",
   "ink": "#111111",
-  "muted": "#6b6b6b",
-  "accent": "#1a4be0",
+  "muted": "#4c4c4c",
+  "accent": "#0a3bd1",
   "accentInk": "#ffffff",
   "fields": [
    {
@@ -26,7 +26,7 @@
     "ink": "#ffffff"
    }
   ],
-  "note": "White holds the whole page with black type, one grey for secondary lines and a pale grey step for tiles and inputs; the footer may invert to black. Blue is the colour of text links and the one button, and nothing else is tinted.",
+  "note": "Use the page ground for reading. Reserve the action colour for the primary action, links and focus.",
   "seenIn": [
    "opl-shawn-golden",
    "opl-lovably",
@@ -47,13 +47,13 @@
    "law",
    "hardware"
   ],
-  "bg": "#f7f9fa",
-  "surface": "#ecf0f2",
-  "ink": "#1f3038",
-  "muted": "#5d6b72",
-  "accent": "#0d7480",
+  "bg": "#fcfcfc",
+  "surface": "#e3e5e6",
+  "ink": "#262f33",
+  "muted": "#4a4a4a",
+  "accent": "#067987",
   "accentInk": "#ffffff",
-  "note": "Cool white and one paler blue-grey step hold everything, with type in dark slate instead of black. Teal appears once per screen at most, as the primary button or one small detail beside the product photograph.",
+  "note": "Use the page ground for reading. Reserve the action colour for the primary action, links and focus.",
   "seenIn": [
    "opl-aevion",
    "aww-cominvi"
@@ -73,13 +73,13 @@
    "wedding",
    "retail"
   ],
-  "bg": "#ebe5e3",
-  "surface": "#e1dad7",
+  "bg": "#fdfdfd",
+  "surface": "#d7d1cf",
   "ink": "#2b2622",
-  "muted": "#6a615d",
-  "accent": "#0f7d45",
+  "muted": "#4b4b4b",
+  "accent": "#068645",
   "accentInk": "#ffffff",
-  "note": "A single rosy grey covers the page from top to bottom with brown-black text and grey secondary lines; pictures keep the treatment section 0 deals, greyscale only where it deals black-and-white. Green appears only on the current-page link and on one button in the footer.",
+  "note": "Use the page ground for reading. Reserve the action colour for the primary action, links and focus.",
   "seenIn": [
    "opl-the-queue"
   ]
@@ -97,19 +97,19 @@
    "workshop",
    "law"
   ],
-  "bg": "#e8e8e3",
-  "surface": "#dcdcd6",
+  "bg": "#ffffff",
+  "surface": "#d4d4cf",
   "ink": "#181715",
-  "muted": "#63625c",
-  "accent": "#bfb21a",
-  "accentInk": "#181715",
+  "muted": "#4c4c4c",
+  "accent": "#cfc00a",
+  "accentInk": "#000000",
   "fields": [
    {
     "bg": "#181715",
     "ink": "#e8e8e3"
    }
   ],
-  "note": "Warm paper grey with near-black type holds the upper page, then whole sections flip to near-black with paper-grey type; no section is tinted. Brass yellow marks one small detail per screen, such as the button or a single word.",
+  "note": "Use the page ground for reading. Reserve the action colour for the primary action, links and focus.",
   "seenIn": [
    "aww-monolog"
   ]
@@ -127,13 +127,13 @@
    "studio",
    "devtool"
   ],
-  "bg": "#dfdedb",
-  "surface": "#d3d2ce",
+  "bg": "#fcfcfc",
+  "surface": "#cbcbc8",
   "ink": "#26251e",
-  "muted": "#5f5d55",
-  "accent": "#2456d6",
+  "muted": "#4a4a4a",
+  "accent": "#0a42d1",
   "accentInk": "#ffffff",
-  "note": "Stone paper carries the whole page with near-black and grey text. One image at a time is printed in the accent blue as its only ink, and the same blue fills the single button.",
+  "note": "Use the page ground for reading. Reserve the action colour for the primary action, links and focus.",
   "seenIn": [
    "opl-compile"
   ]
@@ -151,12 +151,12 @@
    "consumer-product",
    "clinic"
   ],
-  "bg": "#ffffff",
-  "surface": "#f4f4f2",
-  "ink": "#1f2b4d",
-  "muted": "#6a7186",
-  "accent": "#f7941d",
-  "accentInk": "#1f2b4d",
+  "bg": "#fdfdfd",
+  "surface": "#ebebeb",
+  "ink": "#2a2d34",
+  "muted": "#4b4b4b",
+  "accent": "#d47707",
+  "accentInk": "#000000",
   "fields": [
    {
     "bg": "#05070a",
@@ -164,10 +164,10 @@
    },
    {
     "bg": "#e3e1dc",
-    "ink": "#1f2b4d"
+    "ink": "#2a2d34"
    }
   ],
-  "note": "Pure white pages with navy type sit between full-bleed photographs, opening on near-black and closing on a warm grey footer. Tangerine is one small tab or button, never larger than a thumbnail.",
+  "note": "Use the page ground for reading. Reserve the action colour for the primary action, links and focus.",
   "seenIn": [
    "aww-white-desert",
    "aww-realevate"
@@ -188,19 +188,19 @@
    "law",
    "clinic"
   ],
-  "bg": "#eeecea",
-  "surface": "#e4e1dd",
+  "bg": "#ffffff",
+  "surface": "#dad8d6",
   "ink": "#333231",
-  "muted": "#6b6763",
-  "accent": "#5c6b54",
-  "accentInk": "#ffffff",
+  "muted": "#4c4c4c",
+  "accent": "#45b609",
+  "accentInk": "#000000",
   "fields": [
    {
     "bg": "#cdc3b6",
     "ink": "#333231"
    }
   ],
-  "note": "Three close stone tones share the interface: the lightest for the page, the middle one for panels, the darkest for a single band, all with charcoal type. Saturated colour is left to the photographs and their backdrops; the grey-green fills the button only.",
+  "note": "Use the page ground for reading. Reserve the action colour for the primary action, links and focus.",
   "seenIn": [
    "aww-noho",
    "aww-vero-new-york"
@@ -221,13 +221,13 @@
    "hardware",
    "consumer-product"
   ],
-  "bg": "#dedad3",
-  "surface": "#d3cec6",
+  "bg": "#fcfcfc",
+  "surface": "#cbc7c0",
   "ink": "#0a0a0a",
-  "muted": "#5c5852",
-  "accent": "#256f82",
-  "accentInk": "#ffffff",
-  "note": "Warm putty covers the page and pure black handles all type and the main shapes. The only tint in the interface is teal, used for the one button or a single marker placed near the photographs.",
+  "muted": "#4a4a4a",
+  "accent": "#08809f",
+  "accentInk": "#000000",
+  "note": "Use the page ground for reading. Reserve the action colour for the primary action, links and focus.",
   "seenIn": [
    "aww-colonia-zacamil",
    "opl-archiv"
@@ -245,13 +245,12 @@
    "bakery",
    "hotel",
    "wellness",
-   "restaurant",
-   "consumer-product"
+   "restaurant"
   ],
-  "bg": "#ddd6c6",
-  "surface": "#d2cab8",
+  "bg": "#f5f2ee",
+  "surface": "#cac3b3",
   "ink": "#2a2a26",
-  "muted": "#59574e",
+  "muted": "#454545",
   "accent": "#4f6238",
   "accentInk": "#ffffff",
   "fields": [
@@ -260,7 +259,7 @@
     "ink": "#ffffff"
    }
   ],
-  "note": "Sand grey holds the page with charcoal type, and one deep leaf-green band may close it. Moss green is reserved for buttons; brighter greens and blues arrive only through photographs.",
+  "note": "Use the page ground for reading. Reserve the action colour for the primary action, links and focus.",
   "seenIn": [
    "opl-vestris",
    "aww-izanami"
@@ -277,13 +276,12 @@
    "cafe",
    "bakery",
    "restaurant",
-   "hotel",
-   "retail"
+   "hotel"
   ],
-  "bg": "#e5e1d8",
-  "surface": "#dad5ca",
-  "ink": "#2a1d17",
-  "muted": "#6b5b51",
+  "bg": "#f4f2ee",
+  "surface": "#d1cdc5",
+  "ink": "#261e1b",
+  "muted": "#454545",
   "accent": "#456f3a",
   "accentInk": "#ffffff",
   "fields": [
@@ -292,7 +290,7 @@
     "ink": "#ffffff"
    }
   ],
-  "note": "Bone ground with chocolate-brown text takes most of the page. The green is spent on one large flat block, about a third of a screen, and on the button; all other colour comes from photographs.",
+  "note": "Use the page ground for reading. Reserve the action colour for the primary action, links and focus.",
   "seenIn": [
    "opl-davesocozy",
    "opl-mat"
@@ -313,10 +311,10 @@
   "bg": "#111111",
   "surface": "#1c1c1c",
   "ink": "#f2f2f2",
-  "muted": "#8f8f8f",
-  "accent": "#a08672",
-  "accentInk": "#111111",
-  "note": "Soft black holds the page with panels one step lighter, white text and grey secondary lines, so photographs supply all the colour. Muted bronze goes on small markers and the one button only.",
+  "muted": "#afafaf",
+  "accent": "#f7954b",
+  "accentInk": "#000000",
+  "note": "Use the page ground for reading. Reserve the action colour for the primary action, links and focus.",
   "seenIn": [
    "aww-21-hrs-on-the-moon",
    "opl-dialkit",
@@ -339,10 +337,10 @@
   "bg": "#0a0d14",
   "surface": "#131824",
   "ink": "#e9edf3",
-  "muted": "#8891a1",
+  "muted": "#acacac",
   "accent": "#5ab9fc",
-  "accentInk": "#0a0d14",
-  "note": "Blue-black ground and slate panels with silver-white text fill the page; no section changes colour. A sky blue marks the buttons and the links, nothing else.",
+  "accentInk": "#000000",
+  "note": "Use the page ground for reading. Reserve the action colour for the primary action, links and focus.",
   "seenIn": [
    "opl-viewport-2",
    "aww-moto-finance",
@@ -365,10 +363,10 @@
   "bg": "#161c1a",
   "surface": "#1f2725",
   "ink": "#e3e2da",
-  "muted": "#8e948d",
-  "accent": "#9fc7b8",
-  "accentInk": "#161c1a",
-  "note": "Bone type on green-black from top to bottom, with panels and drawn details barely lighter than the ground so photographs supply the colour. Pale jade is for the booking or contact button alone.",
+  "muted": "#b7b7b7",
+  "accent": "#6ef8c4",
+  "accentInk": "#000000",
+  "note": "Use the page ground for reading. Reserve the action colour for the primary action, links and focus.",
   "seenIn": [
    "opl-kereliott",
    "aww-lama-lama-2"
@@ -388,19 +386,17 @@
   "bg": "#0a0a0a",
   "surface": "#151515",
   "ink": "#efefef",
-  "muted": "#8c8c8c",
-  "accent": "#b11226",
-  "accentInk": "#ffffff",
+  "muted": "#ababab",
+  "accent": "#f74b60",
+  "accentInk": "#000000",
   "fields": [
    {
     "bg": "#efefef",
     "ink": "#0a0a0a"
    }
   ],
-  "note": "Black with off-white text and mid-grey texture takes nearly the whole page, and the last sections may invert to off-white with black type. Deep crimson is scattered sparingly: a few characters in a heading, a slider fill, the one button.",
-  "seenIn": [
-   "opl-textmode-overlay"
-  ]
+  "note": "Use the page ground for reading. Reserve the action colour for the primary action, links and focus.",
+  "seenIn": []
  },
  {
   "id": "forest-pale-lime",
@@ -417,9 +413,9 @@
   "bg": "#0f1f10",
   "surface": "#162a17",
   "ink": "#ffffff",
-  "muted": "#9aa39a",
-  "accent": "#c6f19d",
-  "accentInk": "#0f1f10",
+  "muted": "#b7b7b7",
+  "accent": "#c6fa94",
+  "accentInk": "#000000",
   "fields": [
    {
     "bg": "#000000",
@@ -427,10 +423,10 @@
    },
    {
     "bg": "#ffffff",
-    "ink": "#0f1f10"
+    "ink": "#171c17"
    }
   ],
-  "note": "Forest green, black and white sections alternate, with forest green holding the most; photographs stay in moss greens and stone browns. Pale lime sits on small squares only, such as arrow buttons and the closing wordmark.",
+  "note": "Use the page ground for reading. Reserve the action colour for the primary action, links and focus.",
   "seenIn": [
    "aww-alethia"
   ]
@@ -450,16 +446,16 @@
   "bg": "#1c1c1c",
   "surface": "#262626",
   "ink": "#f1f1ef",
-  "muted": "#9a9b96",
-  "accent": "#8fa68e",
-  "accentInk": "#1c1c1c",
+  "muted": "#b8b8b8",
+  "accent": "#52f74b",
+  "accentInk": "#000000",
   "fields": [
    {
     "bg": "#c8c5ba",
     "ink": "#1c1c1c"
    }
   ],
-  "note": "Charcoal holds the page with off-white text, and one section may flip to a pale concrete tone with dark text. Colour comes from the photographs; grey sage is used for the single button and the active state of a control.",
+  "note": "Use the page ground for reading. Reserve the action colour for the primary action, links and focus.",
   "seenIn": [
    "opl-transport",
    "opl-amanda-guo-design"
@@ -480,10 +476,10 @@
   "bg": "#0c0a08",
   "surface": "#181512",
   "ink": "#ffffff",
-  "muted": "#8f8a84",
-  "accent": "#c9a45a",
-  "accentInk": "#0c0a08",
-  "note": "Warm near-black fills the page and photographs sit bright against it, with pure white small type; panels warm to a brown-black. Gold is for one text link or small button per screen, never a field.",
+  "muted": "#ababab",
+  "accent": "#f7bd4b",
+  "accentInk": "#000000",
+  "note": "Use the page ground for reading. Reserve the action colour for the primary action, links and focus.",
   "seenIn": [
    "aww-cipher",
    "opl-hebbia"
@@ -504,16 +500,16 @@
   "bg": "#18191b",
   "surface": "#222427",
   "ink": "#eff0f1",
-  "muted": "#9c9ea3",
-  "accent": "#ff4a1f",
-  "accentInk": "#18191b",
+  "muted": "#b5b5b5",
+  "accent": "#ff6742",
+  "accentInk": "#000000",
   "fields": [
    {
     "bg": "#eff0f1",
     "ink": "#18191b"
    }
   ],
-  "note": "Graphite and cool light-grey sections alternate, graphite taking about two thirds, and photographs are chosen calm and low in colour so nothing competes (in full colour where the pictures carry the colour; greyscale only where section 0 deals black-and-white). Safety orange marks the buttons, one thick solid bar across the top of the page and the highlighted item in a list or chart.",
+  "note": "Use the page ground for reading. Reserve the action colour for the primary action, links and focus.",
   "seenIn": [
    "aww-sstr-friction-reduction",
    "aww-boc-studio",
@@ -536,9 +532,9 @@
   "bg": "#0f0f0f",
   "surface": "#1a1a1a",
   "ink": "#ffffff",
-  "muted": "#8f8f8f",
+  "muted": "#aeaeae",
   "accent": "#dafa9c",
-  "accentInk": "#0f0f0f",
+  "accentInk": "#000000",
   "fields": [
    {
     "bg": "#ffffff",
@@ -549,7 +545,7 @@
     "ink": "#0f0f0f"
    }
   ],
-  "note": "A soot-black opening and close bracket white middle sections, all in black, white and grey. Pale lime is the single action colour: every button, and at most one headline set in it on the dark ground.",
+  "note": "Use the page ground for reading. Reserve the action colour for the primary action, links and focus.",
   "seenIn": [
    "opl-builders-table",
    "aww-made-with-gsap-1",
@@ -570,9 +566,9 @@
   "bg": "#0d060b",
   "surface": "#1b0e17",
   "ink": "#ffffff",
-  "muted": "#9a8f97",
+  "muted": "#aaaaaa",
   "accent": "#ff488b",
-  "accentInk": "#0d060b",
+  "accentInk": "#000000",
   "fields": [
    {
     "bg": "#470c35",
@@ -580,10 +576,10 @@
    },
    {
     "bg": "#ffffff",
-    "ink": "#101421"
+    "ink": "#12141b"
    }
   ],
-  "note": "Near-black and plum at the top and bottom bracket a white middle with navy-black text. Hot pink is reserved for primary buttons, bars in charts and map markers; it never fills a section.",
+  "note": "Use the page ground for reading. Reserve the action colour for the primary action, links and focus.",
   "seenIn": [
    "aww-cerebrium"
   ]
@@ -601,11 +597,11 @@
    "consumer-product",
    "hardware"
   ],
-  "bg": "#ffffff",
-  "surface": "#f2f2f2",
+  "bg": "#fdfdfd",
+  "surface": "#ebebeb",
   "ink": "#0a0a0a",
-  "muted": "#6b6b6b",
-  "accent": "#d92b21",
+  "muted": "#4b4b4b",
+  "accent": "#d1150a",
   "accentInk": "#ffffff",
   "fields": [
    {
@@ -613,7 +609,7 @@
     "ink": "#ffffff"
    }
   ],
-  "note": "White ground, black text and paper grey for filled panels, with one full black band allowed. Signal red is the only colour in the interface: the button and a few solid blocks, never a word in a headline.",
+  "note": "Use the page ground for reading. Reserve the action colour for the primary action, links and focus.",
   "seenIn": [
    "opl-rsquad",
    "aww-serotoninn",
@@ -633,11 +629,11 @@
    "consumer-product"
   ],
   "bg": "#ffffff",
-  "surface": "#f3f3f3",
+  "surface": "#ebebeb",
   "ink": "#232323",
-  "muted": "#6e6e6e",
-  "accent": "#a1ffcb",
-  "accentInk": "#232323",
+  "muted": "#4c4c4c",
+  "accent": "#00db62",
+  "accentInk": "#000000",
   "fields": [
    {
     "bg": "#a1ffcb",
@@ -648,7 +644,7 @@
     "ink": "#ffffff"
    }
   ],
-  "note": "White, near-black and two greys fill a board of flat tiles. Mint floods a few whole tiles (one statement, one figure, the closing call to action) and appears nowhere else.",
+  "note": "Use the page ground for reading. Reserve the action colour for the primary action, links and focus.",
   "seenIn": [
    "aww-aspen-search"
   ]
@@ -666,11 +662,11 @@
    "fintech",
    "hardware"
   ],
-  "bg": "#eef0f3",
-  "surface": "#e2e5ea",
+  "bg": "#fcfcfc",
+  "surface": "#dadcdf",
   "ink": "#0b0c0e",
-  "muted": "#5d6470",
-  "accent": "#1f2de6",
+  "muted": "#4a4a4a",
+  "accent": "#0a18d1",
   "accentInk": "#ffffff",
   "fields": [
    {
@@ -678,7 +674,7 @@
     "ink": "#ffffff"
    }
   ],
-  "note": "Cool pale grey holds the page with near-black type and nothing else tinted. Cobalt starts as the button and one highlighted sentence, takes one whole section as a flat field with white text, then returns as a single button block.",
+  "note": "Use the page ground for reading. Reserve the action colour for the primary action, links and focus.",
   "seenIn": [
    "opl-vessa",
    "opl-specia1ne",
@@ -697,19 +693,19 @@
    "retail",
    "consumer-product"
   ],
-  "bg": "#f7f7f7",
-  "surface": "#ebebeb",
-  "ink": "#0d2a1c",
-  "muted": "#5f6b64",
-  "accent": "#f6e016",
-  "accentInk": "#0d2a1c",
+  "bg": "#fdfdfd",
+  "surface": "#e3e3e3",
+  "ink": "#1e2621",
+  "muted": "#4b4b4b",
+  "accent": "#d3bf08",
+  "accentInk": "#000000",
   "fields": [
    {
     "bg": "#f6e016",
-    "ink": "#0d2a1c"
+    "ink": "#1e2621"
    }
   ],
-  "note": "Off-white ground with all type in a near-black bottle green instead of black. Yellow is the only saturated note: the button or one small object on most screens, and one later section that turns fully yellow.",
+  "note": "Use the page ground for reading. Reserve the action colour for the primary action, links and focus.",
   "seenIn": [
    "aww-leo-parpeix-portfolio-2026",
    "opl-wild-as"
@@ -728,19 +724,19 @@
    "fintech",
    "saas"
   ],
-  "bg": "#f7f9f8",
-  "surface": "#ebf0ee",
-  "ink": "#06525c",
-  "muted": "#2f737d",
-  "accent": "#06525c",
-  "accentInk": "#f7f9f8",
+  "bg": "#ffffff",
+  "surface": "#e3e5e4",
+  "ink": "#404b4c",
+  "muted": "#4c4c4c",
+  "accent": "#04535e",
+  "accentInk": "#ffffff",
   "fields": [
    {
     "bg": "#06525c",
     "ink": "#f7f9f8"
    }
   ],
-  "note": "Cool white paper and a single teal used for every word, shape and button, with no black anywhere. The accent is that same teal filled solid, for the button and for one inverted band with paper-coloured type.",
+  "note": "Use the page ground for reading. Reserve the action colour for the primary action, links and focus.",
   "seenIn": [
    "opl-le-petit-bleu"
   ]
@@ -757,15 +753,16 @@
    "game"
   ],
   "bg": "#1a2039",
-  "surface": "#212846",
-  "ink": "#f9a3c0",
-  "muted": "#b9879c",
+  "surface": "#282f49",
+  "ink": "#c9bdc0",
+  "muted": "#bebebe",
   "accent": "#f9a3c0",
-  "accentInk": "#1a2039",
-  "note": "One navy field runs the entire page. Pink does everything else, from the name and headings to body text, and fills one solid button.",
+  "accentInk": "#000000",
+  "note": "Navy grounds keep the page dark. Pink headings and controls sit alongside pale reading text.",
   "seenIn": [
    "aww-trevor-noah"
-  ]
+  ],
+  "headingInk": "#f9a3c0"
  },
  {
   "id": "blush-aubergine",
@@ -779,19 +776,19 @@
    "agency",
    "consumer-product"
   ],
-  "bg": "#edccbe",
-  "surface": "#e8c2b2",
-  "ink": "#351a2b",
-  "muted": "#6c4857",
-  "accent": "#351a2b",
-  "accentInk": "#edccbe",
+  "bg": "#fdfdfd",
+  "surface": "#d9b9ab",
+  "ink": "#2a2226",
+  "muted": "#4b4b4b",
+  "accent": "#4b0431",
+  "accentInk": "#ffffff",
   "fields": [
    {
     "bg": "#351a2b",
-    "ink": "#edccbe"
+    "ink": "#ddd1cd"
    }
   ],
-  "note": "Blush pink and dark aubergine alternate as full fields and serve as each other's text colour, in roughly equal shares. There is no third colour: the button is a solid block of whichever of the two is not the ground.",
+  "note": "Use the page ground for reading. Reserve the action colour for the primary action, links and focus.",
   "seenIn": [
    "aww-house-of-honey-1",
    "opl-sarah-matt-wedding"
@@ -811,13 +808,13 @@
    "agency",
    "workshop"
   ],
-  "bg": "#e6dbc7",
-  "surface": "#ddd0b9",
-  "ink": "#062b8a",
-  "muted": "#3a5aa8",
+  "bg": "#ffffff",
+  "surface": "#d2c8b4",
+  "ink": "#343840",
+  "muted": "#4c4c4c",
   "accent": "#062b8a",
-  "accentInk": "#e6dbc7",
-  "note": "Sand paper and one cobalt do everything: text, drawings and solid shapes are all the same blue. The button is a cobalt block with sand-coloured type, and no black or second hue is used.",
+  "accentInk": "#ffffff",
+  "note": "Use the page ground for reading. Reserve the action colour for the primary action, links and focus.",
   "seenIn": [
    "aww-illoca"
   ]
@@ -835,19 +832,19 @@
    "retail",
    "studio"
   ],
-  "bg": "#e2e2e2",
-  "surface": "#d6d6d6",
-  "ink": "#7d0c14",
-  "muted": "#7a4a4e",
-  "accent": "#7d0c14",
-  "accentInk": "#e2e2e2",
+  "bg": "#fcfcfc",
+  "surface": "#cecece",
+  "ink": "#433938",
+  "muted": "#4a4a4a",
+  "accent": "#83060f",
+  "accentInk": "#ffffff",
   "fields": [
    {
     "bg": "#7d0c14",
     "ink": "#e2e2e2"
    }
   ],
-  "note": "Deep red text on grey paper holds most of the page, then pale grey text on a solid red field takes one long section and the footer. Photographs are chosen calm and low in colour so nothing breaks the pair (in full colour where the pictures carry the colour; greyscale only where section 0 deals black-and-white), and the button is a solid red block.",
+  "note": "Use the page ground for reading. Reserve the action colour for the primary action, links and focus.",
   "seenIn": [
    "opl-belgrade-architecture"
   ]
@@ -867,19 +864,19 @@
    "studio",
    "law"
   ],
-  "bg": "#ecebe7",
-  "surface": "#e1dfd9",
-  "ink": "#38450f",
-  "muted": "#5d683a",
-  "accent": "#38450f",
-  "accentInk": "#ecebe7",
+  "bg": "#fdfdfd",
+  "surface": "#d8d7d3",
+  "ink": "#3d4038",
+  "muted": "#4b4b4b",
+  "accent": "#3e5004",
+  "accentInk": "#ffffff",
   "fields": [
    {
     "bg": "#38450f",
     "ink": "#ecebe7"
    }
   ],
-  "note": "A bone page with every word, large or small, in one olive green; the footer inverts to a solid olive field with bone text. Photography supplies all other colour, and the button is the same olive, filled.",
+  "note": "Use the page ground for reading. Reserve the action colour for the primary action, links and focus.",
   "seenIn": [
    "aww-tengile-malamala-collection"
   ]
@@ -896,11 +893,11 @@
   ],
   "bg": "#3d0012",
   "surface": "#4d0519",
-  "ink": "#ff99d3",
-  "muted": "#c77aa0",
+  "ink": "#c6bcc1",
+  "muted": "#b6b6b6",
   "accent": "#ff99d3",
-  "accentInk": "#3d0012",
-  "note": "Deep burgundy is the ground for the whole page and bubblegum pink sets every word on it. The button and the active state of a control are solid pink with burgundy type; product photographs supply any other colour.",
+  "accentInk": "#000000",
+  "note": "Use the page ground for reading. Reserve the action colour for the primary action, links and focus.",
   "seenIn": [
    "opl-madie"
   ]
@@ -918,11 +915,11 @@
   ],
   "bg": "#133621",
   "surface": "#1a4429",
-  "ink": "#f4d96c",
-  "muted": "#b3a55e",
-  "accent": "#f4d96c",
-  "accentInk": "#133621",
-  "note": "Bottle green covers the page and warm gold sets all the type, with panels one step lighter than the ground. The button is solid gold with green text, and photographs are kept dark and warm so the pair is not disturbed.",
+  "ink": "#dcdacf",
+  "muted": "#d0d0d0",
+  "accent": "#f8db68",
+  "accentInk": "#000000",
+  "note": "Use the page ground for reading. Reserve the action colour for the primary action, links and focus.",
   "seenIn": [
    "aww-lacoste-ace-breaker"
   ]
@@ -938,11 +935,11 @@
    "game"
   ],
   "bg": "#0034eb",
-  "surface": "#002fd6",
+  "surface": "#002ac3",
   "ink": "#ffffff",
-  "muted": "#dfe4f2",
+  "muted": "#ffffff",
   "accent": "#e9e34a",
-  "accentInk": "#111111",
+  "accentInk": "#000000",
   "note": "One electric cobalt fills everything, with white and pale type; photographs keep their own colour and are shown large. A single yellow dot or button is the only other colour on the page.",
   "seenIn": [
    "opl-george-wood",
@@ -962,7 +959,7 @@
   "bg": "#e1ac10",
   "surface": "#cd9d0f",
   "ink": "#0b0b0b",
-  "muted": "#4d3d0a",
+  "muted": "#171717",
   "accent": "#24338f",
   "accentInk": "#ffffff",
   "note": "One warm mustard field for the whole page with black ink only. Royal blue is the single interruption, kept to a sliver along one edge or one small button.",
@@ -981,18 +978,18 @@
    "game"
   ],
   "bg": "#9c1220",
-  "surface": "#8a101c",
+  "surface": "#830115",
   "ink": "#ffffff",
-  "muted": "#f0b9bd",
+  "muted": "#ffffff",
   "accent": "#ffd9dc",
-  "accentInk": "#9c1220",
+  "accentInk": "#000000",
   "fields": [
    {
     "bg": "#2a2a2a",
     "ink": "#ffffff"
    }
   ],
-  "note": "A deep red field bookends or fills the page, with white type and pale pink secondary lines; work shown in between sits on flat charcoal so it keeps its own colours. The button is a pale pink block with red type.",
+  "note": "Deep red frames work on flat charcoal. White headings and neutral secondary text stay legible across both.",
   "seenIn": [
    "opl-marina-rachello",
    "opl-belgrade-architecture"
@@ -1009,15 +1006,15 @@
    "agency"
   ],
   "bg": "#ff87ab",
-  "surface": "#ff739d",
+  "surface": "#ea7498",
   "ink": "#0a0a0a",
-  "muted": "#6b1f3a",
+  "muted": "#0d0d0d",
   "accent": "#def915",
-  "accentInk": "#0a0a0a",
+  "accentInk": "#000000",
   "fields": [
    {
     "bg": "#0a0a0a",
-    "ink": "#ff87ab"
+    "ink": "#bbafb2"
    }
   ],
   "note": "A flat bubblegum pink field with black type from top to bottom. Fluorescent lime is the action colour only: the menu button, one highlighter swipe behind a word and the main button.",
@@ -1037,26 +1034,27 @@
    "agency"
   ],
   "bg": "#6bb4ee",
-  "surface": "#7dbdf0",
-  "ink": "#0e1822",
-  "muted": "#1b3d5c",
+  "surface": "#82c7ff",
+  "ink": "#12181d",
+  "muted": "#0e0e0e",
   "accent": "#ff5a1f",
-  "accentInk": "#0e1822",
+  "accentInk": "#000000",
   "fields": [
    {
     "bg": "#ffffff",
-    "ink": "#0e1822"
+    "ink": "#12181d"
    },
    {
     "bg": "#0e1822",
     "ink": "#ffffff"
    }
   ],
-  "note": "Sky blue sits behind everything, white cards lie on top of it, and navy handles all text and the footer. Orange is for buttons and one highlighted word, so orange against blue is the single clash on the page.",
+  "note": "Sky blue and white carry dark reading text. Orange marks the action.",
   "seenIn": [
    "opl-ohhmydesign",
    "opl-anidachi"
-  ]
+  ],
+  "headingInk": "#0e1822"
  },
  {
   "id": "orange-field-black",
@@ -1070,15 +1068,15 @@
    "consumer-product"
   ],
   "bg": "#ff7a1f",
-  "surface": "#ff8633",
-  "ink": "#050f16",
-  "muted": "#5a2306",
+  "surface": "#ff9c67",
+  "ink": "#080f13",
+  "muted": "#000000",
   "accent": "#050f16",
-  "accentInk": "#ff7a1f",
+  "accentInk": "#ffffff",
   "fields": [
    {
     "bg": "#ffffff",
-    "ink": "#050f16"
+    "ink": "#080f13"
    }
   ],
   "note": "Hot orange is the page: one flat field with blue-black type, flipping at a hard horizontal seam to a white section when the content needs a rest. The button is a solid block of the same blue-black with orange text, and every other colour comes from the objects shown.",
@@ -1100,18 +1098,18 @@
   ],
   "bg": "#472913",
   "surface": "#55321a",
-  "ink": "#e4e0cf",
-  "muted": "#b39f84",
-  "accent": "#525e1b",
-  "accentInk": "#e4e0cf",
+  "ink": "#e2e0d6",
+  "muted": "#d1d1d1",
+  "accent": "#d8f74b",
+  "accentInk": "#000000",
   "fields": [
    {
     "bg": "#c79a3e",
-    "ink": "#2b170a"
+    "ink": "#221b17"
    },
    {
     "bg": "#525e1b",
-    "ink": "#e4e0cf"
+    "ink": "#e2e0d6"
    }
   ],
   "note": "Tobacco brown fills the page with bone type, and photographs stay in browns and ochre. One olive block holds the main text or the button, and a single ochre band may break the brown once.",
@@ -1131,11 +1129,11 @@
    "consumer-product"
   ],
   "bg": "#e6e0d2",
-  "surface": "#dcd5c5",
+  "surface": "#d2ccbf",
   "ink": "#1a1a1a",
-  "muted": "#5f5b52",
+  "muted": "#3a3a3a",
   "accent": "#18bc42",
-  "accentInk": "#1a1a1a",
+  "accentInk": "#000000",
   "fields": [
    {
     "bg": "#ed4b44",
@@ -1158,7 +1156,7 @@
     "ink": "#1a1a1a"
    }
   ],
-  "note": "Each chapter takes one flat field in turn (coral red, near-black, bone, green, yellow) with black or bone type and no tints between them. Green doubles as the accent for the one button when the ground is bone or black.",
+  "note": "Each chapter takes one flat field in turn (coral red, near-black, bone, green, yellow) with black or bone type and no tints between them. Green doubles as the accent for the one button when the ground is bone or black. Four grounds a page at most (the expressive limit): the base and three of these fields.",
   "seenIn": [
    "aww-pp-neue-montreal"
   ]
@@ -1174,9 +1172,9 @@
    "devtool"
   ],
   "bg": "#ffffff",
-  "surface": "#f3f3f3",
+  "surface": "#ebebeb",
   "ink": "#0a0a0a",
-  "muted": "#6b6b6b",
+  "muted": "#4c4c4c",
   "accent": "#1f30e0",
   "accentInk": "#ffffff",
   "fields": [
@@ -1197,7 +1195,7 @@
     "ink": "#ffffff"
    }
   ],
-  "note": "Three flat poster colours each own whole sections: electric blue, red-orange and black, with white for the areas that show the product. No tints sit between them, and blue is the button colour on white.",
+  "note": "Three flat poster colours each own whole sections: electric blue, red-orange and black, with white for the areas that show the product. No tints sit between them, and blue is the button colour on white. Four grounds a page at most (the expressive limit): the base and three of these fields.",
   "seenIn": [
    "opl-juggle"
   ]
@@ -1215,7 +1213,7 @@
   "bg": "#191919",
   "surface": "#242424",
   "ink": "#ffffff",
-  "muted": "#9a9a9a",
+  "muted": "#b5b5b5",
   "accent": "#0c7866",
   "accentInk": "#ffffff",
   "fields": [
@@ -1236,7 +1234,7 @@
     "ink": "#111111"
    }
   ],
-  "note": "A charcoal ground holds flat poster primaries assigned to whole panels: red, blue, teal green and yellow, each placed against a different one. Type is white, or black on yellow; teal green is the button colour on charcoal.",
+  "note": "A charcoal ground holds flat poster primaries assigned to whole panels: red, blue, teal green and yellow, each placed against a different one. Type is white, or black on yellow; teal green is the button colour on charcoal. Four grounds a page at most (the expressive limit): the base and three of these fields.",
   "seenIn": [
    "aww-mosbys-files"
   ]
@@ -1252,11 +1250,11 @@
    "game"
   ],
   "bg": "#1423b8",
-  "surface": "#1220a6",
+  "surface": "#0e00a1",
   "ink": "#ffffff",
-  "muted": "#e4e2d6",
+  "muted": "#e6e6e6",
   "accent": "#1fc27a",
-  "accentInk": "#0a0a0a",
+  "accentInk": "#000000",
   "fields": [
    {
     "bg": "#1423b8",
@@ -1275,7 +1273,7 @@
     "ink": "#000000"
    }
   ],
-  "note": "Each section is one flat field in sequence: ultramarine, black, yellow, then ultramarine again, with white type on blue and black, and black type on yellow. Green is the only small accent and never grows larger than a button.",
+  "note": "Each section is one flat field in sequence: ultramarine, black, yellow, then ultramarine again, with white type on blue and black, and black type on yellow. Green is the only small accent and never grows larger than a button. Four grounds a page at most (the expressive limit): the base and three of these fields.",
   "seenIn": [
    "aww-warm-fuzzy",
    "aww-px-push"
@@ -1292,11 +1290,11 @@
    "game"
   ],
   "bg": "#ffd249",
-  "surface": "#f5c63c",
+  "surface": "#ebbe2e",
   "ink": "#0a0a0a",
-  "muted": "#5e4a0a",
+  "muted": "#343434",
   "accent": "#f53fd6",
-  "accentInk": "#0a0a0a",
+  "accentInk": "#000000",
   "fields": [
    {
     "bg": "#ffd249",
@@ -1319,7 +1317,7 @@
     "ink": "#0a0a0a"
    }
   ],
-  "note": "Each section owns one flat candy colour: yellow first, then white, pink, cyan and orange, with all type in black. Magenta is kept for buttons alone.",
+  "note": "Each section owns one flat candy colour: yellow first, then white, pink, cyan and orange, with all type in black. Magenta is kept for buttons alone. Four grounds a page at most (the expressive limit): the base and three of these fields.",
   "seenIn": [
    "aww-aardvark-book-club"
   ]
@@ -1335,9 +1333,9 @@
    "agency"
   ],
   "bg": "#ff8126",
-  "surface": "#ff8d3a",
+  "surface": "#ffa26b",
   "ink": "#111111",
-  "muted": "#5c2a05",
+  "muted": "#000000",
   "accent": "#de194b",
   "accentInk": "#ffffff",
   "fields": [
@@ -1358,7 +1356,7 @@
     "ink": "#f2f2f2"
    }
   ],
-  "note": "The page ground changes as you read: orange first, then sky blue, then acid lime at the end, with one near-black band between; type stays black on all three colours. Crimson is one small button per field.",
+  "note": "The page ground changes as you read: orange first, then sky blue, then acid lime at the end, with one near-black band between; type stays black on all three colours. Crimson is one small button per field. Four grounds a page at most (the expressive limit): the base and three of these fields.",
   "seenIn": [
    "opl-the-new-industrials",
    "opl-anidachi"
@@ -1375,9 +1373,9 @@
    "restaurant"
   ],
   "bg": "#e2dccf",
-  "surface": "#d7d0c1",
-  "ink": "#2a1110",
-  "muted": "#6b524c",
+  "surface": "#cec9bc",
+  "ink": "#201716",
+  "muted": "#383838",
   "accent": "#4a6f84",
   "accentInk": "#ffffff",
   "fields": [
@@ -1391,7 +1389,7 @@
    },
    {
     "bg": "#e0a912",
-    "ink": "#2a1110"
+    "ink": "#201716"
    },
    {
     "bg": "#4a6f84",
@@ -1399,10 +1397,10 @@
    },
    {
     "bg": "#e2dccf",
-    "ink": "#2a1110"
+    "ink": "#201716"
    }
   ],
-  "note": "Post red and bone alternate as full section fields, with red holding the opening and the close. Mustard, slate blue and maroon are kept for whole card frames, and slate blue also fills the one button.",
+  "note": "Post red and bone alternate as full section fields, with red holding the opening and the close. Mustard, slate blue and maroon are kept for whole card frames, and slate blue also fills the one button. Four grounds a page at most (the expressive limit): the base and three of these fields.",
   "seenIn": [
    "opl-locker-land"
   ]
@@ -1418,9 +1416,9 @@
    "saas"
   ],
   "bg": "#ffffff",
-  "surface": "#f5f5f5",
+  "surface": "#ebebeb",
   "ink": "#000000",
-  "muted": "#666666",
+  "muted": "#4c4c4c",
   "accent": "#a7ff9c",
   "accentInk": "#000000",
   "fields": [
@@ -1441,7 +1439,7 @@
     "ink": "#ffffff"
    }
   ],
-  "note": "Black on white to start, then whole sections flood with flat mid-grey, acid mint and orange in turn. Photographs inside a flooded section keep the treatment section 0 deals (black-and-white only where it deals that), and mint is also the button colour on white and black.",
+  "note": "Black on white to start, then whole sections flood with flat mid-grey, acid mint and orange in turn. Photographs inside a flooded section keep the treatment section 0 deals (black-and-white only where it deals that), and mint is also the button colour on white and black. Four grounds a page at most (the expressive limit): the base and three of these fields.",
   "seenIn": [
    "aww-paul-kalkbrenner"
   ]
@@ -1457,9 +1455,9 @@
    "fintech"
   ],
   "bg": "#ffffff",
-  "surface": "#f6f6f6",
+  "surface": "#ebebeb",
   "ink": "#000000",
-  "muted": "#5f5f5f",
+  "muted": "#4c4c4c",
   "accent": "#fe7141",
   "accentInk": "#000000",
   "fields": [
@@ -1480,7 +1478,7 @@
     "ink": "#f4f4f4"
    }
   ],
-  "note": "A white base with flat blocks of orange, sage, acid yellow and black assigned to whole modules: figure tiles, quote panels and chapter bands. Text is black on every colour and off-white on black, and orange is also the button colour.",
+  "note": "A white base with flat blocks of orange, sage, acid yellow and black assigned to whole modules: figure tiles, quote panels and chapter bands. Text is black on every colour and off-white on black, and orange is also the button colour. Four grounds a page at most (the expressive limit): the base and three of these fields.",
   "seenIn": [
    "aww-ai-in-design-report-2026"
   ]
@@ -1497,11 +1495,11 @@
    "consumer-product",
    "studio"
   ],
-  "bg": "#f7f7f5",
-  "surface": "#ebebe8",
+  "bg": "#ffffff",
+  "surface": "#e3e3e1",
   "ink": "#000000",
-  "muted": "#666662",
-  "accent": "#d0106f",
+  "muted": "#4c4c4c",
+  "accent": "#d10a6d",
   "accentInk": "#ffffff",
   "fields": [
    {
@@ -1521,7 +1519,7 @@
     "ink": "#000000"
    }
   ],
-  "note": "Neutral paper ground and black type, with each card or tile given its own flat pastel (sky, lime, amber or cyan), never two alike side by side. Magenta is reserved for the logo, the email address and text links.",
+  "note": "Use the page ground for reading. Reserve the action colour for the primary action, links and focus.",
   "seenIn": [
    "opl-medium-rare"
   ]
@@ -1538,11 +1536,11 @@
    "bakery",
    "retail"
   ],
-  "bg": "#f8f8f8",
-  "surface": "#eeeeee",
+  "bg": "#fcfcfc",
+  "surface": "#e4e4e4",
   "ink": "#0a0a0a",
-  "muted": "#6a6a6a",
-  "accent": "#1f6b3a",
+  "muted": "#4a4a4a",
+  "accent": "#068433",
   "accentInk": "#ffffff",
   "fields": [
    {
@@ -1558,7 +1556,7 @@
     "ink": "#0a0a0a"
    }
   ],
-  "note": "Near-white base with black type; mint and pink are the only two colours and each stands for one side of the product. They first appear as small circles, then as full-screen section fields, and deep green is used only for the button.",
+  "note": "Use the page ground for reading. Reserve the action colour for the primary action, links and focus.",
   "seenIn": [
    "opl-tara"
   ]
@@ -1575,11 +1573,11 @@
    "consumer-product",
    "ai"
   ],
-  "bg": "#c3d7e5",
-  "surface": "#d0e0eb",
+  "bg": "#fdfdfd",
+  "surface": "#d6ebf9",
   "ink": "#141414",
-  "muted": "#4a5068",
-  "accent": "#0f5257",
+  "muted": "#4b4b4b",
+  "accent": "#055b61",
   "accentInk": "#ffffff",
   "fields": [
    {
@@ -1603,7 +1601,7 @@
     "ink": "#141414"
    }
   ],
-  "note": "One flat pastel is the whole background and it swaps per project or chapter: pale sky, pink, sand, sage, peach. Type and one solid box stay near-black on all five, and dark teal is only for the button.",
+  "note": "Use the page ground for reading. Reserve the action colour for the primary action, links and focus.",
   "seenIn": [
    "opl-belen-jones"
   ]
@@ -1621,12 +1619,12 @@
    "agency",
    "consumer-product"
   ],
-  "bg": "#a6b3bc",
-  "surface": "#b2bdc5",
+  "bg": "#ffffff",
+  "surface": "#b9c6cf",
   "ink": "#1c1c1c",
-  "muted": "#38424a",
-  "accent": "#2c3620",
-  "accentInk": "#e3e2da",
+  "muted": "#4c4c4c",
+  "accent": "#2f5204",
+  "accentInk": "#ffffff",
   "fields": [
    {
     "bg": "#a6b3bc",
@@ -1645,7 +1643,7 @@
     "ink": "#e3e2da"
    }
   ],
-  "note": "Slate blue-grey, sage and blush share the page as soft flat blocks, one per chapter or menu tile, with dark type; one deep olive block anchors the close with pale type. Olive is also the button colour, and photographs of sea and sky do the rest.",
+  "note": "Use the page ground for reading. Reserve the action colour for the primary action, links and focus.",
   "seenIn": [
    "aww-seasats",
    "opl-nia-creative"
@@ -1662,10 +1660,10 @@
    "ai"
   ],
   "bg": "#000000",
-  "surface": "#0d0d0d",
+  "surface": "#010101",
   "ink": "#ffffff",
-  "muted": "#999999",
-  "accent": "#93f1f7",
+  "muted": "#a6a6a6",
+  "accent": "#90f3fa",
   "accentInk": "#000000",
   "fields": [
    {
@@ -1689,7 +1687,7 @@
     "ink": "#000000"
    }
   ],
-  "note": "Black ground and dark photographs take nearly all of the surface. The only flat colour is a solid block behind each title, which takes a new candy pastel per project (mint, cyan, lemon, orange, sky); cyan is the default for the button.",
+  "note": "Use the page ground for reading. Reserve the action colour for the primary action, links and focus.",
   "seenIn": [
    "aww-glitch-grit"
   ]
@@ -1705,11 +1703,11 @@
    "agency",
    "studio"
   ],
-  "bg": "#cbe4f2",
-  "surface": "#bcdcee",
+  "bg": "#fdfdfd",
+  "surface": "#b8d0de",
   "ink": "#0a0a0a",
-  "muted": "#44606e",
-  "accent": "#b0298f",
+  "muted": "#4b4b4b",
+  "accent": "#cf0a9f",
   "accentInk": "#ffffff",
   "fields": [
    {
@@ -1729,7 +1727,7 @@
     "ink": "#f2f2f2"
    }
   ],
-  "note": "Sky blue and sand yellow are the constant ground, each holding whole sections, with black text throughout. Saturated colour arrives only as small solid objects, and magenta is kept for the contact card and its button.",
+  "note": "Use the page ground for reading. Reserve the action colour for the primary action, links and focus.",
   "seenIn": [
    "opl-applied-imagination"
   ]
@@ -1744,11 +1742,11 @@
    "hardware",
    "consumer-product"
   ],
-  "bg": "#a8a8aa",
-  "surface": "#b4b4b6",
+  "bg": "#ffffff",
+  "surface": "#bbbbbd",
   "ink": "#0e0e0e",
-  "muted": "#3a3a3c",
-  "accent": "#1f5c49",
+  "muted": "#4c4c4c",
+  "accent": "#067553",
   "accentInk": "#ffffff",
   "fields": [
    {
@@ -1756,7 +1754,7 @@
     "ink": "#ffffff"
    }
   ],
-  "note": "One mid grey serves as both page and studio backdrop, so the photographed object seems to stand on the page itself; type is black and one black band comes late. Colour comes only from the product, and racing green is for the single button.",
+  "note": "Use the page ground for reading. Reserve the action colour for the primary action, links and focus.",
   "seenIn": [
    "aww-longbow",
    "aww-l-i-s-a"
@@ -1776,19 +1774,17 @@
   "bg": "#2b2216",
   "surface": "#382d1e",
   "ink": "#e4e2da",
-  "muted": "#a39a8b",
-  "accent": "#bda38b",
-  "accentInk": "#2b2216",
+  "muted": "#c0c0c0",
+  "accent": "#f7a151",
+  "accentInk": "#000000",
   "fields": [
    {
     "bg": "#bda38b",
     "ink": "#1c150d"
    }
   ],
-  "note": "Dark walnut holds the opening and the close with bone type, and the middle of the page may turn to flat tan around honey-lit photographs. There is no bright accent: tan is the fill for the one button on walnut.",
-  "seenIn": [
-   "opl-the-deep-end"
-  ]
+  "note": "Use the page ground for reading. Reserve the action colour for the primary action, links and focus.",
+  "seenIn": []
  },
  {
   "id": "warm-paper-walnut",
@@ -1800,18 +1796,15 @@
   "trades": [
    "cafe",
    "bakery",
-   "hotel",
-   "wedding",
-   "studio",
-   "retail"
+   "hotel"
   ],
   "bg": "#f7f3ec",
-  "surface": "#ede6da",
+  "surface": "#e3dfd8",
   "ink": "#2a2622",
-  "muted": "#665e55",
+  "muted": "#464646",
   "accent": "#7a4a2c",
   "accentInk": "#ffffff",
-  "note": "Warm off-white holds the page with brown-black type and one darker paper step for the visit panel and the goods cards. Walnut brown is the one button, the focus ring and the links; photographs carry the rest of the colour."
+  "note": "Use the page ground for reading. Reserve the action colour for the primary action, links and focus."
  },
  {
   "id": "flour-terracotta",
@@ -1824,16 +1817,15 @@
    "bakery",
    "cafe",
    "restaurant",
-   "retail",
    "workshop"
   ],
-  "bg": "#f6f1e7",
+  "bg": "#f7f2e9",
   "surface": "#ebe3d4",
   "ink": "#2b241e",
-  "muted": "#6a5f54",
+  "muted": "#454545",
   "accent": "#a3472b",
   "accentInk": "#ffffff",
-  "note": "A flour-white ground with warm brown-black type and a sand step for panels. Terracotta red is the main button and the brand band, never a second fill; the photographs of ovens, tiles and bread bring the warmth."
+  "note": "Use the page ground for reading. Reserve the action colour for the primary action, links and focus."
  },
  {
   "id": "linen-harbour",
@@ -1848,13 +1840,13 @@
    "cafe",
    "clinic"
   ],
-  "bg": "#f3f1ec",
+  "bg": "#fcfcfc",
   "surface": "#e6e2d9",
-  "ink": "#1d2530",
-  "muted": "#5a6270",
-  "accent": "#2c5877",
+  "ink": "#20252b",
+  "muted": "#4a4a4a",
+  "accent": "#075e9c",
   "accentInk": "#ffffff",
-  "note": "Linen white with blue-black type and one greyer linen step for the booking form and the room cards. A muted harbour blue is the one button and the brand band; nothing else is tinted."
+  "note": "Use the page ground for reading. Reserve the action colour for the primary action, links and focus."
  },
  {
   "id": "limewash-ochre",
@@ -1866,17 +1858,16 @@
   "trades": [
    "bakery",
    "hotel",
-   "studio",
    "workshop",
    "restaurant"
   ],
-  "bg": "#f4efe5",
+  "bg": "#f6f2ea",
   "surface": "#e7dfcf",
   "ink": "#29251e",
-  "muted": "#675e51",
+  "muted": "#454545",
   "accent": "#8c6418",
   "accentInk": "#ffffff",
-  "note": "A limewashed off-white with near-black brown type and a straw step for panels. Ochre is the button and the focus ring, darkened so its white label reads; the ground stays quiet under warm photographs."
+  "note": "Use the page ground for reading. Reserve the action colour for the primary action, links and focus."
  },
  {
   "id": "clay-pine",
@@ -1889,16 +1880,15 @@
    "wellness",
    "hotel",
    "cafe",
-   "workshop",
-   "studio"
+   "workshop"
   ],
-  "bg": "#efe9e0",
+  "bg": "#f6f2ed",
   "surface": "#e2d9cb",
   "ink": "#22261f",
-  "muted": "#5f6158",
+  "muted": "#454545",
   "accent": "#2e5b44",
   "accentInk": "#ffffff",
-  "note": "Pale clay holds the page with green-black type and a darker clay step for panels. Pine green is the one button and may fill the brand band at the close; wood, stone and plants in the photographs match it."
+  "note": "Use the page ground for reading. Reserve the action colour for the primary action, links and focus."
  },
  {
   "id": "chalk-tomato",
@@ -1913,13 +1903,13 @@
    "retail",
    "bakery"
   ],
-  "bg": "#f8f5ef",
+  "bg": "#fcfcfc",
   "surface": "#ede7dc",
   "ink": "#1f1b18",
-  "muted": "#645c54",
-  "accent": "#b8381f",
+  "muted": "#4a4a4a",
+  "accent": "#cd2a0a",
   "accentInk": "#ffffff",
-  "note": "Chalk white with near-black type and one warm step for the menu panel. Tomato red is the order button and the brand band and appears nowhere else; the menu stays black type on the ground."
+  "note": "Use the page ground for reading. Reserve the action colour for the primary action, links and focus."
  },
  {
   "id": "plaster-rose",
@@ -1934,13 +1924,13 @@
    "wellness",
    "studio"
   ],
-  "bg": "#f6f0eb",
+  "bg": "#fdfdfd",
   "surface": "#ebe0d9",
   "ink": "#2c2325",
-  "muted": "#6a5d5e",
-  "accent": "#9a3c4c",
+  "muted": "#4b4b4b",
+  "accent": "#cc0a2b",
   "accentInk": "#ffffff",
-  "note": "Pale plaster with warm near-black type and a pinker plaster step for panels. A deep rose is the one button and the brand band; flowers and fabric in the photographs carry the softer colour."
+  "note": "Use the page ground for reading. Reserve the action colour for the primary action, links and focus."
  },
  {
   "id": "steel-orange",
@@ -1955,12 +1945,12 @@
    "retail",
    "consumer-product"
   ],
-  "bg": "#eeeeeb",
-  "surface": "#e1e1dd",
+  "bg": "#ffffff",
+  "surface": "#dadad7",
   "ink": "#1c1d1f",
-  "muted": "#5c5e62",
-  "accent": "#c2501b",
-  "accentInk": "#ffffff",
-  "note": "Light steel grey with graphite type and one darker grey step for panels and the price rows. Workshop orange is the one button and the focus ring; tools and bikes in the photographs bring their own colour."
+  "muted": "#4c4c4c",
+  "accent": "#d1490a",
+  "accentInk": "#000000",
+  "note": "Use the page ground for reading. Reserve the action colour for the primary action, links and focus."
  }
 ]

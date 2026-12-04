@@ -1,0 +1,80 @@
+{
+  "tempers": ["lively", "loud"],
+  "kinds": ["service", "tech", "software", "gaming"],
+  "id": "wordmark-under-strain",
+  "name": "Wordmark under strain",
+  "family": "type-choreography",
+  "classic": 1,
+  "look": "A closing word compresses and settles above its action. The complete word and working button stand from the first frame.",
+  "fits": [
+    "close"
+  ],
+  "types": [
+    "product",
+    "tech",
+    "software",
+    "gaming"
+  ],
+  "tones": [
+    "playful",
+    "editorial"
+  ],
+  "intensity": "bold",
+  "webgl": 0,
+  "trigger": "scroll",
+  "hold": 1,
+  "restH": 1,
+  "cost": "low",
+  "reduced": "The finished composition: the markup as the page writes it, nothing moving.",
+  "phone": "The word fits the phone width, the action stays underneath and the meta row wraps.",
+  "maxPerPage": 1,
+  "weight": 0,
+  "retired": "Available by explicit request only.",
+  "place": "At the end of the page, as the call to action; the footer after it keeps the same ground. Once per page. For a loud brand only (a band, a race or a sports brand, a studio that shouts): never deal it to a calm house, a guesthouse, a craft or a care practice, where the strain reads as a broken word. At rest the word reads whole.",
+  "content": "One closing word of four to eight letters, a two- or three-word action, a short offer and real contact details. Use a heavy display face with at least 7:1 ink contrast.",
+  "options": "Hold 1, phoneHold 1. Echo is off by default. Squash up to 0.15. The closing button stays in place.",
+  "roles": [
+    "cta",
+    "contact"
+  ],
+  "position": "closing",
+  "sectors": [
+    "music",
+    "event",
+    "fashion",
+    "agency",
+    "studio-portfolio"
+  ],
+  "needs": {
+    "list": [
+      "pictures:0"
+    ],
+    "content": "One closing word of four to eight letters, a two- or three-word action, a short offer and real contact details. Use a heavy display face with at least 7:1 ink contrast.",
+    "carry": [
+      "words"
+    ]
+  },
+  "never": "never deal it to a calm house, a guesthouse, a craft or a care practice, where the strain reads as a broken word.",
+  "avoidWith": [],
+  "avoidMoments": [],
+  "states": {
+    "start": {
+      "p": 0.02,
+      "wait": 500
+    },
+    "middle": {
+      "p": 0.5,
+      "wait": 500
+    },
+    "end": {
+      "p": 0.98,
+      "wait": 600
+    }
+  },
+  "load": "<link rel=\"stylesheet\" href=\"assets/scenes/scenes.css\"><link rel=\"stylesheet\" href=\"assets/scenes/wordmark-under-strain/scene.css\"> in <head>; <section class=\"sc scene\" data-big-scene=\"wordmark-under-strain\" data-big-scene-opts='{…}'><div class=\"scene-stage\">…</div></section> as in demo.html; the loader runs it on the classic stage (GSAP 3.15.0 from cdn.jsdelivr.net, loaded once)",
+  "oldTones": [
+    "bold",
+    "playful"
+  ],
+  "demoted": true
+}

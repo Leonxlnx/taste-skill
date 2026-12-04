@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en" data-radius="soft">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Craft pair: A place: a ship at its quay</title>
+<!-- The kit's tokens. Everything else on this page is inline: the shell first, then the pair's own styles. -->
+<link rel="stylesheet" href="../../system.css">
+<style>
+/* ---- the page around a pair (the same in every pair file) ---- */
+body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
+.craft-page { max-width: 1360px; margin: 0 auto; padding: 40px 40px 96px; font-family: var(--font-text); }
+.craft-back, .craft-file { font-size: 14px; color: var(--p-muted, #4c4c4c); margin: 0 0 32px; }
+.craft-intro { max-width: 760px; margin-bottom: 72px; }
+.craft-intro h1 { font-size: 48px; line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 16px; }
+.craft-toc { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 24px; font-size: 14px; }
+.craft-pair { margin-bottom: 24px; }
+.craft-pair + .craft-file { margin-bottom: 96px; }
+.craft-head { max-width: 760px; margin-bottom: 28px; }
+.craft-head :is(h1, h2) { font-size: 32px; line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 8px; font-weight: 600; }
+.craft-head p { font-size: 16px; line-height: 1.5; color: var(--p-muted, #4c4c4c); margin: 0; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.pair[data-layout="stack"] { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+.pair figure { margin: 0; min-width: 0; }
+.pair .stage { position: relative; overflow: hidden; border-radius: 16px; }
+.pair .stage > svg { display: block; width: 100%; height: auto; }
+.pair figcaption { font-size: 14px; line-height: 1.45; color: var(--p-muted, #4c4c4c); margin-top: 12px; max-width: 60ch; }
+.pair figcaption b { color: var(--p-ink, #111); font-weight: 600; }
+.moves { margin-top: 36px; border-top: 1px solid color-mix(in oklab, var(--p-ink, #111) 12%, transparent); padding-top: 20px; }
+.moves h3 { font-size: 16px; font-weight: 600; margin: 0 0 14px; }
+.moves ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 32px; counter-reset: move; }
+.moves li { font-size: 14px; line-height: 1.5; color: var(--p-muted, #4c4c4c); counter-increment: move; }
+.moves li b { display: block; color: var(--p-ink, #111); font-weight: 600; }
+.moves li b::before { content: counter(move) ". "; font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) {
+  .craft-page { padding: 24px 16px 64px; }
+  .pair, .moves ol { grid-template-columns: minmax(0, 1fr); }
+  .craft-intro h1 { font-size: 34px; }
+}
+</style>
+<style>
+/* ---- this pair ---- */
+[data-pair="quay"] .crude .stage { background: #0e1420; color: #c9d3df; --accent: #4a90c8; --surface: #131b29; aspect-ratio: 640 / 520; display: grid; align-content: center; }
+[data-pair="quay"] .finished .stage { background: #0a1424; }
+</style>
+</head>
+<body>
+<main class="craft-page">
+  <p class="craft-back"><a href="../index.html">All pairs</a> · moves named as in <a href="../../../references/craft.md">references/craft.md</a></p>
+<article class="craft-pair" data-pair="quay" id="quay">
+  <header class="craft-head">
+    <h1>A place: a ship at its quay</h1>
+    <p>A port call on one timeline needs a picture of the thing itself: a container ship alongside quay B2. The crude one is an outline of a hull with 28 identical rectangles. The finished one is a scene in six layers at dusk, in five colours, with the crane in front of the ship and the frame cutting both.</p>
+  </header>
+  <div class="pair" data-layout="side">
+    <figure class="crude">
+      <div class="stage">
+<svg viewBox="0 0 640 172" role="img" aria-label="Crude: the outline of a ship with rows of identical boxes above a hatched line">
+  <defs><pattern id="quayc-piles" width="20" height="10" patternUnits="userSpaceOnUse"><path d="M0 10l10-10" stroke="currentColor" opacity=".25"/></pattern></defs>
+  <path d="M5 130H635v25H5z" fill="url(#quayc-piles)"/><path d="M5 129H635" stroke="currentColor"/>
+  <g stroke="var(--accent)" fill="var(--surface)">
+    <path d="M93 53Q128 30 156 30H522l20 15v48l-20 15H156Q126 108 93 86L74 70z"/>
+    <g opacity=".72"><rect x="150" y="44" width="18" height="22"/><rect x="173" y="44" width="18" height="22"/><rect x="196" y="44" width="18" height="22"/><rect x="219" y="44" width="18" height="22"/><rect x="242" y="44" width="18" height="22"/><rect x="265" y="44" width="18" height="22"/><rect x="288" y="44" width="18" height="22"/><rect x="311" y="44" width="18" height="22"/><rect x="334" y="44" width="18" height="22"/><rect x="357" y="44" width="18" height="22"/><rect x="380" y="44" width="18" height="22"/><rect x="403" y="44" width="18" height="22"/><rect x="426" y="44" width="18" height="22"/><rect x="449" y="44" width="18" height="22"/><rect x="150" y="72" width="18" height="22"/><rect x="173" y="72" width="18" height="22"/><rect x="196" y="72" width="18" height="22"/><rect x="219" y="72" width="18" height="22"/><rect x="242" y="72" width="18" height="22"/><rect x="265" y="72" width="18" height="22"/><rect x="288" y="72" width="18" height="22"/><rect x="311" y="72" width="18" height="22"/><rect x="334" y="72" width="18" height="22"/><rect x="357" y="72" width="18" height="22"/><rect x="380" y="72" width="18" height="22"/><rect x="403" y="72" width="18" height="22"/><rect x="426" y="72" width="18" height="22"/><rect x="449" y="72" width="18" height="22"/></g>
+    <rect x="484" y="40" width="26" height="58"/>
+  </g>
+</svg>
+      </div>
+      <figcaption><b>As built.</b> The berth drawing of a test page for a port logistics tool (round 7): 640 x 172, one 1 px outline colour, no fill, no water, no light, the ship a quarter of the frame's width on the page.</figcaption>
+    </figure>
+    <figure class="finished">
+      <div class="stage">
+<svg viewBox="0 0 640 520" role="img" aria-label="Finished: a container ship alongside a quay at dusk, a gantry crane lowering a container, lamps lit">
+  <defs>
+    <!-- PALETTE OF FIVE, from the page's tokens: night navy, slate blue, steel, the accent blue, one warm lamp colour. Every other tone is a tint of these. -->
+    <linearGradient id="quay-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1424"/><stop offset=".45" stop-color="#16304c"/><stop offset=".78" stop-color="#3a6385"/><stop offset=".93" stop-color="#c98f5c"/><stop offset="1" stop-color="#f2b25c"/></linearGradient>
+    <radialGradient id="quay-sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".9"/><stop offset=".35" stop-color="#f2b25c" stop-opacity=".4"/><stop offset="1" stop-color="#f2b25c" stop-opacity="0"/></radialGradient>
+    <linearGradient id="quay-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a7f9c"/><stop offset=".25" stop-color="#1f4263"/><stop offset="1" stop-color="#0d2036"/></linearGradient>
+    <linearGradient id="quay-hull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27425f"/><stop offset=".5" stop-color="#162a44"/><stop offset="1" stop-color="#0d1c30"/></linearGradient>
+    <linearGradient id="quay-house" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e6edf3"/><stop offset=".7" stop-color="#b7c6d4"/><stop offset="1" stop-color="#7f97ad"/></linearGradient>
+    <linearGradient id="quay-slab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b6884"/><stop offset="1" stop-color="#2a4460"/></linearGradient>
+    <linearGradient id="quay-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#13243a"/><stop offset="1" stop-color="#070e1a"/></linearGradient>
+    <radialGradient id="quay-lamp" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".55"/><stop offset=".5" stop-color="#f2b25c" stop-opacity=".12"/><stop offset="1" stop-color="#f2b25c" stop-opacity="0"/></radialGradient>
+    <linearGradient id="quay-haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fa3c2" stop-opacity="0"/><stop offset="1" stop-color="#7fa3c2" stop-opacity=".38"/></linearGradient>
+    <filter id="quay-glow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="4"/></filter>
+    <!-- one container: a 42 x 20 box. The colour comes from the use; ribs, top light and lower shade are the same on every box. -->
+    <g id="quay-box"><rect width="42" height="19.500"/><path d="M4 2v15.500M8 2v15.500M12 2v15.500M16 2v15.500M20 2v15.500M26 2v15.500M30 2v15.500M34 2v15.500M38 2v15.500" stroke="#0a1424" stroke-opacity=".22" stroke-width="1"/><rect width="42" height="2" fill="#fff" fill-opacity=".22"/><rect y="15" width="42" height="4.500" fill="#0a1424" fill-opacity=".25"/><path d="M22 1v17.500" stroke="#0a1424" stroke-opacity=".45" stroke-width="1"/></g>
+    <g id="quay-bollard"><path d="M-9 0h18l-3-10q6-2 6-6t-12-4-12 4 6 6z" fill="#0a1424"/><path d="M-9 -14q9-5 16-1" fill="none" stroke="#5aa9e6" stroke-opacity=".6" stroke-width="1"/></g>
+    <g id="quay-fender"><circle r="11" fill="#060b14"/><circle r="11" fill="none" stroke="#3a5674" stroke-opacity=".7" stroke-width="1"/><circle r="4.500" fill="#13243a"/></g>
+  </defs>
+
+  <!-- LAYER 1: sky, with the last light at the horizon -->
+  <rect width="640" height="520" fill="url(#quay-sky)" />
+  <rect y="306" width="640" height="214" fill="#0d2036"/>
+  <!-- haze above the horizon: the air between here and the far shore -->
+  <rect y="236" width="640" height="70" fill="url(#quay-haze)"/>
+  <circle cx="548" cy="300" r="120" fill="url(#quay-sun)"/>
+  <g fill="#dfe7ee"><circle cx="60" cy="40" r="1" opacity=".7"/><circle cx="180" cy="74" r=".8" opacity=".5"/><circle cx="290" cy="30" r="1.100" opacity=".8"/><circle cx="470" cy="52" r=".8" opacity=".6"/><circle cx="590" cy="90" r="1" opacity=".5"/><circle cx="120" cy="128" r=".7" opacity=".4"/><circle cx="520" cy="150" r=".7" opacity=".4"/></g>
+  <g fill="#3a6385" opacity=".5"><path d="M380 214q60-10 130-4t150-6v10q-90 8-150 4t-130 6z"/><path d="M-10 250q80-8 150-2t120-4v7q-60 6-120 3t-150 4z" opacity=".7"/></g>
+
+  <!-- LAYER 2: the far shore. Atmospheric depth: it is the lightest and least detailed silhouette. -->
+  <g fill="#4a7090">
+    <path d="M440 306V296h18v-6h10v6h30v-10h6v10h40v-4h14v4h30v-12h8v12h44v10z"/>
+    <path d="M500 296V262h2v34zM492 266h40v2h-40zM592 296V254h2v42zM584 258h56v2h-56z"/>
+  </g>
+  <g fill="#ffd9a0"><circle cx="470" cy="294" r="1.200"/><circle cx="528" cy="290" r="1"/><circle cx="566" cy="293" r="1.200"/><circle cx="622" cy="288" r="1"/></g>
+
+  <!-- LAYER 3: water beyond the bow, with the horizon's light broken on it -->
+  <rect x="470" y="306" width="170" height="114" fill="url(#quay-water)"/>
+  <g stroke="#f2b25c" stroke-linecap="round" opacity=".7"><path d="M532 312h44" stroke-width="2"/><path d="M546 320h30" stroke-width="1.500" opacity=".7"/><path d="M526 330h50" stroke-width="1.500" opacity=".5"/><path d="M552 342h22" stroke-width="1" opacity=".4"/><path d="M536 356h34" stroke-width="1" opacity=".3"/></g>
+  <g stroke="#5aa9e6" stroke-opacity=".3" stroke-width="1"><path d="M590 336h36M600 364h30M560 384h44M610 400h24"/></g>
+
+  <!-- LAYER 4: the ship. Hull first, then house, funnel and cargo. The frame cuts the stern. -->
+  <g>
+    <!-- funnel and mast behind the house -->
+    <path d="M96 330V246l22-6v90z" fill="#162a44"/><rect x="96" y="262" width="22" height="9" fill="#5aa9e6"/>
+    <path d="M50 196V150M38 168h24M44 158h12" stroke="#8fa5ba" stroke-width="2" fill="none"/>
+    <circle cx="50" cy="148" r="5" fill="#ff6b5a" opacity=".5" filter="url(#quay-glow)"/><circle cx="50" cy="148" r="1.800" fill="#ff8f7a"/>
+    <!-- the house: the one bright mass on the ship, lit from the left -->
+    <path d="M-10 330V214h12v-18h84v18h10v116z" fill="url(#quay-house)"/>
+    <path d="M-10 214h106M-10 240h106M-10 260h106M-10 280h106M-10 300h106" stroke="#5d7f9c" stroke-opacity=".5" stroke-width="1"/>
+    <rect x="6" y="200" width="76" height="9" rx="1" fill="#16304c"/><rect x="6" y="200" width="76" height="3" fill="#5aa9e6" opacity=".5"/>
+    <g fill="#f2b25c"><rect x="24" y="230" width="7" height="5" rx="1"/><rect x="36" y="230" width="7" height="5" rx="1"/><rect x="48" y="230" width="7" height="5" rx="1"/><rect x="60" y="230" width="7" height="5" rx="1"/><rect x="72" y="230" width="7" height="5" rx="1"/><rect x="24" y="250" width="7" height="5" rx="1"/><rect x="36" y="250" width="7" height="5" rx="1"/><rect x="48" y="250" width="7" height="5" rx="1"/><rect x="60" y="250" width="7" height="5" rx="1"/><rect x="72" y="250" width="7" height="5" rx="1"/><rect x="24" y="270" width="7" height="5" rx="1"/><rect x="36" y="270" width="7" height="5" rx="1"/><rect x="60" y="270" width="7" height="5" rx="1"/><rect x="72" y="270" width="7" height="5" rx="1"/><rect x="36" y="290" width="7" height="5" rx="1"/><rect x="48" y="290" width="7" height="5" rx="1"/><rect x="60" y="290" width="7" height="5" rx="1"/><rect x="72" y="290" width="7" height="5" rx="1"/></g>
+    <g fill="#16304c"><rect x="48" y="270" width="7" height="5" rx="1"/><rect x="24" y="290" width="7" height="5" rx="1"/></g>
+    <!-- cargo: eight stacks of two to five, in the five colours. No two neighbours are the same height. -->
+    <g>
+      <use href="#quay-box" x="132" y="308" fill="#5d7f9c"/><use href="#quay-box" x="132" y="288" fill="#d9a441"/><use href="#quay-box" x="132" y="268" fill="#5d7f9c"/><use href="#quay-box" x="132" y="248" fill="#5d7f9c"/>
+      <use href="#quay-box" x="178" y="308" fill="#d9a441"/><use href="#quay-box" x="178" y="288" fill="#3a6d8f"/><use href="#quay-box" x="178" y="268" fill="#5d7f9c"/><use href="#quay-box" x="178" y="248" fill="#d9a441"/>
+      <use href="#quay-box" x="178" y="228" fill="#d9a441"/><use href="#quay-box" x="224" y="308" fill="#5d7f9c"/><use href="#quay-box" x="224" y="288" fill="#3a6d8f"/><use href="#quay-box" x="224" y="268" fill="#d9a441"/>
+      <use href="#quay-box" x="224" y="248" fill="#b4552d"/><use href="#quay-box" x="224" y="228" fill="#5d7f9c"/><use href="#quay-box" x="270" y="308" fill="#dfe7ee"/><use href="#quay-box" x="270" y="288" fill="#d9a441"/>
+      <use href="#quay-box" x="270" y="268" fill="#b4552d"/><use href="#quay-box" x="316" y="308" fill="#d9a441"/><use href="#quay-box" x="316" y="288" fill="#2f5878"/><use href="#quay-box" x="316" y="268" fill="#3a6d8f"/>
+      <use href="#quay-box" x="316" y="248" fill="#b4552d"/><use href="#quay-box" x="316" y="228" fill="#5d7f9c"/><use href="#quay-box" x="362" y="308" fill="#3a6d8f"/><use href="#quay-box" x="362" y="288" fill="#d9a441"/>
+      <use href="#quay-box" x="362" y="268" fill="#3a6d8f"/><use href="#quay-box" x="362" y="248" fill="#2f5878"/><use href="#quay-box" x="408" y="308" fill="#d9a441"/><use href="#quay-box" x="408" y="288" fill="#b4552d"/>
+      <use href="#quay-box" x="454" y="308" fill="#2f5878"/><use href="#quay-box" x="454" y="288" fill="#2f5878"/><use href="#quay-box" x="454" y="268" fill="#5d7f9c"/>
+    </g>
+    <!-- lashing bridges between stacks: thin dark uprights, a medium scale of detail -->
+    <g fill="#0a1424" opacity=".7"><rect x="174" y="250" width="4" height="78"/><rect x="220" y="230" width="4" height="98"/><rect x="266" y="268" width="4" height="60"/><rect x="312" y="268" width="4" height="60"/><rect x="358" y="248" width="4" height="80"/><rect x="404" y="288" width="4" height="40"/><rect x="450" y="288" width="4" height="40"/></g>
+    <!-- hull -->
+    <path d="M-10 328H486l64-8q-8 60-46 100H-10z" fill="url(#quay-hull)"/>
+    <path d="M-10 329H486l64-8" fill="none" stroke="#8fb6d9" stroke-width="1.500" opacity=".8"/>
+    <path d="M-10 398H516q-6 12-12 22H-10z" fill="#8c4526"/><path d="M-10 410H510q-3 5-6 10H-10z" fill="#0a1424" opacity=".3"/>
+    <path d="M-10 398H516" stroke="#f2b25c" stroke-opacity=".5" stroke-width="1"/>
+    <g stroke="#0a1424" stroke-opacity=".35" stroke-width="1"><path d="M60 330v68M140 330v68M220 330v68M300 330v68M380 330v68M460 330v68"/></g>
+    <g fill="#f2b25c" opacity=".9"><circle cx="20" cy="346" r="1.600"/><circle cx="34" cy="346" r="1.600"/><circle cx="48" cy="346" r="1.600"/><circle cx="62" cy="346" r="1.600"/><circle cx="76" cy="346" r="1.600"/></g>
+    <text x="232" y="368" font-family="var(--font-text)" font-size="13" font-weight="700" letter-spacing="3" fill="#c8dcee" fill-opacity=".85">NORDSEE</text>
+    <path d="M506 344a4 4 0 1 0 .1 0M506 348v14M500 358q6 6 12 0" fill="none" stroke="#8fb6d9" stroke-opacity=".7" stroke-width="1.200"/>
+    <g fill="#c8dcee" opacity=".6" font-family="var(--font-text)" font-size="6"><text x="474" y="378">9M</text><text x="474" y="388">8M</text><path d="M468 372h4M468 382h4M468 392h4" stroke="#c8dcee"/></g>
+  </g>
+
+  <!-- LAYER 5: the quay and the crane, in front of the ship. The darkest tones are here, so the layers separate. -->
+  <g>
+    <!-- mooring lines from the bollards up to the hull: thin, sagging -->
+    <g fill="none" stroke="#c8dcee" stroke-opacity=".65" stroke-width="1.200"><path d="M112 404Q70 380 30 356"/><path d="M112 404Q90 372 84 350"/><path d="M566 404Q540 370 520 344"/></g>
+    <!-- the gantry: legs, bracing, girder, cab. A rim of accent blue on the lit left edges. -->
+    <g fill="#060b14">
+      <rect x="356" y="96" width="12" height="324"/><rect x="456" y="96" width="12" height="324"/>
+      <rect x="180" y="84" width="470" height="16"/><rect x="340" y="70" width="140" height="16"/>
+      <rect x="356" y="250" width="112" height="8"/>
+      <path d="M368 100l88 150h-6l-88-150zM456 100l-88 150h6l88-150zM368 258l88 150h-6l-88-150zM456 258l-88 150h6l88-150z"/>
+      <rect x="348" y="408" width="28" height="12" rx="2"/><rect x="448" y="408" width="28" height="12" rx="2"/>
+      <rect x="388" y="100" width="34" height="26" rx="2"/>
+      <path d="M180 84l176-40h8l-150 40z"/><path d="M468 84l172-52v8l-150 44z"/><rect x="354" y="20" width="16" height="64"/>
+    </g>
+    <g stroke="#5aa9e6" stroke-opacity=".55" stroke-width="1"><path d="M356.500 96V420M456.500 96V420M180 84.500H650M356 250.500H468"/></g>
+    <rect x="392" y="106" width="20" height="10" rx="1" fill="#f2b25c"/>
+    <circle cx="362" cy="18" r="6" fill="#ff6b5a" opacity=".55" filter="url(#quay-glow)"/><circle cx="362" cy="18" r="2" fill="#ff8f7a"/>
+    <!-- the trolley, four cables, the spreader and the box in the air: the one action in the scene -->
+    <rect x="270" y="100" width="40" height="10" rx="2" fill="#060b14"/>
+    <g stroke="#c8dcee" stroke-opacity=".7" stroke-width="1"><path d="M274 110v62M306 110v62M282 110v62M298 110v62"/></g>
+    <rect x="266" y="172" width="48" height="5" rx="1" fill="#f2b25c"/>
+    <use href="#quay-box" x="269" y="178" fill="#5aa9e6"/>
+
+    <!-- the quay: a lit slab, a painted edge, a dark wall with fenders, a ladder and the berth number -->
+    <rect x="0" y="418" width="640" height="20" fill="url(#quay-slab)"/>
+    <rect x="0" y="418" width="640" height="2" fill="#9fc3e6" opacity=".6"/>
+    <path d="M0 431H640" stroke="#f2b25c" stroke-width="3" stroke-dasharray="26 14" opacity=".85"/>
+    <rect x="0" y="438" width="640" height="82" fill="url(#quay-wall)"/>
+    <g stroke="#3a5674" stroke-opacity=".35" stroke-width="1"><path d="M80 438v82M240 438v82M400 438v82M560 438v82M0 470H640"/></g>
+    <use href="#quay-fender" x="60" y="462"/><use href="#quay-fender" x="200" y="462"/><use href="#quay-fender" x="340" y="462"/><use href="#quay-fender" x="620" y="462"/>
+    <g stroke="#f2b25c" stroke-opacity=".8" stroke-width="2" fill="none"><path d="M470 438V520M490 438V520"/><path d="M470 450h20M470 464h20M470 478h20M470 492h20M470 506h20" stroke-width="1.500"/></g>
+    <text x="96" y="506" font-family="var(--font-text)" font-size="40" font-weight="800" letter-spacing="2" fill="#5b89b3" fill-opacity=".5">B2</text>
+    <use href="#quay-bollard" x="112" y="418"/><use href="#quay-bollard" x="300" y="418"/><use href="#quay-bollard" x="566" y="418"/>
+
+    <!-- a tractor with a waiting box and a docker in a warm vest: the small scale, and the measure of everything else -->
+    <g transform="translate(160 418)"><use href="#quay-box" x="0" y="-30" fill="#b4552d"/><rect x="-4" y="-10" width="52" height="4" fill="#060b14"/><path d="M48 -10v-18h12l8 8v10z" fill="#13243a"/><rect x="52" y="-25" width="8" height="7" rx="1" fill="#f2b25c"/><circle cx="6" cy="-4" r="4.500" fill="#060b14"/><circle cx="36" cy="-4" r="4.500" fill="#060b14"/><circle cx="60" cy="-4" r="4.500" fill="#060b14"/></g>
+    <g transform="translate(252 418)"><circle cx="0" cy="-17" r="2.400" fill="#e6edf3"/><path d="M-2.500 -14h5l1 8h-7z" fill="#f2b25c"/><path d="M-2 -6v6M2 -6v6" stroke="#060b14" stroke-width="2"/></g>
+
+    <!-- the lamp: a pole, a head, and a cone of light that lands on the slab -->
+    <path d="M604 418V236h-20" fill="none" stroke="#060b14" stroke-width="4"/>
+    <path d="M584 236L520 430H640L600 236z" fill="url(#quay-lamp)" opacity=".8"/>
+    <rect x="574" y="232" width="18" height="6" rx="2" fill="#ffd9a0"/>
+    <circle cx="583" cy="238" r="9" fill="#ffd9a0" opacity=".6" filter="url(#quay-glow)"/>
+  </g>
+</svg>
+      </div>
+      <figcaption><b>Finished.</b> The same idea, executed with the moves below.</figcaption>
+    </figure>
+  </div>
+  <section class="moves" aria-label="The moves that made the difference">
+    <h3>The moves that made the difference</h3>
+    <ol>
+<li><b>Layers with overlap</b> Sky, far shore, water, ship, crane and quay: six layers, each in front of the last. The crane crosses the cargo and the quay hides the waterline. The crude drawing has one layer.</li>
+<li><b>Atmospheric depth</b> The far shore is the lightest silhouette with the least detail; the crane and quay wall in front are the darkest. Distance is tone, not size alone.</li>
+<li><b>Palette of five</b> Night navy, slate blue, steel, the accent blue and one lamp colour. Containers, windows, the safety line and the docker's vest all come from these five.</li>
+<li><b>One light, three tones</b> The last light sits at the horizon on the right; lamps add warm points. The house is lit on the left and shaded on the right; hull and wall run light to dark downward.</li>
+<li><b>Detail at three scales</b> Large: hull, crane, quay. Medium: stacks, house, tractor, fenders. Small: lit windows, draught marks, mooring lines, the name on the bow, a docker 20 px tall.</li>
+<li><b>Crop by the frame</b> The stern, the crane's girder and the quay run out of the picture. The ship is 560 of 640 px wide instead of a quarter of its frame.</li>
+    </ol>
+  </section>
+</article>
+</main>
+</body>
+</html>

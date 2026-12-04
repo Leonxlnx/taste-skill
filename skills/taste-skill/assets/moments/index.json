@@ -1,8 +1,8 @@
 {
- "version": 2,
- "generated": "2026-11-07T06:04:58.498Z",
+ "version": 3,
+ "generated": "2026-11-25T22:47:25.225Z",
  "count": 18,
- "dealt": 13,
+ "dealt": 6,
  "kinds": {
   "transition": 4,
   "text": 4,
@@ -18,9 +18,100 @@
   "product",
   "service"
  ],
+ "fit": {
+  "place": {
+   "tones": [
+    "warm",
+    "editorial"
+   ],
+   "lead": "warm",
+   "intensity": [
+    "quiet",
+    "lively"
+   ],
+   "webgl": false
+  },
+  "service": {
+   "tones": [
+    "editorial",
+    "warm",
+    "product"
+   ],
+   "lead": "editorial",
+   "intensity": [
+    "quiet",
+    "lively"
+   ],
+   "webgl": false
+  },
+  "product": {
+   "tones": [
+    "product",
+    "editorial",
+    "warm"
+   ],
+   "lead": "product",
+   "intensity": [
+    "quiet",
+    "lively",
+    "bold"
+   ],
+   "webgl": false
+  },
+  "tech": {
+   "tones": [
+    "product",
+    "tech",
+    "editorial"
+   ],
+   "intensity": [
+    "quiet",
+    "lively",
+    "bold"
+   ],
+   "webgl": true
+  },
+  "software": {
+   "tones": [
+    "tech",
+    "editorial",
+    "product"
+   ],
+   "intensity": [
+    "quiet",
+    "lively",
+    "bold"
+   ],
+   "webgl": true
+  },
+  "gaming": {
+   "tones": [
+    "playful",
+    "tech"
+   ],
+   "intensity": [
+    "quiet",
+    "lively",
+    "bold"
+   ],
+   "webgl": true
+  }
+ },
  "budget": 4,
  "moments": [
   {
+   "tempers": [
+    "lively",
+    "loud"
+   ],
+   "kinds": [
+    "place",
+    "service",
+    "product",
+    "tech",
+    "software",
+    "gaming"
+   ],
    "id": "closing-lift",
    "name": "Closing lift",
    "kind": "transition",
@@ -30,16 +121,29 @@
    "trigger": "scroll",
    "cost": "low",
    "webgl": 0,
-   "pages": [],
-   "retired": "Not dealt: it needs a closing section of its own (a picture under a sheet, then the page) where the page ends in footer.closing, the close and the footer in one screen (layout-v4.md), and its words stand on a gradient over the photograph (system.md). Rebuild it on footer.closing with a flat band before it is dealt again.",
-   "look": "The last content section scrolls away like a sheet and uncovers the closing photograph held under it; the photograph settles from a close crop and the closing line with the one action fades up on it.",
+   "tones": [
+    "warm",
+    "editorial",
+    "product"
+   ],
+   "intensity": "lively",
+   "look": "The last section uncovers the closing photograph. The photograph settles from a close crop, the line stays at full opacity and only the action fades.",
    "reduced": "A plain closing section with the photograph, the line and the action.",
-   "phone": "A plain closing section with the photograph, the line and the action after the sheet.",
+   "phone": "The closing photograph follows in ordinary flow. Its line stands at full opacity and its action fades in.",
+   "phoneRuns": true,
    "maxPerPage": 1,
-   "weight": 0,
+   "weight": 1,
    "needs": {
     "photo": true,
-    "words": "a closing line of 3 to 7 words, one line and one action"
+    "words": "a closing line of 3 to 7 words, one line and one action; the closing section of its own, the footer after it",
+    "picture": "A calm dark lower third under light text, or a solid reading band."
+   },
+   "text": {
+    "words": [
+     3,
+     7
+    ],
+    "sel": ".mo-cl__band h2"
    },
    "avoidWith": [
     "pinned-chapters",
@@ -58,9 +162,29 @@
      "p": 1,
      "wait": 300
     }
-   }
+   },
+   "pages": [
+    "tech",
+    "software",
+    "place",
+    "product",
+    "service"
+   ]
   },
   {
+   "tempers": [
+    "quiet",
+    "lively",
+    "loud"
+   ],
+   "kinds": [
+    "place",
+    "service",
+    "product",
+    "tech",
+    "software",
+    "gaming"
+   ],
    "id": "counter-rolls",
    "name": "Counter rolls",
    "kind": "text",
@@ -70,18 +194,32 @@
    "trigger": "enter",
    "cost": "low",
    "webgl": 0,
-   "pages": [
+   "tones": [
     "tech",
-    "gaming",
-    "software"
+    "product",
+    "editorial",
+    "warm",
+    "playful"
    ],
+   "intensity": "lively",
    "look": "The digits of two to four proof figures roll once like an odometer when the row comes on screen, the right-most digit turning most; the strips rest on the real figures before and after, so the row never reads as zeros.",
    "reduced": "The figures stand.",
-   "phone": "The figures stand.",
+   "phone": "It runs on a phone as on a desktop: the figures roll once as the row comes on screen.",
+   "phoneRuns": true,
    "maxPerPage": 1,
-   "weight": 1,
+   "weight": 0,
    "needs": {
+    "list": [
+     "figures"
+    ],
     "words": "2 to 4 figures the brief gives (a price, a count, a time), each with a short caption; never an invented outcome"
+   },
+   "text": {
+    "items": [
+     2,
+     4
+    ],
+    "sel": "[data-count], .t-stat"
    },
    "avoidWith": [],
    "states": {
@@ -97,9 +235,24 @@
      "see": true,
      "wait": 2400
     }
-   }
+   },
+   "retired": "The rolling digits show incorrect figures.",
+   "pages": []
   },
   {
+   "tempers": [
+    "quiet",
+    "lively",
+    "loud"
+   ],
+   "kinds": [
+    "place",
+    "service",
+    "product",
+    "tech",
+    "software",
+    "gaming"
+   ],
    "id": "cursor-spotlight",
    "name": "Cursor spotlight",
    "kind": "hover",
@@ -109,16 +262,18 @@
    "trigger": "pointer",
    "cost": "low",
    "webgl": 0,
-   "pages": [
+   "tones": [
     "tech",
-    "gaming",
-    "software"
+    "playful",
+    "product"
    ],
+   "intensity": "quiet",
    "look": "A soft light on the hero's ground follows the pointer with a short lag and shows a fine dot grid around it; it drifts back to its resting spot when the pointer leaves.",
    "reduced": "The light rests at its spot; also on touch screens.",
    "phone": "The light rests at its spot; there is no pointer.",
+   "pointerOnly": true,
    "maxPerPage": 1,
-   "weight": 1,
+   "weight": 0,
    "needs": {
     "words": "a hero frame on a lit ground holding the product"
    },
@@ -162,9 +317,24 @@
      },
      "wait": 900
     }
-   }
+   },
+   "retired": "The pointer treatment collapses its host.",
+   "pages": []
   },
   {
+   "tempers": [
+    "quiet",
+    "lively",
+    "loud"
+   ],
+   "kinds": [
+    "place",
+    "service",
+    "product",
+    "tech",
+    "software",
+    "gaming"
+   ],
    "id": "giant-type-pass",
    "name": "Giant type, picture passing",
    "kind": "scroll",
@@ -174,20 +344,31 @@
    "trigger": "scroll",
    "cost": "low",
    "webgl": 0,
-   "pages": [
-    "tech",
-    "gaming",
-    "software"
+   "tones": [
+    "editorial",
+    "warm",
+    "product",
+    "playful",
+    "tech"
    ],
-   "look": "Two to four words set at 12vw with a photograph showing through the letters under a 35% ink tint; the photograph passes upward through the type as the section crosses the screen.",
+   "intensity": "lively",
+   "look": "Two to four words set at 12vw with a photograph showing through the letters under a 65% ink tint, dark enough to read over any photograph; the photograph passes upward through the type as the section crosses the screen.",
    "reduced": "The photograph stands still inside the letters.",
-   "phone": "The photograph stands still in the letters, the type smaller (19vw).",
+   "phone": "It runs on a phone with the type smaller (19vw) and two thirds of the travel: the photograph still passes up through the letters.",
+   "phoneRuns": true,
    "maxPerPage": 1,
-   "weight": 1,
+   "weight": 0,
    "needs": {
     "photo": true,
     "picture": "mid to dark tones with detail, no pale sky; the lower half of the picture is what shows",
     "words": "a statement of 2 to 4 words and one line under it"
+   },
+   "text": {
+    "words": [
+     2,
+     4
+    ],
+    "sel": ".mo-gt__type, h2, h1"
    },
    "avoidWith": [
     "word-highlight"
@@ -205,9 +386,24 @@
      "view": 0.75,
      "wait": 350
     }
-   }
+   },
+   "retired": "The tint hides the photograph.",
+   "pages": []
   },
   {
+   "tempers": [
+    "quiet",
+    "lively",
+    "loud"
+   ],
+   "kinds": [
+    "place",
+    "service",
+    "product",
+    "tech",
+    "software",
+    "gaming"
+   ],
    "id": "headline-arrives",
    "name": "Headline arrives",
    "kind": "text",
@@ -217,8 +413,15 @@
    "trigger": "load",
    "cost": "low",
    "webgl": 0,
-   "pages": [],
-   "retired": "Not dealt: every hero now enters on load through the motion layer (references/motion.md, The hero's entrance: data-enter on the hero), with its text visible without script, under reduced motion and after a 700ms safety mark. A moment that also moves the headline would be a second entrance.",
+   "tones": [
+    "editorial",
+    "warm",
+    "product",
+    "tech",
+    "playful"
+   ],
+   "intensity": "quiet",
+   "retired": "Not dealt as a moment: its look (the headline words rising out of masks, 38 ms apart) is one of the hero entrances dealt from the deck (motion.md, The hero's entrance); a moment that also moves the headline would be a second entrance.",
    "look": "The hero headline's words rise once out of their masks, 38 ms apart, and settle; the sub-line and the buttons fade up behind them.",
    "reduced": "The headline stands as written; nothing moves.",
    "phone": "The headline or button stands as written.",
@@ -243,9 +446,23 @@
      "see": true,
      "wait": 2200
     }
-   }
+   },
+   "pages": []
   },
   {
+   "tempers": [
+    "quiet",
+    "lively",
+    "loud"
+   ],
+   "kinds": [
+    "place",
+    "service",
+    "product",
+    "tech",
+    "software",
+    "gaming"
+   ],
    "id": "iris-opens",
    "name": "Iris opens",
    "kind": "transition",
@@ -255,16 +472,20 @@
    "trigger": "scroll",
    "cost": "low",
    "webgl": 0,
-   "pages": [
+   "tones": [
+    "editorial",
+    "product",
     "tech",
-    "gaming",
-    "software"
+    "playful",
+    "warm"
    ],
-   "look": "A section that sits on a new ground keeps that ground edge to edge; inside it an inset panel in the old ground (even gutter, card corners, never touching the section's edges) opens a disc in the middle of what is visible, widening with a hairline accent ring at its edge. Each heading, paragraph, button and picture stays hidden until the disc holds all of it, then fades in whole, so no word is ever cut.",
+   "intensity": "lively",
+   "look": "A section that sits on a new ground keeps that ground edge to edge; inside it an inset panel in the old ground (even gutter, card corners, never touching the section's edges) opens a disc in the middle of what is visible, widening with a hairline accent ring at its edge. Each heading, paragraph, button and picture stays hidden until the disc holds all of it, then fades in whole, so no word is ever cut. When the two grounds are too close to tell apart, the panel is moved lighter or darker until the disc reads, and the ring is 2px with a soft shade.",
    "reduced": "The section stands on its own ground, no panel, no ring.",
-   "phone": "The section stands on its own ground, no panel, no ring.",
+   "phone": "It runs on a phone as on a desktop: the inset panel in the old ground opens its disc as the section rises, each block fading in whole.",
+   "phoneRuns": true,
    "maxPerPage": 1,
-   "weight": 1,
+   "weight": 0,
    "needs": {
     "grounds": "the section sits on another ground than the one before it (ground-inverse, ground-surface)",
     "words": "a section of one or two screens with its h2 first"
@@ -287,9 +508,24 @@
      "view": 0.5,
      "wait": 300
     }
-   }
+   },
+   "retired": "The mask obscures the arriving section.",
+   "pages": []
   },
   {
+   "tempers": [
+    "quiet",
+    "lively",
+    "loud"
+   ],
+   "kinds": [
+    "place",
+    "service",
+    "product",
+    "tech",
+    "software",
+    "gaming"
+   ],
    "id": "letters-assemble",
    "name": "Letters assemble",
    "kind": "scroll",
@@ -299,18 +535,29 @@
    "trigger": "scroll",
    "cost": "low",
    "webgl": 0,
-   "pages": [
+   "tones": [
+    "playful",
     "tech",
-    "gaming",
-    "software"
+    "editorial",
+    "warm",
+    "product"
    ],
+   "intensity": "lively",
    "look": "A statement of two to five words, set very large: its letters start scattered, shifted and turned, and fly into the line one after the other as the statement rises through the screen, whole before it reaches the middle.",
    "reduced": "The statement stands as written.",
-   "phone": "The statement stands as written, in a smaller size.",
+   "phone": "A lighter version on a phone, in a smaller size: no scrub; the letters start a third as far from home and fly into the line once, in 1.1 s, as the statement comes on screen.",
+   "phoneRuns": true,
    "maxPerPage": 1,
-   "weight": 1,
+   "weight": 0,
    "needs": {
     "words": "a statement of 2 to 5 words (up to about 28 letters) and one or two lines under it"
+   },
+   "text": {
+    "words": [
+     2,
+     5
+    ],
+    "sel": ".mo-la__type, h2, h1"
    },
    "avoidWith": [
     "giant-type-pass",
@@ -331,9 +578,24 @@
      "view": 0.5,
      "wait": 300
     }
-   }
+   },
+   "retired": "Letters cross the preceding section.",
+   "pages": []
   },
   {
+   "tempers": [
+    "quiet",
+    "lively",
+    "loud"
+   ],
+   "kinds": [
+    "place",
+    "service",
+    "product",
+    "tech",
+    "software",
+    "gaming"
+   ],
    "id": "line-carries-colour",
    "name": "Line carries the colour",
    "kind": "transition",
@@ -343,16 +605,19 @@
    "trigger": "scroll",
    "cost": "low",
    "webgl": 0,
-   "pages": [
-    "tech",
-    "gaming",
-    "software"
+   "tones": [
+    "editorial",
+    "warm",
+    "product",
+    "tech"
    ],
-   "look": "A section that sits on a new ground keeps that ground edge to edge; inside it an inset panel in the old ground (even gutter, card corners, never touching the section's edges) is cleared by a one-pixel accent line that climbs through it from its foot to its top: below the line the section's own ground and words, above it the old ground. Each heading, paragraph, button and picture stays hidden until the line has passed above all of it, then fades in whole, so no word is ever cut.",
+   "intensity": "lively",
+   "look": "A section that sits on a new ground keeps that ground edge to edge; inside it an inset panel in the old ground (even gutter, card corners, never touching the section's edges) is cleared by a one-pixel accent line that climbs through it from its foot to its top: below the line the section's own ground and words, above it the old ground. Each heading, paragraph, button and picture stays hidden until the line has passed above all of it, then fades in whole, so no word is ever cut. When the two grounds are too close to tell apart, the panel is moved lighter or darker until the change reads, and the line is 2px.",
    "reduced": "The section stands on its own ground, no panel, no line.",
-   "phone": "The section stands on its own ground, no panel, no line.",
+   "phone": "It runs on a phone as on a desktop: the accent line climbs through the inset panel as the section rises, each block fading in whole.",
+   "phoneRuns": true,
    "maxPerPage": 1,
-   "weight": 1,
+   "weight": 0,
    "needs": {
     "grounds": "the section sits on another ground than the one before it (ground-inverse, ground-surface)",
     "words": "a section of one or two screens with its h2 first"
@@ -375,28 +640,55 @@
      "view": 0.5,
      "wait": 300
     }
-   }
+   },
+   "retired": "The moving slab covers content.",
+   "pages": []
   },
   {
+   "tempers": [
+    "lively",
+    "loud"
+   ],
+   "kinds": [
+    "place",
+    "service",
+    "product",
+    "tech",
+    "software",
+    "gaming"
+   ],
    "id": "lines-rise",
    "name": "Lines rise",
    "kind": "text",
    "fits": [
-    "section",
     "statement"
    ],
    "trigger": "enter",
    "cost": "low",
    "webgl": 0,
-   "pages": [],
-   "retired": "Not dealt: every hero now rises line by line on load (references/motion.md, The hero's entrance), so a section heading that rises the same way repeats the entrance.",
-   "look": "One section's heading rises line by line out of masks the first time it comes on screen, 90 ms between lines; its lead, link and visual fade up behind it. Once.",
+   "tones": [
+    "editorial",
+    "warm",
+    "product",
+    "tech",
+    "playful"
+   ],
+   "intensity": "quiet",
+   "look": "On a loud page a content heading rises line by line on first entry, with 90 ms between lines. The surrounding content stays readable. On an older section mount, marked parts follow the heading.",
    "reduced": "The section stands as written.",
-   "phone": "The heading and the lines after it stand as written.",
+   "phone": "The loud heading can rise once. Quiet and lively headings stay still.",
+   "phoneRuns": true,
    "maxPerPage": 1,
-   "weight": 0,
+   "weight": 0.7,
    "needs": {
     "words": "a heading of 2 to 3 lines"
+   },
+   "text": {
+    "lines": [
+     2,
+     3
+    ],
+    "sel": "h2, h1, h3"
    },
    "avoidWith": [
     "headline-arrives"
@@ -414,9 +706,30 @@
      "see": true,
      "wait": 2200
     }
-   }
+   },
+   "counts": false,
+   "pages": [
+    "tech",
+    "gaming",
+    "software",
+    "place",
+    "product",
+    "service"
+   ]
   },
   {
+   "tempers": [
+    "lively",
+    "loud"
+   ],
+   "kinds": [
+    "place",
+    "service",
+    "product",
+    "tech",
+    "software",
+    "gaming"
+   ],
    "id": "liquid-hover",
    "name": "Liquid hover",
    "kind": "liquid",
@@ -427,19 +740,20 @@
    "trigger": "hover",
    "cost": "mid",
    "webgl": 1,
-   "pages": [
+   "tones": [
     "tech",
-    "gaming",
-    "software"
+    "playful"
    ],
+   "intensity": "bold",
    "look": "The pointer pushes a photograph like the surface of water: the picture bends along the pointer's path with a wet shine and a hair of colour split, and the ripple diffuses away in a second or two, back to the plain picture.",
    "reduced": "The photograph stands; also on touch screens and without WebGL.",
    "phone": "The plain photograph, no canvas, no WebGL context.",
+   "pointerOnly": true,
    "maxPerPage": 1,
    "weight": 1,
    "needs": {
     "photo": true,
-    "picture": "hard edges and detail (a coast, a building, a street); a flat sea or sky shows no ripple"
+    "picture": "The game or creative tool's own picture is the product."
    },
    "avoidWith": [
     "picture-develops",
@@ -483,9 +797,28 @@
      },
      "wait": 6000
     }
-   }
+   },
+   "counts": false,
+   "pages": [
+    "tech",
+    "gaming",
+    "software"
+   ]
   },
   {
+   "tempers": [
+    "quiet",
+    "lively",
+    "loud"
+   ],
+   "kinds": [
+    "place",
+    "service",
+    "product",
+    "tech",
+    "software",
+    "gaming"
+   ],
    "id": "liquid-type",
    "name": "Liquid type",
    "kind": "liquid",
@@ -493,21 +826,29 @@
     "hero",
     "statement"
    ],
-   "trigger": "pointer",
+   "trigger": "enter",
    "cost": "low",
    "webgl": 0,
-   "pages": [
-    "tech",
-    "gaming",
-    "software"
+   "tones": [
+    "playful",
+    "tech"
    ],
-   "look": "A very large headline ripples and stretches like type seen through water wherever the pointer crosses it, and settles back to crisp type within about a second; one SVG filter, only while it moves.",
-   "reduced": "The headline stands as written; also on touch screens.",
-   "phone": "The headline stands as written; there is no pointer.",
+   "intensity": "lively",
+   "look": "A very large headline ripples and stretches like type seen through water: one ripple passes through it from left to right each time it comes on screen, the pointer ripples it wherever it crosses the letters, and a tap or a touch drag ripples it at the finger; it settles back to crisp type within about a second. One SVG filter, only while it moves.",
+   "reduced": "The headline stands as written.",
+   "phone": "It runs on a phone: the ripple passes through the headline as it comes on screen, and a tap or a touch drag ripples it again.",
+   "phoneRuns": true,
    "maxPerPage": 1,
-   "weight": 1,
+   "weight": 0,
    "needs": {
     "words": "a headline of 2 to 6 words, set large"
+   },
+   "text": {
+    "sel": ".mo-lt__type, h1, h2",
+    "words": [
+     2,
+     6
+    ]
    },
    "avoidWith": [
     "liquid-hover",
@@ -520,20 +861,7 @@
     },
     "middle": {
      "see": true,
-     "pointer": {
-      "target": ".mo-lt__type",
-      "from": [
-       0.1,
-       0.5
-      ],
-      "to": [
-       0.55,
-       0.5
-      ],
-      "moves": 14,
-      "step": 16
-     },
-     "wait": 40
+     "wait": 1700
     },
     "end": {
      "see": true,
@@ -552,9 +880,24 @@
      },
      "wait": 2400
     }
-   }
+   },
+   "retired": "The distortion breaks the type.",
+   "pages": []
   },
   {
+   "tempers": [
+    "quiet",
+    "lively",
+    "loud"
+   ],
+   "kinds": [
+    "place",
+    "service",
+    "product",
+    "tech",
+    "software",
+    "gaming"
+   ],
    "id": "marquee-row",
    "name": "Marquee row",
    "kind": "scroll",
@@ -564,18 +907,35 @@
    "trigger": "loop",
    "cost": "low",
    "webgl": 0,
-   "pages": [
+   "tones": [
+    "playful",
     "tech",
-    "gaming",
-    "software"
+    "warm",
+    "editorial",
+    "product"
    ],
-   "look": "One row of client words, trades, cities or formats moves slowly sideways in a loop, fading at both edges; it pauses under the pointer and has a pause button.",
+   "intensity": "lively",
+   "look": "One row of client words, trades, cities or formats moves slowly sideways in a loop, fading at both edges, the first word whole as it starts; it pauses under the pointer and has a pause button after the row, never over a word.",
    "reduced": "The words stand in a wrapped row.",
-   "phone": "The words stand in a wrapped row; nothing runs.",
+   "phone": "It runs on a phone, slower and with a narrower fade, the pause button after the row.",
+   "phoneRuns": true,
    "maxPerPage": 1,
    "weight": 0.8,
    "needs": {
-    "words": "6 to 14 real words (trades, cities, formats), never logos and never invented clients"
+    "list": [
+     "names:6"
+    ],
+    "words": "6 to 14 real words (trades, cities, formats), never logos and never invented clients",
+    "carry": [
+     "list"
+    ]
+   },
+   "text": {
+    "sel": ".mo-mq__track:not(.mo-mq__clone) > *",
+    "items": [
+     6,
+     14
+    ]
    },
    "avoidWith": [],
    "states": {
@@ -591,9 +951,31 @@
      "see": true,
      "wait": 5200
     }
-   }
+   },
+   "counts": false,
+   "pages": [
+    "tech",
+    "gaming",
+    "software",
+    "place",
+    "product",
+    "service"
+   ]
   },
   {
+   "tempers": [
+    "quiet",
+    "lively",
+    "loud"
+   ],
+   "kinds": [
+    "place",
+    "service",
+    "product",
+    "tech",
+    "software",
+    "gaming"
+   ],
    "id": "photo-chapters",
    "name": "Photo chapters",
    "kind": "scroll",
@@ -603,19 +985,26 @@
    "trigger": "scroll",
    "cost": "low",
    "webgl": 0,
-   "pages": [
-    "place",
-    "product",
-    "service"
+   "tones": [
+    "warm",
+    "editorial",
+    "product"
    ],
-   "look": "A short story in three to five photographs, one large frame at a time: the section holds on screen while, under its h2, one photograph the width of the page is uncovered by the next from its foot upward, settling from a slight zoom, and a panel in the page's ground on the photograph's lower left changes to that chapter (its number, a title and two lines). Each chapter has about two thirds of a screen of scroll: the wipe takes under half of it and the photograph holds for the rest. Live at every width on a screen 600px or taller, phones included.",
+   "intensity": "lively",
+   "look": "Each step depends on the last and shows a distinct result. For independent details use a compact list or captioned views side by side.",
    "reduced": "Nothing is pinned: the chapters stand side by side, each photograph over its title and lines, and the section is as tall as they are.",
-   "phone": "It runs on a phone held upright (one photograph at a time, the panel across its foot); a phone turned sideways, under 600px tall, gets the chapters stacked, each photograph over its words.",
+   "phone": "Each photograph flows above its title and description.",
    "maxPerPage": 1,
    "weight": 1,
    "needs": {
+    "list": [
+     "pictures:3"
+    ],
     "photo": true,
-    "words": "3 to 5 chapters, a title and two lines each, under one h2 and a short lead",
+    "carry": [
+     "steps"
+    ],
+    "words": "Three or four chapters, each with a title and two lines.",
     "pictures": "one photograph per chapter, all of one place, product or job, none used elsewhere on the page"
    },
    "avoidWith": [
@@ -636,9 +1025,28 @@
     }
    },
    "phoneRuns": true,
-   "height": "(hold + 1) screens live: hold 2 for three chapters, 3 for four or five; at rest as tall as its chapters. No --h on the section."
+   "height": "Steps set the section height. A small desktop frame sticks in its own column.",
+   "pages": [
+    "tech",
+    "software",
+    "place",
+    "product",
+    "service"
+   ]
   },
   {
+   "tempers": [
+    "lively",
+    "loud"
+   ],
+   "kinds": [
+    "place",
+    "service",
+    "product",
+    "tech",
+    "software",
+    "gaming"
+   ],
    "id": "picture-develops",
    "name": "Picture develops",
    "kind": "transition",
@@ -649,12 +1057,13 @@
    "trigger": "enter",
    "cost": "low",
    "webgl": 0,
-   "pages": [
-    "place",
-    "product",
-    "service"
+   "tones": [
+    "warm",
+    "editorial",
+    "product"
    ],
-   "look": "One large photograph develops once as it comes on screen. On a place, product or service page (look \"film\") it comes up out of the paper like a print in the developer tray: a faint grey print at first, its darks arriving before its light tones, then its colour, while it settles from a slight zoom, about 1.6 s. The halftone look (\"print\", a two-tone dot print in the page's ground and ink giving way to the photograph) is not dealt: tech leaves this moment out, so it is kept only as opts look \"print\".",
+   "intensity": "quiet",
+   "look": "The photograph develops from grey to colour once, with the film look.",
    "reduced": "The photograph stands.",
    "phone": "The film look runs on a phone too (one picture, a filter and a transform, once); the print look shows the photograph.",
    "maxPerPage": 1,
@@ -681,9 +1090,29 @@
      "wait": 2600
     }
    },
-   "phoneRuns": true
+   "phoneRuns": true,
+   "pages": [
+    "tech",
+    "software",
+    "place",
+    "product",
+    "service"
+   ]
   },
   {
+   "tempers": [
+    "quiet",
+    "lively",
+    "loud"
+   ],
+   "kinds": [
+    "place",
+    "service",
+    "product",
+    "tech",
+    "software",
+    "gaming"
+   ],
    "id": "pinned-chapters",
    "name": "Pinned chapters",
    "kind": "scroll",
@@ -693,21 +1122,25 @@
    "trigger": "scroll",
    "cost": "low",
    "webgl": 0,
-   "pages": [
-    "tech",
-    "gaming",
-    "software",
+   "tones": [
     "product",
-    "service"
+    "editorial",
+    "tech",
+    "warm"
    ],
-   "look": "A feature section holds on screen for two screens of scroll while its three steps open one at a time at the left and one frame at the right changes to each step's picture with a short crossfade.",
-   "reduced": "Nothing is pinned: from 640px each step is a static row, its text at the left and its visual at the right (at most 30svh tall); on a phone each step stands with its 16:9 visual under it. Two to four steps fit two screens at 1440x900, 1024x768, 820x1180 and 390x844.",
-   "phone": "Nothing is pinned: each step stands with its title, two lines and its visual under it.",
+   "intensity": "lively",
+   "look": "Each step depends on the last and shows a distinct result. For independent details use a compact list or captioned views side by side.",
+   "reduced": "Each step stays with its text and complete visual. Desktop uses two columns and phones stack them.",
+   "phone": "Each complete step and its picture follow in order.",
+   "phoneRuns": true,
    "maxPerPage": 1,
    "weight": 1,
    "needs": {
     "words": "2 to 4 steps, a title and two lines each",
-    "pictures": "one picture or screen per step"
+    "pictures": "one picture or screen per step",
+    "carry": [
+     "steps"
+    ]
    },
    "avoidWith": [
     "closing-lift",
@@ -727,9 +1160,30 @@
      "p": 0.92,
      "wait": 900
     }
-   }
+   },
+   "pages": [
+    "tech",
+    "gaming",
+    "software",
+    "place",
+    "product",
+    "service"
+   ]
   },
   {
+   "tempers": [
+    "quiet",
+    "lively",
+    "loud"
+   ],
+   "kinds": [
+    "place",
+    "service",
+    "product",
+    "tech",
+    "software",
+    "gaming"
+   ],
    "id": "window-parallax",
    "name": "Window parallax",
    "kind": "scroll",
@@ -739,13 +1193,18 @@
    "trigger": "scroll",
    "cost": "low",
    "webgl": 0,
-   "pages": [],
-   "retired": "Not dealt: it moves a photograph against the scroll, a parallax that reads as a template trick on every kind; a wide photograph stands still in its frame.",
+   "tones": [
+    "warm",
+    "editorial",
+    "product"
+   ],
+   "intensity": "quiet",
    "look": "One wide photograph seen through a frame moves a little slower than the page, so the frame reads as a window onto a larger picture.",
    "reduced": "The photograph stands.",
-   "phone": "The photograph stands in its frame.",
+   "phone": "It runs on a phone with two thirds of the travel: the photograph still moves a little slower than the page in its frame.",
+   "phoneRuns": true,
    "maxPerPage": 1,
-   "weight": 0,
+   "weight": 1,
    "needs": {
     "photo": true
    },
@@ -766,9 +1225,28 @@
      "view": 0.8,
      "wait": 300
     }
-   }
+   },
+   "pages": [
+    "tech",
+    "software",
+    "place",
+    "product",
+    "service"
+   ]
   },
   {
+   "tempers": [
+    "lively",
+    "loud"
+   ],
+   "kinds": [
+    "place",
+    "service",
+    "product",
+    "tech",
+    "software",
+    "gaming"
+   ],
    "id": "word-highlight",
    "name": "Statement lights up",
    "kind": "scroll",
@@ -778,21 +1256,31 @@
    "trigger": "scroll",
    "cost": "low",
    "webgl": 0,
-   "pages": [
-    "tech",
-    "gaming",
-    "software",
-    "place",
+   "tones": [
+    "warm",
+    "editorial",
     "product",
-    "service"
+    "tech",
+    "playful"
    ],
-   "look": "One large statement rests at half ink (readable, about 4 to 1) and turns to ink word by word as it crosses the middle of the screen, a strong word to the accent; it runs back on the way up.",
+   "intensity": "quiet",
+   "look": "A complete statement stands in readable muted ink. Words take full ink in reading order as the heading crosses the middle of the screen.",
    "reduced": "The statement in ink.",
-   "phone": "It runs on a phone as on a desktop (one paragraph's colours); under reduced motion the whole statement is in ink, the accent word in the accent.",
+   "phone": "The full heading stays in flow with the same change of ink. Reduced motion holds the final colour.",
    "maxPerPage": 1,
    "weight": 1,
    "needs": {
-    "words": "one statement of 12 to 40 words"
+    "words": "One existing statement of 12 to 40 words on a heading.",
+    "carry": [
+     "words"
+    ]
+   },
+   "text": {
+    "words": [
+     12,
+     40
+    ],
+    "sel": "h2, .mo-wh__text"
    },
    "avoidWith": [
     "giant-type-pass"
@@ -811,27 +1299,60 @@
      "wait": 350
     }
    },
-   "phoneRuns": true
+   "phoneRuns": true,
+   "pages": [
+    "tech",
+    "gaming",
+    "software",
+    "place",
+    "product",
+    "service"
+   ]
   },
   {
+   "tempers": [
+    "quiet",
+    "lively",
+    "loud"
+   ],
+   "kinds": [
+    "place",
+    "service",
+    "product",
+    "tech",
+    "software",
+    "gaming"
+   ],
    "id": "word-rotate",
    "name": "Word rotates",
    "kind": "text",
    "fits": [
-    "hero"
+    "hero",
+    "statement",
+    "closing"
    ],
    "trigger": "loop",
    "cost": "low",
    "webgl": 0,
-   "pages": [],
-   "retired": "Not dealt: the word hero carries its own live word (layout-v4.md), and a second rotating word in a headline repeats it.",
-   "look": "One word of the headline changes every two seconds, sliding up out of its mask as the next rises in, underlined in the accent; three rounds, then it rests.",
+   "tones": [
+    "playful",
+    "tech",
+    "product",
+    "warm"
+   ],
+   "intensity": "lively",
+   "look": "The authored word stays in the heading.",
    "reduced": "The written word stands.",
-   "phone": "The written word stands; the other words are not shown.",
+   "phone": "The written word stands.",
+   "phoneRuns": false,
    "maxPerPage": 1,
    "weight": 0,
+   "retired": "The heading keeps its authored wording at every temper.",
    "needs": {
-    "words": "a headline with one word that can take 2 to 4 alternatives (what the product is for)"
+    "words": "An h1 or h2 with two to four alternatives in the brief. Refuse it if the widest word changes the line count at 390px.",
+    "carry": [
+     "words"
+    ]
    },
    "avoidWith": [],
    "states": {
@@ -847,7 +1368,8 @@
      "see": true,
      "wait": 4800
     }
-   }
+   },
+   "pages": []
   }
  ]
 }

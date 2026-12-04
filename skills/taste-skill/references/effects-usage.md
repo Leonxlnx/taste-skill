@@ -1,82 +1,76 @@
 # Effects usage
 
+A software, tech or game plan may name one show field in the hero or closing band. Follow the printed command. A requested moving field uses the matching preset and hues. Fit the emitted media frame to that slot, with the headline in the left reading zone. The starter supplies playback and pause. Hardware with a supplied object can instead receive a still quiet field confined to its object panel.
+
 Who gets effects, how many, how they are dealt and where they sit. An effect is anything a shader,
 canvas, WebGL, a print pass or a scroll drive makes: effect grounds (`data-fx`, `assets/effects`),
 the WebGL creative parts (`effects-creative.md`), objects and prints (`effects-objects.md`), big
-scenes (`scenes.md`), the tech moments (`moments.md`; the photo- and type-led ones every kind deals
-are not effects), a film or 3D hero and timed loops. `cards.md` wins on
+scenes (`scenes.md`), the WebGL moment (`liquid-hover`; the other moments are not effects,
+`moments.md`), a film or 3D hero and timed loops. `cards.md` wins on
 any card detail; `motion.md` holds every timing.
 
-## The gate (house rule 8)
+## The fit rule (house rule 8)
 
-Effects are for site-kind tech, software and gaming (AI and developer tools count as software) and
-for a product page with a technical subject (hardware, devices). Never on a place, an ordinary
-product brand or shop, a service firm, an agency or a studio: they are site-kind other.
+Effects are dealt by fit, like the moments and the scenes (`moments.md`, The fit rule): each effect's
+`meta.json` carries `tones`, `intensity` and `webgl`, and `effects.mjs pick --page <kind>` deals
+only what the page's kind takes.
 
-On other, photographs, type and flat colour carry the page. Banned there: canvas and WebGL, autoplay
-video, any CSS gradient (grounds, panels, glows, scrims), SVG pattern or texture grounds,
-`backdrop-filter` (the nav too), `filter`, `mix-blend-mode`, `mask-image`, glass, grain, halftone,
-dither, duotone, print, `[data-fx]`, `[data-print]`, `[data-scene]`, `[data-big-scene]`,
-`[data-ui-loop]`, `[data-m-loop]`, `[data-m-count]`, SVG animation, GIFs, Lottie, a
-custom cursor and any scroll or animation library. Allowed: the hero's entrance and the one or two
-dealt photo- or type-led moments (`photo-chapters`, `pinned-chapters`, `picture-develops` in its
-film look, `word-highlight`: `moments.md`), `fx-map` baked still, `fx-photo` as a
-plain photograph, real icons, a still diagram (not on a place), and on a physical product whose
-brief asks for 3D its own product render (`[data-product]`, `effects-objects.md`): the product's
-picture, not an effect: stills by default, live only when asked (`data-product-mode="live"`), at
-most one live context, on the flat ground, its poster beneath. Without that ask a product with no
-photographs is shown in stand-in photographs (`photos.md`).
+| page kind | effects it is dealt |
+|---|---|
+| tech (hardware), software, gaming | any effect whose tones the kind takes (tech: product, tech, editorial; software: tech, editorial, product; gaming: playful, tech), any intensity |
+| place, service | none: the plan says "no WebGL" there, and every effect is a shader, the quiet treatments too |
+| product | none. For hardware eligible for shaders, use `--page tech` |
+
+Quiet treatments also use WebGL. The dealer keeps them off place, service and product pages.
+
+- `grain-gradient`: soft page colours under still-looking film grain; it reads as printed paper, not
+  as a screen.
+- `soft-light-bars`: light through slats on a wall, breathing slowly; it is the window light of a
+  room in the morning.
+- `line-engraving`: still engraved lines like a banknote or an old print; a law firm, a bookshop, a
+  roastery's label.
+- `film-light-leak`: light bleeding in at the edge of a dark or coloured frame with film grain; a
+  bar, a photographer, a night kitchen (dark and colour pages only).
+- `duotone-grade`: never dealt, only named (`--slots hero:duotone-grade`), as a calm study of
+  window light; never on a client's photograph.
+
+Kept off place and service, and why: the light shows (`orb-sphere`, `spotlight-cone`, `god-rays`,
+`prism-dispersion`, `aurora-curtains`, `caustics`) are stage lighting with a subject of their own;
+the patterns (`grid-pulse`, `dotted-globe`, `dot-terrain`, `ruled-grounds`, `contour-lines`,
+`ridgeline`) and the dithers (`ascii-shade`, `bayer-dither`, `halftone-screen`) read as data or code;
+`gradient-mesh`, `silk-folds` and `fluted-glass` can fill an inset panel. A painted landscape belongs to a game world. On a light palette keep the page flat and put the field inside the product panel. `edge-glow` lights a prompt box. Use a flat interface on place, service and product. Choose the lead picture with the ladder in `photos.md`. A built drawing, chart or working control can show the subject. Keep shaders, tech gradients, glass and prints off these pages. A requested 3D product view can use its own rendered still.
 
 ## What each kind gets
 
 | | tech | product, service (other) | place |
 |---|---|---|---|
-| Lead picture | the client's UI (hardware: its photographs or CAD render, else stand-in photographs of its kind, never an effect or an order form alone; a game: its name and its art, else its name over a stand-in photograph of its setting; a render only when the brief asks for 3D) | its photographs; a product without them: stand-in photographs of its kind (a render only when the brief asks for 3D) | its photographs (a remote place: its region's landscape) |
-| The one effect | a live ground, a WebGL part, an object or a big scene | none | none |
-| Card panel grounds | one card group, still, from the effect's family; with a big scene the lit ground (`data-ground`), no `data-fx` | the client's photograph | none |
-| Moments | 1 or 2 a page, two at most in all: in sections, one of them may sit in the hero | 1 or 2 in sections, photo- or type-led (`moments.md`) | 1 or 2 in sections, photo- or type-led (`moments.md`) |
-| Big scene | 0 or 1 (it is the effect) | none | none |
-| Diagram cards | 0 to 2, pulsing | 0 or 1, still | none |
-| Loops | one timed loop, one per card group | none | none |
+| Lead picture | Client art, product UI or built world | Product, work or a drawing of it | The place or its region |
+| The one effect | Usually none on a quiet page; otherwise a kind-matched ground | None | None |
+| Card panel grounds | One group from the effect's family, held still | Flat ground | Flat ground |
+| Big scene | 0 or 1, dealt by fit (`scenes.md`) | 0 or 1, dealt by fit | 0 or 1, dealt by fit |
+| Diagram cards | 0 to 2, pulsing | 0 or 1 | none |
+| Loops | inside card visuals, one per card group | inside card visuals | inside card visuals |
 | CSS grounds | 0 to 2 (`backgrounds.md`) | flat tokens | flat tokens |
 
-**The subject before the effect** (in testing: a robot arm shown as a silk shader and an order form,
-and an unnamed game shown as an abstract effect, both lost to pages that showed the thing). An
-effect never stands where the product, the device or the game's world should be. Hardware with no
-photographs or client renders takes stand-in photographs of the same kind of machine at work, and
-a game with no art files its name set large over stand-in photographs of its setting (`photos.md`,
-Live search; `sections.md`, Product and Gaming), full bleed in the world section. When the brief
-asks for 3D, a product render (`effects-objects.md`, Product renders) is the picture instead, not
-the effect: the page's one effect may sit behind it as the stage's ground (every render placement
-is transparent over its frame), counts as the beat and shares the four contexts with it; it never
-replaces the picture and never sits beside it as a second focal visual.
-
-Every visual that is not the effect, a card ground, a moment, the scene or a product render is a
-real UI capture or a real photograph. A photograph is never filtered, printed, dithered or graded on any page.
+**Show the subject first.** Put the product or game world in the hero. Use `photos.md` for missing pictures. Keep the effect behind the subject and the photograph free of filters.
 
 ## Tech budget
 
 - **One effect:** one live ground (the hero ground, or a ground inside the one framed
   `[data-visual]` window under an h2), or one WebGL part (an `fx-*` that holds a context: the button
   fill, a search or prompt glow, the edge-glow plan, spotlight, globe, avatar, logos, progress,
-  dither object, filled headline or stat), or one object, or one big scene. A grain, dither or
+  dither object, filled headline or stat), or one object. A dealt big scene is a beat of its own
+  beside it, in another section; a scene dealt as the hero takes the effect's place (the plan deals
+  none then), and a game's effect goes on a band, never over its key art. A grain, dither or
   texture CSS ground counts as it. Never in a fixed layer, never behind body copy, never a
   page-long canvas; a 3D world lives in the hero only.
 - **Card grounds** (house rule: "gradients and effects ... as a card's background with a smaller
   card of text or UI on top"): one card group may hold quiet grounds from the effect's family,
   drawn once and held as pictures (system.js frees their contexts); not a second live effect. With
-  a big scene there is no `data-fx` outside a moment (the checker FAILs it, MO-16, MO-23): the card
-  panels take the lit ground (`data-ground`).
-- **Moments** (house rule): up to two section moments that may follow the scroll (letters, liquid,
-  a section transition, a counter, a marquee row), each in its own section, and at most one
-  non-scroll moment (load, hover or click) in the hero or `[data-visual]`, never in or beside the
-  scene's section; two moments in all at most. A moment built as an `fx` part carries its own `data-fx` id on its
-  own section; it is not a second ground.
-- **Beats:** the effect, the scene and the moments are the page's beats, up to three on tech. Name
-  each and its section in the plan; never two in one section or in neighbouring sections; a calm
-  section between them; the back third of the page calm before the close. CSS grounds, card
-  grounds, diagrams, card loops and hovers are not beats.
-- **One pointer effect** a page: a hover or liquid moment, `fx-button`, `fx-spotlight` or an object
+  a big scene the one dealt effect is the only `data-fx` outside a moment (a second FAILs, MO-16,
+  MO-23): the card panels take the lit ground (`data-ground`).
+- **Moments and scenes.** Follow the PLAN's host for each. A text moment belongs on an existing heading unless the notes hold the page's main claim. See `moments.md` for carries and counts. Keep a calm section between two scrubbed parts.
+- **One pointer effect** a page: a hover or liquid moment, `fx-spotlight` or an object
   that turns to the pointer, never two. Never a replaced cursor, never a magnetic button.
 - **At most four live WebGL contexts** at once (house rule): the effect plus the moments' own canvases;
   `perf.mjs` fails above four.
@@ -84,10 +78,11 @@ real UI capture or a real photograph. A photograph is never filtered, printed, d
 ## Deal the effect, never by taste
 
 `node <skill>/scripts/effects.mjs list` shows each id with its family, `quiet` or `focal`, and its
-slots. `<kind>` is the page's ground: `light`, `dark` or `colour`; `<site-kind>` is software, gaming or tech.
+slots. `<kind>` is the page's ground: `light`, `dark` or `colour`; `<site-kind>` is the page's kind (on place, service and product one slot, `--slots hero` or `--slots band`).
 
 ```bash
-# the effect: an effect hero takes --slots hero; a photograph or UI hero puts it in the one [data-visual] frame: --slots band
+# the effect: an effect hero takes --slots hero; a photograph or UI hero puts it in the one [data-visual] frame: --slots band;
+# a game always --slots band (its key art is the hero); start.mjs plan does all of this
 node <skill>/scripts/effects.mjs pick --page <site-kind> --palette <kind> --slots hero --quiet --seed <S> --history .taste-skill/effects-history.json
 # one card group's still grounds, same family (a pattern or dither effect: --family mesh)
 node <skill>/scripts/effects.mjs pick --page <site-kind> --palette <kind> --slots card --family <the effect's family> --exclude <the effect>,<NOUI> --quiet --seed <S> --history .taste-skill/effects-history.json
@@ -97,7 +92,7 @@ node <skill>/scripts/effects.mjs pick --page <site-kind> --palette <kind> --slot
 fragment, a card group), add the patterns and prints to `--exclude`; `<NOUI>` is
 `ruled-grounds,grid-pulse,contour-lines,dot-terrain,dotted-globe,ridgeline,halftone-screen,bayer-dither,ascii-shade,line-engraving,duotone-grade`.
 
-- **Quiet** grounds are an even field that holds UI (`grain-gradient`, `painterly-landscape`,
+- **Quiet** grounds are an even field that holds UI (`grain-gradient`,
   `gradient-mesh`, `silk-folds`, `fluted-glass`): a soft field behind UI, never a pattern. **Focal**
   grounds have a subject (`orb-sphere`, `spotlight-cone`, `god-rays`, `aurora-curtains`,
   `caustics`): alone in the hero, nothing over them.
@@ -111,27 +106,13 @@ fragment, a card group), add the patterns and prints to `--exclude`; `<NOUI>` is
 
 ## Deal the moments and the scene
 
-**Moments** (1 or 2, on every kind): dealt with `moments.mjs pick --page <kind>`, the excludes and the hero rule
-exactly as `moments.md` (Deal them) says; pass the scene and the effect so the WebGL total stays
-within four. Never a moment in the scene's section or beside it.
-
-**Big scene** (0 or 1, the page's effect): one at random from the scenes whose `types` in
-`assets/scenes/index.json` hold the page's site-kind and whose `needs` the brief meets (the table in
-`scenes.md`), away from the last three:
+`start.mjs plan` runs the motion dealer. For a direct pick pass the actual section count, material in the copy notes and the dealt effect:
 
 ```bash
-node -e "const fs=require('fs'),f='.taste-skill/scenes-history.json';let h=[];try{h=JSON.parse(fs.readFileSync(f))}catch{}const a=process.argv.slice(1),k=Math.min(3,a.length-1),p=a.filter(i=>!(k?h.slice(-k):[]).includes(i));const id=p[Math.floor(Math.random()*p.length)];fs.mkdirSync('.taste-skill',{recursive:true});fs.writeFileSync(f,JSON.stringify([...h,id]));console.log(id)" <the fitting ids>
+node <skill>/scripts/moments.mjs pick --page <kind> --sections <N> --carry <material> --scene deal --effects <id> --history .taste-skill/history.json
 ```
 
-When the dealt scene's `needs` turn out unmet, deal again without that id; none when no id is
-left. A scene is the hero only when its `restH` is 1; the three hero scenes rest in two screens
-today, so they go below the dealt hero as a two-screen section (`scenes.md`, Who gets one). Never
-a scene with a moment its `avoidMoments` (in `index.json`) lists, or with its twin: pass the scene
-as `--scene <id>` to the moments deal, and `pick` leaves out its avoidMoments and twins itself.
-Markup and checks: `scenes.md`.
-
-**Its height (rule 3):** `{"hold": 1}` and `--h` = the scene's `restH`, as `scenes.md` (Its
-height) says; no page CSS; the scene's section stays one or two screens like every other.
+Use the printed host and the matching recipe in `moments.md` or `scenes.md`. A scene needs its own material.
 
 ## Where things sit
 
@@ -180,3 +161,5 @@ height) says; no page CSS; the scene's section stays one or two screens like eve
   violet or lavender.
 - A site's code, assets or signature device copied: take only the generic idea, built from the
   skill's own scenes and moments with the client's content.
+
+Use the dealt still or the moving field once. Give the emitted `.show-field` the dimensions of the named panel or band. Keep the pause button outside the decorative shader element.

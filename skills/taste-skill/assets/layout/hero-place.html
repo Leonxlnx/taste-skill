@@ -1,7 +1,7 @@
 <!doctype html>
-<!-- layout v4 demo: hero-place (heroes.json "place"): local-business Recipe 3, the only place hero, never dealt
+<!-- layout v4 demo: hero-place (heroes.json "place"): local-business Recipe 3, the photo-led place hero, shown in its band form
      (ST-53, PH-47, PH-81). The client's photograph full-bleed under the header with nothing on it; the h1 on
-     columns 1-6 under it, the sub-line and one button from the split line. type: place. fonts: fraunces. -->
+     columns 1-8 under it, the sub-line and one button from the split line. type: place. fonts: fraunces. -->
 <html lang="en" data-type="place" data-radius="sharp" data-ground="sand" data-buttons="block">
 <head>
 <meta charset="utf-8">
@@ -16,9 +16,9 @@
 <link rel="stylesheet" href="layout.css">
 <style>
 :root {
-  --p-bg: #f7f2ea; --p-surface: #eee5d7; --p-ink: #211c17; --p-muted: #665c51;
+  --p-bg: #f7f2ea; --p-surface: #eee5d7; --p-ink: #211c17; --p-muted: #424242;
   --p-accent: #b4532a; --p-accent-ink: #ffffff; --p-action: #211c17; --p-action-ink: #f7f2ea;
-  --p-inv-bg: #211c17; --p-inv-surface: #2d2620; --p-inv-ink: #f7f2ea; --p-inv-muted: #b9ad9e;
+  --p-inv-bg: #211c17; --p-inv-surface: #2d2620; --p-inv-ink: #f7f2ea; --p-inv-muted: #bdbdbd;
   --p-inv-accent: #e08a5c; --p-inv-accent-ink: #211c17; --p-inv-action: #f7f2ea; --p-inv-action-ink: #211c17;
   --font-display: "Fraunces", Georgia, serif; --font-text: "Figtree", system-ui, sans-serif;
   --display-weight: 400; --display-tracking: -0.015em; --display-axes: 'SOFT' 70, 'WONK' 0;
@@ -43,7 +43,8 @@
 </header>
 
 <main id="top">
-  <section class="hero hero--place" data-enter aria-labelledby="hero-h">
+  <!-- Use data-form="foot" for a calm lower-left crop at both sizes. Otherwise use bleed. -->
+  <section class="hero hero--place" data-enter="still" aria-labelledby="hero-h">
     <img class="hero__bg" data-phone-fill src="img/photo-c8.jpg" alt="Milk poured into a cup of latte art, held in one hand, in warm light" style="--ly-pos: 50% 52%" fetchpriority="high">
     <div class="wrap"><div class="hero-text">
       <div class="hero__text">
@@ -51,7 +52,24 @@
         <p class="hero__lead">A bakery and coffee bar on Henderson Street, open today from 7:30 to 16:00.</p>
         <div class="btn-row"><a class="btn btn--primary" href="#counter">See today's bake</a></div>
       </div>
-    </div></div>
+    </div>
+    <!-- For table bookings, place this form after .hero-text and use it as the hero's main action.
+         Give the full form at the close id="booking" and matching field names. Replace the sample price.
+    <form class="hero-book" method="get" action="#booking" aria-label="Choose a table">
+      <label class="field">Day<input type="date" name="date" required></label>
+      <label class="field">Time<input type="time" name="time" required></label>
+      <label class="field">People<select name="guests"><option>2</option><option>3</option><option>4</option></select></label>
+      <button class="btn btn--primary" type="submit">Request a table</button>
+      <small data-assumed>From £18 per person</small>
+    </form>
+    <a class="btn btn--primary hero-book-link" href="#booking">Request a table</a>
+    -->
+    </div>
+    <!-- When the shop sells several kinds, link up to three picks to their own item sections.
+    <nav class="hero-picks" aria-label="Browse the range">
+      <a href="#counter"><img src="img/photo-c7.jpg" alt=""><span>Filter coffee<small>£3.20</small></span></a>
+    </nav>
+    -->
   </section>
 
   <section class="section" id="counter" aria-labelledby="counter-h">
@@ -66,22 +84,26 @@
           <li><span class="rows__name">Cardamom bun<small>Out of the oven at 10:30</small></span><span class="rows__value">£3.10</span></li>
           <li><span class="rows__name">Rye with sunflower seeds<small>Thursdays and Saturdays</small></span><span class="rows__value">£4.80</span></li>
           <li><span class="rows__name">Filter coffee<small>This week: Huila, Colombia</small></span><span class="rows__value">£3.20</span></li>
+          <li><span class="rows__name">Almond croissant<small>Twice-baked, from yesterday's batch</small></span><span class="rows__value">£3.60</span></li>
+          <li><span class="rows__name">Seeded loaf<small>Order by noon for the next morning</small></span><span class="rows__value">£5.80</span></li>
         </ul>
       </div>
       <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: .8"><img src="img/photo-c96.jpg" alt="Hot water poured from a copper kettle into a pour-over dripper on a pale table" loading="lazy"></figure>
     </div>
   </section>
-</main>
-
-<footer class="footer closing footer--visit" id="contact" aria-labelledby="close-h">
+<section class="section closing" data-family="closing-action" id="contact" aria-labelledby="close-h">
   <div class="wrap">
     <div class="closing__cta close--photo">
       <div class="section-head--split">
         <div><h2 id="close-h">Order a cake</h2><p class="t-lead">Two days' notice, collected from the counter.</p></div>
-        <a class="btn btn--primary" href="mailto:cakes@saltmarsh.example">Order a cake<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        <a class="btn btn--primary" href="mailto:cakes@saltmarsh.example">Order a cake</a>
       </div>
       <div class="close__media"><img src="img/photo-c7.jpg" alt="Rosetta latte art in a white cup on a grey slate table" loading="lazy" style="--pos: 50% 45%"></div>
     </div>
+  </div>
+</section>
+</main>
+<footer class="footer footer--visit" aria-label="Footer"><div class="wrap">
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-4">

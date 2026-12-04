@@ -16,25 +16,378 @@
     spill                    a block runs past L or R without reaching the viewport edge.
     one-sided                a section's visuals stop short of R (or of L) while the text holds the other
                              line, and the composition is not centred.
-    screen-short             a section is shorter than one screen (the fixed header lies over its top).
-    screen-height            a section is not exactly one or two screens tall (at 1280 and wider, and on a
-                             phone; from 640 to 1279 a section may grow, but never past two screens). A live
-                             photo-chapters section (.is-live) is a whole number of screens, up to four.
-    sparse                   a section's content fills under 50% of it (the aim is 55%); a dealt statement
-                             moment's own section (.statement holding a data-moment, or any section holding word-highlight) is type by design.
-    neighbour                with a section framed as the judge frames it (its top at the top of the
-                             screen, and again one screen down when it is two screens tall), ink of
-                             another section shows.
-    neighbour-ground         ... or another section's own ground (a colour band) shows.
+    section-height           a section is stretched past its content: the empty band beyond its own padding
+                             (each side's padding counted as air up to 240px, 144 on a phone), or the largest
+                             empty strip between two pieces of its content, is a third of its height or more. A
+                             section is as tall as its content and its air (system.css pads it --padt and --padb).
+                             The hero, a scene, a moment that holds its stage and a section its layer fills are
+                             left out.
+    section-air              neighbouring content closer than 72px (56 on a phone), scaled by density.
     hero-fold                the hero does not fill the first screen, runs past it (taller than one
                              screen), or the next section shows on it.
   Elements inside a visual (cards, frames, panels, stages, UI fragments, a collage) are not page edges.
-  data-edge-free on an element skips it; data-screen="free" on a section skips the screen rules.
+  data-edge-free on an element skips it; data-screen="free" on a section skips the section rules.
+
+  window.lyFinish({ reveal, wide }) (async: it scrolls) - the finish checks, the faults the 2.5.2 test builds
+  shipped. Each finding: { rule, where, detail, fix, sev } (sev 'WARN' never blocks; no sev is a FAIL).
+    empty-band       the empty strip above a section's first content and under its lowest (text, picture, control,
+                     a box with its own ground) beyond its own padding (240px a side at most, 144 on a phone), or
+                     a strip between two pieces of it, a third of the section's height or more (FAIL). A section that holds a pinned moment or a scene is left out: it
+                     holds its stage on purpose.
+    uneven-columns   a split (.grid columns side by side, at any width where they still stand side by side) whose
+                     shorter column's lowest content ends above the taller one's by over 30% of the section's
+                     height (FAIL), over 20% (WARN). Sticky columns, moments, scenes and the hero are left out.
+    blank-screen    one screen of a section (its first, or a later one when it is taller than a screen) shows
+                     nothing, after the check scrolled to it and waited for what reveals there.
+    placeholder      a [data-placeholder] element, or an .example address or domain printed in the page's words.
+    moment-target    a [data-moment] root that lacks what its moment needs (picture-develops: one <img> as its
+                     direct child), so the moment does nothing or hides what it holds.
+    moment-hidden    a dealt moment that shows nothing once it is scrolled into view.
+    moment-idle      (WARN) a moment whose root the page left exactly as written after it came into view.
+    subject-repeat   (WARN) different photographs with one data-subject in two sections or more (the same file
+                     twice is the checker's photo-repeat, which the gate holds as a FAIL).
+    number-repeat    (WARN) one UI number ("2,412 ms", "$48") printed in three sections or more.
+    heading-repeat   (WARN) two headings with the same words, or one holding the whole of the other.
 */
+// Geometry and resting-state probes used by both browser checks.
+window.lyRules = (() => {
+  const own = 'section[data-own]';
+  const isPeek = hero => hero?.matches('.hero--peek, .hero--centred:has(.hero__window)');
+  const peekFrame = hero => hero.querySelector('.hero__window,.app-frame,.device') || hero.querySelector('.hero__collage,.hero__media,.hero__art,.hero-visual,.panel');
+  // what of the window the first screen must show: 44% of the screen's height, never under 300px (396px at 1440x900,
+  // 338px at 1024x768: a fixed 420px left no room for a two-line headline on a short laptop), all of a shorter window;
+  // on a phone 300px (layout-v4.md, Product window; gate.md)
+  const peekNeed = h => Math.min(h, innerWidth < 640 ? 300 : Math.max(300, Math.round(innerHeight * 0.44)));
+  function peek(hero) {
+    if (!isPeek(hero)) return null;
+    const frame = peekFrame(hero);
+    if (!frame) return null;
+    const r = frame.getBoundingClientRect(), top = r.top + scrollY;
+    return top >= 0 && r.height <= 761 && r.height > 0 && innerHeight - top >= peekNeed(r.height) - 1 ? frame : null;
+  }
+  function picks(hero) {
+    const row = hero?.querySelector(':scope > .hero-picks');
+    if (!row || !row.clientHeight || !row.children.length || row.children.length > 3) return null;
+    const valid = [...row.children].every(link => {
+      if (!link.matches('a[href^="#"]') || link.hash.length < 2) return false;
+      const target = document.getElementById(link.hash.slice(1));
+      const image = link.querySelector('img'), price = link.querySelector('small');
+      if (!target || hero.contains(target) || !image?.getBoundingClientRect().width || !price?.innerText.trim()) return false;
+      const name = link.innerText.replace(price.innerText, '').trim();
+      return name.length > 0 && link.getBoundingClientRect().height > 0;
+    });
+    return valid ? row : null;
+  }
+  function edgePicture(el) {
+    const frame = el.closest('.edge-split > .edge-photo,.colour-half > .edge-photo,.near-stack > .frame--near') || (el.matches('.near-stack') && el);
+    if (!frame) return false;
+    const r = frame.getBoundingClientRect(), w = document.documentElement.clientWidth;
+    const close = (a,b) => Math.abs(a-b) <= 2;
+    if (frame.matches('.frame--near,.near-stack')) {
+      const near = parseFloat(getComputedStyle(frame).getPropertyValue('--near')) || 8;
+      return close(r.left,near) && close(r.right,w-near);
+    }
+    if (innerWidth < 768) return close(r.left,0) && close(r.right,w);
+    const wrap = frame.parentElement.querySelector(':scope > .wrap')?.getBoundingClientRect();
+    if (!wrap) return false;
+    const gap = parseFloat(getComputedStyle(frame).getPropertyValue('--gutter'));
+    const start = frame.parentElement.matches('.colour-half') ? w / 2 : wrap.left + (wrap.width + gap) * 5 / 12;
+    return (close(r.left,start) && close(r.right,w)) || (close(r.left,0) && close(r.right,w-start));
+  }
+  function edgeWords(el) {
+    const block = el.closest('.edge-split > .wrap > .edge-copy,.colour-half > .wrap > .edge-copy');
+    if (!block) return null;
+    const wrap = block.parentElement.getBoundingClientRect(), r = block.getBoundingClientRect();
+    const gap = parseFloat(getComputedStyle(block).getPropertyValue('--gutter')) || 24;
+    const width = innerWidth < 768 ? wrap.width : (wrap.width + gap) * 5 / 12 - gap;
+    return Math.abs(r.width-width) <= 2 && (Math.abs(r.left-wrap.left)<=2 || Math.abs(r.right-wrap.right)<=2) ? block : null;
+  }
+  function itemRail(el) {
+    return innerWidth < 640 && el.matches('.wrap .item-row') && getComputedStyle(el).overflowX === 'auto' &&
+      getComputedStyle(el).scrollSnapType.startsWith('x ') && el.children.length >= 3 && el.children.length <= 5;
+  }
+  function mirrored(el) {
+    const grid=el?.closest('.grid.grid--mirror');
+    if (!grid || grid.children.length!==2 || innerWidth<1024) return null;
+    const first=[...document.querySelectorAll('main .grid.grid--mirror')].find(g=>!g.closest('section[data-own]'));
+    if (grid !== first) return null;
+    const [words,picture]=grid.children, wr=words.getBoundingClientRect(), pr=picture.getBoundingClientRect();
+    return words.querySelector('h1,h2,h3') && (picture.matches('img,svg,canvas,video') || picture.querySelector('img,svg,canvas,video')) && wr.left>=pr.right-2 ? words : null;
+  }
+  function booking(hero) {
+    const band = hero?.nextElementSibling?.matches('details.booking-band') ? hero.nextElementSibling : null;
+    const form = (band || hero)?.querySelector('.hero-book:is(form,[role="form"])');
+    if (!form || form.querySelectorAll('input:not([type=hidden]),select').length < 2 || !form.querySelector('button:not([type]),button[type=submit],input[type=submit]')) return null;
+    const visible = el => !!el?.getClientRects().length && getComputedStyle(el).visibility !== 'hidden' && !el.closest('[hidden],[inert]');
+    const link = form.nextElementSibling?.matches('.hero-book-link') ? form.nextElementSibling :
+      [...hero.querySelectorAll('a[href]')].find(a => a.getAttribute('href') === form.getAttribute('action') && visible(a));
+    return visible(form) || visible(link) || visible(band?.querySelector('summary')) ? form : null;
+  }
+  function holdsStage(section) {
+    if (section.matches('.mo-cl__under') && section.parentElement?.matches('[data-moment="closing-lift"].is-live') &&
+        section.previousElementSibling?.matches('.mo-cl__sheet') && getComputedStyle(section).position === 'sticky') return true;
+    if (section.matches('[data-big-scene],[data-scene],.sc') || section.querySelector('[data-big-scene],[data-scene]')) return true;
+    return [section,...section.querySelectorAll('[data-moment]')].filter(m=>m.matches('[data-moment]')).some(m=>
+      [m,...m.querySelectorAll('*')].some(e=>getComputedStyle(e).position==='sticky' && e.getBoundingClientRect().height>0));
+  }
+  // The distance a full-width sticky stage travels is scroll space, not a blank band.
+  function stickyStage(section) {
+    for (const el of section.querySelectorAll('*')) {
+      const style = getComputedStyle(el);
+      if (style.position !== 'sticky' && !el.parentElement?.matches('.pin-spacer')) continue;
+      const host = el.parentElement, stage = el.getBoundingClientRect(), box = host.getBoundingClientRect();
+      if (stage.width >= section.clientWidth * .6 && stage.height >= innerHeight * .35 &&
+          box.height > stage.height + innerHeight * .25) return {stage, box};
+    }
+    return null;
+  }
+  function colour(el) {
+    for (let p = el; p; p = p.parentElement) {
+      const c = getComputedStyle(p).backgroundColor;
+      if (!/transparent|rgba\([^)]*,\s*0\)$/.test(c)) return c;
+    }
+    return 'rgb(255, 255, 255)';
+  }
+  function air(a, b) {
+    const root = document.documentElement, phone = root.clientWidth < 640;
+    const scale = parseFloat(getComputedStyle(root).getPropertyValue('--density')) || ({open:1.15,compact:.85}[root.dataset.density] || 1);
+    const normal = (phone ? 56 : 72) * scale;
+    const compact = a?.matches('.section--compact') || b?.matches('.section--compact');
+    const min = compact ? Math.min(normal, Math.max(32, Math.min(48,root.clientWidth * .0334))) : normal;
+    return {min, max:(phone ? 200 : 280) * scale};
+  }
+  function emptyRun(above, below, inside, height, limit = air().max) {
+    const edge = Math.max(above, below), longest = Math.max(edge, inside);
+    return {edge, longest, fails: longest >= height / 3 || longest > limit};
+  }
+  function fullPicture(sec) {
+    return /url\(|image-set\(/.test(getComputedStyle(sec).backgroundImage) || [...sec.querySelectorAll('img,video,canvas,svg,[role="img"]')].some(e => {
+      const r = e.getBoundingClientRect();
+      return r.width >= document.documentElement.clientWidth - 3 && r.height >= 120;
+    });
+  }
+  function blankRun(sections, top, bottom) {
+    const painted=[];
+    for (const section of sections) {
+      const hold = stickyStage(section);
+      if (hold) {
+        for (const [a,b] of [[hold.box.top, hold.stage.top], [hold.stage.bottom, hold.box.bottom]]) {
+          if (b > top && a < bottom && b > a) painted.push([Math.max(top,a),Math.min(bottom,b)]);
+        }
+      }
+      const layers=[...section.querySelectorAll('img,video,canvas,svg,.app-frame,[role=img],.layer,[data-scene],[data-big-scene],[data-moment]:not(section)')];
+      if (/url\(|image-set\(/.test(getComputedStyle(section).backgroundImage)) layers.push(section);
+      for (const el of layers) {
+        const r=el.getBoundingClientRect();
+        if (r.width<120 || r.height<48 || r.bottom<=top || r.top>=bottom) continue;
+        const style=getComputedStyle(el);
+        if (style.visibility!=='hidden' && +style.opacity>0) painted.push([Math.max(top,r.top),Math.min(bottom,r.bottom)]);
+      }
+    }
+    let edge=top, longest=0;
+    for (const [from,to] of painted.sort((a,b)=>a[0]-b[0])) { longest=Math.max(longest,from-edge); edge=Math.max(edge,to); }
+    return Math.max(longest,bottom-edge);
+  }
+  const explaining = /\b(?:illustrative (?:image|picture|photo(?:graph)?|render(?:ing)?)|(?:drawing|illustration|picture|photo(?:graph)?|render(?:ing)?|image) of|(?:this|the) (?:picture|photo(?:graph)?|image|drawing|illustration) (?:is|shows|depicts|represents)|for (?:illustrative purposes|illustration only)|stock photo(?:graph)?|stand[- ]in|placeholder|shown (?:above|below|here)|made (?:in|with) code)\b/i;
+  function factOwner(line) {
+    const scope=line.closest('figure,article,.item-row > li') || line.parentElement;
+    if (!scope) return null;
+    const nodes=[...scope.querySelectorAll('picture,img,video,svg,canvas,.app-frame,[data-chart],[data-diagram],[data-ui],[role="img"],[aria-hidden="true"],.fact-line')];
+    const pictures=nodes.filter(n=>!n.matches('.fact-line') && !n.parentElement?.closest('picture,svg,.app-frame,[role="img"]'));
+    const index=nodes.indexOf(line);
+    return pictures.findLast(n=>nodes.indexOf(n)<index) || pictures[0] || null;
+  }
+  function fact(e) {
+    const line = e.closest('.fact-line');
+    if (!line) return null;
+    const t = line.textContent.trim().replace(/\s+/g,' '), frame = line.closest('figure,article,.item-row > li') || line.parentElement;
+    const picture = factOwner(line);
+    return Boolean(picture && [...frame.querySelectorAll('.fact-line')].filter(x=>factOwner(x)===picture).length===1 && t && [...t].length <= 60 && !explaining.test(t) && !/^(?:illustration|drawing|render|image|photograph)[.!]?$/i.test(t));
+  }
+  // Measure the outer composition. A pair of columns inside a table or a product screen is one subject.
+  function familyOf(section) {
+    const declared = section.dataset.family?.trim().toLowerCase();
+    if (declared) return declared.replace(/^split-.+$/, 'split');
+    if (section.matches('footer,.closing')) return 'closing-action';
+    if (section.querySelector('h1')) return 'hero';
+    const wrap = section.querySelector(':scope > .wrap,:scope > .container') || section;
+    if (section.matches('[class*="split-"],.split') || wrap.querySelector(':scope > [class*="split-"],:scope > .split')) return 'split';
+    const surface = [...wrap.children].find(e => e.matches('.grid,[class*="split"],[class*="columns"]') || ['grid','flex','inline-grid','inline-flex'].includes(getComputedStyle(e).display)) || wrap;
+    const items = [...surface.children].filter(e => e.getBoundingClientRect().height && e.getBoundingClientRect().width);
+    if (items.length >= 2 && items.every(e => e.matches('article,li,.card,[class*="card--"]'))) {
+      if (items.every(e => e.querySelector('[itemprop=price],.price,.plan-price'))) return 'pricing';
+      return 'feature-grid';
+    }
+    const tracks = items.map(e => e.getBoundingClientRect());
+    if (tracks.length === 2 && (tracks[0].right <= tracks[1].left + 2 || tracks[1].right <= tracks[0].left + 2) &&
+        Math.min(tracks[0].bottom,tracks[1].bottom) > Math.max(tracks[0].top,tracks[1].top)) return 'split';
+    for (const [selector,family] of [['table,[role=table]','comparison'],['details','questions'],['figure:has(img) + figure:has(img)','photo-gallery'],['.logo-row,[data-part=logo-row]','logo-wall'],['.work-board,[data-chart]','wide-product-view'],['[role=tablist]','tabs'],['blockquote','single-quote'],['ol','steps'],['.app-frame,[data-ui],video','wide-product-view']]) {
+      if (wrap.querySelector(selector)) return family;
+    }
+    if (tracks.length >= 3 && Math.abs(tracks[0].top-tracks[2].top)<3) return 'feature-grid';
+    return 'editorial-statement';
+  }
+  function checkFamilies(secs, add) {
+    const subjects = secs.filter(sec => !sec.matches('footer') || sec.querySelector('.closing__cta,h2'));
+    if (subjects.length > 4) {
+      const families = subjects.map(familyOf);
+      for (let i=2; i<families.length; i++) {
+        if (families.slice(i-2,i+1).every(f => f==='split') && families[i-3]!=='split')
+          add('split-run',subjects[i].id || 'section '+(i+1),'Three consecutive split layouts.', 'WARN');
+      }
+      if (families.length >= 6 && new Set(families).size < 3)
+        add('one-family','page',families.length+' sections use fewer than three layout families.', 'WARN');
+    }
+  }
+  function page(kindOverride='') {
+    const secs = [...document.querySelectorAll('main > section,main > .section')].filter(e => e.getBoundingClientRect().height);
+    const out = [], ownSections = secs.filter(s => s.matches(own));
+    const add = (rule, where, detail, sev = 'FAIL') => out.push({rule, where, detail, sev});
+    if (secs.length && ownSections.length < (secs.length >= 6 ? 2 : 1)) add('own-count','page',secs.length + ' sections include ' + ownSections.length + ' own sections','WARN');
+    const kind = kindOverride || document.documentElement.dataset.type || document.querySelector('meta[name="page-type"],meta[name="page-kind"]')?.content;
+    checkFamilies(secs, add);
+    const photosIn = section => [...section.querySelectorAll('img')].filter(img => {
+      const r = img.getBoundingClientRect(), src = img.currentSrc || img.src;
+      return !/[.]svg(?:[?#]|$)|^data:image[/]svg/i.test(src) && r.width >= 80 && r.height >= 64 && img.checkVisibility();
+    });
+    const pictures = secs.map(photosIn);
+    if (pictures.flat().length >= 4) {
+      let run = [];
+      secs.forEach((sec,i) => {
+        const bounds = sec.querySelector('.wrap,.container')?.getBoundingClientRect();
+        const boxed = !sec.matches('.hero,footer') && bounds && pictures[i].length && pictures[i].every(img => {
+          const r = img.getBoundingClientRect(), rail = img.closest('.item-row')?.getBoundingClientRect();
+          return (rail || r).left >= bounds.left-2 && (rail || r).right <= bounds.right+2;
+        });
+        run = boxed ? [...run,sec] : [];
+        if (run.length === 3) add('boxed-run',run.map(s => s.id ? '#' + s.id : s.querySelector('h2')?.textContent).join(' / '),
+          'Three consecutive sections keep every photograph inside the wrap. Let one reach a screen edge.', 'WARN');
+      });
+    }
+    if (kind === 'place' && secs.length) {
+      const visiblePicture=e=>{const r=e.getBoundingClientRect();return r.width>=120 && r.height>=80};
+      const photos = new Set([...document.querySelectorAll('main img')].filter(visiblePicture).map(e=>e.currentSrc || e.src));
+      const built = [...document.querySelectorAll('main svg,main canvas,main [data-ui],main [data-chart],main [data-diagram],main .chart,main .app-frame,main [role="img"]')].some(visiblePicture);
+      const target = secs.length >= 6 ? 12 : 8;
+      if (built && photos.size < target) add('photo-set','page',photos.size+' photographs and a built subject view. The photo-led reference for this length is '+target+'.','WARN');
+    }
+    for (const sec of secs) {
+      const element = 'ul,ol,dl,table,form,[role="table"],[data-chart],.chart,[data-diagram],[data-ui],[data-own],[role="tablist"],input[type="range"]';
+      if (sec.matches('.hero,.section--hero,footer,.closing,[data-moment],[data-big-scene],[data-own]') ||
+          sec.querySelector(element + ',[data-moment],[data-big-scene],.closing__cta') || sec === secs[0] && sec.querySelector('h1')) continue;
+      const copy = document.createTreeWalker(sec, NodeFilter.SHOW_TEXT);
+      const words = [];
+      while (copy.nextNode()) {
+        const node = copy.currentNode, parent = node.parentElement;
+        if (parent.closest('h1,h2,h3,h4,h5,h6,script,style,template,svg,[hidden],[aria-hidden="true"]') || !parent.checkVisibility()) continue;
+        words.push(...(node.textContent.match(/[\p{L}\p{N}]+(?:[’'-][\p{L}\p{N}]+)*/gu) || []));
+      }
+      if (words.length < 25) add('thin-section',sec.id ? '#' + sec.id : sec.querySelector('h2')?.textContent || 'section',
+        words.length + ' words outside headings. Merge with a neighbour or show the fact that earns this section.', 'WARN');
+    }
+    for (const sec of ownSections) {
+      const at = sec.id ? '#' + sec.id : 'section[data-own="' + sec.dataset.own + '"]';
+      const sticky = [sec,...sec.querySelectorAll('*')].filter(e => getComputedStyle(e).position === 'sticky' && e.getClientRects().length);
+      if (sticky.length && (sticky.length > 1 || sticky.includes(sec) || sec.getBoundingClientRect().height > innerHeight * 2.5)) add('pinned',at,sticky.length + ' sticky elements in a section ' + (sec.offsetHeight / innerHeight).toFixed(2) + ' screens tall');
+      const auto = '[data-autoplay]:not([data-autoplay="false"]),[data-auto-advance]:not([data-auto-advance="false"]),[aria-roledescription="carousel"][data-interval],swiper-container[autoplay]';
+      const timer = sec.matches(auto) || !!sec.querySelector(auto) || [...document.scripts].some(s => {
+        const code=s.textContent;
+        const local=sec.contains(s) || (sec.id && ["'#"+sec.id+"'",'"#'+sec.id+'"',"getElementById('"+sec.id+"')",'getElementById("'+sec.id+'")'].some(key=>code.includes(key)));
+        return local && /\bsetInterval\s*\(/.test(code) && /\b(nextSlide|advance|selectedIndex|aria-selected|showSlide)\b/i.test(code);
+      });
+      const pause = [...sec.querySelectorAll('button,[role="button"]')].some(b =>
+        !b.disabled && b.getAttribute('aria-disabled')!=='true' && b.getClientRects().length && (/pause|stop/i.test((b.getAttribute('aria-label') || '')+' '+b.textContent) || b.hasAttribute('data-pause')));
+      if (timer && !pause) add('own-timer',at,'content advances on a timer without a pause control');
+    }
+    for (const el of document.querySelectorAll('svg,canvas,img,[role="img"]')) {
+      const desc=[el.getAttribute('aria-label'),el.getAttribute('alt'),el.querySelector('title')?.textContent,el.getAttribute('data-lookalike')].filter(Boolean).join(' ');
+      if (el.hasAttribute('data-lookalike') || /\b(?:redrawn|imitation|look[- ]?alike|replica)\b.{0,45}\b(?:logo|trademark)\b|\b(?:logo|trademark)\b.{0,45}\b(?:redrawn|imitation|look[- ]?alike|replica)\b/i.test(desc))
+        add('brand-lookalike',el.id || el.localName,'The mark is identified as a reproduction. Use the supplied or licensed brand artwork.');
+    }
+    for (const line of document.querySelectorAll('.fact-line')) if (!fact(line)) add('visual-caption',line.id || '.fact-line','Use one factual line of up to 60 characters for this picture.');
+    return out;
+  }
+  const countSelector='[data-count],[data-m-count],[data-count-to],[data-counter-end],[data-counter],.counter,.count-up,[data-count-up]';
+  function counterKey(e) {
+    if (e.id) return '#'+e.id;
+    const parts=[];
+    for (let p=e;p && p!==document.body;p=p.parentElement) {
+      if (p.id) { parts.unshift('#'+p.id); break; }
+      parts.unshift(p.localName+':'+([...p.parentElement.children].indexOf(p)+1));
+    }
+    return parts.join('/');
+  }
+  const numberLeaf = 'section[data-own] *,strong,b,output,[class*=stat],[class*=count]';
+  const counterCandidates = () => [...document.querySelectorAll(countSelector+','+numberLeaf)].filter(e =>
+    e.getClientRects().length && (e.matches(countSelector) || (!e.children.length && /^[-+]?\d[\d,.\s]*\s*(?:[%×x]|sec|ms)?$/i.test(e.textContent.trim()) && !e.closest('time,[role=timer],input,button,select,script,style'))));
+  const targetValue = e => ['data-count-to','data-counter-end','data-final','data-target','data-to','data-count','data-m-count','data-counter','data-count-up'].map(a=>e.getAttribute(a)).find(v=>v && /^\s*[-+]?\d[\d.,\s]*%?\s*$/.test(v));
+  function counters(undeclaredOnly=false, live=true) {
+    const values = {};
+    for (const el of counterCandidates()) {
+      if (undeclaredOnly && targetValue(el)) continue;
+      const text = el.textContent.trim();
+      // A running demo can be between steps. Its authored data-final is checked by still().
+      if (live && (el.closest('[data-part="demo-loop"]') || el.getAttribute('data-start')?.trim() === text)) continue;
+      values[counterKey(el)] = text;
+    }
+    return values;
+  }
+  const number = s => String(s).replace(/[,\s]/g,'').match(/[-+]?\d+(?:\.\d+)?/)?.[0];
+  function changedCounters(resting, live) {
+    const out=[];
+    for (const [key, value] of Object.entries(resting)) if (key in live && number(value)!=null && number(live[key])!=null && Number(number(value)) !== Number(number(live[key])))
+      out.push({rule:'still-wrong',sev:'FAIL',where:key,detail:'counter rests at "'+value+'", live value '+live[key]});
+    return out;
+  }
+  function faqAnswers(el) {
+    return [...el.querySelectorAll('.faq__item, .faq-item, [data-faq-item], details')].some(item => {
+      const question = item.querySelector('h2,h3,h4,summary');
+      return question?.textContent.trim() && [...item.querySelectorAll('p,dd')].some(p => p.textContent.trim() && !question.contains(p) && p.getClientRects().length);
+    });
+  }
+  // A choice indicator repeats for each option; only the selected option shows it.
+  function choiceStatus(el) {
+    if (!el?.matches('h2 > span, h3 > span, h4 > span, h2 > small, h3 > small, h4 > small')) return false;
+    const option = el.closest('article,li,[role=option]');
+    if (!option || !option.closest('section')?.querySelector('input[type=range],select,[role=radiogroup]')) return false;
+    const text = el.textContent.trim();
+    if (!text || text.length > 30) return false;
+    const choices = [...option.parentElement.children];
+    const selected = choices.filter(c => c.matches('[data-fit],[aria-selected=true],[aria-checked=true]'));
+    if (selected.length !== 1) return false;
+    const peers = choices.flatMap(c => [...c.querySelectorAll('h2 > span,h3 > span,h4 > span,h2 > small,h3 > small,h4 > small')])
+      .filter(p => p.tagName === el.tagName && p.textContent.trim() === text);
+    return peers.some(p => p !== el) && peers.some(p => selected[0].contains(p) && p.checkVisibility({visibilityProperty:true, opacityProperty:true}));
+  }
+  function still(finals={}) {
+    const out = [];
+    const candidates = new Set(counterCandidates());
+    for (const e of new Set([...document.querySelectorAll('section[data-own] *'),...candidates])) {
+      if (e.closest('template,script,style,noscript,[hidden],details:not([open]) > :not(summary)') || !e.getBoundingClientRect().width) continue;
+      if (e.matches('input[type=radio]') && !e.disabled && [...e.labels].some(l => l.getBoundingClientRect().width && l.checkVisibility({opacityProperty:true,visibilityProperty:true}))) continue;
+      let reason = '';
+      const t = e.textContent.trim();
+      if (candidates.has(e)) {
+        const expected=targetValue(e) || finals[counterKey(e)];
+        if (expected && number(expected)!=null && Number(number(t)) !== Number(number(expected))) reason = 'counter rests at "' + t + '", final value ' + expected;
+      }
+      if (!reason && e.closest(own) && !choiceStatus(e) && (e.matches('img,svg,canvas,input,select,textarea') || [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()))) {
+        for (let p = e; p; p = p.parentElement) {
+          const c = getComputedStyle(p);
+          if (+c.opacity === 0 || c.visibility === 'hidden') { reason = 'content is hidden without script'; break; }
+        }
+      }
+      if (reason) out.push({rule:'still-wrong',sev:'FAIL',where:e.id ? '#' + e.id : (e.closest(own)?.dataset.own || 'counter') + ' ' + e.localName,detail:reason});
+    }
+    return out;
+  }
+  return {faqAnswers,choiceStatus,isPeek,peek,peekNeed,peekFrame,picks,edgePicture,edgeWords,itemRail,mirrored,booking,colour,air,holdsStage,stickyStage,fullPicture,emptyRun,blankRun,explaining,fact,page,still,counters,changedCounters};
+})();
+
 window.lyCheck = function lyCheck(opts = {}) {
   const tol = opts.tol ?? 1.5;
   const vw = document.documentElement.clientWidth, vh = innerHeight, sy = scrollY;
-  const out = [], add = (rule, where, detail) => out.push({ rule, where, detail });
+  const out = window.lyRules.page(), add = (rule, where, detail, fix) => out.push({ rule, where, detail, fix });
   const R1 = n => Math.round(n * 10) / 10;
   const name = el => {
     if (!el) return '?';
@@ -47,6 +400,11 @@ window.lyCheck = function lyCheck(opts = {}) {
   const shown = el => {
     const c = getComputedStyle(el);
     if (c.display === 'none' || c.visibility === 'hidden') return false;
+    // the body of a closed <details> keeps a laid-out box that nobody sees (a foldout's rows below its section): only
+    // its summary shows
+    const fold = el.closest('details:not([open])');
+    if (fold && !el.closest('summary') && el !== fold) return false;
+    if (typeof el.checkVisibility === 'function' && !el.checkVisibility({ contentVisibilityAuto: false })) return false;
     for (let e = el; e && e !== document.body; e = e.parentElement) if (parseFloat(getComputedStyle(e).opacity) === 0 || e.hasAttribute('inert')) return false;
     const r = el.getBoundingClientRect();
     return r.width > 1 && r.height > 1;
@@ -80,9 +438,12 @@ window.lyCheck = function lyCheck(opts = {}) {
     }
     return false;
   };
-  const blocks = [...new Set(document.querySelectorAll(SEL))].filter(el => {
-    if (el.matches('[data-edge-free], script, style, template')) return false;
+  const blocks = [...new Set([...document.querySelectorAll(SEL), ...document.querySelectorAll('section[data-own] > .wrap')])].filter(el => {
+    if (el.closest('section[data-own]') && !el.matches('section[data-own] > .wrap')) return false;
+    if (el.matches('[data-edge-free],button.loop-pause[aria-pressed], script, style, template')) return false;
     if (el.parentElement && el.parentElement.closest(INSIDE)) return false;
+    const mask = el.closest('[data-part="logo-row"] .stock-mask');
+    if (mask && mask !== el && ['clip','hidden'].includes(getComputedStyle(mask).overflowX)) return false;
     if (inBox(el)) return false;
     const p = getComputedStyle(el).position;
     if (p === 'absolute' || p === 'fixed') return false;
@@ -100,7 +461,7 @@ window.lyCheck = function lyCheck(opts = {}) {
     const cen = centred(r) && (getComputedStyle(el).textAlign === 'center' || el.parentElement && getComputedStyle(el.parentElement).textAlign === 'center' || getComputedStyle(el.parentElement || el).justifyItems === 'center' || Math.abs(r.width - (R - L)) > 2);
     const sec = el.closest('main > *');
     if (sec) { if (!bySection.has(sec)) bySection.set(sec, []); bySection.get(sec).push({ el, r, full, bleedR, bleedL, text, cen }); }
-    if (full) continue;
+    if (full || window.lyRules.edgePicture(el)) continue;
     if (bleedR) { add('bleed-one-side', name(el), `runs from x ${R1(r.left)} out to the right viewport edge; the left side stays at ${R1(L)}`); continue; }
     if (bleedL) { add('bleed-one-side', name(el), `runs from the left viewport edge to x ${R1(r.right)}; the right side stays at ${R1(vw - R)} from the edge`); continue; }
     if (r.left < L - tol || r.right > R + tol) {
@@ -108,8 +469,8 @@ window.lyCheck = function lyCheck(opts = {}) {
       continue;
     }
     if (cen && !(Math.abs(r.left - L) <= tol)) continue;      // centred on the axis: fine both sides
-    if (!onStart(r.left)) add('edge-left', name(el), `starts at x ${R1(r.left)}; the lines are ${R1(L)} and the column starts`);
-    if (!text && !onEnd(r.right)) add('edge-right', name(el), `ends at x ${R1(r.right)}; the right line is ${R1(R)}`);
+    if (!onStart(r.left)) add('edge-left', name(el), `starts at x ${R1(r.left)}; the lines are ${R1(L)} and the column starts` + (el.closest('.faq') ? '. Use .faq--columns with the page gutter.' : ''));
+    if (!text && !onEnd(r.right)) add('edge-right', name(el), `The box ends at x ${R1(r.right)}px, so align its right edge within ${tol}px of the nearest column end at x ${R1(ends.reduce((a, b) => Math.abs(r.right-a) <= Math.abs(r.right-b) ? a : b))}px.`);
   }
 
   /* one-sided sections: visuals that stop short of the right line while text holds the left one */
@@ -120,13 +481,20 @@ window.lyCheck = function lyCheck(opts = {}) {
     const all = list.filter(b => !b.full);
     const aL = Math.min(...all.map(b => b.r.left));
     const sym = Math.abs((uL - L) - (R - uR)) <= tol + 1;
-    if (!sym && uR < R - tol && !vis.some(b => b.bleedR) && aL <= L + tol) add('one-sided', name(sec), `its visuals end at x ${R1(uR)}, short of the right line ${R1(R)}`);
+    const mirror=vis.every(b=>window.lyRules.mirrored(b.el)) && Math.abs(uL-L)<=tol;
+    // A working booking form can fill the right-hand column opposite a photograph.
+    const rightForm = [...sec.querySelectorAll('form')].some(form => {
+      const field = form.querySelector('input:not([type=hidden]), select, textarea');
+      return field && shown(field) && Math.abs(form.getBoundingClientRect().right - R) <= tol;
+    });
+    if (!mirror && !rightForm && !sym && uR < R - tol && !vis.some(b => b.bleedR) && aL <= L + tol) add('one-sided', name(sec), `its visuals end at x ${R1(uR)}, short of the right line ${R1(R)}`);
   }
 
   /* left lines: every page heading and lead starts on L or on one split line (the same on every split) */
   const heads = [...document.querySelectorAll('main :is(h1, h2, .hero__lead, .section-head > p)')].filter(e => shown(e) && !e.closest(INSIDE.replace(', .btn-row', '')) || (e.matches('h1') && shown(e)));
   const lefts = [];
   for (const e of heads) {
+    if (e.closest('section[data-own]')) continue;
     const r = e.getBoundingClientRect(), ta = getComputedStyle(e).textAlign;
     if (ta === 'center' || centred(r) && Math.abs(r.left - L) > tol) continue;
     if (e.closest('.hero__media, .hero__over') || inBox(e)) continue;   // words inside a picture (the film's frame) or a solid box are not a page line
@@ -144,7 +512,7 @@ window.lyCheck = function lyCheck(opts = {}) {
   const acts = navEl && [...navEl.querySelectorAll('.nav__actions > *, .nav__toggle')].filter(shown);
   if (acts && acts.length) {
     const right = Math.max(...acts.map(a => a.getBoundingClientRect().right));
-    if (Math.abs(right - R) > tol) add('edge-right', 'nav actions', `end at x ${R1(right)}, the page's right line is ${R1(R)}`);
+    if (Math.abs(right - R) > tol) add('edge-right', 'nav actions', `The navigation actions end at x ${R1(right)}px, so align their right edge within ${tol}px of the wrap edge at x ${R1(R)}px.`);
   }
 
   /* screens */
@@ -167,71 +535,83 @@ window.lyCheck = function lyCheck(opts = {}) {
     }
     return { top: t, bottom: b, left: l, right: rr };
   };
-  const inkOf = sec => [...sec.querySelectorAll('*')].filter(e => (e.matches(INK) || ownText(e)) && shown(e) && !e.closest('[data-edge-free]')).map(e => doc(clipped(e, sec))).filter(r => r.bottom - r.top > 1 && r.right > 0 && r.left < vw && r.right - r.left > 1);
-  const bgOf = el => { const c = getComputedStyle(el); return c.backgroundImage !== 'none' ? 'image' : (/rgba\(.*,\s*0\)$|transparent/.test(c.backgroundColor) ? null : c.backgroundColor); };
+  const inkOf = sec => [...sec.querySelectorAll('*')].filter(e => (e.matches(INK) || ownText(e)) && shown(e) && !e.closest('[data-edge-free], [data-crossing], [data-sticker]')).map(e => doc(clipped(e, sec))).filter(r => r.bottom - r.top > 1 && r.right > 0 && r.left < vw && r.right - r.left > 1);
+  // a section that holds its stage at the height its own module sets (a scene, or a moment that pins while it plays),
+  // and a section its own layer (a photograph or ground behind its words) fills
+  const holds = window.lyRules.holdsStage;
+  const layered = s => !!s.querySelector(':scope > :is(img, picture, video, canvas).layer') || getComputedStyle(s).backgroundImage !== 'none';
   const info = secs.map(s => {
     const r = doc(s.getBoundingClientRect());
     const ink = inkOf(s);
     const cTop = ink.length ? Math.min(...ink.map(i => i.top)) : r.top, cBot = ink.length ? Math.max(...ink.map(i => i.bottom)) : r.bottom;
-    // a live photo-chapters section is (hold + 1) screens by design, three or four (moments.md): whole screens, up to four
-    const chapters = s.matches('[data-moment="photo-chapters"].is-live') || !!s.querySelector('[data-moment="photo-chapters"].is-live');
-    // a dealt statement moment's own section (one statement alone in its screen, sections.md) is type on its ground by
-    // design, as the checker reads it: never sparse
-    const stmt = (s.matches('.statement, [class*="section--statement"], [data-statement]') && (s.matches('[data-moment]') || !!s.querySelector('[data-moment]')))
-      || s.matches('[data-moment="word-highlight"]') || !!s.querySelector('[data-moment="word-highlight"]');
-    return { el: s, r, ink, cTop, cBot, bg: bgOf(s), free: s.matches('[data-screen="free"]'), most: chapters ? 4 : 2, stmt };
+    return { el: s, r, ink, cTop, cBot, free: s.matches('[data-screen="free"]'), held: holds(s), layer: layered(s) };
   });
-  const pageBg = getComputedStyle(document.body).backgroundColor;
-  const footer = document.querySelector('body > footer, footer.footer');
+  // a section is as tall as its content and its air (system.css pads it --padt and --padb): the empty band beyond its
+  // padding (each side's padding counted as air up to 240px, 144 on a phone) or the largest empty strip between two
+  // pieces of its content, a third of its height or more, is a section stretched past its content
+  const cap = vw < 640 ? 144 : 240;
   info.forEach((s, i) => {
     const h = s.r.bottom - s.r.top;
-    if (!s.free && h < screen - tol) add('screen-short', name(s.el), `${Math.round(h)}px tall; one screen under the nav is ${Math.round(screen)}px`);
-    // a phone section is at least its screens and grows with what it holds (system.css): taller than a screen and
-    // filled by its content (0.7 of it or more, the rest is its padding) it is not off its count; one that grows
-    // past two screens still is (--hm: 2 and two groups, or less content)
-    const grown = vw < 640 && h > screen + tol && h <= 2 * screen + tol && (s.cBot - s.cTop) / h >= 0.7;
-    // a live photo-chapters section is sized in whole viewports by its own CSS, whatever the nav, so it is counted in
-    // viewports too (under a sticky nav a screen is the viewport less the nav)
-    const u = s.most > 2 ? vh : screen;
-    const exact = (vw >= 1280 || vw < 640) && !grown, off = Math.min(...Array.from({ length: s.most }, (_, k) => Math.abs(h - (k + 1) * u)));
-    if (!s.free && i > 0 && ((exact && off > tol) || h > s.most * u + tol)) add('screen-height', name(s.el), `${Math.round(h)}px, ${(h / u).toFixed(2)} screens; ${s.most > 2 ? 'a live photo-chapters section is a whole number of screens, four at most' : `a section is exactly one or two (--h)${vw < 640 ? ', or on a phone at least one that its content fills' : ''}`}`);
-    if (!s.free && !s.stmt && i > 0 && s.ink.length && (s.cBot - s.cTop) / h < 0.5) add('sparse', name(s.el), `its content fills ${Math.round(100 * (s.cBot - s.cTop) / h)}% of its screen; merge it or give it its visual (0.55 is the aim)`);
-    const ch = s.cBot - s.cTop;
-    // frame the section as the judge does: its top at the top of the screen (the hero at scroll 0), and a
-    // second frame one screen down when it is two screens tall; with a header that is not fixed, its top
-    // under the nav
+    // the view a reviewer frames the section in (check.mjs --shots): its top at the top of the screen, the hero at 0;
+    // with a header that is not fixed, its top under the nav
     const y0 = i === 0 ? 0 : (navPos === 'fixed' ? s.r.top : s.r.top - navH);
     s.frame = Math.max(0, Math.round(y0));
-    const ys = [y0]; if (h > screen * 1.5 && i > 0) ys.push(y0 + screen);
-    for (const y of ys) {
-    const top = y + navH, bot = y + vh;
-    info.forEach((o, j) => {
-      if (j === i) return;
-      const hit = o.ink.filter(k => k.bottom > top + 2 && k.top < bot - 2);
-      if (hit.length) {
-        const px = Math.max(...hit.map(k => Math.min(k.bottom, bot) - Math.max(k.top, top)));
-        add('neighbour', name(s.el), `framed, ${Math.round(px)}px of ${name(o.el)} shows`);
-      } else if (o.bg && o.bg !== s.bg && o.bg !== pageBg && o.r.bottom > top + 2 && o.r.top < bot - 2) {
-        const px = Math.min(o.r.bottom, bot) - Math.max(o.r.top, top);
-        add('neighbour-ground', name(s.el), `framed, ${Math.round(px)}px of ${name(o.el)}'s ground shows`);
-      }
-    });
-    if (footer && !s.free) {
-      const fr = doc(footer.getBoundingClientRect());
-      if (fr.top < bot - 2 && fr.bottom > top) add('neighbour', name(s.el), `framed, ${Math.round(Math.min(fr.bottom, bot) - Math.max(fr.top, top))}px of the footer shows`);
-    }
-    }
+    if (s.el.matches('.hero') || s.free || s.held || s.layer) return;
+    if (!s.ink.length) { add('section-height', name(s.el), `${Math.round(h)}px tall with no content in it`, 'give the section its content or take it out'); return; }
+    const c = getComputedStyle(s.el), airT = Math.min(parseFloat(c.paddingTop) || 0, cap), airB = Math.min(parseFloat(c.paddingBottom) || 0, cap);
+    const above = Math.max(0, s.cTop - s.r.top - airT), below = Math.max(0, s.r.bottom - airB - s.cBot);
+    const iv = s.ink.map(k => [k.top, k.bottom]).sort((a, b) => a[0] - b[0]);
+    let end = iv[0][1], hole = 0;
+    for (const [a, z] of iv.slice(1)) { if (a - end > hole) hole = a - end; end = Math.max(end, z); }
+    const {edge:band, longest:most, fails} = window.lyRules.emptyRun(above, below, hole, h);
+    if (fails) add('section-height', name(s.el), hole > band
+      ? `an empty strip of ${Math.round(hole)}px between two pieces of its content, ${Math.round(100 * most / h)}% of its ${Math.round(h)}px`
+      : `stretched past its content: ${Math.round(band)}px of its ${Math.round(h)}px (${Math.round(100 * most / h)}%) empty beyond its ${Math.round(airT)}px and ${Math.round(airB)}px of air`,
+    'let the section be as tall as its content and its air (no height, min-height or padding of its own) and close a hole between its parts; merge a short block into the section above, or give it the picture it lacks');
   });
-  if (info.length) {
+  // Measure adjacent occupied edges, including the padding chosen for same-ground and thin sections.
+  const {max} = window.lyRules.air();
+  // the same way out as uneven-columns and half-empty give, so fixing one never trips another (r9 Tern)
+  const EMPTY_BAND_FIX = 'close the strip where it starts: the section above ends on its content (a split column that ends short: stretch it or move content into it, as uneven-columns says) and both keep the kit padding (no padding, height or min-height of their own); never take a picture out to shorten it, which no-visual and half-empty then FAIL';
+  for (let i = 0; i + 1 < info.length; i++) {
+    const a = info[i], b = info[i + 1];
+    if (a.free || b.free || a.held || b.held || !a.ink.length || !b.ink.length) continue;
+    const gap = b.cTop - a.cBot;
+    const touchesPicture = (s, side, extent) => {
+      const pic = s.el.querySelector(':scope > .edge-photo');
+      return pic && window.lyRules.edgePicture(pic) && Math.abs(doc(pic.getBoundingClientRect())[side] - extent) <= 2;
+    };
+    const joinedPhotos = touchesPicture(a, 'bottom', a.cBot) && touchesPicture(b, 'top', b.cTop);
+    const minimum = window.lyRules.air(a.el,b.el).min;
+    if (gap < minimum - .5 && !joinedPhotos && !(a.el.matches('.hero') && (a.layer || window.lyRules.fullPicture(a.el)))) add('section-air', name(a.el) + ' / ' + name(b.el), Math.round(gap) + 'px between sections, minimum ' + minimum + 'px');
+    if (!b.el.matches(".section--pause") && gap > max + .5 && window.lyRules.colour(a.el) === window.lyRules.colour(b.el)) {
+      const blank = window.lyRules.blankRun([a.el,b.el],a.cBot,b.cTop);
+      if (blank>max+.5) add('empty-band', name(a.el) + ' / ' + name(b.el), Math.round(blank) + 'px of continuous empty ground, limit ' + max + 'px', EMPTY_BAND_FIX);
+    }
+  }
+  if (info.length && (info[0].el.matches('.hero,.section--hero') || info[0].el.querySelector('h1'))) {
     const hero = info[0];
-    if (hero.r.top > navH + tol + (navPos === 'static' && navEl ? navEl.getBoundingClientRect().height : 0)) add('hero-fold', name(hero.el), `starts at y ${Math.round(hero.r.top)}, not under the nav`);
-    if (hero.r.bottom < vh - tol) add('hero-fold', name(hero.el), `ends at y ${Math.round(hero.r.bottom)}, above the fold (${vh})`);
+    const navBottom = navH + (navPos === 'static' && navEl ? navEl.getBoundingClientRect().height : 0);
+    if (hero.r.top > navBottom + tol) add('hero-fold', name(hero.el), `The hero starts at y ${Math.round(hero.r.top)}px, so remove the gap above it to start by y ${navBottom + tol}px.`);
+    if (hero.r.bottom < vh * .72 - tol) add('hero-fold', name(hero.el), `The hero ends at y ${Math.round(hero.r.bottom)}px on a ${vh}px screen, so increase its height to reach 72% of the screen within ${tol}px.`);
     // taller than one screen: a long h1 or lead pushed it past the fold (test heroes ran 1.2 to 1.38 screens)
-    if (hero.r.bottom > vh + tol) add('hero-fold', name(hero.el), `ends at y ${Math.round(hero.r.bottom)}, past the fold (${vh}): ${((hero.r.bottom - hero.r.top) / screen).toFixed(2)} screens tall`);
+    const frame = window.lyRules.peek(hero.el);
+    if (window.lyRules.isPeek(hero.el) && !frame) {
+      const r = window.lyRules.peekFrame(hero.el)?.getBoundingClientRect();
+      const h = r?.height || 0, top = r ? r.top + sy : 0;
+      const visible = Math.max(0, Math.min(vh, top + h) - Math.max(0, top)), min = window.lyRules.peekNeed(h);
+      const detail = !h ? 'The peek hero has no visible window and needs one, so add a .hero__window with content.'
+        : h > 761 ? `The window is ${Math.round(h)}px tall against a 760px maximum, so cap its height and let its contents scroll.`
+        : top < 0 ? `The window starts at y ${R1(top)}px and must start at or below 0px, so remove its negative offset.`
+        : `The first screen shows ${R1(visible)}px of the window and needs ${R1(min)}px (${vw < 640 ? '300px on a phone' : min < h ? '44% of the ' + vh + 'px screen, at least 300px' : 'all of it'}), so reduce the space above it.`;
+      add('hero-fold', name(hero.el), detail);
+    }
+    const fold = vh + (window.lyRules.picks(hero.el)?.offsetHeight || 0);
+    if (hero.r.bottom > fold + tol && !frame) add('hero-fold', name(hero.el), `The hero ends at y ${Math.round(hero.r.bottom)}px, so reduce its vertical padding to reach y ${fold}px within ${tol}px.`);
     const next = info[1];
     if (next) {
-      const hit = next.ink.filter(k => k.top < vh - 2);
-      if (hit.length) add('hero-fold', name(next.el), `shows on the first screen from y ${Math.round(Math.min(...hit.map(k => k.top)))}`);
+      const cut = [...next.el.querySelectorAll('h1,h2,h3,.btn')].find(el => { const r = el.getBoundingClientRect(); return shown(el) && r.top < vh-2 && r.bottom > vh+2; });
+      if (cut) add('hero-fold', name(cut), 'The fold cuts the next heading or action. Keep that reading group whole.');
     }
   }
   /* the hero's numbers (heroes.json "at1440" / "at390"), measured, not read from the CSS */
@@ -252,18 +632,237 @@ window.lyCheck = function lyCheck(opts = {}) {
       }
       return tops.length;
     };
+    if (vw === 1440 && document.documentElement.matches('[data-physical],[data-type="product"]') && hs.getBoundingClientRect().height < vh && h1 && box(h1).y - navH > 200) {
+      add('hero-copy-top', name(h1), 'Start the physical product headline within 200px below the navigation.');
+    }
+    if (vw === 1440 && document.documentElement.hasAttribute('data-physical')) {
+      const object = hs.querySelector('.hero__media,.hero__art,figure,picture,img');
+      const r = object?.getBoundingClientRect();
+      const minimum = (R - L + gut) * 5 / 12 - gut;
+      if (!r || r.width + 1 < minimum || r.height + 1 < 420) {
+        add('hero-object', name(hs), 'Give the product drawing or photograph at least five columns and 420px of height.');
+      }
+    }
     const btns = [...hs.querySelectorAll('.btn')].filter(shown);
     hero = {
       height: Math.round(hs.getBoundingClientRect().height),
+      work: box(hs.querySelector('.hero__window > .ly-piece,.hero__art > .ly-piece--main,.hero__media > .app-frame') || hs.querySelector('.hero__window')),
+      stage: box(hs.querySelector('.hero__window,.hero__art,.hero__media')),
       h1: h1 && { size: parseFloat(getComputedStyle(h1).fontSize), leading: R1(parseFloat(getComputedStyle(h1).lineHeight) / parseFloat(getComputedStyle(h1).fontSize) * 100) / 100, lines: lineCount(h1), ...box(h1) },
       lead: lead && { size: parseFloat(getComputedStyle(lead).fontSize), lineHeight: parseFloat(getComputedStyle(lead).lineHeight), lines: lineCount(lead), ...box(lead) },
       buttons: btns.length ? { n: btns.length, h: Math.round(btns[0].getBoundingClientRect().height), first: box(btns[0]) } : null,
-      visual: box(hs.querySelector('.hero__media, .hero__art, .hero__stage, .ly-collage, .hero__window')),
+      visual: box(hs.querySelector('.hero__media, .hero__art, .hero__stage, .ly-collage, .hero__window') || hs.querySelector('.hero__bg, .ly-pic')),
     };
   }
   return {
     vw, vh, L: R1(L), R: R1(R), nav: Math.round(navH), screen: Math.round(screen), hero,
-    sections: info.map(s => ({ where: name(s.el), top: Math.round(s.r.top), height: Math.round(s.r.bottom - s.r.top), content: Math.round(s.cBot - s.cTop), frame: s.frame })),
+    sections: info.map(s => ({ where: name(s.el), top: Math.round(s.r.top), height: Math.round(s.r.bottom - s.r.top), content: Math.round(s.cBot - s.cTop), contentTop: s.cTop, contentBottom: s.cBot, frame: s.frame })),
     findings: out,
   };
+};
+
+window.lyFinish = async function lyFinish(opts = {}) {
+  const vw = document.documentElement.clientWidth, vh = innerHeight, sy0 = scrollY;
+  const out = [], add = (rule, where, detail, fix, sev) => out.push(sev ? { rule, where, detail, fix, sev } : { rule, where, detail, fix });
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const go = async (y, ms) => { scrollTo(0, Math.max(0, y)); await wait(ms); };
+  const pct = x => Math.round(100 * x) + '%';
+  const secs = [...document.querySelectorAll('main > section, main > div.section')].filter(s => { const c = getComputedStyle(s); return c.display !== 'none' && s.getBoundingClientRect().height > 40; });
+  const secName = s => {
+    if (!s) return 'page';
+    if (s.id) return 'section#' + s.id;
+    const cls = typeof s.className === 'string' && s.className.trim() ? '.' + s.className.trim().split(/\s+/).slice(0, 2).join('.') : '';
+    return `section${cls} (section ${secs.indexOf(s) + 1})`;
+  };
+  const secOf = el => el.closest('main > section, main > div.section');
+  const opaque = el => { for (let e = el; e && e !== document.documentElement; e = e.parentElement) if (parseFloat(getComputedStyle(e).opacity) < 0.05) return false; return true; };
+  const ownText = e => [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
+  const INK = 'h1, h2, h3, h4, h5, h6, p, li, dt, dd, blockquote, figcaption, img, video, canvas, svg, iframe, button, input, select, textarea, .btn, .card, .frame, .panel, .tile, table, hr, [role="img"]';
+  const filled = c => c.backgroundImage !== 'none' || !/rgba\([^)]*,\s*0\)$|transparent/.test(c.backgroundColor);
+  // the boxes that show in a section, clipped by every frame above them and by the section itself; seen: only what is
+  // not faded out (opacity) at this moment, else what takes its place (a piece waiting for its reveal still counts)
+  const inkOf = (sec, seen) => {
+    const sr = sec.getBoundingClientRect(), sa = sr.width * sr.height, list = [];
+    for (const e of sec.querySelectorAll('*')) {
+      if (e.closest('script, style, template, noscript')) continue;   // data-edge-free frees edges, its content still counts
+      const c = getComputedStyle(e);
+      if (c.display === 'none' || c.visibility === 'hidden') continue;
+      const r0 = e.getBoundingClientRect(); if (r0.width < 2 || r0.height < 2) continue;
+      if (!(e.matches(INK) || ownText(e) || (filled(c) && r0.width * r0.height < 0.9 * sa))) continue;
+      let t = r0.top, b = r0.bottom, l = r0.left, rr = r0.right;
+      for (let p = e.parentElement; p && p !== sec.parentElement; p = p.parentElement) {
+        const o = getComputedStyle(p); if (o.overflow === 'visible' && o.overflowX === 'visible' && o.overflowY === 'visible' && p !== sec) continue;
+        const q = p.getBoundingClientRect(); t = Math.max(t, q.top); b = Math.min(b, q.bottom); l = Math.max(l, q.left); rr = Math.min(rr, q.right);
+      }
+      t = Math.max(t, sr.top); b = Math.min(b, sr.bottom);
+      if (b - t < 2 || rr - l < 2 || rr <= 0 || l >= vw) continue;
+      if (seen && !opaque(e)) continue;
+      list.push({ e, top: t + scrollY, bottom: b + scrollY });
+    }
+    return list;
+  };
+  // a section that holds its screens on purpose: a scene, or a moment that pins (sticky) while it plays
+  const pins = window.lyRules.holdsStage;
+  const ground = s => getComputedStyle(s).backgroundImage !== 'none';
+
+  /* empty-band and blank-screen, section by section */
+  for (const s of secs) {
+    const r = s.getBoundingClientRect(), top = r.top + scrollY, h = r.height, bot = top + h;
+    if (ground(s)) continue;   // a photograph or a drawn ground fills the section
+    const ink = inkOf(s, false), pinned = pins(s);
+    // the hero is judged by its own fold and fill checks (hero-fill, hero-fold): its air is designed per form
+    if (ink.length && !pinned && !s.matches('.hero')) {
+      // the empty strips: above the first piece and under the lowest beyond the section's own padding (each side's
+      // padding counted as air up to 240px, 144 on a phone: more is a stretched section), and between two pieces of it
+      // (a split that space-between pulled apart: a 550px hole between the h2 and the cards on a phone)
+      const sc = getComputedStyle(s), cap = vw < 640 ? 144 : 240;
+      const airT = Math.min(parseFloat(sc.paddingTop) || 0, cap), airB = Math.min(parseFloat(sc.paddingBottom) || 0, cap);
+      const iv = ink.map(i => [Math.max(top, i.top), Math.min(bot, i.bottom)]).sort((x, y) => x[0] - y[0]);
+      let end = iv[0][1], gap = { px: 0 };
+      for (const [a, z] of iv.slice(1)) { if (a - end > gap.px) gap = { px: a - end, from: end, to: a }; end = Math.max(end, z); }
+      const above = Math.max(0, iv[0][0] - top - airT), below = Math.max(0, bot - airB - end);
+      const {edge:band, longest:most, fails} = window.lyRules.emptyRun(above, below, gap.px, h);
+      const f = most / h, inner = gap.px > band;
+      if (fails) add('empty-band', secName(s), inner
+        ? `a strip of ${Math.round(gap.px)}px (${pct(f)} of its ${Math.round(h)}px) between two pieces of its content is empty (y ${Math.round(gap.from - top)} to ${Math.round(gap.to - top)} in the section)`
+        : `${Math.round(band)}px ${above >= below ? 'above its first content' : 'below its last content'} (${pct(f)} of its ${Math.round(h)}px) are empty beyond its ${Math.round(airT)}px and ${Math.round(airB)}px of air`,
+      inner ? 'close the hole: keep the heading and what follows together (no justify-content: space-between, no height of its own)'
+        : 'let the section be as tall as its content and air');
+    }
+    // uneven columns: in a split that still stands side by side, the shorter column's lowest content against the
+    // taller's, relative to the section (empty-band measures the whole section, so a tall photograph hid a text
+    // column that ended 200-400px earlier). A sticky column moves with the scroll and is left out.
+    if (ink.length && !pinned && !s.matches('.hero')) {
+      let worst = null;
+      for (const g of s.querySelectorAll('.grid')) {
+        if (g.closest('section[data-own], [data-moment], [data-big-scene], .card, .frame, .panel')) continue;
+        const cols = [...g.children].filter(c => { const r0 = c.getBoundingClientRect(); return r0.width > 0.15 * r.width && r0.height > 40 && getComputedStyle(c).position !== 'sticky'; });
+        if (cols.length < 2) continue;
+        const rs = cols.map(c => c.getBoundingClientRect()), t0 = Math.min(...rs.map(q => q.top));
+        const row = cols.filter((c, i) => rs[i].top - t0 < 48);   // the first row of the grid: the columns that start together
+        if (row.length < 2) continue;
+        if (row.length === 2 && row.some(c => c.matches('.section-head') && !window.lyRules.faqAnswers(c)) && row.some(c => window.lyRules.faqAnswers(c))) continue;
+        const rr = row.map(c => c.getBoundingClientRect());
+        if (rr.some((q, i) => rr.some((p, j) => j !== i && Math.min(q.right, p.right) - Math.max(q.left, p.left) > 4))) continue;   // stacked, not side by side
+        const bots = row.map(c => Math.max(-Infinity, ...ink.filter(i => c.contains(i.e)).map(i => i.bottom))).filter(Number.isFinite);
+        if (bots.length < 2) continue;
+        const px = Math.max(...bots) - Math.min(...bots), f = px / h;
+        if (!worst || f > worst.f) worst = { f, px, short: row[bots.indexOf(Math.min(...bots))] };
+      }
+      if (worst && worst.f > 0.2) {
+        const c = worst.short, what = c.matches('figure, picture, img') || (c.querySelector('img') && !c.querySelector('h2, h3, p')) ? 'the picture column' : 'the text column';
+        add('uneven-columns', secName(s), `${what} of a split ends ${Math.round(worst.px)}px (${pct(worst.f)} of the section's ${Math.round(h)}px) above the other column's lowest content: an empty area beside the taller column`,
+          'stretch the shorter column (align-self: stretch, its picture or card grown to the foot with height: 100% and object-fit: cover) or move content into it (the hours, a fact list, the link row), or set the words and the picture in one centred .reading-column of at most 720px, its text on its left line (half-empty and container-edges accept it); never take the picture out, which no-visual and half-empty then FAIL', worst.f > 0.3 ? undefined : 'WARN');
+      }
+    }
+    // its screens, one by one (a short last piece under 40% of a screen is padding). A pinned moment or a scene moves
+    // its content with the scroll, so its screens are read only on screen
+    const n = Math.max(1, Math.floor(h / vh + 0.6));
+    for (let k = 0; k < n && k < 4; k++) {
+      const a = top + k * vh, z = Math.min(bot, a + vh), need = Math.min(40, (z - a) * 0.08), nth = ['first', 'second', 'third', 'fourth'][k];
+      // what shows in that screen: the pieces in it, when together they cover need px of its height (a short section of
+      // text lines, each under 40px, is not blank)
+      const over = list => { const iv = list.map(i => [Math.max(a, i.top), Math.min(z, i.bottom)]).filter(([p, q]) => q > p).sort((x, y) => x[0] - y[0]);
+        let n = 0, e = -Infinity; for (const [p, q] of iv) { if (q > e) { n += q - Math.max(p, e); e = q; } }
+        return n >= need ? list.filter(i => Math.min(i.bottom, z) > Math.max(i.top, a)) : []; };
+      if (!pinned && !over(ink).length) { add('blank-screen', secName(s), `its ${nth} screen (y ${Math.round(a)} to ${Math.round(z)}) holds nothing at all`, 'put the section\'s content back in that screen (a moment on the wrong element can hide it: see moment-target), or take out the height that makes it'); continue; }
+      if (!pinned && over(inkOf(s, true)).length) continue;
+      await go(a, 900);   // what reveals there gets its time, then it is read again
+      const seen = inkOf(s, true).filter(i => i.bottom > scrollY + 2 && i.top < scrollY + vh - 2);
+      if (!(pinned ? seen : over(seen)).length) add('blank-screen', secName(s), `its ${nth} screen (y ${Math.round(a)} to ${Math.round(z)}) shows nothing after 0.9 s on screen`, 'make what is in that screen show: a reveal or a moment that never ends hides it, or a moment sits on the wrong element (moment-target)');
+    }
+  }
+
+  /* placeholders */
+  for (const e of document.querySelectorAll('[data-placeholder]')) if (!(e.matches('p,small,aside,span') && /\b(preview|draft|demo|not sent)\b/i.test(e.textContent) && !/\[[^\]]+\]|\bTODO\b/i.test(e.textContent))) add('placeholder', `${secName(secOf(e))} ${e.tagName.toLowerCase()}[data-placeholder]`, 'a stand-in marked data-placeholder is on the page; every visitor sees its dashed outline', 'replace it with the real thing (the brief\'s address, the photograph), or take the element out; never ship data-placeholder');
+  {
+    const EX = /[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.example\b|\b[\w-]+\.example(?:\.\w+)?\b|\bexample\.(?:com|org|net)\b/i;
+    const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); const seen = new Set();
+    for (let t = tw.nextNode(); t; t = tw.nextNode()) {
+      const m = t.textContent.match(EX), p = t.parentElement;
+      if (!m || !p || p.closest('script, style, template, noscript, code, pre') || seen.has(m[0])) continue;
+      const c = getComputedStyle(p); if (c.display === 'none' || c.visibility === 'hidden' || p.getBoundingClientRect().width < 2) continue;
+      seen.add(m[0]);
+      add('placeholder', `${secName(secOf(p)) === 'page' ? (p.closest('footer') ? 'footer' : 'page') : secName(secOf(p))} "${m[0]}"`, `a stand-in address is printed on the page ("${m[0]}"): no visitor can use it`, 'never print the address: a button that names the action ("Email an order") whose mailto: is on .example, which the report lists (copy.md)');
+    }
+  }
+
+  /* the moments: what each needs on its root, and that each shows once it is on screen */
+  const NEEDS = {
+    'picture-develops': [el => !!el.querySelector(':scope > img') && el.querySelectorAll('img').length === 1, 'one <img> as its direct child, and no other picture', '<figure data-moment="picture-develops"><img src=... alt=...></figure> on the one photograph; three pictures want no moment, or each its own figure'],
+    'window-parallax': [el => el.querySelectorAll('img').length === 1, 'exactly one <img>', '<figure data-moment="window-parallax"><img ...></figure> on one photograph'],
+    'liquid-hover': [el => el.querySelectorAll('img').length === 1, 'exactly one <img>', '<figure data-moment="liquid-hover"><img ...></figure> on one photograph'],
+    'photo-chapters': [el => !!el.querySelector('.mo-ph__list') && [...el.querySelectorAll('.mo-ph__ch')].length >= 2 && [...el.querySelectorAll('.mo-ph__ch')].every(c => c.querySelector('.mo-ph__pic')), '.mo-ph__list with two or more .mo-ph__ch, each holding a .mo-ph__pic', 'copy the markup of assets/moments/photo-chapters/demo.html'],
+    'pinned-chapters': [el => !!el.querySelector('.mo-pc__visuals') && [...el.querySelectorAll('.mo-pc__step')].length >= 2 && [...el.querySelectorAll('.mo-pc__step')].every(st => st.querySelector('.mo-pc__visual')), '.mo-pc__visuals and two or more .mo-pc__step, each holding a .mo-pc__visual', 'copy the markup of assets/moments/pinned-chapters/demo.html'],
+    'closing-lift': [el => ['.mo-cl__sheet', '.mo-cl__under', '.mo-cl__img', '.mo-cl__band'].every(q => el.querySelector(q)), '.mo-cl__sheet, .mo-cl__under, .mo-cl__img and .mo-cl__band', 'copy the markup of assets/moments/closing-lift/demo.html'],
+    'counter-rolls': [el => el.matches('[data-count], .t-stat') || !!el.querySelector('[data-count], .t-stat'), 'a number marked data-count or .t-stat', 'mark each figure: <strong class="t-stat" data-count>48</strong>'],
+    'marquee-row': [el => { const t = el.querySelector('.mo-mq__track') || el.firstElementChild; return !!t && t.children.length >= 2; }, 'a .mo-mq__track with two or more items', 'copy the markup of assets/moments/marquee-row/demo.html'],
+    'word-highlight': [el => el.matches('p, h2, h3, blockquote') || !!el.querySelector('.mo-wh__text, p, h2, h3, blockquote'), 'a paragraph, h2, h3 or blockquote of words', 'use the heading or paragraph whose words it highlights'],
+  };
+  for (const m of opts.catalogue || []) {
+    if (NEEDS[m.id] || !/\bh[12]\b/.test(m.text?.sel || '')) continue;
+    NEEDS[m.id] = [el => el.matches('h1,h2') || !!el.querySelector(m.text.sel), 'the heading it moves', 'use the content or closing heading from its demo'];
+  }
+  const moms = [...document.querySelectorAll('[data-moment]')].filter(el => !el.parentElement?.closest('[data-moment]'));
+  let srcDoc = null;
+  try { srcDoc = new DOMParser().parseFromString(await (await fetch(location.href, { cache: 'force-cache' })).text(), 'text/html'); } catch { /* a dev server that will not serve it twice */ }
+  const srcMoms = srcDoc ? [...srcDoc.querySelectorAll('[data-moment]')].filter(el => !el.parentElement?.closest('[data-moment]')) : [];
+  const shape = el => { const c = el.cloneNode(true); for (const x of [c, ...c.querySelectorAll('*')]) { for (const a of ['data-moment-mounted', 'data-moment-still', 'data-moment-failed']) x.removeAttribute(a); } return c.outerHTML.replace(/\s+/g, ' '); };
+  for (const [k, el] of moms.entries()) {
+    const id = el.dataset.moment, where = `${secName(secOf(el) || el)} [data-moment="${id}"]`;
+    // read as written (a mounted moment rebuilds its root: photo-chapters moves its list into a stage)
+    const need = (!opts.catalogue || opts.catalogue.some(m=>m.id===id)) && NEEDS[id], as = srcMoms[k] && srcMoms[k].dataset.moment === id ? srcMoms[k] : el;
+    if (need && !need[0](as)) { add('moment-target', where, `${id} needs ${need[1]}; this ${as.tagName.toLowerCase()} holds ${as.querySelectorAll('img').length} img in ${as.children.length} children`, need[2]); continue; }
+    const r = el.getBoundingClientRect(), top = r.top + scrollY;
+    await go(top - Math.max(0, (vh - Math.min(r.height, vh)) / 2), 1300);
+    const vis = getComputedStyle(el).visibility !== 'hidden' && opaque(el) && r.width > 2 && r.height > 2;
+    const now = inkOf(el, true).filter(i => i.bottom > scrollY && i.top < scrollY + vh);
+    if (!vis || (!now.length && !el.matches(INK) && !ownText(el))) add('moment-hidden', where, `${id} shows nothing once it is on screen (1.3 s after it came in)`, `give it what assets/moments/${id}/demo.html gives it, or take data-moment off and deal another`);
+    else if (vw >= 1024 && !el.dataset.momentStill && !el.dataset.momentFailed && srcMoms[k] && srcMoms[k].dataset.moment === id && shape(el) === shape(srcMoms[k]))
+      add('moment-idle', where, `${id} left its root exactly as written once it was on screen: it found nothing to move`, `compare the markup with assets/moments/${id}/demo.html`, 'WARN');
+  }
+
+  /* repeats: one subject twice, one UI number in three sections, one heading twice */
+  {
+    const stem = u => String(u || '').split(/[?#]/)[0].split('/').pop().replace(/[-_@](\d{2,4}w?|\d+x\d+|\dx)(?=\.\w+$)/i, '').replace(/\.\w+$/, '');
+    const by = new Map();
+    for (const i of document.images) {
+      const sub = (i.getAttribute('data-subject') || '').trim().toLowerCase(); if (!sub || /^(product|stand-in|detail|client|photo|picture|image|illustration|person|people)$/.test(sub)) continue;
+      const r = i.getBoundingClientRect(); if (r.width < 120 || r.height < 80) continue;
+      if (!by.has(sub)) by.set(sub, new Map());
+      const m = by.get(sub), f = stem(i.currentSrc || i.getAttribute('src')); if (!m.has(f)) m.set(f, i);
+    }
+    // data-subject is often a broad word ("bar", "part"): two pictures of it may be two views, so this only WARNs
+    for (const [sub, m] of by) if (m.size > 1 && new Set([...m.values()].map(secOf)).size > 1) add('subject-repeat', `data-subject "${sub}"`, `${m.size} different photographs show "${sub}" in ${new Set([...m.values()].map(secOf)).size} sections (${[...new Set([...m.values()].map(i => secName(secOf(i))))].join(', ')})`, 'one photograph per subject a page: when two show the same thing (the oven twice), give the second section a picture of what it says', 'WARN');
+    const NUM = /(?:[$€£¥]\s?\d[\d.,]*|\b\d{1,3}(?:[,.]\d{3})+(?:[.,]\d+)?|\b\d+(?:[.,]\d+)?\s?(?:ms|µs|s|min|h|%|kb|mb|gb|tb|k|m|x|fps|rpm|kg|g|km|mm|cm)\b|\b\d{3,}\b)/gi;
+    const nums = new Map();
+    for (const s of secs) {
+      const set = new Set();
+      const actions = [...s.querySelectorAll('a.btn,button,input[type=submit],a.link')].map(a => a.getBoundingClientRect());
+      const reader = document.createTreeWalker(s,NodeFilter.SHOW_TEXT);
+      while (reader.nextNode()) {
+        const el = reader.currentNode.parentElement, text = reader.currentNode.textContent;
+        if (!text.trim() || el.closest('script,style,[hidden],[data-ui],[data-example],.app-frame,.device,.hero__window,.ui-win,[data-part="demo-loop"] .part-frame,.ts-device,.d-win,.dw') || !el.getClientRects().length) continue;
+        const r = el.getBoundingClientRect();
+        const beside = actions.some(a => a.width && Math.max(a.left-r.right,r.left-a.right,0) <= 48 && Math.max(a.top-r.bottom,r.top-a.bottom,0) <= 72);
+        for (const value of text.match(NUM) || []) {
+          if (beside && (el.closest('.terms,[data-terms]') || /[$€£¥]|\b(?:per month|a month|up to|ships?|delivery|free)\b/i.test(text))) continue;
+          set.add(value);
+        }
+      }
+      for (const n of set) { const k = n.replace(/\s+/g, ' ').toLowerCase(); if (/^(19|20)\d\d$/.test(k)) continue; if (!nums.has(k)) nums.set(k, new Set()); nums.get(k).add(s); }
+    }
+    // one finding per set of sections: five figures of one mock shown three times are one repeat
+    const groups = new Map();
+    for (const [n, set] of nums) if (set.size >= 3) { const key = [...set].map(s => secs.indexOf(s)).join(','); if (!groups.has(key)) groups.set(key, { set, list: [] }); groups.get(key).list.push(n); }
+    for (const { set, list } of groups.values()) add('number-repeat', list.slice(0, 3).map(n => `"${n}"`).join(', ') + (list.length > 3 ? ` +${list.length - 3}` : ''), `${list.length > 1 ? 'these figures are' : 'this figure is'} printed in ${set.size} sections (${[...set].map(secName).slice(0, 4).join(', ')})`, 'each section shows its own state or view: change the figures in the repeats, or let one section carry them', 'WARN');
+    const norm = t => t.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
+    const hs = [...document.querySelectorAll('main :is(h1, h2, h3)')].filter(h => h.getBoundingClientRect().width > 2 && !h.closest('[aria-hidden="true"], .card, .tile, li')).map(h => ({ h, t: norm(h.innerText || h.textContent) })).filter(x => x.t.split(' ').length >= 2);
+    for (let a = 0; a < hs.length; a++) for (let b = a + 1; b < hs.length; b++) {
+      const A = hs[a].t, B = hs[b].t, short = A.length <= B.length ? A : B, long = short === A ? B : A;
+      if (A === B || (short.split(' ').length >= 3 && (' ' + long + ' ').includes(' ' + short + ' '))) add('heading-repeat', `${secName(secOf(hs[b].h))} ${hs[b].h.tagName.toLowerCase()}`, `"${hs[b].t.slice(0, 50)}" repeats the ${hs[a].h.tagName.toLowerCase()} "${hs[a].t.slice(0, 50)}"`, 'say the next thing in the second heading, not the first one again (references/copy.md)', 'WARN');
+    }
+  }
+  scrollTo(0, sy0);
+  return out;
 };

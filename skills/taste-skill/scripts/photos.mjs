@@ -8,7 +8,7 @@
     node <skill>/scripts/photos.mjs pick --trade cafe --sections hero,bar,roastery,coffee,visit --seed s1 --history .taste-skill/history.json
                                     [--count 6] [--tone light|dark] [--place "Lofoten, Norway"] [--setting coast,mountain]
                                     [--pictures 12] [--brief BRIEF.md] [--draft-lead | --no-client-photos] [--own-land] [--shop] [--mono] [--commons-only] [--json]
-    node <skill>/scripts/photos.mjs pick --product-without-photos   a physical product with no photographs: no library frame; prints the search for stand-ins
+    node <skill>/scripts/photos.mjs pick --product-without-photos   a physical product with no photographs: no library frame; prints the picture ladder
     node <skill>/scripts/photos.mjs search "yoga studio interior" [--trade wellness] [--count 12] [--min 1600] [--orientation landscape|portrait] [--out .]
     node <skill>/scripts/photos.mjs search --trade hotel          a live search of Wikimedia Commons (CC0, CC BY, CC BY-SA, public domain JPEGs), by
                                                                   the trade's own search words when no words are given; writes .taste-skill/found.json
@@ -36,12 +36,8 @@
                   ("Lofoten, Norway", "Iceland; Faroe Islands"; list --places): a frame is dealt when its source
                   names the client's place exactly or a place inside it; a broader tag (Iceland for Reykjavik) is not.
                   --setting (coast, mountain, lake...) only narrows frames with no named place.
-  A physical product (a maker or brand of bikes, chairs, scooters, devices...) without photographs of its own is dealt
-  no library frame: the client's own photographs lead; until they exist, stand-ins found with search (photographs of the
-  same kind of thing, in use, its parts, where it lives; no maker's name, logo or face readable), each listed in the
-  report as a stand-in to replace. A render (assets/objects/product-render) only when the brief asks for 3D or a render;
-  never a drawing, never another kind's object (PH-04, PH-07). --shop (or "bike shop") is for a shop or workshop that
-  sells or fixes every make: it gets parts and loads only.
+  A physical product uses the client's picture or a built drawing of the product and its parts.
+  A stand-in may show the actual material or process. Use --shop for a shop that fixes many makes.
   search asks Wikimedia Commons for JPEGs under CC0, CC BY, CC BY-SA or in the public domain, at least --min pixels wide
   (1600), and keeps them in .taste-skill/found.json under --out, so fetch and credits treat them as library frames. With
   no words it runs the trade's own search words (TERMS below: yoga and studio interiors, bike workshop benches and whole
@@ -74,10 +70,14 @@
   land frames, whose source names that region (Westfjords, not Iceland alone), without --own-land. --place does the same; a region
   the library holds nothing of (the Lake District) deals no land, never another place's.
 */
+import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import fs from 'node:fs';
+import { imageSize } from './image-size.mjs';
 import path from 'node:path';
-import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { request } from './lib/net.mjs';
+import { ffmpeg, hasFfmpeg } from './lib/proc.mjs';
+import { writeFile, writeJson, copyFile, moveFile, ensureDir, makeTempDir } from './lib/files.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 // a path printed in a command: absolute, forward slashes, quoted when it holds a space (the same in Git Bash, PowerShell and cmd)
@@ -96,39 +96,26 @@ const positional = () => { const out = []; for (let i = 1; i < argv.length; i++)
 const die = (m) => { console.error('photos: ' + m); process.exit(1); };
 
 // ------------------------------------------------------------------ a physical product without photographs
-const PRODUCT = 'A physical product without photographs of its own is dealt no library frame: the library holds other places\' details, never a product. '
-  + 'The product is still shown, never hidden, and by photographs (references/photos.md, A product without photographs; references/sections.md, Product), in this order: '
-  + '(1) the client\'s own photographs, or a picture the brief supplies (a cut-out, a CAD view, its own render); '
-  + '(2) until they exist, stand-ins found with photos.mjs search: the same kind of thing whole (a cargo bike for a cargo bike, never a wheel for a bicycle), '
-  + 'in use where it lives, close-ups of the parts the page names, one light and grade across the set, no maker\'s name, logo or face readable; '
-  + 'every one listed in the build report as a stand-in with the client\'s photograph to shoot in its place, nothing on the page saying so; '
-  + '(3) a render from assets/objects/product-render (effects-objects.md, Product renders) only when the brief asks for 3D or a render (deal.mjs --has object). '
-  + 'The page is the full product page (the product, what it carries, how it is used, specs as rows, a live order card), never the short page. '
-  + 'Never a drawn SVG or a drawing of the product (PH-07), never mood stock (a forest for "the ride", groceries for "what it carries"), never an object of another kind. '
-  + 'The report also lists the photographs to shoot (the product on one plain backdrop, three angles, a detail of each part, the product in use). '
-  + 'A shop, workshop or rental that sells or fixes every make is a place: pick --trade bike --shop.';
-// what to search for a product: its own word, whole and close (add the place it lives in plain words: "cargo bicycle street")
-const productSearches = (word) => { const w = String(word || '<the product>').replace(/\b(brand|maker|company|startup|label|manufacturer)s?\b/gi, '').replace(/\s+/g, ' ').trim() || '<the product>'; return [w, `${w} detail`]; };
+const PRODUCT = "Show the client's own picture first. Without one, build the product and its output in one drawing style (subskills/illustrate/SKILL.md). A stand-in may show a matching material, setting or process. Never show another maker's product as this one. List the product views the client should supply.";
 function refuse(trade, why) {
-  const qs = productSearches(trade);
-  const next = qs.map((q) => `node ${cmdPath(path.join(HERE, 'photos.mjs'))} search "${q}" --out .`);
-  if (opt('json')) console.log(JSON.stringify({ trade: trade || null, refused: true, why, ids: [], photos: [], next: PRODUCT, search: next }, null, 1));
-  else console.log(`NO LIBRARY FRAMES (${why}).\n\n${PRODUCT}\n\nthe search for stand-ins (look at each result full size; list every one you use in the report):\n${next.map((x) => '  ' + x).join('\n')}`);
+  if (opt('json')) console.log(JSON.stringify({ trade: trade || null, refused: true, why, ids: [], photos: [], next: PRODUCT, search: [] }, null, 1));
+  else console.log(PRODUCT);
   process.exit(0);
 }
 
 // ------------------------------------------------------------------ recent photographs, across builds
 // the frames every build that shares one file was dealt or fetched (shared with start.mjs, which keeps its palettes
 // there): a page in a new folder starts with an empty --history, so without it two builds of one trade show the same
-// frames. Opt-in: only a path set in TASTE_SKILL_RECENT is read or written; by default nothing leaves the project.
-const RECENT_FILE = process.env.TASTE_SKILL_RECENT || null;
+// frames. Opt-in: only a path named with --recent <file> or TASTE_SKILL_RECENT is read or written; by default nothing
+// leaves the project.
+const RECENT_FILE = (() => { const v = typeof opt('recent') === 'string' ? opt('recent') : process.env.TASTE_SKILL_RECENT; return !v || v === 'off' ? null : path.resolve(v); })();
 function readRecent() {
   if (!RECENT_FILE || opt('no-recent')) return null;
   try { const r = JSON.parse(fs.readFileSync(RECENT_FILE, 'utf8')); return r && typeof r === 'object' && !Array.isArray(r) ? r : {}; } catch { return {}; }
 }
 function writeRecent(r) {
   if (!r) return;
-  try { fs.mkdirSync(path.dirname(RECENT_FILE), { recursive: true }); fs.writeFileSync(RECENT_FILE, JSON.stringify(r, null, 1) + '\n'); } catch { /* optional: never stop a deal over it */ }
+  try { writeJson(RECENT_FILE, r); } catch { /* optional: never stop a deal over it */ }
 }
 // how lately and how often another build used each frame: the last 6 deals of this trade (the last one counts 6, the
 // oldest 1) and the last 60 frames fetched anywhere (1 each); a frame with no score is fresh
@@ -143,9 +130,13 @@ function recentIds(r, trade) {
 
 // ------------------------------------------------------------------ live search words, for what the library lacks
 // (references/photos.md, Live search). A trade word in --trade, or the first rule its word matches
+// an interior design studio shows rooms of homes, never an artist's, a brand's or a photographer's studio (2.5.4: Studio
+// Vale's searches came back with an IKEA store, a cocktail bar, an apartment hotel and a woman at home)
+const INTERIOR = /\binterior(?:s\b| (?:design|architect|decorat|styl))|\bhome styl|\brenovat/i;
 const TERMS = [
   [/yoga|pilates|wellness|\bspa\b|sauna|massage|retreat/i, ['yoga studio', 'yoga class', 'pilates studio', 'sauna interior']],
   [/potter|ceramic|clay/i, ['pottery wheel', 'pottery studio', 'ceramics workshop']],
+  [INTERIOR, ['living room interior', 'kitchen interior', 'bedroom interior', 'dining room interior']],
   [/studio|atelier/i, ['artist studio', 'design studio', 'photography studio']],
   [/bike|bicycle|cycl/i, ['bicycle workshop', 'bicycle repair stand', 'bicycle mechanic', 'city bicycle', 'cargo bicycle']],
   [/hotel|guest ?house|\binn\b|lodge|b&b|bed and breakfast|hostel|cabin/i, ['hotel facade', 'guesthouse', 'hotel room', 'hotel bedroom', 'inn exterior']],
@@ -157,7 +148,7 @@ const TERMS = [
   [/caf[eé]|coffee|espresso|roast/i, ['coffee shop interior', 'espresso machine', 'coffee roaster', 'cafe interior']],
   [/florist|flower|bouquet/i, ['florist shop', 'flower bouquet', 'flower market']],
 ];
-const termsFor = (word) => { const hit = TERMS.find(([re]) => re.test(String(word || ''))); return hit ? hit[1] : []; };
+export const termsFor = (word) => { const hit = TERMS.find(([re]) => re.test(String(word || ''))); return hit ? hit[1] : []; };
 
 // a brief's word for its trade
 // no trade: a business whose subject the library cannot show without passing another's work as its own
@@ -173,7 +164,7 @@ const ALIAS = [
   [/tour|guide|outdoor|hike|camp|travel/i, 'outdoors'],
   [/farm|garden|nursery|grow/i, 'farm'], [/wine|vineyard|winery/i, 'wine'], [/bar\b|taproom|brew|pub|cocktail/i, 'bar'],
 ];
-const NO_TRADE = (word) => `no trade for "${word}": the library holds ${Object.keys(lib.trades).join(', ')}, and none shows this business without passing another's work, room or goods as its own. Use the client's own photographs; until they exist, stand-ins from a live search (photos.mjs search${termsFor(word).length ? ` --trade "${word}"` : ' "<its subject>"'}), each listed in the report, else type and its real UI. A physical product: pick --product-without-photos (stand-ins of the same kind of thing; never a drawing).`;
+const NO_TRADE = (word) => `no trade for "${word}": the library holds ${Object.keys(lib.trades).join(', ')}, and none shows this business without passing another's work, room or goods as its own. Use the client's own photographs; until they exist, stand-ins from a live search (photos.mjs search${termsFor(word).length ? ` --trade "${word}"` : ' "<its subject>"'}), each listed in the report, else type and its real UI. A physical product: pick --product-without-photos (build its own form and output).`;
 function tradeOf(word) {
   if (!word || word === true) die('name a trade: --trade ' + Object.keys(lib.trades).join('|') + ' (a physical product without photographs: --product-without-photos)');
   if (lib.trades[word]) return word;
@@ -203,8 +194,13 @@ const DETAIL_SUBJECTS = new Set(['hands', 'detail', 'part', 'load', 'oven', 'dou
 const isDetailIn = (p, trade) => DETAIL_SUBJECTS.has(p.subject) && !(trade === 'bakery' && p.subject === 'food') && !(p.subject === 'breakfast' && trade !== 'hotel');
 const PD = (p) => /public domain/i.test(p.licence || '');
 
+// a Commons file whose author field is empty, "Unknown", or a link to a category ("Category:Government of ...") has no
+// author to name: it is credited as an unknown author on Wikimedia Commons, never by the category's name
+const UNKNOWN_BY = 'unknown author, Wikimedia Commons';
+const noAuthor = (by) => !String(by || '').trim() || /^\s*(category|user talk|template)\s*:/i.test(by) || /^\s*unknown(\s+author)?\b/i.test(by) || /^\s*(anonymous|anonyme?|n\/a)\s*$/i.test(by);
+const commonsBy = (by) => (noAuthor(by) ? UNKNOWN_BY : String(by).trim());
 function credit(p) {
-  return p.source === 'commons' ? `Photo by ${p.by}, ${p.licence}, via Wikimedia Commons (${p.page})` : `Photo by ${p.by} on Unsplash (${p.page})`;
+  return p.source === 'commons' ? `Photo by ${commonsBy(p.by)}, ${p.licence}, via Wikimedia Commons (${p.page})` : `Photo by ${p.by} on Unsplash (${p.page})`;
 }
 const PLACE = {
   lead: 'hero: full-bleed, or the large first picture beside the headline, plain (no print, grade or reveal over it); text only on its calm side',
@@ -214,7 +210,7 @@ const PLACE = {
   breakfast: 'breakfast: beside its hours and what is served; never captioned as a named dish',
   food: 'beside the produce or supplier it stands for; a dish on the menu stays type or the client\'s own photograph',
   hands: 'the making: beside how it is made, or a half-width picture in a split',
-  detail: 'the rooms: one detail beside each room\'s facts (the linen, the chair, the lamp), never called the room itself',
+  detail: 'a detail of the material or furnishing, beside a whole view of the room',
   desk: 'beside the line about the work it shows',
   street: 'a band or the visit section: the town and the weather, never captioned as the client\'s street',
   road: 'a full-width band, or the getting-there section',
@@ -229,10 +225,10 @@ const PLACE = {
   oven: 'the process of baking: beside the bake times or the bread it makes; another oven, never called the client\'s own',
   dough: 'the making: beside how the dough is made and rested; never called the client\'s own bake room',
 };
-// a place page (every SLOTTED trade) has no photo band, no tab and no text on a photograph: the hero is Recipe 3 (a full-bleed
+// a place hero follows its dealt form (one option is a full-bleed
 // top photograph with nothing on it, the words under it on the ground), a closing is the 1:1 shopfront without words, a menu is plain text
 const PLACE_PAGE = {
-  lead: 'stand-in for the hero only (a place page, or --draft-lead): Recipe 3, the full-bleed top photograph with nothing on it, replaced by the client\'s own before the page ships',
+  lead: 'stand-in for the hero only (a place page, or --draft-lead): follow the dealt hero and keep text on its own ground or on a calm, contrast-checked crop, replaced by the client\'s own before the page ships',
   road: 'stand-in for the client\'s own land photograph (the brief\'s region, or --own-land): in its place section beside the facts (distance, season), never a band',
   landscape: 'stand-in for the client\'s own land photograph (the brief\'s region, or --own-land): in its place section beside the facts (distance, season), never a band',
   sky: 'never dealt to a place page',
@@ -243,7 +239,6 @@ const PLACE_PAGE = {
   desk: 'beside the line about the work it shows',
   texture: 'a quiet detail in a row or beside a card; never a band or a ground for words',
 };
-const WORDS_PLACE = 'under it on the ground (Recipe 3: the words sit below or beside the photograph, never over it)';
 // where the words go, from the photograph's calm side (product, service and software pages only): photo-band sets them lower
 // left (or centre left with --left), so a photograph calm only at the top or right takes its words beside it or above it, never over it
 const WORDS = {
@@ -275,7 +270,7 @@ const SECTIONS = [
   [/brew|pour|filter|making|craft|how|process/, ['hands', 'bar']],
   [/coffee|drink|cup|order/, ['drink', 'bar', 'roast']],
   [/breakfast|morning|kitchen|dining|eat|food|meal/, ['breakfast', 'food']],
-  [/room|bed|stay|sleep|suite|cabin|house|apartment/, ['detail'], /linen|pillow|bed|blanket|cushion|lamp|chair|teapot/],
+  [/room|bed|stay|sleep|suite|cabin|house|apartment/, "show the whole room or building with the client's picture or a verified whole-room search result. A detail goes beside a whole view"],
   [/area|around|landscape|place|walk|hike|nature|view|surround|getting|journey|arriv|season|weather|coast|fjord|mountain|lake|land/, ['landscape', 'road']],
   [/workshop|repair|parts?|servic/, ['part']],
   [/load|carry|cargo|basket|deliver/, ['load']],
@@ -309,8 +304,7 @@ function writeHistory(file, hist, deal) {
   hist.data.photos = [...hist.deals, deal].slice(-40);
   // the file is shared with start.mjs, which reads palettes and types without a default
   for (const k of ['palettes', 'types']) if (!Array.isArray(hist.data[k])) hist.data[k] = [];
-  fs.mkdirSync(path.dirname(path.resolve(file)), { recursive: true });
-  fs.writeFileSync(file, JSON.stringify(hist.data, null, 1) + '\n');
+  writeJson(file, hist.data);
 }
 
 // ------------------------------------------------------------------ pick
@@ -591,7 +585,7 @@ function pick() {
   if (got.some((c) => c.slot === 'lead')) notes.push((draftPath ? '--draft-lead: ' : 'a place page leads with a photograph: ') + 'the lead is a stand-in for the client\'s hero photograph: say so in the report, list the hero photograph to shoot, replace it before the page ships');
   if (got.some((c) => LAND.has(c.p.subject))) notes.push("--own-land: the land frames are another photographer's picture of the client's place, a draft stand-in: list the client's own land photographs to shoot and replace them");
   if (ps.some((p) => p.subject === 'street') && T.town) notes.push('a street here is another town\'s: never caption it as the client\'s');
-  notes.push('every photograph stays plain and in colour: no halftone, dither, engraving or reveal over the lead, no caption under any; credits go in the footer (photos.mjs credits)');
+  notes.push('every photograph stays plain and in colour: no halftone, dither, engraving or reveal over the lead, one short fact line where it belongs; credits go in the footer (photos.mjs credits)');
 
   const leadId = got.find((c) => c.slot === 'lead')?.p.id || null;
   const deal = { trade, ...(draftPath ? { draft: true } : {}), lead: leadId, ids: ps.map((p) => p.id), ...(sections.length ? { sections } : {}), seed, at: new Date().toISOString() };
@@ -604,7 +598,7 @@ function pick() {
   // a place page (every SLOTTED trade) has no band, tab or text on a photograph: its hints and words come from PLACE_PAGE
   const slotted = SLOTTED.has(trade);
   const where = (c) => (slotted && (PLACE_PAGE[c.slot] || PLACE_PAGE[c.p.subject])) || PLACE[c.slot] || PLACE[c.p.subject] || PLACE.landscape;
-  const wordsFor = (p) => (slotted ? WORDS_PLACE : WORDS[p.calm] || WORDS.none);
+  const wordsFor = (p) => (WORDS[p.calm] || WORDS.none) + '; use text over a calm crop only when contrast passes';
   // a place page never prints its photographs (references/photos.md): the hint stays out of the deal
   const strip = ({ prints, weak, set, needsSetting, lqip, files, why, ...p }) => (files ? { ...p, local: true } : p);
   // a draft frame, as the build report lists it: what it stands in for and what the client shoots in its place
@@ -641,39 +635,95 @@ function pick() {
 // building and rooms, a wedding, a product of the client's kind). Results are candidates, kept in
 // <out>/.taste-skill/found.json so fetch and credits treat them as library frames; every one is looked at full size and
 // listed in the report as a stand-in for the client's own photograph.
+// the only links that reach credits.json and the credits markup: http(s), on the host each source serves its pages and licences from
+const LINK_HOSTS = { commons: { page: ['commons.wikimedia.org'], licence: ['creativecommons.org'] }, unsplash: { page: ['unsplash.com'], licence: ['unsplash.com'] } };
+function okUrl(u, hosts, httpsOnly) {
+  if (typeof u !== 'string' || u.length > 2000 || /[\s"'<>`\\]/.test(u)) return false;
+  let x; try { x = new URL(u); } catch { return false; }
+  return (x.protocol === 'https:' || (!httpsOnly && x.protocol === 'http:')) && !x.username && !x.password && !x.port && hosts.some((h) => x.hostname === h || x.hostname === 'www.' + h);
+}
 const foundFile = (out) => path.join(out, '.taste-skill', 'found.json');
+// found.json sits in the project and anyone can edit it: an entry is read only when it has the shape search writes (an f and
+// a number, a JPEG on upload.wikimedia.org, its page on Commons, a licence search keeps and its link on creativecommons.org
+// or none, no files), and it is rebuilt from those fields alone, so it never names a file to copy, a path or a link of its own.
+// Anything else is skipped with one warning line.
+const plain = (x, n) => (typeof x === 'string' ? x.replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, n) : '');
+function foundEntry(p) {
+  if (!p || typeof p !== 'object' || Array.isArray(p)) return 'not an entry';
+  if (typeof p.id !== 'string' || !/^f\d{1,12}$/.test(p.id)) return 'its id is not an f and a number';
+  if ('files' in p) return 'it lists files (only library frames have files)';
+  if (p.source !== 'commons') return 'its source is not commons';
+  if (!okUrl(p.url, ['upload.wikimedia.org'], true) || !/^\/wikipedia\/commons\/\w\/\w\w\/[^/]+$/.test(new URL(p.url).pathname)) return 'its url is not a Commons file on upload.wikimedia.org';
+  if (!okUrl(p.page, LINK_HOSTS.commons.page)) return 'its page is not an http(s) link on ' + LINK_HOSTS.commons.page.join(' or ');
+  if (p.licenceUrl && !okUrl(p.licenceUrl, LINK_HOSTS.commons.licence)) return 'its licenceUrl is not an http(s) link on ' + LINK_HOSTS.commons.licence.join(' or ');
+  const licence = plain(p.licence, 60);
+  if (!LICENCE_OK.test(licence) || /\b(nc|nd)\b/i.test(licence)) return 'its licence is not one search keeps';
+  const width = Math.round(+p.width), height = Math.round(+p.height);
+  if (!(width > 0 && height > 0 && width <= 1e5 && height <= 1e5)) return 'its width or height is not a number';
+  const ratio = Math.round((width / height) * 100) / 100;
+  return { id: p.id, source: 'commons', url: p.url, width, height, ratio, orientation: ratio >= 1.05 ? 'landscape' : ratio <= 0.95 ? 'portrait' : 'square',
+    by: commonsBy(plain(p.by, 200)), licence, licenceUrl: p.licenceUrl || '', page: p.page, alt: plain(p.alt, 300) || p.id,
+    subject: /^[a-z][a-z -]{0,30}$/.test(p.subject) ? p.subject : 'stand-in', tone: 'mid', calm: 'none', standIn: true,
+    ...(plain(p.query, 120) ? { query: plain(p.query, 120) } : {}), ...(plain(p.trade, 60) ? { trade: plain(p.trade, 60) } : {}) };
+}
 function readFound(...outs) {
   const m = new Map();
-  for (const o of outs) { try { for (const p of JSON.parse(fs.readFileSync(foundFile(o), 'utf8')).photos || []) m.set(p.id, p); } catch { /* none */ } }
+  m.refused = new Map();
+  for (const f of [...new Set(outs.map((o) => path.resolve(foundFile(o))))]) {
+    let list;
+    try { list = JSON.parse(fs.readFileSync(f, 'utf8')).photos; } catch { continue; }
+    for (const p of Array.isArray(list) ? list : []) {
+      const q = foundEntry(p);
+      if (typeof q === 'object') { m.set(q.id, q); continue; }
+      const id = JSON.stringify(String(p && p.id).slice(0, 40));
+      m.refused.set(String(p && p.id), q);
+      console.warn(`photos: skipped ${id} in ${slash(f)}: ${q}`);
+    }
+  }
   return m;
 }
 const LICENCE_OK = /^(cc0|cc[ -]by(-sa)?[ -]\d|public domain|pd\b|pdm)/i;
 // a file of something other than a photograph of the subject, or one a builder cannot pass as a neutral stand-in
 const NOT_A_PHOTO = /\b(logo|sign(?:age|board)?|map|diagram|drawing|poster|screenshot|chart|plan|coat of arms|flag|painting|illustration|engraving|lithograph|stamp|postcard|advert|brochure|label|render(?:ing)?|3d|cgi|collage)\b/i;
+// a room of a home (an interior studio's living room, kitchen, bedroom): the search leaves out people and other
+// businesses, and a file whose title or categories name a restaurant, cafe, bar, hotel, shop, brand, logo or a person
+// is dropped (a stand-in is never another business's room or a stranger at home)
+const HOME_ROOM = /\b(?:living|sitting|dining|drawing|bed|bath) ?rooms?\b|\bkitchens?\b|\bapartments?\b|\bflats?\b|\bhomes?\b|\bhouses?\b|\bwoonkamer|\binterieur/i;
+const NOT_HOME = /\b(?:restaurant|caf[eé]|coffee|bar|pub|bistro|hotel|hostel|inn|shop|store|showroom|boutique)s?\b/i;
+export const homeRoom = (q, trade) => INTERIOR.test(String(trade || '')) || (HOME_ROOM.test(q) && !NOT_HOME.test(q));
+const NOT_A_ROOM = /\b(?:restaurants?|caf[eé]s?|coffee ?(?:shop|house)s?|(?<!breakfast )bars?(?! ?stools?)|pubs?|bistros?|brasseries?|diners?|canteens?|hotels?|hostels?|lobb(?:y|ies)|stores?|shops?|showrooms?|boutiques?|malls?|ikea|brands?|logos?|trademarks?|people|persons?|m[ae]n|wom[ae]n|girls?|boys?|couples?|portraits?|selfies?|staff|crowds?|seated|posing|née)\b|\bsitting\b(?! ?rooms?)|\bin (?:his|her|their) (?:apartment|home|house|flat|room)\b/i;
+export const offRoom = (title, categories = '') => NOT_A_ROOM.test(String(title) + ' | ' + String(categories));
+export const searchText = (q, trade) => q + ' filetype:bitmap -painting -paintings -drawing -engraving -illustration -lithograph -poster -map' +
+  (homeRoom(q, trade) ? ' -people -woman -man -portrait -restaurant -cafe -bar -hotel -store -shop -showroom -ikea' : '');
+const DRAWN = `a drawn stand-in is the better choice than a photograph of the wrong room: the room in two inks of the page at the photograph's crop, finished to the pair ${slash(path.join(HERE, '..', 'assets', 'craft', 'pairs', 'photo-stand-in.html'))} (a shopfront or a street: shop-front.html beside it); list it under Client must supply with the photograph to shoot`;
 const stripHtml = (s) => String(s || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;|&#160;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 async function searchCmd() {
   const words = positional().join(' ').trim();
   const tradeWord = typeof opt('trade') === 'string' ? opt('trade') : '';
-  const queries = words ? [words] : termsFor(tradeWord);
-  if (!queries.length) die(tradeWord ? `no search words for "${tradeWord}": name the subject, e.g. photos.mjs search "${tradeWord} interior" (a game: its setting in plain words, "flooded coastal town at dusk")` : 'usage: photos.mjs search "<what the photograph shows>" [--trade <trade>] [--count 12] [--min 1600] [--orientation landscape|portrait] [--out .]');
   const out = typeof opt('out') === 'string' ? opt('out') : '.';
+  // the run's trade word for every design practice is "studio": the plan's brief says when it is an interior studio
+  const brief = (() => { try { return String(JSON.parse(fs.readFileSync(path.join(out, '.taste-skill', 'plan.json'), 'utf8')).brief || ''); } catch { return ''; } })();
+  const trade = /^studios?$/i.test(tradeWord) && INTERIOR.test(brief) ? 'interior design studio' : tradeWord;
+  const queries = words ? [words] : termsFor(trade);
+  if (!queries.length) die(tradeWord ? `no search words for "${tradeWord}": name the subject, e.g. photos.mjs search "${tradeWord} interior" (a game: its setting in plain words, "flooded coastal town at dusk")` : 'usage: photos.mjs search "<what the photograph shows>" [--trade <trade>] [--count 12] [--min 1600] [--orientation landscape|portrait] [--out .]');
   const count = Math.max(1, Math.min(60, parseInt(opt('count', 12), 10) || 12));
   const per = Math.max(3, Math.ceil(count / queries.length));
   const min = Math.max(800, parseInt(opt('min', 1600), 10) || 1600);
   const orient = opt('orientation');
   const recent = recentIds(readRecent(), '');
   const seen = new Set(), results = [], failed = [];
+  let offRooms = 0;
   for (const [qi, q] of queries.entries()) {
     const u = 'https://commons.wikimedia.org/w/api.php?' + new URLSearchParams({
       action: 'query', format: 'json', formatversion: '2', generator: 'search', gsrnamespace: '6', gsrlimit: '50',
       // photographs only: paintings, prints and drawings of the subject are left out by their categories' words
-      gsrsearch: q + ' filetype:bitmap -painting -paintings -drawing -engraving -illustration -lithograph -poster -map',
-      prop: 'imageinfo', iiprop: 'url|size|mime|extmetadata', iiextmetadatafilter: 'LicenseShortName|LicenseUrl|Artist|ObjectName|Restrictions',
+      gsrsearch: searchText(q, trade),
+      prop: 'imageinfo', iiprop: 'url|size|mime|extmetadata', iiextmetadatafilter: 'LicenseShortName|LicenseUrl|Artist|ObjectName|Restrictions|Categories',
     });
     let data = null, err = '';
     for (let attempt = 0; attempt < 4 && !data; attempt++) {
       try {
-        const r = await fetch(u, { headers: { 'User-Agent': UA, Accept: 'application/json' }, signal: AbortSignal.timeout(30000) });
+        const r = await request(u, { headers: { 'User-Agent': UA, Accept: 'application/json' }, signal: AbortSignal.timeout(30000) });
         if (r.status === 429 || r.status >= 500) { err = 'HTTP ' + r.status; await sleep(2000 * 2 ** attempt); continue; }
         if (!r.ok) { err = 'HTTP ' + r.status; break; }
         const text = await r.text();
@@ -690,6 +740,7 @@ async function searchCmd() {
       const licence = val('LicenseShortName');
       if (seen.has(id) || ii.mime !== 'image/jpeg' || ii.width < min || !LICENCE_OK.test(licence) || /\b(nc|nd)\b/i.test(licence)) continue;
       if (/personality|trademark|insignia/i.test(val('Restrictions')) || NOT_A_PHOTO.test(title)) continue;
+      if (homeRoom(q, trade) && offRoom(title + ' | ' + val('ObjectName'), val('Categories'))) { offRooms++; continue; }
       const ratio = Math.round((ii.width / ii.height) * 100) / 100;
       const orientation = ratio >= 1.05 ? 'landscape' : ratio <= 0.95 ? 'portrait' : 'square';
       if (orient && orient !== true && orientation !== orient) continue;
@@ -698,8 +749,8 @@ async function searchCmd() {
       if (mine.some((m) => m.series === series)) continue;
       seen.add(id);
       // the plain file URL (Commons adds tracking words after "?"): fetch makes its 500, 960 and 1280 thumbnails from it
-      mine.push({ id, source: 'commons', url: String(ii.url).split('?')[0], width: ii.width, height: ii.height, ratio, orientation, by: val('Artist') || 'Unknown author', licence,
-        licenceUrl: val('LicenseUrl') || (/public domain|pd/i.test(licence) ? 'https://creativecommons.org/publicdomain/mark/1.0/' : ''), page: String(ii.descriptionurl).split('?')[0],
+      mine.push({ id, source: 'commons', url: String(ii.url).split('?')[0], width: ii.width, height: ii.height, ratio, orientation, by: commonsBy(val('Artist')), licence,
+        licenceUrl: okUrl(val('LicenseUrl'), LINK_HOSTS.commons.licence) ? val('LicenseUrl') : (/public domain|pd/i.test(licence) ? 'https://creativecommons.org/publicdomain/mark/1.0/' : ''), page: String(ii.descriptionurl).split('?')[0],
         alt: val('ObjectName') || title, subject: typeof opt('subject') === 'string' ? opt('subject') : 'stand-in', tone: 'mid', calm: 'none',
         standIn: true, query: q, series, ...(tradeWord ? { trade: tradeWord } : {}), at: new Date().toISOString() });
     }
@@ -715,10 +766,10 @@ async function searchCmd() {
     try { store = JSON.parse(fs.readFileSync(file, 'utf8')); } catch { /* new */ }
     const ids = new Set(keep.map((p) => p.id));
     store.photos = [...(store.photos || []).filter((p) => !ids.has(p.id)), ...keep];
-    fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, JSON.stringify(store, null, 1) + '\n');
+    writeJson(file, store);
   }
-  if (opt('json')) { console.log(JSON.stringify({ queries, photos: keep, failed }, null, 1)); return; }
+  const rooms = queries.some((q) => homeRoom(q, trade));
+  if (opt('json')) { console.log(JSON.stringify({ queries, photos: keep, failed, ...(offRooms ? { leftOut: offRooms } : {}), ...(rooms && !keep.length ? { drawn: DRAWN } : {}) }, null, 1)); return; }
   console.log(`search: ${keep.length} candidate${keep.length === 1 ? '' : 's'} from Wikimedia Commons (JPEG, ${min}px wide or more, CC0, CC BY, CC BY-SA or public domain) for ${queries.map((q) => `"${q}"`).join(', ')}\n`);
   for (const p of keep) {
     console.log(`${p.id.padEnd(11)} ${String(p.width + 'x' + p.height).padEnd(10)} ${p.orientation.padEnd(9)} ${p.licence.padEnd(13)} ${p.by.slice(0, 40)}${recent.has(p.id) ? '  [another build used it lately]' : ''}`);
@@ -726,7 +777,8 @@ async function searchCmd() {
     console.log(`            ${p.page}`);
   }
   if (failed.length) console.log('\nnot searched: ' + failed.join('; '));
-  if (!keep.length) { console.log(`nothing fits: other words (the subject plainly, "bicycle workshop", "hotel room"), --min 1200, or leave the slot to the client's own photograph or type`); return; }
+  if (offRooms) console.log(`\n${offRooms} left out: the title or categories name a restaurant, cafe, bar, hotel, shop, brand or a person, not a room of a home`);
+  if (!keep.length) { console.log(`nothing fits: other words (the subject plainly, "bicycle workshop", "hotel room"), --min 1200, or leave the slot to the client's own photograph or type`); if (rooms) console.log(DRAWN); return; }
   console.log(`\n- candidates only: open each page and look at the file full size. Keep a frame only when it shows the subject sharp, in plain colour, with no readable name, logo or sign of another business, no face shown as the client's staff or guests, no landmark passed off as the client's place; one light and grade across the set (references/photos.md, Live search)
 - every frame used is a STAND-IN: list it in the build report with the client's photograph to shoot in its place; nothing on the page says so (no caption); write its alt text new, the file's title names someone else's place
 - kept in ${slash(foundFile(out))}; fetch takes the ids like library ids:
@@ -792,7 +844,8 @@ function fileUrl(p, w) {
 async function download(url) {
   for (let attempt = 0; attempt < 5; attempt++) {
     let r;
-    try { r = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'image/*' }, signal: AbortSignal.timeout(60000) }); } catch { await sleep(1500 * (attempt + 1)); continue; }
+    // lib/net.mjs: picsum.photos (and its fastly redirect) or upload.wikimedia.org only, every redirect checked
+    try { r = await request(url, { headers: { 'User-Agent': UA, Accept: 'image/*' }, signal: AbortSignal.timeout(60000) }); } catch (e) { if (/^net:/.test(e.message)) throw e; await sleep(1500 * (attempt + 1)); continue; }
     if (r.ok) {
       const buf = Buffer.from(await r.arrayBuffer());
       if (buf[0] === 0xff && buf[1] === 0xd8) return buf;
@@ -805,26 +858,41 @@ async function download(url) {
 }
 // the width the browser should fetch for: the shown width, or for a wide photograph cropped into a taller box
 // (a hero that fills the screen, a 4:5 frame on a phone) the box's height times the photograph's ratio
-const FFMPEG = (() => { try { return spawnSync('ffmpeg', ['-version'], { stdio: 'ignore' }).status === 0; } catch { return false; } })();
+// ffmpeg is looked for only when a photograph is converted (lib/proc.mjs hasFfmpeg runs ffmpeg -version once)
 // the hero is Recipe 3's top photograph: the full width of the screen and 480 px tall, so the browser is told 100vw, never a vh term
 // (a vh term sends a tablet and a 3x phone to the largest file). On a phone a place hero's photograph grows from 4:3 to at most 4:5
 // into what its words leave, so its crop is 4:5 (a 4:3 one shown that tall is blown up 1.7x)
 const HERO_CROP = { w: 780, h: 975, media: '(max-width: 639px)' }; // PH-28: the phone's crop at twice its width
 const kb = (f) => Math.round(fs.statSync(f).size / 1024);
-// a JPEG as WebP (smaller at the same look) when ffmpeg is on the path
-function toWebp(buf) {
-  if (!FFMPEG) return null;
-  const r = spawnSync('ffmpeg', ['-loglevel', 'error', '-i', 'pipe:0', '-c:v', 'libwebp', '-quality', '78', '-compression_level', '6', '-f', 'webp', 'pipe:1'], { input: buf, maxBuffer: 1 << 28 });
-  return r.status === 0 && r.stdout.length > 1000 && r.stdout.length < buf.length ? r.stdout : null;
+// a JPEG as WebP (smaller at the same look) when ffmpeg is on the path. ffmpeg writes to a file, not to pipe:1: on a
+// pipe it cannot seek back to fill in the RIFF size, so any WebP over its 32 KB write buffer came out with a size of 0
+// and 4 stray bytes, which Chrome and Pillow refuse to decode (#224). The file is in a new folder of its own in the OS
+// temp folder (files.mjs makeTempDir), written with -n (never over a file), read back and removed with its folder
+export function toWebp(buf) {
+  if (!hasFfmpeg()) return null;
+  let tmp;
+  try { tmp = makeTempDir('taste-skill-webp-'); } catch { return null; } // no temp folder: keep the JPEG
+  try {
+    const file = path.join(tmp, 'out.webp');
+    const r = ffmpeg(['-loglevel', 'error', '-n', '-i', 'pipe:0', '-c:v', 'libwebp', '-quality', '78', '-compression_level', '6', '-f', 'webp', file], { input: buf });
+    const out = r.status === 0 && fs.existsSync(file) ? fs.readFileSync(file) : null;
+    return out && out.length > 1000 && out.length < buf.length ? out : null;
+  } finally {
+    try { fs.rmSync(tmp, { recursive: true, force: true, maxRetries: 3 }); } catch { /* a leftover temp folder, not a lost photograph */ }
+  }
 }
 // the phone crop of a hero: cover-cropped to 780x975 around the photograph's focus, from the first file at least that tall
 function cropFile(from, to, focus) {
-  if (!FFMPEG) return false;
+  if (!hasFfmpeg()) return false;
   const [fx, fy] = (focus || '50% 50%').split(/\s+/).map((v) => Math.min(1, Math.max(0, parseFloat(v) / 100)));
   const { w, h } = HERO_CROP;
   const vf = `scale=${w}:${h}:force_original_aspect_ratio=increase:flags=lanczos,crop=${w}:${h}:'(iw-${w})*${fx}':'(ih-${h})*${fy}'`;
-  const r = spawnSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', from, '-vf', vf, '-c:v', 'libwebp', '-quality', '74', '-compression_level', '6', to]);
-  return r.status === 0 && fs.existsSync(to);
+  // ffmpeg writes a new file of its own name beside the crop (-n: never over a file), renamed over it: never through a link
+  const tmp = path.join(path.dirname(to), `.${path.basename(to)}.${process.pid}.${Math.random().toString(36).slice(2, 10)}.webp`);
+  const r = ffmpeg(['-loglevel', 'error', '-n', '-i', from, '-vf', vf, '-c:v', 'libwebp', '-quality', '74', '-compression_level', '6', tmp]);
+  if (r.status !== 0 || !fs.existsSync(tmp)) { try { fs.rmSync(tmp, { force: true }); } catch { /* none */ } return false; }
+  try { moveFile(tmp, to); } catch { try { fs.rmSync(tmp, { force: true }); } catch { /* left */ } return false; }
+  return fs.existsSync(to);
 }
 function sizesFor(p, hero) {
   const r = Math.max(1, Math.round(p.ratio * 100) / 100);
@@ -834,13 +902,21 @@ function sizesFor(p, hero) {
   return '(max-width: 1023px) 100vw, 50vw';
 }
 const LIB_DIR = path.join(HERE, '..', 'assets', 'photos');
+// a file fetch copies or writes: a plain name (letters, digits, dot, dash, underscore) that resolves inside its folder, never a path
+const SAFE_NAME = /^[A-Za-z0-9][A-Za-z0-9._-]{0,159}$/;
+function fileIn(dir, name) {
+  const base = path.resolve(dir), to = path.resolve(base, String(name));
+  if (!SAFE_NAME.test(String(name)) || path.dirname(to) !== base) throw new Error('refused the file name ' + JSON.stringify(String(name).slice(0, 60)) + ': not a plain name inside ' + slash(base));
+  return to;
+}
+const libFile = (f) => fileIn(path.join(LIB_DIR, 'img'), String(f.file).replace(/^img\//, ''));
 // the page's images together (perf.mjs: WARN above 1,200 KiB, FAIL above 2,400 KiB at 1440; references/perf.md). Counted: the file each
 // photograph of the folder loads on a 1440 screen (a hero at 2x the full width: its largest; any other at 2x half the width: 1440 wide, else its largest); the phone crop is not
 const PAGE_KIB = { warn: 1200, fail: 2400 };
 function pageWeight(dir, photos) {
   const rows = [], crop = /\d+x\d+\.\w+$/;
   for (const c of photos) {
-    const fl = (c.files || []).filter((n) => !crop.test(n)).map((n) => ({ n, w: +(/-(\d+)\.\w+$/.exec(n) || [0, 1e9])[1] || 1e9, p: path.join(dir, n) })).filter((f) => fs.existsSync(f.p)).sort((a, b) => a.w - b.w);
+    const fl = (Array.isArray(c.files) ? c.files : []).filter((n) => SAFE_NAME.test(String(n)) && !crop.test(n)).map((n) => ({ n, w: +(/-(\d+)\.\w+$/.exec(n) || [0, 1e9])[1] || 1e9, p: path.join(dir, n) })).filter((f) => fs.existsSync(f.p)).sort((a, b) => a.w - b.w);
     if (!fl.length) continue;
     const hero = (c.files || []).some((n) => crop.test(n));
     const f = hero ? fl.at(-1) : (fl.find((x) => x.w >= 1440) || fl.at(-1));
@@ -858,23 +934,27 @@ async function fetchCmd() {
   const lqip = !!opt('lqip');
   const rel = String(opt('dir', 'assets/img')).replace(/\\/g, '/').replace(/\/$/, '');
   const dir = path.join(out, rel);
-  fs.mkdirSync(dir, { recursive: true });
+  ensureDir(dir);
   const credFile = path.join(dir, 'credits.json');
   let cred = { note: 'Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.', photos: [] };
   try { cred = JSON.parse(fs.readFileSync(credFile, 'utf8')); } catch { /* new */ }
+  if (!cred || typeof cred !== 'object' || Array.isArray(cred)) cred = { photos: [] };
+  cred.photos = goodCredits(cred, credFile); // an entry with a link of its own is dropped from credits.json, not written back
   const failed = [], tags = [], saved = [];
   // a live search's results (photos.mjs search, .taste-skill/found.json in the site folder or here) fetch like library frames
   const found = readFound(out, '.');
   for (const id of ids) {
     const p = byId.get(id) || found.get(id);
-    if (!p) { failed.push(id + (/^f\d+$/.test(id) ? ': not in .taste-skill/found.json (run photos.mjs search with the same --out first)' : ': not in the library')); continue; }
+    if (!p) { failed.push(id + (found.refused.has(id) ? ': refused, its .taste-skill/found.json entry is not one photos.mjs search writes (' + found.refused.get(id) + ')' : /^f\d+$/.test(id) ? ': not in .taste-skill/found.json (run photos.mjs search with the same --out first)' : ': not in the library')); continue; }
     if (p.weak) { failed.push(id + ': never dealt' + (p.why ? ' (' + p.why + ')' : '')); continue; }
+    const H = LINK_HOSTS[p.source];
+    if (!H || !okUrl(p.page, H.page) || (p.licenceUrl && !okUrl(p.licenceUrl, H.licence))) { failed.push(id + ': refused, its page or licence link is not an http(s) link on its source\'s own host'); continue; }
     const isHero = hero.has(id);
     let files = [], names = [], srcName, srcW;
     try {
-      if (p.files) {
-        // a file of the library: copied, no download. The hero gets every size, any other photograph its 1200 (and the largest with --big)
-        const have = p.files.filter((f) => fs.existsSync(path.join(LIB_DIR, f.file)));
+      if (p.files && byId.get(id) === p) {
+        // a file of the library (a shipped frame only, never a found.json entry): copied, no download. The hero gets every size, any other photograph its 1200 (and the largest with --big)
+        const have = p.files.filter((f) => fs.existsSync(libFile(f)));
         if (!have.length) throw new Error('its files are missing from assets/photos/img');
         let use = isHero ? have : have.filter((f) => f.w <= 1280);
         if (!use.length) use = [have[0]];
@@ -882,19 +962,20 @@ async function fetchCmd() {
         use = [...new Map(use.map((f) => [f.w, f])).values()].sort((x, y) => x.w - y.w);
         for (const f of use) {
           const name = 'photo-' + id + '-' + f.w + path.extname(f.file);
-          fs.copyFileSync(path.join(LIB_DIR, f.file), path.join(dir, name));
-          files.push({ file: name, w: f.w, kb: Math.round(fs.statSync(path.join(dir, name)).size / 1024) });
+          copyFile(libFile(f), fileIn(dir, name));
+          files.push({ file: name, w: f.w, kb: Math.round(fs.statSync(fileIn(dir, name)).size / 1024) });
         }
       } else {
         const big = Math.min(isHero ? 1920 : 1280, p.width || 1920);
         const sizes = [...STEPS.filter((w) => w < big), big];
+        fileIn(dir, 'photo-' + id + '.webp'); // the id makes the file names: refused before anything is downloaded
         for (const w of sizes) {
           let buf = await download(fileUrl(p, w));
           const webp = toWebp(buf); // WebP when ffmpeg is on the path (PH-27), else the JPEG as served
           if (webp) buf = webp;
           const ext = webp ? '.webp' : '.jpg';
           const file = w === big ? 'photo-' + id + ext : 'photo-' + id + '-' + w + ext;
-          fs.writeFileSync(path.join(dir, file), buf);
+          writeFile(fileIn(dir, file), buf);
           files.push({ file, w, kb: Math.round(buf.length / 1024) });
           if (p.source === 'commons') await sleep(700); // Commons answers 429 to quick runs
         }
@@ -912,15 +993,17 @@ async function fetchCmd() {
     let crop = null;
     if (isHero) {
       const from = files.find((f) => f.w / p.ratio >= HERO_CROP.h) || files.at(-1), name = 'photo-' + id + '-' + HERO_CROP.w + 'x' + HERO_CROP.h + '.webp';
-      if (cropFile(path.join(dir, from.file), path.join(dir, name), p.focus)) crop = { file: name, kb: kb(path.join(dir, name)) };
+      if (cropFile(fileIn(dir, from.file), fileIn(dir, name), p.focus)) crop = { file: name, kb: kb(fileIn(dir, name)) };
     }
     names = [...files.map((f) => f.file), ...(crop ? [crop.file] : [])];
     cred.photos = cred.photos.filter((x) => x.id !== id);
     cred.photos.push({ file: srcName, files: names, id, alt: p.alt, ...(p.where ? { where: p.where.join(', ') } : {}), by: p.by, licence: p.licence, licenceUrl: p.licenceUrl, page: p.page, source: p.source === 'commons' ? 'Wikimedia Commons' : 'Unsplash' });
-    const h = Math.round(srcW / p.ratio);
+    const dimensions = imageSize(fs.readFileSync(fileIn(dir, srcName)));
+    const h = dimensions?.[1] || Math.round(srcW * (p.height / p.width || 1 / p.ratio));
+    srcW = dimensions?.[0] || srcW;
     const srcset = files.map((f) => rel + '/' + f.file + ' ' + f.w + 'w').join(', ');
     const style = [p.focus ? 'object-position: ' + p.focus : '', lqip && p.lqip ? 'background: center / cover url(' + p.lqip + ')' : ''].filter(Boolean).join('; ');
-    tags.push('<img src="' + rel + '/' + srcName + '" srcset="' + srcset + '" sizes="' + sizesFor(p, isHero && (crop ? 'crop' : 'whole')) + '" width="' + srcW + '" height="' + h + '" alt="' + p.alt.replace(/"/g, '&quot;') + '"' + (isHero ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async"' + (isHero && !crop ? ' data-phone-fill' : '') + ' data-source="' + (p.standIn ? 'stand-in' : 'library-057') + '" data-subject="' + p.subject + '"' + (style ? ' style="' + style + '"' : '') + '>' + (p.wide ? '  <!-- wide: style="--ratio: 66.7%" on its frame -->' : ''));
+    tags.push('<img src="' + rel + '/' + srcName + '" srcset="' + srcset + '" sizes="' + sizesFor(p, isHero && (crop ? 'crop' : 'whole')) + '" width="' + srcW + '" height="' + h + '" alt="' + escH(p.alt) + '"' + (isHero ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async"' + (isHero && !crop ? ' data-phone-fill' : '') + ' data-source="' + (p.standIn ? 'stand-in' : 'library-057') + '" data-subject="' + escH(p.subject) + '"' + (style ? ' style="' + style + '"' : '') + '>' + (p.wide ? '  <!-- wide: style="--ratio: 66.7%" on its frame -->' : ''));
     if (crop) { const i = tags.length - 1; tags[i] = '<picture data-phone-fill><source media="' + HERO_CROP.media + '" srcset="' + rel + '/' + crop.file + ' ' + HERO_CROP.w + 'w" sizes="100vw">' + tags[i] + '</picture>'; }
     // where the hero's tag goes: a full-bleed photograph (hero--place, hero--photo) is the section's one layer
     if (isHero) tags[tags.length - 1] += crop ? '  <!-- full-bleed (hero--place, hero--photo): <picture class="hero__bg">, a direct child of the section beside its .wrap; in a frame (.hero__media): as printed -->'
@@ -931,11 +1014,11 @@ async function fetchCmd() {
     if (over.length) console.log('  over the weight cap (' + capKb + ' KB): ' + over.map((f) => f.file + ' ' + f.kb + ' KB').join(', ') + ' (every file of this photograph is over it: pick another, or re-encode it)');
     if (isHero && srcW < 1440) console.log('  the hero is ' + srcW + ' wide: a 1440 screen at 2x would want 2880, which the library does not hold (PH-27); the page keeps the largest file within the cap');
     if (isHero && !crop) console.log('  no phone crop: ffmpeg is not on the path (the phone sizes term on the img fetches a file that covers a 4:5 box at 390 until a 780x975 crop exists)');
-    if (!isHero && !p.files && p.source === 'commons' && !FFMPEG) console.log('  JPEG: ffmpeg is not on the path, so no WebP (PH-27 asks for WebP or AVIF)');
+    if (!isHero && !p.files && p.source === 'commons' && !hasFfmpeg()) console.log('  JPEG: ffmpeg is not on the path, so no WebP (PH-27 asks for WebP or AVIF)');
     if (p.standIn) console.log('  a live search result: a STAND-IN for the client\'s own photograph; list it in the build report, write its alt text new');
     saved.push(id);
   }
-  fs.writeFileSync(credFile, JSON.stringify(cred, null, 1) + '\n');
+  writeJson(credFile, cred);
   // the shared recent file: the next build on this machine puts these frames behind the fresh ones
   const recentLog = readRecent();
   if (recentLog && saved.length) { recentLog.fetched = [...(Array.isArray(recentLog.fetched) ? recentLog.fetched.filter((x) => !saved.includes(x)) : []), ...saved].slice(-120); writeRecent(recentLog); }
@@ -956,20 +1039,36 @@ async function fetchCmd() {
 const escH = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const creditSources = (list) => [...new Set(list.map((c) => c.source))].sort().join(' and ');
 function creditLine(list, href) {
-  return '<a class="credits" href="' + escH(href) + '">Photographs via ' + creditSources(list) + '</a>';
+  return '<a class="credits" href="' + escH(href) + '">Photographs via ' + escH(creditSources(list)) + '</a>';
 }
+// credits.json sits in the site folder and anyone can edit it: an entry is credited only when its source is one fetch writes and its
+// page and licence links are http(s) on that source's own host (LINK_HOSTS); any other is skipped with one warning line
+const CREDIT_HOSTS = { 'Wikimedia Commons': LINK_HOSTS.commons, Unsplash: LINK_HOSTS.unsplash };
+function creditWhy(c) {
+  if (!c || typeof c !== 'object' || typeof c.id !== 'string' || !c.id) return 'not an entry';
+  const H = Object.hasOwn(CREDIT_HOSTS, c.source) ? CREDIT_HOSTS[c.source] : null;
+  if (!H) return 'its source is not Wikimedia Commons or Unsplash';
+  if (!okUrl(c.page, H.page)) return 'its page is not an http(s) link on ' + H.page.join(' or ');
+  if (c.licenceUrl && !okUrl(c.licenceUrl, H.licence)) return 'its licenceUrl is not an http(s) link on ' + H.licence.join(' or ');
+  return '';
+}
+const goodCredits = (cred, file) => (Array.isArray(cred && cred.photos) ? cred.photos : []).filter((c) => {
+  const why = creditWhy(c);
+  if (why) console.warn('photos: skipped ' + JSON.stringify(String(c && c.id).slice(0, 40)) + ' in ' + slash(file) + ': ' + why);
+  return !why;
+});
 function creditList(list) {
   const set = [...new Set(list.map((c) => c.source))];
-  const via = (c) => (set.length > 1 ? (c.source === 'Unsplash' ? ' on Unsplash' : ', via Wikimedia Commons') : '');
+  const via = (c) => (set.length > 1 && !(c.source === 'Wikimedia Commons' && noAuthor(c.by)) ? (c.source === 'Unsplash' ? ' on Unsplash' : ', via Wikimedia Commons') : '');
   const items = list.map((c) => c.source === 'Wikimedia Commons'
-    ? '<li><a href="' + escH(c.page) + '">' + escH(c.by) + '</a>, <a href="' + escH(c.licenceUrl) + '">' + escH(c.licence) + '</a>' + (c.adapted ? ', adapted' : '') + via(c) + '</li>'
+    ? '<li><a href="' + escH(c.page) + '">' + escH(commonsBy(c.by)) + '</a>, ' + (c.licenceUrl ? '<a href="' + escH(c.licenceUrl) + '">' + escH(c.licence) + '</a>' : escH(c.licence)) + (c.adapted ? ', adapted' : '') + via(c) + '</li>'
     : '<li><a href="' + escH(c.page) + '">' + escH(c.by) + '</a>' + (c.adapted ? ', adapted' : '') + via(c) + '</li>');
   return '<section class="credits-list" id="credits" aria-labelledby="credits-h">\n  <h1 id="credits-h">Photograph credits</h1>\n  <ul>\n    ' + items.join('\n    ') + '\n  </ul>\n</section>';
 }
 // the same list as plain text (a report, a README): the one footer line, then every photograph
 function creditText(list) {
   const line = 'Photographs via ' + creditSources(list);
-  return [line, ...list.map((c) => '- ' + c.by + (c.source === 'Wikimedia Commons' ? ', ' + c.licence + (c.licenceUrl ? ' (' + c.licenceUrl + ')' : '') : '') + (c.adapted ? ', adapted' : '') + ', ' + c.page + (c.where ? ' [' + c.where + ']' : ''))].join('\n');
+  return [line, ...list.map((c) => '- ' + (c.source === 'Wikimedia Commons' ? commonsBy(c.by) : c.by) + (c.source === 'Wikimedia Commons' ? ', ' + c.licence + (c.licenceUrl ? ' (' + c.licenceUrl + ')' : '') : '') + (c.adapted ? ', adapted' : '') + ', ' + c.page + (c.where ? ' [' + c.where + ']' : ''))].join('\n');
 }
 // the credits page: the site's own legal-page shell (privacy.html, terms.html, else the first other page) with its main replaced by the list
 function creditsPage(out, name, list, brand) {
@@ -999,15 +1098,16 @@ function creditsCmd() {
   const html = pages.map((f) => fs.readFileSync(f, 'utf8')).join('\n');
   const adapted = new Set(String(opt('adapted', '')).split(',').filter(Boolean));
   const on = (c) => new RegExp('photo-' + escRe(c.id) + '(?![0-9A-Za-z])').test(html);
-  const used = cred.photos.filter(on).map((c) => ({ ...c, adapted: adapted.has(c.id) }));
-  const unused = cred.photos.filter((c) => !on(c)).map((c) => c.id);
+  const fine = goodCredits(cred, path.join(dir, 'credits.json'));
+  const used = fine.filter(on).map((c) => ({ ...c, adapted: adapted.has(c.id) }));
+  const unused = fine.filter((c) => !on(c)).map((c) => c.id);
   if (!used.length) die('none of the fetched photographs is on the page');
   const line = creditLine(used, href);
   const text = /<a [^>]*>(.*?)<\/a>/.exec(line)[1];
   if (opt('text')) console.log(creditText(used));
   else if (opt('write')) {
     const brand = ((/<title>([^<:]*)/i.exec(html) || [])[1] || 'Home').trim() || 'Home';
-    fs.writeFileSync(path.join(out, href), creditsPage(out, href, used, brand));
+    writeFile(path.join(out, href), creditsPage(out, href, used, brand));
     console.log('wrote ' + path.join(out, href) + ' (' + used.length + ' credits, in the site\'s legal-page shell)\n\nthe footer line, in the legal row (the only credit in the footer):\n' + line);
   } else {
     console.log('1. the footer line, in the legal row (replacing starter.html\'s credits block): ONE line, no credit per photograph\n\n' + line + '\n\n2. the list: its own page (' + href + ', or: node ' + cmdPath(path.join(HERE, 'photos.mjs')) + ' credits --out ' + cmdPath(out) + (opt('dir') && opt('dir') !== true ? ' --dir ' + opt('dir') : '') + ' --write) or a block outside the footer\n\n' + creditList(used));
@@ -1015,11 +1115,22 @@ function creditsCmd() {
   }
   if (text.length > 110) console.log('WARNING: the footer line is ' + text.length + ' characters (110 at most): name the sources only');
   if (unused.length) console.log('not on the page, so not credited (delete their files): ' + unused.join(', '));
+  // every photograph the pages use has its credit: one entry each, counted against the files the markup loads
+  const onPage = [...new Set([...html.matchAll(/photo-([a-z]?\d+)(?![0-9A-Za-z])/g)].map((m) => m[1]))];
+  const bare = onPage.filter((id) => !fine.some((c) => c.id === id));
+  console.log(onPage.length + ' photographs on the page, ' + used.length + ' credited' + (bare.length ? '; NOT CREDITED (no entry in credits.json: fetch them with photos.mjs fetch, or credit them by hand): ' + bare.map((id) => 'photo-' + id).join(', ') : ''));
+  const unknown = used.filter((c) => c.source === 'Wikimedia Commons' && noAuthor(c.by));
+  if (unknown.length) console.log('no author on Commons, credited as "' + UNKNOWN_BY + '": ' + unknown.map((c) => c.id).join(', '));
 }
 
-if (cmd === 'pick') pick();
-else if (cmd === 'list') list();
-else if (cmd === 'fetch') await fetchCmd();
-else if (cmd === 'search') await searchCmd();
-else if (cmd === 'credits') creditsCmd();
-else { console.log(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('*/')[0].replace(/^#!.*\n\/\*\n?/, '')); process.exitCode = cmd ? 1 : 0; }
+// the commands run only when this file is the script (as in moments.mjs), so tests/photos-webp.mjs can import toWebp
+const realOf = (p) => { try { return fs.realpathSync(p).toLowerCase(); } catch { return path.resolve(p).toLowerCase(); } };
+const isMain = process.argv[1] && realOf(process.argv[1]) === realOf(fileURLToPath(import.meta.url));
+if (isMain) {
+  if (cmd === 'pick') pick();
+  else if (cmd === 'list') list();
+  else if (cmd === 'fetch') await fetchCmd();
+  else if (cmd === 'search') await searchCmd();
+  else if (cmd === 'credits') creditsCmd();
+  else { console.log(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('*/')[0].replace(/^#!.*\n\/\*\n?/, '')); process.exitCode = cmd ? 1 : 0; }
+}

@@ -1,0 +1,16 @@
+[
+  {"id": "light", "kinds": ["svg", "figure", "canvas"], "question": "Where does the light come from? Does every drawn form show it the same way: a lit side, a core shadow, a contact shadow where it meets a surface?"},
+  {"id": "tones", "kinds": ["svg", "figure"], "question": "Does each main shape carry at least three tones of its colour (light, mid, dark), or is it one flat fill?"},
+  {"id": "material", "kinds": ["svg", "figure", "raster"], "question": "Can you tell what each object is made of (matte, gloss, metal, glass, fabric, paper) from its highlights, edges and texture?"},
+  {"id": "scales", "kinds": ["svg", "figure", "product-view", "diagram"], "question": "Is there detail at three scales: the silhouette, the parts, and small marks (screws, seams, labels, ticks, status dots)?"},
+  {"id": "size", "kinds": ["*"], "question": "Does the visual fill its frame, with any empty margin a deliberate shape, or does it sit small in a large empty frame?"},
+  {"id": "density", "kinds": ["product-view"], "question": "Does the product view show a whole working screen: navigation, a toolbar, 6 to 12 rows of real-looking data, one selected state?"},
+  {"id": "focal", "kinds": ["product-view", "diagram", "figure", "svg"], "question": "Is there one focal point, one item set apart by colour or weight, that the eye lands on first?"},
+  {"id": "edges", "kinds": ["*"], "question": "Are edges and shadows consistent: nested radii, 1 px lines at low alpha, one shadow direction, nothing floating without a contact shadow?"},
+  {"id": "alignment", "kinds": ["product-view", "diagram", "figure"], "question": "Do the parts inside sit on one grid: columns line up, baselines match, gaps repeat?"},
+  {"id": "type", "kinds": ["product-view", "diagram", "figure", "svg"], "question": "Is the type inside the visual set like the page's type, readable in the crop, in three sizes or fewer?"},
+  {"id": "sharp", "kinds": ["raster", "canvas"], "question": "Is the picture sharp at 2x and cropped on purpose, with its subject where the layout needs it?"},
+  {"id": "contrast", "kinds": ["*"], "question": "Does the visual separate from the ground it sits on, or does it read as grey on grey?"},
+  {"id": "consistency", "kinds": ["*"], "question": "Does it look made by the same hand as the page's other visuals: the same line weight, radii, palette and light?"},
+  {"id": "compare", "kinds": ["*"], "question": "Set beside a finished piece of the same kind (assets/craft/), what in this crop reads cheaper, and which of those will you fix first?"}
+]

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en" data-radius="soft">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Craft pair: A stand-in for a photograph</title>
+<!-- The kit's tokens. Everything else on this page is inline: the shell first, then the pair's own styles. -->
+<link rel="stylesheet" href="../../system.css">
+<style>
+/* ---- the page around a pair (the same in every pair file) ---- */
+body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
+.craft-page { max-width: 1360px; margin: 0 auto; padding: 40px 40px 96px; font-family: var(--font-text); }
+.craft-back, .craft-file { font-size: 14px; color: var(--p-muted, #4c4c4c); margin: 0 0 32px; }
+.craft-intro { max-width: 760px; margin-bottom: 72px; }
+.craft-intro h1 { font-size: 48px; line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 16px; }
+.craft-toc { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 24px; font-size: 14px; }
+.craft-pair { margin-bottom: 24px; }
+.craft-pair + .craft-file { margin-bottom: 96px; }
+.craft-head { max-width: 760px; margin-bottom: 28px; }
+.craft-head :is(h1, h2) { font-size: 32px; line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 8px; font-weight: 600; }
+.craft-head p { font-size: 16px; line-height: 1.5; color: var(--p-muted, #4c4c4c); margin: 0; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.pair[data-layout="stack"] { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+.pair figure { margin: 0; min-width: 0; }
+.pair .stage { position: relative; overflow: hidden; border-radius: 16px; }
+.pair .stage > svg { display: block; width: 100%; height: auto; }
+.pair figcaption { font-size: 14px; line-height: 1.45; color: var(--p-muted, #4c4c4c); margin-top: 12px; max-width: 60ch; }
+.pair figcaption b { color: var(--p-ink, #111); font-weight: 600; }
+.moves { margin-top: 36px; border-top: 1px solid color-mix(in oklab, var(--p-ink, #111) 12%, transparent); padding-top: 20px; }
+.moves h3 { font-size: 16px; font-weight: 600; margin: 0 0 14px; }
+.moves ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 32px; counter-reset: move; }
+.moves li { font-size: 14px; line-height: 1.5; color: var(--p-muted, #4c4c4c); counter-increment: move; }
+.moves li b { display: block; color: var(--p-ink, #111); font-weight: 600; }
+.moves li b::before { content: counter(move) ". "; font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) {
+  .craft-page { padding: 24px 16px 64px; }
+  .pair, .moves ol { grid-template-columns: minmax(0, 1fr); }
+  .craft-intro h1 { font-size: 34px; }
+}
+</style>
+<style>
+/* ---- this pair ---- */
+[data-pair="photo-stand-in"] .stage { --bg: #eae6dd; --surface: #d9d4c8; --ink: #32312b; --muted: #615e54; --line: #bfb9ac; --accent: #625f45; background: var(--bg); color: var(--ink); font-family: var(--font-text); padding: 44px 64px 40px; box-sizing: border-box; }
+[data-pair="photo-stand-in"] .ps-head { display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: 36px; }
+[data-pair="photo-stand-in"] .ps-head h4 { margin: 0; font-family: Georgia, serif; font-weight: 400; font-size: 56px; line-height: 1.02; letter-spacing: -0.04em; }
+[data-pair="photo-stand-in"] .ps-head p { margin: 0; font-size: 17px; line-height: 1.5; color: var(--muted); max-width: 37ch; }
+[data-pair="photo-stand-in"] .ps-spread { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 24px 48px; align-items: start; }
+[data-pair="photo-stand-in"] .ps-spread figure { margin: 0; } [data-pair="photo-stand-in"] .ps-lead { grid-row: span 2; }
+[data-pair="photo-stand-in"] .ps-frame { position: relative; overflow: hidden; background: var(--surface); display: grid; place-items: center; font-size: 14px; }
+[data-pair="photo-stand-in"] .ps-frame svg { display: block; width: 100%; height: 100%; }
+[data-pair="photo-stand-in"] .ps-lead .ps-frame { aspect-ratio: 1.48; } [data-pair="photo-stand-in"] .ps-join .ps-frame { aspect-ratio: 2.1; } [data-pair="photo-stand-in"] .ps-det .ps-frame { aspect-ratio: 1.25; }
+[data-pair="photo-stand-in"] .ps-spread figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); max-width: none; }
+/* crude: two greys of the page */
+[data-pair="photo-stand-in"] .crude .ps-join .ps-frame { background: color-mix(in srgb, var(--surface) 65%, var(--muted)); }
+[data-pair="photo-stand-in"] .crude .ps-det .ps-frame { background: color-mix(in srgb, var(--surface) 80%, var(--muted)); }
+[data-pair="photo-stand-in"] .crude .ps-det { width: 72%; justify-self: end; }
+/* finished: the lead keeps its size; the detail is set over the lead's lower corner, on a rim of the page's ground */
+[data-pair="photo-stand-in"] .finished .ps-frame { box-shadow: 0 1px 2px rgb(50 49 43 / .2), 0 18px 36px -18px rgb(50 49 43 / .45); }
+[data-pair="photo-stand-in"] .finished .ps-det { width: 78%; margin-left: -64px; margin-top: 28px; position: relative; }
+[data-pair="photo-stand-in"] .finished .ps-det .ps-frame { box-shadow: 0 0 0 8px var(--bg), 0 26px 44px -16px rgb(50 49 43 / .55); }
+[data-pair="photo-stand-in"] .finished .ps-det figcaption { margin: 16px 0 0 0; }
+</style>
+</head>
+<body>
+<main class="craft-page">
+  <p class="craft-back"><a href="../index.html">All pairs</a> · moves named as in <a href="../../../references/craft.md">references/craft.md</a></p>
+<article class="craft-pair" data-pair="photo-stand-in" id="photo-stand-in">
+  <header class="craft-head">
+    <h1>A stand-in for a photograph</h1>
+    <p>An interior studio has three photographs to show and has not sent them yet. The crude page reserves three grey boxes with a word in each. The finished page reserves the same three frames and fills each with a stand-in that looks meant: the subject drawn in two inks of the page, in the proportion and the crop the photograph will have, with one fact line under each that says what it shows; the file it stands in for goes in the build report.</p>
+  </header>
+  <div class="pair" data-layout="stack">
+    <figure class="crude">
+      <div class="stage">
+<div class="ps-head"><h4>Timber at three scales.</h4><p>From a timber post to the edge of a drawer, three references from our interior design notebook.</p></div>
+<div class="ps-spread">
+  <figure class="ps-lead"><div class="ps-frame">Room and post</div><figcaption>A post divides cooking from dining.</figcaption></figure>
+  <figure class="ps-join"><div class="ps-frame">Wall of slats</div><figcaption>Slats give a flat wall depth.</figcaption></figure>
+  <figure class="ps-det"><div class="ps-frame">Drawer edge</div><figcaption>The drawer closes on a fine shadow line.</figcaption></figure>
+</div>
+      </div>
+      <figcaption><b>As built.</b> The example of the image-direction sub-skill as it was (our own work): three frames in two greys of the page with a centred word, "Room and post", "Wall of slats", "Drawer edge".</figcaption>
+    </figure>
+    <figure class="finished">
+      <div class="stage">
+<div class="ps-head"><h4>Timber at three scales.</h4><p>From a timber post to the edge of a drawer, three references from our interior design notebook.</p></div>
+<div class="ps-spread">
+  <!-- 1. the lead: the room, with the post as its subject -->
+  <figure class="ps-lead"><div class="ps-frame">
+<svg viewBox="0 0 760 514" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A room with a timber post between the kitchen counter and the dining table">
+  <defs>
+    <linearGradient id="ps-a-wall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f1ebdd"/><stop offset="1" stop-color="#d8cdb6"/></linearGradient>
+    <linearGradient id="ps-a-floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdb185"/><stop offset="1" stop-color="#a98655"/></linearGradient>
+    <linearGradient id="ps-a-post" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e3c796"/><stop offset=".22" stop-color="#b98f58"/><stop offset=".8" stop-color="#9a7444"/><stop offset="1" stop-color="#6e4f2b"/></linearGradient>
+    <radialGradient id="ps-a-vig" cx="46%" cy="44%" r="75%"><stop offset=".55" stop-color="#32312b" stop-opacity="0"/><stop offset="1" stop-color="#32312b" stop-opacity=".34"/></radialGradient>
+    <clipPath id="ps-a-fl"><path d="M0 514H760L612 360H150z"/></clipPath>
+    <filter id="ps-a-grain" x="0" y="0" width="760" height="514" filterUnits="userSpaceOnUse"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .2  0 0 0 0 .19  0 0 0 0 .16  0 0 0 .55 0"/></filter>
+  </defs>
+  <!-- the room in one-point perspective; light comes from the window in the back wall -->
+  <path d="M0 0H760L612 92H150z" fill="#ece5d6"/><path d="M0 0L150 92V360L0 514z" fill="#d9cfba"/><path d="M760 0L612 92V360L760 514z" fill="#c9bea6"/>
+  <rect x="150" y="92" width="462" height="268" fill="url(#ps-a-wall)"/>
+  <path d="M0 514H760L612 360H150z" fill="url(#ps-a-floor)"/>
+  <g clip-path="url(#ps-a-fl)"><path d="M-520 514L380 228M-446 514L380 228M-372 514L380 228M-298 514L380 228M-224 514L380 228M-150 514L380 228M-76 514L380 228M-2 514L380 228M72 514L380 228M146 514L380 228M220 514L380 228M294 514L380 228M368 514L380 228M442 514L380 228M516 514L380 228M590 514L380 228M664 514L380 228M738 514L380 228M812 514L380 228M886 514L380 228M960 514L380 228M1034 514L380 228M1108 514L380 228M1182 514L380 228M1256 514L380 228" stroke="#5a4326" stroke-opacity=".28" fill="none"/>
+    <!-- the light of the window on the boards -->
+    <path d="M214 366H352L486 514H258z" fill="#fff6dd" fill-opacity=".5"/></g>
+  <rect x="196" y="132" width="140" height="158" fill="#fbf7ec"/><path d="M266 132V290M196 206H336" stroke="#bdb199" stroke-width="3"/><rect x="196" y="132" width="140" height="158" fill="none" stroke="#a79b82" stroke-width="2"/>
+  <!-- the kitchen side: a counter along the left wall, a pendant over it -->
+  <path d="M0 338L172 282V360L0 478z" fill="#4a4937"/><path d="M0 326L172 274L186 279L0 340z" fill="#8a8769"/><path d="M58 320V440M116 301V400" stroke="#2a291f" stroke-width="1.500"/><path d="M0 352L172 294" stroke="#6a6850" stroke-width="1"/><path d="M40 356v14M98 337v12M150 320v10" stroke="#b9b596" stroke-width="2.500" stroke-linecap="round"/>
+  <path d="M118 262h22l3 22h-28zM140 268c9-2 12 6 5 12" fill="none" stroke="#32312b" stroke-width="2.500"/><path d="M118 262h22l3 22h-28z" fill="#32312b"/>
+  <path d="M96 0V150" stroke="#32312b" stroke-width="1.500"/><path d="M70 176c0-18 12-28 26-28s26 10 26 28z" fill="#32312b"/><ellipse cx="96" cy="176" rx="26" ry="5" fill="#f6e7bf"/>
+  <!-- the dining side: a table, two chairs, a bowl -->
+  <path d="M506 334H694L744 374H480z" fill="#3b3a2c"/><path d="M480 374H744V381H480z" fill="#2a291f"/>
+  <path d="M498 381L494 446M726 381L732 458M540 381V420M690 381V424" stroke="#2a291f" stroke-width="5" stroke-linecap="round"/>
+  <path d="M452 296h12v84h46v8h-58zM462 388v48M506 388v44" fill="#6a6850" stroke="#6a6850" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M760 300v160h-8v-62h-40v60h-6V390h46V300z" fill="#6a6850"/>
+  <path d="M584 326c0 8 10 12 24 12s24-4 24-12z" fill="#e9dfc8"/><ellipse cx="608" cy="326" rx="24" ry="4.500" fill="#fbf7ec"/>
+  <path d="M606 92V168" stroke="#32312b" stroke-width="1.500"/><circle cx="606" cy="186" r="19" fill="#f3e6c4"/><circle cx="600" cy="180" r="7" fill="#fffaf0"/>
+  <!-- the subject: the post, in three tones, with its beam and its shadow -->
+  <path d="M420 446H456L574 514H504z" fill="#32312b" fill-opacity=".3"/>
+  <path d="M456 40L760 4V30L456 64z" fill="#9a7444"/><path d="M456 64L760 30V36L456 70z" fill="#6e4f2b"/>
+  <rect x="420" y="0" width="36" height="446" fill="url(#ps-a-post)"/>
+  <path d="M430 0c2 120-3 240 1 446M440 0c-2 150 3 300 0 446M448 0c1 100-2 280 1 446" stroke="#5a4326" stroke-opacity=".3" fill="none"/>
+  <rect width="760" height="514" fill="url(#ps-a-vig)"/><rect width="760" height="514" filter="url(#ps-a-grain)" opacity=".16"/>
+</svg>
+  </div><figcaption class="fact-line">Kitchen and dining room around a timber post</figcaption></figure>
+  <!-- 2. the wall of slats, as a wide strip -->
+  <figure class="ps-join"><div class="ps-frame">
+<svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A wall of vertical timber slats beside a white door">
+  <defs>
+    <!-- one slat: a lit edge, a face, a dark gap -->
+    <pattern id="ps-b-slat" width="13" height="190" patternUnits="userSpaceOnUse"><rect width="13" height="190" fill="#5a4326"/><rect width="9.500" height="190" fill="#b98f58"/><rect width="1.800" height="190" fill="#e3c796"/><rect x="8" width="1.500" height="190" fill="#8a6639"/></pattern>
+    <linearGradient id="ps-b-fall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6dd" stop-opacity=".42"/><stop offset=".5" stop-color="#fff6dd" stop-opacity="0"/><stop offset="1" stop-color="#32312b" stop-opacity=".42"/></linearGradient>
+    <linearGradient id="ps-b-door" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c9bea6"/><stop offset=".12" stop-color="#f3eee3"/><stop offset="1" stop-color="#e2dac8"/></linearGradient>
+    <filter id="ps-b-grain" x="0" y="0" width="400" height="190" filterUnits="userSpaceOnUse"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .2  0 0 0 0 .19  0 0 0 0 .16  0 0 0 .55 0"/></filter>
+  </defs>
+  <rect width="292" height="190" fill="url(#ps-b-slat)"/><rect width="292" height="190" fill="url(#ps-b-fall)"/>
+  <!-- the door: its frame casts a shadow on the last slats -->
+  <rect x="280" width="14" height="190" fill="#32312b" fill-opacity=".35"/><rect x="292" width="108" height="190" fill="url(#ps-b-door)"/>
+  <rect x="304" y="-10" width="110" height="210" fill="none" stroke="#b5aa92" stroke-width="1.500"/>
+  <circle cx="322" cy="104" r="6" fill="#6a6850"/><rect x="320" y="101.500" width="34" height="5" rx="2.500" fill="#3b3a2c"/><rect x="320" y="107.500" width="34" height="2" rx="1" fill="#32312b" fill-opacity=".25"/>
+  <rect width="400" height="190" filter="url(#ps-b-grain)" opacity=".16"/>
+</svg>
+  </div><figcaption class="fact-line">Slatted timber wall beside the hall door</figcaption></figure>
+  <!-- 3. the drawer edge, set over the lead's corner -->
+  <figure class="ps-det"><div class="ps-frame">
+<svg viewBox="0 0 288 230" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A drawer front with a thin dark gap above it and a bowl on the top">
+  <defs>
+    <linearGradient id="ps-c-front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c39a62"/><stop offset="1" stop-color="#97713f"/></linearGradient>
+    <linearGradient id="ps-c-top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6dccb"/><stop offset="1" stop-color="#d3c6ac"/></linearGradient>
+    <filter id="ps-c-grain" x="0" y="0" width="288" height="230" filterUnits="userSpaceOnUse"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .2  0 0 0 0 .19  0 0 0 0 .16  0 0 0 .55 0"/></filter>
+  </defs>
+  <rect width="288" height="76" fill="url(#ps-c-top)"/>
+  <!-- a bowl on the top, cut by the frame -->
+  <ellipse cx="214" cy="70" rx="66" ry="7" fill="#32312b" fill-opacity=".25"/><path d="M150 30c4 26 26 40 62 40s58-14 62-40z" fill="#6a6850"/><ellipse cx="212" cy="30" rx="62" ry="10" fill="#8a8769"/><ellipse cx="212" cy="31" rx="54" ry="7" fill="#4a4937"/>
+  <!-- the edge of the top, then the subject: the fine dark line the drawer closes on -->
+  <rect y="76" width="288" height="16" fill="#d2ad76"/><rect y="76" width="288" height="1.500" fill="#f0d9ae"/>
+  <rect y="92" width="288" height="7" fill="#231d12"/>
+  <rect y="99" width="288" height="131" fill="url(#ps-c-front)"/><rect y="99" width="288" height="1.500" fill="#e3c796"/>
+  <path d="M0 122c60-6 110 8 170 2s80-6 118 0M0 150c50 6 120-8 180-2s70 6 108 2M0 182c70-8 120 6 190 0s60-4 98 2M0 208c60 4 130-6 200-2s50 4 88 0" stroke="#5a4326" stroke-opacity=".32" fill="none"/>
+  <path d="M112 99c4 10 14 14 32 14s28-4 32-14z" fill="#231d12"/>
+  <rect x="18" y="99" width="2" height="131" fill="#231d12" fill-opacity=".6"/>
+  <rect width="288" height="230" filter="url(#ps-c-grain)" opacity=".16"/>
+</svg>
+  </div><figcaption class="fact-line">Timber console, its drawer and shadow line</figcaption></figure>
+</div>
+      </div>
+      <figcaption><b>Finished.</b> The same idea, executed with the moves below.</figcaption>
+    </figure>
+  </div>
+  <section class="moves" aria-label="The moves that made the difference">
+    <h3>The moves that made the difference</h3>
+    <ol>
+<li><b>Stand-in with a subject</b> Each frame shows what its photograph will show: the post in the room, the slats beside the door, the dark line over the drawer. It is drawn in two inks of the page, olive and timber, on its paper, with grain. A grey box with a word shows nothing and looks unfinished.</li>
+<li><b>Crop by the frame</b> Each stand-in has the proportion and the crop of its photograph: the room wide, the slats as a strip, the drawer close. The bowl, the chair and the beam leave their frames, so the builder who swaps in the file knows the crop too.</li>
+<li><b>One light, three tones</b> The window lights the room: the post has a lit edge, a face and a dark edge, and throws a shadow toward us. The slats repeat the three tones 22 times; light falls across them from the upper left.</li>
+<li><b>Direct labels</b> Each frame has one fact line in the visitor's words: what it shows. The file it stands in for and the shot to take go in the build report, never on the page.</li>
+<li><b>Focal point</b> The lead is four times the area of the next frame. Three frames of one size would say the same thing three times.</li>
+<li><b>Break the grid</b> The drawer frame lies over the lower corner of the lead on a rim of the page's ground, so the three read as one spread.</li>
+    </ol>
+  </section>
+</article>
+</main>
+</body>
+</html>

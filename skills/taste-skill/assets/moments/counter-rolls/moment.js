@@ -14,8 +14,10 @@
   Every .t-stat or [data-count] inside the host rolls (or the host itself when it is one). Whole
   numbers read best: tabular figures make a decimal point or a thousands comma as wide as a digit.
   opts: duration ms (1400), stagger ms between figures (90).
-  Reduced motion, no script: the figures stand.
+  It runs on a phone too (one transform a digit). Reduced motion, no script: the figures stand.
 */
+export const phone = true;
+
 export default function (root, opts, lib) {
   const nums = root.matches('[data-count], .t-stat') ? [root] : [...root.querySelectorAll('[data-count], .t-stat')];
   if (!nums.length || lib.reduced()) return {};
@@ -55,7 +57,8 @@ export default function (root, opts, lib) {
   const run = () => built.forEach(({ el, cols }, n) => {
     el.classList.add('is-on');
     cols.forEach(({ strip, turns }, c) => {
-      const a = strip.animate([{ transform: 'translateY(0)' }, { transform: `translateY(${-turns * 10}em)` }], { duration: dur + c * 140, delay: n * stagger, easing: 'cubic-bezier(.2, .8, .2, 1)', fill: 'forwards' });
+      // (in the strip's own height: `turns` whole turns of ten cells of the strip's turns * 10 + 1)
+      const a = strip.animate([{ transform: 'translateY(0)' }, { transform: `translateY(${(-100 * turns * 10) / (turns * 10 + 1)}%)` }], { duration: dur + c * 140, delay: n * stagger, easing: 'cubic-bezier(.2, .8, .2, 1)', fill: 'forwards' });
       // the last cell is the same digit as the first: cancelling at the end leaves the strip at rest, no change on screen
       a.finished.then(() => { try { a.cancel(); } catch { /* gone */ } }, () => {});
       anims.push(a);

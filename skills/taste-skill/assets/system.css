@@ -5,16 +5,36 @@
   Do not add a second grid, spacing scale, type scale, radius scale, button or card style.
 */
 
+/* Section air in CSS pixels. The incoming section owns the adjustment on a shared ground. */
+:root {
+  --density: 1;
+  --air-side: 96px;
+  --same-distance: 144px;
+  --thin-side: 64px;
+  --padt: calc(var(--air-side) * var(--density));
+  --padb: calc(var(--air-side) * var(--density));
+  --air-same: calc(var(--same-distance) * var(--density));
+  --air-thin: calc(var(--thin-side) * var(--density));
+}
+@media (640px <= width < 1024px) {
+  :root { --air-side: 80px; --same-distance: 128px; --thin-side: 56px; }
+}
+@media (width < 640px) {
+  :root { --air-side: 72px; --same-distance: 120px; --thin-side: 48px; }
+}
+html[data-density="compact"] { --density: .85; }
+html[data-density="open"] { --density: 1.15; }
+
 /* ---------------------------------------------------------------- tokens */
 :root {
   /* palette (hex only; fx.js reads --bg --surface --ink --muted --accent --accent-ink) */
   --p-bg: #ffffff;
-  --p-surface: #f4f4f4;
+  --p-surface: #ebebeb;
   --p-ink: #111111;
-  --p-muted: #6b6b6b;
-  --p-accent: #1a4be0;
+  --p-muted: #4c4c4c;
+  --p-accent: #0a3bd1;
   --p-accent-ink: #ffffff;
-  --p-action: #1a4be0;      /* buttons, links, focus: the accent, or the ink when the accent is too pale */
+  --p-action: #0a3bd1;      /* buttons, links, focus: the accent, or the ink when the accent is too pale */
   --p-action-ink: #ffffff;
   --p-inv-bg: #111111;
   --p-inv-surface: #1c1c1c;
@@ -34,21 +54,18 @@
   --font-text: system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --display-weight: 400;    /* headlines 400; 500 on a tech page (software, gaming, hardware) */
-  --display-tracking: -0.025em;
+  --display-tracking: -0.012em;
 
-  /* the page rhythm (references/layout-v4.md): one section per screen. The header is fixed and
-     --nav tall; every section is padded --padt above and --padb (plus the phone action bar, --bar)
-     below, and is exactly one or two screens tall (--h: 1 or 2; --hm on a phone). The hero's words
-     start --hgap under the header and its content ends --hpadb above the fold. */
+  /* The fixed header and the hero's own clearances. */
   --nav: 72px;
-  --padt: 120px;
-  --padb: 72px;
+  --hero-clearance: 122px; /* allows for cap ink rounding above the line box */
   --hgap: 48px;
   --hpadb: 64px;
   --bar: 0px;
   /* grid: one .wrap (alias .container) for the header, every section and the footer, the same
      --gut on both sides: 1280 wide at x 80-1360 at 1440, 342 at x 24-366 at 390 */
   --container: 1280px;
+  --near: 8px;
   --gut: 80px;
   --pad: var(--gut);
   --gutter: 24px;
@@ -67,18 +84,18 @@
   --t-label: 13px;
   --t-small: 14px;
   --t-body: 16px;
-  --t-lead: 18px;
+  --t-lead: 16px;
   --t-card: 18px;
-  --t-h3: 24px;
+  --t-h3: 18px;
   /* straight lines from the phone size at 390 to the desktop size at 1440 (system.md's table) */
-  --t-h2: clamp(30px, 1.72vw + 23.3px, 48px);
-  --t-h1: clamp(38px, 3.24vw + 25.4px, 72px);
+  --t-h2: clamp(28px, calc(28px + (100vw - 390px) * 12 / 1050), 40px);
+  --t-h1: clamp(36px, calc(36px + (100vw - 390px) * 28 / 1050), 64px);
   /* a big number stays a step under the h2 (VI-11): 38 at 1440, 28 at 390, so it never reads as a
      section heading; a stats row and a price set their own, smaller still */
   --t-stat: clamp(28px, .952vw + 24.29px, 38px);
 
   /* radius: one scale (soft by default; data-radius on <html> switches it) */
-  --r-sm: 8px;  --r-md: 12px; --r-lg: 20px; --r-btn: 8px;
+  --r-sm: 8px;  --r-md: 12px; --r-lg: 16px; --r-btn: 8px;
 
   /* controls (fixed here; a page never adds its own) */
   --btn-h: 44px;
@@ -87,11 +104,17 @@
   --icon: 16px;         /* small icons: socials, menu chevrons, mono brand marks */
 
   /* motion: the one UI ease-out (motion.css --m-ease and ui/base.css --u-ease read it; references/motion.md) */
-  --ease: cubic-bezier(.2, .8, .2, 1);
-  --dur: 180ms;
+  --m-ease: cubic-bezier(.4, 0, .2, 1);
+  --ease: var(--m-ease);
+  --m-in: 130ms;
+  --m-out: 150ms;
+  --m-press: 100ms;
+  --m-state: 180ms;
+  --m-sheet: 280ms;
+  --dur: var(--m-state);
 }
 html[data-radius="sharp"] { --r-sm: 4px; --r-md: 6px;  --r-lg: 8px;  --r-btn: 4px; }
-html[data-radius="soft"]  { --r-sm: 8px; --r-md: 12px; --r-lg: 20px; --r-btn: 8px; }
+html[data-radius="soft"]  { --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-btn: 8px; }
 html[data-radius="round"] { --r-sm: 10px; --r-md: 16px; --r-lg: 24px; --r-btn: 999px; }
 /* the four lit grounds (references/cards.md); sand is the default above. painting goes with
    painterly-landscape (x.ai's daylight sky over olive hills) */
@@ -102,28 +125,25 @@ html[data-ground="painting"] { --ground-bg: #79a8d6; --ground-surface: #a6c4e2; 
 html[data-radius] .card { --c-r: var(--r-lg); }
 html[data-radius] .panel { --p-r: var(--r-md); }
 
-/* a phone: the header 56, the sections padded 96 / 48, the hero's words 40 under the header and its
-   content ending 24 above the fold, 24 at both sides, 12 between columns */
+/* Phone header, content gutters and heading gap. */
 @media (max-width: 639px) {
-  :root { --nav: 56px; --padt: 96px; --padb: 48px; --hgap: 40px; --hpadb: 24px; --gut: 24px; --gutter: 12px; --card-gap: 12px; --head-gap: 32px; }
+  :root { --nav: 56px; --hero-clearance: 74px; --hgap: 40px; --hpadb: 24px; --gut: 24px; --gutter: 12px; --card-gap: 20px; --head-gap: 32px; }
 }
 @media (min-width: 640px) {
   :root { --gut: 48px; --section: 48px; --section-band: 72px; --card-pad: 24px; }
 }
 @media (min-width: 1024px) {
   :root { --gut: 80px; --section: 56px; --section-band: 96px; --card-gap: 24px;
-          --t-lead: 20px; --t-card: 20px; --t-h3: 28px; }
-  /* a place (and a local service): the 1200 column at x 120-1320 */
-  html[data-type="place"] { --gut: 120px; --container: 1200px; }
+          --t-lead: 18px; --t-card: 20px; --t-h3: 20px; }
 }
-/* a place (VI-06, ST-96, PH-23): its own smaller type (h1 48/53 and 32/37, h2 32/40 and 24/30, titles
+/* a place (VI-06, ST-96, PH-23): its own smaller type (h1 48/53 and 32/37, h2 40/50 and 28/35, titles
    and the sub-line 20 and 18), the Recipe 3 hero's gap under its photograph (40, 24 on a phone),
    square photographs and cards and 2px buttons, whatever data-radius and data-buttons say */
 :root[data-type="place"] {
   --hgap: 40px;
   --t-h1: clamp(32px, 1.524vw + 26.06px, 48px);
-  --t-h2: clamp(24px, .762vw + 21px, 32px);
-  --t-h3: clamp(20px, .381vw + 18.51px, 24px);
+  --t-h2: clamp(28px, calc(28px + (100vw - 390px) * 12 / 1050), 40px);
+  --t-h3: var(--t-card);
   --r-sm: 2px; --r-md: 0px; --r-lg: 0px; --r-btn: 2px;
 }
 :root[data-type="place"] :is(h1, .t-h1) { line-height: 1.104; }
@@ -133,23 +153,48 @@ html[data-radius] .panel { --p-r: var(--r-md); }
   :root[data-type="place"] :is(h1, .t-h1) { line-height: 1.156; }
 }
 
-/* ---------------------------------------------------------------- grounds (at most three) */
+/* Inset pictures take the plan's corners independently of controls and the page radius. */
+html[data-pictures="square"] { --picture-radius: 0px; }
+html[data-pictures="soft"] { --picture-radius: var(--s-4); }
+html[data-pictures] :is(.pl-photo, .media, figure:has(> img), figure:has(> picture)) {
+  border-radius: var(--picture-radius); overflow: clip;
+}
+html[data-pictures="soft"] [data-picture-mask] { border-start-start-radius: 28% 38%; overflow: clip; }
+
+/* ---------------------------------------------------------------- section grounds */
 :root, .ground-base {
   --bg: var(--p-bg); --surface: var(--p-surface); --ink: var(--p-ink); --muted: var(--p-muted);
+  --heading-ink: var(--p-heading-ink, currentColor);
   --accent: var(--p-accent); --accent-ink: var(--p-accent-ink); --card: var(--p-surface);
   --action: var(--p-action); --action-ink: var(--p-action-ink);
 }
 .ground-surface {
   --bg: var(--p-surface); --surface: var(--p-bg); --ink: var(--p-ink); --muted: var(--p-muted);
+  --heading-ink: var(--p-heading-ink, currentColor);
   --accent: var(--p-accent); --accent-ink: var(--p-accent-ink); --card: var(--p-bg);
   --action: var(--p-action); --action-ink: var(--p-action-ink);
 }
 .ground-inverse {
+  --heading-ink: currentColor;
   --bg: var(--p-inv-bg); --surface: var(--p-inv-surface); --ink: var(--p-inv-ink); --muted: var(--p-inv-muted);
   --accent: var(--p-inv-accent); --accent-ink: var(--p-inv-accent-ink); --card: var(--p-inv-surface);
   --action: var(--p-inv-action); --action-ink: var(--p-inv-action-ink);
 }
-:root, .ground-base, .ground-surface, .ground-inverse {
+.ground-brand {
+  --heading-ink: currentColor;
+  --bg: var(--p-accent); --ink: var(--p-accent-ink);
+  --surface: var(--bg);
+  --card: var(--surface); --muted: var(--p-brand-muted, var(--ink));
+  --accent: var(--ink); --accent-ink: oklch(from var(--bg) l min(c, .014) h);
+  --action: var(--ink); --action-ink: var(--accent-ink);
+}
+/* Deepen the card away from its text. Contrasting supplied ink also works in older browsers. */
+@supports (color: contrast-color(red)) {
+  .ground-brand { --surface: color-mix(in oklab, var(--bg) 93%, contrast-color(var(--ink))); }
+}
+.ground-brand .card { --c-text: var(--ink); }
+:root, .ground-base, .ground-surface, .ground-inverse, .ground-brand {
+  --ui-matte: oklch(from color-mix(in oklab, var(--bg) 90%, var(--ink)) l min(c, .018) h);
   --line: color-mix(in oklab, var(--ink) 11%, transparent);
   --line-strong: color-mix(in oklab, var(--ink) 20%, transparent);
   /* effects (fx.js) and UI fragments (assets/ui) take the colours of the ground they sit on */
@@ -157,7 +202,8 @@ html[data-radius] .panel { --p-r: var(--r-md); }
   --fx-accent: var(--accent); --fx-accent-ink: var(--accent-ink);
   --ui-font: var(--font-text); --ui-mono: var(--font-mono); --ui-radius: var(--r-md);
 }
-.ground-base, .ground-surface, .ground-inverse { background: var(--bg); color: var(--ink); }
+[data-matte="colour"] { --ui-matte: var(--ground-bg); }
+.ground-base, .ground-surface, .ground-inverse, .ground-brand { background: var(--bg); color: var(--ink); }
 
 /* ---------------------------------------------------------------- base */
 *, *::before, *::after { box-sizing: border-box; }
@@ -173,6 +219,10 @@ img, svg, video, canvas { display: block; max-width: 100%; }
 [hidden] { display: none !important; }
 img, video { height: auto; }
 a { color: inherit; text-decoration: none; }
+:where(button, .btn, a.pill, a.link, .nav__link, input, select, textarea, summary) {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
 button { font: inherit; color: inherit; }
 h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
@@ -184,9 +234,10 @@ h1, h2, h3, h4 {
   hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 10 4 4;
 }
 h1, .t-h1 { font-size: var(--t-h1); line-height: 1.04; }
-h2, .t-h2 { font-size: var(--t-h2); line-height: 1.1; }
-h3, .t-h3 { font-size: var(--t-h3); line-height: 1.2; }
-h4, .t-card { font-family: var(--font-text); font-weight: 500; font-size: var(--t-card); line-height: 1.3; letter-spacing: -0.01em; }
+:where(h1, h2, h3, h4, h5, h6) { color: var(--heading-ink, currentColor); }
+h2, .t-h2 { letter-spacing: -.008em; font-size: var(--t-h2); line-height: 1.1; }
+h3, .t-h3 { font-weight: 500; letter-spacing: 0; font-size: var(--t-h3); line-height: 1.2; }
+h4, .t-card { font-family: var(--font-text); font-weight: 500; font-size: var(--t-card); line-height: 1.3; letter-spacing: 0; }
 p { text-wrap: pretty; }
 .t-lead  { font-size: var(--t-lead); line-height: 1.5; }
 .t-body  { font-size: var(--t-body); line-height: 1.55; }
@@ -197,7 +248,7 @@ p { text-wrap: pretty; }
 .muted { color: var(--muted); }
 .mono  { font-family: var(--font-mono); }
 .measure { max-width: 62ch; }
-:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; border-radius: 2px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 2px; }
 ::selection { background: color-mix(in oklab, var(--accent) 30%, transparent); }
 
 /* ---------------------------------------------------------------- grid */
@@ -206,109 +257,215 @@ p { text-wrap: pretty; }
 .grid > * { min-width: 0; grid-column: 1 / -1; }
 .section { padding-block: var(--section); }
 
-/* ---------------------------------------------------------------- one section per screen
-   The page is a stack of screens. Framed at scrollY = k x the screen height, a shot shows exactly one
-   section: the hero alone on the first screen, every other section (and footer.closing, the close and
-   the footer in one) exactly one or two screens tall, its h2 first, --padt under its top. Heights
-   and padding do it: no pinning, snapping or script.
-     <section class="section" id=".." style="--h: 2">     (2 screens; --hm sets a phone's count alone)
-       <div class="wrap"> the h2 first, then the content </div>     (the one in-flow child)
-     </section>
-   A layer (a full-bleed photograph or ground behind the words) is an <img class="layer" aria-hidden="true">
-   beside the .wrap. Content must fit: one screen holds 708px of content at 1440x900 (900 - 120 - 72),
-   two hold 1,608 (the second screen's part starts --padt under its top with .g2). From 640 to 1279 a
-   section keeps at least its screens and grows past them rather than overlap the next. */
+/* Sections share a content column. A layer fills its section, while the hero, a moment, a scene
+   and the close keep their own boundaries. An own section inherits only the section box. */
 main > :is(section, .section), footer.closing {
   position: relative; box-sizing: border-box;
-  height: calc(var(--h, 1) * 100vh); height: calc(var(--h, 1) * 100svh);
-  padding: var(--padt) 0 calc(var(--padb) + var(--bar));
+  padding: var(--padt) 0 var(--padb);
 }
-main > :is(section, .section) > :is(.wrap, .container), footer.closing > .wrap { position: relative; z-index: 1; height: 100%; }
-main > :is(section, .section) > :is(.wrap, .container):not(.grid) { display: flex; flex-direction: column; }
+/* A main-claim statement may explicitly opt into thin air even when it hosts a text moment. */
+main > section.statement.section--thin { padding-block: var(--air-thin); }
+/* A thin section spends its own padding on both sides. Its successor can use the
+   actual bottom edge to make the same-ground distance, including after a thin section. */
+main > :is(section, .section):not(:where(.hero, .section--hero, .photo-band--hero, [data-moment], .scene, .sc, [data-scene], [data-big-scene])) {
+  &.section--compact { --compact-air: clamp(32px, 3.34vw, 48px); padding-block: var(--compact-air); }
+  &.section--compact + * { --previous-bottom: clamp(32px, 3.34vw, 48px); }
+  &.section--thin { padding-block: var(--air-thin); }
+  &:has(> .layer) + * { --previous-bottom: 0px; }
+  &.section--thin + * { --previous-bottom: var(--air-thin); }
+  & + :where(section, .section):not(:where(.section--thin, .section--compact, .hero, .section--hero, .photo-band--hero, [data-moment], .scene, .sc, [data-scene], [data-big-scene])):where(
+    :not(.ground-surface, .ground-inverse, .ground-brand) + :not(.ground-surface, .ground-inverse, .ground-brand),
+    .ground-surface + .ground-surface,
+    .ground-inverse + .ground-inverse,
+    .ground-brand + .ground-brand
+  ) {
+    padding-top: calc(var(--air-same) - var(--previous-bottom, var(--padb)));
+    scroll-margin-top: max(0px, calc(var(--nav) + var(--s-2) - var(--air-same) + var(--previous-bottom, var(--padb))));
+  }
+}
+/* the phone action bar covers the foot of the screen, not of a section: the page's last block pads for it */
+footer.footer { padding-bottom: calc(var(--s-8) + var(--bar)); }
+main > :is(section, .section):not(:where(.own, [data-own])) > :is(.wrap, .container), footer.closing > .wrap { position: relative; z-index: 1; }
+main > :is(section, .section):not(:where(.own, [data-own])) > :is(.wrap, .container):not(.grid) { display: flex; flex-direction: column; }
 /* a .wrap that is the section's grid too (class="wrap grid"): its rows start at the top */
-main > :is(section, .section) > :is(.wrap, .container).grid { align-content: start; }
-/* .fill: the block that takes what the screen leaves under the heading (a photograph, a frame) */
-main > :is(section, .section) > .wrap > .fill { flex: 1 1 0; min-height: 0; }
-/* two screens as two groups: row 1 the h2 and the first group, row 2 the rest (no second h2), starting
-   --padt under the second screen's top, so the second shot looks like any other section */
-main > :is(section, .section).g2, footer.closing.g2 { --h: 2; }
-main > :is(section, .section).g2 > :is(.wrap, .container), footer.closing.g2 > .wrap { display: grid; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); row-gap: calc(var(--padt) + var(--padb) + var(--bar)); }
-main > :is(section, .section).g2 > :is(.wrap, .container) > *, footer.closing.g2 > .wrap > * { min-height: 0; align-self: start; }
-main > :is(section, .section).g2 > :is(.wrap, .container) > :is(.group, .fill) { align-self: stretch; }
-/* a group: one screen's part of a .g2 section (its h2 and first rows, or the rest) */
-.group { display: flex; flex-direction: column; min-height: 0; }
-/* each screen's card row runs down to that screen's foot (the cards stretch, their panels grow), so
-   the second screen of a .g2 is never a short row over an empty ground; both rows end on the same line */
-@media (min-width: 1024px) {
-  main > :is(section, .section).g2 > .wrap > .grid:last-child,
-  main > :is(section, .section).g2 > .wrap > .group > .grid:last-child { align-self: stretch; flex: 1 1 auto; min-height: 0; }
+main > :is(section, .section):not(:where(.own, [data-own])) > :is(.wrap, .container).grid { align-content: start; }
+/* a group (older markup: the h2 and the first rows, then the rest): one block under the other, a card
+   row's gap between them */
+.group { display: flex; flex-direction: column; min-width: 0; }
+.group + .group { margin-top: var(--card-gap); }
+@media (min-width: 640px) {
+  main > :is(section, .section):not(:where(.own, [data-own])):has(> :is(img, video, canvas, picture).layer) { min-height: 80vh; min-height: calc(var(--vh100, 100svh) * .8); }
 }
-.group > .fill { flex: 1 1 0; min-height: 0; }
-@media (min-width: 640px) and (max-width: 1279px) {
-  main > :is(section, .section):not(.hero, .section--hero), footer.closing {
-    height: auto; min-height: calc(var(--h, 1) * 100vh); min-height: calc(var(--h, 1) * 100svh);
-  }
-  /* the section is a column and its .wrap takes all of it, so a .fill (a photograph, a frame) still
-     grows to the section's foot (a min-height percentage would not resolve, leaving it at its least) */
-  /* :where() keeps it at no weight, so a page's own phone- or tablet-only hiding (section.desk-only { display: none }) wins */
-  :where(main > :is(section, .section):not(.hero, .section--hero), footer.closing) { display: flex; flex-direction: column; }
-  main > :is(section, .section):not(.hero, .section--hero) > :is(.wrap, .container), footer.closing > .wrap { flex: 1 0 auto; height: auto; min-height: 0; }
-}
-/* a phone: lvh (the screen with its bars hidden) for every section but the hero; --hm when stacking
-   makes the content taller than the desktop count */
-@media (max-width: 639px) {
-  /* at least its screens, never less: content a screen cannot hold makes the section taller (the rhythm
-     check then asks for --hm: 2 or less content); a fixed height would lay its last rows over the next
-     section, the fault the phone shots showed most (a list under the closing heading and its button) */
-  main > :is(section, .section):not(.hero, .section--hero), footer.closing {
-    height: auto; min-height: calc(var(--hm, var(--h, 1)) * 100vh); min-height: calc(var(--hm, var(--h, 1)) * 100lvh);
-  }
-  /* one grid row at least the screens tall that grows with the .wrap's content: the .wrap is stretched to
-     it, so its .fill and its two groups still share a definite height */
-  /* (at no weight, as on the tablet: a page's own section.desk-only { display: none } still hides it) */
-  :where(main > :is(section, .section):not(.hero, .section--hero):has(> :is(.wrap, .container)), footer.closing) {
-    display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr; grid-auto-rows: auto;
-  }
-  main > :is(section, .section):not(.hero, .section--hero) > :is(.wrap, .container), footer.closing > .wrap { height: auto; }
-  main > :is(section, .section).g2m, footer.closing.g2m { --hm: 2; }
-  main > :is(section, .section).g2m > :is(.wrap, .container), footer.closing.g2m > .wrap { display: grid; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); row-gap: calc(var(--padt) + var(--padb) + var(--bar)); }
-  /* stacked in one, the two groups keep the open cards' 32px, so the first group's last panel never meets
-     the next card's title */
-  main > :is(section, .section).g2:not(.g2m) > :is(.wrap, .container) { display: flex; row-gap: var(--s-6); }
-  /* what the two screens leave goes around the second group, so it opens below the header, not on the fold */
-  main > :is(section, .section).g2:not(.g2m) > :is(.wrap, .container) > :last-child { margin-block: auto; }
-  main > :is(section, .section).g2:not(.g2m) > :is(.wrap, .container) > * { align-self: stretch; }
-}
+/* a heading and its line with no .section-head round them (straight in the .wrap, or in a split's
+   column): the head's own spacing, 16px under the h2 and between its lines, then --head-gap before the
+   content (in testing the h2, its lead and the list under them touched). At the weight of one or two
+   tags, so a moment's or a card's own class still sets its own margins. */
+:where(main > :is(section, .section):not(.own, [data-own], .statement, [data-moment], .sc) > .wrap, main > :is(section, .section):not(.own, [data-own], .statement, [data-moment], .sc) > .wrap > :not(.section-head, .section-head--split, .section-head--row, .card, .tile, [data-moment])) > :where(h2, p) + :is(p, h2) { margin-top: var(--s-4); }
+:where(main > :is(section, .section):not(.own, [data-own], .statement, [data-moment], .sc) > .wrap, main > :is(section, .section):not(.own, [data-own], .statement, [data-moment], .sc) > .wrap > :not(.section-head, .section-head--split, .section-head--row, .card, .tile, [data-moment])) > h2 + :where(:not(p, h2, h3, br)) { margin-top: var(--head-gap); }
+:where(main > :is(section, .section):not(.own, [data-own], .statement, [data-moment], .sc) > .wrap, main > :is(section, .section):not(.own, [data-own], .statement, [data-moment], .sc) > .wrap > :not(.section-head, .section-head--split, .section-head--row, .card, .tile, [data-moment])) > h2 + p + :where(:not(p, h2, h3, address, br)) { margin-top: var(--head-gap); }
 /* a layer: the photograph or ground of a whole section, under its words, edge to edge */
-main > :is(section, .section) > :is(img, video, canvas, picture).layer,
+main > :is(section, .section):not(:where(.own, [data-own])) > :is(img, video, canvas, picture).layer,
 footer.closing > :is(img, video, canvas, picture).layer {
   position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--pos, 50% 50%);
 }
-main > :is(section, .section) > picture.layer > img { width: 100%; height: 100%; object-fit: cover; }
+main > :is(section, .section):not(:where(.own, [data-own])) > picture.layer > img { width: 100%; height: 100%; object-fit: cover; }
 
-/* the hero: exactly the first screen, the fixed header over its top. Its words start --hgap under the
-   header (--photo adds a full-bleed photograph's height above them on a place); its content ends
-   --hpadb above the fold, and nothing of the next section shows, at 1440, 1024, 820 and 390.
-     <section class="hero hero--<type>"><div class="wrap"><div class="hero-text"> .. </div>[one strip]</div></section>
-   .hero-text holds the whole composition (the words, and the picture or window beside or under them);
-   one docked strip (logos, three facts) may follow it, at most 96px, desktop only. */
-main > :is(.hero, .section--hero) {
-  height: 100vh; height: 100svh; min-height: 0;
-  padding: calc(var(--nav) + var(--photo, 0px) + var(--hgap)) 0 calc(var(--hpadb) + var(--bar));
+/* the statement: a main claim in its own section.section--thin (a moment's host or plain type),
+   set large, the label just above it: a section as tall as the words and the air round them. 12 to 20
+   words: add .statement--short (larger still). Two statements never follow each other. A line under it
+   (a .t-lead) stays the lead's size: only the sentence is set large, never the paragraph after it.
+     <section class="section section--thin statement" id=".."><div class="wrap">
+       <p class="t-label">The house</p>
+       <p class="statement__text">We are a family of four with six rooms and a shed of bikes.</p>
+     </div></section> */
+main > section.statement > .wrap:not(.grid) { gap: var(--s-5); }
+main > section.statement > .wrap > :is(.statement__text, .mo-wh__text, .mo-la__text),
+main > section.statement > .wrap:not(:has(> :is(.statement__text, .mo-wh__text, .mo-la__text, h2))) > p:last-child:not(.t-label) {
+  font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking);
+  font-size: clamp(var(--t-h2), min(4.4vw, calc(var(--vh100, 100svh) * .062)), 100px); line-height: 1.06; max-width: 28ch; text-wrap: pretty; margin: 0 0 var(--s-4);   /* the last line's descenders stay inside the padding */
 }
-:is(.hero, .section--hero) > .wrap { height: 100%; display: grid; grid-template-rows: minmax(0, 1fr) auto; row-gap: var(--s-7); }
-:is(.hero, .section--hero) > .wrap > .hero-text { min-height: 0; }
+main > section.statement.statement--short > .wrap > :is(.statement__text, .mo-wh__text, .mo-la__text),
+main > section.statement.statement--short > .wrap:not(:has(> :is(.statement__text, .mo-wh__text, .mo-la__text, h2))) > p:last-child:not(.t-label) {
+  font-size: clamp(var(--t-h1), min(8vw, calc(var(--vh100, 100svh) * .115)), 168px); line-height: 1; max-width: 16ch;
+}
+@media (max-width: 639px) {
+  main > section.statement > .wrap > :is(.statement__text, .mo-wh__text, .mo-la__text),
+  main > section.statement > .wrap:not(:has(> :is(.statement__text, .mo-wh__text, .mo-la__text, h2))) > p:last-child:not(.t-label) { font-size: clamp(30px, 10vw, 44px); max-width: none; }
+  main > section.statement.statement--short > .wrap > :is(.statement__text, .mo-wh__text, .mo-la__text),
+  main > section.statement.statement--short > .wrap:not(:has(> :is(.statement__text, .mo-wh__text, .mo-la__text, h2))) > p:last-child:not(.t-label) { font-size: clamp(40px, 14vw, 60px); }
+}
+/* ---------------------------------------------------------------- compositions (dealt by start.mjs deal)
+   The parts a section is laid out with, so two pages from one brief differ. Every one is the system's grid
+   and spans; these classes only add what spans cannot say. Recipes: sections-library.md, Compositions.
+     split-7-5, split-5-7, split-6-6   <div class="grid grid--top"> words span-7 + picture span-5 (or 5/7, 6/6)
+     mirrored                           the same with .grid--mirror: the picture takes the left (desktop only;
+                                        a phone keeps the words first)
+     bleed-panel                        the photograph as the section's layer, the words on a solid panel of
+                                        the page ground in one corner (never on the photograph itself)
+     offset-pair                        two photographs, seven and five columns on a shared top line: .comp-offset
+     three-up                           three photographs or tiles on span-4, one height
+     list-tall                          the list (rows, hours, prices) beside one tall photograph: the split
+                                        with the list on span-6/7, the picture grows to the foot (fill, above)
+     band                               the section on a dealt ground: .ground-surface (tint), .ground-inverse
+                                        (dark) or .ground-brand (the accent) */
+@media (min-width: 1024px) {
+  .grid--mirror > :is(.pl-photo, .media, .frame, figure) { order: -1; }
+}
+/* bleed-panel: <section class="section comp-bleed"><img class="layer" src=".." alt=".."><div class="wrap">
+     <div class="comp-panel"> h2, two or three lines, one link </div></div></section>  (data-corner="end" puts it right)
+   The photograph makes the section at least 80% of the screen (a layer, above); the panel stands at its foot */
+main > section.comp-bleed { display: flex; flex-direction: column; justify-content: flex-end; }
+.comp-panel { position: relative; z-index: 1; width: min(100%, 520px); padding: var(--s-7); background: var(--bg); color: var(--ink); display: grid; gap: var(--s-4); }
+.comp-panel > h2 { margin: 0; }
+section.comp-bleed[data-corner="end"] .comp-panel { margin-left: auto; }
+@media (max-width: 639px) {
+  main > section.comp-bleed { display: flex; flex-direction: column; padding-top: 0; }
+  main > section.comp-bleed > .layer { position: relative; inset: auto; height: calc(var(--vh100, 100svh) * .62); flex: 1 0 calc(var(--vh100, 100svh) * .62); }
+  main > section.comp-bleed > .wrap { padding-top: var(--s-6); }
+  /* Below the photo, the in-flow caption supplies its own bottom air. */
+  main > section.comp-bleed:has(> .layer) + * { --previous-bottom: var(--padb); }
+  .comp-panel { width: 100%; padding: 0; background: none; }
+}
+/* Two photographs share a top line and one gutter, including older span-4/start-9 markup. */
+.comp-offset > figure { margin: 0; position: relative; overflow: clip; aspect-ratio: 4 / 3; }
+.comp-offset > figure > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 1024px) {
+  .comp-offset { align-items: start; }
+  .comp-offset > figure:first-child { grid-column: 1 / span 7; }
+  .comp-offset > figure + figure { grid-column: 8 / span 5; }
+}
+/* Edge compositions keep the words on five wrap columns. */
+main > :is(.edge-split, .colour-half) {
+  --side: max(var(--gut), (100% - var(--container)) / 2);
+  --photo-start: calc(var(--side) + (100% - 2 * var(--side) + var(--gutter)) * 5 / 12);
+  padding-block: 0;
+}
+main > .colour-half { --photo-start: 50%; }
+:is(.edge-split, .colour-half) > .edge-photo {
+  position: absolute; inset: 0 0 0 auto; width: calc(100% - var(--photo-start)); height: 100%;
+  object-fit: cover; object-position: var(--pos, center); display: block;
+}
+.edge-photo > img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, center); }
+:is(.edge-split, .colour-half) .edge-copy {
+  width: calc((100% + var(--gutter)) * 5 / 12 - var(--gutter));
+  min-height: clamp(380px, 36vw, 600px); padding-block: var(--padt) var(--padb);
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--s-5);
+}
+:is(.edge-split, .colour-half) .edge-copy > * { margin: 0; }
+.edge-copy > ul { list-style: none; padding-inline-start: 0; }
+.edge-copy li + li { margin-top: var(--s-2); }
+.edge-split:nth-child(even of .edge-split) > .edge-photo,
+.colour-half:nth-child(odd of .colour-half) > .edge-photo { inset-inline: 0 auto; }
+.edge-split:nth-child(even of .edge-split) .edge-copy,
+.colour-half:nth-child(odd of .colour-half) .edge-copy { margin-inline-start: auto; }
+@media (max-width: 767px) {
+  :is(.edge-split, .colour-half) > .edge-photo { position: static; width: 100%; height: auto; aspect-ratio: 4 / 3; }
+  :is(.edge-split, .colour-half) .edge-copy { width: 100%; min-height: 0; }
+}
+main > section:has(> .wrap > .near-stack) { container-type: inline-size; }
+.wrap > .near-stack { margin-inline: calc(50% - 50cqw + var(--near)); }
+.near-stack { display: grid; gap: var(--near); margin-inline: var(--near); }
+.frame--near {
+  position: relative; isolation: isolate; margin: 0; overflow: clip; border-radius: max(var(--near), var(--r-lg));
+  min-height: clamp(320px, 48vw, 680px); display: grid; align-items: end; justify-items: start;
+  padding-block: clamp(var(--s-5), 5vw, var(--s-8));
+  padding-inline: calc(max(var(--gut), (100cqw - var(--container)) / 2) - var(--near)); color: var(--photo-ink, white);
+}
+.frame--near > img { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, center); }
+.frame--near > div { display: grid; justify-items: start; gap: var(--s-4); }
+.frame--near :is(h2,h3) { margin: 0; color: inherit; }
+.frame--near:nth-child(even) { align-items: start; justify-items: end; }
+.item-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: start;
+  gap: var(--gutter); list-style: none; margin: 0; padding: 0; }
+.item-row img { display: block; width: 100%; aspect-ratio: var(--item-ratio, 1); object-fit: cover; object-position: var(--pos, center); }
+.item-row .item-caption { display: grid; gap: var(--s-1); padding-top: var(--s-3); font-size: var(--t-small); }
+.item-caption strong { font-size: 16px; font-weight: 500; }
+.item-caption .fact-line { color: var(--muted); margin: 0; }
+.item-caption .price { font-variant-numeric: tabular-nums; }
+.item-row .ground-brand .item-caption { padding: var(--s-3); }
+.item-row.stagger > :nth-child(3n + 1) { --item-ratio: 4 / 5; }
+.item-row.stagger > :nth-child(3n) { --item-ratio: 3 / 4; }
+@media (max-width: 639px) {
+  .item-row { grid-auto-columns: 72%; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; }
+  .item-row > li { scroll-snap-align: start; }
+}
+.closing__links .footer-promises {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter);
+  margin: 0; padding: 0;
+  list-style: none; font-size: var(--t-small);
+}
+.footer-promises li { display: flex; align-items: center; gap: var(--s-3); }
+.footer-promises svg { width: 20px; height: 20px; flex: none; }
+.closing__links .footer-contact { font-size: clamp(18px, 1.4vw, 20px); line-height: 1.45; }
+@media (max-width: 639px) { .closing__links .footer-promises { grid-template-columns: 1fr; gap: var(--s-3); } }
+
+/* three-up: <div class="grid comp-three"><figure class="media span-4">..</figure> x3</div>, one height, filling the row */
+.comp-three > figure { margin: 0; position: relative; overflow: clip; min-height: 240px; }
+.comp-three > figure > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+@media (max-width: 1023px) { .comp-three > figure { aspect-ratio: 4 / 5; min-height: 0; } }
+@media (max-width: 639px) { .comp-three { grid-template-columns: repeat(2, minmax(0, 1fr)); } .comp-three > figure { grid-column: auto; } .comp-three > figure:first-child { grid-column: 1 / -1; aspect-ratio: 4 / 3; } }
+
+/* Content leads the height. Reserve a full screen for a large picture or working view. */
+main > :is(.hero, .section--hero) {
+  height: auto; min-height: calc(var(--vh100, 100svh) * .72); max-height: var(--vh100, 100svh);
+  padding: calc(var(--nav) + var(--photo, 0px) + max(var(--hgap), var(--hero-clearance))) 0 calc(var(--hpadb) + var(--bar));
+}
+main > .hero:where(:not(.hero--peek):not(:has(.hero-picks))):has(.hero__media,.hero__bg,.hero__art,.hero__window,.hero__stage,.ly-collage,.hero-visual,.frame--hero) { height: var(--vh100, 100svh); }
+main > :is(.hero--peek, .hero:has(.hero-picks)) { max-height: none; }
+:is(.hero,.section--hero) > .wrap { height: auto; }
+main > .hero:where(:not(.hero--peek):not(:has(.hero-picks))):has(.hero__media,.hero__bg,.hero__art,.hero__window,.hero__stage,.ly-collage,.hero-visual,.frame--hero) > .wrap { height: 100%; }
+:is(.hero,.section--hero) > .wrap > .hero-text { min-height: 0; }
 /* a phone: the hero is at least the first screen and grows when a short phone (320x640) cannot hold its
    words, buttons and picture, so nothing of it lies over the next section or under the header */
 @media (max-width: 639px) {
-  main > :is(.hero, .section--hero) { height: auto; min-height: 100vh; min-height: 100svh; }
+  main > .hero:where(:not(.hero--peek):not(:has(.hero-picks))):has(.hero__media,.hero__bg,.hero__art,.hero__window,.hero__stage,.ly-collage,.hero-visual,.frame--hero) { height: auto; min-height: var(--vh100, 100svh); }
   main > :is(.hero, .section--hero):has(> :is(.wrap, .container)) { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr; grid-auto-rows: auto; }
   main > :is(.hero, .section--hero) > :is(.wrap, .container) { height: auto; }
 }
 :is(.hero, .section--hero) > .wrap > .hero-strip { grid-row: 2; max-height: 96px; }
 @media (max-width: 639px) { :is(.hero, .section--hero) > .wrap > .hero-strip { display: none; } }
 .section--hero .section-head { max-width: 860px; }
-/* the starter's own hero (hero-split): the words on span-5 top-aligned, the picture on span-6 start-7
+/* the starter's split hero: copy on seven columns, the picture on five from line eight
    as tall as the hero's content box (at most 716 at 1440x900); a phone stacks words, then the picture
    in what is left */
 .hero-text.hero-split { height: 100%; align-items: stretch; }
@@ -319,21 +476,24 @@ main > :is(.hero, .section--hero) {
   .hero-split > .hero-visual { flex: 1 1 0; min-height: 200px; height: auto; }
 }
 .hero-copy > * + * { margin-top: var(--s-5); }
+@media (max-width: 639px) and (max-height: 720px) {
+  :where(:root:not(.vh-js)) .hero-text.hero-split { gap: var(--s-3); }
+  :where(:root:not(.vh-js)) .hero-split > .hero-visual { min-height: min(calc(var(--vh100, 100svh) * .22), 150px); aspect-ratio: auto; }
+}
+/* the same where the starter's head script holds the screen height (html.vh-720): a height query switches
+   while the toolbar of Chrome or Brave on iOS hides and shows */
+@media (max-width: 639px) {
+  :where(:root.vh-720) .hero-text.hero-split { gap: var(--s-3); }
+  :where(:root.vh-720) .hero-split > .hero-visual { min-height: min(calc(var(--vh100, 100svh) * .22), 150px); aspect-ratio: auto; }
+}
 /* the h1 first in the words' column: its capitals start on the picture's top line, not the line box's
    (the leading above the capitals would put the words about 12px under the photograph's top) */
 .hero-copy > h1:first-child { text-box: trim-start cap alphabetic; }
 .hero-copy > .btn-row { margin-top: var(--s-6); }
-/* three short facts at the foot of the words' column, on the picture's bottom line (no dead space
-   under the buttons): <dl class="hero-facts"><div><dt>..</dt><dd>..</dd></div> x3</dl> */
-@media (min-width: 1024px) {
-  .hero-split > .hero-copy { height: 100%; display: flex; flex-direction: column; }
-  .hero-split > .hero-copy > .hero-facts { margin-top: auto; }
-}
 .hero-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5) var(--gutter); margin: 0; }
 .hero-facts > div { display: grid; gap: var(--s-1); align-content: start; }
 .hero-facts dt { font-size: var(--t-small); color: var(--muted); }
 .hero-facts dd { margin: 0; font-weight: 500; }
-@media (max-width: 1023px) { .hero-facts { display: none; } }
 /* a notice line above the h1 (changed hours, a delivery cut-off): one line with a number, static,
    starting on the left line like the h1 under it */
 .hero-notice { font-size: var(--t-small); font-weight: 500; color: var(--ink); }
@@ -341,7 +501,7 @@ main > :is(.hero, .section--hero) {
 .hero-copy > .hero-notice + h1 { margin-top: var(--s-5); }
 
 /* a phone: open tiles from a row of three or four (rooms, goods, beans) go two-up, an odd last one
-   across the row, so a row of three fits one 844px screen (stacked one under another they need two) */
+   across the row (stacked one under another they read as a long list of photographs) */
 @media (max-width: 639px) {
   .grid > .tile:is(.span-3, .span-4) { grid-column: auto / span 6; }
   .grid > .tile:is(.span-3, .span-4):nth-child(odd of .tile):nth-last-child(1 of .tile) { grid-column: 1 / -1; }
@@ -350,11 +510,6 @@ main > :is(.hero, .section--hero) {
 /* a phone: open cards (words on the ground, the panel under them) stacked one under another keep 32px
    between a panel's foot and the next card's title, so a title never reads as the panel's caption */
 @media (max-width: 639px) { .grid:has(> .card--open) { row-gap: var(--s-6); } }
-/* a phone stacks a two-screen section's four open tiles into its two screens: their panels take 180px (a wide
-   crop), so the h2 and the first two tiles of two lines each end on the first screen and the four inside both,
-   not a third of a screen past. A page that sets its group's own --p-h (#features .panel) sets its phone value
-   too, as the starter does */
-@media (max-width: 639px) { main > :is(section, .section).g2 .card--open > .panel { --p-h: 180px; } }
 /* spans: desktop >= 1024. Tablet 640-1023: text cards on span-3 and span-6 go two-up; cards with a
    panel (a visual needs the width; the one exception is a span-6 pair, below)
    and everything else (split text and visuals, span-4 cards, span-5/7/8 blocks) take the full row, so a split stacks and no row is left half empty. Phone < 640: one column. */
@@ -388,7 +543,8 @@ main > :is(.hero, .section--hero) {
   .start-4 { grid-column-start: 4; } .start-8 { grid-column-start: 8; } .start-9 { grid-column-start: 9; }
   .start-10 { grid-column-start: 10; }
   /* a split is top-aligned: the words' first line and the picture's top on one line (never centred
-     against each other, never mirrored: text left, the visual right, on every split of the page) */
+     against each other); the picture grows to the row's foot (fill, above). Text left by default; the
+     dealt mirrored composition (.grid--mirror) puts the picture left, on one split of the page at most */
   .grid--middle, .grid--top { align-items: start; }
 }
 /* card rows: every card in a row the same height (a plain .grid stretches them) */
@@ -404,9 +560,11 @@ main > :is(.hero, .section--hero) {
 
 /* ---------------------------------------------------------------- section heading */
 .section-head { max-width: 760px; margin-bottom: var(--head-gap); display: grid; gap: var(--s-4); }
-/* every heading starts on the left line (a centred head among left ones reads as a mistake): the
-   old centred head is left-aligned too */
-.section-head--center { text-align: left; justify-items: start; }
+/* The dealer may centre proof and closing heads. Other sections keep their left edge. */
+.section-head--center { text-align: center; justify-items: center; margin-inline: auto; }
+.section-head--split.section-head--center { display: grid; justify-content: center; justify-items: center; }
+.section-head--center > div { margin-inline: auto; }
+.section-head--center :is(h2, p) { margin-inline: auto; }
 /* a head row: the h2 (and its line) left, one link or the section's button at the right line */
 .section-head--split { max-width: none; display: flex; align-items: end; justify-content: space-between; gap: var(--s-5); flex-wrap: wrap; }
 .section-head--split > div { display: grid; gap: var(--s-4); max-width: 760px; }
@@ -416,24 +574,39 @@ main > :is(.hero, .section--hero) {
 /* the hero row (hero-product, hero-cycle): the h1 and its line left, the buttons right, across 1280 */
 .section--hero .section-head--row { max-width: none; }
 
+/* Up to 60 characters of identifying facts. Two lines accommodate a narrow column. */
+.fact-line {
+  margin-block-start: var(--s-3);
+  font: 400 var(--t-small)/1.5 var(--font-text);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+  overflow: hidden; overflow-wrap: anywhere;
+}
+.tile:has(> .fact-line) { row-gap: var(--s-3); }
+.tile > .fact-line { margin: 0; color: var(--muted); }
+.fact-line--beside { margin-block-start: 0; margin-inline-start: var(--s-3); }
+.card > p.fact-line { font-size: var(--t-small); color: var(--muted); }
+
 /* ---------------------------------------------------------------- buttons (one pair, a dealt look)
    One pair a page, .btn--primary and .btn--secondary, in the look dealt with the page (sections.md)
    and set once on <html data-buttons>; the markup never changes:
      solid  filled primary, outlined secondary, the radius scale (Figma; the default)
-     pill   pills, a chevron after the primary's label, a tinted secondary (x.ai)
+     pill   rounded controls and a tinted secondary
      tonal  the radius scale, a tinted secondary with no outline (Linear, Vercel)
-     arrow  an arrow after the primary's label; the secondary is a text link with an arrow (Stripe)
+     arrow  the secondary is an underlined text link
      block  near-square corners, 48px tall; the secondary is an underlined text link (shops, hotels) */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
-  height: var(--btn-h); padding: 0 var(--s-5); border-radius: var(--r-btn); border: 1px solid transparent;
-  font: 500 var(--t-body)/1 var(--font-text); letter-spacing: 0; white-space: nowrap; cursor: pointer;
-  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease), text-decoration-color var(--dur) var(--ease);
+  height: var(--btn-h); padding: 0 20px; border-radius: var(--r-btn); border: 1px solid transparent;
+  font: 500 15px/1 var(--font-text); letter-spacing: 0; white-space: nowrap; cursor: pointer;
+  transition: background-color var(--m-out) var(--ease), color var(--m-out) var(--ease), border-color var(--m-out) var(--ease), text-decoration-color var(--m-out) var(--ease), scale var(--m-press) var(--ease);
 }
 .btn--primary { background: var(--action); color: var(--action-ink); }
-.btn--primary:hover { background: color-mix(in oklab, var(--action) 86%, var(--ink)); }
+.btn:hover, .link:hover { transition-duration: var(--m-in); }
+.btn--primary:hover { background: color-mix(in oklab, var(--action) 86%, var(--bg)); }
 /* an inverted primary (the action is the ground's ink: a brand band, a lit ground): its hover steps toward the ground, as the filled one steps toward the ink */
-.ground-brand .btn--primary:hover { background: color-mix(in oklab, var(--action) 88%, var(--bg)); }
+:root .ground-brand .btn--primary:is(:hover, :active) { background: color-mix(in oklab, var(--action) 88%, var(--bg)); }
 /* the ground's own colour with a clear border: never grey on grey, readable on an effect too */
 .btn--secondary { background: var(--bg); color: var(--ink); border-color: var(--line-strong); }
 .btn--secondary:hover { background: color-mix(in oklab, var(--bg) 94%, var(--ink)); border-color: color-mix(in oklab, var(--ink) 35%, transparent); }
@@ -448,20 +621,17 @@ html:is([data-buttons="arrow"], [data-buttons="block"]) .btn--secondary {
   text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-strong);   /* the .link look */
 }
 html:is([data-buttons="arrow"], [data-buttons="block"]) .btn--secondary:hover { background: none; border-color: transparent; text-decoration-color: currentColor; }
-/* the glyph after a label: a chevron (pill) or an arrow (arrow), drawn so every font shows the same */
-html[data-buttons="pill"] .btn--primary::after,
-html[data-buttons="arrow"] :is(.btn--primary, .btn--secondary)::after {
+/* A download or external action can opt into a glyph. */
+html[data-buttons="pill"] .btn--primary:is([download], [data-external])::after,
+html[data-buttons="arrow"] .btn:is([download], [data-external])::after {
   content: ""; flex: none; width: 12px; height: 12px; margin-right: -2px; background: currentColor;
-  -webkit-mask: var(--btn-glyph) center / contain no-repeat; mask: var(--btn-glyph) center / contain no-repeat;
-  transition: transform var(--dur) var(--ease);
+  mask: var(--btn-glyph) center / contain no-repeat;
 }
 html[data-buttons="pill"] { --btn-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M4.5 2.5 8 6l-3.5 3.5' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 html[data-buttons="arrow"] { --btn-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1.5 6h8.5M6.5 2.5 10 6l-3.5 3.5' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
-@media (hover: hover) and (pointer: fine) { html:is([data-buttons="pill"], [data-buttons="arrow"]) .btn:hover::after { transform: translateX(3px); } }
-.btn:active { transform: translateY(1px) scale(.985); }
-.btn--arrow::after { content: "\2192"; transition: transform var(--dur) var(--ease); }
-@media (hover: hover) and (pointer: fine) { .btn--arrow:hover::after { transform: translateX(3px); } }
-/* the drawn arrow (assets/motion: its stem grows and its head moves 3px on hover), the last child of
+@media (prefers-reduced-motion: no-preference) { .btn:active { scale: .98; transition-duration: var(--m-press); } }
+.btn--arrow::after { content: "\2192"; }
+/* the drawn arrow stays in place on hover, the last child of
    a primary button, a pill or a link: <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
    <path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>.
    It replaces the dealt glyph, so a button never shows two */
@@ -484,7 +654,6 @@ html[data-buttons="arrow"] { --btn-glyph: url("data:image/svg+xml,%3Csvg xmlns='
         transition: text-decoration-color var(--dur) var(--ease); }
 .link:hover { text-decoration-color: currentColor; }
 .link::after { content: "\2192"; display: inline-block; text-decoration: none; transition: transform var(--dur) var(--ease); }
-@media (hover: hover) and (pointer: fine) { .link:hover::after { transform: translateX(3px); } }
 .pill { display: inline-flex; align-items: center; gap: var(--s-2); height: 32px; padding: 0 var(--s-3);
         border-radius: 999px; border: 1px solid var(--line); background: var(--card);
         font-size: var(--t-label); color: var(--ink); }
@@ -493,20 +662,24 @@ html[data-buttons="arrow"] { --btn-glyph: url("data:image/svg+xml,%3Csvg xmlns='
 /* ---------------------------------------------------------------- card (one style) */
 .card {
   display: flex; flex-direction: column; gap: var(--s-2); min-width: 0;
-  background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--card-pad);
+  background: none; border: 0; padding: 0;
+}
+.card:is(.card--boxed,.card--plan,.plan) {
+  background: var(--card); border: 1px solid var(--line-strong); border-radius: var(--r-lg); padding: var(--card-pad);
 }
 /* small titles in the text face: a display face at 20px (a condensed or hairline serif) reads smaller than the body */
-.card > h3, .card > h4, .card--plan h3 { font-family: var(--font-text); font-weight: 500; font-size: var(--t-card); line-height: 1.3; letter-spacing: -0.01em; }
+.card > h3, .card > h4, .card--plan h3 { font-family: var(--font-text); font-weight: 500; font-size: var(--t-card); line-height: 1.3; letter-spacing: 0; }
 /* the type floor (system.md): text people read is 16px or more in ink; cards.css sets it for its
    card text, this for a plain card's lines */
-.card > p { color: var(--ink); font-size: var(--t-body); max-width: 52ch; }
+.card > p { color: var(--muted); max-width: 52ch; }
+.card > p:not([class^="t-"], [class*=" t-"]) { font-size: var(--t-body); }
 /* at most two boxes one inside the other (sections.md): a card whose panel holds UI drops its own
    box, so its title and lines sit on the page ground over the panel (Figma's tiles), or runs the
    panel flush to its sides and bottom (cards.css .panel--flush) */
 .card.card--open { --c-pad: 0px; background: none; border: 0; box-shadow: none; padding: 0; overflow: visible; }
 .card.card--open > .panel { margin: var(--s-5) 0 0; border-radius: var(--r-lg); }
 .card.card--open > .panel--top { margin: 0 0 var(--s-5); }
-.card--plan.is-featured { border-color: var(--action); box-shadow: inset 0 0 0 1px var(--action); }
+.card--plan.is-featured { border-color: var(--ink); box-shadow: none; }
 /* cards.css (linked after this file) sets .card { gap: 0 } for feature cards; a plan keeps its 16px rows */
 .card.card--plan { gap: var(--s-4); }
 
@@ -522,22 +695,55 @@ html[data-buttons="arrow"] { --btn-glyph: url("data:image/svg+xml,%3Csvg xmlns='
   background: var(--surface); border-radius: var(--r-lg); border: 1px solid var(--line);
   padding: clamp(var(--s-4), 4vw, var(--s-7));
 }
-/* a zero-width spacer keeps --ratio (height / width) as the frame's minimum height */
-.frame::before { content: ""; flex: none; width: 0; padding-top: var(--ratio, 0px); }
+/* a zero-width spacer keeps --ratio (height / width) as the frame's minimum height. A frame that holds
+   only what is laid over it (a .frame__img photograph, a stage, a canvas, a print) and names no ratio
+   gets 4:3, so it never folds to 0px (in testing three pages lost every section photograph that way) */
+.frame:has(pre, .ui, [data-ui], [data-ui-load], .app-frame), .hero__media:has(.app-frame, [data-ui]) { background: var(--ui-matte); }
+.frame::before { content: ""; flex: none; width: 0; padding-top: var(--ratio, var(--ratio-auto, 0px)); }
+:where(.frame:not(:has(> :not(canvas, .stage, .loop-pause, .frame__fx, .frame__img, [data-print], [data-scene], .print3d)))) { --ratio-auto: 75%; }
 /* an object or scene (assets/objects) and a photograph (.frame__img) fill the frame themselves */
 .frame > :not(canvas, .stage, .loop-pause, .frame__fx, .frame__img, [data-print], [data-scene], .print3d) { position: relative; max-width: 100%; min-width: 0; }
 /* a photograph is a plain rectangle in its frame: no border, no print, no filter */
 .frame--photo { padding: 0; border: 0; }
-/* .frame--fill: as tall as its row (a split's picture beside the words, down to the section's foot);
-   stacked on a tablet or a phone it takes what the screen leaves, at least 200px */
+/* .frame--fill: as tall as its row when the words beside it run taller than its ratio (a split's
+   picture, top-aligned with the words); stacked on a tablet or a phone it keeps its ratio */
 .frame--fill { height: 100%; }
-@media (max-width: 1023px) {
-  .grid.fill:has(> .frame--fill) { display: flex; flex-direction: column; gap: var(--s-6); }
-  .grid.fill > .frame--fill { flex: 1 1 0; height: auto; min-height: 200px; }
+@media (max-width: 1023px) { .frame--fill { height: auto; } }
+/* A split photo fills the taller column up to a 2:3 crop. The grid supplies the column width
+   for the cap. Stacked media keep their intrinsic ratio. */
+@media (min-width: 1024px) {
+  .grid:where(:has(> :nth-child(2):last-child)):has(> :is(.frame--photo, .frame--split, .pl-photo)):not(:where(.hero *, .own *, [data-own] *)) {
+    container-type: inline-size;
+    & > :is(.frame--photo, .frame--split, .pl-photo) {
+      --photo-span: 6;
+      --photo-width: calc((100cqi + var(--gutter)) * var(--photo-span) / 12 - var(--gutter));
+      align-self: stretch;
+      max-height: calc(var(--photo-width) * 1.5);
+    }
+    /* An in-flow image's natural height would size the row before the words can. */
+    &.grid--top:has(> :not(figure, picture, .frame, .pl-photo, .media)) > .pl-photo:has(> img:only-child) {
+      position: relative;
+      & > img { position: absolute; inset: 0; }
+    }
+    & > .span-5 { --photo-span: 5; }
+    & > .span-7 { --photo-span: 7; }
+    & > .pl-photo > img, & > .pl-photo > picture > img {
+      height: 100%; width: 100%; object-fit: cover;
+    }
+  }
 }
-/* a split's words as a column: the last block (stats, a link) on the picture's bottom line */
+/* Keep the copy grouped beside its picture. */
 .split-col { display: flex; flex-direction: column; gap: var(--s-5); }
-@media (min-width: 1024px) { .split-col { height: 100%; } .split-col > .split-col__end { margin-top: auto; } }
+/* The copy follows its own height beside a taller picture. */
+:is(.split-row, .hero-split, [class*="split-"]) > :is(.split-foot,.split-col,.hero-copy),
+.split-row > :has(> .section-head), .split-col {
+  align-self: start;
+  justify-content: flex-start;
+  align-content: start;
+}
+main > .section .split-row > * > .section-head,
+main > .section .split-col > .section-head { margin-bottom: 0; }
+.split-col > .split-col__end { margin-top: var(--s-5); }
 :is(.frame, .panel) > .frame__img { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
 .frame--portrait { --ratio: 125%; }
 /* the product stage (hero-product): wide, the product whole on it; a phone gets a tall stage */
@@ -552,8 +758,8 @@ html[data-buttons="arrow"] { --btn-glyph: url("data:image/svg+xml,%3Csvg xmlns='
 .frame--cta { min-height: 420px; }
 /* .frame--lit: the same for an object's frame that holds a few words in its clear half (the
    product statement's facts in a .frame__text, lower left; the object stands right of centre) */
-.frame--cta, .frame--lit {
-  border-color: transparent; background: var(--ground-bg); color: var(--ground-ink);
+.frame--cta, .frame--lit:not(:has(pre, .ui, [data-ui], [data-ui-load], .app-frame)), .frame--lit[data-matte="colour"] {
+  border-color: transparent; background: var(--ground-bg); color: var(--ground-ink); --heading-ink: currentColor;
   --bg: var(--ground-surface); --surface: var(--ground-surface); --ink: var(--ground-ink); --muted: var(--ground-muted);
   --action: var(--ground-ink); --action-ink: var(--ground-surface);
   --line: color-mix(in oklab, var(--ground-ink) 12%, transparent); --line-strong: color-mix(in oklab, var(--ground-ink) 24%, transparent);
@@ -660,7 +866,9 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
 .mark.mark--initial { -webkit-mask: none; mask: none; display: inline-grid; place-items: center; border-radius: calc(var(--r-sm) * 0.75);
   color: var(--accent-ink); font: var(--display-weight, 400) 13px/1 var(--font-display); letter-spacing: 0; }
 .footer__mark .mark, .footer .nav__logo .mark { width: 0.8em; height: 0.8em; margin-right: 0.18em; vertical-align: -0.04em; }
-.footer__mark .mark--initial, .footer .nav__logo .mark--initial { width: 1em; height: 1em; font-size: 0.6em; }
+/* the footer's initial tile: the size of the name beside it and never under the header's 22px tile (its own font is
+   0.6 of the name's, so its width is 1/0.6 = 1.667 of its own em; 1em alone gave an 11px tile beside an 18px name) */
+.footer__mark .mark--initial, .footer .nav__logo .mark--initial { font-size: max(13px, 0.6em); width: max(22px, 1.667em); height: max(22px, 1.667em); }
 .nav--split .nav__logo .mark--initial { width: 26px; height: 26px; font-size: 15px; }
 .nav__links { display: flex; align-self: stretch; gap: var(--s-1); flex: 1; min-width: 0; }
 .nav__item { display: flex; align-items: center; height: 100%; }
@@ -686,7 +894,7 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
 .nav__expand { display: none; }
 .nav__actions { display: flex; align-items: center; gap: var(--s-4); flex: none; }
 /* the bar's button: the page's primary at the one button height (44, 48 with data-buttons="block"; ST-09) */
-.nav__actions .btn { height: var(--btn-h); padding-inline: var(--s-5); font-size: 15px; }
+.nav__actions .btn { height: var(--btn-h); padding-inline: 20px; font-size: 15px; }
 .nav__actions > .nav__link { padding-inline: var(--s-2); }
 .nav__toggle { display: none; }
 
@@ -694,14 +902,14 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
   position: absolute; left: 0; right: 0; top: 100%; background: var(--bg); color: var(--ink);
   border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
   padding: var(--s-7) 0 var(--s-8); opacity: 0; visibility: hidden; transform: translateY(-6px);
-  transition: opacity 120ms var(--ease), transform 120ms var(--ease), visibility 0s linear 120ms;
+  transition: opacity var(--m-state) var(--ease), transform var(--m-state) var(--ease), visibility 0s linear var(--m-state);
 }
 @media (min-width: 1024px) {
   /* hover opens the full-width panel after 150ms of intent; a click on the word goes to its page */
   .nav__item:hover > .nav__menu, .nav__item:focus-within > .nav__menu {
-    opacity: 1; visibility: visible; transform: none; transition-duration: 200ms, 200ms, 0s; transition-delay: 150ms, 150ms, 150ms;
+    opacity: 1; visibility: visible; transform: none; transition-duration: var(--m-state), var(--m-state), 0s; transition-delay: 150ms, 150ms, 150ms;
   }
-  .nav__item:hover > .nav__link .chev, .nav__item:focus-within > .nav__link .chev { transform: rotate(180deg); }
+  .nav__link[aria-expanded="true"] .chev { transform: rotate(180deg); }
 }
 .menu-col { display: grid; gap: var(--s-2); align-content: start; }
 .menu-col > .t-label { color: var(--muted); margin-bottom: var(--s-2); }
@@ -715,7 +923,7 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
   .nav__links, .nav__actions { display: none; }
   /* the menu button takes the secondary button's look on a 44px tap area */
   .nav__toggle {
-    display: inline-grid; place-items: center; margin-left: auto; width: 44px; height: 44px; border-radius: var(--r-btn);
+    display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r-btn);
     border: 1px solid var(--line-strong); background: transparent; color: var(--ink); cursor: pointer; flex: none;
   }
   .nav.is-open .nav__links {
@@ -752,12 +960,15 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
   body.nav-locked { overflow: hidden; }
 }
 /* a tablet and a phone (1023 and below, ST-15): the main button stays in the bar, at the right line
-   with the menu button 12px after it; the plain words go to the sheet */
+   with the menu button 12px after it; the plain words go to the sheet. The name takes the free space,
+   so the menu button ends on the right line whether the button shows or not, and these rules weigh one
+   class: a page's own .nav__actions { display: none } still hides the button (in testing it lost to
+   them and the menu button slid to the name) */
 @media (max-width: 1023px) {
   .nav__bar { gap: var(--s-3); }
-  .nav:not(.is-open) .nav__actions { display: flex; margin-left: auto; }
-  .nav:not(.is-open) .nav__actions > :not(.btn--primary) { display: none; }
-  .nav:not(.is-open) .nav__actions + .nav__toggle { margin-left: 0; }
+  .nav__bar > .nav__logo { margin-right: auto; }
+  :where(.nav:not(.is-open)) .nav__actions { display: flex; }
+  :where(.nav:not(.is-open)) .nav__actions > :not(.btn--primary) { display: none; }
 }
 @media (max-width: 639px) {
   /* a long name (15 characters, "Verdigris Works"), the main button and the menu button fit 342px (390 wide) on
@@ -767,6 +978,8 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
   .nav__logo { font-size: clamp(16px, 4.6vw, 20px); gap: 6px; white-space: nowrap; }
   .nav__logo .mark:not(.mark--initial) { width: 20px; height: 20px; }
   .nav:not(.is-open) .nav__actions .btn { height: 44px; padding-inline: var(--s-3); font-size: var(--t-small); }
+  .nav:not(.is-open) .nav__actions { min-width: 0; flex-shrink: 1; }
+  .nav:not(.is-open) .nav__actions .btn { min-width: 0; white-space: normal; text-align: center; }
   /* with the phone action bar the bar's button is the action's copy at the foot: the nav's goes into the sheet, so
      the first screen shows it once, the hero's (the bar waits until that has scrolled away; without script, twice
      at most, the hero's and the bar's; copy.md rule 5, action-repeat) */
@@ -839,7 +1052,11 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
 @media (max-width: 1023px) { .stat-aside { margin-top: var(--s-7); } }
 /* a stats row: two to four short facts, the number above its label (data-m-count on a count) */
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--s-5) var(--gutter); margin: 0; }
-.stats > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--s-2); }
+/* (the figure takes the first row whichever comes first in the markup, so every figure of the row stands on
+   one line, however many lines a label wraps to) */
+.stats > div { display: grid; grid-template-rows: auto 1fr; align-content: start; gap: var(--s-2); }
+.stats > div > :is(.t-stat, [data-count], [data-m-count]),
+.stats > div:not(:has(> :is(.t-stat, [data-count], [data-m-count]))) > dd { grid-row: 1; }
 .stats dd { margin: 0; }
 .stats .t-stat { font-size: clamp(26px, 1vw + 22px, 36px); }
 @media (max-width: 639px) { .stats .t-stat { font-size: 26px; } }
@@ -851,7 +1068,7 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
 .tab {
   height: var(--btn-h-sm); padding: 0 var(--s-4); border-radius: var(--r-btn); border: 1px solid var(--line);
   background: transparent; color: var(--muted); font-size: var(--t-small); font-weight: 500; cursor: pointer;
-  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+  transition: background-color var(--m-out) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease);
 }
 .tab:hover { color: var(--ink); border-color: var(--line-strong); }
 .tab[aria-selected="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
@@ -869,10 +1086,11 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
 .card--plan h3 .badge { margin-left: var(--s-2); }
 
 /* ---------------------------------------------------------------- FAQ
-   Every answer is open, always (ST-47, MO-70): no accordion, no +/- marker, nothing changes height.
+   Every answer is open (ST-47, MO-70): no accordion, no +/- marker, nothing changes height; only a long FAQ of ten
+   questions or more may fold (.faq--fold, below).
      <div class="faq"><div class="faq__item"><h3>[Question]</h3><p>[Answer]</p></div> ...</div>
    Older <details> markup shows its answer open too (system.js also sets [open]). */
-.faq > :is(.faq__item, details) { display: grid; gap: var(--s-2); padding: var(--s-5) 0; border-bottom: 1px solid var(--line); }   /* each row closes with its rule (ST-43) */
+.faq > :is(.faq__item, details) { display: grid; gap: var(--s-2); padding: var(--s-5) 0; }
 .faq > :is(.faq__item, details):first-child { padding-top: 0; }
 .faq :is(.faq__item > h3, summary) { display: block; font: 500 var(--t-lead)/1.4 var(--font-text); letter-spacing: 0; list-style: none; cursor: text; }
 .faq summary { pointer-events: none; }
@@ -880,6 +1098,16 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
 .faq details::details-content { content-visibility: visible; }
 .faq :is(.faq__item, details) p { color: var(--ink); max-width: 64ch; }
 @media (max-width: 639px) { .faq > :is(.faq__item, details) { padding: var(--s-4) 0; } }
+/* .faq--fold: a long FAQ (ten questions or more, from a brief with many questions): the questions closed, each
+   answer opening on a click at once (nothing animates its height), a chevron at the row's right; the section
+   simply grows with it. system.js leaves these closed.
+     <div class="faq faq--fold"><details><summary>[Question]</summary><p>[Answer]</p></details> ...</div> */
+.faq.faq--fold summary { pointer-events: auto; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); min-height: 44px; }
+.faq.faq--fold summary::after { content: ""; flex: none; width: 12px; height: 12px; background: currentColor; transition: transform var(--dur) var(--ease);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.faq.faq--fold details[open] > summary::after { transform: rotate(180deg); }
+.faq.faq--fold details:not([open])::details-content { content-visibility: hidden; }
 
 /* ---------------------------------------------------------------- footer */
 .footer { padding-block: var(--section) var(--s-6); border-top: 1px solid var(--line); }   /* an older footer after the last section; footer.closing (below) replaces it */
@@ -912,7 +1140,7 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
    on top (system.js sets <html data-tone="dark">), never a light slab under a dark page. */
 .footer--dark { border-top: 0; padding-block: var(--section-band) var(--s-6); }   /* a change of ground: the gap a band gets */
 html[data-tone="dark"] .footer--dark {
-  --bg: color-mix(in oklab, var(--p-bg) 72%, #000); --surface: var(--p-surface); --ink: var(--p-ink); --muted: var(--p-muted);
+  --bg: color-mix(in oklab, var(--p-bg) 72%, #000); --surface: var(--p-surface); --card: var(--p-surface); --ink: var(--p-ink); --muted: var(--p-muted);
   --accent: var(--p-accent); --accent-ink: var(--p-accent-ink); --action: var(--p-action); --action-ink: var(--p-action-ink);
   border-top: 1px solid var(--line);
 }
@@ -920,7 +1148,7 @@ html[data-tone="dark"] .footer--dark {
 /* .footer--visit (a place): the address set large with the way there, the hours beside it, then
    one row of the nav's words; no third ask for the main action */
 .footer__address { font: var(--display-weight) var(--t-h2)/1.1 var(--font-display); letter-spacing: var(--display-tracking); font-style: normal; }
-.footer__nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-6); margin-top: var(--s-8); padding-top: var(--s-5); border-top: 1px solid var(--line); font-weight: 500; }
+.footer__nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-6); margin-top: var(--s-8); padding-top: var(--s-5); font-weight: 500; }
 .footer__nav a:hover { color: var(--action); }
 .footer__nav .socials { margin-left: auto; }
 .footer--visit .footer__legal { margin-top: var(--s-5); border-top: 0; padding-top: 0; }
@@ -933,13 +1161,28 @@ html[data-tone="dark"] .footer--dark {
   --action: var(--ground-ink); --action-ink: var(--ground-surface); --accent: var(--ground-accent);
   --line: color-mix(in oklab, var(--ground-ink) 14%, transparent); --line-strong: color-mix(in oklab, var(--ground-ink) 28%, transparent);
 }
+/* on a dark page (system.js sets <html data-tone="dark">) the lit grounds are light: the slab is the page's own ground a
+   step lighter and its button the page's own action, never a light slab and a recoloured button under a dark page
+   (r8: a sand slab and an ink button on a dark game page failed same-action) */
+html[data-tone="dark"] .footer--statement {
+  --ground-bg: color-mix(in oklab, var(--p-bg) 90%, var(--p-ink)); --ground-surface: color-mix(in oklab, var(--p-bg) 82%, var(--p-ink));
+  --ground-ink: var(--p-ink); --ground-muted: var(--p-muted); --ground-accent: var(--p-accent);
+  --action: var(--p-action); --action-ink: var(--p-action-ink);
+}
 .footer--statement .cta-type { padding-bottom: var(--s-9); margin-bottom: var(--s-8); border-bottom: 1px solid var(--line); }
 @media (max-width: 639px) { .footer--statement:not(.closing) { padding-top: var(--s-9); } }
 /* opening hours: <dl class="hours" data-tz="Europe/Berlin">, one dt (its days: "Mon to Fri", "Sat and
    Sun", or data-days="mon-fri") and one dd a row. system.js marks today's row .is-today in the venue's
    time zone (never the visitor's clock); the labels are read, so they stay in ink */
 .hours { display: grid; grid-template-columns: auto 1fr; gap: var(--s-2) var(--s-5); font-variant-numeric: tabular-nums; }
-.hours dt { color: var(--ink); } .hours dd { margin: 0; }
+.hours dt { color: var(--ink); } .hours dd { margin: 0; white-space: nowrap; }
+/* a phone, or any column under 280px: the hours are a ruled list, the days left and the times right on one line
+   ("7:00 to 16:00" never breaks over three lines) */
+@media (max-width: 639px) {
+  .hours { grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--s-4); }
+  .hours > :is(dt, dd) { padding-block: var(--s-2); border-top: 1px solid var(--line); }
+  .hours > dd { text-align: right; }
+}
 .hours .is-today { font-weight: 500; }
 .hours dt.is-today::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: var(--s-2); border-radius: 999px; background: var(--accent); vertical-align: 0.2em; }
 /* the visit block (a place, sections.md), on the container's lines. Open by default: the words on the page ground,
@@ -972,7 +1215,7 @@ html[data-tone="dark"] .footer--dark {
 .visit__rows > li > :first-child { color: var(--muted); }
 .visit__rows > li > :last-child { text-align: right; }
 @media (min-width: 1024px) {
-  .visit--card { --bg: var(--p-surface); --surface: var(--p-bg); --card: var(--p-bg); background: var(--bg); border-radius: var(--r-lg); padding: var(--s-7); }
+  .visit--card { background: var(--surface); border-radius: var(--r-lg); padding: var(--s-7); }
 }
 @media (max-width: 1023px) { .visit--cols .visit__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 639px) {
@@ -992,48 +1235,75 @@ html[data-tone="dark"] .footer--dark {
 .credits > :not(summary) { margin-top: var(--s-2); max-width: 110ch; }
 .credits a { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
 
-/* ---------------------------------------------------------------- footer.closing: the close and the footer, one screen
-   The page ends on one more section: <footer class="footer closing [footer--dark | footer--statement |
-   footer--visit]"> whose .wrap holds exactly two children, the close (.closing__cta, row 1, the
-   rest of the screen) and the links (.closing__links, row 2: the columns, then the legal row). The
-   close sits on the footer's own ground, so it is never a slab flush on a footer under it. Its three
-   looks (dealt, sections.md):
+/* The last section of main owns the closing action and its ground. The footer follows with links and legal information.
+   Closing forms (sections.md):
      .close--photo  the h2 and the button on one head row, then the client's photograph across the
                     .wrap down to the links (never the hero's photograph)
-     .close--type   the h2 and a line, then the big button across the .wrap (Figma's close)
+     .close--type   the h2 set large, a line, the big button under them
+                    (never across the whole .wrap)
      .close--word   the name set across the .wrap in the display face under the h2 and the button
-   A phone stacks it in one screen; add .g2m when the links need a screen of their own. */
-footer.closing { border-top: 0; }
-footer.closing > .wrap { display: grid; grid-template-rows: minmax(0, 1fr) auto; row-gap: var(--s-8); }
-footer.closing.g2 > .wrap { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
-.closing__cta { min-height: 0; display: flex; flex-direction: column; gap: var(--s-6); }
+     .close--split  a panel on the tinted ground (h2, one line, the button, at most three short facts:
+                    the hours today, the price from, the reply time) beside a photograph, one height
+     .close--form   the booking or order form is the close: the heading on five columns beside the
+                    form on the tinted ground, on the right six (above it on a phone; then no other
+                    close and no second form on the page)
+   A close never repeats the section right above it: a page whose last section is the form ends on
+   .close--form instead. A phone stacks the close, then the links. */
+footer.closing { border-top: 1px solid var(--line); }
+footer.closing > .wrap { display: grid; grid-auto-rows: auto; row-gap: var(--s-10); }
+.closing__cta { min-width: 0; display: flex; flex-direction: column; gap: var(--s-6); }
 .closing__cta > .section-head--split, .closing__cta > .section-head { margin-bottom: 0; }
+/* any button straight in the close keeps its own width (the column would stretch it across the .wrap) */
+.closing__cta > .btn { align-self: flex-start; justify-self: start; flex-shrink: 0; }
 .closing__cta h2 { max-width: 20ch; }
-.closing__cta > .close__media { flex: 1 1 0; min-height: clamp(120px, 18svh, 160px); position: relative; overflow: clip; border-radius: var(--r-lg); background: var(--surface); }
+/* the close's photograph: across the .wrap at 16:7 (beside the panel in close--split: as tall as the panel, 320px at least) */
+.closing__cta > .close__media { flex: none; aspect-ratio: 16 / 7; min-height: 240px; position: relative; overflow: clip; border-radius: var(--r-lg); background: var(--surface); }
 .close__media > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--pos, 50% 50%); }
-.closing__cta.close--type > .btn--xl { align-self: stretch; }
-/* the 640px button (product, service, place) stays within half the .wrap, so it never stands over half of it off its
-   right line: on a place's 1200px column it is 600 (SR-6) */
-@media (min-width: 640px) { .closing__cta.close--type > .btn--xl:not(.btn--wide) { width: min(50%, 640px); } }
-/* the name across the .wrap: sized in layout.js-free CSS from the container (8 letters fill 1280) */
-.close__word { margin-top: auto; font: var(--display-weight) clamp(64px, 14.5vw, 216px)/.86 var(--font-display); letter-spacing: -0.045em;
-               white-space: nowrap; overflow: clip; color: var(--ink); }
+.closing__cta.close--type h2 { font-size: clamp(var(--t-h2), min(5.6vw, calc(var(--vh100, 100svh) * .08)), 120px); line-height: 1.02; max-width: 16ch; }
+/* close--split: <div class="closing__cta close--split"><div class="close__panel"> h2, line, [dl.close__facts], button </div>
+   <div class="close__media"><img ..></div></div> */
+.closing__cta.close--split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gutter); }
+.close__panel { display: flex; flex-direction: column; gap: var(--s-5); padding: var(--s-7); background: var(--g-alt, var(--surface)); border-radius: var(--r-lg); }
+.close__panel > .btn { align-self: flex-start; }
+.close__panel h2 { margin: 0; font-size: clamp(var(--t-h2), min(4vw, calc(var(--vh100, 100svh) * .06)), 80px); line-height: 1.04; }
+.close__facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); margin: 0; }
+.close__facts > div { display: grid; gap: var(--s-1); } .close__facts dt { color: var(--muted); font-size: var(--t-small); } .close__facts dd { margin: 0; font-weight: 500; }
+@media (min-width: 1024px) {
+  .closing__cta.close--split { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .closing__cta.close--split > .close__panel { grid-column: 1 / span 6; }
+  .closing__cta.close--split > .close__media { grid-column: 7 / -1; aspect-ratio: auto; min-height: clamp(320px, 30vw, 480px); }
+  .closing__cta.close--split[data-side="end"] > .close__panel { grid-column: 7 / -1; grid-row: 1; }
+  .closing__cta.close--split[data-side="end"] > .close__media { grid-column: 1 / span 6; grid-row: 1; }
+}
+@media (max-width: 639px) { .close__panel { padding: var(--s-5); } .close__facts { grid-template-columns: minmax(0, 1fr); } }
+/* close--form: <div class="closing__cta close--form"><div class="section-head"> h2, line </div><form class="form close__form">..</form></div> */
+.closing__cta.close--form { display: grid; gap: var(--s-6); align-content: stretch; }
+.close__form { background: var(--g-alt, var(--surface)); padding: var(--s-7); border-radius: var(--r-lg); align-self: stretch; }
+/* at 1024 and up the head on five columns, the form on the right six (sections-library.md, close-form): a form panel
+   across the whole .wrap is a band inside the section, which the gate fails (SR-4, one-section) */
+@media (min-width: 1024px) {
+  .closing__cta.close--form { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+  .closing__cta.close--form > .section-head { align-self: start; grid-column: 1 / span 5; }
+  .closing__cta.close--form > .close__form { grid-column: 7 / -1; }
+  .closing__cta.close--form > .section-head h2 { font-size: var(--t-h2); line-height: 1.04; }
+}
+@media (max-width: 639px) { .close__form { padding: var(--s-5); } }
+.closing__cta.close--type > .btn--xl { width: fit-content; max-width: 100%; height: var(--btn-h); font: 500 15px/1 var(--font-text); padding-inline: 20px; }
+/* The name wraps naturally without script. system.js fits one line when space permits. */
+.close__word { margin-top: auto; font: var(--display-weight) clamp(64px, 14.5vw, 216px)/1.02 var(--font-display); letter-spacing: -0.045em;
+               min-width: 0; overflow-wrap: anywhere; text-wrap: balance; color: var(--ink); }
 .closing__links { display: grid; gap: var(--s-7); }
 .closing__links > .footer__legal { margin-top: 0; }
 .closing__links .footer__lede { font-size: var(--t-lead); max-width: 30ch; }
-/* a phone: a close with a photograph takes a screen of its own (the photograph fills what the words
-   leave) and the links the next; a close in type stays one screen with its links */
 @media (max-width: 639px) {
-  footer.closing:has(> .wrap > .closing__cta > .close__media) { --hm: 2; }
-  footer.closing:has(> .wrap > .closing__cta > .close__media) > .wrap { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); row-gap: calc(var(--padt) + var(--padb) + var(--bar)); }
-  footer.closing:has(> .wrap > .closing__cta > .close__media) .closing__links { align-self: start; }
-}
-@media (max-width: 639px) {
-  footer.closing > .wrap { row-gap: var(--s-7); }
+  footer.closing > .wrap { row-gap: var(--s-8); }
   .closing__links { gap: var(--s-5); }
   .closing__links > .grid { row-gap: var(--s-5); }
   .closing__links .footer__col { grid-column: auto / span 6; }
-  .closing__cta > .close__media { min-height: 140px; }
+  /* at most two footer columns on a phone, whatever spans the page gave them */
+  :is(.footer, .closing__links) .grid > :is(.footer__col, [class*="span-2"], [class*="span-3"]) { grid-column: auto / span 6; }
+  :is(.footer, .closing__links) .grid > :not(.footer__col, [class*="span-2"], [class*="span-3"]) { grid-column: 1 / -1; }
+  .closing__cta > .close__media { aspect-ratio: 4 / 3; min-height: 200px; }
   .close__word { font-size: clamp(56px, 19vw, 96px); }
 }
 /* a phone: every link and control outside a line of running text is a 44px target (the bar's name, the
@@ -1053,16 +1323,11 @@ footer.closing.g2 > .wrap { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
 }
 
 /* ---------------------------------------------------------------- the big close (closing-type) */
-/* the close starts on the left line like every other heading; the big button runs across the .wrap */
+/* Keep the decision and its action on the same reading edge. */
 .cta-type { display: grid; justify-items: start; gap: var(--s-6); text-align: left; }
 .cta-type h2 { max-width: 22ch; }
-/* the primary button at its one large size, once a page: 640px wide and centred; .btn--wide runs it
-   across the container (Figma's close), on a software page only (system.md) */
-.btn--xl { width: min(100%, 640px); height: clamp(64px, 1.4vw + 48px, 72px); font: var(--display-weight) clamp(20px, 0.6vw + 16px, 26px)/1 var(--font-display); letter-spacing: var(--display-tracking); }
-.btn--xl.btn--wide { width: 100%; height: clamp(64px, 3vw + 40px, 88px); font-size: clamp(22px, 0.95vw + 18px, 32px); justify-content: space-between; padding-inline: var(--s-7); }
-html[data-buttons] .btn--xl::after { width: 0.6em; height: 0.6em; }
-/* on a phone it is the page's own button at full width, one step taller, so the pair stays one look */
-@media (max-width: 639px) { .btn--xl, .btn--xl.btn--wide { width: 100%; height: 48px; font: 500 18px/1 var(--font-text); letter-spacing: 0; } }
+.btn--xl, .btn--xl.btn--wide { width: fit-content; max-width: 100%; height: var(--btn-h); padding-inline: 20px; }
+html[data-buttons] .btn--xl::after { width: .6em; height: .6em; }
 
 /* ---------------------------------------------------------------- photographs
    .photo-band: one photograph (or film) and a few words. Three uses: the older photo hero
@@ -1075,9 +1340,9 @@ html[data-buttons] .btn--xl::after { width: 0.6em; height: 0.6em; }
 .photo-band { position: relative; isolation: isolate; overflow: clip; display: grid; align-items: end;
               min-height: clamp(440px, 46vw, 720px); border-radius: var(--r-lg); background: var(--surface); }
 .photo-band--bleed { border-radius: 0; }
-.photo-band--hero { min-height: calc(100svh - var(--nav-h)); }
+.photo-band--hero { min-height: calc(var(--vh100, 100svh) - var(--nav-h)); }
 /* the older photo hero first in main (layout/hero-photo.html replaces it): the first screen, under the fixed header */
-main > .photo-band--hero:first-child { height: 100svh; min-height: 0; }
+main > .photo-band--hero:first-child { height: var(--vh100, 100svh); min-height: 0; }
 main > .photo-band--hero:first-child > .photo-band__text { padding-top: calc(var(--nav) + var(--hgap)); }
 .photo-band > :is(img, video, picture) { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; max-width: none; object-fit: cover; }
 .photo-band > picture > img { width: 100%; height: 100%; object-fit: cover; }
@@ -1103,7 +1368,7 @@ main > .photo-band--hero:first-child > .photo-band__text { padding-top: calc(var
   .photo-band--bleed > .photo-band__text { padding: var(--s-5) var(--pad) 0; }
   .photo-band--hero > .photo-band__text { padding-bottom: var(--section); }
   /* the hero's photograph grows to fill the first screen above its words */
-  .photo-band--hero { display: flex; flex-direction: column; min-height: calc(100svh - var(--nav-h)); }
+  .photo-band--hero { display: flex; flex-direction: column; min-height: calc(var(--vh100, 100svh) - var(--nav-h)); }
   .photo-band--hero > :is(img, video, picture) { flex: 1 0 0; min-height: 100vw; aspect-ratio: auto; object-fit: cover; }
 }
 :root[data-type="place"] .photo-band { display: flex; flex-direction: column; min-height: 0; overflow: visible; background: none; border-radius: 0; }
@@ -1113,10 +1378,11 @@ main > .photo-band--hero:first-child > .photo-band__text { padding-top: calc(var
 
 /* .pl-photo: every single in-flow photograph on a place (visit, menu, story, booking, close; PH-80).
    It keeps its ratio (--pl-r as a number: 1.3333 for 4:3, .8 for 4:5, 1 for 1:1) and its column, and
-   when the screen is short it gets shorter, narrowing from its column's outer edge (.pl-photo--end
-   for a photograph in the right-hand column). Square corners, nothing on it.
+   it is never taller than the screen under the header less 128px: on a short screen it gets shorter,
+   narrowing from its column's outer edge (.pl-photo--end for a photograph in the right-hand column).
+   Square corners, nothing on it.
      <figure class="pl-photo" style="--pl-r: .8"><img src=".." alt=".." loading="lazy"></figure> */
-:root { --pl-room: calc(100svh - var(--padt) - var(--padb) - var(--bar)); }
+:root { --pl-room: calc(var(--vh100, 100svh) - var(--nav) - var(--s-10)); }
 .pl-photo { container-type: inline-size; margin: 0; min-width: 0; }
 .pl-photo > img, .pl-photo > picture > img {
   display: block; aspect-ratio: var(--pl-r, 1.3333); width: auto; max-width: 100%;
@@ -1125,25 +1391,12 @@ main > .photo-band--hero:first-child > .photo-band__text { padding-top: calc(var
 }
 .pl-photo--end > img, .pl-photo--end > picture > img { margin-left: auto; }
 @media (max-width: 1023px) { .pl-photo > img, .pl-photo > picture > img { width: 100%; height: auto; } }
-/* the visit screen on a phone ends in its photograph: the .pl-photo after the words (the last in its row of the
-   split) takes what they leave of the screen, from its own ratio to 4:5 at most, so the screen never ends in an
-   empty band (the row becomes a column, its gaps kept) */
-@media (max-width: 639px) {
-  [data-place="visit"] > .wrap:not(.grid) > .grid:has(> .pl-photo:last-child) { flex: 1 0 auto; }
-  [data-place="visit"] > .wrap.grid:has(> .pl-photo:last-child),
-  [data-place="visit"] > .wrap > .grid:has(> .pl-photo:last-child) { display: flex; flex-direction: column; }
-  [data-place="visit"] .grid > .pl-photo:last-child,
-  [data-place="visit"] .grid > .pl-photo:last-child > picture { display: flex; flex-direction: column; flex: 1 0 auto; }
-  [data-place="visit"] .grid > .pl-photo:last-child > img,
-  [data-place="visit"] .grid > .pl-photo:last-child > picture > img { flex: 1 0 auto; max-height: calc(100cqw * 1.25); }
-}
 
 /* .tile: an open tile, the picture on top and its words on the page ground under it, no box
    (a room, a model, a person, a case). One --tile-ratio per row so the pictures line up. */
 .tile { display: grid; gap: var(--s-4); align-content: start; color: inherit; }
 .tile__media { position: relative; overflow: clip; aspect-ratio: var(--tile-ratio, 4 / 3); border-radius: var(--r-lg); background: var(--surface); }
-.tile__media > img { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease); }
-@media (hover: hover) and (pointer: fine) { a.tile:hover .tile__media > img { transform: scale(1.03); } }   /* inside its mask; the tile never grows (motion.css has the same) */
+.tile__media > img { width: 100%; height: 100%; object-fit: cover;  }
 .tile--portrait { --tile-ratio: 4 / 5; }
 .tile--wide { --tile-ratio: 16 / 9; }
 .tile__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-4); }
@@ -1220,14 +1473,21 @@ main > .photo-band--hero:first-child > .photo-band__text { padding-top: calc(var
 @media (max-width: 1023px) { [data-peek-to] .rows__name::after { display: none; } }
 /* a tablet shows the photograph under the list, full width: 5:4, not a portrait taller than the screen */
 @media (min-width: 640px) and (max-width: 1023px) { [data-peek] .frame--portrait { --ratio: 80%; } }
+/* a phone: system.js moves the photograph under the words of the row on show, across the row, so a tap
+   shows it where the visitor looks (4:3 unless the frame names its own ratio) */
+:where([data-peek-to] > .frame) { --ratio: 75%; }
+[data-peek] [data-peek-to] > .frame { grid-column: 1 / -1; grid-row: auto; flex: none; height: auto; min-height: 0; margin-top: var(--s-3); }
 
 /* .rows: a list read across, a name (and a line) left, a value right, hairlines between: a menu, a
    price list, services with prices, specs, hours. Never cards for these. */
 .rows { border-top: 0; }   /* each row closes with its own rule; no rule above the first (ST-43) */
-.rows > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-1) var(--s-5); padding-block: var(--s-4); border-bottom: 1px solid var(--line); }
+.rows > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-1) var(--s-5); padding-block: var(--s-4); }
 /* no rule above the first row, so no padding either: its words start on the line beside it (a photograph's top) */
 .rows > li:first-child { padding-top: 0; }
 .rows__name { font-weight: 500; }
+/* a line under the name written inside it (<span class="rows__name">Day pass<small>Whole session</small></span>):
+   its own line, in the body face and ink (in testing it ran on: "Day passWhole session") */
+.rows__name > small { display: block; margin-top: var(--s-1); font-size: var(--t-body); font-weight: 400; line-height: 1.5; color: var(--ink); }
 .rows__value { grid-column: 2; grid-row: 1; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 /* a narrow phone: a long value ("14 to 22 months") wraps in its own column instead of squeezing the name to a word a line */
 @media (max-width: 479px) { .rows__value { white-space: normal; max-width: 11ch; text-wrap: balance; } }
@@ -1259,12 +1519,12 @@ main > .photo-band--hero:first-child > .photo-band__text { padding-top: calc(var
 /* sections part by a change of ground or by space only: no rule between them (.section--rule is plain) */
 
 /* the phone action bar (a place's directions and booking; other types may use it): fixed at the foot
-   under 640px, one 342x48 button or two of 165, and every section's foot pads for it (--bar).
+   under 640px, one 342x48 button or two of 165, and the page's foot (footer.closing) pads for it (--bar).
    system.js shows it (data-bar="shown") once the hero's main button has scrolled off the top, and hides it
    (data-bar="hidden", inert) while that button, or a control that does what one of the bar's does, is on the
    screen: the bar never repeats an action the screen already shows. The hero never pads for it then (the bar
-   is not on the first screen). Without script it is simply always there at the foot, under every section's
-   padding, covering nothing. */
+   is not on the first screen). Without script it is simply always there at the foot, over the page as it
+   scrolls by, and over the footer's padding at the end. */
 .actionbar { display: none; }
 @media (max-width: 639px) {
   :root:has(> body > nav.actionbar) { --bar: calc(64px + env(safe-area-inset-bottom)); }
@@ -1272,11 +1532,11 @@ main > .photo-band--hero:first-child > .photo-band__text { padding-top: calc(var
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
     gap: var(--s-3); align-items: center; height: calc(64px + env(safe-area-inset-bottom));
     padding: var(--s-2) var(--gut) env(safe-area-inset-bottom); background: var(--bg); border-top: 1px solid var(--line);
-    transition: transform 240ms var(--ease), visibility 0s;
+    transition: transform var(--m-state) var(--ease), visibility 0s;
   }
   .actionbar .btn { width: 100%; height: 48px; }
   /* hidden: below the screen's edge and out of the focus order (visibility; system.js adds inert) */
-  .actionbar[data-bar="hidden"] { transform: translateY(100%); visibility: hidden; transition: transform 240ms var(--ease), visibility 0s 240ms; }
+  .actionbar[data-bar="hidden"] { transform: translateY(100%); visibility: hidden; transition: transform var(--m-state) var(--ease), visibility 0s var(--m-state); }
   :root:has(> body > nav.actionbar:is([data-bar="shown"], [data-bar="hidden"])) main > :is(.hero, .section--hero) { --bar: 0px; }
 }
 /* with script on, hidden from the first frame until system.js has read the screen, so it never shows over the hero
@@ -1289,16 +1549,11 @@ main > .photo-band--hero:first-child > .photo-band__text { padding-top: calc(var
   .actionbar, .actionbar[data-bar="hidden"] { transition: none; }
 }
 
-/* a brand-colour band (product and place may add one, in the page's second half): the accent as the
-   section's ground, its words in the accent's ink */
-.ground-brand { --bg: var(--p-accent); --surface: color-mix(in oklab, var(--p-accent) 88%, var(--p-accent-ink)); --ink: var(--p-accent-ink);
-  --muted: color-mix(in oklab, var(--p-accent-ink) 82%, var(--p-accent)); --card: var(--surface);
-  --action: var(--p-accent-ink); --action-ink: var(--p-accent); background: var(--bg); color: var(--ink); }
-.ground-brand { --line: color-mix(in oklab, var(--ink) 16%, transparent); --line-strong: color-mix(in oklab, var(--ink) 30%, transparent); }
-
 /* a [bracketed placeholder] or a "(sample)" tag left in visible text: system.js marks it so it shows
    in every screenshot; nothing like it ships (copy.md) */
-[data-placeholder] { outline: 2px dashed #d92d20; outline-offset: 2px; }
+/* a stand-in still to replace: outlined only while the checker runs (html[data-check]); a visitor never sees it.
+   The finish gate fails a page that still holds one */
+html[data-check] [data-placeholder] { outline: 2px dashed #d92d20; outline-offset: 2px; }
 
 /* ---------------------------------------------------------------- highlight + entrance + motion */
 /* data-hl (older markup) is plain ink from the first frame: nothing on the page changes colour on load
@@ -1307,9 +1562,22 @@ main > .photo-band--hero:first-child > .photo-band__text { padding-top: calc(var
 .enter { animation: none; }
 @keyframes fade { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  /* a card loop of motion.css ([data-m-loop]) holds its own finished frame */
-  :not([data-m-loop], [data-m-loop] *), ::before, ::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important;
-                           transition-duration: .001ms !important; scroll-behavior: auto !important; }
+  /* The loop kit selects its complete frame with a negative delay and a paused animation. */
+  :where(:not([data-m-loop], [data-m-loop] *)),
+  :where(:not([data-m-loop], [data-m-loop] *))::before,
+  :where(:not([data-m-loop], [data-m-loop] *))::after { animation: none !important; }
+  [data-m-loop], [data-m-loop] *, [data-m-loop] *::before, [data-m-loop] *::after { animation-play-state: paused !important; }
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-property: opacity, color, background-color, border-color, text-decoration-color, fill, stroke !important;
+    transition-duration: 140ms !important;
+    transition-delay: 0s !important;
+  }
+  .btn:active, .btn:hover::after, .link:hover::after, a.tile:hover .tile__media > img,
+  .nav__menu, .ly-play:hover .ly-play__disc { transform: none !important; }
+  .actionbar { transform: none !important; }
+  .actionbar[data-bar="hidden"] { opacity: 0; }
+  [data-ly-steps] [data-step].is-off { opacity: 1; transform: none; }
 }
 
 /* ---------------------------------------------------------------- helpers */
@@ -1319,10 +1587,191 @@ main > .photo-band--hero:first-child > .photo-band__text { padding-top: calc(var
    moves the logo off that line */
 .skip-link { position: absolute; left: max(var(--gut), (100% - var(--container)) / 2); top: 50%; z-index: 2; width: 1px; height: 1px; overflow: hidden;
   clip-path: inset(50%); white-space: nowrap; }
-.skip-link:focus { width: auto; height: var(--btn-h); padding: 0 var(--s-5); clip-path: none; transform: translateY(-50%);
+.skip-link:focus { width: auto; height: var(--btn-h); padding: 0 20px; clip-path: none; transform: translateY(-50%);
   display: inline-flex; align-items: center; background: var(--bg); color: var(--ink); border: 1px solid var(--line-strong);
   border-radius: var(--r-btn); font: 500 var(--t-body)/1 var(--font-text); }
 .stack-2 > * + * { margin-top: var(--s-2); }
 .stack-4 > * + * { margin-top: var(--s-4); }
 .stack-5 > * + * { margin-top: var(--s-5); }
 .stack-6 > * + * { margin-top: var(--s-6); }
+
+/* ---------------------------------------------------------------- story parts (references/story.md, system.md Story parts)
+   chapter-nav: the chapter bar of a chapters page, the first child of the first chapter's .wrap (before its h2).
+   Without script it is a plain row of links at the start of that chapter; system.js pins it under the fixed nav from
+   the first chapter to the last (html.has-chapter-bar), marks the chapter on screen (aria-current) and, under 640px,
+   folds it into one line "2 / 5 · Name" that opens the list. The one page-level exception to "nothing sticky outside
+   its section". */
+.chapter-nav { position: relative; z-index: 40; margin-bottom: var(--s-7); }
+.chapter-nav__bar { background: var(--bg); color: var(--ink); border-block: 1px solid var(--line); }
+.chapter-nav__in { display: flex; align-items: center; gap: var(--s-5); }
+.chapter-nav:is(.is-pinned, .is-after) .chapter-nav__in { width: min(100% - 2 * var(--gut), var(--container)); margin-inline: auto; }
+.chapter-nav:not(.is-pinned, .is-after) .chapter-nav__bar { background: none; }
+.chapter-nav__now { display: none; }
+.chapter-nav ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 var(--s-6); }
+.chapter-nav a { display: inline-flex; align-items: center; gap: var(--s-2); min-height: var(--btn-h); color: var(--muted);
+  font: 500 15px/1.2 var(--font-text); text-decoration: none; border-bottom: 2px solid transparent; }
+.chapter-nav a:hover { color: var(--ink); }
+.chapter-nav a[aria-current="true"] { color: var(--ink); border-bottom-color: var(--action); }
+.chapter-nav a span { font-variant-numeric: tabular-nums; }
+.chapter-nav.is-pinned .chapter-nav__bar { position: fixed; inset: var(--nav) 0 auto 0; z-index: 40; }
+.chapter-nav.is-after .chapter-nav__bar { position: fixed; inset: var(--nav) 0 auto 0; z-index: 40; transform: translateY(-110%); visibility: hidden; }
+html.has-chapter-bar { scroll-padding-top: calc(var(--nav) + var(--btn-h) + var(--s-2)); }
+html.has-chapter-bar main section[id] { scroll-margin-top: calc(var(--nav) + var(--btn-h) + var(--s-2)); }
+@media (max-width: 639px) {
+  .chapter-nav ol { flex-direction: column; gap: 0; width: 100%; }
+  .chapter-nav li + li { border-top: 1px solid var(--line); }
+  .chapter-nav.is-folding .chapter-nav__in { flex-direction: column; align-items: stretch; gap: 0; }
+  .chapter-nav.is-folding .chapter-nav__now { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: var(--btn-h);
+    background: none; border: 0; padding: 0; color: var(--ink); font: 500 15px/1.2 var(--font-text); text-align: left; cursor: pointer; }
+  .chapter-nav.is-folding .chapter-nav__now::after { content: ""; width: 8px; height: 8px; border: solid var(--ink); border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); }
+  .chapter-nav.is-folding .chapter-nav__now[aria-expanded="true"]::after { transform: translateY(2px) rotate(-135deg); }
+  .chapter-nav.is-folding ol { display: none; }
+  .chapter-nav.is-folding.is-open ol { display: flex; padding-bottom: var(--s-2); }
+}
+@media (prefers-reduced-motion: no-preference) { .chapter-nav__bar { transition: transform var(--m-state) var(--ease), visibility var(--m-state); } }
+/* chapter-head: the chapter's number and name above its h2, in the text face at body size; only where a chapter-nav or a
+   contents-row lists the same names (never uppercase, never mono, never on a section that is no chapter) */
+.chapter-head { display: flex; gap: var(--s-2); align-items: baseline; margin: 0 0 var(--s-3); font: 500 var(--t-body)/1.4 var(--font-text); color: var(--ink); }
+.chapter-head span { color: var(--muted); font-variant-numeric: tabular-nums; }
+/* contents-row: up to five chapter links under the hero's lead, in page order */
+.contents-row { margin-top: var(--s-5); }
+.contents-row p { margin: 0; text-align: inherit; }
+.contents-row a + a { margin-left: var(--s-2); }
+.contents-row a { display: inline-flex; margin-bottom: var(--s-2); align-items: center; gap: var(--s-2); min-height: var(--btn-h); padding: 0 var(--s-4);
+  border: 1px solid var(--line-strong); border-radius: var(--r-btn); color: var(--ink); font: 500 15px/1.2 var(--font-text); text-decoration: none; }
+.contents-row a:hover { border-color: var(--ink); }
+.contents-row a span { color: var(--muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 639px) { .contents-row a { padding: 0 var(--s-3); } }
+/* end-notes: a superscript mark on a sourced figure links to its note above the footer; the note links back */
+.note-mark { font-size: .7em; line-height: 0; vertical-align: super; }
+.note-mark a { display: inline-block; min-width: 1.6em; padding: 0 .15em; color: var(--action); text-decoration: none; font-variant-numeric: tabular-nums; }
+.end-notes { margin: 0; padding: 0; list-style: none; counter-reset: note; max-width: 62ch; }
+.end-notes li { counter-increment: note; display: grid; grid-template-columns: 2em 1fr; gap: var(--s-2); padding-block: var(--s-3);
+  border-top: 1px solid var(--line); font-size: var(--t-small); line-height: 1.5; color: var(--ink); }
+.end-notes li::before { content: counter(note); color: var(--muted); font-variant-numeric: tabular-nums; }
+.end-notes li:target { background: color-mix(in oklab, var(--action) 8%, transparent); }
+.end-notes a.note-back { display: inline-flex; align-items: center; min-height: 24px; margin-left: var(--s-2); color: var(--action); }
+/* record: one look for one named record (an id, a sum, a booking line) in every built UI of the page */
+:root { --record-bg: color-mix(in oklab, var(--action) 10%, var(--bg)); --record-ink: var(--ink); --record-line: color-mix(in oklab, var(--action) 45%, transparent); }
+.record { display: inline-flex; align-items: center; gap: var(--s-2); padding: 2px var(--s-2); border: 1px solid var(--record-line);
+  border-radius: var(--r-sm); background: var(--record-bg); color: var(--record-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.record::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--action); }
+.record--quiet { background: none; }
+/* an own section's lead sits close under its h2 (2.5.4 story proof: a builder's own section left it touching) */
+main > section.own > .wrap > h2 + .t-lead { margin-top: var(--s-4); }
+
+/* Keep the condition of the offer within one space of its action. */
+.terms, .hero .terms, .form .terms { font-size: max(16px, var(--t-body)); line-height: 1.5; color: var(--ink); margin-block: var(--s-2) 0; }
+.form > .btn-row + .terms { margin-block-start: 0; } /* The form grid already separates the handoff from its action. */
+.terms + :is(.btn,.btn-row), .form .terms + button { margin-top: var(--s-2); }
+.facts--compact { display: grid; grid-template-columns: max-content minmax(0,1fr); align-items: baseline; gap: var(--s-2) 1rem; max-width: 42rem; }
+.facts--compact > div { display: contents; }
+.facts--compact dd { margin: 0; }
+.ground-surface :is(.form,.card--boxed,.card--plan,.card.plan) { border: 1px solid var(--line-strong); background: var(--card); }
+.ground-surface .form :is(input:not([type=checkbox],[type=radio]),select,textarea) { background: var(--bg); border: 1px solid color-mix(in srgb,var(--ink) 45%,var(--bg)); color: var(--ink); }
+
+.service-notice { display: flex; align-items: center; justify-content: center; gap: var(--s-4); padding-inline: var(--gut); background: var(--surface); color: var(--ink); font-size: var(--t-body); }
+.service-notice[hidden] { display: none; }
+.service-notice button { min-width: 44px; min-height: 44px; border: 0; background: none; color: inherit; cursor: pointer; }
+:root:has(.service-notice:not([hidden])) { --nav: calc(72px + var(--notice-height,44px)); }
+@media (max-width: 639px) { :root:has(.service-notice:not([hidden])) { --nav: calc(56px + var(--notice-height,44px)); } }
+.nav:has(.service-notice) .nav__bar { height: calc(var(--nav) - var(--notice-height,0px)); }
+@media (max-width: 639px) { .facts--compact { grid-template-columns: fit-content(45%) minmax(0,1fr); } }
+
+/* Quiet page roles, including pages built before the seven-column split. */
+:root:not([data-temper="lively"], [data-temper="loud"]) .nav__link { font-size: 14px; }
+:where(:root:not([data-temper="lively"], [data-temper="loud"])) :is(:where(h1, h2, h3, h4) + p, .section-head > p, .hero-copy > .t-lead):not(:where([data-own] article *, .ui *, [data-ui] *, .app-frame *)) { color: var(--muted); }
+/* Older embedded palettes may predate the calibrated secondary ink. Y is the relative
+   luminance of the local ground; (lighter + .05) / (darker + .05) targets 8:1.
+   The D65 white point converts that luminance to a neutral reading colour. */
+@supports (color: color(from white xyz-d65 x y z)) {
+  :root:not([data-action], [data-temper="lively"], [data-temper="loud"]) :is(.hero p.hero__lead, .section-head > p, h2 + p, h3 + p):not(:where([data-own] article *, .ui *, [data-ui] *, .app-frame *)) {
+    --reading-y: clamp(0, max((y + .05) / 8 - .05, min((y + .05) * 8 - .05, (.179 - y) * 1000)), 1);
+    color: rgb(from color(from var(--bg) xyz-d65 calc(.95047 * var(--reading-y)) var(--reading-y) calc(1.08883 * var(--reading-y))) r g b);
+  }
+}
+p.terms, .card > p:is(.terms, .price, .t-stat) { color: var(--ink); }
+html[data-buttons] .btn:not([download], [data-external])::after { content: none; }
+.footer__mark { font-size: var(--t-card); }
+footer[data-wordmark="large"]:not(:has(.close__word)) .footer__mark {
+  font: var(--display-weight) clamp(48px, 6vw, 88px)/1 var(--font-display); overflow-wrap: anywhere;
+}
+:root:not([data-temper="lively"], [data-temper="loud"]) footer:not([data-wordmark="large"]) .close__word { display: none; }
+@media (min-width: 1024px) {
+  .hero-split > .hero-copy { grid-column: 1 / 8; }
+  .hero-split > .hero-visual { grid-column: 8 / -1; }
+}
+main > .section.section--pause { padding-top: var(--air-same); }
+main > section:has(+ .section--pause) { padding-bottom: var(--air-same); }
+
+html[data-action="ink"] :is(a, button, input, select, textarea, [role="button"]) {
+  --accent: var(--ink); --accent-ink: var(--bg); --action: var(--ink); --action-ink: var(--bg);
+}
+
+/* A quiet brand band uses the palette's second field. The action hue stays on controls. */
+html[data-action]:not([data-temper="lively"], [data-temper="loud"]) .ground-brand {
+  --bg: var(--p-inv-bg); --ink: var(--p-inv-ink); --muted: var(--p-inv-muted);
+  --surface: var(--p-inv-surface); --card: var(--surface);
+  --action: var(--ink); --action-ink: var(--bg);
+}
+:root:not([data-temper="lively"], [data-temper="loud"]) .checks li::before { background: var(--ink); }
+:root:not([data-temper="lively"], [data-temper="loud"]) .chapter-nav a[aria-current="true"] { border-bottom-color: var(--ink); }
+.footer__group { display: grid; align-content: start; }
+.footer__group h3 { font-size: 1em; margin-block-end: .5em; }
+.footer__group a { width: fit-content; }
+.footer__routes { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 24px; }
+@media (max-width: 639px) {
+  .footer__routes a { display: inline-flex; align-items: center; min-height: 44px; }
+}
+
+@media (min-width:1024px) {
+  .nav__links:has(.nav__highlight) { position:relative; isolation:isolate; }
+  .nav__highlight { position:absolute; z-index:-1; top:0; left:0; opacity:0; pointer-events:none; border-radius:var(--radius); background:color-mix(in srgb,var(--ink) 6%,transparent); transition:transform 150ms,opacity 120ms; }
+}
+@media (max-width:1023px) { .nav__highlight { display:none; } }
+@media (prefers-reduced-motion:reduce) { .nav__highlight { transition:none; } }
+
+.show-field { position:relative; isolation:isolate; overflow:hidden; width:100%; aspect-ratio:16/9; min-height:inherit; }
+.show-field > [data-show-field] { position:absolute; inset:0; z-index:-1; }
+
+/* Pair the button surface and ink on a colour field. */
+:root :is(.ground-inverse, .ground-brand, .ts-gradient) .btn.btn--primary { background: var(--p-inv-action); color: var(--p-inv-action-ink); border-color: transparent; }
+:root :is(.ground-inverse, .ground-brand, .ts-gradient) .btn.btn--secondary { background: var(--p-bg); color: var(--p-ink); border-color: transparent; }
+/* A gradient band is no inverse ground: its button is the pair the gradient tool chose against the band's own pixels
+   (--gradient-action: the page's action, else its inverse, else the band's ink, the first at 3:1). Without it, on a
+   dark page the page's own action: the show field is dark on every page (r8: a near-black button on a near-black band). */
+:root .ts-gradient .btn.btn--primary { background: var(--gradient-action, var(--p-inv-action)); color: var(--gradient-action-ink, var(--p-inv-action-ink)); }
+html[data-tone="dark"] .ts-gradient .btn.btn--primary { background: var(--gradient-action, var(--p-action)); color: var(--gradient-action-ink, var(--p-action-ink)); }
+/* The secondary on a gradient band has no fill of its own (the page's ground is dark on a dark page's dark band, and a
+   light slab on a light page's): its label and its outline are the band's ink, which the gradient tool holds at 4.5:1
+   or more against every pixel of the band's text zone (--gradient-ink; a band written by hand: the band's own colour). */
+:root .ts-gradient .btn.btn--secondary { background: transparent; color: var(--gradient-ink, currentColor); border-color: var(--gradient-ink, currentColor); }
+:root .ts-gradient .btn.btn--secondary:hover { background: color-mix(in oklab, var(--gradient-ink, currentColor) 14%, transparent); border-color: var(--gradient-ink, currentColor); }
+html:is([data-buttons="arrow"], [data-buttons="block"]) .ts-gradient .btn.btn--secondary { border-color: transparent; text-decoration-color: currentColor; }
+html:is([data-buttons="arrow"], [data-buttons="block"]) .ts-gradient .btn.btn--secondary:hover { background: none; border-color: transparent; }
+
+/* Two FAQ columns share the page grid, including the middle gutter. */
+.faq.faq--columns { display: grid; column-gap: var(--gutter); }
+@media (min-width: 768px) { .faq.faq--columns { grid-template-columns: repeat(2, minmax(0, 1fr)); } .faq--columns > :nth-child(2) { padding-top: 0; } }
+
+/* Sparse footer destinations share the page grid with the name and legal line. */
+@media (min-width: 768px) {
+  .footer:not([data-wordmark="large"]) .closing__links:has(> .grid .footer__routes):not(:has(.footer__group, .footer__col)) {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    align-items: baseline;
+    & > .grid { display: contents; }
+    & > .grid > :first-child { grid-column: 1 / span 3; }
+    & .footer__routes { grid-column: 4 / span 5; justify-content: start; }
+    & > .footer__legal { grid-column: 9 / -1; padding-top: 0; border-top: 0; }
+  }
+}
+
+.ts-gradient[data-text-zone="left"] .section-head--center {
+  text-align: left;
+  justify-items: start;
+  justify-content: start;
+  margin-inline: 0 auto;
+}
+.ts-gradient[data-text-zone="left"] .section-head--center :is(div, h2, p) { margin-inline: 0 auto; }

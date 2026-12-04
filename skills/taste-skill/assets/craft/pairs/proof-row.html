@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" data-radius="soft">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Craft pair: A proof row</title>
+<!-- The kit's tokens. Everything else on this page is inline: the shell first, then the pair's own styles. -->
+<link rel="stylesheet" href="../../system.css">
+<style>
+/* ---- the page around a pair (the same in every pair file) ---- */
+body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
+.craft-page { max-width: 1360px; margin: 0 auto; padding: 40px 40px 96px; font-family: var(--font-text); }
+.craft-back, .craft-file { font-size: 14px; color: var(--p-muted, #4c4c4c); margin: 0 0 32px; }
+.craft-intro { max-width: 760px; margin-bottom: 72px; }
+.craft-intro h1 { font-size: 48px; line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 16px; }
+.craft-toc { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 24px; font-size: 14px; }
+.craft-pair { margin-bottom: 24px; }
+.craft-pair + .craft-file { margin-bottom: 96px; }
+.craft-head { max-width: 760px; margin-bottom: 28px; }
+.craft-head :is(h1, h2) { font-size: 32px; line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 8px; font-weight: 600; }
+.craft-head p { font-size: 16px; line-height: 1.5; color: var(--p-muted, #4c4c4c); margin: 0; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.pair[data-layout="stack"] { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+.pair figure { margin: 0; min-width: 0; }
+.pair .stage { position: relative; overflow: hidden; border-radius: 16px; }
+.pair .stage > svg { display: block; width: 100%; height: auto; }
+.pair figcaption { font-size: 14px; line-height: 1.45; color: var(--p-muted, #4c4c4c); margin-top: 12px; max-width: 60ch; }
+.pair figcaption b { color: var(--p-ink, #111); font-weight: 600; }
+.moves { margin-top: 36px; border-top: 1px solid color-mix(in oklab, var(--p-ink, #111) 12%, transparent); padding-top: 20px; }
+.moves h3 { font-size: 16px; font-weight: 600; margin: 0 0 14px; }
+.moves ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 32px; counter-reset: move; }
+.moves li { font-size: 14px; line-height: 1.5; color: var(--p-muted, #4c4c4c); counter-increment: move; }
+.moves li b { display: block; color: var(--p-ink, #111); font-weight: 600; }
+.moves li b::before { content: counter(move) ". "; font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) {
+  .craft-page { padding: 24px 16px 64px; }
+  .pair, .moves ol { grid-template-columns: minmax(0, 1fr); }
+  .craft-intro h1 { font-size: 34px; }
+}
+</style>
+<style>
+/* ---- this pair ---- */
+[data-pair="proof-row"] .stage { font-family: var(--font-text); }
+
+/* ---------- crude ---------- */
+[data-pair="proof-row"] .crude .stage { background: #fff; color: #9aa0a6; height: 200px; display: grid; align-content: center; justify-items: center; gap: 22px; }
+[data-pair="proof-row"] .crude small { font-size: 11px; letter-spacing: .12em; }
+[data-pair="proof-row"] .crude div { display: flex; gap: 64px; font-size: 18px; font-weight: 600; }
+
+/* ---------- finished ---------- */
+[data-pair="proof-row"] .finished .stage {
+  --bg: #f1f3f5; --ink: #0e1a2b; --muted: #5a6676; --accent: #5aa9e6; --line: rgb(14 26 43 / .13);
+  height: 560px; color: var(--ink); background: var(--bg);
+}
+[data-pair="proof-row"] .pw-head { position: absolute; left: 64px; right: 64px; top: 52px; display: flex; justify-content: space-between; align-items: end; }
+[data-pair="proof-row"] .pw-head h4 { margin: 0; font-family: var(--font-display); font-size: 34px; line-height: 1.08; letter-spacing: -0.025em; font-weight: 600; max-width: 15em; }
+[data-pair="proof-row"] .pw-head p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--muted); max-width: 30ch; text-align: right; }
+/* the wall: six columns of 256 px on a 1,280 px stage, so the outer cells are cut by the frame on both sides */
+[data-pair="proof-row"] .pw-wall { position: absolute; left: -128px; top: 168px; width: 1536px; display: grid; grid-template-columns: repeat(6, 256px); grid-auto-rows: 170px; border-top: 1px solid var(--line); }
+/* HAIRLINES: the ink at 13%, never an opaque grey */
+[data-pair="proof-row"] .pw-wall > * { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); display: grid; place-items: center; box-sizing: border-box; }
+/* one ink for every mark, at 82%; every mark fits a 168 x 44 box, so they agree in optical size */
+[data-pair="proof-row"] .pw-wall svg { width: 191px; height: 50px; color: var(--ink); opacity: .82; }
+/* FOCAL POINT: two cells for the figure the names add up to */
+[data-pair="proof-row"] .pw-sum { grid-column: span 2; background: linear-gradient(135deg, #12233a, #0b1626); color: #eef3f9; justify-items: start !important; padding: 0 40px; position: relative;
+  box-shadow: 0 0 0 1px rgb(14 26 43 / .6), inset 0 1px 0 rgb(255 255 255 / .14), 0 30px 60px -18px rgb(14 26 43 / .55); border-radius: 4px; z-index: 1; margin: -9px 0 -9px -1px; }
+[data-pair="proof-row"] .pw-sum div { display: flex; align-items: center; gap: 22px; }
+[data-pair="proof-row"] .pw-sum b { font-family: var(--font-display); font-size: 104px; line-height: 1; letter-spacing: -0.05em; font-weight: 600; font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg, #fff 30%, #9fcbf0); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: 4px; }
+[data-pair="proof-row"] .pw-sum span { font-size: 16px; line-height: 1.4; color: #a9b8ca; white-space: nowrap; }
+[data-pair="proof-row"] .pw-sum span strong { color: #eef3f9; font-weight: 600; }
+/* one cell answers the question a logo wall raises: what does one of them do with it */
+[data-pair="proof-row"] .pw-case { justify-items: start !important; align-content: center; padding: 0 28px; font-size: 14px; line-height: 1.45; color: var(--muted); gap: 8px; }
+[data-pair="proof-row"] .pw-case b { color: var(--ink); font-size: 15px; }
+[data-pair="proof-row"] .pw-case i { font-style: normal; color: #1f6fb3; font-weight: 600; }
+[data-pair="proof-row"] .pw-note { position: absolute; left: 64px; bottom: 16px; font-size: 12.500px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main class="craft-page">
+  <p class="craft-back"><a href="../index.html">All pairs</a> · moves named as in <a href="../../../references/craft.md">references/craft.md</a></p>
+<article class="craft-pair" data-pair="proof-row" id="proof-row">
+  <header class="craft-head">
+    <h1>A proof row</h1>
+    <p>A port logistics tool wants to show who plans with it. The crude row is a small grey label and five names in one grey typeface. The finished wall draws a mark for each name in one ink and at one optical size, sets them in hairline cells that run off both edges, and gives two cells to the one figure the names add up to. Every name and mark here is invented for the example: a real page shows real customers, with their permission, or no wall at all.</p>
+  </header>
+  <div class="pair" data-layout="stack">
+    <figure class="crude">
+      <div class="stage">
+<small>TRUSTED BY TEAMS AT</small>
+<div><span>Nordkai</span><span>Elbe Terminal</span><span>Port Vesper</span><span>Quay Nine</span><span>Tidewater</span></div>
+      </div>
+      <figcaption><b>As built.</b> Written for this pair in the way our builders set a logo row (our test pages hold none; the skill does not invent customers): a 11 px label and five names in one 18 px grey typeface, centred in a 1,280 px row.</figcaption>
+    </figure>
+    <figure class="finished">
+      <div class="stage">
+<div class="pw-head"><h4>Nine terminals plan their week on Quaylink</h4><p>Berth, clearance and gate on one timeline, from Hamburg to Gdynia.</p></div>
+
+<!-- The wall. Every mark is drawn here, in currentColor: a sign and a name, each in its own letterform, all in one ink. -->
+<div class="pw-wall">
+  <!-- column 0 is cut by the left edge -->
+  <div><svg viewBox="0 0 168 44" aria-label="Halden Rail"><g fill="none" stroke="currentColor" stroke-width="3"><path d="M96 12h36M96 32h36"/><path d="M104 6v32M114 6v32M124 6v32" stroke-width="2"/></g><text x="142" y="29" font-family="Consolas, ui-monospace, monospace" font-size="19" font-weight="700" fill="currentColor">hr</text></svg></div>
+  <div><svg viewBox="0 0 168 44" role="img" aria-label="Nordkai"><path d="M4 36V8h7l15 18V8h7v28h-7L11 18v18z" fill="currentColor"/><path d="M4 40h29" stroke="currentColor" stroke-width="2.500"/><text x="44" y="31" font-family="'Segoe UI', system-ui, sans-serif" font-size="27" font-weight="800" letter-spacing="-1" fill="currentColor">nordkai</text></svg></div>
+  <div><svg viewBox="0 0 168 44" role="img" aria-label="Elbe Terminal"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"><path d="M4 14q6-6 12 0t12 0"/><path d="M4 23q6-6 12 0t12 0"/><path d="M4 32q6-6 12 0t12 0"/></g><text x="38" y="24" font-family="Georgia, 'Times New Roman', serif" font-size="22" fill="currentColor">Elbe</text><text x="38" y="39" font-family="Georgia, 'Times New Roman', serif" font-size="12.500" letter-spacing="2.600" fill="currentColor">TERMINAL</text></svg></div>
+  <!-- the figure: 214 calls, across nine terminals -->
+  <div class="pw-sum"><div><b>214</b><span><strong>vessel calls</strong><br>planned last week,<br>across all nine</span></div></div>
+  <div><svg viewBox="0 0 168 44" role="img" aria-label="Port Vesper"><path d="M20 3l4.500 14.500L39 22l-14.500 4.500L20 41l-4.500-14.500L1 22l14.500-4.500z" fill="currentColor"/><text x="48" y="20" font-family="'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="600" letter-spacing="4.200" fill="currentColor">PORT</text><text x="48" y="38" font-family="'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="600" letter-spacing="4.200" fill="currentColor">VESPER</text></svg></div>
+  <!-- row 2 -->
+  <div><svg viewBox="0 0 168 44" aria-label="Skagen Lines"><g fill="currentColor"><path d="M70 8h30l-5 8H65z"/><path d="M64 19h30l-5 8H59z" opacity=".65"/><path d="M58 30h30l-5 8H53z" opacity=".35"/></g><text x="106" y="29" font-family="Georgia, serif" font-style="italic" font-size="19" fill="currentColor">Skagen</text></svg></div>
+  <div><svg viewBox="0 0 168 44" role="img" aria-label="Quay Nine"><rect x="2" y="3" width="38" height="38" rx="9" fill="currentColor"/><text x="21" y="32" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="29" font-weight="700" fill="#f1f3f5">9</text><text x="50" y="30" font-family="'Segoe UI', system-ui, sans-serif" font-size="23" font-weight="300" letter-spacing=".5" fill="currentColor">Quay Nine</text></svg></div>
+  <div><svg viewBox="0 0 168 44" role="img" aria-label="Tidewater"><circle cx="21" cy="22" r="17" fill="none" stroke="currentColor" stroke-width="2.600"/><path d="M5 25q8-7 16 0t16 0" fill="none" stroke="currentColor" stroke-width="2.600"/><path d="M9 33q6-4 12 0t12 0" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/><text x="48" y="30" font-family="'Segoe UI', system-ui, sans-serif" font-size="22" font-weight="600" letter-spacing="-.4" fill="currentColor">tidewater</text></svg></div>
+  <div><svg viewBox="0 0 168 44" role="img" aria-label="Delta Gate"><path d="M22 3l20 37H2z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M22 18l9 17H13z" fill="currentColor"/><text x="52" y="30" font-family="'Segoe UI', system-ui, sans-serif" font-size="19" font-weight="700" textLength="112" lengthAdjust="spacingAndGlyphs" fill="currentColor">DELTAGATE</text></svg></div>
+  <!-- the case: what one of them does with it -->
+  <div class="pw-case"><b>Nordkai, Hamburg</b><span>31 calls a week on three berths, planned by two people.</span><i>Read how they plan →</i></div>
+  <div><svg viewBox="0 0 168 44" aria-label="Brise Shipping"><path d="M6 36L24 4v32z" fill="currentColor"/><path d="M28 36V14l14 22z" fill="currentColor" opacity=".55"/><text x="52" y="31" font-family="Georgia, serif" font-size="25" fill="currentColor">brise</text></svg></div>
+</div>
+<p class="pw-note">Invented names and marks, for the example. A real wall shows real customers, with their permission.</p>
+      </div>
+      <figcaption><b>Finished.</b> The same idea, executed with the moves below.</figcaption>
+    </figure>
+  </div>
+  <section class="moves" aria-label="The moves that made the difference">
+    <h3>The moves that made the difference</h3>
+    <ol>
+<li><b>Marks in one ink</b> Seven marks, each a drawn sign and a name in its own letterform, all in the page's ink at 82% and all drawn in a 168 by 44 box. The crude row is five names in one grey typeface: they read as a sentence, not as companies.</li>
+<li><b>Hairlines</b> The cells are divided by the ink at 13%, 1 px. The lines carry the order; no cell has a background of its own except one.</li>
+<li><b>Focal point</b> Two cells are given to the figure the names add up to: 214 at 104 px on the dark, raised 9 px above the wall. A wall without a figure asks the reader to count logos.</li>
+<li><b>Scale contrast</b> 104 px for the figure, 34 px for the heading, 14 px for the rest: seven to one.</li>
+<li><b>Crop by the frame</b> The wall is six columns of 256 px on a 1,280 px stage, so the outer cells are cut by both edges and the list reads as longer than what is shown.</li>
+<li><b>Depth by layering</b> The ground, the wall of hairlines, and the dark cell above it with a wide shadow: three layers.</li>
+    </ol>
+  </section>
+</article>
+</main>
+</body>
+</html>

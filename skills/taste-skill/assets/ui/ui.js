@@ -4,6 +4,10 @@
   A fragment is a folder next to this file: <name>/fragment.html, fragment.css, meta.json and,
   when it moves, fragment.js (export default function (root, opts) -> { destroy() }).
 
+  The fragments (FRAGMENTS below, index.json "fragments"): window, chat, cursor, notify, toggles, stat, search,
+  integrations, slider, voice, files, calendar, code, diff-review, terminal-run, doc, checklist, pipeline-board, apps.
+  data-ui="<another name>" (a page's own view) loads nothing and says so once in the console; mark your own view
+  data-ui with no name.
   Load into a placeholder (the HTML, both stylesheets and the script are fetched once):
     <div data-ui-load="calendar"></div>
     import ui from './assets/ui/ui.js'; ui.loadAll(document);
@@ -30,9 +34,7 @@
     pointer entering its card restarts it from the top; a held fragment plays while the pointer is on
     its card. ui.restart(el) restarts every fragment in el (a tab shown again).
   - A loop runs while on screen and gets a pause button (a solid 32px disc) when it starts to move:
-    in a .card beside the card's title (never over the panel, which a cropped fragment fills to its
-    corners); in [data-ui-pause-host], or a .panel/.frame outside a card, 12px in from its bottom-right
-    corner; with no panel, under the fragment. Not where the place already holds a .loop-pause. Under prefers-reduced-motion nothing
+    in its product view or media frame, inset from the corner. Each frame shares one control. Under prefers-reduced-motion nothing
     moves and no button is shown.
   - A fragment's script never writes words of its own over the page's: every state it shows comes
     from the markup (data-* beside the text it changes) or from opts.
@@ -85,6 +87,17 @@ function uniqueIds(root) {
   }
 }
 
+// the kit's fragments (index.json "fragments", one folder each). data-ui on a page's own view names nothing to load: a
+// name that is none of these loads nothing and says so once (r8: data-ui="call-clock" asked for
+// assets/ui/call-clock/fragment.css and fragment.js, two failed requests); data-ui with no name is a mark only
+export const FRAGMENTS = new Set(['window', 'chat', 'cursor', 'notify', 'toggles', 'stat', 'search', 'integrations', 'slider', 'voice', 'files', 'calendar', 'code', 'diff-review', 'terminal-run', 'doc', 'checklist', 'pipeline-board', 'apps']);
+const told = new Set();
+function known(name) {
+  if (FRAGMENTS.has(name)) return true;
+  if (name && !told.has(name)) { told.add(name); console.warn(`ui: data-ui="${name}" names no kit fragment, so nothing is loaded for it (the fragments: ${[...FRAGMENTS].join(', ')}; your own view needs data-ui with no name, or no data-ui)`); }
+  return false;
+}
+
 const mods = new Map();
 function script(name) {
   if (!mods.has(name)) mods.set(name, import(new URL(`${name}/fragment.js`, BASE).href).then(m => m.default));
@@ -94,6 +107,7 @@ function script(name) {
 /** fill el with the fragment `name` and start it; returns its controller (or null) */
 export async function load(el, name, opts = {}) {
   if (!/^[a-z0-9-]+$/.test(name)) throw new Error(`ui: bad fragment name "${name}"`);
+  if (!known(name)) return null;
   const base = new URL(`${name}/`, BASE);
   const [meta, html] = await Promise.all([
     fetchText(new URL('meta.json', base).href).then(JSON.parse),
@@ -114,13 +128,26 @@ export async function load(el, name, opts = {}) {
 export async function start(root, opts) {
   if (root.__ui) return root.__ui;
   const name = root.dataset.ui;
-  if (!/^[a-z0-9-]+$/.test(name || '')) return null;
+  if (!/^[a-z0-9-]+$/.test(name || '') || !known(name)) return null;
   if (!opts) { try { opts = root.dataset.uiOpts ? JSON.parse(root.dataset.uiOpts) : {}; } catch { opts = {}; } }
   await Promise.all([link(new URL('base.css', BASE).href), link(new URL(`${name}/fragment.css`, BASE).href)]);
   const init = await script(name).catch(() => null);
   if (!init) return null;
   root.__ui = init(root, opts) || { destroy() {} };
+  seat(root);
   return root.__ui;
+}
+
+/* a small fragment at the corner of a panel far taller than it (a 210px stack in a 400px panel) would
+   leave the panel's lower part empty: while the panel is 1.6 times its height or more it stands in the
+   panel's middle (.is-mid), still on the left inset and cut by the right edge */
+function seat(root) {
+  const at = root.closest('.at-corner');
+  if (!at || !at.matches('.stage > .at-corner:not(.to-edge)') || typeof ResizeObserver !== 'function') return;
+  const stage = at.parentElement;
+  const fit = () => at.classList.toggle('is-mid', stage.clientHeight >= 1.6 * at.offsetHeight && at.offsetHeight > 0);
+  const ro = new ResizeObserver(fit);
+  ro.observe(stage); ro.observe(at);
 }
 
 /*
@@ -132,13 +159,13 @@ export async function start(root, opts) {
 const LOOPS = '[data-ui-loop], [data-ui-cycles]';
 export function plan(root = document) {
   const doc = root.ownerDocument || root;
-  if (!doc.querySelector || !doc.querySelector('[data-ui-loop]')) return;
+  if (!doc.querySelector || !doc.querySelector('[data-ui-loop], [data-part="demo-loop"]')) return;
   const kind = doc.querySelector('meta[name="site-kind"]');
   const other = (doc.documentElement && doc.documentElement.dataset.type === 'place') || (!!kind && kind.content.trim().toLowerCase() === 'other');
   const phone = other || (typeof matchMedia === 'function' && matchMedia('(max-width: 639px)').matches);
   for (const el of root.querySelectorAll('[data-ui-load], [data-ui]')) {
     if (el.parentElement && el.parentElement.closest('[data-ui-load]')) continue;   // inside a loaded one
-    if (phone || !el.closest(LOOPS)) el.setAttribute('data-ui-still', '');
+    if (phone || el.closest('[data-part="demo-loop"]') || !el.closest(LOOPS)) el.setAttribute('data-ui-still', '');
   }
 }
 
@@ -170,31 +197,27 @@ export function hold(el) {
 const ICON_PAUSE = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="3.25" width="2.75" height="9.5" rx="0.9"/><rect x="9" y="3.25" width="2.75" height="9.5" rx="0.9"/></svg>';
 const ICON_PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.25 3.7v8.6c0 .62.68 1 1.2.66l6.5-4.3c.47-.31.47-1 0-1.32l-6.5-4.3c-.52-.34-1.2.04-1.2.66Z"/></svg>';
 const boxes = new WeakMap();
-const boxOf = root => root.closest('[data-ui-pause-host], .panel__screen, .panel, .frame') || root.parentElement;
-// a card's title: the first h3 or .card__title in the card that is not inside its panel
-const titleOf = card => [...card.querySelectorAll('h3, .card__title')].find(t => !t.closest('.panel, .frame, .ui') && t.closest('.card') === card);
+// A standalone UI fragment is itself a product view. Reject a heading, ground or whole card.
+const boxOf = root => {
+  if (root.closest('h1,h2,h3,h4,h5,h6') || root.matches('.card,.tile,[data-fx]')) return null;
+  return root.closest('[data-media-frame], .panel__screen, .panel, .frame, .hero__window, .ly-collage, figure') ||
+    root.closest('[data-ui]');
+};
 
 /**
   pausable(box, ctrl): the same pause button for anything else that moves on its own in a panel for
-  more than about 5 s (an object from assets/objects, a moving ground): ctrl needs pause() and
+  more than about 5 s (an object or a product view): ctrl needs pause() and
   resume(). One button per place, shared by every loop in it. Returns a function that removes it.
   Nothing is added under reduced motion (those hold still by themselves).
-  Where it goes, so it never covers what the panel shows (a cropped panel runs its UI into every corner):
-  - in a .card with a title: beside the title, at the right of the card's text column (the title keeps
-    44px clear for it); one button for the card;
-  - a box marked [data-ui-pause-host]: its bottom-right corner, as the page chose;
-  - a .panel or .frame outside a card: its bottom-right corner (keep that corner clear);
-  - a fragment with no panel round it: under its bottom-right corner, in 44px kept free below it.
+  Keep the button in the medium it controls. A bare fragment is its own frame.
 */
 export function pausable(box, ctl) {
+  if (box && !box.matches('.panel__screen, .panel, .frame, .hero__window, .ly-collage, figure, [data-media-frame]')) box = boxOf(box);
   if (!box || reduced()) return () => {};
-  const explicit = box.matches('[data-ui-pause-host]');
-  const card = explicit ? null : box.closest('.card');
-  const title = card ? titleOf(card) : null;
-  const key = title ? card : box;
+  const key = box;
   let p = boxes.get(key);
   if (!p) {
-    if (box.querySelector(':scope > .loop-pause') || (title && card.querySelector(':scope > .loop-pause'))) return () => {};   // the page put its own there
+    if (box.querySelector(':scope > .loop-pause')) return () => {};
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'ui-pause loop-pause';
@@ -208,35 +231,8 @@ export function pausable(box, ctl) {
     };
     btn.addEventListener('click', () => { p.paused = !p.paused; show(); p.ctls.forEach(c => (p.paused ? c.pause() : c.resume())); });
     show();
-    if (title) {
-      // beside the title: top on the title's first line, right on the text column's right edge
-      title.classList.add('ui-pause-beside');
-      btn.classList.add('ui-pause--title');
-      const place = () => {
-        const c = card.getBoundingClientRect(), t = title.getBoundingClientRect(), col = title.parentElement;
-        const cs = getComputedStyle(col), r = col.getBoundingClientRect();
-        const colRight = r.right - (parseFloat(cs.paddingRight) || 0) - (parseFloat(cs.borderRightWidth) || 0);
-        const lh = parseFloat(getComputedStyle(title).lineHeight) || 26;
-        const k = c.width / (card.offsetWidth || c.width) || 1;      // a scaled card (fit) measures in its own px
-        btn.style.top = `${Math.round((t.top - c.top) / k + (lh - 32) / 2)}px`;
-        btn.style.right = `${Math.max(8, Math.round((c.right - colRight) / k))}px`;
-      };
-      if (getComputedStyle(card).position === 'static') card.style.position = 'relative';
-      card.append(btn);
-      place();
-      const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(place) : null;
-      if (ro) { ro.observe(card); ro.observe(title); }
-      p.off = () => { if (ro) ro.disconnect(); };   // the title keeps its 44px: no reflow when the button goes
-    } else {
-      const bare = !explicit && !box.matches('.panel__screen, .panel, .frame');
-      if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
-      if (bare) {
-        // no panel round it: the fragment fills its box to every corner, so the button sits under it
-        btn.classList.add('ui-pause--below');
-        if (!box.dataset.uiPauseRoom) { box.dataset.uiPauseRoom = ''; box.style.paddingBottom = `calc(${getComputedStyle(box).paddingBottom} + 44px)`; }
-      }
-      box.append(btn);
-    }
+    if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
+    box.append(btn);
     boxes.set(key, p);
   }
   p.ctls.add(ctl);
@@ -329,7 +325,7 @@ function hostListen(host, rec) {
 export function loop(root, cycle, { still, rest = 600, rootMargin = '0px', cycles, pause = true } = {}) {
   const show = () => { if (still) still(); tidy(root); };
   const setHeld = on => root.classList.toggle('is-ui-held', on);
-  if (reduced()) {
+  if (reduced() || !boxOf(root)) {
     setHeld(true);
     show();
     const none = () => {};
@@ -552,8 +548,10 @@ const nextFrame = () => new Promise(r => requestAnimationFrame(() => r()));
 const parseJSON = s => { try { return s ? JSON.parse(s) : null; } catch { return null; } };
 // live: marked so, or holding a fragment that drives it and is not held still (a still slider never
 // moves); never under reduced motion, where no fragment moves
-const isLive = el => !reduced() && (el.hasAttribute('data-fx-live') ||
-  [...el.querySelectorAll('[data-ui-opts]')].some(f => /"drive"/.test(f.dataset.uiOpts || '') && !f.closest('[data-ui-still]')));
+const isLive = el => !reduced() && !el.matches('section, .card, .tile, .hero__bg, .hero__art') &&
+  !!el.closest('[data-media-frame], .hero__window, .app-frame, [data-ui]') &&
+  (el.hasAttribute('data-fx-live') || [...el.querySelectorAll('[data-ui-opts]')].some(f =>
+    /"drive"/.test(f.dataset.uiOpts || '') && !f.closest('[data-ui-still]')));
 // mount with a device-pixel cap of its own: fx.shader reads fx.config.maxDpr once, when it is made
 async function mountAt(fx, el, spec, dpr) {
   await fx.load(el.dataset.fx);
@@ -662,6 +660,25 @@ function queueBake(el, fx, st) {
   bakeQueue.push([el, fx, st]);
   pump();
 }
+function fitShowFrame(el) {
+  const box = el.closest('[data-media-frame]');
+  if (!box) return;
+  if (el.dataset.showFrame) {
+    const geometry = parseJSON(el.dataset.showFrame);
+    if (geometry?.radius?.length === 2 && geometry.centre?.length === 2 && geometry.sourceSize > 0) {
+      const size = geometry.sourceSize;
+      const fit = () => {
+        const w = box.clientWidth, h = box.clientHeight;
+        Object.assign(el.style, {inset:'auto',left:(geometry.centre[0]*100)+'%',top:(geometry.centre[1]*100)+'%',
+          width:size+'px',height:size+'px',borderRadius:'50%', transform:'translate(-50%,-50%) scale('+
+            (2*w*geometry.radius[0]/size)+','+(2*h*geometry.radius[1]/size)+')'});
+      };
+      fit();
+      if (typeof ResizeObserver !== 'undefined') new ResizeObserver(fit).observe(box);
+    }
+  }
+}
+
 async function liveOn(el, fx, st) {
   if (el.__fx && !el.__fx.baked) return;
   const gen = ++st.gen;
@@ -669,6 +686,19 @@ async function liveOn(el, fx, st) {
   const api = await mountAt(fx, el, groundSpec(el, fx, st.extra), 1).catch(e => { console.warn('ui: ground', e); return null; });
   if (!api) return;
   if (gen !== st.gen || !st.near) { api.destroy(); return; }
+  if (el.hasAttribute('data-show-field')) {
+    if (!st.control) {
+      const box = el.closest('[data-media-frame]');
+      st.control = {
+        pause() { st.paused = true; el.__fx?.pause(); },
+        resume() { st.paused = false; if (!reduced()) el.__fx?.resume(); }
+      };
+      st.removePause = pausable(box,st.control);
+    }
+    if (!st.paused && !reduced()) api.resume();
+    else api.pause();
+    return;
+  }
   api.pause();                    // no frame loop: it draws when shown, resized or set() by its fragment
   const set = api.set;
   api.set = next => { st.extra = { ...st.extra, ...next }; return set(next); };
@@ -703,7 +733,7 @@ export async function grounds(root, fx, { skip } = {}) {
   if (fx.config) fx.config.maxLive = Math.min(fx.config.maxLive || 3, 3);
   const els = [...root.querySelectorAll('[data-fx]')].filter(el => !(skip && skip(el)));
   if (root.matches && root.matches('[data-fx]') && !(skip && skip(root))) els.unshift(root);
-  if (!groundIO) return fx.mountAll(root);
+  if (!groundIO) { els.forEach(el => stand(el, fx)); return; }
   const seen = new Promise(r => groundWaiters.push(r));
   for (const el of els) {
     let st = grounded.get(el);
@@ -715,6 +745,22 @@ export async function grounds(root, fx, { skip } = {}) {
       continue;
     }
     st = { fx, live: isLive(el), near: false, dirty: true, queued: false, gen: 0, size: null, extra: null, tries: 0 };
+    if (el.hasAttribute('data-show-field')) {
+      fitShowFrame(el);
+      reducedQuery?.addEventListener('change', () => {
+        st.gen++;
+        unground(el);
+        st.live = isLive(el);
+        if (!st.live && st.control) {
+          st.removePause();
+          st.control = null;
+          st.paused = false;
+        }
+        st.dirty = true;
+        if (st.near && st.live) liveOn(el, fx, st);
+        else if (st.near) queueBake(el, fx, st);
+      });
+    }
     grounded.set(el, st);
     groundIO.observe(el);
     if (groundRO) groundRO.observe(el);

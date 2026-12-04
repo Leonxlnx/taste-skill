@@ -1,23 +1,38 @@
 {
+  "tempers": ["lively", "loud"],
+  "kinds": ["place", "service", "product", "tech", "software", "gaming"],
   "id": "lines-rise",
   "name": "Lines rise",
   "kind": "text",
   "fits": [
-    "section",
     "statement"
   ],
   "trigger": "enter",
   "cost": "low",
   "webgl": 0,
-  "pages": [],
-  "retired": "Not dealt: every hero now rises line by line on load (references/motion.md, The hero's entrance), so a section heading that rises the same way repeats the entrance.",
-  "look": "One section's heading rises line by line out of masks the first time it comes on screen, 90 ms between lines; its lead, link and visual fade up behind it. Once.",
+  "tones": [
+    "editorial",
+    "warm",
+    "product",
+    "tech",
+    "playful"
+  ],
+  "intensity": "quiet",
+  "look": "On a loud page a content heading rises line by line on first entry, with 90 ms between lines. The surrounding content stays readable. On an older section mount, marked parts follow the heading.",
   "reduced": "The section stands as written.",
-  "phone": "The heading and the lines after it stand as written.",
+  "phone": "The loud heading can rise once. Quiet and lively headings stay still.",
+  "phoneRuns": true,
   "maxPerPage": 1,
-  "weight": 0,
+  "weight": 0.7,
   "needs": {
     "words": "a heading of 2 to 3 lines"
+  },
+  "text": {
+    "lines": [
+      2,
+      3
+    ],
+    "sel": "h2, h1, h3"
   },
   "avoidWith": [
     "headline-arrives"
@@ -35,5 +50,6 @@
       "see": true,
       "wait": 2200
     }
-  }
+  },
+  "counts": false
 }

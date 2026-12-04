@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en" data-radius="soft">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Craft pair: A product on a photograph</title>
+<!-- The kit's tokens. Everything else on this page is inline: the shell first, then the pair's own styles. -->
+<link rel="stylesheet" href="../../system.css">
+<style>
+/* ---- the page around a pair (the same in every pair file) ---- */
+body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
+.craft-page { max-width: 1360px; margin: 0 auto; padding: 40px 40px 96px; font-family: var(--font-text); }
+.craft-back, .craft-file { font-size: 14px; color: var(--p-muted, #4c4c4c); margin: 0 0 32px; }
+.craft-intro { max-width: 760px; margin-bottom: 72px; }
+.craft-intro h1 { font-size: 48px; line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 16px; }
+.craft-toc { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 24px; font-size: 14px; }
+.craft-pair { margin-bottom: 24px; }
+.craft-pair + .craft-file { margin-bottom: 96px; }
+.craft-head { max-width: 760px; margin-bottom: 28px; }
+.craft-head :is(h1, h2) { font-size: 32px; line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 8px; font-weight: 600; }
+.craft-head p { font-size: 16px; line-height: 1.5; color: var(--p-muted, #4c4c4c); margin: 0; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.pair[data-layout="stack"] { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+.pair figure { margin: 0; min-width: 0; }
+.pair .stage { position: relative; overflow: hidden; border-radius: 16px; }
+.pair .stage > svg { display: block; width: 100%; height: auto; }
+.pair figcaption { font-size: 14px; line-height: 1.45; color: var(--p-muted, #4c4c4c); margin-top: 12px; max-width: 60ch; }
+.pair figcaption b { color: var(--p-ink, #111); font-weight: 600; }
+.moves { margin-top: 36px; border-top: 1px solid color-mix(in oklab, var(--p-ink, #111) 12%, transparent); padding-top: 20px; }
+.moves h3 { font-size: 16px; font-weight: 600; margin: 0 0 14px; }
+.moves ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 32px; counter-reset: move; }
+.moves li { font-size: 14px; line-height: 1.5; color: var(--p-muted, #4c4c4c); counter-increment: move; }
+.moves li b { display: block; color: var(--p-ink, #111); font-weight: 600; }
+.moves li b::before { content: counter(move) ". "; font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) {
+  .craft-page { padding: 24px 16px 64px; }
+  .pair, .moves ol { grid-template-columns: minmax(0, 1fr); }
+  .craft-intro h1 { font-size: 34px; }
+}
+</style>
+<style>
+/* ---- this pair ---- */
+[data-pair="photo-product"] .stage { font-family: var(--font-text); }
+
+/* ---------- crude ---------- */
+[data-pair="photo-product"] .crude .stage { background: #fff; color: #1a1a1a; padding: 40px; display: grid; grid-template-columns: 560px minmax(0, 1fr); gap: 40px; align-items: center; }
+[data-pair="photo-product"] .ppx-panel { height: 360px; background: #e9e9e7; border-radius: 12px; display: grid; place-items: center; }
+[data-pair="photo-product"] .ppx-panel img { width: 280px; height: auto; border-radius: 8px; }
+[data-pair="photo-product"] .ppx h3 { font-size: 20px; font-weight: 500; margin: 0 0 8px; }
+[data-pair="photo-product"] .ppx p { font-size: 12px; line-height: 1.5; color: #666; margin: 0 0 14px; max-width: 320px; }
+[data-pair="photo-product"] .ppx span { display: inline-block; font-size: 12px; background: #2f6b3a; color: #fff; padding: 8px 14px; border-radius: 4px; }
+
+/* ---------- finished ---------- */
+[data-pair="photo-product"] .finished .stage {
+  --bg: #170f0b; --ground: #170f0b; --paper: #f2ece1; --muted: rgb(242 236 225 / .68); --line: rgb(242 236 225 / .2); --accent: #e9b24a;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  height: 720px; background: var(--ground); color: var(--paper);
+}
+/* ONE PICTURE CARRIES IT: the photograph takes the section's full height and two thirds of its width.
+   The ground is the counter's own dark brown, and the picture fades into it on the right, so there is no box. */
+[data-pair="photo-product"] .pp-pic { position: absolute; left: 0; top: 0; width: 900px; height: 720px; margin: 0; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, #000 70%, transparent); mask-image: linear-gradient(90deg, #000 70%, transparent); }
+/* CROP FOR THE SUBJECT: the basket, not the shelf behind it: the picture is set 1080 px wide and starts at the left edge */
+[data-pair="photo-product"] .pp-pic img { position: absolute; left: 0; top: 0; max-width: none; width: 1080px; height: 720px; }
+/* LEADERS TO THE PART: a ring on the vegetable, one straight hairline, the name at its end */
+[data-pair="photo-product"] .pp-tag { position: absolute; margin: 0; font-size: 14px; line-height: 1.3; color: var(--paper); white-space: nowrap; z-index: 2; }
+[data-pair="photo-product"] .pp-tag small { display: block; font-size: 13px; color: var(--muted); }
+[data-pair="photo-product"] .pp-tag::before { content: ""; position: absolute; width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--paper); box-shadow: 0 0 0 3px rgb(23 15 11 / .35); }
+[data-pair="photo-product"] .pp-tag::after { content: ""; position: absolute; background: rgb(242 236 225 / .75); }
+/* up: the name sits above the part */
+[data-pair="photo-product"] .pp-up { padding-left: 12px; }
+[data-pair="photo-product"] .pp-up::before { left: -6px; top: calc(100% + var(--len) + 8px); }
+[data-pair="photo-product"] .pp-up::after { left: 0; top: 2px; width: 1px; height: calc(100% + var(--len) + 6px); }
+/* left: the name sits beside the part, set flush right against its line */
+[data-pair="photo-product"] .pp-left { padding-right: calc(var(--len) + 20px); text-align: right; transform: translateX(-100%); }
+[data-pair="photo-product"] .pp-left::before { right: -6px; top: 4px; }
+[data-pair="photo-product"] .pp-left::after { right: 8px; top: 10px; width: calc(var(--len) + 2px); height: 1px; }
+/* the words, in the counter's empty right third */
+[data-pair="photo-product"] .pp-copy { position: absolute; left: 872px; right: 56px; top: 72px; z-index: 2; }
+[data-pair="photo-product"] .pp-copy h3 { margin: 0 0 16px; font: 400 60px/.96 var(--font-display); letter-spacing: -0.03em; }
+[data-pair="photo-product"] .pp-copy h3 em { font-style: italic; }
+[data-pair="photo-product"] .pp-copy p { margin: 0 0 24px; font-size: 16px; line-height: 1.5; color: rgb(242 236 225 / .78); opacity: 1; }
+[data-pair="photo-product"] .pp-copy ul { list-style: none; margin: 0; padding: 0; font-size: 15px; }
+[data-pair="photo-product"] .pp-copy li { display: flex; justify-content: space-between; padding: 9px 0; border-top: 1px solid var(--line); }
+[data-pair="photo-product"] .pp-copy li span { color: var(--muted); font-variant-numeric: tabular-nums; }
+[data-pair="photo-product"] .pp-copy li.on b { font-weight: 400; color: var(--accent); }
+[data-pair="photo-product"] .pp-copy li b { font-weight: 400; }
+/* BREAK THE GRID: the price is a paper card across the picture's lower edge, in front of the counter */
+[data-pair="photo-product"] .pp-card { position: absolute; left: 592px; bottom: 44px; width: 264px; z-index: 3; background: var(--paper); color: #1d1410; border-radius: 6px; padding: 18px 20px 20px;
+  box-shadow: 0 2px 4px rgb(0 0 0 / .4), 0 24px 48px rgb(0 0 0 / .45); }
+[data-pair="photo-product"] .pp-card b { display: block; font: 400 44px/1 var(--font-display); letter-spacing: -0.02em; }
+[data-pair="photo-product"] .pp-card b small { font: 400 15px var(--font-text); letter-spacing: 0; color: #6a5d52; }
+[data-pair="photo-product"] .pp-card p { margin: 8px 0 16px; font-size: 14px; line-height: 1.4; color: #6a5d52; }
+[data-pair="photo-product"] .pp-card span { display: flex; align-items: center; justify-content: center; height: 44px; border-radius: 22px; background: #1d1410; color: var(--paper); font-size: 15px; font-weight: 600; }
+
+@media (max-width: 900px) {
+  [data-pair="photo-product"] .crude .stage { grid-template-columns: minmax(0, 1fr); padding: 16px; }
+  [data-pair="photo-product"] .finished .stage { height: auto; padding-bottom: 24px; }
+  /* THE PHONE CROP: the basket alone, 4 to 5, and the names move into the list under it */
+  [data-pair="photo-product"] .pp-pic { position: relative; width: auto; height: auto; aspect-ratio: 4 / 5; -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent); mask-image: linear-gradient(180deg, #000 78%, transparent); }
+  [data-pair="photo-product"] .pp-pic img { width: 100%; height: 100%; object-fit: cover; object-position: 36% 50%; }
+  [data-pair="photo-product"] .pp-tag { display: none; }
+  [data-pair="photo-product"] .pp-copy { position: static; padding: 0 16px; margin-top: -8px; }
+  [data-pair="photo-product"] .pp-copy h3 { font-size: 40px; }
+  [data-pair="photo-product"] .pp-card { position: static; width: auto; margin: 24px 16px 0; }
+}
+</style>
+</head>
+<body>
+<main class="craft-page">
+  <p class="craft-back"><a href="../index.html">All pairs</a> · moves named as in <a href="../../../references/craft.md">references/craft.md</a></p>
+<article class="craft-pair" data-pair="photo-product" id="photo-product">
+  <header class="craft-head">
+    <h1>A product on a photograph</h1>
+    <p>A weekly vegetable box. The crude version shows the photograph small in a large grey panel beside a line of text. The finished version lets the basket fill the section's height on its own dark counter, names three things in it on the picture, and puts the price on a card across the picture's edge.</p>
+  </header>
+  <div class="pair" data-layout="stack">
+    <figure class="crude">
+      <div class="stage">
+<div class="ppx-panel"><img src="../../layout/img/photo-m61660576.jpg" width="1280" height="853" alt="Wire basket of vegetables, shown small"></div>
+<div class="ppx"><h3>A box of vegetables, 19 euro</h3><p>Courgettes, squash and tomatoes from our own fields. Order by Thursday noon and collect on Saturday.</p><span>Order a box</span></div>
+      </div>
+      <figcaption><b>As built.</b> The order section of a café test page (round 8), rebuilt at its sizes with this shop's content: the product at 280 px in a grey panel of 560 by 360 px, a 20 px heading, 12 px text and a small button.</figcaption>
+    </figure>
+    <figure class="finished">
+      <div class="stage">
+<!-- the product on its own surface -->
+<figure class="pp-pic"><img src="../../layout/img/photo-m61660576.jpg" width="1280" height="853" alt="Copper wire basket of courgettes, yellow squash and tomatoes on a dark wooden counter"></figure>
+
+<!-- three things named where they lie -->
+<p class="pp-tag pp-up" style="left: 170px; top: 196px; --len: 118px;">Courgette<small>two, about 500 g</small></p>
+<p class="pp-tag pp-up" style="left: 468px; top: 150px; --len: 86px;">Yellow squash<small>picked on Friday</small></p>
+<p class="pp-tag pp-left" style="left: 426px; top: 628px; --len: 196px;">Tomatoes on the vine<small>400 g</small></p>
+
+<div class="pp-copy">
+  <h3>This week's <em>small</em> box.</h3>
+  <p>Seven things from our fields in Vierlande, picked the day before. Enough for two people who cook four times a week.</p>
+  <ul>
+    <li class="on"><b>Courgette</b><span>500 g</span></li>
+    <li class="on"><b>Yellow squash</b><span>2</span></li>
+    <li class="on"><b>Tomatoes on the vine</b><span>400 g</span></li>
+    <li><b>New potatoes</b><span>1 kg</span></li>
+    <li><b>Chard</b><span>1 bunch</span></li>
+    <li><b>Spring onions</b><span>1 bunch</span></li>
+    <li><b>Eggs</b><span>6</span></li>
+  </ul>
+</div>
+
+<div class="pp-card"><b>€19 <small>a week</small></b><p>Order by Thursday noon, collect on Saturday from nine.</p><span>Order the small box</span></div>
+      </div>
+      <figcaption><b>Finished.</b> The same content, composed with the moves below. Photograph: unnamed author, CC0, Wikimedia Commons.</figcaption>
+    </figure>
+  </div>
+  <section class="moves" aria-label="The moves that made the difference">
+    <h3>The moves that made the difference</h3>
+    <ol>
+<li><b>One picture carries it</b> The basket takes the section's full height, 720 px, and two thirds of its width. In the crude half it is 280 px wide in a grey panel of 560 by 360 px.</li>
+<li><b>The quiet area</b> The counter to the right of the basket is dark and empty. The ground takes its colour, the picture fades into it over 270 px, and the words sit there with no box around the photograph.</li>
+<li><b>Leaders to the part</b> Three vegetables carry a ring, one straight hairline and their name. The same three are marked in the list, so the picture and the list say one thing.</li>
+<li><b>Crop for the subject</b> The picture is placed by the basket, not by its centre: the shelf of glasses behind it is cut to a band.</li>
+<li><b>Break the grid</b> The price is a paper card across the picture's lower edge, with a tight and a wide shadow. It is the only light surface in the section.</li>
+<li><b>One focal colour</b> One yellow, taken from the squash, marks the three listed things that the picture shows.</li>
+    </ol>
+  </section>
+</article>
+</main>
+</body>
+</html>

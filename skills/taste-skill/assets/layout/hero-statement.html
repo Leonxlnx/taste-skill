@@ -16,15 +16,16 @@
 <link rel="stylesheet" href="demo.css">
 <style>
 :root {
-  --p-bg: #0d141b; --p-surface: #16202a; --p-ink: #eef1ee; --p-muted: #9aa6b0;
+  --p-bg: #0d141b; --p-surface: #16202a; --p-ink: #eef1ee; --p-muted: #b5b5b5;
   --p-accent: #7cc3db; --p-accent-ink: #0d141b; --p-action: #eef1ee; --p-action-ink: #0d141b;
-  --p-inv-bg: #f6f5f1; --p-inv-surface: #ebeae4; --p-inv-ink: #15202b; --p-inv-muted: #535e68;
+  --p-inv-bg: #f6f5f1; --p-inv-surface: #ebeae4; --p-inv-ink: #15202b; --p-inv-muted: #444444;
   --p-inv-accent: #1f6f8b; --p-inv-accent-ink: #ffffff; --p-inv-action: #15202b; --p-inv-action-ink: #f6f5f1;
   --font-display: "Newsreader", Georgia, serif; --font-text: "Hanken Grotesk", system-ui, sans-serif;
-  --display-weight: 400; --display-tracking: -0.018em; --display-tracking-xl: -0.026em; --ly-scale: 1.06;
+  --display-weight: 400; --display-tracking: -0.018em; --display-tracking-xl: -.012em; --ly-scale: 1.06;
 }
 .hero--statement .pill { margin-bottom: var(--s-6); }
-.funds { position: relative; overflow: hidden; border-radius: var(--r-lg); height: min(520px, var(--ly-fit)); display: grid; place-items: center;
+@media (min-width: 1024px) and (max-width: 1199px) { #funds.section { padding-top: var(--s-7); } }
+.funds { position: relative; overflow: hidden; border-radius: var(--r-lg); height: min(512px, var(--ly-fit)); display: grid; place-items: center;
   background: radial-gradient(70% 70% at 30% 20%, color-mix(in oklab, var(--ground-surface) 80%, white), transparent 70%), var(--ground-bg); }
 .funds .d-card { width: min(420px, calc(100% - 48px)); padding: 20px 22px; }
 .fund { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 12px 0; border-top: 1px solid rgb(0 0 0 / .07); font-size: 13.5px; }
@@ -62,7 +63,7 @@
 </header>
 
 <main id="top">
-  <section class="hero hero--statement bg-horizon" data-enter aria-labelledby="hero-h">
+  <section class="hero hero--statement bg-horizon" data-enter="still" aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text hero__in">
       <div>
         <a class="pill" href="#funds"><span>New</span><span class="muted">Gift Aid claims in two clicks</span></a>
@@ -70,12 +71,6 @@
         <p class="hero__lead">Fundbook tracks each restricted fund on its own, matches bank lines to grants and prints the year-end accounts your trustees sign. From £39 a month.</p>
         <div class="btn-row"><a class="btn btn--primary" href="#funds">Try it free for 60 days</a><a class="btn btn--secondary" href="#funds">See a sample report</a></div>
       </div>
-      <dl class="hero__facts">
-        <div><dt>Charities using it</dt><dd>2,300 in the UK</dd></div>
-        <div><dt>Funds tracked</dt><dd>41,000</dd></div>
-        <div><dt>Accounts</dt><dd>SORP and FRS 102</dd></div>
-        <div><dt>Support</dt><dd>By phone, 9:00 to 17:00</dd></div>
-      </dl>
     </div></div>
   </section>
 
@@ -83,40 +78,48 @@
     <div class="wrap grid grid--middle">
       <div class="span-5">
         <div class="section-head">
-          <h2 id="funds-h">Every fund on one page. <span class="muted">What came in, what was spent and what is left, by grant.</span></h2>
+          <h2 id="funds-h">Every fund on one page.</h2>
+          <p class="lead">What came in, what was spent and what is left, by grant.</p>
+          <p>Restricted money stays restricted: Fundbook keeps each grant's spending apart from the day it lands to the day you report it.</p>
         </div>
         <ul class="checks">
           <li>Bank lines matched to the right grant as they arrive</li>
           <li>A report for each funder in their own format</li>
           <li>Your examiner signs off in the same place</li>
+          <li>Gift Aid claims drafted from the same ledger</li>
+          <li>A warning before a grant runs out, not after</li>
+          <li>Trustees see the same numbers you do</li>
         </ul>
       </div>
       <div class="span-6 start-7">
-        <div class="funds" role="img" aria-label="A Fundbook card listing three restricted funds with what is left of each">
+        <div class="funds" role="img" aria-label="A Fundbook card listing four restricted funds and the reserves, with what is left of each">
           <div class="d-card" aria-hidden="true">
             <div class="d-card__row"><h5>Restricted funds</h5><span class="d-chip">Reconciled</span></div>
             <p>Year to 31 March 2027</p>
             <div class="fund"><b>Lottery Community Fund</b><span>£18,400 of £42,000 left</span><div class="d-bar" style="--v: 56%; --d-accent: #1f6f8b"><i></i></div></div>
             <div class="fund"><b>City Council, youth work</b><span>£6,150 of £12,500 left</span><div class="d-bar" style="--v: 51%; --d-accent: #1f6f8b"><i></i></div></div>
             <div class="fund"><b>Henley Trust, minibus</b><span>£0 of £24,000 left</span><div class="d-bar" style="--v: 100%; --d-accent: #1f6f8b"><i></i></div></div>
+            <div class="fund"><b>Arts Council, summer club</b><span>£3,900 of £9,000 left</span><div class="d-bar" style="--v: 57%; --d-accent: #1f6f8b"><i></i></div></div>
+            <div class="fund"><b>Unrestricted reserves</b><span>£11,240</span><div class="d-bar" style="--v: 30%; --d-accent: #1f6f8b"><i></i></div></div>
           </div>
         </div>
       </div>
     </div>
   </section>
-</main>
-
-<footer class="footer closing" aria-labelledby="close-h">
+<section class="section closing" data-family="closing-action" aria-labelledby="close-h">
   <div class="wrap">
     <div class="closing__cta close--type">
       <div class="section-head"><h2 id="close-h">Try it free for 60 days</h2></div>
-      <a class="btn btn--primary btn--xl btn--wide" href="#funds">Try it free for 60 days<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      <a class="btn btn--primary btn--xl btn--wide" href="#funds">Try it free for 60 days</a>
     </div>
+  </div>
+</section>
+</main>
+<footer class="footer" aria-label="Footer"><div class="wrap">
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-5">
           <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Fundbook</a>
-          <p class="footer__lede">Accounting for charities and foundations.</p>
         </div>
         <div class="span-3 start-7 footer__col"><h4>Product</h4><ul><li><a href="#funds">Funds</a></li><li><a href="#funds">Gift Aid</a></li><li><a href="#funds">Pricing</a></li></ul></div>
         <div class="span-3 footer__col"><h4>Company</h4><ul><li><a href="#funds">About</a></li><li><a href="#funds">Contact</a></li></ul></div>

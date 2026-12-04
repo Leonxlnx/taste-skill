@@ -14,12 +14,12 @@
 <link rel="stylesheet" href="layout.css">
 <style>
 :root {
-  --p-bg: #f3f4f1; --p-surface: #e7e9e4; --p-ink: #15191c; --p-muted: #566068;
+  --p-bg: #f3f4f1; --p-surface: #e7e9e4; --p-ink: #15191c; --p-muted: #434343;
   --p-accent: #2f6150; --p-accent-ink: #ffffff; --p-action: #15191c; --p-action-ink: #f3f4f1;
   --p-inv-bg: #15191c; --p-inv-surface: #1f2428; --p-inv-ink: #f3f4f1; --p-inv-muted: #a9b1b7;
   --p-inv-accent: #8cc0a8; --p-inv-accent-ink: #15191c; --p-inv-action: #f3f4f1; --p-inv-action-ink: #15191c;
   --font-display: "EB Garamond", Georgia, serif; --font-text: "Jost", system-ui, sans-serif;
-  --display-weight: 400; --display-tracking: -0.012em; --display-tracking-xl: -0.02em; --ly-scale: 1.12; --t-body: 17px;
+  --display-weight: 400; --display-tracking: -0.012em; --display-tracking-xl: -.012em; --ly-scale: 1.12; --t-body: 17px;
 }
 .way__photo { position: relative; overflow: hidden; border-radius: var(--r-lg); height: min(600px, var(--ly-fit)); }
 .way__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
@@ -56,7 +56,7 @@
 </header>
 
 <main id="top">
-  <section class="hero hero--photo" data-enter data-calm="left" aria-labelledby="hero-h">
+  <section class="hero hero--photo" data-enter="still" data-calm="left" aria-labelledby="hero-h">
     <img class="hero__bg" src="img/photo-465.jpg" alt="A dark rocky peak rising out of thick white cloud" style="--ly-pos: 50% 50%; --ly-pos-phone: 80% 50%" fetchpriority="high">
     <div class="wrap"><div class="hero-text">
       <div class="hero__text">
@@ -91,19 +91,20 @@
       </div>
     </div>
   </section>
-</main>
-
-<footer class="footer closing" id="book" aria-labelledby="close-h">
+<section class="section closing" data-family="closing-action" id="book" aria-labelledby="close-h">
   <div class="wrap">
     <div class="closing__cta close--type">
       <div class="section-head"><h2 id="close-h">Book a guide</h2></div>
-      <a class="btn btn--primary btn--xl" href="#book">Book a guide<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      <a class="btn btn--primary btn--xl" href="#book">Book a guide</a>
     </div>
+  </div>
+</section>
+</main>
+<footer class="footer" aria-label="Footer"><div class="wrap">
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-5">
           <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Alva Guides</a>
-          <p class="footer__lede">Book by email from 1 March. We answer within two days.</p>
         </div>
         <div class="span-3 start-7 footer__col"><h4>Book</h4><ul><li><a href="mailto:book@alva-guides.example">Write to us</a></li><li><a href="#book">Prices</a></li></ul></div>
         <div class="span-3 footer__col"><h4>Season</h4><ul><li>20 June to 10 October</li><li>Ski tours from March on request</li></ul></div>

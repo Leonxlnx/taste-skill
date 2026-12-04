@@ -10,12 +10,10 @@
   script from file://, so a page opened that way shows its kit, effects and diagrams empty. Never port 3000.
   --root serves from that folder instead (a built site whose links start at its root, /style.css).
 
-  Section tiles: at 1440 and at a phone width (under 600) it first shoots one screen
-  per top-level section (the children of main, a body > section, a closing footer, the footer), starting at the
-  section's top with the fixed header over it as a visitor sees it (check CK-16: a judge tile at k x 900 at 1440x900, k x 844 at 390x844: one screen is exactly that tall, as consistency.mjs section-height measures it), every
-  whole screen after it, and a last screen with its bottom on the section's bottom when the section is taller than one
-  screen. A section whose top the page cannot scroll to (the last short one) is cut out of the last screen, so its tile
-  shows it alone. That is the judge's tile: one section per tile, never the next one peeking in. They go to --tiles,
+  At 1440 and phone widths below 600, save a JPG for each visible section of the page. The hero
+  includes its navigation. Later tiles scroll content below the fixed header and crop at the section
+  boundary; a short section makes a short tile. Larger sections get a tile for each screen of
+  content, including their last visible part. They go to --tiles,
   else tiles/ beside --out, as desktop-sec-NN-a.jpg (-b, -c in order down the section) or mobile-sec-NN-a.jpg, with
   sections.json (each section's top, its height in screens, its tiles; both views of one page kept, whatever port
   served it). Each tile waits for the screen to settle (fonts
@@ -49,13 +47,15 @@
   screen is as tall as consistency.mjs takes it: 1440x900, 1024x768, a tablet upright (820x1180,
   768x1024) and a phone (390x844), so a hero sized to the screen is shot as that device shows it.
 */
+import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import zlib from 'node:zlib';
-import { spawn, execFileSync } from 'node:child_process';
-import http from 'node:http';
 import { fileURLToPath } from 'node:url';
+import { startChrome, CPU_GL } from './lib/browser.mjs';
+import { createStaticServer, listenLocal, pageRoot } from './lib/serve.mjs';
+import { writeFile, ensureDir } from './lib/files.mjs';
 
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf('--' + k); return i < 0 ? d : (args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : true); };
@@ -83,42 +83,20 @@ if (!target || target === true || !out || out === true || rootArg === true) {
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 /* ---------------------------------------------------------------- a local file is served over http (port 5300-5399) */
-const MIME = { '.html': 'text/html; charset=utf-8', '.htm': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.avif': 'image/avif', '.gif': 'image/gif', '.ico': 'image/x-icon', '.woff': 'font/woff', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.otf': 'font/otf', '.mp4': 'video/mp4', '.webm': 'video/webm', '.txt': 'text/plain; charset=utf-8', '.glsl': 'text/plain; charset=utf-8', '.frag': 'text/plain; charset=utf-8', '.vert': 'text/plain; charset=utf-8' };
+// lib/serve.mjs: 127.0.0.1 only, GET and HEAD, nothing outside the served folder (links and junctions followed first)
 let url = String(target), server = null;
 if (!/^https?:\/\//i.test(url)) {
   // a file: URL keeps its leading slash on Linux and macOS (file:///home/x is /home/x)
   let file = path.resolve(/^file:/i.test(url) ? fileURLToPath(url) : url);
   if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
   if (!fs.existsSync(file)) { console.error('shoot: no such file: ' + file); process.exit(1); }
-  // served from high enough that the page's ../ references resolve
-  const ups = Math.max(0, ...[...fs.readFileSync(file, 'utf8').matchAll(/(?:(?:src|href)\s*=\s*|\bfrom\s*|\bimport\s*\(?\s*|url\(\s*)["']?((?:\.\.\/)+)/g)].map((m) => m[1].length / 3));
-  let root = path.dirname(file); for (let i = 0; i < ups; i++) root = path.dirname(root);
+  // served from high enough that the page's ../ references resolve, never above its project (lib/serve.mjs pageRoot)
+  let root = pageRoot(file);
   if (rootArg) { root = path.resolve(rootArg); const rel = path.relative(root, file); if (rel.split(path.sep)[0] === '..' || path.isAbsolute(rel)) { console.error(`shoot: the page is not inside --root ${root}: ${file}`); process.exit(2); } }
-  server = http.createServer((req, res) => {
-    try {
-      let f = path.resolve(path.join(root, decodeURIComponent(new URL(req.url, 'http://x').pathname)));
-      if (f !== root && !f.startsWith(root + path.sep)) { res.writeHead(403); return res.end(); }
-      if (fs.statSync(f).isDirectory()) f = path.join(f, 'index.html');
-      res.writeHead(200, { 'content-type': MIME[path.extname(f).toLowerCase()] || 'application/octet-stream', 'content-length': fs.statSync(f).size, 'cache-control': 'no-store' });
-      fs.createReadStream(f).pipe(res);
-    } catch { res.writeHead(404); res.end('not found'); }
-  });
+  server = createStaticServer(root, { page: file });
   const from = Number(opt('port', 5300)), to = from >= 5300 && from <= 5399 ? 5399 : from + 9;
-  const port = await new Promise((res, rej) => {
-    let p = from;
-    const next = () => { if (p > to) return rej(new Error(`no free port in ${from}-${to}`)); server.once('error', () => { p++; next(); }); server.listen(p, '127.0.0.1', () => { server.removeAllListeners('error'); res(p); }); };
-    next();
-  }).catch((e) => { console.error('shoot: ' + e.message); process.exit(1); });
+  const port = await listenLocal(server, from, to).catch((e) => { console.error('shoot: ' + e.message); process.exit(1); });
   url = `http://127.0.0.1:${port}/${path.relative(root, file).split(path.sep).map(encodeURIComponent).join('/')}`;
-}
-
-function findChrome() {
-  const local = process.env.LOCALAPPDATA ? path.join(process.env.LOCALAPPDATA, 'Google/Chrome/Application/chrome.exe') : null;
-  const c = [process.env.CHROME_PATH, 'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe', local,
-    'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium'];
-  const f = c.find(p => p && fs.existsSync(p));
-  if (!f) throw new Error('no Chrome found (set CHROME_PATH)');
-  return f;
 }
 
 /* ---------------------------------------------------------------- PNG (8-bit RGB/RGBA, no interlace) */
@@ -206,6 +184,9 @@ function sectionsProbe(o) {
   const sections = secs.map((e) => {
     const r = e.getBoundingClientRect();
     const row = { tag: e.tagName.toLowerCase(), id: e.id || '', cls: typeof e.className === 'string' ? e.className.slice(0, 60) : '', top: Math.round(r.top + scrollY), h: Math.round(r.height) };
+    if (e.matches('.is-live[data-moment="pinned-chapters"],.is-live[data-moment="photo-chapters"]')) {
+      row.chapters = e.querySelectorAll('.mo-pc__step, .mo-ph__ch').length;
+    }
     if (o && o.full) Object.assign(row, { sel: sel(e), text: label(e.querySelector('h1, h2, h3') || e), foot: e.tagName === 'FOOTER' || e.getAttribute('role') === 'contentinfo', held: held(e) });
     return row;
   });
@@ -251,8 +232,7 @@ async function tilesOf(page, outDir, o) {
   const W = o.width || (await page.eval('innerWidth'));
   const view = o.view || (W < 600 ? 'mobile' : W === 1440 ? 'desktop' : null);
   if (!view) return null;
-  const out = path.resolve(outDir);
-  fs.mkdirSync(out, { recursive: true });
+  const out = ensureDir(path.resolve(outDir));
   for (const f of fs.readdirSync(out)) if (new RegExp(`^${view}-sec-\\d{2,}-[a-z]\\.jpg$`).test(f)) fs.rmSync(path.join(out, f), { force: true });
   // one pass down the page so lazy images and load-on-view content arrive, then back to the top
   // one screen is exactly o.height (900 at 1440x900, 844 at 390x844: the unit consistency.mjs section-height measures in); a
@@ -272,18 +252,24 @@ async function tilesOf(page, outDir, o) {
   const sections = [];
   for (const [i, s] of info.sections.entries()) {
     const nn = String(i + 1).padStart(2, '0');
-    // the judge's tile (check CK-16, 1H/2H sections on the screen grid): the screen starting at the section's top, the
-    // fixed header over its top padding as a visitor sees it; a section taller than one screen also gets the screen
-    // ending at its bottom, and every whole screen between (a three-screen section gets three tiles). A section the page
-    // cannot scroll to the top of (the last short one: its top is past the max scroll) is cut out of the last screen, so
-    // its tile shows that section alone, never mostly the one before it
-    // (consistency.mjs section-height: one screen is H +/- 2px, two screens 2H +/- 2px)
+    // Content can be shorter than a screen. Leave room for the fixed navigation
+    // while scrolling, then capture only this section's visible pixels.
+    const header = i === 0 ? 0 : info.navH;
+    const available = info.H - header;
     const want = [s.top];
-    for (let y = s.top + info.H; y < s.top + s.h - info.H - 2; y += info.H) want.push(y);
-    if (s.h > info.H + 2) want.push(s.top + s.h - info.H);
+    if (s.chapters >= 2 && s.h > info.H) {
+      // One stable view of each live chapter. A viewport-sized jump can skip the middle state.
+      const runway = s.h - info.H;
+      for (let chapter = 1; chapter < s.chapters; chapter++) {
+        want.push(s.top + header + Math.round(runway * (chapter + 0.5) / s.chapters));
+      }
+    } else {
+      for (let y = s.top + available; y < s.top + s.h - available - 2; y += available) want.push(y);
+      if (s.h > available + 2) want.push(s.top + s.h - available);
+    }
     const tiles = [];
     for (const [k, y0] of want.slice(0, 8).entries()) {
-      const y = Math.min(maxY, Math.max(0, y0));
+      const y = Math.min(maxY, Math.max(0, y0 - header));
       await page.eval(call(jumpTo, y));
       const at = await page.eval('Math.round(scrollY)');
       await page.eval(call(settleProbe, { max: 6000, tail: 800 }));
@@ -291,10 +277,11 @@ async function tilesOf(page, outDir, o) {
       // clip in page coordinates: from the section's top (or the screen's) to the screen's bottom or the section's end
       const cut = y0 > at + 1 ? Math.round(y0 - at) : 0;
       const clipH = Math.min(info.H - cut, Math.max(1, s.top + s.h - (at + cut)));
-      const shot = cut > 0 ? { format: 'jpeg', quality: 78, clip: { x: 0, y: at + cut, width: info.vw, height: clipH, scale: 1 } } : { format: 'jpeg', quality: 78 };
+      const cropped = cut > 0 || clipH < info.H;
+      const shot = cropped ? { format: 'jpeg', quality: 78, clip: { x: 0, y: at + cut, width: info.vw, height: clipH, scale: 1 } } : { format: 'jpeg', quality: 78 };
       const { data } = await page.send('Page.captureScreenshot', shot);
-      fs.writeFileSync(path.join(out, file), Buffer.from(data, 'base64'));
-      tiles.push(cut > 0 ? { file, scrollY: at, cutTop: cut, height: clipH } : { file, scrollY: at });
+      writeFile(path.join(out, file), Buffer.from(data, 'base64'));
+      tiles.push(cropped ? { file, scrollY: at, cutTop: cut, height: clipH } : { file, scrollY: at });
     }
     sections.push({ n: i + 1, ...s, hScreens: Math.round((s.h / info.H) * 100) / 100, offGrid: Math.round(((s.h / info.H) % 1) * info.H), tiles });
   }
@@ -309,32 +296,26 @@ async function tilesOf(page, outDir, o) {
   report.url = url;
   report.at = new Date().toISOString();
   report.views[view] = { width: W, height: info.H, navH: info.navH, scrollHeight: info.scrollHeight, screens: Math.round((info.scrollHeight / info.H) * 100) / 100, sections, consoleErrors: (o.logs || []).slice(0, 10) };
-  fs.writeFileSync(jf, JSON.stringify(report, null, 1));
+  writeFile(jf, JSON.stringify(report, null, 1));
   const v = report.views[view];
   return { view, ...v, line: `${view}: ${v.sections.length} sections, ${v.screens} screens, navH ${v.navH}, tiles ${v.sections.reduce((a, s) => a + s.tiles.length, 0)}; heights ${v.sections.map((s) => s.hScreens).join(' ')}` };
 }
 /* ---------------------------------------------------------------- Chrome */
+// --profile is the folder the run's profile goes in: a fresh folder for this run, removed when Chrome closes
+// (lib/browser.mjs). Chrome talks over a pipe to this process only (--remote-debugging-pipe): no debugging port is opened
 const profile = inProject(profileArg, 'shoot');
-fs.mkdirSync(profile, { recursive: true });
-const portFile = path.join(profile, 'DevToolsActivePort');
-try { fs.rmSync(portFile); } catch { /* none */ }
-const child = spawn(findChrome(), ['--headless=new', `--user-data-dir=${profile}`, '--remote-debugging-port=0', '--no-first-run',
-  '--no-default-browser-check', '--disable-extensions', '--hide-scrollbars', '--mute-audio', '--disable-gpu', '--use-angle=swiftshader', '--enable-unsafe-swiftshader',
-  `--window-size=${W},${VH}`, 'about:blank'], { stdio: 'ignore', windowsHide: true });
-const kill = () => { if (child.exitCode != null) return; try { execFileSync('taskkill', ['/PID', String(child.pid), '/T', '/F'], { stdio: 'ignore' }); } catch { try { child.kill(); } catch { /* gone */ } } };
+let chrome;
+try { chrome = startChrome({ base: profile, args: ['--disable-extensions', '--hide-scrollbars', '--mute-audio', ...CPU_GL, `--window-size=${W},${VH}`] }); }
+catch (e) { console.error('shoot: ' + e.message); server?.close(); process.exit(1); }
+const kill = () => chrome.kill();
 const noTiles = !!opt('no-tiles'), tilesDir = opt('tiles', null);
 const guard = setTimeout(() => { console.error('shoot: timed out'); kill(); process.exit(2); }, noTiles ? 300000 : 480000); // screens wait for their pictures and effects: a long page needs the time
 
 try {
-  let port = null;
-  for (let i = 0; i < 150 && !port; i++) { await sleep(100); try { port = parseInt(fs.readFileSync(portFile, 'utf8'), 10) || null; } catch { /* not yet */ } }
-  if (!port) throw new Error('Chrome did not start');
-  const ver = await (await fetch(`http://127.0.0.1:${port}/json/version`)).json();
-  const ws = new WebSocket(ver.webSocketDebuggerUrl);
-  await new Promise((r, j) => { ws.addEventListener('open', r, { once: true }); ws.addEventListener('error', j, { once: true }); });
-  let id = 0; const pend = new Map(), subs = [], logs = [];
-  ws.addEventListener('message', e => { const m = JSON.parse(e.data); if (m.id && pend.has(m.id)) { pend.get(m.id)(m); pend.delete(m.id); } else subs.forEach(f => f(m)); });
-  const send = (method, params = {}, sessionId) => new Promise(r => { const i = ++id; pend.set(i, r); ws.send(JSON.stringify({ id: i, method, params, sessionId })); });
+  await chrome.ready;
+  const subs = [], logs = [];
+  chrome.on(m => subs.forEach(f => f(m)));
+  const send = chrome.send;
   const { result: { targetId } } = await send('Target.createTarget', { url: 'about:blank' });
   const { result: { sessionId } } = await send('Target.attachToTarget', { targetId, flatten: true });
   const S = async (m, p) => { const r = await send(m, p, sessionId); if (r.error) throw new Error(`${m}: ${r.error.message}`); return r.result; };
@@ -468,8 +449,7 @@ try {
   }
   // rows that could not be reached are drawn as a hatched band, never left transparent
   for (const [a, b] of gaps) for (let yy = a; yy < Math.min(b, HI); yy++) for (let x = 0; x < W; x++) { const o = (yy * W + x) * 4, on = ((x + yy) >> 4) & 1; px[o] = on ? 230 : 200; px[o + 1] = on ? 60 : 40; px[o + 2] = on ? 60 : 40; px[o + 3] = 255; }
-  fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
-  fs.writeFileSync(out, encodePNG(W, HI, px));
+  writeFile(out, encodePNG(W, HI, px));
   console.log(`saved ${out} (${W}x${HI}, ${shots.length} screens)${overflowX ? '\nWARNING: the page scrolls sideways at this width' : ''}${gaps.length ? `\nWARNING: rows ${gaps.map(([a, b]) => `${a}-${b}`).join(', ')} could not be scrolled to (drawn hatched red)` : ''}${slow.size ? `\nWARNING: still loading 3 s after they came on screen (their frames may show empty): ${[...slow].join(', ')}` : ''}${ghosts.size ? `\nWARNING: loaded but invisible on screen (under 0.1 opacity or hidden: their frames show only the ground): ${[...ghosts].join(', ')}` : ''}${cut ? `\nWARNING: the page is ${cut}px tall and the picture stops at ${CAP}px: its end (the closing call, the footer) is not in it` : ''}${tileLine}`);
   if (logs.length) console.log(logs.slice(0, 8).join('\n'));
 } catch (e) {
@@ -477,7 +457,6 @@ try {
   process.exitCode = 1;
 } finally {
   clearTimeout(guard);
-  await sleep(400);
-  kill();
+  await chrome.close();
   server?.close();
 }

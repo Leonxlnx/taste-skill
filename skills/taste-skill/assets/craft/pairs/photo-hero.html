@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en" data-radius="soft">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Craft pair: A photograph hero for a place</title>
+<!-- The kit's tokens. Everything else on this page is inline: the shell first, then the pair's own styles. -->
+<link rel="stylesheet" href="../../system.css">
+<style>
+/* ---- the page around a pair (the same in every pair file) ---- */
+body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
+.craft-page { max-width: 1360px; margin: 0 auto; padding: 40px 40px 96px; font-family: var(--font-text); }
+.craft-back, .craft-file { font-size: 14px; color: var(--p-muted, #4c4c4c); margin: 0 0 32px; }
+.craft-intro { max-width: 760px; margin-bottom: 72px; }
+.craft-intro h1 { font-size: 48px; line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 16px; }
+.craft-toc { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 24px; font-size: 14px; }
+.craft-pair { margin-bottom: 24px; }
+.craft-pair + .craft-file { margin-bottom: 96px; }
+.craft-head { max-width: 760px; margin-bottom: 28px; }
+.craft-head :is(h1, h2) { font-size: 32px; line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 8px; font-weight: 600; }
+.craft-head p { font-size: 16px; line-height: 1.5; color: var(--p-muted, #4c4c4c); margin: 0; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.pair[data-layout="stack"] { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+.pair figure { margin: 0; min-width: 0; }
+.pair .stage { position: relative; overflow: hidden; border-radius: 16px; }
+.pair .stage > svg { display: block; width: 100%; height: auto; }
+.pair figcaption { font-size: 14px; line-height: 1.45; color: var(--p-muted, #4c4c4c); margin-top: 12px; max-width: 60ch; }
+.pair figcaption b { color: var(--p-ink, #111); font-weight: 600; }
+.moves { margin-top: 36px; border-top: 1px solid color-mix(in oklab, var(--p-ink, #111) 12%, transparent); padding-top: 20px; }
+.moves h3 { font-size: 16px; font-weight: 600; margin: 0 0 14px; }
+.moves ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 32px; counter-reset: move; }
+.moves li { font-size: 14px; line-height: 1.5; color: var(--p-muted, #4c4c4c); counter-increment: move; }
+.moves li b { display: block; color: var(--p-ink, #111); font-weight: 600; }
+.moves li b::before { content: counter(move) ". "; font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) {
+  .craft-page { padding: 24px 16px 64px; }
+  .pair, .moves ol { grid-template-columns: minmax(0, 1fr); }
+  .craft-intro h1 { font-size: 34px; }
+}
+</style>
+<style>
+/* ---- this pair ---- */
+[data-pair="photo-hero"] .stage { font-family: var(--font-text); }
+
+/* ---------- crude ---------- */
+[data-pair="photo-hero"] .crude .stage { background: #fff; color: #1a1a1a; height: 500px; }
+[data-pair="photo-hero"] .phx-nav { display: flex; justify-content: space-between; align-items: center; height: 44px; padding: 0 32px; font-size: 12px; color: #555; }
+[data-pair="photo-hero"] .phx-nav b { color: #1a1a1a; }
+[data-pair="photo-hero"] .phx-nav i { font-style: normal; background: #1456a8; color: #fff; padding: 6px 12px; border-radius: 4px; }
+[data-pair="photo-hero"] .phx-strip { display: block; width: 100%; height: 200px; object-fit: cover; }
+[data-pair="photo-hero"] .phx-copy { padding: 28px 32px; }
+[data-pair="photo-hero"] .phx-copy h3 { font-size: 44px; line-height: 1.1; margin: 0 0 8px; font-weight: 500; letter-spacing: -0.02em; }
+[data-pair="photo-hero"] .phx-copy h4 { font-size: 20px; margin: 0 0 10px; font-weight: 500; }
+[data-pair="photo-hero"] .phx-copy p { font-size: 12px; line-height: 1.5; margin: 0 0 16px; color: #555; max-width: 300px; }
+[data-pair="photo-hero"] .phx-copy span { display: inline-block; font-size: 12px; background: #1456a8; color: #fff; padding: 8px 14px; border-radius: 4px; }
+
+/* ---------- finished ---------- */
+[data-pair="photo-hero"] .finished .stage {
+  --paper: #f3efe6; --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  height: 720px; background: #1b1512; color: var(--paper);
+}
+/* ONE PICTURE CARRIES IT: the photograph is the section, edge to edge. Nothing sits beside it. */
+[data-pair="photo-hero"] .ph-pic, [data-pair="photo-hero"] .ph-pic img { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* CROP FOR THE SUBJECT: the subject is the water between the two slopes. The 16 to 9 frame keeps the photograph's
+   full height and trims a twelfth of its width, so both slopes, the water and the cloud above it all stay. */
+[data-pair="photo-hero"] .ph-pic img { object-fit: cover; object-position: 50% 50%; }
+/* SCRIM ONLY WHERE NEEDED: 150 px under the navigation, where white text crosses bright cloud. The headline needs none. */
+[data-pair="photo-hero"] .ph-pic::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 150px; background: linear-gradient(180deg, rgb(16 12 10 / .5), rgb(16 12 10 / 0)); }
+[data-pair="photo-hero"] .ph-nav { position: absolute; left: 56px; right: 56px; top: 34px; display: flex; align-items: center; gap: 36px; font-size: 15px; z-index: 2; }
+[data-pair="photo-hero"] .ph-nav b { font: 400 26px/1 var(--font-display); letter-spacing: -0.01em; margin-right: auto; }
+[data-pair="photo-hero"] .ph-nav u { display: none; text-decoration: none; font-size: 15px; }
+[data-pair="photo-hero"] .ph-nav i { font-style: normal; height: 40px; padding: 0 20px; border-radius: 20px; display: inline-flex; align-items: center; background: var(--paper); color: #1b1512; font-weight: 600; }
+/* THE QUIET AREA: the near slope on the left is dark and has no detail. The sentence sits on it, 96 px in paper white. */
+[data-pair="photo-hero"] .ph-line { position: absolute; left: 56px; bottom: 152px; margin: 0; z-index: 2; font: 400 84px/.94 var(--font-display); letter-spacing: -0.035em; text-indent: -4px; }
+[data-pair="photo-hero"] .ph-line span { display: block; white-space: nowrap; }
+[data-pair="photo-hero"] .ph-line em { font-style: italic; }
+[data-pair="photo-hero"] .ph-copy { position: absolute; left: 56px; bottom: 56px; z-index: 2; display: flex; align-items: center; gap: 28px; }
+[data-pair="photo-hero"] .ph-copy p { margin: 0; width: 330px; font-size: 16px; line-height: 1.45; color: rgb(243 239 230 / .86); }
+[data-pair="photo-hero"] .ph-btn { height: 48px; padding: 0 24px; border-radius: 24px; display: inline-flex; align-items: center; background: var(--paper); color: #1b1512; font-size: 15px; font-weight: 600; white-space: nowrap; }
+/* the facts of the stay on the far slope, on hairlines in the paper white */
+[data-pair="photo-hero"] .ph-facts { position: absolute; right: 56px; bottom: 56px; z-index: 2; margin: 0; display: grid; grid-template-columns: repeat(3, auto); font-size: 14px; color: rgb(243 239 230 / .8); }
+[data-pair="photo-hero"] .ph-facts div { padding: 0 22px; border-left: 1px solid rgb(243 239 230 / .28); }
+[data-pair="photo-hero"] .ph-facts div:last-child { padding-right: 0; }
+[data-pair="photo-hero"] .ph-facts dt { font: 400 26px/1.1 var(--font-display); color: var(--paper); margin-bottom: 4px; }
+[data-pair="photo-hero"] .ph-facts dd { margin: 0; }
+
+/* THE PHONE CROP: under 700 px the frame is 3 to 4, the source is the 1200 px file, and the position moves to keep
+   the water in view. There the quiet areas are the sky and the valley floor: the sentence moves up into the sky on a
+   longer scrim, the paragraph and the button stay on the floor, and the water lies free between them. */
+@media (max-width: 700px) {
+  [data-pair="photo-hero"] .finished .stage { height: auto; aspect-ratio: 3 / 4; }
+  [data-pair="photo-hero"] .ph-pic img { object-position: 36% 50%; }
+  [data-pair="photo-hero"] .ph-pic::after { height: 46%; background: linear-gradient(180deg, rgb(16 12 10 / .56), rgb(16 12 10 / .3) 62%, rgb(16 12 10 / 0)); }
+  [data-pair="photo-hero"] .ph-nav { left: 20px; right: 20px; top: 18px; gap: 0; }
+  [data-pair="photo-hero"] .ph-nav span { display: none; }
+  [data-pair="photo-hero"] .ph-nav b { font-size: 22px; }
+  [data-pair="photo-hero"] .ph-nav i { display: none; }
+  [data-pair="photo-hero"] .ph-nav u { display: block; }
+  [data-pair="photo-hero"] .ph-line { left: 20px; top: 76px; bottom: auto; font-size: 44px; text-indent: -2px; }
+  [data-pair="photo-hero"] .ph-copy { left: 20px; right: 20px; bottom: 22px; gap: 14px; }
+  [data-pair="photo-hero"] .ph-copy p { width: auto; font-size: 14px; }
+  [data-pair="photo-hero"] .ph-btn { height: 42px; padding: 0 18px; font-size: 14px; }
+  [data-pair="photo-hero"] .ph-facts { display: none; }
+  [data-pair="photo-hero"] .crude .stage { height: 420px; }
+  [data-pair="photo-hero"] .phx-nav span { display: none; }
+  [data-pair="photo-hero"] .phx-copy h3 { font-size: 32px; }
+}
+</style>
+</head>
+<body>
+<main class="craft-page">
+  <p class="craft-back"><a href="../index.html">All pairs</a> · moves named as in <a href="../../../references/craft.md">references/craft.md</a></p>
+<article class="craft-pair" data-pair="photo-hero" id="photo-hero">
+  <header class="craft-head">
+    <h1>A photograph hero for a place</h1>
+    <p>A guesthouse of six rooms at the end of a valley. The crude version runs a strip of the photograph across the top and sets the name under it. The finished version lets one picture carry the first screen, sets the sentence into the picture's dark slope and gives the phone its own crop.</p>
+  </header>
+  <div class="pair" data-layout="stack">
+    <figure class="crude">
+      <div class="stage">
+<div class="phx-nav"><span>Rooms</span><span>The valley</span><span>Getting here</span><b>Hvilft Guesthouse</b><i>Check dates</i></div>
+<img class="phx-strip" src="../../photos/img/m111881197-1200.webp" width="1200" height="618" alt="Valley running down to a grey fjord, cut to a strip">
+<div class="phx-copy"><h3>Hvilft Guesthouse</h3><h4>Six rooms at the end of the valley.</h4><p>A guesthouse in the Westfjords of Iceland. Open from May to September. Breakfast from seven.</p><span>Check dates</span></div>
+      </div>
+      <figcaption><b>As built.</b> The hero of a café test page (round 8), rebuilt at its sizes with this place's content: a strip of the photograph 200 px tall cut through its middle, the name at 44 px under it, a 12 px paragraph and a blue button on white.</figcaption>
+    </figure>
+    <figure class="finished">
+      <div class="stage">
+<!-- the picture: one photograph, two files, two crops -->
+<picture class="ph-pic">
+  <source media="(max-width: 700px)" srcset="../../photos/img/m111881197-1200.webp 1x, ../../photos/img/m111881197-2400.webp 2x">
+  <img src="../../photos/img/m111881197-2400.webp" width="2400" height="1234" alt="View down a valley of rust and moss slopes to a grey fjord under low cloud">
+</picture>
+
+<div class="ph-nav"><b>Hvilft</b><span>Rooms</span><span>The valley</span><span>Getting here</span><i>Check dates</i><u>Menu</u></div>
+
+<!-- the sentence, set into the dark slope -->
+<h3 class="ph-line"><span>Six rooms</span><span>at the end</span><span>of the <em>valley.</em></span></h3>
+
+<div class="ph-copy">
+  <p>A guesthouse above the fjord in the Westfjords of Iceland. The road stops here, and so does the phone signal.</p>
+  <span class="ph-btn">Check dates</span>
+</div>
+
+<dl class="ph-facts">
+  <div><dt>May to Sept</dt><dd>while the road is open</dd></div>
+  <div><dt>From 24,000 kr</dt><dd>a night, with breakfast</dd></div>
+  <div><dt>46 km</dt><dd>from Ísafjörður</dd></div>
+</dl>
+      </div>
+      <figcaption><b>Finished.</b> The same content, composed with the moves below. Photograph: Barry Marsh, Public Domain Mark 1.0.</figcaption>
+    </figure>
+  </div>
+  <section class="moves" aria-label="The moves that made the difference">
+    <h3>The moves that made the difference</h3>
+    <ol>
+<li><b>One picture carries it</b> The photograph is the whole first screen, 1,280 by 720 px. In the crude half it is a strip of 200 px that shows cloud and half a slope, and the name sits on white under it.</li>
+<li><b>Crop for the subject</b> The subject is the water between the slopes. The frame keeps the photograph's full height, so both slopes hold the water between them. The strip kept a third of the height and lost the valley floor and the sky.</li>
+<li><b>The quiet area</b> The near slope on the left is dark and plain, so the sentence sits there in three short lines at 84 px in paper white and stops before the water, with no veil over the picture. The three facts take the far slope.</li>
+<li><b>Scrim only where needed</b> One gradient of 150 px from 50% to nothing under the navigation, where white text crosses bright cloud. The rest of the picture is untouched.</li>
+<li><b>The phone crop</b> Under 700 px the frame is 3 to 4, the source is the 1,200 px file (the 2,400 px one at 2x) and the position moves to 36% 50%, and the sentence moves up into the sky, so the water lies free between it and the button.</li>
+<li><b>Display setting</b> 84 px, leading 0.94, tracking -0.035em, one word in italic. Against 16 px text that is over five to one, and the picture is the larger thing.</li>
+    </ol>
+  </section>
+</article>
+</main>
+</body>
+</html>

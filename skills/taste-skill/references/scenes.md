@@ -1,127 +1,55 @@
 # Big scenes
 
-The one stretch of a tech page where the whole screen becomes a scene, driven by the scroll. Each is
-a folder in `assets/scenes/<id>/` (`scene.js`, `scene.css`, `meta.json`, `demo.html`); `index.json`
-lists them, `lib.js` is the held stage they share, `scenes.js` loads them, `print.js` mounts an
-object render for the two object scenes.
+Quiet pages deal no scene. When the brief requests motion, pass `--motion ask`. A requested, lively or loud page can draw one scene on roughly a third of eligible deals; a page with a scene takes no moment (a moment or a scene, never both). Deal only scenes that fit the kind, temper and available material. Pass actual counts with `--has names:16,pictures:3,series:4`. A bare `photo` supplies one picture. Keep the first action reachable.
 
-## Who gets one
-
-- **Tech pages only:** software (apps, AI, developer tools, fintech), tech (a technical product,
-  hardware, a network) and gaming. A place, a service or a plain product (site-kind other: a cafe,
-  a guesthouse, a shop, a studio) never gets a scene: it gets photographs. The `types` in `index.json` are exactly
-  `software`, `tech` and `gaming`.
-- **At most one a page,** and only when the brief has what the scene `needs` (its own photographs,
-  its own screen, its own words; a game's key art and in-engine shots are its photographs). No need
-  met, no scene: never a stand-in for the client's pictures. A game without art files sets its name
-  large over stand-in photographs of its setting (the `photo` hero and its world section; a render
-  only when the brief asks for 3D), never an effect in its place (`sections.md`, Gaming).
-- **Deal at random** among the scenes whose `fits` has the section, whose `types` has the page's
-  type and whose `needs` the brief meets, weighted by `weight`, away from the last three in
-  `.taste-skill/scenes-history.json` (the command is in `effects-usage.md`). Name the scene and its
-  section in the plan. A big scene is the page's one effect: no shader ground, no WebGL part beside
-  it.
-- **The hero holds one screen at rest,** so a scene is dealt as the hero only when its `restH` is 1.
-  A scene whose `restH` is 2 (today all three hero scenes) goes below the hero only, as a
-  two-screen section (`--h: 2`) whose heading is an h2; the hero is then dealt as usual.
-- **The two object scenes** (`fixed-hero-object`, `object-through-giant-type`) draw a WebGL render
-  of an object of the client's own trade (a deck of cards for a card-game engine, a globe for an
-  edge network); never an object of another trade, never a cup on a cafe.
-- **The rest of the page stays calm:** no card, row or tile moves because the page scrolled. Beside
-  a scene the page may still take one or two section moments (the house overrides: one big scene and
-  one or two scroll moments), dealt as `moments.md` says (one on a short page, two on eight
-  sections or more), never in the scene's section or the one beside it, never one in the scene's
-  `avoidMoments` or its twin (`effects-usage.md`, Big scene).
-
-| id | fits | types | needs | WebGL | restH | phone |
-| --- | --- | --- | --- | --- | --- | --- |
-| `descend-through-weather` | hero (below it only) | tech, gaming | two photographs of the client's world, high and low | - | 2 | still |
-| `shaped-window-over-fixed-world` | hero (below it only) | tech, gaming | one wide photograph of the client's world | - | 2 | still |
-| `fixed-hero-object` | hero (below it only) | tech, gaming | an object render or cut-out, 1-4 chapters | 1 | 2 | still |
-| `powers-of-ten-pullback` | product | software, tech | the product's UI at true size | - | 1 | still |
-| `product-assembles-into-its-action` | product | software, tech | the screen as HTML, 4-6 steps | - | 1 | still |
-| `parts-lock-into-the-whole` | product | software, tech | the screen cut along its panels | - | 1 | still |
-| `fly-into-the-shape` | between, product | software, tech, gaming | the mark as one path, one dark photograph | - | 1 | still |
-| `letter-physics` | statement | software, tech, gaming | a claim and its answer | - | 1 | light |
-| `object-through-giant-type` | statement | software, tech, gaming | a quote of 3-5 short lines, an object | 1 | 1 | still |
-| `dot-becomes-the-full-stop` | statement | software, tech, gaming | one claim of 4-6 words | - | 1 | light |
-| `letter-bar-floods-the-ground` | between, statement | software, tech, gaming | two statements, an inverse section after | - | 1 | still |
-
-`powers-of-ten-pullback` is never the hero: its first screen has no headline and no action.
-Every scene's header comment in `scene.js` holds its markup and options; `meta.json` holds its
-`look`, `needs`, `never` and `avoidWith`.
-
-## Put one on the page
-
-Copy the scene's folder and the shared files (`scenes.js`, `lib.js`, `scenes.css`, and `print.js`
-for an object scene) into `assets/scenes`. Write the markup from the scene's header comment with
-the client's own words and pictures. In `<head>`, the one line that marks script early and both
-stylesheets, so the finished composition is styled without script and nothing jumps when the scene
-mounts; at the end of `<body>`, the runtime once:
-
-```html
-<head>
-  …
-  <script>document.documentElement.classList.add('sc-js');setTimeout(()=>document.documentElement.classList.add('sc-safe'),2500)</script>
-  <link rel="stylesheet" href="assets/scenes/scenes.css">
-  <link rel="stylesheet" href="assets/scenes/<id>/scene.css">
-</head>
-…
-<section class="sc" data-big-scene="<id>" data-big-scene-opts='{"hold": 1}' style="--h: <the scene's restH>" aria-labelledby="…">
-  <div class="sc__stage">…</div>
-</section>
-…
-<script type="module" src="assets/scenes/scenes.js"></script>
+```sh
+node <skill>/scripts/moments.mjs pick --page product --motion ask --sections 7 --carry photos,list --has photo,product,pictures:6 --scene deal
 ```
 
-The section is a direct child of `main`. `<html data-scenes-ready>` says it is mounted;
-`data-scenes-over` is a fault. Scenes take the page's tokens, face, radius and buttons.
+`--carry` names what the brief supplies. Use `words` for an existing statement, `list` for named items, `photos` for the client's photographs, `steps` for a real sequence and `figures` for measurements. `--has` names the files or special material, including a product photograph, UI, film, logo, site, route or object. Supply `archive,pictures:N` for a large collection. Use the exact count whenever you know it. Each scene folder’s `meta.json` gives its content, needs, exclusions and phone treatment.
 
-### Its height (rule 3)
+## What fits
 
-The scene's section stays in the page rhythm like every other: exactly one or two screens, its
-words under the nav. Live it is (hold + 1) screens; `lib.js` and every scene default `hold` to 1,
-so the live section is two screens (1800px at 1440x900). At rest (a phone, reduced motion, no
-script) `scenes.css` keeps the section's `--h` and padding as a minimum height, so give it `--h` =
-the scene's `restH` (the table above) and write no page CSS for it: a fixed height would cut the
-composition and run it over the next section. Never hide a scene from the check with
-`data-screen="free"`. Look at the 390 shot: a rest composition that fills under half its screen
-reads empty (rule 2).
+| Scene | Material to bring |
+| --- | --- |
+| closing-line-in-a-field-of-words | At least sixteen real names and a closing line. |
+| closing-object-turns | A product photograph and the closing words. |
+| descend-through-weather | Two views of the real site, high and low. |
+| dither-field-opener | The page’s own opening words. |
+| fly-into-the-shape | The client’s mark and a photograph it can frame. |
+| one-figure-reforms | A product interface, a sequence and real figures. |
+| page-lifts-off-closing-picture | A closing photograph. |
+| panels-reproportion-on-arrival | Four photographs and four names. |
+| powers-of-ten-pullback | A product interface with real levels of detail. |
+| scatter-and-lock | One photograph whose subject reads when assembled. |
+| scroll-turned-drum | Eight names and their eight pictures. |
+| seam-pocket-gathers-the-words | Eight named items and a closing statement. |
+| shaped-edge-ground-change | Two related photographs. |
+| shaped-window-over-fixed-world | A wide photograph of the client’s site. |
+| sheets-tip-in-and-away | Three related photographs. |
+| speed-bent-row | Six photographs in a sequence. |
+| through-the-openings | A photograph with a subject that survives the crop. |
+| thumbnail-becomes-the-stage | Three photographs. |
+| twin-image-scanner | Product photography of the subject. |
+| window-names-its-parts | The actual interface and the names of its parts. |
+| window-relay-with-stamps | Four photographs and their names. |
 
-## Rules
+Rare draws require their specific material. Use `closing-cut-under-the-rise` and `object-lowered-onto-the-last-line` for a product close, `fixed-hero-object` for an object and steps, `instrument-dial-stage` for three pictured, measured items, `lens-over-thumbnail-stream` for 25 named pictures, `orbit-to-formation` for twelve pictures and figures, `peel-tear-and-drag` for two pictures and a list, `room-walk-track` for fourteen pictures, `route-journey` for an actual route with steps and figures, `scrubbed-transformation-sequence` for product film and photography.
 
-- **The demo is a placeholder:** every picture, word and object in a shipped scene is the client's.
-  Credit the photographs in the footer line, with "adapted" for one cropped beyond its frame.
-- **Readable without it:** the scene's words are real text in the markup, in reading order; the
-  finished composition says everything the scene says.
-- **Native scroll only:** the stage sticks for `hold` screens; nothing captures the wheel.
-- **Phones get the still or the light version, never the full scene:** under 768px every scene
-  shows its finished composition, except the two type scenes marked light (no depth, nothing
-  overlapping).
-- **Reduced motion, no script, a failed module:** the finished composition, which is also the
-  hold's end. The object scenes then show the object's still picture and mount no WebGL.
-- **WebGL:** one context at most a scene, taken from the page's shared budget (`lib.glBudget`,
-  `window.__tpGl`, four on a page), mounted only while the section is live and within a screen of
-  the viewport, destroyed when it leaves; a still picture under it whenever WebGL or the shader
-  fails. Never a GLSL ES reserved word as a name.
-- **Nothing moving crosses words being read;** statements read whole at every rest. Text over a
-  photograph stands on a flat band of the page's ground or on the photograph's calm, dark part at
-  4.5:1 (3:1 for display text); never a scrim or gradient over a photograph (`system.md`).
-- **Cost:** transform, opacity and clip-path on fixed-size layers; never width, height or an SVG
-  clip repainted every frame.
-- **No captions** that explain the scene, under it or beside it; no card chrome, chips or labels
-  flying with the scroll.
+By name in the brief only: `arrive-and-settle-track`, `depth-card-flythrough`, `dot-becomes-the-full-stop`, `letter-bar-floods-the-ground`, `letter-physics`, `light-flood`, `object-through-giant-type`, `parts-lock-into-the-whole`, `product-assembles-into-its-action`, `raster-cut`, `stepped-columns-raise-a-stage`, `type-flip-relayout`, `warp-jump`.
 
-## Check it
+## Mount the scene
 
-```bash
-node <skill>/assets/scenes/_demo/shoot.mjs shoot --out <dir> --profile <your own Chrome profile dir> [--only <id>] [--page <url>] [--reduced] [--port 5836]
-node <skill>/assets/scenes/_demo/shoot.mjs index [--out <file|dir>]   # from the project folder: its own index.json
-```
+Copy the chosen demo’s section as a direct child of `main`. Keep its stage class, rest height, `data-big-scene` ID and options. Replace the demo material with the client’s words and assets. Link `assets/scenes/scenes.css` and `assets/scenes/<id>/scene.css` in the head. Keep the demo’s early `sc-js` safety mark. Load `assets/scenes/scenes.js` once as a module at the end of the body. Modern scenes use `.sc__stage`. Classic ones use `.scene-stage` and the shared classic runtime. Keep the demo’s dependency paths intact.
 
-`index` writes the project's own `assets/scenes/index.json` when run from a project folder that has `assets/scenes` (or with `--out <file|dir>`).
-Inside the installed skill it refuses and writes nothing; `--in-skill` rewrites the skill's own index on purpose, which
-is not a page's work. A page needs it only after a scene's `meta.json` changes, so on a normal page skip it.
+A closing scene holds the page’s last action and the footer keeps its links row. A hero scene needs a one-screen resting composition. Longer resting scenes go below the hero. Take the scene’s live height from its demo and follow its phone layout. Reduced motion shows the finished composition. Check the closing action from the first frame.
 
-One headless Chrome with WebGL on the CPU, closed by its own PID: start, middle and end at 1440 and
-390, a contact sheet a scene. Read every sheet; shoot `--reduced` once.
+## Check every set piece
+
+Film the live range at 1440 and 390. Keep one plain section between set pieces. Every frame preserves reading order, whole sentences and legible words. Check display type at 3:1 and body type at 4.5:1 against the pixels behind them. The effect must visibly change its host without moving the layout.
+
+A stretch with less than 12% of the viewport different from the ground may last at most 0.15 screen. An empty panel in a second colour still counts as empty. Allow at most one screen of held scroll per chapter with its own picture or per 25 words. Reveal anything to read or buy within a quarter screen and 300 ms. Use the client’s picture where a picture carries the effect. Its crop and the material in the brief must meet the part’s needs.
+
+Animate transforms, clips or opacity. Keep per-frame custom properties off elements with more than 20 descendants. Never animate top, height, width or a mask image in a set piece. Without script and under reduced motion, show the complete content in ordinary flow.
+
+Use `hinged-sheets` or `wordmark-under-strain` only when the brief requests it by name.

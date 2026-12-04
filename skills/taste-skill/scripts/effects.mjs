@@ -4,8 +4,8 @@
 
     node scripts/effects.mjs index                 scan assets/effects/<id>/meta.json into index.json
     node scripts/effects.mjs list [--json] [--on hero] [--palette dark] [--family light] [--quiet]
-    node scripts/effects.mjs pick --page tech|gaming|software --palette light|dark|colour --slots card,card,hero [--seed S]
-                                  [--history file.json] [--exclude a,b] [--quiet] [--tech-subject] [--json]
+    node scripts/effects.mjs pick --page <kind> --palette light|dark|colour --slots card,card,hero [--seed S]
+                                  [--history file.json] [--exclude a,b] [--quiet] [--tone t] [--tech-subject] [--json]
     node scripts/effects.mjs pick --page software --palette light --count 3 --on card [...]   (one kind of slot)
     node scripts/effects.mjs gallery [--palettes file]     write assets/effects/gallery.html and lab.html
     node scripts/effects.mjs publish [--out publish]       the gallery as one folder: index.html, system.css,
@@ -27,19 +27,25 @@
   meta "random": false (the dotted globe, the photo grade) are never dealt; name one in its slot when
   the content calls for it: --slots hero:dotted-globe,card,card (still refused on a kind or slot it is
   not made for, when named twice, or with an effect it avoids). Effects that list each other in
-  meta.avoidWith never share a page. --page is required (like moments.mjs): effects are dealt only on tech, gaming and
-  software pages (and a product with a technical subject: --page product --tech-subject); a place, shop, cafe, service
-  or other product page gets an empty deal (exit 0), so the caller places no effect (house rule: effects fit the trade). --quiet leaves out the focal grounds (meta "focal": true: a sphere,
+  meta.avoidWith never share a page. --page is required (like moments.mjs) and deals by fit: each effect
+  carries meta.tones, meta.intensity and meta.webgl, and the kind takes what moments.mjs FIT lists
+  (--tone narrows it to one tone of the brief). Tech, software and gaming take any effect that fits; a
+  place, service or product page takes no WebGL, so no effect is dealt there: the quiet treatments
+  (meta.treatment true: grain-gradient, soft-light-bars, line-engraving, film-light-leak, duotone-grade)
+  are shaders too, and naming one there stops. Only a treatment drawn without WebGL could reach those
+  kinds (one slot at most); none is in the kit yet. Pass --page tech for hardware. When none fits, the deal is empty (exit 0) and the caller places no effect. --quiet leaves out the focal grounds (meta "focal": true: a sphere,
   a beam, peaks), for slots that carry a big UI window, a screenshot or text.
 */
+import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
-import http from 'node:http';
-import { spawn, execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { startChrome, findBrowser, CPU_GL } from './lib/browser.mjs';
+import { createStaticServer, listenLocal } from './lib/serve.mjs';
+import { writeFile, ensureDir } from './lib/files.mjs';
 import { pick as dealEffects, filterEffects, SLOTS, KINDS } from '../assets/effects/pick.js';
-import { pageKind } from './moments.mjs';
+import { pageKind, fitsKind, FIT, TONES, INTENSITIES, writeHistory } from './moments.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FX = path.join(ROOT, 'assets', 'effects');
@@ -88,7 +94,12 @@ function validateMeta(meta, folder) {
   for (const k of ['motion', 'cost']) if (!ENUMS[k].includes(meta[k])) errs.push(`meta.${k} must be one of ${ENUMS[k].join(', ')}`);
   // optional: random false = never dealt, only named (a literal subject); avoidWith = ids never on the same page;
   // focal true = a ground with its own subject (a sphere, a beam, peaks), left out by --quiet
-  for (const k of ['random', 'focal']) if (meta[k] != null && typeof meta[k] !== 'boolean') errs.push(`meta.${k} must be true or false`);
+  for (const k of ['random', 'focal', 'treatment']) if (meta[k] != null && typeof meta[k] !== 'boolean') errs.push(`meta.${k} must be true or false`);
+  // the fit fields (moments.mjs FIT): tones, intensity, webgl
+  if (!Array.isArray(meta.kinds) || !meta.kinds.length || meta.kinds.some(k => !Object.hasOwn(FIT,k))) errs.push('meta.kinds must list supported page kinds');
+  if (!Array.isArray(meta.tones) || !meta.tones.length || meta.tones.some(t => !TONES.includes(t))) errs.push(`meta.tones must list some of ${TONES.join(', ')}`);
+  if (!INTENSITIES.includes(meta.intensity)) errs.push(`meta.intensity must be one of ${INTENSITIES.join(', ')}`);
+  if (meta.webgl !== 0 && meta.webgl !== 1) errs.push('meta.webgl must be 0 or 1');
   for (const k of ['avoidWith', 'subjects']) {
     if (meta[k] != null && (!Array.isArray(meta[k]) || meta[k].some(v => typeof v !== 'string' || !v))) errs.push(`meta.${k} must be an array of strings`);
   }
@@ -139,7 +150,7 @@ async function buildIndex({ quiet = false } = {}) {
   const families = {};
   for (const e of effects) families[e.family] = (families[e.family] || 0) + 1;
   const index = { version: 1, generated: new Date().toISOString(), count: effects.length, families, effects };
-  fs.writeFileSync(INDEX, JSON.stringify(index, null, 1) + '\n');
+  writeFile(INDEX, JSON.stringify(index, null, 1) + '\n');
   if (!quiet) {
     console.log(`index.json: ${effects.length} effects in ${Object.keys(families).length} families`);
     if (problems.length) console.log('left out:\n  ' + problems.join('\n  '));
@@ -187,7 +198,8 @@ function readHistory(file) {
   try {
     const h = JSON.parse(fs.readFileSync(file, 'utf8'));
     if (Array.isArray(h)) return { picks: h.map(x => (typeof x === 'string' ? { id: x } : x)) };
-    return { picks: Array.isArray(h.picks) ? h.picks : [] };
+    // the file is shared with start.mjs and moments.mjs (palettes, layout, moments, scenes, entrances): keep their keys
+    return { ...(h && typeof h === 'object' ? h : {}), picks: Array.isArray(h.picks) ? h.picks : [] };
   } catch (_) { return { picks: [] }; }
 }
 
@@ -196,16 +208,36 @@ async function pick(a) {
   // --palette is required: only effects made for the page's ground (meta.palettes) are dealt. The
   // dealing itself is assets/effects/pick.js, which the gallery runs in the browser too.
   if (!a.palette || a.palette === true) die('pick: pass --palette light, dark or colour (the kind of the page\'s ground)');
-  // the page's kind gates the deal: no shader for a cafe, a shop, a guesthouse or a service page (moments.mjs and backgrounds/pick.mjs refuse the same way)
+  // the page's kind deals by fit (moments.mjs FIT, references/effects-usage.md): every effect carries
+  // tones, an intensity and webgl; a kind without WebGL (place, service, product) is dealt no WebGL
+  // effect, the quiet treatments included. Hardware uses --page tech.
   const pgWord = a.page != null && a.page !== true ? a.page : a.type;
-  if (pgWord == null || pgWord === true) die('pick: pass --page tech|gaming|software (the page\'s kind). A place, shop, cafe or service page gets no effect; a product with a technical subject: --page product --tech-subject.');
+  if (pgWord == null || pgWord === true) die('pick: pass --page <kind> (tech, gaming, software, place, product or service).');
   const pg = pageKind(pgWord);
-  if (!pg.page && !(a['tech-subject'] && /^(product|tech-?product|hardware|device)$/i.test(String(pgWord)))) {
-    const why = String(pg.none).replace('moments are dealt only on', 'effects are dealt only on').replace('gets no moment', 'gets no effect');
+  if (!pg.page) die('pick: ' + pg.none);
+  const kind = pg.page;
+  const tone = a.tone != null && a.tone !== true ? String(a.tone).toLowerCase() : undefined;
+  const legacyTone = kind === 'product' && a['tech-subject'] && FIT.tech.tones.includes(tone);
+  if (tone && !FIT[kind].tones.includes(tone) && !legacyTone) die(`pick: --tone ${tone} is not a tone a ${kind} page takes (${FIT[kind].tones.join(', ')})`);
+  // 2.5.3: a kind without WebGL is dealt no WebGL at all, the quiet treatments included (they are shaders too): the
+  // plan's first line says "no WebGL" there, and a guesthouse and a linen shop dealt soft-light-bars FAILed effects-fit.
+  // Only a treatment drawn without WebGL (meta.webgl 0) could reach them; none is in the kit yet
+  const fitting = idx.effects.filter(e => fitsKind(e, kind, { tone }) && (FIT[kind].webgl || (e.treatment === true && !e.webgl)));
+  const namedGl = !FIT[kind].webgl && a.slots && a.slots !== true ? String(a.slots).split(',').map(s => s.split(':')[1]).filter(Boolean).find(id => (idx.effects.find(e => e.id === id) || {}).webgl) : null;
+  if (namedGl) die(`pick: ${namedGl} is a WebGL shader and a ${kind} page takes no WebGL (shader grounds and treatments are for tech, software and gaming, hardware uses --page tech)`);
+  if (!fitting.length) {
+    const why = `no effect fits a ${kind} page${tone ? ` in the ${tone} tone` : ''}${FIT[kind].webgl ? '' : ' (no WebGL there)'}: the page carries its photographs and moments`;
     console.error(why);
-    if (a.json) console.log(JSON.stringify({ seed: null, page: String(pgWord), picks: [], reason: why })); else console.log('no effect: ' + why);
+    if (a.json) console.log(JSON.stringify({ seed: null, page: kind, picks: [], reason: why })); else console.log('no effect: ' + why);
     return;
   }
+  if (!FIT[kind].webgl) {
+    const asked = a.slots && a.slots !== true ? String(a.slots).split(',').filter(Boolean).length : +(a.count || 1);
+    if (asked > 1) die(`pick: a ${kind} page takes one quiet treatment at most: pass one slot (--slots hero or --slots band); it may be ${fitting.map(e => e.id).join(', ')}`);
+    const named = a.slots && a.slots !== true && String(a.slots).includes(':') ? String(a.slots).split(':')[1] : null;
+    if (named && !fitting.some(e => e.id === named)) die(`pick: ${named} does not fit a ${kind} page: a ${kind} page takes only ${fitting.map(e => e.id).join(', ')} (quiet treatments, no tech-looking shader)`);
+  }
+  idx.effects = fitting;
   checkFilters(a, idx.effects);
   const slots = a.slots && a.slots !== true ? String(a.slots).split(',').map(s => s.trim()).filter(Boolean) : null;
   const hist = readHistory(a.history);
@@ -221,12 +253,11 @@ async function pick(a) {
   const { seed } = dealt;
   const out = dealt.picks.map(p => p.id);
   if (slots) for (let i = 0; i < slots.length; i++) slots[i] = dealt.slots[i]; // 'hero:dotted-globe' -> 'hero'
-  if (a.history) {
+  if (a.history && !a['no-record']) {
     const at = new Date().toISOString();
     hist.picks.push(...out.map(id => ({ id, at, seed })));
     hist.picks = hist.picks.slice(-500);
-    fs.mkdirSync(path.dirname(path.resolve(a.history)), { recursive: true });
-    fs.writeFileSync(a.history, JSON.stringify(hist, null, 1) + '\n');
+    writeHistory(a.history, hist);
   }
   if (a.json) console.log(JSON.stringify({ seed, picks: slots ? dealt.picks : out }));
   else if (slots) out.forEach((id, i) => console.log(`${String(i + 1).padStart(2)}. ${slots[i].padEnd(6)} ${id}${dealt.picks[i].named ? '  (named)' : ''}`));
@@ -255,7 +286,7 @@ async function gallery(a) {
     const html = fs.readFileSync(tpl, 'utf8')
       .replace('/*PALETTES*/', JSON.stringify(pals).replace(/</g, '\\u003c'))
       .replace('/*PRESETS*/', JSON.stringify(PRESETS));
-    fs.writeFileSync(path.join(FX, name), html);
+    writeFile(path.join(FX, name), html);
   }
   console.log(`gallery.html and lab.html: ${pals.length} palettes; presets ${Object.values(PRESETS).join(', ')}`);
   console.log('open it over http, e.g. node scripts/effects.mjs serve --port 5230 then /assets/effects/gallery.html');
@@ -317,14 +348,12 @@ async function publish(a) {
     .replace('/*PRESETS*/', JSON.stringify(PRESETS));
   if (/(href|src)="\.\.\//.test(page)) die('publish: the page still points at ../ outside the assets block');
 
-  fs.mkdirSync(out, { recursive: true });
+  ensureDir(out);   // never a link: nothing below is removed or written through one (lib/files.mjs)
   // a fresh copy each time; screenshots in shots/ stay
   for (const n of ['index.html', 'files.json', ...PUBLISH_PARTS]) fs.rmSync(path.join(out, n), { recursive: true, force: true });
   const files = [];
   const put = (rel, data) => {
-    const f = path.join(out, rel);
-    fs.mkdirSync(path.dirname(f), { recursive: true });
-    fs.writeFileSync(f, data);
+    writeFile(path.join(out, rel), data);
     if (rel !== 'index.html') files.push(rel);
   };
   put('index.html', page);
@@ -348,7 +377,7 @@ async function publish(a) {
 
   files.sort();
   const bytes = files.reduce((s, f) => s + fs.statSync(path.join(out, f)).size, fs.statSync(path.join(out, 'index.html')).size);
-  fs.writeFileSync(path.join(out, 'files.json'), JSON.stringify({ page: 'index.html', count: files.length, bytes, files }, null, 1) + '\n');
+  writeFile(path.join(out, 'files.json'), JSON.stringify({ page: 'index.html', count: files.length, bytes, files }, null, 1) + '\n');
   const per = PUBLISH_PARTS.map(p => `${p} ${files.filter(f => f === p || f.startsWith(p + '/')).length}`).join(', ');
   console.log(`publish: ${out}${path.sep}index.html and ${files.length} files (${(bytes / 1024).toFixed(0)} KB): ${per}; list in files.json`);
   if (files.length > 255) console.log('publish: more than 255 files: publish the artifact in two calls to the same url (255 files per call)');
@@ -356,56 +385,31 @@ async function publish(a) {
 
 /* ------------------------------------------------------------------ serve */
 
-const MIME = {
-  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
-  '.json': 'application/json; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml',
-  '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.avif': 'image/avif',
-  '.gif': 'image/gif', '.woff2': 'font/woff2', '.woff': 'font/woff', '.mp4': 'video/mp4', '.webm': 'video/webm',
-  '.txt': 'text/plain; charset=utf-8', '.md': 'text/plain; charset=utf-8', '.ico': 'image/x-icon',
-};
-
-function serve(a) {
+// lib/serve.mjs: 127.0.0.1 only, GET and HEAD, nothing outside the served folder (links and junctions followed first)
+async function serve(a) {
   const port = parseInt(a.port ?? 5230, 10);
   if (port === 3000) die('serve: port 3000 is reserved; use 5200-5299');
   const root = path.resolve(a.root || ROOT);
-  const server = http.createServer((req, res) => {
-    let rel;
-    try { rel = decodeURIComponent(new URL(req.url, 'http://x').pathname); } catch (_) { res.writeHead(400).end(); return; }
-    let file = path.resolve(root, '.' + rel);
-    if (!file.startsWith(root)) { res.writeHead(403).end(); return; }
-    if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
-    if (!fs.existsSync(file)) { res.writeHead(404, { 'content-type': 'text/plain' }).end('not found'); return; }
-    res.writeHead(200, { 'content-type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream', 'cache-control': 'no-store' });
-    fs.createReadStream(file).pipe(res);
-  });
-  server.listen(port, '127.0.0.1', () => console.log(`serving ${root} at http://localhost:${port}/  (gallery: /assets/effects/gallery.html)`));
+  const server = createStaticServer(root);
+  await listenLocal(server, port, port).catch(e => die('serve: ' + e.message));
+  console.log(`serving ${root} at http://localhost:${port}/  (gallery: /assets/effects/gallery.html)`);
 }
 
 /* ------------------------------------------------------------------ chrome (shot, perf) */
 
 function findChrome() {
-  const c = [process.env.CHROME, 'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
-    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium'].filter(Boolean);
-  const f = c.find(p => fs.existsSync(p));
-  if (!f) die('no Chrome found (set CHROME=path)');
+  const f = findBrowser();
+  if (!f) die('no Chrome found (set CHROME_PATH or CHROME)');
   return f;
 }
 
+// the protocol over lib/browser.mjs's pipe: send() resolves the result, an error answer rejects
 class CDP {
-  constructor(ws) {
-    this.ws = ws; this.n = 0; this.pending = new Map(); this.handlers = [];
-    ws.addEventListener('message', ev => {
-      const m = JSON.parse(ev.data);
-      if (m.id && this.pending.has(m.id)) {
-        const p = this.pending.get(m.id); this.pending.delete(m.id);
-        m.error ? p.rej(new Error(`${p.method}: ${m.error.message}`)) : p.res(m.result);
-      } else for (const h of this.handlers) h(m);
-    });
-  }
-  send(method, params = {}, sessionId) {
-    const id = ++this.n;
-    this.ws.send(JSON.stringify({ id, method, params, ...(sessionId ? { sessionId } : {}) }));
-    return new Promise((res, rej) => this.pending.set(id, { res, rej, method }));
+  constructor(b) { this.b = b; this.handlers = []; b.on(m => { for (const h of this.handlers) h(m); }); }
+  async send(method, params = {}, sessionId) {
+    const m = await this.b.send(method, params, sessionId);
+    if (m.error) throw new Error(`${method}: ${m.error.message}`);
+    return m.result;
   }
   on(fn) { this.handlers.push(fn); }
 }
@@ -425,36 +429,18 @@ async function launch(a) {
   // default Chrome profile folder: --profile, else $TASTE_SKILL_TMP/chrome/<tool>-<pid>, else a fresh folder under the system temp dir
   const defaultProfile = () => process.env.TASTE_SKILL_TMP ? path.join(process.env.TASTE_SKILL_TMP, 'chrome', 'fx-' + process.pid) : path.join(os.tmpdir(), 'taste-skill-fx-' + process.pid);
   const profile = a.profile && a.profile !== true ? inProject(a.profile, 'fx') : path.resolve(defaultProfile());
-  fs.mkdirSync(profile, { recursive: true });
-  const portFile = path.join(profile, 'DevToolsActivePort');
-  try { fs.rmSync(portFile); } catch (_) { /* none */ }
   const w = +(a.w || 1440), h = +(a.h || 900);
   const args = [
-    '--headless=new', `--user-data-dir=${profile}`, '--remote-debugging-port=0', '--no-first-run', '--no-default-browser-check',
     '--disable-extensions', '--hide-scrollbars', '--mute-audio', '--disable-background-timer-throttling',
     '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', `--window-size=${w},${h}`,
   ];
   if (a.gpu) args.push('--enable-gpu', '--ignore-gpu-blocklist', '--use-angle=d3d11', '--enable-unsafe-webgpu');
-  else args.push('--disable-gpu', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'); // WebGL on the CPU: several GPU Chromes at once crashed an integrated GPU
-  args.push('about:blank');
-  const child = spawn(findChrome(), args, { stdio: 'ignore', windowsHide: true });
-  let port = null;
-  for (let i = 0; i < 150 && !port; i++) {
-    await sleep(100);
-    try { if (fs.existsSync(portFile)) port = parseInt(fs.readFileSync(portFile, 'utf8').split('\n')[0], 10) || null; } catch (_) { /* still being written */ }
-  }
-  const close = async (cdp) => {
-    try { if (cdp) await Promise.race([cdp.send('Browser.close'), sleep(3000)]); } catch (_) { /* closing */ }
-    for (let i = 0; i < 40 && child.exitCode == null; i++) await sleep(100);
-    if (child.exitCode == null) {
-      try { execFileSync('taskkill', ['/PID', String(child.pid), '/T', '/F'], { stdio: 'ignore' }); } catch (_) { try { child.kill(); } catch (_) { /* gone */ } }
-    }
-  };
-  if (!port) { await close(null); die('Chrome did not start (no DevToolsActivePort)'); }
-  const ver = await (await fetch(`http://127.0.0.1:${port}/json/version`)).json();
-  const ws = new WebSocket(ver.webSocketDebuggerUrl);
-  await new Promise((res, rej) => { ws.addEventListener('open', res, { once: true }); ws.addEventListener('error', rej, { once: true }); });
-  const cdp = new CDP(ws);
+  else args.push(...CPU_GL); // WebGL on the CPU: several GPU Chromes at once crashed an integrated GPU
+  // a fresh profile folder under --profile, removed at close; the protocol over a pipe, no debugging port (lib/browser.mjs)
+  let b;
+  try { b = startChrome({ exe: findChrome(), base: profile, args }); await b.ready; } catch (e) { if (b) await b.close(); die(e.message); }
+  const close = () => b.close();
+  const cdp = new CDP(b);
   const { targetId } = await cdp.send('Target.createTarget', { url: 'about:blank' });
   const { sessionId } = await cdp.send('Target.attachToTarget', { targetId, flatten: true });
   const S = (m, p) => cdp.send(m, p, sessionId);
@@ -476,7 +462,7 @@ async function launch(a) {
     await S('Page.navigate', { url });
     await Promise.race([loaded, sleep(15000)]);
   };
-  return { cdp, S, evalJS, goto, logs, close: () => close(cdp), w, h, pid: child.pid };
+  return { cdp, S, evalJS, goto, logs, close, w, h, pid: b.pid };
 }
 
 const FX_REPORT = `(() => {
@@ -505,8 +491,7 @@ async function shot(a) {
     await sleep(+(a.wait || 1500));
     const rep = await b.evalJS(FX_REPORT);
     const { data } = await b.S('Page.captureScreenshot', { format: 'png' });
-    fs.mkdirSync(path.dirname(path.resolve(a.out)), { recursive: true });
-    fs.writeFileSync(a.out, Buffer.from(data, 'base64'));
+    writeFile(a.out, Buffer.from(data, 'base64'));
     console.log(`saved ${a.out}`);
     if (a.zoom) {
       // --zoom "x,y,w,h" [--factor 3]: also save an enlarged crop (nearest neighbour) as <out>-zoom.png
@@ -519,7 +504,7 @@ async function shot(a) {
         g.drawImage(im, ${x}, ${y}, ${zw}, ${zh}, 0, 0, c.width, c.height); res(c.toDataURL('image/png')); };
         im.src = 'data:image/png;base64,${data}'; })`);
       const zout = a.out.replace(/\.png$/i, '') + '-zoom.png';
-      fs.writeFileSync(zout, Buffer.from(url.split(',')[1], 'base64'));
+      writeFile(zout, Buffer.from(url.split(',')[1], 'base64'));
       console.log(`saved ${zout}`);
     }
     console.log(`renderer: ${rep.renderer}`);
@@ -553,7 +538,18 @@ async function perf(a) {
 
 const args = parseArgs(process.argv.slice(2));
 const cmd = args._[0];
-const commands = { index: () => buildIndex(), list, pick, gallery, publish, serve, shot, perf };
+function mountSettings(a) {
+  if (!a.settings) die('mount needs --settings <gradient JSON>');
+  const {effect, seed, palette, params, frame} = JSON.parse(fs.readFileSync(a.settings,'utf8'));
+  if (!/^[a-z][a-z0-9-]+$/.test(effect) || !palette || !params) die('expected show gradient settings');
+  const attr = value => String(value).replaceAll('&','&amp;').replaceAll("'","&#39;").replaceAll('<','&lt;').replaceAll('>','&gt;');
+  const attrs = "data-fx='" + attr(effect) + "' data-fx-seed='" + attr(seed) + "' data-fx-palette='" +
+    attr(JSON.stringify(palette)) + "' data-fx-params='" + attr(JSON.stringify(params)) + "'";
+  const geometry = frame ? " data-show-frame='" + attr(JSON.stringify(frame)) + "'" : '';
+  console.log('<div data-media-frame class="show-field"><div data-show-field data-fx-live aria-hidden="true" ' +
+    attrs + geometry + '></div></div>');
+}
+const commands = { mount: mountSettings, index: () => buildIndex(), list, pick, gallery, publish, serve, shot, perf };
 if (!commands[cmd]) {
   console.log(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('*/')[0].split('/*')[1].trim());
   process.exit(cmd ? 1 : 0);

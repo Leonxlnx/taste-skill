@@ -1,0 +1,237 @@
+#!/usr/bin/env node
+// Check CSS output for the full palette library and legacy CLI flags against the current data.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { closingActionMatches, mascotRequest } from '../skills/taste-skill/scripts/heading-copy.mjs';
+import { suppliedStreet } from '../skills/taste-skill/scripts/place-address.mjs';
+import { color } from '../skills/taste-skill/assets/effects/fx.js';
+import { dealScene, readScenes } from '../skills/taste-skill/scripts/moments.mjs';
+
+import { dealContent } from '../skills/taste-skill/scripts/content-deal.mjs';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../skills/taste-skill');
+const temp = process.env.TASTE_SKILL_TMP || os.tmpdir();
+fs.mkdirSync(temp, { recursive: true });
+const dir = fs.mkdtempSync(path.join(temp, 'deal-materials-'));
+const cli = (script, ...args) => execFileSync(process.execPath, [path.join(root, script), ...args], {
+  cwd: dir, encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, TASTE_SKILL_RECENT: process.env.TASTE_SKILL_RECENT || 'off' },
+});
+const palettes = JSON.parse(fs.readFileSync(path.join(root, 'library/palettes.json'), 'utf8'));
+assert.throws(() => cli('scripts/start.mjs','css','--page','software','--type','archivo'), error => {
+  const command = error.stderr.match(/node "([^"]+)" types --page software/);
+  assert.equal(command?.[1],path.join(root,'scripts','start.mjs'));
+  const output = execFileSync(process.execPath,[command[1],'types','--page','software'],{cwd:dir,encoding:'utf8',windowsHide:true});
+  assert.match(output,/geist/);
+  return error.status === 2;
+});
+const brandCss = brand => cli('scripts/start.mjs','css','--page','software','--brand',brand,'--type','geist');
+assert.notEqual(brandCss('#379572').match(/--p-accent: (#[a-f0-9]{6})/)[1],brandCss('#314bb4').match(/--p-accent: (#[a-f0-9]{6})/)[1]);
+assert.throws(()=>brandCss('bad-colour'));
+let derived = 0, low = Infinity, high = 0;
+for (const p of palettes) {
+  const css = cli('scripts/start.mjs', 'css', '--page', 'software', '--palette', p.id, '--type', 'geist', '--force');
+  const [, bg, surface] = css.match(/--p-bg: (#[0-9a-f]{6}); --p-surface: (#[0-9a-f]{6});/);
+  for (const name of ['ink','muted','inv-ink','inv-muted','accent-ink','action-ink','inv-accent-ink','inv-action-ink']) {
+    const value = css.match(new RegExp('--p-' + name + ': (#[0-9a-f]{6});'))[1];
+    assert(color.chroma(value) <= .021, p.id + ' --p-' + name + ' is too chromatic: ' + value);
+  }
+  const token = name => css.match(new RegExp('--p-' + name + ': (#[0-9a-f]{6});'))[1];
+  for (const [ground, text] of [['bg','ink'],['surface','ink'],['bg','muted'],['surface','muted'],['inv-bg','inv-ink'],['inv-surface','inv-ink'],['inv-bg','inv-muted'],['inv-surface','inv-muted'],['accent','accent-ink'],['action','action-ink'],['inv-action','inv-action-ink']]) {
+    const minimum = ['ink','inv-ink'].includes(text) ? 7 : 4.5;
+    assert(color.contrast(token(ground), token(text)) >= minimum, p.id + ': ' + text + ' on ' + ground);
+  }
+  for (const [ground, text] of [['bg','muted'],['surface','muted'],['inv-bg','inv-muted'],['inv-surface','inv-muted']]) {
+    const ratio = color.contrast(token(ground), token(text));
+    assert(ratio >= 7 && ratio <= 10, p.id + ': secondary ink on ' + ground + ' is ' + ratio);
+  }
+  const l = color.lab(bg)[0];
+  const original = p.surface || color.mix(p.bg, p.ink, 0.05);
+  const before = Math.abs(l - color.lab(original)[0]);
+  const difference = Math.abs(l - color.lab(surface)[0]);
+  assert(difference >= 0.04 && difference <= 0.09, p.id + ': ' + difference);
+  low = Math.min(low, difference);
+  high = Math.max(high, difference);
+  if (before < 0.04 || before > 0.09) {
+    derived++;
+    assert(css.includes('Surface tint derived'), p.id);
+    assert.equal(surface, color.lighten(bg, color.isDark(bg) ? 0.06 : -0.06));
+  } else {
+    assert(!css.includes('Surface tint derived'), p.id);
+    assert.equal(surface, color.hex(original));
+  }
+}
+console.log(palettes.length + ' palettes: ' + derived + ' derived, ' + (palettes.length - derived) + ' retained. Emitted OKLCH distances ' + (low * 100).toFixed(2) + '% to ' + (high * 100).toFixed(2) + '%.');
+const pick = (...flags) => JSON.parse(cli('scripts/moments.mjs', 'pick', '--page', 'software', '--json', '--seed', 'copy', ...flags));
+assert.equal(pick().picks.length, 0);
+assert.deepEqual(pick('--carry','words,photos,steps','--scene','deal').picks, []);
+assert.equal(pick('--carry','words,photos,steps','--scene','deal').scene, null);
+assert(pick('--motion','ask','--carry','photos,steps').picks.every(p => !['word-highlight','picture-develops','closing-lift'].includes(p.id)));
+const withMaterial = (...flags) => pick('--temper','lively','--carry', 'words,photos,steps', ...flags);
+assert.equal(withMaterial('--sections', '6').picks.length, 1);
+assert.equal(withMaterial('--sections', '7').picks.length, 1);
+assert.equal(withMaterial('--long').picks.length, 1);
+assert.equal(withMaterial('--count', '3').picks.length, 2);
+assert.equal(withMaterial('--count', '1', '--sections', '9').picks.length, 1);
+assert(withMaterial('--contexts', '4').picks.every(p => !p.webgl));
+assert.deepEqual(JSON.parse(cli('scripts/effects.mjs', 'pick', '--page', 'product', '--tech-subject', '--palette', 'light', '--slots', 'hero', '--json')).picks, []);
+for (const kind of ['tech', 'product']) {
+  const distribution = cli('assets/layout/deal.mjs', '--type', 'product', '--kind', kind, '--has', 'object', '--stats', '40');
+  assert.match(distribution, /heroes: split 100%/);
+}
+// Ask through the normal planner. Product windows and photograph heroes own their first screen.
+const planned = (kind,...args) => {
+  cli('scripts/start.mjs','plan','--page',kind,'--temper','quiet','--effect','ask','--seed','effect-fit','--no-recent',...args);
+  return JSON.parse(fs.readFileSync(path.join(dir,'.taste-skill','plan.json'),'utf8'));
+};
+assert.equal(planned('software','--has','ui','--view','wide').effect,null);
+// A hero the brief prescribes is planned as given (#223), every time, so deal-drift holds the page to it; an unknown id stops.
+for (let i = 0; i < 3; i++) assert.equal(planned('software','--has','ui','--hero','statement').hero,'statement','start.mjs plan --hero statement');
+assert.equal(planned('place','--hero','photo').hero,'photo');
+assert.throws(() => planned('software','--has','ui','--hero','nonsense'), error => error.status === 2 && /--hero needs one of .*statement/.test(error.stderr));
+assert.throws(() => cli('assets/layout/deal.mjs','--type','software','--hero','nonsense','--json'), error => error.status === 2 && /unknown --hero nonsense/.test(error.stderr));
+assert.equal(planned('gaming','--has','setting').effect,null);
+const richPlan = planned('software','--has','ui,views:2,steps,logos:6,questions,periods:2,pictures:2,compare,code,film','--seed','5');
+const sparsePlan = planned('place','--has','views:1,logos:5,periods:1,pictures:1');
+for (const id of ['feature-tabs','step-rail','logo-row','accordion','price-toggle','snap-gallery','compare','copy-button','video-inview']) {
+  assert(richPlan.parts.some(part => part.id === id && fs.existsSync(path.join(root,part.path))),id);
+  assert(!sparsePlan.parts.some(part => part.id === id),id);
+}
+assert.equal(planned('software','--seed','5').demo,null,'an implied stock UI is not a supplied workflow');
+assert.equal(sparsePlan.demo,null);
+assert.equal(sparsePlan.gradient,null);
+for (const id of ['nav-highlight','menu-sheet','form-states']) assert(sparsePlan.parts.some(p=>p.id===id));
+const input = {page:'software',assets:new Set(['ui']),rows:[],palette:{bg:'#fff',accent:'#4567ab'},heroWindow:true,brief:'Start a timer, tag the client, and send the invoice.'};
+const deals = Array.from({length:1000}, (_,i) => dealContent({...input,seed:String(i)}));
+for (const [filter,low,high] of [[x=>x.demo,.59,.73],[x=>x.gradient?.slot==='hero',.27,.39],[x=>x.gradient?.slot==='close',.15,.25]]) {
+  const share = deals.filter(filter).length / deals.length;
+  assert(share > low && share < high);
+}
+const heroSeed = String(deals.findIndex(x=>x.gradient?.slot==='hero' && x.demo));
+const fixture = extra=>dealContent({...input,seed:heroSeed,...extra});
+assert.equal(fixture({}).gradient.placement,'panel');
+assert.equal(fixture({dark:true}).gradient.placement,'ground');
+assert.equal(fixture({sceneHero:true}).gradient,null);
+assert.equal(fixture({moving:true}).demo.place,'core-view section');
+assert.equal(fixture({}).demo.source,'Start a timer → tag the client → send the invoice');
+assert.equal(fixture({assets:new Set()}).demo,null);
+for (const page of ['place','service','product']) assert.equal(fixture({page}).gradient,null);
+assert.equal(fixture({page:'tech',hardware:true,assets:new Set(['object'])}).gradient.tier,'quiet');
+const hardwareEffect = planned('tech','--has','ground').effect;
+const catalogue = JSON.parse(fs.readFileSync(path.join(root,'assets/effects/index.json'),'utf8')).effects;
+assert(catalogue.find(e => e.id === hardwareEffect)?.kinds.includes('tech'));
+for (const id of ['caustics','painterly-landscape','dot-terrain','ridgeline','contour-lines','line-engraving']) {
+  const kinds = catalogue.find(e => e.id === id).kinds;
+  assert(!kinds.includes('software') && !kinds.includes('tech'),id);
+}
+assert.equal(suppliedStreet('A bakery in Hamburg-Ottensen. No street was supplied.'),'');
+assert.equal(suppliedStreet('Visit our bakery at 24 Alder Street.'),'24 Alder Street');
+assert.equal(suppliedStreet('Ottensener Hauptstraße 7 in Hamburg.'),'Ottensener Hauptstraße 7');
+assert.equal(suppliedStreet('Street: Via del Corso 12, Roma.'),'Via del Corso 12');
+console.log('Requested effects respect the hero and page kind. Address evidence distinguishes a street from a district.');
+for (const assets of ['photo', 'logo', 'ground', 'art', 'setting', '']) {
+  const { hero } = JSON.parse(cli('assets/layout/deal.mjs', '--type', 'gaming', '--has', assets, '--json'));
+  assert.notEqual(hero.id, 'film');
+}
+console.log('Standalone pick counts, the four-context limit, game and hardware hero material, and the legacy --tech-subject flag passed.');
+
+const scenes = readScenes();
+const field = scenes.filter(s => s.id === 'closing-line-in-a-field-of-words');
+for (const temper of ['lively','loud']) {
+  for (const [page,n,eligible] of [['place',5,false],['place',16,true],['software',16,false]]) {
+    const options = {page,temper,has:'names:'+n,carry:'list,words',chance:1,seed:'field'};
+    assert.equal(Boolean(dealScene(field,options).scene),eligible);
+  }
+}
+assert.equal(mascotRequest('An app with a small mascot'),true);
+assert.equal(mascotRequest('Use no mascot on this site'),false);
+assert.equal(mascotRequest('A collection of interiors'),null);
+const apple = {label:'Download for iPhone',href:'https://apps.apple.com/app/sample'};
+const google = {label:'Google Play',href:'https://play.google.com/store/apps/sample'};
+assert.ok(closingActionMatches('Download Pebble',[apple,google]));
+assert.ok(!closingActionMatches('Download Pebble',[apple]));
+assert.ok(closingActionMatches('Book a table',[{label:'OpenTable',href:'https://www.opentable.com/r/sample'}]));
+assert.ok(!closingActionMatches('Book a table',[{label:'Read our story',href:'https://sample.example/about'}]));
+const conflictingScene = 'fly-into-the-shape';
+const alternatives = scenes.filter(s => s.id !== conflictingScene).map(s => s.id);
+const material = {page:'product',tone:'product',seed:'product-32',has:'photo,logo,pictures:3',carry:'words,photos',exclude:alternatives};
+assert.equal(dealScene(scenes, {...material, chance:1}).scene?.id, conflictingScene);
+const crowded = JSON.parse(cli('scripts/moments.mjs', 'pick', '--page', 'product', '--temper','lively', '--count','2', '--sections', '7',
+  '--has', material.has, '--carry', material.carry, '--fits', 'statement,closing', '--tone', 'product', '--scene', 'deal', '--seed', 'product-32', '--exclude', [...alternatives,'window-parallax','photo-chapters','word-rotate','pinned-chapters'].join(','), '--json'));
+// a moment or a scene, never both (r8: a lively page dealt both): a dealt scene leaves no moment; without one, the
+// moments asked for
+assert.equal(crowded.picks.length, crowded.scene ? 0 : 2, 'a scene and moments on one page: ' + JSON.stringify(crowded));
+const named = JSON.parse(cli('scripts/moments.mjs', 'pick', '--page', 'product', '--temper','lively', '--sections', '7',
+  '--has', material.has, '--carry', material.carry, '--tone', 'product', '--scene', conflictingScene, '--seed', 'product-32', '--json'));
+assert.deepEqual(named.picks, [], 'a page with a named scene takes no moment');
+const bare = JSON.parse(cli('scripts/moments.mjs', 'pick', '--page', 'product', '--temper','lively', '--sections', '7',
+  '--has', material.has, '--carry', material.carry, '--tone', 'product', '--seed', 'product-32', '--json'));
+assert.equal(bare.picks.length, 1, 'a page without a scene takes its moment');
+let sceneDeals = 0;
+for (let i = 0; i < 24; i++) {
+  const p = JSON.parse(cli('scripts/moments.mjs', 'pick', '--page', 'product', '--temper','lively', '--sections', '7',
+    '--has', material.has, '--carry', material.carry, '--tone', 'product', '--scene', 'deal', '--seed', 'both-' + i, '--json'));
+  if (p.scene) sceneDeals++;
+  assert.ok(!(p.scene && p.picks.length), 'a scene and a moment dealt together: ' + JSON.stringify(p));
+  assert.ok(p.scene || p.picks.length === 1, 'no scene and no moment: ' + JSON.stringify(p));
+}
+assert.ok(sceneDeals > 0, 'no scene in 24 deals');
+console.log('A page takes a moment or a scene, never both (' + sceneDeals + ' scenes in 24 lively deals).');
+for (const page of ['software', 'tech', 'gaming', 'product', 'service', 'place']) {
+  const history = [];
+  for (let i = 0; i < 300; i++) {
+    const { scene } = dealScene(scenes, {
+      page, seed: page + '/eligible/' + i, history, has: 'photo,ui,film,product,object,archive,route,site,logo',
+      carry: 'words,list,photos,steps,figures',
+    });
+    if (scene) history.push(scene.id);
+  }
+  assert(history.length > 65 && history.length < 135, page + ': ' + history.length + ' scenes');
+  console.log(page + ': ' + history.length + ' scenes in 300 eligible deals');
+}
+
+// Each deal starts in a different client folder. Only the selected IDs travel between them.
+{
+  const shared = path.join(dir,'machine-recent.json');
+  const runIn = (script, folder, args, recent = shared) => execFileSync(process.execPath,[path.join(root,script),...args],{
+    cwd:folder, encoding:'utf8', windowsHide:true, stdio:['ignore','pipe','pipe'], env:{...process.env,TASTE_SKILL_RECENT:recent},
+  });
+  const weights = JSON.parse(fs.readFileSync(path.join(root,'assets/layout/heroes.json'),'utf8')).heroes;
+  const materials = new Set(['ui','photo','film','ground','art']);
+  const eligible = weights.filter(h => h.id !== 'place' && h.id !== 'triptych' && h.types.software > 0
+    && h.needs.every(n => n.split('|').some(k => materials.has(k))) && !(h.avoid || []).some(k => materials.has(k)));
+  for (let i=0;i<14;i++) {
+    const project = fs.mkdtempSync(path.join(dir,'project-'));
+    const before = fs.existsSync(shared) ? JSON.parse(fs.readFileSync(shared,'utf8')) : {};
+    runIn('scripts/start.mjs', project, ['plan','--page','software','--has','ui,photo,film,ground,art','--carry','list','--sections','6','--brief','Independent example']);
+    const plan = JSON.parse(fs.readFileSync(path.join(project,'.taste-skill','plan.json'),'utf8'));
+    const after = JSON.parse(fs.readFileSync(shared,'utf8'));
+    for (const [key,id,max] of [['palettes',plan.palette,12],['types',plan.type,6],['heroes',plan.hero,6]]) {
+      assert.equal(after[key].at(-1),id);
+      assert.equal(after[key].length,Math.min(max,i+1));
+      const previous = before[key] || [];
+      if (key === 'heroes' && eligible.every(h => previous.includes(h.id))) {
+        assert.equal(previous.lastIndexOf(id), Math.min(...eligible.map(h => previous.lastIndexOf(h.id))));
+      } else assert(!previous.includes(id), key+' repeated an avoidable recent ID');
+    }
+    assert.deepEqual(Object.keys(after).sort(),['heroes','palettes','types']);
+  }
+  const state=fs.readFileSync(shared,'utf8');
+  const crowded = path.join(dir,'constrained-recent.json');
+  const local = path.join(dir,'constrained-project.json');
+  const firstFresh = eligible[0].id;
+  fs.writeFileSync(crowded,JSON.stringify({heroes:eligible.slice(1).map(h=>h.id)}));
+  fs.writeFileSync(local,JSON.stringify({heroes:[firstFresh]}));
+  const result = JSON.parse(runIn('assets/layout/deal.mjs',dir,['--type','software','--has','ui,photo,film,ground,art','--history',local,'--json'],crowded));
+  assert.equal(result.hero.id,firstFresh,'project recency cannot consume the last machine-fresh candidate');
+  const distribution=(subjects)=> runIn('assets/layout/deal.mjs',dir,['--type','software','--has','ui,photo','--subjects',String(subjects),'--stats','600']);
+  assert(!distribution(1).includes('triptych'));
+  assert(distribution(3).includes('triptych'));
+  runIn('scripts/start.mjs',dir,['deal','--page','software'],'off');
+  assert(!fs.existsSync(path.join(dir,'off')));
+  assert.equal(fs.readFileSync(shared,'utf8'),state);
+  console.log('ok - 14 fresh projects share bounded ID histories, off disables recording, and triptych requires three subjects');
+}

@@ -4,9 +4,13 @@
 
     node scripts/moments.mjs index                      scan assets/moments/<id>/meta.json into index.json
     node scripts/moments.mjs list [--kind text] [--fits hero] [--page tech] [--json]
-    node scripts/moments.mjs pick --page tech|gaming|software|place|product|service --count 1|2 --seed S --history .taste-skill/history.json
-                                  [--scene <id>] [--effects a,b] [--contexts n]
-                                  [--exclude a,b] [--kind text,scroll] [--fits hero,section] [--photo] [--json]
+    node scripts/moments.mjs pick --page tech|gaming|software|place|product|service --history .taste-skill/history.json
+                                  [--long] [--tone warm|editorial|product|tech|playful] [--scene deal|<id>]
+                                  [--has photo,ui,film,product,figures,archive,route]
+                                  [--sections N] [--carry words,list,photos,steps,figures] [--count 1|2] [--seed S] [--effects a,b] [--contexts n]
+                                  [--exclude a,b] [--kind text,scroll] [--fits hero,section] [--photo|--no-photo] [--json]
+    node scripts/moments.mjs scene --page <kind> --history .taste-skill/history.json [--tone t] [--has ...] [--seed S] [--json]
+                                  deal 0 or 1 scene by fit (about one eligible page in three gets one)
     node scripts/moments.mjs check <page.html> [--page tech] [--scene <id>] [--effects a,b] [--contexts n]
                                   audit a built page: its moments, the still rule, cards, the WebGL budget
     node scripts/moments.mjs gallery                    write assets/moments/gallery.html (every demo, one page)
@@ -17,31 +21,54 @@
     node scripts/moments.mjs sheet --out <out-dir>        rebuild index.html from the shots in that folder
     (shoot --url assets/moments/_demo/in-card.html shoots one other page of the skill, e.g. a test page)
 
-  pick deals by the page's kind. --page is required: tech, gaming or software (ai and saas are tech and
-  software; "technical product" is software), or place, product or service (a cafe, shop or guesthouse is
-  a place, a studio, firm or clinic a service, a brand's goods a product). Every kind gets its moments:
-  one on a short page, two on a long one. A tech page deals from the whole kit; a place, product or
-  service page only from the photo- and type-led moments that list it in meta.pages (no WebGL, no
-  shader, nothing that reads as an effect), and there two moments may share a page although both
-  follow the scroll when one is a statement and the other a section, or when they are of two kinds
-  (a photograph that develops on entering beside a scrubbed section). A retired moment (meta.retired, weight 0) is never dealt. The WebGL budget: a page holds at most 4 live contexts (perf.mjs glPeak). The deal
+  pick deals by fit. --page is required: tech, gaming or software (ai and saas are tech and software;
+  "technical product" is software), or place, product or service (a cafe, shop or guesthouse is a place,
+  a studio, firm or clinic a service, a brand's goods a product). Every moment, scene and effect carries
+  meta.tones (warm, editorial, product, tech, playful), meta.intensity (quiet, lively, bold) and
+  meta.webgl (0 or 1), and FIT below says what each kind takes; nothing is locked to one kind. A place,
+  service or product page also wants the kind's own tone on the part (warm, editorial, product), or the
+  brief's --tone in its place: --tone narrows the deal to one tone of the brief (a cafe: warm; a hotel
+  brand or an architect: editorial).
+  Deal one moment for --motion ask or a lively or loud temper; otherwise deal none. A text moment rides on a heading.
+  --carry names the material the notes hold. Its default is photos on place, product and service only.
+  Only --carry words can give a main claim one thin statement section. A retired moment is never dealt. --scene deal deals the scene first (as the scene command does); a page
+  with a scene takes no moment: a moment or a scene, never both (r8: a lively page dealt both spent its build on two motion
+  pieces). The WebGL budget: a page holds at most 4 live contexts (perf.mjs glPeak). The deal
   counts the contexts the page already spends - the big scene (--scene <id>: its `webgl` in
-  assets/scenes/index.json; it also leaves out that scene's avoidMoments, its twins and the ones that
+  assets/scenes/<id>/meta.json; it also leaves out that scene's avoidMoments, its twins and the ones that
   fight it, so neither pick nor check needs them as --exclude), each effect (--effects a,b: one each, worst case) and any others
   (--contexts n: objects, components) - and never deals a moment whose own meta.webgl would push the
-  total over 4. Every moment has a still variant for reduced motion and one for phones (meta.phone,
-  meta.reduced; the loader enforces it, moments.js), but a moment light enough for a phone runs there
-  (meta.phoneRuns true, and `export const phone = true` in its moment.js: word-highlight, the film look
-  of picture-develops, photo-chapters), and none may sit in a card (check reports it).
+  total over 4. Every moment has a still variant for reduced motion (meta.reduced) and says what a phone
+  shows (meta.phone; the loader enforces it, moments.js); every moment but the two mouse ones runs on a
+  phone in a lighter version (meta.phoneRuns true, and `export const phone = true` in its moment.js), and
+  the deal makes sure at least one of the page's moments does. A pointer-only moment is left out of the deal. None may sit in a card (check reports it). meta.text gives the counts the
+  checker measures on the built page (words or lines of its heading, items of its row); pick prints them.
 
-  pick deals one or two moments at random, seeded. The history file's `moments` list is read as
+  scene reads every assets/scenes/<id>/meta.json at run time (a scene without tones is read by its
+  `types`; on tech, software and gaming its `types` still name which of the three it suits), leaves
+  out retired ones and favours scenes still fresh in this folder, never
+  deals a game a scene that takes the hero (its key art is the hero), and deals one about a third of the
+  time when one fits; "none" is an answer, not a fault. A scene that is the close leaves out the
+  closing moments (closing-lift): one close a page.
+
+  --has names supplied assets (default by kind: place and service photo, product and tech ground,
+  software ui, gaming setting). A moment or scene whose meta.needs.list
+  asks for more is never dealt: more than one picture needs an explicit --has pictures:N count,
+  product-photo needs product, product-ui needs ui, video needs film, figures needs two proof figures in
+  the fact sheet (counter-rolls; opening hours are not proof), route a real route, site the client's own
+  site or world seen from high up and from below (a launch site, a plant, a test range, a game's world:
+  setting brings it; a pocket device has none). Add figures to --carry when the fact sheet's Numbers line
+  holds two counts, times or prices. A scene that writes its needs as keys, not a list: ui needs ui, a
+  photo that is not optional one picture.
+
+  pick deals up to two moments at random, seeded. The history file's `moments` list is read as
   cycles: once every moment that fits has been dealt, the next cycle starts empty, so an id comes
-  back only after all the others, never straight after itself (the three dealt last stay out even
+  back only after all the others, never straight after itself (recent ids stay out even
   across a cycle's end), and when a cycle has one fresh id left and two are asked for, that one is
   dealt first and the second comes from the ids dealt longest ago. Never two of one kind on a page
   (hover and liquid count as one kind: one pointer effect a page), never two of one slot, never two
   that list each other in meta.avoidWith, never two WebGL moments, and a moment that needs a
-  photograph only with --photo. It appends the deal to the history (the same file start.mjs and
+  photograph only when photos are carried. It appends the deal to the history (the same file start.mjs and
   effects.mjs use; their keys are kept).
 
   shoot opens every moment's demo page in one headless Chrome with WebGL on the CPU (SwiftShader),
@@ -50,13 +77,15 @@
   state so load and enter moments are caught fresh. Files: <out>/<id>-<w>-<state>.png and a contact
   sheet <out>/index.html. Chrome is closed by its own PID.
 */
+import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
-import http from 'node:http';
 import crypto from 'node:crypto';
-import { spawn, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { startChrome, findBrowser, CPU_GL } from './lib/browser.mjs';
+import { createStaticServer, listenLocal } from './lib/serve.mjs';
+import { writeFile, ensureDir } from './lib/files.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIR = path.join(ROOT, 'assets', 'moments');
@@ -69,6 +98,122 @@ const TECH = ['tech', 'gaming', 'software'];
 const OTHER = ['place', 'product', 'service'];   // site-kind other: photographs, type and flat colour lead
 const PAGES = [...TECH, ...OTHER];
 const BUDGET = 4;                       // live WebGL contexts a page may hold (references/perf.md, perf.mjs glPeak)
+export const TONES = ['warm', 'editorial', 'product', 'tech', 'playful'];
+export const INTENSITIES = ['quiet', 'lively', 'bold'];
+// the fit rule (references/moments.md, The fit rule): what each kind takes. A moment, scene or effect
+// fits a kind when one of its tones is in the kind's tones, its intensity is in the kind's list and,
+// with webgl 1, the kind takes WebGL. A place, service or product page is strict: the part must also
+// carry the kind's own tone (`lead`: warm, editorial, product), or the brief's --tone when one is given,
+// so a part made for games and software never reaches a florist through a shared "editorial".
+// A cafe gets nothing too wild; a tech page may take anything.
+export const FIT = {
+  place:    { tones: ['warm', 'editorial'], lead: 'warm', intensity: ['quiet', 'lively'], webgl: false },
+  service:  { tones: ['editorial', 'warm', 'product'], lead: 'editorial', intensity: ['quiet', 'lively'], webgl: false },
+  product:  { tones: ['product', 'editorial', 'warm'], lead: 'product', intensity: ['quiet', 'lively', 'bold'], webgl: false }, // WebGL only as a photo treatment or a render the brief asks for
+  tech:     { tones: ['product', 'tech', 'editorial'], intensity: INTENSITIES, webgl: true },
+  software: { tones: ['tech', 'editorial', 'product'], intensity: INTENSITIES, webgl: true },
+  gaming:   { tones: ['playful', 'tech'], intensity: INTENSITIES, webgl: true },
+};
+// a scene written before the fit fields: its types read as tones
+const TYPE_TONES = { tech: ['tech', 'product'], software: ['tech'], gaming: ['playful'], place: ['warm'], service: ['editorial'], product: ['product'] };
+export const tonesOf = x => (Array.isArray(x.tones) && x.tones.length ? x.tones : [...new Set((x.types || []).flatMap(t => TYPE_TONES[t] || []))]);
+// does a moment, scene or effect fit this kind (and, with tone, carry that tone)? webglOk lets a
+// WebGL item through on a kind without WebGL (an effect marked as a photo treatment)
+export function fitsKind(x, kind, { tone, temper, webglOk = false } = {}) {
+  const f = FIT[kind];
+  if (x.retired || x.weight === 0 || (x.kinds && !x.kinds.includes(kind))) return false;
+  if (!f || (temper && x.tempers && !x.tempers.includes(temper))) return false;
+  const tones = tonesOf(x);
+  if (!tones.some(t => f.tones.includes(t))) return false;
+  if (tone && !tones.includes(tone)) return false;
+  if (!tone && f.lead && !tones.includes(f.lead)) return false;
+  if (!f.intensity.includes(x.intensity || 'lively')) return false;
+  if ((x.webgl || 0) > 0 && !f.webgl && !webglOk) return false;
+  return true;
+}
+// every kind the deal can reach, with or without a --tone (the checker reads this list as "pages")
+const kindsFor = x => (x.retired ? [] : PAGES.filter(k => fitsKind(x, k) || FIT[k].tones.some(t => fitsKind(x, k, { tone: t }))));
+// what a page can fill: meta.needs.list on a moment or scene names the material its content demands, and
+// --has names what the brief really has (default: what the kind normally has). photo: photographs (the
+// client's or stand-ins, one unless counted); archive: the client's own body of pictures (more than eight: a project
+// archive, a room-by-room shoot); product: a photograph or cut-out of the client's own product; ui: its
+// screens; film: footage or a frame sequence; figures: two or more proof figures the brief gives (counts,
+// times, prices; opening hours are not proof); route: a real route to draw. pictures:0, names:N and series:N
+// use the brief’s named list. An explicit pictures:N gives its actual photograph count.
+export const HAS_BY_KIND = { place: ['photo'], service: ['photo'], product: ['ground'], tech: ['ground'], software: ['ui'], gaming: ['setting'] };
+export function hasFor(page, given) {
+  const s = new Set(typeof given === 'string' ? String(given).split(',').map(x => x.trim()).filter(Boolean) : HAS_BY_KIND[page] || []);
+  if (s.has('setting')) { s.add('photo'); s.add('site'); }   // a game's stand-in photographs of its setting, its world from above
+  if ([...s].some(n => /^pictures:[1-9]\d*$/.test(n))) s.add('photo');
+  if (s.has('archive')) s.add('photo');
+  if (s.has('object')) s.add('product');
+  return s;
+}
+// the exact file whose section a page copies for a dealt moment or scene (start.mjs plan prints it, the gate's
+// deal-drift fix names it): the in-page demo that already holds the moment in a page section, else its own demo
+export const headingMoments = new Set(['letters-assemble', 'word-highlight', 'word-rotate', 'lines-rise', 'giant-type-pass', 'liquid-type']);
+export function momentSource(id, ref = '<skill>') {
+  if (id === 'word-rotate') return 'retired: use the written word. Legacy example: ' + ref + '/assets/moments/word-rotate/demo.html';
+  if (headingMoments.has(id)) return 'adapt the heading and its data-moment host from ' + ref + '/assets/moments/' + id + '/demo.html';
+  for (const f of ['in-page.html', 'in-page-service.html']) {
+    let src = '';
+    try { src = fs.readFileSync(path.join(DIR, '_demo', f), 'utf8'); } catch { continue; }
+    const sec = [...src.matchAll(/<section[^>]*>/g)].find(x => x[0].includes('data-moment="' + id + '"'));
+    if (sec) return 'copy the <section' + ((sec[0].match(/ id="[^"]+"/) || [''])[0]) + ' data-moment="' + id + '"> of ' + ref + '/assets/moments/_demo/' + f;
+  }
+  return 'copy the [data-moment="' + id + '"] element and its section from ' + ref + '/assets/moments/' + id + '/demo.html (section shape: ' + ref + '/assets/moments/_demo/in-page.html)';
+}
+export const sceneSource = (id, ref = '<skill>') => 'copy the whole <section data-big-scene="' + id + '"> of ' + ref + '/assets/scenes/' + id + '/demo.html, link ' + ref + '/assets/scenes/scenes.css and ' + id + '/scene.css, load assets/scenes/scenes.js once';
+const carryNames = ['words', 'list', 'photos', 'steps', 'figures'];
+export function carryFor(page, value) {
+  if (value instanceof Set) return value;
+  const items = value == null ? (OTHER.includes(page) ? ['photos'] : []) : String(value).split(',').map(s => s.trim()).filter(Boolean);
+  for (const name of items) if (!carryNames.includes(name)) throw new Error('unknown --carry value "' + name + '": use ' + carryNames.join(', '));
+  return new Set(items);
+}
+
+export function needsMet(x, has, carry) {
+  const nd = x.needs || {};
+  const needs = new Set([...(nd.list || []), ...(nd.carry || [])]);
+  if (nd.ui) needs.add('product-ui');
+  if (nd.object) needs.add('object');
+  if (nd.mark) needs.add('logo');
+  if (nd.photo && !/^optional/i.test(String(nd.photo))) needs.add('pictures:1');
+  if (x.id === 'word-rotate') needs.add('words');
+  if (x.id === 'pinned-chapters' && !has.has('ui')) needs.add('pictures:2');
+  const suppliedPictures = [...has].find(n => /^pictures:\d+$/.test(n));
+  const pictures = suppliedPictures ? Number(suppliedPictures.split(':')[1]) : Number(has.has('photo') || has.has('film'));
+  const missing = [];
+  for (const need of needs) {
+    const [key, count] = need.split(':');
+    if (key === 'pictures' && Number(count) === 0) continue;
+    if (key === 'pictures' && pictures < Number(count)) { missing.push(need); continue; }
+    if (['names', 'series'].includes(key) && count && ![...has].some(v => v.startsWith(key + ':') && Number(v.split(':')[1]) >= Number(count))) { missing.push(need); continue; }
+    const material = { pictures: 'photos', 'product-photo': 'photos', names: 'list', series: 'list' }[key] || key;
+    if (carry && carryNames.includes(material) && !carry.has(material)) missing.push(need);
+    else if (key === 'pictures' && !has.has('photo') && !has.has('film')) missing.push(need);
+    else if (key === 'product-photo' && !has.has('product')) missing.push(need);
+    else if (key === 'product-ui' && !has.has('ui')) missing.push(need);
+    else if (key === 'video' && !has.has('film')) missing.push(need);
+    else if (['route', 'site', 'object', 'logo'].includes(key) && !has.has(key)) missing.push(need);
+    else if (key === 'figures' && !carry && !has.has(key)) missing.push(need);
+  }
+  return missing;
+}
+// meta.text: the counts the checker measures on the built page (consistency.mjs moment-text): words or
+// lines of its heading, or items of its row
+export const textRule = t => {
+  if (!t || typeof t !== 'object') return '';
+  const [k] = ['words', 'lines', 'items'].filter(x => Array.isArray(t[x]));
+  return k ? ` (measured: ${t[k][0]} to ${t[k][1]} ${k})` : '';
+};
+function toneArg(a, page) {
+  if (a.tone == null) return undefined;
+  const t = String(a.tone).toLowerCase();
+  if (!TONES.includes(t)) die(`--tone "${a.tone}": use one of ${TONES.join(', ')}`);
+  if (page && !FIT[page].tones.includes(t)) die(`--tone ${t} is not a tone a ${page} page takes (${FIT[page].tones.join(', ')})`);
+  return t;
+}
 // page kinds as other files say them -> the three kinds a moment is dealt on
 const PAGE_ALIAS = { tech: 'tech', technology: 'tech', ai: 'tech', gaming: 'gaming', game: 'gaming', games: 'gaming', software: 'software', saas: 'software', app: 'software', 'technical-product': 'software', 'tech-product': 'software',
   place: 'place', cafe: 'place', 'café': 'place', bar: 'place', bakery: 'place', restaurant: 'place', guesthouse: 'place', hotel: 'place', shop: 'place', florist: 'place', gym: 'place',
@@ -100,11 +245,20 @@ function validate(meta, folder) {
   if (!TRIGGERS.includes(meta.trigger)) errs.push(`meta.trigger must be one of ${TRIGGERS.join(', ')}`);
   if (!COSTS.includes(meta.cost)) errs.push(`meta.cost must be one of ${COSTS.join(', ')}`);
   if (typeof meta.webgl !== 'number' || meta.webgl < 0 || meta.webgl > 1) errs.push('meta.webgl must be 0 or 1 (at most one context)');
-  if (!Array.isArray(meta.pages) || meta.pages.some(p => !PAGES.includes(p))) errs.push(`meta.pages must list some of ${PAGES.join(', ')} (empty only with meta.retired)`);
-  else if (!meta.pages.length && !(typeof meta.retired === 'string' && meta.retired.trim())) errs.push('meta.pages is empty: a moment that fits no page kind needs meta.retired (a reason) and weight 0');
+  if (!Array.isArray(meta.tones) || !meta.tones.length || meta.tones.some(t => !TONES.includes(t))) errs.push(`meta.tones must list some of ${TONES.join(', ')}`);
+  if (!INTENSITIES.includes(meta.intensity)) errs.push(`meta.intensity must be one of ${INTENSITIES.join(', ')}`);
+  if (meta.pages != null) errs.push('meta.pages is gone: the kinds a moment is dealt to come from meta.tones, meta.intensity and meta.webgl (the index writes them as "pages")');
+  if (meta.retired != null && !(typeof meta.retired === 'string' && meta.retired.trim())) errs.push('meta.retired must say why');
   if (typeof meta.phone !== 'string' || !meta.phone.trim()) errs.push('meta.phone must say what a phone shows (a static variant, or how it runs there with phoneRuns)');
   if (meta.phoneRuns != null && typeof meta.phoneRuns !== 'boolean') errs.push('meta.phoneRuns must be true or false');
   if (meta.phoneRuns && !/export const phone = true/.test(fs.existsSync(path.join(DIR, folder, 'moment.js')) ? fs.readFileSync(path.join(DIR, folder, 'moment.js'), 'utf8') : '')) errs.push('meta.phoneRuns needs `export const phone = true` in moment.js (the loader reads that)');
+  if (meta.pointerOnly != null && typeof meta.pointerOnly !== 'boolean') errs.push('meta.pointerOnly must be true or false');
+  if (meta.pointerOnly && meta.phoneRuns) errs.push('meta.pointerOnly and meta.phoneRuns cannot both hold: a phone has no mouse');
+  if (meta.text != null) {
+    const t = meta.text, keys = ['words', 'lines', 'items'].filter(k => t && t[k] != null);
+    if (!t || typeof t !== 'object' || typeof t.sel !== 'string' || !t.sel.trim()) errs.push('meta.text needs sel (a selector inside the host, or "self")');
+    else if (keys.length !== 1 || !Array.isArray(t[keys[0]]) || t[keys[0]].length !== 2 || !(t[keys[0]][0] <= t[keys[0]][1])) errs.push('meta.text needs one of words, lines or items as [min, max]');
+  }
   if (meta.retired && (meta.weight ?? 1) !== 0) errs.push('a retired moment needs weight 0');
   if (meta.maxPerPage !== 1) errs.push('meta.maxPerPage must be 1');
   if (meta.avoidWith != null && !Array.isArray(meta.avoidWith)) errs.push('meta.avoidWith must be an array');
@@ -122,13 +276,14 @@ function buildIndex({ quiet = false } = {}) {
     try { meta = JSON.parse(fs.readFileSync(mp, 'utf8')); } catch (e) { problems.push(`${id}: meta.json: ${e.message}`); continue; }
     const errs = validate(meta, id);
     if (errs.length) { problems.push(...errs.map(e => `${id}: ${e}`)); continue; }
-    moments.push({ ...meta, weight: meta.weight ?? 1, avoidWith: meta.avoidWith || [], needs: meta.needs || {}, pages: meta.pages || [] });
+    // pages: the kinds the fit rule deals it to (consistency.mjs reads this list)
+    moments.push({ ...meta, weight: meta.weight ?? 1, avoidWith: meta.avoidWith || [], needs: meta.needs || {}, pages: kindsFor(meta) });
   }
   const kinds = {};
   moments.forEach(m => { kinds[m.kind] = (kinds[m.kind] || 0) + 1; });
-  const dealt = moments.filter(m => !m.retired);
-  const index = { version: 2, generated: new Date().toISOString(), count: moments.length, dealt: dealt.length, kinds, pages: PAGES, budget: BUDGET, moments };
-  fs.writeFileSync(INDEX, JSON.stringify(index, null, 1) + '\n');
+  const dealt = moments.filter(m => !m.retired && m.counts !== false && m.weight > 0);
+  const index = { version: 3, generated: new Date().toISOString(), count: moments.length, dealt: dealt.length, kinds, pages: PAGES, fit: FIT, budget: BUDGET, moments };
+  writeFile(INDEX, JSON.stringify(index, null, 1) + '\n');
   if (!quiet) {
     console.log(`index: ${moments.length} moments, ${dealt.length} dealt (${Object.entries(kinds).map(([k, n]) => `${k} ${n}`).join(', ')})`);
     if (problems.length) console.log('problems:\n  ' + problems.join('\n  '));
@@ -145,16 +300,17 @@ function cmdList(a) {
   const idx = readIndex();
   let ms = idx.moments;
   const kinds = list(a.kind), fits = list(a.fits), pg = pageKind(a.page || a.type);
-  if (pg && pg.page) ms = ms.filter(m => m.pages.includes(pg.page) && !m.retired);
+  const tone = toneArg(a, pg && pg.page);
+  if (pg && pg.page) ms = ms.filter(m => !m.retired && fitsKind(m, pg.page, { tone }));
   if (pg && !pg.page) ms = [];
   if (kinds) ms = ms.filter(m => kinds.includes(m.kind));
   if (fits) ms = ms.filter(m => m.fits.some(f => fits.includes(f)));
   if (a.json) return console.log(JSON.stringify(ms, null, 1));
-  for (const m of ms) console.log(`${m.id.padEnd(20)} ${m.kind.padEnd(10)} ${m.fits.join(',').padEnd(18)} ${m.trigger.padEnd(7)} ${m.cost.padEnd(4)} ${m.webgl ? 'gl ' : '   '} ${m.look}`);
+  for (const m of ms) console.log(`${m.id.padEnd(20)} ${m.kind.padEnd(10)} ${m.fits.join(',').padEnd(18)} ${(m.intensity || '').padEnd(6)} ${(m.tones || []).join(',').padEnd(34)} ${m.webgl ? 'gl ' : '   '}${m.retired ? 'retired' : ''}`);
 }
 
 /* ------------------------------------------------------------------ pick */
-function rng(seed) {
+export function rng(seed) {
   let h = 1779033703 ^ seed.length;
   for (let i = 0; i < seed.length; i++) { h = Math.imul(h ^ seed.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); }
   let a = (h >>> 0) || 1;
@@ -173,6 +329,15 @@ export function pageKind(v) {
   return { none: `"${k}" is not a page kind: pass the kind from SKILL.md section 1, one of ${PAGES.join(', ')} (site-kind other is place, product or service)` };
 }
 export const isOther = page => OTHER.includes(page);
+const group = m => (m.kind === 'hover' || m.kind === 'liquid' ? 'pointer' : m.kind);
+const isStatement = m => m.fits.includes('statement');
+// two moments that may share a page (pick and check use the same rule)
+export function canShare(m, p) {
+  const kindOk = group(m) !== group(p) || (m.id !== p.id && headingMoments.has(m.id) && headingMoments.has(p.id)) || (group(m) !== 'pointer' && isStatement(m) !== isStatement(p));
+  return kindOk && !(p.avoidWith || []).includes(m.id) && !(m.avoidWith || []).includes(p.id)
+    && !(m.fits.length === 1 && p.fits.length === 1 && m.fits[0] === p.fits[0])
+    && !((m.webgl || 0) && (p.webgl || 0));
+}
 // the live WebGL contexts the page already spends besides a moment: the scene, the effects, the rest
 // and the moments that scene keeps off its page (its meta avoidMoments in assets/scenes/index.json: its twins and the ones that fight it)
 export function pageContexts({ scene, effects = [], contexts = 0 } = {}) {
@@ -180,22 +345,68 @@ export function pageContexts({ scene, effects = [], contexts = 0 } = {}) {
   const notes = [];
   let avoid = [];
   if (scene) {
-    try {
-      const sc = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets', 'scenes', 'index.json'), 'utf8')).scenes.find(x => x.id === scene);
-      if (!sc) notes.push(`pick: scene "${scene}" is not in assets/scenes/index.json; counted as one context`);
-      n += sc ? (sc.webgl || 0) : 1;
-      avoid = sc && Array.isArray(sc.avoidMoments) ? sc.avoidMoments : [];
-    } catch { notes.push('pick: assets/scenes/index.json unreadable; the scene is counted as one context'); n += 1; }
+    const sc = readScenes().find(x => x.id === scene);
+    if (!sc) notes.push(`pick: scene "${scene}" has no assets/scenes/${scene}/meta.json; counted as one context`);
+    n += sc ? (sc.webgl || 0) : 1;
+    avoid = sc && Array.isArray(sc.avoidMoments) ? sc.avoidMoments : [];
   }
   n += effects.length;
   return { n, notes, avoid };
 }
-export function deal(moments, { count = 1, seed, history = [], exclude = [], kinds, fits, photo = false, page, used: spent = 0 } = {}) {
+// every scene folder's meta.json, read now (scenes restored later are dealt without a rebuilt index)
+export function readScenes() {
+  const dir = path.join(ROOT, 'assets', 'scenes');
+  const out = [];
+  let dirs = [];
+  try { dirs = fs.readdirSync(dir, { withFileTypes: true }).filter(d => d.isDirectory() && !d.name.startsWith('_')).map(d => d.name).sort(); } catch { return out; }
+  for (const id of dirs) {
+    try { const m = JSON.parse(fs.readFileSync(path.join(dir, id, 'meta.json'), 'utf8')); out.push({ ...m, id: m.id || id }); } catch { /* no meta: not a scene */ }
+  }
+  return out;
+}
+// Choose among eligible scenes, cycling the eligible pool before repeating.
+export function dealScene(scenes, { page, tone, temper, seed, history = [], chance = 1 / 3, exclude = [], has, carry, keepClose = false, keepHero = false, room = BUDGET, accepts = () => true } = {}) {
+  seed = seed != null ? String(seed) : crypto.randomBytes(4).toString('hex');
+  const rand = rng(seed + ':scene');
+  const notes = [];
+  has = has instanceof Set ? has : hasFor(page, has);
+  // on tech, software and gaming a scene's `types` still say which of the three it was made for (a
+  // software screen is not a game's); on the other kinds its tones decide
+  const madeFor = s => !TECH.includes(page) || !Array.isArray(s.types) || !s.types.length || s.types.includes(page);
+  // a game's hero is its key art (sections.md, Gaming): never a scene that takes the hero's place there
+  const heroOnly = s => Array.isArray(s.fits) && s.fits.length > 0 && s.fits.every(f => f === 'hero');
+  const fit = scenes.filter(s => !s.retired && (s.weight ?? 1) > 0 && !exclude.includes(s.id) && fitsKind(s, page, { tone, temper }) && madeFor(s) && !(page === 'gaming' && heroOnly(s)));
+  // only what the page can fill (meta.needs.list against --has): never a picture archive on a page without one
+  carry = carryFor(page, carry);
+  const pool = fit.filter(s => !needsMet(s, has, carry).length && (s.webgl || 0) <= room
+    && !(keepClose && s.needs?.excludes?.includes('purchase'))
+    && !(keepClose && s.fits?.includes('close')) && !(keepHero && heroOnly(s)) && accepts(s));
+  if (!pool.length) return { seed, scene: null, notes: [`scene: none fits a ${page} page${tone ? ` in the ${tone} tone` : ''} with ${[...has].join(', ') || 'nothing'}`] };
+  const eligible = new Set(pool.map(s => s.id));
+  const fresh = new Set(eligible);
+  let last;
+  for (const id of history) {
+    if (!eligible.has(id)) continue;
+    if (!fresh.size) for (const next of eligible) fresh.add(next);
+    fresh.delete(id);
+    last = id;
+  }
+  const cands = fresh.size ? pool.filter(s => fresh.has(s.id)) : pool.filter(s => pool.length === 1 || s.id !== last);
+  if (rand() >= chance) return { seed, scene: null, notes: ['scene: none this time (about one eligible page in three gets one)'] };
+  const total = cands.reduce((t, s) => t + (s.weight ?? 1), 0);
+  let r = rand() * total, chosen = cands[cands.length - 1];
+  for (const s of cands) { r -= (s.weight ?? 1); if (r <= 0) { chosen = s; break; } }
+  return { seed, scene: chosen, notes };
+}
+export function deal(moments, { count = 1, seed, history = [], exclude = [], kinds, fits, photo = false, page, tone, temper, used: spent = 0, has, carry } = {}) {
   seed = seed != null ? String(seed) : crypto.randomBytes(4).toString('hex');
   const rand = rng(seed);
   const notes = [];
-  let pool = moments.filter(m => !exclude.includes(m.id) && (m.weight ?? 1) > 0 && !m.retired);
-  if (page) pool = pool.filter(m => (m.pages || []).includes(page));
+  count = Math.min(2, Math.max(1, count));
+  carry = carryFor(page, carry);
+  has = has instanceof Set ? has : hasFor(page, has);
+  let pool = moments.filter(m => m.counts !== false && !m.pointerOnly && !exclude.includes(m.id) && (m.weight ?? 1) > 0 && !m.retired);
+  if (page) pool = pool.filter(m => fitsKind(m, page, { tone, temper }));
   // the WebGL budget: what the page already holds plus the moment's own contexts stays within BUDGET
   const room = BUDGET - spent;
   const over = pool.filter(m => (m.webgl || 0) > room);
@@ -203,7 +414,9 @@ export function deal(moments, { count = 1, seed, history = [], exclude = [], kin
   if (kinds) pool = pool.filter(m => kinds.includes(m.kind));
   if (fits) pool = pool.filter(m => m.fits.some(f => fits.includes(f)));
   if (!photo) pool = pool.filter(m => !m.needs?.photo);
-  if (!pool.length) throw new Error('pick: no moment fits these filters');
+  // what the page cannot fill (meta.needs.list against --has): counter-rolls only with two proof figures
+  pool = pool.filter(m => !needsMet(m, has, carry).length);
+  if (!pool.length) return { seed, picks: [], notes };
   const ids = new Set(pool.map(m => m.id));
   // the history as cycles: walking it forward, each time every id in the pool has been dealt a cycle
   // ends and the next starts empty. `used` is the current, unfinished cycle; those ids are out.
@@ -217,21 +430,21 @@ export function deal(moments, { count = 1, seed, history = [], exclude = [], kin
   // the few dealt last never come straight back, even when a cycle has just ended
   const tail = new Set(), keep = Math.min(3, Math.max(0, ids.size - count));
   for (let i = history.length - 1; i >= 0 && tail.size < keep; i--) if (ids.has(history[i])) tail.add(history[i]);
-  // what can share a page: hover and liquid are one group (one pointer effect a page), one of a kind,
-  // one of a slot, never two that avoid each other, never two WebGL contexts
-  // on a place, product or service page nearly every moment follows the scroll, so the kind rule would
-  // allow one moment only; there the two are one statement and one section (type, then photographs), or
-  // two of different kinds (picture-develops runs once on entering, a chapters moment follows the scroll),
-  // so the one statement moment is not on every long page
-  const group = m => (m.kind === 'hover' || m.kind === 'liquid' ? 'pointer' : m.kind);
-  const statement = m => m.fits.includes('statement');
-  const together = (m, p) => (isOther(page) ? statement(m) !== statement(p) || m.kind !== p.kind : group(m) !== group(p))
-    && !(p.avoidWith || []).includes(m.id) && !(m.avoidWith || []).includes(p.id)
-    && !(m.fits.length === 1 && p.fits.length === 1 && m.fits[0] === p.fits[0])
-    && (m.webgl || 0) + (p.webgl || 0) <= room;
+  // what can share a page: hover and liquid are one group (one pointer effect a page); two of one
+  // kind only when one is a statement and the other a section (type, then photographs); one of a
+  // slot, never two that avoid each other, never two WebGL contexts
+  const together = (m, p) => canShare(m, p) && (m.webgl || 0) + (p.webgl || 0) <= room;
+  // On a two-moment page, put the more visible one first. A single moment can be quiet.
+  // (a moment that fits only the close cannot be early)
+  const early = m => m.intensity !== 'quiet' && m.fits.some(f => f !== 'closing');
   const picks = [];
   for (let n = 0; n < count; n++) {
-    const open = pool.filter(m => !picks.includes(m) && picks.every(p => together(m, p)));
+    let open = pool.filter(m => !picks.includes(m) && picks.every(p => together(m, p)));
+    if (n === 0 && count > 1) {
+      const withPartner = open.filter(m => pool.some(p => p !== m && together(m, p)));
+      if (withPartner.length) open = withPartner;
+    }
+    if (count > 1 && n === 0 && open.some(early)) open = open.filter(early);
     if (!open.length) { notes.push(`pick: only ${picks.length} moment(s) fit together`); break; }
     let cands = open.filter(m => !used.has(m.id) && !tail.has(m.id));
     if (!cands.length) {
@@ -248,51 +461,134 @@ export function deal(moments, { count = 1, seed, history = [], exclude = [], kin
     picks.push(chosen);
     used.add(chosen.id);
   }
+  // phones: at least one of the page's moments runs there (meta.phoneRuns); when none does, the last one
+  // that can be swapped is dealt again from the moments that run on a phone and share the page
+  if (picks.length && !picks.some(m => m.phoneRuns)) {
+    for (let i = picks.length - 1; i >= 0; i--) {
+      const others = picks.filter((_, j) => j !== i);
+      let alt = pool.filter(m => m.phoneRuns && !m.pointerOnly && !picks.includes(m) && others.every(p => together(m, p)) && (i > 0 || early(m)));
+      if (!alt.length) continue;
+      const fresh = alt.filter(m => !used.has(m.id) && !tail.has(m.id));
+      if (fresh.length) alt = fresh;
+      const was = picks[i];
+      picks[i] = alt[Math.floor(rand() * alt.length)];
+      used.add(picks[i].id);
+      notes.push(`pick: ${was.id} gave way to ${picks[i].id}, so one moment runs on a phone`);
+      break;
+    }
+    if (!picks.some(m => m.phoneRuns)) notes.push('pick: no moment that runs on a phone fits beside these; the phone shows the hero entrance and the reveals');
+  }
   return { seed, picks, notes };
 }
+const seedArg = a => (a.seed != null && a.seed !== true ? String(a.seed) : undefined);
+export function writeHistory(file, hist, indent = 1) {
+  if (!file || file === true) return;
+  // a new file beside it, renamed over it; never through a link (lib/files.mjs)
+  writeFile(file, JSON.stringify(hist, null, indent) + '\n');
+}
+function pageArg(a, cmd) {
+  const pg = pageKind(a.page || a.type);
+  if (!pg) die(`${cmd}: pass --page <kind>, one of ${PAGES.join(', ')} (SKILL.md section 1). Use --motion ask for an explicitly requested moment.`);
+  if (!pg.page) die(`${cmd}: ` + pg.none);
+  return pg.page;
+}
+// the scene deal, shared by `scene` and `pick --scene deal`; it appends the scene to the history
+const wantsMotion = a => a.motion === 'ask' || ['lively','loud'].includes(a.temper);
+function sceneFor(a, page, tone, hist, accepts) {
+  if (!wantsMotion(a)) return { seed: seedArg(a), scene: null, notes: [] };
+  const out = dealScene(readScenes(), { page, tone, temper:a.temper || 'quiet', accepts, seed: seedArg(a), history: (hist.scenes || []).map(s => s.id), exclude: list(a.exclude) || [], has: hasFor(page, a.has),
+    carry: carryFor(page, a.carry), keepClose: !!a['keep-close'] || a.action === 'booking' || a.action === 'order', keepHero: !!a['keep-hero'] || a.action === 'booking',
+    room: BUDGET - (list(a.effects) || []).length - (+a.contexts || 0) });
+  out.notes.forEach(n => console.error(n));
+  if (out.scene) hist.scenes = [...(hist.scenes || []), { id: out.scene.id, at: new Date().toISOString(), seed: out.seed }].slice(-200);
+  return out;
+}
+const sceneLine = s => (s ? `scene ${s.id} · ${(s.fits || []).join('/')} · ${s.intensity || ''}${s.webgl ? ` · ${s.webgl} WebGL context` : ''}\n   ${s.look || ''}\n   needs: ${Object.values(s.needs || {}).join('; ')}` : 'scene: none (the page carries its moments)');
+function cmdScene(a) {
+  const page = pageArg(a, 'scene');
+  const tone = toneArg(a, page);
+  const hist = readHistory(a.history);
+  const out = sceneFor(a, page, tone, hist);
+  if (!a['no-record']) writeHistory(a.history, hist);
+  if (a.json) console.log(JSON.stringify({ seed: out.seed, page, scene: out.scene ? { id: out.scene.id, fits: out.scene.fits, intensity: out.scene.intensity, webgl: out.scene.webgl || 0, needs: out.scene.needs } : null }));
+  else console.log(sceneLine(out.scene));
+}
+export const rideLine = ride => ({ h2: "on the h2 of a content section", close: "on the close's heading", statement: "on the main claim in one thin statement section (section--thin)" })[ride];
 function cmdPick(a) {
   const idx = readIndex();
-  const count = Math.max(1, Math.min(2, +(a.count || 1)));
-  const pg = pageKind(a.page || a.type);
-  if (!pg) die(`pick: pass --page <kind>, one of ${PAGES.join(', ')} (SKILL.md section 1). Every kind gets one moment, two on a long page.`);
-  if (!pg.page) die('pick: ' + pg.none);
-  const ctx = pageContexts({ scene: a.scene && a.scene !== true ? a.scene : null, effects: list(a.effects) || [], contexts: a.contexts });
-  ctx.notes.forEach(n => console.error(n));
-  // the scene's own avoidMoments are left out of the deal: the caller need not pass them as --exclude
-  const exclude = [...new Set([...(list(a.exclude) || []), ...ctx.avoid])];
-  if (ctx.avoid.length) console.error(`pick: scene ${a.scene} keeps off its page: ${ctx.avoid.join(', ')} (its avoidMoments, left out of the deal)`);
+  const page = pageArg(a, 'pick');
+  const tone = toneArg(a, page);
+  const count = Math.max(1, Math.min(2, Number(a.count) || 1));
+  const carry = carryFor(page, a.carry);
   const hist = readHistory(a.history);
-  const history = (hist.moments || []).map(p => p.id);
+  const has = hasFor(page, a.has);
+  const base = pageContexts({ effects: list(a.effects) || [], contexts: a.contexts });
+  const excluded = list(a.exclude) || [];
+  const closingMoments = idx.moments.filter(m => m.fits.length === 1 && m.fits[0] === 'closing').map(m => m.id);
+  const options = {
+    count, seed: seedArg(a), history: (hist.moments || []).map(m => m.id),
+    kinds: list(a.kind), fits: list(a.fits) || ['section', 'statement', 'closing', 'between'],
+    photo: !a['no-photo'] && (!!a.photo || carry.has('photos')), page, tone, temper:a.temper || 'quiet', has, carry,
+  };
+  const beside = sc => {
+    const keepClose = !!a['keep-close'] || a.action === 'booking' || a.action === 'order' || sc?.fits?.includes('close');
+    const exclude = [...excluded, ...(sc?.avoidMoments || []), ...(keepClose ? closingMoments : [])];
+    if (!wantsMotion(a)) return { seed: options.seed, picks: [], notes: [] };
+    return deal(idx.moments, { ...options, exclude, used: base.n + (sc?.webgl || 0) });
+  };
+  let scene = a.scene && a.scene !== true ? String(a.scene) : null;
+  let sceneMeta, dealtScene;
+  if (!wantsMotion(a)) scene = null;
+  if (scene === 'deal') {
+    // a dealt scene takes the place of the moment (never both), so no scene has to leave room for one
+    dealtScene = sceneFor(a, page, tone, hist);
+    sceneMeta = dealtScene.scene;
+    scene = sceneMeta?.id || null;
+  } else if (scene) {
+    sceneMeta = readScenes().find(sc => sc.id === scene);
+    if (!sceneMeta) {
+      console.error('pick: unknown scene ' + scene + ', reserving one WebGL context');
+      sceneMeta = { id: scene, webgl: 1 };
+    }
+  }
+  const ctx = { n: base.n + (sceneMeta?.webgl || 0) };
   let out;
-  try {
-    out = deal(idx.moments, { count, seed: a.seed != null && a.seed !== true ? String(a.seed) : undefined, history, exclude, kinds: list(a.kind), fits: list(a.fits), photo: !!a.photo, page: pg.page, used: ctx.n });
-  } catch (e) { die(e.message); }
+  // a moment or a scene, never both: a page with a scene (dealt or named) is that scene's page
+  if (sceneMeta) out = { seed: options.seed, picks: [], notes: ['moment: none, the scene ' + sceneMeta.id + ' is this page\'s motion (a moment or a scene, never both)'] };
+  else try { out = beside(sceneMeta); } catch (e) { die(e.message); }
+  if (a.json && !out.picks.length) console.error('moment none');
   out.notes.forEach(n => console.error(n));
-  if (a.history && a.history !== true) {
+  if (a.history && a.history !== true && !a['no-record']) {
     const at = new Date().toISOString();
     hist.moments = [...(hist.moments || []), ...out.picks.map(p => ({ id: p.id, at, seed: out.seed }))].slice(-200);
-    fs.mkdirSync(path.dirname(path.resolve(a.history)), { recursive: true });
-    fs.writeFileSync(a.history, JSON.stringify(hist, null, 1) + '\n');
+    writeHistory(a.history, hist);
   }
-  if (a.json) console.log(JSON.stringify({ seed: out.seed, page: pg.page, contexts: { page: ctx.n, moments: out.picks.reduce((t, p) => t + (p.webgl || 0), 0), budget: BUDGET }, picks: out.picks.map(p => ({ id: p.id, kind: p.kind, fits: p.fits, trigger: p.trigger, webgl: p.webgl, phone: p.phone, needs: p.needs })) }));
+  const rides = {};
+  let statement = !!sceneMeta?.fits?.includes('statement');
+  const rideRoll = rng(out.seed + ':headings');
+  for (const [i, m] of out.picks.entries()) {
+    if (!headingMoments.has(m.id)) continue;
+    if (carry.has('words') && !statement && rideRoll() < 1 / 3) { rides[m.id] = 'statement'; statement = true; }
+    else rides[m.id] = i > 0 && !sceneMeta?.fits?.includes('close') && !out.picks.some(p => p.fits.length === 1 && p.fits[0] === 'closing') && rideRoll() < 0.5 ? 'close' : 'h2';
+  }
+  const gl = ctx.n + out.picks.reduce((t, p) => t + (p.webgl || 0), 0);
+  if (a.json) console.log(JSON.stringify({ seed: out.seed, page, tone: tone || null, rides, sceneFits: sceneMeta?.fits || [], scene: dealtScene ? (dealtScene.scene ? dealtScene.scene.id : null) : scene, contexts: { page: ctx.n, moments: gl - ctx.n, budget: BUDGET }, picks: out.picks.map((p, i) => ({ id: p.id, kind: p.kind, fits: p.fits, intensity: p.intensity, early: i === 0 && p.intensity !== 'quiet' && p.fits.some(f => f !== 'closing'), trigger: p.trigger, webgl: p.webgl, phone: p.phone, phoneRuns: !!p.phoneRuns, pointerOnly: !!p.pointerOnly, needs: p.needs, text: p.text || null })) }));
   else {
-    console.log(`seed ${out.seed} · page ${pg.page} · live WebGL contexts ${ctx.n + out.picks.reduce((t, p) => t + (p.webgl || 0), 0)} of ${BUDGET}`);
-    out.picks.forEach((p, i) => console.log(`${i + 1}. ${p.id.padEnd(20)} ${p.kind} · ${p.fits.join('/')} · ${p.trigger}${p.webgl ? ' · one WebGL context' : ''}${p.needs?.photo ? ' · needs a photograph' : ''}\n   ${p.look}`));
+    console.log(`seed ${out.seed} · page ${page}${tone ? ' · tone ' + tone : ''} · live WebGL contexts ${gl} of ${BUDGET}`);
+    if (dealtScene) console.log(sceneLine(dealtScene.scene));
+    if (!out.picks.length) { console.log('moment none'); return; }
+    out.picks.forEach((p, i) => console.log(`${i + 1}. ${p.id.padEnd(20)} ${p.kind} · ${p.fits.join('/')} · ${p.intensity}${i === 0 && p.intensity !== 'quiet' && p.fits.some(f => f !== 'closing') ? ' · place it in the first three screens' : ''}${p.fits.length === 1 && p.fits[0] === 'closing' ? ' · the close: the footer keeps its links row only' : ''}${p.webgl ? ' · one WebGL context' : ''}${p.needs?.photo ? ' · needs a photograph' : ''}${p.phoneRuns ? ' · runs on a phone' : ''}${p.pointerOnly ? ' · the extra: it answers a mouse only' : ''}\n   ${p.look}${rides[p.id] ? '\n   ' + rideLine(rides[p.id]) + textRule(p.text) : p.needs?.words ? '\n   the copy: ' + p.needs.words.replace('the closing section of its own', 'the close') + textRule(p.text) : ''}`));
+    console.log("Give each moment a different content section. Write its id, section and purpose in the plan and use the indicated copy count.");
+    console.log('Dealt again to swap one moment: take one of these, keep the others, and write it on the plan comment\'s moments line as "<id> (re-dealt for <the old id>)"; the gate\'s deal-drift reads that line.');
   }
 }
 
 /* ------------------------------------------------------------------ serve */
-const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ico': 'image/x-icon', '.txt': 'text/plain' };
-function server(port, root = ROOT) {
-  const srv = http.createServer((req, res) => {
-    let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
-    if (p.endsWith('/')) p += 'index.html';
-    const file = path.join(root, p);
-    if (!file.startsWith(root) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end('not found'); }
-    res.writeHead(200, { 'content-type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream', 'cache-control': 'no-store' });
-    fs.createReadStream(file).pipe(res);
-  });
-  return new Promise((resolve, reject) => { srv.on('error', reject); srv.listen(port, '127.0.0.1', () => resolve(srv)); });
+// lib/serve.mjs: 127.0.0.1 only, GET and HEAD, nothing outside the served folder (links and junctions followed first)
+async function server(port, root = ROOT) {
+  const srv = createStaticServer(root);
+  await listenLocal(srv, port, port);
+  return srv;
 }
 async function cmdServe(a) {
   const port = +(a.port || 5720);
@@ -305,21 +601,22 @@ async function cmdServe(a) {
 function cmdGallery() {
   const idx = readIndex();
   const shown = idx.moments.filter(m => !m.retired);
-  const rows = shown.map(m => `<li><a href="${m.id}/demo.html"><b>${m.name}</b> <span>${m.kind} · ${m.fits.join(', ')} · ${m.trigger}${m.webgl ? ' · WebGL' : ''} · ${m.pages.join(', ')}</span><p>${m.look}</p><p class="ph">Phone and reduced motion: ${m.phone}</p></a></li>`).join('\n');
+  const rows = shown.map(m => `<li><a href="${m.id}/demo.html"><b>${m.name}</b> <span>${m.kind} · ${m.fits.join(', ')} · ${m.trigger} · ${m.intensity}${m.webgl ? ' · WebGL' : ''} · ${(m.tones || []).join(', ')}</span><p>${m.look}</p><p class="ph">Phone: ${m.phone} Reduced motion: ${m.reduced}</p></a></li>`).join('\n');
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Moments</title>
 <style>body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#111;background:#fff;padding:48px 24px}h1{font-size:28px;font-weight:500;margin:0 0 8px}p.lead{color:#555;margin:0 0 32px;max-width:60ch}ul{list-style:none;padding:0;margin:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}li a{display:block;padding:16px 20px;border:1px solid #e5e5e5;border-radius:12px;color:inherit;text-decoration:none}li a:hover{border-color:#999}li b{font-weight:500}li span{display:block;color:#666;font-size:13px;margin:2px 0 6px}li p{margin:0;color:#333;font-size:14px}li p.ph{margin-top:6px;color:#666;font-size:13px}</style></head>
-<body><h1>Moments</h1><p class="lead">${shown.length} creative moments, one or two a page on every kind; a place, product or service page is dealt only the photo- and type-led ones that list it (references/moments.md). Each link is a full demo page; the moment is marked data-moment in its source.</p><ul>${rows}</ul></body></html>`;
-  fs.writeFileSync(path.join(DIR, 'gallery.html'), html);
+<body><h1>Moments</h1><p class="lead">${shown.length} creative moments, one when the brief asks for motion or the temper is lively or loud, dealt by fit: each carries tones (warm, editorial, product, tech, playful) and an intensity, and every kind takes the tones and intensities that fit it (references/moments.md, The fit rule). Each link is a full demo page; the moment is marked data-moment in its source.</p><ul>${rows}</ul></body></html>`;
+  writeFile(path.join(DIR, 'gallery.html'), html);
   console.log(`wrote ${path.join(DIR, 'gallery.html')} (${shown.length} moments)`);
 }
 
 /* ------------------------------------------------------------------ shoot */
 function findChrome() {
-  const c = [process.env.CHROME_PATH, 'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe', '/usr/bin/google-chrome', '/usr/bin/chromium'];
-  const f = c.find(p => p && fs.existsSync(p));
+  const f = findBrowser();
   if (!f) throw new Error('no Chrome found (set CHROME_PATH)');
   return f;
 }
+// text from a page (its console, a failure note) and file names, shown in the contact sheet as text, never as markup
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 // a profile stays in the OS temp folder or the project: a relative --profile that leads out of this folder (or the folder
 // itself) goes to .taste-skill/chrome-<name>
 const inProject = (p, name) => {
@@ -343,28 +640,21 @@ async function cmdShoot(a) {
   let moments = idx.moments.filter(m => !only || only.includes(m.id));
   if (a.url && a.url !== true) { const rel = String(a.url).replace(/^\/+/, ''); moments = [{ id: path.basename(rel, '.html'), demo: rel, states: { start: { see: true, wait: 400 }, middle: { see: true, wait: 400 }, end: { see: true, wait: 900 } } }]; }
   if (!moments.length) die('shoot: no moment matches --only');
-  fs.mkdirSync(out, { recursive: true });
-  fs.mkdirSync(profile, { recursive: true });
+  ensureDir(out);
   const srv = await server(port);
-  const portFile = path.join(profile, 'DevToolsActivePort');
-  try { fs.rmSync(portFile); } catch { /* none */ }
   const W0 = widths[0], H0 = W0 < 600 ? 844 : 900;
-  const child = spawn(findChrome(), ['--headless=new', `--user-data-dir=${profile}`, '--remote-debugging-port=0', '--no-first-run', '--no-default-browser-check',
-    '--disable-extensions', '--hide-scrollbars', '--mute-audio', '--disable-gpu', '--use-angle=swiftshader', '--enable-unsafe-swiftshader',
-    `--window-size=${W0},${H0}`, 'about:blank'], { stdio: 'ignore', windowsHide: true });
-  const kill = () => { if (child.exitCode != null) return; try { execFileSync('taskkill', ['/PID', String(child.pid), '/T', '/F'], { stdio: 'ignore' }); } catch { try { child.kill(); } catch { /* gone */ } } };
+  // a fresh profile folder under --profile, removed at close; the protocol over a pipe, no debugging port (lib/browser.mjs)
+  let chrome;
+  try { chrome = startChrome({ exe: findChrome(), base: profile, args: ['--disable-extensions', '--hide-scrollbars', '--mute-audio', ...CPU_GL, `--window-size=${W0},${H0}`] }); }
+  catch (e) { srv.close(); die('shoot: ' + e.message); }
+  const kill = () => chrome.kill();
   const guard = setTimeout(() => { console.error('shoot: timed out'); kill(); process.exit(2); }, 20 * 60 * 1000);
   const report = [];
   try {
-    let dport = null;
-    for (let i = 0; i < 150 && !dport; i++) { await sleep(100); try { dport = parseInt(fs.readFileSync(portFile, 'utf8'), 10) || null; } catch { /* not yet */ } }
-    if (!dport) throw new Error('Chrome did not start');
-    const ver = await (await fetch(`http://127.0.0.1:${dport}/json/version`)).json();
-    const ws = new WebSocket(ver.webSocketDebuggerUrl);
-    await new Promise((r, j) => { ws.addEventListener('open', r, { once: true }); ws.addEventListener('error', j, { once: true }); });
-    let id = 0; const pend = new Map(), subs = [];
-    ws.addEventListener('message', e => { const m = JSON.parse(e.data); if (m.id && pend.has(m.id)) { pend.get(m.id)(m); pend.delete(m.id); } else subs.forEach(f => f(m)); });
-    const send = (method, params = {}, sessionId) => new Promise(r => { const i = ++id; pend.set(i, r); ws.send(JSON.stringify({ id: i, method, params, sessionId })); });
+    await chrome.ready;
+    const subs = [];
+    chrome.on(m => subs.forEach(f => f(m)));
+    const send = chrome.send;
     const { result: { targetId } } = await send('Target.createTarget', { url: 'about:blank' });
     const { result: { sessionId } } = await send('Target.attachToTarget', { targetId, flatten: true });
     const S = async (m, p) => { const r = await send(m, p, sessionId); if (r.error) throw new Error(`${m}: ${r.error.message}`); return r.result; };
@@ -421,7 +711,7 @@ async function cmdShoot(a) {
           await sleep(spec.wait ?? 400);
           const { data } = await S('Page.captureScreenshot', { format: 'png' });
           const name = `${m.id}-${W}-${st}${a.reduced ? '-reduced' : ''}.png`;
-          fs.writeFileSync(path.join(out, name), Buffer.from(data, 'base64'));
+          writeFile(path.join(out, name), Buffer.from(data, 'base64'));
           if (a.probe && a.probe !== true) { try { console.log(`  probe: ${JSON.stringify(await ev(String(a.probe)))}`); } catch (e) { console.log(`  probe failed: ${e.message}`); } }
           const failed = await ev(`[...document.querySelectorAll('[data-moment-failed]')].map(e => e.dataset.moment + ': ' + e.dataset.momentFailed).join('; ')`);
           const gl = await ev(`document.querySelectorAll('canvas').length`);
@@ -442,16 +732,15 @@ async function cmdShoot(a) {
     process.exitCode = 1;
   } finally {
     clearTimeout(guard);
-    await sleep(300);
-    kill();
+    await chrome.close();
     srv.close();
   }
   // contact sheet
   const byMoment = new Map();
   report.forEach(r => { if (!byMoment.has(r.id)) byMoment.set(r.id, []); byMoment.get(r.id).push(r); });
-  const sheet = `<!doctype html><html><head><meta charset="utf-8"><title>moment shots</title><style>body{margin:0;padding:24px;font:14px system-ui;background:#eee;color:#111}h2{font-weight:500;margin:32px 0 8px}div.row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start}figure{margin:0}img{display:block;border:1px solid #ccc;background:#fff;max-height:420px}figcaption{color:#555;font-size:12px;margin-top:4px}.bad{color:#b00}</style></head><body><h1 style="font-weight:500">Moments: ${moments.length} × ${widths.join('/')} × ${states.join('/')}${a.reduced ? ' (reduced motion)' : ''}</h1>${[...byMoment].map(([mid, rows]) => `<h2>${mid}</h2><div class="row">${rows.map(r => `<figure><img src="${r.file}" alt=""><figcaption>${r.w} · ${r.state}${r.failed ? ` <span class="bad">${r.failed}</span>` : ''}${r.logs.length ? ` <span class="bad">${r.logs.join(' | ')}</span>` : ''}</figcaption></figure>`).join('')}</div>`).join('')}</body></html>`;
-  fs.writeFileSync(path.join(out, 'index.html'), sheet);
-  fs.writeFileSync(path.join(out, 'report.json'), JSON.stringify(report, null, 1));
+  const sheet = `<!doctype html><html><head><meta charset="utf-8"><title>moment shots</title><style>body{margin:0;padding:24px;font:14px system-ui;background:#eee;color:#111}h2{font-weight:500;margin:32px 0 8px}div.row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start}figure{margin:0}img{display:block;border:1px solid #ccc;background:#fff;max-height:420px}figcaption{color:#555;font-size:12px;margin-top:4px}.bad{color:#b00}</style></head><body><h1 style="font-weight:500">Moments: ${moments.length} × ${widths.join('/')} × ${states.join('/')}${a.reduced ? ' (reduced motion)' : ''}</h1>${[...byMoment].map(([mid, rows]) => `<h2>${esc(mid)}</h2><div class="row">${rows.map(r => `<figure><img src="${esc(encodeURIComponent(r.file))}" alt=""><figcaption>${esc(r.w)} · ${esc(r.state)}${r.failed ? ` <span class="bad">${esc(r.failed)}</span>` : ''}${r.logs.length ? ` <span class="bad">${esc(r.logs.join(' | '))}</span>` : ''}</figcaption></figure>`).join('')}</div>`).join('')}</body></html>`;
+  writeFile(path.join(out, 'index.html'), sheet);
+  writeFile(path.join(out, 'report.json'), JSON.stringify(report, null, 1));
   console.log(`contact sheet: ${path.join(out, 'index.html')}`);
 }
 
@@ -467,8 +756,8 @@ function cmdSheet(a) {
     by.get(m[1]).push({ file: f, w: m[2], state: m[3] + (m[4] || '') });
   }
   const order = { start: 0, middle: 1, end: 2 };
-  const html = `<!doctype html><html><head><meta charset="utf-8"><title>moment shots</title><style>body{margin:0;padding:24px;font:14px system-ui;background:#eee;color:#111}h2{font-weight:500;margin:32px 0 8px}div.row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start}figure{margin:0}img{display:block;border:1px solid #ccc;background:#fff;max-height:420px}figcaption{color:#555;font-size:12px;margin-top:4px}</style></head><body><h1 style="font-weight:500">Moments: ${by.size} (${files.length} shots)</h1>${[...by].map(([id, rows]) => `<h2>${id}</h2><div class="row">${rows.sort((x, y) => (+y.w - +x.w) || (order[x.state.split('-')[0]] - order[y.state.split('-')[0]])).map(r => `<figure><img src="${r.file}" alt="" loading="lazy"><figcaption>${r.w} · ${r.state}</figcaption></figure>`).join('')}</div>`).join('')}</body></html>`;
-  fs.writeFileSync(path.join(out, 'index.html'), html);
+  const html = `<!doctype html><html><head><meta charset="utf-8"><title>moment shots</title><style>body{margin:0;padding:24px;font:14px system-ui;background:#eee;color:#111}h2{font-weight:500;margin:32px 0 8px}div.row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start}figure{margin:0}img{display:block;border:1px solid #ccc;background:#fff;max-height:420px}figcaption{color:#555;font-size:12px;margin-top:4px}</style></head><body><h1 style="font-weight:500">Moments: ${by.size} (${files.length} shots)</h1>${[...by].map(([id, rows]) => `<h2>${esc(id)}</h2><div class="row">${rows.sort((x, y) => (+y.w - +x.w) || (order[x.state.split('-')[0]] - order[y.state.split('-')[0]])).map(r => `<figure><img src="${esc(encodeURIComponent(r.file))}" alt="" loading="lazy"><figcaption>${esc(r.w)} · ${esc(r.state)}</figcaption></figure>`).join('')}</div>`).join('')}</body></html>`;
+  writeFile(path.join(out, 'index.html'), html);
   console.log(`contact sheet: ${path.join(out, 'index.html')} (${files.length} shots, ${by.size} moments)`);
 }
 
@@ -511,7 +800,8 @@ function cmdCheck(a) {
   if (pg && !pg.page) faults.push(pg.none);
   const found = auditPage(html);
   if (found.length && !pg) warns.push('pass --page <kind> to check the page kind and the WebGL budget');
-  if (found.length > 2) faults.push(`${found.length} moments on the page (one or two)`);
+  const counted = found.filter(f => byId.get(f.id)?.counts !== false);
+  if (counted.length > 2) faults.push(`${counted.length} moments on the page (at most two on a long page)`);
   const ids = found.map(f => f.id);
   ids.filter((id, i) => ids.indexOf(id) !== i).forEach(id => faults.push(`${id} twice`));
   let gl = 0;
@@ -519,7 +809,8 @@ function cmdCheck(a) {
     const m = byId.get(f.id);
     if (!m) { faults.push(`${f.id} is not a moment (assets/moments/index.json)`); continue; }
     if (m.retired) faults.push(`${f.id} is retired (${m.retired})`);
-    if (pg && pg.page && !m.pages.includes(pg.page)) faults.push(`${f.id} does not fit a ${pg.page} page`);
+    // m.pages: every kind the deal can reach, with or without a --tone (kindsFor)
+    if (pg && pg.page && !m.retired && !(m.pages || []).includes(pg.page)) faults.push(`${f.id} does not fit a ${pg.page} page (its tones ${(m.tones || []).join(', ')}, ${m.intensity}${m.webgl ? ', WebGL' : ''}; a ${pg.page} page takes ${FIT[pg.page].tones.join(', ')}, ${FIT[pg.page].intensity.join(', ')})`);
     if (f.inCard) faults.push(`${f.id} sits in a card: nothing on a card moves on scroll`);
     if (f.captions) faults.push(`${f.id} holds a figcaption: no caption under a visual`);
     gl += m.webgl || 0;
@@ -529,13 +820,14 @@ function cmdCheck(a) {
     const m = byId.get(f.id), n = byId.get(g.id);
     if (m && n && f.id < g.id) {
       if ((m.avoidWith || []).includes(n.id) || (n.avoidWith || []).includes(m.id)) faults.push(`${f.id} and ${g.id} avoid each other`);
-      const grp = x => (x.kind === 'hover' || x.kind === 'liquid' ? 'pointer' : x.kind);
-      if (pg && pg.page && isOther(pg.page)) { if (m.fits.includes('statement') === n.fits.includes('statement') && m.kind === n.kind) faults.push(`${f.id} and ${g.id} are both ${m.fits.includes('statement') ? 'statement' : 'section'} moments of one kind: on a ${pg.page} page the two are one statement and one section, or two kinds`); }
-      else if (grp(m) === grp(n)) faults.push(`${f.id} and ${g.id} are both ${grp(m)} moments`);
+      else if (m.counts !== false && n.counts !== false && !canShare(m, n)) faults.push(`${f.id} and ${g.id} do not share a page: two of one kind are one statement and one section, one pointer moment a page, one WebGL moment a page`);
     }
   }
+  const known = counted.map(f => byId.get(f.id)).filter(Boolean);
+  if (known.length && !known.some(m => m.phoneRuns)) warns.push('no moment on the page runs on a phone: deal again (every moment but liquid-hover and cursor-spotlight runs there)');
+  if (known.some(m => m.pointerOnly)) warns.push('a dealt moment must also work without a mouse');
   const ctx = pageContexts({ scene: a.scene && a.scene !== true ? a.scene : null, effects: list(a.effects) || [], contexts: a.contexts });
-  for (const f of found) if (ctx.avoid.includes(f.id)) faults.push(`${f.id} is in the avoidMoments of the scene ${a.scene} (assets/scenes/index.json)`);
+  for (const f of found) if (ctx.avoid.includes(f.id)) faults.push(`${f.id} is in the avoidMoments of the scene ${a.scene} (assets/scenes/${a.scene}/meta.json)`);
   if (ctx.n + gl > BUDGET) faults.push(`${ctx.n + gl} live WebGL contexts (${ctx.n} on the page, ${gl} in moments), the cap is ${BUDGET}`);
   if (found.length) {
     if (!/moments\.js|system\.js/.test(html)) faults.push('no loader: the page names neither assets/moments/moments.js nor system.js');
@@ -560,6 +852,7 @@ if (isMain) {
   else if (cmd === 'sheet') cmdSheet(a);
   else if (cmd === 'list') cmdList(a);
   else if (cmd === 'pick') cmdPick(a);
+  else if (cmd === 'scene') cmdScene(a);
   else if (cmd === 'check') cmdCheck(a);
   else if (cmd === 'gallery') cmdGallery();
   else if (cmd === 'serve') cmdServe(a);

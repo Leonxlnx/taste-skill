@@ -14,12 +14,12 @@
 <link rel="stylesheet" href="layout.css">
 <style>
 :root {
-  --p-bg: #ffffff; --p-surface: #f3f3f1; --p-ink: #111111; --p-muted: #5f5f5c;
+  --p-bg: #ffffff; --p-surface: #f3f3f1; --p-ink: #111111; --p-muted: #494949;
   --p-accent: #e2472b; --p-accent-ink: #ffffff; --p-action: #111111; --p-action-ink: #ffffff;
-  --p-inv-bg: #111111; --p-inv-surface: #1c1c1c; --p-inv-ink: #f4f4f2; --p-inv-muted: #a3a3a0;
+  --p-inv-bg: #111111; --p-inv-surface: #1c1c1c; --p-inv-ink: #f4f4f2; --p-inv-muted: #b2b2b2;
   --p-inv-accent: #ff7a5c; --p-inv-accent-ink: #111111; --p-inv-action: #f4f4f2; --p-inv-action-ink: #111111;
   --font-display: "Host Grotesk", system-ui, sans-serif; --font-text: "Host Grotesk", system-ui, sans-serif;
-  --display-weight: 500; --display-tracking: -0.035em; --display-tracking-xl: -0.045em; --ly-scale: 1;
+  --display-weight: 500; --display-tracking: -0.035em; --display-tracking-xl: -.012em; --ly-scale: 1;
 }
 /* the collage's pieces: sized in % of the collage, their text in container units, so the phone shows the same picture smaller */
 .ly-collage { container-type: inline-size; }
@@ -90,16 +90,17 @@
 </header>
 
 <main id="top">
-  <section class="hero hero--triptych" data-enter aria-labelledby="hero-h">
+  <section class="hero hero--triptych" data-enter="still" aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
-      <div class="span-3">
+      <div class="hero__text span-7">
         <h1 id="hero-h">Menus and posters for restaurants</h1>
         <p class="hero__lead">Change a price once and every menu, poster, table card and screen follows. From €19 a month.</p>
+        <div class="hero__cta"><a class="btn btn--primary" href="#made">Start designing</a></div>
       </div>
-      <div class="ly-collage span-6 start-4" role="img" aria-label="A lunch menu, a poster for a coffee week and a table card, each made in Carte from the same price list">
+      <div class="ly-collage span-5 start-8" role="img" aria-label="A lunch menu, a poster for a coffee week and a table card, each made in Carte from the same price list">
         <div class="ly-collage__set is-on">
           <div class="ly-piece" style="left: 40%; top: 38%; width: 56%; height: 58%"><img src="img/photo-c166.jpg" alt="" style="object-position: 50% 55%"></div>
-          <div class="ly-piece pc-menu" style="left: 4%; top: 6%; width: 50%">
+          <div class="ly-piece pc-menu" style="left: 4%; top: 0%; width: 50%">
             <h4>Lunch</h4>
             <div class="it"><b>Tomato and basil soup</b><span>£6.50</span><small>Sourdough, olive oil</small></div>
             <div class="it"><b>Leek and Gruyère tart</b><span>£9.80</span><small>Green salad</small></div>
@@ -114,18 +115,17 @@
           </div>
         </div>
         <div class="ly-collage__set" aria-hidden="true">
-          <div class="ly-piece pc-poster" style="left: 4%; top: 6%; width: 54%; height: 78%"><img src="img/photo-c7.jpg" alt="" style="object-position: 50% 45%"><div><strong>Coffee week, 12 to 18 May</strong><small>Every filter £2 · Leith Walk</small></div></div>
+          <div class="ly-piece pc-poster" style="left: 4%; top: 0%; width: 54%; height: 78%"><img src="img/photo-c7.jpg" alt="" style="object-position: 50% 45%"><div><strong>Coffee week, 12 to 18 May</strong><small>Every filter £2 · Leith Walk</small></div></div>
           <div class="ly-piece pc-phone" style="left: 64%; top: 34%; width: 32%; height: 62%"><div><img src="img/photo-c7.jpg" alt="" style="object-position: 50% 45%"><p>Coffee week</p></div></div>
           <div class="ly-piece pc-swatch" style="left: 40%; top: 12%; width: 34%"><span>Poster colour</span><div class="dots"><i class="on" style="background:#1d2b23"></i><i style="background:#e2472b"></i><i style="background:#f6efe2; box-shadow: inset 0 0 0 1px #ddd"></i><i style="background:#2f5d86"></i></div></div>
         </div>
         <div class="ly-collage__set" aria-hidden="true">
-          <div class="ly-piece" style="left: 4%; top: 6%; width: 62%; height: 44%"><img src="img/photo-m61660576.jpg" alt="" style="object-position: 50% 55%"></div>
+          <div class="ly-piece" style="left: 4%; top: 0%; width: 62%; height: 44%"><img src="img/photo-m61660576.jpg" alt="" style="object-position: 50% 55%"></div>
           <div class="ly-piece" style="left: 46%; top: 56%; width: 50%; height: 40%"><img src="img/photo-c96.jpg" alt="" style="object-position: 50% 50%"></div>
           <div class="ly-piece pc-tent" style="left: 6%; top: 54%; width: 46%"><small>Today's soup</small><strong>Tomato and basil</strong><span>With sourdough · £6.50</span></div>
           <div class="ly-piece pc-sched" style="left: 58%; top: 18%; width: 38%"><b>Screens</b><div class="ln"><span>Lunch menu</span><em>11:30</em></div><div class="ln"><span>Dinner menu</span><em>17:00</em></div></div>
         </div>
       </div>
-      <div class="span-3 start-10 hero__cta"><a class="btn btn--primary" href="#made">Start designing</a></div>
     </div></div>
   </section>
 
@@ -142,19 +142,20 @@
       </div>
     </div>
   </section>
-</main>
-
-<footer class="footer closing" aria-labelledby="close-h">
+<section class="section closing" data-family="closing-action" aria-labelledby="close-h">
   <div class="wrap">
     <div class="closing__cta close--type">
       <div class="section-head"><h2 id="close-h">Start designing</h2></div>
-      <a class="btn btn--primary btn--xl btn--wide" href="#made">Start designing<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      <a class="btn btn--primary btn--xl btn--wide" href="#made">Start designing</a>
     </div>
+  </div>
+</section>
+</main>
+<footer class="footer" aria-label="Footer"><div class="wrap">
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-5">
           <a class="nav__logo" href="#top"><span class="mark" data-mark="petal" aria-hidden="true"></span>Carte</a>
-          <p class="footer__lede">Menus, posters and table cards for restaurants.</p>
         </div>
         <div class="span-3 start-7 footer__col"><h4>Product</h4><ul><li><a href="#made">Menus</a></li><li><a href="#made">Screens</a></li><li><a href="#made">Pricing</a></li></ul></div>
         <div class="span-3 footer__col"><h4>Company</h4><ul><li><a href="#made">About</a></li><li><a href="#made">Help</a></li></ul></div>

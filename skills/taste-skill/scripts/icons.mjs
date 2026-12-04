@@ -52,10 +52,13 @@
   From code: import { resolveIcon, loadIndex } from './icons.mjs' gives the same resolver (the CLI only runs when this file is
   run directly).
 */
+import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { request } from './lib/net.mjs';
+import { writeFile, ensureDir } from './lib/files.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const INDEX = path.resolve(HERE, '..', 'assets', 'icons', 'index.json');
@@ -87,14 +90,28 @@ const flag = k => argv.includes('--' + k);
 const opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 && argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[i + 1] : d; };
 const positional = () => argv.slice(1).filter((a, i, arr) => !a.startsWith('--') && !valueFlags.has((arr[i - 1] || '').replace(/^--/, '')));
 
+// the cache is used only when it is this user's own folder (on a shared temp folder another account could have made it
+// first and filled it); a file in it is read only when it is a plain file, never a link
+let cacheOk = null;
+function cacheUsable() {
+  if (cacheOk !== null) return cacheOk;
+  try {
+    ensureDir(CACHE);
+    const st = fs.lstatSync(CACHE);
+    cacheOk = st.isDirectory() && !(typeof process.getuid === 'function' && st.uid !== process.getuid());
+  } catch { cacheOk = false; }
+  if (!cacheOk) console.error(`icons: the cache ${CACHE} is not this user's own folder: fetching without it`);
+  return cacheOk;
+}
+// a pinned file from cdn.jsdelivr.net (lib/net.mjs refuses any other host)
 async function fetchCached(url) {
-  fs.mkdirSync(CACHE, { recursive: true });
+  const cache = cacheUsable();
   const f = path.join(CACHE, url.replace(/^https:\/\//, '').replace(/[^a-z0-9.@-]+/gi, '_'));
-  if (fs.existsSync(f)) return fs.readFileSync(f, 'utf8');
-  const r = await fetch(url);
+  if (cache) { try { if (fs.lstatSync(f).isFile()) return fs.readFileSync(f, 'utf8'); } catch { /* not cached */ } }
+  const r = await request(url);
   if (!r.ok) throw new Error(`${r.status} ${url}`);
   const t = await r.text();
-  fs.writeFileSync(f, t);
+  if (cache) { try { writeFile(f, t); } catch { /* a cache that cannot be written is skipped */ } }
   return t;
 }
 let noCrop = false;
@@ -331,7 +348,7 @@ async function fetchCmd(idsOverride, quiet) {
   }
   if (!ids.length) { console.error('icons: nothing to fetch (give ids, or --tag <tag>; icons.mjs list --tags shows the tags)'); process.exit(1); }
   { const o = path.resolve(out), c = path.resolve(CACHE), rl = path.relative(o, c); if (!rl || (!rl.startsWith('..') && !path.isAbsolute(rl))) { console.error(`icons: the cache (${c}) is inside --out (${o}) and would be published with the site: set TASTE_SKILL_ICON_CACHE to a folder outside it`); process.exit(1); } }
-  fs.mkdirSync(out, { recursive: true });
+  ensureDir(out);
   const credFile = path.join(out, 'icons-credits.json');
   let credits = [];
   try { credits = JSON.parse(fs.readFileSync(credFile, 'utf8')); } catch {}
@@ -345,7 +362,7 @@ async function fetchCmd(idsOverride, quiet) {
       /* the decision is baked into the file, so diagram.js and any page read it and never guess again: data-ic is violet
          (print in the text colour), ink (a black mark: take the ink) or paper (a white mark) */
       const dataIc = r.set === 'ui' ? '' : r.violet && flag('mono') ? 'violet' : r.tone || '';   // violet (text colour in diagram.js) only when --mono asks for it
-      fs.writeFileSync(path.join(out, file), dataIc ? r.svg.replace(/^<svg /, '<svg data-ic="' + dataIc + '" ') : r.svg);
+      writeFile(path.join(out, file), dataIc ? r.svg.replace(/^<svg /, '<svg data-ic="' + dataIc + '" ') : r.svg);
       const m = SETS[r.set];
       credits = credits.filter(c => c.file !== file);
       credits.push({ file, icon: `${r.set}:${r.name}`, name: r.title, kind: r.kind, source: `${m.pkg}@${m.ver}`, author: m.author, licence: m.licence, url: m.url, trademark: r.set !== 'ui' && r.set !== 'file', ...(r.brand && r.brand.url ? { markUrl: r.brand.url } : {}), ...(r.set === 'si' ? { colour: 'one-colour fallback in the brand hex' } : {}) });
@@ -379,7 +396,7 @@ async function fetchCmd(idsOverride, quiet) {
     } catch (e) { failed++; console.error(`icons: ${e.message}`); }
   }
   credits.sort((a, b) => a.file.localeCompare(b.file));
-  fs.writeFileSync(credFile, JSON.stringify(credits, null, 2) + '\n');
+  writeFile(credFile, JSON.stringify(credits, null, 2) + '\n');
   process.exit(failed ? 1 : 0);
 }
 
@@ -478,7 +495,7 @@ async function checkCmd() {
   console.log(`colour marks whose box could not be measured (transform, clip or mask: printed in the set's own box): ${unmeasured.length}: ${unmeasured.join(' ') || '-'}`);
   console.log(`still small in their box after the crop (fill < 70%): ${small.join(', ') || '-'}`);
   console.log(`one-colour fallbacks (si:, no colour mark exists): ${entries.filter(a => a.icon.startsWith('si:')).map(a => a.id).join(' ') || '-'}`);
-  if (flag('mark') && !bad) { fs.writeFileSync(INDEX, JSON.stringify(idx, null, 1)); console.log('index.json marked'); }
+  if (flag('mark') && !bad) { writeFile(INDEX, JSON.stringify(idx, null, 1)); console.log('index.json marked'); }
   console.log(`${n} entries, ${bad} problems`);
   process.exit(bad ? 1 : 0);
 }
@@ -491,7 +508,7 @@ async function checkCmd() {
    fetch crops to them. Needs a Chrome (CHROME_PATH or the usual places); run it when the curated list changes. */
 async function measureCmd() {
   noCrop = true;
-  const { spawn, execFileSync } = await import('node:child_process');
+  const { startChrome, findBrowser, CPU_GL } = await import('./lib/browser.mjs');
   const idx = loadIndex();
   // default Chrome profile folder: --profile, else $TASTE_SKILL_TMP/chrome/<tool>-<pid>, else a fresh folder under the system temp dir
   const defaultProfile = () => process.env.TASTE_SKILL_TMP ? path.join(process.env.TASTE_SKILL_TMP, 'chrome', 'icons-' + process.pid) : path.join(os.tmpdir(), 'taste-skill-icons-' + process.pid);
@@ -506,7 +523,7 @@ async function measureCmd() {
     return to;
   };
   const profile = opt('profile') ? inProject(opt('profile'), 'icons') : path.resolve(defaultProfile());
-  const chromePath = [process.env.CHROME_PATH, 'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe', '/usr/bin/google-chrome', '/usr/bin/chromium', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find(p => p && fs.existsSync(p));
+  const chromePath = findBrowser();
   if (!chromePath) { console.error('icons: no Chrome found (set CHROME_PATH)'); process.exit(1); }
   const seen = new Set(), items = [];
   for (const a of [...idx.apps, ...idx.files]) {
@@ -517,28 +534,20 @@ async function measureCmd() {
     const vb = (r.svg.match(/viewBox="([^"]+)"/) || [])[1];
     items.push({ key: a.icon, svg: r.svg.replace(/viewBox="[^"]+"/, `viewBox="${vb}"`), vb: vb.split(/\s+/).map(Number), x, y });
   }
-  fs.rmSync(profile, { recursive: true, force: true });
-  fs.mkdirSync(profile, { recursive: true });
-  const child = spawn(chromePath, ['--headless=new', `--user-data-dir=${profile}`, '--remote-debugging-port=0', '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--mute-audio', '--disable-gpu', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', 'about:blank'], { stdio: 'ignore' });
-  const killChrome = () => { try { if (process.platform === 'win32') execFileSync('taskkill', ['/PID', String(child.pid), '/T', '/F'], { stdio: 'ignore' }); else child.kill('SIGKILL'); } catch {} };
+  // a fresh profile folder under --profile, removed at close; the protocol over a pipe, no debugging port (lib/browser.mjs)
+  const chrome = startChrome({ exe: chromePath, base: profile, args: ['--disable-extensions', '--mute-audio', ...CPU_GL] });
   try {
-    let port = 0;
-    for (let i = 0; i < 100 && !port; i++) { await new Promise(r => setTimeout(r, 150)); try { port = +fs.readFileSync(path.join(profile, 'DevToolsActivePort'), 'utf8').split('\n')[0]; } catch {} }
-    if (!port) throw new Error('Chrome did not start');
-    let target;
-    for (let i = 0; i < 50 && !target; i++) { try { target = (await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find(t => t.type === 'page'); } catch {} if (!target) await new Promise(r => setTimeout(r, 150)); }
-    if (!target) throw new Error('no page target');
-    const ws = new WebSocket(target.webSocketDebuggerUrl);
-    await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
-    const send = expression => new Promise((res, rej) => {
-      const id = 1;
-      ws.onmessage = m => { const d = JSON.parse(m.data); if (d.id === id) d.error ? rej(new Error(d.error.message)) : d.result.exceptionDetails ? rej(new Error(d.result.exceptionDetails.text)) : res(d.result.result.value); };
-      ws.send(JSON.stringify({ id, method: 'Runtime.evaluate', params: { expression, returnByValue: true, awaitPromise: true } }));
-    });
+    await chrome.ready;
+    const { targetId } = await chrome.call('Target.createTarget', { url: 'about:blank' });
+    const { sessionId } = await chrome.call('Target.attachToTarget', { targetId, flatten: true });
+    const send = async expression => {
+      const d = await chrome.call('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true }, sessionId, 120000);
+      if (d.exceptionDetails) throw new Error(d.exceptionDetails.text);
+      return d.result.value;
+    };
     const boxes = await send(`(() => { const out = {}; const host = document.createElement('div'); host.style.cssText = 'position:absolute;left:0;top:0;width:400px;height:400px;visibility:hidden'; document.body.appendChild(host);
       for (const it of ${JSON.stringify(items)}) { host.innerHTML = it.svg; const s = host.firstElementChild; try { const b = s.getBBox(); out[it.key] = [b.x, b.y, b.width, b.height]; } catch (e) {} }
       return out; })()`);
-    ws.close();
     const o = {};
     let n = 0, hidden = 0;
     for (const it of items) {
@@ -551,9 +560,9 @@ async function measureCmd() {
       n++;
     }
     idx.boxes = o;
-    fs.writeFileSync(INDEX, JSON.stringify(idx, null, 1));
+    writeFile(INDEX, JSON.stringify(idx, null, 1));
     console.log(`measured ${n} of ${items.length} colour marks (${hidden} skipped as implausible), written to index.json boxes`);
-  } finally { killChrome(); }
+  } finally { await chrome.close(); }
 }
 
 /* ------------------------------------------------------------ scan: every icon a page names, fetched at once

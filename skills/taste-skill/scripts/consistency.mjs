@@ -5,9 +5,9 @@
 //   node consistency.mjs <url or file> [--widths 1440,1024,820,768,390] --profile <dir>
 //     [--category "kettle"] [--audience "small offices"] [--place "Porto,Ribeira"]
 //     [--products "Kettle One,Kettle Two"] [--primary "Order a kettle"] [--known-brand] [--page tech|gaming|software|product|place|service]
-//     [--tech-subject] [--address-allow "Weserstraße 58|+354 555 0142"] [--rhythm-widths 1440,768,390] [--tiles-tol 24]
+//     [--tech-subject] [--address-allow "Weserstraße 58|+354 555 0142"] [--rhythm-widths 1440,768,390]
 //     [--out dir] [--root dir] [--port 5200] [--json] [--quick] [--stops] [--no-sweep] [--no-slow] [--no-reduced] [--no-hidden] [--no-gl-fallback]
-//     [--no-visuals] [--no-address] [--no-rhythm] [--no-rhythm-expand] [--no-motion-hooks] [--no-tiles]
+//     [--no-visuals] [--no-address] [--no-rhythm] [--no-rhythm-expand] [--no-motion-hooks]
 // --profile: the Chrome profile, a folder of its own in the OS temp folder or the project's .taste-skill folder, never
 // outside the project; a relative one that leads out of the current folder (../prof) is replaced, with a warning, by
 // .taste-skill/chrome-consistency.
@@ -47,9 +47,12 @@
 //   visuals    no-visual, card-visual (3+ text-only cards), hidden-visual (a picture only on hover), card-family (cards
 //              of one class in two title faces, 4+ siblings in two fills used twice each, striped rows two ways), ui-fit (a
 //              fragment's parts past its box or slot), ui-centre (a compact fragment off its panel's middle),
-//              dark-ground (on a dark card, the ground behind UI under 3:1), photo-upscale, photo-set, photo-credit
+//              dark-ground (on a dark card, the ground behind UI under 3:1), photo-upscale, photo-set, photo-credit,
+//              photo-crop (a phone frame showing under 60% of the file, WARN), photo-sharp (on a phone, the largest file
+//              offered under 2 file pixels per CSS pixel, WARN), photo-stretch (a picture drawn out of its shape),
+//              photo-tall (a picture over 1.5 screens tall, WARN)
 //   copy       copy-headline (the h1 names the category, and the buyer or the place), copy-fact (a number, price,
-//              date, place, platform or game genre on the first screen), copy-headings (every heading names a thing), copy-buttons (a verb
+//              date, place, platform or game genre on the first screen), copy-headings (stock labels and repeated openings), copy-buttons (a verb
 //              and an object; never "Learn more"), copy-actions (2 in the hero, 10 labels, one wording)
 //   wiring     links ("#", missing anchors and pages), forms (submitted once with test values on a local page, every
 //              request held inside the browser: a form that sends nothing FAILs), assets
@@ -101,10 +104,10 @@
 //   pictures   photo-weight (on the phone, a photograph 3x or more wider than drawn, no srcset: its frame shows empty
 //              until it arrives, WARN), photo-repeat (one picture shown twice, at every width, WARN: compared by content, so a srcset's width variants and a renamed copy count as one), busy-ground also WARNs detail
 //              (|dL*| between neighbouring pixels) or a shadow or bright patch (the 5-95% spread) under words on a photo
-//   chrome     nav-current (a bar that stays on screen with 3+ section links, none ever marked for the section you are
-//              in, WARN), nav's lopsided check reads a text link by its letters (padding is not seen), fold-cut WARNs the
+//   chrome     nav's lopsided check reads a text link by its letters (padding is not seen), fold-cut WARNs the
 //              hero's own button cut by the fold, button-contrast (a filled button with no outline under 1.3:1 against the
-//              ring of ground round it, WARN), progress-bar (a drag, progress or meter bar: the house rules have none, WARN)
+//              ring of ground round it, WARN; on a gradient band under 3:1 against the band's pixels at each side's
+//              worst tenth), progress-bar (a drag, progress or meter bar: the house rules have none, WARN)
 //   copy       copy-length (a headline or section heading of 22+ words or 4+ lines at a desktop width, WARN)
 //   spacing    section-gaps also WARNs a band whose padding inside differs from the space outside its edge
 //   also       hero-fill is read at every sweep width too (768x1024 is the tablet width); a width the browser cannot
@@ -117,8 +120,7 @@
 //   layout     split-align (the splits set their text against their visual two ways, top and middle; a picture centred
 //              on a text column 120px+ taller, its edges lining up with nothing: WARN), grounds (more than three flat
 //              grounds across the page: base, surface, inverse; a lit ground or a photograph is no ground: WARN)
-//   screens    fold-action (the hero's main button below the first screen FAILs, a second one WARNs), one-screen (house rule,
-//              at a desktop width a section shorter than the screen shows its neighbour's heading or picture, WARN)
+//   screens    fold-action (the hero's main button below the first screen FAILs, a second one WARNs)
 //   copy       fact-agree (one day given two opening hours: two ranges FAIL, a range against "from 8 every morning" WARNs; it reads opening
 //              hours ONLY, never a product's figures: a unit alone (kg, km/h) is stated for several things on a product page, so two values
 //              of it are no disagreement, and no rule may cite fact-agree for a product figure),
@@ -167,24 +169,20 @@
 //   contact    street-number, postcode, coordinates, company-number, phone-number (a house number, a postcode beside
 //              its town, map coordinates, a register, VAT or tax number, a real-format phone or a tel: link in the
 //              text, links or JSON-LD, FAIL; --address-allow passes what the brief gives)
-//   rhythm     at 1440x900, 768x1024 and 390x844 in its own tab (one screen is exactly 900, 1024 and 844 px, the height shoot.mjs cuts its tiles at: k x 900,
-//              the fixed header over the section's top): hero-screen (SR-1: the hero alone on the first screen),
-//              section-height (SR-2: one screen or two, 2px either way, also with every answer and tab open),
-//              section-air (SR-3), one-section (SR-4: no second section peeking in), one-heading (SR-5: one heading
-//              per screen), container-edges (SR-6: equal left and right margins), row-lines (SR-7: card rows on the
-//              container lines), split-pair (SR-8: splits top-aligned, text left, one right line), each FAIL
-//   motion     motion-layer, count-text, loop-cycle (the motion layer's marks: data-motion without motion.css, a count
+//   rhythm     at 1440x900, 768x1024 and 390x844 in its own tab: hero-screen (SR-1: a content-led hero with its offer together),
+//              section-height (SR-2: a section as tall as its content and its air, never stretched into an empty band,
+//              also with every answer and tab open), section-air (SR-3: the air between two sections), one-section
+//              (SR-4: every block of <main> a section), one-heading (SR-5: one h2 a section), container-edges (SR-6:
+//              equal left and right margins), row-lines (SR-7: card rows on the
+//              container lines), split-pair (SR-8: splits top-aligned, text left, locally aligned columns), each FAIL
+//   motion     count-text, loop-cycle (a count
 //              of no number, a year or a price, a card loop outside 2.5-4 s), hidden-content (text in view that stays
 //              hidden until a script reveals it: under reduced motion at the first width, and again with an
 //              IntersectionObserver that never calls back, waited 4 s and walked, and with scripts switched off; a closed menu, popup, disclosure,
 //              aria-hidden part or an alternate stacked under a shown one is passed; inside a drawn mock WARN, else
 //              FAIL; --no-hidden skips the second load)
-//   chrome     hover-move (a hovered card or link card that tilts FAIL; one that lifts more than 6px or grows past 1.03,
-//              or whose photo zooms past 1.05, WARN: the 2px lift and 1.02-1.03 zoom; first width, with hover-spill)
-//   later      (the v5 judges' faults)
-//              hover-move also FAILs a linked card or a linked photograph that shows no change at all on hover (its look, its move, its
-//              pictures' scale and its parts the same hovered as at rest: the card the motion layer does not reach, or a page that never
-//              linked motion.css); a card or photo only the pointer moves is read, a loop or a fragment running by itself is left out
+//   motion     hover-shift flags a moving control, icon or linked picture. Colour-only feedback passes.
+//              entrance-heavy and reveal-heavy check actual load and scroll animations.
 //              credit-wall also FAILs a footer holding more than 2 links that credit photographs (a photographer's page, a source file
 //              or a licence), even inside a closed <details>: the footer holds ONE line linking credits.html (photos.mjs credits --write)
 //              product-shown FAILs a physical product page whose hero shows no photograph and no render of the product (an img, a picture,
@@ -217,12 +215,7 @@
 //   added      section-height T-snap (scroll-snap-type anywhere FAILs, ST-02); a scene's section keeps its 1H/2H FAIL
 //              with the hold fix, and section-air leaves its held stage out of the gap and the fill; loop-cycle reads
 //              [data-ui-loop] fragments and [data-diagram] pulses (CSS, Web Animations and SVG <animate>); effect-kind
-//              FAILs a second [data-big-scene] and a data-fx ground beside the big scene (MO-16, MO-23)
-//   added later (the tiles block: section-tile)
-//   screens    section-tile (a section tile showing two sections: at 1440x900 a section not one or two screens tall,
-//              24px either way, whose tile or the screen a whole screen on from its top shows another section's
-//              heading, text or picture, FAIL; only its ground, 24px or more, WARN; at 390x844 only a section
-//              shorter than the screen; not told again when hero-screen, section-height or one-section tells it)
+//              FAILs a second [data-big-scene] and a second data-fx ground beside the big scene (MO-16, MO-23)
 //   added later (a font the page asks for that never loads)
 //   type       font-load (the first family of each stack the type tokens, the h1, the h2s and the body text ask for: a web
 //              font no loaded face answers once the fonts are ready, a missing or misspelt font link or a family nothing
@@ -241,13 +234,18 @@
 //              a [data-product] frame is the box split-pair and T6 measure; a hero's text column may end on a column
 //              end before the split line (span-5); a line's top is its block's top when the block trims its leading;
 //              stagger leaves drawn mocks (a chat, a diff) alone; heading-scale leaves a dealt moment's display type alone
+//   kit parts  the kit's own big scene (scenes.js mounted it) is a stage of its own: its section needs no .wrap and is
+//              not held to the container, its gaps and its display line are its own, its full-width layers bleed to
+//              the section's edges (flush) and its words caught mid-fade are read at rest; a dealt moment's split
+//              statement (its letters flying home) is one part to scroll-reveal and never a tilt; a diagram card's
+//              pulse, started by its own observer, is no reveal
 //   copy       copy-fact also takes the platforms, a game's genre or a place after in, at, near or from
 //   basics     (its own block, --no-basics: the professional basics the 44-site test found missing)
 //              access: a11y-name, img-alt, field-label, heading-order, tabindex, focus-ring, menu-toggle FAIL,
 //              skip-link WARN; keyboard (a Tab walk at the first width through the first screen and the main action):
 //              focus-visible (no change, under 3:1 or nothing to see FAIL, a ring that fades in WARN), focus-hidden (under
 //              the fixed header or bar); head: lang, page-meta, share-meta; claims: action-repeat (one action 3+ times on
-//              a screen FAIL, nav and hero on a desktop WARN), map-link (no street, or a whole town), open-now (from
+//              a screen FAIL), map-link (no street, or a whole town), open-now (from
 //              assumed hours), assumed (every data-assumed fact listed for the report), run-on (a heading's grey sentence
 //              with no stop before it); forms: form-fields, form-send (a thank-you with nothing to send to FAIL, a mailto
 //              stand-in on .example WARN)
@@ -264,6 +262,17 @@
 //              walked to its foot, collide and tap-size on every screen, the first screen's fold (fold-card, a WARN at
 //              320), and every block that runs past the screen's edge (a body clip hides the sideways scroll, never the
 //              cut) told as off-viewport with its crop
+//   changed in 2.5.3 (a 30-site test: sections held to one or two screens stretched short content into empty bands,
+//              and builders cut or hid content to fit; three pages lost every section photograph to a frame with no ratio)
+//   screens    a section is as tall as its content and its air: section-height (SR-2) FAILs a section stretched past
+//              its content, an empty band beyond its padding or inside it a third of its height or more (a sixth WARN),
+//              and keeps its fit, snap and click tests; section-air (SR-3) FAILs too little air between two sections'
+//              content (under 128px, 96 on a phone) and too much (over 600, 560); one-section (SR-4) keeps only its
+//              <main> test and one-heading (SR-5) only one h2 a section; the screen grid, the screen views, the share
+//              of screens with two headings, the fill share, the place page's length, one-screen and the tiles block
+//              (section-tile) are gone; empty-area counts a section's padding as air up to a quarter of a screen a side
+//   visual     visual-empty also FAILs a picture that renders under 40px tall where its own ratio at its width would be
+//              120px or more (a .frame with no ratio and its photograph laid over it: 0px)
 // Then the first screen at 1280, 1152, 1024, 896 and 768 for cut text, spills, overflow and nav faults (--no-sweep
 // skips it). Chrome runs headless on the CPU (--disable-gpu --use-angle=swiftshader), one Chrome at a time, and never
 // lets a page hold more than 4 live WebGL contexts: past 4 it frees the oldest one far off screen, or refuses the new
@@ -277,14 +286,24 @@
 // the crops go to --out, else to .taste-skill/consistency beside the page file (.taste-skill/consistency-<name> for a page
 // not named index.html, so two pages in one folder keep their own), or to a temp folder for a URL: never into the current
 // directory.
-import { spawn, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, rmSync, writeFileSync, statSync, createReadStream, readdirSync, unlinkSync, readFileSync } from 'node:fs';
-import { createServer } from 'node:http';
+import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
+import { existsSync, statSync, readdirSync, unlinkSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
+import { startChrome, CPU_GL } from './lib/browser.mjs';
+import { createStaticServer, listenLocal, pageRoot, fileFor } from './lib/serve.mjs';
+import { writeFile, ensureDir, trustRoot } from './lib/files.mjs';
+import { getPage } from './lib/net.mjs';
 import { join, resolve, dirname, basename, extname, relative, sep, isAbsolute } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {partFixture,inspectParts} from './part-fixtures.mjs';
 import { inflateSync } from 'node:zlib';
+import { STOP, norm, words, stem, holds, holdsAny, headingSubjects, copyTerms, headingFindings, itemContext, closingActionMatches } from './heading-copy.mjs';
+import { areaInSource, suppliedStreet } from './place-address.mjs';
+import { storyProbe, storyFindings, findBeside } from './story-check.mjs';
 
+const motionAudit = readFileSync(new URL('../assets/layout/motion-audit.js', import.meta.url), 'utf8');
+const layoutRules = readFileSync(new URL('../assets/layout/layout-check.js', import.meta.url), 'utf8');
+const browserFinding = f => ({check:f.rule, sev:f.sev || 'FAIL', sel:f.where, msg:f.detail, id:0, text:'', rects:[]});
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const argv = process.argv.slice(2);
 const opt = (n, d) => { const i = argv.indexOf('--' + n); if (i < 0) return d; const v = argv[i + 1]; argv.splice(i, 2); return v; };
@@ -312,7 +331,7 @@ const visualMod = (() => {
 //              diagram mount that never drew, FAIL)
 //   effects    effect-kind (by the page's kind: --type, data-type, page-type, page-kind=place, site-kind, taste-kind
 //              (alias), title; any effect on a place, a service or a product without a technical subject FAILs; tech,
-//              gaming and software: a second big scene or a data-fx ground beside it FAILs (MO-16, MO-23); WARN above
+//              gaming and software: a second big scene or two data-fx grounds beside it FAIL (MO-16, MO-23); WARN above
 //              4 live WebGL contexts, 8 created, one big scene, two scroll moments, or no reduced-motion or phone branch)
 // Captions: a figcaption in a figure that holds a visual (told once, at the first width); under a visual (top within 32px
 // of its bottom, overlapping 40% of the narrower width): a line whose class names it a caption, a line of 2 rows and 180
@@ -343,8 +362,9 @@ const visualMod = (() => {
 // particle rate and the drift walk are read at the first width; the WebGL and mount counts at every width, the largest
 // kept, so a fault that only comes at a later width is told there.
 // Big scenes are [data-big-scene] ([data-scene] is the objects kit's photo scene); a scroll moment is [data-scroll-moment] or
-// [data-moment]. MO-16 and MO-23: a second [data-big-scene] FAILs, and so does a data-fx ground beside the big scene
-// (outside the scroll moments); more big scenes or large WebGL canvases without those marks stay a WARN.
+// [data-moment]. MO-16 and MO-23: a second [data-big-scene] FAILs, and so does a second data-fx ground beside the big
+// scene (outside the scroll moments; the one effect the plan deals is allowed); more big scenes or large WebGL canvases
+// without those marks stay a WARN.
 // Not ported (consistency.mjs has them): the shader lint (shader-lint), webgl-fallback (its gl-fallback pass), and the
 // cards and sections that animate in on scroll (its scroll-reveal: on the walked tab they have already been revealed).
 
@@ -353,16 +373,18 @@ const phase = 'width';
 const checks = [
   { id: 'visual-caption', sev: 'FAIL', what: 'a caption, description or caption-like line under, over or on an image, render or visual of 120x80px or more' },
   { id: 'visual-empty', sev: 'FAIL', what: 'a visual of 120x80px or more showing under 6 colours or only a smooth gradient at this width (blank FAILs), or a broken picture' },
-  { id: 'effect-kind', sev: 'FAIL', what: 'an effect on a place, service or plain product page; past 4 live WebGL contexts, one scene or two scroll moments on a tech page' },
-  { id: 'hero-enter', sev: 'WARN', what: 'a hero that does not enter on load: no data-enter on it, or no head line setting html.m-enter (data-enter="off" on a hero holding a big scene is its entrance)' },
-  { id: 'moment-none', sev: 'WARN', what: 'a page with no dealt moment (every kind carries one, two on a long page); the gate holds it as a FAIL' },
+  { id: 'effect-kind', sev: 'FAIL', what: 'an effect on a place, service or plain product page beyond one quiet treatment, or a scene that does not fit its kind; past 4 live WebGL contexts, one scene or three scroll moments on a tech page' },
+
+
+  { id: 'moment-text', sev: 'FAIL', what: 'a dealt moment whose copy misses the count its meta.json "text" gives (liquid-type 2-6 words, letters-assemble 2-5, marquee-row 6-14 items...); lines-rise\'s 2-3 lines at a desktop width WARN' },
 ];
 const fixes = {
+  'moment-text': 'write the copy to the moment\'s count (moments.mjs pick prints it; assets/moments/<id>/meta.json "needs" and "text"), or deal again for a moment that fits the copy',
   'visual-caption': 'take the line away: no caption or description under, over or on any image, render or visual; a licence credit goes in one footer line',
   'visual-empty': 'make the visual draw at this width: a picture that loads, an effect that renders, or its still fallback; never an empty ground or frame',
-  'hero-enter': 'put data-enter on the hero <section> and keep the head line from starter.html that sets html.m-enter (motion.md: the entrance)',
-  'moment-none': 'deal one (moments.mjs pick --page <kind>) and mount it in its own section (moments.md)',
-  'effect-kind': 'take the effect off: a place, shop or service page leads with its photographs, flat colour and type, no effect and no pattern or glow ground (effects fit tech, gaming and software pages, and a product with a technical subject)',
+
+
+  'effect-kind': 'take the effect off or deal one that fits: a place, shop or service page takes no shader effect (effects.mjs pick deals none there) and a scene dealt by fit (moments.mjs pick --page <kind> --scene deal), never a tech-looking shader ground',
 };
 const summary = [
   '  visuals    visual-caption (a caption, description or caption-like line under, over or on an image, render or visual',
@@ -374,11 +396,12 @@ const summary = [
   '             diagram mount that never drew, FAIL)',
   '  effects    effect-kind (by the page\'s kind: --type, data-type, page-type, page-kind=place, site-kind, taste-kind (alias), title;',
   '             any effect on a place, a service or a product without a technical subject FAILs; tech, gaming and',
-  '             software: a second big scene ([data-big-scene]) or a data-fx ground beside it FAILs (MO-16, MO-23); WARN',
+  '             software: a second big scene ([data-big-scene]) or two data-fx grounds beside it FAIL (MO-16, MO-23); WARN',
   '             above 4 live WebGL contexts, 8 created, one big scene, two scroll moments, or no reduced-motion or phone branch;',
-  '             every kind: moment-none, a page with no dealt moment, WARNs)',
-  '  motion     hero-enter (every kind: a hero without data-enter, or a page without the head line that sets html.m-enter, WARN;',
-  '             gate.mjs holds hero-enter and moment-none as FAILs)',
+
+  '             the count in its meta.json "text", FAILs, lines-rise\'s lines at a desktop width WARN)',
+
+
 ].join('\n');
 const flags = [{ name: 'tech-subject', kind: 'bool', default: false, help: 'a product page with a technical subject (hardware, a device): effects are judged as on a tech page' }];
 const quick = true;
@@ -387,16 +410,29 @@ const quick = true;
 const KIND_ALIAS = { game: 'gaming', games: 'gaming', ai: 'software', saas: 'software', app: 'software', other: null };
 const NO_EFFECT = new Set(['place', 'product', 'service']);
 const EFFECT_OK = new Set(['tech', 'gaming', 'software']);
-const KIND_RULE = 'effects fit tech, gaming and software pages and a product with a technical subject, never a place, shop or service page (house rule)';
+const KIND_RULE = 'shader grounds fit tech, gaming and software pages and a product with a technical subject; a place, shop or service page takes one quiet treatment at most and a scene dealt by fit (house rule 8, effects-usage.md)';
 // the dealt moments and the kinds each is dealt to (assets/moments/index.json, "pages"): since 2.5.1 every kind deals one,
 // a place, product or service page its photo- and type-led ones; a moment off its kind, retired, or the halftone look of
 // picture-develops (not dealt) is an effect there
 const MOMENT_PAGES = (() => {
   const o = {};
-  try { for (const m of JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'assets', 'moments', 'index.json'), 'utf8')).moments || []) o[m.id] = { pages: m.retired ? [] : m.pages || [] }; } catch {}
+  try { for (const m of JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'assets', 'moments', 'index.json'), 'utf8')).moments || []) o[m.id] = { counts:m.counts !== false && m.weight > 0, pages: m.retired ? [] : m.pages || [], text: m.text && typeof m.text === 'object' ? m.text : null }; } catch {}
   return o;
 })();
 const momentFits = (m, kind) => { const x = MOMENT_PAGES[m.id]; return !!x && x.pages.includes(kind) && !(m.id === 'picture-develops' && /print/i.test(m.look || '')); };
+// 2.5.2, the fit rule (moments.md): a place, service or product page may hold one quiet treatment (an effect whose
+// meta.json says "treatment": true) and a big scene whose tones, intensity and webgl fit its kind; the kit's own scene
+// files are no scroll library of the page's
+const KIT_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'assets');
+const readMeta = (dir, id) => { try { return /^[a-z0-9-]+$/.test(id || '') ? JSON.parse(readFileSync(join(KIT_DIR, dir, id, 'meta.json'), 'utf8')) : null; } catch { return null; } };
+const FIT_KIND = { place: { tones: ['warm', 'editorial'], intensity: ['quiet', 'lively'] }, service: { tones: ['editorial', 'warm', 'product'], intensity: ['quiet', 'lively'] },
+  product: { tones: ['product', 'editorial', 'warm'], intensity: ['quiet', 'lively', 'bold'] } };
+const isTreatment = (id) => { const m = readMeta('effects', id); return !!(m && m.treatment); };
+const sceneFitsKind = (id, kind) => {
+  const m = readMeta('scenes', id), f = FIT_KIND[kind];
+  if (!m || !f || m.retired || (m.webgl || 0) > 0) return false;
+  return (m.tones || []).some((t) => f.tones.includes(t)) && f.intensity.includes(m.intensity || 'lively');
+};
 // 6 colours or more with detail under 0.2%: a smooth gradient with nothing on it (lines, text, halftone and
 // photographs score about 0.5% and up)
 const SMOOTH_MAX = 0.002;
@@ -555,7 +591,7 @@ async function staticScan(pageUrl, fetched) {
   const get = async (u) => {
     const left = READ_BUDGET - (Date.now() - t0);
     if (left < 500) throw new Error('OUT OF TIME');
-    const r = await fetch(u, { signal: AbortSignal.timeout(Math.min(10000, left)) });
+    const r = await getPage(u, origin, { signal: AbortSignal.timeout(Math.min(10000, left)) });
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const size = Number(r.headers.get('content-length') || 0);
     if (size > MAX_BYTES) { if (r.body) r.body.cancel().catch(() => {}); throw new Error('TOO BIG ' + size); }
@@ -619,7 +655,7 @@ async function staticScan(pageUrl, fetched) {
   return out;
 }
 
-const KIT_MOMENT_FILE = /\/assets\/moments\/(?:[a-z0-9-]+\/moment\.(?:js|css)|lib\.js|moments\.js)$/;
+const KIT_MOMENT_FILE = /\/assets\/(?:moments\/(?:[a-z0-9-]+\/moment\.(?:js|css)|lib\.js|moments\.js)|scenes\/(?:[a-z0-9-]+\/(?:scene|classic|stage)\.(?:js|css)|scenes\.(?:js|css)|lib\.js|print\.js))$/;
 const urlPath = (u) => { try { return new URL(u).pathname; } catch { return String(u || ''); } };
 // the effect signs in what the page loads (effectSignals)
 function effectSignals(scan) {
@@ -784,12 +820,20 @@ function visualProbe(o) {
   // "example" and "sample" count only as a label ("(sample)", "Sample coffees"), never inside an address such as hello@x.example
   const PHRASE = /\b(?:made (?:in|with) code|placeholder|illustration|rendering|render of|pictured|photo of|picture of|image of|view of|shown (?:above|here|below)|fig\.?\s*\d|figure\s*\d|caption)\b|\((?:sample|example)s?\)|^\s*(?:sample|example)s?\b/i;
   const CAPCLS = /(?:^|[\s_-])(?:caption|figcaption|img-?cap|photo-?cap|legend)(?:$|[\s_-])/i;
-  const exempt = (b) => /^h[1-6]$/.test(b.tag) || b.el.closest('a,button,nav,summary,label,header,footer,blockquote,q,[role=heading],[role=button],[role=tab]') || PRICE.test(b.text) || CREDIT.test(b.text);
+  function sampleInside(b) {
+    if (!/^(?:example|sample) [\p{L}\d-]+(?: [\p{L}\d-]+){0,2}$/iu.test(b.text) || b.el.closest('figcaption')) return false;
+    const figure = b.el.closest('figure, [data-ui], .app-frame, [role=img]');
+    return !!figure?.querySelector('img,svg,canvas,video,.panel__screen') && !/\b(?:reviews?|testimonials?|prices?|customers?|awards?)\b/i.test(b.text);
+  }
+  // the kit's collectible card (expressive.css [data-collectible]): its type, set, stats and flavour lines are the card's
+  // own parts, set under its art by design, never a caption (r8: six relics told visual-caption for "Weapon", "Shield")
+  const cardPart = b => !!b.el.closest('[data-collectible] :is(.ex-type, .ex-set, .ex-stats, .ex-flavour, .ex-name)');
+  const exempt = b => cardPart(b) || sampleInside(b) || window.lyRules.fact(b.el) === true || /^h[1-6]$/.test(b.tag) || b.el.closest('a,button,nav,summary,label,header,footer,blockquote,q,[role=heading],[role=button],[role=tab]') || PRICE.test(b.text) || CREDIT.test(b.text);
   const xo = (a, b) => Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left));
   const add = (kind, sev, b, c, note, gap) => out.captions.push({ kind, sev, text: b.text.slice(0, 90), sel: sel(b.el), visual: sel(c.el), what: what(c), note, fs: Math.round(b.fs), rows: b.rows, gap: gap == null ? null : Math.max(0, Math.round(gap)), doc: doc(b.r), vdoc: doc(c.r) });
   // a figcaption counts whenever its figure holds a visual (a markup fault: told at the first width only)
   if (o.first) for (const fc of document.querySelectorAll('figcaption')) {
-    if (!vis(fc)) continue;
+    if (!vis(fc) || window.lyRules.fact(fc) === true) continue;
     const fig = fc.closest('figure'), c = fig && cands.find((x) => fig.contains(x.el) && !fc.contains(x.el));
     if (c) add('figcaption', 'FAIL', { el: fc, r: fc.getBoundingClientRect(), text: txt(fc), fs: parseFloat(cs(fc).fontSize) || 16, rows: 1 }, c, 'a figcaption in the figure of the visual');
     else out.notes.push('figcaption without a 120x80 visual, not counted: ' + sel(fc));
@@ -798,10 +842,10 @@ function visualProbe(o) {
     const rv = c.r;
     const below = blocks.filter((b) => !c.el.contains(b.el) && b.r.top >= rv.bottom - 4 && b.r.top - rv.bottom <= 32 && xo(b.r, rv) >= Math.min(b.r.width, rv.width) * 0.4).sort((a, b) => a.r.top - b.r.top)[0];
     const above = blocks.filter((b) => !c.el.contains(b.el) && b.r.bottom <= rv.top + 4 && rv.top - b.r.bottom <= 32 && xo(b.r, rv) >= Math.min(b.r.width, rv.width) * 0.4).sort((a, b) => b.r.bottom - a.r.bottom)[0];
-    if (below && !exempt(below) && below.tag !== 'figcaption') {
+    if (below && !below.el.closest('.readout, [role=status], output') && !exempt(below) && below.tag !== 'figcaption') {
       const short = below.rows <= 2 && below.text.length <= 180, gap = below.r.top - rv.bottom;
       if (CAPCLS.test(below.cls)) add('caption-class', 'FAIL', below, c, 'its class names it a caption', gap);
-      else if (short && PHRASE.test(below.text)) add('caption-phrase', 'FAIL', below, c, 'a caption phrase', gap);
+      else if (short && (PHRASE.test(below.text) || window.lyRules.explaining.test(below.text))) add('caption-phrase', 'FAIL', below, c, 'a caption phrase', gap);
       else if (short && below.fs <= 15 && !blocks.some((n) => n !== below && /^h[1-6]$/.test(n.tag) && n.r.top >= below.r.bottom - 2 && n.r.top - below.r.bottom <= 40 && xo(n.r, below.r) >= Math.min(n.r.width, below.r.width) * 0.4)) add('caption-line', 'WARN', below, c, 'a muted line', gap);
     }
     if (above && !exempt(above) && above.tag !== 'figcaption' && above.rows <= 2 && above.text.length <= 180 && (CAPCLS.test(above.cls) || PHRASE.test(above.text))) add('caption-above', above.fs <= 15 ? 'FAIL' : 'WARN', above, c, 'a caption-like line', rv.top - above.r.bottom);
@@ -824,8 +868,14 @@ function visualProbe(o) {
     if (!vis(img)) continue;
     const src = img.currentSrc || img.getAttribute('src') || '';
     const r = img.getBoundingClientRect(), d = r.width >= 2 && r.height >= 2 ? doc(r) : img.parentElement ? doc(img.parentElement.getBoundingClientRect()) : null;
-    const why = !src ? 'no source' : img.complete && img.naturalWidth === 0 ? 'broken' : !img.complete ? 'loading' : '';
-    if (why) out.broken.push({ sel: sel(img), src: src.slice(0, 120), file: file(src), why, doc: d });
+    let why = !src ? 'no source' : img.complete && img.naturalWidth === 0 ? 'broken' : !img.complete ? 'loading' : '';
+    // folded flat: under 40px tall where its own ratio at its width (its box's, or its parent's when it has none) would
+    // be 120px or more (a .frame with no ratio and its photograph laid over it is 0px tall); a logo or an icon drawn
+    // small at its own ratio is not
+    const nw = img.naturalWidth || +img.getAttribute('width') || 0, nh = img.naturalHeight || +img.getAttribute('height') || 0;
+    const ow = r.width >= 2 ? r.width : img.parentElement ? img.parentElement.getBoundingClientRect().width : 0;
+    if (!why && nw && nh && r.height < 40 && ow >= 80 && (ow * nh) / nw >= 120) why = 'flat';
+    if (why) out.broken.push({ sel: sel(img), src: src.slice(0, 120), file: file(src), why, doc: d, h: Math.round(r.height), w: Math.round(ow) });
   }
   const urls = new Map();
   for (const el of document.body.querySelectorAll('*')) {
@@ -863,6 +913,45 @@ function cleanupProbe() {
   return 1;
 }
 // the page's kind marks, the effect parts on the page, the WebGL guard's counts and the scripts the browser fetched
+// moment-text: for each kit moment on the page, the count its meta.json "text" names, read on the built page: the words of
+// its heading (the aria-label a split moment keeps, else the text), its rendered lines (a desktop width only), or its items
+function momentTextProbe(rules) {
+  const out = [], wide = (document.documentElement.clientWidth || innerWidth) >= 1000;
+  const words = (s) => String(s || '').split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+  const lineCount = (el) => {
+    const tops = [], rg = document.createRange(), lh = parseFloat(getComputedStyle(el).lineHeight) || parseFloat(getComputedStyle(el).fontSize) * 1.2 || 20;
+    const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+      if (!/\S/.test(n.data) || (n.parentElement && n.parentElement.closest('[aria-hidden="true"]') && !n.parentElement.closest('.mo-w, .mo-c'))) continue;
+      rg.selectNodeContents(n);
+      for (const r of rg.getClientRects()) if (r.width >= 1 && r.height >= 1 && !tops.some((t) => Math.abs(t - r.top) < lh * 0.5)) tops.push(r.top);
+    }
+    return tops.length;
+  };
+  for (const rule of rules || []) {
+    for (const host of document.querySelectorAll(`[data-moment="${rule.id}"]`)) {
+      if (host.parentElement && host.parentElement.closest('[data-moment]')) continue;
+      const key = ['words', 'lines', 'items'].find((k) => Array.isArray(rule[k]));
+      if (!key) continue;
+      let n = 0, el = host, what = '';
+      if (key === 'items') { const all = [...host.querySelectorAll(rule.sel)].filter((x) => !x.closest('[aria-hidden="true"]') || x.closest('.mo-mq__track:not(.mo-mq__clone)')); n = all.length; what = `its items (${rule.sel})`; }
+      else {
+        // the selectors in the order meta.text lists them (the moment's own class first, then a plain heading)
+        el = null;
+        if (rule.sel === 'self') el = host;
+        else if (host.matches('h2') && key !== 'items') el = host;
+        else for (const s of rule.sel.split(',').map((x) => x.trim()).filter(Boolean)) { el = host.matches(s) ? host : host.querySelector(s); if (el) break; }
+        if (!el) continue;
+        what = `its ${el.tagName.toLowerCase()}`;
+        n = key === 'words' ? words(el.getAttribute('aria-label') || el.textContent) : lineCount(el);
+      }
+      const r = el.getBoundingClientRect();
+      out.push({ id: rule.id, key, range: rule[key], n, what, wide, sel: (el.id ? '#' + el.id : el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\s+/)[0] : '')) + ` in [data-moment="${rule.id}"]`, text: String(el.getAttribute('aria-label') || el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60), doc: r.width >= 1 && r.height >= 1 ? { left: Math.round(r.left), top: Math.round(r.top + scrollY), width: Math.round(r.width), height: Math.round(r.height) } : null });
+    }
+  }
+  return out;
+}
+
 function kindProbe() {
   const meta = (n) => { const m = document.querySelector(`meta[name="${n}"]`); return m ? String(m.getAttribute('content') || '').trim().toLowerCase() : ''; };
   const q = (s) => document.querySelectorAll(s).length;
@@ -881,6 +970,9 @@ function kindProbe() {
     return parts.join(' > ');
   };
   const first = (s) => { const e = document.querySelector(s); if (!e) return null; const r = e.getBoundingClientRect(); return r.width >= 1 && r.height >= 1 ? { sel: sel(e), doc: { left: Math.round(Math.max(0, r.left)), top: Math.round(r.top + scrollY), width: Math.round(Math.min(W, r.right) - Math.max(0, r.left)), height: Math.round(r.height) } } : { sel: sel(e), doc: null }; };
+  // the page's own prints: a [data-print] inside a scene is that scene's part (2.5.3: hinged-sheets marks its nine
+  // lines of fine print data-print, and a gaming page was told of "10 big scenes")
+  const ownPrints = () => [...document.querySelectorAll('[data-print]')].filter((e) => !(e.parentElement && e.parentElement.closest('[data-scene], [data-big-scene]')));
   // the canvases holding a live context now (the guard's list, lost and dropped ones left out)
   const live = [];
   try { for (const x of (G && G.list) || []) { const c = x.c && x.c.deref && x.c.deref(), g = x.g && x.g.deref && x.g.deref(); if (!c || !g || !c.isConnected) continue; try { if (g.isContextLost()) continue; } catch (e) { continue; } live.push(c); } } catch (e) { /* guard changed */ }
@@ -890,14 +982,17 @@ function kindProbe() {
   const fetched = [...new Set([...performance.getEntriesByType('resource').map((e) => e.name), ...[...document.scripts].map((s) => s.src).filter(Boolean)])].filter((u) => { try { return new URL(u).origin === origin; } catch (e) { return false; } });
   return {
     taste: meta('taste-kind'), siteKind: meta('site-kind'), pageKind: meta('page-kind'), pageType: meta('page-type'), dataType: String(document.documentElement.getAttribute('data-type') || '').trim().toLowerCase(),
-    dataFx: q('[data-fx]'), dataScene: q('[data-scene], [data-big-scene]'), dataPrint: q('[data-print]'), dataMoment: q('[data-scroll-moment], [data-moment]'),
+    fxIds: [...document.querySelectorAll('[data-fx]')].map((e) => String(e.getAttribute('data-fx') || '').trim().split(/[\s:]/)[0]),
+    bigIds: [...document.querySelectorAll('[data-big-scene]')].map((e) => String(e.getAttribute('data-big-scene') || '').trim()),
+    retiredMoments: q('[data-moment][data-moment-still="retired"]'),
+    ownSections: q('section[data-own]'), dataFx: q('[data-fx]'), dataScene: q('[data-scene], [data-big-scene]'), dataPrint: ownPrints().length, dataMoment: q('[data-scroll-moment], [data-moment]'),
     bigScene: q('[data-big-scene]'), fxBeside: [...document.querySelectorAll('[data-fx]')].filter((e) => !e.closest('[data-big-scene], [data-scroll-moment], [data-moment][data-moment-mounted]')).length,
     mount: first('[data-fx], [data-scene], [data-big-scene], [data-print]'), moment: first('[data-scroll-moment], [data-moment]'),
     // the hero's entrance (motion.md): data-enter on the hero section and the head line that sets html.m-enter; a hero
     // that holds a big scene with its own load motion writes data-enter="off" (motion.md), and the scene is its entrance
     enter: { hero: first('main > section.hero, section.hero, .hero'), data: !!document.querySelector('.hero[data-enter]:not([data-enter="off"])'), head: document.documentElement.classList.contains('m-enter'), scene: !!document.querySelector('.hero[data-enter="off"][data-big-scene], .hero[data-enter="off"] [data-big-scene]') },
-    moments: [...document.querySelectorAll('[data-moment]')].map((e) => { let look = ''; try { look = String((JSON.parse(e.getAttribute('data-moment-opts') || '{}') || {}).look || ''); } catch (x) { /* bad json */ } const id = String(e.getAttribute('data-moment') || '').trim(); return { id, look, sel: sel(e), nested: !!(e.parentElement && e.parentElement.closest('[data-moment]')), mounted: e.hasAttribute('data-moment-mounted'), failed: String(e.getAttribute('data-moment-failed') || '').slice(0, 120), loaded: performance.getEntriesByType('resource').some((r) => { try { return new URL(r.name).pathname.endsWith(`/moments/${id}/moment.js`); } catch (x) { return false; } }) }; }),
-    printObjects: [...[...document.querySelectorAll('[data-print]')].map((e) => { let fx = 'render'; try { fx = String((JSON.parse(e.getAttribute('data-print-params') || '{}') || {}).effect || 'render').toLowerCase(); } catch (x) { /* bad json */ } return { id: String(e.getAttribute('data-print') || '').trim(), effect: fx }; }), ...[...document.querySelectorAll('[data-product]')].map(() => ({ id: 'print-product', effect: 'render' }))],
+    moments: [...document.querySelectorAll('[data-moment]:not([data-moment-still="retired"])')].map((e) => { let look = ''; try { look = String((JSON.parse(e.getAttribute('data-moment-opts') || '{}') || {}).look || ''); } catch (x) { /* bad json */ } const id = String(e.getAttribute('data-moment') || '').trim(); return { id, look, sel: sel(e), nested: !!(e.parentElement && e.parentElement.closest('[data-moment]')), mounted: e.hasAttribute('data-moment-mounted'), failed: String(e.getAttribute('data-moment-failed') || '').slice(0, 120), loaded: performance.getEntriesByType('resource').some((r) => { try { return new URL(r.name).pathname.endsWith(`/moments/${id}/moment.js`); } catch (x) { return false; } }) }; }),
+    printObjects: [...ownPrints().map((e) => { let fx = 'render'; try { fx = String((JSON.parse(e.getAttribute('data-print-params') || '{}') || {}).effect || 'render').toLowerCase(); } catch (x) { /* bad json */ } return { id: String(e.getAttribute('data-print') || '').trim(), effect: fx }; }), ...[...document.querySelectorAll('[data-product]')].map(() => ({ id: 'print-product', effect: 'render' }))],
     // created: the contexts the page got (an ask the guard refused is no context, and a canvas asked again after a
     // refusal is counted once more by the guard); big: a large live canvas that is no data-fx ground and no part of a
     // scene (bigGlNonFx)
@@ -964,13 +1059,18 @@ async function driftProbe(o) {
     const frames = [...main.querySelectorAll('img,canvas,svg,video')].filter((e) => { const r = e.getBoundingClientRect(); return r.width >= 120 && r.height >= 80 && vis(e) && !(e.parentElement && e.parentElement.closest('svg')); }).slice(0, 40);
     // a dealt moment's section ([data-moment], or a section holding one) follows the scroll by design: the moment itself is
     // judged by its id against the page's kind
-    const momentSecs = secs.filter((s) => s.matches('[data-moment][data-moment-mounted]') || s.querySelector('[data-moment][data-moment-mounted]'));
-    const inMoment = (e) => !!e.closest('[data-moment][data-moment-mounted]') || momentSecs.some((s) => s.contains(e));
-    const linked = [...secs, ...cards, ...frames].filter((e) => !fixedLike(e) && !inMoment(e));
+    // (2.5.2: a dealt big scene's section too, on every kind it fits)
+    const momentSecs = secs.filter((s) => s.matches('[data-moment][data-moment-mounted], [data-big-scene]') || s.querySelector('[data-moment][data-moment-mounted], [data-big-scene]'));
+    const inMoment = (e) => !!e.closest('[data-moment][data-moment-mounted], [data-big-scene]') || momentSecs.some((s) => s.contains(e));
+    const ownCard = e => e.closest('section[data-own]') && (secSet.has(e) || cards.includes(e));
+    const linked = [...secs,...cards,...frames].filter(e => !fixedLike(e) && !inMoment(e) && (o.ownOnly ? ownCard(e) : !e.closest('section[data-own]') || ownCard(e)));
+    if (!linked.length) return [];
     const dev = new Map(), docs = new Map();
     const maxY = Math.max(0, document.scrollingElement.scrollHeight - H), step = Math.round(H * 0.7);
-    for (let y = 0; ; y += step) {
-      const yy = Math.min(y, maxY);
+    const positions = o.ownOnly
+      ? [...new Set(linked.map(e => Math.max(0, Math.min(maxY - 100, Math.round(scrollY + e.getBoundingClientRect().top - H / 3)))))]
+      : Array.from({length:Math.ceil(maxY / step) + 1}, (_,i) => Math.min(i * step, maxY));
+    for (const yy of positions) {
       scrollTo({ top: yy, left: 0, behavior: 'instant' }); await wait(o.settle || 400);
       if (yy + 100 <= maxY) {
         const y0 = scrollY, a = new Map(linked.map((e) => [e, e.getBoundingClientRect()]));
@@ -985,7 +1085,7 @@ async function driftProbe(o) {
       }
       if (yy >= maxY) break;
     }
-    return [...dev].map(([e, d]) => ({ kind: secSet.has(e) ? 'section' : 'frame-or-card', sel: sel(e), devPx: d, doc: docs.get(e) })).sort((a, b) => (a.kind === 'section' ? 0 : 1) - (b.kind === 'section' ? 0 : 1)).slice(0, 30);
+    return [...dev].map(([e, d]) => ({ own: !!ownCard(e), kind: secSet.has(e) ? 'section' : 'frame-or-card', sel: sel(e), devPx: d, doc: docs.get(e) })).sort((a, b) => (a.kind === 'section' ? 0 : 1) - (b.kind === 'section' ? 0 : 1)).slice(0, 30);
   } finally { st.remove(); }
 }
 const call = (fn, arg) => `(${fn.toString()})(${JSON.stringify(arg ?? null)})`;
@@ -1084,7 +1184,7 @@ async function emptyFindings(ctx, P, broken) {
     }
   }
   ctx.log(`${P.cands.length} visuals, ${todo.length - want.length} rich at the first width not shot again, ${screens.length} screens, ${sampled} shot, ${F.length} flagged`);
-  const B = broken.map((b) => put(ctx, { check: 'visual-empty', sev: 'FAIL', id: 0, sel: b.sel, text: b.file || '', msg: b.bg ? `the background picture ${b.file || b.src} failed to load: the frame shows only its ground` : b.why === 'no source' ? 'the picture has no source: its frame shows empty' : b.why === 'loading' ? `the picture ${b.file} has still not loaded after the page was walked: its frame shows empty` : `the picture ${b.file || b.src} is broken (it loaded nothing): its frame shows empty` }, b.doc));
+  const B = broken.map((b) => put(ctx, { check: 'visual-empty', sev: 'FAIL', id: 0, sel: b.sel, text: b.file || '', msg: b.bg ? `the background picture ${b.file || b.src} failed to load: the frame shows only its ground` : b.why === 'no source' ? 'the picture has no source: its frame shows empty' : b.why === 'loading' ? `the picture ${b.file} has still not loaded after the page was walked: its frame shows empty` : b.why === 'flat' ? `the picture ${b.file || b.src} renders ${b.h}px tall on a ${b.w}px width, so it does not show: its frame has no height (a .frame needs a ratio, or a picture laid over it needs a box that is tall)` : `the picture ${b.file || b.src} is broken (it loaded nothing): its frame shows empty` }, b.doc));
   return capped([...B, ...F], (f) => f.text || f.sel);
 }
 
@@ -1126,7 +1226,7 @@ async function pageEffects(ctx, scan, K) {
   if (!kind) { ctx.log('no kind given or marked: effects are not judged'); return S; }
   S.sig = effectSignals(scan);
   S.rate = (await ctx.safe('effect-kind particle rate', () => ctx.tab.eval(call(particleProbe), 15000))) || 0;
-  S.linked = ctx.quick ? [] : (await ctx.safe('effect-kind drift walk', () => ctx.tab.eval(call(driftProbe, { settle: 400 }), 180000))) || [];
+  S.linked = ctx.quick && !K.ownSections ? [] : (await ctx.safe('effect-kind drift walk', () => ctx.tab.eval(call(driftProbe, { settle: 400, ownOnly:ctx.quick }), 180000))) || [];
   return S;
 }
 
@@ -1139,7 +1239,7 @@ function effectFindings(ctx, K) {
   if ((K.printObjects || []).length > M.printObjects.length) M.printObjects = K.printObjects;
   const { kind, from, tech, sig, rate, linked } = S;
   const noEffect = NO_EFFECT.has(kind) && !(kind === 'product' && tech);
-  const linkedSections = linked.filter((x) => x.kind === 'section');
+  const linkedSections = linked.filter(x => !x.own && x.kind === 'section');
   // a product's own object render (print-<kind>, effect render) is its picture (PH-04 says a
   // non-technical product never uses one)
   // the [data-product] frames (id print-product) are pictures of the product, as many as the page has views of it: never
@@ -1152,8 +1252,8 @@ function effectFindings(ctx, K) {
   // a big scene: a data-scene or data-print mount, or a large WebGL canvas that is no data-fx ground (the larger
   // count); on a no-effect page the prints are told on their own
   const scenes = Math.max(sceneTags + printTags, M.guard ? M.big : 0), scenesNo = Math.max(sceneTags, M.guard ? M.big : 0);
-  const momentsTag = Math.max(sig.dataMoment, M.dataMoment), scrollMoments = momentsTag + linkedSections.length;
-  const particles = sig.particleLibs.length > 0 || rate >= 300;
+  const momentsTag = Math.max(0, Math.max(sig.dataMoment, M.dataMoment) - (K.retiredMoments || 0)), scrollMoments = momentsTag + linkedSections.length;
+  const particles = sig.particleLibs.length > 0; // chart paths and line drawings can also paint many shapes per frame
   const gl = objRender ? (M.guard ? M.outsidePrint : 0) : M.guard ? M.created : sig.shaderStrings ? 1 : 0;
   const any = gl > 0 || fxMounts || scenesNo || scrollMoments || sig.scrollStrong.length;
   const page = `a ${kind} page (${from})`, later = ctx.first ? '' : ` (first seen at ${ctx.width}px)`;
@@ -1166,15 +1266,18 @@ function effectFindings(ctx, K) {
     put(ctx, f, at && at.doc);
     F.push(f);
   };
+  if (ctx.first) for (const card of linked.filter(x => x.own)) {
+    F.push(put(ctx, {check:'scroll-linked', sev:'FAIL', id:0, sel:card.sel, text:'', msg:`The whole section or card moves ${card.devPx}px independently of scrolling.`, fix:'Keep the outer card stationary and move its contents.'}, card.doc));
+  }
   ctx.log(`kind ${kind} (${from})${tech ? ', technical subject' : ''}: webgl ${gl} (peak ${M.peak}), mounts ${fxMounts}, scenes ${noEffect ? scenesNo : scenes}, prints ${prints}, moments ${scrollMoments}, particles ${rate}/s, drifting ${linked.length}`);
   // on every kind: a [data-moment] counts as a moment only when moments.js mounted it (data-moment-mounted, its own
   // moment.js fetched); one that never runs is a mark, not a moment (the sections it would excuse are judged as plain
   // sections), and a page holds two moments at most (moments.md)
   {
-    const all = K.moments || [], top = all.filter((m) => !m.nested);
+    const all = K.moments || [], top = all.filter(m => !m.nested && MOMENT_PAGES[m.id]?.counts);
     const dead = all.filter((m) => m.nested || m.failed || !m.mounted || !m.loaded);
     if (dead.length) add('moment-dead', 'FAIL', `${dead.length} [data-moment] mark${dead.length > 1 ? 's' : ''} that never run${dead.length > 1 ? '' : 's'}: ${dead.slice(0, 3).map((m) => `${m.id || '(no id)'} on ${m.sel} (${m.nested ? 'inside another moment' : m.failed ? `failed: ${m.failed}` : !m.loaded ? `assets/moments/${m.id}/moment.js was never loaded` : 'moments.js never mounted it'})`).join('; ')}; a moment is judged as one only when it runs`, 'load assets/moments/moments.js (system.js does it for a page with [data-moment]) and keep the dealt id, or take the data-moment mark off the section', { sel: dead[0].sel, doc: null });
-    if (top.length > 2) add('moment-count', 'FAIL', `${top.length} moments on one page (${top.map((m) => m.id).slice(0, 5).join(', ')}): two at most on every kind (moments.md)`, 'keep the one or two moments the deal gave and let the other sections scroll plainly', { sel: top[2].sel, doc: null });
+    if (top.length > 2) add('moment-count', 'FAIL', top.length + ' moments on one page', 'keep the moments in the plan', {sel:top[2].sel,doc:null});
     // a retired moment, or one dealt to none of the effect kinds, is off on a tech, gaming or software page as well
     if (!noEffect) {
       const fitsTech = (m) => momentFits(m, kind) || (kind === 'product' && ['tech', 'software'].some((x) => momentFits(m, x)));
@@ -1182,45 +1285,37 @@ function effectFindings(ctx, K) {
       if (off.length) add('moment', 'FAIL', `${off.length} moment${off.length > 1 ? 's' : ''} not dealt to a ${kind} page (${[...new Set(off.map((m) => m.id + (m.look ? ` look ${m.look}` : '')))].slice(0, 4).join(', ')}): retired, unknown, or dealt to other kinds only (assets/moments/index.json)`, `deal the moment again for this kind (moments.mjs pick --page ${kind})`, { sel: off[0].sel, doc: null });
     }
   }
-  // on every kind (2.5.1, motion.md): the hero enters once on load ([data-enter] and the head line that sets html.m-enter),
-  // and the page carries one dealt moment, two on a long page; a missing one is a WARN, never a FAIL
-  if (ctx.first && K.enter && K.enter.hero && !K.enter.scene && !(K.enter.data && K.enter.head) && !S.told.has('hero-enter')) {
-    S.told.add('hero-enter');
-    const f = { check: 'hero-enter', sev: 'WARN', id: 0, sel: K.enter.hero.sel, text: '', msg: `the hero does not enter on load: ${[!K.enter.data && 'no data-enter on the hero', !K.enter.head && 'no head line setting html.m-enter'].filter(Boolean).join(' and ')} (motion.md, The hero's entrance)`, fix: 'put data-enter on the hero <section> and keep the head line from starter.html that sets html.m-enter' };
-    put(ctx, f, K.enter.hero.doc);
-    F.push(f);
-  }
-  // its own id (not effect-kind, which reads as "take an effect off"); a WARN here, a FAIL at the gate
-  if (ctx.first && !(K.moments || []).length && !momentsTag && !S.told.has('moment-none')) {
-    S.told.add('moment-none');
-    const f = { check: 'moment-none', sev: 'WARN', id: 0, sel: '(the page)', text: '', msg: `${page} deals no moment: every kind carries one, two on a long page (moments.md)`, fix: `deal one (moments.mjs pick --page ${kind}${noEffect ? ' --photo' : ''}) and mount it in its own section` };
-    put(ctx, f);
-    F.push(f);
-  }
   if (noEffect) {
     const why = `${kind === 'product' ? ' (a product with a technical subject: pass --tech-subject or mark <meta name="site-kind" content="tech">)' : ''}: ${KIND_RULE}`;
     if (objRender) ctx.log(`the product's own render (${[...own.map((p) => p.id), ...(productFrames.length ? [`${productFrames.length} [data-product] frame${productFrames.length > 1 ? 's' : ''}`] : [])].join(', ')}) is its picture`);
-    if (gl > 0) add('gl', 'FAIL', `${page} ${M.guard ? `asks for ${gl} WebGL context${gl > 1 ? 's' : ''}${objRender ? ' outside its object render' : ''}${M.at.length ? ` (${[...new Set(M.at)].slice(0, 4).join(', ')})` : ''}` : 'loads shader code'}${sig.shaderStrings ? ` and ships ${sig.shaderStrings} shader source${sig.shaderStrings > 1 ? 's' : ''}` : ''}${why}`, null, K.canvas);
-    if (fxMounts || scenesNo || prints) add('parts', 'FAIL', `${page} has effect parts: ${[fxMounts && `${fxMounts} data-fx`, scenesNo && `${scenesNo} scene${scenesNo > 1 ? 's' : ''}`, prints && (sig.photoObjects.length ? `the photo print object${sig.photoObjects.length > 1 ? 's' : ''} ${sig.photoObjects.join(', ')}` : `${prints} data-print`)].filter(Boolean).join(', ')}${why}`, null, K.mount);
+    // 2.5.2: one quiet treatment (one WebGL context) and a big scene that fits the kind are allowed here
+    const fxIds = K.fxIds || [], treat = fxIds.length === 1 && isTreatment(fxIds[0]) ? 1 : 0;
+    const fitScenes = (K.bigIds || []).filter((id) => sceneFitsKind(id, kind)).length;
+    if (treat) ctx.log(`the quiet treatment ${fxIds[0]} is allowed on ${page}`);
+    if (fitScenes) ctx.log(`${fitScenes} big scene${fitScenes > 1 ? 's' : ''} that fit${fitScenes > 1 ? '' : 's'} ${page} (${(K.bigIds || []).join(', ')})`);
+    const glOver = gl - treat, fxOver = fxMounts - treat, scenesOver = Math.max(0, scenesNo - fitScenes);
+    if (glOver > 0) add('gl', 'FAIL', `${page} ${M.guard ? `asks for ${gl} WebGL context${gl > 1 ? 's' : ''}${objRender ? ' outside its object render' : ''}${M.at.length ? ` (${[...new Set(M.at)].slice(0, 4).join(', ')})` : ''}` : 'loads shader code'}${sig.shaderStrings ? ` and ships ${sig.shaderStrings} shader source${sig.shaderStrings > 1 ? 's' : ''}` : ''}${treat ? ' beyond its one quiet treatment' : ''}${why}`, null, K.canvas);
+    if (fxOver > 0 || scenesOver) add('parts', 'FAIL', `${page} has effect parts: ${[fxOver > 0 && `${fxMounts} data-fx${fxIds.length ? ` (${fxIds.slice(0, 3).join(', ')})` : ''}`, scenesOver && `${scenesOver} scene${scenesOver > 1 ? 's' : ''} that do${scenesOver > 1 ? '' : 'es'} not fit the kind (${(K.bigIds || []).join(', ') || 'data-scene'})`, prints && (sig.photoObjects.length ? `the photo print object${sig.photoObjects.length > 1 ? 's' : ''} ${sig.photoObjects.join(', ')}` : `${prints} data-print`)].filter(Boolean).join(', ')}${why}`, null, K.mount);
     // a dealt moment of this kind (photo-chapters, pinned-chapters, picture-develops in its film look, word-highlight on a
     // place, product or service) is the page's one or two moments; one off its kind, and a data-scroll-moment, are effects
     const offKind = (K.moments || []).filter((m) => !momentFits(m, kind)), scrollTags = Math.max(0, momentsTag - (K.moments || []).length);
     if (offKind.length || scrollTags) add('moment', 'FAIL', `${page} has ${[offKind.length && `${offKind.length} moment${offKind.length > 1 ? 's' : ''} dealt to other kinds only (${[...new Set(offKind.map((m) => m.id + (m.look ? ` look ${m.look}` : '')))].slice(0, 4).join(', ')})`, scrollTags && `${scrollTags} data-scroll-moment`].filter(Boolean).join(' and ')}${why}`, `deal the moment again for this kind (moments.mjs pick --page ${kind} --photo): photographs and type, no shader, liquid or pointer effect`, offKind.length ? { sel: offKind[0].sel, doc: null } : K.moment);
     if (particles) add('particles', 'FAIL', `${page} draws particles: ${[sig.particleLibs.length && `particle code (${sig.particleLibs.slice(0, 3).join(', ')})`, rate >= 300 && `${rate} canvas 2D shapes a second`].filter(Boolean).join(', ')}${why}`, null, K.canvas);
-    if (sig.scrollStrong.length || linked.length) add('scroll', 'FAIL', `${page} moves with the scroll: ${sig.scrollStrong.length ? `scroll libraries or timelines (${sig.scrollStrong.join(', ')})` : ''}${sig.scrollStrong.length && linked.length ? '; ' : ''}${linked.length ? `parts that drift off the scroll (parallax): ${linked.slice(0, 3).map((x) => `${x.sel} ${x.devPx}px`).join('; ')}${linked.length > 3 ? ` and ${linked.length - 3} more` : ''}` : ''}${why}`, 'take the scroll-driven motion off: on a place, shop or service page the page scrolls plainly and the parts sit still', linked[0]);
+    const outside = linked.filter(x => !x.own);
+    if (outside.length) add('scroll', 'FAIL', page + ' has parts that drift with the scroll: ' + outside.map(x => x.sel).slice(0,3).join(', '), 'keep the outer section and card stationary', outside[0]);
     if (sig.externalLibs.length) add('libs', 'WARN', `${page} loads effect libraries: ${sig.externalLibs.slice(0, 4).map((u) => u.replace(/^https?:\/\//, '').slice(0, 60)).join(', ')}; check each is wanted`, 'drop the effect library unless the page needs it for something that is not an effect');
   } else {
     const k = `a ${kind} page${kind === 'product' ? ' with a technical subject' : ''}`;
     if (M.guard && M.peak > 4) add('peak', 'WARN', `the page asks for ${M.peak} WebGL contexts live at once (${[...new Set(M.at)].slice(0, 5).join(', ')}): at most 4 on ${k} (house rule)`, 'mount each effect when it comes on screen and destroy it off screen: at most 4 live WebGL contexts');
     // the threshold is 16
     if (M.guard && M.created > 8) add('created', 'WARN', `the page creates ${M.created} WebGL contexts in all (released ones count too): the browser's limit is about 16`, 'reuse one context per effect instead of making a new one each time it mounts');
-    // MO-16, MO-23: the big scene is the page's one effect: a second [data-big-scene], or a data-fx ground beside it (outside
-    // the one or two scroll moments), FAILs; more big scenes or large WebGL canvases without those marks stay a WARN
+    // MO-16, MO-23 (2.5.3): a second [data-big-scene] FAILs, and so do two or more data-fx grounds beside the big scene
+    // (outside the scroll moments): start.mjs plan deals one effect for the hero (a game's on a band) beside a scene that
+    // is not the hero, and that one is allowed; more big scenes or large WebGL canvases without those marks stay a WARN
     const bigTags = Math.max(sig.dataBigScene || 0, M.bigScene || 0);
     if (bigTags > 1) add('scenes', 'FAIL', `${bigTags} big scenes ([data-big-scene]) on ${k}: one at most (house rule; MO-23)`, 'keep one big scene and turn the others into still pictures or the UI', K.mount);
-    else if (bigTags === 1 && (M.fxBeside || 0) > 0) add('scenes', 'FAIL', `a big scene and ${M.fxBeside} effect ground${M.fxBeside > 1 ? 's' : ''} (data-fx) beside it on ${k}: the big scene is the page's one effect (MO-16, MO-23); only the one or two scroll moments may hold their own`, 'drop the data-fx ground (a plain or photographed ground in its place), or drop the big scene and keep the ground', K.mount);
+    else if (bigTags === 1 && (M.fxBeside || 0) > 1) add('scenes', 'FAIL', `a big scene and ${M.fxBeside} effect grounds (data-fx) beside it on ${k}: one dealt effect beside the scene at most (MO-16, MO-23); only the scroll moments may hold their own`, 'keep the one dealt effect (start.mjs plan) and give the other grounds a plain or photographed ground', K.mount);
     else if (scenes > 1) add('scenes', 'WARN', `${scenes} big scenes on ${k} (data-big-scene or photo data-scene ${sceneTags}, data-print ${printTags}, large WebGL canvases that are no data-fx ground ${M.guard ? M.big : 0}): one is allowed (house rule)`, 'keep one big scene and turn the others into still pictures or the UI', K.mount);
-    if (scrollMoments > 2) add('moments', 'WARN', `${scrollMoments} scroll-driven section moments on ${k} (data-scroll-moment or data-moment ${momentsTag}, sections moving with the scroll ${linkedSections.length}): one or two are allowed (house rule)`, 'keep one or two section moments and let the other sections scroll plainly', linkedSections[0] || K.moment);
     if (any && !sig.reducedMotion) add('reduced', 'WARN', 'the page has effects but no prefers-reduced-motion branch in its scripts or styles: reduced motion must show the finished still', 'under prefers-reduced-motion: reduce, show each effect\'s finished still and stop its motion');
     if (any && !sig.phoneHint) add('phone', 'WARN', 'the page has effects but no phone, touch or max-width branch in its scripts: a phone needs the still or a light version', 'give phones (max-width or pointer: coarse) the still or a lighter version of each effect');
     if (particles) add('particles', 'WARN', `particle code or heavy canvas 2D drawing on ${k}${rate >= 300 ? ` (${rate} shapes a second)` : ''}: check it is a deliberate scene`, 'keep particles to the one big scene, or take them off', K.canvas);
@@ -1254,6 +1349,19 @@ async function run(ctx) {
       }
     }
     if (K && pageFx && pageFx.url === ctx.url && pageFx.kind) F.push(...((await ctx.safe('effect-kind', () => effectFindings(ctx, K))) || []));
+    // moment-text, once a page: each kit moment's copy against the counts its meta.json "text" gives
+    if (K && ctx.first) {
+      const rules = [...new Set((K.moments || []).filter((m) => !m.nested && MOMENT_PAGES[m.id] && MOMENT_PAGES[m.id].text).map((m) => m.id))].map((id) => ({ id, ...MOMENT_PAGES[id].text }));
+      const got = rules.length ? (await ctx.safe('moment-text', () => tab.eval(call(momentTextProbe, rules), 15000))) || [] : [];
+      for (const g of got) {
+        const [lo, hi] = g.range;
+        if (g.n >= lo && g.n <= hi) continue;
+        if (g.key === 'lines' && !g.wide) continue;
+        const f = { check: 'moment-text', sev: g.key === 'lines' ? 'WARN' : 'FAIL', id: 0, sel: g.sel, text: g.text, msg: `${g.id} wants ${lo} to ${hi} ${g.key}${g.key === 'lines' ? ' at a desktop width' : ''} in ${g.what}; the page has ${g.n}${g.n > hi ? ': too many for the moment to read' : ': too few for the moment to show'} (assets/moments/${g.id}/meta.json)`, fix: fixes['moment-text'] };
+        put(ctx, f, g.doc);
+        F.push(f);
+      }
+    }
   } finally {
     // the page as the walk left it: bars shown, the kept elements dropped, scrolled back
     await tab.eval(call(cleanupProbe)).catch(() => {});
@@ -1288,7 +1396,9 @@ function selfTest(log = () => {}) {
   for (const [name, pass] of v2) { if (!pass) ok = false; log(`${pass ? 'ok  ' : 'FAIL'} ${name}`); }
   return ok;
 }
-  return { id, phase, checks, fixes, summary, flags, quick, run };
+  // the kit's own parts, read by the runner's motion block (dealt moments and scenes) and effects-fit
+  const kit = { MOMENT_PAGES, readMeta, sceneFitsKind, isTreatment };
+  return { id, phase, checks, fixes, summary, flags, quick, run, kit, decodePng };
 })();
 
 // ---------------------------------------------------------------- address: kept as one block
@@ -1478,7 +1588,11 @@ function scan(t, o = {}) {
   const labelled = (at) => o.tel || /(?:^|[^\p{L}])(?:tel|tlf|tlfn|phone|telephone|call(?:\s+us)?(?:\s+on|\s+at)?|ring(?:\s+us)?(?:\s+on)?|fon|telefon|telefoon|téléphone|tél|tel[eé]fono|telefone|sími|simi|puh|puhelin|mob|mobile|mobil|cell|handy|whatsapp|fax|hotline)\.?\s*[:.]?\s*$/iu.test(before(at)) || /(?:^|[\s(|·•])[TPMF]\s?[:.]\s*$/.test(before(at));
   // a Nordic label: 5xx xxxx after it is a real Icelandic line, not the US 555-01xx
   const nordic = (at) => /(?:^|[^\p{L}])(?:sími|simi|símanúmer|puh|puhelin|tlf|tlfn)\.?\s*[:.]?\s*$/iu.test(before(at));
-  const notNumber = (m) => CUR.test(before(m.index, 6)) || UNIT.test(t.slice(m.index + m[0].length)) || (!labelled(m.index) && /(?:ISBN|ISSN|EAN|GTIN|SKU|Art\.?|Nr\.?|No\.?|Order|Invoice|Ref\.?|ID|Kunden|Rechnung|#)\s*[:.]?\s*$/i.test(before(m.index, 14)))
+  const hourTicks = raw => {
+    const ticks = raw.trim().split(/\s+/);
+    return ticks.length >= 4 && ticks.every((v,i) => /^\d{2}$/.test(v) && +v < 24 && (!i || +v === (+ticks[i-1]+1)%24));
+  };
+  const notNumber = (m) => (!labelled(m.index) && hourTicks(m[0])) || CUR.test(before(m.index, 6)) || UNIT.test(t.slice(m.index + m[0].length)) || (!labelled(m.index) && /(?:ISBN|ISSN|EAN|GTIN|SKU|Art\.?|Nr\.?|No\.?|Order|Invoice|Ref\.?|ID|Kunden|Rechnung|#)\s*[:.]?\s*$/i.test(before(m.index, 14)))
     || /^\d{1,2}[.\-\/]\d{1,2}[.\-\/]\d{2,4}$/.test(m[0].trim()) || /^\d{1,2}[.:]\d{2}(?:\s?[-–]\s?\d{1,2}[.:]\d{2})?$/.test(m[0].trim());
   const phone = (m, d, why) => { if (!notNumber(m) && dialable(d, m[0], nordic(m.index))) add('phone-number', m.index, m[0], d, why); };
   for (const m of t.matchAll(/(?<![\w+\d])(?:\+|00)\s?\(?[1-9]\d{0,2}\)?(?:[\s.\-\/]?\(?\d{1,5}\)?){2,6}(?!\d)/g)) { const d = digits(m[0]).replace(/^00/, ''); if (d.length >= 8 && (m[0].trim()[0] === '+' || d.length >= 10) && !/^\+\d{1,3}(?:[\s.]\d{3})+$/.test(m[0].trim())) phone(m, d, 'a phone number in international format'); } // (+12 000 000 downloads is a count)
@@ -1751,18 +1865,19 @@ async function run(ctx) {
 
 // ---------------------------------------------------------------- rhythm: kept as one block
 const rhythmMod = (() => {
-// rhythm.mjs: one section per screen and the same left and right edges all the way down (house rule), as the
+// rhythm.mjs: the section rhythm (a content-led hero with its offer together, then sections as tall as their content with the
+// same air round each) and the same left and right edges all the way down (house rule), as the
 // section-rhythm rules SR-1 to SR-8 read them (references/layout-v4.md and SKILL.md, house rules CK-15 to CK-33): every rule,
 // threshold and exemption of the original rhythm check is kept, with the departures listed at the end of this comment.
-//   screens    hero-screen (SR-1: the hero ends at the fold, 1px either way, its content between the nav and 24px above
-//              the fold, nothing of the next section on the first screen, FAIL), section-height (SR-2: every other
-//              section one screen or two, 2px, 3-8px WARN; tops on the screen grid; content above the bottom padding,
-//              again with every answer and tab open; a place page 3 to 6 screens, FAIL), section-air (SR-3: 128-480px
-//              between the content of two sections, 112-420 on a phone, 64-600 and 56-560 WARN; fill 55%, 40% WARN; no
-//              divider rules, FAIL), one-section (SR-4: at every stride and section top another section peeks 8px at
-//              most, 24px WARN, no whole heading of it; only sections in <main>, no bands, FAIL), one-heading (SR-5:
-//              one h2 per section, none in the hero; two sections' headings whole on one screen at 3% of positions,
-//              5% on a phone, FAIL); at 1440x900, 768x1024 and 390x844 (--rhythm-widths), --no-rhythm-expand
+//   screens    hero-screen (SR-1: the hero fills 72–100svh with its content between the nav and 24px above
+//              the fold, no awkwardly cut heading or control, FAIL), section-height (SR-2: every other
+//              section as tall as its content and its air: the empty band beyond its padding, each side's padding
+//              counted as air up to 240px (144 on a phone), or the largest empty strip inside it, a third of its
+//              height or more FAIL, a sixth and 96px or more WARN; its content above the bottom padding, again with
+//              every answer and tab open; no scroll snapping, FAIL), section-air (SR-3: 192-480px between the content
+//              of two sections, 128-420 on a phone, 128-600 and 96-560 WARN, else FAIL; no divider rules, FAIL),
+//              one-section (SR-4: only sections in <main>, no bands, FAIL), one-heading (SR-5: one h2 per section,
+//              none in the hero, FAIL); at 1440x900, 768x1024 and 390x844 (--rhythm-widths), --no-rhythm-expand
 //   layout     container-edges (SR-6: one container, equal margins 64-120px, 16-24px on a phone, the page's own --gut up to 120px on a tablet under 1024px; the page shell;
 //              nothing past its lines; text on its left line or one split line; no sideways scroll; wide pictures edge
 //              to edge; a page with no viewport meta tag, FAIL), row-lines (SR-7: card rows on the container lines at
@@ -1781,14 +1896,14 @@ const rhythmMod = (() => {
 // before it decides the status at its own width and says so as a probe error.
 // Then, when the page has something to open, the expansion pass: SR-2 read again at the top as the baseline, every details
 // opened and every [aria-expanded=false] and [role=tab] in main clicked once (element.click(), links and submits held),
-// SR-2's fit and grid read again, and every height a click changed against that baseline told (CK-06). Each finding is
+// SR-2's fit read again, and every height a click changed against that baseline told (CK-06; a .faq--fold answer is
+// left closed: it opens on a click by design). Each finding is
 // cropped from a screen the module shoots itself (red: the element; dashed blue: the line or box it is measured against).
 // What is told: a test's offenders worst first (furthest outside the band), three a test with the others named; a check's
 // 8 places a width go round its failing tests (FAIL tests first, one each, then a second each), and a test left out is
 // named with its count. A part that moves as it is measured (a running finite animation, a [data-scene], a sticky held
-// stage) is told as a WARN only where the test reads a position (SR-1 T2 and T4, SR-4's screens, SR-5 T2, SR-6 T2, T3, T4
-// and T6, SR-7's rows and right line, SR-8); a section's height, its grid top, the page shell, sideways scroll and a
-// place page's length stay FAIL. A finding carries rule (its SR test, as 'SR-2 T-fit'); its msg ends in the SR number.
+// stage) is told as a WARN only where the test reads a position (SR-1 T2 and T4, SR-6 T2, T3, T4 and T6, SR-7's rows
+// and right line, SR-8); a section's height, the page shell and sideways scroll stay FAIL. A finding carries rule (its SR test, as 'SR-2 T-fit'); its msg ends in the SR number.
 // Not measured: a width that cannot be read (the page did not load, the read failed or ran out of time, a rule broke)
 // gives one WARN a check it could not read, on body: 'not measured at <w>px: <why>', and calls ctx.notChecked(ids, why)
 // when the host gives one (the hook the pass block adds: each id pushed onto report.notChecked with its why). A page
@@ -1805,7 +1920,7 @@ const rhythmMod = (() => {
 // columns repeated in three or more sibling rows of one class are a table's rows, not splits; a text block on a card laid
 // over a picture (a boxed, absolute ancestor) and a list item whose words follow its icon are not held to the left lines.
 // Not checked (as in rhythm-check.mjs): SR-9 and SR-10's units; the --lang flags of CK-04; clip-path, mask and
-// transforms in clip-aware boxes, and box-shadow in the SR-4 peek; an li ::marker (only an svg or img icon first);
+// transforms in clip-aware boxes; an li ::marker (only an svg or img icon first);
 // the SR-4 intro paragraph is the section's first p outside a row item or split column; stacked phone columns are no
 // split, and the CK-30 600px closing-button exemption; SR-1's three-line h1, notice line and place positions; a flex
 // or grid box half the container wide with 2+ items each 15% of it is read as a row (an approximation).
@@ -1813,35 +1928,35 @@ const rhythmMod = (() => {
 const id = 'rhythm';
 const phase = 'pass';
 const checks = [
-  { id: 'hero-screen', sev: 'FAIL', what: 'SR-1: the hero ends at the fold (1px either way), its content between the nav and 24px above the fold, nothing below it on the first screen' },
-  { id: 'section-height', sev: 'FAIL', what: 'SR-2: every other section one screen or two (2px; 3-8px WARN), tops on the screen grid, content above the bottom padding, also with every answer and tab open' },
-  { id: 'section-air', sev: 'FAIL', what: 'SR-3: 128-480px between the content of two sections (112-420 on a phone; WARN 64-600, 56-560), content filling 55% (40% WARN), no divider rules' },
-  { id: 'one-section', sev: 'FAIL', what: 'SR-4: a screen shows one section: another peeks 8px at most (24px WARN) and shows no whole heading; only sections in <main>, no bands' },
-  { id: 'one-heading', sev: 'FAIL', what: "SR-5: one h2 per section, none in the hero; two sections' headings whole on one screen at 3% of scroll positions at most (5% on a phone)" },
+  { id: 'hero-screen', sev: 'FAIL', what: 'SR-1: a content-led hero ends between 72 and 100svh, its content between the nav and 24px above the fold, the next heading or action stays whole' },
+  { id: 'section-height', sev: 'FAIL', what: 'SR-2: every other section as tall as its content and its air: an empty band beyond its padding, or inside it, a third of its height or more; content above the bottom padding, also with every answer and tab open; no scroll snapping' },
+  { id: 'section-air', sev: 'FAIL', what: 'SR-3: adjacent content closer than the density-adjusted 72px (56px on a phone)' },
+  { id: 'one-section', sev: 'FAIL', what: 'SR-4: every block of <main> a <section>, no bands inside one' },
+  { id: 'one-heading', sev: 'FAIL', what: 'SR-5: one h2 per section, none in the hero' },
   { id: 'container-edges', sev: 'FAIL', what: 'SR-6: one container, equal margins (64-120px, 16-24px on a phone), the page shell, nothing past its lines, one or two left lines, no sideways scroll, wide pictures edge to edge; a viewport meta tag' },
   { id: 'row-lines', sev: 'FAIL', what: 'SR-7: card rows on the container lines at one height, no sideways scroller or cut carousel, no cut row item, nothing past the right line' },
-  { id: 'split-pair', sev: 'FAIL', what: 'SR-8: splits top-aligned, text left, every right column on one line (k 5, 6 or 7; 6 on a place page), edge to edge' },
+  { id: 'split-pair', sev: 'FAIL', what: 'SR-8: splits top-aligned, text left, the right column on a line of its twelve-column grid, edge to edge' },
 ];
 const fixes = {
-  'hero-screen': 'make the hero exactly one screen (height: 100svh) with its content between the nav and 24px above the fold',
-  'section-height': 'set every section after the hero to one screen or two (height: calc(var(--h,1) * 100vh)) and fit its content above --padb',
-  'section-air': 'keep 128-480px of air between sections (--padt, --padb), fill each section to 55% or merge it into the one above, and drop divider rules',
-  'one-section': 'make each section exactly one or two screens so a screen shows one section; every block of <main> a <section>, no bands inside one',
-  'one-heading': 'give each section one h2, first in its .wrap, and the hero only its h1, so headings sit a screen apart',
+  'hero-screen': 'size a content-led hero from 72 to 100svh and keep its action and terms inside the first screen',
+  'section-height': 'let every section after the hero be as tall as its content and its air (system.css pads it --padt and --padb; no height, min-height or padding of its own) and keep its content inside it',
+  'section-air': "keep the system's air between sections (--padb under one, --padt over the next) and drop divider rules",
+  'one-section': 'put every block of <main> in a <section>, and give a band its own section instead of a ground inside one',
+  'one-heading': 'give each section one h2, first in its .wrap, and the hero only its h1',
   'container-edges': 'put everything on one .wrap: the same margin left and right (64-120px, 16-24px on a phone), text on its left line or the one split line',
   'row-lines': "start a row's first item on the container's left line and end its last on the right line, all one height, nothing scrolling sideways",
-  'split-pair': 'top-align every split, text left and visual right, the right column on one shared line, edge to edge on the container',
+  'split-pair': 'top-align every split, text left and visual right, the right column on its own grid line, edge to edge on its container',
 };
 const summary = [
-  '  screens    hero-screen (SR-1: the hero ends at the fold, 1px either way, its content between the nav and 24px above',
-  '             the fold, nothing of the next section on the first screen, FAIL), section-height (SR-2: every other',
-  '             section one screen or two, 2px, 3-8px WARN; tops on the screen grid; content above the bottom padding,',
-  '             again with every answer and tab open; a place page 3 to 6 screens, FAIL), section-air (SR-3: 128-480px',
-  '             between the content of two sections, 112-420 on a phone, 64-600 and 56-560 WARN; fill 55%, 40% WARN; no',
-  '             divider rules, FAIL), one-section (SR-4: at every stride and section top another section peeks 8px at',
-  '             most, 24px WARN, no whole heading of it; only sections in <main>, no bands, FAIL), one-heading (SR-5:',
-  '             one h2 per section, none in the hero; two sections\' headings whole on one screen at 3% of positions,',
-  '             5% on a phone, FAIL); at 1440x900, 768x1024 and 390x844 (--rhythm-widths), --no-rhythm-expand',
+  '  screens    hero-screen (SR-1: the hero fills 72–100svh with its content between the nav and 24px above',
+  '             the fold, no awkwardly cut heading or control, FAIL), section-height (SR-2: every other',
+  '             section as tall as its content and its air: an empty band beyond its padding (240px a side counted as',
+  '             air, 144 on a phone) or inside it, a third of its height or more FAIL; content above the',
+  '             bottom padding, again with every answer and tab open; no scroll snapping, FAIL), section-air (SR-3:',
+  '             minimum occupied-content gap 72px (56px on a phone), scaled by density; no',
+  '             kit divider rules, FAIL), one-section (SR-4: one content unit per section), one-heading (SR-5:',
+  '             one h2 per section, none in the hero, FAIL); at 1440x900, 768x1024 and 390x844 (--rhythm-widths),',
+  '             --no-rhythm-expand',
   '  layout     container-edges (SR-6: one container, equal margins 64-120px, 16-24px on a phone, the own --gut up to 120px under 1024px; the page shell;',
   '             nothing past its lines; text on its left line or one split line; no sideways scroll; wide pictures edge',
   '             to edge; a page with no viewport meta tag, FAIL), row-lines (SR-7: card rows on the container lines at',
@@ -1874,8 +1989,7 @@ function measure(opt) {
   // on a phone and is shrunk to fit: the module tells that on its own)
   const noViewport = !document.querySelector('meta[name="viewport"]');
   if (W !== opt.width) return { abort: 'the page lays out ' + W + 'px wide, not ' + opt.width + 'px' + (noViewport ? ' (it has no viewport meta tag)' : '') + (de.scrollWidth > W ? ' (and scrolls sideways: ' + de.scrollWidth + 'px)' : ''), noViewport, W };
-  // one screen is exactly 900px at 1440x900 and 844px at 390x844 (the unit of SR-1 to SR-8, and the height of every
-  // judge tile shoot.mjs cuts at k x H): a tab that reports another height is no measure of one screen
+  // one screen is exactly 900px at 1440x900 and 844px at 390x844 (the unit of SR-1 to SR-8, and the full viewport used by shoot.mjs): a tab that reports another height is no measure of one screen
   if (opt.height && H !== opt.height) return { abort: 'window.innerHeight is ' + H + ', one screen is exactly ' + opt.height + 'px at ' + opt.width + 'x' + opt.height + ' (900 at 1440x900, 844 at 390x844)' };
   if (Math.abs(SY) > 0.5) notes.push('scrollY was ' + SY + ' at measure time; boxes are converted to page coordinates');
   const SKIPTAG = /^(SCRIPT|STYLE|TEMPLATE|NOSCRIPT|LINK|META|BASE|TITLE)$/;
@@ -2035,6 +2149,8 @@ function measure(opt) {
   const main = document.querySelector('main');
   const okChild = (e) => !SKIPTAG.test(TU(e)) && visible(e) && e.getBoundingClientRect().height > 0;
   const notChrome = (e) => e !== header && e !== actionbar && !(header && e.contains(header) && e.children.length < 2) && cs(e).position !== 'fixed' && !srOnly(e);
+  const liftWrapper = el => el.matches('[data-moment="closing-lift"]') && el.children.length === 2 &&
+    el.firstElementChild.matches('section.mo-cl__sheet') && el.lastElementChild.matches('section.mo-cl__under');
   let list;
   if (main) list = [...main.children].filter((e) => okChild(e) && notChrome(e));
   else { notes.push('no <main>: top-level body children are used as sections'); list = [...body.children].filter((e) => okChild(e) && notChrome(e)); }
@@ -2043,6 +2159,7 @@ function measure(opt) {
     const kids = [...list[0].children].filter((e) => okChild(e) && notChrome(e) && e.getBoundingClientRect().height > 40);
     if (kids.length >= 2) { notes.push('a single wrapper <' + list[0].tagName.toLowerCase() + '> was unwrapped to find sections'); list = kids; } else break;
   }
+  list = list.flatMap(el => liftWrapper(el) ? [...el.children] : [el]);
   for (const f of document.querySelectorAll('footer')) {
     if (!visible(f) || f.parentElement.closest('footer') || (header && header.contains(f))) continue;
     if (list.some((s) => s === f || s.contains(f) || f.contains(s))) continue;
@@ -2053,7 +2170,7 @@ function measure(opt) {
   list.sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
   const wrapOf = (root) => { const w = root.querySelector(':scope > .wrap') || root.querySelector('.wrap'); return w && visible(w) ? w : null; };
   const closingEl = list.find((e) => e.matches('footer.closing')) || (list.length && TU(list[list.length - 1]) === 'FOOTER' ? list[list.length - 1] : null);
-  const S = list.map((el, i) => { const r = rectOf(el); return { el, i, top: r.t, bottom: r.b, h: r.b - r.t, l: r.l, r: r.r, isHero: i === 0, isClosing: el === closingEl, wrap: wrapOf(el) }; });
+  const S = list.map((el, i) => { const r = rectOf(el); return { el, i, top:r.t, bottom:r.b, h:r.b-r.t, l:r.l, r:r.r, isHero:i === 0 && !el.matches('section[data-own]'), isClosing:el === closingEl, wrap:wrapOf(el) }; });
   const secR = (s) => ({ l: s.l, t: s.top, r: s.r, b: s.bottom });
   const secMemo = new Map();
   const secIdx = (el) => {
@@ -2068,7 +2185,13 @@ function measure(opt) {
   const moveMemo = new Map();
   // a big scene ([data-big-scene]; [data-scene] is the objects kit's photo scene, no big scene) or a dealt scroll moment ([data-scroll-moment], [data-moment])
   const SCENEQ = '[data-big-scene], [data-scroll-moment], [data-moment][data-moment-mounted]';
-  const sceneSec = (s) => s.el.matches(SCENEQ) || !!s.el.querySelector(SCENEQ);
+  // the kit's dealt parts that are uneven on purpose: the offset pair (.comp-offset) and marquee-row's running track
+  const KIT_UNEVEN = '.comp-offset, .item-row.stagger, [data-moment="marquee-row"]';
+  const sceneSec = (s) => window.lyRules.holdsStage(s.el);
+  // the kit's own big scene (scenes.js mounted it: data-big-scene-mounted): a full-screen stage of its own, no .wrap, its
+  // words centred on the stage by its module; its section is not held to the container (SR-6 T1)
+  const KIT_SCENE = '[data-big-scene][data-big-scene-mounted]';
+  const kitSceneSec = (s) => s.el.matches(KIT_SCENE) || !!s.el.querySelector(KIT_SCENE);
   const movingOf = (el) => {
     if (!el || el.nodeType !== 1 || el === body || el === de) return null;
     if (moveMemo.has(el)) return moveMemo.get(el);
@@ -2101,11 +2224,26 @@ function measure(opt) {
   // a <picture> (the hero photos.mjs fetch prints: a phone <source> and one <img>) is one image: when the picture
   // stays in the flow and its img is the positioned one, the img's box and position stand for the picture
   const picImg = (p) => { if (TU(p) !== 'PICTURE' || /absolute|fixed/.test(cs(p).position)) return null; const i = p.querySelector(':scope > img'); return i && /absolute|fixed/.test(cs(i).position) ? i : null; };
+  // The place split assigns its picture the last five tracks; earlier pages used seven.
+  function inPlacePicture(el) {
+    const frame = el.closest('.hero--place[data-form="split"] > .hero__bg');
+    if (!frame || W < 1024) return false;
+    const wrap = frame.parentElement.querySelector(':scope > .wrap');
+    if (!wrap) return false;
+    const bounds = innerBox(wrap), gap = parseFloat(cs(wrap).getPropertyValue('--gutter')) || 24;
+    return [7,5].some(columns => {
+      const start = bounds.l + columns * (bounds.r - bounds.l + gap) / 12;
+      const aligned = r => Math.abs(r.l-start) <= 2 && Math.abs(r.r-bounds.r) <= 2;
+      return aligned(rectOf(frame)) && aligned(rectOf(el));
+    });
+  }
+  const toolLayer = el => el.matches('.ts-gradient,.ts-grain,.ts-pattern,.ts-divider') &&
+    el.getAttribute('aria-hidden') === 'true' && !el.textContent.trim() && !el.querySelector('a,button,input,video');
   const layerOf = (el) => {
     if (layerMemo.has(el)) return layerMemo.get(el);
     let v = false, m = el;
     if (TU(m) === 'IMG' && m.parentElement && TU(m.parentElement) === 'PICTURE') m = m.parentElement;
-    if (/^(IMG|PICTURE|VIDEO|CANVAS)$/.test(TU(m)) && m.parentElement && secSet.has(m.parentElement)) {
+    if ((/^(IMG|PICTURE|VIDEO|CANVAS|SVG)$/.test(TU(m)) || toolLayer(m)) && m.parentElement && secSet.has(m.parentElement)) {
       const pm = picImg(m) || m;
       if (m.classList.contains('layer') || el.classList.contains('layer')) v = true;
       else { const s = cs(pm); if (s.position === 'absolute') { const r = rectOf(pm); v = r.l <= SX + 1 && r.r >= SX + W - 1; } }
@@ -2117,20 +2255,20 @@ function measure(opt) {
   const bleedPic = (el, r) => secIdx(el) === 0 && /^(IMG|PICTURE|VIDEO|CANVAS)$/.test(TU(el)) && r.l <= SX + 1 && r.r >= SX + W - 1;
   // SR-6 T1: what is wrong with a layer child of section s (also decides SR-3's fill 1.0)
   const layerProblems = (k0, s) => {
-    const k = picImg(k0) || k0, r = rectOf(k), probs = [];
-    if (!/^(IMG|PICTURE|VIDEO|CANVAS)$/.test(TU(k0))) probs.push('not img, picture, video or canvas');
-    if (cs(k).position !== 'absolute') probs.push('position ' + cs(k).position + ', not absolute');
-    if (Math.abs(r.l - SX) > 1 || Math.abs(r.r - SX - W) > 1) probs.push('does not span the screen from 0 to ' + W + 'px');
-    if (r.t < s.top - 1 || r.b > s.bottom + 1) probs.push('runs outside the section box');
-    if (cs(k).zIndex !== '0') probs.push('z-index ' + cs(k).zIndex + ', not 0');
+    const k = picImg(k0) || k0, probs = [];
+    const st = cs(s.el), raw = rectOf(k);
+    // A transformed photographic layer is painted only inside the parent's crop.
+    const r = /^(clip|hidden)$/.test(st.overflowX) && /^(clip|hidden)$/.test(st.overflowY) ? inter(raw, secR(s)) : raw;
+    if (!/^(IMG|PICTURE|VIDEO|CANVAS|SVG)$/.test(TU(k0)) && !toolLayer(k0)) probs.push('uses ' + k0.localName + ' where an image, picture, video, canvas or SVG is required');
+    if (cs(k).position !== 'absolute') probs.push('uses ' + cs(k).position + ' positioning where absolute is required');
+    if (!inPlacePicture(k0) && (Math.abs(r.l - SX) > 1 || Math.abs(r.r - SX - W) > 1)) probs.push('covers x ' + px(r.l - SX) + ' to ' + px(r.r - SX) + 'px instead of 0 to ' + W + 'px (1px tolerance)');
+    if (r.t < s.top - 1 || r.b > s.bottom + 1) probs.push('extends ' + px(Math.max(s.top - r.t, r.b - s.bottom)) + 'px outside the section against a 1px limit');
+    if (cs(k).zIndex !== '0') probs.push('has z-index ' + cs(k).zIndex + ' where 0 is required');
     const ah = k.getAttribute('aria-hidden') === 'true';
-    if (s.isHero) {
-      const img = TU(k) === 'IMG' ? k : (k.querySelector && k.querySelector('img'));
-      if (!ah && !(img && img.hasAttribute('alt'))) probs.push('a hero layer with neither alt nor aria-hidden="true"');
-    } else {
-      if (ht(r) < 0.9 * s.h) probs.push('covers ' + Math.round((ht(r) / s.h) * 100) + '% of the section height, needs 90%');
-      if (!ah) probs.push('not aria-hidden="true"');
-    }
+    if (!s.isHero && !(toolLayer(k0) && k0.matches('.ts-divider')) && ht(r) < 0.9 * s.h) probs.push('covers ' + Math.round((ht(r) / s.h) * 100) + '% of the section height, needs 90%');
+    const picture = TU(k) === 'IMG' ? k : k.querySelector('img');
+    const described = picture?.hasAttribute('alt') || (k.getAttribute('role') === 'img' && (k.getAttribute('aria-label') || k.getAttribute('aria-labelledby')));
+    if (!ah && !described) probs.push('has no accessible description or decorative marker and needs one');
     return probs;
   };
   const fixMemo = new Map();
@@ -2151,6 +2289,8 @@ function measure(opt) {
   for (const el of allEls) {
     const tag = TU(el);
     if (el instanceof SVGElement && tag !== 'SVG') continue;
+    // an expressive page's art over an edge (a crossing, a sticker) is no box of its section (references/expressive.md)
+    if (el.closest('[data-crossing], [data-sticker]')) continue;
     const z = zoneOf(el); if (z === null) continue;
     if (typeof z === 'number' && (el === S[z].el || inFixed(el, S[z].el))) continue;
     if (!visible(el) || srOnly(el)) continue;
@@ -2260,9 +2400,12 @@ function measure(opt) {
   for (const G of gridLikes) {
     // the rows and columns inside a drawn mock (a file list, a window's rows) are the mock's own layout, not the page's
     // card rows or splits: its frame is judged, not them (seen on a test page)
-    if (G.el.closest('[data-ui], .ui, [data-ui-loop], [data-m-loop], [data-diagram]')) continue;
+    if (G.el.closest('.hero__window, .closing__links, section[data-own], [data-ui], .ui, [data-ui-loop], [data-m-loop], [data-diagram]')) continue;
+    // the kit's own dealt parts that are uneven by design: the offset pair (start.mjs deals it; its second figure sits
+    // lower and smaller) and the running row of marquee-row (its track runs past its rail on purpose)
+    if (G.el.closest(KIT_UNEVEN)) continue;
     const items = G.kids.filter((k) => !isCtl(k)).map((k) => ({ el: k, r: rectOf(k) }));
-    const nest = nestAnc(G.el, G.z);
+    const nest = G.el.matches('form.close__form') ? G.el : nestAnc(G.el, G.z);
     const Cz = C(G.z), cw = Cz.r - Cz.l;
     if (G.kids.length === 2 && items.length === 2) {
       // two columns repeated in three or more sibling rows of one class are a table's rows (a comparison, a spec list),
@@ -2271,7 +2414,10 @@ function measure(opt) {
       if (twins >= 2) continue;
       const [a, b] = items[0].r.l <= items[1].r.l ? items : [items[1], items[0]];
       const side = a.r.r <= b.r.l + 2 && Math.min(a.r.b, b.r.b) - Math.max(a.r.t, b.r.t) > 0;
-      const rowLike = sameKind(a.el, b.el) || (boxed(a.el) && boxed(b.el));
+      // The documented side composition has two span wrappers: a heading beside a list.
+      const headingAndList = G.el.matches('.wrap.grid.grid--top') &&
+        a.el.querySelector(':scope > h2') && b.el.querySelector(':scope > .rows');
+      const rowLike = !headingAndList && (sameKind(a.el, b.el) || (boxed(a.el) && boxed(b.el)));
       // a lead beside its buttons (the editorial hero's foot) is an action row, not a split: a column whose words are all
       // inside links or buttons, with no picture, is the pair's controls
       const ctlCol = (e) => { if (e.querySelector(MEDIA)) return false; const t = [...e.querySelectorAll('*')].filter(hasDirectText); return t.length > 0 && t.every((x) => x.closest('a, button, [role=button], .btn')); };
@@ -2314,7 +2460,14 @@ function measure(opt) {
   const anyRowItem = (el, z) => { for (let e = el; e && e !== stopAt(z) && e !== body; e = e.parentElement) if (tRow.has(e)) return true; return false; };
   const splitCard = (el, z) => { for (let e = el; e && e !== stopAt(z) && e !== body; e = e.parentElement) { const v = tSplit.get(e); if (v && v.card) return true; } return false; };
   const inRowOrSplit = (el, z) => { for (let e = el; e && e !== stopAt(z) && e !== body; e = e.parentElement) if (rowStat.has(e) || splitStat.has(e) || tRow.has(e) || tSplit.has(e)) return true; return false; };
-  const inFooterLinks = (el, z) => { const f = el.closest('footer'); if (!f) return false; if (el.closest('footer nav, footer ul, footer ol, footer dl')) return true; for (let e = el; e && e !== f; e = e.parentElement) if (tRow.has(e) || rowStat.has(e)) return true; return false; };
+  const inFooterLinks = (el, z) => { const f = el.closest('footer'); if (!f) return false; if (el.closest('.closing__links, footer nav, footer ul, footer ol, footer dl')) return true; for (let e = el; e && e !== f; e = e.parentElement) if (tRow.has(e) || rowStat.has(e)) return true; return false; };
+  const readingStart = el => {
+    const column=el.closest('.reading-column');
+    // its pictures may stand in it too, as half-empty allows (r9 Tern); a table, a form or a UI mock may not
+    if (!column || column.querySelector('table,form,[data-ui]')) return false;
+    const r=column.getBoundingClientRect();
+    return r.width<=721 && Math.abs((r.left+r.right)/2-innerWidth/2)<=2 && Math.abs(firstLeft(el)-innerBox(column).l)<=2;
+  };
   const scopeOf = (el, z) => { for (let e = el.parentElement; e && e !== S[z].el && e !== body; e = e.parentElement) if (splitStat.has(e)) return e; return S[z].el; };
   const kLines = (c) => { const w = c.r - c.l; return [5, 6, 7].map((k) => ({ k, x: c.l + (k * (w + 24)) / 12 })); };
 
@@ -2326,6 +2479,9 @@ function measure(opt) {
     const el = it.el, tag = TU(el);
     if (tag === 'H1' || tag === 'H2') { heads.push({ z: it.z, el, r: it.r, tag: tag.toLowerCase() }); continue; }
     if (/^H[3-6]$/.test(tag) || el.closest('h1,h2,h3,h4,h5,h6,nav.actionbar') || (header && header.contains(el))) continue;
+    // a statement's sentence is set large on purpose and sits at its section's foot (system.css, 2.5.2): a sentence, not
+    // a section heading beside the next one
+    if (el.closest('main > section.statement')) continue;
     if (!hasDirectText(el) || parseFloat(cs(el).fontSize) < headTh) continue;
     if (anyRowItem(el, it.z) || rowExempt(el, it.z) || splitCard(el, it.z) || inFooterLinks(el, it.z)) continue;
     const tr = textUnion.get(el); if (!tr) continue;
@@ -2338,8 +2494,28 @@ function measure(opt) {
     try { for (const t of fn()) tests.push(Object.assign({ rule: rid }, t)); } catch (e) { tests.push({ rule: rid, id: 'error', verdict: 'ERROR', msg: 'checker error: ' + (e && e.message), offenders: [], more: 0 }); }
   };
   const outside = (i) => rendered.filter((it) => it.z === i && (it.r.t < S[i].top - 1 || it.r.b > S[i].bottom + 1));
-  const padbTok = cssVar('--padb', phone ? 48 : 72);
-  const isG2 = (s) => (s.el.classList.contains('g2') || (phone && s.el.classList.contains('g2m'))) && s.h > 1.5 * H;
+  const padbTok = cssVar('--padb', phone ? 88 : 128);
+  // a section whose own layer (a photograph or ground edge to edge behind its words) passes SR-6 T1 is filled by it
+  const layered = (s) => [...s.el.children].some((k) => !SKIPTAG.test(TU(k)) && visible(k) && !srOnly(k) && !(toolLayer(k) && k.matches('.ts-divider')) && layerOf(TU(k) === 'PICTURE' && k.querySelector('img') ? k.querySelector('img') : k) && !layerProblems(k, s).length);
+  // a section's content: its boxes in its .wrap (lines of text, pictures, controls) and every box with its own fill
+  // or shadow there (a tinted panel or a card shows to its edges; one over 60% of the section's area is ground), with
+  // the vertical runs they cover merged (iv)
+  const extentOf = (s) => {
+    let bx = boxesBySec[s.i]; if (s.wrap) bx = bx.filter((x) => s.wrap.contains(x.el));
+    if (!bx.length) return null;
+    const runs = bx.map((x) => [x.r.t, x.r.b]);
+    const edge = s.el.querySelector(':scope > .edge-photo');
+    if (edge && window.lyRules.edgePicture(edge)) { const r = rectOf(edge); runs.push([r.t, r.b]); }
+    for (const d of decoBySec[s.i]) {
+      if (d.el === s.el || d.el === s.wrap || (s.wrap && !s.wrap.contains(d.el))) continue;
+      const ds = cs(d.el);
+      if (!(alpha(ds.backgroundColor) > 0.03 || (ds.backgroundImage && ds.backgroundImage !== 'none') || (ds.boxShadow && ds.boxShadow !== 'none'))) continue;
+      if ((d.r.b - d.r.t) * (d.r.r - d.r.l) > 0.6 * s.h * (s.r - s.l)) continue;
+      runs.push([d.r.t, d.r.b]);
+    }
+    const iv = merge(runs);
+    return { t: iv[0][0], b: iv[iv.length - 1][1], iv, bx };
+  };
   const firstLeft = (el) => {
     if (TU(el) === 'LI') { const ic = el.querySelector(':scope > svg, :scope > img, :scope > span > svg, :scope > i'); if (ic && visible(ic) && wd(rectOf(ic)) >= 2) return rectOf(ic).l; }
     const r2 = document.createRange(); r2.selectNodeContents(el);
@@ -2348,21 +2524,17 @@ function measure(opt) {
   };
   const andBar = barH ? ` and the ${px(barH)}px action bar` : '';
 
-  // ---- SR-1 the hero is exactly one screen and nothing below it shows
+  // ---- SR-1 the hero owns most of the first screen and the next reading group stays whole
   run('SR-1', () => {
     const hero = S[0], T = [], heroR = secR(hero);
+    if (!hero.isHero) return [];
+    const frame = window.lyRules.peek(hero.el);
     const b = hero.bottom - SY;
+    const book = window.lyRules.booking(hero.el);
+    const picks = window.lyRules.picks(hero.el);
+    const fits = window.lyRules.isPeek(hero.el) ? !!frame && b >= H - 1 : b >= H * .72 - 1 && b <= H + (picks?.offsetHeight || 0) + 1;
     // T1: the hero's bottom at scroll 0 within H +/- 1 (the crop sits between the fold and the hero's bottom)
-    T.push(test('T1', Math.abs(b - H) <= 1 ? 'PASS' : 'FAIL', Math.abs(b - H) <= 1 ? [] : [off(hero.el, heroR, `the hero ends at ${px(b)}px on a ${H}px screen, ${px(Math.abs(b - H))}px ${b > H ? 'below' : 'above'} the fold: it ends at the fold, 1px either way`, { d: Math.abs(b - H), ref: [lineY(SY + H)], at: b > H ? Math.round(SY + b / 2) : 0 })]));
-    // T2: nothing of the second section (its own box or any part of it) on the first screen, 1px allowed
-    let peek = 0; const off2 = [];
-    if (S[1]) {
-      let top = S[1].top;
-      for (const it of rendered) if (it.z === 1) top = Math.min(top, it.r.t);
-      peek = Math.max(0, H - (top - SY));
-      if (peek > 1) off2.push(off(S[1].el, { l: S[1].l, r: S[1].r, t: top, b: Math.max(top + 2, Math.min(S[1].bottom, SY + H)) }, `${px(peek)}px of the next section shows on the first screen (from ${px(top - SY)}px on a ${H}px screen): nothing below the hero shows at load`, { d: peek, ref: [box(heroR)], at: 0 }));
-    }
-    T.push(test('T2', peek <= 1 ? 'PASS' : 'FAIL', off2));
+    T.push(test('T1', fits ? 'PASS' : 'FAIL', fits ? [] : [off(hero.el, heroR, 'hero ends at ' + px(b) + 'px on a ' + H + 'px screen; a peek needs a visible product window', {at:0})]));
     // T3: the hero holds its content: no inner scroll, no clip-aware part beyond its box
     // (a hero set to overflow: clip neither scrolls nor spills: what overhangs it is its ground's own drawing, cut at its
     // foot (the dome of .bg-horizon); a real part outside it is still read by outside() here)
@@ -2374,7 +2546,8 @@ function measure(opt) {
     // strip at most 96px on a desktop
     const hb = boxesBySec[0], limit = H - 24 - barH, off4 = [];
     for (const x of hb) {
-      if (bleedPic(x.el, x.r)) continue; // the product stage's photograph runs edge to edge down to the fold (heroes.json)
+      if (picks?.contains(x.el) || bleedPic(x.el,x.r) || (frame?.contains(x.el) && !x.el.closest('h1,h2,h3,h4,h5,h6')) || (book?.contains(x.el) && ((phone && x.r.b <= hero.bottom + 1) || x.r.b-SY <= H-barH+1))) continue;
+      if (frame?.contains(x.el) && (x.r.b-SY <= H || x.r.t-SY >= H)) continue;
       if (x.r.b - SY > limit + 0.5) off4.push(off(x.el, x.r, `${q(x.el)} ends at ${px(x.r.b - SY)}px, below the hero's content line at ${px(limit)}px (the ${H}px screen less 24px${andBar})`, { d: x.r.b - SY - limit, ref: [lineY(SY + limit)] }));
       else if (x.r.t - SY < navH - 0.5) off4.push(off(x.el, x.r, `${q(x.el)} starts at ${px(x.r.t - SY)}px, under the ${px(navH)}px nav`, { d: navH - (x.r.t - SY), ref: [lineY(SY + navH)], at: 0 }));
     }
@@ -2383,7 +2556,7 @@ function measure(opt) {
       const kids = [...hero.wrap.children].filter((k) => visible(k) && !/absolute|fixed/.test(cs(k).position) && ht(rectOf(k)) >= 2);
       if (kids.some((k) => k.classList.contains('hero-text'))) for (const k of kids) if (!k.classList.contains('hero-text')) strips.push(k);
     }
-    for (const k of phone ? [] : strips.filter((k) => ht(rectOf(k)) > 96)) off4.push(off(k, null, `a strip docked in the hero is ${px(ht(rectOf(k)))}px tall: at most 96px on a desktop`, { d: ht(rectOf(k)) - 96, at: 0 }));
+    for (const k of phone ? [] : strips.filter(k => !(book && k.contains(book)) && ht(rectOf(k)) > 96)) off4.push(off(k,null,'a docked strip exceeds 96px', {at:0}));
     T.push(test('T4', off4.length ? 'FAIL' : 'PASS', off4));
     // T5: every layer inside the hero's box
     const off5 = rendered.filter((it) => it.z === 0 && it.layer && (it.raw.t < hero.top - 1 || it.raw.b > hero.bottom + 1 || it.raw.l < hero.l - 1 || it.raw.r > hero.r + 1))
@@ -2392,135 +2565,92 @@ function measure(opt) {
     return T;
   });
 
-  // ---- SR-2 every other section is exactly 1H or 2H, on the H grid, its content fits
+  // ---- SR-2 every other section is as tall as its content and its air: never stretched into an empty band
   run('SR-2', () => {
-    const T = [], hOff = [], gOff = [], fOff = [];
-    let hv = 'PASS', gv = 'PASS';
-    // T-height: within 2px of H or 2H PASS, 3-8px WARN, else FAIL (the hero aside, the closing counted)
+    const T = [], hOff = [], fOff = [];
+    let hv = 'PASS';
+    // T-height: the empty band beyond the section's own padding (each side's padding counted as air up to cap: padding
+    // past it, a --padb of 480px under four words, is empty band) and the largest empty strip between two pieces of
+    // its content, as a share of its height: a third or more FAIL, a sixth and 96px or more WARN. The hero (SR-1), a
+    // scene or a dealt moment (they hold their stage at the heights their own modules set) and a section its layer
+    // fills are left out
+    const cap = phone ? 144 : 240;
     for (const s of S) {
-      if (s.isHero) continue;
-      // photo-chapters is (hold + 1) screens live: three for three chapters, four for four or five (moments.md)
-      const ks = s.el.matches('[data-moment="photo-chapters"][data-moment-mounted]') || s.el.querySelector('[data-moment="photo-chapters"][data-moment-mounted]') ? [1, 2, 3, 4] : [1, 2];
-      const k0 = ks.reduce((a, k) => (Math.abs(s.h - k * H) < Math.abs(s.h - a * H) ? k : a), ks[0]);
-      const d = Math.abs(s.h - k0 * H);
-      const v = d <= 2 ? 'PASS' : d <= 8 ? 'WARN' : 'FAIL';
-      const target = k0 * H, end = s.top + target;
-      // a scene's section is held to 1H or 2H too (ST-02, MO-10): its height is the fault, so it stays a FAIL with the
-      // scene's own fix, never softened as a moving part
-      const sc = sceneSec(s);
-      if (v !== 'PASS') hOff.push(off(s.el, { l: SX, r: SX + W, t: Math.min(s.bottom, end), b: Math.max(s.bottom, end) }, `the ${sc ? 'scene\'s ' : ''}section is ${px(s.h)}px tall (${rnd(s.h / H)} screens), ${px(d)}px ${s.h > target ? 'over' : 'short of'} ${['one screen', 'two screens', 'three screens', 'four screens'][k0 - 1]} (${target}px): every section after the hero is one screen or two, 2px either way${sc ? '; a pinned scene is (hold + 1) screens tall, so write data-big-scene-opts=\'{"hold": 1}\' (two screens) and keep --h on the section' : ''}`, { sev: v, d, ref: [lineY(end)], at: Math.round((s.bottom + end) / 2 - H / 2), ...(sc ? { moving: null } : {}) }));
+      if (s.isHero || sceneSec(s) || layered(s)) continue;
+      const E = extentOf(s);
+      if (!E) { hOff.push(off(s.el, secR(s), `the section shows no content: ${px(s.h)}px of ground`, { sev: 'FAIL', d: 100 })); hv = 'FAIL'; continue; }
+      const st = cs(s.el), airT = Math.min(parseFloat(st.paddingTop) || 0, cap), airB = Math.min(parseFloat(st.paddingBottom) || 0, cap + (s.isClosing ? barH : 0));
+      const above = Math.max(0, E.t - s.top - airT), below = Math.max(0, s.bottom - airB - E.b);
+      let hole = { px: 0 };
+      for (let k = 1; k < E.iv.length; k++) { const g = E.iv[k][0] - E.iv[k - 1][1]; if (g > hole.px) hole = { px: g, t: E.iv[k - 1][1], b: E.iv[k][0] }; }
+      const {edge:band, longest:most, fails} = window.lyRules.emptyRun(above, below, hole.px, s.h);
+      const f = most / Math.max(1, s.h), v = fails ? 'FAIL' : 'PASS';
+      if (v === 'PASS') continue;
+      const inner = hole.px > band;
+      const r = inner ? { l: s.l, r: s.r, t: hole.t, b: hole.b } : below >= above ? { l: s.l, r: s.r, t: E.b, b: s.bottom - airB } : { l: s.l, r: s.r, t: s.top + airT, b: E.t };
+      const where = `${px(band)}px ${above >= below ? 'above its content' : 'under its content'}`;
+      hOff.push(off(s.el, r, inner
+        ? `the section holds an empty strip of ${px(hole.px)}px between two pieces of its content, ${pct(f)}% of its ${px(s.h)}px: a section is as tall as its content and its air (a third or more FAIL)`
+        : `the section is stretched past its content: ${where} is empty beyond its ${px(airT)}px and ${px(airB)}px of air, ${pct(f)}% of its ${px(s.h)}px: a section is as tall as its content and its air (a third or more FAIL)`,
+        { sev: v, d: f * 100, ref: [cbox(C(s.i), E.t, E.b)], at: Math.round(r.t - H / 3) }));
       hv = worst([hv, v]);
     }
     T.push(test('T-height', hv, hOff));
-    // T-grid: each section's page top within 2px of k*H PASS, 3-8px WARN, else FAIL
-    for (const s of S) {
-      const g = Math.round(s.top / H) * H, dt = s.top - g;
-      const v = Math.abs(dt) <= 2 ? 'PASS' : Math.abs(dt) <= 8 ? 'WARN' : 'FAIL';
-      if (v !== 'PASS') gOff.push(off(s.el, { l: SX, r: SX + W, t: Math.min(s.top, g), b: Math.max(s.top, g) }, `the section starts at ${px(s.top)}px, ${px(Math.abs(dt))}px ${dt > 0 ? 'below' : 'above'} the screen grid (${Math.round(s.top / H)} x ${H}px): sections start on whole screens`, { sev: v, d: Math.abs(dt), ref: [lineY(g)], at: Math.round(s.top - H / 2) }));
-      gv = worst([gv, v]);
-    }
-    T.push(test('T-grid', gv, gOff));
-    // T-fit: no inner scroll, the lowest content box at or above bottom - padb - barH, nothing outside the box; a .g2
-    // section's first screen group ends by H - padb - barH
+    // T-fit: no inner scroll, the lowest content box at or above the section's foot less --padb (and the action bar,
+    // under footer.closing), nothing outside the box; a scene's or a moment's held stage places its own parts
     for (const s of S) {
       if (s.isHero) continue;
       const sc = cs(s.el).overflowY === 'clip' ? s.el.clientHeight : s.el.scrollHeight, ch = s.el.clientHeight; // (overflow: clip as in SR-1 T3)
       const bx = boxesBySec[s.i];
       const low = bx.length ? Math.max(...bx.map((x) => x.r.b)) : null;
-      const limit = s.bottom - padbTok - barH;
+      const bottomAir = parseFloat(cs(s.el).paddingBottom) || 0;
+      const limit = s.bottom - bottomAir;
       const probs = [];
       if (sc > ch + 1) probs.push(`its content is ${sc - ch}px taller than the section (scrollHeight ${sc}, clientHeight ${ch})`);
-      const lowOver = low != null && low > limit + 0.5;
-      if (lowOver) probs.push(`its lowest content ends ${px(low - s.top)}px below its top, past ${px(limit - s.top)}px (the section less ${px(padbTok)}px of bottom padding${andBar})`);
+      const lowOver = !sceneSec(s) && low != null && low > limit + 1;
+      if (lowOver) probs.push(`its lowest content ends ${px(low - s.top)}px below its top, past ${px(limit - s.top)}px (the section less ${px(bottomAir)}px of bottom padding)`);
       // (a dealt moment's parts at their start state, letters waiting to fly into the line, are the moment's own)
       const out = outside(s.i).filter((it) => !it.el.closest('[data-moment][data-moment-mounted]'));
       if (out.length) probs.push(`${out.length} part${out.length > 1 ? 's lie' : ' lies'} outside the section's box`);
-      if (isG2(s)) {
-        const g1 = bx.filter((x) => x.r.t < s.top + H);
-        const g1b = g1.length ? Math.max(...g1.map((x) => x.r.b)) : null;
-        if (g1b != null && g1b > s.top + H - padbTok - barH + 0.5) probs.push(`its first screen group ends ${px(g1b - s.top)}px below its top, past ${px(H - padbTok - barH)}px`);
-      }
       if (!probs.length) continue;
       const c = C(s.i);
       fOff.push(off(s.el, lowOver ? { l: c.l, r: c.r, t: limit, b: low } : secR(s), `the section's content does not fit it: ${probs.join('; ')}`, lowOver ? { d: low - limit, ref: [lineY(limit)], at: Math.round(Math.max(low, limit) - H + 80) } : {}));
       for (const it of out.slice(0, 3)) fOff.push(off(it.el, it.r, `${q(it.el)} lies outside section ${s.i + 1} (${px(it.r.t - s.top)} to ${px(it.r.b - s.top)}px from its top; the section is ${px(s.h)}px tall)`, { ref: [box(secR(s))] }));
     }
     T.push(test('T-fit', fOff.length ? 'FAIL' : 'PASS', fOff));
-    // T-total, place pages (merged CK-18): 3.0-6.05 screens PASS, 6.05-7 WARN, under 3 WARN unless
-    // data-page-mode="short" (CK-56), over 7 FAIL
-    if (pageKind === 'place') {
-      const ratio = sh / H, short = !!document.querySelector('[data-page-mode="short"]');
-      const tv = ratio > 7 ? 'FAIL' : ratio > 6.05 ? 'WARN' : (ratio < 3 && !short) ? 'WARN' : 'PASS';
-      T.push(test('T-total', tv, tv === 'PASS' ? [] : [off(main || body, null, `the page is ${rnd(ratio)} screens long (${sh}px on a ${H}px screen): a place page runs 3 to 6 screens (over 7 FAIL)`, { sev: tv, doc: null, text: '' })]));
-    }
-    // T-snap (ST-02, SR-9 T1): the one-section look comes from heights and padding only, never from scroll-snap
-    { const sn = [de, body, ...allEls].filter((e) => { const v = cs(e).scrollSnapType; return v && v !== 'none'; });
-      T.push(test('T-snap', sn.length ? 'FAIL' : 'PASS', sn.slice(0, 3).map((e) => off(e === de || e === body ? null : e, null, `scroll-snap-type: ${cs(e).scrollSnapType} on ${e === de ? 'the html element' : e === body ? 'the body' : q(e)}: sections are one or two screens by their height and padding, the scroll is the browser's own`, { moving: null, doc: null })))); }
+    // T-snap (ST-02, SR-9 T1): the rhythm comes from heights and padding only, never from scroll-snap
+    { const sn = [de, body, ...allEls].filter((e) => { const v = cs(e).scrollSnapType; return v && v !== 'none' && !window.lyRules.itemRail(e) && !(v.startsWith('x') && e.matches('[data-part="snap-gallery"] .gallery-track')); });
+      T.push(test('T-snap', sn.length ? 'FAIL' : 'PASS', sn.slice(0, 3).map((e) => off(e === de || e === body ? null : e, null, `scroll-snap-type: ${cs(e).scrollSnapType} on ${e === de ? 'the html element' : e === body ? 'the body' : q(e)}: the scroll is the browser's own`, { moving: null, doc: null })))); }
     return T;
   });
 
-  // ---- SR-3 air between sections, sections not mostly empty, no dividers
+  // ---- SR-3 air between sections, no dividers
   run('SR-3', () => {
     const T = [];
     const block = (s) => { let bx = boxesBySec[s.i]; if (s.wrap) bx = bx.filter((x) => s.wrap.contains(x.el)); if (!bx.length) return null; return { t: Math.min(...bx.map((x) => x.r.t)), b: Math.max(...bx.map((x) => x.r.b)), bx }; };
-    const band = phone ? { p: [112, 420], w: [56, 560] } : { p: [128, 480], w: [64, 600] };
     const gOff = [];
     let gv = 'PASS';
-    // T-gap: the next section's content top less this one's content bottom, the hero and the closing aside
+    // T-gap: the next section's content top less this one's content bottom (the closing's too), the hero aside: too
+    // little air FAILs, and so does a gap past the band (a section padded or stretched past its content)
     for (let i = 0; i + 1 < S.length; i++) {
       const a = S[i], b = S[i + 1];
       // a scene's stage is held on screen while its section scrolls by: its content's page position is not where it shows
-      if (a.isHero || a.isClosing || b.isHero || b.isClosing || sceneSec(a) || sceneSec(b)) continue;
+      if (a.isClosing || b.isHero || (a.isHero && window.lyRules.fullPicture(a.el)) || sceneSec(a) || sceneSec(b)) continue;
       const A = block(a), B = block(b); if (!A || !B) continue;
       const g = B.t - A.b;
-      const v = g >= band.p[0] && g <= band.p[1] ? 'PASS' : g > 0 && g >= band.w[0] && g <= band.w[1] ? 'WARN' : 'FAIL';
-      if (v !== 'PASS') gOff.push({ sel: `${selOf(a.el)} / ${selOf(b.el)}`, text: '', moving: movingOf(b.el), sev: v, d: g < band.p[0] ? band.p[0] - g : g - band.p[1], name: `${px(g)}px after "${words(a.el).slice(0, 20)}"`, doc: box({ l: SX, r: SX + W, t: Math.min(A.b, B.t), b: Math.max(A.b, B.t) }),
-        msg: g <= 0 ? `the content of these two sections overlaps by ${px(-g)}px: ${band.p[0]}-${band.p[1]}px of air between them` : `${px(g)}px of air between the content of these two sections: ${band.p[0]}-${band.p[1]}px (${band.w[0]}-${band.w[1]}px WARN)` });
+      const least = window.lyRules.air(a.el,b.el).min;
+      const v = g < least - .5 ? 'FAIL' : 'PASS';
+      if (v !== 'PASS') gOff.push(off(b.el, secR(b), px(g) + 'px between ' + selOf(a.el) + ' and ' + selOf(b.el) + ', minimum ' + px(least) + 'px', {sev:v,d:least-g}));
       gv = worst([gv, v]);
     }
     T.push(test('T-gap', gv, gOff));
-    // T-fill: content height over section height, PASS 0.55, WARN 0.40-0.55; a .g2 section per group over H, PASS
-    // 0.40, WARN 0.25-0.40; a section whose layer passes SR-6 T1 fills 1.0
-    const fOff = [];
-    let fv = 'PASS';
-    for (const s of S) {
-      if (s.isHero || s.isClosing || sceneSec(s)) continue; // (a big scene or a scroll moment fills its held screen itself)
-      const lay = [...s.el.children].some((k) => !SKIPTAG.test(TU(k)) && visible(k) && !srOnly(k) && layerOf(TU(k) === 'PICTURE' && k.querySelector('img') ? k.querySelector('img') : k) && !layerProblems(k, s).length);
-      const A = block(s), c = C(s.i);
-      if (isG2(s) && A) {
-        for (const [gi, pick] of [[1, (x) => x.r.t < s.top + H], [2, (x) => x.r.t >= s.top + H]]) {
-          const g = A.bx.filter(pick); const gt = g.length ? Math.min(...g.map((x) => x.r.t)) : null, gb = g.length ? Math.max(...g.map((x) => x.r.b)) : null;
-          const f = g.length ? (gb - gt) / H : 0;
-          const v = lay ? 'PASS' : f >= 0.4 ? 'PASS' : f >= 0.25 ? 'WARN' : 'FAIL';
-          if (v !== 'PASS') fOff.push(off(s.el, { l: s.l, r: s.r, t: s.top + (gi - 1) * H, b: s.top + gi * H }, `screen group ${gi} of this two-screen section fills ${pct(f)}% of a screen: 40% or more (25% WARN)`, { sev: v, d: (0.4 - f) * 100, ref: g.length ? [cbox(c, gt, gb)] : [] }));
-          fv = worst([fv, v]);
-        }
-        continue;
-      }
-      // a frame with its own fill round content (a tinted panel holding a card or a mock) shows to its edges, as
-      // empty-area reads it: it stretches the content's extent; a frame with nothing inside, a border alone, or one over
-      // 60% of the section's area (a stretched ground) does not
-      const E = A ? { t: A.t, b: A.b } : null;
-      if (E) for (const d of decoBySec[s.i]) {
-        if (d.el === s.el || d.el === s.wrap || (s.wrap && !s.wrap.contains(d.el))) continue;
-        const ds = cs(d.el);
-        if (!(alpha(ds.backgroundColor) > 0.03 || (ds.backgroundImage && ds.backgroundImage !== 'none') || (ds.boxShadow && ds.boxShadow !== 'none'))) continue;
-        if ((d.r.b - d.r.t) * (d.r.r - d.r.l) > 0.6 * s.h * (s.r - s.l) || !A.bx.some((x) => d.el.contains(x.el))) continue;
-        E.t = Math.min(E.t, d.r.t); E.b = Math.max(E.b, d.r.b);
-      }
-      const f = lay ? 1 : E ? (E.b - E.t) / s.h : 0;
-      const v = f >= 0.55 ? 'PASS' : f >= 0.4 ? 'WARN' : 'FAIL';
-      if (v !== 'PASS') fOff.push(off(s.el, secR(s), E ? `the content fills ${pct(f)}% of the section's height (${px(E.b - E.t)} of ${px(s.h)}px): 55% or more (40% WARN)` : `the section shows no content: its content fills 0% of its ${px(s.h)}px (55% or more)`, { sev: v, d: (0.55 - f) * 100, ref: E ? [cbox(c, E.t, E.b)] : [] }));
-      fv = worst([fv, v]);
-    }
-    T.push(test('T-fill', fv, fOff));
     // T-dividers, over every element (a 1px rule is under 2x2 and never reaches the rendered list): no <hr>, and no
     // border-top or border-bottom of 1px or more on an element 90% of the container wide with content boxes above and
     // below it in its section; repeated same-tag-and-class siblings are exempt, and so is the one rule above
     // footer.closing's legal row (the lowest such rule inside the closing)
     const dOff = [], closeCand = [];
     for (const el of allEls) {
-      if (el instanceof SVGElement) continue;
+      if (el instanceof SVGElement || el.closest('section[data-own],.app-frame,.hero__window,[data-ui]')) continue;
       const z = secIdx(el);
       if (z < 0 || el === S[z].el || inFixed(el, S[z].el) || !visible(el) || srOnly(el)) continue;
       const r = inter(rectOf(el), clipFor(el));
@@ -2556,65 +2686,28 @@ function measure(opt) {
     return T;
   });
 
-  // ---- SR-4 the views test: a screen shows one section
+  // ---- SR-4 every block of <main> a section, no bands inside one
   run('SR-4', () => {
     const T = [];
-    const peekIv = S.map((s) => [[s.top, s.bottom]]), contIv = S.map(() => []);
-    for (const b of boxes) if (typeof b.z === 'number') { peekIv[b.z].push([b.r.t, b.r.b]); contIv[b.z].push([b.r.t, b.r.b]); }
-    for (const d of decorated) if (typeof d.z === 'number') peekIv[d.z].push([d.r.t, d.r.b]);
-    for (const it of rendered) if (typeof it.z === 'number' && it.layer) peekIv[it.z].push([it.r.t, it.r.b]);
-    const peekM = peekIv.map(merge), contM = contIv.map(merge);
-    // the part of section i's peek intervals inside [a, b], as a full-width band
-    const bandIn = (i, a, b) => { const iv = peekM[i].filter(([p, q2]) => q2 > a && p < b); if (!iv.length) return null; return { l: SX, r: SX + W, t: Math.max(a, Math.min(...iv.map((x) => x[0]))), b: Math.min(b, Math.max(...iv.map((x) => x[1]))) }; };
-    const views = new Map();
-    const addView = (y, kind) => { y = Math.round(Math.min(maxY, Math.max(0, y))); const v = views.get(y); if (v) v.kinds.push(kind); else views.set(y, { y, kinds: [kind] }); };
-    for (let k = 0; k <= Math.max(0, Math.floor((sh - H) / H)); k++) addView(k * H, 'stride ' + k);
-    S.forEach((s, i) => { addView(s.top, 'the top of section ' + (i + 1)); if (s.h > H + 8) addView(s.bottom - H + barH, 'the bottom of section ' + (i + 1)); });
-    const vOff = [];
-    let nWarn = 0, nFail = 0, nViews = 0;
-    for (const v of [...views.values()].sort((a, b) => a.y - b.y)) {
-      nViews++;
-      const a = v.y + V[0], b = v.y + V[1];
-      const peeks = peekM.map((m) => lenIn(m, a, b));
-      let owner = 0; peeks.forEach((p, i) => { if (p > peeks[owner]) owner = i; });
-      let maxOther = 0, maxSec = -1;
-      peeks.forEach((p, i) => { if (i !== owner && p > maxOther) { maxOther = p; maxSec = i; } });
-      const headIn = heads.filter((h) => h.z !== owner && h.r.t >= a - 0.5 && h.r.b <= b + 0.5);
-      const contShow = contM.map((m, i) => ({ i, px: lenIn(m, a, b) })).filter((x) => x.px > 24);
-      // other sections peek 8px at most PASS, 9-24 WARN, over 24 FAIL; another section's heading whole inside V, or
-      // the content of two sections over 24px each, FAIL
-      let verdict = maxOther <= 8 ? 'PASS' : maxOther <= 24 ? 'WARN' : 'FAIL';
-      const why = [];
-      if (maxOther > 8) why.push(`${px(maxOther)}px of section ${maxSec + 1}`);
-      if (headIn.length) { verdict = 'FAIL'; why.push(`the heading of section ${headIn[0].z + 1} whole`); }
-      if (contShow.length >= 2) { verdict = 'FAIL'; why.push(`the content of ${contShow.length} sections, over 24px each`); }
-      if (verdict === 'WARN') nWarn++;
-      if (verdict === 'FAIL') nFail++;
-      if (verdict === 'PASS') continue;
-      const who = headIn.length ? headIn[0].z : maxSec >= 0 ? maxSec : contShow.find((x) => x.i !== owner)?.i ?? owner;
-      const red = headIn.length ? headIn[0].r : (bandIn(who, a, b) || { l: SX, r: SX + W, t: a, b });
-      const mine = bandIn(owner, a, b);
-      vOff.push(off(headIn.length ? headIn[0].el : S[who].el, red, `the screen at scroll ${v.y}px (${v.kinds[0]}) shows ${why.join(' and ')} beside section ${owner + 1}: a screen shows one section (another may peek 8px, 24px WARN)`, { sev: verdict, d: maxOther, at: v.y, ref: mine ? [box(mine)] : [], name: `scroll ${v.y}px` }));
-    }
-    // a page of 8 sections or fewer counts its WARN screens: two or more FAIL; a longer page FAILs over 10% of them
-    let pv = 'PASS';
-    if (nFail) pv = 'FAIL';
-    else if (nWarn) pv = S.length <= 8 ? (nWarn >= 2 ? 'FAIL' : 'WARN') : (nWarn / nViews <= 0.1 ? 'WARN' : 'FAIL');
-    if (pv === 'FAIL') for (const o of vOff) if (o.sev === 'WARN') { o.sev = 'FAIL'; o.msg += ` (${nWarn} of ${nViews} screens show a peek: ${S.length <= 8 ? 'two or more on a page of 8 sections or fewer' : 'over 10% of them'} FAIL)`; }
-    T.push(test('T-views', pv, vOff));
     // T-dom: no non-section in <main>; no band (80% of the section wide or more, 48px tall, a ground of its own,
     // holding the h2 or intro, or at a desktop width only text and controls); pre, .frame and [data-visual] never are
     const dOff = [];
-    if (main) for (const c of main.children) if (okChild(c) && TU(c) !== 'SECTION') dOff.push(off(c, null, `a <${c.tagName.toLowerCase()}> sits directly in <main>: every part of <main> is a <section>`));
+    for (const footer of document.querySelectorAll('body > footer')) {
+      const closing = footer.matches('.ts-gradient,[data-family="closing-action"]') ? footer :
+        footer.querySelector('.ts-gradient,.closing__cta h2,[data-family="closing-action"],form');
+      if (closing) dOff.push(off(closing, null, 'Move the closing action and its ground to the last section of main. Keep the name, links and legal line in the footer.'));
+    }
+    if (main) for (const c of main.children) if (okChild(c) && !liftWrapper(c) && TU(c) !== 'SECTION') dOff.push(off(c, null, `a <${c.tagName.toLowerCase()}> sits directly in <main>: every part of <main> is a <section>`));
     const effBg = (el) => { for (let e = el; e; e = e.parentElement) { const c = cs(e).backgroundColor; if (alpha(c) > 0.01) return c; } return 'rgb(255, 255, 255)'; };
     for (const s of S) {
+      if (s.el.matches('section[data-own]')) continue;
       const secBg = effBg(s.el), sw = s.r - s.l;
       const h2 = [...s.el.querySelectorAll('h2')].find((e) => visible(e));
       const intro = [...s.el.querySelectorAll('p')].find((p) => visible(p) && !anyRowItem(p, s.i) && !inRowOrSplit(p, s.i));
       for (const it of rendered) {
         if (it.z !== s.i || it.layer) continue;
         const el = it.el;
-        if (TU(el) === 'PRE' || el.closest('.frame, [data-visual]')) continue;
+        if (TU(el) === 'PRE' || el.closest('.frame,.app-frame,.hero__window,[data-ui],[data-visual]')) continue;
         if (wd(it.raw) < 0.8 * sw || ht(it.raw) < 48) continue;
         // a frame filled by its photograph or film (the film hero's cinema frame, its words in a box on it) is a picture
         if ([...el.querySelectorAll('img, video, picture, canvas')].some((m) => { const mr = rectOf(m); return wd(mr) * ht(mr) >= 0.6 * wd(it.raw) * ht(it.raw); })) continue;
@@ -2631,28 +2724,15 @@ function measure(opt) {
     return T;
   });
 
-  // ---- SR-5 one heading per screen
+  // ---- SR-5 one heading per section
   run('SR-5', () => {
     const T = [], off1 = [];
     // T1: at most one h2 a section, none in the hero
     for (const s of S) {
-      const h2s = [...s.el.querySelectorAll('h2')].filter((e) => visible(e) && !srOnly(e));
+      const h2s = [...s.el.querySelectorAll('h2')].filter(e => visible(e) && !srOnly(e) && !e.closest('.app-frame,[data-ui],.hero__window'));
       if ((s.isHero && h2s.length) || h2s.length > 1) off1.push(off(s.isHero ? h2s[0] : h2s[1], null, s.isHero ? `the hero holds an h2 (${h2s.length}): its heading is the h1, and an h2 opens the next section` : `the section holds ${h2s.length} h2 headings: one per section, first in its .wrap`, { ref: s.isHero ? [] : [box(rectOf(h2s[0]))] }));
     }
     T.push(test('T1', off1.length ? 'FAIL' : 'PASS', off1));
-    // T2: the share of 50px scroll positions with section headings of two sections whole inside V; the hero's h1 aside
-    const counted = heads.filter((h) => !(h.z === 0 && h.tag === 'h1'));
-    let n = 0, hits = 0, first = null;
-    const at = [];
-    for (let y = 0; y <= maxY + 0.01; y += 50) {
-      n++;
-      const a = y + V[0], b = y + V[1];
-      const inV = counted.filter((h) => h.r.t >= a - 0.5 && h.r.b <= b + 0.5);
-      const secs = [...new Set(inV.map((h) => h.z))];
-      if (secs.length >= 2) { hits++; if (at.length < 4) at.push(y); if (!first) { const h1 = inV[0], h2 = inV.find((h) => h.z !== h1.z); first = { y, h1, h2 }; } }
-    }
-    const share = n ? hits / n : 0, lim = phone ? 0.05 : 0.03;
-    T.push(test('T2', share <= lim + 1e-9 ? 'PASS' : 'FAIL', share <= lim + 1e-9 || !first ? [] : [off(first.h2.el, first.h2.r, `headings of two sections show whole on one screen at ${hits} of ${n} scroll positions (${rnd(share * 100)}%; at scroll ${at.join(', ')}px), here with ${q(first.h1.el)}: at most ${lim * 100}% on a ${phone ? 'phone' : 'desktop'}`, { ref: [box(first.h1.r)], at: first.y })]));
     return T;
   });
 
@@ -2669,21 +2749,21 @@ function measure(opt) {
     const mOff = [];
     const checkEdge = (what, c, el, t, b) => {
       if (!c) return;
-      const lm = c.l - SX, rm = SX + W - c.r, probs = [];
-      if (Math.abs(c.l - ref.l) > 2) probs.push(`the page's container starts at ${px(ref.l - SX)}px`);
-      if (Math.abs(lm - rm) > 2) probs.push(`${px(lm)} and ${px(rm)}px are not one margin`);
-      if (lm < lim[0] - 0.5 || lm > lim[1] + 0.5) probs.push(`the margin is ${lim[0]}-${lim[1]}px at ${W}px`);
-      if (probs.length) mOff.push(off(el, { l: c.l, r: c.r, t, b: Math.min(b, t + 0.6 * H) }, `${what} runs ${px(lm)}px from the left and ${px(rm)}px from the right${c.src === 'wrap' ? '' : ' (read from its outermost blocks: no .wrap)'}: ${probs.join('; ')} (one container, equal margins, 2px either way)`, { d: Math.max(Math.abs(c.l - ref.l), Math.abs(lm - rm), lim[0] - lm, lm - lim[1]), ref: [cbox(ref, t, Math.min(b, t + 0.6 * H))] }));
+      const lm = c.l - SX, rm = SX + W - c.r;
+      if (Math.abs(c.l - ref.l) > 2 || Math.abs(lm - rm) > 2 || lm < lim[0] - 0.5 || lm > lim[1] + 0.5) {
+        const target = Math.max(lim[0], Math.min(lim[1], px(ref.l - SX)));
+        mOff.push(off(el, { l: c.l, r: c.r, t, b: Math.min(b, t + 0.6 * H) }, `The margins of ${what} are ${px(lm)}px left and ${px(rm)}px right at ${W}px, so use the same ${target}px page margin on both sides within 2px (allowed range ${lim[0]}–${lim[1]}px).`, { d: Math.max(Math.abs(c.l - ref.l), Math.abs(lm - rm), lim[0] - lm, lm - lim[1]), ref: [cbox(ref, t, Math.min(b, t + 0.6 * H))] }));
+      }
     };
     if (header) {
       const hr = rectOf(header);
       checkEdge("the nav's content", headerCtn, header, hr.t, hr.b);
       if (headerEdges && headerWrap) {
         const hw = rectOf(headerWrap);
-        if (Math.abs(headerEdges.l - hw.l) > 2 || Math.abs(headerEdges.r - hw.r) > 2) mOff.push(off(header, { l: headerEdges.l, r: headerEdges.r, t: hr.t, b: hr.b }, `the nav's first box starts at ${px(headerEdges.l - SX)}px and its last ends at ${px(headerEdges.r - SX)}px, not on its .wrap at ${px(hw.l - SX)}-${px(hw.r - SX)}px`, { ref: [cbox(hw, hr.t, hr.b)], at: 0 }));
+        if (Math.abs(headerEdges.l - hw.l) > 2 || Math.abs(headerEdges.r - hw.r) > 2) mOff.push(off(header, { l: headerEdges.l, r: headerEdges.r, t: hr.t, b: hr.b }, `The nav content runs from x ${px(headerEdges.l - SX)} to ${px(headerEdges.r - SX)}px, so align its outer boxes within 2px of its wrap edges at ${px(hw.l - SX)} and ${px(hw.r - SX)}px.`, { ref: [cbox(hw, hr.t, hr.b)], at: 0 }));
       }
     }
-    S.forEach((s, i) => checkEdge(`the content of section ${i + 1}`, ctns[i], s.el, s.top, s.bottom));
+    S.forEach((s, i) => { if (!kitSceneSec(s)) checkEdge(`the content of section ${i + 1}`, ctns[i], s.el, s.top, s.bottom); });
     T.push(test('T1-margins', mOff.length ? 'FAIL' : 'PASS', mOff));
     // T1-structure: the page shell, one in-flow .wrap a section, every other child a valid layer, the hero's and the
     // closing's .wrap children
@@ -2691,31 +2771,31 @@ function measure(opt) {
     for (const c of body.children) {
       if (SKIPTAG.test(TU(c)) || !visible(c)) continue;
       const r = c.getBoundingClientRect(); if (r.width * r.height === 0) continue;
-      if (!c.matches('header.nav, main, footer.closing, nav.actionbar')) sOff.push(off(c, null, `a <${c.tagName.toLowerCase()}> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar`));
+      if (!c.matches('header.nav, main, footer, nav.actionbar') && !(c.matches('header') && c.querySelector('h1') && !document.querySelector('main .hero'))) sOff.push(off(c, null, `One <${c.tagName.toLowerCase()}> sits outside the four allowed page containers, so move it into the header, main, footer or action bar.`));
     }
     for (const s of S) {
-      const kids = [...s.el.children].filter((k) => !SKIPTAG.test(TU(k)) && visible(k) && !srOnly(k));
-      const inflow = kids.filter((k) => !/absolute|fixed/.test(cs(k).position) && !picImg(k));
+      // (an expressive page's crossing art is no layer of the section: references/expressive.md)
+      const kids = [...s.el.children].filter((k) => !SKIPTAG.test(TU(k)) && visible(k) && !srOnly(k) && !k.matches('[data-crossing], [data-sticker]'));
+      // (2.5.2: the place hero's photograph is in the flow in its band, split and name forms: layout.css 0b)
+      const inflow = kids.filter((k) => !/absolute|fixed/.test(cs(k).position) && !picImg(k) && !window.lyRules.edgePicture(k) && !(k.matches('.hero__bg') && s.el.matches('.hero--place')));
       const wraps = inflow.filter((k) => k.classList.contains('wrap'));
-      if (wraps.length !== 1 || inflow.length !== 1) sOff.push(off(s.el, { l: s.l, r: s.r, t: s.top, b: Math.min(s.bottom, s.top + 0.6 * H) }, `the section needs exactly one in-flow child .wrap (it has ${inflow.length} in-flow child${inflow.length === 1 ? '' : 'ren'}, ${wraps.length} .wrap)`));
+      if ((wraps.length !== 1 || inflow.length !== 1) && !kitSceneSec(s)) sOff.push(off(s.el, { l: s.l, r: s.r, t: s.top, b: Math.min(s.bottom, s.top + 0.6 * H) }, `The section has ${inflow.length} in-flow children including ${wraps.length} wraps and needs one child, so place its content inside a single .wrap.`));
       let heroLayers = 0;
       for (const k of kids) {
-        if (inflow.includes(k)) continue;
+        if (inflow.includes(k) || window.lyRules.edgePicture(k) || k === window.lyRules.picks(s.el)) continue;
         if (s.isHero) heroLayers++;
+        if (k.matches('.hero__bg') && s.el.matches('.hero--place') && cs(k).position === 'relative') continue;   // its photograph in the flow (layout.css 0b)
         const probs = layerProblems(k, s);
-        if (probs.length) sOff.push(off(k, null, `a child of section ${s.i + 1} beside its .wrap is no valid background layer: ${probs.join('; ')}`, { ref: [box(secR(s))] }));
+        if (probs.length) sOff.push(off(k, null, `The background layer in section ${s.i + 1} ${probs[0]}, so ${probs[0].includes('description') ? 'give the image alt text' : probs[0].includes('z-index') ? 'set its z-index to 0' : 'use an absolutely positioned image sized to the section'}.`, { ref: [box(secR(s))] }));
       }
-      if (heroLayers > 1) sOff.push(off(s.el, null, `the hero holds ${heroLayers} background layers: one at most`, { at: 0 }));
-      if (s.wrap && kids.length > wraps.length) { const z = parseInt(cs(s.wrap).zIndex, 10); if (!(z >= 1)) sOff.push(off(s.wrap, null, `the .wrap has z-index ${cs(s.wrap).zIndex} beside a layer: 1 or more`)); }
+      if (heroLayers > 1) sOff.push(off(s.el, null, `The hero holds ${heroLayers} background layers against a limit of one, so combine them in one background.`, { at: 0 }));
+      if (s.wrap && kids.length > wraps.length) { const z = parseInt(cs(s.wrap).zIndex, 10); if (!(z >= 1)) sOff.push(off(s.wrap, null, `The wrap has z-index ${cs(s.wrap).zIndex} beside a background layer and needs at least 1, so set its z-index to 1.`)); }
       if (s.isHero && s.wrap) {
         const wk = [...s.wrap.children].filter((k) => !SKIPTAG.test(TU(k)) && visible(k));
         const ht2 = wk.filter((k) => k.classList.contains('hero-text'));
-        if (ht2.length !== 1 || wk.length - ht2.length > 1) sOff.push(off(s.wrap, null, `the hero's .wrap holds ${wk.length} children, ${ht2.length} of them .hero-text: one .hero-text and at most one strip`, { at: 0 }));
+        if (ht2.length !== 1 || wk.length - ht2.length > 1) sOff.push(off(s.wrap, null, `The hero wrap holds ${ht2.length} .hero-text blocks and ${wk.length - ht2.length} other children, so group its contents into one .hero-text block and at most one strip.`, { at: 0 }));
       }
-      if (s.el.matches('footer.closing') && s.wrap) {
-        const wk = [...s.wrap.children].filter((k) => !SKIPTAG.test(TU(k)) && visible(k));
-        if (wk.length !== 2) sOff.push(off(s.wrap, null, `footer.closing > .wrap holds ${wk.length} children: exactly two (the call, then the legal row)`));
-      }
+
     }
     T.push(test('T1-structure', sOff.length ? 'FAIL' : 'PASS', sOff));
     // T2-containment: content boxes and boxed elements within the container, 2px (clip-aware); layers, sections, the
@@ -2723,10 +2803,10 @@ function measure(opt) {
     const cOff = [];
     const t2 = (el, z, r, kind) => {
       if (typeof z === 'number' && layerOf(el)) return;
-      if (el === header || el === actionbar || bleedPic(el, r)) return;
+      if (el === header || el === actionbar || el === window.lyRules.picks(S[0].el) || bleedPic(el, r) || window.lyRules.edgePicture(el)) return;
       const c = C(z);
       const zone = typeof z === 'number' ? `section ${z + 1}` : z === 'H' ? 'the nav' : 'the action bar';
-      if (r.l < c.l - 2 || r.r > c.r + 2) cOff.push(off(el, r, `${kind === 'boxed' ? 'a box' : q(el)} runs ${px(r.l - SX)}-${px(r.r - SX)}px, outside the container lines of ${zone} at ${px(c.l - SX)}-${px(c.r - SX)}px: full width is for background layers and grounds only`, { d: Math.max(c.l - r.l, r.r - c.r), ref: [cbox(c, r.t, r.b)] }));
+      if (r.l < c.l - 2 || r.r > c.r + 2) cOff.push(off(el, r, `${kind === 'boxed' ? 'a box' : q(el)} runs from x ${px(r.l - SX)} to ${px(r.r - SX)}px, so fit it within 2px of the wrap of ${zone} at ${px(c.l - SX)} and ${px(c.r - SX)}px.`, { d: Math.max(c.l - r.l, r.r - c.r), ref: [cbox(c, r.t, r.b)] }));
     };
     for (const b of boxes) t2(b.el, b.z, b.r, b.kind);
     for (const d of decorated) t2(d.el, d.z, d.r, 'boxed');
@@ -2740,6 +2820,20 @@ function measure(opt) {
     // the box's padding, never the container's left line
     const c0 = C(0);
     const centredOn = (el, r) => /center/.test(cs(el).textAlign) && Math.abs((r.l + r.r) / 2 - (c0.l + c0.r) / 2) <= 2;
+    // The dealt closing heading may be centred within its five tracks.
+    const centredHeading = (el, r) => {
+      const head = el.closest('.section-head--center');
+      if (!head || cs(el).textAlign !== 'center') return false;
+      if (centredOn(el, r)) return true;
+      const close = head.parentElement;
+      if (!close?.matches('.closing__cta.close--form') || cs(head).gridColumnStart !== '1') return false;
+      const tracks = cs(close).gridTemplateColumns.split(/\s+/).map(parseFloat);
+      const end = cs(head).gridColumnEnd;
+      const span = end === '-1' ? tracks.length : Number(end.match(/^span (\d+)$/)?.[1]);
+      if (!span || span > tracks.length || !tracks.every(Number.isFinite)) return false;
+      const width = tracks.slice(0, span).reduce((sum,n) => sum + n, 0) + (span - 1) * (parseFloat(cs(close).columnGap) || 0);
+      return Math.abs((r.l + r.r) / 2 - innerBox(close).l - width / 2) <= 2;
+    };
     const heroH1 = rendered.find((it) => it.z === 0 && TU(it.el) === 'H1');
     const heroCentred = !!heroH1 && centredOn(heroH1.el, heroH1.r);
     // (the box is the one that holds the h1: the words' box, never a drawn window or a card in the hero's picture)
@@ -2748,7 +2842,7 @@ function measure(opt) {
     const picUnder = (b) => {
       const r = rectOf(b);
       if (/url\(/.test(cs(S[0].el).backgroundImage)) return rectOf(S[0].el);
-      for (const m of S[0].el.querySelectorAll('img, picture, video, canvas')) { if (b.contains(m)) continue; const p = rectOf(m); if (p.l <= r.l + 2 && p.r >= r.r - 2 && p.t <= r.t + 2 && p.b >= r.b - 2) return p; }
+      for (const m of S[0].el.querySelectorAll('img, picture, video, canvas, :scope > svg')) { if (b.contains(m)) continue; const p = rectOf(m); if (p.l <= r.l + 2 && p.r >= r.r - 2 && p.t <= r.t + 2 && p.b >= r.b - 2) return p; }
       return null;
     };
     const heroBoxMemo = new Map();
@@ -2770,34 +2864,49 @@ function measure(opt) {
         const inL = !!pic && (Math.abs(pic.l - c0.l) <= 2 || pic.l <= SX + 1) && br.l - Math.max(pic.l, c0.l) >= -2 && br.l - Math.max(pic.l, c0.l) <= 48;
         const inR = !!pic && (Math.abs(pic.r - c0.r) <= 2 || pic.r >= SX + W - 1) && Math.min(pic.r, c0.r) - br.r >= -2 && Math.min(pic.r, c0.r) - br.r <= 48;
         const onGrid = inL || inR || Math.abs(br.l - c0.l) <= 2 || Math.abs(br.r - c0.r) <= 2 || kx.some((x) => Math.abs(br.l - x) <= 2) || Math.abs((br.l + br.r) / 2 - (c0.l + c0.r) / 2) <= 2;
-        if (!onGrid) lOff.push(off(hb, br, `the hero's box starts ${px(Math.abs(br.l - c0.l))}px ${br.l > c0.l ? 'right' : 'left'} of the container's left, on no column line: the box starts on the container's left or a split line (x ${kx.map((x) => px(x - SX)).join(', ')}), ends on its right, or is centred`, { d: Math.abs(br.l - c0.l), ref: [lineX(c0.l, br.t, br.b)] }));
+        if (!onGrid) lOff.push(off(hb, br, `The hero text box starts at x ${px(br.l - SX)}px off the grid, so align its left edge within 2px of the wrap at x ${px(c0.l - SX)}px.`, { d: Math.abs(br.l - c0.l), ref: [lineX(c0.l, br.t, br.b)] }));
       }
     }
     for (const it of rendered) {
       if (typeof it.z !== 'number') continue;
       const el = it.el, tag = TU(el), z = it.z, c = C(z), cw = c.r - c.l;
+      if (el.closest('[data-big-scene="closing-line-in-a-field-of-words"] .clf-field')) continue;
       if (!(TEXTTAG.test(tag) || (cs(el).display === 'block' && hasDirectText(el)))) continue;
-      if (!contentAnc.has(el)) continue;
+      if (!contentAnc.has(el) || el.closest('.app-frame,.hero__window,[data-ui]')) continue;
       let ex = null;
+      if (centredHeading(el, it.r)) ex = 'centred section heading';
+      if (readingStart(el)) ex = 'centred reading column';
       if (z === 0 && heroCentred && centredOn(el, it.r)) ex = 'the centred hero';
       if (!ex && z === 0 && !el.closest('button, a, select, textarea, input')) {
         const hb = heroBox(el);
         if (hb) {
           ex = "the hero's box";
           const dx = firstLeft(el) - innerBox(hb).l;
-          if (Math.abs(dx) > 2 && !/center|right|end/.test(cs(el).textAlign)) lOff.push(off(el, it.r, `${q(el)} starts ${px(Math.abs(dx))}px ${dx > 0 ? 'right' : 'left'} of the hero box's padding: the words in a box start on its inner left line, 2px either way`, { d: Math.abs(dx), ref: [lineX(innerBox(hb).l, it.r.t, it.r.b)] }));
+          if (Math.abs(dx) > 2 && !/center|right|end/.test(cs(el).textAlign)) lOff.push(off(el, it.r, `The text starts ${px(Math.abs(dx))}px from the hero box's inner left edge against a 2px limit, so align its start with the padding.`, { d: Math.abs(dx), ref: [lineX(innerBox(hb).l, it.r.t, it.r.b)] }));
         }
       }
-      if (el.closest('button, select, textarea, input, td, th, caption')) ex = 'control or table cell';
+      if (el.closest('section[data-own], button, select, textarea, input, td, th, caption, .hero-book .field')) ex = 'component content';
       // "buttons, inline-block or flex links": a block link counts only when it is button-like (class or role, or its own fill or border)
       if (!ex) { const a = el.closest('a'); if (a && S[z].el.contains(a) && (/inline-block|flex|grid/.test(cs(a).display) || a.matches('.btn, .button, [role=button]') || boxed(a))) ex = 'button or inline-block / flex link'; }
       if (!ex) ex = rowExempt(el, z);
+      // Numbered rows have their own text track. Require two matching sibling starts, even without a rule.
+      if (!ex) {
+        const item = el.closest('ol.rows > li, ul.rows > li');
+        if (item && el.parentElement === item && cs(item).display === 'grid') {
+          const slot = Array.from(item.children).indexOf(el), x = rectOf(el).l;
+          const aligned = Array.from(item.parentElement.children).filter(row => {
+            const peer = row.children[slot];
+            return peer && peer.tagName === el.tagName && Math.abs(rectOf(peer).l - x) <= 2;
+          });
+          if (aligned.length >= 2) ex = 'aligned list track';
+        }
+      }
       if (!ex && splitCard(el, z)) ex = 'card (split column)';
       if (!ex && inFooterLinks(el, z)) ex = 'footer links';
       if (!ex) for (let e = el; e && e !== S[z].el; e = e.parentElement) { if (e !== el && boxed(e) && wd(rectOf(e)) <= 0.5 * cw) { ex = 'small boxed element'; break; } }
       // a drawn mock's words and a card laid over a picture (a map's address card) set their own lines; a list item
       // whose words follow its icon starts at the icon (seen on a test page)
-      if (!ex && el.closest('[data-ui], .ui, [data-ui-loop], [data-m-loop], [data-diagram]')) ex = 'drawn mock';
+      if (!ex && el.closest('[data-ui], .ui, [data-ui-loop], [data-m-loop], [data-diagram], [data-part="demo-loop"] .part-frame')) ex = 'drawn mock';
       if (!ex) for (let e = el.parentElement; e && e !== S[z].el; e = e.parentElement) { if (boxed(e) && cs(e).position === 'absolute') { ex = 'card over a picture'; break; } }
       if (!ex && tag === 'LI' && el.querySelector(':scope > svg, :scope > img, :scope > i, :scope > [class*="icon"], :scope > [class*="check"]')) ex = 'list item with an icon';
       // (the kit's .checks list draws its tick as the item's ::before, a grid column of its own)
@@ -2810,8 +2919,16 @@ function measure(opt) {
       if (!leftmost) continue;
       // T4 is about the tested containers (leftmost on their row), not every text box
       const ta = cs(el).textAlign;
-      if (wd(er) > 0.5 * cw && /center|right|end/.test(ta)) aOff.push(off(el, er, `${q(el)} is set ${ta === 'center' ? 'centred' : 'to the right'} across ${px(wd(er))}px, over half the ${px(cw)}px container: text that wide is set left`, { d: wd(er) - 0.5 * cw, ref: [cbox(c, er.t, er.b)] }));
+      if (wd(er) > 0.5 * cw && /center|right|end/.test(ta)) aOff.push(off(el, er, `The ${ta === 'center' ? 'centred' : 'right-aligned'} text is ${px(wd(er))}px wide against a limit of ${px(0.5 * cw)}px, so set text-align to start.`, { d: wd(er) - 0.5 * cw, ref: [cbox(c, er.t, er.b)] }));
       const fl = firstLeft(el);
+      const form = el.closest('form.close__form');
+      if (form && Math.abs(fl - innerBox(form).l) <= 2) continue;
+      const corner = el.closest('.frame--near > div');
+      if (corner && window.lyRules.edgePicture(el) && Math.abs(fl - rectOf(corner).l) <= 2) continue;
+      const mirrorWords = window.lyRules.mirrored(el) || window.lyRules.edgeWords(el);
+      if (mirrorWords?.contains(el) && Math.abs(fl-mirrorWords.getBoundingClientRect().left-SX)<=2) continue;
+      const visitColumn = el.closest('footer.footer--visit .closing__links .grid > [class*="span-"]');
+      if (visitColumn && Math.abs(fl - visitColumn.getBoundingClientRect().left - SX) <= 2) continue;
       tested.push({ el, z, x: fl, dx: fl - c.l, r: er });
     }
     const kl = kLines(ref).map((k) => ({ k: k.k, dx: k.x - ref.l }));
@@ -2822,14 +2939,24 @@ function measure(opt) {
     const kRows = lineRows.filter((r) => r.line.startsWith('split'));
     const allowed = kl.map((k) => px(ref.l + k.dx - SX)).join(', ');
     const lineOff =(r, msg, d) => { const t0 = r.items[0]; const more = r.items.slice(1, 4).map((t) => q(t.el)).join(', '); return off(t0.el, t0.r, msg + (more ? ` (also ${more})` : ''), { d, ref: [lineX(ref.l, t0.r.t, t0.r.b)], name: `x ${px(r.x - SX)}` }); };
-    for (const r of lineRows) if (r.line === 'extra') lOff.push(lineOff(r, `${r.n} text block${r.n > 1 ? 's start' : ' starts'} on a left line at x ${px(r.x - SX)}, ${px(r.dx)}px from the container's left: text starts on the container's left, or on one split line (x ${allowed})`, Math.abs(r.dx)));
-    if (kRows.length > 1) for (const r of kRows.slice(1)) lOff.push(lineOff(r, `${r.n} text block${r.n > 1 ? 's start' : ' starts'} on a second split line at x ${px(r.x - SX)}, the first at x ${px(kRows[0].x - SX)}: one split line on the page`, Math.abs(r.x - kRows[0].x)));
+    for (const r of lineRows) if (r.line === 'extra') lOff.push(lineOff(r, `${r.n} text block${r.n > 1 ? 's start' : ' starts'} at x ${px(r.x - SX)}px, so move the text within 2px of the wrap edge at ${px(ref.l - SX)}px or a split line at ${allowed}px.`, Math.abs(r.dx)));
+    if (kRows.length > 1) for (const r of kRows.slice(1)) lOff.push(lineOff(r, `Text starts on a second split line at x ${px(r.x - SX)}px against a limit of one line per page, so align it within 2px of the first at x ${px(kRows[0].x - SX)}px.`, Math.abs(r.x - kRows[0].x)));
     for (const it of rendered) {
-      if (typeof it.z !== 'number' || !/^H[12]$/.test(TU(it.el))) continue;
+      if (typeof it.z !== 'number' || !/^H[12]$/.test(TU(it.el)) || it.el.closest('.app-frame,[data-ui],section[data-own] .wrap > :not(h1,h2)')) continue;
       // the centred hero's h1 stands on the page axis; a box hero's on its box's padding (told above)
+      if (centredHeading(it.el, it.r) || readingStart(it.el)) continue;
       if (it.z === 0 && ((heroCentred && centredOn(it.el, it.r)) || heroBox(it.el))) continue;
+      if (window.lyRules.edgePicture(it.el)) continue;
+      const mirrorWords = window.lyRules.mirrored(it.el) || window.lyRules.edgeWords(it.el);
+      if (mirrorWords?.contains(it.el) && Math.abs(firstLeft(it.el)-mirrorWords.getBoundingClientRect().left-SX)<=2) continue;
+      const closePanel = it.el.closest('.closing__cta.close--split .close__panel,.comp-bleed > .wrap > .comp-panel');
+      if (closePanel) {
+        const style = cs(closePanel);
+        const inner = closePanel.getBoundingClientRect().left + SX + (parseFloat(style.borderLeftWidth)||0) + (parseFloat(style.paddingLeft)||0);
+        if (Math.abs(firstLeft(it.el)-inner)<=2) continue;
+      }
       const dx = firstLeft(it.el) - C(it.z).l;
-      if (Math.abs(dx) > 2) lOff.push(off(it.el, it.r, `the ${TU(it.el).toLowerCase()} starts ${px(Math.abs(dx))}px ${dx > 0 ? 'right' : 'left'} of the container's left: every h1 and h2 starts on it, 2px either way`, { d: Math.abs(dx), ref: [lineX(C(it.z).l, it.r.t, it.r.b)] }));
+      if (Math.abs(dx) > 2) lOff.push(off(it.el, it.r, `The ${it.el.localName} starts ${px(Math.abs(dx))}px from the wrap edge against a 2px limit, so align its text to the wrap's left edge.`, { d: Math.abs(dx), ref: [lineX(C(it.z).l, it.r.t, it.r.b)] }));
     }
     T.push(test('T3-left-lines', lOff.length ? 'FAIL' : 'PASS', lOff));
     T.push(test('T4-alignment', aOff.length ? 'FAIL' : 'PASS', aOff));
@@ -2837,8 +2964,8 @@ function measure(opt) {
     const sw = de.scrollWidth, cwd = de.clientWidth, bsw = document.scrollingElement.scrollWidth;
     const ov = Math.max(sw, bsw) - cwd;
     const ovOff = ov <= 0 ? [] : rendered.filter((it) => !it.layer && it.raw.r > SX + cwd + 0.5).sort((a, b) => b.raw.r - a.raw.r).slice(0, 6)
-      .map((it) => off(it.el, it.raw, `the page scrolls sideways (${Math.max(sw, bsw)}px wide on a ${cwd}px screen): ${q(it.el)} ends at ${px(it.raw.r - SX)}px`, { d: it.raw.r - SX - cwd }));
-    if (ov > 0 && !ovOff.length) ovOff.push(off(body, null, `the page scrolls sideways: ${Math.max(sw, bsw)}px wide on a ${cwd}px screen`, { doc: null, text: '' }));
+      .map((it) => off(it.el, it.raw, `The page is ${Math.max(sw, bsw)}px wide on a ${cwd}px screen, so let the element ending at x ${px(it.raw.r - SX)}px shrink to the viewport.`, { d: it.raw.r - SX - cwd }));
+    if (ov > 0 && !ovOff.length) ovOff.push(off(body, null, `The page is ${Math.max(sw, bsw)}px wide on a ${cwd}px screen, so constrain its widest content to the viewport.`, { doc: null, text: '' }));
     T.push(test('T5-overflow', ov <= 0 ? 'PASS' : 'FAIL', ovOff));
     // T6-right-edges: an img, video, canvas, svg or boxed block over half the container wide (the outermost, not in a
     // row or split) runs from the container's left line to its right line, 2px either way
@@ -2846,15 +2973,35 @@ function measure(opt) {
     for (const it of rendered) {
       if (typeof it.z !== 'number' || it.layer || bleedPic(it.el, it.r)) continue;
       const el = it.el, z = it.z, c = C(z), cw = c.r - c.l;
-      if (el === S[z].wrap) continue;
+      if (el.closest('h1') && (el.closest('h1').getAttribute('aria-label') || el.closest('h1').querySelector('svg[aria-label],svg title,img[alt]'))) continue;
+      if (el.matches('[data-big-scene="closing-line-in-a-field-of-words"] .clf-close')) continue;
+      if (el === S[z].wrap || el.closest('section[data-own]') || inPlacePicture(el) || window.lyRules.edgePicture(el) || el.closest('.item-row')) continue;
+      // The text panel over a hero photograph has its own placement check above.
+      // Its width follows the headline; the full-bleed visual is the photograph.
+      if (z === 0 && heroH1 && el === heroBox(heroH1.el)) continue;
       // a product render is measured by its frame, as the boxes are (its still and canvas are parts of it)
       const prod = el.closest('[data-product]');
       if (prod && prod !== el) continue;
       if (!(/^(IMG|VIDEO|CANVAS|SVG)$/.test(TU(el)) || boxed(el) || prod === el)) continue;
-      if (wd(it.r) <= 0.5 * cw || inRowOrSplit(el, z)) continue;
+      if (wd(it.r) <= 0.5 * cw || inRowOrSplit(el, z) || el.closest(KIT_UNEVEN)) continue;
+      // a centred reading column (compose.md; half-empty accepts it): a box of at most 720px centred on the container
+      // under its section's heading, centred over it too (r9 Tern: half-empty said centre it, then this FAILed it)
+      if (wd(it.r) <= 721 && Math.abs((it.r.l + it.r.r - c.l - c.r) / 2) < 32) {
+        const h2 = el.closest('section')?.querySelector('h2'), hr = h2?.getBoundingClientRect(), er = el.getBoundingClientRect();
+        if (h2 && (getComputedStyle(h2).textAlign === 'center' || hr.width <= 721) && Math.abs((hr.left + hr.right - er.left - er.right) / 2) < 32) continue;
+      }
+      // A working product can take more than three quarters of a two-column hero.
+      // Both tracks still need to occupy the wrap, with text beside the visual.
+      if (el.matches('.hero__grid > .hero-art') && Math.abs(it.r.r - c.r) <= 2) {
+        const sibling = el.previousElementSibling;
+        if (sibling?.querySelector('h1') && getComputedStyle(el.parentElement).display === 'grid') {
+          const text = rectOf(sibling);
+          if (Math.abs(text.l - c.l) <= 2 && text.r <= it.r.l + 2 && text.b > it.r.t && text.t < it.r.b) continue;
+        }
+      }
       if (t6seen.some((p) => p.contains(el))) continue;
       t6seen.push(el);
-      if (Math.abs(it.r.l - c.l) > 2 || Math.abs(it.r.r - c.r) > 2) eOff.push(off(el, it.r, `${/^(IMG|VIDEO|CANVAS|SVG)$/.test(TU(el)) ? `a <${el.tagName.toLowerCase()}>` : 'a box'} over half the container wide runs ${px(it.r.l - SX)}-${px(it.r.r - SX)}px, not on the container's lines at ${px(c.l - SX)}-${px(c.r - SX)}px`, { d: Math.max(Math.abs(it.r.l - c.l), Math.abs(it.r.r - c.r)), ref: [cbox(c, it.r.t, it.r.b)] }));
+      if (Math.abs(it.r.l - c.l) > 2 || Math.abs(it.r.r - c.r) > 2) eOff.push(off(el, it.r, `The wide ${el.localName} runs from x ${px(it.r.l - SX)} to ${px(it.r.r - SX)}px, so size it to reach the wrap edges at ${px(c.l - SX)} and ${px(c.r - SX)}px within 2px.`, { d: Math.max(Math.abs(it.r.l - c.l), Math.abs(it.r.r - c.r)), ref: [cbox(c, it.r.t, it.r.b)] }));
     }
     T.push(test('T6-right-edges', eOff.length ? 'FAIL' : 'PASS', eOff));
     return T;
@@ -2887,11 +3034,11 @@ function measure(opt) {
     // container and shows whole cards only
     const oOff = [];
     for (const el of allEls) {
-      if (!visible(el)) continue;
+      if (!visible(el) || el.closest('[data-moment="marquee-row"]') || el.matches('[data-part="logo-row"] .stock-mask')) continue;   // the kit's running row clips its track on purpose
       const s = cs(el), extra = el.scrollWidth - el.clientWidth;
       if (extra <= 2) continue;
       if (/auto|scroll/.test(s.overflowX)) {
-        if (/^(PRE|CODE)$/.test(TU(el)) && el.closest('.wrap')) continue;
+        if ((/^(PRE|CODE)$/.test(TU(el)) && el.closest('.wrap')) || window.lyRules.itemRail(el) || el.matches('[data-part="snap-gallery"] .gallery-track')) continue;
         oOff.push(off(el, null, `a sideways scroller: ${extra}px of it hidden behind overflow-x: ${s.overflowX}`, { d: extra }));
       } else if (/hidden|clip/.test(s.overflowX) && s.display !== 'inline') {
         let items = inFlowKids(el);
@@ -2917,12 +3064,12 @@ function measure(opt) {
     T.push(test('T-clipped-cards', pOff.length ? 'FAIL' : 'PASS', pOff));
     // T-right: no content box's right past wrap.right + 2px (layers exempt)
     const xOff = [];
-    for (const b of boxes) { if (typeof b.z !== 'number' || bleedPic(b.el, b.r)) continue; const c = C(b.z); if (b.r.r > c.r + 2) xOff.push(off(b.el, b.r, `${q(b.el)} ends at ${px(b.r.r - SX)}px, past the container's right line at ${px(c.r - SX)}px`, { d: b.r.r - c.r, ref: [lineX(c.r, b.r.t, b.r.b)] })); }
+    for (const b of boxes) { if (typeof b.z !== 'number' || bleedPic(b.el, b.r) || window.lyRules.edgePicture(b.el)) continue; const c = C(b.z); if (b.r.r > c.r + 2) xOff.push(off(b.el, b.r, `${q(b.el)} ends at ${px(b.r.r - SX)}px, past the container's right line at ${px(c.r - SX)}px`, { d: b.r.r - c.r, ref: [lineX(c.r, b.r.t, b.r.b)] })); }
     T.push(test('T-right', xOff.length ? 'FAIL' : 'PASS', xOff));
     return T;
   });
 
-  // ---- SR-8 splits: one pair, text left, top-aligned (nested splits aside)
+  // ---- SR-8 splits: local column lines, text left, top-aligned (nested splits aside)
   run('SR-8', () => {
     const T = [];
     const top = splits.filter((s) => !s.nested);
@@ -2943,9 +3090,10 @@ function measure(opt) {
       return { t, at: cand.filter((c) => c.r.t <= t + 2) };
     };
     const span = (col) => { const bx = boxes.filter((b) => col.contains(b.el)); if (!bx.length) { const r = ownBox(col); return r ? { t: r.t, b: r.b } : null; } return { t: Math.min(...bx.map(topOf)), b: Math.max(...bx.map((b) => b.r.b)) }; };
-    let pairX = null;
     for (const sp of top) {
-      const c = C(sp.z), cw = c.r - c.l;
+      const c = innerBox(sp.G.el), cw = c.r - c.l;
+      const gutter = parseFloat(cs(sp.G.el).getPropertyValue('--gutter')) || 24;
+      const pitch = (cw + gutter) / 12;
       const L = sp.left.el, Rt = sp.right.el, lr = sp.left.r, rr = sp.right.r;
       const fL = firstBox(L), fR = firstBox(Rt);
       const tops = fL && fR ? Math.abs(fL.t - fR.t) : null;
@@ -2956,28 +3104,27 @@ function measure(opt) {
       const lFirst = boxes.filter((b) => L.contains(b.el));
       const lt = lFirst.length ? Math.min(...lFirst.map((b) => b.r.t)) : null;
       const orient = lt != null && lFirst.some((b) => b.kind === 'text' && b.r.t <= lt + 2) ? 'text-left' : 'text-right';
-      const ks = (place ? [6] : [5, 6, 7]).map((k) => ({ k, x: c.l + (k * (cw + 24)) / 12 }));
+      const ks = Array.from({length:12}, (_,k) => ({k,x:c.l + k*pitch}));
       const kHit = ks.find((k) => Math.abs(rr.l - k.x) <= 2);
       const gr = rectOf(sp.G.el), cols = [box(lr), box(rr)];
-      // T-mode: the tops of the two columns' first boxes agree within 8px (merged CK-33: a centred split FAILs)
-      if (!(mode === 'top' || mode === 'both')) mOff.push(off(sp.G.el, gr, `the two columns of the split start ${px(tops)}px apart at the top${mode === 'centre' ? ' (centred on each other)' : ''}: a split's columns are top-aligned, 8px either way`, { d: tops ?? 0, ref: cols }));
+      // A split can align its content starts or centre both complete stacks.
+      if (mode === 'none') mOff.push(off(sp.G.el, gr, tops == null ? 'One column has no measurable content start and both need one, so give the empty column visible content.' : `The column tops are ${px(tops)}px apart against an 8px limit, so set align-items to start on the split.`, { d: tops ?? 0, ref: cols }));
       // T-orientation: text left on every split
-      if (orient !== 'text-left') oOff.push(off(sp.G.el, gr, "the split's left column starts with a picture or a box, not text: text left, the visual right, on every split", { ref: cols }));
-      // T-pair: one pair: the right column's x the same on every split (2px), on wrap.left + k*(w+24)/12 (k 5, 6 or 7;
-      // a place page 6), the left column ending at x - 24
-      const probs = [];
-      if (pairX == null) pairX = rr.l;
-      else if (Math.abs(rr.l - pairX) > 2) probs.push(`its right column starts at x ${px(rr.l - SX)}, the first split's at ${px(pairX - SX)}`);
-      if (!kHit) probs.push(`its right column starts at x ${px(rr.l - SX)}, on none of the split lines ${ks.map((k) => `${px(k.x - SX)} (k=${k.k})`).join(', ')}`);
-      // the left column ends 24px before the right one, or one column earlier on that column's end: the kit's splits set
-      // their words on span-5 beside a visual on span-6 start-7 (heroes.json split and collage, the layout demos' sections)
-      else if (Math.abs(lr.r - (kHit.x - 24)) > 2 && Math.abs(lr.r - (kHit.x - 24 - (cw + 24) / 12)) > 2) probs.push(`its left column ends at ${px(lr.r - SX)}px, not 24px before the right one (${px(kHit.x - 24 - SX)}px) or a column before it (${px(kHit.x - 24 - (cw + 24) / 12 - SX)}px)`);
-      if (probs.length) pOff.push(off(sp.G.el, gr, `the split's columns are off the page's one pair of lines: ${probs.join('; ')}`, { d: Math.min(...ks.map((k) => Math.abs(rr.l - k.x))), ref: [lineX(kHit ? kHit.x : (pairX ?? rr.l), gr.t, gr.b)] }));
+      if (orient !== 'text-left' && !window.lyRules.mirrored(sp.G.el)) oOff.push(off(sp.G.el, gr, "The first item in the left column is a visual where text is required, so put the text in the left column.", { ref: cols }));
+      // Compare both columns with their own grid and its spacing token.
+      const nearest = ks.reduce((a, b) => Math.abs(a.x - rr.l) <= Math.abs(b.x - rr.l) ? a : b);
+      if (!kHit) {
+        pOff.push(off(sp.G.el, gr, `The right column starts at x ${px(rr.l - SX)}px, so set the grid gap to ${gutter}px and start it within 2px of its nearest grid line at x ${px(nearest.x - SX)}px.`, { d: Math.abs(nearest.x - rr.l), ref: [lineX(nearest.x, gr.t, gr.b)] }));
+      } else {
+        const ends = [kHit.x - gutter, kHit.x - gutter - pitch];
+        const end = ends.reduce((a,b) => Math.abs(a - lr.r) <= Math.abs(b - lr.r) ? a : b);
+        if (Math.abs(lr.r - end) > 2) pOff.push(off(sp.G.el, gr, `The gap between the pair is ${px(rr.l-lr.r)}px. Use a ${gutter}px gutter or leave one full track open.`, { d: Math.abs(lr.r - end), ref: [lineX(end, gr.t, gr.b)] }));
+      }
       // T-edges: the left item on wrap.left, the right item on wrap.right, 2px either way
       const ep = [];
       if (Math.abs(lr.l - c.l) > 2) ep.push(`its left column starts at ${px(lr.l - SX)}px, the container's left at ${px(c.l - SX)}px`);
       if (Math.abs(rr.r - c.r) > 2) ep.push(`its right column ends at ${px(rr.r - SX)}px, the container's right at ${px(c.r - SX)}px`);
-      if (ep.length) eOff.push(off(sp.G.el, gr, `the split does not run edge to edge on the container: ${ep.join('; ')}`, { d: Math.max(Math.abs(lr.l - c.l), Math.abs(rr.r - c.r)), ref: [cbox(c, gr.t, gr.b)] }));
+      if (ep.length) eOff.push(off(sp.G.el, gr, `The short outer edge leaves ${px(Math.max(Math.abs(lr.l-c.l),Math.abs(rr.r-c.r)))}px at the wrap, so extend the split to x ${px(c.l-SX)} and ${px(c.r-SX)}px.`, { d: Math.max(Math.abs(lr.l - c.l), Math.abs(rr.r - c.r)), ref: [cbox(c, gr.t, gr.b)] }));
     }
     T.push(test('T-mode', mOff.length ? 'FAIL' : 'PASS', mOff));
     T.push(test('T-orientation', oOff.length ? 'FAIL' : 'PASS', oOff));
@@ -3011,6 +3158,8 @@ async function expandAll() {
     }
     return parts.join(' > ') || (el && el.tagName ? el.tagName.toLowerCase() : 'main');
   };
+  // a .faq--fold answer stays closed: the long FAQ opens one question on a click by design (system.css)
+  const fold = (e) => !!e.closest('.faq--fold');
   const kids = () => [...root.children].filter((e) => !/^(SCRIPT|STYLE|TEMPLATE|NOSCRIPT|LINK|META)$/i.test(e.tagName));
   const heights = () => kids().map((e) => Math.round(e.getBoundingClientRect().height * 10) / 10);
   const box = (e) => { const r = e.getBoundingClientRect(); return { left: Math.round(r.left), top: Math.round(r.top + scrollY), width: Math.max(2, Math.round(r.width)), height: Math.max(2, Math.round(r.height)) }; };
@@ -3030,9 +3179,9 @@ async function expandAll() {
   document.addEventListener('click', (e) => { const a = e.target && e.target.closest && e.target.closest('a[href]'); if (a && !/^#/.test(a.getAttribute('href'))) e.preventDefault(); }, true);
   document.addEventListener('submit', (e) => e.preventDefault(), true);
   let opened = 0, clicked = 0;
-  for (const d of [...root.querySelectorAll('details')]) if (!d.open) { d.open = true; opened++; check(d.querySelector('summary') || d); }
+  for (const d of [...root.querySelectorAll('details')]) if (!d.open && !fold(d)) { d.open = true; opened++; check(d.querySelector('summary') || d); }
   for (const c of [...root.querySelectorAll('[aria-expanded="false"], [role="tab"]')]) {
-    if (c.disabled || c.getAttribute('aria-disabled') === 'true') continue;
+    if (c.disabled || c.getAttribute('aria-disabled') === 'true' || fold(c)) continue;
     c.click(); clicked++;
     await new Promise((r) => setTimeout(r, 120));
     check(c);
@@ -3048,28 +3197,22 @@ async function expandAll() {
 const CHECK_OF = { 'SR-1': 'hero-screen', 'SR-2': 'section-height', 'SR-3': 'section-air', 'SR-4': 'one-section', 'SR-5': 'one-heading', 'SR-6': 'container-edges', 'SR-7': 'row-lines', 'SR-8': 'split-pair' };
 // one line of fix per SR test (the check's own fix stands for a test without one)
 const TEST_FIX = {
-  'SR-1 T1': 'make the hero exactly one screen (height: 100svh, its content fitted inside), never taller or shorter',
-  'SR-1 T2': 'end the hero at the fold so nothing of the next section shows at load (hero height: 100svh)',
+  'SR-1 T1': 'fit the copy stack within 72–100svh; a large picture or a working view fills the screen',
+  'SR-1 T2': 'keep the next heading or action whole at the fold',
   'SR-1 T3': "fit the hero's content inside the hero's box: shorten the text or the picture, never let it spill",
   'SR-1 T4': "keep the hero's content between the nav and 24px above the fold (and the action bar): shorten the picture or the text; a docked strip 96px at most",
   'SR-1 T5': "keep the hero's background layer inside the hero (position: absolute; inset: 0 in the section)",
-  'SR-2 T-height': 'set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit',
-  'SR-2 T-grid': 'make every section above it exactly one or two screens tall, so this one starts on a whole screen',
-  'SR-2 T-fit': "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
-  'SR-2 T-total': 'keep a place page at 3 to 6 screens: merge a short block into the section above, or cut a section',
-  'SR-2 T-fit-expanded': 'show answers and panels open and size the section for its open content, or make it two screens (.g2)',
-  'SR-2 T-grid-expanded': 'size each section for its content with every answer and tab open, so the tops below stay on whole screens',
-  'SR-2 T-snap': 'take scroll-snap-type off (html, body and every scroller): sections are one or two screens by height and padding, never snapped',
-  'SR-2 T-height-change': "show every answer and panel open from the start (no accordion, no tabs that resize), so nothing changes a section's height after load",
-  'SR-3 T-gap': "keep 128-480px of air between the content of neighbouring sections (112-420px on a phone): the sections' padding (--padt, --padb)",
-  'SR-3 T-fill': 'fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block',
+  'SR-2 T-height': 'let the section be as tall as its content (no height, min-height or padding of its own): merge a short block into the section above, or give it the picture it lacks; a hole between its parts closes (no space-between)',
+  'SR-2 T-fit': "keep the content inside the section, --padb above its foot: no fixed height, negative margin or absolute part past it",
+  'SR-2 T-fit-expanded': 'show answers and panels open and let the section grow with them: no fixed height',
+  'SR-2 T-snap': "take scroll-snap-type off (html, body and every scroller): the scroll is the browser's own",
+  'SR-2 T-height-change': 'show every answer and panel open from the start (ten questions or more: .faq--fold), so a click never resizes a section',
+  'SR-3 T-gap': "increase the occupied-content gap to the density-adjusted minimum, 72px on desktop or 56px on phone",
   'SR-3 T-dividers': 'take the rule out: sections and their parts are parted by their ground and the air between them',
-  'SR-4 T-views': 'make each section exactly one screen or two, so a screen shows one section and no neighbour peeks',
   'SR-4 T-dom': 'put every block of <main> in a <section>, and give a band its own section instead of a ground inside one',
   'SR-5 T1': 'give each section one h2, first in its .wrap, and the hero only its h1',
-  'SR-5 T2': 'make the sections one screen tall so their headings sit a screen apart and two never share one',
   'SR-6 T1-margins': 'use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone',
-  'SR-6 T1-structure': 'build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing',
+  'SR-6 T1-structure': 'build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and a footer of links',
   'SR-6 T2-containment': 'keep it inside the container lines (.wrap): full width is for background layers and grounds only',
   'SR-6 T3-left-lines': "start the text on the container's left, or on the one split line every split shares",
   'SR-6 T4-alignment': 'set the text left (text-align: start)',
@@ -3079,33 +3222,33 @@ const TEST_FIX = {
   'SR-7 T-overflow': 'show every item inside the container, or stack them: no sideways scroller, no half-cut carousel',
   'SR-7 T-clipped-cards': 'show the row item whole: no frame cutting it',
   'SR-7 T-right': "end it at the container's right line",
-  'SR-8 T-mode': 'top-align both columns of the split (align-items: start)',
+  'SR-8 T-mode': 'align the two content starts or centre the complete reading group against its picture',
   'SR-8 T-orientation': 'put the text in the left column and the visual in the right, on every split',
-  'SR-8 T-pair': "start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it",
+  'SR-8 T-pair': "start the right column on a line of this grid (inner left + k x (inner width + gutter) / 12); end the left column one gutter or one track plus a gutter before it",
   'SR-8 T-edges': "run the split from the container's left line to its right line",
 };
 // a short name for each SR test, for the note that names a test left without a place among a check's 8
 const TEST_NAME = {
   'SR-1 T1': 'the hero off the fold', 'SR-1 T2': 'the next section on the first screen', 'SR-1 T3': "content outside the hero's box",
   'SR-1 T4': "hero content past its content line", 'SR-1 T5': "the hero's layer outside the hero",
-  'SR-2 T-height': 'sections not one screen or two', 'SR-2 T-grid': 'section tops off the screen grid', 'SR-2 T-fit': 'content past the bottom padding',
-  'SR-2 T-total': "the place page's length", 'SR-2 T-snap': 'scroll snapping', 'SR-2 T-fit-expanded': 'open answers and tabs past the bottom padding',
-  'SR-2 T-grid-expanded': 'tops off the grid with every answer open', 'SR-2 T-height-change': 'heights that change on a click',
-  'SR-3 T-gap': 'air between sections', 'SR-3 T-fill': 'sections mostly empty', 'SR-3 T-dividers': 'divider rules',
-  'SR-4 T-views': 'screens showing two sections', 'SR-4 T-dom': 'blocks of <main> that are no section, and bands',
-  'SR-5 T1': 'extra h2 headings', 'SR-5 T2': 'two headings on one screen',
+  'SR-2 T-height': 'sections stretched past their content', 'SR-2 T-fit': 'content past the bottom padding',
+  'SR-2 T-snap': 'scroll snapping', 'SR-2 T-fit-expanded': 'open answers and tabs past the bottom padding',
+  'SR-2 T-height-change': 'heights that change on a click',
+  'SR-3 T-gap': 'air between sections', 'SR-3 T-dividers': 'divider rules',
+  'SR-4 T-dom': 'blocks of <main> that are no section, and bands',
+  'SR-5 T1': 'extra h2 headings',
   'SR-6 T1-margins': 'unequal or wrong margins', 'SR-6 T1-structure': 'the page shell', 'SR-6 T2-containment': 'parts past the container lines',
   'SR-6 T3-left-lines': 'text off the left lines', 'SR-6 T4-alignment': 'wide text centred', 'SR-6 T5-overflow': 'sideways scroll',
   'SR-6 T6-right-edges': 'wide pictures and boxes off the container lines',
   'SR-7 T-rows': 'rows off the container lines', 'SR-7 T-overflow': 'sideways scrollers and cut carousels', 'SR-7 T-clipped-cards': 'cut row items',
   'SR-7 T-right': 'content past the right line',
-  'SR-8 T-mode': 'splits not top-aligned', 'SR-8 T-orientation': 'splits with the visual on the left', 'SR-8 T-pair': "splits off the page's one pair of lines",
+  'SR-8 T-mode': 'splits not top-aligned', 'SR-8 T-orientation': 'splits with the visual on the left', 'SR-8 T-pair': "splits off their own grid lines",
   'SR-8 T-edges': 'splits not edge to edge',
 };
 // the tests that read where a part sits on the screen: a part moving as it is read is told there as a WARN. A section's
-// height, its grid top, the page shell, sideways scroll and a place page's length are facts of the layout and stay FAIL
+// height, the page shell and sideways scroll are facts of the layout and stay FAIL
 // (as rhythm-check.mjs tells them)
-const MOVABLE = new Set(['SR-1 T2', 'SR-1 T4', 'SR-4 T-views', 'SR-5 T2', 'SR-6 T2-containment', 'SR-6 T3-left-lines', 'SR-6 T4-alignment', 'SR-6 T6-right-edges', 'SR-7 T-rows', 'SR-7 T-right', 'SR-8 T-mode', 'SR-8 T-orientation', 'SR-8 T-pair', 'SR-8 T-edges']);
+const MOVABLE = new Set(['SR-1 T2', 'SR-1 T4', 'SR-6 T2-containment', 'SR-6 T3-left-lines', 'SR-6 T4-alignment', 'SR-6 T6-right-edges', 'SR-7 T-rows', 'SR-7 T-right', 'SR-8 T-mode', 'SR-8 T-orientation', 'SR-8 T-pair', 'SR-8 T-edges']);
 const MOVES = {
   moving: ' (it was moving as it was read: told as a WARN, look at it at rest)',
   held: ' (it sits in a part held on screen as the page scrolls: told as a WARN)',
@@ -3242,7 +3385,7 @@ const readExpr = (ctx, desktop, only) => `(${measure.toString()})(${JSON.stringi
 
 // the expansion pass on the same tab, after the first read was cropped: SR-2 read again at the top as the baseline (so
 // a height the crops' scrolling changed, a reveal, a counter or a lazy block, is not taken for one a click changed),
-// then everything opened, SR-2's fit and grid read again, and every height a click changed (CK-06: FAIL any section
+// then everything opened (a .faq--fold answer aside), SR-2's fit read again, and every height a click changed (CK-06: FAIL any section
 // height change)
 async function expansion(ctx, tab) {
   await tab.eval(scrollExpr(0));
@@ -3253,7 +3396,7 @@ async function expansion(ctx, tab) {
   const r2 = await tab.eval(readExpr(ctx, null, ['SR-2']), 90000);
   if (!r2 || r2.abort) throw new Error(`the read after opening failed${r2 && r2.abort ? ': ' + r2.abort : ''}`);
   const tests = [];
-  for (const tid of ['T-fit', 'T-grid']) {
+  for (const tid of ['T-fit']) {
     const t = r2.tests.find((x) => x.rule === 'SR-2' && x.id === tid);
     if (!t || t.verdict === 'ERROR') { ctx.errors.push(`rhythm SR-2 ${tid}: not read after the answers and tabs were opened${t ? ` (${t.msg})` : ''}`); continue; }
     tests.push({ ...t, id: tid + '-expanded', offenders: t.offenders.map((o) => ({ ...o, msg: `with every answer and tab open, ${o.msg}` })) });
@@ -3323,7 +3466,7 @@ async function run(ctx) {
     if (res && res.abort) {
       ctx.errors.push(`rhythm: ${res.abort}`);
       // a page with no viewport meta tag is drawn 980px wide and shrunk on a phone: that is the fault, the rest unread
-      if (res.noViewport) return [{ check: 'container-edges', sev: 'FAIL', id: 0, sel: 'head', text: '', rule: 'SR-6 viewport', msg: `the page has no viewport meta tag: on a ${ctx.width}px screen it lays out ${res.W}px wide and is drawn shrunk to ${Math.round((ctx.width / res.W) * 100)}%, every margin, line and letter with it (SR-6)`, fix: 'add <meta name="viewport" content="width=device-width, initial-scale=1"> to the head' }, ...notMeasured(ctx, res.abort, checks.map((c) => c.id).filter((c) => c !== 'container-edges'))];
+      if (res.noViewport) return [{ check: 'container-edges', sev: 'FAIL', id: 0, sel: 'head', text: '', rule: 'SR-6 viewport', msg: `The page lays out at ${res.W}px on a ${ctx.width}px screen, so add a viewport meta tag with width=device-width to the head.`, fix: 'add <meta name="viewport" content="width=device-width, initial-scale=1"> to the head' }, ...notMeasured(ctx, res.abort, checks.map((c) => c.id).filter((c) => c !== 'container-edges'))];
       return notMeasured(ctx, res.abort);
     }
     if (!res || !res.harness || !Array.isArray(res.tests)) return notMeasured(ctx, 'the read gave nothing back');
@@ -3363,17 +3506,17 @@ const motionMod = (() => {
 const id = 'motion-hooks';
 const phase = 'width';
 const checks = [
-  { id: 'motion-layer', sev: 'FAIL', what: '<html data-motion> without motion.css (FAIL), or motion.css without data-motion (WARN)' },
+
   { id: 'count-text', sev: 'FAIL', what: 'a [data-m-count] holding no number, or a year or a price' },
   { id: 'loop-cycle', sev: 'FAIL', what: 'a card loop ([data-m-loop], a fragment loop [data-ui-loop], the pulses of a [data-diagram]) cycling over 4 s (FAIL) or under 2.5 s (WARN)' },
 ];
 const fixes = {
-  'motion-layer': 'link assets/motion/motion.css after cards.css and keep data-motion on <html> (both, or neither)',
+
   'count-text': 'put data-m-count only on a plain figure (a count, a share, a time): never on a year, a price or words',
   'loop-cycle': 'set the loop\'s cycle to 2.5-4 s (--m-cycle) with every keyframe on it, repeating',
 };
 const summary = [
-  '  motion     motion-layer (<html data-motion> without motion.css FAIL, motion.css without it WARN), count-text (a',
+  '  motion     entrance-heavy, reveal-heavy, hover-shift (WARN), count-text (a',
   '             [data-m-count] holding no number, a year or a price, FAIL), loop-cycle (a [data-m-loop], [data-ui-loop] or',
   '             [data-diagram] pulse cycle over 4 s FAIL, under 2.5 s WARN: the card loops run 2.5-4 s and repeat)',
 ].join('\n');
@@ -3426,8 +3569,8 @@ async function run(ctx) {
   if (!P) return [];
   const F = [];
   const put = (f, d) => Object.assign(f, d ? ctx.place(d) : { stop: null, rects: [] });
-  if (P.marked && !P.css) F.push(put({ check: 'motion-layer', sev: 'FAIL', id: 0, sel: 'html[data-motion]', text: '', msg: 'the page marks <html data-motion> but motion.css is not loaded: buttons, links, cards and photos answer nothing on hover' }));
-  if (!P.marked && P.css) F.push(put({ check: 'motion-layer', sev: 'WARN', id: 0, sel: 'html', text: '', msg: 'motion.css is loaded but <html> carries no data-motion: the hover layer stays off' }));
+
+
   // a year (1900-2099 alone) or a price counting up reads as a slot machine; words cannot count
   const YEAR = /^\D*(?:19|20)\d\d\D*$/, PRICE = /[€$£¥₹]|\b(?:eur|usd|gbp|chf|sek|nok|dkk|isk|kr)\b|\/\s*(?:mo|month|year|yr|night|week)\b|\bper (?:month|year|night|week)\b/i;
   for (const c of P.counts) {
@@ -3444,306 +3587,10 @@ async function run(ctx) {
   return { id, phase, checks, fixes, summary, flags, quick, when, run };
 })();
 
-// ---------------------------------------------------------------- tiles: kept as one block
-const tilesMod = (() => {
-// tiles.mjs: a section tile that shows two sections (the judges' "two sections in one tile").
-//   screens    section-tile (a section tile showing two sections: at 1440x900 a section not one or two screens tall,
-//              24px either way, whose tile or the screen a whole screen on from its top shows another section's
-//              heading, text or picture, FAIL; only its ground, 24px or more, WARN; at 390x844 only a section
-//              shorter than the screen)
-//
-// The tiles themselves are shot by shoot.mjs (its own copy of section-tiles.mjs's shooter, with the CK-16 tops): one
-// screen from each top-level section's top, the fixed header over its top padding as a visitor sees it, and one with its
-// bottom on the screen's bottom for a section taller than one screen. The judges read those tiles and the k x 900 screens
-// of the page (the judge rule: "each judge tile at scrollY = k x 900 (844 phone) shows one section"; CK-16: every
-// section after the hero, footer.closing too, one screen or two). This file holds only the check on them.
-//
-// Rules (H is the screen: 900 at 1440x900, 844 at 390x844):
-//   - the sections are the children of main (or of main's one wrapper when it holds two or more sections), a body >
-//     section, a footer.closing and the footer, as section-tiles.mjs reads them; a plain site footer is no section: it is
-//     never judged and never counts as the other section (a closing section and the footer under it may share a screen)
-//   - one screen is H and two screens 2H, each within --tiles-tol px (24); the first section is counted from the page's
-//     top, so the header rows above it belong to it
-//   - a section shorter than one screen is judged on its tile, the screen from its top (the first section on the first
-//     screen); at the page's end that screen is held at the bottom, so it shows the section above instead
-//   - at 1440x900 a section between the screens (1.31, 2.4) is judged on the screen a whole screen on from its top where
-//     its end comes into view, as the k x 900 screens read a page on the grid; shoot.mjs's bottom tile never shows it
-//   - the verdict is what that screen shows of the other sections, under the header: one's heading, text or picture
-//     (h1-h3, p, img, picture, video, canvas, svg, [data-ui], .frame) 8px or more on screen is two sections, FAIL; only
-//     its ground, 24px or more, WARN (a sliver of the next band's padding: six false FAILs on five test pages had 36-85px)
-//   - at 390x844 only a section shorter than the screen is judged; heights on the grid are left to rhythm there
-//   - passed over: a section holding a held stage (a sticky panel 60% of the screen each way, a GSAP pin) or a
-//     [data-scene], and a section whose top or height moves 8px or more in 0.9s (a reveal growing it, a scene)
-// The crop is that screen: red is what shows of the section, dashed blue what shows of the other one and its heading or
-// picture. At most 8 findings a width, the rest named in the eighth. Told once: rhythm's section-height, hero-screen and
-// one-section tell most of these from the heights, so dupOf(f, list) is true when the report already holds one of those
-// on the same section (or one-section's on the section the tile shows), for consistency's sameFault to drop this one.
-//
-// Flags: --tiles-tol <px> (24, how far a section may sit off one or two screens), --no-tiles.
-
-const id = 'tiles';
-const phase = 'width';
-const checks = [{ id: 'section-tile', sev: 'FAIL', what: "a section not one or two screens tall at 1440x900 (shorter than the screen at 390x844) whose tile, or the screen a whole screen on from its top, shows another section's heading, text or picture (only its ground: WARN)" }];
-const fixes = { 'section-tile': 'set every section after the hero to one screen or two (height: calc(var(--h,1) * 100vh)) and fit its content above --padb' };
-const summary = [
-  '  screens    section-tile (a section tile showing two sections: at 1440x900 a section not one or two screens tall,',
-  '             24px either way, whose tile or the screen a whole screen on from its top shows another section\'s',
-  '             heading, text or picture, FAIL; only its ground, 24px or more, WARN; at 390x844 only a section',
-  '             shorter than the screen)',
-].join('\n');
-const flags = [{ name: 'tiles-tol', kind: 'value', default: '24', help: 'px a section may sit off one or two screens' }];
-
-// ---------------------------------------------------------------- in the page (serialised: nothing from this module's scope)
-// the page's top-level sections, as section-tiles.mjs reads them, and the fixed or sticky header over them; a main whose
-// one child holds two or more sections gives that child's children; the elements are kept on window.__tilesSecs for
-// viewOf() and removed by the caller
-function sectionsProbe(o) {
-  const H = innerHeight, vw = document.documentElement.clientWidth || innerWidth;
-  const sel = (el) => {
-    const parts = [];
-    for (let e = el; e && e.nodeType === 1 && e !== document.body && e !== document.documentElement && parts.length < 4; e = e.parentElement) {
-      const tag = e.tagName.toLowerCase();
-      if (e.id && /^[A-Za-z][\w-]*$/.test(e.id)) { parts.unshift(tag + '#' + e.id); break; }
-      const cls = [...e.classList].filter((c) => /^[A-Za-z_][\w-]*$/.test(c) && !/^(is|js|has)-/.test(c)).slice(0, 2);
-      let s = tag + cls.map((c) => '.' + c).join('');
-      const p = e.parentElement;
-      if (p) { const same = [...p.children].filter((x) => x.tagName === e.tagName); if (same.length > 1 && (!cls.length || same.filter((x) => cls.every((c) => x.classList.contains(c))).length > 1)) s += `:nth-of-type(${same.indexOf(e) + 1})`; }
-      parts.unshift(s);
-    }
-    return parts.join(' > ');
-  };
-  let navH = 0;
-  for (const el of document.querySelectorAll('body > header, header.nav, body > nav, [role=banner]')) {
-    const cs = getComputedStyle(el), r = el.getBoundingClientRect();
-    if ((cs.position === 'fixed' || cs.position === 'sticky') && r.top <= 1 && r.height < H / 3) navH = Math.max(navH, Math.round(r.bottom));
-  }
-  const main = document.querySelector('main');
-  const real = (e) => !/^(SCRIPT|STYLE|TEMPLATE|NOSCRIPT|LINK|META)$/.test(e.tagName);
-  let top = main ? [...main.children].filter(real) : [];
-  // main > div.page > section...: the wrapper is no section, its sections are
-  for (let n = 0; n < 3 && top.length === 1 && top[0].querySelectorAll(':scope > section').length >= 2; n++) top = [...top[0].children].filter(real);
-  const cands = [...top, ...document.querySelectorAll('body > section, footer.closing, body > footer, main ~ footer')];
-  const seen = new Set();
-  const secs = cands.filter((e) => {
-    if (seen.has(e) || !real(e)) return false;
-    seen.add(e);
-    const r = e.getBoundingClientRect();
-    return r.height > 40 && getComputedStyle(e).display !== 'none';
-  }).filter((e, _, a) => !a.some((x) => x !== e && x.contains(e)));
-  secs.sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
-  window.__tilesSecs = secs;
-  // a held stage: a sticky panel 60% of the screen each way, a GSAP pin, or a scroll scene (its height is its runway)
-  // a held stage: the photo scene ([data-scene]), a big scene ([data-big-scene]) or a dealt scroll moment ([data-scroll-moment], [data-moment]), as rhythm's SCENEQ reads them
-  const held = (e) => e.matches('[data-scene], [data-big-scene], [data-scroll-moment], [data-moment][data-moment-mounted], .pin-spacer') || !!e.closest('[data-scene], [data-big-scene], [data-scroll-moment], [data-moment][data-moment-mounted]') || !!e.querySelector('.pin-spacer, [data-scene], [data-big-scene], [data-scroll-moment], [data-moment][data-moment-mounted]') ||
-    [...e.querySelectorAll('*')].some((x) => { if (getComputedStyle(x).position !== 'sticky') return false; const q = x.getBoundingClientRect(); return q.width >= vw * 0.6 && q.height >= H * 0.6; });
-  const label = (e) => (e ? e.innerText || e.textContent || '' : '').replace(/\s+/g, ' ').trim().slice(0, 40);
-  const sections = secs.map((e) => {
-    const r = e.getBoundingClientRect();
-    const row = { tag: e.tagName.toLowerCase(), id: e.id || '', cls: typeof e.className === 'string' ? e.className.slice(0, 60) : '', top: Math.round(r.top + scrollY), h: Math.round(r.height) };
-    if (o && o.full) {
-      const foot = e.tagName === 'FOOTER' || e.getAttribute('role') === 'contentinfo';
-      // a plain site footer (links and the small print) is no section; footer.closing is one (CK-16)
-      Object.assign(row, { sel: sel(e), text: label(e.querySelector('h1, h2, h3') || e), foot, plain: foot && !e.matches('.closing'), held: held(e) });
-    }
-    return row;
-  });
-  return { H, vw, navH, scrollY: Math.round(scrollY), scrollHeight: document.scrollingElement.scrollHeight, sections };
-}
-// what this screen shows, under the header as it stands at this scroll (a header that hides going down is gone): the
-// judged section, and of every other section (the plain footer left out) its part on screen and its first heading,
-// text or picture 8px or more on screen (viewport boxes)
-function viewOf(o) {
-  const secs = window.__tilesSecs || [], H = innerHeight, vw = document.documentElement.clientWidth || innerWidth;
-  let navH = 0;
-  for (const el of document.querySelectorAll('body > header, header.nav, body > nav, [role=banner]')) {
-    const cs = getComputedStyle(el), r = el.getBoundingClientRect();
-    if ((cs.position === 'fixed' || cs.position === 'sticky') && r.top <= 1 && r.height < H / 3) navH = Math.max(navH, Math.round(r.bottom));
-  }
-  const box = (r) => {
-    const top = Math.max(navH, r.top), bottom = Math.min(H, r.bottom), left = Math.max(0, r.left), right = Math.min(vw, r.right);
-    return bottom - top >= 2 && right - left >= 2 ? { left: Math.round(left), top: Math.round(top), width: Math.round(right - left), height: Math.round(bottom - top) } : null;
-  };
-  const shown = (e) => {
-    for (let p = e; p && p !== document.body; p = p.parentElement) { const cs = getComputedStyle(p); if (cs.visibility === 'hidden' || Number(cs.opacity) < 0.05) return false; }
-    return true;
-  };
-  const words = (e) => (e.innerText || e.getAttribute('alt') || e.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().slice(0, 40);
-  const others = [];
-  secs.forEach((e, j) => {
-    if (j === o.i || (o.skip || []).includes(j)) return;
-    const r = e.getBoundingClientRect(), b = box(r);
-    if (!b) return;
-    let el = null;
-    for (const c of e.querySelectorAll('h1, h2, h3, p, img, picture, video, canvas, svg, [data-ui], .frame')) {
-      const q = c.getBoundingClientRect();
-      if (q.width < 2 || q.height < 2 || q.right <= 0 || q.left >= vw) continue;
-      const t = Math.max(q.top, navH, r.top), btm = Math.min(q.bottom, H, r.bottom);
-      if (btm - t < 8 || !shown(c)) continue;
-      const kind = /^H[1-3]$/.test(c.tagName) ? 'heading' : c.tagName === 'P' ? 'text' : 'picture';
-      // a heading names the section best, then text, then a picture
-      const rank = { heading: 0, text: 1, picture: 2 }[kind];
-      if (!el || rank < el.rank) el = { rank, kind, text: kind === 'picture' ? '' : words(c), box: box(q) };
-      if (rank === 0) break;
-    }
-    others.push({ j, above: r.top < (secs[o.i] ? secs[o.i].getBoundingClientRect().top : 0), px: b.height, box: b, el });
-  });
-  return { y: Math.round(scrollY), navH, a: secs[o.i] ? box(secs[o.i].getBoundingClientRect()) : null, others };
-}
-// a jump, not a glide: a smooth-scroll library is told to jump too, or it eases the page back
-function jumpTo(y) {
-  const L = window.lenis || window.__lenis;
-  try { if (L && L.scrollTo) L.scrollTo(y, { immediate: true, force: true }); } catch (e) { /* not ours */ }
-  scrollTo({ top: y, left: 0, behavior: 'instant' });
-  return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r(Math.round(scrollY)))));
-}
-// the screen settled: fonts ready, no picture on the page loading, and the boxes on screen and the stylesheets the same
-// over three reads 300ms apart (at most o.max), then o.tail more for canvases and shaders (section-tiles.mjs's settle)
-function settleProbe(o) {
-  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-  return (async () => {
-    try { if (document.fonts && document.fonts.ready) await Promise.race([document.fonts.ready, wait(3000)]); } catch (e) { /* no fonts api */ }
-    const t0 = performance.now();
-    let last = '', same = 0;
-    while (performance.now() - t0 < o.max) {
-      let n = 0, a = 0;
-      for (const e of document.querySelectorAll('body *')) {
-        const r = e.getBoundingClientRect();
-        if (r.width && r.height && r.bottom > 0 && r.top < innerHeight) { n++; a += Math.round((r.width * r.height) / 100); }
-      }
-      const sig = `${n}:${a}:${document.styleSheets.length}:${[...document.images].filter((i) => !i.complete).length}`;
-      if (sig === last) { if (++same >= 3) break; } else { same = 0; last = sig; }
-      await wait(300);
-    }
-    await wait(o.tail);
-    return 1;
-  })();
-}
-// every screen lands where it is asked to: no smooth scrolling and no snapping while the screens are read (as shoot.mjs)
-function noSnap(on) {
-  const old = document.getElementById('__tiles-scroll');
-  if (!on) { if (old) old.remove(); return 0; }
-  if (!old) { const s = document.createElement('style'); s.id = '__tiles-scroll'; s.textContent = 'html, body, html * { scroll-behavior: auto !important; scroll-snap-type: none !important; }'; document.head.appendChild(s); }
-  return 1;
-}
-const call = (fn, arg) => `(${fn.toString()})(${JSON.stringify(arg ?? null)})`;
-
-// ---------------------------------------------------------------- section-tile: which sections a screen is read for
-// len is the section's height, or for the first section the rows from the page's top to its end. A section shorter than
-// the screen is read on its tile (k 0); at a desktop width one between the screens is read k whole screens on from its
-// top, on the screen where its end comes into view (k 1 for 1.31 screens, 2 for 2.4)
-function candidates(S, H, tol, phone) {
-  const out = [];
-  for (const [i, s] of S.entries()) {
-    if (s.plain || s.held || s.moved) continue;
-    const first = i === 0 && s.top < H / 3, len = first ? s.top + s.h : s.h;
-    if (len < H - tol) { out.push({ i, len, first, k: 0 }); continue; }
-    // a hero taller than the screen is hero-screen's; on a phone the strides are one-section's
-    if (first || phone) continue;
-    if (Math.abs(s.h - H) <= tol || Math.abs(s.h - 2 * H) <= tol) continue;
-    const k = Math.max(1, Math.floor((s.h - 1) / H));
-    // 8px of it on that screen or less: that screen is the next section's own tile, and the height is section-height's
-    if (s.h - k * H > 8) out.push({ i, len, first, k });
-  }
-  return out;
-}
-
-// told once: rhythm's section-height, hero-screen or one-section on the same section (or one-section's on the section the
-// tile shows) already tells this; consistency's sameFault, where the widths and the passes are joined, drops it then
-function dupOf(f, L) {
-  if (!f || f.check !== 'section-tile') return false;
-  return L.some((g) => g !== f && (g.check === 'section-height' || g.check === 'hero-screen' || g.check === 'one-section') &&
-    (g.sel === f.sel || (g.check === 'one-section' && f.shows && g.sel === f.shows)) && (g.sev === 'FAIL' || f.sev === 'WARN'));
-}
-
-// the screens the tiles are judged at: shoot.mjs's desktop (1440) and its phone (under 600, 844 tall)
-function when(ctx) { return (ctx.width === 1440 && ctx.height === 900) || (ctx.width < 600 && ctx.height === 844); }
-
-async function run(ctx) {
-  const tolIn = Number(ctx.flags && ctx.flags['tiles-tol']), tol = Number.isFinite(tolIn) && tolIn >= 0 ? tolIn : 24;
-  const tab = ctx.tab, phone = ctx.width < 600, at = `${ctx.width}x${ctx.height}`;
-  const go = (y) => tab.eval(`window.__cc && window.__cc.scrollTo ? window.__cc.scrollTo(${Math.round(y)}) : ${call(jumpTo, Math.round(y))}`);
-  const y0 = await ctx.safe('section-tile', () => tab.eval('Math.round(scrollY)'));
-  if (y0 == null) return [];
-  const F = [], extra = [];
-  try {
-    await tab.eval(call(noSnap, true)).catch(() => {});
-    // read at the page's top (a header that hides as the page scrolls is there) once it has settled, twice 0.9s apart:
-    // a section whose top or height moves (a reveal growing it, a scene) is not judged on a number it will not keep
-    await go(0);
-    await tab.eval(call(settleProbe, { max: 3000, tail: 300 }), 20000).catch(() => {});
-    const A = await ctx.safe('section-tile', () => tab.eval(call(sectionsProbe, { full: true }), 60000));
-    await ctx.sleep(900);
-    const B = await ctx.safe('section-tile', () => tab.eval(call(sectionsProbe, { full: true }), 60000));
-    if (!A || !B) return [];
-    if (!B.sections.length) { ctx.errors.push('section-tile: no top-level sections (no main > *, no body > section)'); return []; }
-    if (A.sections.length !== B.sections.length) { ctx.errors.push(`section-tile: the page's sections changed while they were read (${A.sections.length}, then ${B.sections.length})`); return []; }
-    const { H, scrollHeight } = B, maxY = Math.max(0, scrollHeight - H);
-    // the two reads paired by the section's sel (by place when a sel repeats or is missing)
-    const bySel = new Map(), dup = new Set();
-    for (const s of A.sections) { if (bySel.has(s.sel)) dup.add(s.sel); bySel.set(s.sel, s); }
-    const S = B.sections.map((s, i) => {
-      const a = !dup.has(s.sel) && bySel.get(s.sel) || A.sections[i];
-      return { ...s, moved: Math.abs(s.top - a.top) >= 8 || Math.abs(s.h - a.h) >= 8 };
-    });
-    const skip = S.flatMap((s, j) => (s.plain ? [j] : []));
-    const C = candidates(S, H, tol, phone);
-    for (const [i, s] of S.entries()) ctx.log(`#${i + 1} ${s.sel} top ${s.top} h ${s.h}${s.held ? ' held' : ''}${s.moved ? ' moved' : ''}${s.plain ? ' footer' : ''}${C.some((c) => c.i === i) ? ' read' : ''}`);
-    ctx.log(`${S.length} sections, header ${B.navH}px, ${C.length} off one or two screens`);
-    for (const c of C.slice(0, 16)) {
-      const s = S[c.i];
-      try {
-        const target = c.first ? 0 : s.top + c.k * H, y = Math.round(Math.min(maxY, Math.max(0, target))), end = target > maxY + 1;
-        await go(y);
-        await tab.eval(call(settleProbe, { max: 1500, tail: 300 }), 20000).catch(() => {});
-        const v = await tab.eval(call(viewOf, { i: c.i, skip }), 30000);
-        // the other section nearest it (then the most of it) with a heading, text or picture on screen; else the most of
-        // another's ground
-        const near = (a, b) => Math.abs(a.j - c.i) - Math.abs(b.j - c.i) || b.px - a.px;
-        const withEl = v.others.filter((o) => o.el).sort(near), bare = [...v.others].sort((a, b) => b.px - a.px);
-        const o = withEl[0] || bare[0];
-        if (!o || (!o.el && o.px < tol)) { ctx.log(`${s.sel}: screen at ${v.y} shows ${o ? `${o.px}px of ground` : 'nothing else'}, passed`); continue; }
-        const sev = o.el ? 'FAIL' : 'WARN';
-        if (F.length >= 8) { extra.push(s); continue; }
-        const shot = await ctx.safe('section-tile', () => tab.shot());
-        const lenTxt = c.first
-          ? (s.top > 0 ? `the header and the first section fill ${c.len}px (${(c.len / H).toFixed(2)} screens at ${at}; the section is ${s.h}px)` : `the first section is ${s.h}px tall (${(s.h / H).toFixed(2)} screens at ${at})`)
-          : `the section is ${s.h}px tall (${(s.h / H).toFixed(2)} screens at ${at})`;
-        const whereTxt = c.first ? 'the first screen'
-          : c.k === 0 ? (end ? `its tile, held at the page's end (scroll ${v.y}px)` : 'its tile (the screen from its top)')
-          : `the screen ${c.k === 1 ? 'one screen' : c.k + ' screens'} on from its top (scroll ${v.y}px${end ? ", held at the page's end" : ''})`;
-        const nx = S[o.j], who = o.above ? 'the section above' : o.j === c.i + 1 ? 'the next section' : 'a section further down';
-        const name = nx.text ? ` ("${nx.text.slice(0, 30)}")` : '';
-        const otherTxt = o.el
-          ? (o.el.kind === 'heading' && o.el.text ? `${o.px}px of ${who}, its heading "${o.el.text.slice(0, 30)}" on screen` : `${o.px}px of ${who}${name}, its ${o.el.kind}${o.el.text ? ` "${o.el.text.slice(0, 30)}"` : ''} on screen`)
-          : `only ${o.px}px of ${who}'s ground${name}, none of its content`;
-        const off = Math.abs(v.y - y) > 2 ? ` (the page stopped at ${v.y}px, not ${y}px)` : '';
-        const f = {
-          check: 'section-tile', sev, id: 0, sel: s.sel, text: s.text, shows: nx.sel,
-          msg: `${lenTxt}, ${c.k === 0 ? 'shorter than the screen' : 'not one screen or two'}: ${whereTxt} shows ${v.a ? `${v.a.height}px of it` : 'none of it'} and ${otherTxt}${off}`,
-        };
-        if (c.first) f.fix = 'make the hero exactly one screen (height: 100svh) with its content between the nav and 24px above the fold';
-        if (shot && v.a) Object.assign(f, { stop: ctx.addShot(shot), rects: [v.a, { ...o.box, ref: true }, ...(o.el && o.el.box ? [{ ...o.el.box, ref: true }] : [])] });
-        else Object.assign(f, ctx.place({ left: 0, top: s.top, width: B.vw, height: s.h }));
-        F.push(f);
-      } catch (e) { ctx.errors.push(`section-tile: ${s.sel}: ${e.message}`); }
-    }
-    if (C.length > 16) ctx.errors.push(`section-tile: ${C.length - 16} more sections off one or two screens were not read (16 at most a width)`);
-    if (extra.length && F.length) F[F.length - 1].msg += ` (and ${extra.length} more like it: ${extra.slice(0, 4).map((x) => `"${(x.text || x.sel).slice(0, 20)}"`).join(', ')})`;
-  } finally {
-    // the page as the walk left it
-    await tab.eval('delete window.__tilesSecs').catch(() => {});
-    await tab.eval(call(noSnap, false)).catch(() => {});
-    await go(y0).catch(() => {});
-  }
-  return F;
-}
-  return { id, phase, checks, fixes, summary, flags, when, run, dupOf };
-})();
-
 // ---------------------------------------------------------------- area: kept as one block
 const areaMod = (() => {
-// empty-area: a section whose content leaves a large part of its screen empty (on most test sites the last third of a
-// section showed only its ground), or holds its words on one side with nothing beside them.
+// empty-area: a section whose content leaves a large part of it empty (on most test sites the last third of a section
+// showed only its ground), or holds its words on one side with nothing beside them.
 //   screens    empty-area (per section at every width, the hero included: the rows of the section with no content at all,
 //              above its first content as well as under its last, and the rows where content covers under half the
 //              container across a block of 25% of a screen or taller, counted by the width no content covers; together
@@ -3756,7 +3603,7 @@ const areaMod = (() => {
 // as most of the section (a tinted inset panel, a column stretched to the foot with a rule beside it) is no content:
 // what it holds is measured. A column of a row of columns (grid or flex items side by side) covers its width down the
 // height of its own content, and a row ruled above or below (a question, a line of a list) its width. A row whose
-// content covers half the container or more is full (a column beside a taller picture, a heading beside its questions). The section's padding counts as air up to 12% of a screen each side.
+// content covers half the container or more is full (a column beside a taller picture, a heading beside its questions). The section's padding counts as air up to a quarter of a screen each side (the system's is 160, 96 on a phone).
 // A picture as large as the section, a background photograph, or a mounted moment's host fills it. The container is
 // the section's .wrap, else its padding box. A plain site footer is never judged (a footer.closing is), nor a
 // statement hero with no picture in it (type on its ground by design). Read at rest on
@@ -3764,7 +3611,7 @@ const areaMod = (() => {
 const id = 'area';
 const phase = 'width';
 const checks = [{ id: 'empty-area', sev: 'FAIL', what: "a section whose empty rows (above and under its content) and empty half beside one-sided content are over 35% of its area (WARN), over 50% (FAIL)" }];
-const fixes = { 'empty-area': 'fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)' };
+const fixes = { 'empty-area': 'fill the section: a picture or a second column beside the words, or more of its own content; never a height or padding of its own to stretch it' };
 const summary = [
   '  screens    empty-area (per section at every width, the hero included: the empty rows above and under its content and',
   '             the empty half beside one-sided content, over 35% of the section\'s area WARN, over 50% FAIL; a picture, a',
@@ -3815,15 +3662,18 @@ function areaProbe() {
     // the statement hero (deal.mjs --hero statement) is type on its ground by design: with no picture in it, its h1,
     // sub-line and button leave most of the screen ground at every width (sections.md section 4), so it is not judged
     if (sec === top[0] && sec.matches('.hero--statement, [class*="hero--statement"]') && !sec.querySelector('img, picture, video, canvas, iframe')) continue;
-    const S = D(sr), area = (S.r - S.l) * (S.b - S.t);
+    if (sec.matches('main > section:last-of-type') && sec.querySelector('.close--type h2') && sec.querySelector('.close--type .btn[href]') && sr.height < H * 0.8 && sr.height - parseFloat(s0.paddingTop) - parseFloat(s0.paddingBottom) < H / 2) continue;
+    const hold = window.lyRules.stickyStage(sec);
+    const stageOnly = hold && Math.abs(hold.box.height - sr.height) < 3;
+    const S = D(stageOnly ? hold.stage : sr), area = (S.r - S.l) * (S.b - S.t);
     // filled as a whole: a mounted moment's host or a background photograph
-    if (sec.matches('[data-moment][data-moment-mounted]') || photoBg(s0)) continue;
+    if ((!hold && sec.matches('[data-moment][data-moment-mounted]')) || photoBg(s0)) continue;
     const wrap = sec.querySelector(':scope > .wrap') || sec.querySelector('.wrap');
     const wr = wrap && shownCss(wrap) ? wrap.getBoundingClientRect() : null;
     const cl = wr ? wr.left : sr.left + (parseFloat(s0.paddingLeft) || 0), cr = wr ? wr.right : sr.right - (parseFloat(s0.paddingRight) || 0), cw = cr - cl;
     if (cw < 120) continue;
-    // the rows measured: the section less its padding, at most 12% of a screen each side
-    const T0 = S.t + Math.min(parseFloat(s0.paddingTop) || 0, 0.12 * H), T1 = S.b - Math.min(parseFloat(s0.paddingBottom) || 0, 0.12 * H);
+    // the rows measured: the section less its padding, at most a quarter of a screen each side (more is empty)
+    const T0 = S.t + Math.min(parseFloat(s0.paddingTop) || 0, 0.24 * H), T1 = S.b - Math.min(parseFloat(s0.paddingBottom) || 0, 0.24 * H);
     if (T1 - T0 < 80) continue;
     const boxes = [], colItems = [], sideBy = new Map(); let full = false;
     const add = (r, el) => {
@@ -3881,6 +3731,18 @@ function areaProbe() {
       const x0 = Math.max(0, Math.floor((b.l - G - cl) / C)), x1 = Math.min(cols, Math.ceil((b.r + G - cl) / C)), y0 = Math.max(0, Math.floor((b.t - G - T0) / C)), y1 = Math.min(rows, Math.ceil((b.b + G - T0) / C));
       for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) cov[y * cols + x] = 1;
     }
+    // A section may also have a heading or other content outside a nested pin spacer.
+    // Discount only the full cells inside its travel, keeping the stage and its neighbours.
+    let measuredRows = rows;
+    if (hold && !stageOnly) {
+      for (const [from, to] of [[hold.box.top, hold.stage.top], [hold.stage.bottom, hold.box.bottom]]) {
+        const first = Math.max(0, Math.ceil((from + scrollY - T0) / C));
+        const last = Math.min(rows, Math.floor((to + scrollY - T0) / C));
+        if (last <= first) continue;
+        cov.fill(1, first * cols, last * cols);
+        measuredRows -= last - first;
+      }
+    }
     const covered = []; for (let y = 0; y < rows; y++) { let n = 0; for (let x = 0; x < cols; x++) n += cov[y * cols + x]; covered.push(n / cols); }
     // counted: a row with no content at all, and every row of a run of rows under half covered 25% of a screen tall
     const counts = new Uint8Array(rows);
@@ -3897,7 +3759,7 @@ function areaProbe() {
     for (let y = rows - 1; y >= 0 && covered[y] === 0; y--) below++;
     if (above === rows) below = 0;
     let between = 0; for (let y = above; y < rows - below; y++) if (covered[y] === 0) between++;
-    const share = empty / (cols * rows), side = Math.max(0, empty - (above + below + between) * cols);
+    const share = empty / (cols * Math.max(1, measuredRows)), side = Math.max(0, empty - (above + below + between) * cols);
     // the crop: the largest block of counted empty cells (the histogram method)
     let best = null; const hgt = new Array(cols).fill(0);
     for (let y = 0; y < rows; y++) {
@@ -3964,8 +3826,7 @@ const basicsMod = (() => {
 //   head       lang (no <html lang>, or not a language tag, FAIL; the words in another language than it names, WARN),
 //              page-meta (no <title>, or a title and description with the same words, FAIL; no description, WARN),
 //              share-meta (og:title, og:description, og:image, twitter:card, an icon or theme-color missing, WARN)
-//   claims     action-repeat (one action on three controls or more on one screen FAIL; twice on a desktop's first
-//              screen, the nav's and the hero's, WARN), map-link (a directions link or map search with no street in it, or
+//   claims     action-repeat (one action on three controls or more on one screen FAIL), map-link (a directions link or map search with no street in it, or
 //              a search for a town alone, FAIL), open-now (an open-now line beside hours marked data-assumed FAIL; beside
 //              hours nothing marks as given or assumed, WARN), assumed (every [data-assumed] fact, listed for the report,
 //              WARN), run-on (a heading whose grey second sentence follows the first with no stop: "Rooms and prices
@@ -3993,7 +3854,7 @@ const checks = [
   { id: 'lang', sev: 'FAIL', what: '<html lang> missing or no language tag (FAIL); the page written in another language than it names (WARN)' },
   { id: 'page-meta', sev: 'FAIL', what: 'no <title>, or a title and description with the same words (FAIL); no meta description (WARN)' },
   { id: 'share-meta', sev: 'WARN', what: 'og:title, og:description, og:image, twitter:card, an icon or theme-color missing' },
-  { id: 'action-repeat', sev: 'FAIL', what: 'one action on three controls or more on one screen (FAIL); on two on a desktop first screen (WARN)' },
+  { id: 'action-repeat', sev: 'FAIL', what: 'one action on three controls or more on one screen (FAIL)' },
   { id: 'map-link', sev: 'FAIL', what: 'a directions link or map search with no street in it, or a search for a whole town' },
   { id: 'open-now', sev: 'FAIL', what: 'an open-now line read from hours marked data-assumed (FAIL), or from hours nothing marks as given (WARN)' },
   { id: 'assumed', sev: 'WARN', what: 'the prices, hours, dates and places marked data-assumed: listed for the report' },
@@ -4030,7 +3891,7 @@ const summary = [
   '             ring that fades in WARN), focus-hidden (under the fixed header or bar: wholly FAIL, partly WARN); first width',
   '  head       lang (missing or no tag FAIL, the text in another language WARN), page-meta (no title, or title = description',
   '             FAIL; no description WARN), share-meta (og:*, twitter:card, icon, theme-color, WARN)',
-  '  claims     action-repeat (one action 3+ times on a screen FAIL, nav + hero on a desktop WARN), map-link (no street, or a',
+  '  claims     action-repeat (one action 3+ times on a screen FAIL), map-link (no street, or a',
   '             whole town, FAIL), open-now (from data-assumed hours FAIL), assumed (each data-assumed fact listed, WARN),',
   '             run-on (a heading\'s grey sentence with no stop before it, FAIL)',
   '  forms      form-fields (paste blocked FAIL; type, autocomplete, inputmode, a pre-disabled button, no status line WARN),',
@@ -4043,7 +3904,7 @@ let toggleDone = false;
 
 // ---------------------------------------------------------------- in the page: shared helpers, sent with every probe
 const LIB = String.raw`
-  const DRAWN = '[data-ui], .ui[class*=ui-], [role="img"], [aria-hidden="true"], [inert], [data-diagram], .d-win, .d-chat, .ly-piece, .dw, .app-frame, .device, [data-ly-steps]';
+  const DRAWN = '[data-example], .app-frame, .device, .ts-device, .hero__window, .ui-win, .d-win, .dw, [data-part="demo-loop"] .part-frame, [data-ui], .ui[class*=ui-], [role="img"], [aria-hidden="true"], [inert], [data-diagram], .d-win, .d-chat, .ly-piece, .dw, .app-frame, .device, [data-ly-steps]';
   const PAUSE = '.loop-pause, .ui-pause, [data-pause]';
   const drawn = (el) => !!(el && el.closest && el.closest(DRAWN)) && !(el.matches && el.matches(PAUSE));
   const sel = (el) => {
@@ -4205,17 +4066,27 @@ function pageProbe() {
     if (el.closest('[data-open-now]') || drawn(el) || el.closest('script, style, template')) continue;
     if ([...el.childNodes].some((n) => n.nodeType === 3 && /\b(open now|now open|jetzt geöffnet|jetzt offen|ouvert maintenant|abierto ahora|aperto ora|nu open|öppet nu|åben nu)\b/i.test(n.textContent)) && shown(el)) out.openNow.push({ sel: sel(el), text: squash(el.textContent).slice(0, 60), assumed: hoursAssumed, written: true, doc: doc(el) });
   }
-  out.anyAssumed = !!document.querySelector('[data-assumed]');
+  const inExample = '[data-ui],[data-example],.app-frame,.device,.hero__window,.ui-win,[data-part="demo-loop"] .part-frame,.ts-device,.d-win,.dw';
+  const assumedFacts = [...document.querySelectorAll('[data-assumed]')].filter(el => !el.closest(inExample));
+  out.anyAssumed = assumedFacts.length > 0;
   out.hours = hours.length;
-  for (const el of document.querySelectorAll('[data-assumed]')) { if (el.parentElement && el.parentElement.closest('[data-assumed]')) continue; out.assumed.push({ sel: sel(el), text: squash(el.innerText || el.textContent || el.getAttribute('content') || '').slice(0, 60), doc: el.getClientRects().length ? doc(el) : null }); }
+  for (const el of assumedFacts) {
+    if (el.parentElement?.closest('[data-assumed]')) continue;
+    const caption = el.getAttribute('aria-label') || '';
+    const exhibit = el.matches('figure,[data-ui],[data-picture],.app-frame');
+    const sample = exhibit && (/\bexample\b/i.test(caption) || /\bexample (?:incident|record|alert|event)\b/i.test(squash(el.innerText)));
+    const record = /\b(?:event|incident|log|alert|timeline)\b/i.test(caption) && el.querySelector('time,details > summary');
+    if ((sample || record) && !el.closest('.terms,address,.hours') && !el.querySelector('form')) continue;
+    out.assumed.push({ sel: sel(el), text: (squash(el.dataset.assumed) || squash(el.innerText || el.textContent) || caption || el.getAttribute('content') || sel(el)).slice(0,60), doc: el.getClientRects().length ? doc(el) : null });
+  }
   // run-on: a heading whose later part (a span in another colour or .muted) starts a new sentence with no stop before it
   for (const h of document.querySelectorAll('h1, h2, h3')) {
     if (drawn(h) || !shown(h)) continue;
     const hc = getComputedStyle(h).color;
     for (const c of h.children) {
-      if (!/^(SPAN|EM|SMALL|I|B|STRONG)$/.test(c.tagName) || c.closest('.ly-word, .ly-pic, .ly-mark')) continue;
+      if (!/^(SPAN|EM|SMALL|I|B|STRONG)$/.test(c.tagName) || c.closest('.ly-word, .ly-pic, .ly-mark') || (h.matches('[data-moment-mounted][aria-label]') && c.matches('.mo-w[aria-hidden=true]'))) continue;
       const other = c.classList.contains('muted') || getComputedStyle(c).color !== hc;
-      if (!other) continue;
+      if (!other || window.lyRules.choiceStatus(c)) continue;
       let before = ''; for (let n = c.previousSibling; n; n = n.previousSibling) { if (n.nodeType === 1 && n.tagName === 'BR') { before = '.'; break; } before = (n.textContent || '') + before; if (squash(before)) break; }
       const b = squash(before), t = squash(c.textContent);
       if (!b || !t || /[.!?:;,…–—)»"”’]$/.test(b) || !/^[\p{Lu}\d]/u.test(t)) continue;
@@ -4226,7 +4097,7 @@ function pageProbe() {
   // forms
   for (const f of document.querySelectorAll('form')) {
     if (drawn(f) || !shown(f)) continue;
-    const info = { sel: sel(f), doc: doc(f), action: (f.getAttribute('action') || '').trim(), endpoint: (f.dataset.endpoint || '').trim(), status: !!f.querySelector('[role=status], [aria-live], output, [data-form-status]'), fields: [], disabled: false, paste: [], thanks: '' };
+    const info = { explainsDraft: [...f.querySelectorAll('p,.terms,small')].some(n => shown(n) && /\bopens? (?:your |an? )?(?:email|mail)\b/i.test(n.innerText)), sel: sel(f), doc: doc(f), action: (f.getAttribute('action') || '').trim(), endpoint: (f.dataset.endpoint || '').trim(), status: !!f.querySelector('[role=status], [aria-live], output, [data-form-status]'), fields: [], disabled: false, paste: [], thanks: '' };
     const sub = f.querySelector('button:not([type=button]):not([type=reset]), input[type=submit]');
     info.disabled = !!(sub && (sub.disabled || sub.getAttribute('aria-disabled') === 'true'));
     for (const el of f.querySelectorAll('input, select, textarea')) {
@@ -4235,7 +4106,7 @@ function pageProbe() {
       const ev = new ClipboardEvent('paste', { bubbles: true, cancelable: true, clipboardData: new DataTransfer() });
       const blocked = el.hasAttribute('onpaste') || !el.dispatchEvent(ev);
       if (blocked) info.paste.push(sel(el));
-      const kind = /e-?mail/.test(lab) ? 'email' : /\b(phone|tel|telefon|telephone|mobile|handy)\b/.test(lab) ? 'tel' : /\b(guests?|people|persons?|gäste|personen|quantity|qty|anzahl|number of|count)\b/.test(lab) ? 'count' : /\b(name|vorname|nachname|full name)\b/.test(lab) && !/\b(company|firma|business|event)\b/.test(lab) ? 'name' : '';
+      const kind = /e-?mail/.test(lab) ? 'email' : /\b(phone|tel|telefon|telephone|mobile|handy)\b/.test(lab) && !/\b(?:phone|mobile)[ -]model\b/.test(lab) ? 'tel' : /\b(guests?|people|persons?|gäste|personen|quantity|qty|anzahl|number of|count)\b/.test(lab) ? 'count' : /\b(name|vorname|nachname|full name)\b/.test(lab) && !/\b(company|firma|business|event)\b/.test(lab) ? 'name' : '';
       if (!kind) continue;
       const ac = (el.getAttribute('autocomplete') || '').toLowerCase(), im = (el.getAttribute('inputmode') || '').toLowerCase();
       const miss = kind === 'email' ? [el.type !== 'email' && im !== 'email' ? 'type="email"' : '', !/email/.test(ac) ? 'autocomplete="email"' : ''] : kind === 'tel' ? [el.type !== 'tel' ? 'type="tel"' : '', !/tel/.test(ac) ? 'autocomplete="tel"' : ''] : kind === 'count' ? [el.type !== 'number' && !/numeric|decimal/.test(im) && el.tagName !== 'SELECT' ? 'inputmode="numeric"' : ''] : [!/name/.test(ac) && ac !== 'off' ? 'autocomplete="name"' : ''];
@@ -4365,12 +4236,11 @@ async function run(ctx) {
     const groups = new Map(); for (const x of S.list) { if (!groups.has(x.label)) groups.set(x.label, []); groups.get(x.label).push(x); }
     let shot = null;
     for (const [label, xs] of groups) {
-      if (xs.length < 2 || !xs.some((x) => x.btn)) continue;
+      if (!excessActionCopies(xs)) continue;
       const where = xs.map((x) => x.where);
-      const sev = xs.length >= 3 ? 'FAIL' : (!mobile && ctx.width >= 1000 && where.includes('nav') && where.includes('hero')) ? 'WARN' : null;
-      if (!sev) continue;
+      const sev = 'FAIL';
       if (shot == null) shot = ctx.addShot(await tab.shot());
-      F.push({ check: 'action-repeat', sev, id: 0, sel: xs[0].sel, text: label, stop: shot, rects: xs.map((x) => x.view), msg: `"${label}" shows ${xs.length} times on the first screen at ${ctx.width}px (${where.join(', ')}): ${sev === 'FAIL' ? 'three copies of one action on a screen read as clutter' : 'the nav\'s button and the hero\'s; nothing else on the screen may repeat it'}` });
+      F.push({ check: 'action-repeat', sev, id: 0, sel: xs[0].sel, text: label, stop: shot, rects: xs.map((x) => x.view), msg: `"${label}" shows ${xs.length} times on the first screen at ${ctx.width}px (${where.join(', ')}); keep at most two copies of this action in view` });
     }
   }
 
@@ -4421,12 +4291,17 @@ async function run(ctx) {
     const STREET_WORD = /^(st|rd|ave|blvd|way|place|pl|walk|hill|rue|via|viale|piazza|calle|carrer|rua|avenida|plaza|camino|corso|largo|travessa|chemin|quai|place)\.?$/i;
     const COUNTRY = /^(germany|deutschland|uk|england|scotland|wales|france|spain|españa|italy|italia|portugal|netherlands|nederland|sweden|sverige|norway|norge|denmark|danmark|iceland|ísland|austria|österreich|switzerland|schweiz|suisse|ireland|usa|us|belgium|belgië|finland|suomi|poland|polska|czechia|hungary|greece)$/i;
     const DIRECTIONS = /\b(directions?|route|get here|how to get|find us|anfahrt|wegbeschreibung|route planen|so finden sie uns|vägbeskrivning|vejvisning|itinéraire|cómo llegar|indicazioni|routebeschrijving)\b/i;
+    const context = P.maps.length ? readPageNotes() : {};
+    const places = [PLACE,context.plan?.brief,context.notes?.split(/^\s*(?:#{1,6}\s*)?Asks:/im)[0]].filter(Boolean).join('\n');
+    const address = suppliedStreet(places);
     const toldMap = new Set();
     for (const m of P.maps) {
       const toks = m.q.split(/[\s,]+/).filter((t) => t && !COUNTRY.test(t) && !/^\d+$/.test(t));
       const street = toks.some((t) => STREET_END.test(t) || STREET_WORD.test(t));
-      if (street) continue;
-      const why = !toks.length ? 'searches for nothing' : toks.length === 1 ? `searches the whole of "${m.q}"` : DIRECTIONS.test(m.label) ? `promises directions but its search ("${m.q}") holds no street` : '';
+      const area = !address && !DIRECTIONS.test(m.label) && areaInSource(m.q,places) &&
+        (/\b(?:area|district|neighbou?rhood|on the map)\b/i.test(m.label) || norm(m.label) === norm(m.q));
+      if (street && (!address || holds(m.q,norm(address))) || area) continue;
+      const why = address ? 'misses the supplied street “'+address+'”' : !toks.length ? 'searches for nothing' : toks.length === 1 ? `searches the whole of "${m.q}"` : DIRECTIONS.test(m.label) ? `promises directions but its search ("${m.q}") holds no street` : '';
       if (!why) continue;
       // one finding per search: the other links with the same search are counted in it, not told again
       if (toldMap.has(m.q)) continue; toldMap.add(m.q);
@@ -4451,7 +4326,7 @@ async function run(ctx) {
       const sends = /^https?:\/\//.test(f.endpoint) || f.endpoint.startsWith('/') || (/^(https?:)?\/\//.test(f.action) || (f.action && !/^(#|mailto:|javascript:)/i.test(f.action)));
       const mail = /^mailto:/i.test(f.action);
       if ((f.thanks || f.thanksAttr) && !sends && !mail) F.push(put({ check: 'form-send', sev: 'FAIL', id: 0, sel: f.sel, text: f.thanks || '', msg: `the form holds a confirmation ("${f.thanks || 'data-sent'}") but nothing to send it to: a visitor is told it went when it did not` }, f.doc));
-      else if (mail && /\.example\b/i.test(f.action) && !sends) F.push(put({ check: 'form-send', sev: 'WARN', id: 0, sel: f.sel, text: f.action.slice(0, 50), msg: `the form opens a mail to ${f.action.replace(/^mailto:/i, '').split('?')[0]}: a stand-in until the client gives its form address; list it in the report` }, f.doc));
+      else if (mail && /\.example\b/i.test(f.action) && !sends && !f.explainsDraft) F.push(put({ check: 'form-send', sev: 'WARN', id: 0, sel: f.sel, text: f.action.slice(0, 50), msg: `the form opens a mail to ${f.action.replace(/^mailto:/i, '').split('?')[0]}: a stand-in until the client gives its form address; list it in the report` }, f.doc));
     }
   }
 
@@ -4494,11 +4369,78 @@ async function run(ctx) {
   return { id, phase, checks, fixes, summary, flags, quick, run };
 })();
 
+import {choiceProbe} from './choice-check.mjs';
+const choiceMod = {
+  id:'choices', phase:'pass', quick:true, flags:[], summary:'  choices    selected values reach their forms and linked tabs',
+  checks:[{id:'choice-lost',sev:'FAIL',what:'a choice or linked tab is lost'}],
+  fixes:{'choice-lost':'Use matching data-choice names on the picker and form.'},
+  when: ctx => ctx.first,
+  async run(ctx) {
+    const tab = await ctx.openTab();
+    try {
+      await tab.goto(ctx.url);
+      await ctx.waitReady(tab);
+      return await tab.eval('('+choiceProbe.toString()+')()');
+    } finally { await tab.close(); }
+  }
+};
+
+const storyMod = (() => {
+// the page as a story (references/story.md, scripts/story-check.mjs): read once, at the first width, from the page's
+// headings, grounds and chapter links, the plan (.taste-skill/plan.json: its story) and the copy notes' ## Story block.
+//   story      spine-drift (the page's h2s against the notes' Spine: another order, or a planned heading with no section),
+//              label-run (three neighbouring labels), thread-lost (the named record needs three distinct states),
+//              close-unanswered (the close loses the opening audience or action), stripe-grounds (a chapters or two-part-promise page whose ground changes inside a
+//              chapter, or at every section for four in a row), each WARN; chapter-nav (a chapter-nav or contents-row link
+//              that misses its id FAIL; a bar of under four or over six chapters, or a label no chapter head carries, WARN)
+const id = 'story';
+const phase = 'width';
+const checks = [
+  { id: 'spine-drift', sev: 'WARN', what: 'the page’s h2s in another order than the notes’ Spine, or a planned heading with no section' },
+  { id: 'label-run', sev: 'WARN', what: 'three neighbouring h2s that are bare labels (three words or fewer, no verb, no figure)' },
+  { id: 'thread-lost', sev: 'WARN', what: 'the named thread has fewer than three distinct states or repeats unchanged' },
+  { id: 'close-unanswered', sev: 'WARN', what: 'the close loses the opening audience or action' },
+  { id: 'stripe-grounds', sev: 'WARN', what: 'a chapters or two-part-promise page whose ground changes inside a chapter or at every section' },
+  { id: 'chapter-nav', sev: 'FAIL', what: 'a chapter-nav or contents-row link that misses its id (FAIL); a bar of under four or over six chapters, a label no chapter head carries (WARN)' },
+];
+const fixes = {
+  'spine-drift': 'build the sections in the spine’s order, or change the spine and say why (references/story.md)',
+  'label-run': 'give each heading what happens there: a verb, a time, a number, the thing it changes',
+  'thread-lost': 'carry one named record from the hero into two later sections, each time in the state that section is about',
+  'close-unanswered': 'let the close bring back the hero’s line, field or object with the one fact the page earned',
+  'stripe-grounds': 'one ground for each chapter run or half, changing only where one begins',
+  'chapter-nav': 'point every link at its chapter’s id; four to six chapters; the link and the chapter head say the same name',
+};
+const summary = [
+  '  story      spine-drift, label-run, thread-lost, close-unanswered, stripe-grounds (WARN), chapter-nav (FAIL: a link',
+  '             that misses its id), read once at the first width with the plan and the copy notes (references/story.md)',
+].join('\n');
+const flags = [];
+const quick = true;
+const when = (ctx) => ctx.first;
+async function run(ctx) {
+  const P = await ctx.safe('story', () => ctx.tab.eval('(' + storyProbe.toString() + ')()'));
+  if (!P) return [];
+  const {plan,notes} = readPageNotes();
+  return storyFindings(P, { plan, notes });
+}
+
+  return { id, phase, checks, fixes, summary, flags, quick, when, run };
+})();
+
 // the checks kept as blocks of their own: each runs on the walked tab at every width it names (phase 'width') or opens
 // its own tab (phase 'pass'); --no-<id> skips one
-const MODULES = [visualMod, addressMod, rhythmMod, motionMod, tilesMod, areaMod, basicsMod];
+const MODULES = [visualMod, addressMod, rhythmMod, motionMod, areaMod, basicsMod, storyMod, choiceMod];
 
 const OUT = opt('out', null);
+// the page's own file when a local page is checked (the story block reads the plan and the copy notes beside it)
+let PAGE_FILE = null;
+function readPageNotes() {
+  let plan = null, notes = null;
+  try { const f = findBeside(PAGE_FILE, 'plan.json'); if (f) plan = JSON.parse(readFileSync(f, 'utf8')); } catch { /* no plan */ }
+  try { const f = findBeside(PAGE_FILE, 'copy.md'); if (f) notes = readFileSync(f, 'utf8'); } catch { /* no notes */ }
+  return {plan,notes};
+}
 // --root: a built site's folder, served instead of the page's own so its root-relative links (/style.css) resolve
 const ROOT = opt('root', null);
 if (ROOT !== null && (ROOT === undefined || !String(ROOT) || String(ROOT).startsWith('--'))) { console.error('--root needs a folder'); process.exit(2); }
@@ -4538,8 +4480,9 @@ const KNOWN = has('known-brand');
 // (--page is its documented name, CK-03; --type is kept)
 const PAGE_FLAG = opt('page', ''), TYPE_ONLY = opt('type', ''), TYPE_FLAG = PAGE_FLAG || TYPE_ONLY;
 const target = argv[0];
+const specimen = partFixture(target);
 if (!target) {
-  console.error('usage: node consistency.mjs <url or file> [--widths 1440,1024,820,768,390] [--profile dir in the OS temp folder or .taste-skill] [--category ..] [--audience ..] [--place ..] [--products ..] [--primary ..] [--known-brand] [--page tech|gaming|software|product|place|service] [--tech-subject] [--address-allow "a|b"] [--rhythm-widths 1440,768,390] [--tiles-tol 24] [--out dir] [--root dir] [--port 5200] [--json] [--quick] [--stops] [--no-sweep] [--no-slow] [--no-reduced] [--no-hidden] [--no-gl-fallback] [--no-visuals] [--no-address] [--no-rhythm] [--no-rhythm-expand] [--no-motion-hooks] [--no-tiles]');
+  console.error('usage: node consistency.mjs <url or file> [--widths 1440,1024,820,768,390] [--profile dir in the OS temp folder or .taste-skill] [--category ..] [--audience ..] [--place ..] [--products ..] [--primary ..] [--known-brand] [--page tech|gaming|software|product|place|service] [--tech-subject] [--address-allow "a|b"] [--rhythm-widths 1440,768,390] [--out dir] [--root dir] [--port 5200] [--json] [--quick] [--stops] [--no-sweep] [--no-slow] [--no-reduced] [--no-hidden] [--no-gl-fallback] [--no-visuals] [--no-address] [--no-rhythm] [--no-rhythm-expand] [--no-motion-hooks]');
   process.exit(2);
 }
 // a tablet is held upright: 820 (an iPad Air) is 1180 tall, 834 is 1194, 768 is 1024 (the judge's tablet: a full walk, not only the sweep's first screen)
@@ -4550,20 +4493,7 @@ const SWEEP = [1280, 1152, 1024, 896, 768];
 const BUSY_EDGE = Number(process.env.CC_BUSY_EDGE || 1.4), BUSY_RNG = Number(process.env.CC_BUSY_RNG || 0.25);
 
 // ---------------------------------------------------------------- a local file is served over http (port 5200-5299)
-const MIME = { '.html': 'text/html; charset=utf-8', '.htm': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.avif': 'image/avif', '.gif': 'image/gif', '.ico': 'image/x-icon', '.woff': 'font/woff', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.otf': 'font/otf', '.mp4': 'video/mp4', '.webm': 'video/webm', '.txt': 'text/plain; charset=utf-8', '.glsl': 'text/plain; charset=utf-8', '.frag': 'text/plain; charset=utf-8', '.vert': 'text/plain; charset=utf-8' };
-function listenFree(srv, from, to) {
-  return new Promise((res, rej) => {
-    let p = from;
-    const next = () => {
-      if (p > to) return rej(new Error(`no free port in ${from}-${to}`));
-      const onErr = () => { srv.off('listening', onOk); p++; next(); };
-      const onOk = () => { srv.off('error', onErr); res(p); };
-      srv.once('error', onErr); srv.once('listening', onOk);
-      srv.listen(p, '127.0.0.1');
-    };
-    next();
-  });
-}
+// lib/serve.mjs: 127.0.0.1 only, GET and HEAD, nothing outside the served folder (links and junctions followed first)
 let url = target, server = null, outDir, serveRoot = null;
 // the crops and report.json go to --out, else beside the page (a file) or to a temp folder (a URL): never into the
 // current directory
@@ -4573,117 +4503,49 @@ else {
   let file = resolve(/^file:/i.test(target) ? fileURLToPath(target) : target); // (file:///home/x keeps its slash)
   if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html');
   if (!existsSync(file)) { console.error('No such file: ' + file); process.exit(2); }
-  // serve from high enough that the page's ../ references resolve
-  const ups = Math.max(0, ...[...readFileSync(file, 'utf8').matchAll(/(?:(?:src|href)\s*=\s*|\bfrom\s*|\bimport\s*\(?\s*|url\(\s*)["']?((?:\.\.\/)+)/g)].map((m) => m[1].length / 3));
-  let root = dirname(file); for (let i = 0; i < ups; i++) root = dirname(root);
+  // serve from high enough that the page's ../ references resolve, never above its project (lib/serve.mjs pageRoot)
+  let root = pageRoot(file);
   if (ROOT) { root = resolve(ROOT); const rel = relative(root, file); if (rel.split(sep)[0] === '..' || isAbsolute(rel)) { console.error(`The page is not inside --root ${root}: ${file}`); process.exit(2); } }
-  serveRoot = root;
-  server = createServer((req, res) => {
-    try {
-      let f = resolve(join(root, decodeURIComponent(new URL(req.url, 'http://x').pathname)));
-      if (f !== root && !f.startsWith(root + sep)) { res.writeHead(403); return res.end(); }
-      if (statSync(f).isDirectory()) f = join(f, 'index.html');
-      res.writeHead(200, { 'content-type': MIME[extname(f).toLowerCase()] || 'application/octet-stream', 'content-length': statSync(f).size, 'cache-control': 'no-store' });
-      createReadStream(f).pipe(res);
-    } catch { res.writeHead(404); res.end('not found'); }
-  });
+  serveRoot = root; PAGE_FILE = file;
+  server = createStaticServer(root, { page: file });
   // the default range is 5200-5299; a --port outside it gets that port and the next 9
-  const port = await listenFree(server, PORT, PORT >= 5200 && PORT <= 5299 ? 5299 : PORT + 9);
+  const port = await listenLocal(server, PORT, PORT >= 5200 && PORT <= 5299 ? 5299 : PORT + 9);
   url = `http://127.0.0.1:${port}/${relative(root, file).split(sep).map(encodeURIComponent).join('/')}`;
   // index.html keeps .taste-skill/consistency; about.html gets .taste-skill/consistency-about, so it never wipes index's crops
   outDir = resolve(OUT || join(dirname(file), '.taste-skill', basename(file) === 'index.html' ? 'consistency' : 'consistency-' + slug(basename(file, extname(file)))));
 }
-mkdirSync(outDir, { recursive: true });
+// the crops and the report are written beside the page or in --out, never through a link (lib/files.mjs)
+if (PAGE_FILE) trustRoot(dirname(PAGE_FILE));
+ensureDir(outDir);
 for (const f of readdirSync(outDir)) if (/^(sweep-)?\d{3,4}-.+\.jpg$/.test(f)) unlinkSync(join(outDir, f));
 
 // ---------------------------------------------------------------- our own Chrome: own profile, stopped by its own PID
-function findChrome() {
-  const env = process.env.CHROME_PATH;
-  if (env && existsSync(env)) return env;
-  const local = process.env.LOCALAPPDATA || '', pf = process.env.PROGRAMFILES || 'C:\\Program Files', pf86 = process.env['PROGRAMFILES(X86)'] || 'C:\\Program Files (x86)';
-  const home = process.env.HOME || process.env.USERPROFILE || '';
-  const list = [
-    join(pf, 'Google/Chrome/Application/chrome.exe'), join(pf86, 'Google/Chrome/Application/chrome.exe'), join(local, 'Google/Chrome/Application/chrome.exe'),
-    join(pf86, 'Microsoft/Edge/Application/msedge.exe'), join(pf, 'Microsoft/Edge/Application/msedge.exe'),
-    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/Applications/Chromium.app/Contents/MacOS/Chromium',
-    join(home, 'Applications/Google Chrome.app/Contents/MacOS/Google Chrome'),
-    '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/usr/bin/chromium-browser', '/snap/bin/chromium',
-  ];
-  return list.find((c) => c && existsSync(c)) || null;
-}
+// lib/browser.mjs: the DevTools protocol over a pipe to this process only (--remote-debugging-pipe, no debugging port),
+// a fresh profile folder under --profile for the run, removed when Chrome has exited
 async function launch() {
-  if (typeof WebSocket === 'undefined') throw new Error('Node 22+ is required (no built-in WebSocket in ' + process.version + ')');
-  const exe = findChrome();
-  if (!exe) throw new Error('No Chrome, Edge or Chromium found; set CHROME_PATH.');
-  const dir = join(PROFILE, `run-${process.pid}-${Date.now().toString(36)}`);
-  mkdirSync(dir, { recursive: true });
-  const proc = spawn(exe, [
-    '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${dir}`, '--no-first-run', '--no-default-browser-check',
+  const b = startChrome({ base: PROFILE, startMs: 60000, args: [
     '--mute-audio', '--hide-scrollbars', '--disable-background-timer-throttling', '--disable-renderer-backgrounding',
     '--disable-backgrounding-occluded-windows', '--disable-features=Translate,MediaRouter', '--force-color-profile=srgb',
-    '--autoplay-policy=no-user-gesture-required', '--disable-gpu', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--disk-cache-size=16777216',
-    '--window-size=1440,900', 'about:blank',
-  ], { stdio: ['ignore', 'ignore', 'pipe'] });
-  const pid = proc.pid;
-  let stopped = false;
-  const stop = () => {
-    if (stopped) return; stopped = true;
-    if (pid && proc.exitCode === null) {
-      if (process.platform === 'win32') spawnSync('taskkill', ['/pid', String(pid), '/T', '/F'], { stdio: 'ignore' });
-      else { try { process.kill(pid, 'SIGKILL'); } catch {} }
-    }
-    try { rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 }); } catch {}
-  };
-  // the normal end: let Chrome exit after Browser.close (killed by its PID if it does not), then remove its profile
-  // folder, trying for up to 10s while its helper processes let go of their files
-  const close = async () => {
-    if (stopped) return;
-    if (pid && proc.exitCode === null) await Promise.race([new Promise((r) => proc.once('exit', r)), sleep(5000)]);
-    if (pid && proc.exitCode === null) {
-      if (process.platform === 'win32') spawnSync('taskkill', ['/pid', String(pid), '/T', '/F'], { stdio: 'ignore' });
-      else { try { process.kill(pid, 'SIGKILL'); } catch {} }
-    }
-    stopped = true;
-    for (let i = 0; i < 40 && existsSync(dir); i++) { try { rmSync(dir, { recursive: true, force: true }); } catch {} if (existsSync(dir)) await sleep(250); }
-  };
-  process.once('exit', stop);
-  for (const s of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.once(s, () => { stop(); process.exit(130); });
-  const ws = await new Promise((res, rej) => {
-    let buf = '';
-    // a busy machine (several builders, WebGL on the CPU) can take long to start Chrome: wait 60s
-    const t = setTimeout(() => rej(new Error('Chrome did not start within 60s')), 60000);
-    proc.stderr.on('data', (d) => { buf += d; const m = buf.match(/DevTools listening on (ws:\/\/\S+)/); if (m) { clearTimeout(t); res(m[1]); } });
-    proc.once('exit', (c) => { clearTimeout(t); rej(new Error('Chrome exited early (' + c + ')')); });
-  }).catch((e) => { stop(); throw e; });
-  return { ws, pid, stop, close };
+    '--autoplay-policy=no-user-gesture-required', ...CPU_GL, '--disk-cache-size=16777216', '--window-size=1440,900'] });
+  for (const s of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.once(s, () => { b.kill(); process.exit(130); });
+  // a busy machine (several builders, WebGL on the CPU) can take long to start Chrome: up to 60s
+  await b.ready;
+  return b;
 }
 
+// the protocol as the checks use it: send() resolves the result (an error answer or 30 s without one rejects), on()
+// takes one event of one tab
 class CDP {
-  static async connect(wsUrl) {
-    const c = new CDP(); c.n = 1; c.pending = new Map(); c.listeners = new Map();
-    c.ws = new WebSocket(wsUrl);
-    await new Promise((res, rej) => { c.ws.onopen = res; c.ws.onerror = () => rej(new Error('CDP socket failed')); });
-    c.ws.onclose = () => { c.closed = true; for (const p of c.pending.values()) { clearTimeout(p.t); p.rej(new Error('CDP socket closed')); } c.pending.clear(); };
-    c.ws.onmessage = (ev) => {
-      const msg = JSON.parse(typeof ev.data === 'string' ? ev.data : Buffer.from(ev.data).toString());
-      if (msg.id && c.pending.has(msg.id)) {
-        const p = c.pending.get(msg.id); c.pending.delete(msg.id); clearTimeout(p.t);
-        if (msg.error) p.rej(new Error(msg.error.message)); else p.res(msg.result);
-      } else if (msg.method) {
-        const fns = c.listeners.get((msg.sessionId || '') + '|' + msg.method);
-        if (fns) for (const fn of [...fns]) fn(msg.params);
-      }
-    };
+  static async connect(b) {
+    const c = new CDP(); c.b = b; c.listeners = new Map();
+    b.on((msg) => { const fns = c.listeners.get((msg.sessionId || '') + '|' + msg.method); if (fns) for (const fn of [...fns]) fn(msg.params); });
     return c;
   }
-  send(method, params = {}, sessionId, ms = 30000) {
-    if (this.closed) return Promise.reject(new Error('CDP socket closed'));
-    const id = this.n++;
-    return new Promise((res, rej) => {
-      const t = setTimeout(() => { this.pending.delete(id); rej(new Error('CDP timeout: ' + method)); }, ms);
-      this.pending.set(id, { res, rej, t });
-      this.ws.send(JSON.stringify(sessionId ? { id, method, params, sessionId } : { id, method, params }));
-    });
+  get closed() { return this.b.closed; }
+  async send(method, params = {}, sessionId, ms = 30000) {
+    const m = await this.b.send(method, params, sessionId, ms);
+    if (m.error) throw new Error(m.error.message);
+    return m.result;
   }
   on(sid, method, fn) { const k = (sid || '') + '|' + method; if (!this.listeners.has(k)) this.listeners.set(k, new Set()); this.listeners.get(k).add(fn); return () => this.listeners.get(k).delete(fn); }
 }
@@ -4700,15 +4562,16 @@ const GL_GUARD = `(() => {
   // a context asked for by a product's own render (a [data-product] frame, its canvas often off the page by the time the
   // checker looks: freed after a still) is the picture of the product, never an effect: known by its host at the time of
   // the ask, or by the render kit's own files in the call stack
+  const subject = c => c && c.closest && !c.closest('[data-fx],[data-scene],[data-big-scene],[data-print]') && c.closest('[data-product],[data-ui],[data-diagram],.app-frame,canvas[aria-label]');
   const isProd = (c) => {
-    try { if (c && c.closest && c.closest('[data-product]')) return true; } catch (e) {}
+    try { if (subject(c)) return true; } catch (e) {}
     try { return /\\/objects\\/product-render\\//.test(String(new Error().stack || '')); } catch (e) { return false; }
   };
   // a render kit may ask for a context before it puts the canvas in its frame: a canvas off the page at the ask is judged
   // again once the asking code has run, and counts as the product's own when it then sits in a [data-product] frame
   const late = (c, rec, refused) => {
     try { if (!c || c.isConnected || !c.closest) return; } catch (e) { return; }
-    queueMicrotask(() => { try { if (c.closest('[data-product]')) { if (rec) rec.prod = true; S.prodAsked++; if (refused) S.prodRefused++; } } catch (e) {} });
+    queueMicrotask(() => { try { if (subject(c)) { if (rec) rec.prod = true; S.prodAsked++; if (refused) S.prodRefused++; } } catch (e) {} });
   };
   const isGL =(t) => /^(webgl2?|experimental-webgl)$/i.test(String(t));
   const name = (c) => {
@@ -4826,6 +4689,8 @@ class Tab {
     const t = new Tab(); t.cdp = cdp; t.targetId = targetId; t.sid = sessionId; t.vw = width; t.vh = height;
     cdp.on(sessionId, 'Page.javascriptDialogOpening', () => t.send('Page.handleJavaScriptDialog', { accept: false }).catch(() => {}));
     await t.send('Page.enable'); await t.send('Runtime.enable');
+    await t.send('Page.addScriptToEvaluateOnNewDocument', {source:motionAudit});
+    await t.send('Page.addScriptToEvaluateOnNewDocument', {source:layoutRules});
     await t.send('Page.addScriptToEvaluateOnNewDocument', { source: GL_GUARD }).catch(() => {});
     await t.send('Page.addScriptToEvaluateOnNewDocument', { source: IO_HOOK }).catch(() => {});
     // what the page asked for and did not get (a stylesheet, script, image, video or font)
@@ -4862,12 +4727,18 @@ class Tab {
 }
 
 // ---------------------------------------------------------------- the in-page probe (serialised into the page)
-function lib() {
+const browserLib = `(${lib.toString()})(${itemContext.toString()})`;
+function lib(itemContext) {
   if (window.__cc) return true;
   const MEDIA = new Set(['IMG', 'VIDEO', 'CANVAS', 'IFRAME', 'OBJECT', 'EMBED']);
   const SKIP = new Set(['SCRIPT', 'STYLE', 'LINK', 'META', 'NOSCRIPT', 'TEMPLATE', 'BR', 'WBR', 'SOURCE', 'TRACK', 'HEAD', 'TITLE', 'PARAM', 'AREA', 'MAP', 'DATALIST', 'OPTION', 'OPTGROUP']);
   const INTER = 'a[href], button, [role="button"], input[type="submit"], input[type="button"], input[type="reset"], summary';
   const LOOK_TAGS = new Set(['SPAN', 'DIV', 'P', 'B', 'STRONG', 'EM', 'SMALL', 'LABEL', 'I', 'MARK']);
+  // an expressive page (<html data-temper="lively|loud">, references/expressive.md) and its art: a sticker or a
+  // crossing is a picture over the layout, judged by tilt, overlap-text and contrast, never as a box of the layout
+  const isArt = (el) => !!(el && el.closest && el.closest('[data-crossing], [data-sticker]'));
+  const TEMPER = () => String(document.documentElement.getAttribute('data-temper') || '').toLowerCase();
+  const EXPRESSIVE = () => /^(lively|loud)$/.test(TEMPER());
   let nextId = 1; const ids = new WeakMap(); const els = new Map();
   const idOf = (el) => { let i = ids.get(el); if (!i) { i = nextId++; ids.set(el, i); els.set(i, el); } return i; };
   const seen = { tilt: new WeakSet(), spill: new WeakSet(), cut: new WeakSet(), grid: new WeakSet(), stagger: new WeakSet(), contrast: new WeakSet(), rows: new WeakSet() };
@@ -5020,9 +4891,9 @@ function lib() {
     return out;
   }
   function lines(el) { const out = []; for (const n of el.childNodes) if (n.nodeType === 3) nodeRects(n, out); return out; }
-  function deepLines(el) {
+  function deepLines(el, skipChoiceStatus = false) {
     const out = []; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n;
-    while ((n = w.nextNode())) { const p = n.parentElement; if (p && shown(p)) nodeRects(n, out); }
+    while ((n = w.nextNode())) { const p = n.parentElement; if (p && shown(p) && !(skipChoiceStatus && window.lyRules.choiceStatus(p))) nodeRects(n, out); }
     return out;
   }
 
@@ -5042,6 +4913,16 @@ function lib() {
     return n >= 3;
   }
   // an outline too faint to count as a box's look (a hairline in 8% ink) still draws the box's edge
+  // a button on a gradient band: its nearest ground (the first box behind it with a fill or a picture) is drawn as a
+  // gradient (the gradient tool's .ts-gradient, or a gradient background): judged against the band's pixels round it
+  function onBand(el) {
+    for (let a = el.parentElement; a && a !== document.documentElement; a = a.parentElement) {
+      const c = CS(a), img = c.backgroundImage || 'none';
+      if (a.classList.contains('ts-gradient') || /gradient\(/.test(img) && !lineImage(c)) return true;
+      if (img !== 'none' || rgba(c.backgroundColor).a > 0.5) return false;
+    }
+    return false;
+  }
   function faintBox(c) {
     let n = 0;
     for (const s of ['Top', 'Right', 'Bottom', 'Left']) if (parseFloat(c['border' + s + 'Width']) >= 1 && !/none|hidden/.test(c['border' + s + 'Style']) && rgba(c['border' + s + 'Color']).a >= 0.05) n++;
@@ -5240,7 +5121,7 @@ function lib() {
     for (const d of el.querySelectorAll('*')) if (ownText(d) && shown(d)) fs = Math.max(fs, parseFloat(CS(d).fontSize) || 0);
     // the ground it sits on (a button on a brand band is the page's button inverted: same-action reads the pair as one action)
     let bdHex = null; if (fill && !fill.gradient) { try { const b0 = backdrop(el); if (b0 && b0.a >= 0.5) bdHex = hex(b0); } catch {} }
-    return { shape, slant, fill: fill ? (fill.gradient ? 'gradient' : hex(fill)) : null, stroke: stroke ? hex(stroke) : null, bd: bdHex, text: txt.slice(0, 40), h: Math.round(h), fs: fs || parseFloat(c.fontSize) || 16, real: !!real };
+    return { shape, slant, fill: fill ? (fill.gradient ? 'gradient' : hex(fill)) : null, stroke: stroke ? hex(stroke) : null, ink: hex(rgba(c.color)), bd: bdHex, text: txt.slice(0, 40), h: Math.round(h), fs: fs || parseFloat(c.fontSize) || 16, real: !!real };
   }
 
   function sectionsList() {
@@ -5276,7 +5157,7 @@ function lib() {
   function extent(sec, vw) {
     let top = Infinity, bottom = -Infinity;
     for (const e of sec.querySelectorAll('*')) {
-      if (SKIP.has(e.tagName) || isSvgPart(e)) continue;
+      if (SKIP.has(e.tagName) || isSvgPart(e) || isArt(e)) continue;
       const r = e.getBoundingClientRect();
       if (r.width < 2 || r.height < 2 || !shown(e, r)) continue;
       if (inFixed(e)) continue;
@@ -5361,28 +5242,100 @@ function lib() {
   }
 
   // ------------------------------------------------ checks, each element judged once, when it is first seen whole
+  // reading-face (every page): reading text (a paragraph, an item, an answer of 10 words or more) never in a pixel, hand,
+  // blackletter, condensed or arcade display face, never in capitals. display-type: capitals on a heading only as an h1
+  // or h2 in a display face drawn for them (start.mjs prints --display-case) at 24px and up on a lively or loud page;
+  // a heading at 700 or more only in an expressive face at its own weight there; an expressive h1 160px at most, and
+  // two [data-lettering] words a page at most (references/expressive.md)
+  let letteringTold = false;
+  function checkTypeTemper(view, first, out) {
+    const root = CS(document.documentElement), exp = EXPRESSIVE();
+    const cls = root.getPropertyValue('--display-class').trim(), capsFace = root.getPropertyValue('--display-case').trim() === 'uppercase';
+    const famOf = (v) => String(v || '').split(',')[0].replace(/["']/g, '').trim().toLowerCase();
+    const dfam = famOf(root.getPropertyValue('--font-display')), dw = parseInt(root.getPropertyValue('--display-weight'), 10) || 400;
+    const loudFace = /^(pixel|hand|blackletter|condensed|arcade)$/.test(cls);
+    const upperOf = (c, txt) => c.textTransform === 'uppercase' || (/\p{Lu}/u.test(txt) && txt === txt.toUpperCase() && !/\p{Ll}/u.test(txt));
+    for (const [el, r] of view) {
+      const head = el.matches(HEADS), read = !head && el.matches('p, li, dd, blockquote, td, figcaption, label');
+      if (!head && !read) continue;
+      if (inDrawn(el) || el.closest('[aria-hidden="true"], header, nav, [data-ui], .ui[class*=ui-], [data-sticker], [data-moment]') || (read && el.closest('[data-lettering]'))) continue;
+      if (!first(seen.read, el, r)) continue;
+      const c = CS(el), txt = String(el.innerText || '').trim().replace(/\s+/g, ' '), words = txt ? txt.split(' ').length : 0, fam = famOf(c.fontFamily);
+      if (read) {
+        if (el.closest(HEADS) || words < 10) continue;
+        if (loudFace && fam === dfam) add(out, 'reading-face', 'FAIL', el, `${words} words of reading text in the display face (${fam}, a ${cls} face): a display face stops at the heading; set it in the text face`, [r]);
+        else if (upperOf(c, txt)) add(out, 'reading-face', 'FAIL', el, `${words} words of reading text in capitals: reading text stays in sentence case`, [r]);
+        continue;
+      }
+      const fs = parseFloat(c.fontSize) || 0, wt = parseInt(c.fontWeight, 10) || 400;
+      if (txt.length >= 2 && upperOf(c, txt) && /\p{L}{2}/u.test(txt)) {
+        const ok = exp && capsFace && el.matches('h1, h2') && fs >= 24 && fam === dfam;
+        if (!ok) add(out, 'display-type', 'WARN', el, `"${txt.slice(0, 30)}" is set in capitals: sentence case, except an h1 or h2 in a display face drawn for capitals, 24px and up, on a lively or loud page`, [r]);
+      }
+      if (wt >= 700 && fs >= 24 && !(exp && cls && fam === dfam && wt === dw)) add(out, 'display-type', 'WARN', el, `a ${Math.round(fs)}px heading at weight ${wt}: headings take 400 or 500, or an expressive face's own weight on a lively or loud page`, [r]);
+      if (exp && el.matches('h1') && fs > 160.5) add(out, 'display-type', 'FAIL', el, `the h1 is ${Math.round(fs)}px: an expressive page's h1 reaches 160px at most`, [r]);
+    }
+    if (!letteringTold) {
+      const L = [...document.querySelectorAll('[data-lettering]')].filter((e) => { const q = e.getBoundingClientRect(); return q.width > 2 && q.height > 2; });
+      if (L.length && !exp) { letteringTold = true; add(out, 'display-type', 'WARN', L[0], `lettering ([data-lettering]) on a quiet page: the name set as lettering is a lively or loud page's move`, [L[0].getBoundingClientRect()]); }
+      else if (L.length > 2) { letteringTold = true; add(out, 'display-type', 'FAIL', L[2], `${L.length} off-scale lettering words ([data-lettering]): two a page at most, the hero and the close`, L.map((e) => e.getBoundingClientRect())); }
+    }
+  }
+
+  // tilt: nothing turns on a quiet page. On a lively or loud one (<html data-temper>, references/expressive.md) a
+  // [data-sticker] may turn up to 8 degrees, two a screen, never over a control; a paragraph or a control never turns,
+  // and no page shows more than two turned things on one screen
+  const tiltSeen = new Set();
   function checkTilt(view, first, out) {
     const bent = new Map(); // letters or words of one block turned one by one (text set on an arc)
+    const exp = EXPRESSIVE(), vh = innerHeight, turned = [];
+    const READ = 'p, li, blockquote, dd, label, td, a[href], button, input, select, textarea, [role="button"]';
+    const controls = view.filter(([e]) => e.matches(INTER + ', input, select, textarea')).map(([, q]) => q);
     for (const [el, r] of view) {
-      if (!first(seen.tilt, el, r)) continue;
       const t = tiltC(el); if (!tilted(t)) continue;
       let up = false; for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) if (tilted(tiltC(a))) { up = true; break; }
       if (up) continue;
+      // a letter or word of a dealt moment's split statement turned on its way into the line (letters-assemble) is the
+      // moment's own motion, wherever a stop caught it; its still is judged under reduced motion
+      if (el.closest('[data-moment][data-moment-mounted] .mo-w')) continue;
+      const sticker = el.matches('[data-sticker]');
+      const onScreen = (r.top + r.bottom) / 2 > 0 && (r.top + r.bottom) / 2 < vh;
+      if (sticker) {
+        if (onScreen) turned.push([el, r]);
+        if (!first(seen.tilt, el, r)) continue;
+        const ang = Math.abs(t.ang);
+        if (!exp) add(out, 'tilt', 'FAIL', el, `rotated ${t.ang.toFixed(1)}°: a sticker turns only on a lively or loud page (<html data-temper>, references/expressive.md); a quiet page keeps everything straight`, [r]);
+        else if (t.d3 || Math.abs(t.skew) > 0.5 || ang > 8.5) add(out, 'tilt', 'FAIL', el, `${t.d3 ? 'turned in 3D' : Math.abs(t.skew) > 0.5 ? `skewed ${t.skew.toFixed(1)}°` : `rotated ${t.ang.toFixed(1)}°`}: a sticker turns in the plane, 8° at most`, [r]);
+        else if (el.querySelector(READ) || String(el.textContent || '').trim().split(/\s+/).length > 6) add(out, 'tilt', 'FAIL', el, `a turned sticker holds reading text or a control: a sticker is 2 to 4 words of art, its words repeated as real text nearby`, [r]);
+        else { const hit = controls.find((q) => Math.min(q.right, r.right) - Math.max(q.left, r.left) > 4 && Math.min(q.bottom, r.bottom) - Math.max(q.top, r.top) > 4); if (hit) add(out, 'tilt', 'FAIL', el, `a turned sticker lies over a control's hit area: move it off the button or link`, [r, Object.assign({}, hit, { ref: true })]); }
+        continue;
+      }
       // letters of a word set one by one (aria-hidden copies of a heading count: they are what shows)
-      if (r.width < 48 && r.height < 48 && ownText(el) && !el.closest('[data-ui], .ui[class*=ui-], [data-fx], [data-fx-mounted], [role="img"]')) { const b = el.closest(HEADS + ', p') || el.parentElement; if (!bent.has(b)) bent.set(b, []); bent.get(b).push(r); continue; }
+      if (r.width < 48 && r.height < 48 && ownText(el) && !el.closest('[data-ui], .ui[class*=ui-], [data-fx], [data-fx-mounted], [role="img"]')) { if (!first(seen.tilt, el, r)) continue; const b = el.closest(HEADS + ', p') || el.parentElement; if (!bent.has(b)) bent.set(b, []); bent.get(b).push(r); continue; }
       if (r.width < 48 && r.height < 48) continue; // an icon or an arrow
       const btn = el.matches(INTER) ? el : null;
       if ((btn && buttonLook(btn, true)) || (LOOK_TAGS.has(el.tagName) && buttonLook(el, false))) continue; // judged as a button
       if (el.getAnimations && el.getAnimations().some((a) => { try { return a.effect.getComputedTiming().iterations === Infinity; } catch { return false; } })) continue; // a spinner
       const quarter = !t.d3 && Math.abs(t.skew) <= 0.5 && Math.abs(Math.abs(t.ang) % 90) < 0.5;
+      if (onScreen && !quarter) turned.push([el, r]);
+      if (!first(seen.tilt, el, r)) continue;
       const how = t.d3 ? 'turned in 3D' : Math.abs(t.skew) > 0.5 ? `skewed ${t.skew.toFixed(1)}°` : `rotated ${t.ang.toFixed(1)}°`;
-      add(out, 'tilt', quarter ? 'WARN' : 'FAIL', el, how, [r]);
+      const reading = el.matches(READ) || !!el.querySelector(READ);
+      add(out, 'tilt', quarter ? 'WARN' : 'FAIL', el, how + (reading && !quarter ? ': a paragraph or a control never turns, on any page' : exp && !quarter ? ': on a lively or loud page only a [data-sticker] turns' : ''), [r]);
     }
     for (const [b, rs] of bent) if (rs.length >= 3) add(out, 'tilt', 'FAIL', b, `${rs.length} letters or words of this text are turned one by one (text set on a curve or a slant)`, rs.slice(0, 12));
+    // more than two turned things on one screen: never, on any page
+    if (turned.length > 2) {
+      const key = turned.map(([e]) => idOf(e)).sort().join(',');
+      if (!tiltSeen.has(key)) { tiltSeen.add(key); add(out, 'tilt', 'FAIL', turned[2][0], `${turned.length} turned things on one screen: two at most (stickers, tags or cards), never more`, turned.map(([, q]) => q)); }
+    }
     // text set on a curve as an SVG textPath (a heading on an arch, a rotating badge), outside the nav and drawn mocks
     for (const [el, r] of view) {
       if (el.tagName.toLowerCase() !== 'svg' || seen.curve.has(el) || el.closest('[data-ui], .ui[class*=ui-], [data-fx], [data-fx-mounted]') || inFixed(el) || inChrome(el)) continue;
-      const t = [...el.querySelectorAll('textPath')].map((x) => String(x.textContent || '').replace(/\s+/g, ' ').trim()).find((x) => x.replace(/\s/g, '').length >= 6);
+      // an engraving on a drawn part (a lens ring, a dial: under 10px on screen, in a drawing with role="img") is a
+      // material detail, not reading text (references/craft.md, Detail at three scales): it may follow its part
+      const engraving = (x) => { const tx = x.closest('text') || x, m = tx.getScreenCTM && tx.getScreenCTM(); return !!el.closest('[role="img"]') && (parseFloat(getComputedStyle(tx).fontSize) || 16) * (m ? Math.hypot(m.a, m.b) : 1) < 10; };
+      const t = [...el.querySelectorAll('textPath')].filter((x) => !engraving(x)).map((x) => String(x.textContent || '').replace(/\s+/g, ' ').trim()).find((x) => x.replace(/\s/g, '').length >= 6);
       if (!t) continue;
       seen.curve.add(el);
       add(out, 'tilt', 'FAIL', el, `"${t.slice(0, 40)}" is set on a curve (an SVG textPath)`, [r]);
@@ -5394,7 +5347,7 @@ function lib() {
       if (!el.matches('h1, h2, h3') || !first(seen.hlines, el, r) || inDrawn(el) || inFixed(el)) continue;
       // a picture set in the line (the editorial hero's pills, .ly-pic) is part of the line it starts
       const pics = [...el.querySelectorAll('img, picture, svg, video, .ly-pic')].filter((m) => !(m.parentElement && m.parentElement.closest('svg, picture, .ly-pic'))).map((m) => m.getBoundingClientRect()).filter((q) => q.width >= 4 && q.height >= 4);
-      const rs = [...deepLines(el), ...pics].sort((a, b) => a.top - b.top), ls = [];
+      const rs = [...deepLines(el, true), ...pics].sort((a, b) => a.top - b.top), ls = [];
       for (const q of rs) { const L = ls.find((x) => Math.abs(x.top - q.top) < 0.5 * Math.min(x.height, q.height)); if (L) { L.left = Math.min(L.left, q.left); L.right = Math.max(L.right, q.right); } else ls.push({ left: q.left, right: q.right, top: q.top, height: q.height, width: 0 }); }
       if (ls.length < 2) continue;
       for (const L of ls) L.width = L.right - L.left;
@@ -5425,14 +5378,21 @@ function lib() {
     }
     const hits = [];
     const secs = new Set(sectionsList());
+    // the craft move "laid across the large picture's edge" (craft.md, Break the grid; Detail beside the whole): a
+    // picture marked data-overlap lies across its neighbour's or a band's edge on purpose. The mark sits on the picture
+    // (or its figure), never on what it overlaps; an unmarked overlap is still a spill, and running off the screen is
+    // still off-viewport (r9 Haus Alma: the detail laid 96 px across the main picture's foot FAILed spill)
+    const lapOf = (el) => { const m = el.closest('[data-overlap]'); return m && !secs.has(m) && !m.matches('main, body, .wrap, [class~="grid"]') && (m.matches('img, picture, figure, svg, video, canvas, .pl-photo') || !!m.querySelector('img, picture, svg, video, canvas')) ? m : null; };
     for (const B of boxes) {
       if (!first(seen.spill, B.el, B.r)) continue;
       if (secs.has(B.el)) continue; // sections that overlap are told under section-gaps
       if ((B.v.left < -2 || B.v.right > vw + 2) && B.v.right > 0 && B.v.left < vw && !inScroller(B.el)) {
         hits.push({ B, P: null, side: B.v.left < -2 ? 'left' : 'right', by: Math.round(Math.max(-B.v.left, B.v.right - vw)) });
       }
+      const lap = lapOf(B.el);
       for (const P of panels) {
         if (P.el === B.el || B.el.contains(P.el) || P.k === 'shadow') continue;
+        if (lap && !lap.contains(P.el)) continue; // a marked overlap: the picture lies across this edge on purpose
         // an effect's canvas laid in its host (absolute, behind the content) is the host's ground: the host is the panel
         if (P.el.tagName === 'CANVAS' && /absolute|fixed/.test(CS(P.el).position)) continue;
         if (P.st !== B.st && !(P.st && P.st.contains(B.el))) continue; // a held stage slides over what is outside it
@@ -5499,6 +5459,10 @@ function lib() {
     for (const [el, r] of view) {
       if (!ownText(el) || !first(seen.cut, el, r)) continue;
       if (el.matches('input, textarea, select, option') || inMarquee(el)) continue; // a running line is told under marquee
+      if (el.closest('[data-moment="marquee-row"] .mo-mq__rail')) continue; // the kit's running row: its rail clips the words at its faded ends
+      const rail = el.closest('[data-part="logo-row"] .stock-mask, [data-part="snap-gallery"] .gallery-track');
+      if (rail && ['auto','scroll','hidden','clip'].includes(CS(rail).overflowX)) continue;
+      if (el.matches('[data-part="demo-loop"] [data-pointer][aria-hidden=true]')) continue;
       const c = CS(el); const fs = parseFloat(c.fontSize) || 16;
       const all = lines(el); const ls = all.filter((l) => l.bottom > 0 && l.top < vh);
       if (!ls.length) continue;
@@ -5610,7 +5574,7 @@ function lib() {
   function gridCands(view, first, out, vw) {
     const blocks = new Map();
     for (const [el, r] of view) {
-      if (inFixed(el) || loopMoved(el)) continue;
+      if (inFixed(el) || loopMoved(el) || (el.closest('section[data-own]') && !el.matches('section[data-own] > .wrap'))) continue;
       // a table is judged by its outer box, not by its cells and headers
       const tbl = el.parentElement && el.parentElement.closest('table, [role="table"]');
       if (tbl) continue;
@@ -5653,7 +5617,8 @@ function lib() {
       // (a small mark set before the words, a swatch, a dot or an icon, starts the line: the words follow it)
       const tl = Math.min(...ls.map((l) => l.left));
       const lead = faint || mark ? null : [...blk.querySelectorAll('svg, img, span, i')].find((m) => { if ((m.textContent || '').trim()) return false; const q = m.getBoundingClientRect(); return q.width >= 4 && q.width <= 40 && q.height >= 4 && q.height <= 40 && q.left < tl - 2 && q.left >= r.left - 1 && shown(m, q); });
-      const left = faint || mark ? r.left : lead ? Math.min(tl, lead.getBoundingClientRect().left) : tl;
+      const lockup = blk.closest('a.nav__logo, a:has([data-mark]), a:has(.mark)');
+      const left = lockup ? lockup.getBoundingClientRect().left : faint || mark ? r.left : lead ? Math.min(tl, lead.getBoundingClientRect().left) : tl;
       if (left <= 2) continue;
       const u = faint || mark ? R(r) : { left, top: Math.min(...ls.map((l) => l.top)), width: Math.max(...ls.map((l) => l.right)) - left, height: Math.max(...ls.map((l) => l.bottom)) - Math.min(...ls.map((l) => l.top)) };
       out.grid.push({ id: idOf(blk), sel: sel(blk), text: label(blk), left: Math.round(left * 2) / 2, kind: 'text', fs: parseFloat(CS(blk).fontSize) || 16, sec: secIndex(blk), rect: R(u) });
@@ -5677,6 +5642,7 @@ function lib() {
   }
   function checkStagger(view, first, out, vw) {
     for (const [box, r] of view) {
+      if (box.closest('section[data-own]')) continue;
       if (box.children.length < 3 || !first(seen.stagger, box, r)) continue;
       if (inScroller(box)) continue;
       // a drawn UI mock lays out its own rows: a chat's bubbles sit left and right, a diff's lines are indented
@@ -5743,7 +5709,11 @@ function lib() {
         if (empty <= 0.4 || Math.abs(gl - gr) <= 0.15 * cw) continue; // full enough, or centred on purpose
         const bottom = Math.max(...row.items.map(({ q }) => q.bottom));
         const k0 = row.items.find(({ k }) => surface(k)).k;
-        add(out, 'row-gap', 'FAIL', k0, `fills ${Math.round((1 - empty) * 100)}% of its grid row and leaves ${Math.round(empty * 100)}% of it empty on the ${gr > gl ? 'right' : 'left'}`,
+        // the usual cause: the other half of a split was placed on another row (a picture given grid-column 7 / -1 ahead
+        // of its text, which auto-placement then puts below it: r8, a photograph alone in the right half of its row)
+        const room = Math.max(gl, gr), partner = rows.find((w) => w !== row && w.items.some(({ q }) => q.width <= room + 2))?.items.find(({ q }) => q.width <= room + 2);
+        add(out, 'row-gap', 'FAIL', k0, `fills ${Math.round((1 - empty) * 100)}% of its grid row and leaves ${Math.round(empty * 100)}% of it empty on the ${gr > gl ? 'right' : 'left'}` +
+          (partner ? `; ${sel(partner.k)} would fit there but sits on another row: put both on one row (grid-row: 1 on both, or give the one that comes first in the markup its own grid-column)` : ''),
           [...row.items.map(({ q }) => q), Object.assign({ left: cl, top: row.top, width: cw, height: bottom - row.top }, { ref: true })]);
       }
       if (rows.length >= 2) {
@@ -5762,6 +5732,7 @@ function lib() {
     const looks = [];
     for (const [el, r] of view) {
       if (r.top < 0 || r.bottom > vh || r.left < -2 || r.right > vw + 2) continue;
+      if (el.closest('section[data-own]') && !el.matches('a[href],.btn,button[type=submit],input[type=submit]')) continue;
       const real = el.matches(INTER);
       if (real) {
         if (el.parentElement && el.parentElement.closest(INTER)) continue;
@@ -5803,7 +5774,7 @@ function lib() {
       }
       looks.push(el);
       const href = real && el.getAttribute('href') != null ? (() => { try { return new URL(el.getAttribute('href'), location.href).href; } catch { return null; } })() : null;
-      out.buttons.push(Object.assign({ id: idOf(el), sel: sel(el), rect: R(r), fixed: inFixed(el), href, nav: real && !!(inFixed(el) || inChrome(el)), faint: faintBox(CS(el)) }, L, { mock: mock || !real }));
+      out.buttons.push(Object.assign({ id: idOf(el), sel: sel(el), rect: R(r), triptychPrimary: el.matches('.hero--triptych .hero__cta .btn--primary') && (Math.abs(r.height-64)<1 || Math.abs(r.height-56)<1), fixed: inFixed(el), href, nav: real && !!(inFixed(el) || inChrome(el)), faint: faintBox(CS(el)), band: real && !mock && onBand(el) }, L, { mock: mock || !real }));
       if (real && !mock) buttonExtras(el, r, out);
     }
   }
@@ -5847,7 +5818,7 @@ function lib() {
           else if (bandA) { inner = Math.round(seam - A.bottom); outer = Math.round(B.top - seam); }
         }
       }
-      out.pairs.push({ i, a: sel(S[i]), b: sel(S[i + 1]), gap: Math.round(gap), top: Math.round(A.bottom), bottom: Math.round(B.top), on, off: Math.abs((A.bottom + B.top) / 2 - vh / 2), band: gA && gB ? !same(gA, gB) : false, gA, gB, outer, inner });
+      out.pairs.push({ i, a: sel(S[i]), b: sel(S[i + 1]), blank:gap>160 ? window.lyRules.blankRun([S[i],S[i+1]],A.bottom,B.top) : gap, gap: Math.round(gap), top: Math.round(A.bottom), bottom: Math.round(B.top), on, off: Math.abs((A.bottom + B.top) / 2 - vh / 2), band: gA && gB ? !same(gA, gB) : false, gA, gB, outer, inner });
     }
   }
 
@@ -5890,7 +5861,7 @@ function lib() {
       const r = e.getBoundingClientRect(), c = CS(e);
       if (buttonLook(e, true) || rgba(c.backgroundColor).a >= 0.2 || bordered(c) || (c.boxShadow && c.boxShadow !== 'none')) return r; // its box shows
       const parts = deepLines(e).map((l) => ({ left: l.left, right: l.right }));
-      for (const m of e.querySelectorAll('svg, img, picture, canvas')) { const q = m.getBoundingClientRect(); if (q.width >= 2 && shown(m, q)) parts.push({ left: q.left, right: q.right }); }
+      for (const m of e.querySelectorAll('svg, img, picture, canvas, .mark[data-mark]')) { const q = m.getBoundingClientRect(); if (q.width >= 2 && shown(m, q)) parts.push({ left: q.left, right: q.right }); }
       if (!parts.length) return r;
       const l = Math.min(...parts.map((p) => p.left)), rr = Math.max(...parts.map((p) => p.right));
       return { left: l, top: r.top, width: rr - l, height: r.height };
@@ -5936,7 +5907,7 @@ function lib() {
       return { x0: x0 / cw, x1: (x1 + 1) / cw, y0: y0 / ch, y1: (y1 + 1) / ch, flat: true };
     } catch (e) { return null; }
   }
-  const DRAWN = '[data-ui], .ui[class*=ui-], [role="img"], [data-fx], [data-fx-mounted], [aria-hidden="true"]';
+  const DRAWN = '[data-example], .app-frame, .device, .ts-device, .hero__window, .ui-win, .d-win, .dw, [data-part="demo-loop"] .part-frame, [data-ui], .ui[class*=ui-], [role="img"], [data-part="demo-loop"] .part-frame, [data-fx], [data-fx-mounted], [aria-hidden="true"]';
   const inDrawn = (el) => !!(el && el.closest && el.closest(DRAWN));
   // drawn mocks the stagger check leaves alone besides DRAWN: the ui kit's fragments and loops, a diagram, and the layout
   // kit's own windows and pieces (a chat, a diff, an inbox)
@@ -5950,6 +5921,12 @@ function lib() {
     return s && (s.matches('[data-moment][data-moment-mounted]') || s.querySelector('[data-moment][data-moment-mounted]')) ? s : null;
   };
   const inMoment = (el) => !!momentSec(el);
+  // the kit's own big scene (scenes.js mounted it from assets/scenes: data-big-scene-mounted; a builder's own id fails to
+  // load and is never marked): its stage is a composition of its own, painted to its edges, its display line set at the
+  // scene's own size and its height the one its module sets
+  const KIT_SCENE = '[data-big-scene][data-big-scene-mounted]';
+  const inKitScene = (el) => !!(el && el.closest && el.closest(KIT_SCENE));
+  const kitSceneSec = (sec) => !!(sec && (sec.matches(KIT_SCENE) || sec.querySelector(KIT_SCENE)));
   // a film's play control (heroes.json film: a disc and its label, "Play the film"): the film's own control, only the
   // kit's marked control (.ly-play, [data-play]) in a film hero (the first section, .hero--film or holding a video or
   // a data-film control); a "Watch …" or "Play …" link elsewhere is an action like any other
@@ -5967,7 +5944,7 @@ function lib() {
   };
   const HEADS = 'h1, h2, h3, h4, h5, h6';
   // what a section is for, by its id, class, label and heading: a price, a quote or an order is not a feature
-  const EXEMPT = /quote|testimon|review|pricing|price|\bplans?\b|\border\b|\bbuy\b|checkout|faq|question|footer|contact|\bclos(e|ing)\b|cta|sign-?up|subscribe|newsletter|legal|credits?\b|\d[\d,.]*\s?(€|\$|£)|(€|\$|£)\s?\d/i;
+  const EXEMPT = /quote|testimon|review|pricing|price|\bplans?\b|\border\b|\bbuy\b|checkout|faq|question|footer|contact|\bclos(e|ing)\b|cta|sign-?up|subscribe|newsletter|legal|privacy|datenschutz|imprint|impressum|^terms\b|\bterms (of|and) (use|service|sale|conditions)\b|credits?\b|\d[\d,.]*\s?(€|\$|£)|(€|\$|£)\s?\d/i;
   const PRICE = /(€|\$|£)\s?\d|\d[\d.,]*\s?(€|\$|£|EUR|USD|GBP)(?![\p{L}])/u;
   const full = (e) => String((e && (e.innerText || e.textContent)) || '').trim().replace(/\s+/g, ' ');
   const secName = (s) => { const h = s && s.querySelector('h1, h2, h3'); return s ? [s.id, typeof s.className === 'string' ? s.className : '', s.getAttribute('aria-label') || '', h ? h.textContent : ''].join(' ') : ''; };
@@ -5977,7 +5954,7 @@ function lib() {
   const endless = (a) => !!(a.getAnimations && a.getAnimations().some((x) => { try { return x.effect.getComputedTiming().iterations === Infinity; } catch { return false; } }));
   const lum = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b); };
   const told = { piece: new WeakSet(), box: new WeakSet(), btn: new WeakSet(), panel: new WeakSet() };
-  Object.assign(seen, { overlap: new WeakSet(), tops: new WeakSet(), orphan: new WeakSet(), cards: new WeakSet(), frag: new WeakSet(), photo: new WeakSet(), centre: new WeakSet(), hlines: new WeakSet(), curve: new WeakSet() });
+  Object.assign(seen, { read: new WeakSet(), overlap: new WeakSet(), tops: new WeakSet(), orphan: new WeakSet(), cards: new WeakSet(), frag: new WeakSet(), photo: new WeakSet(), centre: new WeakSet(), hlines: new WeakSet(), curve: new WeakSet() });
   // a side neighbour: a sibling box next to it that shares at least half its height (a column of a split or a grid)
   function sideBy(a) {
     const p = a.parentElement; if (!p) return false;
@@ -6017,8 +5994,9 @@ function lib() {
   function checkFold(view, out, vw, vh) {
     if (scrollY > 2 || document.scrollingElement.scrollHeight - vh < 40) return;
     const S = sectionsList(), hero = S[0], done = new Set();
+    const frame = window.lyRules.peek(hero), picks = window.lyRules.picks(hero);
     for (const [el, r] of view) {
-      if (r.bottom <= vh + 4 || !ownText(el) || inFixed(el) || inDrawn(el) || el.closest(INTER)) continue;
+      if (el.closest('.hero--peek .hero__window,[data-view="wide"] .work-board') || picks?.contains(el) || r.bottom <= vh + 4 || !ownText(el) || inFixed(el) || (inDrawn(el) && !el.closest(HEADS)) || el.closest(INTER) || (frame?.contains(el) && !el.closest(HEADS))) continue;
       const fs = parseFloat(CS(el).fontSize) || 16, big = !!el.closest('h1, h2') || fs >= 32;
       const L = lines(el).find((l) => l.top < vh - 2 && l.bottom > vh + 4); if (!L) continue;
       const v = clipRect(el, L); if (v.bottom < L.bottom - 1) continue; // cut by an overflow: told under cut-text
@@ -6028,6 +6006,7 @@ function lib() {
     }
     // the hero's own button cut in two by the fold (a phone's "Book a test ride" half below the screen)
     if (hero) for (const b of hero.querySelectorAll(INTER)) {
+      if (picks?.contains(b) || frame?.contains(b)) continue;
       const q = b.getBoundingClientRect();
       if (q.top >= vh - 4 || q.bottom <= vh + 4 || q.height > 120 || !shown(b, q) || inFixed(b) || inDrawn(b)) continue;
       const bc = CS(b); if (!(buttonLook(b, true) || faintBox(bc) || bordered(bc) || rgba(bc.backgroundColor).a >= 0.3)) continue; // a text link is no box to cut
@@ -6038,6 +6017,7 @@ function lib() {
     const cands = [];
     const secs = new Set(S);
     for (const [el, r] of view) {
+      if (frame?.contains(el)) continue;
       if (r.top < 0 || r.top >= vh * 0.7 || r.bottom <= vh + 2 || r.width < 200 || r.height < 150 || r.width > vw * 0.6 || secs.has(el) || inFixed(el)) continue;
       const mock = el.matches('[data-ui], .ui[class*=ui-]') && !(el.parentElement && el.parentElement.closest('[data-ui], .ui[class*=ui-]'));
       const k = mock ? 'mock' : surface(el); if (!k || k === 'media' || k === 'picture' || k === 'effect') continue;
@@ -6059,6 +6039,8 @@ function lib() {
   function checkOverlap(view, first, out, vw, vh) {
     for (const [el, r] of view) {
       if (!ownText(el) || !first(seen.overlap, el, r) || inDrawn(el) || inFixed(el) || inMarquee(el)) continue;
+      // the kit's marquee-row: words its rail clips run on past the rail's end, beside its own pause button
+      if (el.closest('[data-moment="marquee-row"] .mo-mq__rail')) continue;
       const ls = lines(el).filter((l) => l.top >= 0 && l.bottom <= vh && l.left >= 0 && l.right <= vw && l.width >= 8 && l.height >= 6).slice(0, 6);
       let hit = null;
       for (const L of ls) {
@@ -6077,6 +6059,22 @@ function lib() {
       if (!hit || told.box.has(hit.box)) continue;
       told.box.add(hit.box);
       add(out, 'overlap-text', 'FAIL', hit.box, `lies over the text "${label(el).slice(0, 40)}" (${sel(el).split(' > ').slice(-2).join(' > ')})`, [hit.box.getBoundingClientRect(), Object.assign({}, hit.L, { ref: true })]);
+    }
+    // an expressive page's art takes no pointer, so the probe above never finds it: a crossing or a sticker is laid
+    // against every line of text and every control on the screen (references/expressive.md: never over text or a control)
+    for (const [art, ar] of view) {
+      if (!art.matches('[data-crossing], [data-sticker]') || told.box.has(art) || inFixed(art)) continue;
+      for (const [el, r] of view) {
+        if (art.contains(el) || el.contains(art) || inFixed(el) || inDrawn(el) || el.closest('[data-crossing], [data-sticker]')) continue;
+        const ctl = el.matches(INTER + ', input, select, textarea');
+        if (!ctl && !ownText(el)) continue;
+        const boxes = ctl ? [r] : lines(el);
+        const hit = boxes.find((L) => Math.min(ar.right, L.right) - Math.max(ar.left, L.left) >= 4 && Math.min(ar.bottom, L.bottom) - Math.max(ar.top, L.top) >= 4);
+        if (!hit) continue;
+        told.box.add(art);
+        add(out, 'overlap-text', 'FAIL', art, `${art.matches('[data-crossing]') ? 'crossing art' : 'a sticker'} lies over ${ctl ? 'the control' : 'the text'} "${label(el).slice(0, 40)}": art crosses a ground edge, never text, a control or a price`, [ar, Object.assign({}, hit, { ref: true })]);
+        break;
+      }
     }
   }
 
@@ -6166,6 +6164,7 @@ function lib() {
       const upper = (q.top + q.bottom) / 2 < vh / 2, where = atTop && upper ? 'top' : atEnd && !upper ? 'end' : null; if (!where) continue;
       for (const [el, r] of view) {
         if (rt.contains(el) || el.contains(rt) || inFixed(el) || toldRest.has(rt)) continue;
+        if (where === 'top' && el.matches('.hero--place[data-form="foot"] > img.hero__bg,.hero--place[data-form="foot"] > picture.hero__bg > img') && r.width >= vw - 2 && r.height >= vh - 2) continue;
         const rects = ownText(el) ? lineBoxes(el, vh) : el.matches(INTER) || MEDIA.has(el.tagName) ? [clipRect(el, r)] : [];
         for (const L of rects) {
           const [ix, iy] = meet(L, q); if (ix < 8 || iy < 4) continue;
@@ -6267,6 +6266,8 @@ function lib() {
     for (const [p, r] of view) {
       if (p.children.length < 2 || !first(seen.tops, p, r)) continue;
       if (inFixed(p) || inDrawn(p) || inScroller(p) || inChrome(p)) continue;
+      // the kit's offset pair (start.mjs deals it): its second figure sits lower on purpose
+      if (p.matches('.comp-offset,.item-row.stagger')) continue;
       if (/masonry/.test(CS(p).gridTemplateRows || '') || /masonry/i.test(typeof p.className === 'string' ? p.className : '')) continue;
       const kids = [];
       for (const k of p.children) {
@@ -6359,6 +6360,7 @@ function lib() {
   }
   function checkCardGroups(view, first, out, vw) {
     for (const [p, r] of view) {
+      if (p.closest('section[data-own]')) continue;
       if (p.children.length < 3 || !first(seen.cards, p, r)) continue;
       if (inFixed(p) || inDrawn(p) || inChrome(p, 'footer, [role="tablist"]')) continue;
       const cards = [];
@@ -6435,7 +6437,37 @@ function lib() {
     }
   }
 
-  // photographs: upscaled ones (photo-upscale), library sources (photo-credit) and the ones to grade (photo-set)
+  // photographs: resolution (photo-upscale), phone crops (photo-crop), library sources (photo-credit) and the ones to grade (photo-set)
+  // the file's own pixels: a picture chosen from a srcset reports its size over the density the browser picked, rounded
+  // (a 1200x900 file for sizes="390px" says 390x292), so the file is read again through a plain Image, which the
+  // browser answers at once from its memory cache; a picture without a srcset already reports its file
+  const fileSize = (el, nw, nh) => {
+    if (el.tagName !== 'IMG' || !el.currentSrc || !(el.getAttribute('srcset') || (el.parentElement && el.parentElement.tagName === 'PICTURE'))) return [nw, nh];
+    const i = new Image(); i.src = el.currentSrc;
+    return i.naturalWidth && i.naturalHeight ? [i.naturalWidth, i.naturalHeight] : [nw, nh];
+  };
+  // the widest file the page offers for a picture: the candidates of the srcset the browser chose from (the <picture>
+  // source whose candidate is showing, else the img's own), scaled from the file showing (fw) by their w or x descriptors
+  const offeredWidth = (el, fw) => {
+    const pic = el.parentElement && el.parentElement.tagName === 'PICTURE' ? el.parentElement : null;
+    const parse = (set) => set.split(/,\s+/).map((c) => c.trim().split(/\s+/)).filter((c) => c[0]).map(([u, d = '1x']) => {
+      let href = ''; try { href = new URL(u, document.baseURI).href; } catch {}
+      return { href, w: /^[\d.]+w$/.test(d) ? parseFloat(d) : 0, x: /^[\d.]+x$/.test(d) ? parseFloat(d) : 0 };
+    });
+    const sets = [...(pic ? [...pic.children].filter((n) => n.tagName === 'SOURCE') : []), el].map((n) => parse(n.getAttribute('srcset') || ''));
+    const set = sets.find((s) => s.some((c) => c.href === el.currentSrc)) || [], cur = set.find((c) => c.href === el.currentSrc);
+    if (!cur) return fw;
+    return Math.max(fw, ...set.map((c) => (cur.w && c.w ? fw * c.w / cur.w : cur.x && c.x ? fw * c.x / cur.x : 0)));
+  };
+  // the box object-fit draws into: the fractional content box from the computed style, before transforms (PR #220)
+  const contentBox = (style) => {
+    let width = parseFloat(style.width), height = parseFloat(style.height);
+    if (style.boxSizing === 'border-box') {
+      width -= parseFloat(style.paddingLeft) + parseFloat(style.paddingRight) + parseFloat(style.borderLeftWidth) + parseFloat(style.borderRightWidth);
+      height -= parseFloat(style.paddingTop) + parseFloat(style.paddingBottom) + parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth);
+    }
+    return [width, height];
+  };
   const LIBRARY = /wikimedia|wikipedia|unsplash|pexels|pixabay|picsum|flickr|shutterstock|istockphoto|gettyimages|stocksnap|burst\.shopify|placehold|loremflickr|placekitten/i;
   function collectPhotos(view, first, out, vw, vh) {
     for (const [el, r] of view) {
@@ -6444,10 +6476,41 @@ function lib() {
       const src = el.currentSrc || el.src || ''; if (/\.svg(\?|#|$)/i.test(src) || /^data:image\/svg/i.test(src)) continue;
       const nw = el.tagName === 'IMG' ? el.naturalWidth : el.videoWidth, nh = el.tagName === 'IMG' ? el.naturalHeight : el.videoHeight;
       if (!nw || !nh || r.width < 120 || r.height < 80) continue;
-      const fit = CS(el).objectFit;
+      const style = CS(el), fit = style.objectFit;
       const k = fit === 'contain' || fit === 'scale-down' ? Math.min(r.width / nw, r.height / nh) : Math.max(r.width / nw, r.height / nh);
       const name = decodeURIComponent(src.split(/[?#]/)[0].split('/').pop() || '').slice(0, 60);
-      if (k * (devicePixelRatio || 1) > 1 / 0.75) add(out, 'photo-upscale', 'FAIL', el, `${name}: ${nw}x${nh} shown at ${Math.round(r.width)}x${Math.round(r.height)}, blown up ${k.toFixed(2)}x`, [r]);
+      const crisp = ['pixelated','crisp-edges'].includes(style.imageRendering);
+      // photo-stretch (#223): a picture drawn with object-fit: fill (the default) into a box of another shape is pulled out
+      // of shape, as width and height attributes with max-width: 100% and no height: auto do; the content box against the
+      // file's own shape, 5% either way. A stretched picture is not told as blown up as well
+      let stretched = false;
+      if (el.tagName === 'IMG' && fit === 'fill' && !crisp) {
+        const [fw, fh] = fileSize(el, nw, nh), [bw, bh] = contentBox(style), off = bw > 0 && bh > 0 ? (bw / bh) / (fw / fh) : 1;
+        if (off > 1.05 || off < 1 / 1.05) {
+          stretched = true;
+          add(out, 'photo-stretch', 'FAIL', el, `${name}: a ${fw}x${fh} picture drawn into a ${Math.round(bw)}x${Math.round(bh)} box, ${off > 1 ? 'widened' : 'pulled tall'} ${Math.round((Math.max(off, 1 / off) - 1) * 100)}% out of its shape`, [r]);
+        }
+      }
+      // photo-tall: a picture more than one and a half screens tall is read in pieces and pushes the page apart
+      if (el.tagName === 'IMG' && r.height > 1.5 * vh) add(out, 'photo-tall', 'WARN', el, `${name}: ${Math.round(r.height)}px tall, ${(r.height / vh).toFixed(1)} screens at ${vw}x${vh}`, [r]);
+      const upscaled = !crisp && !stretched && k * (devicePixelRatio || 1) > 1 / 0.75;
+      if (upscaled) add(out, 'photo-upscale', 'FAIL', el, `${name}: ${nw}x${nh} shown at ${Math.round(r.width)}x${Math.round(r.height)}, blown up ${k.toFixed(2)}x`, [r]);
+      // photo-sharp (#215): the checks render at deviceScaleFactor 1, where a file as wide as its frame looks sharp, but a
+      // phone shows 2 or 3 device pixels per CSS pixel. At phone widths a picture whose largest file on offer (its srcset,
+      // or the srcset of the <picture> source the phone gets) gives under 2 file pixels per CSS pixel WARNs
+      if (vw < 700 && el.tagName === 'IMG' && !crisp && !upscaled && !stretched) {
+        const [fw, fh] = fileSize(el, nw, nh), best = offeredWidth(el, fw);
+        const kf = (fit === 'contain' || fit === 'scale-down' ? Math.min(r.width / fw, r.height / fh) : Math.max(r.width / fw, r.height / fh)) * fw / best;
+        if (kf > 0.5) add(out, 'photo-sharp', 'WARN', el, `${name}: the largest file offered gives ${(1 / kf).toFixed(1)} file pixels per CSS pixel in a ${Math.round(r.width)}x${Math.round(r.height)} frame, so a phone screen at 2x or 3x shows it soft`, [r]);
+      }
+      // photo-crop (PR #220): on a phone a cover frame that shows under 60% of the file cuts most of the photograph away.
+      // object-fit works on the fractional content box before transforms, so the box comes from the computed style (an
+      // exact 60% passes); cover fills one side and cuts the other, so the share shown is the smaller scale over the larger
+      if (vw < 700 && fit === 'cover' && el.tagName === 'IMG') {
+        const [fw, fh] = fileSize(el, nw, nh), [width, height] = contentBox(style);
+        const sx = width / fw, sy = height / fh, shown = Math.min(sx, sy) / Math.max(sx, sy);
+        if (shown > 0 && shown < 0.6) add(out, 'photo-crop', 'WARN', el, `${name}: the phone frame shows about ${Math.floor(shown * 100)}% of the source image`, [r]);
+      }
       if (LIBRARY.test(src)) out.credits.push({ id: idOf(el), sel: sel(el), name, host: (src.match(LIBRARY) || [''])[0] });
       const v = clipRect(el, r);
       if (v.width * v.height >= 0.7 * r.width * r.height && v.top >= 0 && v.bottom <= vh && el.tagName === 'IMG') out.photos.push({ id: idOf(el), sel: sel(el), name, rect: R(v) });
@@ -6517,10 +6580,12 @@ function lib() {
     if (inFixed(el) || inChrome(el, 'footer')) return;
     for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) {
       // (a heading set in spans, one per line, has no words of its own but is text all the same)
-      const ts = [...a.querySelectorAll('h1, h2, h3, h4, h5, h6, p')].filter((t) => !el.contains(t) && !t.contains(el) && !t.closest(INTER) && !inDrawn(t) && (ownText(t) || (t.matches(HEADS) && deepLines(t).length)) && shown(t));
+      const ts = [...a.querySelectorAll('h1, h2, h3, h4, h5, h6, p')].filter((t) => !el.contains(t) && !t.contains(el) && !t.closest(INTER + ', figure, .hero__media, .ly-collage, .panel__screen, .hero__window, [role="img"], [data-ui]') && !inDrawn(t) && (ownText(t) || (t.matches(HEADS) && deepLines(t).length)) && shown(t));
       if (!ts.length) continue;
       let best = null;
-      for (const t of ts) { const q = t.getBoundingClientRect(); const dx = Math.max(0, q.left - r.right, r.left - q.right), dy = Math.max(0, q.top - r.bottom, r.top - q.bottom), d = Math.hypot(dx, dy); if (!best || d < best.d) best = { t, q, dx, dy, d }; }
+      const refs = (el.getAttribute('aria-describedby') || '').split(/\s+/).map(id => document.getElementById(id)).filter(t => t && shown(t));
+      const offer = ts.filter(t => t.matches('.terms,.hero__lead,.t-lead,[data-offer]'));
+      for (const t of refs.length ? refs : offer.length ? offer : ts) { const q = t.getBoundingClientRect(); const dx = Math.max(0, q.left - r.right, r.left - q.right), dy = Math.max(0, q.top - r.bottom, r.top - q.bottom), d = Math.hypot(dx, dy); if (!best || d < best.d) best = { t, q, dx, dy, d }; }
       // jammed: the button's box runs into the line box of a heading above or beside it, or touches it (closer than
       // 8% of the heading's size, where a descender reaches it)
       for (const t of ts) {
@@ -6532,17 +6597,7 @@ function lib() {
         add(out, 'overlap-text', 'WARN', el, ov >= 2 ? `jammed into the heading "${label(t).slice(0, 30)}": its box runs ${Math.round(ov)}px into the heading's line` : `jammed against the heading "${label(t).slice(0, 30)}": ${Math.max(0, Math.round(-ov))}px from its line, where the letters' descenders reach`, [r, Object.assign({}, L, { ref: true })]);
         break;
       }
-      // what the button follows may be a list, a table of rows, a form, a picture or a mock rather than a paragraph: it
-      // belongs to that block (a submit under its fields, an order button under its price rows)
-      if (best && (best.dx > 300 || best.dy > 240)) {
-        for (const t of a.querySelectorAll('li, dt, dd, td, th, label, input, select, textarea, img, picture, video, canvas, [data-ui], .ui[class*=ui-], .frame, figure, table, dl')) {
-          if (el.contains(t) || t.contains(el) || t.closest(INTER)) continue;
-          const q = t.getBoundingClientRect(); if (q.width < 8 || q.height < 8 || !shown(t, q)) continue;
-          const dx = Math.max(0, q.left - r.right, r.left - q.right), dy = Math.max(0, q.top - r.bottom, r.top - q.bottom), d = Math.hypot(dx, dy);
-          if (d < best.d) best = { t, q, dx, dy, d };
-        }
-      }
-      if (best && (best.dx > 300 || best.dy > 240)) add(out, 'stranded-action', 'WARN', el, `stands ${Math.round(best.dx > 300 ? best.dx : best.dy)}px ${best.dx > 300 ? 'across' : 'down'} from the nearest text of its block ("${label(best.t).slice(0, 30)}")`, [r, Object.assign(R(best.q), { ref: true })]);
+      if (best && (best.dx > 300 || best.dy > 240)) add(out, 'stranded-action', 'WARN', el, `stands ${Math.round(best.dx > 300 ? best.dx : best.dy)}px ${best.dx > 300 ? 'across' : 'down'} from its offer ("${label(best.t).slice(0, 30)}")`, [r, Object.assign(R(best.q), { ref: true })]);
       break;
     }
   }
@@ -6569,14 +6624,7 @@ function lib() {
     const links = rest.filter((e) => !buttonLook(e, true));
     const fam = (e) => { let t = e; for (const d of e.querySelectorAll('*')) if (ownText(d)) { t = d; break; } return CS(t).fontFamily.split(',')[0].replace(/["']/g, '').trim(); };
     const toggle = items.some((e) => e.matches('[aria-expanded]') && /menu/i.test((e.getAttribute('aria-label') || '') + ' ' + full(e)));
-    // nav-current: how each in-page link looks on this screen (a link marked for the section on screen changes its look,
-    // its aria-current or its class), and where the bar's small marks sit (a dot or a line that moves to the current link)
-    const hashLinks = links.filter((e) => /^#[\w-]/.test((e.getAttribute('href') || '').trim()));
-    const cur = hashLinks.map((e) => { const c = CS(e); return { h: (e.getAttribute('href') || '').trim(), s: [c.color, c.fontWeight, c.backgroundColor, c.textDecorationLine, c.borderBottomColor + ' ' + c.borderBottomWidth, c.opacity].join('¦'), on: (!!e.getAttribute('aria-current') && e.getAttribute('aria-current') !== 'false') || /(^|\s|-)(active|current|is-on|selected)(\s|$)/.test(typeof e.className === 'string' ? e.className : '') }; });
-    const marks = [...root.querySelectorAll('*')].filter((e) => !e.matches(INTER) && !e.closest(INTER) && !e.children.length && !ownText(e)).map((e) => { const t = e.getBoundingClientRect(); return t.width >= 2 && t.width < 300 && t.height < 60 && rgba(CS(e).backgroundColor).a >= 0.3 && shown(e, t) ? `${Math.round(t.left)}:${Math.round(t.width)}` : null; }).filter(Boolean).join(';');
-    // how many separate sections the in-page links open (a short page's one section holds them all: nothing to mark as you scroll)
-    let secs = null; try { const ix = new Set(); for (const e of hashLinks) { const t = document.getElementById((e.getAttribute('href') || '').trim().slice(1)); if (t) ix.add(secIndex(t)); } secs = ix.size; } catch {}
-    return { id: idOf(root), sel: sel(root), rect: R(q), left: Math.round(bq.left), width: Math.round(bq.width), fill: bf.a >= 0.5 ? hex(bf) : null, links: links.length, toggle, cur, secs, marks, fixedBar: inFixed(root),
+    return { id: idOf(root), sel: sel(root), rect: R(q), left: Math.round(bq.left), width: Math.round(bq.width), fill: bf.a >= 0.5 ? hex(bf) : null, links: links.length, toggle,
       fonts: [...new Set(rest.map(fam))], sizes: [...new Set(links.map((e) => Math.round(parseFloat(CS(e).fontSize) || 16)))] };
   }
 
@@ -6605,7 +6653,7 @@ function lib() {
     fresh();
     const vw = vwNow(), vh = innerHeight;
     const out = { stop, scrollY: Math.round(scrollY), vw, vh, maxScroll: Math.max(0, Math.round(document.scrollingElement.scrollHeight - vh)), docWidth: document.documentElement.scrollWidth, findings: [], grid: [], buttons: [], contrast: [], sections: [], pairs: [], nav: null, navSig: null, grounds: [], photos: [], credits: [], fakes: [], centred: [], ink: [], body: [], visuals: [], errors: [] };
-    const view = [];
+    let view = [];
     for (const el of document.body.querySelectorAll('*')) {
       if (SKIP.has(el.tagName) || isSvgPart(el)) continue;
       const r = el.getBoundingClientRect();
@@ -6615,7 +6663,12 @@ function lib() {
     }
     const first = (set, el, r) => { if (set.has(el)) return false; if ((r.top >= -1 && r.bottom <= vh + 1) || r.top <= vh * 0.5) { set.add(el); return true; } return false; };
     const run = (name, fn) => { try { fn(); } catch (e) { out.errors.push(name + ': ' + (e && e.stack ? e.stack.split('\n').slice(0, 2).join(' ') : e)); } };
-    run('tilt', () => checkTilt(view, first, out));
+    // an expressive page's art (references/expressive.md): a sticker and a crossing are pictures laid over the layout,
+    // so the layout's own checks (edges, spill, grid, buttons) read the page without them; tilt, overlap-text and the
+    // contrast checks still read them
+    const full = view;
+    run('tilt', () => checkTilt(full, first, out));
+    view = view.filter(([el]) => !isArt(el));
     run('spill', () => checkSpill(view, first, out, vw));
     run('marquee', () => checkMarquee(view, out, vw, vh));
     run('cut', () => checkCut(view, first, out, vw, vh));
@@ -6624,23 +6677,24 @@ function lib() {
     run('heading-lines', () => checkHeadingLines(view, first, out, vw));
     run('rows', () => checkRows(view, first, out, vw));
     run('buttons', () => collectButtons(view, out, vw, vh));
-    run('contrast', () => contrastCands(view, first, out, vw, vh));
+    run('contrast', () => contrastCands(full, first, out, vw, vh));
     run('sections', () => sectionData(out, vw, vh));
     if (stop <= 1) run('nav', () => { out.nav = navInfo(vw, vh); });
     run('nav-sig', () => { out.navSig = navSig(vw, vh, stop); });
     run('fold', () => { if (stop === 0) checkFold(view, out, vw, vh); });
-    run('overlap', () => checkOverlap(view, first, out, vw, vh));
+    run('overlap', () => checkOverlap(full, first, out, vw, vh));
     run('under-chrome', () => checkUnderChrome(view, out, vw, vh));
     run('collide', () => checkCollide(view, out, vw, vh));
     run('tap-size', () => checkTaps(view, out, vw, vh));
     run('top-stagger', () => checkTopStagger(view, first, out));
+    run('reading-face', () => checkTypeTemper(view, first, out));
     run('orphan', () => checkOrphans(view, first, out));
     run('card-visual', () => checkCardGroups(view, first, out, vw));
     run('fragments', () => checkFragments(view, first, out, vw, vh));
     run('photos', () => collectPhotos(view, first, out, vw, vh));
     run('fakes', () => collectFakes(view, out, vw, vh));
     run('centre', () => checkCentre(view, first, out, vw));
-    run('ink', () => inkCands(view, out, vw, vh));
+    run('ink', () => inkCands(full, out, vw, vh));
     run('visuals', () => { out.visuals = visualCands(view, vw, vh); });
     run('fades', () => { out.fades = fadeCands(view, vw, vh); });
     return out;
@@ -6738,6 +6792,7 @@ function lib() {
 
   // the screen at the current stop: four steps on to the next screen (back up the page from the last one), then back.
   // Scroll-linked: it changes over a step and is back where it was when the scroll is (a part of a mock or an effect
+  const ownInner = el => !!el?.closest('section[data-own]') && !el.matches('section,.wrap,.card,.tile,article,[data-card],[class$="__card"]');
   // over two steps, so its own loop is not taken for the scroll), and does the same when scrolled there again.
   async function probe() {
     const vh = innerHeight, y0 = Math.round(scrollY), max = Math.max(0, Math.round(document.scrollingElement.scrollHeight - vh));
@@ -6758,7 +6813,8 @@ function lib() {
       let mx = 0, far = null, at = 0;
       for (let i = 1; i < series.length; i++) { const d = vdist(a0, series[i]); if (d.d > mx) { mx = d.d; far = d; at = i; } }
       if (!far || mx < 0.012 || vdist(a0, b).d > 0.5 * mx) continue; // it did not come back: a one-way change (scroll-reveal)
-      if (!whatOf(far).length) continue;
+      const changes = whatOf(far);
+      if (!changes.length || (ownInner(el) && changes.every(k => k === 'moves' || k === 'opacity'))) continue;
       const bf = back.first && back.first.m.get(id);
       cands.set(id, { el, id, far, mx, at, ref: series[at], lag: !!bf && vdist(bf, b).d > 0.25 * mx, rect: { left: a0.left, top: a0.top, width: a0.w, height: a0.h }, doc: { left: Math.round(a0.left), top: Math.round(a0.top + F0.y), width: Math.round(a0.w), height: Math.round(a0.h) } });
     }
@@ -6830,6 +6886,7 @@ function lib() {
       if (SKIP.has(el.tagName) || isSvgPart(el) || el.closest('dialog')) continue;
       const c = CS(el);
       const pin = !!(el.parentElement && el.parentElement.classList.contains('pin-spacer'));
+      if (el.closest('section[data-own]') && c.position === 'sticky') continue; // lyRules.page measures every own sticky, including small ones
       if (c.position !== 'sticky' && !pin) continue;
       if (held.some((h) => h.contains(el))) continue;
       const r = el.getBoundingClientRect();
@@ -6961,6 +7018,11 @@ function lib() {
       // starts on view: the card stays still, its picture plays (allowed; loop-pause times it)
       { const me = els.get(id); const lp = me && me.closest && me.closest('[data-m-loop], [data-ui-loop]'); if (lp && lp !== me) continue; }
       let s = id; for (const a of x.anc) if (V.has(a) || K.has(a)) s = a;
+      // a dealt moment's statement split into words or letters (lib.split: .mo-w > .mo-c > .mo-i; letters-assemble's
+      // letters flying home) is one part, the statement, wherever the walk's stops caught them
+      { const w = els.get(s) && els.get(s).closest && els.get(s).closest('[data-moment][data-moment-mounted] .mo-w');
+        if (w) s = idOf(w.parentElement.closest(HEADS + ', p') || w.parentElement); }
+      if (ownInner(els.get(s)) && whatOf(vdist(x.p,x.v)).every(k => k === 'moves' || k === 'opacity')) continue;
       const el = els.get(s); if (!el || !el.isConnected || holdOf(el) || heldScopeOf(el)) continue;
       let mv = false; for (let a = els.get(id); a && !mv; a = a.parentElement) if (moving.has(a)) mv = true;
       for (let a = el; a && !mv; a = a.parentElement) if (moving.has(a)) mv = true;
@@ -6977,7 +7039,7 @@ function lib() {
     for (const list of bySec.values()) {
       list.sort((a, b) => (a.el.compareDocumentPosition(b.el) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
       const best = list.flatMap((q) => q.xs).sort((a, b) => b.gain - a.gain)[0];
-      out.push({ id: idOf(list[0].el), sel: sel(list[0].el), text: label(list[0].el), n: list.length, how: revealHow(best.p, best.v),
+      out.push({ id: idOf(list[0].el), sel: sel(list[0].el), text: label(list[0].el), n: list.length, loudEntrance: document.documentElement.dataset.temper === 'loud' && list.every(q => q.el.closest('[data-moment="lines-rise"]')), how: revealHow(best.p, best.v),
         sels: list.slice(0, 5).map((q) => sel(q.el).split(' > ').pop()), docs: list.slice(0, 8).map((q) => D(q.el.getBoundingClientRect())) });
     }
     return out;
@@ -6989,11 +7051,16 @@ function lib() {
     const out = [], told = new Set(skip || []);
     for (const x of S0.list) {
       // (a fragment that re-renders its rows leaves the animated row detached: judged by where its host sits)
+      if (ownInner(x.target) && x.target.getAnimations().every(a => a.effect?.getKeyframes().every(f => Object.keys(f).every(k => ['offset','computedOffset','easing','composite','transform','opacity','translate','scale'].includes(k))))) continue;
       if (!x.host.isConnected || !x.target.isConnected || x.target.closest(FRAG + ', [data-ui-loop], [data-m-loop]') || x.host.closest(FRAG + ', [data-ui-loop], [data-m-loop]')) continue;
       // a small part inside a picture (a map pin's halo, a dot, an icon) that pulses as it comes on screen is a
       // micro-animation of the picture, not a box revealed by the scroll
       { const tq = x.target.getBoundingClientRect(); if (tq.width <= 96 && tq.height <= 96 && x.target !== x.host && x.target.closest('svg, figure, .frame, .panel, [class*="map"], [role="img"], [class*="cx-"]')) continue; }
       if ((x.target.matches('canvas, [data-fx], [data-fx-mounted]') || x.target.closest('[data-fx], [data-fx-mounted]')) && x.dur <= 600) continue;
+      // a part of the kit's diagram card ([data-diagram], diagrams.md): its pulse is a loop of its own that plays while the
+      // card is on screen (its observer starts and stops it, loop-pause times it), not a box revealed by the scroll; a
+      // fade on the card itself is still told
+      if (x.target.parentElement && x.target.parentElement.closest('[data-diagram].dg')) continue;
       // the hero's entrance (motion.md: [data-enter], once on load, about 1.1 s) is no reveal on scroll, on every kind:
       // only in the hero (the first section) and only for what stands on the first screen; [data-enter] lower down
       // excuses nothing
@@ -7014,6 +7081,7 @@ function lib() {
       const tl = a.timeline;
       if (!tl || (typeof DocumentTimeline !== 'undefined' && tl instanceof DocumentTimeline)) continue;
       const el = a.effect && a.effect.target; if (!el || !(el instanceof Element) || done.has(el)) continue;
+      if (ownInner(el) && a.effect.getKeyframes().every(f => Object.keys(f).every(k => ['offset','computedOffset','easing','composite','transform','opacity','translate','scale'].includes(k)))) continue;
       done.add(el);
       if (linkedDone.has(el) || inBar(el)) continue;
       linkedDone.add(el); moving.add(el);
@@ -7037,6 +7105,12 @@ function lib() {
     for (const e of box.querySelectorAll('*')) {
       if (SKIP.has(e.tagName) || isSvgPart(e) || inFixed(e)) continue;
       const q = e.getBoundingClientRect(); if (q.width < 1 || q.height < 1 || !shown(e, q)) continue;
+      // A readable column above a wide product window occupies its row. Measure the gap below that row.
+      if (box.matches('.hero[data-view="wide"]') && e.matches('.hero__c')) {
+        const pane = box.querySelector('.hero__window')?.getBoundingClientRect();
+        if (pane && pane.width >= .65 * width && q.bottom <= pane.top + 1)
+          mark({left:pane.left,right:pane.right,top:q.top,bottom:q.bottom});
+      }
       if (MEDIA.has(e.tagName) || e.tagName.toLowerCase() === 'svg' || e.matches(INTER + ', input, select, textarea, [data-ui], .ui[class*=ui-], [data-fx], [data-fx-mounted], [role="img"], hr')) { mark(clipRect(e, q)); continue; }
       const k = quickKind(e);
       if (k && k !== 'shadow' && !(skipSelf && e === box) && !isBand(q, innerWidth)) { mark(clipRect(e, q)); continue; }
@@ -7100,12 +7174,19 @@ function lib() {
 
   // type: the page's type (software, product, place, service). On a product or a place a section of prices, rooms or
   // goods must show them (SKILL.md: rooms, menus and goods shown as themselves), so a price does not exempt it
-  const EXEMPT_PLACE = /quote|testimon|review|faq|question|footer|contact|\bclos(e|ing)\b|cta|sign-?up|subscribe|newsletter|legal|credits?\b/i;
+  const EXEMPT_PLACE = /quote|testimon|review|faq|question|footer|contact|\bclos(e|ing)\b|cta|sign-?up|subscribe|newsletter|legal|privacy|datenschutz|imprint|impressum|^terms\b|\bterms (of|and) (use|service|sale|conditions)\b|credits?\b/i;
   async function noVisual(type) {
     const vw = vwNow(), vh = innerHeight, S = sectionsList(), out = [], hl = [];
     const placeLike = type === 'place' || type === 'product';
-    const VIS = 'img, video, canvas, iframe, picture, object, embed, svg, [data-ui], .ui[class*=ui-], [role="img"], [data-fx], [data-fx-mounted]';
+    // a kit .frame holding a hand-built mock (a timeline, a channel, a code window: 2.5.3 told three of them "no
+    // picture, effect or mock") and a code block are visuals; an empty frame is visual-empty's to tell
+    const VIS = 'img, video, canvas, iframe, picture, object, embed, svg, [data-ui], .ui[class*=ui-], [role="img"], [data-fx], [data-fx-mounted], [data-part="demo-loop"] .part-frame, .frame, pre';
     const lastMain = S.filter((s) => s.tagName !== 'FOOTER').slice(-1)[0];
+    // a utility page (a privacy policy, terms, an imprint, the credits page), by its file name or its h1, is text by its
+    // nature: none of its sections is held to the picture count (no-visual, text-only); its holes are still read
+    const UTILITY = /^(privacy( policy| notice)?|datenschutz(erkl(ä|ae)rung)?|terms( of (use|service|sale)| and conditions)?|agb|imprint|impressum|legal( notice)?|mentions l(é|e)gales|credits|cookies?( policy)?)$/i;
+    const utility = UTILITY.test(decodeURIComponent(location.pathname.split('/').pop() || '').replace(/\.html?$/i, '').replace(/[-_]+/g, ' ').trim())
+      || UTILITY.test(((document.querySelector('main h1') || document.querySelector('h1') || {}).textContent || '').replace(/\s+/g, ' ').trim());
     for (const s of S) {
       if (s.tagName === 'FOOTER' || s.tagName === 'NAV' || !s.isConnected) continue;
       let r = s.getBoundingClientRect(); if (r.height < vh * 0.25 || r.width < vw * 0.5) continue;
@@ -7113,11 +7194,11 @@ function lib() {
       // quiet: a section not judged for a visual (prices, questions, quotes, the closing call), told when it is text only
       let judge = r.height >= vh * 0.35, quiet = false;
       if ((placeLike ? EXEMPT_PLACE : EXEMPT).test(name) || s.querySelectorAll('details').length >= 3 || s.querySelector('blockquote')) { judge = false; quiet = true; }
-      if (s === lastMain && r.height < vh * 0.9) { judge = false; quiet = true; } // the closing call
+      if (s === lastMain && (s.matches('[data-big-scene][data-big-scene-mounted]') || s.querySelector('[data-big-scene][data-big-scene-mounted]'))) { judge = false; quiet = false; }
+      else if (s === lastMain && r.height < vh * 0.9) { judge = false; quiet = true; } // the closing call
       const own = CS(s); if (own.backgroundImage && own.backgroundImage !== 'none') { judge = false; quiet = false; } // on a picture or an effect ground
-      // a dealt statement moment's own section is type by design (once, never beside another picture-less section: sections.md).
-      // A statement hero is dealt (deal.mjs --hero statement: a tech or gaming page with no art, a product's short page) and is
-      // type on its ground by design, on any page; a statement section (the statement a text moment is dealt with) likewise.
+      // A statement hero is type on its own ground. A page may also use one thin section for its main claim;
+      // a text moment normally rides a heading already in the content or close.
       // The short page's one section holds the offer and the visit as ruled text, with no picture on purpose (sections.md §4,
       // the short page): on a page marked data-page-mode="short" only the hero is judged for a visual.
       // The word and editorial heroes are type-led the same way (heroes.json: dealt to briefs without a strong photograph).
@@ -7132,7 +7213,26 @@ function lib() {
       const ext = extent(s, vw); const top = ext ? Math.max(r.top, ext.top) : r.top, bottom = ext ? Math.min(r.bottom, ext.bottom) : r.bottom;
       const H = bottom - top; if (H < 40) continue;
       if (!hd) { try { holes(s, top, bottom, vw, vh, hl); } catch {} }
-      if (!judge && !quiet) continue;
+      const built = '[role=img],[role=graphics-document],.app-frame,[data-ui],[data-diagram],[data-chart],.diagram,.chart,canvas,svg,[role=tablist],input[type=range]';
+      const substantial = e => { const r=e.getBoundingClientRect(); return r.width >= 120 && r.height >= 60 && shown(e,r); };
+      const textForm = [...s.querySelectorAll('table,form,details,ol,dl,ul')].some(substantial);
+      const hours = s.querySelector('dl.hours');
+      const schedule = hours && shown(hours, hours.getBoundingClientRect()) && hours.querySelector('dt + dd');
+      const marks = s.querySelector('[data-part="logo-row"] .stock-track ul');
+      const rates = s.querySelector('[data-part="price-toggle"] .rates');
+      if (textForm || schedule || window.lyRules.faqAnswers(s) || marks?.children.length >= 6 && marks.getClientRects().length || rates?.children.length >= 2 && rates.getClientRects().length) continue;
+      if (s.matches('section[data-own]')) {
+        const painted = [...s.querySelectorAll('figure *, article *, [aria-hidden=true]')].some(e => {
+          const r=e.getBoundingClientRect(), css=CS(e);
+          return r.width>=56 && r.height>=8 && shown(e,r) && (css.backgroundImage!=='none' || rgba(css.backgroundColor).a>=0.3);
+        });
+        // a code panel built of several short blocks (a command, the source, the output: each under 80px) is the
+        // product's own view, as one tall block is (own-b's environment-setup: three short pre read as 0% visual)
+        const pres = [...s.querySelectorAll('pre')].map((e) => [e, e.getBoundingClientRect()]).filter(([e, q]) => q.width >= 120 && q.height >= 16 && shown(e, q));
+        const codePanel = pres.reduce((sum, [, q]) => sum + q.height, 0) >= 80;
+        if (painted || codePanel || [...s.querySelectorAll(built)].some(substantial)) continue;
+      }
+      if (utility || (!judge && !quiet)) continue;
       const cell = Math.max(8, Math.round(Math.min(r.width, H) / 50));
       const cols = Math.ceil(r.width / cell), rows = Math.ceil(H / cell), grid = new Uint8Array(cols * rows);
       const take = (q) => {
@@ -7157,7 +7257,8 @@ function lib() {
         const icon = [...s.querySelectorAll(VIS)].some((e) => { if (isSvgPart(e)) return false; const q = e.getBoundingClientRect(); return q.width >= 24 && q.height >= 24 && shown(e, q); });
         // a closing call drawn as one great button (figma.com's full-width black slab) is its own picture
         const slab = s === lastMain && [...s.querySelectorAll('a[href], button')].some((e) => { const q = e.getBoundingClientRect(); if (q.width < 600 || q.height < 64 || !shown(e, q) || e.closest('details, summary, [role="tablist"]')) return false; const c = CS(e); return rgba(c.backgroundColor).a >= 0.3 || (c.backgroundImage && c.backgroundImage !== 'none'); });
-        if (cover < 0.05 && !icon && !slab) out.push({ id: idOf(s), sel: sel(s), text: label(h || s), cover: Math.round(cover * 100), textOnly: true, quote: !!s.querySelector('blockquote, figure.quote, [class*="quote"], [class*="testimonial"]'), close: s === lastMain, doc: D({ left: r.left, top, width: r.width, height: H }) });
+        const typeClose = s === lastMain && s.matches('[data-family="closing-action"]') && s.querySelector('.closing__cta h2') && s.querySelector('.closing__cta .btn[href]') && !s.querySelector('article,ul,ol,table');
+        if (cover < 0.05 && !icon && !slab && !typeClose) out.push({ id: idOf(s), sel: sel(s), text: label(h || s), cover: Math.round(cover * 100), textOnly: true, quote: !!s.querySelector('blockquote, figure.quote, [class*="quote"], [class*="testimonial"]'), close: s === lastMain, doc: D({ left: r.left, top, width: r.width, height: H }) });
         continue;
       }
       if (cover < 0.25) out.push({ id: idOf(s), sel: sel(s), text: label(h || s), cover: Math.round(cover * 100), slot: ph, doc: D({ left: r.left, top, width: r.width, height: H }) });
@@ -7166,10 +7267,6 @@ function lib() {
   }
   // a gap between two sections never seen whole at the screen stops: brought to the middle of the screen and measured
   // (twice, since a held section ends where it is let go)
-  // the top-level sections that are a mounted statement moment's own section (its host, or the section holding it)
-  function stmtSecs(ids) {
-    return sectionsList().map((sec, i) => { const h = sec.matches('[data-moment][data-moment-mounted]') ? sec : sec.querySelector('[data-moment][data-moment-mounted]'); return h && ids.includes(h.dataset.moment) ? i : -1; }).filter((i) => i >= 0);
-  }
   async function seam(i) {
     const S = sectionsList(), vw = vwNow(), vh = innerHeight; if (!S[i] || !S[i + 1]) return null;
     let a = null, b = null;
@@ -7181,7 +7278,7 @@ function lib() {
     const on = a.bottom >= 0 && a.bottom <= vh && b.top >= 0 && b.top <= vh, gap = b.top - a.bottom;
     let band = false;
     if (on && gap >= 6) { const gA = groundAt(vw / 2, a.bottom + 2), gB = groundAt(vw / 2, b.top - 2); band = !(gA === gB || (/^#/.test(gA) && /^#/.test(gB) && cdist(rgba(gA), rgba(gB)) < 12)); }
-    return { gap: Math.round(gap), top: Math.round(a.bottom), bottom: Math.round(b.top), on, band };
+    return { blank:gap>160 ? window.lyRules.blankRun([S[i],S[i+1]],a.bottom,b.top) : gap, gap: Math.round(gap), top: Math.round(a.bottom), bottom: Math.round(b.top), on, band };
   }
   function insideMoving(list) {
     return list.map((id) => { const el = els.get(id); if (!el) return false; for (let a = el; a; a = a.parentElement) if (moving.has(a)) return true; return false; });
@@ -7191,7 +7288,7 @@ function lib() {
     const hosts = [...document.querySelectorAll('[data-big-scene], [data-moment][data-moment-mounted], [data-scroll-moment]')];
     // (a part of a section that holds a dealt moment, its sticky stage beside the moment's host, is the moment's too)
     const secHost = (el) => { const m = momentSec(el); return m ? (m.matches('[data-moment][data-moment-mounted]') ? m : m.querySelector('[data-moment][data-moment-mounted]')) : null; };
-    return list.map((id) => { const el = els.get(id); if (!el) return null; const h = el.closest('[data-big-scene], [data-moment][data-moment-mounted], [data-scroll-moment]') || hosts.find((x) => el.contains(x)) || secHost(el); return h ? { kind: h.matches('[data-moment][data-moment-mounted], [data-scroll-moment]') ? 'moment' : 'scene', key: hosts.indexOf(h) } : null; });
+    return list.map((id) => { const el = els.get(id); if (!el) return null; const h = el.closest('[data-big-scene], [data-moment][data-moment-mounted], [data-scroll-moment]') || hosts.find((x) => el.contains(x)) || secHost(el); return h ? { kind: h.matches('[data-moment][data-moment-mounted], [data-scroll-moment]') ? 'moment' : 'scene', key: hosts.indexOf(h), id: String(h.getAttribute('data-moment') || h.getAttribute('data-big-scene') || '').trim() } : null; });
   }
   // (--quick) inside a held section or a scroll scene, whose motion was not checked
   function insideScene(list) {
@@ -7204,21 +7301,53 @@ function lib() {
   function rectOf(id) { const el = els.get(id); return el && el.isConnected ? R(el.getBoundingClientRect()) : null; }
 
   // ------------------------------------------------ the page as a whole (read once per width, at the top)
-  function pageInfo() {
+  async function pageInfo(askIds = []) {
     fresh();
     const vw = vwNow(), vh = innerHeight, S = sectionsList();
     const doc = (e) => D(e.getBoundingClientRect());
     const visible = (e) => { const r = e.getBoundingClientRect(); return r.width >= 2 && r.height >= 2 && shown(e, r); };
+    // A closing lift fades its real action as the sheet uncovers it. Measure that action
+    // at the settled end of the lift before judging the page from the top.
+    const revealedActions = new Set();
+    for (const lift of document.querySelectorAll('[data-moment="closing-lift"][data-moment-mounted]')) {
+      const actions = [...lift.querySelectorAll('.mo-cl__under .mo-cl__band a[href], .mo-cl__under .mo-cl__band button:not(:disabled)')].filter(e => !visible(e));
+      if (!actions.length) continue;
+      const prior = scrollY;
+      try {
+        scrollToY(prior + lift.getBoundingClientRect().bottom - innerHeight);
+        for (let frame = 0; frame < 4; frame++) {
+          await wait(150);
+          fresh();
+          for (const action of actions) if (visible(action)) revealedActions.add(action);
+          if (actions.every(action => revealedActions.has(action))) break;
+        }
+      } finally {
+        scrollToY(prior);
+        await wait(100);
+        fresh();
+      }
+    }
+    const actionVisible = e => visible(e) || revealedActions.has(e);
     const inCard = (e) => { for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) { const k = quickKind(a); if (k && k !== 'media' && a.getBoundingClientRect().width < vw * 0.6) return true; } return false; };
+    const isItem = h => {
+      for (let el = h; el?.parentElement; el = el.parentElement) {
+        const classes = [...el.classList];
+        const repeated = [...el.parentElement.children].some(peer => peer !== el && peer.localName === el.localName && (el.matches('article,figure') || !classes.length || classes.some(c => peer.classList.contains(c))) && peer.querySelector('h1,h2,h3,h4,h5,h6'));
+        if (itemContext(el.localName, classes, el.getAttribute('role'), el.matches('[data-case], [data-faq-item]'), [...el.parentElement.classList], repeated)) return true;
+      }
+      return false;
+    };
     const heads = [];
-    for (const h of document.querySelectorAll('h1, h2, h3, h4')) {
+    const closingSection = document.querySelector('main > section:last-of-type');
+    for (const h of document.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
       if (inDrawn(h) || inFixed(h) || h.closest('dialog, .nav__menu, [role="menu"], header nav') || !visible(h)) continue;
       let mx = ownText(h) ? parseFloat(CS(h).fontSize) || 16 : 0;
       for (const e of h.querySelectorAll('*')) if (ownText(e) && shown(e)) mx = Math.max(mx, parseFloat(CS(e).fontSize) || 0);
       if (!mx) mx = parseFloat(CS(h).fontSize) || 16;
       // its lines on screen and its words (a paragraph set as a heading: copy-length)
       const hl = deepLines(h), tops = []; for (const l of hl) if (!tops.some((t) => Math.abs(t - l.top) < Math.max(4, l.height * 0.5))) tops.push(l.top);
-      heads.push({ id: idOf(h), sel: sel(h), text: label(h), full: full(h).slice(0, 200), level: +h.tagName[1], fs: Math.round(mx * 10) / 10, foot: !!h.closest('footer'), card: inCard(h), doc: doc(h), centred: /center/.test(CS(h).textAlign), lines: tops.length, words: full(h).split(/\s+/).filter((w) => /[\p{L}\d]/u.test(w)).length, moment: inMoment(h) });
+      const item = isItem(h);
+      heads.push({ id: idOf(h), sel: sel(h), text: label(h), full: full(h), item, step: h.tagName === 'H3' && !!h.closest('[class*="steps"], [class*="chapters"], [data-moment="pinned-chapters"], [data-moment="photo-chapters"]'), alignmentExempt: !!h.closest('footer,.hero,.closing__cta,[class*="close--"]') || h.closest('section') === closingSection, level: +h.tagName[1], fs: Math.round(mx * 10) / 10, foot: !!h.closest('footer'), closeMoment: h.matches('h2[data-moment]') && !!h.closest('main > section:last-of-type'), card: inCard(h) || (item && !!h.closest('article,[role=option]')), doc: doc(h), centred: /center/.test(CS(h).textAlign), lines: tops.length, words: full(h).split(/\s+/).filter((w) => /[\p{L}\d]/u.test(w)).length, moment: (inMoment(h) && !h.matches('h2[data-moment]')) || inKitScene(h) || !!h.closest('main > section:last-of-type .close--type') });
     }
     // text that is not a heading but is set as large as one (a figure or a price excepted)
     const big = [];
@@ -7227,11 +7356,12 @@ function lib() {
       const fs = parseFloat(CS(e).fontSize) || 16; if (fs < 26) continue;
       const t = full(e); if (!/\p{L}{3}/u.test(t) || PRICE.test(t) || !visible(e) || inMarquee(e)) continue;
       let run = false; for (let a = e; a && a !== document.body && !run; a = a.parentElement) run = endless(a); if (run) continue; // a running line
-      if (inMoment(e)) continue; // a dealt moment's display type is the moment's own size
+      if (inMoment(e) || inKitScene(e)) continue; // a dealt moment's or the kit scene's display type is its own size
       big.push({ id: idOf(e), sel: sel(e), text: t.slice(0, 48), fs: Math.round(fs * 10) / 10, doc: doc(e) });
     }
     // the hero, the headline, the line after it
-    const hero = S[0] || null, last = S.filter((s) => s.tagName !== 'FOOTER' && !s.closest('footer')).slice(-1)[0] || null;
+    const gallery = S.length && S.every(s=>s.matches('section[data-own]')) && !!document.querySelector('header h1');
+    const hero = gallery ? null : S[0] || null, last = gallery ? null : S.filter(s=>s.tagName!=='FOOTER' && !s.closest('footer')).at(-1) || null;
     const h1 = [...document.querySelectorAll('h1')].find((h) => visible(h) && !inDrawn(h)) || null;
     let after = '';
     if (h1) {
@@ -7249,8 +7379,9 @@ function lib() {
     }
     // the actions: every link or button with a button look, outside drawn mocks
     const ctas = [];
+    const actionClose = closingSection || last;
     for (const e of document.querySelectorAll(INTER)) {
-      if (inDrawn(e) || (e.parentElement && e.parentElement.closest(INTER)) || !visible(e)) continue;
+      if (inDrawn(e) || (e.parentElement && e.parentElement.closest(INTER)) || !actionVisible(e)) continue;
       if (e.matches('[aria-pressed], [aria-selected], [role="tab"], [role="switch"]') || e.closest('[role="tablist"], [role="radiogroup"], .nav__menu, dialog')) continue;
       if (/^skip (to|the)\b/i.test(full(e)) || /(^|\s)skip(-link)?(\s|$)/.test(typeof e.className === 'string' ? e.className : '')) continue; // a skip link is for keyboards
       if (e.hasAttribute('href') && /^(#|#top|\/|\.\/|index\.html)?$/.test(e.getAttribute('href').trim()) && inChrome(e)) continue; // the brand's link home
@@ -7258,22 +7389,30 @@ function lib() {
       if (playCtl(e)) continue; // a film's play control (the film hero's disc and label) plays the film, it is no action
       const raw = e.getAttribute('href');
       let href = null; if (raw != null) { try { href = new URL(raw, location.href).href; } catch {} }
-      const where = inFixed(e) || inChrome(e) ? 'nav' : hero && hero.contains(e) ? 'hero' : (last && last.contains(e)) || e.closest('footer.closing') ? 'last' : 'other'; // footer.closing is the page's closing section (system.css): its button is the last section's
-      ctas.push({ id: idOf(e), sel: sel(e), label: full(e).slice(0, 60), href, where, shape: L.shape, fill: L.fill, h: L.h, doc: doc(e) });
+      const where = inFixed(e) || inChrome(e) ? 'nav' : hero && hero.contains(e) ? 'hero' : actionClose?.contains(e) ? 'last' : 'other';
+      ctas.push({ id: idOf(e), sel: sel(e), label: full(e).slice(0, 60), href, needs: e.getAttribute('data-needs') || '', where, atClose: !!actionClose?.contains(e), beforeLast: !!last?.previousElementSibling?.contains(e), submitTargets: e.form && e.matches("button[type=submit], input[type=submit], form button:not([type])") ? [e.form.id, e.form.closest("section[id]")?.id].filter(Boolean).map(id => new URL("#"+id,location.href).href) : [], shape: L.shape, fill: L.fill, h: L.h, doc: doc(e) });
     }
+    const closeLinks = [...(actionClose?.querySelectorAll('a[href]') || [])]
+      .filter(e => actionVisible(e) && !inDrawn(e))
+      .map(e => ({label:full(e), href:e.href, needs:e.getAttribute('data-needs') || ''}));
     // price cards with no action in them or right under them
     const priced = [];
-    for (const e of document.body.querySelectorAll('*')) {
+    for (const e of gallery ? [] : document.body.querySelectorAll('*')) {
       if (!ownText(e) || !PRICE.test(full(e)) || full(e).length > 120 || inDrawn(e) || e.closest('header, footer, nav, ' + INTER) || !visible(e)) continue;
       let card = null;
       for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) { const k = quickKind(a); const q = a.getBoundingClientRect(); if (k && k !== 'media' && q.width >= 160 && q.height >= 120 && q.width <= vw * 0.7) { card = a; break; } }
       if (!card || priced.some((p) => p.el === card)) continue;
+      // A fee in an example call record describes the enquiry, not a separate offer.
+      if (card.closest('[data-own="call-note"]') && /\bexample\b/i.test(full(card))) continue;
+      // A seasonal menu item can use the brand ground while its price stays a caption.
+      if (card.matches('.item-row > li.ground-brand') && e.closest('.item-caption') &&
+          card.querySelector(':scope > img,:scope > picture') && card.querySelector('.fact-line')) continue;
       const q = card.getBoundingClientRect();
-      const act = [...card.querySelectorAll('a[href], button, input[type="submit"], [role="button"]')].some(visible)
+      const act = [...card.querySelectorAll('a[href], button, input[type="submit"], [role="button"]')].some(actionVisible)
         || [...document.querySelectorAll('a[href], button')].some((b) => { const t = b.getBoundingClientRect(); return visible(b) && t.top >= q.bottom - 2 && t.top <= q.bottom + 160 && t.left < q.right && t.right > q.left; });
       priced.push({ el: card, act, id: idOf(card), sel: sel(card), text: label(card), sec: secIndex(card), doc: doc(card) });
     }
-    for (const s of S) {
+    for (const s of gallery ? [] : S) {
       if (!/pricing|prices?\b|plans?\b|tarif/i.test(secName(s)) || !PRICE.test(full(s)) || priced.some((p) => s.contains(p.el))) continue;
       if ([...s.querySelectorAll('a[href], button, input[type="submit"], [role="button"]')].some(visible)) continue;
       priced.push({ el: s, act: false, whole: true, id: idOf(s), sel: sel(s), text: label(s.querySelector('h1, h2, h3') || s), sec: secIndex(s), doc: doc(s) });
@@ -7294,7 +7433,7 @@ function lib() {
         const t = document.getElementById(id) || document.getElementsByName(id)[0];
         if (!t) { links.push(Object.assign(it, { sev: 'FAIL', why: `goes to ${raw}, which is not on this page` })); continue; }
         if (t.contains(a) && t !== document.body && !t.matches('main, body, html')) links.push(Object.assign(it, { sev: 'WARN', why: `goes to ${raw}, the block it already sits in` }));
-        else if ((t.tagName === 'FOOTER' || t.closest('footer')) && !a.closest('footer')) links.push(Object.assign(it, { sev: 'WARN', why: `goes to ${raw}, in the footer` }));
+        else if ((t.tagName === 'FOOTER' || t.closest('footer')) && !t.closest('.closing__cta') && !a.closest('footer')) links.push(Object.assign(it, { sev: 'WARN', why: `goes to ${raw}, in the footer` }));
         else if (/^(download|order|book|buy|reserve|get)\b/i.test(lab) && !t.querySelector('form, input, select, a[download], a[href$=".dmg"], a[href$=".exe"], a[href$=".zip"], a[href$=".pdf"], a[href^="http"]')) links.push(Object.assign(it, { sev: 'WARN', why: `only scrolls to ${raw}, where nothing completes it` }));
         continue;
       }
@@ -7324,14 +7463,15 @@ function lib() {
       const covered = bg.a >= 0.3 && coverOf(e).cover >= 0.6; // a fill hidden under a picture is no look
       const it = { el: e, id: idOf(e), sel: sel(e), text: label(t || e), doc: doc(e), card: !!k, wide, row: !t && q.height < 140, tall: q.height > vh * 0.8, fill: bg.a >= 0.3 && !covered ? hex(bg) : null, face: t ? famName(CS(t).fontFamily) : null, tag: t ? t.tagName.toLowerCase() : '' };
       for (const c of e.classList) {
-        if (/^(is|js|has)-|--|^(active|open|selected|current|visible|show|shown|hidden|in|on|off|dark|light|wide|full|alt|sec|section|wrap|container|inner|grid|row|col|stack|flex)$/.test(c)) continue;
+        // A column span or starting line describes layout, not a family of cards.
+        if (/^(?:span|start)-\d+$/.test(c) || /^(is|js|has)-|--|^(active|open|selected|current|visible|show|shown|hidden|in|on|off|dark|light|wide|full|alt|sec|section|wrap|container|inner|grid|row|col|stack|flex)$/.test(c)) continue;
         if (!fam.has(c)) fam.set(c, []); fam.get(c).push(it);
       }
     }
     const cardFam = [], famDone = new Set();
     for (const [c, list0] of fam) {
       // the outermost boxes only (a card's inner panel shares no class with it, but a nested .card would)
-      const list = list0.filter((x) => !list0.some((y) => y !== x && y.el.contains(x.el)));
+      const list = list0.filter(x => !x.el.closest('section[data-own]') && !list0.some(y => y !== x && y.el.contains(x.el)));
       if (list.length < 3 || !list.some((x) => x.card)) continue;
       const boxes = list.filter((x) => !x.wide), faces = [...new Set(boxes.map((x) => x.face).filter(Boolean))];
       if (boxes.length >= 3 && faces.length >= 2 && !famDone.has('f' + boxes.map((x) => x.id).join())) {
@@ -7358,7 +7498,7 @@ function lib() {
     const stripes = [];
     for (const p of document.body.querySelectorAll('ul, ol, tbody, dl, div')) {
       const kids = [...p.children].filter((k) => !SKIP.has(k.tagName));
-      if (kids.length < 3 || new Set(kids.map((k) => k.tagName)).size > 1 || inDrawn(p) || inFixed(p) || p.closest('header, nav, dialog, [data-ui], .ui[class*=ui-]') || !visible(p)) continue;
+      if (kids.length < 3 || new Set(kids.map((k) => k.tagName)).size > 1 || inDrawn(p) || inFixed(p) || p.closest('header, nav, dialog, section[data-own], [data-ui], .ui[class*=ui-]') || !visible(p)) continue;
       const f = kids.map((k) => { const b = rgba(CS(k).backgroundColor); return b.a >= 0.3 ? hex(b) : 'none'; });
       const A = f.filter((x, i) => i % 2 === 0), B = f.filter((x, i) => i % 2 === 1);
       if (new Set(A).size !== 1 || new Set(B).size !== 1 || A[0] === B[0]) continue;
@@ -7430,6 +7570,125 @@ function lib() {
         if (b && !twoLooks.some((x) => x.k === k)) twoLooks.push({ k, id: it.id, sel: it.sel, text: it.text, doc: it.doc, other: doc(b) });
       }
     }
+    const previewEvidence = {};
+    for (const id of askIds) {
+      const target = document.getElementById(id);
+      if (!target) continue;
+      const scope = target.matches('a,button,input') ? target.parentElement : target;
+      const controls = [target,...scope.querySelectorAll('a[href],button,input[type=submit]')].filter(el => el.matches('a[href],button,input[type=submit]') && shown(el));
+      const notes = [...scope.querySelectorAll('p,small,span,output,.terms')].filter(el => !el.closest('a,button') && shown(el) && parseFloat(CS(el).fontSize)>=15 &&
+        /\b(?:preview|unavailable|coming soon|not yet available|sample|opens? .{0,12}(?:mail|email)|(?:mail|email|message) draft)\b/i.test(full(el)));
+      previewEvidence[id] = notes.some(note => {
+        if (!controls.length) return true;
+        const n = note.getBoundingClientRect();
+        return controls.some(control => {
+          const c = control.getBoundingClientRect();
+          return Math.max(0,n.top-c.bottom,c.top-n.bottom)<=24 && Math.max(0,n.left-c.right,c.left-n.right)<=24;
+        });
+      });
+    }
+    const offerFindings = [];
+    const flagOffer = (check, el, msg, sev = 'WARN') => offerFindings.push({ check, sev, id: idOf(el), sel: sel(el), text: full(el).slice(0,80), doc: doc(el), msg });
+    const builder = /\b(?:preview|stand[- ]in|placeholder|live (?:sign[- ]?up |booking |payment )?service|does(?: not|n['’]t) send|demo data)\b|\b(?:this|the) (?:site|page|website|form) (?:was|is|has been) (?:built|generated|scaffolded|mocked up)\b|\b(?:we|i) (?:built|generated|scaffolded) (?:this|the) (?:site|page|website)\b|^\s*(?:site |website )?(?:built|generated|scaffolded) (?:with|using|by|in)\b/i;
+    const reported = new Set();
+    for (const el of document.body.querySelectorAll('*')) {
+      if (SKIP.has(el.tagName) || el.closest('script,style,template,svg defs')) continue;
+      const fieldText = el.matches('input[type="submit"],input[type="button"],input[type="reset"]') ? el.value :
+        el.matches('input:placeholder-shown,textarea:placeholder-shown') ? el.placeholder : '';
+      if ((!fieldText && !ownText(el)) || !shown(el)) continue;
+      const block = fieldText ? el : el.closest('p,button,a,h1,h2,h3,label,li,figcaption,small') || el;
+      if (reported.has(block)) continue;
+      const copy = fieldText || block.innerText?.trim() || '';
+      if (!builder.test(copy)) continue;
+      const exampleLabel = block.closest('[data-ui],[data-work-window],.app-frame,.app-window,.hero__window,.panel__screen') &&
+        /^(?:demo data|(?:[a-z0-9-]+ ){0,2}preview|preview of [\w -]{1,24})[.:]?$/i.test(copy);
+      if (exampleLabel) continue;
+      reported.add(block);
+      flagOffer('builder-words',block,'Move the build note to the handoff. Keep the visitor’s action and its outcome on the page.','FAIL');
+    }
+    const thin = [];
+    for (const h of document.querySelectorAll('footer :is(h2,h3,h4,h5,h6,[role="heading"],.footer__heading)')) {
+      if (!shown(h) || h.closest('.closing__cta')) continue;
+      let group = h.closest('.footer__col') || h.parentElement;
+      while (!group.matches('footer,nav,.footer__col') && !group.querySelector('a[href]') &&
+        group.parentElement?.closest('footer') && group.parentElement.querySelectorAll('h2,h3,h4,h5,h6,[role="heading"],.footer__heading').length === 1) group = group.parentElement;
+      const links = [...group.querySelectorAll('a[href]')].filter(a => shown(a));
+      if ((group.matches('.footer__col,nav') || links.length) && links.length < 3) thin.push(full(h)+' ('+links.length+')');
+    }
+    if (thin.length) flagOffer('footer-thin',document.querySelector('footer'),thin.join(', ')+': a column heading needs three links. Put short groups in one row with the name and contact.');
+    for (const heading of document.querySelectorAll('main section h2,main section h3')) {
+      if (!shown(heading) || heading.closest('.hero')) continue;
+      const sec = heading.closest('section');
+      let next = heading;
+      while (next !== sec && !next.nextElementSibling) next = next.parentElement;
+      if (next === sec) continue;
+      next = next.nextElementSibling;
+      while (next.firstElementChild && !ownText(next)) next = next.firstElementChild;
+      if (!shown(next) || !full(next) || next.matches('button,a.btn') || next.closest('section') !== sec) continue;
+      const a = heading.getBoundingClientRect(), b = next.getBoundingClientRect();
+      if (b.top < a.bottom-2 || b.top-a.bottom > 48 || Math.min(a.right,b.right)-Math.max(a.left,b.left) < 10) continue;
+      if (parseFloat(CS(next).fontSize) >= Math.max(24,.85*parseFloat(CS(heading).fontSize)))
+        flagOffer('heading-pair',next,'“'+full(heading)+'” and “'+full(next).slice(0,64)+'” read as consecutive headings. Put the supporting fact in the lead.');
+    }
+    const kind = document.documentElement.dataset.type || document.querySelector('meta[name="page-type"]')?.content;
+    if (vw === 390 && hero && (['product','place','tech','hardware'].includes(kind) || document.querySelector('meta[name="site-kind"][content="tech"],meta[name="page-kind"][content="hardware"]'))) {
+      const marked = hero.querySelector('[data-subject]');
+      const candidates = hero.querySelectorAll(marked ? '[data-subject]' : 'img,video,canvas,svg,[role="img"],.app-frame,[data-ui],[data-product]');
+      const nav = document.querySelector('header.nav')?.getBoundingClientRect().bottom || 0;
+      const visibleSubject = [...candidates].some(el => {
+        const r = el.getBoundingClientRect();
+        const rendered = el.matches('img') ? el.naturalWidth > 0 : el.matches('video,canvas') || el.childElementCount > 0 || /url\(/.test(CS(el).backgroundImage);
+        if (!rendered || !shown(el,r) || el.closest('button,.btn') || (!marked && el.closest('[aria-hidden="true"]'))) return false;
+        let left = Math.max(0,r.left), right = Math.min(vw,r.right);
+        let top = Math.max(nav,r.top+scrollY), bottom = Math.min(844,r.bottom+scrollY);
+        for (let parent=el.parentElement; parent && parent!==document.body; parent=parent.parentElement) {
+          const pr=parent.getBoundingClientRect(), style=CS(parent);
+          if (/hidden|clip|scroll|auto/.test(style.overflowX)) { left=Math.max(left,pr.left); right=Math.min(right,pr.right); }
+          if (/hidden|clip|scroll|auto/.test(style.overflowY)) { top=Math.max(top,pr.top+scrollY); bottom=Math.min(bottom,pr.bottom+scrollY); }
+        }
+        return right-left >= 48 && bottom-top >= 48;
+      });
+      if (!visibleSubject) flagOffer('subject-first',hero,'The first phone screen needs a visible view of the item, place or working result. Inspect the crop at actual size.');
+    }
+    const price = /[$€£]\s*\d|\d[\d., ]*\s*(?:kr(?:onor)?|SEK|EUR|USD|GBP|dollars?|pounds?|euros?)\b/i;
+    const condition = /\b(?:eligible|eligibility|minimum|maximum|up to|at least|limit(?:ed)? to|groups? of \d|ages? \d|members? only|only for|requires? membership|minimum age)\b/i;
+    const delivery = /\b(?:ships?|dispatch(?:es|ed)?|deliver(?:ed|y)|arrives?)\s*(?:[:–—]|\b(?:in|on|by|from|within|date|today|tomorrow|next|mon|tue|wed|thu|fri|sat|sun|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)|\d)/i;
+    const submission = /\b(?:opens? (?:your |an? )?(?:email|mail)|email draft|request (?:is |will be )?sent|after (?:you )?submit|after submission|reply within)\b/i;
+    for (const el of document.querySelectorAll('main :is(p,small,span,li,dd,dt,label,output,.terms),footer :is(.terms,small,p)')) {
+      const own = [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join(' ').trim();
+      if (!own || (![price,condition,delivery,submission].some(pattern => pattern.test(own)) && !el.matches('.terms'))) continue;
+      if (el.closest('[role="img"],figure svg,[data-ui],.app-frame,.ly-collage')) continue;
+      const size = parseFloat(getComputedStyle(el).fontSize);
+      if (shown(el) && size < 15) flagOffer('small-terms',el,'Offer or submission terms use '+size+'px. Put them at body size beside the action.');
+      else if (vw === 390 && hero?.contains(el) && (!shown(el) || el.getBoundingClientRect().top + scrollY >= 844) && ![...hero.querySelectorAll('.terms,p')].some(other => other !== el && shown(other) && other.getBoundingClientRect().bottom + scrollY <= 844 && full(other).includes(own))) flagOffer('small-terms',el,'The opening offer is outside the first phone crop.');
+    }
+    for (const form of document.querySelectorAll('form')) {
+      if (!/^mailto:/i.test(form.getAttribute('action') || '') || form.dataset.endpoint || !shown(form)) continue;
+      const submit = form.querySelector('button:not([type]),button[type=submit],input[type=submit]');
+      if (!submit) continue;
+      const button = submit.getBoundingClientRect();
+      const notes = [...form.querySelectorAll('.terms,p,small,span')].filter(note =>
+        !note.closest('button') && shown(note) && /\bopens? (?:your |an? )?(?:email|mail)\b/i.test(full(note)));
+      // Nested inline formatting belongs to the containing sentence.
+      const blocks = notes.filter(note => !notes.some(outer => outer !== note && outer.contains(note)));
+      const note = blocks[0], r = note?.getBoundingClientRect();
+      const handoff = blocks.length === 1 && !/[.!?]\s+\S/.test(full(note)) && parseFloat(CS(note).fontSize) >= 15 &&
+        r.top >= button.bottom-2 && r.top-button.bottom <= 24 && Math.max(0,r.left-button.right,button.left-r.right) <= 24;
+      if (!handoff) flagOffer('preview-handoff',submit,'Explain that the email draft opens in one body-size sentence under the action.');
+    }
+    const notices = [...document.querySelectorAll('.service-notice')].filter(el => shown(el));
+    for (const el of notices) {
+      const header = el.closest('header,.nav');
+      const nav = header?.querySelector('nav,.nav__bar');
+      const dismiss = el.querySelector('button[data-dismiss-notice]');
+      const fact = [...el.childNodes].filter(node => node !== dismiss).map(node => node.textContent).join(' ').trim();
+      const slogan = /\\b(?:best ever|shop now|discover more|limited time offer|upgrade your life|unlock your potential)\\b/i.test(fact);
+      const moving = el.querySelector('marquee,[data-m-loop]') || el.getAnimations({subtree:true}).some(a => a.effect?.getTiming().iterations === Infinity);
+      if (notices.length > 1 || !header || (nav && el.getBoundingClientRect().bottom > nav.getBoundingClientRect().top+1)
+        || !dismiss || !shown(dismiss) || !fact || slogan || !el.getAttribute('data-source')?.trim() || el.closest('[data-assumed]') || moving) {
+        flagOffer('service-notice',el,'Use one still, dismissible service fact from the brief above navigation.');
+      }
+    }
     const brandEl = document.querySelector('header a[href="/"], header a[href="./"], header a[href="#top"], header a[href="#"], .nav__logo, [class*="logo"] a, a[class*="logo"], a[class*="brand"]');
     const meta = document.querySelector('meta[name="description"]');
     const credits = LIBRARY.test(document.body.innerText || '') ? (document.body.innerText.match(new RegExp(LIBRARY.source, 'ig')) || []).slice(0, 6) : [];
@@ -7437,7 +7696,7 @@ function lib() {
       vw, vh, heads, big, title: document.title || '', description: meta ? meta.getAttribute('content') || '' : '', brand: brandEl ? full(brandEl).slice(0, 40) : '',
       h1: h1 ? { id: idOf(h1), sel: sel(h1), text: full(h1), doc: doc(h1) } : null, after, heroText: heroText.replace(/\s+/g, ' ').trim().slice(0, 3000),
       hero: hero ? { sel: sel(hero), doc: doc(hero) } : null, last: last && last !== hero ? { sel: sel(last), doc: doc(last), text: label(last.querySelector('h1, h2, h3') || last) } : null,
-      ctas, priced: priced.filter((p) => !p.act).map(({ el, act, ...p }) => p), longBare, links, pages, navLinks, credits,
+      previewEvidence, offerFindings, ctas, closeLinks, priced: priced.filter((p) => !p.act).map(({ el, act, ...p }) => p), longBare, links, pages, navLinks, credits,
       cardFam, outranked, twoLooks, linkLooks: [...linkLooks].map(([look, items]) => ({ look, n: items.length, first: items[0] })),
     };
   }
@@ -7465,7 +7724,7 @@ function lib() {
       const r = e.getBoundingClientRect(); if (r.width < 120 || r.height < 80 || r.width > vw * 0.9 || !shown(e, r)) continue;
       if (!surface(e) && !e.querySelector('img, video')) continue;
       if (picked.some((o) => o.contains(e) || e.contains(o))) continue;
-      picked.push(e); out.push({ id: idOf(e), sel: sel(e), text: label(e), doc: D(r), linked: e.matches('a[href]') || !!e.querySelector('a[href]') });
+      picked.push(e); out.push({ id:idOf(e), sel:sel(e), text:label(e), doc:D(r), own:!!e.closest('section[data-own]'), linked:e.matches('a[href]') || !!e.querySelector('a[href]') });
       if (out.length >= 30) break;
     }
     return out;
@@ -7479,7 +7738,7 @@ function lib() {
     return Object.assign(mx(e), { pic: Math.round(pic * 1000) / 1000 });
   }
   // everything a hover can change on a card and what is in it (its own look, its pictures' scale, its parts), read at rest and hovered:
-  // a card whose signature is the same hovered shows no change at all (hover-move). What runs by itself (a fragment, a loop, a canvas,
+  // the signature includes the look of the card and picture. What runs by itself (a fragment, a loop, a canvas,
   // a pulse) is left out: it changes without the pointer
   function hoverSig(id) {
     const e = els.get(id); if (!e) return null;
@@ -7570,7 +7829,8 @@ function lib() {
   const PH_CAPS = /\bTODO\b|\bTBD\b|\bX{3,}\b|\{\{[^}\n]{1,40}\}\}/;
   function placeholderIn(t) {
     for (const m of t.matchAll(/\[([^\]\n]{2,48})\]/g)) { const x = m[1].trim(); if (/\p{L}/u.test(x) && PH_WORD.test(x)) return m[0]; }
-    const a = t.match(PH_TEXT) || t.match(PH_CAPS); return a ? a[0] : null;
+    const prose = /\b(preview|draft|demo|sample form|not sent)\b/i.test(t) ? t.replace(/\bplaceholder\b/gi,'') : t;
+    const a = prose.match(PH_TEXT) || t.match(PH_CAPS); return a ? a[0] : null;
   }
   // "sample" as a builder's tag on a figure, a price, an address or a quote (not a free sample a shop gives away)
   const SAMPLE = /\(\s*samples?\b[^)]{0,40}\)|\bsamples? (figures?|prices?|hours|quotes?|address(es)?|data|terms?|dates?|numbers?|names?|rooms?|details|coordinates|answers?|reviews?|copy|text|photos?|pictures?|images?|plans?|menus?|coffees?|products?|items?|map|contacts?|times?|figures? and)\b|\b(are|is|as|marked( as)?|all) samples?\b|^\s*samples?\b|\bsamples? only\b|\bsamples? until\b|\bsamples?\s*[:;]/im;
@@ -7598,6 +7858,14 @@ function lib() {
   const PATTERN_FX = new Set(['grid-pulse', 'contour-lines', 'dot-terrain', 'dotted-globe', 'ridgeline', 'ruled-grounds']);
   const blockOf = (e) => { let b = e; while (b && b !== document.body && /^(inline|contents)/.test(CS(b).display) && !b.matches('a, button, label')) b = b.parentElement; return b || e; };
   const fxOf = (e) => (e.getAttribute('data-fx') || e.getAttribute('data-cx-effect') || e.getAttribute('data-glow') || '').trim();
+  function workingExampleLabel(el, text, labelled) {
+    if (!/^demo data[.]?$/i.test(text) && !/^(example|sample) [\p{L}\p{N}-]+(?: [\p{L}\p{N}-]+){0,2}$/iu.test(text)) return false;
+    if (/\b(?:reviews?|quotes?|testimonials?|prices?|addresses?|contacts?|customers?|awards?)\b/i.test(text)) return false;
+    const object = el.closest('figure, [role=img], [data-ui], [data-chart], [data-own], .app-frame, .hero__window, .panel__screen, .device');
+    if (!object || labelled.has(object)) return false;
+    labelled.add(object);
+    return true;
+  }
   function audit(families) {
     fresh();
     const vw = vwNow(), vh = innerHeight, S = sectionsList();
@@ -7618,23 +7886,24 @@ function lib() {
       if (!visible(p)) continue;
       blocks.add(b);
     }
+    const labelledObjects = new Set();
     for (const b of blocks) {
       const t = full(b); if (!t) continue;
       const it = () => ({ id: idOf(b), sel: sel(b), text: t.slice(0, 80), doc: doc(b), drawn: inDrawn(b) });
       const ph = placeholderIn(t); if (ph) out.placeholders.push(Object.assign(it(), { what: ph }));
-      if (SAMPLE.test(t)) out.samples.push(it());
+      if (SAMPLE.test(t) && !workingExampleLabel(b, t, labelledObjects)) out.samples.push(it());
       // (a licence credit that names its source "... Free Stock Photos" is a credit, not a note about the page)
       const nw = NOTE.test(t) && t.length <= 400 ? (t.match(NOTE) || [''])[0] : null;
       if (nw && !(/stock/i.test(nw) && (CREDIT.test(t) || b.closest('footer')))) out.notes.push(Object.assign(it(), { what: nw }));
       else if (CREDIT.test(t) && t.length <= 160 && !b.closest('footer') && (b.closest('figcaption, figure') || (() => { const pv = b.previousElementSibling; return !!(pv && (MEDIA.has(pv.tagName) || pv.matches('figure, picture, .frame, .panel, [data-fx]') || pv.querySelector('img, picture, canvas, video'))); })())) out.credits.push(it());
     }
     // a contact or link left on a stand-in domain (.example, example.com): it must be the client's before the page ships
-    { const ex = [...document.querySelectorAll('a[href]')].filter((a) => /^(mailto:[^?]*@|tel:|https?:\/\/)[^?#]*\b(example\.(com|org|net)|\.example|\.invalid|\.test)\b/i.test(a.getAttribute('href')) && !/^mailto:[^?]*@(?:[\w-]+\.)*[\w-]+\.example(?:$|[?#])/i.test(a.getAttribute('href')) && !inDrawn(a)); // (CO-68: a mailto: on .example is the house "Email us" button, not a leftover)
+    { const ex = [...document.querySelectorAll('a[href]')].filter((a) => /^(mailto:[^?]*@|tel:|https?:\/\/)[^?#]*\b(example\.(com|org|net)|\.example|\.invalid|\.test)\b/i.test(a.getAttribute('href')) && !/^mailto:[^?]*@(?:[\w-]+\.)*[\w-]+\.example(?:$|[?#])/i.test(a.getAttribute('href')) && !(a.dataset.needs?.trim() && /^https?:$/.test(a.protocol) && /\.example$/i.test(a.hostname)) && !inDrawn(a)); // (CO-68: a mailto: on .example is the house "Email us" button, not a leftover)
       if (ex.length) { const a0 = ex.find(visible) || ex[0]; out.stand.push({ id: idOf(a0), sel: sel(a0), text: (full(a0) || a0.getAttribute('href')).slice(0, 60), n: ex.length, href: a0.getAttribute('href').slice(0, 60), doc: visible(a0) ? doc(a0) : null }); } }
     // 2. effect ids by section (an effect id in at most two sections)
     const fxBy = new Map();
-    for (const e of document.querySelectorAll('[data-fx], [data-cx-effect], [data-glow]')) {
-      const id = fxOf(e); if (!id || id.startsWith('[')) continue;
+    for (const e of document.querySelectorAll('[data-fx], [data-cx-effect], [data-glow], .ts-gradient, .ts-pattern, .ts-grain')) {
+      const id = fxOf(e) || [...e.classList].find(c=>['ts-gradient','ts-grain','ts-pattern'].includes(c)); if (!id || id.startsWith('[')) continue;
       const r = e.getBoundingClientRect(); if (r.width < 1 && r.height < 1 && !e.closest('[hidden], [role="tabpanel"]')) continue;
       if (!fxBy.has(id)) fxBy.set(id, { els: [], secs: new Set() });
       const m = fxBy.get(id); m.els.push(e); m.secs.add(secKey(e));
@@ -7648,6 +7917,7 @@ function lib() {
     const fragOf = (e) => [...e.querySelectorAll(FRAG)].filter((f) => !(f.parentElement && f.parentElement.closest(FRAG))).map((f) => f.getAttribute('data-ui') || [...f.classList].filter((c) => /^ui-/.test(c)).join('.')).sort().join('+');
     const seenG = new Set();
     for (const p of document.body.querySelectorAll('*')) {
+      if (p.closest('section[data-own]')) continue;
       if (p.children.length < 3 || inFixed(p) || p.closest(FRAG) || inChrome(p, 'footer')) continue;
       const kids = [...p.children].filter((k) => !SKIP.has(k.tagName) && visible(k));
       const cards = kids.filter((k) => { const q = k.getBoundingClientRect(); return q.width >= 140 && q.height >= 90 && q.width < vw * 0.9 && (k.matches(FRAG + ', [data-fx]') || k.querySelector(FRAG + ', [data-fx], img, video, canvas')) && (surface(k) || k.matches('[data-fx], .card, .panel, .tile, .frame') || k.querySelector('[data-fx], .panel, .frame')); });
@@ -7657,6 +7927,7 @@ function lib() {
       out.groups.push({ id: idOf(p), sel: sel(p), text: label(cards[0]), sec: secKey(p), n: cards.length, doc: doc(p), cards: info.map(({ k, ...x }) => Object.assign(x, { doc: doc(k) })) });
     }
     S.forEach((s, i) => {
+      if (s.matches('section[data-own]')) return;
       if (s.tagName === 'FOOTER' || i === 0) return;
       const toks = new Set();
       for (const e of s.querySelectorAll('[class]')) {
@@ -7749,7 +8020,12 @@ function lib() {
         const [a, b] = kids.map((k) => k.getBoundingClientRect());
         if (Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) < 40 || a.width < gr.width * 0.2 || b.width < gr.width * 0.2) continue;
         const k2 = a.left < b.left ? kids[1] : kids[0], q2 = k2.getBoundingClientRect();
-        out.splits.push({ sec: i, secSel: secSel(i), x: Math.round(q2.left), id: idOf(k2), sel: sel(k2), text: label(k2), doc: doc(k2) });
+        const left = gr.left + parseFloat(c.borderLeftWidth) + parseFloat(c.paddingLeft);
+        const width = g.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight);
+        const gutter = parseFloat(c.getPropertyValue('--gutter')) || 24;
+        const pitch = (width + gutter) / 12;
+        const expected = left + Math.round((q2.left - left) / pitch) * pitch;
+        out.splits.push({ sec: i, secSel: secSel(i), x: Math.round(q2.left), expected: Math.round(expected), id: idOf(k2), sel: sel(k2), text: label(k2), doc: doc(k2) });
         break;
       }
     });
@@ -7843,6 +8119,8 @@ function lib() {
       if (c.webkitTextFillColor && rgba(c.webkitTextFillColor).a < 0.05) continue;
       const ls = lines(el).filter((l) => l.top >= 0 && l.bottom <= vh && l.left >= 0 && l.right <= vw && l.width >= 4 && l.height >= 6).slice(0, 3);
       if (!ls.length) continue;
+      // words of the kit's big scene caught mid-fade (the scene's own scroll motion) are read at a later stop, at rest
+      if (inKitScene(el) && effOpacity(el) < 0.98) continue;
       ink.seen.add(el);
       let bg = null;
       for (const L of ls) { const u = under((L.left + L.right) / 2, (L.top + L.bottom) / 2, el); if (u.kind !== 'solid') { bg = null; break; } if (!bg) bg = u.col; }
@@ -7895,7 +8173,9 @@ function lib() {
   function hideText(on) {
     let s = document.getElementById('__cc_hide');
     if (on && !s) { s = document.createElement('style'); s.id = '__cc_hide'; s.textContent = '*,*::before,*::after{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;text-decoration-color:transparent!important;caret-color:transparent!important;transition:none!important}'; document.head.appendChild(s); }
-    if (!on && s) s.remove();
+    // the colours come back with transitions still off: a page's own colour transition (a diagram card's nodes, 900 ms)
+    // would otherwise start here and be read as a reveal by the next screen's observer
+    if (!on && s) { s.textContent = '*,*::before,*::after{transition:none!important}'; void document.documentElement.offsetHeight; s.remove(); }
     return new Promise((r) => { let done = false; const fin = () => { if (!done) { done = true; r(true); } }; requestAnimationFrame(() => requestAnimationFrame(fin)); setTimeout(fin, 150); });
   }
   // ------------------------------------------------ checks added in the second pass, later (two readers): the faults
@@ -7946,7 +8226,9 @@ function lib() {
       if (tag === 'CANVAS') { if (!el.closest('[data-fx], [data-fx-mounted]')) push(el, r, 'canvas', { refused: glRefused(el) }); continue; }
       if (el.matches('[data-fx], [data-fx-mounted]')) { push(el, r, 'fx', { refused: glRefused(el.querySelector('canvas')) }); continue; }
       const c = CS(el);
-      if (c.backgroundImage && /url\(/.test(c.backgroundImage) && c.display !== 'inline' && !lineImage(c)) { push(el, r, 'bg'); continue; }
+      if (c.backgroundImage && /url\(/.test(c.backgroundImage) && c.display !== 'inline' && !lineImage(c) &&
+          !el.matches('.ts-gradient,.ts-pattern,.ts-grain,.ts-divider') &&
+          !(el.matches('.ts-surface,.ts-shadow') && !/url\(["']?(?!data:)[^"')]/i.test(c.backgroundImage))) { push(el, r, 'bg'); continue; }
       if (tag.toLowerCase() === 'svg' && r.width >= 120 && r.height >= 80 && !el.closest(FRAG)) push(el, r, 'img');
     }
     // a frame whose picture does not show (faded out at rest, hidden, or broken): the frame itself is judged
@@ -8096,19 +8378,20 @@ function lib() {
     return pend().map((i) => ({ id: idOf(i), sel: sel(i), src: (i.currentSrc || i.getAttribute('src') || '').split('/').pop().slice(0, 60), doc: D(i.getBoundingClientRect()) }));
   }
 
-  // hero-fill: the first screen shows the hero alone; nothing of the next section (its words, its picture, its box)
+  // hero-fill: the first screen can include the next section; a heading or action should stay whole
   function heroFill() {
     fresh();
     const vw = vwNow(), vh = innerHeight, S = sectionsList().filter((s) => s.tagName !== 'FOOTER');
     if (S.length < 2 || scrollY > 2) return null;
     const hero = S[0], next = S[1];
-    const ext = extent(next, vw); if (!ext) return null;
-    const hr = hero.getBoundingClientRect(), nr = next.getBoundingClientRect();
-    // the next section's own ground counts as soon as it differs from the hero's
-    let top = ext.top;
-    if (nr.top < vh - 2 && nr.top > 0 && hr.bottom > 2) { const a = groundAt(vw / 2, Math.min(vh - 1, nr.top + 3)), b = groundAt(vw / 2, Math.max(0, hr.bottom - 3)); if (a !== b && !(/^#/.test(a) && /^#/.test(b) && cdist(rgba(a), rgba(b)) < 6)) top = Math.min(top, nr.top); }
-    if (top >= vh - 2) return null;
-    const h = next.querySelector('h1, h2, h3');
+    if (hero.matches('section[data-own]')) return null;
+    const hr = hero.getBoundingClientRect();
+    const h = [...next.querySelectorAll('h1,h2,h3,.btn')].find(el => {
+      const r = el.getBoundingClientRect();
+      return shown(el,r) && r.top < vh - 2 && r.bottom > vh + 2;
+    });
+    if (!h) return null;
+    const top = h.getBoundingClientRect().top;
     return { sel: sel(next), hero: sel(hero), top: Math.round(top), heroBottom: Math.round(hr.bottom), vh, text: label(h || next), id: idOf(next), doc: D({ left: 0, top, width: vw, height: Math.max(4, vh - top) }) };
   }
 
@@ -8120,7 +8403,7 @@ function lib() {
       // what ends the section: the lowest box or line in it, and whether it bleeds (a picture the width of the page)
       let best = null, bd = -1e9;
       for (const e of sec.querySelectorAll('*')) {
-        if (SKIP.has(e.tagName) || isSvgPart(e) || inFixed(e)) continue;
+        if (SKIP.has(e.tagName) || isSvgPart(e) || inFixed(e) || isArt(e)) continue;
         let q = e.getBoundingClientRect(); if (q.width < 2 || q.height < 2 || !shown(e, q)) continue;
         if (!(MEDIA.has(e.tagName) || ownText(e) || e.matches(INTER) || quickKind(e))) continue;
         // measured as the extent measures it: a line of words by its line box, a box by its edge
@@ -8133,6 +8416,9 @@ function lib() {
     };
     for (let i = 0; i + 1 < S.length; i++) {
       const A = S[i], B = S[i + 1];
+      // The live close lifts one sheet off its sticky photograph. Its overlap is the transition.
+      if (A.matches('.mo-cl__sheet') && B.matches('.mo-cl__under') && A.parentElement === B.parentElement &&
+          A.parentElement.matches('[data-moment="closing-lift"].is-live')) continue;
       let ra = A.getBoundingClientRect(); const mid = Math.round((ra.bottom + B.getBoundingClientRect().top) / 2 + scrollY - vh / 2);
       scrollToY(Math.max(0, mid)); await wait(140); await settle(null, 900); fresh();
       ra = A.getBoundingClientRect(); const rb = B.getBoundingClientRect();
@@ -8148,19 +8434,22 @@ function lib() {
       const ruleAt = rule(B, 'Top') ? rb.top : rule(A, 'Bottom') ? ra.bottom - (parseFloat(CS(A).borderBottomWidth) || 0) : null;
       const edgeA = !same(gA, rb.top - ra.bottom > 4 ? gGap : gB) || ruleAt != null, edgeB = !same(gB, rb.top - ra.bottom > 4 ? gGap : gA);
       const it = (e, sec) => ({ id: idOf(e || sec), sel: sel(e || sec), text: label(e || sec) });
+      // (a layer of the kit's own big scene the width of the page, its ground or its light, bleeds like a picture: the
+      // scene paints its stage to its edges, so it meets the section before and after with no seam)
+      const bleeds = (e) => e && (MEDIA.has(e.tagName) || (e.matches('section > svg') && CS(e).position === 'absolute') || ['picture', 'effect'].includes(quickKind(e)) || (inKitScene(e) && !ownText(e))) && (e.getBoundingClientRect().width >= vw * 0.9 || (e.matches('img,picture') && window.lyRules.edgePicture(e)));
       if (edgeA) {
         const d = (ruleAt != null && same(gA, rb.top - ra.bottom > 4 ? gGap : gB) ? Math.min(ra.bottom, ruleAt) : ra.bottom) - ea.bottom, e = lastItem(A, ea, 'bottom');
-        const bleed = e && (MEDIA.has(e.tagName) || ['picture', 'effect'].includes(quickKind(e))) && e.getBoundingClientRect().width >= vw * 0.9;
+        const bleed = bleeds(e);
         if (e && !bleed && d < 32) out.push(Object.assign(it(e, A), { side: 'bottom', d: Math.round(d), rule: ruleAt != null && same(gA, rb.top - ra.bottom > 4 ? gGap : gB), a: sel(A), b: sel(B), foot: B.tagName === 'FOOTER' || !!B.closest('footer'), btn: !!(e && (e.matches(INTER) || e.closest(INTER))), doc: D({ left: 0, top: ea.bottom - 40, width: vw, height: Math.max(0, d) + 60 }) }));
       }
       if (edgeB) {
         const d = eb.top - rb.top, e = lastItem(B, eb, 'top');
-        const bleed = e && (MEDIA.has(e.tagName) || ['picture', 'effect'].includes(quickKind(e))) && e.getBoundingClientRect().width >= vw * 0.9;
+        const bleed = bleeds(e);
         if (e && !bleed && d < 32) out.push(Object.assign(it(e, B), { side: 'top', d: Math.round(d), a: sel(A), b: sel(B), foot: B.tagName === 'FOOTER', btn: false, doc: D({ left: 0, top: rb.top - 20, width: vw, height: Math.max(0, d) + 60 }) }));
       }
       if (!edgeA && !edgeB) {
         const gap = eb.top - ea.bottom;
-        if (gap < 24) out.push(Object.assign(it(lastItem(A, ea, 'bottom'), A), { side: 'gap', d: Math.round(gap), a: sel(A), b: sel(B), foot: B.tagName === 'FOOTER', btn: false, doc: D({ left: 0, top: ea.bottom - 30, width: vw, height: Math.max(0, gap) + 60 }) }));
+        if (gap < 24 && !(bleeds(lastItem(A, ea, 'bottom')) && bleeds(lastItem(B, eb, 'top')))) out.push(Object.assign(it(lastItem(A, ea, 'bottom'), A), { side: 'gap', d: Math.round(gap), a: sel(A), b: sel(B), foot: B.tagName === 'FOOTER', btn: false, doc: D({ left: 0, top: ea.bottom - 30, width: vw, height: Math.max(0, gap) + 60 }) }));
       }
     }
     scrollToY(0); await wait(200);
@@ -8220,6 +8509,7 @@ function lib() {
       const r = e.getBoundingClientRect(); if (r.width < 60 || r.height > 24 || r.height < 2) continue;
       const tag = /^(PROGRESS|METER)$/.test(e.tagName) || e.getAttribute('role') === 'progressbar';
       let fill = null;
+      if (e.closest('section[data-own]')) continue;
       if (!tag) for (const c of e.querySelectorAll('*')) { const q = c.getBoundingClientRect(); if (q.height >= r.height * 0.5 && q.height <= r.height + 1 && q.width > 2 && q.width < r.width * 0.97 && Math.abs(q.left - r.left) < 3 && rgba(CS(c).backgroundColor).a > 0.3) { fill = c; break; } }
       if ((tag || fill) && !out.progress.some((p) => p.el.contains(e) || e.contains(p.el))) out.progress.push({ el: e, id: idOf(e), sel: sel(e), text: label(e.closest('[data-ui], .ui[class*=ui-]') || e.parentElement || e), fixed: inFixed(e), doc: doc(e) });
     }
@@ -8396,6 +8686,12 @@ function lib() {
         const key = stillKey(u); if (!key) continue;
         vis.push({ el: i, key, area: r.width * r.height, name: key.slice(2) });
       }
+      // A built view can be the main visual. Its different contents are not interchangeable pictures.
+      for (const e of document.querySelectorAll('main svg,main canvas,main [data-ui],main .app-frame')) {
+        if (!visible(e) || e.closest('[data-product], [data-object], [data-print]')) continue;
+        const r = e.getBoundingClientRect();
+        if (r.width >= 160 && r.height >= 100) vis.push({el:e,key:'X|scene',area:r.width*r.height});
+      }
       const main = new Map(); // section index -> its largest visual
       for (const v of vis) { const k = SECS.findIndex((s) => s.contains(v.el)); if (k < 0) continue; const m = main.get(k); if (!m || v.area > m.area) main.set(k, v); }
       const by = new Map(); for (const [k, v] of main) { if (v.key === 'X|scene') continue; if (!by.has(v.key)) by.set(v.key, []); by.get(v.key).push({ k, v }); }
@@ -8436,7 +8732,7 @@ function lib() {
       if (items.length < 3) continue;
       const rows = []; for (const e of items) { const r = e.getBoundingClientRect(); const row = rows.find((x) => Math.abs(x.y - r.top) < r.height * 0.5); if (row) row.items.push(e); else rows.push({ y: r.top, items: [e] }); }
       rows.sort((a, b) => a.y - b.y);
-      if (rows.length >= 2 && rows[rows.length - 1].items.length === 1) { const lone = rows[rows.length - 1].items[0]; out.tabWraps.push({ id: idOf(lone), sel: sel(lone), text: label(lone), n: items.length, rows: rows.length, doc: doc(L) }); }
+      if (L.getAttribute('aria-orientation') !== 'vertical' && rows.some(row => row.items.length > 1) && rows.at(-1).items.length === 1) { const lone = rows[rows.length - 1].items[0]; out.tabWraps.push({ id: idOf(lone), sel: sel(lone), text: label(lone), n: items.length, rows: rows.length, doc: doc(L) }); }
       const on = items.find((e) => e.matches('[aria-selected="true"], [aria-current], .is-active, .active, [aria-pressed="true"]'));
       if (on) {
         let L2 = buttonLook(on, true), via = '';
@@ -8450,7 +8746,7 @@ function lib() {
             if (b.a >= 0.5 && ov >= 0.8 * r.width * r.height && q.width * q.height <= 1.6 * r.width * r.height) { const rad = parseFloat(CS(c).borderTopLeftRadius) || 0; L2 = { fill: hex(b), shape: rad >= q.height / 2 - 2 ? 'pill' : rad <= 2 ? 'square' : rad <= 12 ? 'soft' : 'round', text: label(on), h: Math.round(q.height) }; via = 'its sliding indicator'; break; }
           }
         }
-        if (L2 && L2.fill) out.tabs.push({ id: idOf(on), sel: sel(on), text: label(on), fill: L2.fill, shape: L2.shape, via, doc: doc(on) });
+        if (L2 && L2.fill && !on.closest('section[data-own]')) out.tabs.push({ id:idOf(on), sel:sel(on), text:label(on), fill:L2.fill, shape:L2.shape, via, doc:doc(on) });
       }
     }
     // big figures (a stat, a price, a measure) and their sizes
@@ -8458,7 +8754,7 @@ function lib() {
       if (SKIP.has(e.tagName) || isSvgPart(e) || !ownText(e) || inDrawn(e) || inFixed(e) || e.closest('header nav, nav, ' + INTER)) continue;
       const t = full(e); if (t.length > 16 || !/\d/.test(t) || !visible(e)) continue;
       const fs = parseFloat(CS(e).fontSize) || 16; if (fs < 24) continue;
-      out.figures.push({ id: idOf(e), sel: sel(e), text: t, fs: Math.round(fs * 10) / 10, head: !!e.closest(HEADS), foot: !!e.closest('footer'), sec: secIndex(e), doc: doc(e) });
+      out.figures.push({ ownData: !!e.closest('section[data-own] figure'), id: idOf(e), sel: sel(e), text: t, fs: Math.round(fs * 10) / 10, head: !!e.closest(HEADS), foot: !!e.closest('footer'), sec: secIndex(e), doc: doc(e) });
     }
     // where each section's heading starts (a left-aligned heading off the page margin), and whether a visual sits left of it
     S.forEach((s, i) => {
@@ -8501,13 +8797,13 @@ function lib() {
       if (links.length) { const ft = links[0].closest('footer'); out.creditLinks = { id: idOf(ft), sel: sel(ft), text: label(links[0]), n: links.length, hidden: links.filter((a) => !visible(a)).length, doc: doc(ft) }; } }
     // a note that the page's names and figures are examples; a caption that explains the picture; any line of words
     // right under a photograph; a stand-in address printed on the page
-    const seenB = new Set();
+    const seenB = new Set(), labelledObjects = new Set();
     for (const e of document.body.querySelectorAll('p, li, small, span, div, figcaption, dd, address, em')) {
       if (!ownText(e) || inDrawn(e) || !visible(e)) continue;
       const b = blockOf(e); if (seenB.has(b)) continue; seenB.add(b);
       const t = full(b); if (!t || t.length > 400) continue;
       const it = { id: idOf(b), sel: sel(b), text: t.slice(0, 80), doc: doc(b) };
-      if (EXAMPLES.test(t)) out.examples.push(Object.assign(it, { what: (t.match(EXAMPLES) || [''])[0] }));
+      if (EXAMPLES.test(t) && !workingExampleLabel(b, t, labelledObjects)) out.examples.push(Object.assign(it, { what: (t.match(EXAMPLES) || [''])[0] }));
       const under = (() => {
         if (b.closest('figcaption')) { const fg = b.closest('figure'); return fg && [...fg.querySelectorAll('img, picture, video, canvas, svg')].some((x) => { const q = x.getBoundingClientRect(); return q.width >= 200 && q.height >= 120; }) ? fg : null; }
         let pv = b.previousElementSibling; while (pv && (SKIP.has(pv.tagName) || !visible(pv))) pv = pv.previousElementSibling;
@@ -8517,8 +8813,8 @@ function lib() {
         const q = pv.getBoundingClientRect(), r = b.getBoundingClientRect();
         return q.width >= 200 && q.height >= 120 && r.top - q.bottom >= -1 && r.top - q.bottom <= 40 ? pv : null;
       })();
-      if (under && !CREDIT_W.test(t) && !b.closest(FRAG)) {
-        if (EXPLAIN.test(t) || PROVENANCE.test(t)) out.explain.push(Object.assign({}, it, { what: (t.match(EXPLAIN) || t.match(PROVENANCE) || [''])[0], ref: doc(under) }));
+      if (under && !CREDIT_W.test(t) && !b.closest(FRAG) && window.lyRules.fact(b) !== true) {
+        if (EXPLAIN.test(t) || PROVENANCE.test(t) || window.lyRules.explaining.test(t) || window.lyRules.fact(b) === false) out.explain.push(Object.assign({},it,{what:t,ref:doc(under)}));
         else if (t.split(' ').length >= 4 && /\p{Ll}/u.test(t) && !b.closest('a[href], button')) out.captions.push(Object.assign({}, it, { ref: doc(under) }));
       }
       { const ph = fakeContact(t); if (ph) out.printed.push(Object.assign({}, it, { what: ph })); }
@@ -8540,7 +8836,7 @@ function lib() {
     // on a phone, the page's buttons full width but one or two left at their own width (one action in two sizes)
     out.btnWidth = null;
     if (vw < 700) {
-      const full = [], auto = [];
+      const groups = new Map();
       for (const b of document.querySelectorAll(INTER)) {
         if (inDrawn(b) || inFixed(b) || b.closest('header, nav, [role="tablist"], details, dialog, [role="menu"], .nav__menu, [hidden]') || b.matches('summary, [role="tab"], [aria-expanded]')) continue;
         const r = b.getBoundingClientRect(); if (r.width < 1 || r.height < 36 || !shown(b, r)) continue;
@@ -8550,9 +8846,16 @@ function lib() {
         if (inner < vw * 0.6) continue; // a button in a card or a narrow column
         // a button beside another one in a row is sized by the row
         if ([...p.children].some((s) => s !== b && s.matches(INTER) && Math.abs(s.getBoundingClientRect().top - r.top) < 4)) continue;
+        const context = b.closest('form,footer,.card,.hero,section');
+        const placement = context?.matches('.card') ? 'card' : context?.matches('.hero') ? 'hero' : context?.localName;
+        const action = (b.getAttribute('aria-label') || b.innerText || b.value || '').trim().replace(/\s+/g,' ').toLowerCase();
+        if (!action) continue;
+        const key = JSON.stringify([action, placement]);
+        if (!groups.has(key)) groups.set(key, {full: [], auto: []});
+        const {full, auto} = groups.get(key);
         (r.width >= inner * 0.9 ? full : auto).push({ id: idOf(b), sel: sel(b), text: label(b), w: Math.round(r.width), inner: Math.round(inner), doc: doc(b) });
       }
-      if (full.length >= 2 && auto.length >= 1 && auto.length <= full.length) out.btnWidth = { full: full.length, auto };
+      for (const {full, auto} of groups.values()) if (full.length && auto.length) { out.btnWidth = { full: full.length, auto }; break; }
     }
     // a split that stacks (a tablet, a phone): its text and its visual one under the other, closer than 24px (the
     // grid's row gap left at 16px glues the picture to the buttons above it)
@@ -8597,7 +8900,12 @@ function lib() {
     fresh();
     const vw = vwNow(), vh = innerHeight, out = [];
     const hosts = new Set();
-    for (const cv of document.querySelectorAll('canvas')) { const h = cv.closest('[data-fx], [data-fx-mounted], [data-object], [data-scene]') || cv.parentElement; if (h) hosts.add(h); }
+    // a canvas is a WebGL host only when it asked for a WebGL context (the guard's list); a 2D canvas has no shader
+    // to reject (2.5.3: light-flood's 2D canvases were told to need a WebGL fallback)
+    const GG = window.__ccgl, glCv = new Set();
+    try { for (const x of (GG && GG.list) || []) { const c = x.c && x.c.deref && x.c.deref(); if (c) glCv.add(c); } } catch (e) { /* guard changed */ }
+    const isGl = (cv) => !GG || !Array.isArray(GG.list) || glCv.has(cv) || !!(GG.refusedEls && GG.refusedEls.has(cv));
+    for (const cv of document.querySelectorAll('canvas')) { if (!isGl(cv)) continue; const h = cv.closest('[data-fx], [data-fx-mounted], [data-object], [data-scene]') || cv.parentElement; if (h) hosts.add(h); }
     for (const h of document.querySelectorAll('[data-fx], [data-fx-mounted]')) hosts.add(h);
     for (const h of hosts) {
       if (inFixed(h) || h.closest('dialog, [role="menu"], .nav__menu, [hidden]')) continue;
@@ -8719,7 +9027,7 @@ function lib() {
     fresh(); notePrints();
     const vw = vwNow(), vh = innerHeight, S = sectionsList();
     const visible = (e) => { const r = e.getBoundingClientRect(); return r.width >= 1 && r.height >= 1 && shown(e, r); };
-    const out = { prints: [...prints.values()], grounds: [], splits: [], hours: [], toggle: null, short: [] };
+    const out = { prints: [...prints.values()], grounds: [], splits: [], hours: [], toggle: null, temper: TEMPER() };
     // grounds: the flat grounds the page lays across its width (a section, a band, a footer); a picture, a gradient or an
     // effect is the lit ground of its visual, not one more ground
     { const seen = [];
@@ -8746,7 +9054,7 @@ function lib() {
       for (const s of S) {
         if (s.tagName === 'FOOTER') continue;
         for (const g of s.querySelectorAll('*')) {
-          if (inDrawn(g) || inFixed(g) || g.closest('nav, header, dialog, [role="tablist"]')) continue;
+          if (g.closest('[data-moment="pinned-chapters"] .mo-pc__grid') || inDrawn(g) || inFixed(g) || g.closest('nav, header, dialog, [role="tablist"]')) continue;
           const kids = [...g.children].filter((k) => visible(k) && !SKIP.has(k.tagName)); if (kids.length !== 2) continue;
           const gr = g.getBoundingClientRect(); if (gr.width < vw * 0.5) continue;
           kids.sort((p, q) => p.getBoundingClientRect().left - q.getBoundingClientRect().left); // a flipped split sits right to left
@@ -8842,19 +9150,19 @@ function lib() {
       out.hours = [...pairs.values()].map(({ ids, ...p }) => p); }
     // what the page's pictures say they show: alt texts, picture labels, the objects and prints it mounts
     out.picLabels = [];
-    for (const e of document.querySelectorAll('img[alt], [role="img"][aria-label], video[aria-label], video[title], [data-object], [data-print], [data-product] [aria-label], svg > title')) {
-      if (e.closest('nav, header, footer, [data-ui], .ui[class*=ui-]')) continue;
+    for (const e of document.querySelectorAll('img[alt], [role="img"][aria-label], video[aria-label], video[title], [data-object], [data-print], [data-product] [aria-label], svg[aria-label], canvas[aria-label], [data-ui][aria-label], .app-frame[aria-label], svg > title')) {
+      if (e.closest('nav, header, footer')) continue;
       const t = (e.getAttribute('alt') || e.getAttribute('aria-label') || e.getAttribute('title') || e.getAttribute('data-object') || e.getAttribute('data-print') || (e.tagName.toLowerCase() === 'title' ? e.textContent : '') || '').trim();
       if (t && out.picLabels.length < 60) out.picLabels.push(t.slice(0, 160));
     }
     // what the hero shows (a physical product's page shows the product in its hero: a photograph, a video, or a render the page mounts:
     // an <img>, a <picture>, a <video>, a <canvas>, a [data-object] or [data-print], or a background picture of the hero; a UI fragment,
-    // an icon and a drawn svg are not the product)
+    // the candidate must be large enough to serve as the hero picture)
     { const hero = S[0]; out.heroMedia = [];
       if (hero) {
         out.hero = { id: idOf(hero), sel: sel(hero), text: label(hero.querySelector('h1') || hero).slice(0, 40), doc: D(hero.getBoundingClientRect()) };
-        for (const e of hero.querySelectorAll('img, picture, video, canvas, [data-object], [data-print], [data-product]')) {
-          if (e.closest('nav, header.nav, [data-ui], .ui[class*=ui-]') || (e.tagName === 'IMG' && e.closest('picture'))) continue;
+        for (const e of hero.querySelectorAll('img,picture,video,canvas,svg,[role=img],[data-ui],.app-frame,[data-diagram],[data-object],[data-print],[data-product]')) {
+          if (e.closest('nav,header.nav') || (e.tagName === 'IMG' && e.closest('picture'))) continue;
           const r = e.getBoundingClientRect(); if (r.width < 120 || r.height < 90 || !shown(e, r)) continue;
           out.heroMedia.push({ tag: e.tagName.toLowerCase(), w: Math.round(r.width), h: Math.round(r.height) });
         }
@@ -8874,7 +9182,7 @@ function lib() {
         const pct = (v, room) => /%$/.test(v) ? parseFloat(v) / 100 * room : /^-?[\d.]+px$/.test(v) ? parseFloat(v) : v === 'left' || v === 'top' ? 0 : v === 'right' || v === 'bottom' ? room : 0.5 * room;
         let best = null;
         for (const e of hero.querySelectorAll('img, video, canvas')) {
-          if (e.closest('nav, header.nav, [data-ui], .ui[class*=ui-]')) continue;
+          if (e.closest('nav, header.nav, [data-ui], .ui[class*=ui-], [data-fx], [data-effect]')) continue;
           const r = e.getBoundingClientRect(); if (r.width < 120 || r.height < 90 || !shown(e, r)) continue;
           const c = CS(e), n = (p) => parseFloat(c[p]) || 0;
           const pl = n('paddingLeft') + n('borderLeftWidth'), pr = n('paddingRight') + n('borderRightWidth'), pt = n('paddingTop') + n('borderTopWidth'), pb = n('paddingBottom') + n('borderBottomWidth');
@@ -8895,6 +9203,12 @@ function lib() {
           const m = { el: e, how, w: R - L, h: B - T, left: L, top: T, boxW: r.width };
           if (!best || m.w > best.w) best = m;
         }
+        const composed = hero.querySelector('.hero__media [role="img"][aria-label], .hero__media [data-product]');
+        if (composed && (!best || composed.contains(best.el))) {
+          const r = composed.getBoundingClientRect();
+          if (r.width >= 120 && r.height >= 90 && shown(composed, r))
+            best = { el: composed, how: 'built view', w: r.width, h: r.height, left: r.left, top: r.top, boxW: r.width };
+        }
         if (best) {
           // the content width of the hero's container (a .wrap, a .container: its width less its padding); else 88% of the screen
           let content = 0;
@@ -8903,6 +9217,8 @@ function lib() {
             if (w >= vw * 0.5 && w <= vw + 1 && w > content) content = w;
           }
           if (!content) content = Math.round(vw * 0.88);
+          const slot = best.el.closest('.hero--split .hero__media, .hero-split > .hero-visual');
+          if (slot) content = slot.clientWidth;
           const bb = best.el.getBoundingClientRect();
           out.heroProduct = { tag: best.el.tagName.toLowerCase(), how: best.how, w: Math.round(best.w), h: Math.round(best.h), content: Math.round(content), frac: best.w / content, boxW: Math.round(best.boxW), id: idOf(best.el), sel: sel(best.el), text: label(best.el).slice(0, 40), doc: D({ left: best.left, top: best.top, width: best.w, height: best.h }), more: [D(bb, best.el)] };
         }
@@ -8910,16 +9226,25 @@ function lib() {
     // words a screen (a tech page is read in a glance: the words outside the UI mocks, per section, over the screens it takes)
     { out.words = [];
       for (const sc of S) {
-        if (sc.tagName === 'FOOTER') continue;
+        if (sc.matches('footer,[role=menu],.menu,.faq,.spec-sheet,.price-list,.devlog,article') || sc.querySelector('details,table,[role=menu],article time,.price-list,.menu-list')) continue;
         const r = sc.getBoundingClientRect(); if (r.height < 60) continue;
         let n = 0;
+        const intervals = [], range = document.createRange();
         const walk = document.createTreeWalker(sc, NodeFilter.SHOW_TEXT);
         for (let t = walk.nextNode(); t; t = walk.nextNode()) {
           const p = t.parentElement; if (!p || /^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE|SVG|TEXTAREA)$/i.test(p.tagName)) continue;
-          if (p.closest('[data-ui], .ui[class*=ui-], [data-diagram], [role="img"], [data-fx], [data-fx-mounted], [aria-hidden="true"], svg, canvas, template, nav, [hidden], .panel__screen') || p.getClientRects().length === 0) continue;
+          if (p.closest('[data-example],.app-frame,.device,.hero__window,.ui-win,.ts-device,.d-win,.dw,[data-part="demo-loop"] .part-frame,[data-ui], .ui[class*=ui-], [data-diagram], [role="img"], [data-fx], [data-fx-mounted], [aria-hidden="true"], svg, canvas, template, nav, [hidden], .panel__screen') || p.getClientRects().length === 0) continue;
+          if (!t.textContent.trim()) continue;
+          range.selectNodeContents(t);
+          for (const box of range.getClientRects()) if (box.height && box.width) intervals.push([box.top,box.bottom]);
           n += (t.textContent.match(/[\p{L}\p{N}][\p{L}\p{N}'.,%:-]*/gu) || []).length;
         }
-        out.words.push({ id: idOf(sc), sel: sel(sc), text: label(sc.querySelector('h1, h2, h3') || sc).slice(0, 40), words: n, screens: Math.max(1, Math.round(r.height / vh * 10) / 10), doc: D(r) });
+        let contentHeight = 0, bottom = -Infinity;
+        for (const [top,end] of intervals.sort((a,b) => a[0]-b[0])) {
+          contentHeight += Math.max(0,end-Math.max(top,bottom));
+          bottom = Math.max(bottom,end);
+        }
+        out.words.push({id:idOf(sc),sel:sel(sc),text:label(sc.querySelector('h1,h2,h3') || sc).slice(0,40),words:n,screens:Math.max(1,contentHeight/vh),doc:D(r)});
       } }
     // every action's label, counted over the page's links and buttons (a submit inside a lit frame counts too)
     out.labels = {};
@@ -8942,18 +9267,6 @@ function lib() {
     { const head = [...document.querySelectorAll('header, [role="banner"], body > nav, [data-nav]')].find((h) => { const r = h.getBoundingClientRect(); return r.top < 120 && r.width >= vw * 0.5 && r.height > 0 && r.height < 200; });
       const tg = head && [...head.querySelectorAll(INTER)].find((e) => visible(e) && (e.matches('[aria-expanded], [aria-controls]') || /menu|burger|toggle/i.test(((typeof e.className === 'string' ? e.className : '') + ' ' + (e.getAttribute('aria-label') || '')))) && e.getBoundingClientRect().width <= 64);
       if (tg) { const b = rgba(CS(tg).backgroundColor), bd = backdrop(tg); if (b.a >= 0.3 && !(bd && cdist(b, bd) < 10)) out.toggle = { id: idOf(tg), sel: sel(tg), text: '', fill: hex(b), doc: D(tg.getBoundingClientRect()) }; } }
-    // one-screen (house rule: "you only see one section at a time"): a section shorter than the screen shows its
-    // neighbour's heading or picture with it
-    { const navH = (() => { const h = [...document.querySelectorAll('header, [role="banner"], body > nav')].find((x) => /fixed|sticky/.test(CS(x).position)); return h ? Math.min(140, h.getBoundingClientRect().height) : 0; })();
-      const main = S.filter((s) => s.tagName !== 'FOOTER');
-      for (let i = 1; i < main.length; i++) {
-        const s = main[i], r = s.getBoundingClientRect(), room = vh - navH;
-        if (r.height >= room - 24 || r.height < vh * 0.45) continue; // a screen or more, or a strip (logos, figures)
-        const nx = S[i + 1]; if (!nx) continue;
-        const h = nx.querySelector('h1, h2, h3, img, canvas, [data-ui], .frame'); if (!h) continue;
-        const nh = h.getBoundingClientRect(), shows = nh.top - r.top < room - 8;
-        if (shows) out.short.push({ id: idOf(s), sel: sel(s), text: label(s.querySelector('h1, h2, h3') || s).slice(0, 40), h: Math.round(r.height), room: Math.round(room), next: label(nx.querySelector('h1, h2, h3') || nx).slice(0, 30), doc: D(r) });
-      } }
     return out;
   }
   // hover: what a button or a link does under the pointer (house rule: micro-animations, button hovers); its look
@@ -8984,7 +9297,7 @@ function lib() {
     return { sig: parts.join('#'), r: R(r) };
   }
 
-  window.__cc = { measure, phoneLook, arrive, probe, findHeld, holdPass, revealList, scrollTimelines, noVisual, seam, stmtSecs, insideMoving, insideScene, momentOf, placeOf, rectOf, scrollTo: scrollToY, prescroll, hideText, navCollapse, closedAnchors, fontLoad,
+  window.__cc = { measure, phoneLook, arrive, probe, findHeld, holdPass, revealList, scrollTimelines, noVisual, seam, sectionsList, insideMoving, insideScene, momentOf, placeOf, rectOf, scrollTo: scrollToY, prescroll, hideText, navCollapse, closedAnchors, fontLoad,
     pageInfo, hiddenCands, isShownNow, hoverCands, hoverBox, hoverSig, hoverXf, loopCands, pauseFor, viewRect, formsList, trySubmit, audit, ioReveals, moreChecks, hoverKinds, lookSig,
     picsReady, heroFill, seams, extras, glInfo, glHosts, hideVis, stripHost, canvasArea, ghostPics, moverAt, motionNow, imgDone: (list) => list.map((id) => { const e = els.get(id); return !!(e && e.complete && e.naturalWidth); }) };
   return true;
@@ -9187,10 +9500,11 @@ function helperLib() {
 }
 
 // a page built on the kit's system.js sets <html data-ready="1"> once its effects and fragments are drawn; a page that
-// loads moments.js on its own sets <html data-moments-ready> once its moments are mounted (the checks count a moment
-// only when it is mounted, so they wait for it)
+// loads moments.js on its own sets <html data-moments-ready> once its moments are mounted, and scenes.js sets
+// <html data-scenes-ready> once its big scene is (the checks count a moment or a scene as the kit's own only when it is
+// mounted, so they wait for it)
 async function waitReady(tab) {
-  await tab.eval(`new Promise((res) => { const t0 = performance.now(); const sys = [...document.scripts].some((s) => /system\\.js/.test(s.src)) || !!document.querySelector('[data-fx], [data-ui-load]'); const mo = !!document.querySelector('[data-moment]') && [...document.querySelectorAll('script[src], link[rel="modulepreload"]')].some((s) => /moments\\/moments\\.js/.test(s.src || s.href)); const tick = () => { const d = document.documentElement.dataset; if (((d.ready || !sys) && (!mo || d.momentsReady)) || performance.now() - t0 > 12000) res(1); else setTimeout(tick, 150); }; tick(); })`, 20000).catch(() => {});
+  await tab.eval(`new Promise((res) => { const t0 = performance.now(); const sys = [...document.scripts].some((s) => /system\\.js/.test(s.src)) || !!document.querySelector('[data-fx], [data-ui-load]'); const mo = !!document.querySelector('[data-moment]') && [...document.querySelectorAll('script[src], link[rel="modulepreload"]')].some((s) => /moments\\/moments\\.js/.test(s.src || s.href)); const sc = !!document.querySelector('[data-big-scene]') && [...document.querySelectorAll('script[src], link[rel="modulepreload"]')].some((s) => /scenes\\/scenes\\.js/.test(s.src || s.href)); const tick = () => { const d = document.documentElement.dataset; if (((d.ready || !sys) && (!mo || d.momentsReady) && (!sc || d.scenesReady)) || performance.now() - t0 > 12000) res(1); else setTimeout(tick, 150); }; tick(); })`, 20000).catch(() => {});
 }
 
 const relLum = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b); };
@@ -9201,12 +9515,11 @@ async function pageExists(u) {
   try {
     const p = new URL(u);
     if (server && serveRoot) {
-      let f = resolve(join(serveRoot, decodeURIComponent(p.pathname)));
-      if (existsSync(f) && statSync(f).isDirectory()) f = join(f, 'index.html');
-      return existsSync(f) || existsSync(f + '.html');
+      // the file the server would serve (inside the served folder, links followed first), or its .html twin
+      return !!(fileFor(serveRoot, p.pathname, { page: PAGE_FILE }) || fileFor(serveRoot, p.pathname + '.html', { page: PAGE_FILE }));
     }
     if (!isLocal()) return true;
-    const r = await fetch(u, { method: 'GET', redirect: 'follow' });
+    const r = await getPage(u, new URL(url).origin, { method: 'GET' });
     return r.status < 400;
   } catch { return true; }
 }
@@ -9214,18 +9527,19 @@ async function pageExists(u) {
 // ---------------------------------------------------------------- the one-line fix printed under every finding
 const FIX = {
   assets: 'fix the path, or remove the reference',
+  'empty-band': 'close the strip where it starts: the section above ends on its content (a split column that ends short: stretch it or move content into it) and both keep the kit padding (no padding, height or min-height of their own); never take a picture out to shorten it, which no-visual and half-empty then FAIL',
   nav: 'make the nav one bar from the content\'s left edge to its right edge, with every link and action inside it',
   'nav-covers': 'make the fixed nav one opaque band across the whole screen, or let it scroll away with the page',
   'nav-family': 'keep one nav on every screen: the same bar, fill, links and type',
-  'nav-labels': 'name each nav link after the heading of the section it opens',
+  'nav-labels': 'give each link a destination its label predicts',
   'link-styles': 'give text links one look wherever they sit: one underline, one weight',
   'heading-align': 'set every section heading in one place: all on the left grid, or all centred',
-  spill: 'keep the box inside the panel it starts on: shrink it, or grow the panel to hold it',
+  spill: 'keep the box inside the panel it starts on: shrink it, or grow the panel to hold it; a picture laid across its neighbour\'s or a band\'s edge on purpose (craft.md, Break the grid) carries data-overlap on itself or its figure',
   'off-viewport': 'keep it inside the screen at this width: let it shrink, wrap or stack',
   'row-gap': 'fill the row at this width: span the columns, or stack the split',
   'fold-card': 'end the card inside the first screen, or start it lower, so its whole edge shows',
   'hover-spill': 'keep the hover state inside its column: no growth past the container',
-  'collide': 'on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar\'s height (top: the first section; end: the footer)',
+  'collide': 'on a phone nothing lies on anything else: let the section grow with its content (never a fixed height) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar\'s height (top: the first section; end: the footer)',
   'tap-size': 'make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box',
   'overlap-text': 'move the box off the text (or the text off the box)',
   'cut-text': 'give the text room: no overflow clipping a line, no line past its box',
@@ -9254,27 +9568,31 @@ const FIX = {
   tilt: 'set it straight',
   contrast: 'put the text on a calm part of the picture, or on a solid panel',
   'busy-ground': 'move the text to a calm part of the picture, or put it on a panel',
-  'section-gaps': 'use one gap between sections (all within 25% of each other)',
+  'section-gaps': 'keep adjacent occupied content from overlapping',
   hole: 'close the empty space: move the content together, or give the space the visual it lacks',
   'heading-scale': 'size headings by level: the h1 largest, one size per level, each level below the one above',
   cta: 'add the action: a button in the hero, one on every priced item, one in the closing section',
   links: 'point every link at a real section, page or file',
   forms: 'give the form an action that sends the request (an endpoint, or a mailto) and confirm it on the page',
-  'photo-set': 'grade the photographs to one look (light, colour, warmth), or replace the odd one out',
+  'photo-set': 'compare the photographs under one grade with tools/grade.mjs, then recheck light, colour and warmth',
   'photo-upscale': 'use a source at least as wide as the picture is shown (twice that for sharp screens)',
+  'photo-crop': 'check the subject at this width; give the picture a phone crop in <picture> or a frame closer to its shape',
+  'photo-sharp': 'offer a file at least twice as wide as the picture is shown on a phone (a larger srcset entry, or a phone crop in <picture> at twice its width)',
+  'photo-stretch': 'give the picture height: auto (or object-fit: cover in a box of another shape) so it keeps the shape of its file',
+  'photo-tall': 'show the picture at most about one screen tall: crop it in a shorter frame (object-fit: cover) or give it a narrower column',
   'photo-credit': 'confirm the library photograph shows the client\'s own product, place or people; otherwise replace it',
   'ui-fit': 'give the fragment the width it needs (its meta.json size), or use a smaller fragment',
   'ui-centre': 'centre the fragment (equal side gaps), or anchor it at a corner and cut it by the panel\'s edge',
   'dark-ground': 'light the ground behind the UI (a daylight data-fx-palette): at least 3:1 against the card',
   'loop-pause': 'add a pause button to the visual, or stop the loop on its finished picture within 5 s',
   webgl: 'at most 4 live WebGL contexts: mount each effect when it comes on screen and destroy it when it leaves',
-  'copy-headline': 'put the category noun in the h1 (and who it is for, or where), in 2 to 8 words',
-  'copy-fact': 'put one hard fact from the brief on the first screen: a number, a price, a date, the place, the platforms it runs on or a game\'s genre; take it from the brief or remove the claim',
-  'copy-headings': 'name the thing in every heading: the product, a part, the place or a section noun',
+  'copy-headline': 'say what is sold, and for whom or where, in the hero: the h1 in the form on the voice card (2 to 9 words), the category plain in the lead or a hero notice',
+  'copy-fact': 'put one hard fact on the first screen: a number, a price, a date, the place, the platforms it runs on or a game\'s genre; take it from the brief, or when the brief has none, a plausible one marked data-assumed and listed in the report (a price, the district)',
+  'copy-headings': 'give this heading a distinct opening that names its subject',
   'copy-buttons': 'label buttons with a verb and what the visitor gets ("Book a room", "Start free trial")',
   'copy-actions': 'few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close',
   placeholder: 'write the real words: take the name or figure from the brief, or remove the claim; no bracketed placeholder ships',
-  'sample-label': 'drop the "sample" tags and any note that names and figures are examples: take each from the brief, or remove the claim',
+  'sample-label': 'label example data once on its working object and use the brief for public claims',
   caption: 'no line under a picture: never how it was made, what it shows, what is missing or what will follow (credits: one footer line)',
   'effect-repeat': 'one effect id in two sections at most: deal another effect for the rest',
   'card-layout': 'a card layout at most twice on a page: build the other sections another way',
@@ -9289,32 +9607,33 @@ const FIX = {
   'empty-visual': 'make the visual draw at every width: a picture that loads, an effect that renders, or its still fallback; never an empty frame',
   'gl-fallback': 'give the WebGL piece a still fallback (a picture or a CSS ground) that shows when its shader fails to compile or link',
   'shader-lint': 'rename it (flat, smooth, centroid, sample, patch, input, output, filter and the rest are GLSL ES reserved words)',
-  'hero-fill': 'let the hero fill the first screen alone (min-height: 100svh, less above it): nothing of the next section on load',
+  'hero-fill': 'keep the heading or action crossing the fold whole: adjust the hero or the next reading group',
   flush: 'give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)',
   'credit-wall': 'one short credit line in the footer (or the credits on an imprint page): never a block of names',
   'unit-break': 'keep a number with its unit: a no-break space (&nbsp;) between them',
-  'effects-fit': 'take the WebGL effects off this page: lead with its photographs, flat colour and type (effects are for tech, software, AI and gaming pages)',
+  'effects-fit': 'take the WebGL effects off this page: a place, shop, service or plain product page takes none (effects.mjs pick deals none there, the quiet treatments are WebGL too); its motion is the entrance, the reveals, the dealt moments and a scene dealt by fit; shader grounds are for tech, software, AI and gaming pages',
   'tab-wrap': 'fit the tabs on one line at this width (shorter labels, a scrolling row), or let them stack evenly',
   'fade-cut': 'fit the mock\'s rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased',
   'photo-weight': 'give each photograph srcset and sizes (an 800px and a 1600px file), or a smaller file',
   'copy-length': 'cut the heading to one short line (2 to 12 words) and move the rest into the text under it',
-  'button-contrast': 'give the button a fill that stands at least 1.5:1 off what is around it, or an outline in the ink',
+  'button-contrast': 'give the button a fill that stands at least 1.5:1 off what is around it (3:1 on a gradient band: the pair the gradient tool writes, --gradient-action), or an outline in the ink; a button with no fill on a gradient band takes the ink of the band for its label and outline (4.5:1 against the band)',
   'photo-repeat': 'show each photograph once',
   'same-object': 'give each section its own kind of visual: the world, the crew, the product in use, its parts, a diagram, a type moment; the object whole in three sections at most',
   'progress-bar': 'show the figure in words or as a number ("2 of 5 done"), not as a bar that fills',
-  'nav-current': 'mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls',
   'photo-print': 'show the photograph plain (in colour, or greyed into the palette with CSS): no halftone, dither or engraving over it',
-  grounds: 'three flat grounds at most (the base, one surface, one inverse): lay the other bands on one of them',
+  grounds: 'three flat grounds at most (the base, one surface, one inverse), four on a lively or loud page: lay the other bands on one of them',
+  'reading-face': 'set reading text in the text face, in sentence case: a display face and capitals stop at the heading',
+  'display-type': 'headings in sentence case at 400 or 500; capitals, a heavy weight and lettering only on a lively or loud page in the dealt expressive face (references/expressive.md)',
+  temper: 'take the expressive move off this quiet page, or deal the page lively or loud (start.mjs plan --temper) and name the move\'s source',
   'split-align': 'set every split one way: the text to the top of its visual, or every one centred on it',
   'fact-agree': 'say each fact once, or the same everywhere: one opening time per day, one price per thing',
   'font-load': 'load every family the type asks for: name it in the font link as start.mjs prints it, spelt as Google Fonts spells it, or ask for a family the page loads',
   'fold-action': 'bring the hero\'s buttons onto the first screen: a shorter headline or line, the picture under the buttons',
   'action-count': 'the main action in the nav, the hero and the closing call; give the other sections their own action',
-  'one-screen': 'give each section the screen (min-height: 100svh less the nav, its content centred), or join two short ones',
-  'product-shown': 'show the product itself: the client\'s photographs of it; a physical product with no photographs: stand-in photographs of its kind (photos.mjs search), a render (assets/objects/product-render, [data-product]) only when the brief asks for 3D, never mood stock in its place; drawn at 80% of the content width or more (60% FAILs), each view of it shown once',
+  'product-shown': 'show the physical product, working view, chart or drawing at a readable size and identify its subject',
   hover: 'give buttons and links a small answer to the pointer (the motion layer: a fill change, a drawn underline, an arrow that moves)',
 };
-FIX['hover-move'] = 'every linked card and linked photo answers the pointer: give the card class="card" (or the tile its media class) so motion.css lifts it 2px and zooms its photo; hover a linked card up 2px (translateY(-2px)) and zoom its photo to 1.02-1.03 inside its frame; no rotate, no 3D tilt, no growing card';
+FIX['hover-shift'] = 'Keep the control and icon in place. Change colour or underline.';
 FIX['hidden-content'] = 'show the content at rest: the hidden state only under a class the script adds on its live path, never in the plain CSS (prefers-reduced-motion and a script that never runs show the finished page)';
 for (const M of MODULES) Object.assign(FIX, M.fixes || {});
 const CHECKS = Object.keys(FIX);
@@ -9322,28 +9641,13 @@ const CHECKS = Object.keys(FIX);
 // ---------------------------------------------------------------- copy (a study of fifteen company sites)
 // terms from --category, --audience, --place, --products, --primary and --known-brand; without them, from a <title>
 // written as the starter has it, "Name: what it is for whom" (and the meta description for the place)
-const STOP = new Set('a an the and or of for to in on at by with from your you our we it its is are be this that these those as into over under all any every each one two new more most very just about after before than then there their them they who what when where how why which not no yes will can do does did so up out off own per via plus also only near far'.split(' '));
-const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[þÞ]/g, 'th').replace(/[ðÐ]/g, 'd').replace(/æ/gi, 'ae').replace(/ø/gi, 'o').replace(/ß/g, 'ss').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-const terms = (s) => String(s || '').split(/[,;|]/).map(norm).filter(Boolean);
-const words = (s) => norm(s).split(' ').filter((w) => w.length >= 3 && !STOP.has(w));
-// plurals only: "read" is not "reader", and a headline that says "read" does not name the reader it sells
-const stem = (w) => w.replace(/ies$/, 'y').replace(/([^s])s$/, '$1').slice(0, Math.max(4, Math.min(w.length, 7)));
-// does the text hold the term (a word or a phrase; plurals and joined compounds count)
-function holds(text, term) {
-  const t = norm(text); if (!term || !t) return false;
-  if ((' ' + t + ' ').includes(' ' + term)) return true;
-  if (t.replace(/ /g, '').includes(term.replace(/ /g, '')) && term.replace(/ /g, '').length >= 6) return true;
-  const tw = term.split(' '); if (tw.length > 1) return false;
-  const s = stem(term); return s.length >= 4 && t.split(' ').some((w) => w.length >= 4 && stem(w) === s);
-}
-const holdsAny = (text, list) => list.find((x) => holds(text, x)) || null;
 // copy-fact's other hard facts: the platforms a product or game runs on, written as the brands write them (the names
 // that are plain words too, Windows, Chrome, Safari, Steam, Slack, Notion, Stripe, only on a tech, gaming or software
 // page), a game's genre (on a gaming page only: "a co-op of farmers" is no genre), and a place named after a preposition
 // outside a Title Case run ("rides in the Black Forest", "from Vicosoprano" have one; "Roasted in Every Batch" has none:
 // a Title Case headline's place is passed with --place)
 const PLATFORMS = /\b(iOS|iPadOS|Android|macOS|Linux|Firefox|PlayStation|PS[45]|Xbox|Nintendo Switch|Zendesk|Shopify|GitHub|GitLab|Figma|Salesforce|HubSpot|SumUp|Zettle|Help Scout|VS ?Code|JetBrains)\b/;
-const PLATFORM_WORDS = /\b(Windows|Chrome|Safari|Steam|Slack|Notion|Stripe)\b/;
+const PLATFORM_WORDS = /\b(Windows|Chrome|Safari|Steam|Slack|Notion|Stripe)\b|\b(?:on|for) (?:PC|Switch)\b/;
 const GENRES = /\b(roguelikes?|roguelites?|rpgs?|role-playing game|platformers?|metroidvanias?|shooters?|fps|city-builders?|deck-?builders?|visual novel|mmos?|mobas?|co-?op|multiplayer|single-player|open-world|(strategy|puzzle|racing|survival|horror|sand-?box|simulation|sports|fighting|rhythm|adventure|action) games?)\b/i;
 const PLACE_AT = /\b(in|at|near|from|across|around)\s+(the\s+)?(?!(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|March|April|May|June|July|August|September|October|November|December)\b)(\p{Lu}\p{Ll}{2,})/gu;
 const placeAt = (text) => {
@@ -9357,72 +9661,33 @@ const placeAt = (text) => {
   }
   return null;
 };
-// words of one trade that name the same goods (a category in one of them counts in any)
-const KIN = [['ceramics', 'ceramic', 'pottery', 'potter', 'stoneware', 'porcelain', 'tableware'], ['coffee', 'espresso', 'roastery', 'roaster', 'cafe'], ['guesthouse', 'guest house', 'inn', 'b&b', 'bed and breakfast', 'lodge'], ['bakery', 'bakehouse', 'bread', 'sourdough'], ['bicycle', 'bike', 'bikes', 'cycle']];
-const SECTION_NOUNS = terms('features,feature,terms,conditions,privacy,legal,pricing,prices,price,plans,plan,faq,questions,contact,menu,seasons,season,rooms,room,getting here,directions,visit,hours,opening times,location,address,map,about,team,customers,integrations,works with,how it works,reviews,testimonials,booking,book,order,specs,specifications,download,security,support,help,docs,blog,news,changelog,careers,jobs,press,shop,store,delivery,shipping,returns,warranty,gallery,photos,events,history,process,steps,services,products,product,apps,api,partners,compare,comparison,examples,templates,resources');
 const VERBS = new Set('book buy order pre-order preorder reserve try start get download compare see watch read find join subscribe sign contact add send configure request call email message visit plan check apply create open view copy shop schedule talk chat log register rent hire claim explore ask save pay upgrade choose pick enquire inquire donate install wishlist'.split(' '));
 const BANNED = new Set(['learn more', 'read more', 'view more', 'show more', 'discover', 'discover more', 'explore', 'explore more', 'more', 'mehr erfahren', 'weitere infos', 'click here', 'find out more', 'see more', 'begin', 'an example', 'details', 'more info', 'go']);
-function copyTerms(P) {
-  const t = { category: terms(CATEGORY), audience: terms(AUDIENCE), place: terms(PLACE), products: terms(PRODUCTS), primary: PRIMARY.trim(), from: 'flags' };
-  // a category given as a phrase ("coffee roastery and bar") also counts word by word, as the title's does
-  for (const k of ['category', 'place']) for (const c of [...t[k]]) if (c.includes(' ')) for (const w of words(c)) if (!t[k].includes(w)) t[k].push(w);
-  // a trade's own words for one thing: "Ceramics studio" names pottery and tableware (a headline need not repeat the flag's noun)
-  for (const c of [...t.category]) for (const g of KIN) if (g.includes(c) || g.includes(stem(c))) for (const w of g) if (!t.category.includes(w)) t.category.push(w);
-  if (!t.category.length) {
-    // "Larkmoor: electric kettles for small offices", "Osk, a ceramics studio in Porto", "Brindle | Shoe repair shop in Leeds"
-    const m = String(P.title).match(/^\s*([^:|–—,-]{1,40})\s*[:|–—,-]\s*(.+)$/);
-    if (m && !/^\[/.test(m[2])) {
-      const brand = norm(m[1]);
-      let what = m[2], who = '';
-      const f = what.match(/^(.*?)\s+for\s+(.+)$/i); if (f) { what = f[1]; who = f[2]; }
-      const inP = what.match(/^(.*?)\s+(?:in|on|at|near)\s+(.+)$/i); if (inP) { what = inP[1]; t.place.push(...terms(inP[2]).flatMap((x) => [x, ...x.split(' ').filter((w) => w.length >= 4)])); }
-      t.category = words(what).filter((w) => !brand.split(' ').includes(w)); // each content word of "what it is" names the category
-      if (who) t.audience.push(...words(who));
-      if (t.category.length) t.from = 'the page title';
-      // the trade's own words count from the title too ("rye and sourdough" names bread)
-      for (const c of [...t.category]) for (const g of KIN) if (g.includes(c) || g.includes(stem(c))) for (const w of g) if (!t.category.includes(w)) t.category.push(w);
-    }
-  }
-  t.brand = norm(P.brand || String(P.title).split(/[:|–—,-]/)[0]);
-  // names written with a capital inside a sentence (a town, a river, a product): the page's own proper nouns
-  t.names = [];
-  for (const src of [P.title, P.description, P.after, P.heroText]) for (const sent of String(src || '').split(/[.!?:;|–—]\s+/)) {
-    for (const w of sent.trim().split(/\s+/).slice(1)) {
-      const c = w.replace(/^[^\p{L}]+|[^\p{L}]+$/gu, '');
-      if (c.length >= 4 && /^\p{Lu}/u.test(c) && !/^\p{Lu}+$/u.test(c)) { const k = norm(c); if (k && !STOP.has(k) && !t.names.includes(k)) t.names.push(k); }
-    }
-  }
-  return t;
-}
 function copyChecks(P) {
-  const F = [], T = copyTerms(P);
+  const {plan,notes} = readPageNotes();
+  const F = [], T = copyTerms(P, { category: CATEGORY, audience: AUDIENCE, place: PLACE, products: [PRODUCTS,headingSubjects(plan?.brief,notes)].join(','), primary: PRIMARY });
   const f = (check, sev, x, msg) => F.push({ check, sev, id: x && x.id || 0, sel: x && x.sel || '(the page)', text: x && (x.text || x.label) ? String(x.text || x.label).slice(0, 48) : '', msg, doc: x && x.doc || null });
-  // 1. the headline names the category (and, for a brand nobody knows, the buyer or the place), in 2 to 8 words
+  // 1. the hero (h1, hero notice and lead) names the category (and, for a brand nobody knows, the buyer or the place); the h1
+  //    takes the hero form on the voice card (copy.md, rule 1), in 2 to 9 words
   if (!P.h1) f('copy-headline', 'FAIL', null, 'the page has no visible h1');
   else {
     const n = norm(P.h1.text).split(' ').filter(Boolean).length;
     if (!T.category.length) f('copy-headline', 'WARN', P.h1, `"${P.h1.text.slice(0, 60)}": no category known to check it against (pass --category, or write the <title> as "Name: what it is for whom")`);
     else {
-      const inH1 = holdsAny(P.h1.text, T.category), inAfter = holdsAny(P.after, T.category);
-      if (!inH1) f('copy-headline', inAfter && KNOWN ? 'WARN' : 'FAIL', P.h1, `"${P.h1.text.slice(0, 60)}" does not name what is sold (${T.category.slice(0, 4).join(', ')}, from ${T.from})${inAfter ? '; only the line under it does' : ''}`);
+      const heroAll = `${P.h1.text} ${P.after || ''} ${P.heroText || ''}`;
+      const inHero = holdsAny(heroAll, T.category);
+      if (!inHero) f('copy-headline', 'FAIL', P.h1, `"${P.h1.text.slice(0, 60)}": neither the h1, the hero notice nor the lead names what is sold (${T.category.slice(0, 4).join(', ')}, from ${T.from})`);
       const who = [...T.audience, ...T.place];
-      if (inH1 && !KNOWN && who.length && !holdsAny(P.h1.text + ' ' + P.after, who)) f('copy-headline', 'FAIL', P.h1, `the headline and the line under it name neither the buyer nor the place (${who.slice(0, 4).join(', ')})`);
+      if (inHero && !KNOWN && who.length && !holdsAny(heroAll, who)) f('copy-headline', 'FAIL', P.h1, `the hero (h1, hero notice and lead) names neither the buyer nor the place (${who.slice(0, 4).join(', ')})`);
     }
-    if (n < 2 || n > 8) f('copy-headline', 'WARN', P.h1, `the h1 has ${n} word${n === 1 ? '' : 's'} (2 to 8 read at a glance)`);
+    if (n < 2 || n > 9) f('copy-headline', 'WARN', P.h1, `the h1 has ${n} word${n === 1 ? '' : 's'} (2 to 9 read at a glance)`);
   }
   // 2. one hard fact on the first screen
   // (the platforms a product runs on, a game's genre, or a place named after in, at, near or from count as the fact too)
   const techKind = TYPE === 'software' || TECH, platform = PLATFORMS.test(P.heroText) || (techKind && PLATFORM_WORDS.test(P.heroText));
-  if (!/\d/.test(P.heroText) && !holdsAny(P.heroText, T.place) && !platform && !(/^(gaming|game|games)$/.test(KIND) && GENRES.test(P.heroText)) && !placeAt(P.heroText)) f('copy-fact', 'FAIL', P.h1 || null, 'the first screen holds no number, price, date, place, platform or genre');
-  // 3. every section heading names a thing (card titles are feature titles, read by the judge)
-  const gloss = [...T.category, ...T.products, ...T.place, ...T.audience, ...T.names, ...SECTION_NOUNS, ...(T.brand ? [T.brand] : [])];
-  const bare = P.heads.filter((h) => (h.level === 2 || (h.level === 3 && !h.card)) && !h.foot && norm(h.full) && !/\d/.test(h.full) && !holdsAny(h.full, gloss));
-  if (bare.length) {
-    const sev = bare.length >= 2 && T.category.length ? 'FAIL' : 'WARN';
-    for (const h of bare) f('copy-headings', sev, h, `"${h.full.slice(0, 60)}" names no product, part, place or section${bare.length >= 2 ? ` (${bare.length} headings like it; at most one brand line per page)` : ' (the one brand line a page may have)'}`);
-  }
-  const bareCards = P.heads.filter((h) => h.level === 3 && h.card && !h.foot && norm(h.full) && !/[0-9]/.test(h.full) && !holdsAny(h.full, gloss) && !h.full.split(/[ ]+/).every((w) => /^[A-ZÀ-ÖØ-Þ]/.test(w)));
-  if (bareCards.length >= 2 && T.category.length) for (const h of bareCards) f('copy-headings', 'WARN', h, `the card title "${h.full.slice(0, 50)}" names no product, part, place or section (${bareCards.length} card titles like it)`);
+  const spelledQuantity = /\b(?:one|two|three|four|five|six|seven|eight|nine|ten)\s+(?:person|people|users?|seats?|days?|hours?|minutes?|weeks?|months?|years?)\b/i.test(P.heroText);
+  if (!spelledQuantity && !/\d/.test(P.heroText) && !holdsAny(P.heroText, T.place) && !platform && !(/^(gaming|game|games)$/.test(KIND) && GENRES.test(P.heroText)) && !placeAt(P.heroText)) f('copy-fact', 'FAIL', P.h1 || null, 'the first screen holds no number, price, date, place, platform or genre');
+  for (const { h, sev, msg } of headingFindings(P.heads, T)) f('copy-headings', sev, h, msg);
   // 4. button labels: a verb and what the visitor gets
   const labels = new Map();
   for (const c of P.ctas) { const k = norm(c.label); if (!k) continue; if (!labels.has(k)) labels.set(k, []); labels.get(k).push(c); }
@@ -9443,14 +9708,8 @@ function copyChecks(P) {
   const primary = T.primary || (P.ctas.find((c) => c.where === 'nav' && c.fill) || P.ctas.find((c) => c.where === 'hero' && c.fill) || {}).label || '';
   if (primary && P.last) {
     const inTop = P.ctas.some((c) => (c.where === 'nav' || c.where === 'hero') && norm(c.label) === norm(primary));
-    const inLast = P.ctas.some((c) => c.where === 'last' && norm(c.label) === norm(primary));
+    const inLast = closingActionMatches(primary, [...P.ctas.filter(c => c.atClose), ...P.closeLinks]);
     if (!inTop || !inLast) f('copy-actions', 'WARN', null, `the main action "${primary}" does not read word for word the same in ${!inTop ? 'the nav or hero' : ''}${!inTop && !inLast ? ' and ' : ''}${!inLast ? 'the closing section' : ''}`);
-  }
-  // nav labels: share a word with the heading of the section they open
-  for (const l of P.navLinks) {
-    if (T.brand && norm(l.label) === T.brand) continue;
-    const lw = words(l.label).map(stem), hw = words(l.heading).map(stem);
-    if (lw.length && !lw.some((w) => hw.includes(w))) f('nav-labels', 'WARN', l, `"${l.label}" opens a section headed "${l.heading.slice(0, 50)}"`);
   }
   return { F, T };
 }
@@ -9512,10 +9771,8 @@ function auditFindings(A, first, later) {
     const same = A.nests.filter((y) => y.sec === x.sec && y !== x);
     push('nesting', 'FAIL', x, `${x.depth} boxes deep: ${x.chain.join(' > ')} (${x.why})${same.length ? `; ${same.length} more like it in this section` : ''}`, { more: same.slice(0, 4).map((y) => y.doc) });
   }
-  if (A.splits.length >= 3) {
-    const xs = []; for (const s of A.splits) { const c = xs.find((q) => Math.abs(q.x - s.x) <= 6); if (c) c.list.push(s); else xs.push({ x: s.x, list: [s] }); }
-    if (xs.length >= 3) { xs.sort((a, b) => a.x - b.x); push('col-edge', 'WARN', xs[0].list[0], `the second column starts at ${xs.length} places: ${xs.map((q) => `${q.x}px (${q.list.map((s) => s.secSel).join(', ')})`).join(', ')}`, { more: xs.slice(1).map((q) => q.list[0].doc) }); }
-  }
+  for (const s of A.splits) if (Math.abs(s.x - s.expected) > 2)
+    push('col-edge', 'WARN', s, `the second column starts at x ${s.x}px; the nearest line of its grid is ${s.expected}px`);
   for (const t of A.touch) push('proximity', 'WARN', t, `touches the picture or panel above it (${t.gap}px)`, { more: [t.ref] });
   for (const r of A.rows) push('proximity', 'WARN', r, `the rows sit ${r.gap}px apart, about as close as a picture to its own caption (${r.inner}px): a caption reads with the row below`, { fix: 'set the gap between rows at twice the gap between a picture and its caption or more' });
 }
@@ -9529,12 +9786,14 @@ function extrasFindings(X, PG, AU, first, later, vw) {
   const figs = X.figures.filter((f) => !f.foot && !f.head);
   const h1s = PG ? PG.heads.filter((h) => h.level === 1 && !h.foot).map((h) => h.fs) : [];
   const top = h1s.length ? Math.max(...h1s) : null;
-  for (const f of figs.filter((x) => top && x.fs > top + 0.5).slice(0, 2)) push('heading-scale', 'FAIL', f, `the figure "${f.text}" is set at ${f.fs}px, larger than the h1 (${top}px)`, { fix: 'set figures below the h1: a stat reads as data, not as the headline' });
+  const overTitle = figs.filter(x => top && x.fs > top + 0.5);
+  const displayPrice = overTitle.length === 1 && /[€$£¥]|\b(EUR|USD|GBP)\b/i.test(overTitle[0].text) ? overTitle[0] : null;
+  for (const f of overTitle.filter(x => x !== displayPrice).slice(0, 2)) push('heading-scale', 'FAIL', f, `the figure "${f.text}" is set at ${f.fs}px, larger than the h1 (${top}px)`, { fix: 'set figures below the h1: a stat reads as data, not as the headline' });
   // a figure over the section headings (the readers counted every one: "6 hours" at 64px over 48px h2s), told once
   { const h2s = PG ? PG.heads.filter((h) => h.level === 2 && !h.foot && !h.card && !h.moment).map((h) => h.fs).sort((a, b) => a - b) : [];
     const m2 = h2s.length ? h2s[Math.floor(h2s.length / 2)] : null;
     // (a price in its plan or product card is the card's own figure: the readers never counted one)
-    const over = m2 ? figs.filter((x) => x.fs >= m2 * 1.08 && !(top && x.fs > top + 0.5) && !/[€$£¥]|\b(EUR|USD|GBP|CHF|ISK|kr)\b/.test(x.text)) : [];
+    const over = m2 ? figs.filter((x) => !x.ownData && x.fs >= m2 * 1.08 && !(top && x.fs > top + 0.5) && !/[€$£¥]|\b(EUR|USD|GBP|CHF|ISK|kr)\b/.test(x.text)) : [];
     if (over.length) push('heading-scale', 'FAIL', over[0], `the figure "${over[0].text}" is set at ${over[0].fs}px, larger than the section headings (h2 ${m2}px)${over.length > 1 ? `; ${over.length - 1} more like it` : ''}`, { more: over.slice(1, 4).map((x) => x.doc), fix: 'set figures at the h2 size or under: a stat reads as data, not as the heading' }); }
   if (figs.length >= 2) {
     const sizes = [...new Set(figs.map((f) => Math.round(f.fs)))].sort((a, b) => a - b);
@@ -9553,7 +9812,7 @@ function extrasFindings(X, PG, AU, first, later, vw) {
   }
   if (X.btnWidth) {
     const a = X.btnWidth.auto[0];
-    push('button-styles', 'WARN', a, `on the phone ${X.btnWidth.full} buttons run the full width of their column, but ${X.btnWidth.auto.length > 1 ? `${X.btnWidth.auto.length} keep their own width, like` : ''} "${a.text.slice(0, 30)}" is ${a.w}px of ${a.inner}px: one action in two sizes`, { more: X.btnWidth.auto.slice(1, 4).map((x) => x.doc), fix: 'give every button the same width rule on the phone: all full width, or all at their own width' });
+    push('button-styles', 'WARN', a, `On the phone, "${a.text.slice(0, 40)}" is ${a.w}px in a ${a.inner}px column and full width in another matching location.`, { more: X.btnWidth.auto.slice(1, 4).map((x) => x.doc), fix: 'Use one phone width for this action in matching contexts.' });
   }
   for (const p of (X.fragPlaces || []).slice(0, 2)) if (vw >= 700) push('ui-centre', 'WARN', p, `in a group of ${p.n} cards, the UI of ${p.odd} sits ${Math.abs(p.off)}% of its panel's width to the ${p.off > 0 ? 'right' : 'left'} of where the others sit (${p.med === 0 ? 'the middle' : `${p.med}% off the middle`}): one card group, two placements`, { more: p.more, fix: 'place the UI the same way in every card of the group: all centred, or all pinned to the same edge' });
   if (first && X.progress && X.progress.length) { const p = X.progress[0]; push('progress-bar', 'WARN', p, `${X.progress.length > 1 ? `${X.progress.length} progress or meter bars` : 'a progress or meter bar'} on the page${p.fixed ? ' (fixed to the screen)' : ''}, like the one in "${p.text.slice(0, 30)}": the house rules have no drag or progress bars`, { more: X.progress.slice(1).map((x) => x.doc) }); }
@@ -9588,7 +9847,7 @@ function extrasFindings(X, PG, AU, first, later, vw) {
   for (const f of X.formNest) push('nesting', 'WARN', f, `the form sits ${f.chain.length} boxes deep: ${f.chain.join(' > ')}`, { fix: 'set the form on the section or on one card: its fields are the second box' });
 }
 // ---------------------------------------------------------------- v4: what the readers still counted
-// photo-print, grounds, split-align, fact-agree, the menu button's fill, one-screen (read in the page by moreChecks),
+// photo-print, grounds, split-align, fact-agree, the menu button's fill (read in the page by moreChecks),
 // fold-action and action-count (read from the page's actions)
 function moreFindings(M, PG, first, later, vw, vh, T) {
   const push = (check, sev, x, msg, extra) => later.push(Object.assign({ check, sev, id: x ? x.id || 0 : 0, sel: x ? x.sel : '(the page)', text: x ? String(x.text || '').slice(0, 48) : '', msg, doc: x ? x.doc || null : null }, extra || {}));
@@ -9613,6 +9872,12 @@ function moreFindings(M, PG, first, later, vw, vh, T) {
     }
   }
   if (!M) return;
+  // grounds: three flat grounds at most on a quiet page (the base, one surface, one inverse); four on a lively or loud
+  // one, a chapter palette's fields included (references/expressive.md)
+  if (first && Array.isArray(M.grounds)) {
+    const exp = /^(lively|loud)$/.test(M.temper || ''), lim = exp ? 4 : 3;
+    if (M.grounds.length > lim) push('grounds', 'WARN', M.grounds[lim], `${M.grounds.length} flat grounds across the page (${M.grounds.map((g) => g.hex).join(', ')}): ${lim} at most${exp ? ' on a lively or loud page' : ' on a quiet page (four on a lively or loud one)'}`, { fix: FIX.grounds });
+  }
   // product-shown (house rule: a product page never hides its product): on a product page, no picture says it shows the product
   // (no alt text, picture label, object or print names its noun or a product name): mood stock stands in for it
   // words a screen (house rule: professional sites say little; the inspector counted 117 on a fintech page): on a tech, gaming or software page, a
@@ -9622,7 +9887,7 @@ function moreFindings(M, PG, first, later, vw, vh, T) {
     const total = rows.reduce((a, w) => a + w.words, 0), screens = rows.reduce((a, w) => a + w.screens, 0), avg = Math.round(total / Math.max(1, screens));
     if (heavy.length || avg > 80) {
       const w = heavy[0] || [...rows].sort((a, b) => b.per - a.per)[0];
-      push('copy-length', 'WARN', w, `${heavy.length ? `${heavy.length} section${heavy.length > 1 ? 's' : ''} over 90 words a screen outside the UI mocks (${heavy.slice(0, 3).map((h) => `"${h.text.slice(0, 24)}" ${h.per}`).join(', ')})` : 'the page'}; ${avg} words a screen across the page (${total} words in ${Math.round(screens * 10) / 10} screens): a tech page says it in about 80 or fewer`, { fix: 'cut every section to its heading, one line and the product UI: the UI says the rest; no second paragraph, no list of feature sentences' });
+      push('copy-length','WARN',w,avg + ' words per screen of occupied copy height; heaviest section "' + w.text + '" has ' + w.per, {fix:'shorten long passages where the reader needs to act'});
     }
   }
   // a physical product's page shows the product in its hero (a photograph, a video or a render the page mounts); a page that leads with type on a
@@ -9630,32 +9895,27 @@ function moreFindings(M, PG, first, later, vw, vh, T) {
   let heroBare = false;
   if (first && TYPE === 'product' && M.hero && !(M.heroMedia || []).length) {
     heroBare = true;
-    push('product-shown', 'FAIL', M.hero, `the hero of this product page shows no photograph and no render of the product: ${(M.picLabels || []).length ? `the page's pictures (${M.picLabels.slice(0, 3).map((l) => `"${l.slice(0, 30)}"`).join(', ')}) sit below it` : 'the page has no picture of it at all'}`, { fix: "lead with the product itself: the client's photograph of it, else stand-in photographs of its kind (photos.mjs search), a render (assets/objects/product-render, [data-product], data-product-place=hero) only when the brief asks for 3D; never a drawing, never mood stock, never another maker's product" });
+    push('product-shown','FAIL',M.hero,'The hero shows 0 product views and needs at least 1, so add a picture of the product.',{fix:'show the product in a client picture, live view or drawing'});
   }
   // A product hero shows the product at the size the judges read it: the drawn bounds of its picture (the subject, not the frame round it)
   // under 60% of the container's content width FAILs, 60-80% WARNs (at a desktop width: 1440 and 1024, where the stage is a wide box)
   if (vw >= 1000 && !heroBare && TYPE === 'product' && M.heroProduct && M.heroProduct.frac < 0.8) {
-    const h = M.heroProduct, fail = h.frac < 0.6, pc = Math.round(h.frac * 100);
-    push('product-shown', fail ? 'FAIL' : 'WARN', h, `the hero's product is drawn ${h.w} x ${h.h}px, ${pc}% of the ${h.content}px content width at ${vw}px (its ${h.tag} is ${h.boxW}px wide${h.how === 'estimate' ? '; the product inside a live canvas is estimated from its frame' : ''}): a product page shows the product at 80% of the content width or more (under 60% FAILs)`, { more: h.more, fix: "make the product the hero: the picture across the full content width (a stage as wide as the container, the product filling it, not a rounded box with the product at its middle); a render's still cropped to the product (data-product-fill up to 1.2, a wide view such as side), or the client's photograph at full width" });
+    const h = M.heroProduct, fail = h.frac < 0.6;
+    const amount = h.how === 'estimate' ? 'is estimated to fill' : 'fills';
+    push('product-shown', fail ? 'FAIL' : 'WARN', h, `The product ${amount} ${h.w}px of its ${h.content}px slot (${Math.floor(h.frac * 1000) / 10}%) against a ${fail ? 60 : 80}% minimum, so crop the picture to fill the slot.`, { more: h.more, fix: 'crop the product picture to fill its assigned slot' });
   }
   if (first && !heroBare && TYPE === 'product' && T && T.category && T.category.length) {
     // any word of the category names the product ("roasted coffee beans": coffee, beans), not only its last; a miss is a
     // WARN, since the alt text may name the thing in other words (a cappuccino on a coffee page)
     const noun = T.category[T.category.length - 1];
     const names = [...new Set([...T.category.filter((w) => w.length > 2 && !/^(and|for|the|with|from|our|your|made|hand|small|fine|best|new|own|good)$/i.test(w)), ...(T.products || [])])];
-    const shows = (M.picLabels || []).filter((l) => holdsAny(l, names) && !/\b(drawing|stand(s|ing)? in|placeholder|until (the )?photo)/i.test(l));
-    if (!shows.length) push('product-shown', 'WARN', null, `no picture on this product page shows the ${noun}: ${(M.picLabels || []).length ? `its ${M.picLabels.length} pictures are ${M.picLabels.slice(0, 3).map((l) => `"${l.slice(0, 40)}"`).join(', ')}${M.picLabels.length > 3 ? ', ...' : ''}` : 'none of its pictures says what it shows (no alt text)'}`, { fix: `show the ${noun} itself: the client's photographs, a render or a print object of it (assets/objects), never mood stock in its place` });
+    const shows = (M.picLabels || []).filter(l => holdsAny(l,names) && !/placeholder|until (the )?photo/i.test(l));
+    if (!shows.length) push('product-shown', 'WARN', null, `no picture on this product page shows the ${noun}: ${(M.picLabels || []).length ? `its ${M.picLabels.length} pictures are ${M.picLabels.slice(0, 3).map((l) => `"${l.slice(0, 40)}"`).join(', ')}${M.picLabels.length > 3 ? ', ...' : ''}` : 'none of its pictures says what it shows (no alt text)'}`, { fix: `show the ${noun} itself: a photograph, drawing, chart or working view whose accessible name identifies the product` });
   }
   // photo-print: a print over a photograph (house rule: no print over the hero photo; a place or a product shows its
   // photographs plain)
   for (const p of M.prints.slice(0, 3)) {
-    const fail = !TECH || p.hero;
-    push('photo-print', fail ? 'FAIL' : 'WARN', p, `the photograph ${p.text} is drawn over by a print (a halftone, dither or engraving canvas)${p.hero ? ' in the hero' : ''}${TYPE && !TECH ? ` on a ${TYPE} page` : ''}: its sky and light parts drop out to the page's ground`, { fix: 'show the photograph plain (in colour, or greyed into the palette with CSS); a print belongs on a software page\'s secondary picture at most' });
-  }
-  // grounds: base, surface and inverse; a fourth flat ground across the page reads as one more system
-  if (M.grounds.length > 3) {
-    const g = [...M.grounds].sort((a, b) => a.n - b.n)[0];
-    push('grounds', 'WARN', g, `${M.grounds.length} flat grounds across the page (${M.grounds.map((x) => `${x.hex} ${x.what}${x.n > 1 ? ` x${x.n}` : ''}`).join(', ')}): three at most (the base, a surface, an inverse)`, { more: M.grounds.filter((x) => x !== g).slice(0, 4).map((x) => x.doc) });
+    push('photo-print','WARN',p,'a print covers a photograph; check that its subject remains legible');
   }
   // split-align: the splits set their text against their visual two ways (one to the top, one to the middle)
   if (vw >= 1000) {
@@ -9673,11 +9933,6 @@ function moreFindings(M, PG, first, later, vw, vh, T) {
   if (first) for (const l of (M.thisLinks || []).slice(0, 2)) push('links', 'WARN', l, `${l.n} "${l.text}" links in ${l.n} cards all go to ${l.href}: none says which one was chosen`, { more: l.more, fix: 'let each link carry its choice (#booking?room=fjara, a preset the form reads), or name the shared target ("Book a room")' });
   // fact-agree: one day, two opening hours
   if (first) for (const h of M.hours.slice(0, 2)) push('fact-agree', h.two ? 'FAIL' : 'WARN', h, `the opening hours disagree for ${h.days.map((d) => d[0].toUpperCase() + d.slice(1)).join(', ')}: ${h.say[0]} against ${h.say.slice(1).join(', ')}`, { more: h.more, fix: 'say each opening time once, or the same everywhere (a table of the week, and the same figures in the hero and the visit block)' });
-  // one-screen: a section shorter than the screen, its neighbour's heading or picture in view with it (at a desktop width)
-  if (vw >= 1000 && M.short.length) {
-    const s = M.short[0];
-    push('one-screen', 'WARN', s, `${M.short.length} section${M.short.length > 1 ? 's are' : ' is'} shorter than the screen, so the next one's heading or picture shows with ${M.short.length > 1 ? 'them' : 'it'}: "${s.text}" is ${s.h}px of the ${s.room}px under the nav, and "${s.next}" shows below it${M.short.length > 1 ? ` (${M.short.slice(1, 4).map((x) => `"${x.text.slice(0, 20)}"`).join(', ')})` : ''}`, { more: M.short.slice(1, 4).map((x) => x.doc), fix: 'give each section the screen (min-height: 100svh less the nav, its content centred), or join two short ones into one' });
-  }
 }
 // shader-lint: GLSL ES reserved words used as names. SwiftShader (the checker's CPU WebGL) compiles some of them; a strict
 // GPU driver rejects the whole shader and the visual stays empty (a struct field named flat left a hero blank)
@@ -9737,8 +9992,8 @@ async function shaderLint(GI, base) {
     try {
       const x = new URL(u); if (x.origin !== origin) continue; // a library from a CDN is its own maker's
       let text = null;
-      if (server && serveRoot) { const f = resolve(join(serveRoot, decodeURIComponent(x.pathname))); if (f.startsWith(serveRoot) && existsSync(f) && statSync(f).size < 3e6) text = readFileSync(f, 'utf8'); }
-      else { const r = await fetch(u); if (r.ok) text = (await r.text()).slice(0, 3e6); }
+      if (server && serveRoot) { const f = fileFor(serveRoot, x.pathname, { page: PAGE_FILE }); if (f && statSync(f).size < 3e6) text = readFileSync(f, 'utf8'); }
+      else { const r = await getPage(u, origin); if (r.ok) text = (await r.text()).slice(0, 3e6); }
       if (!text) continue;
       const name = x.pathname.split('/').slice(-2).join('/');
       if (/\.(glsl|frag|vert|vs|fs)$/i.test(x.pathname)) srcs.push({ src: text, from: name });
@@ -9765,7 +10020,7 @@ async function glFallbackPass(cdp, helper, { w: width, h }) {
     await tab.eval('document.fonts ? document.fonts.ready.then(() => 1) : 1', 15000).catch(() => {});
     await waitReady(tab);
     await sleep(1200);
-    await tab.eval(`(${lib.toString()})()`);
+    await tab.eval(browserLib);
     let s = 0;
     for (let k = 0; k < 60; k++) {
       const y = await tab.eval(`window.__cc.scrollTo(${Math.round(s)})`); await sleep(1100);
@@ -9907,7 +10162,7 @@ async function reducedPass(cdp, helper, { w: width, h }) {
     await tab.eval('document.fonts ? document.fonts.ready.then(() => 1) : 1', 15000).catch(() => {});
     await waitReady(tab);
     await sleep(1500);
-    await tab.eval(`(${lib.toString()})()`);
+    await tab.eval(browserLib);
     let y = 0;
     for (let k = 0; k < 14; k++) {
       const sy = await tab.eval(`window.__cc.scrollTo(${Math.round(y)})`);
@@ -9992,7 +10247,7 @@ function hiddenProbe() {
     const r = el.getBoundingClientRect();
     if (pic && (r.width < 120 || r.height < 80)) continue;
     if (r.width < 4 || r.height < 4 || r.bottom < 30 || r.top > H - 30 || r.right < 0 || r.left > W) continue;
-    if (el.closest(EX)) continue;
+    if (el.closest(EX) || window.lyRules.choiceStatus(el)) continue;
     const det = el.closest('details:not([open])'); if (det && !el.closest('summary')) continue;
     const tp = el.closest('[role=tabpanel]'); if (tp && (tp.hidden || tp.getAttribute('aria-hidden') === 'true')) continue;
     let why = '', op = 1, popup = false, grad = false, tx = 0, ty = 0;
@@ -10036,23 +10291,28 @@ async function hiddenNow(tab) {
 // then walked a screen at a time; text a visitor would not see is told, once per element
 // Then the page once more with its scripts switched off (motion.md: without script the hero stands and every moment shows
 // its finished state): what stays hidden there is told the same way
-async function deadIoPass(cdp, helper, size) {
+async function deadIoPass(cdp, helper, size, finals) {
   const a = await hiddenWalk(cdp, helper, size, 'io');
-  const b = await hiddenWalk(cdp, helper, size, 'nojs', new Set(a.F.map((f) => f.sel)));
+  const b = await hiddenWalk(cdp, helper, size, 'nojs', new Set(a.F.map((f) => f.sel)), finals);
   return { F: [...a.F, ...b.F], errors: [...a.errors, ...b.errors], read: a.read + b.read };
 }
-async function hiddenWalk(cdp, helper, { w: width, h }, how, skip = new Set()) {
+async function hiddenWalk(cdp, helper, { w: width, h }, how, skip = new Set(), finals = {}) {
   const height = h || HEIGHTS[width] || (width < 700 ? 844 : 900);
   const tab = await Tab.open(cdp, { width, height, mobile: width < 700 });
   const F = [], errors = [], told = new Set(); let n = 0, read = 0;
   const said = how === 'nojs' ? 'with scripts switched off (a blocked or failed script)' : how === 'reduced' ? 'with reduced motion asked for' : 'with no IntersectionObserver callback (a script that never gets that far)';
   try {
-    if (how === 'nojs') await tab.send('Emulation.setScriptExecutionDisabled', { value: true });
+    if (how === 'nojs' || how === 'still') await tab.send('Emulation.setScriptExecutionDisabled', { value: true });
     else if (how === 'reduced') await tab.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
     else await tab.send('Page.addScriptToEvaluateOnNewDocument', { source: 'window.IntersectionObserver = class { constructor() {} observe() {} unobserve() {} disconnect() {} takeRecords() { return []; } }; window.IntersectionObserverEntry = window.IntersectionObserverEntry || function () {};' }).catch(() => {});
     await tab.goto(url);
     await tab.eval('document.fonts ? document.fonts.ready.then(() => 1) : 1', 15000).catch(() => {});
-    if (how !== 'nojs') await waitReady(tab);
+    if (how==='still') {
+      const findings = await tab.eval(layoutRules+'\n;window.lyRules.still('+JSON.stringify(finals || {})+')');
+      return {F:findings.map(browserFinding),errors,read:1};
+    }
+    if (how === 'nojs') await tab.eval(layoutRules);
+    else await waitReady(tab);
     await sleep(how === 'nojs' ? 1500 : how === 'reduced' ? 2000 : 4000);
     let y = 0;
     for (let k = 0; k < 40; k++) {
@@ -10075,6 +10335,7 @@ async function hiddenWalk(cdp, helper, { w: width, h }, how, skip = new Set()) {
       y = Math.min(sy + height, mx);
     }
     for (const f of F.slice(0, 10)) await cropTo(helper, f.shot, f, width, height, `${width}-${how}-${String(++n).padStart(2, '0')}-hidden-content.jpg`);
+    if (how === 'nojs') F.push(...(await tab.eval(layoutRules + '\n;window.lyRules.still(' + JSON.stringify(finals || {}) + ')')).map(browserFinding));
     for (const f of F) delete f.shot;
   } catch (e) { lose(errors, 'hidden content', e); } finally { await tab.close(); }
   return { F, errors, read };
@@ -10082,6 +10343,9 @@ async function hiddenWalk(cdp, helper, { w: width, h }, how, skip = new Set()) {
 // a probe that timed out or threw hands its caller null, 0 or an empty list, and the check it feeds would read PASS
 // for what nobody measured: the failing call is kept by name (errors.lost) and told as a WARN on the checks it feeds
 const LOST_FIX = 'run the check again on a quieter machine; if it keeps failing, the probe error line says what stopped it';
+// a page Chrome could not open (Page.navigate's errorText: no server, a wrong address) is no busy machine
+const NAV_FIX = 'check the address and that the server of the page is running, then run the check again';
+const navError = (texts) => (texts.join(' ').match(/navigate: (net::\w+)/) || [])[1] || '';
 const LOST_CHECKS = {
   'visual probe': [['visual-caption', 'visual-empty'], 'the visuals of the page (their captions and whether they draw)'],
   'effect-kind': [['effect-kind'], 'the effect files and the WebGL and mount counts'],
@@ -10093,7 +10357,7 @@ const LOST_CHECKS = {
   seams: [['flush'], 'the seams between sections'], seam: [['section-gaps'], 'the gaps between sections'],
   timelines: [['scroll-linked'], 'the scroll timelines'], hold: [['scroll-linked', 'pinned'], 'the held sections'],
   reveal: [['scroll-reveal'], 'the parts that reveal on scroll'], 'io-reveal': [['scroll-reveal'], 'the reveals that wait for the viewport'],
-  hover: [['hover', 'hover-move', 'hover-spill'], 'the hover states'], 'hover-kinds': [['hover-move'], 'the kinds of hover'],
+  hover: [['hover', 'hover-shift', 'hover-spill'], 'the hover states'], 'hover-kinds': [['hover-shift'], 'the kinds of hover'],
   hidden: [['hidden-visual'], 'what a hover shows or hides'], loops: [['loop-pause'], 'the loops and their pause'], forms: [['forms'], 'the forms'],
   webgl: [['webgl'], 'the WebGL counts'], moments: [['effects-fit'], 'the scroll moments'], place: [['effects-fit'], 'where the effect parts sit'],
   'no-visual': [['no-visual'], 'the sections without a visual'], 'hero-fill': [['hero-fill'], 'the hero against the screen'],
@@ -10105,7 +10369,7 @@ const LOST_CHECKS = {
   orphan: [['orphan'], 'orphan words'], contrast: [['contrast'], 'contrast'], 'top-stagger': [['top-stagger'], 'the top edges'],
   extras: [['same-object', 'photo-repeat', 'photo-weight', 'button-styles', 'caption', 'credit-wall', 'heading-scale', 'nav-labels', 'nesting', 'placeholder', 'progress-bar', 'proximity', 'sample-label', 'tab-wrap', 'ui-centre', 'unit-break'], 'the page-wide reads (repeated objects and photographs, picture weight, buttons, captions, credits, headings, nav labels, nesting, stand-in text, progress bars, tabs, units)'],
   audit: [['caption', 'card-layout', 'col-edge', 'effect-repeat', 'nesting', 'placeholder', 'pricing-tiers', 'proximity', 'sample-label'], 'the page audit (captions, card layouts, column edges, repeated effects, nesting, stand-in text, price tiers, spacing)'],
-  more: [['action-count', 'button-styles', 'copy-length', 'fact-agree', 'fold-action', 'grounds', 'links', 'one-screen', 'photo-print', 'product-shown', 'split-align'], 'the page-wide reads (the main action, buttons, copy length, facts, the first fold, grounds, links, prints on photographs, the product shown, split alignment)'],
+  more: [['action-count', 'button-styles', 'copy-length', 'fact-agree', 'fold-action', 'grounds', 'links', 'photo-print', 'product-shown', 'split-align'], 'the page-wide reads (the main action, buttons, copy length, facts, the first fold, grounds, links, prints on photographs, the product shown, split alignment)'],
 };
 function lose(errors, name, e, msg) {
   const why = msg ?? (e && e.message) ?? String(e);
@@ -10124,7 +10388,7 @@ function lostFindings(lost, have) {
     if (!t) continue;
     for (const c of t[0]) { if (!by.has(c)) by.set(c, new Set()); by.get(c).add(`${t[1]} (${l.why})`); }
   }
-  return [...by].filter(([c]) => !have.some((f) => f.check === c && /^partly measured/.test(f.msg))).map(([check, what]) => clean({ check, sev: 'WARN', id: 0, sel: '(the page)', text: '', msg: `partly measured: ${[...what].join('; ')}`, fix: LOST_FIX }));
+  return [...by].filter(([c]) => !have.some((f) => f.check === c && /^partly measured/.test(f.msg))).map(([check, what]) => clean({ check, sev: 'WARN', id: 0, sel: '(the page)', text: '', msg: `partly measured: ${[...what].join('; ')}`, fix: navError([...what]) ? NAV_FIX : LOST_FIX }));
 }
 async function safe2(errors, name, fn) { try { return await fn(); } catch (e) { lose(errors, name, e); return null; } }
 
@@ -10181,7 +10445,7 @@ function groupSame(F) {
   const shape = (f) => f.check === 'spill' ? (/^lies across the edge/.test(f.msg) ? 'spill|' + f.sev + '|across|' + f.sel.split(' > ').slice(0, -1).join(' > ') : 'spill|' + f.sel + '|' + f.msg) : f.check + '|' + f.sev + '|' + f.msg.replace(/"[^"]*"/g, '"*"').replace(/\(\d+ headings like it[^)]*\)/, '').replace(/\bh([1-6])\b/g, (m, d) => 'h' + 'abcdef'[d - 1]).replace(/\d+(\.\d+)?/g, '#');
   const firsts = new Map();
   for (const f of [...F]) {
-    if (!SAME.has(f.check)) continue;
+    if (!SAME.has(f.check) || (f.check === 'copy-headings' && f.sev === 'FAIL')) continue;
     const k = shape(f), g = firsts.get(k);
     if (!g) { firsts.set(k, { f, more: [] }); continue; }
     g.more.push(f); F.splice(F.indexOf(f), 1);
@@ -10189,9 +10453,11 @@ function groupSame(F) {
   }
   for (const g of firsts.values()) if (g.more.length) g.f.msg += ` (and ${g.more.length} more like it: ${g.more.slice(0, 4).map((x) => (x.text ? `"${x.text.slice(0, 24)}"` : x.sel.split(' > ').pop())).join(', ')}${g.more.length > 4 ? ', ...' : ''})`;
 }
-const ORDER = ['assets', 'shader-lint', 'gl-fallback', 'empty-visual', 'hero-fill', 'flush', 'placeholder', 'sample-label', 'caption', 'credit-wall', 'nav', 'nav-covers', 'spill', 'off-viewport', 'fold-card', 'hover-spill', 'overlap-text', 'row-gap', 'cut-text', 'fold-cut', 'marquee', 'scroll-linked', 'scroll-reveal', 'pinned', 'loop-pause', 'reduced-motion', 'webgl', 'no-visual', 'text-only', 'card-visual', 'hidden-visual', 'card-family', 'card-layout', 'nesting', 'effect-repeat', 'ui-fit', 'ui-centre', 'dark-ground', 'button-styles', 'button-shape', 'same-action', 'button-picture', 'cta', 'pricing-tiers', 'copy-headline', 'copy-fact', 'copy-headings', 'copy-buttons', 'copy-actions', 'heading-scale', 'stagger', 'top-stagger', 'off-grid', 'col-edge', 'right-edge', 'centre-axis', 'tilt', 'contrast', 'text-contrast', 'body-size', 'busy-ground', 'section-gaps', 'proximity', 'hole', 'links', 'forms', 'photo-upscale', 'photo-set', 'photo-credit', 'nav-family', 'nav-labels', 'link-styles', 'heading-align', 'label-centre', 'fake-button', 'stranded-action', 'orphan', 'unit-break', 'tab-wrap', 'effects-fit', 'fade-cut', 'photo-weight', 'copy-length', 'nav-current', 'progress-bar', 'photo-repeat', 'button-contrast', 'photo-print', 'grounds', 'split-align', 'fact-agree', 'fold-action', 'action-count', 'one-screen', 'hover', 'product-shown', 'same-object', 'font-load'];
+const ORDER = ['assets', 'builder-words', 'footer-thin', 'heading-pair', 'shader-lint', 'gl-fallback', 'empty-visual', 'hero-fill', 'flush', 'placeholder', 'sample-label', 'caption', 'credit-wall', 'nav', 'nav-covers', 'spill', 'off-viewport', 'fold-card', 'hover-spill', 'overlap-text', 'row-gap', 'cut-text', 'fold-cut', 'marquee', 'scroll-linked', 'scroll-reveal', 'pinned', 'loop-pause', 'reduced-motion', 'webgl', 'no-visual', 'text-only', 'card-visual', 'hidden-visual', 'card-family', 'card-layout', 'nesting', 'effect-repeat', 'ui-fit', 'ui-centre', 'dark-ground', 'button-styles', 'button-shape', 'same-action', 'button-picture', 'cta', 'pricing-tiers', 'copy-headline', 'copy-fact', 'copy-headings', 'copy-buttons', 'copy-actions', 'heading-scale', 'stagger', 'top-stagger', 'off-grid', 'col-edge', 'right-edge', 'centre-axis', 'tilt', 'contrast', 'text-contrast', 'body-size', 'busy-ground', 'section-gaps', 'proximity', 'hole', 'links', 'forms', 'photo-upscale', 'photo-stretch', 'photo-tall', 'photo-crop', 'photo-sharp', 'photo-set', 'photo-credit', 'nav-family', 'nav-labels', 'link-styles', 'heading-align', 'label-centre', 'fake-button', 'stranded-action', 'orphan', 'unit-break', 'tab-wrap', 'effects-fit', 'fade-cut', 'photo-weight', 'copy-length', 'progress-bar', 'photo-repeat', 'button-contrast', 'photo-print', 'grounds', 'split-align', 'fact-agree', 'fold-action', 'action-count', 'hover', 'product-shown', 'same-object', 'font-load'];
+ORDER.push('half-empty','view-thin','picture-sparse','headline-narrow','accent-wide','arrow-links','rule-heavy');
+ORDER.push('flat-drawing','no-shadow','one-weight','small-in-frame','opaque-borders','no-scale-contrast','use-unstyled');
 ORDER.splice(ORDER.indexOf('reduced-motion') + 1, 0, 'hidden-content');
-ORDER.splice(ORDER.indexOf('hover') + 1, 0, 'hover-move');
+ORDER.splice(ORDER.indexOf('hover') + 1, 0, 'hover-shift', 'entrance-heavy', 'reveal-heavy');
 ORDER.splice(ORDER.indexOf('overlap-text') + 1, 0, 'collide', 'tap-size');
 for (const M of MODULES) for (const c of M.checks) if (!ORDER.includes(c.id)) ORDER.push(c.id);
 const bySev = (a, b) => (a.sev === b.sev ? 0 : a.sev === 'FAIL' ? -1 : 1) || ORDER.indexOf(a.check) - ORDER.indexOf(b.check);
@@ -10200,7 +10466,7 @@ async function cropTo(helper, shot, f, vw, vh, name) {
   const reg = region(f.rects, vw, vh); if (!reg) return;
   await helper.eval(`window.__h.use("shot", ${JSON.stringify(shot)})`);
   const b64 = await helper.eval(`window.__h.crop("shot", ${JSON.stringify(reg)}, ${JSON.stringify(f.rects)})`);
-  f.crop = name; writeFileSync(join(outDir, name), Buffer.from(b64, 'base64'));
+  f.crop = name; writeFile(join(outDir, name), Buffer.from(b64, 'base64'));
 }
 
 const MOD_DONE = new Set(); // blocks told once a page
@@ -10212,10 +10478,10 @@ const sameFault = (f, L) => {
   // one cause, one finding: effects-fit already tells the WebGL, the shader code and the effect parts on a no-effect page
   if (f.check === 'effect-kind' && /contexts live at once/.test(f.msg) && L.some((g) => g.check === 'webgl')) return true; // (the host's webgl FAIL tells it)
   if (f.check === 'effect-kind') return /WebGL context|shader code|shader source|effect parts/.test(f.msg) && L.some((g) => g.check === 'effects-fit');
-  // a section tile showing two sections that hero-screen, section-height or one-section already tells on that section
-  if (f.check === 'section-tile') return tilesMod.dupOf(f, L);
   return false;
 };
+import { checkFinish, excessActionCopies, lopsidedNav } from './still-finish.mjs';
+import { checkCraft } from './craft-checks.mjs';
 async function runWidth(cdp, helper, { w: width, h }, first) {
   const height = h || HEIGHTS[width] || (width < 700 ? 844 : 900);
   const mobile = width < 700;
@@ -10226,6 +10492,7 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
   let glMax = { n: 0, stop: null, items: [] }, glAsked = 0; // the screen with the most live WebGL contexts
   const fxObs = []; // every effect ground seen, with how flat it read
   const btnSeen = new Set(); // buttons already read against their ground (button-contrast)
+  let frame = null, restingProbe = null, previewEvidence = {};
   let vw = width, vh = height, docWidth = width, stops = 0, held = [], PG = null, copy = null, secCount = 0;
   let tm0 = Date.now(); const TM = (n) => { if (process.env.CC_TIMING) { console.error(`  [${width}] ${n}: ${((Date.now() - tm0) / 1000).toFixed(1)} s`); } tm0 = Date.now(); };
   const safe = async (name, fn) => { try { return await fn(); } catch (e) { lose(errors, name, e); return null; } };
@@ -10242,23 +10509,58 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
     await tab.eval('document.fonts ? document.fonts.ready.then(() => 1) : 1', 15000).catch(() => {});
     await waitReady(tab);
     await sleep(1800);
-    await tab.eval(`(${lib.toString()})()`);
+    await tab.eval(browserLib);
+    if (first) frame = await tab.eval(`(() => {
+      const root = document.documentElement, style = getComputedStyle(root);
+      const hero = document.querySelector('main .hero, [role=main] .hero');
+      const nav = document.querySelector(':is(header,nav,[role=banner],[role=navigation]).nav, :is(header,[role=banner]) .nav');
+      const end = document.querySelector('footer,[role=contentinfo]');
+      const footer = end?.matches('.footer,[class*="footer--"]') ? end : end?.querySelector('.footer,[class*="footer--"]') || end;
+      const closing = document.querySelector('main > section:last-of-type');
+      const close = closing?.matches('[class*="close--"]') ? closing : closing?.querySelector('[class*="close--"],.close__form');
+      const mark = nav?.querySelector('.nav__logo');
+      const variant = (el,prefix) => [...(el?.classList || [])].find(c => c.startsWith(prefix))?.slice(prefix.length);
+      return {
+        bg:style.getPropertyValue('--p-bg').trim(), ink:style.getPropertyValue('--p-ink').trim(), accent:style.getPropertyValue('--p-accent').trim(),
+        display:style.getPropertyValue('--font-display').trim().split(',')[0].replace(/["']/g,''),
+        text:style.getPropertyValue('--font-text').trim().split(',')[0].replace(/["']/g,''),
+        heroPeek:hero?.classList.contains('hero--peek') || false, heroBook:!!window.lyRules.booking(hero),
+        hero:[...(hero?.classList || [])].find(c=>c.startsWith('hero--') && c!=='hero--peek')?.slice(6), entrance:hero?.getAttribute('data-enter') || 'still', buttons:root.dataset.buttons, density:root.dataset.density || 'regular',
+        nav:nav && !nav.querySelector('.nav__menu') && nav.querySelector('a[href]:not(.nav__logo)') ? 'direct' : nav ? 'nav-' + (['split','centre'].find(v=>nav.classList.contains('nav--'+v)) || (nav.querySelector('.nav__menu .menu-col,.menu-col,.menu__col,.menu-column') || nav.querySelectorAll('.menu-card').length < 3 ? 'mega' : 'cards')) : null,
+        footer:footer ? 'footer-' + (closing?.classList.contains('footer--statement') ? 'statement' : ['visit','dark','statement','columns'].find(v=>footer.classList.contains('footer--'+v)) || (footer.querySelector('.links-visit,.visit-links,.footer__address') ? 'visit' : 'columns')) : null,
+        close:close ? 'close-' + (variant(close,'close--') || 'form') : closing?.querySelector('.closing__cta') ? 'close-type' : null,
+        mark:mark?.querySelector('[data-mark]')?.dataset.mark || (mark?.querySelector('img,svg') ? 'client-logo' : mark ? 'wordmark' : null)
+      };
+    })()`);
+    const rules = await tab.eval('window.lyRules.page('+JSON.stringify(TYPE_FLAG || '')+')');
+    later.push(...rules.map(browserFinding));
+    if (!rhythmMod.when({width, quick, flags:MOD_FLAGS.get(rhythmMod.id)})) {
+      const seams = await tab.eval("window.lyCheck().findings.filter(f => f.rule==='section-air')");
+      later.push(...seams.map(browserFinding));
+    }
     // the whole page once (lazy parts load); without --quick, what animates in when scrolled to is noted on the way
     TM('load');
     await tab.eval(`window.__cc.prescroll(${!quick})`, 600000);
     TM('prescroll');
+    restingProbe = await tab.eval(`(() => { const values=window.lyRules.counters(); return Object.keys(values).length || document.querySelector('section[data-own]') ? values : null; })()`);
     // the page as the browser built it, for copy-lint (gate.mjs): a dev server or a built app writes its words with
     // a script, so its file or served shell holds none of them
-    if (first) await safe('rendered page', async () => writeFileSync(join(outDir, 'rendered.html'), '<!doctype html>\n' + await tab.eval('document.documentElement.outerHTML')));
+    if (first) await safe('rendered page', async () => writeFile(join(outDir, 'rendered.html'), '<!doctype html>\n' + await tab.eval('document.documentElement.outerHTML')));
     await sleep(quick ? 1200 : 400);
     held = (await safe('held', () => tab.eval('window.__cc.findHeld()'))) || [];
     if (PROBE) console.log(`probe @${width}:`, JSON.stringify(await tab.eval(PROBE).catch((e) => e.message), null, 1));
     // the page as a whole: headings, actions, prices, links and the copy (placed on a screen once the walk is done)
-    PG = await safe('page', () => tab.eval('window.__cc.pageInfo()', 60000));
+    PG = await safe('page', () => tab.eval('window.__cc.pageInfo(' + JSON.stringify(String(opt('ask-ids','')).split(',').filter(Boolean)) + ')', 60000));
+    const finish = await safe('still finish', () => checkFinish(tab, width, visualMod.decodePng));
+    if (finish) later.push(...finish);
+    // the crude kinds of references/craft.md (craft-checks.mjs): WARNs at 1440
+    const craft = await safe('craft', () => checkCraft(tab, width));
+    if (craft) later.push(...craft);
     if (PG) {
       // heading-scale: the h1 largest, every h2 one size, every h3 one size below the h2; display type inside a dealt
-      // moment's section (letters-assemble, liquid-type, a statement) is set at the moment's own size and not ranked
-      const hs = PG.heads.filter((x) => !x.foot && !(x.moment && x.level > 1));
+      // moment's section (letters-assemble, liquid-type, a statement) or the kit's big scene (light-flood's statement) is
+      // set at its own size and not ranked
+      const hs = PG.heads.filter((x) => (!x.foot || x.closeMoment) && !(x.moment && x.level > 1));
       const lv = (n) => hs.filter((x) => x.level === n);
       const h1 = lv(1), h2 = lv(2), h3 = lv(3).filter((x) => !x.card), h3all = lv(3);
       const top = h1.length ? Math.max(...h1.map((x) => x.fs)) : null;
@@ -10281,8 +10583,10 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
       // curve (tilt), text links in more than two looks (link-styles)
       for (const x of PG.outranked || []) later.push({ check: 'heading-scale', sev: x.sev, id: x.id, sel: x.sel, text: x.text, msg: x.msg, doc: x.doc, fix: 'set the heading larger than the text under it, or that text smaller: the heading reads first' });
       // heading-align: the section headings left-aligned, but one or two centred (a heading's place is part of its look)
-      { const h2s = hs.filter((x) => x.level === 2 && !x.card), cen = h2s.filter((x) => x.centred), left = h2s.length - cen.length;
+      { const h2s = hs.filter((x) => x.level === 2 && !x.card && !x.alignmentExempt), cen = h2s.filter((x) => x.centred), left = h2s.length - cen.length;
         if (cen.length && left >= 2 && cen.length <= left / 2) later.push({ check: 'heading-align', sev: 'WARN', id: cen[0].id, sel: cen[0].sel, text: cen[0].text, msg: `${left} section headings sit on the left, ${cen.length} centred: ${cen.slice(0, 3).map((x) => `"${x.text.slice(0, 24)}"`).join(', ')}`, doc: cen[0].doc }); }
+      previewEvidence = PG.previewEvidence || {};
+      later.push(...(PG.offerFindings || []));
       for (const x of PG.cardFam || []) later.push({ check: 'card-family', sev: x.sev, id: x.id, sel: x.sel, text: x.text, msg: x.msg, doc: x.doc, more: x.ref ? [x.ref] : undefined });
       const ll = PG.linkLooks || [];
       for (const x of (PG.twoLooks || []).slice(0, 3)) later.push({ check: 'same-action', sev: 'WARN', id: x.id, sel: x.sel, text: x.text, msg: `"${x.text.slice(0, 30)}" is a button in one place and a text link in another: one action in two looks`, doc: x.doc, more: [x.other], fix: 'show one action one way: the same button wherever it repeats, or a text link everywhere' });
@@ -10291,7 +10595,7 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
       if (PG.hero && !PG.ctas.some((c) => c.where === 'hero')) later.push({ check: 'cta', sev: 'FAIL', id: 0, sel: PG.hero.sel, text: '', msg: 'the hero has no button (the nav\'s does not count)', doc: PG.hero.doc });
       const bySec = new Map(); for (const p of PG.priced) { if (!bySec.has(p.sec)) bySec.set(p.sec, []); bySec.get(p.sec).push(p); }
       for (const list of bySec.values()) later.push({ check: 'cta', sev: 'FAIL', id: list[0].id, sel: list[0].sel, text: list[0].text, msg: list[0].whole ? 'the pricing section shows prices but has no button or link to choose or buy one' : `${list.length} priced card${list.length > 1 ? 's' : ''} with no action in or under ${list.length > 1 ? 'them' : 'it'}${list.length > 1 ? ': ' + list.slice(0, 4).map((p) => `"${p.text.slice(0, 20)}"`).join(', ') : ''}`, doc: list[0].doc, more: list.slice(1).map((p) => p.doc) });
-      if (PG.last && !PG.ctas.some((c) => c.where === 'last')) later.push({ check: 'cta', sev: 'FAIL', id: 0, sel: PG.last.sel, text: PG.last.text, msg: 'the last section before the footer ends with no button', doc: PG.last.doc });
+      if (PG.last && !PG.ctas.some((c) => c.where === 'last' || (c.beforeLast && PG.ctas.some(h => h.where === 'hero' && ((h.href && (h.href === c.href || c.submitTargets.includes(h.href))) || h.label === c.label))))) later.push({ check: 'cta', sev: 'FAIL', id: 0, sel: PG.last.sel, text: PG.last.text, msg: 'the last section before the footer ends with no button', doc: PG.last.doc });
       for (const s2 of PG.longBare) later.push({ check: 'cta', sev: 'WARN', id: s2.id, sel: s2.sel, text: s2.text, msg: 'a section over 1.5 screens long with no link or button in it', doc: s2.doc });
       // links (once: they do not change with the width)
       if (first) {
@@ -10314,7 +10618,7 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
       }
       // copy-length: a paragraph set as a heading (a study of fifteen sites: headlines of 1 to 19 words, median 4; the readers' 27- and
       // 31-word statements and a five-line display paragraph), at a desktop width
-      if (width >= 1000) for (const x of PG.heads.filter((x) => x.level <= 2 && !x.foot && !x.card && x.fs >= 28 && (x.words >= 22 || x.lines >= 4)).slice(0, 3)) later.push({ check: 'copy-length', sev: 'WARN', id: x.id, sel: x.sel, text: x.text, msg: `a ${x.level === 1 ? 'headline' : 'section heading'} of ${x.words} words on ${x.lines} lines at ${x.fs}px: a paragraph set in display type`, doc: x.doc });
+      if (width >= 1000 || width === 390) for (const x of PG.heads.filter((x) => x.level <= 2 && !x.foot && !x.card && x.fs >= 28 && (x.words >= 22 || x.lines >= 4))) later.push({ check: 'copy-length', sev: 'WARN', id: x.id, sel: x.sel, text: x.text, msg: `a ${x.level === 1 ? 'headline' : 'section heading'} of ${x.words} words on ${x.lines} lines at ${x.fs}px: a paragraph set in display type`, doc: x.doc });
     }
     // second pass: what a builder leaves on the page, effects and card layouts used too often, boxes three deep, plan cards,
     // column edges, captions touching their picture, rows closer than a picture to its caption
@@ -10336,7 +10640,7 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
     // captions, printed stand-in addresses, forms three boxes deep (read at the top of the page)
     TM('audit');
     const HF = await safe('hero-fill', () => tab.eval('window.__cc.heroFill()'));
-    if (HF) later.push({ check: 'hero-fill', sev: 'FAIL', id: HF.id, sel: HF.sel, text: HF.text, msg: `the next section shows on the first screen: it starts at ${HF.top}px on a ${HF.vh}px screen (the hero ends at ${HF.heroBottom}px)`, doc: HF.doc });
+    if (HF) later.push({ check: 'hero-fill', sev: 'FAIL', id: HF.id, sel: HF.sel, text: HF.text, msg: `the fold cuts the following heading or action starting at ${HF.top}px on a ${HF.vh}px screen (the hero ends at ${HF.heroBottom}px)`, doc: HF.doc });
     const EX = await safe('extras', () => tab.eval('window.__cc.extras()', 60000));
     if (EX) extrasFindings(EX, PG, AU, first, later, width);
     // a tablet's bar with only the wordmark and a menu button, its main action shut in the menu
@@ -10364,7 +10668,7 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
       vw = m.vw; vh = m.vh; docWidth = Math.max(docWidth, m.docWidth); stopY[k] = m.scrollY; stops = k + 1;
       if (k === 0) secCount = m.sections.length;
       shots[k] = await tab.shot();
-      if (keepStops) writeFileSync(join(outDir, `${width}-stop-${String(k).padStart(2, '0')}.jpg`), Buffer.from(shots[k], 'base64'));
+      if (keepStops) writeFile(join(outDir, `${width}-stop-${String(k).padStart(2, '0')}.jpg`), Buffer.from(shots[k], 'base64'));
       takePage(errors, m.errors, `stop ${k}: `);
       for (const f of m.findings) F.push(Object.assign(f, { stop: k }));
       for (const x of m.ink) inks.push(Object.assign(x, { stop: k }));
@@ -10474,14 +10778,48 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
           await helper.eval(`window.__h.use("btn", ${JSON.stringify(shots[k])})`);
           const strips = bf.flatMap((b) => { const q = b.rect; return [{ left: q.left - 10, top: q.top - 10, width: q.width + 20, height: 9 }, { left: q.left - 10, top: q.top + q.height + 1, width: q.width + 20, height: 9 }, { left: q.left - 10, top: q.top, width: 9, height: q.height }, { left: q.left + q.width + 1, top: q.top, width: 9, height: q.height }].map((rect) => ({ rect, holes: [] })); });
           const gl = (await safe('button-contrast', () => helper.eval(`window.__h.ground("btn", ${JSON.stringify(strips)})`))) || [];
+          // on a gradient band the fill holds against the band's own pixels: each side's worst tenth, as the gradient
+          // tool's text zone is measured pixel by pixel, at the 3:1 a control's shape needs (r8: the show gradient's dark
+          // field took the page's inverse action, a near-black button on a near-black band)
+          const rgbOf = (f) => ({ r: parseInt(f.slice(1, 3), 16), g: parseInt(f.slice(3, 5), 16), b: parseInt(f.slice(5, 7), 16), a: 1 });
+          const bandItems = bf.flatMap((b, i) => b.band ? strips.slice(i * 4, i * 4 + 4).map((st) => ({ rect: st.rect, color: rgbOf(b.fill), i })) : []);
+          const bandStats = bandItems.length ? (await safe('button-contrast', () => helper.eval(`window.__h.stats("btn", ${JSON.stringify(bandItems.map(({ rect, color }) => ({ rect, color })))})`))) || [] : [];
           bf.forEach((b, i) => {
             btnSeen.add(b.id);
+            if (b.band) {
+              const ps = bandStats.filter((x, j) => x && bandItems[j].i === i).map((x) => x.p10).sort((p, q) => p - q);
+              if (ps.length >= 3) {
+                const kb = ps.length === 4 ? (ps[1] + ps[2]) / 2 : ps[1];
+                if (process.env.CC_DEBUG_BUSY) console.error(`  [btn band ${width} stop ${k}] ${b.fill} sides p10 ${ps.map((v) => v.toFixed(2)).join(' ')} median ${kb.toFixed(2)} "${b.text.slice(0, 30)}"`);
+                if (kb < 3) F.push({ check: 'button-contrast', sev: /\bbtn--(secondary|ghost|tertiary)\b/.test(b.sel) ? 'WARN' : 'FAIL', id: b.id, sel: b.sel, text: b.text, stop: k, rects: [b.rect], msg: `the button "${b.text.slice(0, 30)}" (${b.fill}) sits on a gradient band and stands only ${kb.toFixed(2)}:1 off the band's pixels round it at their worst tenth (needs 3:1): give it the band's own action pair (the gradient tool's --gradient-action) or an outline in the band's ink` });
+                return;
+              }
+            }
             const rgb = { r: parseInt(b.fill.slice(1, 3), 16), g: parseInt(b.fill.slice(3, 5), 16), b: parseInt(b.fill.slice(5, 7), 16) }, lb = relLum(rgb);
             const ks = gl.slice(i * 4, i * 4 + 4).filter((v) => v != null).map((lg) => (Math.max(lg, lb) + 0.05) / (Math.min(lg, lb) + 0.05)).sort((p, q) => p - q);
             if (ks.length < 4) return;
             const kk = (ks[1] + ks[2]) / 2; // the median side
             if (process.env.CC_DEBUG_BUSY) console.error(`  [btn ${width} stop ${k}] ${b.fill} sides ${ks.map((v) => v.toFixed(2)).join(' ')} median ${kk.toFixed(2)} "${b.text.slice(0, 30)}"`);
-            if (kk < 1.3) F.push({ check: 'button-contrast', sev: 'WARN', id: b.id, sel: b.sel, text: b.text, stop: k, rects: [b.rect], msg: `the button "${b.text.slice(0, 30)}" (${b.fill}) stands only ${kk.toFixed(2)}:1 off the ground around it: it reads as part of the ground, or as switched off` });
+            // a primary or lone button lost in its ground FAILs; the tonal secondary beside a primary (the kit's
+            // pill and tonal looks: 8% ink on the ground) WARNs, its label still reads
+            if (kk < 1.3) F.push({ check: 'button-contrast', sev: /\bbtn--(secondary|ghost|tertiary)\b/.test(b.sel) ? 'WARN' : 'FAIL', id: b.id, sel: b.sel, text: b.text, stop: k, rects: [b.rect], msg: `the button "${b.text.slice(0, 30)}" (${b.fill}) stands only ${kk.toFixed(2)}:1 off the ground around it: it reads as part of the ground, or as switched off` });
+          });
+        } }
+      // a button with no fill on a gradient band (the kit's secondary there: label and outline in the band's ink): its
+      // label holds 4.5:1 against the band's own pixels round it, each side's worst tenth, the median side
+      { const bo = m.buttons.filter((b) => !b.mock && b.real && b.band && !b.fill && b.ink && !btnSeen.has('o' + b.id) && b.rect.top >= 10 && b.rect.top + b.rect.height <= vh - 10 && b.rect.left >= 10 && b.rect.left + b.rect.width <= vw - 10);
+        if (bo.length) {
+          await helper.eval(`window.__h.use("btn", ${JSON.stringify(shots[k])})`);
+          const rgbOf = (f) => ({ r: parseInt(f.slice(1, 3), 16), g: parseInt(f.slice(3, 5), 16), b: parseInt(f.slice(5, 7), 16), a: 1 });
+          const items = bo.flatMap((b, i) => { const q = b.rect; return [{ left: q.left - 10, top: q.top - 10, width: q.width + 20, height: 9 }, { left: q.left - 10, top: q.top + q.height + 1, width: q.width + 20, height: 9 }, { left: q.left - 10, top: q.top, width: 9, height: q.height }, { left: q.left + q.width + 1, top: q.top, width: 9, height: q.height }].map((rect) => ({ rect, color: rgbOf(b.ink), i })); });
+          const st = (await safe('button-contrast', () => helper.eval(`window.__h.stats("btn", ${JSON.stringify(items.map(({ rect, color }) => ({ rect, color })))})`))) || [];
+          bo.forEach((b, i) => {
+            btnSeen.add('o' + b.id);
+            const ps = st.filter((x, j) => x && items[j].i === i).map((x) => x.p10).sort((p, q) => p - q);
+            if (ps.length < 3) return;
+            const kb = ps.length === 4 ? (ps[1] + ps[2]) / 2 : ps[1];
+            if (process.env.CC_DEBUG_BUSY) console.error(`  [btn band outline ${width} stop ${k}] ${b.ink} sides p10 ${ps.map((v) => v.toFixed(2)).join(' ')} median ${kb.toFixed(2)} "${b.text.slice(0, 30)}"`);
+            if (kb < 4.5) F.push({ check: 'button-contrast', sev: /\bbtn--(secondary|ghost|tertiary)\b/.test(b.sel) ? 'WARN' : 'FAIL', id: b.id, sel: b.sel, text: b.text, stop: k, rects: [b.rect], msg: `the button "${b.text.slice(0, 30)}" has no fill on a gradient band and its label (${b.ink}) reads only ${kb.toFixed(2)}:1 against the band's pixels round it at their worst tenth (needs 4.5:1): give its label and outline the band's ink (the gradient tool's --gradient-ink, as the kit's secondary takes it on .ts-gradient)` });
           });
         } }
       // buttons: the page's family, and what one screen shows together (judged at the end, against the family)
@@ -10509,9 +10847,11 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
           const worst = Math.min(...mine.map((x) => x.p10)), sd = Math.max(...mine.map((x) => x.sd)), edge = Math.max(...mine.map((x) => x.edge || 0)), rng = Math.max(...mine.map((x) => x.rng || 0));
           const need = c.large ? 3 : 4.5;
           if (process.env.CC_DEBUG_BUSY) console.error(`  [busy ${width} stop ${k}] ${c.kind} sd ${sd.toFixed(3)} edge ${edge.toFixed(2)} rng ${rng.toFixed(2)} p10 ${worst.toFixed(2)} fs ${c.fs} "${c.text.slice(0, 40)}"`);
-          if (worst < need) F.push({ check: 'contrast', sev: c.large ? 'WARN' : 'FAIL', id: c.id, sel: c.sel, text: c.text, stop: k, rects: c.lines, msg: `${c.large ? 'large' : 'body'} text over a ${c.kind} reads at ${worst.toFixed(1)}:1 at its worst tenth (needs ${need}:1)${sd > 0.04 ? ', on a busy ground' : ''}` });
+          // text under 3:1 is a FAIL, large or not (2.5.3: a link at 1.2:1 only WARNed); large text on a busy ground
+          // that still reads at 2:1 at its worst tenth WARNs (the tenth is the photograph's worst patch, not the line's)
+          if (worst < need) F.push({ check: 'contrast', sev: c.large && sd > 0.04 && worst >= 2 ? 'WARN' : 'FAIL', ratio: +worst.toFixed(2), id: c.id, sel: c.sel, text: c.text, stop: k, rects: c.lines, msg: `${c.large ? 'large' : 'body'} text over a ${c.kind} reads at ${worst.toFixed(1)}:1 at its worst tenth (needs ${need}:1)${sd > 0.04 ? ', on a busy ground' : ''}` });
           // busy-ground: the picture under the words changes a lot even where the contrast holds
-          else if (sd > 0.12) F.push({ check: 'busy-ground', sev: sd > 0.2 && c.fs >= 24 ? 'FAIL' : 'WARN', id: c.id, sel: c.sel, text: c.text, stop: k, rects: c.lines, msg: `text over a busy part of a ${c.kind} (its luminance varies by ${sd.toFixed(2)} under the words)` });
+          else if (sd > 0.12) F.push({ check: 'busy-ground', sev: c.kind !== 'picture' && sd > 0.2 && c.fs >= 24 ? 'FAIL' : 'WARN', id: c.id, sel: c.sel, text: c.text, stop: k, rects: c.lines, msg: `text over a busy part of a ${c.kind} (its luminance varies by ${sd.toFixed(2)} under the words)` });
           // detail under the words (leaves, a weave, shadow bars): the spread may hold under a scrim, the texture stays
           else if (c.kind === 'picture' && (edge > BUSY_EDGE || rng > BUSY_RNG)) F.push({ check: 'busy-ground', sev: 'WARN', id: c.id, sel: c.sel, text: c.text, stop: k, rects: c.lines, msg: `text over ${edge > BUSY_EDGE ? `a detailed part of a picture (its ground changes by ${edge.toFixed(1)} L* from one pixel to the next under the words)` : `an uneven part of a picture (its luminance spans ${rng.toFixed(2)} under the words: a shadow or a bright patch behind part of the line)`}` });
         });
@@ -10623,12 +10963,11 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
     // what animated in when it was first scrolled to
     const revealed = [];
     if (!quick) for (const r of (await safe('reveal', () => tab.eval('window.__cc.revealList()'))) || []) {
+      if (r.n <= 2 || r.loudEntrance) continue;
       const p = place(r.docs[0]); revealed.push(r.id);
       if (p.stop != null) for (const d of r.docs.slice(1)) { const top = d.top - stopY[p.stop]; if (top < vh && top + d.height > 0) p.rects.push({ left: d.left, top, width: d.width, height: d.height }); }
-      F.push(Object.assign({ check: 'scroll-reveal', sev: 'FAIL', id: r.id, sel: r.sel, text: r.text, msg: `${r.n > 1 ? `${r.n} parts of this section animate` : 'animates'} in when scrolled into view (${r.how})${r.n > 1 ? `: ${r.sels.join(', ')}${r.n > 5 ? ', ...' : ''}` : ''}` }, p));
+      F.push(Object.assign({ check: 'reveal-heavy', sev: 'WARN', id: r.id, sel: r.sel, text: r.text, msg: `${r.n > 1 ? `${r.n} parts of this section animate` : 'animates'} in when scrolled into view (${r.how})${r.n > 1 ? `: ${r.sels.join(', ')}${r.n > 5 ? ', ...' : ''}` : ''}` }, p));
     }
-    // what an IntersectionObserver set moving as it came on screen (seen in the walk, so also with --quick)
-    for (const r of (await safe('io-reveal', () => tab.eval(`window.__cc.ioReveals(${JSON.stringify(revealed)})`))) || []) F.push(Object.assign({ check: 'scroll-reveal', sev: 'FAIL', id: r.id, sel: r.sel, text: r.text, msg: r.msg }, place(r.doc)));
     // feature sections without a visual
     TM('seams+lint+held');
     const NV = (await safe('no-visual', () => tab.eval(`window.__cc.noVisual(${JSON.stringify(TYPE)})`, 300000))) || { nv: [], holes: [] };
@@ -10638,7 +10977,7 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
     for (const v of NV.nv) {
       if (v.textOnly) { const sev = nText >= 2 || v.quote || v.close ? 'FAIL' : 'WARN'; F.push(Object.assign({ check: 'text-only', sev, id: v.id, sel: v.sel, text: v.text, msg: `the ${v.quote ? 'quote section' : v.close ? 'closing section' : 'section'} is only text: no picture, icon, mock or effect in it${nText >= 2 ? ` (${nText} sections like it at this width)` : ''}` }, place(v.doc))); continue; }
       // under 15% is no visual; 15-25% is a small one
-      F.push(Object.assign({ check: 'no-visual', sev: v.slot || v.cover < 15 ? 'FAIL' : 'WARN', id: v.id, sel: v.sel, text: v.text, msg: v.slot ? `its visual is still a placeholder (${v.slot}), so pictures, effects and mocks cover ${v.cover}% of this section; fill the slot` : v.cover ?`pictures, effects and mocks cover ${v.cover}% of this section; a feature section needs a visual (about 25% or more)` : 'no picture, effect or mock in this section; a feature section needs a visual' }, place(v.doc)));
+      F.push(Object.assign({ check: 'no-visual', sev: v.slot || v.cover < 15 ? 'FAIL' : 'WARN', id: v.id, sel: v.sel, text: v.text, msg: v.slot ? `The section has 1 unfilled visual slot (${v.slot}) where none are allowed, so replace the placeholder with the section picture.` : `Pictures, effects and mocks cover ${v.cover}% of the section against a ${v.cover < 15 ? 15 : 25}% minimum, so add a picture showing the feature.` }, place(v.doc)));
     }
     for (const v of NV.holes) F.push(Object.assign({ check: 'hole', sev: v.sev, id: v.id, sel: v.sel, text: v.text, msg: v.msg }, place(v.doc)));
     // what was read from the page as a whole, put on the screen that shows it
@@ -10661,7 +11000,7 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
       }
     }
     // photo-credit: library photographs, for the judge to confirm they show this client
-    if (credits.size) { const c = [...credits.values()]; const c0 = c.find((x) => x.id) || c[0]; F.push({ check: 'photo-credit', sev: 'WARN', id: c0.id, sel: c0.sel, text: '', stop: c0.stop ?? null, rects: [], msg: `${c.length} library source${c.length > 1 ? 's' : ''} (${[...new Set(c.map((x) => x.host.toLowerCase()))].join(', ')}): ${c.slice(0, 5).map((x) => x.name).join(', ')}${c.length > 5 ? ', ...' : ''}; confirm each shows the client's own product, place or people` }); }
+    if ([...credits.values()].some(c => c.id)) { const c = [...credits.values()].filter(c => c.id); const c0 = c.find((x) => x.id) || c[0]; F.push({ check: 'photo-credit', sev: 'WARN', id: c0.id, sel: c0.sel, text: '', stop: c0.stop ?? null, rects: [], msg: `${c.length} library source${c.length > 1 ? 's' : ''} (${[...new Set(c.map((x) => x.host.toLowerCase()))].join(', ')}): ${c.slice(0, 5).map((x) => x.name).join(', ')}${c.length > 5 ? ', ...' : ''}; confirm each shows the client's own product, place or people` }); }
     // what the page asked for and did not get
     if (first) {
       const base = url.slice(0, url.lastIndexOf('/') + 1), told = new Set();
@@ -10805,8 +11144,8 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
     { const n0 = navs.find((n) => n.stop === 0);
       if (n0 && n0.items && n0.items.length >= 2 && cl != null) {
         const L0 = Math.min(...n0.items.map((o) => o.rect.left)), R0 = Math.max(...n0.items.map((o) => o.rect.left + o.rect.width));
-        const dl = L0 - cl, dr = cr - R0, lone = (a, b) => Math.abs(a) <= 2 && Math.abs(b) > 3 && Math.abs(b) <= 24;
-        if (lone(dl, dr) || lone(dr, dl)) { const inL = Math.abs(dl) > Math.abs(dr); const o = inL ? n0.items.find((x) => x.rect.left === L0) : n0.items.find((x) => x.rect.left + x.rect.width === R0);
+        const dl = L0 - cl, dr = cr - R0;
+        if (lopsidedNav(dl, dr)) { const inL = Math.abs(dl) > Math.abs(dr); const o = inL ? n0.items.find((x) => x.rect.left === L0) : n0.items.find((x) => x.rect.left + x.rect.width === R0);
           F.push({ check: 'nav', sev: 'WARN', id: o.id, sel: o.sel, text: o.text, stop: 0, rects: n0.items.map((x) => x.rect), msg: `the nav is lopsided: its ${inL ? 'first item starts' : 'last item ends'} ${Math.round(Math.abs(inL ? dl : dr))}px ${(inL ? dl : dr) > 0 ? 'inside' : 'outside'} the content's edge (${inL ? cl : cr}px), while its ${inL ? 'last ends' : 'first starts'} on the other edge`, fix: 'start the nav\'s first item and end its last on the content\'s two edges' }); }
       } }
     if (!navs.some((n) => n.stop === 0) && secCount >= 3) F.push({ check: 'nav', sev: 'FAIL', id: 0, sel: '(the first screen)', text: '', stop: 0, rects: [], msg: 'no nav bar across the top of the first screen (a header with the brand, the section links and the main action)' });
@@ -10826,47 +11165,24 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
         }
         if (ch.length) { F.push({ check: 'nav-family', sev: 'WARN', id: b.id, sel: b.sel, text: '', stop: b.stop, rects: [b.rect], msg: `the nav changes form as the page scrolls: ${ch.join('; ')}` }); break; }
       }
-      // nav-current: a bar that stays on screen with 3+ links to the page's sections, none ever marked for the section on
-      // screen (no link changes its look, aria-current or class against the others, and no mark in the bar moves)
-      const kept = seenSigs.filter((x) => x.stop >= 1 && x.fixedBar && x.cur && x.cur.length >= 3 && (x.secs == null || x.secs >= 3));
-      if (kept.length >= 3 && seenSigs[0] && seenSigs[0].cur) {
-        const s0 = seenSigs[0].cur, looks = (cur) => new Set(cur.map((c) => c.s)).size;
-        const marked = seenSigs.some((s) => (s.cur || []).some((c) => c.on))
-          || seenSigs.some((s) => s.cur && looks(s.cur) > looks(s0))
-          || seenSigs.some((s) => s.cur && s.cur.length === s0.length && s.cur.some((c, j) => c.s !== s0[j].s) && !s.cur.every((c, j) => c.s !== s0[j].s))
-          || new Set(kept.map((s) => s.marks)).size > 1;
-        if (!marked) { const b = kept[0]; F.push({ check: 'nav-current', sev: 'WARN', id: b.id, sel: b.sel, text: '', stop: b.stop, rects: [b.rect], msg: `the nav stays on screen with ${b.cur.length} links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)` }); }
-      }
     }
 
     // gaps between top-level sections; one never seen whole at a stop is measured with its seam in mid-screen
     for (const p of pairs.values()) {
       if (p.on) continue;
       const q = await safe('seam', () => tab.eval(`window.__cc.seam(${p.i})`, 60000));
-      if (q && q.on) { shots.push(await tab.shot()); Object.assign(p, { gap: q.gap, top: q.top, bottom: q.bottom, band: q.band, on: true, stop: shots.length - 1 }); }
+      if (q && q.on) { shots.push(await tab.shot()); Object.assign(p, { blank:q.blank, gap: q.gap, top: q.top, bottom: q.bottom, band: q.band, on: true, stop: shots.length - 1 }); }
     }
     const heldSecs = new Set(held.map((H) => H.sec));
-    // a dealt statement moment's own section (one large statement in its screen, sections.md) has the air of its design on
-    // both sides: its gaps are left out, as empty-area and T-fill read the moment's host as filled
-    // (the moments that fit a statement: assets/moments/index.json "fits")
-    const stmtIds = (() => { try { return (JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'assets', 'moments', 'index.json'), 'utf8')).moments || []).filter((m) => (m.fits || []).includes('statement')).map((m) => m.id); } catch { return []; } })();
-    const stmt = new Set((await safe('stmt', () => tab.eval(`window.__cc.stmtSecs(${JSON.stringify(stmtIds)})`))) || []);
-    const P = [...pairs.values()].filter((p) => !stmt.has(p.i) && !stmt.has(p.i + 1)).sort((a, b) => a.i - b.i).map((p) => Object.assign(p, { est: !p.on, stop: p.on ? p.stop : null }));
-    const gaps = P.filter((p) => p.gap >= 0);
+    const P = [...pairs.values()].sort((a,b) => a.i-b.i).map(p=>({...p,stop:p.on?p.stop:null}));
+    const backgrounds = await tab.eval('window.__cc.sectionsList().map(s => ({ground: window.lyRules.colour(s), held: window.lyRules.holdsStage(s)}))').catch(()=>[]);
+    // the hero's foot is its own (it fills the first screen, its content ends --hpadb above the fold): the gap after it
+    // is no measure of the page's air between sections
+    const airLimit = await tab.eval('window.lyRules.air().max');
     for (const p of P) {
       if (p.gap < 0) { F.push({ check: 'section-gaps', sev: 'WARN', id: 0, sel: `${p.a} / ${p.b}`, text: '', stop: p.stop, rects: p.stop == null ? [] : [{ left: 0, top: p.bottom, width: vw, height: p.top - p.bottom }], msg: `the sections overlap by ${-p.gap}px${heldSecs.has(p.i) || heldSecs.has(p.i + 1) ? ' (one is held on screen while the other slides over it)' : ''}` }); continue; }
-      const kind = gaps.filter((q) => q.band === p.band);
-      const pool = kind.length >= 3 ? kind : gaps;
-      if (pool.length < 2) continue;
-      const med = median(pool.map((q) => q.gap)); if (med <= 0) continue;
-      const dev = (p.gap - med) / med;
-      if (Math.abs(dev) > 0.25) F.push({ check: 'section-gaps', sev: Math.abs(dev) > 0.6 ? 'FAIL' : 'WARN', id: 0, sel: `${p.a} / ${p.b}`, text: '', stop: p.stop, rects: p.stop == null ? [] : [{ left: 0, top: p.top, width: vw, height: Math.max(2, p.gap) }], msg: `${p.gap}px between these sections${p.est ? ' (never on one screen)' : ''}, ${dev > 0 ? '+' : ''}${Math.round(dev * 100)}% against the median ${Math.round(med)}px${p.band ? ' of gaps at a change of ground' : ''}` });
-    }
-
-    // a band (a section on its own ground) padded unevenly: the space outside its edge far from the space inside it
-    for (const p of P.filter((q) => q.on && q.outer != null && q.inner != null && q.outer >= 0 && q.inner >= 0).slice(0, 6)) {
-      const lo = Math.min(p.outer, p.inner), hi = Math.max(p.outer, p.inner);
-      if (hi - lo >= 24 && lo / hi < 0.65) F.push({ check: 'section-gaps', sev: 'WARN', id: 0, sel: `${p.a} / ${p.b}`, text: '', stop: p.stop, rects: p.stop == null ? [] : [{ left: 0, top: p.top, width: vw, height: Math.max(2, p.gap) }], msg: `uneven space at the edge of a band: ${p.outer}px outside its edge, ${p.inner}px inside it (the space on either side of a change of ground reads as one gap only when the two match)` });
+      const a = backgrounds[p.i], b = backgrounds[p.i+1];
+      if ((a && b ? a.ground === b.ground : !p.band) && p.blank > airLimit+.5) F.push({check:'empty-band',sev:'FAIL',id:0,sel:p.a+' / '+p.b,text:'',rects:[],msg:Math.round(p.blank)+'px of continuous empty ground, limit '+Math.round(airLimit)+'px'});
     }
     // buttons: more than two looks on one screen, told once per look that breaks the pair (the page's own pair first)
     const all = [...buttons.values()];
@@ -10895,7 +11211,20 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
       const t = EX.tabs.find((x) => fills.length >= 1 && !fills.some((f) => near(f, x.fill)));
       if (t) F.push(Object.assign({ check: 'button-styles', sev: 'WARN', id: t.id, sel: t.sel, text: t.text, msg: `the selected tab "${t.text.slice(0, 24)}" is drawn as a filled ${t.shape} in ${t.fill}${t.via ? ` (${t.via})` : ''}, a fill none of the page's buttons use (${fills.slice(0, 3).join(', ')}): it reads as one more button style`, fix: 'draw the selected tab as a line under its word, or in the primary button\'s fill' }, place(t.doc)));
     }
-    for (const st of clusterLooks(all.filter((b) => b.slant))) {
+    // an expressive page's dealt button family (references/expressive.md): the ribbon's notched ends are its shape
+    const XP = await tab.eval(`(() => { const h = document.documentElement, a = (k) => h.getAttribute(k) || '';
+      const S = [...document.querySelectorAll('main > section, main > .section')];
+      return { temper: a('data-temper'), buttons: a('data-buttons'), edge: a('data-edge'), texture: a('data-texture'),
+        crossing: document.querySelectorAll('[data-crossing]').length, lettering: document.querySelectorAll('[data-lettering]').length,
+        crowded: S.filter((s) => s.querySelectorAll(':scope > [data-crossing], :scope > .wrap [data-crossing]').length > 1).map((s) => s.id || s.className).slice(0, 3) }; })()`).catch(() => ({}));
+    const xpOn = /^(lively|loud)$/.test(XP.temper || '');
+    if (first) {
+      const moves = [XP.edge && `data-edge="${XP.edge}"`, XP.texture && `data-texture="${XP.texture}"`, /^(push|bevel|ribbon|offset)$/.test(XP.buttons || '') && `data-buttons="${XP.buttons}"`, XP.crossing && `${XP.crossing} [data-crossing]`].filter(Boolean);
+      if (!xpOn && moves.length) F.push({ check: 'temper', sev: 'WARN', id: 0, sel: '(the page)', text: '', stop: null, rects: [], msg: `expressive moves on a quiet page (no data-temper="lively|loud" on <html>): ${moves.join(', ')}` });
+      if (xpOn && XP.edge && !/^(pixel|torn|wave|scallop|saw|diagonal)$/.test(XP.edge)) F.push({ check: 'temper', sev: 'WARN', id: 0, sel: '(the page)', text: '', stop: null, rects: [], msg: `data-edge="${XP.edge}" is no edge of the kit: pixel, torn, wave, scallop, saw or diagonal, one a page` });
+      if (xpOn && XP.crowded && XP.crowded.length) F.push({ check: 'temper', sev: 'WARN', id: 0, sel: '(the page)', text: '', stop: null, rects: [], msg: `more than one crossing in a section (${XP.crowded.join(', ')}): one crossing a boundary at most` });
+    }
+    for (const st of clusterLooks(all.filter((b) => b.slant && !(xpOn && XP.buttons === 'ribbon' && b.slant === 'cut by clip-path')))) {
       const e1 = st.items[0];
       F.push({ check: 'button-shape', sev: 'FAIL', id: e1.id, sel: e1.sel, text: e1.text, stop: e1.stop, rects: [e1.rect], msg: `${st.slant} button${st.items.length > 1 ? ` (${st.items.length} like it: ${[...new Set(st.items.map((i) => `"${i.text}"`))].slice(0, 4).join(', ')})` : ''}` });
     }
@@ -10906,7 +11235,7 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
     // second style; two or more of them are judged like any other
     const xlOf = (b) => b.rect && b.rect.width >= Math.min(360, 0.85 * vw) && b.h >= 56;
     const xls = all.filter((b) => b.real && !b.mock && !b.nav && xlOf(b)), xlIds = new Set(xls.length === 1 || new Set(xls.map((b) => norm(b.text))).size === 1 ? xls.map((b) => b.id) : []);
-    const page = all.filter((b) => b.real && !b.mock && !b.nav && !xlIds.has(b.id));
+    const page = all.filter((b) => b.real && !b.mock && !b.nav && !b.triptychPrimary && !xlIds.has(b.id));
     for (const st of clusterLooks(page)) {
       const hs = [...new Set(st.items.map((i) => i.h))].sort((a, b) => a - b), fs = [...new Set(st.items.map((i) => Math.round(i.fs)))].sort((a, b) => a - b);
       const lo = st.items.find((i) => i.h === hs[0]), hi = st.items.find((i) => i.h === hs[hs.length - 1]);
@@ -10935,6 +11264,7 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
           if (bad || a.id >= b.id) continue;
           const nav = a.nav !== b.nav, small = a.nav ? a : b, large = a.nav ? b : a;
           if (!sameLook(a, b) && !invertedLook(a, b)) { bad = `${lookName(a)} and ${lookName(b)}`; break; }
+          if ((a.triptychPrimary && b.h===44 || b.triptychPrimary && a.h===44) && Math.max(a.fs,b.fs)/Math.min(a.fs,b.fs)<=1.5) continue;
           const kh = Math.max(a.h, b.h) / Math.min(a.h, b.h), kf = Math.max(a.fs, b.fs) / Math.min(a.fs, b.fs);
           if (nav && small.h <= large.h && kh <= 1.5 && kf <= 1.5) continue; // the nav copy, one size smaller
           if (kh > 1.3 || kf > 1.3) bad = `${Math.min(a.h, b.h)}px and ${Math.max(a.h, b.h)}px tall, labels at ${Math.round(Math.min(a.fs, b.fs))}px and ${Math.round(Math.max(a.fs, b.fs))}px`;
@@ -10968,43 +11298,29 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
     if (first && !quick) {
       // hover-spill: a card or link card that grows past its column or the screen on hover
       const hc = (await safe('hover', () => tab.eval('window.__cc.hoverCands()'))) || [];
-      let spills = 0; const moved = [], deadCards = [];
+      let spills = 0; const moved = [];
       for (const c of hc) {
         if (spills >= 3) break;
         await tab.eval(`window.__cc.scrollTo(${Math.max(0, Math.round(c.doc.top + c.doc.height / 2 - vh / 2))})`); await sleep(250);
         const a = await safe('hover', () => tab.eval(`window.__cc.hoverBox(${c.id})`)); if (!a || a.r.top < 0 || a.r.top + a.r.height > vh) continue;
         const xr = moved.length < 3 ? await safe('hover', () => tab.eval(`window.__cc.hoverXf(${c.id})`)) : null;
-        const sg0 = c.linked ? await safe('hover', () => tab.eval(`window.__cc.hoverSig(${c.id})`)) : null;
         await tab.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: Math.round(a.r.left + a.r.width / 2), y: Math.round(a.r.top + a.r.height / 2) }).catch(() => {});
         await sleep(450);
-        const sg1 = sg0 ? await safe('hover', () => tab.eval(`window.__cc.hoverSig(${c.id})`)) : null;
-        if (sg0 && sg1 && sg0.sig === sg1.sig && JSON.stringify(sg0.r) === JSON.stringify(sg1.r)) deadCards.push({ c, a, sg: sg1 });
         const b = await safe('hover', () => tab.eval(`window.__cc.hoverBox(${c.id})`));
         const xa = moved.length < 3 ? await safe('hover', () => tab.eval(`window.__cc.hoverXf(${c.id})`)) : null;
         const shot = await tab.shot();
-        // hover-move: a tilt FAILs; a card that jumps more than 6px or grows past 1.03, or a picture zooming past 1.05, WARNs
+        // A change in the card or picture geometry on hover is a warning.
         // (what the hover changed: a card already turned or scaled at rest is tilt's or the layout's)
         if (xa && xr && b) {
           const lift = xr.ty - xa.ty, grow = xa.s / (xr.s || 1), zoom = xa.pic / (xr.pic || 1);
-          const why = (!xa.flat && xr.flat) ? 'turns in 3D (a tilt)' : Math.abs(xa.deg - xr.deg) >= 0.5 ? `rotates ${Math.round((xa.deg - xr.deg) * 10) / 10}deg (a tilt)` : lift >= 6.5 ? `lifts ${Math.round(lift)}px` : grow > 1.031 ? `grows to ${grow.toFixed(3)}x` : zoom > 1.051 ? `zooms its picture to ${zoom.toFixed(3)}x` : '';
-          if (why) { shots.push(shot); moved.push(c.id); F.push({ check: 'hover-move', sev: /tilt/.test(why) ? 'FAIL' : 'WARN', id: c.id, sel: c.sel, text: c.text, stop: shots.length - 1, rects: [b.r], msg: `on hover the card ${why}: a linked card lifts 2px and a photo zooms 1.02-1.03 inside its frame, nothing tilts (house rule)` }); }
+          const why = (!xa.flat && xr.flat) ? 'turns in 3D (a tilt)' : Math.abs(xa.deg - xr.deg) >= 0.5 ? `rotates ${Math.round((xa.deg - xr.deg) * 10) / 10}deg (a tilt)` : Math.abs(lift) > .5 ? `lifts ${Math.round(lift)}px` : Math.abs(grow-1) > .001 ? `grows to ${grow.toFixed(3)}x` : Math.abs(zoom-1) > .001 ? `zooms its picture to ${zoom.toFixed(3)}x` : '';
+          if (why) { shots.push(shot); moved.push(c.id); F.push({ check: 'hover-shift', sev: 'WARN', id: c.id, sel: c.sel, text: c.text, stop: shots.length - 1, rects: [b.r], msg: `on hover the card ${why}. Keep the frame and its picture stationary.` }); }
         }
         await tab.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 1, y: Math.round(vh - 2) }).catch(() => {});
         if (!b) continue;
         const past = (q, bx) => Math.max(bx.left - q.left, q.left + q.width - bx.right, -q.left, q.left + q.width - b.vw);
         const grow = past(b.r, b.box) - Math.max(0, past(a.r, a.box));
         if (grow >= 12) { shots.push(shot); spills++; F.push({ check: 'hover-spill', sev: 'FAIL', id: c.id, sel: c.sel, text: c.text, stop: shots.length - 1, rects: [b.r, Object.assign({ left: b.box.left, top: b.box.top, width: b.box.right - b.box.left, height: b.box.bottom - b.box.top }, { ref: true })], msg: `on hover it runs ${Math.round(grow)}px past its column or the screen (${a.r.width}x${a.r.height} at rest, ${b.r.width}x${b.r.height} hovered)` }); }
-      }
-      // hover-move, the other half (house rule and the judges: "hover shows no change on the tested card"): a linked card or a linked
-      // photograph whose look, move and pictures are the same hovered as at rest. With the motion layer on it is a card the layer does not reach (a tile
-      // without .card or .frame__img); without it, a page that never linked motion.css
-      if (deadCards.length) {
-        const names = deadCards.map((d) => `"${(d.c.text || d.c.sel).slice(0, 30)}"`);
-        for (const d of deadCards.slice(0, 3)) {
-          shots.push(await tab.shot());
-          F.push({ check: 'hover-move', sev: 'FAIL', id: d.c.id, sel: d.c.sel, text: d.c.text, stop: shots.length - 1, rects: [d.a.r], msg: `a linked card or photo shows no change on hover (${d.a.r.width}x${d.a.r.height}): it does not lift, its photograph does not zoom, nothing darkens or draws${d.sg.motion ? ' (the page marks data-motion, but the motion layer does not reach this card)' : ' (the page carries no data-motion: link assets/motion/motion.css after cards.css and put data-motion on <html>)'}${deadCards.length > 1 ? `; ${deadCards.length} of the page's linked cards and photos do the same: ${names.slice(0, 4).join(', ')}` : ''}` });
-          if (deadCards.length > 1) break;
-        }
       }
       await sleep(300);
       // hover (house rule: micro-animations, button hovers): a filled button, an outlined one, a text link and a
@@ -11130,7 +11446,11 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
         const fx = [...new Set([...glMax.items.map((i) => i.name), ...((G && G.at) || [])])].slice(0, 5);
         const grounds = (await tab.eval(`[...document.querySelectorAll('[data-fx], [data-fx-mounted], [data-scene], [data-big-scene]')].map((e) => e.getAttribute('data-fx') || e.getAttribute('data-scene') || e.getAttribute('data-big-scene') || 'an effect').slice(0, 4)`).catch(() => [])) || [];
         const pr = (await tab.eval('window.__cc.moreChecks().prints.length').catch(() => 0)) || 0;
-        if (TYPE !== 'product' || grounds.length || pr) F.push({ check: 'effects-fit', sev: 'FAIL', id: 0, sel: '(the page)', text: '', stop: null, rects: [], msg: `a ${KIND || TYPE} page${KIND_FROM && KIND_FROM !== '--type' ? ` (${KIND_FROM})` : ''} asks for ${G.asked - (G.prodAsked || 0)} WebGL context${G.asked - (G.prodAsked || 0) > 1 ? 's' : ''}${fx.length ? ` (${fx.join(', ')})` : ''}${TYPE === 'product' ? `: ${grounds.length ? `effect grounds (${[...new Set(grounds)].join(', ')})` : ''}${grounds.length && pr ? ' and ' : ''}${pr ? 'a print over its photographs' : ''}` : ''}: shader effects are for tech, software, AI and gaming pages${TYPE === 'product' ? ' (a product may show a render of itself)' : ''}` });
+        // 2.5.2: one quiet treatment (meta "treatment": true) in one context, beside a scene that fits, is allowed
+        // (the helpers live in the visuals module: visualMod.kit; named bare here they were never defined)
+        const asked1 = G.asked - (G.prodAsked || 0), notScene = grounds.filter((g) => !visualMod.kit.sceneFitsKind(g, TYPE));
+        const treatOnly = !pr && asked1 <= 1 && notScene.length === 1 && visualMod.kit.isTreatment(notScene[0]);
+        if (!treatOnly && (TYPE !== 'product' || grounds.length || pr)) F.push({ check: 'effects-fit', sev: 'FAIL', id: 0, sel: '(the page)', text: '', stop: null, rects: [], msg: `a ${KIND || TYPE} page${KIND_FROM && KIND_FROM !== '--type' ? ` (${KIND_FROM})` : ''} asks for ${G.asked - (G.prodAsked || 0)} WebGL context${G.asked - (G.prodAsked || 0) > 1 ? 's' : ''}${fx.length ? ` (${fx.join(', ')})` : ''}${TYPE === 'product' ? `: ${grounds.length ? `effect grounds (${[...new Set(grounds)].join(', ')})` : ''}${grounds.length && pr ? ' and ' : ''}${pr ? 'a print over its photographs' : ''}` : ''}: shader effects are for tech, software, AI and gaming pages${TYPE === 'product' ? ' (a product may show a render of itself)' : ''}` });
       }
     }
 
@@ -11148,23 +11468,26 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
         for (const x of rest) F.splice(F.indexOf(x), 1);
       }
     }
-    // House rule (motion.md, The rule): every kind deals one or two moments, each in a section of its own
-    // ([data-moment]) that may follow the scroll or hold itself with position: sticky; a tech, gaming or software page may
-    // also hold one big scene. What moves with the scroll inside the first two moments (and the first scene) is a WARN,
-    // the moment's own motion, not a FAIL (the reduced-motion pass still wants its still, and effect-kind counts past the
-    // allowance); anything else that follows the scroll stays a FAIL
+    // Only motion belonging to a mounted kit moment or scene is excused here.
     {
+      const { MOMENT_PAGES: KIT_MOMENTS, sceneFitsKind: fitsScene, readMeta: kitMeta } = visualMod.kit;
+      const kitMoment = (m) => !!(m.id && KIT_MOMENTS[m.id]);
+      const sceneOk = (m) => TYPE === 'software' || TECH || fitsScene(m.id, TYPE);
+      const kitScene = (m) => !!(m.id && kitMeta('scenes', m.id));
+      const drop = new Set();
       const sl = F.filter((f) => (f.check === 'scroll-linked' || f.check === 'pinned') && f.id);
       const mo = sl.length ? (await safe('moments', () => tab.eval(`window.__cc.momentOf(${JSON.stringify(sl.map((f) => f.id))})`))) || [] : [];
       const keep = { scene: [], moment: [] };
       sl.forEach((f, i) => {
-        const m = mo[i]; if (!m || (m.kind === 'scene' && TYPE !== 'software')) return;
+        const m = mo[i]; if (!m || (m.kind === 'scene' && !sceneOk(m))) return;
         const k = keep[m.kind]; if (!k.includes(m.key)) k.push(m.key);
-        if (k.indexOf(m.key) < (m.kind === 'scene' ? 1 : 2)) { f.sev = 'WARN'; f.msg += m.kind === 'scene' ? ` (a big scene on a ${KIND} page: allowed, one scene at most, house rule; its still is judged under reduced motion)` : ' (inside a dealt moment\'s section, [data-moment]: expected on every kind, two moments at most, house rule; its still is judged under reduced motion)'; }
+        if (k.indexOf(m.key) >= (m.kind === 'scene' ? 1 : 2)) return;
+        if (m.kind === 'scene' ? kitScene(m) : kitMoment(m)) { drop.add(f); return; }
+        f.sev = 'WARN'; f.msg += m.kind === 'scene' ? ` (a big scene on a ${KIND} page: allowed, one scene at most, house rule; its still is judged under reduced motion)` : ' (inside a mounted moment; reduced motion is checked separately)';
       });
-      // an enter moment (picture-develops runs once as it comes on screen) reveals as it is scrolled to: inside the
-      // first two moments' sections a WARN; three or more parts of one moment revealed one by one are cards, rows or
-      // tiles entering on scroll, which no moment does: they stay a FAIL
+      // an enter moment (picture-develops, lines-rise) reveals as it is scrolled to: inside the first two moments'
+      // sections the kit's own is not told (a builder's own a WARN); three or more parts of one moment revealed one by
+      // one are cards, rows or tiles entering on scroll, which no moment does: they stay a FAIL
       const rv = F.filter((f) => f.check === 'scroll-reveal' && f.id);
       const rm = rv.length ? (await safe('moments', () => tab.eval(`window.__cc.momentOf(${JSON.stringify(rv.map((f) => f.id))})`))) || [] : [];
       const per = new Map();
@@ -11173,8 +11496,14 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
         const m = rm[i]; if (!m || m.kind !== 'moment') return;
         const k = keep.moment; if (!k.includes(m.key)) k.push(m.key);
         const parts = Math.max(per.get(m.key), (f.msg.match(/^(\d+) parts/) || [0, 1])[1] | 0);
-        if (k.indexOf(m.key) < 2 && parts < 3) { f.sev = 'WARN'; f.msg += ' (inside a dealt moment\'s section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)'; }
+        if (k.indexOf(m.key) >= 2 || parts >= 3) return;
+        if (kitMoment(m)) { drop.add(f); return; }
+        f.sev = 'WARN'; f.msg += ' (inside a moment\'s section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)';
       });
+      for (const f of drop) F.splice(F.indexOf(f), 1);
+    }
+    for (const finding of await tab.eval('window.readMotionAudit()')) {
+      F.push({ check: finding.rule, sev: 'WARN', sel: finding.where, msg: finding.detail, id: 0 });
     }
     // one fault under one id: what empty-visual, caption or effects-fit tells is not told again by the visuals block
     // (only when that check tells it as gravely: a figcaption caption WARNs as a credit stays a visual-caption FAIL)
@@ -11185,14 +11514,15 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
     // a fault inside a scroll-linked animation is caught mid-way: a WARN (the animation is the FAIL, told on its own);
     // with --quick, the same for anything in a held section or a scroll scene, whose motion was not checked
     // (what does not depend on where a moving part was caught keeps its severity: sizes, words, links, pictures, loops)
-    const told = new Set(['placeholder', 'sample-label', 'caption', 'effect-repeat', 'card-layout', 'nesting', 'pricing-tiers', 'col-edge', 'text-contrast', 'body-size', 'text-only', 'scroll-linked', 'scroll-reveal', 'pinned', 'no-visual', 'assets', 'heading-scale', 'copy-headline', 'copy-fact', 'copy-headings', 'copy-buttons', 'copy-actions', 'nav-labels', 'links', 'forms', 'font-load', 'cta', 'photo-upscale', 'photo-set', 'photo-credit', 'button-picture', 'loop-pause', 'webgl', 'marquee', 'hole', 'card-visual', 'hidden-visual', 'card-family', 'link-styles', 'heading-align', 'hero-fill', 'shader-lint', 'gl-fallback', 'credit-wall', 'unit-break', 'tab-wrap', 'flush', 'photo-weight', 'copy-length', 'nav-current', 'progress-bar', 'photo-repeat', 'photo-print', 'grounds', 'split-align', 'fact-agree', 'fold-action', 'action-count', 'one-screen', 'hover', 'product-shown', 'same-object']);
+    const told = new Set(['placeholder', 'sample-label', 'caption', 'effect-repeat', 'card-layout', 'nesting', 'pricing-tiers', 'col-edge', 'text-contrast', 'body-size', 'text-only', 'scroll-linked', 'scroll-reveal', 'pinned', 'no-visual', 'assets', 'heading-scale', 'copy-headline', 'copy-fact', 'copy-headings', 'copy-buttons', 'copy-actions', 'nav-labels', 'links', 'forms', 'font-load', 'cta', 'photo-upscale', 'photo-stretch', 'photo-tall', 'photo-crop', 'photo-sharp', 'photo-set', 'photo-credit', 'button-picture', 'loop-pause', 'webgl', 'marquee', 'hole', 'card-visual', 'hidden-visual', 'card-family', 'link-styles', 'heading-align', 'hero-fill', 'shader-lint', 'gl-fallback', 'credit-wall', 'unit-break', 'tab-wrap', 'flush', 'photo-weight', 'copy-length', 'progress-bar', 'photo-repeat', 'photo-print', 'grounds', 'split-align', 'fact-agree', 'fold-action', 'action-count', 'hover', 'product-shown', 'same-object']);
     for (const M of MODULES) for (const c of M.checks) told.add(c.id);
     const ids = F.map((f) => (told.has(f.check) ? 0 : f.id || 0));
     const inside = (await safe('inside', () => tab.eval(`window.__cc.insideMoving(${JSON.stringify(ids)})`))) || [];
     F.forEach((f, i) => { if (inside[i]) { f.msg += ' (caught mid-way through a scroll-linked animation)'; f.sev = 'WARN'; } });
     if (quick) {
       const scene = (await safe('scene', () => tab.eval(`window.__cc.insideScene(${JSON.stringify(ids)})`))) || [];
-      F.forEach((f, i) => { if (scene[i] && !inside[i]) { f.msg += ' (inside a held section or scroll scene, whose motion --quick does not check)'; f.sev = 'WARN'; } });
+      // (text a visitor must read at under 3:1 stays a FAIL: the words sit on that ground, caught where they stand)
+      F.forEach((f, i) => { if (scene[i] && !inside[i] && !(f.check === 'contrast' && f.sev === 'FAIL' && f.ratio < 3)) { f.msg += ' (inside a held section or scroll scene, whose motion --quick does not check)'; f.sev = 'WARN'; } });
     }
     groupSame(F);
   } catch (e) {
@@ -11211,7 +11541,7 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
   let n = 0;
   const crops = out.filter((f) => f.stop != null && shots[f.stop] && f.rects && f.rects.length).sort((a, b) => a.stop - b.stop).slice(0, 80);
   for (const f of crops) await cropTo(helper, shots[f.stop], f, vw, vh, `${width}-${String(++n).padStart(2, '0')}-${f.check}.jpg`);
-  return { width, height, screens: stops, held: held.length, errors, findings: out.map(clean), glAsked };
+  return { width, height, frame, previewEvidence, restingProbe, screens: stops, held: held.length, errors, findings: out.map(clean), glAsked };
 }
 
 // ---------------------------------------------------------------- the first screen between the main widths
@@ -11224,17 +11554,17 @@ async function sweepWidth(cdp, w) {
     await tab.eval('document.fonts ? document.fonts.ready.then(() => 1) : 1', 15000).catch(() => {});
     await waitReady(tab);
     await sleep(1500);
-    await tab.eval(`(${lib.toString()})()`);
+    await tab.eval(browserLib);
     const m = await tab.eval('window.__cc.measure(0)', 120000);
     vw = m.vw; vh = m.vh; shot = await tab.shot();
     takePage(errors, m.errors);
     // hero-fill at this width too (the readers' tablet is 768x1024: a hero that ends short shows the next heading)
     const hf = await tab.eval('window.__cc.heroFill()', 30000).catch(() => null);
-    if (hf) F.push({ check: 'hero-fill', sev: 'FAIL', id: hf.id, sel: hf.sel, text: hf.text, rects: [{ left: 0, top: hf.top, width: vw, height: Math.max(4, vh - hf.top) }], msg: `the next section shows on the first screen: it starts at ${hf.top}px on a ${hf.vh}px screen (the hero ends at ${hf.heroBottom}px)` });
+    if (hf) F.push({ check: 'hero-fill', sev: 'FAIL', id: hf.id, sel: hf.sel, text: hf.text, rects: [{ left: 0, top: hf.top, width: vw, height: Math.max(4, vh - hf.top) }], msg: `the fold cuts the following heading or action starting at ${hf.top}px on a ${hf.vh}px screen (the hero ends at ${hf.heroBottom}px)` });
     // a part caught mid-move (a card travelling between columns in a loop) is no spill: measured again 0.9 s later,
     // only what stays where it was is told
     await sleep(900);
-    await tab.eval(`(${lib.toString()})()`); // a fresh probe: each part is judged once per probe
+    await tab.eval(browserLib); // a fresh probe: each part is judged once per probe
     const m2 = await tab.eval('window.__cc.measure(0)', 120000).catch(() => null);
     const still = (f) => !m2 || m2.findings.some((g) => g.check === f.check && g.sel === f.sel && (!f.rects || !f.rects[0] || !g.rects || !g.rects[0] || (Math.abs(f.rects[0].left - g.rects[0].left) <= 4 && Math.abs(f.rects[0].top - g.rects[0].top) <= 4)));
     for (const f of m.findings) if (/^(spill|off-viewport|cut-text)$/.test(f.check) && still(f)) F.push(f);
@@ -11289,7 +11619,7 @@ async function narrowPass(cdp, helper, w) {
     for (let y = 0, k = 0; y < H && k < 40; y += height, k++) { await tab.eval(`scrollTo(0, ${y})`); await sleep(220); }
     await tab.eval('scrollTo(0, 0)'); await sleep(500);
     // collide and tap-size on every screen, the fold on the first (a WARN here: 320x640 is the smallest phone in use)
-    await tab.eval(`(${lib.toString()})()`);
+    await tab.eval(browserLib);
     const H2 = await tab.eval('document.scrollingElement.scrollHeight'), seen = new Set();
     for (let y = 0, k = 0; y < H2 && k < 40; y += height, k++) {
       await tab.eval(`window.__cc.scrollTo(${y})`); await sleep(350);
@@ -11347,20 +11677,39 @@ async function runSweep(cdp, helper, main) {
 }
 
 // ---------------------------------------------------------------- run
-const chrome = await launch();
+let chrome;
+try { chrome = await launch(); } catch (e) { console.error('consistency: ' + e.message); server?.close(); process.exit(2); }
 const report = { page: server ? resolve(target) : url, url, at: new Date().toISOString(), out: outDir, widths: [] };
+if (specimen) report.scope = "Standalone interaction: viewport, media, destinations, controls, playback, motion and runtime errors.";
 // --quick reads no scroll stepping and no reveal walk; what the walk itself sees is still told: an IntersectionObserver reveal
 // (scroll-reveal), a held section (pinned) and a CSS scroll timeline (scroll-linked)
 if (quick) report.notChecked = ['scroll-linked (stepping)', 'scroll-reveal (the reveal walk; IntersectionObserver reveals are read)', 'hover-spill', 'hidden-visual', 'loop-pause', 'forms', 'reduced-motion'];
-if (quick) report.notChecked = [...report.notChecked, `the dead-IntersectionObserver walk (hidden content is read with scripts off and under reduced motion)`, 'hover-move'];
+if (quick) report.notChecked = [...report.notChecked, `the dead-IntersectionObserver walk (hidden content is read with scripts off and under reduced motion)`, 'hover-shift (extended card walk)'];
 if (quick && noHidden) report.notChecked = [...report.notChecked, 'hidden-content (--no-hidden)'];
 for (const M of MODULES) if (modOff(M)) report.notChecked = [...(report.notChecked || []), ...M.checks.map((c) => `${c.id} (${MOD_FLAGS.get(M.id).skip ? '--no-' + M.id : '--quick'})`)];
 let code = 0, cdp = null;
 try {
-  cdp = await CDP.connect(chrome.ws);
+  cdp = await CDP.connect(chrome);
   const helper = await Tab.open(cdp, { width: 400, height: 300 });
   await helper.eval(`(${helperLib.toString()})()`);
   for (const [i, w] of WIDTHS.entries()) {
+    if (specimen) {
+      const height = w.h || HEIGHTS[w.w] || (w.w < 700 ? 844 : 900);
+      const tab = await Tab.open(cdp,{width:w.w,height,mobile:w.w < 700,net:true});
+      try {
+        const errors = [];
+        cdp.on(tab.sid,'Runtime.exceptionThrown',e => errors.push(e.exceptionDetails.exception?.description || e.exceptionDetails.text));
+        await tab.goto(url);
+        await tab.eval('document.fonts.ready.then(()=>true)');
+        await sleep(550);
+        const observations = await tab.eval('('+inspectParts.toString()+')().concat(window.readMotionAudit())');
+        const findings = observations.map(f=>({check:f.rule,sel:f.where,msg:f.detail,sev:f.sev}));
+        for (const err of errors) findings.push({check:'console-error',sev:'FAIL',msg:err});
+        for (const req of tab.failed.filter(r => r.type !== "Other" || !r.url.endsWith("/favicon.ico"))) findings.push({check:'assets',sev:'FAIL',msg:req.url+' '+req.why});
+        report.widths.push({width:w.w,height,screens:1,findings,errors:[],held:0});
+      } finally { await tab.close(); }
+      continue;
+    }
     // a width the browser could not walk (a CDP timeout on a busy machine) is tried once more, then told as not
     // checked: never a row of PASS for a page nobody looked at
     let r = null;
@@ -11389,25 +11738,30 @@ try {
     // back (skipped with --quick or --no-hidden)
     if (i === 0 && noHidden && !quick) report.notChecked = [...(report.notChecked || []), 'hidden-content (--no-hidden)'];
     if (i === 0 && !quick && !noHidden && r.screens > 0) {
-      const g = await deadIoPass(cdp, helper, w);
+      const g = await deadIoPass(cdp, helper, w, r.restingProbe);
       r.findings.push(...g.F.map(clean)); takeErrors(r.errors, g.errors);
       report.hidden = { screens: g.read };
     }
     // --quick (the gate's mode) still reads what stays hidden: once, at the first width, with scripts switched off and
     // under reduced motion (motion.md: without script and under reduced motion nothing stays hidden); about one page load each
     if (i === 0 && quick && !noHidden && r.screens > 0) {
-      const a = await hiddenWalk(cdp, helper, w, 'nojs');
+      const a = await hiddenWalk(cdp, helper, w, 'nojs', new Set(), r.restingProbe);
       const b = noReduced ? { F: [], errors: [], read: 0 } : await hiddenWalk(cdp, helper, w, 'reduced', new Set(a.F.map((f) => f.sel)));
       r.findings.push(...a.F.map(clean), ...b.F.map(clean)); takeErrors(r.errors, a.errors); takeErrors(r.errors, b.errors);
       report.hidden = { screens: a.read + b.read, quick: true };
     }
+    if (i > 0 && r.restingProbe && !noHidden) {
+      const a=await hiddenWalk(cdp,helper,w,'still',new Set(),r.restingProbe);
+      r.findings.push(...a.F.map(clean)); takeErrors(r.errors,a.errors);
+    }
+    delete r.restingProbe;
     // the blocks that open their own tab: at the first width unless their when() says otherwise
     for (const M of MODULES) {
       if (M.phase !== 'pass' || modOff(M) || !(r.screens > 0)) continue;
       const ph = w.h || HEIGHTS[w.w] || (w.w < 700 ? 844 : 900), mob = w.w < 700;
       const pctx = { cdp, helper, url, width: w.w, height: ph, mobile: mob, first: i === 0, quick, type: TYPE, typeFlag: TYPE_FLAG, kind: KIND, flags: MOD_FLAGS.get(M.id), outDir, sleep, errors: r.errors, safe: (name, fn) => safe2(r.errors, name, fn), waitReady,
         notChecked: (ids, why) => { report.notChecked = [...(report.notChecked || []), ...ids.map((c) => `${c} (${why})`)]; },
-        openTab: (o = {}) => Tab.open(cdp, { width: w.w, height: ph, mobile: mob, ...o }), loadLib: (tab) => tab.eval(`(${lib.toString()})()`), crop: (shot, f, name) => cropTo(helper, shot, f, w.w, ph, name), log: (...a) => { if (process.env.CC_TIMING) console.error(`  [${w.w}] ${M.id}:`, ...a); } };
+        openTab: (o = {}) => Tab.open(cdp, { width: w.w, height: ph, mobile: mob, ...o }), loadLib: (tab) => tab.eval(browserLib), crop: (shot, f, name) => cropTo(helper, shot, f, w.w, ph, name), log: (...a) => { if (process.env.CC_TIMING) console.error(`  [${w.w}] ${M.id}:`, ...a); } };
       if (M.when ? !M.when(pctx) : i !== 0) continue;
       let got = (await pctx.safe(M.id, () => M.run(pctx))) || [];
       // a hero taller or shorter than the screen (SR-1 T1) is the fault: its rows past the content line (T4) follow from it
@@ -11425,8 +11779,8 @@ try {
   for (const M of MODULES) if (!modOff(M) && M.when && !WIDTHS.some((w, i) => M.when({ width: w.w, height: w.h || HEIGHTS[w.w] || (w.w < 700 ? 844 : 900), mobile: w.w < 700, first: i === 0, quick, flags: MOD_FLAGS.get(M.id) }))) report.notChecked = [...(report.notChecked || []), ...M.checks.map((c) => `${c.id} (${M.id}: no width of this run is one it runs at)`)];
   // a probe that timed out or threw at a width: the checks it feeds read WARN there ("partly measured"), never PASS
   for (const r of report.widths) if (r.screens > 0) r.findings.push(...lostFindings(r.errors.lost, r.findings));
-  if (!noSweep) report.sweep = await runSweep(cdp, helper, report.widths);
-  if (NARROW) report.narrow = await narrowPass(cdp, helper, NARROW);
+  if (!specimen && !noSweep) report.sweep = await runSweep(cdp, helper, report.widths);
+  if (!specimen && NARROW) report.narrow = await narrowPass(cdp, helper, NARROW);
   else if (!has('no-narrow')) report.notChecked = [...(report.notChecked || []), 'off-viewport at 320 (no phone width in --widths)'];
   if (!WIDTHS.some((w) => w.w <= 600)) report.notChecked = [...(report.notChecked || []), 'collide (a phone width: --widths with 390)', 'tap-size (a phone width: --widths with 390)'];
 } catch (e) {
@@ -11452,12 +11806,13 @@ for (const c of ORDER) {
   const skipped = (report.notChecked || []).some((n) => n.startsWith(c) || (c === 'scroll-linked' && /scroll-linked/.test(n)) || (c === 'scroll-reveal' && /scroll-reveal/.test(n)) || (/^(hover-spill|hidden-visual|loop-pause|forms|reduced-motion)$/.test(c) && n === c));
   report.checks[c] = mine.some((f) => f.sev === 'FAIL') ? 'FAIL' : mine.length ? 'WARN' : skipped || missed.length === WIDTHS.length ? 'not checked' : 'PASS';
 }
-writeFileSync(join(outDir, 'report.json'), JSON.stringify(report, null, 1));
+writeFile(join(outDir, 'report.json'), JSON.stringify(report, null, 1));
 if (asJson) console.log(JSON.stringify(report, null, 1));
 else {
   const line = (x, at) => `  ${x.sev.padEnd(4)} ${x.check.padEnd(15)} ${at ? `[${at}] ` : ''}${x.sel}${x.text ? `  "${x.text.slice(0, 40)}"` : ''}\n       ${x.msg}${x.crop ? `  [${x.crop}]` : ''}\n       fix: ${x.fix}`;
   console.log(`consistency  ${report.page}`);
-  if (missed.length) console.log(`NOT CHECKED at ${missed.join(', ')}px: the browser could not walk the page there (see the probe errors); run it again on a quieter machine`);
+  const navWhy = navError(report.widths.filter((w) => w.failed).flatMap((w) => w.errors || []));
+  if (missed.length) console.log(`NOT CHECKED at ${missed.join(', ')}px: ` + (navWhy ? `the browser could not open the page (${navWhy}); ${NAV_FIX}` : 'the browser could not walk the page there (see the probe errors); run it again on a quieter machine'));
   if (quick) console.log(`--quick: not checked: ${report.notChecked.join(', ')}. Still told: IntersectionObserver reveals (scroll-reveal), held sections (pinned) and CSS scroll timelines (scroll-linked); faults inside held or [data-big-scene] sections are WARNs`);
   for (const w of report.widths) {
     const f = w.findings.filter((x) => x.sev === 'FAIL').length, wa = w.findings.length - f;

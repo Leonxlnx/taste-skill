@@ -1,9 +1,7 @@
 <!doctype html>
-<!-- moments in a page: pinned-chapters and picture-develops (its film look, the look of a place, product or service
-     page) dealt onto a service page built like assets/starter.html (the nav, the dealt split hero, sections on
-     .wrap, footer.closing), the way a builder mounts them. A moment's own demo.html shows it alone; copy the section
-     from here. in-page.html does the same for a place with photo-chapters and word-highlight. type: service. -->
-<html lang="en" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
+<!-- Integration fixture for pinned-chapters and picture-develops in the service layout. Copy one selected part.
+     On a real page follow its own deal and leave a plain section between set pieces. -->
+<html data-temper="lively" lang="en" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -18,7 +16,7 @@
 <link rel="stylesheet" href="../../layout/layout.css">
 <style>
 :root {
-  --p-bg: #f4f3ee; --p-surface: #e8e6dd; --p-ink: #1b1d1c; --p-muted: #575a55;
+  --p-bg: #f4f3ee; --p-surface: #e8e6dd; --p-ink: #1b1d1c; --p-muted: #4b4e49;
   --p-accent: #31594a; --p-accent-ink: #ffffff; --p-action: #1b1d1c; --p-action-ink: #f4f3ee;
   --p-inv-bg: #1b1d1c; --p-inv-surface: #262927; --p-inv-ink: #f4f3ee; --p-inv-muted: #b1b3ac;
   --p-inv-accent: #8cc0a8; --p-inv-accent-ink: #1b1d1c; --p-inv-action: #f4f3ee; --p-inv-action-ink: #1b1d1c;
@@ -54,15 +52,15 @@
 </header>
 
 <main id="top">
-  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+  <section class="hero hero--split" data-enter="still" aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
-      <div class="hero__text span-5">
-        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Eight rides, May to September</p>
+      <div class="hero__text span-7">
         <h1 id="hero-h">Guided bike rides over the moor and the coast</h1>
         <p class="hero__lead">Three days from Whitby, 140 km, eight riders, a guide and a mechanic. A van carries the bags. From £640 a person.</p>
         <div class="btn-row"><a class="btn btn--primary" href="mailto:ride@northbound.example">Book a place</a><a class="btn btn--secondary" href="#ride">See the three days</a></div>
+        <p class="terms">Eight rides, May to September.</p>
       </div>
-      <div class="hero__media span-6 start-7">
+      <div class="hero__media span-5 start-8">
         <img src="../../layout/img/photo-d534.jpg" alt="A forest lane under an arch of golden autumn beeches, with mist and leaves on the road" style="--ly-pos: 50% 60%" fetchpriority="high">
         <div class="ly-float">
           <div class="ly-float__row"><span>Next ride</span><span>3 places left</span></div>
@@ -72,9 +70,9 @@
     </div></div>
   </section>
 
-  <!-- pinned-chapters (references/moments.md): the section is the host, two screens tall (--h: 2); 2 to 4 steps,
+  <!-- pinned-chapters (references/moments.md): the section is the host, with natural height and one sticky picture; 2 to 4 steps,
        a title, two lines and one picture each; moment.js holds it while the steps open one at a time -->
-  <section class="section" id="ride" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="ride-h">
+  <section class="section" id="ride" data-moment="pinned-chapters" aria-labelledby="ride-h">
     <div class="wrap mo-pc__grid">
       <div class="mo-pc__text">
         <h2 id="ride-h">How the three days go</h2>
@@ -120,19 +118,20 @@
       <figure class="develop span-6 start-7" data-moment="picture-develops"><img src="../../layout/img/photo-d540.jpg" alt="A gravel road bending through an autumn forest under a grey sky" width="1280" height="880" loading="lazy"></figure>
     </div>
   </section>
-</main>
-
-<footer class="footer closing" id="contact" aria-labelledby="close-h">
+<section class="section closing" data-family="closing-action" id="contact" aria-labelledby="close-h">
   <div class="wrap">
     <div class="closing__cta close--type">
       <div class="section-head"><h2 id="close-h">Book a place</h2><p class="t-lead">Eight rides, May to September. Write to us and we hold your place for a week.</p></div>
       <a class="btn btn--primary btn--xl" href="mailto:ride@northbound.example">Book a place<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
     </div>
+  </div>
+</section>
+</main>
+<footer class="footer" aria-label="Footer"><div class="wrap">
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-5">
           <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>Northbound</a>
-          <p class="footer__lede">Guided rides from Whitby, May to September.</p>
         </div>
         <div class="span-3 start-7 footer__col"><h4>Rides</h4><ul><li><a href="#ride">The three days</a></li><li><a href="#includes">Dates and prices</a></li></ul></div>
         <div class="span-3 footer__col"><h4>Contact</h4><ul><li><a href="mailto:ride@northbound.example">Write to us</a></li><li>Replies within a day</li></ul></div>

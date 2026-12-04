@@ -1,0 +1,54 @@
+/* Pebble, the worked mascot example. Tokens: sand ground, slate ink, the stone's blue-grey, one coral accent. */
+:root { --bg: #f7f2e8; --panel: #f3ecdf; --floor: #e9dfcc; --ink: #14242b; --muted: #5e6b6e; --stone: #587a86; --accent: #e2664a; --line: color-mix(in oklab, var(--ink) 11%, transparent); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.defs { position: absolute; width: 0; height: 0; }
+a { color: inherit; }
+.bar { max-width: 1160px; margin: 0 auto; padding: 20px 32px; display: flex; justify-content: space-between; align-items: center; font-size: 15px; }
+.name { display: inline-flex; align-items: center; gap: 8px; font-weight: 650; text-decoration: none; font-size: 18px; }
+.name svg { width: 30px; height: 27px; }
+main { max-width: 1160px; margin: 0 auto; padding: 0 32px; }
+
+/* hero: text left, the stage right. The stage is a room: wall, floor line, floor. */
+.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px; align-items: center; padding: 40px 0 72px; }
+h1 { margin: 0 0 20px; font-size: clamp(34px, 4.4vw, 58px); line-height: 1.02; letter-spacing: -0.03em; font-weight: 650; }
+.say p { margin: 0 0 24px; max-width: 34ch; color: var(--muted); font-size: 18px; }
+.act { display: flex; align-items: center; gap: 16px; font-size: 15px !important; white-space: nowrap; }
+.btn { display: inline-flex; align-items: center; height: 48px; padding: 0 22px; border-radius: 24px; background: var(--ink); color: var(--bg); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.stage { position: relative; margin: 0; height: 460px; border-radius: 28px; background: linear-gradient(var(--panel) 0 74%, var(--floor) 74%); box-shadow: inset 0 0 0 1px var(--line); }
+.stage::after { content: ""; position: absolute; left: 0; right: 0; top: 74%; border-top: 1.5px solid #d9cdb6; }
+/* the character fills the stage: 400 px of a 560 px panel, feet on the floor line, the raised hand above the panel's edge */
+.stage svg { position: absolute; left: 50%; bottom: 3%; width: 430px; margin-left: -235px; overflow: visible; z-index: 1; }
+/* two things from the product overlap the stage's edge, so the stone is in a place, not on a card */
+.chip { position: absolute; z-index: 2; background: #fffdf8; border-radius: 14px; padding: 10px 14px; font-size: 14px; box-shadow: 0 0 0 1px var(--line), 0 2px 4px rgb(60 44 20 / .1), 0 18px 36px -10px rgb(60 44 20 / .3); display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.chip b { font-size: 22px; letter-spacing: -0.03em; }
+.chip--a { left: -22px; top: 46px; }
+.chip--b { right: -18px; bottom: 150px; }
+.chip i { width: 22px; height: 22px; border-radius: 50%; background: var(--stone) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6.500 11.400l3 3 6-6.800' fill='none' stroke='%23fff' stroke-width='2.400' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+
+.done { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 40px; align-items: center; padding: 40px 48px; border-radius: 28px; background: var(--ink); color: var(--bg); margin-bottom: 72px; }
+.done figure { margin: 0; align-self: end; }
+.done svg { display: block; width: 100%; margin-bottom: -40px; overflow: visible; }
+h2 { margin: 0 0 20px; font-size: clamp(26px, 3vw, 38px); line-height: 1.08; letter-spacing: -0.025em; font-weight: 650; }
+.taps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; max-width: 420px; }
+.taps li { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-radius: 12px; background: color-mix(in oklab, var(--bg) 9%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--bg) 12%, transparent); }
+.taps span { color: color-mix(in oklab, var(--bg) 62%, transparent); font-variant-numeric: tabular-nums; font-size: 14px; }
+
+footer { max-width: 1160px; margin: 0 auto; padding: 0 32px 56px; display: flex; align-items: end; gap: 20px; }
+footer svg { width: 130px; flex: none; }
+footer p { margin: 0 0 14px; color: var(--muted); max-width: 44ch; }
+footer b { color: var(--ink); }
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; gap: 28px; padding-top: 16px; }
+  .stage { height: 360px; }
+  .stage svg { width: 330px; margin-left: -180px; }
+  .chip--a { left: 10px; top: 14px; } .chip--b { right: 10px; bottom: 120px; }
+  .done { grid-template-columns: 1fr; padding: 28px 24px; }
+  .done figure { width: 180px; order: 2; justify-self: end; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* one small life sign, on transform only: the hero stone breathes 1.5% */
+  .stage svg { animation: pb-breathe 4s ease-in-out infinite; transform-origin: 50% 100%; }
+  @keyframes pb-breathe { 50% { transform: scale(1.012, .988); } }
+}

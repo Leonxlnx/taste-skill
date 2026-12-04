@@ -5,14 +5,10 @@
   when the pointer enters its box); on a phone (under 640px), on kind other and on a place, and under
   reduced motion each shows its finished picture and holds.
 
-  - [data-ly-word='["offices","pianos"]'] on a span.ly-word in the h1 (hero--word): one live word.
-    The first word is in the markup; it changes every 2 s for two rounds, rests on the first, and
-    plays a round again when the pointer enters the headline. The slot is as wide as the widest word
-    (CSS grid, one cell), so a change never moves another word or breaks a line differently.
   - h1[data-ly-letters] (hero--word, hero--editorial): letters near the pointer take a heavier weight
     (+200), and a wider width (+10%) with data-ly-letters="wdth" on a face with a wdth axis (type.json
     "letters"). Fine pointers only; the h1 keeps one aria-label.
-  - Lines locked: an h1 with a live word or letters keeps the lines it has at rest (a break where each
+  - Lines locked: an h1 with responsive letters keeps the lines it has at rest (a break where each
     line ends, then no wrapping), measured again on resize; a wider letter never re-breaks a line.
   - .ly-collage with two to four .ly-collage__set (hero--triptych): the sets crossfade every 2.8 s;
     nothing moves inside a set.
@@ -25,6 +21,11 @@
     in CSS. Escape or a tap elsewhere closes it.
   - .ly-play[data-film="film.mp4"] (hero--film): plays the film in its frame with controls. Without
     data-film a <button> control is hidden; an <a class="ly-play" href> goes to the film's page.
+  - .hero[data-view="world"] > svg.hero__bg[data-focus="x y"] (the world hero, a drawing in a viewBox with
+    preserveAspectRatio slice): the point x y (fractions of the drawing, 0 to 1; the subject: the knight, the stall)
+    stays in view at every width. The drawing's slice is cut round that point, never past its edges, so a phone's
+    narrow crop shows the subject, not the middle of the scene (r8: the world hero hid its knight at 390). Without
+    data-focus, or with no script, the drawing keeps its centred slice.
 */
 import ui from '../ui/ui.js';
 
@@ -34,47 +35,9 @@ const phone = () => innerWidth < 640;
 // the first set and the finished steps show, still
 const other = () => { const m = document.querySelector('meta[name="site-kind"]'); return document.documentElement.dataset.type === 'place' || (!!m && m.content.trim().toLowerCase() === 'other'); };
 
-/* ---------------------------------------------------------------- the live word */
-function liveWord(slot) {
-  let words;
-  try { words = JSON.parse(slot.dataset.lyWord); } catch { return; }
-  const first = slot.textContent.trim();
-  words = [first, ...words.filter(w => w !== first)];
-  if (words.length < 2) return;
-  const h1 = slot.closest('h1');
-  if (h1 && !h1.hasAttribute('aria-label')) h1.setAttribute('aria-label', h1.textContent.replace(/\s+/g, ' ').trim());
-  slot.textContent = '';
-  const spans = words.map((w, i) => {
-    const s = document.createElement('span');
-    s.textContent = w;
-    if (i) s.className = 'is-next';
-    s.setAttribute('aria-hidden', 'true');
-    slot.append(s);
-    return s;
-  });
-  let at = 0;
-  const show = i => {
-    spans.forEach((s, k) => { s.style.transition = 'none'; s.className = k === i ? '' : 'is-next'; void s.offsetWidth; s.style.transition = ''; });
-    at = i;
-  };
-  if (reduced() || phone() || other()) { show(0); return; }
-  const ctl = ui.loop(slot, async api => {
-    for (let n = 1; n <= words.length; n++) {
-      await api.wait(2000);
-      const next = n % words.length, cur = at;
-      spans[cur].className = 'is-out';
-      spans[next].className = '';
-      at = next;
-      await api.wait(620);
-      spans[cur].style.transition = 'none'; spans[cur].className = 'is-next'; void spans[cur].offsetWidth; spans[cur].style.transition = '';
-    }
-  }, { still: () => show(0), rest: 900, cycles: 2, pause: false });
-  if (h1) h1.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') ctl.restart(); });
-}
-
 /* ---------------------------------------------------------------- letters that answer the pointer */
 function letters(h1) {
-  if (reduced() || !matchMedia('(pointer: fine)').matches) return;
+  if (document.documentElement.dataset.temper !== 'loud' || reduced() || !matchMedia('(pointer: fine)').matches) return;
   const axis = h1.dataset.lyLetters === 'wdth';
   const cs = getComputedStyle(h1);
   const base = parseFloat(cs.fontWeight) || 400;
@@ -266,10 +229,86 @@ function film(btn) {
   });
 }
 
+// A local booking bar hands the chosen fields to the full form at the close.
+// An action pointing at a booking service keeps its native GET or POST.
+function bookingBar(bar) {
+  const action = bar.getAttribute('action');
+  const target = action?.startsWith('#') ? document.getElementById(action.slice(1)) : null;
+  const form = target?.matches('form') ? target : target?.querySelector('form');
+  const hero = bar.closest('.hero');
+  if (!hero) return;
+  const label = bar.querySelector('button[type="submit"],input[type="submit"],button:not([type])');
+  const labelText = label?.textContent.trim() || label?.value || bar.getAttribute('aria-label') || 'Book';
+  if (!form) {
+    // An independent booking endpoint keeps its original form, fields and submission method.
+    // On phones the same form opens in a short band immediately below the hero.
+    if (bar.nextElementSibling?.matches('.hero-book-link')) return;
+    const home = document.createComment('hero booking form');
+    bar.before(home);
+    const band = document.createElement('details'), summary = document.createElement('summary');
+    band.className = 'booking-band';
+    summary.textContent = labelText;
+    band.append(summary);
+    const phone = matchMedia('(max-width: 639px)');
+    const placeForm = () => {
+      if (phone.matches) { hero.after(band); band.append(bar); }
+      else { home.after(bar); band.remove(); }
+    };
+    placeForm();
+    phone.addEventListener('change', placeForm);
+    return;
+  }
+  let link = [...hero.querySelectorAll('a[href]')].find(a => a.getAttribute('href') === action);
+  if (!link) {
+    link = document.createElement('a');
+    link.className = 'btn btn--primary hero-book-link';
+    link.href = action;
+    link.textContent = labelText;
+    bar.after(link);
+  }
+  bar.dataset.phoneLink = '';
+  bar.addEventListener('submit', event => {
+    event.preventDefault();
+    for (const [name, value] of new FormData(bar)) {
+      const field = form.elements.namedItem(name);
+      if (!field || typeof value !== 'string' || !('value' in field)) continue;
+      field.value = value;
+      const control = field instanceof RadioNodeList ? [...field].find(input => input.checked) : field;
+      control?.dispatchEvent(new Event('input', { bubbles: true }));
+      control?.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    location.hash = action;
+    const next = Array.from(form.elements).find(field => field.willValidate && !field.validity.valid);
+    (next || form.querySelector('[type="submit"]'))?.focus();
+  });
+}
+
+// the world hero's focus: a viewBox with the hero's own shape, round the drawing's subject, inside the drawing
+function worldFocus(svg) {
+  const [fx, fy] = (svg.getAttribute('data-focus') || '').trim().split(/[\s,]+/).map(Number);
+  const vb = (svg.dataset.viewBox || svg.getAttribute('viewBox') || '').trim().split(/[\s,]+/).map(Number);
+  if (!(fx >= 0 && fx <= 1 && fy >= 0 && fy <= 1) || vb.length !== 4 || vb.some((v) => !Number.isFinite(v)) || vb[2] <= 0 || vb[3] <= 0) return;
+  svg.dataset.viewBox = vb.join(' ');
+  const fit = () => {
+    const r = svg.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    const [x0, y0, w0, h0] = vb, box = r.width / r.height;
+    const w = Math.min(w0, h0 * box), h = Math.min(h0, w0 / box);
+    const x = Math.min(Math.max(x0 + fx * w0 - w / 2, x0), x0 + w0 - w), y = Math.min(Math.max(y0 + fy * h0 - h / 2, y0), y0 + h0 - h);
+    svg.setAttribute('viewBox', [x, y, w, h].map((v) => +v.toFixed(3)).join(' '));
+  };
+  fit();
+  if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(svg); else addEventListener('resize', fit);
+}
+
 function init() {
-  document.querySelectorAll('[data-ly-word]').forEach(liveWord);
+  document.querySelectorAll('.hero[data-view="world"] > svg.hero__bg[data-focus]').forEach(worldFocus);
+  const title = document.querySelector('.hero--place h1');
+  if (title) title.toggleAttribute('data-long-title', title.textContent.trim().split(/\s+/).length >= 7);
+  document.querySelectorAll('form.hero-book').forEach(bookingBar);
+
   document.querySelectorAll('h1[data-ly-letters]').forEach(letters);
-  document.querySelectorAll('h1[data-ly-letters], h1:has(.ly-word)').forEach(lockLines);
+  document.querySelectorAll('h1.ly-letters').forEach(lockLines);
   document.querySelectorAll('.ly-collage').forEach(collage);
   document.querySelectorAll('[data-ly-steps]').forEach(steps);
   document.querySelectorAll('.ly-spot').forEach(spot);

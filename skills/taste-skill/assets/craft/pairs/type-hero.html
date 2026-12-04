@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en" data-radius="soft">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Craft pair: A type-led hero</title>
+<!-- The kit's tokens. Everything else on this page is inline: the shell first, then the pair's own styles. -->
+<link rel="stylesheet" href="../../system.css">
+<style>
+/* ---- the page around a pair (the same in every pair file) ---- */
+body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
+.craft-page { max-width: 1360px; margin: 0 auto; padding: 40px 40px 96px; font-family: var(--font-text); }
+.craft-back, .craft-file { font-size: 14px; color: var(--p-muted, #4c4c4c); margin: 0 0 32px; }
+.craft-intro { max-width: 760px; margin-bottom: 72px; }
+.craft-intro h1 { font-size: 48px; line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 16px; }
+.craft-toc { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 24px; font-size: 14px; }
+.craft-pair { margin-bottom: 24px; }
+.craft-pair + .craft-file { margin-bottom: 96px; }
+.craft-head { max-width: 760px; margin-bottom: 28px; }
+.craft-head :is(h1, h2) { font-size: 32px; line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 8px; font-weight: 600; }
+.craft-head p { font-size: 16px; line-height: 1.5; color: var(--p-muted, #4c4c4c); margin: 0; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.pair[data-layout="stack"] { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+.pair figure { margin: 0; min-width: 0; }
+.pair .stage { position: relative; overflow: hidden; border-radius: 16px; }
+.pair .stage > svg { display: block; width: 100%; height: auto; }
+.pair figcaption { font-size: 14px; line-height: 1.45; color: var(--p-muted, #4c4c4c); margin-top: 12px; max-width: 60ch; }
+.pair figcaption b { color: var(--p-ink, #111); font-weight: 600; }
+.moves { margin-top: 36px; border-top: 1px solid color-mix(in oklab, var(--p-ink, #111) 12%, transparent); padding-top: 20px; }
+.moves h3 { font-size: 16px; font-weight: 600; margin: 0 0 14px; }
+.moves ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 32px; counter-reset: move; }
+.moves li { font-size: 14px; line-height: 1.5; color: var(--p-muted, #4c4c4c); counter-increment: move; }
+.moves li b { display: block; color: var(--p-ink, #111); font-weight: 600; }
+.moves li b::before { content: counter(move) ". "; font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) {
+  .craft-page { padding: 24px 16px 64px; }
+  .pair, .moves ol { grid-template-columns: minmax(0, 1fr); }
+  .craft-intro h1 { font-size: 34px; }
+}
+</style>
+<style>
+/* ---- this pair ---- */
+[data-pair="type-hero"] .stage { font-family: var(--font-text); }
+
+/* ---------- crude ---------- */
+[data-pair="type-hero"] .crude .stage { background: #0c0c0d; color: #f1efe9; height: 300px; display: grid; place-content: center; justify-items: center; gap: 12px; text-align: center; }
+[data-pair="type-hero"] .crude .stage b { font: 400 30px/1.2 Georgia, serif; }
+[data-pair="type-hero"] .crude .stage small { font-size: 11px; color: #a9a59c; }
+[data-pair="type-hero"] .crude .stage span { font-size: 11px; background: #f1efe9; color: #111; padding: 8px 14px; border-radius: 20px; }
+
+/* ---------- finished ---------- */
+[data-pair="type-hero"] .finished .stage {
+  --bg: #ece6da; --ink: #1c1a17; --muted: #6a6358; --accent: #d2691e; --line: color-mix(in oklab, #1c1a17 12%, transparent);
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  height: 660px; background: var(--bg); color: var(--ink);
+}
+/* SCALE CONTRAST: 148 px against 16 px, about 9 to 1. Nothing sits in between. */
+[data-pair="type-hero"] .th-line { position: absolute; left: 56px; top: 104px; margin: 0; z-index: 2;
+  font-family: var(--font-display); font-weight: 400; font-size: 148px;
+  /* DISPLAY SETTING: leading under 1 and negative tracking; at this size the default spacing looks loose */
+  line-height: .92; letter-spacing: -0.035em;
+  /* OPTICAL ALIGNMENT: the T's bar overhangs its stem, so the line moves 9 px left to put the stem on the text margin */
+  text-indent: -9px; }
+[data-pair="type-hero"] .th-line span { display: block; white-space: nowrap; }
+[data-pair="type-hero"] .th-line em { font-style: italic; letter-spacing: -0.045em; padding-right: .06em; }
+/* the second line steps in by one word: the two lines stop being a block and become a gesture */
+[data-pair="type-hero"] .th-line span + span { padding-left: 1.52em; }
+[data-pair="type-hero"] .th-copy { position: absolute; left: 56px; bottom: 56px; width: 330px; z-index: 2; }
+[data-pair="type-hero"] .th-copy p { margin: 0 0 22px; font-size: 16px; line-height: 1.5; color: var(--muted); }
+[data-pair="type-hero"] .th-copy p b { color: var(--ink); font-weight: 600; }
+[data-pair="type-hero"] .th-buy { display: inline-flex; align-items: center; gap: 14px; }
+[data-pair="type-hero"] .th-btn { height: 46px; padding: 0 22px; border-radius: 23px; background: var(--ink); color: var(--bg); display: inline-flex; align-items: center; font-size: 15px; font-weight: 600; }
+[data-pair="type-hero"] .th-buy small { font-size: 14px; color: var(--muted); }
+[data-pair="type-hero"] .th-rule { position: absolute; left: 56px; right: 56px; top: 48px; display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+[data-pair="type-hero"] .th-rule b { color: var(--ink); font-family: var(--font-display); font-size: 20px; font-weight: 400; letter-spacing: -0.01em; }
+
+/* ONE DRAMATIC MOVE: the page the sentence promises, tilted 5 degrees, coming up from the lower edge under the word "page". */
+[data-pair="type-hero"] .th-sheet { position: absolute; right: 150px; top: 336px; width: 400px; height: 520px; transform: rotate(5deg); transform-origin: 30% 0; z-index: 1;
+  background: linear-gradient(180deg, #fffdf7, #f6f1e4); border-radius: 3px 10px 10px 3px; padding: 96px 40px 0 62px; box-sizing: border-box;
+  box-shadow: 0 1px 0 #fff inset, 0 0 0 1px rgb(28 26 23 / .06), 4px 6px 10px rgb(60 44 20 / .14), 24px 40px 70px rgb(60 44 20 / .28); }
+/* a second sheet under it: one more layer, turned further */
+[data-pair="type-hero"] .th-sheet::before { content: ""; position: absolute; inset: 0; z-index: -1; transform: rotate(-9deg) translate(-30px, 26px); background: #f3ecdc; border-radius: 3px 10px 10px 3px; box-shadow: 0 0 0 1px rgb(28 26 23 / .06), 10px 16px 30px rgb(60 44 20 / .16); }
+/* the binding edge: a row of stitch holes, and the red margin line every ruled page has */
+[data-pair="type-hero"] .th-sheet::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 46px; border-right: 1px solid rgb(210 105 30 / .45);
+  background: radial-gradient(circle at 18px 20px, rgb(28 26 23 / .2) 0 3px, transparent 3.5px) 0 0 / 46px 40px repeat-y, #fffdf7; border-radius: 3px 0 0 3px; }
+[data-pair="type-hero"] .th-sheet h4 { margin: 0 0 6px; font: 400 40px/1 var(--font-display); letter-spacing: -0.02em; }
+[data-pair="type-hero"] .th-sheet > small { font-size: 13px; color: var(--muted); }
+[data-pair="type-hero"] .th-sheet ol { list-style: none; margin: 22px 0 0; padding: 0; counter-reset: n; }
+[data-pair="type-hero"] .th-sheet li { counter-increment: n; display: grid; grid-template-columns: 30px 1fr; align-items: baseline; height: 50px; border-bottom: 1px solid rgb(28 26 23 / .16); font: italic 400 22px/50px var(--font-display); color: #2b3a5c; }
+[data-pair="type-hero"] .th-sheet li::before { content: counter(n); font: 600 13px var(--font-text); color: var(--accent); }
+/* the ribbon: the one accent, hanging over the top edge */
+[data-pair="type-hero"] .th-ribbon { position: absolute; right: 54px; top: -30px; width: 20px; height: 120px; background: linear-gradient(90deg, #e07b2e, #c85d14); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 90%, 0 100%); }
+</style>
+</head>
+<body>
+<main class="craft-page">
+  <p class="craft-back"><a href="../index.html">All pairs</a> · moves named as in <a href="../../../references/craft.md">references/craft.md</a></p>
+<article class="craft-pair" data-pair="type-hero" id="type-hero">
+  <header class="craft-head">
+    <h1>A type-led hero</h1>
+    <p>A paper planner with one page a day. The crude version centres one 30 px line in a dark band. The finished version lets the sentence be the picture: two lines at 148 px against 16 px text, one word in italic, and the page itself sliding in under the last word.</p>
+  </header>
+  <div class="pair" data-layout="stack">
+    <figure class="crude">
+      <div class="stage">
+<b>Tomorrow gets its own page</b><small>€29. Matching app included free.</small><span>Order the planner</span>
+      </div>
+      <figcaption><b>As built.</b> The closing band of a test page for a paper planner (round 6), rebuilt: a 30 px serif line, an 11 px line and a pill button, centred on black, in a band where the type takes about 4% of the area.</figcaption>
+    </figure>
+    <figure class="finished">
+      <div class="stage">
+<div class="th-rule"><b>Plover</b><span>A paper planner for three priorities</span><span>Made in Utrecht · €29</span></div>
+
+<!-- the sentence is the picture -->
+<h3 class="th-line"><span>Tomorrow gets</span><span>its <em>own</em> page.</span></h3>
+
+<!-- the page it promises: under the type, cut by the frame -->
+<div class="th-sheet" aria-hidden="true">
+  <span class="th-ribbon"></span>
+  <h4>Monday</h4><small>13 October</small>
+  <ol><li>Send the draft</li><li>Call the printer</li><li>Pick up lunch for two</li></ol>
+</div>
+
+<div class="th-copy">
+  <p><b>Three lines, one day, nothing else.</b> You write tomorrow's three priorities tonight. The rest of the page stays empty on purpose.</p>
+  <div class="th-buy"><span class="th-btn">Order the planner</span><small>€29, ships in two days</small></div>
+</div>
+      </div>
+      <figcaption><b>Finished.</b> The same idea, executed with the moves below.</figcaption>
+    </figure>
+  </div>
+  <section class="moves" aria-label="The moves that made the difference">
+    <h3>The moves that made the difference</h3>
+    <ol>
+<li><b>Scale contrast</b> 148 px against 16 px, nine to one, with nothing in between. The headline takes over a third of the frame; in the crude band it takes 4%.</li>
+<li><b>Display setting</b> Leading 0.92 and tracking -0.035em. One word in italic carries the stress of the sentence; the second line steps in by a word so the two lines make a diagonal.</li>
+<li><b>One dramatic move</b> The page itself comes up from the lower edge, tilted 5 degrees, and the word "page" prints across its top. There is only this one; everything else stays still.</li>
+<li><b>Optical alignment</b> The T is pulled 9 px left so its stem, not its bar, sits on the margin shared with the text below. The top rule and the copy share the same 56 px edge.</li>
+<li><b>Depth by layering</b> Ground, second sheet, sheet with ribbon, type: four layers. The sheet has a tight shadow and a wide one, thrown the same way.</li>
+<li><b>Negative space as a shape</b> The empty field at the lower left is a closed rectangle between headline, sheet and copy, not leftover margin.</li>
+    </ol>
+  </section>
+</article>
+</main>
+</body>
+</html>

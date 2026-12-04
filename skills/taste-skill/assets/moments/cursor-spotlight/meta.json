@@ -1,4 +1,6 @@
 {
+  "tempers": ["quiet", "lively", "loud"],
+  "kinds": ["place", "service", "product", "tech", "software", "gaming"],
   "id": "cursor-spotlight",
   "name": "Cursor spotlight",
   "kind": "hover",
@@ -8,16 +10,18 @@
   "trigger": "pointer",
   "cost": "low",
   "webgl": 0,
-  "pages": [
+  "tones": [
     "tech",
-    "gaming",
-    "software"
+    "playful",
+    "product"
   ],
+  "intensity": "quiet",
   "look": "A soft light on the hero's ground follows the pointer with a short lag and shows a fine dot grid around it; it drifts back to its resting spot when the pointer leaves.",
   "reduced": "The light rests at its spot; also on touch screens.",
   "phone": "The light rests at its spot; there is no pointer.",
+  "pointerOnly": true,
   "maxPerPage": 1,
-  "weight": 1,
+  "weight": 0,
   "needs": {
     "words": "a hero frame on a lit ground holding the product"
   },
@@ -61,5 +65,6 @@
       },
       "wait": 900
     }
-  }
+  },
+  "retired": "The pointer treatment collapses its host."
 }

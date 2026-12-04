@@ -14,18 +14,18 @@
 <link rel="stylesheet" href="layout.css">
 <style>
 :root {
-  --p-bg: #f4f4f2; --p-surface: #e9e9e6; --p-ink: #1b1a18; --p-muted: #5f5a52;
+  --p-bg: #f4f4f2; --p-surface: #e9e9e6; --p-ink: #1b1a18; --p-muted: #434343;
   --p-accent: #8b5a3a; --p-accent-ink: #ffffff; --p-action: #1b1a18; --p-action-ink: #f4f4f2;
-  --p-inv-bg: #1b1a18; --p-inv-surface: #262421; --p-inv-ink: #f4f4f2; --p-inv-muted: #b0a99e;
+  --p-inv-bg: #1b1a18; --p-inv-surface: #262421; --p-inv-ink: #f4f4f2; --p-inv-muted: #bababa;
   --p-inv-accent: #d39a74; --p-inv-accent-ink: #1b1a18; --p-inv-action: #f4f4f2; --p-inv-action-ink: #1b1a18;
   --font-display: "Instrument Serif", Georgia, serif; --font-text: "Instrument Sans", system-ui, sans-serif;
-  --display-weight: 400; --display-tracking: -0.012em; --display-tracking-xl: -0.02em; --ly-scale: 1.12;
+  --display-weight: 400; --display-tracking: -0.012em; --display-tracking-xl: -.012em; --ly-scale: 1.12;
 }
 .use__photo { position: relative; overflow: hidden; border-radius: var(--r-lg); height: min(560px, var(--ly-fit)); }
 .use__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; }
 .roast { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: var(--s-2); vertical-align: 1px; }
 .rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); }
-@media (max-width: 639px) { .hero--product .hero__stage { aspect-ratio: 4 / 3; } }
+@media (max-width: 639px) { .hero--product .hero__stage { flex: 1 1 auto; aspect-ratio: 4 / 3; } }
 @media (max-width: 1023px) { .use__photo { height: auto; aspect-ratio: 4 / 3; margin-top: var(--s-7); } }
 </style>
 </head>
@@ -56,7 +56,7 @@
 </header>
 
 <main id="top">
-  <section class="hero hero--product" data-enter aria-labelledby="hero-h">
+  <section class="hero hero--product" data-enter="still" aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text hero__in">
       <div class="hero__head">
         <div>
@@ -69,6 +69,11 @@
         <img src="img/photo-c70.jpg" alt="Three white bowls of coffee beans in a row, dark, medium and light roast, seen from above" style="--ly-pos: 50% 50%" fetchpriority="high">
       </div>
     </div></div>
+    <!-- When the shop sells several kinds, link up to three picks to their own item sections.
+    <nav class="hero-picks" aria-label="Browse the range">
+      <a href="#use"><img src="img/photo-c70.jpg" alt=""><span>Espresso roast<small>€9.50</small></span></a>
+    </nav>
+    -->
   </section>
 
   <section class="section" id="use" aria-labelledby="use-h">
@@ -89,19 +94,20 @@
       </div>
     </div>
   </section>
-</main>
-
-<footer class="footer closing" aria-labelledby="close-h">
+<section class="section closing" data-family="closing-action" aria-labelledby="close-h">
   <div class="wrap">
     <div class="closing__cta close--type">
       <div class="section-head"><h2 id="close-h">Start a subscription</h2></div>
-      <a class="btn btn--primary btn--xl" href="#use">Start a subscription<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      <a class="btn btn--primary btn--xl" href="#use">Start a subscription</a>
     </div>
+  </div>
+</section>
+</main>
+<footer class="footer" aria-label="Footer"><div class="wrap">
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-5">
           <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>Northfield</a>
-          <p class="footer__lede">Kirkstall, Leeds.</p>
         </div>
         <div class="span-3 start-7 footer__col"><h4>Shop</h4><ul><li><a href="#use">Subscriptions</a></li><li><a href="#use">Single bags</a></li><li><a href="#use">Gifts</a></li></ul></div>
         <div class="span-3 footer__col"><h4>Help</h4><ul><li><a href="#use">Delivery</a></li><li><a href="#use">Brew guides</a></li></ul></div>

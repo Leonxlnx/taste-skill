@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en" data-radius="soft">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Craft pair: An annotated product</title>
+<!-- The kit's tokens. Everything else on this page is inline: the shell first, then the pair's own styles. -->
+<link rel="stylesheet" href="../../system.css">
+<style>
+/* ---- the page around a pair (the same in every pair file) ---- */
+body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
+.craft-page { max-width: 1360px; margin: 0 auto; padding: 40px 40px 96px; font-family: var(--font-text); }
+.craft-back, .craft-file { font-size: 14px; color: var(--p-muted, #4c4c4c); margin: 0 0 32px; }
+.craft-intro { max-width: 760px; margin-bottom: 72px; }
+.craft-intro h1 { font-size: 48px; line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 16px; }
+.craft-toc { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 24px; font-size: 14px; }
+.craft-pair { margin-bottom: 24px; }
+.craft-pair + .craft-file { margin-bottom: 96px; }
+.craft-head { max-width: 760px; margin-bottom: 28px; }
+.craft-head :is(h1, h2) { font-size: 32px; line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 8px; font-weight: 600; }
+.craft-head p { font-size: 16px; line-height: 1.5; color: var(--p-muted, #4c4c4c); margin: 0; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.pair[data-layout="stack"] { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+.pair figure { margin: 0; min-width: 0; }
+.pair .stage { position: relative; overflow: hidden; border-radius: 16px; }
+.pair .stage > svg { display: block; width: 100%; height: auto; }
+.pair figcaption { font-size: 14px; line-height: 1.45; color: var(--p-muted, #4c4c4c); margin-top: 12px; max-width: 60ch; }
+.pair figcaption b { color: var(--p-ink, #111); font-weight: 600; }
+.moves { margin-top: 36px; border-top: 1px solid color-mix(in oklab, var(--p-ink, #111) 12%, transparent); padding-top: 20px; }
+.moves h3 { font-size: 16px; font-weight: 600; margin: 0 0 14px; }
+.moves ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 32px; counter-reset: move; }
+.moves li { font-size: 14px; line-height: 1.5; color: var(--p-muted, #4c4c4c); counter-increment: move; }
+.moves li b { display: block; color: var(--p-ink, #111); font-weight: 600; }
+.moves li b::before { content: counter(move) ". "; font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) {
+  .craft-page { padding: 24px 16px 64px; }
+  .pair, .moves ol { grid-template-columns: minmax(0, 1fr); }
+  .craft-intro h1 { font-size: 34px; }
+}
+</style>
+<style>
+/* ---- this pair ---- */
+[data-pair="callout"] .stage { font-family: var(--font-text); }
+[data-pair="callout"] .crude .stage { background: #fff; color: #171c17; height: 420px; display: grid; grid-template-columns: 420px 400px; gap: 120px; justify-content: center; align-items: center; }
+[data-pair="callout"] .crude .stage > svg { width: 420px; height: auto; }
+[data-pair="callout"] .cc-spec { font-size: 13px; }
+[data-pair="callout"] .cc-spec h4 { font-size: 22px; font-weight: 500; margin: 0 0 18px; }
+[data-pair="callout"] .cc-spec div { display: flex; justify-content: space-between; padding: 12px 0; border-top: 1px solid #ddd; color: #666; }
+[data-pair="callout"] .cc-spec b { color: #171c17; font-weight: 500; }
+[data-pair="callout"] .finished .stage { background: #eceae5; }
+</style>
+</head>
+<body>
+<main class="craft-page">
+  <p class="craft-back"><a href="../index.html">All pairs</a> · moves named as in <a href="../../../references/craft.md">references/craft.md</a></p>
+<article class="craft-pair" data-pair="callout" id="callout">
+  <header class="craft-head">
+    <h1>An annotated product</h1>
+    <p>A pocket thermal camera, with its parts named. The crude version is the drawing of eleven flat shapes beside a table of three specifications: the reader has to guess which part each line means. The finished version draws the camera large and from the front, with light and material, and runs a line from each part to its name.</p>
+  </header>
+  <div class="pair" data-layout="stack">
+    <figure class="crude">
+      <div class="stage">
+<svg viewBox="0 0 560 480" role="img" aria-label="Crude: Varlo thermal camera with a USB-C connector and infrared lens"><rect width="560" height="480" fill="#ececea"/><g stroke="#bcbebb" stroke-width="1"><path d="M26 41v-15h15m478 0h15v15M26 439v15h15m478 0h15v-15" fill="none"/></g><path d="M250 149v-50q0-9 10-12l64-13 18 8v51z" fill="#979c9c"/><path d="M250 98l74-16v55l-74 15z" fill="#cfd1ce"/><path d="M258 99l54-12v6l-54 12z" fill="#4b5051"/><path d="M95 196q0-14 14-18l303-65q10-2 19 3l32 15q8 4 8 14v161q0 16-15 20l-303 68q-12 3-22-3l-27-16q-9-5-9-18z" fill="#484c4b"/><path d="M135 213q0-13 13-16l301-66q13-3 13 11v160q0 13-13 16l-301 68q-13 3-13-12z" fill="#25292a"/><path d="M151 208.78v108" stroke="#434746" stroke-width="2.8"/><path d="M158 207.24v108" stroke="#434746" stroke-width="2.8"/><path d="M165 205.7v108" stroke="#434746" stroke-width="2.8"/><path d="M172 204.16v108" stroke="#434746" stroke-width="2.8"/><path d="M179 202.62v108" stroke="#434746" stroke-width="2.8"/><path d="M186 201.08v108" stroke="#434746" stroke-width="2.8"/><path d="M193 199.54v108" stroke="#434746" stroke-width="2.8"/><path d="M200 198.0v108" stroke="#434746" stroke-width="2.8"/><path d="M207 196.46v108" stroke="#434746" stroke-width="2.8"/><path d="M214 194.92v108" stroke="#434746" stroke-width="2.8"/><path d="M221 193.38v108" stroke="#434746" stroke-width="2.8"/><path d="M228 191.84v108" stroke="#434746" stroke-width="2.8"/><path d="M235 190.3v108" stroke="#434746" stroke-width="2.8"/><path d="M242 188.76v108" stroke="#434746" stroke-width="2.8"/><path d="M249 187.22v108" stroke="#434746" stroke-width="2.8"/><path d="M256 185.68v108" stroke="#434746" stroke-width="2.8"/><g transform="translate(357 229) skewY(-12) scale(.94 1)"><circle r="70" fill="#151819"/><circle r="65" fill="#444948"/><circle r="58" fill="#1a1c1d"/><circle r="51" fill="#353a3b"/><circle r="44" fill="#161a1b"/><circle r="37" fill="#613e30"/><circle r="31" fill="#92624a"/><circle r="25" fill="#3b3230"/><circle r="17" fill="#171e20"/><path d="M-23-17q13-19 32-11" stroke="#d9ad80" stroke-width="4" fill="none"/></g><text x="160" y="357" transform="rotate(-12 160 357)" fill="#e3e4df" font-family="Arial" font-size="18" letter-spacing="1">Varlo</text></svg>
+<div class="cc-spec"><h4>What the sensor measures</h4><div><span>Sensor resolution</span><b>256 × 192</b></div><div><span>Connection</span><b>USB-C</b></div><div><span>Camera weight</span><b>9 g</b></div></div>
+      </div>
+      <figcaption><b>As built.</b> The camera drawing of a test page for the thermal camera (round 7), the builder's own SVG, set beside the three specifications of that page as a table: nothing connects a row to a part.</figcaption>
+    </figure>
+    <figure class="finished">
+      <div class="stage">
+<!-- Light: upper left. Back to front: ground, shadows, cord, plug and eyelet, body, lens, small parts, then the callouts over everything. -->
+<svg viewBox="0 0 1280 660" role="img" aria-label="Finished: the Varlo camera seen from the front, with seven of its parts named on lines">
+  <defs>
+    <radialGradient id="co-ground" cx="50%" cy="52%" r="62%"><stop offset="0" stop-color="#fbfaf7"/><stop offset=".6" stop-color="#eceae5"/><stop offset="1" stop-color="#dcd9d2"/></radialGradient>
+    <!-- body: matte graphite, light from the upper left -->
+    <linearGradient id="co-body" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#5a606a"/><stop offset=".35" stop-color="#383c44"/><stop offset="1" stop-color="#1b1d22"/></linearGradient>
+    <linearGradient id="co-plate" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#3e434b"/><stop offset="1" stop-color="#25282e"/></linearGradient>
+    <linearGradient id="co-rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></linearGradient>
+    <linearGradient id="co-rim2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".6"/><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".3"/></linearGradient>
+    <!-- metal: light and dark bands next to each other, no soft middle -->
+    <linearGradient id="co-metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f5f7"/><stop offset=".18" stop-color="#8a9099"/><stop offset=".3" stop-color="#e6e8eb"/><stop offset=".48" stop-color="#5a606a"/><stop offset=".62" stop-color="#c9cdd3"/><stop offset=".8" stop-color="#474c55"/><stop offset="1" stop-color="#b4b9c1"/></linearGradient>
+    <linearGradient id="co-plug" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a9099"/><stop offset=".2" stop-color="#f4f5f7"/><stop offset=".45" stop-color="#aab0b8"/><stop offset=".55" stop-color="#6a707a"/><stop offset=".8" stop-color="#d9dce1"/><stop offset="1" stop-color="#6a707a"/></linearGradient>
+    <!-- glass: a dark centre, a coloured rim -->
+    <radialGradient id="co-glass" cx="46%" cy="44%" r="56%"><stop offset="0" stop-color="#050303"/><stop offset=".45" stop-color="#2a0d04"/><stop offset=".78" stop-color="#8a2f0a"/><stop offset=".93" stop-color="#f0782a"/><stop offset="1" stop-color="#3a1204"/></radialGradient>
+    <radialGradient id="co-screw" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#d9dce1"/><stop offset="1" stop-color="#3a3e46"/></radialGradient>
+    <linearGradient id="co-cord" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff9a55"/><stop offset=".5" stop-color="#e8611a"/><stop offset="1" stop-color="#a83e08"/></linearGradient>
+    <filter id="co-wide" x="0" y="0" width="1280" height="660" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="16"/></filter>
+    <filter id="co-tight" x="0" y="0" width="1280" height="660" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="4"/></filter>
+    <filter id="co-soft" x="0" y="0" width="1280" height="660" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="2"/></filter>
+    <filter id="co-grain" x="0" y="0" width="1280" height="660" filterUnits="userSpaceOnUse"><feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .5 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+    <path id="co-ring" d="M566 370m-84 0a84 84 0 1 1 168 0a84 84 0 1 1 -168 0"/>
+    <clipPath id="co-lens"><circle cx="566" cy="370" r="67"/></clipPath>
+  </defs>
+  <rect width="1280" height="660" fill="url(#co-ground)"/>
+
+  <g transform="translate(640 372) scale(1.22) translate(-640 -372)">
+  <!-- 1. shadows first: a wide one behind and under, a tight one where the body meets the ground -->
+  <ellipse cx="660" cy="540" rx="270" ry="26" fill="#2a2620" fill-opacity=".4" filter="url(#co-wide)"/>
+  <ellipse cx="642" cy="517" rx="204" ry="8" fill="#14110c" fill-opacity=".6" filter="url(#co-tight)"/>
+
+  <!-- 2. the lanyard cord, behind the body: it leaves the frame at the bottom -->
+  <path d="M860 438c18 26 26 50 22 70c-4 22 30 34 52 60c20 24 22 60 24 110" fill="none" stroke="#3a2a1e" stroke-opacity=".35" stroke-width="12" stroke-linecap="round" filter="url(#co-tight)" transform="translate(6 8)"/>
+  <path d="M860 438c18 26 26 50 22 70c-4 22 30 34 52 60c20 24 22 60 24 110" fill="none" stroke="#a83e08" stroke-width="9" stroke-linecap="round"/>
+  <path d="M860 438c18 26 26 50 22 70c-4 22 30 34 52 60c20 24 22 60 24 110" fill="none" stroke="#e8611a" stroke-width="6.500" stroke-linecap="round"/>
+  <path d="M860 438c18 26 26 50 22 70c-4 22 30 34 52 60c20 24 22 60 24 110" fill="none" stroke="#ffb27a" stroke-width="1.600" stroke-linecap="round" stroke-dasharray="5 6" transform="translate(-1.500 -1)"/>
+
+  <!-- 3. the plug on top: the part that breaks the outline. Metal sleeve, dark tongue, plastic neck. -->
+  <rect x="612" y="184" width="56" height="40" rx="9" fill="url(#co-plug)"/><rect x="612" y="184" width="56" height="40" rx="9" fill="none" stroke="#3a3e46" stroke-opacity=".7"/>
+  <rect x="620" y="189" width="40" height="7" rx="3.500" fill="#14161a"/><rect x="624" y="191" width="32" height="1.500" fill="#c9a04a"/>
+  <rect x="600" y="214" width="80" height="24" rx="7" fill="#22252b"/><rect x="600" y="214" width="80" height="2" rx="1" fill="#fff" fill-opacity=".25"/>
+
+  <!-- 4. the eyelet on the right side -->
+  <rect x="846" y="408" width="24" height="36" rx="10" fill="url(#co-metal)"/><rect x="853" y="416" width="10" height="20" rx="5" fill="#eceae5"/><rect x="853" y="416" width="10" height="20" rx="5" fill="none" stroke="#2a2d33" stroke-opacity=".7"/>
+
+  <!-- 5. the body: a ramp from the upper left, a light rim on the lit edge and a dark one opposite, grain at 6% -->
+  <rect x="430" y="230" width="420" height="284" rx="46" fill="url(#co-body)"/>
+  <rect x="431.500" y="231.500" width="417" height="281" rx="44.500" fill="none" stroke="url(#co-rim)" stroke-width="2.500"/>
+  <g filter="url(#co-soft)"><rect x="438" y="238" width="404" height="268" rx="40" fill="none" stroke="url(#co-rim)" stroke-width="5" stroke-opacity=".5"/></g>
+  <g opacity=".5"><rect x="431" y="300" width="13" height="4" rx="2" fill="#000" fill-opacity=".34"/><rect x="431" y="304" width="13" height="1" fill="#fff" fill-opacity=".1"/><rect x="431" y="309" width="13" height="4" rx="2" fill="#000" fill-opacity=".34"/><rect x="431" y="313" width="13" height="1" fill="#fff" fill-opacity=".1"/><rect x="431" y="318" width="13" height="4" rx="2" fill="#000" fill-opacity=".34"/><rect x="431" y="322" width="13" height="1" fill="#fff" fill-opacity=".1"/><rect x="431" y="327" width="13" height="4" rx="2" fill="#000" fill-opacity=".34"/><rect x="431" y="331" width="13" height="1" fill="#fff" fill-opacity=".1"/><rect x="431" y="336" width="13" height="4" rx="2" fill="#000" fill-opacity=".34"/><rect x="431" y="340" width="13" height="1" fill="#fff" fill-opacity=".1"/><rect x="431" y="345" width="13" height="4" rx="2" fill="#000" fill-opacity=".34"/><rect x="431" y="349" width="13" height="1" fill="#fff" fill-opacity=".1"/><rect x="431" y="354" width="13" height="4" rx="2" fill="#000" fill-opacity=".34"/><rect x="431" y="358" width="13" height="1" fill="#fff" fill-opacity=".1"/><rect x="431" y="363" width="13" height="4" rx="2" fill="#000" fill-opacity=".34"/><rect x="431" y="367" width="13" height="1" fill="#fff" fill-opacity=".1"/><rect x="431" y="372" width="13" height="4" rx="2" fill="#000" fill-opacity=".34"/><rect x="431" y="376" width="13" height="1" fill="#fff" fill-opacity=".1"/><rect x="431" y="381" width="13" height="4" rx="2" fill="#000" fill-opacity=".34"/><rect x="431" y="385" width="13" height="1" fill="#fff" fill-opacity=".1"/><rect x="431" y="390" width="13" height="4" rx="2" fill="#000" fill-opacity=".34"/><rect x="431" y="394" width="13" height="1" fill="#fff" fill-opacity=".1"/><rect x="431" y="399" width="13" height="4" rx="2" fill="#000" fill-opacity=".34"/><rect x="431" y="403" width="13" height="1" fill="#fff" fill-opacity=".1"/><rect x="431" y="408" width="13" height="4" rx="2" fill="#000" fill-opacity=".34"/><rect x="431" y="412" width="13" height="1" fill="#fff" fill-opacity=".1"/><rect x="431" y="417" width="13" height="4" rx="2" fill="#000" fill-opacity=".34"/><rect x="431" y="421" width="13" height="1" fill="#fff" fill-opacity=".1"/><rect x="431" y="426" width="13" height="4" rx="2" fill="#000" fill-opacity=".34"/><rect x="431" y="430" width="13" height="1" fill="#fff" fill-opacity=".1"/><rect x="431" y="435" width="13" height="4" rx="2" fill="#000" fill-opacity=".34"/><rect x="431" y="439" width="13" height="1" fill="#fff" fill-opacity=".1"/></g><g opacity=".5" transform="translate(405 0)"><rect x="431" y="300" width="13" height="4" rx="2" fill="#000" fill-opacity=".34"/><rect x="431" y="304" width="13" height="1" fill="#fff" fill-opacity=".1"/><rect x="431" y="309" width="13" height="4" rx="2" fill="#000" fill-opacity=".34"/><rect x="431" y="313" width="13" height="1" fill="#fff" fill-opacity=".1"/><rect x="431" y="318" width="13" height="4" rx="2" fill="#000" fill-opacity=".34"/><rect x="431" y="322" width="13" height="1" fill="#fff" fill-opacity=".1"/><rect x="431" y="327" width="13" height="4" rx="2" fill="#000" fill-opacity=".34"/><rect x="431" y="331" width="13" height="1" fill="#fff" fill-opacity=".1"/><rect x="431" y="336" width="13" height="4" rx="2" fill="#000" fill-opacity=".34"/><rect x="431" y="340" width="13" height="1" fill="#fff" fill-opacity=".1"/><rect x="431" y="345" width="13" height="4" rx="2" fill="#000" fill-opacity=".34"/><rect x="431" y="349" width="13" height="1" fill="#fff" fill-opacity=".1"/><rect x="431" y="354" width="13" height="4" rx="2" fill="#000" fill-opacity=".34"/><rect x="431" y="358" width="13" height="1" fill="#fff" fill-opacity=".1"/><rect x="431" y="363" width="13" height="4" rx="2" fill="#000" fill-opacity=".34"/><rect x="431" y="367" width="13" height="1" fill="#fff" fill-opacity=".1"/><rect x="431" y="372" width="13" height="4" rx="2" fill="#000" fill-opacity=".34"/><rect x="431" y="376" width="13" height="1" fill="#fff" fill-opacity=".1"/><rect x="431" y="381" width="13" height="4" rx="2" fill="#000" fill-opacity=".34"/><rect x="431" y="385" width="13" height="1" fill="#fff" fill-opacity=".1"/><rect x="431" y="390" width="13" height="4" rx="2" fill="#000" fill-opacity=".34"/><rect x="431" y="394" width="13" height="1" fill="#fff" fill-opacity=".1"/><rect x="431" y="399" width="13" height="4" rx="2" fill="#000" fill-opacity=".34"/><rect x="431" y="403" width="13" height="1" fill="#fff" fill-opacity=".1"/><rect x="431" y="408" width="13" height="4" rx="2" fill="#000" fill-opacity=".34"/><rect x="431" y="412" width="13" height="1" fill="#fff" fill-opacity=".1"/><rect x="431" y="417" width="13" height="4" rx="2" fill="#000" fill-opacity=".34"/><rect x="431" y="421" width="13" height="1" fill="#fff" fill-opacity=".1"/><rect x="431" y="426" width="13" height="4" rx="2" fill="#000" fill-opacity=".34"/><rect x="431" y="430" width="13" height="1" fill="#fff" fill-opacity=".1"/><rect x="431" y="435" width="13" height="4" rx="2" fill="#000" fill-opacity=".34"/><rect x="431" y="439" width="13" height="1" fill="#fff" fill-opacity=".1"/></g>
+  <!-- the faceplate is set in by a millimetre: dark on its upper left edge, light on its lower right -->
+  <rect x="452" y="250" width="376" height="244" rx="30" fill="url(#co-plate)"/><rect x="452.500" y="250.500" width="375" height="243" rx="29.500" fill="none" stroke="url(#co-rim2)" stroke-width="1.500"/>
+  <rect x="430" y="230" width="420" height="284" rx="46" fill="#fff" filter="url(#co-grain)" opacity=".06"/>
+
+  <!-- 6. the lens: knurled ring, brushed ring with engraving, black bevel, glass with one reflection and its echo -->
+  <circle cx="570" cy="376" r="106" fill="#000" fill-opacity=".45" filter="url(#co-tight)"/>
+  <circle cx="566" cy="370" r="104" fill="#17191d"/><circle cx="566" cy="370" r="104" fill="none" stroke="url(#co-rim)" stroke-width="2"/>
+  <circle cx="566" cy="370" r="98" fill="none" stroke="#6a707a" stroke-width="9" stroke-dasharray="1.600 3.200"/>
+  <circle cx="566" cy="370" r="84" fill="none" stroke="url(#co-metal)" stroke-width="17"/><circle cx="566" cy="370" r="92.500" fill="none" stroke="#fff" stroke-opacity=".5"/><circle cx="566" cy="370" r="75.500" fill="none" stroke="#000" stroke-opacity=".5"/>
+  <text font-family="system-ui, 'Segoe UI', sans-serif" font-size="8.500" font-weight="600" letter-spacing="2.400" fill="#1b1d22"><textPath href="#co-ring" startOffset="2%">VARLO · 3.2 mm f/1.1 · LWIR 8 to 14 µm · 256 × 192</textPath></text>
+  <circle cx="566" cy="370" r="75" fill="#08090b"/><circle cx="566" cy="370" r="70.500" fill="none" stroke="#fff" stroke-opacity=".12"/>
+  <circle cx="566" cy="370" r="67" fill="url(#co-glass)"/>
+  <g clip-path="url(#co-lens)">
+    <g fill="none" stroke="#ffb27a" stroke-opacity=".16"><circle cx="566" cy="370" r="50"/><circle cx="566" cy="370" r="36"/><circle cx="566" cy="370" r="22"/></g>
+    <circle cx="566" cy="370" r="9" fill="#000"/><circle cx="563" cy="367" r="2" fill="#ffb27a" fill-opacity=".7"/>
+    <path d="M516 338c8-22 26-36 50-40l6 18c-18 2-32 12-40 30z" fill="#fff" fill-opacity=".58"/>
+    <path d="M610 404c-6 12-16 20-28 24l-3-8c10-3 18-10 23-20z" fill="#fff" fill-opacity=".16"/>
+  </g>
+
+  <!-- 7. small parts: vents, status light, emitter window, four screws, the name pressed into the plate -->
+  <rect x="704" y="304" width="8" height="118" rx="4" fill="#0b0d10"/><rect x="710.5" y="308" width="1.200" height="110" rx=".6" fill="#fff" fill-opacity=".16"/><rect x="704" y="304" width="8" height="10" rx="4" fill="#000" fill-opacity=".6"/><rect x="719" y="304" width="8" height="118" rx="4" fill="#0b0d10"/><rect x="725.5" y="308" width="1.200" height="110" rx=".6" fill="#fff" fill-opacity=".16"/><rect x="719" y="304" width="8" height="10" rx="4" fill="#000" fill-opacity=".6"/><rect x="734" y="304" width="8" height="118" rx="4" fill="#0b0d10"/><rect x="740.5" y="308" width="1.200" height="110" rx=".6" fill="#fff" fill-opacity=".16"/><rect x="734" y="304" width="8" height="10" rx="4" fill="#000" fill-opacity=".6"/><rect x="749" y="304" width="8" height="118" rx="4" fill="#0b0d10"/><rect x="755.5" y="308" width="1.200" height="110" rx=".6" fill="#fff" fill-opacity=".16"/><rect x="749" y="304" width="8" height="10" rx="4" fill="#000" fill-opacity=".6"/><rect x="764" y="304" width="8" height="118" rx="4" fill="#0b0d10"/><rect x="770.5" y="308" width="1.200" height="110" rx=".6" fill="#fff" fill-opacity=".16"/><rect x="764" y="304" width="8" height="10" rx="4" fill="#000" fill-opacity=".6"/><rect x="779" y="304" width="8" height="118" rx="4" fill="#0b0d10"/><rect x="785.5" y="308" width="1.200" height="110" rx=".6" fill="#fff" fill-opacity=".16"/><rect x="779" y="304" width="8" height="10" rx="4" fill="#000" fill-opacity=".6"/><rect x="794" y="304" width="8" height="118" rx="4" fill="#0b0d10"/><rect x="800.5" y="308" width="1.200" height="110" rx=".6" fill="#fff" fill-opacity=".16"/><rect x="794" y="304" width="8" height="10" rx="4" fill="#000" fill-opacity=".6"/>
+  <circle cx="716" cy="270" r="11" fill="#8dffb0" fill-opacity=".22" filter="url(#co-soft)"/><circle cx="716" cy="270" r="4.500" fill="#8dffb0"/><circle cx="714.500" cy="268.500" r="1.500" fill="#fff"/>
+  <rect x="756" y="262" width="46" height="17" rx="8.500" fill="#07080a"/><path d="M764 265h20l-6 6h-18z" fill="#fff" fill-opacity=".2"/><rect x="756.500" y="262.500" width="45" height="16" rx="8" fill="none" stroke="#fff" stroke-opacity=".14"/>
+  <g><circle cx="470" cy="268" r="5.500" fill="url(#co-screw)"/><path d="M466.500 266l7 4" stroke="#14161a" stroke-width="1.300"/><circle cx="810" cy="476" r="5.500" fill="url(#co-screw)"/><path d="M806 477l8-2" stroke="#14161a" stroke-width="1.300"/><circle cx="470" cy="476" r="5.500" fill="url(#co-screw)"/><path d="M467 473l6 6" stroke="#14161a" stroke-width="1.300"/><circle cx="810" cy="268" r="5.500" fill="url(#co-screw)"/><path d="M806.500 270l7-4" stroke="#14161a" stroke-width="1.300"/></g>
+  <text x="705" y="465" font-family="system-ui, 'Segoe UI', sans-serif" font-size="27" font-weight="600" letter-spacing=".5" fill="#000" fill-opacity=".55">Varlo</text>
+  <text x="706" y="466.200" font-family="system-ui, 'Segoe UI', sans-serif" font-size="27" font-weight="600" letter-spacing=".5" fill="#d3d7dd">Varlo</text>
+
+  </g>
+  <!-- 8. the callouts. One line weight (1 px), one bend each, a ring on the part, labels on two straight edges. No line crosses another. -->
+  <g fill="none" stroke="#1b1d22" stroke-width="1">
+    <path d="M314 262H413L491,326"/><path d="M314 374H422L547,371" stroke="#e8611a" stroke-width="1.500"/><path d="M314 486H351L391,470"/>
+    <path d="M978 166H704L674,169"/><path d="M978 262H800L740,250"/><path d="M978 374H860L840,365"/><path d="M978 486H958L918,445"/>
+  </g>
+  <g fill="#fbfaf7" stroke="#1b1d22" stroke-width="1.500"><circle cx="491" cy="326" r="4"/><circle cx="391" cy="470" r="4"/><circle cx="674" cy="169" r="4"/><circle cx="740" cy="250" r="4"/><circle cx="840" cy="365" r="4"/><circle cx="918" cy="445" r="4"/></g>
+  <circle cx="547" cy="371" r="5" fill="#e8611a" stroke="#fff" stroke-width="1.500"/>
+  <g font-family="system-ui, 'Segoe UI', sans-serif" fill="#1b1d22">
+    <g text-anchor="end"><text x="302" y="260" font-size="17" font-weight="600">Germanium lens</text><text x="302" y="280" font-size="13.500" fill="#676560">3.2 mm, f/1.1, hard coated</text>
+      <text x="302" y="372" font-size="17" font-weight="600" fill="#c44e0e">Thermal sensor</text><text x="302" y="392" font-size="13.500" fill="#676560">256 × 192 pixels, 25 pictures a second</text>
+      <text x="302" y="484" font-size="17" font-weight="600">Ribbed grip</text><text x="302" y="504" font-size="13.500" fill="#676560">rubber, on both sides</text></g>
+    <text x="990" y="164" font-size="17" font-weight="600">USB-C plug</text><text x="990" y="184" font-size="13.500" fill="#676560">powered by the phone, no battery</text>
+    <text x="990" y="260" font-size="17" font-weight="600">Status light</text><text x="990" y="280" font-size="13.500" fill="#676560">green when the picture is ready</text>
+    <text x="990" y="372" font-size="17" font-weight="600">Vents</text><text x="990" y="392" font-size="13.500" fill="#676560">cooled by air, no fan</text>
+    <text x="990" y="484" font-size="17" font-weight="600">Steel eyelet</text><text x="990" y="504" font-size="13.500" fill="#676560">for the cord in the box</text>
+    <!-- heading, and the one figure -->
+    <text x="64" y="96" font-size="44" font-weight="600" letter-spacing="-1.300">What is in</text><text x="64" y="144" font-size="44" font-weight="600" letter-spacing="-1.300">nine grams</text>
+    <text x="64" y="590" font-size="13.500" fill="#676560">Measures from</text><text x="64" y="628" font-size="38" font-weight="600" letter-spacing="-1.200">−20 to 550 °C</text>
+  </g>
+</svg>
+      </div>
+      <figcaption><b>Finished.</b> The same idea, executed with the moves below.</figcaption>
+    </figure>
+  </div>
+  <section class="moves" aria-label="The moves that made the difference">
+    <h3>The moves that made the difference</h3>
+    <ol>
+<li><b>Leaders to the part</b> Seven lines, 1 px, one bend each, a ring where the line meets the part and the name at the other end, on two straight edges. No line crosses another. The crude version has a table beside a drawing, and nothing joins them.</li>
+<li><b>Fill the frame</b> The camera is 512 px wide and 400 px tall with its plug, six tenths of the section's height, and the cord leaves the frame. In the crude version the object floats in a third of its panel.</li>
+<li><b>One light, three tones</b> Light from the upper left: the body runs from #5a606a to #1b1d22, with a light rim on the lit edge and a dark one opposite; the faceplate is set in, so its rims are the other way round.</li>
+<li><b>Material cues</b> Matte body with grain at 6%; brushed ring in hard light and dark bands; glass with a dark centre, an orange rim, one window-shaped reflection and its echo; a braided cord.</li>
+<li><b>Detail at three scales</b> Body and lens at a glance; vents, plug, eyelet and name at reading size; screws, the engraving around the lens, the gold of the plug's contacts and the status light in the close-up.</li>
+<li><b>One focal colour</b> Orange is the sensor's: the rim of the glass, its line and its name, the cord. The other six callouts are ink.</li>
+    </ol>
+  </section>
+</article>
+</main>
+</body>
+</html>

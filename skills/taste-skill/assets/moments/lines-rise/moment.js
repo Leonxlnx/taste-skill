@@ -4,6 +4,9 @@
   it. Once; nothing moves again. For the one section the page wants the visitor to stop at, not for
   every section. Under reduced motion and without script the section stands as written.
 
+    <h2 data-moment="lines-rise">…</h2>
+
+  Older builds may put the mount on the section to reveal its other parts too:
     <section class="section" data-moment="lines-rise">
       <div class="container demo-split">
         <div class="section-head"><h2>…</h2><p>…</p><a class="link">…</a></div>
@@ -14,10 +17,14 @@
   opts: heading selector (default h2, h1, h3), follow selector (what fades up after the heading;
         default the heading's siblings in .section-head and every .mo-lr__follow), threshold (0.3).
   When the module mounts late (after the 2.5 s safety mark, html.mo-safe) the section is already on
-  screen and stays as written: nothing is hidden again and replayed.
+  screen and stays as written: nothing is hidden again and replayed. It runs on a phone too (one
+  transform a word, one fade a block).
 */
+export const phone = true;
+
 export default function (root, opts, lib) {
-  const heading = root.querySelector(opts.heading || 'h2, h1, h3');
+  const target = opts.heading || 'h2, h1, h3';
+  const heading = root.matches(target) ? root : root.querySelector(target);
   if (!heading || lib.reduced() || document.documentElement.classList.contains('mo-safe')) { root.classList.add('is-done'); return {}; }
   const inners = lib.split(heading, 'words');
   const words = inners.map(i => i.parentElement);

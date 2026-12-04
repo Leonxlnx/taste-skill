@@ -1,9 +1,7 @@
 <!doctype html>
-<!-- moments in a page: the place moments photo-chapters and word-highlight dealt onto a page built like
-     assets/starter.html (the nav, the place hero, sections on .wrap, footer.closing), the way a builder mounts them.
-     A moment's own demo.html shows it alone; copy the section from here. in-page-service.html does the same for
-     picture-develops (the film look) and pinned-chapters. type: place. fonts: fraunces. -->
-<html lang="en" data-type="place" data-radius="sharp" data-buttons="block" data-motion>
+<!-- Integration fixture for photo-chapters and word-highlight in the place layout. Copy one selected part.
+     On a real page follow its own deal and leave a plain section between set pieces. -->
+<html data-temper="lively" lang="en" data-type="place" data-radius="sharp" data-buttons="block" data-motion>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -18,7 +16,7 @@
 <link rel="stylesheet" href="../../layout/layout.css">
 <style>
 :root {
-  --p-bg: #f6f3ec; --p-surface: #ebe5d8; --p-ink: #1d1f1e; --p-muted: #5a5d58;
+  --p-bg: #f6f3ec; --p-surface: #ebe5d8; --p-ink: #1d1f1e; --p-muted: #4c4f4a;
   --p-accent: #2f5d50; --p-accent-ink: #ffffff; --p-action: #1d1f1e; --p-action-ink: #f6f3ec;
   --p-inv-bg: #1d1f1e; --p-inv-surface: #282b29; --p-inv-ink: #f6f3ec; --p-inv-muted: #b3b5ae;
   --p-inv-accent: #8cc0a8; --p-inv-accent-ink: #1d1f1e; --p-inv-action: #f6f3ec; --p-inv-action-ink: #1d1f1e;
@@ -51,7 +49,7 @@
 </header>
 
 <main id="top">
-  <section class="hero hero--place" data-enter aria-labelledby="hero-h">
+  <section class="hero hero--place" data-enter="still" aria-labelledby="hero-h">
     <img class="hero__bg" data-phone-fill src="photo-1049.jpg" alt="A rock in the bay at low tide, seen from the harbour" style="--ly-pos: 50% 55%" fetchpriority="high">
     <div class="wrap"><div class="hero-text">
       <div class="hero__text">
@@ -71,6 +69,8 @@
         </div>
         <ul class="rows">
           <li><span class="rows__name">Room one<small>Double, on the garden side</small></span><span class="rows__value">£120</span></li>
+          <li><span class="rows__name">Room two<small>Single, under the eaves</small></span><span class="rows__value">£95</span></li>
+          <li><span class="rows__name">Room three<small>Double, a balcony over the jetty</small></span><span class="rows__value">£150</span></li>
           <li><span class="rows__name">Room four<small>Double, a window seat over the bay</small></span><span class="rows__value">£150</span></li>
           <li><span class="rows__name">Room five<small>Twin or double, sea view</small></span><span class="rows__value">£150</span></li>
           <li><span class="rows__name">The loft<small>Double and a sofa bed, two windows on the water</small></span><span class="rows__value">£170</span></li>
@@ -80,8 +80,8 @@
     </div>
   </section>
 
-  <!-- photo-chapters (references/moments.md): the section is the host; its h2 and lead, then 3 to 5 chapters,
-       one photograph each, none used elsewhere on the page. moment.js makes the section (hold + 1) screens tall -->
+  <!-- photo-chapters (references/moments.md): the section is the host; its h2 and lead, then 3 or 4 chapters,
+       one photograph each, none used elsewhere on the page. the text flows beside one sticky picture -->
   <section class="section" id="weekend" data-moment="photo-chapters" aria-labelledby="weekend-h">
     <div class="wrap mo-ph">
       <div class="mo-ph__head"><h2 id="weekend-h">A weekend from our door</h2><p>Three days that start and end at the house, with bikes, a packed lunch and dinner waiting.</p></div>
@@ -105,21 +105,22 @@
     </div>
   </section>
 
-  <!-- word-highlight: one statement of 12 to 40 words in its own section, one strong word in <strong> -->
-  <section class="section statement" id="house" data-moment="word-highlight" aria-label="The house">
+  <!-- word-highlight: the main claim on a thin section heading; ordinary text moments ride an existing heading -->
+  <section class="section section--thin" id="house" data-moment="word-highlight" aria-label="The house">
     <div class="wrap">
-      <p class="t-label">The house</p>
-      <p class="mo-wh__text">We are a family of four with six rooms, a kitchen and a shed of bikes. Dinner is one menu of what the boats bring in, and we will tell you where <strong>the tide</strong> is before you ask.</p>
+      <h2 class="mo-wh__text">We are a family of four with six rooms, a kitchen and a shed of bikes. Dinner is one menu of what the boats bring in, and we will tell you where <strong>the tide</strong> is before you ask.</h2>
     </div>
   </section>
-</main>
-
-<footer class="footer closing footer--visit" id="contact" aria-labelledby="close-h">
+<section class="section closing" data-family="closing-action" id="contact" aria-labelledby="close-h">
   <div class="wrap">
     <div class="closing__cta close--type">
       <div class="section-head"><h2 id="close-h">Book a room</h2><p class="t-lead">Write to us; we answer the same day.</p></div>
       <a class="btn btn--primary btn--xl" href="mailto:stay@harbourhouse.example">Book a room<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
     </div>
+  </div>
+</section>
+</main>
+<footer class="footer footer--visit" aria-label="Footer"><div class="wrap">
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-4">

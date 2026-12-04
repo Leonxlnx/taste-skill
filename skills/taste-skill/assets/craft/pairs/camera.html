@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en" data-radius="soft">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Craft pair: A drawn hardware product</title>
+<!-- The kit's tokens. Everything else on this page is inline: the shell first, then the pair's own styles. -->
+<link rel="stylesheet" href="../../system.css">
+<style>
+/* ---- the page around a pair (the same in every pair file) ---- */
+body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
+.craft-page { max-width: 1360px; margin: 0 auto; padding: 40px 40px 96px; font-family: var(--font-text); }
+.craft-back, .craft-file { font-size: 14px; color: var(--p-muted, #4c4c4c); margin: 0 0 32px; }
+.craft-intro { max-width: 760px; margin-bottom: 72px; }
+.craft-intro h1 { font-size: 48px; line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 16px; }
+.craft-toc { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 24px; font-size: 14px; }
+.craft-pair { margin-bottom: 24px; }
+.craft-pair + .craft-file { margin-bottom: 96px; }
+.craft-head { max-width: 760px; margin-bottom: 28px; }
+.craft-head :is(h1, h2) { font-size: 32px; line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 8px; font-weight: 600; }
+.craft-head p { font-size: 16px; line-height: 1.5; color: var(--p-muted, #4c4c4c); margin: 0; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.pair[data-layout="stack"] { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+.pair figure { margin: 0; min-width: 0; }
+.pair .stage { position: relative; overflow: hidden; border-radius: 16px; }
+.pair .stage > svg { display: block; width: 100%; height: auto; }
+.pair figcaption { font-size: 14px; line-height: 1.45; color: var(--p-muted, #4c4c4c); margin-top: 12px; max-width: 60ch; }
+.pair figcaption b { color: var(--p-ink, #111); font-weight: 600; }
+.moves { margin-top: 36px; border-top: 1px solid color-mix(in oklab, var(--p-ink, #111) 12%, transparent); padding-top: 20px; }
+.moves h3 { font-size: 16px; font-weight: 600; margin: 0 0 14px; }
+.moves ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 32px; counter-reset: move; }
+.moves li { font-size: 14px; line-height: 1.5; color: var(--p-muted, #4c4c4c); counter-increment: move; }
+.moves li b { display: block; color: var(--p-ink, #111); font-weight: 600; }
+.moves li b::before { content: counter(move) ". "; font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) {
+  .craft-page { padding: 24px 16px 64px; }
+  .pair, .moves ol { grid-template-columns: minmax(0, 1fr); }
+  .craft-intro h1 { font-size: 34px; }
+}
+</style>
+<style>
+/* ---- this pair ---- */
+[data-pair="camera"] .crude .stage { background: #ececea; }
+[data-pair="camera"] .finished .stage { background: #e6e8e6; }
+</style>
+</head>
+<body>
+<main class="craft-page">
+  <p class="craft-back"><a href="../index.html">All pairs</a> · moves named as in <a href="../../../references/craft.md">references/craft.md</a></p>
+<article class="craft-pair" data-pair="camera" id="camera">
+  <header class="craft-head">
+    <h1>A drawn hardware product</h1>
+    <p>A thermal camera that plugs into a phone's USB-C port. The crude drawing is a set of flat shapes floating in a grey panel. The finished one is the same object, built from its silhouette, lit from one side and resting on a surface.</p>
+  </header>
+  <div class="pair" data-layout="side">
+    <figure class="crude">
+      <div class="stage">
+<svg viewBox="0 0 560 480" role="img" aria-label="Crude drawing: a thermal camera as flat shapes in a grey panel">
+  <rect width="560" height="480" fill="#ececea"/>
+  <g stroke="#bcbebb" stroke-width="1"><path d="M26 41v-15h15m478 0h15v15M26 439v15h15m478 0h15v-15" fill="none"/></g>
+  <path d="M250 149v-50q0-9 10-12l64-13 18 8v51z" fill="#979c9c"/>
+  <path d="M250 98l74-16v55l-74 15z" fill="#cfd1ce"/>
+  <path d="M258 99l54-12v6l-54 12z" fill="#4b5051"/>
+  <path d="M95 196q0-14 14-18l303-65q10-2 19 3l32 15q8 4 8 14v161q0 16-15 20l-303 68q-12 3-22-3l-27-16q-9-5-9-18z" fill="#484c4b"/>
+  <path d="M135 213q0-13 13-16l301-66q13-3 13 11v160q0 13-13 16l-301 68q-13 3-13-12z" fill="#25292a"/>
+  <g stroke="#434746" stroke-width="2.8">
+    <path d="M151 208.8v108M158 207.2v108M165 205.7v108M172 204.2v108M179 202.6v108M186 201.1v108M193 199.5v108M200 198v108M207 196.5v108M214 194.9v108M221 193.4v108M228 191.8v108M235 190.3v108M242 188.8v108M249 187.2v108M256 185.7v108"/>
+  </g>
+  <g transform="translate(357 229) skewY(-12) scale(.94 1)">
+    <circle r="70" fill="#151819"/><circle r="65" fill="#444948"/><circle r="58" fill="#1a1c1d"/><circle r="51" fill="#353a3b"/><circle r="44" fill="#161a1b"/>
+    <circle r="37" fill="#613e30"/><circle r="31" fill="#92624a"/><circle r="25" fill="#3b3230"/><circle r="17" fill="#171e20"/>
+    <path d="M-23-17q13-19 32-11" stroke="#d9ad80" stroke-width="4" fill="none"/>
+  </g>
+  <text x="160" y="357" transform="rotate(-12 160 357)" fill="#e3e4df" font-family="Arial" font-size="18" letter-spacing="1">Varlo</text>
+</svg>
+      </div>
+      <figcaption><b>As built.</b> The hero drawing of a test page for a thermal camera (round 7): 560 x 480, eleven flat fills, no light and no shadow, the object at about a third of its frame.</figcaption>
+    </figure>
+    <figure class="finished">
+      <div class="stage">
+<svg viewBox="0 0 640 548" role="img" aria-label="Finished drawing: the thermal camera plugged into the bottom of a phone, seen from above, lit from the upper left">
+  <defs>
+    <!-- the ground: a lit table, brightest where the light lands (upper left), falling off to the lower right -->
+    <radialGradient id="cam-ground" cx=".3" cy=".22" r="1">
+      <stop offset="0" stop-color="#f6f7f5"/><stop offset=".55" stop-color="#e3e6e3"/><stop offset="1" stop-color="#cfd3d0"/>
+    </radialGradient>
+    <!-- body: matte anodised shell. Three tones run along the form, top (lit) to bottom (turned away) -->
+    <linearGradient id="cam-body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a5155"/><stop offset=".12" stop-color="#3a4044"/><stop offset=".7" stop-color="#2b3033"/><stop offset="1" stop-color="#1c2022"/>
+    </linearGradient>
+    <linearGradient id="cam-plate" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#30363a"/><stop offset=".5" stop-color="#262b2e"/><stop offset="1" stop-color="#1e2225"/>
+    </linearGradient>
+    <!-- rim light: a stroke that is bright on the lit edge and gone on the far edge -->
+    <linearGradient id="cam-rim" x1="0" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".35" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".5"/>
+    </linearGradient>
+    <linearGradient id="cam-inset" x1="0" y1="0" x2=".7" y2="1">
+      <stop offset="0" stop-color="#000" stop-opacity=".6"/><stop offset=".5" stop-color="#000" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity=".22"/>
+    </linearGradient>
+    <!-- metal: hard bands of light and dark, not a soft ramp -->
+    <linearGradient id="cam-metal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8d9498"/><stop offset=".12" stop-color="#f3f5f5"/><stop offset=".3" stop-color="#b4babd"/><stop offset=".52" stop-color="#e7eaea"/><stop offset=".56" stop-color="#8a9195"/><stop offset=".85" stop-color="#c3c8ca"/><stop offset="1" stop-color="#70777b"/>
+    </linearGradient>
+    <linearGradient id="cam-ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7d858a"/><stop offset=".3" stop-color="#3b4145"/><stop offset=".62" stop-color="#15181a"/><stop offset="1" stop-color="#454c50"/>
+    </linearGradient>
+    <!-- glass: dark in the middle, coated colour toward the rim (a germanium lens reads amber to violet) -->
+    <radialGradient id="cam-glass" cx=".42" cy=".4" r=".62">
+      <stop offset="0" stop-color="#08090c"/><stop offset=".45" stop-color="#1b1220"/><stop offset=".72" stop-color="#5a2a1c"/><stop offset=".9" stop-color="#b3652c"/><stop offset="1" stop-color="#3a1d12"/>
+    </radialGradient>
+    <linearGradient id="cam-glare" x1="0" y1="0" x2=".6" y2="1">
+    </linearGradient>
+    <radialGradient id="cam-screw" cx=".35" cy=".3" r=".8">
+      <stop offset="0" stop-color="#9aa1a5"/><stop offset=".6" stop-color="#4b5256"/><stop offset="1" stop-color="#1b1e20"/>
+    </radialGradient>
+    <linearGradient id="cam-phone" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c9cdcf"/><stop offset=".04" stop-color="#f4f5f5"/><stop offset=".1" stop-color="#9aa0a3"/><stop offset=".9" stop-color="#8b9195"/><stop offset=".97" stop-color="#d7dadb"/><stop offset="1" stop-color="#6d7377"/>
+    </linearGradient>
+    <!-- the thermal picture on the phone: a warm pipe across a cold wall -->
+    <linearGradient id="cam-cold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b1464"/><stop offset=".6" stop-color="#2a1f8a"/><stop offset="1" stop-color="#3d1f7a"/>
+    </linearGradient>
+    <!-- the palette bar of the thermal app -->
+    <linearGradient id="cam-scale" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#1b1464"/><stop offset=".35" stop-color="#b02a80"/><stop offset=".65" stop-color="#f2762c"/><stop offset="1" stop-color="#ffe680"/></linearGradient>
+    <!-- matte grain for the shell, kept under 8% -->
+    <filter id="cam-grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .5 -.14"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+    <filter id="cam-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="20"/></filter>
+    <filter id="cam-tight" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="cam-blur1"><feGaussianBlur stdDeviation="1"/></filter>
+    <filter id="cam-blur2"><feGaussianBlur stdDeviation="2.2"/></filter>
+    <clipPath id="cam-screen"><rect x="166" y="-240" width="308" height="356" rx="30"/></clipPath>
+    <clipPath id="cam-lens"><circle cx="246" cy="310" r="67"/></clipPath>
+    <clipPath id="cam-shell"><rect x="112" y="176" width="416" height="268" rx="40"/></clipPath>
+  </defs>
+
+  <rect width="640" height="548" fill="url(#cam-ground)"/>
+
+  <!-- everything lies on the table, turned 7 degrees: a gesture, not a diagram -->
+  <g transform="translate(-16 18) rotate(-7 320 300) translate(320 300) scale(1.08) translate(-320 -300)">
+
+    <!-- 1. shadows first. Ambient (wide, soft, 22%) and contact (tight, dark, 45%), both pushed away from the light -->
+    <g fill="#10161a">
+      <rect x="170" y="-220" width="330" height="372" rx="46" opacity=".22" filter="url(#cam-soft)" transform="translate(16 24)"/>
+      <rect x="126" y="190" width="416" height="268" rx="40" opacity=".4" filter="url(#cam-soft)" transform="translate(14 26)"/>
+      <rect x="158" y="-230" width="324" height="362" rx="44" opacity=".4" filter="url(#cam-tight)" transform="translate(5 8)"/>
+      <rect x="112" y="176" width="416" height="268" rx="40" opacity=".5" filter="url(#cam-tight)" transform="translate(5 9)"/>
+    </g>
+
+    <!-- 2. the phone, cropped by the frame: only its lower end is needed to say "this plugs into a phone" -->
+    <g>
+      <rect x="156" y="-250" width="328" height="378" rx="42" fill="url(#cam-phone)"/>
+      <rect x="160" y="-246" width="320" height="370" rx="38" fill="#0c0e10"/>
+      <g clip-path="url(#cam-screen)">
+        <rect x="166" y="-240" width="308" height="356" fill="url(#cam-cold)"/>
+        <!-- cold wall detail: faint tile joints -->
+        <g stroke="#5a49c8" stroke-opacity=".28" stroke-width="1"><path d="M166 -40H474M166 52H474M210 -40V52M430 -90V-40M440 52V72"/></g>
+        <!-- the pipe: a blurred halo, then the body with the hot core along its axis -->
+        <path d="M166 18H352q26 0 26 26V72" fill="none" stroke="#e0457a" stroke-opacity=".55" stroke-width="54" filter="url(#cam-tight)"/>
+        <path d="M166 18H352q26 0 26 26V72" fill="none" stroke="#f2762c" stroke-width="30" stroke-linecap="butt"/>
+        <path d="M166 18H352q26 0 26 26V72" fill="none" stroke="#ffe680" stroke-width="12" filter="url(#cam-blur2)"/>
+        <rect x="232" y="-2" width="14" height="40" rx="3" fill="#ffd25e"/><rect x="228" y="-6" width="22" height="6" rx="2" fill="#f79a3c"/><rect x="228" y="36" width="22" height="6" rx="2" fill="#f79a3c"/>
+        <!-- spot reading: crosshair and a value, the detail a real thermal view always has -->
+        <g stroke="#fff" stroke-width="1.5" fill="none"><circle cx="300" cy="18" r="9"/><path d="M300 2v7M300 27v7M284 18h7M309 18h7"/></g>
+        <g font-family="var(--font-text)" font-size="13" font-weight="600" fill="#fff"><rect x="316" y="-22" width="62" height="22" rx="6" fill="#0c0e10" fill-opacity=".72"/><text x="326" y="-7">61.4 °C</text></g>
+        <!-- the app's bottom bar -->
+        <rect x="166" y="72" width="308" height="44" fill="#0c0e10"/>
+        <g font-family="var(--font-text)" font-size="11" fill="#aeb4b8"><text x="184" y="98">18 °C</text><text x="432" y="98" text-anchor="end">64 °C</text></g>
+        <rect x="222" y="90" width="170" height="8" rx="4" fill="url(#cam-scale)"/>
+        <circle cx="452" cy="94" r="11" fill="none" stroke="#fff" stroke-width="2"/><circle cx="452" cy="94" r="7.5" fill="#fff"/>
+      </g>
+      <!-- glass over the screen: one broad diagonal sheen, 10% -->
+      <path d="M166 -240H330L250 116H166Z" fill="#fff" opacity=".07" clip-path="url(#cam-screen)"/>
+      <rect x="156.75" y="-249.25" width="326.5" height="376.5" rx="41.5" fill="none" stroke="url(#cam-rim)" stroke-width="1.5"/>
+    </g>
+
+    <!-- 3. the USB-C neck: metal plug in a plastic collar, half inside the phone -->
+    <g>
+      <rect x="283" y="118" width="74" height="34" rx="9" fill="url(#cam-metal)"/>
+      <rect x="283" y="118" width="74" height="12" rx="6" fill="#000" opacity=".28"/>
+      <rect x="268" y="146" width="104" height="40" rx="12" fill="url(#cam-body)"/>
+      <rect x="268.75" y="146.75" width="102.5" height="38.5" rx="11.5" fill="none" stroke="url(#cam-rim)" stroke-width="1.5"/>
+    </g>
+
+    <!-- 4. the camera body: silhouette, then tone, grain, rim -->
+    <g>
+      <rect x="112" y="176" width="416" height="268" rx="40" fill="url(#cam-body)"/>
+      <rect x="112" y="176" width="416" height="268" rx="40" filter="url(#cam-grain)" opacity=".5"/>
+      <!-- the roundover of the edge: a wide blurred band, light on the lit side and dark on the far side, kept inside the shell -->
+      <rect x="117" y="181" width="406" height="258" rx="36" fill="none" stroke="url(#cam-rim)" stroke-width="12" filter="url(#cam-tight)" clip-path="url(#cam-shell)" opacity=".55"/>
+      <!-- side key, proud of the silhouette on the lit side's far end -->
+      <rect x="524" y="250" width="10" height="56" rx="4" fill="url(#cam-metal)"/>
+      <rect x="112.75" y="176.75" width="414.5" height="266.5" rx="39.5" fill="none" stroke="url(#cam-rim)" stroke-width="1.5"/>
+
+      <!-- recessed front plate: dark line on the lit side of the recess, light line on the far side -->
+      <rect x="130" y="194" width="380" height="232" rx="26" fill="url(#cam-plate)"/>
+      <rect x="130.75" y="194.75" width="378.5" height="230.5" rx="25.5" fill="none" stroke="url(#cam-inset)" stroke-width="1.5"/>
+
+      <!-- lens barrel: a knurled metal ring, a dark step, then the glass -->
+      <circle cx="252" cy="318" r="96" fill="#000" opacity=".5" filter="url(#cam-tight)"/>
+      <circle cx="246" cy="310" r="94" fill="url(#cam-ring)"/>
+      <circle cx="246" cy="310" r="89" fill="none" stroke="#0b0d0e" stroke-opacity=".55" stroke-width="8" stroke-dasharray="2 3.2"/>
+      <circle cx="246" cy="310" r="93.25" fill="none" stroke="url(#cam-rim)" stroke-width="1.5"/>
+      <circle cx="246" cy="310" r="80" fill="#0e1012"/>
+      <circle cx="246" cy="310" r="79.25" fill="none" stroke="url(#cam-inset)" stroke-width="1.5"/>
+      <circle cx="246" cy="310" r="72" fill="#17191b"/>
+      <text font-family="var(--font-text)" font-size="7.5" letter-spacing="1.6" fill="#8f979b"><textPath href="#cam-engrave" startOffset="2%">LWIR 8–14 µm · f/1.1 · 256 × 192</textPath></text>
+      <path id="cam-engrave" d="M171.5 310a74.5 74.5 0 0 1 149 0" fill="none"/>
+      <circle cx="246" cy="310" r="67" fill="url(#cam-glass)"/>
+      <g clip-path="url(#cam-lens)">
+        <!-- inner elements: two faint rings and the aperture -->
+        <circle cx="246" cy="310" r="50" fill="none" stroke="#e59a5a" stroke-opacity=".22" stroke-width="1"/>
+        <circle cx="246" cy="310" r="36" fill="#0a0a0d" fill-opacity=".7" stroke="#8c5fd0" stroke-opacity=".3" stroke-width="1.5"/>
+        <circle cx="246" cy="310" r="20" fill="#050506"/>
+        <!-- the reflection of the light: a soft window shape upper left, a small echo lower right -->
+        <path d="M188 300a60 60 0 0 1 70-50q-34 16-44 60z" fill="url(#cam-glare)"/>
+        <ellipse cx="282" cy="350" rx="16" ry="7" fill="#fff" opacity=".1" transform="rotate(-40 282 350)"/>
+        <path d="M197 290a54 54 0 0 1 36-34" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3.5" stroke-linecap="round" filter="url(#cam-blur1)"/>
+        <circle cx="236" cy="298" r="3" fill="#fff" opacity=".85"/>
+      </g>
+      <circle cx="246" cy="310" r="67" fill="none" stroke="#000" stroke-opacity=".6" stroke-width="2"/>
+
+      <!-- right half: name, cooling slots, status light, small print -->
+      <text x="372" y="262" font-family="var(--font-text)" font-size="30" font-weight="600" letter-spacing="-.3" fill="#e8ebeb">Varlo</text>
+      <g>
+        <!-- each slot is a dark recess with a light lip on its far edge -->
+        <g fill="#0c0e0f"><rect x="374" y="286" width="5" height="64" rx="2.5"/><rect x="387" y="286" width="5" height="64" rx="2.5"/><rect x="400" y="286" width="5" height="64" rx="2.5"/><rect x="413" y="286" width="5" height="64" rx="2.5"/><rect x="426" y="286" width="5" height="64" rx="2.5"/><rect x="439" y="286" width="5" height="64" rx="2.5"/><rect x="452" y="286" width="5" height="64" rx="2.5"/><rect x="465" y="286" width="5" height="64" rx="2.5"/><rect x="478" y="286" width="5" height="64" rx="2.5"/></g>
+        <g fill="#fff" opacity=".13"><rect x="379" y="288" width="1" height="62"/><rect x="392" y="288" width="1" height="62"/><rect x="405" y="288" width="1" height="62"/><rect x="418" y="288" width="1" height="62"/><rect x="431" y="288" width="1" height="62"/><rect x="444" y="288" width="1" height="62"/><rect x="457" y="288" width="1" height="62"/><rect x="470" y="288" width="1" height="62"/><rect x="483" y="288" width="1" height="62"/></g>
+      </g>
+      <circle cx="378" cy="386" r="7" fill="#57e39a" opacity=".25" filter="url(#cam-blur2)"/>
+      <circle cx="378" cy="386" r="3.2" fill="#7df0b1"/>
+      <text x="390" y="390" font-family="var(--font-text)" font-size="10.5" fill="#9aa2a6">Ready · 9 g · USB-C</text>
+
+      <!-- four screws: the smallest scale of detail, each lit like the body -->
+      <g>
+        <g transform="translate(150 214)"><circle r="6" fill="url(#cam-screw)"/><path d="M-3.5 0h7" stroke="#0c0e0f" stroke-width="1.4" transform="rotate(30)"/></g>
+        <g transform="translate(490 214)"><circle r="6" fill="url(#cam-screw)"/><path d="M-3.5 0h7" stroke="#0c0e0f" stroke-width="1.4" transform="rotate(-50)"/></g>
+        <g transform="translate(150 406)"><circle r="6" fill="url(#cam-screw)"/><path d="M-3.5 0h7" stroke="#0c0e0f" stroke-width="1.4" transform="rotate(80)"/></g>
+        <g transform="translate(490 406)"><circle r="6" fill="url(#cam-screw)"/><path d="M-3.5 0h7" stroke="#0c0e0f" stroke-width="1.4" transform="rotate(10)"/></g>
+      </g>
+    </g>
+  </g>
+</svg>
+      </div>
+      <figcaption><b>Finished.</b> The same idea, executed with the moves below.</figcaption>
+    </figure>
+  </div>
+  <section class="moves" aria-label="The moves that made the difference">
+    <h3>The moves that made the difference</h3>
+    <ol>
+<li><b>Silhouette first</b> One rounded slab with a neck and a side key, readable when filled black. The crude one is two stacked parallelograms with no outline of its own.</li>
+<li><b>One light, three tones</b> Light from the upper left. Every part runs light, base, dark in that direction: shell, ring, screws, plug.</li>
+<li><b>Highlight, core, contact</b> A 1.5 px rim that is white on the lit edge and black on the far edge, a tight 45% contact shadow and a wide 22% ambient one, both offset away from the light.</li>
+<li><b>Material cues</b> Matte shell with 7% grain, banded metal on the plug and key, glass with a dark centre, a coloured rim and one window-shaped reflection.</li>
+<li><b>Detail at three scales</b> Large: body and lens. Medium: plate, slots, name. Small: screws, engraving around the lens, the status light and its line of print.</li>
+<li><b>Crop by the frame</b> The phone runs out of the top edge and the object fills four fifths of the width, turned 7 degrees, instead of sitting small in the middle.</li>
+    </ol>
+  </section>
+</article>
+</main>
+</body>
+</html>

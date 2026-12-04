@@ -11,13 +11,16 @@
   muted colours the ground really resolves to. Each ground's text zone (index.json, fractions of its box)
   is cut into 8px blocks; the worst block's ratio is the result. Exit code 1 when a ground fails.
 */
+import '../../scripts/lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import zlib from 'node:zlib';
-import http from 'node:http';
 import { fileURLToPath } from 'node:url';
-import { spawn, execFileSync } from 'node:child_process';
+import { startChrome, findBrowser, CPU_GL } from '../../scripts/lib/browser.mjs';
+import { createStaticServer, listenLocal } from '../../scripts/lib/serve.mjs';
+import { writeFile, ensureDir } from '../../scripts/lib/files.mjs';
+import { runNode } from '../../scripts/lib/proc.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SKILL = path.resolve(HERE, '..', '..');
@@ -37,7 +40,7 @@ const boxIds = Object.keys(zones);
 const wantGrounds = opt('grounds') ? String(opt('grounds')).split(',') : null;
 const lits = opt('lit') ? String(opt('lit')).split(',') : ['sand', 'painting'];
 const tokensOf = id => {
-  const css = execFileSync('node', [path.join(SKILL, 'scripts', 'start.mjs'), 'css', '--page', 'software', '--palette', id, '--type', 'hanken', '--radius', 'soft', '--history', path.join(path.resolve(profile), 'start-history.json')], { encoding: 'utf8' });   // the face does not matter here, only the --p-* colours; the history goes into the profile folder, not the page's .taste-skill
+  const css = runNode(path.join(SKILL, 'scripts', 'start.mjs'), ['css', '--page', 'software', '--palette', id, '--type', 'hanken', '--radius', 'soft', '--history', path.join(path.resolve(profile), 'start-history.json')], { encoding: 'utf8' }).stdout;   // the face does not matter here, only the --p-* colours; the history goes into the profile folder, not the page's .taste-skill
   const t = {};
   for (const m of css.matchAll(/--p-([a-z-]+):\s*(#[0-9a-fA-F]{3,8})/g)) t[m[1]] = m[2];
   return t;
@@ -73,36 +76,24 @@ const lum = (r, g, b) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
 const ratio = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 
 /* ---------------------------------------------------------------- Chrome */
-const findChrome = () => ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe', process.env.CHROME_PATH, '/usr/bin/google-chrome', '/usr/bin/chromium', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find(p => p && fs.existsSync(p));
-const prof = path.resolve(profile); fs.mkdirSync(prof, { recursive: true });
-const portFile = path.join(prof, 'DevToolsActivePort'); try { fs.rmSync(portFile); } catch { /* none */ }
-const child = spawn(findChrome(), ['--headless=new', `--user-data-dir=${prof}`, '--remote-debugging-port=0', '--no-first-run', '--no-default-browser-check',
-  '--disable-extensions', '--hide-scrollbars', '--mute-audio', '--disable-gpu', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--window-size=800,900', 'about:blank'], { stdio: 'ignore', windowsHide: true });
-const kill = () => { if (child.exitCode != null) return; try { execFileSync('taskkill', ['/PID', String(child.pid), '/T', '/F'], { stdio: 'ignore' }); } catch { try { child.kill(); } catch { /* gone */ } } };
+// a fresh profile folder under --profile, removed at close; the protocol over a pipe, no debugging port (lib/browser.mjs)
+const prof = ensureDir(path.resolve(profile));
+const chrome = startChrome({ exe: findBrowser(), base: prof, args: ['--disable-extensions', '--hide-scrollbars', '--mute-audio', ...CPU_GL, '--window-size=800,900'] });
+const kill = () => chrome.kill();
 // the page is served over http on 127.0.0.1 (5965-5969, --port), never opened from file://
 const PORT = +opt('port', 5967);
 if (PORT < 5965 || PORT > 5969) { console.error('check: --port must be 5965-5969'); process.exit(1); }
-const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.webp': 'image/webp' };
-const srv = http.createServer((req, res) => {
-  const file = path.join(SKILL, decodeURIComponent(new URL(req.url, 'http://x').pathname));
-  if (!file.startsWith(SKILL) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end(); }
-  res.writeHead(200, { 'content-type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream', 'cache-control': 'no-store' });
-  fs.createReadStream(file).pipe(res);
-});
-await new Promise((resolve, reject) => { srv.on('error', reject); srv.listen(PORT, '127.0.0.1', resolve); });
+// lib/serve.mjs: 127.0.0.1 only, GET and HEAD, nothing outside the skill folder (links and junctions followed first)
+const srv = createStaticServer(SKILL);
+await listenLocal(srv, PORT, PORT).catch((e) => { console.error('check: ' + e.message); kill(); process.exit(1); });
 const guard = setTimeout(() => { console.error('check: timed out'); kill(); process.exit(2); }, 25 * 60 * 1000);
 
 const results = [];
 try {
-  let port = null;
-  for (let i = 0; i < 150 && !port; i++) { await sleep(100); try { port = parseInt(fs.readFileSync(portFile, 'utf8'), 10) || null; } catch { /* not yet */ } }
-  if (!port) throw new Error('Chrome did not start');
-  const ver = await (await fetch(`http://127.0.0.1:${port}/json/version`)).json();
-  const ws = new WebSocket(ver.webSocketDebuggerUrl);
-  await new Promise((r, j) => { ws.addEventListener('open', r, { once: true }); ws.addEventListener('error', j, { once: true }); });
-  let id = 0; const pend = new Map(), subs = [];
-  ws.addEventListener('message', e => { const m = JSON.parse(e.data); if (m.id && pend.has(m.id)) { pend.get(m.id)(m); pend.delete(m.id); } else subs.forEach(f => f(m)); });
-  const send = (method, params = {}, sessionId) => new Promise(r => { const i = ++id; pend.set(i, r); ws.send(JSON.stringify({ id: i, method, params, sessionId })); });
+  await chrome.ready;
+  const subs = [];
+  chrome.on(m => subs.forEach(f => f(m)));
+  const send = chrome.send;
   const { result: { targetId } } = await send('Target.createTarget', { url: 'about:blank' });
   const { result: { sessionId } } = await send('Target.attachToTarget', { targetId, flatten: true });
   const S = async (m, p) => { const r = await send(m, p, sessionId); if (r.error) throw new Error(`${m}: ${r.error.message}`); return r.result; };
@@ -138,7 +129,7 @@ try {
       })()`);
       await sleep(250);
       const { data } = await S('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: 0, y: 0, width: 800, height: info.height, scale: SCALE } });
-      if (opt('save') && opt('save') !== true) { fs.mkdirSync(opt('save'), { recursive: true }); fs.writeFileSync(path.join(String(opt('save')), `${pid}-${lit}.png`), Buffer.from(data, 'base64')); }
+      if (opt('save') && opt('save') !== true) { writeFile(path.join(String(opt('save')), `${pid}-${lit}.png`), Buffer.from(data, 'base64')); }
       const img = decodePNG(Buffer.from(data, 'base64'));
       for (const bid of boxIds) {
         if (wantGrounds && !wantGrounds.includes(bid) && !wantGrounds.includes(bid.split('-')[0])) continue;
@@ -163,7 +154,7 @@ try {
 } catch (e) {
   console.error('check:', e.message); process.exitCode = 1;
 } finally {
-  clearTimeout(guard); await sleep(300); kill(); srv.close();
+  clearTimeout(guard); await chrome.close(); srv.close();
 }
 
 /* ---------------------------------------------------------------- report */
@@ -173,6 +164,6 @@ for (const r of results) { const k = r.ground; (by[k] ||= { n: 0, fail: 0, minIn
 console.log('\n');
 console.log('ground'.padEnd(12), 'runs'.padStart(5), 'fail'.padStart(5), 'min ink'.padStart(8), 'min muted'.padStart(10), ' failing palettes');
 for (const [k, v] of Object.entries(by)) console.log(k.padEnd(12), String(v.n).padStart(5), String(v.fail).padStart(5), v.minInk.toFixed(2).padStart(8), v.minMuted.toFixed(2).padStart(10), ' ', [...v.bad].slice(0, 12).join(', ') + (v.bad.size > 12 ? ` +${v.bad.size - 12}` : ''));
-const jf = opt('json'); if (jf && jf !== true) fs.writeFileSync(jf, JSON.stringify(results, null, 1));
+const jf = opt('json'); if (jf && jf !== true) writeFile(jf, JSON.stringify(results, null, 1));
 console.log(`\n${results.length - fails.length}/${results.length} passed (ink >= ${MIN_INK}, muted >= ${MIN_MUTED})`);
 if (fails.length) process.exitCode = 1;

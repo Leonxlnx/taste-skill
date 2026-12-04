@@ -1,0 +1,85 @@
+{
+  "tempers": ["quiet", "lively", "loud"],
+  "kinds": ["service", "place", "tech", "software", "gaming"],
+  "id": "hinged-sheets",
+  "name": "Hinged sheets",
+  "family": "layer-stack",
+  "classic": 1,
+  "look": "A row of printed sheets turns to show the programme.",
+  "fits": [
+    "statement"
+  ],
+  "types": [
+    "place",
+    "service",
+    "product",
+    "tech",
+    "software",
+    "gaming"
+  ],
+  "tones": [
+    "warm",
+    "editorial",
+    "playful"
+  ],
+  "intensity": "lively",
+  "webgl": 0,
+  "trigger": "scroll",
+  "hold": 2.1,
+  "restH": 1,
+  "cost": "low",
+  "reduced": "The finished composition: the markup as the page writes it, nothing moving.",
+  "phone": "No held stage: the tickets stand face-down in a column, and each turns over on its clock once its top is three quarters up the screen, face-up before it is read; the fine print comes in after the last. Tablets, short windows and more than four tickets get the same; with phone 'rest' all of them show the finished composition.",
+  "maxPerPage": 1,
+  "weight": 0,
+  "retired": "Available by explicit request only.",
+  "place": "A programme or an editorial list.",
+  "content": "Two to four named programme items with a short description and two or three points each. Keep prices, orders and bookings outside the scene.",
+  "options": "hold 1.2-4 (0.6 + 0.5 a ticket: 2.1 for three); scrub true with Lenis, else 0.5 (0.2-0.6), for the ground's brightening; turn 0.5-1.2 s (0.8), one ticket's turn; lift 0-60 px towards the viewer at mid-turn (48); phone 'flip' | 'rest' ('rest' gives tablets and short windows the finished composition too). The tickets turn at (i + 0.5) / (tickets + 0.3) of the hold; two tickets make only two beats.",
+  "roles": [
+    "list"
+  ],
+  "position": "middle",
+  "sectors": [
+    "event",
+    "culture",
+    "music",
+    "hospitality",
+    "restaurant",
+    "education",
+    "nonprofit",
+    "studio-portfolio",
+    "other"
+  ],
+  "needs": {
+    "list": [
+      "pictures:0"
+    ],
+    "content": "Two to four named programme items with a short description and two or three points each. Keep prices, orders and bookings outside the scene.",
+    "carry": [
+      "list"
+    ],
+    "excludes": [
+      "purchase"
+    ]
+  },
+  "never": "a page whose brief lacks what the content asks for",
+  "avoidWith": [],
+  "avoidMoments": [],
+  "states": {
+    "start": {
+      "p": 0.02,
+      "wait": 500
+    },
+    "middle": {
+      "p": 0.5,
+      "wait": 500
+    },
+    "end": {
+      "p": 0.98,
+      "wait": 600
+    }
+  },
+  "load": "<link rel=\"stylesheet\" href=\"assets/scenes/scenes.css\"><link rel=\"stylesheet\" href=\"assets/scenes/hinged-sheets/scene.css\"> in <head>; <section class=\"sc scene\" data-big-scene=\"hinged-sheets\" data-big-scene-opts='{…}'><div class=\"scene-stage\">…</div></section> as in demo.html; the loader runs it on the classic stage (GSAP 3.15.0 from cdn.jsdelivr.net, loaded once)",
+  "demoted": true
+}

@@ -4,6 +4,183 @@ All notable changes to taste-skill live here. The repo follows SemVer-ish discip
 
 ---
 
+## 2.5.4 - unreleased
+
+- The close owns its ground in the last section of main. Consumer briefs can draw lively plans under the SaaS trade. Hardware plans name physical views. The finish check measures occupied window area and checks each plan for its offer and action.
+
+- Plans name product-view fragments. The finish check measures occupied section width, window size and phone text. Sample records inside a marked view are separate from the real offer.
+
+- Plans suggest a section sequence by kind and check each supplied layout family before building.
+
+- Plans match motion parts to supplied content and place a palette-matched show gradient in one hero or closing band.
+
+The 24-site comparison showed price lists padded with photographs, games without pictures of their worlds, and booking forms a long scroll from the first booking button.
+
+### Security
+
+- One module each for the local server, the browser, writes, requests and child processes (`scripts/lib/`), listed in the new `SECURITY.md` with how to report a vulnerability privately.
+- The local server serves only files whose real path is inside its folder (links, junctions, encoded `..` and sibling folders refused), no hidden files, `GET` and `HEAD` only, on `127.0.0.1`; a page's `../` links never lift it above the project (#202).
+- Chrome is driven over `--remote-debugging-pipe`: no debugging port is opened, and each run's profile is removed (#202).
+- Every write refuses a symbolic link or junction at the file or on the way to it, and writes a new file renamed over the name (#207).
+- The Stop hook does nothing in a folder with no armed build, and never runs a `gate.mjs` that a project's `build.json` names; the hook looks in the skill's install places before a project copy (#199 review).
+- The history shared across projects (`recent.json`) is off unless `--recent <file>` or `TASTE_SKILL_RECENT` names it; nothing is written in the home folder by default.
+- `palettes.json` no longer names the two reference sites scanners flagged (#233). The README says what reaches the network, also during the Stop hook (#211). The photo 855 credit links to its page (#210).
+- `tests/security-static.mjs` checks all of this without a browser, in CI.
+- `scripts/inspect.mjs` serves its page and sheets, starts Chrome and writes its files through the same modules; `photos.mjs` lets ffmpeg write its WebP into a new temporary folder of its own (`files.mjs makeTempDir`).
+
+### Finished visuals: craft, the close look, the signature move
+
+The model has good ideas and executes them crude: a thermal camera as eleven flat shapes, a phone with three rows, a mascot that moves one arm. This release shows the bar and makes the builder look at its own work.
+
+- `references/craft.md`: 46 named moves in nine groups (drawn objects, characters, scenes, product views, devices, data pictures, type, the section as a picture, sections built from parts), each with a number to check, and a finish checklist of fifteen questions.
+- `assets/craft/`: 22 pairs, each the same idea as first built and finished: camera, callout, iso-object, bun, floor-plan, route-map, icons, mascot, quay, shop-front, game-hero, product-window, phone-app, data-picture, type-hero, section, dark-hero, pricing, quote, proof-row, feature-grid and photo-stand-in. The crude halves are rebuilt from real test pages, or written the way builders draw where no page had the kind.
+- Thirteen sentences in seven references that taught flat, shadowless or grey-box work now name the bar; `backgrounds.md` says its ban on gradients and shadows is about grounds and panels, never a picture inside a section. The mascot, illustrate, data-picture, image-direction and brand-mark sub-skills name their pairs; the mascot, illustrate and image-direction examples were rebuilt to the bar.
+- `SKILL.md` sends the builder there: in the plan every visual names the pair of its kind; in the build `craft.md` is read once and a visual is finished when its close-up passes the checklist; in the look each crop sits beside the finished half of its pair.
+- The plan names the closest pair for the hero's visual, the views and each section's subject (`pairs` in `plan.json`).
+- The signature move: before the deal the builder writes one line in `.taste-skill/copy.md` (`Signature: #section | what a visitor will remember | how it is made`), from the brief and its own idea, and marks that section `data-signature`. It may bend the dealt frame and is finished first. The plan prints a `signature` reminder; the gate FAILs `signature-notes` and `signature-unmarked`.
+- The close look: `scripts/inspect.mjs` renders the page at 1440 and 390 at twice the pixels, cuts out every visual with its frame, and writes contact sheets, the crops and measured hints (share of the frame, tones, fills, gradients, strokes, rows, text cut by the edge) with the finish questions of `references/craft-checklist.json`. `--round` keeps a polish record. Once every other check passes, the gate's polish step asks for two rounds with a change listed (`polish-missing`, `polish-once`, `polish-stale`); it is never a round and never waived. `gate.mjs --fingerprint` prints the page's fingerprint.
+- `scripts/craft-checks.mjs` warns on the crude kinds at 1440: `flat-drawing`, `no-shadow`, `one-weight`, `small-in-frame` (the same 35% share as `view-thin` and the close look's hint), `opaque-borders` in a product view, `no-scale-contrast` in a type-only hero or a statement, and `use-unstyled` (an svg `<use>` coloured by a descendant selector renders black). Icons, marks, charts, maps and a drawing marked `data-style="line"` are left alone. On the pairs they catch 17 of 22 crude halves and no finished one (`tests/craft.mjs`).
+
+### What the test builds ran into
+
+- The deal never makes a store, download or app link a form (`--action link`, or read from the armed gate's `--primary`), and a page takes a moment or a scene, never both.
+- A button on a gradient band keeps its contrast: the gradient tool writes the band's own button pair and the gate measures a band button against the band's pixels (3:1).
+- The secondary button on a gradient band has no fill: its label and outline take the band's ink, and the gate reads a button with no fill on a band against the band's pixels (4.5:1).
+- The four reference pages draw at the craft bar: the walk's map, the gate scene, the fork, the pour-over and the meter's side view are redrawn against their pairs, and the crude-visual checks are quiet on all four.
+- The peek hero with its headline across and the full-form close pass the gate as dealt; footer-statement keeps a dark page's ground and button.
+- A phone as the product view has its own minimum (300 × 600 px at 1440, its screen filled), in the rules and in the check; a centred reading column may hold its pictures.
+- One headline length: 45 characters on two lines at 1440, for every hero at the quiet size.
+- `data-m-progress="#control"` lets a slider or buttons drive a signature move; a `data-ui` name that is no fragment loads nothing.
+- The world hero keeps its subject in view on a phone (`data-focus`); a show gradient under a headline across takes the top text zone.
+- The gate's round messages say one rule for a closed build, ask for the close look before the last round and print progress; a polish round on an unchanged page does not count.
+- The plan says what `--has art` means, asks for a Quickstart only where there is a setup step, reads the signature move back, and names the footer's class.
+- The link card: the run copies the hero's tile to `share.jpg` and the gate fails an `og:image` file that is missing.
+- The craft pairs use their own product names and no builder words; the motion parts take their words from the markup; an interior studio's stand-in photos are rooms.
+- A second `start.mjs plan` with the same inputs keeps its deal and prints it again (`--redeal` deals a new one; other inputs say they replace it); `--story <id>` changes the story only. The gate's deal-drift names the deal it holds the page to (`plan.json`, its time and seed).
+- The close is dealt to the section plan's close row: a row that shows a subject gets a close with a picture, one that shows nothing a close without, and the plan gives that close one recipe.
+- Every script answers `--help` (or `-h`) with its usage and exits before it reads, writes or opens anything.
+- A room rate the fact sheet derives from the brief's rate is no assumed price; a picture marked `data-overlap` may lie across its neighbour's edge; an ask that names a service to avoid ("book direct instead of through booking.com") is no booking through it.
+- "Book a demo" (a call, a consultation) is an enquiry with a name and a work address unless the ask has visitors pick a time; the spine's H1 line may name `<main id="top">`; the footer's initial tile is the header's size at least.
+- The product window's peek is a share of the first screen (44%, never under 300px: 396px at 1440x900, 338px at 1024x768), and a short laptop gives the centred hero less air above its headline.
+- The gate fails a link card older than the page's last edit and prints the shoot and copy that make it again; the plan's ground order is a suggestion to move with the content.
+- uneven-columns, half-empty and empty-band give one way out (a centred reading column of at most 720px, never a picture taken out), and container-edges accepts that column.
+
+### Community fixes
+
+Thank you to everyone who reported and fixed these.
+
+- WebPs from `photos.mjs fetch` load in every browser: ffmpeg writes each one to a file, so its size header is whole (#224, PR #225 by Tanmay Shah).
+- Bowtie diagrams pulse every destination (#216, PR #217 by zhang.kom).
+- The checker warns when a phone frame shows under 60% of a photograph (`photo-crop`, PR #220 with zhang.kom) and when a phone gets a soft photograph (`photo-sharp`, #215); it fails a stretched picture (`photo-stretch`) and warns on one over 1.5 screens tall (`photo-tall`, #223).
+- Open-now reads opening hours that run past midnight (PR #221 by thejesh23).
+- The gate removes the previous consistency report before a run, so a checker that dies is never judged by an old report (PR #222 by thejesh23).
+- copy-lint skips inline code in drafts (PR #240 with CokeRoach) and reads sentences, names and headings in any script (PR #214 with Dr. Mohammed Lubbad).
+- README: install steps for Pi (PR #226 with Fred Junior), in all five languages; claude.ai installs from the plugin marketplace, not from a zip it cannot take (#244).
+- The first screen holds still while an iOS toolbar hides: `--vh100` and the `vh-*` classes from the starter's head script (#245).
+- A page that cannot be opened is said so by both checkers, with the reason; `start.mjs plan --hero <id>` holds the page to a hero the brief prescribes; privacy, terms and imprint pages are not held to the picture count; motion.md says not to fade content in from nothing with a scroll-driven animation (#223).
+
+### What's new
+
+- Quiet pages keep their content in place. The PLAN offers still, fade or a small grouped rise, with one optional section fade. Buttons and linked cards answer in colour. The checker flags heavy entrances, reveals and moving hover icons.
+
+- The PLAN deals the frame, grounds and density. Each content section gets a form that fits its job. Four idea seeds and twelve worked examples help with rails, comparisons, order pads and other layouts.
+- Five sub-skills cover product and game drawings, data pictures, photo direction, brand marks and mascots. The copy notes map each request in the brief to its section.
+- Dated stays, tables and classes can start with a booking bar in the hero. On a phone one link opens the full form. Shops put the order controls within the first three sections.
+- A centred product window uses the peek hero by default. The first rows show above the fold and the rest stay in the page. Window frames take a neutral colour from the section.
+- An `edge-split` runs the photograph to the edge of the screen. A `colour-half` pairs it with a solid colour panel. Stacked `frame--near` pictures keep an 8px inset and gap.
+- The `foot` place hero puts its heading and action at the foot of a full-width photograph. Place pages use a 1280px wrap. Shops can add up to three `hero-picks` with a picture, name, price and link.
+- A captioned item row puts names, facts and prices under three to five comparable pictures. A footer promise row carries three short facts above the links. Thirteen more idea seeds cover places, shops and technical products.
+- A page now has a temper: `start.mjs plan` deals `quiet`, `lively` or `loud` from the brief's words (`--brief`), the kind and the art, prints it with its reason and writes it to `plan.json`; `--temper` overrides. Quiet keeps every rule as it was.
+- Twenty expressive faces join `library/type.json` (pixel, arcade, rounded, slab, condensed, hand, blackletter, and Courier Prime as a document voice), with `temper`, `display.fixedWeight`, `display.caps`, `display.grid` and fallback stacks by class. A lively or loud deal gives two of them and one plain pairing as the exit; a quiet deal never sees them. Every family was loaded headless from Google Fonts.
+- A new kit folder `assets/expressive` holds stickers, edges, a dialogue box, collectibles, the push, bevel, ribbon and offset button families, lettering, a page texture, plates, crossing art, a sprite strip, a field document and ornament frames, with a demo on light and dark grounds. `references/expressive.md` lists each move's limit, the never list and the rule that every move names its source.
+- The checker follows the temper: on a lively or loud page it allows a sticker turned up to 8 degrees (two a screen), capitals on h1 and h2 in a face drawn for them, the face's own weight, an h1 to 160px with two lettering words, four flat grounds, the expressive button families and crossing art over a ground edge. On every page reading text in a display face or in capitals, a turned paragraph or control and three turned things on one screen fail. The chapter palettes no longer contradict the ground limit: they are dealt only to loud pages, which take four grounds.
+
+- A page can read as a story. `library/stories.json` holds eleven story shapes (claim-proofs, problem-turn, work-path, chapters, day-with-it, two-part-promise, letter, sequel, catalogue-argued, question-first, reader-rise) with their beats, thread and how each is faked. `start.mjs plan` deals one that fits the kind, `--carry`, `--action` and `--has`, away from the folder's last three, prints it with its beats and writes `story` to `plan.json`; `--story <id>` chooses one. A chapters or two-part-promise page takes the `chapters` ground pattern: one ground per chapter run or half.
+- The copy notes open with a `## Story` block (shape, thread, turn, bookend, and the spine with a join word per heading), written before the draft. copy-lint FAILs `copy-story` for a missing block, an unknown shape or an empty thread, and WARNs a spine that is not the draft's headings in order or a join by "also". `references/story.md` holds the method, the table from brief to shape, the handover devices and the parts.
+- The checker reads the page as a story, once at the first width: `spine-drift`, `label-run`, `thread-lost`, `close-unanswered` and `stripe-grounds` WARN; `chapter-nav` FAILs a chapter or contents link that misses its id.
+- New kit parts: `chapter-nav` with `chapter-head` (the one page-level sticky exception, folded to "2 / 5 · Name" on a phone), `contents-row`, `end-notes` and the `.record` tokens. New worked examples: `states.html`, `letter.html`, `margin-track.html`; with the twenty complex examples of galleries A and B the README and `compose.md` list thirty-five, grouped by the content they suit. Thirteen more idea seeds.
+- Rules that bend for a story: chapters may share a scaffold when each shows the product in another state; the turn may be the one standalone statement; the bookend is a way for the close to say something new; proof without invented customers is the product working on a labelled example of the reader's own case.
+
+### Fixes
+
+- The phone guard no longer marks source code (`code`, `pre`) or a citation mark `[1]` as a placeholder. The layout check no longer measures the hidden body of a closed `<details>` (a foldout read as -361px of air). A code panel built of several short blocks counts as an own section's visual. Captions in galleries A and B became fact lines, label headings became labels, and the witness accounts gained a drawn return tag.
+- Sections on the same ground sit closer together. Text moments can ride on an existing heading without adding a section.
+- A missing product photo can give way to a drawing of the product. Room pictures show a whole room or the building. A project, room or product can carry one short line of facts.
+- The offset pair uses seven and five columns with level tops. Detail strips stay out of price lists.
+- Short chapters stay in the page flow. A closing form or scene can lead straight to a single row of footer links. Reading text and field labels use neutral ink.
+- The checker measures a split, its picture and a padded form on their own grid. Held scenes are measured on their visible stage. A synthetic headline gives advice on an authored page. Waivers cover every matching finding at their target.
+- Stock headings and repeated openings fail the copy check. An unfamiliar word can draw a warning. Cases, repeated cards, lists, tables, FAQ items and details skip the vocabulary check.
+- A `thin-section` warning flags a section with little besides its heading and picture. A `boxed-run` warning flags three boxed photo sections in a row on a page with at least four photographs.
+
+---
+
+## 2.5.3 - unreleased
+
+What a 30-site test round of 2.5.2 (Haiku, Sonnet and Opus, low to xhigh, each beside a build without the skill) showed, fixed: empty screens, a gate that crashed on its own notes, photos that folded to nothing, moments that never moved on a phone, and a dealer that dealt what its own checker failed.
+
+### What's new
+
+- **Sections as tall as their content (`system.css`, `layout-v4.md` section 2, house rule 3):** the hero keeps the whole first screen; every other section is as tall as what it holds, with the same generous air round it (128px top and bottom at 1440, 104 on a tablet, 88 on a phone; 256px between two sections), never stretched to a screen and never cut or hidden to fit one. Moments and scenes keep the heights their modules set. The place page's screen cap is gone, so a menu or a location is never dropped to fit. `--h`, `.g2` stretching and `.fill` now do nothing; the footer is as tall as its content, so a closing form no longer runs under its columns.
+- **Moments on phones (`assets/moments`):** every moment but `liquid-hover` and `cursor-spotlight` now runs at 390 in a lighter form of the same idea; the dealer makes sure one of the page's moments always does. `liquid-type` ripples on entry and on touch. `word-rotate` keeps its comma on the line, loops and has a pause button; `iris-opens` and `line-carries-colour` stay visible on close grounds; `marquee-row` keeps its first word whole with the pause button beside the row.
+- **Dealing by fit, and only what the checker passes (`moments.mjs`, `start.mjs`, `consistency.mjs`):** place, service and product pages take only parts in their own tones (warm, editorial, product) or the brief's `--tone`; a mouse-only moment is never one of the required two; a closing scene is the page's close (the footer keeps its links row); a game gets no hero scene and its effect on a band; a hero scene gets no effect. The checker no longer fails the kit's own dealt parts (the offset pair, the marquee track, a moment's or scene's own scroll and hold, one effect beside a scene). New `moment-text` check: each moment's copy to the count `moments.mjs pick` prints. Place pages get a scene about one page in two.
+- **What may be assumed, on every kind (`copy.md`, house rules, `copy-lint.mjs`):** the plausible facts a page needs and the brief leaves out (prices, plan limits, hours, menu items, room types, delivery terms, a district) are written, marked `data-assumed` and listed in the report, instead of left out; still never reviews, quotes, customers, awards, named people, result figures, house numbers or phone numbers. New copy-lint FAIL `copy-withheld`: "Price on request", an address "to come", notes to the client on the page. `copy-fact` accepts an assumed fact. Register and hero form are chosen from the brief; the brand name's letter count only breaks a tie.
+- **Long FAQs may fold (`.faq--fold`):** ten questions or more, native details, nothing animated. Booking calendars and accordions are allowed on place pages where the brief asks for them.
+
+### Fixes
+
+- **The gate no longer crashes on its own notes:** `productChecks()` split copy.md's "Products:" line before stripping brackets, so "(one model, three colours)" ended the whole gate in `GATE: ERROR ... Unmatched ')'` (5 of 18 builds). Brackets go first, every term is escaped, and one check that throws now becomes a WARN naming it, never the end of the gate (`tests/gate-flow.mjs`).
+- **ERROR and OFF:** after `GATE: ERROR` the builder fixes what it names and runs again (a round, like a FAIL). A closed build keeps a fingerprint of its page: an edit after the close reopens it for one more round instead of printing `OFF` over an unchecked page; an unchanged page stays OFF. The Stop hook still lets a session stop.
+- **Photos never fold to 0px:** a `.frame` with no ratio class defaults to 4:3, and the checker FAILs a picture under 40px tall (`visual-empty`).
+- **Kit CSS that broke on other markup:** an h2 and lead without `.section-head` get their spacing; a `<small>` in `.rows` sits on its own line; the statement rule no longer enlarges the paragraph after it; a page's own rule can hide the phone nav button.
+- **Scenes:** words no longer land under the fixed nav (`closing-line-in-a-field-of-words`, `seam-pocket-gathers-the-words`, which also shows all its words on a phone), `fly-into-the-shape`'s title no longer takes the ground colour, `parts-lock-into-the-whole`'s start word no longer lands on another word.
+- **Section reveals** now reach moment sections, video posters and the close in the footer.
+- **`effects-fit`** called two helpers that were never in its scope.
+- **`iris-opens` no longer shifts the layout on phones:** its ring was placed with `left`/`top` and grown by `width`/`height`, which Chrome counts as a layout shift (CLS 0.569 at 390 on a test build); the ring is now drawn on a box that never moves or grows (CLS 0.000).
+- **Three kit parts the checker failed although they were used as dealt (test-254):** `light-flood` (and every kit big scene, `data-big-scene-mounted`) drew `flush` on its own ground, `heading-scale` on its statement, `section-gaps` round its stage and `container-edges` for having no `.wrap`; its section is now a stage of its own to those checks, and its words are read at rest, not mid-fade. `letters-assemble` failed `scroll-reveal` and `tilt` at 1024, 820 and 768, where the walk's stops caught its letters before and after they flew home; its split statement is now one part and its flying letters no tilt. A diagram card failed `scroll-reveal` for a colour change the checker started itself: restoring the text it hides to read a ground started the card's 900 ms colour transition just before the next screen's observer fired. The colours now come back with transitions off, and a diagram's own pulse is never read as a reveal. A fade of the builder's own still fails. `consistency.mjs` waits for `data-scenes-ready`.
+- **The dealer keeps its own rules (`effects.mjs`, `start.mjs`, `moments.mjs`, test-254):** a place, service or product page is dealt no shader effect: the quiet treatments are WebGL too, so `soft-light-bars` no longer comes beside "no WebGL". `bleed-panel` is never dealt to the visit (right after a place's hero), and `bleed-panel` and `mirrored` come once a page. A form dealt as `close-form` is the page's close, with no second close row. `descend-through-weather` and `shaped-window-over-fixed-world` need the client's own site (`--has site`), so a pocket device is no longer dealt an aerial scene.
+- **`deal-drift`:** a dealt composition the page lacks FAILs (it WARNed, and two shops built neither of theirs); a form built as `close__form` in a section of its own counts as the dealt `close-form`.
+- **`giant-type-pass`:** the picture's path is read against the page (a `url()` in a custom property resolved against the kit's `moment.css`, so `assets/img/...` 404ed), and the tint is 65% ink, so the words read over a pale or ground-coloured photograph.
+- **The gate reads `perf.mjs`:** perf.mjs records its last run in `.taste-skill/perf.json`; its FAILs are gate FAILs while the page is unchanged since, and a WARN to run it again after a change (a CLS of 0.569 stood beside `GATE: PASS`).
+- **Checker false findings:** `copy-cast-company` keeps a name `names.json` marks as given by the brief (`"coined": false`); a `.frame` holding a hand-built mock and a code block count as visuals (`no-visual`); `gl-fallback` looks only at canvases with a WebGL context, not 2D scenes; a scene's own `data-print` parts are not counted as big scenes; a waiver copied whole from the FAIL line, its `[390]` and `FAIL <id>` included, matches.
+- **Checker misses:** text under 3:1 is a FAIL, large text and inside a scroll scene too (a link at 1.2:1 only WARNed); a primary button lost in its ground FAILs `button-contrast` (a tonal secondary still WARNs); `play-dead` FAILs a play control that opens a search, `#` or nothing while the page has no film.
+- **A re-deal no longer traps the builder in `deal-drift`:** the gate read only the last pick in `history.json`, so a page that re-dealt to escape a FAIL was asked for moments it never planned. The deal that counts is the one the page's PLAN comment names (else the latest whole deal); a moment swapped for a later pick's one is not demanded; each FAIL names the history line and the page line that decided it (`tests/gate-flow.mjs`).
+
+---
+
+## 2.5.2 - unreleased
+
+What twelve example sites built with 2.5.2 showed, fixed: animations by fit on every kind (a cafe too, nothing too wild), the collected scenes back, all of copy-taste, less empty space, more dealt variety, and checks that catch what the builds shipped. Plus security, installs and the community fixes, on top of 2.5.1.
+
+### What's new
+
+- **One command deals the whole page (`start.mjs plan`):** `node <skill>/scripts/start.mjs plan --page <kind> --trade <trade> --history .taste-skill/history.json` runs the dealers themselves (`start.mjs deal`, `assets/layout/deal.mjs`, `moments.mjs pick --scene deal`, `effects.mjs pick`) and deals the hero's entrance, then ends with a PLAN block: one line a part, each naming the file or recipe to copy, so a small model builds from the plan, not from memory. `SKILL.md` gains an "Every page gets" list and leads step 4 with it; the separate commands stay.
+- **Animations by fit, not by kind (`moments.md`, The fit rule):** every moment, scene, effect and entrance carries `tones` (warm, editorial, product, tech, playful), an `intensity` (quiet, lively, bold) and `webgl`; each kind takes what fits. Every page gets two moments (three on a long page), the first lively one in the first three screens, and a scene about one page in two, never one the history holds. A place takes warm and editorial, quiet to lively motion and no WebGL; tech, software and gaming keep the shader grounds and the bold ones. Place, service and product pages may take one quiet treatment (`grain-gradient`, `soft-light-bars`, `line-engraving`, `film-light-leak`, `duotone-grade` by name). Back from retirement: `closing-lift`, `lines-rise` (statements), `window-parallax`, `word-rotate`.
+- **The scenes are back (`assets/scenes`, `references/scenes.md`, Classic scenes):** the 35 scenes of the 2.4 library (a route, a room walk, a window relay, closing scenes, light and type scenes and more) run unchanged on a shared classic stage under the 2.5 loader, each with its demo and the fit fields; the loader brings GSAP 3.15.0 once from jsdelivr and `data-scenes-ready` now waits until a classic scene is built. Three verifiers checked all 35 at 1440 and 390 and under reduced motion; two console warnings and one sparse rest were fixed. `light-flood`, `hinged-sheets`, `instrument-dial-stage`, `route-journey` and `twin-image-scanner` are dealt again; six stay retired. `scripts/scenes-index.mjs` rebuilds the index (46 scenes, 40 dealt).
+- **Motion craft (`assets/motion`, `references/motion.md`):** the entrance deck is back, nine variants dealt by fit (rise, set-type, focus, exposure, aperture, line-blocks, doors, product-at-work, still); automatic section reveals (each section's h2 and lead photograph, once, never a card, row or tile; `data-still` opts out); rows that answer the pointer, rolling numbers, swatches that change the photograph, an open-now dot, rolling labels and a line-drawing loop for card visuals on any kind; a Motion craft section in the skill's own words. New `scripts/motion-lint.mjs` (the same CLI and output as copy-lint) FAILs `transition: all`, ease-in entrances, scale from 0, animated layout properties, no reduced-motion branch, unknown entrance ids and scroll libraries; the gate runs it like copy-lint.
+- **All of copy-taste (`references/copy*.md`, `scripts/copy-lint.mjs`):** before the page the builder writes `.taste-skill/copy.md`: the fact sheet, the six questions answered from the brief, a voice card (register, hero form, admission, enemy, the customer's words) and the draft; copy-lint FAILs a page without it. The h1 takes any of the 14 hero forms chosen on purpose (dealt by the brand name when the brief does not decide), the category plain in the lead or the eyebrow, so the hero still passes a five-second test; the checker's `copy-headline` now reads h1, eyebrow and lead together. The close's heading says something new and never repeats the section above it. Registers and moves name the brands that made them famous (five quoted words at most). copy-lint: `copy-notes`, `copy-h1-category`, `copy-close-repeat`, `copy-close-ask`, `copy-heading-echo`, `copy-cap-word`, `copy-arrows`, `copy-emoji`, `copy-need`, `--category` (the gate passes the build's category).
+- **Less empty space, more dealt variety (`system.css`, `assets/layout`, `references/sections*.md`, `photos.md`):** sections fill their screen (pictures grow to the foot, statements sized from the screen height); the place hero has four dealt forms (`band`, `bleed`, `split`, `name`); `start.mjs deal` prints a LAYOUT block with history (nav, footer, close, buttons, mark, bands, a composition per section); five closes (new `close-split`, `close-form`), never a button across the wrap; photographs picked against the heading's claim with designed client slots; what the brief asks for built as elements; phone hours as a list, two footer columns at most; `[data-placeholder]` outlined only while checking. The starter gains `close-split`, `close-form` and `statement` templates, a real date field and copy placeholders that pass the new rules.
+- **Checks that catch what the builds shipped (`assets/layout/layout-check.js`, `check.mjs`, `gate.mjs`):** empty bands and holes in sections (`empty-band`), empty phone screens (`blank-screen`), console errors and `system.js` loaded twice or as a classic script (`console-error`, `script-twice`, `script-module`), `data-placeholder` and printed `.example` addresses (`placeholder`), moments on the wrong element or never visible (`moment-target`, `moment-hidden`), no motion in the first three screens (`motion-visible`), a photograph twice (`photo-repeat` held as a FAIL), and repeated subjects, figures and headings (WARN). The checker allows one quiet treatment and a scene that fits on place, service and product pages, and up to three moments.
+
+### Fixes
+
+- **One history file for every dealer:** `effects.mjs pick` rewrote `.taste-skill/history.json` with its own picks only, so the layout, moments, scenes and entrances dealt before it were forgotten and the next page could repeat them; it now keeps every other dealer's keys.
+- **Statements fill their screen without a hole:** the label and the sentence sit together at the foot of the section (no longer pulled apart by `space-between`), sized from the screen's height; the checker reads the sentence as a sentence, not as a heading beside the next section's.
+- **The checker and the 2.5.2 place hero:** the place hero's photograph in the flow (its band, split and name forms) is no stray layer; `motion-visible` is told only when a page has motion but none of it in the first three screens (a page with none is `moment-none`), and the hero is left to its own fold checks in `empty-band`. `tests/kit-clean.mjs` counts layout WARNs as warnings and holds the starter's own stand-ins.
+- **`photos.mjs` trusts no project file ([#198](https://github.com/Leonxlnx/taste-skill/issues/198)):** `.taste-skill/found.json` entries are only taken when they are shaped like a real search result (an `f` id, Commons, a file on `upload.wikimedia.org`, no `files` list), every file name it writes is a safe name inside its own folder, and only http(s) links on the source's own hosts reach `credits.json` and the credits markup, escaped. A planted entry can no longer copy a local file into the site, write outside it or put a `javascript:` link in the credits.
+- **The gate that armed a build judges it:** `build.json` records the gate that armed it, and with two installs (a project copy and a global one) the other install's gate hands the run over, so a build is never judged by an older or newer checker. The Stop hook's `gate-hook-missing.txt` also names `CLAUDE_SKILL_DIR`.
+- **`perf.mjs` keeps the Chrome profile of a run that is still alive ([#190](https://github.com/Leonxlnx/taste-skill/issues/190), [#191](https://github.com/Leonxlnx/taste-skill/pull/191)):** a second perf run no longer deletes a running one's profile, with a test that needs no Chrome.
+- **`install.sh` reads CRLF frontmatter ([#194](https://github.com/Leonxlnx/taste-skill/pull/194)):** a checkout with Windows line endings used from WSL, Linux or macOS installs as `design-taste-frontend` again, with an install test in CI.
+- **Claude.ai upload ([#192](https://github.com/Leonxlnx/taste-skill/pull/192)):** `.claude-plugin/plugin.json`, so the repository's zip uploads to claude.ai as a plugin; `tests/frontmatter.mjs` checks that every manifest names the same version and real skills.
+- **Building inside a framework ([#195](https://github.com/Leonxlnx/taste-skill/issues/195)):** `references/frameworks.md` covers React, Next.js, Vue and Svelte: where the kit's assets go, how `system.js` and the moments mount after hydration, and how to check the dev server or a static export with the gate.
+- **The centred hero on a short phone:** under 700px tall its window starts on the first screen.
+- **The README in five languages:** English, Korean ([#188](https://github.com/Leonxlnx/taste-skill/pull/188)), Simplified Chinese, French and German.
+
+### Thanks
+
+To @t4sh, @AbbyJL, @derek-hobden and @ChoYugyeong for their pull requests, and to @mneves75, @SSShooter and @skurzyp for their reports.
+
+---
+
 ## 2.5.1 - 2026-11-07
 
 What a 44-site test of `2.5.0` showed, fixed: builds now iterate until the checker is clean, every page moves a little, products without photographs are shown in photographs, palettes fit the trade, the copy gets a voice of its own, and nothing lies on anything else on a phone. The kit's own page models now pass the checker at 1440 and 390.
