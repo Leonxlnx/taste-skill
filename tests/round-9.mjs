@@ -22,6 +22,18 @@ const node = (args, cwd = TMP) => spawnSync(process.execPath, args, { cwd, encod
 const profile = process.env.TASTE_SKILL_CHROME_PROFILE || path.join(TMP, 'profile');
 if (browser) fs.symlinkSync(path.join(SKILL, 'assets'), path.join(TMP, 'assets'), process.platform === 'win32' ? 'junction' : 'dir');
 
+// consistency.mjs on one fixture page at 1440: its findings
+async function consistency(name, html, args = []) {
+  const file = path.join(TMP, name + '.html');
+  fs.writeFileSync(file, html);
+  const r = await runCheck([path.join(SKILL, 'scripts/consistency.mjs'), file, '--quick', '--widths', '1440', '--json', '--no-sweep', '--profile', profile, '--out', path.join(TMP, name), ...args], TMP, 420000);
+  if (r.timedOut || ![0, 1].includes(r.status)) throw new Error(name + ': ' + (r.error || r.stderr));
+  const rep = JSON.parse(r.stdout.slice(r.stdout.indexOf('{')));
+  const f = rep.widths.flatMap((w) => w.findings);
+  fs.writeFileSync(file + '.json', JSON.stringify(f, null, 1));
+  return f;
+}
+
 // copy-lint.mjs --json on a page and its notes: the first file's report
 function copyLint(name, html, notes, plan) {
   const dir = fs.mkdtempSync(path.join(TMP, name + '-'));
@@ -78,6 +90,34 @@ if (want('derived-rates')) {
   const under = copyLint('rates-under', page([['Single room', '€95']]), notes('Rates: from €140 (brief); single room €95, derived from it.'), plan);
   assert.ok(told(under).some((f) => /under the brief's "from €140"/.test(f.msg)), "a rate under the brief's from-price: " + JSON.stringify(told(under).map((f) => f.msg)));
   ok('a rate the brief gives or the fact sheet derives from it is supplied; a rate with no source or under the brief\'s "from" WARNs');
+}
+
+// ---------------------------------------------------------------- 6: a picture laid across its neighbour's edge
+// r9 Haus Alma: the detail photograph laid 96 px across the main picture's foot (craft.md, Detail beside the whole) FAILed
+// spill, and the builder moved it inside. A picture marked data-overlap lies across its neighbour's or a band's edge on
+// purpose; the same overlap unmarked, and a card that ran out of its panel, still FAIL.
+if (want('overlap') ) {
+  const css = fs.readFileSync(path.join(SKILL, 'assets/craft/pairs/photo-project.html'), 'utf8');
+  assert.match(css, /<figure class="pj-detail" data-overlap>/, 'the pair that teaches the move marks it');
+  for (const f of ['references/craft.md', 'subskills/image-direction/SKILL.md']) assert.match(fs.readFileSync(path.join(SKILL, f), 'utf8'), /data-overlap/, f + ' names the mark');
+  ok('the photo-project pair, craft.md and image-direction name data-overlap for the picture laid across an edge');
+  if (browser) {
+    const door = (id, mark) => `<section class="section" id="${id}"><div class="wrap"><h2>${id === 'winter' ? 'The ski bus stops at the door' : 'Trails start at the door'}</h2>
+<div class="door" style="position:relative;height:420px;margin-bottom:140px"><img class="door__main" src="assets/layout/img/photo-1081.jpg" alt="The valley under snow" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:12px">
+<img class="door__detail" ${mark ? 'data-overlap ' : ''}src="assets/layout/img/photo-949.jpg" alt="Ski tourers on the slope" style="position:absolute;right:48px;bottom:-96px;width:200px;height:250px;object-fit:cover;border:8px solid #fff;border-radius:8px"></div></div></section>`;
+    const card = `<section class="section" id="card"><div class="wrap"><div class="note" style="position:relative;width:520px;height:200px;background:#e9e4da;padding:24px;border-radius:12px"><h2>Breakfast from the valley</h2>
+<div class="slip" style="position:absolute;left:24px;top:120px;width:300px;height:160px;background:#2b2b2b;border-radius:8px"></div></div><div style="height:160px"></div></div></section>`;
+    const html = `<!doctype html><html lang="en" data-type="place"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Haus Alma: a guesthouse in Val Gardena</title>
+<link rel="stylesheet" href="assets/system.css"><style>:root{--font-display:system-ui,sans-serif;--font-text:system-ui,sans-serif}</style></head><body><main>
+<section class="hero"><div class="wrap"><h1>A guesthouse in Val Gardena</h1><p class="t-lead">Twelve rooms from 140 euro a night, the ski bus at the door.</p></div></section>
+${door('winter', true)}${door('summer', false)}${card}</main></body></html>`;
+    const f = await consistency('overlap', html);
+    const spill = (part) => f.filter((x) => x.check === 'spill' && (x.sel || '').includes(part));
+    assert.equal(spill('#winter').length, 0, 'a picture marked data-overlap across its neighbour\'s foot: ' + JSON.stringify(spill('#winter')));
+    assert.ok(spill('#summer').some((x) => x.sev === 'FAIL' && /past the bottom edge/.test(x.msg)), 'the same overlap unmarked FAILs: ' + JSON.stringify(f.filter((x) => x.check === 'spill')));
+    assert.ok(spill('#card').some((x) => x.sev === 'FAIL'), 'a box that ran out of its card FAILs: ' + JSON.stringify(f.filter((x) => x.check === 'spill')));
+    ok('spill: a picture marked data-overlap lies across its neighbour\'s edge; unmarked, and a box out of its card, still FAIL');
+  }
 }
 
 if (browser) {

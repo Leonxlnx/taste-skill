@@ -5370,14 +5370,21 @@ function lib(itemContext) {
     }
     const hits = [];
     const secs = new Set(sectionsList());
+    // the craft move "laid across the large picture's edge" (craft.md, Break the grid; Detail beside the whole): a
+    // picture marked data-overlap lies across its neighbour's or a band's edge on purpose. The mark sits on the picture
+    // (or its figure), never on what it overlaps; an unmarked overlap is still a spill, and running off the screen is
+    // still off-viewport (r9 Haus Alma: the detail laid 96 px across the main picture's foot FAILed spill)
+    const lapOf = (el) => { const m = el.closest('[data-overlap]'); return m && !secs.has(m) && !m.matches('main, body, .wrap, [class~="grid"]') && (m.matches('img, picture, figure, svg, video, canvas, .pl-photo') || !!m.querySelector('img, picture, svg, video, canvas')) ? m : null; };
     for (const B of boxes) {
       if (!first(seen.spill, B.el, B.r)) continue;
       if (secs.has(B.el)) continue; // sections that overlap are told under section-gaps
       if ((B.v.left < -2 || B.v.right > vw + 2) && B.v.right > 0 && B.v.left < vw && !inScroller(B.el)) {
         hits.push({ B, P: null, side: B.v.left < -2 ? 'left' : 'right', by: Math.round(Math.max(-B.v.left, B.v.right - vw)) });
       }
+      const lap = lapOf(B.el);
       for (const P of panels) {
         if (P.el === B.el || B.el.contains(P.el) || P.k === 'shadow') continue;
+        if (lap && !lap.contains(P.el)) continue; // a marked overlap: the picture lies across this edge on purpose
         // an effect's canvas laid in its host (absolute, behind the content) is the host's ground: the host is the panel
         if (P.el.tagName === 'CANVAS' && /absolute|fixed/.test(CS(P.el).position)) continue;
         if (P.st !== B.st && !(P.st && P.st.contains(B.el))) continue; // a held stage slides over what is outside it
@@ -9518,7 +9525,7 @@ const FIX = {
   'nav-labels': 'give each link a destination its label predicts',
   'link-styles': 'give text links one look wherever they sit: one underline, one weight',
   'heading-align': 'set every section heading in one place: all on the left grid, or all centred',
-  spill: 'keep the box inside the panel it starts on: shrink it, or grow the panel to hold it',
+  spill: 'keep the box inside the panel it starts on: shrink it, or grow the panel to hold it; a picture laid across its neighbour\'s or a band\'s edge on purpose (craft.md, Break the grid) carries data-overlap on itself or its figure',
   'off-viewport': 'keep it inside the screen at this width: let it shrink, wrap or stack',
   'row-gap': 'fill the row at this width: span the columns, or stack the split',
   'fold-card': 'end the card inside the first screen, or start it lower, so its whole edge shows',
