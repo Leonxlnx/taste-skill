@@ -9,7 +9,8 @@ for (const root of document.querySelectorAll('[data-part="menu-sheet"]')) {
   button.setAttribute('aria-expanded', 'false');
   close.textContent = 'Close menu';
   dialog.className = 'edition-sheet';
-  dialog.setAttribute('aria-label', 'Edition desk');
+  // its name from the markup (the nav's label, else the button's words), never a sample text here (r8)
+  dialog.setAttribute('aria-label', nav.getAttribute('aria-label') || button.textContent.trim() || 'Menu');
   dialog.append(close, nav);
   root.append(dialog);
   let busy = false;

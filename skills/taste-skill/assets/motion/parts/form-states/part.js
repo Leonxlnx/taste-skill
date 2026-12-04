@@ -5,11 +5,17 @@ for (const root of document.querySelectorAll('[data-part="form-states"]')) {
     button = form.querySelector('button'),
     msg = form.querySelector('.message'),
     toast = form.querySelector('output');
+  // every word the states show comes from the markup (r8: sample text in a part's script ends up on every page):
+  // the button's own label, and data-saving, data-saved, data-retry, data-invalid, data-sent, data-failed on the form
+  const words = { label: button.textContent.trim(), saving: form.dataset.saving || 'Saving…', saved: form.dataset.saved || 'Saved',
+    retry: form.dataset.retry || 'Try again', invalid: form.dataset.invalid || 'Enter a complete email address.',
+    sent: form.dataset.sent || '', failed: form.dataset.failed || 'This device could not save it.' };
+  const key = 'taste-part.' + (form.id || form.getAttribute('name') || 'form-states');
   button.hidden = false;
   field.disabled = false;
   form.noValidate = true;
   try {
-    field.value = localStorage.getItem('folio.delivery-email') || '';
+    field.value = localStorage.getItem(key) || '';
   } catch {
     /* Saving reports storage errors. */
   }
@@ -17,30 +23,30 @@ for (const root of document.querySelectorAll('[data-part="form-states"]')) {
     field.removeAttribute('aria-invalid');
     delete field.dataset.saved;
     msg.textContent = toast.textContent = '';
-    button.textContent = 'Save contact';
+    button.textContent = words.label;
   };
   form.onsubmit = async (e) => {
     e.preventDefault();
     if (button.disabled) return;
     if (!field.validity.valid) {
       field.setAttribute('aria-invalid', 'true');
-      msg.textContent = 'Enter a complete email address.';
+      msg.textContent = words.invalid;
       field.focus();
       return;
     }
     button.disabled = true;
-    button.textContent = 'Saving…';
+    button.textContent = words.saving;
     const email = field.value;
     field.readOnly = true;
     await new Promise(requestAnimationFrame);
     try {
-      localStorage.setItem('folio.delivery-email', email);
+      localStorage.setItem(key, email);
       field.dataset.saved = '';
-      button.textContent = 'Saved';
-      toast.textContent = 'Delivery contact saved on this device.';
+      button.textContent = words.saved;
+      toast.textContent = words.sent;
     } catch {
-      button.textContent = 'Try again';
-      msg.textContent = 'This device could not save the contact.';
+      button.textContent = words.retry;
+      msg.textContent = words.failed;
     }
     button.disabled = false;
     field.readOnly = false;

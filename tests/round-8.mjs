@@ -370,6 +370,21 @@ if (want('ui-names')) {
   }
 }
 
+// ---------------------------------------------------------------- 27: no sample text in a motion part's script
+// r8 Kestrel: feature-tabs named every page's tab list "Workshop editions" from its script. A part's words come from
+// the markup (aria-label, the heading, data-* on the part); a script keeps only generic control words.
+if (want('part-words')) {
+  const dir = path.join(SKILL, 'assets/motion/parts');
+  const SAMPLE = /Workshop editions|Edition desk|Save contact|Delivery contact|Reference copied|copy the reference|folio\.delivery-email/i;
+  const said = fs.readdirSync(dir).filter((d) => fs.existsSync(path.join(dir, d, 'part.js'))).filter((d) => SAMPLE.test(fs.readFileSync(path.join(dir, d, 'part.js'), 'utf8')));
+  assert.deepEqual(said, [], 'sample text in a part script');
+  for (const d of fs.readdirSync(dir).filter((d) => fs.existsSync(path.join(dir, d, 'part.js')))) {
+    const js = fs.readFileSync(path.join(dir, d, 'part.js'), 'utf8');
+    for (const m of js.matchAll(/setAttribute\('aria-label',\s*'([^']+)'\)/g)) assert.match(m[1], /playback|^Menu$/, d + ': a fixed aria-label "' + m[1] + '"');
+  }
+  ok('the motion parts take their words from the markup');
+}
+
 if (browser) {
   // the kit link first, alone (a non-recursive rmdir removes a junction, never what it points at), then the scratch
   try { fs.rmdirSync(path.join(TMP, 'assets')); } catch { try { fs.unlinkSync(path.join(TMP, 'assets')); } catch { /* gone */ } }
