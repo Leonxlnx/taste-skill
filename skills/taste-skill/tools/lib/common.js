@@ -53,6 +53,10 @@ export function bandAction(zone, pairs) {
   const [fill, label] = ok[ok.length - 1];
   return {fill, label, ratio: Math.min(...zone.map(c => contrast(fill, c)))};
 }
+// the secondary on the band: no fill, label and outline in the band's ink, measured against every colour of the zone
+export function bandSecondary(zone, ink) {
+  return {label: ink, ratio: Math.min(...zone.map(c => contrast(ink, c)))};
+}
 export function bandCss(pair) {
   return '  --gradient-action: ' + pair.fill + ';\n  --gradient-action-ink: ' + pair.label + ';\n';
 }

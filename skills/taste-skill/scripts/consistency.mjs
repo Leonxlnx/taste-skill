@@ -5113,7 +5113,7 @@ function lib(itemContext) {
     for (const d of el.querySelectorAll('*')) if (ownText(d) && shown(d)) fs = Math.max(fs, parseFloat(CS(d).fontSize) || 0);
     // the ground it sits on (a button on a brand band is the page's button inverted: same-action reads the pair as one action)
     let bdHex = null; if (fill && !fill.gradient) { try { const b0 = backdrop(el); if (b0 && b0.a >= 0.5) bdHex = hex(b0); } catch {} }
-    return { shape, slant, fill: fill ? (fill.gradient ? 'gradient' : hex(fill)) : null, stroke: stroke ? hex(stroke) : null, bd: bdHex, text: txt.slice(0, 40), h: Math.round(h), fs: fs || parseFloat(c.fontSize) || 16, real: !!real };
+    return { shape, slant, fill: fill ? (fill.gradient ? 'gradient' : hex(fill)) : null, stroke: stroke ? hex(stroke) : null, ink: hex(rgba(c.color)), bd: bdHex, text: txt.slice(0, 40), h: Math.round(h), fs: fs || parseFloat(c.fontSize) || 16, real: !!real };
   }
 
   function sectionsList() {
@@ -9600,7 +9600,7 @@ const FIX = {
   'fade-cut': 'fit the mock\'s rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased',
   'photo-weight': 'give each photograph srcset and sizes (an 800px and a 1600px file), or a smaller file',
   'copy-length': 'cut the heading to one short line (2 to 12 words) and move the rest into the text under it',
-  'button-contrast': 'give the button a fill that stands at least 1.5:1 off what is around it (3:1 on a gradient band: the pair the gradient tool writes, --gradient-action), or an outline in the ink',
+  'button-contrast': 'give the button a fill that stands at least 1.5:1 off what is around it (3:1 on a gradient band: the pair the gradient tool writes, --gradient-action), or an outline in the ink; a button with no fill on a gradient band takes the ink of the band for its label and outline (4.5:1 against the band)',
   'photo-repeat': 'show each photograph once',
   'same-object': 'give each section its own kind of visual: the world, the crew, the product in use, its parts, a diagram, a type moment; the object whole in three sections at most',
   'progress-bar': 'show the figure in words or as a number ("2 of 5 done"), not as a bar that fills',
@@ -10787,6 +10787,23 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
             // a primary or lone button lost in its ground FAILs; the tonal secondary beside a primary (the kit's
             // pill and tonal looks: 8% ink on the ground) WARNs, its label still reads
             if (kk < 1.3) F.push({ check: 'button-contrast', sev: /\bbtn--(secondary|ghost|tertiary)\b/.test(b.sel) ? 'WARN' : 'FAIL', id: b.id, sel: b.sel, text: b.text, stop: k, rects: [b.rect], msg: `the button "${b.text.slice(0, 30)}" (${b.fill}) stands only ${kk.toFixed(2)}:1 off the ground around it: it reads as part of the ground, or as switched off` });
+          });
+        } }
+      // a button with no fill on a gradient band (the kit's secondary there: label and outline in the band's ink): its
+      // label holds 4.5:1 against the band's own pixels round it, each side's worst tenth, the median side
+      { const bo = m.buttons.filter((b) => !b.mock && b.real && b.band && !b.fill && b.ink && !btnSeen.has('o' + b.id) && b.rect.top >= 10 && b.rect.top + b.rect.height <= vh - 10 && b.rect.left >= 10 && b.rect.left + b.rect.width <= vw - 10);
+        if (bo.length) {
+          await helper.eval(`window.__h.use("btn", ${JSON.stringify(shots[k])})`);
+          const rgbOf = (f) => ({ r: parseInt(f.slice(1, 3), 16), g: parseInt(f.slice(3, 5), 16), b: parseInt(f.slice(5, 7), 16), a: 1 });
+          const items = bo.flatMap((b, i) => { const q = b.rect; return [{ left: q.left - 10, top: q.top - 10, width: q.width + 20, height: 9 }, { left: q.left - 10, top: q.top + q.height + 1, width: q.width + 20, height: 9 }, { left: q.left - 10, top: q.top, width: 9, height: q.height }, { left: q.left + q.width + 1, top: q.top, width: 9, height: q.height }].map((rect) => ({ rect, color: rgbOf(b.ink), i })); });
+          const st = (await safe('button-contrast', () => helper.eval(`window.__h.stats("btn", ${JSON.stringify(items.map(({ rect, color }) => ({ rect, color })))})`))) || [];
+          bo.forEach((b, i) => {
+            btnSeen.add('o' + b.id);
+            const ps = st.filter((x, j) => x && items[j].i === i).map((x) => x.p10).sort((p, q) => p - q);
+            if (ps.length < 3) return;
+            const kb = ps.length === 4 ? (ps[1] + ps[2]) / 2 : ps[1];
+            if (process.env.CC_DEBUG_BUSY) console.error(`  [btn band outline ${width} stop ${k}] ${b.ink} sides p10 ${ps.map((v) => v.toFixed(2)).join(' ')} median ${kb.toFixed(2)} "${b.text.slice(0, 30)}"`);
+            if (kb < 4.5) F.push({ check: 'button-contrast', sev: /\bbtn--(secondary|ghost|tertiary)\b/.test(b.sel) ? 'WARN' : 'FAIL', id: b.id, sel: b.sel, text: b.text, stop: k, rects: [b.rect], msg: `the button "${b.text.slice(0, 30)}" has no fill on a gradient band and its label (${b.ink}) reads only ${kb.toFixed(2)}:1 against the band's pixels round it at their worst tenth (needs 4.5:1): give its label and outline the band's ink (the gradient tool's --gradient-ink, as the kit's secondary takes it on .ts-gradient)` });
           });
         } }
       // buttons: the page's family, and what one screen shows together (judged at the end, against the family)

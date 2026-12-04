@@ -782,6 +782,7 @@
         }
         #main #proof .stage > svg {
           height: auto;
+          aspect-ratio: 16 / 9;
         }
         #main #proof .stage {
           min-height: 0;
@@ -880,7 +881,7 @@
                 <rect width="640" height="350" fill="var(--surface)" />
                 <!-- the meter lies on the table: a wide soft shadow and a tight dark one where it meets the ground, drawn first
                      (references/craft.md, Grounded shadow) -->
-                <defs><filter id="op-soft" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="8"/></filter><filter id="op-tight" x="-20%" y="-300%" width="140%" height="700%"><feGaussianBlur stdDeviation="3.5"/></filter></defs>
+                <defs><linearGradient id="sm-shell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d4e47"/><stop offset=".45" stop-color="#26332f"/><stop offset="1" stop-color="#161f1b"/></linearGradient><linearGradient id="sm-face" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#42544c"/><stop offset=".5" stop-color="#35443e"/><stop offset="1" stop-color="#2a3732"/></linearGradient><linearGradient id="sm-ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1512"/><stop offset=".55" stop-color="#18241f"/><stop offset="1" stop-color="#32423a"/></linearGradient><radialGradient id="sm-dial" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#586b61"/><stop offset=".6" stop-color="#44544c"/><stop offset="1" stop-color="#33423b"/></radialGradient><linearGradient id="sm-lcd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#aeb890"/><stop offset=".16" stop-color="#cbd4ad"/><stop offset="1" stop-color="#d6ddbc"/></linearGradient><linearGradient id="sm-dome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fafaee"/><stop offset=".55" stop-color="#e2e3cf"/><stop offset="1" stop-color="#b7bca4"/></linearGradient><radialGradient id="sm-hub" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#465a4f"/><stop offset="1" stop-color="#1b2721"/></radialGradient><linearGradient id="sm-rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient><g id="sm-finish"><rect x="146.700" y="74.700" width="346.600" height="206.600" rx="23.300" fill="none" stroke="url(#sm-rim)" stroke-width="1.400"/><path d="M158.600 250V102a17.400 17.400 0 0 1 17.400 -17.400H464" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="1.200"/><path d="M481.400 102V250a17.400 17.400 0 0 1 -17.400 17.400H176" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1.200"/></g><g id="sm-glass"><rect x="181" y="109" width="113" height="6" rx="3" fill="#1b2420" fill-opacity=".14"/><path d="M256 109H290q4 0 4 4V138Z" fill="#fff" fill-opacity=".22"/><rect x="181.500" y="109.500" width="112" height="52" rx="3.500" fill="none" stroke="#1b2420" stroke-opacity=".45" stroke-width="1"/><circle cx="390" cy="177" r="70.300" fill="none" stroke="url(#sm-rim)" stroke-width="1.400"/><circle cx="390" cy="177" r="60.500" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="1.200"/><path d="M343 148A56 56 0 0 1 412 125.500A74 74 0 0 0 343 148Z" fill="#fff" fill-opacity=".13"/><circle cx="386" cy="173" r="4.500" fill="#fff" fill-opacity=".22"/></g><filter id="op-soft" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="8"/></filter><filter id="op-tight" x="-20%" y="-300%" width="140%" height="700%"><feGaussianBlur stdDeviation="3.5"/></filter></defs>
                 <g transform="rotate(-8 320 175)"><ellipse cx="326" cy="290" rx="186" ry="13" fill="#1b2420" opacity=".24" filter="url(#op-soft)"/>
                 <ellipse cx="322" cy="284" rx="170" ry="5" fill="#1b2420" opacity=".4" filter="url(#op-tight)"/></g>
                 <g transform="rotate(-8 320 175)">
@@ -890,7 +891,7 @@
                     width="348"
                     height="208"
                     rx="24"
-                    fill="#26332f"
+                    fill="url(#sm-shell)"
                   />
                   <rect
                     x="158"
@@ -898,13 +899,13 @@
                     width="324"
                     height="184"
                     rx="18"
-                    fill="#35443e"
-                  />
+                    fill="url(#sm-face)"
+                  /><use href="#sm-finish"/>
                   <g transform="translate(169 98)"><circle r="2.8" fill="#19241f"/><path d="M-1.5 1.5l3-3" stroke="#afb5a7" stroke-width=".65"/></g>
 <g transform="translate(469 98)"><circle r="2.8" fill="#19241f"/><path d="M-1.5 1.5l3-3" stroke="#afb5a7" stroke-width=".65"/></g>
 <g transform="translate(169 255)"><circle r="2.8" fill="#19241f"/><path d="M-1.5 1.5l3-3" stroke="#afb5a7" stroke-width=".65"/></g>
 <g transform="translate(469 255)"><circle r="2.8" fill="#19241f"/><path d="M-1.5 1.5l3-3" stroke="#afb5a7" stroke-width=".65"/></g>
-<path d="M185 74q0-30 28-30t28 30" fill="#e2e3cf" />
+<path d="M185 74q0-30 28-30t28 30" fill="url(#sm-dome)" />
                   <path
                     d="M189 73q0-22 24-24"
                     fill="none"
@@ -917,7 +918,7 @@
                     width="113"
                     height="53"
                     rx="4"
-                    fill="#cbd4ad"
+                    fill="url(#sm-lcd)"
                   />
                   <text
                     x="194"
@@ -928,8 +929,8 @@
                   >
                     f / 5.6
                   </text>
-                  <circle cx="390" cy="177" r="71" fill="#18241f" />
-                  <circle cx="390" cy="177" r="60" fill="#44544c" />
+                  <circle cx="390" cy="177" r="71" fill="url(#sm-ring)" />
+                  <circle cx="390" cy="177" r="60" fill="url(#sm-dial)" />
                   <g stroke="#d7dec9">
                     <path transform="rotate(0 390 177)" d="M390 121v9" />
                     <path transform="rotate(10 390 177)" d="M390 121v4" />
@@ -994,8 +995,8 @@
                     <circle cx="173" cy="93" r="2.5" />
                     <circle cx="465" cy="253" r="2.5" />
                   </g>
-                  <circle cx="390" cy="177" r="13" fill="#293a31" />
-                  <g fill="#c8d7c2" font-family="sans-serif" font-size="12">
+                  <circle cx="390" cy="177" r="13" fill="url(#sm-hub)" />
+                  <use href="#sm-glass"/><g fill="#c8d7c2" font-family="sans-serif" font-size="12">
                     <text x="180" y="184">ISO 100</text>
                     <text x="180" y="202">1/125 s</text>
                   </g>
@@ -1050,7 +1051,7 @@
                   width="348"
                   height="208"
                   rx="24"
-                  fill="#26332f"
+                  fill="url(#sm-shell)"
                 />
                 <rect
                   x="158"
@@ -1058,9 +1059,9 @@
                   width="324"
                   height="184"
                   rx="18"
-                  fill="#35443e"
-                />
-                <path d="M185 74q0-30 28-30t28 30" fill="#e2e3cf" />
+                  fill="url(#sm-face)"
+                /><use href="#sm-finish"/>
+                <path d="M185 74q0-30 28-30t28 30" fill="url(#sm-dome)" />
                 <path
                   d="M189 73q0-22 24-24"
                   fill="none"
@@ -1073,7 +1074,7 @@
                   width="113"
                   height="53"
                   rx="4"
-                  fill="#cbd4ad"
+                  fill="url(#sm-lcd)"
                 />
                 <text
                   x="194"
@@ -1084,8 +1085,8 @@
                 >
                   f / 5.6
                 </text>
-                <circle cx="390" cy="177" r="71" fill="#18241f" />
-                <circle cx="390" cy="177" r="60" fill="#44544c" />
+                <circle cx="390" cy="177" r="71" fill="url(#sm-ring)" />
+                <circle cx="390" cy="177" r="60" fill="url(#sm-dial)" />
                 <g stroke="#d7dec9">
                   <path transform="rotate(0 390 177)" d="M390 121v9" />
                   <path transform="rotate(10 390 177)" d="M390 121v4" />
@@ -1150,8 +1151,8 @@
                   <circle cx="173" cy="93" r="2.5" />
                   <circle cx="465" cy="253" r="2.5" />
                 </g>
-                <circle cx="390" cy="177" r="13" fill="#293a31" />
-                <g fill="#c8d7c2" font-family="sans-serif" font-size="12">
+                <circle cx="390" cy="177" r="13" fill="url(#sm-hub)" />
+                <use href="#sm-glass"/><g fill="#c8d7c2" font-family="sans-serif" font-size="12">
                   <text x="180" y="184">ISO 100</text>
                   <text x="180" y="202">1/125 s</text>
                 </g>
@@ -1299,7 +1300,7 @@
                     width="348"
                     height="208"
                     rx="24"
-                    fill="#26332f"
+                    fill="url(#sm-shell)"
                   />
                   <rect
                     x="158"
@@ -1307,9 +1308,9 @@
                     width="324"
                     height="184"
                     rx="18"
-                    fill="#35443e"
-                  />
-                  <path d="M185 74q0-30 28-30t28 30" fill="#e2e3cf" />
+                    fill="url(#sm-face)"
+                  /><use href="#sm-finish"/>
+                  <path d="M185 74q0-30 28-30t28 30" fill="url(#sm-dome)" />
                   <path
                     d="M189 73q0-22 24-24"
                     fill="none"
@@ -1322,7 +1323,7 @@
                     width="113"
                     height="53"
                     rx="4"
-                    fill="#cbd4ad"
+                    fill="url(#sm-lcd)"
                   />
                   <text
                     x="194"
@@ -1333,8 +1334,8 @@
                   >
                     f / 5.6
                   </text>
-                  <circle cx="390" cy="177" r="71" fill="#18241f" />
-                  <circle cx="390" cy="177" r="60" fill="#44544c" />
+                  <circle cx="390" cy="177" r="71" fill="url(#sm-ring)" />
+                  <circle cx="390" cy="177" r="60" fill="url(#sm-dial)" />
                   <g stroke="#d7dec9">
                     <path transform="rotate(0 390 177)" d="M390 121v9" />
                     <path transform="rotate(10 390 177)" d="M390 121v4" />
@@ -1399,8 +1400,8 @@
                     <circle cx="173" cy="93" r="2.5" />
                     <circle cx="465" cy="253" r="2.5" />
                   </g>
-                  <circle cx="390" cy="177" r="13" fill="#293a31" />
-                  <g fill="#c8d7c2" font-family="sans-serif" font-size="12">
+                  <circle cx="390" cy="177" r="13" fill="url(#sm-hub)" />
+                  <use href="#sm-glass"/><g fill="#c8d7c2" font-family="sans-serif" font-size="12">
                     <text x="180" y="184">ISO 100</text>
                     <text x="180" y="202">1/125 s</text>
                   </g>
@@ -1432,7 +1433,7 @@
                     width="348"
                     height="208"
                     rx="24"
-                    fill="#26332f"
+                    fill="url(#sm-shell)"
                   />
                   <rect
                     x="158"
@@ -1440,9 +1441,9 @@
                     width="324"
                     height="184"
                     rx="18"
-                    fill="#35443e"
-                  />
-                  <path d="M185 74q0-30 28-30t28 30" fill="#e2e3cf" />
+                    fill="url(#sm-face)"
+                  /><use href="#sm-finish"/>
+                  <path d="M185 74q0-30 28-30t28 30" fill="url(#sm-dome)" />
                   <path
                     d="M189 73q0-22 24-24"
                     fill="none"
@@ -1455,7 +1456,7 @@
                     width="113"
                     height="53"
                     rx="4"
-                    fill="#cbd4ad"
+                    fill="url(#sm-lcd)"
                   />
                   <text
                     x="194"
@@ -1466,8 +1467,8 @@
                   >
                     f / 5.6
                   </text>
-                  <circle cx="390" cy="177" r="71" fill="#18241f" />
-                  <circle cx="390" cy="177" r="60" fill="#44544c" />
+                  <circle cx="390" cy="177" r="71" fill="url(#sm-ring)" />
+                  <circle cx="390" cy="177" r="60" fill="url(#sm-dial)" />
                   <g stroke="#d7dec9">
                     <path transform="rotate(0 390 177)" d="M390 121v9" />
                     <path transform="rotate(10 390 177)" d="M390 121v4" />
@@ -1532,8 +1533,8 @@
                     <circle cx="173" cy="93" r="2.5" />
                     <circle cx="465" cy="253" r="2.5" />
                   </g>
-                  <circle cx="390" cy="177" r="13" fill="#293a31" />
-                  <g fill="#c8d7c2" font-family="sans-serif" font-size="12">
+                  <circle cx="390" cy="177" r="13" fill="url(#sm-hub)" />
+                  <use href="#sm-glass"/><g fill="#c8d7c2" font-family="sans-serif" font-size="12">
                     <text x="180" y="184">ISO 100</text>
                     <text x="180" y="202">1/125 s</text>
                   </g>
@@ -1567,7 +1568,7 @@
                     width="348"
                     height="208"
                     rx="24"
-                    fill="#26332f"
+                    fill="url(#sm-shell)"
                   />
                   <rect
                     x="158"
@@ -1575,9 +1576,9 @@
                     width="324"
                     height="184"
                     rx="18"
-                    fill="#35443e"
-                  />
-                  <path d="M185 74q0-30 28-30t28 30" fill="#e2e3cf" />
+                    fill="url(#sm-face)"
+                  /><use href="#sm-finish"/>
+                  <path d="M185 74q0-30 28-30t28 30" fill="url(#sm-dome)" />
                   <path
                     d="M189 73q0-22 24-24"
                     fill="none"
@@ -1590,7 +1591,7 @@
                     width="113"
                     height="53"
                     rx="4"
-                    fill="#cbd4ad"
+                    fill="url(#sm-lcd)"
                   />
                   <text
                     x="194"
@@ -1601,8 +1602,8 @@
                   >
                     f / 5.6
                   </text>
-                  <circle cx="390" cy="177" r="71" fill="#18241f" />
-                  <circle cx="390" cy="177" r="60" fill="#44544c" />
+                  <circle cx="390" cy="177" r="71" fill="url(#sm-ring)" />
+                  <circle cx="390" cy="177" r="60" fill="url(#sm-dial)" />
                   <g stroke="#d7dec9">
                     <path transform="rotate(0 390 177)" d="M390 121v9" />
                     <path transform="rotate(10 390 177)" d="M390 121v4" />
@@ -1667,8 +1668,8 @@
                     <circle cx="173" cy="93" r="2.5" />
                     <circle cx="465" cy="253" r="2.5" />
                   </g>
-                  <circle cx="390" cy="177" r="13" fill="#293a31" />
-                  <g fill="#c8d7c2" font-family="sans-serif" font-size="12">
+                  <circle cx="390" cy="177" r="13" fill="url(#sm-hub)" />
+                  <use href="#sm-glass"/><g fill="#c8d7c2" font-family="sans-serif" font-size="12">
                     <text x="180" y="184">ISO 100</text>
                     <text x="180" y="202">1/125 s</text>
                   </g>
@@ -1806,21 +1807,104 @@
             </p>
             <div class="stage">
               <svg
-                viewBox="0 0 360 92"
+                viewBox="0 40 600 240"
+                preserveAspectRatio="xMidYMid slice"
                 aria-label="Side profile of the meter showing the diffuser, case seam and 19 millimetre depth"
                 role="img"
               >
-                <path d="M19 43h223q6 0 6 6v19H14V48q0-5 5-5Z" fill="#354943" />
-                <path d="M18 58h225" stroke="#79887a" fill="none"/><g stroke="#1c2921" stroke-width="1.4"><path d="M206 45v9m3-9v9m3-9v9m3-9v9m3-9v9m3-9v9m3-9v9"/></g>
-                <path d="M39 43v-3q0-5 10-5t10 5v3" fill="#a5b1a6" />
-                <path
-                  d="M262 43h13m-6 0v25m-7 0h13"
-                  fill="none"
-                  stroke="currentColor"
-                />
-                <text x="284" y="60" font-size="16" fill="currentColor">
-                  19 mm
-                </text>
+                <!-- light from the upper left. Back to front: wall, table, shadows, the film, the strap, the meter, the measures -->
+                <defs>
+                  <linearGradient id="ms-wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9eee6"/><stop offset="1" stop-color="#d3dbd0"/></linearGradient>
+                  <linearGradient id="ms-table" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3cdc0"/><stop offset="1" stop-color="#aebbac"/></linearGradient>
+                  <!-- the case: tones across its short side -->
+                  <linearGradient id="ms-top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d7067"/><stop offset=".25" stop-color="#43554d"/><stop offset="1" stop-color="#33433c"/></linearGradient>
+                  <linearGradient id="ms-low" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34443d"/><stop offset=".7" stop-color="#25322c"/><stop offset="1" stop-color="#161f1b"/></linearGradient>
+                  <linearGradient id="ms-dome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbfbf2"/><stop offset=".6" stop-color="#e2e3cf"/><stop offset="1" stop-color="#b9bda6"/></linearGradient>
+                  <!-- metal: light and dark bands side by side -->
+                  <linearGradient id="ms-can" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d8582"/><stop offset=".12" stop-color="#eef1ee"/><stop offset=".3" stop-color="#b3bab6"/><stop offset=".55" stop-color="#6e7673"/><stop offset=".62" stop-color="#9aa29e"/><stop offset=".85" stop-color="#565e5b"/><stop offset="1" stop-color="#3b423f"/></linearGradient>
+                  <linearGradient id="ms-cap" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3d4441"/><stop offset=".14" stop-color="#9aa29e"/><stop offset=".4" stop-color="#4c5451"/><stop offset="1" stop-color="#161b19"/></linearGradient>
+                  <linearGradient id="ms-label" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c99a4c"/><stop offset=".14" stop-color="#f3cf8c"/><stop offset=".5" stop-color="#e6ba6d"/><stop offset="1" stop-color="#96702f"/></linearGradient>
+                  <linearGradient id="ms-dial" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a3530"/><stop offset=".3" stop-color="#55655d"/><stop offset="1" stop-color="#121a16"/></linearGradient>
+                  <linearGradient id="ms-film" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a4a33"/><stop offset="1" stop-color="#3a271a"/></linearGradient>
+                  <radialGradient id="ms-glow" cx=".15" cy=".1" r=".75"><stop offset="0" stop-color="#f8faf3" stop-opacity=".9"/><stop offset="1" stop-color="#f8faf3" stop-opacity="0"/></radialGradient>
+                  <filter id="ms-soft" filterUnits="userSpaceOnUse" x="-40" y="-40" width="680" height="360"><feGaussianBlur stdDeviation="10"/></filter>
+                  <filter id="ms-tight" filterUnits="userSpaceOnUse" x="-40" y="-40" width="680" height="360"><feGaussianBlur stdDeviation="2.200"/></filter>
+                </defs>
+                <rect width="600" height="280" fill="url(#ms-wall)"/>
+                <rect width="600" height="280" fill="url(#ms-glow)"/>
+                <rect y="218" width="600" height="62" fill="url(#ms-table)"/>
+                <path d="M0 218.5H600" stroke="#e6ece2" stroke-width="1.200"/>
+                <!-- shadows first: a wide soft one and a tight one, both to the lower right -->
+                <ellipse cx="330" cy="238" rx="152" ry="12" fill="#1c2a24" opacity=".32" filter="url(#ms-soft)"/>
+                <ellipse cx="316" cy="228" rx="124" ry="3.600" fill="#111a16" opacity=".6" filter="url(#ms-tight)"/>
+                <ellipse cx="150" cy="234" rx="52" ry="9" fill="#1c2a24" opacity=".32" filter="url(#ms-soft)"/>
+                <ellipse cx="142" cy="228" rx="38" ry="3.400" fill="#111a16" opacity=".55" filter="url(#ms-tight)"/>
+                <!-- the roll of film: a 35 mm cassette on end, its leader running out of the picture -->
+                <g>
+                  <path d="M104 162C70 166 30 196 -10 192V220C34 222 70 208 104 204Z" fill="url(#ms-film)"/>
+                  <path d="M104 162C70 166 30 196 -10 192" fill="none" stroke="#a37a58" stroke-width="1"/>
+                  <path d="M96 168C66 173 30 201 -10 197" fill="none" stroke="#e9eee6" stroke-width="2.600" stroke-dasharray="3.200 4.200"/>
+                  <rect x="98" y="102" width="12" height="116" rx="2" fill="#1b211e"/>
+                  <rect x="104" y="94" width="72" height="132" rx="3" fill="url(#ms-can)"/>
+                  <rect x="104" y="114" width="72" height="84" fill="url(#ms-label)"/>
+                  <rect x="104" y="114" width="72" height="20" fill="#202c2a" opacity=".88"/>
+                  <g font-family="var(--font-text)" text-anchor="middle"><text x="140" y="128" font-size="9.500" font-weight="700" fill="#f3cf8c" letter-spacing="1.500">135 FILM</text><text x="140" y="170" font-size="27" font-weight="700" fill="#202c2a" letter-spacing="-1">400</text><text x="140" y="186" font-size="8.500" fill="#3b3221">36 exposures</text></g>
+                  <rect x="102" y="90" width="76" height="12" rx="2.500" fill="url(#ms-cap)"/>
+                  <rect x="102" y="216" width="76" height="10" rx="2.500" fill="url(#ms-cap)"/>
+                  <rect x="130" y="80" width="20" height="11" rx="2" fill="url(#ms-cap)"/>
+                  <path d="M104 90.5H176" stroke="#dfe5e0" stroke-opacity=".7" stroke-width="1"/>
+                  <path d="M112.500 104V214" stroke="#fff" stroke-opacity=".55" stroke-width="2.400"/>
+                </g>
+                <!-- the wrist strap lies on the table and leaves the picture -->
+                <g fill="none" stroke-linecap="round">
+                  <path d="M436 196C440 196 436 240 464 245C500 256 550 234 612 256" stroke="#111a16" stroke-opacity=".45" stroke-width="7" filter="url(#ms-tight)" transform="translate(2 4)"/>
+                  <path d="M436 196C440 196 436 240 464 245C500 256 550 234 612 256" stroke="#a9782d" stroke-width="7"/>
+                  <path d="M436 196C440 196 436 240 464 245C500 256 550 234 612 256" stroke="#e6ba6d" stroke-width="4.600"/>
+                  <path d="M436 194.5C440 194.5 436 238.5 464 243.5C500 254.5 550 232.5 612 254.5" stroke="#fbe6bd" stroke-width="1" stroke-dasharray="5 3.500"/>
+                </g>
+                <!-- the meter -->
+                <g>
+                  <!-- the diffuser dome and the dial's ribbed edge break the outline -->
+                  <path d="M208 169v-6q0 -14 17 -14t17 14v6z" fill="url(#ms-dome)"/>
+                  <path d="M212 161q1 -9 11 -10" fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round"/>
+                  <rect x="206" y="165" width="38" height="5" rx="1.500" fill="#1f2a25"/>
+                  <rect x="326" y="161" width="78" height="9" rx="2" fill="url(#ms-dial)"/>
+                  <path d="M329 162v7M332 162v7M335 162v7M338 162v7M341 162v7M344 162v7M347 162v7M350 162v7M353 162v7M356 162v7M359 162v7M362 162v7M365 162v7M368 162v7M371 162v7M374 162v7M377 162v7M380 162v7M383 162v7M386 162v7M389 162v7M392 162v7M395 162v7M398 162v7M401 162v7" stroke="#0e1512" stroke-opacity=".7" stroke-width="1"/>
+                  <path d="M328 161.5H402" stroke="#93a399" stroke-opacity=".8" stroke-width="1"/>
+                  <!-- two shells and the seam between them -->
+                  <path d="M195 168H421Q430 168 430 177V199H186V177Q186 168 195 168Z" fill="url(#ms-top)"/>
+                  <path d="M186 199H430V215Q430 223 422 223H194Q186 223 186 215Z" fill="url(#ms-low)"/>
+                  <path d="M186 199H430" stroke="#0e1512" stroke-width="1.400"/>
+                  <path d="M186 200.5H430" stroke="#7e9086" stroke-opacity=".55" stroke-width=".8"/>
+                  <!-- rim: light on the lit edge, dark on the far one -->
+                  <path d="M186.7 196V177Q186.7 168.7 195 168.7H421" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.300"/>
+                  <path d="M429.3 178V215Q429.3 222.3 422 222.3H194" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="1.300"/>
+                  <!-- parts: a battery door with its coin slot, a slide switch, seven vents, two screws, the mark -->
+                  <rect x="264" y="204" width="56" height="13" rx="3" fill="#1b2520" stroke="#6d8076" stroke-opacity=".5" stroke-width=".8"/>
+                  <circle cx="310" cy="210.5" r="4" fill="#3a4a42"/><path d="M307 210.5h6" stroke="#0e1512" stroke-width="1.300"/>
+                  <rect x="208" y="180" width="30" height="9" rx="4.500" fill="#141c18"/>
+                  <rect x="210" y="181.5" width="13" height="6" rx="3" fill="#e6ba6d"/><path d="M212 182.5h9" stroke="#fbe6bd" stroke-width=".9" stroke-linecap="round"/>
+                  <path d="M358 179v12M363 179v12M368 179v12M373 179v12M378 179v12M383 179v12M388 179v12" stroke="#0e1512" stroke-width="2.200" stroke-linecap="round"/>
+                  <path d="M359 179.5v11M364 179.5v11M369 179.5v11M374 179.5v11M379 179.5v11M384 179.5v11M389 179.5v11" stroke="#7e9086" stroke-opacity=".45" stroke-width=".7"/>
+                  <g fill="#141c18"><circle cx="198" cy="211" r="2.600"/><circle cx="418" cy="211" r="2.600"/></g>
+                  <path d="M196.5 212.5l3 -3M416.5 212.5l3 -3" stroke="#93a399" stroke-width=".7"/>
+                  <text x="256" y="190" font-family="var(--font-text)" font-size="10.500" font-weight="700" letter-spacing="1" fill="#c8d7c2">Stillmeter S1</text>
+                  <!-- the lug for the strap, in steel -->
+                  <rect x="428" y="187" width="10" height="12" rx="3" fill="none" stroke="#c9d0cb" stroke-width="2.600"/>
+                  <path d="M429 188h7" stroke="#fff" stroke-width=".9"/>
+                  <!-- feet -->
+                  <rect x="204" y="223" width="26" height="3" rx="1" fill="#0e1512"/><rect x="386" y="223" width="26" height="3" rx="1" fill="#0e1512"/>
+                </g>
+                <!-- the measures: hairlines with ticks, the figure on the line -->
+                <g fill="none" stroke="#202c2a" stroke-width="1">
+                  <path d="M186 124V138M430 124V156M186 130H278M338 130H430"/>
+                  <path d="M442 168H454M442 223H454M448 168V223" stroke="#30615c"/>
+                  <path d="M186 138V164M430 156V164" stroke-opacity=".35" stroke-dasharray="2 3"/>
+                </g>
+                <g font-family="var(--font-text)" font-weight="700">
+                  <text x="308" y="135" font-size="15" fill="#202c2a" text-anchor="middle">84 mm</text>
+                  <text x="457" y="201" font-size="15" fill="#30615c">19 mm</text>
+                </g>
               </svg>
               <div class="big">84 × 52 mm</div>
               <p>19 mm deep · battery installed</p>

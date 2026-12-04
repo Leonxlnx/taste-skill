@@ -916,6 +916,7 @@
         }
         #main #proof .stage > svg {
           height: auto;
+          aspect-ratio: 1 / 1;
         }
         #main #proof .stage {
           min-height: 0;
@@ -1291,20 +1292,123 @@
             </p>
             <div class="stage">
               <svg
-                viewBox="0 0 360 142"
+                viewBox="0 0 600 336"
+                preserveAspectRatio="xMidYMid slice"
                 role="img"
                 aria-label="Paper cone seated above a brewing cup, with the wetted grounds and the water line marked"
               >
-                <path d="M41 16h111l-43 62H85z" fill="#f8f4e8"/><path d="M64 42q19 3 35 0t33 0l-23 33H86z" fill="#bb926c"/><path d="M75 58q14-3 23 0t24 0l-14 18H87z" fill="#775239"/><path d="M58 88h81v33q0 8-9 8H69q-11 0-11-9z" fill="#c9d9ce"/><path d="M62 91v27q0 6 7 7" fill="none" stroke="#f8f3e6" stroke-width="3"/>
-                <g fill="none" stroke="currentColor" stroke-width="2">
-                  <path
-                    d="M40 16h114l-44 63H85z M48 22l40 50h18l37-50M34 81h128M57 87h83v34q0 9-9 9H68q-11 0-11-9zM142 91h12q16 0 9 14-4 8-19 8M65 60h62"
-                  />
-                  <path d="M91 42h85l18-12h22M100 77h76l18-5h22" />
+                <!-- light from the upper left; every shadow falls to the lower right. Back to front: wall, table, kettle, scale, cup, glass cone, names -->
+                <defs>
+                  <linearGradient id="po-wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7f1e6"/><stop offset="1" stop-color="#e9dfcd"/></linearGradient>
+                  <linearGradient id="po-table" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9c5a4"/><stop offset="1" stop-color="#c7af8a"/></linearGradient>
+                  <linearGradient id="po-cup" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e6efe6"/><stop offset=".3" stop-color="#cddccf"/><stop offset=".75" stop-color="#a9bfae"/><stop offset="1" stop-color="#8aa392"/></linearGradient>
+                  <linearGradient id="po-paper" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fdf9ef"/><stop offset=".6" stop-color="#f1e8d4"/><stop offset="1" stop-color="#dccfb4"/></linearGradient>
+                  <linearGradient id="po-slurry" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c79b6c"/><stop offset="1" stop-color="#8a5c38"/></linearGradient>
+                  <linearGradient id="po-bed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5d3d2a"/><stop offset="1" stop-color="#2c1a11"/></linearGradient>
+                  <linearGradient id="po-glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".2" stop-color="#fff" stop-opacity=".08"/><stop offset=".8" stop-color="#6d6257" stop-opacity=".05"/><stop offset="1" stop-color="#6d6257" stop-opacity=".3"/></linearGradient>
+                  <linearGradient id="po-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f5f5"/><stop offset=".28" stop-color="#c5cacd"/><stop offset=".34" stop-color="#7d848a"/><stop offset=".62" stop-color="#aab0b5"/><stop offset=".7" stop-color="#e6e9ea"/><stop offset="1" stop-color="#6c7379"/></linearGradient>
+                  <linearGradient id="po-scale" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b5148"/><stop offset=".2" stop-color="#3d352e"/><stop offset="1" stop-color="#28221d"/></linearGradient>
+                  <linearGradient id="po-bag" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfb088"/><stop offset=".5" stop-color="#b8976c"/><stop offset="1" stop-color="#96774f"/></linearGradient>
+                  <radialGradient id="po-glow" cx=".15" cy=".1" r=".75"><stop offset="0" stop-color="#fffaf0" stop-opacity=".9"/><stop offset="1" stop-color="#fffaf0" stop-opacity="0"/></radialGradient>
+                  <filter id="po-soft" filterUnits="userSpaceOnUse" x="-40" y="-40" width="680" height="416"><feGaussianBlur stdDeviation="11"/></filter>
+                  <filter id="po-tight" filterUnits="userSpaceOnUse" x="-40" y="-40" width="680" height="416"><feGaussianBlur stdDeviation="2.400"/></filter>
+                  <filter id="po-steam" filterUnits="userSpaceOnUse" x="-40" y="-40" width="680" height="416"><feGaussianBlur stdDeviation="3.200"/></filter>
+                  <clipPath id="po-in"><path d="M188 70H342L277 168H253Z"/></clipPath>
+                </defs>
+                <rect width="600" height="336" fill="url(#po-wall)"/>
+                <rect width="600" height="336" fill="url(#po-glow)"/>
+                <!-- the table: its far edge is a light line -->
+                <rect y="262" width="600" height="74" fill="url(#po-table)"/>
+                <path d="M0 262.500H600" stroke="#f2e6cf" stroke-width="1.200"/>
+                <path d="M0 290h600M0 316h600" stroke="#b79d76" stroke-opacity=".35" stroke-width=".8"/>
+                <!-- the kettle comes in from the left and leaves the picture: steel in bands -->
+                <g>
+                  <g transform="rotate(14 40 160)"><path d="M-60 222L-40 118Q-36 100 -16 100H62Q80 100 84 118L104 222Q106 234 92 234H-48Q-62 234 -60 222Z" fill="url(#po-steel)"/><path d="M-58 220H102" stroke="#4d5359" stroke-opacity=".7" stroke-width="1.200"/><path d="M-36 110Q-34 101 -16 101H62" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.200"/><rect x="-10" y="90" width="66" height="11" rx="4" fill="#3c4247"/><rect x="14" y="78" width="18" height="13" rx="5" fill="#2b2f33"/><path d="M-6 92.500H52" stroke="#8d949a" stroke-width="1"/></g>
+                  <path d="M86 150C130 150 150 96 176 62C198 34 240 26 262 44" fill="none" stroke="#5f666c" stroke-width="13" stroke-linecap="round"/>
+                  <path d="M86 150C130 150 150 96 176 62C198 34 240 26 262 44" fill="none" stroke="#b4babf" stroke-width="10" stroke-linecap="round"/>
+                  <path d="M86 147C130 147 148 94 174 60C196 32 238 23 259 40" fill="none" stroke="#f6f7f7" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M88 153.500C132 153.500 153 99 179 65" fill="none" stroke="#4d5359" stroke-opacity=".6" stroke-width="1.500"/>
+                  <ellipse cx="263" cy="45" rx="5" ry="3" fill="#3c4247" transform="rotate(38 263 45)"/>
                 </g>
-                <g fill="currentColor" font-size="14">
-                  <text x="225" y="34">Water line</text>
-                  <text x="225" y="77">Ground coffee</text>
+                <!-- the water: a thin stream with a light core -->
+                <path d="M264 47C265 70 264.500 90 264.500 106" fill="none" stroke="#9cc7d1" stroke-width="3.400" stroke-linecap="round"/>
+                <path d="M263.800 49C264.800 70 264.200 90 264.200 104" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="1"/>
+                <!-- shadows on the table, drawn before the things -->
+                <ellipse cx="300" cy="286" rx="150" ry="13" fill="#4a3620" opacity=".28" filter="url(#po-soft)"/>
+                <ellipse cx="282" cy="279" rx="100" ry="4.500" fill="#3a2a18" opacity=".5" filter="url(#po-tight)"/>
+                <ellipse cx="560" cy="282" rx="70" ry="7" fill="#3a2a18" opacity=".4" filter="url(#po-tight)"/>
+                <!-- the bag of coffee on the right, cut by the frame, and four beans -->
+                <g>
+                  <path d="M512 150L604 144V276H508Z" fill="url(#po-bag)"/>
+                  <path d="M512 150L604 144V158L511 164Z" fill="#8f7049"/>
+                  <path d="M512 150L604 144" stroke="#e6cfa9" stroke-width="1.200"/>
+                  <rect x="528" y="186" width="80" height="54" fill="#f7f1e6"/>
+                  <path d="M528 186h80" stroke="#fff" stroke-width="1"/>
+                  <g font-family="var(--font-text)" fill="#352c23"><text x="538" y="208" font-size="11" font-weight="700">Birchroom</text><text x="538" y="222" font-size="8.500" fill="#6b5f52">Filter roast</text><text x="538" y="233" font-size="8.500" fill="#6b5f52">250 g</text></g>
+                </g>
+                <g transform="translate(458 275) rotate(-20)"><ellipse rx="6.500" ry="4.400" fill="#4a2f20"/><ellipse cx="-1" cy="-1.200" rx="4.500" ry="2.200" fill="#6b4630" opacity=".7"/><path d="M-5.500 0q5.500 -2.500 11 0" fill="none" stroke="#24150d" stroke-width="1"/></g><g transform="translate(474 280) rotate(30)"><ellipse rx="6.500" ry="4.400" fill="#4a2f20"/><ellipse cx="-1" cy="-1.200" rx="4.500" ry="2.200" fill="#6b4630" opacity=".7"/><path d="M-5.500 0q5.500 -2.500 11 0" fill="none" stroke="#24150d" stroke-width="1"/></g><g transform="translate(489 273) rotate(75)"><ellipse rx="6.500" ry="4.400" fill="#4a2f20"/><ellipse cx="-1" cy="-1.200" rx="4.500" ry="2.200" fill="#6b4630" opacity=".7"/><path d="M-5.500 0q5.500 -2.500 11 0" fill="none" stroke="#24150d" stroke-width="1"/></g><g transform="translate(446 284) rotate(10)"><ellipse rx="6.500" ry="4.400" fill="#4a2f20"/><ellipse cx="-1" cy="-1.200" rx="4.500" ry="2.200" fill="#6b4630" opacity=".7"/><path d="M-5.500 0q5.500 -2.500 11 0" fill="none" stroke="#24150d" stroke-width="1"/></g>
+                <!-- the scale under the cup, with its reading -->
+                <g>
+                  <rect x="172" y="252" width="196" height="24" rx="5" fill="url(#po-scale)"/>
+                  <path d="M177 252.800H363" stroke="#8d8174" stroke-width="1.200" stroke-linecap="round"/>
+                  <rect x="186" y="258" width="62" height="13" rx="2.500" fill="#12100e"/>
+                  <text x="242" y="268" font-family="var(--font-text)" font-size="9.500" font-weight="700" fill="#ffd9a3" text-anchor="end">250 g</text>
+                  <text x="192" y="268" font-family="var(--font-text)" font-size="8" fill="#b79f80">0:30</text>
+                  <circle cx="346" cy="264.500" r="3.200" fill="#5b5148"/><circle cx="334" cy="264.500" r="3.200" fill="#5b5148"/>
+                  <path d="M186 276v2.500h14v-2.500M340 276v2.500h14v-2.500" fill="#1d1814"/>
+                </g>
+                <!-- the cup: the tones run across its round side; the handle a step darker -->
+                <g>
+                  <path d="M318 196C352 192 356 214 350 226C344 238 330 240 316 240" fill="none" stroke="#7f9887" stroke-width="10" stroke-linecap="round"/>
+                  <path d="M318 194.500C350 191 353 213 348 224" fill="none" stroke="#c9d9ce" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M212 182H318L314 238Q312 252 296 252H234Q218 252 216 238Z" fill="url(#po-cup)"/>
+                  <path d="M222 190L225 236Q226 244 233 246" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M212 182H318" stroke="#f3f8f2" stroke-width="1.500"/>
+                  <path d="M312 190L309 238Q307 249 296 251" fill="none" stroke="#5d7566" stroke-opacity=".5" stroke-width="1.500"/>
+                </g>
+                <!-- the paper cone and what is in it -->
+                <g>
+                  <path d="M186 66H344L277 168H253Z" fill="url(#po-paper)"/>
+                  <g clip-path="url(#po-in)">
+                    <rect x="180" y="104" width="170" height="70" fill="#8a5c38" opacity=".28"/>
+                    <rect x="200" y="104" width="130" height="30" fill="url(#po-slurry)"/>
+                    <path d="M200 104H330V110Q296 114 265 110T200 110Z" fill="#e3c39a"/>
+                    <g fill="#f4e3c8"><circle cx="259.6" cy="105" r=".8"/><circle cx="301.5" cy="105.2" r=".9"/><circle cx="261.8" cy="107.6" r=".9"/><circle cx="236.9" cy="106.4" r="1.1"/><circle cx="253" cy="105.7" r="1"/><circle cx="253.7" cy="109.1" r=".6"/><circle cx="288.6" cy="106.1" r="1"/><circle cx="262.9" cy="107.8" r=".7"/><circle cx="294.5" cy="106.5" r=".5"/><circle cx="272.6" cy="106" r="1.1"/><circle cx="253.2" cy="105.1" r="1.3"/><circle cx="225.5" cy="107.6" r="1"/><circle cx="247.9" cy="109.8" r="1.3"/><circle cx="287.1" cy="105.1" r="1.2"/><circle cx="244.7" cy="109.7" r=".7"/><circle cx="308.1" cy="109" r="1.2"/><circle cx="293.5" cy="110" r=".9"/><circle cx="276.5" cy="106.3" r=".5"/><circle cx="296.6" cy="109.8" r=".8"/><circle cx="217.2" cy="109.4" r="1.1"/><circle cx="269.7" cy="109.8" r="1.1"/><circle cx="299.7" cy="107.5" r=".9"/><circle cx="312.5" cy="109.6" r=".9"/><circle cx="265.7" cy="109.1" r=".7"/><circle cx="219.6" cy="105.2" r="1.2"/><circle cx="250" cy="105.5" r="1"/></g>
+                    <path d="M210 134Q264 124 320 134V172H210Z" fill="url(#po-bed)"/>
+                    <g fill="#8a6247" opacity=".8"><circle cx="263.7" cy="146.5" r=".6"/><circle cx="249.9" cy="146.6" r="1"/><circle cx="282" cy="151.4" r=".6"/><circle cx="276.9" cy="163.4" r="1.2"/><circle cx="259.9" cy="151.8" r="1.3"/><circle cx="265.1" cy="154.1" r=".8"/><circle cx="255.1" cy="150.9" r="1.4"/><circle cx="281.1" cy="151.9" r=".6"/><circle cx="290.2" cy="140.5" r="1.1"/><circle cx="281.2" cy="144.1" r=".8"/><circle cx="264.5" cy="160.6" r="1"/><circle cx="244.3" cy="142.5" r="1.2"/><circle cx="258.3" cy="160.5" r="1.2"/><circle cx="282.3" cy="145.5" r=".9"/><circle cx="236" cy="136" r=".5"/><circle cx="256.9" cy="151.6" r="1.2"/><circle cx="271.8" cy="144.9" r="1.4"/><circle cx="275.8" cy="149.8" r=".7"/><circle cx="264.8" cy="154.3" r=".7"/><circle cx="264.9" cy="143.4" r="1.1"/><circle cx="256.4" cy="148.9" r=".9"/><circle cx="249.1" cy="150.3" r="1.1"/><circle cx="264.9" cy="158.9" r="1"/><circle cx="279.4" cy="142" r=".8"/><circle cx="269.1" cy="138.9" r=".8"/><circle cx="265.6" cy="141.5" r="1.3"/><circle cx="249.6" cy="147" r="1.3"/><circle cx="271.7" cy="159.3" r=".7"/><circle cx="251.8" cy="143.9" r=".8"/><circle cx="270" cy="161.7" r="1"/><circle cx="265.6" cy="147.8" r=".9"/><circle cx="249" cy="156.8" r="1.2"/><circle cx="249.9" cy="157.9" r="1.2"/><circle cx="269.9" cy="149.6" r=".5"/><circle cx="278.8" cy="159.7" r="1.3"/><circle cx="248" cy="143" r=".8"/><circle cx="286.3" cy="149.3" r="1.2"/><circle cx="251.4" cy="149.1" r="1"/><circle cx="283.7" cy="152.9" r=".8"/><circle cx="263" cy="138.4" r="1.4"/><circle cx="252.4" cy="159.3" r="1"/><circle cx="277" cy="156.3" r=".9"/><circle cx="250.1" cy="146.2" r="1.3"/><circle cx="252" cy="154.4" r="1"/></g>
+                    <ellipse cx="264.500" cy="106" rx="9" ry="2.200" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1"/>
+                  </g>
+                  <path d="M186 66H344" stroke="#fff" stroke-width="1.500"/>
+                </g>
+                <!-- the glass cone over it: an edge, a rim, one sheen and its echo -->
+                <g>
+                  <path d="M178 76H352L283 174H247Z" fill="url(#po-glass)"/>
+                  <path d="M178 76L247 174M352 76L283 174" fill="none" stroke="#352c23" stroke-opacity=".4" stroke-width="1.200"/>
+                  <rect x="174" y="72" width="182" height="7" rx="3.500" fill="#fff" fill-opacity=".5" stroke="#352c23" stroke-opacity=".35" stroke-width="1"/>
+                  <path d="M178 74.500H300" stroke="#fff" stroke-width="1.300" stroke-linecap="round"/>
+                  <path d="M194 86L236 146L242 146L204 86Z" fill="#fff" opacity=".55"/>
+                  <path d="M330 92L318 110" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>
+                                    <!-- its foot on the cup -->
+                  <rect x="198" y="174" width="134" height="8" rx="4" fill="#f4f1ea" fill-opacity=".85" stroke="#352c23" stroke-opacity=".35" stroke-width="1"/>
+                  <path d="M203 176H300" stroke="#fff" stroke-width="1.300" stroke-linecap="round"/>
+                </g>
+                <!-- steam, soft -->
+                <g fill="none" stroke="#fff" stroke-linecap="round" filter="url(#po-steam)" opacity=".8">
+                  <path d="M300 62C292 46 310 38 302 20C298 10 304 2 308 -6" stroke-width="5"/>
+                  <path d="M228 60C222 46 236 40 230 24" stroke-width="4"/>
+                </g>
+                <!-- the two names: a hairline from the part, one bend, a ring where it starts. The coffee takes the page's brown -->
+                <g fill="none" stroke-width="1">
+                  <path d="M320 104H338L348 94H354" stroke="#352c23" stroke-opacity=".75"/>
+                  <path d="M296 150H338L348 160H354" stroke="#805030"/>
+                </g>
+                <circle cx="320" cy="104" r="3.200" fill="#fff" stroke="#352c23" stroke-width="1.200"/>
+                <circle cx="296" cy="150" r="3.200" fill="#fff" stroke="#805030" stroke-width="1.200"/>
+                <g font-family="var(--font-text)">
+                  <text x="359" y="98" font-size="14.500" font-weight="700" fill="#352c23">Water line</text>
+                  <text x="359" y="113" font-size="11.500" fill="#6b5f52">250 g of water</text>
+                  <text x="359" y="164" font-size="14.500" font-weight="700" fill="#805030">Ground coffee</text>
+                  <text x="359" y="179" font-size="11.500" fill="#6b5f52">16 g, medium</text>
                 </g>
               </svg>
               <div class="big">16 g / 250 g</div>

@@ -1,5 +1,5 @@
 import {vector} from './show-svg.js';
-import {config, rgb, hex, contrast, mix, luminance, bandAction, bandCss} from './common.js';
+import {config, rgb, hex, contrast, mix, luminance, bandAction, bandSecondary, bandCss} from './common.js';
 import {blend, spectrum} from './colour.js';
 import {png} from './tile.js';
 
@@ -126,6 +126,7 @@ export function show(options){
   const texture='url("'+grain+'"), ';
   const perceptual=raster?'':'  background-image: '+texture+layer.replace(/(-gradient\([^,]+),/g,'$1 in oklab,')+';\n';
   const button=bandAction(zone,[[action,actionInk],[invAction,invActionInk],[ink,base]]);
+  const secondary=bandSecondary(zone,ink);
   const css='.ts-gradient {\n  --gradient-ink: '+ink+';\n'+bandCss(button)+'  color: '+ink+';\n  background-color: '+base+';\n  background-position: '+(top?'center top':'left center')+';\n  background-image: '+texture+layer+';\n'+perceptual+'  background-size: 24px 24px, cover'+(raster?'':', cover, cover')+';\n}';
   const svg=raster?'<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><defs><pattern id="dust" patternUnits="userSpaceOnUse" width="24" height="24"><image href="'+grain+'" width="24" height="24"/></pattern></defs><image href="'+filename+'" width="1200" height="630"/><rect width="100%" height="100%" fill="url(#dust)"/></svg>':vector(layer,base,grain);
   const settings={
@@ -139,5 +140,5 @@ export function show(options){
     settings.frame={unit:'fraction',centre:horizon?[1.07,1.46]:[.86,.85],
       radius:horizon?[1.06*.824,1.38*.824]:[.45*.806,.85*.806],sourceSize:96};
   }
-  return {css,svg,hues,pixels,width,height,placement,ratio,button,zone:top?'top':'left',settings};
+  return {css,svg,hues,pixels,width,height,placement,ratio,button,secondary,zone:top?'top':'left',settings};
 }

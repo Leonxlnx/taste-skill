@@ -1740,6 +1740,13 @@ html[data-action]:not([data-temper="lively"], [data-temper="loud"]) .ground-bran
    dark page the page's own action: the show field is dark on every page (r8: a near-black button on a near-black band). */
 :root .ts-gradient .btn.btn--primary { background: var(--gradient-action, var(--p-inv-action)); color: var(--gradient-action-ink, var(--p-inv-action-ink)); }
 html[data-tone="dark"] .ts-gradient .btn.btn--primary { background: var(--gradient-action, var(--p-action)); color: var(--gradient-action-ink, var(--p-action-ink)); }
+/* The secondary on a gradient band has no fill of its own (the page's ground is dark on a dark page's dark band, and a
+   light slab on a light page's): its label and its outline are the band's ink, which the gradient tool holds at 4.5:1
+   or more against every pixel of the band's text zone (--gradient-ink; a band written by hand: the band's own colour). */
+:root .ts-gradient .btn.btn--secondary { background: transparent; color: var(--gradient-ink, currentColor); border-color: var(--gradient-ink, currentColor); }
+:root .ts-gradient .btn.btn--secondary:hover { background: color-mix(in oklab, var(--gradient-ink, currentColor) 14%, transparent); border-color: var(--gradient-ink, currentColor); }
+html:is([data-buttons="arrow"], [data-buttons="block"]) .ts-gradient .btn.btn--secondary { border-color: transparent; text-decoration-color: currentColor; }
+html:is([data-buttons="arrow"], [data-buttons="block"]) .ts-gradient .btn.btn--secondary:hover { background: none; border-color: transparent; }
 
 /* Two FAQ columns share the page grid, including the middle gutter. */
 .faq.faq--columns { display: grid; column-gap: var(--gutter); }

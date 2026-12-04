@@ -1,5 +1,5 @@
 import {forms, show} from './show.js';
-import {config, mix, contrast, number, svg, bandAction, bandCss} from './common.js';
+import {config, mix, contrast, number, svg, bandAction, bandSecondary, bandCss} from './common.js';
 import {blend, neighbour} from './colour.js';
 import {png} from './tile.js';
 
@@ -76,6 +76,7 @@ export function generate(options) {
   const layers = `url("${noise}"), ${cover}`;
   // the band's button: against the ground of its text zone (the grain's light and dark dots over it)
   const button = bandAction([mix(base,'#ffffff',alpha/255), mix(base,'#000000',alpha/255)], [[action,actionInk],[invAction,invActionInk],[ink,base]]);
+  const secondary = bandSecondary([mix(base,'#ffffff',alpha/255), mix(base,'#000000',alpha/255)], ink);
   const css = `.ts-gradient {
   --gradient-ink: ${ink};
 ${bandCss(button).replace(/\n$/, '')}
@@ -89,5 +90,5 @@ ${bandCss(button).replace(/\n$/, '')}
   const packed = colour => parseInt(colour.slice(1),16);
   const settings = {field:1, sweep:Number(sweep), zone:zoneId[zone], base:packed(base), bright:packed(bright),
     edge:packed(edge), middle:packed(middle), x:x/100, y:y/100, w:w/100, h:h/100};
-  return {css, svg:art, ratio:zone==='none'?null:safeRatio(base), button, settings};
+  return {css, svg:art, ratio:zone==='none'?null:safeRatio(base), button, secondary, settings};
 }

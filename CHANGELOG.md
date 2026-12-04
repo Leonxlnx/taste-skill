@@ -45,6 +45,8 @@ The model has good ideas and executes them crude: a thermal camera as eleven fla
 
 - The deal never makes a store, download or app link a form (`--action link`, or read from the armed gate's `--primary`), and a page takes a moment or a scene, never both.
 - A button on a gradient band keeps its contrast: the gradient tool writes the band's own button pair and the gate measures a band button against the band's pixels (3:1).
+- The secondary button on a gradient band has no fill: its label and outline take the band's ink, and the gate reads a button with no fill on a band against the band's pixels (4.5:1).
+- The four reference pages draw at the craft bar: the walk's map, the gate scene, the fork, the pour-over and the meter's side view are redrawn against their pairs, and the crude-visual checks are quiet on all four.
 - The peek hero with its headline across and the full-form close pass the gate as dealt; footer-statement keeps a dark page's ground and button.
 - A phone as the product view has its own minimum (300 × 600 px at 1440, its screen filled), in the rules and in the check; a centred reading column may hold its pictures.
 - One headline length: 45 characters on two lines at 1440, for every hero at the quiet size.

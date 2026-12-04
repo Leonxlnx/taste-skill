@@ -152,6 +152,7 @@ export function run(name, tool) {
     if(result.ratios) console.error(Object.entries(result.ratios).map(([key,value])=>key+' '+value.toFixed(2)+':1').join(' · '));
     if (result.ratio) console.error((result.zone?'Text zone '+result.zone+' · ':'')+'Contrast '+result.ratio.toFixed(2)+':1');
     if (result.button) console.error('Button on the band '+result.button.fill+' with '+result.button.label+' · '+result.button.ratio.toFixed(2)+':1 against the text zone'+(result.button.ratio<3?' (under 3:1: set an outline in the band\'s ink)':''));
+    if (result.secondary) console.error('Secondary on the band: no fill, label and outline '+result.secondary.label+' · '+result.secondary.ratio.toFixed(2)+':1 against the text zone'+(result.secondary.ratio<4.5?' (under 4.5:1: choose an ink further from the band)':''));
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;

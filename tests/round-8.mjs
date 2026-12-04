@@ -121,6 +121,61 @@ ${band('start', 'Try Lumen free')}${band('mid', 'Book a call review')}${band('to
   }
 }
 
+// ---------------------------------------------------------------- 13b: the secondary button on a gradient band
+// fix-12 left it: the secondary on .ts-gradient took the page's ground as its fill (--p-bg: dark on a dark page's dark
+// band, a 1.06:1 box). It now has no fill: its label and outline are the band's ink, which the tool holds at 4.5:1 or
+// more against the band's text zone, and the gate reads a button with no fill on a band against the band's pixels.
+if (want('band-secondary')) {
+  const field = (tokens, args) => {
+    const page = path.join(TMP, 'tokens-2.html');
+    fs.writeFileSync(page, '<style>:root{' + tokens + '}</style>');
+    const r = node([path.join(SKILL, 'tools/gradient.mjs'), ...args, '--from', page]);
+    assert.equal(r.status, 0, r.stderr);
+    const m = r.stderr.match(/Secondary on the band: no fill, label and outline (#[0-9a-f]{6}) \S+ ([\d.]+):1 against the text zone/i);
+    assert.ok(m, 'the tool names the secondary: ' + r.stderr);
+    const ink = r.stdout.match(/--gradient-ink:\s*(#[0-9a-f]{6})/i)?.[1];
+    return { label: m[1], ratio: +m[2], ink, css: r.stdout };
+  };
+  const runs = [
+    ['a dark page, show field', DARK, ['--tier', 'show', '--preset', 'limb', '--seed', '146150', '--placement', 'ground', '--zone', 'left']],
+    ['a light page, show field', LIGHT, ['--tier', 'show', '--preset', 'limb', '--seed', '7', '--zone', 'left']],
+    ['a light page, show field, text zone top', LIGHT, ['--tier', 'show', '--preset', 'occult', '--seed', '11', '--zone', 'top']],
+    ['a light page, quiet field', LIGHT, ['--tier', 'quiet', '--preset', 'mist', '--seed', '7', '--zone', 'left']],
+    ['a dark page, quiet field', DARK, ['--tier', 'quiet', '--preset', 'mist', '--seed', '9', '--zone', 'left']],
+  ].map(([what, tokens, args]) => [what, field(tokens, args)]);
+  for (const [what, f] of runs) {
+    assert.equal(f.label, f.ink, what + ': the secondary takes the band\'s ink');
+    assert.ok(f.ratio >= 4.5, what + ': the band\'s ink holds 4.5:1 against the text zone, got ' + f.ratio);
+  }
+  ok('the gradient tool measures the band\'s secondary (no fill, the band\'s ink) at 4.5:1 or more: ' + runs.map(([, f]) => f.ratio.toFixed(1)).join(', '));
+  const css = fs.readFileSync(path.join(SKILL, 'assets/system.css'), 'utf8');
+  assert.match(css, /:root \.ts-gradient \.btn\.btn--secondary \{ background: transparent; color: var\(--gradient-ink, currentColor\); border-color: var\(--gradient-ink, currentColor\); \}/);
+  ok('the kit\'s secondary on a gradient band has no fill and takes --gradient-ink for its label and outline');
+
+  if (browser) {
+    const band = (id, second) => `<section class="section closing ts-gradient" id="${id}" data-text-zone="left"><div class="wrap"><div class="closing__cta close--type"><h2>Start with one call</h2><p>Lumen writes the follow-up while you talk.</p><div class="btn-row"><a class="btn btn--primary" href="#${id}">Try Lumen free</a><a class="btn btn--secondary" href="#${id}-b">${second}</a></div></div></div></section>`;
+    const toolCss = runs[0][1].css.replace('.ts-gradient {', '#tool.ts-gradient {');
+    const html = `<!doctype html><html lang="en" data-type="software" data-tone="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lumen: call notes for sales teams</title>
+<link rel="stylesheet" href="assets/system.css"><style>:root{${DARK}--font-display:system-ui,sans-serif;--font-text:system-ui,sans-serif}
+.ts-gradient{color:#ffffff;background-color:#0d0e11;background-image:radial-gradient(ellipse 106% 138% at 107% 146%, #0d0e11 46%, #51671a 82.4%, #f8ab94 83.4%, #cf862e 85%, #0d0e11 103%)}
+#mid .btn.btn--secondary{color:#4a4d55;border-color:#4a4d55}
+${toolCss}</style></head><body><main>
+<section class="hero"><div class="wrap"><h1>Call notes for sales teams</h1><p class="t-lead">Lumen writes the follow-up while you talk, in your CRM by the time you hang up.</p></div></section>
+${band('start', 'Read a sample note')}${band('mid', 'See the team plan')}${band('tool', 'Watch a two minute tour')}
+</main></body></html>`;
+    // the rendered pair, read in the page: no fill, the band's ink
+    const looks = await withPage('band-secondary-look', html, ({ ev }) => ev(`['start','mid','tool'].map((id) => { const c = getComputedStyle(document.querySelector('#' + id + ' .btn--secondary')); return [c.backgroundColor, c.color, c.borderTopColor]; })`));
+    assert.deepEqual(looks[0], ['rgba(0, 0, 0, 0)', 'rgb(255, 255, 255)', 'rgb(255, 255, 255)'], 'a band written by hand: no fill, the band\'s own colour: ' + JSON.stringify(looks[0]));
+    assert.deepEqual(looks[2], ['rgba(0, 0, 0, 0)', 'rgb(255, 255, 255)', 'rgb(255, 255, 255)'], 'the tool\'s band: --gradient-ink: ' + JSON.stringify(looks[2]));
+    const f = await consistency('band-secondary', html);
+    const told = (label) => f.filter((x) => x.check === 'button-contrast' && (x.text || '').startsWith(label));
+    assert.equal(told('Read a sample').length, 0, 'the kit\'s secondary holds on a dark page\'s dark band: ' + JSON.stringify(told('Read a sample')));
+    assert.equal(told('Watch a two').length, 0, 'the kit\'s secondary holds on the tool\'s band: ' + JSON.stringify(told('Watch a two')));
+    assert.ok(told('See the team').some((x) => x.sev === 'WARN' && /no fill on a gradient band/.test(x.msg) && /needs 4\.5:1/.test(x.msg)), 'a grey label with no fill on a gradient band is told: ' + JSON.stringify(f.filter((x) => x.check === 'button-contrast')));
+    ok('the gate reads a button with no fill on a gradient band against the band\'s pixels (4.5:1): the kit\'s secondary passes, a grey label is told');
+  }
+}
+
 // ---------------------------------------------------------------- 16: two dealt combinations, as dealt
 // The kit's own split hero with hero--peek and data-headline="across" (layout.css pushed the picture down by the
 // side-by-side split's offset: 341 of the 420 px the peek needs at 1440x900), and the kit's close--form (a form panel

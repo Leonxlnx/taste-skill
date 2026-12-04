@@ -1552,36 +1552,34 @@
             <div class="stage build-view" data-ui>
               
               <svg
-                viewBox="0 0 540 108"
+                viewBox="0 0 560 214"
                 role="img"
                 aria-label="Five completions from 35 seconds to 4 minutes 12 seconds"
               >
-                <path d="M16 46H520" stroke="currentColor" stroke-width="2" />
-                <path d="M86 46V66" stroke="currentColor" />
-                <circle cx="86" cy="46" r="5" fill="var(--accent)" />
-                <text x="86" y="86" text-anchor="middle" font-size="16">
-                  Prepare
-                </text>
-                <path d="M242 46V30" stroke="currentColor" />
-                <circle cx="242" cy="46" r="5" fill="var(--accent)" />
-                <text x="242" y="24" text-anchor="middle" font-size="16">
-                  Compile
-                </text>
-                <path d="M354 46V66" stroke="currentColor" />
-                <circle cx="354" cy="46" r="5" fill="var(--accent)" />
-                <text x="354" y="86" text-anchor="middle" font-size="16">
-                  Unit
-                </text>
-                <path d="M434 46V30" stroke="currentColor" />
-                <circle cx="434" cy="46" r="5" fill="var(--accent)" />
-                <text x="434" y="24" text-anchor="middle" font-size="16">
-                  Package
-                </text>
-                <path d="M520 46V66" stroke="currentColor" />
-                <circle cx="520" cy="46" r="5" fill="var(--accent)" />
-                <text x="520" y="86" text-anchor="end" font-size="16">
-                  Browser
-                </text>
+                <defs>
+                  <linearGradient id="tl-run" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a7be0"/><stop offset="1" stop-color="#2558be"/></linearGradient>
+                  <linearGradient id="tl-last" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc17d"/><stop offset="1" stop-color="#ee9a45"/></linearGradient>
+                  <filter id="tl-tight" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2"/></filter>
+                </defs>
+                <!-- the run's clock: the time every job shared in the accent, the last 43 seconds in the one warm colour -->
+                <rect x="24" y="92" width="512" height="12" rx="6" fill="currentColor" fill-opacity=".08"/>
+                <path d="M30 92H448.6V104H30a6 6 0 0 1 0 -12Z" fill="url(#tl-run)"/>
+                <path d="M448.6 92H530a6 6 0 0 1 0 12H448.6Z" fill="url(#tl-last)"/>
+                <path d="M30 93.200H448.6" stroke="#fff" stroke-opacity=".35" stroke-width="1"/>
+                <g fill="none"><path d="M95.1 62V92" stroke="currentColor" stroke-opacity=".35"/><circle cx="95.1" cy="98" r="5.500" fill="#fff"/><circle cx="95.1" cy="98" r="3.500" fill="var(--accent)"/><path d="M253.6 104V134" stroke="currentColor" stroke-opacity=".35"/><circle cx="253.6" cy="98" r="5.500" fill="#fff"/><circle cx="253.6" cy="98" r="3.500" fill="var(--accent)"/><path d="M367.4 62V92" stroke="currentColor" stroke-opacity=".35"/><circle cx="367.4" cy="98" r="5.500" fill="#fff"/><circle cx="367.4" cy="98" r="3.500" fill="var(--accent)"/><path d="M448.6 104V134" stroke="currentColor" stroke-opacity=".35"/><circle cx="448.6" cy="98" r="5.500" fill="#fff"/><circle cx="448.6" cy="98" r="3.500" fill="var(--accent)"/></g>
+                <!-- the end point is the largest mark -->
+                <path d="M536 62V92" stroke="currentColor" stroke-opacity=".35" fill="none"/>
+                <circle cx="537" cy="100" r="9" fill="#172234" opacity=".3" filter="url(#tl-tight)"/>
+                <circle cx="536" cy="98" r="9" fill="#fff"/><circle cx="536" cy="98" r="6" fill="#ee9a45"/>
+                <g font-family="var(--font-text)" fill="currentColor"><text x="95.1" y="40" text-anchor="middle" font-size="14" font-weight="600">Prepare</text><text x="95.1" y="56" text-anchor="middle" font-size="12" fill-opacity=".7" style="font-variant-numeric:tabular-nums">00:35</text><text x="253.6" y="154" text-anchor="middle" font-size="14" font-weight="600">Compile</text><text x="253.6" y="170" text-anchor="middle" font-size="12" fill-opacity=".7" style="font-variant-numeric:tabular-nums">01:53</text><text x="367.4" y="40" text-anchor="middle" font-size="14" font-weight="600">Unit tests</text><text x="367.4" y="56" text-anchor="middle" font-size="12" fill-opacity=".7" style="font-variant-numeric:tabular-nums">02:49</text><text x="448.6" y="154" text-anchor="middle" font-size="14" font-weight="600">Package</text><text x="448.6" y="170" text-anchor="middle" font-size="12" fill-opacity=".7" style="font-variant-numeric:tabular-nums">03:29</text>
+                  <text x="536" y="40" text-anchor="end" font-size="14" font-weight="700">Browser tests</text>
+                  <text x="536" y="56" text-anchor="end" font-size="12" fill-opacity=".7" style="font-variant-numeric:tabular-nums">04:12</text>
+                  <!-- the note on the point that carries the finding -->
+                  <text x="536" y="126" text-anchor="end" font-size="12.500" font-weight="600" fill="#9a5413">43 s alone</text>
+                </g>
+                <path d="M24 194H536" stroke="currentColor" stroke-opacity=".3" fill="none"/>
+                <path d="M24 186V194M54.5 190V194M85 190V194M115.4 190V194M145.9 186V194M176.4 190V194M206.9 190V194M237.3 190V194M267.8 186V194M298.3 190V194M328.8 190V194M359.2 190V194M389.7 186V194M420.2 190V194M450.7 190V194M481.1 190V194M511.6 186V194" stroke="currentColor" stroke-opacity=".45" stroke-width=".8" fill="none"/>
+                <g font-family="var(--font-text)" font-size="11" fill="currentColor" fill-opacity=".7" style="font-variant-numeric:tabular-nums"><text x="24" y="208" text-anchor="middle">0:00</text><text x="145.9" y="208" text-anchor="middle">1:00</text><text x="267.8" y="208" text-anchor="middle">2:00</text><text x="389.7" y="208" text-anchor="middle">3:00</text><text x="511.6" y="208" text-anchor="middle">4:00</text></g>
               </svg>
               <small>Example · job completions</small><div class="line">00:35 · Prepare finished</div>
               <div class="line">01:53 · Compile finished</div>
