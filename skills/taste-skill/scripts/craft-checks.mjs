@@ -64,6 +64,8 @@ export function measureCraft(o = {}) {
   const frameOf = (svg, scope, hasGround) => {
     if (hasGround) return svg.getBoundingClientRect();
     for (let a = svg.parentElement; a && a !== document.body; a = a.parentElement) {
+      // a section's own ground is the page's band, never a drawing's frame (a pair's stage is: it is a part, not a section)
+      if (a === scope && /^(SECTION|MAIN|BODY|FOOTER)$/.test(a.tagName)) break;
       const c = getComputedStyle(a), bg = col(c.backgroundColor), r = a.getBoundingClientRect();
       const own = (bg && bg[3] > 0.1 && (() => { const u = a.parentElement ? groundOf(a.parentElement) : [255, 255, 255, 1]; return Math.abs(bg[0] - u[0]) + Math.abs(bg[1] - u[1]) + Math.abs(bg[2] - u[2]) > 6; })())
         || /gradient|url\(/.test(c.backgroundImage) || (c.boxShadow && c.boxShadow !== 'none')

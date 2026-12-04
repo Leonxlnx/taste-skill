@@ -265,7 +265,7 @@ const PAIRS = [
   [/\b(features?|cards?|benefits|capabilities)\b/i, 'feature-grid'],
   [/\bicons?\b/i, 'icons'],
   [/\b(buns?|bread|cakes?|pastr\w*|dish(es)?|food|plates?|bak\w+|croissants?|pizza|menu)\b/i, 'bun'],
-  [/\b(shop ?front|storefront|façade|facade|interior|shop|café|cafe|bar|restaurant|counter)\b/i, 'shop-front'],
+  [/\b(shop ?front|storefront|façade|facade|interior|shop|café|cafe|bar|restaurant|counter|walls?|rooms?|hallway|kitchen|ceiling)\b/i, 'shop-front'],
   [/\b(harbou?r|quay|port|ship|landscape|street|scene|coast|town|city|place|site)\b/i, 'quay'],
   [/\b(statement|headline|closing line|type|words?)\b/i, 'type-hero'],
   [/\b(product|tool|kit|box)\b/i, 'camera'],

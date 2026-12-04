@@ -82,7 +82,7 @@ Pair: `assets/craft/pairs/type-hero.html`.
 Pair: `assets/craft/pairs/section.html`.
 
 - **Focal point.** Decide the one thing the section is about and make it the largest and brightest. Arrange the rest around it. Two equal columns have no focal point.
-- **Break the grid.** One element crosses a boundary or is turned 3 to 6 degrees. One.
+- **Break the grid.** One element crosses a boundary or is turned 3 to 6 degrees. One. On a quiet page only a picture turns (a drawing, a photograph, a screen); a card or a line of text stays straight there, and the gate fails it (`tilt`).
 - **Depth by layering.** Three layers or more: a ground with one light, the main object, something in front that crosses its edge. Nearer things cast a tight and a wide shadow, all in one direction.
 - **Negative space as a shape.** Empty space is bounded on three sides by content, so it reads as a field. Space left over beside a small card is not composition.
 

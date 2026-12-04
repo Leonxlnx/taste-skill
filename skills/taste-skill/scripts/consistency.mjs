@@ -5310,7 +5310,10 @@ function lib(itemContext) {
     // text set on a curve as an SVG textPath (a heading on an arch, a rotating badge), outside the nav and drawn mocks
     for (const [el, r] of view) {
       if (el.tagName.toLowerCase() !== 'svg' || seen.curve.has(el) || el.closest('[data-ui], .ui[class*=ui-], [data-fx], [data-fx-mounted]') || inFixed(el) || inChrome(el)) continue;
-      const t = [...el.querySelectorAll('textPath')].map((x) => String(x.textContent || '').replace(/\s+/g, ' ').trim()).find((x) => x.replace(/\s/g, '').length >= 6);
+      // an engraving on a drawn part (a lens ring, a dial: under 10px on screen, in a drawing with role="img") is a
+      // material detail, not reading text (references/craft.md, Detail at three scales): it may follow its part
+      const engraving = (x) => { const tx = x.closest('text') || x, m = tx.getScreenCTM && tx.getScreenCTM(); return !!el.closest('[role="img"]') && (parseFloat(getComputedStyle(tx).fontSize) || 16) * (m ? Math.hypot(m.a, m.b) : 1) < 10; };
+      const t = [...el.querySelectorAll('textPath')].filter((x) => !engraving(x)).map((x) => String(x.textContent || '').replace(/\s+/g, ' ').trim()).find((x) => x.replace(/\s/g, '').length >= 6);
       if (!t) continue;
       seen.curve.add(el);
       add(out, 'tilt', 'FAIL', el, `"${t.slice(0, 40)}" is set on a curve (an SVG textPath)`, [r]);

@@ -99,6 +99,7 @@ section { padding: 40px; } h2 { margin: 0 0 12px; font-size: 28px; } svg { displ
 <section id="use-css"><svg width="96" height="96" viewBox="0 0 24 24" class="ic"><defs><path id="ic-a" class="body" d="M4 4h16v16H4z"/></defs><use href="#ic-a"/></svg></section>
 <section id="use-attr"><svg width="96" height="96" viewBox="0 0 24 24" style="color:#e4572e"><defs><path id="ic-b" fill="currentColor" d="M4 4h16v16H4z"/></defs><use href="#ic-b"/></svg></section>
 <section id="line"><svg data-style="line" width="400" height="300" viewBox="0 0 400 300"><rect x="40" y="40" width="320" height="220" fill="none" stroke="#222" stroke-width="3"/><path d="M40 150H360M200 40V260" stroke="#222" stroke-width="1" fill="none"/></svg></section>
+<section id="banded" style="background:#e3e5ea"><svg width="400" height="300" viewBox="0 0 400 300"><defs><linearGradient id="g6"><stop offset="0" stop-color="#bbb"/><stop offset="1" stop-color="#777"/></linearGradient></defs><path d="M0 0H400V120L200 160L0 120Z" fill="url(#g6)"/><path d="M0 120L200 160V300H0Z" fill="#8a8f99"/><path d="M400 120L200 160V300H400Z" fill="#6f7480"/></svg></section>
 <section id="logo"><a class="logo" href="#"><svg width="400" height="300" viewBox="0 0 400 300"><rect width="400" height="300" fill="#222"/><circle cx="200" cy="150" r="20" fill="#fff"/></svg></a></section>
 </main></body></html>`;
 const BOTH_WAYS = [['flat-drawing', 'flat', 'flat-ok'], ['no-shadow', 'shadowless', 'shadowed'], ['one-weight', 'one-weight', 'weights'], ['small-in-frame', 'small', 'filled'],
@@ -191,7 +192,7 @@ try {
     console.log(`${fired && quiet ? 'ok  ' : 'FAIL'} ${check}: fires on #${bad}${fired ? '' : ' (it did not)'}, quiet on #${good}${quiet ? '' : ' (it fired: ' + got.filter((f) => ids[f.scope] === good && f.check === check).map((f) => f.msg).join(' | ') + ')'}`);
     if (!fired || !quiet) failures.push('fixture ' + check);
   }
-  for (const id of ['line', 'logo']) if (at(id).length) { console.log(`FAIL #${id} is exempt and was told: ${at(id).join(', ')}`); failures.push('fixture exempt ' + id); } else console.log(`ok   #${id}: exempt, nothing told`);
+  for (const id of ['line', 'logo', 'banded']) if (at(id).length) { console.log(`FAIL #${id} is exempt and was told: ${at(id).join(', ')}`); failures.push('fixture exempt ' + id); } else console.log(`ok   #${id}: exempt, nothing told`);
 } finally {
   await b.close();
   await srv.close(); await fix.close();
