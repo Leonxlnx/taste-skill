@@ -1,3 +1,5 @@
+// node check.mjs <path/to/index.html>: checks local paths, alt attributes and intrinsic dimensions of the pictures (no page: the example).
+import '../../scripts/lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import { readFileSync, statSync } from 'node:fs';
 import { resolve, dirname, join, isAbsolute } from 'node:path';
 import { fileURLToPath } from 'node:url';

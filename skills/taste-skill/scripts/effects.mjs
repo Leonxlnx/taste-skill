@@ -36,6 +36,7 @@
   kinds (one slot at most); none is in the kit yet. Pass --page tech for hardware. When none fits, the deal is empty (exit 0) and the caller places no effect. --quiet leaves out the focal grounds (meta "focal": true: a sphere,
   a beam, peaks), for slots that carry a big UI window, a screenshot or text.
 */
+import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';

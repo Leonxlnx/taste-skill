@@ -11,6 +11,7 @@
   muted colours the ground really resolves to. Each ground's text zone (index.json, fractions of its box)
   is cut into 8px blocks; the worst block's ratio is the result. Exit code 1 when a ground fails.
 */
+import '../../scripts/lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';

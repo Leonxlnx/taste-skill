@@ -286,6 +286,7 @@
 // the crops go to --out, else to .taste-skill/consistency beside the page file (.taste-skill/consistency-<name> for a page
 // not named index.html, so two pages in one folder keep their own), or to a temp folder for a URL: never into the current
 // directory.
+import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import { existsSync, statSync, readdirSync, unlinkSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { startChrome, CPU_GL } from './lib/browser.mjs';

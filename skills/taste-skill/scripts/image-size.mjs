@@ -1,4 +1,5 @@
 // Intrinsic pixel dimensions from a local image header.
+import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 export function imageSize(bytes) {
   if (bytes.length >= 24 && bytes.toString('ascii',1,4) === 'PNG') return [bytes.readUInt32BE(16),bytes.readUInt32BE(20)];
   if (bytes.length >= 4 && bytes.readUInt16BE(0) === 0xffd8) {

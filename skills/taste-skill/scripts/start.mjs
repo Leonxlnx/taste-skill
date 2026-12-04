@@ -64,6 +64,7 @@
   The six links come first and the <style> after them: layout.css resets --ly-scale to 1 when it is
   linked after the :root block.
 */
+import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import fs from 'node:fs';
 import { dealRhythm } from './page-rhythm.mjs';
 import { mascotRequest } from './heading-copy.mjs';

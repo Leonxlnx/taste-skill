@@ -47,6 +47,7 @@
   screen is as tall as consistency.mjs takes it: 1440x900, 1024x768, a tablet upright (820x1180,
   768x1024) and a phone (390x844), so a hero sized to the screen is shot as that device shows it.
 */
+import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';

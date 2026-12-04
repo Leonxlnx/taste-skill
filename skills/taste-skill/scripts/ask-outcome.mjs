@@ -1,4 +1,5 @@
 // Inspect the mapped element and the shape of its destination. Never open a URL.
+import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import fs from 'node:fs';
 import { suppliedStreet, areaInSource } from './place-address.mjs';
 import path from 'node:path';

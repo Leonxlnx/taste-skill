@@ -12,6 +12,7 @@
 //   (no request). --save <file>: keep the answer. --endpoint: another Overpass server.
 // The map's data is (c) OpenStreetMap contributors (ODbL): the credit goes in the page's one footer credit line,
 // never on the map.
+import '../../../scripts/lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import fs from 'node:fs';
 import { request, allowedHost } from '../../../scripts/lib/net.mjs';
 import { writeFile } from '../../../scripts/lib/files.mjs';

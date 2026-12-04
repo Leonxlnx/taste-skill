@@ -30,6 +30,7 @@
   field also fit by role when the plan has none of their ids, so every plan gets its colour. Dusk
   melts into the page at both ends, so it needs no particular neighbour.
 */
+import '../../scripts/lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeFile } from '../../scripts/lib/files.mjs';

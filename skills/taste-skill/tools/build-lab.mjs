@@ -1,4 +1,5 @@
 // Classic scripts open from file URLs. Bundle the same ES modules used by the CLIs.
+import '../scripts/lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {writeFile} from '../scripts/lib/files.mjs';

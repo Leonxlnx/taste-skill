@@ -1,3 +1,4 @@
+import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import { rng } from './moments.mjs';
 import { forms } from '../tools/lib/show.js';
 import { spectrum } from '../tools/lib/colour.js';

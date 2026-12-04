@@ -4,6 +4,7 @@
   listed goes before the second choices). Run after changing a meta.json:
     node assets/ui/_lab/build-index.mjs
 */
+import '../../../scripts/lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

@@ -7,6 +7,7 @@
 //                              chapter-nav check (FAIL for a link that misses its id, WARN for labels, counts)
 //     P: { h1, lead, heroText, sections: [{ id, sel, h2, text, ground, chapter, chapterHead }], close: { h2, text } | null,
 //          navs: [{ kind: 'chapter-nav' | 'contents-row', sel, links: [{ href, text, ok }] }] }
+import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import fs from 'node:fs';
 import path from 'node:path';
 

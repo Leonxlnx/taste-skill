@@ -1,3 +1,4 @@
+import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import path from 'node:path';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';

@@ -2,6 +2,7 @@
 // machine do not start from the same deal. Off by default: nothing is read or written outside the project unless the
 // user names the file, with TASTE_SKILL_RECENT=<file> or --recent <file> (--recent wins; "off" or --no-recent turns it
 // off). The folder's own history (--history, .taste-skill/history.json) works without it.
+import '../../scripts/lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeFile, ensureDir, lockDir } from '../../scripts/lib/files.mjs';

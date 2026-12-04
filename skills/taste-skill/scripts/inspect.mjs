@@ -43,6 +43,7 @@
   and so are the sheets, from --out; every file is written through scripts/lib/files.mjs (never through a link).
   Exit 0 when written, 1 on an error or a --round of the page unchanged since the last round (nothing written).
 */
+import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';

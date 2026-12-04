@@ -52,6 +52,7 @@
   From code: import { resolveIcon, loadIndex } from './icons.mjs' gives the same resolver (the CLI only runs when this file is
   run directly).
 */
+import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

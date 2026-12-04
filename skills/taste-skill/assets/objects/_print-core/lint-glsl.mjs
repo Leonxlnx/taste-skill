@@ -12,6 +12,7 @@
   Exit code 1 when a problem is found. print3d.js runs the same check before every compile and
   shows the poster instead of building a shader that fails it.
 */
+import '../../../scripts/lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';

@@ -52,6 +52,7 @@
   [NEED: ...] in a .md draft is INFO (copy-need: list it under "Client must supply"); on a page it is residue.
   Exit 0 no FAIL, 1 a FAIL in any file, 2 usage or an unreadable file.
 */
+import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import fs from 'node:fs';
 import {assessAsk, inferOutcome, outcomes, remedy} from './ask-outcome.mjs';
 import { headingSubjects, copyTerms, headingFindings, itemContext, mascotRequest } from './heading-copy.mjs';

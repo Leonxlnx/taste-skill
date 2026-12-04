@@ -70,6 +70,7 @@
   land frames, whose source names that region (Westfjords, not Iceland alone), without --own-land. --place does the same; a region
   the library holds nothing of (the Lake District) deals no land, never another place's.
 */
+import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import fs from 'node:fs';
 import { imageSize } from './image-size.mjs';
 import path from 'node:path';

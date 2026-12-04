@@ -28,6 +28,7 @@
   .taste-skill/chrome-perf.
   Exit code 1 when any check FAILs, 2 when the run timed out (partial results are printed).
 */
+import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';

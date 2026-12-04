@@ -123,6 +123,7 @@
   idle rule still reads the build's own last change. Every file is written through lib/files.mjs, never through a
   symbolic link or a junction.
 */
+import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';

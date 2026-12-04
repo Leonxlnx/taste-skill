@@ -120,6 +120,45 @@ ${door('winter', true)}${door('summer', false)}${card}</main></body></html>`;
   }
 }
 
+// ---------------------------------------------------------------- 4: --help prints the usage and exits
+// r9: --help on a script ran its check (consistency.mjs looked for a page called --help; gate.mjs read the build), and
+// two indexers rewrote their files. Every script imports scripts/lib/help.mjs first: --help or -h prints the comment at
+// its top and exits 0 before it reads, writes, serves or launches anything; a run without it runs as before.
+if (want('help')) {
+  const { usage } = await import('../skills/taste-skill/scripts/lib/help.mjs');
+  const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => { const p = path.join(d, e.name); return e.isDirectory() ? walk(p) : e.name.endsWith('.mjs') ? [p] : []; });
+  const scripts = [...fs.readdirSync(path.join(SKILL, 'scripts')).filter((f) => f.endsWith('.mjs')).map((f) => path.join(SKILL, 'scripts', f)),
+    ...walk(path.join(SKILL, 'assets')), ...walk(path.join(SKILL, 'subskills')), path.join(SKILL, 'tools', 'build-lab.mjs')];
+  // what the indexers and builders write when they run: untouched by --help
+  const written = ['assets/scenes/index.json', 'assets/own/index.html', 'assets/own/gallery-own-a.html', 'references/sections-library.md', 'tools/lab-bundle.js', 'assets/ui/index.json'].map((f) => path.join(SKILL, f));
+  const stamp = () => written.map((f) => fs.existsSync(f) ? fs.statSync(f).mtimeMs : 0).join(',');
+  const before = stamp();
+  const cwd = fs.mkdtempSync(path.join(TMP, 'help-'));
+  for (const file of scripts) {
+    const src = fs.readFileSync(file, 'utf8');
+    assert.match(src, /^import '(?:\.\.?\/)+(?:scripts\/)?lib\/help\.mjs';/m, path.relative(SKILL, file) + ' imports lib/help.mjs');
+    const firstImport = src.split(/\r?\n/).findIndex((l) => /^import\s/.test(l));
+    assert.match(src.split(/\r?\n/)[firstImport], /lib\/help\.mjs/, path.relative(SKILL, file) + ': lib/help.mjs is its first import');
+    for (const flag of ['--help', '-h']) {
+      const r = spawnSync(process.execPath, [file, flag], { cwd, encoding: 'utf8', windowsHide: true, timeout: 30000 });
+      assert.equal(r.status, 0, path.relative(SKILL, file) + ' ' + flag + ': exit ' + r.status + ' ' + (r.stderr || '').slice(0, 300));
+      const want = usage(src, path.basename(file)).split('\n').find((l) => l.trim());
+      assert.ok(r.stdout.includes(want.trim()), path.relative(SKILL, file) + ' ' + flag + ' prints its usage: ' + r.stdout.slice(0, 200));
+    }
+  }
+  assert.deepEqual(fs.readdirSync(cwd), [], '--help wrote nothing in the folder it ran in');
+  assert.equal(stamp(), before, '--help rewrote none of the files the indexers write');
+  ok(scripts.length + ' scripts answer --help and -h with their usage, exit 0, and write nothing');
+  // a run without --help runs as before
+  const page = path.join(cwd, 'index.html');
+  fs.writeFileSync(page, '<!doctype html><html lang="en"><head><title>Haus Alma</title></head><body><main><section><h2>Rooms</h2><p>Twelve rooms in Val Gardena.</p></section></main></body></html>');
+  const lint = spawnSync(process.execPath, [path.join(SKILL, 'scripts/copy-lint.mjs'), page, '--json'], { cwd, encoding: 'utf8', windowsHide: true, timeout: 60000 });
+  assert.ok([0, 1].includes(lint.status) && Array.isArray(JSON.parse(lint.stdout).files), 'copy-lint without --help lints: ' + lint.stderr);
+  const deal = spawnSync(process.execPath, [path.join(SKILL, 'assets/layout/deal.mjs'), '--type', 'place', '--json', '--no-recent'], { cwd, encoding: 'utf8', windowsHide: true, timeout: 60000 });
+  assert.equal(JSON.parse(deal.stdout).hero.id, 'place', 'deal.mjs without --help deals');
+  ok('without --help the scripts run as before (copy-lint lints, deal.mjs deals)');
+}
+
 if (browser) {
   // the kit link first, alone (a non-recursive rmdir removes a junction, never what it points at), then the scratch
   try { fs.rmdirSync(path.join(TMP, 'assets')); } catch { try { fs.unlinkSync(path.join(TMP, 'assets')); } catch { /* gone */ } }

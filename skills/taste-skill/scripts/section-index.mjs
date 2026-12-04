@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Rebuild the recipe links and the three galleries from their worked fragments.
 // The HTML shells own their headers, navigation, palettes and stylesheet order.
+import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import {readdirSync, readFileSync} from 'node:fs';
 import {writeFile} from './lib/files.mjs';
 import {dirname, join} from 'node:path';

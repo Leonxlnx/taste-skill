@@ -1,3 +1,4 @@
+import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import { FRAME_SHARE, PHONE_VIEW } from './craft-checks.mjs';
 
 export function lopsidedNav(left, right) {

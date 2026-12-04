@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// node check.mjs <page-folder>: checks IDs, inline labels, part references, and the size and viewBox of the self-contained share.svg master (no folder: the example).
+import '../../scripts/lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import { readFileSync, statSync, existsSync } from 'node:fs';
 import { dirname, resolve, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
