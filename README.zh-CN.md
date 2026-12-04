@@ -114,6 +114,21 @@ codex plugin add taste-skill@taste-skill
 </details>
 
 <details>
+<summary>Pi Agent</summary>
+
+用 Pi 的包管理器安装该 skill：
+
+```bash
+pi install git:github.com/Leonxlnx/taste-skill
+```
+
+新开一个 Pi 会话，或在已打开的会话中运行 `/reload`。用 `/skill:design-taste-frontend` 显式调用该 skill。
+
+Pi 不会运行 Claude Code 的 Stop hook。请按照 skill 说明直接运行 `scripts/gate.mjs` 来检查页面。
+
+</details>
+
+<details>
 <summary>从克隆的仓库安装，使用链接而非复制</summary>
 
 `./install.sh` 会把该 skill 以符号链接的方式装入 Claude Code（`--codex` 用于 Codex，`--all-agents` 两者都装），这样 `git pull` 就能原地更新。在 Windows（Git Bash）上，它会创建真正的链接；如果不允许符号链接，则创建目录联接（junction），并且会提示已存在的旧复制文件夹，而不是悄悄跳过。

@@ -114,6 +114,21 @@ Démarrez ensuite une nouvelle session Codex pour que la skill soit chargée.
 </details>
 
 <details>
+<summary>Pi Agent</summary>
+
+Installez la skill avec le gestionnaire de paquets de Pi :
+
+```bash
+pi install git:github.com/Leonxlnx/taste-skill
+```
+
+Démarrez une nouvelle session Pi ou lancez `/reload` dans une session ouverte. Utilisez `/skill:design-taste-frontend` pour appeler la skill explicitement.
+
+Pi n'exécute pas le hook d'arrêt (Stop hook) de Claude Code. Lancez `scripts/gate.mjs` directement, comme le décrivent les instructions de la skill, pour vérifier votre page.
+
+</details>
+
+<details>
 <summary>Depuis un clone, en lien plutôt qu'en copie</summary>
 
 `./install.sh` crée un lien symbolique de la skill vers Claude Code (`--codex` pour Codex, `--all-agents` pour les deux), de sorte qu'un `git pull` la met à jour sur place. Sous Windows (Git Bash), il crée un vrai lien, ou une jonction de répertoire lorsque les liens symboliques ne sont pas autorisés, et il signale un ancien dossier copié au lieu de l'ignorer en silence.

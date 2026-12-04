@@ -114,6 +114,21 @@ codex plugin add taste-skill@taste-skill
 </details>
 
 <details>
+<summary>Pi Agent</summary>
+
+Pi의 패키지 관리자로 스킬을 설치하세요.
+
+```bash
+pi install git:github.com/Leonxlnx/taste-skill
+```
+
+새 Pi 세션을 시작하거나, 열려 있는 세션에서 `/reload`를 실행하세요. 스킬을 직접 호출하려면 `/skill:design-taste-frontend`를 사용하세요.
+
+Pi는 Claude Code의 Stop 훅을 실행하지 않습니다. 페이지를 검사하려면 스킬 안내에 적힌 대로 `scripts/gate.mjs`를 직접 실행하세요.
+
+</details>
+
+<details>
 <summary>복제한 저장소에서 복사 대신 링크로 연결하기</summary>
 
 `./install.sh`는 Claude Code에 스킬의 심볼릭 링크를 만듭니다. Codex에는 `--codex`, 둘 다 연결하려면 `--all-agents`를 사용하세요. 이후 `git pull`만 실행하면 연결된 스킬도 업데이트됩니다. Windows(Git Bash)에서는 실제 링크를 만들고, 심볼릭 링크가 허용되지 않으면 디렉터리 정션을 사용합니다. 이전에 복사해 설치한 폴더가 있으면 조용히 건너뛰지 않고 알려 줍니다.
