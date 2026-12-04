@@ -30,7 +30,7 @@ const check = (ok, msg, extra) => { if (ok) console.log('ok - ' + msg); else { f
 const SKILL = path.join(TMP, 'skill');
 for (const d of ['scripts', 'references', path.join('assets', 'layout')]) fs.mkdirSync(path.join(SKILL, d), { recursive: true });
 fs.writeFileSync(path.join(SKILL, 'SKILL.md'), '---\nname: design-taste-frontend\n---\n');
-for (const f of ['gate.mjs', 'inspect.mjs']) fs.copyFileSync(path.join(SRC, 'scripts', f), path.join(SKILL, 'scripts', f));
+for (const f of ['gate.mjs', 'inspect.mjs', 'craft-checks.mjs']) fs.copyFileSync(path.join(SRC, 'scripts', f), path.join(SKILL, 'scripts', f));
 // the shared modules both use (the server, the browser, link-checked writes, the processes, the watchdog)
 fs.cpSync(path.join(SRC, 'scripts', 'lib'), path.join(SKILL, 'scripts', 'lib'), { recursive: true });
 fs.copyFileSync(path.join(SRC, 'references', 'craft-checklist.json'), path.join(SKILL, 'references', 'craft-checklist.json'));
@@ -42,7 +42,8 @@ const GATE = path.join(SKILL, 'scripts', 'gate.mjs'), INSPECT = path.join(SKILL,
 // ---------------------------------------------------------------- the fixture page
 const P = path.join(TMP, 'site');
 fs.mkdirSync(path.join(P, '.taste-skill'), { recursive: true });
-fs.writeFileSync(path.join(P, '.taste-skill', 'copy.md'), '# Copy notes\n\n## Fact sheet\nWhat it is: a test.\nProducts: none\n');
+// the signature move the gate asks for (SKILL.md step 3): named in the notes, marked on the page
+fs.writeFileSync(path.join(P, '.taste-skill', 'copy.md'), '# Copy notes\n\n## Fact sheet\nWhat it is: a test.\nProducts: none\n\nSignature: #lamp | the lamp drawn at full size, lit from its own bulb | one light, three tones, a contact shadow\n');
 // a 160x96 picture (a gradient with stripes), to be drawn at 640x384: soft at 2x
 {
   const w = 160, h = 96, raw = Buffer.alloc((w * 3 + 1) * h);
@@ -82,7 +83,7 @@ section { padding: 56px 0; } .wrap { max-width: 1180px; margin: 0 auto; padding:
     </div>
   </div></div></section>
 <section id="workshop"><div class="wrap"><h2>The workshop</h2><div class="photo"><img src="workshop.png" width="640" height="384" alt="The workshop bench"></div></div></section>
-<section id="lamp"><div class="wrap"><h2>The lamp</h2>
+<section id="lamp" data-own="lamp" data-signature><div class="wrap"><h2>The lamp</h2>
   <figure class="frame fine" data-visual="The lamp"><svg viewBox="0 0 640 400" role="img" aria-label="A brass lamp">
     <defs><linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dca6"/><stop offset=".55" stop-color="#c8914a"/><stop offset="1" stop-color="#7a4f1d"/></linearGradient>
       <radialGradient id="glow" cx=".3" cy=".25" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>

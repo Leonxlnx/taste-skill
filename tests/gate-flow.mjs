@@ -21,6 +21,9 @@
 // 12. the polish step (off in the other sections: GATE_TEST_POLISH): only once every check passed, never a round, never
 //     closes the build (a build whose checks pass at its last round still gets its look), never waived; the hook blocks
 //     once on it and lets the next stop go; its record written by hand with inspect.mjs's own appendRound (no browser).
+// 13. the signature move (off in the other sections: GATE_TEST_SIGNATURE): no Signature line in copy.md FAILs
+//     signature-notes, a line with a <placeholder> left FAILs it too, no data-signature on the page FAILs
+//     signature-unmarked (naming the #id the notes give); both present: PASS.
 //   node tests/gate-flow.mjs        (scratch in $TASTE_SKILL_TMP when set, else the OS temp folder)
 import fs from 'node:fs';
 import os from 'node:os';
@@ -49,11 +52,16 @@ gateSrc = gateSrc.replace(HEAD, HEAD + "\n  if (process.env.GATE_TEST_THROW === 
 const POLISH = 'async function polishStep() {';
 if (!gateSrc.includes(POLISH)) { console.error('not ok - gate.mjs has no "' + POLISH + '"; update this test'); process.exit(1); }
 gateSrc = gateSrc.replace(POLISH, POLISH + "\n  if (process.env.GATE_TEST_POLISH !== 'on') return null;");
+// only in this copy: the signature move's two checks run only with GATE_TEST_SIGNATURE=on (section 13 tests them)
+const SIGNATURE = 'function signatureChecks(html, dot) {';
+if (!gateSrc.includes(SIGNATURE)) { console.error('not ok - gate.mjs has no "' + SIGNATURE + '"; update this test'); process.exit(1); }
+gateSrc = gateSrc.replace(SIGNATURE, SIGNATURE + "\n  if (process.env.GATE_TEST_SIGNATURE !== 'on') return [];");
 const GATE = path.join(SKILL, 'scripts', 'gate.mjs');
 fs.writeFileSync(GATE, gateSrc);
 // the gate's own modules (processes, link-checked writes, the watchdog) and the close look (inspect.mjs) come with it
 fs.cpSync(path.join(SCRIPTS, 'lib'), path.join(SKILL, 'scripts', 'lib'), { recursive: true });
 fs.copyFileSync(path.join(SCRIPTS, 'inspect.mjs'), path.join(SKILL, 'scripts', 'inspect.mjs'));
+fs.copyFileSync(path.join(SCRIPTS, 'craft-checks.mjs'), path.join(SKILL, 'scripts', 'craft-checks.mjs'));   // inspect.mjs reads its frame share
 const STUB = "import fs from 'node:fs';\nconst s = JSON.parse(fs.readFileSync(process.env.GATE_STUB, 'utf8'));\n";
 fs.writeFileSync(path.join(SKILL, 'scripts', 'consistency.mjs'), STUB +
   "if (s.consistency === 'crash') { console.error('Error: a stand-in crash'); process.exit(2); }\n" +
@@ -483,6 +491,26 @@ for (const whole of [false, true]) {
   touch(dir, 2); round();
   r = gate(dir, [], { env });
   check(r.last === 'GATE: PASS' && has(dir, 'build.done.json') && state(dir).round === 1, `two rounds, a change listed and made: PASS, still round 1 (${r.last})`, r.out);
+}
+
+// ---------------------------------------------------------------- 13. the signature move
+{
+  const env = { GATE_TEST_SIGNATURE: 'on' };
+  const dir = project('none', 'Frame sizes', 'Frame');
+  gate(dir, ['--start', 'index.html']);
+  let r = gate(dir, [], { env });
+  const ids = () => ((state(dir).found || {}).fails || []).map(f => f.check);
+  check(/^GATE: FAIL 2/.test(r.last) && ids().includes('signature-notes') && ids().includes('signature-unmarked'), `no Signature line, no data-signature: signature-notes and signature-unmarked (${r.last})`, r.out);
+  const notes = path.join(dir, '.taste-skill', 'copy.md');
+  fs.appendFileSync(notes, '\nSignature: #<section id> | <what a visitor will remember> | <how>\n');
+  r = gate(dir, [], { env });
+  check(ids().includes('signature-notes'), `  a line with its <placeholders> left is not a signature (${r.last})`, r.out);
+  fs.writeFileSync(notes, fs.readFileSync(notes, 'utf8').replace(/^Signature:.*$/m, 'Signature: #board | the frame sizes laid on a real desk at full scale | one light, three tones, a contact shadow under each frame'));
+  r = gate(dir, [], { env });
+  check(!ids().includes('signature-notes') && ids().includes('signature-unmarked') && /#board/.test(r.out), `  the notes name it; the page does not mark it, and the FAIL names #board (${r.last})`, r.out);
+  fs.writeFileSync(path.join(dir, 'index.html'), fs.readFileSync(path.join(dir, 'index.html'), 'utf8').replace('<section id="board">', '<section id="board" data-own="frame sizes" data-signature>'));
+  r = gate(dir, [], { env });
+  check(r.last === 'GATE: PASS', `  named in the notes and marked on the page: PASS (${r.last})`, r.out);
 }
 
 try { fs.rmSync(TMP, { recursive: true, force: true }); } catch { /* a profile still held: left in the temp folder */ }

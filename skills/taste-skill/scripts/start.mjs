@@ -244,6 +244,42 @@ const TEMPER_WORDS = {
 };
 const ART_STYLE = /\b(pixel|sprites?|hand[- ]?drawn|painted|drawn|cartoon|illustrated)\b/i;
 const briefWords = typeof opt('brief') === 'string' ? opt('brief') : '';
+
+// The pairs of assets/craft/pairs a section's subject (its "shows" words) and family point to, at most two: the first
+// pattern that matches names the kind. A photograph the page does not have yet takes the drawn stand-in; a split of a
+// heading and a small card takes the recomposed section.
+const PAIRS = [
+  [/\b(isometric|exploded|blocks?|racks?|warehouse|stack)\b/i, 'iso-object'],
+  [/\b(callouts?|parts|specifications?|specs|anatomy|annotated|close details?|ports?)\b/i, 'callout'],
+  [/\b(game|level|quest|knight|world map)\b/i, 'game-hero'],
+  [/\b(mascot|character|creature)\b/i, 'mascot'],
+  [/\b(camera|device|hardware|object|drawing|illustration|gadget|sensor)\b/i, 'camera'],
+  [/\b(phone|app screen|mobile|ios|android|lock screen)\b/i, 'phone-app'],
+  [/\b(floor ?plan|room plan|blueprint|diagram|schematic|wiring)\b/i, 'floor-plan'],
+  [/\b(map|route|trail|directions|getting here|area)\b/i, 'route-map'],
+  [/\b(window|dashboard|console|inbox|editor|board|workspace|product view|interface|ui|app view|screens?)\b/i, 'product-window'],
+  [/\b(charts?|graphs?|timeline|meter|trend|figures?|ranges?|scale|comparison|streaks?|readings?|data|numbers)\b/i, 'data-picture'],
+  [/\b(pricing|prices?|plans|tiers?|preorder|pre-order)\b/i, 'pricing'],
+  [/\b(quotes?|testimonials?|reviews?)\b/i, 'quote'],
+  [/\b(logos?|customers?|clients?|proof|press|partners?)\b/i, 'proof-row'],
+  [/\b(features?|cards?|benefits|capabilities)\b/i, 'feature-grid'],
+  [/\bicons?\b/i, 'icons'],
+  [/\b(buns?|bread|cakes?|pastr\w*|dish(es)?|food|plates?|bak\w+|croissants?|pizza|menu)\b/i, 'bun'],
+  [/\b(shop ?front|storefront|façade|facade|interior|shop|café|cafe|bar|restaurant|counter)\b/i, 'shop-front'],
+  [/\b(harbou?r|quay|port|ship|landscape|street|scene|coast|town|city|place|site)\b/i, 'quay'],
+  [/\b(statement|headline|closing line|type|words?)\b/i, 'type-hero'],
+  [/\b(product|tool|kit|box)\b/i, 'camera'],
+];
+function pairsFor(subject, family, assets) {
+  const s = String(subject || '');
+  if (!s || /^nothing\.?$/i.test(s)) return [];
+  const out = [];
+  if (/\b(photo(graph)?s?|pictures? of|portraits?)\b/i.test(s) && !assets.has('photo')) out.push('photo-stand-in');
+  const hit = PAIRS.find(([re]) => re.test(s));
+  if (hit && !out.includes(hit[1])) out.push(hit[1]);
+  if (family === 'split' && out.length < 2) out.push('section');
+  return out.slice(0, 2);
+}
 function decideTemper({ kind, words = '', has = '', forced } = {}) {
   if (forced !== undefined) return { temper: forced, why: 'set with --temper' };
   const cues = mascotRequest(words) === false ? words.replace(/\bmascots?\b/gi, '') : words;
@@ -931,6 +967,18 @@ if (cmd === 'deal') {
   if (physical) views = ['object in use', 'two or three close details with callouts (tools/frame.mjs)', 'specification table', 'box contents', 'connections and compatibility', 'comparison if supplied', 'price and delivery'];
   else if (trade==='devtool' || page==='software' && /\b(build|repository|developer tool|commit)\b/i.test(briefWords)) views=['diff-review','terminal-run','stat'];
   else if (page==='software' && /\b(schedule|scheduling|calendar|booking)\b/i.test(briefWords)) views=['calendar','checklist','notify'];
+  // the closest finished pair in assets/craft/pairs for each visual the plan names (references/craft.md): the builder
+  // opens it before drawing and sets its own crops beside it in the polish rounds
+  const dark = !!(palette.bg && color.isDark(palette.bg));
+  const heroPair = page === 'gaming' ? (assets.has('art') ? null : 'game-hero')
+    : physical ? (assets.has('photo') ? 'callout' : 'camera')
+    : hero.window || variant === 'wide' || (['software', 'tech'].includes(page) && assets.has('ui')) ? (dark ? 'dark-hero' : 'product-window')
+    : ['statement', 'word', 'centred', 'editorial'].includes(hero.id) && !picture ? 'type-hero'
+    : ['photo', 'film', 'place', 'collage', 'triptych', 'split', 'product'].includes(hero.id) && !assets.has('photo') && !assets.has('film') ? (page === 'place' ? 'shop-front' : 'photo-stand-in')
+    : null;
+  const viewPairs = physical ? ['camera', 'callout'] : page === 'gaming' ? ['game-hero']
+    : ['product-window', ...(/\b(app|phone|mobile|ios|android)\b/i.test(briefWords) || page === 'software' && trade === 'app' ? ['phone-app'] : [])];
+  const sectionPairs = shows ? shows.map((subject, i) => pairsFor(subject, rhythm.families[i], assets)) : null;
   const plan = {
     rhythm,
     actionColour, footerWordmark, headline, ...(requestedMascot ? {mascot: placements} : {}), ...(shows ? {shows} : {}),
@@ -940,6 +988,7 @@ if (cmd === 'deal') {
     align: gradient?.slot === 'close' && layout.align !== 'left' ? 'centred heads on proof, left on the closing band' : layout.align, pictures: layout.pictures, compositions: comps, own: sections < 6 ? 1 : 2,
     ideas: ideas.map(s => s.id), sub: Object.keys(sub), moments: motion.picks.map(m => m.id), rides: motion.rides,
     parts, gradient, demo, tools, seed, scene: motion.scene, effect, story: story.id, ...(briefWords ? { brief: briefWords } : {}),
+    pairs: { hero: heroPair, views: viewPairs, ...(sectionPairs ? { sections: sectionPairs } : {}) },
   };
   if (!opt('no-record')) writeHistory(histFile, h);
   writeHistory(path.join(dir, 'plan.json'), plan, 2);
@@ -953,7 +1002,7 @@ if (cmd === 'deal') {
   if (rows.length) line('mapped', rhythm.mapped.map(({subject,family,width}) => subject + ' (' + family + ', ' + width + ')').join(' → '));
 
   if (!physical && (rhythm.families.includes('pricing') || rhythm.sequence.includes('pricing'))) line('plans','Give each plan its supplied inclusions, price and action in a full column or card.');
-  line('views',physical ? views.join(', ') : views.map(f=>'assets/ui/'+f).join(', ')+'; tools/device.mjs for the frame, tools/chart.mjs for a chart.');
+  line('views',(physical ? views.join(', ') : views.map(f=>'assets/ui/'+f).join(', ')+'; tools/device.mjs for the frame, tools/chart.mjs for a chart') + ' · pair ' + viewPairs.join(', ') + '.');
   line('temper', temper + ': ' + temperWhy + (expressive
     ? '. Set data-temper="' + temper + '" on <html> and enable the expressive.css line in starter.html. Every expressive move names its source in the game or brand on the plan comment ("torn edge: the game\'s menus are paper"); no source, no move. Permissions, limits and the never list: ' + ref + '/references/expressive.md'
     : '. Every style rule holds as written (references/expressive.md only for a lively or loud page: --temper)'));
@@ -965,12 +1014,14 @@ if (cmd === 'deal') {
   console.log(pad + 'not this: ' + story.fake);
   console.log(pad + 'Take it, or another shape from ' + ref + '/library/stories.json when the brief fits it better (the table in references/story.md): deal again with --story <id> to match the story in your notes, and say why on plan line 3. Write the ## Story block in the copy notes first.');
   if (['software','tech'].includes(page) && assets.has('ui') && !variant) line('view','For one wide timeline, schedule or board, deal again with --view wide.');
+  line('signature', 'before the build, one line in .taste-skill/copy.md: Signature: #<section id> | <the one thing a visitor will remember, from the brief and your own idea, not from a list> | <how: the craft moves and tools it takes>. Mark that section data-signature. It may bend this frame (its own layout, ground, scale, or motion within references/motion.md) and is finished to the bar of its pair before anything else is polished.');
   line('copy first', '.taste-skill/copy.md from references/copy.md. Lint it with node ' + ref + '/scripts/copy-lint.mjs .taste-skill/copy.md');
   if (artPalette) line('palette','art, type ' + type.id + ': take the grounds, ink and action colour from the art. Run node '+ref+'/scripts/start.mjs brand --page '+page+' --type '+type.id+' --temper '+temper+' --bg "<art ground>" --surface "<second ground>" --ink "<reading ink>" --accent "<action colour>"');
   else line('palette', palette.id + ', type ' + type.id + ': node ' + ref + '/scripts/start.mjs css --page ' + page + ' --palette ' + palette.id + ' --type ' + type.id + ' --radius ' + (placePage ? 'sharp' : 'soft') + (expressive ? ' --temper ' + temper : '') + ' --action-colour ' + actionColour + ' --history ' + histFile.split(path.sep).join('/'));
-  if (variant==='wide') line('hero',hero.id+' with data-view="wide" and class hero--peek: copy the frame from '+ref+'/assets/layout/wide-view.html and show the project’s working view. Keep labels beside their values on phones.');
-  else if (variant==='world') line('hero',hero.id+' with data-view="world": copy the hero from '+ref+'/assets/expressive/demo.html. Use the supplied or illustrated world edge to edge with the game name as lettering on a plate.');
-  else line('hero', hero.id + (form ? ' data-form="' + form + '"' : '') + ': copy the hero section of ' + ref + '/assets/layout/' + hero.demo + (form === 'foot' ? ' · Use a photograph with a calm lower left at both crops. Fall back to bleed when it has none.' : '') + (['split','collage'].includes(hero.id) && page === 'software' && headline === 'across' ? ' · For a work-led window add data-work-window.' : '') + (peek ? ' · ' + peekLine : '') + (sceneHero ? '. Use the dealt scene for the hero visual and entrance.' : ''));
+  const heroPairLine = heroPair ? ' · pair ' + heroPair + ' for its visual' : '';
+  if (variant==='wide') line('hero',hero.id+' with data-view="wide" and class hero--peek: copy the frame from '+ref+'/assets/layout/wide-view.html and show the project’s working view. Keep labels beside their values on phones.' + heroPairLine);
+  else if (variant==='world') line('hero',hero.id+' with data-view="world": copy the hero from '+ref+'/assets/expressive/demo.html. Use the supplied or illustrated world edge to edge with the game name as lettering on a plate.' + heroPairLine);
+  else line('hero', hero.id + (form ? ' data-form="' + form + '"' : '') + ': copy the hero section of ' + ref + '/assets/layout/' + hero.demo + (form === 'foot' ? ' · Use a photograph with a calm lower left at both crops. Fall back to bleed when it has none.' : '') + (['split','collage'].includes(hero.id) && page === 'software' && headline === 'across' ? ' · For a work-led window add data-work-window.' : '') + (peek ? ' · ' + peekLine : '') + (sceneHero ? '. Use the dealt scene for the hero visual and entrance.' : '') + heroPairLine);
   if (book) console.log('  ' + bookLine);
   if (action === 'trial') line('destination','Use a link button to the app. With no address use https://app.brand.example/signup and data-needs="sign-up address". List it first under Client must supply.');
   if (page === 'service') line('work', 'Use supplied project titles or caption the kinds of work. List every stand-in with its section first under Client must supply. Give process steps their deliverables and only durations from the brief.');
@@ -979,7 +1030,8 @@ if (cmd === 'deal') {
   line('entrance', 'data-enter="' + entrance.id + '" on the hero' + (entranceDetail && entrance.id !== 'rise' ? ' ' + entranceDetail : '') + '. ' + entrance.sees + ' (references/motion.md, Build the plan)');
   line('headline', headline + (split && headline === 'across' ? ': add data-headline="across" to stack the picture below the full-width copy.' : form === 'bleed' && headline === 'split' ? ': add data-headline="split" for a seven-column panel.' : split && headline === 'split' ? ': keep seven copy columns and five picture columns. Omit data-work-window from the side-by-side template.' : ''));
   line('action', actionColour + ': set data-action="' + actionColour + '" on html.');
-  if (shows) shows.forEach((subject,i) => line('section ' + (i+1), 'shows  ' + subject));
+  if (shows) shows.forEach((subject,i) => line('section ' + (i+1), 'shows  ' + subject + (sectionPairs[i].length ? ' · pair ' + sectionPairs[i].join(', ') : '')));
+  console.log(pad + 'A pair is a finished piece of the same kind: ' + ref + '/assets/craft/pairs/<id>.html. Open it before you draw; references/craft.md names its moves.');
   line('nav', plan.nav + ': link directly. A panel groups several real destinations.' + (page === 'software' ? ' Put supplied sign-in, docs, status or store routes here and in the footer. Otherwise link the setup section as Quickstart in both.' : ''));
   line('close', closeTaken ? 'none: ' + closeTaken + ' is the close. Keep only the footer links row.' : close + (close === 'close-form' ? ' (the full form in the last section of main, starter.html close-form template)' : ' in the last section of main (use only if the final section has no form or booking panel)'));
   line('footer', plan.footer + (footerWordmark ? ' with data-wordmark="large"' : '') + ': group supplied product parts, page sections, company routes and legal links by task. Set the name, links and supplied legal line in a row for sparse destinations. A column heading needs at least three links. Put a statement or gradient ground on the closing section, leaving the links on their own ground.');

@@ -26,7 +26,7 @@ const headings = ['letters-assemble', 'word-highlight', 'word-rotate', 'lines-ri
 for (const id of ['edge-split','colour-half','intro-rail','shopfronts','name-foot','story-line','menu-tabs','pantry-tiles','archive-prints','record-handoff','setup-by-environment','test-record','release-documents']) {
   assert.equal(seeds.filter(seed => seed.id === id).length, 1, 'missing or duplicate idea: ' + id);
 }
-const keys = 'rhythm parts demo gradient tools seed actionColour footerWordmark headline version kind pageType trade temper temperWhy sections palette type hero heroPeek heroBook entrance reveals nav footer close buttons mark grounds density align pictures compositions own ideas sub moments rides scene effect story'.split(' ');
+const keys = 'rhythm parts demo gradient tools seed actionColour footerWordmark headline version kind pageType trade temper temperWhy sections palette type hero heroPeek heroBook entrance reveals nav footer close buttons mark grounds density align pictures compositions own ideas sub moments rides scene effect story pairs'.split(' ');
 const varied = 'palette type hero entrance nav footer close buttons mark grounds density align pictures compositions ideas sub moments scene effect'.split(' ');
 const kindsToRun = opt('kind') ? [opt('kind')] : kinds;
 const hasByKind = { software: 'ui,logo', gaming: 'setting', tech: 'ui', product: 'object', service: 'photo', place: 'photo' };
@@ -82,6 +82,9 @@ for (const kind of kindsToRun) {
     assert.deepEqual(Object.keys(p).sort(), [...keys, ...(p.hero === 'place' ? ['heroForm'] : []), ...((p.temper !== 'quiet' && kind==='gaming') || (kind==='software' && p.hero==='centred' && assets.includes('ui')) ? ['heroVariant'] : [])].sort());
     if (p.hero === 'place') assert.ok(['band','bleed','split','name','foot'].includes(p.heroForm));
     assert.equal(p.version, '2.5.4');
+    // the plan names the finished pair of each visual (assets/craft/pairs) and asks for the signature move
+    for (const id of [p.pairs.hero, ...p.pairs.views, ...(p.pairs.sections || []).flat()].filter(Boolean)) assert(fs.existsSync(path.join(root, 'assets/craft/pairs', id + '.html')), kind + '/' + i + ': the plan names a pair that does not exist: ' + id);
+    assert(/^  signature    /m.test(printed), kind + '/' + i + ': no signature line in the PLAN');
     assert.equal(p.kind, kind);
     // no brief words: a game is lively, every other kind quiet (references/expressive.md)
     assert.equal(p.temper, kind === 'gaming' ? 'lively' : 'quiet');
