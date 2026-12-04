@@ -75,11 +75,15 @@ function native(form,c,base){
     default:throw Error('Unknown CSS form '+form);
   }
 }
+export const TOP_ZONE=.53;
 export function show(options){
   const {accent,bg,rng,action,actionInk,invAction,invActionInk}=config(options), form=options.preset;
   const placement=options.placement??(luminance(bg)>.4?'panel':'ground');
   if(!['ground','panel'].includes(placement))throw Error('Choose panel or ground.');
-  if(options.zone&&options.zone!=='left')throw Error('Show presets reserve the left text zone.');
+  if(options.zone&&!['left','top'].includes(options.zone))throw Error('Show presets reserve the left or the top text zone.');
+  // top: a headline across the hero over its window (r8): the words take the top TOP_ZONE of the field, the part a
+  // 1440x900 screen leaves above a window's 420 px (900 - 420 = 480 px, 53%); left: the left 38%
+  const top=options.zone==='top', Z=top?TOP_ZONE:.38;
   const rich=Number(options.rich??.88);
   if(!Number.isFinite(rich)||rich<0||rich>1)throw Error('rich must be between 0 and 1.');
   const hues=options.hues?String(options.hues).split(','):spectrum(accent,rich);
@@ -105,23 +109,24 @@ export function show(options){
       const light=form==='current'?field(form,u,v,phase):(
         field(form,u-dx,v-dy,phase)+field(form,u+dx,v-dy,phase)+
         field(form,u-dx,v+dy,phase)+field(form,u+dx,v+dy,phase))/4;
-      const t=clamp((u-.38)/.29), fade=.065+.935*t*t*(3-2*t), colour=lut[Math.round(clamp(light)*255)];
+      const t=clamp(((top?v:u)-Z)/.29), fade=.065+.935*t*t*(3-2*t), colour=lut[Math.round(clamp(light)*255)];
       const offset=(y*width+x)*3;
       for(let k=0;k<3;k++)pixels[offset+k]=Math.round(ground[k]+(colour[k]-ground[k])*fade);
     }
     const seen=new Set();
-    for(let y=0;y<height;y++)for(let x=0;x<Math.floor(width*.38);x++){
+    for(let y=0;y<(top?Math.floor(height*Z):height);y++)for(let x=0;x<(top?width:Math.floor(width*Z));x++){
       const offset=3*(y*width+x),key=pixels[offset]*65536+pixels[offset+1]*256+pixels[offset+2];
       if(seen.has(key))continue;
       seen.add(key);ratio=Math.min(ratio,contrast(ink,mix(hex(pixels.subarray(offset,offset+3)),'#ffffff',alpha/255)));
       zone.push(mix(hex(pixels.subarray(offset,offset+3)),'#ffffff',alpha/255),mix(hex(pixels.subarray(offset,offset+3)),'#000000',alpha/255));
     }
   }
-  const layer=raster?'url("'+filename+'")':'linear-gradient(90deg,'+base+'ed 38%, '+base+'d9 46%, '+base+'80 54%, '+base+'29 62%, transparent 69%),'+native(form,hues,base);
+  const veil=top?'linear-gradient(180deg,'+base+'ed 53%, '+base+'d9 60%, '+base+'80 67%, '+base+'29 74%, transparent 81%),':'linear-gradient(90deg,'+base+'ed 38%, '+base+'d9 46%, '+base+'80 54%, '+base+'29 62%, transparent 69%),';
+  const layer=raster?'url("'+filename+'")':veil+native(form,hues,base);
   const texture='url("'+grain+'"), ';
   const perceptual=raster?'':'  background-image: '+texture+layer.replace(/(-gradient\([^,]+),/g,'$1 in oklab,')+';\n';
   const button=bandAction(zone,[[action,actionInk],[invAction,invActionInk],[ink,base]]);
-  const css='.ts-gradient {\n  --gradient-ink: '+ink+';\n'+bandCss(button)+'  color: '+ink+';\n  background-color: '+base+';\n  background-position: left center;\n  background-image: '+texture+layer+';\n'+perceptual+'  background-size: 24px 24px, cover'+(raster?'':', cover, cover')+';\n}';
+  const css='.ts-gradient {\n  --gradient-ink: '+ink+';\n'+bandCss(button)+'  color: '+ink+';\n  background-color: '+base+';\n  background-position: '+(top?'center top':'left center')+';\n  background-image: '+texture+layer+';\n'+perceptual+'  background-size: 24px 24px, cover'+(raster?'':', cover, cover')+';\n}';
   const svg=raster?'<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><defs><pattern id="dust" patternUnits="userSpaceOnUse" width="24" height="24"><image href="'+grain+'" width="24" height="24"/></pattern></defs><image href="'+filename+'" width="1200" height="630"/><rect width="100%" height="100%" fill="url(#dust)"/></svg>':vector(layer,base,grain);
   const settings={
     effect:forms[form],seed:options.seed??1,colours:hues,
@@ -134,5 +139,5 @@ export function show(options){
     settings.frame={unit:'fraction',centre:horizon?[1.07,1.46]:[.86,.85],
       radius:horizon?[1.06*.824,1.38*.824]:[.45*.806,.85*.806],sourceSize:96};
   }
-  return {css,svg,hues,pixels,width,height,placement,ratio,button,zone:'left',settings};
+  return {css,svg,hues,pixels,width,height,placement,ratio,button,zone:top?'top':'left',settings};
 }

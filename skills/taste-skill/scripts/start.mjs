@@ -992,6 +992,9 @@ if (cmd === 'deal') {
   let headline = 'across';
   if (hero.id === 'place' && (form === 'split' || form === 'bleed' && acrossRoll < .5)) headline = 'split';
   if (split && opt('view') !== 'wide' && (expressive || acrossRoll >= stackChance)) headline = 'split';
+  // a show gradient behind a hero whose headline runs across above the window: the words take the field's top, not its
+  // left (r8: the left text zone fought the headline across and the window's 420 px)
+  if (gradient?.tier === 'show' && gradient.slot === 'hero' && headline === 'across') gradient.zone = 'top';
   const fragmentSets = {
     software:['window','doc','stat'], tech:['terminal-run','stat'], gaming:['slider','stat'],
     product:['slider','stat'], service:['calendar','doc'], place:['calendar','checklist']
@@ -1109,9 +1112,9 @@ if (cmd === 'deal') {
     line('gradient', 'quiet mist · ' + gradient.place + '. node "' + path.join(skill,'tools','gradient.mjs') + '" --tier quiet --preset mist --from index.html --zone left --seed ' + gradient.seed + ' --out assets/field.css');
   } else if (gradient) {
     const command = 'node "' + path.join(skill,'tools','gradient.mjs') + '" --tier show --preset ' + gradient.preset +
-      ' --from index.html --zone left --seed ' + gradient.seed + (gradient.placement ? ' --placement ' + gradient.placement : '');
+      ' --from index.html --zone ' + (gradient.zone || 'left') + ' --seed ' + gradient.seed + (gradient.placement ? ' --placement ' + gradient.placement : '');
     line(gradient.moving ? 'moving field' : 'gradient', 'show ' + gradient.preset + ' · ' +
-      gradient.place + (gradient.slot === 'close' ? '; set data-text-zone="left" on the closing section' : '') + '; white ink in the left 38%; hues ' + (gradient.hues?.join(', ') || 'art accent at 0, −29, −58 and −87 degrees; brand resolves the four colours') + '. ' +
+      gradient.place + (gradient.slot === 'close' ? '; set data-text-zone="left" on the closing section' : '') + (gradient.zone === 'top' ? '; white ink in the top 53% (the headline runs across above the window: 480 of 900 px at 1440x900 leave the window its 420)' : '; white ink in the left 38%') + '; hues ' + (gradient.hues?.join(', ') || 'art accent at 0, −29, −58 and −87 degrees; brand resolves the four colours') + '. ' +
       command + (gradient.moving ? ' --format settings --out assets/field.json' : ' --out assets/field.css'));
     if (gradient.moving) line('mount', 'node "' + path.join(skill,'scripts','effects.mjs') + '" mount --settings assets/field.json');
   }

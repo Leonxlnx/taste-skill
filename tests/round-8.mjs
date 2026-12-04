@@ -385,6 +385,33 @@ if (want('part-words')) {
   ok('the motion parts take their words from the markup');
 }
 
+// ---------------------------------------------------------------- 26: a show gradient under a headline across
+// r8 Kestrel: the hero's headline was dealt across (over the window) and its show gradient kept the left text zone. The
+// show presets now take a top zone (53%: what 1440x900 leaves above the window's 420 px), and the plan deals it.
+if (want('gradient-top')) {
+  const { show, TOP_ZONE } = await import('../skills/taste-skill/tools/lib/show.js');
+  assert.equal(Math.round((900 - 420) / 900 * 100) / 100, TOP_ZONE, 'the top zone is what a 1440x900 screen leaves above a 420 px window');
+  for (const preset of ['limb', 'selvedge', 'transit']) {
+    const r = show({ preset, seed: 3, zone: 'top', palette: { bg: '#ffffff', ink: '#111111', accent: '#2457d6' } });
+    assert.equal(r.zone, 'top'); assert.ok(r.ratio >= 4.5, preset + ' top zone ratio ' + r.ratio); assert.match(r.css, /background-position: center top/);
+  }
+  let seen = 0;
+  for (let i = 0; i < 24 && seen < 2; i++) {
+    const dir = fs.mkdtempSync(path.join(TMP, 'plan-'));
+    fs.mkdirSync(path.join(dir, '.taste-skill'));
+    const r = node([path.join(SKILL, 'scripts/start.mjs'), 'plan', '--page', 'software', '--has', 'ui', '--seed', 'gt-' + i, '--no-recent', '--no-record'], dir);
+    assert.equal(r.status, 0, r.stderr);
+    const p = JSON.parse(fs.readFileSync(path.join(dir, '.taste-skill/plan.json'), 'utf8'));
+    if (p.gradient?.tier !== 'show' || p.gradient.slot !== 'hero') continue;
+    seen++;
+    const want = p.headline === 'across' ? 'top' : 'left';
+    assert.equal(p.gradient.zone, want, 'headline ' + p.headline + ': zone ' + p.gradient.zone);
+    assert.match(r.stdout, new RegExp('--zone ' + want + ' '), 'the printed command names the zone');
+  }
+  assert.ok(seen > 0, 'no hero show gradient in 24 deals');
+  ok('a show gradient behind a headline across takes the top zone (53%), in the tool and in the plan');
+}
+
 if (browser) {
   // the kit link first, alone (a non-recursive rmdir removes a junction, never what it points at), then the scratch
   try { fs.rmdirSync(path.join(TMP, 'assets')); } catch { try { fs.unlinkSync(path.join(TMP, 'assets')); } catch { /* gone */ } }
