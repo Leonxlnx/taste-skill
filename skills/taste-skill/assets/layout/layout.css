@@ -583,7 +583,9 @@ main > .hero:is(.hero--peek, .hero--centred:has(.hero__window)) > .wrap > .hero-
 :is(.hero--peek, .hero--centred:has(.hero__window)) .hero__c > .btn-row { margin-top: var(--s-1); }
 @media (min-width: 1024px) {
   .hero--peek .hero-text:is(.hero__grid, .hero-split) { height: auto; grid-template-rows: auto; }
-  .hero--peek:not([data-headline="across"]) .hero-text:is(.hero__grid, .hero-split) > :is(.hero__media, .hero__art, .hero-visual, .app-frame, .device, .panel) {
+  /* the side-by-side split's picture offset; not under a headline across (it sits under the copy already). :where keeps
+     the rule's old weight, so the work window's own rules still win over it (hero-split-window) */
+  .hero--peek:where(:not([data-headline="across"])) .hero-text:is(.hero__grid, .hero-split) > :is(.hero__media, .hero__art, .hero-visual, .app-frame, .device, .panel) {
     margin-top: max(0px, calc(var(--vh100, 100svh) - var(--peek-height) - var(--nav) - var(--hgap) + var(--s-8)));
   }
 }
