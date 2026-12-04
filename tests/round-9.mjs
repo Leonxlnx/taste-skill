@@ -310,6 +310,29 @@ if (want('footer-mark') && browser) {
   ok(`the footer's initial tile: ${small[0]}px beside a ${small[3]}px name (header ${head[0]}px; the old rule ${oldSmall[0]}px), ${large[0]}px beside a ${large[3]}px wordmark`);
 }
 
+// ---------------------------------------------------------------- fix-15 item 4: the hero's line names <main id="top">
+// r9 Tern and Harborline: the spine's H1 line named #top, the starter's <main id="top">, and copy-story FAILed "Missing
+// story beats" without saying why; both builders renamed it to the hero's own id. The H1 line takes the id of the hero
+// section or of <main>; any other line on <main>, and an id on no element, still FAIL and say what the id is.
+if (want('story-main')) {
+  const spine = (h1, old) => '# Copy notes: Tern\n\n## Fact sheet\nWhat it is: a paper planner.\n\n## Story\nShape: problem-turn. The brief names an old way.\n' +
+    'Thread: one page for one day.\nTurn: #page, the list becomes one page.\nBookend: the close returns to the page.\nSpine:\n' +
+    `- H1: Most apps make you feel behind. | beat: pain | section: #${h1}\n- The apps we tried first | beat: old-way | section: #${old} | joins the previous by: so\n` +
+    '- One page a day | beat: turn | section: #page | joins the previous by: but\n- The app reminds you once | beat: outcome | section: #app | joins the previous by: then\n' +
+    '- Close: Tomorrow starts blank | beat: close | section: #order\n\n## Voice card\nRegister: 3 the letter of the founders\n\n## Draft\nH1: Most apps make you feel behind.\n' +
+    'h2: The apps we tried first\nh2: One page a day\nh2: The app reminds you once\nh2: Tomorrow starts blank\n## End of draft\n';
+  const sec = (id, h) => `<section class="section" id="${id}"><div class="wrap"><h2>${h}</h2><p>Words.</p></div></section>`;
+  const html = '<!doctype html><html lang="en"><head><title>Tern</title></head><body><main id="top"><section class="hero" id="hero"><div class="wrap"><h1>Most apps make you feel behind.</h1></div></section>' +
+    sec('story', 'The apps we tried first') + sec('page', 'One page a day') + sec('app', 'The app reminds you once') + sec('order', 'Tomorrow starts blank') + '</main></body></html>';
+  const story = (rep) => rep.findings.filter((f) => f.id === 'copy-story' && /Missing story beats/.test(f.msg));
+  for (const h1 of ['hero', 'top']) assert.deepEqual(story(copyLint('main-' + h1, html, spine(h1, 'story'))), [], 'the H1 line on #' + h1 + ' holds the pain beat');
+  const onMain = story(copyLint('main-h2', html, spine('hero', 'top')));
+  assert.ok(onMain.length === 1 && onMain[0].sev === 'FAIL' && /#top is a <main>, not a section: the line takes the id of its own <section>/.test(onMain[0].msg), 'an h2 line on <main> still FAILs and says why: ' + JSON.stringify(onMain));
+  const nowhere = story(copyLint('main-none', html, spine('oops', 'story')));
+  assert.ok(nowhere.length === 1 && /#oops is on no element of the page: the H1 line takes the id of the hero section or of <main>/.test(nowhere[0].msg), 'an id on no element FAILs and says so: ' + JSON.stringify(nowhere));
+  ok('the H1 spine line takes the id of the hero section or of <main>; an h2 line on <main> and an id on nothing FAIL and say which id they named');
+}
+
 if (browser) {
   // the kit link first, alone (a non-recursive rmdir removes a junction, never what it points at), then the scratch
   try { fs.rmdirSync(path.join(TMP, 'assets')); } catch { try { fs.unlinkSync(path.join(TMP, 'assets')); } catch { /* gone */ } }

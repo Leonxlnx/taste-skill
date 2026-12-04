@@ -82,7 +82,7 @@ Turn: <the section where something changes, and what changes>
 Bookend: <what the close brings back from the hero, and what it adds>
 Short: <include only when quoting the brief’s request for a small page>
 Spine:
-- H1: <hero line> | beat: <id> | section: #<hero-id>
+- H1: <hero line> | beat: <id> | section: #<the hero section's id, or main's>
 - <h2 of section 2> | beat: <dealt id> | section: #<id> | joins the previous by: <so / but / then / until / which means>
 - ...
 - Close: <the close's heading> | beat: <id> | section: #<close-id>

@@ -440,7 +440,7 @@ Thread: <the one record, object, person or time that travels; its name and numbe
 Turn: <the section where something changes, and what changes>
 Bookend: <what the close brings back from the hero, and what it adds>
 Spine:
-- H1: <hero line> | beat: <id> | section: #<hero-id>
+- H1: <hero line> | beat: <id> | section: #<the hero section's id, or main's>
 - <h2 of section 2> | beat: <dealt id> | section: #<id> | joins the previous by: <so / but / then / until / which means>
 - ...
 - Close: <the close's heading> | beat: <id> | section: #<close-id>`;
@@ -468,13 +468,20 @@ function storyFindings(t, where, page, brief, dealtShape) {
     const missing = shape.beats.filter(b => b.required && !S.spine.some(line => {
       const target = page?.ids.get(line.section);
       if (line.beat !== b.id || !line.section || used.has(line.section)) return false;
-      if (page && !isSectionTarget(target)) return false;
+      // the hero's line takes the hero section's id or the id on <main> (the starter's <main id="top">, whose first
+      // section is the hero); every other line takes its own section's id
+      if (page && !isSectionTarget(target) && !(line.kind === 'h1' && target?.name === 'main')) return false;
       used.add(line.section);
       return true;
     }));
+    // a missing beat whose spine line names an id that is no section: say which id it named and what it is
+    const named = missing.map(b => S.spine.find(line => line.beat === b.id && line.section)).filter(Boolean)
+      .map(line => ({ line, target: page?.ids.get(line.section) })).filter(({ target }) => page && !isSectionTarget(target));
+    const why = named.map(({ line, target }) => ` #${line.section} ${target ? 'is a <' + target.name + '>, not a section' : 'is on no element of the page'}` +
+      (line.kind === 'h1' ? ': the H1 line takes the id of the hero section or of <main>' : ': the line takes the id of its own <section>')).join(';');
     const quote = S.short.replace(/^["“']|["”']$/g, '').trim();
     const short = !/[<>]/.test(quote) && /\b(short|small|compact|brief page|one[- ]screen|single[- ]screen|few sections|(?:[1-4]|one|two|three|four) sections|only (?:the )?hero and (?:the )?(?:close|closing section))\b/i.test(quote) && (!brief || headKey(brief).includes(headKey(quote)));
-    if (missing.length) out.push([short ? 'WARN' : 'FAIL', missing.map(b => b.id), 'Missing story beats for ' + shape.id + ': ' + missing.map(b => b.id + ' — ' + b.show).join('; '), 'On each spine line write beat: <id> | section: #id. Short: quotes the client asking for a small page.', 'copy-story']);
+    if (missing.length) out.push([short ? 'WARN' : 'FAIL', missing.map(b => b.id), 'Missing story beats for ' + shape.id + ': ' + missing.map(b => b.id + ' — ' + b.show).join('; ') + (why ? '.' + why : ''), 'On each spine line write beat: <id> | section: #id (the H1 line: the id of the hero section or of <main>; every other line: the id of its <section>). Short: quotes the client asking for a small page.', 'copy-story']);
   }
   const heads = S.spine.filter((x) => x.kind !== 'h1'), draft = draftH2s(t);
   if (draft && draft.length && heads.length) {
