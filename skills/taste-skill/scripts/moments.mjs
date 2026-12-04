@@ -31,8 +31,9 @@
   brand or an architect: editorial).
   Deal one moment for --motion ask or a lively or loud temper; otherwise deal none. A text moment rides on a heading.
   --carry names the material the notes hold. Its default is photos on place, product and service only.
-  Only --carry words can give a main claim one thin statement section. A retired moment is never dealt. --scene deal deals the scene first (as the scene command does) and then
-  the moments around it. The WebGL budget: a page holds at most 4 live contexts (perf.mjs glPeak). The deal
+  Only --carry words can give a main claim one thin statement section. A retired moment is never dealt. --scene deal deals the scene first (as the scene command does); a page
+  with a scene takes no moment: a moment or a scene, never both (r8: a lively page dealt both spent its build on two motion
+  pieces). The WebGL budget: a page holds at most 4 live contexts (perf.mjs glPeak). The deal
   counts the contexts the page already spends - the big scene (--scene <id>: its `webgl` in
   assets/scenes/<id>/meta.json; it also leaves out that scene's avoidMoments, its twins and the ones that
   fight it, so neither pick nor check needs them as --exclude), each effect (--effects a,b: one each, worst case) and any others
@@ -538,9 +539,8 @@ function cmdPick(a) {
   let sceneMeta, dealtScene;
   if (!wantsMotion(a)) scene = null;
   if (scene === 'deal') {
-    // An optional scene must leave a compatible place for every required moment.
-    const available = beside(null).picks.length;
-    dealtScene = sceneFor(a, page, tone, hist, sc => beside(sc).picks.length >= available);
+    // a dealt scene takes the place of the moment (never both), so no scene has to leave room for one
+    dealtScene = sceneFor(a, page, tone, hist);
     sceneMeta = dealtScene.scene;
     scene = sceneMeta?.id || null;
   } else if (scene) {
@@ -552,7 +552,9 @@ function cmdPick(a) {
   }
   const ctx = { n: base.n + (sceneMeta?.webgl || 0) };
   let out;
-  try { out = beside(sceneMeta); } catch (e) { die(e.message); }
+  // a moment or a scene, never both: a page with a scene (dealt or named) is that scene's page
+  if (sceneMeta) out = { seed: options.seed, picks: [], notes: ['moment: none, the scene ' + sceneMeta.id + ' is this page\'s motion (a moment or a scene, never both)'] };
+  else try { out = beside(sceneMeta); } catch (e) { die(e.message); }
   if (a.json && !out.picks.length) console.error('moment none');
   out.notes.forEach(n => console.error(n));
   if (a.history && a.history !== true && !a['no-record']) {

@@ -192,7 +192,7 @@ world within the limits of `expressive.md`, each naming its source.
    - **`sub` lines** name a sub-skill for one job on this page (a mascot, an illustration, a logo
      mark, a chart, photo direction). Read the ones printed and use each where its condition holds: `subskills/<name>/SKILL.md`.
    - **Parts.** Pass actual content with `--has ui,views:2,steps,logos:6,questions,periods:2,pictures:3,compare,command,film,form`. Mount the matching parts from the plan. Script the single dealt demo in its named window. Keep other windows still.
-   - **Motion.** Pass `--motion ask` when the brief asks for animation, scroll effects or “wow”. Quiet pages otherwise deal `moment none` and `scene none`. Follow the named gradient or effect slot. Pass `--effect ask` for a requested moving field. A requested, lively or loud page can take one fitting moment. Follow `reveals none` or mark one content block for `reveals fade`.
+   - **Motion.** Pass `--motion ask` when the brief asks for animation, scroll effects or “wow”. Quiet pages otherwise deal `moment none` and `scene none`. Follow the named gradient or effect slot. Pass `--effect ask` for a requested moving field. A requested, lively or loud page can take one fitting moment or a scene, never both. Follow `reveals none` or mark one content block for `reveals fade`.
 
 5. **Build.** Copy the kit into the page once at the start from the installed skill folder, never from a working copy of the skill repository. Copy `assets/starter.html` to `index.html`. In it set `<html lang data-type data-radius data-buttons data-density
    data-pictures data-motion>`, the metas, the head block (`system.md`, Head) and the nav class. Link directly unless several related destinations share a panel; copy only the

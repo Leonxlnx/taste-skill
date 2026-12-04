@@ -161,9 +161,25 @@ const material = {page:'product',tone:'product',seed:'product-32',has:'photo,log
 assert.equal(dealScene(scenes, {...material, chance:1}).scene?.id, conflictingScene);
 const crowded = JSON.parse(cli('scripts/moments.mjs', 'pick', '--page', 'product', '--temper','lively', '--count','2', '--sections', '7',
   '--has', material.has, '--carry', material.carry, '--fits', 'statement,closing', '--tone', 'product', '--scene', 'deal', '--seed', 'product-32', '--exclude', [...alternatives,'window-parallax','photo-chapters','word-rotate','pinned-chapters'].join(','), '--json'));
-assert.equal(crowded.picks.length, 2);
-assert.equal(crowded.scene, null);
-console.log('A scene that would exclude the required second moment is omitted.');
+// a moment or a scene, never both (r8: a lively page dealt both): a dealt scene leaves no moment; without one, the
+// moments asked for
+assert.equal(crowded.picks.length, crowded.scene ? 0 : 2, 'a scene and moments on one page: ' + JSON.stringify(crowded));
+const named = JSON.parse(cli('scripts/moments.mjs', 'pick', '--page', 'product', '--temper','lively', '--sections', '7',
+  '--has', material.has, '--carry', material.carry, '--tone', 'product', '--scene', conflictingScene, '--seed', 'product-32', '--json'));
+assert.deepEqual(named.picks, [], 'a page with a named scene takes no moment');
+const bare = JSON.parse(cli('scripts/moments.mjs', 'pick', '--page', 'product', '--temper','lively', '--sections', '7',
+  '--has', material.has, '--carry', material.carry, '--tone', 'product', '--seed', 'product-32', '--json'));
+assert.equal(bare.picks.length, 1, 'a page without a scene takes its moment');
+let sceneDeals = 0;
+for (let i = 0; i < 24; i++) {
+  const p = JSON.parse(cli('scripts/moments.mjs', 'pick', '--page', 'product', '--temper','lively', '--sections', '7',
+    '--has', material.has, '--carry', material.carry, '--tone', 'product', '--scene', 'deal', '--seed', 'both-' + i, '--json'));
+  if (p.scene) sceneDeals++;
+  assert.ok(!(p.scene && p.picks.length), 'a scene and a moment dealt together: ' + JSON.stringify(p));
+  assert.ok(p.scene || p.picks.length === 1, 'no scene and no moment: ' + JSON.stringify(p));
+}
+assert.ok(sceneDeals > 0, 'no scene in 24 deals');
+console.log('A page takes a moment or a scene, never both (' + sceneDeals + ' scenes in 24 lively deals).');
 for (const page of ['software', 'tech', 'gaming', 'product', 'service', 'place']) {
   const history = [];
   for (let i = 0; i < 300; i++) {

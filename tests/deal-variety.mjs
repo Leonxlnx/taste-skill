@@ -94,8 +94,10 @@ for (const kind of kindsToRun) {
     const eligible = moments.filter(m => !m.retired && m.weight > 0 && m.counts !== false && !m.pointerOnly
       && fitsKind(m, kind) && needsMet(m, hasFor(kind, assets.join(',')), new Set(carry)).length === 0
       && !(action !== 'contact' && m.fits.every(f => f === 'closing')));
-    const expected = p.temper === 'quiet' ? 0 : Number(eligible.length > 0);
+    // a moment or a scene, never both: a page dealt a scene takes no moment
+    const expected = p.temper === 'quiet' || p.scene ? 0 : Number(eligible.length > 0);
     assert.equal(p.moments.length, expected, kind + '/' + i + ' moment count');
+    assert(!(p.scene && p.moments.length), kind + '/' + i + ': a scene and a moment on one page');
     if (p.temper === 'quiet') assert.equal(p.scene, null);
     assert(['still','fade','rise'].includes(p.entrance));
     assert(['none','fade'].includes(p.reveals));
