@@ -310,6 +310,7 @@ if (want('dark-kit') && browser) {
 <section class="section" id="relics"><div class="wrap"><div class="section-head"><h2>Six of the forty relics</h2><p>Each relic changes one rule of the run. You keep the ones you find.</p></div><div class="grid">${card}</div></div></section>
 <section class="section" id="story"><div class="wrap"><div class="reading-column"><h2>Why the lanterns go out</h2><p>${words}</p><figure style="margin:24px 0">${picture(680, 383, 'The sunken forest with one lantern lit')}</figure><p>${words}</p></div></div></section>
 <section class="section" id="aside"><div class="wrap"><div class="side-column"><h2>The makers</h2><p>${words}</p><figure style="margin:24px 0">${picture(600, 338, 'Three makers at a campfire')}</figure></div></div></section>
+<section class="section" id="coffee"><div class="wrap grid"><figure class="frame frame--photo" style="margin:0;grid-column:7 / -1"><img src="data:image/svg+xml;utf8,${encodeURIComponent(picture(560, 420, 'x').replace(' role="img" aria-label="x"', ' xmlns="http://www.w3.org/2000/svg"'))}" width="560" height="420" alt="Filter coffee poured at the counter" style="display:block;width:100%;height:auto"></figure><div class="span-5"><h2>Filter coffee</h2><p>${words}</p></div></div></section>
 <section class="section closing footer--statement" data-family="closing-action" id="buy"><div class="wrap"><div class="closing__cta close--type"><h2>Four lanterns are out. You have twenty minutes.</h2><a class="btn btn--primary" href="#buy">Buy on Steam</a></div></div></section>
 </main></body></html>`;
   const f = await consistency('dark-kit', html);
@@ -318,6 +319,9 @@ if (want('dark-kit') && browser) {
   assert.deepEqual(of('visual-caption').map((x) => x.msg), [], 'the collectible card\'s own lines are no captions');
   assert.deepEqual(of('half-empty', '#story').map((x) => x.msg), [], 'a centred reading column with its picture is not half-empty');
   assert.ok(of('half-empty', '#aside').some((x) => x.sev === 'FAIL'), 'a narrow column at one side is still half-empty: ' + JSON.stringify(of('half-empty')));
+  // row-gap names the usual cause: the split's other half placed on another row (r8 Fika: a photograph given
+  // grid-column 7 / -1 ahead of its text, which auto-placement put below it)
+  assert.ok(of('row-gap', '#coffee').some((x) => /sits on another row: put both on one row/.test(x.msg)), 'row-gap names the split\'s other half: ' + JSON.stringify(of('row-gap')));
   ok('on a dark page: footer-statement keeps the page\'s action, the collectible card is no caption, a centred reading column holds its picture');
 }
 

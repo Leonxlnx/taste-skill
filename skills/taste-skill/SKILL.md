@@ -151,7 +151,7 @@ world within the limits of `expressive.md`, each naming its source.
    Name what the visitor needs to know before acting and the fact in the brief that answers it.
    Give that answer its own section high on the page in the form the fact takes.
    Merge a heading, one sentence and a picture with a neighbour.
-   Then one line per section in spine order with its id, beat, visitor’s question, worked form and change to the thread, its ground, family, optional width and subject. End each row like `| family wide-product-view | width wide | shows room schedule | client brief`. Save only the section rows to .taste-skill/sections.txt.
+   Then one line per section in spine order with its id, beat, visitor’s question, worked form and change to the thread, its ground, family, optional width and subject. End each row like `| family wide-product-view | width wide | shows room schedule | client brief`; a whole row, as the plan and the checks read it: `#rooms | beat stage | which room fits us | the three rooms with sizes and prices | thread: one room picked | ground page | family wide-product-view | width wide | shows the room schedule | client brief`. Save only the section rows to .taste-skill/sections.txt.
    Use the sequence for your kind in `layouts.md`, dropping unsupported subjects. Use `split` for either orientation. Set `data-family` on each section to match its row. Change content width twice, include a wide view, use four families from seven sections, and stop after two consecutive splits. A longer page needs more client material such as another product view, integrations, a table, a real quote or questions people ask. Omit invented proof and filler. List missing material under “Client must supply”.
    Mark the sections that are your own design. Count the sections, and note what the page really
    carries: a sentence worth a statement, a list the brief names, photographs that show a claim,
@@ -240,7 +240,7 @@ world within the limits of `expressive.md`, each naming its source.
    a run your shell moved to the background anyway is read to that line, never started twice. Fix what it lists and run it again until its last line is `GATE: PASS`
    or `GATE: OPEN`, three rounds at most (in Claude Code it also runs when you finish). Between
    rounds use `consistency.mjs index.html --quick --widths 1440,390` for the part you changed, not the full
-   run. Before the last round run `node <skill>/scripts/perf.mjs index.html --profile <dir>` and
+   run. Before the last round take the close look (`inspect.mjs --round`, below: so it is not lost if the rounds run out), run `node <skill>/scripts/perf.mjs index.html --profile <dir>` and
    shoot 1024 and 768 once.
 
    `GATE: SETUP`: arm what a browser can open (step 1) and run it again. `GATE: ERROR`: fix what

@@ -5694,7 +5694,11 @@ function lib(itemContext) {
         if (empty <= 0.4 || Math.abs(gl - gr) <= 0.15 * cw) continue; // full enough, or centred on purpose
         const bottom = Math.max(...row.items.map(({ q }) => q.bottom));
         const k0 = row.items.find(({ k }) => surface(k)).k;
-        add(out, 'row-gap', 'FAIL', k0, `fills ${Math.round((1 - empty) * 100)}% of its grid row and leaves ${Math.round(empty * 100)}% of it empty on the ${gr > gl ? 'right' : 'left'}`,
+        // the usual cause: the other half of a split was placed on another row (a picture given grid-column 7 / -1 ahead
+        // of its text, which auto-placement then puts below it: r8, a photograph alone in the right half of its row)
+        const room = Math.max(gl, gr), partner = rows.find((w) => w !== row && w.items.some(({ q }) => q.width <= room + 2))?.items.find(({ q }) => q.width <= room + 2);
+        add(out, 'row-gap', 'FAIL', k0, `fills ${Math.round((1 - empty) * 100)}% of its grid row and leaves ${Math.round(empty * 100)}% of it empty on the ${gr > gl ? 'right' : 'left'}` +
+          (partner ? `; ${sel(partner.k)} would fit there but sits on another row: put both on one row (grid-row: 1 on both, or give the one that comes first in the markup its own grid-column)` : ''),
           [...row.items.map(({ q }) => q), Object.assign({ left: cl, top: row.top, width: cw, height: bottom - row.top }, { ref: true })]);
       }
       if (rows.length >= 2) {

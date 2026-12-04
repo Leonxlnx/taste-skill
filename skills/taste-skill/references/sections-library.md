@@ -1006,7 +1006,7 @@ row. On a dark page system.css keeps it a step darker than the page with a hairl
 
 ## footer-visit
 
-Use the name, a link to the visit section, supplied routes and the legal line. The address, directions and hours belong together in the visit section. Sparse links wrap on phones.
+`<footer class="footer footer--visit">` (the checks read the class). Use the name, a link to the visit section, supplied routes and the legal line. The address, directions and hours belong together in the visit section. Sparse links wrap on phones.
 
 ## footer-statement
 

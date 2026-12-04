@@ -539,6 +539,8 @@ for (const whole of [false, true]) {
   fs.appendFileSync(notes, '\nSignature: #<section id> | <what a visitor will remember> | <how>\n');
   r = gate(dir, [], { env });
   check(ids().includes('signature-notes'), `  a line with its <placeholders> left is not a signature (${r.last})`, r.out);
+  // round 2 of 3 with no polish round recorded: the close look is asked for before the last round (r8: an OPEN build never reached it)
+  check(/round 2 of 3/.test(r.last) && /The next round is the last\. Before it, take the close look: .*inspect\.mjs/.test(r.out), '  one round left, no polish round: the gate asks for the close look before the last round', r.out);
   fs.writeFileSync(notes, fs.readFileSync(notes, 'utf8').replace(/^Signature:.*$/m, 'Signature: #board | the frame sizes laid on a real desk at full scale | one light, three tones, a contact shadow under each frame'));
   r = gate(dir, [], { env });
   check(!ids().includes('signature-notes') && ids().includes('signature-unmarked') && /#board/.test(r.out), `  the notes name it; the page does not mark it, and the FAIL names #board (${r.last})`, r.out);

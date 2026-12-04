@@ -1538,4 +1538,8 @@ if (HOOK) {
 }
 printAll(`gate: ${n} FAIL open${reused ? ' (page unchanged since the last run: results reused, not a new round)' : ''}`);
 print(rule);
+// the close look before the last round (r8: a build that ended OPEN never reached the polish step, which the gate reads
+// only once every other check passes): with one round left and no polish round recorded, run it now
+if (k === MAX - 1 && !/^## Round \d+/m.test((() => { try { return fs.readFileSync(path.join(dot, 'polish.md'), 'utf8'); } catch { return ''; } })()))
+  print(`The next round is the last. Before it, take the close look: node "${path.join(here, 'inspect.mjs')}" <page> --round, open its sheets and write under **Changed** what you fix (SKILL.md step 6), so the polish step is not lost if the rounds run out.`);
 console.log(`GATE: FAIL ${n} (round ${k} of ${MAX})`); process.exit(1);
