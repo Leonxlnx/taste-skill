@@ -76,6 +76,17 @@ if (claudePlugin && claudeMarket) {
   else if (root.name !== claudePlugin.name) fail('.claude-plugin/plugin.json', `name "${claudePlugin.name}" differs from the marketplace entry "${root.name}"`);
 }
 
+// claude.ai takes an uploaded plugin zip of at most 30 MB and 200 files (#243, #244): while the skill is bigger, no
+// README sends claude.ai users to "Download ZIP"; they add the marketplace instead
+{
+  let files = 0, bytes = 0;
+  const walk = (d) => { for (const e of readdirSync(d, { withFileTypes: true })) { const p = join(d, e.name); if (e.isDirectory()) walk(p); else { files++; bytes += statSync(p).size; } } };
+  walk(join(SKILLS, 'taste-skill'));
+  if (files > 200 || bytes > 30e6) for (const f of readdirSync(ROOT).filter((n) => /^README(\.[\w-]+)?\.md$/.test(n))) {
+    if (/Download ZIP/i.test(readFileSync(join(ROOT, f), 'utf8'))) fail(f, `tells claude.ai users to upload the repository's zip, but the skill alone is ${files} files and ${(bytes / 1e6).toFixed(1)} MB (claude.ai takes 200 files and 30 MB): point them to the marketplace`);
+  }
+}
+
 // the default skill's data files
 const lib = join(SKILLS, 'taste-skill', 'library');
 if (existsSync(lib)) for (const f of readdirSync(lib)) if (f.endsWith('.json')) { try { JSON.parse(readFileSync(join(lib, f), 'utf8')); } catch (e) { fail(`skills/taste-skill/library/${f}`, 'invalid JSON: ' + e.message); } }

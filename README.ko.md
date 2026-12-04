@@ -97,7 +97,7 @@ Claude Code 안에서 다음 명령을 실행하세요. 스킬에는 `taste-skil
 /plugin install taste-skill@taste-skill
 ```
 
-`/plugin update`로 나중에 업데이트할 수 있습니다. claude.ai에서는 저장소의 zip 파일(GitHub의 **Code > Download ZIP**)을 **Customize > Plugins > Add > Upload plugin**에서 업로드하세요.
+`/plugin update`로 나중에 업데이트할 수 있습니다. claude.ai에서는 **Customize > Plugins > Manage marketplaces**에서 저장소(`https://github.com/Leonxlnx/taste-skill`)를 마켓플레이스로 추가한 뒤 taste-skill을 설치하세요. 저장소 zip 파일은 업로드할 수 없습니다. claude.ai는 최대 30MB, 200개 파일까지만 받지만 이 스킬은 약 40MB, 2,000개가 넘는 파일로 되어 있습니다.
 
 </details>
 

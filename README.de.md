@@ -97,7 +97,7 @@ Führe diese Befehle in Claude Code aus. Der Skill liegt im Namensraum `taste-sk
 /plugin install taste-skill@taste-skill
 ```
 
-Mit `/plugin update` aktualisierst du ihn später. Auf claude.ai lädst du das ZIP des Repositorys (**Code > Download ZIP** auf GitHub) unter **Customize > Plugins > Add > Upload plugin** hoch.
+Mit `/plugin update` aktualisierst du ihn später. Auf claude.ai fügst du das Repository unter **Customize > Plugins > Manage marketplaces** als Marketplace hinzu (`https://github.com/Leonxlnx/taste-skill`) und installierst taste-skill von dort. Das ZIP des Repositorys lässt sich dort nicht hochladen: claude.ai nimmt höchstens 30 MB und 200 Dateien an, der Skill hat rund 40 MB in über 2.000 Dateien.
 
 </details>
 
