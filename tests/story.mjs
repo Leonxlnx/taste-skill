@@ -12,7 +12,7 @@ import { readStory, storyFindings, isLabel } from '../skills/taste-skill/scripts
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const skill = path.join(root, 'skills', 'taste-skill');
-const tmp = fs.mkdtempSync(path.join(process.env.TASTE_SKILL_TMP || (process.platform === 'win32' ? 'D:/tmp/night-1124/story' : os.tmpdir()), 'story-test-'));
+const tmp = fs.mkdtempSync(path.join(process.env.TASTE_SKILL_TMP || os.tmpdir(), 'story-test-'));
 const stories = JSON.parse(fs.readFileSync(path.join(skill, 'library', 'stories.json'), 'utf8'));
 const ok = (m) => console.log('ok - ' + m);
 

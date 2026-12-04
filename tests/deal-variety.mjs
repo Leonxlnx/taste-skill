@@ -12,7 +12,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../skil
 const load = file => JSON.parse(fs.readFileSync(file, 'utf8'));
 const opt = key => { const i = process.argv.indexOf('--' + key); return i < 0 ? undefined : process.argv[i + 1]; };
 const kinds = ['software', 'gaming', 'tech', 'product', 'service', 'place'];
-const temp = process.env.TASTE_SKILL_TMP || (process.platform === 'win32' ? 'D:/tmp/night-1124/dealers' : os.tmpdir());
+const temp = process.env.TASTE_SKILL_TMP || os.tmpdir();
 fs.mkdirSync(temp, { recursive: true });
 const run = opt('run-dir') || fs.mkdtempSync(path.join(temp, 'deal-variety-'));
 const cwd = path.join(run, 'project');

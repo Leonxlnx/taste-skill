@@ -14,7 +14,7 @@ import { dealScene, readScenes } from '../skills/taste-skill/scripts/moments.mjs
 import { dealContent } from '../skills/taste-skill/scripts/content-deal.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../skills/taste-skill');
-const temp = process.env.TASTE_SKILL_TMP || (process.platform === 'win32' ? 'D:/tmp/night-1124/dealers' : os.tmpdir());
+const temp = process.env.TASTE_SKILL_TMP || os.tmpdir();
 fs.mkdirSync(temp, { recursive: true });
 const dir = fs.mkdtempSync(path.join(temp, 'deal-materials-'));
 const cli = (script, ...args) => execFileSync(process.execPath, [path.join(root, script), ...args], {
