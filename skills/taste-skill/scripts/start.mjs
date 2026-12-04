@@ -1056,7 +1056,15 @@ if (cmd === 'deal') {
   line('action', actionColour + ': set data-action="' + actionColour + '" on html.');
   if (shows) shows.forEach((subject,i) => line('section ' + (i+1), 'shows  ' + subject + (sectionPairs[i].length ? ' · pair ' + sectionPairs[i].join(', ') : '')));
   console.log(pad + 'A pair is a finished piece of the same kind: ' + ref + '/assets/craft/pairs/<id>.html. Open it before you draw; references/craft.md names its moves.');
-  line('nav', plan.nav + ': link directly. A panel groups several real destinations.' + (page === 'software' ? ' Put supplied sign-in, docs, status or store routes here and in the footer. Otherwise link the setup section as Quickstart in both.' : ''));
+  // a Quickstart only for a developer tool or software with a setup step; a consumer app's route is its download or
+  // store link (r8: a habit app was told to link a Quickstart it does not have)
+  const told = briefWords + ' ' + (shows || []).join(' ');
+  const setupStep = trade === 'devtool' || assets.has('command') || /\b(?:install|set ?up|setup|npm|pip|brew|cli|sdk|api keys?|quickstart|self-host\w*|docker)\b/i.test(told);
+  const consumerApp = !setupStep && (action === 'link' || /\b(?:iphone|android|app store|google play|ios app|mobile app|download the app|habit app)\b/i.test(told));
+  line('nav', plan.nav + ': link directly. A panel groups several real destinations.' + (page === 'software' ? ' Put supplied sign-in, docs, status or store routes here and in the footer.' +
+    (setupStep ? ' Without them, link the setup section as Quickstart in both.'
+      : consumerApp ? ' Without them, the route is the download or store link (a reserved address with data-needs while it is missing), never a Quickstart.'
+      : ' Without them, link the sections the page has; a Quickstart only for a setup step.') : ''));
   line('close', closeTaken ? 'none: ' + closeTaken + ' is the close. Keep only the footer links row.' : close + (close === 'close-form' ? ' (the full form in the last section of main, starter.html close-form template)' : ' in the last section of main (use only if the final section has no form or booking panel)'));
   line('footer', plan.footer + (footerWordmark ? ' with data-wordmark="large"' : '') + ': group supplied product parts, page sections, company routes and legal links by task. Set the name, links and supplied legal line in a row for sparse destinations. A column heading needs at least three links. Put a statement or gradient ground on the closing section, leaving the links on their own ground.');
   line('buttons', 'data-buttons="' + plan.buttons + '" on <html>' + (expressive ? ' (an expressive family, expressive.css; name its source, else take solid)' : '') + (plan.buttons === 'arrow' ? ' (keep the main button text-only)' : '') + ' · mark data-mark="' + plan.mark + '" (or the client\'s logo)');

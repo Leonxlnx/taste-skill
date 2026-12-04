@@ -116,7 +116,7 @@ The centred proof and close deal uses `.section-head--center` on the heading or 
 
 The final section of main holds the closing action and any dealt band. Follow it with a footer containing the name, supplied links and the legal line. Use one row for a few destinations. Give a group a heading when it has at least three related links. A place links to its visit section for hours and directions. Keep legal and photograph credits together. Include social links only when the brief supplies the accounts.
 
-Only the dealt large-wordmark option adds `data-wordmark="large"` to the footer. Use the supplied contact at 18–20px in `.footer-contact`. Put supplied sign-in, docs, status or app store routes in both navigation and footer. For software without those URLs, link the setup section as Quickstart in both.
+Only the dealt large-wordmark option adds `data-wordmark="large"` to the footer. Use the supplied contact at 18–20px in `.footer-contact`. Put supplied sign-in, docs, status or app store routes in both navigation and footer. For a developer tool or software with a setup step and without those URLs, link the setup section as Quickstart in both; a consumer app links its download or store page, a service its booking.
 
 ## Cards, lists and forms
 

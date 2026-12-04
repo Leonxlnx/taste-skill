@@ -250,6 +250,27 @@ if (want('headline-length')) {
   ok('one headline length: twoLineChars 45 in heroes.json, check.mjs and the quiet-size heroes; the centred h1 holds it on two lines');
 }
 
+// ---------------------------------------------------------------- 4: a Quickstart only where there is a setup step
+// r8 Pebble (a habit app): the plan told every software page to link its setup section as Quickstart. Now a developer
+// tool or software with a setup step links a Quickstart; a consumer app's route is its download or store link.
+if (want('quickstart')) {
+  const nav = (args) => {
+    const dir = fs.mkdtempSync(path.join(TMP, 'plan-'));
+    fs.mkdirSync(path.join(dir, '.taste-skill'));
+    const r = node([path.join(SKILL, 'scripts/start.mjs'), 'plan', '--page', 'software', '--has', 'ui', '--no-recent', '--no-record', ...args], dir);
+    assert.equal(r.status, 0, r.stderr);
+    return (r.stdout.match(/^  nav  .*$/m) || [''])[0];
+  };
+  assert.match(nav(['--trade', 'devtool', '--brief', 'A CLI that syncs two databases']), /link the setup section as Quickstart/);
+  assert.match(nav(['--brief', 'A self-hosted analytics tool: install it with one docker command']), /link the setup section as Quickstart/);
+  const app = nav(['--action', 'link', '--brief', 'Pebble is a habit app for iPhone and Android']);
+  assert.match(app, /the route is the download or store link/);
+  assert.doesNotMatch(app, /as Quickstart/);
+  assert.doesNotMatch(nav(['--brief', 'A scheduling tool for small clinics']), /link the setup section as Quickstart/);
+  for (const f of ['references/sections.md', 'references/system.md']) assert.match(fs.readFileSync(path.join(SKILL, f), 'utf8'), /developer tool or software with a setup step/);
+  ok('a Quickstart only for a developer tool or a setup step; a consumer app routes to its download or store link');
+}
+
 if (browser) {
   // the kit link first, alone (a non-recursive rmdir removes a junction, never what it points at), then the scratch
   try { fs.rmdirSync(path.join(TMP, 'assets')); } catch { try { fs.unlinkSync(path.join(TMP, 'assets')); } catch { /* gone */ } }

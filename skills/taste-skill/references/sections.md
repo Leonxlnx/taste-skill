@@ -75,7 +75,7 @@ Keep the kind and frame in the working plan. Only the section rows go into `sect
 - **Repeated items.** Features, services, posts, steps and people sit on the page, with a picture when the subject needs one, a heading and a sentence. A plan, product, document or room that people can act on may use a flat box: the box is flat, the thing in it is finished (`craft.md`, The section as a picture). Separate rows with space.
 - **Two boxes deep at most:** a card and its picture panel, or a panel and its UI. A card whose
   panel holds UI drops its box (`.card--open`) or runs the panel flush (`.panel--flush`).
-- **Real destinations.** Direct links are the default. Use a panel for several related destinations; its label predicts what opens. Put supplied sign-in, docs, status and store links in both nav and footer. Without those links, a software page links its setup section as Quickstart in both. Use real page IDs for local links.
+- **Real destinations.** Direct links are the default. Use a panel for several related destinations; its label predicts what opens. Put supplied sign-in, docs, status and store links in both nav and footer. Without those links, a developer tool or software with a setup step links its setup section as Quickstart in both; a consumer app's route is its download or store link, a service's its booking. Use real page IDs for local links.
 - **At 390** the page keeps the desktop's grounds, photographs and order, each photograph after
   its text.
 - **At 768 and 820** (the judges' tablet, held upright) the sections stack and grow; the first
