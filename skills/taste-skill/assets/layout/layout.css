@@ -535,7 +535,7 @@ h1.ly-locked { white-space: nowrap; text-wrap: nowrap; }
 
 /* 10. Centred copy above a complete product window in normal flow. */
 .hero--centred .hero__c { display: grid; justify-items: center; text-align: center; gap: var(--s-4); max-width: 880px; margin-inline: auto; }
-.hero--centred h1 { max-width: 16ch; }
+.hero--centred h1 { max-width: 24ch; }   /* 45 characters on two lines at 1440 (layout-v4.md, Quiet sizes; heroes.json maxChars) */
 .hero--centred .hero__lead { max-width: 66ch; color: var(--muted); }
 .hero--centred .btn-row { justify-content: center; margin-top: var(--s-3); }
 .hero--centred > .wrap > .hero-text { display: flex; flex-direction: column; }

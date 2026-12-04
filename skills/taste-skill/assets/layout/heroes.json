@@ -1,5 +1,7 @@
 {
  "about": "The hero types of layout v4 (references/layout-v4.md section 3), each built in this folder as hero-<id>.html and shot at 1440x900, 1024x768, 820x1180 and 390x844. A builder deals one at random by the brief's type and the material it really has: node <skill>/assets/layout/deal.mjs --type <software|product|service> --has <photo,ui,film,object,ground>. A place with a matching photograph uses hero-place.html in one of five forms. Without one it uses the statement hero. A hero takes the height of its copy from 72svh to 100svh. A large picture or product window fills the first screen. Where the next section begins in view, keep its heading and action whole. Its blocks stand on the container's two lines (x 80 and 1360 at 1440, 24 and 366 at 390) or run edge to edge; never out to one viewport edge only. The foot form allows a bottom scrim up to 35% over the lowest 40%. Dimensions are measured on the shipped demos at 1440×900 and 390×844. Quiet headline sizes are independent of --ly-scale. A dealt product window with hero--peek can extend below the fold with at least 420px visible at 1440x900.",
+ "twoLineChars": 45,
+ "twoLineCharsAbout": "A headline of up to this many characters stands on at most two lines at 1440 (layout-v4.md, Quiet sizes): check.mjs holds every hero to it, and each hero set at the quiet h1 size (--ly-h1: split, product, film, centred) takes it as its maxChars. A hero set larger (photo, editorial, word, triptych) caps lower; place, collage and statement allow more on three lines.",
  "fields": {
   "types": "Eligible page types and weights. A game uses the gaming weights. A place with pictures takes the place hero. A product without a picture takes split with its own built view.",
   "needs": "Material the hero uses. A vertical bar means either. photo is a photograph of the subject, art its artwork, ui its screen, film actual footage, object a cut-out or render, setting a game world to illustrate, and ground a flat field.",
@@ -226,7 +228,7 @@
      2,
      2
     ],
-    "maxChars": 40
+    "maxChars": 45
    },
    "grid": {
     "head": "Set the proposition and its action above the product across the content width.",
@@ -521,7 +523,7 @@
      2,
      3
     ],
-    "maxChars": 42
+    "maxChars": 45
    },
    "grid": {
     "frame": "span-12 (1280) from 16 under the nav to 16 above the fold",
@@ -751,7 +753,7 @@
      2,
      3
     ],
-    "maxChars": 36
+    "maxChars": 45
    },
    "grid": {
     "text": "Centre the copy in 80% of the content width.",

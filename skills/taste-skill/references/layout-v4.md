@@ -168,7 +168,7 @@ On a phone, a product or hardware split with offer facts keeps its lead, action 
   one thing, the nav mark's initial tile (`.mark--initial`); a static face (Instrument Serif) sets
   that tile in `var(--display-weight)`. Never 700 or 800 (the letters moment's own 700 aside). No
   light weight under 20px.
-- **Quiet sizes at 1440 and 390.** H1 64/36, H2 40/28, H3 and item titles 20/18 at weight 500, lead 18/16, body 16, nav 14 and buttons 15. H2 tracking is −0.008em, H3 tracking zero. Set the headline across at least 54% of the wrap. A title of 45 characters or fewer fits two desktop lines. Use up to 80px for at most 20 characters or 48px for long titles. Leave 120px below the nav at desktop and 72px on phone, or centre the copy against its picture.
+- **Quiet sizes at 1440 and 390.** H1 64/36, H2 40/28, H3 and item titles 20/18 at weight 500, lead 18/16, body 16, nav 14 and buttons 15. H2 tracking is −0.008em, H3 tracking zero. Set the headline across at least 54% of the wrap. A title of 45 characters or fewer fits two desktop lines (`heroes.json` twoLineChars): every hero at this size (split, product, film, centred) takes 45 as its maxChars; a hero set larger caps lower, as the deal prints. Use up to 80px for at most 20 characters or 48px for long titles. Leave 120px below the nav at desktop and 72px on phone, or centre the copy against its picture.
 - Display text of 40px or more outside a grid item counts as a heading; a statement set at h2 size
   is a fault. A dealt large footer wordmark may be larger.
 

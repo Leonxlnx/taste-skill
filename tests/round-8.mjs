@@ -234,6 +234,22 @@ if (want('control-progress')) {
   }
 }
 
+// ---------------------------------------------------------------- 14: one headline length
+// r8 Lumen: the centred hero's maxChars of 36 (its h1 at 16ch) cut a headline that the quiet-size rule (45 characters on
+// two lines at 1440) and check.mjs's hero-lines allow. One number: heroes.json twoLineChars, read by check.mjs, and the
+// maxChars of every hero at the quiet h1 size.
+if (want('headline-length')) {
+  const H = JSON.parse(fs.readFileSync(path.join(SKILL, 'assets/layout/heroes.json'), 'utf8'));
+  assert.equal(H.twoLineChars, 45);
+  for (const id of ['split', 'product', 'film', 'centred']) assert.equal(H.heroes.find((h) => h.id === id).h1.maxChars, H.twoLineChars, id + ' takes the two-line length');
+  const check = fs.readFileSync(path.join(SKILL, 'assets/layout/check.mjs'), 'utf8');
+  assert.match(check, /authored\.length <= twoLineChars \? 2/);
+  assert.doesNotMatch(check, /authored\.length <= 45/);
+  assert.match(fs.readFileSync(path.join(SKILL, 'assets/layout/layout.css'), 'utf8'), /\.hero--centred h1 \{ max-width: 24ch; \}/);
+  assert.match(fs.readFileSync(path.join(SKILL, 'references/layout-v4.md'), 'utf8'), /45 characters or fewer fits two desktop lines \(`heroes.json` twoLineChars\)/);
+  ok('one headline length: twoLineChars 45 in heroes.json, check.mjs and the quiet-size heroes; the centred h1 holds it on two lines');
+}
+
 if (browser) {
   // the kit link first, alone (a non-recursive rmdir removes a junction, never what it points at), then the scratch
   try { fs.rmdirSync(path.join(TMP, 'assets')); } catch { try { fs.unlinkSync(path.join(TMP, 'assets')); } catch { /* gone */ } }

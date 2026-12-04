@@ -75,7 +75,7 @@ if (!/^https?:\/\//i.test(target)) {
   if (!port) { console.error('check: no free port in 5770-5779'); process.exit(2); }
   url = `http://127.0.0.1:${port}/${path.relative(root, file).split(path.sep).map(encodeURIComponent).join('/')}`;
 }
-const { heroes } = JSON.parse(fs.readFileSync(path.join(here, 'heroes.json'), 'utf8'));
+const { heroes, twoLineChars } = JSON.parse(fs.readFileSync(path.join(here, 'heroes.json'), 'utf8'));
 // the stress: the page's own h1 markup (from its source, before layout.js split it) with words from the
 // lead added to its last plain text until it holds maxChars characters; the letters moment is left off
 const STRESS = String.raw`(async (maxChars) => {
@@ -233,7 +233,7 @@ try {
     const h = heroes.find(x => x.id === id);
     const authored = await ev("document.querySelector('main h1')?.innerText.trim() || ''");
     const lines = res.hero?.h1?.lines;
-    const limit = h && (W >= 1400 ? (authored.length <= 45 ? 2 : Math.max(3,h.h1.lines[0])) : W <= 420 ? h.h1.lines[1] : null);
+    const limit = h && (W >= 1400 ? (authored.length <= twoLineChars ? 2 : Math.max(3,h.h1.lines[0])) : W <= 420 ? h.h1.lines[1] : null);
     if (limit && lines > limit) res.findings.push({ sev:kitDemo ? 'FAIL' : 'WARN', rule:'hero-lines', where:'section.hero h1', detail:'“'+authored+'” wraps to '+lines+' lines at '+W+'px against a limit of '+limit+', so widen the headline column.' });
     if (!opt('no-stress')) {
       // an h1 set as lettering is the name itself (references/expressive.md): no test headline stands in for it
