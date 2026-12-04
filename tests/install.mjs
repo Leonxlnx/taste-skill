@@ -32,7 +32,13 @@ try {
   const skill = join(fixture, 'skills', 'different-folder');
   mkdirSync(skill, { recursive: true });
   mkdirSync(home);
+  // what an install must hold: the worked examples, the craft (references, the gallery and every pair), the close look
+  // and the crude checks, the sub-skills; SECURITY.md ships beside the skill at the repository's root
+  const pairs = readdirSync(join(root, 'skills', 'taste-skill', 'assets', 'craft', 'pairs')).filter((f) => f.endsWith('.html')).map((f) => 'assets/craft/pairs/' + f);
+  assert.ok(pairs.length >= 22, `assets/craft/pairs holds ${pairs.length} pairs`);
+  assert.ok(existsSync(join(root, 'SECURITY.md')), 'SECURITY.md is missing at the repository root');
   const shipped = ['assets/own/index.html', 'assets/own/index.fragment.html', 'library/ideas.json', 'references/compose.md',
+    'references/craft.md', 'references/craft-checklist.json', 'assets/craft/index.html', ...pairs, 'scripts/inspect.mjs', 'scripts/craft-checks.mjs',
     ...['mascot','illustrate','brand-mark','data-picture','image-direction'].map(name => 'subskills/' + name + '/SKILL.md')];
   for (const file of shipped) {
     mkdirSync(dirname(join(skill, file)), { recursive: true });

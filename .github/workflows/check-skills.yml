@@ -33,6 +33,8 @@ jobs:
         run: node tests/install.mjs
       - name: Security (servers, browser pipe, link-checked writes, hosts, processes, Stop hook; no browser)
         run: node tests/security-static.mjs
+      - name: The craft gallery (pairs, moves, no network; no browser)
+        run: node tests/craft.mjs --no-browser
       - name: Static toolbox exports
         run: node tests/tools.mjs --static
       - name: Scripts parse

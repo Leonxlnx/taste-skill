@@ -26,6 +26,34 @@ The 24-site comparison showed price lists padded with photographs, games without
 - The history shared across projects (`recent.json`) is off unless `--recent <file>` or `TASTE_SKILL_RECENT` names it; nothing is written in the home folder by default.
 - `palettes.json` no longer names the two reference sites scanners flagged (#233). The README says what reaches the network, also during the Stop hook (#211). The photo 855 credit links to its page (#210).
 - `tests/security-static.mjs` checks all of this without a browser, in CI.
+- `scripts/inspect.mjs` serves its page and sheets, starts Chrome and writes its files through the same modules; `photos.mjs` lets ffmpeg write its WebP into a new temporary folder of its own (`files.mjs makeTempDir`).
+
+### Finished visuals: craft, the close look, the signature move
+
+The model has good ideas and executes them crude: a thermal camera as eleven flat shapes, a phone with three rows, a mascot that moves one arm. This release shows the bar and makes the builder look at its own work.
+
+- `references/craft.md`: 46 named moves in nine groups (drawn objects, characters, scenes, product views, devices, data pictures, type, the section as a picture, sections built from parts), each with a number to check, and a finish checklist of fifteen questions.
+- `assets/craft/`: 22 pairs, each the same idea as first built and finished: camera, callout, iso-object, bun, floor-plan, route-map, icons, mascot, quay, shop-front, game-hero, product-window, phone-app, data-picture, type-hero, section, dark-hero, pricing, quote, proof-row, feature-grid and photo-stand-in. The crude halves are rebuilt from real test pages, or written the way builders draw where no page had the kind.
+- Thirteen sentences in seven references that taught flat, shadowless or grey-box work now name the bar; `backgrounds.md` says its ban on gradients and shadows is about grounds and panels, never a picture inside a section. The mascot, illustrate, data-picture, image-direction and brand-mark sub-skills name their pairs; the mascot, illustrate and image-direction examples were rebuilt to the bar.
+- `SKILL.md` sends the builder there: in the plan every visual names the pair of its kind; in the build `craft.md` is read once and a visual is finished when its close-up passes the checklist; in the look each crop sits beside the finished half of its pair.
+- The plan names the closest pair for the hero's visual, the views and each section's subject (`pairs` in `plan.json`).
+- The signature move: before the deal the builder writes one line in `.taste-skill/copy.md` (`Signature: #section | what a visitor will remember | how it is made`), from the brief and its own idea, and marks that section `data-signature`. It may bend the dealt frame and is finished first. The plan prints a `signature` reminder; the gate FAILs `signature-notes` and `signature-unmarked`.
+- The close look: `scripts/inspect.mjs` renders the page at 1440 and 390 at twice the pixels, cuts out every visual with its frame, and writes contact sheets, the crops and measured hints (share of the frame, tones, fills, gradients, strokes, rows, text cut by the edge) with the finish questions of `references/craft-checklist.json`. `--round` keeps a polish record. Once every other check passes, the gate's polish step asks for two rounds with a change listed (`polish-missing`, `polish-once`, `polish-stale`); it is never a round and never waived. `gate.mjs --fingerprint` prints the page's fingerprint.
+- `scripts/craft-checks.mjs` warns on the crude kinds at 1440: `flat-drawing`, `no-shadow`, `one-weight`, `small-in-frame` (the same 35% share as `view-thin` and the close look's hint), `opaque-borders` in a product view, `no-scale-contrast` in a type-only hero or a statement, and `use-unstyled` (an svg `<use>` coloured by a descendant selector renders black). Icons, marks, charts, maps and a drawing marked `data-style="line"` are left alone. On the pairs they catch 17 of 22 crude halves and no finished one (`tests/craft.mjs`).
+
+### Community fixes
+
+Thank you to everyone who reported and fixed these.
+
+- WebPs from `photos.mjs fetch` load in every browser: ffmpeg writes each one to a file, so its size header is whole (#224, PR #225 by Tanmay Shah).
+- Bowtie diagrams pulse every destination (#216, PR #217 by zhang.kom).
+- The checker warns when a phone frame shows under 60% of a photograph (`photo-crop`, PR #220 with zhang.kom) and when a phone gets a soft photograph (`photo-sharp`, #215); it fails a stretched picture (`photo-stretch`) and warns on one over 1.5 screens tall (`photo-tall`, #223).
+- Open-now reads opening hours that run past midnight (PR #221 by thejesh23).
+- The gate removes the previous consistency report before a run, so a checker that dies is never judged by an old report (PR #222 by thejesh23).
+- copy-lint skips inline code in drafts (PR #240 with CokeRoach) and reads sentences, names and headings in any script (PR #214 with Dr. Mohammed Lubbad).
+- README: install steps for Pi (PR #226 with Fred Junior), in all five languages; claude.ai installs from the plugin marketplace, not from a zip it cannot take (#244).
+- The first screen holds still while an iOS toolbar hides: `--vh100` and the `vh-*` classes from the starter's head script (#245).
+- A page that cannot be opened is said so by both checkers, with the reason; `start.mjs plan --hero <id>` holds the page to a hero the brief prescribes; privacy, terms and imprint pages are not held to the picture count; motion.md says not to fade content in from nothing with a scroll-driven animation (#223).
 
 ### What's new
 
