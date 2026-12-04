@@ -222,6 +222,11 @@ Every page's `<head>` holds, as `starter.html` has it:
 - `meta name="theme-color"`: the page ground, `--p-bg` as `start.mjs` prints it.
 - `link rel="canonical"` only with the client's domain; until then it stays a comment and the
   report lists it [share-meta].
+- The one-line screen-height script after the entrance guard: it writes `--vh100` and the
+  `vh-800`, `vh-720` and `vh-700` classes, which `system.css` and `layout.css` read in place of
+  `svh` and height queries. Chrome and Brave on iOS resize the page while their toolbar hides on a
+  scroll; without the script the hero grows and shrinks there. A page that does not start from the
+  starter copies the line.
 
 ## Motion
 

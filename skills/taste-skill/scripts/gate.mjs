@@ -935,7 +935,9 @@ async function browserChecks(target, proj, opts, gateDir) {
   // consistency.mjs, with what step 6 passes it
   {
     const prof = freshProfile('consistency'), out = path.join(gateDir, 'consistency'), t = Date.now();
-    try { ensureDir(out); fs.rmSync(path.join(out, 'rendered.html'), { force: true }); } catch { /* none, or a link the checker refuses to write through */ }
+    // an earlier run's files: a run that dies before it writes its own must not be read as this one.
+    // The folder is checked first (files.mjs ensureDir): a link there is refused and nothing in it is removed
+    try { ensureDir(out); for (const f of ['rendered.html', 'report.json']) fs.rmSync(path.join(out, f), { force: true }); } catch { /* none, or a link the checker refuses to write through */ }
     let products = '', askIds = [];
     try {
       const notes = fs.readFileSync(path.join(gateDir, '..', 'copy.md'), 'utf8');

@@ -22,14 +22,14 @@
 /* ---------------------------------------------------------------- tokens */
 :root {
   --ly-nav: var(--nav, 72px);
-  --ly-screen: calc(100svh - var(--ly-nav));      /* one screen under the fixed header: 828 at 1440x900, 788 at 390x844 */
+  --ly-screen: calc(var(--vh100, 100svh) - var(--ly-nav));      /* one screen under the fixed header: 828 at 1440x900, 788 at 390x844 */
   --ly-pad: var(--padt, 112px);
   --ly-hero-pad: var(--hgap, 48px);
   --ly-head-gap: var(--head-gap, 48px);            /* a section's heading block to its visual (system.css) */
   /* the tallest a picture in a section gets, the screen under the header less 128px (700 at 1440x900), and the
      hero's content box (716 = 900 - 72 - 48 - 64) */
-  --ly-fit: calc(100svh - var(--nav, 72px) - 128px);
-  --ly-hero-h: calc(100svh - var(--nav, 72px) - var(--hgap, 48px) - var(--hpadb, 64px) - var(--bar, 0px));
+  --ly-fit: calc(var(--vh100, 100svh) - var(--nav, 72px) - 128px);
+  --ly-hero-h: calc(var(--vh100, 100svh) - var(--nav, 72px) - var(--hgap, 48px) - var(--hpadb, 64px) - var(--bar, 0px));
   --ly-scale: 1;
   /* hero sizes: straight lines from 390 to 1440, times the pairing's --ly-scale (layout-v4.md, section 3) */
   --ly-h1:       calc(var(--ly-scale) * clamp(40px, 3.048vw + 28.11px, 72px));    /* 72 / 40: split, product, film, centred */
@@ -128,8 +128,14 @@ main > .section:not(:where(.own, [data-own])) .section-head { margin-bottom: var
 }
 
 @media (max-width: 639px) and (max-height: 720px) {
-  main > .hero--split { max-height: none; }
-  .hero--split .hero__media { min-height: min(22svh, 150px); margin-top: var(--s-3); }
+  :where(:root:not(.vh-js)) main > .hero--split { max-height: none; }
+  :where(:root:not(.vh-js)) .hero--split .hero__media { min-height: min(calc(var(--vh100, 100svh) * .22), 150px); margin-top: var(--s-3); }
+}
+/* the same where the starter's head script holds the screen height (html.vh-720): a height query switches
+   while the toolbar of Chrome or Brave on iOS hides and shows */
+@media (max-width: 639px) {
+  :where(:root.vh-720) main > .hero--split { max-height: none; }
+  :where(:root.vh-720) .hero--split .hero__media { min-height: min(calc(var(--vh100, 100svh) * .22), 150px); margin-top: var(--s-3); }
 }
 
 /* 2. hero--photo (product, service, software): the photograph over the whole first screen and the
@@ -163,7 +169,7 @@ html:is([data-buttons="arrow"], [data-buttons="block"]) .hero--photo[data-box="n
 @media (max-width: 1023px) {
   .hero--photo, .hero--photo[data-tone] { background: var(--bg); color: var(--p-ink); --ink: var(--p-ink); --muted: var(--p-muted);
     --line: color-mix(in oklab, var(--p-ink) 11%, transparent); --line-strong: color-mix(in oklab, var(--p-ink) 20%, transparent); }
-  .hero--photo { --photo: min(46svh, 56vw); }
+  .hero--photo { --photo: min(calc(var(--vh100, 100svh) * .46), 56vw); }
   .hero--photo > .hero__bg { top: var(--nav); bottom: auto; height: var(--photo); object-position: var(--ly-pos-phone, var(--ly-pos, 50% 50%)); }
   .hero--photo .hero__facts { display: none; }
   .hero--photo > .wrap > .hero-text, .hero--photo[data-calm] > .wrap > .hero-text { justify-content: flex-start; }
@@ -171,7 +177,7 @@ html:is([data-buttons="arrow"], [data-buttons="block"]) .hero--photo[data-box="n
   .hero--photo[data-calm="right"] .hero__text { margin-left: 0; }
   html:is([data-buttons="arrow"], [data-buttons="block"]) .hero--photo[data-tone="dark"] .btn--secondary { color: var(--p-ink); text-decoration-color: var(--line-strong); }
 }
-@media (max-width: 639px) { .hero--photo { --photo: 42svh; } }
+@media (max-width: 639px) { .hero--photo { --photo: calc(var(--vh100, 100svh) * .42); } }
 
 /* 0. hero--place: the photo-led place hero, shown here in its band form (ST-53, PH-47, PH-81).
       The band photograph sits full-bleed under the header and fills the height left by its words (0b).
@@ -184,7 +190,7 @@ html:is([data-buttons="arrow"], [data-buttons="block"]) .hero--photo[data-box="n
         <div class="wrap"><div class="hero-text"><div class="hero__text">
           <h1>..</h1><p class="hero__lead">..</p><div class="btn-row"><a class="btn btn--primary">..</a></div>
         </div></div></div></section> */
-.hero--place, :root[data-type="place"] .hero--photo { --photo: min(480px, 53svh); background: var(--bg); color: var(--ink); }
+.hero--place, :root[data-type="place"] .hero--photo { --photo: min(480px, calc(var(--vh100, 100svh) * .53)); background: var(--bg); color: var(--ink); }
 .hero--place > .hero__bg, :root[data-type="place"] .hero--photo > .hero__bg {
   position: absolute; left: 0; right: 0; top: var(--nav); bottom: auto; z-index: 0; width: 100%; height: var(--photo); max-width: none;
   object-fit: cover; object-position: var(--ly-pos, 50% 50%); border-radius: 0;
@@ -218,14 +224,14 @@ html:is([data-buttons="arrow"], [data-buttons="block"]) .hero--photo[data-box="n
 :is(.hero--place, :root[data-type="place"] .hero--photo) .btn { height: 48px; }
 :is(.hero--place, :root[data-type="place"] .hero--photo) .hero__facts { display: none; }
 @media (max-width: 1023px) {
-  .hero--place, :root[data-type="place"] .hero--photo { --photo: min(56vw, 46svh); }
+  .hero--place, :root[data-type="place"] .hero--photo { --photo: min(56vw, calc(var(--vh100, 100svh) * .46)); }
   :is(.hero--place, :root[data-type="place"] .hero--photo) .hero__text { display: flex; flex-direction: column; gap: var(--s-5); }
   :is(.hero--place, :root[data-type="place"] .hero--photo) .hero__text > .btn-row { margin-top: 0; }
 }
 /* a tablet held upright (820x1180): a 56vw photograph would leave a third of the screen empty under
    the button, so the photograph grows to a little over half the screen (656 at 820x1180) */
 @media (min-width: 640px) and (max-width: 1023px) and (orientation: portrait) {
-  .hero--place, :root[data-type="place"] .hero--photo { --photo: min(80vw, 56svh); }
+  .hero--place, :root[data-type="place"] .hero--photo { --photo: min(80vw, calc(var(--vh100, 100svh) * .56)); }
 }
 @media (max-width: 639px) {
   .hero--place, :root[data-type="place"] .hero--photo { --photo: 75vw; }
@@ -263,7 +269,7 @@ html:is([data-buttons="arrow"], [data-buttons="block"]) .hero--photo[data-box="n
   /* the photograph is in the flow here: it takes what the words leave, so they end --hpadb above the fold */
   main > .hero--place:not([data-form="bleed"], [data-form="foot"]) { display: flex; flex-direction: column; padding-top: var(--nav); }
   main > .hero--place:not([data-form="bleed"], [data-form="foot"]) > .hero__bg {
-    position: relative; inset: auto; flex: 1 1 0; min-height: min(36svh, 340px); height: auto; width: 100%;
+    position: relative; inset: auto; flex: 1 1 0; min-height: min(calc(var(--vh100, 100svh) * .36), 340px); height: auto; width: 100%;
   }
   main > .hero--place:not([data-form="bleed"], [data-form="foot"]) > .wrap { flex: none; height: auto; margin-top: var(--hgap); }
   main > .hero--place[data-form="bleed"] { padding-top: calc(var(--nav) + max(var(--hgap), var(--hero-clearance))); }
@@ -311,7 +317,7 @@ html:is([data-buttons="arrow"], [data-buttons="block"]) .hero--photo[data-box="n
       or a scene (tech, games); the product itself (a render, a cut-out, a photograph) takes 3b: no box */
 .hero--product .hero__stage { margin-top: var(--s-7); }
 .hero__stage {
-  position: relative; overflow: hidden; border-radius: var(--r-lg); min-height: clamp(260px, 40svh, 400px); flex: 1 1 auto;
+  position: relative; overflow: hidden; border-radius: var(--r-lg); min-height: clamp(260px, calc(var(--vh100, 100svh) * .4), 400px); flex: 1 1 auto;
   background:
     radial-gradient(60% 70% at 50% 42%, color-mix(in oklab, var(--ground-surface, #e9e0d2) 90%, white), transparent 72%),
     linear-gradient(to bottom, var(--ground-bg, #d9ccb7) 0 72%, color-mix(in oklab, var(--ground-bg, #d9ccb7) 86%, black) 100%);
@@ -543,9 +549,16 @@ h1.ly-locked { white-space: nowrap; text-wrap: nowrap; }
 .ly-mark::before, .ly-mark::after { content: ""; position: absolute; top: 27%; width: 13%; height: 42%; border-radius: 99px; background: var(--bg); transform: skewX(-12deg); }
 .ly-mark::before { left: 31%; } .ly-mark::after { left: 56%; }
 @media (min-width: 640px) and (max-width: 1199px) and (max-height: 800px) {
-  main > .hero--centred { --hgap: var(--s-5); }
-  .hero--centred .hero__c > .pill { display: none; }
-  .hero--centred h1 { max-width: none; font-size: clamp(40px, 4.5vw, 54px); }
+  :where(:root:not(.vh-js)) main > .hero--centred { --hgap: var(--s-5); }
+  :where(:root:not(.vh-js)) .hero--centred .hero__c > .pill { display: none; }
+  :where(:root:not(.vh-js)) .hero--centred h1 { max-width: none; font-size: clamp(40px, 4.5vw, 54px); }
+}
+/* the same where the starter's head script holds the screen height (html.vh-800): a height query switches
+   while the toolbar of Chrome or Brave on iOS hides and shows */
+@media (min-width: 640px) and (max-width: 1199px) {
+  :where(:root.vh-800) main > .hero--centred { --hgap: var(--s-5); }
+  :where(:root.vh-800) .hero--centred .hero__c > .pill { display: none; }
+  :where(:root.vh-800) .hero--centred h1 { max-width: none; font-size: clamp(40px, 4.5vw, 54px); }
 }
 @media (max-width: 639px) {
   .hero--centred .btn-row { width: 100%; }
@@ -557,7 +570,7 @@ h1.ly-locked { white-space: nowrap; text-wrap: nowrap; }
 main > .hero:is(.hero--peek, .hero--centred:has(.hero__window)) {
   max-height: none;
   --peek-height: clamp(560px, 72vw, 760px); --hgap: var(--s-6);
-  height: auto; min-height: 100svh; padding-bottom: var(--padb);
+  height: auto; min-height: var(--vh100, 100svh); padding-bottom: var(--padb);
 }
 main > .hero:is(.hero--peek, .hero--centred:has(.hero__window)) > .wrap,
 main > .hero:is(.hero--peek, .hero--centred:has(.hero__window)) > .wrap > .hero-text { height: auto; }
@@ -571,7 +584,7 @@ main > .hero:is(.hero--peek, .hero--centred:has(.hero__window)) > .wrap > .hero-
 @media (min-width: 1024px) {
   .hero--peek .hero-text:is(.hero__grid, .hero-split) { height: auto; grid-template-rows: auto; }
   .hero--peek .hero-text:is(.hero__grid, .hero-split) > :is(.hero__media, .hero__art, .hero-visual, .app-frame, .device, .panel) {
-    margin-top: max(0px, calc(100svh - var(--peek-height) - var(--nav) - var(--hgap) + var(--s-8)));
+    margin-top: max(0px, calc(var(--vh100, 100svh) - var(--peek-height) - var(--nav) - var(--hgap) + var(--s-8)));
   }
 }
 @media (max-width: 639px) {
@@ -621,7 +634,7 @@ main .hero[data-work-window] .hero__grid > :is(.hero__art, .hero__media) {
   .hero[data-work-window] .hero__grid { gap: var(--s-6); }
 }
 
-main > .hero[data-work-window]:not(.hero--peek) { height: 100svh; }
+main > .hero[data-work-window]:not(.hero--peek) { height: var(--vh100, 100svh); }
 .hero[data-work-window]:not(.hero--peek) .hero__text { flex: none; }
 main .hero[data-work-window]:not(.hero--peek) .hero__grid > :is(.hero__art,.hero__media) { flex: 0 1 auto; }
 main > .hero[data-work-window]:not(.hero--peek) > .wrap { min-height: 0; height: 100%; }
@@ -630,11 +643,11 @@ main > .hero[data-work-window]:not(.hero--peek) > .wrap { min-height: 0; height:
 }
 /* A shop can dock one row of named goods beneath its opening. */
 main > .hero:has(> .hero-picks) {
-  --pick-height: 96px; max-height: none; height: calc(100svh + var(--pick-height));
+  --pick-height: 96px; max-height: none; height: calc(var(--vh100, 100svh) + var(--pick-height));
   padding-bottom: calc(var(--hpadb) + var(--bar) + var(--pick-height));
 }
-.hero--place[data-form="foot"]:has(> .hero-picks) > .hero__bg { max-height: 100svh; }
-.hero--place[data-form="foot"]:has(> .hero-picks)::before { inset: 60svh 0 var(--pick-height); }
+.hero--place[data-form="foot"]:has(> .hero-picks) > .hero__bg { max-height: var(--vh100, 100svh); }
+.hero--place[data-form="foot"]:has(> .hero-picks)::before { inset: calc(var(--vh100, 100svh) * .6) 0 var(--pick-height); }
 .hero > .hero-picks {
   position: absolute; z-index: 2; inset: auto 0 0; background: var(--bg); color: var(--ink);
   height: var(--pick-height); display: flex; align-items: stretch; gap: var(--gutter); padding-block: var(--s-3);
@@ -663,7 +676,7 @@ main > .hero:has(> .wrap > .hero-book) > .wrap {
 .hero-book .field :is(input, select) { min-width: 0; height: var(--btn-h); }
 .hero-book > small { align-self: center; font-size: max(16px, var(--t-body)); color: var(--ink); font-variant-numeric: tabular-nums; }
 @media (min-width: 640px) {
-  main > .hero--place:not([data-form="bleed"], [data-form="split"], [data-form="foot"]):has(.hero-book) > .hero__bg { min-height: min(18svh, 150px); }
+  main > .hero--place:not([data-form="bleed"], [data-form="split"], [data-form="foot"]):has(.hero-book) > .hero__bg { min-height: min(calc(var(--vh100, 100svh) * .18), 150px); }
 }
 @media (min-width: 1024px) {
   main > .hero--place[data-form="split"]:has(.hero-book) { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: var(--s-5); }
@@ -681,7 +694,7 @@ main > .hero:has(> .wrap > .hero-book) > .wrap {
   main > .hero:has(.hero-book) > .wrap { display: block; }
   .hero .hero-book[data-phone-link], .hero .hero-book:has(+ .hero-book-link) { display: none; }
   .hero .hero-book-link { display: inline-flex; margin-top: var(--s-5); }
-  :root[data-type="service"] main > .hero--photo:has(.hero-book) { --photo: min(32svh, 70vw); }
+  :root[data-type="service"] main > .hero--photo:has(.hero-book) { --photo: min(calc(var(--vh100, 100svh) * .32), 70vw); }
 }
 
 /* Previous split markup may still contain a definition list. Keep it in the copy stack. */
@@ -715,14 +728,26 @@ main > .hero:has(> .wrap > .hero-book) > .wrap {
    fact), and a collage keeps less height. The centred hero's window shows its bar and question on that screen:
    the news pill and the second button go (the first button stays), and the gaps close up */
 @media (max-width: 639px) and (max-height: 700px) {
-  :root { --hgap: 24px; }
-  .hero--photo, .hero--place, :root[data-type="place"] .hero--photo { --photo: min(26svh, 48vw); }
-  main > .hero .hero__facts { display: none; }
-  .hero--triptych .ly-collage { min-height: 180px; margin-block: var(--s-5); }
-  .hero--centred .hero__c > .pill, .hero--centred .btn-row > :not(:first-child) { display: none; }
-  .hero--centred .hero__c { gap: var(--s-3); }
-  .hero--centred .btn-row { margin-top: var(--s-1); }
-  .hero--centred .hero__window { margin-top: var(--s-4); }
+  :root:where(:not(.vh-js)) { --hgap: 24px; }
+  :where(:root:not(.vh-js)) .hero--photo, :where(:root:not(.vh-js)) .hero--place, :root:where(:not(.vh-js))[data-type="place"] .hero--photo { --photo: min(calc(var(--vh100, 100svh) * .26), 48vw); }
+  :where(:root:not(.vh-js)) main > .hero .hero__facts { display: none; }
+  :where(:root:not(.vh-js)) .hero--triptych .ly-collage { min-height: 180px; margin-block: var(--s-5); }
+  :where(:root:not(.vh-js)) .hero--centred .hero__c > .pill, :where(:root:not(.vh-js)) .hero--centred .btn-row > :not(:first-child) { display: none; }
+  :where(:root:not(.vh-js)) .hero--centred .hero__c { gap: var(--s-3); }
+  :where(:root:not(.vh-js)) .hero--centred .btn-row { margin-top: var(--s-1); }
+  :where(:root:not(.vh-js)) .hero--centred .hero__window { margin-top: var(--s-4); }
+}
+/* the same where the starter's head script holds the screen height (html.vh-700): a height query switches
+   while the toolbar of Chrome or Brave on iOS hides and shows */
+@media (max-width: 639px) {
+  :root:where(.vh-700) { --hgap: 24px; }
+  :where(:root.vh-700) .hero--photo, :where(:root.vh-700) .hero--place, :root:where(.vh-700)[data-type="place"] .hero--photo { --photo: min(calc(var(--vh100, 100svh) * .26), 48vw); }
+  :where(:root.vh-700) main > .hero .hero__facts { display: none; }
+  :where(:root.vh-700) .hero--triptych .ly-collage { min-height: 180px; margin-block: var(--s-5); }
+  :where(:root.vh-700) .hero--centred .hero__c > .pill, :where(:root.vh-700) .hero--centred .btn-row > :not(:first-child) { display: none; }
+  :where(:root.vh-700) .hero--centred .hero__c { gap: var(--s-3); }
+  :where(:root.vh-700) .hero--centred .btn-row { margin-top: var(--s-1); }
+  :where(:root.vh-700) .hero--centred .hero__window { margin-top: var(--s-4); }
 }
 
 /* A wide work view keeps the explanation and action on the same edge. */
@@ -732,7 +757,7 @@ main > .hero:has(> .wrap > .hero-book) > .wrap {
 .work-board { padding: clamp(20px,4vw,64px); background: var(--surface); color: var(--ink); }
 .work-board__head { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--s-4); justify-content: space-between; padding-bottom: var(--s-6); }
 .work-board__head strong { font: var(--display-weight) var(--t-h2)/1.1 var(--font-display); }
-.work-board dl > div { display: grid; grid-template-columns: minmax(8rem, 1fr) 4fr; align-items: center; border-top: 1px solid var(--line-strong); min-height: clamp(70px,12svh,120px); }
+.work-board dl > div { display: grid; grid-template-columns: minmax(8rem, 1fr) 4fr; align-items: center; border-top: 1px solid var(--line-strong); min-height: clamp(70px,calc(var(--vh100, 100svh) * .12),120px); }
 .work-board dd { margin: 0; }
 .work-board dd span { display: block; margin-inline-start: var(--start); width: var(--length); min-width: fit-content; padding: var(--s-3); background: var(--ink); color: var(--bg); font-variant-numeric: tabular-nums; }
 @media (max-width: 639px) {

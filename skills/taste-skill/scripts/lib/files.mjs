@@ -127,3 +127,9 @@ export function keepTimes(file, atime, mtime) {
   const st = lstatOrNull(file);
   if (st && !st.isSymbolicLink()) fs.utimesSync(file, atime, mtime);
 }
+// a new folder of its own in the OS temp folder ($TASTE_SKILL_TMP when set), for a program that must write a file
+// (ffmpeg's WebP): mkdtemp makes a folder that did not exist, with a random name, so nothing put there before is used
+export function makeTempDir(prefix) {
+  const base = ensureDir(process.env.TASTE_SKILL_TMP || os.tmpdir());
+  return fs.mkdtempSync(path.join(base, String(prefix).replace(/[^\w.-]/g, '')));
+}

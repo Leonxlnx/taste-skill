@@ -34,6 +34,8 @@
       [--sections N] [--section-plan <file>] [--motion ask] [--effect ask] [--street "<street from brief>"] [--long] [--has photo,ui,film,object,setting,logo,art]
       [--carry words,list,photos,steps,figures] [--action booking|order|trial|visit|contact] [--booking stay|table|class] [--last-section form]
       [--tone warm|editorial|product|tech|playful] [--axis] [--story <id>] [--history .taste-skill/history.json]
+      [--hero <id>]   a hero layout the brief prescribes (assets/layout/heroes.json: split, centred, photo, ...): planned
+                      as given instead of dealt, so the gate's deal-drift holds the page to it
       Deal the frame, four prompts for the content and one story shape (library/stories.json: one that lists the kind,
       weighted by --carry, --action and --has, away from the folder's last three; --story <id> chooses it). On quiet pages, one ground or a single band is usual.
       A requested story or eight sections also permits a two-ground chapter run. Sections include the hero and close (default: mapped row count, otherwise the kind’s suggested sequence).
@@ -526,6 +528,10 @@ if (['plan', 'deal'].includes(cmd)) {
   if (sectionsArg === true || !Number.isSafeInteger(sections) || sections < 1) { console.error('start: --sections needs a positive integer'); process.exit(2); }
   if (bookingSubject !== undefined && !['stay', 'table', 'class'].includes(bookingSubject)) { console.error('start: --booking needs stay, table or class'); process.exit(2); }
   if (action !== undefined && !['booking', 'order', 'trial', 'visit', 'contact'].includes(action)) { console.error('start: --action needs booking, order, trial, visit or contact'); process.exit(2); }
+  if (opt('hero') !== undefined) {
+    const heroIds = JSON.parse(fs.readFileSync(path.join(here, '..', 'assets', 'layout', 'heroes.json'), 'utf8')).heroes.map((h) => h.id);
+    if (!heroIds.includes(opt('hero'))) { console.error('start: --hero needs one of ' + heroIds.join(', ')); process.exit(2); }
+  }
 }
 
 // the ground of a chapters or two-part-promise page (references/story.md): one ground per chapter run or half,
@@ -828,6 +834,8 @@ if (cmd === 'deal') {
   const { hero, variant, form, peek, book, peekLine, bookLine } = run(path.join(skill, 'assets/layout/deal.mjs'), [
     '--type', pageType, '--kind', page, '--has', has, '--temper', temper,
     '--subjects', String(opt('subjects', 1)), ...(opt('no-recent') ? ['--no-recent'] : []),
+    // a hero the brief prescribes is planned as given, so deal-drift holds the page to it (#223)
+    ...(typeof opt('hero') === 'string' ? ['--hero', opt('hero')] : []),
     ...(opt('view') === 'wide' ? ['--view','wide'] : []), ...(page === 'gaming' && !assets.has('art') ? ['--illustrate'] : []), '--history', path.join(dir, 'layout-history.json'),
     ...(action ? ['--action', action] : []), ...(bookingSubject ? ['--booking', bookingSubject] : []), ...(opt('no-record') ? ['--no-record'] : []),
   ]);

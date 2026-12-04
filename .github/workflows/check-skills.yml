@@ -19,6 +19,16 @@ jobs:
           node tests/frontmatter.mjs
       - name: Text files are clean UTF-8 (no double encoding)
         run: node tests/text-encoding.mjs
+      - name: photos.mjs writes whole WebP files (skipped without ffmpeg)
+        run: node tests/photos-webp.mjs
+      - name: Bowtie diagrams pulse every destination
+        run: node tests/diagram-bowtie.mjs
+      - name: Open-now lines read hours past midnight
+        run: node tests/open-now.mjs
+      - name: copy-lint skips inline code in drafts
+        run: node tests/copy-lint-inline.mjs
+      - name: copy-lint reads sentences and headings in any script
+        run: node tests/copy-lint-unicode.mjs
       - name: Shell installer reads skill names
         run: node tests/install.mjs
       - name: Security (servers, browser pipe, link-checked writes, hosts, processes, Stop hook; no browser)

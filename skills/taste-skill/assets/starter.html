@@ -61,6 +61,11 @@
 <!-- Set the entrance guard before paint. A dealt fade or rise starts the copy and media together.
      Still heroes show at once. The 700ms fallback releases the guard if motion.js is late. -->
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<!-- The screen height in px, read once: --vh100 for system.css and layout.css, and html.vh-800, vh-720 and vh-700 at
+     that height or less in place of height queries. Chrome and Brave on iOS resize the page when their toolbar hides
+     on a scroll, so svh, lvh and dvh change mid-scroll there. On a touch screen the height follows until the first
+     scroll, then holds until the width changes (the phone turned). A page built without the starter copies this line. -->
+<script>(()=>{const d=document.documentElement,touch=matchMedia('(pointer: coarse)').matches;let w=innerWidth,held=false;const read=()=>{const h=innerHeight;d.style.setProperty('--vh100',h+'px');for(const n of [800,720,700])d.classList.toggle('vh-'+n,h<=n)};d.classList.add('vh-js');read();addEventListener('resize',()=>{if(!touch||!held||innerWidth!==w){w=innerWidth;read()}});if(touch)addEventListener('scroll',()=>{held=true},{once:true,passive:true})})()</script>
 <!-- the grounds' page tokens before the first paint (assets/backgrounds; plain, not deferred) -->
 <script src="assets/backgrounds/backgrounds.js"></script>
 <!-- moments (only when the PLAN names one): include the guard, then one

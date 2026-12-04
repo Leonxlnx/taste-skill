@@ -137,6 +137,8 @@ try {
   await S('Page.enable'); await S('Runtime.enable'); await S('Log.enable');
   const motionAudit = fs.readFileSync(path.join(here, 'motion-audit.js'), 'utf8');
   await S('Page.addScriptToEvaluateOnNewDocument', {source: motionAudit});
+  // a page Chrome could not open (no server, a wrong address) ends the check with its reason, never a measure of Chrome's error page
+  const opened = nav => { if (nav && nav.errorText && !/ERR_ABORTED/.test(nav.errorText)) throw new Error(`could not open ${url}: ${nav.errorText}`); };
   const snap = async file => { const { data } = await S('Page.captureScreenshot', { format: 'png' }); writeFile(file, Buffer.from(data, 'base64')); };
   for (const [W, H] of sizes) {
     await S('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: 1, mobile: W < 600 });
@@ -144,14 +146,14 @@ try {
     if (opt('still')) {
       await S('Emulation.setScriptExecutionDisabled', {value:true});
       const ready = new Promise(r => subs.push(m => { if (m.method === 'Page.loadEventFired') r(); }));
-      await S('Page.navigate', {url});
+      opened(await S('Page.navigate', {url}));
       await Promise.race([ready,sleep(20000)]);
       still = await ev(src + '\n;window.lyRules.still()');
       resting = await ev('window.lyRules.counters(true,false)');
       await S('Emulation.setScriptExecutionDisabled', {value:false});
     }
     const loaded = new Promise(r => subs.push(m => { if (m.method === 'Page.loadEventFired') r(); }));
-    await S('Page.navigate', { url });
+    opened(await S('Page.navigate', { url }));
     await Promise.race([loaded, sleep(20000)]);
     const specimen = partFixture(target);
     if (!specimen) await ev(`new Promise(r => { const t = performance.now(); (function w() { if (document.documentElement.dataset.ready || performance.now() - t > 5000) r(); else setTimeout(w, 50); })(); })`);
@@ -288,7 +290,7 @@ else for (const r of report) {
   if (r.hero) { const h = r.hero, b = v => v ? `${v.w}x${v.h} at ${v.x},${v.y}` : '-';
     console.log(`  hero ${h.height} tall; h1 ${h.h1 ? `${h.h1.size}px/${h.h1.leading}, ${h.h1.lines} lines, ${b(h.h1)}` : '-'}; lead ${h.lead ? `${h.lead.size}/${h.lead.lineHeight}, ${h.lead.lines} lines, ${h.lead.w} wide` : '-'}; buttons ${h.buttons ? `${h.buttons.n} x ${h.buttons.h}` : '-'}; visual ${b(h.visual)}`); }
   if (r.stress) console.log(`  stress: ${r.stress.hero} authored ${r.stress.authored} / budget ${r.stress.maxChars}, ${r.stress.changed ? r.stress.chars + " characters tested" : "no text added"}; title takes ${r.stress.lines} lines, hero ${r.stress.height} tall`);
-  for (const s of r.sections) console.log(`  section ${s.where.slice(0, 60).padEnd(60)} y ${String(s.top).padStart(5)}  h ${String(s.height).padStart(5)}  content ${s.content}`);
+  for (const s of r.sections || []) console.log(`  section ${s.where.slice(0, 60).padEnd(60)} y ${String(s.top).padStart(5)}  h ${String(s.height).padStart(5)}  content ${s.content}`);
   if (!r.findings.length) console.log('  no findings');
   for (const f of r.findings) console.log(`  ${(f.sev === 'WARN' ? 'WARN ' : '') + f.rule.padEnd(16)} ${f.where.slice(0, 70)}: ${f.detail}${f.fix ? `\n  ${''.padEnd(16)} fix: ${f.fix}` : ''}`);
   if (r.errors) for (const e of r.errors) console.log(`  page error: ${e}`);

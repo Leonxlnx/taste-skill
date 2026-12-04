@@ -97,7 +97,7 @@ Führe diese Befehle in Claude Code aus. Der Skill liegt im Namensraum `taste-sk
 /plugin install taste-skill@taste-skill
 ```
 
-Mit `/plugin update` aktualisierst du ihn später. Auf claude.ai lädst du das ZIP des Repositorys (**Code > Download ZIP** auf GitHub) unter **Customize > Plugins > Add > Upload plugin** hoch.
+Mit `/plugin update` aktualisierst du ihn später. Auf claude.ai fügst du das Repository unter **Customize > Plugins > Manage marketplaces** als Marketplace hinzu (`https://github.com/Leonxlnx/taste-skill`) und installierst taste-skill von dort. Das ZIP des Repositorys lässt sich dort nicht hochladen: claude.ai nimmt höchstens 30 MB und 200 Dateien an, der Skill hat rund 40 MB in über 2.000 Dateien.
 
 </details>
 
@@ -110,6 +110,21 @@ codex plugin add taste-skill@taste-skill
 ```
 
 Starte danach eine neue Codex-Sitzung, damit der Skill geladen wird.
+
+</details>
+
+<details>
+<summary>Pi Agent</summary>
+
+Installiere den Skill mit dem Paketmanager von Pi:
+
+```bash
+pi install git:github.com/Leonxlnx/taste-skill
+```
+
+Starte eine neue Pi-Sitzung oder führe in einer offenen Sitzung `/reload` aus. Mit `/skill:design-taste-frontend` rufst du den Skill ausdrücklich auf.
+
+Pi führt den Stop-Hook von Claude Code nicht aus. Führe `scripts/gate.mjs` direkt aus, wie es in den Anweisungen des Skills steht, um deine Seite zu prüfen.
 
 </details>
 

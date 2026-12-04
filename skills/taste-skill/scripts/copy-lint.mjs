@@ -14,7 +14,8 @@
   2,000 W motor), and so do literal virtue words (a quiet room, calm water, genuine parts).
   --kind (tech, software, gaming, product, place, service) lets a game keep its own nouns (realm, beacon); without it
   the kind the page declares is read (<meta name="site-kind">, page-kind, page-type, <html data-type>), as the gate does.
-  A .md or .txt draft: the voice card lines (Voice:, Pairs:, Person:, Never: ...), fenced blocks and part labels
+  A .md or .txt draft: the voice card lines (Voice:, Pairs:, Person:, Never: ...), fenced blocks, inline code (as
+  code on a page) and part labels
   (## Hero, ## Footer) are notes, not copy; the footer is what stands under a heading named Footer.
 
   Levels:
@@ -239,7 +240,7 @@ function readHtml(raw) {
 // brand or wordmark) and the title before its first ":", "|" or dash; one to five words each
 function brandsOf(raw, title) {
   const out = new Set();
-  const keep = (s) => { s = squash(tidy(decode(String(s || '').replace(/<[^>]+>/g, ' ')))).replace(/^[\s"'.,:;|·–—-]+|[\s"'.,:;|·–—-]+$/g, ''); const n = wc(s); if (n >= 1 && n <= 5 && /[a-z]/i.test(s)) out.add(s); };
+  const keep = (s) => { s = squash(tidy(decode(String(s || '').replace(/<[^>]+>/g, ' ')))).replace(/^[\s"'.,:;|·–—-]+|[\s"'.,:;|·–—-]+$/g, ''); const n = wc(s); if (n >= 1 && n <= 5 && /\p{L}/u.test(s)) out.add(s); }; // a name in any script
   for (const m of raw.matchAll(/<meta\b[^>]*>/gi)) if (/(property|name)\s*=\s*["']?(og:site_name|application-name)["'\s>]/i.test(m[0])) keep(attrOf(m[0].slice(5), 'content'));
   const body = raw.replace(/<head\b[\s\S]*?<\/head>/i, ' ').replace(/<(script|style|svg|template)\b[\s\S]*?<\/\1>/gi, ' ');
   for (const m of body.matchAll(/<(a|div|span|p|strong|b|h1)\b([^>]*)>([\s\S]*?)<\/\1>/gi)) {
@@ -259,10 +260,14 @@ function declaredKind(raw) {
   const t = meta('page-type') || (((raw.match(/<html\b[^>]*>/i) || [''])[0].match(/data-type\s*=\s*["']?([\w-]+)/i) || [])[1] || '').toLowerCase();
   return /^(software|product|place|service)$/.test(t) ? t : '';
 }
-// a draft in a .md or .txt file: the voice card (copy-voice.md section 2: Voice:, Pairs:, Person:, Never: ...) and
-// fenced blocks are notes, not copy; the footer is what stands under a heading named Footer
+// a draft in a .md or .txt file: the voice card (copy-voice.md section 2: Voice:, Pairs:, Person:, Never: ...),
+// fenced blocks and inline code are notes, not copy (code on a page is skipped too); the footer is what stands under
+// a heading named Footer
 const DRAFT_LABEL = /^((the )?(hero|footer|prices?|faq|about|story|close|closing|nav|header|buttons|microcopy|meta)|(copy )?draft\b.*)$/i;
 const CARD = /^(voice|register|pairs|person|sentences|humou?r|house words|never|tone|reader|notes?|hero form|admission|enemy|customer words|category|five seconds)\s*:/i;
+// a code span opens on a backtick with an even run of backslashes before it; an escaped backtick (\`) is a literal
+// backtick, so the words between two of them stay copy. Inside a span a backslash is literal (`C:\temp\`).
+const INLINE_CODE = /(?<=(?:^|[^\\])(?:\\\\)*)(?:``[^`\n](?:[^\n]*?[^`\n])?``|`[^`\n]+`)/g;
 // the copy notes (.taste-skill/copy.md): only what stands under "## Draft" is copy, up to "## Client must supply"
 const DRAFT_START = /^#{1,3}\s*(the\s+)?(copy\s+)?draft\b/i;
 const DRAFT_END = /^#{1,3}\s*(client must supply|report|checks?|open)\b/i;
@@ -275,9 +280,13 @@ function readText(raw) {
   const parted = src.some((l) => /^([-*]\s+)?h1\s*:/i.test(l.trim()));
   const ls = []; let fence = false;
   for (const l0 of src) {
-    const l = l0.trim();
+    let l = l0.trim();
     if (/^(```|~~~)/.test(l)) { fence = !fence; continue; }
     if (fence || !l || CARD.test(l.replace(/^[-*]\s+/, ''))) continue;
+    if (l.includes('`')) {
+      l = l.replace(INLINE_CODE, ' ').replace(/[ \t]{2,}/g, ' ').trim();
+      if (!/[\p{L}\p{N}]/u.test(l)) continue; // a line that held only code
+    }
     ls.push(l);
   }
   const blocks = []; let foot = false;
@@ -589,14 +598,19 @@ function structureOf(raw) {
 
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const wordRe = (w) => new RegExp(`\\b${esc(w).replace(/ /g, '\\s')}\\b`, 'gi');
-const sentencesOf = (text) => unabbr(text).split(/(?<=[.!?])\s+(?=[A-Z"'(])/).map((s) => s.trim().replace(/․/g, '.')).filter((s) => /[a-z]/i.test(s));
+// a sentence ends on . ! ? or the Arabic question mark, before a space and the next one's first letter in any script: a
+// capital (A, Ö, Ж, Ω), a letter of a script without case (Arabic, Hebrew, Devanagari), or an opening quote or bracket
+const SENT_END = '[.!?؟]', SENT_NEXT = '[\\p{Lu}\\p{Lt}\\p{Lo}"\'(«“„¿¡]';
+const SENT_SPLIT = new RegExp('(?<=' + SENT_END + ')\\s+(?=' + SENT_NEXT + ')', 'u');
+const SENT_STOP = new RegExp(SENT_END + '(?=\\s+' + SENT_NEXT + ')', 'gu'), SENT_LAST = new RegExp(SENT_END + '(\\s+' + SENT_NEXT + '|\\s*$)', 'u');
+const sentencesOf = (text) => unabbr(text).split(SENT_SPLIT).map((s) => s.trim().replace(/․/g, '.')).filter((s) => /\p{L}/u.test(s));
 const clip = (s, n = 110) => (s.length > n ? s.slice(0, n - 3) + '...' : s);
 const wc = (s) => s.split(/\s+/).filter(Boolean).length;
 // the sentence of a block that holds the character at i
 function sentenceAt(b, i) {
   const t = unabbr(b);
-  let s = 0; for (const m of t.matchAll(/[.!?](?=\s+[A-Z"'(])/g)) { if (m.index >= i) break; s = m.index + 1; }
-  const e = t.slice(i).search(/[.!?](\s+[A-Z"'(]|\s*$)/);
+  let s = 0; for (const m of t.matchAll(SENT_STOP)) { if (m.index >= i) break; s = m.index + 1; }
+  const e = t.slice(i).search(SENT_LAST);
   return b.slice(s, e < 0 ? b.length : i + e + 1).trim();
 }
 
@@ -1081,7 +1095,7 @@ function lintRead(R, isHtml) {
 // ---------------------------------------------------------------- across files
 function crossFile(results) {
   if (results.length < 2) return { heroes: [], shared: [] };
-  const shape = (h) => h.toLowerCase().replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\d+)\b/g, '#').replace(/[^a-z# ]/g, '').trim();
+  const shape = (h) => h.toLowerCase().replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\d+)\b/g, '#').replace(/[^\p{L}\p{M}# ]/gu, '').trim(); // letters and marks of any script
   // each file by its path below the folder all of them share (pages/x and pages/mobile/x are two files)
   const dirs = results.map((r) => path.resolve(path.dirname(r.file)).split(path.sep));
   let k = 0; while (dirs.every((d) => k < d.length && d[k] === dirs[0][k])) k++;

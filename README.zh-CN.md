@@ -97,7 +97,7 @@ npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-fro
 /plugin install taste-skill@taste-skill
 ```
 
-之后可用 `/plugin update` 升级。在 claude.ai 上，请在 **Customize > Plugins > Add > Upload plugin** 中上传仓库的 zip 文件（GitHub 上的 **Code > Download ZIP**）。
+之后可用 `/plugin update` 升级。在 claude.ai 上，请在 **Customize > Plugins > Manage marketplaces** 中把该仓库（`https://github.com/Leonxlnx/taste-skill`）添加为 marketplace，再从中安装 taste-skill。仓库的 zip 文件无法在那里上传：claude.ai 最多接受 30 MB、200 个文件，而该 skill 约 40 MB，超过 2,000 个文件。
 
 </details>
 
@@ -110,6 +110,21 @@ codex plugin add taste-skill@taste-skill
 ```
 
 之后请新开一个 Codex 会话，以加载该 skill。
+
+</details>
+
+<details>
+<summary>Pi Agent</summary>
+
+用 Pi 的包管理器安装该 skill：
+
+```bash
+pi install git:github.com/Leonxlnx/taste-skill
+```
+
+新开一个 Pi 会话，或在已打开的会话中运行 `/reload`。用 `/skill:design-taste-frontend` 显式调用该 skill。
+
+Pi 不会运行 Claude Code 的 Stop hook。请按照 skill 说明直接运行 `scripts/gate.mjs` 来检查页面。
 
 </details>
 

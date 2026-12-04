@@ -97,7 +97,7 @@ Run these inside Claude Code. The skill is namespaced under `taste-skill:`, so i
 /plugin install taste-skill@taste-skill
 ```
 
-`/plugin update` upgrades it later. On claude.ai, upload the repository's zip (**Code > Download ZIP** on GitHub) under **Customize > Plugins > Add > Upload plugin**.
+`/plugin update` upgrades it later. On claude.ai, add the repository as a marketplace under **Customize > Plugins > Manage marketplaces** (`https://github.com/Leonxlnx/taste-skill`) and install taste-skill from it. Uploading the repository's zip does not work there: claude.ai takes at most 30 MB and 200 files, and the skill is about 40 MB in over 2,000 files.
 
 </details>
 
@@ -110,6 +110,21 @@ codex plugin add taste-skill@taste-skill
 ```
 
 Start a new Codex session afterwards so the skill is loaded.
+
+</details>
+
+<details>
+<summary>Pi Agent</summary>
+
+Install the skill with Pi's package manager:
+
+```bash
+pi install git:github.com/Leonxlnx/taste-skill
+```
+
+Start a new Pi session or run `/reload` in an open session. Use `/skill:design-taste-frontend` to invoke the skill explicitly.
+
+Pi does not run the Claude Code stop hook. Run `scripts/gate.mjs` directly as described in the skill instructions to validate your page.
 
 </details>
 

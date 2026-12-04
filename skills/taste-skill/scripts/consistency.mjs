@@ -47,7 +47,10 @@
 //   visuals    no-visual, card-visual (3+ text-only cards), hidden-visual (a picture only on hover), card-family (cards
 //              of one class in two title faces, 4+ siblings in two fills used twice each, striped rows two ways), ui-fit (a
 //              fragment's parts past its box or slot), ui-centre (a compact fragment off its panel's middle),
-//              dark-ground (on a dark card, the ground behind UI under 3:1), photo-upscale, photo-set, photo-credit
+//              dark-ground (on a dark card, the ground behind UI under 3:1), photo-upscale, photo-set, photo-credit,
+//              photo-crop (a phone frame showing under 60% of the file, WARN), photo-sharp (on a phone, the largest file
+//              offered under 2 file pixels per CSS pixel, WARN), photo-stretch (a picture drawn out of its shape),
+//              photo-tall (a picture over 1.5 screens tall, WARN)
 //   copy       copy-headline (the h1 names the category, and the buyer or the place), copy-fact (a number, price,
 //              date, place, platform or game genre on the first screen), copy-headings (stock labels and repeated openings), copy-buttons (a verb
 //              and an object; never "Learn more"), copy-actions (2 in the hero, 10 labels, one wording)
@@ -5905,7 +5908,7 @@ function lib(itemContext) {
   };
   const HEADS = 'h1, h2, h3, h4, h5, h6';
   // what a section is for, by its id, class, label and heading: a price, a quote or an order is not a feature
-  const EXEMPT = /quote|testimon|review|pricing|price|\bplans?\b|\border\b|\bbuy\b|checkout|faq|question|footer|contact|\bclos(e|ing)\b|cta|sign-?up|subscribe|newsletter|legal|credits?\b|\d[\d,.]*\s?(€|\$|£)|(€|\$|£)\s?\d/i;
+  const EXEMPT = /quote|testimon|review|pricing|price|\bplans?\b|\border\b|\bbuy\b|checkout|faq|question|footer|contact|\bclos(e|ing)\b|cta|sign-?up|subscribe|newsletter|legal|privacy|datenschutz|imprint|impressum|^terms\b|\bterms (of|and) (use|service|sale|conditions)\b|credits?\b|\d[\d,.]*\s?(€|\$|£)|(€|\$|£)\s?\d/i;
   const PRICE = /(€|\$|£)\s?\d|\d[\d.,]*\s?(€|\$|£|EUR|USD|GBP)(?![\p{L}])/u;
   const full = (e) => String((e && (e.innerText || e.textContent)) || '').trim().replace(/\s+/g, ' ');
   const secName = (s) => { const h = s && s.querySelector('h1, h2, h3'); return s ? [s.id, typeof s.className === 'string' ? s.className : '', s.getAttribute('aria-label') || '', h ? h.textContent : ''].join(' ') : ''; };
@@ -6398,7 +6401,37 @@ function lib(itemContext) {
     }
   }
 
-  // photographs: upscaled ones (photo-upscale), library sources (photo-credit) and the ones to grade (photo-set)
+  // photographs: resolution (photo-upscale), phone crops (photo-crop), library sources (photo-credit) and the ones to grade (photo-set)
+  // the file's own pixels: a picture chosen from a srcset reports its size over the density the browser picked, rounded
+  // (a 1200x900 file for sizes="390px" says 390x292), so the file is read again through a plain Image, which the
+  // browser answers at once from its memory cache; a picture without a srcset already reports its file
+  const fileSize = (el, nw, nh) => {
+    if (el.tagName !== 'IMG' || !el.currentSrc || !(el.getAttribute('srcset') || (el.parentElement && el.parentElement.tagName === 'PICTURE'))) return [nw, nh];
+    const i = new Image(); i.src = el.currentSrc;
+    return i.naturalWidth && i.naturalHeight ? [i.naturalWidth, i.naturalHeight] : [nw, nh];
+  };
+  // the widest file the page offers for a picture: the candidates of the srcset the browser chose from (the <picture>
+  // source whose candidate is showing, else the img's own), scaled from the file showing (fw) by their w or x descriptors
+  const offeredWidth = (el, fw) => {
+    const pic = el.parentElement && el.parentElement.tagName === 'PICTURE' ? el.parentElement : null;
+    const parse = (set) => set.split(/,\s+/).map((c) => c.trim().split(/\s+/)).filter((c) => c[0]).map(([u, d = '1x']) => {
+      let href = ''; try { href = new URL(u, document.baseURI).href; } catch {}
+      return { href, w: /^[\d.]+w$/.test(d) ? parseFloat(d) : 0, x: /^[\d.]+x$/.test(d) ? parseFloat(d) : 0 };
+    });
+    const sets = [...(pic ? [...pic.children].filter((n) => n.tagName === 'SOURCE') : []), el].map((n) => parse(n.getAttribute('srcset') || ''));
+    const set = sets.find((s) => s.some((c) => c.href === el.currentSrc)) || [], cur = set.find((c) => c.href === el.currentSrc);
+    if (!cur) return fw;
+    return Math.max(fw, ...set.map((c) => (cur.w && c.w ? fw * c.w / cur.w : cur.x && c.x ? fw * c.x / cur.x : 0)));
+  };
+  // the box object-fit draws into: the fractional content box from the computed style, before transforms (PR #220)
+  const contentBox = (style) => {
+    let width = parseFloat(style.width), height = parseFloat(style.height);
+    if (style.boxSizing === 'border-box') {
+      width -= parseFloat(style.paddingLeft) + parseFloat(style.paddingRight) + parseFloat(style.borderLeftWidth) + parseFloat(style.borderRightWidth);
+      height -= parseFloat(style.paddingTop) + parseFloat(style.paddingBottom) + parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth);
+    }
+    return [width, height];
+  };
   const LIBRARY = /wikimedia|wikipedia|unsplash|pexels|pixabay|picsum|flickr|shutterstock|istockphoto|gettyimages|stocksnap|burst\.shopify|placehold|loremflickr|placekitten/i;
   function collectPhotos(view, first, out, vw, vh) {
     for (const [el, r] of view) {
@@ -6407,10 +6440,41 @@ function lib(itemContext) {
       const src = el.currentSrc || el.src || ''; if (/\.svg(\?|#|$)/i.test(src) || /^data:image\/svg/i.test(src)) continue;
       const nw = el.tagName === 'IMG' ? el.naturalWidth : el.videoWidth, nh = el.tagName === 'IMG' ? el.naturalHeight : el.videoHeight;
       if (!nw || !nh || r.width < 120 || r.height < 80) continue;
-      const fit = CS(el).objectFit;
+      const style = CS(el), fit = style.objectFit;
       const k = fit === 'contain' || fit === 'scale-down' ? Math.min(r.width / nw, r.height / nh) : Math.max(r.width / nw, r.height / nh);
       const name = decodeURIComponent(src.split(/[?#]/)[0].split('/').pop() || '').slice(0, 60);
-      if (!['pixelated','crisp-edges'].includes(CS(el).imageRendering) && k * (devicePixelRatio || 1) > 1 / 0.75) add(out, 'photo-upscale', 'FAIL', el, `${name}: ${nw}x${nh} shown at ${Math.round(r.width)}x${Math.round(r.height)}, blown up ${k.toFixed(2)}x`, [r]);
+      const crisp = ['pixelated','crisp-edges'].includes(style.imageRendering);
+      // photo-stretch (#223): a picture drawn with object-fit: fill (the default) into a box of another shape is pulled out
+      // of shape, as width and height attributes with max-width: 100% and no height: auto do; the content box against the
+      // file's own shape, 5% either way. A stretched picture is not told as blown up as well
+      let stretched = false;
+      if (el.tagName === 'IMG' && fit === 'fill' && !crisp) {
+        const [fw, fh] = fileSize(el, nw, nh), [bw, bh] = contentBox(style), off = bw > 0 && bh > 0 ? (bw / bh) / (fw / fh) : 1;
+        if (off > 1.05 || off < 1 / 1.05) {
+          stretched = true;
+          add(out, 'photo-stretch', 'FAIL', el, `${name}: a ${fw}x${fh} picture drawn into a ${Math.round(bw)}x${Math.round(bh)} box, ${off > 1 ? 'widened' : 'pulled tall'} ${Math.round((Math.max(off, 1 / off) - 1) * 100)}% out of its shape`, [r]);
+        }
+      }
+      // photo-tall: a picture more than one and a half screens tall is read in pieces and pushes the page apart
+      if (el.tagName === 'IMG' && r.height > 1.5 * vh) add(out, 'photo-tall', 'WARN', el, `${name}: ${Math.round(r.height)}px tall, ${(r.height / vh).toFixed(1)} screens at ${vw}x${vh}`, [r]);
+      const upscaled = !crisp && !stretched && k * (devicePixelRatio || 1) > 1 / 0.75;
+      if (upscaled) add(out, 'photo-upscale', 'FAIL', el, `${name}: ${nw}x${nh} shown at ${Math.round(r.width)}x${Math.round(r.height)}, blown up ${k.toFixed(2)}x`, [r]);
+      // photo-sharp (#215): the checks render at deviceScaleFactor 1, where a file as wide as its frame looks sharp, but a
+      // phone shows 2 or 3 device pixels per CSS pixel. At phone widths a picture whose largest file on offer (its srcset,
+      // or the srcset of the <picture> source the phone gets) gives under 2 file pixels per CSS pixel WARNs
+      if (vw < 700 && el.tagName === 'IMG' && !crisp && !upscaled && !stretched) {
+        const [fw, fh] = fileSize(el, nw, nh), best = offeredWidth(el, fw);
+        const kf = (fit === 'contain' || fit === 'scale-down' ? Math.min(r.width / fw, r.height / fh) : Math.max(r.width / fw, r.height / fh)) * fw / best;
+        if (kf > 0.5) add(out, 'photo-sharp', 'WARN', el, `${name}: the largest file offered gives ${(1 / kf).toFixed(1)} file pixels per CSS pixel in a ${Math.round(r.width)}x${Math.round(r.height)} frame, so a phone screen at 2x or 3x shows it soft`, [r]);
+      }
+      // photo-crop (PR #220): on a phone a cover frame that shows under 60% of the file cuts most of the photograph away.
+      // object-fit works on the fractional content box before transforms, so the box comes from the computed style (an
+      // exact 60% passes); cover fills one side and cuts the other, so the share shown is the smaller scale over the larger
+      if (vw < 700 && fit === 'cover' && el.tagName === 'IMG') {
+        const [fw, fh] = fileSize(el, nw, nh), [width, height] = contentBox(style);
+        const sx = width / fw, sy = height / fh, shown = Math.min(sx, sy) / Math.max(sx, sy);
+        if (shown > 0 && shown < 0.6) add(out, 'photo-crop', 'WARN', el, `${name}: the phone frame shows about ${Math.floor(shown * 100)}% of the source image`, [r]);
+      }
       if (LIBRARY.test(src)) out.credits.push({ id: idOf(el), sel: sel(el), name, host: (src.match(LIBRARY) || [''])[0] });
       const v = clipRect(el, r);
       if (v.width * v.height >= 0.7 * r.width * r.height && v.top >= 0 && v.bottom <= vh && el.tagName === 'IMG') out.photos.push({ id: idOf(el), sel: sel(el), name, rect: R(v) });
@@ -7074,7 +7138,7 @@ function lib(itemContext) {
 
   // type: the page's type (software, product, place, service). On a product or a place a section of prices, rooms or
   // goods must show them (SKILL.md: rooms, menus and goods shown as themselves), so a price does not exempt it
-  const EXEMPT_PLACE = /quote|testimon|review|faq|question|footer|contact|\bclos(e|ing)\b|cta|sign-?up|subscribe|newsletter|legal|credits?\b/i;
+  const EXEMPT_PLACE = /quote|testimon|review|faq|question|footer|contact|\bclos(e|ing)\b|cta|sign-?up|subscribe|newsletter|legal|privacy|datenschutz|imprint|impressum|^terms\b|\bterms (of|and) (use|service|sale|conditions)\b|credits?\b/i;
   async function noVisual(type) {
     const vw = vwNow(), vh = innerHeight, S = sectionsList(), out = [], hl = [];
     const placeLike = type === 'place' || type === 'product';
@@ -7082,6 +7146,11 @@ function lib(itemContext) {
     // picture, effect or mock") and a code block are visuals; an empty frame is visual-empty's to tell
     const VIS = 'img, video, canvas, iframe, picture, object, embed, svg, [data-ui], .ui[class*=ui-], [role="img"], [data-fx], [data-fx-mounted], [data-part="demo-loop"] .part-frame, .frame, pre';
     const lastMain = S.filter((s) => s.tagName !== 'FOOTER').slice(-1)[0];
+    // a utility page (a privacy policy, terms, an imprint, the credits page), by its file name or its h1, is text by its
+    // nature: none of its sections is held to the picture count (no-visual, text-only); its holes are still read
+    const UTILITY = /^(privacy( policy| notice)?|datenschutz(erkl(ä|ae)rung)?|terms( of (use|service|sale)| and conditions)?|agb|imprint|impressum|legal( notice)?|mentions l(é|e)gales|credits|cookies?( policy)?)$/i;
+    const utility = UTILITY.test(decodeURIComponent(location.pathname.split('/').pop() || '').replace(/\.html?$/i, '').replace(/[-_]+/g, ' ').trim())
+      || UTILITY.test(((document.querySelector('main h1') || document.querySelector('h1') || {}).textContent || '').replace(/\s+/g, ' ').trim());
     for (const s of S) {
       if (s.tagName === 'FOOTER' || s.tagName === 'NAV' || !s.isConnected) continue;
       let r = s.getBoundingClientRect(); if (r.height < vh * 0.25 || r.width < vw * 0.5) continue;
@@ -7127,7 +7196,7 @@ function lib(itemContext) {
         const codePanel = pres.reduce((sum, [, q]) => sum + q.height, 0) >= 80;
         if (painted || codePanel || [...s.querySelectorAll(built)].some(substantial)) continue;
       }
-      if (!judge && !quiet) continue;
+      if (utility || (!judge && !quiet)) continue;
       const cell = Math.max(8, Math.round(Math.min(r.width, H) / 50));
       const cols = Math.ceil(r.width / cell), rows = Math.ceil(H / cell), grid = new Uint8Array(cols * rows);
       const take = (q) => {
@@ -9470,6 +9539,10 @@ const FIX = {
   forms: 'give the form an action that sends the request (an endpoint, or a mailto) and confirm it on the page',
   'photo-set': 'compare the photographs under one grade with tools/grade.mjs, then recheck light, colour and warmth',
   'photo-upscale': 'use a source at least as wide as the picture is shown (twice that for sharp screens)',
+  'photo-crop': 'check the subject at this width; give the picture a phone crop in <picture> or a frame closer to its shape',
+  'photo-sharp': 'offer a file at least twice as wide as the picture is shown on a phone (a larger srcset entry, or a phone crop in <picture> at twice its width)',
+  'photo-stretch': 'give the picture height: auto (or object-fit: cover in a box of another shape) so it keeps the shape of its file',
+  'photo-tall': 'show the picture at most about one screen tall: crop it in a shorter frame (object-fit: cover) or give it a narrower column',
   'photo-credit': 'confirm the library photograph shows the client\'s own product, place or people; otherwise replace it',
   'ui-fit': 'give the fragment the width it needs (its meta.json size), or use a smaller fragment',
   'ui-centre': 'centre the fragment (equal side gaps), or anchor it at a corner and cut it by the panel\'s edge',
@@ -10233,6 +10306,9 @@ async function hiddenWalk(cdp, helper, { w: width, h }, how, skip = new Set(), f
 // a probe that timed out or threw hands its caller null, 0 or an empty list, and the check it feeds would read PASS
 // for what nobody measured: the failing call is kept by name (errors.lost) and told as a WARN on the checks it feeds
 const LOST_FIX = 'run the check again on a quieter machine; if it keeps failing, the probe error line says what stopped it';
+// a page Chrome could not open (Page.navigate's errorText: no server, a wrong address) is no busy machine
+const NAV_FIX = 'check the address and that the server of the page is running, then run the check again';
+const navError = (texts) => (texts.join(' ').match(/navigate: (net::\w+)/) || [])[1] || '';
 const LOST_CHECKS = {
   'visual probe': [['visual-caption', 'visual-empty'], 'the visuals of the page (their captions and whether they draw)'],
   'effect-kind': [['effect-kind'], 'the effect files and the WebGL and mount counts'],
@@ -10275,7 +10351,7 @@ function lostFindings(lost, have) {
     if (!t) continue;
     for (const c of t[0]) { if (!by.has(c)) by.set(c, new Set()); by.get(c).add(`${t[1]} (${l.why})`); }
   }
-  return [...by].filter(([c]) => !have.some((f) => f.check === c && /^partly measured/.test(f.msg))).map(([check, what]) => clean({ check, sev: 'WARN', id: 0, sel: '(the page)', text: '', msg: `partly measured: ${[...what].join('; ')}`, fix: LOST_FIX }));
+  return [...by].filter(([c]) => !have.some((f) => f.check === c && /^partly measured/.test(f.msg))).map(([check, what]) => clean({ check, sev: 'WARN', id: 0, sel: '(the page)', text: '', msg: `partly measured: ${[...what].join('; ')}`, fix: navError([...what]) ? NAV_FIX : LOST_FIX }));
 }
 async function safe2(errors, name, fn) { try { return await fn(); } catch (e) { lose(errors, name, e); return null; } }
 
@@ -10340,7 +10416,7 @@ function groupSame(F) {
   }
   for (const g of firsts.values()) if (g.more.length) g.f.msg += ` (and ${g.more.length} more like it: ${g.more.slice(0, 4).map((x) => (x.text ? `"${x.text.slice(0, 24)}"` : x.sel.split(' > ').pop())).join(', ')}${g.more.length > 4 ? ', ...' : ''})`;
 }
-const ORDER = ['assets', 'builder-words', 'footer-thin', 'heading-pair', 'shader-lint', 'gl-fallback', 'empty-visual', 'hero-fill', 'flush', 'placeholder', 'sample-label', 'caption', 'credit-wall', 'nav', 'nav-covers', 'spill', 'off-viewport', 'fold-card', 'hover-spill', 'overlap-text', 'row-gap', 'cut-text', 'fold-cut', 'marquee', 'scroll-linked', 'scroll-reveal', 'pinned', 'loop-pause', 'reduced-motion', 'webgl', 'no-visual', 'text-only', 'card-visual', 'hidden-visual', 'card-family', 'card-layout', 'nesting', 'effect-repeat', 'ui-fit', 'ui-centre', 'dark-ground', 'button-styles', 'button-shape', 'same-action', 'button-picture', 'cta', 'pricing-tiers', 'copy-headline', 'copy-fact', 'copy-headings', 'copy-buttons', 'copy-actions', 'heading-scale', 'stagger', 'top-stagger', 'off-grid', 'col-edge', 'right-edge', 'centre-axis', 'tilt', 'contrast', 'text-contrast', 'body-size', 'busy-ground', 'section-gaps', 'proximity', 'hole', 'links', 'forms', 'photo-upscale', 'photo-set', 'photo-credit', 'nav-family', 'nav-labels', 'link-styles', 'heading-align', 'label-centre', 'fake-button', 'stranded-action', 'orphan', 'unit-break', 'tab-wrap', 'effects-fit', 'fade-cut', 'photo-weight', 'copy-length', 'progress-bar', 'photo-repeat', 'button-contrast', 'photo-print', 'grounds', 'split-align', 'fact-agree', 'fold-action', 'action-count', 'hover', 'product-shown', 'same-object', 'font-load'];
+const ORDER = ['assets', 'builder-words', 'footer-thin', 'heading-pair', 'shader-lint', 'gl-fallback', 'empty-visual', 'hero-fill', 'flush', 'placeholder', 'sample-label', 'caption', 'credit-wall', 'nav', 'nav-covers', 'spill', 'off-viewport', 'fold-card', 'hover-spill', 'overlap-text', 'row-gap', 'cut-text', 'fold-cut', 'marquee', 'scroll-linked', 'scroll-reveal', 'pinned', 'loop-pause', 'reduced-motion', 'webgl', 'no-visual', 'text-only', 'card-visual', 'hidden-visual', 'card-family', 'card-layout', 'nesting', 'effect-repeat', 'ui-fit', 'ui-centre', 'dark-ground', 'button-styles', 'button-shape', 'same-action', 'button-picture', 'cta', 'pricing-tiers', 'copy-headline', 'copy-fact', 'copy-headings', 'copy-buttons', 'copy-actions', 'heading-scale', 'stagger', 'top-stagger', 'off-grid', 'col-edge', 'right-edge', 'centre-axis', 'tilt', 'contrast', 'text-contrast', 'body-size', 'busy-ground', 'section-gaps', 'proximity', 'hole', 'links', 'forms', 'photo-upscale', 'photo-stretch', 'photo-tall', 'photo-crop', 'photo-sharp', 'photo-set', 'photo-credit', 'nav-family', 'nav-labels', 'link-styles', 'heading-align', 'label-centre', 'fake-button', 'stranded-action', 'orphan', 'unit-break', 'tab-wrap', 'effects-fit', 'fade-cut', 'photo-weight', 'copy-length', 'progress-bar', 'photo-repeat', 'button-contrast', 'photo-print', 'grounds', 'split-align', 'fact-agree', 'fold-action', 'action-count', 'hover', 'product-shown', 'same-object', 'font-load'];
 ORDER.push('half-empty','view-thin','picture-sparse','headline-narrow','accent-wide','arrow-links','rule-heavy');
 ORDER.splice(ORDER.indexOf('reduced-motion') + 1, 0, 'hidden-content');
 ORDER.splice(ORDER.indexOf('hover') + 1, 0, 'hover-shift', 'entrance-heavy', 'reveal-heavy');
@@ -11364,7 +11440,7 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
     // a fault inside a scroll-linked animation is caught mid-way: a WARN (the animation is the FAIL, told on its own);
     // with --quick, the same for anything in a held section or a scroll scene, whose motion was not checked
     // (what does not depend on where a moving part was caught keeps its severity: sizes, words, links, pictures, loops)
-    const told = new Set(['placeholder', 'sample-label', 'caption', 'effect-repeat', 'card-layout', 'nesting', 'pricing-tiers', 'col-edge', 'text-contrast', 'body-size', 'text-only', 'scroll-linked', 'scroll-reveal', 'pinned', 'no-visual', 'assets', 'heading-scale', 'copy-headline', 'copy-fact', 'copy-headings', 'copy-buttons', 'copy-actions', 'nav-labels', 'links', 'forms', 'font-load', 'cta', 'photo-upscale', 'photo-set', 'photo-credit', 'button-picture', 'loop-pause', 'webgl', 'marquee', 'hole', 'card-visual', 'hidden-visual', 'card-family', 'link-styles', 'heading-align', 'hero-fill', 'shader-lint', 'gl-fallback', 'credit-wall', 'unit-break', 'tab-wrap', 'flush', 'photo-weight', 'copy-length', 'progress-bar', 'photo-repeat', 'photo-print', 'grounds', 'split-align', 'fact-agree', 'fold-action', 'action-count', 'hover', 'product-shown', 'same-object']);
+    const told = new Set(['placeholder', 'sample-label', 'caption', 'effect-repeat', 'card-layout', 'nesting', 'pricing-tiers', 'col-edge', 'text-contrast', 'body-size', 'text-only', 'scroll-linked', 'scroll-reveal', 'pinned', 'no-visual', 'assets', 'heading-scale', 'copy-headline', 'copy-fact', 'copy-headings', 'copy-buttons', 'copy-actions', 'nav-labels', 'links', 'forms', 'font-load', 'cta', 'photo-upscale', 'photo-stretch', 'photo-tall', 'photo-crop', 'photo-sharp', 'photo-set', 'photo-credit', 'button-picture', 'loop-pause', 'webgl', 'marquee', 'hole', 'card-visual', 'hidden-visual', 'card-family', 'link-styles', 'heading-align', 'hero-fill', 'shader-lint', 'gl-fallback', 'credit-wall', 'unit-break', 'tab-wrap', 'flush', 'photo-weight', 'copy-length', 'progress-bar', 'photo-repeat', 'photo-print', 'grounds', 'split-align', 'fact-agree', 'fold-action', 'action-count', 'hover', 'product-shown', 'same-object']);
     for (const M of MODULES) for (const c of M.checks) told.add(c.id);
     const ids = F.map((f) => (told.has(f.check) ? 0 : f.id || 0));
     const inside = (await safe('inside', () => tab.eval(`window.__cc.insideMoving(${JSON.stringify(ids)})`))) || [];
@@ -11661,7 +11737,8 @@ if (asJson) console.log(JSON.stringify(report, null, 1));
 else {
   const line = (x, at) => `  ${x.sev.padEnd(4)} ${x.check.padEnd(15)} ${at ? `[${at}] ` : ''}${x.sel}${x.text ? `  "${x.text.slice(0, 40)}"` : ''}\n       ${x.msg}${x.crop ? `  [${x.crop}]` : ''}\n       fix: ${x.fix}`;
   console.log(`consistency  ${report.page}`);
-  if (missed.length) console.log(`NOT CHECKED at ${missed.join(', ')}px: the browser could not walk the page there (see the probe errors); run it again on a quieter machine`);
+  const navWhy = navError(report.widths.filter((w) => w.failed).flatMap((w) => w.errors || []));
+  if (missed.length) console.log(`NOT CHECKED at ${missed.join(', ')}px: ` + (navWhy ? `the browser could not open the page (${navWhy}); ${NAV_FIX}` : 'the browser could not walk the page there (see the probe errors); run it again on a quieter machine'));
   if (quick) console.log(`--quick: not checked: ${report.notChecked.join(', ')}. Still told: IntersectionObserver reveals (scroll-reveal), held sections (pinned) and CSS scroll timelines (scroll-linked); faults inside held or [data-big-scene] sections are WARNs`);
   for (const w of report.widths) {
     const f = w.findings.filter((x) => x.sev === 'FAIL').length, wa = w.findings.length - f;

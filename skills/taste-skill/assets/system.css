@@ -294,7 +294,7 @@ main > :is(section, .section):not(:where(.own, [data-own])) > :is(.wrap, .contai
 .group { display: flex; flex-direction: column; min-width: 0; }
 .group + .group { margin-top: var(--card-gap); }
 @media (min-width: 640px) {
-  main > :is(section, .section):not(:where(.own, [data-own])):has(> :is(img, video, canvas, picture).layer) { min-height: 80vh; min-height: 80svh; }
+  main > :is(section, .section):not(:where(.own, [data-own])):has(> :is(img, video, canvas, picture).layer) { min-height: 80vh; min-height: calc(var(--vh100, 100svh) * .8); }
 }
 /* a heading and its line with no .section-head round them (straight in the .wrap, or in a split's
    column): the head's own spacing, 16px under the h2 and between its lines, then --head-gap before the
@@ -322,11 +322,11 @@ main > section.statement > .wrap:not(.grid) { gap: var(--s-5); }
 main > section.statement > .wrap > :is(.statement__text, .mo-wh__text, .mo-la__text),
 main > section.statement > .wrap:not(:has(> :is(.statement__text, .mo-wh__text, .mo-la__text, h2))) > p:last-child:not(.t-label) {
   font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking);
-  font-size: clamp(var(--t-h2), min(4.4vw, 6.2svh), 100px); line-height: 1.06; max-width: 28ch; text-wrap: pretty; margin: 0 0 var(--s-4);   /* the last line's descenders stay inside the padding */
+  font-size: clamp(var(--t-h2), min(4.4vw, calc(var(--vh100, 100svh) * .062)), 100px); line-height: 1.06; max-width: 28ch; text-wrap: pretty; margin: 0 0 var(--s-4);   /* the last line's descenders stay inside the padding */
 }
 main > section.statement.statement--short > .wrap > :is(.statement__text, .mo-wh__text, .mo-la__text),
 main > section.statement.statement--short > .wrap:not(:has(> :is(.statement__text, .mo-wh__text, .mo-la__text, h2))) > p:last-child:not(.t-label) {
-  font-size: clamp(var(--t-h1), min(8vw, 11.5svh), 168px); line-height: 1; max-width: 16ch;
+  font-size: clamp(var(--t-h1), min(8vw, calc(var(--vh100, 100svh) * .115)), 168px); line-height: 1; max-width: 16ch;
 }
 @media (max-width: 639px) {
   main > section.statement > .wrap > :is(.statement__text, .mo-wh__text, .mo-la__text),
@@ -360,7 +360,7 @@ main > section.comp-bleed { display: flex; flex-direction: column; justify-conte
 section.comp-bleed[data-corner="end"] .comp-panel { margin-left: auto; }
 @media (max-width: 639px) {
   main > section.comp-bleed { display: flex; flex-direction: column; padding-top: 0; }
-  main > section.comp-bleed > .layer { position: relative; inset: auto; height: 62svh; flex: 1 0 62svh; }
+  main > section.comp-bleed > .layer { position: relative; inset: auto; height: calc(var(--vh100, 100svh) * .62); flex: 1 0 calc(var(--vh100, 100svh) * .62); }
   main > section.comp-bleed > .wrap { padding-top: var(--s-6); }
   /* Below the photo, the in-flow caption supplies its own bottom air. */
   main > section.comp-bleed:has(> .layer) + * { --previous-bottom: var(--padb); }
@@ -447,10 +447,10 @@ main > section:has(> .wrap > .near-stack) { container-type: inline-size; }
 
 /* Content leads the height. Reserve a full screen for a large picture or working view. */
 main > :is(.hero, .section--hero) {
-  height: auto; min-height: 72svh; max-height: 100svh;
+  height: auto; min-height: calc(var(--vh100, 100svh) * .72); max-height: var(--vh100, 100svh);
   padding: calc(var(--nav) + var(--photo, 0px) + max(var(--hgap), var(--hero-clearance))) 0 calc(var(--hpadb) + var(--bar));
 }
-main > .hero:where(:not(.hero--peek):not(:has(.hero-picks))):has(.hero__media,.hero__bg,.hero__art,.hero__window,.hero__stage,.ly-collage,.hero-visual,.frame--hero) { height: 100svh; }
+main > .hero:where(:not(.hero--peek):not(:has(.hero-picks))):has(.hero__media,.hero__bg,.hero__art,.hero__window,.hero__stage,.ly-collage,.hero-visual,.frame--hero) { height: var(--vh100, 100svh); }
 main > :is(.hero--peek, .hero:has(.hero-picks)) { max-height: none; }
 :is(.hero,.section--hero) > .wrap { height: auto; }
 main > .hero:where(:not(.hero--peek):not(:has(.hero-picks))):has(.hero__media,.hero__bg,.hero__art,.hero__window,.hero__stage,.ly-collage,.hero-visual,.frame--hero) > .wrap { height: 100%; }
@@ -458,7 +458,7 @@ main > .hero:where(:not(.hero--peek):not(:has(.hero-picks))):has(.hero__media,.h
 /* a phone: the hero is at least the first screen and grows when a short phone (320x640) cannot hold its
    words, buttons and picture, so nothing of it lies over the next section or under the header */
 @media (max-width: 639px) {
-  main > .hero:where(:not(.hero--peek):not(:has(.hero-picks))):has(.hero__media,.hero__bg,.hero__art,.hero__window,.hero__stage,.ly-collage,.hero-visual,.frame--hero) { height: auto; min-height: 100svh; }
+  main > .hero:where(:not(.hero--peek):not(:has(.hero-picks))):has(.hero__media,.hero__bg,.hero__art,.hero__window,.hero__stage,.ly-collage,.hero-visual,.frame--hero) { height: auto; min-height: var(--vh100, 100svh); }
   main > :is(.hero, .section--hero):has(> :is(.wrap, .container)) { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr; grid-auto-rows: auto; }
   main > :is(.hero, .section--hero) > :is(.wrap, .container) { height: auto; }
 }
@@ -477,8 +477,14 @@ main > .hero:where(:not(.hero--peek):not(:has(.hero-picks))):has(.hero__media,.h
 }
 .hero-copy > * + * { margin-top: var(--s-5); }
 @media (max-width: 639px) and (max-height: 720px) {
-  .hero-text.hero-split { gap: var(--s-3); }
-  .hero-split > .hero-visual { min-height: min(22svh, 150px); aspect-ratio: auto; }
+  :where(:root:not(.vh-js)) .hero-text.hero-split { gap: var(--s-3); }
+  :where(:root:not(.vh-js)) .hero-split > .hero-visual { min-height: min(calc(var(--vh100, 100svh) * .22), 150px); aspect-ratio: auto; }
+}
+/* the same where the starter's head script holds the screen height (html.vh-720): a height query switches
+   while the toolbar of Chrome or Brave on iOS hides and shows */
+@media (max-width: 639px) {
+  :where(:root.vh-720) .hero-text.hero-split { gap: var(--s-3); }
+  :where(:root.vh-720) .hero-split > .hero-visual { min-height: min(calc(var(--vh100, 100svh) * .22), 150px); aspect-ratio: auto; }
 }
 /* the h1 first in the words' column: its capitals start on the picture's top line, not the line box's
    (the leading above the capitals would put the words about 12px under the photograph's top) */
@@ -1242,13 +1248,13 @@ footer.closing > .wrap { display: grid; grid-auto-rows: auto; row-gap: var(--s-1
 /* the close's photograph: across the .wrap at 16:7 (beside the panel in close--split: as tall as the panel, 320px at least) */
 .closing__cta > .close__media { flex: none; aspect-ratio: 16 / 7; min-height: 240px; position: relative; overflow: clip; border-radius: var(--r-lg); background: var(--surface); }
 .close__media > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--pos, 50% 50%); }
-.closing__cta.close--type h2 { font-size: clamp(var(--t-h2), min(5.6vw, 8svh), 120px); line-height: 1.02; max-width: 16ch; }
+.closing__cta.close--type h2 { font-size: clamp(var(--t-h2), min(5.6vw, calc(var(--vh100, 100svh) * .08)), 120px); line-height: 1.02; max-width: 16ch; }
 /* close--split: <div class="closing__cta close--split"><div class="close__panel"> h2, line, [dl.close__facts], button </div>
    <div class="close__media"><img ..></div></div> */
 .closing__cta.close--split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gutter); }
 .close__panel { display: flex; flex-direction: column; gap: var(--s-5); padding: var(--s-7); background: var(--g-alt, var(--surface)); border-radius: var(--r-lg); }
 .close__panel > .btn { align-self: flex-start; }
-.close__panel h2 { margin: 0; font-size: clamp(var(--t-h2), min(4vw, 6svh), 80px); line-height: 1.04; }
+.close__panel h2 { margin: 0; font-size: clamp(var(--t-h2), min(4vw, calc(var(--vh100, 100svh) * .06)), 80px); line-height: 1.04; }
 .close__facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); margin: 0; }
 .close__facts > div { display: grid; gap: var(--s-1); } .close__facts dt { color: var(--muted); font-size: var(--t-small); } .close__facts dd { margin: 0; font-weight: 500; }
 @media (min-width: 1024px) {
@@ -1320,9 +1326,9 @@ html[data-buttons] .btn--xl::after { width: .6em; height: .6em; }
 .photo-band { position: relative; isolation: isolate; overflow: clip; display: grid; align-items: end;
               min-height: clamp(440px, 46vw, 720px); border-radius: var(--r-lg); background: var(--surface); }
 .photo-band--bleed { border-radius: 0; }
-.photo-band--hero { min-height: calc(100svh - var(--nav-h)); }
+.photo-band--hero { min-height: calc(var(--vh100, 100svh) - var(--nav-h)); }
 /* the older photo hero first in main (layout/hero-photo.html replaces it): the first screen, under the fixed header */
-main > .photo-band--hero:first-child { height: 100svh; min-height: 0; }
+main > .photo-band--hero:first-child { height: var(--vh100, 100svh); min-height: 0; }
 main > .photo-band--hero:first-child > .photo-band__text { padding-top: calc(var(--nav) + var(--hgap)); }
 .photo-band > :is(img, video, picture) { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; max-width: none; object-fit: cover; }
 .photo-band > picture > img { width: 100%; height: 100%; object-fit: cover; }
@@ -1348,7 +1354,7 @@ main > .photo-band--hero:first-child > .photo-band__text { padding-top: calc(var
   .photo-band--bleed > .photo-band__text { padding: var(--s-5) var(--pad) 0; }
   .photo-band--hero > .photo-band__text { padding-bottom: var(--section); }
   /* the hero's photograph grows to fill the first screen above its words */
-  .photo-band--hero { display: flex; flex-direction: column; min-height: calc(100svh - var(--nav-h)); }
+  .photo-band--hero { display: flex; flex-direction: column; min-height: calc(var(--vh100, 100svh) - var(--nav-h)); }
   .photo-band--hero > :is(img, video, picture) { flex: 1 0 0; min-height: 100vw; aspect-ratio: auto; object-fit: cover; }
 }
 :root[data-type="place"] .photo-band { display: flex; flex-direction: column; min-height: 0; overflow: visible; background: none; border-radius: 0; }
@@ -1362,7 +1368,7 @@ main > .photo-band--hero:first-child > .photo-band__text { padding-top: calc(var
    narrowing from its column's outer edge (.pl-photo--end for a photograph in the right-hand column).
    Square corners, nothing on it.
      <figure class="pl-photo" style="--pl-r: .8"><img src=".." alt=".." loading="lazy"></figure> */
-:root { --pl-room: calc(100svh - var(--nav) - var(--s-10)); }
+:root { --pl-room: calc(var(--vh100, 100svh) - var(--nav) - var(--s-10)); }
 .pl-photo { container-type: inline-size; margin: 0; min-width: 0; }
 .pl-photo > img, .pl-photo > picture > img {
   display: block; aspect-ratio: var(--pl-r, 1.3333); width: auto; max-width: 100%;
