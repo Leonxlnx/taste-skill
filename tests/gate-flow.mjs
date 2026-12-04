@@ -17,6 +17,9 @@
 //  8. a waiver copied whole from the printed FAIL line (its widths, "FAIL <id>") waives that finding;
 //  9. perf.mjs's last run (.taste-skill/perf.json): its FAIL is a gate FAIL on the unchanged page, a WARN once the page
 //     changed after it.
+// 12. the polish step (off in the other sections: GATE_TEST_POLISH): only once every check passed, never a round, never
+//     closes the build (a build whose checks pass at its last round still gets its look), never waived; the hook blocks
+//     once on it and lets the next stop go; its record written by hand with inspect.mjs's own appendRound (no browser).
 //   node tests/gate-flow.mjs        (scratch in $TASTE_SKILL_TMP when set, else the OS temp folder)
 import fs from 'node:fs';
 import os from 'node:os';
@@ -40,8 +43,14 @@ const HEAD = 'function productChecks(html, dot) {';
 if (!gateSrc.includes(HEAD)) { console.error('not ok - gate.mjs has no "' + HEAD + '"; update this test'); process.exit(1); }
 // only in this copy: GATE_TEST_THROW=photo-product makes that check throw, as a fault in the gate would
 gateSrc = gateSrc.replace(HEAD, HEAD + "\n  if (process.env.GATE_TEST_THROW === 'photo-product') throw new Error('a stand-in fault');");
+// only in this copy: the polish step (the builder's close look, inspect.mjs) runs only with GATE_TEST_POLISH=on, so the
+// sections below test the checks' own flow, where "PASS" means every check passed; section 12 tests the polish step
+const POLISH = 'async function polishStep() {';
+if (!gateSrc.includes(POLISH)) { console.error('not ok - gate.mjs has no "' + POLISH + '"; update this test'); process.exit(1); }
+gateSrc = gateSrc.replace(POLISH, POLISH + "\n  if (process.env.GATE_TEST_POLISH !== 'on') return null;");
 const GATE = path.join(SKILL, 'scripts', 'gate.mjs');
 fs.writeFileSync(GATE, gateSrc);
+fs.copyFileSync(path.join(SCRIPTS, 'inspect.mjs'), path.join(SKILL, 'scripts', 'inspect.mjs'));
 const STUB = "import fs from 'node:fs';\nconst s = JSON.parse(fs.readFileSync(process.env.GATE_STUB, 'utf8'));\n";
 fs.writeFileSync(path.join(SKILL, 'scripts', 'consistency.mjs'), STUB +
   "if (s.consistency === 'crash') { console.error('Error: a stand-in crash'); process.exit(2); }\n" +
@@ -421,6 +430,43 @@ for (const whole of [false, true]) {
   check(path.join(dir,'.taste-skill',state(dir).latestRun)!==oldRun && fs.readFileSync(oldRun,'utf8')===oldBytes,'the latest pointer advances and the earlier findings are byte-identical',oldRun);
   check(found.asks?.find(a=>a.id==='kit')?.state==='works','adding the missing download refreshes the cached gate result',run.out);
 }
+// ---------------------------------------------------------------- 12. the polish step, apart from the checks
+{
+  const { appendRound, snapshotOf } = await import(new URL('../skills/taste-skill/scripts/inspect.mjs', import.meta.url).href);
+  const env = { GATE_TEST_POLISH: 'on' };
+  // the stand-in copy checker again (the section before put the real one in the scratch skill)
+  fs.writeFileSync(path.join(SKILL, 'scripts', 'copy-lint.mjs'), "console.log(JSON.stringify({ files: [{ findings: [] }] }));\n");
+  const dir = project('the keyboard', 'The keyboard', 'a keyboard');
+  gate(dir, ['--start', 'index.html', '--rounds', '1']);
+  stub(dir, 'fail');
+  let r = gate(dir, [], { env });
+  check(/^GATE: OPEN 1 \(rounds used up\)/.test(r.last) && !/polish/.test(r.out), `a check's FAIL comes first: no polish step while it is open (${r.last})`, r.out);
+  stub(dir, 'ok'); touch(dir, 1);
+  r = gate(dir, [], { env });
+  check(/^GATE: FAIL 1 \(polish-missing: the polish step, not a round\)/.test(r.last) && has(dir, 'build.json') && state(dir).round === 1 && /inspect\.mjs" "index\.html" --round/.test(r.out),
+    `every check passes at the build's last round: the polish step is open, no round spent, the build stays open (${r.last})`, r.out);
+  fs.writeFileSync(path.join(dir, '.taste-skill', 'waivers.json'), JSON.stringify([{ check: 'polish-missing', target: '.taste-skill/polish.md', reason: 'a stand-in reason, long enough' }]));
+  r = gate(dir, [], { env });
+  check(/^GATE: FAIL 1 \(polish-missing/.test(r.last), `  a waiver does not waive it (${r.last})`, r.out);
+  fs.rmSync(path.join(dir, '.taste-skill', 'waivers.json'));
+  r = gate(dir, [], { hook: 'claude', env });
+  check(r.decision && r.decision.decision === 'block' && /polish-missing/.test(r.decision.reason) && /inspect\.mjs/.test(r.decision.reason), '  a hook stop blocks on it with what to run', r.out);
+  r = gate(dir, [], { hook: 'claude', env });
+  check(r.code === 0 && !r.decision, '  the next hook stop on the unchanged page and record is let go', r.out);
+  // the record inspect.mjs --round writes, by hand: two rounds, a change listed after the first and made before the second
+  const round = (changed) => {
+    const f = JSON.parse(gate(dir, ['--fingerprint', 'index.html']).last);
+    appendRound(path.join(dir, '.taste-skill'), { at: new Date().toISOString(), fp: f.fp, page: 'index.html', sheets: [], crops: [], notes: '', snapshot: snapshotOf(f.files, dir, path.join(dir, 'index.html')) });
+    if (changed) fs.appendFileSync(path.join(dir, '.taste-skill', 'polish.md'), `- ${changed}\n`);
+  };
+  round('D1, the keyboard: three tones on each key and a contact shadow under the case');
+  r = gate(dir, [], { env });
+  check(/^GATE: FAIL 1 \(polish-once/.test(r.last), `one round: polish-once (${r.last})`, r.out);
+  touch(dir, 2); round();
+  r = gate(dir, [], { env });
+  check(r.last === 'GATE: PASS' && has(dir, 'build.done.json') && state(dir).round === 1, `two rounds, a change listed and made: PASS, still round 1 (${r.last})`, r.out);
+}
+
 try { fs.rmSync(TMP, { recursive: true, force: true }); } catch { /* a profile still held: left in the temp folder */ }
 if (failed) { console.error(`\n${failed} check(s) failed`); process.exit(1); }
 console.log('\nall gate flow checks passed');

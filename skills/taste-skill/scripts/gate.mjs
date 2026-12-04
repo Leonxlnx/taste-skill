@@ -90,6 +90,14 @@
   GATE: OFF when no build is active, or the build closed and the page has not changed since.
   Exit 0 PASS, OFF or DONE, 1 FAIL or OPEN, 2 ERROR, 3 SETUP.
   --quick is a look between rounds: the checker at 1440 and 390 (and the 320 pass), the layout check at 1440, not a round, never closes the build (GATE: QUICK <n>).
+  The polish step, once every other check passed (not on --quick): the builder's own close look at its visuals, read
+  from .taste-skill/polish.md, which inspect.mjs --round writes. FAIL polish-missing (no round), polish-once (one round;
+  no round before the last lists a change under **Changed**; or the page did not change after the round that lists
+  them), polish-stale (the page changed after the last round by more than small edits: other sections, or over 5% or
+  80 of its own lines). It prints what to run and what to open, is never a round, never waived and never closes the
+  build: GATE: FAIL 1 (<id>: the polish step, not a round). A builder that edits the page after it runs one more round.
+    node <skill>/scripts/gate.mjs --fingerprint [page.html | url] [--root ..]   the page's fingerprint as the next run
+        computes it, as JSON ({ fp, dir, page, files }); writes nothing (inspect.mjs --round stores it)
 
   Hook mode blocks with exit 0 and JSON on stdout: {"decision":"block","reason":...} for claude and codex,
   {"decision":"continue","reason":...} for antigravity; it allows by printing nothing. It never traps an agent:
@@ -1054,6 +1062,26 @@ function applyWaivers(fails, file) {
   return out;
 }
 
+// ---------------------------------------------------------------- --fingerprint: the page as the next run sees it
+// inspect.mjs --round stores it in the polish record (the polish step below compares it). Reads only: writes nothing,
+// arms nothing, runs no check; the build's marker decides the page and what the checks are told, as in a run.
+if (has('fingerprint') && !HOOK) {
+  const pr = findProject(), c = pr.dir ? null : findClosed();
+  const dir = pr.dir || (c && c.dir) || (positional && !isUrl(positional) ? path.dirname(path.resolve(base, positional)) : base);
+  let m = pr.dir ? readJson(path.join(dotOf(dir), 'build.json'), null) || (readJson(path.join(dotOf(dir), 'gate.json'), {}) || {}).marker : c ? c.marker : null;
+  m = m && typeof m === 'object' ? { ...m } : {};
+  if (!m.root && str('root')) m.root = slash(path.relative(dir, path.resolve(base, str('root')))) || '.';
+  const own = isUrl(m.url) ? { url: m.url } : typeof m.page === 'string' && m.page && fileAt(path.resolve(dir, m.page)) ? { file: fileAt(path.resolve(dir, m.page)) } : null;
+  const named = isUrl(positional) ? { url: positional } : positional && fileAt(path.resolve(base, positional)) ? { file: fileAt(path.resolve(base, positional)) } : null;
+  const same = (a, b) => !!(a && b) && (a.url || b.url ? a.url === b.url : process.platform === 'win32' ? a.file.toLowerCase() === b.file.toLowerCase() : a.file === b.file);
+  const Pf = named && !same(own, named) ? named : own || findPage(dir, m);
+  if (!Pf) { console.log(JSON.stringify({ error: 'no page found', dir })); process.exit(3); }
+  let h = ''; if (Pf.file) { try { h = fs.readFileSync(Pf.file, 'utf8'); } catch { /* unreadable: the fingerprint says so */ } }
+  const f = fingerprint(dir, m, Pf, h);
+  console.log(JSON.stringify({ fp: f.fp, dir, page: Pf.url || slash(path.relative(dir, Pf.file)), files: f.files }));
+  process.exit(0);
+}
+
 // ---------------------------------------------------------------- run
 const proj = START ? null : findProject();
 // a closed build whose page changed since the close: the run checks it again, one more round. The hook does so only
@@ -1404,7 +1432,36 @@ if (QUICK) {
   allow([badWaivers(), 'a --quick run never blocks'].filter(Boolean).join('\n'));
 }
 
+// ---------------------------------------------------------------- the polish step, once every other check passed
+// The builder looks at its own visuals up close (inspect.mjs --round: sheets and 2x crops) and writes in
+// .taste-skill/polish.md what it changed; this step reads that record (inspect.mjs polishVerdict): polish-missing,
+// polish-once, polish-stale. It is apart from the checks: never a round, never waived, never closes the build, so a build
+// whose checks pass at its last round still gets its look. A hook stop after a polish block on the unchanged page and
+// record is allowed (a question to the user); the hook's block cap holds as for every block.
+async function polishStep() {
+  let mod;
+  try { mod = await import(new URL('./inspect.mjs', import.meta.url).href); } catch (e) { return { warn: `inspect.mjs could not be loaded (${String(e && e.message).split('\n')[0].slice(0, 120)}), so the polish step did not run` }; }
+  const rel = f => slash(path.relative(base, f)) || f, page = P.url || rel(P.file), out = path.join(dot, 'inspect');
+  const run = `node "${path.join(here, 'inspect.mjs')}" ${P.url ? page : `"${page}"`}${root && P.file ? ` --root "${rel(root)}"` : ''} --round`;
+  const open = ['visuals-1440.jpg', 'visuals-390.jpg', 'sections-1440.jpg', 'inspect.md'].map(f => rel(path.join(out, f)));
+  return mod.polishVerdict({ dot, fp: PAGE_FP, current: () => mod.snapshotOf(files, projDir, P.file || null), run, open, record: rel(path.join(dot, 'polish.md')) });
+}
+function polishOpen(p) {
+  const key = ROUND_KEY + ':' + p.key, extra = { polish: p.check, open: [{ check: p.check, where: p.where, msg: p.msg, fix: p.fix, widths: [] }] };
+  if (HOOK && state.polishKey === key) { record('fail', extra); allow(`the polish step is open (${p.check}) and nothing changed since its block; stop allowed`); }
+  if (HOOK) state.polishKey = key;
+  if (!record('fail', extra) && HOOK) allow('could not record the polish step; stop allowed');
+  if (HOOK) block([`tasteskill gate: every check passed; the polish step is open (${p.check}, not a round): ${p.msg}.`, `Do this: ${p.fix}.`, 'If you are stopping to ask the user something, just stop again.', `If the user told you to stop or to ship it as it is: ${GATE} --done "<what they said>".`].join('\n'));
+  printAll('gate: every check passed; the polish step is open');
+  print(`  FAIL ${p.check.padEnd(16)} ${p.where}\n       ${p.msg}\n       fix: ${p.fix}`);
+  console.log(`GATE: FAIL 1 (${p.check}: the polish step, not a round)`); process.exit(1);
+}
+
 if (n === 0 && !crashed) {
+  const pol = await polishStep().catch(e => ({ warn: `the polish step threw (${String(e && e.message).split('\n')[0].slice(0, 120)}) and was skipped` }));
+  if (pol && pol.check) polishOpen(pol);
+  if (pol && pol.warn) found.warns.push({ check: 'gate-check', where: 'the polish step', msg: pol.warn, fix: 'nothing on the page: a fault in the gate or inspect.mjs; name it in your report', widths: [], from: 'gate' });
+  if (pol && pol.note) print(`gate: ${pol.note}`);
   // the page as it passed: a later run on a changed page checks it again (one more round)
   record('pass', { closedFp: PAGE_FP });
   try { fs.renameSync(markerFile, path.join(dot, 'build.done.json')); } catch { try { fs.copyFileSync(markerFile, path.join(dot, 'build.done.json')); fs.rmSync(markerFile, { force: true }); } catch { /* left armed */ } }
