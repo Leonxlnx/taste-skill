@@ -41,6 +41,20 @@ The model has good ideas and executes them crude: a thermal camera as eleven fla
 - The close look: `scripts/inspect.mjs` renders the page at 1440 and 390 at twice the pixels, cuts out every visual with its frame, and writes contact sheets, the crops and measured hints (share of the frame, tones, fills, gradients, strokes, rows, text cut by the edge) with the finish questions of `references/craft-checklist.json`. `--round` keeps a polish record. Once every other check passes, the gate's polish step asks for two rounds with a change listed (`polish-missing`, `polish-once`, `polish-stale`); it is never a round and never waived. `gate.mjs --fingerprint` prints the page's fingerprint.
 - `scripts/craft-checks.mjs` warns on the crude kinds at 1440: `flat-drawing`, `no-shadow`, `one-weight`, `small-in-frame` (the same 35% share as `view-thin` and the close look's hint), `opaque-borders` in a product view, `no-scale-contrast` in a type-only hero or a statement, and `use-unstyled` (an svg `<use>` coloured by a descendant selector renders black). Icons, marks, charts, maps and a drawing marked `data-style="line"` are left alone. On the pairs they catch 17 of 22 crude halves and no finished one (`tests/craft.mjs`).
 
+### What the test builds ran into
+
+- The deal never makes a store, download or app link a form (`--action link`, or read from the armed gate's `--primary`), and a page takes a moment or a scene, never both.
+- A button on a gradient band keeps its contrast: the gradient tool writes the band's own button pair and the gate measures a band button against the band's pixels (3:1).
+- The peek hero with its headline across and the full-form close pass the gate as dealt; footer-statement keeps a dark page's ground and button.
+- A phone as the product view has its own minimum (300 × 600 px at 1440, its screen filled), in the rules and in the check; a centred reading column may hold its pictures.
+- One headline length: 45 characters on two lines at 1440, for every hero at the quiet size.
+- `data-m-progress="#control"` lets a slider or buttons drive a signature move; a `data-ui` name that is no fragment loads nothing.
+- The world hero keeps its subject in view on a phone (`data-focus`); a show gradient under a headline across takes the top text zone.
+- The gate's round messages say one rule for a closed build, ask for the close look before the last round and print progress; a polish round on an unchanged page does not count.
+- The plan says what `--has art` means, asks for a Quickstart only where there is a setup step, reads the signature move back, and names the footer's class.
+- The link card: the run copies the hero's tile to `share.jpg` and the gate fails an `og:image` file that is missing.
+- The craft pairs use their own product names and no builder words; the motion parts take their words from the markup; an interior studio's stand-in photos are rooms.
+
 ### Community fixes
 
 Thank you to everyone who reported and fixed these.
