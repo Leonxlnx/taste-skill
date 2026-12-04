@@ -23,6 +23,8 @@ jobs:
         run: node tests/photos-webp.mjs
       - name: Bowtie diagrams pulse every destination
         run: node tests/diagram-bowtie.mjs
+      - name: Open-now lines read hours past midnight
+        run: node tests/open-now.mjs
       - name: Shell installer reads skill names
         run: node tests/install.mjs
       - name: Static toolbox exports
