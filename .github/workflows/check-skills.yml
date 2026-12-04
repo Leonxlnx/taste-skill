@@ -25,6 +25,8 @@ jobs:
         run: node tests/diagram-bowtie.mjs
       - name: Open-now lines read hours past midnight
         run: node tests/open-now.mjs
+      - name: copy-lint skips inline code in drafts
+        run: node tests/copy-lint-inline.mjs
       - name: Shell installer reads skill names
         run: node tests/install.mjs
       - name: Static toolbox exports

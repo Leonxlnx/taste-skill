@@ -14,7 +14,8 @@
   2,000 W motor), and so do literal virtue words (a quiet room, calm water, genuine parts).
   --kind (tech, software, gaming, product, place, service) lets a game keep its own nouns (realm, beacon); without it
   the kind the page declares is read (<meta name="site-kind">, page-kind, page-type, <html data-type>), as the gate does.
-  A .md or .txt draft: the voice card lines (Voice:, Pairs:, Person:, Never: ...), fenced blocks and part labels
+  A .md or .txt draft: the voice card lines (Voice:, Pairs:, Person:, Never: ...), fenced blocks, inline code (as
+  code on a page) and part labels
   (## Hero, ## Footer) are notes, not copy; the footer is what stands under a heading named Footer.
 
   Levels:
@@ -259,10 +260,14 @@ function declaredKind(raw) {
   const t = meta('page-type') || (((raw.match(/<html\b[^>]*>/i) || [''])[0].match(/data-type\s*=\s*["']?([\w-]+)/i) || [])[1] || '').toLowerCase();
   return /^(software|product|place|service)$/.test(t) ? t : '';
 }
-// a draft in a .md or .txt file: the voice card (copy-voice.md section 2: Voice:, Pairs:, Person:, Never: ...) and
-// fenced blocks are notes, not copy; the footer is what stands under a heading named Footer
+// a draft in a .md or .txt file: the voice card (copy-voice.md section 2: Voice:, Pairs:, Person:, Never: ...),
+// fenced blocks and inline code are notes, not copy (code on a page is skipped too); the footer is what stands under
+// a heading named Footer
 const DRAFT_LABEL = /^((the )?(hero|footer|prices?|faq|about|story|close|closing|nav|header|buttons|microcopy|meta)|(copy )?draft\b.*)$/i;
 const CARD = /^(voice|register|pairs|person|sentences|humou?r|house words|never|tone|reader|notes?|hero form|admission|enemy|customer words|category|five seconds)\s*:/i;
+// a code span opens on a backtick with an even run of backslashes before it; an escaped backtick (\`) is a literal
+// backtick, so the words between two of them stay copy. Inside a span a backslash is literal (`C:\temp\`).
+const INLINE_CODE = /(?<=(?:^|[^\\])(?:\\\\)*)(?:``[^`\n](?:[^\n]*?[^`\n])?``|`[^`\n]+`)/g;
 // the copy notes (.taste-skill/copy.md): only what stands under "## Draft" is copy, up to "## Client must supply"
 const DRAFT_START = /^#{1,3}\s*(the\s+)?(copy\s+)?draft\b/i;
 const DRAFT_END = /^#{1,3}\s*(client must supply|report|checks?|open)\b/i;
@@ -275,9 +280,13 @@ function readText(raw) {
   const parted = src.some((l) => /^([-*]\s+)?h1\s*:/i.test(l.trim()));
   const ls = []; let fence = false;
   for (const l0 of src) {
-    const l = l0.trim();
+    let l = l0.trim();
     if (/^(```|~~~)/.test(l)) { fence = !fence; continue; }
     if (fence || !l || CARD.test(l.replace(/^[-*]\s+/, ''))) continue;
+    if (l.includes('`')) {
+      l = l.replace(INLINE_CODE, ' ').replace(/[ \t]{2,}/g, ' ').trim();
+      if (!/[\p{L}\p{N}]/u.test(l)) continue; // a line that held only code
+    }
     ls.push(l);
   }
   const blocks = []; let foot = false;
