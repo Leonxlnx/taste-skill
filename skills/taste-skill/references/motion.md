@@ -49,6 +49,6 @@ A loop belongs inside the product window or media frame it explains. A loop last
 
 ## Never
 
-Avoid rotating words, photo masks, automatic card staggers, hover lifts, zooms and moving arrows. Keep loops off backgrounds, headings and whole cards. Preserve native scrolling, keyboard controls and the finished reduced-motion state.
+Avoid rotating words, photo masks, automatic card staggers, hover lifts, zooms and moving arrows. Keep loops off backgrounds, headings and whole cards. Preserve native scrolling, keyboard controls and the finished reduced-motion state. Never fade content in from opacity 0 with a scroll-driven animation (`animation-timeline: view()` or `scroll()`): where the timeline does not run, or the visitor stops part way, the words stay faint or hidden.
 
 Choose each motion part by its content in `interactions.md`. Keep its motion in the frame and retain the keyboard, pause and still states.

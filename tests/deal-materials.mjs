@@ -88,6 +88,11 @@ const planned = (kind,...args) => {
   return JSON.parse(fs.readFileSync(path.join(dir,'.taste-skill','plan.json'),'utf8'));
 };
 assert.equal(planned('software','--has','ui','--view','wide').effect,null);
+// A hero the brief prescribes is planned as given (#223), every time, so deal-drift holds the page to it; an unknown id stops.
+for (let i = 0; i < 3; i++) assert.equal(planned('software','--has','ui','--hero','statement').hero,'statement','start.mjs plan --hero statement');
+assert.equal(planned('place','--hero','photo').hero,'photo');
+assert.throws(() => planned('software','--has','ui','--hero','nonsense'), error => error.status === 2 && /--hero needs one of .*statement/.test(error.stderr));
+assert.throws(() => cli('assets/layout/deal.mjs','--type','software','--hero','nonsense','--json'), error => error.status === 2 && /unknown --hero nonsense/.test(error.stderr));
 assert.equal(planned('gaming','--has','setting').effect,null);
 const richPlan = planned('software','--has','ui,views:2,steps,logos:6,questions,periods:2,pictures:2,compare,code,film','--seed','5');
 const sparsePlan = planned('place','--has','views:1,logos:5,periods:1,pictures:1');

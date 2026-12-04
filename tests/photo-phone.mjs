@@ -3,7 +3,8 @@
 // two things the 1x screenshot hides. photo-crop WARNs when an object-fit: cover frame shows less than 60% of its file's
 // area (measured on the fractional content box, so exactly 60% passes); photo-sharp WARNs when the largest file the
 // page offers for a picture (its srcset, or the <picture> source the phone gets) gives fewer than 2 file pixels per CSS
-// pixel, which a 2x or 3x phone shows soft. Neither is read at 1440. One headless Chrome, about a minute.
+// pixel, which a 2x or 3x phone shows soft. Neither is read at 1440. At both widths photo-stretch FAILs a picture
+// drawn out of its file's shape and photo-tall WARNs one over 1.5 screens tall (#223). One headless Chrome, about a minute.
 //   node tests/photo-phone.mjs        (TASTE_SKILL_CHROME_PROFILE sets the Chrome profile folder)
 import fs from 'node:fs';
 import os from 'node:os';
@@ -33,7 +34,7 @@ function png(w, h, seed) {
   const ihdr = Buffer.alloc(13); ihdr.writeUInt32BE(w, 0); ihdr.writeUInt32BE(h, 4); ihdr[8] = 8; ihdr[9] = 2;
   return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ihdr), chunk('IDAT', zlib.deflateSync(raw, { level: 9 })), chunk('IEND', Buffer.alloc(0))]);
 }
-const files = { 'exact-1200.png': [1200, 900], 'exact-2400.png': [2400, 1800], 'half-1200.png': [1200, 900], 'edge-1200.png': [1200, 900], 'edge-2400.png': [2400, 1800], 'soft-600.png': [600, 450], 'sharp-800.png': [800, 600], 'phone-1200.png': [1200, 900], 'phone-780.png': [780, 975] };
+const files = { 'exact-1200.png': [1200, 900], 'exact-2400.png': [2400, 1800], 'half-1200.png': [1200, 900], 'edge-1200.png': [1200, 900], 'edge-2400.png': [2400, 1800], 'soft-600.png': [600, 450], 'sharp-800.png': [800, 600], 'phone-1200.png': [1200, 900], 'phone-780.png': [780, 975], 'stretch-800.png': [800, 600], 'tall-600.png': [600, 2400] };
 let seed = 0;
 for (const [name, [w, h]] of Object.entries(files)) fs.writeFileSync(path.join(tmp, name), png(w, h, seed++ % 4));
 
@@ -53,6 +54,10 @@ const body = [
   fig('sharp', '', `<img src="sharp-800.png" alt="Planed board" style="${cover(390, 292.5)}">`),
   // a <picture> whose phone source is a 780x975 crop for a 390x487.5 frame: the phone's file is whole and 2x (no finding)
   fig('phone', '', `<picture><source media="(max-width: 639px)" srcset="phone-780.png 780w" sizes="100vw"><img src="phone-1200.png" alt="Joiner at the bench" style="${cover(390, 487.5)}"></picture>`),
+  // width and height attributes, max-width: 100% and no height: auto: 800x600 at 1440, 390x600 at 390 (photo-stretch)
+  fig('stretch', '', `<img src="stretch-800.png" width="800" height="600" alt="Saw bench" style="max-width:100%;display:block">`),
+  // a 600x2400 picture at its own shape: 2400px tall at 1440, 1560px at 390, over 1.5 screens either way (photo-tall)
+  fig('tall', '', `<img src="tall-600.png" alt="Timber rack" style="width:600px;max-width:100%;height:auto;display:block">`),
 ].join('\n');
 const page = path.join(tmp, 'index.html');
 fs.writeFileSync(page, `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Workshop photographs</title>
@@ -80,9 +85,21 @@ for (const [id, checks] of Object.entries(expect)) {
   }
 }
 const sharp = hits(390, 'photo-sharp', 'soft-')[0];
-test(sharp && /1.5 file pixels per CSS pixel/.test(sharp.msg), `390 soft: the message names 1.5 file pixels per CSS pixel (${sharp && sharp.msg})`);
+test(sharp && /1\.5 file pixels per CSS pixel/.test(sharp.msg), `390 soft: the message names 1.5 file pixels per CSS pixel (${sharp && sharp.msg})`);
 const crop = hits(390, 'photo-crop', 'half-')[0];
 test(crop && /50%/.test(crop.msg), `390 half: the message names 50% (${crop && crop.msg})`);
+// photo-stretch and photo-tall (#223) at both widths: width and height attributes with max-width: 100% and no
+// height: auto pull a picture out of shape once its column is narrower than the attribute; nothing else is stretched
+const stretch = hits(390, 'photo-stretch', 'stretch-');
+test(stretch.length === 1 && stretch[0].sev === 'FAIL' && /pulled tall 105%/.test(stretch[0].msg), `390 stretch: one photo-stretch FAIL, pulled tall 105% (${stretch.map((f) => f.msg).join('; ')})`);
+test(!hits(390, 'photo-upscale', 'stretch-').length, '390 stretch: not told as blown up as well');
+test(!hits(1440, 'photo-stretch', 'stretch-').length, '1440 stretch: drawn at its own shape, clear');
+for (const w of [390, 1440]) {
+  test((at(w)?.findings || []).filter((f) => f.check === 'photo-stretch').length === (w === 390 ? 1 : 0), `${w}: no other picture is told as stretched`);
+  const tall = hits(w, 'photo-tall', 'tall-');
+  test(tall.length === 1 && tall[0].sev === 'WARN', `${w} tall: a 600x2400 picture is one photo-tall WARN (${tall.length})`);
+  test((at(w)?.findings || []).filter((f) => f.check === 'photo-tall').length === 1, `${w}: no other picture is told as tall`);
+}
 
 fs.rmSync(tmp, { recursive: true, force: true, maxRetries: 3 });
 if (bad.length) {

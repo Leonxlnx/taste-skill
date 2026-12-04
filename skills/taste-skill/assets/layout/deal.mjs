@@ -77,6 +77,8 @@ const worldView = gaming && ['lively','loud'].includes(opt('temper')) && (has.ha
 const productPage = type === 'product' || ['tech', 'product'].includes(opt('kind'));
 function dealOnce(recentHeroes, projectHeroes = []) {
   let hero = opt('hero') && opt('hero') !== true ? heroes.find(h => h.id === opt('hero')) : null;
+  // a hero asked for by name is that hero or an error, never a dealt one in its place
+  if (!hero && opt('hero') && opt('hero') !== true) { console.error(`deal: unknown --hero ${opt('hero')} (one of ${heroes.map(h => h.id).join(', ')})`); process.exit(2); }
   if (!hero && wideView) hero = heroes.find(h => h.id === 'centred');
   if (!hero && worldView) hero = heroes.find(h => h.id === 'photo');
   // a place: the place hero in one of its five forms (dealt below); with no photograph, the statement hero on the page ground
