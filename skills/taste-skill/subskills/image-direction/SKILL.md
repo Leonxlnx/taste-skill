@@ -19,6 +19,8 @@ description: Compose local photographs into an editorial sequence for a place, p
 
 **Shot test.** For reach, fit, size or movement, name the two reference points that let the eye judge the claim and keep both in the frame. For an accessory, show the part the buyer receives and its connection to the host in the first crop. Cover the copy and check both again at 390.
 
+Compose the set as one picture (`references/craft.md`, The section as a picture; `assets/craft/pairs/section.html`): a **Focal point** three or more times the size of the next picture, **Crop by the frame** so a subject leaves its tile, one overlap (**Break the grid**), and **Depth by layering**. A screen or device inside a picture follows Product views and Devices there. Until the photographs arrive, each frame holds a **Stand-in with a subject** (`assets/craft/pairs/photo-stand-in.html`): the subject drawn in two page inks at the photograph's proportion, and one line naming the file. Grey boxes are not a direction.
+
 **Reject** three equal tiles saying the same thing, a mask cutting a subject in two, an inset covering the reason for the main picture, white type over bright texture and a stock interior presented as completed work.
 
 **Deliver** a figure or section with scoped CSS and local images. Give informative frames concise alt text about the visible subject and use empty alt for a decorative repeat. Keep text assets below 60 KB. The studio layout in `example/` includes the shot brief, local path and ready-to-use `<img>` for each slot.

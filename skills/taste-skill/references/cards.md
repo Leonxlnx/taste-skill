@@ -20,7 +20,7 @@ Motion: `assets/ui/ui.js`. Objects instead of photographs: `assets/ui/_lab/objec
 
 ## The card
 
-- Open repeats have no side padding, border or shadow. Box an actionable item with `.card--boxed` or `.plan`: a flat fill or ink edge. Hover changes colour or the title underline. Stack press quotes.
+- Open repeats have no side padding, border or shadow. Box an actionable item with `.card--boxed` or `.plan`: a flat fill or ink edge for the box, never for what it holds. A plan shows what it includes as a picture or as measured bars, and the recommended one is the focal point (`craft.md`, Plans as objects; `assets/craft/pairs/pricing.html`). Hover changes colour or the title underline. Stack press quotes.
 - Rows on the grid: two-up 6+6, three-up 4+4+4, four-up 3+3+3+3, the first card on the left line,
   the last on the right, one height per row, every row full (`layout-v4.md` section 4). Mark every
   frame that holds a visual or UI with `.frame` or `[data-visual]` so it never counts as a band.
@@ -161,7 +161,7 @@ Shader grounds in panels are for tech pages (software and hardware; a gaming pag
 cards of UI), one card group a page, still, from the family of the
 page's one effect (`effects-usage.md`). On a product or service page a panel holds the client's
 photograph (`<img class="frame__img">`, zooming 1.02 to 1.03 inside it when the card links), real
-icons or a still diagram on a flat `--g-alt` or `--g-main` panel; a place has no feature cards.
+icons, a still diagram or a small finished picture of the feature's own moment on a flat `--g-alt` or `--g-main` panel (`craft.md`, A picture in every card; `assets/craft/pairs/feature-grid.html`); a place has no feature cards. An icon alone in a tinted square is not a picture.
 A product window, code card or UI fragment takes the neutral matte of its section. Set `data-matte="colour"` on an art-directed frame to use the named ground.
 
 - One ground id for the card group, a new `data-fx-seed` per panel, never the id of the hero's

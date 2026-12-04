@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en" data-radius="soft">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Craft pair: A dark software hero</title>
+<!-- The kit's tokens. Everything else on this page is inline: the shell first, then the pair's own styles. -->
+<link rel="stylesheet" href="../../system.css">
+<style>
+/* ---- the page around a pair (the same in every pair file) ---- */
+body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
+.craft-page { max-width: 1360px; margin: 0 auto; padding: 40px 40px 96px; font-family: var(--font-text); }
+.craft-back, .craft-file { font-size: 14px; color: var(--p-muted, #4c4c4c); margin: 0 0 32px; }
+.craft-intro { max-width: 760px; margin-bottom: 72px; }
+.craft-intro h1 { font-size: 48px; line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 16px; }
+.craft-toc { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 24px; font-size: 14px; }
+.craft-pair { margin-bottom: 24px; }
+.craft-pair + .craft-file { margin-bottom: 96px; }
+.craft-head { max-width: 760px; margin-bottom: 28px; }
+.craft-head :is(h1, h2) { font-size: 32px; line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 8px; font-weight: 600; }
+.craft-head p { font-size: 16px; line-height: 1.5; color: var(--p-muted, #4c4c4c); margin: 0; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.pair[data-layout="stack"] { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+.pair figure { margin: 0; min-width: 0; }
+.pair .stage { position: relative; overflow: hidden; border-radius: 16px; }
+.pair .stage > svg { display: block; width: 100%; height: auto; }
+.pair figcaption { font-size: 14px; line-height: 1.45; color: var(--p-muted, #4c4c4c); margin-top: 12px; max-width: 60ch; }
+.pair figcaption b { color: var(--p-ink, #111); font-weight: 600; }
+.moves { margin-top: 36px; border-top: 1px solid color-mix(in oklab, var(--p-ink, #111) 12%, transparent); padding-top: 20px; }
+.moves h3 { font-size: 16px; font-weight: 600; margin: 0 0 14px; }
+.moves ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 32px; counter-reset: move; }
+.moves li { font-size: 14px; line-height: 1.5; color: var(--p-muted, #4c4c4c); counter-increment: move; }
+.moves li b { display: block; color: var(--p-ink, #111); font-weight: 600; }
+.moves li b::before { content: counter(move) ". "; font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) {
+  .craft-page { padding: 24px 16px 64px; }
+  .pair, .moves ol { grid-template-columns: minmax(0, 1fr); }
+  .craft-intro h1 { font-size: 34px; }
+}
+</style>
+<style>
+/* ---- this pair ---- */
+[data-pair="dark-hero"] .stage { font-family: var(--font-text); }
+
+/* ---------- crude ---------- */
+[data-pair="dark-hero"] .crude .stage { background: #0f1f10; color: #fff; height: 600px; padding: 40px 72px; box-sizing: border-box; }
+[data-pair="dark-hero"] .cd-nav { display: flex; gap: 28px; font-size: 12px; font-weight: 600; margin-bottom: 64px; align-items: center; }
+[data-pair="dark-hero"] .cd-nav b { margin-right: 300px; font-size: 14px; } [data-pair="dark-hero"] .cd-nav i { margin-left: auto; font-style: normal; background: #c6f19d; color: #171c17; padding: 8px 16px; border-radius: 4px; }
+[data-pair="dark-hero"] .crude h4 { font-size: 40px; line-height: 1.1; font-weight: 500; margin: 0 0 12px; max-width: 12em; }
+[data-pair="dark-hero"] .crude p { color: #fff; font-size: 13px; margin: 0 0 14px; max-width: 46ch; }
+[data-pair="dark-hero"] .cd-btn { display: inline-block; background: #c6f19d; color: #171c17; font-size: 12px; font-weight: 600; padding: 8px 14px; border-radius: 4px; }
+[data-pair="dark-hero"] .cd-panel { margin-top: 28px; background: #162a17; border: 1px solid #2a402a; border-radius: 10px; width: 1136px; height: 250px; overflow: hidden; font-size: 11px; }
+[data-pair="dark-hero"] .cd-panel > b { display: block; padding: 14px 24px; border-bottom: 1px solid #2a402a; font-size: 13px; }
+[data-pair="dark-hero"] .cd-row { display: grid; grid-template-columns: 220px 1fr; height: 62px; align-items: center; padding: 0 24px; border-bottom: 1px solid #2a402a; }
+[data-pair="dark-hero"] .cd-row:last-child { background: #20361f; }
+[data-pair="dark-hero"] .cd-row span { position: relative; height: 1px; background: #2a402a; }
+[data-pair="dark-hero"] .cd-row span i { position: absolute; top: -3px; width: 6px; height: 6px; border-radius: 50%; background: #c6f19d; }
+[data-pair="dark-hero"] .cd-row small { display: block; color: #9aa39a; font-size: 10px; }
+
+/* ---------- finished ---------- */
+[data-pair="dark-hero"] .finished .stage {
+  --bg: #070d08; --ink: #f1f6ee; --muted: #93a093; --accent: #c6f19d; --hot: #ff8a5c; --line: rgb(241 246 238 / .09);
+  height: 760px; color: var(--ink); background: var(--bg);
+}
+/* LIGHT BEHIND THE SUBJECT: one glow in the accent, behind the window's upper edge, right of centre. Nothing else is lit. */
+[data-pair="dark-hero"] .dh-light { position: absolute; inset: 0; background:
+  radial-gradient(46% 38% at 68% 56%, rgb(198 241 157 / .30), rgb(198 241 157 / .08) 55%, transparent 75%),
+  radial-gradient(90% 60% at 60% 60%, rgb(60 110 70 / .35), transparent 70%); }
+/* grain at 6% so the glow does not band */
+[data-pair="dark-hero"] .dh-grain { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .07; mix-blend-mode: overlay; }
+[data-pair="dark-hero"] .dh-nav { position: absolute; left: 64px; right: 64px; top: 28px; display: flex; align-items: center; gap: 30px; font-size: 14px; color: var(--muted); }
+[data-pair="dark-hero"] .dh-nav b { color: var(--ink); font-size: 16px; font-weight: 650; display: flex; align-items: center; gap: 9px; margin-right: 18px; }
+[data-pair="dark-hero"] .dh-nav b::before { content: ""; width: 18px; height: 18px; border-radius: 6px; background: linear-gradient(135deg, #e0fbc4, #9fd96c); }
+[data-pair="dark-hero"] .dh-nav i { font-style: normal; margin-left: auto; color: var(--ink); border: 1px solid rgb(241 246 238 / .18); padding: 7px 14px; border-radius: 999px; }
+/* SCALE CONTRAST: 72 px against 12 px in the window */
+[data-pair="dark-hero"] .dh-head { position: absolute; left: 64px; top: 112px; width: 760px; }
+[data-pair="dark-hero"] .dh-head h4 { margin: 0 0 20px; font-family: var(--font-display); font-size: 72px; line-height: .98; letter-spacing: -0.04em; font-weight: 600;
+  background: linear-gradient(180deg, #ffffff 40%, #cfe6c2); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: 6px; }
+[data-pair="dark-hero"] .dh-head p { margin: 0 0 26px; font-size: 18px; line-height: 1.5; color: var(--muted); max-width: 44ch; }
+[data-pair="dark-hero"] .dh-cta { display: flex; align-items: center; gap: 22px; font-size: 15px; }
+[data-pair="dark-hero"] .dh-cta b { background: linear-gradient(180deg, #d6f7b6, #b4e884); color: #10200f; font-weight: 650; padding: 12px 20px; border-radius: 10px; box-shadow: inset 0 1px 0 rgb(255 255 255 / .6), 0 8px 24px -6px rgb(198 241 157 / .5); }
+[data-pair="dark-hero"] .dh-cta span { color: var(--muted); }
+
+/* the product window: comes up from the lower edge and is cut by it */
+[data-pair="dark-hero"] .dh-win { position: absolute; left: 64px; right: 64px; top: 438px; height: 420px; border-radius: 14px 14px 0 0; overflow: hidden; font-size: 12px; color: #aab5a8;
+  background: linear-gradient(180deg, #121d14, #0c150e);
+  /* a hairline ring, a lit top edge, and the glow of the light behind it */
+  box-shadow: 0 0 0 1px rgb(241 246 238 / .10), inset 0 1px 0 rgb(241 246 238 / .22), 0 -24px 80px -10px rgb(198 241 157 / .16), 0 30px 60px rgb(0 0 0 / .6);
+  display: grid; grid-template-columns: 196px 1fr; grid-template-rows: 44px 1fr; }
+[data-pair="dark-hero"] .dh-bar { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; padding: 0 16px; border-bottom: 1px solid var(--line); }
+[data-pair="dark-hero"] .dh-bar b { color: var(--ink); font-weight: 600; }
+[data-pair="dark-hero"] .dh-seg { display: flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; margin-left: 8px; }
+[data-pair="dark-hero"] .dh-seg span { padding: 4px 10px; } [data-pair="dark-hero"] .dh-seg span:first-child { background: rgb(241 246 238 / .08); color: var(--ink); }
+[data-pair="dark-hero"] .dh-search { margin-left: auto; width: 210px; border: 1px solid var(--line); border-radius: 7px; padding: 5px 10px; display: flex; justify-content: space-between; color: #6f7c6f; }
+[data-pair="dark-hero"] kbd { font-family: var(--font-mono); font-size: 10.5px; border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; color: #8c998b; }
+[data-pair="dark-hero"] .dh-av { display: flex; } [data-pair="dark-hero"] .dh-av i { width: 24px; height: 24px; border-radius: 50%; margin-left: -3px; box-shadow: 0 0 0 2px #121d14; font-style: normal; font-size: 9px; font-weight: 700; color: #0c150e; display: grid; place-items: center; }
+[data-pair="dark-hero"] .dh-side { border-right: 1px solid var(--line); padding: 12px 10px; display: grid; gap: 2px; align-content: start; }
+[data-pair="dark-hero"] .dh-side span { display: flex; align-items: center; gap: 9px; padding: 6px 8px; border-radius: 7px; }
+[data-pair="dark-hero"] .dh-side span::before { content: ""; width: 12px; height: 12px; border-radius: 4px; border: 1.5px solid currentColor; opacity: .55; box-sizing: border-box; }
+[data-pair="dark-hero"] .dh-side span[data-on] { background: rgb(241 246 238 / .08); color: var(--ink); box-shadow: inset 0 0 0 1px rgb(241 246 238 / .06); }
+[data-pair="dark-hero"] .dh-side em { margin-left: auto; font-style: normal; font-size: 10.5px; color: #0c150e; background: var(--hot); border-radius: 999px; padding: 0 6px; font-weight: 700; }
+[data-pair="dark-hero"] .dh-side small { font-size: 10.5px; color: #6f7c6f; padding: 12px 8px 4px; }
+[data-pair="dark-hero"] .dh-side span.p::before { border: 0; border-radius: 50%; width: 7px; height: 7px; margin: 0 2.5px; background: currentColor; opacity: 1; }
+[data-pair="dark-hero"] .dh-main { position: relative; padding: 14px 20px 0 20px; }
+[data-pair="dark-hero"] .dh-kpi { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+[data-pair="dark-hero"] .dh-kpi b { font-size: 26px; letter-spacing: -0.02em; color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+[data-pair="dark-hero"] .dh-kpi em { font-style: normal; color: var(--hot); margin-left: auto; }
+[data-pair="dark-hero"] .dh-lanes { display: grid; grid-template-columns: 92px 1fr; row-gap: 0; align-items: center; }
+[data-pair="dark-hero"] .dh-lanes > span { font-size: 11.5px; color: #8c998b; border-top: 1px solid var(--line); align-self: stretch; display: flex; align-items: center; }
+[data-pair="dark-hero"] .dh-lanes svg { display: block; width: 100%; height: auto; border-top: 1px solid var(--line); }
+[data-pair="dark-hero"] .dh-rows { margin-top: 0; border-top: 1px solid var(--line); }
+[data-pair="dark-hero"] .dh-rows div { display: grid; grid-template-columns: 92px 110px 1fr 90px 80px; height: 34px; align-items: center; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+[data-pair="dark-hero"] .dh-rows code { font-family: var(--font-mono); font-size: 11.5px; color: #c9d3c6; }
+[data-pair="dark-hero"] .dh-rows div[data-on] { background: linear-gradient(90deg, rgb(255 138 92 / .16), rgb(255 138 92 / .04)); box-shadow: inset 2px 0 0 var(--hot); margin: 0 -20px; padding: 0 20px; color: var(--ink); }
+[data-pair="dark-hero"] .dh-rows i { font-style: normal; display: inline-flex; align-items: center; gap: 6px; }
+[data-pair="dark-hero"] .dh-rows i::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #5b6a5b; }
+[data-pair="dark-hero"] .dh-rows i.e::before { background: var(--hot); box-shadow: 0 0 0 3px rgb(255 138 92 / .2); } [data-pair="dark-hero"] .dh-rows i.d::before { background: var(--accent); border-radius: 2px; transform: rotate(45deg); }
+
+/* DEPTH BY LAYERING: the cause, as a card in front of the window, across its upper edge */
+[data-pair="dark-hero"] .dh-note { position: absolute; left: 799px; top: 332px; width: 300px; box-sizing: border-box; padding: 14px 16px; border-radius: 14px; font-size: 13px; color: #b9c4b6;
+  background: linear-gradient(180deg, rgb(34 50 36 / .92), rgb(20 31 22 / .94)); backdrop-filter: blur(10px);
+  box-shadow: 0 0 0 1px rgb(241 246 238 / .14), inset 0 1px 0 rgb(241 246 238 / .25), 0 6px 12px rgb(0 0 0 / .4), 0 30px 60px rgb(0 0 0 / .55); }
+[data-pair="dark-hero"] .dh-note b { display: flex; align-items: center; gap: 8px; color: var(--ink); font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+[data-pair="dark-hero"] .dh-note b::before { content: ""; width: 9px; height: 9px; background: var(--accent); border-radius: 2px; transform: rotate(45deg); box-shadow: 0 0 12px var(--accent); }
+[data-pair="dark-hero"] .dh-note p { margin: 0; display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
+[data-pair="dark-hero"] .dh-note p + p { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); color: var(--ink); }
+[data-pair="dark-hero"] .dh-note p em { font-style: normal; color: var(--hot); font-weight: 600; }
+/* the leader from the card down to the deploy mark on the timeline */
+[data-pair="dark-hero"] .dh-lead { position: absolute; left: 819px; top: 440px; width: 1px; height: 116px; background: linear-gradient(var(--accent), rgb(198 241 157 / .25)); }
+</style>
+</head>
+<body>
+<main class="craft-page">
+  <p class="craft-back"><a href="../index.html">All pairs</a> · moves named as in <a href="../../../references/craft.md">references/craft.md</a></p>
+<article class="craft-pair" data-pair="dark-hero" id="dark-hero">
+  <header class="craft-head">
+    <h1>A dark software hero</h1>
+    <p>The first screen of an error monitoring tool: a headline, the product and light behind it. The crude one is a flat dark green with a 40 px headline and a panel of three rows. The finished one has the same promise, one light behind the product, and a window that shows the promise happening: a deploy, and the errors that follow it 49 seconds later.</p>
+  </header>
+  <div class="pair" data-layout="stack">
+    <figure class="crude">
+      <div class="stage">
+<div class="cd-nav"><b>Pulsefeed</b><span>Quickstart</span><span>Timeline</span><span>Alerts</span><span>Plans</span><i>Start free plan</i></div>
+<h4>See what you deployed before the error</h4>
+<p>Error and performance monitoring for small dev teams. See errors, slow requests and deploys on one timeline.</p>
+<span class="cd-btn">Start free plan</span>
+<div class="cd-panel"><b>Timeline</b>
+  <div class="cd-row"><div>Deploy<small>checkout-api</small></div><span><i style="left:9%"></i></span></div>
+  <div class="cd-row"><div>Slow request<small>POST /checkout</small></div><span><i style="left:45%"></i></span></div>
+  <div class="cd-row"><div>Checkout timeout<small>POST /checkout</small></div><span><i style="left:74%"></i></span></div>
+</div>
+      </div>
+      <figcaption><b>As built.</b> The hero of a test page for an error monitoring tool (round 6), rebuilt at its real sizes: one flat ground (#0f1f10) with no light, a 40 px headline, a panel with three rows and one dot each, about 70% of the panel empty.</figcaption>
+    </figure>
+    <figure class="finished">
+      <div class="stage">
+<!-- 1. the ground and its one light (see .dh-light), with grain over it -->
+<div class="dh-light" aria-hidden="true"></div>
+<svg class="dh-grain" aria-hidden="true"><filter id="dh-noise"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#dh-noise)"/></svg>
+
+<!-- 2. navigation, headline, one sentence, one action: the same words as the crude version -->
+<div class="dh-nav"><b>Pulsefeed</b><span>Quickstart</span><span>Timeline</span><span>Alerts</span><span>Plans</span><i>Sign in</i></div>
+<div class="dh-head">
+  <h4>See what you deployed before the error</h4>
+  <p>Error and performance monitoring for small dev teams. Errors, slow requests and deploys on one timeline.</p>
+  <div class="dh-cta"><b>Start free plan</b><span>Free up to 1 million events a month</span></div>
+</div>
+
+<!-- 3. the product window, cut by the lower edge. Its text is two steps dimmer than the headline. -->
+<div class="dh-win" aria-hidden="true">
+  <div class="dh-bar"><span>Storefront</span><span>/</span><b>Timeline</b>
+    <div class="dh-seg"><span>Production</span><span>Staging</span></div><span>Today, 14:00 to 14:15</span>
+    <div class="dh-search"><span>Search events</span><kbd>/</kbd></div>
+    <div class="dh-av"><i style="background:#c6f19d">MK</i><i style="background:#9ad0c2">JO</i><i style="background:#e8c98f">+3</i></div></div>
+  <div class="dh-side"><span>Pulse</span><span data-on>Timeline</span><span>Errors<em>3</em></span><span>Slow requests</span><span>Deploys</span><span>Alerts</span>
+    <small>Projects</small><span class="p" style="color:#c6f19d">storefront</span><span class="p" style="color:#ff8a5c">checkout-api</span><span class="p" style="color:#9ad0c2">inventory</span></div>
+  <div class="dh-main">
+    <div class="dh-kpi"><b>2.4%</b><span>of requests failed in the last 7 minutes</span><em>up from 0.1% before v2.18.4</em></div>
+    <div class="dh-lanes">
+      <span>Deploys</span>
+      <svg viewBox="0 0 912 30"><path d="M8 15H904" stroke="#2a382c"/>
+        <g fill="#56655a"><rect x="120" y="11" width="8" height="8" rx="1.5" transform="rotate(45 124 15)"/></g><text x="136" y="19" font-size="10.500" fill="#7f8c7e" font-family="ui-monospace, Consolas, monospace">v2.18.3</text>
+        <rect x="490" y="10" width="10" height="10" rx="2" transform="rotate(45 495 15)" fill="#c6f19d"/><text x="508" y="19" font-size="10.500" fill="#c6f19d" font-family="ui-monospace, Consolas, monospace">v2.18.4 checkout-api</text></svg>
+      <span>Errors</span>
+      <svg viewBox="0 0 912 66"><defs><linearGradient id="dh-hot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb08c"/><stop offset="1" stop-color="#e2623a"/></linearGradient></defs>
+        <path d="M495 0V66" stroke="#c6f19d" stroke-opacity=".55" stroke-dasharray="2 3"/><rect x="8.0" y="58.0" width="8" height="2.0" rx="1.5" fill="#3a4a3c"/><rect x="20.5" y="54.3" width="8" height="5.7" rx="1.5" fill="#3a4a3c"/><rect x="33.0" y="57.8" width="8" height="2.2" rx="1.5" fill="#3a4a3c"/><rect x="45.5" y="55.8" width="8" height="4.2" rx="1.5" fill="#3a4a3c"/><rect x="58.0" y="56.5" width="8" height="3.5" rx="1.5" fill="#3a4a3c"/><rect x="70.5" y="56.2" width="8" height="3.8" rx="1.5" fill="#3a4a3c"/><rect x="83.0" y="55.5" width="8" height="4.5" rx="1.5" fill="#3a4a3c"/><rect x="95.5" y="57.3" width="8" height="2.7" rx="1.5" fill="#3a4a3c"/><rect x="108.0" y="56.7" width="8" height="3.3" rx="1.5" fill="#3a4a3c"/><rect x="120.5" y="55.8" width="8" height="4.2" rx="1.5" fill="#3a4a3c"/><rect x="133.0" y="54.1" width="8" height="5.9" rx="1.5" fill="#3a4a3c"/><rect x="145.5" y="54.7" width="8" height="5.3" rx="1.5" fill="#3a4a3c"/><rect x="158.0" y="57.3" width="8" height="2.7" rx="1.5" fill="#3a4a3c"/><rect x="170.5" y="54.0" width="8" height="6.0" rx="1.5" fill="#3a4a3c"/><rect x="183.0" y="54.7" width="8" height="5.3" rx="1.5" fill="#3a4a3c"/><rect x="195.5" y="56.2" width="8" height="3.8" rx="1.5" fill="#3a4a3c"/><rect x="208.0" y="54.3" width="8" height="5.7" rx="1.5" fill="#3a4a3c"/><rect x="220.5" y="56.3" width="8" height="3.7" rx="1.5" fill="#3a4a3c"/><rect x="233.0" y="55.4" width="8" height="4.6" rx="1.5" fill="#3a4a3c"/><rect x="245.5" y="56.7" width="8" height="3.3" rx="1.5" fill="#3a4a3c"/><rect x="258.0" y="55.0" width="8" height="5.0" rx="1.5" fill="#3a4a3c"/><rect x="270.5" y="55.8" width="8" height="4.2" rx="1.5" fill="#3a4a3c"/><rect x="283.0" y="55.4" width="8" height="4.6" rx="1.5" fill="#3a4a3c"/><rect x="295.5" y="56.3" width="8" height="3.7" rx="1.5" fill="#3a4a3c"/><rect x="308.0" y="57.5" width="8" height="2.5" rx="1.5" fill="#3a4a3c"/><rect x="320.5" y="56.7" width="8" height="3.3" rx="1.5" fill="#3a4a3c"/><rect x="333.0" y="56.0" width="8" height="4.0" rx="1.5" fill="#3a4a3c"/><rect x="345.5" y="58.0" width="8" height="2.0" rx="1.5" fill="#3a4a3c"/><rect x="358.0" y="57.4" width="8" height="2.6" rx="1.5" fill="#3a4a3c"/><rect x="370.5" y="56.3" width="8" height="3.7" rx="1.5" fill="#3a4a3c"/><rect x="383.0" y="54.1" width="8" height="5.9" rx="1.5" fill="#3a4a3c"/><rect x="395.5" y="55.1" width="8" height="4.9" rx="1.5" fill="#3a4a3c"/><rect x="408.0" y="56.9" width="8" height="3.1" rx="1.5" fill="#3a4a3c"/><rect x="420.5" y="56.3" width="8" height="3.7" rx="1.5" fill="#3a4a3c"/><rect x="433.0" y="57.2" width="8" height="2.8" rx="1.5" fill="#3a4a3c"/><rect x="445.5" y="55.7" width="8" height="4.3" rx="1.5" fill="#3a4a3c"/><rect x="458.0" y="54.1" width="8" height="5.9" rx="1.5" fill="#3a4a3c"/><rect x="470.5" y="54.3" width="8" height="5.7" rx="1.5" fill="#3a4a3c"/><rect x="483.0" y="56.1" width="8" height="3.9" rx="1.5" fill="#3a4a3c"/><rect x="495.5" y="38.8" width="8" height="21.2" rx="1.5" fill="url(#dh-hot)"/><rect x="508.0" y="37.4" width="8" height="22.6" rx="1.5" fill="url(#dh-hot)"/><rect x="520.5" y="30.0" width="8" height="30.0" rx="1.5" fill="url(#dh-hot)"/><rect x="533.0" y="32.4" width="8" height="27.6" rx="1.5" fill="url(#dh-hot)"/><rect x="545.5" y="31.8" width="8" height="28.2" rx="1.5" fill="url(#dh-hot)"/><rect x="558.0" y="22.7" width="8" height="37.3" rx="1.5" fill="url(#dh-hot)"/><rect x="570.5" y="18.0" width="8" height="42.0" rx="1.5" fill="url(#dh-hot)"/><rect x="583.0" y="20.8" width="8" height="39.2" rx="1.5" fill="url(#dh-hot)"/><rect x="595.5" y="14.6" width="8" height="45.4" rx="1.5" fill="url(#dh-hot)"/><rect x="608.0" y="15.7" width="8" height="44.3" rx="1.5" fill="url(#dh-hot)"/><rect x="620.5" y="12.6" width="8" height="47.4" rx="1.5" fill="url(#dh-hot)"/><rect x="633.0" y="7.0" width="8" height="53.0" rx="1.5" fill="url(#dh-hot)"/><rect x="645.5" y="19.3" width="8" height="40.7" rx="1.5" fill="url(#dh-hot)"/><rect x="658.0" y="19.4" width="8" height="40.6" rx="1.5" fill="url(#dh-hot)"/><rect x="670.5" y="7.2" width="8" height="52.8" rx="1.5" fill="url(#dh-hot)"/><rect x="683.0" y="20.5" width="8" height="39.5" rx="1.5" fill="url(#dh-hot)"/><rect x="695.5" y="19.3" width="8" height="40.7" rx="1.5" fill="url(#dh-hot)"/><rect x="708.0" y="19.5" width="8" height="40.5" rx="1.5" fill="url(#dh-hot)"/><rect x="720.5" y="10.8" width="8" height="49.2" rx="1.5" fill="url(#dh-hot)"/><rect x="733.0" y="16.7" width="8" height="43.3" rx="1.5" fill="url(#dh-hot)"/><rect x="745.5" y="14.3" width="8" height="45.7" rx="1.5" fill="url(#dh-hot)"/><rect x="758.0" y="15.3" width="8" height="44.7" rx="1.5" fill="url(#dh-hot)"/><rect x="770.5" y="14.6" width="8" height="45.4" rx="1.5" fill="url(#dh-hot)"/><rect x="783.0" y="12.3" width="8" height="47.7" rx="1.5" fill="url(#dh-hot)"/><rect x="795.5" y="17.9" width="8" height="42.1" rx="1.5" fill="url(#dh-hot)"/><rect x="808.0" y="20.3" width="8" height="39.7" rx="1.5" fill="url(#dh-hot)"/><rect x="820.5" y="17.6" width="8" height="42.4" rx="1.5" fill="url(#dh-hot)"/><rect x="833.0" y="10.8" width="8" height="49.2" rx="1.5" fill="url(#dh-hot)"/><rect x="845.5" y="18.2" width="8" height="41.8" rx="1.5" fill="url(#dh-hot)"/><rect x="858.0" y="9.2" width="8" height="50.8" rx="1.5" fill="url(#dh-hot)"/><rect x="870.5" y="17.7" width="8" height="42.3" rx="1.5" fill="url(#dh-hot)"/><rect x="883.0" y="20.1" width="8" height="39.9" rx="1.5" fill="url(#dh-hot)"/><rect x="895.5" y="8.5" width="8" height="51.5" rx="1.5" fill="url(#dh-hot)"/></svg>
+      <span>p95, ms</span>
+      <svg viewBox="0 0 912 56"><defs><linearGradient id="dh-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a5c" stop-opacity=".28"/><stop offset="1" stop-color="#ff8a5c" stop-opacity="0"/></linearGradient></defs>
+        <path d="M495 0V56" stroke="#c6f19d" stroke-opacity=".55" stroke-dasharray="2 3"/>
+        <path d="M8 46 L20.5 44.1 L33.0 43.7 L45.5 42.9 L58.0 45.2 L70.5 44.4 L83.0 43.3 L95.5 41.1 L108.0 41.9 L120.5 45.1 L133.0 41.0 L145.5 41.9 L158.0 43.8 L170.5 41.4 L183.0 43.8 L195.5 42.8 L208.0 44.4 L220.5 42.2 L233.0 43.2 L245.5 42.7 L258.0 43.9 L270.5 45.3 L283.0 44.3 L295.5 43.5 L308.0 46.0 L320.5 45.2 L333.0 43.9 L345.5 41.1 L358.0 42.4 L370.5 44.6 L383.0 43.9 L395.5 45.0 L408.0 43.1 L420.5 41.1 L433.0 41.4 L445.5 43.6 L458.0 42.2 L470.5 43.0 L483.0 41.3 L495.5 40.9 L508.0 39.7 L520.5 36.5 L533.0 36.5 L545.5 35.5 L558.0 31.7 L570.5 29.4 L583.0 29.6 L595.5 26.7 L608.0 26.3 L620.5 24.5 L633.0 21.9 L645.5 20.7 L658.0 16.1 L670.5 15.2 L683.0 13.9 L695.5 10.1 L708.0 9.8 L720.5 14.7 L733.0 9.1 L745.5 9.6 L758.0 9.5 L770.5 13.2 L783.0 10.7 L795.5 11.7 L808.0 11.3 L820.5 11.6 L833.0 12.6 L845.5 13.2 L858.0 12.2 L870.5 13.3 L883.0 16.2 L895.5 13.1 L895.500 56 L8 56Z" fill="url(#dh-fade)"/><path d="M8 46 L20.5 44.1 L33.0 43.7 L45.5 42.9 L58.0 45.2 L70.5 44.4 L83.0 43.3 L95.5 41.1 L108.0 41.9 L120.5 45.1 L133.0 41.0 L145.5 41.9 L158.0 43.8 L170.5 41.4 L183.0 43.8 L195.5 42.8 L208.0 44.4 L220.5 42.2 L233.0 43.2 L245.5 42.7 L258.0 43.9 L270.5 45.3 L283.0 44.3 L295.5 43.5 L308.0 46.0 L320.5 45.2 L333.0 43.9 L345.5 41.1 L358.0 42.4 L370.5 44.6 L383.0 43.9 L395.5 45.0 L408.0 43.1 L420.5 41.1 L433.0 41.4 L445.5 43.6 L458.0 42.2 L470.5 43.0 L483.0 41.3 L495.5 40.9 L508.0 39.7 L520.5 36.5 L533.0 36.5 L545.5 35.5 L558.0 31.7 L570.5 29.4 L583.0 29.6 L595.5 26.7 L608.0 26.3 L620.5 24.5 L633.0 21.9 L645.5 20.7 L658.0 16.1 L670.5 15.2 L683.0 13.9 L695.5 10.1 L708.0 9.8 L720.5 14.7 L733.0 9.1 L745.5 9.6 L758.0 9.5 L770.5 13.2 L783.0 10.7 L795.5 11.7 L808.0 11.3 L820.5 11.6 L833.0 12.6 L845.5 13.2 L858.0 12.2 L870.5 13.3 L883.0 16.2 L895.5 13.1" fill="none" stroke="#ff8a5c" stroke-width="1.600" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="dh-rows">
+      <div data-on><span>14:08:41</span><i class="e">Error 500</i><code>POST /checkout · upstream timeout</code><span>2.00 s</span><span>v2.18.4</span></div>
+      <div><span>14:08:19</span><i>Slow</i><code>POST /checkout</code><span>1.84 s</span><span>v2.18.4</span></div>
+      <div><span>14:07:52</span><i class="d">Deploy</i><code>checkout-api to production</code><span>48 s</span><span>v2.18.4</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- 4. in front of the window: the cause, with a leader down to its mark -->
+<span class="dh-lead" aria-hidden="true"></span>
+<div class="dh-note"><b>Deploy v2.18.4</b><p><span>checkout-api, by Mira K.</span><span>14:07:52</span></p><p><span>First error after</span><em>49 seconds</em></p></div>
+      </div>
+      <figcaption><b>Finished.</b> The same idea, executed with the moves below.</figcaption>
+    </figure>
+  </div>
+  <section class="moves" aria-label="The moves that made the difference">
+    <h3>The moves that made the difference</h3>
+    <ol>
+<li><b>Light behind the subject</b> The ground is #070d08 and holds one glow, in the accent at 30%, behind the window's upper edge. The window's top edge is a lighter hairline, so it reads as lit from behind. The crude ground is one flat green with no light at all.</li>
+<li><b>Scale contrast</b> The headline is 72 px with leading 0.98; the text in the window is 12 px. Six to one. The crude headline is 40 px over 11 px text and reads as a label.</li>
+<li><b>Whole screen</b> A sidebar with nine entries, a toolbar with a breadcrumb, a switch, a search and avatars, three lanes on one time axis and the event rows. The crude panel has a title and three dots.</li>
+<li><b>One focal colour</b> Orange marks the failure only: the spike, the latency line, the selected row, the count. The accent green is kept for the deploy and the button. Everything else is the ink at four strengths.</li>
+<li><b>Depth by layering</b> Ground, glow, window, and the deploy card in front, lying across the window's upper edge with a tight and a wide shadow and a leader down to its mark.</li>
+<li><b>Crop by the frame</b> The window is 1,152 px wide and runs out of the lower edge after three rows; the page continues below it. The crude panel ends inside the frame with empty lanes.</li>
+    </ol>
+  </section>
+</article>
+</main>
+</body>
+</html>

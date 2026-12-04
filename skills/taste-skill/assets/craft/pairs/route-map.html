@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en" data-radius="soft">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Craft pair: A map with a route</title>
+<!-- The kit's tokens. Everything else on this page is inline: the shell first, then the pair's own styles. -->
+<link rel="stylesheet" href="../../system.css">
+<style>
+/* ---- the page around a pair (the same in every pair file) ---- */
+body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
+.craft-page { max-width: 1360px; margin: 0 auto; padding: 40px 40px 96px; font-family: var(--font-text); }
+.craft-back, .craft-file { font-size: 14px; color: var(--p-muted, #4c4c4c); margin: 0 0 32px; }
+.craft-intro { max-width: 760px; margin-bottom: 72px; }
+.craft-intro h1 { font-size: 48px; line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 16px; }
+.craft-toc { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 24px; font-size: 14px; }
+.craft-pair { margin-bottom: 24px; }
+.craft-pair + .craft-file { margin-bottom: 96px; }
+.craft-head { max-width: 760px; margin-bottom: 28px; }
+.craft-head :is(h1, h2) { font-size: 32px; line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 8px; font-weight: 600; }
+.craft-head p { font-size: 16px; line-height: 1.5; color: var(--p-muted, #4c4c4c); margin: 0; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.pair[data-layout="stack"] { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+.pair figure { margin: 0; min-width: 0; }
+.pair .stage { position: relative; overflow: hidden; border-radius: 16px; }
+.pair .stage > svg { display: block; width: 100%; height: auto; }
+.pair figcaption { font-size: 14px; line-height: 1.45; color: var(--p-muted, #4c4c4c); margin-top: 12px; max-width: 60ch; }
+.pair figcaption b { color: var(--p-ink, #111); font-weight: 600; }
+.moves { margin-top: 36px; border-top: 1px solid color-mix(in oklab, var(--p-ink, #111) 12%, transparent); padding-top: 20px; }
+.moves h3 { font-size: 16px; font-weight: 600; margin: 0 0 14px; }
+.moves ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 32px; counter-reset: move; }
+.moves li { font-size: 14px; line-height: 1.5; color: var(--p-muted, #4c4c4c); counter-increment: move; }
+.moves li b { display: block; color: var(--p-ink, #111); font-weight: 600; }
+.moves li b::before { content: counter(move) ". "; font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) {
+  .craft-page { padding: 24px 16px 64px; }
+  .pair, .moves ol { grid-template-columns: minmax(0, 1fr); }
+  .craft-intro h1 { font-size: 34px; }
+}
+</style>
+<style>
+/* ---- this pair ---- */
+[data-pair="route-map"] .crude .stage { background: #e3e3e3; }
+[data-pair="route-map"] .finished .stage { background: #efe9dd; }
+</style>
+</head>
+<body>
+<main class="craft-page">
+  <p class="craft-back"><a href="../index.html">All pairs</a> · moves named as in <a href="../../../references/craft.md">references/craft.md</a></p>
+<article class="craft-pair" data-pair="route-map" id="route-map">
+  <header class="craft-head">
+    <h1>A map with a route</h1>
+    <p>The Saturday run that starts and ends at the bakery. The crude map is a grey box with a line and two dots. The finished one has land, water, parks and three ranks of street, a route with a casing and kilometre marks, labels with a halo, and a card that crosses the map.</p>
+  </header>
+  <div class="pair" data-layout="side">
+    <figure class="crude">
+      <div class="stage">
+<svg viewBox="0 0 640 520" role="img" aria-label="Crude: a grey box with a thin line and two dots">
+  <rect width="640" height="520" fill="#e3e3e3"/>
+  <path d="M0 130H640M0 260H640M0 390H640M160 0V520M320 0V520M480 0V520" stroke="#d2d2d2"/>
+  <path d="M150 140H460V430H220V140" fill="none" stroke="#0a3bd1" stroke-width="2"/>
+  <circle cx="150" cy="140" r="7" fill="#d1260a"/><circle cx="220" cy="140" r="7" fill="#d1260a"/>
+  <text x="320" y="270" text-anchor="middle" font-family="var(--font-text)" font-size="14" fill="#888">Map</text>
+</svg>
+      </div>
+      <figcaption><b>As built.</b> Written for this pair in the way our builders stand in for a map they cannot load: a grey panel, a 2 px polyline, two discs and the word Map. None of the nine test pages drew a map.</figcaption>
+    </figure>
+    <figure class="finished">
+      <div class="stage">
+<svg viewBox="0 0 640 520" role="img" aria-label="Finished: a street map with a river, two bridges and a park, a 7.4 kilometre loop marked from the bakery, and a card with distance, time and climb">
+  <defs>
+    <!-- the river's middle line divides two districts whose street grids run at different angles -->
+    <clipPath id="map-north"><path d="M-20 -20H660V410C540 420 470 370 340 370C220 370 120 290 -20 310Z"/></clipPath>
+    <clipPath id="map-south"><path d="M-20 310C120 290 220 370 340 370C470 370 540 420 660 410V540H-20Z"/></clipPath>
+    <path id="map-river" d="M-20 272C120 252 220 332 340 332C470 332 540 382 660 372V448C540 458 470 408 340 408C220 408 120 328 -20 348Z"/>
+    <!-- the route, once. It is stroked three times: shadow, casing, line. -->
+    <path id="map-route" d="M150 130H452Q470 130 470 148V424Q470 448 446 448C400 454 380 446 330 446C270 446 240 420 226 396Q210 372 210 348V148Q210 130 192 130"/>
+    <filter id="map-soft" filterUnits="userSpaceOnUse" x="-40" y="-40" width="720" height="600"><feGaussianBlur stdDeviation="9"/></filter>
+    <filter id="map-tight" filterUnits="userSpaceOnUse" x="-40" y="-40" width="720" height="600"><feGaussianBlur stdDeviation="2.500"/></filter>
+    <linearGradient id="map-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2552d" stop-opacity=".3"/><stop offset="1" stop-color="#e2552d" stop-opacity="0"/></linearGradient>
+    <g id="map-km"><circle r="8.500" fill="#fff"/><circle r="8.500" fill="none" stroke="#e2552d" stroke-width="1.500"/></g>
+  </defs>
+
+  <!-- 1. land -->
+  <rect width="640" height="520" fill="#efe9dd"/>
+
+  <!-- 2. small streets: thin, white, two grids. They are texture; no one reads them one by one. -->
+  <g stroke="#fff" stroke-width="3.500" fill="none">
+    <g clip-path="url(#map-north)"><path transform="rotate(-9 320 200)" d="M-60 -40H720M-60 4H720M-60 48H720M-60 92H720M-60 136H720M-60 180H720M-60 224H720M-60 268H720M-60 312H720M-60 356H720M-60 400H720M-40 -80V420M18 -80V420M76 -80V420M134 -80V420M192 -80V420M250 -80V420M308 -80V420M366 -80V420M424 -80V420M482 -80V420M540 -80V420M598 -80V420M656 -80V420M714 -80V420"/></g>
+    <g clip-path="url(#map-south)"><path transform="rotate(7 320 460)" d="M-60 300H720M-60 340H720M-60 380H720M-60 420H720M-60 460H720M-60 500H720M-60 540H720M-60 580H720M-30 280V620M36 280V620M102 280V620M168 280V620M234 280V620M300 280V620M366 280V620M432 280V620M498 280V620M564 280V620M630 280V620M696 280V620"/></g>
+  </g>
+  <!-- a few blocks carry buildings: a darker tint of the land -->
+  <g fill="#e2d9c8" clip-path="url(#map-north)"><g transform="rotate(-9 320 200)"><rect x="262" y="140" width="48" height="36" rx="2"/><rect x="320" y="184" width="48" height="36" rx="2"/><rect x="88" y="52" width="48" height="36" rx="2"/><rect x="494" y="96" width="48" height="36" rx="2"/><rect x="378" y="52" width="48" height="36" rx="2"/><rect x="552" y="228" width="48" height="36" rx="2"/><rect x="88" y="184" width="48" height="36" rx="2"/></g></g>
+
+  <!-- 3. park: a tint, an edge, trees as discs of two sizes, a pond -->
+  <path d="M258 446Q330 430 414 452L424 520H250Z" fill="#d3e2c0"/>
+  <path d="M258 446Q330 430 414 452" fill="none" stroke="#b9cfa2" stroke-width="1.500"/>
+  <g fill="#b6d09c"><circle cx="286" cy="462" r="7"/><circle cx="304" cy="476" r="6"/><circle cx="322" cy="458" r="8"/><circle cx="346" cy="470" r="6"/><circle cx="300" cy="494" r="7"/><circle cx="332" cy="490" r="6"/><circle cx="364" cy="484" r="7"/><circle cx="380" cy="464" r="5"/><circle cx="352" cy="504" r="6"/><circle cx="274" cy="484" r="5"/><circle cx="396" cy="494" r="6"/></g>
+  <ellipse cx="376" cy="500" rx="20" ry="9" fill="#b7d3df"/>
+
+  <!-- 4. main roads: wider, with a casing line each side -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M-20 130H660M210 -20V540M470 -20V540M-20 474H250M424 474H660" stroke="#d6ccb8" stroke-width="12"/>
+    <path d="M-20 130H660M210 -20V540M470 -20V540M-20 474H250M424 474H660" stroke="#fffdf8" stroke-width="9"/>
+  </g>
+
+  <!-- 5. water over the streets, with a lighter inner line that follows the bank -->
+  <use href="#map-river" fill="#b7d3df"/>
+  <use href="#map-river" fill="none" stroke="#9cc0d0" stroke-width="1.500"/>
+  <path d="M-20 290C120 270 220 350 340 350C470 350 540 400 660 390" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.500" stroke-dasharray="26 18"/>
+  <path d="M-20 330C120 310 220 390 340 390C470 390 540 440 660 430" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.500" stroke-dasharray="14 30"/>
+  <!-- the two bridges: the road again, over the water, with a shadow on the water -->
+  <g fill="none">
+    <path d="M214 286V378M474 344V436" stroke="#5f8799" stroke-opacity=".5" stroke-width="12" filter="url(#map-tight)"/>
+    <path d="M210 280V372M470 338V430" stroke="#c9bfa9" stroke-width="13"/><path d="M210 276V376M470 334V434" stroke="#fffdf8" stroke-width="9"/>
+  </g>
+  <!-- the railway: a dark line with sleepers -->
+  <path d="M-20 62C180 30 420 70 660 22" fill="none" stroke="#8f8676" stroke-width="2.500"/>
+  <path d="M-20 62C180 30 420 70 660 22" fill="none" stroke="#8f8676" stroke-width="7" stroke-dasharray="1.500 9"/>
+
+  <!-- 6. THE ROUTE: a soft shadow, a white casing, the accent line, then arrows and kilometre marks -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#map-route" stroke="#7a2a12" stroke-opacity=".35" stroke-width="9" filter="url(#map-tight)" transform="translate(1 3)"/>
+    <use href="#map-route" stroke="#fff" stroke-width="10"/>
+    <use href="#map-route" stroke="#e2552d" stroke-width="5.500"/>
+    <g stroke="#fff" stroke-width="1.800"><path d="M298 126.500l4 3.500-4 3.500M392 126.500l4 3.500-4 3.500M466.500 226l3.500 4 3.500-4M466.500 306l3.500 4 3.500-4M398 444.500l-4 3.500 4 3.500M213.500 300l-3.500-4-3.500 4M213.500 216l-3.500-4-3.500 4"/></g>
+  </g>
+  <g font-family="var(--font-text)" font-size="10" font-weight="700" fill="#b23d1c" text-anchor="middle">
+    <use href="#map-km" x="250" y="130"/><text x="250" y="133.500">1</text>
+    <use href="#map-km" x="440" y="130"/><text x="440" y="133.500">2</text>
+    <use href="#map-km" x="470" y="262"/><text x="470" y="265.500">3</text>
+    <use href="#map-km" x="470" y="400"/><text x="470" y="403.500">4</text>
+    <use href="#map-km" x="318" y="445"/><text x="318" y="448.500">5</text>
+    <use href="#map-km" x="210" y="330"/><text x="210" y="333.500">6</text>
+    <use href="#map-km" x="210" y="180"/><text x="210" y="183.500">7</text>
+  </g>
+
+  <!-- 7. start and finish: a pin with a contact shadow, standing on the map -->
+  <g transform="translate(150 130)">
+    <ellipse cx="2" cy="1" rx="9" ry="3.500" fill="#3b2a14" opacity=".35" filter="url(#map-tight)"/>
+    <path d="M0 0C-12 -16 -17 -24 -17 -33A17 17 0 0 1 17 -33C17 -24 12 -16 0 0Z" fill="#22262b"/>
+    <path d="M-12 -40A14 14 0 0 1 4 -47" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>
+    <circle cy="-33" r="9" fill="#fff"/>
+    <path d="M-4.500 -31a4.500 4.500 0 0 1 9 0v3h-9zM-2 -35.500q2 -3.500 4 0" fill="none" stroke="#22262b" stroke-width="1.600" stroke-linejoin="round"/>
+  </g>
+
+  <!-- 8. labels: a white halo under each (paint-order), three ranks by size and tone -->
+  <g font-family="var(--font-text)" paint-order="stroke" stroke="#efe9dd" stroke-width="4" stroke-linejoin="round">
+    <text x="174" y="104" font-size="13.500" font-weight="700" fill="#22262b">Fika Nord</text>
+    <text x="174" y="118" font-size="10.500" fill="#6b6557" stroke-width="3">Start and finish</text>
+    <text x="334" y="92" font-size="12" letter-spacing="3" fill="#8a8170" text-anchor="middle">Ottensen</text>
+    <text x="560" y="456" font-size="12" letter-spacing="3" fill="#8a8170" text-anchor="middle">Altona</text>
+    <text x="92" y="232" font-size="12" letter-spacing="3" fill="#8a8170" text-anchor="middle">Hafen</text>
+    <text x="226" y="250" font-size="10" fill="#8a8170" stroke-width="3">Brückenweg</text>
+    <text x="486" y="206" font-size="10" fill="#8a8170" stroke-width="3">Lotsenstraße</text>
+  </g>
+  <text font-family="var(--font-text)" font-size="13" font-style="italic" letter-spacing="5" fill="#5f8fa6"><textPath href="#map-water-line" startOffset="6%">Elbe</textPath></text>
+  <path id="map-water-line" d="M60 322C160 322 230 374 340 374C470 374 540 424 660 414" fill="none"/>
+
+  <!-- 9. the card: over the map and over the route's lower left, with two shadows. The elevation profile is the route's second picture. -->
+  <g transform="translate(24 366)">
+    <rect width="214" height="130" rx="14" fill="#3b2a14" opacity=".3" filter="url(#map-soft)" transform="translate(4 10)"/>
+    <rect width="214" height="130" rx="14" fill="#fffdf8"/>
+    <rect x=".5" y=".5" width="213" height="129" rx="13.500" fill="none" stroke="#22262b" stroke-opacity=".1"/>
+    <g font-family="var(--font-text)" fill="#22262b">
+      <text x="16" y="27" font-size="12" fill="#6b6557">Saturday loop</text>
+      <text x="16" y="60" font-size="30" font-weight="700" letter-spacing="-1">7.4<tspan font-size="14" font-weight="500" letter-spacing="0" dx="4" fill="#6b6557">km</tspan></text>
+      <text x="198" y="48" font-size="12" text-anchor="end" fill="#6b6557">42 min easy</text>
+      <text x="198" y="64" font-size="12" text-anchor="end" fill="#6b6557">38 m climb</text>
+    </g>
+    <!-- elevation: one filled line, the two bridges are the two bumps, each labelled where it is -->
+    <path d="M16 112L34 110 52 111 70 108 88 100 100 86 112 98 126 106 142 108 158 104 170 90 182 102 198 108V118H16Z" fill="url(#map-fill)"/>
+    <path d="M16 112L34 110 52 111 70 108 88 100 100 86 112 98 126 106 142 108 158 104 170 90 182 102 198 108" fill="none" stroke="#e2552d" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M16 118H198" stroke="#22262b" stroke-opacity=".15"/>
+    <g font-family="var(--font-text)" font-size="9.500" fill="#6b6557" text-anchor="middle"><text x="100" y="80">Bridge, km 3</text><text x="170" y="84">km 6</text></g>
+  </g>
+
+  <!-- 10. scale and north -->
+  <g transform="translate(540 500)" font-family="var(--font-text)" font-size="10" fill="#6b6557"><path d="M0 0H76M0 -4V0M38 -3V0M76 -4V0" stroke="#22262b" stroke-opacity=".7" fill="none"/><text x="0" y="-8">0</text><text x="76" y="-8" text-anchor="end">500 m</text></g>
+  <g transform="translate(604 40)"><circle r="15" fill="#fffdf8" stroke="#22262b" stroke-opacity=".15"/><path d="M0 -9L5 6L0 3L-5 6Z" fill="#22262b"/></g>
+</svg>
+      </div>
+      <figcaption><b>Finished.</b> The same idea, executed with the moves below.</figcaption>
+    </figure>
+  </div>
+  <section class="moves" aria-label="The moves that made the difference">
+    <h3>The moves that made the difference</h3>
+    <ol>
+<li><b>Layers with overlap</b> Land, small streets, park, main roads, water, bridges, rail, route, pin, labels, card: eleven layers in a fixed order. The crude map has two.</li>
+<li><b>Line weight by role</b> Small streets 3.5 px without an edge, main roads 9 px with a casing, the route 5.5 px in the accent on a 10 px white casing. The route is the strongest line because it is the subject.</li>
+<li><b>One focal colour</b> The orange belongs to the route, its kilometre marks and its elevation profile. Land, water and park are quiet tints; the pin is ink.</li>
+<li><b>Direct labels</b> Kilometres are numbered on the line, the start is named beside its pin, the river carries its name along its course, and the profile names its two bumps. No legend is needed.</li>
+<li><b>Depth by layering</b> The card crosses the river and the bank with a wide and a tight shadow; the bridges and the route cast a small shadow on what they pass over.</li>
+<li><b>Crop by the frame</b> Roads, river and railway all leave the picture. The map is a window on a larger place, not a diagram centred in a box.</li>
+    </ol>
+  </section>
+</article>
+</main>
+</body>
+</html>

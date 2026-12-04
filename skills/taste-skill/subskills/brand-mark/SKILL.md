@@ -11,6 +11,8 @@ description: Construct a one-colour logo, wordmark, lockups and favicon for a cl
 4. Set the name as selectable text in the page’s `--font-display`. Tune tracking for the actual letters. Set the gap from the visible edge of the mark and align to the word’s optical centre. Include both the horizontal lockup and the mark alone. Use the project’s type, spacing and corner tokens. Standalone, inherit the existing heading family, header spacing and foreground colours.
 5. Put the horizontal lockup on the nav home link and repeat it once at the footer. Check the mark on a drawing stamp, browser tab or report header. Use the solo mark on compact surfaces and in the favicon. Keep the logo still under all motion settings and without JavaScript. Leave clear space around it, and let the name stay together on the smallest header.
 
+A mark stays flat: one colour, no light. What makes it finished is optical: fit round, square and tall forms to their own keylines so they look the same size, and keep one stroke and one corner. A set of icons beside the mark follows `assets/craft/pairs/icons.html` and **Line weight by role** in `references/craft.md`: one grid, one stroke, one corner radius, the accent as a tone under the lines.
+
 **Reject** a symbol meaningful only with an explanatory caption, a little drawing of an entire building, multiple decorative cuts, a mark drowning the name or a compressed wordmark on mobile.
 
 **Deliver** `mark.svg`, a standalone `favicon.svg` with a light/dark treatment, and markup for the lockup. An adjacent visible name labels the home link. Use `aria-hidden="true"` on its inline mark. Give a mark-only home link an accessible name, e.g. `aria-label="Studio home"`. Keep each source asset under 60 KB.

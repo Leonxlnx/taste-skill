@@ -21,7 +21,7 @@ Product, service and place (site-kind other): every ground and panel is a flat C
 photographs are shown as they are. No gradient (a hard-stop two-tone included), grain, paper,
 halo, texture, pattern, glass, contour, canvas, `backdrop-filter`, gradient mask, or shadow or tint
 on the interface. Never run `pick.mjs` for them: its `index.json` still lists grounds for product,
-service and place, and those are not used. A product page with site-kind tech is dealt as tech. A hardware object may take the quiet mist named on its plan behind the object alone.
+service and place, and those are not used. A product page with site-kind tech is dealt as tech. A hardware object may take the quiet mist named on its plan behind the object alone. This rule is about grounds and panels. A picture inside a section (a drawn object, a device, a product window, a stand-in for a photograph) is not a ground: it keeps one light, three tones and its contact shadow (`craft.md`).
 
 ## Tech: the CSS grounds
 

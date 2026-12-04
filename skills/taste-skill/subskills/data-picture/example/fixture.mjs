@@ -39,12 +39,14 @@ export function figure() {
   const tick = minute => `<time style="left:${x(minute)}%">${clock(minute)}</time>`;
   return `<figure class="trace" data-picture aria-labelledby="trace-title">
   <div class="trace-head"><h2 id="trace-title">Checkout response time</h2><span>95th percentile · 1-minute samples</span></div>
+  <p class="finding"><b>${peak} ms</b><span>at the peak, ${peak - spec.budget} ms over the budget. ${recovery - values.findIndex(ms => ms > spec.budget)} minutes above it.</span></p>
   <div class="chart" role="img" aria-label="Checkout latency averaged ${baseline} ms before the ${clock(spec.deploy)} deploy, peaked at ${peak} ms, and fell below the ${spec.budget} ms budget at ${clock(recovery)} after rollback.">
     <div class="plot">
       <div class="budget" style="top:${y(spec.budget)}%"><span>${spec.budget} ms budget</span></div>
       ${event(spec.deploy,'Deploy')}${event(spec.rollback,'Rollback')}
       <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
-        <defs><clipPath id="checkout-over"><rect width="100" height="${y(spec.budget)}"/></clipPath></defs>
+        <defs><clipPath id="checkout-over"><rect width="100" height="${y(spec.budget)}"/></clipPath><linearGradient id="checkout-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity=".3"/><stop offset=".5" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>
+        <path class="breach-fill" clip-path="url(#checkout-over)" d="${path} L100,${y(spec.budget)} L0,${y(spec.budget)} Z"/>
         <path d="${path}"/><path class="breach" clip-path="url(#checkout-over)" d="${path}"/>
       </svg>
       ${peakMark}
