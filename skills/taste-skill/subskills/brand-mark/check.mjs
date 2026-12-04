@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// node check.mjs <page-folder>: checks both SVGs, single paint in the master, local references, the favicon link and the linked marks in nav and footer (no folder: the example).
+import '../../scripts/lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import { readFileSync, statSync, existsSync } from 'node:fs';
 import { dirname, resolve, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';

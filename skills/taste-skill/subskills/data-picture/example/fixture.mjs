@@ -1,4 +1,5 @@
 // Build-time sample. Run node fixture.mjs to replace the figure in index.html.
+import '../../../scripts/lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import { readFileSync } from 'node:fs';
 import { writeFile } from '../../../scripts/lib/files.mjs';
 import { fileURLToPath } from 'node:url';

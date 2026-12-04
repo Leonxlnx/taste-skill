@@ -20,6 +20,7 @@
   and, in --json, every hit. --json prints {files: [...]} and nothing else.
   Exit 0 no FAIL, 1 a FAIL in any file, 2 usage or an unreadable file.
 */
+import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import fs from 'node:fs';
 import path from 'node:path';
 

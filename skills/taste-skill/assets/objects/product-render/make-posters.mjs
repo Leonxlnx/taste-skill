@@ -30,6 +30,7 @@
   written as soon as it is made, so a run cut short by --timeout (minutes, default 30) keeps the ones done.
   --quiet leaves out the file lines.
 */
+import '../../../scripts/lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';

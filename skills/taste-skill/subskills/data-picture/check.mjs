@@ -1,3 +1,5 @@
+// node check.mjs <path/to/index.html> [--sample]: checks each figure[data-picture] for a name, text values, SVG sizing and accessible names; --sample also compares the saved example with its seeded figure.
+import '../../scripts/lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import { readFileSync, statSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';

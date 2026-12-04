@@ -20,6 +20,7 @@
   --headless=new --disable-gpu --use-angle=swiftshader --enable-unsafe-swiftshader, uses its own profile
   under --profile (default: $TASTE_SKILL_TMP/chrome or the system temp dir) and is closed by its own PID.
 */
+import '../../../scripts/lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';

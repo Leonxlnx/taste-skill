@@ -101,7 +101,7 @@ Build the palette, type pairing, hero, entrance, nav, footer, close, buttons, ma
 - **Close** (last section of main, with its dealt ground): `close-type` (the h2 large, a
   line, the big button at its own width at the row's foot), `close-photo` (the head row, then the
   client's photograph down to the links), `close-word` (the h2 and the button, with the name across the wrap only for a dealt large wordmark on a quiet page), `close-split` (a tinted panel with the h2, one line, up to three short facts
-  and the button, beside a photograph), `close-form` (the full form at the close). Use the form once. When a final content section holds the form or booking panel, pass `--last-section form` and put only `.closing__links` in the footer. Put hours and directions in the visit section. Link to it from the footer.
+  and the button, beside a photograph), `close-form` (the full form at the close). The plan deals the close to the section plan's last row: a close row that shows a subject gets a close with a picture (`close-split`, `close-photo`), one that shows nothing a close without (`close-type`, `close-word`); its `close` line is the one recipe for that row. Use the form once. When a final content section holds the form or booking panel, pass `--last-section form` and put only `.closing__links` in the footer. Put hours and directions in the visit section. Link to it from the footer.
 - **Buttons** on `<html data-buttons>`: `solid`, `pill`, `tonal`, `arrow`, `block`.
 - **Mark** beside the name in the nav and footer (`system.md`); a client's own logo replaces it.
 

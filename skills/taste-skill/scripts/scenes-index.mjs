@@ -12,6 +12,7 @@
   Each meta.json carries the fit fields every moment, scene and effect carries: tones (warm, editorial,
   product, tech, playful), intensity (quiet, lively, bold) and webgl (0 or 1); this prints what is missing.
 */
+import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

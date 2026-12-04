@@ -24,6 +24,7 @@
   .taste-skill/chrome-layout-check.
   Exit code 1 when there is a finding.
 */
+import '../../scripts/lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';

@@ -123,6 +123,7 @@
   idle rule still reads the build's own last change. Every file is written through lib/files.mjs, never through a
   symbolic link or a junction.
 */
+import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
@@ -728,7 +729,12 @@ async function dealDrift(html, dot, kind, page, frame, source) {
   try { momentIds = JSON.parse(fs.readFileSync(path.join(SKILL,'assets/moments/index.json'),'utf8')).moments.map(m => m.id); } catch { momentIds = ids('moments'); }
   momentIds = momentIds.filter(id => !archived.has(id));
   if (machine?.version === '2.5.4') {
-    const record = (field, expected, actual, list = fails) => list.push({check:'deal-drift',where:field + ' ' + expected,msg:'The plan requires ' + field + ' ' + expected + ' and the page shows ' + (actual || 'none') + ', so apply ' + expected + ' from the plan to the ' + field + '.',fix:'use the dealt ' + field + ' on the page'});
+    // which plan: the file, the deal's time and its seed, so a builder who ran start.mjs plan twice knows which PLAN
+    // the page is held to (r9 Fika: a second run replaced plan.json and the page, built from the first, failed)
+    const at = typeof machine.deal?.at === 'string' ? machine.deal.at.slice(0, 16).replace('T', ' ') : '';
+    const named = [at && 'the deal of ' + at, machine.seed && 'seed ' + machine.seed].filter(Boolean);
+    const which = '.taste-skill/plan.json' + (named.length ? ' (' + named.join(', ') + ')' : '');
+    const record = (field, expected, actual, list = fails) => list.push({check:'deal-drift',where:field + ' ' + expected,msg:'The plan in ' + which + ' requires ' + field + ' ' + expected + ' and the page shows ' + (actual || 'none') + ', so apply ' + expected + ' from the plan to the ' + field + '.',fix:'use the dealt ' + field + ' on the page: the PLAN ' + (machine.seed ? 'printed with seed ' + machine.seed : 'in plan.json') + ' (start.mjs plan prints it again with the same inputs; a run with other inputs or --redeal replaced the earlier deal)'});
     // A replacement is explicit, carried on a moments line and built in its slot.
     const replacements = new Map(), used = new Set();
     const history = Array.isArray(h.moments) ? h.moments : [];
@@ -755,8 +761,8 @@ async function dealDrift(html, dot, kind, page, frame, source) {
       for (const [part,label] of [['heroPeek','hero--peek'],['heroBook','hero-book']]) {
         if (machine[part] !== true || frame[part]) continue;
         const msg = part === 'heroBook'
-          ? 'The hero has 0 booking bars and the plan requires 1, so add the hero-book form from hero-place.html inside the hero.'
-          : 'The plan requires a peek hero and the page has none, so use the hero--peek layout for its product window.';
+          ? 'The hero has 0 booking bars and the plan in ' + which + ' requires 1, so add the hero-book form from hero-place.html inside the hero.'
+          : 'The plan in ' + which + ' requires a peek hero and the page has none, so use the hero--peek layout for its product window.';
         fails.push({check:'deal-drift', where:'hero ' + label, msg, fix:msg});
       }
       if (machine.density && frame.density !== machine.density) record('density',machine.density,frame.density,warns);

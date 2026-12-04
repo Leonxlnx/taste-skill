@@ -9,7 +9,7 @@ A float leads to a clue, or a delayed call changes three teams’ times. Map eve
 ## The method
 
 1. **Take a shape.** `start.mjs plan` deals one from `library/stories.json`. Take it, or the one the
-   table below gives (deal again with `--story <id>`), and say why on plan line 3. 
+   table below gives (deal again with `--story <id>`: the story only, every other dealt part is kept), and say why on plan line 3. 
 2. **Write the spine first,** under `## Story` in the copy notes (`copy.md`): the h1, then every h2
    in order, each with its beat and the word that joins it to the one before. The draft's `H2:`
    lines are the spine's lines, in the same order.

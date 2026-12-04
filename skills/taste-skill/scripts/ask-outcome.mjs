@@ -1,4 +1,5 @@
 // Inspect the mapped element and the shape of its destination. Never open a URL.
+import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import fs from 'node:fs';
 import { suppliedStreet, areaInSource } from './place-address.mjs';
 import path from 'node:path';
@@ -10,9 +11,13 @@ const purchase = /\b(buy|purchase|pay|checkout)\b/i;
 const order = /\b(?:pre[- ]?)?order\b/i;
 const signup = /\b(sign[- ]?up|register|subscribe|join|start the .+ plan)\b/i;
 const enquiry = /\b(enquir\w*|inquir\w*|quote|contact|message)\b/i;
+// a service the ask names to avoid ("book direct instead of through booking.com", "not via Expedia") is never the
+// service the action must use: that clause is read out before the booking-through test (r9 Haus Alma)
+const avoided = /\b(?:instead of|rather than|not|never|without|no longer|skip(?:ping)?|avoid(?:ing)?|bypass(?:ing)?|away from)\s+(?:(?:going|booking|ordering|buying)\s+)?(?:(?:through|via|on|at|from)\s+)?(?:the\s+)?[\w.-]+/gi;
+export const avoidedRead = ask => String(ask).replace(avoided, ' ');
 function needsLink(ask) {
   if (/\b(?:newsletter|mailing list|subscribe|news updates|sign up for news|demo request|request a demo)\b/i.test(ask)) return false;
-  return /\b(?:sign[- ]?up|start (?:the |a )?free(?: plan| trial)?|open (?:the |our )?app|buy(?: [\w-]+){0,5} (?:in|on|at|from) (?:the |our |a )?(?:[\w-]+ )?store|book(?:ing)?(?: (?:a |the )?[\w-]+){0,3} (?:through|via|on) [\w-]+)\b/i.test(ask);
+  return /\b(?:sign[- ]?up|start (?:the |a )?free(?: plan| trial)?|open (?:the |our )?app|buy(?: [\w-]+){0,5} (?:in|on|at|from) (?:the |our |a )?(?:[\w-]+ )?store|book(?:ing)?(?: (?:a |the )?[\w-]+){0,3} (?:through|via|on) [\w-]+)\b/i.test(avoidedRead(ask));
 }
 export function inferOutcome(ask) {
   if (needsLink(ask) || mapAsk.test(ask)) return 'go';

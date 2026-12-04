@@ -1,3 +1,4 @@
+import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 const routes = {
   physical: 'hero object-in-use annotated-plate specifications box-contents compatibility comparison price-and-delivery closing-action',
   software: 'hero wide-product-view logo-wall feature-grid split comparison single-quote pricing closing-action',

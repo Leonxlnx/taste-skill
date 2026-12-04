@@ -1,0 +1,272 @@
+#!/usr/bin/env node
+// What the round-9 builders ran into (2.5.4: r9 Fika Nord, r9 Haus Alma), each fault both ways: the dealer or the check
+// that caused it, and what it must still catch.
+//   node tests/round-9.mjs [--no-browser] [--only <group>]   (scratch in $TASTE_SKILL_TMP when set, else the OS temp
+//   folder; the browser part runs consistency.mjs on fixture pages, one headless Chrome at a time)
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { runCheck } from './run-check.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const SKILL = path.join(ROOT, 'skills', 'taste-skill');
+const TMP = fs.mkdtempSync(path.join(process.env.TASTE_SKILL_TMP || os.tmpdir(), 'round-9-'));
+const browser = !process.argv.includes('--no-browser');
+const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1] : '';
+const want = (group) => !only || only === group;
+const ok = (m) => console.log('ok - ' + m);
+const node = (args, cwd = TMP) => spawnSync(process.execPath, args, { cwd, encoding: 'utf8', windowsHide: true, timeout: 120000 });
+const profile = process.env.TASTE_SKILL_CHROME_PROFILE || path.join(TMP, 'profile');
+if (browser) fs.symlinkSync(path.join(SKILL, 'assets'), path.join(TMP, 'assets'), process.platform === 'win32' ? 'junction' : 'dir');
+
+// consistency.mjs on one fixture page at 1440: its findings
+async function consistency(name, html, args = []) {
+  const file = path.join(TMP, name + '.html');
+  fs.writeFileSync(file, html);
+  const r = await runCheck([path.join(SKILL, 'scripts/consistency.mjs'), file, '--quick', '--widths', '1440', '--json', '--no-sweep', '--profile', profile, '--out', path.join(TMP, name), ...args], TMP, 420000);
+  if (r.timedOut || ![0, 1].includes(r.status)) throw new Error(name + ': ' + (r.error || r.stderr));
+  const rep = JSON.parse(r.stdout.slice(r.stdout.indexOf('{')));
+  const f = rep.widths.flatMap((w) => w.findings);
+  fs.writeFileSync(file + '.json', JSON.stringify(f, null, 1));
+  return f;
+}
+
+// copy-lint.mjs --json on a page and its notes: the first file's report
+function copyLint(name, html, notes, plan) {
+  const dir = fs.mkdtempSync(path.join(TMP, name + '-'));
+  fs.mkdirSync(path.join(dir, '.taste-skill'));
+  fs.writeFileSync(path.join(dir, 'index.html'), html);
+  fs.writeFileSync(path.join(dir, '.taste-skill', 'copy.md'), notes);
+  if (plan) fs.writeFileSync(path.join(dir, '.taste-skill', 'plan.json'), JSON.stringify(plan));
+  const r = node([path.join(SKILL, 'scripts/copy-lint.mjs'), path.join(dir, 'index.html'), '--json'], dir);
+  assert.ok([0, 1].includes(r.status), name + ': ' + r.stderr);
+  return JSON.parse(r.stdout).files[0];
+}
+
+// ---------------------------------------------------------------- 7: a service named to avoid
+// r9 Haus Alma: "book direct instead of through booking.com" read booking.com as the booking service the action had
+// to link to (ask-outcome: "the action needs a destination link"), so the builder reworded the brief's own ask.
+if (want('avoided-service')) {
+  const { inferOutcome } = await import('../skills/taste-skill/scripts/ask-outcome.mjs');
+  for (const ask of ['Book direct instead of through booking.com', 'Book a room direct, not through booking.com', 'Book a room rather than via Expedia', 'Book a stay without going through a portal'])
+    assert.equal(inferOutcome(ask), 'send', ask);
+  for (const ask of ['Book a room through Airbnb', 'Book a table via OpenTable', 'Book a room through Airbnb, not booking.com', 'Book via Calendly'])
+    assert.equal(inferOutcome(ask), 'go', ask);
+  const form = (id) => `<section id="${id}"><h2>Book a room</h2><form action="/api/book" method="post"><input name="name" autocomplete="name"><input name="email" type="email">` +
+    '<input name="arrival" type="date"><input name="departure" type="date"><select name="guests"><option>2</option></select><button type="submit">Book a room</button></form></section>';
+  const html = `<!doctype html><html lang="en"><head><title>Haus Alma</title></head><body><main>${form('direct')}${form('portal')}</main></body></html>`;
+  const rep = copyLint('avoided', html, '# Copy notes: Haus Alma\n\nAsks:\n- Book a room direct instead of through booking.com -> #direct : send\n- Book a room through Airbnb -> #portal : send\n');
+  const row = (id) => rep.asks.find((a) => a.id === id);
+  assert.notEqual(row('direct').state, 'pretends', 'an ask that names a service to avoid is a send: ' + JSON.stringify(row('direct')));
+  assert.ok(!rep.findings.some((f) => f.id === 'ask-outcome' && f.sev === 'FAIL' && f.hits.some((h) => h.match.includes('#direct '))), 'no FAIL on the direct booking');
+  assert.equal(row('portal').state, 'pretends', 'a booking through a named service still needs its link');
+  assert.match(row('portal').detail || '', /destination link/);
+  ok('a service the ask names to avoid is not the service to use; "through Airbnb" still needs its link');
+}
+
+// ---------------------------------------------------------------- 5: rates derived from the brief's rate
+// r9 Haus Alma: copy.md asks a guesthouse for its room rates; the brief gave "Rooms from 140 euro a night" and every
+// assumed rate above it WARNed as invented. A rate the fact sheet derives from the brief's, on one line with it, is
+// supplied; a rate with no source, or one under the brief's "from", still WARNs.
+if (want('derived-rates')) {
+  const plan = { version: '2.5.4', kind: 'place', brief: 'Website for Haus Alma, our 12-room guesthouse in Val Gardena. Rooms from 140 euro a night. We want guests to book direct.' };
+  const room = (name, rate) => `<li data-assumed><span class="rows__name">${name}</span><span class="rows__value">from ${rate}</span></li>`;
+  const page = (rates) => `<!doctype html><html lang="en"><head><title>Haus Alma</title></head><body><main><section id="rooms"><h2>Twelve rooms from €140 a night</h2><ul class="rows">${rates.map(([n, r]) => room(n, r)).join('')}</ul></section></main></body></html>`;
+  const notes = (extra) => '# Copy notes: Haus Alma\n\n## Fact sheet\nWhat it is: a 12-room guesthouse in Val Gardena.\nNumbers: 12 rooms (brief); rooms from 140 euro a night (brief).\n' + extra + '\n\n## Voice card\nRegister: 1 plain\n';
+  const told = (rep) => rep.findings.filter((f) => f.id === 'assumed-terms');
+  const rooms = [['Double room', '€140'], ['Double room with balcony', '€165'], ['Family room', '€230']];
+  const derived = copyLint('rates-derived', page(rooms), notes('Rates: double room from €140 (brief); balcony room €165 and family room €230, derived from it (assumed).'), plan);
+  assert.equal(told(derived).length, 0, "rates the fact sheet derives from the brief's rate: " + JSON.stringify(told(derived).map((f) => f.msg)));
+  const brief = copyLint('rates-brief', page([['Double room', '€140']]), notes(''), plan);
+  assert.equal(told(brief).length, 0, "the brief's own 140 euro printed as €140");
+  const unsourced = copyLint('rates-unsourced', page(rooms), notes('Assumed: room types and their rates (rooms section).'), plan);
+  assert.equal(told(unsourced).length, 2, 'rates with no figure in the fact sheet are invented: ' + JSON.stringify(told(unsourced).map((f) => f.msg)));
+  assert.match(told(unsourced)[0].fix, /Rates: from €140 \(brief\)/);
+  const invented = copyLint('rates-invented', page([...rooms, ['Suite', '€310']]), notes('Rates: double room from €140 (brief); balcony room €165 and family room €230, derived from it (assumed).'), plan);
+  assert.deepEqual(told(invented).map((f) => /€310/.test(f.msg)), [true], 'a rate the fact sheet does not derive: ' + JSON.stringify(told(invented).map((f) => f.msg)));
+  const under = copyLint('rates-under', page([['Single room', '€95']]), notes('Rates: from €140 (brief); single room €95, derived from it.'), plan);
+  assert.ok(told(under).some((f) => /under the brief's "from €140"/.test(f.msg)), "a rate under the brief's from-price: " + JSON.stringify(told(under).map((f) => f.msg)));
+  ok('a rate the brief gives or the fact sheet derives from it is supplied; a rate with no source or under the brief\'s "from" WARNs');
+}
+
+// ---------------------------------------------------------------- 6: a picture laid across its neighbour's edge
+// r9 Haus Alma: the detail photograph laid 96 px across the main picture's foot (craft.md, Detail beside the whole) FAILed
+// spill, and the builder moved it inside. A picture marked data-overlap lies across its neighbour's or a band's edge on
+// purpose; the same overlap unmarked, and a card that ran out of its panel, still FAIL.
+if (want('overlap') ) {
+  const css = fs.readFileSync(path.join(SKILL, 'assets/craft/pairs/photo-project.html'), 'utf8');
+  assert.match(css, /<figure class="pj-detail" data-overlap>/, 'the pair that teaches the move marks it');
+  for (const f of ['references/craft.md', 'subskills/image-direction/SKILL.md']) assert.match(fs.readFileSync(path.join(SKILL, f), 'utf8'), /data-overlap/, f + ' names the mark');
+  ok('the photo-project pair, craft.md and image-direction name data-overlap for the picture laid across an edge');
+  if (browser) {
+    const door = (id, mark) => `<section class="section" id="${id}"><div class="wrap"><h2>${id === 'winter' ? 'The ski bus stops at the door' : 'Trails start at the door'}</h2>
+<div class="door" style="position:relative;height:420px;margin-bottom:140px"><img class="door__main" src="assets/layout/img/photo-1081.jpg" alt="The valley under snow" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:12px">
+<img class="door__detail" ${mark ? 'data-overlap ' : ''}src="assets/layout/img/photo-949.jpg" alt="Ski tourers on the slope" style="position:absolute;right:48px;bottom:-96px;width:200px;height:250px;object-fit:cover;border:8px solid #fff;border-radius:8px"></div></div></section>`;
+    const card = `<section class="section" id="card"><div class="wrap"><div class="note" style="position:relative;width:520px;height:200px;background:#e9e4da;padding:24px;border-radius:12px"><h2>Breakfast from the valley</h2>
+<div class="slip" style="position:absolute;left:24px;top:120px;width:300px;height:160px;background:#2b2b2b;border-radius:8px"></div></div><div style="height:160px"></div></div></section>`;
+    const html = `<!doctype html><html lang="en" data-type="place"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Haus Alma: a guesthouse in Val Gardena</title>
+<link rel="stylesheet" href="assets/system.css"><style>:root{--font-display:system-ui,sans-serif;--font-text:system-ui,sans-serif}</style></head><body><main>
+<section class="hero"><div class="wrap"><h1>A guesthouse in Val Gardena</h1><p class="t-lead">Twelve rooms from 140 euro a night, the ski bus at the door.</p></div></section>
+${door('winter', true)}${door('summer', false)}${card}</main></body></html>`;
+    const f = await consistency('overlap', html);
+    const spill = (part) => f.filter((x) => x.check === 'spill' && (x.sel || '').includes(part));
+    assert.equal(spill('#winter').length, 0, 'a picture marked data-overlap across its neighbour\'s foot: ' + JSON.stringify(spill('#winter')));
+    assert.ok(spill('#summer').some((x) => x.sev === 'FAIL' && /past the bottom edge/.test(x.msg)), 'the same overlap unmarked FAILs: ' + JSON.stringify(f.filter((x) => x.check === 'spill')));
+    assert.ok(spill('#card').some((x) => x.sev === 'FAIL'), 'a box that ran out of its card FAILs: ' + JSON.stringify(f.filter((x) => x.check === 'spill')));
+    ok('spill: a picture marked data-overlap lies across its neighbour\'s edge; unmarked, and a box out of its card, still FAIL');
+  }
+}
+
+// ---------------------------------------------------------------- 4: --help prints the usage and exits
+// r9: --help on a script ran its check (consistency.mjs looked for a page called --help; gate.mjs read the build), and
+// two indexers rewrote their files. Every script imports scripts/lib/help.mjs first: --help or -h prints the comment at
+// its top and exits 0 before it reads, writes, serves or launches anything; a run without it runs as before.
+if (want('help')) {
+  const { usage } = await import('../skills/taste-skill/scripts/lib/help.mjs');
+  const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => { const p = path.join(d, e.name); return e.isDirectory() ? walk(p) : e.name.endsWith('.mjs') ? [p] : []; });
+  const scripts = [...fs.readdirSync(path.join(SKILL, 'scripts')).filter((f) => f.endsWith('.mjs')).map((f) => path.join(SKILL, 'scripts', f)),
+    ...walk(path.join(SKILL, 'assets')), ...walk(path.join(SKILL, 'subskills')), path.join(SKILL, 'tools', 'build-lab.mjs')];
+  // what the indexers and builders write when they run: untouched by --help
+  const written = ['assets/scenes/index.json', 'assets/own/index.html', 'assets/own/gallery-own-a.html', 'references/sections-library.md', 'tools/lab-bundle.js', 'assets/ui/index.json'].map((f) => path.join(SKILL, f));
+  const stamp = () => written.map((f) => fs.existsSync(f) ? fs.statSync(f).mtimeMs : 0).join(',');
+  const before = stamp();
+  const cwd = fs.mkdtempSync(path.join(TMP, 'help-'));
+  for (const file of scripts) {
+    const src = fs.readFileSync(file, 'utf8');
+    assert.match(src, /^import '(?:\.\.?\/)+(?:scripts\/)?lib\/help\.mjs';/m, path.relative(SKILL, file) + ' imports lib/help.mjs');
+    const firstImport = src.split(/\r?\n/).findIndex((l) => /^import\s/.test(l));
+    assert.match(src.split(/\r?\n/)[firstImport], /lib\/help\.mjs/, path.relative(SKILL, file) + ': lib/help.mjs is its first import');
+    for (const flag of ['--help', '-h']) {
+      const r = spawnSync(process.execPath, [file, flag], { cwd, encoding: 'utf8', windowsHide: true, timeout: 30000 });
+      assert.equal(r.status, 0, path.relative(SKILL, file) + ' ' + flag + ': exit ' + r.status + ' ' + (r.stderr || '').slice(0, 300));
+      const want = usage(src, path.basename(file)).split('\n').find((l) => l.trim());
+      assert.ok(r.stdout.includes(want.trim()), path.relative(SKILL, file) + ' ' + flag + ' prints its usage: ' + r.stdout.slice(0, 200));
+    }
+  }
+  assert.deepEqual(fs.readdirSync(cwd), [], '--help wrote nothing in the folder it ran in');
+  assert.equal(stamp(), before, '--help rewrote none of the files the indexers write');
+  ok(scripts.length + ' scripts answer --help and -h with their usage, exit 0, and write nothing');
+  // a run without --help runs as before
+  const page = path.join(cwd, 'index.html');
+  fs.writeFileSync(page, '<!doctype html><html lang="en"><head><title>Haus Alma</title></head><body><main><section><h2>Rooms</h2><p>Twelve rooms in Val Gardena.</p></section></main></body></html>');
+  const lint = spawnSync(process.execPath, [path.join(SKILL, 'scripts/copy-lint.mjs'), page, '--json'], { cwd, encoding: 'utf8', windowsHide: true, timeout: 60000 });
+  assert.ok([0, 1].includes(lint.status) && Array.isArray(JSON.parse(lint.stdout).files), 'copy-lint without --help lints: ' + lint.stderr);
+  const deal = spawnSync(process.execPath, [path.join(SKILL, 'assets/layout/deal.mjs'), '--type', 'place', '--json', '--no-recent'], { cwd, encoding: 'utf8', windowsHide: true, timeout: 60000 });
+  assert.equal(JSON.parse(deal.stdout).hero.id, 'place', 'deal.mjs without --help deals');
+  ok('without --help the scripts run as before (copy-lint lints, deal.mjs deals)');
+}
+
+// ---------------------------------------------------------------- 1: a second plan run keeps the deal
+// r9 Fika: a second start.mjs plan run dealt everything again over plan.json; the builder built the first deal and the
+// gate's deal-drift failed it. The same inputs keep the deal (printed again, the history untouched); --redeal or other
+// inputs deal a new one and say that it replaces the old. (deal-drift naming the plan: tests/gate-flow.mjs)
+const planIn = (dir, args) => {
+  const r = node([path.join(SKILL, 'scripts/start.mjs'), 'plan', '--no-recent', ...args], dir);
+  assert.equal(r.status, 0, r.stderr);
+  return { out: r.stdout, p: JSON.parse(fs.readFileSync(path.join(dir, '.taste-skill/plan.json'), 'utf8')) };
+};
+const printed = (out) => out.slice(out.indexOf('==== PLAN'));
+const FIKA = ['--page', 'place', '--trade', 'cafe', '--has', 'photo', '--carry', 'photos', '--action', 'order', '--brief', 'Website for Fika Nord, a cafe and bakery in Hamburg-Ottensen. Pre-order a box of six buns for 21 euro.'];
+if (want('keep-deal')) {
+  const dir = fs.mkdtempSync(path.join(TMP, 'keep-'));
+  fs.mkdirSync(path.join(dir, '.taste-skill'));
+  const first = planIn(dir, FIKA);
+  assert.equal(typeof first.p.deal?.at, 'string', 'plan.json records when it was dealt');
+  assert.equal(first.p.deal.inputs.action, 'order', 'and from what');
+  const hist = fs.readFileSync(path.join(dir, '.taste-skill/history.json'), 'utf8');
+  const layoutHist = fs.readFileSync(path.join(dir, '.taste-skill/layout-history.json'), 'utf8');
+  for (let i = 0; i < 2; i++) {
+    const again = planIn(dir, FIKA);
+    assert.deepEqual(again.p, first.p, 'the same inputs keep the deal in plan.json');
+    assert.equal(printed(again.out), printed(first.out), 'and print the same PLAN');
+    assert.match(again.out, /holds the deal of .* \(seed [0-9a-f]+\) for these inputs: it is kept and printed again\. --redeal deals a new one\./);
+  }
+  assert.equal(fs.readFileSync(path.join(dir, '.taste-skill/history.json'), 'utf8'), hist, 'a kept deal adds nothing to the history');
+  assert.equal(fs.readFileSync(path.join(dir, '.taste-skill/layout-history.json'), 'utf8'), layoutHist, 'nor to the layout history');
+  const redeal = planIn(dir, [...FIKA, '--redeal']);
+  assert.notEqual(redeal.p.seed, first.p.seed, '--redeal deals a new one');
+  assert.match(redeal.out, /held the deal of .*; --redeal deals a new one, which replaces it\. Build this one\./);
+  const other = planIn(dir, FIKA.map((a) => a === 'order' ? 'visit' : a));
+  assert.notEqual(other.p.seed, redeal.p.seed, 'other inputs deal a new one');
+  assert.match(other.out, /other inputs \(--action\) deal a new one, which replaces it/);
+  ok('a second plan run with the same inputs keeps the deal and the history; --redeal or other inputs deal a new one and say so');
+}
+
+// ---------------------------------------------------------------- 2: --story deals the story only
+// r9 Fika: the first deal gave the story letter for a cafe where day-with-it fits; the builder dealt again with
+// --story day-with-it and lost its palette and hero form. A run that changes only --story keeps every other dealt part.
+if (want('story-only')) {
+  const dir = fs.mkdtempSync(path.join(TMP, 'story-'));
+  fs.mkdirSync(path.join(dir, '.taste-skill'));
+  const first = planIn(dir, [...FIKA, '--story', 'letter']);
+  assert.equal(first.p.story, 'letter');
+  const frame = (p) => { const { story, deal, pairs, rhythm, sections, own, ...rest } = p; return rest; };
+  const again = planIn(dir, [...FIKA, '--story', 'day-with-it']);
+  assert.equal(again.p.story, 'day-with-it', 'the story is dealt again');
+  assert.deepEqual(frame(again.p), frame(first.p), 'every other dealt part is kept: ' + JSON.stringify(Object.keys(frame(first.p)).filter((k) => JSON.stringify(first.p[k]) !== JSON.stringify(again.p[k]))));
+  assert.equal(again.p.deal.at, first.p.deal.at, 'the deal keeps its time');
+  assert.match(again.out, /--story day-with-it deals the story only \(it was letter\); the palette, type, hero, close and every other dealt part are kept/);
+  assert.match(again.out, /\n  story        day-with-it: .*\(dealt again with --story; every other part kept from plan\.json\)/);
+  const hist = JSON.parse(fs.readFileSync(path.join(dir, '.taste-skill/history.json'), 'utf8'));
+  assert.deepEqual(hist.stories.slice(-2), ['letter', 'day-with-it'], 'the history records the new story');
+  // no --story after it: the same deal, the story it holds
+  assert.equal(planIn(dir, FIKA).p.story, 'day-with-it', 'a run without --story keeps the story plan.json holds');
+  // --story with another input changed is a new deal, said as such
+  const other = planIn(dir, [...FIKA.map((a) => a === 'order' ? 'visit' : a), '--story', 'letter']);
+  assert.notEqual(other.p.seed, first.p.seed);
+  assert.match(other.out, /other inputs \(--action\) deal a new one/);
+  ok('--story deals the story only: palette, type, hero, form, close and the rest are kept; with another input changed it is a new deal');
+}
+
+// ---------------------------------------------------------------- 3: the close row and the close agree
+// r9 Fika (--action order): the plan dealt close-type ("the h2 large, the button"; no picture) while its close row
+// showed "the box of six buns with its price · pair pricing"; the builder built a split close with the drawn box and
+// deal-drift failed it. One close, one recipe: a close row that shows a subject takes a close with a picture slot, one
+// that shows nothing a close without; the close row names the close and only a drawing pair, never a layout pair.
+if (want('close-row')) {
+  const rows = (last) => [
+    '#hero | beat arrival | what is baked here | place hero | ground page | family hero | width wide | shows loaves on the floor of a bread oven | client brief',
+    '#visit | beat practical | when can I come | hours and seats | ground page | family visit-hours | width content | shows the opening hours and the seats | client brief',
+    '#box | beat stage | how do I pre-order a box | own order pad | ground page | family order-pad | width content | shows the box of six cardamom buns | client brief',
+    '#bake | beat stage | what comes out of the oven | own row | ground surface | family photo-gallery | width wide | shows dough rising in proving baskets | client brief',
+    '#coffee | beat stage | what else is on the counter | split | ground page | family split | width content | shows beans turning in a roaster\'s cooling tray | client brief',
+    `#close | beat close | why come back this weekend | the close | ground page | family closing-action | width content | shows ${last} | client brief`,
+  ].join('\n');
+  const closeRun = (last, extra, seed) => {
+    const dir = fs.mkdtempSync(path.join(TMP, 'close-'));
+    fs.mkdirSync(path.join(dir, '.taste-skill'));
+    fs.writeFileSync(path.join(dir, '.taste-skill/sections.txt'), rows(last));
+    return planIn(dir, ['--section-plan', '.taste-skill/sections.txt', '--page', 'place', '--trade', 'cafe', '--carry', 'photos', '--story', 'day-with-it', '--seed', seed, ...extra]);
+  };
+  const fika = closeRun('the box of six buns with its price', ['--has', 'photo', '--action', 'order'], 'fika');
+  assert.equal(fika.p.close, 'close-split', 'an order page whose close row shows the box: a close with a picture slot');
+  const sixth = fika.out.match(/^  section 6 .*$/m)[0];
+  assert.match(sixth, /the close, close-split: the subject in its picture slot · pair bun$/, sixth);
+  assert.doesNotMatch(sixth, /pricing/, 'no layout pair on the close row');
+  assert.deepEqual(fika.p.pairs.sections[5], ['bun']);
+  assert.match(fika.out, /^  close        close-split: a tinted panel .*section 6 is this close \(dealt for the close row: close-type has no picture/m);
+  assert.match(fika.out, /^  order .*delivery and return terms at the close as its facts$/m);
+  // a photograph the page does not have yet: the close row names the drawn stand-in's pair
+  const stand = closeRun('a photograph of the box of buns', ['--has', 'logo', '--action', 'order'], 'stand');
+  assert.equal(stand.p.close, 'close-split');
+  assert.deepEqual(stand.p.pairs.sections[5], ['photo-stand-in', 'bun'], JSON.stringify(stand.p.pairs.sections[5]));
+  for (let i = 0; i < 6; i++) {
+    const shown = closeRun('the box of six buns with its price', ['--has', 'photo,pictures:3', '--action', 'visit'], 'shown-' + i);
+    assert.ok(['close-split', 'close-photo'].includes(shown.p.close), 'a close row with a subject: ' + shown.p.close);
+    const none = closeRun('nothing', ['--has', 'photo,pictures:3', '--action', 'visit'], 'none-' + i);
+    assert.ok(!['close-split', 'close-photo'].includes(none.p.close), 'a close row that shows nothing: ' + none.p.close);
+    assert.deepEqual(none.p.pairs.sections[5], [], 'no pair on a close row that shows nothing');
+    assert.match(none.out, new RegExp('^  section 6    shows  nothing · the close, ' + none.p.close + '$', 'm'));
+  }
+  ok('the close row and the close agree: a subject takes close-split or close-photo, nothing takes a close without a picture; one recipe, a drawing pair only');
+}
+
+if (browser) {
+  // the kit link first, alone (a non-recursive rmdir removes a junction, never what it points at), then the scratch
+  try { fs.rmdirSync(path.join(TMP, 'assets')); } catch { try { fs.unlinkSync(path.join(TMP, 'assets')); } catch { /* gone */ } }
+}
+if (!fs.existsSync(path.join(TMP, 'assets'))) fs.rmSync(TMP, { recursive: true, force: true, maxRetries: 3 });
+console.log('round-9: all passed');

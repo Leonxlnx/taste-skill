@@ -24,6 +24,7 @@
   axis: when start.mjs's pairing has none, deal the type again with start.mjs (VI-02).
   Node 18+, no packages.
 */
+import '../../scripts/lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

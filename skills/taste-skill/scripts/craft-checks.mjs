@@ -20,6 +20,7 @@
 //
 // consistency.mjs runs measureCraft at 1440 on every section of main (checkCraft); tests/craft.mjs runs it on both
 // halves of every pair in assets/craft/pairs, where it must stay quiet on the finished half.
+import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 
 export const FRAME_SHARE = 0.35;
 // a phone as a product view (a portrait device, hero or section): its minimum at 1440, the one number compose.md,

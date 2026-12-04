@@ -1,4 +1,5 @@
 // Runs in a disposable rendered tab. Only same-document links are exercised.
+import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 export async function choiceProbe() {
   const all = (s, root=document) => [...root.querySelectorAll(s)];
   const norm = s => String(s ?? '').trim().toLowerCase().replace(/\s+/g,' ');

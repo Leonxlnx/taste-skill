@@ -77,6 +77,7 @@
   state so load and enter moments are caught fresh. Files: <out>/<id>-<w>-<state>.png and a contact
   sheet <out>/index.html. Chrome is closed by its own PID.
 */
+import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
