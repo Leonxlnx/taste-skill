@@ -4,6 +4,10 @@
   A fragment is a folder next to this file: <name>/fragment.html, fragment.css, meta.json and,
   when it moves, fragment.js (export default function (root, opts) -> { destroy() }).
 
+  The fragments (FRAGMENTS below, index.json "fragments"): window, chat, cursor, notify, toggles, stat, search,
+  integrations, slider, voice, files, calendar, code, diff-review, terminal-run, doc, checklist, pipeline-board, apps.
+  data-ui="<another name>" (a page's own view) loads nothing and says so once in the console; mark your own view
+  data-ui with no name.
   Load into a placeholder (the HTML, both stylesheets and the script are fetched once):
     <div data-ui-load="calendar"></div>
     import ui from './assets/ui/ui.js'; ui.loadAll(document);
@@ -83,6 +87,17 @@ function uniqueIds(root) {
   }
 }
 
+// the kit's fragments (index.json "fragments", one folder each). data-ui on a page's own view names nothing to load: a
+// name that is none of these loads nothing and says so once (r8: data-ui="call-clock" asked for
+// assets/ui/call-clock/fragment.css and fragment.js, two failed requests); data-ui with no name is a mark only
+export const FRAGMENTS = new Set(['window', 'chat', 'cursor', 'notify', 'toggles', 'stat', 'search', 'integrations', 'slider', 'voice', 'files', 'calendar', 'code', 'diff-review', 'terminal-run', 'doc', 'checklist', 'pipeline-board', 'apps']);
+const told = new Set();
+function known(name) {
+  if (FRAGMENTS.has(name)) return true;
+  if (name && !told.has(name)) { told.add(name); console.warn(`ui: data-ui="${name}" names no kit fragment, so nothing is loaded for it (the fragments: ${[...FRAGMENTS].join(', ')}; your own view needs data-ui with no name, or no data-ui)`); }
+  return false;
+}
+
 const mods = new Map();
 function script(name) {
   if (!mods.has(name)) mods.set(name, import(new URL(`${name}/fragment.js`, BASE).href).then(m => m.default));
@@ -92,6 +107,7 @@ function script(name) {
 /** fill el with the fragment `name` and start it; returns its controller (or null) */
 export async function load(el, name, opts = {}) {
   if (!/^[a-z0-9-]+$/.test(name)) throw new Error(`ui: bad fragment name "${name}"`);
+  if (!known(name)) return null;
   const base = new URL(`${name}/`, BASE);
   const [meta, html] = await Promise.all([
     fetchText(new URL('meta.json', base).href).then(JSON.parse),
@@ -112,7 +128,7 @@ export async function load(el, name, opts = {}) {
 export async function start(root, opts) {
   if (root.__ui) return root.__ui;
   const name = root.dataset.ui;
-  if (!/^[a-z0-9-]+$/.test(name || '')) return null;
+  if (!/^[a-z0-9-]+$/.test(name || '') || !known(name)) return null;
   if (!opts) { try { opts = root.dataset.uiOpts ? JSON.parse(root.dataset.uiOpts) : {}; } catch { opts = {}; } }
   await Promise.all([link(new URL('base.css', BASE).href), link(new URL(`${name}/fragment.css`, BASE).href)]);
   const init = await script(name).catch(() => null);

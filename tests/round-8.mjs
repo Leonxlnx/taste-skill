@@ -342,6 +342,34 @@ if (want('world-focus')) {
   }
 }
 
+// ---------------------------------------------------------------- 11: data-ui with a name that is no fragment
+// r8 Lumen: data-ui="call-clock" on its own view made ui.js ask for assets/ui/call-clock/fragment.css and fragment.js.
+// An unknown name now loads nothing and says so once; the names are listed where a builder reads them.
+if (want('ui-names')) {
+  const { FRAGMENTS } = await import('../skills/taste-skill/assets/ui/ui.js').catch(() => ({}));
+  const folders = fs.readdirSync(path.join(SKILL, 'assets/ui'), { withFileTypes: true }).filter((d) => d.isDirectory() && fs.existsSync(path.join(SKILL, 'assets/ui', d.name, 'meta.json'))).map((d) => d.name).sort();
+  const index = JSON.parse(fs.readFileSync(path.join(SKILL, 'assets/ui/index.json'), 'utf8')).fragments.map((f) => f.name || f.id).sort();
+  const listed = FRAGMENTS ? [...FRAGMENTS].sort() : (fs.readFileSync(path.join(SKILL, 'assets/ui/ui.js'), 'utf8').match(/export const FRAGMENTS = new Set\(\[([^\]]+)\]/) || ['', ''])[1].match(/[a-z-]+/g).sort();
+  assert.deepEqual(listed, folders, 'ui.js FRAGMENTS names every fragment folder');
+  assert.deepEqual(index, folders, 'index.json names every fragment folder');
+  const compose = fs.readFileSync(path.join(SKILL, 'references/compose.md'), 'utf8');
+  for (const name of folders) assert.ok(compose.includes(name), 'compose.md names ' + name);
+  ok('ui.js, index.json and compose.md name the same ' + folders.length + ' fragments');
+  if (browser) {
+    const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Lumen</title><link rel="stylesheet" href="assets/system.css"></head><body><main><section><div class="wrap"><h2>The call clock</h2>
+<div data-ui="call-clock" role="img" aria-label="The call clock"><p>28:10</p></div><div data-ui="call-clock"><p>12:04</p></div><div data-ui role="img" aria-label="A view"><p>Notes</p></div></div></section></main>
+<script type="module">import ui from './assets/ui/ui.js'; window.__done = ui.startAll(document).then(() => true);</script></body></html>`;
+    await withPage('ui-names', html, async ({ ev, consoleLines }) => {
+      assert.equal(await ev('window.__done'), true);
+      const failed = consoleLines.filter((l) => /call-clock\/fragment|404|Failed to load/i.test(l));
+      assert.deepEqual(failed, [], 'no request for a fragment that does not exist');
+      assert.equal(consoleLines.filter((l) => /names no kit fragment/.test(l)).length, 1, 'said once: ' + JSON.stringify(consoleLines));
+      assert.equal(await ev(`[...document.styleSheets].filter((s) => /call-clock/.test(s.href || '')).length`), 0);
+    });
+    ok('an unknown data-ui name loads nothing and says so once');
+  }
+}
+
 if (browser) {
   // the kit link first, alone (a non-recursive rmdir removes a junction, never what it points at), then the scratch
   try { fs.rmdirSync(path.join(TMP, 'assets')); } catch { try { fs.unlinkSync(path.join(TMP, 'assets')); } catch { /* gone */ } }
