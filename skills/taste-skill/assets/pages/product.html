@@ -873,11 +873,16 @@
             </div>
             <div class="hero-art">
               <svg
-                viewBox="90 12 450 310"
+                viewBox="90 12 450 334"
                 role="img"
                 aria-label="Stillmeter pocket light meter with a sliding diffuser and a circular exposure dial"
               >
                 <rect width="640" height="350" fill="var(--surface)" />
+                <!-- the meter lies on the table: a wide soft shadow and a tight dark one where it meets the ground, drawn first
+                     (references/craft.md, Grounded shadow) -->
+                <defs><filter id="op-soft" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="8"/></filter><filter id="op-tight" x="-20%" y="-300%" width="140%" height="700%"><feGaussianBlur stdDeviation="3.5"/></filter></defs>
+                <g transform="rotate(-8 320 175)"><ellipse cx="326" cy="290" rx="186" ry="13" fill="#1b2420" opacity=".24" filter="url(#op-soft)"/>
+                <ellipse cx="322" cy="284" rx="170" ry="5" fill="#1b2420" opacity=".4" filter="url(#op-tight)"/></g>
                 <g transform="rotate(-8 320 175)">
                   <rect
                     x="146"
@@ -1033,6 +1038,11 @@
               aria-label="Stillmeter pocket light meter with a sliding diffuser and a circular exposure dial"
             >
               <rect width="640" height="350" fill="var(--surface)" />
+              <!-- the meter lies on the table: a wide soft shadow and a tight dark one where it meets the ground, drawn first
+                   (references/craft.md, Grounded shadow) -->
+              <defs><filter id="mp-soft" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="8"/></filter><filter id="mp-tight" x="-20%" y="-300%" width="140%" height="700%"><feGaussianBlur stdDeviation="3.5"/></filter></defs>
+              <g transform="rotate(-8 320 175)"><ellipse cx="326" cy="290" rx="186" ry="13" fill="#1b2420" opacity=".24" filter="url(#mp-soft)"/>
+              <ellipse cx="322" cy="284" rx="170" ry="5" fill="#1b2420" opacity=".4" filter="url(#mp-tight)"/></g>
               <g transform="rotate(-8 320 175)">
                 <rect
                   x="146"
