@@ -165,7 +165,8 @@ world within the limits of `expressive.md`, each naming its source.
    from the brief and your own idea, never from a list. Write one line in `.taste-skill/copy.md`:
    `Signature: #<section id> | <what they remember> | <how: the craft moves and tools it takes>`.
    Mark its section `data-signature` and `data-own`. It may bend the dealt frame (its own layout,
-   ground, scale, or motion within `motion.md`) and is finished to the bar of its pair before
+   ground, scale, or motion within `motion.md`; the kit's helpers carry a move the visitor drives:
+   `data-m-progress="#control"` binds `--p` to a slider or buttons) and is finished to the bar of its pair before
    anything else is polished [signature-notes, signature-unmarked].
 
 4. **Deal the frame.**

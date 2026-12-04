@@ -459,6 +459,55 @@ function updateProgress() {
 function queueProgress() {
   if (!progressFrame && progressItems.size) progressFrame = requestAnimationFrame(updateProgress);
 }
+// data-m-progress="#id": --p follows the visitor's own control instead of the scroll (a signature move driven by a
+// slider or a row of buttons, r8). The id names a range or number input or a select (--p is its value between min and
+// max, or the chosen option's place), or a group of buttons with data-m-value="0".."1" (the pressed one sets --p and
+// carries aria-pressed). It answers at once, never tweened by script: reduced motion and the gate's still shots see the
+// control's own state, and with no script the view stays at the CSS fallback var(--p, 1), its complete state.
+const controlled = new WeakMap();
+const progressWarned = new Set();
+function controlValue(src) {
+  if (src.matches('select')) return src.options.length > 1 ? src.selectedIndex / (src.options.length - 1) : 1;
+  const min = Number.isFinite(parseFloat(src.min)) ? parseFloat(src.min) : 0;
+  const max = Number.isFinite(parseFloat(src.max)) ? parseFloat(src.max) : 100;
+  const v = parseFloat(src.value);
+  return max > min && Number.isFinite(v) ? (v - min) / (max - min) : 1;
+}
+function bindProgress(el) {
+  const ref = el.getAttribute('data-m-progress').trim();
+  let src = null;
+  try { src = ref.startsWith('#') ? document.querySelector(ref) : null; } catch { src = null; }
+  if (!src) {
+    if (!progressWarned.has(ref)) { progressWarned.add(ref); console.warn('motion.js: data-m-progress="' + ref + '" names no control on the page (an #id of a range, a select or a group of buttons with data-m-value); left at its CSS fallback'); }
+    return;
+  }
+  const set = v => {
+    const value = Math.min(1, Math.max(0, Number(v))).toFixed(4);
+    if (el.style.getPropertyValue('--p') !== value) el.style.setProperty('--p', value);
+  };
+  const old = controlled.get(el);
+  if (old && old.src === src) { old.sync(); return; }
+  if (old) old.off();
+  let sync, off;
+  if (src.matches('input, select')) {
+    sync = () => set(controlValue(src));
+    src.addEventListener('input', sync); src.addEventListener('change', sync);
+    off = () => { src.removeEventListener('input', sync); src.removeEventListener('change', sync); };
+  } else {
+    const buttons = () => src.matches('[data-m-value]') ? [src] : [...src.querySelectorAll('[data-m-value]')];
+    sync = () => { const on = buttons().find(b => b.getAttribute('aria-pressed') === 'true'); set(on ? parseFloat(on.dataset.mValue) : 1); };
+    const click = event => {
+      const b = event.target.closest('[data-m-value]');
+      if (!b || !src.contains(b) && b !== src) return;
+      for (const x of buttons()) x.setAttribute('aria-pressed', String(x === b));
+      set(parseFloat(b.dataset.mValue));
+    };
+    src.addEventListener('click', click);
+    off = () => src.removeEventListener('click', click);
+  }
+  controlled.set(el, { src, sync, off });
+  sync();
+}
 const lineObserver = typeof IntersectionObserver === 'function' && new IntersectionObserver(entries => {
   for (const entry of entries) {
     if (!entry.isIntersecting) continue;
@@ -480,6 +529,8 @@ function contentMotion() {
   if (progressFrame) cancelAnimationFrame(progressFrame);
   progressFrame = 0; progressItems.clear();
   for (const el of document.querySelectorAll('[data-m-progress]')) {
+    // bound to a control: the visitor's own input moves it, with or without reduced motion
+    if (el.getAttribute('data-m-progress').trim()) { bindProgress(el); continue; }
     if (el.getElementsByTagName('*').length > 20) { el.style.removeProperty('--p'); continue; }
     if (still) el.style.setProperty('--p', '1'); else progressItems.add(el);
   }

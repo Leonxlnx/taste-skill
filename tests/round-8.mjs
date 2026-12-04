@@ -34,6 +34,39 @@ async function consistency(name, html, args = []) {
   return f;
 }
 
+// one page in the skill's own headless Chrome (lib/browser.mjs, a fresh profile under the given one, removed at close),
+// served from the scratch folder (lib/serve.mjs); fn gets ev(expression), S(method, params) and the console messages
+async function withPage(name, html, fn, { width = 1440, height = 900, reduced = false } = {}) {
+  const lib = (f) => import(new URL('../skills/taste-skill/scripts/' + f, import.meta.url).href);
+  const { startChrome, CPU_GL } = await lib('lib/browser.mjs');
+  const { serveFolder } = await lib('lib/serve.mjs');
+  const file = path.join(TMP, name + '.html');
+  fs.writeFileSync(file, html);
+  const srv = await serveFolder(TMP, { from: 5490, to: 5509 });
+  const b = startChrome({ base: profile, args: ['--disable-extensions', '--hide-scrollbars', '--mute-audio', ...CPU_GL, `--window-size=${width},${height}`] });
+  const consoleLines = [];
+  try {
+    await b.ready;
+    const { targetId } = await b.call('Target.createTarget', { url: 'about:blank' });
+    const { sessionId } = await b.call('Target.attachToTarget', { targetId, flatten: true });
+    const S = (m, p) => b.call(m, p, sessionId, 60000);
+    b.on((m) => {
+      if (m.sessionId !== sessionId) return;
+      if (m.method === 'Runtime.consoleAPICalled') consoleLines.push(m.params.type + ': ' + m.params.args.map((x) => x.value ?? x.description).join(' '));
+      if (m.method === 'Runtime.exceptionThrown') consoleLines.push('exception: ' + (m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text));
+      if (m.method === 'Log.entryAdded' && !/favicon\.ico/.test(m.params.entry.url || '')) consoleLines.push(m.params.entry.level + ': ' + m.params.entry.text + ' ' + (m.params.entry.url || ''));
+    });
+    await S('Page.enable'); await S('Runtime.enable'); await S('Log.enable');
+    await S('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 600 });
+    if (reduced) await S('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+    const ev = async (expression) => { const r = await S('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text); return r.result.value; };
+    await S('Page.navigate', { url: srv.url(file) });
+    for (let i = 0; i < 50; i++) { await new Promise((r) => setTimeout(r, 200)); if (await ev('document.readyState === "complete"')) break; }
+    await new Promise((r) => setTimeout(r, 400));
+    return await fn({ ev, S, consoleLines });
+  } finally { await b.close(); await srv.close(); }
+}
+
 // the palette tokens of a dark page (white action) and a light one (dark ink action, its inverse the accent)
 const DARK = '--p-bg:#0f0f0f;--p-surface:#1a1a1a;--p-ink:#f2f2f2;--p-muted:#a0a0a0;--p-accent:#dafa9c;--p-accent-ink:#000000;--p-action:#ffffff;--p-action-ink:#0f0f0f;' +
   '--p-inv-bg:#f2f2f2;--p-inv-surface:#e5e5e5;--p-inv-ink:#0f0f0f;--p-inv-muted:#555555;--p-inv-accent:#0f0f0f;--p-inv-accent-ink:#ffffff;--p-inv-action:#0f0f0f;--p-inv-action-ink:#ffffff;';
@@ -153,6 +186,51 @@ if (want('phone-view')) {
     assert.deepEqual(thin('hero').map((x) => x.msg), [], 'the finished phone (304 x 640, its screen filled) is no thin view');
     assert.ok(thin('today').some((x) => /^a phone view: 140 × 290px/.test(x.msg) && /300 × 600px/.test(x.fix || '')), 'the crude 140 x 290 phone is told against the phone minimum: ' + JSON.stringify(thin('today')));
     ok('view-thin holds a phone to the phone minimum: the pair\'s finished phone passes in the hero, the crude one is told');
+  }
+}
+
+// ---------------------------------------------------------------- 12: a move the visitor drives
+// r8 Lumen: data-m-progress followed the scroll only, so a signature move driven by a slider or buttons needed its own
+// script. data-m-progress="#id" now binds --p to a range, a select or a group of buttons with data-m-value; an id that
+// names nothing loads nothing and says so once; the scroll mode is unchanged.
+if (want('control-progress')) {
+  const motionMd = fs.readFileSync(path.join(SKILL, 'references/motion.md'), 'utf8');
+  assert.match(motionMd, /data-m-progress="#wall-slider"/);
+  assert.match(fs.readFileSync(path.join(SKILL, 'SKILL.md'), 'utf8'), /`data-m-progress="#control"` binds `--p` to a slider or buttons/);
+  ok('motion.md documents the control-driven progress; SKILL.md\'s signature line names it');
+  if (browser) {
+    const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Kestrel: the wall, twice</title><link rel="stylesheet" href="assets/system.css"></head><body><main>
+<section data-own="wall" id="wall"><div class="wrap"><h2>One wall, twice</h2>
+<input type="range" id="sweep" min="0" max="10" value="5" aria-label="Sweep the thermal view">
+<div id="by-range" data-m-progress="#sweep" style="height:8px;width:calc(var(--p, 1) * 100%);background:#222"></div>
+<select id="mode" aria-label="View"><option>Eye</option><option selected>Both</option><option>Heat</option></select>
+<div id="by-select" data-m-progress="#mode"></div>
+<div id="modes" role="group" aria-label="Palette"><button type="button" data-m-value="0">Eye</button><button type="button" data-m-value="0.5">Both</button><button type="button" data-m-value="1" aria-pressed="true">Heat</button></div>
+<div id="by-buttons" data-m-progress="#modes"></div>
+<div id="lost" data-m-progress="#nowhere"></div>
+<div id="scroll" data-m-progress></div>
+</div></section></main><script type="module" src="assets/motion/motion.js"></script></body></html>`;
+    for (const reduced of [false, true]) {
+      await withPage('control-progress', html, async ({ ev, consoleLines }) => {
+        const p = (id) => ev(`document.getElementById('${id}').style.getPropertyValue('--p')`);
+        assert.equal(await p('by-range'), '0.5000', 'a range binds --p to its value');
+        await ev(`(() => { const s = document.getElementById('sweep'); s.value = 8; s.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+        assert.equal(await p('by-range'), '0.8000', 'the range moves --p at once');
+        assert.equal(await p('by-select'), '0.5000', 'a select binds --p to the chosen option\'s place');
+        assert.equal(await p('by-buttons'), '1.0000', 'the pressed button sets --p');
+        await ev(`document.querySelector('#modes [data-m-value="0"]').click()`);
+        assert.equal(await p('by-buttons'), '0.0000', 'another button moves --p');
+        assert.equal(await ev(`[...document.querySelectorAll('#modes [data-m-value]')].map((b) => b.getAttribute('aria-pressed')).join(',')`), 'true,false,false', 'aria-pressed follows the pressed button');
+        // the page calls refresh after adding markup: nothing is bound twice, nothing said twice
+        await ev(`import('./assets/motion/motion.js').then((m) => m.refresh())`);
+        await ev(`document.querySelector('#modes [data-m-value="0.5"]').click()`);
+        assert.equal(await p('by-buttons'), '0.5000');
+        assert.equal(await p('lost'), '', 'an id that names no control leaves the CSS fallback');
+        assert.equal(consoleLines.filter((l) => /names no control/.test(l)).length, 1, 'said once: ' + JSON.stringify(consoleLines));
+        assert.equal(await p('scroll'), '1', 'the scroll mode keeps its still state in a still shot');
+      }, { reduced });
+    }
+    ok('data-m-progress="#id" follows a range, a select and a group of buttons, with and without reduced motion; a lost id says so once');
   }
 }
 
