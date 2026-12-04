@@ -1,6 +1,6 @@
 {
   "name": "taste-skill",
-  "description": "tasteskill 2.5.3: professional company websites at the figma.com and x.ai level, checked in a real browser.",
+  "description": "tasteskill 2.5.4, the anti-slop frontend skill. Builds professional company websites: plain copy written from a fact sheet and a voice card first, one system, a clean first screen, air in a clear rhythm, equal edges, and sections composed for their content (a timeline for a timeline product, a booking bar for a stay) on a dealt frame, so pages differ. Pictures show the thing itself: real photographs, the product's own UI, drawings and charts made in code to the bar of finished pairs. A toolbox of generators. Motion is quiet by default. Small sub-skills handle single jobs (a mascot, an illustration, a logo mark, a chart, photo direction), and a checker, a close look and a finish gate hold it in a real browser. Use this whenever you build or design a landing page, company, product, shop, cafe, hotel, studio, SaaS, AI, developer-tool or game site, as static HTML/CSS or inside an existing React, Next.js, Vue, Svelte, Astro or Tailwind project, or when the user says a page looks generic, templated or \"AI-made\".",
   "owner": {
     "name": "leonxlnx",
     "email": "hello@tasteskill.dev"
@@ -8,8 +8,8 @@
   "plugins": [
     {
       "name": "taste-skill",
-      "description": "tasteskill 2.5.3: professional company websites at the figma.com and x.ai level, with a clean first screen and even air, real photographs, real product UI, motion on every page by fit (shader effects for tech and gaming), and a real-browser checker and finish gate.",
-      "version": "2.5.3",
+      "description": "tasteskill 2.5.4, the anti-slop frontend skill. Builds professional company websites: plain copy written from a fact sheet and a voice card first, one system, a clean first screen, air in a clear rhythm, equal edges, and sections composed for their content (a timeline for a timeline product, a booking bar for a stay) on a dealt frame, so pages differ. Pictures show the thing itself: real photographs, the product's own UI, drawings and charts made in code to the bar of finished pairs. A toolbox of generators. Motion is quiet by default. Small sub-skills handle single jobs (a mascot, an illustration, a logo mark, a chart, photo direction), and a checker, a close look and a finish gate hold it in a real browser. Use this whenever you build or design a landing page, company, product, shop, cafe, hotel, studio, SaaS, AI, developer-tool or game site, as static HTML/CSS or inside an existing React, Next.js, Vue, Svelte, Astro or Tailwind project, or when the user says a page looks generic, templated or \"AI-made\".",
+      "version": "2.5.4",
       "source": "./",
       "skills": ["./skills/taste-skill"],
       "author": {

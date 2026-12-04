@@ -60,7 +60,7 @@
 
 <p align="center"><sub><a href="https://github.com/sponsors/Leonxlnx">Sponsor werden</a></sub></p>
 
-**Taste Skill** (`tasteskill 2.5.3`) ist ein Agent Skill, mit dem Coding-Agenten professionelle Firmenwebsites auf dem Niveau von `figma.com` und `x.ai` bauen, statt eine generische Landingpage zusammenzusetzen. Jeder Build verwendet schlichte Texte, ein einziges Designsystem, einen Abschnitt pro Bildschirm, gleich große Ränder links und rechts, echte Fotografien (lizenzierte Platzhalter, wenn der Kunde keine hat), echte Markenicons und echte Produkt-UI, einen Hero-Auftritt und ein bis zwei gezielt gesetzte Momente auf jeder Seite, dezente Mikrointeraktionen sowie Shader-Effekte und Scroll-Szenen, die streng Tech-, Gaming- und Software-Seiten vorbehalten sind. Alles wird in einem echten Browser von einem Checker und einem Finish-Gate geprüft, die die Regeln durchsetzen.
+**Taste Skill** (`tasteskill 2.5.4`) ist ein Agent Skill, mit dem Coding-Agenten professionelle Firmenwebsites bauen, statt eine generische Landingpage zusammenzusetzen. Jeder Build verwendet schlichte Texte, ein einziges Designsystem, einen Abschnitt pro Bildschirm, gleich große Ränder links und rechts, echte Fotografien (lizenzierte Platzhalter, wenn der Kunde keine hat), echte Markenicons und echte Produkt-UI, einen Hero-Auftritt und ein bis zwei gezielt gesetzte Momente auf jeder Seite, dezente Mikrointeraktionen sowie Shader-Effekte und Scroll-Szenen, die streng Tech-, Gaming- und Software-Seiten vorbehalten sind. Alles wird in einem echten Browser von einem Checker und einem Finish-Gate geprüft, die die Regeln durchsetzen.
 
 Seiten, die in früheren v2-Läufen aus einem einzigen Briefing entstanden sind:
 
