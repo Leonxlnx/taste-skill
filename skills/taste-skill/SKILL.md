@@ -180,7 +180,7 @@ world within the limits of `expressive.md`, each naming its source.
    A deal history shared across projects is opt-in (`--recent <file>`); nothing is written outside the project.
 
    - **Story:** the dealt shape and its beats; keep it, or deal again with `--story <id>` for the
-     one your `## Story` names, and say why on plan line 3.
+     one your `## Story` names (it changes the story only; the rest of the deal is kept), and say why on plan line 3.
    - **Temper:** pass the brief's words with `--brief "<words>"`; a lively or loud PLAN names
      `expressive.md`.
    - **Built as dealt:** palette and type (the `start.mjs css` line it prints; the client's own

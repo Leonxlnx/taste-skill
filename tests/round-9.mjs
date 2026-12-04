@@ -195,6 +195,32 @@ if (want('keep-deal')) {
   ok('a second plan run with the same inputs keeps the deal and the history; --redeal or other inputs deal a new one and say so');
 }
 
+// ---------------------------------------------------------------- 2: --story deals the story only
+// r9 Fika: the first deal gave the story letter for a cafe where day-with-it fits; the builder dealt again with
+// --story day-with-it and lost its palette and hero form. A run that changes only --story keeps every other dealt part.
+if (want('story-only')) {
+  const dir = fs.mkdtempSync(path.join(TMP, 'story-'));
+  fs.mkdirSync(path.join(dir, '.taste-skill'));
+  const first = planIn(dir, [...FIKA, '--story', 'letter']);
+  assert.equal(first.p.story, 'letter');
+  const frame = (p) => { const { story, deal, pairs, rhythm, sections, own, ...rest } = p; return rest; };
+  const again = planIn(dir, [...FIKA, '--story', 'day-with-it']);
+  assert.equal(again.p.story, 'day-with-it', 'the story is dealt again');
+  assert.deepEqual(frame(again.p), frame(first.p), 'every other dealt part is kept: ' + JSON.stringify(Object.keys(frame(first.p)).filter((k) => JSON.stringify(first.p[k]) !== JSON.stringify(again.p[k]))));
+  assert.equal(again.p.deal.at, first.p.deal.at, 'the deal keeps its time');
+  assert.match(again.out, /--story day-with-it deals the story only \(it was letter\); the palette, type, hero, close and every other dealt part are kept/);
+  assert.match(again.out, /\n  story        day-with-it: .*\(dealt again with --story; every other part kept from plan\.json\)/);
+  const hist = JSON.parse(fs.readFileSync(path.join(dir, '.taste-skill/history.json'), 'utf8'));
+  assert.deepEqual(hist.stories.slice(-2), ['letter', 'day-with-it'], 'the history records the new story');
+  // no --story after it: the same deal, the story it holds
+  assert.equal(planIn(dir, FIKA).p.story, 'day-with-it', 'a run without --story keeps the story plan.json holds');
+  // --story with another input changed is a new deal, said as such
+  const other = planIn(dir, [...FIKA.map((a) => a === 'order' ? 'visit' : a), '--story', 'letter']);
+  assert.notEqual(other.p.seed, first.p.seed);
+  assert.match(other.out, /other inputs \(--action\) deal a new one/);
+  ok('--story deals the story only: palette, type, hero, form, close and the rest are kept; with another input changed it is a new deal');
+}
+
 if (browser) {
   // the kit link first, alone (a non-recursive rmdir removes a junction, never what it points at), then the scratch
   try { fs.rmdirSync(path.join(TMP, 'assets')); } catch { try { fs.unlinkSync(path.join(TMP, 'assets')); } catch { /* gone */ } }

@@ -587,8 +587,10 @@ const actionArg = opt('action');
 const inferredPrimary = actionArg === undefined && ['plan', 'deal'].includes(cmd) ? armedPrimary() : '';
 const action = actionArg !== undefined ? actionArg : linkLabel(inferredPrimary) ? 'link' : undefined;
 // the inputs of a plan run, as plan.json records them: every flag but the ones that name no part of the deal (the
-// history file, --no-record, --redeal), the seed only when given, and the action the run resolved
-const NOT_INPUTS = ['history', 'no-record', 'redeal', 'json', 'seed'];
+// history file, --no-record, --redeal), the seed only when given, and the action the run resolved. --story is no input
+// of the frame: a run that changes only the story keeps every other dealt part (r9 Fika: --story day-with-it dealt a new
+// palette and hero form too)
+const NOT_INPUTS = ['history', 'no-record', 'redeal', 'json', 'seed', 'story'];
 function planInputs() {
   const out = {}, rest = args.slice(1);
   for (let i = 0; i < rest.length; i++) {
@@ -892,7 +894,9 @@ if (cmd === 'deal') {
   const dealtAt = keep ? keep.deal.at : new Date().toISOString();
   const seed = keep ? String(keep.seed) : String(opt('seed', randomBytes(8).toString('hex')));
   const planName = path.relative('.', priorFile).split(path.sep).join('/') || priorFile;
-  if (keep) console.log(`start: ${planName} holds the deal of ${dealtAt.slice(0, 16).replace('T', ' ')} (seed ${seed}) for these inputs: it is kept and printed again. --redeal deals a new one.`);
+  const newStory = keep && typeof opt('story') === 'string' && opt('story') !== keep.story ? opt('story') : null;
+  if (newStory) console.log(`start: ${planName} holds the deal of ${dealtAt.slice(0, 16).replace('T', ' ')} (seed ${seed}): --story ${newStory} deals the story only (it was ${keep.story}); the palette, type, hero, close and every other dealt part are kept. --redeal deals them all again.`);
+  else if (keep) console.log(`start: ${planName} holds the deal of ${dealtAt.slice(0, 16).replace('T', ' ')} (seed ${seed}) for these inputs: it is kept and printed again. --redeal deals a new one.`);
   else if (prior) console.log(`start: ${planName} held the deal of ${String(prior.deal.at).slice(0, 16).replace('T', ' ')} (seed ${prior.seed}); ${opt('redeal') ? '--redeal deals' : 'other inputs (' + changed.map(k => '--' + k).join(', ') + ') deal'} a new one, which replaces it. Build this one.`);
   const requestedType = opt('type', ({ gaming: 'software', tech: 'product' })[page] || page);
   const pageType = requestedType === 'gaming' ? 'software' : requestedType;
@@ -925,7 +929,7 @@ if (cmd === 'deal') {
   if (sectionPlan !== undefined && typeof sectionPlan !== 'string') throw new Error('--section-plan needs a text file with one line per section');
   const rows = sectionPlan === undefined ? [] : fs.readFileSync(sectionPlan,'utf8').trim().split(/\r?\n/).filter(row => row.trim());
   if (!opt('sections')) sections = sectionPlan === undefined ? dealRhythm(page).sequence.length : rows.length;
-  const story = (keep && lib('stories.json').find(s => s.id === keep.story)) || dealStory(frameHistory, { carry: [...carry], action, assets: [...assets], rand: rng(seed + ':story'), forced: forcedStory, mappedCount: rows.length });
+  const story = (keep && !newStory && lib('stories.json').find(s => s.id === keep.story)) || dealStory(frameHistory, { carry: [...carry], action, assets: [...assets], rand: rng(seed + ':story'), forced: forcedStory, mappedCount: rows.length });
   const minimum = story.beats.filter(b => b.required).length;
   if (sections < minimum) {
     console.log('Raised --sections from ' + sections + ' to ' + minimum + ' for the required beats of ' + story.id + '.');
@@ -1019,7 +1023,7 @@ if (cmd === 'deal') {
   const ideas = keep ? (keep.ideas || []).map(id => ideaDeck.find(s => s.id === id)).filter(Boolean) : dealIdeas(h, carry);
   h.stories = frameHistory.stories;
   // a chapters or two-part-promise page changes ground only where a chapter or half begins (the dealt pattern stays in the history)
-  if (!keep && expressive && ['chapters', 'two-part-promise'].includes(story.id)) layout.grounds = chapterGrounds(story.id, sections);
+  if ((!keep || newStory) && expressive && ['chapters', 'two-part-promise'].includes(story.id)) layout.grounds = chapterGrounds(story.id, sections);
   const sub = {};
   if (page === 'gaming' && !assets.has('art')) sub.illustrate = "draw the game's own world";
   if (['product', 'tech'].includes(page) && !assets.has('photo')) sub.illustrate = 'show the product itself in a built picture';
@@ -1106,13 +1110,13 @@ if (cmd === 'deal') {
   line('temper', temper + ': ' + temperWhy + (expressive
     ? '. Set data-temper="' + temper + '" on <html> and enable the expressive.css line in starter.html. Every expressive move names its source in the game or brand on the plan comment ("torn edge: the game\'s menus are paper"); no source, no move. Permissions, limits and the never list: ' + ref + '/references/expressive.md'
     : '. Every style rule holds as written (references/expressive.md only for a lively or loud page: --temper)'));
-  line('story', story.id + ': ' + story.line + (forcedStory ? ' (chosen with --story)' : ''));
+  line('story', story.id + ': ' + story.line + (newStory ? ' (dealt again with --story; every other part kept from plan.json)' : forcedStory ? ' (chosen with --story)' : ''));
   const pad = ' '.repeat(15);
   console.log(pad + 'minimum ' + minimum + ' sections; map every required beat to its section id.');
   story.beats.forEach((b, i) => console.log(pad + 'beat ' + (i + 1) + ' ' + (b.required ? 'required' : 'optional') + ' | beat: ' + b.id + ' | ' + b.show));
   console.log(pad + 'thread: ' + story.thread);
   console.log(pad + 'not this: ' + story.fake);
-  console.log(pad + 'Take it, or another shape from ' + ref + '/library/stories.json when the brief fits it better (the table in references/story.md): deal again with --story <id> to match the story in your notes, and say why on plan line 3. Write the ## Story block in the copy notes first.');
+  console.log(pad + 'Take it, or another shape from ' + ref + '/library/stories.json when the brief fits it better (the table in references/story.md): deal again with --story <id> to match the story in your notes (the story only: every other dealt part is kept), and say why on plan line 3. Write the ## Story block in the copy notes first.');
   if (['software','tech'].includes(page) && assets.has('ui') && !variant) line('view','For one wide timeline, schedule or board, deal again with --view wide.');
   // the signature move is written before the deal (SKILL.md step 3): the plan reads it back, or says it is missing
   // (r8: the order of steps let a builder write it after the deal, while the plan said "before the build")
