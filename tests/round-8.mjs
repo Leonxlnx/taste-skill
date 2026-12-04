@@ -121,6 +121,41 @@ if (want('dealt-layouts') && browser) {
   ok('the kit\'s peek hero with the headline across and its close--form pass the gate as dealt (1440x900, 390)');
 }
 
+// ---------------------------------------------------------------- 2: a phone as the product view
+// r8 Pebble (a phone-only app): its phone in the hero was told view-thin against the 880 x 480 hero-window rule, which
+// a phone cannot meet. A portrait view now has its own minimum (PHONE_VIEW, 300 x 600 at 1440, its screen filled), in
+// the check and in compose.md, craft.md and SKILL.md. The craft pair's finished phone passes; its crude phone is told.
+if (want('phone-view')) {
+  const { PHONE_VIEW } = await import('../skills/taste-skill/scripts/craft-checks.mjs');
+  assert.deepEqual(PHONE_VIEW, { w: 300, h: 600 });
+  for (const [file, re] of [['references/compose.md', /300 × 600px at 1440 with its screen filled/], ['SKILL.md', /a phone as the view at least 300 × 600px, its screen filled/], ['references/craft.md', /A phone is at least 300 × 600 px at 1440, its screen filled/]]) {
+    assert.match(fs.readFileSync(path.join(SKILL, file), 'utf8'), re, file + ' gives the phone view its minimum');
+  }
+  ok('one phone-view minimum: PHONE_VIEW, compose.md, craft.md and SKILL.md say 300 x 600 at 1440');
+  if (browser) {
+    const pair = fs.readFileSync(path.join(SKILL, 'assets/craft/pairs/phone-app.html'), 'utf8');
+    const styles = [...pair.matchAll(/<style>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n');
+    const finished = pair.slice(pair.indexOf('<div class="ph" role="img"'), pair.indexOf('<!-- 4. two cards')).replace('<div class="ph" role="img"', '<div class="ph" data-ui role="img"');
+    const crude = pair.slice(pair.indexOf('<div class="cr-phone" role="img"'), pair.indexOf('<p class="cr-stat">')).replace('<div class="cr-phone" role="img"', '<div class="cr-phone" data-ui role="img"');
+    assert.ok(finished.length > 2000 && crude.length > 200, 'the pair\'s two phones were found');
+    const html = `<!doctype html><html lang="en" data-type="software"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pebble: a habit tracker for iPhone and Android</title>
+<link rel="stylesheet" href="assets/system.css"><link rel="stylesheet" href="assets/layout/layout.css"><style>${styles}
+.stage{position:relative}</style></head><body><main>
+<section class="hero hero--split" id="hero"><div class="wrap"><div class="hero-text grid hero__grid">
+<div class="hero__text span-7"><h1>A habit tracker that takes one tap a day</h1><p class="hero__lead">Pebble is a habit app for iPhone and Android: tap each habit once a day and read every streak at a glance.</p><div class="btn-row"><a class="btn btn--primary" href="#today">Download the app</a></div></div>
+<div class="hero__media span-5 start-8" data-pair="phone-app"><figure class="finished" style="margin:0"><div class="stage" style="height:720px;aspect-ratio:auto">${finished}</div></figure></div>
+</div></div></section>
+<section class="section" id="today"><div class="wrap grid"><div class="span-5"><h2>One tap a habit</h2><p>Each habit waits for its tap and keeps its streak.</p></div>
+<div class="span-7" data-pair="phone-app"><figure class="crude" style="margin:0"><div class="stage" style="height:420px;aspect-ratio:auto">${crude}</div></figure></div></div></section>
+</main></body></html>`;
+    const f = await consistency('phone-view', html, ['--widths', '1440,390']);
+    const thin = (id) => f.filter((x) => x.check === 'view-thin' && x.sel === '#' + id);
+    assert.deepEqual(thin('hero').map((x) => x.msg), [], 'the finished phone (304 x 640, its screen filled) is no thin view');
+    assert.ok(thin('today').some((x) => /^a phone view: 140 × 290px/.test(x.msg) && /300 × 600px/.test(x.fix || '')), 'the crude 140 x 290 phone is told against the phone minimum: ' + JSON.stringify(thin('today')));
+    ok('view-thin holds a phone to the phone minimum: the pair\'s finished phone passes in the hero, the crude one is told');
+  }
+}
+
 if (browser) {
   // the kit link first, alone (a non-recursive rmdir removes a junction, never what it points at), then the scratch
   try { fs.rmdirSync(path.join(TMP, 'assets')); } catch { try { fs.unlinkSync(path.join(TMP, 'assets')); } catch { /* gone */ } }

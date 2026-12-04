@@ -1,4 +1,4 @@
-import { FRAME_SHARE } from './craft-checks.mjs';
+import { FRAME_SHARE, PHONE_VIEW } from './craft-checks.mjs';
 
 export function lopsidedNav(left, right) {
   const near = Math.min(Math.abs(left), Math.abs(right));
@@ -100,6 +100,10 @@ export function finishWarnings(width, m, accentShare) {
 // a view must cover (craft-checks.mjs FRAME_SHARE: the same share small-in-frame holds a drawing to)
 export function measurePresence(o = {}) {
   const FRAME_SHARE = o.frameShare ?? .35;
+  // a phone (a portrait view, at least 1.5 times as tall as wide) is no window: its own minimum at 1440 (compose.md,
+  // craft.md Product views: PHONE_VIEW), its screen filled (the share is read on the screen, not the bezel), and on a
+  // phone it may stand narrower than the column
+  const PHONE = o.phoneView ?? { w: 300, h: 600 };
   const findings = [];
   const frames =
     '[data-ui],[data-ui-still],[data-example],.app-frame,.hero__window,.ui-win,.device,.ts-device,.d-win,.dw,[data-part="demo-loop"] .part-frame';
@@ -298,6 +302,7 @@ export function measurePresence(o = {}) {
         }
       }
       const sevenColumns = ((width + gap) * 7) / 12 - gap;
+      const portrait = screen && r.height >= 1.5 * r.width;
       const heroWindow = title && screen;
       const plate = el.closest('.ts-gradient,[data-visual],.hero__media') || el;
       const across =
@@ -306,11 +311,22 @@ export function measurePresence(o = {}) {
         (plate.getBoundingClientRect().width + 2 < width || r.width + 2 < contentWidth(plate));
       const small =
         screen && innerWidth === 1440 &&
-        (across ||
+        (portrait ? r.width + 1 < PHONE.w || r.height + 1 < PHONE.h
+          : across ||
           r.width + 1 < (heroWindow ? Math.max(880, sevenColumns) : sevenColumns) ||
           r.height + 1 < (heroWindow ? 480 : 360));
       const phoneText = innerWidth === 390 && screen && items.some((word) => fontPixels(word) < 12.95);
-      const phoneWidth = innerWidth === 390 && screen && r.width < width - 2;
+      const phoneWidth = innerWidth === 390 && screen && !portrait && r.width < width - 2;
+      // the phone's screen: its largest painted box inside it (at least 60% of the phone), else the phone
+      let frame = r;
+      if (portrait) {
+        let best = 0;
+        for (const node of el.querySelectorAll('*')) {
+          const b = node.getBoundingClientRect(), area = b.width * b.height, st = getComputedStyle(node);
+          if (area >= .6 * r.width * r.height && area < r.width * r.height - 1 && area > best &&
+            (st.backgroundColor !== 'rgba(0, 0, 0, 0)' || st.backgroundImage !== 'none' || node.matches('img,canvas,video,svg'))) { best = area; frame = b; }
+        }
+      }
       let share = null;
       const composedView = el.matches('[data-visual],[data-chart],[data-diagram]') && !el.matches('img,svg,canvas,video');
       if (innerWidth === 1440 && (screen || composedView)) {
@@ -325,9 +341,12 @@ export function measurePresence(o = {}) {
           const style = getComputedStyle(node);
           const mark = !node.children.length && box.width * box.height < r.width * r.height * .2 &&
             (style.backgroundColor !== 'rgba(0, 0, 0, 0)' || parseFloat(style.borderTopWidth) > 0);
-          if (row || listRow || mark || node.matches('img,svg,canvas,video,button,[data-mark]')) evidence.push(box);
+          // on a phone's screen a filled card or list (a tile, the day's card, the list of rows) is the screen's content
+          const card = portrait && box.width * box.height < frame.width * frame.height * .6 &&
+            (style.backgroundColor !== 'rgba(0, 0, 0, 0)' || style.backgroundImage !== 'none');
+          if (row || listRow || mark || card || node.matches('img,svg,canvas,video,button,[data-mark]')) evidence.push(box);
         }
-        share = coverage(r, evidence);
+        share = coverage(frame, evidence);
       }
       if ((share !== null && share < FRAME_SHARE) || small || phoneWidth || phoneText || (screen && items.length < 6)) {
         const measured =
@@ -342,8 +361,9 @@ export function measurePresence(o = {}) {
         emit(
           'view-thin',
           'WARN',
-          measured,
-          'Give the main view seven columns and a complete working state. Reflow its content at phone width.'
+          (portrait ? 'a phone view: ' : '') + measured,
+          portrait ? 'Give the phone at least ' + PHONE.w + ' × ' + PHONE.h + 'px at 1440 and fill its screen with a complete working state.'
+            : 'Give the main view seven columns and a complete working state. Reflow its content at phone width.'
         );
       }
     }
@@ -355,7 +375,7 @@ export function measurePresence(o = {}) {
 export async function checkFinish(tab, width, decodePng) {
   if (width !== 1440 && width !== 390) return [];
   const m = await tab.eval('(' + measureFinish.toString() + ')()');
-  const presence = await tab.eval('(' + measurePresence.toString() + ')(' + JSON.stringify({ frameShare: FRAME_SHARE }) + ')');
+  const presence = await tab.eval('(' + measurePresence.toString() + ')(' + JSON.stringify({ frameShare: FRAME_SHARE, phoneView: PHONE_VIEW }) + ')');
   if (!m) return presence;
   let matches = 0, pixels = 0;
   if (m.accent && Math.max(...m.accent)-Math.min(...m.accent) >= 35) {

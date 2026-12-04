@@ -50,7 +50,7 @@ Pairs: `assets/craft/pairs/product-window.html`, `phone-app.html`.
 - **Micro-detail.** Counts, avatars, a keyboard hint, a status dot, a mono id, a bar under a number, a time. Each is under 20 px; six of them make the view real.
 - **Nested radii.** An inner corner is the outer corner minus the gap between them: body 50, bezel 10, screen 40.
 - **Hairlines.** Borders are the ink at 8 to 16%, 1 px, never an opaque grey. A floating window gets a 1 px ring at 12 to 15%, a tight shadow and a wide one (y 30 to 40, blur 60 to 80, 30 to 45%).
-- **Fill the frame.** A product window takes 85 to 100% of its container and may be cut by the section's lower edge. A phone is at least 280 px wide and 75% of its panel's height. At a third of the frame the view is a thumbnail and its text unreadable.
+- **Fill the frame.** A product window takes 85 to 100% of its container and may be cut by the section's lower edge. A phone is at least 300 × 600 px at 1440, its screen filled, and 75% of its panel's height. At a third of the frame the view is a thumbnail and its text unreadable.
 
 ## Devices
 

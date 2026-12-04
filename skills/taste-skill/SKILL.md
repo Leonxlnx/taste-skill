@@ -64,7 +64,7 @@ These nine win over everything else in this skill.
    postcode or coordinates; no register or VAT numbers; no phone in a real format; contacts on
    `.example`.
 
-For a supplied brand colour, use `start.mjs css --brand <hex>`. Build the product screen a user would see (`craft.md`, Product views). Put one small “Example” inside the window; sample names and figures stay in that picture, real prices and terms outside it. At 1440 give the hero window at least 880 × 480px and a section view seven columns by 360px. Reflow the phone view at 13px or larger.
+For a supplied brand colour, use `start.mjs css --brand <hex>`. Build the product screen a user would see (`craft.md`, Product views). Put one small “Example” inside the window; sample names and figures stay in that picture, real prices and terms outside it. At 1440 give the hero window at least 880 × 480px and a section view seven columns by 360px; a phone as the view at least 300 × 600px, its screen filled. Reflow the phone view at 13px or larger.
 
 ## 1. The kind of business
 

@@ -22,6 +22,10 @@
 // halves of every pair in assets/craft/pairs, where it must stay quiet on the finished half.
 
 export const FRAME_SHARE = 0.35;
+// a phone as a product view (a portrait device, hero or section): its minimum at 1440, the one number compose.md,
+// craft.md (Product views) and SKILL.md give and view-thin holds a phone to (r8: the 880 x 480 window rule told a
+// phone-only app its phone was thin)
+export const PHONE_VIEW = { w: 300, h: 600 };
 export const CRAFT = { drawMin: 200, colours: 8, stroked: 20, opaque: 4, scale: 4 };
 
 // Runs inside the page. o: { scopes (css selector of the parts to judge; default the sections of main), frameShare,
