@@ -37,6 +37,8 @@ jobs:
         run: node tests/craft.mjs --no-browser
       - name: Static toolbox exports
         run: node tests/tools.mjs --static
+      - name: What the round-8 builders ran into (dealer, kit, tools; no browser)
+        run: node tests/round-8.mjs --no-browser
       - name: Scripts parse
         run: |
           node -e '

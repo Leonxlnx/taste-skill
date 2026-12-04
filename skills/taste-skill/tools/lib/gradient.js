@@ -1,5 +1,5 @@
 import {forms, show} from './show.js';
-import {config, mix, contrast, number, svg} from './common.js';
+import {config, mix, contrast, number, svg, bandAction, bandCss} from './common.js';
 import {blend, neighbour} from './colour.js';
 import {png} from './tile.js';
 
@@ -41,7 +41,7 @@ function svgStops(colours) {
 
 export function generate(options) {
   if (Object.hasOwn(forms,options.preset)) return show(options);
-  const {bg,accent,ink,rng} = config(options);
+  const {bg,accent,ink,rng,action,actionInk,invAction,invActionInk} = config(options);
   const [cx,cy,rx,ry] = fields[options.preset ?? 'shore'];
   const zone = options.zone ?? 'left';
   if (!Object.hasOwn(zoneId,zone)) throw Error('Unknown text zone '+zone);
@@ -74,8 +74,11 @@ export function generate(options) {
   const sweepStops = `${bright}00 252deg, ${bright}1f 288deg, ${bright}00 324deg`;
   const angularLayer = space => sweep ? `conic-gradient(at 108% 110%${space}, ${sweepStops}), ` : '';
   const layers = `url("${noise}"), ${cover}`;
+  // the band's button: against the ground of its text zone (the grain's light and dark dots over it)
+  const button = bandAction([mix(base,'#ffffff',alpha/255), mix(base,'#000000',alpha/255)], [[action,actionInk],[invAction,invActionInk],[ink,base]]);
   const css = `.ts-gradient {
   --gradient-ink: ${ink};
+${bandCss(button).replace(/\n$/, '')}
   color: var(--gradient-ink);
   background-image: ${layers}${angularLayer('')}radial-gradient(${focus}, ${ramp});
   background-image: ${layers}${angularLayer(' in oklab')}radial-gradient(${focus} in oklab, ${ramp});
@@ -86,5 +89,5 @@ export function generate(options) {
   const packed = colour => parseInt(colour.slice(1),16);
   const settings = {field:1, sweep:Number(sweep), zone:zoneId[zone], base:packed(base), bright:packed(bright),
     edge:packed(edge), middle:packed(middle), x:x/100, y:y/100, w:w/100, h:h/100};
-  return {css, svg:art, ratio:zone==='none'?null:safeRatio(base), settings};
+  return {css, svg:art, ratio:zone==='none'?null:safeRatio(base), button, settings};
 }

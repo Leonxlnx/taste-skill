@@ -1,5 +1,5 @@
 import {vector} from './show-svg.js';
-import {config, rgb, hex, contrast, mix, luminance} from './common.js';
+import {config, rgb, hex, contrast, mix, luminance, bandAction, bandCss} from './common.js';
 import {blend, spectrum} from './colour.js';
 import {png} from './tile.js';
 
@@ -76,7 +76,7 @@ function native(form,c,base){
   }
 }
 export function show(options){
-  const {accent,bg,rng}=config(options), form=options.preset;
+  const {accent,bg,rng,action,actionInk,invAction,invActionInk}=config(options), form=options.preset;
   const placement=options.placement??(luminance(bg)>.4?'panel':'ground');
   if(!['ground','panel'].includes(placement))throw Error('Choose panel or ground.');
   if(options.zone&&options.zone!=='left')throw Error('Show presets reserve the left text zone.');
@@ -90,6 +90,8 @@ export function show(options){
   const raster=['selvedge','current','organza','drape'].includes(form);
   const width=form==='selvedge'?448:320,height=Math.round(width*630/1200),phase=rng()*.65;
   let pixels,ratio=raster?21:contrast(ink,mix(mix(base,'#ffffff',.075),'#ffffff',alpha/255));
+  // the colours of the left text zone, where the band's words and its button sit
+  const zone=raster?[]:[mix(mix(base,'#ffffff',.075),'#ffffff',alpha/255),mix(base,'#000000',alpha/255)];
   if(raster){
     const stops=[base,...hues], lut=Array.from({length:256},(_,i)=>{
       const t=i/255*4,k=Math.min(3,Math.floor(t));return rgb(blend(stops[k],stops[k+1],t-k));
@@ -112,12 +114,14 @@ export function show(options){
       const offset=3*(y*width+x),key=pixels[offset]*65536+pixels[offset+1]*256+pixels[offset+2];
       if(seen.has(key))continue;
       seen.add(key);ratio=Math.min(ratio,contrast(ink,mix(hex(pixels.subarray(offset,offset+3)),'#ffffff',alpha/255)));
+      zone.push(mix(hex(pixels.subarray(offset,offset+3)),'#ffffff',alpha/255),mix(hex(pixels.subarray(offset,offset+3)),'#000000',alpha/255));
     }
   }
   const layer=raster?'url("'+filename+'")':'linear-gradient(90deg,'+base+'ed 38%, '+base+'d9 46%, '+base+'80 54%, '+base+'29 62%, transparent 69%),'+native(form,hues,base);
   const texture='url("'+grain+'"), ';
   const perceptual=raster?'':'  background-image: '+texture+layer.replace(/(-gradient\([^,]+),/g,'$1 in oklab,')+';\n';
-  const css='.ts-gradient {\n  color: '+ink+';\n  background-color: '+base+';\n  background-position: left center;\n  background-image: '+texture+layer+';\n'+perceptual+'  background-size: 24px 24px, cover'+(raster?'':', cover, cover')+';\n}';
+  const button=bandAction(zone,[[action,actionInk],[invAction,invActionInk],[ink,base]]);
+  const css='.ts-gradient {\n  --gradient-ink: '+ink+';\n'+bandCss(button)+'  color: '+ink+';\n  background-color: '+base+';\n  background-position: left center;\n  background-image: '+texture+layer+';\n'+perceptual+'  background-size: 24px 24px, cover'+(raster?'':', cover, cover')+';\n}';
   const svg=raster?'<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><defs><pattern id="dust" patternUnits="userSpaceOnUse" width="24" height="24"><image href="'+grain+'" width="24" height="24"/></pattern></defs><image href="'+filename+'" width="1200" height="630"/><rect width="100%" height="100%" fill="url(#dust)"/></svg>':vector(layer,base,grain);
   const settings={
     effect:forms[form],seed:options.seed??1,colours:hues,
@@ -130,5 +134,5 @@ export function show(options){
     settings.frame={unit:'fraction',centre:horizon?[1.07,1.46]:[.86,.85],
       radius:horizon?[1.06*.824,1.38*.824]:[.45*.806,.85*.806],sourceSize:96};
   }
-  return {css,svg,hues,pixels,width,height,placement,ratio,zone:'left',settings};
+  return {css,svg,hues,pixels,width,height,placement,ratio,button,zone:'left',settings};
 }

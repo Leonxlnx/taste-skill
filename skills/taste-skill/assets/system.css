@@ -1723,6 +1723,11 @@ html[data-action]:not([data-temper="lively"], [data-temper="loud"]) .ground-bran
 /* Pair the button surface and ink on a colour field. */
 :root :is(.ground-inverse, .ground-brand, .ts-gradient) .btn.btn--primary { background: var(--p-inv-action); color: var(--p-inv-action-ink); border-color: transparent; }
 :root :is(.ground-inverse, .ground-brand, .ts-gradient) .btn.btn--secondary { background: var(--p-bg); color: var(--p-ink); border-color: transparent; }
+/* A gradient band is no inverse ground: its button is the pair the gradient tool chose against the band's own pixels
+   (--gradient-action: the page's action, else its inverse, else the band's ink, the first at 3:1). Without it, on a
+   dark page the page's own action: the show field is dark on every page (r8: a near-black button on a near-black band). */
+:root .ts-gradient .btn.btn--primary { background: var(--gradient-action, var(--p-inv-action)); color: var(--gradient-action-ink, var(--p-inv-action-ink)); }
+html[data-tone="dark"] .ts-gradient .btn.btn--primary { background: var(--gradient-action, var(--p-action)); color: var(--gradient-action-ink, var(--p-action-ink)); }
 
 /* Two FAQ columns share the page grid, including the middle gutter. */
 .faq.faq--columns { display: grid; column-gap: var(--gutter); }

@@ -42,6 +42,20 @@ export const uri=art=>'data:image/svg+xml,'+encodeURIComponent(art).replace(/'/g
 export function background(name,art) {
   return {svg:art,css:`.ts-${name} { --${name}-art: url("${uri(art)}"); background-image: var(--${name}-art); background-size: 100% 100%; }`};
 }
+// the primary button on a gradient band (2.5.4, r8: the show field's dark ground took the page's inverse action, a
+// near-black button on a near-black band): the first pair whose fill stands 3:1 off every colour of the band's text zone
+// and whose label reads 4.5:1 on it: the page's own action, then its inverse, then the band's ink on the band's ground
+export function bandAction(zone, pairs) {
+  const ok = pairs.filter(([fill, label]) => fill && label);
+  for (const [fill, label] of ok) {
+    if (contrast(fill, label) >= 4.5 && zone.every(c => contrast(fill, c) >= 3)) return {fill, label, ratio: Math.min(...zone.map(c => contrast(fill, c)))};
+  }
+  const [fill, label] = ok[ok.length - 1];
+  return {fill, label, ratio: Math.min(...zone.map(c => contrast(fill, c)))};
+}
+export function bandCss(pair) {
+  return '  --gradient-action: ' + pair.fill + ';\n  --gradient-action-ink: ' + pair.label + ';\n';
+}
 export function config(options) {
   const palette={bg:'#f5f3ee',ink:'#242622',accent:'#55795e',...options.palette};
   return {...palette,rng:random(options.seed),amount:number(options.amount??.5,0,1)};

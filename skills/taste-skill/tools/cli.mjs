@@ -39,6 +39,17 @@ function readPage(filename) {
     if (!tokens.has(key)) tokens.set(key, value.trim());
   }
   const palette = {};
+  // the page's action pairs (optional): a gradient band's button takes the first that holds against the band
+  for (const [role, name] of [['action','--p-action'],['actionInk','--p-action-ink'],['invAction','--p-inv-action'],['invActionInk','--p-inv-action-ink']]) {
+    let key = name; const seen = new Set();
+    while (tokens.has(key) && !seen.has(key)) {
+      seen.add(key);
+      const value = tokens.get(key), alias = value.match(/^var\(\s*(--[\w-]+)\s*\)$/);
+      if (alias) { key = alias[1]; continue; }
+      try { palette[role] = colour(value); } catch { /* not an opaque colour: left out */ }
+      break;
+    }
+  }
   for (const role of roles) {
     let key = tokens.has('--p-'+role) ? '--p-'+role : '--'+role;
     if (!tokens.has(key) && role === 'muted') continue;
@@ -140,6 +151,7 @@ export function run(name, tool) {
     }
     if(result.ratios) console.error(Object.entries(result.ratios).map(([key,value])=>key+' '+value.toFixed(2)+':1').join(' · '));
     if (result.ratio) console.error((result.zone?'Text zone '+result.zone+' · ':'')+'Contrast '+result.ratio.toFixed(2)+':1');
+    if (result.button) console.error('Button on the band '+result.button.fill+' with '+result.button.label+' · '+result.button.ratio.toFixed(2)+':1 against the text zone'+(result.button.ratio<3?' (under 3:1: set an outline in the band\'s ink)':''));
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;

@@ -106,7 +106,8 @@
 //              (|dL*| between neighbouring pixels) or a shadow or bright patch (the 5-95% spread) under words on a photo
 //   chrome     nav's lopsided check reads a text link by its letters (padding is not seen), fold-cut WARNs the
 //              hero's own button cut by the fold, button-contrast (a filled button with no outline under 1.3:1 against the
-//              ring of ground round it, WARN), progress-bar (a drag, progress or meter bar: the house rules have none, WARN)
+//              ring of ground round it, WARN; on a gradient band under 3:1 against the band's pixels at each side's
+//              worst tenth), progress-bar (a drag, progress or meter bar: the house rules have none, WARN)
 //   copy       copy-length (a headline or section heading of 22+ words or 4+ lines at a desktop width, WARN)
 //   spacing    section-gaps also WARNs a band whose padding inside differs from the space outside its edge
 //   also       hero-fill is read at every sweep width too (768x1024 is the tablet width); a width the browser cannot
@@ -4901,6 +4902,16 @@ function lib(itemContext) {
     return n >= 3;
   }
   // an outline too faint to count as a box's look (a hairline in 8% ink) still draws the box's edge
+  // a button on a gradient band: its nearest ground (the first box behind it with a fill or a picture) is drawn as a
+  // gradient (the gradient tool's .ts-gradient, or a gradient background): judged against the band's pixels round it
+  function onBand(el) {
+    for (let a = el.parentElement; a && a !== document.documentElement; a = a.parentElement) {
+      const c = CS(a), img = c.backgroundImage || 'none';
+      if (a.classList.contains('ts-gradient') || /gradient\(/.test(img) && !lineImage(c)) return true;
+      if (img !== 'none' || rgba(c.backgroundColor).a > 0.5) return false;
+    }
+    return false;
+  }
   function faintBox(c) {
     let n = 0;
     for (const s of ['Top', 'Right', 'Bottom', 'Left']) if (parseFloat(c['border' + s + 'Width']) >= 1 && !/none|hidden/.test(c['border' + s + 'Style']) && rgba(c['border' + s + 'Color']).a >= 0.05) n++;
@@ -5741,7 +5752,7 @@ function lib(itemContext) {
       }
       looks.push(el);
       const href = real && el.getAttribute('href') != null ? (() => { try { return new URL(el.getAttribute('href'), location.href).href; } catch { return null; } })() : null;
-      out.buttons.push(Object.assign({ id: idOf(el), sel: sel(el), rect: R(r), triptychPrimary: el.matches('.hero--triptych .hero__cta .btn--primary') && (Math.abs(r.height-64)<1 || Math.abs(r.height-56)<1), fixed: inFixed(el), href, nav: real && !!(inFixed(el) || inChrome(el)), faint: faintBox(CS(el)) }, L, { mock: mock || !real }));
+      out.buttons.push(Object.assign({ id: idOf(el), sel: sel(el), rect: R(r), triptychPrimary: el.matches('.hero--triptych .hero__cta .btn--primary') && (Math.abs(r.height-64)<1 || Math.abs(r.height-56)<1), fixed: inFixed(el), href, nav: real && !!(inFixed(el) || inChrome(el)), faint: faintBox(CS(el)), band: real && !mock && onBand(el) }, L, { mock: mock || !real }));
       if (real && !mock) buttonExtras(el, r, out);
     }
   }
@@ -9582,7 +9593,7 @@ const FIX = {
   'fade-cut': 'fit the mock\'s rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased',
   'photo-weight': 'give each photograph srcset and sizes (an 800px and a 1600px file), or a smaller file',
   'copy-length': 'cut the heading to one short line (2 to 12 words) and move the rest into the text under it',
-  'button-contrast': 'give the button a fill that stands at least 1.5:1 off what is around it, or an outline in the ink',
+  'button-contrast': 'give the button a fill that stands at least 1.5:1 off what is around it (3:1 on a gradient band: the pair the gradient tool writes, --gradient-action), or an outline in the ink',
   'photo-repeat': 'show each photograph once',
   'same-object': 'give each section its own kind of visual: the world, the crew, the product in use, its parts, a diagram, a type moment; the object whole in three sections at most',
   'progress-bar': 'show the figure in words or as a number ("2 of 5 done"), not as a bar that fills',
@@ -10744,8 +10755,23 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
           await helper.eval(`window.__h.use("btn", ${JSON.stringify(shots[k])})`);
           const strips = bf.flatMap((b) => { const q = b.rect; return [{ left: q.left - 10, top: q.top - 10, width: q.width + 20, height: 9 }, { left: q.left - 10, top: q.top + q.height + 1, width: q.width + 20, height: 9 }, { left: q.left - 10, top: q.top, width: 9, height: q.height }, { left: q.left + q.width + 1, top: q.top, width: 9, height: q.height }].map((rect) => ({ rect, holes: [] })); });
           const gl = (await safe('button-contrast', () => helper.eval(`window.__h.ground("btn", ${JSON.stringify(strips)})`))) || [];
+          // on a gradient band the fill holds against the band's own pixels: each side's worst tenth, as the gradient
+          // tool's text zone is measured pixel by pixel, at the 3:1 a control's shape needs (r8: the show gradient's dark
+          // field took the page's inverse action, a near-black button on a near-black band)
+          const rgbOf = (f) => ({ r: parseInt(f.slice(1, 3), 16), g: parseInt(f.slice(3, 5), 16), b: parseInt(f.slice(5, 7), 16), a: 1 });
+          const bandItems = bf.flatMap((b, i) => b.band ? strips.slice(i * 4, i * 4 + 4).map((st) => ({ rect: st.rect, color: rgbOf(b.fill), i })) : []);
+          const bandStats = bandItems.length ? (await safe('button-contrast', () => helper.eval(`window.__h.stats("btn", ${JSON.stringify(bandItems.map(({ rect, color }) => ({ rect, color })))})`))) || [] : [];
           bf.forEach((b, i) => {
             btnSeen.add(b.id);
+            if (b.band) {
+              const ps = bandStats.filter((x, j) => x && bandItems[j].i === i).map((x) => x.p10).sort((p, q) => p - q);
+              if (ps.length >= 3) {
+                const kb = ps.length === 4 ? (ps[1] + ps[2]) / 2 : ps[1];
+                if (process.env.CC_DEBUG_BUSY) console.error(`  [btn band ${width} stop ${k}] ${b.fill} sides p10 ${ps.map((v) => v.toFixed(2)).join(' ')} median ${kb.toFixed(2)} "${b.text.slice(0, 30)}"`);
+                if (kb < 3) F.push({ check: 'button-contrast', sev: /\bbtn--(secondary|ghost|tertiary)\b/.test(b.sel) ? 'WARN' : 'FAIL', id: b.id, sel: b.sel, text: b.text, stop: k, rects: [b.rect], msg: `the button "${b.text.slice(0, 30)}" (${b.fill}) sits on a gradient band and stands only ${kb.toFixed(2)}:1 off the band's pixels round it at their worst tenth (needs 3:1): give it the band's own action pair (the gradient tool's --gradient-action) or an outline in the band's ink` });
+                return;
+              }
+            }
             const rgb = { r: parseInt(b.fill.slice(1, 3), 16), g: parseInt(b.fill.slice(3, 5), 16), b: parseInt(b.fill.slice(5, 7), 16) }, lb = relLum(rgb);
             const ks = gl.slice(i * 4, i * 4 + 4).filter((v) => v != null).map((lg) => (Math.max(lg, lb) + 0.05) / (Math.min(lg, lb) + 0.05)).sort((p, q) => p - q);
             if (ks.length < 4) return;
