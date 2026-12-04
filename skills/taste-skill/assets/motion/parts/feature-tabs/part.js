@@ -10,7 +10,7 @@ for (const root of document.querySelectorAll('[data-part="feature-tabs"]')) {
   frameTabs.dataset.ready = '';
   const prefix = 'folio-tabs-' + [...document.querySelectorAll('[data-part=feature-tabs]')].indexOf(root);
   // the tab list's name comes from the markup (its own aria-label or aria-labelledby, else the part's heading), never
-  // from a sample text in this script (r8: every page's tabs were named "Workshop editions")
+  // from a sample text in this script (r8: every page's tab list took the demo's name)
   if (!choices.hasAttribute('aria-label') && !choices.hasAttribute('aria-labelledby')) {
     const heading = root.querySelector('h2, h3') || root.closest('section')?.querySelector('h2');
     if (heading) { if (!heading.id) heading.id = prefix + '-title'; choices.setAttribute('aria-labelledby', heading.id); }
