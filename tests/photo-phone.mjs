@@ -1,9 +1,10 @@
 #!/usr/bin/env node
-// Photographs on a phone (#215, PR #220): photo-crop WARNs when an object-fit: cover frame shows less than 60% of its
-// file's area at a phone width (measured on the fractional content box, so exactly 60% passes), never at 1440.
-// One headless Chrome, about a minute.
+// Photographs on a phone (#215, PR #220): consistency.mjs renders at deviceScaleFactor 1, so at phone widths it reads
+// two things the 1x screenshot hides. photo-crop WARNs when an object-fit: cover frame shows less than 60% of its file's
+// area (measured on the fractional content box, so exactly 60% passes); photo-sharp WARNs when the largest file the
+// page offers for a picture (its srcset, or the <picture> source the phone gets) gives fewer than 2 file pixels per CSS
+// pixel, which a 2x or 3x phone shows soft. Neither is read at 1440. One headless Chrome, about a minute.
 //   node tests/photo-phone.mjs        (TASTE_SKILL_CHROME_PROFILE sets the Chrome profile folder)
-import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -68,8 +69,8 @@ const at = (w) => report.widths.find((x) => x.width === w);
 const hits = (w, check, name) => (at(w)?.findings || []).filter((f) => f.check === check && (f.msg || '').includes(name));
 test(at(390) && at(1440), 'both widths were checked');
 for (const w of [390, 1440]) test(!(at(w)?.errors || []).length, `${w}: the checker ran without errors (${(at(w)?.errors || []).join('; ')})`);
-const CHECKS = ['photo-crop'];
-const expect = { exact: [], half: ['photo-crop'], edge: ['photo-crop'], soft: [], sharp: [], phone: [] };
+const CHECKS = ['photo-crop', 'photo-sharp'];
+const expect = { exact: [], half: ['photo-crop', 'photo-sharp'], edge: ['photo-crop'], soft: ['photo-sharp'], sharp: [], phone: [] };
 for (const [id, checks] of Object.entries(expect)) {
   const name = Object.keys(files).find((f) => f.startsWith(id + '-') && (id !== 'phone' || f === 'phone-780.png'));
   for (const check of CHECKS) {
@@ -78,6 +79,8 @@ for (const [id, checks] of Object.entries(expect)) {
     test(hits(1440, check, id + '-').length === 0, `1440 ${id}: no ${check} on a wide screen`);
   }
 }
+const sharp = hits(390, 'photo-sharp', 'soft-')[0];
+test(sharp && /1.5 file pixels per CSS pixel/.test(sharp.msg), `390 soft: the message names 1.5 file pixels per CSS pixel (${sharp && sharp.msg})`);
 const crop = hits(390, 'photo-crop', 'half-')[0];
 test(crop && /50%/.test(crop.msg), `390 half: the message names 50% (${crop && crop.msg})`);
 
@@ -87,4 +90,4 @@ if (bad.length) {
   for (const b of bad) console.error('  ' + b);
   process.exit(1);
 }
-console.log('ok - photo-crop reads how much of a photograph a phone frame shows, at phone widths only');
+console.log('ok - photo-crop and photo-sharp read the phone crop and the sharpest file offered, at phone widths only');
