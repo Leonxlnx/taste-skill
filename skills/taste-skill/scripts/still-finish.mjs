@@ -253,8 +253,9 @@ export function measurePresence(o = {}) {
         }
       }
     }
+    // a centred reading column up to 720px (compose.md), its pictures inside it too (r8: a reading column that held a
+    // picture was told half-empty, against the text that allows it)
     const reading =
-      !media.length &&
       !section.querySelector('table,form,pre,button') &&
       section.querySelector('p,blockquote,dl') &&
       [container, ...container.querySelectorAll('article,.reading-column,.measure,blockquote,div')].some(
@@ -263,7 +264,8 @@ export function measurePresence(o = {}) {
           return (
             r.width <= 721 &&
             Math.abs((r.left + r.right) / 2 - innerWidth / 2) < 32 &&
-            words.every((word) => el.contains(word))
+            words.every((word) => el.contains(word)) &&
+            media.every((m) => el.contains(m))
           );
         }
       );

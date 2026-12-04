@@ -1159,6 +1159,14 @@ html[data-tone="dark"] .footer--dark {
   --action: var(--ground-ink); --action-ink: var(--ground-surface); --accent: var(--ground-accent);
   --line: color-mix(in oklab, var(--ground-ink) 14%, transparent); --line-strong: color-mix(in oklab, var(--ground-ink) 28%, transparent);
 }
+/* on a dark page (system.js sets <html data-tone="dark">) the lit grounds are light: the slab is the page's own ground a
+   step lighter and its button the page's own action, never a light slab and a recoloured button under a dark page
+   (r8: a sand slab and an ink button on a dark game page failed same-action) */
+html[data-tone="dark"] .footer--statement {
+  --ground-bg: color-mix(in oklab, var(--p-bg) 90%, var(--p-ink)); --ground-surface: color-mix(in oklab, var(--p-bg) 82%, var(--p-ink));
+  --ground-ink: var(--p-ink); --ground-muted: var(--p-muted); --ground-accent: var(--p-accent);
+  --action: var(--p-action); --action-ink: var(--p-action-ink);
+}
 .footer--statement .cta-type { padding-bottom: var(--s-9); margin-bottom: var(--s-8); border-bottom: 1px solid var(--line); }
 @media (max-width: 639px) { .footer--statement:not(.closing) { padding-top: var(--s-9); } }
 /* opening hours: <dl class="hours" data-tz="Europe/Berlin">, one dt (its days: "Mon to Fri", "Sat and

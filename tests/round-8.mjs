@@ -293,6 +293,34 @@ if (want('has-art')) {
   ok('--has art is planned only when the brief names the client\'s artwork, and the plan says what it means');
 }
 
+// ---------------------------------------------------------------- 7, 8, 9: the kit's parts on a loud dark page
+// r8 Moss & Ember (a loud game on a dark page): footer-statement drew a light sand slab with an ink button (same-action
+// against the page's own button); the kit's collectible card had its type lines told visual-caption; and compose.md's
+// centred reading column was told half-empty once it held a picture. One page, one checker run.
+if (want('dark-kit') && browser) {
+  const demo = fs.readFileSync(path.join(SKILL, 'assets/expressive/demo.html'), 'utf8');
+  const card = demo.slice(demo.indexOf('<article class="span-4" data-collectible>'), demo.indexOf('</article>', demo.indexOf('<article class="span-4" data-collectible>')) + 10);
+  assert.ok(card.includes('class="ex-type"'), 'the kit\'s collectible card was found');
+  const picture = (w, h, label) => `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${label}" style="display:block;max-width:100%;height:auto"><defs><linearGradient id="g${w}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2d4a3e"/><stop offset=".5" stop-color="#6f8f5a"/><stop offset="1" stop-color="#c9b37a"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#g${w})"/><circle cx="${w * .3}" cy="${h * .4}" r="${h * .2}" fill="#f4e3b0"/><path d="M0 ${h * .8} Q ${w * .5} ${h * .55} ${w} ${h * .8} V ${h} H 0 Z" fill="#1d2b25"/></svg>`;
+  const words = 'The forest floor gives way under the third lantern, and the run goes on below it, darker and quicker. Each lantern you light keeps one room of the forest open on the next run.';
+  const html = `<!doctype html><html lang="en" data-type="software" data-tone="dark" data-ground="sand" data-temper="loud"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Moss and Ember: a pixel-art roguelike game</title>
+<link rel="stylesheet" href="assets/system.css"><link rel="stylesheet" href="assets/expressive/expressive.css"><style>:root{${DARK.replace('--p-bg:#0f0f0f;', '--p-bg:#06151a;').replace('--p-action:#ffffff;--p-action-ink:#0f0f0f;', '--p-action:#ffc24a;--p-action-ink:#111111;')}--font-display:system-ui,sans-serif;--font-text:system-ui,sans-serif}
+.reading-column{max-width:680px;margin-inline:auto}.side-column{max-width:600px}</style></head><body><main>
+<section class="hero"><div class="wrap"><h1>A roguelike under the forest floor</h1><p class="t-lead">${words}</p><div class="btn-row"><a class="btn btn--primary" href="#buy">Buy on Steam</a></div></div></section>
+<section class="section" id="relics"><div class="wrap"><div class="section-head"><h2>Six of the forty relics</h2><p>Each relic changes one rule of the run. You keep the ones you find.</p></div><div class="grid">${card}</div></div></section>
+<section class="section" id="story"><div class="wrap"><div class="reading-column"><h2>Why the lanterns go out</h2><p>${words}</p><figure style="margin:24px 0">${picture(680, 383, 'The sunken forest with one lantern lit')}</figure><p>${words}</p></div></div></section>
+<section class="section" id="aside"><div class="wrap"><div class="side-column"><h2>The makers</h2><p>${words}</p><figure style="margin:24px 0">${picture(600, 338, 'Three makers at a campfire')}</figure></div></div></section>
+<section class="section closing footer--statement" data-family="closing-action" id="buy"><div class="wrap"><div class="closing__cta close--type"><h2>Four lanterns are out. You have twenty minutes.</h2><a class="btn btn--primary" href="#buy">Buy on Steam</a></div></div></section>
+</main></body></html>`;
+  const f = await consistency('dark-kit', html);
+  const of = (check, id) => f.filter((x) => x.check === check && (!id || (x.sel || '').includes(id)));
+  assert.deepEqual(of('same-action').filter((x) => x.sev === 'FAIL').map((x) => x.msg), [], 'footer-statement on a dark page keeps the page\'s button');
+  assert.deepEqual(of('visual-caption').map((x) => x.msg), [], 'the collectible card\'s own lines are no captions');
+  assert.deepEqual(of('half-empty', '#story').map((x) => x.msg), [], 'a centred reading column with its picture is not half-empty');
+  assert.ok(of('half-empty', '#aside').some((x) => x.sev === 'FAIL'), 'a narrow column at one side is still half-empty: ' + JSON.stringify(of('half-empty')));
+  ok('on a dark page: footer-statement keeps the page\'s action, the collectible card is no caption, a centred reading column holds its picture');
+}
+
 if (browser) {
   // the kit link first, alone (a non-recursive rmdir removes a junction, never what it points at), then the scratch
   try { fs.rmdirSync(path.join(TMP, 'assets')); } catch { try { fs.unlinkSync(path.join(TMP, 'assets')); } catch { /* gone */ } }

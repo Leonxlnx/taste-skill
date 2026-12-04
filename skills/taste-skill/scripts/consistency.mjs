@@ -824,7 +824,10 @@ function visualProbe(o) {
     const figure = b.el.closest('figure, [data-ui], .app-frame, [role=img]');
     return !!figure?.querySelector('img,svg,canvas,video,.panel__screen') && !/\b(?:reviews?|testimonials?|prices?|customers?|awards?)\b/i.test(b.text);
   }
-  const exempt = b => sampleInside(b) || window.lyRules.fact(b.el) === true || /^h[1-6]$/.test(b.tag) || b.el.closest('a,button,nav,summary,label,header,footer,blockquote,q,[role=heading],[role=button],[role=tab]') || PRICE.test(b.text) || CREDIT.test(b.text);
+  // the kit's collectible card (expressive.css [data-collectible]): its type, set, stats and flavour lines are the card's
+  // own parts, set under its art by design, never a caption (r8: six relics told visual-caption for "Weapon", "Shield")
+  const cardPart = b => !!b.el.closest('[data-collectible] :is(.ex-type, .ex-set, .ex-stats, .ex-flavour, .ex-name)');
+  const exempt = b => cardPart(b) || sampleInside(b) || window.lyRules.fact(b.el) === true || /^h[1-6]$/.test(b.tag) || b.el.closest('a,button,nav,summary,label,header,footer,blockquote,q,[role=heading],[role=button],[role=tab]') || PRICE.test(b.text) || CREDIT.test(b.text);
   const xo = (a, b) => Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left));
   const add = (kind, sev, b, c, note, gap) => out.captions.push({ kind, sev, text: b.text.slice(0, 90), sel: sel(b.el), visual: sel(c.el), what: what(c), note, fs: Math.round(b.fs), rows: b.rows, gap: gap == null ? null : Math.max(0, Math.round(gap)), doc: doc(b.r), vdoc: doc(c.r) });
   // a figcaption counts whenever its figure holds a visual (a markup fault: told at the first width only)
