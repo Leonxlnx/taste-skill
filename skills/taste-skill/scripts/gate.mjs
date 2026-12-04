@@ -83,6 +83,8 @@
   page that changed since the close (the page or a file it loads) reopens the build for that one round
   (build.done.json back to build.json); a run on the unchanged page stays GATE: OFF. The hook reopens it too, but never after --done (the user's word), never
   for a close idle over 24 hours, and never in a session other than the one the build held.
+  A manual run prints a line as each long check starts and ends, and every 30 s while one runs (gate: [<s> s] ...):
+  a full run takes 2-4 minutes on a CPU Chrome, so an agent's shell sees it alive; the hook prints none.
   The last line of a manual run is exactly one of:
     GATE: PASS | GATE: FAIL <n> (round <k> of <max>) | GATE: OPEN <n> (rounds used up) | GATE: QUICK <n> (...)
     | GATE: DONE (<the user's words>), after --done
@@ -984,7 +986,7 @@ async function browserChecks(target, proj, opts, gateDir) {
     } catch { /* copy lint reports missing notes */ }
     const argv = [target, ...(askIds.length ? ['--ask-ids',askIds.join(',')] : []), ...(products ? ['--products', products] : []), '--quick', '--widths', widths, '--json', '--profile', prof, '--out', out, ...root,
       ...(opts.kind ? ['--page', opts.kind] : []), ...(opts.category ? ['--category', opts.category] : []), ...(opts.primary ? ['--primary', opts.primary] : [])];
-    const r = await run(path.join(here, 'consistency.mjs'), argv, proj, 420000, exactProfile ? [] : [prof]);
+    const r = await step(`consistency.mjs at ${widths} and the 320 pass`, 'about 1-3 minutes', () => run(path.join(here, 'consistency.mjs'), argv, proj, 420000, exactProfile ? [] : [prof]));
     rmProfile(prof); res.seconds.consistency = Math.round((Date.now() - t) / 1000);
     const rep = parseJson(r.out) || readJson(path.join(out, 'report.json'), null);
     if (r.timedOut) res.crashed.push('consistency.mjs timed out');
@@ -1003,7 +1005,7 @@ async function browserChecks(target, proj, opts, gateDir) {
   // check.mjs: every finding fails
   if (left() > 60000) {
     const prof = freshProfile('layout'), t = Date.now();
-    const r = await run(path.join(SKILL, 'assets', 'layout', 'check.mjs'), ['--url', target, '--profile', prof, '--sizes', sizes, '--json', ...root], proj, 300000, exactProfile ? [] : [prof]);
+    const r = await step(`the layout check at ${sizes}`, 'about 10-60 s', () => run(path.join(SKILL, 'assets', 'layout', 'check.mjs'), ['--url', target, '--profile', prof, '--sizes', sizes, '--json', ...root], proj, 300000, exactProfile ? [] : [prof]));
     rmProfile(prof); res.seconds.layout = Math.round((Date.now() - t) / 1000);
     const rep = parseJson(r.out);
     if (r.timedOut) res.crashed.push('check.mjs timed out');
@@ -1239,6 +1241,16 @@ if (HOOK) {
 }
 
 const print = HOOK ? () => {} : (...a) => console.log(...a);
+// progress for the agent's shell: a line as each long step starts and ends (and every 30 s while it runs), with the
+// seconds since the start, written at once: a shell that sees nothing for two minutes may move the command to the
+// background. Never in hook mode: its stdout is its JSON alone
+const progress = HOOK ? () => {} : s => { const l = `gate: [${Math.round((Date.now() - T0) / 1000)} s] ${s}\n`; try { fs.writeSync(1, l); } catch { process.stdout.write(l); } };
+async function step(what, about, fn) {
+  const t = Date.now(), secs = () => Math.round((Date.now() - t) / 1000);
+  progress(`${what}${about ? ` (${about})` : ''} ...`);
+  const beat = HOOK ? null : setInterval(() => progress(`${what}: still running (${secs()} s)`), 30000);
+  try { return await fn(); } finally { clearInterval(beat); progress(`${what}: done in ${secs()} s`); }
+}
 const HOW = `${GATE} --start <page.html> (a framework build: --start http://localhost:<port>/ with its dev server running, or --start dist/index.html --root dist after a build), then ${GATE}`;
 const P = findPage(projDir, marker);
 let html = '', setup = null;
@@ -1314,13 +1326,13 @@ else if (state.fp === FP && state.found && Array.isArray(state.found.crashed) &&
   if (HOOK && state.errorTold === FP && !(state.found.fails || []).length) allow('the checks crashed on this unchanged page and the agent was told; stop allowed');
   found = state.found; reused = true;
 } else {
-  print(`gate: checking ${relPage}${kind ? ` (${kind})` : ''}; this takes a few minutes on a CPU Chrome`);
+  progress(`checking ${relPage}${kind ? ` (${kind})` : ''}: about 2-4 minutes on a CPU Chrome, 9.5 at most; keep this command in the foreground until its GATE: line`);
   try {
     const rendered = path.join(gateDir, 'consistency', 'rendered.html'), none = { fails: [], warns: [], crashed: [] };
     const stat = [...await safely('static', () => staticChecks(P.file, html, projDir, files), [], true), ...await safely('photo-credit', () => creditChecks(P.file, html), [])];
     const b = await safely('browser', () => browserChecks(target, projDir, opts, gateDir), { ...none, seconds: {} }, true);
-    const c = await safely('copy', () => copyChecks(P, kind, html, rendered), none, true);
-    const mo = await safely('motion', () => motionChecks(P, kind, html, rendered), none, true);
+    const c = await step('copy-lint', '', () => safely('copy', () => copyChecks(P, kind, html, rendered), none, true));
+    const mo = await step('motion-lint', '', () => safely('motion', () => motionChecks(P, kind, html, rendered), none, true));
     let renderedHtml = ''; if (!HAS_COPY.test(html) || fs.existsSync(path.join(dot,'plan.json'))) try { renderedHtml = fs.readFileSync(rendered, 'utf8'); } catch { /* none */ }
     const dd = await safely('deal-drift', () => dealDrift(renderedHtml || html, dot, kind, html ? relPage : null, b.frame, html), { fails: [], warns: [] });
     const pp = await safely('photo-product', () => productChecks(html || renderedHtml, dot), []);

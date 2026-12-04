@@ -234,7 +234,10 @@ world within the limits of `expressive.md`, each naming its source.
 
    **Look at the screenshots before the gate,** section by section, at both widths: is each
    section's form the one its content asks for; does every picture show what its heading says;
-   where is the page empty or cramped? Fix that first; then the gate (`gate.md`). Fix what it lists and run it again until its last line is `GATE: PASS`
+   where is the page empty or cramped? Fix that first; then the gate (`gate.md`). A gate run takes 2 to 4 minutes (9.5 at most) and prints a
+   `gate: [<s> s]` line as each check starts and ends: run it in the foreground with your shell's longest
+   timeout (Claude Code's Bash tool: `timeout: 600000`), never in the background, and wait for its `GATE:` line;
+   a run your shell moved to the background anyway is read to that line, never started twice. Fix what it lists and run it again until its last line is `GATE: PASS`
    or `GATE: OPEN`, three rounds at most (in Claude Code it also runs when you finish). Between
    rounds use `consistency.mjs index.html --quick --widths 1440,390` for the part you changed, not the full
    run. Before the last round run `node <skill>/scripts/perf.mjs index.html --profile <dir>` and
@@ -255,7 +258,7 @@ world within the limits of `expressive.md`, each naming its source.
    (`craft-checklist.json`). Under **Changed** of that round in `.taste-skill/polish.md`, write
    one line per visual you change: its id and what reads cheaper, in numbers (tones, shadows,
    share of the frame, rows, line weights), the signature section first. Change the page, run
-   `inspect.mjs --round` again, look at the new crops, then the gate. It wants two rounds at
+   `inspect.mjs --round` again (on a page unchanged since the last round it adds no round and says so), look at the new crops, then the gate. It wants two rounds at
    least and a change listed before the last; a larger edit after the last round asks for one
    more. The polish step is never a round and cannot be waived.
 

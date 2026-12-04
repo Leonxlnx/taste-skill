@@ -30,7 +30,8 @@
 
   --round also appends a round to .taste-skill/polish.md (made when missing): the time, the page's fingerprint (the
   gate's own: gate.mjs --fingerprint), the sheets and crops, and an empty **Changed** list for the builder to fill in
-  after looking. .taste-skill/polish.json keeps a line snapshot of the page's own files (kit copies left out) for the
+  after looking. A page whose fingerprint is the last round's is not a new round: --round says so, renders nothing,
+  writes nothing and exits 1. .taste-skill/polish.json keeps a line snapshot of the page's own files (kit copies left out) for the
   gate's polish-stale test, and the round's sheets are copied to <out>/round-<n>/ so rounds can be compared. The gate
   reads the record once every other check passes (gate.mjs, the polish step): polish-missing (no round), polish-once
   (one round; no round before the last lists a change; or the page did not change after a round that lists one),
@@ -40,7 +41,7 @@
   One headless Chrome (WebGL on the CPU) over a pipe, a fresh profile under --profile (or the temp folder) removed when
   it closes (scripts/lib/browser.mjs); a file is served on 127.0.0.1 as shoot.mjs serves it (scripts/lib/serve.mjs),
   and so are the sheets, from --out; every file is written through scripts/lib/files.mjs (never through a link).
-  Exit 0 when written, 1 on an error.
+  Exit 0 when written, 1 on an error or a --round of the page unchanged since the last round (nothing written).
 */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -164,6 +165,13 @@ export function appendRound(dot, r) {
   return n;
 }
 
+// the last round when the page is the one it looked at (the same fingerprint): --round then adds no round
+export function sameAsLastRound(dot, fp) {
+  if (!fp) return null;
+  const R = readPolish(path.join(dot, POLISH_FILE)).rounds, last = R[R.length - 1];
+  return last && last.fp === fp ? last : null;
+}
+
 // the gate's polish step: null (no record needed: nothing to say), { note } (passes, with a line to print), or a FAIL
 // { check, where, msg, fix, key }. o: { dot, fp (the page's fingerprint now), current() (its snapshot now), run (the
 // inspect command), open (the files to open), record (polish.md as the builder names it) }
@@ -228,6 +236,14 @@ async function main() {
   const dot = path.join(projDir, '.taste-skill');
   const outArg = opt('out', null);
   const out = path.resolve(outArg || path.join(dot, 'inspect'));
+  // a round of the page as it was at the last round is no new round: said before anything is rendered or removed
+  const same = ROUND && fpr ? sameAsLastRound(dot, fpr.fp) : null;
+  if (same) {
+    const rel = (f) => slash(path.relative(process.cwd(), f)) || f;
+    console.log(`inspect: the page has not changed since round ${same.n} (fingerprint ${fpr.fp}): this is not a new round, and ${rel(path.join(dot, POLISH_FILE))} is left as it is.`);
+    console.log(`next: change the visuals you looked at (write under **Changed** of round ${same.n} what you change for which visual), rebuild, then run inspect.mjs --round again. Round ${same.n}'s sheets are in ${rel(path.join(out, `round-${same.n}`))}; inspect.mjs without --round looks again without a round.`);
+    return 1;
+  }
   ensureDir(out);
   for (const f of fs.readdirSync(out)) if (/^([dm]\d{2,}\.png|visuals-\d+\.jpg|sections-\d+\.jpg|inspect\.(md|json)|_sheet-[\w-]+\.html)$/.test(f)) fs.rmSync(path.join(out, f), { force: true });
   const tmp = path.join(out, '_tmp'); fs.rmSync(tmp, { recursive: true, force: true }); ensureDir(tmp);

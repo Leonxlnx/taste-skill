@@ -4,10 +4,11 @@
 //     a toolbar, ten rows, one selected row in the accent), a blurry raster (a 160x96 file drawn at 640x384) and a fine
 //     svg (gradients, a filter, two stroke widths, small parts, filling its frame): the hints say what is measured for
 //     each; the sheets, the crops, inspect.md and inspect.json exist; one run takes under 60 seconds;
-//  2. --round appends rounds to .taste-skill/polish.md with the gate's own fingerprint and an empty Changed list;
+//  2. --round appends rounds to .taste-skill/polish.md with the gate's own fingerprint and an empty Changed list; on the
+//     page unchanged since the last round it adds none, renders nothing and says so;
 //  3. the gate (the real gate.mjs with stand-in checkers that pass, in a scratch skill folder) FAILs polish-missing,
 //     polish-once and polish-stale and clears each, both ways: no round; one round; Changed empty before the last;
-//     a Changed list but the page the same at the next round; a page changed after the last round by a new section
+//     a Changed list but the page the same at the next round (part 4, a record written by hand); a page changed after the last round by a new section
 //     (stale) and by one word (not stale); the polish step is never a round; a hook stop blocks once, then lets go;
 //  4. the stale test's thresholds on snapshots (no browser).
 //   node tests/inspect.mjs        (scratch in $TASTE_SKILL_TMP when set, else the OS temp folder; Chrome profile in
@@ -174,15 +175,14 @@ fill(1, 'D1, the camera: three tones per face, a lens highlight and a contact sh
 r = gate();
 check(/^GATE: FAIL 1 \(polish-once/.test(r.last), `one round with its Changed filled in: still polish-once (${r.last})`, r.out);
 r = inspect(['--round']);
-check(/^## Round 2, /m.test(polish()), '--round appends round 2', polish());
-r = gate();
-check(/^GATE: FAIL 1 \(polish-once/.test(r.last) && /the page at round 2 is the same/.test(r.out), `round 1 lists a change but the page is the same at round 2: polish-once (${r.last})`, r.out);
-// the change, made: the camera gets a gradient; written under round 2 (made after it), then a third look
+check(r.code === 1 && /the page has not changed since round 1 \(fingerprint [0-9a-f]{16}\): this is not a new round/.test(r.out) && !/^## Round 2, /m.test(polish()) && !fs.existsSync(path.join(OUT, 'round-2')) && fs.existsSync(path.join(OUT, 'visuals-1440.jpg')),
+  '--round on the page unchanged since round 1: not a new round, the record and the sheets left as they are, and it says so', r.out);
+// the change, made: the camera gets a gradient; then the second look
 fs.writeFileSync(page, fs.readFileSync(page, 'utf8').replace('<rect x="20" y="40" width="160" height="90" rx="8" fill="#7d8a96"/>', '<defs><linearGradient id="cam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9b4be"/><stop offset="1" stop-color="#55616c"/></linearGradient></defs><rect x="20" y="40" width="160" height="90" rx="8" fill="url(#cam)"/>'));
-fill(2, 'D1, the camera: the body takes a top-lit gradient from #a9b4be to #55616c');
 r = inspect(['--round']);
+check(r.code === 0 && /^## Round 2, /m.test(polish()), '--round on the changed page appends round 2', polish());
 r = gate();
-check(r.code === 0 && r.last === 'GATE: PASS' && fs.existsSync(dot('build.done.json')), `three rounds, changes listed and made, the last round of this page: PASS (${r.last})`, r.out);
+check(r.code === 0 && r.last === 'GATE: PASS' && fs.existsSync(dot('build.done.json')), `two rounds, a change listed and made, the last round of this page: PASS (${r.last})`, r.out);
 check(!state().round, `  no round was spent on the polish step (round ${state().round})`);
 J = JSON.parse(fs.readFileSync(path.join(OUT, 'inspect.json'), 'utf8'));
 const cam = J.views[0].visuals.find((x) => x.sel.includes('#crude'));
@@ -191,7 +191,7 @@ check(cam && cam.svg.grads === 1 && /gradient on 1 shape/.test(cam.hints.join(' 
 // one word after the last round: small, no new round needed
 fs.writeFileSync(page, PAGE('', 'The thermal camera').replace('<rect x="20" y="40" width="160" height="90" rx="8" fill="#7d8a96"/>', '<defs><linearGradient id="cam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9b4be"/><stop offset="1" stop-color="#55616c"/></linearGradient></defs><rect x="20" y="40" width="160" height="90" rx="8" fill="url(#cam)"/>'));
 r = gate();
-check(r.last === 'GATE: PASS' && /changed a little after polish round 3 \(\d+ of \d+ own lines, the same sections\)/.test(r.out), `one word changed after the last round: not stale, PASS (${r.last})`, r.out);
+check(r.last === 'GATE: PASS' && /changed a little after polish round 2 \(\d+ of \d+ own lines, the same sections\)/.test(r.out), `one word changed after the last round: not stale, PASS (${r.last})`, r.out);
 // a new section after the last round: stale, then one more round clears it
 fs.writeFileSync(page, fs.readFileSync(page, 'utf8').replace('</main>', '<section id="faq"><div class="wrap"><h2>Questions</h2><p>How long does the battery last? Six hours.</p></div></section>\n</main>'));
 r = gate();
@@ -200,10 +200,10 @@ r = gate();
 check(/^GATE: FAIL 1 \(polish-stale/.test(r.last), `  and again on the unchanged page and record (${r.last})`, r.out);
 r = inspect(['--round']);
 r = gate();
-check(r.last === 'GATE: PASS' && /^## Round 4, /m.test(polish()), `one more round of the changed page clears it (${r.last})`, r.out);
+check(r.last === 'GATE: PASS' && /^## Round 3, /m.test(polish()), `one more round of the changed page clears it (${r.last})`, r.out);
 
 // ---------------------------------------------------------------- 4. the stale test's thresholds, without a browser
-const { polishVerdict, snapshotOf, changeBetween, appendRound, readPolish } = await import(pathToFileURL(path.join(SRC, 'scripts', 'inspect.mjs')).href);
+const { polishVerdict, snapshotOf, changeBetween, appendRound, readPolish, sameAsLastRound } = await import(pathToFileURL(path.join(SRC, 'scripts', 'inspect.mjs')).href);
 {
   const d = path.join(TMP, 'unit'), dd = path.join(d, '.taste-skill'); fs.mkdirSync(dd, { recursive: true });
   const f = path.join(d, 'index.html');
@@ -227,6 +227,16 @@ const { polishVerdict, snapshotOf, changeBetween, appendRound, readPolish } = aw
   x = v('cccccccccccccccc');
   check(x && x.check === 'polish-stale' && /a new order/.test(x.msg), `the same sections in a new order: polish-stale (${x && x.msg})`);
   check(changeBetween({ lines: { a: 'x y z' } }, { lines: { a: 'z y x' } }).changed === 0, 'a moved line is not a change');
+  // two rounds of the same page with a change listed (a record from before the refusal, or one written by hand): the
+  // gate still names it; --round itself now refuses such a round (sameAsLastRound)
+  const e = path.join(TMP, 'unit-same', '.taste-skill'); fs.mkdirSync(e, { recursive: true });
+  appendRound(e, { at: 'x', fp: 'dddddddddddddddd', page: 'index.html', sheets: [], crops: [], notes: '', snapshot: s0 });
+  fs.appendFileSync(path.join(e, 'polish.md'), '- D1, the camera: three tones per face and a contact shadow\n');
+  appendRound(e, { at: 'y', fp: 'dddddddddddddddd', page: 'index.html', sheets: [], crops: [], notes: '', snapshot: s0 });
+  x = polishVerdict({ dot: e, fp: 'dddddddddddddddd', current: () => s0, run: 'inspect', open: [] });
+  check(x && x.check === 'polish-once' && /the page at round 2 is the same/.test(x.msg), `round 1 lists a change but the page is the same at round 2: polish-once (${x && x.msg})`);
+  const same = typeof sameAsLastRound === 'function' ? sameAsLastRound : () => 'missing';
+  check(same(e, 'dddddddddddddddd')?.n === 2 && same(e, 'eeeeeeeeeeeeeeee') === null && same(e, null) === null, 'sameAsLastRound: the last round when the fingerprint is its own, else null');
 }
 
 if (!process.env.INSPECT_TEST_KEEP) { try { fs.rmSync(TMP, { recursive: true, force: true }); } catch { /* a profile still held: left in the temp folder */ } } else console.log('kept: ' + TMP);

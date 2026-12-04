@@ -28,7 +28,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -62,7 +62,7 @@ fs.writeFileSync(GATE, gateSrc);
 fs.cpSync(path.join(SCRIPTS, 'lib'), path.join(SKILL, 'scripts', 'lib'), { recursive: true });
 fs.copyFileSync(path.join(SCRIPTS, 'inspect.mjs'), path.join(SKILL, 'scripts', 'inspect.mjs'));
 fs.copyFileSync(path.join(SCRIPTS, 'craft-checks.mjs'), path.join(SKILL, 'scripts', 'craft-checks.mjs'));   // inspect.mjs reads its frame share
-const STUB = "import fs from 'node:fs';\nconst s = JSON.parse(fs.readFileSync(process.env.GATE_STUB, 'utf8'));\n";
+const STUB = "import fs from 'node:fs';\nconst s = JSON.parse(fs.readFileSync(process.env.GATE_STUB, 'utf8'));\nif (s.sleep) await new Promise((r) => setTimeout(r, s.sleep));\n";
 fs.writeFileSync(path.join(SKILL, 'scripts', 'consistency.mjs'), STUB +
   "if (s.consistency === 'crash') { console.error('Error: a stand-in crash'); process.exit(2); }\n" +
   "if (s.consistency === 'die') process.exit(1);\n" +
@@ -491,6 +491,12 @@ for (const whole of [false, true]) {
   round('D1, the keyboard: three tones on each key and a contact shadow under the case');
   r = gate(dir, [], { env });
   check(/^GATE: FAIL 1 \(polish-once/.test(r.last), `one round: polish-once (${r.last})`, r.out);
+  // inspect.mjs --round on the page unchanged since round 1: no new round, said plainly, before any browser (CHROME_PATH
+  // is node itself, so a run that went on to render would fail at once, never start Chrome)
+  const ir = spawnSync(process.execPath, [path.join(SKILL, 'scripts', 'inspect.mjs'), 'index.html', '--round'], { cwd: dir, encoding: 'utf8', timeout: 120000, env: { ...process.env, TASTE_SKILL_TMP: TMP, CHROME_PATH: process.execPath, CHROME: '' } });
+  const io = (ir.stdout || '') + (ir.stderr || '');
+  check(ir.status === 1 && /the page has not changed since round 1 \(fingerprint [0-9a-f]{16}\): this is not a new round/.test(io) && (fs.readFileSync(path.join(dir, '.taste-skill', 'polish.md'), 'utf8').match(/^## Round /gm) || []).length === 1 && !has(dir, 'inspect'),
+    'inspect.mjs --round on the page unchanged since round 1: not a new round, nothing rendered or written, and it says so', io);
   touch(dir, 2); round();
   r = gate(dir, [], { env });
   check(r.last === 'GATE: PASS' && has(dir, 'build.done.json') && state(dir).round === 1, `two rounds, a change listed and made: PASS, still round 1 (${r.last})`, r.out);
@@ -539,6 +545,29 @@ for (const whole of [false, true]) {
   fs.writeFileSync(path.join(dir, 'index.html'), fs.readFileSync(path.join(dir, 'index.html'), 'utf8').replace('<section id="board">', '<section id="board" data-own="frame sizes" data-signature>'));
   r = gate(dir, [], { env });
   check(r.last === 'GATE: PASS', `  named in the notes and marked on the page: PASS (${r.last})`, r.out);
+}
+
+// ---------------------------------------------------------------- 14. progress lines while the checks run
+{
+  const dir = project('none', 'Frame sizes', 'Frame');
+  gate(dir, ['--start', 'index.html']);
+  fs.writeFileSync(path.join(dir, 'stub.json'), JSON.stringify({ consistency: 'ok', sleep: 3000 }));
+  const t0 = Date.now(), lines = [];
+  const code = await new Promise(res => {
+    const c = spawn(process.execPath, [GATE], { cwd: dir, env: { ...process.env, GATE_STUB: path.join(dir, 'stub.json'), TASTE_SKILL_TMP: TMP, TASTE_SKILL_GATE_HANDOFF: '' }, stdio: ['ignore', 'pipe', 'pipe'] });
+    let buf = '';
+    c.stdout.on('data', x => { buf += x; const p = buf.split('\n'); buf = p.pop(); for (const l of p) lines.push({ l, at: Date.now() - t0 }); });
+    c.on('close', k => { if (buf) lines.push({ l: buf, at: Date.now() - t0 }); res(k); });
+  });
+  const at = re => (lines.find(x => re.test(x.l)) || {}).at, all = lines.map(x => `${x.at} ms ${x.l}`).join('\n');
+  const s = at(/^gate: \[\d+ s\] consistency\.mjs at 1440,390 .*\.\.\.$/), e = at(/^gate: \[\d+ s\] consistency\.mjs .*: done in \d+ s$/);
+  check(s !== undefined && e - s >= 2500, `a manual run says when consistency.mjs starts (read at ${s} ms, while it runs) and when it ends (${e} ms)`, all);
+  check(at(/^gate: \[\d+ s\] the layout check at .*: done in/) !== undefined && at(/^gate: \[\d+ s\] copy-lint: done in/) !== undefined && lines[lines.length - 1].l === 'GATE: PASS' && code === 0,
+    `  the layout check and copy-lint too, and GATE: PASS is still the last line (exit ${code})`, all);
+  const hd = project('none', 'Frame sizes', 'Frame');
+  gate(hd, ['--start', 'index.html']);
+  const h = gate(hd, [], { hook: 'claude' });
+  check(h.code === 0 && !/gate: \[\d+ s\]/.test(h.out), '  a hook run prints no progress line: its stdout is its JSON alone', h.out);
 }
 
 try { fs.rmSync(TMP, { recursive: true, force: true }); } catch { /* a profile still held: left in the temp folder */ }
