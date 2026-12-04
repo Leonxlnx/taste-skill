@@ -10418,6 +10418,7 @@ function groupSame(F) {
 }
 const ORDER = ['assets', 'builder-words', 'footer-thin', 'heading-pair', 'shader-lint', 'gl-fallback', 'empty-visual', 'hero-fill', 'flush', 'placeholder', 'sample-label', 'caption', 'credit-wall', 'nav', 'nav-covers', 'spill', 'off-viewport', 'fold-card', 'hover-spill', 'overlap-text', 'row-gap', 'cut-text', 'fold-cut', 'marquee', 'scroll-linked', 'scroll-reveal', 'pinned', 'loop-pause', 'reduced-motion', 'webgl', 'no-visual', 'text-only', 'card-visual', 'hidden-visual', 'card-family', 'card-layout', 'nesting', 'effect-repeat', 'ui-fit', 'ui-centre', 'dark-ground', 'button-styles', 'button-shape', 'same-action', 'button-picture', 'cta', 'pricing-tiers', 'copy-headline', 'copy-fact', 'copy-headings', 'copy-buttons', 'copy-actions', 'heading-scale', 'stagger', 'top-stagger', 'off-grid', 'col-edge', 'right-edge', 'centre-axis', 'tilt', 'contrast', 'text-contrast', 'body-size', 'busy-ground', 'section-gaps', 'proximity', 'hole', 'links', 'forms', 'photo-upscale', 'photo-stretch', 'photo-tall', 'photo-crop', 'photo-sharp', 'photo-set', 'photo-credit', 'nav-family', 'nav-labels', 'link-styles', 'heading-align', 'label-centre', 'fake-button', 'stranded-action', 'orphan', 'unit-break', 'tab-wrap', 'effects-fit', 'fade-cut', 'photo-weight', 'copy-length', 'progress-bar', 'photo-repeat', 'button-contrast', 'photo-print', 'grounds', 'split-align', 'fact-agree', 'fold-action', 'action-count', 'hover', 'product-shown', 'same-object', 'font-load'];
 ORDER.push('half-empty','view-thin','picture-sparse','headline-narrow','accent-wide','arrow-links','rule-heavy');
+ORDER.push('flat-drawing','no-shadow','one-weight','small-in-frame','opaque-borders','no-scale-contrast','use-unstyled');
 ORDER.splice(ORDER.indexOf('reduced-motion') + 1, 0, 'hidden-content');
 ORDER.splice(ORDER.indexOf('hover') + 1, 0, 'hover-shift', 'entrance-heavy', 'reveal-heavy');
 ORDER.splice(ORDER.indexOf('overlap-text') + 1, 0, 'collide', 'tap-size');
@@ -10443,6 +10444,7 @@ const sameFault = (f, L) => {
   return false;
 };
 import { checkFinish, excessActionCopies, lopsidedNav } from './still-finish.mjs';
+import { checkCraft } from './craft-checks.mjs';
 async function runWidth(cdp, helper, { w: width, h }, first) {
   const height = h || HEIGHTS[width] || (width < 700 ? 844 : 900);
   const mobile = width < 700;
@@ -10514,6 +10516,9 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
     PG = await safe('page', () => tab.eval('window.__cc.pageInfo(' + JSON.stringify(String(opt('ask-ids','')).split(',').filter(Boolean)) + ')', 60000));
     const finish = await safe('still finish', () => checkFinish(tab, width, visualMod.decodePng));
     if (finish) later.push(...finish);
+    // the crude kinds of references/craft.md (craft-checks.mjs): WARNs at 1440
+    const craft = await safe('craft', () => checkCraft(tab, width));
+    if (craft) later.push(...craft);
     if (PG) {
       // heading-scale: the h1 largest, every h2 one size, every h3 one size below the h2; display type inside a dealt
       // moment's section (letters-assemble, liquid-type, a statement) or the kit's big scene (light-flood's statement) is

@@ -51,6 +51,7 @@ import { startChrome, CPU_GL } from './lib/browser.mjs';
 import { serveFolder, pageRoot } from './lib/serve.mjs';
 import { writeFile, ensureDir, copyFile } from './lib/files.mjs';
 import { runNode } from './lib/proc.mjs';
+import { FRAME_SHARE } from './craft-checks.mjs';
 
 const SELF = fileURLToPath(import.meta.url);
 const HERE = path.dirname(SELF);
@@ -866,7 +867,7 @@ function hintLines(v, sameHand) {
     else {
       const m = p.box, big = Math.max(m.t, m.b, m.l, m.r), side = big === m.t ? 'above' : big === m.b ? 'below' : big === m.l ? 'left of' : 'right of';
       const e = p.edgeBars || {}, bars = [e.t && `a ${e.t}px bar along the top`, e.b && `a ${e.b}px bar along the bottom`, e.l && `a ${e.l}px bar on the left`, e.r && `a ${e.r}px bar on the right`].filter(Boolean);
-      L.push(`Drawn content spans ${pct(p.spanW)} of the frame's width and ${pct(p.spanH)} of its height (${pct(p.boxShare)} of its area); ink on ${pct(p.ink)} of the frame; empty margin ${m.t}px above, ${m.r}px right, ${m.b}px below, ${m.l}px left of it in a ${p.frameCss.w}×${p.frameCss.h}px frame${bars.length ? ` (inside ${bars.join(' and ')})` : ''}${big > 0.2 * Math.min(p.frameCss.w, p.frameCss.h) ? `; the widest, ${big}px ${side} the content` : ''}${p.bars.rows || p.bars.cols ? '; bars, borders and rules are not counted as content' : ''}.`);
+      L.push(`Drawn content spans ${pct(p.spanW)} of the frame's width and ${pct(p.spanH)} of its height (${pct(p.boxShare)} of its area); ink on ${pct(p.ink)} of the frame; empty margin ${m.t}px above, ${m.r}px right, ${m.b}px below, ${m.l}px left of it in a ${p.frameCss.w}×${p.frameCss.h}px frame${bars.length ? ` (inside ${bars.join(' and ')})` : ''}${big > 0.2 * Math.min(p.frameCss.w, p.frameCss.h) ? `; the widest, ${big}px ${side} the content` : ''}${p.bars.rows || p.bars.cols ? '; bars, borders and rules are not counted as content' : ''}.${p.boxShare < FRAME_SHARE ? ` Under ${Math.round(FRAME_SHARE * 100)}% of its frame: the share the gate's small-in-frame (a drawing) and view-thin (a view) WARN at.` : ''}`);
     }
   }
   if (v.svg) {

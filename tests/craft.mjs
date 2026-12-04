@@ -1,16 +1,18 @@
 // The calibration gallery of references/craft.md (assets/craft). Run with Node 22 or newer:
 //   node tests/craft.mjs [--profile <chrome profile dir>] [--no-browser]
-// CHROME_PATH may point to a Chromium installation. One headless Chrome, its own profile, closed by its PID.
+// CHROME_PATH may point to a Chromium installation. One headless Chrome (scripts/lib/browser.mjs: over a pipe, a fresh
+// profile under --profile removed when it closes); the pages are served on 127.0.0.1 by scripts/lib/serve.mjs.
 //
 // It checks, for every pair file and for the gallery:
 //   1. the file names at least three moves, and every move it names exists in references/craft.md (the bold names);
 //   2. no file under assets/craft refers to a network URL;
 //   3. no binary file is in assets/craft, and nothing there is above 50 KB unless it is HTML text;
 //   4. in headless Chrome at 1440 wide the page loads with no console error and no horizontal overflow, and both
-//      halves of every pair have a drawn size (a stage that collapsed to nothing is a broken pair).
+//      halves of every pair have a drawn size (a stage that collapsed to nothing is a broken pair);
+//   5. the crude checks (scripts/craft-checks.mjs) are quiet on every finished half and catch at least 70% of the crude
+//      halves (the table is printed), and each fires on its crude section of a fixture and not on its finished one.
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, unlinkSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, extname, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -70,52 +72,87 @@ for (const f of files) {
 }
 console.log(`craft: ${pairs.length} pairs, ${used.size} of ${known.size} moves used, ${words} words in craft.md, ${files.length} files, no network reference`);
 
-/* ---------------------------------------------------------------- 4. headless Chrome at 1440 */
+/* ---------------------------------------------------------------- 4. headless Chrome at 1440, 5. the crude checks */
 if (opt('no-browser')) { console.log('craft: browser checks skipped (--no-browser)'); process.exit(0); }
-const chrome = [process.env.CHROME_PATH, 'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
-  process.env.LOCALAPPDATA && join(process.env.LOCALAPPDATA, 'Google/Chrome/Application/chrome.exe'), '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-  '/usr/bin/google-chrome', '/usr/bin/chromium'].find((p) => p && existsSync(p));
-assert(chrome, 'Set CHROME_PATH to a Chromium executable');
+// the fixture: for each crude check a crude section and a finished one (the pairs teach the same in full)
+const lines = (n, w) => Array.from({ length: n }, (_, i) => `<line x1="20" y1="${10 + i * 11}" x2="380" y2="${10 + i * 11}" stroke="#333" stroke-width="${typeof w === 'function' ? w(i) : w}"/>`).join('');
+const blob = '<path d="M120 90 Q200 40 280 90 L290 210 Q200 250 110 210 Z"';
+const FIXTURE = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Crude checks</title><style>
+body { margin: 0; font: 16px/1.4 Arial, sans-serif; background: #fafafa; color: #1d1d1f; }
+section { padding: 40px; } h2 { margin: 0 0 12px; font-size: 28px; } svg { display: block; }
+.row { border-bottom: 1px solid #dddddd; padding: 6px 0; } .row.soft { border-bottom-color: rgb(0 0 0 / .12); }
+.win { width: 640px; background: #fff; }
+.ic .body { fill: #e4572e; }
+</style></head><body><main>
+<section id="flat"><svg width="400" height="300" viewBox="0 0 400 300"><rect width="400" height="300" fill="#ececea"/>${blob} fill="#9a9a9a"/><circle cx="200" cy="140" r="40" fill="#555"/><rect x="150" y="215" width="100" height="18" fill="#333"/></svg></section>
+<section id="flat-ok"><svg width="400" height="300" viewBox="0 0 400 300"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9c9c9"/><stop offset="1" stop-color="#6b6b6b"/></linearGradient><filter id="f1" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur stdDeviation="6"/></filter></defs><rect width="400" height="300" fill="#ececea"/><ellipse cx="200" cy="240" rx="110" ry="14" fill="#000" opacity=".3" filter="url(#f1)"/>${blob} fill="url(#g1)"/><circle cx="200" cy="140" r="40" fill="#555"/></svg></section>
+<section id="shadowless"><svg width="400" height="300" viewBox="0 0 400 300"><rect width="400" height="300" fill="#ececea"/><defs><linearGradient id="g2"><stop offset="0" stop-color="#bbb"/><stop offset="1" stop-color="#777"/></linearGradient></defs>${blob} fill="url(#g2)"/></svg></section>
+<section id="shadowed"><svg width="400" height="300" viewBox="0 0 400 300"><rect width="400" height="300" fill="#ececea"/><defs><linearGradient id="g3"><stop offset="0" stop-color="#bbb"/><stop offset="1" stop-color="#777"/></linearGradient><filter id="f3" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="5"/></filter></defs><ellipse cx="200" cy="232" rx="100" ry="10" fill="#000" opacity=".35" filter="url(#f3)"/>${blob} fill="url(#g3)"/></svg></section>
+<section id="one-weight"><svg width="400" height="300" viewBox="0 0 400 300">${lines(25, 2)}</svg></section>
+<section id="weights"><svg width="400" height="300" viewBox="0 0 400 300">${lines(25, (i) => (i % 5 === 0 ? 3 : i % 2 ? 1 : 0.5))}</svg></section>
+<section id="small"><svg width="600" height="400" viewBox="0 0 600 400"><defs><linearGradient id="g4"><stop offset="0" stop-color="#bbb"/><stop offset="1" stop-color="#777"/></linearGradient></defs><rect width="600" height="400" fill="#ececea"/><rect x="270" y="170" width="60" height="44" fill="url(#g4)"/><ellipse cx="300" cy="218" rx="34" ry="4" fill="#000" opacity=".3"/></svg></section>
+<section id="filled"><svg width="600" height="400" viewBox="0 0 600 400"><defs><linearGradient id="g5"><stop offset="0" stop-color="#bbb"/><stop offset="1" stop-color="#777"/></linearGradient></defs><rect width="600" height="400" fill="#ececea"/><rect x="40" y="30" width="520" height="330" fill="url(#g5)"/><ellipse cx="300" cy="364" rx="250" ry="8" fill="#000" opacity=".3"/></svg></section>
+<section id="opaque"><div class="win" data-ui>${Array.from({ length: 8 }, (_, i) => `<div class="row">POST /orders/${4100 + i} · Paid</div>`).join('')}</div></section>
+<section id="hairline"><div class="win" data-ui>${Array.from({ length: 8 }, (_, i) => `<div class="row soft">POST /orders/${4100 + i} · Paid</div>`).join('')}</div></section>
+<section id="caption" class="statement"><h2 style="font-size:30px">Tomorrow gets its own page</h2><p style="font-size:14px">Order the planner</p></section>
+<section id="statement" class="statement"><h2 style="font-size:120px;line-height:.9">Tomorrow</h2><p style="font-size:16px">Order the planner</p></section>
+<section id="use-css"><svg width="96" height="96" viewBox="0 0 24 24" class="ic"><defs><path id="ic-a" class="body" d="M4 4h16v16H4z"/></defs><use href="#ic-a"/></svg></section>
+<section id="use-attr"><svg width="96" height="96" viewBox="0 0 24 24" style="color:#e4572e"><defs><path id="ic-b" fill="currentColor" d="M4 4h16v16H4z"/></defs><use href="#ic-b"/></svg></section>
+<section id="line"><svg data-style="line" width="400" height="300" viewBox="0 0 400 300"><rect x="40" y="40" width="320" height="220" fill="none" stroke="#222" stroke-width="3"/><path d="M40 150H360M200 40V260" stroke="#222" stroke-width="1" fill="none"/></svg></section>
+<section id="logo"><a class="logo" href="#"><svg width="400" height="300" viewBox="0 0 400 300"><rect width="400" height="300" fill="#222"/><circle cx="200" cy="150" r="20" fill="#fff"/></svg></a></section>
+</main></body></html>`;
+const BOTH_WAYS = [['flat-drawing', 'flat', 'flat-ok'], ['no-shadow', 'shadowless', 'shadowed'], ['one-weight', 'one-weight', 'weights'], ['small-in-frame', 'small', 'filled'],
+  ['opaque-borders', 'opaque', 'hairline'], ['no-scale-contrast', 'caption', 'statement'], ['use-unstyled', 'use-css', 'use-attr']];
+
+// the skill's own server and browser (scripts/lib): the kit's assets folder on 127.0.0.1, Chrome over a pipe with a fresh
+// profile under --profile (or the temp folder) that is removed when it closes
+const lib = (f) => import(pathToFileURL(join(skill, 'scripts', f)).href);
+const { startChrome, CPU_GL } = await lib('lib/browser.mjs');
+const { serveFolder } = await lib('lib/serve.mjs');
+const { measureCraft, FRAME_SHARE, CRAFT } = await lib('craft-checks.mjs');
 const given = opt('profile');
-const profile = given && given !== true ? given : join(process.env.TASTE_SKILL_TMP || tmpdir(), 'taste-skill-craft-' + process.pid);
-mkdirSync(profile, { recursive: true });
-try { unlinkSync(join(profile, 'DevToolsActivePort')); } catch { /* a fresh profile */ }
-// headless, CPU WebGL, as scripts/shoot.mjs starts it
-const child = spawn(chrome, ['--headless=new', `--user-data-dir=${profile}`, '--remote-debugging-port=0', '--no-first-run', '--no-default-browser-check', '--disable-extensions',
-  '--hide-scrollbars', '--mute-audio', '--disable-gpu', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--window-size=1440,900', 'about:blank'], { stdio: 'ignore' });
+const assetsDir = join(skill, 'assets');
+const scratch = mkdtempSync(join(process.env.TASTE_SKILL_TMP || tmpdir(), 'craft-'));
+const srv = await serveFolder(assetsDir, { from: 5480, to: 5499 });
+const fix = await serveFolder(scratch, { from: 5480, to: 5499 });
+const b = startChrome({ base: given && given !== true ? given : undefined, args: ['--disable-extensions', '--hide-scrollbars', '--mute-audio', ...CPU_GL, '--window-size=1440,900'] });
 const failures = [];
+const table = [];
 try {
-  let port;
-  for (let i = 0; i < 150 && !port; i++) { await sleep(100); try { port = readFileSync(join(profile, 'DevToolsActivePort'), 'utf8').split('\n')[0]; } catch { /* not yet */ } }
-  assert(port, 'Chrome did not start');
-  const tabs = await (await fetch(`http://127.0.0.1:${port}/json`)).json();
-  const ws = new WebSocket(tabs.find((t) => t.type === 'page').webSocketDebuggerUrl);
-  await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
-  let id = 0; const waiting = new Map(); let errors = [];
-  ws.onmessage = (e) => {
-    const m = JSON.parse(e.data);
-    if (m.id && waiting.has(m.id)) { waiting.get(m.id)(m); waiting.delete(m.id); }
+  await b.ready;
+  const { targetId } = await b.call('Target.createTarget', { url: 'about:blank' });
+  const { sessionId } = await b.call('Target.attachToTarget', { targetId, flatten: true });
+  const S = (m, p) => b.call(m, p, sessionId, 60000);
+  let errors = [];
+  b.on((m) => {
+    if (m.sessionId !== sessionId) return;
     if (m.method === 'Runtime.exceptionThrown') errors.push(m.params.exceptionDetails.text);
-    if (m.method === 'Log.entryAdded' && m.params.entry.level === 'error') errors.push(m.params.entry.text + ' ' + (m.params.entry.url || ''));
+    // a favicon the browser asks the server for is not the page's (as assets/layout/check.mjs ignores it)
+    if (m.method === 'Log.entryAdded' && m.params.entry.level === 'error' && !/favicon\.ico/.test(m.params.entry.url || '')) errors.push(m.params.entry.text + ' ' + (m.params.entry.url || ''));
     if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') errors.push(m.params.args.map((x) => x.value).join(' '));
-  };
-  const send = (method, params = {}) => new Promise((res) => { const i = ++id; waiting.set(i, res); ws.send(JSON.stringify({ id: i, method, params })); });
-  await send('Page.enable'); await send('Runtime.enable'); await send('Log.enable');
-  await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
-  for (const rel of ['index.html', ...pairs.map((f) => 'pairs/' + f)]) {
+  });
+  const ev = async (expression) => { const r = await S('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text); return r.result.value; };
+  const open = async (url, rel) => {
     errors = [];
-    await send('Page.navigate', { url: pathToFileURL(join(craftDir, rel)).href });
+    await S('Page.navigate', { url });
     // wait for the page and its stylesheet instead of a fixed pause: a slow machine otherwise reads the tokens too early
     for (let i = 0; i < 50; i++) {
       await sleep(200);
-      const ready = (await send('Runtime.evaluate', { expression: `document.readyState === 'complete' && location.pathname.endsWith(${JSON.stringify('/' + rel)}) && document.styleSheets.length > 0`, returnByValue: true })).result?.result?.value;
-      if (ready) break;
+      if (await ev(`document.readyState === 'complete' && location.pathname.endsWith(${JSON.stringify('/' + rel)}) && document.styleSheets.length > 0`)) break;
     }
     await sleep(300);
+  };
+  await S('Page.enable'); await S('Runtime.enable'); await S('Log.enable');
+  await S('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+  // the pairs' product views are marked as a builder marks one on a page, so the checks know them as views
+  const MARK_VIEWS = `document.querySelectorAll('[data-pair=product-window] .stage > [role=img], [data-pair=phone-app] .stage > [role=img]').forEach((e) => e.setAttribute('data-ui-still', ''))`;
+  const crude = (o) => `(${measureCraft.toString()})(${JSON.stringify({ frameShare: FRAME_SHARE, ...CRAFT, ...o })})`;
+  for (const rel of ['index.html', ...pairs.map((f) => 'pairs/' + f)]) {
+    await open(srv.url(join(craftDir, rel)), rel.split('/').pop());
     const probe = `(() => { const d = document.documentElement; const stages = [...document.querySelectorAll('.pair .stage')].map((s) => { const r = s.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; });
       const wide = [...document.querySelectorAll('.pair .stage')].filter((s) => s.getBoundingClientRect().right > d.clientWidth + 1).length;
       return JSON.stringify({ ready: document.readyState, sw: d.scrollWidth, cw: d.clientWidth, stages, wide, tokens: getComputedStyle(d).getPropertyValue('--p-ink').trim() }); })()`;
-    const r = JSON.parse((await send('Runtime.evaluate', { expression: probe, returnByValue: true })).result.result.value);
+    const r = JSON.parse(await ev(probe));
     const bad = [];
     if (errors.length) bad.push('console errors: ' + errors.slice(0, 3).join(' | '));
     if (r.sw > r.cw + 1) bad.push(`horizontal overflow: the page is ${r.sw}px wide in a ${r.cw}px window`);
@@ -124,14 +161,41 @@ try {
     if (!r.stages.length || r.stages.length % 2) bad.push(`expected a crude and a finished stage for each pair, found ${r.stages.length}`);
     const flat = r.stages.filter(([w, h]) => w < 300 || h < 150);
     if (flat.length) bad.push(`${flat.length} stage(s) drawn smaller than 300 x 150: ${JSON.stringify(flat)}`);
+    // 5. the crude checks of scripts/craft-checks.mjs on both halves: quiet on the finished half
+    if (rel.startsWith('pairs/')) {
+      await ev(MARK_VIEWS);
+      const found = await ev(crude({ scopes: 'figure.crude .stage, figure.finished .stage', typeAll: true }));
+      const halves = await ev(`[...document.querySelectorAll('figure.crude .stage, figure.finished .stage')].map((s) => s.closest('figure').className)`);
+      const of = (h) => [...new Set(found.filter((f) => halves[f.scope] === h).map((f) => f.check))];
+      const row = { pair: rel.slice(6, -5), crude: of('crude'), finished: of('finished') };
+      table.push(row);
+      if (row.finished.length) bad.push(`the crude checks fire on the finished half: ${row.finished.join(', ')}`);
+    }
     console.log(`${bad.length ? 'FAIL' : 'ok  '} ${rel}  ${r.sw}px wide, ${r.stages.length / 2} pair(s)${bad.length ? '\n     ' + bad.join('\n     ') : ''}`);
     if (bad.length) failures.push(rel);
   }
-  ws.close();
+  console.log('\ncraft checks on the pairs (crude half | finished half):');
+  for (const t of table) console.log(`  ${t.pair.padEnd(16)} ${(t.crude.join(', ') || '-').padEnd(44)} | ${t.finished.join(', ') || '-'}`);
+  const caught = table.filter((t) => t.crude.length).length;
+  console.log(`  ${caught} of ${table.length} crude halves caught, ${table.filter((t) => t.finished.length).length} finished halves told`);
+  if (caught < Math.ceil(table.length * 0.7)) failures.push(`the crude checks catch ${caught} of ${table.length} crude halves; at least 70% expected`);
+
+  // both ways on a fixture: each check fires on its crude section and is quiet on its finished one
+  writeFileSync(join(scratch, 'fixture.html'), FIXTURE);
+  await open(fix.url(join(scratch, 'fixture.html')), 'fixture.html');
+  const got = await ev(crude({}));
+  const ids = await ev(`[...document.querySelectorAll('main > section')].map((s) => s.id)`);
+  const at = (id) => got.filter((f) => ids[f.scope] === id).map((f) => f.check);
+  for (const [check, bad, good] of BOTH_WAYS) {
+    const fired = at(bad).includes(check), quiet = !at(good).includes(check);
+    console.log(`${fired && quiet ? 'ok  ' : 'FAIL'} ${check}: fires on #${bad}${fired ? '' : ' (it did not)'}, quiet on #${good}${quiet ? '' : ' (it fired: ' + got.filter((f) => ids[f.scope] === good && f.check === check).map((f) => f.msg).join(' | ') + ')'}`);
+    if (!fired || !quiet) failures.push('fixture ' + check);
+  }
+  for (const id of ['line', 'logo']) if (at(id).length) { console.log(`FAIL #${id} is exempt and was told: ${at(id).join(', ')}`); failures.push('fixture exempt ' + id); } else console.log(`ok   #${id}: exempt, nothing told`);
 } finally {
-  child.kill();
-  await sleep(400);
-  if (!(given && given !== true)) { try { rmSync(profile, { recursive: true, force: true }); } catch { /* Chrome may still hold a lock */ } }
+  await b.close();
+  await srv.close(); await fix.close();
+  try { rmSync(scratch, { recursive: true, force: true }); } catch { /* left in the temp folder */ }
 }
-assert.equal(failures.length, 0, `craft: ${failures.length} page(s) failed in the browser: ${failures.join(', ')}`);
-console.log('craft: all pages load at 1440 with no console error and no horizontal overflow');
+assert.equal(failures.length, 0, `craft: ${failures.length} failure(s): ${failures.join(', ')}`);
+console.log('craft: all pages load at 1440 with no console error and no horizontal overflow; the crude checks are quiet on every finished half and fire both ways on the fixture');

@@ -1,3 +1,5 @@
+import { FRAME_SHARE } from './craft-checks.mjs';
+
 export function lopsidedNav(left, right) {
   const near = Math.min(Math.abs(left), Math.abs(right));
   const far = Math.max(Math.abs(left), Math.abs(right));
@@ -94,8 +96,10 @@ export function finishWarnings(width, m, accentShare) {
   return out;
 }
 
-// Runs inside Chrome. Text ranges measure the ink even in a full-width paragraph.
-export function measurePresence() {
+// Runs inside Chrome. Text ranges measure the ink even in a full-width paragraph. o.frameShare: the share of its frame
+// a view must cover (craft-checks.mjs FRAME_SHARE: the same share small-in-frame holds a drawing to)
+export function measurePresence(o = {}) {
+  const FRAME_SHARE = o.frameShare ?? .35;
   const findings = [];
   const frames =
     '[data-ui],[data-ui-still],[data-example],.app-frame,.hero__window,.ui-win,.device,.ts-device,.d-win,.dw,[data-part="demo-loop"] .part-frame';
@@ -325,7 +329,7 @@ export function measurePresence() {
         }
         share = coverage(r, evidence);
       }
-      if ((share !== null && share < .35) || small || phoneWidth || phoneText || (screen && items.length < 6)) {
+      if ((share !== null && share < FRAME_SHARE) || small || phoneWidth || phoneText || (screen && items.length < 6)) {
         const measured =
           Math.round(r.width) +
           ' × ' +
@@ -351,7 +355,7 @@ export function measurePresence() {
 export async function checkFinish(tab, width, decodePng) {
   if (width !== 1440 && width !== 390) return [];
   const m = await tab.eval('(' + measureFinish.toString() + ')()');
-  const presence = await tab.eval('(' + measurePresence.toString() + ')()');
+  const presence = await tab.eval('(' + measurePresence.toString() + ')(' + JSON.stringify({ frameShare: FRAME_SHARE }) + ')');
   if (!m) return presence;
   let matches = 0, pixels = 0;
   if (m.accent && Math.max(...m.accent)-Math.min(...m.accent) >= 35) {
