@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" data-radius="soft">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Craft pair: People as one series</title>
+<!-- The kit's tokens. Everything else on this page is inline: the shell first, then the pair's own styles. -->
+<link rel="stylesheet" href="../../system.css">
+<style>
+/* ---- the page around a pair (the same in every pair file) ---- */
+body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
+.craft-page { max-width: 1360px; margin: 0 auto; padding: 40px 40px 96px; font-family: var(--font-text); }
+.craft-back, .craft-file { font-size: 14px; color: var(--p-muted, #4c4c4c); margin: 0 0 32px; }
+.craft-intro { max-width: 760px; margin-bottom: 72px; }
+.craft-intro h1 { font-size: 48px; line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 16px; }
+.craft-toc { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 24px; font-size: 14px; }
+.craft-pair { margin-bottom: 24px; }
+.craft-pair + .craft-file { margin-bottom: 96px; }
+.craft-head { max-width: 760px; margin-bottom: 28px; }
+.craft-head :is(h1, h2) { font-size: 32px; line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 8px; font-weight: 600; }
+.craft-head p { font-size: 16px; line-height: 1.5; color: var(--p-muted, #4c4c4c); margin: 0; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.pair[data-layout="stack"] { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+.pair figure { margin: 0; min-width: 0; }
+.pair .stage { position: relative; overflow: hidden; border-radius: 16px; }
+.pair .stage > svg { display: block; width: 100%; height: auto; }
+.pair figcaption { font-size: 14px; line-height: 1.45; color: var(--p-muted, #4c4c4c); margin-top: 12px; max-width: 60ch; }
+.pair figcaption b { color: var(--p-ink, #111); font-weight: 600; }
+.moves { margin-top: 36px; border-top: 1px solid color-mix(in oklab, var(--p-ink, #111) 12%, transparent); padding-top: 20px; }
+.moves h3 { font-size: 16px; font-weight: 600; margin: 0 0 14px; }
+.moves ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 32px; counter-reset: move; }
+.moves li { font-size: 14px; line-height: 1.5; color: var(--p-muted, #4c4c4c); counter-increment: move; }
+.moves li b { display: block; color: var(--p-ink, #111); font-weight: 600; }
+.moves li b::before { content: counter(move) ". "; font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) {
+  .craft-page { padding: 24px 16px 64px; }
+  .pair, .moves ol { grid-template-columns: minmax(0, 1fr); }
+  .craft-intro h1 { font-size: 34px; }
+}
+</style>
+<style>
+/* ---- this pair ---- */
+[data-pair="photo-portraits"] .stage { font-family: var(--font-text); }
+
+/* ---------- crude ---------- */
+[data-pair="photo-portraits"] .crude .stage { background: #fff; color: #1a1a1a; padding: 44px 32px 48px; text-align: center; }
+[data-pair="photo-portraits"] .ptx h3 { font-size: 24px; font-weight: 500; margin: 0 0 28px; }
+[data-pair="photo-portraits"] .ptx ul { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; gap: 96px; }
+[data-pair="photo-portraits"] .ptx img { display: block; width: 104px; height: 104px; object-fit: cover; border-radius: 50%; margin: 0 auto 12px; }
+[data-pair="photo-portraits"] .ptx li { font-size: 11px; color: #666; }
+[data-pair="photo-portraits"] .ptx li b { display: block; font-size: 14px; color: #1a1a1a; font-weight: 500; }
+
+/* ---------- finished ---------- */
+[data-pair="photo-portraits"] .finished .stage {
+  --bg: #ece7dd; --ink: #221d19; --muted: #655d54; --line: rgb(34 29 25 / .16);
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  height: 648px; background: var(--bg); color: var(--ink);
+}
+/* ONE SERIES, one tone: tools/grade.mjs --preset duotone, from the page's ink to a light sand. A dark bar, a white table
+   and a navy sleeve end in the same two inks. The filter itself is the small svg at the start of the markup. */
+[data-pair="photo-portraits"] .ts-grade { --grade-exposure: 1; filter: brightness(var(--grade-exposure)) url(#grade-duotone-221d19-d9cfbf-100000); }
+[data-pair="photo-portraits"] .pt-copy { position: absolute; left: 56px; top: 60px; width: 296px; }
+[data-pair="photo-portraits"] .pt-copy h3 { margin: 0 0 16px; font: 400 52px/.98 var(--font-display); letter-spacing: -0.03em; }
+[data-pair="photo-portraits"] .pt-copy h3 em { font-style: italic; }
+[data-pair="photo-portraits"] .pt-copy p { margin: 0; font-size: 15px; line-height: 1.5; }
+/* ONE SERIES, one frame: three frames of 264 x 352 (3 to 4) on one top line, 16 px apart */
+[data-pair="photo-portraits"] .pt-row { position: absolute; left: 400px; right: 56px; top: 60px; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, 264px); justify-content: space-between; counter-reset: p; }
+[data-pair="photo-portraits"] .pt-row figure { margin: 0; height: 352px; overflow: hidden; border-radius: 3px; background: #cfc6b6; }
+/* ONE SERIES, one scale: each picture is enlarged and placed so the working hand is about 150 px wide and sits in the
+   frame's lower half, as a head would sit on one eye line */
+[data-pair="photo-portraits"] .pt-row img { display: block; width: 100%; height: 100%; object-fit: cover; }
+[data-pair="photo-portraits"] .pt-row li { counter-increment: p; }
+[data-pair="photo-portraits"] .pt-row b { display: block; margin: 16px 0 4px; font: 400 26px/1.1 var(--font-display); letter-spacing: -0.015em; }
+[data-pair="photo-portraits"] .pt-row span { display: block; font-size: 14px; line-height: 1.45; color: var(--muted); }
+[data-pair="photo-portraits"] .pt-row dl { margin: 14px 0 0; padding-top: 10px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; font-size: 13px; }
+[data-pair="photo-portraits"] .pt-row dt { color: var(--muted); }
+[data-pair="photo-portraits"] .pt-row dd { margin: 0; font-variant-numeric: tabular-nums; }
+[data-pair="photo-portraits"] .pt-note { position: absolute; left: 56px; bottom: 56px; width: 280px; margin: 0; font-size: 13px; line-height: 1.45; color: var(--muted); padding-top: 12px; border-top: 1px solid var(--line); }
+
+@media (max-width: 900px) {
+  [data-pair="photo-portraits"] .ptx ul { gap: 20px; }
+  [data-pair="photo-portraits"] .finished .stage { height: auto; padding: 24px 16px 28px; }
+  [data-pair="photo-portraits"] .pt-copy, [data-pair="photo-portraits"] .pt-row, [data-pair="photo-portraits"] .pt-note { position: static; width: auto; }
+  [data-pair="photo-portraits"] .pt-copy h3 { font-size: 40px; }
+  /* the phone keeps the series: the same frame three times, one under the other, text beside each */
+  [data-pair="photo-portraits"] .pt-row { margin-top: 24px; grid-template-columns: 1fr; gap: 20px; }
+  [data-pair="photo-portraits"] .pt-row li { display: grid; grid-template-columns: 132px minmax(0, 1fr); column-gap: 16px; align-items: start; }
+  [data-pair="photo-portraits"] .pt-row figure { height: 176px; grid-row: span 3; }
+  [data-pair="photo-portraits"] .pt-row b { margin-top: 0; font-size: 22px; }
+  [data-pair="photo-portraits"] .pt-note { margin-top: 24px; }
+}
+</style>
+</head>
+<body>
+<main class="craft-page">
+  <p class="craft-back"><a href="../index.html">All pairs</a> · moves named as in <a href="../../../references/craft.md">references/craft.md</a></p>
+<article class="craft-pair" data-pair="photo-portraits" id="photo-portraits">
+  <header class="craft-head">
+    <h1>People as one series</h1>
+    <p>The people of a yard of workshops. The kit's library holds no faces, and a stock face must never stand for a client's own people, so the series shows hands at work. The crude version crops three unrelated photographs to small circles. The finished version gives all three one frame, one scale of hand, one tone and one line of text.</p>
+  </header>
+  <div class="pair" data-layout="stack">
+    <figure class="crude">
+      <div class="stage">
+<div class="ptx">
+  <h3>Meet the team</h3>
+  <ul>
+    <li><img src="../../photos/img/m162973523-1200.webp" width="1200" height="1600" alt="Hands at a book spine, cropped to a circle"><b>The binder</b>Bindery</li>
+    <li><img src="../../layout/img/photo-c8.jpg" width="1920" height="1277" alt="A cup, cropped to a circle"><b>The barista</b>Coffee bar</li>
+    <li><img src="../../layout/img/photo-beans-hand.jpg" width="2000" height="908" alt="An empty white table, cropped to a circle"><b>The roaster</b>Roastery</li>
+  </ul>
+</div>
+      </div>
+      <figcaption><b>As built.</b> Written for the pair in the way our builders make a team section (none of the test pages has one): three photographs cropped to 104 px circles at their centre, a name line under each, centred on white.</figcaption>
+    </figure>
+    <figure class="finished">
+      <div class="stage">
+<!-- the duotone filter from tools/grade.mjs --format defs -->
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute"><defs><filter id="grade-duotone-221d19-d9cfbf-100000" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.1526 0.5133 0.0518 0 0.1333 0.1484 0.4992 0.0504 0 0.1137 0.1384 0.4656 0.047 0 0.098 0 0 0 1 0"/></filter></defs></svg>
+
+<div class="pt-copy">
+  <h3>The hands you will <em>meet.</em></h3>
+  <p>Three of the people who work in the yard. Come by on a Saturday and all of them are in.</p>
+</div>
+
+<!-- three frames, one scale, one tone -->
+<ul class="pt-row">
+  <li><figure><img class="ts-grade" style="--grade-exposure: 1.3; object-position: 62% 30%; transform: scale(1.25); transform-origin: 60% 30%;" src="../../photos/img/m162973523-2400.webp" width="2400" height="3200" alt="A bookbinder's hands gilding the spine of a leather book"></figure>
+    <b>The binder</b><span>Binds, repairs and gilds. She will show you the tool if you ask.</span><dl><dt>In the yard</dt><dd>Tue to Sat</dd></dl></li>
+  <li><figure><img class="ts-grade" style="--grade-exposure: 1.3; object-position: 92% 100%; transform: scale(1.12); transform-origin: 90% 100%;" src="../../layout/img/photo-c8.jpg" width="1920" height="1277" alt="A hand holding a cup while milk is poured into it"></figure>
+    <b>The barista</b><span>Pours every flat white at the counter, and remembers your order.</span><dl><dt>In the yard</dt><dd>Daily from 9</dd></dl></li>
+  <li><figure><img class="ts-grade" style="--grade-exposure: .9; object-position: 80% 100%; transform: scale(1.5); transform-origin: 46% 100%;" src="../../layout/img/photo-beans-hand.jpg" width="2000" height="908" alt="A hand reaching into a heap of roasted coffee beans"></figure>
+    <b>The roaster</b><span>Sorts every batch by hand before it goes into a bag.</span><dl><dt>In the yard</dt><dd>Thu to Sat</dd></dl></li>
+</ul>
+
+<p class="pt-note">Library photographs stand in here. The yard's own portraits replace them in the same frame, at the same scale and in the same tone.</p>
+      </div>
+      <figcaption><b>Finished.</b> The same content, composed with the moves below. Photographs, adapted (duotone): Kim Sanso and two more authors, all CC0, Wikimedia Commons.</figcaption>
+    </figure>
+  </div>
+  <section class="moves" aria-label="The moves that made the difference">
+    <h3>The moves that made the difference</h3>
+    <ol>
+<li><b>One series</b> Three frames of 264 by 352 px on one top line, the working hand about 150 px wide in each and in the frame's lower half, one duotone from the page's ink. The crude half crops three unrelated pictures to circles at their centre, so one shows a sleeve, one a cup and one an empty table.</li>
+<li><b>One light across a set</b> The duotone from <code>tools/grade.mjs</code> ends a dark bar, a white table and a navy sleeve in the same two inks; exposure is set for each (up about a third of a stop for the two dark ones, down a sixth for the white one).</li>
+<li><b>Crop for the subject</b> Each picture is enlarged 1.1 to 1.5 times and placed on the hand that does the work. The subject is the person's gesture, not the table.</li>
+<li><b>Direct labels</b> Under each frame: who it is by trade, one sentence, and the days they are in, on shared baselines.</li>
+<li><b>Hairlines</b> One line of the ink at 16% divides sentence and days in each column.</li>
+<li><b>Negative space as a shape</b> The left column holds the heading at the top and one note at the bottom; the field between them is closed by the first frame.</li>
+    </ol>
+  </section>
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" data-radius="soft">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Craft pair: A photograph that proves a fact</title>
+<!-- The kit's tokens. Everything else on this page is inline: the shell first, then the pair's own styles. -->
+<link rel="stylesheet" href="../../system.css">
+<style>
+/* ---- the page around a pair (the same in every pair file) ---- */
+body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
+.craft-page { max-width: 1360px; margin: 0 auto; padding: 40px 40px 96px; font-family: var(--font-text); }
+.craft-back, .craft-file { font-size: 14px; color: var(--p-muted, #4c4c4c); margin: 0 0 32px; }
+.craft-intro { max-width: 760px; margin-bottom: 72px; }
+.craft-intro h1 { font-size: 48px; line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 16px; }
+.craft-toc { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 24px; font-size: 14px; }
+.craft-pair { margin-bottom: 24px; }
+.craft-pair + .craft-file { margin-bottom: 96px; }
+.craft-head { max-width: 760px; margin-bottom: 28px; }
+.craft-head :is(h1, h2) { font-size: 32px; line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 8px; font-weight: 600; }
+.craft-head p { font-size: 16px; line-height: 1.5; color: var(--p-muted, #4c4c4c); margin: 0; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.pair[data-layout="stack"] { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+.pair figure { margin: 0; min-width: 0; }
+.pair .stage { position: relative; overflow: hidden; border-radius: 16px; }
+.pair .stage > svg { display: block; width: 100%; height: auto; }
+.pair figcaption { font-size: 14px; line-height: 1.45; color: var(--p-muted, #4c4c4c); margin-top: 12px; max-width: 60ch; }
+.pair figcaption b { color: var(--p-ink, #111); font-weight: 600; }
+.moves { margin-top: 36px; border-top: 1px solid color-mix(in oklab, var(--p-ink, #111) 12%, transparent); padding-top: 20px; }
+.moves h3 { font-size: 16px; font-weight: 600; margin: 0 0 14px; }
+.moves ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 32px; counter-reset: move; }
+.moves li { font-size: 14px; line-height: 1.5; color: var(--p-muted, #4c4c4c); counter-increment: move; }
+.moves li b { display: block; color: var(--p-ink, #111); font-weight: 600; }
+.moves li b::before { content: counter(move) ". "; font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) {
+  .craft-page { padding: 24px 16px 64px; }
+  .pair, .moves ol { grid-template-columns: minmax(0, 1fr); }
+  .craft-intro h1 { font-size: 34px; }
+}
+</style>
+<style>
+/* ---- this pair ---- */
+[data-pair="photo-fact"] .stage { font-family: var(--font-text); }
+
+/* ---------- crude ---------- */
+[data-pair="photo-fact"] .crude .stage { background: #46583f; color: #eef0ea; padding: 36px 40px; display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 40px; align-items: start; }
+[data-pair="photo-fact"] .pfx h3 { font-size: 16px; font-weight: 500; margin: 0 0 4px; }
+[data-pair="photo-fact"] .pfx > p { font-size: 12px; margin: 0 0 16px; color: #c9d0c2; }
+[data-pair="photo-fact"] .pfx ul { list-style: none; margin: 0; padding: 0; max-width: 520px; }
+[data-pair="photo-fact"] .pfx li { display: flex; justify-content: space-between; font-size: 12px; padding: 7px 10px; background: #f4f5f1; color: #222; margin-bottom: 4px; }
+[data-pair="photo-fact"] .pfx-pic { display: block; width: 250px; height: 170px; object-fit: cover; border-radius: 6px; }
+
+/* ---------- finished ---------- */
+[data-pair="photo-fact"] .finished .stage {
+  --bg: #ece8e0; --ink: #1b1a17; --muted: #625d54; --line: rgb(27 26 23 / .15); --paper: #f6f3ec; --accent: #f2c230;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  height: 720px; background: var(--bg); color: var(--ink);
+}
+/* ONE PICTURE CARRIES IT: 872 x 720, cut by the frame on three sides */
+[data-pair="photo-fact"] .pf-pic { position: absolute; left: 408px; top: 0; width: 872px; height: 720px; margin: 0; overflow: hidden; }
+/* CROP FOR THE SUBJECT: the subject is the road with its two poles, so the crop starts 300 px into the picture and
+   drops the cliff's upper left; both poles and the bend stay in. */
+[data-pair="photo-fact"] .pf-pic img { position: absolute; left: -300px; top: 0; max-width: none; width: 1315px; height: 720px; }
+/* SCRIM ONLY WHERE NEEDED: none over the picture; each label carries its own soft shadow instead */
+/* THE PICTURE PROVES A FACT: a ring on the thing, one hairline, the fact at its end */
+[data-pair="photo-fact"] .pf-tag { position: absolute; margin: 0; z-index: 2; font-size: 15px; line-height: 1.3; color: #fff; font-weight: 600; white-space: nowrap; text-shadow: 0 1px 10px rgb(0 0 0 / .55); }
+[data-pair="photo-fact"] .pf-tag small { display: block; font-size: 14px; font-weight: 400; color: rgb(255 255 255 / .86); }
+[data-pair="photo-fact"] .pf-tag::before { content: ""; position: absolute; width: 13px; height: 13px; border-radius: 50%; border: 2px solid var(--accent); box-shadow: 0 0 0 3px rgb(0 0 0 / .25); }
+[data-pair="photo-fact"] .pf-tag::after { content: ""; position: absolute; background: rgb(255 255 255 / .85); }
+[data-pair="photo-fact"] .pf-up { padding-left: 14px; }
+[data-pair="photo-fact"] .pf-up::before { left: -8px; top: calc(100% + var(--len) + 8px); }
+[data-pair="photo-fact"] .pf-up::after { left: 0; top: 3px; width: 1px; height: calc(100% + var(--len) + 5px); }
+[data-pair="photo-fact"] .pf-side { padding-left: calc(var(--len) + 22px); }
+[data-pair="photo-fact"] .pf-side::before { left: -8px; top: 2px; }
+[data-pair="photo-fact"] .pf-side::after { left: 9px; top: 10px; width: calc(var(--len) + 3px); height: 1px; }
+/* the words */
+[data-pair="photo-fact"] .pf-copy { position: absolute; left: 56px; top: 64px; width: 312px; }
+[data-pair="photo-fact"] .pf-copy small { display: block; font-size: 14px; color: var(--muted); margin-bottom: 16px; }
+[data-pair="photo-fact"] .pf-copy h3 { margin: 0 0 18px; font: 400 58px/.96 var(--font-display); letter-spacing: -0.03em; }
+[data-pair="photo-fact"] .pf-copy h3 em { font-style: italic; }
+[data-pair="photo-fact"] .pf-copy p { margin: 0; font-size: 15px; line-height: 1.5; }
+[data-pair="photo-fact"] .pf-facts { position: absolute; left: 56px; bottom: 56px; width: 312px; margin: 0; font-size: 14px; }
+[data-pair="photo-fact"] .pf-facts div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); }
+[data-pair="photo-fact"] .pf-facts dt { color: var(--muted); }
+[data-pair="photo-fact"] .pf-facts dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 900px) {
+  [data-pair="photo-fact"] .crude .stage { grid-template-columns: minmax(0, 1fr); padding: 24px 16px; }
+  [data-pair="photo-fact"] .finished .stage { height: auto; display: flex; flex-direction: column; padding-bottom: 24px; }
+  [data-pair="photo-fact"] .pf-copy, [data-pair="photo-fact"] .pf-facts { position: static; width: auto; margin: 24px 16px 0; }
+  [data-pair="photo-fact"] .pf-copy h3 { font-size: 42px; }
+  /* THE PHONE CROP: 4 to 5 on the nearer pole and the wheel tracks; the labels move with their things */
+  [data-pair="photo-fact"] .pf-pic { position: relative; left: auto; width: auto; height: auto; aspect-ratio: 4 / 5; }
+  [data-pair="photo-fact"] .pf-pic img { left: -330px; width: 817px; height: 100%; }
+  [data-pair="photo-fact"] .pf-tag { font-size: 14px; }
+  [data-pair="photo-fact"] .pf-tag small { font-size: 13px; }
+  /* on the phone the pole's label stands to the left of its line, in two short lines, so it stays inside the frame */
+  [data-pair="photo-fact"] .pf-t1 { left: 181px !important; top: 196px !important; --len: 30px !important; width: 150px; white-space: normal; transform: translateX(-100%); padding: 0 14px 0 0; text-align: right; }
+  [data-pair="photo-fact"] .pf-t1::before { left: auto; right: -7px; }
+  [data-pair="photo-fact"] .pf-t1::after { left: auto; right: 0; }
+  [data-pair="photo-fact"] .pf-t2 { left: 44px !important; top: 372px !important; --len: 12px !important; }
+}
+</style>
+</head>
+<body>
+<main class="craft-page">
+  <p class="craft-back"><a href="../index.html">All pairs</a> · moves named as in <a href="../../../references/craft.md">references/craft.md</a></p>
+<article class="craft-pair" data-pair="photo-fact" id="photo-fact">
+  <header class="craft-head">
+    <h1>A photograph that proves a fact</h1>
+    <p>How to reach a guesthouse at the end of a gravel road. The crude version sets the facts as a small table beside a pretty mountain that shows none of them. The finished version shows the road itself, large, and writes two of the facts onto the things in the picture that prove them.</p>
+  </header>
+  <div class="pair" data-layout="stack">
+    <figure class="crude">
+      <div class="stage">
+<div class="pfx">
+  <h3>Getting to Hvilft</h3>
+  <p>The guesthouse is at the end of the valley road. Open from 15 May to 20 September.</p>
+  <ul>
+    <li><span>From Ísafjörður</span><span>46 km</span></li>
+    <li><span>Driving time</span><span>1 h 10 min</span></li>
+    <li><span>Gravel road</span><span>last 6 km</span></li>
+    <li><span>Road open</span><span>15 May to 20 Sept</span></li>
+  </ul>
+</div>
+<img class="pfx-pic" src="../../layout/img/photo-465.jpg" width="2400" height="1589" alt="A dark peak in cloud">
+      </div>
+      <figcaption><b>As built.</b> The opening-hours section of a bar test page (round 3), rebuilt at its sizes with this place's content: a coloured band, a 16 px title, a table in 12 px and a photograph of 250 px that could stand beside any text about the north.</figcaption>
+    </figure>
+    <figure class="finished">
+      <div class="stage">
+<!-- the proof: the road you will drive -->
+<figure class="pf-pic"><img src="../../photos/img/m108358720-2400.webp" width="2400" height="1314" alt="Gravel road cut into a mossy slope, yellow poles along its edge, cloud above"></figure>
+
+<!-- two facts, written onto the things that prove them -->
+<p class="pf-tag pf-up pf-t1" style="left: 932px; top: 352px; --len: 96px;">Yellow poles mark the edge<small>In fog, drive from one to the next.</small></p>
+<p class="pf-tag pf-side pf-t2" style="left: 700px; top: 622px; --len: 56px;">Gravel from here<small>6 km, second gear, 30 km/h</small></p>
+
+<div class="pf-copy">
+  <small>Getting here</small>
+  <h3>The last six kilometres are <em>gravel.</em></h3>
+  <p>Any car manages it in summer if you take your time. Fill up in Þingeyri; there is no station after it.</p>
+</div>
+
+<dl class="pf-facts">
+  <div><dt>From Ísafjörður</dt><dd>46 km, 1 h 10 min</dd></div>
+  <div><dt>Gravel</dt><dd>the last 6 km</dd></div>
+  <div><dt>Road open</dt><dd>15 May to 20 Sept</dd></div>
+  <div><dt>Last fuel</dt><dd>Þingeyri, 31 km before</dd></div>
+</dl>
+      </div>
+      <figcaption><b>Finished.</b> The same content, composed with the moves below. Photograph: Barry Marsh, Public Domain Mark 1.0. Crude half: Paula Vermeulen, Unsplash License.</figcaption>
+    </figure>
+  </div>
+  <section class="moves" aria-label="The moves that made the difference">
+    <h3>The moves that made the difference</h3>
+    <ol>
+<li><b>The picture proves a fact</b> The page says the road is gravel and marked by poles, and the picture shows that road. The crude half sets a mountain in cloud beside the table; swap it for any other and nothing changes.</li>
+<li><b>Leaders to the part</b> Two facts are written onto the picture: a ring on the pole and on the wheel track, one hairline each, the fact at its end. The table repeats them with the rest.</li>
+<li><b>One picture carries it</b> 872 by 720 px, cut by the frame on three sides. The crude photograph is 250 by 170 px.</li>
+<li><b>Crop for the subject</b> The crop starts 300 px into the picture, so the road, its bend and both poles stay and the cliff's upper left goes.</li>
+<li><b>Scrim only where needed</b> No veil at all. The two labels are white with a soft shadow of their own and sit on the dark hill and the grey road.</li>
+<li><b>Hairlines</b> Four facts on lines of the ink at 15%, names left, values right in tabular numerals.</li>
+    </ol>
+  </section>
+</article>
+</main>
+</body>
+</html>

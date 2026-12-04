@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en" data-radius="soft">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Craft pair: A set of photographs as one group</title>
+<!-- The kit's tokens. Everything else on this page is inline: the shell first, then the pair's own styles. -->
+<link rel="stylesheet" href="../../system.css">
+<style>
+/* ---- the page around a pair (the same in every pair file) ---- */
+body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
+.craft-page { max-width: 1360px; margin: 0 auto; padding: 40px 40px 96px; font-family: var(--font-text); }
+.craft-back, .craft-file { font-size: 14px; color: var(--p-muted, #4c4c4c); margin: 0 0 32px; }
+.craft-intro { max-width: 760px; margin-bottom: 72px; }
+.craft-intro h1 { font-size: 48px; line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 16px; }
+.craft-toc { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 24px; font-size: 14px; }
+.craft-pair { margin-bottom: 24px; }
+.craft-pair + .craft-file { margin-bottom: 96px; }
+.craft-head { max-width: 760px; margin-bottom: 28px; }
+.craft-head :is(h1, h2) { font-size: 32px; line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 8px; font-weight: 600; }
+.craft-head p { font-size: 16px; line-height: 1.5; color: var(--p-muted, #4c4c4c); margin: 0; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.pair[data-layout="stack"] { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+.pair figure { margin: 0; min-width: 0; }
+.pair .stage { position: relative; overflow: hidden; border-radius: 16px; }
+.pair .stage > svg { display: block; width: 100%; height: auto; }
+.pair figcaption { font-size: 14px; line-height: 1.45; color: var(--p-muted, #4c4c4c); margin-top: 12px; max-width: 60ch; }
+.pair figcaption b { color: var(--p-ink, #111); font-weight: 600; }
+.moves { margin-top: 36px; border-top: 1px solid color-mix(in oklab, var(--p-ink, #111) 12%, transparent); padding-top: 20px; }
+.moves h3 { font-size: 16px; font-weight: 600; margin: 0 0 14px; }
+.moves ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 32px; counter-reset: move; }
+.moves li { font-size: 14px; line-height: 1.5; color: var(--p-muted, #4c4c4c); counter-increment: move; }
+.moves li b { display: block; color: var(--p-ink, #111); font-weight: 600; }
+.moves li b::before { content: counter(move) ". "; font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) {
+  .craft-page { padding: 24px 16px 64px; }
+  .pair, .moves ol { grid-template-columns: minmax(0, 1fr); }
+  .craft-intro h1 { font-size: 34px; }
+}
+</style>
+<style>
+/* ---- this pair ---- */
+[data-pair="photo-set"] .stage { font-family: var(--font-text); }
+
+/* ---------- crude ---------- */
+[data-pair="photo-set"] .crude .stage { background: #fff; color: #1a1a1a; padding: 40px 32px 44px; }
+[data-pair="photo-set"] .psx h3 { font-size: 26px; font-weight: 500; margin: 0 0 20px; }
+[data-pair="photo-set"] .psx ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+[data-pair="photo-set"] .psx img { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; border-radius: 8px; }
+[data-pair="photo-set"] .psx li { font-size: 11px; color: #666; }
+[data-pair="photo-set"] .psx li span { display: block; margin-top: 8px; }
+
+/* ---------- finished ---------- */
+[data-pair="photo-set"] .finished .stage {
+  --bg: #efe9df; --paper: #efe9df; --ink: #221c17; --muted: #6b6157; --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  height: 772px; background: var(--paper); color: var(--ink);
+}
+/* ONE LIGHT ACROSS A SET: one grade for all five, from tools/grade.mjs (--preset warm-film --strength 0.8).
+   Each picture keeps its own exposure in stops: the dark pour is lifted, the pale table brought down. */
+[data-pair="photo-set"] .ts-grade { --grade-exposure: 1; filter: brightness(var(--grade-exposure)) saturate(0.76) sepia(0.232) contrast(0.952); }
+[data-pair="photo-set"] .ps-pic { position: absolute; margin: 0; overflow: hidden; border-radius: 4px; background: #d9d0c2; }
+[data-pair="photo-set"] .ps-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* RHYTHM OF SIZES: 440 x 716, 372 x 396, 372 x 248, 308 x 206: about 5 to 2.3 to 1.5 to 1 in area.
+   Three columns share two gutters of 16 px; the right column and the small picture end on one line at 716. */
+[data-pair="photo-set"] .ps-a { left: 396px; top: 0; width: 440px; height: 716px; border-radius: 0 0 4px 4px; }   /* the large one leaves the frame at the top */
+[data-pair="photo-set"] .ps-b { left: 852px; top: 56px; width: 372px; height: 248px; }
+[data-pair="photo-set"] .ps-c { left: 852px; top: 320px; width: 372px; height: 396px; }
+[data-pair="photo-set"] .ps-d { left: 56px; top: 304px; width: 308px; height: 206px; }
+/* CROP FOR THE SUBJECT: each crop is placed on its cup, not on the picture's centre */
+[data-pair="photo-set"] .ps-a img { object-position: 50% 100%; }
+[data-pair="photo-set"] .ps-b img { object-position: 60% 40%; }
+[data-pair="photo-set"] .ps-c img { object-position: 46% 50%; transform: scale(1.18); transform-origin: 48% 45%; }
+[data-pair="photo-set"] .ps-d img { object-position: 20% 50%; }
+[data-pair="photo-set"] .ps-copy { position: absolute; left: 56px; top: 60px; width: 316px; }
+[data-pair="photo-set"] .ps-copy h3 { margin: 0 0 14px; font: 400 40px/1.04 var(--font-display); letter-spacing: -0.025em; }
+[data-pair="photo-set"] .ps-copy p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--muted); }
+/* the cut-out: a photograph on white, multiplied onto the paper, so the beans lie on the page and the arm leaves the frame */
+[data-pair="photo-set"] .ps-e { position: absolute; left: 0; bottom: 0; width: 380px; height: 246px; overflow: hidden; margin: 0; }
+[data-pair="photo-set"] .ps-e img { position: absolute; max-width: none; width: 800px; height: auto; left: -326px; bottom: 0; mix-blend-mode: multiply; }
+[data-pair="photo-set"] .ps-cap { position: absolute; font-size: 13px; color: var(--muted); margin: 0; }
+[data-pair="photo-set"] .ps-cap b { color: var(--ink); font-weight: 600; }
+
+@media (max-width: 900px) {
+  [data-pair="photo-set"] .psx ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* the phone keeps the rhythm: the large one full width, two halves, then the small one beside the cut-out */
+  [data-pair="photo-set"] .finished .stage { height: auto; padding: 24px 16px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  [data-pair="photo-set"] .ps-pic, [data-pair="photo-set"] .ps-copy, [data-pair="photo-set"] .ps-e { position: relative; left: auto; top: auto; bottom: auto; width: auto; height: auto; }
+  [data-pair="photo-set"] .ps-copy { grid-column: 1 / -1; margin-bottom: 10px; }
+  [data-pair="photo-set"] .ps-copy h3 { font-size: 32px; }
+  [data-pair="photo-set"] .ps-a { grid-column: 1 / -1; aspect-ratio: 4 / 5; border-radius: 4px; }
+  [data-pair="photo-set"] .ps-b, [data-pair="photo-set"] .ps-c { aspect-ratio: 4 / 5; }
+  [data-pair="photo-set"] .ps-d { aspect-ratio: 4 / 3; align-self: start; margin-top: 6px; }
+  [data-pair="photo-set"] .ps-e { height: 190px; margin: 0 -16px 0 0; }
+  [data-pair="photo-set"] .ps-e img { width: 520px; left: -262px; }
+  [data-pair="photo-set"] .ps-cap { display: none; }
+}
+</style>
+</head>
+<body>
+<main class="craft-page">
+  <p class="craft-back"><a href="../index.html">All pairs</a> · moves named as in <a href="../../../references/craft.md">references/craft.md</a></p>
+<article class="craft-pair" data-pair="photo-set" id="photo-set">
+  <header class="craft-head">
+    <h1>A set of photographs as one group</h1>
+    <p>A café shows what comes off its counter. The crude version puts four photographs side by side in equal boxes, each cropped at its centre and each in its own light. The finished version composes five on one grid: one large, two medium, one small and one cut-out, in one grade.</p>
+  </header>
+  <div class="pair" data-layout="stack">
+    <figure class="crude">
+      <div class="stage">
+<div class="psx">
+  <h3>What comes off our counter</h3>
+  <ul>
+    <li><img src="../../layout/img/photo-c166.jpg" width="1280" height="1920" alt="Cappuccino, cropped at the picture's centre"><span>Cappuccino</span></li>
+    <li><img src="../../layout/img/photo-c8.jpg" width="1920" height="1277" alt="Milk poured into a cup"><span>Flat white</span></li>
+    <li><img src="../../layout/img/photo-c96.jpg" width="1920" height="1278" alt="Pour-over seen from above"><span>Filter coffee</span></li>
+    <li><img src="../../layout/img/photo-c7.jpg" width="1920" height="1080" alt="Latte art in a cup on slate"><span>Latte</span></li>
+  </ul>
+</div>
+      </div>
+      <figcaption><b>As built.</b> The section "What comes out of our oven" of a café test page (round 8), rebuilt at its sizes with library photographs: equal boxes of 4 to 3 with rounded corners, every picture cropped at its centre, 11 px captions, no shared light.</figcaption>
+    </figure>
+    <figure class="finished">
+      <div class="stage">
+<div class="ps-copy">
+  <h3>Poured, brewed and weighed at the counter.</h3>
+  <p>Eighteen grams in, thirty-six out, milk from the farm in Vierlande. You can watch every cup being made from any seat in the room.</p>
+</div>
+
+<!-- the large one: the cup on the lower third, the window above it -->
+<figure class="ps-pic ps-a"><img class="ts-grade" style="--grade-exposure: .97" src="../../layout/img/photo-c166.jpg" width="1280" height="1920" alt="Cappuccino dusted with cinnamon on a pale table by the window, a croissant behind it"></figure>
+<!-- two medium ones, stacked on one edge -->
+<figure class="ps-pic ps-b"><img class="ts-grade" style="--grade-exposure: 1.19" src="../../layout/img/photo-c8.jpg" width="1920" height="1277" alt="Milk poured into a cup of latte art held in one hand"></figure>
+<figure class="ps-pic ps-c"><img class="ts-grade" style="--grade-exposure: .93" src="../../layout/img/photo-c96.jpg" width="1920" height="1278" alt="Water poured from a copper kettle into a pour-over dripper, seen from above"></figure>
+<!-- the small one -->
+<figure class="ps-pic ps-d"><img class="ts-grade" style="--grade-exposure: 1.07" src="../../layout/img/photo-c7.jpg" width="1920" height="1080" alt="Rosetta latte art in a white cup on slate"></figure>
+<!-- the cut-out -->
+<figure class="ps-e"><img src="../../layout/img/photo-beans-hand.jpg" width="2000" height="908" alt="A hand reaching for a heap of roasted coffee beans"></figure>
+
+<p class="ps-cap" style="left: 852px; top: 730px;"><b>Filter</b>, brewed by the cup</p>
+<p class="ps-cap" style="left: 396px; top: 730px;"><b>Cappuccino</b> with cinnamon, by the window</p>
+      </div>
+      <figcaption><b>Finished.</b> The same content, composed with the moves below. Photographs, adapted (one colour grade): Kim Sanso, Drew Coffman and three unnamed authors, all CC0, Wikimedia Commons.</figcaption>
+    </figure>
+  </div>
+  <section class="moves" aria-label="The moves that made the difference">
+    <h3>The moves that made the difference</h3>
+    <ol>
+<li><b>Rhythm of sizes</b> 440 by 716, 372 by 396, 372 by 248 and 308 by 206 px: about five, two, one and a half and one in area. The crude row has four boxes of one size, so nothing leads.</li>
+<li><b>One light across a set</b> One grade on all four (warm-film at 0.8 from <code>tools/grade.mjs</code>), with the exposure set for each: the dark pour lifted a quarter stop, the pale table brought down a tenth. The slate and the timber now sit in one room.</li>
+<li><b>Crop for the subject</b> Each crop is placed on its cup. The crude row crops every picture at its centre and shows the cappuccino as a blurred house front and half a croissant.</li>
+<li><b>Crop by the frame</b> The large picture leaves the frame at the top and the arm at the bottom. Three columns share two 16 px gutters and one lower line at 716 px.</li>
+<li><b>Depth by layering</b> The beans are a photograph on white, multiplied onto the paper: they lie on the page itself, in front of the grid, with their own shadow.</li>
+<li><b>Negative space as a shape</b> The text column is closed by the small picture below and the large one beside it; nothing is left over.</li>
+    </ol>
+  </section>
+</article>
+</main>
+</body>
+</html>

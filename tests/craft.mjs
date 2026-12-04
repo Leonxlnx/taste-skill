@@ -10,7 +10,13 @@
 //   4. in headless Chrome at 1440 wide the page loads with no console error and no horizontal overflow, and both
 //      halves of every pair have a drawn size (a stage that collapsed to nothing is a broken pair);
 //   5. the crude checks (scripts/craft-checks.mjs) are quiet on every finished half and catch at least 70% of the crude
-//      halves (the table is printed), and each fires on its crude section of a fixture and not on its finished one.
+//      halves of the drawn pairs (the table is printed), and each fires on its crude section of a fixture and not on
+//      its finished one;
+//   6. the photograph pairs (photo-*.html): every photograph is a file of the kit's own folders (assets/photos/img,
+//      assets/layout/img) whose licence is the Unsplash License, CC0 or public domain, with alt text and its real
+//      width and height; in Chrome every photograph loads, the photographs of the finished half cover at least a
+//      quarter of its stage (both shares are printed), and at 390 wide the pair still has
+//      no horizontal overflow.
 import assert from 'node:assert/strict';
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -40,14 +46,16 @@ for (const rel of ['index.html', ...pairs.map((f) => 'pairs/' + f)]) {
   assert.equal(said.length, 0, `${rel}: the finished half shows builder words a visitor would read: ${said.slice(0, 3).map((t) => JSON.stringify(t.slice(0, 60))).join(', ')}`);
 }
 console.log('ok - no file name or builder word in the finished half of ' + pairs.length + ' pairs and the gallery');
-assert(pairs.length >= 22, `assets/craft/pairs holds ${pairs.length} pairs; twenty-two are the minimum`);
+assert(pairs.length >= 30, `assets/craft/pairs holds ${pairs.length} pairs; thirty are the minimum`);
+const photoPairs = pairs.filter((f) => f.startsWith('photo-') && f !== 'photo-stand-in.html');
+assert(photoPairs.length >= 8, `assets/craft/pairs holds ${photoPairs.length} photograph pairs; eight are the minimum`);
 assert(existsSync(join(craftDir, 'index.html')), 'assets/craft/index.html is missing');
 
 /* ---------------------------------------------------------------- 1. the moves */
 const known = new Set([...craftMd.matchAll(/\*\*([^*\n]+?)\.\*\*/g)].map((m) => m[1].trim()));
 assert(known.size >= 30, `references/craft.md names ${known.size} moves in bold; expected thirty or more`);
 const words = craftMd.replace(/`[^`]*`/g, ' ').split(/\s+/).filter(Boolean).length;
-assert(words <= 2600, `references/craft.md has ${words} words; the limit is 2,600`);
+assert(words <= 3200, `references/craft.md has ${words} words; the limit is 3,200`);
 const movesOf = (html) => {
   const block = (html.match(/<section class="moves"[\s\S]*?<\/section>/g) || []).join('\n');
   return [...block.matchAll(/<li><b>([^<]+)<\/b>/g)].map((m) => m[1].trim());
@@ -82,6 +90,39 @@ for (const f of files) {
   assert.equal(net.length, 0, `${rel} refers to the network: ${net.slice(0, 3).join(', ')}`);
   assert(!/@import|<script\b/i.test(text), `${rel} has a script or an @import; a pair is static HTML, CSS and SVG`);
 }
+/* ---------------------------------------------------------------- 6. the photographs (static part) */
+const OPEN = /^(Unsplash License|CC0|Public Domain Mark 1\.0)$/;
+const licence = new Map();   // path under assets/ -> licence
+for (const p of JSON.parse(readFileSync(join(skill, 'assets', 'photos', 'photos.json'), 'utf8')).photos) for (const f of p.files || []) licence.set('photos/' + f.file, p.licence);
+for (const p of JSON.parse(readFileSync(join(skill, 'assets', 'layout', 'img', 'credits.json'), 'utf8')).photos) licence.set('layout/img/' + p.file, p.licence);
+const PHOTO_MOVES = ['One picture carries it', 'Crop for the subject', 'The quiet area', 'Scrim only where needed', 'The phone crop', 'One light across a set', 'Rhythm of sizes', 'Detail beside the whole', 'The picture proves a fact', 'One series'];
+for (const m of PHOTO_MOVES) assert(known.has(m), `references/craft.md lacks the photograph move "${m}"`);
+let photoCount = 0;
+for (const [f, up] of [...photoPairs.map((x) => ['pairs/' + x, '../../']), ['index.html', '../']]) {
+  const html = readFileSync(join(craftDir, f), 'utf8');
+  const tags = [...html.matchAll(/<(?:img|source)\b[^>]*>/g)].map((m) => m[0]);
+  if (f !== 'index.html') {
+    assert(tags.some((t) => t.startsWith('<img')), `${f} is a photograph pair and shows no photograph`);
+    const moves = movesOf(html);
+    assert(moves.filter((m) => PHOTO_MOVES.includes(m)).length >= 2, `${f} names fewer than two of the photograph moves`);
+    assert(/Photographs?[^<]*(CC0|Unsplash License|Public Domain)/.test(html), `${f} prints no credit line with the licence`);
+  }
+  for (const t of tags) {
+    const srcs = t.startsWith('<img') ? [(t.match(/\ssrc="([^"]+)"/) || [])[1]] : (t.match(/\ssrcset="([^"]+)"/) || [, ''])[1].split(',').map((x) => x.trim().split(/\s+/)[0]);
+    for (const src of srcs) {
+      assert(src && src.startsWith(up), `${f}: a photograph is not referenced from the kit's folders: ${t.slice(0, 90)}`);
+      const rel = src.slice(up.length);
+      assert(/^(photos\/img|layout\/img)\//.test(rel) && existsSync(join(skill, 'assets', rel)), `${f}: ${src} is not a file of assets/photos/img or assets/layout/img`);
+      assert(OPEN.test(licence.get(rel) || ''), `${f}: ${rel} has the licence "${licence.get(rel)}"; only the Unsplash License, CC0 and public domain are used here`);
+      photoCount++;
+    }
+    if (t.startsWith('<img')) {
+      assert(/\salt="[^"]{8,}"/.test(t), `${f}: a photograph has no alt text: ${t.slice(0, 90)}`);
+      assert(/\swidth="\d+"/.test(t) && /\sheight="\d+"/.test(t), `${f}: a photograph has no width and height: ${t.slice(0, 90)}`);
+    }
+  }
+}
+console.log(`craft: ${photoPairs.length} photograph pairs, ${photoCount} references to kit photographs, all under an open licence`);
 console.log(`craft: ${pairs.length} pairs, ${used.size} of ${known.size} moves used, ${words} words in craft.md, ${files.length} files, no network reference`);
 
 /* ---------------------------------------------------------------- 4. headless Chrome at 1440, 5. the crude checks */
@@ -183,15 +224,34 @@ try {
       const row = { pair: rel.slice(6, -5), crude: of('crude'), finished: of('finished') };
       table.push(row);
       if (row.finished.length) bad.push(`the crude checks fire on the finished half: ${row.finished.join(', ')}`);
+      // 6. the photographs: all loaded, and the finished half gives its pictures a quarter of the stage or more
+      if (photoPairs.includes(rel.slice(6))) {
+        row.photo = true;
+        const share = `(h) => { const st = document.querySelector('figure.' + h + ' .stage'), s = st.getBoundingClientRect(); return [...st.querySelectorAll('img')].map((i) => { const r = (i.closest('figure') !== st.closest('figure') ? i.closest('figure, picture') : i).getBoundingClientRect(); const w = Math.min(r.right, s.right) - Math.max(r.left, s.left), hh = Math.min(r.bottom, s.bottom) - Math.max(r.top, s.top); return w > 0 && hh > 0 ? (w * hh) / (s.width * s.height) : 0; }).reduce((a, b) => a + b, 0); }`;
+        const ph = JSON.parse(await ev(`(async () => { const imgs = [...document.querySelectorAll('.pair .stage img')]; await Promise.all(imgs.map((i) => i.decode().catch(() => 0))); const share = ${share}; return JSON.stringify({ n: imgs.length, broken: imgs.filter((i) => !i.naturalWidth).map((i) => i.getAttribute('src')), wrong: imgs.filter((i) => i.naturalWidth && (i.naturalWidth !== +i.getAttribute('width') || i.naturalHeight !== +i.getAttribute('height'))).map((i) => i.getAttribute('src')), crude: share('crude'), finished: share('finished') }); })()`));
+        if (ph.broken.length) bad.push(`photographs that did not load: ${ph.broken.join(', ')}`);
+        if (ph.wrong.length) bad.push(`width and height differ from the file: ${ph.wrong.join(', ')}`);
+        if (ph.finished < 0.25) bad.push(`the photographs of the finished half cover ${Math.round(ph.finished * 100)}% of its stage; a quarter is the minimum`);
+        row.share = `${Math.round(ph.crude * 100)}% | ${Math.round(ph.finished * 100)}%`;
+        await S('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
+        await sleep(300);
+        const m = JSON.parse(await ev(`JSON.stringify({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth })`));
+        if (m.sw > m.cw + 1) bad.push(`at 390 the page is ${m.sw}px wide`);
+        await S('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+      }
     }
     console.log(`${bad.length ? 'FAIL' : 'ok  '} ${rel}  ${r.sw}px wide, ${r.stages.length / 2} pair(s)${bad.length ? '\n     ' + bad.join('\n     ') : ''}`);
     if (bad.length) failures.push(rel);
   }
   console.log('\ncraft checks on the pairs (crude half | finished half):');
   for (const t of table) console.log(`  ${t.pair.padEnd(16)} ${(t.crude.join(', ') || '-').padEnd(44)} | ${t.finished.join(', ') || '-'}`);
-  const caught = table.filter((t) => t.crude.length).length;
-  console.log(`  ${caught} of ${table.length} crude halves caught, ${table.filter((t) => t.finished.length).length} finished halves told`);
-  if (caught < Math.ceil(table.length * 0.7)) failures.push(`the crude checks catch ${caught} of ${table.length} crude halves; at least 70% expected`);
+  // the crude checks read drawings, views and type; a photograph pair is judged by its own check (6) instead
+  const drawn = table.filter((t) => !t.photo);
+  const caught = drawn.filter((t) => t.crude.length).length;
+  console.log(`  ${caught} of ${drawn.length} crude halves of the drawn pairs caught, ${table.filter((t) => t.finished.length).length} finished halves told`);
+  if (caught < Math.ceil(drawn.length * 0.7)) failures.push(`the crude checks catch ${caught} of ${drawn.length} crude halves; at least 70% expected`);
+  console.log('\nthe photograph pairs: share of the stage covered by photographs (crude half | finished half):');
+  for (const t of table.filter((x) => x.photo)) console.log(`  ${t.pair.padEnd(16)} ${t.share}`);
 
   // both ways on a fixture: each check fires on its crude section and is quiet on its finished one
   writeFileSync(join(scratch, 'fixture.html'), FIXTURE);
