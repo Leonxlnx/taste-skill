@@ -866,7 +866,9 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
 .mark.mark--initial { -webkit-mask: none; mask: none; display: inline-grid; place-items: center; border-radius: calc(var(--r-sm) * 0.75);
   color: var(--accent-ink); font: var(--display-weight, 400) 13px/1 var(--font-display); letter-spacing: 0; }
 .footer__mark .mark, .footer .nav__logo .mark { width: 0.8em; height: 0.8em; margin-right: 0.18em; vertical-align: -0.04em; }
-.footer__mark .mark--initial, .footer .nav__logo .mark--initial { width: 1em; height: 1em; font-size: 0.6em; }
+/* the footer's initial tile: the size of the name beside it and never under the header's 22px tile (its own font is
+   0.6 of the name's, so its width is 1/0.6 = 1.667 of its own em; 1em alone gave an 11px tile beside an 18px name) */
+.footer__mark .mark--initial, .footer .nav__logo .mark--initial { font-size: max(13px, 0.6em); width: max(22px, 1.667em); height: max(22px, 1.667em); }
 .nav--split .nav__logo .mark--initial { width: 26px; height: 26px; font-size: 15px; }
 .nav__links { display: flex; align-self: stretch; gap: var(--s-1); flex: 1; min-width: 0; }
 .nav__item { display: flex; align-items: center; height: 100%; }

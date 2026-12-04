@@ -34,6 +34,31 @@ async function consistency(name, html, args = []) {
   return f;
 }
 
+// one page in the skill's own headless Chrome (lib/browser.mjs, a fresh profile under the given one, removed at close),
+// served from the scratch folder (lib/serve.mjs); fn gets ev(expression)
+async function withPage(name, html, fn, { width = 1440, height = 900 } = {}) {
+  const lib = (f) => import(new URL('../skills/taste-skill/scripts/' + f, import.meta.url).href);
+  const { startChrome, CPU_GL } = await lib('lib/browser.mjs');
+  const { serveFolder } = await lib('lib/serve.mjs');
+  const file = path.join(TMP, name + '.html');
+  fs.writeFileSync(file, html);
+  const srv = await serveFolder(TMP, { from: 5530, to: 5549 });
+  const b = startChrome({ base: profile, args: ['--disable-extensions', '--hide-scrollbars', '--mute-audio', ...CPU_GL, `--window-size=${width},${height}`] });
+  try {
+    await b.ready;
+    const { targetId } = await b.call('Target.createTarget', { url: 'about:blank' });
+    const { sessionId } = await b.call('Target.attachToTarget', { targetId, flatten: true });
+    const S = (m, p) => b.call(m, p, sessionId, 60000);
+    await S('Page.enable'); await S('Runtime.enable');
+    await S('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 600 });
+    const ev = async (expression) => { const r = await S('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text); return r.result.value; };
+    await S('Page.navigate', { url: srv.url(file) });
+    for (let i = 0; i < 50; i++) { await new Promise((r) => setTimeout(r, 200)); if (await ev('document.readyState === "complete"')) break; }
+    await new Promise((r) => setTimeout(r, 300));
+    return await fn({ ev });
+  } finally { await b.close(); await srv.close(); }
+}
+
 // copy-lint.mjs --json on a page and its notes: the first file's report
 function copyLint(name, html, notes, plan) {
   const dir = fs.mkdtempSync(path.join(TMP, name + '-'));
@@ -262,6 +287,27 @@ if (want('close-row')) {
     assert.match(none.out, new RegExp('^  section 6    shows  nothing · the close, ' + none.p.close + '$', 'm'));
   }
   ok('the close row and the close agree: a subject takes close-split or close-photo, nothing takes a close without a picture; one recipe, a drawing pair only');
+}
+
+// ---------------------------------------------------------------- fix-15 item 2: the footer's initial tile
+// r9 Tern and Harborline: the footer's initial mark (.footer__mark .mark--initial) took width 1em of its own 0.6em font,
+// an 11px tile beside an 18px name; Harborline's builder overrode it to 24px. The kit's tile is the header's 22px at
+// least and grows with a large wordmark; the old rule, put back on the same page, measures the 11px tile.
+if (want('footer-mark') && browser) {
+  const page = (extra) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Tern</title><link rel="stylesheet" href="assets/system.css"><style>${extra}</style></head><body>
+<header class="nav"><div class="wrap nav__bar"><a class="nav__logo" id="head" href="#top"><span class="mark mark--initial" data-mark="initial" aria-hidden="true">T</span>Tern</a></div></header>
+<main><section class="hero" id="top"><div class="wrap"><h1>One page a day</h1></div></section></main>
+<footer class="footer" id="small"><div class="wrap"><a class="nav__logo footer__mark" href="#top"><span class="mark mark--initial" data-mark="initial" aria-hidden="true">T</span>Tern</a></div></footer>
+<footer class="footer" id="large" data-wordmark="large"><div class="wrap"><a class="nav__logo footer__mark" href="#top"><span class="mark mark--initial" data-mark="initial" aria-hidden="true">T</span>Tern</a></div></footer></body></html>`;
+  const size = `JSON.stringify(['#head', '#small', '#large'].map((s) => { const m = document.querySelector(s + ' .mark--initial'), r = m.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height), parseFloat(getComputedStyle(m).fontSize), parseFloat(getComputedStyle(m.parentElement).fontSize)]; }))`;
+  const [head, small, large] = JSON.parse(await withPage('footer-mark', page(''), ({ ev }) => ev(size)));
+  assert.ok(small[0] >= head[0] && small[1] >= head[1] && small[0] >= 22, 'the footer tile is at least the header tile: ' + JSON.stringify({ head, small }));
+  assert.ok(small[2] >= 13, 'its letter is 13px or more: ' + small[2]);
+  assert.ok(large[0] >= 0.9 * large[3] && large[0] <= 1.1 * large[3], 'beside a large wordmark the tile is the size of the name: ' + JSON.stringify(large));
+  const old = '.footer__mark .mark--initial, .footer .nav__logo .mark--initial { width: 1em; height: 1em; font-size: 0.6em; }';
+  const [, oldSmall] = JSON.parse(await withPage('footer-mark-old', page(old), ({ ev }) => ev(size)));
+  assert.ok(oldSmall[0] < 16, 'the old rule gave the small tile: ' + JSON.stringify(oldSmall));
+  ok(`the footer's initial tile: ${small[0]}px beside a ${small[3]}px name (header ${head[0]}px; the old rule ${oldSmall[0]}px), ${large[0]}px beside a ${large[3]}px wordmark`);
 }
 
 if (browser) {
