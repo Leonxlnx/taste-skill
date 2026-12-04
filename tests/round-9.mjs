@@ -333,6 +333,25 @@ if (want('story-main')) {
   ok('the H1 spine line takes the id of the hero section or of <main>; an h2 line on <main> and an id on nothing FAIL and say which id they named');
 }
 
+// ---------------------------------------------------------------- fix-15 item 1: "Book a demo" is an enquiry
+// r9 Harborline: "Book a demo" read as a slot booking ("lacks a day and a time") until the builder added a date field
+// and a time select. A demo, call or consultation to book asks for a name and a work address; an ask that has the
+// visitor pick a time, and a table or a room, still want the day and the time.
+if (want('demo-enquiry')) {
+  const form = (id, extra = '') => `<section id="${id}"><h2>Talk to us</h2><form action="/api/demo" method="post"><input name="name" autocomplete="name">` +
+    `<input name="email" type="email" autocomplete="email"><input name="company" autocomplete="organization">${extra}<textarea name="message"></textarea><button type="submit">Send</button></form></section>`;
+  const html = `<!doctype html><html lang="en"><head><title>Harborline</title></head><body><main>${form('demo')}${form('call')}${form('slot')}${form('table')}${form('picked', '<input name="day" type="date"><select name="time"><option>09:00</option></select>')}</main></body></html>`;
+  const rep = copyLint('demo', html, '# Copy notes: Harborline\n\nAsks:\n- Book a demo -> #demo : send\n- Book a call with our team -> #call : send\n- Book a demo slot -> #slot : send\n- Book a table -> #table : send\n- Pick a time for your demo and book it -> #picked : send\n');
+  const row = (id) => rep.asks.find((a) => a.id === id);
+  for (const id of ['demo', 'call']) assert.ok(!/a day|a time/.test(row(id).detail || ''), id + ': a demo request needs no day or time: ' + JSON.stringify(row(id)));
+  assert.notEqual(row('demo').state, 'pretends', JSON.stringify(row('demo')));
+  assert.equal(row('slot').state, 'pretends', 'a demo slot still wants a day and a time: ' + JSON.stringify(row('slot')));
+  assert.match(row('slot').detail, /a day and a time/);
+  assert.equal(row('table').state, 'pretends', 'a table still wants its day, time and party: ' + JSON.stringify(row('table')));
+  assert.ok(!/a day|a time/.test(row('picked').detail || ''), 'a demo whose time is picked, with the fields: ' + JSON.stringify(row('picked')));
+  ok('"Book a demo" and "Book a call" are enquiries (name, work email); a demo slot and a table still want a day and a time');
+}
+
 if (browser) {
   // the kit link first, alone (a non-recursive rmdir removes a junction, never what it points at), then the scratch
   try { fs.rmdirSync(path.join(TMP, 'assets')); } catch { try { fs.unlinkSync(path.join(TMP, 'assets')); } catch { /* gone */ } }

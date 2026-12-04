@@ -11,6 +11,10 @@ const purchase = /\b(buy|purchase|pay|checkout)\b/i;
 const order = /\b(?:pre[- ]?)?order\b/i;
 const signup = /\b(sign[- ]?up|register|subscribe|join|start the .+ plan)\b/i;
 const enquiry = /\b(enquir\w*|inquir\w*|quote|contact|message)\b/i;
+// a demo, a call or a consultation booked is an enquiry (name, work email, company, a message) unless the ask has the
+// visitor pick the time
+const demoAsk = /\b(demo|demonstration|walk-?through|consultation|intro(?:ductory)? call|discovery call|sales call|call|meeting|tour of the product)\b/i;
+const timePick = /\b(slot|time|date|day|calendar|pick|choose|when)\b/i;
 // a service the ask names to avoid ("book direct instead of through booking.com", "not via Expedia") is never the
 // service the action must use: that clause is read out before the booking-through test (r9 Haus Alma)
 const avoided = /\b(?:instead of|rather than|not|never|without|no longer|skip(?:ping)?|avoid(?:ing)?|bypass(?:ing)?|away from)\s+(?:(?:going|booking|ordering|buying)\s+)?(?:(?:through|via|on|at|from)\s+)?(?:the\s+)?[\w.-]+/gi;
@@ -277,6 +281,9 @@ function missingFields(ask,fields) {
   const names = input.map(n=>[n.name,attr(n,'name'),attr(n,'type'),attr(n,'autocomplete'),attr(n,'aria-label')].join(' ')).join(' ');
   const wants = [[/e-?mail|tel|phone/i,'a contact field']];
   if (booking.test(ask) || /\bname\b/i.test(ask)) wants.push([/name/i,'a name']);
+  // "Book a demo" (a call, a consultation, a walkthrough) is a request: the visitor leaves a name and a work address
+  // and the team proposes the time, unless the ask itself has them pick one (r9 Harborline added a day and a time)
+  if (booking.test(ask) && demoAsk.test(ask) && !timePick.test(ask)) return wants.filter(([pattern])=>!pattern.test(names)).map(([,what])=>what);
   if (booking.test(ask)) {
     wants.push([/date|arrival|day|check.?in/i,'a day']);
     if (/room|stay|hotel/i.test(ask)) wants.push([/departure|check.?out|end.?date/i,'a departure date']);
