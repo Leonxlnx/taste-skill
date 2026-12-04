@@ -698,7 +698,11 @@ function groundsFor(pattern, n) {
 }
 function groundLine({ bySection }) {
   const names = [...new Set(bySection)].map(g => g === 'ground-surface' ? 'tint' : g === 'ground-inverse' ? 'dark' : g === 'ground-brand' ? 'brand' : 'page');
-  return names.length + (names.length === 1 ? ' ground (' : ' grounds (') + names.join(', ') + '). Follow the section order: ' + bySection.join(', ') + '.';
+  // the order is dealt before the builder's section rows are built, so it is a suggestion (r9 Tern: the builder gave
+  // the signature section the tint the deal had put on the price row); the count and the kinds are the deal
+  if (names.length === 1) return '1 ground (' + names[0] + '): every section on it.';
+  return names.length + ' grounds (' + names.join(', ') + '). Keep the count and the kinds; the order is a suggestion dealt before your section rows: ' + bySection.join(', ') +
+    '. Move a ' + names.filter(n => n !== 'page').join(' or ') + ' ground to the section whose content wants it (the signature, a drawn object on its own ground), never onto the hero.';
 }
 function dealIdeas(h, carry) {
   const recent = (h.ideas || []).slice(-8);
@@ -1125,7 +1129,7 @@ if (cmd === 'deal') {
   writeHistory(path.join(dir, 'plan.json'), plan, 2);
 
   const ref = '<skill>';
-  console.log('\n==== PLAN (build the frame as dealt: palette, type, hero, entrance, nav, footer, close, buttons, mark, density. Use the dealt grounds. Section forms come from the content.) ====');
+  console.log('\n==== PLAN (build the frame as dealt: palette, type, hero, entrance, nav, footer, close, buttons, mark, density. Use the dealt grounds (their count and kinds; the order is a suggestion). Section forms come from the content.) ====');
   const line = (name, value) => console.log('  ' + name.padEnd(13) + value);
   if (artNote) line('art', artNote);
   line('kind', page + ' · page type ' + pageType + (trade ? ' · trade ' + trade : '') + ' · ' + sections + ' sections · ' + FIT[page].tones.join('/') + ' · ' + (techPage ? 'WebGL available' : 'no WebGL'));

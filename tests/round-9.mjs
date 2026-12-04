@@ -417,6 +417,32 @@ if (want('peek-share') && browser) {
   ok(`the peek at 1024x768: a two-line headline shows ${seen[1]} px of the window (need 338; the old air ${before[1]} px against the old 420) and passes; words piled over it FAIL with the share`);
 }
 
+// ---------------------------------------------------------------- fix-15 item 7: the ground line is a suggestion
+// r9 Tern: the plan printed "Follow the section order: page, page, page, page, ground-surface, page", dealt before the
+// builder's section rows; the builder gave the signature section a tint the deal had put on the price row and felt it
+// broke the deal. The line keeps the count and the kinds and says the order is a suggestion to move with the content;
+// a one-ground deal says so in a line of its own.
+if (want('ground-line')) {
+  const lines = new Set();
+  for (let i = 0; i < 8 && lines.size < 2; i++) {
+    const dir = fs.mkdtempSync(path.join(TMP, 'grounds-'));
+    fs.mkdirSync(path.join(dir, '.taste-skill'));
+    const { out, p } = planIn(dir, ['--page', 'product', '--has', 'drawn', '--action', 'order', '--brief', 'Website for Tern, a paper planner: one page a day, three things that matter. Order the planner for 29 euro.']);
+    const line = (out.match(/^ {2}grounds {6}(.*)$/m) || [])[1] || '';
+    assert.ok(line, 'the plan prints a grounds line: ' + printed(out).slice(0, 400));
+    assert.doesNotMatch(line, /Follow the section order/, 'no order to follow: ' + line);
+    const kinds = new Set(p.grounds.bySection);
+    if (kinds.size === 1) { assert.match(line, /^1 ground \((page|tint|dark|brand)\): every section on it\./, line); lines.add('one'); }
+    else {
+      assert.match(line, /^\d grounds \([a-z, ]+\)\. Keep the count and the kinds; the order is a suggestion dealt before your section rows: [a-z-]+(, [a-z-]+)+\. Move a [a-z ]+ ground to the section whose content wants it/, line);
+      assert.ok(line.includes(p.grounds.bySection.join(', ')), 'the suggested order is the dealt one: ' + line);
+      lines.add('more');
+    }
+  }
+  assert.match(printed(planIn(fs.mkdtempSync(path.join(TMP, 'grounds-h-')), ['--page', 'product', '--brief', 'Tern']).out || ''), /Use the dealt grounds \(their count and kinds; the order is a suggestion\)/);
+  ok('the grounds line keeps the count and kinds and calls the order a suggestion (' + [...lines].join(', ') + ' seen)');
+}
+
 if (browser) {
   // the kit link first, alone (a non-recursive rmdir removes a junction, never what it points at), then the scratch
   try { fs.rmdirSync(path.join(TMP, 'assets')); } catch { try { fs.unlinkSync(path.join(TMP, 'assets')); } catch { /* gone */ } }
