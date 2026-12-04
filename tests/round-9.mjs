@@ -221,6 +221,45 @@ if (want('story-only')) {
   ok('--story deals the story only: palette, type, hero, form, close and the rest are kept; with another input changed it is a new deal');
 }
 
+// ---------------------------------------------------------------- 3: the close row and the close agree
+// r9 Fika (--action order): the plan dealt close-type ("the h2 large, the button"; no picture) while its close row
+// showed "the box of six buns with its price · pair pricing"; the builder built a split close with the drawn box and
+// deal-drift failed it. One close, one recipe: a close row that shows a subject takes a close with a picture slot, one
+// that shows nothing a close without; the close row names the close and only a drawing pair, never a layout pair.
+if (want('close-row')) {
+  const rows = (last) => [
+    '#hero | beat arrival | what is baked here | place hero | ground page | family hero | width wide | shows loaves on the floor of a bread oven | client brief',
+    '#visit | beat practical | when can I come | hours and seats | ground page | family visit-hours | width content | shows the opening hours and the seats | client brief',
+    '#box | beat stage | how do I pre-order a box | own order pad | ground page | family order-pad | width content | shows the box of six cardamom buns | client brief',
+    '#bake | beat stage | what comes out of the oven | own row | ground surface | family photo-gallery | width wide | shows dough rising in proving baskets | client brief',
+    '#coffee | beat stage | what else is on the counter | split | ground page | family split | width content | shows beans turning in a roaster\'s cooling tray | client brief',
+    `#close | beat close | why come back this weekend | the close | ground page | family closing-action | width content | shows ${last} | client brief`,
+  ].join('\n');
+  const closeRun = (last, extra, seed) => {
+    const dir = fs.mkdtempSync(path.join(TMP, 'close-'));
+    fs.mkdirSync(path.join(dir, '.taste-skill'));
+    fs.writeFileSync(path.join(dir, '.taste-skill/sections.txt'), rows(last));
+    return planIn(dir, ['--section-plan', '.taste-skill/sections.txt', '--page', 'place', '--trade', 'cafe', '--carry', 'photos', '--story', 'day-with-it', '--seed', seed, ...extra]);
+  };
+  const fika = closeRun('the box of six buns with its price', ['--has', 'photo', '--action', 'order'], 'fika');
+  assert.equal(fika.p.close, 'close-split', 'an order page whose close row shows the box: a close with a picture slot');
+  const sixth = fika.out.match(/^  section 6 .*$/m)[0];
+  assert.match(sixth, /the close, close-split: the subject in its picture slot · pair bun$/, sixth);
+  assert.doesNotMatch(sixth, /pricing/, 'no layout pair on the close row');
+  assert.deepEqual(fika.p.pairs.sections[5], ['bun']);
+  assert.match(fika.out, /^  close        close-split: a tinted panel .*section 6 is this close \(dealt for the close row: close-type has no picture/m);
+  assert.match(fika.out, /^  order .*delivery and return terms at the close as its facts$/m);
+  for (let i = 0; i < 6; i++) {
+    const shown = closeRun('the box of six buns with its price', ['--has', 'photo,pictures:3', '--action', 'visit'], 'shown-' + i);
+    assert.ok(['close-split', 'close-photo'].includes(shown.p.close), 'a close row with a subject: ' + shown.p.close);
+    const none = closeRun('nothing', ['--has', 'photo,pictures:3', '--action', 'visit'], 'none-' + i);
+    assert.ok(!['close-split', 'close-photo'].includes(none.p.close), 'a close row that shows nothing: ' + none.p.close);
+    assert.deepEqual(none.p.pairs.sections[5], [], 'no pair on a close row that shows nothing');
+    assert.match(none.out, new RegExp('^  section 6    shows  nothing · the close, ' + none.p.close + '$', 'm'));
+  }
+  ok('the close row and the close agree: a subject takes close-split or close-photo, nothing takes a close without a picture; one recipe, a drawing pair only');
+}
+
 if (browser) {
   // the kit link first, alone (a non-recursive rmdir removes a junction, never what it points at), then the scratch
   try { fs.rmdirSync(path.join(TMP, 'assets')); } catch { try { fs.unlinkSync(path.join(TMP, 'assets')); } catch { /* gone */ } }

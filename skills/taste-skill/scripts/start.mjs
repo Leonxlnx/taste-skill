@@ -287,6 +287,14 @@ function pairsFor(subject, family, assets) {
   if (family === 'split' && out.length < 2) out.push('section');
   return out.slice(0, 2);
 }
+// the drawing guides for a picture alone (the close row's picture): the first pair of PAIRS that is no layout
+function drawPairs(subject, assets, layoutPairs) {
+  const s = String(subject || ''), out = [];
+  if (/(photo(graph)?s?|pictures? of|portraits?)/i.test(s) && !assets.has('photo')) out.push('photo-stand-in');
+  const hit = PAIRS.find(([re, id]) => !layoutPairs.includes(id) && re.test(s));
+  if (hit && !out.includes(hit[1])) out.push(hit[1]);
+  return out.slice(0, 2);
+}
 function decideTemper({ kind, words = '', has = '', forced } = {}) {
   if (forced !== undefined) return { temper: forced, why: 'set with --temper' };
   const cues = mascotRequest(words) === false ? words.replace(/\bmascots?\b/gi, '') : words;
@@ -1010,7 +1018,18 @@ if (cmd === 'deal') {
   const closeMoment = motion.picks.find(p => p.fits.length === 1 && p.fits[0] === 'closing');
   const closeTaken = ownFormClose ? 'the final form section' : sceneClose ? motion.scene : closeMoment?.id;
   const order = action === 'order';
-  const close = keep ? keep.close ?? null : closeTaken ? null : order ? 'close-type' : layout.close;
+  let close = keep ? keep.close ?? null : closeTaken ? null : order ? 'close-type' : layout.close;
+  // the close row of the section plan (its last row) and the dealt close agree: one close, one recipe. A close row that
+  // shows a subject takes a close with a picture slot (close-split: the panel with the h2, the facts and the button,
+  // beside it), one that shows nothing a close without one (close-type). (r9 Fika: an order page was dealt close-type
+  // while its close row showed the box of six buns with its price; the builder built a split and deal-drift failed it)
+  const closeRow = shows && close && close !== 'close-form' ? shows.length - 1 : -1;
+  const closeShows = closeRow >= 0 && !/^nothing.?$/i.test(shows[closeRow]);
+  let closeWhy = '';
+  if (!keep && closeRow >= 0) {
+    if (closeShows && ['close-type', 'close-word'].includes(close)) { closeWhy = `${close} has no picture and the close row shows ${shows[closeRow]}`; close = 'close-split'; }
+    else if (!closeShows && ['close-split', 'close-photo'].includes(close)) { closeWhy = `${close} needs a picture and the close row shows nothing`; close = 'close-type'; }
+  }
   const comps = layout.compositions;
   if (!keep && (closeTaken || order) && comps.form === 'close-form') {
     comps.form = assets.has('photo') ? 'form-photo' : 'form-band';
@@ -1079,7 +1098,16 @@ if (cmd === 'deal') {
     : null;
   const viewPairs = physical ? ['camera', 'callout'] : page === 'gaming' ? ['game-hero']
     : ['product-window', ...(/\b(app|phone|mobile|ios|android)\b/i.test(briefWords) || page === 'software' && trade === 'app' ? ['phone-app'] : [])];
-  const sectionPairs = shows ? shows.map((subject, i) => pairsFor(subject, rhythm.families[i], assets)) : null;
+  // the close row's pairs: only a drawing guide for the picture in a close that has one, never a layout of its own
+  // (pricing, quote, proof, features, a split section): the close's recipe is the layout
+  const LAYOUT_PAIRS = ['pricing', 'quote', 'proof-row', 'feature-grid', 'icons', 'section', 'type-hero', 'data-picture'];
+  const sectionPairs = shows ? shows.map((subject, i) => i === closeRow ? (closeShows && ['close-split', 'close-photo'].includes(close) ? drawPairs(subject, assets, LAYOUT_PAIRS) : []) : pairsFor(subject, rhythm.families[i], assets)) : null;
+  const CLOSE_RECIPE = {
+    'close-type': 'the h2 large, one line and the button at its own width, the terms in .terms beside it; no picture (starter.html: the default closing__cta close--type)',
+    'close-word': 'the h2 and the button on one row, then the name across the .wrap; no picture (starter.html: template close-word)',
+    'close-split': 'a tinted panel with the h2, one line, up to three supplied facts and the button, beside one picture (starter.html: template close-split)',
+    'close-photo': 'the head row (h2, one line, the button), then the client’s photograph down to the links (starter.html: template close-photo)',
+  };
   const plan = {
     rhythm,
     actionColour, footerWordmark, headline, ...(requestedMascot ? {mascot: placements} : {}), ...(shows ? {shows} : {}),
@@ -1133,12 +1161,12 @@ if (cmd === 'deal') {
   if (action === 'trial') line('destination','Use a link button to the app. With no address use https://app.brand.example/signup and data-needs="sign-up address". List it first under Client must supply.');
   if (action === 'link') line('destination','Use a link button to the store, download or app page. With no address use a reserved URL such as https://store.brand.example/ and data-needs="store address". List it first under Client must supply. No form.');
   if (page === 'service') line('work', 'Use supplied project titles or caption the kinds of work. List every stand-in with its section first under Client must supply. Give process steps their deliverables and only durations from the brief.');
-  if (order) line('order', 'put the configurator or order pad within the first three sections; give supplied delivery and return terms at the close');
+  if (order) line('order', 'put the configurator or order pad within the first three sections; give supplied delivery and return terms at the close' + (close === 'close-split' ? ' as its facts' : close ? ' in its .terms line' : ''));
   const entranceDetail = entrance.markup.replace(/^data-enter(?:="[\w-]+")?\s*/, '').replace(/^\((.*)\)$/, '$1');
   line('entrance', 'data-enter="' + entrance.id + '" on the hero' + (entranceDetail && entrance.id !== 'rise' ? ' ' + entranceDetail : '') + '. ' + entrance.sees + ' (references/motion.md, Build the plan)');
   line('headline', headline + (split && headline === 'across' ? ': add data-headline="across" to stack the picture below the full-width copy.' : form === 'bleed' && headline === 'split' ? ': add data-headline="split" for a seven-column panel.' : split && headline === 'split' ? ': keep seven copy columns and five picture columns. Omit data-work-window from the side-by-side template.' : ''));
   line('action', actionColour + ': set data-action="' + actionColour + '" on html.');
-  if (shows) shows.forEach((subject,i) => line('section ' + (i+1), 'shows  ' + subject + (sectionPairs[i].length ? ' · pair ' + sectionPairs[i].join(', ') : '')));
+  if (shows) shows.forEach((subject,i) => line('section ' + (i+1), 'shows  ' + subject + (i === closeRow ? ' · the close, ' + close + (closeShows ? ': the subject in its picture slot' : '') : '') + (sectionPairs[i].length ? ' · pair ' + sectionPairs[i].join(', ') : '')));
   console.log(pad + 'A pair is a finished piece of the same kind: ' + ref + '/assets/craft/pairs/<id>.html. Open it before you draw; references/craft.md names its moves.');
   // a Quickstart only for a developer tool or software with a setup step; a consumer app's route is its download or
   // store link (r8: a habit app was told to link a Quickstart it does not have)
@@ -1149,7 +1177,7 @@ if (cmd === 'deal') {
     (setupStep ? ' Without them, link the setup section as Quickstart in both.'
       : consumerApp ? ' Without them, the route is the download or store link (a reserved address with data-needs while it is missing), never a Quickstart.'
       : ' Without them, link the sections the page has; a Quickstart only for a setup step.') : ''));
-  line('close', closeTaken ? 'none: ' + closeTaken + ' is the close. Keep only the footer links row.' : close + (close === 'close-form' ? ' (the full form in the last section of main, starter.html close-form template)' : ' in the last section of main (use only if the final section has no form or booking panel)'));
+  line('close', closeTaken ? 'none: ' + closeTaken + ' is the close. Keep only the footer links row.' : close + (close === 'close-form' ? ' (the full form in the last section of main, starter.html close-form template)' : ': ' + CLOSE_RECIPE[close] + ', in the last section of main (use only if the final section has no form or booking panel)' + (closeRow >= 0 ? '; section ' + (closeRow + 1) + ' is this close' : '') + (closeWhy ? ' (dealt for the close row: ' + closeWhy + ')' : '')));
   // the class the checks read (footer--visit, --dark, --statement; footer-columns is the plain footer) (r8: not said)
   line('footer', plan.footer + (plan.footer === 'footer-columns' ? ' (<footer class="footer">)' : ' (<footer class="footer ' + plan.footer.replace('footer-', 'footer--') + '">)') + (footerWordmark ? ' with data-wordmark="large"' : '') + ': group supplied product parts, page sections, company routes and legal links by task. Set the name, links and supplied legal line in a row for sparse destinations. A column heading needs at least three links. Put a statement or gradient ground on the closing section, leaving the links on their own ground.');
   line('buttons', 'data-buttons="' + plan.buttons + '" on <html>' + (expressive ? ' (an expressive family, expressive.css; name its source, else take solid)' : '') + (plan.buttons === 'arrow' ? ' (keep the main button text-only)' : '') + ' · mark data-mark="' + plan.mark + '" (or the client\'s logo)');
