@@ -195,7 +195,7 @@ line is a line with no fact; a hero form is a choice with its fact beside it.)
   1440. A price does the selling, not a mood heading ("Rooms from 140 € a night, breakfast
   included").
 - **Words per screen.** For general copy at 1440, aim for roughly 47 words on product, 44 on place, 34 on service and 60 to 80 on tech (software, gaming and hardware). Exclude product UI, diagrams, code, devlog posts, FAQ answers, spec rows, menus and price lists. Give each item the words it needs. Cut repeated claims first.
-- **Guesthouses.** Name the room types, beds and rates, and what breakfast includes. Give the dishes and serving time when known. Mark any assumed room or breakfast facts `data-assumed` and record them in the notes.
+- **Guesthouses.** Name the room types, beds and rates, and what breakfast includes. Give the dishes and serving time when known. Mark any assumed room or breakfast facts `data-assumed` and record them in the notes. A rate for each room may be derived from the rate the brief gives, never under its “from”: write the rates in the fact sheet on one line with the brief’s rate (`Rates: from €140 (brief); balcony room €165, family room €230, derived from it`), so the check reads them as derived, not invented.
 - **Numbers** sit in sentences with their unit ("4.5 hours a week"), uneven where real (212, 38%).
   A real claim from the brief that needs a source gets a numbered footnote near the footer (13px
   and up).
@@ -212,7 +212,7 @@ line is a line with no fact; a hero form is a choice with its fact beside it.)
 
 Label a working object once on the object itself, for example “Example incident” or “Sample week”. Calculate public totals from confirmed prices and limits. Write invented dated entries as plain notes and identify them as examples in the report.
 
-- Mark assumed opening hours, menu items or a district with `data-assumed` and list them in the notes and report. Quote the supplied rate with its unit and any “from”. Use only supplied rates in totals. Print durations only when the brief gives them. Leave other prices, delivery and response times, rollout durations and discounts for the enquiry.
+- Mark assumed opening hours, menu items or a district with `data-assumed` and list them in the notes and report. Quote the supplied rate with its unit and any “from”. Use only supplied rates in totals. Print durations only when the brief gives them. Leave other prices (a rate not derived from a supplied one in the fact sheet), delivery and response times, rollout durations and discounts for the enquiry.
 - **Never held back instead:** no "Price on request" or "Pricing on request", no "we reply with the
   price" on a page that shows none, no "the street address comes with your confirmation email" or
   "street and district are on the way", no note about the client, the brief or the build ("hours are

@@ -1036,9 +1036,20 @@ function lintRead(R, isHtml) {
       }
     }
     asks = briefAsks(sourceNotes,page,add,brief);
+    // a price is supplied when the brief gives it ("Rooms from 140 euro") or when the notes' fact sheet derives it from
+    // one the brief gives, on one line ("Rates: double from €140 (brief); balcony €165, family €230, derived from it");
+    // only a price with neither source is invented. A rate under the brief's "from" price contradicts it. (r9 Haus Alma:
+    // copy.md asks a guesthouse for its rates, and every assumed rate above the brief's 140 euro WARNed)
+    const money = /(?:[€£$]|USD|EUR|GBP)\s*\d+(?:[.,]\d+)*|\d+(?:[.,]\d+)*\s*(?:[€£$]|USD\b|EUR(?:OS?)?\b|GBP\b|dollars?\b|pounds?\b)/gi;
+    const moneyKey = term => (/€|eur/i.test(term) ? '€' : /£|gbp|pound/i.test(term) ? '£' : '$') + term.match(/\d+(?:[.,]\d+)*/)[0].replace(/[.,](?=\d{3}\b)/g, '').replace(/[.,]0+$/, '');
+    const amount = key => Number(key.slice(1).replace(',', '.'));
+    const briefPrices = new Set((brief.match(money) || []).map(moneyKey));
+    const fromPrices = [...brief.matchAll(new RegExp('\\bfrom\\s+(' + money.source + ')', 'gi'))].map(m => moneyKey(m[1]));
+    const factSheet = sourceNotes.match(/^##\s+Fact sheet\s*$([\s\S]*?)(?=^##\s|(?![\s\S]))/im)?.[1] || '';
+    const derivedPrices = new Set(factSheet.split(/\r?\n/).filter(line => (line.match(money) || []).some(t => briefPrices.has(moneyKey(t))))
+      .flatMap(line => line.match(money) || []).map(moneyKey));
     if (isHtml && page) for (const node of page.nodes.filter(n => !n.example && n.get('data-assumed') !== null)) {
       const value = page.nodes.slice(node.start,node.end).filter(n => !n.example).map(n => n.text).join(' ').trim();
-      const money = /(?:[€£$]|USD|EUR|GBP)\s*\d+(?:[.,]\d+)*|\d+(?:[.,]\d+)*\s*(?:[€£$]|USD|EUR|GBP)/gi;
       const duration = /\b(?:\d+|a|an|one|two|three|four|five|six|seven|eight)[ -]+(?:(?:working|business)[ -]+)?(?:hours?|days?|weeks?|months?)\b/gi;
       const timing = /\b(?:within|ship(?:s|ping)?|deliver\w*|repl\w*|respond\w*|response|rollout|weeks?)\b/i;
       const normalizeTerm = term => term.toLowerCase().replace(/eur/g,'€').replace(/usd/g,'$').replace(/gbp/g,'£').replace(/[\s-]/g,'').replace(/,(?=\d{3}\b)/g,'').replace(/^([\d.,]+)([€£$])$/, '$2$1');
@@ -1046,8 +1057,13 @@ function lintRead(R, isHtml) {
         const supplied = new Set((brief.match(pattern) || []).map(normalizeTerm));
         return (text.match(pattern) || []).some(term => !supplied.has(normalizeTerm(term)));
       };
-      if (missing(money,value) || value.split(/[.!?\n]/).some(line => timing.test(line) && missing(duration,line)))
-        add('WARN','assumed-terms',[value],'An assumed element gives a price or commercial duration.','Use the rate and timing supplied by the brief.');
+      const prices = (value.match(money) || []).map(moneyKey);
+      const under = prices.find(p => fromPrices.some(f => f[0] === p[0] && amount(p) < amount(f)));
+      const invented = prices.filter(p => !briefPrices.has(p) && !derivedPrices.has(p));
+      if (under) add('WARN','assumed-terms',[value],`An assumed element gives ${under}, under the brief's "from ${fromPrices.find(f => f[0] === under[0])}".`,'Keep every rate at or above the price the brief gives as its lowest.');
+      else if (invented.length || value.split(/[.!?\n]/).some(line => timing.test(line) && missing(duration,line)))
+        add('WARN','assumed-terms',[value],invented.length ? `An assumed element gives a price with no source (${[...new Set(invented)].join(', ')}): neither the brief nor the notes' fact sheet derives it.` : 'An assumed element gives a commercial duration.',
+          invented.length ? (briefPrices.size ? `Derive it from the brief's price in the fact sheet, on one line with it (Rates: from ${[...briefPrices][0]} (brief); <room> <rate>, derived from it), or leave it for the enquiry.` : 'Use the rate supplied by the brief, or leave it for the enquiry.') : 'Use the timing supplied by the brief.');
     }
     if (page) for (const c of page.captions) {
       const t = c.text.trim().replace(/\s+/g,' ');

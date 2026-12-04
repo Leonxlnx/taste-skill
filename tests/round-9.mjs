@@ -23,11 +23,12 @@ const profile = process.env.TASTE_SKILL_CHROME_PROFILE || path.join(TMP, 'profil
 if (browser) fs.symlinkSync(path.join(SKILL, 'assets'), path.join(TMP, 'assets'), process.platform === 'win32' ? 'junction' : 'dir');
 
 // copy-lint.mjs --json on a page and its notes: the first file's report
-function copyLint(name, html, notes) {
+function copyLint(name, html, notes, plan) {
   const dir = fs.mkdtempSync(path.join(TMP, name + '-'));
   fs.mkdirSync(path.join(dir, '.taste-skill'));
   fs.writeFileSync(path.join(dir, 'index.html'), html);
   fs.writeFileSync(path.join(dir, '.taste-skill', 'copy.md'), notes);
+  if (plan) fs.writeFileSync(path.join(dir, '.taste-skill', 'plan.json'), JSON.stringify(plan));
   const r = node([path.join(SKILL, 'scripts/copy-lint.mjs'), path.join(dir, 'index.html'), '--json'], dir);
   assert.ok([0, 1].includes(r.status), name + ': ' + r.stderr);
   return JSON.parse(r.stdout).files[0];
@@ -52,6 +53,31 @@ if (want('avoided-service')) {
   assert.equal(row('portal').state, 'pretends', 'a booking through a named service still needs its link');
   assert.match(row('portal').detail || '', /destination link/);
   ok('a service the ask names to avoid is not the service to use; "through Airbnb" still needs its link');
+}
+
+// ---------------------------------------------------------------- 5: rates derived from the brief's rate
+// r9 Haus Alma: copy.md asks a guesthouse for its room rates; the brief gave "Rooms from 140 euro a night" and every
+// assumed rate above it WARNed as invented. A rate the fact sheet derives from the brief's, on one line with it, is
+// supplied; a rate with no source, or one under the brief's "from", still WARNs.
+if (want('derived-rates')) {
+  const plan = { version: '2.5.4', kind: 'place', brief: 'Website for Haus Alma, our 12-room guesthouse in Val Gardena. Rooms from 140 euro a night. We want guests to book direct.' };
+  const room = (name, rate) => `<li data-assumed><span class="rows__name">${name}</span><span class="rows__value">from ${rate}</span></li>`;
+  const page = (rates) => `<!doctype html><html lang="en"><head><title>Haus Alma</title></head><body><main><section id="rooms"><h2>Twelve rooms from €140 a night</h2><ul class="rows">${rates.map(([n, r]) => room(n, r)).join('')}</ul></section></main></body></html>`;
+  const notes = (extra) => '# Copy notes: Haus Alma\n\n## Fact sheet\nWhat it is: a 12-room guesthouse in Val Gardena.\nNumbers: 12 rooms (brief); rooms from 140 euro a night (brief).\n' + extra + '\n\n## Voice card\nRegister: 1 plain\n';
+  const told = (rep) => rep.findings.filter((f) => f.id === 'assumed-terms');
+  const rooms = [['Double room', '€140'], ['Double room with balcony', '€165'], ['Family room', '€230']];
+  const derived = copyLint('rates-derived', page(rooms), notes('Rates: double room from €140 (brief); balcony room €165 and family room €230, derived from it (assumed).'), plan);
+  assert.equal(told(derived).length, 0, "rates the fact sheet derives from the brief's rate: " + JSON.stringify(told(derived).map((f) => f.msg)));
+  const brief = copyLint('rates-brief', page([['Double room', '€140']]), notes(''), plan);
+  assert.equal(told(brief).length, 0, "the brief's own 140 euro printed as €140");
+  const unsourced = copyLint('rates-unsourced', page(rooms), notes('Assumed: room types and their rates (rooms section).'), plan);
+  assert.equal(told(unsourced).length, 2, 'rates with no figure in the fact sheet are invented: ' + JSON.stringify(told(unsourced).map((f) => f.msg)));
+  assert.match(told(unsourced)[0].fix, /Rates: from €140 \(brief\)/);
+  const invented = copyLint('rates-invented', page([...rooms, ['Suite', '€310']]), notes('Rates: double room from €140 (brief); balcony room €165 and family room €230, derived from it (assumed).'), plan);
+  assert.deepEqual(told(invented).map((f) => /€310/.test(f.msg)), [true], 'a rate the fact sheet does not derive: ' + JSON.stringify(told(invented).map((f) => f.msg)));
+  const under = copyLint('rates-under', page([['Single room', '€95']]), notes('Rates: from €140 (brief); single room €95, derived from it.'), plan);
+  assert.ok(told(under).some((f) => /under the brief's "from €140"/.test(f.msg)), "a rate under the brief's from-price: " + JSON.stringify(told(under).map((f) => f.msg)));
+  ok('a rate the brief gives or the fact sheet derives from it is supplied; a rate with no source or under the brief\'s "from" WARNs');
 }
 
 if (browser) {
