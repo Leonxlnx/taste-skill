@@ -27,7 +27,7 @@ paper`. No source, no move. One world runs through the page; the buy button and 
 |---|---|
 | A display face from the expressive set at its own weight | capitals only on h1 and h2 in a face drawn for them, 24px up |
 | An h1 to 160px; the name as `data-lettering` (shadow, outline, reflect) | two off-scale words: the hero and the close |
-| The world's art across the hero to the screen edge, not in a card | the name on a plate |
+| The world's art across the hero to the screen edge, not in a card | the name on a plate; `data-focus="x y"` on its svg keeps the subject in a phone's slice |
 | Colours from the art or brand | four flat grounds; the action colour is the only button fill |
 | Frames from the world: dialogue box, ornament frame, field document | one material a page |
 | One edge between grounds, `<html data-edge>` | one kind a page |

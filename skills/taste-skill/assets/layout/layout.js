@@ -21,6 +21,11 @@
     in CSS. Escape or a tap elsewhere closes it.
   - .ly-play[data-film="film.mp4"] (hero--film): plays the film in its frame with controls. Without
     data-film a <button> control is hidden; an <a class="ly-play" href> goes to the film's page.
+  - .hero[data-view="world"] > svg.hero__bg[data-focus="x y"] (the world hero, a drawing in a viewBox with
+    preserveAspectRatio slice): the point x y (fractions of the drawing, 0 to 1; the subject: the knight, the stall)
+    stays in view at every width. The drawing's slice is cut round that point, never past its edges, so a phone's
+    narrow crop shows the subject, not the middle of the scene (r8: the world hero hid its knight at 390). Without
+    data-focus, or with no script, the drawing keeps its centred slice.
 */
 import ui from '../ui/ui.js';
 
@@ -278,7 +283,26 @@ function bookingBar(bar) {
   });
 }
 
+// the world hero's focus: a viewBox with the hero's own shape, round the drawing's subject, inside the drawing
+function worldFocus(svg) {
+  const [fx, fy] = (svg.getAttribute('data-focus') || '').trim().split(/[\s,]+/).map(Number);
+  const vb = (svg.dataset.viewBox || svg.getAttribute('viewBox') || '').trim().split(/[\s,]+/).map(Number);
+  if (!(fx >= 0 && fx <= 1 && fy >= 0 && fy <= 1) || vb.length !== 4 || vb.some((v) => !Number.isFinite(v)) || vb[2] <= 0 || vb[3] <= 0) return;
+  svg.dataset.viewBox = vb.join(' ');
+  const fit = () => {
+    const r = svg.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    const [x0, y0, w0, h0] = vb, box = r.width / r.height;
+    const w = Math.min(w0, h0 * box), h = Math.min(h0, w0 / box);
+    const x = Math.min(Math.max(x0 + fx * w0 - w / 2, x0), x0 + w0 - w), y = Math.min(Math.max(y0 + fy * h0 - h / 2, y0), y0 + h0 - h);
+    svg.setAttribute('viewBox', [x, y, w, h].map((v) => +v.toFixed(3)).join(' '));
+  };
+  fit();
+  if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(svg); else addEventListener('resize', fit);
+}
+
 function init() {
+  document.querySelectorAll('.hero[data-view="world"] > svg.hero__bg[data-focus]').forEach(worldFocus);
   const title = document.querySelector('.hero--place h1');
   if (title) title.toggleAttribute('data-long-title', title.textContent.trim().split(/\s+/).length >= 7);
   document.querySelectorAll('form.hero-book').forEach(bookingBar);

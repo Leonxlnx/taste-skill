@@ -321,6 +321,27 @@ if (want('dark-kit') && browser) {
   ok('on a dark page: footer-statement keeps the page\'s action, the collectible card is no caption, a centred reading column holds its picture');
 }
 
+// ---------------------------------------------------------------- 10: the world hero's subject on a phone
+// r8 Moss: the world hero (a drawing in a slice viewBox) showed the middle of the scene at 390 and hid the knight at its
+// left. data-focus="x y" on the svg keeps that point in view at every width (layout.js); the plan's hero line asks for it.
+if (want('world-focus')) {
+  const startSrc = fs.readFileSync(path.join(SKILL, 'scripts/start.mjs'), 'utf8');
+  assert.match(startSrc, /name the subject\\'s place with data-focus="x y" on the svg/);
+  ok('the plan\'s world hero line asks for the subject\'s place (data-focus) or a phone composition');
+  if (browser) {
+    const world = (id, focus) => `<section class="hero hero--photo" data-view="world" id="${id}"><svg class="hero__bg" viewBox="0 0 112 64" role="img" aria-label="The knight at the forest's edge" preserveAspectRatio="xMidYMid slice"${focus ? ` data-focus="${focus}"` : ''}><rect width="112" height="64" fill="#0d2b2b"/><rect id="${id}-subject" x="10" y="28" width="8" height="14" fill="#ffc24a"/></svg><div class="wrap"><div class="hero-text"><div class="hero__text" data-plate="panel"><h1>Moss and Ember</h1></div></div></div></section>`;
+    const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Moss and Ember</title><link rel="stylesheet" href="assets/system.css"><link rel="stylesheet" href="assets/layout/layout.css"></head><body><main>${world('focused', '0.125 0.55')}${world('plain', '')}</main><script type="module" src="assets/layout/layout.js"></script></body></html>`;
+    await withPage('world-focus', html, async ({ ev }) => {
+      const box = (id) => ev(`(() => { const r = document.getElementById('${id}-subject').getBoundingClientRect(); return [Math.round(r.left), Math.round(r.right)]; })()`);
+      const [l, r] = await box('focused');
+      assert.ok(l >= 0 && r <= 390, 'the focused subject is in view at 390: ' + [l, r]);
+      const [pl, pr] = await box('plain');
+      assert.ok(pr <= 0 || pl >= 390, 'without data-focus the centred slice leaves it out (the r8 fault): ' + [pl, pr]);
+    }, { width: 390, height: 844 });
+    ok('data-focus keeps the world hero\'s subject in a phone\'s slice; without it the centred slice hides it');
+  }
+}
+
 if (browser) {
   // the kit link first, alone (a non-recursive rmdir removes a junction, never what it points at), then the scratch
   try { fs.rmdirSync(path.join(TMP, 'assets')); } catch { try { fs.unlinkSync(path.join(TMP, 'assets')); } catch { /* gone */ } }
