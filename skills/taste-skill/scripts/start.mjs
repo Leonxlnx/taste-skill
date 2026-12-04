@@ -31,7 +31,7 @@
   node scripts/start.mjs types --page <kind>
       every pairing the kind can be dealt, with its exact Google Fonts link
   node scripts/start.mjs plan --page <kind> [--trade <trade>] [--type <page type>]
-      [--sections N] [--section-plan <file>] [--motion ask] [--effect ask] [--street "<street from brief>"] [--long] [--has photo,ui,film,object,setting,logo,art]
+      [--sections N] [--section-plan <file>] [--motion ask] [--effect ask] [--street "<street from brief>"] [--long] [--has photo,ui,film,object,setting,logo,art] (art: the client's own artwork in hand, named in --brief; never what you will draw)
       [--carry words,list,photos,steps,figures] [--action booking|order|trial|visit|contact|link] [--booking stay|table|class] [--last-section form]
       [--tone warm|editorial|product|tech|playful] [--axis] [--story <id>] [--history .taste-skill/history.json]
       [--hero <id>]   a hero layout the brief prescribes (assets/layout/heroes.json: split, centred, photo, ...): planned
@@ -245,6 +245,8 @@ const TEMPER_WORDS = {
   lively: /\b(fun|playful|weird|cute|cos[yz]|mascot|character|kids?|toys?|snacks?|candy|drinks?|soda|music|festival|merch|silly|cartoon)\b/i,
 };
 const ART_STYLE = /\b(pixel|sprites?|hand[- ]?drawn|painted|drawn|cartoon|illustrated)\b/i;
+// the brief names artwork of the client's own (for --has art): art, artwork, key art, illustrations, paintings, sprites
+const ART_SUPPLIED = /\b(?:art(?:work)?s?|key[- ]art|illustrat\w*|drawings?|paintings?|painted|sprites?|comics?|sketch(?:es|book)?)\b/i;
 const briefWords = typeof opt('brief') === 'string' ? opt('brief') : '';
 
 // The pairs of assets/craft/pairs a section's subject (its "shows" words) and family point to, at most two: the first
@@ -847,9 +849,17 @@ if (cmd === 'deal') {
   const tone = opt('tone');
   if (!['software', 'product', 'service', 'place'].includes(pageType)) throw new Error('invalid hero page type: ' + pageType);
   if (tone && !FIT[page].tones.includes(tone)) throw new Error('invalid tone for ' + page + ': ' + tone);
-  const has = opt('has', HAS_BY_KIND[page].join(','));
+  let has = opt('has', HAS_BY_KIND[page].join(','));
   if (typeof has !== 'string') throw new Error('--has needs a comma-separated list of assets');
   const assets = new Set(String(has).split(',').map(s => s.trim()).filter(Boolean));
+  // --has art is the client's own artwork in hand (key art, illustrations, paintings): never art you will draw. The
+  // plan takes its palette and hero from it, so it is planned only when the brief names it (r8: --has art made the plan
+  // assume client artwork the brief did not give)
+  let artNote = '';
+  if (assets.has('art') && !ART_SUPPLIED.test(briefWords)) {
+    assets.delete('art'); has = [...assets].join(',');
+    artNote = 'left out: --has art is the client\'s own artwork in hand, and the brief names none' + (briefWords ? '' : ' (no --brief)') + '. What you draw is yours, finished to its pair; to plan on supplied art, name it in --brief.';
+  } else if (assets.has('art')) artNote = 'the client\'s own artwork, named in the brief: the palette and the hero are taken from it.';
   const carry = carryFor(page, opt('carry'));
   const run = (file, args) => {
     const result = runNode(file, [...args, '--json'], { encoding: 'utf8' });
@@ -1019,6 +1029,7 @@ if (cmd === 'deal') {
   const ref = '<skill>';
   console.log('\n==== PLAN (build the frame as dealt: palette, type, hero, entrance, nav, footer, close, buttons, mark, density. Use the dealt grounds. Section forms come from the content.) ====');
   const line = (name, value) => console.log('  ' + name.padEnd(13) + value);
+  if (artNote) line('art', artNote);
   line('kind', page + ' · page type ' + pageType + (trade ? ' · trade ' + trade : '') + ' · ' + sections + ' sections · ' + FIT[page].tones.join('/') + ' · ' + (techPage ? 'WebGL available' : 'no WebGL'));
   line('rhythm', rhythm.usualSections + ' ± 2 sections when supported: ' + rhythm.sequence.map((family,i) => family + ' (' + rhythm.widths[i] + ')').join(' → '));
   line('widths', rhythm.rules + (physical ? ' Set data-physical on html. Draw the object with illustrate or use the picture ladder. Give it five of twelve columns or more and 420px height. At 1440px start copy within 200px below navigation when the hero is shorter than the viewport.' : ''));
@@ -1039,7 +1050,7 @@ if (cmd === 'deal') {
   if (['software','tech'].includes(page) && assets.has('ui') && !variant) line('view','For one wide timeline, schedule or board, deal again with --view wide.');
   line('signature', 'before the build, one line in .taste-skill/copy.md: Signature: #<section id> | <the one thing a visitor will remember, from the brief and your own idea, not from a list> | <how: the craft moves and tools it takes>. Mark that section data-signature. It may bend this frame (its own layout, ground, scale, or motion within references/motion.md) and is finished to the bar of its pair before anything else is polished.');
   line('copy first', '.taste-skill/copy.md from references/copy.md. Lint it with node ' + ref + '/scripts/copy-lint.mjs .taste-skill/copy.md');
-  if (artPalette) line('palette','art, type ' + type.id + ': take the grounds, ink and action colour from the art. Run node '+ref+'/scripts/start.mjs brand --page '+page+' --type '+type.id+' --temper '+temper+' --bg "<art ground>" --surface "<second ground>" --ink "<reading ink>" --accent "<action colour>"');
+  if (artPalette) line('palette','art, type ' + type.id + ': take the grounds, ink and action colour from the artwork (the game world you draw, or the client’s). Run node '+ref+'/scripts/start.mjs brand --page '+page+' --type '+type.id+' --temper '+temper+' --bg "<art ground>" --surface "<second ground>" --ink "<reading ink>" --accent "<action colour>"');
   else line('palette', palette.id + ', type ' + type.id + ': node ' + ref + '/scripts/start.mjs css --page ' + page + ' --palette ' + palette.id + ' --type ' + type.id + ' --radius ' + (placePage ? 'sharp' : 'soft') + (expressive ? ' --temper ' + temper : '') + ' --action-colour ' + actionColour + ' --history ' + histFile.split(path.sep).join('/'));
   const heroPairLine = heroPair ? ' · pair ' + heroPair + ' for its visual' : '';
   if (variant==='wide') line('hero',hero.id+' with data-view="wide" and class hero--peek: copy the frame from '+ref+'/assets/layout/wide-view.html and show the project’s working view. Keep labels beside their values on phones.' + heroPairLine);

@@ -271,6 +271,28 @@ if (want('quickstart')) {
   ok('a Quickstart only for a developer tool or a setup step; a consumer app routes to its download or store link');
 }
 
+// ---------------------------------------------------------------- 5: --has art is the client's artwork, named in the brief
+// r8 Pebble: --has art (meant as art the builder would draw) made the plan take its palette "from the art". The flag
+// is the client's own artwork in hand; the planner leaves it out, and says so, when the brief names none.
+if (want('has-art')) {
+  const plan = (brief) => {
+    const dir = fs.mkdtempSync(path.join(TMP, 'plan-'));
+    fs.mkdirSync(path.join(dir, '.taste-skill'));
+    const r = node([path.join(SKILL, 'scripts/start.mjs'), 'plan', '--page', 'software', '--has', 'ui,art', '--brief', brief, '--no-recent', '--no-record'], dir);
+    assert.equal(r.status, 0, r.stderr);
+    return { out: r.stdout, p: JSON.parse(fs.readFileSync(path.join(dir, '.taste-skill/plan.json'), 'utf8')) };
+  };
+  const none = plan('A habit app for iPhone and Android with a pebble mascot');
+  assert.equal(none.p.temper, 'lively');
+  assert.notEqual(none.p.palette, 'art', 'no client artwork in the brief: no palette taken from it');
+  assert.match(none.out, /^  art +left out: --has art is the client's own artwork in hand, and the brief names none/m);
+  const named = plan('A habit app for iPhone and Android; the client supplies its illustrations of the pebble mascot');
+  assert.equal(named.p.palette, 'art', 'artwork the brief names is planned on');
+  assert.match(named.out, /^  art +the client's own artwork, named in the brief/m);
+  assert.match(fs.readFileSync(path.join(SKILL, 'SKILL.md'), 'utf8'), /`art` is the client's own artwork in hand, named in the brief, never art you will draw/);
+  ok('--has art is planned only when the brief names the client\'s artwork, and the plan says what it means');
+}
+
 if (browser) {
   // the kit link first, alone (a non-recursive rmdir removes a junction, never what it points at), then the scratch
   try { fs.rmdirSync(path.join(TMP, 'assets')); } catch { try { fs.unlinkSync(path.join(TMP, 'assets')); } catch { /* gone */ } }
