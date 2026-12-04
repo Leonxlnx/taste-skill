@@ -32,7 +32,7 @@
       every pairing the kind can be dealt, with its exact Google Fonts link
   node scripts/start.mjs plan --page <kind> [--trade <trade>] [--type <page type>]
       [--sections N] [--section-plan <file>] [--motion ask] [--effect ask] [--street "<street from brief>"] [--long] [--has photo,ui,film,object,setting,logo,art]
-      [--carry words,list,photos,steps,figures] [--action booking|order|trial|visit|contact] [--booking stay|table|class] [--last-section form]
+      [--carry words,list,photos,steps,figures] [--action booking|order|trial|visit|contact|link] [--booking stay|table|class] [--last-section form]
       [--tone warm|editorial|product|tech|playful] [--axis] [--story <id>] [--history .taste-skill/history.json]
       [--hero <id>]   a hero layout the brief prescribes (assets/layout/heroes.json: split, centred, photo, ...): planned
                       as given instead of dealt, so the gate's deal-drift holds the page to it
@@ -43,6 +43,8 @@
       copy notes hold. With no flag only place, product and service assume photos. --has names actual
       assets, including product for a photograph of the client's own product, archive for a large set,
       film for footage, route or site for those subjects. For a dated place reservation pass --booking stay|table|class. Service enquiries use one action.
+      --action link: a store, download or app link (Buy on Steam, the App Store, Install): never dealt a form. With no
+      --action, a --primary given here or to the armed gate that names a store, download, install or sign-up is read as link.
       The printed PLAN and the machine-readable plan.json beside the history describe the same page.
 
   --page, the SKILL.md kinds as start.mjs names them:
@@ -558,12 +560,33 @@ const COMP_WHAT = { offer: 'the offer (menu, prices, services)', showcase: 'the 
 const ONCE_A_PAGE = ['bleed-panel', 'mirrored'];
 const sectionsArg = opt('sections', 7);
 let sections = Number(sectionsArg);
-const action = opt('action');
+// the page's main action. link: a store, download or app link (Buy on Steam, the App Store, Install): a link button,
+// never a form (SKILL.md step 2). With no --action, the armed gate's --primary is read: a primary that names a store,
+// a download, an install, a wishlist or a sign-up is a link action, so the deal never makes it a form (r8: a Steam
+// purchase was dealt close-form)
+const LINK_ACTIONS = ['trial', 'visit', 'link'];
+function linkLabel(label) {
+  const s = String(label || '');
+  if (/\b(?:newsletter|news|updates|waitlist|wait list|mailing list|demo|quote|enquir\w*|inquir\w*|contact)\b/i.test(s)) return false;
+  return /\b(?:steam|app store|google play|play store|itch(?:\.io)?|epic games|gog|e-?shop|playstation store|xbox store|microsoft store|wishlist|download|install|get (?:it|the app|the game) on|sign[- ]?up|start (?:a |the |your )?free|try (?:it )?(?:for )?free|open the app|add to (?:chrome|firefox|slack)|play (?:now|free|in (?:the |your )?browser))\b/i.test(s)
+    || /\bbuy(?: [\w-]+){0,5} (?:in|on|at|from) (?:the |our |a )?(?:[\w-]+ )?(?:store|shop)\b/i.test(s);
+}
+function armedPrimary() {
+  if (typeof opt('primary') === 'string') return opt('primary');
+  try {
+    const g = JSON.parse(fs.readFileSync(path.join(path.dirname(String(opt('history', '.taste-skill/history.json'))), 'gate.json'), 'utf8'));
+    return typeof g?.marker?.primary === 'string' ? g.marker.primary : '';
+  } catch { return ''; }
+}
+const actionArg = opt('action');
+const inferredPrimary = actionArg === undefined && ['plan', 'deal'].includes(cmd) ? armedPrimary() : '';
+const action = actionArg !== undefined ? actionArg : linkLabel(inferredPrimary) ? 'link' : undefined;
 const bookingSubject = opt('booking');
 if (['plan', 'deal'].includes(cmd)) {
   if (sectionsArg === true || !Number.isSafeInteger(sections) || sections < 1) { console.error('start: --sections needs a positive integer'); process.exit(2); }
   if (bookingSubject !== undefined && !['stay', 'table', 'class'].includes(bookingSubject)) { console.error('start: --booking needs stay, table or class'); process.exit(2); }
-  if (action !== undefined && !['booking', 'order', 'trial', 'visit', 'contact'].includes(action)) { console.error('start: --action needs booking, order, trial, visit or contact'); process.exit(2); }
+  if (action !== undefined && !['booking', 'order', 'trial', 'visit', 'contact', 'link'].includes(action)) { console.error('start: --action needs booking, order, trial, visit, contact or link'); process.exit(2); }
+  if (actionArg === undefined && action === 'link') console.log('start: the armed primary "' + inferredPrimary + '" is a link (store, download, install or sign-up): dealt as --action link, no form.');
   if (opt('hero') !== undefined) {
     const heroIds = JSON.parse(fs.readFileSync(path.join(here, '..', 'assets', 'layout', 'heroes.json'), 'utf8')).heroes.map((h) => h.id);
     if (!heroIds.includes(opt('hero'))) { console.error('start: --hero needs one of ' + heroIds.join(', ')); process.exit(2); }
@@ -713,7 +736,7 @@ function dealLayout(h) {
   const hasStreet = !!suppliedStreet(briefWords) || typeof namedStreet === 'string' && briefWords.toLowerCase().includes(namedStreet.toLowerCase()) &&
     (/\p{L}/u.test(namedStreet) && /\d/.test(namedStreet) || /^(?:rue|via|calle|rua|avenida|quai|chemin|piazza)\s+\S/i.test(namedStreet));
   for (const sec of KIND_COMPS[k] || []) {
-    if (sec === 'form' && (action === 'trial' || action === 'visit')) continue;
+    if (sec === 'form' && LINK_ACTIONS.includes(action)) continue;
     const edgeOptions = ['place', 'product', 'service'].includes(k) && ['showcase', 'feature'].includes(sec);
     const pool = (sec === 'visit' && !hasStreet ? COMPS.visit.replace('|street-large','') : COMPS[sec]) + (edgeOptions ? '|edge-split|colour-half' : '');
     if (sec === 'feature') {
@@ -1024,6 +1047,7 @@ if (cmd === 'deal') {
   else line('hero', hero.id + (form ? ' data-form="' + form + '"' : '') + ': copy the hero section of ' + ref + '/assets/layout/' + hero.demo + (form === 'foot' ? ' · Use a photograph with a calm lower left at both crops. Fall back to bleed when it has none.' : '') + (['split','collage'].includes(hero.id) && page === 'software' && headline === 'across' ? ' · For a work-led window add data-work-window.' : '') + (peek ? ' · ' + peekLine : '') + (sceneHero ? '. Use the dealt scene for the hero visual and entrance.' : '') + heroPairLine);
   if (book) console.log('  ' + bookLine);
   if (action === 'trial') line('destination','Use a link button to the app. With no address use https://app.brand.example/signup and data-needs="sign-up address". List it first under Client must supply.');
+  if (action === 'link') line('destination','Use a link button to the store, download or app page. With no address use a reserved URL such as https://store.brand.example/ and data-needs="store address". List it first under Client must supply. No form.');
   if (page === 'service') line('work', 'Use supplied project titles or caption the kinds of work. List every stand-in with its section first under Client must supply. Give process steps their deliverables and only durations from the brief.');
   if (order) line('order', 'put the configurator or order pad within the first three sections; give supplied delivery and return terms at the close');
   const entranceDetail = entrance.markup.replace(/^data-enter(?:="[\w-]+")?\s*/, '').replace(/^\((.*)\)$/, '$1');
@@ -1141,5 +1165,5 @@ if (cmd === 'deal') {
     writeHistory(histFile, h);
   }
 } else {
-  console.log('usage: node scripts/start.mjs plan --page <kind> [--sections N] [--carry words,list,photos,steps,figures] [--action booking|order|trial|visit|contact] [--booking stay|table|class] [--last-section form] | deal --page <kind> | css --page <kind> (--palette <id> | --brand <hex>) --type <id> [--radius soft] | brand --page <kind> --bg .. --ink .. --accent .. --type <id> | types --page <kind>\n  kind: ' + PAGES.join(' | '));
+  console.log('usage: node scripts/start.mjs plan --page <kind> [--sections N] [--carry words,list,photos,steps,figures] [--action booking|order|trial|visit|contact|link] [--booking stay|table|class] [--last-section form] | deal --page <kind> | css --page <kind> (--palette <id> | --brand <hex>) --type <id> [--radius soft] | brand --page <kind> --bg .. --ink .. --accent .. --type <id> | types --page <kind>\n  kind: ' + PAGES.join(' | '));
 }

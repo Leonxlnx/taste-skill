@@ -15,7 +15,7 @@
                                                --type gaming means the same. Also read as a game:
                                                --type software with film, photo or setting in --has and no ui
          [--has photo,ui,film,object,setting,ground,logo,art]   material supplied by the brief
-         [--action booking|order|trial|visit|contact]          add --booking stay|table|class for a dated place reservation
+         [--action booking|order|trial|visit|contact|link]     add --booking stay|table|class for a dated place reservation
          [--hero <id>]                         print that one instead of dealing it
          [--history .taste-skill/layout-history.json] [--json] [--stats 1000]
 

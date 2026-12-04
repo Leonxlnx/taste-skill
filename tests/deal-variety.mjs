@@ -223,5 +223,33 @@ for (const kind of kindsToRun) {
   console.log(kind + ' · part frequencies');
   for (const key of Object.keys(counts)) console.log('  ' + key + '  ' + part(key));
 }
+// a link action (a store, download or install) is never dealt a form, named by --action link or read from the armed
+// gate's --primary (r8: "Buy on Steam" with no --action was dealt close-form); a form action keeps its form
+if (!opt('kind') || opt('kind') === 'gaming') {
+  const linkDir = path.join(run, 'link');
+  const deal = (label, args, primary) => {
+    fs.rmSync(linkDir, { recursive: true, force: true });
+    fs.mkdirSync(path.join(linkDir, '.taste-skill'), { recursive: true });
+    if (primary) fs.writeFileSync(path.join(linkDir, '.taste-skill/gate.json'), JSON.stringify({ marker: { page: 'index.html', kind: 'gaming', primary } }));
+    const result = spawnSync(process.execPath, [path.join(root, 'scripts/start.mjs'), 'plan', '--page', 'gaming', '--has', 'art', '--no-recent', ...args],
+      { cwd: linkDir, encoding: 'utf8', windowsHide: true, timeout: 60000 });
+    assert.equal(result.status, 0, label + ': ' + (result.error || result.stderr));
+    return { p: load(path.join(linkDir, '.taste-skill/plan.json')), out: result.stdout };
+  };
+  for (let i = 0; i < 4; i++) {
+    for (const [label, args, primary] of [['--action link', ['--action', 'link'], null], ['armed Buy on Steam', [], 'Buy on Steam'], ['armed Download on the App Store', [], 'Download on the App Store']]) {
+      const { p, out } = deal(label, [...args, '--seed', 'link-' + i], primary);
+      assert.notEqual(p.close, 'close-form', label + ': a link action was dealt close-form');
+      assert(!('form' in p.compositions), label + ': a link action was dealt a form composition');
+      assert(/^  destination  Use a link button to the store/m.test(out), label + ': no link destination line');
+    }
+    for (const [label, args, primary] of [['no action', [], null], ['armed Preorder', [], 'Preorder the deluxe box'], ['--action order', ['--action', 'order'], 'Buy on Steam']]) {
+      const { p, out } = deal(label, [...args, '--seed', 'form-' + i], primary);
+      assert('form' in p.compositions, label + ': a form action lost its form composition');
+      assert(!/^  destination  Use a link button to the store/m.test(out), label + ': read as a link');
+    }
+  }
+  console.log('ok - a link action (named or read from the armed primary) is never dealt a form; a form action keeps it');
+}
 console.table(table);
 console.log('Detailed counts and printed PLAN samples: ' + run);
