@@ -241,7 +241,7 @@ world within the limits of `expressive.md`, each naming its source.
 
    `GATE: SETUP`: arm what a browser can open (step 1) and run it again. `GATE: ERROR`: fix what
    it names (a round, like a FAIL). `GATE: OFF`: after any edit to a closed page run the gate
-   again; never re-arm a closed build with `--start`. When the user tells you to stop or ship as
+   again (one round; report its verdict; at `GATE: OPEN` stop fixing); never re-arm a closed build with `--start`. When the user tells you to stop or ship as
    it is, `gate.mjs --done "<what they said>"`. Never edit the kit's files or hide anything from
    the checker. A FAIL you judge false is waived in `.taste-skill/waivers.json` with its reason
    (`gate.md`), never fixed by gaming the check.

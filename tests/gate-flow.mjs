@@ -163,7 +163,7 @@ for (const [line, h2, alt, noun] of LINES) {
   check(r.code === 2 && /rounds used up\)$/.test(r.last) && has(d2, 'build.done.json') && !has(d2, 'build.json'), `an ERROR at the last round closes the build (${r.last})`, r.out);
   stub(d2, 'ok'); touch(d2, 1);
   r = gate(d2, []);
-  check(r.last === 'GATE: PASS' && /checks it again, round 2 of 2/.test(r.out), `  a changed page after it is checked again, one more round (${r.last})`, r.out);
+  check(r.last === 'GATE: PASS' && /checks the edit once \(round 2 of 2\)/.test(r.out), `  a changed page after it is checked again, one more round (${r.last})`, r.out);
 }
 
 // ---------------------------------------------------------------- 3b. a checker that dies before its report (PR #222)
@@ -192,14 +192,17 @@ for (const [line, h2, alt, noun] of LINES) {
   check(r.code === 0 && !r.decision, 'a hook stop on the unchanged page is allowed', r.out);
   touch(dir, 1); stub(dir, 'fail');
   r = gate(dir, []);
-  check(/^GATE: OPEN 1 \(rounds used up\)/.test(r.last) && /checks it again, round 1 of 1/.test(r.out), `a changed page reopens the build for one more round (${r.last})`, r.out);
+  check(/^GATE: OPEN 1 \(rounds used up\)/.test(r.last) && /checks the edit once \(round 1 of 1\)/.test(r.out), `a changed page reopens the build for one more round (${r.last})`, r.out);
+  // one rule in every round message (r8: "stop fixing" at OPEN, then a fourth round on a changed page): the OPEN says
+  // stop fixing and that a later edit is checked once, the reopen that its verdict is the one to report, no rounds back
+  check(/Stop fixing: .*Any later edit to the page is checked once by the next run \(one round: its verdict is the one to report\); it gives no rounds back\./.test(r.out) && /its verdict is the one to report; a closed build gives no rounds back for fixing/.test(r.out), '  the OPEN and the reopen say one rule', r.out);
   check(has(dir, 'build.done.json') && !has(dir, 'build.json'), '  and that round closes it again');
   r = gate(dir, []);
   check(/^GATE: OFF/.test(r.last), `  then the unchanged page is OFF again (${r.last})`, r.out);
   // the hook: a page changed after the close blocks once (one more round), then lets the session stop
   touch(dir, 2);
   r = gate(dir, [], { hook: 'claude' });
-  check(r.decision && r.decision.decision === 'block' && /rounds used up/.test(r.decision.reason), 'a hook stop on a page changed after the close checks it and blocks once', r.out);
+  check(r.decision && r.decision.decision === 'block' && /rounds used up/.test(r.decision.reason) && /stop fixing\. .*Any later edit to the page is checked once/.test(r.decision.reason), 'a hook stop on a page changed after the close checks it and blocks once, with the same rule', r.out);
   r = gate(dir, [], { hook: 'claude' });
   check(r.code === 0 && !r.decision, '  the next hook stop on it is allowed', r.out);
   // an agent that edits after every block is still let go: the block cap stays the build's first one

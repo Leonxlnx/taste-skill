@@ -77,9 +77,11 @@
   A run whose checks could not all run and found no FAIL is ERROR: it counts rounds as a FAIL does (a run on a changed
   page is a round; at the last round it closes the build); fix what it names and run again. The same crash on an
   unchanged page is retried once, then reused, never run a third time.
-  After a close (PASS, OPEN or --done) the page is fingerprinted as it was. A run on a page that changed since the
-  close (the page or a file it loads) reopens the build for one more round (build.done.json back to build.json); a run
-  on the unchanged page stays GATE: OFF. The hook reopens it too, but never after --done (the user's word), never
+  After a close (PASS, OPEN or --done) the page is fingerprinted as it was. The one rule of a closed build: any later
+  edit is checked once by the next run, one round whose verdict is the one to report, never rounds back for fixing
+  (OPEN says stop fixing; an edit made anyway is still checked, so the report states the page as it is). A run on a
+  page that changed since the close (the page or a file it loads) reopens the build for that one round
+  (build.done.json back to build.json); a run on the unchanged page stays GATE: OFF. The hook reopens it too, but never after --done (the user's word), never
   for a close idle over 24 hours, and never in a session other than the one the build held.
   The last line of a manual run is exactly one of:
     GATE: PASS | GATE: FAIL <n> (round <k> of <max>) | GATE: OPEN <n> (rounds used up) | GATE: QUICK <n> (...)
@@ -1106,8 +1108,8 @@ if (!START && !proj.dir) {
   if (closedHere) {
     const how = { pass: 'with a PASS', open: 'with its rounds used up', done: "at the user's word" }[closedHere.state.status] || '';
     const where = slash(path.relative(base, closedHere.dir)) || '.';
-    if (closedHere.changed) console.log(`gate: the build in ${where} closed ${how}, and its page changed since: run ${GATE} without --quick or --done to check it again (one more round)`);
-    else console.log(`gate: the build in ${where} closed ${how}, and its page has not changed since: nothing to check. A change to the page is checked again by the next run, one more round; never re-arm it with --start to get rounds back`);
+    if (closedHere.changed) console.log(`gate: the build in ${where} closed ${how}, and its page changed since: run ${GATE} without --quick or --done to check the edit once (one round, its verdict the one to report)`);
+    else console.log(`gate: the build in ${where} closed ${how}, and its page has not changed since: nothing to check. ${'Any later edit to the page is checked once by the next run (one round: its verdict is the one to report); it gives no rounds back.'} Never re-arm it with --start to get rounds back`);
     console.log(`GATE: OFF (${closedHere.changed ? 'the build closed; run without --quick to check the changes' : 'the build closed and the page has not changed since'})`); process.exit(0);
   }
   // never arm a folder by accident: only --start (or start.mjs) begins a build
@@ -1182,7 +1184,7 @@ state.marker = marker;
 // a hook stop before the gate's first run by hand in this build: never a round, and its blocks have a ledger of their own
 const early = !!HOOK && !state.manual;
 if (recovered && !HOOK) console.log('gate: build.json is missing or broken, but the rounds in gate.json are still open: the build goes on');
-if (reopened && !HOOK) console.log(`gate: the page changed after the build closed (${{ pass: 'PASS', open: 'rounds used up', done: "the user's word" }[reopened] || reopened}): this run checks it again, round ${(state.round || 0) + 1} of ${MAX}, the last`);
+if (reopened && !HOOK) console.log(`gate: the page changed after the build closed (${{ pass: 'PASS', open: 'rounds used up', done: "the user's word" }[reopened] || reopened}): this run checks the edit once (round ${(state.round || 0) + 1} of ${MAX}), and its verdict is the one to report; a closed build gives no rounds back for fixing`);
 
 // --done: the user ended the build (stop now, or ship it as it is). Their words are recorded, the marker is renamed and
 // every later stop is allowed. Never the agent's own call: an agent that wants to stop fixing has its rounds
@@ -1469,16 +1471,16 @@ if (last && !idle) {
   if (HOOK) {
     if (told) allow('rounds used up, told before', true);
     block(n
-      ? [`tasteskill gate: rounds used up (${MAX} of ${MAX}), ${n} FAIL${n > 1 ? 's' : ''} open${notChecked}:`, top, waivedText(), badWaivers(), 'Rounds used up: stop fixing. Put "GATE: OPEN" and these open FAILs in your report (with any waivers and their reasons), then finish.'].filter(Boolean).join('\n')
+      ? [`tasteskill gate: rounds used up (${MAX} of ${MAX}), ${n} FAIL${n > 1 ? 's' : ''} open${notChecked}:`, top, waivedText(), badWaivers(), 'Rounds used up: stop fixing. Put "GATE: OPEN" and these open FAILs in your report (with any waivers and their reasons), then finish. Any later edit to the page is checked once by the next run (one round: its verdict is the one to report); it gives no rounds back.'].filter(Boolean).join('\n')
       : `tasteskill gate: rounds used up (${MAX} of ${MAX}), and the checks could not run (${what}), so the page was not fully checked. Stop fixing: put "GATE: ERROR (${what}; rounds used up)" and what was not checked in your report, then finish.`);
   }
   if (!n) {
     printAll('gate: rounds used up; no FAIL in what ran, but not everything ran');
-    print('Stop fixing: put the GATE line and what was not checked in your report, then finish.');
+    print('Stop fixing: put the GATE line and what was not checked in your report, then finish. Any later edit to the page is checked once by the next run (one round: its verdict is the one to report); it gives no rounds back.');
     console.log(`GATE: ERROR (${what}; rounds used up)`); process.exit(2);
   }
   printAll(`gate: rounds used up; ${n} FAIL open${reused ? ' (page unchanged since the last run)' : ''}`);
-  print('Stop fixing: put these open FAILs and the waivers in your report, then finish.');
+  print('Stop fixing: put these open FAILs and the waivers in your report, then finish. Any later edit to the page is checked once by the next run (one round: its verdict is the one to report); it gives no rounds back.');
   console.log(`GATE: OPEN ${n} (rounds used up)`); process.exit(1);
 }
 
