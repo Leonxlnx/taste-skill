@@ -215,7 +215,7 @@ Every page's `<head>` holds, as `starter.html` has it:
   the same words [page-meta].
 - `og:title`, `og:description`, `og:type` and `og:image`, with `twitter:card`
   `summary_large_image`. For a card and favicon from the page identity, run tools/share.mjs with its name, headline and mark. For a still of the page's own hero, copy the hero's tile from
-  `shoot.mjs` (`tiles/desktop-sec-01-a.jpg`) beside the page as `share.jpg`.
+  `shoot.mjs` (`tiles/desktop-sec-01-a.jpg`) beside the page as `share.jpg`, after the last change to the page (the gate FAILs an older one).
 - `link rel="icon"`: the client's logo, else the dealt mark as `favicon.svg` (the mark's 24x24 path
   from `system.css` `.mark[data-mark]`, filled with `--p-ink`; for `initial` the letter on a
   rounded square in `--p-ink`).

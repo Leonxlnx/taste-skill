@@ -352,6 +352,38 @@ if (want('demo-enquiry')) {
   ok('"Book a demo" and "Book a call" are enquiries (name, work email); a demo slot and a table still want a day and a time');
 }
 
+// ---------------------------------------------------------------- fix-15 item 6: a link card older than the page
+// r9 Tern: share.jpg was the hero's tile copied at 13:19, the page last edited at 13:29 after a layout change: the link
+// card showed a hero the page no longer had. The gate FAILs share-image when the card is older than the page's last
+// edit and prints the exact shoot and copy; a card made after the last edit passes.
+if (want('share-fresh')) {
+  const dir = path.join(TMP, 'share-fresh');
+  fs.mkdirSync(path.join(dir, '.taste-skill'), { recursive: true });
+  const page = '<!doctype html><html lang="en"><head><meta name="page-type" content="product"><title>Tern: a paper planner</title><meta property="og:image" content="share.jpg"></head><body><main>\n<section id="hero"><h1>One page a day</h1></section></main></body></html>\n';
+  fs.writeFileSync(path.join(dir, 'index.html'), page);
+  fs.writeFileSync(path.join(dir, '.taste-skill', 'copy.md'), '# Copy notes\n\n## Fact sheet\nWhat it is: a test.\nProducts: none\n');
+  fs.writeFileSync(path.join(dir, 'stub.json'), JSON.stringify({ consistency: 'ok' }));
+  fs.writeFileSync(path.join(dir, 'share.jpg'), 'jpeg');
+  const gate = (args) => spawnSync(process.execPath, [path.join(SKILL, 'scripts/gate.mjs'), ...args], { cwd: dir, encoding: 'utf8', timeout: 120000,
+    env: { ...process.env, GATE_STUB: path.join(dir, 'stub.json'), TASTE_SKILL_TMP: TMP, TASTE_SKILL_GATE_HANDOFF: '' } });
+  const shareFails = () => ((JSON.parse(fs.readFileSync(path.join(dir, '.taste-skill', 'gate.json'), 'utf8')).found || {}).fails || []).filter((f) => f.check === 'share-image');
+  const now = Date.now() / 1000;
+  gate(['--start', 'index.html']);
+  fs.utimesSync(path.join(dir, 'share.jpg'), now - 600, now - 600);   // the hero's tile, ten minutes before the last edit
+  fs.utimesSync(path.join(dir, 'index.html'), now, now);
+  gate([]);
+  const stale = shareFails();
+  assert.equal(stale.length, 1, 'a card older than the page FAILs: ' + JSON.stringify(stale));
+  assert.match(stale[0].msg, /share\.jpg is older than the page's last edit \(10 min before it\)/);
+  assert.match(stale[0].fix, /shoot\.mjs" --url index\.html --w 1440 --out shots\/1440\.png --profile \.taste-skill\/profile && cp shots\/tiles\/desktop-sec-01-a\.jpg share\.jpg/);
+  fs.utimesSync(path.join(dir, 'share.jpg'), now + 2, now + 2);   // copied again after the last edit
+  fs.appendFileSync(path.join(dir, 'index.html'), '<!-- a new round -->\n');
+  fs.utimesSync(path.join(dir, 'index.html'), now + 1, now + 1);
+  gate([]);
+  assert.deepEqual(shareFails(), [], 'a card made after the last edit passes');
+  ok('share-image: a card older than the page FAILs with the exact shoot and copy; one made after the last edit passes');
+}
+
 if (browser) {
   // the kit link first, alone (a non-recursive rmdir removes a junction, never what it points at), then the scratch
   try { fs.rmdirSync(path.join(TMP, 'assets')); } catch { try { fs.unlinkSync(path.join(TMP, 'assets')); } catch { /* gone */ } }

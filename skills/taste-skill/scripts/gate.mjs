@@ -35,7 +35,7 @@
         layout-check.js lyFinish: empty-band, blank-screen, placeholder, moment-target, moment-hidden, entrance-heavy,
         reveal-heavy, hover-shift, and console-error for every error or failed file on load; its WARNs (empty-band 15-25%,
         subject-repeat, number-repeat, heading-repeat, moment-idle) never block)
-  and static ones: share-image (og:image or twitter:image names a file the page's folder does not hold), script-twice / script-module (a script loaded twice, a module loaded as a classic script), kit-edited (a file the page loads from assets/ differs from the skill's copy, whitespace,
+  and static ones: share-image (og:image or twitter:image names a file the page's folder does not hold, or one older than the page's last edit), script-twice / script-module (a script loaded twice, a module loaded as a classic script), kit-edited (a file the page loads from assets/ differs from the skill's copy, whitespace,
   quotes and semicolons aside) and checker-gaming (the page's own code looks for a headless browser or an automation
   tool). gaming-suspect, waivable: a user-agent test for headless, or aria-hidden stripped from many pictures.
   deal-drift: the page against what start.mjs plan dealt (.taste-skill/history.json, layout-history.json, else the plan
@@ -494,7 +494,20 @@ function staticChecks(page, html, proj, files) {
       if (!/^(og:image|twitter:image)$/.test(key) || !src || /^(https?:|data:|\/\/)/i.test(src)) continue;
       let ref = src; try { ref = stripRef(src); } catch { /* a bad escape: looked up as written */ }
       const abs = ref.startsWith('/') ? path.join(proj, ref) : path.resolve(path.dirname(page), ref);
-      if (fs.existsSync(abs) && fs.statSync(abs).isFile()) continue;
+      if (fs.existsSync(abs) && fs.statSync(abs).isFile()) {
+        // made before the page's last edit (r9 Tern: the hero's tile copied ten minutes before the last layout change,
+        // so the link card showed a hero the page no longer has): made again after it. 5 s of slack for a copy and an
+        // edit in one go
+        const shot = fs.statSync(abs).mtimeMs, edit = fs.statSync(page).mtimeMs;
+        if (shot + 5000 < edit) {
+          const pg = slash(path.relative(path.dirname(abs), page)) || path.basename(page), img = slash(path.relative(path.dirname(page), abs));
+          const mins = Math.round((edit - shot) / 60000);
+          F.push({ check: 'share-image', where: `<meta ${at.property ? 'property' : 'name'}="${key}" content="${src.slice(0, 60)}">`,
+            msg: `${img} is older than the page's last edit (${mins >= 1 ? mins + ' min' : Math.round((edit - shot) / 1000) + ' s'} before it): a shared link shows a page that is no longer there`,
+            fix: `make it again after the last change, from the page's folder: node "${slash(path.join(here, 'shoot.mjs'))}" --url ${pg} --w 1440 --out shots/1440.png --profile .taste-skill/profile && cp shots/tiles/desktop-sec-01-a.jpg ${img} (a card from tools/share.mjs: run it again)` });
+        }
+        continue;
+      }
       F.push({ check: 'share-image', where: `<meta ${at.property ? 'property' : 'name'}="${key}" content="${src.slice(0, 60)}">`, msg: `${key} names ${src}, which is not beside the page: a shared link shows no picture`,
         fix: `copy the hero's tile from shoot.mjs --w 1440 beside the page: cp shots/tiles/desktop-sec-01-a.jpg share.jpg (and ${key} "share.jpg"), or point it at the card tools/share.mjs made (references/system.md, Head)` });
     }
