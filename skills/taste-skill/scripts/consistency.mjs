@@ -2463,7 +2463,8 @@ function measure(opt) {
   const inFooterLinks = (el, z) => { const f = el.closest('footer'); if (!f) return false; if (el.closest('.closing__links, footer nav, footer ul, footer ol, footer dl')) return true; for (let e = el; e && e !== f; e = e.parentElement) if (tRow.has(e) || rowStat.has(e)) return true; return false; };
   const readingStart = el => {
     const column=el.closest('.reading-column');
-    if (!column || column.querySelector('table,form,[data-ui],figure,img,svg,video')) return false;
+    // its pictures may stand in it too, as half-empty allows (r9 Tern); a table, a form or a UI mock may not
+    if (!column || column.querySelector('table,form,[data-ui]')) return false;
     const r=column.getBoundingClientRect();
     return r.width<=721 && Math.abs((r.left+r.right)/2-innerWidth/2)<=2 && Math.abs(firstLeft(el)-innerBox(column).l)<=2;
   };
@@ -2983,6 +2984,12 @@ function measure(opt) {
       if (prod && prod !== el) continue;
       if (!(/^(IMG|VIDEO|CANVAS|SVG)$/.test(TU(el)) || boxed(el) || prod === el)) continue;
       if (wd(it.r) <= 0.5 * cw || inRowOrSplit(el, z) || el.closest(KIT_UNEVEN)) continue;
+      // a centred reading column (compose.md; half-empty accepts it): a box of at most 720px centred on the container
+      // under its section's heading, centred over it too (r9 Tern: half-empty said centre it, then this FAILed it)
+      if (wd(it.r) <= 721 && Math.abs((it.r.l + it.r.r - c.l - c.r) / 2) < 32) {
+        const h2 = el.closest('section')?.querySelector('h2'), hr = h2?.getBoundingClientRect(), er = el.getBoundingClientRect();
+        if (h2 && (getComputedStyle(h2).textAlign === 'center' || hr.width <= 721) && Math.abs((hr.left + hr.right - er.left - er.right) / 2) < 32) continue;
+      }
       // A working product can take more than three quarters of a two-column hero.
       // Both tracks still need to occupy the wrap, with text beside the visual.
       if (el.matches('.hero__grid > .hero-art') && Math.abs(it.r.r - c.r) <= 2) {
@@ -9520,6 +9527,7 @@ async function pageExists(u) {
 // ---------------------------------------------------------------- the one-line fix printed under every finding
 const FIX = {
   assets: 'fix the path, or remove the reference',
+  'empty-band': 'close the strip where it starts: the section above ends on its content (a split column that ends short: stretch it or move content into it) and both keep the kit padding (no padding, height or min-height of their own); never take a picture out to shorten it, which no-visual and half-empty then FAIL',
   nav: 'make the nav one bar from the content\'s left edge to its right edge, with every link and action inside it',
   'nav-covers': 'make the fixed nav one opaque band across the whole screen, or let it scroll away with the page',
   'nav-family': 'keep one nav on every screen: the same bar, fill, links and type',

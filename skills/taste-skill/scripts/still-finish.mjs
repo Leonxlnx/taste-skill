@@ -286,7 +286,7 @@ export function measurePresence(o = {}) {
           'half-empty',
           'FAIL',
           Math.round(occupied) + 'px occupied across ' + Math.round(referenceWidth) + 'px.',
-          'Use the remaining columns for the subject or centre a reading column.'
+          'Use the remaining columns for the subject (the words beside the picture, both columns ending near one line), or set the words and the picture in one centred .reading-column of at most 720px, its text on its left line (container-edges accepts it); a box wider than 720px runs from the left line of the wrap to its right one.'
         );
     }
     const windows = media.filter((el) => el.matches(frames) && !el.parentElement.closest(frames));

@@ -443,6 +443,36 @@ if (want('ground-line')) {
   ok('the grounds line keeps the count and kinds and calls the order a suggestion (' + [...lines].join(', ') + ' seen)');
 }
 
+// ---------------------------------------------------------------- fix-15 item 5: one way out for three checks
+// r9 Tern: uneven-columns said "or let the taller column lose a picture"; the builder dropped the split and the next
+// run FAILed half-empty ("centre a reading column"), no-visual and container-edges (a 720px box from x 80 to 800 must
+// reach both wrap edges, though half-empty accepts a centred column of up to 720px); empty-band gave no fix line. The
+// fix lines now point the same way (a centred column of at most 720px with the words and the picture, never a picture
+// taken out), and container-edges accepts that column. The same box set on the left still FAILs both.
+if (want('one-way-out')) {
+  const check = fs.readFileSync(path.join(SKILL, 'assets/layout/layout-check.js'), 'utf8');
+  assert.doesNotMatch(check, /lose a picture/, 'uneven-columns no longer says to drop a picture');
+  assert.match(check, /add\('empty-band', name\(a\.el\) \+ ' \/ ' \+ name\(b\.el\), [^;]*EMPTY_BAND_FIX\)/, 'the between-sections empty-band carries a fix line');
+  for (const [f, re] of [['assets/layout/layout-check.js', /one centred \.reading-column of at most 720px[^']*never take the picture out/], ['scripts/still-finish.mjs', /one centred \.reading-column of at most 720px, its text on its left line \(container-edges accepts it\)/], ['scripts/consistency.mjs', /'empty-band': 'close the strip where it starts[^']*never take a picture out/]])
+    assert.match(fs.readFileSync(path.join(SKILL, f), 'utf8'), re, f);
+  ok('uneven-columns, half-empty and empty-band give one way out: a centred column of at most 720px, never a picture taken out');
+  if (browser) {
+    const list = '<div class="oldlist" style="background:#ecebe6;border-radius:12px;padding:24px"><ul style="margin:0;padding:0;list-style:none;display:grid;gap:12px"><li>Plan the week: overdue</li><li>Reply to 212 messages: unread</li><li>Review the Q3 notes: overdue</li><li>Update the goals: open</li><li>Book the dentist: open</li><li>Water the plants: open</li></ul></div>';
+    const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tern: a paper planner</title>
+<link rel="stylesheet" href="assets/system.css"><style>:root{--font-display:system-ui,sans-serif;--font-text:system-ui,sans-serif}</style></head><body><main>
+<section class="hero"><div class="wrap"><h1>Most productivity apps make you feel behind</h1><p class="t-lead">One page a day, three things that matter.</p></div></section>
+<section class="section" id="centred"><div class="wrap"><div class="reading-column" style="max-width:720px;margin-inline:auto"><h2>The apps we tried first</h2><p>Each one added a list, a streak and a count of what was late.</p>${list}<svg viewBox="0 0 720 160" width="720" height="160" role="img" aria-label="Six apps on one phone, each with a red count"><rect width="720" height="160" rx="12" fill="#d9d6cc"/><circle cx="80" cy="80" r="40" fill="#c0392b"/></svg></div></div></section>
+<section class="section" id="left"><div class="wrap"><h2>The apps we tried next</h2><p>Each one added a list, a streak and a count of what was late.</p><div style="max-width:720px">${list}</div></div></section>
+</main></body></html>`;
+    const f = await consistency('one-way-out', html);
+    const at = (check, part) => f.filter((x) => x.check === check && x.sev === 'FAIL' && ((x.sel || '') + ' ' + (x.msg || '')).includes(part));
+    assert.deepEqual([...at('container-edges', '#centred'), ...at('half-empty', '#centred')], [], 'a centred .reading-column of 720px with the words, the box and a picture: ' + JSON.stringify(f.filter((x) => /container-edges|half-empty/.test(x.check) && /#centred/.test(x.sel + x.msg))));
+    assert.ok(at('container-edges', '#left').some((x) => /The wide div runs from/.test(x.msg)), 'the same box on the left still FAILs container-edges: ' + JSON.stringify(f.filter((x) => x.check === 'container-edges')));
+    assert.ok(at('half-empty', '#left').length, 'and half-empty: ' + JSON.stringify(f.filter((x) => x.check === 'half-empty')));
+    ok('a centred column of 720px passes half-empty and container-edges; the same box on the left FAILs both');
+  }
+}
+
 if (browser) {
   // the kit link first, alone (a non-recursive rmdir removes a junction, never what it points at), then the scratch
   try { fs.rmdirSync(path.join(TMP, 'assets')); } catch { try { fs.unlinkSync(path.join(TMP, 'assets')); } catch { /* gone */ } }

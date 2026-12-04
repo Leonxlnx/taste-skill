@@ -571,6 +571,8 @@ window.lyCheck = function lyCheck(opts = {}) {
   });
   // Measure adjacent occupied edges, including the padding chosen for same-ground and thin sections.
   const {max} = window.lyRules.air();
+  // the same way out as uneven-columns and half-empty give, so fixing one never trips another (r9 Tern)
+  const EMPTY_BAND_FIX = 'close the strip where it starts: the section above ends on its content (a split column that ends short: stretch it or move content into it, as uneven-columns says) and both keep the kit padding (no padding, height or min-height of their own); never take a picture out to shorten it, which no-visual and half-empty then FAIL';
   for (let i = 0; i + 1 < info.length; i++) {
     const a = info[i], b = info[i + 1];
     if (a.free || b.free || a.held || b.held || !a.ink.length || !b.ink.length) continue;
@@ -584,7 +586,7 @@ window.lyCheck = function lyCheck(opts = {}) {
     if (gap < minimum - .5 && !joinedPhotos && !(a.el.matches('.hero') && (a.layer || window.lyRules.fullPicture(a.el)))) add('section-air', name(a.el) + ' / ' + name(b.el), Math.round(gap) + 'px between sections, minimum ' + minimum + 'px');
     if (!b.el.matches(".section--pause") && gap > max + .5 && window.lyRules.colour(a.el) === window.lyRules.colour(b.el)) {
       const blank = window.lyRules.blankRun([a.el,b.el],a.cBot,b.cTop);
-      if (blank>max+.5) add('empty-band', name(a.el) + ' / ' + name(b.el), Math.round(blank) + 'px of continuous empty ground, limit ' + max + 'px');
+      if (blank>max+.5) add('empty-band', name(a.el) + ' / ' + name(b.el), Math.round(blank) + 'px of continuous empty ground, limit ' + max + 'px', EMPTY_BAND_FIX);
     }
   }
   if (info.length && (info[0].el.matches('.hero,.section--hero') || info[0].el.querySelector('h1'))) {
@@ -750,7 +752,7 @@ window.lyFinish = async function lyFinish(opts = {}) {
       if (worst && worst.f > 0.2) {
         const c = worst.short, what = c.matches('figure, picture, img') || (c.querySelector('img') && !c.querySelector('h2, h3, p')) ? 'the picture column' : 'the text column';
         add('uneven-columns', secName(s), `${what} of a split ends ${Math.round(worst.px)}px (${pct(worst.f)} of the section's ${Math.round(h)}px) above the other column's lowest content: an empty area beside the taller column`,
-          'stretch the shorter column (align-self: stretch, its picture or card grown to the foot with height: 100% and object-fit: cover) or move content into it (the hours, a fact list, the link row), or let the taller column lose a picture', worst.f > 0.3 ? undefined : 'WARN');
+          'stretch the shorter column (align-self: stretch, its picture or card grown to the foot with height: 100% and object-fit: cover) or move content into it (the hours, a fact list, the link row), or set the words and the picture in one centred .reading-column of at most 720px, its text on its left line (half-empty and container-edges accept it); never take the picture out, which no-visual and half-empty then FAIL', worst.f > 0.3 ? undefined : 'WARN');
       }
     }
     // its screens, one by one (a short last piece under 40% of a screen is padding). A pinned moment or a scene moves
