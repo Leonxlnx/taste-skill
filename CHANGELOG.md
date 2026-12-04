@@ -54,6 +54,10 @@ The model has good ideas and executes them crude: a thermal camera as eleven fla
 - The plan says what `--has art` means, asks for a Quickstart only where there is a setup step, reads the signature move back, and names the footer's class.
 - The link card: the run copies the hero's tile to `share.jpg` and the gate fails an `og:image` file that is missing.
 - The craft pairs use their own product names and no builder words; the motion parts take their words from the markup; an interior studio's stand-in photos are rooms.
+- A second `start.mjs plan` with the same inputs keeps its deal and prints it again (`--redeal` deals a new one; other inputs say they replace it); `--story <id>` changes the story only. The gate's deal-drift names the deal it holds the page to (`plan.json`, its time and seed).
+- The close is dealt to the section plan's close row: a row that shows a subject gets a close with a picture, one that shows nothing a close without, and the plan gives that close one recipe.
+- Every script answers `--help` (or `-h`) with its usage and exits before it reads, writes or opens anything.
+- A room rate the fact sheet derives from the brief's rate is no assumed price; a picture marked `data-overlap` may lie across its neighbour's edge; an ask that names a service to avoid ("book direct instead of through booking.com") is no booking through it.
 
 ### Community fixes
 
