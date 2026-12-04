@@ -1,0 +1,72 @@
+#!/usr/bin/env node
+// photos.mjs search for an interior design studio (2.5.4, Studio Vale: its searches came back with an IKEA store, a
+// cocktail bar, an apartment hotel and a woman at home). No network: Commons is a stub (globalThis.fetch, loaded with
+// node --import before photos.mjs runs). It checks:
+//  1. an interior studio's own search words are rooms; --trade studio with a plan brief naming an interior design
+//     studio asks for rooms too; a yoga studio, a restaurant and a hotel keep their words;
+//  2. the query for a room of a home leaves out people and other businesses, a restaurant's query does not;
+//  3. a result whose title or categories name a shop, a bar, a hotel or a person is dropped, a plain room is kept;
+//  4. when nothing fitting comes back, search prints the drawn stand-in (the photo-stand-in pair) instead.
+//   node tests/photos-search.mjs
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const SCRIPT = process.env.PHOTOS_MJS || fileURLToPath(new URL('../skills/taste-skill/scripts/photos.mjs', import.meta.url));
+const P = await import(pathToFileURL(SCRIPT).href);
+const ROOMS = ['living room interior', 'kitchen interior', 'bedroom interior', 'dining room interior'];
+
+// 1. the words
+assert.equal(typeof P.termsFor, 'function', 'photos.mjs exports termsFor');
+assert.deepEqual(P.termsFor('interior design studio'), ROOMS);
+assert.deepEqual(P.termsFor('yoga studio')[0], 'yoga studio');
+assert.deepEqual(P.termsFor('restaurant interior')[0], 'restaurant kitchen');
+assert.deepEqual(P.termsFor('hotel')[0], 'hotel facade');
+// 2. the query
+assert.match(P.searchText('living room interior', ''), / -people\b.* -restaurant\b.* -shop\b/);
+assert.match(P.searchText('kitchen interior', 'interior design studio'), / -woman\b/);
+assert.doesNotMatch(P.searchText('restaurant kitchen', 'restaurant'), / -restaurant\b/);
+assert.doesNotMatch(P.searchText('hotel bedroom', 'hotel'), / -hotel\b/);
+// 3. the filter, on what Studio Vale's searches returned
+for (const [t, c] of [['IKEA store, Interior design, Living room, Rostov-on-Don, Russia', ''], ['Interior of a house showing a kitchen and a woman seated in a living room (1564058)', ''],
+  ['Aleksandra Vailokaitienė (née Jurašaitytė) in her apartment at Vienybės Square 8, Kaunas, 1930s. Lithuania', ''], ['Interior of apartment hotel in Kotka', ''],
+  ['Interior entrance to the Campbell Apartment, September 2025', 'Bars in Manhattan|Grand Central Terminal']]) assert(P.offRoom(t, c), `"${t}" is not a room of a home`);
+for (const t of ['Living Room Mid-City New Orleans', 'Kitchen of 1940s apartment at Nordiska museet', 'White kitchen with dark blue tiling', 'Rotterdam Cube House living room',
+  'Cozy modern bedroom with plush pillows and elegant drapes in bright daylight', 'Interieur, woonkamer met inbouw servieskast, vitrinekast en betegelde wand - Rouveen - 20330241 - RCE']) assert(!P.offRoom(t, 'Living rooms in the Netherlands|Kitchens'), `"${t}" is a room`);
+
+// 4. the command, against a stub of Commons
+const tmp = fs.mkdtempSync(path.join(process.env.TASTE_SKILL_TMP || os.tmpdir(), 'photos-search-'));
+const STUB = path.join(tmp, 'stub.mjs');
+fs.writeFileSync(STUB, `import fs from 'node:fs';
+const pages = JSON.parse(fs.readFileSync(process.env.STUB_PAGES, 'utf8'));
+globalThis.fetch = async (u) => { fs.appendFileSync(process.env.STUB_LOG, new URL(u).searchParams.get('gsrsearch') + '\\n');
+  return new Response(JSON.stringify({ query: { pages } }), { status: 200, headers: { 'content-type': 'application/json' } }); };
+`);
+let id = 1000;
+const page = (title, cats = '') => ({ pageid: ++id, index: id, title: 'File:' + title + '.jpg', imageinfo: [{ url: `https://upload.wikimedia.org/wikipedia/commons/a/ab/F${id}.jpg`,
+  descriptionurl: `https://commons.wikimedia.org/wiki/File:F${id}.jpg`, width: 3000, height: 2000, mime: 'image/jpeg',
+  extmetadata: { LicenseShortName: { value: 'CC BY 4.0' }, LicenseUrl: { value: 'https://creativecommons.org/licenses/by/4.0' }, Artist: { value: 'A. Photographer' }, ObjectName: { value: title }, Categories: { value: cats } } }] });
+function search(pages, args) {
+  const dir = fs.mkdtempSync(path.join(tmp, 'p-'));
+  fs.mkdirSync(path.join(dir, '.taste-skill'));
+  fs.writeFileSync(path.join(dir, '.taste-skill', 'plan.json'), JSON.stringify({ trade: 'studio', brief: 'Site for Studio Vale, an interior design studio in Amsterdam run by two designers.' }));
+  fs.writeFileSync(path.join(dir, 'pages.json'), JSON.stringify(pages));
+  const env = { ...process.env, STUB_PAGES: path.join(dir, 'pages.json'), STUB_LOG: path.join(dir, 'log.txt') }; delete env.TASTE_SKILL_RECENT;
+  const r = spawnSync(process.execPath, ['--import', pathToFileURL(STUB).href, SCRIPT, 'search', ...args, '--out', dir], { encoding: 'utf8', env, timeout: 60000 });
+  return { out: r.stdout + r.stderr, log: fs.existsSync(env.STUB_LOG) ? fs.readFileSync(env.STUB_LOG, 'utf8').trim().split('\n') : [], found: fs.existsSync(path.join(dir, '.taste-skill', 'found.json')) };
+}
+const unfit = [page('IKEA store, Interior design, Living room, Rostov-on-Don, Russia'), page('Interior of a house showing a kitchen and a woman seated in a living room'),
+  page('Interior entrance to the Campbell Apartment, September 2025', 'Bars in Manhattan|Grand Central Terminal')];
+let r = search(unfit, ['--trade', 'studio']);
+assert.deepEqual(r.log.map((q) => q.split(' filetype:')[0]), ROOMS, '--trade studio with an interior studio brief searches rooms\n' + r.out);
+assert(r.log.every((q) => / -people\b/.test(q)), 'every room query leaves out people\n' + r.log.join('\n'));
+assert(!r.found, 'nothing unfitting is kept in found.json\n' + r.out);
+assert.match(r.out, /photo-stand-in\.html/, 'nothing fits: the drawn stand-in is named\n' + r.out);
+r = search([...unfit, page('Living Room Mid-City New Orleans', 'Living rooms in Louisiana')], ['living room interior']);
+assert(r.found && /Living Room Mid-City/.test(r.out) && !/IKEA|Campbell|woman seated/.test(r.out), 'the room is kept, the shop, the bar and the woman are not\n' + r.out);
+assert.doesNotMatch(r.out, /photo-stand-in\.html/, 'a fitting room: no drawn stand-in line\n' + r.out);
+fs.rmSync(tmp, { recursive: true, force: true });
+console.log('ok - photos.mjs search: an interior studio asks for rooms, drops shops, bars, hotels and people, and names the drawn stand-in when nothing fits');

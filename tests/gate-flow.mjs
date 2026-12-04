@@ -496,6 +496,31 @@ for (const whole of [false, true]) {
   check(r.last === 'GATE: PASS' && has(dir, 'build.done.json') && state(dir).round === 1, `two rounds, a change listed and made: PASS, still round 1 (${r.last})`, r.out);
 }
 
+// ---------------------------------------------------------------- 12b. the link card
+// share-image: og:image names share.jpg and the folder has none (2.5.4: r8-haiku-fika) FAILs, naming the copy; with the
+// file there, and for a remote card, it passes
+{
+  const dir = path.join(TMP, 'share');
+  fs.mkdirSync(path.join(dir, '.taste-skill'), { recursive: true });
+  const page = (img) => `<!doctype html><html lang="en"><head><meta name="page-type" content="product"><title>Test</title><meta property="og:image" content="${img}"><!-- <meta name="twitter:image" content="old.jpg"> --></head><body><main>\n<section id="hero"><h1>A test page</h1></section></main></body></html>\n`;
+  fs.writeFileSync(path.join(dir, 'index.html'), page('share.jpg'));
+  fs.writeFileSync(path.join(dir, '.taste-skill', 'copy.md'), '# Copy notes\n\n## Fact sheet\nWhat it is: a test.\nProducts: none\n');
+  fs.writeFileSync(path.join(dir, 'stub.json'), JSON.stringify({ consistency: 'ok' }));
+  gate(dir, ['--start', 'index.html']);
+  let r = gate(dir, []);
+  const fails = (state(dir).found || {}).fails || [];
+  check(/^GATE: FAIL/.test(r.last) && fails.some(f => f.check === 'share-image' && /share\.jpg/.test(f.msg) && /desktop-sec-01-a\.jpg/.test(f.fix)), 'og:image names share.jpg, which is not there: share-image FAILs and names the copy', r.out);
+  check(!fails.some(f => f.check === 'share-image' && /old\.jpg/.test(f.msg)), '  and a <meta> inside a comment is not read', JSON.stringify(fails));
+  fs.writeFileSync(path.join(dir, 'share.jpg'), 'jpeg');
+  fs.appendFileSync(path.join(dir, 'index.html'), '<!-- share.jpg made -->\n');
+  r = gate(dir, []);
+  check(!(((state(dir).found || {}).fails) || []).some(f => f.check === 'share-image'), 'with share.jpg beside the page: no share-image', r.out);
+  fs.writeFileSync(path.join(dir, 'index.html'), page('https://example.com/card.jpg'));
+  fs.rmSync(path.join(dir, 'share.jpg'));
+  r = gate(dir, []);
+  check(!(((state(dir).found || {}).fails) || []).some(f => f.check === 'share-image'), 'a remote og:image is not looked up', r.out);
+}
+
 // ---------------------------------------------------------------- 13. the signature move
 {
   const env = { GATE_TEST_SIGNATURE: 'on' };

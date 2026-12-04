@@ -28,6 +28,18 @@ const craftMd = readFileSync(join(skill, 'references', 'craft.md'), 'utf8');
 const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]));
 const files = walk(craftDir);
 const pairs = readdirSync(join(craftDir, 'pairs')).filter((f) => f.endsWith('.html')).sort();
+// 1b. the finished half is what a builder copies: no builder words a visitor reads there (house rule 1), no file name
+// ("photos/dining.webp"), no "stand-in" or "placeholder", in its text, an SVG <text>, or an alt, aria-label or title
+const FILE_NAME = /\b[\w-]+(?:\/[\w-]+)*\.(?:jpe?g|png|webp|avif|gif|svg|mp4|webm)\b/i, BUILDER = /\bstand-?ins?\b|\bplaceholders?\b/i;
+const finishedText = (html) => [...html.matchAll(/<figure class="finished">([\s\S]*?)<figcaption><b>Finished\.<\/b>/g)].flatMap((m) => {
+  const h = m[1].replace(/<!--[\s\S]*?-->/g, ' ').replace(/<(style|script|template|defs)\b[\s\S]*?<\/\1>/gi, ' ');
+  return [...[...h.matchAll(/\s(?:alt|aria-label|title)="([^"]*)"/g)].map((a) => a[1]), ...h.replace(/<[^>]+>/g, '\n').split('\n').map((t) => t.trim()).filter(Boolean)];
+});
+for (const rel of ['index.html', ...pairs.map((f) => 'pairs/' + f)]) {
+  const said = finishedText(readFileSync(join(craftDir, rel), 'utf8')).filter((t) => FILE_NAME.test(t) || BUILDER.test(t));
+  assert.equal(said.length, 0, `${rel}: the finished half shows builder words a visitor would read: ${said.slice(0, 3).map((t) => JSON.stringify(t.slice(0, 60))).join(', ')}`);
+}
+console.log('ok - no file name or builder word in the finished half of ' + pairs.length + ' pairs and the gallery');
 assert(pairs.length >= 22, `assets/craft/pairs holds ${pairs.length} pairs; twenty-two are the minimum`);
 assert(existsSync(join(craftDir, 'index.html')), 'assets/craft/index.html is missing');
 

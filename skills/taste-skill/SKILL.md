@@ -215,7 +215,7 @@ world within the limits of `expressive.md`, each naming its source.
      their reference says, with every name, number and logo rewritten to the client's; run
      `node <skill>/scripts/icons.mjs scan index.html --out assets/icons --colour` last. A form is the starter's
      `booking-form` (`system.md`, Forms).
-   - Credits: the one footer line from `photos.mjs credits`. Use `tools/share.mjs` for the link card and favicon. A hero still can use `shots/tiles/desktop-sec-01-a.jpg`.
+   - Credits: the one footer line from `photos.mjs credits`. Use `tools/share.mjs` for the link card and favicon. The link card is `share.jpg` beside the page, the hero's tile copied in step 6 (or a card from `tools/share.mjs`); the gate FAILs an `og:image` whose file is missing [share-image].
 
 6. **Check and look.** Only the skill's scripts, one headless Chrome each (WebGL on the CPU),
    one at a time in the foreground with a 10-minute timeout; never in the background, a windowed
@@ -226,6 +226,7 @@ world within the limits of `expressive.md`, each naming its source.
    node <skill>/scripts/copy-lint.mjs index.html --kind <kind> --category "<what is sold>"
    node <skill>/scripts/motion-lint.mjs index.html --kind <kind>
    node <skill>/scripts/shoot.mjs --url index.html --w 1440 --out shots/1440.png --profile <dir>
+   cp shots/tiles/desktop-sec-01-a.jpg share.jpg   # the link card og:image names: the hero's tile
    node <skill>/scripts/shoot.mjs --url index.html --w 390 --out shots/390.png --profile <dir>
    node <skill>/scripts/gate.mjs index.html
    node <skill>/scripts/inspect.mjs index.html --round --profile <dir>

@@ -129,9 +129,13 @@ function recentIds(r, trade) {
 
 // ------------------------------------------------------------------ live search words, for what the library lacks
 // (references/photos.md, Live search). A trade word in --trade, or the first rule its word matches
+// an interior design studio shows rooms of homes, never an artist's, a brand's or a photographer's studio (2.5.4: Studio
+// Vale's searches came back with an IKEA store, a cocktail bar, an apartment hotel and a woman at home)
+const INTERIOR = /\binterior(?:s\b| (?:design|architect|decorat|styl))|\bhome styl|\brenovat/i;
 const TERMS = [
   [/yoga|pilates|wellness|\bspa\b|sauna|massage|retreat/i, ['yoga studio', 'yoga class', 'pilates studio', 'sauna interior']],
   [/potter|ceramic|clay/i, ['pottery wheel', 'pottery studio', 'ceramics workshop']],
+  [INTERIOR, ['living room interior', 'kitchen interior', 'bedroom interior', 'dining room interior']],
   [/studio|atelier/i, ['artist studio', 'design studio', 'photography studio']],
   [/bike|bicycle|cycl/i, ['bicycle workshop', 'bicycle repair stand', 'bicycle mechanic', 'city bicycle', 'cargo bicycle']],
   [/hotel|guest ?house|\binn\b|lodge|b&b|bed and breakfast|hostel|cabin/i, ['hotel facade', 'guesthouse', 'hotel room', 'hotel bedroom', 'inn exterior']],
@@ -143,7 +147,7 @@ const TERMS = [
   [/caf[eé]|coffee|espresso|roast/i, ['coffee shop interior', 'espresso machine', 'coffee roaster', 'cafe interior']],
   [/florist|flower|bouquet/i, ['florist shop', 'flower bouquet', 'flower market']],
 ];
-const termsFor = (word) => { const hit = TERMS.find(([re]) => re.test(String(word || ''))); return hit ? hit[1] : []; };
+export const termsFor = (word) => { const hit = TERMS.find(([re]) => re.test(String(word || ''))); return hit ? hit[1] : []; };
 
 // a brief's word for its trade
 // no trade: a business whose subject the library cannot show without passing another's work as its own
@@ -680,25 +684,40 @@ function readFound(...outs) {
 const LICENCE_OK = /^(cc0|cc[ -]by(-sa)?[ -]\d|public domain|pd\b|pdm)/i;
 // a file of something other than a photograph of the subject, or one a builder cannot pass as a neutral stand-in
 const NOT_A_PHOTO = /\b(logo|sign(?:age|board)?|map|diagram|drawing|poster|screenshot|chart|plan|coat of arms|flag|painting|illustration|engraving|lithograph|stamp|postcard|advert|brochure|label|render(?:ing)?|3d|cgi|collage)\b/i;
+// a room of a home (an interior studio's living room, kitchen, bedroom): the search leaves out people and other
+// businesses, and a file whose title or categories name a restaurant, cafe, bar, hotel, shop, brand, logo or a person
+// is dropped (a stand-in is never another business's room or a stranger at home)
+const HOME_ROOM = /\b(?:living|sitting|dining|drawing|bed|bath) ?rooms?\b|\bkitchens?\b|\bapartments?\b|\bflats?\b|\bhomes?\b|\bhouses?\b|\bwoonkamer|\binterieur/i;
+const NOT_HOME = /\b(?:restaurant|caf[eé]|coffee|bar|pub|bistro|hotel|hostel|inn|shop|store|showroom|boutique)s?\b/i;
+export const homeRoom = (q, trade) => INTERIOR.test(String(trade || '')) || (HOME_ROOM.test(q) && !NOT_HOME.test(q));
+const NOT_A_ROOM = /\b(?:restaurants?|caf[eé]s?|coffee ?(?:shop|house)s?|(?<!breakfast )bars?(?! ?stools?)|pubs?|bistros?|brasseries?|diners?|canteens?|hotels?|hostels?|lobb(?:y|ies)|stores?|shops?|showrooms?|boutiques?|malls?|ikea|brands?|logos?|trademarks?|people|persons?|m[ae]n|wom[ae]n|girls?|boys?|couples?|portraits?|selfies?|staff|crowds?|seated|posing|née)\b|\bsitting\b(?! ?rooms?)|\bin (?:his|her|their) (?:apartment|home|house|flat|room)\b/i;
+export const offRoom = (title, categories = '') => NOT_A_ROOM.test(String(title) + ' | ' + String(categories));
+export const searchText = (q, trade) => q + ' filetype:bitmap -painting -paintings -drawing -engraving -illustration -lithograph -poster -map' +
+  (homeRoom(q, trade) ? ' -people -woman -man -portrait -restaurant -cafe -bar -hotel -store -shop -showroom -ikea' : '');
+const DRAWN = `a drawn stand-in is the better choice than a photograph of the wrong room: the room in two inks of the page at the photograph's crop, finished to the pair ${slash(path.join(HERE, '..', 'assets', 'craft', 'pairs', 'photo-stand-in.html'))} (a shopfront or a street: shop-front.html beside it); list it under Client must supply with the photograph to shoot`;
 const stripHtml = (s) => String(s || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;|&#160;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 async function searchCmd() {
   const words = positional().join(' ').trim();
   const tradeWord = typeof opt('trade') === 'string' ? opt('trade') : '';
-  const queries = words ? [words] : termsFor(tradeWord);
-  if (!queries.length) die(tradeWord ? `no search words for "${tradeWord}": name the subject, e.g. photos.mjs search "${tradeWord} interior" (a game: its setting in plain words, "flooded coastal town at dusk")` : 'usage: photos.mjs search "<what the photograph shows>" [--trade <trade>] [--count 12] [--min 1600] [--orientation landscape|portrait] [--out .]');
   const out = typeof opt('out') === 'string' ? opt('out') : '.';
+  // the run's trade word for every design practice is "studio": the plan's brief says when it is an interior studio
+  const brief = (() => { try { return String(JSON.parse(fs.readFileSync(path.join(out, '.taste-skill', 'plan.json'), 'utf8')).brief || ''); } catch { return ''; } })();
+  const trade = /^studios?$/i.test(tradeWord) && INTERIOR.test(brief) ? 'interior design studio' : tradeWord;
+  const queries = words ? [words] : termsFor(trade);
+  if (!queries.length) die(tradeWord ? `no search words for "${tradeWord}": name the subject, e.g. photos.mjs search "${tradeWord} interior" (a game: its setting in plain words, "flooded coastal town at dusk")` : 'usage: photos.mjs search "<what the photograph shows>" [--trade <trade>] [--count 12] [--min 1600] [--orientation landscape|portrait] [--out .]');
   const count = Math.max(1, Math.min(60, parseInt(opt('count', 12), 10) || 12));
   const per = Math.max(3, Math.ceil(count / queries.length));
   const min = Math.max(800, parseInt(opt('min', 1600), 10) || 1600);
   const orient = opt('orientation');
   const recent = recentIds(readRecent(), '');
   const seen = new Set(), results = [], failed = [];
+  let offRooms = 0;
   for (const [qi, q] of queries.entries()) {
     const u = 'https://commons.wikimedia.org/w/api.php?' + new URLSearchParams({
       action: 'query', format: 'json', formatversion: '2', generator: 'search', gsrnamespace: '6', gsrlimit: '50',
       // photographs only: paintings, prints and drawings of the subject are left out by their categories' words
-      gsrsearch: q + ' filetype:bitmap -painting -paintings -drawing -engraving -illustration -lithograph -poster -map',
-      prop: 'imageinfo', iiprop: 'url|size|mime|extmetadata', iiextmetadatafilter: 'LicenseShortName|LicenseUrl|Artist|ObjectName|Restrictions',
+      gsrsearch: searchText(q, trade),
+      prop: 'imageinfo', iiprop: 'url|size|mime|extmetadata', iiextmetadatafilter: 'LicenseShortName|LicenseUrl|Artist|ObjectName|Restrictions|Categories',
     });
     let data = null, err = '';
     for (let attempt = 0; attempt < 4 && !data; attempt++) {
@@ -720,6 +739,7 @@ async function searchCmd() {
       const licence = val('LicenseShortName');
       if (seen.has(id) || ii.mime !== 'image/jpeg' || ii.width < min || !LICENCE_OK.test(licence) || /\b(nc|nd)\b/i.test(licence)) continue;
       if (/personality|trademark|insignia/i.test(val('Restrictions')) || NOT_A_PHOTO.test(title)) continue;
+      if (homeRoom(q, trade) && offRoom(title + ' | ' + val('ObjectName'), val('Categories'))) { offRooms++; continue; }
       const ratio = Math.round((ii.width / ii.height) * 100) / 100;
       const orientation = ratio >= 1.05 ? 'landscape' : ratio <= 0.95 ? 'portrait' : 'square';
       if (orient && orient !== true && orientation !== orient) continue;
@@ -747,7 +767,8 @@ async function searchCmd() {
     store.photos = [...(store.photos || []).filter((p) => !ids.has(p.id)), ...keep];
     writeJson(file, store);
   }
-  if (opt('json')) { console.log(JSON.stringify({ queries, photos: keep, failed }, null, 1)); return; }
+  const rooms = queries.some((q) => homeRoom(q, trade));
+  if (opt('json')) { console.log(JSON.stringify({ queries, photos: keep, failed, ...(offRooms ? { leftOut: offRooms } : {}), ...(rooms && !keep.length ? { drawn: DRAWN } : {}) }, null, 1)); return; }
   console.log(`search: ${keep.length} candidate${keep.length === 1 ? '' : 's'} from Wikimedia Commons (JPEG, ${min}px wide or more, CC0, CC BY, CC BY-SA or public domain) for ${queries.map((q) => `"${q}"`).join(', ')}\n`);
   for (const p of keep) {
     console.log(`${p.id.padEnd(11)} ${String(p.width + 'x' + p.height).padEnd(10)} ${p.orientation.padEnd(9)} ${p.licence.padEnd(13)} ${p.by.slice(0, 40)}${recent.has(p.id) ? '  [another build used it lately]' : ''}`);
@@ -755,7 +776,8 @@ async function searchCmd() {
     console.log(`            ${p.page}`);
   }
   if (failed.length) console.log('\nnot searched: ' + failed.join('; '));
-  if (!keep.length) { console.log(`nothing fits: other words (the subject plainly, "bicycle workshop", "hotel room"), --min 1200, or leave the slot to the client's own photograph or type`); return; }
+  if (offRooms) console.log(`\n${offRooms} left out: the title or categories name a restaurant, cafe, bar, hotel, shop, brand or a person, not a room of a home`);
+  if (!keep.length) { console.log(`nothing fits: other words (the subject plainly, "bicycle workshop", "hotel room"), --min 1200, or leave the slot to the client's own photograph or type`); if (rooms) console.log(DRAWN); return; }
   console.log(`\n- candidates only: open each page and look at the file full size. Keep a frame only when it shows the subject sharp, in plain colour, with no readable name, logo or sign of another business, no face shown as the client's staff or guests, no landmark passed off as the client's place; one light and grade across the set (references/photos.md, Live search)
 - every frame used is a STAND-IN: list it in the build report with the client's photograph to shoot in its place; nothing on the page says so (no caption); write its alt text new, the file's title names someone else's place
 - kept in ${slash(foundFile(out))}; fetch takes the ids like library ids:

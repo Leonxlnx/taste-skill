@@ -35,7 +35,7 @@
         layout-check.js lyFinish: empty-band, blank-screen, placeholder, moment-target, moment-hidden, entrance-heavy,
         reveal-heavy, hover-shift, and console-error for every error or failed file on load; its WARNs (empty-band 15-25%,
         subject-repeat, number-repeat, heading-repeat, moment-idle) never block)
-  and static ones: script-twice / script-module (a script loaded twice, a module loaded as a classic script), kit-edited (a file the page loads from assets/ differs from the skill's copy, whitespace,
+  and static ones: share-image (og:image or twitter:image names a file the page's folder does not hold), script-twice / script-module (a script loaded twice, a module loaded as a classic script), kit-edited (a file the page loads from assets/ differs from the skill's copy, whitespace,
   quotes and semicolons aside) and checker-gaming (the page's own code looks for a headless browser or an automation
   tool). gaming-suspect, waivable: a user-agent test for headless, or aria-hidden stripped from many pictures.
   deal-drift: the page against what start.mjs plan dealt (.taste-skill/history.json, layout-history.json, else the plan
@@ -483,6 +483,17 @@ function staticChecks(page, html, proj, files) {
       if (mod || told.has(key)) continue;
       let text = ''; try { text = fs.readFileSync(path.resolve(path.dirname(page), key), 'utf8'); } catch { continue; }
       if (/^\s*(import|export)\s[^(]|import\.meta/m.test(codeOnly(text))) F.push({ check: 'script-module', where: `<script src="${src}">`, msg: `${src} is a module (import/export) loaded as a classic script: it throws on load and does nothing`, fix: `<script type="module" src="${src}"></script>, once, as the starter loads it` });
+    }
+    // share-image: the link card (og:image, twitter:image) is a file beside the page (2.5.4: r8-haiku-fika and
+    // r8-sonnet-pebble named share.jpg and never made it; a shared link showed no picture). A remote one is not read.
+    for (const m of html.replace(/<!--[\s\S]*?-->/g, ' ').matchAll(/<meta\b[^>]*>/gi)) {
+      const at = attrs(m[0]), key = String(at.property || at.name || '').toLowerCase(), src = String(at.content || '').trim();
+      if (!/^(og:image|twitter:image)$/.test(key) || !src || /^(https?:|data:|\/\/)/i.test(src)) continue;
+      let ref = src; try { ref = stripRef(src); } catch { /* a bad escape: looked up as written */ }
+      const abs = ref.startsWith('/') ? path.join(proj, ref) : path.resolve(path.dirname(page), ref);
+      if (fs.existsSync(abs) && fs.statSync(abs).isFile()) continue;
+      F.push({ check: 'share-image', where: `<meta ${at.property ? 'property' : 'name'}="${key}" content="${src.slice(0, 60)}">`, msg: `${key} names ${src}, which is not beside the page: a shared link shows no picture`,
+        fix: `copy the hero's tile from shoot.mjs --w 1440 beside the page: cp shots/tiles/desktop-sec-01-a.jpg share.jpg (and ${key} "share.jpg"), or point it at the card tools/share.mjs made (references/system.md, Head)` });
     }
     // a play control with no film behind it (2.5.3: a trailer poster's play disc opened a store search): it plays a
     // video file the page has, or opens the trailer's own page the brief gives (a store page, a video page), or is not

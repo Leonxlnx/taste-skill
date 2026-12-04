@@ -95,7 +95,7 @@ Pairs: `assets/craft/pairs/dark-hero.html`, `pricing.html`, `quote.html`, `proof
 - **Quote with its context.** Set the sentence at 36 to 52 px with a hanging mark, and mark the phrase that carries the claim. Beside it put what the words are about: the person's own picture, screen or result, with a date and one measured figure. Name, trade and place go under it. Never invent the person.
 - **Marks in one ink.** In a wall of customers every mark is in the page's ink at 70 to 85% and fits one box, in cells divided by hairlines. Two cells go to the figure the names add up to. Fix a drawn wordmark's width with `textLength`. Real customers with permission, or no wall.
 - **A picture in every card.** Each feature card shows its own moment of the product on more than half of the card, in one palette and one light. One card is two to four times the others. An icon in a tinted square is not a picture.
-- **Stand-in with a subject.** Until a photograph arrives, its frame holds the subject drawn in two inks of the page, in the photograph's proportion and crop, with grain and one line naming the file. A grey box with a word is not a placeholder.
+- **Stand-in with a subject.** Until a photograph arrives, its frame holds the subject drawn in two inks of the page, in the photograph's proportion and crop, with grain; the file it stands in for is named in the build report, never on the page. A grey box with a word is not a placeholder.
 
 ## A finish checklist
 

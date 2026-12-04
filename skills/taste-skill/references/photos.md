@@ -17,7 +17,7 @@ The library supplies licensed detail photographs of hands, tools, materials and 
 
 If the brief names a region, pass `--place "<region>"` or `--brief BRIEF.md`. A landscape of that region can lead. Use `--own-land` for land sections when the brief says the business uses that land. A live search can supply a street, a room of the right kind or the material the page names. Do not claim stock depicts a named client's work.
 
-For a project case, show the client’s photograph when supplied. Otherwise use a whole interior of the right kind, identify the reference in the case and list it as a stand-in in the report. A plan can explain the change beside that picture. List the client shots needed to replace stand-ins. Where no photograph of the right kind exists yet, the frame holds a drawn stand-in: its subject in two inks of the page, in the photograph's proportion, with one line naming the file (`assets/craft/pairs/photo-stand-in.html`). Never a grey box. For a guesthouse ask for each whole room from the door, the building, the breakfast as served and a daylight detail. For a workshop ask for the bench, a hand using the tool and the finished piece.
+For a project case, show the client’s photograph when supplied. Otherwise use a whole interior of the right kind, identify the reference in the case and list it as a stand-in in the report. A plan can explain the change beside that picture. List the client shots needed to replace stand-ins. Where no photograph of the right kind exists yet, the frame holds a drawn stand-in: its subject in two inks of the page, in the photograph's proportion; the file it stands in for is named in the build report, never on the page (`assets/craft/pairs/photo-stand-in.html`). Never a grey box. For a guesthouse ask for each whole room from the door, the building, the breakfast as served and a daylight detail. For a workshop ask for the bench, a hand using the tool and the finished piece.
 
 ## A product without photographs (PH-04)
 
@@ -36,6 +36,7 @@ its source's own (Commons, creativecommons.org, Unsplash). With `--trade` and no
 |---|---|
 | yoga, pilates, spa, wellness | yoga studio, yoga class, pilates studio, sauna interior |
 | pottery, ceramics | pottery wheel, pottery studio, ceramics workshop |
+| an interior design studio, interiors, home styling | living room interior, kitchen interior, bedroom interior, dining room interior (no people, no restaurant, bar, hotel or shop: those results are left out; with none left, draw the room to the `photo-stand-in` pair) |
 | a studio (art, design, photography) | artist studio, design studio, photography studio |
 | bike shop or workshop | bicycle workshop, bicycle repair stand, bicycle mechanic, city bicycle, cargo bicycle |
 | hotel, guesthouse, inn | hotel facade, guesthouse, hotel room, hotel bedroom, inn exterior (the building and the rooms: never the library) |
