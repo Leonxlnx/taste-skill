@@ -73,8 +73,10 @@
 import fs from 'node:fs';
 import { imageSize } from './image-size.mjs';
 import path from 'node:path';
-import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { request } from './lib/net.mjs';
+import { ffmpeg, hasFfmpeg } from './lib/proc.mjs';
+import { writeFile, writeJson, copyFile, moveFile, ensureDir } from './lib/files.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 // a path printed in a command: absolute, forward slashes, quoted when it holds a space (the same in Git Bash, PowerShell and cmd)
@@ -103,15 +105,16 @@ function refuse(trade, why) {
 // ------------------------------------------------------------------ recent photographs, across builds
 // the frames every build that shares one file was dealt or fetched (shared with start.mjs, which keeps its palettes
 // there): a page in a new folder starts with an empty --history, so without it two builds of one trade show the same
-// frames. Opt-in: only a path set in TASTE_SKILL_RECENT is read or written; by default nothing leaves the project.
-const RECENT_FILE = process.env.TASTE_SKILL_RECENT === 'off' ? null : process.env.TASTE_SKILL_RECENT || null;
+// frames. Opt-in: only a path named with --recent <file> or TASTE_SKILL_RECENT is read or written; by default nothing
+// leaves the project.
+const RECENT_FILE = (() => { const v = typeof opt('recent') === 'string' ? opt('recent') : process.env.TASTE_SKILL_RECENT; return !v || v === 'off' ? null : path.resolve(v); })();
 function readRecent() {
   if (!RECENT_FILE || opt('no-recent')) return null;
   try { const r = JSON.parse(fs.readFileSync(RECENT_FILE, 'utf8')); return r && typeof r === 'object' && !Array.isArray(r) ? r : {}; } catch { return {}; }
 }
 function writeRecent(r) {
   if (!r) return;
-  try { fs.mkdirSync(path.dirname(RECENT_FILE), { recursive: true }); fs.writeFileSync(RECENT_FILE, JSON.stringify(r, null, 1) + '\n'); } catch { /* optional: never stop a deal over it */ }
+  try { writeJson(RECENT_FILE, r); } catch { /* optional: never stop a deal over it */ }
 }
 // how lately and how often another build used each frame: the last 6 deals of this trade (the last one counts 6, the
 // oldest 1) and the last 60 frames fetched anywhere (1 each); a frame with no score is fresh
@@ -296,8 +299,7 @@ function writeHistory(file, hist, deal) {
   hist.data.photos = [...hist.deals, deal].slice(-40);
   // the file is shared with start.mjs, which reads palettes and types without a default
   for (const k of ['palettes', 'types']) if (!Array.isArray(hist.data[k])) hist.data[k] = [];
-  fs.mkdirSync(path.dirname(path.resolve(file)), { recursive: true });
-  fs.writeFileSync(file, JSON.stringify(hist.data, null, 1) + '\n');
+  writeJson(file, hist.data);
 }
 
 // ------------------------------------------------------------------ pick
@@ -701,7 +703,7 @@ async function searchCmd() {
     let data = null, err = '';
     for (let attempt = 0; attempt < 4 && !data; attempt++) {
       try {
-        const r = await fetch(u, { headers: { 'User-Agent': UA, Accept: 'application/json' }, signal: AbortSignal.timeout(30000) });
+        const r = await request(u, { headers: { 'User-Agent': UA, Accept: 'application/json' }, signal: AbortSignal.timeout(30000) });
         if (r.status === 429 || r.status >= 500) { err = 'HTTP ' + r.status; await sleep(2000 * 2 ** attempt); continue; }
         if (!r.ok) { err = 'HTTP ' + r.status; break; }
         const text = await r.text();
@@ -743,8 +745,7 @@ async function searchCmd() {
     try { store = JSON.parse(fs.readFileSync(file, 'utf8')); } catch { /* new */ }
     const ids = new Set(keep.map((p) => p.id));
     store.photos = [...(store.photos || []).filter((p) => !ids.has(p.id)), ...keep];
-    fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, JSON.stringify(store, null, 1) + '\n');
+    writeJson(file, store);
   }
   if (opt('json')) { console.log(JSON.stringify({ queries, photos: keep, failed }, null, 1)); return; }
   console.log(`search: ${keep.length} candidate${keep.length === 1 ? '' : 's'} from Wikimedia Commons (JPEG, ${min}px wide or more, CC0, CC BY, CC BY-SA or public domain) for ${queries.map((q) => `"${q}"`).join(', ')}\n`);
@@ -820,7 +821,8 @@ function fileUrl(p, w) {
 async function download(url) {
   for (let attempt = 0; attempt < 5; attempt++) {
     let r;
-    try { r = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'image/*' }, signal: AbortSignal.timeout(60000) }); } catch { await sleep(1500 * (attempt + 1)); continue; }
+    // lib/net.mjs: picsum.photos (and its fastly redirect) or upload.wikimedia.org only, every redirect checked
+    try { r = await request(url, { headers: { 'User-Agent': UA, Accept: 'image/*' }, signal: AbortSignal.timeout(60000) }); } catch (e) { if (/^net:/.test(e.message)) throw e; await sleep(1500 * (attempt + 1)); continue; }
     if (r.ok) {
       const buf = Buffer.from(await r.arrayBuffer());
       if (buf[0] === 0xff && buf[1] === 0xd8) return buf;
@@ -833,7 +835,7 @@ async function download(url) {
 }
 // the width the browser should fetch for: the shown width, or for a wide photograph cropped into a taller box
 // (a hero that fills the screen, a 4:5 frame on a phone) the box's height times the photograph's ratio
-const FFMPEG = (() => { try { return spawnSync('ffmpeg', ['-version'], { stdio: 'ignore' }).status === 0; } catch { return false; } })();
+// ffmpeg is looked for only when a photograph is converted (lib/proc.mjs hasFfmpeg runs ffmpeg -version once)
 // the hero is Recipe 3's top photograph: the full width of the screen and 480 px tall, so the browser is told 100vw, never a vh term
 // (a vh term sends a tablet and a 3x phone to the largest file). On a phone a place hero's photograph grows from 4:3 to at most 4:5
 // into what its words leave, so its crop is 4:5 (a 4:3 one shown that tall is blown up 1.7x)
@@ -841,18 +843,22 @@ const HERO_CROP = { w: 780, h: 975, media: '(max-width: 639px)' }; // PH-28: the
 const kb = (f) => Math.round(fs.statSync(f).size / 1024);
 // a JPEG as WebP (smaller at the same look) when ffmpeg is on the path
 function toWebp(buf) {
-  if (!FFMPEG) return null;
-  const r = spawnSync('ffmpeg', ['-loglevel', 'error', '-i', 'pipe:0', '-c:v', 'libwebp', '-quality', '78', '-compression_level', '6', '-f', 'webp', 'pipe:1'], { input: buf, maxBuffer: 1 << 28 });
+  if (!hasFfmpeg()) return null;
+  const r = ffmpeg(['-loglevel', 'error', '-i', 'pipe:0', '-c:v', 'libwebp', '-quality', '78', '-compression_level', '6', '-f', 'webp', 'pipe:1'], { input: buf, maxBuffer: 1 << 28 });
   return r.status === 0 && r.stdout.length > 1000 && r.stdout.length < buf.length ? r.stdout : null;
 }
 // the phone crop of a hero: cover-cropped to 780x975 around the photograph's focus, from the first file at least that tall
 function cropFile(from, to, focus) {
-  if (!FFMPEG) return false;
+  if (!hasFfmpeg()) return false;
   const [fx, fy] = (focus || '50% 50%').split(/\s+/).map((v) => Math.min(1, Math.max(0, parseFloat(v) / 100)));
   const { w, h } = HERO_CROP;
   const vf = `scale=${w}:${h}:force_original_aspect_ratio=increase:flags=lanczos,crop=${w}:${h}:'(iw-${w})*${fx}':'(ih-${h})*${fy}'`;
-  const r = spawnSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', from, '-vf', vf, '-c:v', 'libwebp', '-quality', '74', '-compression_level', '6', to]);
-  return r.status === 0 && fs.existsSync(to);
+  // ffmpeg writes a new file of its own name beside the crop (-n: never over a file), renamed over it: never through a link
+  const tmp = path.join(path.dirname(to), `.${path.basename(to)}.${process.pid}.${Math.random().toString(36).slice(2, 10)}.webp`);
+  const r = ffmpeg(['-loglevel', 'error', '-n', '-i', from, '-vf', vf, '-c:v', 'libwebp', '-quality', '74', '-compression_level', '6', tmp]);
+  if (r.status !== 0 || !fs.existsSync(tmp)) { try { fs.rmSync(tmp, { force: true }); } catch { /* none */ } return false; }
+  try { moveFile(tmp, to); } catch { try { fs.rmSync(tmp, { force: true }); } catch { /* left */ } return false; }
+  return fs.existsSync(to);
 }
 function sizesFor(p, hero) {
   const r = Math.max(1, Math.round(p.ratio * 100) / 100);
@@ -894,7 +900,7 @@ async function fetchCmd() {
   const lqip = !!opt('lqip');
   const rel = String(opt('dir', 'assets/img')).replace(/\\/g, '/').replace(/\/$/, '');
   const dir = path.join(out, rel);
-  fs.mkdirSync(dir, { recursive: true });
+  ensureDir(dir);
   const credFile = path.join(dir, 'credits.json');
   let cred = { note: 'Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.', photos: [] };
   try { cred = JSON.parse(fs.readFileSync(credFile, 'utf8')); } catch { /* new */ }
@@ -922,7 +928,7 @@ async function fetchCmd() {
         use = [...new Map(use.map((f) => [f.w, f])).values()].sort((x, y) => x.w - y.w);
         for (const f of use) {
           const name = 'photo-' + id + '-' + f.w + path.extname(f.file);
-          fs.copyFileSync(libFile(f), fileIn(dir, name));
+          copyFile(libFile(f), fileIn(dir, name));
           files.push({ file: name, w: f.w, kb: Math.round(fs.statSync(fileIn(dir, name)).size / 1024) });
         }
       } else {
@@ -935,7 +941,7 @@ async function fetchCmd() {
           if (webp) buf = webp;
           const ext = webp ? '.webp' : '.jpg';
           const file = w === big ? 'photo-' + id + ext : 'photo-' + id + '-' + w + ext;
-          fs.writeFileSync(fileIn(dir, file), buf);
+          writeFile(fileIn(dir, file), buf);
           files.push({ file, w, kb: Math.round(buf.length / 1024) });
           if (p.source === 'commons') await sleep(700); // Commons answers 429 to quick runs
         }
@@ -974,11 +980,11 @@ async function fetchCmd() {
     if (over.length) console.log('  over the weight cap (' + capKb + ' KB): ' + over.map((f) => f.file + ' ' + f.kb + ' KB').join(', ') + ' (every file of this photograph is over it: pick another, or re-encode it)');
     if (isHero && srcW < 1440) console.log('  the hero is ' + srcW + ' wide: a 1440 screen at 2x would want 2880, which the library does not hold (PH-27); the page keeps the largest file within the cap');
     if (isHero && !crop) console.log('  no phone crop: ffmpeg is not on the path (the phone sizes term on the img fetches a file that covers a 4:5 box at 390 until a 780x975 crop exists)');
-    if (!isHero && !p.files && p.source === 'commons' && !FFMPEG) console.log('  JPEG: ffmpeg is not on the path, so no WebP (PH-27 asks for WebP or AVIF)');
+    if (!isHero && !p.files && p.source === 'commons' && !hasFfmpeg()) console.log('  JPEG: ffmpeg is not on the path, so no WebP (PH-27 asks for WebP or AVIF)');
     if (p.standIn) console.log('  a live search result: a STAND-IN for the client\'s own photograph; list it in the build report, write its alt text new');
     saved.push(id);
   }
-  fs.writeFileSync(credFile, JSON.stringify(cred, null, 1) + '\n');
+  writeJson(credFile, cred);
   // the shared recent file: the next build on this machine puts these frames behind the fresh ones
   const recentLog = readRecent();
   if (recentLog && saved.length) { recentLog.fetched = [...(Array.isArray(recentLog.fetched) ? recentLog.fetched.filter((x) => !saved.includes(x)) : []), ...saved].slice(-120); writeRecent(recentLog); }
@@ -1067,7 +1073,7 @@ function creditsCmd() {
   if (opt('text')) console.log(creditText(used));
   else if (opt('write')) {
     const brand = ((/<title>([^<:]*)/i.exec(html) || [])[1] || 'Home').trim() || 'Home';
-    fs.writeFileSync(path.join(out, href), creditsPage(out, href, used, brand));
+    writeFile(path.join(out, href), creditsPage(out, href, used, brand));
     console.log('wrote ' + path.join(out, href) + ' (' + used.length + ' credits, in the site\'s legal-page shell)\n\nthe footer line, in the legal row (the only credit in the footer):\n' + line);
   } else {
     console.log('1. the footer line, in the legal row (replacing starter.html\'s credits block): ONE line, no credit per photograph\n\n' + line + '\n\n2. the list: its own page (' + href + ', or: node ' + cmdPath(path.join(HERE, 'photos.mjs')) + ' credits --out ' + cmdPath(out) + (opt('dir') && opt('dir') !== true ? ' --dir ' + opt('dir') : '') + ' --write) or a block outside the footer\n\n' + creditList(used));

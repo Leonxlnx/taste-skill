@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Rebuild the recipe links and the three galleries from their worked fragments.
 // The HTML shells own their headers, navigation, palettes and stylesheet order.
-import {readdirSync, readFileSync, writeFileSync} from 'node:fs';
+import {readdirSync, readFileSync} from 'node:fs';
+import {writeFile} from './lib/files.mjs';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
@@ -45,7 +46,7 @@ for (const [filename, ids] of Object.entries(galleries)) {
   if (!parts.every(p => html.includes(p.section) && html.includes(p.css) && (!p.module || html.includes(p.module)))) {
     throw Error('Incomplete gallery shell: ' + filename);
   }
-  writeFileSync(file, html);
+  writeFile(file, html);
   console.log(filename + ': ' + parts.length + ' worked sections');
 }
 
@@ -60,6 +61,6 @@ const firstRecipe = '## What every recipe assumes';
 const updated = original.includes(begin)
   ? original.replace(/<!-- recipe index -->[\s\S]*?<!-- end recipe index -->/, block)
   : original.replace(firstRecipe, block + '\n\n' + firstRecipe);
-writeFileSync(library, updated);
+writeFile(library, updated);
 console.log('Section library: ' + headings.length + ' recipe groups');
 

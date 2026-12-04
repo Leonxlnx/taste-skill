@@ -23,10 +23,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
-import http from 'node:http';
 import zlib from 'node:zlib';
-import { spawn, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { startChrome, findBrowser, CPU_GL } from '../../../scripts/lib/browser.mjs';
+import { createStaticServer, listenLocal } from '../../../scripts/lib/serve.mjs';
+import { writeFile, ensureDir } from '../../../scripts/lib/files.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DIR = path.resolve(HERE, '..');                   // assets/scenes
@@ -100,7 +101,7 @@ function buildIndex({ quiet = false, write = true } = {}) {
     process.exitCode = 2;
     return index;
   }
-  if (write) { fs.mkdirSync(path.dirname(target), { recursive: true }); fs.writeFileSync(target, JSON.stringify(index, null, 1) + '\n'); }
+  if (write) writeFile(target, JSON.stringify(index, null, 1) + '\n');
   if (!quiet && write) console.log(`wrote ${fwd(target)} (from the scenes in ${fwd(BASE)})`);
   if (!quiet) { console.log(`index: ${scenes.length} scenes (${Object.entries(fits).map(([k, n]) => `${k} ${n}`).join(', ')})`); if (problems.length) console.log('problems:\n  ' + problems.join('\n  ')); }
   return index;
@@ -167,43 +168,28 @@ function sheet(rows, gap = 12, bg = [40, 40, 40]) {
 }
 
 /* ------------------------------------------------------------------ server */
-const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.woff': 'font/woff', '.txt': 'text/plain' };
-function server(port, root = ROOT) {
-  const srv = http.createServer((req, res) => {
-    let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
-    if (p.endsWith('/')) p += 'index.html';
-    const file = path.join(root, p);
-    if (!file.startsWith(root) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end('not found'); }
-    res.writeHead(200, { 'content-type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream', 'cache-control': 'no-store' });
-    fs.createReadStream(file).pipe(res);
-  });
-  return new Promise((resolve, reject) => { srv.on('error', reject); srv.listen(port, '127.0.0.1', () => resolve(srv)); });
+// lib/serve.mjs: 127.0.0.1 only, GET and HEAD, nothing outside the served folder (links and junctions followed first)
+async function server(port, root = ROOT) {
+  const srv = createStaticServer(root);
+  await listenLocal(srv, port, port);
+  return srv;
 }
 
 /* ------------------------------------------------------------------ Chrome */
 function findChrome() {
-  const c = [process.env.CHROME_PATH, 'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe'];
-  const f = c.find(p => p && fs.existsSync(p));
+  const f = findBrowser();
   if (!f) throw new Error('no Chrome found (set CHROME_PATH)');
   return f;
 }
+// a fresh profile folder under the profile folder, removed at close; the protocol over a pipe, no debugging port
+// (lib/browser.mjs)
 async function chrome(profile, W, H) {
-  fs.mkdirSync(profile, { recursive: true });
-  const portFile = path.join(profile, 'DevToolsActivePort');
-  try { fs.rmSync(portFile); } catch { /* none */ }
-  const child = spawn(findChrome(), ['--headless=new', `--user-data-dir=${profile}`, '--remote-debugging-port=0', '--no-first-run', '--no-default-browser-check',
-    '--disable-extensions', '--hide-scrollbars', '--mute-audio', '--disable-gpu', '--use-angle=swiftshader', '--enable-unsafe-swiftshader',
-    `--window-size=${W},${H}`, 'about:blank'], { stdio: 'ignore', windowsHide: true });
-  const kill = () => { if (child.exitCode != null) return; try { execFileSync('taskkill', ['/PID', String(child.pid), '/T', '/F'], { stdio: 'ignore' }); } catch { try { child.kill(); } catch { /* gone */ } } };
-  let dport = null;
-  for (let i = 0; i < 150 && !dport; i++) { await sleep(100); try { dport = parseInt(fs.readFileSync(portFile, 'utf8'), 10) || null; } catch { /* not yet */ } }
-  if (!dport) { kill(); throw new Error('Chrome did not start'); }
-  const ver = await (await fetch(`http://127.0.0.1:${dport}/json/version`)).json();
-  const ws = new WebSocket(ver.webSocketDebuggerUrl);
-  await new Promise((r, j) => { ws.addEventListener('open', r, { once: true }); ws.addEventListener('error', j, { once: true }); });
-  let id = 0; const pend = new Map(), subs = [];
-  ws.addEventListener('message', e => { const m = JSON.parse(e.data); if (m.id && pend.has(m.id)) { pend.get(m.id)(m); pend.delete(m.id); } else subs.forEach(f => f(m)); });
-  const send = (method, params = {}, sessionId) => new Promise(r => { const i = ++id; pend.set(i, r); ws.send(JSON.stringify({ id: i, method, params, sessionId })); });
+  const b = startChrome({ exe: findChrome(), base: profile, args: ['--disable-extensions', '--hide-scrollbars', '--mute-audio', ...CPU_GL, `--window-size=${W},${H}`] });
+  const kill = () => b.kill();
+  await b.ready;
+  const subs = [];
+  b.on(m => subs.forEach(f => f(m)));
+  const send = b.send;
   const { result: { targetId } } = await send('Target.createTarget', { url: 'about:blank' });
   const { result: { sessionId } } = await send('Target.attachToTarget', { targetId, flatten: true });
   const S = async (m, p) => { const r = await send(m, p, sessionId); if (r.error) throw new Error(`${m}: ${r.error.message}`); return r.result; };
@@ -218,7 +204,7 @@ async function chrome(profile, W, H) {
   let loaded = null;
   subs.push(m => { if (m.sessionId === sessionId && m.method === 'Page.loadEventFired' && loaded) loaded(); });
   const nav = async url => { const p = new Promise(r => { loaded = r; }); await S('Page.navigate', { url }); await Promise.race([p, sleep(20000)]); loaded = null; };
-  const close = async () => { try { await Promise.race([send('Browser.close'), sleep(3000)]); } catch { /* closing */ } await sleep(300); kill(); };
+  const close = () => b.close();
   return { S, ev, nav, logs, close, kill };
 }
 
@@ -238,7 +224,7 @@ async function cmdShoot() {
   const only = list(opt('only'));
   const scenes = page && page !== true ? [{ id: 'page', states: {} }] : idx.scenes.filter(s => !only || only.includes(s.id));
   if (!scenes.length) die('shoot: no scene matches --only');
-  fs.mkdirSync(path.resolve(out), { recursive: true });
+  ensureDir(path.resolve(out));
   const srv = await server(port);
   const guard = setTimeout(() => { console.error('shoot: timed out'); process.exit(2); }, 25 * 60 * 1000);
   const report = [];
@@ -268,7 +254,7 @@ async function cmdShoot() {
             await sleep(st.wait ?? 700);
             const { data } = await c.S('Page.captureScreenshot', { format: 'png' });
             const file = path.join(path.resolve(out), `${s.id}-${w}-${String(name).replace(/[^\w.]/g, '')}.png`);
-            fs.writeFileSync(file, Buffer.from(data, 'base64'));
+            writeFile(file, Buffer.from(data, 'base64'));
             rows.push(file);
           }
           const live = geo.live ? 'live' : 'REST (not live)';
@@ -285,10 +271,10 @@ async function cmdShoot() {
         const imgs = stNames.map(n => path.join(path.resolve(out), `${s.id}-${w}-${String(n).replace(/[^\w.]/g, '')}.png`)).filter(fs.existsSync).map(fp => shrink(decodePNG(fs.readFileSync(fp)), f));
         if (imgs.length) rows.push(imgs);
       }
-      if (rows.length) fs.writeFileSync(path.join(path.resolve(out), `${s.id}-sheet.png`), sheet(rows));
+      if (rows.length) writeFile(path.join(path.resolve(out), `${s.id}-sheet.png`), sheet(rows));
       html.push(`<h2>${s.id}</h2>` + widths.map(w => `<div class="row">${stNames.map(n => `<figure><img src="${s.id}-${w}-${String(n).replace(/[^\w.]/g, '')}.png" loading="lazy"><figcaption>${w} · ${n}</figcaption></figure>`).join('')}</div>`).join(''));
     }
-    fs.writeFileSync(path.join(path.resolve(out), 'index.html'), `<!doctype html><meta charset="utf-8"><title>Big scenes</title><style>body{font:14px system-ui;margin:24px;background:#222;color:#ddd}.row{display:flex;gap:12px;margin:8px 0 24px;overflow-x:auto}figure{margin:0}img{height:300px;display:block;border:1px solid #444}figcaption{color:#999;margin-top:4px}</style><h1>Big scenes</h1>${html.join('')}`);
+    writeFile(path.join(path.resolve(out), 'index.html'), `<!doctype html><meta charset="utf-8"><title>Big scenes</title><style>body{font:14px system-ui;margin:24px;background:#222;color:#ddd}.row{display:flex;gap:12px;margin:8px 0 24px;overflow-x:auto}figure{margin:0}img{height:300px;display:block;border:1px solid #444}figcaption{color:#999;margin-top:4px}</style><h1>Big scenes</h1>${html.join('')}`);
     console.log(report.join('\n'));
   } finally { clearTimeout(guard); srv.close(); }
 }
@@ -308,7 +294,7 @@ async function cmdMake() {
       console.error('make: the page set no window.__out ' + state + (c.logs.length ? '\n' + c.logs.join('\n') : ''));
       process.exitCode = 1;
     } else {
-      fs.writeFileSync(path.resolve(save), Buffer.from(data.split(',')[1], 'base64'));
+      writeFile(path.resolve(save), Buffer.from(data.split(',')[1], 'base64'));
       console.log(`saved ${save}` + (c.logs.length ? '\n' + c.logs.join('\n') : ''));
     }
   } finally { await c.close(); srv.close(); }

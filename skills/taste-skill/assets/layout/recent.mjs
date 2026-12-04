@@ -1,10 +1,18 @@
+// The recent palette, type and hero ids shared between projects, so two sites built one after the other on this
+// machine do not start from the same deal. Off by default: nothing is read or written outside the project unless the
+// user names the file, with TASTE_SKILL_RECENT=<file> or --recent <file> (--recent wins; "off" or --no-recent turns it
+// off). The folder's own history (--history, .taste-skill/history.json) works without it.
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
+import { writeFile, ensureDir, lockDir } from '../../scripts/lib/files.mjs';
 
-const setting = process.env.TASTE_SKILL_RECENT;
-const file = setting === 'off' || process.argv.includes('--no-recent') ? null
-  : setting || path.join(os.homedir(), '.taste-skill', 'recent.json');
+const argv = process.argv;
+const flagAt = argv.indexOf('--recent');
+const named = flagAt >= 0 && argv[flagAt + 1] && !argv[flagAt + 1].startsWith('--') ? argv[flagAt + 1] : null;
+const setting = named || process.env.TASTE_SKILL_RECENT || null;
+const file = !setting || setting === 'off' || argv.includes('--no-recent') ? null : path.resolve(setting);
+// a script this one starts (start.mjs plan runs photos.mjs) keeps the same file
+if (file && named) process.env.TASTE_SKILL_RECENT = file;
 const limits = { palettes: 12, types: 6, heroes: 6 };
 
 function read() {
@@ -18,25 +26,27 @@ function ids(state, key) {
   return list.filter(id => typeof id === 'string').slice(-limits[key]);
 }
 export const recentIds = key => ids(read(), key);
+export const recentFile = () => file;
 
 export function recordIds(choices) {
-  if (!file || process.argv.includes('--no-record')) return;
-  const lock = file + '.lock', pending = file + '.' + process.pid + '.tmp';
+  if (!file || argv.includes('--no-record')) return;
+  const lock = file + '.lock';
   let held = false;
   try {
-    fs.mkdirSync(path.dirname(file), { recursive: true });
+    ensureDir(path.dirname(file));
     for (let i = 0; i < 100; i++) {
-      try { fs.mkdirSync(lock); held = true; break; } catch (error) {
+      // a lock folder made fresh (mkdir never follows a link at its name)
+      try { lockDir(lock); held = true; break; } catch (error) {
         if (error.code !== 'EEXIST') throw error;
-        try { if (Date.now() - fs.statSync(lock).mtimeMs > 60000) fs.rmdirSync(lock); } catch {}
+        try { if (Date.now() - fs.lstatSync(lock).mtimeMs > 60000) fs.rmdirSync(lock); } catch {}
         Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 10);
       }
     }
     if (!held) return;
     const state = read();
     for (const [key,id] of Object.entries(choices)) if (limits[key] && id) state[key] = [...ids(state,key),id].slice(-limits[key]);
-    fs.writeFileSync(pending, JSON.stringify(state) + '\n');
-    fs.renameSync(pending,file);
+    // a new file beside it, renamed over it; never through a link (lib/files.mjs)
+    writeFile(file, JSON.stringify(state) + '\n');
   } catch (err) { console.error('recent deals: ' + err.message); }
-  finally { if (held) { fs.rmSync(pending,{force:true}); fs.rmdirSync(lock); } }
+  finally { if (held) { try { fs.rmdirSync(lock); } catch { /* gone */ } } }
 }

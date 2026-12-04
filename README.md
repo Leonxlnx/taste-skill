@@ -85,7 +85,7 @@ npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-fro
 
 That installs the skill with the [`npx skills`](https://github.com/vercel-labs/agent-skills) CLI.
 
-The skill runs its scripts with **Node 22+** and an installed **Chrome, Edge or Chromium** (set `CHROME_PATH` if it is in a non-standard place). Optional: **ffmpeg** on the PATH, for WebP output and the phone crop of a hero photograph in `photos.mjs`. It installs nothing and needs no API keys. Bundled Wikimedia Commons photographs work offline; fetching additional photographs or icons uses network access.
+The skill runs its scripts with **Node 22+** and an installed **Chrome, Edge or Chromium** (set `CHROME_PATH` if it is in a non-standard place). Optional: **ffmpeg** on the PATH, for WebP output and the phone crop of a hero photograph in `photos.mjs`. It installs nothing and needs no API keys. Bundled Wikimedia Commons photographs work offline. The scripts use the network only when you ask them to fetch more photographs or icons; the browser checks load whatever the checked page references (fonts, a library from a CDN), also when the finish gate runs as the Claude Code Stop hook. [SECURITY.md](SECURITY.md) lists every request, process and file.
 
 <details>
 <summary>Claude Code plugin</summary>
@@ -171,7 +171,7 @@ npx skills add https://github.com/Leonxlnx/taste-skill-classics --skill "high-en
 ## Common Questions
 
 **What does the skill need?**  
-Node 22 or newer and Chrome, Edge or Chromium; ffmpeg is optional (WebP photographs and the phone crop of a hero photograph). It installs nothing and uses no API keys. Bundled Commons photographs are stored locally; network access is used only when downloading additional photographs, Google Fonts or brand icons.
+Node 22 or newer and Chrome, Edge or Chromium; ffmpeg is optional (WebP photographs and the phone crop of a hero photograph). It installs nothing and uses no API keys. Bundled Commons photographs are stored locally. The skill's own scripts use the network only when you ask them to download more photographs (Wikimedia Commons, Lorem Picsum) or brand icons (jsDelivr). Checking a page is different: headless Chrome loads everything the page references, such as its Google Fonts and, on a page with a classic scene, the GSAP library from jsDelivr. That also happens when the finish gate runs automatically as the Claude Code Stop hook on a build armed in that folder; in a folder with no armed build the hook does nothing. [SECURITY.md](SECURITY.md) lists every request, process and file.
 
 **Where do the pictures come from, and can I use them?**  
 From the skill's vetted photograph library (`assets/photos/photos.json`, including bundled Wikimedia Commons WebP sets and Unsplash photographs) dealt by `scripts/photos.mjs`. Library frames are used for trade and material details (or marked explicitly as draft stand-ins when the client has no photographs yet), never passed off as the client's own room, staff or product, and credited in one expandable footer line (`photos.mjs credits`).

@@ -282,10 +282,12 @@
 // the crops go to --out, else to .taste-skill/consistency beside the page file (.taste-skill/consistency-<name> for a page
 // not named index.html, so two pages in one folder keep their own), or to a temp folder for a URL: never into the current
 // directory.
-import { spawn, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, rmSync, writeFileSync, statSync, createReadStream, readdirSync, unlinkSync, readFileSync } from 'node:fs';
-import { createServer } from 'node:http';
+import { existsSync, statSync, readdirSync, unlinkSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
+import { startChrome, CPU_GL } from './lib/browser.mjs';
+import { createStaticServer, listenLocal, pageRoot, fileFor } from './lib/serve.mjs';
+import { writeFile, ensureDir, trustRoot } from './lib/files.mjs';
+import { getPage } from './lib/net.mjs';
 import { join, resolve, dirname, basename, extname, relative, sep, isAbsolute } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {partFixture,inspectParts} from './part-fixtures.mjs';
@@ -584,7 +586,7 @@ async function staticScan(pageUrl, fetched) {
   const get = async (u) => {
     const left = READ_BUDGET - (Date.now() - t0);
     if (left < 500) throw new Error('OUT OF TIME');
-    const r = await fetch(u, { signal: AbortSignal.timeout(Math.min(10000, left)) });
+    const r = await getPage(u, origin, { signal: AbortSignal.timeout(Math.min(10000, left)) });
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const size = Number(r.headers.get('content-length') || 0);
     if (size > MAX_BYTES) { if (r.body) r.body.cancel().catch(() => {}); throw new Error('TOO BIG ' + size); }
@@ -4476,20 +4478,7 @@ const SWEEP = [1280, 1152, 1024, 896, 768];
 const BUSY_EDGE = Number(process.env.CC_BUSY_EDGE || 1.4), BUSY_RNG = Number(process.env.CC_BUSY_RNG || 0.25);
 
 // ---------------------------------------------------------------- a local file is served over http (port 5200-5299)
-const MIME = { '.html': 'text/html; charset=utf-8', '.htm': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.avif': 'image/avif', '.gif': 'image/gif', '.ico': 'image/x-icon', '.woff': 'font/woff', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.otf': 'font/otf', '.mp4': 'video/mp4', '.webm': 'video/webm', '.txt': 'text/plain; charset=utf-8', '.glsl': 'text/plain; charset=utf-8', '.frag': 'text/plain; charset=utf-8', '.vert': 'text/plain; charset=utf-8' };
-function listenFree(srv, from, to) {
-  return new Promise((res, rej) => {
-    let p = from;
-    const next = () => {
-      if (p > to) return rej(new Error(`no free port in ${from}-${to}`));
-      const onErr = () => { srv.off('listening', onOk); p++; next(); };
-      const onOk = () => { srv.off('error', onErr); res(p); };
-      srv.once('error', onErr); srv.once('listening', onOk);
-      srv.listen(p, '127.0.0.1');
-    };
-    next();
-  });
-}
+// lib/serve.mjs: 127.0.0.1 only, GET and HEAD, nothing outside the served folder (links and junctions followed first)
 let url = target, server = null, outDir, serveRoot = null;
 // the crops and report.json go to --out, else beside the page (a file) or to a temp folder (a URL): never into the
 // current directory
@@ -4499,117 +4488,49 @@ else {
   let file = resolve(/^file:/i.test(target) ? fileURLToPath(target) : target); // (file:///home/x keeps its slash)
   if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html');
   if (!existsSync(file)) { console.error('No such file: ' + file); process.exit(2); }
-  // serve from high enough that the page's ../ references resolve
-  const ups = Math.max(0, ...[...readFileSync(file, 'utf8').matchAll(/(?:(?:src|href)\s*=\s*|\bfrom\s*|\bimport\s*\(?\s*|url\(\s*)["']?((?:\.\.\/)+)/g)].map((m) => m[1].length / 3));
-  let root = dirname(file); for (let i = 0; i < ups; i++) root = dirname(root);
+  // serve from high enough that the page's ../ references resolve, never above its project (lib/serve.mjs pageRoot)
+  let root = pageRoot(file);
   if (ROOT) { root = resolve(ROOT); const rel = relative(root, file); if (rel.split(sep)[0] === '..' || isAbsolute(rel)) { console.error(`The page is not inside --root ${root}: ${file}`); process.exit(2); } }
   serveRoot = root; PAGE_FILE = file;
-  server = createServer((req, res) => {
-    try {
-      let f = resolve(join(root, decodeURIComponent(new URL(req.url, 'http://x').pathname)));
-      if (f !== root && !f.startsWith(root + sep)) { res.writeHead(403); return res.end(); }
-      if (statSync(f).isDirectory()) f = join(f, 'index.html');
-      res.writeHead(200, { 'content-type': MIME[extname(f).toLowerCase()] || 'application/octet-stream', 'content-length': statSync(f).size, 'cache-control': 'no-store' });
-      createReadStream(f).pipe(res);
-    } catch { res.writeHead(404); res.end('not found'); }
-  });
+  server = createStaticServer(root, { page: file });
   // the default range is 5200-5299; a --port outside it gets that port and the next 9
-  const port = await listenFree(server, PORT, PORT >= 5200 && PORT <= 5299 ? 5299 : PORT + 9);
+  const port = await listenLocal(server, PORT, PORT >= 5200 && PORT <= 5299 ? 5299 : PORT + 9);
   url = `http://127.0.0.1:${port}/${relative(root, file).split(sep).map(encodeURIComponent).join('/')}`;
   // index.html keeps .taste-skill/consistency; about.html gets .taste-skill/consistency-about, so it never wipes index's crops
   outDir = resolve(OUT || join(dirname(file), '.taste-skill', basename(file) === 'index.html' ? 'consistency' : 'consistency-' + slug(basename(file, extname(file)))));
 }
-mkdirSync(outDir, { recursive: true });
+// the crops and the report are written beside the page or in --out, never through a link (lib/files.mjs)
+if (PAGE_FILE) trustRoot(dirname(PAGE_FILE));
+ensureDir(outDir);
 for (const f of readdirSync(outDir)) if (/^(sweep-)?\d{3,4}-.+\.jpg$/.test(f)) unlinkSync(join(outDir, f));
 
 // ---------------------------------------------------------------- our own Chrome: own profile, stopped by its own PID
-function findChrome() {
-  const env = process.env.CHROME_PATH;
-  if (env && existsSync(env)) return env;
-  const local = process.env.LOCALAPPDATA || '', pf = process.env.PROGRAMFILES || 'C:\\Program Files', pf86 = process.env['PROGRAMFILES(X86)'] || 'C:\\Program Files (x86)';
-  const home = process.env.HOME || process.env.USERPROFILE || '';
-  const list = [
-    join(pf, 'Google/Chrome/Application/chrome.exe'), join(pf86, 'Google/Chrome/Application/chrome.exe'), join(local, 'Google/Chrome/Application/chrome.exe'),
-    join(pf86, 'Microsoft/Edge/Application/msedge.exe'), join(pf, 'Microsoft/Edge/Application/msedge.exe'),
-    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/Applications/Chromium.app/Contents/MacOS/Chromium',
-    join(home, 'Applications/Google Chrome.app/Contents/MacOS/Google Chrome'),
-    '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/usr/bin/chromium-browser', '/snap/bin/chromium',
-  ];
-  return list.find((c) => c && existsSync(c)) || null;
-}
+// lib/browser.mjs: the DevTools protocol over a pipe to this process only (--remote-debugging-pipe, no debugging port),
+// a fresh profile folder under --profile for the run, removed when Chrome has exited
 async function launch() {
-  if (typeof WebSocket === 'undefined') throw new Error('Node 22+ is required (no built-in WebSocket in ' + process.version + ')');
-  const exe = findChrome();
-  if (!exe) throw new Error('No Chrome, Edge or Chromium found; set CHROME_PATH.');
-  const dir = join(PROFILE, `run-${process.pid}-${Date.now().toString(36)}`);
-  mkdirSync(dir, { recursive: true });
-  const proc = spawn(exe, [
-    '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${dir}`, '--no-first-run', '--no-default-browser-check',
+  const b = startChrome({ base: PROFILE, startMs: 60000, args: [
     '--mute-audio', '--hide-scrollbars', '--disable-background-timer-throttling', '--disable-renderer-backgrounding',
     '--disable-backgrounding-occluded-windows', '--disable-features=Translate,MediaRouter', '--force-color-profile=srgb',
-    '--autoplay-policy=no-user-gesture-required', '--disable-gpu', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--disk-cache-size=16777216',
-    '--window-size=1440,900', 'about:blank',
-  ], { stdio: ['ignore', 'ignore', 'pipe'] });
-  const pid = proc.pid;
-  let stopped = false;
-  const stop = () => {
-    if (stopped) return; stopped = true;
-    if (pid && proc.exitCode === null) {
-      if (process.platform === 'win32') spawnSync('taskkill', ['/pid', String(pid), '/T', '/F'], { stdio: 'ignore' });
-      else { try { process.kill(pid, 'SIGKILL'); } catch {} }
-    }
-    try { rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 }); } catch {}
-  };
-  // the normal end: let Chrome exit after Browser.close (killed by its PID if it does not), then remove its profile
-  // folder, trying for up to 10s while its helper processes let go of their files
-  const close = async () => {
-    if (stopped) return;
-    if (pid && proc.exitCode === null) await Promise.race([new Promise((r) => proc.once('exit', r)), sleep(5000)]);
-    if (pid && proc.exitCode === null) {
-      if (process.platform === 'win32') spawnSync('taskkill', ['/pid', String(pid), '/T', '/F'], { stdio: 'ignore' });
-      else { try { process.kill(pid, 'SIGKILL'); } catch {} }
-    }
-    stopped = true;
-    for (let i = 0; i < 40 && existsSync(dir); i++) { try { rmSync(dir, { recursive: true, force: true }); } catch {} if (existsSync(dir)) await sleep(250); }
-  };
-  process.once('exit', stop);
-  for (const s of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.once(s, () => { stop(); process.exit(130); });
-  const ws = await new Promise((res, rej) => {
-    let buf = '';
-    // a busy machine (several builders, WebGL on the CPU) can take long to start Chrome: wait 60s
-    const t = setTimeout(() => rej(new Error('Chrome did not start within 60s')), 60000);
-    proc.stderr.on('data', (d) => { buf += d; const m = buf.match(/DevTools listening on (ws:\/\/\S+)/); if (m) { clearTimeout(t); res(m[1]); } });
-    proc.once('exit', (c) => { clearTimeout(t); rej(new Error('Chrome exited early (' + c + ')')); });
-  }).catch((e) => { stop(); throw e; });
-  return { ws, pid, stop, close };
+    '--autoplay-policy=no-user-gesture-required', ...CPU_GL, '--disk-cache-size=16777216', '--window-size=1440,900'] });
+  for (const s of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.once(s, () => { b.kill(); process.exit(130); });
+  // a busy machine (several builders, WebGL on the CPU) can take long to start Chrome: up to 60s
+  await b.ready;
+  return b;
 }
 
+// the protocol as the checks use it: send() resolves the result (an error answer or 30 s without one rejects), on()
+// takes one event of one tab
 class CDP {
-  static async connect(wsUrl) {
-    const c = new CDP(); c.n = 1; c.pending = new Map(); c.listeners = new Map();
-    c.ws = new WebSocket(wsUrl);
-    await new Promise((res, rej) => { c.ws.onopen = res; c.ws.onerror = () => rej(new Error('CDP socket failed')); });
-    c.ws.onclose = () => { c.closed = true; for (const p of c.pending.values()) { clearTimeout(p.t); p.rej(new Error('CDP socket closed')); } c.pending.clear(); };
-    c.ws.onmessage = (ev) => {
-      const msg = JSON.parse(typeof ev.data === 'string' ? ev.data : Buffer.from(ev.data).toString());
-      if (msg.id && c.pending.has(msg.id)) {
-        const p = c.pending.get(msg.id); c.pending.delete(msg.id); clearTimeout(p.t);
-        if (msg.error) p.rej(new Error(msg.error.message)); else p.res(msg.result);
-      } else if (msg.method) {
-        const fns = c.listeners.get((msg.sessionId || '') + '|' + msg.method);
-        if (fns) for (const fn of [...fns]) fn(msg.params);
-      }
-    };
+  static async connect(b) {
+    const c = new CDP(); c.b = b; c.listeners = new Map();
+    b.on((msg) => { const fns = c.listeners.get((msg.sessionId || '') + '|' + msg.method); if (fns) for (const fn of [...fns]) fn(msg.params); });
     return c;
   }
-  send(method, params = {}, sessionId, ms = 30000) {
-    if (this.closed) return Promise.reject(new Error('CDP socket closed'));
-    const id = this.n++;
-    return new Promise((res, rej) => {
-      const t = setTimeout(() => { this.pending.delete(id); rej(new Error('CDP timeout: ' + method)); }, ms);
-      this.pending.set(id, { res, rej, t });
-      this.ws.send(JSON.stringify(sessionId ? { id, method, params, sessionId } : { id, method, params }));
-    });
+  get closed() { return this.b.closed; }
+  async send(method, params = {}, sessionId, ms = 30000) {
+    const m = await this.b.send(method, params, sessionId, ms);
+    if (m.error) throw new Error(m.error.message);
+    return m.result;
   }
   on(sid, method, fn) { const k = (sid || '') + '|' + method; if (!this.listeners.has(k)) this.listeners.set(k, new Set()); this.listeners.get(k).add(fn); return () => this.listeners.get(k).delete(fn); }
 }
@@ -9489,12 +9410,11 @@ async function pageExists(u) {
   try {
     const p = new URL(u);
     if (server && serveRoot) {
-      let f = resolve(join(serveRoot, decodeURIComponent(p.pathname)));
-      if (existsSync(f) && statSync(f).isDirectory()) f = join(f, 'index.html');
-      return existsSync(f) || existsSync(f + '.html');
+      // the file the server would serve (inside the served folder, links followed first), or its .html twin
+      return !!(fileFor(serveRoot, p.pathname, { page: PAGE_FILE }) || fileFor(serveRoot, p.pathname + '.html', { page: PAGE_FILE }));
     }
     if (!isLocal()) return true;
-    const r = await fetch(u, { method: 'GET', redirect: 'follow' });
+    const r = await getPage(u, new URL(url).origin, { method: 'GET' });
     return r.status < 400;
   } catch { return true; }
 }
@@ -9962,8 +9882,8 @@ async function shaderLint(GI, base) {
     try {
       const x = new URL(u); if (x.origin !== origin) continue; // a library from a CDN is its own maker's
       let text = null;
-      if (server && serveRoot) { const f = resolve(join(serveRoot, decodeURIComponent(x.pathname))); if (f.startsWith(serveRoot) && existsSync(f) && statSync(f).size < 3e6) text = readFileSync(f, 'utf8'); }
-      else { const r = await fetch(u); if (r.ok) text = (await r.text()).slice(0, 3e6); }
+      if (server && serveRoot) { const f = fileFor(serveRoot, x.pathname, { page: PAGE_FILE }); if (f && statSync(f).size < 3e6) text = readFileSync(f, 'utf8'); }
+      else { const r = await getPage(u, origin); if (r.ok) text = (await r.text()).slice(0, 3e6); }
       if (!text) continue;
       const name = x.pathname.split('/').slice(-2).join('/');
       if (/\.(glsl|frag|vert|vs|fs)$/i.test(x.pathname)) srcs.push({ src: text, from: name });
@@ -10432,7 +10352,7 @@ async function cropTo(helper, shot, f, vw, vh, name) {
   const reg = region(f.rects, vw, vh); if (!reg) return;
   await helper.eval(`window.__h.use("shot", ${JSON.stringify(shot)})`);
   const b64 = await helper.eval(`window.__h.crop("shot", ${JSON.stringify(reg)}, ${JSON.stringify(f.rects)})`);
-  f.crop = name; writeFileSync(join(outDir, name), Buffer.from(b64, 'base64'));
+  f.crop = name; writeFile(join(outDir, name), Buffer.from(b64, 'base64'));
 }
 
 const MOD_DONE = new Set(); // blocks told once a page
@@ -10510,7 +10430,7 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
     restingProbe = await tab.eval(`(() => { const values=window.lyRules.counters(); return Object.keys(values).length || document.querySelector('section[data-own]') ? values : null; })()`);
     // the page as the browser built it, for copy-lint (gate.mjs): a dev server or a built app writes its words with
     // a script, so its file or served shell holds none of them
-    if (first) await safe('rendered page', async () => writeFileSync(join(outDir, 'rendered.html'), '<!doctype html>\n' + await tab.eval('document.documentElement.outerHTML')));
+    if (first) await safe('rendered page', async () => writeFile(join(outDir, 'rendered.html'), '<!doctype html>\n' + await tab.eval('document.documentElement.outerHTML')));
     await sleep(quick ? 1200 : 400);
     held = (await safe('held', () => tab.eval('window.__cc.findHeld()'))) || [];
     if (PROBE) console.log(`probe @${width}:`, JSON.stringify(await tab.eval(PROBE).catch((e) => e.message), null, 1));
@@ -10630,7 +10550,7 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
       vw = m.vw; vh = m.vh; docWidth = Math.max(docWidth, m.docWidth); stopY[k] = m.scrollY; stops = k + 1;
       if (k === 0) secCount = m.sections.length;
       shots[k] = await tab.shot();
-      if (keepStops) writeFileSync(join(outDir, `${width}-stop-${String(k).padStart(2, '0')}.jpg`), Buffer.from(shots[k], 'base64'));
+      if (keepStops) writeFile(join(outDir, `${width}-stop-${String(k).padStart(2, '0')}.jpg`), Buffer.from(shots[k], 'base64'));
       takePage(errors, m.errors, `stop ${k}: `);
       for (const f of m.findings) F.push(Object.assign(f, { stop: k }));
       for (const x of m.ink) inks.push(Object.assign(x, { stop: k }));
@@ -11607,7 +11527,8 @@ async function runSweep(cdp, helper, main) {
 }
 
 // ---------------------------------------------------------------- run
-const chrome = await launch();
+let chrome;
+try { chrome = await launch(); } catch (e) { console.error('consistency: ' + e.message); server?.close(); process.exit(2); }
 const report = { page: server ? resolve(target) : url, url, at: new Date().toISOString(), out: outDir, widths: [] };
 if (specimen) report.scope = "Standalone interaction: viewport, media, destinations, controls, playback, motion and runtime errors.";
 // --quick reads no scroll stepping and no reveal walk; what the walk itself sees is still told: an IntersectionObserver reveal
@@ -11618,7 +11539,7 @@ if (quick && noHidden) report.notChecked = [...report.notChecked, 'hidden-conten
 for (const M of MODULES) if (modOff(M)) report.notChecked = [...(report.notChecked || []), ...M.checks.map((c) => `${c.id} (${MOD_FLAGS.get(M.id).skip ? '--no-' + M.id : '--quick'})`)];
 let code = 0, cdp = null;
 try {
-  cdp = await CDP.connect(chrome.ws);
+  cdp = await CDP.connect(chrome);
   const helper = await Tab.open(cdp, { width: 400, height: 300 });
   await helper.eval(`(${helperLib.toString()})()`);
   for (const [i, w] of WIDTHS.entries()) {
@@ -11735,7 +11656,7 @@ for (const c of ORDER) {
   const skipped = (report.notChecked || []).some((n) => n.startsWith(c) || (c === 'scroll-linked' && /scroll-linked/.test(n)) || (c === 'scroll-reveal' && /scroll-reveal/.test(n)) || (/^(hover-spill|hidden-visual|loop-pause|forms|reduced-motion)$/.test(c) && n === c));
   report.checks[c] = mine.some((f) => f.sev === 'FAIL') ? 'FAIL' : mine.length ? 'WARN' : skipped || missed.length === WIDTHS.length ? 'not checked' : 'PASS';
 }
-writeFileSync(join(outDir, 'report.json'), JSON.stringify(report, null, 1));
+writeFile(join(outDir, 'report.json'), JSON.stringify(report, null, 1));
 if (asJson) console.log(JSON.stringify(report, null, 1));
 else {
   const line = (x, at) => `  ${x.sev.padEnd(4)} ${x.check.padEnd(15)} ${at ? `[${at}] ` : ''}${x.sel}${x.text ? `  "${x.text.slice(0, 40)}"` : ''}\n       ${x.msg}${x.crop ? `  [${x.crop}]` : ''}\n       fix: ${x.fix}`;

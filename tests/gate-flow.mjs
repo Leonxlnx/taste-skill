@@ -42,6 +42,8 @@ if (!gateSrc.includes(HEAD)) { console.error('not ok - gate.mjs has no "' + HEAD
 gateSrc = gateSrc.replace(HEAD, HEAD + "\n  if (process.env.GATE_TEST_THROW === 'photo-product') throw new Error('a stand-in fault');");
 const GATE = path.join(SKILL, 'scripts', 'gate.mjs');
 fs.writeFileSync(GATE, gateSrc);
+// the gate's own modules (processes, link-checked writes, the watchdog) come with it
+fs.cpSync(path.join(SCRIPTS, 'lib'), path.join(SKILL, 'scripts', 'lib'), { recursive: true });
 const STUB = "import fs from 'node:fs';\nconst s = JSON.parse(fs.readFileSync(process.env.GATE_STUB, 'utf8'));\n";
 fs.writeFileSync(path.join(SKILL, 'scripts', 'consistency.mjs'), STUB +
   "if (s.consistency === 'crash') { console.error('Error: a stand-in crash'); process.exit(2); }\n" +

@@ -1,9 +1,10 @@
 // Run with Node 22 or newer. CHROME_PATH may point to a Chromium installation.
 import {measurePresence} from "../skills/taste-skill/scripts/still-finish.mjs";
 import assert from "node:assert/strict";
-import { createServer } from "node:http";
-import { spawn, execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { startChrome, findBrowser, CPU_GL } from "../skills/taste-skill/scripts/lib/browser.mjs";
+import { createStaticServer, listenLocal } from "../skills/taste-skill/scripts/lib/serve.mjs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
@@ -19,107 +20,40 @@ const rules = readFileSync(new URL("layout/layout-check.js", assets), "utf8");
 const catalogue = JSON.parse(readFileSync(new URL("moments/index.json", assets))).moments.map(
   ({ id, text }) => ({ id, text }),
 );
-const chrome = [
-  process.env.CHROME_PATH,
-  "C:/Program Files/Google/Chrome/Application/chrome.exe",
-  "/usr/bin/chromium",
-  "/usr/bin/google-chrome",
-].find((p) => p && existsSync(p));
-assert(chrome, "Set CHROME_PATH to a Chromium executable");
+assert(findBrowser(), "Set CHROME_PATH to a Chromium executable");
 const suppliedProfile = process.env.TASTE_SKILL_CHROME_PROFILE;
 const profileRoot = suppliedProfile || process.env.TASTE_SKILL_TMP || tmpdir();
 mkdirSync(profileRoot, { recursive: true });
-const profile = mkdtempSync(join(profileRoot, "layouts-"));
-const child = spawn(
-  chrome,
-  [
-    "--headless=new",
-    "--disable-gpu",
-    "--use-angle=swiftshader",
-    "--enable-unsafe-swiftshader",
-    "--disable-background-networking",
-    "--no-first-run",
-    "--remote-debugging-port=0",
-    "--user-data-dir=" + profile,
-    "about:blank",
-  ],
-  { stdio: "ignore", windowsHide: true },
-);
-const contentTypes = {
-  html: "text/html; charset=utf-8",
-  js: "text/javascript",
-  css: "text/css",
-  jpg: "image/jpeg",
-  webp: "image/webp",
-};
-const server = createServer((request, response) => {
-  try {
-    const pathname = decodeURIComponent(new URL(request.url, "http://localhost").pathname);
-    const source = new URL("." + pathname, assets);
-    if (!source.href.startsWith(assets.href)) throw Error("Outside assets");
-    const data = readFileSync(source);
-    response.writeHead(200, {
-      "Content-Type": contentTypes[pathname.split(".").pop()] || "application/octet-stream",
-    });
-    response.end(data);
-  } catch {
-    response.writeHead(404).end();
-  }
+// the skill's own launcher: the DevTools protocol over a pipe (no debugging port), a fresh profile removed at close
+const browser = startChrome({
+  base: profileRoot,
+  args: [...CPU_GL, "--disable-background-networking"],
 });
-let ws;
+// the skill's own server: 127.0.0.1 only, GET and HEAD, nothing outside assets/
+const server = createStaticServer(fileURLToPath(assets));
 try {
-  await new Promise((resolve, reject) =>
-    server.once("error", reject).listen(0, "127.0.0.1", resolve),
-  );
-  const origin = "http://127.0.0.1:" + server.address().port + "/";
-  const portFile = join(profile, "DevToolsActivePort");
-  let port = 0;
-  for (let i = 0; i < 600 && !port; i++) {
-    try {
-      port = Number.parseInt(readFileSync(portFile, "utf8"), 10) || 0;
-    } catch (error) {
-      if (!["ENOENT", "EBUSY", "EPERM", "EACCES"].includes(error.code)) throw error;
-    }
-    if (!port) await sleep(100);
-  }
-  assert(port, "Chrome did not publish a readable debugging port");
-  const [tab] = await (await fetch("http://127.0.0.1:" + port + "/json/list")).json();
-  ws = new WebSocket(tab.webSocketDebuggerUrl);
-  await new Promise((resolve, reject) => {
-    ws.onopen = resolve;
-    ws.onerror = reject;
-  });
-  const pending = new Map(),
-    errors = [];
-  let seq = 0,
-    loads = 0;
-  ws.onmessage = ({ data }) => {
-    const msg = JSON.parse(data);
+  const port = await listenLocal(server, 0);
+  const origin = "http://127.0.0.1:" + port + "/";
+  await browser.ready;
+  const { targetId } = await browser.call("Target.createTarget", { url: "about:blank" });
+  const { sessionId } = await browser.call("Target.attachToTarget", { targetId, flatten: true });
+  const errors = [];
+  let loads = 0;
+  browser.on((msg) => {
+    if (msg.sessionId !== sessionId) return;
     if (msg.method === "Page.loadEventFired") loads++;
-    if (msg.id) {
-      const callback = pending.get(msg.id);
-      if (callback) callback(msg);
-      pending.delete(msg.id);
-    }
     if (
       msg.method === "Runtime.exceptionThrown" ||
       (msg.method === "Runtime.consoleAPICalled" && msg.params.type === "error")
     )
       errors.push(msg.params);
-  };
-  function send(method, params = {}) {
-    const id = ++seq;
-    return new Promise((resolve, reject) => {
-      const timer = setTimeout(() => {
-        pending.delete(id);
-        reject(new Error("Chrome timed out during " + method));
-      }, 60000);
-      pending.set(id, (msg) => {
-        clearTimeout(timer);
-        msg.error ? reject(Error(msg.error.message)) : resolve(msg.result);
-      });
-      ws.send(JSON.stringify({ id, method, params }));
-    });
+  });
+  async function send(method, params = {}) {
+    try {
+      return await browser.call(method, params, sessionId, 60000);
+    } catch (error) {
+      throw /timeout/i.test(error.message) ? new Error("Chrome timed out during " + method) : error;
+    }
   }
   async function evaluate(expression) {
     const result = await send("Runtime.evaluate", {
@@ -256,21 +190,5 @@ try {
   assert.equal(failures.length, 0, failures.join("\n"));
 } finally {
   server.close();
-  if (ws?.readyState === WebSocket.OPEN) {
-    ws.send(JSON.stringify({ id: 1000000, method: "Browser.close" }));
-    for (let i = 0; i < 50 && child.exitCode === null; i++) await sleep(100);
-  }
-  ws?.close();
-  if (child.exitCode === null && child.pid) {
-    if (process.platform === "win32") {
-      try {
-        execFileSync("taskkill", ["/PID", String(child.pid), "/T", "/F"], { stdio: "ignore" });
-      } catch {}
-    } else child.kill();
-  }
-  try {
-    rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 });
-  } catch (error) {
-    console.warn("Profile cleanup deferred:", profile, error.code);
-  }
+  await browser.close();
 }

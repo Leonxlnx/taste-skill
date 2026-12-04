@@ -7,6 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { writeFile } from '../../../scripts/lib/files.mjs';
 
 const UI = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ORDER = ['window', 'chat', 'cursor', 'notify', 'toggles', 'stat', 'search', 'integrations', 'slider', 'voice', 'files', 'calendar', 'code', 'diff-review', 'terminal-run', 'doc', 'checklist', 'pipeline-board'];
@@ -36,5 +37,5 @@ const index = {
   grounds: prev.grounds || 'ui.grounds(document, fx) mounts the [data-fx] grounds: a still one is drawn once at up to 2 device pixels and kept as a picture (its WebGL context freed), a ground a fragment drives (data-fx-live, or a slider with opts.drive) stays live near the screen only, at 1 device pixel, and is baked under reduced motion; the page needs one or two WebGL contexts. Behind a fragment, a soft lit field (painterly-landscape, grain-gradient, gradient-mesh, silk-folds), never a line, grid or dot pattern.',
   fragments,
 };
-fs.writeFileSync(path.join(UI, 'index.json'), JSON.stringify(index, null, 1) + '\n');
+writeFile(path.join(UI, 'index.json'), JSON.stringify(index, null, 1) + '\n');
 console.log(`index.json: ${fragments.length} fragments (${fragments.map(f => f.name).join(', ')})`);

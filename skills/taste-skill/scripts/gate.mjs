@@ -20,10 +20,10 @@
   A build is active while .taste-skill/build.json exists in the project folder (the hook's cwd, else the current
   folder, or one or two folders below it), or while .taste-skill/gate.json says its rounds are still open (a deleted
   build.json does not end a build). start.mjs writes the marker at a deal in a folder with no open build.
-  The marker names the gate.mjs that armed it ("gate"); another install's gate.mjs hands the run over to that one.
-  No build: exit 0 at once in hook mode, but once for a tasteskill page (one with a page-type meta, changed in the
-  last day, never armed or finished) in the folder or one below: it says how to arm it. A manual run says so
-  (GATE: OFF) and arms nothing.
+  The gate that runs is always this file, from the skill's own folder: no project file (build.json, gate.json) ever
+  names code for it to run, and a "gate" field an older marker holds is ignored.
+  No build: in hook mode it exits 0 at once, starts no browser, sends nothing and writes nothing (a page that was
+  never armed is never armed by the hook). A manual run says so (GATE: OFF) and arms nothing.
 
   The page: the one named, else the marker's page or url, else index.html, else the only .html file, else the
   index.html of the only folder below that has one. A url (a dev server) and --root (a built site's folder) go
@@ -105,17 +105,18 @@
     build has been idle for 24 hours, in a session other than the one it first held, and when it cannot record;
   - stdin is read for 2 seconds at most; the whole run stops at 9.5 minutes. Each check runs with a watchdog that
     kills that check (and its Chrome) if the gate itself is killed; nothing else is ever killed.
-  Every hook call, an allowed one too, leaves one entry in gate.json's history: {"mode": "hook", "host", "decision":
-  "allow" or "block", "reason"} (with the round's status and FAIL count when it ran the checks). With no build armed it
-  goes in the newest gate.json in the folder or one or two below (a finished build's), else in the folder's own
-  .taste-skill when there is one; never in a new folder, nor in a build below that this session does not hold. An
-  entry alone keeps the file's time, so the 24-hour idle rule still reads the build's own last change.
+  Every hook call on an armed build, an allowed one too, leaves one entry in that build's gate.json history:
+  {"mode": "hook", "host", "decision": "allow" or "block", "reason"} (with the round's status and FAIL count when it ran
+  the checks). With no build armed nothing is written anywhere. An entry alone keeps the file's time, so the 24-hour
+  idle rule still reads the build's own last change. Every file is written through lib/files.mjs, never through a
+  symbolic link or a junction.
 */
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import crypto from 'node:crypto';
-import { spawn, spawnSync } from 'node:child_process';
+import { runNode, startNode, killTree as killPid } from './lib/proc.mjs';
+import { writeJson as writeJsonSafe, writeNew, moveFile, copyFile, keepTimes, ensureDir, trustRoot } from './lib/files.mjs';
 import { fileURLToPath } from 'node:url';
 
 const SELF = fileURLToPath(import.meta.url);
@@ -147,8 +148,8 @@ const T = { file: null, state: null, entry: null, saved: false, done: false, off
 function traceEntry(decision, reason) {
   if (!HOOK || T.done || T.off) return null;
   T.done = true;
-  const file = T.file || traceFile();
-  if (!file) return null;
+  const file = T.file;
+  if (!file) return null;   // no build armed: nothing is written
   let s = T.state;
   if (!s) { s = readJson(file, {}); if (!s || typeof s !== 'object' || Array.isArray(s)) s = {}; }
   const why = String(reason || '').split('\n')[0].replace(/\s+/g, ' ').trim().slice(0, 160);
@@ -163,15 +164,8 @@ function trace(decision, reason) {
     let st = null;
     if (!T.saved) { try { st = fs.statSync(e.file); } catch { /* a new file */ } }
     writeJson(e.file, e.s);
-    if (st) fs.utimesSync(e.file, st.atime, st.mtime);
+    if (st) keepTimes(e.file, st.atime, st.mtime);
   } catch { /* a trace never holds a stop */ }
-}
-// with no build armed: the newest gate.json here or one or two folders below (a finished build's), else this folder's
-// .taste-skill when it exists; a new .taste-skill folder is never made for it
-function traceFile() {
-  const found = [base, ...below(1), ...below(2)].map(d => path.join(dotOf(d), 'gate.json')).filter(f => fs.existsSync(f));
-  found.sort((a, b) => fs.statSync(b).mtimeMs - fs.statSync(a).mtimeMs);
-  return found[0] || (fs.existsSync(dotOf(base)) ? path.join(dotOf(base), 'gate.json') : null);
 }
 const allow = (note, quiet) => { trace('allow', note || 'allowed'); if (note && !quiet) process.stderr.write('gate: ' + note + '\n'); process.exit(0); };
 // anything unexpected in hook mode lets the agent stop: a broken gate must not hold a session
@@ -193,10 +187,17 @@ const readStdin = ms => new Promise(res => {
 let input = {}, rawInput = '';
 if (HOOK) { try { rawInput = await readStdin(2000); const o = JSON.parse(rawInput.replace(/^\uFEFF/, '') || '{}'); input = o && typeof o === 'object' ? o : {}; } catch { input = {}; } }
 const base = path.resolve(typeof input.cwd === 'string' && input.cwd ? input.cwd : process.cwd());
+// every write below goes into a build folder at or under the session's folder, checked from it for links (lib/files.mjs)
+trustRoot(base);
 
 // a PowerShell write puts a BOM before the JSON
 const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^\uFEFF/, '')); } catch { return d; } };
-const writeJson = (f, v) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify(v, null, 1) + '\n'); };
+const writeJson = (f, v) => writeJsonSafe(f, v, 1);
+// a closed build: build.json renamed to build.done.json (else copied and removed); never through a link
+function closeMarker() {
+  const done = path.join(path.dirname(markerFile), 'build.done.json');
+  try { moveFile(markerFile, done); } catch { try { copyFile(markerFile, done); fs.rmSync(markerFile, { force: true }); } catch { /* gate.json's status ends it */ } }
+}
 const slash = p => p.split(path.sep).join('/');
 
 // ---------------------------------------------------------------- the project folder
@@ -271,20 +272,6 @@ function below(depth) {
     level = next;
   }
   return level;
-}
-// a tasteskill page (it declares its page-type) in this folder or one below, with no build armed and none finished:
-// the hook says once how to arm it, so a build that skipped --start is still checked
-function unarmedPage() {
-  for (const d of [base, ...below(1)]) {
-    const f = path.join(d, 'index.html');
-    try {
-      const st = fs.statSync(f);
-      if (st.size > 4e6 || Date.now() - st.mtimeMs > DAY) continue;
-      if (['build.done.json', 'unarmed.json'].some(x => fs.existsSync(path.join(dotOf(d), x)))) continue;
-      if (/<meta\b[^>]*\bname\s*=\s*["']?page-type\b/i.test(fs.readFileSync(f, 'utf8'))) return { dir: d, file: f };
-    } catch { /* no page here */ }
-  }
-  return null;
 }
 
 // ---------------------------------------------------------------- the page and what it declares
@@ -857,7 +844,7 @@ function lintChecks(L, P, kind, html, rendered) {
     const page = P.file || path.join(root, new URL(P.url).pathname.replace(/\/$/,'/index.html'));
     assets.push('--asset-root',root,'--asset-page',page);
   }
-  const r = spawnSync(process.execPath, [path.join(here, L.script), file, '--json', ...(k ? ['--kind', k] : []), ...cat, ...assets], { encoding: 'utf8', timeout: 30000, windowsHide: true, maxBuffer: 1 << 24 });
+  const r = runNode(path.join(here, L.script), [file, '--json', ...(k ? ['--kind', k] : []), ...cat, ...assets], { encoding: 'utf8', timeout: 30000, maxBuffer: 1 << 24 });
   const rep = parseJson(r.stdout || '');
   if (r.error || !rep || !Array.isArray(rep.files) || !rep.files[0]) { res.crashed.push(`${L.script} could not run (exit ${r.status}${errLine(r.stderr || (r.error && r.error.message))})`); return res; }
   if (L === LINTS.copy) res.asks = rep.files[0].asks || [];
@@ -886,23 +873,20 @@ function lintChecks(L, P, kind, html, rendered) {
 // ---------------------------------------------------------------- the browser checks, one at a time, own children only
 function killTree(c) {
   if (!c || c.exitCode !== null || c.signalCode) return;
-  if (process.platform === 'win32') spawnSync('taskkill', ['/pid', String(c.pid), '/T', '/F'], { stdio: 'ignore', windowsHide: true });
-  else { try { process.kill(-c.pid, 'SIGKILL'); } catch { try { c.kill('SIGKILL'); } catch { /* gone */ } } }
+  killPid(c.pid, { group: process.platform !== 'win32' });
 }
-// a watchdog per check: it holds a pipe from the gate, and when the gate dies without saying "ok" (a host killed the
-// hook) it kills that check's tree and removes its profile; Windows does not take a killed process's children with it
-const WATCHDOG = `let ok=false;const fin=()=>{if(ok)process.exit(0);const[pid,...dirs]=process.argv.slice(1);const cp=require('child_process'),fs=require('fs');
-try{if(process.platform==='win32')cp.spawnSync('taskkill',['/pid',pid,'/T','/F'],{stdio:'ignore',windowsHide:true});else process.kill(-Number(pid),'SIGKILL');}catch{}
-setTimeout(()=>{for(const d of dirs){try{fs.rmSync(d,{recursive:true,force:true});}catch{}}process.exit(0);},1500);};
-process.stdin.on('data',d=>{if(String(d).includes('ok'))ok=true;});process.stdin.on('end',fin);process.stdin.on('error',fin);process.stdin.resume();`;
+// a watchdog per check (lib/watchdog.mjs): it holds a pipe from the gate, and when the gate dies without saying "ok" (a
+// host killed the hook) it kills that check's tree and removes its profile; Windows does not take a killed process's
+// children with it
+const WATCHDOG = path.join(here, 'lib', 'watchdog.mjs');
 const left = () => BUDGET - (Date.now() - T0);
 function run(script, argv, cwd, limit, dirs) {
   return new Promise(res => {
     const ms = Math.max(5000, Math.min(limit, left() - 10000));
-    const c = spawn(process.execPath, [script, ...argv], { cwd, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true, detached: process.platform !== 'win32' });
+    const c = startNode(script, argv, { cwd, stdio: ['ignore', 'pipe', 'pipe'], detached: process.platform !== 'win32' });
     children.add(c);
     let wd = null;
-    try { wd = spawn(process.execPath, ['-e', WATCHDOG, String(c.pid), ...dirs], { stdio: ['pipe', 'ignore', 'ignore'], detached: true, windowsHide: true }); wd.on('error', () => {}); wd.stdin.on('error', () => {}); wd.unref(); } catch { wd = null; }
+    try { wd = startNode(WATCHDOG, [String(c.pid), ...dirs], { stdio: ['pipe', 'ignore', 'ignore'], detached: true }); wd.on('error', () => {}); wd.stdin.on('error', () => {}); wd.unref(); } catch { wd = null; }
     const settle = () => { try { wd && wd.stdin.end('ok'); } catch { /* gone */ } };
     let out = '', err = '', timedOut = false;
     c.stdout.on('data', d => { out += d; });
@@ -924,7 +908,7 @@ const inProject = (p, name) => {
 };
 const profileBase = () => path.resolve(typeof opt('profile') === 'string' ? inProject(opt('profile'), 'gate') : process.env.TASTE_SKILL_TMP ? path.join(process.env.TASTE_SKILL_TMP, 'chrome') : os.tmpdir());
 const exactProfile = process.env.TASTE_SKILL_CHROME_PROFILE && path.resolve(process.env.TASTE_SKILL_CHROME_PROFILE);
-const freshProfile = name => { if (exactProfile) { fs.mkdirSync(exactProfile,{recursive:true}); return exactProfile; } const d = path.join(profileBase(), `gate-${process.pid}-${name}-${Date.now().toString(36)}`); fs.mkdirSync(d, { recursive: true }); return d; };
+const freshProfile = name => { if (exactProfile) { ensureDir(exactProfile); return exactProfile; } const d = path.join(profileBase(), `gate-${process.pid}-${name}-${Date.now().toString(36)}`); ensureDir(d); return d; };
 // Chrome's helpers can hold the profile's files for a moment after it exits
 const rmProfile = d => { if (d === exactProfile) return; for (let i = 0; i < 20; i++) { try { fs.rmSync(d, { recursive: true, force: true }); return; } catch { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 250); } } };
 const parseJson = t => { try { return JSON.parse(t); } catch { const i = t.indexOf('{'), j = t.indexOf('['); const k = [i, j].filter(x => x >= 0).sort((a, b) => a - b)[0]; try { return k >= 0 ? JSON.parse(t.slice(k)) : null; } catch { return null; } } };
@@ -951,7 +935,7 @@ async function browserChecks(target, proj, opts, gateDir) {
   // consistency.mjs, with what step 6 passes it
   {
     const prof = freshProfile('consistency'), out = path.join(gateDir, 'consistency'), t = Date.now();
-    try { fs.rmSync(path.join(out, 'rendered.html'), { force: true }); } catch { /* none */ }
+    try { ensureDir(out); fs.rmSync(path.join(out, 'rendered.html'), { force: true }); } catch { /* none, or a link the checker refuses to write through */ }
     let products = '', askIds = [];
     try {
       const notes = fs.readFileSync(path.join(gateDir, '..', 'copy.md'), 'utf8');
@@ -1069,16 +1053,8 @@ if (!START && !proj.dir) {
   } else if (c) closedHere = c;
 }
 if (!START && !proj.dir) {
-  if (HOOK) {
-    const u = input.stop_hook_active ? null : unarmedPage();
-    if (!u) allow('no build is active here', true);
-    // told once per folder: unarmed.json never arms a build
-    try { writeJson(path.join(dotOf(u.dir), 'unarmed.json'), { page: slash(path.relative(u.dir, u.file)), at: new Date().toISOString() }); } catch { allow('an unarmed page, but its .taste-skill cannot be written', true); }
-    const rel = slash(path.relative(base, u.file)) || 'index.html';
-    T.file = path.join(dotOf(u.dir), 'gate.json'); trace('block', `${rel} is a tasteskill page with no build armed: told how to arm it`);
-    process.stdout.write(JSON.stringify({ decision: MODES[HOOK], reason: `tasteskill gate: ${rel} is a tasteskill page, but no build is armed, so it was never checked. Run ${GATE} --start ${rel}, then ${GATE}, and fix what it lists. If you are stopping to ask the user something, or this page is not one you are building, just stop again.` }));
-    process.exit(0);
-  }
+  // no build armed: the hook starts nothing, sends nothing and writes nothing
+  if (HOOK) allow('no build is active here', true);
   // a closed build: nothing changed since its close (or a --quick or --done run, which never reopens one)
   if (closedHere) {
     const how = { pass: 'with a PASS', open: 'with its rounds used up', done: "at the user's word" }[closedHere.state.status] || '';
@@ -1092,46 +1068,15 @@ if (!START && !proj.dir) {
   console.log('GATE: OFF (no build active)'); process.exit(0);
 }
 // builds in two or more folders below: this session runs them (an orchestrator), it does not build one
-if (HOOK && proj.others) { T.file = fs.existsSync(dotOf(base)) ? path.join(dotOf(base), 'gate.json') : null; T.off = !T.file; }
+if (HOOK && proj.others) T.off = true;   // the session's own folder holds no build: nothing is written there
 if (HOOK && proj.others) allow(`builds are active in ${proj.others + 1} folders below ${base}; not holding this session`);
 const projDir = START ? (positional && !isUrl(positional) && activeIn(path.dirname(path.resolve(base, positional))) ? path.dirname(path.resolve(base, positional)) : base) : proj.dir;
 const dot = dotOf(projDir);
 const markerFile = path.join(dot, 'build.json'), stateFile = path.join(dot, 'gate.json'), ledgerFile = path.join(dot, 'gate-blocks.json');
 const waiverFile = path.join(dot, 'waivers.json'), gateDir = path.join(dot, 'gate');
 
-// the build is judged by the gate that armed it: with two installs the hook may have found another version's gate.mjs.
-// The marker's gate (an installed skill's scripts/gate.mjs, outside the project's own files unless in its skills
-// folders) runs instead, with the same arguments and stdin, and its output and exit code are this run's. A marker
-// without one (2.5.1 and older), a gate that is gone, or a run already handed over (the env flag) runs here.
-function armingGate() {
-  if (START || process.env.TASTE_SKILL_GATE_HANDOFF) return null;
-  let m = readJson(markerFile, null);
-  // build.json gone mid-build: the open round state's copy of it
-  if (!fs.existsSync(markerFile)) { const s = readJson(stateFile, null); m = s && typeof s === 'object' && OPEN_STATES.test(s.status || '') ? s.marker : null; }
-  if (!m || typeof m !== 'object' || typeof m.gate !== 'string' || !path.isAbsolute(m.gate) || path.basename(m.gate) !== 'gate.mjs') return null;
-  const real = p => { try { return fs.realpathSync(p); } catch { return null; } };
-  const to = real(m.gate), me = real(SELF) || SELF, same = (a, b) => process.platform === 'win32' ? a.toLowerCase() === b.toLowerCase() : a === b;
-  if (!to || same(to, me) || !fs.statSync(to).isFile()) return null;
-  const skill = path.dirname(path.dirname(to));
-  try { if (!/^name:\s*design-taste-frontend\s*$/m.test(fs.readFileSync(path.join(skill, 'SKILL.md'), 'utf8').slice(0, 400))) return null; } catch { return null; }
-  // a gate inside the project is taken only from its skills folders: a page's own files never name the code that judges it
-  const under = (p, d) => { const r = path.relative(d, p); return r && !r.startsWith('..') && !path.isAbsolute(r); };
-  for (const d of new Set([base, projDir].map(x => real(x) || x))) if (under(to, d) && !['.claude', '.agents'].some(a => under(to, path.join(d, a, 'skills')))) return null;
-  return to;
-}
-{
-  const to = armingGate();
-  if (to) {
-    const r = spawnSync(process.execPath, [to, ...args], { cwd: process.cwd(), input: HOOK ? rawInput : undefined, stdio: [HOOK ? 'pipe' : 'inherit', 'inherit', 'inherit'], env: { ...process.env, TASTE_SKILL_GATE_HANDOFF: SELF }, windowsHide: true, timeout: BUDGET + 20000 });
-    if (r.status !== null) process.exit(r.status);
-    // it could not start: this gate judges; it started and was stopped (its time ran out): the run is over
-    if (r.pid) {
-      T.file = stateFile;
-      if (HOOK) allow(`the gate that armed this build (${to}) did not finish; stop allowed`);
-      console.log(`GATE: ERROR (the gate that armed this build, ${to}, did not finish)`); process.exit(2);
-    }
-  }
-}
+// the build is judged by this gate, from the skill's own folder. A project file never names code to run: a "gate" field
+// in build.json (written by 2.5.2 to 2.5.4 drafts) is ignored, and no other gate.mjs is ever started from here.
 T.file = stateFile;
 const roundsArg = () => { const r = opt('rounds'); return typeof r === 'string' && /^\d+$/.test(r) ? Math.max(1, Math.min(10, Number(r))) : 3; };
 const kindArg = () => { const k = (str('kind') || str('page') || '').toLowerCase(); return KINDS.test(k) ? k : null; };
@@ -1154,7 +1099,7 @@ if (START) {
   const live = !!(old && typeof old === 'object' && typeof old.start === 'string' && !(st && st.start === old.start && /^(pass|open|done)$/.test(st.status || '')));
   const keep = live && !has('new');
   const m = applyFlags(keep ? { ...old } : { page: null, url: null, root: null, kind: null, category: null, primary: null, rounds: roundsArg(), start: new Date().toISOString(), by: 'gate.mjs --start' });
-  m.gate = SELF; // this gate judges the build, whichever install the hook finds
+  delete m.gate; // never read: the gate that runs is the one the hook found in the skill's own folder
   if (!m.kind) { const p = findPage(projDir, m); if (p && p.file) { try { m.kind = kindOf(fs.readFileSync(p.file, 'utf8')) || null; } catch { /* unreadable */ } } }
   writeJson(markerFile, m);
   const what = m.url || m.page || '(the page, found when checked)';
@@ -1204,7 +1149,7 @@ if (has('done') && !HOOK) {
   Object.assign(state, { status: 'done', doneReason: why, closedFp });
   state.history = [...(state.history || []), { at: new Date().toISOString(), mode: 'done', status: 'done', reason: why.slice(0, 160), round: state.round || 0 }].slice(-20);
   try { save(); } catch (e) { console.error(`gate: could not write ${stateFile}: ${e.message}`); process.exit(2); }
-  try { fs.renameSync(markerFile, path.join(dot, 'build.done.json')); } catch { try { fs.copyFileSync(markerFile, path.join(dot, 'build.done.json')); fs.rmSync(markerFile, { force: true }); } catch { /* gate.json's status ends it */ } }
+  closeMarker();
   console.log(`gate: build closed at the user's word, after round ${state.round || 0} of ${MAX}${left ? `; ${left} FAIL${left > 1 ? 's were' : ' was'} open at the last run (in ${slash(path.relative(base, stateFile))})` : left === 0 ? '' : '; the gate never ran on it'}. Every later stop is allowed. Put this line, the user's words and any open FAILs in your report.`);
   console.log(`GATE: DONE (${why.replace(/\s+/g, ' ').slice(0, 100)})`); process.exit(0);
 }
@@ -1374,14 +1319,14 @@ function printAll(head) {
 }
 function archiveRun(status) {
   const dir = path.join(gateDir,'runs');
-  fs.mkdirSync(dir,{recursive:true});
+  ensureDir(dir);
   let time = Date.now();
   for (;;) {
     const at = new Date(time++).toISOString();
     const name = at.replace(/:/g,'-')+'-r'+(state.round || 0)+'.json';
     const snapshot = {at,status,round:state.round || 0,quick:QUICK,reused,page:relPage,fingerprint:PAGE_FP,
       checkFingerprint:FP,...found,open,waivers:W.waivers,waived:W.waived};
-    try { fs.writeFileSync(path.join(dir,name),JSON.stringify(snapshot,null,2)+'\n',{flag:'wx'}); }
+    try { writeNew(path.join(dir,name),JSON.stringify(snapshot,null,2)+'\n'); }
     catch (error) { if (error.code==='EEXIST') continue; throw error; }
     return 'gate/runs/'+name;
   }
@@ -1407,7 +1352,7 @@ if (QUICK) {
 if (n === 0 && !crashed) {
   // the page as it passed: a later run on a changed page checks it again (one more round)
   record('pass', { closedFp: PAGE_FP });
-  try { fs.renameSync(markerFile, path.join(dot, 'build.done.json')); } catch { try { fs.copyFileSync(markerFile, path.join(dot, 'build.done.json')); fs.rmSync(markerFile, { force: true }); } catch { /* left armed */ } }
+  closeMarker();
   if (HOOK) { const ignored = badWaivers(); allow(ignored || 'GATE: PASS', !ignored); }
   printAll('gate: no open FAIL');
   console.log('GATE: PASS'); process.exit(0);
@@ -1443,7 +1388,7 @@ if (last && !idle) {
   // the page as it closed: a later run on a changed page checks it again (one more round)
   if (!record('open', { openTold: true, closedFp: PAGE_FP, ...(n ? {} : { note: what }) })) { if (HOOK) allow('could not record the round; stop allowed'); }
   // a used-up build is closed like a passed one, so a later deal or a build one folder down is not tied to it
-  try { fs.renameSync(markerFile, path.join(dot, 'build.done.json')); } catch { try { fs.copyFileSync(markerFile, path.join(dot, 'build.done.json')); fs.rmSync(markerFile, { force: true }); } catch { /* gate.json's status ends it */ } }
+  closeMarker();
   if (HOOK) {
     if (told) allow('rounds used up, told before', true);
     block(n

@@ -1,6 +1,7 @@
 import path from 'node:path';
 import {encode} from './png.mjs';
 import fs from 'node:fs';
+import {writeFile} from '../scripts/lib/files.mjs';
 import {parseArgs} from 'node:util';
 
 const palettes = JSON.parse(fs.readFileSync(new URL('../library/palettes.json', import.meta.url), 'utf8'));
@@ -118,19 +119,18 @@ export function run(name, tool) {
     if(name==='share'){
       if(format==='png')Object.assign(result,tool.rasterize(input));
       if(options.icons){
-        fs.mkdirSync(options.icons,{recursive:true});
-        fs.writeFileSync(path.join(options.icons,'favicon.svg'),result.icon);
+        writeFile(path.join(options.icons,'favicon.svg'),result.icon);
         for(const size of [16,32,180]){
-          fs.writeFileSync(path.join(options.icons,'icon-'+size+'.svg'),tool.icon(input,size));
-          if(['ring','dots'].includes(input.mark??'ring'))fs.writeFileSync(path.join(options.icons,'icon-'+size+'.png'),encode(tool.rasterize(input,size)));
+          writeFile(path.join(options.icons,'icon-'+size+'.svg'),tool.icon(input,size));
+          if(['ring','dots'].includes(input.mark??'ring'))writeFile(path.join(options.icons,'icon-'+size+'.png'),encode(tool.rasterize(input,size)));
         }
       }
       if(options.preset!=='mark'||!['ring','dots'].includes(input.mark??'ring'))console.error('For PNG, export --format html --out share.html, then run node scripts/shoot.mjs --url share.html --w 1200 --h 630 --out share.png --no-tiles');
     }
-    if(result.pixels && options.out && ['css','svg'].includes(format)) fs.writeFileSync(path.join(path.dirname(options.out),picture),encode(result));
+    if(result.pixels && options.out && ['css','svg'].includes(format)) writeFile(path.join(path.dirname(options.out),picture),encode(result));
     if(format==='png'&&!result.pixels)throw Error('PNG export requires a raster preset.');
     const output = format==='png'?encode(result):typeof result[format] === 'string' ? result[format] : JSON.stringify(result[format], null, 2);
-    if (options.out) fs.writeFileSync(options.out, output);
+    if (options.out) writeFile(options.out, output);
     else process.stdout.write(output);
     if(result.metrics){
       console.error('Estimated characters per line (average glyph 0.52 em plus tracking).');

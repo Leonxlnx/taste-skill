@@ -2,7 +2,7 @@
 // perf.mjs sweeps leftover run-<pid> Chrome profiles before it launches. A folder whose run is still
 // alive must survive; folders of exited runs, its own, and one left under its own reused PID are removed.
 // The same holds where a relative --profile that leads out of the project is replaced by .taste-skill/chrome-perf.
-// Runs without Chrome: a stand-in browser writes an unreachable DevTools port, so perf fails fast after the sweep.
+// Runs without Chrome: a stand-in browser closes its DevTools pipe (fds 3 and 4), so perf fails fast after the sweep.
 //   node tests/perf-profile-cleanup.mjs
 import fs from 'node:fs';
 import os from 'node:os';
@@ -20,7 +20,7 @@ fs.mkdirSync(base);
 const fakeChrome = path.join(tmp, 'chrome');
 // it also notes when it is handed a profile that still holds an earlier run's files
 const reused = path.join(tmp, 'reused');
-fs.writeFileSync(fakeChrome, `#!/bin/sh\nfor a; do case $a in --user-data-dir=*) d=\${a#--user-data-dir=};; esac; done\n[ -e "$d/sentinel" ] && touch '${reused}'\necho 1 > "$d/DevToolsActivePort"\nexec sleep 30\n`, { mode: 0o755 });
+fs.writeFileSync(fakeChrome, `#!/bin/sh\nfor a; do case $a in --user-data-dir=*) d=\${a#--user-data-dir=};; esac; done\n[ -e "$d/sentinel" ] && touch '${reused}'\nexec 3<&- 4>&-\nexec sleep 30\n`, { mode: 0o755 });
 fs.writeFileSync(path.join(tmp, 'page.html'), '<!doctype html><title>t</title>');
 // a run whose PID was reused: before perf starts, the same process leaves run-<its own pid> behind
 const reusedPid = path.join(tmp, 'reused-pid.mjs');

@@ -85,7 +85,7 @@ npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-fro
 
 [`npx skills`](https://github.com/vercel-labs/agent-skills) CLI로 스킬을 설치합니다.
 
-스크립트를 실행하려면 **Node 22 이상**과 **Chrome, Edge 또는 Chromium**이 설치되어 있어야 합니다. 브라우저가 일반적인 경로에 없으면 `CHROME_PATH`를 설정하세요. 선택 사항으로, PATH에 **ffmpeg**가 있으면 `photos.mjs`에서 WebP 출력과 히어로 이미지(페이지 첫 화면의 대표 이미지)의 모바일용 자르기를 사용할 수 있습니다. 스킬 자체는 별도 프로그램을 설치하지 않으며 API 키도 필요하지 않습니다. 함께 제공되는 Wikimedia Commons 사진은 오프라인에서도 사용할 수 있습니다. 사진이나 아이콘을 추가로 가져올 때는 네트워크 연결이 필요합니다.
+스크립트를 실행하려면 **Node 22 이상**과 **Chrome, Edge 또는 Chromium**이 설치되어 있어야 합니다. 브라우저가 일반적인 경로에 없으면 `CHROME_PATH`를 설정하세요. 선택 사항으로, PATH에 **ffmpeg**가 있으면 `photos.mjs`에서 WebP 출력과 히어로 이미지(페이지 첫 화면의 대표 이미지)의 모바일용 자르기를 사용할 수 있습니다. 스킬 자체는 별도 프로그램을 설치하지 않으며 API 키도 필요하지 않습니다. 함께 제공되는 Wikimedia Commons 사진은 오프라인에서도 사용할 수 있습니다. 스크립트는 사진이나 아이콘을 추가로 가져오라고 요청할 때만 네트워크를 사용합니다. 브라우저 검사는 검사하는 페이지가 참조하는 모든 것(글꼴, CDN의 라이브러리)을 불러오며, 마무리 게이트가 Claude Code의 Stop 훅으로 실행될 때도 마찬가지입니다. 모든 요청, 프로세스, 파일은 [SECURITY.md](SECURITY.md)에 정리되어 있습니다.
 
 <details>
 <summary>Claude Code 플러그인</summary>
@@ -173,7 +173,7 @@ npx skills add https://github.com/Leonxlnx/taste-skill-classics --skill "high-en
 ## 자주 묻는 질문
 
 **무엇이 필요한가요?**  
-Node 22 이상과 Chrome, Edge 또는 Chromium이 필요합니다. ffmpeg는 선택 사항으로, 사진의 WebP 변환과 히어로 이미지의 모바일용 자르기에 사용합니다. 스킬 자체는 별도 프로그램을 설치하지 않으며 API 키도 사용하지 않습니다. 함께 제공되는 Commons 사진은 로컬에 저장됩니다. 네트워크 연결은 사진, Google Fonts 글꼴, 브랜드 아이콘을 추가로 다운로드할 때만 사용합니다.
+Node 22 이상과 Chrome, Edge 또는 Chromium이 필요합니다. ffmpeg는 선택 사항으로, 사진의 WebP 변환과 히어로 이미지의 모바일용 자르기에 사용합니다. 스킬 자체는 별도 프로그램을 설치하지 않으며 API 키도 사용하지 않습니다. 함께 제공되는 Commons 사진은 로컬에 저장됩니다. 스킬의 스크립트는 사진(Wikimedia Commons, Lorem Picsum)이나 브랜드 아이콘(jsDelivr)을 추가로 내려받으라고 요청할 때만 네트워크를 사용합니다. 페이지를 검사할 때는 다릅니다. 헤드리스 Chrome이 페이지가 참조하는 모든 것을 불러옵니다. 예를 들어 페이지의 Google Fonts, 그리고 클래식 장면이 있는 페이지라면 jsDelivr의 GSAP 라이브러리입니다. 해당 폴더에 빌드가 준비(arm)되어 있으면 마무리 게이트가 Claude Code의 Stop 훅으로 자동 실행될 때도 마찬가지입니다. 빌드가 준비되지 않은 폴더에서는 훅이 아무것도 하지 않습니다. 모든 요청, 프로세스, 파일은 [SECURITY.md](SECURITY.md)에 정리되어 있습니다.
 
 **사진은 어디서 가져오며, 사용해도 되나요?**  
 검토를 거친 스킬의 사진 라이브러리(`assets/photos/photos.json`)에서 `scripts/photos.mjs`가 선택합니다. 라이브러리에는 함께 제공되는 Wikimedia Commons WebP 사진 모음과 Unsplash 사진이 포함됩니다. 이 사진은 업종이나 소재의 세부 모습을 보여 주는 데 사용하며, 고객 사진이 아직 없을 때는 초안용 대체 사진임을 명확히 표시합니다. 고객의 실제 공간·직원·제품 사진인 것처럼 제시하지 않습니다. 출처는 푸터의 펼칠 수 있는 한 줄에 표기합니다(`photos.mjs credits`).

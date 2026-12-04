@@ -32,6 +32,7 @@
 */
 import fs from 'node:fs';
 import path from 'node:path';
+import { writeFile } from '../../scripts/lib/files.mjs';
 import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -190,8 +191,7 @@ if (process.argv[1] && realOf(process.argv[1]) === realOf(fileURLToPath(import.m
     const at = new Date().toISOString();
     hist.grounds.push(...out.picks.filter(p => p.ground).map(p => ({ id: p.ground, at, seed: out.seed })));
     hist.grounds = hist.grounds.slice(-200);
-    fs.mkdirSync(path.dirname(path.resolve(histFile)), { recursive: true });
-    fs.writeFileSync(histFile, JSON.stringify(hist, null, 1) + '\n');
+    writeFile(histFile, JSON.stringify(hist, null, 1) + '\n');
   }
   if (opt('json')) console.log(JSON.stringify(out));
   else {

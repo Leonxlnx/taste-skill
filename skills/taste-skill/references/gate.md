@@ -9,6 +9,8 @@ node <skill>/scripts/gate.mjs index.html
 
 The gate checks 1440 and 390 px, with a 320 px overflow and controls probe. It runs consistency, layout, copy and motion checks, reads the last performance result, and records the findings in `.taste-skill/gate.json`. A stale performance failure asks for a new measurement.
 
+Only a local page or dev server is checked, but headless Chrome then loads what that page references: its fonts, its pictures and any script from a CDN (a classic scene loads GSAP from jsDelivr). In Claude Code the gate also runs as the Stop hook when you finish; it does so only in a folder where a build is armed (`--start`, or `start.mjs deal` and `plan`), and anywhere else it starts nothing and writes nothing. The hook always runs the gate from the skill's own folder; no project file names code for it to run.
+
 ## What the gate holds
 
 - `deal-drift` reads the 2.5.4 `.taste-skill/plan.json` first. Build the dealt frame and mount the listed moments and scene. One moment can be the whole deal. An explicit replacement goes on the moments line as `new-id (re-dealt for old-id)`. Pages with an older plan use their history and plan comment. Compositions are suggestions for content. A different density warns.

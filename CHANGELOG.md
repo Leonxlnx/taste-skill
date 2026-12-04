@@ -16,6 +16,17 @@ All notable changes to taste-skill live here. The repo follows SemVer-ish discip
 
 The 24-site comparison showed price lists padded with photographs, games without pictures of their worlds, and booking forms a long scroll from the first booking button.
 
+### Security
+
+- One module each for the local server, the browser, writes, requests and child processes (`scripts/lib/`), listed in the new `SECURITY.md` with how to report a vulnerability privately.
+- The local server serves only files whose real path is inside its folder (links, junctions, encoded `..` and sibling folders refused), no hidden files, `GET` and `HEAD` only, on `127.0.0.1`; a page's `../` links never lift it above the project (#202).
+- Chrome is driven over `--remote-debugging-pipe`: no debugging port is opened, and each run's profile is removed (#202).
+- Every write refuses a symbolic link or junction at the file or on the way to it, and writes a new file renamed over the name (#207).
+- The Stop hook does nothing in a folder with no armed build, and never runs a `gate.mjs` that a project's `build.json` names; the hook looks in the skill's install places before a project copy (#199 review).
+- The history shared across projects (`recent.json`) is off unless `--recent <file>` or `TASTE_SKILL_RECENT` names it; nothing is written in the home folder by default.
+- `palettes.json` no longer names the two reference sites scanners flagged (#233). The README says what reaches the network, also during the Stop hook (#211). The photo 855 credit links to its page (#210).
+- `tests/security-static.mjs` checks all of this without a browser, in CI.
+
 ### What's new
 
 - Quiet pages keep their content in place. The PLAN offers still, fade or a small grouped rise, with one optional section fade. Buttons and linked cards answer in colour. The checker flags heavy entrances, reveals and moving hover icons.

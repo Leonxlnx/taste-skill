@@ -1,7 +1,7 @@
 // Run with Node 22 or newer. CHROME_PATH may point to a Chromium installation.
 import assert from 'node:assert/strict';
-import { spawn, execFileSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { startChrome, findBrowser, CPU_GL } from '../skills/taste-skill/scripts/lib/browser.mjs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
@@ -11,29 +11,12 @@ const demos = readdirSync(parts, { withFileTypes: true })
   .filter((item) => item.isDirectory())
   .map((item) => item.name + '/demo.html');
 demos.push('demo-loop/phone.html', 'index.html');
-const chrome = [
-  process.env.CHROME_PATH,
-  'C:/Program Files/Google/Chrome/Application/chrome.exe',
-  '/usr/bin/chromium',
-  '/usr/bin/google-chrome',
-].find((p) => p && existsSync(p));
-assert(chrome, 'Set CHROME_PATH to a Chromium executable');
-const profile = mkdtempSync(join(process.env.MOTION_PARTS_PROFILE_ROOT || tmpdir(), 'motion-parts-'));
-const child = spawn(
-  chrome,
-  [
-    '--headless=new',
-    '--disable-gpu',
-    '--use-angle=swiftshader',
-    '--enable-unsafe-swiftshader',
-    '--disable-background-networking',
-    '--no-first-run',
-    '--remote-debugging-port=0',
-    '--user-data-dir=' + profile,
-    'about:blank',
-  ],
-  { stdio: 'ignore', windowsHide: true },
-);
+assert(findBrowser(), 'Set CHROME_PATH to a Chromium executable');
+// the skill's own launcher: the DevTools protocol over a pipe (no debugging port), a fresh profile removed at close
+const browser = startChrome({
+  base: process.env.MOTION_PARTS_PROFILE_ROOT || process.env.TASTE_SKILL_CHROME_PROFILE || process.env.TASTE_SKILL_TMP || tmpdir(),
+  args: [...CPU_GL, '--disable-background-networking'],
+});
 function readableInReducedMode(){
   const visible=el=>el.getBoundingClientRect().height>0 && getComputedStyle(el).visibility!=='hidden' && Number(getComputedStyle(el).opacity)>0 && !el.closest('[inert]');
   for(const section of document.querySelectorAll('section[data-part]')){
@@ -73,53 +56,27 @@ function readableInReducedMode(){
   return true;
 }
 
-let ws;
 try {
-  const portFile = join(profile, 'DevToolsActivePort');
-  let port = 0;
-  for (let i=0;i<600&&!port;i++) {
-    try { port = Number.parseInt(readFileSync(portFile,'utf8'),10) || 0; }
-    catch(error) { if(!['ENOENT','EBUSY','EPERM','EACCES'].includes(error.code)) throw error; }
-    if(!port) await sleep(100);
-  }
-  assert(port,'Chrome did not publish a readable debugging port');
-  const [tab] = await (await fetch('http://127.0.0.1:' + port + '/json/list')).json();
-  ws = new WebSocket(tab.webSocketDebuggerUrl);
-  await new Promise((resolve, reject) => {
-    ws.onopen = resolve;
-    ws.onerror = reject;
-  });
-  const pending = new Map(),
-    errors = [];
-  let seq = 0,
-    loads = 0;
-  ws.onmessage = ({ data }) => {
-    const msg = JSON.parse(data);
+  await browser.ready;
+  const { targetId } = await browser.call('Target.createTarget', { url: 'about:blank' });
+  const { sessionId } = await browser.call('Target.attachToTarget', { targetId, flatten: true });
+  const errors = [];
+  let loads = 0;
+  browser.on((msg) => {
+    if (msg.sessionId !== sessionId) return;
     if (msg.method === 'Page.loadEventFired') loads++;
-    if (msg.id) {
-      const callback = pending.get(msg.id);
-      if (callback) callback(msg);
-      pending.delete(msg.id);
-    }
     if (
       msg.method === 'Runtime.exceptionThrown' ||
       (msg.method === 'Runtime.consoleAPICalled' && msg.params.type === 'error')
     )
       errors.push(msg.params);
-  };
-  function send(method, params = {}) {
-    const id = ++seq;
-    return new Promise((resolve, reject) => {
-      const timer = setTimeout(() => {
-        pending.delete(id);
-        reject(Error(method + ' timed out'));
-      }, 30000);
-      pending.set(id, (msg) => {
-        clearTimeout(timer);
-        msg.error ? reject(Error(msg.error.message)) : resolve(msg.result);
-      });
-      ws.send(JSON.stringify({ id, method, params }));
-    });
+  });
+  async function send(method, params = {}) {
+    try {
+      return await browser.call(method, params, sessionId, 30000);
+    } catch (error) {
+      throw /timeout/i.test(error.message) ? Error(method + ' timed out') : error;
+    }
   }
   async function evaluate(expression) {
     const result = await send('Runtime.evaluate', {
@@ -286,21 +243,5 @@ try {
   console.log('Keyboard actions and off-screen pause passed.');
   assert.equal(errors.length, 0, JSON.stringify(errors));
 } finally {
-  if (ws?.readyState === WebSocket.OPEN) {
-    ws.send(JSON.stringify({ id: 1000000, method: 'Browser.close' }));
-    for (let i = 0; i < 50 && child.exitCode === null; i++) await sleep(100);
-  }
-  ws?.close();
-  if (child.exitCode === null && child.pid) {
-    if (process.platform === 'win32') {
-      try {
-        execFileSync('taskkill', ['/PID', String(child.pid), '/T', '/F'], { stdio: 'ignore' });
-      } catch {}
-    } else child.kill();
-  }
-  try {
-    rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 });
-  } catch (error) {
-    console.warn('Profile cleanup deferred:', profile, error.code);
-  }
+  await browser.close();
 }

@@ -85,7 +85,7 @@ npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-fro
 
 这会通过 [`npx skills`](https://github.com/vercel-labs/agent-skills) CLI 安装该 skill。
 
-该 skill 的脚本需要 **Node 22+** 和已安装的 **Chrome、Edge 或 Chromium**（如果浏览器不在默认位置，请设置 `CHROME_PATH`）。可选：PATH 中的 **ffmpeg**，用于 `photos.mjs` 输出 WebP 以及裁切首屏照片的手机版本。它不会安装任何东西，也不需要 API 密钥。自带的 Wikimedia Commons 照片可离线使用；获取更多照片或图标需要联网。
+该 skill 的脚本需要 **Node 22+** 和已安装的 **Chrome、Edge 或 Chromium**（如果浏览器不在默认位置，请设置 `CHROME_PATH`）。可选：PATH 中的 **ffmpeg**，用于 `photos.mjs` 输出 WebP 以及裁切首屏照片的手机版本。它不会安装任何东西，也不需要 API 密钥。自带的 Wikimedia Commons 照片可离线使用。脚本只有在你让它获取更多照片或图标时才会联网；浏览器检查会加载被检查页面引用的一切（字体、CDN 上的库），在最终检查作为 Claude Code 的 Stop 钩子运行时也是如此。[SECURITY.md](SECURITY.md) 列出了所有请求、进程和文件。
 
 <details>
 <summary>Claude Code 插件</summary>
@@ -171,7 +171,7 @@ npx skills add https://github.com/Leonxlnx/taste-skill-classics --skill "high-en
 ## 常见问题
 
 **这个 skill 需要什么？**  
-Node 22 或更新版本，以及 Chrome、Edge 或 Chromium；ffmpeg 可选（用于 WebP 照片和首屏照片的手机裁切）。它不会安装任何东西，也不使用 API 密钥。自带的 Commons 照片存放在本地；只有下载更多照片、Google Fonts 或品牌图标时才会联网。
+Node 22 或更新版本，以及 Chrome、Edge 或 Chromium；ffmpeg 可选（用于 WebP 照片和首屏照片的手机裁切）。它不会安装任何东西，也不使用 API 密钥。自带的 Commons 照片存放在本地。该 skill 自己的脚本只有在你让它下载更多照片（Wikimedia Commons、Lorem Picsum）或品牌图标（jsDelivr）时才会联网。检查页面则不同：无头 Chrome 会加载页面引用的一切，例如页面的 Google Fonts，以及带经典场景的页面从 jsDelivr 加载的 GSAP 库。当该文件夹中有已启动的构建、最终检查作为 Claude Code 的 Stop 钩子自动运行时也是如此；在没有已启动构建的文件夹中，钩子什么也不做。[SECURITY.md](SECURITY.md) 列出了所有请求、进程和文件。
 
 **图片从哪里来？我可以使用吗？**  
 来自该 skill 经过筛选的照片库（`assets/photos/photos.json`，包含自带的 Wikimedia Commons WebP 图集和 Unsplash 照片），由 `scripts/photos.mjs` 分配。库中的照片用于行业和材质的细节（客户还没有照片时，会明确标注为草稿替代图），绝不冒充客户自己的场地、员工或产品，并在一行可展开的页脚中标注出处（`photos.mjs credits`）。

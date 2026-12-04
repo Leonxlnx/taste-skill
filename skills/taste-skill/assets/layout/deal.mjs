@@ -46,6 +46,7 @@ const has = new Set(given ? given.concat('ground') : (gaming ? ['ground'] : (HAS
 if (!gaming && has.delete('setting')) has.add('photo');   // only a game has a setting: on any other page it is a photograph
 const weightKey = gaming ? 'gaming' : type;    // the types weights to read
 import { recentIds, recordIds } from './recent.mjs';
+import { writeFile } from '../../scripts/lib/files.mjs';
 const separateSubjects = Number(opt('subjects') || 1) === 3;
 const histFile = opt('history');
 let hist = { heroes: [] };
@@ -144,14 +145,8 @@ if (histFile && !opt('hero') && !opt('no-record')) {
   if (window) hist.heroPeek = [...(hist.heroPeek || []), peek].slice(-20);
   if (type !== 'place') { hist.heroes.push(hero.id); hist.heroes = hist.heroes.slice(-20); }
   if (placeForm && !opt('form')) hist.placeForms = [...(hist.placeForms || []), placeForm.id].slice(-12);
-  fs.mkdirSync(path.dirname(path.resolve(histFile)), { recursive: true });
-  const pending = histFile + '.' + process.pid + '.tmp';
-  try {
-    fs.writeFileSync(pending, JSON.stringify(hist, null, 1) + '\n');
-    fs.renameSync(pending, histFile);
-  } finally {
-    fs.rmSync(pending, { force: true });
-  }
+  // a new file beside it, renamed over it; never through a link (lib/files.mjs)
+  writeFile(histFile, JSON.stringify(hist, null, 1) + '\n');
 }
 
 if (opt('json')) {

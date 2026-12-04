@@ -17,7 +17,9 @@
       Trades: cafe, bakery, restaurant, hotel, wellness, studio, workshop, wedding, retail, law, clinic,
       agency, saas, devtool, fintech, ai, game, hardware, consumer-product (a brief's word works too:
       guesthouse, yoga studio, bike shop, florist, dentist, developer tool).
-      Recent palette, type and hero IDs are shared in ~/.taste-skill/recent.json. TASTE_SKILL_RECENT sets another file; off disables it.
+      The folder's own history (--history) keeps two pages of one project apart. To keep pages of different projects
+      apart too, name one shared file with TASTE_SKILL_RECENT=<file> or --recent <file> (off by default: nothing is
+      written outside the project unless you ask).
   node scripts/start.mjs css --page <kind> --palette <id> --type <id> [--radius sharp|soft|round]
                              [--no-mono|--mono] [--force] [--history <file>]
       prints the Google Fonts link, the six stylesheet links in their order, and the :root block (palette,
@@ -66,6 +68,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { color } from '../assets/effects/fx.js';
 import { writeHistory } from './moments.mjs';
+import { writeJson } from './lib/files.mjs';   // every write here: never through a link (lib/files.mjs)
+import { runNode } from './lib/proc.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const lib = f => JSON.parse(fs.readFileSync(path.join(here, '..', 'library', f), 'utf8'));
@@ -290,11 +294,10 @@ if (cmd === 'deal' || cmd === 'plan') {
       // a build joined from below whose page is not there yet names this folder as its page (gate.mjs reads a folder as
       // its index.html), so the gate finds a page two folders down too
       if (home !== here && !m.url && !(typeof m.page === 'string' && m.page && fs.existsSync(path.resolve(home, m.page)))) { m.page = path.relative(home, here).split(path.sep).join('/'); changed = true; }
-      if (changed) fs.writeFileSync(marker, JSON.stringify(m, null, 1) + '\n');
+      if (changed) writeJson(marker, m, 1, { roots: [home] });   // checked from the build folder: never through a link
     } else if (home === here) {
-      fs.mkdirSync(dot, { recursive: true });
-      fs.writeFileSync(marker, JSON.stringify({ page: null, dir: process.cwd(), kind: page || null, start: new Date().toISOString(), by: 'start.mjs',
-        gate: path.join(path.dirname(fileURLToPath(import.meta.url)), 'gate.mjs') }, null, 1) + '\n'); // the gate that judges this build
+      // the marker arms the gate; it names no code (the hook runs the gate from the skill's own folder)
+      writeJson(marker, { page: null, dir: process.cwd(), kind: page || null, start: new Date().toISOString(), by: 'start.mjs' });
       console.error(`start: the finish gate is armed in ${process.cwd()}; run start.mjs from the project folder (the one that holds the page)`);
     }
   } catch { /* the gate is optional: never stop a deal over it */ }
@@ -769,7 +772,6 @@ if (cmd === 'deal') {
   dealFrame(h);
   if (!opt('no-record')) writeHistory(histFile, h);
 } else if (cmd === 'plan') {
-  const { spawnSync } = await import('node:child_process');
   const { randomBytes } = await import('node:crypto');
   const { FIT, fitsKind, HAS_BY_KIND, carryFor, momentSource, rideLine, textRule, rng } = await import('./moments.mjs');
   const skill = path.join(here, '..');
@@ -785,7 +787,7 @@ if (cmd === 'deal') {
   const assets = new Set(String(has).split(',').map(s => s.trim()).filter(Boolean));
   const carry = carryFor(page, opt('carry'));
   const run = (file, args) => {
-    const result = spawnSync(process.execPath, [file, ...args, '--json'], { encoding: 'utf8', windowsHide: true });
+    const result = runNode(file, [...args, '--json'], { encoding: 'utf8' });
     if (result.stderr) process.stderr.write(result.stderr);
     if (result.error || result.status !== 0) throw result.error || new Error(path.basename(file) + ' failed (exit ' + result.status + ')');
     return JSON.parse(result.stdout);

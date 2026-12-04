@@ -39,9 +39,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
-import http from 'node:http';
-import { spawn, execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { startChrome, findBrowser, CPU_GL } from './lib/browser.mjs';
+import { createStaticServer, listenLocal } from './lib/serve.mjs';
+import { writeFile, ensureDir } from './lib/files.mjs';
 import { pick as dealEffects, filterEffects, SLOTS, KINDS } from '../assets/effects/pick.js';
 import { pageKind, fitsKind, FIT, TONES, INTENSITIES, writeHistory } from './moments.mjs';
 
@@ -148,7 +149,7 @@ async function buildIndex({ quiet = false } = {}) {
   const families = {};
   for (const e of effects) families[e.family] = (families[e.family] || 0) + 1;
   const index = { version: 1, generated: new Date().toISOString(), count: effects.length, families, effects };
-  fs.writeFileSync(INDEX, JSON.stringify(index, null, 1) + '\n');
+  writeFile(INDEX, JSON.stringify(index, null, 1) + '\n');
   if (!quiet) {
     console.log(`index.json: ${effects.length} effects in ${Object.keys(families).length} families`);
     if (problems.length) console.log('left out:\n  ' + problems.join('\n  '));
@@ -284,7 +285,7 @@ async function gallery(a) {
     const html = fs.readFileSync(tpl, 'utf8')
       .replace('/*PALETTES*/', JSON.stringify(pals).replace(/</g, '\\u003c'))
       .replace('/*PRESETS*/', JSON.stringify(PRESETS));
-    fs.writeFileSync(path.join(FX, name), html);
+    writeFile(path.join(FX, name), html);
   }
   console.log(`gallery.html and lab.html: ${pals.length} palettes; presets ${Object.values(PRESETS).join(', ')}`);
   console.log('open it over http, e.g. node scripts/effects.mjs serve --port 5230 then /assets/effects/gallery.html');
@@ -346,14 +347,12 @@ async function publish(a) {
     .replace('/*PRESETS*/', JSON.stringify(PRESETS));
   if (/(href|src)="\.\.\//.test(page)) die('publish: the page still points at ../ outside the assets block');
 
-  fs.mkdirSync(out, { recursive: true });
+  ensureDir(out);   // never a link: nothing below is removed or written through one (lib/files.mjs)
   // a fresh copy each time; screenshots in shots/ stay
   for (const n of ['index.html', 'files.json', ...PUBLISH_PARTS]) fs.rmSync(path.join(out, n), { recursive: true, force: true });
   const files = [];
   const put = (rel, data) => {
-    const f = path.join(out, rel);
-    fs.mkdirSync(path.dirname(f), { recursive: true });
-    fs.writeFileSync(f, data);
+    writeFile(path.join(out, rel), data);
     if (rel !== 'index.html') files.push(rel);
   };
   put('index.html', page);
@@ -377,7 +376,7 @@ async function publish(a) {
 
   files.sort();
   const bytes = files.reduce((s, f) => s + fs.statSync(path.join(out, f)).size, fs.statSync(path.join(out, 'index.html')).size);
-  fs.writeFileSync(path.join(out, 'files.json'), JSON.stringify({ page: 'index.html', count: files.length, bytes, files }, null, 1) + '\n');
+  writeFile(path.join(out, 'files.json'), JSON.stringify({ page: 'index.html', count: files.length, bytes, files }, null, 1) + '\n');
   const per = PUBLISH_PARTS.map(p => `${p} ${files.filter(f => f === p || f.startsWith(p + '/')).length}`).join(', ');
   console.log(`publish: ${out}${path.sep}index.html and ${files.length} files (${(bytes / 1024).toFixed(0)} KB): ${per}; list in files.json`);
   if (files.length > 255) console.log('publish: more than 255 files: publish the artifact in two calls to the same url (255 files per call)');
@@ -385,56 +384,31 @@ async function publish(a) {
 
 /* ------------------------------------------------------------------ serve */
 
-const MIME = {
-  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
-  '.json': 'application/json; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml',
-  '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.avif': 'image/avif',
-  '.gif': 'image/gif', '.woff2': 'font/woff2', '.woff': 'font/woff', '.mp4': 'video/mp4', '.webm': 'video/webm',
-  '.txt': 'text/plain; charset=utf-8', '.md': 'text/plain; charset=utf-8', '.ico': 'image/x-icon',
-};
-
-function serve(a) {
+// lib/serve.mjs: 127.0.0.1 only, GET and HEAD, nothing outside the served folder (links and junctions followed first)
+async function serve(a) {
   const port = parseInt(a.port ?? 5230, 10);
   if (port === 3000) die('serve: port 3000 is reserved; use 5200-5299');
   const root = path.resolve(a.root || ROOT);
-  const server = http.createServer((req, res) => {
-    let rel;
-    try { rel = decodeURIComponent(new URL(req.url, 'http://x').pathname); } catch (_) { res.writeHead(400).end(); return; }
-    let file = path.resolve(root, '.' + rel);
-    if (!file.startsWith(root)) { res.writeHead(403).end(); return; }
-    if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
-    if (!fs.existsSync(file)) { res.writeHead(404, { 'content-type': 'text/plain' }).end('not found'); return; }
-    res.writeHead(200, { 'content-type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream', 'cache-control': 'no-store' });
-    fs.createReadStream(file).pipe(res);
-  });
-  server.listen(port, '127.0.0.1', () => console.log(`serving ${root} at http://localhost:${port}/  (gallery: /assets/effects/gallery.html)`));
+  const server = createStaticServer(root);
+  await listenLocal(server, port, port).catch(e => die('serve: ' + e.message));
+  console.log(`serving ${root} at http://localhost:${port}/  (gallery: /assets/effects/gallery.html)`);
 }
 
 /* ------------------------------------------------------------------ chrome (shot, perf) */
 
 function findChrome() {
-  const c = [process.env.CHROME, 'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
-    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium'].filter(Boolean);
-  const f = c.find(p => fs.existsSync(p));
-  if (!f) die('no Chrome found (set CHROME=path)');
+  const f = findBrowser();
+  if (!f) die('no Chrome found (set CHROME_PATH or CHROME)');
   return f;
 }
 
+// the protocol over lib/browser.mjs's pipe: send() resolves the result, an error answer rejects
 class CDP {
-  constructor(ws) {
-    this.ws = ws; this.n = 0; this.pending = new Map(); this.handlers = [];
-    ws.addEventListener('message', ev => {
-      const m = JSON.parse(ev.data);
-      if (m.id && this.pending.has(m.id)) {
-        const p = this.pending.get(m.id); this.pending.delete(m.id);
-        m.error ? p.rej(new Error(`${p.method}: ${m.error.message}`)) : p.res(m.result);
-      } else for (const h of this.handlers) h(m);
-    });
-  }
-  send(method, params = {}, sessionId) {
-    const id = ++this.n;
-    this.ws.send(JSON.stringify({ id, method, params, ...(sessionId ? { sessionId } : {}) }));
-    return new Promise((res, rej) => this.pending.set(id, { res, rej, method }));
+  constructor(b) { this.b = b; this.handlers = []; b.on(m => { for (const h of this.handlers) h(m); }); }
+  async send(method, params = {}, sessionId) {
+    const m = await this.b.send(method, params, sessionId);
+    if (m.error) throw new Error(`${method}: ${m.error.message}`);
+    return m.result;
   }
   on(fn) { this.handlers.push(fn); }
 }
@@ -454,36 +428,18 @@ async function launch(a) {
   // default Chrome profile folder: --profile, else $TASTE_SKILL_TMP/chrome/<tool>-<pid>, else a fresh folder under the system temp dir
   const defaultProfile = () => process.env.TASTE_SKILL_TMP ? path.join(process.env.TASTE_SKILL_TMP, 'chrome', 'fx-' + process.pid) : path.join(os.tmpdir(), 'taste-skill-fx-' + process.pid);
   const profile = a.profile && a.profile !== true ? inProject(a.profile, 'fx') : path.resolve(defaultProfile());
-  fs.mkdirSync(profile, { recursive: true });
-  const portFile = path.join(profile, 'DevToolsActivePort');
-  try { fs.rmSync(portFile); } catch (_) { /* none */ }
   const w = +(a.w || 1440), h = +(a.h || 900);
   const args = [
-    '--headless=new', `--user-data-dir=${profile}`, '--remote-debugging-port=0', '--no-first-run', '--no-default-browser-check',
     '--disable-extensions', '--hide-scrollbars', '--mute-audio', '--disable-background-timer-throttling',
     '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', `--window-size=${w},${h}`,
   ];
   if (a.gpu) args.push('--enable-gpu', '--ignore-gpu-blocklist', '--use-angle=d3d11', '--enable-unsafe-webgpu');
-  else args.push('--disable-gpu', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'); // WebGL on the CPU: several GPU Chromes at once crashed an integrated GPU
-  args.push('about:blank');
-  const child = spawn(findChrome(), args, { stdio: 'ignore', windowsHide: true });
-  let port = null;
-  for (let i = 0; i < 150 && !port; i++) {
-    await sleep(100);
-    try { if (fs.existsSync(portFile)) port = parseInt(fs.readFileSync(portFile, 'utf8').split('\n')[0], 10) || null; } catch (_) { /* still being written */ }
-  }
-  const close = async (cdp) => {
-    try { if (cdp) await Promise.race([cdp.send('Browser.close'), sleep(3000)]); } catch (_) { /* closing */ }
-    for (let i = 0; i < 40 && child.exitCode == null; i++) await sleep(100);
-    if (child.exitCode == null) {
-      try { execFileSync('taskkill', ['/PID', String(child.pid), '/T', '/F'], { stdio: 'ignore' }); } catch (_) { try { child.kill(); } catch (_) { /* gone */ } }
-    }
-  };
-  if (!port) { await close(null); die('Chrome did not start (no DevToolsActivePort)'); }
-  const ver = await (await fetch(`http://127.0.0.1:${port}/json/version`)).json();
-  const ws = new WebSocket(ver.webSocketDebuggerUrl);
-  await new Promise((res, rej) => { ws.addEventListener('open', res, { once: true }); ws.addEventListener('error', rej, { once: true }); });
-  const cdp = new CDP(ws);
+  else args.push(...CPU_GL); // WebGL on the CPU: several GPU Chromes at once crashed an integrated GPU
+  // a fresh profile folder under --profile, removed at close; the protocol over a pipe, no debugging port (lib/browser.mjs)
+  let b;
+  try { b = startChrome({ exe: findChrome(), base: profile, args }); await b.ready; } catch (e) { if (b) await b.close(); die(e.message); }
+  const close = () => b.close();
+  const cdp = new CDP(b);
   const { targetId } = await cdp.send('Target.createTarget', { url: 'about:blank' });
   const { sessionId } = await cdp.send('Target.attachToTarget', { targetId, flatten: true });
   const S = (m, p) => cdp.send(m, p, sessionId);
@@ -505,7 +461,7 @@ async function launch(a) {
     await S('Page.navigate', { url });
     await Promise.race([loaded, sleep(15000)]);
   };
-  return { cdp, S, evalJS, goto, logs, close: () => close(cdp), w, h, pid: child.pid };
+  return { cdp, S, evalJS, goto, logs, close, w, h, pid: b.pid };
 }
 
 const FX_REPORT = `(() => {
@@ -534,8 +490,7 @@ async function shot(a) {
     await sleep(+(a.wait || 1500));
     const rep = await b.evalJS(FX_REPORT);
     const { data } = await b.S('Page.captureScreenshot', { format: 'png' });
-    fs.mkdirSync(path.dirname(path.resolve(a.out)), { recursive: true });
-    fs.writeFileSync(a.out, Buffer.from(data, 'base64'));
+    writeFile(a.out, Buffer.from(data, 'base64'));
     console.log(`saved ${a.out}`);
     if (a.zoom) {
       // --zoom "x,y,w,h" [--factor 3]: also save an enlarged crop (nearest neighbour) as <out>-zoom.png
@@ -548,7 +503,7 @@ async function shot(a) {
         g.drawImage(im, ${x}, ${y}, ${zw}, ${zh}, 0, 0, c.width, c.height); res(c.toDataURL('image/png')); };
         im.src = 'data:image/png;base64,${data}'; })`);
       const zout = a.out.replace(/\.png$/i, '') + '-zoom.png';
-      fs.writeFileSync(zout, Buffer.from(url.split(',')[1], 'base64'));
+      writeFile(zout, Buffer.from(url.split(',')[1], 'base64'));
       console.log(`saved ${zout}`);
     }
     console.log(`renderer: ${rep.renderer}`);

@@ -1,5 +1,6 @@
 // Build-time sample. Run node fixture.mjs to replace the figure in index.html.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
+import { writeFile } from '../../../scripts/lib/files.mjs';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 
@@ -60,5 +61,5 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const html = readFileSync(file, 'utf8');
   const slot = /<!-- figure -->[\s\S]*?<!-- end figure -->/;
   if (!slot.test(html)) throw new Error('Missing figure markers in index.html');
-  writeFileSync(file, html.replace(slot, '<!-- figure -->\n' + figure() + '\n<!-- end figure -->'));
+  writeFile(fileURLToPath(file), html.replace(slot, '<!-- figure -->\n' + figure() + '\n<!-- end figure -->'));
 }

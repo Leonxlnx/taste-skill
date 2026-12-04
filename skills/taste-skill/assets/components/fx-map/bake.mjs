@@ -13,6 +13,8 @@
 // The map's data is (c) OpenStreetMap contributors (ODbL): the credit goes in the page's one footer credit line,
 // never on the map.
 import fs from 'node:fs';
+import { request, allowedHost } from '../../../scripts/lib/net.mjs';
+import { writeFile } from '../../../scripts/lib/files.mjs';
 
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf('--' + k); return i >= 0 && args[i + 1] !== undefined ? args[i + 1] : d; };
@@ -25,6 +27,8 @@ const W = +opt('w', 3000), H = +opt('h', 2000);
 const out = opt('out', 'map.json');
 const from = opt('from', 'none');
 const endpoint = opt('endpoint', 'https://overpass-api.de/api/interpreter');
+// one of the Overpass servers lib/net.mjs lists (overpass-api.de, overpass.kumi.systems); any other host is refused
+if (!opt('in', '') && !allowedHost(endpoint)) { console.error(`bake: ${endpoint} is not an Overpass server the skill sends to (scripts/lib/net.mjs)`); process.exit(2); }
 
 // metres east (x) and south (y) of the place, y down as on a screen
 const KX = 111320 * Math.cos(lat * Math.PI / 180), KY = 110574;
@@ -54,7 +58,7 @@ async function overpass() {
   const inFile = opt('in', '');
   if (inFile) return JSON.parse(fs.readFileSync(inFile, 'utf8'));
   for (let attempt = 0; attempt < 3; attempt++) {
-    const r = await fetch(endpoint, {
+    const r = await request(endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json', 'User-Agent': 'taste-skill fx-map bake (one static map per site)' },
       body: 'data=' + encodeURIComponent(QUERY),
@@ -62,7 +66,7 @@ async function overpass() {
     if (r.ok) {
       const j = await r.json();
       const save = opt('save', '');
-      if (save) fs.writeFileSync(save, JSON.stringify(j));
+      if (save) writeFile(save, JSON.stringify(j));
       return j;
     }
     console.error(`overpass: ${r.status}, trying again`);
@@ -477,7 +481,7 @@ const data = {
   labels,
   route,
 };
-fs.writeFileSync(out, JSON.stringify(data));
+writeFile(out, JSON.stringify(data));
 const kb = (fs.statSync(out).size / 1024).toFixed(1);
 console.log(`saved ${out} (${kb} KB): ${lines.major.length + lines.street.length + lines.minor.length} street pieces, ${labels.length} names, ` +
   (route ? `${route.min} min walk (${route.m} m) from ${route.from.name} (${route.from.kind})` : 'no route') + (coast.length ? `, coast ${coastal.water.length} sea / ${coastal.islands.length} islands` : ''));

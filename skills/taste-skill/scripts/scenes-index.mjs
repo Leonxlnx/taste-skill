@@ -15,6 +15,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { writeFile } from './lib/files.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIR = path.join(ROOT, 'assets', 'scenes');
@@ -69,7 +70,7 @@ if (check) {
   console.log(`${scenes.length} scenes, ${problems.length + (stale ? 1 : 0)} problems, ${notes.length} warnings`);
   process.exit(problems.length || stale ? 1 : 0);
 }
-fs.writeFileSync(OUT, JSON.stringify(index, null, 1) + '\n');
+writeFile(OUT, JSON.stringify(index, null, 1) + '\n');
 for (const p of problems) console.log(`FAIL ${p}`);
 for (const n of notes) console.log(`WARN ${n}`);
 console.log(`index.json: ${scenes.length} scenes (${live.length} dealt, ${scenes.length - live.length} retired)`);
