@@ -290,7 +290,7 @@ function pairsFor(subject, family, assets) {
 // the drawing guides for a picture alone (the close row's picture): the first pair of PAIRS that is no layout
 function drawPairs(subject, assets, layoutPairs) {
   const s = String(subject || ''), out = [];
-  if (/(photo(graph)?s?|pictures? of|portraits?)/i.test(s) && !assets.has('photo')) out.push('photo-stand-in');
+  if (/\b(photo(graph)?s?|pictures? of|portraits?)\b/i.test(s) && !assets.has('photo')) out.push('photo-stand-in');
   const hit = PAIRS.find(([re, id]) => !layoutPairs.includes(id) && re.test(s));
   if (hit && !out.includes(hit[1])) out.push(hit[1]);
   return out.slice(0, 2);
@@ -1024,7 +1024,7 @@ if (cmd === 'deal') {
   // beside it), one that shows nothing a close without one (close-type). (r9 Fika: an order page was dealt close-type
   // while its close row showed the box of six buns with its price; the builder built a split and deal-drift failed it)
   const closeRow = shows && close && close !== 'close-form' ? shows.length - 1 : -1;
-  const closeShows = closeRow >= 0 && !/^nothing.?$/i.test(shows[closeRow]);
+  const closeShows = closeRow >= 0 && !/^nothing\.?$/i.test(shows[closeRow]);
   let closeWhy = '';
   if (!keep && closeRow >= 0) {
     if (closeShows && ['close-type', 'close-word'].includes(close)) { closeWhy = `${close} has no picture and the close row shows ${shows[closeRow]}`; close = 'close-split'; }
