@@ -52,11 +52,16 @@ footer { padding-block:var(--s-2); border-top:1px solid var(--line); }
   .joinery .frame { aspect-ratio:1.34; } .joinery img { transform-origin:0 48%; }
   .detail { width:100%; margin-top:var(--s-6); } .detail .frame { aspect-ratio:1.3; }
 }
-/* Neutral stock-free version of the same reserved frames. The template is inert. */
-.frame { position:relative; }
-.slot-note { position:absolute; inset:0; display:grid; place-items:center; padding:var(--s-2); text-align:center; font-size:var(--t-small); color:var(--ink); }
-.joinery .frame { background:color-mix(in srgb,var(--surface) 65%,var(--muted)); }
-.detail .frame { background:color-mix(in srgb,var(--surface) 80%,var(--muted)); }
+/* Until the photographs arrive each frame holds a drawn stand-in: the subject in two inks of the page, in the proportion and
+   crop of its photograph, with one line naming the file. The template beside it is inert. */
+.frame { position:relative; box-shadow:0 1px 2px rgb(50 49 43 / .2), 0 18px 36px -18px rgb(50 49 43 / .45); }
+.frame > svg { position:absolute; inset:0; width:100%; height:100%; display:block; }
+/* the detail lies over the lead's lower corner on a rim of the page's ground, so the three read as one spread */
+@media(min-width:681px){
+  .detail { width:78%; justify-self:start; margin-left:calc(-1 * var(--s-8)); margin-top:var(--s-5); position:relative; }
+  .detail .frame { box-shadow:0 0 0 8px var(--bg), 0 26px 44px -16px rgb(50 49 43 / .55); }
+  .detail figcaption { margin-top:var(--s-4); }
+}
 .fitting { padding-block:var(--s-5); }
 .fitting h2 { font-size:var(--t-h3); color:var(--ink); }
 .fitting p { max-width:70ch; margin-top:var(--s-2); }

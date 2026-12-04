@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en" data-radius="soft">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Craft pair: A feature grid with pictures</title>
+<!-- The kit's tokens. Everything else on this page is inline: the shell first, then the pair's own styles. -->
+<link rel="stylesheet" href="../../system.css">
+<style>
+/* ---- the page around a pair (the same in every pair file) ---- */
+body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
+.craft-page { max-width: 1360px; margin: 0 auto; padding: 40px 40px 96px; font-family: var(--font-text); }
+.craft-back, .craft-file { font-size: 14px; color: var(--p-muted, #4c4c4c); margin: 0 0 32px; }
+.craft-intro { max-width: 760px; margin-bottom: 72px; }
+.craft-intro h1 { font-size: 48px; line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 16px; }
+.craft-toc { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 24px; font-size: 14px; }
+.craft-pair { margin-bottom: 24px; }
+.craft-pair + .craft-file { margin-bottom: 96px; }
+.craft-head { max-width: 760px; margin-bottom: 28px; }
+.craft-head :is(h1, h2) { font-size: 32px; line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 8px; font-weight: 600; }
+.craft-head p { font-size: 16px; line-height: 1.5; color: var(--p-muted, #4c4c4c); margin: 0; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.pair[data-layout="stack"] { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+.pair figure { margin: 0; min-width: 0; }
+.pair .stage { position: relative; overflow: hidden; border-radius: 16px; }
+.pair .stage > svg { display: block; width: 100%; height: auto; }
+.pair figcaption { font-size: 14px; line-height: 1.45; color: var(--p-muted, #4c4c4c); margin-top: 12px; max-width: 60ch; }
+.pair figcaption b { color: var(--p-ink, #111); font-weight: 600; }
+.moves { margin-top: 36px; border-top: 1px solid color-mix(in oklab, var(--p-ink, #111) 12%, transparent); padding-top: 20px; }
+.moves h3 { font-size: 16px; font-weight: 600; margin: 0 0 14px; }
+.moves ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 32px; counter-reset: move; }
+.moves li { font-size: 14px; line-height: 1.5; color: var(--p-muted, #4c4c4c); counter-increment: move; }
+.moves li b { display: block; color: var(--p-ink, #111); font-weight: 600; }
+.moves li b::before { content: counter(move) ". "; font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) {
+  .craft-page { padding: 24px 16px 64px; }
+  .pair, .moves ol { grid-template-columns: minmax(0, 1fr); }
+  .craft-intro h1 { font-size: 34px; }
+}
+</style>
+<style>
+/* ---- this pair ---- */
+[data-pair="feature-grid"] .stage { font-family: var(--font-text); }
+
+/* ---------- crude ---------- */
+[data-pair="feature-grid"] .crude .stage { background: #f6f6f4; color: #1d2424; height: 330px; padding: 56px 80px; box-sizing: border-box; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; align-content: start; }
+[data-pair="feature-grid"] .cf-card { background: #fff; border: 1px solid #e2e2de; border-radius: 12px; padding: 22px; font-size: 13px; line-height: 1.5; color: #6a7070; }
+[data-pair="feature-grid"] .cf-card i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: #dff0ee; margin-bottom: 16px; }
+[data-pair="feature-grid"] .cf-card b { display: block; font-size: 16px; color: #1d2424; margin-bottom: 6px; }
+
+/* ---------- finished ---------- */
+[data-pair="feature-grid"] .finished .stage {
+  --bg: #f4efe6; --ink: #142326; --muted: #5c6b6c; --accent: #f0714a; --deep: #0f5c63; --line: rgb(20 35 38 / .11);
+  height: 724px; color: var(--ink); background: var(--bg);
+}
+[data-pair="feature-grid"] .fg-head { position: absolute; left: 64px; top: 52px; right: 64px; display: flex; justify-content: space-between; align-items: end; }
+[data-pair="feature-grid"] .fg-head h4 { margin: 0; font-family: var(--font-display); font-size: 44px; line-height: 1.02; letter-spacing: -0.03em; font-weight: 600; }
+[data-pair="feature-grid"] .fg-head p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--muted); max-width: 34ch; }
+/* the grid: four columns, two rows; one card takes two of each */
+[data-pair="feature-grid"] .fg-grid { position: absolute; left: 64px; right: 64px; top: 140px; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 252px 252px; gap: 16px; }
+[data-pair="feature-grid"] .fg-card { position: relative; overflow: hidden; border-radius: 24px; background: #fffaf1; box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgb(20 35 38 / .05), 0 18px 36px -18px rgb(20 35 38 / .2); }
+[data-pair="feature-grid"] .fg-text { position: absolute; left: 22px; right: 22px; bottom: 20px; font-size: 14px; line-height: 1.45; color: var(--muted); }
+[data-pair="feature-grid"] .fg-text b { display: block; font-size: 18px; letter-spacing: -0.01em; color: var(--ink); font-weight: 600; margin-bottom: 3px; }
+
+/* FOCAL POINT: the first card is four times the area of the small ones, and the only dark one */
+[data-pair="feature-grid"] .fg-tap { grid-column: span 2; grid-row: span 2; --ink: #fffaf1; --muted: #b9d6d4; color: var(--ink);
+  /* one light for all four pictures: from the upper left */
+  background: radial-gradient(90% 70% at 18% 0%, #1b7f85 0%, #0f5c63 55%, #0a4449 100%); box-shadow: 0 0 0 1px rgb(20 35 38 / .5), inset 0 1px 0 rgb(255 255 255 / .2), 0 30px 60px -24px rgb(10 68 73 / .7); }
+[data-pair="feature-grid"] .fg-tap .fg-text { left: 30px; bottom: 28px; right: 120px; font-size: 16px; } [data-pair="feature-grid"] .fg-tap .fg-text b { font-size: 30px; letter-spacing: -0.025em; margin-bottom: 6px; }
+/* its picture: the row being tapped, larger than the card and cut by its right edge */
+[data-pair="feature-grid"] .fg-row { position: absolute; left: 38px; width: 600px; box-sizing: border-box; display: flex; align-items: center; gap: 18px; padding: 22px 26px; border-radius: 26px; background: #fffaf1; color: #142326; transform: rotate(-4deg); transform-origin: left center;
+  box-shadow: 0 0 0 1px rgb(20 35 38 / .2), 4px 8px 14px rgb(4 30 33 / .3), 24px 40px 70px rgb(4 30 33 / .45); }
+[data-pair="feature-grid"] .fg-row > i { width: 60px; height: 60px; border-radius: 18px; display: grid; place-items: center; flex: none; }
+[data-pair="feature-grid"] .fg-row div { font-size: 16px; color: #5c6b6c; } [data-pair="feature-grid"] .fg-row div b { display: block; font-size: 28px; letter-spacing: -0.02em; color: #142326; font-weight: 600; line-height: 1.15; }
+[data-pair="feature-grid"] .fg-row.a { top: 74px; } [data-pair="feature-grid"] .fg-row.b { top: 226px; opacity: .5; transform: rotate(-4deg) scale(.94); box-shadow: 0 0 0 1px rgb(20 35 38 / .2); }
+/* the tap: a done mark with two rings going out from it, and the count that it changed */
+[data-pair="feature-grid"] .fg-done { position: absolute; left: 374px; top: 84px; width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center; transform: rotate(-4deg);
+  background: radial-gradient(circle at 34% 28%, #ffa27f, #f0714a 60%, #cf5230); box-shadow: inset 0 2px 0 rgb(255 255 255 / .45), 0 0 0 14px rgb(240 113 74 / .28), 0 0 0 32px rgb(240 113 74 / .13), 0 14px 26px rgb(120 40 16 / .45); }
+[data-pair="feature-grid"] .fg-plus { position: absolute; left: 468px; top: 52px; background: #142326; color: #fffaf1; font-size: 15px; font-weight: 700; padding: 6px 12px; border-radius: 999px; transform: rotate(6deg); box-shadow: 0 8px 18px rgb(4 30 33 / .5); font-variant-numeric: tabular-nums; }
+
+/* streaks: four weeks of pebbles; the run is filled, a gap is a gap, today has a ring */
+[data-pair="feature-grid"] .fg-streak .fg-pic { position: absolute; left: 22px; top: 24px; display: grid; grid-template-columns: repeat(7, 20px); gap: 7px 6px; }
+[data-pair="feature-grid"] .fg-streak .fg-pic i { height: 20px; border-radius: 46% 54% 52% 48% / 55% 48% 52% 45%; box-shadow: inset 0 0 0 1.500px rgb(20 35 38 / .18); }
+[data-pair="feature-grid"] .fg-streak .fg-pic i.on { box-shadow: inset 0 2px 0 rgb(255 255 255 / .3); background: linear-gradient(160deg, #1b7f85, #0f5c63); }
+[data-pair="feature-grid"] .fg-streak .fg-pic i.now { box-shadow: inset 0 2px 0 rgb(255 255 255 / .4), 0 0 0 3px #fffaf1, 0 0 0 5px #f0714a; background: linear-gradient(160deg, #ffa27f, #f0714a); }
+[data-pair="feature-grid"] .fg-chip { position: absolute; right: 14px; top: 16px; display: flex; align-items: center; gap: 6px; background: #142326; color: #fffaf1; padding: 6px 12px 6px 9px; border-radius: 999px; font-size: 20px; font-weight: 650; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; box-shadow: 0 8px 18px rgb(20 35 38 / .3); }
+
+/* reminders: a piece of a lock screen. The time is the largest thing; one nudge under it. */
+[data-pair="feature-grid"] .fg-remind { background: linear-gradient(170deg, #f3dcc0, #eccba8); }
+[data-pair="feature-grid"] .fg-time { position: absolute; left: 22px; top: 12px; font-family: var(--font-display); font-size: 58px; font-weight: 300; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; line-height: 1; color: #3b2a1a; }
+[data-pair="feature-grid"] .fg-time small { display: block; font-size: 12.500px; font-weight: 500; letter-spacing: 0; color: #7a6248; margin-top: 2px; }
+[data-pair="feature-grid"] .fg-nudge { position: absolute; left: 14px; right: -30px; top: 98px; background: rgb(255 250 241 / .92); border-radius: 16px; padding: 10px 12px; font-size: 12.500px; line-height: 1.35; color: #5c6b6c; box-shadow: 0 0 0 1px rgb(59 42 26 / .1), 0 10px 22px -8px rgb(59 42 26 / .35); display: grid; grid-template-columns: 26px 1fr; gap: 2px 9px; }
+[data-pair="feature-grid"] .fg-nudge > i { grid-row: span 2; width: 26px; height: 26px; border-radius: 8px; background: linear-gradient(160deg, #1b7f85, #0f5c63); }
+[data-pair="feature-grid"] .fg-nudge b { color: #142326; font-size: 13.500px; }
+[data-pair="feature-grid"] .fg-nudge span i { font-style: normal; display: inline-block; margin: 5px 6px 0 0; padding: 3px 9px; border-radius: 999px; background: rgb(20 35 38 / .08); color: #142326; font-weight: 600; font-size: 11.500px; }
+[data-pair="feature-grid"] .fg-nudge span i:first-child { background: #0f5c63; color: #fffaf1; }
+
+/* the week: seven days of three taps, counted in pebbles, and the total as a ring */
+[data-pair="feature-grid"] .fg-week { grid-column: span 2; }
+[data-pair="feature-grid"] .fg-week .fg-text { right: 380px; bottom: 24px; }
+[data-pair="feature-grid"] .fg-days { position: absolute; right: 152px; top: 30px; display: grid; grid-template-columns: repeat(7, 24px); gap: 6px 9px; justify-items: center; font-size: 11.500px; color: var(--muted); }
+[data-pair="feature-grid"] .fg-days i { width: 24px; height: 24px; border-radius: 46% 54% 52% 48% / 55% 48% 52% 45%; box-shadow: inset 0 0 0 1.500px rgb(20 35 38 / .18); }
+[data-pair="feature-grid"] .fg-days i.on { box-shadow: inset 0 2px 0 rgb(255 255 255 / .3); background: linear-gradient(160deg, #1b7f85, #0f5c63); }
+[data-pair="feature-grid"] .fg-days i.miss { box-shadow: inset 0 0 0 1.500px #f0714a; background: rgb(240 113 74 / .12); }
+[data-pair="feature-grid"] .fg-ring { position: absolute; right: 26px; top: 30px; width: 104px; height: 104px; }
+[data-pair="feature-grid"] .fg-ring b { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; font-family: var(--font-display); font-size: 30px; letter-spacing: -0.03em; font-weight: 600; line-height: 1; }
+[data-pair="feature-grid"] .fg-ring b small { font-size: 11.500px; font-weight: 500; letter-spacing: 0; color: var(--muted); margin-top: 3px; }
+[data-pair="feature-grid"] .fg-slip { position: absolute; right: 26px; top: 160px; width: 330px; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted); padding: 9px 12px; border-radius: 12px; background: rgb(240 113 74 / .1); box-shadow: inset 0 0 0 1px rgb(240 113 74 / .3); }
+[data-pair="feature-grid"] .fg-slip b { color: #a83f1c; font-weight: 600; }
+</style>
+</head>
+<body>
+<main class="craft-page">
+  <p class="craft-back"><a href="../index.html">All pairs</a> · moves named as in <a href="../../../references/craft.md">references/craft.md</a></p>
+<article class="craft-pair" data-pair="feature-grid" id="feature-grid">
+  <header class="craft-head">
+    <h1>A feature grid with pictures</h1>
+    <p>Four things a habit tracker does. The crude grid is the one every builder reaches for: equal cards, an icon in a tinted square, a heading and two lines. The finished grid says the same four things, and each card shows its own moment of the product, drawn in one palette and under one light, with one card large and dark.</p>
+  </header>
+  <div class="pair" data-layout="stack">
+    <figure class="crude">
+      <div class="stage">
+<div class="cf-card"><i><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#0f5c63" stroke-width="1.600"><circle cx="10" cy="10" r="7"/><path d="M7 10l2 2 4-4"/></svg></i><b>One tap, done</b>Open, tap the pebble, close. A habit takes two seconds to log.</div>
+<div class="cf-card"><i><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#0f5c63" stroke-width="1.600"><rect x="3" y="4" width="14" height="13" rx="2"/><path d="M3 8h14M7 2v4M13 2v4"/></svg></i><b>Streaks you can see</b>Every day is a pebble. A gap is a gap.</div>
+<div class="cf-card"><i><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#0f5c63" stroke-width="1.600"><path d="M5 14V9a5 5 0 0110 0v5l1.500 2h-13zM8.500 17.500h3"/></svg></i><b>Reminders that wait</b>One nudge at the time you chose. No streak guilt.</div>
+<div class="cf-card"><i><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#0f5c63" stroke-width="1.600"><path d="M4 16V9M8 16V4M12 16v-5M16 16V7"/></svg></i><b>A week on one card</b>On Sunday, Pebble shows the week and the habit that slipped.</div>
+      </div>
+      <figcaption><b>As built.</b> Written for this pair in the way our builders make a feature grid (the test pages for the habit tracker listed these four as text): four equal cards, a 40 px tinted square with a line icon, a 16 px heading, two lines of 13 px text.</figcaption>
+    </figure>
+    <figure class="finished">
+      <div class="stage">
+<div class="fg-head"><h4>Small on purpose</h4><p>Four things Pebble does, and nothing else. Each one fits on a card.</p></div>
+<div class="fg-grid">
+
+  <!-- 1. One tap. The picture is the moment itself: the row, the tap, the count going up. -->
+  <div class="fg-card fg-tap">
+    <div class="fg-row a"><i style="background:#d8ecea"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0f5c63" stroke-width="1.750" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M5 10h14M12 10v5M8 21l4-6 4 6"/></svg></i><div><b>Stretch</b>12 days in a row</div></div>
+    <div class="fg-row b"><i style="background:#f6e2cf"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#a8622c" stroke-width="1.750" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-1.500-5-2-8-1.500V18c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V4.500c-3-.5-6 0-8 1.500zM12 6v13.500"/></svg></i><div><b>Read ten pages</b>3 days in a row</div></div>
+    <span class="fg-done"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7"/></svg></span>
+    <span class="fg-plus">11 → 12</span>
+    <p class="fg-text" style="margin:0"><b>One tap, done</b>Open, tap the pebble, close. A habit takes two seconds to log.</p>
+  </div>
+
+  <!-- 2. Streaks: the last four weeks as pebbles -->
+  <div class="fg-card fg-streak">
+    <div class="fg-pic" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="now"></i><i></i><i></i><i></i></div>
+    <span class="fg-chip"><svg width="16" height="18" viewBox="0 0 16 18"><path d="M8 1c1 3 5 4.500 5 9.500A5 5 0 013 10.500C3 8 4.500 7 5 5c1.500 1 2 2 2 3.500C8 6 8 3.500 8 1z" fill="#f0714a"/><path d="M8 9c.8 1.500 2.200 2 2.200 4.200a2.200 2.200 0 01-4.400 0C5.800 11.500 7.200 11 8 9z" fill="#ffd0a8"/></svg>12</span>
+    <p class="fg-text" style="margin:0"><b>Streaks you can see</b>Every day is a pebble. A gap is a gap.</p>
+  </div>
+
+  <!-- 3. Reminders: a piece of a lock screen -->
+  <div class="fg-card fg-remind">
+    <div class="fg-time">07:30<small>Monday, 13 October</small></div>
+    <div class="fg-nudge"><i></i><b>Stretch before coffee</b><span><i>Done</i><i>In an hour</i></span></div>
+    <p class="fg-text" style="margin:0"><b>Reminders that wait</b>One nudge at the time you chose.</p>
+  </div>
+
+  <!-- 4. The week: 21 possible taps, 17 made, and the habit that slipped -->
+  <div class="fg-card fg-week">
+    <div class="fg-days" aria-hidden="true"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+      <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+      <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="miss"></i><i class="on"></i>
+      <i class="on"></i><i class="miss"></i><i class="on"></i><i class="miss"></i><i class="on"></i><i class="miss"></i><i class="on"></i></div>
+    <div class="fg-ring"><svg viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="44" fill="none" stroke="#142326" stroke-opacity=".1" stroke-width="10"/><circle cx="52" cy="52" r="44" fill="none" stroke="#0f5c63" stroke-width="10" stroke-linecap="round" stroke-dasharray="223.800 276.500" transform="rotate(-90 52 52)"/></svg><b>17<small>of 21 taps</small></b></div>
+    <div class="fg-slip"><span>Slipped this week</span><b>Water the plants, 4 of 7</b></div>
+    <p class="fg-text" style="margin:0"><b>A week on one card</b>On Sunday, Pebble shows the week and the habit that slipped.</p>
+  </div>
+</div>
+      </div>
+      <figcaption><b>Finished.</b> The same idea, executed with the moves below.</figcaption>
+    </figure>
+  </div>
+  <section class="moves" aria-label="The moves that made the difference">
+    <h3>The moves that made the difference</h3>
+    <ol>
+<li><b>A picture in every card</b> Each card shows its own moment of the product: the row being tapped, four weeks of pebbles, a lock screen at 07:30, the week counted. Each picture takes more than half of its card. The crude cards have four line icons that could belong to any product.</li>
+<li><b>Focal point</b> One card is four times the area of the small ones and the only dark one. Its heading is 30 px against 18 px. Four equal cards are a list.</li>
+<li><b>Palette of five</b> Cream, ink, the deep teal, one coral, one sand. Every picture uses the same five and the same light from the upper left, so four pictures read as one product.</li>
+<li><b>Crop by the frame</b> The tapped row is wider than its card and turned 4 degrees, so the card cuts it; the reminder runs out of its card's right edge.</li>
+<li><b>One selected state</b> Each picture has one thing that is different: the tap, today's pebble, the nudge's first answer, the habit that slipped. Coral marks it in all four.</li>
+<li><b>Micro-detail</b> The count going from 11 to 12, the date under the time, the four missed pebbles, the 4 of 7. Each is under 20 px.</li>
+    </ol>
+  </section>
+</article>
+</main>
+</body>
+</html>

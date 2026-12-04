@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en" data-radius="soft">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Craft pair: A data picture</title>
+<!-- The kit's tokens. Everything else on this page is inline: the shell first, then the pair's own styles. -->
+<link rel="stylesheet" href="../../system.css">
+<style>
+/* ---- the page around a pair (the same in every pair file) ---- */
+body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
+.craft-page { max-width: 1360px; margin: 0 auto; padding: 40px 40px 96px; font-family: var(--font-text); }
+.craft-back, .craft-file { font-size: 14px; color: var(--p-muted, #4c4c4c); margin: 0 0 32px; }
+.craft-intro { max-width: 760px; margin-bottom: 72px; }
+.craft-intro h1 { font-size: 48px; line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 16px; }
+.craft-toc { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 24px; font-size: 14px; }
+.craft-pair { margin-bottom: 24px; }
+.craft-pair + .craft-file { margin-bottom: 96px; }
+.craft-head { max-width: 760px; margin-bottom: 28px; }
+.craft-head :is(h1, h2) { font-size: 32px; line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 8px; font-weight: 600; }
+.craft-head p { font-size: 16px; line-height: 1.5; color: var(--p-muted, #4c4c4c); margin: 0; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.pair[data-layout="stack"] { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+.pair figure { margin: 0; min-width: 0; }
+.pair .stage { position: relative; overflow: hidden; border-radius: 16px; }
+.pair .stage > svg { display: block; width: 100%; height: auto; }
+.pair figcaption { font-size: 14px; line-height: 1.45; color: var(--p-muted, #4c4c4c); margin-top: 12px; max-width: 60ch; }
+.pair figcaption b { color: var(--p-ink, #111); font-weight: 600; }
+.moves { margin-top: 36px; border-top: 1px solid color-mix(in oklab, var(--p-ink, #111) 12%, transparent); padding-top: 20px; }
+.moves h3 { font-size: 16px; font-weight: 600; margin: 0 0 14px; }
+.moves ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 32px; counter-reset: move; }
+.moves li { font-size: 14px; line-height: 1.5; color: var(--p-muted, #4c4c4c); counter-increment: move; }
+.moves li b { display: block; color: var(--p-ink, #111); font-weight: 600; }
+.moves li b::before { content: counter(move) ". "; font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) {
+  .craft-page { padding: 24px 16px 64px; }
+  .pair, .moves ol { grid-template-columns: minmax(0, 1fr); }
+  .craft-intro h1 { font-size: 34px; }
+}
+</style>
+<style>
+/* ---- this pair ---- */
+[data-pair="data-picture"] .crude .stage { background: #fff; box-shadow: inset 0 0 0 1px #e4e4e4; }
+[data-pair="data-picture"] .finished .stage { background: #f4f1ea; }
+</style>
+</head>
+<body>
+<main class="craft-page">
+  <p class="craft-back"><a href="../index.html">All pairs</a> · moves named as in <a href="../../../references/craft.md">references/craft.md</a></p>
+<article class="craft-pair" data-pair="data-picture" id="data-picture">
+  <header class="craft-head">
+    <h1>A data picture</h1>
+    <p>A week of three habits and what it adds up to. The crude one is three thin bars in a corner with the finding in small print underneath. The finished one makes the finding the picture: one line emphasised, the others quiet, every series labelled at its end, and a note on the day that mattered.</p>
+  </header>
+  <div class="pair" data-layout="side">
+    <figure class="crude">
+      <div class="stage">
+<svg viewBox="0 0 640 480" role="img" aria-label="Crude: three small bars with a heading, in the corner of an empty frame">
+  <rect width="640" height="480" fill="#fff"/>
+  <g font-family="var(--font-text)" fill="#333">
+    <text x="330" y="196" font-size="12">Streaks you carry into Monday</text>
+    <text x="330" y="216" font-size="9" fill="#666">The same three habits, counted in days.</text>
+    <text x="334" y="246" font-size="11">Stretch</text><text x="334" y="270" font-size="11">Read</text><text x="334" y="294" font-size="11">Water</text>
+    <text x="612" y="246" font-size="11" text-anchor="end">12 d</text><text x="612" y="270" font-size="11" text-anchor="end">3 d</text><text x="612" y="294" font-size="11" text-anchor="end">1 d</text>
+  </g>
+  <path d="M388 230V302" stroke="#ccc"/>
+  <rect x="389" y="238" width="176" height="8" fill="#04535e"/><rect x="389" y="262" width="44" height="8" fill="#777"/><rect x="389" y="286" width="15" height="8" fill="#777"/>
+</svg>
+      </div>
+      <figcaption><b>As built.</b> The "streaks you carry into Monday" chart of a test page for a habit tracker (round 7), rebuilt at its real size: three bars 8 px tall in a 300 x 70 px chart, set in a frame four times as wide.</figcaption>
+    </figure>
+    <figure class="finished">
+      <div class="stage">
+<svg viewBox="0 0 640 480" role="img" aria-label="Finished: a chart of three streaks over four weeks. Stretch climbs to 12 days; reading and watering break and restart.">
+  <defs>
+    <linearGradient id="dp-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f6b74" stop-opacity=".2"/><stop offset="1" stop-color="#0f6b74" stop-opacity="0"/></linearGradient>
+    <filter id="dp-tight" filterUnits="userSpaceOnUse" x="0" y="0" width="640" height="480"><feGaussianBlur stdDeviation="4"/></filter>
+  </defs>
+  <rect width="640" height="480" fill="#f4f1ea"/>
+
+  <!-- 1. the finding, as a headline and one figure. The chart is the proof under it. -->
+  <g font-family="var(--font-text)" fill="#10201f">
+    <text x="36" y="56" font-size="13" fill="#5d6f6d">Streaks, 15 September to 12 October</text>
+    <text x="36" y="118" font-family="var(--font-display)" font-size="64" font-weight="650" letter-spacing="-3">12<tspan font-size="22" font-weight="500" letter-spacing="-.3" dx="8">days of stretching in a row</tspan></text>
+    <text x="36" y="146" font-size="14" fill="#5d6f6d">Your longest run yet. Reading and watering both broke and began again.</text>
+  </g>
+
+  <!-- PLOT: x = 28 days from 60 to 540 (17.78 px a day), y = streak length, 0 at 420, 12 at 204 (18 px a day) -->
+  <!-- 2. weekend bands and three gridlines at 7%: felt, not read -->
+  <g fill="#10201f" fill-opacity=".035"><rect x="148.900" y="186" width="35.600" height="234"/><rect x="273.300" y="186" width="35.600" height="234"/><rect x="397.800" y="186" width="35.600" height="234"/><rect x="522.200" y="186" width="17.800" height="234"/></g>
+  <g stroke="#10201f" stroke-opacity=".08"><path d="M60 348H540M60 276H540M60 204H540"/></g>
+  <path d="M60 420H540" stroke="#10201f" stroke-opacity=".3"/>
+  <g font-family="var(--font-text)" font-size="11" fill="#7b8a88" text-anchor="end"><text x="52" y="352">4</text><text x="52" y="280">8</text><text x="52" y="208">12</text></g>
+  <g font-family="var(--font-text)" font-size="11" fill="#7b8a88" text-anchor="middle"><text x="113" y="440">Week 1</text><text x="238" y="440">Week 2</text><text x="362" y="440">Week 3</text><text x="486" y="440">Week 4</text></g>
+
+  <!-- 3. the two quiet series: thin, grey-green, stepped (a streak grows a day at a time and falls to zero) -->
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M60 402L77.800 384 95.600 366 113.300 348 131.100 330 148.900 312 166.700 420 184.400 402 202.200 384 220 366 237.800 420 255.600 402 273.300 384 291.100 366 308.900 348 326.700 330 344.400 312 362.200 294 380 420 397.800 420 415.600 402 433.300 384 451.100 420 468.900 420 486.700 402 504.400 384 522.200 366 540 366" stroke="#9aa9a6" stroke-width="1.800"/>
+    <path d="M60 420L77.800 420 95.600 402 113.300 420 131.100 420 148.900 420 166.700 402 184.400 420 202.200 420 220 402 237.800 420 255.600 420 273.300 420 291.100 402 308.900 420 326.700 402 344.400 420 362.200 420 380 420 397.800 420 415.600 402 433.300 420 451.100 420 468.900 402 486.700 420 504.400 420 522.200 420 540 402" stroke="#b9c4c2" stroke-width="1.800" stroke-dasharray="1 5"/>
+  </g>
+
+  <!-- 4. the emphasised series: fill fading to nothing, a 3 px line in the one accent, a dot a day on the current run -->
+  <path d="M60 366L77.800 348 95.600 330 113.300 312 131.100 294 148.900 276 166.700 258 184.400 240 202.200 420 220 420 237.800 402 255.600 384 273.300 366 291.100 348 308.900 330 326.700 420 344.400 402 362.200 384 380 366 397.800 348 415.600 330 433.300 312 451.100 294 468.900 276 486.700 258 504.400 240 522.200 222 540 204V420H60Z" fill="url(#dp-fade)"/>
+  <path d="M60 366L77.800 348 95.600 330 113.300 312 131.100 294 148.900 276 166.700 258 184.400 240 202.200 420 220 420 237.800 402 255.600 384 273.300 366 291.100 348 308.900 330 326.700 420 344.400 402 362.200 384 380 366 397.800 348 415.600 330 433.300 312 451.100 294 468.900 276 486.700 258 504.400 240 522.200 222 540 204" fill="none" stroke="#0f6b74" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <g fill="#f4f1ea" stroke="#0f6b74" stroke-width="1.800"><circle cx="344.400" cy="402" r="2.800"/><circle cx="362.200" cy="384" r="2.800"/><circle cx="380" cy="366" r="2.800"/><circle cx="397.800" cy="348" r="2.800"/><circle cx="415.600" cy="330" r="2.800"/><circle cx="433.300" cy="312" r="2.800"/><circle cx="451.100" cy="294" r="2.800"/><circle cx="468.900" cy="276" r="2.800"/><circle cx="486.700" cy="258" r="2.800"/><circle cx="504.400" cy="240" r="2.800"/><circle cx="522.200" cy="222" r="2.800"/></g>
+  <!-- the end point: larger, solid, with a ring. This is where the eye should land. -->
+  <circle cx="540" cy="204" r="11" fill="#0f6b74" fill-opacity=".16"/><circle cx="540" cy="204" r="5.500" fill="#0f6b74" stroke="#f4f1ea" stroke-width="2"/>
+
+  <!-- 5. direct labels at the line ends, in the line's own tone. No legend. -->
+  <g font-family="var(--font-text)" font-size="12.500">
+    <text x="554" y="200" font-weight="700" fill="#0f6b74">Stretch</text><text x="554" y="215" fill="#0f6b74">12 days</text>
+    <text x="554" y="364" fill="#6f807d">Read</text><text x="554" y="379" fill="#6f807d" font-size="11.500">3 days</text>
+    <text x="554" y="408" fill="#8b9997">Water</text><text x="554" y="422" fill="#8b9997" font-size="11.500">1 day</text>
+  </g>
+
+  <!-- 6. two notes on the points that matter, each with a short leader. One names the break, one the record. -->
+  <g font-family="var(--font-text)" font-size="11.500" fill="#10201f">
+    <path d="M326.700 420V196" stroke="#10201f" stroke-opacity=".35" stroke-dasharray="2 3"/>
+    <g transform="translate(214 172)"><rect width="112" height="40" rx="8" fill="#10201f" opacity=".16" filter="url(#dp-tight)" transform="translate(0 3)"/><rect width="112" height="40" rx="8" fill="#fffdf8"/><text x="10" y="17" font-weight="650">Missed on 30 Sep</text><text x="10" y="32" fill="#5d6f6d">Travel day, no tap</text></g>
+    <path d="M184.400 240V226" stroke="#10201f" stroke-opacity=".35"/><text x="184.400" y="220" text-anchor="middle" fill="#5d6f6d">Old best, 8</text>
+  </g>
+</svg>
+      </div>
+      <figcaption><b>Finished.</b> The same idea, executed with the moves below.</figcaption>
+    </figure>
+  </div>
+  <section class="moves" aria-label="The moves that made the difference">
+    <h3>The moves that made the difference</h3>
+    <ol>
+<li><b>Scale contrast</b> The finding is a 64 px figure with its sentence beside it; axis text is 11 px. The crude chart sets everything at 9 to 12 px, so nothing is the point.</li>
+<li><b>One emphasised series</b> Stretch is a 3 px line in the accent with a fill fading out and a dot a day. The two others are 1.8 px in grey-green, one dotted. Three equal bars would hide which one matters.</li>
+<li><b>Direct labels</b> Each line is named at its right end, in its own tone, with its value. There is no legend to look across to.</li>
+<li><b>Annotate the point</b> Two notes with leaders: the day the run broke and the old best of eight. The end point is the largest mark on the chart.</li>
+<li><b>Fill the frame</b> The plot is 480 of 640 px wide and 234 px tall. The crude one is a quarter of its frame.</li>
+<li><b>Hairlines</b> Three gridlines at 8% and weekend bands at 3.5% give a sense of scale without drawing a cage around the data.</li>
+    </ol>
+  </section>
+</article>
+</main>
+</body>
+</html>

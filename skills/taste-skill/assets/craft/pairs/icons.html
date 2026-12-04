@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en" data-radius="soft">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Craft pair: A small set of icons in one style</title>
+<!-- The kit's tokens. Everything else on this page is inline: the shell first, then the pair's own styles. -->
+<link rel="stylesheet" href="../../system.css">
+<style>
+/* ---- the page around a pair (the same in every pair file) ---- */
+body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
+.craft-page { max-width: 1360px; margin: 0 auto; padding: 40px 40px 96px; font-family: var(--font-text); }
+.craft-back, .craft-file { font-size: 14px; color: var(--p-muted, #4c4c4c); margin: 0 0 32px; }
+.craft-intro { max-width: 760px; margin-bottom: 72px; }
+.craft-intro h1 { font-size: 48px; line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 16px; }
+.craft-toc { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 24px; font-size: 14px; }
+.craft-pair { margin-bottom: 24px; }
+.craft-pair + .craft-file { margin-bottom: 96px; }
+.craft-head { max-width: 760px; margin-bottom: 28px; }
+.craft-head :is(h1, h2) { font-size: 32px; line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 8px; font-weight: 600; }
+.craft-head p { font-size: 16px; line-height: 1.5; color: var(--p-muted, #4c4c4c); margin: 0; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.pair[data-layout="stack"] { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+.pair figure { margin: 0; min-width: 0; }
+.pair .stage { position: relative; overflow: hidden; border-radius: 16px; }
+.pair .stage > svg { display: block; width: 100%; height: auto; }
+.pair figcaption { font-size: 14px; line-height: 1.45; color: var(--p-muted, #4c4c4c); margin-top: 12px; max-width: 60ch; }
+.pair figcaption b { color: var(--p-ink, #111); font-weight: 600; }
+.moves { margin-top: 36px; border-top: 1px solid color-mix(in oklab, var(--p-ink, #111) 12%, transparent); padding-top: 20px; }
+.moves h3 { font-size: 16px; font-weight: 600; margin: 0 0 14px; }
+.moves ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 32px; counter-reset: move; }
+.moves li { font-size: 14px; line-height: 1.5; color: var(--p-muted, #4c4c4c); counter-increment: move; }
+.moves li b { display: block; color: var(--p-ink, #111); font-weight: 600; }
+.moves li b::before { content: counter(move) ". "; font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) {
+  .craft-page { padding: 24px 16px 64px; }
+  .pair, .moves ol { grid-template-columns: minmax(0, 1fr); }
+  .craft-intro h1 { font-size: 34px; }
+}
+</style>
+<style>
+/* ---- this pair ---- */
+[data-pair="icons"] .crude .stage { background: #f1f1f1; }
+[data-pair="icons"] .finished .stage { background: #f4f1ea; }
+/* THE STYLE, stated once: every icon inherits it */
+/* THE STYLE, stated once on the set (see the <g id="ic-set"> in the defs): lines take currentColor, the tone takes --ic-tone */
+[data-pair="icons"] .finished svg { color: #10201f; --ic-tone: #0f6b74; }
+[data-pair="icons"] .finished .ic-on { color: #fff; --ic-tone: #fff; }
+[data-pair="icons"] .finished text { font-family: var(--font-text); font-size: 11.500px; fill: #5d6f6d; }
+</style>
+</head>
+<body>
+<main class="craft-page">
+  <p class="craft-back"><a href="../index.html">All pairs</a> · moves named as in <a href="../../../references/craft.md">references/craft.md</a></p>
+<article class="craft-pair" data-pair="icons" id="icons">
+  <header class="craft-head">
+    <h1>A small set of icons in one style</h1>
+    <p>Twelve icons for a habit tracker. The crude set is what you get when each icon is drawn when it is needed: different weights, corners, sizes and fills. The finished set shares one grid, one stroke, one corner and one way of using the accent, and is shown at the size it will be used.</p>
+  </header>
+  <div class="pair" data-layout="side">
+    <figure class="crude">
+      <div class="stage">
+<svg viewBox="0 0 640 520" role="img" aria-label="Crude: eight icons with different stroke weights, fills, corners and sizes">
+  <rect width="640" height="520" fill="#f1f1f1"/>
+  <g transform="translate(70 150)">
+    <g transform="translate(0 0)"><rect x="2" y="6" width="26" height="24" fill="none" stroke="#222" stroke-width="1"/><path d="M2 13h26" stroke="#222"/></g>
+    <g transform="translate(92 -6) scale(1.5)"><path d="M12 20s-7.500-4.600-7.500-9.800A4.200 4.200 0 0 1 12 7.800a4.200 4.200 0 0 1 7.500 2.400C19.500 15.400 12 20 12 20z" fill="#111"/></g>
+    <g transform="translate(184 4)"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.500 2h-15z" fill="none" stroke="#222" stroke-width="3"/></g>
+    <g transform="translate(262 -2) scale(1.3)"><path d="M4 4v16h16M8 16v-4M12 16V8M16 16v-6" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt"/></g>
+    <g transform="translate(350 8) scale(.8)"><circle cx="12" cy="12" r="9" fill="none" stroke="#0a3bd1" stroke-width="1.500"/><path d="M12 7v5l3 2" fill="none" stroke="#0a3bd1" stroke-width="1.500"/></g>
+    <g transform="translate(418 0) scale(1.2)"><circle cx="12" cy="12" r="10" fill="#222"/><path d="M7.500 12.400l3 3L16.500 9" fill="none" stroke="#fff" stroke-width="2.500"/></g>
+    <g transform="translate(0 110)"><path d="M12 3l3 8 8 1-6 6 2 9-7-5-7 5 2-9-6-6 8-1z" fill="none" stroke="#222" stroke-width="1.200" transform="scale(.9)"/></g>
+    <g transform="translate(92 106) scale(1.4)"><path d="M19 14.500A8 8 0 0 1 9.500 5a8 8 0 1 0 9.500 9.500z" fill="#777"/></g>
+    <g transform="translate(184 112)"><path d="M4 7h16M4 12h16M4 17h16" stroke="#222" stroke-width="4"/></g>
+    <g transform="translate(262 108) scale(1.250)"><path d="M12 15V4M8 8l4-4 4 4M5 12v8h14v-8" fill="none" stroke="#222" stroke-width="1" stroke-linejoin="miter"/></g>
+    <g font-family="var(--font-text)" font-size="12" fill="#666"><text x="0" y="62">Week</text><text x="96" y="62">Care</text><text x="184" y="62">Reminder</text><text x="262" y="62">Review</text><text x="350" y="62">Time</text><text x="418" y="62">Done</text></g>
+  </g>
+</svg>
+      </div>
+      <figcaption><b>As built.</b> Written for this pair from what our test pages do with small marks: outline and solid icons mixed, strokes from 1 to 3 px, mitred and round joins, sizes from 16 to 30 px, one in a second colour.</figcaption>
+    </figure>
+    <figure class="finished">
+      <div class="stage">
+<svg viewBox="0 0 640 520" role="img" aria-label="Finished: twelve icons in one style, three of them enlarged on their grid, and four in use in a tab bar">
+  <defs>
+    <!-- twelve icons, each two groups: one tone shape (the accent at 22%) and the lines (1.75, round caps and joins).
+         Lines take currentColor and the tone takes --ic-tone, so a parent recolours an icon without touching it. All on a 24 unit grid, live area 20. -->
+    <g id="ic-check"><g fill="var(--ic-tone)" fill-opacity=".22"><circle cx="12" cy="12" r="9"/></g><g fill="none" stroke="currentColor" stroke-width="1.750" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.400l2.800 2.800L16 9.400"/></g></g>
+    <g id="ic-flame"><g fill="var(--ic-tone)" fill-opacity=".22"><path d="M12 12.500c1.700 1 2.500 2.300 2.500 3.800a2.500 2.500 0 0 1-5 0c0-1.500.8-2.800 2.500-3.800z"/></g><g fill="none" stroke="currentColor" stroke-width="1.750" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.5 3 4.500 4.800 4.500 9.500a4.500 4.500 0 0 1-9 0c0-1.700.8-3 1.800-4 .2 1.300.8 2.200 1.700 2.600C10.600 8.500 11 5 12 3z"/></g></g>
+    <g id="ic-calendar"><g fill="var(--ic-tone)" fill-opacity=".22"><path d="M4 10V7.500A2.500 2.500 0 0 1 6.500 5h11A2.500 2.500 0 0 1 20 7.500V10z"/></g><g fill="none" stroke="currentColor" stroke-width="1.750" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2.500"/><path d="M4 10h16M8 3v4M16 3v4"/></g></g>
+    <g id="ic-bell"><g fill="var(--ic-tone)" fill-opacity=".22"><path d="M6 16v-5a6 6 0 0 1 12 0v5z"/></g><g fill="none" stroke="currentColor" stroke-width="1.750" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.500 2h-15zM10 20a2 2 0 0 0 4 0"/></g></g>
+    <g id="ic-book"><g fill="var(--ic-tone)" fill-opacity=".22"><path d="M12 7c2-1.500 5-2 8-1.500v12c-3-.5-6 0-8 1.500z"/></g><g fill="none" stroke="currentColor" stroke-width="1.750" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7C10 5.500 7 5 4 5.500v12c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500v-12C17 5 14 5.500 12 7zM12 7v12"/></g></g>
+    <g id="ic-plant"><g fill="var(--ic-tone)" fill-opacity=".22"><path d="M12 12c0-3.500-2.500-6-7-6 0 4 2.500 6 7 6z"/></g><g fill="none" stroke="currentColor" stroke-width="1.750" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v-8M12 12c0-3.500-2.500-6-7-6 0 4 2.500 6 7 6zM12 15c0-3 2.200-5 7-5 0 3.500-2.500 5-7 5z"/></g></g>
+    <g id="ic-moon"><g fill="var(--ic-tone)" fill-opacity=".22"><path d="M19 14.500A8 8 0 0 1 9.500 5a8 8 0 1 0 9.500 9.500z"/></g><g fill="none" stroke="currentColor" stroke-width="1.750" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14.500A8 8 0 0 1 9.500 5a8 8 0 1 0 9.500 9.500z"/></g></g>
+    <g id="ic-heart"><g fill="var(--ic-tone)" fill-opacity=".22"><path d="M12 20s-7.500-4.600-7.500-9.800A4.200 4.200 0 0 1 12 7.800a4.200 4.200 0 0 1 7.500 2.400C19.500 15.400 12 20 12 20z"/></g><g fill="none" stroke="currentColor" stroke-width="1.750" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.500-4.600-7.500-9.800A4.200 4.200 0 0 1 12 7.800a4.200 4.200 0 0 1 7.500 2.400C19.500 15.400 12 20 12 20z"/></g></g>
+    <g id="ic-chart"><g fill="var(--ic-tone)" fill-opacity=".22"><path d="M10.500 8h3v9h-3z"/></g><g fill="none" stroke="currentColor" stroke-width="1.750" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16M8 16v-4M12 16V8M16 16v-6"/></g></g>
+    <g id="ic-clock"><g fill="var(--ic-tone)" fill-opacity=".22"><path d="M12 12V3a9 9 0 0 1 7.800 13.500z"/></g><g fill="none" stroke="currentColor" stroke-width="1.750" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></g>
+    <g id="ic-sliders"><g fill="var(--ic-tone)" fill-opacity=".22"><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/></g><g fill="none" stroke="currentColor" stroke-width="1.750" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9.500M18.500 7H20M4 17h1.500M10.500 17H20"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/></g></g>
+    <g id="ic-share"><g fill="var(--ic-tone)" fill-opacity=".22"><path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6z"/></g><g fill="none" stroke="currentColor" stroke-width="1.750" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 7.500L12 4l4 3.500M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></g></g>
+    <filter id="ic-shadow" filterUnits="userSpaceOnUse" x="-60" y="-60" width="760" height="640"><feGaussianBlur stdDeviation="7"/></filter>
+  </defs>
+  <rect width="640" height="520" fill="#f4f1ea"/>
+
+  <!-- 1. HOW THEY ARE BUILT: three icons at 6x on the grid, with the keylines every icon is fitted to -->
+  <g>
+    <g transform="translate(28 28)">
+      <rect width="584" height="212" rx="16" fill="#fffdf8" stroke="#10201f" stroke-opacity=".07"/>
+      <g transform="translate(26 26) scale(6.667)">
+        <path d="M0 0V24M0 0H24M2 0V24M0 2H24M4 0V24M0 4H24M6 0V24M0 6H24M8 0V24M0 8H24M10 0V24M0 10H24M12 0V24M0 12H24M14 0V24M0 14H24M16 0V24M0 16H24M18 0V24M0 18H24M20 0V24M0 20H24M22 0V24M0 22H24M24 0V24M0 24H24" stroke="#10201f" stroke-opacity=".06" stroke-width=".1"/>
+        <!-- keylines: circle 18, square 16, the 2 unit margin -->
+        <g fill="none" stroke="#e2664a" stroke-width=".14" stroke-dasharray=".6 .5"><circle cx="12" cy="12" r="9"/><rect x="2" y="2" width="20" height="20" rx="1"/></g>
+        <use href="#ic-clock"/>
+      </g>
+      <g transform="translate(212 26) scale(6.667)">
+        <path d="M0 0V24M0 0H24M2 0V24M0 2H24M4 0V24M0 4H24M6 0V24M0 6H24M8 0V24M0 8H24M10 0V24M0 10H24M12 0V24M0 12H24M14 0V24M0 14H24M16 0V24M0 16H24M18 0V24M0 18H24M20 0V24M0 20H24M22 0V24M0 22H24M24 0V24M0 24H24" stroke="#10201f" stroke-opacity=".06" stroke-width=".1"/>
+        <g fill="none" stroke="#e2664a" stroke-width=".14" stroke-dasharray=".6 .5"><rect x="4" y="4" width="16" height="16" rx="1"/><rect x="2" y="2" width="20" height="20" rx="1"/></g>
+        <use href="#ic-calendar"/>
+      </g>
+      <g transform="translate(398 26) scale(6.667)">
+        <path d="M0 0V24M0 0H24M2 0V24M0 2H24M4 0V24M0 4H24M6 0V24M0 6H24M8 0V24M0 8H24M10 0V24M0 10H24M12 0V24M0 12H24M14 0V24M0 14H24M16 0V24M0 16H24M18 0V24M0 18H24M20 0V24M0 20H24M22 0V24M0 22H24M24 0V24M0 24H24" stroke="#10201f" stroke-opacity=".06" stroke-width=".1"/>
+        <g fill="none" stroke="#e2664a" stroke-width=".14" stroke-dasharray=".6 .5"><rect x="5" y="3" width="14" height="18" rx="1"/><rect x="2" y="2" width="20" height="20" rx="1"/></g>
+        <use href="#ic-bell"/>
+      </g>
+    </g>
+    <g><text x="54" y="230" style="font-size:11px">Round shapes fit a circle of 18</text><text x="240" y="230" style="font-size:11px">Square shapes a square of 16</text><text x="426" y="230" style="font-size:11px">Tall shapes 14 by 18</text></g>
+  </g>
+
+  <!-- 2. THE SET at 36 px, twice the use size: the weight and the tone are the same in every tile -->
+  <g>
+    <g transform="translate(28 268)"><rect width="89" height="86" rx="14" fill="#fff" stroke="#10201f" stroke-opacity=".07"/><use href="#ic-check" transform="translate(26.500 14) scale(1.5)"/><text x="44.500" y="72" text-anchor="middle">Done</text></g>
+    <g transform="translate(127 268)"><rect width="89" height="86" rx="14" fill="#fff" stroke="#10201f" stroke-opacity=".07"/><use href="#ic-flame" transform="translate(26.500 14) scale(1.5)"/><text x="44.500" y="72" text-anchor="middle">Streak</text></g>
+    <g transform="translate(226 268)"><rect width="89" height="86" rx="14" fill="#fff" stroke="#10201f" stroke-opacity=".07"/><use href="#ic-calendar" transform="translate(26.500 14) scale(1.5)"/><text x="44.500" y="72" text-anchor="middle">Week</text></g>
+    <g transform="translate(325 268)"><rect width="89" height="86" rx="14" fill="#fff" stroke="#10201f" stroke-opacity=".07"/><use href="#ic-bell" transform="translate(26.500 14) scale(1.5)"/><text x="44.500" y="72" text-anchor="middle">Reminder</text></g>
+    <g transform="translate(424 268)"><rect width="89" height="86" rx="14" fill="#fff" stroke="#10201f" stroke-opacity=".07"/><use href="#ic-book" transform="translate(26.500 14) scale(1.5)"/><text x="44.500" y="72" text-anchor="middle">Read</text></g>
+    <g transform="translate(523 268)"><rect width="89" height="86" rx="14" fill="#fff" stroke="#10201f" stroke-opacity=".07"/><use href="#ic-plant" transform="translate(26.500 14) scale(1.5)"/><text x="44.500" y="72" text-anchor="middle">Water</text></g>
+    <g transform="translate(28 364)"><rect width="89" height="86" rx="14" fill="#fff" stroke="#10201f" stroke-opacity=".07"/><use href="#ic-moon" transform="translate(26.500 14) scale(1.5)"/><text x="44.500" y="72" text-anchor="middle">Sleep</text></g>
+    <g transform="translate(127 364)"><rect width="89" height="86" rx="14" fill="#fff" stroke="#10201f" stroke-opacity=".07"/><use href="#ic-heart" transform="translate(26.500 14) scale(1.5)"/><text x="44.500" y="72" text-anchor="middle">Care</text></g>
+    <g transform="translate(226 364)"><rect width="89" height="86" rx="14" fill="#fff" stroke="#10201f" stroke-opacity=".07"/><use href="#ic-chart" transform="translate(26.500 14) scale(1.5)"/><text x="44.500" y="72" text-anchor="middle">Review</text></g>
+    <g transform="translate(325 364)"><rect width="89" height="86" rx="14" fill="#fff" stroke="#10201f" stroke-opacity=".07"/><use href="#ic-clock" transform="translate(26.500 14) scale(1.5)"/><text x="44.500" y="72" text-anchor="middle">Time</text></g>
+    <g transform="translate(424 364)"><rect width="89" height="86" rx="14" fill="#fff" stroke="#10201f" stroke-opacity=".07"/><use href="#ic-sliders" transform="translate(26.500 14) scale(1.5)"/><text x="44.500" y="72" text-anchor="middle">Settings</text></g>
+    <g transform="translate(523 364)"><rect width="89" height="86" rx="14" fill="#fff" stroke="#10201f" stroke-opacity=".07"/><use href="#ic-share" transform="translate(26.500 14) scale(1.5)"/><text x="44.500" y="72" text-anchor="middle">Export</text></g>
+  </g>
+
+  <!-- 3. IN USE at 24 px: a tab bar, one tab selected in the accent, and a row of meta marks at 16 px -->
+  <g transform="translate(28 458)">
+    <rect width="330" height="46" rx="23" fill="#10201f" opacity=".2" filter="url(#ic-shadow)" transform="translate(0 6)"/>
+    <rect width="330" height="46" rx="23" fill="#fffdf8"/>
+    <rect x="5" y="5" width="96" height="36" rx="18" fill="#0f6b74"/>
+    <g style="--x:0"><g transform="translate(17 11)" class="ic-on"><use href="#ic-check"/></g><text x="47" y="27.500" style="fill:#fff;font-weight:600;font-size:12.500px">Today</text></g>
+    <use href="#ic-flame" transform="translate(126 11)"/><text x="154" y="27.500" style="font-size:12.500px">Streaks</text>
+    <use href="#ic-chart" transform="translate(228 11)"/><text x="256" y="27.500" style="font-size:12.500px">Review</text>
+  </g>
+  <g transform="translate(388 470)">
+    <use href="#ic-bell" transform="scale(.75)"/><text x="24" y="13.500" style="font-size:12.500px">07:30</text>
+    <use href="#ic-calendar" transform="translate(84 0) scale(.75)"/><text x="108" y="13.500" style="font-size:12.500px">Mon to Fri</text>
+    <use href="#ic-share" transform="translate(190 0) scale(.75)"/>
+  </g>
+</svg>
+      </div>
+      <figcaption><b>Finished.</b> The same idea, executed with the moves below.</figcaption>
+    </figure>
+  </div>
+  <section class="moves" aria-label="The moves that made the difference">
+    <h3>The moves that made the difference</h3>
+    <ol>
+<li><b>Line weight by role</b> One stroke for the whole set: 1.75 px at 24, round caps and joins, corners of radius 2. The crude set runs from 1 to 4 px with mitred and round joins mixed.</li>
+<li><b>Shape language</b> Every icon is fitted to one of three keylines (circle 18, square 16, tall 14 by 18) inside a 2 unit margin, so a round clock and a square calendar look the same size.</li>
+<li><b>One focal colour</b> Each icon carries one shape in the accent at 22% under its lines. The accent is never the line itself, except on the selected tab, where the whole tab is filled.</li>
+<li><b>One rig</b> Each icon is the same two groups, tone and line, with the same attributes; colour comes from currentColor and one custom property. The selected tab recolours its icon without a second drawing.</li>
+<li><b>Detail at three scales</b> Shown at 160 px to check construction, at 36 px to check weight across the set, and at 24 and 18 px in a tab bar and a meta row, where they have to work.</li>
+    </ol>
+  </section>
+</article>
+</main>
+</body>
+</html>

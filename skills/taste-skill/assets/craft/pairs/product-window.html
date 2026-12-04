@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en" data-radius="soft">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Craft pair: A product window of a web app</title>
+<!-- The kit's tokens. Everything else on this page is inline: the shell first, then the pair's own styles. -->
+<link rel="stylesheet" href="../../system.css">
+<style>
+/* ---- the page around a pair (the same in every pair file) ---- */
+body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
+.craft-page { max-width: 1360px; margin: 0 auto; padding: 40px 40px 96px; font-family: var(--font-text); }
+.craft-back, .craft-file { font-size: 14px; color: var(--p-muted, #4c4c4c); margin: 0 0 32px; }
+.craft-intro { max-width: 760px; margin-bottom: 72px; }
+.craft-intro h1 { font-size: 48px; line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 16px; }
+.craft-toc { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 24px; font-size: 14px; }
+.craft-pair { margin-bottom: 24px; }
+.craft-pair + .craft-file { margin-bottom: 96px; }
+.craft-head { max-width: 760px; margin-bottom: 28px; }
+.craft-head :is(h1, h2) { font-size: 32px; line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 8px; font-weight: 600; }
+.craft-head p { font-size: 16px; line-height: 1.5; color: var(--p-muted, #4c4c4c); margin: 0; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.pair[data-layout="stack"] { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+.pair figure { margin: 0; min-width: 0; }
+.pair .stage { position: relative; overflow: hidden; border-radius: 16px; }
+.pair .stage > svg { display: block; width: 100%; height: auto; }
+.pair figcaption { font-size: 14px; line-height: 1.45; color: var(--p-muted, #4c4c4c); margin-top: 12px; max-width: 60ch; }
+.pair figcaption b { color: var(--p-ink, #111); font-weight: 600; }
+.moves { margin-top: 36px; border-top: 1px solid color-mix(in oklab, var(--p-ink, #111) 12%, transparent); padding-top: 20px; }
+.moves h3 { font-size: 16px; font-weight: 600; margin: 0 0 14px; }
+.moves ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 32px; counter-reset: move; }
+.moves li { font-size: 14px; line-height: 1.5; color: var(--p-muted, #4c4c4c); counter-increment: move; }
+.moves li b { display: block; color: var(--p-ink, #111); font-weight: 600; }
+.moves li b::before { content: counter(move) ". "; font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) {
+  .craft-page { padding: 24px 16px 64px; }
+  .pair, .moves ol { grid-template-columns: minmax(0, 1fr); }
+  .craft-intro h1 { font-size: 34px; }
+}
+</style>
+<style>
+/* ---- this pair ---- */
+[data-pair="product-window"] .stage { font-family: var(--font-text); }
+
+/* ---------- crude ---------- */
+[data-pair="product-window"] .crude .stage { background: #fff; padding: 24px 0; border-radius: 0; }
+[data-pair="product-window"] .cw { border: 1px solid #ddd; border-radius: 10px; font-size: 11px; color: #444; background: #fff; overflow: hidden; }
+[data-pair="product-window"] .cw-top { display: flex; justify-content: space-between; padding: 14px 16px; font-weight: 600; color: #222; }
+[data-pair="product-window"] .cw-top span { font-weight: 400; color: #666; }
+[data-pair="product-window"] .cw-tabs { display: flex; gap: 10px; padding: 10px 16px; background: #eee; }
+[data-pair="product-window"] .cw-tabs b { color: #0a3bd1; }
+[data-pair="product-window"] .cw-tabs span:last-child { margin-left: auto; }
+[data-pair="product-window"] .cw-body { display: grid; grid-template-columns: 70% 30%; }
+[data-pair="product-window"] .cw table { width: 100%; border-collapse: collapse; }
+[data-pair="product-window"] .cw :is(td, th) { text-align: left; padding: 9px 16px; border-top: 1px solid #ddd; font-weight: 400; }
+[data-pair="product-window"] .cw tr[data-sel] td { background: #e6eaf6; }
+[data-pair="product-window"] .cw td b { color: #222; margin-right: 8px; }
+[data-pair="product-window"] .cw-side { background: #f3f3f3; border-left: 1px solid #ddd; padding: 12px 16px; }
+[data-pair="product-window"] .cw-side p { display: flex; justify-content: space-between; margin: 0; padding: 9px 0; border-top: 1px solid #ddd; }
+[data-pair="product-window"] .cw-side p:first-child, [data-pair="product-window"] .cw-side p:nth-child(2) { border: 0; display: block; }
+
+/* ---------- finished ---------- */
+[data-pair="product-window"] .finished .stage {
+  --bg: #fbfbfa; --ink: #1b1d21; --muted: #6a6f78; --faint: #9a9fa8; --accent: #e5484d; --surface: #f4f4f2;
+  /* hairlines: the ink at 8 to 10%, never an opaque grey */
+  --line: color-mix(in oklab, #1b1d21 9%, transparent); --line-strong: color-mix(in oklab, #1b1d21 16%, transparent);
+  height: 760px; padding: 56px 40px 0; box-sizing: border-box;
+  /* the ground the window floats over: one cool tone with a lighter field behind the window */
+  background: radial-gradient(90% 120% at 50% 0%, #e9edf3, #cfd6e0 70%, #bcc5d2);
+}
+/* the window is as wide as its frame allows (1160 of 1280) and is cut by the frame's lower edge */
+[data-pair="product-window"] .pw { height: 780px; border-radius: 14px; overflow: hidden; background: var(--bg); color: var(--ink); font-size: 13px; line-height: 1.3;
+  display: grid; grid-template-columns: 204px minmax(0, 1fr) 316px; grid-template-rows: 48px minmax(0, 1fr);
+  /* a 1 px ring, a tight shadow and a wide one */
+  box-shadow: 0 0 0 1px rgb(20 28 40 / .14), 0 2px 6px rgb(20 28 40 / .1), 0 40px 80px -20px rgb(20 28 40 / .45); }
+[data-pair="product-window"] .pw svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+[data-pair="product-window"] .pw kbd { font: 11px var(--font-text); color: var(--faint); padding: 1px 5px; border-radius: 4px; box-shadow: 0 0 0 1px var(--line-strong); }
+
+/* sidebar */
+[data-pair="product-window"] .pw-side { grid-row: 1 / 3; background: var(--surface); border-right: 1px solid var(--line); padding: 12px 10px; display: flex; flex-direction: column; gap: 2px; }
+[data-pair="product-window"] .pw-org { display: flex; align-items: center; gap: 9px; padding: 4px 8px 14px; font-weight: 600; }
+[data-pair="product-window"] .pw-org i { width: 22px; height: 22px; border-radius: 6px; background: var(--ink); display: grid; place-items: center; color: #fff; }
+[data-pair="product-window"] .pw-org svg:last-child { margin-left: auto; color: var(--faint); }
+[data-pair="product-window"] .pw-nav { display: flex; align-items: center; gap: 9px; height: 30px; padding: 0 8px; border-radius: 7px; color: var(--muted); }
+[data-pair="product-window"] .pw-nav svg { width: 15px; height: 15px; }
+[data-pair="product-window"] .pw-nav em { margin-left: auto; font-style: normal; font-size: 11.5px; color: var(--faint); font-variant-numeric: tabular-nums; }
+[data-pair="product-window"] .pw-nav[data-on] { background: #fff; color: var(--ink); font-weight: 550; box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgb(20 28 40 / .06); }
+[data-pair="product-window"] .pw-nav em[data-hot] { color: #fff; background: var(--accent); padding: 1px 6px; border-radius: 8px; font-weight: 600; }
+[data-pair="product-window"] .pw-group { font-size: 11.5px; color: var(--faint); padding: 16px 8px 6px; }
+[data-pair="product-window"] .pw-nav b { width: 8px; height: 8px; border-radius: 3px; margin: 0 3.5px; }
+
+/* toolbar */
+[data-pair="product-window"] .pw-bar { grid-column: 2 / 4; display: flex; align-items: center; gap: 10px; padding: 0 16px; border-bottom: 1px solid var(--line); }
+[data-pair="product-window"] .pw-crumb { color: var(--muted); } [data-pair="product-window"] .pw-crumb b { color: var(--ink); font-weight: 600; }
+[data-pair="product-window"] .pw-chip { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 7px; box-shadow: 0 0 0 1px var(--line-strong); color: var(--ink); background: #fff; }
+[data-pair="product-window"] .pw-chip svg { width: 13px; height: 13px; color: var(--muted); }
+[data-pair="product-window"] .pw-seg { display: inline-flex; height: 28px; border-radius: 7px; background: var(--surface); padding: 2px; box-shadow: inset 0 0 0 1px var(--line); }
+[data-pair="product-window"] .pw-seg span { padding: 0 10px; display: grid; place-items: center; border-radius: 5px; color: var(--muted); }
+[data-pair="product-window"] .pw-seg span[data-on] { background: #fff; color: var(--ink); box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgb(20 28 40 / .08); }
+[data-pair="product-window"] .pw-search { margin-left: auto; width: 200px; justify-content: flex-start; color: var(--faint); }
+[data-pair="product-window"] .pw-search kbd { margin-left: auto; }
+[data-pair="product-window"] .pw-avatars { display: flex; } 
+[data-pair="product-window"] .pw-av { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 10px; font-weight: 650; color: #fff; box-shadow: 0 0 0 2px var(--bg); margin-left: -5px; }
+[data-pair="product-window"] .pw-avatars { padding-left: 5px; }
+
+/* main pane */
+[data-pair="product-window"] .pw-main { min-width: 0; display: flex; flex-direction: column; }
+[data-pair="product-window"] .pw-chart { padding: 16px 18px 6px; border-bottom: 1px solid var(--line); }
+[data-pair="product-window"] .pw-chart header { display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+[data-pair="product-window"] .pw-chart header b { font-size: 22px; font-weight: 650; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+[data-pair="product-window"] .pw-chart header span { color: var(--muted); }
+[data-pair="product-window"] .pw-chart header em { font-style: normal; color: var(--accent); font-weight: 600; margin-left: auto; }
+[data-pair="product-window"] .pw-chart svg { display: block; width: 100%; height: 132px; stroke: none; }
+[data-pair="product-window"] .pw-th, [data-pair="product-window"] .pw-row { display: grid; grid-template-columns: 62px 84px minmax(0, 1fr) 112px 54px; align-items: center; gap: 0 12px; padding: 0 18px; }
+[data-pair="product-window"] .pw-th { height: 32px; font-size: 11.5px; color: var(--faint); border-bottom: 1px solid var(--line); }
+[data-pair="product-window"] .pw-row { height: 36px; border-bottom: 1px solid var(--line); color: var(--muted); font-variant-numeric: tabular-nums; position: relative; }
+[data-pair="product-window"] .pw-row > :nth-child(3) { color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+[data-pair="product-window"] .pw-row code { font: 12px var(--font-mono); }
+[data-pair="product-window"] .pw-row code i { font-style: normal; color: var(--faint); margin-right: 6px; }
+[data-pair="product-window"] .pw-kind { display: inline-flex; align-items: center; gap: 6px; }
+[data-pair="product-window"] .pw-kind::before { content: ""; width: 7px; height: 7px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--faint); }
+[data-pair="product-window"] .pw-kind[data-k="error"] { color: var(--accent); font-weight: 600; } [data-pair="product-window"] .pw-kind[data-k="error"]::before { background: var(--accent); box-shadow: none; }
+[data-pair="product-window"] .pw-kind[data-k="deploy"]::before { border-radius: 2px; background: var(--ink); box-shadow: none; }
+/* duration as a bar under the number: the eye compares lengths before it reads digits */
+[data-pair="product-window"] .pw-dur { display: grid; grid-template-columns: 52px 1fr; white-space: nowrap; align-items: center; gap: 8px; }
+[data-pair="product-window"] .pw-dur i { height: 4px; border-radius: 2px; background: var(--line-strong); width: calc(var(--d) * 1%); }
+[data-pair="product-window"] .pw-row[data-err] .pw-dur i { background: var(--accent); }
+[data-pair="product-window"] .pw-rel { font: 11.5px var(--font-mono); color: var(--muted); }
+/* the one selected row: a tint, a 2 px bar in the focal colour, stronger text */
+[data-pair="product-window"] .pw-row[data-sel] { background: color-mix(in oklab, var(--accent) 6%, #fff); }
+[data-pair="product-window"] .pw-row[data-sel]::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--accent); }
+
+/* inspector */
+[data-pair="product-window"] .pw-insp { border-left: 1px solid var(--line); padding: 18px; background: #fff; display: flex; flex-direction: column; gap: 14px; }
+[data-pair="product-window"] .pw-insp h4 { margin: 0; font-size: 16px; font-weight: 650; letter-spacing: -0.01em; }
+[data-pair="product-window"] .pw-insp h4 + p { margin: 4px 0 0; color: var(--muted); }
+[data-pair="product-window"] .pw-badge { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px; border-radius: 6px; font-size: 11.5px; font-weight: 600; color: var(--accent); background: color-mix(in oklab, var(--accent) 10%, #fff); }
+[data-pair="product-window"] .pw-facts { display: grid; grid-template-columns: 92px 1fr; gap: 9px 8px; margin: 0; padding: 14px 0; border-block: 1px solid var(--line); }
+[data-pair="product-window"] .pw-facts dt { color: var(--muted); } [data-pair="product-window"] .pw-facts dd { margin: 0; display: flex; align-items: center; gap: 6px; }
+[data-pair="product-window"] .pw-trace { margin: 0; padding: 12px; border-radius: 9px; background: #16181c; color: #c9cdd4; font: 11px/1.7 var(--font-mono); overflow: hidden; white-space: pre; }
+[data-pair="product-window"] .pw-trace b { color: #ff8a8e; font-weight: 500; } [data-pair="product-window"] .pw-trace i { color: #6f7682; font-style: normal; }
+[data-pair="product-window"] .pw-trace mark { display: block; margin: 0 -12px; padding: 0 12px; background: rgb(229 72 77 / .2); color: #fff; box-shadow: inset 2px 0 0 var(--accent); }
+[data-pair="product-window"] .pw-also p { margin: 0 0 8px; color: var(--muted); }
+[data-pair="product-window"] .pw-also div { display: grid; grid-template-columns: 1fr 70px 22px; gap: 10px; align-items: center; height: 26px; }
+[data-pair="product-window"] .pw-also code { font: 11.5px var(--font-mono); }
+[data-pair="product-window"] .pw-also i { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--accent) calc(var(--d) * 1%), var(--line) 0); }
+[data-pair="product-window"] .pw-also span { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+[data-pair="product-window"] .pw-acts { display: flex; gap: 8px; }
+[data-pair="product-window"] .pw-btn { height: 30px; padding: 0 12px; border-radius: 7px; display: inline-flex; align-items: center; gap: 6px; font-weight: 550; box-shadow: 0 0 0 1px var(--line-strong); }
+[data-pair="product-window"] .pw-btn[data-main] { background: var(--ink); color: #fff; box-shadow: none; }
+</style>
+</head>
+<body>
+<main class="craft-page">
+  <p class="craft-back"><a href="../index.html">All pairs</a> · moves named as in <a href="../../../references/craft.md">references/craft.md</a></p>
+<article class="craft-pair" data-pair="product-window" id="product-window">
+  <header class="craft-head">
+    <h1>A product window of a web app</h1>
+    <p>An error monitor that puts errors, slow requests and deploys on one timeline. The crude window has the right content and no product around it. The finished one is a whole application: navigation, toolbar, a chart, ten rows, one selected error and its detail.</p>
+  </header>
+  <div class="pair" data-layout="stack">
+    <figure class="crude">
+      <div class="stage">
+<div class="cw" role="img" aria-label="Crude: a table of eight events and an inspector in a plain bordered box">
+  <div class="cw-top">Pulsefeed / Storefront <span>Example</span></div>
+  <div class="cw-tabs"><b>Timeline</b><span>Production</span><span>16 Oct · UTC</span></div>
+  <div class="cw-body">
+    <table>
+      <tr><th>Time</th><th>Event</th><th>Result</th></tr>
+      <tr><td>14:08:21</td><td>○ <b>GET /inventory</b> Slow request</td><td>840 ms</td></tr>
+      <tr data-sel><td>14:07:46</td><td>● <b>POST /checkout</b> Error</td><td>500</td></tr>
+      <tr><td>14:07:12</td><td>○ <b>POST /checkout</b> Slow request</td><td>1.84 s</td></tr>
+      <tr><td>14:06:03</td><td>■ <b>checkout-api</b> Deploy</td><td>v2.18.4</td></tr>
+      <tr><td>14:04:51</td><td>● <b>GET /session</b> Error</td><td>502</td></tr>
+      <tr><td>14:03:28</td><td>■ <b>storefront</b> Deploy</td><td>v1.42.0</td></tr>
+      <tr><td>14:02:15</td><td>○ <b>GET /products</b> Slow request</td><td>920 ms</td></tr>
+      <tr><td>14:01:04</td><td>■ <b>checkout-api</b> Deploy</td><td>v2.18.3</td></tr>
+    </table>
+    <div class="cw-side"><p>Selected error</p><p><b>POST /checkout</b><br>Upstream timeout</p><p><span>Status</span><span>500</span></p><p><span>Service</span><span>checkout-api</span></p><p><span>Occurred</span><span>14:07:46 UTC</span></p><p><span>Release</span><span>v2.18.4</span></p></div>
+  </div>
+</div>
+      </div>
+      <figcaption><b>As built.</b> The hero window of a test page for an error monitor (round 7), rebuilt: eight rows and an inspector, no sidebar, no toolbar, 11 px grey text on grey, opaque #ddd borders, no shadow.</figcaption>
+    </figure>
+    <figure class="finished">
+      <div class="stage">
+<div class="pw" role="img" aria-label="Finished: the whole application window with navigation, toolbar, error chart, ten events and the selected error's detail">
+
+  <!-- 1. navigation: eight destinations with icons and counts, one active, then the projects -->
+  <aside class="pw-side">
+    <div class="pw-org"><i><svg viewBox="0 0 14 14" width="12" height="12"><path d="M1 8h3l2-5 3 9 2-4h2" stroke="#fff" stroke-width="1.8"/></svg></i>Pulsefeed<svg viewBox="0 0 14 14" width="13" height="13"><path d="M4 5.500l3-3 3 3M4 8.500l3 3 3-3"/></svg></div>
+    <div class="pw-nav" data-on><svg viewBox="0 0 16 16"><path d="M2 4h12M2 8h12M2 12h12"/><circle cx="5" cy="4" r="1.500" fill="currentColor"/><circle cx="10.500" cy="8" r="1.500" fill="currentColor"/><circle cx="7" cy="12" r="1.500" fill="currentColor"/></svg>Timeline<em>218</em></div>
+    <div class="pw-nav"><svg viewBox="0 0 16 16"><path d="M8 2.200l6.200 10.800H1.800zM8 6.500v3M8 11.200v.1"/></svg>Errors<em data-hot>3</em></div>
+    <div class="pw-nav"><svg viewBox="0 0 16 16"><circle cx="8" cy="8.500" r="5.500"/><path d="M8 5.500v3l2 1.500M6 1.500h4"/></svg>Slow requests<em>41</em></div>
+    <div class="pw-nav"><svg viewBox="0 0 16 16"><path d="M8 1.800l5.500 3.100v6.200L8 14.200l-5.500-3.100V4.900zM2.500 4.900L8 8l5.500-3.100M8 8v6.200"/></svg>Deploys<em>12</em></div>
+    <div class="pw-nav"><svg viewBox="0 0 16 16"><path d="M4 11.500V7a4 4 0 0 1 8 0v4.500l1 1.500H3zM6.500 13.500a1.600 1.600 0 0 0 3 0"/></svg>Alerts</div>
+    <div class="pw-nav"><svg viewBox="0 0 16 16"><path d="M2 13V3M2 13h12M5 10.500l3-3.500 2.500 2 3-4.500"/></svg>Performance</div>
+    <div class="pw-group">Projects</div>
+    <div class="pw-nav"><b style="background:#e5484d"></b>Storefront<em>live</em></div>
+    <div class="pw-nav"><b style="background:#3e63dd"></b>checkout-api</div>
+    <div class="pw-nav"><b style="background:#30a46c"></b>inventory</div>
+    <div class="pw-nav"><b style="background:#f5a623"></b>session-gateway</div>
+    <div class="pw-group">Team</div>
+    <div class="pw-nav"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.200"/><path d="M8 1.800v2M8 12.200v2M1.800 8h2M12.200 8h2M3.600 3.600l1.400 1.400M11 11l1.400 1.400M3.600 12.400L5 11M11 5l1.400-1.400"/></svg>Settings</div>
+  </aside>
+
+  <!-- 2. toolbar: where you are, what you are looking at, how to search -->
+  <header class="pw-bar">
+    <span class="pw-crumb">Storefront&ensp;/&ensp;<b>Timeline</b></span>
+    <span class="pw-seg"><span data-on>Production</span><span>Staging</span></span>
+    <span class="pw-chip"><svg viewBox="0 0 14 14"><rect x="1.500" y="2.500" width="11" height="10" rx="2"/><path d="M1.500 5.500h11M4.500 1v2.500M9.500 1v2.500"/></svg>16 Oct, 13:40 to 14:10 UTC</span>
+    <span class="pw-chip pw-search"><svg viewBox="0 0 14 14"><circle cx="6" cy="6" r="4"/><path d="M9.200 9.200l3 3"/></svg>Search events<kbd>/</kbd></span>
+    <span class="pw-avatars"><span class="pw-av" style="background:#3e63dd">MK</span><span class="pw-av" style="background:#30a46c">JO</span><span class="pw-av" style="background:#8e4ec6">+2</span></span>
+  </header>
+
+  <main class="pw-main">
+    <!-- 3. the chart: one figure set large, one series in the focal colour, the deploys as marks on the same axis -->
+    <section class="pw-chart">
+      <header><b>2.4%</b><span>of requests failed in the last 30 minutes</span><em>up from 0.3% after v2.18.4</em></header>
+      <svg viewBox="0 0 620 132" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="pw-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e5484d" stop-opacity=".26"/><stop offset="1" stop-color="#e5484d" stop-opacity="0"/></linearGradient></defs>
+        <!-- three gridlines at 6%: there to be felt, not read -->
+        <g stroke="#1b1d21" stroke-opacity=".07"><path d="M0 28H620M0 62H620M0 96H620"/></g>
+        <!-- request volume as thin grey bars behind -->
+        <g fill="#1b1d21" fill-opacity=".09"><rect x="6" y="84" width="5" height="34"/><rect x="16" y="80" width="5" height="38"/><rect x="26" y="86" width="5" height="32"/><rect x="36" y="78" width="5" height="40"/><rect x="46" y="82" width="5" height="36"/><rect x="56" y="76" width="5" height="42"/><rect x="66" y="80" width="5" height="38"/><rect x="76" y="74" width="5" height="44"/><rect x="86" y="78" width="5" height="40"/><rect x="96" y="72" width="5" height="46"/><rect x="106" y="76" width="5" height="42"/><rect x="116" y="70" width="5" height="48"/><rect x="126" y="74" width="5" height="44"/><rect x="136" y="72" width="5" height="46"/><rect x="146" y="68" width="5" height="50"/><rect x="156" y="72" width="5" height="46"/><rect x="166" y="66" width="5" height="52"/><rect x="176" y="70" width="5" height="48"/><rect x="186" y="74" width="5" height="44"/><rect x="196" y="68" width="5" height="50"/><rect x="206" y="64" width="5" height="54"/><rect x="216" y="70" width="5" height="48"/><rect x="226" y="66" width="5" height="52"/><rect x="236" y="62" width="5" height="56"/><rect x="246" y="68" width="5" height="50"/><rect x="256" y="64" width="5" height="54"/><rect x="266" y="60" width="5" height="58"/><rect x="276" y="66" width="5" height="52"/><rect x="286" y="62" width="5" height="56"/><rect x="296" y="58" width="5" height="60"/><rect x="306" y="64" width="5" height="54"/><rect x="316" y="60" width="5" height="58"/><rect x="326" y="66" width="5" height="52"/><rect x="336" y="62" width="5" height="56"/><rect x="346" y="58" width="5" height="60"/><rect x="356" y="64" width="5" height="54"/><rect x="366" y="60" width="5" height="58"/><rect x="376" y="56" width="5" height="62"/><rect x="386" y="62" width="5" height="56"/><rect x="396" y="58" width="5" height="60"/><rect x="406" y="64" width="5" height="54"/><rect x="416" y="60" width="5" height="58"/><rect x="426" y="66" width="5" height="52"/><rect x="436" y="62" width="5" height="56"/><rect x="446" y="58" width="5" height="60"/><rect x="456" y="64" width="5" height="54"/><rect x="466" y="68" width="5" height="50"/><rect x="476" y="62" width="5" height="56"/><rect x="486" y="66" width="5" height="52"/><rect x="496" y="60" width="5" height="58"/><rect x="506" y="64" width="5" height="54"/><rect x="516" y="68" width="5" height="50"/><rect x="526" y="62" width="5" height="56"/><rect x="536" y="66" width="5" height="52"/><rect x="546" y="60" width="5" height="58"/><rect x="556" y="64" width="5" height="54"/><rect x="566" y="58" width="5" height="60"/><rect x="576" y="62" width="5" height="56"/><rect x="586" y="66" width="5" height="52"/><rect x="596" y="60" width="5" height="58"/><rect x="606" y="64" width="5" height="54"/></g>
+        <!-- the error rate: flat until the deploy, then the climb -->
+        <path d="M0 112L40 111 80 112 120 110 160 111 200 112 240 110 280 111 320 112 360 110 400 111 420 109 440 96 460 70 480 54 500 60 520 40 540 46 560 30 580 36 600 22 620 26V118H0Z" fill="url(#pw-fade)"/>
+        <path d="M0 112L40 111 80 112 120 110 160 111 200 112 240 110 280 111 320 112 360 110 400 111 420 109 440 96 460 70 480 54 500 60 520 40 540 46 560 30 580 36 600 22 620 26" fill="none" stroke="#e5484d" stroke-width="2" vector-effect="non-scaling-stroke"/>
+        <!-- deploy marks on the same axis; the one that matters gets a label -->
+        <g stroke="#1b1d21" stroke-width="1" vector-effect="non-scaling-stroke"><path d="M150 14V118" stroke-opacity=".28" stroke-dasharray="2 3"/><path d="M300 14V118" stroke-opacity=".28" stroke-dasharray="2 3"/><path d="M420 14V118" stroke-opacity=".8"/></g>
+        <path d="M0 118H620" stroke="#1b1d21" stroke-opacity=".16"/>
+      </svg>
+    </section>
+    <!-- 4. the table: ten rows of typical data, three kinds, one selected -->
+    <div class="pw-th"><span>Time</span><span>Kind</span><span>Event</span><span>Duration</span><span>Release</span></div>
+    <div class="pw-row"><span>14:08:21</span><span class="pw-kind">Slow</span><span><code><i>GET</i>/inventory?store=ham-2</code></span><span class="pw-dur" style="--d:42">840 ms<i></i></span><span class="pw-rel">v3.2.0</span></div>
+    <div class="pw-row" data-sel data-err><span>14:07:46</span><span class="pw-kind" data-k="error">Error 500</span><span><code><i>POST</i>/checkout</code>&ensp;Upstream timeout</span><span class="pw-dur" style="--d:100">2.00 s<i></i></span><span class="pw-rel">v2.18.4</span></div>
+    <div class="pw-row"><span>14:07:12</span><span class="pw-kind">Slow</span><span><code><i>POST</i>/checkout</code></span><span class="pw-dur" style="--d:92">1.84 s<i></i></span><span class="pw-rel">v2.18.4</span></div>
+    <div class="pw-row"><span>14:06:03</span><span class="pw-kind" data-k="deploy">Deploy</span><span>checkout-api to production · Mira K.</span><span class="pw-dur" style="--d:0">48 s<i></i></span><span class="pw-rel">v2.18.4</span></div>
+    <div class="pw-row" data-err><span>14:04:51</span><span class="pw-kind" data-k="error">Error 502</span><span><code><i>GET</i>/session</code>&ensp;Bad gateway</span><span class="pw-dur" style="--d:30">610 ms<i></i></span><span class="pw-rel">v1.9.2</span></div>
+    <div class="pw-row"><span>14:03:28</span><span class="pw-kind" data-k="deploy">Deploy</span><span>storefront to production · Jonas O.</span><span class="pw-dur" style="--d:0">72 s<i></i></span><span class="pw-rel">v1.42.0</span></div>
+    <div class="pw-row"><span>14:02:15</span><span class="pw-kind">Slow</span><span><code><i>GET</i>/products?sort=new</code></span><span class="pw-dur" style="--d:46">920 ms<i></i></span><span class="pw-rel">v1.41.3</span></div>
+    <div class="pw-row"><span>14:01:04</span><span class="pw-kind" data-k="deploy">Deploy</span><span>checkout-api to production · Mira K.</span><span class="pw-dur" style="--d:0">51 s<i></i></span><span class="pw-rel">v2.18.3</span></div>
+    <div class="pw-row"><span>13:58:40</span><span class="pw-kind">Slow</span><span><code><i>GET</i>/cart</code></span><span class="pw-dur" style="--d:36">710 ms<i></i></span><span class="pw-rel">v2.18.2</span></div>
+    <div class="pw-row"><span>13:55:02</span><span class="pw-kind">Slow</span><span><code><i>GET</i>/inventory?store=ham-1</code></span><span class="pw-dur" style="--d:40">790 ms<i></i></span><span class="pw-rel">v3.2.0</span></div>
+    <div class="pw-row"><span>13:51:19</span><span class="pw-kind">Slow</span><span><code><i>GET</i>/search?q=lamp</code></span><span class="pw-dur" style="--d:38">760 ms<i></i></span><span class="pw-rel">v1.41.3</span></div>
+  </main>
+
+  <!-- 5. the inspector: what the selected row means, with the micro-detail a real tool has -->
+  <aside class="pw-insp">
+    <div><span class="pw-badge">Error 500 · first seen 14:07</span></div>
+    <div><h4>Upstream timeout in POST /checkout</h4><p>41 events, 38 users, since the deploy of v2.18.4.</p></div>
+    <dl class="pw-facts">
+      <dt>Service</dt><dd>checkout-api</dd>
+      <dt>Release</dt><dd><span class="pw-rel">v2.18.4</span> · 103 s before</dd>
+      <dt>Assignee</dt><dd><span class="pw-av" style="background:#3e63dd;margin:0;box-shadow:none;width:20px;height:20px;font-size:9px">MK</span>Mira Kovac</dd>
+      <dt>Trace</dt><dd><span class="pw-rel">8f2c…a41e</span></dd>
+    </dl>
+<pre class="pw-trace"><b>TimeoutError</b>: payments, no answer in 2 s
+<i>  at</i> Payments.authorize <i>(payments.ts:88)</i>
+<mark><i>  at</i> createOrder <i>(order.ts:142)</i></mark><i>  at</i> POST /checkout <i>(routes/checkout.ts:31)</i>
+<i>  at</i> withSession <i>(session.ts:17)</i></pre>
+    <!-- what else moved with it: three counted rows, each with a bar -->
+    <div class="pw-also"><p>Also failing since the deploy</p>
+      <div><code>POST /checkout</code><i style="--d:100"></i><span>41</span></div>
+      <div><code>POST /checkout/retry</code><i style="--d:34"></i><span>14</span></div>
+      <div><code>GET /orders/latest</code><i style="--d:12"></i><span>5</span></div>
+    </div>
+    <div class="pw-acts"><span class="pw-btn" data-main>Roll back to v2.18.3</span><span class="pw-btn">Open trace<kbd>T</kbd></span></div>
+  </aside>
+</div>
+      </div>
+      <figcaption><b>Finished.</b> The same idea, executed with the moves below.</figcaption>
+    </figure>
+  </div>
+  <section class="moves" aria-label="The moves that made the difference">
+    <h3>The moves that made the difference</h3>
+    <ol>
+<li><b>Whole screen</b> Navigation with eight destinations, a toolbar with breadcrumb, environment, time range and search, then chart, table and inspector. The crude window is one pane of a product, not a product.</li>
+<li><b>Typical data</b> Ten rows in three kinds, with real paths, services, durations and releases, and a chart of 62 volume bars. Each row is 36 px; the text is 13 px in three tones.</li>
+<li><b>One focal colour</b> Red appears only on what failed: the rate line, two error rows, the count in the navigation, the badge and one trace line. Everything else is ink at four strengths.</li>
+<li><b>One selected state</b> The failing request is tinted 6%, has a 2 px bar on its left, and the inspector explains it. The deploy before it is the one solid mark on the chart.</li>
+<li><b>Hairlines</b> Every border is the ink at 9 or 16%, 1 px. The window has a 1 px ring, a tight shadow and a wide one; the crude one has opaque #ddd lines and no shadow.</li>
+<li><b>Micro-detail</b> Counts, avatars, a keyboard hint, method prefixes in mono, duration bars, a trace id, a highlighted line of a stack trace. Each is small; together they say this is used.</li>
+    </ol>
+  </section>
+</article>
+</main>
+</body>
+</html>

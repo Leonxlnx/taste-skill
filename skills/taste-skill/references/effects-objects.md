@@ -23,7 +23,7 @@ Thirteen objects in three families and one builder; each family's README is the 
   the product's picture, not an effect: on the page's flat ground or the lit ground on tech, stills
   by default, live only when asked (`data-product-mode="live"`), at most one live context, no
   print or shader ground on a non-tech page. Include props only when they show a stated use. Build curved shells to the product's measurements. Keep other makers' products out.
-- For a game without art, build its world (`subskills/illustrate/SKILL.md`).
+- For a game without art, build its world (`subskills/illustrate/SKILL.md`) to the bar of `assets/craft/pairs/game-hero.html`: the name in drawn letters, the character large, one light.
 - **Software, AI, games with art**: a print object as a print on the card it is about (a globe for
   regions); a game's own world object for `fixed-hero-object` (`scenes.md`).
 - **Photo prints and the photo scenes** print a photograph, and no page prints, dithers or grades a

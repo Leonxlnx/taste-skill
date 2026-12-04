@@ -153,34 +153,68 @@ footer {
   }
 }
 
+/* The scene's colours. One light (the low sun, upper left): every form has a lit, a base and a dark tone (-l, plain, -d). */
+/* The scene's colours. One light (the low sun, upper left): every form has a lit, a base and a dark tone (-l, plain, -d). */
+/* The scene's colours. One light (the low sun, upper left): every form has a lit, a base and a dark tone (-l, plain, -d). */
 body {
-  --sky: #e8dfbd;
-  --sea: #759f9a;
-  --far: #a4b7a0;
-  --mid: #76958a;
-  --grass: #a8ae71;
-  --pine: #344f43;
-  --rock: #48594d;
+  --sky-top: #cfe0d4;
+  --sky: #f3e4ba;
+  --sun: #fbd98f;
+  --haze: #fff3d6;
+  --far: #b3c1a6;
+  --mid: #7f9c8e;
+  --mid-l: #a6bca6;
+  --sea-l: #aecbbd;
+  --sea: #6f9d98;
+  --sea-d: #487b7d;
+  --rock-l: #8f9c88;
+  --rock: #55675a;
+  --rock-d: #33443c;
+  --grass-l: #c9c983;
+  --grass: #9aa862;
+  --grass-d: #6c8250;
+  --pine-l: #527459;
+  --pine: #2c463b;
+  --wall-l: #fff6dc;
+  --wall: #eadcb2;
+  --wall-d: #bfae86;
+  --red-l: #cc6a4d;
   --red: #a34b35;
-  --wall: #eee2bb;
-  --lamp: #f7d495;
-  --foam: #a5beb0;
+  --red-d: #6f2e1e;
+  --lamp: #ffe2a0;
+  --foam: #e9f1e3;
 }
 
+/* After dark the same forms take the night's tones, and the lantern lights the channel (--beam). */
 body:has(#night:checked) {
   --after-dark: 1;
-  --beam: .45;
-  --sky: #273845;
-  --sea: #344f5b;
-  --far: #41545c;
-  --mid: #4c6668;
-  --grass: #708178;
-  --pine: #263e40;
-  --rock: #243840;
-  --red: #b56a4b;
-  --wall: #c3baa1;
-  --lamp: #ffdc99;
-  --foam: #678180;
+  --beam: .42;
+  --sky-top: #14212c;
+  --sky: #2a3c49;
+  --sun: #f1ead2;
+  --haze: #5c747c;
+  --far: #3a4c55;
+  --mid: #44585c;
+  --mid-l: #5c7274;
+  --sea-l: #4c6872;
+  --sea: #2f4955;
+  --sea-d: #1c303b;
+  --rock-l: #4c626a;
+  --rock: #2a3f47;
+  --rock-d: #15252d;
+  --grass-l: #7f9084;
+  --grass: #566b63;
+  --grass-d: #3a504c;
+  --pine-l: #35555a;
+  --pine: #1c3236;
+  --wall-l: #dcd6c0;
+  --wall: #a8a590;
+  --wall-d: #6c756f;
+  --red-l: #c47a58;
+  --red: #8f4f3c;
+  --red-d: #572d27;
+  --lamp: #ffe9ae;
+  --foam: #8ba7a8;
 }
 
 header {
@@ -283,9 +317,10 @@ legend {
   padding-block: var(--s-6);
 }
 
+/* the section crop: the same part, large enough to read (a third of the band, not a thumbnail) */
 .skiff {
-  background: var(--sea);
-  width: 160px;
+  background: linear-gradient(var(--sea-l), var(--sea-d));
+  width: 320px;
   flex: none;
   border-bottom: 5px solid var(--mid);
 }
@@ -321,7 +356,7 @@ legend {
   }
 
   .skiff {
-    width: 88px;
+    width: 132px;
   }
 
   figcaption {

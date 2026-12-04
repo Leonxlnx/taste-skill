@@ -26,7 +26,7 @@ figure, time { font-variant-numeric:tabular-nums; }
 .trace-head { display:flex; align-items:baseline; justify-content:space-between; gap:var(--s-2); }
 .trace-head h2 { font:500 var(--t-h3)/1.2 var(--font-text); letter-spacing:-.025em; }
 .trace-head span,.trace-summary,.event span,.budget span,.clock { font-size:var(--t-small); color:var(--muted); }
-.chart { margin:var(--s-8) 0 var(--s-7); }
+.chart { margin:var(--s-7) 0 var(--s-7); }
 .plot { height:246px; position:relative; border-bottom:1px solid var(--line); }
 .plot svg,.event,.budget,.clock { position:absolute; }
 .plot svg { inset:0; width:100%; height:100%; overflow:visible; }
@@ -43,7 +43,15 @@ figure, time { font-variant-numeric:tabular-nums; }
 @media(max-width:680px){ .intro { grid-template-columns:1fr; gap:var(--s-4); padding:var(--s-6) 0; } .trace { padding:var(--s-4); } .trace-head { display:grid; } .event span,.clock { font-size:var(--t-label); } .plot { height:182px; } }
 .plot path.breach { stroke:var(--accent); }
 .peak { position:absolute; transform:translate(-50%,-100%); padding-bottom:var(--s-1); color:var(--accent); font-size:var(--t-small); font-weight:600; }
-.peak::after { content:""; position:absolute; bottom:-3px; left:50%; width:6px; height:6px; background:var(--accent); border-radius:50%; transform:translateX(-50%); }
+/* the peak is the largest mark on the line: a 10 px dot with a ring of the surface around it */
+.peak::after { content:""; position:absolute; bottom:-5px; left:50%; width:10px; height:10px; background:var(--accent); border-radius:50%; transform:translateX(-50%); box-shadow:0 0 0 3px var(--surface); }
+/* the emphasised series: 3 px in the accent, with a fill that fades to nothing at the budget line; the rest stays grey and thinner */
+.plot path { stroke-width:1.75; } .plot path.breach { stroke-width:3; }
+.plot path.breach-fill { stroke:none; fill:url(#checkout-fade); }
+/* the finding, as a headline figure above the chart */
+.finding { display:flex; align-items:baseline; gap:var(--s-4); margin-top:var(--s-5); color:var(--muted); }
+.finding b { font:500 clamp(44px,5vw,72px)/1 var(--font-display); letter-spacing:-.04em; color:var(--accent); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.finding span { max-width:30ch; }
 
 .log { padding:var(--s-1) 0 var(--s-5); color:var(--muted); font-size:var(--t-small); }
 .log summary { width:fit-content; cursor:pointer; min-height:44px; line-height:44px; } .log dl { max-width:58ch; }

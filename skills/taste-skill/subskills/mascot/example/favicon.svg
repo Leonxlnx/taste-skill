@@ -1,8 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" >
-  <style>:root{color:#292d23}@media(prefers-color-scheme:dark){:root{color:#f6f1e5}}</style>
-  <g fill="currentColor">
-    <path fill-rule="evenodd" d="M82 56Q96 53 113 34Q117 62 101 78L88 84L80 75Q101 68 104 53Q95 62 85 65Z"/>
-    <path d="M17 51Q23 36 34 38Q44 39 45 51L48 63Q59 57 73 58Q89 58 96 68L101 79Q94 100 66 102Q43 103 33 83Q27 72 27 60L9 57Z"/>
-    <path d="M49 57Q74 39 90 57Z"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- the simplified silhouette for 16 to 32 px: body, band, two eyes. No shading below 32 px. -->
+  <path d="M7 37C6 21 16 10 31 9C48 8 58 20 57 36C56 48 48 54 32 54C16 54 8 49 7 37Z" fill="#587a86"/>
+  <path d="M8 40C22 46 44 46 56 39C56 46 52 50 46 52C36 55 22 54 14 51C10 49 8 45 8 40Z" fill="#f6ead2"/>
+  <ellipse cx="24" cy="29" rx="3.6" ry="4.4" fill="#14242b"/><ellipse cx="40" cy="28" rx="3.6" ry="4.4" fill="#14242b"/>
 </svg>
