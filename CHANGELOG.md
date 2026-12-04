@@ -60,6 +60,10 @@ The model has good ideas and executes them crude: a thermal camera as eleven fla
 - The close is dealt to the section plan's close row: a row that shows a subject gets a close with a picture, one that shows nothing a close without, and the plan gives that close one recipe.
 - Every script answers `--help` (or `-h`) with its usage and exits before it reads, writes or opens anything.
 - A room rate the fact sheet derives from the brief's rate is no assumed price; a picture marked `data-overlap` may lie across its neighbour's edge; an ask that names a service to avoid ("book direct instead of through booking.com") is no booking through it.
+- "Book a demo" (a call, a consultation) is an enquiry with a name and a work address unless the ask has visitors pick a time; the spine's H1 line may name `<main id="top">`; the footer's initial tile is the header's size at least.
+- The product window's peek is a share of the first screen (44%, never under 300px: 396px at 1440x900, 338px at 1024x768), and a short laptop gives the centred hero less air above its headline.
+- The gate fails a link card older than the page's last edit and prints the shoot and copy that make it again; the plan's ground order is a suggestion to move with the content.
+- uneven-columns, half-empty and empty-band give one way out (a centred reading column of at most 720px, never a picture taken out), and container-edges accepts that column.
 
 ### Community fixes
 
