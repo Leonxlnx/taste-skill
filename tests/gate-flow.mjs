@@ -423,6 +423,11 @@ for (const whole of [false, true]) {
   touch(dir,3); gate(dir,[]);
   const bad=state(dir).found.fails.filter(x=>x.check==='deal-drift').map(x=>x.where.split(' ')[0]);
   check(['palette','type','mark','nav','close','footer','hero','entrance','buttons'].every(f=>bad.includes(f)),'each changed frame field remains a blocking drift',JSON.stringify(bad));
+  // r9 Fika: deal-drift names the plan it holds the page to (the file, the deal's time, its seed)
+  fs.writeFileSync(path.join(dot,'plan.json'),JSON.stringify({...plan,seed:'598f515d8d1f818d',deal:{at:'2026-12-04T10:05:31.000Z',inputs:{page:'place'}}}));
+  touch(dir,4); gate(dir,[]);
+  const named=state(dir).found.fails.filter(x=>x.check==='deal-drift');
+  check(named.length && named.every(x=>x.msg.includes('.taste-skill/plan.json (the deal of 2026-12-04 10:05, seed 598f515d8d1f818d)') && /seed 598f515d8d1f818d/.test(x.fix)),'deal-drift names the plan.json deal (time and seed) it compares against',JSON.stringify(named.slice(0,2)));
 }
 // Use the real copy checker with the stand-in browser. The gate must print
 // all four states, preserve them between runs and check a newly supplied file.

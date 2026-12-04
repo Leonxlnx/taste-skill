@@ -45,7 +45,9 @@
       film for footage, route or site for those subjects. For a dated place reservation pass --booking stay|table|class. Service enquiries use one action.
       --action link: a store, download or app link (Buy on Steam, the App Store, Install): never dealt a form. With no
       --action, a --primary given here or to the armed gate that names a store, download, install or sign-up is read as link.
-      The printed PLAN and the machine-readable plan.json beside the history describe the same page.
+      The printed PLAN and the machine-readable plan.json beside the history describe the same page. plan.json records
+      when the deal was dealt and from which inputs: a second plan run with the same inputs keeps that deal and prints it
+      again (the section file is read again); --redeal deals a new one, and so do other inputs, saying that it replaces it.
 
   --page, the SKILL.md kinds as start.mjs names them:
       Tech (software, an app, AI, developer tools, fintech) ......... software
@@ -584,6 +586,20 @@ function armedPrimary() {
 const actionArg = opt('action');
 const inferredPrimary = actionArg === undefined && ['plan', 'deal'].includes(cmd) ? armedPrimary() : '';
 const action = actionArg !== undefined ? actionArg : linkLabel(inferredPrimary) ? 'link' : undefined;
+// the inputs of a plan run, as plan.json records them: every flag but the ones that name no part of the deal (the
+// history file, --no-record, --redeal), the seed only when given, and the action the run resolved
+const NOT_INPUTS = ['history', 'no-record', 'redeal', 'json', 'seed'];
+function planInputs() {
+  const out = {}, rest = args.slice(1);
+  for (let i = 0; i < rest.length; i++) {
+    if (!rest[i].startsWith('--')) continue;
+    const k = rest[i].slice(2), v = rest[i + 1] !== undefined && !rest[i + 1].startsWith('--') ? rest[++i] : true;
+    if (!NOT_INPUTS.includes(k)) out[k] = v;
+  }
+  if (typeof opt('seed') === 'string') out.seed = opt('seed');
+  out.action = action ?? null;
+  return Object.fromEntries(Object.entries(out).sort(([a], [b]) => a < b ? -1 : 1));
+}
 const bookingSubject = opt('booking');
 if (['plan', 'deal'].includes(cmd)) {
   if (sectionsArg === true || !Number.isSafeInteger(sections) || sections < 1) { console.error('start: --sections needs a positive integer'); process.exit(2); }
@@ -775,6 +791,26 @@ function dealLayout(h) {
 
 const histFile = opt('history', '.taste-skill/history.json');
 
+// the frame of a kept deal (plan.json from an earlier run with the same inputs), read back as dealt: nothing is drawn
+// again and nothing new goes into the history
+function keptFrame(kept) {
+  const palette = kept.palette === 'art' ? { id: 'art' } : lib('palettes.json').find(p => p.id === kept.palette);
+  const type = allTypes.find(t => t.id === kept.type);
+  if (!palette || !type) throw new Error('plan.json names a palette or type this skill no longer has (' + kept.palette + ', ' + kept.type + '): deal again with --redeal');
+  const layout = { nav: kept.nav, footer: kept.footer, close: kept.close, buttons: kept.buttons, mark: kept.mark, grounds: kept.grounds,
+    density: kept.density, align: kept.align, pictures: kept.pictures, compositions: kept.compositions || {} };
+  console.log(`KEPT from plan.json: palette ${palette.id}, type ${type.id}, hero ${kept.hero}${kept.heroForm ? ' (' + kept.heroForm + ')' : ''}, nav ${kept.nav}, footer ${kept.footer}, close ${kept.close || 'none'}, buttons ${kept.buttons}, mark ${kept.mark}, density ${kept.density}`);
+  return { palette, type, layout };
+}
+// the kept moments and scene, as moments.mjs pick would print them (assets/moments/index.json, the scene's meta.json)
+function keptMotion(kept) {
+  const read = f => { try { return JSON.parse(fs.readFileSync(path.join(here, '..', f), 'utf8')); } catch { return null; } };
+  const deck = read('assets/moments/index.json')?.moments || [];
+  const picks = (kept.moments || []).map((id, i) => { const m = deck.find(x => x.id === id) || { fits: [] };
+    return { id, fits: m.fits || [], early: i === 0 && m.intensity !== 'quiet' && (m.fits || []).some(f => f !== 'closing'), text: m.text || null, phoneRuns: !!m.phoneRuns }; });
+  const scene = kept.scene ? read('assets/scenes/' + kept.scene + '/meta.json') : null;
+  return { picks, rides: kept.rides || {}, scene: kept.scene || null, sceneFits: scene?.fits || [] };
+}
 function dealFrame(h, artPalette = false) {
   let palette;
   const tys = dealTypes(h, { axis: !!opt('axis') });
@@ -844,7 +880,20 @@ if (cmd === 'deal') {
   const { FIT, fitsKind, HAS_BY_KIND, carryFor, momentSource, rideLine, textRule, rng } = await import('./moments.mjs');
   const skill = path.join(here, '..');
   const dir = path.dirname(histFile);
-  const seed = String(opt('seed', randomBytes(8).toString('hex')));
+  // A second plan run in this folder with the same inputs keeps the deal in plan.json: the same palette, type, hero,
+  // close and the rest, read back from it (r9 Fika: a second run dealt everything again over plan.json, the builder
+  // built the first deal and the gate's deal-drift failed it). --redeal deals a new one; other inputs deal a new one
+  // and say so. The section file is read again either way: its rows are content, never the deal.
+  const inputs = planInputs();
+  const priorFile = path.join(dir, 'plan.json');
+  const prior = (() => { try { const p = JSON.parse(fs.readFileSync(priorFile, 'utf8')); return p?.version === '2.5.4' && p.deal?.inputs ? p : null; } catch { return null; } })();
+  const changed = prior ? [...new Set([...Object.keys(inputs), ...Object.keys(prior.deal.inputs)])].filter(k => JSON.stringify(inputs[k] ?? null) !== JSON.stringify(prior.deal.inputs[k] ?? null)) : [];
+  const keep = prior && !opt('redeal') && !changed.length ? prior : null;
+  const dealtAt = keep ? keep.deal.at : new Date().toISOString();
+  const seed = keep ? String(keep.seed) : String(opt('seed', randomBytes(8).toString('hex')));
+  const planName = path.relative('.', priorFile).split(path.sep).join('/') || priorFile;
+  if (keep) console.log(`start: ${planName} holds the deal of ${dealtAt.slice(0, 16).replace('T', ' ')} (seed ${seed}) for these inputs: it is kept and printed again. --redeal deals a new one.`);
+  else if (prior) console.log(`start: ${planName} held the deal of ${String(prior.deal.at).slice(0, 16).replace('T', ' ')} (seed ${prior.seed}); ${opt('redeal') ? '--redeal deals' : 'other inputs (' + changed.map(k => '--' + k).join(', ') + ') deal'} a new one, which replaces it. Build this one.`);
   const requestedType = opt('type', ({ gaming: 'software', tech: 'product' })[page] || page);
   const pageType = requestedType === 'gaming' ? 'software' : requestedType;
   const tone = opt('tone');
@@ -876,7 +925,7 @@ if (cmd === 'deal') {
   if (sectionPlan !== undefined && typeof sectionPlan !== 'string') throw new Error('--section-plan needs a text file with one line per section');
   const rows = sectionPlan === undefined ? [] : fs.readFileSync(sectionPlan,'utf8').trim().split(/\r?\n/).filter(row => row.trim());
   if (!opt('sections')) sections = sectionPlan === undefined ? dealRhythm(page).sequence.length : rows.length;
-  const story = dealStory(frameHistory, { carry: [...carry], action, assets: [...assets], rand: rng(seed + ':story'), forced: forcedStory, mappedCount: rows.length });
+  const story = (keep && lib('stories.json').find(s => s.id === keep.story)) || dealStory(frameHistory, { carry: [...carry], action, assets: [...assets], rand: rng(seed + ':story'), forced: forcedStory, mappedCount: rows.length });
   const minimum = story.beats.filter(b => b.required).length;
   if (sections < minimum) {
     console.log('Raised --sections from ' + sections + ' to ' + minimum + ' for the required beats of ' + story.id + '.');
@@ -895,37 +944,47 @@ if (cmd === 'deal') {
   if (rhythm.families.includes(null)) throw new Error('Each section row needs | family <layout-family>.');
   if (rhythm.families.some((f,i,a) => f === 'split' && a[i-1] === f && a[i-2] === f)) throw new Error('Three consecutive splits. Choose another family for one subject.');
   const artPalette = expressive && (assets.has('art') || page === 'gaming');
-  const { palette, type, layout } = dealFrame(frameHistory, artPalette);
+  const { palette, type, layout } = keep ? keptFrame(keep) : dealFrame(frameHistory, artPalette);
+  // a kept deal over a section file of another length: the kept grounds, the close's ground kept last
+  if (keep && layout.grounds?.bySection?.length !== sections) {
+    const was = layout.grounds?.bySection || ['page'];
+    layout.grounds = { pattern: layout.grounds?.pattern || 'one', bySection: Array.from({ length: sections }, (_, i) => i === sections - 1 ? was[was.length - 1] : (i < was.length - 1 ? was[i] : 'page')) };
+  }
   if (!palette || !type) throw new Error('no palette or pairing fits the requested flags');
   if (artPalette && opt('bg') && opt('accent')) {
     palette.bg = color.hex(opt('bg'));
     palette.accent = color.hex(opt('accent'));
   }
-  const { hero, variant, form, peek, book, peekLine, bookLine } = run(path.join(skill, 'assets/layout/deal.mjs'), [
+  const dealtHero = run(path.join(skill, 'assets/layout/deal.mjs'), [
     '--type', pageType, '--kind', page, '--has', has, '--temper', temper,
     '--subjects', String(opt('subjects', 1)), ...(opt('no-recent') ? ['--no-recent'] : []),
     // a hero the brief prescribes is planned as given, so deal-drift holds the page to it (#223)
-    ...(typeof opt('hero') === 'string' ? ['--hero', opt('hero')] : []),
+    // a kept deal names its hero and form: printed again, never dealt or recorded again
+    ...(keep ? ['--hero', keep.hero, ...(keep.heroForm ? ['--form', keep.heroForm] : []), '--no-record'] : typeof opt('hero') === 'string' ? ['--hero', opt('hero')] : []),
     ...(opt('view') === 'wide' ? ['--view','wide'] : []), ...(page === 'gaming' && !assets.has('art') ? ['--illustrate'] : []), '--history', path.join(dir, 'layout-history.json'),
-    ...(action ? ['--action', action] : []), ...(bookingSubject ? ['--booking', bookingSubject] : []), ...(opt('no-record') ? ['--no-record'] : []),
+    ...(action ? ['--action', action] : []), ...(bookingSubject ? ['--booking', bookingSubject] : []), ...(opt('no-record') && !keep ? ['--no-record'] : []),
   ]);
+  const { hero, form, book, peekLine, bookLine } = dealtHero;
+  const variant = keep ? keep.heroVariant || null : dealtHero.variant;
+  const peek = keep ? !!keep.heroPeek : dealtHero.peek;
   const ownFormClose = opt('last-section') === 'form';
   const reserveClose = ownFormClose || layout.close === 'close-form';
   const common = ['--page', page, '--history', histFile, '--seed', seed, ...(tone ? ['--tone', tone] : []),
     ...(opt('no-record') ? ['--no-record'] : [])];
-  const motion = run(path.join(here, 'moments.mjs'), ['pick', ...common, '--temper', temper, ...(opt('motion') === 'ask' ? ['--motion','ask'] : []), '--scene', 'deal', '--has', has,
+  const motion = keep ? keptMotion(keep) : run(path.join(here, 'moments.mjs'), ['pick', ...common, '--temper', temper, ...(opt('motion') === 'ask' ? ['--motion','ask'] : []), '--scene', 'deal', '--has', has,
     '--carry', [...carry].join(','), '--sections', String(sections), ...(opt('long') ? ['--long'] : []),
     ...(peek || book || variant ? ['--keep-hero'] : []), ...(reserveClose ? ['--keep-close'] : []), ...(action ? ['--action', action] : [])]);
   const sceneHero = motion.sceneFits.includes('hero');
   const sceneClose = motion.sceneFits.includes('close');
   const effectRequest = opt('effect') === 'ask' || /\b(?:add|use|want|include|with|show)\s+(?:an? |a subtle |a quiet )?(?:shader|background effect|canvas background)\b/i.test(briefWords);
   const { dealContent } = await import('./content-deal.mjs');
-  const { parts, gradient, demo, tools } = dealContent({ page, hardware: trade === 'hardware' || ['hardware','device'].includes(pageArg),
+  let { parts, gradient, demo, tools } = dealContent({ page, hardware: trade === 'hardware' || ['hardware','device'].includes(pageArg),
     assets: typeof opt('has') === 'string' ? assets : new Set(), rows, seed, palette, heroWindow: hero.window || variant === 'wide',
     dark: palette.bg && color.isDark(palette.bg), sceneHero, sceneClose, moving: effectRequest || opt('motion') === 'ask', brief: briefWords });
   const occupiedHero = variant === 'wide' || hero.window && assets.has('ui') || ['photo','film','place','collage','triptych'].includes(hero.id) || ['split','product'].includes(hero.id) && assets.has('photo');
-  let effect = gradient?.moving ? gradient.effect : null;
-  if (!gradient && effectRequest && techPage && !sceneHero && !occupiedHero && !expressive) {
+  if (keep) { gradient = keep.gradient ?? null; demo = keep.demo ?? null; }
+  let effect = keep ? keep.effect ?? null : gradient?.moving ? gradient.effect : null;
+  if (!keep && !gradient && effectRequest && techPage && !sceneHero && !occupiedHero && !expressive) {
     effect = run(path.join(here,'effects.mjs'), ['pick', ...common, '--palette', color.isDark(palette.bg) ? 'dark' : 'light', '--slots', page === 'gaming' ? 'band' : 'hero']).picks[0]?.id || null;
   }
   const h = readHistory(histFile);
@@ -940,27 +999,27 @@ if (cmd === 'deal') {
   const pool = deck.filter(e => (!e.tempers || e.tempers.includes(temper)) && fitsKind(e, page, { tone }) && e.needs.every(meets));
   let ticket = rng(seed + ':entrance')() * pool.reduce((sum, e) => sum + (e.weight ?? 1), 0);
   const still = deck.find(e => e.default);
-  const entrance = sceneHero ? still : pool.find(e => (ticket -= e.weight ?? 1) < 0) || still;
-  const reveals = rng(seed + ':reveals')() < 1/3 ? 'fade' : 'none';
-  h.entrances = [...(h.entrances || []), entrance.id].slice(-8);
+  const entrance = (keep && deck.find(e => e.id === keep.entrance)) || (sceneHero ? still : pool.find(e => (ticket -= e.weight ?? 1) < 0) || still);
+  const reveals = keep ? keep.reveals : rng(seed + ':reveals')() < 1/3 ? 'fade' : 'none';
+  if (!keep) h.entrances = [...(h.entrances || []), entrance.id].slice(-8);
 
   const closeMoment = motion.picks.find(p => p.fits.length === 1 && p.fits[0] === 'closing');
   const closeTaken = ownFormClose ? 'the final form section' : sceneClose ? motion.scene : closeMoment?.id;
   const order = action === 'order';
-  const close = closeTaken ? null : order ? 'close-type' : layout.close;
+  const close = keep ? keep.close ?? null : closeTaken ? null : order ? 'close-type' : layout.close;
   const comps = layout.compositions;
-  if ((closeTaken || order) && comps.form === 'close-form') {
+  if (!keep && (closeTaken || order) && comps.form === 'close-form') {
     comps.form = assets.has('photo') ? 'form-photo' : 'form-band';
     const forms = h.layout[page + ':form'];
     forms[forms.length - 1] = comps.form;
   }
-  const closes = h.layout[page + ':close'];
-  closes[closes.length - 1] = close;
+  if (!keep) { const closes = h.layout[page + ':close']; closes[closes.length - 1] = close; }
 
-  const ideas = dealIdeas(h, carry);
+  const ideaDeck = lib('ideas.json');
+  const ideas = keep ? (keep.ideas || []).map(id => ideaDeck.find(s => s.id === id)).filter(Boolean) : dealIdeas(h, carry);
   h.stories = frameHistory.stories;
   // a chapters or two-part-promise page changes ground only where a chapter or half begins (the dealt pattern stays in the history)
-  if (expressive && ['chapters', 'two-part-promise'].includes(story.id)) layout.grounds = chapterGrounds(story.id, sections);
+  if (!keep && expressive && ['chapters', 'two-part-promise'].includes(story.id)) layout.grounds = chapterGrounds(story.id, sections);
   const sub = {};
   if (page === 'gaming' && !assets.has('art')) sub.illustrate = "draw the game's own world";
   if (['product', 'tech'].includes(page) && !assets.has('photo')) sub.illustrate = 'show the product itself in a built picture';
@@ -970,7 +1029,7 @@ if (cmd === 'deal') {
   const requestedMascot = mascotRequest(briefWords);
   if (requestedMascot === true || (requestedMascot === null && ['software', 'gaming', 'product'].includes(page) && !['clinic', 'law', 'hotel'].includes(trade))) {
     const mascot = requestedMascot === true || rng(seed + ':mascot')() < 1 / 3;
-    h.mascot = [...(h.mascot || []), { seed, dealt: mascot }].slice(-40);
+    if (!keep) h.mascot = [...(h.mascot || []), { seed, dealt: mascot }].slice(-40);
     if (mascot) sub.mascot = 'give a recurring guide or character one consistent form';
   }
   let placements;
@@ -983,8 +1042,8 @@ if (cmd === 'deal') {
     ];
     sub.mascot = placements.map(p => p.place + ': ' + p.pose).join('. ') + '. Use three distinct poses from subskills/mascot, each marked data-mascot and at least 96px tall at 1440px';
   }
-  const actionColour = !expressive && rng(seed + ':action-colour')() < 1/3 ? 'ink' : 'accent';
-  const footerWordmark = !expressive && rng(seed + ':footer-wordmark')() < 1/8;
+  const actionColour = keep ? keep.actionColour : !expressive && rng(seed + ':action-colour')() < 1/3 ? 'ink' : 'accent';
+  const footerWordmark = keep ? !!keep.footerWordmark : !expressive && rng(seed + ':footer-wordmark')() < 1/8;
   const split = ['split','collage','triptych'].includes(hero.id);
   const acrossRoll = rng(seed + ':across')();
   // Keep the suited hero and its recency history. A split can also stage its subject below the offer.
@@ -993,6 +1052,7 @@ if (cmd === 'deal') {
   let headline = 'across';
   if (hero.id === 'place' && (form === 'split' || form === 'bleed' && acrossRoll < .5)) headline = 'split';
   if (split && opt('view') !== 'wide' && (expressive || acrossRoll >= stackChance)) headline = 'split';
+  if (keep?.headline) headline = keep.headline;
   // a show gradient behind a hero whose headline runs across above the window: the words take the field's top, not its
   // left (r8: the left text zone fought the headline across and the window's 420 px)
   if (gradient?.tier === 'show' && gradient.slot === 'hero' && headline === 'across') gradient.zone = 'top';
@@ -1026,6 +1086,8 @@ if (cmd === 'deal') {
     ideas: ideas.map(s => s.id), sub: Object.keys(sub), moments: motion.picks.map(m => m.id), rides: motion.rides,
     parts, gradient, demo, tools, seed, scene: motion.scene, effect, story: story.id, ...(briefWords ? { brief: briefWords } : {}),
     pairs: { hero: heroPair, views: viewPairs, ...(sectionPairs ? { sections: sectionPairs } : {}) },
+    // when and from what this deal was dealt: a later plan run with the same inputs keeps it, and the gate names it
+    deal: { at: dealtAt, inputs },
   };
   if (!opt('no-record')) writeHistory(histFile, h);
   writeHistory(path.join(dir, 'plan.json'), plan, 2);

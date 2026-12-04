@@ -159,6 +159,42 @@ if (want('help')) {
   ok('without --help the scripts run as before (copy-lint lints, deal.mjs deals)');
 }
 
+// ---------------------------------------------------------------- 1: a second plan run keeps the deal
+// r9 Fika: a second start.mjs plan run dealt everything again over plan.json; the builder built the first deal and the
+// gate's deal-drift failed it. The same inputs keep the deal (printed again, the history untouched); --redeal or other
+// inputs deal a new one and say that it replaces the old. (deal-drift naming the plan: tests/gate-flow.mjs)
+const planIn = (dir, args) => {
+  const r = node([path.join(SKILL, 'scripts/start.mjs'), 'plan', '--no-recent', ...args], dir);
+  assert.equal(r.status, 0, r.stderr);
+  return { out: r.stdout, p: JSON.parse(fs.readFileSync(path.join(dir, '.taste-skill/plan.json'), 'utf8')) };
+};
+const printed = (out) => out.slice(out.indexOf('==== PLAN'));
+const FIKA = ['--page', 'place', '--trade', 'cafe', '--has', 'photo', '--carry', 'photos', '--action', 'order', '--brief', 'Website for Fika Nord, a cafe and bakery in Hamburg-Ottensen. Pre-order a box of six buns for 21 euro.'];
+if (want('keep-deal')) {
+  const dir = fs.mkdtempSync(path.join(TMP, 'keep-'));
+  fs.mkdirSync(path.join(dir, '.taste-skill'));
+  const first = planIn(dir, FIKA);
+  assert.equal(typeof first.p.deal?.at, 'string', 'plan.json records when it was dealt');
+  assert.equal(first.p.deal.inputs.action, 'order', 'and from what');
+  const hist = fs.readFileSync(path.join(dir, '.taste-skill/history.json'), 'utf8');
+  const layoutHist = fs.readFileSync(path.join(dir, '.taste-skill/layout-history.json'), 'utf8');
+  for (let i = 0; i < 2; i++) {
+    const again = planIn(dir, FIKA);
+    assert.deepEqual(again.p, first.p, 'the same inputs keep the deal in plan.json');
+    assert.equal(printed(again.out), printed(first.out), 'and print the same PLAN');
+    assert.match(again.out, /holds the deal of .* \(seed [0-9a-f]+\) for these inputs: it is kept and printed again\. --redeal deals a new one\./);
+  }
+  assert.equal(fs.readFileSync(path.join(dir, '.taste-skill/history.json'), 'utf8'), hist, 'a kept deal adds nothing to the history');
+  assert.equal(fs.readFileSync(path.join(dir, '.taste-skill/layout-history.json'), 'utf8'), layoutHist, 'nor to the layout history');
+  const redeal = planIn(dir, [...FIKA, '--redeal']);
+  assert.notEqual(redeal.p.seed, first.p.seed, '--redeal deals a new one');
+  assert.match(redeal.out, /held the deal of .*; --redeal deals a new one, which replaces it\. Build this one\./);
+  const other = planIn(dir, FIKA.map((a) => a === 'order' ? 'visit' : a));
+  assert.notEqual(other.p.seed, redeal.p.seed, 'other inputs deal a new one');
+  assert.match(other.out, /other inputs \(--action\) deal a new one, which replaces it/);
+  ok('a second plan run with the same inputs keeps the deal and the history; --redeal or other inputs deal a new one and say so');
+}
+
 if (browser) {
   // the kit link first, alone (a non-recursive rmdir removes a junction, never what it points at), then the scratch
   try { fs.rmdirSync(path.join(TMP, 'assets')); } catch { try { fs.unlinkSync(path.join(TMP, 'assets')); } catch { /* gone */ } }

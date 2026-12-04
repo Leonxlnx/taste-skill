@@ -176,7 +176,7 @@ world within the limits of `expressive.md`, each naming its source.
    ```
 
    `--has` lists material available for this build, including verified stand-ins from the picture ladder (`art` is the client's own artwork in hand, named in the brief, never art you will draw); `--carry` is what the copy notes really hold (a price alone is no `figures`; use a meter only with several supplied prices). Pass `--subjects 3` only for three independent subjects that each need an exhibit. A single workflow gets one view. For a dated place reservation pass `--action booking --booking stay|table|class`, choosing the booked item. A service intro call uses `--action contact`; a store, download or app link `--action link` (never a form). Pass `--last-section form` when the page ends with its own form or booking panel.
-   It ends with a PLAN block and writes `.taste-skill/plan.json`. Keep the section file as input. Record the PLAN after the kind in your working plan and in the comment at the top of `<body>` when building.
+   It ends with a PLAN block and writes `.taste-skill/plan.json`; run again with the same inputs it keeps that deal and prints it again (`--redeal` deals a new one). Keep the section file as input. Record the PLAN after the kind in your working plan and in the comment at the top of `<body>` when building.
    A deal history shared across projects is opt-in (`--recent <file>`); nothing is written outside the project.
 
    - **Story:** the dealt shape and its beats; keep it, or deal again with `--story <id>` for the

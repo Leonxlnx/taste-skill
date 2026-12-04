@@ -15,7 +15,7 @@ Only a local page or dev server is checked, but headless Chrome then loads what 
 
 ## What the gate holds
 
-- `deal-drift` reads the 2.5.4 `.taste-skill/plan.json` first. Build the dealt frame and mount the listed moments and scene. One moment can be the whole deal. An explicit replacement goes on the moments line as `new-id (re-dealt for old-id)`. Pages with an older plan use their history and plan comment. Compositions are suggestions for content. A different density warns.
+- `deal-drift` reads the 2.5.4 `.taste-skill/plan.json` first and names it with the deal's time and seed. A second `start.mjs plan` with the same inputs keeps that deal; `--redeal` or other inputs replace it, so build the PLAN printed last. Build the dealt frame and mount the listed moments and scene. One moment can be the whole deal. An explicit replacement goes on the moments line as `new-id (re-dealt for old-id)`. Pages with an older plan use their history and plan comment. Compositions are suggestions for content. A different density warns.
 - `brief-ask` checks the target in each `- ask -> #id : outcome` line. A legacy `none: reason` line keeps its warning.
 - `ask-outcome` passes `works` and `needs-address`. A reserved `.example` destination names its missing address in `data-needs` and under “Client must supply”. A draft or missing material reports `preview: needs …` (WARN). A misleading action reports `pretends` (FAIL). A map search for the supplied district works with an area label. Door directions need the street.
 - `footer-thin` warns on a footer heading over fewer than three links. `heading-pair` warns when a section heading sits directly above a second heading-size line.
