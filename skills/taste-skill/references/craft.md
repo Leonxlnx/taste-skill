@@ -97,6 +97,21 @@ Pairs: `assets/craft/pairs/dark-hero.html`, `pricing.html`, `quote.html`, `proof
 - **A picture in every card.** Each feature card shows its own moment of the product on more than half of the card, in one palette and one light. One card is two to four times the others. An icon in a tinted square is not a picture.
 - **Stand-in with a subject.** Until a photograph arrives, its frame holds the subject drawn in two inks of the page, in the photograph's proportion and crop, with grain and one line naming the file. A grey box with a word is not a placeholder.
 
+## Photographs
+
+Pairs: `assets/craft/pairs/photo-hero.html`, `photo-set.html`, `photo-menu.html`, `photo-product.html`, `photo-project.html`, `photo-portraits.html`, `photo-fact.html`, `photo-grade.html`. A photograph is composed like a drawing: you decide what it shows, how large, and where the words go.
+
+- **One picture carries it.** The lead photograph fills its section edge to edge, or at least 60% of it, and is cut by the frame on two sides or more. A strip under 300 px tall, or a rounded box at 40% of the width beside the text, is a thumbnail. A product stands on its own surface at the section's full height.
+- **Crop for the subject.** Name the subject in three words, then set `object-position` (and a scale of 1.2 to 2 where the file allows) so it sits on a third and nothing of it is cut. Never leave the default centre. In a set, the same kind of thing has the same size in every frame.
+- **The quiet area.** Type goes where the picture has least detail: sky, a wall, a dark slope, an empty table. Break the lines so they end before the subject. If the crop has no such area, crop again or set the words beside the picture, on a ground of the picture's own darkest or lightest tone.
+- **Scrim only where needed.** No flat veil over a photograph. Where small text crosses a bright part, one gradient from 50 to 60% to nothing, 120 to 160 px deep, under that text alone. A label on the picture carries a soft shadow of its own instead.
+- **The phone crop.** Use `picture` with a source under 700 px: a frame of 3 to 4 or 4 to 5, the smaller file (the large one at 2x), its own position. Find the quiet areas again; a sentence that sat on the left slope may belong in the sky at 390. The subject must be free of text at both widths.
+- **One light across a set.** Put one grade on every photograph of a page (`tools/grade.mjs`; neutral-match or warm-film at 0.5 to 0.85, duotone for people), then set each picture's exposure in stops until whites and darkest tones agree side by side. Give the one that still differs the smallest frame, or drop it.
+- **Rhythm of sizes.** Three to six photographs get three sizes, about four, two and one in area, on one grid with one gutter of 12 to 16 px and shared outer lines: one height in several widths, or one large beside two stacked. Equal boxes are for goods to compare, nothing else.
+- **Detail beside the whole.** Next to the picture of the room, building or dish, set a second one three to four times closer: a joint, a handle, a crust. Lay it 60 to 120 px across the large picture's edge. Under it, the facts as a table on hairlines, not as a sentence.
+- **The picture proves a fact.** Put each photograph beside the statement it shows: the road beside the directions, the drink on its row of the menu, the vegetables beside the box's list. Write one or two of the facts onto the thing itself with a ring and a hairline. If the picture could be swapped for another with no change of text, it proves nothing.
+- **One series.** People are shown in one frame, one scale (the head, or the working hand, the same width and on one line in each), one ground tone and one grade, with the name on a shared baseline. Circles cropped at the centre of unrelated pictures are not a team. A library face never stands for the client's people; hands at work can, until the portraits arrive.
+
 ## A finish checklist
 
 Ask these of every visual in a 2x close-up.

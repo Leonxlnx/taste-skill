@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" data-radius="soft">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Craft pair: A project with a large picture, a detail and the facts</title>
+<!-- The kit's tokens. Everything else on this page is inline: the shell first, then the pair's own styles. -->
+<link rel="stylesheet" href="../../system.css">
+<style>
+/* ---- the page around a pair (the same in every pair file) ---- */
+body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
+.craft-page { max-width: 1360px; margin: 0 auto; padding: 40px 40px 96px; font-family: var(--font-text); }
+.craft-back, .craft-file { font-size: 14px; color: var(--p-muted, #4c4c4c); margin: 0 0 32px; }
+.craft-intro { max-width: 760px; margin-bottom: 72px; }
+.craft-intro h1 { font-size: 48px; line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 16px; }
+.craft-toc { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 24px; font-size: 14px; }
+.craft-pair { margin-bottom: 24px; }
+.craft-pair + .craft-file { margin-bottom: 96px; }
+.craft-head { max-width: 760px; margin-bottom: 28px; }
+.craft-head :is(h1, h2) { font-size: 32px; line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 8px; font-weight: 600; }
+.craft-head p { font-size: 16px; line-height: 1.5; color: var(--p-muted, #4c4c4c); margin: 0; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.pair[data-layout="stack"] { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+.pair figure { margin: 0; min-width: 0; }
+.pair .stage { position: relative; overflow: hidden; border-radius: 16px; }
+.pair .stage > svg { display: block; width: 100%; height: auto; }
+.pair figcaption { font-size: 14px; line-height: 1.45; color: var(--p-muted, #4c4c4c); margin-top: 12px; max-width: 60ch; }
+.pair figcaption b { color: var(--p-ink, #111); font-weight: 600; }
+.moves { margin-top: 36px; border-top: 1px solid color-mix(in oklab, var(--p-ink, #111) 12%, transparent); padding-top: 20px; }
+.moves h3 { font-size: 16px; font-weight: 600; margin: 0 0 14px; }
+.moves ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 32px; counter-reset: move; }
+.moves li { font-size: 14px; line-height: 1.5; color: var(--p-muted, #4c4c4c); counter-increment: move; }
+.moves li b { display: block; color: var(--p-ink, #111); font-weight: 600; }
+.moves li b::before { content: counter(move) ". "; font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) {
+  .craft-page { padding: 24px 16px 64px; }
+  .pair, .moves ol { grid-template-columns: minmax(0, 1fr); }
+  .craft-intro h1 { font-size: 34px; }
+}
+</style>
+<style>
+/* ---- this pair ---- */
+[data-pair="photo-project"] .stage { font-family: var(--font-text); }
+
+/* ---------- crude ---------- */
+[data-pair="photo-project"] .crude .stage { background: #d9d9d7; color: #1a1a1a; padding: 48px 56px; display: flex; gap: 32px; align-items: center; justify-content: center; }
+[data-pair="photo-project"] .pjx-pic { width: 340px; height: 227px; object-fit: cover; border-radius: 10px; }
+[data-pair="photo-project"] .pjx h3 { font-size: 16px; font-weight: 500; margin: 0 0 6px; }
+[data-pair="photo-project"] .pjx p { font-size: 12px; line-height: 1.5; color: #555; margin: 0 0 14px; max-width: 280px; }
+[data-pair="photo-project"] .pjx span { display: inline-block; font-size: 12px; background: #3d5a45; color: #fff; padding: 7px 12px; border-radius: 4px; }
+
+/* ---------- finished ---------- */
+[data-pair="photo-project"] .finished .stage {
+  --bg: #eeeeeb; --ink: #14171a; --muted: #5b6066; --line: rgb(20 23 26 / .14);
+  height: 760px; background: var(--bg); color: var(--ink);
+}
+/* ONE LIGHT ACROSS A SET: tools/grade.mjs --preset neutral-match --strength 0.5. The stair's warm wall and the blue sky meet in one cool daylight. */
+[data-pair="photo-project"] .ts-grade { --grade-exposure: 1; filter: brightness(var(--grade-exposure)) saturate(0.66) contrast(0.925); }
+/* ONE PICTURE CARRIES IT: 800 x 760, cut by the frame at the top, the right and the bottom */
+[data-pair="photo-project"] .pj-main { position: absolute; left: 480px; top: 0; width: 800px; height: 760px; margin: 0; overflow: hidden; }
+/* CROP FOR THE SUBJECT: the corner where the terraces meet sits on the right third; the sky is left as one calm field */
+[data-pair="photo-project"] .pj-main img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 58% 100%; }
+/* DETAIL BESIDE THE WHOLE: a second picture at four times the scale, a stair seen through one opening, laid across the large picture's edge */
+[data-pair="photo-project"] .pj-detail { position: absolute; left: 328px; top: 368px; width: 264px; margin: 0; z-index: 2; }
+[data-pair="photo-project"] .pj-detail div { height: 312px; overflow: hidden; box-shadow: 0 0 0 6px var(--bg), 0 18px 36px rgb(20 23 26 / .22); }
+[data-pair="photo-project"] .pj-detail img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transform: scale(1.5); transform-origin: 50% 35%; }
+[data-pair="photo-project"] .pj-detail figcaption { margin-top: 16px; font-size: 13px; line-height: 1.35; color: var(--muted); max-width: 136px; }
+[data-pair="photo-project"] .pj-copy { position: absolute; left: 56px; top: 56px; width: 368px; }
+[data-pair="photo-project"] .pj-copy small { display: block; font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+[data-pair="photo-project"] .pj-copy h3 { margin: 0 0 20px; font: 500 72px/.92 var(--font-display); letter-spacing: -0.045em; margin-left: -4px; }
+[data-pair="photo-project"] .pj-copy p { margin: 0; font-size: 15px; line-height: 1.5; max-width: 340px; }
+/* the facts: a table of two columns on hairlines, figures in tabular numerals */
+[data-pair="photo-project"] .pj-facts { position: absolute; left: 56px; top: 376px; width: 232px; margin: 0; font-size: 14px; }
+[data-pair="photo-project"] .pj-facts div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); }
+[data-pair="photo-project"] .pj-facts div:last-child { border-bottom: 1px solid var(--line); }
+[data-pair="photo-project"] .pj-facts dt { color: var(--muted); }
+[data-pair="photo-project"] .pj-facts dd { margin: 0; font-variant-numeric: tabular-nums; text-align: right; }
+
+@media (max-width: 900px) {
+  [data-pair="photo-project"] .crude .stage { flex-direction: column; align-items: flex-start; padding: 24px 16px; }
+  [data-pair="photo-project"] .pjx-pic { width: 100%; }
+  [data-pair="photo-project"] .finished .stage { height: auto; display: flex; flex-direction: column; padding-bottom: 28px; }
+  [data-pair="photo-project"] .pj-main, [data-pair="photo-project"] .pj-detail, [data-pair="photo-project"] .pj-copy, [data-pair="photo-project"] .pj-facts { position: relative; left: auto; top: auto; width: auto; }
+  /* THE PHONE CROP: the large picture 4 to 5 on the corner, the detail half as wide and still across its lower edge */
+  [data-pair="photo-project"] .pj-main { order: 1; height: auto; aspect-ratio: 4 / 5; }
+  [data-pair="photo-project"] .pj-main img { object-position: 66% 100%; }
+  [data-pair="photo-project"] .pj-detail { order: 2; width: 170px; margin: -110px 0 0 16px; }
+  [data-pair="photo-project"] .pj-detail div { height: 200px; }
+  [data-pair="photo-project"] .pj-copy { order: 3; padding: 0 16px; margin-top: 24px; }
+  [data-pair="photo-project"] .pj-copy h3 { font-size: 48px; }
+  [data-pair="photo-project"] .pj-detail figcaption { position: absolute; left: 186px; bottom: 0; width: 140px; }
+  [data-pair="photo-project"] .pj-facts { order: 4; margin: 24px 16px 0; }
+}
+</style>
+</head>
+<body>
+<main class="craft-page">
+  <p class="craft-back"><a href="../index.html">All pairs</a> · moves named as in <a href="../../../references/craft.md">references/craft.md</a></p>
+<article class="craft-pair" data-pair="photo-project" id="photo-project">
+  <header class="craft-head">
+    <h1>A project with a large picture, a detail and the facts</h1>
+    <p>An architecture studio shows one finished building. The crude version sets a small rounded photograph beside two lines of text in a grey band. The finished version gives the building a picture that leaves the frame on three sides, lays a detail at another scale across its edge, and sets the facts as a table.</p>
+  </header>
+  <div class="pair" data-layout="stack">
+    <figure class="crude">
+      <div class="stage">
+<img class="pjx-pic" src="../../layout/img/photo-1081.jpg" width="2400" height="1611" alt="Stepped white building, shown small">
+<div class="pjx"><h3>Terrace House</h3><p>Forty-two flats on the harbour in Aarhus, finished in 2024, with 5,400 square metres and a terrace for every flat.</p><span>See the project</span></div>
+      </div>
+      <figcaption><b>As built.</b> The room section of a guesthouse test page and the project rows of a studio test page (round 6), rebuilt at their sizes with this project's content: a photograph of 340 px with rounded corners in a grey band, a 16 px title and the facts as one sentence.</figcaption>
+    </figure>
+    <figure class="finished">
+      <div class="stage">
+<!-- the whole: the building, larger than its frame -->
+<figure class="pj-main"><img class="ts-grade" src="../../layout/img/photo-1081.jpg" width="2400" height="1611" alt="Stepped white building corner rising into a pale sky"></figure>
+
+<div class="pj-copy">
+  <small>Housing · Aarhus harbour</small>
+  <h3>Terrace<br>House</h3>
+  <p>Forty-two flats stepped back floor by floor, so every one has a terrace in the afternoon sun and nobody looks onto a neighbour.</p>
+</div>
+
+<!-- the facts -->
+<dl class="pj-facts">
+  <div><dt>Finished</dt><dd>2024</dd></div>
+  <div><dt>Flats</dt><dd>42</dd></div>
+  <div><dt>Floor area</dt><dd>5,400 m²</dd></div>
+  <div><dt>Terraces</dt><dd>42, 11 to 30 m²</dd></div>
+  <div><dt>Our part</dt><dd>Design to handover</dd></div>
+</dl>
+
+<!-- the detail: another scale, across the edge of the whole -->
+<figure class="pj-detail">
+  <div><img class="ts-grade" style="--grade-exposure: .98" src="../../layout/img/photo-954.jpg" width="1280" height="842" alt="A staircase seen through a narrow opening in a white wall"></div>
+  <figcaption>Stair core, seen from the lobby</figcaption>
+</figure>
+      </div>
+      <figcaption><b>Finished.</b> The same content, composed with the moves below. Photographs, adapted (one colour grade): Julien Moreau and one more author, Unsplash License.</figcaption>
+    </figure>
+  </div>
+  <section class="moves" aria-label="The moves that made the difference">
+    <h3>The moves that made the difference</h3>
+    <ol>
+<li><b>One picture carries it</b> The building is 800 by 760 px and leaves the frame at the top, the right and the bottom. In the crude half it is 340 px wide with rounded corners in a grey band.</li>
+<li><b>Detail beside the whole</b> A second picture at about four times the scale: one opening and the stair behind it, 264 by 312 px. The whole says what was built; the detail says how it is made.</li>
+<li><b>Crop for the subject</b> The corner where the terraces meet sits on the right third of the large picture, and the sky stays one calm field above the facts.</li>
+<li><b>One light across a set</b> One grade (neutral-match at 0.5) on both. The stair's warm wall and the building's blue sky come from two cameras and now share a cool daylight.</li>
+<li><b>Break the grid</b> The detail lies 112 px across the large picture's edge on a 6 px border of the ground, with one wide shadow. Nothing else overlaps.</li>
+<li><b>Hairlines</b> The facts are five rows on lines of the ink at 14%, names left, figures right in tabular numerals. In the crude half they are one sentence.</li>
+    </ol>
+  </section>
+</article>
+</main>
+</body>
+</html>

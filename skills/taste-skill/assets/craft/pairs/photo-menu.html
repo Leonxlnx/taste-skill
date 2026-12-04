@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en" data-radius="soft">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Craft pair: A menu where the pictures prove the items</title>
+<!-- The kit's tokens. Everything else on this page is inline: the shell first, then the pair's own styles. -->
+<link rel="stylesheet" href="../../system.css">
+<style>
+/* ---- the page around a pair (the same in every pair file) ---- */
+body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
+.craft-page { max-width: 1360px; margin: 0 auto; padding: 40px 40px 96px; font-family: var(--font-text); }
+.craft-back, .craft-file { font-size: 14px; color: var(--p-muted, #4c4c4c); margin: 0 0 32px; }
+.craft-intro { max-width: 760px; margin-bottom: 72px; }
+.craft-intro h1 { font-size: 48px; line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 16px; }
+.craft-toc { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 24px; font-size: 14px; }
+.craft-pair { margin-bottom: 24px; }
+.craft-pair + .craft-file { margin-bottom: 96px; }
+.craft-head { max-width: 760px; margin-bottom: 28px; }
+.craft-head :is(h1, h2) { font-size: 32px; line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 8px; font-weight: 600; }
+.craft-head p { font-size: 16px; line-height: 1.5; color: var(--p-muted, #4c4c4c); margin: 0; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.pair[data-layout="stack"] { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+.pair figure { margin: 0; min-width: 0; }
+.pair .stage { position: relative; overflow: hidden; border-radius: 16px; }
+.pair .stage > svg { display: block; width: 100%; height: auto; }
+.pair figcaption { font-size: 14px; line-height: 1.45; color: var(--p-muted, #4c4c4c); margin-top: 12px; max-width: 60ch; }
+.pair figcaption b { color: var(--p-ink, #111); font-weight: 600; }
+.moves { margin-top: 36px; border-top: 1px solid color-mix(in oklab, var(--p-ink, #111) 12%, transparent); padding-top: 20px; }
+.moves h3 { font-size: 16px; font-weight: 600; margin: 0 0 14px; }
+.moves ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 32px; counter-reset: move; }
+.moves li { font-size: 14px; line-height: 1.5; color: var(--p-muted, #4c4c4c); counter-increment: move; }
+.moves li b { display: block; color: var(--p-ink, #111); font-weight: 600; }
+.moves li b::before { content: counter(move) ". "; font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) {
+  .craft-page { padding: 24px 16px 64px; }
+  .pair, .moves ol { grid-template-columns: minmax(0, 1fr); }
+  .craft-intro h1 { font-size: 34px; }
+}
+</style>
+<style>
+/* ---- this pair ---- */
+[data-pair="photo-menu"] .stage { font-family: var(--font-text); }
+
+/* ---------- crude ---------- */
+[data-pair="photo-menu"] .crude .stage { background: #2b2a27; color: #e9e5dc; padding: 36px 40px 40px; display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px; align-items: start; }
+[data-pair="photo-menu"] .pmx h3 { font-size: 20px; font-weight: 500; margin: 0 0 4px; }
+[data-pair="photo-menu"] .pmx > p { font-size: 11px; color: #a39e93; margin: 0 0 18px; }
+[data-pair="photo-menu"] .pmx ul { list-style: none; margin: 0; padding: 0; }
+[data-pair="photo-menu"] .pmx li { display: flex; justify-content: space-between; gap: 16px; font-size: 12px; padding: 9px 0; border-bottom: 1px solid #4a4843; }
+[data-pair="photo-menu"] .pmx li span { color: #a39e93; }
+[data-pair="photo-menu"] .pmx-pic { display: block; width: 100%; height: 230px; object-fit: cover; border-radius: 10px; }
+
+/* ---------- finished ---------- */
+[data-pair="photo-menu"] .finished .stage {
+  --bg: #f4efe6; --paper: #f4efe6; --ink: #231d18; --muted: #6d6358; --line: rgb(35 29 24 / .14); --accent: #a4532a;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  height: 784px; background: var(--paper); color: var(--ink);
+}
+/* ONE LIGHT ACROSS A SET: tools/grade.mjs --preset warm-film --strength 0.8, exposure per picture */
+[data-pair="photo-menu"] .ts-grade { --grade-exposure: 1; filter: brightness(var(--grade-exposure)) saturate(0.76) sepia(0.232) contrast(0.952); }
+/* the lead: the drink the house is known for, 400 x 612, the cup on the lower third */
+[data-pair="photo-menu"] .pm-lead { position: absolute; left: 56px; top: 56px; width: 400px; margin: 0; }
+[data-pair="photo-menu"] .pm-lead img { display: block; width: 400px; height: 612px; object-fit: cover; object-position: 50% 92%; border-radius: 4px; }
+[data-pair="photo-menu"] .pm-lead figcaption { display: flex; justify-content: space-between; align-items: baseline; margin-top: 14px; max-width: none; }
+[data-pair="photo-menu"] .pm-lead b { font: 400 26px/1.1 var(--font-display); letter-spacing: -0.015em; color: var(--ink); }
+[data-pair="photo-menu"] .pm-lead span { font-size: 14px; color: var(--muted); display: block; margin-top: 4px; }
+[data-pair="photo-menu"] .pm-lead i, [data-pair="photo-menu"] .pm-row i { font: 400 26px/1 var(--font-display); font-style: normal; font-variant-numeric: tabular-nums; color: var(--ink); }
+/* the list */
+[data-pair="photo-menu"] .pm-list { position: absolute; left: 520px; right: 56px; top: 56px; }
+[data-pair="photo-menu"] .pm-top { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 16px; }
+[data-pair="photo-menu"] .pm-list h3 { margin: 0; font: 400 56px/.9 var(--font-display); letter-spacing: -0.03em; }
+[data-pair="photo-menu"] .pm-top p { margin: 0; font-size: 15px; color: var(--muted); }
+/* THE PICTURE PROVES A FACT: a pictured drink is a row of the list. The crop sits on the row, the name beside it. */
+[data-pair="photo-menu"] .pm-row { display: grid; grid-template-columns: 208px minmax(0, 1fr) auto; column-gap: 28px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+/* CROP FOR THE SUBJECT: three crops of 208 x 156, each scaled and placed so the cup's rim is about 140 px wide */
+[data-pair="photo-menu"] .pm-row figure { margin: 0; width: 208px; height: 156px; overflow: hidden; border-radius: 4px; }
+[data-pair="photo-menu"] .pm-row img { display: block; width: 100%; height: 100%; object-fit: cover; }
+[data-pair="photo-menu"] .pm-row b { display: block; font: 400 30px/1.1 var(--font-display); letter-spacing: -0.015em; }
+[data-pair="photo-menu"] .pm-row span { display: block; margin-top: 6px; font-size: 15px; line-height: 1.45; color: var(--muted); max-width: 340px; }
+/* the rest of the list has no picture and does not pretend to: plain rows in two columns */
+[data-pair="photo-menu"] .pm-rest { list-style: none; margin: 0; padding: 14px 0 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; }
+[data-pair="photo-menu"] .pm-rest li { display: flex; align-items: baseline; gap: 8px; font-size: 15px; padding: 7px 0; }
+[data-pair="photo-menu"] .pm-rest li::after { content: ""; order: 1; flex: 1; border-bottom: 1px dotted rgb(35 29 24 / .35); transform: translateY(-3px); }
+[data-pair="photo-menu"] .pm-rest li em { order: 2; font-style: normal; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 900px) {
+  [data-pair="photo-menu"] .crude .stage { grid-template-columns: minmax(0, 1fr); padding: 24px 16px; }
+  [data-pair="photo-menu"] .finished .stage { height: auto; padding: 20px 16px 24px; }
+  [data-pair="photo-menu"] .pm-lead, [data-pair="photo-menu"] .pm-list { position: static; width: auto; }
+  [data-pair="photo-menu"] .pm-lead img { width: 100%; height: auto; aspect-ratio: 4 / 5; }
+  [data-pair="photo-menu"] .pm-list { margin-top: 28px; }
+  [data-pair="photo-menu"] .pm-list h3 { font-size: 40px; }
+  [data-pair="photo-menu"] .pm-top p { font-size: 13px; }
+  [data-pair="photo-menu"] .pm-row i { font-size: 20px; }
+  [data-pair="photo-menu"] .pm-row { grid-template-columns: 104px minmax(0, 1fr) auto; column-gap: 14px; }
+  [data-pair="photo-menu"] .pm-row figure { width: 104px; height: 104px; }
+  [data-pair="photo-menu"] .pm-row b, [data-pair="photo-menu"] .pm-lead b { font-size: 21px; }
+  [data-pair="photo-menu"] .pm-row span { font-size: 13px; }
+  [data-pair="photo-menu"] .pm-rest { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<main class="craft-page">
+  <p class="craft-back"><a href="../index.html">All pairs</a> · moves named as in <a href="../../../references/craft.md">references/craft.md</a></p>
+<article class="craft-pair" data-pair="photo-menu" id="photo-menu">
+  <header class="craft-head">
+    <h1>A menu where the pictures prove the items</h1>
+    <p>A café's coffee list. The crude version sets the list as small text rows beside one photograph of beans that shows none of the drinks. The finished version gives each pictured drink its own crop on its own row, at one scale and in one grade, with the name and the price beside it.</p>
+  </header>
+  <div class="pair" data-layout="stack">
+    <figure class="crude">
+      <div class="stage">
+<div class="pmx">
+  <h3>The coffee list and prices</h3>
+  <p>All drinks are made with our house espresso. Prices in euro.</p>
+  <ul>
+    <li>Cappuccino with cinnamon <span>4.20</span></li>
+    <li>Flat white <span>3.90</span></li>
+    <li>Filter, brewed by the cup <span>4.50</span></li>
+    <li>Latte <span>4.40</span></li>
+    <li>Espresso <span>2.60</span></li>
+    <li>Cortado <span>3.20</span></li>
+    <li>Croissant <span>2.80</span></li>
+  </ul>
+</div>
+<img class="pmx-pic" src="../../layout/img/photo-beans-hand.jpg" width="2000" height="908" alt="A heap of coffee beans on a white table">
+      </div>
+      <figcaption><b>As built.</b> The wine list of a bar test page (round 3) with a library photograph beside it, rebuilt at its sizes with this café's content: 12 px rows on a dark band, the price at the far end of a 700 px row, and a picture that would fit any coffee page.</figcaption>
+    </figure>
+    <figure class="finished">
+      <div class="stage">
+<!-- the lead item, with its name and price directly under it -->
+<figure class="pm-lead">
+  <img class="ts-grade" style="--grade-exposure: .97" src="../../layout/img/photo-c166.jpg" width="1280" height="1920" alt="Cappuccino dusted with cinnamon, a croissant behind it">
+  <figcaption><div><b>Cappuccino with cinnamon</b><span>and the croissant behind it, 2.80</span></div><i>4.20</i></figcaption>
+</figure>
+
+<div class="pm-list">
+  <div class="pm-top"><h3>Coffee</h3><p>All day. Oat milk costs nothing extra.</p></div>
+
+  <!-- three pictured rows: the crop, the name, the price -->
+  <div class="pm-row">
+    <figure><img class="ts-grade" style="--grade-exposure: 1.19; object-position: 62% 50%;" src="../../layout/img/photo-c8.jpg" width="1920" height="1277" alt="Milk poured into a flat white"></figure>
+    <div><b>Flat white</b><span>A double shot under a thin layer of milk, poured at the counter.</span></div><i>3.90</i>
+  </div>
+  <div class="pm-row">
+    <figure><img class="ts-grade" style="--grade-exposure: .93; object-position: 52% 50%; transform: scale(1.9); transform-origin: 53% 44%;" src="../../layout/img/photo-c96.jpg" width="1920" height="1278" alt="A pour-over dripper filled from a copper kettle"></figure>
+    <div><b>Filter, by the cup</b><span>Fifteen grams, 250 millilitres, three minutes. This week from Huila.</span></div><i>4.50</i>
+  </div>
+  <div class="pm-row">
+    <figure><img class="ts-grade" style="--grade-exposure: 1.07; object-position: 12% 50%;" src="../../layout/img/photo-c7.jpg" width="1920" height="1080" alt="A latte with a rosetta in a white cup"></figure>
+    <div><b>Latte</b><span>The same shot in a larger cup, with a rosetta if the morning allows.</span></div><i>4.40</i>
+  </div>
+
+  <ul class="pm-rest">
+    <li>Espresso <em>2.60</em></li><li>Cortado <em>3.20</em></li>
+    <li>Americano <em>3.20</em></li><li>Cardamom bun <em>3.40</em></li>
+  </ul>
+</div>
+      </div>
+      <figcaption><b>Finished.</b> The same content, composed with the moves below. Photographs, adapted (one colour grade): Kim Sanso, Drew Coffman and two unnamed authors, all CC0, Wikimedia Commons.</figcaption>
+    </figure>
+  </div>
+  <section class="moves" aria-label="The moves that made the difference">
+    <h3>The moves that made the difference</h3>
+    <ol>
+<li><b>The picture proves a fact</b> Every picture is on the row of the drink it shows, with the name and the price beside it. The crude half has one photograph of beans that would fit any coffee page and proves no item.</li>
+<li><b>Crop for the subject</b> Three crops of 208 by 156 px, each scaled and placed so the cup fills about two thirds of its width. The filter is a 1.9 times enlargement of the dripper alone.</li>
+<li><b>One light across a set</b> One grade on all four pictures, exposure set for each. Without it the slate under the latte is blue and the pour is a stop darker than the rest.</li>
+<li><b>Rhythm of sizes</b> One picture at 400 by 592 px for the drink the house is known for, three at 208 by 156 px: seven and a half to one in area. Rows without a picture stay plain text.</li>
+<li><b>Scale contrast</b> The heading at 56 px, names at 30 px, text at 15 px. The crude list is 12 px throughout.</li>
+<li><b>Hairlines</b> Rows are divided by the ink at 14%, prices sit in tabular figures on one right edge, and the plain rows carry dotted leaders.</li>
+    </ol>
+  </section>
+</article>
+</main>
+</body>
+</html>

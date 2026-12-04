@@ -763,13 +763,481 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
 [data-pair="photo-stand-in"] .finished .ps-det .ps-frame { box-shadow: 0 0 0 8px var(--bg), 0 26px 44px -16px rgb(50 49 43 / .55); }
 [data-pair="photo-stand-in"] .finished .ps-det figcaption { margin: 16px 0 0 0; }
 </style>
+<style data-part="photographs">
+/* ---- photo-hero ---- */
+[data-pair="photo-hero"] .stage { font-family: var(--font-text); }
+
+/* ---------- crude ---------- */
+[data-pair="photo-hero"] .crude .stage { background: #fff; color: #1a1a1a; height: 500px; }
+[data-pair="photo-hero"] .phx-nav { display: flex; justify-content: space-between; align-items: center; height: 44px; padding: 0 32px; font-size: 12px; color: #555; }
+[data-pair="photo-hero"] .phx-nav b { color: #1a1a1a; }
+[data-pair="photo-hero"] .phx-nav i { font-style: normal; background: #1456a8; color: #fff; padding: 6px 12px; border-radius: 4px; }
+[data-pair="photo-hero"] .phx-strip { display: block; width: 100%; height: 200px; object-fit: cover; }
+[data-pair="photo-hero"] .phx-copy { padding: 28px 32px; }
+[data-pair="photo-hero"] .phx-copy h3 { font-size: 44px; line-height: 1.1; margin: 0 0 8px; font-weight: 500; letter-spacing: -0.02em; }
+[data-pair="photo-hero"] .phx-copy h4 { font-size: 20px; margin: 0 0 10px; font-weight: 500; }
+[data-pair="photo-hero"] .phx-copy p { font-size: 12px; line-height: 1.5; margin: 0 0 16px; color: #555; max-width: 300px; }
+[data-pair="photo-hero"] .phx-copy span { display: inline-block; font-size: 12px; background: #1456a8; color: #fff; padding: 8px 14px; border-radius: 4px; }
+
+/* ---------- finished ---------- */
+[data-pair="photo-hero"] .finished .stage {
+  --paper: #f3efe6; --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  height: 720px; background: #1b1512; color: var(--paper);
+}
+/* ONE PICTURE CARRIES IT: the photograph is the section, edge to edge. Nothing sits beside it. */
+[data-pair="photo-hero"] .ph-pic, [data-pair="photo-hero"] .ph-pic img { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* CROP FOR THE SUBJECT: the subject is the water between the two slopes. The 16 to 9 frame keeps the photograph's
+   full height and trims a twelfth of its width, so both slopes, the water and the cloud above it all stay. */
+[data-pair="photo-hero"] .ph-pic img { object-fit: cover; object-position: 50% 50%; }
+/* SCRIM ONLY WHERE NEEDED: 150 px under the navigation, where white text crosses bright cloud. The headline needs none. */
+[data-pair="photo-hero"] .ph-pic::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 150px; background: linear-gradient(180deg, rgb(16 12 10 / .5), rgb(16 12 10 / 0)); }
+[data-pair="photo-hero"] .ph-nav { position: absolute; left: 56px; right: 56px; top: 34px; display: flex; align-items: center; gap: 36px; font-size: 15px; z-index: 2; }
+[data-pair="photo-hero"] .ph-nav b { font: 400 26px/1 var(--font-display); letter-spacing: -0.01em; margin-right: auto; }
+[data-pair="photo-hero"] .ph-nav u { display: none; text-decoration: none; font-size: 15px; }
+[data-pair="photo-hero"] .ph-nav i { font-style: normal; height: 40px; padding: 0 20px; border-radius: 20px; display: inline-flex; align-items: center; background: var(--paper); color: #1b1512; font-weight: 600; }
+/* THE QUIET AREA: the near slope on the left is dark and has no detail. The sentence sits on it, 96 px in paper white. */
+[data-pair="photo-hero"] .ph-line { position: absolute; left: 56px; bottom: 152px; margin: 0; z-index: 2; font: 400 84px/.94 var(--font-display); letter-spacing: -0.035em; text-indent: -4px; }
+[data-pair="photo-hero"] .ph-line span { display: block; white-space: nowrap; }
+[data-pair="photo-hero"] .ph-line em { font-style: italic; }
+[data-pair="photo-hero"] .ph-copy { position: absolute; left: 56px; bottom: 56px; z-index: 2; display: flex; align-items: center; gap: 28px; }
+[data-pair="photo-hero"] .ph-copy p { margin: 0; width: 330px; font-size: 16px; line-height: 1.45; color: rgb(243 239 230 / .86); }
+[data-pair="photo-hero"] .ph-btn { height: 48px; padding: 0 24px; border-radius: 24px; display: inline-flex; align-items: center; background: var(--paper); color: #1b1512; font-size: 15px; font-weight: 600; white-space: nowrap; }
+/* the facts of the stay on the far slope, on hairlines in the paper white */
+[data-pair="photo-hero"] .ph-facts { position: absolute; right: 56px; bottom: 56px; z-index: 2; margin: 0; display: grid; grid-template-columns: repeat(3, auto); font-size: 14px; color: rgb(243 239 230 / .8); }
+[data-pair="photo-hero"] .ph-facts div { padding: 0 22px; border-left: 1px solid rgb(243 239 230 / .28); }
+[data-pair="photo-hero"] .ph-facts div:last-child { padding-right: 0; }
+[data-pair="photo-hero"] .ph-facts dt { font: 400 26px/1.1 var(--font-display); color: var(--paper); margin-bottom: 4px; }
+[data-pair="photo-hero"] .ph-facts dd { margin: 0; }
+
+/* THE PHONE CROP: under 700 px the frame is 3 to 4, the source is the 1200 px file, and the position moves to keep
+   the water in view. There the quiet areas are the sky and the valley floor: the sentence moves up into the sky on a
+   longer scrim, the paragraph and the button stay on the floor, and the water lies free between them. */
+@media (max-width: 700px) {
+  [data-pair="photo-hero"] .finished .stage { height: auto; aspect-ratio: 3 / 4; }
+  [data-pair="photo-hero"] .ph-pic img { object-position: 36% 50%; }
+  [data-pair="photo-hero"] .ph-pic::after { height: 46%; background: linear-gradient(180deg, rgb(16 12 10 / .56), rgb(16 12 10 / .3) 62%, rgb(16 12 10 / 0)); }
+  [data-pair="photo-hero"] .ph-nav { left: 20px; right: 20px; top: 18px; gap: 0; }
+  [data-pair="photo-hero"] .ph-nav span { display: none; }
+  [data-pair="photo-hero"] .ph-nav b { font-size: 22px; }
+  [data-pair="photo-hero"] .ph-nav i { display: none; }
+  [data-pair="photo-hero"] .ph-nav u { display: block; }
+  [data-pair="photo-hero"] .ph-line { left: 20px; top: 76px; bottom: auto; font-size: 44px; text-indent: -2px; }
+  [data-pair="photo-hero"] .ph-copy { left: 20px; right: 20px; bottom: 22px; gap: 14px; }
+  [data-pair="photo-hero"] .ph-copy p { width: auto; font-size: 14px; }
+  [data-pair="photo-hero"] .ph-btn { height: 42px; padding: 0 18px; font-size: 14px; }
+  [data-pair="photo-hero"] .ph-facts { display: none; }
+  [data-pair="photo-hero"] .crude .stage { height: 420px; }
+  [data-pair="photo-hero"] .phx-nav span { display: none; }
+  [data-pair="photo-hero"] .phx-copy h3 { font-size: 32px; }
+}
+
+/* ---- photo-set ---- */
+[data-pair="photo-set"] .stage { font-family: var(--font-text); }
+
+/* ---------- crude ---------- */
+[data-pair="photo-set"] .crude .stage { background: #fff; color: #1a1a1a; padding: 40px 32px 44px; }
+[data-pair="photo-set"] .psx h3 { font-size: 26px; font-weight: 500; margin: 0 0 20px; }
+[data-pair="photo-set"] .psx ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+[data-pair="photo-set"] .psx img { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; border-radius: 8px; }
+[data-pair="photo-set"] .psx li { font-size: 11px; color: #666; }
+[data-pair="photo-set"] .psx li span { display: block; margin-top: 8px; }
+
+/* ---------- finished ---------- */
+[data-pair="photo-set"] .finished .stage {
+  --bg: #efe9df; --paper: #efe9df; --ink: #221c17; --muted: #6b6157; --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  height: 772px; background: var(--paper); color: var(--ink);
+}
+/* ONE LIGHT ACROSS A SET: one grade for all five, from tools/grade.mjs (--preset warm-film --strength 0.8).
+   Each picture keeps its own exposure in stops: the dark pour is lifted, the pale table brought down. */
+[data-pair="photo-set"] .ts-grade { --grade-exposure: 1; filter: brightness(var(--grade-exposure)) saturate(0.76) sepia(0.232) contrast(0.952); }
+[data-pair="photo-set"] .ps-pic { position: absolute; margin: 0; overflow: hidden; border-radius: 4px; background: #d9d0c2; }
+[data-pair="photo-set"] .ps-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* RHYTHM OF SIZES: 440 x 716, 372 x 396, 372 x 248, 308 x 206: about 5 to 2.3 to 1.5 to 1 in area.
+   Three columns share two gutters of 16 px; the right column and the small picture end on one line at 716. */
+[data-pair="photo-set"] .ps-a { left: 396px; top: 0; width: 440px; height: 716px; border-radius: 0 0 4px 4px; }   /* the large one leaves the frame at the top */
+[data-pair="photo-set"] .ps-b { left: 852px; top: 56px; width: 372px; height: 248px; }
+[data-pair="photo-set"] .ps-c { left: 852px; top: 320px; width: 372px; height: 396px; }
+[data-pair="photo-set"] .ps-d { left: 56px; top: 304px; width: 308px; height: 206px; }
+/* CROP FOR THE SUBJECT: each crop is placed on its cup, not on the picture's centre */
+[data-pair="photo-set"] .ps-a img { object-position: 50% 100%; }
+[data-pair="photo-set"] .ps-b img { object-position: 60% 40%; }
+[data-pair="photo-set"] .ps-c img { object-position: 46% 50%; transform: scale(1.18); transform-origin: 48% 45%; }
+[data-pair="photo-set"] .ps-d img { object-position: 20% 50%; }
+[data-pair="photo-set"] .ps-copy { position: absolute; left: 56px; top: 60px; width: 316px; }
+[data-pair="photo-set"] .ps-copy h3 { margin: 0 0 14px; font: 400 40px/1.04 var(--font-display); letter-spacing: -0.025em; }
+[data-pair="photo-set"] .ps-copy p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--muted); }
+/* the cut-out: a photograph on white, multiplied onto the paper, so the beans lie on the page and the arm leaves the frame */
+[data-pair="photo-set"] .ps-e { position: absolute; left: 0; bottom: 0; width: 380px; height: 246px; overflow: hidden; margin: 0; }
+[data-pair="photo-set"] .ps-e img { position: absolute; max-width: none; width: 800px; height: auto; left: -326px; bottom: 0; mix-blend-mode: multiply; }
+[data-pair="photo-set"] .ps-cap { position: absolute; font-size: 13px; color: var(--muted); margin: 0; }
+[data-pair="photo-set"] .ps-cap b { color: var(--ink); font-weight: 600; }
+
+@media (max-width: 900px) {
+  [data-pair="photo-set"] .psx ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* the phone keeps the rhythm: the large one full width, two halves, then the small one beside the cut-out */
+  [data-pair="photo-set"] .finished .stage { height: auto; padding: 24px 16px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  [data-pair="photo-set"] .ps-pic, [data-pair="photo-set"] .ps-copy, [data-pair="photo-set"] .ps-e { position: relative; left: auto; top: auto; bottom: auto; width: auto; height: auto; }
+  [data-pair="photo-set"] .ps-copy { grid-column: 1 / -1; margin-bottom: 10px; }
+  [data-pair="photo-set"] .ps-copy h3 { font-size: 32px; }
+  [data-pair="photo-set"] .ps-a { grid-column: 1 / -1; aspect-ratio: 4 / 5; border-radius: 4px; }
+  [data-pair="photo-set"] .ps-b, [data-pair="photo-set"] .ps-c { aspect-ratio: 4 / 5; }
+  [data-pair="photo-set"] .ps-d { aspect-ratio: 4 / 3; align-self: start; margin-top: 6px; }
+  [data-pair="photo-set"] .ps-e { height: 190px; margin: 0 -16px 0 0; }
+  [data-pair="photo-set"] .ps-e img { width: 520px; left: -262px; }
+  [data-pair="photo-set"] .ps-cap { display: none; }
+}
+
+/* ---- photo-menu ---- */
+[data-pair="photo-menu"] .stage { font-family: var(--font-text); }
+
+/* ---------- crude ---------- */
+[data-pair="photo-menu"] .crude .stage { background: #2b2a27; color: #e9e5dc; padding: 36px 40px 40px; display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px; align-items: start; }
+[data-pair="photo-menu"] .pmx h3 { font-size: 20px; font-weight: 500; margin: 0 0 4px; }
+[data-pair="photo-menu"] .pmx > p { font-size: 11px; color: #a39e93; margin: 0 0 18px; }
+[data-pair="photo-menu"] .pmx ul { list-style: none; margin: 0; padding: 0; }
+[data-pair="photo-menu"] .pmx li { display: flex; justify-content: space-between; gap: 16px; font-size: 12px; padding: 9px 0; border-bottom: 1px solid #4a4843; }
+[data-pair="photo-menu"] .pmx li span { color: #a39e93; }
+[data-pair="photo-menu"] .pmx-pic { display: block; width: 100%; height: 230px; object-fit: cover; border-radius: 10px; }
+
+/* ---------- finished ---------- */
+[data-pair="photo-menu"] .finished .stage {
+  --bg: #f4efe6; --paper: #f4efe6; --ink: #231d18; --muted: #6d6358; --line: rgb(35 29 24 / .14); --accent: #a4532a;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  height: 784px; background: var(--paper); color: var(--ink);
+}
+/* ONE LIGHT ACROSS A SET: tools/grade.mjs --preset warm-film --strength 0.8, exposure per picture */
+[data-pair="photo-menu"] .ts-grade { --grade-exposure: 1; filter: brightness(var(--grade-exposure)) saturate(0.76) sepia(0.232) contrast(0.952); }
+/* the lead: the drink the house is known for, 400 x 612, the cup on the lower third */
+[data-pair="photo-menu"] .pm-lead { position: absolute; left: 56px; top: 56px; width: 400px; margin: 0; }
+[data-pair="photo-menu"] .pm-lead img { display: block; width: 400px; height: 612px; object-fit: cover; object-position: 50% 92%; border-radius: 4px; }
+[data-pair="photo-menu"] .pm-lead figcaption { display: flex; justify-content: space-between; align-items: baseline; margin-top: 14px; max-width: none; }
+[data-pair="photo-menu"] .pm-lead b { font: 400 26px/1.1 var(--font-display); letter-spacing: -0.015em; color: var(--ink); }
+[data-pair="photo-menu"] .pm-lead span { font-size: 14px; color: var(--muted); display: block; margin-top: 4px; }
+[data-pair="photo-menu"] .pm-lead i, [data-pair="photo-menu"] .pm-row i { font: 400 26px/1 var(--font-display); font-style: normal; font-variant-numeric: tabular-nums; color: var(--ink); }
+/* the list */
+[data-pair="photo-menu"] .pm-list { position: absolute; left: 520px; right: 56px; top: 56px; }
+[data-pair="photo-menu"] .pm-top { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 16px; }
+[data-pair="photo-menu"] .pm-list h3 { margin: 0; font: 400 56px/.9 var(--font-display); letter-spacing: -0.03em; }
+[data-pair="photo-menu"] .pm-top p { margin: 0; font-size: 15px; color: var(--muted); }
+/* THE PICTURE PROVES A FACT: a pictured drink is a row of the list. The crop sits on the row, the name beside it. */
+[data-pair="photo-menu"] .pm-row { display: grid; grid-template-columns: 208px minmax(0, 1fr) auto; column-gap: 28px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+/* CROP FOR THE SUBJECT: three crops of 208 x 156, each scaled and placed so the cup's rim is about 140 px wide */
+[data-pair="photo-menu"] .pm-row figure { margin: 0; width: 208px; height: 156px; overflow: hidden; border-radius: 4px; }
+[data-pair="photo-menu"] .pm-row img { display: block; width: 100%; height: 100%; object-fit: cover; }
+[data-pair="photo-menu"] .pm-row b { display: block; font: 400 30px/1.1 var(--font-display); letter-spacing: -0.015em; }
+[data-pair="photo-menu"] .pm-row span { display: block; margin-top: 6px; font-size: 15px; line-height: 1.45; color: var(--muted); max-width: 340px; }
+/* the rest of the list has no picture and does not pretend to: plain rows in two columns */
+[data-pair="photo-menu"] .pm-rest { list-style: none; margin: 0; padding: 14px 0 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; }
+[data-pair="photo-menu"] .pm-rest li { display: flex; align-items: baseline; gap: 8px; font-size: 15px; padding: 7px 0; }
+[data-pair="photo-menu"] .pm-rest li::after { content: ""; order: 1; flex: 1; border-bottom: 1px dotted rgb(35 29 24 / .35); transform: translateY(-3px); }
+[data-pair="photo-menu"] .pm-rest li em { order: 2; font-style: normal; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 900px) {
+  [data-pair="photo-menu"] .crude .stage { grid-template-columns: minmax(0, 1fr); padding: 24px 16px; }
+  [data-pair="photo-menu"] .finished .stage { height: auto; padding: 20px 16px 24px; }
+  [data-pair="photo-menu"] .pm-lead, [data-pair="photo-menu"] .pm-list { position: static; width: auto; }
+  [data-pair="photo-menu"] .pm-lead img { width: 100%; height: auto; aspect-ratio: 4 / 5; }
+  [data-pair="photo-menu"] .pm-list { margin-top: 28px; }
+  [data-pair="photo-menu"] .pm-list h3 { font-size: 40px; }
+  [data-pair="photo-menu"] .pm-top p { font-size: 13px; }
+  [data-pair="photo-menu"] .pm-row i { font-size: 20px; }
+  [data-pair="photo-menu"] .pm-row { grid-template-columns: 104px minmax(0, 1fr) auto; column-gap: 14px; }
+  [data-pair="photo-menu"] .pm-row figure { width: 104px; height: 104px; }
+  [data-pair="photo-menu"] .pm-row b, [data-pair="photo-menu"] .pm-lead b { font-size: 21px; }
+  [data-pair="photo-menu"] .pm-row span { font-size: 13px; }
+  [data-pair="photo-menu"] .pm-rest { grid-template-columns: 1fr; }
+}
+
+/* ---- photo-product ---- */
+[data-pair="photo-product"] .stage { font-family: var(--font-text); }
+
+/* ---------- crude ---------- */
+[data-pair="photo-product"] .crude .stage { background: #fff; color: #1a1a1a; padding: 40px; display: grid; grid-template-columns: 560px minmax(0, 1fr); gap: 40px; align-items: center; }
+[data-pair="photo-product"] .ppx-panel { height: 360px; background: #e9e9e7; border-radius: 12px; display: grid; place-items: center; }
+[data-pair="photo-product"] .ppx-panel img { width: 280px; height: auto; border-radius: 8px; }
+[data-pair="photo-product"] .ppx h3 { font-size: 20px; font-weight: 500; margin: 0 0 8px; }
+[data-pair="photo-product"] .ppx p { font-size: 12px; line-height: 1.5; color: #666; margin: 0 0 14px; max-width: 320px; }
+[data-pair="photo-product"] .ppx span { display: inline-block; font-size: 12px; background: #2f6b3a; color: #fff; padding: 8px 14px; border-radius: 4px; }
+
+/* ---------- finished ---------- */
+[data-pair="photo-product"] .finished .stage {
+  --bg: #170f0b; --ground: #170f0b; --paper: #f2ece1; --muted: rgb(242 236 225 / .68); --line: rgb(242 236 225 / .2); --accent: #e9b24a;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  height: 720px; background: var(--ground); color: var(--paper);
+}
+/* ONE PICTURE CARRIES IT: the photograph takes the section's full height and two thirds of its width.
+   The ground is the counter's own dark brown, and the picture fades into it on the right, so there is no box. */
+[data-pair="photo-product"] .pp-pic { position: absolute; left: 0; top: 0; width: 900px; height: 720px; margin: 0; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, #000 70%, transparent); mask-image: linear-gradient(90deg, #000 70%, transparent); }
+/* CROP FOR THE SUBJECT: the basket, not the shelf behind it: the picture is set 1080 px wide and starts at the left edge */
+[data-pair="photo-product"] .pp-pic img { position: absolute; left: 0; top: 0; max-width: none; width: 1080px; height: 720px; }
+/* LEADERS TO THE PART: a ring on the vegetable, one straight hairline, the name at its end */
+[data-pair="photo-product"] .pp-tag { position: absolute; margin: 0; font-size: 14px; line-height: 1.3; color: var(--paper); white-space: nowrap; z-index: 2; }
+[data-pair="photo-product"] .pp-tag small { display: block; font-size: 13px; color: var(--muted); }
+[data-pair="photo-product"] .pp-tag::before { content: ""; position: absolute; width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--paper); box-shadow: 0 0 0 3px rgb(23 15 11 / .35); }
+[data-pair="photo-product"] .pp-tag::after { content: ""; position: absolute; background: rgb(242 236 225 / .75); }
+/* up: the name sits above the part */
+[data-pair="photo-product"] .pp-up { padding-left: 12px; }
+[data-pair="photo-product"] .pp-up::before { left: -6px; top: calc(100% + var(--len) + 8px); }
+[data-pair="photo-product"] .pp-up::after { left: 0; top: 2px; width: 1px; height: calc(100% + var(--len) + 6px); }
+/* left: the name sits beside the part, set flush right against its line */
+[data-pair="photo-product"] .pp-left { padding-right: calc(var(--len) + 20px); text-align: right; transform: translateX(-100%); }
+[data-pair="photo-product"] .pp-left::before { right: -6px; top: 4px; }
+[data-pair="photo-product"] .pp-left::after { right: 8px; top: 10px; width: calc(var(--len) + 2px); height: 1px; }
+/* the words, in the counter's empty right third */
+[data-pair="photo-product"] .pp-copy { position: absolute; left: 872px; right: 56px; top: 72px; z-index: 2; }
+[data-pair="photo-product"] .pp-copy h3 { margin: 0 0 16px; font: 400 60px/.96 var(--font-display); letter-spacing: -0.03em; }
+[data-pair="photo-product"] .pp-copy h3 em { font-style: italic; }
+[data-pair="photo-product"] .pp-copy p { margin: 0 0 24px; font-size: 16px; line-height: 1.5; color: rgb(242 236 225 / .78); opacity: 1; }
+[data-pair="photo-product"] .pp-copy ul { list-style: none; margin: 0; padding: 0; font-size: 15px; }
+[data-pair="photo-product"] .pp-copy li { display: flex; justify-content: space-between; padding: 9px 0; border-top: 1px solid var(--line); }
+[data-pair="photo-product"] .pp-copy li span { color: var(--muted); font-variant-numeric: tabular-nums; }
+[data-pair="photo-product"] .pp-copy li.on b { font-weight: 400; color: var(--accent); }
+[data-pair="photo-product"] .pp-copy li b { font-weight: 400; }
+/* BREAK THE GRID: the price is a paper card across the picture's lower edge, in front of the counter */
+[data-pair="photo-product"] .pp-card { position: absolute; left: 592px; bottom: 44px; width: 264px; z-index: 3; background: var(--paper); color: #1d1410; border-radius: 6px; padding: 18px 20px 20px;
+  box-shadow: 0 2px 4px rgb(0 0 0 / .4), 0 24px 48px rgb(0 0 0 / .45); }
+[data-pair="photo-product"] .pp-card b { display: block; font: 400 44px/1 var(--font-display); letter-spacing: -0.02em; }
+[data-pair="photo-product"] .pp-card b small { font: 400 15px var(--font-text); letter-spacing: 0; color: #6a5d52; }
+[data-pair="photo-product"] .pp-card p { margin: 8px 0 16px; font-size: 14px; line-height: 1.4; color: #6a5d52; }
+[data-pair="photo-product"] .pp-card span { display: flex; align-items: center; justify-content: center; height: 44px; border-radius: 22px; background: #1d1410; color: var(--paper); font-size: 15px; font-weight: 600; }
+
+@media (max-width: 900px) {
+  [data-pair="photo-product"] .crude .stage { grid-template-columns: minmax(0, 1fr); padding: 16px; }
+  [data-pair="photo-product"] .finished .stage { height: auto; padding-bottom: 24px; }
+  /* THE PHONE CROP: the basket alone, 4 to 5, and the names move into the list under it */
+  [data-pair="photo-product"] .pp-pic { position: relative; width: auto; height: auto; aspect-ratio: 4 / 5; -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent); mask-image: linear-gradient(180deg, #000 78%, transparent); }
+  [data-pair="photo-product"] .pp-pic img { width: 100%; height: 100%; object-fit: cover; object-position: 36% 50%; }
+  [data-pair="photo-product"] .pp-tag { display: none; }
+  [data-pair="photo-product"] .pp-copy { position: static; padding: 0 16px; margin-top: -8px; }
+  [data-pair="photo-product"] .pp-copy h3 { font-size: 40px; }
+  [data-pair="photo-product"] .pp-card { position: static; width: auto; margin: 24px 16px 0; }
+}
+
+/* ---- photo-project ---- */
+[data-pair="photo-project"] .stage { font-family: var(--font-text); }
+
+/* ---------- crude ---------- */
+[data-pair="photo-project"] .crude .stage { background: #d9d9d7; color: #1a1a1a; padding: 48px 56px; display: flex; gap: 32px; align-items: center; justify-content: center; }
+[data-pair="photo-project"] .pjx-pic { width: 340px; height: 227px; object-fit: cover; border-radius: 10px; }
+[data-pair="photo-project"] .pjx h3 { font-size: 16px; font-weight: 500; margin: 0 0 6px; }
+[data-pair="photo-project"] .pjx p { font-size: 12px; line-height: 1.5; color: #555; margin: 0 0 14px; max-width: 280px; }
+[data-pair="photo-project"] .pjx span { display: inline-block; font-size: 12px; background: #3d5a45; color: #fff; padding: 7px 12px; border-radius: 4px; }
+
+/* ---------- finished ---------- */
+[data-pair="photo-project"] .finished .stage {
+  --bg: #eeeeeb; --ink: #14171a; --muted: #5b6066; --line: rgb(20 23 26 / .14);
+  height: 760px; background: var(--bg); color: var(--ink);
+}
+/* ONE LIGHT ACROSS A SET: tools/grade.mjs --preset neutral-match --strength 0.5. The stair's warm wall and the blue sky meet in one cool daylight. */
+[data-pair="photo-project"] .ts-grade { --grade-exposure: 1; filter: brightness(var(--grade-exposure)) saturate(0.66) contrast(0.925); }
+/* ONE PICTURE CARRIES IT: 800 x 760, cut by the frame at the top, the right and the bottom */
+[data-pair="photo-project"] .pj-main { position: absolute; left: 480px; top: 0; width: 800px; height: 760px; margin: 0; overflow: hidden; }
+/* CROP FOR THE SUBJECT: the corner where the terraces meet sits on the right third; the sky is left as one calm field */
+[data-pair="photo-project"] .pj-main img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 58% 100%; }
+/* DETAIL BESIDE THE WHOLE: a second picture at four times the scale, a stair seen through one opening, laid across the large picture's edge */
+[data-pair="photo-project"] .pj-detail { position: absolute; left: 328px; top: 368px; width: 264px; margin: 0; z-index: 2; }
+[data-pair="photo-project"] .pj-detail div { height: 312px; overflow: hidden; box-shadow: 0 0 0 6px var(--bg), 0 18px 36px rgb(20 23 26 / .22); }
+[data-pair="photo-project"] .pj-detail img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transform: scale(1.5); transform-origin: 50% 35%; }
+[data-pair="photo-project"] .pj-detail figcaption { margin-top: 16px; font-size: 13px; line-height: 1.35; color: var(--muted); max-width: 136px; }
+[data-pair="photo-project"] .pj-copy { position: absolute; left: 56px; top: 56px; width: 368px; }
+[data-pair="photo-project"] .pj-copy small { display: block; font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+[data-pair="photo-project"] .pj-copy h3 { margin: 0 0 20px; font: 500 72px/.92 var(--font-display); letter-spacing: -0.045em; margin-left: -4px; }
+[data-pair="photo-project"] .pj-copy p { margin: 0; font-size: 15px; line-height: 1.5; max-width: 340px; }
+/* the facts: a table of two columns on hairlines, figures in tabular numerals */
+[data-pair="photo-project"] .pj-facts { position: absolute; left: 56px; top: 376px; width: 232px; margin: 0; font-size: 14px; }
+[data-pair="photo-project"] .pj-facts div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); }
+[data-pair="photo-project"] .pj-facts div:last-child { border-bottom: 1px solid var(--line); }
+[data-pair="photo-project"] .pj-facts dt { color: var(--muted); }
+[data-pair="photo-project"] .pj-facts dd { margin: 0; font-variant-numeric: tabular-nums; text-align: right; }
+
+@media (max-width: 900px) {
+  [data-pair="photo-project"] .crude .stage { flex-direction: column; align-items: flex-start; padding: 24px 16px; }
+  [data-pair="photo-project"] .pjx-pic { width: 100%; }
+  [data-pair="photo-project"] .finished .stage { height: auto; display: flex; flex-direction: column; padding-bottom: 28px; }
+  [data-pair="photo-project"] .pj-main, [data-pair="photo-project"] .pj-detail, [data-pair="photo-project"] .pj-copy, [data-pair="photo-project"] .pj-facts { position: relative; left: auto; top: auto; width: auto; }
+  /* THE PHONE CROP: the large picture 4 to 5 on the corner, the detail half as wide and still across its lower edge */
+  [data-pair="photo-project"] .pj-main { order: 1; height: auto; aspect-ratio: 4 / 5; }
+  [data-pair="photo-project"] .pj-main img { object-position: 66% 100%; }
+  [data-pair="photo-project"] .pj-detail { order: 2; width: 170px; margin: -110px 0 0 16px; }
+  [data-pair="photo-project"] .pj-detail div { height: 200px; }
+  [data-pair="photo-project"] .pj-copy { order: 3; padding: 0 16px; margin-top: 24px; }
+  [data-pair="photo-project"] .pj-copy h3 { font-size: 48px; }
+  [data-pair="photo-project"] .pj-detail figcaption { position: absolute; left: 186px; bottom: 0; width: 140px; }
+  [data-pair="photo-project"] .pj-facts { order: 4; margin: 24px 16px 0; }
+}
+
+/* ---- photo-portraits ---- */
+[data-pair="photo-portraits"] .stage { font-family: var(--font-text); }
+
+/* ---------- crude ---------- */
+[data-pair="photo-portraits"] .crude .stage { background: #fff; color: #1a1a1a; padding: 44px 32px 48px; text-align: center; }
+[data-pair="photo-portraits"] .ptx h3 { font-size: 24px; font-weight: 500; margin: 0 0 28px; }
+[data-pair="photo-portraits"] .ptx ul { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; gap: 96px; }
+[data-pair="photo-portraits"] .ptx img { display: block; width: 104px; height: 104px; object-fit: cover; border-radius: 50%; margin: 0 auto 12px; }
+[data-pair="photo-portraits"] .ptx li { font-size: 11px; color: #666; }
+[data-pair="photo-portraits"] .ptx li b { display: block; font-size: 14px; color: #1a1a1a; font-weight: 500; }
+
+/* ---------- finished ---------- */
+[data-pair="photo-portraits"] .finished .stage {
+  --bg: #ece7dd; --ink: #221d19; --muted: #655d54; --line: rgb(34 29 25 / .16);
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  height: 648px; background: var(--bg); color: var(--ink);
+}
+/* ONE SERIES, one tone: tools/grade.mjs --preset duotone, from the page's ink to a light sand. A dark bar, a white table
+   and a navy sleeve end in the same two inks. The filter itself is the small svg at the start of the markup. */
+[data-pair="photo-portraits"] .ts-grade { --grade-exposure: 1; filter: brightness(var(--grade-exposure)) url(#grade-duotone-221d19-d9cfbf-100000); }
+[data-pair="photo-portraits"] .pt-copy { position: absolute; left: 56px; top: 60px; width: 296px; }
+[data-pair="photo-portraits"] .pt-copy h3 { margin: 0 0 16px; font: 400 52px/.98 var(--font-display); letter-spacing: -0.03em; }
+[data-pair="photo-portraits"] .pt-copy h3 em { font-style: italic; }
+[data-pair="photo-portraits"] .pt-copy p { margin: 0; font-size: 15px; line-height: 1.5; }
+/* ONE SERIES, one frame: three frames of 264 x 352 (3 to 4) on one top line, 16 px apart */
+[data-pair="photo-portraits"] .pt-row { position: absolute; left: 400px; right: 56px; top: 60px; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, 264px); justify-content: space-between; counter-reset: p; }
+[data-pair="photo-portraits"] .pt-row figure { margin: 0; height: 352px; overflow: hidden; border-radius: 3px; background: #cfc6b6; }
+/* ONE SERIES, one scale: each picture is enlarged and placed so the working hand is about 150 px wide and sits in the
+   frame's lower half, as a head would sit on one eye line */
+[data-pair="photo-portraits"] .pt-row img { display: block; width: 100%; height: 100%; object-fit: cover; }
+[data-pair="photo-portraits"] .pt-row li { counter-increment: p; }
+[data-pair="photo-portraits"] .pt-row b { display: block; margin: 16px 0 4px; font: 400 26px/1.1 var(--font-display); letter-spacing: -0.015em; }
+[data-pair="photo-portraits"] .pt-row span { display: block; font-size: 14px; line-height: 1.45; color: var(--muted); }
+[data-pair="photo-portraits"] .pt-row dl { margin: 14px 0 0; padding-top: 10px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; font-size: 13px; }
+[data-pair="photo-portraits"] .pt-row dt { color: var(--muted); }
+[data-pair="photo-portraits"] .pt-row dd { margin: 0; font-variant-numeric: tabular-nums; }
+[data-pair="photo-portraits"] .pt-note { position: absolute; left: 56px; bottom: 56px; width: 280px; margin: 0; font-size: 13px; line-height: 1.45; color: var(--muted); padding-top: 12px; border-top: 1px solid var(--line); }
+
+@media (max-width: 900px) {
+  [data-pair="photo-portraits"] .ptx ul { gap: 20px; }
+  [data-pair="photo-portraits"] .finished .stage { height: auto; padding: 24px 16px 28px; }
+  [data-pair="photo-portraits"] .pt-copy, [data-pair="photo-portraits"] .pt-row, [data-pair="photo-portraits"] .pt-note { position: static; width: auto; }
+  [data-pair="photo-portraits"] .pt-copy h3 { font-size: 40px; }
+  /* the phone keeps the series: the same frame three times, one under the other, text beside each */
+  [data-pair="photo-portraits"] .pt-row { margin-top: 24px; grid-template-columns: 1fr; gap: 20px; }
+  [data-pair="photo-portraits"] .pt-row li { display: grid; grid-template-columns: 132px minmax(0, 1fr); column-gap: 16px; align-items: start; }
+  [data-pair="photo-portraits"] .pt-row figure { height: 176px; grid-row: span 3; }
+  [data-pair="photo-portraits"] .pt-row b { margin-top: 0; font-size: 22px; }
+  [data-pair="photo-portraits"] .pt-note { margin-top: 24px; }
+}
+
+/* ---- photo-fact ---- */
+[data-pair="photo-fact"] .stage { font-family: var(--font-text); }
+
+/* ---------- crude ---------- */
+[data-pair="photo-fact"] .crude .stage { background: #46583f; color: #eef0ea; padding: 36px 40px; display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 40px; align-items: start; }
+[data-pair="photo-fact"] .pfx h3 { font-size: 16px; font-weight: 500; margin: 0 0 4px; }
+[data-pair="photo-fact"] .pfx > p { font-size: 12px; margin: 0 0 16px; color: #c9d0c2; }
+[data-pair="photo-fact"] .pfx ul { list-style: none; margin: 0; padding: 0; max-width: 520px; }
+[data-pair="photo-fact"] .pfx li { display: flex; justify-content: space-between; font-size: 12px; padding: 7px 10px; background: #f4f5f1; color: #222; margin-bottom: 4px; }
+[data-pair="photo-fact"] .pfx-pic { display: block; width: 250px; height: 170px; object-fit: cover; border-radius: 6px; }
+
+/* ---------- finished ---------- */
+[data-pair="photo-fact"] .finished .stage {
+  --bg: #ece8e0; --ink: #1b1a17; --muted: #625d54; --line: rgb(27 26 23 / .15); --paper: #f6f3ec; --accent: #f2c230;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  height: 720px; background: var(--bg); color: var(--ink);
+}
+/* ONE PICTURE CARRIES IT: 872 x 720, cut by the frame on three sides */
+[data-pair="photo-fact"] .pf-pic { position: absolute; left: 408px; top: 0; width: 872px; height: 720px; margin: 0; overflow: hidden; }
+/* CROP FOR THE SUBJECT: the subject is the road with its two poles, so the crop starts 300 px into the picture and
+   drops the cliff's upper left; both poles and the bend stay in. */
+[data-pair="photo-fact"] .pf-pic img { position: absolute; left: -300px; top: 0; max-width: none; width: 1315px; height: 720px; }
+/* SCRIM ONLY WHERE NEEDED: none over the picture; each label carries its own soft shadow instead */
+/* THE PICTURE PROVES A FACT: a ring on the thing, one hairline, the fact at its end */
+[data-pair="photo-fact"] .pf-tag { position: absolute; margin: 0; z-index: 2; font-size: 15px; line-height: 1.3; color: #fff; font-weight: 600; white-space: nowrap; text-shadow: 0 1px 10px rgb(0 0 0 / .55); }
+[data-pair="photo-fact"] .pf-tag small { display: block; font-size: 14px; font-weight: 400; color: rgb(255 255 255 / .86); }
+[data-pair="photo-fact"] .pf-tag::before { content: ""; position: absolute; width: 13px; height: 13px; border-radius: 50%; border: 2px solid var(--accent); box-shadow: 0 0 0 3px rgb(0 0 0 / .25); }
+[data-pair="photo-fact"] .pf-tag::after { content: ""; position: absolute; background: rgb(255 255 255 / .85); }
+[data-pair="photo-fact"] .pf-up { padding-left: 14px; }
+[data-pair="photo-fact"] .pf-up::before { left: -8px; top: calc(100% + var(--len) + 8px); }
+[data-pair="photo-fact"] .pf-up::after { left: 0; top: 3px; width: 1px; height: calc(100% + var(--len) + 5px); }
+[data-pair="photo-fact"] .pf-side { padding-left: calc(var(--len) + 22px); }
+[data-pair="photo-fact"] .pf-side::before { left: -8px; top: 2px; }
+[data-pair="photo-fact"] .pf-side::after { left: 9px; top: 10px; width: calc(var(--len) + 3px); height: 1px; }
+/* the words */
+[data-pair="photo-fact"] .pf-copy { position: absolute; left: 56px; top: 64px; width: 312px; }
+[data-pair="photo-fact"] .pf-copy small { display: block; font-size: 14px; color: var(--muted); margin-bottom: 16px; }
+[data-pair="photo-fact"] .pf-copy h3 { margin: 0 0 18px; font: 400 58px/.96 var(--font-display); letter-spacing: -0.03em; }
+[data-pair="photo-fact"] .pf-copy h3 em { font-style: italic; }
+[data-pair="photo-fact"] .pf-copy p { margin: 0; font-size: 15px; line-height: 1.5; }
+[data-pair="photo-fact"] .pf-facts { position: absolute; left: 56px; bottom: 56px; width: 312px; margin: 0; font-size: 14px; }
+[data-pair="photo-fact"] .pf-facts div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); }
+[data-pair="photo-fact"] .pf-facts dt { color: var(--muted); }
+[data-pair="photo-fact"] .pf-facts dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 900px) {
+  [data-pair="photo-fact"] .crude .stage { grid-template-columns: minmax(0, 1fr); padding: 24px 16px; }
+  [data-pair="photo-fact"] .finished .stage { height: auto; display: flex; flex-direction: column; padding-bottom: 24px; }
+  [data-pair="photo-fact"] .pf-copy, [data-pair="photo-fact"] .pf-facts { position: static; width: auto; margin: 24px 16px 0; }
+  [data-pair="photo-fact"] .pf-copy h3 { font-size: 42px; }
+  /* THE PHONE CROP: 4 to 5 on the nearer pole and the wheel tracks; the labels move with their things */
+  [data-pair="photo-fact"] .pf-pic { position: relative; left: auto; width: auto; height: auto; aspect-ratio: 4 / 5; }
+  [data-pair="photo-fact"] .pf-pic img { left: -330px; width: 817px; height: 100%; }
+  [data-pair="photo-fact"] .pf-tag { font-size: 14px; }
+  [data-pair="photo-fact"] .pf-tag small { font-size: 13px; }
+  /* on the phone the pole's label stands to the left of its line, in two short lines, so it stays inside the frame */
+  [data-pair="photo-fact"] .pf-t1 { left: 181px !important; top: 196px !important; --len: 30px !important; width: 150px; white-space: normal; transform: translateX(-100%); padding: 0 14px 0 0; text-align: right; }
+  [data-pair="photo-fact"] .pf-t1::before { left: auto; right: -7px; }
+  [data-pair="photo-fact"] .pf-t1::after { left: auto; right: 0; }
+  [data-pair="photo-fact"] .pf-t2 { left: 44px !important; top: 372px !important; --len: 12px !important; }
+}
+
+/* ---- photo-grade ---- */
+[data-pair="photo-grade"] .stage { font-family: var(--font-text); }
+
+/* ---------- crude ---------- */
+[data-pair="photo-grade"] .crude .stage { background: #fff; color: #1a1a1a; padding: 40px 32px 44px; }
+[data-pair="photo-grade"] .pgx h3 { font-size: 26px; font-weight: 500; margin: 0 0 20px; }
+[data-pair="photo-grade"] .pgx ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+[data-pair="photo-grade"] .pgx img { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; border-radius: 8px; }
+[data-pair="photo-grade"] .pgx li { font-size: 11px; color: #666; }
+[data-pair="photo-grade"] .pgx li b { display: block; margin: 8px 0 2px; font-size: 13px; color: #1a1a1a; font-weight: 500; }
+
+/* ---------- finished ---------- */
+[data-pair="photo-grade"] .finished .stage {
+  --bg: #e7e4de; --ink: #1c1b19; --muted: #5f5b55; --line: rgb(28 27 25 / .16);
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  height: 760px; background: var(--bg); color: var(--ink);
+}
+/* ONE LIGHT ACROSS A SET: tools/grade.mjs --preset neutral-match --strength 0.85 takes the colour down to 42% and
+   the contrast to 87%, so brick, cloth and table stop arguing. Then each picture gets its exposure, in stops:
+   the anvil in full sun comes down, the gilder's dark bench goes up. Judge the whites and the darkest tone side by side. */
+[data-pair="photo-grade"] .ts-grade { --grade-exposure: 1; filter: brightness(var(--grade-exposure)) saturate(0.422) contrast(0.8725); }
+[data-pair="photo-grade"] .pg-head { position: absolute; left: 56px; right: 56px; top: 56px; display: flex; justify-content: space-between; align-items: flex-end; gap: 48px; }
+[data-pair="photo-grade"] .pg-head h3 { margin: 0; font: 400 60px/.96 var(--font-display); letter-spacing: -0.03em; }
+[data-pair="photo-grade"] .pg-head h3 em { font-style: italic; }
+[data-pair="photo-grade"] .pg-head p { margin: 0 0 6px; width: 330px; font-size: 15px; line-height: 1.5; }
+/* RHYTHM OF SIZES: one height, four widths (400, 296, 236, 188), four gutters of 16 px. The widest is the workshop
+   that is open today. */
+[data-pair="photo-grade"] .pg-row { position: absolute; left: 56px; right: 56px; top: 208px; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 400fr 296fr 236fr 188fr; gap: 16px; }
+[data-pair="photo-grade"] .pg-row figure { margin: 0; height: 416px; overflow: hidden; border-radius: 3px; background: #cfcac2; }
+/* CROP FOR THE SUBJECT: each crop is placed on the tool, the hands or the kettle, not on the picture's centre */
+[data-pair="photo-grade"] .pg-row img { display: block; width: 100%; height: 100%; object-fit: cover; }
+[data-pair="photo-grade"] .pg-row b { display: block; margin: 14px 0 2px; font: 400 24px/1.1 var(--font-display); letter-spacing: -0.015em; }
+[data-pair="photo-grade"] .pg-row span { display: block; font-size: 14px; line-height: 1.4; color: var(--muted); }
+[data-pair="photo-grade"] .pg-row i { font-style: normal; color: var(--ink); }
+
+@media (max-width: 900px) {
+  [data-pair="photo-grade"] .pgx ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [data-pair="photo-grade"] .finished .stage { height: auto; padding: 24px 16px 28px; }
+  [data-pair="photo-grade"] .pg-head, [data-pair="photo-grade"] .pg-row { position: static; }
+  [data-pair="photo-grade"] .pg-head { display: block; }
+  [data-pair="photo-grade"] .pg-head h3 { font-size: 40px; margin-bottom: 12px; }
+  [data-pair="photo-grade"] .pg-head p { width: auto; margin-bottom: 20px; }
+  /* the phone keeps the rhythm in two rows: wide and narrow, then narrow and wide */
+  [data-pair="photo-grade"] .pg-row { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px 10px; }
+  [data-pair="photo-grade"] .pg-row li:nth-child(1), [data-pair="photo-grade"] .pg-row li:nth-child(4) { grid-column: span 3; }
+  [data-pair="photo-grade"] .pg-row li:nth-child(2), [data-pair="photo-grade"] .pg-row li:nth-child(3) { grid-column: span 2; }
+  [data-pair="photo-grade"] .pg-row figure { height: 230px; }
+  [data-pair="photo-grade"] .pg-row b { font-size: 20px; }
+  [data-pair="photo-grade"] .pg-row span { font-size: 13px; }
+}
+</style>
 </head>
 <body>
 <main class="craft-page">
   <header class="craft-intro">
     <h1>The same idea, built twice</h1>
     <p>Each pair shows one idea as our builders first made it and as it looks when it is finished. Under each pair are the moves that made the difference, named as in <a href="../../references/craft.md">references/craft.md</a>. Compare your own visual with the finished piece of the same kind, at the same size, before you call it done.</p>
-    <nav class="craft-toc" aria-label="Pairs"><a href="#camera">A drawn hardware product</a><a href="#phone-app">An app screen in a phone</a><a href="#product-window">A product window of a web app</a><a href="#mascot">A mascot in three poses</a><a href="#bun">A food object</a><a href="#quay">A place: a ship at its quay</a><a href="#floor-plan">A floor plan</a><a href="#route-map">A map with a route</a><a href="#data-picture">A data picture</a><a href="#type-hero">A type-led hero</a><a href="#section">A whole section, recomposed</a><a href="#icons">A small set of icons in one style</a><a href="#dark-hero">A dark software hero</a><a href="#iso-object">An isometric object</a><a href="#shop-front">A shop front</a><a href="#pricing">Plans to choose</a><a href="#quote">A quote with its context</a><a href="#proof-row">A proof row</a><a href="#game-hero">A game hero with character</a><a href="#callout">An annotated product</a><a href="#feature-grid">A feature grid with pictures</a><a href="#photo-stand-in">A stand-in for a photograph</a></nav>
+    <nav class="craft-toc" aria-label="Pairs"><a href="#camera">A drawn hardware product</a><a href="#phone-app">An app screen in a phone</a><a href="#product-window">A product window of a web app</a><a href="#mascot">A mascot in three poses</a><a href="#bun">A food object</a><a href="#quay">A place: a ship at its quay</a><a href="#floor-plan">A floor plan</a><a href="#route-map">A map with a route</a><a href="#data-picture">A data picture</a><a href="#type-hero">A type-led hero</a><a href="#section">A whole section, recomposed</a><a href="#icons">A small set of icons in one style</a><a href="#dark-hero">A dark software hero</a><a href="#iso-object">An isometric object</a><a href="#shop-front">A shop front</a><a href="#pricing">Plans to choose</a><a href="#quote">A quote with its context</a><a href="#proof-row">A proof row</a><a href="#game-hero">A game hero with character</a><a href="#callout">An annotated product</a><a href="#feature-grid">A feature grid with pictures</a><a href="#photo-stand-in">A stand-in for a photograph</a><!--photographs--><a href="#photo-hero">A photograph hero for a place</a><a href="#photo-set">A set of photographs as one group</a><a href="#photo-menu">A menu where the pictures prove the items</a><a href="#photo-product">A product on a photograph</a><a href="#photo-project">A project with a large picture, a detail and the facts</a><a href="#photo-portraits">People as one series</a><a href="#photo-fact">A photograph that proves a fact</a><a href="#photo-grade">Stock photographs made coherent</a></nav>
   </header>
 <article class="craft-pair" data-pair="camera" id="camera">
   <header class="craft-head">
@@ -3337,6 +3805,467 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
   </section>
 </article>
   <p class="craft-file"><a href="pairs/photo-stand-in.html">pairs/photo-stand-in.html</a></p>
+  <!-- photographs: the pairs composed with the kit's photographs -->
+<article class="craft-pair" data-pair="photo-hero" id="photo-hero">
+  <header class="craft-head">
+    <h2>A photograph hero for a place</h2>
+    <p>A guesthouse of six rooms at the end of a valley. The crude version runs a strip of the photograph across the top and sets the name under it. The finished version lets one picture carry the first screen, sets the sentence into the picture's dark slope and gives the phone its own crop.</p>
+  </header>
+  <div class="pair" data-layout="stack">
+    <figure class="crude">
+      <div class="stage">
+<div class="phx-nav"><span>Rooms</span><span>The valley</span><span>Getting here</span><b>Hvilft Guesthouse</b><i>Check dates</i></div>
+<img class="phx-strip" src="../photos/img/m111881197-1200.webp" width="1200" height="618" alt="Valley running down to a grey fjord, cut to a strip">
+<div class="phx-copy"><h3>Hvilft Guesthouse</h3><h4>Six rooms at the end of the valley.</h4><p>A guesthouse in the Westfjords of Iceland. Open from May to September. Breakfast from seven.</p><span>Check dates</span></div>
+      </div>
+      <figcaption><b>As built.</b> The hero of a café test page (round 8), rebuilt at its sizes with this place's content: a strip of the photograph 200 px tall cut through its middle, the name at 44 px under it, a 12 px paragraph and a blue button on white.</figcaption>
+    </figure>
+    <figure class="finished">
+      <div class="stage">
+<!-- the picture: one photograph, two files, two crops -->
+<picture class="ph-pic">
+  <source media="(max-width: 700px)" srcset="../photos/img/m111881197-1200.webp 1x, ../photos/img/m111881197-2400.webp 2x">
+  <img src="../photos/img/m111881197-2400.webp" width="2400" height="1234" alt="View down a valley of rust and moss slopes to a grey fjord under low cloud">
+</picture>
+
+<div class="ph-nav"><b>Hvilft</b><span>Rooms</span><span>The valley</span><span>Getting here</span><i>Check dates</i><u>Menu</u></div>
+
+<!-- the sentence, set into the dark slope -->
+<h3 class="ph-line"><span>Six rooms</span><span>at the end</span><span>of the <em>valley.</em></span></h3>
+
+<div class="ph-copy">
+  <p>A guesthouse above the fjord in the Westfjords of Iceland. The road stops here, and so does the phone signal.</p>
+  <span class="ph-btn">Check dates</span>
+</div>
+
+<dl class="ph-facts">
+  <div><dt>May to Sept</dt><dd>while the road is open</dd></div>
+  <div><dt>From 24,000 kr</dt><dd>a night, with breakfast</dd></div>
+  <div><dt>46 km</dt><dd>from Ísafjörður</dd></div>
+</dl>
+      </div>
+      <figcaption><b>Finished.</b> The same content, composed with the moves below. Photograph: Barry Marsh, Public Domain Mark 1.0.</figcaption>
+    </figure>
+  </div>
+  <section class="moves" aria-label="The moves that made the difference">
+    <h3>The moves that made the difference</h3>
+    <ol>
+<li><b>One picture carries it</b> The photograph is the whole first screen, 1,280 by 720 px. In the crude half it is a strip of 200 px that shows cloud and half a slope, and the name sits on white under it.</li>
+<li><b>Crop for the subject</b> The subject is the water between the slopes. The frame keeps the photograph's full height, so both slopes hold the water between them. The strip kept a third of the height and lost the valley floor and the sky.</li>
+<li><b>The quiet area</b> The near slope on the left is dark and plain, so the sentence sits there in three short lines at 84 px in paper white and stops before the water, with no veil over the picture. The three facts take the far slope.</li>
+<li><b>Scrim only where needed</b> One gradient of 150 px from 50% to nothing under the navigation, where white text crosses bright cloud. The rest of the picture is untouched.</li>
+<li><b>The phone crop</b> Under 700 px the frame is 3 to 4, the source is the 1,200 px file (the 2,400 px one at 2x) and the position moves to 36% 50%, and the sentence moves up into the sky, so the water lies free between it and the button.</li>
+<li><b>Display setting</b> 84 px, leading 0.94, tracking -0.035em, one word in italic. Against 16 px text that is over five to one, and the picture is the larger thing.</li>
+    </ol>
+  </section>
+</article>
+  <p class="craft-file"><a href="pairs/photo-hero.html">pairs/photo-hero.html</a></p>
+<article class="craft-pair" data-pair="photo-set" id="photo-set">
+  <header class="craft-head">
+    <h2>A set of photographs as one group</h2>
+    <p>A café shows what comes off its counter. The crude version puts four photographs side by side in equal boxes, each cropped at its centre and each in its own light. The finished version composes five on one grid: one large, two medium, one small and one cut-out, in one grade.</p>
+  </header>
+  <div class="pair" data-layout="stack">
+    <figure class="crude">
+      <div class="stage">
+<div class="psx">
+  <h3>What comes off our counter</h3>
+  <ul>
+    <li><img src="../layout/img/photo-c166.jpg" width="1280" height="1920" alt="Cappuccino, cropped at the picture's centre"><span>Cappuccino</span></li>
+    <li><img src="../layout/img/photo-c8.jpg" width="1920" height="1277" alt="Milk poured into a cup"><span>Flat white</span></li>
+    <li><img src="../layout/img/photo-c96.jpg" width="1920" height="1278" alt="Pour-over seen from above"><span>Filter coffee</span></li>
+    <li><img src="../layout/img/photo-c7.jpg" width="1920" height="1080" alt="Latte art in a cup on slate"><span>Latte</span></li>
+  </ul>
+</div>
+      </div>
+      <figcaption><b>As built.</b> The section "What comes out of our oven" of a café test page (round 8), rebuilt at its sizes with library photographs: equal boxes of 4 to 3 with rounded corners, every picture cropped at its centre, 11 px captions, no shared light.</figcaption>
+    </figure>
+    <figure class="finished">
+      <div class="stage">
+<div class="ps-copy">
+  <h3>Poured, brewed and weighed at the counter.</h3>
+  <p>Eighteen grams in, thirty-six out, milk from the farm in Vierlande. You can watch every cup being made from any seat in the room.</p>
+</div>
+
+<!-- the large one: the cup on the lower third, the window above it -->
+<figure class="ps-pic ps-a"><img class="ts-grade" style="--grade-exposure: .97" src="../layout/img/photo-c166.jpg" width="1280" height="1920" alt="Cappuccino dusted with cinnamon on a pale table by the window, a croissant behind it"></figure>
+<!-- two medium ones, stacked on one edge -->
+<figure class="ps-pic ps-b"><img class="ts-grade" style="--grade-exposure: 1.19" src="../layout/img/photo-c8.jpg" width="1920" height="1277" alt="Milk poured into a cup of latte art held in one hand"></figure>
+<figure class="ps-pic ps-c"><img class="ts-grade" style="--grade-exposure: .93" src="../layout/img/photo-c96.jpg" width="1920" height="1278" alt="Water poured from a copper kettle into a pour-over dripper, seen from above"></figure>
+<!-- the small one -->
+<figure class="ps-pic ps-d"><img class="ts-grade" style="--grade-exposure: 1.07" src="../layout/img/photo-c7.jpg" width="1920" height="1080" alt="Rosetta latte art in a white cup on slate"></figure>
+<!-- the cut-out -->
+<figure class="ps-e"><img src="../layout/img/photo-beans-hand.jpg" width="2000" height="908" alt="A hand reaching for a heap of roasted coffee beans"></figure>
+
+<p class="ps-cap" style="left: 852px; top: 730px;"><b>Filter</b>, brewed by the cup</p>
+<p class="ps-cap" style="left: 396px; top: 730px;"><b>Cappuccino</b> with cinnamon, by the window</p>
+      </div>
+      <figcaption><b>Finished.</b> The same content, composed with the moves below. Photographs, adapted (one colour grade): Kim Sanso, Drew Coffman and three unnamed authors, all CC0, Wikimedia Commons.</figcaption>
+    </figure>
+  </div>
+  <section class="moves" aria-label="The moves that made the difference">
+    <h3>The moves that made the difference</h3>
+    <ol>
+<li><b>Rhythm of sizes</b> 440 by 716, 372 by 396, 372 by 248 and 308 by 206 px: about five, two, one and a half and one in area. The crude row has four boxes of one size, so nothing leads.</li>
+<li><b>One light across a set</b> One grade on all four (warm-film at 0.8 from <code>tools/grade.mjs</code>), with the exposure set for each: the dark pour lifted a quarter stop, the pale table brought down a tenth. The slate and the timber now sit in one room.</li>
+<li><b>Crop for the subject</b> Each crop is placed on its cup. The crude row crops every picture at its centre and shows the cappuccino as a blurred house front and half a croissant.</li>
+<li><b>Crop by the frame</b> The large picture leaves the frame at the top and the arm at the bottom. Three columns share two 16 px gutters and one lower line at 716 px.</li>
+<li><b>Depth by layering</b> The beans are a photograph on white, multiplied onto the paper: they lie on the page itself, in front of the grid, with their own shadow.</li>
+<li><b>Negative space as a shape</b> The text column is closed by the small picture below and the large one beside it; nothing is left over.</li>
+    </ol>
+  </section>
+</article>
+  <p class="craft-file"><a href="pairs/photo-set.html">pairs/photo-set.html</a></p>
+<article class="craft-pair" data-pair="photo-menu" id="photo-menu">
+  <header class="craft-head">
+    <h2>A menu where the pictures prove the items</h2>
+    <p>A café's coffee list. The crude version sets the list as small text rows beside one photograph of beans that shows none of the drinks. The finished version gives each pictured drink its own crop on its own row, at one scale and in one grade, with the name and the price beside it.</p>
+  </header>
+  <div class="pair" data-layout="stack">
+    <figure class="crude">
+      <div class="stage">
+<div class="pmx">
+  <h3>The coffee list and prices</h3>
+  <p>All drinks are made with our house espresso. Prices in euro.</p>
+  <ul>
+    <li>Cappuccino with cinnamon <span>4.20</span></li>
+    <li>Flat white <span>3.90</span></li>
+    <li>Filter, brewed by the cup <span>4.50</span></li>
+    <li>Latte <span>4.40</span></li>
+    <li>Espresso <span>2.60</span></li>
+    <li>Cortado <span>3.20</span></li>
+    <li>Croissant <span>2.80</span></li>
+  </ul>
+</div>
+<img class="pmx-pic" src="../layout/img/photo-beans-hand.jpg" width="2000" height="908" alt="A heap of coffee beans on a white table">
+      </div>
+      <figcaption><b>As built.</b> The wine list of a bar test page (round 3) with a library photograph beside it, rebuilt at its sizes with this café's content: 12 px rows on a dark band, the price at the far end of a 700 px row, and a picture that would fit any coffee page.</figcaption>
+    </figure>
+    <figure class="finished">
+      <div class="stage">
+<!-- the lead item, with its name and price directly under it -->
+<figure class="pm-lead">
+  <img class="ts-grade" style="--grade-exposure: .97" src="../layout/img/photo-c166.jpg" width="1280" height="1920" alt="Cappuccino dusted with cinnamon, a croissant behind it">
+  <figcaption><div><b>Cappuccino with cinnamon</b><span>and the croissant behind it, 2.80</span></div><i>4.20</i></figcaption>
+</figure>
+
+<div class="pm-list">
+  <div class="pm-top"><h3>Coffee</h3><p>All day. Oat milk costs nothing extra.</p></div>
+
+  <!-- three pictured rows: the crop, the name, the price -->
+  <div class="pm-row">
+    <figure><img class="ts-grade" style="--grade-exposure: 1.19; object-position: 62% 50%;" src="../layout/img/photo-c8.jpg" width="1920" height="1277" alt="Milk poured into a flat white"></figure>
+    <div><b>Flat white</b><span>A double shot under a thin layer of milk, poured at the counter.</span></div><i>3.90</i>
+  </div>
+  <div class="pm-row">
+    <figure><img class="ts-grade" style="--grade-exposure: .93; object-position: 52% 50%; transform: scale(1.9); transform-origin: 53% 44%;" src="../layout/img/photo-c96.jpg" width="1920" height="1278" alt="A pour-over dripper filled from a copper kettle"></figure>
+    <div><b>Filter, by the cup</b><span>Fifteen grams, 250 millilitres, three minutes. This week from Huila.</span></div><i>4.50</i>
+  </div>
+  <div class="pm-row">
+    <figure><img class="ts-grade" style="--grade-exposure: 1.07; object-position: 12% 50%;" src="../layout/img/photo-c7.jpg" width="1920" height="1080" alt="A latte with a rosetta in a white cup"></figure>
+    <div><b>Latte</b><span>The same shot in a larger cup, with a rosetta if the morning allows.</span></div><i>4.40</i>
+  </div>
+
+  <ul class="pm-rest">
+    <li>Espresso <em>2.60</em></li><li>Cortado <em>3.20</em></li>
+    <li>Americano <em>3.20</em></li><li>Cardamom bun <em>3.40</em></li>
+  </ul>
+</div>
+      </div>
+      <figcaption><b>Finished.</b> The same content, composed with the moves below. Photographs, adapted (one colour grade): Kim Sanso, Drew Coffman and two unnamed authors, all CC0, Wikimedia Commons.</figcaption>
+    </figure>
+  </div>
+  <section class="moves" aria-label="The moves that made the difference">
+    <h3>The moves that made the difference</h3>
+    <ol>
+<li><b>The picture proves a fact</b> Every picture is on the row of the drink it shows, with the name and the price beside it. The crude half has one photograph of beans that would fit any coffee page and proves no item.</li>
+<li><b>Crop for the subject</b> Three crops of 208 by 156 px, each scaled and placed so the cup fills about two thirds of its width. The filter is a 1.9 times enlargement of the dripper alone.</li>
+<li><b>One light across a set</b> One grade on all four pictures, exposure set for each. Without it the slate under the latte is blue and the pour is a stop darker than the rest.</li>
+<li><b>Rhythm of sizes</b> One picture at 400 by 592 px for the drink the house is known for, three at 208 by 156 px: seven and a half to one in area. Rows without a picture stay plain text.</li>
+<li><b>Scale contrast</b> The heading at 56 px, names at 30 px, text at 15 px. The crude list is 12 px throughout.</li>
+<li><b>Hairlines</b> Rows are divided by the ink at 14%, prices sit in tabular figures on one right edge, and the plain rows carry dotted leaders.</li>
+    </ol>
+  </section>
+</article>
+  <p class="craft-file"><a href="pairs/photo-menu.html">pairs/photo-menu.html</a></p>
+<article class="craft-pair" data-pair="photo-product" id="photo-product">
+  <header class="craft-head">
+    <h2>A product on a photograph</h2>
+    <p>A weekly vegetable box. The crude version shows the photograph small in a large grey panel beside a line of text. The finished version lets the basket fill the section's height on its own dark counter, names three things in it on the picture, and puts the price on a card across the picture's edge.</p>
+  </header>
+  <div class="pair" data-layout="stack">
+    <figure class="crude">
+      <div class="stage">
+<div class="ppx-panel"><img src="../layout/img/photo-m61660576.jpg" width="1280" height="853" alt="Wire basket of vegetables, shown small"></div>
+<div class="ppx"><h3>A box of vegetables, 19 euro</h3><p>Courgettes, squash and tomatoes from our own fields. Order by Thursday noon and collect on Saturday.</p><span>Order a box</span></div>
+      </div>
+      <figcaption><b>As built.</b> The order section of a café test page (round 8), rebuilt at its sizes with this shop's content: the product at 280 px in a grey panel of 560 by 360 px, a 20 px heading, 12 px text and a small button.</figcaption>
+    </figure>
+    <figure class="finished">
+      <div class="stage">
+<!-- the product on its own surface -->
+<figure class="pp-pic"><img src="../layout/img/photo-m61660576.jpg" width="1280" height="853" alt="Copper wire basket of courgettes, yellow squash and tomatoes on a dark wooden counter"></figure>
+
+<!-- three things named where they lie -->
+<p class="pp-tag pp-up" style="left: 170px; top: 196px; --len: 118px;">Courgette<small>two, about 500 g</small></p>
+<p class="pp-tag pp-up" style="left: 468px; top: 150px; --len: 86px;">Yellow squash<small>picked on Friday</small></p>
+<p class="pp-tag pp-left" style="left: 426px; top: 628px; --len: 196px;">Tomatoes on the vine<small>400 g</small></p>
+
+<div class="pp-copy">
+  <h3>This week's <em>small</em> box.</h3>
+  <p>Seven things from our fields in Vierlande, picked the day before. Enough for two people who cook four times a week.</p>
+  <ul>
+    <li class="on"><b>Courgette</b><span>500 g</span></li>
+    <li class="on"><b>Yellow squash</b><span>2</span></li>
+    <li class="on"><b>Tomatoes on the vine</b><span>400 g</span></li>
+    <li><b>New potatoes</b><span>1 kg</span></li>
+    <li><b>Chard</b><span>1 bunch</span></li>
+    <li><b>Spring onions</b><span>1 bunch</span></li>
+    <li><b>Eggs</b><span>6</span></li>
+  </ul>
+</div>
+
+<div class="pp-card"><b>€19 <small>a week</small></b><p>Order by Thursday noon, collect on Saturday from nine.</p><span>Order the small box</span></div>
+      </div>
+      <figcaption><b>Finished.</b> The same content, composed with the moves below. Photograph: unnamed author, CC0, Wikimedia Commons.</figcaption>
+    </figure>
+  </div>
+  <section class="moves" aria-label="The moves that made the difference">
+    <h3>The moves that made the difference</h3>
+    <ol>
+<li><b>One picture carries it</b> The basket takes the section's full height, 720 px, and two thirds of its width. In the crude half it is 280 px wide in a grey panel of 560 by 360 px.</li>
+<li><b>The quiet area</b> The counter to the right of the basket is dark and empty. The ground takes its colour, the picture fades into it over 270 px, and the words sit there with no box around the photograph.</li>
+<li><b>Leaders to the part</b> Three vegetables carry a ring, one straight hairline and their name. The same three are marked in the list, so the picture and the list say one thing.</li>
+<li><b>Crop for the subject</b> The picture is placed by the basket, not by its centre: the shelf of glasses behind it is cut to a band.</li>
+<li><b>Break the grid</b> The price is a paper card across the picture's lower edge, with a tight and a wide shadow. It is the only light surface in the section.</li>
+<li><b>One focal colour</b> One yellow, taken from the squash, marks the three listed things that the picture shows.</li>
+    </ol>
+  </section>
+</article>
+  <p class="craft-file"><a href="pairs/photo-product.html">pairs/photo-product.html</a></p>
+<article class="craft-pair" data-pair="photo-project" id="photo-project">
+  <header class="craft-head">
+    <h2>A project with a large picture, a detail and the facts</h2>
+    <p>An architecture studio shows one finished building. The crude version sets a small rounded photograph beside two lines of text in a grey band. The finished version gives the building a picture that leaves the frame on three sides, lays a detail at another scale across its edge, and sets the facts as a table.</p>
+  </header>
+  <div class="pair" data-layout="stack">
+    <figure class="crude">
+      <div class="stage">
+<img class="pjx-pic" src="../layout/img/photo-1081.jpg" width="2400" height="1611" alt="Stepped white building, shown small">
+<div class="pjx"><h3>Terrace House</h3><p>Forty-two flats on the harbour in Aarhus, finished in 2024, with 5,400 square metres and a terrace for every flat.</p><span>See the project</span></div>
+      </div>
+      <figcaption><b>As built.</b> The room section of a guesthouse test page and the project rows of a studio test page (round 6), rebuilt at their sizes with this project's content: a photograph of 340 px with rounded corners in a grey band, a 16 px title and the facts as one sentence.</figcaption>
+    </figure>
+    <figure class="finished">
+      <div class="stage">
+<!-- the whole: the building, larger than its frame -->
+<figure class="pj-main"><img class="ts-grade" src="../layout/img/photo-1081.jpg" width="2400" height="1611" alt="Stepped white building corner rising into a pale sky"></figure>
+
+<div class="pj-copy">
+  <small>Housing · Aarhus harbour</small>
+  <h3>Terrace<br>House</h3>
+  <p>Forty-two flats stepped back floor by floor, so every one has a terrace in the afternoon sun and nobody looks onto a neighbour.</p>
+</div>
+
+<!-- the facts -->
+<dl class="pj-facts">
+  <div><dt>Finished</dt><dd>2024</dd></div>
+  <div><dt>Flats</dt><dd>42</dd></div>
+  <div><dt>Floor area</dt><dd>5,400 m²</dd></div>
+  <div><dt>Terraces</dt><dd>42, 11 to 30 m²</dd></div>
+  <div><dt>Our part</dt><dd>Design to handover</dd></div>
+</dl>
+
+<!-- the detail: another scale, across the edge of the whole -->
+<figure class="pj-detail">
+  <div><img class="ts-grade" style="--grade-exposure: .98" src="../layout/img/photo-954.jpg" width="1280" height="842" alt="A staircase seen through a narrow opening in a white wall"></div>
+  <figcaption>Stair core, seen from the lobby</figcaption>
+</figure>
+      </div>
+      <figcaption><b>Finished.</b> The same content, composed with the moves below. Photographs, adapted (one colour grade): Julien Moreau and one more author, Unsplash License.</figcaption>
+    </figure>
+  </div>
+  <section class="moves" aria-label="The moves that made the difference">
+    <h3>The moves that made the difference</h3>
+    <ol>
+<li><b>One picture carries it</b> The building is 800 by 760 px and leaves the frame at the top, the right and the bottom. In the crude half it is 340 px wide with rounded corners in a grey band.</li>
+<li><b>Detail beside the whole</b> A second picture at about four times the scale: one opening and the stair behind it, 264 by 312 px. The whole says what was built; the detail says how it is made.</li>
+<li><b>Crop for the subject</b> The corner where the terraces meet sits on the right third of the large picture, and the sky stays one calm field above the facts.</li>
+<li><b>One light across a set</b> One grade (neutral-match at 0.5) on both. The stair's warm wall and the building's blue sky come from two cameras and now share a cool daylight.</li>
+<li><b>Break the grid</b> The detail lies 112 px across the large picture's edge on a 6 px border of the ground, with one wide shadow. Nothing else overlaps.</li>
+<li><b>Hairlines</b> The facts are five rows on lines of the ink at 14%, names left, figures right in tabular numerals. In the crude half they are one sentence.</li>
+    </ol>
+  </section>
+</article>
+  <p class="craft-file"><a href="pairs/photo-project.html">pairs/photo-project.html</a></p>
+<article class="craft-pair" data-pair="photo-portraits" id="photo-portraits">
+  <header class="craft-head">
+    <h2>People as one series</h2>
+    <p>The people of a yard of workshops. The kit's library holds no faces, and a stock face must never stand for a client's own people, so the series shows hands at work. The crude version crops three unrelated photographs to small circles. The finished version gives all three one frame, one scale of hand, one tone and one line of text.</p>
+  </header>
+  <div class="pair" data-layout="stack">
+    <figure class="crude">
+      <div class="stage">
+<div class="ptx">
+  <h3>Meet the team</h3>
+  <ul>
+    <li><img src="../photos/img/m162973523-1200.webp" width="1200" height="1600" alt="Hands at a book spine, cropped to a circle"><b>The binder</b>Bindery</li>
+    <li><img src="../layout/img/photo-c8.jpg" width="1920" height="1277" alt="A cup, cropped to a circle"><b>The barista</b>Coffee bar</li>
+    <li><img src="../layout/img/photo-beans-hand.jpg" width="2000" height="908" alt="An empty white table, cropped to a circle"><b>The roaster</b>Roastery</li>
+  </ul>
+</div>
+      </div>
+      <figcaption><b>As built.</b> Written for the pair in the way our builders make a team section (none of the test pages has one): three photographs cropped to 104 px circles at their centre, a name line under each, centred on white.</figcaption>
+    </figure>
+    <figure class="finished">
+      <div class="stage">
+<!-- the duotone filter from tools/grade.mjs --format defs -->
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute"><defs><filter id="grade-duotone-221d19-d9cfbf-100000" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.1526 0.5133 0.0518 0 0.1333 0.1484 0.4992 0.0504 0 0.1137 0.1384 0.4656 0.047 0 0.098 0 0 0 1 0"/></filter></defs></svg>
+
+<div class="pt-copy">
+  <h3>The hands you will <em>meet.</em></h3>
+  <p>Three of the people who work in the yard. Come by on a Saturday and all of them are in.</p>
+</div>
+
+<!-- three frames, one scale, one tone -->
+<ul class="pt-row">
+  <li><figure><img class="ts-grade" style="--grade-exposure: 1.3; object-position: 62% 30%; transform: scale(1.25); transform-origin: 60% 30%;" src="../photos/img/m162973523-2400.webp" width="2400" height="3200" alt="A bookbinder's hands gilding the spine of a leather book"></figure>
+    <b>The binder</b><span>Binds, repairs and gilds. She will show you the tool if you ask.</span><dl><dt>In the yard</dt><dd>Tue to Sat</dd></dl></li>
+  <li><figure><img class="ts-grade" style="--grade-exposure: 1.3; object-position: 92% 100%; transform: scale(1.12); transform-origin: 90% 100%;" src="../layout/img/photo-c8.jpg" width="1920" height="1277" alt="A hand holding a cup while milk is poured into it"></figure>
+    <b>The barista</b><span>Pours every flat white at the counter, and remembers your order.</span><dl><dt>In the yard</dt><dd>Daily from 9</dd></dl></li>
+  <li><figure><img class="ts-grade" style="--grade-exposure: .9; object-position: 80% 100%; transform: scale(1.5); transform-origin: 46% 100%;" src="../layout/img/photo-beans-hand.jpg" width="2000" height="908" alt="A hand reaching into a heap of roasted coffee beans"></figure>
+    <b>The roaster</b><span>Sorts every batch by hand before it goes into a bag.</span><dl><dt>In the yard</dt><dd>Thu to Sat</dd></dl></li>
+</ul>
+
+<p class="pt-note">Library photographs stand in here. The yard's own portraits replace them in the same frame, at the same scale and in the same tone.</p>
+      </div>
+      <figcaption><b>Finished.</b> The same content, composed with the moves below. Photographs, adapted (duotone): Kim Sanso and two more authors, all CC0, Wikimedia Commons.</figcaption>
+    </figure>
+  </div>
+  <section class="moves" aria-label="The moves that made the difference">
+    <h3>The moves that made the difference</h3>
+    <ol>
+<li><b>One series</b> Three frames of 264 by 352 px on one top line, the working hand about 150 px wide in each and in the frame's lower half, one duotone from the page's ink. The crude half crops three unrelated pictures to circles at their centre, so one shows a sleeve, one a cup and one an empty table.</li>
+<li><b>One light across a set</b> The duotone from <code>tools/grade.mjs</code> ends a dark bar, a white table and a navy sleeve in the same two inks; exposure is set for each (up about a third of a stop for the two dark ones, down a sixth for the white one).</li>
+<li><b>Crop for the subject</b> Each picture is enlarged 1.1 to 1.5 times and placed on the hand that does the work. The subject is the person's gesture, not the table.</li>
+<li><b>Direct labels</b> Under each frame: who it is by trade, one sentence, and the days they are in, on shared baselines.</li>
+<li><b>Hairlines</b> One line of the ink at 16% divides sentence and days in each column.</li>
+<li><b>Negative space as a shape</b> The left column holds the heading at the top and one note at the bottom; the field between them is closed by the first frame.</li>
+    </ol>
+  </section>
+</article>
+  <p class="craft-file"><a href="pairs/photo-portraits.html">pairs/photo-portraits.html</a></p>
+<article class="craft-pair" data-pair="photo-fact" id="photo-fact">
+  <header class="craft-head">
+    <h2>A photograph that proves a fact</h2>
+    <p>How to reach a guesthouse at the end of a gravel road. The crude version sets the facts as a small table beside a pretty mountain that shows none of them. The finished version shows the road itself, large, and writes two of the facts onto the things in the picture that prove them.</p>
+  </header>
+  <div class="pair" data-layout="stack">
+    <figure class="crude">
+      <div class="stage">
+<div class="pfx">
+  <h3>Getting to Hvilft</h3>
+  <p>The guesthouse is at the end of the valley road. Open from 15 May to 20 September.</p>
+  <ul>
+    <li><span>From Ísafjörður</span><span>46 km</span></li>
+    <li><span>Driving time</span><span>1 h 10 min</span></li>
+    <li><span>Gravel road</span><span>last 6 km</span></li>
+    <li><span>Road open</span><span>15 May to 20 Sept</span></li>
+  </ul>
+</div>
+<img class="pfx-pic" src="../layout/img/photo-465.jpg" width="2400" height="1589" alt="A dark peak in cloud">
+      </div>
+      <figcaption><b>As built.</b> The opening-hours section of a bar test page (round 3), rebuilt at its sizes with this place's content: a coloured band, a 16 px title, a table in 12 px and a photograph of 250 px that could stand beside any text about the north.</figcaption>
+    </figure>
+    <figure class="finished">
+      <div class="stage">
+<!-- the proof: the road you will drive -->
+<figure class="pf-pic"><img src="../photos/img/m108358720-2400.webp" width="2400" height="1314" alt="Gravel road cut into a mossy slope, yellow poles along its edge, cloud above"></figure>
+
+<!-- two facts, written onto the things that prove them -->
+<p class="pf-tag pf-up pf-t1" style="left: 932px; top: 352px; --len: 96px;">Yellow poles mark the edge<small>In fog, drive from one to the next.</small></p>
+<p class="pf-tag pf-side pf-t2" style="left: 700px; top: 622px; --len: 56px;">Gravel from here<small>6 km, second gear, 30 km/h</small></p>
+
+<div class="pf-copy">
+  <small>Getting here</small>
+  <h3>The last six kilometres are <em>gravel.</em></h3>
+  <p>Any car manages it in summer if you take your time. Fill up in Þingeyri; there is no station after it.</p>
+</div>
+
+<dl class="pf-facts">
+  <div><dt>From Ísafjörður</dt><dd>46 km, 1 h 10 min</dd></div>
+  <div><dt>Gravel</dt><dd>the last 6 km</dd></div>
+  <div><dt>Road open</dt><dd>15 May to 20 Sept</dd></div>
+  <div><dt>Last fuel</dt><dd>Þingeyri, 31 km before</dd></div>
+</dl>
+      </div>
+      <figcaption><b>Finished.</b> The same content, composed with the moves below. Photograph: Barry Marsh, Public Domain Mark 1.0. Crude half: Paula Vermeulen, Unsplash License.</figcaption>
+    </figure>
+  </div>
+  <section class="moves" aria-label="The moves that made the difference">
+    <h3>The moves that made the difference</h3>
+    <ol>
+<li><b>The picture proves a fact</b> The page says the road is gravel and marked by poles, and the picture shows that road. The crude half sets a mountain in cloud beside the table; swap it for any other and nothing changes.</li>
+<li><b>Leaders to the part</b> Two facts are written onto the picture: a ring on the pole and on the wheel track, one hairline each, the fact at its end. The table repeats them with the rest.</li>
+<li><b>One picture carries it</b> 872 by 720 px, cut by the frame on three sides. The crude photograph is 250 by 170 px.</li>
+<li><b>Crop for the subject</b> The crop starts 300 px into the picture, so the road, its bend and both poles stay and the cliff's upper left goes.</li>
+<li><b>Scrim only where needed</b> No veil at all. The two labels are white with a soft shadow of their own and sit on the dark hill and the grey road.</li>
+<li><b>Hairlines</b> Four facts on lines of the ink at 15%, names left, values right in tabular numerals.</li>
+    </ol>
+  </section>
+</article>
+  <p class="craft-file"><a href="pairs/photo-fact.html">pairs/photo-fact.html</a></p>
+<article class="craft-pair" data-pair="photo-grade" id="photo-grade">
+  <header class="craft-head">
+    <h2>Stock photographs made coherent</h2>
+    <p>A yard of four workshops has no photographs of its own yet, only four library pictures from four cameras. The crude version shows them as they come, in four equal boxes. The finished version puts one grade on all four, sets each one's exposure, crops them to one height in four widths, and writes each trade under its picture.</p>
+  </header>
+  <div class="pair" data-layout="stack">
+    <figure class="crude">
+      <div class="stage">
+<div class="pgx">
+  <h3>Our workshops</h3>
+  <ul>
+    <li><img src="../photos/img/m162973523-1200.webp" width="1200" height="1600" alt="Hands gilding a book spine"><b>Bindery</b>Books bound and repaired</li>
+    <li><img src="../photos/img/m130857602-1200.webp" width="1200" height="902" alt="An anvil in a forge"><b>Smithy</b>Knives, hooks and gates</li>
+    <li><img src="../photos/img/m117663639-1200.webp" width="1200" height="900" alt="A bicycle chain on a cassette"><b>Bike repair</b>Repairs while you wait</li>
+    <li><img src="../layout/img/photo-c96.jpg" width="1920" height="1278" alt="A pour-over seen from above"><b>Coffee bar</b>Filter coffee and cake</li>
+  </ul>
+</div>
+      </div>
+      <figcaption><b>As built.</b> The project rows of a studio test page (round 6) and the photograph boxes of a café test page (round 8), rebuilt with four library photographs as they come: orange brick, a pink blur, navy cloth and a pale table in equal boxes with rounded corners.</figcaption>
+    </figure>
+    <figure class="finished">
+      <div class="stage">
+<div class="pg-head">
+  <h3>Four workshops,<br><em>one</em> yard.</h3>
+  <p>Behind the gate at Brunnenstraße 9 four trades share a courtyard. Each is open on its own days; on Saturdays all four are.</p>
+</div>
+
+<!-- one height, four widths, one grade; each picture's exposure is set on the picture -->
+<ul class="pg-row">
+  <li><figure><img class="ts-grade" style="--grade-exposure: 1.15; object-position: 60% 62%;" src="../photos/img/m162973523-2400.webp" width="2400" height="3200" alt="A bookbinder's hands gilding the bands on the spine of a leather book"></figure><b>Bindery</b><span>Books bound, repaired and gilded by hand. <i>Open today until 18.</i></span></li>
+  <li><figure><img class="ts-grade" style="--grade-exposure: .9; object-position: 58% 50%;" src="../photos/img/m130857602-1800.webp" width="1800" height="1352" alt="An anvil wrapped in a chain on an oak block in a forge"></figure><b>Smithy</b><span>Knives, hooks and garden gates. Thursday to Saturday.</span></li>
+  <li><figure><img class="ts-grade" style="--grade-exposure: .96; object-position: 30% 100%;" src="../photos/img/m117663639-2400.webp" width="2400" height="1800" alt="A worn chain on a seven-speed cassette"></figure><b>Bike repair</b><span>While you wait, most days.</span></li>
+  <li><figure><img class="ts-grade" style="--grade-exposure: .9; object-position: 47% 50%;" src="../layout/img/photo-c96.jpg" width="1920" height="1278" alt="Water poured from a copper kettle into a pour-over dripper"></figure><b>Coffee bar</b><span>Filter and cake, daily from 9.</span></li>
+</ul>
+      </div>
+      <figcaption><b>Finished.</b> The same content, composed with the moves below. Photographs, adapted (one colour grade): four authors, all CC0, Wikimedia Commons.</figcaption>
+    </figure>
+  </div>
+  <section class="moves" aria-label="The moves that made the difference">
+    <h3>The moves that made the difference</h3>
+    <ol>
+<li><b>One light across a set</b> One grade from <code>tools/grade.mjs</code> (neutral-match at 0.85) on all four: colour down to 42%, contrast to 87%. Then exposure for each: the anvil in sun down a sixth of a stop, the gilder's bench up a fifth. Brick, navy cloth, a pink blur and a pale table now read as one place.</li>
+<li><b>Rhythm of sizes</b> One height of 416 px in four widths: 400, 296, 236 and 188 px. The widest is the workshop that is open today. The crude half has four equal boxes.</li>
+<li><b>Crop for the subject</b> Each crop is placed on the hands, the anvil's horn, the chain or the kettle. A narrow crop also removes most of what made the pictures differ: the sunlit wall, the blurred street.</li>
+<li><b>Direct labels</b> Each trade is named under its own picture with what it makes and when it is open, on one baseline.</li>
+<li><b>Display setting</b> The heading at 60 px, leading 0.96, one word in italic; names at 24 px, text at 14 px.</li>
+<li><b>Negative space as a shape</b> The heading and the paragraph close the field above the row from both sides; the row ends on the section's margins.</li>
+    </ol>
+  </section>
+</article>
+  <p class="craft-file"><a href="pairs/photo-grade.html">pairs/photo-grade.html</a></p>
 </main>
 </body>
 </html>
