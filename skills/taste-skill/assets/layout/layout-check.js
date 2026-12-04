@@ -54,12 +54,16 @@ window.lyRules = (() => {
   const own = 'section[data-own]';
   const isPeek = hero => hero?.matches('.hero--peek, .hero--centred:has(.hero__window)');
   const peekFrame = hero => hero.querySelector('.hero__window,.app-frame,.device') || hero.querySelector('.hero__collage,.hero__media,.hero__art,.hero-visual,.panel');
+  // what of the window the first screen must show: 44% of the screen's height, never under 300px (396px at 1440x900,
+  // 338px at 1024x768: a fixed 420px left no room for a two-line headline on a short laptop), all of a shorter window;
+  // on a phone 300px (layout-v4.md, Product window; gate.md)
+  const peekNeed = h => Math.min(h, innerWidth < 640 ? 300 : Math.max(300, Math.round(innerHeight * 0.44)));
   function peek(hero) {
     if (!isPeek(hero)) return null;
     const frame = peekFrame(hero);
     if (!frame) return null;
     const r = frame.getBoundingClientRect(), top = r.top + scrollY;
-    return top >= 0 && r.height <= 761 && r.height > 0 && innerHeight - top >= Math.min(r.height, innerWidth < 640 ? 300 : 420) - 1 ? frame : null;
+    return top >= 0 && r.height <= 761 && r.height > 0 && innerHeight - top >= peekNeed(r.height) - 1 ? frame : null;
   }
   function picks(hero) {
     const row = hero?.querySelector(':scope > .hero-picks');
@@ -377,7 +381,7 @@ window.lyRules = (() => {
     }
     return out;
   }
-  return {faqAnswers,choiceStatus,isPeek,peek,peekFrame,picks,edgePicture,edgeWords,itemRail,mirrored,booking,colour,air,holdsStage,stickyStage,fullPicture,emptyRun,blankRun,explaining,fact,page,still,counters,changedCounters};
+  return {faqAnswers,choiceStatus,isPeek,peek,peekNeed,peekFrame,picks,edgePicture,edgeWords,itemRail,mirrored,booking,colour,air,holdsStage,stickyStage,fullPicture,emptyRun,blankRun,explaining,fact,page,still,counters,changedCounters};
 })();
 
 window.lyCheck = function lyCheck(opts = {}) {
@@ -593,11 +597,11 @@ window.lyCheck = function lyCheck(opts = {}) {
     if (window.lyRules.isPeek(hero.el) && !frame) {
       const r = window.lyRules.peekFrame(hero.el)?.getBoundingClientRect();
       const h = r?.height || 0, top = r ? r.top + sy : 0;
-      const visible = Math.max(0, Math.min(vh, top + h) - Math.max(0, top)), min = Math.min(h, vw < 640 ? 300 : 420);
+      const visible = Math.max(0, Math.min(vh, top + h) - Math.max(0, top)), min = window.lyRules.peekNeed(h);
       const detail = !h ? 'The peek hero has no visible window and needs one, so add a .hero__window with content.'
         : h > 761 ? `The window is ${Math.round(h)}px tall against a 760px maximum, so cap its height and let its contents scroll.`
         : top < 0 ? `The window starts at y ${R1(top)}px and must start at or below 0px, so remove its negative offset.`
-        : `The first screen shows ${R1(visible)}px of the window and needs ${R1(min)}px, so reduce the space above it.`;
+        : `The first screen shows ${R1(visible)}px of the window and needs ${R1(min)}px (${vw < 640 ? '300px on a phone' : min < h ? '44% of the ' + vh + 'px screen, at least 300px' : 'all of it'}), so reduce the space above it.`;
       add('hero-fold', name(hero.el), detail);
     }
     const fold = vh + (window.lyRules.picks(hero.el)?.offsetHeight || 0);

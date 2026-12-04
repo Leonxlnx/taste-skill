@@ -549,14 +549,14 @@ h1.ly-locked { white-space: nowrap; text-wrap: nowrap; }
 .ly-mark::before, .ly-mark::after { content: ""; position: absolute; top: 27%; width: 13%; height: 42%; border-radius: 99px; background: var(--bg); transform: skewX(-12deg); }
 .ly-mark::before { left: 31%; } .ly-mark::after { left: 56%; }
 @media (min-width: 640px) and (max-width: 1199px) and (max-height: 800px) {
-  :where(:root:not(.vh-js)) main > .hero--centred { --hgap: var(--s-5); }
+  :where(:root:not(.vh-js)) main > .hero--centred { --hgap: var(--s-5); --hero-clearance: var(--hgap); }
   :where(:root:not(.vh-js)) .hero--centred .hero__c > .pill { display: none; }
   :where(:root:not(.vh-js)) .hero--centred h1 { max-width: none; font-size: clamp(40px, 4.5vw, 54px); }
 }
 /* the same where the starter's head script holds the screen height (html.vh-800): a height query switches
    while the toolbar of Chrome or Brave on iOS hides and shows */
 @media (min-width: 640px) and (max-width: 1199px) {
-  :where(:root.vh-800) main > .hero--centred { --hgap: var(--s-5); }
+  :where(:root.vh-800) main > .hero--centred { --hgap: var(--s-5); --hero-clearance: var(--hgap); }
   :where(:root.vh-800) .hero--centred .hero__c > .pill { display: none; }
   :where(:root.vh-800) .hero--centred h1 { max-width: none; font-size: clamp(40px, 4.5vw, 54px); }
 }

@@ -384,6 +384,39 @@ if (want('share-fresh')) {
   ok('share-image: a card older than the page FAILs with the exact shoot and copy; one made after the last edit passes');
 }
 
+// ---------------------------------------------------------------- fix-15 item 3: the peek at 1024x768
+// r9 Harborline: the peek rule wanted 420 px of the window on every desktop screen; at 1024x768 under a two-line
+// headline the kit's centred hero showed 253 px (122 px of air above the h1 that the short-screen rule's smaller --hgap
+// never reached). The rule is now 44% of the first screen, never under 300 px (396 at 900, 338 at 768), and the short
+// screen's centred hero takes its smaller air. The kit's peek hero with a two-line headline passes at both sizes; one
+// that piles words over its window FAILs and says the share.
+if (want('peek-share') && browser) {
+  const kit = (h1, extra = '') => fs.readFileSync(path.join(SKILL, 'assets/layout/hero-centred.html'), 'utf8')
+    .replace('href="../system.css"', 'href="assets/system.css"').replace('href="../ui/cards.css"', 'href="assets/ui/cards.css"')
+    .replace('href="layout.css"', 'href="assets/layout/layout.css"').replace('href="demo.css"', 'href="assets/layout/demo.css"').replaceAll('src="img/', 'src="assets/layout/img/')
+    .replace('src="layout.js"', 'src="assets/layout/layout.js"').replace('src="../system.js"', 'src="assets/system.js"')
+    .split('\n').filter((l) => !/fonts\.(googleapis|gstatic)/.test(l)).join('\n')
+    .replace('<h1 id="hero-h">Relay answers your support inbox</h1>', `<h1 id="hero-h">${h1}</h1>${extra}`);
+  const fold = async (name, html) => {
+    const file = path.join(TMP, name + '.html');
+    fs.writeFileSync(file, html);
+    const r = await runCheck([path.join(SKILL, 'assets/layout/check.mjs'), '--url', file, '--profile', profile, '--sizes', '1440x900,1024x768', '--json', '--no-stress', '--still'], TMP, 300000);
+    assert.ok(!r.timedOut && [0, 1].includes(r.status), 'check.mjs ran: ' + (r.error || r.stderr));
+    return JSON.parse(r.stdout).flatMap((row) => row.findings.filter((f) => f.rule === 'hero-fold').map((f) => row.size + ' ' + f.detail));
+  };
+  const two = kit('Relay answers your support inbox while you sleep');
+  assert.ok(two.includes('Relay answers your support inbox while you sleep'), 'the demo took the two-line headline');
+  const shows = (html) => withPage('peek-two-m', html, ({ ev }) => ev(`JSON.stringify((() => { const h = document.querySelector('.hero h1').getBoundingClientRect(), w = document.querySelector('.hero__window').getBoundingClientRect(); return [Math.round(h.height / parseFloat(getComputedStyle(document.querySelector('.hero h1')).lineHeight)), Math.round(innerHeight - w.top)]; })())`), { width: 1024, height: 768 }).then(JSON.parse);
+  const seen = await shows(two), before = await shows(two.replace('</head>', '<style>main > .hero--centred { --hero-clearance: 122px !important; }</style></head>'));
+  assert.equal(seen[0], 2, 'the headline sets on two lines at 1024: ' + JSON.stringify(seen));
+  assert.ok(seen[1] >= 338, 'at 1024x768 the window shows 338 px or more: ' + JSON.stringify(seen));
+  assert.ok(before[1] < 420, 'the old kit air showed under the old 420 px: ' + JSON.stringify(before));
+  assert.deepEqual(await fold('peek-two', two), [], 'the kit\'s peek hero with a two-line headline passes at 1440x900 and 1024x768');
+  const piled = await fold('peek-piled', kit('Relay answers your support inbox while you sleep', '<p class="hero__lead">Three more lines of words over the window push it down the first screen until little of it shows; a short laptop keeps the headline, the lead and the buttons, and nothing else above the window, so this paragraph is the one to cut.</p><div style="height:160px"></div>'));
+  assert.ok(piled.some((d) => /^1024x768 The first screen shows \d+(\.\d)?px of the window and needs 338px \(44% of the 768px screen, at least 300px\)/.test(d)), 'words piled over the window FAIL and say the share: ' + JSON.stringify(piled));
+  ok(`the peek at 1024x768: a two-line headline shows ${seen[1]} px of the window (need 338; the old air ${before[1]} px against the old 420) and passes; words piled over it FAIL with the share`);
+}
+
 if (browser) {
   // the kit link first, alone (a non-recursive rmdir removes a junction, never what it points at), then the scratch
   try { fs.rmdirSync(path.join(TMP, 'assets')); } catch { try { fs.unlinkSync(path.join(TMP, 'assets')); } catch { /* gone */ } }
