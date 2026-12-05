@@ -106,7 +106,7 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
 [data-pair="phone-app"] .ph-check { width: 28px; height: 28px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--ink) 22%, transparent); display: grid; place-items: center; }
 [data-pair="phone-app"] .ph-item[data-done] .ph-check { background: var(--accent); box-shadow: none; }
 [data-pair="phone-app"] .ph-check svg { width: 13px; height: 13px; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-/* the one selected state: the next habit, ringed in the focal colour */
+/* the one selected state: the next task, ringed in the focal colour */
 [data-pair="phone-app"] .ph-item[data-next] { background: color-mix(in oklab, var(--accent) 7%, #fff); }
 [data-pair="phone-app"] .ph-item[data-next] .ph-check { box-shadow: inset 0 0 0 2px var(--accent), 0 0 0 4px color-mix(in oklab, var(--accent) 16%, transparent); }
 
@@ -1457,25 +1457,25 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
 <article class="craft-pair" data-pair="phone-app" id="phone-app">
   <header class="craft-head">
     <h2>An app screen in a phone</h2>
-    <p>The Today screen of a habit tracker. The crude one is a small outlined phone with three rows, set beside a number and a mascot that have nothing to do with each other. The finished one is a whole screen in a phone that fills its panel, with two things overlapping it.</p>
+    <p>The Today screen of a plant-care app. The crude one is a small outlined phone with three rows, set beside a number and a mascot that have nothing to do with each other. The finished one is a whole screen in a phone that fills its panel, with two things overlapping it.</p>
   </header>
   <div class="pair" data-layout="side">
     <figure class="crude">
       <div class="stage">
 <div class="cr-phone" role="img" aria-label="Crude: a small outlined phone with three rows">
   <b>Today <small>Sunday</small></b>
-  <div class="cr-row"><span>Stretch<br>●●●●●●●</span><span>Tap</span></div>
-  <div class="cr-row"><span>Read ten<br>pages<br>●●● ●●●</span><span>Done</span></div>
-  <div class="cr-row"><span>Water the<br>plants<br>● ● ● ○○</span><span>Tap</span></div>
+  <div class="cr-row"><span>Water<br>the fern</span><span>Tap</span></div>
+  <div class="cr-row"><span>Turn the<br>monstera</span><span>Done</span></div>
+  <div class="cr-row"><span>Feed the<br>basil</span><span>Tap</span></div>
 </div>
-<p class="cr-stat"><small>Stretch streak with today's tap</small><b>12</b>days in a row</p>
+<p class="cr-stat"><small>Fern, watered on time</small><b>12</b>days in a row</p>
 <svg class="cr-blob" viewBox="0 0 128 128" aria-hidden="true">
-  <g fill="#404b4c"><rect x="35" y="110" width="22" height="10" rx="5"/><rect x="71" y="110" width="22" height="10" rx="5"/><path d="M21 82Q5 74 7 52" fill="none" stroke="#404b4c" stroke-width="9" stroke-linecap="round"/><path d="M22 96C12 66 30 30 64 28C100 26 118 58 108 94C105 108 90 114 64 114C38 114 26 108 22 96Z"/></g>
+  <path d="M64 28C62 18 70 12 80 12C78 22 72 28 64 28Z" fill="#7aa055"/><g fill="#6e5a44"><rect x="35" y="110" width="22" height="10" rx="5"/><rect x="71" y="110" width="22" height="10" rx="5"/><path d="M21 82Q5 74 7 52" fill="none" stroke="#6e5a44" stroke-width="9" stroke-linecap="round"/><path d="M22 96C12 66 30 30 64 28C100 26 118 58 108 94C105 108 90 114 64 114C38 114 26 108 22 96Z"/></g>
   <path d="M20 88C44 78 84 78 110 90L109 100C84 90 44 90 22 100Z" fill="#e3e5e4"/>
   <circle cx="48" cy="58" r="7" fill="#fff"/><circle cx="80" cy="58" r="7" fill="#fff"/><circle cx="50" cy="59" r="3.2"/><circle cx="82" cy="59" r="3.2"/>
 </svg>
       </div>
-      <figcaption><b>As built.</b> The hero of a test page for a habit tracker (round 7), rebuilt at its real pixel sizes: a 140 x 290 phone with a 5 px stroke and three rows, about a tenth of its grey frame.</figcaption>
+      <figcaption><b>As built.</b> The hero as first built, rebuilt at its real pixel sizes: a 140 x 290 phone with a 5 px stroke and three rows, about a tenth of its grey frame.</figcaption>
     </figure>
     <figure class="finished">
       <div class="stage">
@@ -1488,30 +1488,30 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
     </div>
     <div class="ph-head">
       <div><small>Sunday, 12 October</small><b>Today</b></div>
-      <span class="ph-streak"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7.4 1c.4 2.300 3.600 3.700 3.600 7.200A4 4 0 0 1 3 8.200c0-1.300.6-2.300 1.400-3 .1 1 .6 1.700 1.300 2C5.400 5 6 2.600 7.400 1z" fill="#e2664a"/></svg>12</span>
+      <span class="ph-streak"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1C9.600 4.600 11 6.700 11 8.800a4 4 0 0 1-8 0C3 6.700 4.400 4.600 7 1z" fill="#4a9bd1"/></svg>12</span>
     </div>
     <!-- 2. the focal card: the one filled object on the screen -->
     <div class="ph-hero">
-      <div><b>2 of 3 done</b><p>Water the plants is the last tap of the week.</p></div>
+      <div><b>2 of 3 done</b><p>Feeding the basil is the last task today.</p></div>
       <svg viewBox="0 0 62 62" aria-hidden="true"><circle cx="31" cy="31" r="25" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="7"/><circle cx="31" cy="31" r="25" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-dasharray="104.7 157.1" transform="rotate(-90 31 31)"/><text x="31" y="36" text-anchor="middle" font-size="14" font-weight="650" fill="#fff" font-family="var(--font-text)">67%</text></svg>
       <div class="ph-week"><span>M<i></i></span><span>T<i></i></span><span>W<i data-part></i></span><span>T<i></i></span><span>F<i></i></span><span>S<i></i></span><span data-today>S<i data-part></i></span></div>
     </div>
-    <div class="ph-label"><b>Habits</b><span>3 of 5 on Sundays</span></div>
+    <div class="ph-label"><b>Plants</b><span>3 of 5 today</span></div>
     <!-- 3. the list: typical rows, each with an icon tile, two lines and a control; one done, one next, one open -->
     <div class="ph-list">
-      <div class="ph-item" data-done style="--tint:#0f6b74"><span class="ph-ic"><svg viewBox="0 0 18 18"><circle cx="9" cy="3.6" r="1.8"/><path d="M3 7.500l6 1 6-1M9 8.500v4l-3 4M9 12.500l3 4"/></svg></span><div><b>Stretch</b><small>12 days in a row</small></div><span class="ph-check"><svg viewBox="0 0 13 13"><path d="M2.500 6.800l2.800 2.800 5.200-6"/></svg></span></div>
-      <div class="ph-item" data-done style="--tint:#b8662a"><span class="ph-ic"><svg viewBox="0 0 18 18"><path d="M9 4.500C7.500 3.300 5 3 2.500 3.500v10c2.500-.5 5-.200 6.500 1 1.500-1.200 4-1.500 6.500-1v-10C13 3 10.500 3.300 9 4.500zM9 4.500v10"/></svg></span><div><b>Read ten pages</b><small>3 days in a row</small></div><span class="ph-check"><svg viewBox="0 0 13 13"><path d="M2.500 6.800l2.800 2.800 5.200-6"/></svg></span></div>
-      <div class="ph-item" data-next style="--tint:#3f8a4f"><span class="ph-ic"><svg viewBox="0 0 18 18"><path d="M9 16V9M9 9C9 6 7 4 3.500 4c0 3.500 2 5 5.500 5zM9 11c0-2.500 1.800-4.500 5.500-4.500 0 3.200-2 4.500-5.500 4.500z"/></svg></span><div><b>Water the plants</b><small>Sundays and Wednesdays</small></div><span class="ph-check"></span></div>
-      <div class="ph-item" style="--tint:#6a5acd"><span class="ph-ic"><svg viewBox="0 0 18 18"><path d="M14.500 10.500A6 6 0 0 1 7.500 3.500a6 6 0 1 0 7 7z"/></svg></span><div><b>Lights out by eleven</b><small>Tonight, 23:00</small></div><span class="ph-check"></span></div>
-      <div class="ph-item" style="--tint:#c2476a"><span class="ph-ic"><svg viewBox="0 0 18 18"><path d="M9 15S3 11.300 3 7.200A3.200 3.200 0 0 1 9 5.600a3.200 3.200 0 0 1 6 1.600C15 11.300 9 15 9 15z"/></svg></span><div><b>Call home</b><small>Once a week</small></div><span class="ph-check"></span></div>
+      <div class="ph-item" data-done style="--tint:#0f6b74"><span class="ph-ic"><svg viewBox="0 0 18 18"><path d="M9 2.500C11.500 6 13.500 8.300 13.500 11a4.500 4.500 0 0 1-9 0C4.500 8.300 6.500 6 9 2.500z"/></svg></span><div><b>Water the fern</b><small>Every three days</small></div><span class="ph-check"><svg viewBox="0 0 13 13"><path d="M2.500 6.800l2.800 2.800 5.200-6"/></svg></span></div>
+      <div class="ph-item" data-done style="--tint:#b8662a"><span class="ph-ic"><svg viewBox="0 0 18 18"><path d="M14 9a5 5 0 1 1-1.500-3.600M12.500 2.500v3h-3"/></svg></span><div><b>Turn the monstera</b><small>Once a week, to the light</small></div><span class="ph-check"><svg viewBox="0 0 13 13"><path d="M2.500 6.800l2.800 2.800 5.200-6"/></svg></span></div>
+      <div class="ph-item" data-next style="--tint:#3f8a4f"><span class="ph-ic"><svg viewBox="0 0 18 18"><path d="M9 16V9M9 9C9 6 7 4 3.500 4c0 3.500 2 5 5.500 5zM9 11c0-2.500 1.800-4.500 5.500-4.500 0 3.200-2 4.500-5.500 4.500z"/></svg></span><div><b>Feed the basil</b><small>Sundays and Wednesdays</small></div><span class="ph-check"></span></div>
+      <div class="ph-item" style="--tint:#4a6fa5"><span class="ph-ic"><svg viewBox="0 0 18 18"><path d="M14.500 10.500A6 6 0 0 1 7.500 3.500a6 6 0 1 0 7 7z"/></svg></span><div><b>Mist the orchid</b><small>Tonight, 21:00</small></div><span class="ph-check"></span></div>
+      <div class="ph-item" style="--tint:#c2476a"><span class="ph-ic"><svg viewBox="0 0 18 18"><path d="M4 8h10l-1.500 7h-7zM3 6h12v2H3zM9 6V3"/></svg></span><div><b>Repot the fig</b><small>Once a month</small></div><span class="ph-check"></span></div>
     </div>
   </div>
 </div>
 <!-- 4. two cards in front of the phone. Each crosses the phone's edge, so there are three layers: ground, phone, cards. -->
-<div class="ph-float ph-float--stat"><small>Stretch, with today's tap</small><b>12<span>days</span></b>
+<div class="ph-float ph-float--stat"><small>Fern, watered on time</small><b>12<span>days</span></b>
   <div class="ph-run" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </div>
-<div class="ph-float ph-float--note"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.400l3.200 3.200L13 4.400" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><b>Review ready</b><small>17 of 21 taps</small></div></div>
+<div class="ph-float ph-float--note"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.400l3.200 3.200L13 4.400" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><b>Week ready</b><small>17 of 21 tasks</small></div></div>
       </div>
       <figcaption><b>Finished.</b> The same idea, executed with the moves below.</figcaption>
     </figure>
@@ -1520,8 +1520,8 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
     <h3>The moves that made the difference</h3>
     <ol>
 <li><b>Fill the frame</b> The phone is 304 px wide in a 628 px panel and taller than the panel, so the lower edge crops it. The crude phone is 140 px wide and floats.</li>
-<li><b>Whole screen</b> Status bar, dated header, a summary card, a list of five rows and a streak chip. Three rows in an empty rectangle read as a wireframe.</li>
-<li><b>One focal colour</b> Teal carries the summary card, the done ticks and the ring around the next habit. Icon tiles are tinted at 16%, so they add life without competing.</li>
+<li><b>Whole screen</b> Status bar, dated header, a summary card, a list of five rows and a progress chip. Three rows in an empty rectangle read as a wireframe.</li>
+<li><b>One focal colour</b> Teal carries the summary card, the done ticks and the ring around the next task. Icon tiles are tinted at 16%, so they add life without competing.</li>
 <li><b>One selected state</b> Two rows done, one row next (tinted, ringed), two open. A list where every row looks the same shows no moment in time.</li>
 <li><b>Nested radii</b> Body 50, bezel 10, screen 40, cards 22 and 18, icon tiles 10: every inner corner is the outer one minus the gap.</li>
 <li><b>Depth by layering</b> Lit ground, phone, then two cards that cross the phone's edges, each with a tight and a wide shadow thrown the same way.</li>
@@ -2266,7 +2266,7 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
 <article class="craft-pair" data-pair="route-map" id="route-map">
   <header class="craft-head">
     <h2>A map with a route</h2>
-    <p>The Saturday run that starts and ends at the bakery. The crude map is a grey box with a line and two dots. The finished one has land, water, parks and three ranks of street, a route with a casing and kilometre marks, labels with a halo, and a card that crosses the map.</p>
+    <p>The Saturday run that starts and ends at the running shop. The crude map is a grey box with a line and two dots. The finished one has land, water, parks and three ranks of street, a route with a casing and kilometre marks, labels with a halo, and a card that crosses the map.</p>
   </header>
   <div class="pair" data-layout="side">
     <figure class="crude">
@@ -2283,7 +2283,7 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
     </figure>
     <figure class="finished">
       <div class="stage">
-<svg viewBox="0 0 640 520" role="img" aria-label="Finished: a street map with a river, two bridges and a park, a 7.4 kilometre loop marked from the bakery, and a card with distance, time and climb">
+<svg viewBox="0 0 640 520" role="img" aria-label="Finished: a street map with a river, two bridges and a park, a 7.4 kilometre loop marked from the running shop, and a card with distance, time and climb">
   <defs>
     <!-- the river's middle line divides two districts whose street grids run at different angles -->
     <clipPath id="map-north"><path d="M-20 -20H660V410C540 420 470 370 340 370C220 370 120 290 -20 310Z"/></clipPath>
@@ -2415,7 +2415,7 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
 <article class="craft-pair" data-pair="data-picture" id="data-picture">
   <header class="craft-head">
     <h2>A data picture</h2>
-    <p>A week of three habits and what it adds up to. The crude one is three thin bars in a corner with the finding in small print underneath. The finished one makes the finding the picture: one line emphasised, the others quiet, every series labelled at its end, and a note on the day that mattered.</p>
+    <p>Dry spells in three towns and what they add up to. The crude one is three thin bars in a corner with the finding in small print underneath. The finished one makes the finding the picture: one line emphasised, the others quiet, every series labelled at its end, and a note on the day that mattered.</p>
   </header>
   <div class="pair" data-layout="side">
     <figure class="crude">
@@ -2423,20 +2423,20 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
 <svg viewBox="0 0 640 480" role="img" aria-label="Crude: three small bars with a heading, in the corner of an empty frame">
   <rect width="640" height="480" fill="#fff"/>
   <g font-family="var(--font-text)" fill="#333">
-    <text x="330" y="196" font-size="12">Streaks you carry into Monday</text>
-    <text x="330" y="216" font-size="9" fill="#666">The same three habits, counted in days.</text>
-    <text x="334" y="246" font-size="11">Stretch</text><text x="334" y="270" font-size="11">Read</text><text x="334" y="294" font-size="11">Water</text>
+    <text x="330" y="196" font-size="12">Dry spells going into Monday</text>
+    <text x="330" y="216" font-size="9" fill="#666">Three towns, counted in dry days.</text>
+    <text x="334" y="246" font-size="11">Murcia</text><text x="334" y="270" font-size="11">Alicante</text><text x="334" y="294" font-size="11">Elche</text>
     <text x="612" y="246" font-size="11" text-anchor="end">12 d</text><text x="612" y="270" font-size="11" text-anchor="end">3 d</text><text x="612" y="294" font-size="11" text-anchor="end">1 d</text>
   </g>
   <path d="M388 230V302" stroke="#ccc"/>
   <rect x="389" y="238" width="176" height="8" fill="#04535e"/><rect x="389" y="262" width="44" height="8" fill="#777"/><rect x="389" y="286" width="15" height="8" fill="#777"/>
 </svg>
       </div>
-      <figcaption><b>As built.</b> The "streaks you carry into Monday" chart of a test page for a habit tracker (round 7), rebuilt at its real size: three bars 8 px tall in a 300 x 70 px chart, set in a frame four times as wide.</figcaption>
+      <figcaption><b>As built.</b> The "dry spells going into Monday" chart as first built, rebuilt at its real size: three bars 8 px tall in a 300 x 70 px chart, set in a frame four times as wide.</figcaption>
     </figure>
     <figure class="finished">
       <div class="stage">
-<svg viewBox="0 0 640 480" role="img" aria-label="Finished: a chart of three streaks over four weeks. Stretch climbs to 12 days; reading and watering break and restart.">
+<svg viewBox="0 0 640 480" role="img" aria-label="Finished: a chart of three dry spells over four weeks. Murcia climbs to 12 days; Alicante and Elche break and restart.">
   <defs>
     <linearGradient id="dp-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f6b74" stop-opacity=".2"/><stop offset="1" stop-color="#0f6b74" stop-opacity="0"/></linearGradient>
     <filter id="dp-tight" filterUnits="userSpaceOnUse" x="0" y="0" width="640" height="480"><feGaussianBlur stdDeviation="4"/></filter>
@@ -2445,12 +2445,12 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
 
   <!-- 1. the finding, as a headline and one figure. The chart is the proof under it. -->
   <g font-family="var(--font-text)" fill="#10201f">
-    <text x="36" y="56" font-size="13" fill="#5d6f6d">Streaks, 15 September to 12 October</text>
-    <text x="36" y="118" font-family="var(--font-display)" font-size="64" font-weight="650" letter-spacing="-3">12<tspan font-size="22" font-weight="500" letter-spacing="-.3" dx="8">days of stretching in a row</tspan></text>
-    <text x="36" y="146" font-size="14" fill="#5d6f6d">Your longest run yet. Reading and watering both broke and began again.</text>
+    <text x="36" y="56" font-size="13" fill="#5d6f6d">Dry days in a row, 15 September to 12 October</text>
+    <text x="36" y="118" font-family="var(--font-display)" font-size="64" font-weight="650" letter-spacing="-3">12<tspan font-size="22" font-weight="500" letter-spacing="-.3" dx="8">dry days in a row in Murcia</tspan></text>
+    <text x="36" y="146" font-size="14" fill="#5d6f6d">The longest dry spell this autumn. Alicante and Elche had rain.</text>
   </g>
 
-  <!-- PLOT: x = 28 days from 60 to 540 (17.78 px a day), y = streak length, 0 at 420, 12 at 204 (18 px a day) -->
+  <!-- PLOT: x = 28 days from 60 to 540 (17.78 px a day), y = days since rain, 0 at 420, 12 at 204 (18 px a day) -->
   <!-- 2. weekend bands and three gridlines at 7%: felt, not read -->
   <g fill="#10201f" fill-opacity=".035"><rect x="148.900" y="186" width="35.600" height="234"/><rect x="273.300" y="186" width="35.600" height="234"/><rect x="397.800" y="186" width="35.600" height="234"/><rect x="522.200" y="186" width="17.800" height="234"/></g>
   <g stroke="#10201f" stroke-opacity=".08"><path d="M60 348H540M60 276H540M60 204H540"/></g>
@@ -2458,7 +2458,7 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
   <g font-family="var(--font-text)" font-size="11" fill="#7b8a88" text-anchor="end"><text x="52" y="352">4</text><text x="52" y="280">8</text><text x="52" y="208">12</text></g>
   <g font-family="var(--font-text)" font-size="11" fill="#7b8a88" text-anchor="middle"><text x="113" y="440">Week 1</text><text x="238" y="440">Week 2</text><text x="362" y="440">Week 3</text><text x="486" y="440">Week 4</text></g>
 
-  <!-- 3. the two quiet series: thin, grey-green, stepped (a streak grows a day at a time and falls to zero) -->
+  <!-- 3. the two quiet series: thin, grey-green, stepped (a dry spell grows a day at a time and falls to zero with rain) -->
   <g fill="none" stroke-linejoin="round" stroke-linecap="round">
     <path d="M60 402L77.800 384 95.600 366 113.300 348 131.100 330 148.900 312 166.700 420 184.400 402 202.200 384 220 366 237.800 420 255.600 402 273.300 384 291.100 366 308.900 348 326.700 330 344.400 312 362.200 294 380 420 397.800 420 415.600 402 433.300 384 451.100 420 468.900 420 486.700 402 504.400 384 522.200 366 540 366" stroke="#9aa9a6" stroke-width="1.800"/>
     <path d="M60 420L77.800 420 95.600 402 113.300 420 131.100 420 148.900 420 166.700 402 184.400 420 202.200 420 220 402 237.800 420 255.600 420 273.300 420 291.100 402 308.900 420 326.700 402 344.400 420 362.200 420 380 420 397.800 420 415.600 402 433.300 420 451.100 420 468.900 402 486.700 420 504.400 420 522.200 420 540 402" stroke="#b9c4c2" stroke-width="1.800" stroke-dasharray="1 5"/>
@@ -2473,16 +2473,16 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
 
   <!-- 5. direct labels at the line ends, in the line's own tone. No legend. -->
   <g font-family="var(--font-text)" font-size="12.500">
-    <text x="554" y="200" font-weight="700" fill="#0f6b74">Stretch</text><text x="554" y="215" fill="#0f6b74">12 days</text>
-    <text x="554" y="364" fill="#6f807d">Read</text><text x="554" y="379" fill="#6f807d" font-size="11.500">3 days</text>
-    <text x="554" y="408" fill="#8b9997">Water</text><text x="554" y="422" fill="#8b9997" font-size="11.500">1 day</text>
+    <text x="554" y="200" font-weight="700" fill="#0f6b74">Murcia</text><text x="554" y="215" fill="#0f6b74">12 days</text>
+    <text x="554" y="364" fill="#6f807d">Alicante</text><text x="554" y="379" fill="#6f807d" font-size="11.500">3 days</text>
+    <text x="554" y="408" fill="#8b9997">Elche</text><text x="554" y="422" fill="#8b9997" font-size="11.500">1 day</text>
   </g>
 
   <!-- 6. two notes on the points that matter, each with a short leader. One names the break, one the record. -->
   <g font-family="var(--font-text)" font-size="11.500" fill="#10201f">
     <path d="M326.700 420V196" stroke="#10201f" stroke-opacity=".35" stroke-dasharray="2 3"/>
-    <g transform="translate(214 172)"><rect width="112" height="40" rx="8" fill="#10201f" opacity=".16" filter="url(#dp-tight)" transform="translate(0 3)"/><rect width="112" height="40" rx="8" fill="#fffdf8"/><text x="10" y="17" font-weight="650">Missed on 30 Sep</text><text x="10" y="32" fill="#5d6f6d">Travel day, no tap</text></g>
-    <path d="M184.400 240V226" stroke="#10201f" stroke-opacity=".35"/><text x="184.400" y="220" text-anchor="middle" fill="#5d6f6d">Old best, 8</text>
+    <g transform="translate(214 172)"><rect width="112" height="40" rx="8" fill="#10201f" opacity=".16" filter="url(#dp-tight)" transform="translate(0 3)"/><rect width="112" height="40" rx="8" fill="#fffdf8"/><text x="10" y="17" font-weight="650">Rain on 30 Sep</text><text x="10" y="32" fill="#5d6f6d">4 mm overnight</text></g>
+    <path d="M184.400 240V226" stroke="#10201f" stroke-opacity=".35"/><text x="184.400" y="220" text-anchor="middle" fill="#5d6f6d">Last record, 8</text>
   </g>
 </svg>
       </div>
@@ -2493,7 +2493,7 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
     <h3>The moves that made the difference</h3>
     <ol>
 <li><b>Scale contrast</b> The finding is a 64 px figure with its sentence beside it; axis text is 11 px. The crude chart sets everything at 9 to 12 px, so nothing is the point.</li>
-<li><b>One emphasised series</b> Stretch is a 3 px line in the accent with a fill fading out and a dot a day. The two others are 1.8 px in grey-green, one dotted. Three equal bars would hide which one matters.</li>
+<li><b>One emphasised series</b> Murcia is a 3 px line in the accent with a fill fading out and a dot a day. The two others are 1.8 px in grey-green, one dotted. Three equal bars would hide which one matters.</li>
 <li><b>Direct labels</b> Each line is named at its right end, in its own tone, with its value. There is no legend to look across to.</li>
 <li><b>Annotate the point</b> Two notes with leaders: the day the run broke and the old best of eight. The end point is the largest mark on the chart.</li>
 <li><b>Fill the frame</b> The plot is 480 of 640 px wide and 234 px tall. The crude one is a quarter of its frame.</li>
@@ -2609,7 +2609,7 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
 <article class="craft-pair" data-pair="icons" id="icons">
   <header class="craft-head">
     <h2>A small set of icons in one style</h2>
-    <p>Twelve icons for a habit tracker. The crude set is what you get when each icon is drawn when it is needed: different weights, corners, sizes and fills. The finished set shares one grid, one stroke, one corner and one way of using the accent, and is shown at the size it will be used.</p>
+    <p>Twelve icons for a home-heating app. The crude set is what you get when each icon is drawn when it is needed: different weights, corners, sizes and fills. The finished set shares one grid, one stroke, one corner and one way of using the accent, and is shown at the size it will be used.</p>
   </header>
   <div class="pair" data-layout="side">
     <figure class="crude">
@@ -2627,7 +2627,7 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
     <g transform="translate(92 106) scale(1.4)"><path d="M19 14.500A8 8 0 0 1 9.500 5a8 8 0 1 0 9.500 9.500z" fill="#777"/></g>
     <g transform="translate(184 112)"><path d="M4 7h16M4 12h16M4 17h16" stroke="#222" stroke-width="4"/></g>
     <g transform="translate(262 108) scale(1.250)"><path d="M12 15V4M8 8l4-4 4 4M5 12v8h14v-8" fill="none" stroke="#222" stroke-width="1" stroke-linejoin="miter"/></g>
-    <g font-family="var(--font-text)" font-size="12" fill="#666"><text x="0" y="62">Week</text><text x="96" y="62">Care</text><text x="184" y="62">Reminder</text><text x="262" y="62">Review</text><text x="350" y="62">Time</text><text x="418" y="62">Done</text></g>
+    <g font-family="var(--font-text)" font-size="12" fill="#666"><text x="0" y="62">Week</text><text x="96" y="62">Care</text><text x="184" y="62">Reminder</text><text x="262" y="62">Usage</text><text x="350" y="62">Time</text><text x="418" y="62">Done</text></g>
   </g>
 </svg>
       </div>
@@ -2682,14 +2682,14 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
   <!-- 2. THE SET at 36 px, twice the use size: the weight and the tone are the same in every tile -->
   <g>
     <g transform="translate(28 268)"><rect width="89" height="86" rx="14" fill="#fff" stroke="#10201f" stroke-opacity=".07"/><use href="#ic-check" transform="translate(26.500 14) scale(1.5)"/><text x="44.500" y="72" text-anchor="middle">Done</text></g>
-    <g transform="translate(127 268)"><rect width="89" height="86" rx="14" fill="#fff" stroke="#10201f" stroke-opacity=".07"/><use href="#ic-flame" transform="translate(26.500 14) scale(1.5)"/><text x="44.500" y="72" text-anchor="middle">Streak</text></g>
+    <g transform="translate(127 268)"><rect width="89" height="86" rx="14" fill="#fff" stroke="#10201f" stroke-opacity=".07"/><use href="#ic-flame" transform="translate(26.500 14) scale(1.5)"/><text x="44.500" y="72" text-anchor="middle">Heating</text></g>
     <g transform="translate(226 268)"><rect width="89" height="86" rx="14" fill="#fff" stroke="#10201f" stroke-opacity=".07"/><use href="#ic-calendar" transform="translate(26.500 14) scale(1.5)"/><text x="44.500" y="72" text-anchor="middle">Week</text></g>
     <g transform="translate(325 268)"><rect width="89" height="86" rx="14" fill="#fff" stroke="#10201f" stroke-opacity=".07"/><use href="#ic-bell" transform="translate(26.500 14) scale(1.5)"/><text x="44.500" y="72" text-anchor="middle">Reminder</text></g>
-    <g transform="translate(424 268)"><rect width="89" height="86" rx="14" fill="#fff" stroke="#10201f" stroke-opacity=".07"/><use href="#ic-book" transform="translate(26.500 14) scale(1.5)"/><text x="44.500" y="72" text-anchor="middle">Read</text></g>
+    <g transform="translate(424 268)"><rect width="89" height="86" rx="14" fill="#fff" stroke="#10201f" stroke-opacity=".07"/><use href="#ic-book" transform="translate(26.500 14) scale(1.5)"/><text x="44.500" y="72" text-anchor="middle">Guide</text></g>
     <g transform="translate(523 268)"><rect width="89" height="86" rx="14" fill="#fff" stroke="#10201f" stroke-opacity=".07"/><use href="#ic-plant" transform="translate(26.500 14) scale(1.5)"/><text x="44.500" y="72" text-anchor="middle">Water</text></g>
     <g transform="translate(28 364)"><rect width="89" height="86" rx="14" fill="#fff" stroke="#10201f" stroke-opacity=".07"/><use href="#ic-moon" transform="translate(26.500 14) scale(1.5)"/><text x="44.500" y="72" text-anchor="middle">Sleep</text></g>
     <g transform="translate(127 364)"><rect width="89" height="86" rx="14" fill="#fff" stroke="#10201f" stroke-opacity=".07"/><use href="#ic-heart" transform="translate(26.500 14) scale(1.5)"/><text x="44.500" y="72" text-anchor="middle">Care</text></g>
-    <g transform="translate(226 364)"><rect width="89" height="86" rx="14" fill="#fff" stroke="#10201f" stroke-opacity=".07"/><use href="#ic-chart" transform="translate(26.500 14) scale(1.5)"/><text x="44.500" y="72" text-anchor="middle">Review</text></g>
+    <g transform="translate(226 364)"><rect width="89" height="86" rx="14" fill="#fff" stroke="#10201f" stroke-opacity=".07"/><use href="#ic-chart" transform="translate(26.500 14) scale(1.5)"/><text x="44.500" y="72" text-anchor="middle">Usage</text></g>
     <g transform="translate(325 364)"><rect width="89" height="86" rx="14" fill="#fff" stroke="#10201f" stroke-opacity=".07"/><use href="#ic-clock" transform="translate(26.500 14) scale(1.5)"/><text x="44.500" y="72" text-anchor="middle">Time</text></g>
     <g transform="translate(424 364)"><rect width="89" height="86" rx="14" fill="#fff" stroke="#10201f" stroke-opacity=".07"/><use href="#ic-sliders" transform="translate(26.500 14) scale(1.5)"/><text x="44.500" y="72" text-anchor="middle">Settings</text></g>
     <g transform="translate(523 364)"><rect width="89" height="86" rx="14" fill="#fff" stroke="#10201f" stroke-opacity=".07"/><use href="#ic-share" transform="translate(26.500 14) scale(1.5)"/><text x="44.500" y="72" text-anchor="middle">Export</text></g>
@@ -2701,8 +2701,8 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
     <rect width="330" height="46" rx="23" fill="#fffdf8"/>
     <rect x="5" y="5" width="96" height="36" rx="18" fill="#0f6b74"/>
     <g style="--x:0"><g transform="translate(17 11)" class="ic-on"><use href="#ic-check"/></g><text x="47" y="27.500" style="fill:#fff;font-weight:600;font-size:12.500px">Today</text></g>
-    <use href="#ic-flame" transform="translate(126 11)"/><text x="154" y="27.500" style="font-size:12.500px">Streaks</text>
-    <use href="#ic-chart" transform="translate(228 11)"/><text x="256" y="27.500" style="font-size:12.500px">Review</text>
+    <use href="#ic-flame" transform="translate(126 11)"/><text x="154" y="27.500" style="font-size:12.500px">Heating</text>
+    <use href="#ic-chart" transform="translate(228 11)"/><text x="256" y="27.500" style="font-size:12.500px">Usage</text>
   </g>
   <g transform="translate(388 470)">
     <use href="#ic-bell" transform="scale(.75)"/><text x="24" y="13.500" style="font-size:12.500px">07:30</text>
@@ -3126,61 +3126,61 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
 <article class="craft-pair" data-pair="pricing" id="pricing">
   <header class="craft-head">
     <h2>Plans to choose</h2>
-    <p>Two plans of an error monitoring tool, Free and Team. The crude section sets them as two lines of text with a price at the far end. The finished section has the same two plans and the same facts, made into two objects you can compare at a glance: each shows what you get as a picture and as measured bars, and the one the page recommends is larger, darker and in front.</p>
+    <p>Two plans of a podcast host, Free and Team. The crude section sets them as two lines of text with a price at the far end. The finished section has the same two plans and the same facts, made into two objects you can compare at a glance: each shows what you get as a picture and as measured bars, and the one the page recommends is larger, darker and in front.</p>
   </header>
   <div class="pair" data-layout="stack">
     <figure class="crude">
       <div class="stage">
 <h4>Free and Team plans</h4>
-<div class="cp-row"><div>Free<small>Up to 1 million events a month.</small><i>Start free plan</i></div><b>$0 <span>/ month</span></b></div>
+<div class="cp-row"><div>Free<small>Up to 1 million plays a month.</small><i>Start free plan</i></div><b>$0 <span>/ month</span></b></div>
 <div class="cp-row"><div>Team</div><b>$49 <span>/ month</span></b></div>
       </div>
-      <figcaption><b>As built.</b> The plans section of a test page for an error monitoring tool (round 6), rebuilt at its sizes: two rows 1,100 px wide and 60 px tall, a name on the left, a price on the right, one button.</figcaption>
+      <figcaption><b>As built.</b> The plans section as first built, rebuilt at its sizes: two rows 1,100 px wide and 60 px tall, a name on the left, a price on the right, one button.</figcaption>
     </figure>
     <figure class="finished">
       <div class="stage">
 <!-- 1. heading, one sentence, the billing switch: the same plans as the crude version -->
-<div class="pr-head"><h4>Free and Team plans</h4><p>Start on Free with one project. Move to Team when the errors of one service start in another.</p>
+<div class="pr-head"><h4>Free and Team plans</h4><p>Start on Free with one show. Move to Team when a second show starts.</p>
   <div class="pr-switch"><span data-on>Monthly</span><span>Yearly, two months off</span></div></div>
-<div class="pr-est"><b>400,000</b>events a month from your storefront
+<div class="pr-est"><b>400,000</b>plays a month from your show
   <div class="pr-track"></div><small><span>Free covers it</span><span>1 million</span></small></div>
 
-<!-- 2. the Free plan: its picture is one project on one lane -->
+<!-- 2. the Free plan: its picture is one show on one lane -->
 <div class="pr-plan pr-free">
   <svg class="pr-pic" viewBox="0 0 312 120" aria-hidden="true"><rect width="312" height="120" fill="#eef2e9"/>
-    <g font-family="ui-monospace, Consolas, monospace" font-size="9.500" fill="#5d6a5e"><text x="14" y="24">storefront</text><text x="254" y="24">7 days</text></g>
+    <g font-family="ui-monospace, Consolas, monospace" font-size="9.500" fill="#5d6a5e"><text x="14" y="24">morning-brief</text><text x="254" y="24">7 days</text></g>
     <path d="M14 38H298" stroke="#141c15" stroke-opacity=".1"/><path d="M14 96H298" stroke="#141c15" stroke-opacity=".1"/>
     <g fill="#b9c4b6"><rect x="16" y="88" width="7" height="6" rx="1.500"/><rect x="28" y="86" width="7" height="8" rx="1.500"/><rect x="40" y="89" width="7" height="5" rx="1.500"/><rect x="52" y="87" width="7" height="7" rx="1.500"/><rect x="64" y="85" width="7" height="9" rx="1.500"/><rect x="76" y="88" width="7" height="6" rx="1.500"/><rect x="88" y="89" width="7" height="5" rx="1.500"/><rect x="100" y="86" width="7" height="8" rx="1.500"/><rect x="112" y="88" width="7" height="6" rx="1.500"/><rect x="124" y="87" width="7" height="7" rx="1.500"/><rect x="136" y="89" width="7" height="5" rx="1.500"/><rect x="148" y="86" width="7" height="8" rx="1.500"/></g>
     <g fill="#e2623a"><rect x="172" y="74" width="7" height="20" rx="1.500"/><rect x="184" y="62" width="7" height="32" rx="1.500"/><rect x="196" y="52" width="7" height="42" rx="1.500"/><rect x="208" y="58" width="7" height="36" rx="1.500"/><rect x="220" y="66" width="7" height="28" rx="1.500"/><rect x="232" y="76" width="7" height="18" rx="1.500"/></g>
     <g fill="#b9c4b6"><rect x="244" y="86" width="7" height="8" rx="1.500"/><rect x="256" y="88" width="7" height="6" rx="1.500"/><rect x="268" y="87" width="7" height="7" rx="1.500"/><rect x="280" y="89" width="7" height="5" rx="1.500"/></g>
     <path d="M163 38V96" stroke="#1d3a22" stroke-dasharray="2 3"/><rect x="158.500" y="42" width="9" height="9" rx="2" transform="rotate(45 163 46.500)" fill="#1d3a22"/></svg>
-  <h5>Free<i>1 project</i></h5>
+  <h5>Free<i>1 show</i></h5>
   <div class="pr-price"><b>$0</b><span>for as long as you like</span></div>
-  <dl><dt>Events</dt><div class="pr-bar"><span style="width:10%"></span></div><dd>1 million</dd>
+  <dl><dt>Plays</dt><div class="pr-bar"><span style="width:10%"></span></div><dd>1 million</dd>
       <dt>History</dt><div class="pr-bar"><span style="width:8%"></span></div><dd>7 days</dd>
       <dt>Seats</dt><div class="pr-seats"><i></i><i></i><i></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i></div><dd>3</dd></dl>
   <div class="pr-go">Start free plan</div>
 </div>
 
-<!-- 3. the Team plan: its picture is three services on one timeline, and it is the focal point -->
+<!-- 3. the Team plan: its picture is three shows on one timeline, and it is the focal point -->
 <div class="pr-plan pr-team">
   <svg class="pr-pic" viewBox="0 0 408 150" aria-hidden="true"><defs><linearGradient id="pr-hot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb08c"/><stop offset="1" stop-color="#e2623a"/></linearGradient></defs>
     <rect width="408" height="150" fill="#0a150e"/><rect x=".5" y=".5" width="407" height="149" rx="12" fill="none" stroke="#f1f6ee" stroke-opacity=".1"/>
-    <g font-family="ui-monospace, Consolas, monospace" font-size="9.500" fill="#93a093"><text x="28" y="32">storefront</text><text x="28" y="72">checkout-api</text><text x="28" y="112">inventory</text><text x="348" y="140">90 days</text></g>
+    <g font-family="ui-monospace, Consolas, monospace" font-size="9.500" fill="#93a093"><text x="28" y="32">morning-brief</text><text x="28" y="72">field-notes</text><text x="28" y="112">late-shift</text><text x="348" y="140">90 days</text></g>
     <circle cx="18" cy="29" r="3" fill="#c6f19d"/><circle cx="18" cy="69" r="3" fill="#ff8a5c"/><circle cx="18" cy="109" r="3" fill="#9ad0c2"/>
     <g stroke="#f1f6ee" stroke-opacity=".09"><path d="M112 44H394M112 84H394M112 124H394"/></g>
-    <!-- storefront: errors after the deploy below -->
+    <!-- the first show: plays after the episode below -->
     <g fill="#3a4a3c"><rect x="114" y="38" width="6" height="4" rx="1"/><rect x="124" y="37" width="6" height="5" rx="1"/><rect x="134" y="38" width="6" height="4" rx="1"/><rect x="144" y="36" width="6" height="6" rx="1"/><rect x="154" y="38" width="6" height="4" rx="1"/><rect x="164" y="37" width="6" height="5" rx="1"/><rect x="174" y="38" width="6" height="4" rx="1"/><rect x="184" y="37" width="6" height="5" rx="1"/><rect x="194" y="38" width="6" height="4" rx="1"/><rect x="204" y="36" width="6" height="6" rx="1"/><rect x="214" y="38" width="6" height="4" rx="1"/><rect x="224" y="37" width="6" height="5" rx="1"/></g>
     <g fill="url(#pr-hot)"><rect x="252" y="30" width="6" height="12" rx="1"/><rect x="262" y="24" width="6" height="18" rx="1"/><rect x="272" y="18" width="6" height="24" rx="1"/><rect x="282" y="14" width="6" height="28" rx="1"/><rect x="292" y="16" width="6" height="26" rx="1"/><rect x="302" y="20" width="6" height="22" rx="1"/><rect x="312" y="15" width="6" height="27" rx="1"/><rect x="322" y="19" width="6" height="23" rx="1"/><rect x="332" y="22" width="6" height="20" rx="1"/><rect x="342" y="26" width="6" height="16" rx="1"/><rect x="352" y="30" width="6" height="12" rx="1"/><rect x="362" y="34" width="6" height="8" rx="1"/></g>
-    <!-- checkout-api: the deploy, and the latency that follows it -->
+    <!-- the second show: the new episode, and the plays that follow it -->
     <path d="M238 12V128" stroke="#c6f19d" stroke-opacity=".6" stroke-dasharray="2 3"/><rect x="233" y="60" width="10" height="10" rx="2" transform="rotate(45 238 65)" fill="#c6f19d"/>
     <path d="M114 78l12-1 12 1 12-2 12 1 12-1 12 1 12-1 12 1 12-1 10 0 10-6 10-5 10-4 10-2 12-1 12 1 12-1 12 1 12 0 12 1 12-1" fill="none" stroke="#ff8a5c" stroke-width="1.600" stroke-linejoin="round"/>
-    <!-- inventory: quiet -->
+    <!-- the third show: quiet -->
     <path d="M114 118l14-1 14 1 14-1 14 1 14 0 14-1 14 1 14-1 14 1 14 0 14-1 14 1 14-1 14 1 14 0 14-1 14 1 14-1 14 1" fill="none" stroke="#5b6a5b" stroke-width="1.400"/>
-    <rect x="246" y="56" width="96" height="18" rx="5" fill="#17301f" stroke="#c6f19d" stroke-opacity=".4"/><text x="254" y="68.500" font-family="ui-monospace, Consolas, monospace" font-size="9.500" fill="#c6f19d">v2.18.4 deployed</text></svg>
+    <rect x="246" y="56" width="96" height="18" rx="5" fill="#17301f" stroke="#c6f19d" stroke-opacity=".4"/><text x="254" y="68.500" font-family="ui-monospace, Consolas, monospace" font-size="9.500" fill="#c6f19d">ep. 42 published</text></svg>
   <h5>Team<i>Most teams pick this</i></h5>
   <div class="pr-price"><b>$49</b><span>a month, for the whole team</span></div>
-  <dl><dt>Events</dt><div class="pr-bar"><span style="width:100%"></span></div><dd>10 million</dd>
+  <dl><dt>Plays</dt><div class="pr-bar"><span style="width:100%"></span></div><dd>10 million</dd>
       <dt>History</dt><div class="pr-bar"><span style="width:100%"></span></div><dd>90 days</dd>
       <dt>Seats</dt><div class="pr-seats"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><dd>No limit</dd></dl>
   <div class="pr-go">Start 14 days of Team</div>
@@ -3188,7 +3188,7 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
 </div>
 
 <!-- 4. the one thing that breaks the grid: an alert, which only Team sends -->
-<div class="pr-alert"><b>Tracewell</b><span>checkout-api is failing since </span><em>v2.18.4</em><span>. 41 errors, 38 users. Roll back?</span></div>
+<div class="pr-alert"><b>Castwell</b><span>field-notes is climbing since </span><em>ep. 42</em><span>. 4,100 plays in an hour. Share it?</span></div>
       </div>
       <figcaption><b>Finished.</b> The same idea, executed with the moves below.</figcaption>
     </figure>
@@ -3196,10 +3196,10 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
   <section class="moves" aria-label="The moves that made the difference">
     <h3>The moves that made the difference</h3>
     <ol>
-<li><b>Plans as objects</b> Each plan is a thing with a picture of what you get: one project on one lane, or three services on one timeline. The crude plans are two lines of text, and a visitor has to imagine both.</li>
+<li><b>Plans as objects</b> Each plan is a thing with a picture of what you get: one show on one lane, or three shows on one timeline. The crude plans are two lines of text, and a visitor has to imagine both.</li>
 <li><b>Focal point</b> The plan the page recommends is 100 px wider, dark on a light ground, raised 56 px and lies over the edge of the other. Its price is 88 px against 64 px. Two equal cards would leave the choice to the reader.</li>
 <li><b>One selected state</b> One plan carries the check, one side of the switch is on, and the estimate says which plan covers this visitor. The section shows a moment, not a table.</li>
-<li><b>Direct labels</b> Events, history and seats are drawn to one scale, with the value at the end of each bar: 1 against 10 million, 7 against 90 days, 3 seats against twelve dots. Nothing is a list of ticks.</li>
+<li><b>Direct labels</b> Plays, history and seats are drawn to one scale, with the value at the end of each bar: 1 against 10 million, 7 against 90 days, 3 seats against twelve dots. Nothing is a list of ticks.</li>
 <li><b>Break the grid</b> The alert that only Team sends is turned 3 degrees and lies across the lower edge of the plan. It is the only turned thing.</li>
 <li><b>Depth by layering</b> A ground with one light behind the dark plan, the Free plan, the Team plan over it, the alert in front: four layers, each nearer one with a wider shadow.</li>
     </ol>

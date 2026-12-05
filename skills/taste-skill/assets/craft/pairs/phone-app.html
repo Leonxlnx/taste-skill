@@ -102,7 +102,7 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
 [data-pair="phone-app"] .ph-check { width: 28px; height: 28px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--ink) 22%, transparent); display: grid; place-items: center; }
 [data-pair="phone-app"] .ph-item[data-done] .ph-check { background: var(--accent); box-shadow: none; }
 [data-pair="phone-app"] .ph-check svg { width: 13px; height: 13px; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-/* the one selected state: the next habit, ringed in the focal colour */
+/* the one selected state: the next task, ringed in the focal colour */
 [data-pair="phone-app"] .ph-item[data-next] { background: color-mix(in oklab, var(--accent) 7%, #fff); }
 [data-pair="phone-app"] .ph-item[data-next] .ph-check { box-shadow: inset 0 0 0 2px var(--accent), 0 0 0 4px color-mix(in oklab, var(--accent) 16%, transparent); }
 
@@ -129,25 +129,25 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
 <article class="craft-pair" data-pair="phone-app" id="phone-app">
   <header class="craft-head">
     <h1>An app screen in a phone</h1>
-    <p>The Today screen of a habit tracker. The crude one is a small outlined phone with three rows, set beside a number and a mascot that have nothing to do with each other. The finished one is a whole screen in a phone that fills its panel, with two things overlapping it.</p>
+    <p>The Today screen of a plant-care app. The crude one is a small outlined phone with three rows, set beside a number and a mascot that have nothing to do with each other. The finished one is a whole screen in a phone that fills its panel, with two things overlapping it.</p>
   </header>
   <div class="pair" data-layout="side">
     <figure class="crude">
       <div class="stage">
 <div class="cr-phone" role="img" aria-label="Crude: a small outlined phone with three rows">
   <b>Today <small>Sunday</small></b>
-  <div class="cr-row"><span>Stretch<br>●●●●●●●</span><span>Tap</span></div>
-  <div class="cr-row"><span>Read ten<br>pages<br>●●● ●●●</span><span>Done</span></div>
-  <div class="cr-row"><span>Water the<br>plants<br>● ● ● ○○</span><span>Tap</span></div>
+  <div class="cr-row"><span>Water<br>the fern</span><span>Tap</span></div>
+  <div class="cr-row"><span>Turn the<br>monstera</span><span>Done</span></div>
+  <div class="cr-row"><span>Feed the<br>basil</span><span>Tap</span></div>
 </div>
-<p class="cr-stat"><small>Stretch streak with today's tap</small><b>12</b>days in a row</p>
+<p class="cr-stat"><small>Fern, watered on time</small><b>12</b>days in a row</p>
 <svg class="cr-blob" viewBox="0 0 128 128" aria-hidden="true">
-  <g fill="#404b4c"><rect x="35" y="110" width="22" height="10" rx="5"/><rect x="71" y="110" width="22" height="10" rx="5"/><path d="M21 82Q5 74 7 52" fill="none" stroke="#404b4c" stroke-width="9" stroke-linecap="round"/><path d="M22 96C12 66 30 30 64 28C100 26 118 58 108 94C105 108 90 114 64 114C38 114 26 108 22 96Z"/></g>
+  <path d="M64 28C62 18 70 12 80 12C78 22 72 28 64 28Z" fill="#7aa055"/><g fill="#6e5a44"><rect x="35" y="110" width="22" height="10" rx="5"/><rect x="71" y="110" width="22" height="10" rx="5"/><path d="M21 82Q5 74 7 52" fill="none" stroke="#6e5a44" stroke-width="9" stroke-linecap="round"/><path d="M22 96C12 66 30 30 64 28C100 26 118 58 108 94C105 108 90 114 64 114C38 114 26 108 22 96Z"/></g>
   <path d="M20 88C44 78 84 78 110 90L109 100C84 90 44 90 22 100Z" fill="#e3e5e4"/>
   <circle cx="48" cy="58" r="7" fill="#fff"/><circle cx="80" cy="58" r="7" fill="#fff"/><circle cx="50" cy="59" r="3.2"/><circle cx="82" cy="59" r="3.2"/>
 </svg>
       </div>
-      <figcaption><b>As built.</b> The hero of a test page for a habit tracker (round 7), rebuilt at its real pixel sizes: a 140 x 290 phone with a 5 px stroke and three rows, about a tenth of its grey frame.</figcaption>
+      <figcaption><b>As built.</b> The hero as first built, rebuilt at its real pixel sizes: a 140 x 290 phone with a 5 px stroke and three rows, about a tenth of its grey frame.</figcaption>
     </figure>
     <figure class="finished">
       <div class="stage">
@@ -160,30 +160,30 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
     </div>
     <div class="ph-head">
       <div><small>Sunday, 12 October</small><b>Today</b></div>
-      <span class="ph-streak"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7.4 1c.4 2.300 3.600 3.700 3.600 7.200A4 4 0 0 1 3 8.200c0-1.300.6-2.300 1.400-3 .1 1 .6 1.700 1.300 2C5.400 5 6 2.600 7.400 1z" fill="#e2664a"/></svg>12</span>
+      <span class="ph-streak"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1C9.600 4.600 11 6.700 11 8.800a4 4 0 0 1-8 0C3 6.700 4.400 4.600 7 1z" fill="#4a9bd1"/></svg>12</span>
     </div>
     <!-- 2. the focal card: the one filled object on the screen -->
     <div class="ph-hero">
-      <div><b>2 of 3 done</b><p>Water the plants is the last tap of the week.</p></div>
+      <div><b>2 of 3 done</b><p>Feeding the basil is the last task today.</p></div>
       <svg viewBox="0 0 62 62" aria-hidden="true"><circle cx="31" cy="31" r="25" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="7"/><circle cx="31" cy="31" r="25" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-dasharray="104.7 157.1" transform="rotate(-90 31 31)"/><text x="31" y="36" text-anchor="middle" font-size="14" font-weight="650" fill="#fff" font-family="var(--font-text)">67%</text></svg>
       <div class="ph-week"><span>M<i></i></span><span>T<i></i></span><span>W<i data-part></i></span><span>T<i></i></span><span>F<i></i></span><span>S<i></i></span><span data-today>S<i data-part></i></span></div>
     </div>
-    <div class="ph-label"><b>Habits</b><span>3 of 5 on Sundays</span></div>
+    <div class="ph-label"><b>Plants</b><span>3 of 5 today</span></div>
     <!-- 3. the list: typical rows, each with an icon tile, two lines and a control; one done, one next, one open -->
     <div class="ph-list">
-      <div class="ph-item" data-done style="--tint:#0f6b74"><span class="ph-ic"><svg viewBox="0 0 18 18"><circle cx="9" cy="3.6" r="1.8"/><path d="M3 7.500l6 1 6-1M9 8.500v4l-3 4M9 12.500l3 4"/></svg></span><div><b>Stretch</b><small>12 days in a row</small></div><span class="ph-check"><svg viewBox="0 0 13 13"><path d="M2.500 6.800l2.800 2.800 5.200-6"/></svg></span></div>
-      <div class="ph-item" data-done style="--tint:#b8662a"><span class="ph-ic"><svg viewBox="0 0 18 18"><path d="M9 4.500C7.500 3.300 5 3 2.500 3.500v10c2.500-.5 5-.200 6.500 1 1.500-1.200 4-1.500 6.500-1v-10C13 3 10.500 3.300 9 4.500zM9 4.500v10"/></svg></span><div><b>Read ten pages</b><small>3 days in a row</small></div><span class="ph-check"><svg viewBox="0 0 13 13"><path d="M2.500 6.800l2.800 2.800 5.200-6"/></svg></span></div>
-      <div class="ph-item" data-next style="--tint:#3f8a4f"><span class="ph-ic"><svg viewBox="0 0 18 18"><path d="M9 16V9M9 9C9 6 7 4 3.500 4c0 3.500 2 5 5.500 5zM9 11c0-2.500 1.800-4.500 5.500-4.500 0 3.200-2 4.500-5.500 4.500z"/></svg></span><div><b>Water the plants</b><small>Sundays and Wednesdays</small></div><span class="ph-check"></span></div>
-      <div class="ph-item" style="--tint:#6a5acd"><span class="ph-ic"><svg viewBox="0 0 18 18"><path d="M14.500 10.500A6 6 0 0 1 7.500 3.500a6 6 0 1 0 7 7z"/></svg></span><div><b>Lights out by eleven</b><small>Tonight, 23:00</small></div><span class="ph-check"></span></div>
-      <div class="ph-item" style="--tint:#c2476a"><span class="ph-ic"><svg viewBox="0 0 18 18"><path d="M9 15S3 11.300 3 7.200A3.200 3.200 0 0 1 9 5.600a3.200 3.200 0 0 1 6 1.600C15 11.300 9 15 9 15z"/></svg></span><div><b>Call home</b><small>Once a week</small></div><span class="ph-check"></span></div>
+      <div class="ph-item" data-done style="--tint:#0f6b74"><span class="ph-ic"><svg viewBox="0 0 18 18"><path d="M9 2.500C11.500 6 13.500 8.300 13.500 11a4.500 4.500 0 0 1-9 0C4.500 8.300 6.500 6 9 2.500z"/></svg></span><div><b>Water the fern</b><small>Every three days</small></div><span class="ph-check"><svg viewBox="0 0 13 13"><path d="M2.500 6.800l2.800 2.800 5.200-6"/></svg></span></div>
+      <div class="ph-item" data-done style="--tint:#b8662a"><span class="ph-ic"><svg viewBox="0 0 18 18"><path d="M14 9a5 5 0 1 1-1.500-3.600M12.500 2.500v3h-3"/></svg></span><div><b>Turn the monstera</b><small>Once a week, to the light</small></div><span class="ph-check"><svg viewBox="0 0 13 13"><path d="M2.500 6.800l2.800 2.800 5.200-6"/></svg></span></div>
+      <div class="ph-item" data-next style="--tint:#3f8a4f"><span class="ph-ic"><svg viewBox="0 0 18 18"><path d="M9 16V9M9 9C9 6 7 4 3.500 4c0 3.500 2 5 5.500 5zM9 11c0-2.500 1.800-4.500 5.500-4.500 0 3.200-2 4.500-5.500 4.500z"/></svg></span><div><b>Feed the basil</b><small>Sundays and Wednesdays</small></div><span class="ph-check"></span></div>
+      <div class="ph-item" style="--tint:#4a6fa5"><span class="ph-ic"><svg viewBox="0 0 18 18"><path d="M14.500 10.500A6 6 0 0 1 7.500 3.500a6 6 0 1 0 7 7z"/></svg></span><div><b>Mist the orchid</b><small>Tonight, 21:00</small></div><span class="ph-check"></span></div>
+      <div class="ph-item" style="--tint:#c2476a"><span class="ph-ic"><svg viewBox="0 0 18 18"><path d="M4 8h10l-1.500 7h-7zM3 6h12v2H3zM9 6V3"/></svg></span><div><b>Repot the fig</b><small>Once a month</small></div><span class="ph-check"></span></div>
     </div>
   </div>
 </div>
 <!-- 4. two cards in front of the phone. Each crosses the phone's edge, so there are three layers: ground, phone, cards. -->
-<div class="ph-float ph-float--stat"><small>Stretch, with today's tap</small><b>12<span>days</span></b>
+<div class="ph-float ph-float--stat"><small>Fern, watered on time</small><b>12<span>days</span></b>
   <div class="ph-run" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </div>
-<div class="ph-float ph-float--note"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.400l3.200 3.200L13 4.400" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><b>Review ready</b><small>17 of 21 taps</small></div></div>
+<div class="ph-float ph-float--note"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.400l3.200 3.200L13 4.400" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><b>Week ready</b><small>17 of 21 tasks</small></div></div>
       </div>
       <figcaption><b>Finished.</b> The same idea, executed with the moves below.</figcaption>
     </figure>
@@ -192,8 +192,8 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
     <h3>The moves that made the difference</h3>
     <ol>
 <li><b>Fill the frame</b> The phone is 304 px wide in a 628 px panel and taller than the panel, so the lower edge crops it. The crude phone is 140 px wide and floats.</li>
-<li><b>Whole screen</b> Status bar, dated header, a summary card, a list of five rows and a streak chip. Three rows in an empty rectangle read as a wireframe.</li>
-<li><b>One focal colour</b> Teal carries the summary card, the done ticks and the ring around the next habit. Icon tiles are tinted at 16%, so they add life without competing.</li>
+<li><b>Whole screen</b> Status bar, dated header, a summary card, a list of five rows and a progress chip. Three rows in an empty rectangle read as a wireframe.</li>
+<li><b>One focal colour</b> Teal carries the summary card, the done ticks and the ring around the next task. Icon tiles are tinted at 16%, so they add life without competing.</li>
 <li><b>One selected state</b> Two rows done, one row next (tinted, ringed), two open. A list where every row looks the same shows no moment in time.</li>
 <li><b>Nested radii</b> Body 50, bezel 10, screen 40, cards 22 and 18, icon tiles 10: every inner corner is the outer one minus the gap.</li>
 <li><b>Depth by layering</b> Lit ground, phone, then two cards that cross the phone's edges, each with a tight and a wide shadow thrown the same way.</li>

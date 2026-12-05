@@ -189,6 +189,7 @@ if (want('craft-subjects')) {
     'photo-stand-in': /interior (studio|design)/i,
     'proof-row': /port logistics|quaylink|vessel|berth/i,
     section: /port logistics|truck|vessel|berth|\bquay\b/i,
+    icons: /habit|streak/i, 'route-map': /bakery/i, 'data-picture': /habit|stretch|streak/i, pricing: /error|deploy|storefront|checkout-api|tracewell|\bevents?\b/i, 'phone-app': /habit|stretch|read ten|call home|lights out|\bflint\b/i,
   };
   assert.ok(SUBJECT['game-hero'].test('A pixel-art roguelike about a tiny mushroom knight') && SUBJECT.mascot.test('Flint, the stone that keeps a habit tracker company'), 'the scan finds the old subjects');
   const gallery = fs.readFileSync(path.join(SKILL, 'assets/craft/index.html'), 'utf8');
