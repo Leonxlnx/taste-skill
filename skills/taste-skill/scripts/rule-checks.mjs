@@ -272,6 +272,184 @@ export function rulesLib() {
   return 1;
 }
 
+// ---------------------------------------------------------------- the motion probe (serialised)
+// installed before the page's own scripts: once the stylesheets are in, what changes in the next 1.5 s in the first
+// screen and a half, read every frame (computed opacity, transform, translate, scale, rotate, clip-path, and the
+// running animations)
+export const LOAD_WATCH = `(() => {
+  if (window.__rmLoad) return;
+  const W = window.__rmLoad = { changed: new Set(), t0: 0, done: false, frames: 0, hero: null };
+  const key = (e) => { const c = getComputedStyle(e); return c.opacity + '|' + c.transform + '|' + c.translate + '|' + c.scale + '|' + c.rotate + '|' + c.clipPath; };
+  let els = null, last = null;
+  const ready = () => document.readyState !== 'loading' && [...document.querySelectorAll('link[rel~="stylesheet"]')].every((l) => l.sheet || l.disabled || l.media === 'print');
+  const pick = () => {
+    const main = document.querySelector('main'); if (!main) return null;
+    const h = document.querySelector('main .hero, .hero, main [class*="hero"]');
+    W.hero = (h && (h.closest('main > *') || h.closest('section, header'))) || main.firstElementChild;
+    const lim = innerHeight * 1.6;
+    return [...main.querySelectorAll('*')].filter((e) => (!e.closest('svg') || e.localName === 'svg') && !/^(script|style|template|source|br|option)$/.test(e.localName) && e.getBoundingClientRect().top < lim).slice(0, 2500);
+  };
+  const tick = () => {
+    if (!els) { if (ready()) { els = pick(); if (els) { last = els.map(key); W.t0 = performance.now(); } } }
+    else {
+      W.frames++;
+      els.forEach((e, i) => { const k = key(e); if (k !== last[i]) { W.changed.add(e); last[i] = k; } });
+      for (const a of document.getAnimations()) {
+        const tg = a.effect && a.effect.target; if (!(tg instanceof Element) || !els.includes(tg)) continue;
+        const tm = a.effect.getComputedTiming(); if (tm.iterations === Infinity) continue;
+        const kf = a.effect.getKeyframes ? a.effect.getKeyframes() : [];
+        if (a.transitionProperty ? /opacity|transform|translate|scale|rotate|clip/.test(a.transitionProperty) : kf.some((f) => f.opacity != null || f.transform != null || f.translate != null || f.scale != null || f.clipPath != null)) W.changed.add(tg);
+      }
+    }
+    if (!els || performance.now() - W.t0 < 1600) (document.hidden ? setTimeout : requestAnimationFrame)(tick, 16); else W.done = true;
+  };
+  setTimeout(tick, 0);
+  window.__rmHero = () => {
+    const list = [...W.changed].filter((e) => e.isConnected && W.hero && W.hero.contains(e));
+    // a part counts once: the moving parts inside a moving part are its own
+    const outer = list.filter((e) => !list.some((o) => o !== e && o.contains(e)));
+    const leaf = list.filter((e) => !list.some((o) => o !== e && e.contains(o)));
+    const use = leaf.length >= outer.length ? leaf : outer;
+    const name = (e) => e.id ? '#' + e.id : e.localName + (e.classList[0] ? '.' + e.classList[0] : '');
+    return { n: use.length, parts: use.slice(0, 6).map(name), frames: W.frames, done: W.done };
+  };
+})();`;
+
+export function motionLib() {
+  if (window.__rm) return 1;
+  const SECTION = 'main > section, main > [role="region"], main > article, main > .section';
+  const sel = (el) => el.id ? '#' + el.id : el.localName + (el.classList[0] ? '.' + el.classList[0] : '');
+  let secs = [...document.querySelectorAll(SECTION)];
+  if (!secs.length) secs = [...document.querySelectorAll('main section')].filter((x) => !x.parentElement.closest('main section'));
+  secs = secs.filter((s) => s.getBoundingClientRect().height > 40 && !s.matches('footer, nav'));
+  const hero = (() => { const h = document.querySelector('main .hero, main [class*="hero"]'); const s = h && (h.closest(SECTION) || h.closest('main section')); return secs.includes(s) ? s : secs[0]; })();
+  const nameOf = (s) => { const h = s.querySelector('h1, h2'); return (s.id ? '#' + s.id : sel(s)) + (h ? ' "' + h.innerText.trim().replace(/\s+/g, ' ').slice(0, 40) + '"' : ''); };
+  const key = (c) => c.opacity + '|' + c.transform + '|' + c.translate + '|' + c.scale + '|' + c.rotate + '|' + c.clipPath;
+  // a transform as numbers: the matrix's scale and shear (x100) and its move, then translate, scale and rotate
+  const nums = (k) => {
+    const [, t, tr, sc, ro] = k.split('|');
+    const m = (t.match(/matrix(3d)?\(([^)]+)\)/) || [])[2];
+    let v = [100, 0, 0, 100, 0, 0];
+    if (m) { const a = m.split(',').map(Number); v = a.length === 16 ? [a[0] * 100, a[1] * 100, a[4] * 100, a[5] * 100, a[12], a[13]] : [a[0] * 100, a[1] * 100, a[2] * 100, a[3] * 100, a[4], a[5]]; }
+    const p = (s) => (s === 'none' ? [0, 0] : s.split(/\s+/).map(parseFloat).concat([0, 0]).slice(0, 2));
+    return [...v, ...p(tr), ...(sc === 'none' ? [100] : [parseFloat(sc) * 100]), ro === 'none' ? 0 : parseFloat(ro) || 0];
+  };
+  const dist = (a, b) => Math.max(...a.map((x, i) => Math.abs(x - b[i])));
+  // the tracked parts: everything in the sections but the inside of an svg, four thousand at most
+  const track = [];
+  for (const s of secs) for (const e of [s, ...s.querySelectorAll('*')]) {
+    if (e.closest('svg') && e.localName !== 'svg') continue;
+    if (/^(script|style|template|source|br|wbr|option|meta|link)$/.test(e.localName)) continue;
+    track.push({ e, s });
+    if (track.length > 4000) break;
+  }
+  const S = { steps: [], loops: new WeakSet() };
+  const loopsNow = () => { for (const a of document.getAnimations()) { const t = a.effect && a.effect.target; if (t instanceof Element && a.effect.getComputedTiming().iterations === Infinity) S.loops.add(t); } };
+  const isLoop = (e) => { for (let x = e; x; x = x.parentElement) if (S.loops.has(x)) return true; return false; };
+  function read() {
+    loopsNow();
+    return track.map(({ e }) => { const c = getComputedStyle(e); const r = e.getBoundingClientRect(); return { k: key(c), top: r.top, left: r.left, h: r.height, w: r.width, fixed: c.position === 'fixed' }; });
+  }
+  const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+  // one scroll step: read at once and again after the wait, so a reveal that runs in between is caught
+  async function walk(stepPx, wait) {
+    document.documentElement.style.scrollBehavior = 'auto';
+    if (document.body) document.body.style.scrollBehavior = 'auto';
+    const max = () => Math.max(0, document.documentElement.scrollHeight - innerHeight);
+    scrollTo(0, 0); await pause(wait);
+    for (let y = 0; S.steps.length < 140; y += stepPx) {
+      scrollTo(0, Math.min(y, max())); await pause(60);
+      const a = read(); await pause(wait); const b = read();
+      S.steps.push({ y: scrollY, a, b });
+      if (y >= max()) break;
+    }
+    return S.steps.length;
+  }
+  async function analyse(wait) {
+    const inView = (q) => q.top < innerHeight && q.top + q.h > 0 && q.h > 0;
+    const per = new Map(secs.map((s) => [s, { reveal: [], linked: [], held: [] }]));
+    // what moved in the first screen and a half as the page loaded (a section on the first screen reveals then)
+    const L = window.__rmLoad ? window.__rmLoad.changed : new Set();
+    for (const e of L) { const t = track.find((x) => x.e === e); if (t && !isLoop(e)) { const P = per.get(t.s); if (P.reveal.length < 6) P.reveal.push(e); } }
+    // reveals: a part that changes while it is entering or on screen (between the two reads of a step, or from one
+    // step to the next), never a loop
+    for (let i = 0; i < S.steps.length; i++) {
+      const st = S.steps[i], prev = i ? S.steps[i - 1] : null;
+      track.forEach(({ e, s }, j) => {
+        const a = st.a[j], b = st.b[j];
+        if (!inView(b) && !inView(a)) return;
+        if ((a.k !== b.k || (prev && prev.b[j].k !== a.k)) && !isLoop(e)) { const P = per.get(s); if (P.reveal.length < 6 && !P.reveal.includes(e)) P.reveal.push(e); }
+      });
+    }
+    // the way back, every second step, settled a little longer: a scroll-linked part takes its values again
+    const back = [];
+    for (let i = S.steps.length - 1; i >= 0; i -= 2) { scrollTo(0, S.steps[i].y); await pause(wait + 250); back.push({ i, b: read() }); }
+    const n = S.steps.length;
+    track.forEach(({ e, s }, j) => {
+      if (isLoop(e)) return;
+      const P = per.get(s);
+      // scroll-linked: three settled transforms or more on the way down, and the same ones on the way back
+      const fw = S.steps.map((st, i) => ({ i, q: st.b[j] })).filter((x) => inView(x.q));
+      const vals = fw.map((x) => nums(x.q.k));
+      let range = 0; for (const a of vals) for (const b of vals) range = Math.max(range, dist(a, b));
+      if (range >= 2 && new Set(fw.map((x) => x.q.k)).size >= 3) {
+        let same = 0, diff = 0;
+        for (const { i, b } of back) { const f = S.steps[i].b[j]; if (!inView(f)) continue; if (dist(nums(b[j].k), nums(f.k)) <= range * 0.35) same++; else diff++; }
+        if (same >= 2 && same > diff && P.linked.length < 4) P.linked.push(e);
+      }
+      // held: a large part whose top stays put on screen over two steps or more of scroll while the page moves on
+      // (sticky, or pinned by a script), but not for the whole page (a fixed layer); its content changes meanwhile
+      const big = (q) => q.h >= innerHeight * 0.35 && q.w >= innerWidth * 0.3 && inView(q);
+      const heldAt = [];
+      for (let i = 1; i < n; i++) { const p = S.steps[i - 1].b[j], q = S.steps[i].b[j]; if (big(q) && big(p) && Math.abs(q.top - p.top) < 2 && S.steps[i].y - S.steps[i - 1].y > 20) heldAt.push(i); }
+      if (heldAt.length >= 2 && heldAt.length < n * 0.8 && !e.closest('header, nav')) {
+        const inner = track.map((t, k) => (t.e !== e && e.contains(t.e) ? k : -1)).filter((k) => k >= 0).slice(0, 400);
+        const states = new Set(heldAt.map((i) => { const st = S.steps[i]; const q = st.b[j]; return inner.map((k) => st.b[k].k + '@' + Math.round(st.b[k].top - q.top) + ',' + Math.round(st.b[k].left - q.left)).join(';'); }));
+        if (states.size >= 3 && P.held.length < 2 && !P.held.some((x) => x.contains(e) || e.contains(x))) P.held.push(e);
+      }
+    });
+    const rows = secs.filter((s) => s !== hero).map((s) => { const P = per.get(s); return { sel: nameOf(s), reveal: P.reveal.length > 0 || P.linked.length > 0, parts: P.reveal.slice(0, 3).map(sel), linked: P.linked.slice(0, 3).map(sel), held: P.held.slice(0, 2).map(sel) }; });
+    const heroRow = per.get(hero) ? { sel: nameOf(hero), linked: per.get(hero).linked.slice(0, 3).map(sel), held: per.get(hero).held.slice(0, 2).map(sel) } : null;
+    // a CSS scroll-driven animation (a scroll() or view() timeline) follows the scroll wherever it sits
+    const timelines = [];
+    for (const a of document.getAnimations()) {
+      const t = a.effect && a.effect.target, tl = a.timeline;
+      if (!(t instanceof Element) || !tl || tl === document.timeline) continue;
+      const s = secs.find((x) => x.contains(t)); if (s) timelines.push({ s: nameOf(s), el: sel(t) });
+    }
+    return { rows, hero: heroRow, timelines, steps: n };
+  }
+  // hover: a button or card with no transition on transform, background, box-shadow or color
+  function hover() {
+    const PROPS = /^(all|transform|translate|scale|rotate|background|background-color|box-shadow|color|border-color|outline-color|text-decoration-color|filter|opacity)$/;
+    const ok = (e) => { const c = getComputedStyle(e); const ps = c.transitionProperty.split(',').map((x) => x.trim()), ds = c.transitionDuration.split(',').map((x) => parseFloat(x) * (/ms/.test(x) ? 1 : 1000)); return ps.some((p, i) => PROPS.test(p) && (ds[i % ds.length] || 0) > 0); };
+    const shown = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden'; };
+    const MOCK = '[data-ui], .ui, [class^="ui-"], [class*=" ui-"], .app-frame, [data-diagram], [aria-hidden="true"]';
+    const buttons = [...document.querySelectorAll('main a.btn, main button, main .btn, main [role="button"], header a.btn, header .btn')].filter((b) => shown(b) && !b.closest(MOCK) && b.localName !== 'summary' && !b.closest('summary'));
+    const cards = [...document.querySelectorAll('main .card, main .tile, main [class*="card"]:not([class*="cards"])')].filter((c) => shown(c) && !c.closest(MOCK) && c.getBoundingClientRect().width >= 120 && (c.matches('a') || c.querySelector('a, button')));
+    const fine = (e, inner) => ok(e) || (inner && [...e.querySelectorAll('img, picture, figure, .frame, a, h3, [class*="arrow"]')].some(ok)) || [...e.querySelectorAll('span, svg, i')].slice(0, 6).some(ok);
+    const B = buttons.filter((e) => !fine(e, false)), C = cards.filter((e) => !fine(e, true));
+    return { buttons: buttons.length, cards: cards.length, badButtons: B.slice(0, 4).map(sel), badCards: C.slice(0, 4).map(sel), nb: B.length, nc: C.length };
+  }
+  // under reduced motion, after a walk down and back: content parts left invisible
+  function stillHidden() {
+    const out = [];
+    for (const s of secs) for (const e of s.querySelectorAll('h1, h2, h3, p, li, img, picture, video, figure, blockquote, .btn, button, .card, .tile')) {
+      if (e.closest('[hidden], [aria-hidden="true"], details:not([open]), dialog:not([open]), [inert], [role="tabpanel"], [aria-expanded="false"] + *, [data-ui] [class*="step"]')) continue;
+      const r = e.getBoundingClientRect(); if (r.width < 2 || r.height < 2) continue;
+      let op = 1, clip = false;
+      for (let x = e; x && x !== document.body; x = x.parentElement) {
+        const c = getComputedStyle(x); op *= parseFloat(c.opacity); if (c.visibility === 'hidden') op = 0;
+        if (/inset\(\s*(100%|50%\s+50%)|inset\([^)]*\b100%\s*\)|circle\(0|ellipse\(0/.test(c.clipPath)) clip = true;
+      }
+      if (op < 0.1 || clip) out.push({ sel: sel(e), sec: nameOf(s), why: clip ? 'clipped away' : 'opacity ' + op.toFixed(2) });
+    }
+    return out.slice(0, 40);
+  }
+  window.__rm = { walk, analyse, hover, stillHidden, n: () => track.length, sections: () => secs.length };
+  return 1;
+}
+
 // ---------------------------------------------------------------- the blocks consistency.mjs runs
 const WIDTHS = (flags) => String((flags && flags['rules-widths']) || '1440,1024,768,390').split(',').map((v) => parseInt(v, 10)).filter((v) => v >= 280);
 const HEIGHT = (w) => (w < 700 ? 844 : w === 768 ? 1024 : w === 1024 ? 768 : 900);
@@ -378,5 +556,57 @@ export const rulesMod = {
         fix: `cut it to ${Math.min(...at.map((a) => a.cut))} words or fewer (it has ${h.words}), or widen the heading box; a dealt width that forces a third line is the kit's fault: name it in the report` });
     }
     return joinWidths(F.map((f) => ({ key: '', w: 0, ...f })));
+  },
+};
+
+export const motionRuleMod = {
+  id: 'motion', phase: 'pass', quick: true,
+  checks: [{ id: 'motion-missing', sev: 'FAIL', what: 'no hero entrance of 3 parts in 1.5 s, reveals in under 80% of the content sections, fewer than two scroll-driven moments, a button or card with no hover transition, or content left hidden under reduced motion' }],
+  fixes: { 'motion-missing': 'build the motion the contract asks for (references/motion.md; the sections in assets/sections/ carry it): a staggered hero entrance, a reveal in every content section, two scroll-driven moments, hover transitions, and a reduced-motion rule that shows everything' },
+  summary: [
+    '  motion     motion-missing (measured with motion allowed: 3 hero parts moving in the first 1.5 s, a reveal in 80% of',
+    '             the content sections, two scroll-driven moments (a transform that follows the scroll there and back, or a held',
+    '             stage whose content changes), a hover transition on every button and card, everything visible under reduced motion)',
+  ].join('\n'),
+  flags: [],
+  when: (ctx) => ctx.first,
+  async run(ctx) {
+    const F = [], REF = 'references/motion.md, assets/sections/';
+    const miss = (sel, msg, fix) => F.push({ check: 'motion-missing', sev: 'FAIL', id: 0, sel, text: '', msg, fix: `${fix} (${REF})` });
+    const w = ctx.width, tab = await ctx.openTab({ width: w, height: HEIGHT(w), mobile: w < 700 });
+    try {
+      await tab.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] }).catch(() => {});
+      await tab.send('Page.addScriptToEvaluateOnNewDocument', { source: LOAD_WATCH });
+      await tab.goto(ctx.url);
+      await tab.eval('new Promise((r) => { const t0 = performance.now(); const k = () => (window.__rmLoad && window.__rmLoad.done) || performance.now() - t0 > 6000 ? r(1) : setTimeout(k, 100); k(); })', 15000).catch(() => {});
+      const H = await ctx.safe('motion load', () => tab.eval('window.__rmHero ? window.__rmHero() : null'));
+      if (H && H.n < 3) miss('the hero entrance', `the hero moves ${H.n === 0 ? 'nothing' : plural(H.n, 'part') + ` (${H.parts.join(', ')})`} in its first 1.5 s (3 parts at least)`, 'stagger the hero in: the headline by line, then the lead, the action and the picture, 600-900ms each, 60-90ms apart');
+      await ctx.waitReady(tab);
+      await tab.eval('(' + motionLib.toString() + ')()');
+      const wait = 380, stepPx = Math.round(HEIGHT(w) * 0.34);
+      await ctx.safe('motion walk', () => tab.eval(`window.__rm.walk(${stepPx}, ${wait})`, 300000));
+      const A = await ctx.safe('motion analyse', () => tab.eval(`window.__rm.analyse(${wait})`, 300000));
+      if (A) {
+        const rows = A.rows, none = rows.filter((r) => !r.reveal);
+        if (rows.length && (rows.length - none.length) / rows.length < 0.8) miss('the section reveals', `${rows.length - none.length} of ${rows.length} content sections reveal as they are scrolled to (80% at least); still: ${none.slice(0, 4).map((r) => r.sel).join(', ')}${none.length > 4 ? ', ...' : ''}`, 'reveal every content section as it enters: the heading lines rise from a mask, the content staggers, pictures reveal by clip or scale');
+        const moments = new Set([...[...rows, ...(A.hero ? [A.hero] : [])].filter((r) => r.linked.length || r.held.length).map((r) => r.sel), ...A.timelines.map((t) => t.s)]);
+        if (moments.size < 2) miss('the scroll moments', `${moments.size === 0 ? 'no scroll-driven moment' : `one scroll-driven moment (${[...moments][0]})`}: two at least (a part that follows the scroll position, or a held stage whose content changes)`, 'add moments that suit the content: a pin with steps, a scrub, a horizontal pan, a sticky stack, parallax, a media scale, a colour turn or a counter');
+      }
+      await tab.eval('scrollTo(0, 0)');
+      const V = await ctx.safe('motion hover', () => tab.eval('window.__rm.hover()'));
+      if (V && V.nb) miss('the button hovers', `${plural(V.nb, 'button')} of ${V.buttons} ${V.nb === 1 ? 'has' : 'have'} no hover transition (${V.badButtons.join(', ')})`, 'give every button a transition on its background, colour or transform (150-250ms)');
+      if (V && V.nc) miss('the card hovers', `${plural(V.nc, 'card')} of ${V.cards} ${V.nc === 1 ? 'has' : 'have'} no hover transition (${V.badCards.join(', ')})`, 'give every linked card a hover: its picture scales a little, its shadow or ground changes, or its arrow moves');
+    } finally { await tab.close(); }
+    // reduced motion: everything ends visible
+    const r = await ctx.openTab({ width: w, height: HEIGHT(w), mobile: w < 700 });
+    try {
+      await r.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+      await r.goto(ctx.url);
+      await ctx.safe('motion reduced', () => settle(ctx, r));
+      await r.eval('(' + motionLib.toString() + ')()');
+      const L = await ctx.safe('motion reduced', () => r.eval('window.__rm.stillHidden()'));
+      if (L && L.length) miss('reduced motion', `under reduced motion ${plural(L.length, 'part')} stay${L.length === 1 ? 's' : ''} hidden at the end: ${L.slice(0, 3).map((x) => `${x.sel} in ${x.sec} (${x.why})`).join('; ')}`, 'under prefers-reduced-motion: reduce show every part in place: no opacity 0 or clip waiting for a reveal');
+    } finally { await r.close(); }
+    return F;
   },
 };
