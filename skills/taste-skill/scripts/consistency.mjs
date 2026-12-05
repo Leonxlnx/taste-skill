@@ -30,7 +30,8 @@
 //   layout     off-grid, stagger (rows of a list at different lefts), top-stagger (boxes in a row at different tops),
 //              right-edge, centre-axis (centred off its box; centred on the screen when the content column is not),
 //              tilt (and text on an SVG curve), row-gap, section-gaps, hole (an empty space inside a section or card),
-//              heading-align (one or two section headings centred among left-aligned ones, WARN)
+//              heading-align (one or two section headings centred among left-aligned ones, WARN; a dealt pattern's
+//              own centred heading, its <section> with data-align="centre" beside data-pattern, is not counted)
 //   containment  spill, off-viewport, fold-card (a card cut by the first screen's bottom), hover-spill (cards hovered
 //              one by one), overlap-text (a box over a line of text)
 //   text       cut-text, fold-cut (a heading sliced by the fold), marquee (a running line cut mid-word), orphan,
@@ -2211,6 +2212,9 @@ function measure(opt) {
   // its snap are the pattern, not a cut carousel
   const KIT_PAN = '[data-pattern] [data-scroll="pan"]';
   const KIT_ROW = '[data-pattern] :is([data-scroll="pan"], [data-scroll="marquee"])';
+  // the <section> of a dealt pattern whose own heading is centred (lib/pattern-check.mjs patternAlign: data-align="centre"
+  // beside data-pattern); its centred heading is no stray among left ones (T3, T4, heading-align)
+  const OWN_CENTRE = 'section[data-pattern]:is([data-align="centre" i], [data-align="center" i])';
   // a kit section's full-bleed row beside its one .wrap: the pan (which holds the wrap) or a running marquee of names
   const kitRow = (inflow, wraps) => inflow.some((k) => k.matches('[data-pattern] > :is([data-scroll="pan"], [data-scroll="marquee"])')) && inflow.every((k) => k.classList.contains('wrap') || k.matches('[data-pattern] > :is([data-scroll="pan"], [data-scroll="marquee"])')) && wraps.length + inflow.filter((k) => k.matches(KIT_PAN) && k.querySelector('.wrap')).length === 1;
   const sceneSec = (s) => window.lyRules.holdsStage(s.el);
@@ -2848,8 +2852,21 @@ function measure(opt) {
     // the box's padding, never the container's left line
     const c0 = C(0);
     const centredOn = (el, r) => /center/.test(cs(el).textAlign) && Math.abs((r.l + r.r) / 2 - (c0.l + c0.r) / 2) <= 2;
+    // A dealt pattern whose own heading is centred carries data-align="centre" beside data-pattern on its <section>
+    // (lib/pattern-check.mjs FAILs the attribute anywhere else): its heading, and the lead right under it, centred on that
+    // section's axis is a centred section heading, in a .section-head--center block or not. In a section without the
+    // attribute a centred heading is measured as before.
+    const ownCentred = (el, r) => {
+      const sec = el.closest(OWN_CENTRE);
+      if (!sec || cs(el).textAlign !== 'center') return false;
+      const prev = el.previousElementSibling;
+      if (!/^H[1-6]$/.test(TU(el)) && !(TU(el) === 'P' && prev && /^H[1-6]$/.test(TU(prev)))) return false;
+      const c = C(secIdx(sec));
+      return Math.abs((r.l + r.r) / 2 - (c.l + c.r) / 2) <= 2;
+    };
     // The dealt closing heading may be centred within its five tracks.
     const centredHeading = (el, r) => {
+      if (ownCentred(el, r)) return true;
       const head = el.closest('.section-head--center');
       if (!head || cs(el).textAlign !== 'center') return false;
       if (centredOn(el, r)) return true;
@@ -7391,7 +7408,7 @@ function lib(itemContext) {
       // its lines on screen and its words (a paragraph set as a heading: copy-length)
       const hl = deepLines(h), tops = []; for (const l of hl) if (!tops.some((t) => Math.abs(t - l.top) < Math.max(4, l.height * 0.5))) tops.push(l.top);
       const item = isItem(h);
-      heads.push({ id: idOf(h), sel: sel(h), text: label(h), full: full(h), item, step: h.tagName === 'H3' && !!h.closest('[class*="steps"], [class*="chapters"], [data-moment="pinned-chapters"], [data-moment="photo-chapters"]'), alignmentExempt: !!h.closest('footer,.hero,.closing__cta,[class*="close--"]') || h.closest('section') === closingSection, level: +h.tagName[1], fs: Math.round(mx * 10) / 10, foot: !!h.closest('footer'), closeMoment: h.matches('h2[data-moment]') && !!h.closest('main > section:last-of-type'), card: inCard(h) || (item && !!h.closest('article,[role=option]')), doc: doc(h), centred: /center/.test(CS(h).textAlign), lines: tops.length, words: full(h).split(/\s+/).filter((w) => /[\p{L}\d]/u.test(w)).length, moment: (inMoment(h) && !h.matches('h2[data-moment]')) || inKitScene(h) || !!h.closest('main > section:last-of-type .close--type') });
+      heads.push({ id: idOf(h), sel: sel(h), text: label(h), full: full(h), item, step: h.tagName === 'H3' && !!h.closest('[class*="steps"], [class*="chapters"], [data-moment="pinned-chapters"], [data-moment="photo-chapters"]'), alignmentExempt: !!h.closest('footer,.hero,.closing__cta,[class*="close--"]') || h.closest('section') === closingSection || (/center/.test(CS(h).textAlign) && !!h.closest('section[data-pattern]:is([data-align="centre" i], [data-align="center" i])')), level: +h.tagName[1], fs: Math.round(mx * 10) / 10, foot: !!h.closest('footer'), closeMoment: h.matches('h2[data-moment]') && !!h.closest('main > section:last-of-type'), card: inCard(h) || (item && !!h.closest('article,[role=option]')), doc: doc(h), centred: /center/.test(CS(h).textAlign), lines: tops.length, words: full(h).split(/\s+/).filter((w) => /[\p{L}\d]/u.test(w)).length, moment: (inMoment(h) && !h.matches('h2[data-moment]')) || inKitScene(h) || !!h.closest('main > section:last-of-type .close--type') });
     }
     // text that is not a heading but is set as large as one (a figure or a price excepted)
     const big = [];

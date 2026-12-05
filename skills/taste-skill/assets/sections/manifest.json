@@ -201,7 +201,7 @@
    "product"
   ],
   "needs": {
-   "words": "one display line of 6-12 words"
+   "words": "one display line of 4-8 words, the h2"
   },
   "motion": [
    "reveal:lines",
@@ -370,12 +370,14 @@
    "product"
   ],
   "needs": {
-   "statement": "15-25 words"
+   "headline": "4-8 words, the h2",
+   "lead": "22 words at most; it carries the word reveal"
   },
   "motion": [
+   "reveal:lines",
    "scroll:words"
   ],
-  "summary": "One centred statement on its own screen; the screen holds while the words light up in reading order."
+  "summary": "A short centred heading on its own screen; the screen holds while the lead under it lights up word by word."
  },
  {
   "id": "sec-pinned-giant-word-sequence",

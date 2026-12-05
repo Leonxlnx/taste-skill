@@ -618,4 +618,46 @@ if (want('count')) {
   assert.match(md, /`data-m-count="1240"` names the final value/); assert.match(md, /`data-m-count-ms="900"` how long it counts/);
   ok('data-m-count is the final value in motion.js, the checker and motion-lint; data-m-count-ms the duration; both in motion.md');
 }
+// ---------------------------------------------------------------- fix-16c item 1: a dealt centred heading at the gate
+// fix-16a: a pattern whose own heading is centred is built with data-align="centre" beside data-pattern on its <section>.
+// consistency.mjs measured that heading against the wrap's left line (T3, when it stood outside .section-head--center)
+// and counted it in heading-align among left headings. Now a heading centred on the axis of such a section is a centred
+// section heading and heading-align leaves it out; the same heading in a section without the attribute is told as before
+if (want('align-gate')) {
+  const run = async (name, attrs, head) => {
+    const file = path.join(TMP, name + '.html');
+    const left = (id, h) => `<section class="section" id="${id}"><div class="wrap"><div class="section-head"><h2>${h}</h2></div><p>Two rooms, one kitchen, a garden.</p></div></section>`;
+    fs.writeFileSync(file, `<!doctype html><html lang="en" data-type="service"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Holm Arkitekter: houses that are cheap to heat</title><link rel="stylesheet" href="assets/system.css"></head><body><main>
+<section class="section" id="intro"><div class="wrap"><h1>Houses that are cheap to heat</h1><p class="lead">Drawn in Bergen since 1998.</p></div></section>
+${left('work', 'Three houses from this year')}${left('way', 'How a house gets drawn')}
+<section class="section" id="belief"${attrs}><div class="wrap">${head}</div></section>
+${left('team', 'Four architects, one studio')}
+<section class="section" id="visit"><div class="wrap"><h2>Visit the studio</h2><p>Open Monday to Friday.</p></div></section></main></body></html>`);
+    const r = await runCheck([path.join(SKILL, 'scripts/consistency.mjs'), file, '--quick', '--widths', '1440', '--json', '--no-sweep', '--no-narrow', '--no-rules', '--no-motion', '--profile', profile, '--out', path.join(TMP, name)], TMP, 480000);
+    if (r.timedOut || ![0, 1].includes(r.status)) throw new Error(name + ': ' + (r.error || r.stderr));
+    const all = JSON.parse(r.stdout.slice(r.stdout.indexOf('{'))).widths.flatMap((w) => w.findings);
+    return { lines: all.filter((x) => x.check === 'container-edges' && /T3|T4/.test(x.rule || '') && /#belief/.test(x.sel || '')), align: all.filter((x) => x.check === 'heading-align') };
+  };
+  const ATTR = ' data-pattern="sec-pinned-centred-statement-char-reveal" data-align="centre"';
+  const bare = '<h2 style="text-align:center;max-width:18ch;margin-inline:auto">We draw houses for a hundred years</h2>';
+  const headed = '<div class="section-head section-head--center"><h2>We draw houses for a hundred years</h2></div>';
+  // a centred h2 outside .section-head--center: T3 measured it from the wrap's left line
+  const own = await run('align-own', ATTR, bare);
+  assert.deepEqual(own.lines.map((x) => x.msg), [], 'a heading centred in its data-align="centre" section: ' + show(own.lines));
+  assert.deepEqual(own.align.map((x) => x.msg), [], 'heading-align leaves it out: ' + show(own.align));
+  const ownBare = await run('align-own-bare', ' data-pattern="sec-pinned-centred-statement-char-reveal"', bare);
+  assert.ok(ownBare.lines.some((x) => /The h2 starts \d+px from the wrap edge/.test(x.msg)), 'the same heading without data-align: ' + show(ownBare.lines));
+  // a centred head block: heading-align counted it among four left headings
+  const head = await run('align-head', ATTR, headed);
+  assert.deepEqual(head.align.map((x) => x.msg), [], 'a .section-head--center in a data-align="centre" section: ' + show(head.align));
+  const headBare = await run('align-head-bare', '', headed);
+  assert.ok(headBare.align.some((x) => /section headings sit on the left, 1 centred: "We draw houses/.test(x.msg)), 'the same head block in a section without data-align: ' + show(headBare.align));
+  // data-align on a section with no data-pattern is no dealt pattern's (pattern-check FAILs it): told as before
+  const noPat = await run('align-no-pattern', ' data-align="centre"', headed);
+  assert.ok(noPat.align.length === 1, 'data-align with no data-pattern: ' + show(noPat.align));
+  // and off its section's axis it is no centred heading
+  const off = await run('align-off-axis', ATTR, bare.replace('margin-inline:auto', 'margin-left:200px'));
+  assert.ok(off.lines.some((x) => /The h2 starts \d+px from the wrap edge/.test(x.msg)), 'a heading off its section\'s axis: ' + show(off.lines));
+  ok('a heading centred on the axis of a section[data-pattern][data-align="centre"] is a centred section heading (T3, heading-align); without the attribute, without a pattern or off the axis it is told as before');
+}
 console.log('round-10: all checks passed');

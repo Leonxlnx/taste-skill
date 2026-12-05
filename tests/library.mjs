@@ -212,6 +212,54 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
   }
   assert.match(printed.stdout, /^  align +.*A dealt pattern's own heading alignment wins inside its section/m);
   ok('heading alignment: a pattern\'s own wins in its section (align in plan.json, the PLAN line, data-align="centre"); data-align elsewhere FAILs pattern-align');
+
+  // fix-16c: the kit sections agree with their recipes and the gate. A kit section whose pattern centres its heading
+  // carries data-align="centre" on its <section> (and no other does); a kit h1 or h2 holds 8 words at most and never the
+  // word reveal; no manifest entry asks for a heading, line or statement of more than 8 words (a lead 22 at most); the
+  // pinned statement is an h2 of 4 to 8 words whose lead of 22 words at most carries the word reveal
+  const words = s => s.replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ').split(/\s+/).filter(w => /[\p{L}\d]/u.test(w)).length;
+  const kitIssues = (id, html, entry) => {
+    const out = [];
+    const sec = html.replace(/<!--[\s\S]*?-->/g, '').replace(/<(style|script)\b[\s\S]*?<\/\1>/gi, '');
+    const open = sec.match(new RegExp(`<section\\b[^>]*data-pattern="${id}"[^>]*>`));
+    if (!open) return ['no <section data-pattern="' + id + '">'];
+    const body = sec.slice(sec.indexOf(open[0]));
+    const aligned = /\sdata-align="cent(?:re|er)"/.test(open[0]);
+    // (a hero is dealt as a hero option, never with align: data-align on it would FAIL pattern-align)
+    if (id.startsWith('sec-') && patternAlign(id) === 'centre' && !aligned) out.push('its pattern centres the heading and the <section> has no data-align="centre"');
+    if (patternAlign(id) === 'left' && aligned) out.push('data-align="centre" on a left pattern');
+    for (const h of body.matchAll(/<(h[12])\b([^>]*)>([\s\S]*?)<\/\1>/gi)) {
+      if (words(h[3]) > 8) out.push(`an ${h[1]} of ${words(h[3])} words`);
+      if (/\sdata-words\b/.test(h[2])) out.push(`the word reveal on its ${h[1]}`);
+    }
+    for (const [k, v] of Object.entries(entry.needs || {})) {
+      const m = typeof v === 'string' && v.match(/(\d+)\s*-\s*(\d+)\s+words/);
+      const cap = k === 'quote' ? 40 : k === 'lead' ? 22 : 8;
+      if (m && +m[2] > cap) out.push(`needs.${k} asks for ${m[1]} to ${m[2]} words`);
+    }
+    if (id === 'sec-pinned-centred-statement-char-reveal') {
+      const h2 = body.match(/<h2\b[^>]*>([\s\S]*?)<\/h2>/i);
+      if (!h2 || words(h2[1]) < 4 || words(h2[1]) > 8) out.push('no h2 of 4 to 8 words');
+      const lead = body.match(/<p\b[^>]*\sdata-words\b[^>]*>([\s\S]*?)<\/p>/i);
+      if (!lead || words(lead[1]) > 22) out.push('no lead of 22 words at most carrying the word reveal');
+    }
+    return out;
+  };
+  const manifest = JSON.parse(fs.readFileSync(path.join(root, 'assets/sections/manifest.json'), 'utf8'));
+  let centredKits = 0;
+  for (const m of manifest) {
+    const issues = kitIssues(m.id, fs.readFileSync(path.join(root, m.file), 'utf8'), m);
+    assert.deepEqual(issues, [], m.id);
+    if (patternAlign(m.id) === 'centre' && m.id.startsWith('sec-')) centredKits++;
+  }
+  assert.equal(centredKits, 6, 'six kit sections centre their heading');
+  // the other way: the v2.5.4 statement section and its manifest entry, and a centred kit section without the attribute
+  const oldStatement = '<section data-pattern="sec-pinned-centred-statement-char-reveal" class="brand-service ground-base"><div class="pin" data-scroll="words" data-range="contain"><div class="stage"><div class="wrap inner"><p class="label">What we hold to</p><p class="statement" data-words>We draw buildings that are cheap to heat, easy to mend and good to live in for a hundred years.</p><p class="who">Holm Arkitekter, since 1998</p></div></div></div></section>';
+  assert.deepEqual(kitIssues('sec-pinned-centred-statement-char-reveal', oldStatement, { needs: { statement: '15-25 words' } }), ['its pattern centres the heading and the <section> has no data-align="centre"', 'needs.statement asks for 15 to 25 words', 'no h2 of 4 to 8 words']);
+  assert.deepEqual(kitIssues('sec-pinned-centred-statement-char-reveal', oldStatement.replace('<p class="statement" data-words>', '<h2 data-words>').replace('years.</p>', 'years.</h2>').replace('class="brand', 'data-align="centre" class="brand'), { needs: {} }), ['an h2 of 20 words', 'the word reveal on its h2', 'no h2 of 4 to 8 words', 'no lead of 22 words at most carrying the word reveal']);
+  assert.deepEqual(kitIssues('sec-flat-screen-centred-display-line', '<section data-pattern="sec-flat-screen-centred-display-line"><h2>Season three lands on 14 May</h2></section>', { needs: { words: 'one display line of 6-12 words' } }), ['its pattern centres the heading and the <section> has no data-align="centre"', 'needs.words asks for 6 to 12 words']);
+  assert.deepEqual(kitIssues('sec-tile-pair-caption-inside', '<section data-pattern="sec-tile-pair-caption-inside" data-align="centre"><h2>Two rooms</h2></section>', {}), ['data-align="centre" on a left pattern']);
+  ok(`the kit sections agree with their recipes: ${centredKits} with a centred head carry data-align="centre", every h1 and h2 8 words at most, no manifest asks for more; the pinned statement is an h2 of 4 to 8 words over a lead that carries the word reveal`);
 }
 // a dealt hero option built in place of the dealt hero (r10 Lumen: the plan's alternative heroes failed deal-drift), and no
 // hero window under 880 x 480: a split's five columns hold about 483px, so a desktop window runs across
