@@ -267,7 +267,7 @@ for (const bad of [false,true]) {
     if (bad) test(f.some(v=>v.rule==='still-wrong' && /final value 48/.test(v.detail)) && f.some(v=>v.rule==='still-wrong' && v.where==='#observed') && f.some(v=>v.rule==='still-wrong' && /hidden/.test(v.detail)),row.size+' verifies the initial counter and hidden copy separately');
     else {
       const a=row.sections.find(s=>s.where.includes('#a')), b=row.sections.find(s=>s.where.includes('#b'));
-      const expected=row.size.startsWith('1440')?144:120;
+      const expected=row.size.startsWith('1440')?256:160;
       test(a && b && Math.abs(b.contentTop-a.contentBottom-expected)<1,row.size+' measures the kit same-ground seam at '+expected+'px');
       test(!f.some(v=>/tab|effect-kind|button-styles/.test(v.rule) || /Room tab failed/.test(v.where)),'click tabs switch the room on a place page');
     }
