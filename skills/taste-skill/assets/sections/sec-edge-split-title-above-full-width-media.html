@@ -17,7 +17,7 @@ main > section[data-pattern="sec-edge-split-title-above-full-width-media"] { pad
   /* a picture fills its box whatever its own size, so boxes in one row stay equal */
   & :is(figure, .media, .tile, [data-step-media]):not([data-scroll="parallax"]):has(> img) { position: relative; min-height: 0; }
   & :is(figure, .media, .tile, [data-step-media]):not([data-scroll="parallax"]) > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  & h2 { display: flex; justify-content: space-between; gap: var(--s-6); font-size: clamp(40px, 9vw, 136px); line-height: .95; letter-spacing: -.02em; text-transform: uppercase; font-weight: 340; }
+  & h2 { display: flex; justify-content: space-between; gap: var(--s-6); font-size: calc(var(--t-h2) * 1.28); line-height: .95; letter-spacing: -.02em; text-transform: uppercase; font-weight: 340; }
   & .media { margin-top: 96px; height: min(calc(var(--vh100, 100svh) * .92), 880px); overflow: clip; }
   & .media img { width: 100%; height: 100%; object-fit: cover; }
   & .cap { display: flex; justify-content: space-between; gap: var(--s-6); margin-top: var(--s-6); }
@@ -26,6 +26,7 @@ main > section[data-pattern="sec-edge-split-title-above-full-width-media"] { pad
 }
 @media (max-width: 639px) {
   [data-pattern="sec-edge-split-title-above-full-width-media"] {
+    & h2 { font-size: var(--t-h2); flex-wrap: wrap; column-gap: .4em; }
     & .media { margin-top: 48px; height: 62svh; }
     & .cap { flex-direction: column; gap: var(--s-3); }
   }

@@ -14,7 +14,7 @@
    pictures. The title rises by line, the rows of each group follow one by one, a row answers the pointer. */
 [data-pattern="sec-grouped-ruled-lists-labels-left-rows-right"] {
   & .top { display: flex; justify-content: space-between; align-items: end; gap: var(--s-6); padding-bottom: 48px; border-bottom: 2px solid var(--ink); }
-  & .top h2 { font-size: clamp(48px, 7vw, 104px); line-height: .95; letter-spacing: -.03em; }
+  & .top h2 { font-size: calc(var(--t-h2) * 1.28); line-height: .95; letter-spacing: -.03em; }
   & .top p { color: var(--muted); font-size: var(--t-lead); max-width: 22ch; text-align: right; }
   & .group { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); padding-block: 40px 56px; border-bottom: 2px solid var(--ink); }
   & .group h3 { font-family: var(--font-display); font-size: 36px; font-weight: 400; letter-spacing: -.01em; display: flex; align-items: baseline; gap: 10px; }

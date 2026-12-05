@@ -13,7 +13,7 @@
    line, an outlined pill sits under it and fills from the left under the pointer, one small line under that. */
 [data-pattern="sec-centred-display-cta-docking-pill"] {
   text-align: center;
-  & h2 { font-size: clamp(48px, 7vw, 104px); line-height: .94; max-width: 20ch; margin-inline: auto; }
+  & h2 { font-size: calc(var(--t-h2) * 1.28); line-height: .94; max-width: 20ch; margin-inline: auto; }
   & .pill { position: relative; display: inline-grid; place-items: center; margin-top: 88px; height: 64px; padding: 0 40px; border-radius: 999px; border: 1.5px solid var(--accent); color: var(--accent); font-weight: 600; font-size: 18px; overflow: clip; isolation: isolate; transition: color 500ms var(--m-out-ease); }
   & .pill::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; transition: transform 600ms var(--m-out-ease); }
   & .pill:hover { color: var(--accent-ink); }

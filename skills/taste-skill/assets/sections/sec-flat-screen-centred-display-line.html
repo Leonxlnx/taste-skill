@@ -15,7 +15,7 @@
 main > section[data-pattern="sec-flat-screen-centred-display-line"] { padding-block: 0; }
 [data-pattern="sec-flat-screen-centred-display-line"] {
   min-height: var(--vh100, 100svh); display: grid; place-items: center; text-align: center;
-  & h2 { font-size: clamp(48px, 7.6vw, 112px); line-height: .92; max-width: 18ch; margin-inline: auto; }
+  & h2 { font-size: calc(var(--t-h2) * 1.28); line-height: .92; max-width: 18ch; margin-inline: auto; }
   & p { margin-top: var(--s-7); font-size: var(--t-lead); color: var(--muted); }
 }
 @media (max-width: 639px) { [data-pattern="sec-flat-screen-centred-display-line"] { min-height: calc(var(--vh100, 100svh) * .8); } }
