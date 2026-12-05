@@ -116,6 +116,17 @@ const LOOP_SEL = /data-m-loop|data-ui|data-moment|data-fx|data-big-scene|\.loop|
 const ENTRANCE_SEL = /data-enter|m-enter|m-rv|is-entering|data-moment|data-scene|data-big-scene/i;
 
 // ---------------------------------------------------------------- one source of CSS
+// 2.5.4 (the motion contract): a hover moves buttons, cards, links and pictures a little; a tilt, a move over 8px or a
+// scale over 1.06 is still hover-shift
+const pxOf = (v) => [...String(v).matchAll(/(-?[\d.]+)px/g)].map((m) => Math.abs(Number(m[1])));
+function hoverFar(k, v) {
+  if (k === 'rotate' || /\b(rotate[XYZ3d]*|skew[XY]?|perspective)\s*\(/i.test(v)) return true;
+  if (pxOf(v).some((n) => n > 8)) return true;
+  const sc = k === 'scale' ? v.trim().split(/\s+/) : [...v.matchAll(/scale[XY]?\(\s*([\d.]+)/gi)].map((m) => m[1]);
+  return sc.some((n) => Math.abs(Number(n) - 1) > 0.06);
+}
+// a stagger step in ms from a delay value or a multiplier (80ms, .08s, i * 80, i * 0.08)
+const stepMs = (v) => { const m = String(v).match(/([\d.]+)\s*(ms|s)?\b/); if (!m) return 0; const n = Number(m[1]); return m[2] === 's' || (!m[2] && n < 5) ? n * 1000 : n; };
 function lintCss(src, where, base, F, ctx) {
   const { rules, frames } = parseCss(src, where, base);
   const hit = (id, r, code) => F(id, `${r.where}:${r.line}`, code);
@@ -129,7 +140,7 @@ function lintCss(src, where, base, F, ctx) {
       // Ignore disclosure panels and open-state indicators. Hover can change colour alone.
       if (/:hover/.test(r.sel) && !/:active|aria-expanded/.test(r.sel) && !(/::(?:before|after)/.test(r.sel) && /scaleX\(1\)/i.test(v)) &&
           /(?:button|\.btn\b|\.card\b|\.tile\b|\bsvg\b|\.chev\b|\.icon\b|\ba:hover)/i.test(r.sel) &&
-          /^(transform|translate|rotate|scale)$/.test(k) && !/^(none|0(?:px)?|1)$/.test(v.trim())) hit('hover-shift', r, show);
+          /^(transform|translate|rotate|scale)$/.test(k) && !/^(none|0(?:px)?|1)$/.test(v.trim()) && hoverFar(k, v)) hit('hover-shift', r, show);
       if (k === 'transition' || k === 'transition-property') {
         const items = k === 'transition' ? splitTop(v).map(shorthand) : splitTop(v).map((p) => ({ first: p }));
         for (const it of items) {
@@ -166,8 +177,12 @@ function lintCss(src, where, base, F, ctx) {
       }
       // a positive delay per nth-child on something that plays once (a negative one, or one on a loop, only sets a loop's phase)
       if (k === 'will-change' && splitTop(v).some(p => /^(top|left|width|height)$/.test(p))) hit('motion-layout', r, show);
-      if (k === 'animation-delay' && /nth-child|nth-of-type/.test(r.sel) && !/^-/.test(v.trim()) && !endlessSel.has(r.sel.replace(/:nth-(child|of-type)\([^)]*\)/g, ''))) hit('motion-stagger', r, show);
-      if (k === 'animation-delay' || k === 'transition-delay') { if (/var\(--(i|index|n|idx|delay-i)\)|calc\([^)]*var\(--(i|index|n|idx)\)/.test(v)) hit('motion-stagger', r, show); }
+      // 2.5.4 (the motion contract): content staggers 60-90ms a step; a step over 120ms is still told
+      if (k === 'animation-delay' && /nth-child|nth-of-type/.test(r.sel) && !/^-/.test(v.trim()) && !endlessSel.has(r.sel.replace(/:nth-(child|of-type)\([^)]*\)/g, ''))) {
+        const nth = Number((r.sel.match(/:nth-(?:child|of-type)\(\s*(\d+)\s*\)/) || [])[1]) || 2;
+        if (stepMs(v) / Math.max(1, nth - 1) > 120) hit('motion-stagger', r, show);
+      }
+      if (k === 'animation-delay' || k === 'transition-delay') { if (/var\(--(i|index|n|idx|delay-i)\)|calc\([^)]*var\(--(i|index|n|idx)\)/.test(v) && stepMs((v.match(/\*\s*([\d.]+\s*m?s?)/) || v.match(/([\d.]+\s*m?s)\s*\*/) || [0, '999ms'])[1]) > 120) hit('motion-stagger', r, show); }
       if ((k === 'transform' || k === 'scale') && (isZeroScale(v) || (k === 'scale' && /^0(\.0+)?$/.test(v.trim())))) {
         // a scale(0) at rest under a state that never changes is no motion; one beside a transition or in a hidden state is
         if (/transition|animation/.test(r.decls) || /:not\(|is-|\[data-|:hover|:checked|aria-/.test(r.sel)) hit('motion-scale-zero', r, show);
@@ -185,13 +200,15 @@ function lintCss(src, where, base, F, ctx) {
       const permitted = /\[data-(?:enter\s*=\s*["']?(?:set-type|line-blocks)|moment\s*=\s*["']?lines-rise)\b/.test(sel);
       if (permitted && (ctx.loud || /\[data-temper\s*=\s*["']?loud\b/.test(sel))) continue;
       if (/:hover|:active|:focus|aria-expanded|data-ui|data-m-loop/.test(sel)) continue;
-      const effects = ds.some(([k,v]) => /^(filter|clip-path|scale)$/.test(k) || (k === 'transform' && /scale/i.test(v)));
+      // 2.5.4 (the motion contract): a reveal raises the heading by line, staggers the content 16-32px and opens a
+      // picture by clip or scale; the hero enters the same way. A heading cut into words or letters, a travel over
+      // 32px or a blur is still told
+      const blur = ds.some(([k,v]) => k === 'filter' && /blur\(/i.test(v));
+      const travel = ds.some(([k,v]) => /^(translate|transform)$/.test(k) && [...v.matchAll(/(-?[\d.]+)px/g)].some(m => Math.abs(Number(m[1])) > 32));
       if (/\b(?:reveal|in-view|inview)\b/.test(sel)) {
-        const fragmented = /h[1-6]\b[^,]*\b(?:span|i|em|word|line)\b/i.test(sel);
-        const travel = ds.some(([k,v]) => /^(translate|transform)$/.test(k) &&
-          [...v.matchAll(/(-?[\d.]+)px/g)].some(m => Math.abs(Number(m[1])) > 16));
-        if (fragmented || travel || (effects && /img|picture|photo|figure|media/.test(sel))) hit('reveal-heavy', f, sel+' uses '+f.name);
-      } else if (effects && /(?:\.hero\b|\[data-enter\b|\.entrance\b)/.test(sel)) hit('entrance-heavy', f, sel+' uses '+f.name);
+        const fragmented = /h[1-6]\b[^,]*\b(?:word|char|letter)s?\b/i.test(sel);
+        if (fragmented || travel || blur) hit('reveal-heavy', f, sel+' uses '+f.name);
+      } else if ((blur || travel) && /(?:\.hero\b|\[data-enter\b|\.entrance\b)/.test(sel)) hit('entrance-heavy', f, sel+' uses '+f.name);
     }
     const bad = [...new Set(ds.filter(([k]) => LAYOUT.test(k)).map(([k]) => k))];
     if (bad.length) F('motion-layout', `${f.where}:${f.line}`, `@keyframes ${f.name} animates ${bad.join(', ')}`);
@@ -270,13 +287,13 @@ function lintJs(src, where, base, F, ctx) {
     ctx.animates = true;
     if (/ease\s*:\s*['"`][a-z0-9]+\.in['"`]/i.test(m[2])) F('motion-ease-in', at(m.index), clip(m[0], 90));
     if (/\bscale\s*:\s*0\s*[,}]/.test(m[2])) F('motion-scale-zero', at(m.index), clip(m[0], 90));
-    if (/\bstagger\s*:/.test(m[2]) && /\bscrollTrigger\b/.test(m[2])) F('motion-stagger', at(m.index), clip(m[0], 90));
+    if (/\bstagger\s*:/.test(m[2]) && /\bscrollTrigger\b/.test(m[2]) && stepMs((m[2].match(/\bstagger\s*:\s*([\d.]+)/) || [0, '1'])[1]) > 120) F('motion-stagger', at(m.index), clip(m[0], 90));
     if (/\b(width|height|top|left|margin\w*|padding\w*)\s*:/.test(m[2].replace(/scrollTrigger\s*:\s*\{[^}]*\}/, ''))) F('motion-layout', at(m.index), clip(m[0], 90));
   });
   // a delay that grows with the index: a staggered list (delay: i * 80, `${i * 0.1}s`)
   each(/(delay|animationDelay|transitionDelay)\s*[:=]\s*[^,;}\n]*\b(i|index|idx|n|k)\s*\*\s*[\d.]+/g, (m) => {
     // the lines of a headline, its words, a number's digits and a hero's steps may follow one another
-    if (!/\b(enter|hero|lines?|words?|digits?|steps?|blocks?)\b/i.test(s.slice(Math.max(0, m.index - 600), m.index))) F('motion-stagger', at(m.index), clip(m[0], 90));
+    if (!/\b(enter|hero|lines?|words?|digits?|steps?|blocks?)\b/i.test(s.slice(Math.max(0, m.index - 600), m.index)) && stepMs((m[0].match(/\*\s*([\d.]+)/) || [0, '1'])[1]) > 120) F('motion-stagger', at(m.index), clip(m[0], 90));
   });
   each(/\b(lenis|locomotive-scroll|LocomotiveScroll|ScrollSmoother)\b/g, (m) => F('motion-scroll-library', at(m.index), m[0]));
 }

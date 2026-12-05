@@ -288,7 +288,9 @@ window.lyRules = (() => {
     for (const sec of ownSections) {
       const at = sec.id ? '#' + sec.id : 'section[data-own="' + sec.dataset.own + '"]';
       const sticky = [sec,...sec.querySelectorAll('*')].filter(e => getComputedStyle(e).position === 'sticky' && e.getClientRects().length);
-      if (sticky.length && (sticky.length > 1 || sticky.includes(sec) || sec.getBoundingClientRect().height > innerHeight * 2.5)) add('pinned',at,sticky.length + ' sticky elements in a section ' + (sec.offsetHeight / innerHeight).toFixed(2) + ' screens tall');
+      // 2.5.4 (the motion contract: a pin with steps, a sticky stack or a horizontal pan is a scroll moment): only a hold
+      // over 5 screens is told, as a WARN
+      if (sticky.length && sec.getBoundingClientRect().height > innerHeight * 5) add('pinned',at,sticky.length + ' sticky elements in a section ' + (sec.offsetHeight / innerHeight).toFixed(2) + ' screens tall: over 5 screens is a long hold','WARN');
       const auto = '[data-autoplay]:not([data-autoplay="false"]),[data-auto-advance]:not([data-auto-advance="false"]),[aria-roledescription="carousel"][data-interval],swiper-container[autoplay]';
       const timer = sec.matches(auto) || !!sec.querySelector(auto) || [...document.scripts].some(s => {
         const code=s.textContent;
