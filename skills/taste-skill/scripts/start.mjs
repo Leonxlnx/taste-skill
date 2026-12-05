@@ -1220,7 +1220,7 @@ if (cmd === 'deal') {
   line('buttons', 'data-buttons="' + plan.buttons + '" on <html>' + (expressive ? ' (an expressive family, expressive.css; name its source, else take solid)' : '') + (plan.buttons === 'arrow' ? ' (keep the main button text-only)' : '') + ' · mark data-mark="' + plan.mark + '" (or the client\'s logo)');
   line('grounds', groundLine(plan.grounds) + (techPage ? ' Use data-ground="' + ['sand', 'sky', 'sage'][Math.floor(Math.random() * 3)] + '" on <html>.' : ''));
   line('density', 'data-density="' + plan.density + '" on <html>');
-  line('align', plan.align + (plan.align === 'left' ? '' : gradient?.slot === 'close' ? ': use .section-head--center on proof only' : ': use .section-head--center on those headings') + '. Keep headings left on bands with a left text zone.');
+  line('align', plan.align + (plan.align === 'left' ? '' : gradient?.slot === 'close' ? ': use .section-head--center on proof only' : ': use .section-head--center on those headings') + '. Keep headings left on bands with a left text zone. A dealt pattern\'s own heading alignment wins inside its section (its pattern line says so).');
   line('pictures', plan.pictures + ': set data-pictures="' + (plan.pictures === 'square' ? 'square' : 'soft') + '" on <html>' + (plan.pictures.includes('mask') ? ' and data-picture-mask on one inset picture frame' : ''));
   for (const [key, v] of Object.entries(comps)) {
     if (key === 'feature' && !assets.has('photo')) continue;
@@ -1243,7 +1243,13 @@ if (cmd === 'deal') {
     // (a 13px label, 47px padding or a hairline there contradict the gate's cramped and section-air checks)
     const ls = patternLines(id), raw = !ls.some(l => l.startsWith('recipe: '));
     for (const l of kit ? ls.filter(l => /^(recipe|seen on) /.test(l)).map(l => raw && l.startsWith('seen on ') ? l + ' (the raw blueprint: library.mjs show ' + id + ')' : l) : ls) console.log(pad + l); };
-  library.sections.forEach((s, i) => { line('pattern ' + (i + 1), s.id + ' on ' + s.row + ': ' + s.why); blue(s.id, s.kit); });
+  // a pattern's own heading alignment wins inside its section, the page's align line holds elsewhere (r10: three builders
+  // were dealt left headings and a pattern with a centred header, and the gate failed the centred one)
+  const { patternAlign } = await import('./lib/pattern-check.mjs');
+  const alignNote = s => (s.align || patternAlign(s.id)) === 'centre'
+    ? 'heading centred: this pattern\'s own alignment wins inside its section. Set data-align="centre" on its <section> beside data-pattern and .section-head--center on its heading block; the align line holds everywhere else.'
+    : plan.align !== 'left' ? 'heading on the left: this pattern\'s own alignment wins inside its section, whatever the align line says.' : '';
+  library.sections.forEach((s, i) => { line('pattern ' + (i + 1), s.id + ' on ' + s.row + ': ' + s.why); if (alignNote(s)) console.log(pad + alignNote(s)); blue(s.id, s.kit); });
   library.heroes.forEach((x, i) => { console.log('  hero option ' + (i + 1) + '  ' + x.id + ' (' + formName(x.form) + '): an alternative to the dealt hero when the content suits it better (then data-pattern="' + x.id + '" on the hero)'); blue(x.id, x.kit); });
   library.motion.forEach((m, i) => { line('move ' + (i + 1), m.id + ' (' + m.kind + ') on ' + m.on); blue(m.id); });
   if (library.motion.length || library.sections.length) line('timing', 'the milliseconds and eases above are what the studied sites did; build every reveal and move with the kit timing: 600 to 900ms on cubic-bezier(.16,1,.3,1), 60 to 90ms apart, 16 to 32px of travel, never a bounce; headings rise by line from a mask (references/motion.md)');

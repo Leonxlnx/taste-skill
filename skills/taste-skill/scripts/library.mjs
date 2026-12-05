@@ -21,6 +21,7 @@ import './lib/help.mjs';   // first: --help prints the comment at the top and ex
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { patternAlign } from './lib/pattern-check.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const LIB = path.join(here, '..', 'library');
@@ -165,7 +166,8 @@ export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recen
     }
     if (!dealt) continue;
     taken.add(dealt.id);
-    sections.push({ id: dealt.id, row: row.id, form: dealt.form, shows: row.shows || '', why: dealt.why, ...(dealt.kit ? { kit: dealt.kit } : {}) });
+    // align: the pattern's own heading alignment, which wins inside its section (the PLAN prints it on the pattern's line)
+    sections.push({ id: dealt.id, row: row.id, form: dealt.form, align: patternAlign(dealt.id), shows: row.shows || '', why: dealt.why, ...(dealt.kit ? { kit: dealt.kit } : {}) });
   }
   // two hero blueprints as alternatives to the dealt hero, of the forms the page's material allows; a kit hero first
   const heroForms = content.ui ? ['hero-product', 'hero-media-below', 'hero-split'] : content.pictures ? ['hero-photo', 'hero-split', 'hero-media-below'] : ['hero-type', 'hero-split'];

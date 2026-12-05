@@ -19,7 +19,25 @@ function libraryIds() {
   return ids;
 }
 
+// A pattern's own heading alignment wins inside its section, the page's alignment (the PLAN's align line) holds elsewhere.
+// A pattern whose name centres its heading (a centred header, heading, headline, title, line, statement, display line or
+// row; the kit's pinned word sequence) is dealt with align "centre": its <section> carries data-pattern="<id>" and
+// data-align="centre", its heading block .section-head--center. Any other data-align="centre" FAILs pattern-align: the
+// attribute is the pattern's, never a way around the page's alignment.
+const CENTRED_HEAD = /\bcent(?:red|ered|re)-(?:header|heading|headline|title|line|statement|display|giant|word|row)\b/;
+const CENTRED_KIT = new Set(['sec-pinned-giant-word-sequence']);
+export const patternAlign = id => CENTRED_HEAD.test(String(id || '')) || CENTRED_KIT.has(id) ? 'centre' : 'left';
+
 const strip = s => String(s || '').replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style|template)\b[\s\S]*?<\/\1>/gi, '');
+// each element that says data-align="centre" (or "center"), with the data-pattern it carries
+function aligned(html) {
+  const out = [];
+  for (const m of html.matchAll(/<([a-z][\w-]*)\b(?:[^>"']|"[^"]*"|'[^']*')*?\sdata-align\s*=\s*["']?cent(?:re|er)["']?(?:[^>"']|"[^"]*"|'[^']*')*>/gi)) {
+    const p = m[0].match(/\sdata-pattern\s*=\s*["']?([a-z0-9:_-]+)/i);
+    out.push({ tag: m[1].toLowerCase(), pattern: p ? p[1] : null });
+  }
+  return out;
+}
 // each element that carries data-pattern, with its inner markup (the same tag counted to its own close)
 function patterned(html) {
   const out = new Map();
@@ -63,6 +81,15 @@ export function patternChecks(html, dot) {
     out.push({ check: 'pattern-missing', where: `data-pattern="${s.id}" (${s.row})`,
       msg: `the plan dealt ${s.id} for ${s.row} and no section with real content carries data-pattern="${s.id}"${said}`,
       fix: `build it on ${s.row} with data-pattern="${s.id}" on its <section> (node <skill>/scripts/library.mjs show ${s.id}), or swap it: one line in .taste-skill/copy.md, "Pattern: ${s.id} -> <other library id> | <why>", and build that one` });
+  }
+  // data-align="centre" only on the section of a pattern dealt (or swapped in) with a centred heading
+  const centred = new Set(dealt.filter(s => (s.align || patternAlign(s.id)) === 'centre').map(s => s.id));
+  for (const [from, sw] of swap) if (dealt.some(s => s.id === from) && patternAlign(sw.to) === 'centre') centred.add(sw.to);
+  for (const a of aligned(strip(html))) {
+    if (a.pattern && centred.has(a.pattern)) continue;
+    out.push({ check: 'pattern-align', where: a.pattern ? `data-pattern="${a.pattern}" data-align="centre"` : `<${a.tag} data-align="centre">`,
+      msg: a.pattern ? `data-align="centre" sits on the section of ${a.pattern}, which the plan did not deal with a centred heading` : `data-align="centre" sits on a <${a.tag}> that carries no dealt pattern`,
+      fix: `take data-align="centre" off it and keep its heading on the page's alignment (the PLAN's align line); only a pattern whose pattern line says "heading centred" carries it, on its <section> beside data-pattern` });
   }
   return out;
 }

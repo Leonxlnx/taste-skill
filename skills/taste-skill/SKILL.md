@@ -199,7 +199,9 @@ world within the limits of `expressive.md`, each naming its source.
    - **Built as dealt:** palette and type (the `start.mjs css` line it prints; the client's own
      colours go through `start.mjs brand`), hero and its entrance, nav, footer, close, buttons,
      mark, action colour, headline width, wordmark, `data-density`, heading alignment, picture
-     corners. Never violet: deal again.
+     corners. A dealt pattern's own heading alignment wins inside its section: when its pattern line
+     says "heading centred", set `data-align="centre"` on that `<section>` beside `data-pattern`; the
+     align line holds everywhere else. Never violet: deal again.
    - **Grounds:** use the dealt surface for each section. **Compositions** suggest layouts for photographs with words.
    - **Prompts:** four `ideas` seeds. Take one where your content has that shape, or compose
      something else; a seed is never a part to paste.

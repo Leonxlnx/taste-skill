@@ -176,4 +176,41 @@ fs.rmSync(path.join(dot, 'plan.json'));
 assert.deepEqual(patternChecks('<main></main>', dot), [], 'no plan.json, and still a FAIL');
 assert.ok(fs.readFileSync(path.join(root, 'scripts/gate.mjs'), 'utf8').includes("(await import('./lib/pattern-check.mjs')).patternChecks("), 'gate.mjs does not run the pattern check');
 ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unknown swap FAIL pattern-missing');
+
+// heading alignment (r10: three builders were dealt left headings and a pattern with a centred header): a pattern's own
+// heading alignment wins inside its section, data-align="centre" on that section; anywhere else it FAILs pattern-align
+{
+  const { patternAlign } = await import(pathToUrl(path.join(root, 'scripts/lib/pattern-check.mjs')));
+  assert.equal(patternAlign('sec-centred-header-over-ui-card-collage'), 'centre');
+  assert.equal(patternAlign('sec-centred-heading-four-rounded-cutout-tiles'), 'centre');
+  assert.equal(patternAlign('sec-split-square-tile-pair-centred-object'), 'left', 'a centred object is no centred heading');
+  assert.equal(patternAlign('sec-news-three-article-cards-centred-link'), 'left');
+  const centredRow = { id: '#tiles', family: 'product-shelf', shows: 'four relics as tiles', text: 'four relics as tiles' };
+  const kitCentred = [{ id: 'sec-centred-header-over-ui-card-collage', file: 'assets/sections/sec-centred-header-over-ui-card-collage.html', kinds: ['software'], needs: { ui: 'cards' }, motion: ['reveal:up'] }];
+  const d = dealLibrary({ kind: 'software', content: { ui: true }, rand: rng('align'), manifest: kitCentred, rows: [{ id: '#crm', family: 'wide-product-view', shows: 'the CRM record' }, centredRow] });
+  const crm = d.sections.find(s => s.row === '#crm');
+  assert.ok(crm && crm.id === 'sec-centred-header-over-ui-card-collage' && crm.align === 'centre', 'the kit collage is dealt with align centre: ' + JSON.stringify(d.sections));
+  for (const s of d.sections) assert.equal(s.align, patternAlign(s.id), s.id + ' align');
+  fs.writeFileSync(path.join(dot, 'plan.json'), JSON.stringify({ patterns: { sections: [{ id: 'sec-centred-header-over-ui-card-collage', row: '#crm', align: 'centre' }, { id: 'sec-tile-pair-caption-inside', row: '#pair', align: 'left' }] } }));
+  fs.rmSync(path.join(dot, 'copy.md'), { force: true });
+  const body = '<h2>A heading</h2><p>Real words in this section, enough of them to count as content.</p>';
+  const centredOk = `<section data-pattern="sec-centred-header-over-ui-card-collage" data-align="centre">${body}</section><section data-pattern="sec-tile-pair-caption-inside">${body}</section>`;
+  assert.deepEqual(patternChecks(centredOk, dot), [], 'a centred pattern with data-align="centre": ' + JSON.stringify(patternChecks(centredOk, dot)));
+  f = patternChecks(`<section data-pattern="sec-centred-header-over-ui-card-collage">${body}</section><section data-pattern="sec-tile-pair-caption-inside" data-align="centre">${body}</section>`, dot);
+  assert.deepEqual(f.map(x => x.check), ['pattern-align'], 'data-align="centre" on a left pattern: ' + JSON.stringify(f));
+  assert.match(f[0].msg, /sec-tile-pair-caption-inside, which the plan did not deal with a centred heading/);
+  f = patternChecks(centredOk + `<section data-align="center">${body}</section>`, dot);
+  assert.deepEqual(f.map(x => x.check), ['pattern-align'], 'data-align on a section with no pattern: ' + JSON.stringify(f));
+  const printed = spawnSync(process.execPath, [path.join(root, 'scripts/start.mjs'), 'plan', '--page', 'place', '--trade', 'bakery', '--carry', 'photos,list', '--seed', 'lib-plan', '--no-recent', '--no-record', '--redeal'], { cwd: dir, encoding: 'utf8', windowsHide: true, timeout: 60000 });
+  assert.equal(printed.status, 0, printed.stderr);
+  const p2 = JSON.parse(fs.readFileSync(path.join(dot, 'plan.json'), 'utf8'));
+  for (const s of p2.patterns.sections) {
+    assert.equal(s.align, patternAlign(s.id), 'plan.json records each pattern\'s align');
+    const at = printed.stdout.indexOf(s.id + ' on ' + s.row + ': '), next = printed.stdout.slice(at).split('\n')[1];
+    if (s.align === 'centre') assert.match(next, /heading centred: this pattern's own alignment wins inside its section\. Set data-align="centre"/);
+    else if (p2.align === 'left') assert.ok(!/heading centred/.test(next), 'a left pattern is told to centre');
+  }
+  assert.match(printed.stdout, /^  align +.*A dealt pattern's own heading alignment wins inside its section/m);
+  ok('heading alignment: a pattern\'s own wins in its section (align in plan.json, the PLAN line, data-align="centre"); data-align elsewhere FAILs pattern-align');
+}
 fs.rmSync(dir, { recursive: true, force: true });
