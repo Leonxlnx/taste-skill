@@ -1,17 +1,18 @@
 ---
 name: design-taste-frontend
 description: >-
-  tasteskill 2.5.4, the anti-slop frontend skill. Builds professional company websites: plain
-  copy written from a fact sheet and a voice card first, one system, a clean first screen, air in a
-  clear rhythm, equal edges, and sections composed for their content (a timeline for a timeline
-  product, a booking bar for a stay) on a dealt frame, so pages differ. Pictures show the thing
-  itself: real photographs, the product's own UI, drawings and charts made in code to the bar of
-  finished pairs. A toolbox of generators. Motion is quiet by default. Small sub-skills
-  handle single jobs (a mascot, an illustration, a logo mark, a chart, photo direction), and a
-  checker, a close look and a finish gate hold it in a real browser. Use this whenever you build or
-  design a landing page, company, product, shop, cafe, hotel, studio, SaaS, AI, developer-tool or
-  game site, as static HTML/CSS or inside an existing React, Next.js, Vue, Svelte, Astro or
-  Tailwind project, or when the user says a page looks generic, templated or "AI-made".
+  tasteskill 2.5.4, the anti-slop frontend skill. Builds professional company websites: short,
+  plain copy written from a fact sheet first, one system, generous air, equal edges, and sections
+  composed for their content (a timeline for a timeline product, a booking bar for a stay) on a
+  dealt frame, so pages differ. Pictures show the thing itself, one language a page:
+  photographs, the product's own UI and charts, or drawings made in code to the bar of finished
+  pairs. A toolbox of generators. Every page moves: an entrance, reveals, scroll moments. Small
+  sub-skills handle single jobs (a mascot, an illustration, a logo mark, a chart, photos),
+  and a checker, a close look and a finish gate hold it in a real browser. Use this whenever you
+  build or design a landing page, company, product, shop, cafe, hotel, studio, SaaS, AI,
+  developer-tool or game site, as static HTML/CSS or inside an existing React, Next.js, Vue,
+  Svelte, Astro or Tailwind project, or when the user says a page looks generic, templated or
+  "AI-made".
 hooks:
   Stop:
     - hooks:
@@ -23,15 +24,15 @@ hooks:
 # tasteskill 2.5
 
 Build the website a good company would ship: it says plainly what is sold, shows the subject on at least three in four desktop screens, and looks made for this client, not from a template and not like an art piece.
-figma.com and x.ai are the bar (in words: `layout-v4.md`).
+figma.com, x.ai and the library's studied sites (`references/library.md`) are the bar (in words: `layout-v4.md`).
 
 `<skill>` is this folder. Run its commands from the page project. It needs Node 22+ and Chrome, Edge or Chromium (ffmpeg optional).
 
 - **The frame is dealt**, so two pages never come out alike and none falls back on a model's
   habits: palette, type pairing, hero, entrance, nav, footer, close, buttons, mark and density (step 4).
-- **The content is yours.** Every section takes the form its content asks for: a timeline for a
-  timeline product, a booking bar for a stay, a price beside the offer, the product's own screen
-  built large. `compose.md` is the method; one signature move, your own, is what a visitor keeps.
+- **The content is yours.** Every section takes the form its content asks for (a price beside
+  the offer, the product's own screen built large); `compose.md` is the method, and one signature
+  move of your own is what a visitor keeps.
 - **The kit is the floor:** the starter and the kit carry the type scale, spacing, grid, nav,
   phone menu, forms, entrances and hover; the gate fails a page built without them.
 - **The finish is the bar:** every visual you draw or build is finished to the pair of its kind in
@@ -39,20 +40,28 @@ figma.com and x.ai are the bar (in words: `layout-v4.md`).
 
 ## House rules
 
-These nine win over everything else in this skill.
+These ten win over everything else in this skill.
 
 1. **No caption that explains, apologises for or labels a picture.** A work, project, room or
    product may carry one fact line (`.fact-line`: name, place, size, year or price, 60 characters
    at most). Label example data inside the product view. Licence credits go in one footer line.
 2. **Every visual renders, never an empty ground,** at 1440, 1024, 768 and 390, and every section
    is complete and correct without script: a counter shows its final number, nothing waits hidden.
-3. **Keep the hero's headline, lead, action and terms in one stack.** Size a content-led opening to its words between 72 and 100svh. A large picture or product window can fill the screen. A complete heading from the next section may show. Use `.section--compact` for a short block belonging to its neighbour (48px each side at 1440, 32px on a phone).
+3. **Keep the hero's headline, lead, action and terms in one stack.** Size a content-led opening to its words between 72 and 100svh. A large picture or product window can fill the screen. A complete heading from the next section may show.
 4. **Equal left and right content edges.**
-5. **Almost everything is simply there.** What moves is small, short and answers something the visitor did. Hover changes colour or underline. Keep focus visible. Quiet pages have no moment or scene by default. Use the dealt hero and at most one section fade. Motion parts carry content that is itself a sequence, a choice or a demonstration.
-6. **Show the thing itself.** In this order: the client's own pictures; a picture built for this
-   page (the product's UI as live HTML, a drawing of the product or its world in one style, a
-   figure from supplied numbers); a stand-in photograph only where its subject is right (a
-   landscape, a material, a street, hands at work, a room of the right kind). Never another
+5. **Every page moves like a professional site** (`motion.md`, `assets/sections/`): the hero
+   enters with a stagger (headline by line, then lead, action, picture); every content section
+   reveals on scroll (heading lines rise from a mask, the content staggers, pictures open by clip or
+   scale); at least two scroll-driven moments from the dealt library moves (a pin with steps, scrub,
+   pan, sticky stack, parallax, media scale, marquee, colour turn, counter); buttons, cards, links
+   and pictures answer hover with motion. Reveals take 600 to 900ms on `cubic-bezier(.16,1,.3,1)`,
+   stagger 60 to 90ms, travel 16 to 32px, never a bounce. Reduced motion: everything in place; no
+   script: everything visible. Shaders and WebGL: tech and gaming pages only.
+6. **Show the thing itself, in one picture language a page.** A photographic page: photographs,
+   the product's UI as live HTML, charts, icons. A drawn page (a game world, a mascot app, an
+   illustrated brand): drawings in one style (`data-drawn`), never beside a photograph. Without the
+   client's photographs: the product's UI, type-led sections, or a stand-in photograph of the right
+   subject (a landscape, a material, hands at work); never a drawn object as a stand-in, another
    maker's product, repeated pictures or icon tiles.
 7. **Real full-colour icons** (a known product's real icon, never a drawn look-alike); small
    diagram visuals in cards (`diagrams.md`).
@@ -63,8 +72,13 @@ These nine win over everything else in this skill.
 9. **Addresses:** street and district only (no street given: the district), no house number,
    postcode or coordinates; no register or VAT numbers; no phone in a real format; contacts on
    `.example`.
+10. **Short words, generous air.** An h1 or h2: at most 8 words and two lines at 1440, 1024 and
+   768 (three at 390). Word budgets: hero 32 (headline, lead, terms), lead 22, card 18, paragraph
+   40, section 60 running words (UI, forms, tables, menus, prices and FAQ answers don't count), page
+   650 (software 800). Air at 1440: sections 128px top and bottom (compact 112, open 160; 80 at 390), heading
+   block to content 56px (40), heading to lead 20 to 24px, card gap and padding 24px or more.
 
-For a supplied brand colour, use `start.mjs css --brand <hex>`. Build the product screen a user would see (`craft.md`, Product views). Put one small “Example” inside the window; sample names and figures stay in that picture, real prices and terms outside it. At 1440 give the hero window at least 880 × 480px and a section view seven columns by 360px; a phone as the view at least 300 × 600px, its screen filled. Reflow the phone view at 13px or larger.
+Build the product screen a user would see (`craft.md`, Product views). Put one small “Example” inside the window; sample names and figures stay in that picture, real prices and terms outside it. At 1440 give the hero window at least 880 × 480px and a section view seven columns by 360px; a phone as the view at least 300 × 600px, its screen filled. Reflow the phone view at 13px or larger.
 
 ## 1. The kind of business
 
@@ -92,15 +106,14 @@ What each kind leads with (the full plans: `sections.md` section 3):
 - **Gaming:** the game's name and its world. With the client's art, that art everywhere; without
   it, the world drawn in one style (`subskills/illustrate`), never a stock coastline in its place.
 - **Tech hardware and products:** the product big and whole, a different view each section, every
-  headline promise pictured; with no photograph, a finished drawing of the product and its output
-  before a companion screen.
+  headline promise pictured; with no photograph, its output and companion screen built in HTML
+  and type-led sections, never a drawing in a photograph's place.
 - **Service:** the work as cases with a fact line each, the process with what the client gets at
   each step, what it costs, who does it.
 - **Place:** photographs of the place and what it serves, the visit (street, hours) on screen
   two, the offer, the booking or order as real fields.
-- **Shader grounds, WebGL effects and dark pages are tech only.** A place, service or product
-  page takes none (`effects-usage.md`); its richness comes from pictures, grounds, type and its
-  own sections.
+- **Shader grounds, WebGL effects and dark pages are tech only** (`effects-usage.md`); other
+  pages take their richness from pictures, grounds, type, motion and own sections.
 
 **The temper.** The plan deals `quiet`, `lively` or `loud` from the brief's words, the kind and the
 art. A quiet page keeps every rule as written. A lively or loud one (a game, a mascot app, a drink
@@ -145,17 +158,17 @@ world within the limits of `expressive.md`, each naming its source.
    and listed in the report. Record a supplied brand in `names.json` if copy-lint flags its name (`copy.md`). Never reviews, quotes, customers, awards, named people or result
    figures. An assumed fact never contradicts the brief.
 
-   Sign-up, free plan, app, download, store purchase or booking through a named service uses a link button. Without its address, use a reserved URL such as `https://app.brand.example/signup` with `data-needs="sign-up address"`. List the missing address first under “Client must supply” in the notes and handoff. Enquiries, slot bookings, pre-orders, demo requests and newsletters use short forms. Repeat the action label on submit. Without a receiving address, open an email draft and put one sentence below the button, such as “Opens your email with the order filled in.”
+   Sign-up, free plan, app, download, store purchase or booking through a named service: a link button; without its address, a reserved URL such as `https://app.brand.example/signup` with `data-needs="sign-up address"`, the address listed first under “Client must supply”. Enquiries, slot bookings, pre-orders, demo requests and newsletters: short forms, the action label repeated on submit; without a receiving address, an email draft and one sentence below the button (“Opens your email with the order filled in.”).
 
 3. **Plan the page from its content** (`layouts.md`, `compose.md`, `sections.md` section 1). Start the working plan with the kind.
    Name what the visitor needs to know before acting and the fact in the brief that answers it.
    Give that answer its own section high on the page in the form the fact takes.
    Merge a heading, one sentence and a picture with a neighbour.
-   Then one line per section in spine order with its id, beat, visitor’s question, worked form and change to the thread, its ground, family, optional width and subject. End each row like `| family wide-product-view | width wide | shows room schedule | client brief`; a whole row, as the plan and the checks read it: `#rooms | beat stage | which room fits us | the three rooms with sizes and prices | thread: one room picked | ground page | family wide-product-view | width wide | shows the room schedule | client brief`. Save only the section rows to .taste-skill/sections.txt.
-   Use the sequence for your kind in `layouts.md`, dropping unsupported subjects. Use `split` for either orientation. Set `data-family` on each section to match its row. Change content width twice, include a wide view, use four families from seven sections, and stop after two consecutive splits. A longer page needs more client material such as another product view, integrations, a table, a real quote or questions people ask. Omit invented proof and filler. List missing material under “Client must supply”.
-   Mark the sections that are your own design. Count the sections, and note what the page really
-   carries: a sentence worth a statement, a list the brief names, photographs that show a claim,
-   steps, figures. Pass actual counts with `--has ui,names:5,pictures:3,series:4`.
+   Then one line per section in spine order with its id, beat, visitor’s question, worked form and change to the thread, its ground, family, optional width and subject. A whole row, as the plan and the checks read it: `#rooms | beat stage | which room fits us | the three rooms with sizes and prices | thread: one room picked | ground page | family wide-product-view | width wide | shows the room schedule | client brief`. Save only the section rows to .taste-skill/sections.txt.
+   Use the sequence for your kind in `layouts.md`, dropping unsupported subjects. Use `split` for either orientation. Set `data-family` on each section to match its row. Change content width twice, include a wide view, use four families from seven sections, and stop after two consecutive splits. A longer page needs more client material (another view, integrations, a table, a real quote, questions people ask), never invented proof or filler; list what is missing under “Client must supply”.
+   Mark the sections that are your own design. Count the sections and note what the page really
+   carries (a statement, a list the brief names, photographs that show a claim, steps, figures)
+   for `--has` in step 4.
    For every visual you will draw or build yourself (an object, a character, a scene, a product
    view, a device, a chart, a type-led hero), write beside it the pair of its kind in
    `assets/craft/pairs/` (the plan names one for the hero, the views and each section) and open
@@ -165,8 +178,7 @@ world within the limits of `expressive.md`, each naming its source.
    from the brief and your own idea, never from a list. Write one line in `.taste-skill/copy.md`:
    `Signature: #<section id> | <what they remember> | <how: the craft moves and tools it takes>`.
    Mark its section `data-signature` and `data-own`. It may bend the dealt frame (its own layout,
-   ground, scale, or motion within `motion.md`; the kit's helpers carry a move the visitor drives:
-   `data-m-progress="#control"` binds `--p` to a slider or buttons) and is finished to the bar of its pair before
+   ground, scale or motion, `motion.md`) and is finished to the bar of its pair before
    anything else is polished [signature-notes, signature-unmarked].
 
 4. **Deal the frame.**
@@ -199,7 +211,7 @@ world within the limits of `expressive.md`, each naming its source.
    data-pictures data-motion>`, the metas, the head block (`system.md`, Head) and the nav class. Link directly unless several related destinations share a panel; copy only the
    `<section class="hero …" data-enter>` of the dealt `assets/layout/hero-<id>.html` and make
    every word and picture the client's; move the dealt close and footer out of their
-   `<template>`s and delete the rest. Content sections are `main > section` with one `.wrap`, h2 first. A final form or booking panel is the close. Place the close and its ground in the last section of main. Follow with the name, links and legal line in the footer. Count hero and close.
+   `<template>`s and delete the rest. Content sections are `main > section` with one `.wrap`, h2 first. The close (a final form or booking panel counts) and its ground are the last section of main; the footer follows with the name, links and legal line. Count hero and close.
    Read `references/craft.md` once before the first visual. A visual is not finished when it shows
    the idea; it is finished when its close-up passes the finish checklist there. Build the
    signature section first.
@@ -208,14 +220,14 @@ world within the limits of `expressive.md`, each naming its source.
      the one `<style id="own-css">` block with the kit's tokens only (spacing, type, colour,
      radius; no new font or colour); worked examples in `assets/own/`. Interaction is
      click, tap and keyboard: tabs, a toggle, a slider, a stepper, an accordion, a chart readout.
-     Show the result of the visitor’s action with `data-m-progress`, `data-m-draw` or `data-m-count` (`motion.md`). Only a small side element sticks.
+     Show the result of the visitor’s action with `data-m-progress`, `data-m-draw` or `data-m-count` (`motion.md`).
    - **Photo sections:** the kit's compositions and recipes (`sections-library.md`), directed
      with `subskills/image-direction` when the page has six photographs or more.
    - **Kit parts** (UI fragments, diagram cards, effects, moments, scenes) are mounted exactly as
      their reference says, with every name, number and logo rewritten to the client's; run
      `node <skill>/scripts/icons.mjs scan index.html --out assets/icons --colour` last. A form is the starter's
      `booking-form` (`system.md`, Forms).
-   - Credits: the one footer line from `photos.mjs credits`. Use `tools/share.mjs` for the link card and favicon. The link card is `share.jpg` beside the page, the hero's tile copied in step 6 (or a card from `tools/share.mjs`); the gate FAILs an `og:image` whose file is missing or older than the page's last edit [share-image], so copy it again after the last change.
+   - Credits: the one footer line from `photos.mjs credits`. The link card is `share.jpg` beside the page: the hero's tile copied in step 6, or a card from `tools/share.mjs` (also the favicon); copy it again after the last change, as the gate FAILs an `og:image` missing or older than the page [share-image].
 
 6. **Check and look.** Only the skill's scripts, one headless Chrome each (WebGL on the CPU),
    one at a time in the foreground with a 10-minute timeout; never in the background, a windowed
@@ -234,13 +246,12 @@ world within the limits of `expressive.md`, each naming its source.
 
    **Look at the screenshots before the gate,** section by section, at both widths: is each
    section's form the one its content asks for; does every picture show what its heading says;
-   where is the page empty or cramped? Fix that first; then the gate (`gate.md`). A gate run takes 2 to 4 minutes (9.5 at most) and prints a
-   `gate: [<s> s]` line as each check starts and ends: run it in the foreground with your shell's longest
-   timeout (Claude Code's Bash tool: `timeout: 600000`), never in the background, and wait for its `GATE:` line;
-   a run your shell moved to the background anyway is read to that line, never started twice. Fix what it lists and run it again until its last line is `GATE: PASS`
+   where is the page empty or cramped? Fix that first; then the gate (`gate.md`). A gate run takes 2 to 4 minutes (9.5 at most): run it in the
+   foreground with your shell's longest timeout (Claude Code's Bash tool: `timeout: 600000`) and wait
+   for its `GATE:` line; a run moved to the background is read to that line, never started twice. Fix what it lists and run it again until its last line is `GATE: PASS`
    or `GATE: OPEN`, three rounds at most (in Claude Code it also runs when you finish). Between
    rounds use `consistency.mjs index.html --quick --widths 1440,390` for the part you changed, not the full
-   run. Before the last round take the close look (`inspect.mjs --round`, below: so it is not lost if the rounds run out), run `node <skill>/scripts/perf.mjs index.html --profile <dir>` and
+   run. Before the last round take the close look (below), run `node <skill>/scripts/perf.mjs index.html --profile <dir>` and
    shoot 1024 and 768 once.
 
    `GATE: SETUP`: arm what a browser can open (step 1) and run it again. `GATE: ERROR`: fix what
@@ -253,12 +264,11 @@ world within the limits of `expressive.md`, each naming its source.
    **The close look.** When every check passes, the gate stops at `GATE: FAIL 1 (polish-missing:
    the polish step, not a round)`. Run `inspect.mjs index.html --round --profile <dir>`. Open
    `.taste-skill/inspect/visuals-1440.jpg`, `visuals-390.jpg` and `sections-1440.jpg`, then each
-   crop it names (`d01.png` …) at full size with its hints in `inspect.md`, and set each crop
-   beside the finished half of its pair. Answer the finish questions under each visual
+   crop it names (`d01.png` …) at full size with its hints in `inspect.md`, beside the finished half of its pair. Answer the finish questions under each visual
    (`craft-checklist.json`). Under **Changed** of that round in `.taste-skill/polish.md`, write
    one line per visual you change: its id and what reads cheaper, in numbers (tones, shadows,
    share of the frame, rows, line weights), the signature section first. Change the page, run
-   `inspect.mjs --round` again (on a page unchanged since the last round it adds no round and says so), look at the new crops, then the gate. It wants two rounds at
+   `inspect.mjs --round` again, look at the new crops, then the gate. It wants two rounds at
    least and a change listed before the last; a larger edit after the last round asks for one
    more. The polish step is never a round and cannot be waived.
 
@@ -313,7 +323,7 @@ For your eyes first, then the gate (its check ids in brackets):
 - **Sections from their content:** two own sections from six sections up, one below six [own-count]. Check the family sequence [split-run, one-family]; no section holds a few
   words in an empty band; no content cut or hidden to fit [section-height, empty-area,
   still-wrong].
-- **Air and grounds:** one ground is sufficient. Check the air at section boundaries [section-air, empty-band].
+- **Air and grounds:** one ground is sufficient; 128px between sections at 1440; headings in two lines at most [section-air, empty-band].
 - **Equal text edges,** with the page inside the viewport [container-edges, right-edge,
   spill, off-viewport].
 - **Photo-led pages** take a picture to a screen edge after the hero and keep runs of boxed picture sections to two [boxed-run].
@@ -326,7 +336,7 @@ For your eyes first, then the gate (its check ids in brackets):
 - **Nothing ships broken:** no console error or failed file, every link lands, forms send or open
   an email draft with real fields and each error under its field [console-error,
   links, forms, form-fields].
-- **Motion:** a still page passes; on a quiet page at most two autoplaying elements, never two in view; a pause control on each loop over five seconds; reduced motion shows finished content [autoplay-many, entrance-heavy, reveal-heavy, hover-shift, loop-pause, hidden-content].
+- **Motion:** the entrance, a reveal in every section, two scroll-driven moments and hover; at most two autoplaying elements, never two in view; a pause control on each loop over five seconds; reduced motion and no script show finished content [autoplay-many, entrance-heavy, reveal-heavy, hover-shift, loop-pause, hidden-content].
 - **One system:** one button pair, one card style, one radius scale, one heading scale, text
   contrast [button-styles, card-family, heading-scale, text-contrast].
 - **Story:** the h2s alone read in order; the thread comes back; the close answers the hero
@@ -345,9 +355,10 @@ For your eyes first, then the gate (its check ids in brackets):
 
 Slop bans hold on every page; style limits follow the temper.
 
-- Split heading reveals, clipped photographs, staggered cards, moving hover icons, rotating words, ground loops or scroll-jacking. Reserve line entrances for a loud page.
+- Rotating words, ground loops, scroll-jacking, a bounce, or content hidden until a script runs.
 - A stand-in photograph of the wrong subject; stock passed off as the client's product, people or
-  place; two drawing styles on one page; a product page that never shows the product.
+  place; two drawing styles, or drawings beside photographs, on one page; a product page that never
+  shows the product.
 - A drawn look-alike of a real logo; invented reviews, quotes, customers or figures; an assumed
   fact that contradicts the brief; a fake success message.
 - Monospace uppercase labels, plain kickers (chapter names follow `story.md`; one drawn world tag per section on loud pages follows `expressive.md`), check-icon lists, a row of big
