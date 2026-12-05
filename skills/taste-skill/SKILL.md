@@ -73,10 +73,11 @@ These ten win over everything else in this skill.
    postcode or coordinates; no register or VAT numbers; no phone in a real format; contacts on
    `.example`.
 10. **Short words, generous air.** An h1 or h2: at most 8 words and two lines at 1440, 1024 and
-   768 (three at 390). Word budgets: hero 32 (headline, lead, terms), lead 22, card 18, paragraph
-   40, section 60 running words (UI, forms, tables, menus, prices and FAQ answers don't count), page
-   650 (software 800). Air at 1440: sections 128px top and bottom (compact 112, open 160; 80 at 390), heading
-   block to content 56px (40), heading to lead 20 to 24px, card gap and padding 24px or more.
+    768 (three at 390). Word budgets: hero 32 (headline, lead, terms), lead 22, card 18,
+    paragraph 40, section 60 running words (UI, forms, tables, menus, prices and FAQ answers don't
+    count), page 650 (software 800). Air at 1440: sections 128px top and bottom (compact 112, open
+    160; 80 at 390), heading block to content 56px (40), heading to lead 20 to 24px, card gap and
+    padding 24px or more.
 
 Build the product screen a user would see (`craft.md`, Product views). Put one small “Example” inside the window; sample names and figures stay in that picture, real prices and terms outside it. At 1440 give the hero window at least 880 × 480px and a section view seven columns by 360px; a phone as the view at least 300 × 600px, its screen filled. Reflow the phone view at 13px or larger.
 
