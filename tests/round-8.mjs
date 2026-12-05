@@ -251,7 +251,7 @@ if (want('phone-view')) {
 if (want('control-progress')) {
   const motionMd = fs.readFileSync(path.join(SKILL, 'references/motion.md'), 'utf8');
   assert.match(motionMd, /data-m-progress="#wall-slider"/);
-  assert.match(fs.readFileSync(path.join(SKILL, 'SKILL.md'), 'utf8'), /`data-m-progress="#control"` binds `--p` to a slider or buttons/);
+  assert.match(fs.readFileSync(path.join(SKILL, 'SKILL.md'), 'utf8'), /Show the result of the visitor’s action with `data-m-progress`/);
   ok('motion.md documents the control-driven progress; SKILL.md\'s signature line names it');
   if (browser) {
     const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Kestrel: the wall, twice</title><link rel="stylesheet" href="assets/system.css"></head><body><main>
