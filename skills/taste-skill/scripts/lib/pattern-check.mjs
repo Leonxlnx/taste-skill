@@ -5,7 +5,19 @@
 // FAILs pattern-missing, naming the id and the row it was dealt for. No plan.json, or a plan without patterns: no check.
 import fs from 'node:fs';
 import path from 'node:path';
-import { loadLibrary } from '../library.mjs';
+import { fileURLToPath } from 'node:url';
+
+// the library ids, read from library/patterns.json (an id merged into another counts too); no library beside the
+// script: every swap is taken at its word
+let ids = null;
+function libraryIds() {
+  if (ids) return ids;
+  try {
+    const fams = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'library', 'patterns.json'), 'utf8')).families;
+    ids = new Set(Object.values(fams).flat().flatMap(p => [p.id, ...(p.also || [])]));
+  } catch { ids = false; }
+  return ids;
+}
 
 const strip = s => String(s || '').replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style|template)\b[\s\S]*?<\/\1>/gi, '');
 // each element that carries data-pattern, with its inner markup (the same tag counted to its own close)
@@ -40,7 +52,7 @@ export function patternChecks(html, dot) {
   if (!Array.isArray(dealt) || !dealt.length) return [];
   const built = patterned(strip(html));
   const swap = swaps(dot);
-  const known = id => { try { return loadLibrary().byId.has(id); } catch { return false; } };
+  const known = id => { const all = libraryIds(); return all === false || all.has(id); };
   const out = [];
   for (const s of dealt) {
     if (built.get(s.id)) continue;
