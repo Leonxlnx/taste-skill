@@ -157,6 +157,7 @@ const NONE = /ceramic|potter|restaurant|bistro|brasserie|trattoria|pizzeria|sush
 const OBJECT = /maker|manufactur|device|hardware|gadget|furniture|appliance|scooter|e-?bike|skateboard|sneaker|shoe|boots?\b|backpack|\bbags?\b|luggage|chair|sofa|\btables?\b|lamp|lighting|headphone|speaker|watch|eyewear|glasses|bottle|apparel|clothing|garment|cosmetic|skincare|candle|\btoys?\b|instrument|guitar|camera|drone|kettle|knife|knives|cookware|tableware|\bmugs?\b|helmet|snowboard|surfboard|\bkit\b/i;
 const PLACE_WORD = /shop|store|rental|hire|repair|boutique/i;
 const ALIAS = [
+  [INTERIOR, 'interior'], [/logistic|freight|shipping|haulage|\bport\b|container|cargo terminal/i, 'logistics'],
   [/bakery|bakehouse|boulangerie|\bbaker\b|sourdough|\bbread\b/i, 'bakery'], [/florist|flower ?(?:shop|stall)|bouquet/i, 'florist'],
   [/caf[eé]|coffee|espresso|roast/i, 'cafe'], [/guest ?house|hotel|inn\b|lodge|hostel|cabin|b&b|bed and breakfast|holiday (?:home|rooms?)|stay/i, 'hotel'],
   [/bike|bicycle|cycl/i, 'bike'], [/\bblacksmith|\bsmith(?:y|ing|s)?\b|forge|farrier|joiner|carpent|wood ?work|cabinet ?maker|weav|\bloom\b|letterpress|printing press|luthier|workshop/i, 'workshop'], [/\bspa\b|sauna|yoga|pilates|wellness|clinic|massage|retreat/i, 'wellness'], [/\bdeli\b|farm ?shop|food|grocer|market/i, 'food'], [/studio|agency|architect|design/i, 'studio'],
@@ -189,9 +190,12 @@ const craftOf = (word) => CRAFTS.filter(([, re]) => re.test(String(word))).map((
 const craftFits = (p, trade, names) => trade === 'workshop' ? names.includes(p.craft) : (!p.craft || names.includes(p.craft));
 // a library frame shows a detail or a process, never a lead, a place, a street, a room or a whole product (references/photos.md, --detail-only)
 // (desk: a pencil on a notebook, a binding, card and paper close up; breakfast: bread and butter, a jug and a bowl, a hotel's only)
-const DETAIL_SUBJECTS = new Set(['hands', 'detail', 'part', 'load', 'oven', 'dough', 'roast', 'bar', 'plant', 'texture', 'food', 'desk', 'breakfast']);
+const DETAIL_SUBJECTS = new Set(['hands', 'detail', 'part', 'load', 'oven', 'dough', 'roast', 'bar', 'plant', 'texture', 'food', 'desk', 'breakfast', 'port']);
+// a whole room (a living room, a guest room, a cafe, a bar, a meeting room: the stock-2026-12 sets) is an interior studio's subject; any other
+// trade is dealt one only in a draft (--draft-lead), as a stand-in the report lists, never as the client's own room
+const roomOK = (p, trade, draft) => p.subject === 'room' && (trade === 'interior' || !!draft);
 // loaves on a shelf are a bakery's product, not a detail of its making: the oven and the dough are; a plate of breakfast is a guesthouse's, never a deli's menu
-const isDetailIn = (p, trade) => DETAIL_SUBJECTS.has(p.subject) && !(trade === 'bakery' && p.subject === 'food') && !(p.subject === 'breakfast' && trade !== 'hotel');
+const isDetailIn = (p, trade, draft) => roomOK(p, trade, draft) || (DETAIL_SUBJECTS.has(p.subject) && !(trade === 'bakery' && p.subject === 'food') && !(p.subject === 'breakfast' && trade !== 'hotel'));
 const PD = (p) => /public domain/i.test(p.licence || '');
 
 // a Commons file whose author field is empty, "Unknown", or a link to a category ("Category:Government of ...") has no
@@ -256,6 +260,7 @@ const WORDS = {
 // dealt nothing, and why
 const SECTIONS = [
   [/^(hero|lead|top|intro|header|first)$/, 'lead'],
+  [/\bports?\b|terminal|containers?|freight|logistic|shipping|harbou?r|quay|cranes?/, ['port']],
   [/menu|prices?|pastr|cake|dish|lunch|dinner/, 'a menu is the list in type (or the client\'s own photograph of its dishes)'],
   [/\bclos(?:e|ing)\b|\bcta\b|\bbook(?:ing|ings)?\b|reserv|contact|newsletter|signup|footer|\bend\b/, 'a closing, contact or booking section is the client\'s own: its shopfront or room from the door, never a library frame, sky or land'],
   [/visit|terrace|\bfind\b|hours|location|address|street|town|\bmap\b|direction/, 'the visit is the client\'s own shopfront and street: the library holds other towns\' streets, so it is dealt nothing'],
@@ -268,8 +273,10 @@ const SECTIONS = [
   [/^bar$|\bbar\b|counter|espresso|barista|machine|team|staff|people|service/, ['bar', 'hands']],
   [/\bhands?\b|writing|notebook|paper|pencil|binding|stationery|journal/, ['hands', 'desk', 'detail']],
   [/brew|pour|filter|making|craft|how|process/, ['hands', 'bar']],
-  [/coffee|drink|cup|order/, ['drink', 'bar', 'roast']],
+  [/coffee|drink|cup|order|wine|cocktail|glass|beer/, ['drink', 'bar', 'roast']],
   [/breakfast|morning|kitchen|dining|eat|food|meal/, ['breakfast', 'food']],
+  // a room frame only where one may be dealt (an interior studio, or a draft); else the next rule says why nothing is
+  [/room|bed|stay|sleep|suite|living|kitchen|interior|home|apartment|house|lounge|projects?|portfolio/, ['room']],
   [/room|bed|stay|sleep|suite|cabin|house|apartment/, "show the whole room or building with the client's picture or a verified whole-room search result. A detail goes beside a whole view"],
   [/area|around|landscape|place|walk|hike|nature|view|surround|getting|journey|arriv|season|weather|coast|fjord|mountain|lake|land/, ['landscape', 'road']],
   [/workshop|repair|parts?|servic/, ['part']],
@@ -385,12 +392,14 @@ function pick() {
   // the land around the client (a landscape, road, street or sky) is only ever its own (PH-03, PH-50): never dealt by default;
   // with --own-land (the brief says the client is that landscape) only frames whose source names the --place; never by --setting alone
   const LAND = new Set(['landscape', 'road', 'street', 'sky']);
-  const landOK = (p) => LAND.has(p.subject) && ownLandFlag && named(p) >= 1;
-  const isDetail = (p) => isDetailIn(p, trade);
+  // a draft (no client photographs) with --setting naming all of a frame's terrain may stand in land whose source names no place (an alpine
+  // valley for a mountain guesthouse): listed in the report as a stand-in, never captioned as the client's place
+  const landOK = (p) => LAND.has(p.subject) && ((ownLandFlag && named(p) >= 1) || (draftPath && !p.where && settingNames(p)));
+  const isDetail = (p) => isDetailIn(p, trade, draftPath);
   // a frame fills a slot as a detail or, with --own-land, as the client's own land; it leads only with --draft-lead
   const slotOK = (p) => isDetail(p) || landOK(p);
   // a frame the library did not mark as a lead still leads when its source names the client's region (a wide landscape rated 7 or more)
-  const leadOK = (p) => draftLead && !p.moodOnly && !p.soft && (p.lead || (LAND.has(p.subject) && named(p) >= 1)) && p.quality >= 7 && T.lead.includes(p.subject) && p.orientation === 'landscape' && (!LAND.has(p.subject) || landOK(p));
+  const leadOK = (p) => draftLead && !p.moodOnly && !p.soft && (p.subject !== 'room' || roomOK(p, trade, draftPath)) && (p.lead || (LAND.has(p.subject) && named(p) >= 1)) && p.quality >= 7 && T.lead.includes(p.subject) && p.orientation === 'landscape' && (!LAND.has(p.subject) || landOK(p));
   const notes = [];
   // eligible: rated 7 or more, no whole figure, not the trade's stock shot, of a subject the trade deals, whatever the place
   const eligible = (p) => p.trades.includes(trade) && !p.cliche && !p.weak && p.quality >= 7 && p.people !== 'figure'

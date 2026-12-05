@@ -1,7 +1,7 @@
 {
- "about": "Vetted photographs for place and product pages, dealt by scripts/photos.mjs. Only licences that ask nothing of the page are held: Unsplash photographs are served by Lorem Picsum (picsum.photos) under the Unsplash License; a Wikimedia Commons file is CC0 or carries the Public Domain Mark (whose licenceUrl is the Mark's own page). CC BY and CC BY-SA files are never held: the 84 the library had (most of the ingest sets' ovens, florists' benches, roasteries, bars, guesthouse breakfasts and Nordic land) were taken out on 5 Dec 2026, and nothing under those licences comes back. The Commons files that have WebP copies ship them in assets/photos/img (always a 1200, some also a 1800 or 2400, none over the weight caps in a srcset) and fetch copies them, so a build needs no network for those. Every entry keeps its photographer (by), licence and source page: photos.mjs credits prints them as one footer line that opens the list. A photograph is a library frame: stock of another place, a detail or process slot at most (references/photos.md), never the client's room, product, shopfront or people. Looked at photograph by photograph: no faces, whole figures, animals, vehicles, landmarks, logos or violet; a photograph of a trade shows its subject (the oven, the roasting, the stems), never mood. A whole figure is flagged (people: figure) and never dealt; a photograph rated below 7 is never dealt. A trade's held counts are never written in this file: photos.mjs list prints them live (detail frames dealt by default, land, leads).",
+ "about": "Vetted photographs for place and product pages, dealt by scripts/photos.mjs. Only licences that ask nothing of the page are held: Unsplash photographs are served by Lorem Picsum (picsum.photos) under the Unsplash License; a Wikimedia Commons file is CC0 or carries the Public Domain Mark (whose licenceUrl is the Mark's own page). CC BY and CC BY-SA files are never held: the 84 the library had (most of the ingest sets' ovens, florists' benches, roasteries, bars, guesthouse breakfasts and Nordic land) were taken out on 5 Dec 2026, and nothing under those licences comes back. The Commons files that have WebP copies ship them in assets/photos/img (always a 1200, some also a 1800 or 2400, none over the weight caps in a srcset) and fetch copies them, so a build needs no network for those. Every entry keeps its photographer (by), licence and source page: photos.mjs credits prints them as one footer line that opens the list. The stock-2026-12 sets (5 Dec 2026) add Commons copies of Unsplash, Pixabay and Pexels files that were CC0 when they were uploaded, each shot by one photographer and kept in one light per trade: rooms of homes, the café bar and bakery, an evening wine bar, guest rooms and breakfast, alpine land, linen, flowers, workshop hands, meeting rooms and a container port; every file ships in assets/photos/img (1200 and 1800, a lead also 2400). A photograph is a library frame: stock of another place, a detail or process slot at most (references/photos.md), never the client's room, product, shopfront or people. Looked at photograph by photograph: no faces, whole figures, animals, vehicles, landmarks, logos or violet; a photograph of a trade shows its subject (the oven, the roasting, the stems), never mood. A whole figure is flagged (people: figure) and never dealt; a photograph rated below 7 is never dealt. A trade's held counts are never written in this file: photos.mjs list prints them live (detail frames dealt by default, land, leads).",
  "fields": {
-  "subject": "what kind of picture it is, for placing it: bar (the bar at work: espresso, milk, a grinder, a tray, hands or backs only), roast (roasting and green beans), drink, breakfast, food, hands, detail (a room or table detail that belongs to no one), desk, street, road, landscape, building, texture, sky, plant, bike (a whole bicycle), part (a bicycle part), load (what a bike carries)",
+  "subject": "what kind of picture it is, for placing it: bar (the bar at work: espresso, milk, a grinder, a tray, hands or backs only), roast (roasting and green beans), drink, breakfast, food, hands, detail (a room or table detail that belongs to no one), desk, street, road, landscape, building, texture, sky, plant, bike (a whole bicycle), part (a bicycle part), load (what a bike carries), room (a whole room of a home, a guest room, a café, a bar or a meeting room: dealt only to the interior trade and to a draft, as a stand-in), port (containers, cranes and quays)",
   "motif": "the main thing in it, so one deal never repeats it",
   "trades": "the trades it may be dealt to (see trades); a trade may list only (the subjects it deals: a bike shop only parts and loads) and ownLand (a hotel, a tour, a spa: land, roads, streets and skies are only ever the client's own: dealt only with --own-land and a --place whose name the source names)",
   "lead": "strong, wide and landscape: may open a draft or the short page full-bleed, only with --draft-lead (a library frame never leads a finished page: PH-02)",
@@ -22,7 +22,7 @@
   "quality": "the rating looked at full size (Unsplash 3 to 9, Commons 5 to 9): below 7 (the soft, hazy, foggy and snapshot files) is never dealt and never leads; the q4 fog, haze and cloud files are out of hotel, outdoors and wellness altogether; a lead is 7 or more",
   "people": "people are in it but never as faces: hands, backs, a face out of frame. \"figure\": a whole person stands in it, however small (a surfer, a runner, a figure in fog): never dealt, neither as the lead nor in a section",
   "house": "one house stands alone in it and would pass for the client's own: never dealt to a hotel or guesthouse",
-  "weak": "below the set, or a mood frame the skill forbids (a curtain or plant shadows, a sky, fog, an aurora, a waterfall, an animal, a vehicle, a recognisable viewpoint: PH-03). Kept with its credit and its why for the record, no file on disk, never dealt; a whole room (a meeting room, a lounge, a breakfast room) is weak for the same reason a whole room is never dealt",
+  "weak": "below the set, or a mood frame the skill forbids (a curtain or plant shadows, a sky, fog, an aurora, a waterfall, an animal, a vehicle, a recognisable viewpoint: PH-03). Kept with its credit and its why for the record, no file on disk, never dealt; a whole room of the older sets (a meeting room, a lounge, a breakfast room) stays weak; the stock-2026-12 rooms (subject room) are dealt only to the interior trade and to a draft, as stand-ins",
   "needsSetting": "a frame that reads as one kind of place (a snowy fjord from the air, a snowy ridge in a window): dealt only when --setting names all its terrain, and a land frame only with --own-land and its named place",
   "files": "local WebP files, smallest first: [{ w: real width, file: path under assets/photos }]. fetch copies them (no download): 1200 always, some also 1600, 1800, 2144 or 2400. A file over the cap (hero 400 KB, other 250 KB) is left out of the srcset. The hero's 2x at 1440 (2880) is not in the library",
   "lqip": "a 24 px WebP data URI of the picture: fetch --lqip puts it behind the <img> so a slow connection shows its colours, never an empty frame",
@@ -42,13 +42,15 @@
     "bar",
     "roast",
     "drink",
-    "hands"
+    "hands",
+    "room"
    ],
    "mix": [
     "bar",
     "roast",
     "drink",
-    "hands"
+    "hands",
+    "food"
    ],
    "search": [
     "espresso machine close up",
@@ -60,17 +62,18 @@
   },
   "hotel": {
    "for": "a guesthouse, an inn, a hotel, a cabin, holiday rooms",
-   "show": "where the house stands, when the library holds that place (--place); for its rooms the details that belong to no one (linen in window light, a pillow, a window seat, wool blankets); breakfast as it is served (bread and butter, porridge, a jug and a bowl)",
-   "never": "a whole furnished room (it would pass for this house's room); a made bed or folded towels; a guest in bed; a pool at sunset; a city skyline; any landscape that is not the client's own place (--place): fog, haze and skies included",
+   "show": "where the house stands, when the library holds that place (--place), or in a draft the kind of land --setting names (an alpine valley, a hut in snow, a trail); a guest room and breakfast as they are served; for its rooms also the details that belong to no one (linen in window light, a pillow, a window seat)",
+   "never": "a whole furnished room outside a draft (it would pass for this house's room: in a draft it is a stand-in, listed in the report); a guest in bed; a pool at sunset; a city skyline; land of another kind than the client's own (--setting), fog, haze and skies included",
    "lead": [
-    "landscape"
+    "landscape",
+    "room"
    ],
    "mix": [
     "landscape",
+    "room",
     "detail",
     "breakfast",
-    "road",
-    "sky"
+    "road"
    ],
    "search": [
     "bed linen window light",
@@ -135,17 +138,39 @@
     "paper texture shadow"
    ]
   },
+  "interior": {
+   "for": "an interior design or architecture studio, a renovation firm, a home stylist",
+   "show": "rooms of homes in daylight: living rooms, kitchens, a dining corner, and the details that make them (a chair by the window, fabric swatches, a drawer); one light per page (stock-2026-12-interior-light)",
+   "never": "another studio's named project as the client's own work (every room is a stand-in, listed in the report, until the client's own photographs exist); a show flat with a person posing; a shop or hotel lobby",
+   "lead": [
+    "room"
+   ],
+   "mix": [
+    "room",
+    "detail",
+    "texture"
+   ],
+   "search": [
+    "living room interior",
+    "kitchen interior",
+    "bedroom interior",
+    "dining room interior"
+   ],
+   "day": true
+  },
   "office": {
    "for": "an office, a coworking space, a firm or practice (a software page leads with its product, not these)",
-   "show": "modern buildings and calm interiors reduced to a detail: facades, glass, a notebook and pencil on a desk, card and paper; never a whole room",
-   "never": "hands on a laptop, a team round a screen, a handshake; a whole meeting room, lounge or open-plan floor (it would pass for the client's own office: the library holds none)",
+   "show": "modern buildings and calm interiors: facades, glass, a notebook and pencil on a desk; in a draft a bright meeting room with nobody in it",
+   "never": "hands on a laptop, a team round a screen, a handshake; a whole meeting room outside a draft (it would pass for the client's own office)",
    "lead": [
-    "building"
+    "building",
+    "room"
    ],
    "mix": [
     "building",
     "detail",
-    "desk"
+    "desk",
+    "room"
    ],
    "search": [
     "modern facade detail",
@@ -154,15 +179,17 @@
   },
   "shop": {
    "for": "a shop of goods, gifts or homewares",
-   "show": "the street at its door, materials, flowers and light on a table",
+   "show": "the street at its door, materials, linen and folded textiles, flowers, a clothes rail or shelves of ceramics; in a draft also a room with a long table",
    "never": "another maker's goods as the shop's own; another shop's window",
    "lead": [
-    "street"
+    "street",
+    "room"
    ],
    "mix": [
     "street",
     "detail",
-    "texture"
+    "texture",
+    "plant"
    ],
    "search": [
     "shop street morning",
@@ -258,7 +285,9 @@
    ],
    "mix": [
     "food",
-    "landscape"
+    "landscape",
+    "drink",
+    "detail"
    ],
    "search": [
     "grapes on the vine",
@@ -267,12 +296,17 @@
   },
   "bar": {
    "for": "a bar, a taproom, a night venue",
-   "show": "a detail of the bar at work (the glass rack on the wall, hands straining a drink); never a bar's room",
+   "show": "the bar at work in the evening: a drink strained or poured (hands only), glasses on a laid table, small plates with a glass of wine, cheese, oak barrels; in a draft also a laid table seen down its length",
    "never": "another bar's whole room, back bar or sign (a named bar's interior is mood only and never dealt as the client's room); a readable bottle label; neon; a face",
-   "lead": [],
+   "lead": [
+    "room"
+   ],
    "mix": [
+    "drink",
+    "food",
+    "hands",
     "detail",
-    "texture"
+    "room"
    ],
    "search": [
     "cocktail glass rack bar",
@@ -332,6 +366,21 @@
     "blacksmith anvil hammer",
     "loom warp threads",
     "letterpress wood type drawer"
+   ]
+  },
+  "logistics": {
+   "for": "a port, a freight forwarder, a shipping or haulage firm, a warehouse",
+   "show": "the terminal and the boxes: container yards and quays from above, cranes along the water, a ship at the quay; no readable line names",
+   "never": "another line's name or logo on a container, a truck or a ship; a face as the client's staff; a skyline standing for the client's port",
+   "lead": [
+    "port"
+   ],
+   "mix": [
+    "port"
+   ],
+   "search": [
+    "container terminal aerial",
+    "harbour cranes"
    ]
   }
  },
@@ -10726,6 +10775,808 @@
    "focus": "50% 60%",
    "weak": true,
    "why": "another bar's whole room: lit counter front, stools and a lit back bar with bottles and a coffee machine; it would pass for the client's own bar (PH-02)"
+  },
+  {
+   "id": "m62125506",
+   "source": "commons",
+   "alt": "Bright living room with a blue sofa, a herringbone floor and tall windows",
+   "subject": "room",
+   "motif": "living room",
+   "trades": [
+    "interior"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "light",
+   "colours": [
+    "tan",
+    "charcoal",
+    "light grey",
+    "cream"
+   ],
+   "calm": "none",
+   "quality": 8,
+   "by": "Jarosław Ceborski",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Living_room_(Unsplash).jpg",
+   "width": 5346,
+   "height": 3568,
+   "set": "stock-2026-12-interior-light",
+   "lead": true,
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m62125506-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m62125506-1800.webp"
+    },
+    {
+     "w": 2400,
+     "file": "img/m62125506-2400.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAABwBACdASoYABAAPu1iqU2ppaQiMAgBMB2JZgCsIL/DEzv+PT+5yOqihk7vAAD+4XftPLiYRfzcgAIJc4S0/8kiCBzLleZ2TgVFekxJXMXuDprgh+GdDkN9tqgrmSBo2z2FB/d2B7KXS/hdNkmnXX3KKqWcihB1mGQGxrvYoMk0yu3KLUFBt/+4rmmOIwJnR07hlTfqHHL6dWAA"
+  },
+  {
+   "id": "m61845647",
+   "source": "commons",
+   "alt": "Grey sofa with patterned cushions under a framed print on a white wall",
+   "subject": "room",
+   "motif": "sofa wall",
+   "trades": [
+    "interior"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.51,
+   "tone": "light",
+   "colours": [
+    "sage",
+    "brown",
+    "beige",
+    "light grey"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Naomi Hébert",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:At_Home_(Unsplash).jpg",
+   "width": 3897,
+   "height": 2588,
+   "set": "stock-2026-12-interior-light",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61845647-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61845647-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAABQBACdASoYABAAPu1iqk2ppaQiMAgBMB2JQBYdhA/kPnGm8bz23vvMN4aAAP6NPcLpRkwAgDje3yKPn5LCYEKX7gWqzjvsDIwozTHahKxvkz7GPYHapUla0tOgi6ehuMVi+Ylw5GN1h0HwfkctwaSfboDzl7zILeE9McDRwpoAAA=="
+  },
+  {
+   "id": "m61754292",
+   "source": "commons",
+   "alt": "Wooden dining table by a curtained window under a small chandelier",
+   "subject": "room",
+   "motif": "dining table",
+   "trades": [
+    "interior"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "dark brown",
+    "off-white",
+    "light grey",
+    "charcoal"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Erick Lee Hodge",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:New_Home_(Unsplash).jpg",
+   "width": 5900,
+   "height": 3933,
+   "set": "stock-2026-12-interior-light",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61754292-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61754292-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAABQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JYwDCgBxteWDRWKx8W2W7W+nAAP7nocbz42bLf9Z4IOZoOEnCO09olWly5tDurjnHCEDlvu7nnaOT6RB+eOwv4ad/j1uTzu9196PiO8h01AjXTlnMGYJKk/cnZybBek9XF/w6FhqsyxQlILoPpdOOmAA="
+  },
+  {
+   "id": "m61681665",
+   "source": "commons",
+   "alt": "White loft corner with a grey sofa, a round coffee table and a tall window",
+   "subject": "room",
+   "motif": "loft corner",
+   "trades": [
+    "interior"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "light",
+   "colours": [
+    "beige",
+    "light grey",
+    "grey",
+    "off-white"
+   ],
+   "calm": "right",
+   "quality": 8,
+   "by": "Breather",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Cozy_interior_with_a_sofa_(Unsplash).jpg",
+   "width": 7360,
+   "height": 4912,
+   "set": "stock-2026-12-interior-light",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61681665-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61681665-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAABQAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JaQAAXBiQGkFOAAD+UwDTmTWQL4ylb2se2W+GBQMfmaXZE068me64bPee2rj8J+Zzx3jJ/6VTxtQEAAA="
+  },
+  {
+   "id": "m58833482",
+   "source": "commons",
+   "alt": "Long white living room with two grey sofas, a patterned rug and factory windows",
+   "subject": "room",
+   "motif": "long living room",
+   "trades": [
+    "interior"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.56,
+   "tone": "light",
+   "colours": [
+    "moss green",
+    "light grey",
+    "off-white",
+    "sage"
+   ],
+   "calm": "none",
+   "quality": 8,
+   "by": "Breather",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:120_E_8th_St,_Los_Angeles,_United_States_(Unsplash).jpg",
+   "width": 3612,
+   "height": 2314,
+   "set": "stock-2026-12-interior-light",
+   "lead": true,
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m58833482-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m58833482-1800.webp"
+    },
+    {
+     "w": 2400,
+     "file": "img/m58833482-2400.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAQBACdASoYAA8APu1iqU2ppaOiMAgBMB2JZwAAWq3axo/yigaLUk77cAD+r49brdqRg8DtyKZZWLy7L1/iN2rq5RjN0PKwNYPQZ2cSQlZ+nNkkEr8Bk4zuSIndjoHFXPsnhR0jX4dF2QVifrX2ZwFx2Xn4v8vYAAA="
+  },
+  {
+   "id": "m61717891",
+   "source": "commons",
+   "alt": "Leather armchair and a sofa by a floor-to-ceiling window over the city",
+   "subject": "room",
+   "motif": "window lounge",
+   "trades": [
+    "interior"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "charcoal",
+    "dark brown",
+    "light grey",
+    "sage"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Alexander Pemberton",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Coffee_table_corner_in_a_London_apartment_(Unsplash).jpg",
+   "width": 5184,
+   "height": 3456,
+   "set": "stock-2026-12-interior-light",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61717891-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61717891-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAABQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZQDA3CPQNXMEZdOGnjO8NJqIAP7nTRqJN50FSjSvV9qfXF2g72jELekORI+PmG06ILkS0rxBoceHmrk5eCJVQxJE7tPY4LbfHu1b690jHsxWWJNV5tg7QCNj+qKE3X1MGVDN7PgSeh4DAHeyP4oA"
+  },
+  {
+   "id": "m61682828",
+   "source": "commons",
+   "alt": "White dining corner with a round table, black chairs and wall shelves",
+   "subject": "room",
+   "motif": "dining corner",
+   "trades": [
+    "interior"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.52,
+   "tone": "light",
+   "colours": [
+    "sage",
+    "light grey",
+    "off-white",
+    "moss green"
+   ],
+   "calm": "none",
+   "quality": 8,
+   "by": "Breather",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Minimal_creative_interior_(Unsplash).jpg",
+   "width": 5633,
+   "height": 3716,
+   "set": "stock-2026-12-interior-light",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61682828-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61682828-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAABwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZQDGnExgwBiW8/3rj3yAj1nukAD+6DFOVHYb2tAqUfTKKuDk7KAj17LmV2LPRnWp1bYKeZ1ZzO3J7q6rV05Hqp1XgYVCSUzwYi8dv6Mo8uNdgaGVwOR24vnawrc55f7h6gG/gXpfSjpj4hSkWMfrabLwcpyqcyFk4sFgQgAAAA=="
+  },
+  {
+   "id": "m62050585",
+   "source": "commons",
+   "alt": "White kitchen with black pendant lamps and two stools at the counter",
+   "subject": "room",
+   "motif": "kitchen counter",
+   "trades": [
+    "interior"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.51,
+   "tone": "light",
+   "colours": [
+    "charcoal",
+    "off-white",
+    "dusty pink",
+    "light grey"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Naomi Hébert",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Kitchen_(Unsplash).jpg",
+   "width": 4288,
+   "height": 2848,
+   "set": "stock-2026-12-interior-light",
+   "lead": true,
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m62050585-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m62050585-1800.webp"
+    },
+    {
+     "w": 2400,
+     "file": "img/m62050585-2400.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAADQAwCdASoYABAAPu1kqk4ppaQiMAgBMB2JZwDLLBBtU5Y48ZJf2HgA/smqttTYhBWGMk5qS7NUWHLD6fLcLOkHVdyZ4PK/gCvMc9adjGI4bRx57AROBw/O2JggzwTHNF9J21GDOi+r5cJVzv/OnT2Fs7m3QMe3Hvdg8ZkyKw51KmxsebGc7yT+b8Itd/2/P/KYiT+OldA8AA=="
+  },
+  {
+   "id": "m61715382",
+   "source": "commons",
+   "alt": "Living room with a blue sofa seen past a tall bookshelf",
+   "subject": "room",
+   "motif": "bookshelf room",
+   "trades": [
+    "interior"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "dark brown",
+    "beige",
+    "white",
+    "warm brown"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Ben Garratt",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Bookshelf_and_blue_couch_(Unsplash).jpg",
+   "width": 4600,
+   "height": 3071,
+   "set": "stock-2026-12-interior-light",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61715382-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61715382-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAABQBACdASoYABAAPu1kqU2ppaOiMAgBMB2JYwCo9CHrXBqJG1WvvdUeZMHwAP7XBz4RgiLQv75D5RhaKwgg4bBqjoui8tyanyAG6+5rO1VCoklaecowCyG0Z+KWRcpUq6INV9/DtxZ2Ppdp7TePnDfWS6pRSniK3/I7PB3FH/CRG9Z/UTcixhDNdbQXQ0PbW6GvvQedjpjp3AAA"
+  },
+  {
+   "id": "m61714376",
+   "source": "commons",
+   "alt": "Grey tufted sofa with teal cushions in front of a bright window",
+   "subject": "room",
+   "motif": "tufted sofa",
+   "trades": [
+    "interior"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "light",
+   "colours": [
+    "charcoal",
+    "off-white",
+    "white",
+    "light grey"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Nathan Fertig",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Cat_with_window_in_wooster_(Unsplash).jpg",
+   "width": 6000,
+   "height": 4000,
+   "set": "stock-2026-12-interior-light",
+   "lead": true,
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61714376-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61714376-1800.webp"
+    },
+    {
+     "w": 2400,
+     "file": "img/m61714376-2400.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAADwAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JZwAAUq27dlzhfPEn2LGAAP7nTD1vKlgqGuUUwisT61X6p2L2HqskfWf4naqvgM1ZwXPTuSb0IQPPmvWtFobFiHj3gmOwZvpkgd+mmoVE3+p9CprtKjdgReCA38AJ2HJU6WbPYAtrBbO2cfmxRRGAAAA="
+  },
+  {
+   "id": "m61879446",
+   "source": "commons",
+   "alt": "Reading corner with a bentwood armchair, a side table and a lamp",
+   "subject": "room",
+   "motif": "reading corner",
+   "trades": [
+    "interior"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "dark brown",
+    "sage",
+    "light grey",
+    "moss green"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Kari Shea",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Home_Sweet_Home_Pt._6_(Unsplash).jpg",
+   "width": 5472,
+   "height": 3648,
+   "set": "stock-2026-12-interior-light",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61879446-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61879446-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAQBACdASoYABAAPu1iqU2ppaQiMAgBMB2JZQDG9B87KAV0tAvN30m/AAD9vUjKO+a4oR0QHIS8LuLeiWU5dYB/YwjYzCsD0s2qO9ayFDKGwck1tavRyeeb+D9MFr+OWD10y7pxl51nAj97l3f3cUtO6bIeh6QhU4AAAA=="
+  },
+  {
+   "id": "m61853899",
+   "source": "commons",
+   "alt": "Loft living room with a grey sofa against an old brick wall",
+   "subject": "room",
+   "motif": "brick loft",
+   "trades": [
+    "interior"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "dark brown",
+    "grey",
+    "charcoal",
+    "beige"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Justin Schüler",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Budapest_Apartment_(Unsplash).jpg",
+   "width": 2496,
+   "height": 1664,
+   "set": "stock-2026-12-interior-light",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61853899-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61853899-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZwCw7B6Rgp3asPHNkKnWonAA/l9GYD5lbbzHyYd+8xktLx9mghGe+bv+qMra0PnXWVUokUjEqR4Y0bFpfqJGDt/M8D8mumEIs+JFsQ7+Z/TsmScqa98IETveBAAA"
+  },
+  {
+   "id": "m61740268",
+   "source": "commons",
+   "alt": "Room with two wooden chairs at a small desk below a tall window",
+   "subject": "room",
+   "motif": "study",
+   "trades": [
+    "interior"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "dark",
+   "colours": [
+    "black",
+    "dark brown",
+    "brown",
+    "off-white"
+   ],
+   "calm": "right",
+   "quality": 7,
+   "by": "Henry McIntosh",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Laptop_on_a_living_room_table_(Unsplash).jpg",
+   "width": 5184,
+   "height": 3456,
+   "set": "stock-2026-12-interior-light",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61740268-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61740268-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAACQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JYwCdMoADa39VTE0cfDld23+gpkAA/qpQ9PsVplxmFT7P3NWAMxal6n8PiWlfo5y1tRer9QaRkBDUS+0P9ufT6qq+AJLyUChCiO505ij0JhpAH+4Y8T+JYqxn0LAmHAA="
+  },
+  {
+   "id": "m61845603",
+   "source": "commons",
+   "alt": "Round white table and two moulded chairs in sunlight on a wooden floor",
+   "subject": "detail",
+   "motif": "dining chairs",
+   "trades": [
+    "interior"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "dark brown",
+    "tan",
+    "warm brown",
+    "light grey"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Nirzar Pangarkar",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Round_table_in_a_bright_room_(Unsplash).jpg",
+   "width": 5000,
+   "height": 3333,
+   "set": "stock-2026-12-interior-light",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61845603-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61845603-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRswAAABXRUJQVlA4IMAAAABwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZACdMoAlxRPw0DWkYv+9vFbpmAD8+b2JC/qHL+CmT8WAJ9B9I0B6j0eCrRITU97a/8Fro9LqkNYzHxBOaPmScH/2nm3MBpk/giaYkeQP813YyAkIqwBWx+JKon/NVL+u7XmhgJhoX1ZGN1AOF1Vlj/eX4HLpVgJtZJGJvrLdRKvdcFy939K3eIWFifyWC60XZpSQuZQbLJKuCpzByNmHX0cW8yxwyAA="
+  },
+  {
+   "id": "m61804803",
+   "source": "commons",
+   "alt": "Wall lamp over a small round side table against a white wall",
+   "subject": "detail",
+   "motif": "wall lamp",
+   "trades": [
+    "interior"
+   ],
+   "orientation": "portrait",
+   "ratio": 0.67,
+   "tone": "light",
+   "colours": [
+    "off-white",
+    "light grey",
+    "grey",
+    "white"
+   ],
+   "calm": "left",
+   "quality": 7,
+   "by": "Atilla Taskiran",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Living_room_furniture_(Unsplash).jpg",
+   "width": 3264,
+   "height": 4896,
+   "set": "stock-2026-12-interior-light",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61804803-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61804803-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADwAwCdASoQABgAPu1iqU2ppaOiMAgBMB2JZQDGfGWTgLISa5SreOogAP78Id5kclTztvaplJKQR5UDnaROEnqglennYmaxET89jQ7JAUxIvXpu2S9JZ5Cvgn8GPlUKSxDay/KAAAA="
+  },
+  {
+   "id": "m61845505",
+   "source": "commons",
+   "alt": "Patterned mid-century armchair beside a floor lamp in a white room",
+   "subject": "detail",
+   "motif": "armchair",
+   "trades": [
+    "interior"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "light",
+   "colours": [
+    "white",
+    "light grey",
+    "tan"
+   ],
+   "calm": "top",
+   "quality": 7,
+   "by": "Tim Wright",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:San_Diego,_United_States_(Unsplash_1FWICvPQdkY).jpg",
+   "width": 5083,
+   "height": 3389,
+   "set": "stock-2026-12-interior-light",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61845505-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61845505-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAABwAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JZAAAUqKCgDtovuAA/u4x29q/tqrUoHGPkF2Fn3xRG1TUiU+Y0dBYBmErA9tKE1V7hshUp/TVaPFGjU7QHeV04HmWN97Vq6lJVhwAfTHdhaIbj4wA6clsmkCxoqo8A4y8BNAA"
+  },
+  {
+   "id": "m61777547",
+   "source": "commons",
+   "alt": "White cushion on a wooden armchair in soft window light",
+   "subject": "detail",
+   "motif": "cushion on chair",
+   "trades": [
+    "interior",
+    "hotel",
+    "shop"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "light",
+   "colours": [
+    "charcoal",
+    "off-white",
+    "white",
+    "light grey"
+   ],
+   "calm": "top",
+   "quality": 7,
+   "by": "Kari Shea",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Kari_Shea_2016-06-06_(Unsplash).jpg",
+   "width": 4272,
+   "height": 2848,
+   "set": "stock-2026-12-interior-light",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61777547-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61777547-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAQBACdASoYABAAPu1kqU2ppaQiMAgBMB2JZwDE2B6OTq7f1puUOmA5SAD+6pn181W0wuyTPa4LFKbtNxxs+Y2zHnsIGKGWJX8Q+TiA8f17dVeevY6wBxz6Kmsq+kG0CbhQN02BUS7iqgqjF6T7gIT9qskjHkAA"
+  },
+  {
+   "id": "m124613442",
+   "source": "commons",
+   "alt": "Fabric and colour swatches fanned out on a table",
+   "subject": "detail",
+   "motif": "fabric swatches",
+   "trades": [
+    "interior",
+    "studio"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.51,
+   "tone": "light",
+   "colours": [
+    "warm brown",
+    "off-white",
+    "tan",
+    "grey"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "martynaszulist",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Recurso,_imagen_de_grande.jpg",
+   "width": 4288,
+   "height": 2848,
+   "set": "stock-2026-12-interior-light",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m124613442-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m124613442-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAAAwBACdASoYABAAPu1iqU2ppaQiMAgBMB2JagC/WIjBLydozXYtRTZ2YgAA9oMUSmRNTlbWyVQn9ZHMEP4WArMKL2QNjWnVQVW6PONNag67UFMJeSggaZOc/dc0RN2wigA3a3Fm7RydKFxBk7BflB5fbL9MeKTjq89LxhH5UV32o23/MBHbbifz5n0DyDJVdYtULam5+3qg/S31FfbP/jVKOYGQCD/JW4cKca6/mBM7AAAA"
+  },
+  {
+   "id": "m62119968",
+   "source": "commons",
+   "alt": "Open kitchen drawer with wooden dividers holding cutlery",
+   "subject": "detail",
+   "motif": "cutlery drawer",
+   "trades": [
+    "interior"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "light",
+   "colours": [
+    "brown",
+    "copper",
+    "tan",
+    "off-white"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Jarosław Ceborski",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Kitchen_drawer_(Unsplash).jpg",
+   "width": 6752,
+   "height": 4506,
+   "set": "stock-2026-12-interior-light",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m62119968-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m62119968-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAACQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JagCdMoRwIr+AXZC4479yB6ugjRgA/lvtIIV1wfeTgffZZTjocbITz+WF5lCSYiT/xm/fMdMPONy3bzwoxJqa7K0ROimMsfjbDS2H7PB+Nv2ON3cIL5W+6AITqFhxrm1eMJN5/yjdqADl5PENM2T/kpIiRgGuaeMrkS0H7s5/j7T57p/HTAAA"
+  },
+  {
+   "id": "m61806395",
+   "source": "commons",
+   "alt": "Grey armchair beside a small round table with books and a vase",
+   "subject": "detail",
+   "motif": "side table",
+   "trades": [
+    "interior"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "dark green",
+    "sage",
+    "grey",
+    "slate blue"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Kari Shea",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Sofa_Side_Table_Kentwood_(Unsplash).jpg",
+   "width": 4272,
+   "height": 2848,
+   "set": "stock-2026-12-interior-light",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61806395-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61806395-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAADQAwCdASoYABAAPu1kqU4ppaOiMAgBMB2JZQAAW28/7jJujVidMgAA/sO/rriMn1rhABVCICFHrDkSeGFycK9RF1DvkirY6JuMvaGGFMae8VFYfHvgqqf/SaWyyzpnmJVRHl1bUbSfL4/nHAAAAA=="
   }
  ]
 }
