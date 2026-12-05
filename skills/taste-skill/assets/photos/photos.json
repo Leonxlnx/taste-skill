@@ -13698,6 +13698,1517 @@
     }
    ],
    "lqip": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAAAQBACdASoYAA4APu1iqU2ppaOiMAgBMB2JQBOgApR5OJ6D7aSA1E7kAAD8VKqHZ6sS/WlpWhaZlBXANWPxePy3FZtBMXLSe7xDcR1sRtoFtYtwXR/HKfy97cOQeKYBthicC2Wqb7khX59pcVgRnd0o4ySW8T+i2AxyQvuJa5Tc/h1Vcj6budHmC6BDhW4gAAA="
+  },
+  {
+   "id": "m62122014",
+   "source": "commons",
+   "alt": "Bright bedroom with a white bed, a floor lamp and long curtains",
+   "subject": "room",
+   "motif": "bright bedroom",
+   "trades": [
+    "hotel",
+    "interior"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "light",
+   "colours": [
+    "grey",
+    "light grey",
+    "moss green",
+    "white"
+   ],
+   "calm": "none",
+   "quality": 8,
+   "by": "Ali Inay",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Ali_Inay_2015-02-25_(Unsplash).jpg",
+   "width": 5472,
+   "height": 3648,
+   "set": "stock-2026-12-hotel-rooms",
+   "lead": true,
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m62122014-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m62122014-1800.webp"
+    },
+    {
+     "w": 2400,
+     "file": "img/m62122014-2400.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAACwAwCdASoYABAAPu1kqU2ppaQiMAgBMB2JZQAAQajgN6kUrHyPMADNx2VQ4fBdIIwI7OO4BE/wl5+ZQ4aWWzVmVa0O4dVQ0ntuwMLmAlp5FRiDoEa7YnUzVV1sCNrBnY9ldFexwAA="
+  },
+  {
+   "id": "m61824326",
+   "source": "commons",
+   "alt": "White bed against a pale wall with a tall snake plant",
+   "subject": "room",
+   "motif": "bed and plant",
+   "trades": [
+    "hotel",
+    "interior"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.78,
+   "tone": "mid",
+   "colours": [
+    "dark brown",
+    "light grey",
+    "off-white",
+    "grey"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Mark Solarski",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Bed_%2B_Snake_Plant_(Unsplash).jpg",
+   "width": 4920,
+   "height": 2767,
+   "set": "stock-2026-12-hotel-rooms",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61824326-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61824326-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADwAwCdASoYAA4APu1yrU+pp6QiMAgBMB2JZQC7ACHYel9kQfbzFbIAAP7qdEvSPiaQO/DhR+p+gX2ppC4HlXKW6gKASWXRasxGAfdV+sHevBHsIljFbAjG6qqYiYQzME5JkgzD+VL0coMJBbfHoHNQl1nxqFfWltOtoTBcAAA="
+  },
+  {
+   "id": "m61777065",
+   "source": "commons",
+   "alt": "Grey bed linen in a dim room with blinds",
+   "subject": "detail",
+   "motif": "bed in shade",
+   "trades": [
+    "hotel"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "dark",
+   "colours": [
+    "black",
+    "dark brown",
+    "charcoal",
+    "grey"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Quin Stevenson",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Messy_bed_and_closed_blinds_(Unsplash).jpg",
+   "width": 5472,
+   "height": 3648,
+   "set": "stock-2026-12-hotel-rooms",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61777065-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61777065-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAQBACdASoYABAAPu1iqk4ppaQiMAgBMB2JaQAAXFtWOP+mbJ9aqKzywAD9U8xmV6QmTMfBH1Bugu/ThltZEiaM54cO0juz6kIeKjVwg3jR6POFJc1NNxXMAAA="
+  },
+  {
+   "id": "m62126290",
+   "source": "commons",
+   "alt": "Timber-lined living room with low sofas facing a wall of windows on a lake",
+   "subject": "room",
+   "motif": "lodge living room",
+   "trades": [
+    "hotel"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "black",
+    "copper",
+    "dark brown",
+    "beige"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Simon Rae",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Simon_Rae_2017-05-09_(Unsplash).jpg",
+   "width": 2738,
+   "height": 1825,
+   "set": "stock-2026-12-hotel-rooms",
+   "lead": true,
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m62126290-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m62126290-1800.webp"
+    },
+    {
+     "w": 2400,
+     "file": "img/m62126290-2400.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAABwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JaACdMoMYAEoB+jygnTWM1wsXoAD+l3DG5z10u0wd8W25waJ8Y1n9UI8nvBrw8aIzzpBvKYCpsH/kSrURUWdTciHQaZ60fnmI9+lCs+68zx1NCWb8LOa6KgsCe2plDR9fzlvEC4tt6XYY7yyp6GlKw3m9JnfiOnICAznAOU5E7583UnUoGA/hpNKgAA=="
+  },
+  {
+   "id": "m61638395",
+   "source": "commons",
+   "alt": "Lodge dining room with tall windows facing snowy mountains",
+   "subject": "room",
+   "motif": "lodge dining room",
+   "trades": [
+    "hotel"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.51,
+   "tone": "dark",
+   "colours": [
+    "charcoal",
+    "black",
+    "sage"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Raphael Schaller",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Adventure_in_an_empty_hotel_(Unsplash).jpg",
+   "width": 5934,
+   "height": 3922,
+   "set": "stock-2026-12-hotel-rooms",
+   "lead": true,
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61638395-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61638395-1800.webp"
+    },
+    {
+     "w": 2400,
+     "file": "img/m61638395-2400.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAAAwBACdASoYABAAPu1kqU2ppaOiMAgBMB2JZQCw7CIAPxjuqLSTFuWo3kAA/u6Py06D7KY/7Z7mTzRffxhNz0FKVCF/QFu0jNpDCZtfZ+LWt1kfdjGY6HYGyWc+iTdyahn+WbdUQZKkv8Iw3bED2IBwNENNUaBfx6vDaAAA"
+  },
+  {
+   "id": "m61665671",
+   "source": "commons",
+   "alt": "Breakfast plates of toast and greens on a white table",
+   "subject": "breakfast",
+   "motif": "brunch table",
+   "trades": [
+    "hotel"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "charcoal",
+    "beige",
+    "light grey",
+    "slate blue"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Toa Heftiba",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Bagel_Heaven_(Unsplash).jpg",
+   "width": 6000,
+   "height": 4000,
+   "set": "stock-2026-12-hotel-rooms",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61665671-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61665671-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAABQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JQBbdGxBiyU/hUKGAizLxVNVsAP6YCteD4Mvf3dwKsKb7RQxm2u1hjOuoeV+S5+QPOjtFZm7fEnbibKC8PHK9AmzzMO6UMEojknLRD+ituxTbk4eoWRf18GMzyWyDOpsAjyOEmg2I6ZrXXaGa2W+E/+etGPcupjiH5D0LjSDalYTJdRDU5mNCaFFCx/hxF4TeRFHY2BgqnCiAAAA="
+  },
+  {
+   "id": "m61717467",
+   "source": "commons",
+   "alt": "Breakfast of cheese, fruit and coffee laid on paper on a table",
+   "subject": "breakfast",
+   "motif": "breakfast on paper",
+   "trades": [
+    "hotel"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.33,
+   "tone": "mid",
+   "colours": [
+    "charcoal",
+    "beige",
+    "tan",
+    "brown"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Anastasia Zhenina",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Anastasia_Zhenina_2016-04-16_(Unsplash).jpg",
+   "width": 4608,
+   "height": 3456,
+   "set": "stock-2026-12-hotel-rooms",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61717467-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61717467-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAADwBACdASoYABIAPu1sq1EppaOiqAqpMB2JQBUegiBxxViw4h2F8V9cpXa2ztwiwUAA/tDWTYoYG1P6KloVnvmMRGjVwYjBo2Ls+WfHcfJRQSKpZfKT1J3Q6nAAfZ14tsxjk/SKMLeoC137Pjx5WTNtGm+GR3fSu/q2y3Os6p+1rpTo3uYudkKNamKAyy1i755sWvahiifMzA8M5vKaGBFWHtdgHddDjF2Y2FFBoCeoAAAA"
+  },
+  {
+   "id": "m61857324",
+   "source": "commons",
+   "alt": "French toast with berries and coffee on a wooden table",
+   "subject": "breakfast",
+   "motif": "french toast",
+   "trades": [
+    "hotel"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "grey",
+    "dark brown",
+    "olive",
+    "sky blue"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Brooke Lark",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Breakfast_at_Dawn_(Unsplash).jpg",
+   "width": 5551,
+   "height": 3701,
+   "set": "stock-2026-12-hotel-rooms",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61857324-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61857324-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAACQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZgCdMoAlxBY4oRzxVDFRT+5WEAAA/uU4yO4LugO4OHCSj2h6MOJ+vrPIqS6fgKIb8MmiRA5g6aLFRKSqTDEHXaMER6DKqUA02ghxWTym/a8lIvUYD4cBooZAMTIkReeEget7JO+7Z+31pKFaaHXKj7vMo6RZN/QL26KxKP7aWEl7uY/xjClKZwdIMlISFBofAcBnT0Renl4RehZNnNn0hvrWT7PL1JC08sAA"
+  },
+  {
+   "id": "m62125128",
+   "source": "commons",
+   "alt": "Breakfast tray of fruit and eggs beside an open book",
+   "subject": "breakfast",
+   "motif": "tray and book",
+   "trades": [
+    "hotel"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "dark",
+   "colours": [
+    "moss green",
+    "black",
+    "light grey",
+    "tan"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "David Lezcano",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:David_Lezcano_2017-02-21_(Unsplash).jpg",
+   "width": 5472,
+   "height": 3648,
+   "set": "stock-2026-12-hotel-rooms",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m62125128-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m62125128-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAADwAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JYgDCgYwSWD4Icm8DGr4AAP6jM0b9LMtlGtnZ3fnJE9ur7dblb+PbNOivo+rgCbs+VQbwhEDCzmrM4BCqAOtLVV0kev+8AHpoDZ32EwFwD0uuZ7uQhze+Zl12j3qGLalf5/+PsNd4Zit5miVGCFpY9sqK3CwxSSUsYOBQLEkAAA=="
+  },
+  {
+   "id": "m61908700",
+   "source": "commons",
+   "alt": "Snowy alpine valley with a few wooden huts below the peaks",
+   "subject": "landscape",
+   "motif": "snowy valley",
+   "trades": [
+    "hotel",
+    "outdoors"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "charcoal",
+    "sage",
+    "slate blue",
+    "light grey"
+   ],
+   "calm": "top",
+   "quality": 8,
+   "by": "Mike Kotsch",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Mittelberg_Landscape_(Unsplash).jpg",
+   "width": 4896,
+   "height": 3264,
+   "set": "stock-2026-12-alpine",
+   "lead": true,
+   "terrain": [
+    "snow",
+    "mountain"
+   ],
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61908700-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61908700-1800.webp"
+    },
+    {
+     "w": 2400,
+     "file": "img/m61908700-2400.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAQBACdASoYABAAPu1yrU+pp6QiMAgBMB2JQBYdhDs8XpxnwT4gkWufAAD+4hQ/sTo2y/nLvL6ZZ7Ip6sW/yHWvm+etkCAiOSGPp1ekvdfYatt0ObjpLXxrroPgFxHnS7+V+YfT6iTV8AAA"
+  },
+  {
+   "id": "m61756891",
+   "source": "commons",
+   "alt": "Small wooden huts half buried in snow",
+   "subject": "landscape",
+   "motif": "huts in snow",
+   "trades": [
+    "hotel",
+    "outdoors"
+   ],
+   "orientation": "portrait",
+   "ratio": 0.67,
+   "tone": "light",
+   "colours": [
+    "sage",
+    "light grey",
+    "grey"
+   ],
+   "calm": "top",
+   "quality": 7,
+   "by": "Dawid Sobolewski",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Voss_(Unsplash).jpg",
+   "width": 3603,
+   "height": 5397,
+   "set": "stock-2026-12-alpine",
+   "terrain": [
+    "snow",
+    "mountain"
+   ],
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61756891-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61756891-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAABQAwCdASoQABgALrV2u12jqampiYC0SzgABc6jNvIbC9NN4AD+w8LujSJFbDlJdbq1WuEjhntNd57OBKB5hNv1XbtuMlvwoenYETRKY8aAaEIQ3c0ZpylVE3qAAA=="
+  },
+  {
+   "id": "m62229696",
+   "source": "commons",
+   "alt": "Wooden hut on an alpine meadow of crocuses under dark cloud",
+   "subject": "landscape",
+   "motif": "alpine hut",
+   "trades": [
+    "hotel",
+    "outdoors"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "dark",
+   "colours": [
+    "charcoal",
+    "olive",
+    "black",
+    "moss green"
+   ],
+   "calm": "top",
+   "quality": 7,
+   "by": "Dawid Zawiła",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Hillside-cabin-and-crocus_(Unsplash).jpg",
+   "width": 4170,
+   "height": 2780,
+   "set": "stock-2026-12-alpine",
+   "lead": true,
+   "terrain": [
+    "mountain",
+    "field"
+   ],
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m62229696-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m62229696-1800.webp"
+    },
+    {
+     "w": 2400,
+     "file": "img/m62229696-2400.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAAAQBACdASoYABAAPu1iqk2ppaQiMAgBMB2JYgCdACDDM42E7nkFwQGIgAD+2RJNfU62L/8fitwpekpuyLresu8e4To/KQlAAY70kftAYooZAjXxoPDONXJiHcJ1oUhi1eYKC7On/IIYiDF/9bKdwdIB+AQ685nPPmqQzlFzEWkAAA=="
+  },
+  {
+   "id": "m61895670",
+   "source": "commons",
+   "alt": "Wide snowy valley with a village and ski runs below white peaks",
+   "subject": "landscape",
+   "motif": "ski valley",
+   "trades": [
+    "hotel",
+    "outdoors"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "light",
+   "colours": [
+    "off-white",
+    "slate blue",
+    "grey",
+    "sage"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Mira Bozhko",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Alpine_village_landscape_(Unsplash).jpg",
+   "width": 3000,
+   "height": 2000,
+   "set": "stock-2026-12-alpine",
+   "lead": true,
+   "terrain": [
+    "snow",
+    "mountain"
+   ],
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61895670-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61895670-1800.webp"
+    },
+    {
+     "w": 2400,
+     "file": "img/m61895670-2400.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAADwAwCdASoYABAAPu1kqU2ppaOiMAgBMB2JQBOgBFTXB6b0rWF2XU8AAPWYj0e1Zt1arHhSc7BVS7miGUfCOEspBjnVc91tMKPKuQfFJc/+3FIjlWNI+DiPx0rqho89D3BVEygQ2THe4ANTEqPqa8bkNGWXZ8t2BB1ZAAAA"
+  },
+  {
+   "id": "m62240413",
+   "source": "commons",
+   "alt": "Ski runs cut through forest on a snowy mountainside from above",
+   "subject": "landscape",
+   "motif": "ski area",
+   "trades": [
+    "hotel",
+    "outdoors"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.78,
+   "tone": "mid",
+   "colours": [
+    "black",
+    "sage",
+    "light grey",
+    "charcoal"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Benjamin Voros",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Skiing_slopes_in_Italy_(Unsplash).jpg",
+   "width": 3992,
+   "height": 2242,
+   "set": "stock-2026-12-alpine",
+   "terrain": [
+    "snow",
+    "mountain"
+   ],
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m62240413-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m62240413-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAADwAwCdASoYAA0APu1iqk2ppaQiMAgBMB2JYwDE2CKlktg5MAKiF0YAAMtNlOGaGi0s6Lg40gDalnBnGjaMfOrB+y0vf33c3RtQl4d69NjaSF602eGw4sbiUnOhB0rMpkOAZvwP2hP4L8eYZM3vsVZxwlvPV/FK7Cfv1Js8HBH3uGvliZRd57+yaAA="
+  },
+  {
+   "id": "m33718655",
+   "source": "commons",
+   "alt": "Snowy clearing at the edge of a pine forest with ranges behind",
+   "subject": "landscape",
+   "motif": "snowy forest",
+   "trades": [
+    "hotel",
+    "outdoors"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.33,
+   "tone": "mid",
+   "colours": [
+    "dark green",
+    "sky blue",
+    "grey",
+    "slate blue"
+   ],
+   "calm": "top",
+   "quality": 7,
+   "by": "erge",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Alpine-panorama-247335.jpg",
+   "width": 3648,
+   "height": 2736,
+   "set": "stock-2026-12-alpine",
+   "terrain": [
+    "snow",
+    "forest"
+   ],
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m33718655-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m33718655-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAABwBACdASoYABIAPu1kq1AppSOtsBgIAbAdiWMAnQAPQr2mCaaiviDip6AQ9AD3sJjceHjZ+vXuERf+7r+kqdJja5Ygf28SJKNbULr8y2kEOcwm5c/qktD/eJOQvTqYWEnzgYQtkpHg80h8jcQc5MAA"
+  },
+  {
+   "id": "m74176853",
+   "source": "commons",
+   "alt": "Alpine meadow with a lone chalet and blue ranges behind",
+   "subject": "landscape",
+   "motif": "alpine meadow",
+   "trades": [
+    "hotel",
+    "outdoors"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.78,
+   "tone": "mid",
+   "colours": [
+    "moss green",
+    "charcoal",
+    "sky blue",
+    "slate blue"
+   ],
+   "calm": "top",
+   "quality": 8,
+   "by": "isi_korya",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Alps-3574698.jpg",
+   "width": 5312,
+   "height": 2988,
+   "set": "stock-2026-12-alpine",
+   "lead": true,
+   "terrain": [
+    "mountain",
+    "field"
+   ],
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m74176853-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m74176853-1800.webp"
+    },
+    {
+     "w": 2400,
+     "file": "img/m74176853-2400.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAwBACdASoYAA4APu1iqk2ppaQiMAgBMB2JaACdMoR8eCmtLUszvWdTKIAA96UWQurw/Z6q8URES4QYFjvf3+Li6GG6T3fmEsFfQ/7CAHh5uOIvrP0M4kzbMD+qbsvEA94l9hxgQ2ykk0We/sM0dMeGQofn6O1AYAA="
+  },
+  {
+   "id": "m62222857",
+   "source": "commons",
+   "alt": "Weathered red barn on a lakeshore below snowy peaks",
+   "subject": "landscape",
+   "motif": "barn by the lake",
+   "trades": [
+    "hotel",
+    "outdoors"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.45,
+   "tone": "light",
+   "colours": [
+    "brown",
+    "light grey",
+    "olive",
+    "sage"
+   ],
+   "calm": "top",
+   "quality": 7,
+   "by": "Cem Sagisman",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Lyngen_Alps,_Norway_(Unsplash).jpg",
+   "width": 5077,
+   "height": 3500,
+   "set": "stock-2026-12-alpine",
+   "lead": true,
+   "terrain": [
+    "mountain",
+    "lake"
+   ],
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m62222857-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m62222857-1800.webp"
+    },
+    {
+     "w": 2400,
+     "file": "img/m62222857-2400.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAADQBACdASoYABEAPuVgpk2pJaOiMAwBIByJZQCdACHfc92xLfdyWicxjcY89ezVAAD+l8c0JnGbrEMa/cMTi8Br/iMe/xkYztwwSvXqCVRYKnE0X+ZCUTt4U0wjU4f5zcKp/SKc8q1+9W/4Hg8Ll7aMPQ4p5+cMYD+2O96mt6EslPmzz+yhtAH2U6SWOGAA"
+  },
+  {
+   "id": "m61911141",
+   "source": "commons",
+   "alt": "Old wooden hut in a green meadow with snowy peaks behind",
+   "subject": "landscape",
+   "motif": "wooden hut",
+   "trades": [
+    "hotel",
+    "outdoors"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "black",
+    "dark green",
+    "white",
+    "moss green"
+   ],
+   "calm": "top",
+   "quality": 7,
+   "by": "Ashley Knedler",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Hut_in_the_Alps_(Unsplash).jpg",
+   "width": 4437,
+   "height": 2958,
+   "set": "stock-2026-12-alpine",
+   "terrain": [
+    "mountain",
+    "field"
+   ],
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61911141-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61911141-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAADQAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JYwCdACHYdtQtkJ3x2AAA/uqzl/AM+miVt2JWBD67k8RCPu4gsv08Tgz3u0SdgEXlrg/YAJbhQEm0kKdPxH3ohBtXFVFdMvY3302/0k2Nzu0vPnpcW9TGore4niU0kVQAAA=="
+  },
+  {
+   "id": "m62109990",
+   "source": "commons",
+   "alt": "Alpine valley with a village on wooded slopes below snowy peaks",
+   "subject": "landscape",
+   "motif": "mountain village",
+   "trades": [
+    "hotel",
+    "outdoors"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "charcoal",
+    "light grey",
+    "grey",
+    "moss green"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Vladimir Nordmann",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Swiss_Alps_(Unsplash).jpg",
+   "width": 6000,
+   "height": 4000,
+   "set": "stock-2026-12-alpine",
+   "lead": true,
+   "terrain": [
+    "mountain",
+    "forest"
+   ],
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m62109990-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m62109990-1800.webp"
+    },
+    {
+     "w": 2400,
+     "file": "img/m62109990-2400.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAQBACdASoYABAAPu1iqk2ppaQiMAgBMB2JZQCw7CHahlul5UMz9nSGgAD+rwUB/a3LlzrD2NC2LtZhH42j8EeI68MsWwiZAW0xQp2/v/oYXI7c6hJ2sakwO5itgQFYjlh5coubTNf8Q7aw7kWT55/wAAA="
+  },
+  {
+   "id": "m61894806",
+   "source": "commons",
+   "alt": "Green alpine slopes with cloud on the peaks",
+   "subject": "landscape",
+   "motif": "green alps",
+   "trades": [
+    "hotel",
+    "outdoors"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "dark green",
+    "charcoal",
+    "slate blue",
+    "moss green"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Thomas Jarrand",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:The_French_Alps_(Unsplash).jpg",
+   "width": 4608,
+   "height": 3072,
+   "set": "stock-2026-12-alpine",
+   "terrain": [
+    "mountain"
+   ],
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61894806-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61894806-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAQBACdASoYABAAPu1iqU2ppaQiMAgBMB2JZgCdACPTHC6we4r+L/PsQADKNuQniNHW79ZE9P/qEM7IrDPZBjKwR1Gn4swlq646Jc4XsfETmMhT9AiN6xNvxXOsqr5+D+OeZoa/xLOeZSW5///ByT5DyYhyt0SAHuV/ajQ14HAMCKOf7LLoAA=="
+  },
+  {
+   "id": "m61721939",
+   "source": "commons",
+   "alt": "Wooded ridge with a lodge below snowy peaks",
+   "subject": "landscape",
+   "motif": "ridge lodge",
+   "trades": [
+    "hotel",
+    "outdoors"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.57,
+   "tone": "light",
+   "colours": [
+    "charcoal",
+    "white",
+    "grey"
+   ],
+   "calm": "top",
+   "quality": 7,
+   "by": "Giovanni Moschini",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Banff_Monorail_Station_(Unsplash).jpg",
+   "width": 5184,
+   "height": 3295,
+   "set": "stock-2026-12-alpine",
+   "terrain": [
+    "mountain",
+    "forest"
+   ],
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61721939-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61721939-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAADQAwCdASoYAA8APu1kqk4ppaQiMAgBMB2JZwC7ACHWe/A9yFYzVIAA/u/AXYGQaRHIPP/luPLNGEpQ/j8+q7aN67Kt2YnUQI46j78XS+30PFYaz9btFHLakY7uNN97HZZSxe8ctWK9k1QA"
+  },
+  {
+   "id": "m71418747",
+   "source": "commons",
+   "alt": "Golden larches on a mountainside under a blue sky",
+   "subject": "landscape",
+   "motif": "larch slopes",
+   "trades": [
+    "hotel",
+    "outdoors"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "sky blue",
+    "black",
+    "charcoal",
+    "off-white"
+   ],
+   "calm": "top",
+   "quality": 7,
+   "by": "Tommy Rau",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Allg%C3%A4u_alps_autumn_2017-10-13.jpg",
+   "width": 5184,
+   "height": 3456,
+   "set": "stock-2026-12-alpine",
+   "terrain": [
+    "mountain",
+    "forest"
+   ],
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m71418747-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m71418747-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAACQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZgCdIExCduLC+qznymVk2GPc5IAA/t/BA2iVn9mJI9aTopCMO2WxjfmuWD663FmDlVKyGWAH0yPMQ9JwuFDno3OO/fis0y2jgGuJ858bh1b6Xg8dafDs2GbahiuWGa/bAAAA"
+  },
+  {
+   "id": "m62070952",
+   "source": "commons",
+   "alt": "Wooden boardwalk across a dry plain toward snowy mountains",
+   "subject": "road",
+   "motif": "boardwalk",
+   "trades": [
+    "hotel",
+    "outdoors"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "dark brown",
+    "sage",
+    "light grey",
+    "olive"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Kimson Doan",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Rural_Mountain_Hiking_(Unsplash).jpg",
+   "width": 4474,
+   "height": 2975,
+   "set": "stock-2026-12-alpine",
+   "lead": true,
+   "terrain": [
+    "mountain",
+    "field"
+   ],
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m62070952-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m62070952-1800.webp"
+    },
+    {
+     "w": 2400,
+     "file": "img/m62070952-2400.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABwBACdASoYABAAPu1iqk2ppaQiMAgBMB2JQBOl662f7bAAityDsZrJmVdcEAD+38F1fJN9ayN1wDauTeuS09qrKbLiUA+PqrYd7bMkGwXkRiApk618rlIvvzD+/jMt9HbfgBdThlebf7RGER6Xv3UkY44YsxCZOvtqql1yFvj/ILjNfAA="
+  },
+  {
+   "id": "m62197902",
+   "source": "commons",
+   "alt": "Trail through mossy hills with snow on the far ridge",
+   "subject": "road",
+   "motif": "moss trail",
+   "trades": [
+    "hotel",
+    "outdoors"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.33,
+   "tone": "mid",
+   "colours": [
+    "charcoal",
+    "olive",
+    "moss green",
+    "white"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Gemma Evans",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Nesjavellir_hiking_trail_(Unsplash).jpg",
+   "width": 4864,
+   "height": 3648,
+   "set": "stock-2026-12-alpine",
+   "terrain": [
+    "mountain"
+   ],
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m62197902-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m62197902-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAADwBACdASoYABIAPu1qq1EppaOiqAqpMB2JYwDLpBEZ3dhNqTPmc7MkzMTZWASiggAA/vNv7dy5KQH+5wZUyenKULe7crZtZypv20FII6VPrIYYKg5jBhQnBPmIgl1PA6yhpaR319goGkL7F2yFuBBnTvkDsmTBq5Lg5bSMIKLo/AAA"
+  },
+  {
+   "id": "m61649168",
+   "source": "commons",
+   "alt": "Leaf-strewn path into green woodland",
+   "subject": "road",
+   "motif": "forest path",
+   "trades": [
+    "hotel",
+    "outdoors"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "moss green",
+    "dark green",
+    "olive",
+    "sage"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Taylor Swayze",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Autumn_trail_(Unsplash).jpg",
+   "width": 5184,
+   "height": 3456,
+   "set": "stock-2026-12-alpine",
+   "terrain": [
+    "forest"
+   ],
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61649168-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61649168-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAABwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JQBAADyBcJTKOCpHR6xPMrmQPmAD+PeP4TKhpExbsOHqdfP0VXUPrDrshnryqATI6e9FzZTikKjk+75NOXGT8G2OCmUjTd/ntD51hJkv6AOnXs4eGwCqrw4Fhiq/8f/x86vxgAFB19QXBGjI7SAi7JzVE/Bh1SRLDX47Bzc/2k3SAAAA="
+  },
+  {
+   "id": "m61701747",
+   "source": "commons",
+   "alt": "Farm track leading toward a rocky peak",
+   "subject": "road",
+   "motif": "farm track",
+   "trades": [
+    "hotel",
+    "outdoors"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.51,
+   "tone": "mid",
+   "colours": [
+    "dark green",
+    "grey",
+    "slate blue",
+    "teal"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Kleber Varejão Filho",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Winding_dirt_path_in_a_mountain_village_(Unsplash).jpg",
+   "width": 4928,
+   "height": 3264,
+   "set": "stock-2026-12-alpine",
+   "terrain": [
+    "mountain",
+    "field"
+   ],
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61701747-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61701747-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAADwAwCdASoYABAAPu1iqk2ppaQiMAgBMB2JbACdACIBOb9Cb2O05YvgAP54uv5l1P0TNIv40ZIKX1iA6M/HUmvskgQPNTJCjyb5iQo9l8npqQfJ02xyyLYZxNAQK7FNcAxVsFNktImGi9puglLdcwWhJ5QUpcxR0OYfMwFKBdAAAA=="
+  },
+  {
+   "id": "m62104435",
+   "source": "commons",
+   "alt": "Gravel path through a misty moor",
+   "subject": "road",
+   "motif": "moor path",
+   "trades": [
+    "hotel",
+    "outdoors"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "white",
+    "dark brown",
+    "brown",
+    "olive"
+   ],
+   "calm": "top",
+   "quality": 7,
+   "by": "Daniel Chen",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Tongariro_Alpine_Crossing,_Tongariro_National_Park,_New_Zealand_(Unsplash_KI0g45putx8).jpg",
+   "width": 5348,
+   "height": 3565,
+   "set": "stock-2026-12-alpine",
+   "terrain": [
+    "field"
+   ],
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m62104435-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m62104435-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADwAwCdASoYABAAPu1iqk4ppaQiMAgBMB2JZQAAW/ATsOSXBHSn1wxAAP7qkR5VfcYT66A77+aYNHHKZ/8v9qUb9mmPVOnI3zAEiezv/8LiwUB0+YaMO/mmBACbASdZLvvSwAAA"
+  },
+  {
+   "id": "m43752960",
+   "source": "commons",
+   "alt": "Trail between green trees toward grey peaks",
+   "subject": "road",
+   "motif": "valley trail",
+   "trades": [
+    "hotel",
+    "outdoors"
+   ],
+   "orientation": "portrait",
+   "ratio": 0.75,
+   "tone": "mid",
+   "colours": [
+    "dark green",
+    "white",
+    "slate blue",
+    "moss green"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "majdharma",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Alps_mountains_Slovenia.jpg",
+   "width": 2448,
+   "height": 3264,
+   "set": "stock-2026-12-alpine",
+   "terrain": [
+    "mountain",
+    "forest"
+   ],
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m43752960-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m43752960-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAABwBQCdASoSABgAPu1qq08ppiOiMBgIATAdiUAVhCjQMDZJJY/KxjmIS6xSPfHnd8hadraQAP7tRG+r7zQorZZILjWMYmEfG1lbbohhjLWnmXh97ScmqbvIGgCGISG+l2TGtwU8VEevOe+0otA2OeNH/RUMoGeOYb9DOnsQz2JzjpskEa8R96+7ggulO+nKAmpz4cfbvbsciRK2kCykA5bMvNNTljVcVn/wjgAA"
+  },
+  {
+   "id": "m62114600",
+   "source": "commons",
+   "alt": "Striped white bedding with two old books and a sprig of flowers",
+   "subject": "detail",
+   "motif": "bedding and books",
+   "trades": [
+    "shop",
+    "hotel"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "light",
+   "colours": [
+    "light grey",
+    "off-white",
+    "moss green",
+    "sage"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Annie Spratt",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:The_smell_of_books_(Unsplash).jpg",
+   "width": 4000,
+   "height": 2667,
+   "set": "stock-2026-12-linen",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m62114600-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m62114600-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JYwCw7BusiVooA1Hj8VmLeTAA8A+CVejuX8UPuA7/m9LoJGc6AlG+W1x1sKeHmJwRGJu0iYZeiscYRzDwaMZc6ynLYeMQ9H+jIpqrgqFAOnmyN1V2KP/ki8EUyAEpVsBYEr9kIw82GCvfhTX3OPDdquBiAAAA"
+  },
+  {
+   "id": "m61820493",
+   "source": "commons",
+   "alt": "Eucalyptus leaves on loose cream linen",
+   "subject": "texture",
+   "motif": "linen and leaves",
+   "trades": [
+    "shop",
+    "florist"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "black",
+    "off-white",
+    "charcoal",
+    "sage"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Jazmin Quaynor",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Pink_fabric_(Unsplash).jpg",
+   "width": 4096,
+   "height": 2730,
+   "set": "stock-2026-12-linen",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61820493-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61820493-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAAAQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZwDImB9gUOssdxk1pMaXgAD+7BEzOHHvme1tkbXUNKjM6/heoNA76dwP1cgRoJjzjONaRqGmYLkfzNJYxQGRP2LYwhGYJvX4eWDcDw2rhJoMcVmci0TyUkDmzoRF5fZhZE7HvyMAAA=="
+  },
+  {
+   "id": "m62278645",
+   "source": "commons",
+   "alt": "Close view of a patterned woven rug",
+   "subject": "texture",
+   "motif": "woven rug",
+   "trades": [
+    "shop",
+    "interior"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.51,
+   "tone": "mid",
+   "colours": [
+    "olive",
+    "dark brown",
+    "grey",
+    "tan"
+   ],
+   "calm": "top",
+   "quality": 7,
+   "by": "Trang Nguyen",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Trang_Nguyen_2015-10-08_(Unsplash_drke6MEs8Gg).jpg",
+   "width": 4288,
+   "height": 2848,
+   "set": "stock-2026-12-linen",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m62278645-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m62278645-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAQBACdASoYABAAPu1iqU2ppaQiMAgBMB2JYgCdMoABj+kXjfstjIDfAAD+7Lx2NCWPra3nJ7ZVtYmqkQy2moX6Pb//nOrxz/r5q1QWVUT4Si5XsOkOk0qXqVad2xd7uonGE2EamkavkXcqkQJvmSTSNN7ql04AAAA="
+  },
+  {
+   "id": "m62097789",
+   "source": "commons",
+   "alt": "Orange ball of yarn on striped bed linen",
+   "subject": "detail",
+   "motif": "yarn on linen",
+   "trades": [
+    "shop"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "light",
+   "colours": [
+    "warm brown",
+    "light grey",
+    "off-white",
+    "dusty pink"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Philip Estrada",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Ball_of_orange_yarn_(Unsplash).jpg",
+   "width": 5184,
+   "height": 3456,
+   "set": "stock-2026-12-linen",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m62097789-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m62097789-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAADwAwCdASoYABAAPu1krU6ppaSiMAgBMB2JbAAAW+v13gJx7coDR+pQAP7no/jlb67HhbyidPivBfuCb+QyG2IVfIFumkpgzWxSwA2vShvDXBJDVJWnYMHps0yMV0u2BqjjgLQ6LNDKgKls1KRJ+qD5GhoatzM8WXojHt0wh9CbwY3VJGVJcz/QAAA="
+  },
+  {
+   "id": "m62047006",
+   "source": "commons",
+   "alt": "Brown and blue eggs on a crumpled linen cloth",
+   "subject": "food",
+   "motif": "eggs on linen",
+   "trades": [
+    "food",
+    "farm"
+   ],
+   "orientation": "portrait",
+   "ratio": 0.67,
+   "tone": "mid",
+   "colours": [
+    "black",
+    "sage",
+    "light grey",
+    "grey"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Rachael Gorjestani",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Pastel_eggs_for_Easter_(Unsplash).jpg",
+   "width": 3158,
+   "height": 4737,
+   "set": "stock-2026-12-linen",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m62047006-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m62047006-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAAAQBQCdASoQABgAPu1iqU2ppaOiMAgBMB2JQBdmSrF/w8pKDuxw0BqLfTn48RLThW1gAP7sVdWhQDd44/Q8Y//IP5+5MfMjOcly19x+c7LBRh3Z+30dOpCdSWsURp3Yy2PUZ1Zy7Is6+iHxXJYOUrn3Yjvd0nAyKhNP0g3n9w6/8NRbZqTb7O4uca3QFisl9/lcvr2qxrov6rJIapFBIGmNiTM0WkBUAAA="
+  },
+  {
+   "id": "m61771912",
+   "source": "commons",
+   "alt": "Three butternut squash on a grey linen cloth",
+   "subject": "food",
+   "motif": "squash on linen",
+   "trades": [
+    "food",
+    "farm"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.33,
+   "tone": "mid",
+   "colours": [
+    "charcoal",
+    "sage",
+    "beige",
+    "slate blue"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Gemma Evans",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Vegetable_Garden_Harvest_(Unsplash).jpg",
+   "width": 4864,
+   "height": 3648,
+   "set": "stock-2026-12-linen",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61771912-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61771912-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAAAQBQCdASoYABIAPu1orlCppaQiqAqpMB2JYwDE2A/P1ye51s4SEn3s8SqhR/38BzIAAP6wHqgHmZApSwK16MHz/Usj/vDSYvW/AqIk7fJ6Xn4iO/YwocSKsCW7TuzoQ3USi+mzx212SxZUPfFagE0+bjIVFB3Sa4rU9Ww5KZF613/LFNfPbyKGYwvqVgI52XnkPjR8/eLPrL8IPgKbFDqqiMYz4ZSTrQRaAA=="
+  },
+  {
+   "id": "m62280241",
+   "source": "commons",
+   "alt": "Linen cushions on a dark leather sofa",
+   "subject": "detail",
+   "motif": "cushions on sofa",
+   "trades": [
+    "shop",
+    "interior"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "black",
+    "sage",
+    "light grey",
+    "grey"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Azrul Aziz",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Leather_couch_cream_pillows_(Unsplash).jpg",
+   "width": 5472,
+   "height": 3648,
+   "set": "stock-2026-12-linen",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m62280241-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m62280241-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAABwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZQAFEAJDcJbsORBDrgCMARugAAD82LRjwhFnqh5Ff5QXZQPMg5D5t+772MBjGtyqbTa6MRp7ZVf03auvjJKS8jeYKpm10gqbaAW91zhz/7MCx643Lfw31yPLsbqqGZPt9an2DXJAaU0kvnq4uaaPyXVs54lIwbTS7/FS1dMYMkaqbixjX4QIAAA="
   }
  ]
 }
