@@ -422,9 +422,13 @@ html:is([data-buttons="arrow"], [data-buttons="block"]) .hero--photo[data-box="n
 }
 /* a phone: the window alone, its side bar hidden, 16px in; the small card waits for a wider screen
    (a 300px card over a 340px frame covers the window and leaves a sliver of cut rows) */
+/* a phone (r10 Lumen, Pebble): the window stays inside its frame at the sides (a 28px cut on a 350px frame cut its
+   chips), and the frame runs to the hero's end at the fold, so a window or a phone taller than the screen is cropped
+   by the fold, never by its own frame above it (fold-card and hero-fold agree) */
 @media (max-width: 639px) {
-  .hero__art > .ly-piece--main { left: var(--s-4); top: var(--s-4); width: calc(100% - var(--s-4) + var(--ly-cut)); }
+  .hero__art > .ly-piece--main { left: var(--s-4); top: var(--s-4); width: calc(100% - 2 * var(--s-4)); }
   .hero__art > .ly-piece:not(.ly-piece--main) { display: none; }
+  main > .hero--collage:not(.hero--peek) .hero__art { margin-bottom: calc(0px - var(--hpadb, 24px) - var(--bar, 0px)); border-end-start-radius: 0; border-end-end-radius: 0; }
 }
 
 /* 6. hero--word: a single stable headline, followed by its offer and action. */
@@ -585,7 +589,7 @@ main > .hero:is(.hero--peek, .hero--centred:has(.hero__window)) > .wrap > .hero-
   .hero--peek .hero-text:is(.hero__grid, .hero-split) { height: auto; grid-template-rows: auto; }
   /* the side-by-side split's picture offset; not under a headline across (it sits under the copy already). :where keeps
      the rule's old weight, so the work window's own rules still win over it (hero-split-window) */
-  .hero--peek:where(:not([data-headline="across"])) .hero-text:is(.hero__grid, .hero-split) > :is(.hero__media, .hero__art, .hero-visual, .app-frame, .device, .panel) {
+  .hero--peek:where(:not([data-headline="across"], .hero--collage)) .hero-text:is(.hero__grid, .hero-split) > :is(.hero__media, .hero__art, .hero-visual, .app-frame, .device, .panel) {
     margin-top: max(0px, calc(var(--vh100, 100svh) - var(--peek-height) - var(--nav) - var(--hgap) + var(--s-8)));
   }
 }

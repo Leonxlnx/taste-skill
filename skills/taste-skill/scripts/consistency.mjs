@@ -6059,9 +6059,14 @@ function lib(itemContext) {
       if (el.closest('.stage, .panel, .panel__screen, .frame, [data-ui-pause-host]') && el.closest('.stage, .panel, .panel__screen, .frame, [data-ui-pause-host]') !== el) continue; // cut by its panel on purpose
       cands.push({ el, r });
     }
+    // a card in the hero cropped where the hero ends, at the fold, is cropped by the fold (hero-fold wants the hero to
+    // end there): r10 Pebble's phone in a collage hero was told by hero-fold when the hero grew to hold it and by
+    // fold-card when its panel cut it. A crop above the fold, by the card's own panel, is still a FAIL
+    const heroEnd = hero ? hero.getBoundingClientRect().bottom : null;
     for (const { el, r } of cands) {
       if (cands.some((o) => o.el !== el && o.el.contains(el))) continue;
       const v = clipRect(el, r);
+      if (hero && hero.contains(el) && Math.abs(heroEnd - vh) <= 4 && v.bottom >= vh - 4) continue;
       if (v.bottom < r.bottom - 12) {
         const by = clips(el).filter((k) => k.y && k.bottom < r.bottom - 12).pop();
         add(out, 'fold-card', 'FAIL', el, `the ${Math.round(r.width)}x${Math.round(r.height)} card starts on the first screen and is cut at its bottom by ${by ? sel(by.a) : 'its section'}: its lower edge never shows`, [v]);
@@ -9574,7 +9579,7 @@ const FIX = {
   spill: 'keep the box inside the panel it starts on: shrink it, or grow the panel to hold it; a picture laid across its neighbour\'s or a band\'s edge on purpose (craft.md, Break the grid) carries data-overlap on itself or its figure',
   'off-viewport': 'keep it inside the screen at this width: let it shrink, wrap or stack',
   'row-gap': 'fill the row at this width: span the columns, or stack the split',
-  'fold-card': 'end the card inside the first screen, or start it lower, so its whole edge shows',
+  'fold-card': 'end the card inside the first screen, or start it lower, so its whole edge shows; in the hero, let its frame run to the end of the hero at the fold, so the fold crops it',
   'hover-spill': 'keep the hover state inside its column: no growth past the container',
   'collide': 'on a phone nothing lies on anything else: let the section grow with its content (never a fixed height) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar\'s height (top: the first section; end: the footer)',
   'tap-size': 'make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box',

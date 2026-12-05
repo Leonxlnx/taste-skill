@@ -276,6 +276,38 @@ ${body}
   ok('heading-scale lets one display figure go (data-reveal="count", data-m-count, .t-stat or the signature section) and FAILs a second or an unmarked one; a place h2 is 56px');
 }
 
+// ---------------------------------------------------------------- fix-16b item 4: a phone in the hero, cropped by the fold
+// r10 Pebble: a collage hero with a phone at 390. hero-fold FAILed the hero that grew to hold the phone, fold-card the
+// phone its own frame cut above the fold. The kit's collage frame now runs to the hero's end at the fold on a phone, and
+// fold-card lets a crop at the fold go; a frame that ends above the fold still FAILs
+if (want('fold')) {
+  const hero = (css = '') => `<!doctype html><html lang="en" data-type="software"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="site-kind" content="software"><title>Stone: habits in one tap a day</title>
+<link rel="stylesheet" href="assets/system.css"><link rel="stylesheet" href="assets/layout/layout.css"><style>.ph{display:grid;align-content:start;gap:12px;padding:20px;background:#fff;border-radius:28px;box-shadow:0 0 0 1px #0002}.ph p{margin:0;font-size:14px}${css}</style></head><body><main>
+<section class="hero hero--collage" data-enter="still" aria-labelledby="h"><div class="wrap"><div class="hero-text grid hero__grid">
+<div class="hero__text span-7"><h1 id="h">Habits in one tap a day</h1><p class="hero__lead">Log a habit with one tap; see the week on one screen.</p><div class="btn-row"><a class="btn btn--primary" href="#week">Get the app</a></div></div>
+<div class="hero__art span-5 start-8" role="img" aria-label="The app's today screen with three habits"><div class="ly-piece ly-piece--main ph" data-ui style="left:calc(50% - 113px);width:226px;height:560px">${['Today', 'Example', 'Walk 2 of 3 done', 'Read 1 of 1 done', 'Water 4 of 8 done', 'Stretch 0 of 1 done', 'Sleep by 23:00', 'Week 5 of 7 days'].map((t) => `<p>${t}</p>`).join('')}</div></div>
+</div></div></section>
+<section class="section" id="week"><div class="wrap"><h2>The week on one screen</h2><p>Each day, each habit, one dot.</p></div></section></main></body></html>`;
+  const run = async (name, html) => {
+    const file = path.join(TMP, name + '.html');
+    fs.writeFileSync(file, html);
+    const c = await runCheck([path.join(SKILL, 'scripts/consistency.mjs'), file, '--quick', '--widths', '390', '--json', '--no-sweep', '--no-narrow', '--no-rules', '--no-motion', '--profile', profile, '--out', path.join(TMP, name)], TMP, 480000);
+    if (c.timedOut || ![0, 1].includes(c.status)) throw new Error(name + ': ' + (c.error || c.stderr));
+    const card = JSON.parse(c.stdout.slice(c.stdout.indexOf('{'))).widths.flatMap((w) => w.findings).filter((x) => x.check === 'fold-card' && x.sev === 'FAIL');
+    const l = await runCheck([path.join(SKILL, 'assets/layout/check.mjs'), '--url', file, '--profile', profile, '--sizes', '390x844', '--json', '--no-stress', '--still'], TMP, 300000);
+    if (l.timedOut || ![0, 1].includes(l.status)) throw new Error(name + ' check.mjs: ' + (l.error || l.stderr));
+    const fold = JSON.parse(l.stdout).flatMap((row) => row.findings.filter((f) => f.rule === 'hero-fold').map((f) => f.detail));
+    return { card, fold };
+  };
+  const kit = await run('fold-kit', hero());
+  assert.deepEqual(kit.fold, [], 'the collage hero ends at the fold: ' + JSON.stringify(kit.fold));
+  assert.deepEqual(kit.card.map((x) => x.msg), [], 'the phone cropped where the hero ends, at the fold: ' + show(kit.card));
+  const own = await run('fold-panel', hero('main > .hero--collage .hero__art{margin-bottom:0!important}'));
+  assert.ok(own.card.some((x) => /the 226x560 card starts on the first screen and is cut at its bottom by .*hero__art/.test(x.msg)), 'a frame that ends above the fold cuts the phone: ' + show(own.card));
+  assert.match(own.card[0].fix, /let its frame run to the end of the hero at the fold/);
+  ok('a phone in the collage hero at 390: cropped by the fold, the hero ends there (no hero-fold, no fold-card); cropped by its frame above the fold, fold-card FAILs');
+}
+
 // ---------------------------------------------------------------- fix-16b item 2: data-m-count, one meaning
 // r10 Pebble: motion.js read data-m-count as the duration, the checker (layout-check.js still-wrong) as the final value.
 // Now data-m-count is the final value in both, data-m-count-ms the duration. motion.js runs (data-motion="live" lifts the
