@@ -77,7 +77,7 @@ const FAMILY_FORMS = {
   'wide-product-view': ['product-view', 'product-tour'], 'code-panel': ['product-view'], 'logo-wall': ['logos'], logos: ['logos'], 'integration-grid': ['logos', 'feature-list'],
   'feature-grid': ['bento', 'feature-list'], features: ['feature-list', 'bento'], bento: ['bento'], comparison: ['comparison'], 'single-quote': ['testimonial'], quote: ['testimonial'], testimonial: ['testimonial'], testimonials: ['testimonial'],
   pricing: ['pricing'], 'price-and-delivery': ['pricing'], plans: ['pricing'], evidence: ['figures'], figures: ['figures'], stats: ['figures'],
-  'annotated-plate': ['product-view', 'photo-story'], 'object-in-use': ['photo-story'], specifications: ['comparison', 'index-list'], 'box-contents': ['feature-list'], compatibility: ['index-list', 'logos'],
+  'annotated-plate': ['photo-story'], 'object-in-use': ['photo-story'], specifications: ['comparison', 'index-list'], 'box-contents': ['feature-list'], compatibility: ['index-list', 'logos'],
   steps: ['steps', 'product-tour'], timeline: ['steps'], process: ['steps'], 'case-studies': ['case-list', 'horizontal-gallery'], work: ['case-list', 'gallery'], projects: ['case-list', 'gallery'],
   inventory: ['product-grid', 'index-list'], 'product-shelf': ['product-grid', 'menu-offer', 'horizontal-gallery'], shop: ['product-grid'], products: ['product-grid'],
   'editorial-statement': ['statement'], statement: ['statement'], story: ['photo-story', 'statement'], 'photo-gallery': ['gallery', 'horizontal-gallery'], gallery: ['gallery', 'horizontal-gallery'],
@@ -95,18 +95,21 @@ const SUBJECT_FORMS = [
   [/\bmenu\b|dishes|bakes|cakes|pastr|drinks list|price list/, ['menu-offer', 'product-grid']],
   [/\bui\b|window|dashboard|\bview\b|screen|\bapp\b|editor|inbox|record|crm|interface|console|board|call view|transcript/, ['product-view', 'product-tour']],
   [/photo|room|interior|portrait|landscape|shop ?front|workshop|studio|garden|counter|baker|maker|at work|in use|place/, ['photo-story', 'gallery']],
-  [/\bprojects?\b|case stud|\bwork\b|portfolio/, ['case-list', 'gallery']], [/\bproducts?\b|range|collection|linen|goods|\bshop\b|catalogue|\bbox\b|cushions?|throws?|sheets?/, ['product-grid', 'horizontal-gallery']],
+  [/\bprojects?\b|case stud|\bwork\b|portfolio/, ['case-list', 'gallery']], [/\bproducts?\b|range|collection|linen|goods|\bshop\b|catalogue|\bbox\b|cushions?|throws?|sheets?|pillowcases?|\bpieces\b|\bitems\b|editions?|\bprints\b/, ['product-grid', 'horizontal-gallery']],
   [/statement|belief|promise|manifesto|\bwhy\b/, ['statement']], [/features?|capabilit|benefits/, ['feature-list', 'bento']],
   [/\bnews\b|journal|events?|classes|courses|\blist\b|releases/, ['index-list']], [/trailer|\bfilm\b|video/, ['photo-story']], [/world|levels?|characters?|maps? of|art\b/, ['gallery', 'horizontal-gallery', 'photo-story']],
 ];
+const BOUND_FORMS = new Set(['pricing', 'faq', 'booking', 'logos', 'testimonial', 'figures', 'comparison', 'close-cta', 'visit-map', 'team', 'menu-offer']);
 export function rowForms(row, content = {}) {
   const fam = String(row.family || '').toLowerCase();
   const subject = String(row.shows || row.text || '').toLowerCase();
   const out = [];
   for (const [re, forms] of SUBJECT_FORMS) if (re.test(subject)) out.push(...forms);
   const byFamily = FAMILY_FORMS[fam] || FAMILY_FORMS[fam.replace(/^split-.*/, 'split')] || [];
-  // the family leads; a split or an own row is decided by its subject
-  const list = [...new Set([...byFamily, ...out])];
+  // the family leads; a split or an own row is decided by its subject; a family bound to one kind of content (prices,
+  // questions, a form, logos, quotes, figures, a comparison, the close, the visit, a team, a menu) keeps its own forms
+  const bound = byFamily.length && byFamily.every(x => BOUND_FORMS.has(x));
+  const list = [...new Set([...byFamily, ...(bound ? [] : out)])];
   if (content.ui && list.includes('product-tour') && list.includes('steps')) { list.splice(list.indexOf('product-tour'), 1); list.splice(list.indexOf('steps'), 0, 'product-tour'); }
   return list.filter(f => (!PHOTO_FORMS.has(f) || content.pictures) && (!UI_FORMS.has(f) || content.ui));
 }
@@ -134,8 +137,23 @@ function kitFits(m, kind, content) {
   return true;
 }
 const formName = f => f.replace(/-/g, ' ');
+// a pattern whose name gives it a subject (news or articles, a team, jobs, events, a menu, prices, quotes, logos) fits only a
+// row about that subject (r10 Ostra: three news article cards were dealt for a shop's pieces)
+const NAMED_SUBJECTS = [
+  [/\b(?:news|articles?|journal|blog|press|posts?)\b/, /\b(?:news|articles?|journal|blog|press|posts?|stories|updates|writing|notes)\b/],
+  [/\b(?:team|people|founders?|staff)\b/, /\b(?:team|people|staff|founders?|partners|crew|makers|who|portraits?)\b/],
+  [/\b(?:jobs?|careers?|hiring)\b/, /\b(?:jobs?|careers?|hiring|roles|openings)\b/],
+  [/\b(?:events?|calendar|dated)\b/, /\b(?:events?|classes|courses|dates?|dated|calendar|programme|program|workshops?|week|season|releases?|timeline)\b/],
+  [/\b(?:menu|dishes|wines?)\b/, /\b(?:menu|dishes|wines?|drinks|food|bakes|cakes|coffee)\b/],
+  [/\b(?:pric(?:e|es|ing)|plans?)\b/, /\b(?:pric(?:e|es|ing)|plans?|tiers?|cost)\b/],
+  [/\b(?:quotes?|testimonials?|reviews?)\b/, /\b(?:quotes?|testimonials?|reviews?|says)\b/],
+  [/\b(?:logos?|clients?)\b/, /\b(?:logos?|clients?|customers|partners?|marks|press)\b/],
+  [/\blink index\b/, /\b(?:links?|pages|guides?|resources|docs|destinations|categories|collections|ranges?|places|routes)\b/],
+];
+const subjectOk = (id, about) => { const name = id.replace(/-/g, ' '); return NAMED_SUBJECTS.every(([named, row]) => !named.test(name) || row.test(about)); };
 const PHOTOISH = /photo|video|film|footage|portrait|picture|image/i;
-const materialOk = (p, content) => !PHOTOISH.test(p.id + ' ' + p.name) || content.pictures;
+// (a name that says "without images" or "no images" asks for none)
+const materialOk = (p, content) => !PHOTOISH.test((p.id + ' ' + p.name).replace(/\b(?:without|no)[ -]images?\b/gi, '')) || content.pictures;
 // a pattern whose look turns things (a tilt, a fan, a turning disc, a tumble: its recipe says "dealt on lively and loud pages
 // only") is never dealt on a quiet page, where nothing turns (SKILL.md, Never; r10 Harborline: "alternating tilt")
 const livelyOnly = p => /dealt on lively and loud pages only/.test(p.recipe || '');
@@ -163,7 +181,7 @@ export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recen
     let dealt = null;
     // a finished kit section of any of the row's forms wins, the best form first (r10: 3 of 10 builders started from one)
     for (const f of forms) {
-      const fit = kits.filter(m => !m.id.startsWith('hero-') && kitForm(m) === f && !taken.has(m.id));
+      const fit = kits.filter(m => !m.id.startsWith('hero-') && kitForm(m) === f && !taken.has(m.id) && subjectOk(m.id, about));
       if (fit.length) { const m = draw(fit.map(x => [x, recent.includes(x.id) ? 0.3 : 1]), fit.length); dealt = { id: m.id, form: f, kit: m.file || ('assets/sections/' + m.id + '.html'), why: 'a finished kit section for ' + formName(f) + (m.summary ? ': ' + short(m.summary, 14) : '') }; break; }
     }
     // else a library pattern of the row's first two forms that have one, the second at half weight, so a row is not
@@ -175,7 +193,7 @@ export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recen
         if (found >= 2) break;
         const before = pool.length;
         for (const p of L.patterns.sections) {
-          if (!p.deal || taken.has(p.id) || p.form !== f || !materialOk(p, content) || (temper === 'quiet' && livelyOnly(p))) continue;
+          if (!p.deal || taken.has(p.id) || p.form !== f || !materialOk(p, content) || (temper === 'quiet' && livelyOnly(p)) || !subjectOk(p.id, about)) continue;
           const aff = affinity(p, kind); if (!aff) continue;
           pool.push([p, aff * (1 + Math.log2(1 + (p.sites || 1)) / 3) * (recent.includes(p.id) ? 0.25 : 1) * (found ? 0.5 : 1)]);
         }

@@ -270,4 +270,33 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
   assert.match(fs.readFileSync(path.join(root, 'scripts/moments.mjs'), 'utf8'), /m\.id === 'word-highlight'\) \{ rides\[m\.id\] = statement \? 'close' : 'statement'/);
   ok(`the dealable recipes keep the h2 to 8 words, a pinned step to one screen and their names free of tags, badges, outlines and turns; quiet pages get no turning pattern (lively took ${lively}); no move past four screens or with a bounce; word-highlight lights a paragraph`);
 }
+// weak fits (r10 Ostra: three news article cards on a shop's pieces) and kit sections (r10: 3 of 10 builders started from
+// one): a pattern whose name gives it a subject only on a row about it, a family bound to one content keeps its forms, an
+// annotated plate is a picture, and a kit section of any of a row's forms wins
+{
+  const pieces = { id: '#pieces', family: 'inventory', shows: 'sheets, pillowcases and throws with prices', text: 'sheets, pillowcases and throws with prices' };
+  const journal = { id: '#journal', family: 'event-list', shows: 'the latest news and articles from the studio', text: 'the latest news and articles from the studio' };
+  let news = 0;
+  for (let i = 0; i < 20; i++) {
+    const shop = dealLibrary({ kind: 'product', rows: [pieces], content: {}, rand: rng('pieces-' + i) });
+    assert.ok(!shop.sections.some((s) => /news|article|link-index/.test(s.id)), 'a shop\'s pieces were dealt ' + JSON.stringify(shop.sections.map((s) => s.id)));
+    if (dealLibrary({ kind: 'service', rows: [journal], content: { pictures: true }, rand: rng('journal-' + i) }).sections.some((s) => /news/.test(s.id))) news++;
+  }
+  assert.ok(news > 0, 'a journal row is never dealt a news pattern');
+  assert.deepEqual(rowForms({ family: 'pricing', shows: 'the three ways to work with us' }, { pictures: true }), ['pricing'], 'a pricing row took the forms of its words');
+  assert.deepEqual(rowForms({ family: 'faq', shows: 'questions about the work and the rooms' }, { pictures: true }), ['faq']);
+  assert.ok(!rowForms({ family: 'annotated-plate', shows: 'the camera with its parts named' }, { ui: true, pictures: true }).includes('product-view'), 'an annotated plate is no product UI view');
+  assert.ok(rowForms({ family: 'split', shows: 'the studio at work' }, { pictures: true }).includes('photo-story'), 'a split row still takes the forms of its words');
+  const manifest = JSON.parse(fs.readFileSync(path.join(root, 'assets/sections/manifest.json'), 'utf8'));
+  const kitList = Array.isArray(manifest) ? manifest : manifest.sections;
+  let kitsDealt = 0, deals = 0;
+  for (const kind of ['place', 'service', 'software']) for (let i = 0; i < 10; i++) {
+    const rows = ROWS[kind].map((t, j) => ({ id: 'r' + j, text: t, family: t.split(' |')[0], shows: t.split('shows ')[1] }));
+    const d = dealLibrary({ kind, rows, content: CONTENT[kind], rand: rng(kind + '-kits-' + i), manifest: kitList });
+    kitsDealt += d.sections.filter((s) => s.kit).length; deals++;
+    for (const s of d.sections.filter((x) => x.kit)) assert.ok(rowForms(rows.find((r) => r.id === s.row), CONTENT[kind]).includes(s.form), s.id + ' dealt on a row whose forms it does not fit');
+  }
+  assert.ok(kitsDealt / deals >= 2, 'kit sections per deal: ' + (kitsDealt / deals).toFixed(1));
+  ok(`no news, article or link-index pattern on a shop's pieces (a journal row takes one ${news} of 20 times); bound families keep their forms; ${(kitsDealt / deals).toFixed(1)} kit sections a deal on place, service and software`);
+}
 fs.rmSync(dir, { recursive: true, force: true });
