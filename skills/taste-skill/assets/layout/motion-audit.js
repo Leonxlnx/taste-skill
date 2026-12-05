@@ -4,6 +4,7 @@
   const entrance = new Map();
   const sections = new Map();
   const findings = new Map();
+  const fragments = new Map();
   const seen = new WeakSet();
   let loadedAt = Infinity;
   addEventListener('load', () => { loadedAt = performance.now(); }, { once:true });
@@ -41,8 +42,19 @@
     }
     const hovered = el.closest('a:hover, button:hover, summary:hover, [role="button"]:hover, .card:hover, .tile:hover');
     if (hovered && performance.now() - lastPointer < 500 && performance.now()-lastAction > 500) {
-      if (geometry && !el.closest('[aria-expanded="true"], [aria-expanded="true"] + .nav__menu') &&
-          !el.closest('.nav__menu, [role="tooltip"]')) warn('hover-shift', el, 'The control or its contents move on hover.');
+      // 2.5.4 (the motion contract): a hover may move a button, a card, a link or a picture a little (a lift, a
+      // small scale, an arrow); a tilt, a move over 8px or a scale over 1.06 is still told
+      if (geometry && !el.closest('[aria-expanded="true"], [aria-expanded="true"] + .nav__menu') && !el.closest('.nav__menu, [role="tooltip"]')) {
+        let far = false;
+        for (const f of frames) {
+          if (f.rotate && f.rotate !== 'none' && parseFloat(f.rotate)) far = true;
+          if (f.transform && f.transform !== 'none') try {
+            const m = new DOMMatrixReadOnly(f.transform), s = Math.hypot(m.m11, m.m12);
+            if (Math.hypot(m.m41, m.m42) > 8 || s > 1.06 || Math.abs(Math.atan2(m.m12, m.m11)) > 0.01 || !m.is2D) far = true;
+          } catch { /* a transform the matrix cannot read */ }
+        }
+        if (far) warn('hover-shift', el, 'The control or its contents tilt, or move over 8px or scale over 1.06, on hover.');
+      }
       return;
     }
     if (performance.now()-lastAction < 500 || el.closest('[data-ui], [data-m-loop], [role="dialog"], dialog')) return;
@@ -70,17 +82,19 @@
     if (!scrolled && !scrollY) {
       if (performance.now() - loadedAt > 3000) return;
       entrance.set(el, [Math.max(0,rect.left),Math.min(innerWidth,rect.right),Math.max(0,rect.top),Math.min(innerHeight,rect.bottom)]);
-      if (scaled || filter || clip) warn('entrance-heavy', el, 'Scale, filter or clipping changes on load.');
+      // 2.5.4 (the motion contract): the hero staggers in (the headline by line, the lead, the action, the picture by
+      // clip or scale); a blur or a travel over 32px is still told
+      if (blur || distance > 32) warn('entrance-heavy', el, blur ? 'A blur changes on load.' : 'The entrance travels '+Math.round(distance)+'px (16-32 is the contract).');
     } else {
       const section = el.closest('section, footer') || el.closest('main > *, article');
       if (!section) return;
       const group = sections.get(section) || new Set();
       group.add(el); sections.set(section, group);
-      if (group.size > 2) warn('reveal-heavy', section, group.size+' elements animate in this section on scroll.');
+      // 2.5.4 (the motion contract): every section reveals, its heading by line, its content in a stagger, its pictures
+      // by clip or scale; a heading cut into words or letters (over 6 parts), a travel over 32px or a blur is still told
       const heading = el.parentElement?.closest('h1,h2,h3,h4,h5,h6');
-      const photo = el.matches('img,picture,video') || el.querySelector('img,picture,video');
-      if (heading || distance > 16 || (photo && (scaled || clip || blur))) warn('reveal-heavy', el,
-        heading ? 'A heading fragment animates on scroll.' : distance > 16 ? 'Scroll travel is '+Math.round(distance)+'px.' : 'A photograph changes scale, blur or clip on scroll.');
+      if (heading) { const n = (fragments.get(heading) || 0) + 1; fragments.set(heading, n); if (n === 7) warn('reveal-heavy', heading, 'A heading reveals in more than 6 parts (words or letters): reveal it by line.'); }
+      if (distance > 32 || blur) warn('reveal-heavy', el, distance > 32 ? 'Scroll travel is '+Math.round(distance)+'px (16-32 is the contract).' : 'A blur changes on scroll.');
     }
   }
   for (const type of ['animationstart','transitionrun']) document.addEventListener(type, e => {
@@ -115,8 +129,10 @@
         bottom = Math.max(bottom,b[3]);
       }
     }
+    // 2.5.4: a staggered entrance of several parts is the contract; only a first screen that is all entrance (over 85%
+    // of it waits for its parts) is told
     const share = area/(innerWidth*innerHeight);
-    if (boxes.length > 2 || share > 1/3) warn('entrance-heavy', document.body, boxes.length+' entrance '+(boxes.length === 1 ? 'element covers ' : 'elements cover ')+Math.round(share*100)+'% of the first screen: '+[...entrance.keys()].slice(0,3).map(name).join(', ')+'.');
+    if (share > 0.85) warn('entrance-heavy', document.body, boxes.length+' entrance '+(boxes.length === 1 ? 'element covers ' : 'elements cover ')+Math.round(share*100)+'% of the first screen: '+[...entrance.keys()].slice(0,3).map(name).join(', ')+'.');
     return [...findings.values()];
   };
 })();

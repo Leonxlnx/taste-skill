@@ -234,7 +234,9 @@ try {
     const h = heroes.find(x => x.id === id);
     const authored = await ev("document.querySelector('main h1')?.innerText.trim() || ''");
     const lines = res.hero?.h1?.lines;
-    const limit = h && (W >= 1400 ? (authored.length <= twoLineChars ? 2 : Math.max(3,h.h1.lines[0])) : W <= 420 ? h.h1.lines[1] : null);
+    // 2.5.4 (the owner's rule): 2 lines at most at a desktop width, 3 on a phone, whatever the hero (heading-lines in
+    // consistency.mjs FAILs it on every page; here it stays the kit demo's FAIL and a page's WARN)
+    const limit = h && (W >= 700 ? 2 : W <= 420 ? Math.min(3, h.h1.lines[1]) : null);
     if (limit && lines > limit) res.findings.push({ sev:kitDemo ? 'FAIL' : 'WARN', rule:'hero-lines', where:'section.hero h1', detail:'“'+authored+'” wraps to '+lines+' lines at '+W+'px against a limit of '+limit+', so widen the headline column.' });
     if (!opt('no-stress')) {
       // an h1 set as lettering is the name itself (references/expressive.md): no test headline stands in for it

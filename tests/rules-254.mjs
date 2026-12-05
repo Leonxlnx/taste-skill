@@ -221,7 +221,7 @@ if (!variant || variant==='regressions') {
   const rules=layout.flatMap(row=>row.findings);
   assert.ok(!rules.some(f=>f.rule==='still-wrong' && f.where.includes('delay')),'native radio has a visible label');
   assert.ok(!rules.some(f=>f.rule==='placeholder'),'an honest data-placeholder note is readable');
-  const report=await run(path.join(skill,'scripts/consistency.mjs'),[file,'--quick','--widths','1440','--json','--profile',profile,'--out',path.join(tmp,'regressions')]);
+  const report=await run(path.join(skill,'scripts/consistency.mjs'),[file,'--quick','--widths','1440','--json','--no-rules','--no-motion','--profile',profile,'--out',path.join(tmp,'regressions')]);
   assert.ok(report.widths.every(w=>!w.errors?.length && w.screens>0));
   const fails=report.widths.flatMap(w=>w.findings).filter(f=>f.sev==='FAIL');
   for (const [rule,subject] of [['phone-number','ascending chart hours'],['placeholder','preview wording'],['heading-scale','single display price'],['same-action','triptych/nav action'],['button-styles','triptych button size'],['choice-lost','synchronised picker and linked tab']]) {
@@ -258,9 +258,11 @@ for (const bad of [false,true]) {
   for (const row of result) {
     const f = row.findings;
     test(!f.some(v => v.rule === "ground-flat"), "a page may use one ground throughout");
-    for (const id of ['section-air','empty-band','visual-caption','still-wrong','own-timer','hero-fold','own-count','pinned','brand-lookalike']) {
+    for (const id of ['section-air','empty-band','visual-caption','still-wrong','own-timer','hero-fold','own-count','brand-lookalike']) {
       test(f.some(v=>v.rule===id) === bad,row.size+' '+id+' '+(bad?'detected':'clear'));
     }
+    // 2.5.4 (the motion contract): a sticky part is a scroll moment; only a hold over 5 screens is told, as a WARN
+    test(!f.some(v=>v.rule==='pinned' && v.sev!=='WARN'),row.size+' a sticky part is never a pinned FAIL');
     test(f.some(v=>v.rule==='photo-set' && v.sev==='WARN'),row.size+' built subject makes the place photo count advisory');
     if (bad) test(f.some(v=>v.rule==='still-wrong' && /final value 48/.test(v.detail)) && f.some(v=>v.rule==='still-wrong' && v.where==='#observed') && f.some(v=>v.rule==='still-wrong' && /hidden/.test(v.detail)),row.size+' verifies the initial counter and hidden copy separately');
     else {
@@ -271,7 +273,7 @@ for (const bad of [false,true]) {
     }
   }
   if (!process.argv.includes('--layout-only')) {
-    const report = await run(path.join(skill,'scripts/consistency.mjs'),[file,'--quick','--widths','1440,390','--json','--profile',profile,'--out',path.join(tmp,bad?'broken-check':'good-check')]);
+    const report = await run(path.join(skill,'scripts/consistency.mjs'),[file,'--quick','--widths','1440,390','--json','--no-rules','--no-motion','--profile',profile,'--out',path.join(tmp,bad?'broken-check':'good-check')]);
     for (const w of report.widths) {
       test(!w.errors?.length,w.width+' consistency width completed');
       const hits=w.findings;
@@ -325,7 +327,7 @@ if (!variant || variant==='finish') {
       (i===0?'<h1 style="font:64px/1 sans-serif;width:'+(bad?'260px':'95%')+'">'+text+'</h1>'+link.repeat(bad?4:3)+row.repeat(bad?35:34):'')+
       (!bad||i===0?visual:'')+'</section>').join('');
     fs.writeFileSync(file,'<!doctype html><meta name="viewport" content="width=device-width"><style>:root{--p-accent:#0055ff}body{margin:0;background:white}h1{margin:0}main{max-width:1280px;margin:auto}section{box-sizing:border-box}'+(bad?'section:first-child{background:#0055ff}':'')+'</style><main>'+content+'</main>');
-    const report=await run(path.join(skill,'scripts/consistency.mjs'),[file,'--quick','--widths','1440,390','--json','--no-rhythm-expand','--no-sweep','--profile',profile,'--out',path.join(tmp,'still-'+bad)]);
+    const report=await run(path.join(skill,'scripts/consistency.mjs'),[file,'--quick','--widths','1440,390','--json','--no-rhythm-expand','--no-sweep','--no-rules','--no-motion','--profile',profile,'--out',path.join(tmp,'still-'+bad)]);
     for (const view of report.widths.filter(v=>[1440,390].includes(v.width))) {
       assert.deepEqual(view.errors,[]);
       for (const id of ['accent-wide','arrow-links',...(view.width===1440?['picture-sparse','headline-narrow','rule-heavy']:[])]) {
@@ -352,7 +354,7 @@ if (!variant || variant==='booking') {
     console.log('ok - '+r.size+' accepts the docked booking bar');
   }
   if (!process.argv.includes('--layout-only')) {
-    const report=await run(path.join(skill,'scripts/consistency.mjs'),[file,'--quick','--type','place','--widths','1440,390','--json','--profile',profile,'--out',path.join(tmp,'booking-check')]);
+    const report=await run(path.join(skill,'scripts/consistency.mjs'),[file,'--quick','--type','place','--widths','1440,390','--json','--no-rules','--no-motion','--profile',profile,'--out',path.join(tmp,'booking-check')]);
     assert.ok(report.widths[0].frame?.heroBook, 'detect the dealt booking form');
     for(const w of report.widths) {
       assert.ok(!w.findings.some(f=>f.sev==='FAIL' && f.check==='container-edges' && /hero__bg/.test(f.sel)), 'split picture and its image occupy their five columns');
@@ -421,7 +423,7 @@ if (!variant || variant==='headings') {
     assert.ok(!w.findings.some(f=>f.rule==='uneven-columns' && f.where.includes('faq-fixture')), 'FAQ introduction can be shorter than its answers');
     console.log('ok - '+w.size+' content and closing h2 hosts meet the moment contract');
   }
-  const report=await run(path.join(skill,'scripts/consistency.mjs'),[file,'--quick','--type','place','--widths','1440,390','--json','--profile',profile,'--out',path.join(tmp,'heading-check')]);
+  const report=await run(path.join(skill,'scripts/consistency.mjs'),[file,'--quick','--type','place','--widths','1440,390','--json','--no-rules','--no-motion','--profile',profile,'--out',path.join(tmp,'heading-check')]);
   for (const width of report.widths) {
     const hits = width.findings;
     assert.ok(hits.some(f => f.check === 'tab-wrap' && f.sel.includes('wrapped-tabs')));
@@ -459,17 +461,19 @@ if (!variant || variant === 'motion') {
   for (const treatment of ['heavy','still','loud']) {
     const bad = treatment === 'heavy', loud = treatment === 'loud';
     const file = path.join(tmp, 'motion-'+treatment+'.html');
-    const hover = bad ? 'button:hover svg { translate: 3px; }' : 'button:hover { background: #ddd; }';
+    // 2.5.4 (the motion contract): hover motion, a staggered entrance, a heading by line and a 16-32px rise are asked
+    // for; the heavy page tilts on hover, cuts its heading into words, travels 48px and blurs
+    const hover = bad ? 'button:hover svg { translate: 12px; rotate: 8deg; }' : 'button:hover { background: #ddd; }';
     const players = bad ? '<div data-part="demo-loop">Timer</div><div data-part="logo-row">Stockists</div><div data-part="feature-tabs">Views</div>' :
       '<div data-part="demo-loop">Timer</div><div data-part="feature-tabs" data-playback="manual">Views</div><div style="height:105vh"></div><div data-part="logo-row">Stockists</div>';
-    const frames = bad ? '<h2><span>Frame</span> <span>and</span> <span>glass</span></h2>' : '<h2>Frame and glass</h2>';
+    const frames = bad ? '<h2><span>Frames</span> <span>cut</span> <span>and</span> <span>glazed</span> <span>here</span> <span>in</span> <span>the</span> <span>shop</span></h2>' : '<h2>Frame and glass</h2>';
     fs.writeFileSync(file, `<!doctype html><html lang="en" class="m-enter" data-ready="1" data-temper="${loud?'loud':'quiet'}">
       <style>body{margin:0}section{min-height:100vh}button{padding:16px}button svg{width:12px;height:12px}
       ${hover} .hero p{display:inline-block} h2 span{display:inline-block}</style>
       <main><section class="hero" data-enter="${loud?'set-type':bad?'still':'rise'}"><div class="hero__copy" style="min-height:60vh"><h1>Frames</h1><p>Blue</p><p>Red</p>
       <button>Choose a frame <svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="3"/></svg></button></div></section>
       <section id="later" ${loud?'data-moment="lines-rise"':''}>${frames}<p>Local glass.</p>${players}</section></main>
-      ${!bad&&!loud?'<script type="module" src="assets/motion/motion.js"></script>':''}<script>const animate=el=>el.animate([{opacity:0,transform:'translateY(32px) scale(.9)'},{opacity:1,transform:'none'}],350);
+      ${!bad&&!loud?'<script type="module" src="assets/motion/motion.js"></script>':''}<script>const animate=el=>el.animate(${bad?"[{opacity:0,filter:'blur(8px)',transform:'translateY(48px) scale(.9)'},{opacity:1,filter:'none',transform:'none'}]":"[{opacity:0,transform:'translateY(32px) scale(.9)'},{opacity:1,transform:'none'}]"},350);
       ${bad||loud?"document.querySelectorAll('.hero h1,.hero p').forEach(animate);":''}
       ${bad||loud?"addEventListener('scroll',()=>document.querySelectorAll('#later h2 span,#later h2').forEach(animate),{once:true});":''}
       </script></html>`);
@@ -482,7 +486,8 @@ if (!variant || variant === 'motion') {
     assert.equal(lint.files[0].findings.some(f => f.id === 'hover-shift'),bad);
   }
   const css = path.join(tmp, 'authored-motion.css');
-  fs.writeFileSync(css, '@keyframes amplify { from { transform:scale(.8) translateY(32px) } to { transform:none } } .hero h1,.reveal h2 span { animation:amplify .3s } button:hover svg { translate:2px }');
+  // 2.5.4 (the motion contract): a 48px travel with a blur, a heading cut into words and a tilt on hover still WARN
+  fs.writeFileSync(css, '@keyframes amplify { from { transform:scale(.8) translateY(48px); filter:blur(6px) } to { transform:none; filter:none } } .hero h1,.reveal h2 .word { animation:amplify .3s } button:hover svg { rotate:8deg }');
   const staticFindings = async () => (await run(path.join(skill,'scripts/motion-lint.mjs'),[css,'--json'])).files[0].findings.map(f=>f.id);
   const heavy = await staticFindings();
   for (const id of ['entrance-heavy','reveal-heavy','hover-shift']) assert.ok(heavy.includes(id),id+' from authored CSS');

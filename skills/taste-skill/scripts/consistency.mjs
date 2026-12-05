@@ -273,6 +273,18 @@
 //              (section-tile) are gone; empty-area counts a section's padding as air up to a quarter of a screen a side
 //   visual     visual-empty also FAILs a picture that renders under 40px tall where its own ratio at its width would be
 //              120px or more (a .frame with no ratio and its photograph laid over it: 0px)
+//   added in 2.5.4 (the owner's rules, measured in their own tabs at the first width: scripts/rule-checks.mjs)
+//   rules      heading-lines (the h1 and section h2s on 2 lines at most at 1440, 1024 and 768, 3 at 390, counted from
+//              their line boxes), too-much-text (running words: a section 60, a paragraph 40, a lead 22, the hero 32,
+//              the page 650, 800 on software; product UI, forms, tables, menus, price lists, [data-list], FAQ answers
+//              and the footer left out), cramped (section padding read from boxes, 104px at 1440 and 64 at 390 unless
+//              .section--compact; heading block to content 40 and 28; cards in a row 20px apart; text 16px from a
+//              picture's or window's edge), picture-mix (photographs and drawn illustrations on one page), each FAIL;
+//              --rules-widths, --no-rules
+//   motion     motion-missing (FAIL, measured with motion allowed: 3 hero parts moving in the first 1.5 s, a reveal in
+//              80% of the content sections on a stepped scroll, two scroll-driven moments (a transform that follows the
+//              scroll there and back, or a held stage whose content changes), a hover transition on every button and
+//              card, and every part visible at the end under reduced motion); --no-motion
 // Then the first screen at 1280, 1152, 1024, 896 and 768 for cut text, spills, overflow and nav faults (--no-sweep
 // skips it). Chrome runs headless on the CPU (--disable-gpu --use-angle=swiftshader), one Chrome at a time, and never
 // lets a page hold more than 4 live WebGL contexts: past 4 it frees the oldest one far off screen, or refuses the new
@@ -300,6 +312,7 @@ import { inflateSync } from 'node:zlib';
 import { STOP, norm, words, stem, holds, holdsAny, headingSubjects, copyTerms, headingFindings, itemContext, closingActionMatches } from './heading-copy.mjs';
 import { areaInSource, suppliedStreet } from './place-address.mjs';
 import { storyProbe, storyFindings, findBeside } from './story-check.mjs';
+import { rulesMod, motionRuleMod } from './rule-checks.mjs';
 
 const motionAudit = readFileSync(new URL('../assets/layout/motion-audit.js', import.meta.url), 'utf8');
 const layoutRules = readFileSync(new URL('../assets/layout/layout-check.js', import.meta.url), 'utf8');
@@ -1267,7 +1280,8 @@ function effectFindings(ctx, K) {
     F.push(f);
   };
   if (ctx.first) for (const card of linked.filter(x => x.own)) {
-    F.push(put(ctx, {check:'scroll-linked', sev:'FAIL', id:0, sel:card.sel, text:'', msg:`The whole section or card moves ${card.devPx}px independently of scrolling.`, fix:'Keep the outer card stationary and move its contents.'}, card.doc));
+    // 2.5.4 (the motion contract: parallax and media scale are scroll moments on every page): a WARN, no longer a FAIL
+    F.push(put(ctx, {check:'scroll-linked', sev:'WARN', id:0, sel:card.sel, text:'', msg:`The whole section or card moves ${card.devPx}px independently of scrolling.`, fix:'Keep the outer card stationary and move its contents.'}, card.doc));
   }
   ctx.log(`kind ${kind} (${from})${tech ? ', technical subject' : ''}: webgl ${gl} (peak ${M.peak}), mounts ${fxMounts}, scenes ${noEffect ? scenesNo : scenes}, prints ${prints}, moments ${scrollMoments}, particles ${rate}/s, drifting ${linked.length}`);
   // on every kind: a [data-moment] counts as a moment only when moments.js mounted it (data-moment-mounted, its own
@@ -1298,11 +1312,13 @@ function effectFindings(ctx, K) {
     if (fxOver > 0 || scenesOver) add('parts', 'FAIL', `${page} has effect parts: ${[fxOver > 0 && `${fxMounts} data-fx${fxIds.length ? ` (${fxIds.slice(0, 3).join(', ')})` : ''}`, scenesOver && `${scenesOver} scene${scenesOver > 1 ? 's' : ''} that do${scenesOver > 1 ? '' : 'es'} not fit the kind (${(K.bigIds || []).join(', ') || 'data-scene'})`, prints && (sig.photoObjects.length ? `the photo print object${sig.photoObjects.length > 1 ? 's' : ''} ${sig.photoObjects.join(', ')}` : `${prints} data-print`)].filter(Boolean).join(', ')}${why}`, null, K.mount);
     // a dealt moment of this kind (photo-chapters, pinned-chapters, picture-develops in its film look, word-highlight on a
     // place, product or service) is the page's one or two moments; one off its kind, and a data-scroll-moment, are effects
-    const offKind = (K.moments || []).filter((m) => !momentFits(m, kind)), scrollTags = Math.max(0, momentsTag - (K.moments || []).length);
-    if (offKind.length || scrollTags) add('moment', 'FAIL', `${page} has ${[offKind.length && `${offKind.length} moment${offKind.length > 1 ? 's' : ''} dealt to other kinds only (${[...new Set(offKind.map((m) => m.id + (m.look ? ` look ${m.look}` : '')))].slice(0, 4).join(', ')})`, scrollTags && `${scrollTags} data-scroll-moment`].filter(Boolean).join(' and ')}${why}`, `deal the moment again for this kind (moments.mjs pick --page ${kind} --photo): photographs and type, no shader, liquid or pointer effect`, offKind.length ? { sel: offKind[0].sel, doc: null } : K.moment);
+    // 2.5.4 (the motion contract: two scroll-driven moments on every page): a data-scroll-moment of the page's own is no
+    // effect any more; a kit moment dealt to other kinds only still is
+    const offKind = (K.moments || []).filter((m) => !momentFits(m, kind));
+    if (offKind.length) add('moment', 'FAIL', `${page} has ${offKind.length} moment${offKind.length > 1 ? 's' : ''} dealt to other kinds only (${[...new Set(offKind.map((m) => m.id + (m.look ? ` look ${m.look}` : '')))].slice(0, 4).join(', ')})${why}`, `deal the moment again for this kind (moments.mjs pick --page ${kind} --photo): photographs and type, no shader, liquid or pointer effect`, offKind.length ? { sel: offKind[0].sel, doc: null } : K.moment);
     if (particles) add('particles', 'FAIL', `${page} draws particles: ${[sig.particleLibs.length && `particle code (${sig.particleLibs.slice(0, 3).join(', ')})`, rate >= 300 && `${rate} canvas 2D shapes a second`].filter(Boolean).join(', ')}${why}`, null, K.canvas);
-    const outside = linked.filter(x => !x.own);
-    if (outside.length) add('scroll', 'FAIL', page + ' has parts that drift with the scroll: ' + outside.map(x => x.sel).slice(0,3).join(', '), 'keep the outer section and card stationary', outside[0]);
+    // 2.5.4 (the motion contract): parts that drift with the scroll (parallax, a media scale) are scroll moments every
+    // kind of page takes; no FAIL here any more (WebGL, data-fx, scenes and particles above still are)
     if (sig.externalLibs.length) add('libs', 'WARN', `${page} loads effect libraries: ${sig.externalLibs.slice(0, 4).map((u) => u.replace(/^https?:\/\//, '').slice(0, 60)).join(', ')}; check each is wanted`, 'drop the effect library unless the page needs it for something that is not an effect');
   } else {
     const k = `a ${kind} page${kind === 'product' ? ' with a technical subject' : ''}`;
@@ -4430,7 +4446,7 @@ async function run(ctx) {
 
 // the checks kept as blocks of their own: each runs on the walked tab at every width it names (phase 'width') or opens
 // its own tab (phase 'pass'); --no-<id> skips one
-const MODULES = [visualMod, addressMod, rhythmMod, motionMod, areaMod, basicsMod, storyMod, choiceMod];
+const MODULES = [visualMod, addressMod, rhythmMod, motionMod, areaMod, basicsMod, storyMod, choiceMod, rulesMod, motionRuleMod];
 
 const OUT = opt('out', null);
 // the page's own file when a local page is checked (the story block reads the plan and the copy notes beside it)
@@ -10943,8 +10959,10 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
       }
     }
 
-    // held sections: stepped through from start to end (--quick: only told), each told once with its own picture
-    for (const H of held.slice(0, 8)) {
+    // held sections: stepped through from start to end (--quick: only told), each told once with its own picture.
+    // 2.5.4 (the motion contract: pinned steps, sticky stacks and horizontal pans are scroll moments on every page): a
+    // hold of 4 screens or less is not told; a longer one is a WARN, never a FAIL
+    for (const H of held.filter((x) => x.screens > 4).slice(0, 8)) {
       let r = null;
       if (!quick) r = await safe('hold', () => tab.eval(`window.__cc.holdPass(${H.i})`, 600000));
       else { await tab.eval(`window.__cc.scrollTo(${Math.round((H.y0 + H.y1) / 2)})`); await sleep(800); }
@@ -10952,22 +10970,16 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
       shots.push(await tab.shot()); const at = shots.length - 1;
       const span = `held on screen for ${H.screens} screen${H.screens === 1 ? '' : 's'} of scroll (${H.how})`;
       if (r && r.parts) {
-        F.push({ check: 'scroll-linked', sev: 'FAIL', id: H.id, sel: H.sel, text: H.text, stop: at, rects: [...r.outer.map((o) => o.rect), Object.assign({}, rect, { ref: true })],
-          msg: `${span}, and ${r.parts} part${r.parts > 1 ? 's' : ''} inside change as the page scrolls through it (${r.kinds.join(', ')})${r.backs ? '' : ', each once'}: ${r.outer.map((o) => o.sel.split(' > ').pop()).slice(0, 4).join(', ')}${r.outer.length > 4 ? ', ...' : ''}` });
-      } else F.push({ check: 'pinned', sev: H.wide ? 'FAIL' : 'WARN', id: H.id, sel: H.sel, text: H.text, stop: at, rects: rect ? [rect] : [], msg: `${span} while the page moves on${H.wide ? '' : ' (a narrow sticky column)'}` });
+        F.push({ check: 'scroll-linked', sev: 'WARN', id: H.id, sel: H.sel, text: H.text, stop: at, rects: [...r.outer.map((o) => o.rect), Object.assign({}, rect, { ref: true })],
+          msg: `${span}, and ${r.parts} part${r.parts > 1 ? 's' : ''} inside change as the page scrolls through it (${r.kinds.join(', ')})${r.backs ? '' : ', each once'}: ${r.outer.map((o) => o.sel.split(' > ').pop()).slice(0, 4).join(', ')}${r.outer.length > 4 ? ', ...' : ''}; over 4 screens is a long hold` });
+      } else F.push({ check: 'pinned', sev: 'WARN', id: H.id, sel: H.sel, text: H.text, stop: at, rects: rect ? [rect] : [], msg: `${span} while the page moves on${H.wide ? '' : ' (a narrow sticky column)'}; over 4 screens is a long hold` });
     }
-    // CSS scroll timelines not found by stepping (with --quick, all of them)
-    for (const t of (await safe('timelines', () => tab.eval('window.__cc.scrollTimelines()'))) || []) {
-      F.push(Object.assign({ check: 'scroll-linked', sev: t.big || t.stage ? 'FAIL' : 'WARN', id: t.id, sel: t.sel, text: t.text, msg: `moves with the scroll on a CSS scroll timeline (animation-timeline: ${t.kind})` }, place(t.doc)));
-    }
-    // what animated in when it was first scrolled to
+    // CSS scroll timelines: 2.5.4 (the motion contract: a scrub, a parallax or a media scale on a scroll() or view()
+    // timeline is a scroll moment) no longer told
+    // what animated in when it was first scrolled to: 2.5.4 (the motion contract: every content section reveals, its
+    // content in a stagger) no longer told as reveal-heavy; motion-audit.js still tells a travel over 32px, a blur or a
+    // heading cut into words
     const revealed = [];
-    if (!quick) for (const r of (await safe('reveal', () => tab.eval('window.__cc.revealList()'))) || []) {
-      if (r.n <= 2 || r.loudEntrance) continue;
-      const p = place(r.docs[0]); revealed.push(r.id);
-      if (p.stop != null) for (const d of r.docs.slice(1)) { const top = d.top - stopY[p.stop]; if (top < vh && top + d.height > 0) p.rects.push({ left: d.left, top, width: d.width, height: d.height }); }
-      F.push(Object.assign({ check: 'reveal-heavy', sev: 'WARN', id: r.id, sel: r.sel, text: r.text, msg: `${r.n > 1 ? `${r.n} parts of this section animate` : 'animates'} in when scrolled into view (${r.how})${r.n > 1 ? `: ${r.sels.join(', ')}${r.n > 5 ? ', ...' : ''}` : ''}` }, p));
-    }
     // feature sections without a visual
     TM('seams+lint+held');
     const NV = (await safe('no-visual', () => tab.eval(`window.__cc.noVisual(${JSON.stringify(TYPE)})`, 300000))) || { nv: [], holes: [] };
@@ -11313,8 +11325,10 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
         // (what the hover changed: a card already turned or scaled at rest is tilt's or the layout's)
         if (xa && xr && b) {
           const lift = xr.ty - xa.ty, grow = xa.s / (xr.s || 1), zoom = xa.pic / (xr.pic || 1);
-          const why = (!xa.flat && xr.flat) ? 'turns in 3D (a tilt)' : Math.abs(xa.deg - xr.deg) >= 0.5 ? `rotates ${Math.round((xa.deg - xr.deg) * 10) / 10}deg (a tilt)` : Math.abs(lift) > .5 ? `lifts ${Math.round(lift)}px` : Math.abs(grow-1) > .001 ? `grows to ${grow.toFixed(3)}x` : Math.abs(zoom-1) > .001 ? `zooms its picture to ${zoom.toFixed(3)}x` : '';
-          if (why) { shots.push(shot); moved.push(c.id); F.push({ check: 'hover-shift', sev: 'WARN', id: c.id, sel: c.sel, text: c.text, stop: shots.length - 1, rects: [b.r], msg: `on hover the card ${why}. Keep the frame and its picture stationary.` }); }
+          // 2.5.4 (the motion contract: hover motion on cards and pictures): a lift up to 8px, a growth up to 1.04x and a
+          // picture zoom up to 1.12x pass; a tilt or more than that is still told
+          const why = (!xa.flat && xr.flat) ? 'turns in 3D (a tilt)' : Math.abs(xa.deg - xr.deg) >= 0.5 ? `rotates ${Math.round((xa.deg - xr.deg) * 10) / 10}deg (a tilt)` : Math.abs(lift) > 8 ? `lifts ${Math.round(lift)}px` : Math.abs(grow-1) > .04 ? `grows to ${grow.toFixed(3)}x` : Math.abs(zoom-1) > .12 ? `zooms its picture to ${zoom.toFixed(3)}x` : '';
+          if (why) { shots.push(shot); moved.push(c.id); F.push({ check: 'hover-shift', sev: 'WARN', id: c.id, sel: c.sel, text: c.text, stop: shots.length - 1, rects: [b.r], msg: `on hover the card ${why}. Keep it to a lift of 8px, a growth of 1.04x or a picture zoom of 1.12x, no tilt.` }); }
         }
         await tab.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 1, y: Math.round(vh - 2) }).catch(() => {});
         if (!b) continue;

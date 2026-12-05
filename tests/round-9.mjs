@@ -26,7 +26,7 @@ if (browser) fs.symlinkSync(path.join(SKILL, 'assets'), path.join(TMP, 'assets')
 async function consistency(name, html, args = []) {
   const file = path.join(TMP, name + '.html');
   fs.writeFileSync(file, html);
-  const r = await runCheck([path.join(SKILL, 'scripts/consistency.mjs'), file, '--quick', '--widths', '1440', '--json', '--no-sweep', '--profile', profile, '--out', path.join(TMP, name), ...args], TMP, 420000);
+  const r = await runCheck([path.join(SKILL, 'scripts/consistency.mjs'), file, '--quick', '--widths', '1440', '--json', '--no-sweep', '--profile', profile, '--out', path.join(TMP, name), '--no-rules', '--no-motion', ...args], TMP, 420000);
   if (r.timedOut || ![0, 1].includes(r.status)) throw new Error(name + ': ' + (r.error || r.stderr));
   const rep = JSON.parse(r.stdout.slice(r.stdout.indexOf('{')));
   const f = rep.widths.flatMap((w) => w.findings);
