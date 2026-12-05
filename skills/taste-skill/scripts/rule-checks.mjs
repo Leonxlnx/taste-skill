@@ -304,10 +304,12 @@ export const rulesMod = {
   checks: [
     { id: 'heading-lines', sev: 'FAIL', what: 'the h1 or a section h2 on more than 2 rendered lines at 1440, 1024 or 768, or more than 3 at 390' },
     { id: 'too-much-text', sev: 'FAIL', what: 'running words over budget: a section 60, a paragraph 40, a lead 22, the hero 32, the page 650 (800 on a software page)' },
+    { id: 'cramped', sev: 'FAIL', what: 'a content section padded under 104px (64 at 390), a heading block under 40px (28) from its content, cards in a row under 20px apart, text under 16px from a picture or window edge' },
   ],
   fixes: {
     'heading-lines': 'cut the heading to the words named, or widen its box (a dealt width that forces a third line is the kit\'s: say so in the report)',
     'too-much-text': 'cut the paragraph named first; product UI, forms, tables, menus, price lists ([data-list]) and FAQ answers are not counted',
+    'cramped': 'give the section the kit padding (128px at 1440, 80px at 390; .section--compact only for a strip), 56px from the heading block to the content, 24px between cards, 16px or more between text and a picture\'s edge',
   },
   summary: [
     '  rules      heading-lines (the h1 and section h2s: 2 lines at most at 1440, 1024 and 768, 3 at 390, counted from line boxes),',
@@ -348,6 +350,23 @@ export const rulesMod = {
               const worst = [...T.sections].sort((a, b) => b.count - a.count).slice(0, 2).map((s) => `${s.sel} (${s.count})`).join(', ');
               F.push({ check: 'too-much-text', sev: 'FAIL', id: 0, sel: '(the page)', text: '', msg: `the page holds ${T.total} running words (${cap} at most on a ${ctx.type === 'software' ? 'software' : 'place, product or service'} page)`, fix: `cut the longest sections first: ${worst}` });
             }
+          }
+        }
+        if (desk || phone) {
+          const C = await ctx.safe('cramped', () => tab.eval(`window.__rl.cramped(${phone})`));
+          if (C) {
+            const pad = phone ? 64 : 104, head = phone ? 28 : 40, G = [];
+            for (const s of C.pads) {
+              // on one ground with its neighbour the air between the two contents counts whole: two paddings' worth
+              const topLow = s.top < pad && !(s.shared != null && s.shared >= pad * 2), botLow = s.bottom < pad && !(s.sharedNext != null && s.sharedNext >= pad * 2);
+              const low = [topLow ? `top ${s.top}px` : '', botLow ? `bottom ${s.bottom}px` : ''].filter(Boolean);
+              const air = [topLow && s.shared != null ? `${s.shared}px above` : '', botLow && s.sharedNext != null ? `${s.sharedNext}px below` : ''].filter(Boolean);
+              if (low.length) G.push({ check: 'cramped', sev: 'FAIL', id: 0, sel: s.sel, text: '', key: 'pad', w, msg: `${s.sel} is padded ${low.join(' and ')} from its content at ${w}px (${pad} at least${air.length ? `; on one ground with its neighbours: ${air.join(' and ')} between the contents, ${pad * 2} at least` : ''})`, fix: 'keep the kit padding (128px at 1440, 80px at 390); a strip meant to be tight carries .section--compact' });
+            }
+            for (const s of C.heads) if (s.gap < head) G.push({ check: 'cramped', sev: 'FAIL', id: 0, sel: s.sel, text: '', key: 'head', w, msg: `in ${s.sel} the heading block sits ${s.gap}px above ${s.next} at ${w}px (${head} at least)`, fix: 'put 56px (40 on a phone) between the heading block and the content (--head-gap)' });
+            for (const s of C.gaps) if (s.gap < 20) G.push({ check: 'cramped', sev: 'FAIL', id: 0, sel: s.sel, text: '', key: 'gap', w, msg: `cards in one row of ${s.sel} stand ${s.gap}px apart at ${w}px (${s.a} and ${s.b}; 20 at least)`, fix: 'a card gap of 24px or more (--card-gap)' });
+            for (const s of C.edges) G.push({ check: 'cramped', sev: 'FAIL', id: 0, sel: s.sel, text: '', key: 'edge', w, msg: `${s.text} sits ${s.d}px from the edge of ${s.pic} at ${w}px (16 at least)`, fix: s.inside ? 'give the words 24px or more inside the picture or window' : 'move the words 24px or more off the picture or window' });
+            F.push(...G);
           }
         }
       } finally { await tab.close(); }
