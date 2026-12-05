@@ -7,7 +7,7 @@ Use the kit's fonts, palette, spacing, radius and button families throughout. Us
 - `*{box-sizing:border-box}`, `html,body{margin:0}` and `<meta name="viewport" content="width=device-width,
   initial-scale=1, viewport-fit=cover">` (without the reset the hero ends at 908 and `.wrap` at x 88).
 - Spacing scale 4, 8, 12, 16, 24, 32, 48, 64, 96, 128 (`--s-1` to `--s-10`) for every margin, gap
-  and padding you write. Heading to content 48px (32 on a phone); cards 24px apart (12).
+  and padding you write. Heading to content 56px (40 on a phone); cards 24px apart (16).
 - Let each section grow with its content. Keep cards aligned within a row.
 - The skip link is the first child of the header's `.wrap`, as `starter.html` has it:
   `<a class="skip-link" href="#top">Skip to content</a>` (`main id="top"`), in the page's language.
@@ -24,9 +24,9 @@ On `:root`, used everywhere (desktop / under 640px):
 | Token | Value | Use |
 |---|---|---|
 | `--nav` | 72 / 56 | the fixed header |
-| `--air-side` | 96 / 80 tablet / 72 phone | base for `--padt` and `--padb` at a ground change and after the hero |
-| `--air-same` | 144 / 128 tablet / 120 phone | total gap on one ground |
-| `--air-thin` | 64 / 56 tablet / 48 phone | padding per side of `.section--thin` |
+| `--air-side` | 128 / 104 tablet / 80 phone | `--padt` and `--padb` of every section, after the hero too (open 160, compact 112 at 1440) |
+| `--air-same` | 256 / 208 tablet / 160 phone | total gap on one ground: never shortened |
+| `--air-thin` | 112 / 96 tablet / 80 phone | padding per side of `.section--thin` |
 | `--gut` | 80 / 24 | the `.wrap`'s side margin: 1280 wide at 1440 |
 | `--hgap` | 48 / 40 (place 40 / 24) | the local hero gap, subject to `--hero-clearance` (122 / 74px) for the opening copy |
 | `--hpadb` | 64 / 24 | the hero's bottom padding (plus `--bar`) |
@@ -38,7 +38,7 @@ These air values are at regular density. The PLAN sets `data-density` on `html`.
 
 ## Type
 
-Use the dealt pairing. At 1440/390 the headline is 64/36px, the section heading 40/28px, the small heading and item title 20/18px at 500, and the lead 18/16px. Body text is 16px. Keep supporting paragraphs in secondary ink at 7–10:1 against their ground. Headings, prices and other decision terms take full ink. Every text role needs at least 4.5:1.
+Use the dealt pairing. At 1440/390 the headline is 84/40px (dealt 72 to 104 at 1440), the section heading 56/32px, the small heading and item title 20/18px at 500, and the lead 20/18px, never the body size. Body text is 16px. Keep supporting paragraphs in secondary ink at 7–10:1 against their ground. Headings, prices and other decision terms take full ink. Every text role needs at least 4.5:1.
 
 - The hero has one quieter level of small text at most (one supplied offer term by its action, or an optional dated service notice).
 - Highlight by contrast, never by colour: no marker highlights or coloured bars behind words; colour
@@ -230,4 +230,4 @@ Every page's `<head>` holds, as `starter.html` has it:
 
 ## Motion
 
-Keep the page still by default. Follow the PLAN’s entrance and reveals lines. Use colour on hover, .98 on press and a visible focus ring. Timing and frame helpers are in `motion.md`.
+Every page moves (house rule 5): the PLAN’s entrance, a reveal in every section and two scroll-driven moments. Buttons, cards, links and pictures answer hover with motion; .98 on press and a visible focus ring. Timing and frame helpers are in `motion.md`.

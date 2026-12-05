@@ -15,7 +15,7 @@ Motion: `assets/ui/ui.js`. Objects instead of photographs: `assets/ui/_lab/objec
    thing in the card: x.ai puts a daylight painting behind its dark UI.
 3. The UI on it is a real product at true size, cut by the panel's edge: a glimpse of something
    bigger, not a toy floating in the middle.
-4. One thing moves inside a panel per tech card group. A linked card changes border, ground or title underline on hover (`motion.md`).
+4. One thing moves inside a panel per tech card group. A linked card lifts 2 to 4px and its picture eases in on hover, with its border or ground (`motion.md`).
 5. Everything lines up: panel edge with text edge, radii nested, titles level across a row.
 
 ## The card

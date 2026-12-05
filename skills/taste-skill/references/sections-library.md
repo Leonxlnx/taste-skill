@@ -8,8 +8,8 @@ Read `compose.md` before the first page. Look up a recipe here when it fits the 
 
 ## What every recipe assumes
 
-- **Frame.** `system.css` at 1440: `.wrap` 1280 at x 80, gutter 24, h1 64,
-  h2 40; at 390: 342 at x 24. Every section is as tall as its content, its h2 first, `--padt` over
+- **Frame.** `system.css` at 1440: `.wrap` 1280 at x 80, gutter 24, h1 84,
+  h2 56; at 390: 342 at x 24. Every section is as tall as its content, its h2 first, `--padt` over
   it and `--padb` under its last block (`layout-v4.md` section 2); the "At 1440" sizes below are what
   the content takes, never a screen to fill. Never add a number the system lacks; a missing value
   becomes a token.
@@ -411,8 +411,8 @@ feature name and one grey line.
 every load your customers send, quote it and book a truck from one screen."; names "Imports orders"
 / "From email or a CSV file".
 
-**Motion.** One loop per chapter; in a series only every other chapter loops. Nothing revealed or
-scrubbed by scroll.
+**Motion.** One loop per chapter; in a series only every other chapter loops. Each chapter's
+heading and frame reveal on scroll like every section (house rule 5); the loops never scrub.
 
 **Mistakes.** Fragments half-transparent or tilted; the action covering the main screen's only
 readable rows; repeats that change the template.
@@ -510,7 +510,7 @@ between the cards.
 your receipts" / "Drop in PDFs or phone photos."; "Check the matches" / "You confirm the few it is
 unsure about."
 
-**Motion.** Tech: the first card loops; the others hold still. Never chained or staggered.
+**Motion.** Tech: the first card loops; the others hold still, and loops never chain. The cards reveal with a stagger like every section's content (house rule 5).
 
 **Mistakes.** Arrows or stair-stepped cards; huge display numerals; panels of different heights.
 

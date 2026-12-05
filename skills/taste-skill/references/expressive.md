@@ -53,7 +53,7 @@ paper`. No source, no move. One world runs through the page; the buy button and 
 
 A loud game can place one short label above a heading, set in the display face and drawn as a tag from that world (`data-sticker="tag" data-world-tag`). Name the source in the plan. Quiet and lively pages leave it out.
 
-Lively pages use the same still, fade and rise hero deck as quiet pages. Loud pages may add set-type, line-blocks or one line rise. At every temper, keep controls and icons in place on hover. Change colour or underline and reserve the small press for activation.
+At every temper the hero enters with a stagger, the headline by line (house rule 5); loud pages may add set-type or line-blocks. At every temper buttons, cards, links and pictures answer hover with motion, icons stay in place, and the small press is for activation.
 
 ## A scene the player can try
 

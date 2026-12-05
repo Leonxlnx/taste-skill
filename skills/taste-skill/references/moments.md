@@ -1,6 +1,6 @@
 # Moments
 
-A quiet page gets no moment by default. Pass `--motion ask` when the brief requests motion. A lively or loud page can also draw one moment, when its content fits.
+Every page takes at least two scroll-driven moments that suit its content (house rule 5), quiet pages too; the plan deals them from the library moves. Pass `--motion ask` when the brief asks for more.
 
 ```sh
 node <skill>/scripts/moments.mjs pick --page service --motion ask --sections 7 --carry photos,steps --history .taste-skill/history.json
@@ -17,7 +17,7 @@ node <skill>/scripts/moments.mjs pick --page service --motion ask --sections 7 -
 | `closing-lift` | The close | A closing photograph, line and action. Light text needs a calm, dark lower third. Use a solid reading band if the crop is bright. |
 | `word-highlight` | An existing h2 or closing heading | `--carry words` and a statement of 12–40 words. Mark the heading itself or its text with `.mo-wh__text`. |
 
-A loud page may use `lines-rise` on one heading. Use `liquid-hover` for a game or creative tool whose picture is the product.
+Headings reveal by line on every page (house rule 5); a loud page may give one heading the larger `lines-rise`. Use `liquid-hover` for a game or creative tool whose picture is the product.
 
 By name in the brief only: `giant-type-pass`, `letters-assemble`, `iris-opens`, `line-carries-colour`, `liquid-type`, `cursor-spotlight`, `counter-rolls`, `headline-arrives`.
 

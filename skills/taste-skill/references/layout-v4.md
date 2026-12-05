@@ -17,11 +17,11 @@ The kit sets three distances. These are CSS pixels at regular density.
 
 | Boundary | Desktop | Tablet | Phone |
 |---|---:|---:|---:|
-| Across a ground change and after the hero | 96 each side | 80 each side | 72 each side |
-| Between content on the same ground | 144 total | 128 total | 120 total |
-| Thin section padding | 64 each side | 56 each side | 48 each side |
+| Section padding, any ground, after the hero too | 128 each side | 104 each side | 80 each side |
+| Between content on the same ground | 256 total (never shortened) | 208 total | 160 total |
+| Thin section padding | 112 each side | 96 each side | 80 each side |
 
-`--padt` and `--padb` use `--air-side`. Between sections of the same ground the kit shortens the next top padding to reach `--air-same`. `.section--thin` uses `--air-thin` on both sides. Set the dealt `data-density` on `html`. Open multiplies air by 1.15, regular by 1 and compact by 0.85. Leave the arithmetic to the kit.
+`--padt` and `--padb` use `--air-side`. Sections on the same ground keep their full padding. `.section--thin` uses `--air-thin` on both sides. Set the dealt `data-density` on `html`. At 1440, open sets the section padding to 160, regular to 128 and compact to 112; never under 80 on a phone. Leave the arithmetic to the kit.
 
 ## 2. Sections as tall as their content
 
@@ -33,12 +33,12 @@ A content-led hero may end before the fold. The rest of the page grows to fit th
 
 On a place page, or a product or service page with four or more photographs, put a photograph against a screen edge after the hero with full bleed, edge-split, colour-half or near. Break up three consecutive sections whose photographs all sit inside the wrap.
 
-- Use one in-flow `.wrap` per section. The h2 comes first, with 16px to its lead. Heading block to content is `--head-gap`, 48px at 1440 and 32px on a phone. Grid gaps are 24px, 12px on a phone.
+- Use one in-flow `.wrap` per section. The h2 comes first, with 20 to 24px to its lead. Heading block to content is `--head-gap`, 56px at 1440 and 40px on a phone. Grid and card gaps are 24px at least, 16px on a phone.
 - On desktop a kit split fills the taller column up to a 2:3 portrait crop. Keep the focal point visible when it crops. Tiles keep `--tile-ratio`, panels `--p-h`. At phone width the stacked picture takes its own ratio.
 - Merge short quotes, logo rows and a few words of statement with their subject. For the page's one main claim that can stand alone, use `.section--thin`.
-- Follow the dealt ground map. A new question can start on the same ground. Use `.section--compact` for a short continuation (48px desktop and 32px phone). Separate ordinary list rows with space. A tinted box behind the heading cannot replace the section ground.
+- Follow the dealt ground map. A new question can start on the same ground. Use `.section--compact` for a short continuation (112px desktop and 80px phone). Separate ordinary list rows with space. A tinted box behind the heading cannot replace the section ground.
 - Put the closing action and its ground in the last section of main. Follow it with the name, links and legal line in the footer.
-- A composed section can hold one sticky element when the section is at most 2.5 screens tall (`compose.md`). Keep normal scrolling. For pinned-chapters and photo-chapters only a small visual column sticks. The text stays in flow and phones pair each step with its picture. A one-sentence scene gets at most one screen in total (`moments.md`, `scenes.md`).
+- A section may pin as one of the page's scroll-driven moments (house rule 5): a pin with steps, a sticky stack, a horizontal pan or a scrubbed picture, at most one screen of held scroll per step, normal scrolling around it, everything in place under reduced motion and without script. The text stays in flow and phones pair each step with its picture. A one-sentence scene gets at most one screen in total (`moments.md`, `scenes.md`).
 
 ## 3. The hero
 
@@ -95,7 +95,7 @@ dealt only without a strong photograph.
 | `film` | a cinema frame on the lines holding the poster, h1 white on a calm part, the play disc at its foot | the frame, then the words | plays on a click |
 | `statement` | A brief statement with its lead and action | One reading group | none |
 | `triptych` | Three separate subjects in the exhibit, one action beneath the lead | Copy and button before the exhibit | Pause inside moving media |
-| `centred` | centred 64px h1, lead and main action above one complete product window on a wrap-wide matte | the window less its list column | the window's story (tech) |
+| `centred` | centred 84px h1, lead and main action above one complete product window on a wrap-wide matte | the window less its list column | the window's story (tech) |
 
 Keep one h1 within the hero's `maxChars` (`heroes.json`). Protect the action and the subject at the phone crop. Follow `photos.md` for type over pictures and `copy.md` for fact lines.
 
@@ -111,11 +111,11 @@ Follow the PLAN’s hero entrance. A still deal shows the whole hero immediately
 |---|---|---|
 | `band` | the photograph under the header down to the words, which end 64px above the fold (h1 on columns 1–8, the line and the button from the split line); nothing on the photograph | the photograph, then the words (as below) |
 | `bleed` | the photograph over the whole screen; the h1, the line and the button on a solid panel of the page ground (68% wide, 48px inside) in its lower left corner, `data-corner="end"` for the right one when the calm side is right | the photograph, then the words on the ground |
-| `foot` | Full-screen photograph, h1 at 56–64px, one line and action starting at x80 and ending about 72px above the fold. Use a calm lower left with 4.5:1 text contrast, or fall back to bleed. The bottom scrim reaches 35% across the lowest 40%. | Same composition with a 36–40px h1. Check contrast on this crop too. |
+| `foot` | Full-screen photograph, h1 at 72–84px, one line and action starting at x80 and ending about 72px above the fold. Use a calm lower left with 4.5:1 text contrast, or fall back to bleed. The bottom scrim reaches 35% across the lowest 40%. | Same composition with a 36–40px h1. Check contrast on this crop too. |
 | `split` | the words on seven columns (title, lead and action grouped at the top, with 24px and 32px gaps), the photograph on five, from 120px under the header to the hero's foot | as band |
 | `name` | band, with the name or the street set large across the `.wrap` first in `.hero__text` (`<p class="hero__name">Henderson Street</p>`, up to 160px): the page's one type moment | the name at 44 to 72px |
 
-- At 1440 the photograph fills what the words leave. The place h1 uses the pairing’s display size, 64px at 1440 and 36px at 390. Longer titles take the smaller size. Keep it to two lines at 1440 and three on the phone, with the sub-line and one main action. Leave room for the booking bar when dealt.
+- At 1440 the photograph fills what the words leave. The place h1 uses the pairing’s display size, 84px at 1440 and 40px at 390. Longer titles take the smaller size. Keep it to two lines at 1440 and three on the phone, with the sub-line and one main action. Leave room for the booking bar when dealt.
 - A shop or bookshop may take a letterbox inside the column instead: 1280 x 538, 24px under the
   header (`--photo: 528px`).
 - On tablet and phone, stack the copy and controls. Use the phone crop and the kit's fluid display size. At 390 show one link to the full booking form at the close. A service enquiry uses one enquiry action.
@@ -168,7 +168,7 @@ On a phone, a product or hardware split with offer facts keeps its lead, action 
   one thing, the nav mark's initial tile (`.mark--initial`); a static face (Instrument Serif) sets
   that tile in `var(--display-weight)`. Never 700 or 800 (the letters moment's own 700 aside). No
   light weight under 20px.
-- **Quiet sizes at 1440 and 390.** H1 64/36, H2 40/28, H3 and item titles 20/18 at weight 500, lead 18/16, body 16, nav 14 and buttons 15. H2 tracking is −0.008em, H3 tracking zero. Set the headline across at least 54% of the wrap. A title of 45 characters or fewer fits two desktop lines (`heroes.json` twoLineChars): every hero at this size (split, product, film, centred) takes 45 as its maxChars; a hero set larger caps lower, as the deal prints. Use up to 80px for at most 20 characters or 48px for long titles. Leave 120px below the nav at desktop and 72px on phone, or centre the copy against its picture.
+- **Quiet sizes at 1440 and 390.** H1 84/40 (dealt 72 to 104 at 1440), H2 56/32, H3 and item titles 20/18 at weight 500, lead 20/18 (never the body size), body 16, nav 14 and buttons 15. H2 tracking is −0.008em, H3 tracking zero. Set the headline across at least 54% of the wrap. A title of 45 characters or fewer fits two desktop lines (`heroes.json` twoLineChars): every hero at this size (split, product, film, centred) takes 45 as its maxChars; a hero set larger caps lower, as the deal prints. Use up to 80px for at most 20 characters or 48px for long titles. Leave 120px below the nav at desktop and 72px on phone, or centre the copy against its picture.
 - Display text of 40px or more outside a grid item counts as a heading; a statement set at h2 size
   is a fault. A dealt large footer wordmark may be larger.
 
