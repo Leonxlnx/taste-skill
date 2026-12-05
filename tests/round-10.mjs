@@ -140,6 +140,26 @@ if (want('relaxed')) {
   ok('motion-lint: hover motion, a 24px rise, a heading by line, a picture by clip or scale and a 60-90ms stagger pass; a tilt, 120px of travel, a blur and a 400ms stagger still WARN');
 }
 
+// ---------------------------------------------------------------- the r10 builders' notes on the deal (fix-16a)
+// start.mjs plan in a fresh folder: the printed PLAN and plan.json
+const planRun = (args, dir = fs.mkdtempSync(path.join(TMP, 'plan-'))) => {
+  fs.mkdirSync(path.join(dir, '.taste-skill'), { recursive: true });
+  const r = node([path.join(SKILL, 'scripts/start.mjs'), 'plan', '--no-recent', ...args], dir);
+  assert.equal(r.status, 0, args.join(' ') + ': ' + (r.error || r.stderr));
+  return { out: r.stdout, p: JSON.parse(fs.readFileSync(path.join(dir, '.taste-skill/plan.json'), 'utf8')), dir };
+};
+if (want('letter')) {
+  // the signed letter only for a brief that names someone to sign it (r10 Lumen and Studio Vale: dealt with no one)
+  const nobody = 'Studio Vale designs interiors for canal houses in Amsterdam.';
+  const named = 'Studio Vale designs interiors for canal houses in Amsterdam, run by Ines Vale and two architects.';
+  const stories = (brief) => Array.from({ length: 12 }, (_, i) => planRun(['--page', 'service', '--carry', 'words', '--action', 'contact', '--brief', brief, '--seed', 'letter-' + i, '--no-record']).p.story);
+  const without = stories(nobody), withName = stories(named);
+  assert.ok(!without.includes('letter'), 'a brief that names no one was dealt the letter: ' + without);
+  assert.ok(withName.includes('letter'), 'a brief that names its founder never deals the letter: ' + withName);
+  assert.equal(planRun(['--page', 'service', '--brief', nobody, '--story', 'letter', '--no-record']).p.story, 'letter', '--story letter still chooses it');
+  ok('the story letter is dealt only when the brief names someone to sign it (12 seeds each way); --story letter still chooses it');
+}
+
 if (!browser) { console.log('(--no-browser: the browser checks were not run)'); process.exit(0); }
 
 // ---------------------------------------------------------------- the browser checks, both ways

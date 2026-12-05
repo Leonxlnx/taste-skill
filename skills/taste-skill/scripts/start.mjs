@@ -651,6 +651,19 @@ const STORY_FAVOURS = {
   has: { ui: { 'work-path': 1.5, 'problem-turn': 1.3 }, object: { chapters: 1.5, sequel: 1.2 }, product: { chapters: 1.3 },
     setting: { 'day-with-it': 1.5 }, art: { 'day-with-it': 1.3, chapters: 1.2 }, photo: { 'day-with-it': 1.3 }, archive: { 'catalogue-argued': 1.5 } },
 };
+// the story letter is signed: it is dealt only when the brief names someone to sign it, a person (founded by, run by,
+// "<role> <Name>", "<Name>, the founder", "I am <Name>") or a small team speaking as "we" with a named founder (r10: it
+// was dealt twice for briefs that named no one, and both builders dealt again)
+const NAME = "(?!(?:The|Our|Its|Their|This|That|These|A|An|My|Your|We|They|Each|Every|Some|Two|Three|Four)\\b)\\p{Lu}[\\p{Ll}'’-]+";
+const ROLE = '(?:[Cc]o-?)?[Ff]ounders?|[Oo]wners?|[Cc]hefs?|[Hh]ead [Bb]akers?|[Bb]akers?|[Mm]akers?|[Pp]otters?|[Ww]eavers?|[Bb]rewers?|[Rr]oasters?|[Dd]irectors?|[Pp]rincipals?|[Pp]artners?|[Pp]roprietors?|[Hh]osts?|[Ll]andlady|[Ll]andlord|[Aa]rchitects?|[Dd]esigners?';
+const SIGNER = [
+  new RegExp(`\\b(?:founded|run|owned|started|opened|made|kept|led|baked|brewed|built|designed|written|signed)\\s+by\\s+${NAME}`, 'u'),
+  new RegExp(`\\b(?:${ROLE})\\b[,:]?\\s+(?:is\\s+)?${NAME}`, 'u'),
+  new RegExp(`${NAME}(?:\\s+${NAME})?,?\\s+(?:the\\s+|our\\s+|its\\s+)?(?:${ROLE})\\b`, 'u'),
+  new RegExp(`\\b(?:I am|I'm|I’m|my name is)\\s+${NAME}`, 'u'),
+  new RegExp(`${NAME}\\s+(?:and|&)\\s+${NAME}\\s+(?:run|own|founded|started|opened|make|bake|brew|built)\\b`, 'u'),
+];
+const namesSigner = words => SIGNER.some(re => re.test(String(words || '')));
 function dealStory(h, { carry, action: act, assets, rand, forced, mappedCount }) {
   const all = lib('stories.json');
   h.stories = Array.isArray(h.stories) ? h.stories : [];
@@ -659,7 +672,8 @@ function dealStory(h, { carry, action: act, assets, rand, forced, mappedCount })
     story = all.find(s => s.id === forced);
     if (!story) throw new Error('--story needs one of ' + all.map(s => s.id).join(', '));
   } else {
-    const eligible = all.filter(s => s.kinds.includes(page));
+    const signer = namesSigner(briefWords);
+    const eligible = all.filter(s => s.kinds.includes(page) && (s.id !== 'letter' || signer));
     const withinRows = eligible.filter(s => s.beats.filter(b => b.required).length <= mappedCount);
     const fits = withinRows.length ? withinRows : eligible;
     const recent = h.stories.slice(-Math.min(3, fits.length - 1));

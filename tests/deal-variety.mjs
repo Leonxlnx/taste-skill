@@ -118,7 +118,9 @@ for (const kind of kindsToRun) {
     // keeps the dealt pattern, away from the last two
     const story = stories.find(st => st.id === p.story);
     assert(story && story.kinds.includes(kind), kind + '/' + i + ' story ' + p.story);
-    assert(!recentStories.slice(-Math.min(3, stories.filter(st => st.kinds.includes(kind)).length - 1)).includes(p.story), kind + '/' + i + ' story repeated: ' + p.story);
+    // (no --brief names a signer here, so the letter is never dealt: fix-16a item 2)
+    assert.notEqual(p.story, 'letter', kind + '/' + i + ': the letter was dealt with no one named to sign it');
+    assert(!recentStories.slice(-Math.min(3, stories.filter(st => st.kinds.includes(kind) && st.id !== 'letter').length - 1)).includes(p.story), kind + '/' + i + ' story repeated: ' + p.story);
     recentStories.push(p.story);
     assert(printed.includes('  story        ' + p.story + ': ' + story.line));
     story.beats.forEach((b, ix) => assert(printed.includes('beat ' + (ix + 1)), 'beat ' + (ix + 1) + ' not printed'));
