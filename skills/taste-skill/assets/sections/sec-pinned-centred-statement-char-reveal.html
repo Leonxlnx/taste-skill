@@ -9,14 +9,15 @@
 <link rel="stylesheet" href="../motion/motion.css">
 <link rel="stylesheet" href="sections.css">
 <style data-section>
-/* sec-pinned-centred-statement-char-reveal: one centred statement on its own screen. With motion the screen holds for
-   a little over one more screen of scroll while the words light up in reading order, from faint to full
-   (data-scroll="words" over the pinned range); without it the statement simply stands there, full strength. */
+/* sec-pinned-centred-statement-char-reveal: one short centred heading on its own screen (4 to 8 words, the kit's h2,
+   two lines at most) with a lead of 22 words at most under it. With motion the screen holds for a little over one more
+   screen of scroll while the lead's words light up in reading order, from faint to full (data-scroll="words" over the
+   pinned range, data-words on the lead); without it both simply stand there, full strength. The heading is centred
+   by the pattern: data-align="centre" on the section. Nothing else: no label above it, no signature under it. */
 [data-pattern="sec-pinned-centred-statement-char-reveal"] {
-  & .inner { display: grid; justify-items: center; text-align: center; gap: var(--s-6); }
-  & .label { color: var(--muted); font-size: var(--t-small); }
-  & .statement { font-family: var(--font-display); font-weight: 500; font-size: clamp(30px, 4.1vw, 60px); line-height: 1.12; letter-spacing: -.035em; max-width: 27ch; text-wrap: balance; }
-  & .who { color: var(--muted); }
+  & .inner { display: grid; justify-items: center; text-align: center; gap: var(--s-5); }
+  & h2 { max-width: 16ch; text-wrap: balance; }
+  & .lead { font-size: var(--t-lead); line-height: 1.5; max-width: 34ch; text-wrap: balance; margin: 0; }
 }
 html.m-live main > section[data-pattern="sec-pinned-centred-statement-char-reveal"] { padding-block: 0; }
 html.m-live [data-pattern="sec-pinned-centred-statement-char-reveal"] {
@@ -30,9 +31,8 @@ html.m-live [data-pattern="sec-pinned-centred-statement-char-reveal"] {
 <section data-pattern="sec-pinned-centred-statement-char-reveal" data-align="centre" class="brand-service ground-base">
   <div class="pin" data-scroll="words" data-range="contain">
     <div class="stage"><div class="wrap inner">
-      <p class="label">What we hold to</p>
-      <p class="statement" data-words>We draw buildings that are cheap to heat, easy to mend and good to live in for a hundred years.</p>
-      <p class="who">Holm Arkitekter, since 1998</p>
+      <h2 data-reveal="lines">Houses built for a hundred years</h2>
+      <p class="lead" data-words>We draw buildings in Bergen that are cheap to heat, easy to mend and good to live in.</p>
     </div></div>
   </div>
 </section>
