@@ -39,7 +39,7 @@ for (let i = 0; i < args.length; i++) {
 if (!files.length) die('usage: motion-lint.mjs <page.html | folder | .css | .js> [more] [--kind <kind>] [--json] [--kit]');
 
 // the hero entrances the kit has (assets/motion/meta.json, entrances); "" and "off" are the default and the scene's hero
-const ENTRANCES = new Set(['', 'fade', 'rise', 'set-type', 'focus', 'exposure', 'aperture', 'line-blocks', 'doors', 'product-at-work', 'still', 'off']);
+const ENTRANCES = new Set(['', 'fade', 'rise', 'set-type', 'focus', 'exposure', 'aperture', 'line-blocks', 'doors', 'product-at-work', 'still', 'off', 'stagger']);
 
 const LAYOUT = /^(width|height|min-width|min-height|max-width|max-height|top|left|right|bottom|inset|inset-[a-z-]+|margin|margin-[a-z-]+|padding|padding-[a-z-]+|block-size|inline-size|font-size|line-height|border-width|grid-template-[a-z]+)$/;
 const clip = (s, n = 110) => { s = s.replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
