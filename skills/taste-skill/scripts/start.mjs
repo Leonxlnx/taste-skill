@@ -1198,7 +1198,9 @@ if (cmd === 'deal') {
   if (page === 'service') line('work', 'Use supplied project titles or caption the kinds of work. List every stand-in with its section first under Client must supply. Give process steps their deliverables and only durations from the brief.');
   if (order) line('order', 'put the configurator or order pad within the first three sections; give supplied delivery and return terms at the close' + (close === 'close-split' ? ' as its facts' : close ? ' in its .terms line' : ''));
   const entranceDetail = entrance.markup.replace(/^data-enter(?:="[\w-]+")?\s*/, '').replace(/^\((.*)\)$/, '$1');
-  line('entrance', 'data-enter="' + entrance.id + '" on the hero' + (entranceDetail && entrance.id !== 'rise' ? ' ' + entranceDetail : '') + '. ' + entrance.sees + ' (references/motion.md, Build the plan)');
+  // a dealt quiet fade or rise is built as the contract's stagger (SKILL.md rule 5, references/motion.md); the gate accepts it
+  if (['fade','rise'].includes(entrance.id)) line('entrance', 'data-enter="stagger" on the hero: the headline rises by line, then the lead, the actions and the picture ([data-enter-media]); 600 to 900ms, 60 to 90ms apart, 16 to 32px, never a bounce (references/motion.md)');
+  else line('entrance', 'data-enter="' + entrance.id + '" on the hero' + (entranceDetail && entrance.id !== 'rise' ? ' ' + entranceDetail : '') + '. ' + entrance.sees + ' (references/motion.md, Build the plan)');
   line('headline', headline + (split && headline === 'across' ? ': add data-headline="across" to stack the picture below the full-width copy.' : form === 'bleed' && headline === 'split' ? ': add data-headline="split" for a seven-column panel.' : split && headline === 'split' ? ': keep seven copy columns and five picture columns. Omit data-work-window from the side-by-side template.' : ''));
   line('action', actionColour + ': set data-action="' + actionColour + '" on html.');
   if (shows) shows.forEach((subject,i) => line('section ' + (i+1), 'shows  ' + subject + (i === closeRow ? ' · the close, ' + close + (closeShows ? ': the subject in its picture slot' : '') : '') + (sectionPairs[i].length ? ' · pair ' + sectionPairs[i].join(', ') : '')));
@@ -1230,16 +1232,21 @@ if (cmd === 'deal') {
   for (const s of ideas) line('ideas', s.id + ': ' + s.line);
   for (const [name, why] of Object.entries(sub)) line('sub', name + ': ' + why + '. ' + ref + '/subskills/' + name + '/SKILL.md');
   if (!techPage || assets.has('photo')) line('photos', "show the subject itself with client pictures, a built view or a matching photograph (references/photos.md)");
-  line('reveals', reveals === 'rise' ? 'rise · every content section reveals as it enters (data-reveal="rise" on each <section> after the hero): its heading lines rise from a mask, the content follows with a 60 to 90ms stagger, pictures open by clip or scale; 600 to 900ms on cubic-bezier(.16,1,.3,1), travel 16 to 32px, never a bounce. With reduced motion everything sits in place; with no script everything is visible (references/motion.md)'
+  line('reveals', reveals === 'rise' ? 'rise · every content section reveals as it enters: data-reveal="lines" on its h2 (the lines rise from a mask), "stagger" on a list or grid and "up" on a block (the content follows 60 to 90ms apart), "clip" or "scale" on a picture frame (the kit sections in assets/sections carry them); 600 to 900ms on cubic-bezier(.16,1,.3,1), travel 16 to 32px, never a bounce. With reduced motion everything sits in place; with no script everything is visible (references/motion.md)'
     : reveals === 'fade' ? 'fade · mark one section content block data-reveal="fade".' : 'none');
   // the library deal: section patterns on their rows, hero alternatives and motion moves, each with its blueprint
   line('library', 'dealt from the studied sites (references/library.md). Build each pattern on its row with data-pattern="<id>" on the <section>: take its structure and numbers, never a site\'s words. To swap one, write "Pattern: <dealt id> -> <other library id> | <why>" in .taste-skill/copy.md (node ' + ref + '/scripts/library.mjs search finds one); a dealt pattern neither built nor swapped FAILs pattern-missing at the gate.');
   const formName = f => String(f || '').replace(/-/g, ' ');
   const kitEntry = id => kitSections.find(m => m && m.id === id);
-  const blue = (id, kit) => { if (kit) { const m = kitEntry(id) || {}; console.log(pad + 'kit: ' + ref + '/' + kit + ': the finished section; copy it and put your content in' + (m.summary ? ' (' + m.summary + ')' : '') + (m.motion?.length ? '; it moves: ' + m.motion.join(', ') : '')); } for (const l of patternLines(id)) console.log(pad + l); };
+  const blue = (id, kit) => { if (kit) { const m = kitEntry(id) || {}; console.log(pad + 'kit: ' + ref + '/' + kit + ': the finished section; copy it and put your content in' + (m.summary ? ' (' + m.summary + ')' : '') + (m.motion?.length ? '; it moves: ' + m.motion.join(', ') : '')); }
+    // a kit section already holds the house sizes, air and motion: its recipe at most, never the raw site numbers
+    // (a 13px label, 47px padding or a hairline there contradict the gate's cramped and section-air checks)
+    const ls = patternLines(id), raw = !ls.some(l => l.startsWith('recipe: '));
+    for (const l of kit ? ls.filter(l => /^(recipe|seen on) /.test(l)).map(l => raw && l.startsWith('seen on ') ? l + ' (the raw blueprint: library.mjs show ' + id + ')' : l) : ls) console.log(pad + l); };
   library.sections.forEach((s, i) => { line('pattern ' + (i + 1), s.id + ' on ' + s.row + ': ' + s.why); blue(s.id, s.kit); });
   library.heroes.forEach((x, i) => { console.log('  hero option ' + (i + 1) + '  ' + x.id + ' (' + formName(x.form) + '): an alternative to the dealt hero when the content suits it better (then data-pattern="' + x.id + '" on the hero)'); blue(x.id, x.kit); });
   library.motion.forEach((m, i) => { line('move ' + (i + 1), m.id + ' (' + m.kind + ') on ' + m.on); blue(m.id); });
+  if (library.motion.length || library.sections.length) line('timing', 'the milliseconds and eases above are what the studied sites did; build every reveal and move with the kit timing: 600 to 900ms on cubic-bezier(.16,1,.3,1), 60 to 90ms apart, 16 to 32px of travel, never a bounce; headings rise by line from a mask (references/motion.md)');
   motion.picks.forEach((m, i) => {
     const place = motion.rides[m.id] ? rideLine(motion.rides[m.id]) : m.fits.includes('closing') ? 'at the close' : 'in a content section';
     line('moment ' + (i + 1), m.id + ' ' + place + (i === 0 && m.early ? ', within the first three screens' : '') + ': ' + momentSource(m.id) + ', link assets/moments/' + m.id + '/moment.css' + textRule(m.text) + (m.id === 'photo-chapters' ? '. Phone photographs flow with their captions' : m.phoneRuns ? '. Runs on a phone' : '') + ' (references/moments.md)');
@@ -1263,7 +1270,7 @@ if (cmd === 'deal') {
   line('effect', effect || 'none this page');
   line('tools', tools + '. Use only what the section needs.');
 
-  line('hover layer', 'Colour or underline on hover; press .98 (references/motion.md)');
+  line('hover layer', 'Hover motion on every button, linked card, link and picture: a button lifts 2px, a card 4px, a picture grows to 1.045 in its frame, a link draws its line; press .98 (references/motion.md, Hover)');
   if (motion.picks.length) line('re-deal', 'to replace one moment, write "<id> (re-dealt for <the old id>)" on the plan comment\'s moments line.');
   line('then', 'record this plan in the comment at the top of <body>, build in index.html from starter.html, then run node ' + ref + '/scripts/gate.mjs index.html');
 } else if (cmd === 'types') {

@@ -769,6 +769,9 @@ async function dealDrift(html, dot, kind, page, frame, source) {
       for (const key of ['hero','entrance','nav','footer','close','buttons','mark']) {
         if (key === 'nav' && frame.nav === 'direct') continue;
         if (key === 'mark' && frame.mark === 'client-logo') continue;
+        // the contract's hero entrance (references/motion.md, SKILL.md rule 5) is data-enter="stagger": it stands for a
+        // dealt quiet fade or rise, which the PLAN now prints as the stagger
+        if (key === 'entrance' && frame.entrance === 'stagger' && ['fade','rise'].includes(machine.entrance)) continue;
         if (key === 'entrance' && ['still','off','focus','exposure','aperture','doors','product-at-work'].includes(machine.entrance) &&
             (!frame.entrance || ['still','off','focus','exposure','aperture','doors','product-at-work'].includes(frame.entrance))) continue;
         if (machine[key] && machine[key] !== frame[key]) record(key,machine[key],frame[key]);
