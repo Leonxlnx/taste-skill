@@ -273,6 +273,18 @@
 //              (section-tile) are gone; empty-area counts a section's padding as air up to a quarter of a screen a side
 //   visual     visual-empty also FAILs a picture that renders under 40px tall where its own ratio at its width would be
 //              120px or more (a .frame with no ratio and its photograph laid over it: 0px)
+//   added in 2.5.4 (the owner's rules, measured in their own tabs at the first width: scripts/rule-checks.mjs)
+//   rules      heading-lines (the h1 and section h2s on 2 lines at most at 1440, 1024 and 768, 3 at 390, counted from
+//              their line boxes), too-much-text (running words: a section 60, a paragraph 40, a lead 22, the hero 32,
+//              the page 650, 800 on software; product UI, forms, tables, menus, price lists, [data-list], FAQ answers
+//              and the footer left out), cramped (section padding read from boxes, 104px at 1440 and 64 at 390 unless
+//              .section--compact; heading block to content 40 and 28; cards in a row 20px apart; text 16px from a
+//              picture's or window's edge), picture-mix (photographs and drawn illustrations on one page), each FAIL;
+//              --rules-widths, --no-rules
+//   motion     motion-missing (FAIL, measured with motion allowed: 3 hero parts moving in the first 1.5 s, a reveal in
+//              80% of the content sections on a stepped scroll, two scroll-driven moments (a transform that follows the
+//              scroll there and back, or a held stage whose content changes), a hover transition on every button and
+//              card, and every part visible at the end under reduced motion); --no-motion
 // Then the first screen at 1280, 1152, 1024, 896 and 768 for cut text, spills, overflow and nav faults (--no-sweep
 // skips it). Chrome runs headless on the CPU (--disable-gpu --use-angle=swiftshader), one Chrome at a time, and never
 // lets a page hold more than 4 live WebGL contexts: past 4 it frees the oldest one far off screen, or refuses the new

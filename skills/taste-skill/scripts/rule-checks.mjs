@@ -483,11 +483,13 @@ export const rulesMod = {
     { id: 'heading-lines', sev: 'FAIL', what: 'the h1 or a section h2 on more than 2 rendered lines at 1440, 1024 or 768, or more than 3 at 390' },
     { id: 'too-much-text', sev: 'FAIL', what: 'running words over budget: a section 60, a paragraph 40, a lead 22, the hero 32, the page 650 (800 on a software page)' },
     { id: 'cramped', sev: 'FAIL', what: 'a content section padded under 104px (64 at 390), a heading block under 40px (28) from its content, cards in a row under 20px apart, text under 16px from a picture or window edge' },
+    { id: 'picture-mix', sev: 'FAIL', what: 'photographs and drawn illustrations on one page' },
   ],
   fixes: {
     'heading-lines': 'cut the heading to the words named, or widen its box (a dealt width that forces a third line is the kit\'s: say so in the report)',
     'too-much-text': 'cut the paragraph named first; product UI, forms, tables, menus, price lists ([data-list]) and FAQ answers are not counted',
     'cramped': 'give the section the kit padding (128px at 1440, 80px at 390; .section--compact only for a strip), 56px from the heading block to the content, 24px between cards, 16px or more between text and a picture\'s edge',
+    'picture-mix': 'choose one picture language: a photographic page keeps its photos, the product UI, charts, icons and logos; a drawn page keeps one drawing style, the product UI and charts',
   },
   summary: [
     '  rules      heading-lines (the h1 and section h2s: 2 lines at most at 1440, 1024 and 768, 3 at 390, counted from line boxes),',
@@ -528,6 +530,12 @@ export const rulesMod = {
               const worst = [...T.sections].sort((a, b) => b.count - a.count).slice(0, 2).map((s) => `${s.sel} (${s.count})`).join(', ');
               F.push({ check: 'too-much-text', sev: 'FAIL', id: 0, sel: '(the page)', text: '', msg: `the page holds ${T.total} running words (${cap} at most on a ${ctx.type === 'software' ? 'software' : 'place, product or service'} page)`, fix: `cut the longest sections first: ${worst}` });
             }
+          }
+          // picture-mix, read once
+          const P = await ctx.safe('picture-mix', () => tab.eval('window.__rl.pictures()'));
+          if (P && P.photos.length && P.drawn.length) {
+            const d = P.drawn[0], p = P.photos[0];
+            F.push({ check: 'picture-mix', sev: 'FAIL', id: 0, sel: d.sel, text: '', msg: `the page shows photographs (${P.photos.length}, like ${p.sel} ${p.what}) and drawn illustrations (${P.drawn.length}, like ${d.sel}: ${d.why})${P.drawn.length > 1 ? `; also ${P.drawn.slice(1, 3).map((x) => x.sel).join(', ')}` : ''}` });
           }
         }
         if (desk || phone) {
