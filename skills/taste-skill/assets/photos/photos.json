@@ -15568,9 +15568,14 @@
     {
      "w": 1800,
      "file": "img/m61808808-1800.webp"
+    },
+    {
+     "w": 2400,
+     "file": "img/m61808808-2400.webp"
     }
    ],
-   "lqip": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAACQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZABUfofJ21u3/glUTc69c8z/pgAA/knNkY9REr8ZDx+KXk4GdNh8Ra7M2m5SVgMqoIC/0FqN0ty7gTedXQJ0iup0bZEv/bzdvECtrh+YPDWAPmjPBk96YjpzP9QGQDtY+UE7mePMPIGBHikc7yuA6lMaZXDv7Q5EAYXK0tIdq69BdOJlfqodxQTA89gAAAA="
+   "lqip": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAACQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZABUfofJ21u3/glUTc69c8z/pgAA/knNkY9REr8ZDx+KXk4GdNh8Ra7M2m5SVgMqoIC/0FqN0ty7gTedXQJ0iup0bZEv/bzdvECtrh+YPDWAPmjPBk96YjpzP9QGQDtY+UE7mePMPIGBHikc7yuA6lMaZXDv7Q5EAYXK0tIdq69BdOJlfqodxQTA89gAAAA=",
+   "lead": true
   },
   {
    "id": "m61777781",
@@ -15607,9 +15612,14 @@
     {
      "w": 1800,
      "file": "img/m61777781-1800.webp"
+    },
+    {
+     "w": 2400,
+     "file": "img/m61777781-2400.webp"
     }
    ],
-   "lqip": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAAAwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZwAAXrn4HkC1uPlnijnvqaAA9nJdHvcGKJTAk3/zUe+S5bcy+7pArKsxUnUf2ti4TiAZYU3LAve66YQw2jfEtSP/kDYXlEd4htoLpGNbpkr+83gOClx5RUqPBdGssfGXQ0W2rQTwyAqohLWYvH3z39+XkxmOnvj7b0zHcDgRv+Dgf+bFwAAA"
+   "lqip": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAAAwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZwAAXrn4HkC1uPlnijnvqaAA9nJdHvcGKJTAk3/zUe+S5bcy+7pArKsxUnUf2ti4TiAZYU3LAve66YQw2jfEtSP/kDYXlEd4htoLpGNbpkr+83gOClx5RUqPBdGssfGXQ0W2rQTwyAqohLWYvH3z39+XkxmOnvj7b0zHcDgRv+Dgf+bFwAAA",
+   "lead": true
   },
   {
    "id": "m62208971",
@@ -17703,6 +17713,1177 @@
     }
    ],
    "lqip": "data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAAAwBQCdASoYABIAPu1qrVCppaQiqAqpMB2JYwCdMt8BAY2pR6CZHNakmgbFeMvLzyewYAD9gaar+b6sg1f9l0W0ec6yN+wloKKzbA70iSmQENRNitmnllIzwQJ0IBrYfJ1/VCd8mnzNTBZFU8ptB2IpurFYeZeTYYBumrWqMre4U2Q2wtPX2pTmiqB6ALzvBAQBYlvmKvjOXV8QVAaGKgthr8KXjgUMcJzRe63nHQw3ZtwOVneaBJM48owwpKEtlT/aMdn0AAA="
+  },
+  {
+   "id": "m58793387",
+   "source": "commons",
+   "alt": "Hammer, pliers, hatchet, chisel and work gloves laid out on dark boards",
+   "subject": "detail",
+   "motif": "tools on wood",
+   "trades": [
+    "workshop"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.23,
+   "tone": "dark",
+   "colours": [
+    "dark brown",
+    "black",
+    "brown",
+    "beige"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Todd Quackenbush",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Toolkit_and_tools_(Unsplash).jpg",
+   "width": 5663,
+   "height": 4599,
+   "set": "stock-2026-12-workshop",
+   "craft": "wood",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m58793387-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m58793387-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAADQBACdASoYABQAPu1ur1IppiQiqAgBMB2JZQCo9BGD5OwPXoFxw3LyxwVR9UJYAADifCPqSkhqcpx0jjJ4nlXIwnWAw8nzBGKEnUCKl3qg6e1biNNH4wY3Cv0J/DKVH7YanZl182101UhpJoPQRmEw/p4b/tcAsP7S9hXuxBXTG12WByJDVYlhBlpG5dLaXjAAAA=="
+  },
+  {
+   "id": "m61681452",
+   "source": "commons",
+   "alt": "Hand plane resting on a board among curled wood shavings",
+   "subject": "detail",
+   "motif": "hand plane",
+   "trades": [
+    "workshop"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.65,
+   "tone": "mid",
+   "colours": [
+    "moss green",
+    "charcoal",
+    "grey",
+    "slate blue"
+   ],
+   "calm": "top",
+   "quality": 7,
+   "by": "fireskystudios.com",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Shaving_wood_(Unsplash).jpg",
+   "width": 5018,
+   "height": 3049,
+   "set": "stock-2026-12-workshop",
+   "craft": "wood",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61681452-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61681452-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAADQAwCdASoYAA8APu1kqk4ppaQiMAgBMB2JZQAAW+fJ9XiDgE2yHCAA/m5yMP1P3e7YtUlBMHLVmvnat1EagOwSd7EPZuKPZV6qJrOeA8R3z6dYL/lsBl+VjDJJA4Xg6W5s4hzweF8dSljRzmoAAA=="
+  },
+  {
+   "id": "m61777844",
+   "source": "commons",
+   "alt": "Wrapped bouquet of peach roses on a white cloth",
+   "subject": "plant",
+   "motif": "wrapped bouquet",
+   "trades": [
+    "florist"
+   ],
+   "orientation": "portrait",
+   "ratio": 0.67,
+   "tone": "mid",
+   "colours": [
+    "black",
+    "sage",
+    "grey",
+    "charcoal"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Lizzie",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Pink_carnation_bouquets_(Unsplash).jpg",
+   "width": 3456,
+   "height": 5184,
+   "set": "stock-2026-12-florist",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61777844-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61777844-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAABQBACdASoQABgAPu1mqk4ppaOiMAgBMB2JQBlAO4AeiBFzfg9dywXoPXHYAP7wwLzWuVIjEawUM7+8rpBjw5FcDXpiPD6lY+k3yK7aUUTi8ofdc5N54LV0TPl4imAT2k9li0K05Puy0Plutu3Y00CyYplkkyD3HCdCoXHn/yfSOpCRLXUeAXJ6uO4AAA=="
+  },
+  {
+   "id": "m61710013",
+   "source": "commons",
+   "alt": "Bright bouquet in a tall glass vase against a white shutter",
+   "subject": "plant",
+   "motif": "tall vase",
+   "trades": [
+    "florist"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.51,
+   "tone": "light",
+   "colours": [
+    "beige",
+    "moss green",
+    "grey",
+    "sage"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Math",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Flower_Vase_(Unsplash).jpg",
+   "width": 4870,
+   "height": 3226,
+   "set": "stock-2026-12-florist",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61710013-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61710013-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAADwAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JZgABHumalVU/k5vq0CvAAP7nOgERWVYzLFIA3kLOHONvKYO/uCKOrRR+QWHguBk8Ukf383hoVzB8cQBSSMElb3VGdlIPor1aMOgvrrxiONBp+w8SMAAA"
+  },
+  {
+   "id": "m61806629",
+   "source": "commons",
+   "alt": "Purple stocks in a white enamel jug against a grey wall",
+   "subject": "plant",
+   "motif": "stocks in a jug",
+   "trades": [
+    "florist"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.38,
+   "tone": "light",
+   "colours": [
+    "light grey",
+    "charcoal",
+    "sage",
+    "grey"
+   ],
+   "calm": "top",
+   "quality": 7,
+   "by": "Annie Spratt",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Annie_Spratt_2016-07-14_(Unsplash).jpg",
+   "width": 4000,
+   "height": 2894,
+   "set": "stock-2026-12-florist",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61806629-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61806629-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAABwBACdASoYABEAPu1mqk2ppaQiMAgBMB2JZwAAW79PbDzIdmn7KP5GGZ5jAAD+Ur74ZMsaUz7ghAM7OEdIbWdRoS2k7ULrAYlGVxZx53+11rh31cwwyepfNQGSliSPQAwQXAmf4PphsE7TfBsQgAAA"
+  },
+  {
+   "id": "m61805416",
+   "source": "commons",
+   "alt": "Pink hydrangea in a glass vase on a wooden table with a checked cloth",
+   "subject": "plant",
+   "motif": "hydrangea",
+   "trades": [
+    "florist"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "light",
+   "colours": [
+    "light grey",
+    "brown",
+    "grey",
+    "dusty pink"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Alisa Anton",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Alisa_Anton_2016-09-22_(Unsplash_pVfvdZZ2pnc).jpg",
+   "width": 5760,
+   "height": 3840,
+   "set": "stock-2026-12-florist",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61805416-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61805416-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAAAQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JYgDG9CP7szdyNzkdKSYuAAD+l7yVcRzHRKcabIbsOQ2DLKRegMRCXK9M3eg5aXfaChZTL9SOaF2ejkNJ31xthGhbLiaU8AWpNXD0qiFcX7OPYfWgoLCu6ZynQnj0cVv8cmBwtxsmLNrshHLJAAAA"
+  },
+  {
+   "id": "m61809166",
+   "source": "commons",
+   "alt": "White tulips laid on brown paper on a wooden bench",
+   "subject": "plant",
+   "motif": "tulips on paper",
+   "trades": [
+    "florist"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "olive",
+    "black",
+    "dark green",
+    "brown"
+   ],
+   "calm": "none",
+   "quality": 8,
+   "by": "Roman Kraft",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Roman_Kraft_2016-10-12_(Unsplash).jpg",
+   "width": 7360,
+   "height": 4912,
+   "set": "stock-2026-12-florist",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61809166-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61809166-1800.webp"
+    },
+    {
+     "w": 2400,
+     "file": "img/m61809166-2400.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAAAQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZAC06Yv+lXePGvzfd00ZgAD9UrrLk6DUyIZbJHCushOVjmFYwkDQKDFOH8ZrlUbFYOYWIC1UxJKh1SJs8MvRI6Br+XyqjIfeNCkF7kXyv4ICCLILCBhFXw3HKiwTvpT36cKrHzdcrbkKaFA1wzt5LuS50PVUtXCJpLNwRSsOIsXdRxy59RdAAAA=",
+   "lead": true
+  },
+  {
+   "id": "m61810283",
+   "source": "commons",
+   "alt": "White and pink tulips in a white jug on a white table",
+   "subject": "plant",
+   "motif": "tulips in a jug",
+   "trades": [
+    "florist"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "light",
+   "colours": [
+    "white",
+    "off-white",
+    "sage"
+   ],
+   "calm": "right",
+   "quality": 7,
+   "by": "Brooke Lark",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:A_Kiss_of_Pink_(Unsplash).jpg",
+   "width": 5664,
+   "height": 3776,
+   "set": "stock-2026-12-florist",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61810283-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61810283-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JQBadA9I1rgaclv4l1UkAlgAA/uGMT7MxhyKkflnuUtxziUUaDLk3+Ic05ydZKq2pYKO/+8CQIYamlQlEEV/p8LwJMwAA"
+  },
+  {
+   "id": "m61805384",
+   "source": "commons",
+   "alt": "Pink and white peonies in a vase on a green checked cloth",
+   "subject": "plant",
+   "motif": "peonies on check",
+   "trades": [
+    "florist"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "dark green",
+    "light grey",
+    "grey",
+    "charcoal"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Alisa Anton",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Alisa_Anton_2016-06-20_(Unsplash).jpg",
+   "width": 5760,
+   "height": 3840,
+   "set": "stock-2026-12-florist",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61805384-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61805384-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAAAQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JYwAD5OFn2Oo41Kia1lYoAAD+3NxcNWqdJcB6e415uvQZmgr91Qqy/4Sd9tT8PI87AcdsftKxP2Y6qYi+5O8TzPfMTlbQ8M0A6kAL9/zvLxml/+h+5r+b5LGPHPPa8ZhiG20R1NsNz8Pg59n70zMmoQ0MyUjxzhxkjt4t9kDU0gENseeLcSTTWKmkPpgAuIlyQUnWVgA="
+  },
+  {
+   "id": "m61807491",
+   "source": "commons",
+   "alt": "Hands holding a bunch of pink and white tulips",
+   "subject": "hands",
+   "motif": "tulip bouquet",
+   "trades": [
+    "florist"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.08,
+   "tone": "mid",
+   "colours": [
+    "dark brown",
+    "beige",
+    "tan",
+    "moss green"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "rawpixel.com",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Woman_holding_a_bouquet_of_tulips_(Rawpixel.com_2017-04-27_Unsplash_pgi0LPOM_FI).jpg",
+   "width": 4011,
+   "height": 3724,
+   "set": "stock-2026-12-florist",
+   "people": "hands",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61807491-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61807491-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRgABAABXRUJQVlA4IPQAAACwBgCdASoYABYAPu1ur1IppiQiqAgBMB2JbACsMt4EGozKoFBM74R8Dzt8R4ilXN8ajgT2xjbgzU+9f+3IAADckO9+NMaT4bvTOqzIrP8alWc6HnS6sohPP2xDfvmpHlEbwACBawmUCyvnvPCMui/Q5JN2PgiVNqF4X0NKTU3J1Dr+/xkHuZpAkN9KWLfftQBLYCledgW/RKVuYkkw18bmrBgRdw8iDP4saiqD6zc1++O4NRnQSp3cVDL9T2AKhUWLJmiWrmpjl/C7K9kfrmvEXMNGnrDfM4rllel53mC1cN7CTYGWRlx61hrcKbY6CqJRFkAA"
+  },
+  {
+   "id": "m61778311",
+   "source": "commons",
+   "alt": "Hands holding a paper-wrapped bouquet of peach roses",
+   "subject": "hands",
+   "motif": "bouquet in paper",
+   "trades": [
+    "florist"
+   ],
+   "orientation": "portrait",
+   "ratio": 0.67,
+   "tone": "dark",
+   "colours": [
+    "black",
+    "charcoal",
+    "grey",
+    "dusty pink"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Lizzie",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Paper-wrapped_bouquet_(Unsplash).jpg",
+   "width": 3456,
+   "height": 5184,
+   "set": "stock-2026-12-florist",
+   "people": "hands",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61778311-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61778311-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAAAwBACdASoQABgAPu1iqU2ppaOiMAgBMB2JYwC3uCHesMOIfFzP7z8BPMAA/vDOO6mN3tqNcZK/UKOA3Om7Tio6TIiR1wp0Y7oEKPTfnLNjCwW6wumuAwSYJpFXJ52pfG6qs/lSp6VP2Vs0xrul+a29qERKaA72vcRl5vJRV9GQYNcOaa47QmbCAAA="
+  },
+  {
+   "id": "m61808496",
+   "source": "commons",
+   "alt": "Daisies in a glass by a bright window",
+   "subject": "plant",
+   "motif": "daisies by the window",
+   "trades": [
+    "florist"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "light",
+   "colours": [
+    "white",
+    "sage",
+    "off-white"
+   ],
+   "calm": "top",
+   "quality": 7,
+   "by": "Rodion Kutsaev",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Fresh-cut_chamomile_(Unsplash).jpg",
+   "width": 6000,
+   "height": 4000,
+   "set": "stock-2026-12-florist",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61808496-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61808496-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADwAwCdASoYABAAPu1kqU2ppaQiMAgBMB2JQBibBDvxy4S/m+8et4AgAP7vx8AlY7VCPFLK6pU7i/oUwkPSXPXgKqmTq69hWKFD4nNhsHasUUvwtvCO2P8y5JQxXPTt1nkIkzIJkKKJVEUQAAA="
+  },
+  {
+   "id": "m61815918",
+   "source": "commons",
+   "alt": "Single white stem in a slim glass vase against a pale wall",
+   "subject": "plant",
+   "motif": "single stem",
+   "trades": [
+    "florist"
+   ],
+   "orientation": "portrait",
+   "ratio": 0.6,
+   "tone": "light",
+   "colours": [
+    "grey",
+    "off-white",
+    "beige",
+    "sage"
+   ],
+   "calm": "top",
+   "quality": 7,
+   "by": "Imani Clovis",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Minimal_flower_vase_(Unsplash).jpg",
+   "width": 3571,
+   "height": 5983,
+   "set": "stock-2026-12-florist",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61815918-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61815918-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACQAwCdASoOABgAPu1kqU2ppaQiMAgBMB2JaQAAPBMKZOU+HNHAAOqApnlnjPBcrHJWBMTnvxvJzHc4gHCi9dqHx8InMvsY9lqICAAA"
+  },
+  {
+   "id": "m61806201",
+   "source": "commons",
+   "alt": "Bed with a wooden headboard and white tulips on the bedside table",
+   "subject": "detail",
+   "motif": "bedside tulips",
+   "trades": [
+    "hotel",
+    "interior"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.35,
+   "tone": "mid",
+   "colours": [
+    "dark green",
+    "charcoal",
+    "grey",
+    "light grey"
+   ],
+   "calm": "none",
+   "quality": 8,
+   "by": "Annie Spratt",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Annie_Spratt_2016-05-06_(Unsplash).jpg",
+   "width": 4061,
+   "height": 3000,
+   "set": "stock-2026-12-hotel-rooms",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61806201-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61806201-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAADwBACdASoYABIAPu1eq02ppSQiMBgMATAdiWUAsP3/4BVcJq7D2suP+6aNsL+2utAAypHau0TtKpYLg/5efhecN3GgS4038wYjZI000pyz9tulAd+ifUTwCUmvJrN6XXmfFbFcn2frR3eku4cBAl+9z1RoO2+4PoCapz3p9ExbhZO+Czamg35jvnPAV9x2/RMEti3/KmeIgAAA"
+  },
+  {
+   "id": "m61717126",
+   "source": "commons",
+   "alt": "Window seat with a sheepskin, cushions, books and a tray",
+   "subject": "detail",
+   "motif": "window seat",
+   "trades": [
+    "hotel",
+    "interior"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "black",
+    "slate blue",
+    "moss green",
+    "charcoal"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Alisa Anton",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Alisa_Anton_2016-12-30_(Unsplash).jpg",
+   "width": 5760,
+   "height": 3840,
+   "set": "stock-2026-12-hotel-rooms",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61717126-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61717126-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAADwAwCdASoYABAAPu1iqU2ppaQiMAgBMB2JZwAAQWs1txP57bZ4JPoAAP7cejBIKN1cN9hF1gRHdVpb4aiXjZgOVZYGsV7/BEqOhLfoXC58J0i8zrZzPqBboN4NixNubxeOlUfCwVECXiqvh2amIuxPx8SNTEivvhxl/Cx608IOoLROPTVBQAAA"
+  },
+  {
+   "id": "m61782491",
+   "source": "commons",
+   "alt": "Timber roof beams and copper pendant lamps over a stone wall",
+   "subject": "detail",
+   "motif": "timber beams",
+   "trades": [
+    "hotel",
+    "interior"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "grey",
+    "charcoal",
+    "olive",
+    "copper"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Michael Browning",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Rustic_house_ceiling_(Unsplash).jpg",
+   "width": 5760,
+   "height": 3840,
+   "set": "stock-2026-12-hotel-rooms",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61782491-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61782491-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAADQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JQBOmUDX/xa9bVEJqPAT+wefobaTm4AD+qkrW6eOhlgJPEWrZzXxT0Vdsl5zWk7EgjoiMfl2LD1xY2a2PRySpnSHDuUBWcWCAzZ3ZkcC7bzvsYdM100CLhhjUy0yaPAQufaFXLdpcPJBByjTZw4dLgd+NaqqwGfTsxa9p2xmcm7KCGWVzZWaCl8NxVFzEuI6Q7PXEQAA="
+  },
+  {
+   "id": "m61716739",
+   "source": "commons",
+   "alt": "Timber-lined cabin room with armchairs facing tall windows on the woods",
+   "subject": "room",
+   "motif": "cabin sitting room",
+   "trades": [
+    "hotel",
+    "interior"
+   ],
+   "orientation": "portrait",
+   "ratio": 0.8,
+   "tone": "dark",
+   "colours": [
+    "dark brown",
+    "black",
+    "slate blue",
+    "moss green"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Drew Coffman",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Retreat_at_the_Oyster_Suite_(Unsplash).jpg",
+   "width": 4000,
+   "height": 5000,
+   "set": "stock-2026-12-hotel-rooms",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61716739-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61716739-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRtQAAABXRUJQVlA4IMgAAADwBACdASoTABgAPu1qq1EppaOiqAqpMB2JZQC/7AtcriTVi9yeTDjeOdoF/+xPdgAA/uosGa9yNnmG4KJNojwhxZZCRAu/vvMU6zeiudbE2nEUerkEegHTU7pcRd4DH08ZZQGd1L1eIq9M4/XlpjBLzTGVn6K8rtqJUqughjc3ybTcUWDsgypn3RZFztqy9lyRFyAwQkPDSbVf62qK7kuuYqUt9mTJdKI5/t0ijj1ujo6/+Ws69jGRKXcbbgsTL9a8gDlf4NNAAA=="
+  },
+  {
+   "id": "m61895696",
+   "source": "commons",
+   "alt": "Snowy alpine pasture with huts below a long range of peaks",
+   "subject": "landscape",
+   "motif": "snowy pasture",
+   "trades": [
+    "hotel",
+    "outdoors"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "black",
+    "grey",
+    "sage",
+    "slate blue"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Oliver Schwendener",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Cabins_on_a_frozen_slope_(Unsplash).jpg",
+   "width": 5184,
+   "height": 3456,
+   "set": "stock-2026-12-alpine",
+   "lead": true,
+   "terrain": [
+    "snow",
+    "mountain",
+    "forest"
+   ],
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61895696-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61895696-1800.webp"
+    },
+    {
+     "w": 2400,
+     "file": "img/m61895696-2400.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAAAQBACdASoYABAAPu1iqU2ppaQiMAgBMB2JYwCdMoADTlXMgwSk7kskEAD30+Mscu36z4IGgkS6X1y0D9i2tz6gX5vwOdHcOVOkLYcyKMYuQ7eterATKugck1v0C3Q6oS4yOXROYU0+K9vEMiJ5ZU15zxfLh96V62dqkXuZhQAAAA=="
+  },
+  {
+   "id": "m61881972",
+   "source": "commons",
+   "alt": "Wooden hut and a fence below a dark fir forest in winter",
+   "subject": "landscape",
+   "motif": "hut by the forest",
+   "trades": [
+    "hotel",
+    "outdoors"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.78,
+   "tone": "mid",
+   "colours": [
+    "charcoal",
+    "moss green",
+    "light grey"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Paul Gilmore",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Day_5_unsplashdaily_(Unsplash).jpg",
+   "width": 5472,
+   "height": 3078,
+   "set": "stock-2026-12-alpine",
+   "terrain": [
+    "snow",
+    "forest"
+   ],
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61881972-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61881972-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAACwAwCdASoYAA4APu1iqU2ppaOiMAgBMB2JZwAARlN/+DKNgjQATAD+40nutfGAEJKwSyyvBzm5vO2p2jT5vKYs/ua3b53v/GaJD5hDyEFfiLpLo0j9jtCBJhg6EUlQBrRqqggpsioCAAAA"
+  },
+  {
+   "id": "m61491388",
+   "source": "commons",
+   "alt": "Old shingled hut with flower boxes on a green slope",
+   "subject": "landscape",
+   "motif": "old hut",
+   "trades": [
+    "hotel",
+    "outdoors"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "moss green",
+    "grey",
+    "charcoal",
+    "white"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Iva Balk",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Jezersko-2581116.jpg",
+   "width": 5456,
+   "height": 3632,
+   "set": "stock-2026-12-alpine",
+   "terrain": [
+    "mountain",
+    "field"
+   ],
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61491388-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61491388-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAABwBACdASoYABAAPu1iqU2ppaQiMAgBMB2JQBlD+ABfR75ZTDeKJzMLhq4CAAD+8dWdqEu4OyL+CrvdVRTdjqqwSZ8fmqoqC6yKl1SiBJZ9ZGjhigfTix3DAeqZTuRlI53f/jN9SK1Gd3r8s5SImI64dek+CyPV8VJmJ+/Vj+FMncX9lUxeYslxDBzFQAAA"
+  },
+  {
+   "id": "m62125591",
+   "source": "commons",
+   "alt": "Bowl of pasta on a wooden table with a glass behind",
+   "subject": "food",
+   "motif": "pasta bowl",
+   "trades": [
+    "bar"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "charcoal",
+    "black",
+    "sage",
+    "copper"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Izzy Boscawen",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:The_temptress_(Unsplash).jpg",
+   "width": 6016,
+   "height": 4016,
+   "set": "stock-2026-12-bar-evening",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m62125591-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m62125591-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAABQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JbACdMoMljDuomMRm9KoUl5gAAP7jUbFULMgD2GjUw/JCPGxGeyBaqYl8+Lk7k1pqTjx9PXWhwmHa7vluabpDCY5RRKPx+I5SgWXGarwBNL0pg2lDb6cfE470lU5clxHIgRPFf3j3yEIza+fZ5/+buJ+D4dMOjKM85gfM/jMZEhgbsgEYAvafPOC1/O0FusQbttMNewAAAA=="
+  },
+  {
+   "id": "m61667822",
+   "source": "commons",
+   "alt": "Plate of roast vegetables beside folded napkin and cutlery on dark wood",
+   "subject": "food",
+   "motif": "plated vegetables",
+   "trades": [
+    "bar"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "black",
+    "grey",
+    "warm brown",
+    "light grey"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Adam Jaime",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Adam_Jaime_2016-08-04_(Unsplash).jpg",
+   "width": 6000,
+   "height": 4008,
+   "set": "stock-2026-12-bar-evening",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61667822-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61667822-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAACQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JQACiAEMu+U2zN0o1tidWUBz3cAAA/u0JKVg8nGtyw4NFQznlv0dkYJj2fAlyxXr/ibtyRg4HRefXIGP9FiWv7ypvKP/QimBYB7ajuYA19WH4onpI8Kx/yuvT3zmVXoeNNkGB5JXcJ7WZ+ca29qDYqegfDbA5wr+aotAA"
+  },
+  {
+   "id": "m61666973",
+   "source": "commons",
+   "alt": "Plate of oysters and lemon set on a bar counter",
+   "subject": "food",
+   "motif": "oysters at the bar",
+   "trades": [
+    "bar"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.33,
+   "tone": "mid",
+   "colours": [
+    "charcoal",
+    "grey",
+    "moss green",
+    "light grey"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Sweet Ice Cream Photography",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Ordering_Oysters_(Unsplash).jpg",
+   "width": 4008,
+   "height": 3006,
+   "set": "stock-2026-12-bar-evening",
+   "people": "hands",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61666973-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61666973-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRsYAAABXRUJQVlA4ILoAAADwBACdASoYABIAPu1sqlEppaOiqAqpMB2JQBbZAT9dSzNT48JrYUUB1cQv5r0MucAA/r5G7pbB6tBNk3iazMFr814gCRDAyHE3Fp+MpEu19OGgvZRg0w3QUr70+byTZkXL3DTPwAVKIbgU59cwwIK5BM/+V8pgLjg+kPPs/xb3klwfqJPBHXQRnTloK+jOyKg5x8h6aAU62MXto3UkGQrNWz14jSouNR7VSnLHLAIkNZemdXy6dYpAAAA="
+  },
+  {
+   "id": "m61665868",
+   "source": "commons",
+   "alt": "Opened oysters on coarse salt with pink pepper",
+   "subject": "food",
+   "motif": "oysters on salt",
+   "trades": [
+    "bar",
+    "food"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.33,
+   "tone": "light",
+   "colours": [
+    "light grey",
+    "moss green",
+    "off-white",
+    "sage"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Paula Borowska",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Paula_Borowska_2014-10-08_(Unsplash).jpg",
+   "width": 3264,
+   "height": 2448,
+   "set": "stock-2026-12-bar-evening",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61665868-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61665868-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAAAwBQCdASoYABIAPu1srFEppaQiqAqpMB2JZwDE2BGD2+ej/7MrHLFgtsPR2sly7P88QAD+6nxv93ZU7NStwWF7dFARn6yAdohH33Tqmm/CpWZYPwVPRzDGE/R1tzUbrQjkucLoTfF5MKvzwCvj/tXnso8FYOAfITOJtZJh7VMwDuz+U4pOLZFGXmDhTqSUwFqj4KAC+C0doB4wXnBJzlNFWB+aEbcAAAA="
+  },
+  {
+   "id": "m62052193",
+   "source": "commons",
+   "alt": "Black olives in a wooden bowl with a wooden scoop",
+   "subject": "food",
+   "motif": "olives",
+   "trades": [
+    "bar",
+    "food"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.52,
+   "tone": "dark",
+   "colours": [
+    "dark brown",
+    "brown",
+    "warm brown",
+    "charcoal"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Clem Onojeghuo",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Bucket_with_olives_and_a_ladle.jpg",
+   "width": 4826,
+   "height": 3167,
+   "set": "stock-2026-12-bar-evening",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m62052193-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m62052193-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAAAwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JYgCdAB5AOan0HaK8uO5F5oAA/rpwpm7d6wld4YM+l/pPg3WaX4qgohtecaHIaEL0nPIPkVS/Xl8m97xyv7PuLwUseajXV+Zd3USG00ClAVGT2TGTzZgOaVg/dIruZtvccfX3GxIaE9ViU+zGN1yDTQ0kZBnbQAAAAA=="
+  },
+  {
+   "id": "m62122886",
+   "source": "commons",
+   "alt": "Two yellow armchairs and a round table before a tall window",
+   "subject": "room",
+   "motif": "yellow armchairs",
+   "trades": [
+    "interior"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "tan",
+    "brown",
+    "olive",
+    "beige"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Michael Browning",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Michael_Browning_2017_(Unsplash).jpg",
+   "width": 5670,
+   "height": 3780,
+   "set": "stock-2026-12-interior-light",
+   "lead": true,
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m62122886-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m62122886-1800.webp"
+    },
+    {
+     "w": 2400,
+     "file": "img/m62122886-2400.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAADQAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JbACw7B6MJdXuN9C3OyAA22+BhdWzLRoyI5aO5fbQNVimIgYdVSdC/GZ5QfWYMFVO+1B8NWD5z0tgmkutlHmsKCrc2y36CIzhzvjI3VFSiIZ4a+mMo9TN3n1ZBCBig56vyQ+MVWSh7GC26HAAAA=="
+  },
+  {
+   "id": "m62118191",
+   "source": "commons",
+   "alt": "Black floor lamp against a sage green wall",
+   "subject": "detail",
+   "motif": "floor lamp",
+   "trades": [
+    "interior"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.49,
+   "tone": "light",
+   "colours": [
+    "sage",
+    "off-white",
+    "grey",
+    "light grey"
+   ],
+   "calm": "left",
+   "quality": 7,
+   "by": "David van Dijk",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Floor_lamp_near_a_wall_(Unsplash).jpg",
+   "width": 3828,
+   "height": 2563,
+   "set": "stock-2026-12-interior-light",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m62118191-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m62118191-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAABwAwCdASoYABAAPu1yrU+pp6QiMAgBMB2JZQABHU4fbR7po0gA/uePuU6wQF7QvH5cvQxGpXT1qzyupXeMw1zjBnAAAA=="
+  },
+  {
+   "id": "m61845609",
+   "source": "commons",
+   "alt": "Black and white moulded chair in a bright room",
+   "subject": "detail",
+   "motif": "moulded chair",
+   "trades": [
+    "interior"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.45,
+   "tone": "light",
+   "colours": [
+    "white",
+    "charcoal",
+    "slate blue",
+    "light grey"
+   ],
+   "calm": "top",
+   "quality": 7,
+   "by": "Andrew Jasso",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Black_Eames_Style_Chair_(Unsplash).jpg",
+   "width": 5062,
+   "height": 3493,
+   "set": "stock-2026-12-interior-light",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61845609-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61845609-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAACQBACdASoYABEAPu1krE6ppaQiKA1RMB2JZwAALnXAHvoudJe7Q4BXM5HRJcAA/vHMmz6yroZcJr/DMqFK4ZrcgRRuxFc1qWl9zKEvwapCrWghoY7LFa3sl52+ME31FD4Tf492Sc3CLvfVGzToFQIiKCnO1K3W6kahWp16P+6mWxPRly6e5LeP9o0bAgoA"
+  },
+  {
+   "id": "m61845933",
+   "source": "commons",
+   "alt": "Leather holdall on a wooden floor beside a white chair",
+   "subject": "detail",
+   "motif": "bag by the chair",
+   "trades": [
+    "hotel",
+    "interior"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "dark brown",
+    "copper",
+    "brown",
+    "dusty pink"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Erol Ahmed",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Duffel_bag_on_the_floor_next_to_a_chair_(9XiN0r2NWSM).jpg",
+   "width": 5472,
+   "height": 3648,
+   "set": "stock-2026-12-hotel-rooms",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61845933-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61845933-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAABwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JYgCdMoMYAEj+PmgE96VcSUia2AD8VABQSxt1IuAPsOEOQXnSkBt88BGUUGCoaRyTOO5S0w0zcm6005lXIOVHU8LWZ7y3jW6sLx5NnJdmxW0rrLnm/S8SRcNU0ABpUS4D1hoOVHh9oAAA"
   }
  ]
 }
