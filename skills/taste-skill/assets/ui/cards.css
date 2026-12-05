@@ -223,14 +223,14 @@
 .knock { position: relative; isolation: isolate; display: inline-block; line-height: 0.92; }
 .knock__text {
   position: relative; z-index: 1; display: block;
-  font: 600 var(--knock-size, 128px)/0.92 var(--font-display, var(--font-text)); letter-spacing: -0.05em;
+  font: var(--display-weight, 500) var(--knock-size, 128px)/0.92 var(--font-display, var(--font-text)); letter-spacing: -0.05em;
   background: var(--card); color: #fff; mix-blend-mode: darken; padding: 0.04em 0.06em 0.08em 0;
 }
 .knock--light .knock__text { color: #000; mix-blend-mode: lighten; }
 /* a plain big number beside a knocked-out one: the same size and the same box, so the rows under both
    start level */
 .stat__num {
-  display: block; font: 600 var(--knock-size, 128px)/0.92 var(--font-display, var(--font-text)); letter-spacing: -0.05em;
+  display: block; font: var(--display-weight, 500) var(--knock-size, 128px)/0.92 var(--font-display, var(--font-text)); letter-spacing: -0.05em;
   padding: 0.04em 0.06em 0.08em 0; color: var(--ink); white-space: nowrap;
 }
 .stat__unit { font-size: 0.32em; letter-spacing: -0.01em; color: var(--muted); font-weight: 500; margin-left: 0.2em; }
@@ -245,7 +245,7 @@
 .person__name { display: block; font-size: 16px; line-height: 24px; font-weight: 500; color: var(--ink); }
 .person__role { display: block; font-size: 16px; line-height: 24px; color: var(--c-text); }
 .result { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding-left: 40px; border-left: 1px solid var(--c-border); }
-.result__fig { font: 600 clamp(64px, 3.4vw + 24px, 88px)/0.95 var(--font-display, var(--font-text)); letter-spacing: -0.05em; color: var(--ink); }
+.result__fig { font: var(--display-weight, 500) clamp(64px, 3.4vw + 24px, 88px)/0.95 var(--font-display, var(--font-text)); letter-spacing: -0.05em; color: var(--ink); }
 .result__cap { margin: 12px 0 0; max-width: 28ch; font-size: 16px; line-height: 24px; color: var(--c-text); }
 .result__bars { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
 .result__bars li { display: grid; grid-template-columns: 124px minmax(0, 1fr) auto; align-items: center; gap: 12px; font-size: 16px; line-height: 24px; color: var(--c-text); }
@@ -258,7 +258,8 @@
 .plan { gap: 0; }
 /* every plan's name row is the badge's height, so prices, buttons and lists sit level across the row */
 .plan__name { height: 24px; font-size: 16px; line-height: 24px; font-weight: 500; color: var(--ink); display: flex; align-items: center; gap: 8px; }
-.plan__price { display: flex; align-items: baseline; gap: 6px; margin-top: 20px; font: 600 44px/1 var(--font-display, var(--font-text)); letter-spacing: -0.04em; }
+/* the price in the display face at the page's display weight: text is 400 or 500 (layout-v4.md, Weights; r10 Lumen) */
+.plan__price { display: flex; align-items: baseline; gap: 6px; margin-top: 20px; font: var(--display-weight, 500) 44px/1 var(--font-display, var(--font-text)); letter-spacing: -0.04em; }
 .plan__price small { font: 400 14px/20px var(--font-text); letter-spacing: 0; color: var(--muted); }
 .plan__for { margin-top: 12px; font-size: 16px; line-height: 24px; color: var(--c-text); min-height: 2lh; }
 .plan__btn {

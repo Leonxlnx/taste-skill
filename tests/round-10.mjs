@@ -140,6 +140,23 @@ if (want('relaxed')) {
   ok('motion-lint: hover motion, a 24px rise, a heading by line, a picture by clip or scale and a 60-90ms stagger pass; a tilt, 120px of travel, a blur and a 400ms stagger still WARN');
 }
 
+// ---------------------------------------------------------------- weights 400 and 500 in the kit (fix-16b, item 5)
+// r10 Lumen: the plan card's price (ui/cards.css) was set at weight 600, which layout-v4.md bans for text (400 and 500;
+// 600 only for the nav mark's initial tile). The kit's page CSS (cards, sections, own sections) sets no text at 600
+if (want('weights')) {
+  const heavy = (css) => [...css.matchAll(/font(?:-weight)?\s*:\s*(?:600|700|800)\b/g)].length;
+  assert.equal(heavy('.plan__price { font: 600 44px/1 var(--font-display); } .x { font-weight: 600; }'), 2, 'the scan finds a 600');
+  assert.equal(heavy('.plan__price { font: var(--display-weight, 500) 44px/1 var(--font-display); }'), 0);
+  const styles = (f) => { const t = fs.readFileSync(f, 'utf8'); return f.endsWith('.css') ? t : [...t.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n'); };
+  const files = [path.join(SKILL, 'assets/ui/cards.css'), ...['sections', 'own'].flatMap((d) => fs.readdirSync(path.join(SKILL, 'assets', d)).filter((f) => f.endsWith('.html')).map((f) => path.join(SKILL, 'assets', d, f)))];
+  // a product window's own UI (.ui, a panel's title, a file chip, an app's side bar) and stand-in wordmarks (.n1 to .n3)
+  // keep the weights of the product and the logo they draw
+  const page = (css) => css.replace(/[^{}]*(?:\.ui\b|\.panel h4|\.file\b|\.n\d\b|\.app__side)[^{}]*\{[^}]*\}/g, '');
+  const bad = files.filter((f) => heavy(page(styles(f)))).map((f) => path.relative(SKILL, f));
+  assert.deepEqual(bad, [], 'kit CSS with text at 600 or more');
+  ok('the kit\'s cards, sections and own sections set text at 400 or 500 (a scan that finds a 600)');
+}
+
 if (!browser) { console.log('(--no-browser: the browser checks were not run)'); process.exit(0); }
 
 // ---------------------------------------------------------------- the browser checks, both ways
@@ -306,6 +323,83 @@ if (want('fold')) {
   assert.ok(own.card.some((x) => /the 226x560 card starts on the first screen and is cut at its bottom by .*hero__art/.test(x.msg)), 'a frame that ends above the fold cuts the phone: ' + show(own.card));
   assert.match(own.card[0].fix, /let its frame run to the end of the hero at the fold/);
   ok('a phone in the collage hero at 390: cropped by the fold, the hero ends there (no hero-fold, no fold-card); cropped by its frame above the fold, fold-card FAILs');
+}
+
+// ---------------------------------------------------------------- fix-16b item 5: kit pieces against cramped
+// r10 Ostra and Oriel: an .edge-split section measured "padded 0px" (its photograph runs to the screen edge, flush with
+// the section's top and bottom), and a parallax picture "padded -48px" (motion.css lays it --depth taller than its
+// clipping frame). A bleeding photograph is the section's edge, a clipped picture is read as its frame shows it; a
+// picture flush with the top that does not bleed still FAILs
+if (want('cramped-kit')) {
+  const P = (more) => `<!doctype html><html lang="en" data-type="place"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Oriel: petiscos in Alfama</title><link rel="stylesheet" href="assets/system.css"><link rel="stylesheet" href="assets/motion/motion.css"></head><body><main>
+<section class="hero section"><div class="wrap"><h1>Petiscos and wine in Alfama</h1></div></section>
+<section class="section" id="menu"><div class="wrap"><h2>What the kitchen cooks</h2><p>Sardines, peppers and bread.</p></div></section>
+${more}
+<section class="section" id="book"><div class="wrap"><h2>Book a table</h2><p>Doors open at six.</p></div></section></main></body></html>`;
+  const edge = `<section class="section edge-split ground-surface" id="visit"><img class="edge-photo" src="assets/layout/img/photo-1081.jpg" alt="A lane in Alfama"><div class="wrap"><div class="edge-copy"><h2>Doors open at six in Alfama</h2><p>Up the steps from the tram stop.</p></div></div></section>`;
+  const par = `<section class="section" id="pour"><div class="wrap grid"><div class="span-6"><h2>Wines by the glass</h2><p>About sixty, most from the Alentejo.</p></div><figure class="span-6" data-scroll="parallax" style="height:420px;margin:0"><img src="assets/layout/img/photo-465.jpg" alt="A glass of red wine on the bar"></figure></div></section>`;
+  const good = await rules('cramped-kit', P(edge + par), ['--no-motion', '--rules-widths', '1440,390']);
+  assert.deepEqual(of(good, 'cramped').filter((x) => /(#visit|#pour) .* is padded/.test(x.msg)).map((x) => x.msg), [], 'an edge-split photograph and a parallax picture: ' + show(of(good, 'cramped')));
+  const flush = `<section class="section" id="flush" style="padding-top:0"><div class="wrap"><img src="assets/layout/img/photo-1081.jpg" alt="A lane" style="display:block;width:60%;height:300px;object-fit:cover;margin-bottom:40px"><h2>Up the steps</h2><p>From the tram stop.</p></div></section>`;
+  const bad = await rules('cramped-flush', P(flush), ['--no-motion', '--rules-widths', '1440']);
+  assert.ok(of(bad, 'cramped').some((x) => /#flush .* is padded top 0px/.test(x.msg)), 'a picture flush with the top that does not bleed: ' + show(of(bad, 'cramped')));
+  // r10 Ostra: the dealt compact density (112px at 1440) measured 103 from the heading's glyphs. The floor scales with
+  // the density (104 x .875 = 91); a compact section padded 80px still FAILs
+  const compact = (more) => P(more).replace('<html lang="en" data-type="place">', '<html lang="en" data-type="place" data-density="compact">');
+  const cmp = await rules('cramped-compact', compact(''), ['--no-motion', '--rules-widths', '1440']);
+  assert.deepEqual(of(cmp, 'cramped').filter((x) => /is padded/.test(x.msg)).map((x) => x.msg), [], 'the compact density of the kit at 1440: ' + show(of(cmp, 'cramped')));
+  const tight = await rules('cramped-compact-tight', compact('<section class="section" id="tight" style="padding-block:80px;background:#e9e4da"><div class="wrap"><h2>Tight</h2><p>Words.</p></div></section>'), ['--no-motion', '--rules-widths', '1440']);
+  assert.ok(of(tight, 'cramped').some((x) => /#tight .* is padded top \d+px and bottom \d+px .*\(91 at least/.test(x.msg)), 'an 80px section on a compact page: ' + show(of(tight, 'cramped')));
+  ok('cramped: an .edge-split photograph and a clipped parallax picture pass; a flush picture that does not bleed still FAILs; the compact density passes at 112px, a compact 80px section FAILs');
+}
+
+// ---------------------------------------------------------------- fix-16b item 5: the dealt stagger and top-stagger
+// r10 Haus Alma and Oriel built the dealt sec-staggered-four-column-outlined-cutout-cards (every other column one step
+// lower) and top-stagger FAILed it. A regular two-level stagger in a section built to a staggered pattern passes; the
+// same rows without the pattern, or an uneven stagger, still FAIL
+if (want('stagger-kit')) {
+  const run = async (name, attrs, offs) => {
+    const file = path.join(TMP, name + '.html');
+    fs.writeFileSync(file, `<!doctype html><html lang="en" data-type="place"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Oriel: petiscos in Alfama</title><link rel="stylesheet" href="assets/system.css">
+<style>.dishes{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;list-style:none;padding:0;margin:0}.dish img{display:block;width:100%;height:260px;object-fit:cover}${offs.map((o, i) => `.dish:nth-child(${i + 1}){margin-top:${o}px}`).join('')}@media (max-width:639px){.dishes{grid-template-columns:1fr}.dish{margin-top:0!important}}</style></head><body><main>
+<section class="hero section"><div class="wrap"><h1>Petiscos and wine in Alfama</h1></div></section>
+<section class="section" id="kitchen"${attrs}><div class="wrap"><h2>Petiscos that change with the market</h2><ul class="dishes">${['Sardines', 'Peppers', 'Açorda', 'Octopus'].map((d, i) => `<li class="dish"><img src="assets/layout/img/photo-${[1081, 465, 559, 1068][i]}.jpg" alt="${d}"><h3>${d}</h3></li>`).join('')}</ul></div></section>
+<section class="section" id="book"><div class="wrap"><h2>Book a table</h2><p>Doors open at six.</p></div></section></main></body></html>`);
+    const r = await runCheck([path.join(SKILL, 'scripts/consistency.mjs'), file, '--quick', '--widths', '1440', '--json', '--no-sweep', '--no-narrow', '--no-rules', '--no-motion', '--profile', profile, '--out', path.join(TMP, name)], TMP, 480000);
+    if (r.timedOut || ![0, 1].includes(r.status)) throw new Error(name + ': ' + (r.error || r.stderr));
+    return JSON.parse(r.stdout.slice(r.stdout.indexOf('{'))).widths.flatMap((w) => w.findings).filter((x) => x.check === 'top-stagger' && x.sev === 'FAIL');
+  };
+  const dealt = await run('stagger-dealt', ' data-pattern="sec-staggered-four-column-outlined-cutout-cards"', [0, 96, 0, 96]);
+  assert.deepEqual(dealt.map((x) => x.msg), [], 'the dealt stagger, every other column 96px lower: ' + show(dealt));
+  const bare = await run('stagger-bare', '', [0, 96, 0, 96]);
+  assert.ok(bare.some((x) => /4 boxes side by side start at different heights \(\+0, \+96, \+0, \+96px\)/.test(x.msg)), 'the same rows with no staggered pattern: ' + show(bare));
+  const uneven = await run('stagger-uneven', ' data-pattern="sec-staggered-four-column-outlined-cutout-cards"', [0, 96, 40, 12]);
+  assert.ok(uneven.length === 1, 'an uneven stagger in the pattern: ' + show(uneven));
+  ok('top-stagger: the dealt two-level stagger in its pattern passes; without the pattern, or uneven, it FAILs');
+}
+
+// ---------------------------------------------------------------- fix-16b item 5: the form-photo recipe and the edge check
+// r10 Haus Alma: sections-library.md's form-photo said both "heading and form in a seven-column block beside a five-column
+// photograph" and "the form on the right seven", and the form built on its own columns failed container-edges. The
+// recipe now names one split; built as written it passes, and a form alone on seven columns still FAILs
+if (want('form-photo')) {
+  const lib = fs.readFileSync(path.join(SKILL, 'references/sections-library.md'), 'utf8');
+  assert.match(lib, /\*\*form-photo\*\*: one split of two top-aligned columns/); assert.ok(!/Put the form on the right seven/.test(lib), 'the contradiction is gone');
+  const form = `<form data-part="form-states" class="form" action="mailto:hello@hausalma.example" method="post" enctype="text/plain" novalidate>${['Arrival:arrival:text', 'Departure:departure:text', 'Guests:guests:text', 'Email:email:email'].map((f) => { const [l, n, t] = f.split(':'); return `<div class="field"><label for="f-${n}">${l}</label><input id="f-${n}" name="${n}" type="${t}" required></div>`; }).join('')}<div class="btn-row"><button class="btn btn--primary" type="submit">Book a room</button></div><p class="terms">Opens your email with the request filled in.</p></form>`;
+  const run = async (name, body) => {
+    const file = path.join(TMP, name + '.html');
+    fs.writeFileSync(file, `<!doctype html><html lang="en" data-type="place"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Haus Alma: a guesthouse in Val Gardena</title><link rel="stylesheet" href="assets/system.css"></head><body><main>
+<section class="hero section"><div class="wrap"><h1>A guesthouse of twelve rooms in Val Gardena</h1></div></section>
+<section class="section closing" id="book" aria-labelledby="book-h">${body}</section></main></body></html>`);
+    const r = await runCheck([path.join(SKILL, 'scripts/consistency.mjs'), file, '--quick', '--widths', '1440', '--json', '--no-sweep', '--no-narrow', '--no-rules', '--no-motion', '--profile', profile, '--out', path.join(TMP, name)], TMP, 480000);
+    if (r.timedOut || ![0, 1].includes(r.status)) throw new Error(name + ': ' + (r.error || r.stderr));
+    return JSON.parse(r.stdout.slice(r.stdout.indexOf('{'))).widths.flatMap((w) => w.findings).filter((x) => x.check === 'container-edges' && x.sev === 'FAIL' && /#book|form|figure|span-/.test((x.sel || '') + ' ' + x.msg));
+  };
+  const recipe = await run('form-photo', `<div class="wrap grid grid--top"><div class="span-7"><h2 id="book-h">Book a room direct</h2><p class="terms">Rooms from €140 a night, breakfast included.</p>${form}</div><figure class="span-5" style="margin:0;position:relative;min-height:420px"><img src="assets/layout/img/photo-1081.jpg" alt="The house in summer" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></figure></div>`);
+  assert.deepEqual(recipe.map((x) => x.msg), [], 'form-photo built as the recipe says: ' + show(recipe));
+  const alone = await run('form-alone', `<div class="wrap"><h2 id="book-h">Book a room direct</h2>${form.replace('class="form"', 'class="form" style="width:58%;margin-left:auto;padding:48px;background:#eee"')}</div>`);
+  assert.ok(alone.some((x) => /The wide form runs from x \d+ to 1360px/.test(x.msg)), 'a form alone on the right seven columns: ' + show(alone));
+  ok('form-photo: one split (heading, terms and form on seven columns, the photograph on five) passes the edge check; a form alone on seven columns still FAILs');
 }
 
 // ---------------------------------------------------------------- fix-16b item 2: data-m-count, one meaning

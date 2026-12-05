@@ -31,7 +31,7 @@
   & .portraits { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--s-2); margin-bottom: var(--s-5); }
   & button { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--s-2); padding: var(--s-2); padding-bottom: var(--s-3); min-height: var(--btn-h); border: 0; border-bottom: 1px solid var(--line); color: var(--muted); background: transparent; cursor: pointer; }
   & button svg { width: var(--s-7); }
-  & button[aria-selected="true"] { border-color: var(--ink); color: var(--ink); font-weight: 600; }
+  & button[aria-selected="true"] { border-color: var(--ink); color: var(--ink); font-weight: 500; }
   & .dossier { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); margin-bottom: var(--s-5); }
   & .profile { grid-column: span 5; padding: var(--s-5); border-top: 1px solid var(--line); }
   & .profile p { margin-top: var(--s-2); color: var(--muted); }
@@ -42,7 +42,7 @@
   & .poses { grid-column: span 7; }
   & figure svg { width: 100%; background: var(--surface); border-radius: var(--r-md); }
   & figcaption { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-3); padding-block: var(--s-3); }
-  & figcaption b { font-weight: 600; }
+  & figcaption b { font-weight: 500; }
   @media (max-width: 639px) { & .dossier { grid-template-columns: 1fr; } & .profile, & .poses { grid-column: 1; } & .profile { padding: var(--s-3) 0; } }
   @media (max-width: 639px) {
     & .portraits button { flex-direction: column; gap: var(--s-1); }

@@ -6335,6 +6335,11 @@ function lib(itemContext) {
       }
       if (!worst) continue;
       const base = Math.min(...worst.row.map((o) => o.q.top));
+      // a dealt stagger (the library's staggered patterns: every other column one step lower) is built on purpose (r10
+      // Haus Alma and Oriel FAILed it as dealt): two levels, alternating, a step of 24px or more, in a section built to a
+      // staggered pattern or a row marked data-stagger. An uneven one is still a FAIL
+      const offs = worst.row.map((o) => o.q.top - base);
+      if (p.closest('[data-pattern*="stagger"], [data-stagger]') && Math.abs(offs[1] - offs[0]) >= 24 && offs.every((v, i) => Math.abs(v - offs[i % 2]) <= 4)) continue;
       add(out, 'top-stagger', worst.spread > 8 ? 'FAIL' : 'WARN', p, `${worst.row.length} boxes side by side start at different heights (+${worst.row.map((o) => Math.round(o.q.top - base)).join(', +')}px)`, worst.row.map((o) => o.q));
     }
   }
