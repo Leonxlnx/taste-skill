@@ -150,11 +150,13 @@ window.lyRules = (() => {
   }
   function air(a, b) {
     const root = document.documentElement, phone = root.clientWidth < 640;
-    const scale = parseFloat(getComputedStyle(root).getPropertyValue('--density')) || ({open:1.15,compact:.85}[root.dataset.density] || 1);
+    const scale = parseFloat(getComputedStyle(root).getPropertyValue('--density')) || ({open:1.25,compact:.875}[root.dataset.density] || 1);
     const normal = (phone ? 56 : 72) * scale;
     const compact = a?.matches('.section--compact') || b?.matches('.section--compact');
     const min = compact ? Math.min(normal, Math.max(32, Math.min(48,root.clientWidth * .0334))) : normal;
-    return {min, max:(phone ? 200 : 280) * scale};
+    // the longest empty run between two sections on one ground: the same-ground air (--same-distance, 256 at 1440 and 160
+    // on a phone) and a little leading
+    return {min, max:(phone ? 240 : 360) * scale};
   }
   function emptyRun(above, below, inside, height, limit = air().max) {
     const edge = Math.max(above, below), longest = Math.max(edge, inside);

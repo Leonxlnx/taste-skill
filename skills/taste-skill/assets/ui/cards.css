@@ -26,6 +26,8 @@
 }
 @media (max-width: 639px) { .card:is(.card--boxed, .card--plan, .plan) { --c-pad: 20px; } }
 
+/* a picture straight in a card keeps the words under it 16px off */
+.card > :is(img, picture, figure, video, .media) + * { margin-top: 16px; }
 .card > h3, .card__title {
   margin: 0; font-family: var(--font-text); font-size: var(--t-card, 20px); line-height: 1.3; font-weight: 500;
   letter-spacing: 0; color: var(--ink); text-wrap: balance;

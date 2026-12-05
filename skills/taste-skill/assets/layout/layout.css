@@ -160,7 +160,7 @@ main > .section:not(:where(.own, [data-own])) .section-head { margin-bottom: var
 .hero--photo .hero__text { width: calc(50% - var(--gutter) / 2); }   /* six of the twelve columns: 628 at 1440 */
 @media (max-width: 1023px) { .hero--photo .hero__text { width: 100%; } }
 .hero--photo[data-calm="right"] .hero__text { margin-left: auto; }
-.hero--photo h1 { font-size: var(--ly-h1-xl); max-width: 14ch; }
+.hero--photo h1 { font-size: var(--ly-h1-xl); max-width: 24ch; }   /* an 8-word headline on two lines */
 /* the page's own button pair (never a third style) */
 .hero--photo .btn-row { --ink: var(--p-ink); --bg: var(--p-bg); --action: var(--p-action); --action-ink: var(--p-action-ink); --line-strong: color-mix(in oklab, var(--p-ink) 20%, transparent); }
 html:is([data-buttons="arrow"], [data-buttons="block"]) .hero--photo[data-box="none"][data-tone="dark"] .btn--secondary { color: #fff; text-decoration-color: rgb(255 255 255 / .6); }
@@ -469,7 +469,7 @@ h1.ly-locked { white-space: nowrap; text-wrap: nowrap; }
   --heading-ink: currentColor; --bg: var(--p-inv-bg); --ink: var(--p-inv-ink); --muted: var(--p-inv-muted); --action: var(--p-inv-action); --action-ink: var(--p-inv-action-ink);
   --line: color-mix(in oklab, var(--p-inv-ink) 14%, transparent); --line-strong: color-mix(in oklab, var(--p-inv-ink) 30%, transparent);
 }
-.hero__over h1 { max-width: 15ch; }
+.hero__over h1 { max-width: 24ch; }
 .hero__over .hero__lead { color: var(--p-inv-ink); margin-top: var(--s-5); }
 .hero__over .btn-row { margin-top: var(--s-6); }
 .hero--film .ly-play { position: relative; left: auto; bottom: auto; }
@@ -497,7 +497,7 @@ h1.ly-locked { white-space: nowrap; text-wrap: nowrap; }
 
 /* A statement finishes after its action and terms. */
 .hero--statement .hero__in { justify-content: flex-start; }
-.hero--statement h1 { font-size: var(--ly-h1-quiet); line-height: 1.1; max-width: 21ch; }
+.hero--statement h1 { font-size: var(--ly-h1-quiet); line-height: 1.1; max-width: 24ch; }
 .hero--statement .hero__lead { margin-top: var(--s-5); }
 .hero--statement .btn-row { margin-top: var(--s-6); }
 
