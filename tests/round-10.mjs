@@ -175,6 +175,32 @@ if (want('drawn-stand-in')) {
   ok('sections.md, photos.md and sections-library.md show an unphotographed product as a stand-in photograph of its kind, its UI or its specifications, never drawn (a drawing only on a drawn page)');
 }
 
+// ---------------------------------------------------------------- craft pairs off the test briefs (fix-16b, item 7)
+// r10 Moss and Pebble found their own briefs in the craft pairs (the mushroom-knight game, the stone mascot for a habit
+// tracker). A pair reworked onto another subject of its kind names none of the test brief's subject; the gallery copy
+// (assets/craft/index.html) says the same as the pair file
+if (want('craft-subjects')) {
+  const SUBJECT = {
+    'game-hero': /mushroom|knight|moss\s*(&|&amp;|and)\s*ember|MOSS &amp;|sunken forest|roguelike/i,
+    mascot: /\bflint\b|\bstone\b|habit/i,
+    'floor-plan': /canal|grachten/i,
+    'type-hero': /planner|utrecht|three priorities|matching app/i,
+    'photo-hero': /guesthouse/i, 'photo-fact': /guesthouse/i,
+    'photo-stand-in': /interior (studio|design)/i,
+    'proof-row': /port logistics|quaylink|vessel|berth/i,
+    section: /port logistics|truck|vessel|berth|\bquay\b/i,
+  };
+  assert.ok(SUBJECT['game-hero'].test('A pixel-art roguelike about a tiny mushroom knight') && SUBJECT.mascot.test('Flint, the stone that keeps a habit tracker company'), 'the scan finds the old subjects');
+  const gallery = fs.readFileSync(path.join(SKILL, 'assets/craft/index.html'), 'utf8');
+  const article = (html, id) => { const a = html.indexOf(`<article class="craft-pair" data-pair="${id}"`); return html.slice(a, html.indexOf('</article>', a)); };
+  for (const [id, re] of Object.entries(SUBJECT)) {
+    const own = article(fs.readFileSync(path.join(SKILL, 'assets/craft/pairs', id + '.html'), 'utf8'), id).replaceAll('../../', '../'), copy = article(gallery, id);
+    assert.ok(own.length > 500 && !re.test(own.replace(/<path[^>]*>/g, '')), id + ' still names a test brief\'s subject');
+    assert.equal(copy.replace(/\s+/g, ' '), own.replace(/\s+/g, ' ').replace('<h1>', '<h2>').replace('</h1>', '</h2>'), id + ': the gallery copy differs from the pair file');
+  }
+  ok('the reworked craft pairs (' + Object.keys(SUBJECT).join(', ') + ') name none of their test brief\'s subject, and the gallery says the same');
+}
+
 if (!browser) { console.log('(--no-browser: the browser checks were not run)'); process.exit(0); }
 
 // ---------------------------------------------------------------- the browser checks, both ways
