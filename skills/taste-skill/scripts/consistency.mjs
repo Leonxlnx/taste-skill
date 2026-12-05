@@ -132,6 +132,7 @@
 //   severity   text-only FAILs a quote or the closing call, and every text-only section when there are two or more (a lone
 //              FAQ or price list stays a WARN; a closing call drawn as one great button is its own picture);
 //              heading-scale FAILs a figure set over the section headings (1.08x the h2 or more), not only over the h1
+//              (fix-16b: the page's one display numeral, marked as a figure or in the signature section, is let go)
 //   added in v5 (what the adversarial check found passing)
 //   render     empty-visual also shoots each screen again with every picture's, canvas's and effect canvas's own content
 //              hidden: the same pixels both times is a visual that shows only its ground, a gradient as much as one
@@ -6058,9 +6059,14 @@ function lib(itemContext) {
       if (el.closest('.stage, .panel, .panel__screen, .frame, [data-ui-pause-host]') && el.closest('.stage, .panel, .panel__screen, .frame, [data-ui-pause-host]') !== el) continue; // cut by its panel on purpose
       cands.push({ el, r });
     }
+    // a card in the hero cropped where the hero ends, at the fold, is cropped by the fold (hero-fold wants the hero to
+    // end there): r10 Pebble's phone in a collage hero was told by hero-fold when the hero grew to hold it and by
+    // fold-card when its panel cut it. A crop above the fold, by the card's own panel, is still a FAIL
+    const heroEnd = hero ? hero.getBoundingClientRect().bottom : null;
     for (const { el, r } of cands) {
       if (cands.some((o) => o.el !== el && o.el.contains(el))) continue;
       const v = clipRect(el, r);
+      if (hero && hero.contains(el) && Math.abs(heroEnd - vh) <= 4 && v.bottom >= vh - 4) continue;
       if (v.bottom < r.bottom - 12) {
         const by = clips(el).filter((k) => k.y && k.bottom < r.bottom - 12).pop();
         add(out, 'fold-card', 'FAIL', el, `the ${Math.round(r.width)}x${Math.round(r.height)} card starts on the first screen and is cut at its bottom by ${by ? sel(by.a) : 'its section'}: its lower edge never shows`, [v]);
@@ -6329,6 +6335,11 @@ function lib(itemContext) {
       }
       if (!worst) continue;
       const base = Math.min(...worst.row.map((o) => o.q.top));
+      // a dealt stagger (the library's staggered patterns: every other column one step lower) is built on purpose (r10
+      // Haus Alma and Oriel FAILed it as dealt): two levels, alternating, a step of 24px or more, in a section built to a
+      // staggered pattern or a row marked data-stagger. An uneven one is still a FAIL
+      const offs = worst.row.map((o) => o.q.top - base);
+      if (p.closest('[data-pattern*="stagger"], [data-stagger]') && Math.abs(offs[1] - offs[0]) >= 24 && offs.every((v, i) => Math.abs(v - offs[i % 2]) <= 4)) continue;
       add(out, 'top-stagger', worst.spread > 8 ? 'FAIL' : 'WARN', p, `${worst.row.length} boxes side by side start at different heights (+${worst.row.map((o) => Math.round(o.q.top - base)).join(', +')}px)`, worst.row.map((o) => o.q));
     }
   }
@@ -8788,7 +8799,9 @@ function lib(itemContext) {
       if (SKIP.has(e.tagName) || isSvgPart(e) || !ownText(e) || inDrawn(e) || inFixed(e) || e.closest('header nav, nav, ' + INTER)) continue;
       const t = full(e); if (t.length > 16 || !/\d/.test(t) || !visible(e)) continue;
       const fs = parseFloat(CS(e).fontSize) || 16; if (fs < 24) continue;
-      out.figures.push({ ownData: !!e.closest('section[data-own] figure'), id: idOf(e), sel: sel(e), text: t, fs: Math.round(fs * 10) / 10, head: !!e.closest(HEADS), foot: !!e.closest('footer'), sec: secIndex(e), doc: doc(e) });
+      out.figures.push({ ownData: !!e.closest('section[data-own] figure'), id: idOf(e), sel: sel(e), text: t, fs: Math.round(fs * 10) / 10, head: !!e.closest(HEADS), foot: !!e.closest('footer'), sec: secIndex(e), doc: doc(e),
+        // the kit marks a figure with data-reveal="count", data-m-count or .t-stat (motion.md, system.css)
+        marked: !!e.closest('[data-reveal="count"], [data-m-count], .t-stat'), sig: !!e.closest('[data-signature]') });
     }
     // where each section's heading starts (a left-aligned heading off the page margin), and whether a visual sits left of it
     S.forEach((s, i) => {
@@ -9571,7 +9584,7 @@ const FIX = {
   spill: 'keep the box inside the panel it starts on: shrink it, or grow the panel to hold it; a picture laid across its neighbour\'s or a band\'s edge on purpose (craft.md, Break the grid) carries data-overlap on itself or its figure',
   'off-viewport': 'keep it inside the screen at this width: let it shrink, wrap or stack',
   'row-gap': 'fill the row at this width: span the columns, or stack the split',
-  'fold-card': 'end the card inside the first screen, or start it lower, so its whole edge shows',
+  'fold-card': 'end the card inside the first screen, or start it lower, so its whole edge shows; in the hero, let its frame run to the end of the hero at the fold, so the fold crops it',
   'hover-spill': 'keep the hover state inside its column: no growth past the container',
   'collide': 'on a phone nothing lies on anything else: let the section grow with its content (never a fixed height) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar\'s height (top: the first section; end: the footer)',
   'tap-size': 'make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box',
@@ -9816,8 +9829,12 @@ function extrasFindings(X, PG, AU, first, later, vw) {
   const push = (check, sev, x, msg, extra) => later.push(Object.assign({ check, sev, id: x ? x.id || 0 : 0, sel: x ? x.sel : '(the page)', text: x ? String(x.text || '').slice(0, 48) : '', msg, doc: x ? x.doc || null : null }, extra || {}));
   for (const u of X.units.filter((x) => !x.drawn).slice(0, 4)) push('unit-break', 'WARN', u, `"${u.what}" breaks across two lines: the number ends one line and its unit starts the next`);
   for (const t of X.tabWraps) push('tab-wrap', 'WARN', t, `the row of ${t.n} tabs wraps onto ${t.rows} lines and leaves "${t.text.slice(0, 30)}" alone on the last`);
-  // figures: one larger than the h1 (a FAIL), figures of the page in sizes far apart (a WARN)
-  const figs = X.figures.filter((f) => !f.foot && !f.head);
+  // figures: one larger than the h1 (a FAIL), figures of the page in sizes far apart (a WARN). The page's one display
+  // numeral (compose.md: "one display numeral or word per page may leave the type scale") is let go: the largest
+  // figure that is no heading and is marked as the kit marks a figure (data-reveal="count", data-m-count, .t-stat) or
+  // set in the signature section (r10 Fika: a 216px bun count in #box over a 64px h1; Haus Alma). A second one is not
+  const display = X.figures.filter((f) => !f.foot && !f.head && (f.marked || f.sig)).sort((a, b) => b.fs - a.fs)[0] || null;
+  const figs = X.figures.filter((f) => !f.foot && !f.head && f !== display);
   const h1s = PG ? PG.heads.filter((h) => h.level === 1 && !h.foot).map((h) => h.fs) : [];
   const top = h1s.length ? Math.max(...h1s) : null;
   const overTitle = figs.filter(x => top && x.fs > top + 0.5);

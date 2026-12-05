@@ -70,7 +70,8 @@
   later is never covered. kit-edited and checker-gaming cannot be waived;
   more than 5 waivers is itself a FAIL. Waivers are printed so the report can list them.
 
-  Rounds (.taste-skill/gate.json): a run whose page or waivers changed since the last round is a round, but a hook
+  Rounds (.taste-skill/gate.json): a run whose page or waivers changed since the last round is a round (a FAIL, an
+  ERROR or a PASS; a polish-step run is labelled with the round it follows, "-r<k>-polish", and spends none), but a hook
   stop before the gate's first run by hand in the build is not (it lists the FAILs and blocks; that first run by
   hand counts the page's round). After a hook block, the next stop on the unchanged page is allowed once without a
   round (a question to the user: the block says "just stop again"); other stops on it block twice without a round
@@ -1421,13 +1422,13 @@ function printAll(head) {
   if (crashed) print(`  not checked: ${found.crashed.join('; ')}`);
   for (const ask of found.asks || []) print('  '+ask.line+(ask.hint ? ' '+ask.hint : ''));
 }
-function archiveRun(status) {
+function archiveRun(status, tag = '') {
   const dir = path.join(gateDir,'runs');
   ensureDir(dir);
   let time = Date.now();
   for (;;) {
     const at = new Date(time++).toISOString();
-    const name = at.replace(/:/g,'-')+'-r'+(state.round || 0)+'.json';
+    const name = at.replace(/:/g,'-')+'-r'+(state.round || 0)+tag+'.json';
     const snapshot = {at,status,round:state.round || 0,quick:QUICK,reused,page:relPage,fingerprint:PAGE_FP,
       checkFingerprint:FP,...found,open,waivers:W.waivers,waived:W.waived};
     try { writeNew(path.join(dir,name),JSON.stringify(snapshot,null,2)+'\n'); }
@@ -1435,10 +1436,13 @@ function archiveRun(status) {
     return 'gate/runs/'+name;
   }
 }
+// a polish-step run is labelled as one (its run file "-r<k>-polish", its history entry "polish"): it follows round k and
+// spends none, so the run after it on a changed page is round k + 1 (r10 Haus Alma: FAIL, polish, PASS all read "round 1")
 const record = (status, extra = {}) => {
-  state.latestRun = archiveRun(status);
+  state.latestRun = archiveRun(status, extra.polish ? '-polish' : '');
   Object.assign(state, { status, fp: FP, page: relPage, found, open: open.map(({ hard, ...f }) => f), waived: W.waived, ignoredWaivers: W.waivers.filter(w => w.invalid).map(ignoredWaiver), warnCount: found.warns.length, ...extra });
-  const entry = { at: new Date().toISOString(), mode: HOOK ? 'hook' : QUICK ? 'quick' : 'manual', ...(HOOK ? { host: HOOK } : {}), status, fails: n, round: state.round, reused, stopHookActive: !!input.stop_hook_active };
+  if (!extra.polish) delete state.polish;
+  const entry = { at: new Date().toISOString(), mode: HOOK ? 'hook' : QUICK ? 'quick' : 'manual', ...(HOOK ? { host: HOOK } : {}), status, fails: n, round: state.round, ...(extra.polish ? { polish: extra.polish } : {}), reused, stopHookActive: !!input.stop_hook_active };
   state.history = [...(state.history || []), entry].slice(-20);
   if (HOOK && !T.done) T.entry = entry;
   try { save(); return true; } catch (e) { process.stderr.write('gate: could not write gate.json: ' + e.message + '\n'); return false; }
@@ -1483,11 +1487,15 @@ if (n === 0 && !crashed) {
   if (pol && pol.check) polishOpen(pol);
   if (pol && pol.warn) found.warns.push({ check: 'gate-check', where: 'the polish step', msg: pol.warn, fix: 'nothing on the page: a fault in the gate or inspect.mjs; name it in your report', widths: [], from: 'gate' });
   if (pol && pol.note) print(`gate: ${pol.note}`);
+  // a PASS on a changed page (or changed waivers) is a round like a FAIL (the rule at the top): before r10 only a FAIL
+  // counted one, so FAIL, polish, PASS all read "round 1". The polish runs between spend none; a hook stop before the
+  // first run by hand counts none, and the round such a stop left uncounted is counted here
+  if (!early && (state.roundKey !== ROUND_KEY || state.roundFree)) Object.assign(state, { round: (state.round || 0) + 1, roundKey: ROUND_KEY, roundFree: false });
   // the page as it passed: a later run on a changed page checks it again (one more round)
   record('pass', { closedFp: PAGE_FP });
   closeMarker();
   if (HOOK) { const ignored = badWaivers(); allow(ignored || 'GATE: PASS', !ignored); }
-  printAll('gate: no open FAIL');
+  printAll(`gate: no open FAIL${state.round ? ` (round ${state.round} of ${MAX})` : ''}`);
   console.log('GATE: PASS'); process.exit(0);
 }
 

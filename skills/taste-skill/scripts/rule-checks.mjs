@@ -118,6 +118,19 @@ export function rulesLib() {
     return hs.map((h) => ({ tag: h.localName, sel: sel(h), text: h.innerText.trim().replace(/\s+/g, ' ').slice(0, 70), ...linesOf(h) }));
   }
   // what a section shows: text lines, pictures and boxes (a ground or a layer as large as the section is no content)
+  // the part of a box its clipping ancestors (inside the section) let show: a parallax picture is laid --depth taller
+  // than its frame (motion.css), and its frame's edge is what the visitor sees (r10 Ostra: "padded -48px")
+  function clipped(e, r, s) {
+    let { left, top, right, bottom } = r;
+    for (let a = e.parentElement; a && a !== s.parentElement; a = a.parentElement) {
+      const c = getComputedStyle(a), x = c.overflowX !== 'visible', y = c.overflowY !== 'visible';
+      if (!x && !y) continue;
+      const q = a.getBoundingClientRect();
+      if (x) { left = Math.max(left, q.left); right = Math.min(right, q.right); }
+      if (y) { top = Math.max(top, q.top); bottom = Math.min(bottom, q.bottom); }
+    }
+    return { left, top, right, bottom, width: right - left, height: bottom - top };
+  }
   function contentBoxes(s) {
     const S = s.getBoundingClientRect(), sb = getComputedStyle(s).backgroundColor, out = [];
     const big = (r) => r.width >= S.width * 0.85 && r.height >= S.height * 0.85;
@@ -130,7 +143,7 @@ export function rulesLib() {
     for (const e of s.querySelectorAll('*')) {
       if (e.closest('svg') && e.localName !== 'svg') continue;
       if (!shown(e)) continue;
-      const r = e.getBoundingClientRect(); if (big(r)) continue;
+      const r = clipped(e, e.getBoundingClientRect(), s); if (r.width <= 1 || r.height <= 1 || big(r)) continue;
       const cs = getComputedStyle(e);
       const media = /^(img|picture|video|canvas|svg|iframe|input|textarea|select|button)$/.test(e.localName);
       const fill = cs.backgroundColor !== 'rgba(0, 0, 0, 0)' && cs.backgroundColor !== 'transparent' && cs.backgroundColor !== sb;
@@ -145,7 +158,9 @@ export function rulesLib() {
   // each section read with its middle on the screen's middle: a part that follows the scroll (a parallax picture) sits
   // near its own place there, and a reveal there has run
   async function cramped(phone) {
-    const S = sections(), hero = heroOf(), out = { pads: [], heads: [], gaps: [], edges: [] };
+    // the page's dealt density (system.css --density: compact .875, forced to 1 on a phone) scales the padding floor
+    const density = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--density')) || 1;
+    const S = sections(), hero = heroOf(), out = { pads: [], heads: [], gaps: [], edges: [], density };
     document.documentElement.style.scrollBehavior = 'auto';
     // a section's ground: its own colour or picture, else the page's (two neighbours on one ground share the air between them)
     const groundOf = (s) => { for (let x = s; x; x = x.parentElement) { const c = getComputedStyle(x); if (c.backgroundImage !== 'none') return 'image'; if (c.backgroundColor !== 'rgba(0, 0, 0, 0)' && c.backgroundColor !== 'transparent') return c.backgroundColor; } return 'none'; };
@@ -154,7 +169,12 @@ export function rulesLib() {
       { const q = s.getBoundingClientRect(); scrollTo(0, Math.max(0, scrollY + q.top + q.height / 2 - innerHeight / 2)); await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 160))); }
       const R = s.getBoundingClientRect(); if (R.height < 40) { prev = null; continue; }
       const big = (r) => r.width >= R.width * 0.85 && r.height >= R.height * 0.85;
-      const B = contentBoxes(s); if (!B.length) { prev = null; continue; }
+      // a picture that bleeds to a screen edge and runs flush to the section's top or bottom (an .edge-split or
+      // .colour-half photograph, a full-bleed picture stacked over the words on a phone) is the section's own edge,
+      // not content padded inside it: the air is read from the rest (r10 Ostra and Oriel: edge-split "padded 0px")
+      const bleeds = (b) => !b.text && !!b.el.closest('img, picture, video, figure, .edge-photo') && (b.r.left <= 1 || b.r.right >= innerWidth - 1) && (b.r.top <= R.top + 2 || b.r.bottom >= R.bottom - 2);
+      const all = contentBoxes(s), inner = all.filter((b) => !bleeds(b) && !(b.el.closest('.edge-photo') && bleeds({ ...b, el: b.el.closest('.edge-photo'), r: b.el.closest('.edge-photo').getBoundingClientRect() })));
+      const B = inner.length ? inner : all; if (!B.length) { prev = null; continue; }
       const top = Math.round(Math.min(...B.map((b) => b.r.top)) - R.top), bottom = Math.round(R.bottom - Math.max(...B.map((b) => b.r.bottom))), ground = groundOf(s);
       // on the ground of the section above, the air between their contents is read whole: two paddings' worth
       const shared = prev && prev.ground === ground && ground !== 'image' ? prev.bottom + top : null;
@@ -541,7 +561,9 @@ export const rulesMod = {
         if (desk || phone) {
           const C = await ctx.safe('cramped', () => tab.eval(`window.__rl.cramped(${phone})`));
           if (C) {
-            const pad = phone ? 64 : 104, head = phone ? 28 : 40, G = [];
+            // a compact page (data-density="compact": 112px at 1440) keeps the same slack under its own padding as a
+            // default one under 128 (r10 Ostra: 112px measured 103 from the heading's glyphs); open never raises it
+            const pad = Math.round((phone ? 64 : 104) * Math.min(1, C.density || 1)), head = phone ? 28 : 40, G = [];
             for (const s of C.pads) {
               // on one ground with its neighbour the air between the two contents counts whole: two paddings' worth
               const topLow = s.top < pad && !(s.shared != null && s.shared >= pad * 2), botLow = s.bottom < pad && !(s.sharedNext != null && s.sharedNext >= pad * 2);

@@ -923,6 +923,12 @@
           grid-row: 1 / span 3;
         }
       }
+      /* the kit's 56px place h2 (fix-16b) holds two lines in four columns from 1200 only: the heading and its lead
+         stand above the stage under that */
+      @media (min-width: 701px) and (max-width: 1199px) {
+        #main #proof .reading-column :is(h2, .intro) { grid-column: 1 / -1; }
+        #main #proof .stage { grid-column: 1 / -1; grid-row: auto; }
+      }
       @media (max-width: 700px) {
         #main #close .reading-column {
           display: block;

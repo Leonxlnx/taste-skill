@@ -45,7 +45,7 @@ puts JSON.parse(File.read("reading.json"))["mm"]</code></pre>
 [data-own="environment-setup"] .work { grid-column: span 8; min-width: 0; }
 [data-own="environment-setup"] [role="tablist"] { display: flex; flex-wrap: wrap; gap: var(--s-2); }
 [data-own="environment-setup"] [role="tab"] { min-height: var(--btn-h); padding: var(--s-2) var(--s-4); color: var(--muted); background: transparent; border: 0; border-bottom: 1px solid var(--line); cursor: pointer; }
-[data-own="environment-setup"] [role="tab"][aria-selected="true"] { color: var(--ink); border-color: var(--ink); font-weight: 600; }
+[data-own="environment-setup"] [role="tab"][aria-selected="true"] { color: var(--ink); border-color: var(--ink); font-weight: 500; }
 [data-own="environment-setup"] article { margin-top: var(--s-3); padding: var(--s-5); background: var(--surface); border-radius: var(--r-md); }
 [data-own="environment-setup"] pre { margin: 0; max-width: 100%; overflow-x: auto; padding-block: var(--s-2) var(--s-4); }
 [data-own="environment-setup"] :is(pre,code,samp) { font-family: var(--font-mono); font-size: var(--t-small); }
@@ -59,7 +59,7 @@ puts JSON.parse(File.read("reading.json"))["mm"]</code></pre>
 @media (max-width: 1023px) { [data-own="environment-setup"] .setup { grid-template-columns: 1fr; } [data-own="environment-setup"] aside, [data-own="environment-setup"] .work { grid-column: 1; } [data-own="environment-setup"] aside p { max-width: 60ch; } }
 [data-own="environment-setup"] article pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 [data-own="environment-setup"] .output { align-items: baseline; }
-[data-own="environment-setup"] samp { color: var(--action); font-weight: 600; }
+[data-own="environment-setup"] samp { color: var(--action); font-weight: 500; }
 </style>
 
 <script type="module">

@@ -50,7 +50,7 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
 <article class="craft-pair" data-pair="mascot" id="mascot">
   <header class="craft-head">
     <h1>A mascot in three poses</h1>
-    <p>Flint, the stone that keeps a habit tracker company. The crude sheet changes one arm between poses. The finished sheet uses one rig, three tones a colour, a face of five marks, and poses that move the whole body.</p>
+    <p>Sprout, the seed that keeps a plant-care app company. The crude sheet changes one arm between poses. The finished sheet uses one rig, three tones a colour, a face of five marks, and poses that move the whole body.</p>
   </header>
   <div class="pair" data-layout="side">
     <figure class="crude">
@@ -62,58 +62,61 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
       <rect x="35" y="110" width="22" height="10" rx="5"/><rect x="71" y="110" width="22" height="10" rx="5"/>
       <path d="M22 96C12 66 30 30 64 28C100 26 118 58 108 94C105 108 90 114 64 114C38 114 26 108 22 96Z"/>
       <path d="M8 86C40 72 84 74 122 90L122 100C84 88 40 86 8 100Z" clip-path="url(#masc-clip)" fill="#e3e5e4"/>
+      <path d="M64 28C62 18 70 12 80 12C78 22 72 28 64 28Z" fill="#7aa055"/>
     </g>
     <g id="masc-eyes"><circle cx="48" cy="58" r="7" fill="#fff"/><circle cx="80" cy="58" r="7" fill="#fff"/><circle cx="50" cy="59" r="3.2"/><circle cx="82" cy="59" r="3.2"/><path d="M56 72Q64 79 72 72" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
   </defs>
-  <g fill="#404b4c" stroke-linecap="round">
+  <g fill="#6e5a44" stroke-linecap="round">
     <g transform="translate(40 170) scale(1.35)">
-      <path d="M21 82Q5 74 7 52" fill="none" stroke="#404b4c" stroke-width="9"/><circle cx="7" cy="50" r="7"/>
-      <path d="M107 84Q118 94 114 106" fill="none" stroke="#404b4c" stroke-width="9"/>
+      <path d="M21 82Q5 74 7 52" fill="none" stroke="#6e5a44" stroke-width="9"/><circle cx="7" cy="50" r="7"/>
+      <path d="M107 84Q118 94 114 106" fill="none" stroke="#6e5a44" stroke-width="9"/>
       <use href="#masc-base"/><use href="#masc-eyes"/>
     </g>
     <g transform="translate(234 164) scale(1.35)">
-      <path d="M21 82Q5 74 7 52" fill="none" stroke="#404b4c" stroke-width="9"/><circle cx="7" cy="50" r="7"/>
-      <path d="M107 82Q123 74 121 52" fill="none" stroke="#404b4c" stroke-width="9"/><circle cx="121" cy="50" r="7"/>
+      <path d="M21 82Q5 74 7 52" fill="none" stroke="#6e5a44" stroke-width="9"/><circle cx="7" cy="50" r="7"/>
+      <path d="M107 82Q123 74 121 52" fill="none" stroke="#6e5a44" stroke-width="9"/><circle cx="121" cy="50" r="7"/>
       <use href="#masc-base"/><use href="#masc-eyes"/>
     </g>
     <g transform="translate(428 170) scale(1.35)">
-      <path d="M21 84Q10 94 14 106" fill="none" stroke="#404b4c" stroke-width="9"/>
-      <path d="M107 84Q118 94 114 106" fill="none" stroke="#404b4c" stroke-width="9"/>
+      <path d="M21 84Q10 94 14 106" fill="none" stroke="#6e5a44" stroke-width="9"/>
+      <path d="M107 84Q118 94 114 106" fill="none" stroke="#6e5a44" stroke-width="9"/>
       <use href="#masc-base"/>
       <g fill="none" stroke="#fff" stroke-width="3"><path d="M41 62Q48 68 55 62"/><path d="M73 62Q80 68 87 62"/></g>
     </g>
   </g>
 </svg>
       </div>
-      <figcaption><b>As built.</b> The pose sheet of a test page for a habit tracker (round 7): one slate fill, one white band, 9 px stroke arms. The body is the same upright shape in every pose.</figcaption>
+      <figcaption><b>As built.</b> The pose sheet as first drawn: one brown fill, one pale seam, a flat leaf, 9 px stroke arms. The body is the same upright shape in every pose.</figcaption>
     </figure>
     <figure class="finished">
       <div class="stage">
-<svg viewBox="0 0 640 500" role="img" aria-label="Finished pose sheet: Flint waving, cheering in the air and asleep, and the same three at 48 pixels">
+<svg viewBox="0 0 640 500" role="img" aria-label="Finished pose sheet: Sprout waving, cheering in the air and asleep, and the same three at 48 pixels">
   <defs>
-    <!-- THE RIG. One body, one band, one set of face parts. A pose only moves them. -->
+    <!-- THE RIG. One body, one seam, one leaf, one set of face parts. A pose only moves them. -->
     <path id="mas-shape" d="M34 120C30 78 56 48 98 46C142 44 170 76 167 118C165 148 142 162 100 162C58 162 37 150 34 120Z"/>
     <clipPath id="mas-clip"><use href="#mas-shape"/></clipPath>
     <!-- the shade is whatever the light (an ellipse toward the upper left) does not reach -->
     <mask id="mas-shade"><rect x="0" y="0" width="200" height="200" fill="#fff"/><ellipse cx="88" cy="94" rx="78" ry="64" fill="#000"/></mask>
     <g id="mas-body">
-      <use href="#mas-shape" fill="#587a86"/>
+      <use href="#mas-shape" fill="#9a6b3f"/>
       <g clip-path="url(#mas-clip)">
         <!-- light tone: where the form turns toward the light -->
-        <ellipse cx="78" cy="80" rx="52" ry="36" fill="#6f95a1"/>
-        <!-- the band, bent around the stone so it reads as round, not as a flat stripe -->
-        <path d="M24 128C62 142 136 142 176 124L176 142C138 160 60 160 24 146Z" fill="#f6ead2"/>
+        <ellipse cx="78" cy="80" rx="52" ry="36" fill="#b8865a"/>
+        <!-- the seam, bent around the seed so it reads as round, not as a flat stripe -->
+        <path d="M24 128C62 142 136 142 176 124L176 142C138 160 60 160 24 146Z" fill="#f1dcb8"/>
         <path d="M24 128C62 142 136 142 176 124" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/>
         <!-- speckles: the smallest scale of detail -->
-        <g fill="#2e4852" opacity=".28"><circle cx="134" cy="72" r="2.2"/><circle cx="146" cy="88" r="1.5"/><circle cx="124" cy="60" r="1.3"/><circle cx="52" cy="112" r="1.6"/><circle cx="150" cy="106" r="1.2"/></g>
-        <!-- shade tone over body and band alike -->
-        <rect x="0" y="0" width="200" height="200" fill="#1f343d" opacity=".34" mask="url(#mas-shade)"/>
+        <g fill="#4a2f18" opacity=".28"><circle cx="134" cy="72" r="2.2"/><circle cx="146" cy="88" r="1.5"/><circle cx="124" cy="60" r="1.3"/><circle cx="52" cy="112" r="1.6"/><circle cx="150" cy="106" r="1.2"/></g>
+        <!-- shade tone over body and seam alike -->
+        <rect x="0" y="0" width="200" height="200" fill="#2b1a0c" opacity=".34" mask="url(#mas-shade)"/>
         <!-- bounce light from the ground along the lower edge -->
         <path d="M60 160C90 166 126 164 150 152" fill="none" stroke="#f3ecdf" stroke-width="3" opacity=".25"/>
       </g>
       <!-- highlight: one soft shape and one dot -->
       <ellipse cx="66" cy="68" rx="15" ry="8" fill="#fff" opacity=".42" transform="rotate(-32 66 68)"/>
       <circle cx="86" cy="57" r="3" fill="#fff" opacity=".5"/>
+      <!-- the leaf: two blades in two greens and a vein, the one part that is not the body's colour -->
+      <path d="M100 47C98 36 92 28 82 24C80 36 88 46 100 47Z" fill="#6e9a48"/><path d="M100 47C104 34 114 26 128 25C126 38 114 47 100 47Z" fill="#8cbf5c"/><path d="M100 47C108 38 116 31 124 28" fill="none" stroke="#4f7a32" stroke-width="1.6" stroke-linecap="round"/>
     </g>
     <!-- faces: five marks each, sized to survive at 48 px (eye 13 x 16 of 200) -->
     <g id="mas-cheeks" fill="#ef8f76" opacity=".55"><ellipse cx="62" cy="112" rx="9" ry="5.5"/><ellipse cx="136" cy="110" rx="9" ry="5.5"/></g>
@@ -133,7 +136,7 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
       <g fill="none" stroke="#14242b" stroke-width="3.4" stroke-linecap="round"><path d="M72 99Q80 106 88 99"/><path d="M112 97Q120 104 128 97"/></g>
       <ellipse cx="100" cy="113" rx="3.4" ry="4" fill="#14242b"/>
     </g>
-    <g id="mas-foot"><ellipse rx="17" ry="9.5" fill="#34505b"/><ellipse cx="-3" cy="-3" rx="9" ry="3.5" fill="#587a86" opacity=".7"/></g>
+    <g id="mas-foot"><ellipse rx="17" ry="9.5" fill="#5c3b1f"/><ellipse cx="-3" cy="-3" rx="9" ry="3.5" fill="#9a6b3f" opacity=".7"/></g>
     <!-- limbs: one stroke a step darker than the body (the far arm two steps), so they separate by tone, not by outline -->
 
     <!-- POSE 1: wave. The whole body leans 7 degrees away from the raised arm; weight on the far foot. -->
@@ -141,10 +144,10 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
       <ellipse cx="102" cy="171" rx="64" ry="9" fill="#5b4a2c" opacity=".2"/>
       <use href="#mas-foot" transform="translate(74 163) rotate(-6)"/><use href="#mas-foot" transform="translate(130 164) rotate(8)"/>
       <g transform="rotate(-7 100 165)">
-        <g fill="none" stroke-linecap="round"><path d="M158 112Q188 100 180 60" stroke="#49697a" stroke-width="16"/><path d="M42 120Q22 132 40 146" stroke="#3f5d6b" stroke-width="16"/></g>
+        <g fill="none" stroke-linecap="round"><path d="M158 112Q188 100 180 60" stroke="#855a33" stroke-width="16"/><path d="M42 120Q22 132 40 146" stroke="#6f4a28" stroke-width="16"/></g>
         <use href="#mas-body"/><use href="#mas-face-open"/>
         <!-- two arcs for the motion of the hand -->
-        <g fill="none" stroke="#587a86" stroke-width="3" stroke-linecap="round" opacity=".55"><path d="M162 46Q172 38 184 40"/><path d="M196 52Q203 62 200 74"/></g>
+        <g fill="none" stroke="#9a6b3f" stroke-width="3" stroke-linecap="round" opacity=".55"><path d="M162 46Q172 38 184 40"/><path d="M196 52Q203 62 200 74"/></g>
       </g>
     </g>
 
@@ -153,24 +156,24 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
       <ellipse cx="100" cy="174" rx="44" ry="6" fill="#5b4a2c" opacity=".14"/>
       <g transform="translate(0 -26) translate(100 162) scale(.95 1.07) translate(-100 -162)">
         <use href="#mas-foot" transform="translate(72 166) rotate(24)"/><use href="#mas-foot" transform="translate(128 166) rotate(-24)"/>
-        <g fill="none" stroke-linecap="round"><path d="M44 106Q18 88 26 54" stroke="#49697a" stroke-width="16"/><path d="M156 106Q182 88 174 54" stroke="#49697a" stroke-width="16"/></g>
+        <g fill="none" stroke-linecap="round"><path d="M44 106Q18 88 26 54" stroke="#855a33" stroke-width="16"/><path d="M156 106Q182 88 174 54" stroke="#855a33" stroke-width="16"/></g>
         <use href="#mas-body"/><use href="#mas-face-joy"/>
       </g>
-      <!-- what the cheer is about: the day's tick, and three sparks in the page's two accents -->
-      <g transform="translate(100 -8)"><circle r="15" fill="#e2664a"/><path d="M-6.5 0.5l4.5 4.5 8.5-9.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <!-- what the cheer is about: the day's watering, a drop, and three sparks in the page's two accents -->
+      <g transform="translate(100 -38)"><path d="M0 -17C8 -6 12 0 12 5A12 12 0 0 1 -12 5C-12 0 -8 -6 0 -17Z" fill="#4a9bd1"/><path d="M-5 2C-5 -1 -3 -4 -1 -6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".8"/></g>
       <g fill="#e2a23a"><circle cx="40" cy="4" r="4"/><rect x="158" y="-4" width="8" height="8" rx="2" transform="rotate(20 162 0)"/></g>
-      <circle cx="192" cy="8" r="3" fill="#587a86"/><circle cx="20" cy="34" r="2.5" fill="#e2664a"/>
+      <circle cx="192" cy="8" r="3" fill="#9a6b3f"/><circle cx="20" cy="34" r="2.5" fill="#e2664a"/>
     </g>
 
     <!-- POSE 3: asleep. Squashed 14% and wider, arms down, feet pushed forward. The shadow spreads. -->
     <g id="mas-sleep">
       <ellipse cx="100" cy="172" rx="76" ry="10" fill="#5b4a2c" opacity=".24"/>
       <g transform="translate(100 166) scale(1.1 .86) translate(-100 -166) rotate(4 100 166)">
-        <g fill="none" stroke-linecap="round"><path d="M42 122Q26 140 40 156" stroke="#3f5d6b" stroke-width="16"/><path d="M158 122Q174 140 160 156" stroke="#49697a" stroke-width="16"/></g>
+        <g fill="none" stroke-linecap="round"><path d="M42 122Q26 140 40 156" stroke="#6f4a28" stroke-width="16"/><path d="M158 122Q174 140 160 156" stroke="#855a33" stroke-width="16"/></g>
         <use href="#mas-body"/><use href="#mas-face-sleep"/>
       </g>
       <use href="#mas-foot" transform="translate(70 168) scale(1.05)"/><use href="#mas-foot" transform="translate(132 169) scale(1.05)"/>
-      <g font-family="var(--font-text)" font-weight="700" fill="#587a86"><text x="150" y="52" font-size="20" opacity=".85">z</text><text x="166" y="34" font-size="15" opacity=".6">z</text><text x="178" y="20" font-size="11" opacity=".4">z</text></g>
+      <g font-family="var(--font-text)" font-weight="700" fill="#9a6b3f"><text x="150" y="52" font-size="20" opacity=".85">z</text><text x="166" y="34" font-size="15" opacity=".6">z</text><text x="178" y="20" font-size="11" opacity=".4">z</text></g>
     </g>
   </defs>
 
@@ -183,9 +186,9 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
   <use href="#mas-cheer" transform="translate(206 100) scale(1.14)"/>
   <use href="#mas-sleep" transform="translate(410 100) scale(1.14)"/>
 
-  <g font-family="var(--font-text)" font-size="13" fill="#6b5f4b" text-anchor="middle"><text x="108" y="344">Hello</text><text x="320" y="344">Day done</text><text x="524" y="344">Rest day</text></g>
+  <g font-family="var(--font-text)" font-size="13" fill="#6b5f4b" text-anchor="middle"><text x="108" y="344">Hello</text><text x="320" y="344">Watered</text><text x="524" y="344">Rest day</text></g>
 
-  <!-- the proof: the same three at 48 px. Eyes, mouth and band still read. -->
+  <!-- the proof: the same three at 48 px. Eyes, mouth and leaf still read. -->
   <g transform="translate(32 392)">
     <rect x="0" y="0" width="576" height="76" rx="14" fill="#fbf7ee"/>
     <text x="20" y="43" font-family="var(--font-text)" font-size="13" fill="#6b5f4b">The same rig at 48 px, and at 24 px</text>
@@ -203,11 +206,11 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
   <section class="moves" aria-label="The moves that made the difference">
     <h3>The moves that made the difference</h3>
     <ol>
-<li><b>Shape language</b> One low, wide, slightly lopsided stone. Every part (feet, hands, cheeks) is a rounder, smaller version of it; nothing has a corner.</li>
-<li><b>One light, three tones</b> Base, a light ellipse toward the upper left and a shade crescent on the lower right, laid over body and band alike. The crude one has a single slate fill.</li>
+<li><b>Shape language</b> One low, wide, slightly lopsided seed with a leaf on top. Every part (feet, hands, cheeks) is a rounder, smaller version of it; nothing has a corner.</li>
+<li><b>One light, three tones</b> Base, a light ellipse toward the upper left and a shade crescent on the lower right, laid over body and seam alike. The crude one has a single brown fill.</li>
 <li><b>A face that reads at 48</b> Two eyes, two glints, one mouth, set wide and low. The eyes are 13 x 16 of a 200 unit body, so they are 3 x 4 px at 48 and still two dots at 24.</li>
 <li><b>Pose from weight</b> Wave leans the whole body 7 degrees; cheer leaves the ground and stretches 7%; sleep squashes 14% and spreads. The ground shadow follows each one.</li>
-<li><b>One rig</b> Body, band, feet and three faces are defined once and reused. A pose is a transform and two arm paths, so the character cannot drift between drawings.</li>
+<li><b>One rig</b> Body, seam, leaf, feet and three faces are defined once and reused. A pose is a transform and two arm paths, so the character cannot drift between drawings.</li>
 <li><b>Highlight, core, contact</b> One soft highlight and a dot, a bounce light along the lower edge, and an oval contact shadow at 14 to 24% under the feet.</li>
     </ol>
   </section>

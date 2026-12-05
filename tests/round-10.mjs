@@ -272,6 +272,68 @@ if (want('art')) {
   ok('--has art holds only for art the brief says the client supplies; a style it names (pixel art, line art, 16-bit art) is left out, and the plan and SKILL.md say so');
 }
 
+// ---------------------------------------------------------------- weights 400 and 500 in the kit (fix-16b, item 5)
+// r10 Lumen: the plan card's price (ui/cards.css) was set at weight 600, which layout-v4.md bans for text (400 and 500;
+// 600 only for the nav mark's initial tile). The kit's page CSS (cards, sections, own sections) sets no text at 600
+if (want('weights')) {
+  const heavy = (css) => [...css.matchAll(/font(?:-weight)?\s*:\s*(?:600|700|800)\b/g)].length;
+  assert.equal(heavy('.plan__price { font: 600 44px/1 var(--font-display); } .x { font-weight: 600; }'), 2, 'the scan finds a 600');
+  assert.equal(heavy('.plan__price { font: var(--display-weight, 500) 44px/1 var(--font-display); }'), 0);
+  const styles = (f) => { const t = fs.readFileSync(f, 'utf8'); return f.endsWith('.css') ? t : [...t.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n'); };
+  const files = [path.join(SKILL, 'assets/ui/cards.css'), ...['sections', 'own'].flatMap((d) => fs.readdirSync(path.join(SKILL, 'assets', d)).filter((f) => f.endsWith('.html')).map((f) => path.join(SKILL, 'assets', d, f)))];
+  // a product window's own UI (.ui, a panel's title, a file chip, an app's side bar) and stand-in wordmarks (.n1 to .n3)
+  // keep the weights of the product and the logo they draw
+  const page = (css) => css.replace(/[^{}]*(?:\.ui\b|\.panel h4|\.file\b|\.n\d\b|\.app__side)[^{}]*\{[^}]*\}/g, '');
+  const bad = files.filter((f) => heavy(page(styles(f)))).map((f) => path.relative(SKILL, f));
+  assert.deepEqual(bad, [], 'kit CSS with text at 600 or more');
+  ok('the kit\'s cards, sections and own sections set text at 400 or 500 (a scan that finds a 600)');
+}
+
+// ---------------------------------------------------------------- drawn stand-ins in the references (fix-16b, item 6)
+// r10 Ostra and Kestrel: house rule 6 forbids a drawn object as a stand-in, yet sections.md, photos.md and
+// sections-library.md told the builder to draw an unphotographed product. They now name a stand-in photograph of the
+// right kind of product, its UI or its specifications in type; a drawing only on a drawn page
+if (want('drawn-stand-in')) {
+  const DRAW = /\bdraw (?:the|its) (?:product|object|known shape)\b|\bdraw the object itself\b|\bdraw the product or its (?:world|output)\b|beside a (?:dimension )?drawing\b|recolours the drawing/i;
+  assert.ok(DRAW.test('If there is no product picture, draw the product or its output to craft.md'), 'the scan finds the old line');
+  assert.ok(DRAW.test('When a physical product lacks a photograph, draw the object itself in the hero'), 'and the other');
+  for (const f of ['sections.md', 'photos.md', 'sections-library.md']) {
+    const t = fs.readFileSync(path.join(SKILL, 'references', f), 'utf8');
+    const hit = t.split('\n').filter((l) => DRAW.test(l) && !/drawn page/.test(l));
+    assert.deepEqual(hit.map((l) => l.slice(0, 90)), [], f + ' tells the builder to draw the product outside a drawn page');
+  }
+  const sec = fs.readFileSync(path.join(SKILL, 'references/sections.md'), 'utf8');
+  assert.match(sec, /stand-in photograph of the right kind of product, unbranded \(linen bedding for a linen shop/);
+  ok('sections.md, photos.md and sections-library.md show an unphotographed product as a stand-in photograph of its kind, its UI or its specifications, never drawn (a drawing only on a drawn page)');
+}
+
+// ---------------------------------------------------------------- craft pairs off the test briefs (fix-16b, item 7)
+// r10 Moss and Pebble found their own briefs in the craft pairs (the mushroom-knight game, the stone mascot for a habit
+// tracker). A pair reworked onto another subject of its kind names none of the test brief's subject; the gallery copy
+// (assets/craft/index.html) says the same as the pair file
+if (want('craft-subjects')) {
+  const SUBJECT = {
+    'game-hero': /mushroom|knight|moss\s*(&|&amp;|and)\s*ember|MOSS &amp;|sunken forest|roguelike/i,
+    mascot: /\bflint\b|\bstone\b|habit/i,
+    'floor-plan': /canal|grachten/i,
+    'type-hero': /planner|utrecht|three priorities|matching app/i,
+    'photo-hero': /guesthouse/i, 'photo-fact': /guesthouse/i,
+    'photo-stand-in': /interior (studio|design)/i,
+    'proof-row': /port logistics|quaylink|vessel|berth/i,
+    section: /port logistics|truck|vessel|berth|\bquay\b/i,
+    'photo-menu': /café|cardamom/i, 'photo-set': /café|vierlande/i, camera: /thermal|germanium|°C|LWIR/i, callout: /thermal|germanium|°C|LWIR|256 × 192/i, icons: /habit|streak/i, 'route-map': /bakery/i, 'data-picture': /habit|stretch|streak/i, pricing: /error|deploy|storefront|checkout-api|tracewell|\bevents?\b/i, 'phone-app': /habit|stretch|read ten|call home|lights out|\bflint\b/i,
+  };
+  assert.ok(SUBJECT['game-hero'].test('A pixel-art roguelike about a tiny mushroom knight') && SUBJECT.mascot.test('Flint, the stone that keeps a habit tracker company'), 'the scan finds the old subjects');
+  const gallery = fs.readFileSync(path.join(SKILL, 'assets/craft/index.html'), 'utf8');
+  const article = (html, id) => { const a = html.indexOf(`<article class="craft-pair" data-pair="${id}"`); return html.slice(a, html.indexOf('</article>', a)); };
+  for (const [id, re] of Object.entries(SUBJECT)) {
+    const own = article(fs.readFileSync(path.join(SKILL, 'assets/craft/pairs', id + '.html'), 'utf8'), id).replaceAll('../../', '../'), copy = article(gallery, id);
+    assert.ok(own.length > 500 && !re.test(own.replace(/<path[^>]*>/g, '')), id + ' still names a test brief\'s subject');
+    assert.equal(copy.replace(/\s+/g, ' '), own.replace(/\s+/g, ' ').replace('<h1>', '<h2>').replace('</h1>', '</h2>'), id + ': the gallery copy differs from the pair file');
+  }
+  ok('the reworked craft pairs (' + Object.keys(SUBJECT).join(', ') + ') name none of their test brief\'s subject, and the gallery says the same');
+}
+
 if (!browser) { console.log('(--no-browser: the browser checks were not run)'); process.exit(0); }
 
 // ---------------------------------------------------------------- the browser checks, both ways
@@ -348,5 +410,208 @@ if (want('motion-missing')) {
   const gated = await rules('ua-gated', page({ uaGate: true }), ['--no-rules']);
   assert.deepEqual(of(gated, 'motion-missing'), [], 'motion that keeps still for HeadlessChrome is measured as a visitor sees it: ' + show(gated));
   ok('motion-missing: a static page FAILs the entrance, the reveals, the moments and the hovers; one moment is not two; reduced motion must end visible; a runtime that keeps still for a headless browser is measured as a visitor sees it');
+}
+// one page in the skill's own headless Chrome (lib/browser.mjs, a fresh profile under the given one, removed at close),
+// served from the scratch folder (lib/serve.mjs); fn gets ev(expression)
+async function inPage(name, html, fn, { width = 1440, height = 900 } = {}) {
+  const lib = (f) => import(new URL('../skills/taste-skill/scripts/' + f, import.meta.url).href);
+  const { startChrome, CPU_GL } = await lib('lib/browser.mjs');
+  const { serveFolder } = await lib('lib/serve.mjs');
+  const file = path.join(TMP, name + '.html');
+  fs.writeFileSync(file, html);
+  const srv = await serveFolder(TMP, { from: 5510, to: 5529 });
+  const b = startChrome({ base: profile, args: ['--disable-extensions', '--hide-scrollbars', '--mute-audio', ...CPU_GL, `--window-size=${width},${height}`] });
+  try {
+    await b.ready;
+    const { targetId } = await b.call('Target.createTarget', { url: 'about:blank' });
+    const { sessionId } = await b.call('Target.attachToTarget', { targetId, flatten: true });
+    const S = (m, p) => b.call(m, p, sessionId, 60000);
+    await S('Page.enable'); await S('Runtime.enable');
+    await S('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 600 });
+    const ev = async (expression) => { const r = await S('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text); return r.result.value; };
+    await S('Page.navigate', { url: srv.url(file) });
+    for (let i = 0; i < 50; i++) { await new Promise((r) => setTimeout(r, 200)); if (await ev('document.readyState === "complete"')) break; }
+    return await fn({ ev, S });
+  } finally { await b.close(); await srv.close(); }
+}
+
+// ---------------------------------------------------------------- fix-16b item 1: the one display figure
+// r10 Fika (a 216px bun count in the signature section over a 64px h1) and Haus Alma (figures over 44px place h2s):
+// heading-scale FAILed the one display numeral compose.md allows. One figure marked as the kit marks a figure
+// (data-reveal="count", data-m-count, .t-stat) or set in the signature section, never a heading, may leave the scale;
+// a second one, or an unmarked one, still FAILs. And a place page's h2 is the kit's 56px at 1440, 32 at 390
+if (want('figure')) {
+  const scale = async (name, body) => {
+    const file = path.join(TMP, name + '.html');
+    fs.writeFileSync(file, `<!doctype html><html lang="en" data-type="place"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Fika: buns and coffee on Rosengatan</title><link rel="stylesheet" href="assets/system.css"></head><body><main>
+<section class="section" id="intro"><div class="wrap"><h1>Cardamom buns and coffee on Rosengatan</h1><p class="lead">Baked at six, gone by noon.</p></div></section>
+<section class="section" id="menu"><div class="wrap"><h2>What we bake each morning</h2><p>Buns, loaves and a cake on Fridays.</p></div></section>
+${body}
+<section class="section" id="visit"><div class="wrap"><h2>Find us on Rosengatan</h2><p>Open daily from seven.</p></div></section></main></body></html>`);
+    const r = await runCheck([path.join(SKILL, 'scripts/consistency.mjs'), file, '--quick', '--widths', '1440', '--json', '--no-sweep', '--no-narrow', '--no-rules', '--no-motion', '--profile', profile, '--out', path.join(TMP, name)], TMP, 480000);
+    if (r.timedOut || ![0, 1].includes(r.status)) throw new Error(name + ': ' + (r.error || r.stderr));
+    const rep = JSON.parse(r.stdout.slice(r.stdout.indexOf('{')));
+    return rep.widths.flatMap((w) => w.findings).filter((x) => x.check === 'heading-scale' && x.sev === 'FAIL');
+  };
+  const fig = (attrs, n = '6') => `<p style="margin:0"><span ${attrs} style="display:block;font:400 216px/1 Georgia,serif">${n}</span>buns in the box</p>`;
+  const box = (inner, sig = '') => `<section class="section own" id="box" data-own="box"${sig}><div class="wrap"><h2>Fill a box of six</h2>${inner}</div></section>`;
+  const counted = await scale('figure-count', box(fig('data-reveal="count"')));
+  assert.deepEqual(counted.map((x) => x.msg), [], 'one 216px figure marked data-reveal="count": ' + show(counted));
+  const signed = await scale('figure-signature', box(fig(''), ' data-signature'));
+  assert.deepEqual(signed.map((x) => x.msg), [], 'one 216px figure in the signature section: ' + show(signed));
+  const plain = await scale('figure-plain', box(fig('')));
+  assert.ok(plain.some((x) => /the figure "6" is set at 216px, larger than the h1/.test(x.msg)), 'an unmarked 216px figure outside the signature still FAILs: ' + show(plain));
+  const two = await scale('figure-two', box(fig('data-reveal="count"') + fig('data-m-count', '12'), ' data-signature'));
+  assert.equal(two.length, 1, 'a second display figure FAILs, the first is let go: ' + show(two));
+  assert.match(two[0].msg, /the figure "(6|12)" is set at 216px/);
+  const sizes = await inPage('place-h2', `<!doctype html><html lang="en" data-type="place"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Place</title><link rel="stylesheet" href="assets/system.css"></head><body><main><section class="section"><div class="wrap"><h1>A place</h1><h2>A place heading</h2></div></section></main></body></html>`,
+    ({ ev }) => ev(`[getComputedStyle(document.querySelector('h1')).fontSize, getComputedStyle(document.querySelector('h2')).fontSize].join(' ')`));
+  assert.equal(sizes, '72px 56px', 'a place page: h1 72px, h2 the kit\'s 56px at 1440');
+  ok('heading-scale lets one display figure go (data-reveal="count", data-m-count, .t-stat or the signature section) and FAILs a second or an unmarked one; a place h2 is 56px');
+}
+
+// ---------------------------------------------------------------- fix-16b item 4: a phone in the hero, cropped by the fold
+// r10 Pebble: a collage hero with a phone at 390. hero-fold FAILed the hero that grew to hold the phone, fold-card the
+// phone its own frame cut above the fold. The kit's collage frame now runs to the hero's end at the fold on a phone, and
+// fold-card lets a crop at the fold go; a frame that ends above the fold still FAILs
+if (want('fold')) {
+  const hero = (css = '') => `<!doctype html><html lang="en" data-type="software"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="site-kind" content="software"><title>Stone: habits in one tap a day</title>
+<link rel="stylesheet" href="assets/system.css"><link rel="stylesheet" href="assets/layout/layout.css"><style>.ph{display:grid;align-content:start;gap:12px;padding:20px;background:#fff;border-radius:28px;box-shadow:0 0 0 1px #0002}.ph p{margin:0;font-size:14px}${css}</style></head><body><main>
+<section class="hero hero--collage" data-enter="still" aria-labelledby="h"><div class="wrap"><div class="hero-text grid hero__grid">
+<div class="hero__text span-7"><h1 id="h">Habits in one tap a day</h1><p class="hero__lead">Log a habit with one tap; see the week on one screen.</p><div class="btn-row"><a class="btn btn--primary" href="#week">Get the app</a></div></div>
+<div class="hero__art span-5 start-8" role="img" aria-label="The app's today screen with three habits"><div class="ly-piece ly-piece--main ph" data-ui style="left:calc(50% - 113px);width:226px;height:560px">${['Today', 'Example', 'Walk 2 of 3 done', 'Read 1 of 1 done', 'Water 4 of 8 done', 'Stretch 0 of 1 done', 'Sleep by 23:00', 'Week 5 of 7 days'].map((t) => `<p>${t}</p>`).join('')}</div></div>
+</div></div></section>
+<section class="section" id="week"><div class="wrap"><h2>The week on one screen</h2><p>Each day, each habit, one dot.</p></div></section></main></body></html>`;
+  const run = async (name, html) => {
+    const file = path.join(TMP, name + '.html');
+    fs.writeFileSync(file, html);
+    const c = await runCheck([path.join(SKILL, 'scripts/consistency.mjs'), file, '--quick', '--widths', '390', '--json', '--no-sweep', '--no-narrow', '--no-rules', '--no-motion', '--profile', profile, '--out', path.join(TMP, name)], TMP, 480000);
+    if (c.timedOut || ![0, 1].includes(c.status)) throw new Error(name + ': ' + (c.error || c.stderr));
+    const card = JSON.parse(c.stdout.slice(c.stdout.indexOf('{'))).widths.flatMap((w) => w.findings).filter((x) => x.check === 'fold-card' && x.sev === 'FAIL');
+    const l = await runCheck([path.join(SKILL, 'assets/layout/check.mjs'), '--url', file, '--profile', profile, '--sizes', '390x844', '--json', '--no-stress', '--still'], TMP, 300000);
+    if (l.timedOut || ![0, 1].includes(l.status)) throw new Error(name + ' check.mjs: ' + (l.error || l.stderr));
+    const fold = JSON.parse(l.stdout).flatMap((row) => row.findings.filter((f) => f.rule === 'hero-fold').map((f) => f.detail));
+    return { card, fold };
+  };
+  const kit = await run('fold-kit', hero());
+  assert.deepEqual(kit.fold, [], 'the collage hero ends at the fold: ' + JSON.stringify(kit.fold));
+  assert.deepEqual(kit.card.map((x) => x.msg), [], 'the phone cropped where the hero ends, at the fold: ' + show(kit.card));
+  const own = await run('fold-panel', hero('main > .hero--collage .hero__art{margin-bottom:0!important}'));
+  assert.ok(own.card.some((x) => /the 226x560 card starts on the first screen and is cut at its bottom by .*hero__art/.test(x.msg)), 'a frame that ends above the fold cuts the phone: ' + show(own.card));
+  assert.match(own.card[0].fix, /let its frame run to the end of the hero at the fold/);
+  ok('a phone in the collage hero at 390: cropped by the fold, the hero ends there (no hero-fold, no fold-card); cropped by its frame above the fold, fold-card FAILs');
+}
+
+// ---------------------------------------------------------------- fix-16b item 5: kit pieces against cramped
+// r10 Ostra and Oriel: an .edge-split section measured "padded 0px" (its photograph runs to the screen edge, flush with
+// the section's top and bottom), and a parallax picture "padded -48px" (motion.css lays it --depth taller than its
+// clipping frame). A bleeding photograph is the section's edge, a clipped picture is read as its frame shows it; a
+// picture flush with the top that does not bleed still FAILs
+if (want('cramped-kit')) {
+  const P = (more) => `<!doctype html><html lang="en" data-type="place"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Oriel: petiscos in Alfama</title><link rel="stylesheet" href="assets/system.css"><link rel="stylesheet" href="assets/motion/motion.css"></head><body><main>
+<section class="hero section"><div class="wrap"><h1>Petiscos and wine in Alfama</h1></div></section>
+<section class="section" id="menu"><div class="wrap"><h2>What the kitchen cooks</h2><p>Sardines, peppers and bread.</p></div></section>
+${more}
+<section class="section" id="book"><div class="wrap"><h2>Book a table</h2><p>Doors open at six.</p></div></section></main></body></html>`;
+  const edge = `<section class="section edge-split ground-surface" id="visit"><img class="edge-photo" src="assets/layout/img/photo-1081.jpg" alt="A lane in Alfama"><div class="wrap"><div class="edge-copy"><h2>Doors open at six in Alfama</h2><p>Up the steps from the tram stop.</p></div></div></section>`;
+  const par = `<section class="section" id="pour"><div class="wrap grid"><div class="span-6"><h2>Wines by the glass</h2><p>About sixty, most from the Alentejo.</p></div><figure class="span-6" data-scroll="parallax" style="height:420px;margin:0"><img src="assets/layout/img/photo-465.jpg" alt="A glass of red wine on the bar"></figure></div></section>`;
+  const good = await rules('cramped-kit', P(edge + par), ['--no-motion', '--rules-widths', '1440,390']);
+  assert.deepEqual(of(good, 'cramped').filter((x) => /(#visit|#pour) .* is padded/.test(x.msg)).map((x) => x.msg), [], 'an edge-split photograph and a parallax picture: ' + show(of(good, 'cramped')));
+  const flush = `<section class="section" id="flush" style="padding-top:0"><div class="wrap"><img src="assets/layout/img/photo-1081.jpg" alt="A lane" style="display:block;width:60%;height:300px;object-fit:cover;margin-bottom:40px"><h2>Up the steps</h2><p>From the tram stop.</p></div></section>`;
+  const bad = await rules('cramped-flush', P(flush), ['--no-motion', '--rules-widths', '1440']);
+  assert.ok(of(bad, 'cramped').some((x) => /#flush .* is padded top 0px/.test(x.msg)), 'a picture flush with the top that does not bleed: ' + show(of(bad, 'cramped')));
+  // r10 Ostra: the dealt compact density (112px at 1440) measured 103 from the heading's glyphs. The floor scales with
+  // the density (104 x .875 = 91); a compact section padded 80px still FAILs
+  const compact = (more) => P(more).replace('<html lang="en" data-type="place">', '<html lang="en" data-type="place" data-density="compact">');
+  const cmp = await rules('cramped-compact', compact(''), ['--no-motion', '--rules-widths', '1440']);
+  assert.deepEqual(of(cmp, 'cramped').filter((x) => /is padded/.test(x.msg)).map((x) => x.msg), [], 'the compact density of the kit at 1440: ' + show(of(cmp, 'cramped')));
+  const tight = await rules('cramped-compact-tight', compact('<section class="section" id="tight" style="padding-block:80px;background:#e9e4da"><div class="wrap"><h2>Tight</h2><p>Words.</p></div></section>'), ['--no-motion', '--rules-widths', '1440']);
+  assert.ok(of(tight, 'cramped').some((x) => /#tight .* is padded top \d+px and bottom \d+px .*\(91 at least/.test(x.msg)), 'an 80px section on a compact page: ' + show(of(tight, 'cramped')));
+  ok('cramped: an .edge-split photograph and a clipped parallax picture pass; a flush picture that does not bleed still FAILs; the compact density passes at 112px, a compact 80px section FAILs');
+}
+
+// ---------------------------------------------------------------- fix-16b item 5: the dealt stagger and top-stagger
+// r10 Haus Alma and Oriel built the dealt sec-staggered-four-column-outlined-cutout-cards (every other column one step
+// lower) and top-stagger FAILed it. A regular two-level stagger in a section built to a staggered pattern passes; the
+// same rows without the pattern, or an uneven stagger, still FAIL
+if (want('stagger-kit')) {
+  const run = async (name, attrs, offs) => {
+    const file = path.join(TMP, name + '.html');
+    fs.writeFileSync(file, `<!doctype html><html lang="en" data-type="place"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Oriel: petiscos in Alfama</title><link rel="stylesheet" href="assets/system.css">
+<style>.dishes{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;list-style:none;padding:0;margin:0}.dish img{display:block;width:100%;height:260px;object-fit:cover}${offs.map((o, i) => `.dish:nth-child(${i + 1}){margin-top:${o}px}`).join('')}@media (max-width:639px){.dishes{grid-template-columns:1fr}.dish{margin-top:0!important}}</style></head><body><main>
+<section class="hero section"><div class="wrap"><h1>Petiscos and wine in Alfama</h1></div></section>
+<section class="section" id="kitchen"${attrs}><div class="wrap"><h2>Petiscos that change with the market</h2><ul class="dishes">${['Sardines', 'Peppers', 'Açorda', 'Octopus'].map((d, i) => `<li class="dish"><img src="assets/layout/img/photo-${[1081, 465, 559, 1068][i]}.jpg" alt="${d}"><h3>${d}</h3></li>`).join('')}</ul></div></section>
+<section class="section" id="book"><div class="wrap"><h2>Book a table</h2><p>Doors open at six.</p></div></section></main></body></html>`);
+    const r = await runCheck([path.join(SKILL, 'scripts/consistency.mjs'), file, '--quick', '--widths', '1440', '--json', '--no-sweep', '--no-narrow', '--no-rules', '--no-motion', '--profile', profile, '--out', path.join(TMP, name)], TMP, 480000);
+    if (r.timedOut || ![0, 1].includes(r.status)) throw new Error(name + ': ' + (r.error || r.stderr));
+    return JSON.parse(r.stdout.slice(r.stdout.indexOf('{'))).widths.flatMap((w) => w.findings).filter((x) => x.check === 'top-stagger' && x.sev === 'FAIL');
+  };
+  const dealt = await run('stagger-dealt', ' data-pattern="sec-staggered-four-column-outlined-cutout-cards"', [0, 96, 0, 96]);
+  assert.deepEqual(dealt.map((x) => x.msg), [], 'the dealt stagger, every other column 96px lower: ' + show(dealt));
+  const bare = await run('stagger-bare', '', [0, 96, 0, 96]);
+  assert.ok(bare.some((x) => /4 boxes side by side start at different heights \(\+0, \+96, \+0, \+96px\)/.test(x.msg)), 'the same rows with no staggered pattern: ' + show(bare));
+  const uneven = await run('stagger-uneven', ' data-pattern="sec-staggered-four-column-outlined-cutout-cards"', [0, 96, 40, 12]);
+  assert.ok(uneven.length === 1, 'an uneven stagger in the pattern: ' + show(uneven));
+  ok('top-stagger: the dealt two-level stagger in its pattern passes; without the pattern, or uneven, it FAILs');
+}
+
+// ---------------------------------------------------------------- fix-16b item 5: the form-photo recipe and the edge check
+// r10 Haus Alma: sections-library.md's form-photo said both "heading and form in a seven-column block beside a five-column
+// photograph" and "the form on the right seven", and the form built on its own columns failed container-edges. The
+// recipe now names one split; built as written it passes, and a form alone on seven columns still FAILs
+if (want('form-photo')) {
+  const lib = fs.readFileSync(path.join(SKILL, 'references/sections-library.md'), 'utf8');
+  assert.match(lib, /\*\*form-photo\*\*: one split of two top-aligned columns/); assert.ok(!/Put the form on the right seven/.test(lib), 'the contradiction is gone');
+  const form = `<form data-part="form-states" class="form" action="mailto:hello@hausalma.example" method="post" enctype="text/plain" novalidate>${['Arrival:arrival:text', 'Departure:departure:text', 'Guests:guests:text', 'Email:email:email'].map((f) => { const [l, n, t] = f.split(':'); return `<div class="field"><label for="f-${n}">${l}</label><input id="f-${n}" name="${n}" type="${t}" required></div>`; }).join('')}<div class="btn-row"><button class="btn btn--primary" type="submit">Book a room</button></div><p class="terms">Opens your email with the request filled in.</p></form>`;
+  const run = async (name, body) => {
+    const file = path.join(TMP, name + '.html');
+    fs.writeFileSync(file, `<!doctype html><html lang="en" data-type="place"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Haus Alma: a guesthouse in Val Gardena</title><link rel="stylesheet" href="assets/system.css"></head><body><main>
+<section class="hero section"><div class="wrap"><h1>A guesthouse of twelve rooms in Val Gardena</h1></div></section>
+<section class="section closing" id="book" aria-labelledby="book-h">${body}</section></main></body></html>`);
+    const r = await runCheck([path.join(SKILL, 'scripts/consistency.mjs'), file, '--quick', '--widths', '1440', '--json', '--no-sweep', '--no-narrow', '--no-rules', '--no-motion', '--profile', profile, '--out', path.join(TMP, name)], TMP, 480000);
+    if (r.timedOut || ![0, 1].includes(r.status)) throw new Error(name + ': ' + (r.error || r.stderr));
+    return JSON.parse(r.stdout.slice(r.stdout.indexOf('{'))).widths.flatMap((w) => w.findings).filter((x) => x.check === 'container-edges' && x.sev === 'FAIL' && /#book|form|figure|span-/.test((x.sel || '') + ' ' + x.msg));
+  };
+  const recipe = await run('form-photo', `<div class="wrap grid grid--top"><div class="span-7"><h2 id="book-h">Book a room direct</h2><p class="terms">Rooms from €140 a night, breakfast included.</p>${form}</div><figure class="span-5" style="margin:0;position:relative;min-height:420px"><img src="assets/layout/img/photo-1081.jpg" alt="The house in summer" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></figure></div>`);
+  assert.deepEqual(recipe.map((x) => x.msg), [], 'form-photo built as the recipe says: ' + show(recipe));
+  const alone = await run('form-alone', `<div class="wrap"><h2 id="book-h">Book a room direct</h2>${form.replace('class="form"', 'class="form" style="width:58%;margin-left:auto;padding:48px;background:#eee"')}</div>`);
+  assert.ok(alone.some((x) => /The wide form runs from x \d+ to 1360px/.test(x.msg)), 'a form alone on the right seven columns: ' + show(alone));
+  ok('form-photo: one split (heading, terms and form on seven columns, the photograph on five) passes the edge check; a form alone on seven columns still FAILs');
+}
+
+// ---------------------------------------------------------------- fix-16b item 2: data-m-count, one meaning
+// r10 Pebble: motion.js read data-m-count as the duration, the checker (layout-check.js still-wrong) as the final value.
+// Now data-m-count is the final value in both, data-m-count-ms the duration. motion.js runs (data-motion="live" lifts the
+// headless still) and the checker's still() reads the same markup
+if (want('count')) {
+  const html = (body) => `<!doctype html><html lang="en" data-motion="live"><head><meta charset="utf-8"><title>Count</title><link rel="stylesheet" href="assets/system.css"><link rel="stylesheet" href="assets/motion/motion.css"></head><body><main>
+<section data-own="streak" id="streak"><div class="wrap"><h2>Your streak</h2>${body}<button type="button" id="go">Log a day</button></div></section></main>
+<script src="assets/layout/layout-check.js"></script><script type="module" src="assets/motion/motion.js"></script></body></html>`;
+  const sample = `new Promise((done) => { const out = [], t0 = performance.now(); const tick = () => { const t = performance.now() - t0; out.push([Math.round(t), ...['slow', 'big'].map((id) => document.getElementById(id).textContent.trim())]); if (t < 3500) requestAnimationFrame(tick); else done(out); }; tick(); })`;
+  const good = html('<p>Day <span id="slow" data-m-count="42" data-m-count-ms="1500">42</span></p><p>Total <span id="big" data-m-count="1,240" data-m-count-ms="300">1,240</span></p>');
+  await inPage('count', good, async ({ ev }) => {
+    const still = await ev('JSON.stringify(window.lyRules.still())');
+    assert.equal(still, '[]', 'the final value in data-m-count matches the written number: no still-wrong');
+    // a count is the result of a visitor's action: the click on a control in its own section starts it
+    await ev(`document.getElementById('go').click()`);
+    const s = await ev(sample);
+    const moving = s.filter((x) => x[1] !== '42');
+    assert.ok(moving.length, 'the count of 42 ran: ' + JSON.stringify(s.slice(0, 5)));
+    const span = moving[moving.length - 1][0] - moving[0][0];
+    assert.ok(span >= 900, `data-m-count-ms="1500" counts for about 1.5 s, not data-m-count's 42 ms (${span} ms): ` + JSON.stringify(moving.slice(0, 4)));
+    assert.equal(s[s.length - 1][1], '42', 'it rests on its final value');
+    assert.equal(s[s.length - 1][2], '1,240', 'a grouped number rests on its written form');
+  });
+  // the other way: the r10 markup, a duration in data-m-count, is a still-wrong FAIL that names the duration attribute
+  await inPage('count-old', html('<p>Day <span id="slow" data-m-count="1500">42</span></p><p>Total <span id="big">1,240</span></p>'), async ({ ev }) => {
+    const still = JSON.parse(await ev('JSON.stringify(window.lyRules.still())'));
+    assert.ok(still.some((f) => f.rule === 'still-wrong' && /counter rests at "42", final value 1500 \(data-m-count names the final value.*data-m-count-ms/.test(f.detail)), 'a duration in data-m-count: ' + JSON.stringify(still));
+  });
+  const ml = (markup) => { const f = path.join(TMP, 'count-lint.html'); fs.writeFileSync(f, `<!doctype html><html lang="en"><body><main><section><h2>Days</h2>${markup}</section></main></body></html>`); return JSON.parse(node([path.join(SKILL, 'scripts/motion-lint.mjs'), f, '--json']).stdout).files[0].findings.map((x) => x.id); };
+  assert.ok(!ml('<p><span data-m-count="0">0</span> missed days</p>').includes('motion-counter-still'), 'motion-lint: a final value of 0 in data-m-count rests on 0');
+  assert.ok(ml('<p><span data-m-count="42">0</span> days</p>').includes('motion-counter-still'), 'motion-lint: a count written as 0 still FAILs');
+  const md = fs.readFileSync(path.join(SKILL, 'references/motion.md'), 'utf8');
+  assert.match(md, /`data-m-count="1240"` names the final value/); assert.match(md, /`data-m-count-ms="900"` how long it counts/);
+  ok('data-m-count is the final value in motion.js, the checker and motion-lint; data-m-count-ms the duration; both in motion.md');
 }
 console.log('round-10: all checks passed');

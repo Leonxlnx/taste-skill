@@ -373,7 +373,8 @@ window.lyRules = (() => {
       const t = e.textContent.trim();
       if (candidates.has(e)) {
         const expected=targetValue(e) || finals[counterKey(e)];
-        if (expected && number(expected)!=null && Number(number(t)) !== Number(number(expected))) reason = 'counter rests at "' + t + '", final value ' + expected;
+        if (expected && number(expected)!=null && Number(number(t)) !== Number(number(expected))) reason = 'counter rests at "' + t + '", final value ' + expected +
+          (e.getAttribute('data-m-count') === expected ? ' (data-m-count names the final value, the number written in the HTML; how long it counts goes in data-m-count-ms)' : '');
       }
       if (!reason && e.closest(own) && !choiceStatus(e) && (e.matches('img,svg,canvas,input,select,textarea') || [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()))) {
         for (let p = e; p; p = p.parentElement) {

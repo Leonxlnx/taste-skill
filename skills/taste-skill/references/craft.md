@@ -1,6 +1,6 @@
 # Craft: from a good idea to a finished picture
 
-An idea is not a picture yet: a thermal camera as eleven flat shapes or a phone with three rows has the idea and is not finished. This file holds the moves that finish a visual. Each move has a name, an instruction and a number to check. The same names appear under the pairs in `assets/craft/index.html`, where every idea is shown twice, as first built and finished. Read the pair of your kind before you draw.
+An idea is not a picture yet: a pocket microscope as eleven flat shapes or a phone with three rows has the idea and is not finished. This file holds the moves that finish a visual. Each move has a name, an instruction and a number to check. The same names appear under the pairs in `assets/craft/index.html`, where every idea is shown twice, as first built and finished. Read the pair of your kind before you draw.
 
 Your idea stays yours. These moves say how to execute it.
 

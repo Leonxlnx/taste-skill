@@ -192,7 +192,7 @@ for (const [line, h2, alt, noun] of LINES) {
   check(r.code === 0 && !r.decision, 'a hook stop on the unchanged page is allowed', r.out);
   touch(dir, 1); stub(dir, 'fail');
   r = gate(dir, []);
-  check(/^GATE: OPEN 1 \(rounds used up\)/.test(r.last) && /checks the edit once \(round 1 of 1\)/.test(r.out), `a changed page reopens the build for one more round (${r.last})`, r.out);
+  check(/^GATE: OPEN 1 \(rounds used up\)/.test(r.last) && /checks the edit once \(round 2 of 2\)/.test(r.out), `a changed page reopens the build for one more round, after the PASS's round 1 (${r.last})`, r.out);
   // one rule in every round message (r8: "stop fixing" at OPEN, then a fourth round on a changed page): the OPEN says
   // stop fixing and that a later edit is checked once, the reopen that its verdict is the one to report, no rounds back
   check(/Stop fixing: .*Any later edit to the page is checked once by the next run \(one round: its verdict is the one to report\); it gives no rounds back\./.test(r.out) && /its verdict is the one to report; a closed build gives no rounds back for fixing/.test(r.out), '  the OPEN and the reopen say one rule', r.out);
@@ -504,7 +504,44 @@ for (const whole of [false, true]) {
     'inspect.mjs --round on the page unchanged since round 1: not a new round, nothing rendered or written, and it says so', io);
   touch(dir, 2); round();
   r = gate(dir, [], { env });
-  check(r.last === 'GATE: PASS' && has(dir, 'build.done.json') && state(dir).round === 1, `two rounds, a change listed and made: PASS, still round 1 (${r.last})`, r.out);
+  check(r.last === 'GATE: PASS' && has(dir, 'build.done.json') && state(dir).round === 2, `two rounds, a change listed and made: PASS, the reopened build's round 2: the polish runs spent none (${r.last}, round ${state(dir).round})`, r.out);
+}
+
+// ---------------------------------------------------------------- 12c. the round counter (r10 Haus Alma)
+// FAIL, then the polish step, then PASS: the three runs all read "round 1" (gate.json history and the run files), as only a
+// FAIL counted a round. A PASS on a changed page is a round like a FAIL; the polish run follows its round and spends none
+{
+  const { appendRound, snapshotOf } = await import(new URL('../skills/taste-skill/scripts/inspect.mjs', import.meta.url).href);
+  const env = { GATE_TEST_POLISH: 'on' };
+  const dir = project('the keyboard', 'The keyboard', 'a keyboard');
+  gate(dir, ['--start', 'index.html']);
+  stub(dir, 'fail');
+  let r = gate(dir, [], { env });
+  check(/^GATE: FAIL 1 \(round 1 of 3\)/.test(r.last), `a FAIL is round 1 (${r.last})`, r.out);
+  stub(dir, 'ok'); touch(dir, 1);
+  r = gate(dir, [], { env });
+  check(/^GATE: FAIL 1 \(polish-missing: the polish step, not a round\)/.test(r.last) && state(dir).round === 1, `the fix passes every check: the polish step, still round 1 (${r.last})`, r.out);
+  const look = (changed) => {
+    const f = JSON.parse(gate(dir, ['--fingerprint', 'index.html']).last);
+    appendRound(path.join(dir, '.taste-skill'), { at: new Date().toISOString(), fp: f.fp, page: 'index.html', sheets: [], crops: [], notes: '', snapshot: snapshotOf(f.files, dir, path.join(dir, 'index.html')) });
+    if (changed) fs.appendFileSync(path.join(dir, '.taste-skill', 'polish.md'), `- ${changed}
+`);
+  };
+  look('D1, the keyboard: three tones on each key and a contact shadow under the case');
+  touch(dir, 2); look();
+  r = gate(dir, [], { env });
+  const st = state(dir), runs = fs.readdirSync(path.join(dir, '.taste-skill', 'gate', 'runs')).sort();
+  const hist = st.history.filter(h => h.mode === 'manual');
+  check(r.last === 'GATE: PASS' && st.round === 2 && /no open FAIL \(round 2 of 3\)/.test(r.out), `the PASS on the polished page is round 2 (${r.last}, round ${st.round})`, r.out);
+  check(JSON.stringify(hist.map(h => [h.status, h.round, h.polish || ''])) === JSON.stringify([['fail', 1, ''], ['fail', 1, 'polish-missing'], ['pass', 2, '']]), '  the history reads round 1, round 1 (polish), round 2', JSON.stringify(hist));
+  check(runs.length === 3 && /-r1\.json$/.test(runs[0]) && /-r1-polish\.json$/.test(runs[1]) && /-r2\.json$/.test(runs[2]), '  and so do the run files', runs.join(' '));
+  // the other way: a manual rerun of the unchanged FAIL page counts no new round
+  const d2 = project('the keyboard', 'The keyboard', 'a keyboard');
+  gate(d2, ['--start', 'index.html']);
+  stub(d2, 'fail');
+  gate(d2, []);
+  r = gate(d2, []);
+  check(/^GATE: FAIL 1 \(round 1 of 3\)/.test(r.last) && state(d2).round === 1, `  an unchanged page run again stays round 1 (${r.last})`, r.out);
 }
 
 // ---------------------------------------------------------------- 12b. the link card

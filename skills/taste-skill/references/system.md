@@ -47,7 +47,7 @@ Use the dealt pairing. At 1440/390 the headline is 84/40px (dealt 72 to 104 at 1
   for quotes, attributions and contact lines. Curly quotes; a number never breaks from its unit
   (never "250 / W"); lines at most 62 characters (`.measure`). Nothing under 13px: notes, the legal
   line, dropdown heads, image text.
-- Use one type size per role. An own section may use the page's one off-scale display word or numeral (`compose.md`). Keep text live and legible at 390.
+- Use one type size per role. An own section may use the page's one off-scale display word or numeral (`compose.md`; a numeral marked as a figure or in the signature section, never a heading). Keep text live and legible at 390.
 - A lively or loud page (`expressive.md`) sets its dealt expressive face at that face's own weight, capitals on h1 and h2
   only in a face drawn for them, an h1 up to 160px and two off-scale words; reading text keeps every rule above.
 

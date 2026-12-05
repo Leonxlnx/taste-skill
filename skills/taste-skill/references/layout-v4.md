@@ -90,7 +90,7 @@ dealt only without a strong photograph.
 | `photo` | One full-screen image with the copy grouped on its calm side | Picture above the group | none |
 | `product` | One copy stack, then the whole object or product window | Keep the bought part visible at 390 | none |
 | `editorial` | the headline is the picture: 64px across the wrap, one or two photographs set in the line as pills | 36px | the pictures sit at their final width |
-| `collage` | work-led copy above a wrap-wide stock window, with a compact order result alongside its rows | the window alone | one card loop (tech) |
+| `collage` | work-led copy above a wrap-wide stock window, with a compact order result alongside its rows | the window alone, inside its frame at the sides; the frame runs to the fold, so the fold crops a tall window or phone | one card loop (tech) |
 | `word` | One stable display heading, its lead and action | Keep the heading readable | none |
 | `film` | a cinema frame on the lines holding the poster, h1 white on a calm part, the play disc at its foot | the frame, then the words | plays on a click |
 | `statement` | A brief statement with its lead and action | One reading group | none |

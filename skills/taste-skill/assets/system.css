@@ -139,18 +139,18 @@ html[data-radius] .panel { --p-r: var(--r-md); }
   :root { --gut: 80px; --section: 56px; --section-band: 96px; --card-gap: 24px;
           --t-lead: 20px; --t-card: 20px; --t-h3: 20px; }
 }
-/* a place (VI-06, ST-96, PH-23): its own type, a step under the default (h1 72 and 36, h2 44 and 30, titles
-   and the sub-line 20 and 18), the Recipe 3 hero's gap under its photograph (40, 24 on a phone),
-   square photographs and cards and 2px buttons, whatever data-radius and data-buttons say */
+/* a place (VI-06, ST-96, PH-23): its own h1, a step under the default (72 and 36), the kit's h2 (56 and 32: r10
+   Haus Alma measured 44px place h2s, under the contract's 56), titles and the sub-line 20 and 18, the Recipe 3
+   hero's gap under its photograph (40, 24 on a phone), square photographs and cards and 2px buttons, whatever
+   data-radius and data-buttons say */
 :root[data-type="place"] {
   --hgap: 40px;
   --t-h1: clamp(36px, calc(36px + (100vw - 390px) * 36 / 1050), 72px);
-  --t-h2: clamp(30px, calc(30px + (100vw - 390px) * 14 / 1050), 44px);
   --t-h3: var(--t-card);
   --r-sm: 2px; --r-md: 0px; --r-lg: 0px; --r-btn: 2px;
 }
 :root[data-type="place"] :is(h1, .t-h1) { line-height: 1.104; }
-:root[data-type="place"] :is(h2, .t-h2) { line-height: 1.25; }
+:root[data-type="place"] :is(h2, .t-h2) { line-height: 1.12; }
 @media (max-width: 639px) {
   :root[data-type="place"] { --hgap: 24px; }
   :root[data-type="place"] :is(h1, .t-h1) { line-height: 1.156; }

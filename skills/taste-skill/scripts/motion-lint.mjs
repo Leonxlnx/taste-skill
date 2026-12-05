@@ -363,7 +363,7 @@ function lint(file) {
     for (const tag of markup.matchAll(/<([a-z][\w-]*)\b([^>]*(?:\bdata-(?:m-count|count(?:-to|-up)?|counter(?:-end)?)\b|class\s*=\s*["'][^"']*\b(?:counter|count-up)\b)[^>]*)>/gi)) {
       const body = markup.slice(tag.index + tag[0].length).split(new RegExp('</' + tag[1] + '\\s*>', 'i'), 1)[0].replace(/<[^>]*>/g, '');
       const first = body.match(/[-+]?\d[\d,.]*/)?.[0];
-      const target = tag[2].match(/\bdata-(?:count-to|counter-end|target|count|counter)\s*=\s*["']?([-+\d.,]+)/i)?.[1];
+      const target = tag[2].match(/\bdata-(?:m-count|count-to|counter-end|target|count|counter)\s*=\s*["']?([-+\d.,]+)/i)?.[1];
       if (first && /^[-+]?0+[,.0]*$/.test(first) && !(target && Number(target) === 0))
         F('motion-counter-still', where + ':' + lineAt(markup, tag.index), clip(tag[0] + body));
     }

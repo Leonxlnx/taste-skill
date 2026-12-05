@@ -85,7 +85,7 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
 [data-pair="section"] .se-now { position: absolute; left: 491px; top: 0; bottom: 0; width: 1px; background: #f2b25c; }
 [data-pair="section"] .se-now span { position: absolute; left: -38px; top: -26px; font-size: 11.500px; font-weight: 600; color: #1d1203; background: #f2b25c; padding: 2px 7px; border-radius: 8px; white-space: nowrap; }
 
-/* BREAK THE GRID: the gate pass lies across the strip and its top edge, turned 4 degrees */
+/* BREAK THE GRID: the loading pass lies across the strip and its top edge, turned 4 degrees */
 [data-pair="section"] .se-pass { position: absolute; left: 928px; top: 300px; width: 280px; transform: rotate(4deg); background: #f7f3ea; color: #15181d; border-radius: 14px; padding: 18px 20px 16px; box-sizing: border-box;
   box-shadow: 0 0 0 1px rgb(0 0 0 / .2), 4px 8px 14px rgb(0 0 0 / .35), 30px 50px 80px rgb(0 0 0 / .5); }
 [data-pair="section"] .se-pass small { display: flex; justify-content: space-between; font-size: 12px; color: #6a6f78; }
@@ -104,42 +104,42 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
 <article class="craft-pair" data-pair="section" id="section">
   <header class="craft-head">
     <h1>A whole section, recomposed</h1>
-    <p>One section of a port logistics page: find the truck's gate slot. The crude version is the default split, a heading on the left and a small card on the right. The finished version has the same words and the same four facts, composed as one picture around the slot itself.</p>
+    <p>One section of a rail freight page: find the wagon's loading slot. The crude version is the default split, a heading on the left and a small card on the right. The finished version has the same words and the same four facts, composed as one picture around the slot itself.</p>
   </header>
   <div class="pair" data-layout="stack">
     <figure class="crude">
       <div class="stage">
-<div><h4>Find the truck's gate slot</h4><p>Read the pickup window against the vessel schedule in Gate.</p></div>
-<div class="cs-card"><div><span>Truck pickup</span><span>Example · Call 218</span></div><b>10:00–12:00</b><div><span>Entry lane</span><span>Gate 4</span></div></div>
+<div><h4>Find the wagon's loading slot</h4><p>Read the loading window against the train timetable in Yard.</p></div>
+<div class="cs-card"><div><span>Wagon loading</span><span>Example · Train 218</span></div><b>10:00–12:00</b><div><span>Loading ramp</span><span>Ramp 4</span></div></div>
       </div>
-      <figcaption><b>As built.</b> A section of a test page for a port logistics tool (round 7), rebuilt with its own content: a 28 px heading, one line of text and a 300 px card with three lines, in a 1280 px row that is two thirds empty.</figcaption>
+      <figcaption><b>As built.</b> A section as first built, rebuilt with its own content: a 28 px heading, one line of text and a 300 px card with three lines, in a 1280 px row that is two thirds empty.</figcaption>
     </figure>
     <figure class="finished">
       <div class="stage">
 <!-- 1. heading and one sentence, top left: the same words as the crude version -->
-<div class="se-head"><h4>Find the truck's gate slot</h4><p>Read the pickup window against the vessel schedule in Gate.</p></div>
+<div class="se-head"><h4>Find the wagon's loading slot</h4><p>Read the loading window against the train timetable in Yard.</p></div>
 
 <!-- 2. the focal point: the slot itself, the largest thing in the section -->
-<div class="se-slot"><small>Truck pickup, Call 218</small><b>10:00<i>–</i>12:00</b></div>
+<div class="se-slot"><small>Wagon loading, Train 218</small><b>10:00<i>–</i>12:00</b></div>
 <span class="se-leader" aria-hidden="true"></span>
 
-<!-- 3. the vessel schedule the sentence talks about: a day strip that bleeds off both sides -->
+<!-- 3. the train timetable the sentence talks about: a day strip that bleeds off both sides -->
 <div class="se-day" aria-hidden="true">
   <div class="se-ticks"><span style="left:-64px">04:00</span><span style="left:40px">05:00</span><span style="left:144px">06:00</span><span style="left:248px">07:00</span><span style="left:352px">08:00</span><span style="left:456px">09:00</span><span style="left:560px">10:00</span><span style="left:664px">11:00</span><span style="left:768px">12:00</span><span style="left:872px">13:00</span><span style="left:976px">14:00</span><span style="left:1080px">15:00</span><span style="left:1184px">16:00</span><span style="left:1288px">17:00</span><span style="left:1392px">18:00</span></div>
-  <div class="se-bar" style="left:144px;width:312px;top:48px"><b>Berth</b>Quay B2<em>06:00–09:00</em></div>
-  <div class="se-bar" style="left:352px;width:208px;top:94px"><b>Clearance</b><em>08:00–10:00</em></div>
+  <div class="se-bar" style="left:144px;width:312px;top:48px"><b>Arrival</b>Track 3<em>06:00–09:00</em></div>
+  <div class="se-bar" style="left:352px;width:208px;top:94px"><b>Inspection</b><em>08:00–10:00</em></div>
   <div class="se-bar" data-slot style="left:560px;width:208px;top:142px">
     <svg viewBox="0 0 22 22" fill="none" stroke="#06223b" stroke-width="1.700" stroke-linejoin="round" stroke-linecap="round"><path d="M1.500 5.500h11v9h-11zM12.500 8.500h4l3 3v3h-7z"/><circle cx="5.500" cy="16" r="1.800" fill="#6bb6ee"/><circle cx="15.500" cy="16" r="1.800" fill="#6bb6ee"/></svg>
-    <b>Gate 4</b><em>2 h</em></div>
+    <b>Ramp 4</b><em>2 h</em></div>
   <div class="se-now"><span>Now, 09:20</span></div>
 </div>
 
-<!-- 4. the one thing that breaks the grid: the gate pass, lying across the strip -->
+<!-- 4. the one thing that breaks the grid: the loading pass, lying across the strip -->
 <div class="se-pass">
-  <small><span>Gate pass</span><span>Call 218</span></small>
-  <strong>Gate 4</strong>
-  <p>Entry lane, open from 10:00</p>
-  <dl><dt>Window</dt><dd>10:00–12:00</dd><dt>Truck</dt><dd>HH HL 2187</dd><dt>Box</dt><dd>MSKU 418</dd></dl>
+  <small><span>Loading pass</span><span>Train 218</span></small>
+  <strong>Ramp 4</strong>
+  <p>Loading ramp, open from 10:00</p>
+  <dl><dt>Window</dt><dd>10:00–12:00</dd><dt>Wagon</dt><dd>Wagon 27</dd><dt>Load</dt><dd>Timber, 22 t</dd></dl>
 </div>
       </div>
       <figcaption><b>Finished.</b> The same idea, executed with the moves below.</figcaption>
@@ -150,7 +150,7 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
     <ol>
 <li><b>Focal point</b> The slot is set at 112 px and everything else is arranged around it. In the split, the same figure is 24 px inside a card and competes with the heading.</li>
 <li><b>Scale contrast</b> Three sizes only: 112 px for the slot, 46 px for the heading, 12 to 16 px for the rest. The largest is seven times the smallest.</li>
-<li><b>Break the grid</b> The gate pass is turned 4 degrees and lies across the top edge of the day strip. It is the only rotated thing; one is enough.</li>
+<li><b>Break the grid</b> The loading pass is turned 4 degrees and lies across the top edge of the day strip. It is the only rotated thing; one is enough.</li>
 <li><b>Crop by the frame</b> The day strip runs from 04:00 to 18:00 and leaves the frame on both sides, so the section reads as a cut from a longer day.</li>
 <li><b>Depth by layering</b> A lit ground, the strip, the bars, the glowing slot, the pass: five layers, the nearest with a tight and a wide shadow.</li>
 <li><b>Negative space as a shape</b> The space left of the slot, under the heading, is one closed field bounded by heading, leader and strip. The crude split leaves two thirds of the row as undirected emptiness.</li>

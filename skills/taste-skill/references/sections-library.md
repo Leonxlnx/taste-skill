@@ -248,7 +248,7 @@ the rest in `<span class="muted">`. 48px below, `.frame.frame--hero` on `span-12
 below, three facts on `span-4`: the value at 28px with its unit, a grey line. A
 technical product may show the client's render or its object of its own kind instead (`.frame--lit`
 with `<div data-print="print-…">`, its `hero` preset large and right of centre, the facts in
-`div.frame__text` at the lower left). For a product without photographs, draw its known shape or output. A requested 3D view uses `data-product` (`effects-objects.md`).
+`div.frame__text` at the lower left). For a product without photographs, a stand-in photograph of the right kind of product (unbranded, listed under “Client must supply”) or its output built in HTML; a drawing only on a drawn page (house rule 6). A requested 3D view uses `data-product` (`effects-objects.md`).
 
 **At 390.** The h2 at 30px; the frame square, facts under it as a list.
 
@@ -970,8 +970,14 @@ The new photo compositions are shown at both widths in `assets/layout/compositio
 - **strip, wall, story, row, side**: a strip groups process details, never under a price list. A wall holds a set, a story pairs a picture with prose. For a row of rooms or rooms beside a heading see `sections.md`, Rooms.
 - **street-large**: the supplied street as the visit's h2, set large (`.type-moment`, sections.md section
   4), then the split of the panel and the photograph.
-- **form-photo, form-band**: the heading and booking form together in a seven-column block beside a five-column photograph that takes the form’s height (booking-form), or on a tinted
-  band across the section. Use the left five columns for the heading and the terms the guest needs before booking. Put the form on the right seven. For **close-form**, see above.
+- **form-photo**: one split of two top-aligned columns. The left seven hold the heading, the terms the guest needs
+  before booking and the booking form, in that order; the right five hold one photograph that takes the block's
+  height: `<div class="wrap grid grid--top"><div class="span-7"> h2, terms, the booking-form </div><figure class="span-5 ..">`
+  `<img ..></figure></div>`. The form never stands alone in a column of its own beside an empty one (r10 Haus Alma:
+  a six-column form under a heading on seven failed the edge check). At 390: the heading, the form, then the photograph.
+- **form-band**: no photograph; the section on a tinted band. The heading and the terms on the left five columns, the
+  form on the right seven: `<div class="wrap grid grid--top"><div class="span-5"> h2, terms </div><form class="span-7 ..">`.
+  For **close-form**, see above.
 - **Statement.** A text moment rides on an existing h2 or the close heading. Only a single sentence that carries the page's main claim may stand alone in `<section class="section statement section--thin">` with `.statement__text`. Use it at most once. Keep the moment host from its recipe.
 - **Grounds.** Put the PLAN's ground class on the section itself (`layout-v4.md`).
 
