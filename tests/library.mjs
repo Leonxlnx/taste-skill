@@ -56,35 +56,81 @@ r = cli('--help'); assert.equal(r.status, 0); assert.match(r.stdout, /search the
 r = cli('search', '--kind', 'castle'); assert.equal(r.status, 2);
 ok('library.mjs search, show, site, norms and --help');
 
-// the deal: ten seeded deals of one kind give at least 15 distinct section patterns, each deal 4 to 6 sections on rows,
-// two hero blueprints and 3 to 4 moves with a text split reveal and two scroll-driven moves
-const { dealLibrary } = await import(pathToUrl(path.join(root, 'scripts/library.mjs')));
+// the curation: 80 to 150 dealable sections, each seen on two sites or more (one a company site), with a form and a
+// recipe in the kit's tokens whose headings run two lines at most; the art pieces are never dealable off tech and gaming
+const dealable = families.sections.filter(p => p.deal), dealHeroes = families.heroes.filter(p => p.deal);
+assert.ok(dealable.length >= 80 && dealable.length <= 150, dealable.length + ' dealable sections');
+assert.ok(dealHeroes.length >= 10, dealHeroes.length + ' dealable heroes');
+for (const p of [...dealable, ...dealHeroes]) {
+  assert.ok(p.sites >= 2 && p.companySites >= 1 && p.form && p.recipe, p.id + ': dealt without two sites, a company site, a form or a recipe');
+  assert.ok(!/\b(?:three|four|five|six|seven|[3-7])[- ]line\b/i.test(p.recipe) && /two lines at most/.test(p.recipe), p.id + ': its recipe lets a heading run past two lines');
+  assert.ok(!/#[0-9a-f]{6}\b|\b\d{1,2}px (?:upper-?case|caps|mono)|\bmono(?:space)?\b|upper-?case label/i.test(p.recipe), p.id + ': its recipe carries a site colour or a tiny label');
+  if (p.webgl) assert.deepEqual(p.dealKinds, ['tech', 'gaming'], p.id + ': a WebGL pattern dealable beyond tech and gaming');
+}
+ok(`${dealable.length} dealable sections and ${dealHeroes.length} heroes, each with a form and a two-line recipe`);
+
+// the deal: rows matched by form, kit sections first, ten seeded deals of one kind give 15 or more distinct patterns
+const { dealLibrary, rowForms } = await import(pathToUrl(path.join(root, 'scripts/library.mjs')));
 const { rng } = await import(pathToUrl(path.join(root, 'scripts/moments.mjs')));
 function pathToUrl(p) { return 'file:///' + p.split(path.sep).join('/').replace(/^\/+/, ''); }
 const byId = new Map(Object.values(families).flat().map(p => [p.id, p]));
 const ROWS = {
-  place: ['product-shelf | shows the cakes of the day', 'photo-gallery | shows the room and the counter', 'split | shows the baker at work', 'event-list | shows the week\'s events', 'visit-hours | shows the hours and the street'],
-  software: ['wide-product-view | shows the editor with a review open', 'logo-wall | shows six customer logos', 'feature-grid | shows four features', 'split | shows the timeline of a release', 'pricing | shows three plans'],
+  place: ['product-shelf | shows the cakes of the day', 'photo-gallery | shows the room and the counter', 'split | shows the baker at work in the kitchen', 'event-list | shows the week\'s events', 'editorial-statement | shows why the bakery bakes at night', 'faq | shows questions about orders'],
+  software: ['wide-product-view | shows the editor with a review open', 'logo-wall | shows six customer logos', 'feature-grid | shows four features', 'steps | shows how a release ships in three steps', 'figures | shows review time and teams', 'single-quote | shows a customer quote'],
+  service: ['case-studies | shows four finished homes', 'editorial-statement | shows what the studio believes', 'steps | shows the four stages of a project', 'team | shows the partners', 'faq | shows questions about fees', 'single-quote | shows a client quote'],
+  product: ['product-shelf | shows sheets, throws and cushions', 'split | shows the linen up close in the weaving room', 'steps | shows how to wash linen', 'single-quote | shows customer reviews', 'faq | shows delivery questions', 'photo-gallery | shows the linen at home'],
+  gaming: ['photo-gallery | shows the forest regions', 'editorial-statement | shows the premise', 'product-shelf | shows the five characters', 'feature-grid | shows crafting, seasons and co-op', 'split | shows the trailer still', 'figures | shows players and reviews'],
 };
+ROWS.tech = ROWS.software;
+const CONTENT = { place: { pictures: true }, software: { ui: true, logos: true, figures: true }, tech: { ui: true, pictures: true, figures: true }, service: { pictures: true }, product: { pictures: true }, gaming: { pictures: true, figures: true } };
+const GL_OK = ['tech', 'gaming'];
 for (const kind of ['place', 'software', 'service', 'product', 'tech', 'gaming']) {
-  const rows = (ROWS[kind] || ROWS.place).map((t, i) => ({ id: 'section ' + (i + 2), text: t, family: t.split(' |')[0], shows: t.split('shows ')[1] }));
-  const content = { pictures: kind !== 'software', ui: ['software', 'tech'].includes(kind), steps: true, list: true, figures: kind === 'software', words: false };
+  const rows = ROWS[kind].map((t, i) => ({ id: 'section ' + (i + 2), text: t, family: t.split(' |')[0], shows: t.split('shows ')[1] }));
+  const content = CONTENT[kind];
   const seen = new Set();
   for (let i = 0; i < 10; i++) {
     const d = dealLibrary({ kind, rows, content, temper: kind === 'gaming' ? 'lively' : 'quiet', rand: rng(kind + '-lib-' + i) });
-    assert.ok(d.sections.length >= 4 && d.sections.length <= 6, kind + ' dealt ' + d.sections.length + ' sections');
+    assert.ok(d.sections.length >= 3 && d.sections.length <= 6, kind + ' dealt ' + d.sections.length + ' sections');
     assert.equal(new Set(d.sections.map(s => s.row)).size, d.sections.length, kind + ': two patterns on one row');
-    for (const s of d.sections) { assert.ok(byId.has(s.id) && rows.some(x => x.id === s.row) && s.why.length > 10, kind + ': ' + JSON.stringify(s)); seen.add(s.id); }
+    for (const s of d.sections) {
+      const p = byId.get(s.id), row = rows.find(x => x.id === s.row);
+      assert.ok(p && p.deal && row && s.why.length > 10, kind + ': an undealable or unknown pattern ' + JSON.stringify(s));
+      assert.ok(rowForms(row, content).includes(p.form) && s.form === p.form, kind + ': ' + s.id + ' (' + p.form + ') does not fit ' + row.text + ' (' + rowForms(row, content).join(', ') + ')');
+      if (!GL_OK.includes(kind)) assert.ok(!p.webgl, kind + ' was dealt the WebGL pattern ' + s.id);
+      if (!content.pictures) assert.ok(!['gallery', 'horizontal-gallery', 'photo-story', 'team', 'case-list', 'product-grid'].includes(p.form), kind + ': a photo form with no photographs');
+      if (!content.ui) assert.ok(!['product-view', 'product-tour'].includes(p.form), kind + ': a UI form with no UI');
+      seen.add(s.id);
+    }
     assert.equal(d.heroes.length, 2, kind + ' heroes');
+    for (const x of d.heroes) assert.ok(byId.get(x.id)?.deal && (GL_OK.includes(kind) || !byId.get(x.id).webgl), kind + ': hero ' + x.id);
     const moves = d.motion.map(m => byId.get(m.id));
     assert.ok(d.motion.length >= 3 && d.motion.length <= 4, kind + ' dealt ' + d.motion.length + ' moves');
     assert.equal(moves[0].kind, 'text-split-reveal', kind + ': the first move is no text split reveal');
     assert.ok(moves.filter(m => m.scroll).length >= 2, kind + ': fewer than two scroll-driven moves');
-    if (!['software', 'tech', 'gaming'].includes(kind)) for (const id of [...d.sections.map(s => s.id), ...d.heroes.map(x => x.id), ...d.motion.map(m => m.id)]) assert.ok(!byId.get(id).webgl, kind + ' was dealt the WebGL pattern ' + id);
+    for (const m of moves) { assert.ok(!['cursor', 'webgl-scene', 'shader-background'].includes(m.kind), kind + ': ' + m.id); if (!GL_OK.includes(kind)) assert.ok(!m.webgl, kind + ' was dealt the WebGL move ' + m.id); }
   }
   assert.ok(seen.size >= 15, kind + ': ten deals gave only ' + seen.size + ' distinct section patterns');
 }
-ok('ten seeded deals of each kind give 15 or more distinct section patterns, two heroes and a text split plus two scroll moves');
+// the rows ask for forms: a product view gets a product view, pricing gets pricing or nothing, never a photo off a photo page
+assert.deepEqual(rowForms({ family: 'wide-product-view', shows: 'live call view' }, { ui: true }).slice(0, 2), ['product-view', 'product-tour']);
+assert.deepEqual(rowForms({ family: 'split', shows: 'hubspot record' }, { ui: true, pictures: false }), ['product-view', 'product-tour']);
+assert.deepEqual(rowForms({ family: 'pricing', shows: 'three plans' }, { ui: true }), ['pricing']);
+assert.ok(rowForms({ family: 'steps', shows: 'three steps' }, { ui: true })[0] === 'product-tour');
+const sales = dealLibrary({ kind: 'software', content: { ui: true, logos: true }, rand: rng('sales-ai'), rows: [
+  { id: '#call', family: 'wide-product-view', shows: 'live call view' }, { id: '#crm', family: 'split', shows: 'hubspot record' },
+  { id: '#steps', family: 'steps', shows: 'three steps from call to follow-up' }, { id: '#price', family: 'pricing', shows: 'three plans' }] });
+assert.ok(!sales.sections.some(s => s.row === '#price'), 'pricing was dealt a pattern of another form');
+for (const s of sales.sections) assert.ok(['product-view', 'product-tour', 'steps'].includes(s.form) && !byId.get(s.id).webgl, 'the sales page was dealt ' + s.id);
+// a place page never gets an art piece, WebGL or a non-curated pattern, also from the kit's manifest
+const kitManifest = [{ id: 'sec-full-bleed-photo-caption-lower-left', file: 'assets/sections/sec-full-bleed-photo-caption-lower-left.html', kinds: ['place', 'product'], needs: { photos: 1 }, motion: ['reveal:up'] },
+  { id: 'sec-pinned-giant-word-sequence', file: 'assets/sections/sec-pinned-giant-word-sequence.html', kinds: ['gaming', 'tech', 'software'], needs: {}, motion: ['scroll:steps'] }];
+for (let i = 0; i < 10; i++) {
+  const d = dealLibrary({ kind: 'place', content: { pictures: true }, rand: rng('place-kit-' + i), manifest: kitManifest, rows: ROWS.place.map((t, j) => ({ id: 'r' + j, text: t, family: t.split(' |')[0], shows: t.split('shows ')[1] })) });
+  assert.ok(!d.sections.some(s => s.id === 'sec-pinned-giant-word-sequence'), 'a gaming kit section on a place page');
+  for (const s of d.sections) { const p = byId.get(s.id); assert.ok(s.kit || (p.deal && !p.webgl), 'place: ' + s.id); }
+  if (i === 0) assert.ok(d.sections.some(s => s.kit), 'a fitting kit section was not dealt first');
+}
+ok('rows are matched by form (UI and photo forms only with that material, no fit no pattern), kit sections first, no WebGL, cursor or art piece off tech and gaming');
 
 // the plan prints and records them
 const temp = process.env.TASTE_SKILL_TMP || os.tmpdir();
@@ -97,11 +143,11 @@ fs.writeFileSync(path.join(dir, '.taste-skill/sections.txt'), ['Hero | family sp
 const plan = spawnSync(process.execPath, [path.join(root, 'scripts/start.mjs'), 'plan', '--page', 'place', '--trade', 'bakery', '--carry', 'photos,list', '--seed', 'lib-plan', '--no-recent'], { cwd: dir, encoding: 'utf8', windowsHide: true, timeout: 60000 });
 assert.equal(plan.status, 0, plan.stderr);
 const p = JSON.parse(fs.readFileSync(path.join(dir, '.taste-skill/plan.json'), 'utf8'));
-assert.ok(p.patterns && p.patterns.sections.length >= 4 && p.patterns.heroes.length === 2 && p.patterns.motion.length >= 3, 'plan.json patterns: ' + JSON.stringify(p.patterns));
+assert.ok(p.patterns && p.patterns.sections.length >= 3 && p.patterns.heroes.length === 2 && p.patterns.motion.length >= 3, 'plan.json patterns: ' + JSON.stringify(p.patterns));
 assert.ok(p.patterns.sections.every(s => ['Bakes', 'Room', 'Baker', 'Week', 'Visit'].includes(s.row)), 'a pattern off the content rows: ' + JSON.stringify(p.patterns.sections));
 const out = plan.stdout.slice(plan.stdout.indexOf('==== PLAN'));
 for (const s of p.patterns.sections) assert.ok(out.includes(s.id + ' on ' + s.row + ': '), 'the PLAN does not print ' + s.id);
-assert.ok(/^ {15}1440: /m.test(out) && /^ {15}390: /m.test(out), 'the PLAN prints no blueprint lines');
+assert.ok(/^ {15}recipe: .*two lines at most/m.test(out), 'the PLAN prints no recipe lines');
 assert.equal(p.reveals, 'rise'); assert.notEqual(p.entrance, 'still');
 assert.ok(!/^  moment +none/m.test(out) && !/^  reveals +none/m.test(out), 'a quiet page still deals moment none or reveals none');
 ok('start.mjs plan prints each dealt pattern with its blueprint and stores it in plan.json; a quiet page enters and reveals');

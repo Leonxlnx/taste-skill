@@ -104,7 +104,7 @@ for (const kind of kindsToRun) {
     assert(['fade','rise'].includes(p.entrance) || (p.entrance === 'still' && p.scene), kind + '/' + i + ' entrance ' + p.entrance);
     assert.equal(p.reveals, 'rise');
     assert(!/^  moment +none/m.test(printed) && !/^  reveals +none/m.test(printed));
-    assert(p.patterns.sections.length >= 3 && p.patterns.sections.length <= 6, kind + '/' + i + ' patterns ' + p.patterns.sections.length);
+    assert(p.patterns.sections.length <= 6 && p.patterns.sections.every(s => s.form && s.row), kind + '/' + i + ' patterns ' + JSON.stringify(p.patterns.sections));
     assert.equal(p.patterns.heroes.length, 2);
     assert(p.patterns.motion.length >= 3 && p.patterns.motion.length <= 4);
     assert.equal(p.patterns.motion[0].kind, 'text-split-reveal');

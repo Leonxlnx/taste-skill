@@ -12,9 +12,11 @@ Three files in `library/`:
 
 `start.mjs plan` deals from the library on every page:
 
-- 4 to 6 section patterns, each assigned to a row of your section plan with one line on why it fits that row's content.
-- 2 hero blueprints as alternatives to the kit hero.
-- 3 to 4 motion moves: always a text split reveal for headings, and at least two scroll-driven moves that suit the content.
+- Up to 6 section patterns, each on a row of your section plan whose form it fits. A row asks for forms from its family and its subject (a wide product view: product-view or product-tour; pricing: pricing; steps: steps). Photo forms come only with photographs, UI forms only with the product's UI. A row with no fitting form gets no pattern. The kit's finished sections (`assets/sections/manifest.json`) of the row's form come first; library patterns second.
+- 2 hero blueprints of the forms the page's material allows, as alternatives to the dealt hero.
+
+Only the curated patterns are dealt (`deal: true`, 131 sections and 21 heroes): each is seen on two sites or more, one of them a company site, and is no loader, gate, never-scrolling or art piece; a WebGL one only on tech and gaming pages. Each carries a `form` and a `recipe`: its structure and proportions in the kit's tokens (headings two lines at most at kit sizes, the page palette and type, no labels above headings). The PLAN prints the recipe; `library.mjs show` keeps the raw blueprint.
+- 3 to 4 motion moves: always a text split reveal for headings, and at least two scroll-driven moves that suit the dealt sections (a pin for steps or a product tour, a pan for a gallery, a marquee for logos, a counter for figures). No WebGL or cursor move off tech and gaming pages.
 
 Build each dealt section with `data-pattern="<id>"` on its `<section>`. When the content wants another pattern, swap it for another library id and write one line in `.taste-skill/copy.md`:
 

@@ -1056,7 +1056,8 @@ if (cmd === 'deal') {
     ? rows.map((row, i) => ({ id: row.split('|')[0].trim() || 'section ' + (i + 1), text: (shows[i] || '') + ' ' + row, family: rhythm.families[i] || '', shows: shows[i] || '' }))
       .filter((r, i, all) => i > 0 && (i < all.length - 1 || all.length - 2 < 4))
     : rhythm.sequence.map((f, i) => ({ id: 'section ' + (i + 1) + ' (' + f + ')', text: f.replace(/-/g, ' '), family: f, shows: '' })).filter((r, i) => i > 0 && r.family !== 'closing-action');
-  const libContent = { pictures: ['photo', 'archive', 'setting', 'product', 'film'].some(a => assets.has(a)) || carry.has('photos'), ui: assets.has('ui'),
+  const libContent = { pictures: ['photo', 'archive', 'setting', 'product', 'film', 'art'].some(a => assets.has(a)) || [...assets].some(a => /^(?:pictures|photos):\d+$/.test(a)) || carry.has('photos') || page === 'gaming',
+    ui: assets.has('ui'), logos: [...assets].some(a => /^logos(?::\d+)?$/.test(a)),
     steps: carry.has('steps'), list: carry.has('list'), figures: carry.has('figures'), words: carry.has('words') };
   const library = keep?.patterns || dealLibrary({ kind: page, rows: contentRows, content: libContent, temper, rand: rng(seed + ':library'), recent: (h.patterns || []).slice(-24), manifest: kitSections });
   if (!keep) h.patterns = [...(h.patterns || []), ...library.sections.map(s => s.id), ...library.heroes.map(x => x.id)].slice(-40);
@@ -1219,9 +1220,11 @@ if (cmd === 'deal') {
     : reveals === 'fade' ? 'fade · mark one section content block data-reveal="fade".' : 'none');
   // the library deal: section patterns on their rows, hero alternatives and motion moves, each with its blueprint
   line('library', 'dealt from the studied sites (references/library.md). Build each pattern on its row with data-pattern="<id>" on the <section>: take its structure and numbers, never a site\'s words. To swap one, write "Pattern: <dealt id> -> <other library id> | <why>" in .taste-skill/copy.md (node ' + ref + '/scripts/library.mjs search finds one); a dealt pattern neither built nor swapped FAILs pattern-missing at the gate.');
-  const blue = (id, kit) => { for (const l of patternLines(id)) console.log(pad + l); if (kit) console.log(pad + 'kit: ' + ref + '/assets/sections/' + kit + ' (start from it)'); };
+  const formName = f => String(f || '').replace(/-/g, ' ');
+  const kitEntry = id => kitSections.find(m => m && m.id === id);
+  const blue = (id, kit) => { if (kit) { const m = kitEntry(id) || {}; console.log(pad + 'kit: ' + ref + '/' + kit + ': the finished section; copy it and put your content in' + (m.summary ? ' (' + m.summary + ')' : '') + (m.motion?.length ? '; it moves: ' + m.motion.join(', ') : '')); } for (const l of patternLines(id)) console.log(pad + l); };
   library.sections.forEach((s, i) => { line('pattern ' + (i + 1), s.id + ' on ' + s.row + ': ' + s.why); blue(s.id, s.kit); });
-  library.heroes.forEach((x, i) => { console.log('  hero option ' + (i + 1) + '  ' + x.id + ': an alternative to the dealt hero when the content suits it better (then data-pattern="' + x.id + '" on the hero)'); blue(x.id, x.kit); });
+  library.heroes.forEach((x, i) => { console.log('  hero option ' + (i + 1) + '  ' + x.id + ' (' + formName(x.form) + '): an alternative to the dealt hero when the content suits it better (then data-pattern="' + x.id + '" on the hero)'); blue(x.id, x.kit); });
   library.motion.forEach((m, i) => { line('move ' + (i + 1), m.id + ' (' + m.kind + ') on ' + m.on); blue(m.id); });
   motion.picks.forEach((m, i) => {
     const place = motion.rides[m.id] ? rideLine(motion.rides[m.id]) : m.fits.includes('closing') ? 'at the close' : 'in a content section';
