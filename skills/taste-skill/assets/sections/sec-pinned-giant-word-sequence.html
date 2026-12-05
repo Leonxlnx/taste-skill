@@ -9,11 +9,12 @@
 <link rel="stylesheet" href="../motion/motion.css">
 <link rel="stylesheet" href="sections.css">
 <style data-section>
-/* sec-pinned-giant-word-sequence: the game's four verbs, one giant word at a time. On a desktop with motion the screen
-   holds while each word rises out of its mask in the centre and gives way to the next (data-scroll="steps"); a small
-   line under it says what the verb means in play. Without motion the four words stand one under the other. */
+/* sec-pinned-giant-word-sequence: the game's four verbs, one giant word at a time, under a centred heading (the
+   pattern's own alignment: data-align="centre" on the section). On a desktop with motion the screen holds while each
+   word rises out of its mask in the centre and gives way to the next (data-scroll="steps"); a small line under it says
+   what the verb means in play. Without motion the four words stand one under the other. */
 [data-pattern="sec-pinned-giant-word-sequence"] {
-  & .head { display: flex; justify-content: space-between; align-items: end; gap: var(--s-6); margin-bottom: var(--head-gap); }
+  & .head { display: grid; justify-items: center; text-align: center; gap: var(--s-5); margin-inline: auto; margin-bottom: var(--head-gap); }
   & .head p { color: var(--muted); font-size: var(--t-lead); max-width: 26ch; }
   & .verbs { display: grid; }
   & [data-step] { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: var(--s-7); padding-block: 24px; border-top: 1px solid var(--line); }
@@ -38,7 +39,7 @@
 }
 @media (max-width: 639px) {
   [data-pattern="sec-pinned-giant-word-sequence"] {
-    & .head { flex-direction: column; align-items: start; gap: var(--s-4); }
+    & .head { gap: var(--s-4); }
     & [data-step] { grid-template-columns: 1fr; gap: 8px; }
   }
 }
@@ -46,9 +47,9 @@
 </head>
 <body>
 <main>
-<section data-pattern="sec-pinned-giant-word-sequence" class="brand-game ground-base">
+<section data-pattern="sec-pinned-giant-word-sequence" data-align="centre" class="brand-game ground-base">
   <div class="wrap">
-    <div class="head"><h2 data-reveal="lines">Four verbs, one galaxy</h2><p data-reveal="up">Every turn of Low Orbit is one of these.</p></div>
+    <div class="head section-head--center"><h2 data-reveal="lines">Four verbs, one galaxy</h2><p data-reveal="up">Every turn of Low Orbit is one of these.</p></div>
   </div>
   <div data-scroll="steps">
     <div class="wrap verbs">
