@@ -1128,7 +1128,10 @@ if (cmd === 'deal') {
   const drawnPage = page === 'gaming' || !!sub.mascot || assets.has('art') || /\b(?:illustrat\w*|hand[- ]drawn|drawn|cartoon|comic)\b/i.test(briefWords);
   const DRAWN_PAIRS = new Set(['bun', 'callout', 'camera', 'floor-plan', 'game-hero', 'iso-object', 'mascot', 'quay', 'route-map', 'shop-front', 'photo-stand-in', 'feature-grid']);
   const PHOTO_TWIN = { camera: 'photo-product', callout: 'photo-product', bun: 'photo-product', 'shop-front': 'photo-hero', quay: 'photo-hero' };
-  const pairOk = id => !id || drawnPage || !DRAWN_PAIRS.has(id) ? id : PHOTO_TWIN[id] || null;
+  // a product window or an app screen only where the page shows the product's UI (r: a cafe's "window seats" named it)
+  const UI_PAIRS = ['product-window', 'dark-hero', 'phone-app'];
+  const uiPage = assets.has('ui') || ['software', 'tech'].includes(page);
+  const pairOk = id => !id ? id : UI_PAIRS.includes(id) && !uiPage ? null : drawnPage || !DRAWN_PAIRS.has(id) ? id : PHOTO_TWIN[id] || null;
   const pairList = list => [...new Set(list.map(pairOk).filter(Boolean))];
   const heroPair = pairOk(heroPairRaw);
   const viewPairs = pairList(viewPairsRaw);
