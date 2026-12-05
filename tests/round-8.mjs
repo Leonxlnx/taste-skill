@@ -298,7 +298,8 @@ if (want('headline-length')) {
   assert.equal(H.twoLineChars, 45);
   for (const id of ['split', 'product', 'film', 'centred']) assert.equal(H.heroes.find((h) => h.id === id).h1.maxChars, H.twoLineChars, id + ' takes the two-line length');
   const check = fs.readFileSync(path.join(SKILL, 'assets/layout/check.mjs'), 'utf8');
-  assert.match(check, /authored\.length <= twoLineChars \? 2/);
+  // 2.5.4 (the owner's rule): every headline, short or long, stands on 2 lines at a desktop width and 3 on a phone
+  assert.match(check, /const limit = h && \(W >= 700 \? 2 : W <= 420 \? Math\.min\(3, h\.h1\.lines\[1\]\) : null\)/);
   assert.doesNotMatch(check, /authored\.length <= 45/);
   assert.match(fs.readFileSync(path.join(SKILL, 'assets/layout/layout.css'), 'utf8'), /\.hero--centred h1 \{ max-width: 24ch; \}/);
   assert.match(fs.readFileSync(path.join(SKILL, 'references/layout-v4.md'), 'utf8'), /45 characters or fewer fits two desktop lines \(`heroes.json` twoLineChars\)/);

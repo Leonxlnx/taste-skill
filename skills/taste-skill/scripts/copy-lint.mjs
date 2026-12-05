@@ -49,6 +49,8 @@
     copy-close-repeat   FAIL: the close's heading repeats the heading or a button of the section before it.
     copy-close-ask      WARN: the close's heading only restates its own button (the ask as a heading).
     copy-heading-echo   WARN: two headings (h1, h2) share three content words or more.
+    copy-heading-words  WARN: an h1 or h2 over 8 words; FAIL over 11 (the page's and the draft's; the gate's
+                        heading-lines measures its rendered lines in the browser).
   [NEED: ...] in a .md draft is INFO (copy-need: list it under "Client must supply"); on a page it is residue.
   Exit 0 no FAIL, 1 a FAIL in any file, 2 usage or an unreadable file.
 */
@@ -1109,6 +1111,13 @@ function lintRead(R, isHtml) {
       if (shared.length >= 3) echo.push({ m: shared.join(' '), s: `"${a.text}" / "${b.text}"` });
     }
     if (echo.length) add('WARN', 'copy-heading-echo', echo, `${echo.length} pair${echo.length > 1 ? 's' : ''} of headings share a key phrase`, 'each heading says its own thing: name the part, then let the line under it carry the claim; one phrase belongs to one heading');
+  }
+
+  // ---- the owner's rules (references/copy.md, The budgets): an h1 or h2 of 8 words at most (WARN over 8, FAIL over 11),
+  for (const h of R.headings.filter((x) => !x.footer && !x.item && x.level <= 2 && wc(x.text) > 8)) {
+    const n = wc(h.text);
+    add(n > 11 ? 'FAIL' : 'WARN', 'copy-heading-words', [h.text], `the h${h.level} "${clip(h.text, 70)}" has ${n} words (8 at most${n > 11 ? ', over 11 fails' : ''})`,
+      'cut it to 8 words or fewer: the heading names the thing and the lead under it carries the rest; it must sit on two lines at 1440, 1024 and 768 (heading-lines)');
   }
 
   const order = { FAIL: 0, WARN: 1, INFO: 2 };
