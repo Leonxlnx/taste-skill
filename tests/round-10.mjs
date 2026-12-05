@@ -206,6 +206,38 @@ if (want('grounds')) {
   ok(`a quiet page keeps two grounds with its footer (${footers} footers with a ground of their own in 48 deals); a colour turn only on two section grounds (${turns} dealt)`);
 }
 
+if (want('violet')) {
+  // never violet: the gradient's four hues and every colour of a dealt palette stay out of OKLCH 268-332 (r10 Pebble: the
+  // dealt gradient held violet; a red or pink accent's spectrum ran through magenta into it)
+  const colour = await import('file:///' + path.join(SKILL, 'tools/lib/colour.js').split(path.sep).join('/'));
+  const { color } = await import('file:///' + path.join(SKILL, 'assets/effects/fx.js').split(path.sep).join('/'));
+  const hue = (c) => colour.oklch(c)[2];
+  const violet = (c) => colour.oklch(c)[1] > 0.03 && colour.violetHue(hue(c));
+  assert.ok(violet('#8a2be2') && violet('#b474f3') && !violet('#d1150a') && !violet('#3f6a92'), 'the violet band itself');
+  for (const accent of ['#d1150a', '#ff488b', '#f74b60', '#cf0a9f', '#f53fd6', '#fe7141', '#3f6a92', '#55795e']) {
+    const hues = colour.spectrum(accent, 0.88);
+    assert.equal(hues.length, 4);
+    assert.ok(!hues.some(violet), accent + ' gives a violet hue: ' + hues.join(', '));
+  }
+  for (let h = 0; h < 360; h += 7) {
+    const a = colour.fromLch(0.62, 0.15, h * Math.PI / 180);
+    if (violet(a)) continue;   // a violet accent is never dealt
+    assert.ok(!colour.spectrum(a, 0.88).some(violet), 'hue ' + h + ': ' + colour.spectrum(a, 0.88).join(', '));
+  }
+  const pals = JSON.parse(fs.readFileSync(path.join(SKILL, 'library/palettes.json'), 'utf8'));
+  for (const p of pals) assert.ok(!colour.spectrum(p.accent, 0.88).some(violet), p.id + ': its gradient carries violet');
+  // the deal: palettes and gradients printed by start.mjs plan on pages that take a show gradient
+  let gradients = 0;
+  for (let i = 0; i < 16; i++) {
+    const { p } = planRun(['--page', i % 2 ? 'software' : 'tech', '--has', 'ui', '--seed', 'violet-' + i, '--no-record']);
+    const pal = pals.find((x) => x.id === p.palette);
+    assert.ok(pal && ![pal.bg, pal.surface, pal.ink, pal.muted, pal.accent, ...(pal.fields || []).flatMap((f) => [f.bg, f.ink])].filter(Boolean).some((c) => { const [, C, H] = color.lch(c); return C > 0.03 && H >= 268 && H <= 332; }), 'a violet colour in the dealt palette ' + p.palette);
+    if (p.gradient?.hues) { gradients++; assert.ok(!p.gradient.hues.some(violet), 'the dealt gradient ' + p.gradient.hues.join(', ')); }
+  }
+  assert.ok(gradients > 0, 'no show gradient in 16 deals');
+  ok(`never violet: the gradient spectrum of every accent and every palette, and ${gradients} dealt gradients, stay out of OKLCH 268-332`);
+}
+
 if (!browser) { console.log('(--no-browser: the browser checks were not run)'); process.exit(0); }
 
 // ---------------------------------------------------------------- the browser checks, both ways

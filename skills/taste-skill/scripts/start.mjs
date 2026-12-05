@@ -85,8 +85,13 @@ const cmd = args[0];
 const opt = (k, d) => { const i = args.indexOf('--' + k); return i < 0 ? d : (args[i + 1] !== undefined && !args[i + 1].startsWith('--') ? args[i + 1] : true); };
 
 // company-site palettes: quiet grounds
-const isViolet = c => { const [, C, h] = color.lch(c); return C > 0.05 && h > 275 && h < 330; };
-const paletteOk = p => color.chroma(p.bg) < 0.045 && !isViolet(p.accent) && !p.tags.includes('flat-loud');
+// never violet (SKILL.md, Never): no colour of a dealt palette (ground, surface, ink, muted, accent, fields) carries a
+// violet, purple or lavender hue, OKLCH 268 to 332 degrees, the band tools/lib/colour.js keeps the gradient out of
+// (r10 Pebble: the dealt gradient held violet)
+const isViolet = c => { if (!c) return false; const [, C, h] = color.lch(c); return C > 0.03 && h >= 268 && h <= 332; };
+const paletteColours = p => [p.bg, p.surface, p.ink, p.muted, p.accent, p.headingInk, ...(p.fields || []).flatMap(f => [f.bg, f.ink])].filter(Boolean);
+const violetFree = p => !paletteColours(p).some(isViolet);
+const paletteOk = p => color.chroma(p.bg) < 0.045 && violetFree(p) && !p.tags.includes('flat-loud');
 
 const palettes = lib('palettes.json').filter(paletteOk);
 
@@ -860,7 +865,7 @@ function dealFrame(h, artPalette = false) {
   if (artPalette) palette = {id:'art'};
   else if (!opt('types-only')) {
     // a loud page may take a flat poster palette (flat-loud): four flat grounds at most, the expressive limit
-    let pals = temper === 'loud' ? lib('palettes.json').filter(p => paletteOk(p) || (p.tags.includes('flat-loud') && !isViolet(p.accent))) : palettes;
+    let pals = temper === 'loud' ? lib('palettes.json').filter(p => paletteOk(p) || (p.tags.includes('flat-loud') && violetFree(p))) : palettes;
     if (!techPage && page) pals = pals.filter(p => !color.isDark(p.bg)); // dark pages are tech only
     if (opt('dark')) pals = pals.filter(p => color.isDark(p.bg));
     if (opt('light')) pals = pals.filter(p => !color.isDark(p.bg));
