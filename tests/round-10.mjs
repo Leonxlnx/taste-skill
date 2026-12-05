@@ -217,4 +217,63 @@ if (want('motion-missing')) {
   assert.deepEqual(of(gated, 'motion-missing'), [], 'motion that keeps still for HeadlessChrome is measured as a visitor sees it: ' + show(gated));
   ok('motion-missing: a static page FAILs the entrance, the reveals, the moments and the hovers; one moment is not two; reduced motion must end visible; a runtime that keeps still for a headless browser is measured as a visitor sees it');
 }
+// one page in the skill's own headless Chrome (lib/browser.mjs, a fresh profile under the given one, removed at close),
+// served from the scratch folder (lib/serve.mjs); fn gets ev(expression)
+async function inPage(name, html, fn, { width = 1440, height = 900 } = {}) {
+  const lib = (f) => import(new URL('../skills/taste-skill/scripts/' + f, import.meta.url).href);
+  const { startChrome, CPU_GL } = await lib('lib/browser.mjs');
+  const { serveFolder } = await lib('lib/serve.mjs');
+  const file = path.join(TMP, name + '.html');
+  fs.writeFileSync(file, html);
+  const srv = await serveFolder(TMP, { from: 5510, to: 5529 });
+  const b = startChrome({ base: profile, args: ['--disable-extensions', '--hide-scrollbars', '--mute-audio', ...CPU_GL, `--window-size=${width},${height}`] });
+  try {
+    await b.ready;
+    const { targetId } = await b.call('Target.createTarget', { url: 'about:blank' });
+    const { sessionId } = await b.call('Target.attachToTarget', { targetId, flatten: true });
+    const S = (m, p) => b.call(m, p, sessionId, 60000);
+    await S('Page.enable'); await S('Runtime.enable');
+    await S('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 600 });
+    const ev = async (expression) => { const r = await S('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text); return r.result.value; };
+    await S('Page.navigate', { url: srv.url(file) });
+    for (let i = 0; i < 50; i++) { await new Promise((r) => setTimeout(r, 200)); if (await ev('document.readyState === "complete"')) break; }
+    return await fn({ ev, S });
+  } finally { await b.close(); await srv.close(); }
+}
+
+// ---------------------------------------------------------------- fix-16b item 2: data-m-count, one meaning
+// r10 Pebble: motion.js read data-m-count as the duration, the checker (layout-check.js still-wrong) as the final value.
+// Now data-m-count is the final value in both, data-m-count-ms the duration. motion.js runs (data-motion="live" lifts the
+// headless still) and the checker's still() reads the same markup
+if (want('count')) {
+  const html = (body) => `<!doctype html><html lang="en" data-motion="live"><head><meta charset="utf-8"><title>Count</title><link rel="stylesheet" href="assets/system.css"><link rel="stylesheet" href="assets/motion/motion.css"></head><body><main>
+<section data-own="streak" id="streak"><div class="wrap"><h2>Your streak</h2>${body}<button type="button" id="go">Log a day</button></div></section></main>
+<script src="assets/layout/layout-check.js"></script><script type="module" src="assets/motion/motion.js"></script></body></html>`;
+  const sample = `new Promise((done) => { const out = [], t0 = performance.now(); const tick = () => { const t = performance.now() - t0; out.push([Math.round(t), ...['slow', 'big'].map((id) => document.getElementById(id).textContent.trim())]); if (t < 3500) requestAnimationFrame(tick); else done(out); }; tick(); })`;
+  const good = html('<p>Day <span id="slow" data-m-count="42" data-m-count-ms="1500">42</span></p><p>Total <span id="big" data-m-count="1,240" data-m-count-ms="300">1,240</span></p>');
+  await inPage('count', good, async ({ ev }) => {
+    const still = await ev('JSON.stringify(window.lyRules.still())');
+    assert.equal(still, '[]', 'the final value in data-m-count matches the written number: no still-wrong');
+    // a count is the result of a visitor's action: the click on a control in its own section starts it
+    await ev(`document.getElementById('go').click()`);
+    const s = await ev(sample);
+    const moving = s.filter((x) => x[1] !== '42');
+    assert.ok(moving.length, 'the count of 42 ran: ' + JSON.stringify(s.slice(0, 5)));
+    const span = moving[moving.length - 1][0] - moving[0][0];
+    assert.ok(span >= 900, `data-m-count-ms="1500" counts for about 1.5 s, not data-m-count's 42 ms (${span} ms): ` + JSON.stringify(moving.slice(0, 4)));
+    assert.equal(s[s.length - 1][1], '42', 'it rests on its final value');
+    assert.equal(s[s.length - 1][2], '1,240', 'a grouped number rests on its written form');
+  });
+  // the other way: the r10 markup, a duration in data-m-count, is a still-wrong FAIL that names the duration attribute
+  await inPage('count-old', html('<p>Day <span id="slow" data-m-count="1500">42</span></p><p>Total <span id="big">1,240</span></p>'), async ({ ev }) => {
+    const still = JSON.parse(await ev('JSON.stringify(window.lyRules.still())'));
+    assert.ok(still.some((f) => f.rule === 'still-wrong' && /counter rests at "42", final value 1500 \(data-m-count names the final value.*data-m-count-ms/.test(f.detail)), 'a duration in data-m-count: ' + JSON.stringify(still));
+  });
+  const ml = (markup) => { const f = path.join(TMP, 'count-lint.html'); fs.writeFileSync(f, `<!doctype html><html lang="en"><body><main><section><h2>Days</h2>${markup}</section></main></body></html>`); return JSON.parse(node([path.join(SKILL, 'scripts/motion-lint.mjs'), f, '--json']).stdout).files[0].findings.map((x) => x.id); };
+  assert.ok(!ml('<p><span data-m-count="0">0</span> missed days</p>').includes('motion-counter-still'), 'motion-lint: a final value of 0 in data-m-count rests on 0');
+  assert.ok(ml('<p><span data-m-count="42">0</span> days</p>').includes('motion-counter-still'), 'motion-lint: a count written as 0 still FAILs');
+  const md = fs.readFileSync(path.join(SKILL, 'references/motion.md'), 'utf8');
+  assert.match(md, /`data-m-count="1240"` names the final value/); assert.match(md, /`data-m-count-ms="900"` how long it counts/);
+  ok('data-m-count is the final value in motion.js, the checker and motion-lint; data-m-count-ms the duration; both in motion.md');
+}
 console.log('round-10: all checks passed');

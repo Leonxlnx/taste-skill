@@ -23,7 +23,8 @@ Load `assets/motion/motion.css` after the component styles and `motion.js` as a 
 | `data-reveal="stagger"` | a list, grid or row | Its children rise one after another, 75ms apart. |
 | `data-reveal="scale"` | a picture frame | The frame fades in while the picture settles from 1.12 inside it. |
 | `data-reveal="clip"` | a picture frame | A cover in the ground's colour draws up off the picture. |
-| `data-reveal="count"` | a figure | The number counts up from 0 once, 1.4s. Write the final number in the HTML. |
+| `data-reveal="count"` | a figure | The number counts up from 0 once, 1.4s (`data-m-count-ms` sets another duration). Write the final number in the HTML. |
+| `data-m-count` | a figure in a `data-own` section | After a click on a control in that section, the number counts up from 0, 400ms. Two attributes, one job each: `data-m-count="1240"` names the final value (optional; the checker reads it, and it must match the number written in the HTML), `data-m-count-ms="900"` how long it counts. |
 | `data-scroll="steps"` | a block of `[data-step]` items and one `[data-stage]` | Each step holds its own `[data-step-media]`. On a desktop the pictures move into the sticky stage and change as each step crosses the middle of the screen; the other steps dim. Phones, reduced motion and no script show each step with its own picture. |
 | `data-scroll="pan"` | a block holding `[data-pan-stage] > [data-pan-track]` | A row of cards. On a desktop it is pinned and the page scroll moves it sideways; elsewhere it scrolls by touch with snap. |
 | `data-scroll="stack"` | a list of `[data-stack-card]` | The cards stick one over the other; the one underneath steps back to .95. |
@@ -49,7 +50,7 @@ Use `--m-ease: cubic-bezier(.4, 0, .2, 1)` for controls. Hover uses `--m-in` (13
 
 ## Show the product working
 
-Give a visitor an action with a visible result. In a section marked `data-own`, a button can show a count of completed steps with `data-m-count` or draw a chart path with `data-m-draw`. Write the complete number and path in HTML. For a view the visitor drives with a control, name it: `data-m-progress="#wall-slider"` binds `--p` to a range or number input, a select, or a group of buttons with `data-m-value="0"` to `"1"`. With no script the view stays at `var(--p, 1)`, so draw that as the complete state.
+Give a visitor an action with a visible result. In a section marked `data-own`, a button can show a count of completed steps with `data-m-count` (its final value; the duration is `data-m-count-ms`) or draw a chart path with `data-m-draw`. Write the complete number and path in HTML. For a view the visitor drives with a control, name it: `data-m-progress="#wall-slider"` binds `--p` to a range or number input, a select, or a group of buttons with `data-m-value="0"` to `"1"`. With no script the view stays at `var(--p, 1)`, so draw that as the complete state.
 
 A loop belongs inside the product window or media frame it explains. A loop over five seconds has a pause button inside that frame's corner.
 

@@ -136,7 +136,11 @@ function counts(root) {
     span.style.textAlign = 'right';
     span.textContent = p.raw;
     after.replaceWith(span);
-    const ms = +el.dataset.mCount || 400;
+    // data-m-count="<final value>" (optional; the checker reads it as the number the count rests on, which the HTML
+    // writes too) and data-m-count-ms="<ms>" for how long it counts (r10 Pebble: this read data-m-count as the duration)
+    const to = parse(el.dataset.mCount || '');
+    const value = to ? to.value : p.value, end = to && to.value !== p.value ? format(to.value, p) : p.raw;
+    const ms = +el.dataset.mCountMs || 400;
     let state = 'wait', timer = 0;          // wait (own text) -> armed (0, width held) -> run -> done
     const stop = () => { clearTimeout(timer); io.unobserve(el); ro.unobserve(el); };
     const onScreen = () => {
@@ -148,14 +152,14 @@ function counts(root) {
       clearTimeout(timer);
       timer = setTimeout(() => {
         if (state !== 'armed') return;
-        if (onScreen()) { state = 'done'; stop(); span.textContent = p.raw; } else watch();
+        if (onScreen()) { state = 'done'; stop(); span.textContent = end; } else watch();
       }, 6000);
     };
     const ctl = {
       /** measure the final number in the page's font and hold its width; false while it has none (hidden) */
       arm() {
         if (state === 'run' || state === 'done') return false;
-        span.textContent = p.raw;
+        span.textContent = end;
         span.style.minWidth = '';
         const w = span.getBoundingClientRect().width;
         if (!w) { state = 'wait'; clearTimeout(timer); return false; }
@@ -165,7 +169,7 @@ function counts(root) {
         return true;
       },
       /** print: stop waiting and show the written number */
-      show() { if (state === 'done') return; state = 'done'; stop(); span.textContent = p.raw; },
+      show() { if (state === 'done') return; state = 'done'; stop(); span.textContent = end; },
       /** first seen: measure again (a font or a tab that changed since), then tick once */
       hit() {
         if (state === 'run' || state === 'done' || !ctl.arm()) return;
@@ -175,7 +179,7 @@ function counts(root) {
         const step = now => {
           if (state !== 'run') return;
           const k = reduced() ? 1 : Math.min(1, (now - t0) / ms);
-          span.textContent = k < 1 ? format(p.value * (1 - Math.pow(1 - k, 4)), p) : p.raw;
+          span.textContent = k < 1 ? format(value * (1 - Math.pow(1 - k, 4)), p) : end;
           if (k < 1) requestAnimationFrame(step); else state = 'done';
         };
         requestAnimationFrame(step);
@@ -640,7 +644,7 @@ function armCount(el) {
   span.style.minWidth = span.getBoundingClientRect().width + 'px';
   span.textContent = format(0, p);
   return { run(delay) {
-    const t0 = performance.now() + delay, ms = 1400;
+    const t0 = performance.now() + delay, ms = +el.dataset.mCountMs || 1400;
     const step = now => {
       const k = Math.max(0, Math.min(1, (now - t0) / ms));
       span.textContent = k < 1 ? format(p.value * (1 - Math.pow(1 - k, 4)), p) : p.raw;
