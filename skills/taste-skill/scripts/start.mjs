@@ -31,7 +31,7 @@
   node scripts/start.mjs types --page <kind>
       every pairing the kind can be dealt, with its exact Google Fonts link
   node scripts/start.mjs plan --page <kind> [--trade <trade>] [--type <page type>]
-      [--sections N] [--section-plan <file>] [--motion ask] [--effect ask] [--street "<street from brief>"] [--long] [--has photo,ui,film,object,setting,logo,art] (art: the client's own artwork in hand, named in --brief; never what you will draw)
+      [--sections N] [--section-plan <file>] [--motion ask] [--effect ask] [--street "<street from brief>"] [--long] [--has photo,ui,film,object,setting,logo,art] (art: files the client supplied, named in --brief as supplied; never what you will draw, never a style the brief names such as pixel art)
       [--carry words,list,photos,steps,figures] [--action booking|order|trial|visit|contact|link] [--booking stay|table|class] [--last-section form]
       [--tone warm|editorial|product|tech|playful] [--axis] [--story <id>] [--history .taste-skill/history.json]
       [--hero <id>]   a hero layout the brief prescribes (assets/layout/heroes.json: split, centred, photo, ...): planned
@@ -253,8 +253,15 @@ const TEMPER_WORDS = {
   lively: /\b(fun|playful|weird|cute|cos[yz]|mascot|character|kids?|toys?|snacks?|candy|drinks?|soda|music|festival|merch|silly|cartoon)\b/i,
 };
 const ART_STYLE = /\b(pixel|sprites?|hand[- ]?drawn|painted|drawn|cartoon|illustrated)\b/i;
-// the brief names artwork of the client's own (for --has art): art, artwork, key art, illustrations, paintings, sprites
-const ART_SUPPLIED = /\b(?:art(?:work)?s?|key[- ]art|illustrat\w*|drawings?|paintings?|painted|sprites?|comics?|sketch(?:es|book)?)\b/i;
+// the brief names artwork of the client's own (for --has art): files the client supplied (art, artwork, key art,
+// illustrations, paintings, sprites) with a word that says they are in hand (supplies, provided, attached, their own,
+// we have ...), or a file kind that is always the client's (key art, box art, a sprite sheet). A style the brief names
+// (pixel art, line art, an art style) is how the page may look, never art in hand (r10 Moss: "pixel-art" in the brief
+// was counted as client art)
+const ART_STYLE_NAMED = /\b(?:pixel|line|ascii|vector|voxel|low[- ]?poly|flat|digital|clip|concept|8[- ]?bit|16[- ]?bit|hand[- ]?drawn|hand[- ]?painted|painted|cartoon|comic|retro|isometric)[- ]?(?:art(?:work)?|style|illustrations?|look|graphics)\b|\bart[- ](?:style|direction|deco|nouveau)\b|\b(?:in|with) (?:a|an|the) [\w -]{0,24}style\b/gi;
+const ART_NOUN = String.raw`(?:art(?:work)?s?|illustrations?|drawings?|paintings?|sprites?|comics?|sketch(?:es|book)?|renders?)`;
+const ART_SUPPLIED = new RegExp(String.raw`\b(?:key|box|cover)[- ]art\b|\bsprite[- ]?sheets?\b|\b(?:suppl(?:y|ies|ied)|provid(?:e|es|ed)|attach(?:ed|es)?|includ(?:e|es|ed)|sends?|sent|deliver(?:s|ed)?|shar(?:e|es|ed)|hands? over|handed over|we have|they have|has|have|their|its own|our|own|existing|client'?s?|commissioned)\b[^.;]{0,40}\b${ART_NOUN}\b|\b${ART_NOUN}\b[^.;]{0,30}\b(?:supplied|provided|attached|included|in hand|from the client|by the client|we have|they have|files?)\b`, 'i');
+const artSupplied = words => ART_SUPPLIED.test(String(words || '').replace(ART_STYLE_NAMED, ' '));
 const briefWords = typeof opt('brief') === 'string' ? opt('brief') : '';
 
 // The pairs of assets/craft/pairs a section's subject (its "shows" words) and family point to, at most two: the first
@@ -320,7 +327,7 @@ function decideTemper({ kind, words = '', has = '', forced } = {}) {
   else if (kind === 'product' && (['leisure','food-brand','drink-brand'].includes(pageArg) || /\b(?:food|leisure|children|children’s|children's|juice|coffee|tea|beverage|bread|spice|ice cream)\b/i.test(words))) { t='lively'; why='a food, children’s or leisure product'; }
   else if (kind === 'software' && /\b(streaks?|points|badges|habits?|levels?|xp|game)\b/i.test(words)) { t = 'lively'; why = 'an app with a game mechanic'; }
   else if (kind === 'product' && /\b(drinks?|soda|snacks?|toys?|apparel|sneakers?|music gear|synth|candy|chocolate|beer|cider)\b/i.test(words)) { t = 'lively'; why = 'a drink, snack, toy, apparel or music brand'; }
-  const art = String(has).split(',').map(s => s.trim()).includes('art') && ART_STYLE.test(words);
+  const art = String(has).split(',').map(s => s.trim()).includes('art') && artSupplied(words) && ART_STYLE.test(words);
   if (art && t !== 'loud' && (t === 'lively' || kind === 'gaming')) { t = t === 'quiet' ? 'lively' : 'loud'; why += `, supplied ${(words.match(ART_STYLE) || [])[0].toLowerCase()} art`; }
   return { temper: t, why };
 }
@@ -956,10 +963,10 @@ if (cmd === 'deal') {
   // plan takes its palette and hero from it, so it is planned only when the brief names it (r8: --has art made the plan
   // assume client artwork the brief did not give)
   let artNote = '';
-  if (assets.has('art') && !ART_SUPPLIED.test(briefWords)) {
+  if (assets.has('art') && !artSupplied(briefWords)) {
     assets.delete('art'); has = [...assets].join(',');
-    artNote = 'left out: --has art is the client\'s own artwork in hand, and the brief names none' + (briefWords ? '' : ' (no --brief)') + '. What you draw is yours, finished to its pair; to plan on supplied art, name it in --brief.';
-  } else if (assets.has('art')) artNote = 'the client\'s own artwork, named in the brief: the palette and the hero are taken from it.';
+    artNote = 'left out: --has art is the client\'s own artwork in hand, and the brief names none' + (briefWords ? '' : ' (no --brief)') + '. Art means files the client supplied, never a style the brief names (pixel art, line art: the look you draw in). What you draw is yours, finished to its pair; to plan on supplied art, say in --brief that the client supplies it.';
+  } else if (assets.has('art')) artNote = 'the client\'s own artwork, named in the brief as supplied files: the palette and the hero are taken from it.';
   const carry = carryFor(page, opt('carry'));
   const run = (file, args) => {
     const result = runNode(file, [...args, '--json'], { encoding: 'utf8' });

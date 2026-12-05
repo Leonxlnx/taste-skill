@@ -257,6 +257,21 @@ if (want('palette-ink')) {
   ok(`the palette script prints no #000: ${dark} light accents take the scheme's near-black label`);
 }
 
+if (want('art')) {
+  // --has art is files the client supplied, never a style the brief names (r10 Moss: "pixel-art" counted as client art)
+  const artLine = (brief, page = 'gaming') => (planRun(['--page', page, '--has', 'art', '--brief', brief, '--no-record']).out.match(/^  art +(.*)$/m) || [])[1] || '';
+  for (const brief of ['Moss & Ember, a cosy pixel-art farming game on Steam.', 'A puzzle game in a line art style.', 'A fishing game with 16-bit art and chiptune music.', 'Drawn in a watercolour style, a slow game about tides.']) {
+    const l = artLine(brief);
+    assert.match(l, /^left out: --has art is the client's own artwork in hand, and the brief names none\. Art means files the client supplied, never a style the brief names/, brief + ': ' + l);
+  }
+  for (const brief of ['Moss & Ember, a cosy pixel-art farming game; the studio supplies its sprites and key art.', 'A farming game. Key art and a sprite sheet are attached.', 'The client provides its pixel-art illustrations of every crop.']) {
+    assert.match(artLine(brief), /^the client's own artwork, named in the brief as supplied files/, brief);
+  }
+  assert.match(artLine('A habit app; the client supplies its illustrations of the pebble mascot', 'software'), /^the client's own artwork/);
+  assert.match(fs.readFileSync(path.join(SKILL, 'SKILL.md'), 'utf8'), /files the client supplied, never a style the brief names/);
+  ok('--has art holds only for art the brief says the client supplies; a style it names (pixel art, line art, 16-bit art) is left out, and the plan and SKILL.md say so');
+}
+
 if (!browser) { console.log('(--no-browser: the browser checks were not run)'); process.exit(0); }
 
 // ---------------------------------------------------------------- the browser checks, both ways
