@@ -1012,11 +1012,14 @@ if (cmd === 'deal') {
     : /moving|scene/i.test(need) ? sceneHero || hero.id === 'film'
     : /70%|half/i.test(need) ? picture && (form || hero.id) !== 'split'
     : /photograph/i.test(need) ? assets.has('photo') : /picture/i.test(need) ? picture : true;
-  const pool = deck.filter(e => (!e.tempers || e.tempers.includes(temper)) && fitsKind(e, page, { tone }) && e.needs.every(meets));
+  // every page enters (references/library.md: 98 of 179 company sites reveal their headings by line): the still
+  // hero is left for a scene that is the hero
+  const pool = deck.filter(e => e.id !== 'still' && (!e.tempers || e.tempers.includes(temper)) && fitsKind(e, page, { tone }) && e.needs.every(meets));
   let ticket = rng(seed + ':entrance')() * pool.reduce((sum, e) => sum + (e.weight ?? 1), 0);
   const still = deck.find(e => e.default);
   const entrance = (keep && deck.find(e => e.id === keep.entrance)) || (sceneHero ? still : pool.find(e => (ticket -= e.weight ?? 1) < 0) || still);
-  const reveals = keep ? keep.reveals : rng(seed + ':reveals')() < 1/3 ? 'fade' : 'none';
+  // every content section reveals as it enters, quiet pages too (the moves dealt from the library below)
+  const reveals = keep ? keep.reveals : 'rise';
   if (!keep) h.entrances = [...(h.entrances || []), entrance.id].slice(-8);
 
   const closeMoment = motion.picks.find(p => p.fits.length === 1 && p.fits[0] === 'closing');
@@ -1045,6 +1048,18 @@ if (cmd === 'deal') {
   const ideaDeck = lib('ideas.json');
   const ideas = keep ? (keep.ideas || []).map(id => ideaDeck.find(s => s.id === id)).filter(Boolean) : dealIdeas(h, carry);
   h.stories = frameHistory.stories;
+  // the reference library (references/library.md): 4 to 6 section patterns on the section rows, 2 hero blueprints and
+  // 3 to 4 motion moves, seeded and kept off this folder's recent ones; a kept deal keeps them
+  const { dealLibrary, patternLines } = await import('./library.mjs');
+  const kitSections = (() => { try { const m = JSON.parse(fs.readFileSync(path.join(skill, 'assets/sections/manifest.json'), 'utf8')); return Array.isArray(m) ? m : m.sections || []; } catch { return []; } })();
+  const contentRows = rows.length
+    ? rows.map((row, i) => ({ id: row.split('|')[0].trim() || 'section ' + (i + 1), text: (shows[i] || '') + ' ' + row, family: rhythm.families[i] || '', shows: shows[i] || '' }))
+      .filter((r, i, all) => i > 0 && (i < all.length - 1 || all.length - 2 < 4))
+    : rhythm.sequence.map((f, i) => ({ id: 'section ' + (i + 1) + ' (' + f + ')', text: f.replace(/-/g, ' '), family: f, shows: '' })).filter((r, i) => i > 0 && r.family !== 'closing-action');
+  const libContent = { pictures: ['photo', 'archive', 'setting', 'product', 'film'].some(a => assets.has(a)) || carry.has('photos'), ui: assets.has('ui'),
+    steps: carry.has('steps'), list: carry.has('list'), figures: carry.has('figures'), words: carry.has('words') };
+  const library = keep?.patterns || dealLibrary({ kind: page, rows: contentRows, content: libContent, temper, rand: rng(seed + ':library'), recent: (h.patterns || []).slice(-24), manifest: kitSections });
+  if (!keep) h.patterns = [...(h.patterns || []), ...library.sections.map(s => s.id), ...library.heroes.map(x => x.id)].slice(-40);
   // a chapters or two-part-promise page changes ground only where a chapter or half begins (the dealt pattern stays in the history)
   if ((!keep || newStory) && expressive && ['chapters', 'two-part-promise'].includes(story.id)) layout.grounds = chapterGrounds(story.id, sections);
   const sub = {};
@@ -1122,6 +1137,7 @@ if (cmd === 'deal') {
     ideas: ideas.map(s => s.id), sub: Object.keys(sub), moments: motion.picks.map(m => m.id), rides: motion.rides,
     parts, gradient, demo, tools, seed, scene: motion.scene, effect, story: story.id, ...(briefWords ? { brief: briefWords } : {}),
     pairs: { hero: heroPair, views: viewPairs, ...(sectionPairs ? { sections: sectionPairs } : {}) },
+    patterns: library,
     // when and from what this deal was dealt: a later plan run with the same inputs keeps it, and the gate names it
     deal: { at: dealtAt, inputs },
   };
@@ -1199,8 +1215,14 @@ if (cmd === 'deal') {
   for (const s of ideas) line('ideas', s.id + ': ' + s.line);
   for (const [name, why] of Object.entries(sub)) line('sub', name + ': ' + why + '. ' + ref + '/subskills/' + name + '/SKILL.md');
   if (!techPage || assets.has('photo')) line('photos', "show the subject itself with client pictures, a built view or a matching photograph (references/photos.md)");
-  line('reveals', reveals === 'fade' ? 'fade · mark one section content block data-reveal="fade".' : 'none');
-  if (!motion.picks.length) line('moment', 'none');
+  line('reveals', reveals === 'rise' ? 'rise · every content section reveals as it enters (data-reveal="rise" on each <section> after the hero): its heading lines rise from a mask, the content follows with a 60 to 90ms stagger, pictures open by clip or scale; 600 to 900ms on cubic-bezier(.16,1,.3,1), travel 16 to 32px, never a bounce. With reduced motion everything sits in place; with no script everything is visible (references/motion.md)'
+    : reveals === 'fade' ? 'fade · mark one section content block data-reveal="fade".' : 'none');
+  // the library deal: section patterns on their rows, hero alternatives and motion moves, each with its blueprint
+  line('library', 'dealt from the studied sites (references/library.md). Build each pattern on its row with data-pattern="<id>" on the <section>: take its structure and numbers, never a site\'s words. To swap one, write "Pattern: <dealt id> -> <other library id> | <why>" in .taste-skill/copy.md (node ' + ref + '/scripts/library.mjs search finds one); a dealt pattern neither built nor swapped FAILs pattern-missing at the gate.');
+  const blue = (id, kit) => { for (const l of patternLines(id)) console.log(pad + l); if (kit) console.log(pad + 'kit: ' + ref + '/assets/sections/' + kit + ' (start from it)'); };
+  library.sections.forEach((s, i) => { line('pattern ' + (i + 1), s.id + ' on ' + s.row + ': ' + s.why); blue(s.id, s.kit); });
+  library.heroes.forEach((x, i) => { console.log('  hero option ' + (i + 1) + '  ' + x.id + ': an alternative to the dealt hero when the content suits it better (then data-pattern="' + x.id + '" on the hero)'); blue(x.id, x.kit); });
+  library.motion.forEach((m, i) => { line('move ' + (i + 1), m.id + ' (' + m.kind + ') on ' + m.on); blue(m.id); });
   motion.picks.forEach((m, i) => {
     const place = motion.rides[m.id] ? rideLine(motion.rides[m.id]) : m.fits.includes('closing') ? 'at the close' : 'in a content section';
     line('moment ' + (i + 1), m.id + ' ' + place + (i === 0 && m.early ? ', within the first three screens' : '') + ': ' + momentSource(m.id) + ', link assets/moments/' + m.id + '/moment.css' + textRule(m.text) + (m.id === 'photo-chapters' ? '. Phone photographs flow with their captions' : m.phoneRuns ? '. Runs on a phone' : '') + ' (references/moments.md)');

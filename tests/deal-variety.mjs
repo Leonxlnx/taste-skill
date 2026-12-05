@@ -26,7 +26,7 @@ const headings = ['letters-assemble', 'word-highlight', 'word-rotate', 'lines-ri
 for (const id of ['edge-split','colour-half','intro-rail','shopfronts','name-foot','story-line','menu-tabs','pantry-tiles','archive-prints','record-handoff','setup-by-environment','test-record','release-documents']) {
   assert.equal(seeds.filter(seed => seed.id === id).length, 1, 'missing or duplicate idea: ' + id);
 }
-const keys = 'deal rhythm parts demo gradient tools seed actionColour footerWordmark headline version kind pageType trade temper temperWhy sections palette type hero heroPeek heroBook entrance reveals nav footer close buttons mark grounds density align pictures compositions own ideas sub moments rides scene effect story pairs'.split(' ');
+const keys = 'deal rhythm parts demo gradient tools seed actionColour footerWordmark headline version kind pageType trade temper temperWhy sections palette type hero heroPeek heroBook entrance reveals nav footer close buttons mark grounds density align pictures compositions own ideas sub moments rides scene effect story pairs patterns'.split(' ');
 const varied = 'palette type hero entrance nav footer close buttons mark grounds density align pictures compositions ideas sub moments scene effect'.split(' ');
 const kindsToRun = opt('kind') ? [opt('kind')] : kinds;
 const hasByKind = { software: 'ui,logo', gaming: 'setting', tech: 'ui', product: 'object', service: 'photo', place: 'photo' };
@@ -99,8 +99,17 @@ for (const kind of kindsToRun) {
     assert.equal(p.moments.length, expected, kind + '/' + i + ' moment count');
     assert(!(p.scene && p.moments.length), kind + '/' + i + ': a scene and a moment on one page');
     if (p.temper === 'quiet') assert.equal(p.scene, null);
-    assert(['still','fade','rise'].includes(p.entrance));
-    assert(['none','fade'].includes(p.reveals));
+    // every page enters and reveals (quiet pages too) and deals from the library: up to 6 section patterns on content
+    // rows (4 when the page has four content rows), two hero blueprints, a text split reveal and two scroll moves or more
+    assert(['fade','rise'].includes(p.entrance) || (p.entrance === 'still' && p.scene), kind + '/' + i + ' entrance ' + p.entrance);
+    assert.equal(p.reveals, 'rise');
+    assert(!/^  moment +none/m.test(printed) && !/^  reveals +none/m.test(printed));
+    assert(p.patterns.sections.length >= 3 && p.patterns.sections.length <= 6, kind + '/' + i + ' patterns ' + p.patterns.sections.length);
+    assert.equal(p.patterns.heroes.length, 2);
+    assert(p.patterns.motion.length >= 3 && p.patterns.motion.length <= 4);
+    assert.equal(p.patterns.motion[0].kind, 'text-split-reveal');
+    for (const s of p.patterns.sections) assert(printed.includes(s.id + ' on ' + s.row + ': '), 'the PLAN does not print ' + s.id);
+    for (const m of p.patterns.motion) assert(printed.includes(m.id + ' (' + m.kind + ') on '));
     assert(p.moments.every(id => eligible.some(m => m.id === id)));
     assert.equal(p.grounds.bySection.length, p.sections);
     assert.equal(p.grounds.bySection[0], 'page');
