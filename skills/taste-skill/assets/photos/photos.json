@@ -11577,6 +11577,1403 @@
     }
    ],
    "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAADQAwCdASoYABAAPu1kqU4ppaOiMAgBMB2JZQAAW28/7jJujVidMgAA/sO/rriMn1rhABVCICFHrDkSeGFycK9RF1DvkirY6JuMvaGGFMae8VFYfHvgqqf/SaWyyzpnmJVRHl1bUbSfL4/nHAAAAA=="
+  },
+  {
+   "id": "m99398571",
+   "source": "commons",
+   "alt": "Espresso running from a double spout into two brown cups",
+   "subject": "bar",
+   "motif": "espresso shots",
+   "trades": [
+    "cafe"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "dark",
+   "colours": [
+    "black",
+    "charcoal",
+    "dark green",
+    "moss green"
+   ],
+   "calm": "none",
+   "quality": 8,
+   "by": "Chevanon Photography",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Close-up_of_espresso_machine_with_two_brown_coffee_cups.jpg",
+   "width": 5533,
+   "height": 3694,
+   "set": "stock-2026-12-cafe-bar",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m99398571-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m99398571-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JYwCw7BezHaGW313HEHcmwAD+6R5o/C6YxkYxb3EMDQt6Em7n1+ZTi4X3t2P/n1qetm0pVYpm4QZNduXoaum5u27b3MmqOq6fnAqGdP6ZZ1iASfAtUHoIx0ER82ndPovAlVMl8Yt7YrKN9MAAAA=="
+  },
+  {
+   "id": "m99398570",
+   "source": "commons",
+   "alt": "Hand at the portafilter as espresso pours into a white cup",
+   "subject": "bar",
+   "motif": "portafilter",
+   "trades": [
+    "cafe"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "dark",
+   "colours": [
+    "black",
+    "charcoal",
+    "slate blue",
+    "light grey"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Chevanon Photography",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Close-up_of_Hand_Holding_Coffee_Machine_-_Credit_to_http_homedust.com_(42368420594).jpg",
+   "width": 6016,
+   "height": 4016,
+   "set": "stock-2026-12-cafe-bar",
+   "people": "hands",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m99398570-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m99398570-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAABQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZwDLLYwmo+Oqz9LTBh60czAAAP7um7ww1Gofex4T5VqAfRUgsqT1AQrBEIMPH/UpB6HxWBbupJjtdPwEm1YJ5K7PlBb+J+qAe7xJdqP2+mWrvQuDZlB3Wf/fa5D7AnfAuwxycEf2rGX6bFGBAAAA"
+  },
+  {
+   "id": "m61713885",
+   "source": "commons",
+   "alt": "Hands pouring steamed milk into a paper cup",
+   "subject": "bar",
+   "motif": "milk pour",
+   "trades": [
+    "cafe"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "light",
+   "colours": [
+    "charcoal",
+    "white",
+    "grey",
+    "light grey"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Tim Wright",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Barista_pouring_milk_(Unsplash).jpg",
+   "width": 5472,
+   "height": 3648,
+   "set": "stock-2026-12-cafe-bar",
+   "people": "hands",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61713885-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61713885-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAACwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JQBOgMX/Y0ZjmVZEikwKLn6i7oLEAAP6Y84hXIsoV5sydZBd7zuoHSe0y/a1PUIV6HydZmIrJhtb8b30ZKgMSkiXpio/KlQjBQlWlQAJXl/TNGomjt6vldgYoLb7bus+up//iT9VBtRAXD3PsTP+VUcIFoPIRh/wZI+K5AIcF/PUv353vCiczqyzbivCHsPGjDGpOLvQH2Ki6esGAAA=="
+  },
+  {
+   "id": "m61874604",
+   "source": "commons",
+   "alt": "Hands pouring filter coffee at a wooden bar",
+   "subject": "bar",
+   "motif": "pour over at the bar",
+   "trades": [
+    "cafe"
+   ],
+   "orientation": "portrait",
+   "ratio": 0.67,
+   "tone": "dark",
+   "colours": [
+    "black",
+    "grey",
+    "charcoal",
+    "brown"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Nathan Dumlao",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Bartender_(Unsplash).jpg",
+   "width": 4480,
+   "height": 6720,
+   "set": "stock-2026-12-cafe-bar",
+   "people": "hands",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61874604-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61874604-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAABQBACdASoQABgAPu1iqU2ppaOiMAgBMB2JZQAD5noFQifRd8Lz9U66C3iAAP7my988kL5wOkFwALO8wzsFsYT4grvbRd1Fubovif6RA5Fy58dLy24ccJ45zZthZoj1VlEJCdrKs9U1YepczInCacHw3Py7ChhkIX4Dd27HKEirXqEH5CN5FA8Fzsqcp2C2HMUYUqiK8NQWmi9gwWJAAA=="
+  },
+  {
+   "id": "m58799075",
+   "source": "commons",
+   "alt": "Kettle pouring into a paper filter above a glass carafe",
+   "subject": "bar",
+   "motif": "filter brewing",
+   "trades": [
+    "cafe"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "dark",
+   "colours": [
+    "black",
+    "moss green",
+    "light grey",
+    "charcoal"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Karl Fredrickson",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Brewing_coffee_in_a_jug_(Unsplash).jpg",
+   "width": 5598,
+   "height": 3732,
+   "set": "stock-2026-12-cafe-bar",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m58799075-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m58799075-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAABwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZQAD5UIswIUc7UJegXQzHBXdoAD+hB6UbNbdMNlSukKkei7NwsYOfIDm8/FJlMZruoCdmUSh9YnrksRmv/3tVELDzRzK3ntFT+AFTWSGlyIFj2f9km+mPJJW6XDz9qeQKv/cXV0PnAhC2q95o8hysVT18b3bq9D2ffeswpWFGoVRis8v2v0RzaKvqMAA"
+  },
+  {
+   "id": "m61715499",
+   "source": "commons",
+   "alt": "Glass carafe with a wooden collar on a dark counter",
+   "subject": "bar",
+   "motif": "glass carafe",
+   "trades": [
+    "cafe"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.78,
+   "tone": "dark",
+   "colours": [
+    "black",
+    "dark brown",
+    "grey"
+   ],
+   "calm": "left",
+   "quality": 7,
+   "by": "Zachary Newton",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Chemex_(Unsplash).jpg",
+   "width": 2731,
+   "height": 1536,
+   "set": "stock-2026-12-cafe-bar",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61715499-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61715499-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAADwAwCdASoYAA4APu1mq04ppaQiMAgBMB2JZwABHuxcpsGZTmxS/lAAAP7+bozWBRik+0YUCg1MEU9mwigISpe701n/uVp6sxtnjGSLHwq1OIZfj88or8vavbf/ALLE8Rw9CyDDH9U5plWnqOAAAA=="
+  },
+  {
+   "id": "m61713347",
+   "source": "commons",
+   "alt": "Espresso pouring into a cup under the group head",
+   "subject": "bar",
+   "motif": "group head",
+   "trades": [
+    "cafe"
+   ],
+   "orientation": "landscape",
+   "ratio": 2,
+   "tone": "mid",
+   "colours": [
+    "dark brown",
+    "moss green",
+    "charcoal",
+    "grey"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "rawpixel.com",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Rawpixel.com_2017-02-20_(Unsplash).jpg",
+   "width": 6197,
+   "height": 3099,
+   "set": "stock-2026-12-cafe-bar",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61713347-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61713347-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAAAwBACdASoYAAwAPu1iqk2ppaQiMAgBMB2JYwC7ACLUDAw6TzDE6eYPmAAA/sAAu8HMJuVMiquKMP4+EoY1EuY9U4MTGVZWI9g5qTczynHmzE0czE1Ufl/O6ibQ8+cAx5h3mdAQMYr1N2QtPlUmsp+Ts9HMZaNx8rPonTq9foAVsIQCOuaksAAA"
+  },
+  {
+   "id": "m61716997",
+   "source": "commons",
+   "alt": "Copper pour-over kettle on a wooden counter beside a menu card",
+   "subject": "bar",
+   "motif": "copper kettle",
+   "trades": [
+    "cafe"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "dark",
+   "colours": [
+    "black",
+    "brown",
+    "warm brown",
+    "dark brown"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Athena Lam",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Copper_tea_kettles_(Unsplash).jpg",
+   "width": 4272,
+   "height": 2856,
+   "set": "stock-2026-12-cafe-bar",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61716997-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61716997-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAAAQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JbACdMoMljCD+cQdkShPzYAD9uh0e8ES2TogmRRXbnlM9ysn6TvbfgavNxUbjH4QlC2SS5Gg8CJL/hqlcPArEipf/no6OFLeGLehISZTUsycaxiXE0LmvidOQ3/1n/VJi9trmw8wqa9wf3ooNf+AnibfZ3olcOJIOzBqDdJOMWfKFW3AAAA=="
+  },
+  {
+   "id": "m61714348",
+   "source": "commons",
+   "alt": "Cappuccino on a dark café table by the window",
+   "subject": "drink",
+   "motif": "cup by the window",
+   "trades": [
+    "cafe"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "dark brown",
+    "moss green",
+    "grey",
+    "charcoal"
+   ],
+   "calm": "left",
+   "quality": 7,
+   "by": "Matt Hoffman",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Urban_Silence_(Unsplash).jpg",
+   "width": 5184,
+   "height": 3456,
+   "set": "stock-2026-12-cafe-bar",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61714348-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61714348-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAADQAwCdASoYABAAPu1iqk2ppaQiMAgBMB2JZwDKABh3oai3fZbPF/wA/uv/P/PV65n0KOp1UymomMEPUPVSKGYVqTi/EDmtUpdmc75WfS/SO822pVElMeJ/o+qp6PRwnH44qEnDvG09Epxkk7c4klAA"
+  },
+  {
+   "id": "m61713327",
+   "source": "commons",
+   "alt": "Glass of cortado on a saucer against a dark wall",
+   "subject": "drink",
+   "motif": "cortado glass",
+   "trades": [
+    "cafe"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "dark",
+   "colours": [
+    "dark brown",
+    "black",
+    "charcoal"
+   ],
+   "calm": "top",
+   "quality": 7,
+   "by": "Matt Hoffman",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:M5_espresso_labs,_Cincinnati,_United_States_(Unsplash).jpg",
+   "width": 5184,
+   "height": 3456,
+   "set": "stock-2026-12-cafe-bar",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61713327-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61713327-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACwAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JZwAAW++IwDzUTgJ46AD+7ozHnk3djo8wf7HbmHV1iQdkB2fHmS8+x0cAAA=="
+  },
+  {
+   "id": "m62122968",
+   "source": "commons",
+   "alt": "Latte in a teal cup on a worn wooden table",
+   "subject": "drink",
+   "motif": "teal cup",
+   "trades": [
+    "cafe"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "black",
+    "moss green",
+    "sage",
+    "dark brown"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "rawpixel.com",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Blue_coffee_cup_(Unsplash).jpg",
+   "width": 6000,
+   "height": 4004,
+   "set": "stock-2026-12-cafe-bar",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m62122968-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m62122968-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAAAQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JagCdABM/Cpimarf2xNIT4AD+8QA3yhKoc0lW7gmEiqg005xCMqhZfhKc+Jhhe+7mEm7CymLXm/n94VEFau3Tqo4MYHc55qIU+hv30JUar4NzCyJGptZP1hTEfQQ8voxzR4sWQ10B1R3HpOuB/eLwpUkQcUUoGLcyWBb+AAA="
+  },
+  {
+   "id": "m61714055",
+   "source": "commons",
+   "alt": "Cortado glass on a wooden tray in soft light",
+   "subject": "drink",
+   "motif": "cortado on tray",
+   "trades": [
+    "cafe"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "light",
+   "colours": [
+    "charcoal",
+    "dusty pink",
+    "beige",
+    "off-white"
+   ],
+   "calm": "top",
+   "quality": 7,
+   "by": "Lizzie",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Moon_coffee_(Unsplash).jpg",
+   "width": 5184,
+   "height": 3456,
+   "set": "stock-2026-12-cafe-bar",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61714055-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61714055-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAADQAwCdASoYABAAPu1kq04ppaQiMAgBMB2JQBOgBDkr9QweHxU9rOAA/oxQdB37xV9WJwWcX11TivYk5+/Bu5l1FRHMd+sPN1Ue2FWBxnui3cCwYqh+aaLOsjz9N5Nh57wzis03OCCc2K2AZRC5ttbjXtBVDBaJoCRgJqO4CofpgsBGMBwR12KaF3AAAA=="
+  },
+  {
+   "id": "m61716055",
+   "source": "commons",
+   "alt": "Ceramic mug on a wooden tray with the window blurred behind",
+   "subject": "drink",
+   "motif": "mug on tray",
+   "trades": [
+    "cafe"
+   ],
+   "orientation": "portrait",
+   "ratio": 0.67,
+   "tone": "mid",
+   "colours": [
+    "black",
+    "white",
+    "light grey",
+    "dark brown"
+   ],
+   "calm": "top",
+   "quality": 7,
+   "by": "Jeremy Yap",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Focus_1_(Unsplash).jpg",
+   "width": 3551,
+   "height": 5326,
+   "set": "stock-2026-12-cafe-bar",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61716055-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61716055-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAADwAwCdASoQABgAPu1iqU2ppaOiMAgBMB2JZQAAW+gVnWOcgbH+dPAAAP7rtWjSNCMf9hhX1MsuPl39BMKN9BVsmY9dRl/8VwJkywwTFWdgfU6vXkW0YRMHIJdipe0EW96JA20fNQjV8iuogHNgheYQ9sqIUZnrvdkyqnJF9AAAAA=="
+  },
+  {
+   "id": "m61717699",
+   "source": "commons",
+   "alt": "Window bar with a stool and a small plant in a green-framed café",
+   "subject": "room",
+   "motif": "window bar",
+   "trades": [
+    "cafe"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "dark green",
+    "grey",
+    "beige",
+    "charcoal"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Ilham Hanifa",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Cozy_coffee_shop_corner_(Unsplash).jpg",
+   "width": 5472,
+   "height": 3648,
+   "set": "stock-2026-12-cafe-room",
+   "lead": true,
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61717699-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61717699-1800.webp"
+    },
+    {
+     "w": 2400,
+     "file": "img/m61717699-2400.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAAAQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JQBfJBFDd4js3dIBHwB5gAAD+wEATQ/LWKzdODNBdRiduMSjo8d/TOpj3G1dQzgS7ApuSpdFd6T/FaMVDF5GhrHSYITcXByL+3A3pxj+rH5hbJJnqSGfyaYCNfJ1vMB015MXs+iF5ygt3Q+ejgiYiGfWr5K7i9nmMkAMiw0AAAA=="
+  },
+  {
+   "id": "m61714241",
+   "source": "commons",
+   "alt": "Round wooden café tables and a leather banquette under a brick wall",
+   "subject": "room",
+   "motif": "cafe tables",
+   "trades": [
+    "cafe"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "dark brown",
+    "moss green",
+    "grey",
+    "charcoal"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Sabri Tuzcu",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Istanbul,_Turkey_(Unsplash_g-erOiuDxro).jpg",
+   "width": 5866,
+   "height": 3911,
+   "set": "stock-2026-12-cafe-room",
+   "lead": true,
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61714241-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61714241-1800.webp"
+    },
+    {
+     "w": 2400,
+     "file": "img/m61714241-2400.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAADwAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JQBWAAvDRrpk61d0pAOFAAP7ldJLUt8l87jwrbFYvuSiiCUrp4/UwcfSfq4TX9CHYmoITvPGKrc4cphFZEE29FuO1oBsbbTk+MVh93QuwitTa4lDqmQD9zupyG1U3KJ6GDniFIcrTZgZd+Y5PjunBWt9tuWoAAAA="
+  },
+  {
+   "id": "m61709164",
+   "source": "commons",
+   "alt": "Bright café corner with a grey banquette, small tables and iced drinks",
+   "subject": "room",
+   "motif": "cafe lounge",
+   "trades": [
+    "cafe"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.51,
+   "tone": "mid",
+   "colours": [
+    "light grey",
+    "charcoal",
+    "grey",
+    "sage"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Sabri Tuzcu",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Latte_Couple_(Unsplash).jpg",
+   "width": 4928,
+   "height": 3264,
+   "set": "stock-2026-12-cafe-room",
+   "lead": true,
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61709164-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61709164-1800.webp"
+    },
+    {
+     "w": 2400,
+     "file": "img/m61709164-2400.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAACwAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JZQAAL2TIVpbqyOoeAAD+lnqDQ33S/jCcu8ydcBKxD5BEe9t6LYLPorJCyUKNRoo2Tao0qVn55PgO1S8o380x3SDp+xelAS2Jo+IPMxxhsJXoD9c3yH5SuVgW/SIW1wbjHX0EzMkAF3XbZIOAAA=="
+  },
+  {
+   "id": "m61804909",
+   "source": "commons",
+   "alt": "Café room with arched green windows and a leather banquette",
+   "subject": "room",
+   "motif": "arched windows",
+   "trades": [
+    "cafe"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "charcoal",
+    "sage",
+    "grey",
+    "light grey"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "The Anchor",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Arched_caf%C3%A9_windows_(Unsplash).jpg",
+   "width": 5526,
+   "height": 3684,
+   "set": "stock-2026-12-cafe-room",
+   "lead": true,
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61804909-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61804909-1800.webp"
+    },
+    {
+     "w": 2400,
+     "file": "img/m61804909-2400.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAAAQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JYwAAUqbk/OxBQSz+1SQFAAD+xFBKp821VuiyLI4uNQuwQUJdx7/WzMrYmgR/GHOJatPuW4+87f8FRGrAA1KwLNT2G58w961CTxjIFfPDT2n9Z2ozNqsHgQo93OMPwWHKQsHIx7e2JAN1x451fZRIHI041HA7BIAAAA=="
+  },
+  {
+   "id": "m58806290",
+   "source": "commons",
+   "alt": "Long wooden table with a cup by a café window",
+   "subject": "room",
+   "motif": "long table",
+   "trades": [
+    "cafe"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "dark brown",
+    "tan",
+    "brown",
+    "beige"
+   ],
+   "calm": "left",
+   "quality": 7,
+   "by": "Luke Chesser",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Coffee_in_Montreal_(Unsplash).jpg",
+   "width": 3456,
+   "height": 2304,
+   "set": "stock-2026-12-cafe-room",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m58806290-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m58806290-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAABQBACdASoYABAAPu1iqk2ppaQiMAgBMB2JZACdAYtKytyx9YPbCQ5BjQ8gAPa8l2MWbFWyrxTq+WRwMzaebRtMSrVwHsQ0aKnXz6V5upGAFB3AkS6HFWofkeqKD83OGlZZX9ERFRaUV3mjv96Tne4RCCjWECtR1vJQ61Rxnh0XIRUE8X0AAA=="
+  },
+  {
+   "id": "m64480682",
+   "source": "commons",
+   "alt": "Cinnamon buns piled on a plate on a wooden table",
+   "subject": "food",
+   "motif": "cinnamon buns",
+   "trades": [
+    "cafe",
+    "bakery"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "light",
+   "colours": [
+    "brown",
+    "tan",
+    "beige",
+    "white"
+   ],
+   "calm": "top",
+   "quality": 8,
+   "by": "Lum3n.com",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Pexels-photo-351962.jpg",
+   "width": 6000,
+   "height": 4000,
+   "set": "stock-2026-12-bakery",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m64480682-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m64480682-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAABQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JagCdMoADQxzfGmQ3URJ0XdbQAPl7CXzgnguNFT/4f6uZrhc0Sglenw3nUk7dL+lKDysyeJcVNnHFYabHJhGKU2cgKr5iXUMSUvpK9cU+hibOxVWoBIrHZIOXt9JPEP2t/Wec/nX+2kiVFzAb+H+pwj/VAAAA"
+  },
+  {
+   "id": "m61660046",
+   "source": "commons",
+   "alt": "Croissants on a baking tray just out of the oven",
+   "subject": "food",
+   "motif": "croissants on tray",
+   "trades": [
+    "cafe",
+    "bakery"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.51,
+   "tone": "mid",
+   "colours": [
+    "slate blue",
+    "charcoal",
+    "light grey",
+    "tan"
+   ],
+   "calm": "top",
+   "quality": 7,
+   "by": "Olia Gozha",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Rivne,_Ukraine_(Unsplash).jpg",
+   "width": 3915,
+   "height": 2600,
+   "set": "stock-2026-12-bakery",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61660046-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61660046-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAACQBACdASoYABAAPu1iqk4ppaQiMAgBMB2JQBOmUGUgCc//f8/gjkNTbhhr88AA/qGxRG4XyQXMGLEK6vPrT5h87dPnVmZJO1jXVrUrXQwwELhTAHtguyE21pDP4yWLWUGeEdTtdRbyIuhiZalcBaZU4RBUMKDs//8EjnuXAAA="
+  },
+  {
+   "id": "m61663184",
+   "source": "commons",
+   "alt": "Rows of pains au chocolat on bakery trays",
+   "subject": "food",
+   "motif": "pains au chocolat",
+   "trades": [
+    "cafe",
+    "bakery"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "copper",
+    "tan",
+    "beige",
+    "brown"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Mink Mingle",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Mink_Mingle_2017_(Unsplash).jpg",
+   "width": 4896,
+   "height": 3264,
+   "set": "stock-2026-12-bakery",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61663184-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61663184-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAACwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JbACdMoRwEGAEeB7pSFJzW54ypeIAAP6D7stk1jozk7vgqG09ioI8WzMg+IEIvZSRzuJreFMwRgV7bEqUEDYf6ywfYCxkBkOjKNepeU8twT68567mOLkimrZs874mvzzd8+leIHLQGlbAJmvG83puurDevRV46HK5+1N5thitfmYGu8WVGZUFwdfEIU1qq1toSINUy3X2ncmIXPQGkYkEHoAAAA=="
+  },
+  {
+   "id": "m62289413",
+   "source": "commons",
+   "alt": "Buns and loaves behind the glass of a bakery counter",
+   "subject": "food",
+   "motif": "bakery counter",
+   "trades": [
+    "cafe",
+    "bakery"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "charcoal",
+    "brown",
+    "olive",
+    "sage"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Rhett Noonan",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:The_Bakery_(Unsplash).jpg",
+   "width": 5760,
+   "height": 3840,
+   "set": "stock-2026-12-bakery",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m62289413-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m62289413-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAAAwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JQBYdg6SXYt32VSiQn8+RCAAA/sFZxh3ZHXfOPJLQN4qKHtzNZNRynLfCGIM596bcEor2g8ft3S8C2klFMoZLsakGb0TYQZPdemtTk2dfv1K9LOvezKOLZ4Jx53D3eky/c7h0s9BVixPutwqWYG9vzqUuaAHw1x72AkqtCqfFhgDvHZAAAA=="
+  },
+  {
+   "id": "m106905779",
+   "source": "commons",
+   "alt": "Custard tarts cooling on a wire rack",
+   "subject": "food",
+   "motif": "custard tarts",
+   "trades": [
+    "cafe"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.33,
+   "tone": "mid",
+   "colours": [
+    "dark brown",
+    "gold",
+    "warm brown",
+    "brown"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Jason Goh",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Portuguese_egg_tart.jpg",
+   "width": 4864,
+   "height": 3648,
+   "set": "stock-2026-12-bakery",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m106905779-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m106905779-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRvIAAABXRUJQVlA4IOYAAABwBQCdASoYABIAPu1wsFIppiSiqAgBMB2JbACdMtPumsABPw2Y8zV5agc/9jkQJlF2HNSsAPRiaHJ4tDIR0ntfkUxicHMVdvfT/+TiVStejT5q9rDYd8Omq2riVHhtKPgnNoDSzM6INLegoCxqqTpfuxnt60EQ7rhKOvl6KCEZepOMCJhVynBLjA22O39r0/L4Z0izxdXk9l9BzJkzVPb+fBodLyfks3vo7xFuB8z39094OnnU5O9AS6LXzPAA4mYjaOILew5BdU1KuQPjjWiH6m/5jkYF4Zg+rmuF4VuXvs4jbgXoAA=="
+  },
+  {
+   "id": "m62057549",
+   "source": "commons",
+   "alt": "Hand holding a wooden tray with a croissant",
+   "subject": "hands",
+   "motif": "croissant on tray",
+   "trades": [
+    "cafe"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "light",
+   "colours": [
+    "charcoal",
+    "light grey",
+    "beige",
+    "grey"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Kawin Harasai",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Ubon_Ratchathani,_Thailand_(Unsplash_YOgvS9lKmgA).jpg",
+   "width": 4896,
+   "height": 3264,
+   "set": "stock-2026-12-bakery",
+   "people": "hands",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m62057549-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m62057549-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAABwBACdASoYABAAPu1iqU2ppaQiMAgBMB2JbACsAYyy7cxOFxTw9/Ttrvae9AD+Wnvc5gnjKpQCUHXjtH3wlHKG9P4LRyAyTJdjbcZWEFiPYdLrliXK3/VggEwVyd8q1jDSbwJmu8TmyJUnUDj6Ug52kd9Of64aITO+PxI6JT21/qKYhgxx3OQ8K85LTybNzebeDLxXMoO1VhJILOb8YG2xOBXlQAAA"
+  },
+  {
+   "id": "m61664694",
+   "source": "commons",
+   "alt": "Baker's hands holding a round loaf in a linen cloth",
+   "subject": "hands",
+   "motif": "loaf in cloth",
+   "trades": [
+    "bakery",
+    "cafe"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "black",
+    "charcoal",
+    "grey",
+    "beige"
+   ],
+   "calm": "none",
+   "quality": 8,
+   "by": "Kate Remmer",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Man_holding_bread_(Unsplash).jpg",
+   "width": 5184,
+   "height": 3456,
+   "set": "stock-2026-12-bakery",
+   "people": "hands",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61664694-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61664694-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAADQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JQBdmUGSyWAToQy+3vHjijc1Uwu1L4AD9xs0BGuqSCQmVLuCNbJIuMenrBgIUzryUn+J66+Av2pX5MNtVVAfbsbWpljT2kKnAHg8ItFny9IN5xe4wAi4zZz/pP7P4fKKtmBvwde7QvCrRBkN/l5Dl7KHgLYSVxCZHNxQA2IqfQeIK5Wkpeo3v0QgRopsxRYh0IsWVPKC+A3ZAgAA="
+  },
+  {
+   "id": "m61662406",
+   "source": "commons",
+   "alt": "Hands holding two sugared loaves on paper",
+   "subject": "hands",
+   "motif": "two loaves",
+   "trades": [
+    "bakery"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "dusty pink",
+    "charcoal",
+    "tan",
+    "off-white"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Roman Kraft",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:A_day_in_Prague_(Unsplash).jpg",
+   "width": 7360,
+   "height": 4912,
+   "set": "stock-2026-12-bakery",
+   "people": "hands",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61662406-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61662406-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAACQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JagCdMoMftEQUbcakFJvhIAhhHwAAzj6bW2GvPWlgWhBkqyW8iNXtCkn1uOGRmY486hDfiF7J5hby3QkMH0lXT1Sh3VpricGujsL3EFLls+2wUcd1pkgklifN7SRRS8h2sixO9frdilYt5TofYdhZbmoSaguotf85CqybjEFP+uLzG0tdUAzSuHfxJT07laCSIu4D2rSh6AAA"
+  },
+  {
+   "id": "m61666549",
+   "source": "commons",
+   "alt": "Hands laying biscuits on a baking tray",
+   "subject": "hands",
+   "motif": "biscuits on tray",
+   "trades": [
+    "bakery",
+    "cafe"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "dark brown",
+    "grey",
+    "charcoal",
+    "moss green"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Kari Shea",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Cookie_Traditions_(Unsplash).jpg",
+   "width": 4272,
+   "height": 2848,
+   "set": "stock-2026-12-bakery",
+   "people": "hands",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61666549-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61666549-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAAAQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZQC2yBZlBSVb8Cxs0d6xoAD+miSzod70SreKzJCGhHK064WGBbUFK9C4OKIaBpOAcmMlGKQmZXdiqZGvZhWVf6opYdw6T3i967pLpFJRa9/i1u3KH30TjJoXLBr37lLh5RA/4XvBG/rUZT++oaiNpcoJw/5ovADiJSyxny/fuKUaAAA="
+  },
+  {
+   "id": "m126382736",
+   "source": "commons",
+   "alt": "Cubes of butter on a heap of flour on a worktop",
+   "subject": "dough",
+   "motif": "flour and butter",
+   "trades": [
+    "bakery"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "light",
+   "colours": [
+    "sage",
+    "slate blue",
+    "beige",
+    "light grey"
+   ],
+   "calm": "top",
+   "quality": 7,
+   "by": "markusspiske",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Cookie_ingredients_like_flour_and_butter.jpg",
+   "width": 4368,
+   "height": 2912,
+   "set": "stock-2026-12-bakery",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m126382736-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m126382736-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAwBACdASoYABAAPu1kqU2ppaQiMAgBMB2JQBdgA9GUVAbTk0NR4Uv66mgA/FyGpaWr96hRD6zT9yhPoikM5u0SKy4BOZpKhkfOyRj+o5yw7S3sbKmPoNIdeOAAAA=="
+  },
+  {
+   "id": "m62280658",
+   "source": "commons",
+   "alt": "Loaves resting on the wooden shelves of a bakery rack",
+   "subject": "food",
+   "motif": "bread shelves",
+   "trades": [
+    "bakery"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "dark",
+   "colours": [
+    "black",
+    "dark brown",
+    "charcoal",
+    "brown"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Clark Young",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Loaves_of_Bread_(Unsplash).jpg",
+   "width": 4256,
+   "height": 2832,
+   "set": "stock-2026-12-bakery",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m62280658-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m62280658-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAADQAwCdASoYABAAPu1iqU2ppaQiMAgBMB2JYwCw7B6Q+0XP/KM+VYAA/u6hlKiD2cTfQCDh+PvixqWg1A0ygFEtvuaqsU7gANLQgZ+cL9t6mJZy0C5kPYo0lswXyt29sSwAAA=="
+  },
+  {
+   "id": "m61660299",
+   "source": "commons",
+   "alt": "Dark sourdough loaves on a table with flowers behind",
+   "subject": "food",
+   "motif": "sourdough loaves",
+   "trades": [
+    "bakery"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "dark brown",
+    "grey",
+    "charcoal",
+    "sage"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Kim Cruickshanks",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Bread_(Unsplash).jpg",
+   "width": 5184,
+   "height": 3456,
+   "set": "stock-2026-12-bakery",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61660299-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61660299-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAAAQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JagCdMoACABTTmOkKV6JNAADL/qeXRK/oCoYb6tK2Nt7m8Rr+26ftQhRw1EgnOWsU6DZE3gGzgGNcfR0KfScx/VSY4LHTbqroeozNncLdi1sJ2lWs4kbm3b7Tp+2Rumn2SKFzTNuiRXcuYIxYc9Vnrpq48asYj+Os6tB2q3WRgNC9mAdEJ9NFFDDwYAAA"
+  },
+  {
+   "id": "m61664165",
+   "source": "commons",
+   "alt": "Scored sourdough loaf on a wooden board from above",
+   "subject": "food",
+   "motif": "sourdough on board",
+   "trades": [
+    "bakery"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "light",
+   "colours": [
+    "warm brown",
+    "off-white",
+    "tan",
+    "light grey"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Ben Garratt",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Ben_Garratt_2016_(Unsplash).jpg",
+   "width": 4800,
+   "height": 3204,
+   "set": "stock-2026-12-bakery",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61664165-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61664165-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAABwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZgCdMoACq0NOSvf3GF1WcBMuAAD+7VzTr7y3pEjCDaWsl8RNo64QDRnrUIbJVK2q6HqFgJlTl6FZnzYzoKaB3b2NGd3T/t/j8WktWTrIX7lStTSr2dUTl2eZWF2vMeGj34WyiRJ1kU7hkJlqv98P5+qdwAji8JUdKhaAAAA="
+  },
+  {
+   "id": "m61664789",
+   "source": "commons",
+   "alt": "Halved rye loaves on a floured board from above",
+   "subject": "food",
+   "motif": "rye halves",
+   "trades": [
+    "bakery"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "charcoal",
+    "sky blue",
+    "light grey",
+    "slate blue"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Toa Heftiba",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:London,_United_Kingdom_(Unsplash_oQh4FabMPs0).jpg",
+   "width": 5184,
+   "height": 3456,
+   "set": "stock-2026-12-bakery",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61664789-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61664789-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAACQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JQBfnZYAxT3xq8U6diHRNBLGljgAA/tcBGB5Z0Mc99Nm+KYzXPdz01KDanpAhwVVua0kV/NW3FuhktqO5iXdT3MCeGizKZR0pyskvJDQCkCnBzvJb7r15plACyk3+7P3Gi+LqPDNz0c7bdfgxqZHmCXma2Ck2nyvAyf3MZa0pAf0BX/0nLHMHhOffNurh4AA="
+  },
+  {
+   "id": "m45733773",
+   "source": "commons",
+   "alt": "Crusty loaves heaped on a checked cloth at a market",
+   "subject": "food",
+   "motif": "market loaves",
+   "trades": [
+    "bakery"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.78,
+   "tone": "mid",
+   "colours": [
+    "dark brown",
+    "warm brown",
+    "brown",
+    "copper"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Edar",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Stand_de_Pain_(19574196605).jpg",
+   "width": 4608,
+   "height": 2592,
+   "set": "stock-2026-12-bakery",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m45733773-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m45733773-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAQBACdASoYAA4APu1iqU2ppaOiMAgBMB2JagCdMoACASiuLkHnjOFXuAD+71mxInYdOwRXPZypJVP7p7ENmJWmQCPFaxcEjaJVISKqA0p53tmsxvpCdpau18lWCEmc5bvxM0l+on90VRmzh52qAc4y9swbsme4FACoi3chU0SsT1G53s5AAA=="
+  },
+  {
+   "id": "m61660584",
+   "source": "commons",
+   "alt": "White loaf on baking paper with butter behind",
+   "subject": "food",
+   "motif": "white loaf",
+   "trades": [
+    "bakery"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "black",
+    "warm brown",
+    "dark brown",
+    "sage"
+   ],
+   "calm": "top",
+   "quality": 7,
+   "by": "Brooke Cagle",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Fresh_Bread_and_Butter_(Unsplash).jpg",
+   "width": 5472,
+   "height": 3648,
+   "set": "stock-2026-12-bakery",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61660584-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61660584-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAABwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JYgCdMoADTlkSbf3Xn58nCm0SAAD+7oe1sU/LwLz6Ok52Utedv98HMb9S+5Lax0AGudembc+LWxiDtSBEKg7ynQj41XI75KiKKHiHX2ND9TkPxKUL/0TcMOxbAu9bmWZZGXOHnQwRjKpYvD1ITFY50AA="
+  },
+  {
+   "id": "m61713130",
+   "source": "commons",
+   "alt": "Two hands holding a heap of roasted coffee beans",
+   "subject": "roast",
+   "motif": "beans in hands",
+   "trades": [
+    "cafe"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "moss green",
+    "grey",
+    "charcoal",
+    "olive"
+   ],
+   "calm": "right",
+   "quality": 7,
+   "by": "Nathan Dumlao",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Coffee_beans_1_(Unsplash).jpg",
+   "width": 6720,
+   "height": 4480,
+   "set": "stock-2026-12-cafe-bar",
+   "people": "hands",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61713130-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61713130-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAABwAwCdASoYABAAPu1iqU2ppaQiMAgBMB2JQBYdguGOLUQ32iAA13lWKtppu537FdxsRux40nFG+mo6BXYoKDHm1lw/OWEcUl8WZ+HWr3+N8HxzkOtOxLpTQ7YWbXFRk16NfKgp+z6oav8SJHGp6AaTaBonQAAA"
   }
  ]
 }
