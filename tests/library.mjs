@@ -106,4 +106,28 @@ assert.equal(p.reveals, 'rise'); assert.notEqual(p.entrance, 'still');
 assert.ok(!/^  moment +none/m.test(out) && !/^  reveals +none/m.test(out), 'a quiet page still deals moment none or reveals none');
 ok('start.mjs plan prints each dealt pattern with its blueprint and stores it in plan.json; a quiet page enters and reveals');
 
+// the gate's pattern check, both ways
+const { patternChecks } = await import(pathToUrl(path.join(root, 'scripts/lib/pattern-check.mjs')));
+const dot = path.join(dir, '.taste-skill');
+const dealt = p.patterns.sections;
+const section = (id, body = '<h2>A heading</h2><p>Real words in this section, enough of them to count as content.</p>') => `<section data-pattern="${id}">${body}</section>`;
+let f = patternChecks(dealt.map(s => section(s.id)).join(''), dot);
+assert.deepEqual(f, [], 'every dealt pattern built and still a FAIL: ' + JSON.stringify(f));
+f = patternChecks(dealt.slice(1).map(s => section(s.id)).join(''), dot);
+assert.equal(f.length, 1); assert.equal(f[0].check, 'pattern-missing'); assert.ok(f[0].where.includes(dealt[0].id) && f[0].msg.includes(dealt[0].row), JSON.stringify(f[0]));
+f = patternChecks(section(dealt[0].id, '<div></div>') + dealt.slice(1).map(s => section(s.id)).join(''), dot);
+assert.equal(f.length, 1, 'an empty dealt section passed'); assert.equal(f[0].check, 'pattern-missing');
+const other = families.sections.find(x => !dealt.some(s => s.id === x.id)).id;
+fs.writeFileSync(path.join(dot, 'copy.md'), `# Notes\n\nPattern: ${dealt[0].id} -> ${other} | the week reads better as a list than as a carousel\n`);
+f = patternChecks(section(other) + dealt.slice(1).map(s => section(s.id)).join(''), dot);
+assert.deepEqual(f, [], 'a swap written in copy.md and built still FAILs: ' + JSON.stringify(f));
+f = patternChecks(dealt.slice(1).map(s => section(s.id)).join(''), dot);
+assert.equal(f.length, 1, 'a swap written but not built passed');
+fs.writeFileSync(path.join(dot, 'copy.md'), `Pattern: ${dealt[0].id} -> sec-no-such-pattern | because\n`);
+f = patternChecks(section('sec-no-such-pattern') + dealt.slice(1).map(s => section(s.id)).join(''), dot);
+assert.equal(f.length, 1, 'a swap to an id outside the library passed');
+fs.rmSync(path.join(dot, 'plan.json'));
+assert.deepEqual(patternChecks('<main></main>', dot), [], 'no plan.json, and still a FAIL');
+assert.ok(fs.readFileSync(path.join(root, 'scripts/gate.mjs'), 'utf8').includes("(await import('./lib/pattern-check.mjs')).patternChecks("), 'gate.mjs does not run the pattern check');
+ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unknown swap FAIL pattern-missing');
 fs.rmSync(dir, { recursive: true, force: true });
