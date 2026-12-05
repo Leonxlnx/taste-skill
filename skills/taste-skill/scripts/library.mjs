@@ -1,0 +1,312 @@
+#!/usr/bin/env node
+/*
+  taste-skill library.mjs - search the reference library: our analysis of 312 studied sites (library/sites.json),
+  the pattern vocabulary (library/patterns.json) and the measured norms by kind (library/norms.json).
+  references/library.md says what it is and how a plan deals from it. No network, no dependencies.
+
+  node scripts/library.mjs search [--family sections] [--kind place] [--needs pictures,steps] [--q "timeline"] [--limit 20]
+      matching pattern ids, one line each (sites that use it, the kinds it fits, its name).
+      --family  heroes | sections | motion | nav | footers | cards | type   (default sections)
+      --kind    software | gaming | tech | product | service | place | studio | editorial
+      --needs   pictures, ui, steps, list, figures, words: the content the pattern needs (all must hold)
+      --q       words to look for in the id, name and description (all must match)
+  node scripts/library.mjs show <id>
+      the whole pattern: what it is, the blueprint at 1440 with its numbers, 390, motion, what it fits, where seen
+  node scripts/library.mjs site <name>
+      one studied site's analysis (a part of the name is enough)
+  node scripts/library.mjs norms [--kind software]
+      the measured norms of a kind (also: companies, all); with no kind, the table of every kind
+*/
+import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const LIB = path.join(here, '..', 'library');
+let cache = null;
+export function loadLibrary() {
+  if (cache) return cache;
+  const read = f => JSON.parse(fs.readFileSync(path.join(LIB, f), 'utf8'));
+  const patterns = read('patterns.json').families;
+  const byId = new Map();
+  for (const [family, list] of Object.entries(patterns)) for (const p of list) {
+    byId.set(p.id, { ...p, family });
+    for (const a of p.also || []) if (!byId.has(a)) byId.set(a, { ...p, family, aliasOf: p.id });
+  }
+  cache = { patterns, byId, sites: read('sites.json').sites, norms: read('norms.json').byKind };
+  return cache;
+}
+const FAMILIES = ['heroes', 'sections', 'motion', 'nav', 'footers', 'cards', 'type'];
+const FAMILY_ALIAS = { hero: 'heroes', section: 'sections', moves: 'motion', move: 'motion', footer: 'footers', card: 'cards' };
+const KINDS = ['software', 'gaming', 'tech', 'product', 'service', 'place', 'studio', 'editorial'];
+const NEEDS = ['pictures', 'ui', 'steps', 'list', 'figures', 'words'];
+const needOk = (p, n) => { const v = p.fits?.needs?.[n]; return typeof v === 'number' ? v > 0 : !!v; };
+
+// ---------------------------------------------------------------- the deal (start.mjs plan)
+// Only the curated patterns are dealt (deal: true in patterns.json: seen on two sites or more, one of them a company
+// site, never a loader, a gate, a never-scrolling or art piece; WebGL ones on tech and gaming pages only), each by its
+// form. A section row asks for forms from its family and its subject; a photo form needs photographs, a UI form the
+// product's UI. The kit's finished sections (assets/sections/manifest.json) of a fitting form come first.
+const AFFINITY = {
+  software: { software: 1, tech: 0.8, product: 0.45, studio: 0.4, editorial: 0.35, gaming: 0.3, service: 0.35, place: 0.2 },
+  gaming: { gaming: 1, software: 0.6, tech: 0.6, studio: 0.5, editorial: 0.45, product: 0.35 },
+  tech: { tech: 1, software: 0.7, product: 0.7, studio: 0.4, editorial: 0.35 },
+  product: { product: 1, tech: 0.55, studio: 0.5, editorial: 0.45, place: 0.4, service: 0.35, software: 0.3 },
+  service: { service: 1, studio: 0.85, editorial: 0.45, place: 0.45, product: 0.4, software: 0.35 },
+  place: { place: 1, service: 0.6, product: 0.55, editorial: 0.5, studio: 0.5 },
+};
+const GL_KINDS = new Set(['tech', 'gaming']);
+const PHOTO_FORMS = new Set(['gallery', 'horizontal-gallery', 'photo-story', 'team', 'case-list', 'product-grid', 'hero-photo', 'hero-media-below', 'hero-split']);
+const UI_FORMS = new Set(['product-view', 'product-tour', 'hero-product']);
+// the kit's finished sections by form, until the manifest carries a form of its own
+const KIT_FORMS = {
+  'hero-centred-headline-then-wide-media': 'hero-media-below', 'sec-asymmetric-two-portrait-lookbook': 'gallery', 'sec-centred-display-cta-docking-pill': 'close-cta',
+  'sec-centred-header-over-ui-card-collage': 'product-view', 'sec-centred-line-over-logo-marquee': 'logos', 'sec-colour-panel-text-left-media-right': 'photo-story',
+  'sec-copy-left-dark-form-card-right': 'booking', 'sec-edge-split-title-above-full-width-media': 'photo-story', 'sec-faq-sticky-title-contact-beside-accordion': 'faq',
+  'sec-flat-screen-centred-display-line': 'statement', 'sec-framed-parallax-photo-left-info-right-rows': 'index-list', 'sec-full-bleed-photo-caption-lower-left': 'photo-story',
+  'sec-greying-line-list-beside-sticky-picture-card': 'menu-offer', 'sec-grouped-ruled-lists-labels-left-rows-right': 'index-list', 'sec-header-arrows-captioned-card-carousel': 'horizontal-gallery',
+  'sec-hover-dim-giant-list-gliding-image': 'case-list', 'sec-pinned-centred-statement-char-reveal': 'statement', 'sec-pinned-giant-word-sequence': 'statement',
+  'sec-pinned-stacking-sheets-safe-area-frames': 'steps', 'sec-pinned-three-step-media-panel-and-word-roller': 'steps', 'sec-quote-offset-dark-band': 'testimonial',
+  'sec-split-title-closing-on-growing-media': 'photo-story', 'sec-stats-mixed-size-bento-big-numbers': 'figures', 'sec-sticky-notched-media-beside-text-steps': 'product-tour',
+  'sec-tile-pair-caption-inside': 'photo-story', 'sec-wheel-panned-artwork-row-on-flat-ground': 'horizontal-gallery', 'sec-wordless-full-bleed-parallax-photo': 'photo-story',
+};
+// a row's family (page-rhythm.mjs and the section plan's own words) to the forms that build it, the best first
+const FAMILY_FORMS = {
+  'wide-product-view': ['product-view', 'product-tour'], 'code-panel': ['product-view'], 'logo-wall': ['logos'], logos: ['logos'], 'integration-grid': ['logos', 'feature-list'],
+  'feature-grid': ['bento', 'feature-list'], features: ['feature-list', 'bento'], bento: ['bento'], comparison: ['comparison'], 'single-quote': ['testimonial'], quote: ['testimonial'], testimonial: ['testimonial'], testimonials: ['testimonial'],
+  pricing: ['pricing'], 'price-and-delivery': ['pricing'], plans: ['pricing'], evidence: ['figures'], figures: ['figures'], stats: ['figures'],
+  'annotated-plate': ['product-view', 'photo-story'], 'object-in-use': ['photo-story'], specifications: ['comparison', 'index-list'], 'box-contents': ['feature-list'], compatibility: ['index-list', 'logos'],
+  steps: ['steps', 'product-tour'], timeline: ['steps'], process: ['steps'], 'case-studies': ['case-list', 'horizontal-gallery'], work: ['case-list', 'gallery'], projects: ['case-list', 'gallery'],
+  inventory: ['product-grid', 'index-list'], 'product-shelf': ['product-grid', 'menu-offer', 'horizontal-gallery'], shop: ['product-grid'], products: ['product-grid'],
+  'editorial-statement': ['statement'], statement: ['statement'], story: ['photo-story', 'statement'], 'photo-gallery': ['gallery', 'horizontal-gallery'], gallery: ['gallery', 'horizontal-gallery'],
+  team: ['team'], 'event-list': ['index-list'], events: ['index-list'], list: ['index-list'], 'visit-hours': ['visit-map'], visit: ['visit-map'], map: ['visit-map'],
+  menu: ['menu-offer'], offer: ['menu-offer', 'feature-list'], services: ['index-list', 'feature-list'], faq: ['faq'], booking: ['booking'], form: ['booking'], contact: ['booking'],
+  'closing-action': ['close-cta'], close: ['close-cta'], cta: ['close-cta'],
+};
+// the subject's words to forms: they decide a generic row (split, own, timeline of a product) and add to the others
+const SUBJECT_FORMS = [
+  [/\bpric(?:e|es|ing)\b|\bplans?\b|\btiers?\b/, ['pricing']], [/\bfaq\b|questions/, ['faq']], [/\blogos?\b|customers|clients' marks|partners/, ['logos']],
+  [/\bquotes?\b|testimonials?|customer reviews|reviews from|\bsays\b/, ['testimonial']], [/\bvs\b|versus|compar/, ['comparison']],
+  [/\bsteps?\b|how it works|process|set ?up|onboard|\bstages?\b|\bday\b|journey/, ['steps', 'product-tour']], [/timeline/, ['steps']],
+  [/\bfigures?\b|numbers|\bstats?\b|%|metrics|results/, ['figures']], [/\bteam\b|people|founders?|staff/, ['team']],
+  [/\bmap\b|address|\bhours\b|visit|find us|getting here|\bstreet\b/, ['visit-map']], [/\bbook(?:ing)?\b|reserv|enquir|\bform\b|contact|sign ?up/, ['booking']],
+  [/\bmenu\b|dishes|bakes|cakes|pastr|drinks list|price list/, ['menu-offer', 'product-grid']],
+  [/\bui\b|window|dashboard|\bview\b|screen|\bapp\b|editor|inbox|record|crm|interface|console|board|call view|transcript/, ['product-view', 'product-tour']],
+  [/photo|room|interior|portrait|landscape|shop ?front|workshop|studio|garden|counter|baker|maker|at work|in use|place/, ['photo-story', 'gallery']],
+  [/\bprojects?\b|case stud|\bwork\b|portfolio/, ['case-list', 'gallery']], [/\bproducts?\b|range|collection|linen|goods|\bshop\b|catalogue|\bbox\b|cushions?|throws?|sheets?/, ['product-grid', 'horizontal-gallery']],
+  [/statement|belief|promise|manifesto|\bwhy\b/, ['statement']], [/features?|capabilit|benefits/, ['feature-list', 'bento']],
+  [/\bnews\b|journal|events?|classes|courses|\blist\b|releases/, ['index-list']], [/trailer|\bfilm\b|video/, ['photo-story']], [/world|levels?|characters?|maps? of|art\b/, ['gallery', 'horizontal-gallery', 'photo-story']],
+];
+export function rowForms(row, content = {}) {
+  const fam = String(row.family || '').toLowerCase();
+  const subject = String(row.shows || row.text || '').toLowerCase();
+  const out = [];
+  for (const [re, forms] of SUBJECT_FORMS) if (re.test(subject)) out.push(...forms);
+  const byFamily = FAMILY_FORMS[fam] || FAMILY_FORMS[fam.replace(/^split-.*/, 'split')] || [];
+  // the family leads; a split or an own row is decided by its subject
+  const list = [...new Set([...byFamily, ...out])];
+  if (content.ui && list.includes('product-tour') && list.includes('steps')) { list.splice(list.indexOf('product-tour'), 1); list.splice(list.indexOf('steps'), 0, 'product-tour'); }
+  return list.filter(f => (!PHOTO_FORMS.has(f) || content.pictures) && (!UI_FORMS.has(f) || content.ui));
+}
+const MOVE_BY_FORM = {
+  'product-tour': ['pin-sequence'], steps: ['pin-sequence'], 'horizontal-gallery': ['horizontal-pan'], gallery: ['parallax', 'media-scale'], 'case-list': ['media-scale', 'horizontal-pan'],
+  logos: ['marquee'], figures: ['counter'], 'photo-story': ['parallax', 'media-scale'], 'product-view': ['scroll-scrub', 'media-scale'], statement: ['colour-turn', 'scroll-scrub'],
+  'product-grid': ['parallax'], 'menu-offer': ['parallax'], 'visit-map': ['parallax'], 'close-cta': ['colour-turn', 'media-scale'], bento: ['media-scale'], team: ['parallax'],
+};
+const short = (s, n = 18) => { const w = String(s || '').split(/\s+/); return w.length > n ? w.slice(0, n).join(' ') + '...' : w.join(' '); };
+const kindOk = (p, kind) => p.webgl ? GL_KINDS.has(kind) : true;
+function affinity(p, kind) {
+  if (!kindOk(p, kind)) return 0;
+  const a = AFFINITY[kind] || {};
+  return Math.max(0, ...(p.fits?.kinds || []).map(k => a[k] || 0));
+}
+// a kit section's needs against the page: photographs, the product's UI, client logos, figures
+function kitFits(m, kind, content) {
+  const kinds = m.kinds || [];
+  if (!(kinds.includes(kind) || (kind === 'service' && kinds.includes('studio')))) return false;
+  const n = m.needs || {};
+  if (n.photos && !content.pictures) return false;
+  if (n.ui && !content.ui) return false;
+  if (n.logos && !content.logos) return false;
+  if (n.figures && !content.figures) return false;
+  return true;
+}
+const formName = f => f.replace(/-/g, ' ');
+const PHOTOISH = /photo|video|film|footage|portrait|picture|image/i;
+const materialOk = (p, content) => !PHOTOISH.test(p.id + ' ' + p.name) || content.pictures;
+
+// rows: [{ id, text, family, shows }] after the hero; content: { pictures, ui, logos, steps, list, figures, words } of the
+// page; rand: a seeded generator; recent: ids dealt to this folder lately; manifest: assets/sections/manifest.json
+export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recent = [], manifest = [] }) {
+  const L = loadLibrary();
+  const draw = (list, k) => { const top = list.filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, k); let t = rand() * top.reduce((n, x) => n + x[1], 0); for (const x of top) if ((t -= x[1]) <= 0) return x[0]; return top[top.length - 1]?.[0] || null; };
+  const kitForm = m => m.form || KIT_FORMS[m.id] || L.byId.get(m.id)?.form || null;
+  const kits = (Array.isArray(manifest) ? manifest : []).filter(m => m && m.id && kitFits(m, kind, content));
+  const taken = new Set();
+  const sections = [];
+  for (const row of rows) {
+    if (sections.length >= 6) break;
+    const forms = rowForms(row, content);
+    if (!forms.length) continue;
+    let dealt = null;
+    // form by form, the best first: a finished kit section of that form, else a library pattern of it
+    for (const f of forms) {
+      const fit = kits.filter(m => !m.id.startsWith('hero-') && kitForm(m) === f && !taken.has(m.id));
+      if (fit.length) { const m = draw(fit.map(x => [x, recent.includes(x.id) ? 0.3 : 1]), fit.length); dealt = { id: m.id, form: f, kit: m.file || ('assets/sections/' + m.id + '.html'), why: 'a finished kit section for ' + formName(f) + (m.summary ? ': ' + short(m.summary, 14) : '') }; break; }
+      const pool = [];
+      for (const p of L.patterns.sections) {
+        if (!p.deal || taken.has(p.id) || p.form !== f || !materialOk(p, content)) continue;
+        const aff = affinity(p, kind); if (!aff) continue;
+        pool.push([p, aff * (1 + Math.log2(1 + (p.sites || 1)) / 3) * (recent.includes(p.id) ? 0.25 : 1)]);
+      }
+      const p = draw(pool, 6);
+      if (p) { dealt = { id: p.id, form: p.form, kit: null, why: formName(p.form) + ' for ' + (row.shows ? '"' + short(row.shows, 10) + '"' : 'this row') + ' (seen on ' + p.sites + ' sites, ' + p.companySites + ' of them companies)' }; break; }
+    }
+    if (!dealt) continue;
+    taken.add(dealt.id);
+    sections.push({ id: dealt.id, row: row.id, form: dealt.form, shows: row.shows || '', why: dealt.why, ...(dealt.kit ? { kit: dealt.kit } : {}) });
+  }
+  // two hero blueprints as alternatives to the dealt hero, of the forms the page's material allows; a kit hero first
+  const heroForms = content.ui ? ['hero-product', 'hero-media-below', 'hero-split'] : content.pictures ? ['hero-photo', 'hero-split', 'hero-media-below'] : ['hero-type', 'hero-split'];
+  const heroes = [];
+  for (const m of kits.filter(m => m.id.startsWith('hero-') && heroForms.includes(kitForm(m)))) if (heroes.length < 1) heroes.push({ id: m.id, form: kitForm(m), kit: m.file });
+  while (heroes.length < 2) {
+    const pool = [];
+    for (const p of L.patterns.heroes) {
+      if (!p.deal || heroes.some(h => h.id === p.id) || !heroForms.includes(p.form) || !materialOk(p, content) || (PHOTO_FORMS.has(p.form) && !content.pictures && !content.ui) || (UI_FORMS.has(p.form) && !content.ui)) continue;
+      const aff = affinity(p, kind) || 0.3 * (kindOk(p, kind) ? 1 : 0); if (!aff) continue;
+      pool.push([p, aff * (1 + Math.log2(1 + (p.sites || 1)) / 3) * (heroForms.indexOf(p.form) === 0 ? 1.5 : 1) * (recent.includes(p.id) ? 0.25 : 1)]);
+    }
+    const p = draw(pool, 8);
+    if (!p) break;
+    heroes.push({ id: p.id, form: p.form });
+  }
+  // motion: a text split reveal for the headings, then scroll moves that suit the dealt sections (a pin for steps or a
+  // product tour, a pan for a gallery, a marquee for logos, a counter for figures), two on a quiet page, three on a
+  // lively or loud one; no WebGL or cursor move off tech and gaming pages
+  const moves = [];
+  const quiet = temper === 'quiet';
+  const WILD = /rotat|tilt|skew|blur|scale 0\.[0-6]|bounce|elastic|back\.out|scramble|glitch/i;
+  const DECOR = /cut-?outs?|icons?|decor|stickers?|doodles?|3d|particles?|blobs?|characters?|mascot|cursor|pointer/i;
+  const plain = p => !quiet || (!WILD.test(p.blueprint?.at1440 || '') && !DECOR.test(p.what || ''));
+  const pickMove = filter => {
+    const pool = [];
+    for (const p of L.patterns.motion) {
+      if (moves.some(m => m.id === p.id) || !filter(p) || !kindOk(p, kind) || ['cursor', 'webgl-scene', 'shader-background', 'physics', 'preloader', 'page-transition'].includes(p.kind)) continue;
+      pool.push([p, (affinity(p, kind) || 0.3) * (1 + Math.log2(1 + (p.sites || 1)) / 2) * (recent.includes(p.id) ? 0.3 : 1)]);
+    }
+    return draw(pool, 6);
+  };
+  const split = pickMove(p => p.kind === 'text-split-reveal' && plain(p)) || pickMove(p => p.kind === 'text-split-reveal');
+  if (split) moves.push({ id: split.id, kind: split.kind, on: 'every section heading (h1 by line on load, h2 by line on entry)' });
+  const want = quiet ? 2 : 3;
+  const used = new Set(), usedRows = new Set();
+  const FIRST = ['product-tour', 'steps', 'horizontal-gallery', 'logos', 'figures', 'case-list', 'photo-story', 'gallery', 'product-view', 'statement'];
+  const rank = f => { const i = FIRST.indexOf(f); return i < 0 ? 99 : i; };
+  const movesItself = s => s.kit && ((Array.isArray(manifest) ? manifest : []).find(m => m.id === s.id)?.motion || []).some(x => /^scroll:/.test(x));
+  for (const s of sections) if (movesItself(s)) usedRows.add(s.row);
+  const places = [...sections.filter(s => !movesItself(s)).map(s => ({ id: s.row, form: s.form, shows: s.shows })).sort((a, b) => rank(a.form) - rank(b.form)),
+    ...rows.map(r => ({ id: r.id, form: rowForms(r, content)[0], shows: r.shows || '' }))];
+  for (const at of places) {
+    if (moves.length - 1 >= want) break;
+    if (usedRows.has(at.id)) continue;
+    for (const k of MOVE_BY_FORM[at.form] || []) {
+      if (used.has(k)) continue;
+      const p = pickMove(m => m.kind === k && m.scroll && plain(m));
+      if (!p) continue;
+      used.add(k); usedRows.add(at.id);
+      moves.push({ id: p.id, kind: p.kind, on: at.id + (at.shows ? ' (' + short(at.shows, 8) + ')' : '') });
+      break;
+    }
+  }
+  // too few fitting rows: a colour turn or a gentle parallax on a row that has none yet
+  for (const k of ['colour-turn', 'media-scale', 'parallax', 'scroll-scrub']) {
+    if (moves.length - 1 >= want) break;
+    if (used.has(k) || (['parallax', 'media-scale'].includes(k) && !content.pictures && !content.ui)) continue;
+    const at = places.find(r => !usedRows.has(r.id)) || places[0];
+    const p = pickMove(m => m.kind === k && m.scroll && plain(m));
+    if (!p) continue;
+    used.add(k); if (at) usedRows.add(at.id);
+    moves.push({ id: p.id, kind: p.kind, on: at ? at.id + (at.shows ? ' (' + short(at.shows, 8) + ')' : '') : 'a content section' });
+  }
+  return { sections, heroes, motion: moves };
+}
+
+// the lines the PLAN prints for one pattern: the recipe of a dealt pattern (the kit's tokens), else its blueprint
+export function patternLines(id, { recipe = true } = {}) {
+  const p = loadLibrary().byId.get(id);
+  if (!p) return [];
+  const b = p.blueprint || {};
+  const nums = Object.entries(b.numbers || {}).map(([k, v]) => k + ' ' + v).join(', ');
+  const seen = 'seen on ' + p.sites + ' site' + (p.sites > 1 ? 's' : '') + (p.seen?.length ? ': ' + p.seen.join(', ') : '');
+  if (recipe && p.recipe) return ['recipe: ' + p.recipe, ...(p.motion && p.motion !== 'none measured' && p.family !== 'motion' ? ['motion seen: ' + p.motion] : []), seen + ' (the raw blueprint: library.mjs show ' + p.id + ')'];
+  return [
+    'what: ' + p.what,
+    '1440: ' + (b.at1440 || ''),
+    ...(nums ? ['numbers: ' + nums] : []),
+    '390: ' + (b.at390 || p.phone || ''),
+    ...(p.motion && p.family !== 'motion' ? ['motion: ' + p.motion] : []),
+    ...(p.leaveOut ? ['leave out (house rules): ' + p.leaveOut.join(', ')] : []),
+    seen,
+  ];
+}
+
+// ---------------------------------------------------------------- the command line
+function cli(argv) {
+  const L = loadLibrary();
+  const opt = (k, d) => { const i = argv.indexOf('--' + k); return i < 0 ? d : argv[i + 1] !== undefined && !argv[i + 1].startsWith('--') ? argv[i + 1] : true; };
+  const cmd = argv[0];
+  const fail = msg => { console.error('library: ' + msg); process.exit(2); };
+  if (cmd === 'search') {
+    const fam = FAMILY_ALIAS[opt('family', 'sections')] || opt('family', 'sections');
+    if (!FAMILIES.includes(fam)) fail('--family needs one of ' + FAMILIES.join(', '));
+    const kind = opt('kind'); if (kind !== undefined && !KINDS.includes(kind)) fail('--kind needs one of ' + KINDS.join(', '));
+    const needs = opt('needs') === undefined ? [] : String(opt('needs')).split(',').map(s => s.trim()).filter(Boolean);
+    for (const n of needs) if (!NEEDS.includes(n)) fail('--needs takes ' + NEEDS.join(', '));
+    const words = opt('q') === undefined ? [] : String(opt('q')).toLowerCase().split(/\s+/).filter(Boolean);
+    const limit = Number(opt('limit', 20)) || 20;
+    const hits = L.patterns[fam].filter(p => (!kind || (p.fits?.kinds || []).includes(kind)) && needs.every(n => needOk(p, n))
+      && words.every(w => (p.id + ' ' + p.name + ' ' + p.what + ' ' + (p.kind || '') + ' ' + (p.blueprint?.at1440 || '')).toLowerCase().includes(w)))
+      .sort((a, b) => b.sites - a.sites);
+    if (!hits.length) { console.log('no ' + fam + ' pattern matches'); return; }
+    for (const p of hits.slice(0, limit)) console.log(p.id.padEnd(56) + ' ' + String(p.sites).padStart(3) + ' sites  ' + (p.fits?.kinds || []).join(',') + '  ' + p.name);
+    if (hits.length > limit) console.log('... ' + (hits.length - limit) + ' more (--limit)');
+  } else if (cmd === 'show') {
+    const id = argv[1]; if (!id || id.startsWith('--')) fail('show needs a pattern id');
+    const p = L.byId.get(id); if (!p) fail('no pattern ' + id + ' (library.mjs search finds one)');
+    console.log(p.id + (p.aliasOf ? ' (merged into ' + p.aliasOf + ')' : '') + '  [' + p.family + ']  ' + p.name);
+    if (p.kind) console.log('  kind: ' + p.kind + (p.trigger ? ', on ' + p.trigger : '') + (p.scroll ? ', scroll-driven' : ''));
+    for (const l of patternLines(p.aliasOf || p.id, { recipe: false })) console.log('  ' + l);
+    if (p.recipe) console.log('  recipe (' + p.form + ', dealt): ' + p.recipe);
+    if (p.fits) console.log('  fits: ' + (p.fits.kinds || []).join(', ') + (p.fits.needs ? '; needs ' + Object.entries(p.fits.needs).filter(([, v]) => v).map(([k, v]) => typeof v === 'number' ? k + ' ' + v : k).join(', ') : '') + (p.webgl ? '; WebGL: software, tech and gaming pages only' : ''));
+    if (p.also?.length) console.log('  also: ' + p.also.join(', '));
+  } else if (cmd === 'site') {
+    const q = argv.slice(1).filter(a => !a.startsWith('--')).join(' ').toLowerCase(); if (!q) fail('site needs a name');
+    const s = L.sites.find(x => x.name.toLowerCase() === q) || L.sites.find(x => x.name.toLowerCase().includes(q));
+    if (!s) fail('no studied site named ' + q);
+    console.log(s.name + '  (' + s.kind + '): ' + s.sells);
+    console.log('  type: ' + s.type.families.join('; ') + ' · h1 ' + s.type.h1 + ', h2 ' + s.type.h2 + ', body ' + s.type.body);
+    console.log('  palette: ' + s.palette);
+    console.log('  space: gap ' + s.space.gap + 'px, container ' + s.space.container + 'px, ' + s.space.density + ', ' + s.space.wordsPerScreen + ' words a screen');
+    console.log('  hero: ' + s.hero);
+    console.log('  sections (' + s.scenes + ' scenes): ' + s.sections.join(' → '));
+    console.log('  motion: ' + (s.motion.join(', ') || 'none named') + (s.moves.length ? ' (' + s.moves.join(', ') + ')' : ''));
+    console.log('  why: ' + s.why);
+  } else if (cmd === 'norms') {
+    const kind = opt('kind');
+    if (kind !== undefined && !L.norms[kind]) fail('--kind needs one of ' + Object.keys(L.norms).join(', '));
+    const row = (k, n) => k.padEnd(10) + String(n.sites).padStart(4) + '  h1 ' + n.h1Px.med + ' (' + n.h1Px.p75 + ')  h2 ' + n.h2Px.med + ' (' + n.h2Px.p75 + ')  hero words ' + n.heroWords.med + '  section words ' + n.sectionWords.med + ' (' + n.sectionWords.p75 + ')  words a screen ' + n.wordsPerScreen.med + '  gap ' + n.spaceBetweenSectionsPx.med + ' (' + n.spaceBetweenSectionsPx.p75 + ')  moves ' + n.motionMovesPerSite.med + ' (' + n.motionMovesPerSite.p75 + ')';
+    if (!kind) { for (const [k, n] of Object.entries(L.norms)) console.log(row(k, n)); return; }
+    const n = L.norms[kind];
+    console.log(row(kind, n));
+    console.log('  hero headline lines ' + JSON.stringify(n.heroHeadlineLines) + ', section headline lines ' + JSON.stringify(n.sectionHeadlineLines));
+    console.log('  section height ' + n.sectionHeightPx.med + 'px (' + n.sectionHeightScreens.med + ' screens), density ' + JSON.stringify(n.density));
+    console.log('  sites with each kind of move: ' + Object.entries(n.motionKindShare).map(([k, v]) => k + ' ' + Math.round(v * 100) + '%').join(', '));
+    console.log('  estimated: ' + Object.values(n.estimated).filter(Boolean).join('; '));
+  } else {
+    console.log('usage: node scripts/library.mjs search [--family sections] [--kind place] [--needs pictures] [--q "timeline"] | show <id> | site <name> | norms [--kind software]   (--help for more)');
+    if (cmd) process.exit(2);
+  }
+}
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) cli(process.argv.slice(2));
