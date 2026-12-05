@@ -183,7 +183,7 @@ r = inspect(['--round']);
 check(r.code === 0 && /^## Round 2, /m.test(polish()), '--round on the changed page appends round 2', polish());
 r = gate();
 check(r.code === 0 && r.last === 'GATE: PASS' && fs.existsSync(dot('build.done.json')), `two rounds, a change listed and made, the last round of this page: PASS (${r.last})`, r.out);
-check(!state().round, `  no round was spent on the polish step (round ${state().round})`);
+check(state().round === 1, `  no round was spent on the polish step: the PASS is round 1 (round ${state().round})`);
 J = JSON.parse(fs.readFileSync(path.join(OUT, 'inspect.json'), 'utf8'));
 const cam = J.views[0].visuals.find((x) => x.sel.includes('#crude'));
 check(cam && cam.svg.grads === 1 && /gradient on 1 shape/.test(cam.hints.join(' ')), '  and the third look sees the gradient on the camera', cam && cam.hints.join('\n'));
