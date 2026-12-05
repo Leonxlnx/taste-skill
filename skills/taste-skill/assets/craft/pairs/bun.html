@@ -41,7 +41,7 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
 <style>
 /* ---- this pair ---- */
 [data-pair="bun"] .crude .stage { background: #efe6d6; }
-[data-pair="bun"] .finished .stage { background: #d9c7a8; }
+[data-pair="bun"] .finished .stage { background: #c2aa82; }
 </style>
 </head>
 <body>
@@ -50,58 +50,62 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
 <article class="craft-pair" data-pair="bun" id="bun">
   <header class="craft-head">
     <h1>A food object</h1>
-    <p>A cardamom bun from a neighbourhood bakery. The crude one is a brown disc with a spiral. The finished one is built from the strands of dough that make a knot, each lit along its form, sitting on a plate that the frame cuts.</p>
+    <p>A soft pretzel from a brewery's taproom. The crude one is a brown ring with a cross in it. The finished one is built from the one rope of dough that makes a pretzel, lit along its form, with its arms lying over the belly, on a plate that the frame cuts.</p>
   </header>
   <div class="pair" data-layout="side">
     <figure class="crude">
       <div class="stage">
-<svg viewBox="0 0 640 560" role="img" aria-label="Crude: a brown disc with a spiral line and white dots">
+<svg viewBox="0 0 640 560" role="img" aria-label="Crude: a brown ring with a cross in it and white dots">
   <rect width="640" height="560" fill="#efe6d6"/>
-  <circle cx="320" cy="270" r="95" fill="#c98a45"/>
-  <path d="M320 270m-10 0a10 10 0 1 1 20 0a22 22 0 1 1-44 0a36 36 0 1 1 72 0a50 50 0 1 1-100 0a64 64 0 1 1 128 0" fill="none" stroke="#8a5a2b" stroke-width="5"/>
-  <g fill="#fff"><circle cx="290" cy="230" r="4"/><circle cx="350" cy="250" r="4"/><circle cx="330" cy="310" r="4"/><circle cx="280" cy="290" r="4"/><circle cx="360" cy="300" r="4"/><circle cx="315" cy="215" r="4"/></g>
-  <text x="320" y="410" text-anchor="middle" font-family="var(--font-text)" font-size="16" fill="#6b5a45">Cardamom bun</text>
+  <circle cx="320" cy="270" r="80" fill="none" stroke="#a5672c" stroke-width="30"/>
+  <path d="M268 322L372 226M372 322L268 226" fill="none" stroke="#a5672c" stroke-width="22"/>
+  <g fill="#fff"><circle cx="250" cy="240" r="4"/><circle cx="392" cy="250" r="4"/><circle cx="330" cy="352" r="4"/><circle cx="284" cy="340" r="4"/><circle cx="380" cy="320" r="4"/><circle cx="320" cy="190" r="4"/></g>
+  <text x="320" y="410" text-anchor="middle" font-family="var(--font-text)" font-size="16" fill="#6b5a45">Pretzel</text>
 </svg>
       </div>
-      <figcaption><b>As built.</b> Written for this pair in the way our builders draw food when they have no picture: a flat disc, a spiral stroke and dots, 190 px wide in a beige panel. (The bun box on the round 6 bakery page was a generated raster picture, not a drawing.)</figcaption>
+      <figcaption><b>As built.</b> Written for this pair in the way our builders draw food when they have no picture: a flat ring, two crossed strokes and dots, 190 px wide in a beige panel. (The food on our round 6 test pages was a generated raster picture, not a drawing.)</figcaption>
     </figure>
     <figure class="finished">
       <div class="stage">
-<svg viewBox="0 0 640 560" role="img" aria-label="Finished: a knotted cardamom bun with pearl sugar on a plate, seen from above, lit from the upper left">
+<svg viewBox="0 0 640 560" role="img" aria-label="Finished: a soft pretzel with coarse salt on a plate, seen from above, lit from the upper left">
   <defs>
-    <!-- CONSTRUCTION. A knot bun is five strands of dough. Each strand is one path, drawn several times with different strokes. -->
-    <path id="bun-s1" d="M214 372C250 442 404 440 432 356"/>
-    <path id="bun-s2" d="M232 404C176 330 206 232 300 216"/>
-    <path id="bun-s3" d="M254 232C330 180 432 222 430 306"/>
-    <path id="bun-s4" d="M438 290C430 376 344 396 312 344"/>
-    <path id="bun-s5" d="M288 330C276 268 356 252 372 306"/>
-    <!-- the whole bun as one silhouette, for the shadow and for the overall shade -->
-    <g id="bun-all" fill="none" stroke-linecap="round" stroke-width="98"><use href="#bun-s1"/><use href="#bun-s2"/><use href="#bun-s3"/><use href="#bun-s4"/><use href="#bun-s5"/></g>
+    <!-- CONSTRUCTION. A pretzel is one rope of dough: two arms that cross, two lobes, a belly. The rope is one path, drawn several times with different strokes. -->
+    <path id="bun-rope" d="M262 404C272 372 300 348 324 318C348 288 366 232 410 222C446 214 462 262 458 300C454 364 392 418 324 418C256 418 194 364 190 300C186 262 202 214 238 222C282 232 300 288 324 318C348 348 376 372 386 404"/>
+    <!-- the two pieces that lie on top, cut from the same rope: the arm that crosses over and ends on the belly, and the end of the other arm -->
+    <path id="bun-over" d="M238 222C282 232 300 288 324 318C348 348 376 372 386 404"/>
+    <path id="bun-end" d="M262 404C272 372 300 348 324 318"/>
+    <clipPath id="bun-cut-over"><rect x="280" y="282" width="160" height="170"/></clipPath>
+    <clipPath id="bun-cut-end"><rect x="210" y="362" width="84" height="90"/></clipPath>
+    <!-- the whole pretzel as one silhouette, for the shadow and for the overall shade -->
+    <g id="bun-all" fill="none" stroke-linecap="round" stroke-width="60"><use href="#bun-rope"/></g>
     <mask id="bun-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="560"><use href="#bun-all" stroke="#fff"/></mask>
-    <!-- one strand = four strokes on the same path: crust edge, baked base, the lit crown, the egg-wash gloss -->
+    <!-- one length of rope = four strokes on the same path: crust edge, baked base, the lit crown, the gloss of the lye -->
+    <g id="bun-strokes-rope" fill="none" stroke-linecap="round"><use href="#bun-rope" stroke="#4e2008" stroke-width="60"/><use href="#bun-rope" stroke="#93470f" stroke-width="54"/><use href="#bun-rope" stroke="#b9661f" stroke-width="30" transform="translate(-5 -6)"/><use href="#bun-rope" stroke="#f6c98c" stroke-width="5.500" stroke-dasharray="26 30 44 52 20 70 38 44 60 80 30 36" stroke-dashoffset="-14" transform="translate(-12 -15)" filter="url(#bun-blur1)" opacity=".85"/></g>
+    <g id="bun-strokes-over" fill="none" stroke-linecap="round"><use href="#bun-over" stroke="#4e2008" stroke-width="60"/><use href="#bun-over" stroke="#93470f" stroke-width="54"/><use href="#bun-over" stroke="#be6b22" stroke-width="30" transform="translate(-5 -6)"/><use href="#bun-over" stroke="#f6c98c" stroke-width="5.500" stroke-dasharray="0 96 34 30 22 400" transform="translate(-12 -15)" filter="url(#bun-blur1)" opacity=".85"/></g>
+    <g id="bun-strokes-end" fill="none" stroke-linecap="round"><use href="#bun-end" stroke="#4e2008" stroke-width="60"/><use href="#bun-end" stroke="#93470f" stroke-width="54"/><use href="#bun-end" stroke="#b9661f" stroke-width="30" transform="translate(-5 -6)"/><use href="#bun-end" stroke="#f6c98c" stroke-width="5.500" stroke-dasharray="0 12 24 400" transform="translate(-12 -15)" filter="url(#bun-blur1)" opacity=".8"/></g>
     <radialGradient id="bun-plate" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fffdf8"/><stop offset=".6" stop-color="#f4eee2"/><stop offset="1" stop-color="#ddd2bf"/></radialGradient>
     <radialGradient id="bun-well" cx=".4" cy=".34" r=".7"><stop offset="0" stop-color="#fbf7ee"/><stop offset="1" stop-color="#ebe3d3"/></radialGradient>
-    <radialGradient id="bun-shade" cx=".3" cy=".24" r=".85"><stop offset=".35" stop-color="#5a2c0c" stop-opacity="0"/><stop offset="1" stop-color="#4a2208" stop-opacity=".62"/></radialGradient>
-    <radialGradient id="bun-glow" cx=".34" cy=".28" r=".5"><stop offset="0" stop-color="#ffe9b0" stop-opacity=".5"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/></radialGradient>
-    <linearGradient id="bun-wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3d2b4"/><stop offset="1" stop-color="#c7b08a"/></linearGradient>
+    <radialGradient id="bun-shade" cx=".3" cy=".24" r=".85"><stop offset=".35" stop-color="#3a1505" stop-opacity="0"/><stop offset="1" stop-color="#3a1505" stop-opacity=".6"/></radialGradient>
+    <radialGradient id="bun-glow" cx=".3" cy=".26" r=".5"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".5"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></radialGradient>
+    <linearGradient id="bun-wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cdb893"/><stop offset="1" stop-color="#a98d63"/></linearGradient>
     <filter id="bun-soft" filterUnits="userSpaceOnUse" x="-80" y="-80" width="800" height="720"><feGaussianBlur stdDeviation="16"/></filter>
     <filter id="bun-tight" filterUnits="userSpaceOnUse" x="-80" y="-80" width="800" height="720"><feGaussianBlur stdDeviation="5"/></filter>
-    <filter id="bun-blur1"><feGaussianBlur stdDeviation="1.4"/></filter>
-    <!-- a chunk of pearl sugar: a white lump with a shade side and a small shadow -->
-    <g id="bun-sugar"><rect x="-4" y="-3" width="9" height="7" rx="2.6" fill="#7a4318" opacity=".45" transform="translate(1.6 2)"/><rect x="-4" y="-3" width="9" height="7" rx="2.6" fill="#fffaf0"/><path d="M-1 3.600h3.400a2.600 2.600 0 0 0 2.600-2.600v-2z" fill="#e2d3ba"/></g>
-    <g id="bun-crumb"><circle r="2.200" fill="#b97a34"/><circle cx="-.6" cy="-.6" r="1" fill="#e2ab62"/></g>
+    <filter id="bun-blur1"><feGaussianBlur stdDeviation="1.200"/></filter>
+    <!-- a grain of coarse salt: a white lump with a shade side and a small shadow -->
+    <g id="bun-salt"><rect x="-4" y="-3" width="9" height="7" rx="2.200" fill="#3a1505" opacity=".5" transform="translate(1.6 2)"/><rect x="-4" y="-3" width="9" height="7" rx="2.200" fill="#fffdf6"/><path d="M-1 3.600h3.400a2.600 2.600 0 0 0 2.600-2.600v-2z" fill="#d9d2c4"/></g>
+    <g id="bun-crumb"><circle r="2.200" fill="#8a4a1a"/><circle cx="-.6" cy="-.6" r="1" fill="#c98a4a"/></g>
   </defs>
 
   <!-- 1. ground: a table, lit from the upper left -->
   <rect width="640" height="560" fill="url(#bun-wood)"/>
-  <g stroke="#a88f66" stroke-opacity=".4" stroke-width="1.500" fill="none"><path d="M-10 70C160 60 420 86 660 64M-10 214C200 204 380 226 660 208M-10 506C200 492 430 520 660 500"/></g>
+  <g stroke="#8a7049" stroke-opacity=".4" stroke-width="1.500" fill="none"><path d="M-10 70C160 60 420 86 660 64M-10 214C200 204 380 226 660 208M-10 506C200 492 430 520 660 500"/></g>
 
   <!-- 2. a linen napkin under the plate, cut by the frame: an overlap and a second material -->
   <g transform="rotate(-14 520 120)">
-    <rect x="388" y="-40" width="330" height="300" fill="#39566b"/>
+    <rect x="388" y="-40" width="330" height="300" fill="#3f5b48"/>
     <g stroke="#fff" stroke-opacity=".1" stroke-width="1"><path d="M388 0H718M388 26H718M388 52H718M388 78H718M388 104H718M388 130H718M388 156H718M388 182H718M388 208H718M388 234H718"/></g>
     <g stroke="#f3ecdf" stroke-width="3" stroke-opacity=".85"><path d="M412 -40V260M424 -40V260"/></g>
-    <path d="M388 260H718" stroke="#22394a" stroke-width="3"/>
+    <path d="M388 260H718" stroke="#263b2d" stroke-width="3"/>
   </g>
 
   <!-- 3. the plate: larger than the frame allows, so the right and lower edges cut it -->
@@ -113,40 +117,34 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
   <circle cx="340" cy="316" r="226" fill="none" stroke="#b9a988" stroke-width="2" opacity=".55"/>
   <path d="M146 432A226 226 0 0 0 534 432" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
   <!-- a thin glazed line on the rim, the potter's detail -->
-  <circle cx="340" cy="316" r="282" fill="none" stroke="#39566b" stroke-width="2.500" opacity=".7"/>
+  <circle cx="340" cy="316" r="282" fill="none" stroke="#3f5b48" stroke-width="2.500" opacity=".7"/>
 
-  <!-- the bun, centred on the plate and scaled so it is the largest thing in the frame -->
-  <g transform="translate(340 318) scale(1.2) translate(-324 -322)">
-  <!-- 4. the bun's shadows on the plate: wide and soft, then tight and dark, both thrown to the lower right -->
-  <use href="#bun-all" stroke="#3b2a14" opacity=".28" filter="url(#bun-soft)" transform="translate(16 20)"/>
-  <use href="#bun-all" stroke="#3b2a14" opacity=".5" filter="url(#bun-tight)" transform="translate(6 8)"/>
+  <!-- the pretzel, centred on the plate and scaled so it is the largest thing in the frame -->
+  <g transform="translate(340 318) scale(1.22) translate(-324 -322)">
+  <!-- 4. its shadows on the plate: wide and soft, then tight and dark, both thrown to the lower right -->
+  <use href="#bun-all" stroke="#3b2a14" opacity=".26" filter="url(#bun-soft)" transform="translate(14 18)"/>
+  <use href="#bun-all" stroke="#3b2a14" opacity=".5" filter="url(#bun-tight)" transform="translate(5 7)"/>
 
-  <!-- 5. the strands, back to front. The order of drawing is the weave. -->
-  <g fill="none" stroke-linecap="round">
-    <g><use href="#bun-s1" stroke="#70390f" stroke-width="98"/><use href="#bun-s1" stroke="#c07a2c" stroke-width="90"/><use href="#bun-s1" stroke="#dfa04a" stroke-width="50" transform="translate(-7 -9)"/><use href="#bun-s1" stroke="#f7d896" stroke-width="9" stroke-dasharray="30 26 45 400" transform="translate(-18 -26)" filter="url(#bun-blur1)" opacity=".8"/></g>
-    <g><use href="#bun-s2" stroke="#70390f" stroke-width="98"/><use href="#bun-s2" stroke="#c98533" stroke-width="90"/><use href="#bun-s2" stroke="#e6ab55" stroke-width="50" transform="translate(-8 -8)"/><use href="#bun-s2" stroke="#fbe2a6" stroke-width="9" stroke-dasharray="40 30 35 400" stroke-dashoffset="-30" transform="translate(-22 -18)" filter="url(#bun-blur1)" opacity=".85"/></g>
-    <g><use href="#bun-s3" stroke="#70390f" stroke-width="98"/><use href="#bun-s3" stroke="#cf8b37" stroke-width="90"/><use href="#bun-s3" stroke="#ecb35c" stroke-width="50" transform="translate(-8 -9)"/><use href="#bun-s3" stroke="#fde8b2" stroke-width="9" stroke-dasharray="55 24 30 400" stroke-dashoffset="-20" transform="translate(-20 -26)" filter="url(#bun-blur1)" opacity=".9"/></g>
-    <g><use href="#bun-s4" stroke="#70390f" stroke-width="98"/><use href="#bun-s4" stroke="#c07a2c" stroke-width="90"/><use href="#bun-s4" stroke="#dc9b45" stroke-width="50" transform="translate(-8 -8)"/><use href="#bun-s4" stroke="#f5d590" stroke-width="9" stroke-dasharray="25 30 40 400" stroke-dashoffset="-60" transform="translate(-22 -20)" filter="url(#bun-blur1)" opacity=".75"/></g>
-    <g><use href="#bun-s5" stroke="#70390f" stroke-width="96"/><use href="#bun-s5" stroke="#d08c38" stroke-width="88"/><use href="#bun-s5" stroke="#eeb660" stroke-width="50" transform="translate(-8 -9)"/><use href="#bun-s5" stroke="#fff0c4" stroke-width="9" stroke-dasharray="35 22 25 400" stroke-dashoffset="-18" transform="translate(-20 -26)" filter="url(#bun-blur1)" opacity=".95"/></g>
-    <!-- the seams of cardamom butter: a thin dark line on the far side of each strand, broken so it reads as a fold -->
-    <g stroke="#4a2409" stroke-width="2.500" stroke-dasharray="90 28 40 18" opacity=".45">
-      <use href="#bun-s3" transform="translate(17 20)" stroke-dashoffset="12"/><use href="#bun-s5" transform="translate(15 19)"/><use href="#bun-s2" transform="translate(19 15)" stroke-dashoffset="40"/><use href="#bun-s1" transform="translate(12 22)" stroke-dashoffset="20"/><use href="#bun-s4" transform="translate(16 18)" stroke-dashoffset="60"/>
-    </g>
-  </g>
-  <!-- 6. one shade and one glow over the whole bun, masked to its silhouette: the strands become one object -->
+  <!-- 5. the rope, then the two pieces that lie over it. Each piece first throws a shadow on the rope under it. -->
+  <use href="#bun-strokes-rope"/>
+  <g clip-path="url(#bun-cut-end)"><g mask="url(#bun-mask)"><use href="#bun-end" fill="none" stroke="#2a0e02" stroke-width="60" stroke-linecap="round" opacity=".5" filter="url(#bun-tight)" transform="translate(5 7)"/></g><use href="#bun-strokes-end"/></g>
+  <g clip-path="url(#bun-cut-over)"><g mask="url(#bun-mask)"><use href="#bun-over" fill="none" stroke="#2a0e02" stroke-width="60" stroke-linecap="round" opacity=".5" filter="url(#bun-tight)" transform="translate(5 7)"/></g><use href="#bun-strokes-over"/></g>
+  <!-- the split in the belly, where the dough opened in the oven: pale crumb with a dark lip -->
+  <g fill="none" stroke-linecap="round"><path d="M272 409Q324 426 376 409" stroke="#5a2409" stroke-width="17"/><path d="M274 409Q324 425 374 409" stroke="#ecd2a0" stroke-width="12"/><path d="M280 406Q324 420 366 406" stroke="#fbeccb" stroke-width="3.500"/></g>
+  <!-- 6. one shade and one glow over the whole pretzel, masked to its silhouette: the rope becomes one object -->
   <rect x="100" y="90" width="460" height="440" fill="url(#bun-shade)" mask="url(#bun-mask)"/>
   <rect x="100" y="90" width="460" height="440" fill="url(#bun-glow)" mask="url(#bun-mask)"/>
 
-  <!-- 7. pearl sugar: clustered on the crown, sparse at the edge, a few fallen on the plate -->
+  <!-- 7. coarse salt: clustered on the lobes and the belly, sparse on the arms -->
   <g>
-    <use href="#bun-sugar" transform="translate(306 262) rotate(20) scale(1.9)"/><use href="#bun-sugar" transform="translate(332 250) rotate(-30) scale(2.2)"/><use href="#bun-sugar" transform="translate(352 270) rotate(50) scale(1.8)"/><use href="#bun-sugar" transform="translate(296 286) rotate(-10) scale(1.6)"/><use href="#bun-sugar" transform="translate(326 282) rotate(70) scale(1.5)"/><use href="#bun-sugar" transform="translate(366 292) rotate(12) scale(1.7)"/><use href="#bun-sugar" transform="translate(348 216) rotate(-40) scale(1.9)"/><use href="#bun-sugar" transform="translate(392 238) rotate(24) scale(2.0)"/><use href="#bun-sugar" transform="translate(284 224) rotate(-16) scale(1.7)"/><use href="#bun-sugar" transform="translate(246 262) rotate(34) scale(1.9)"/><use href="#bun-sugar" transform="translate(226 306) rotate(-24) scale(1.8)"/><use href="#bun-sugar" transform="translate(240 356) rotate(60) scale(1.6)"/><use href="#bun-sugar" transform="translate(422 324) rotate(-36) scale(1.9)"/><use href="#bun-sugar" transform="translate(404 370) rotate(18) scale(1.7)"/><use href="#bun-sugar" transform="translate(360 408) rotate(-50) scale(1.6)"/><use href="#bun-sugar" transform="translate(300 412) rotate(8) scale(1.9)"/><use href="#bun-sugar" transform="translate(262 394) rotate(-22) scale(1.5)"/><use href="#bun-sugar" transform="translate(418 272) rotate(40) scale(1.5)"/><use href="#bun-sugar" transform="translate(318 330) rotate(28) scale(1.6)"/><use href="#bun-sugar" transform="translate(380 340) rotate(-12) scale(1.4)"/>
-    <!-- cardamom specks on the crowns -->
-    <g fill="#3a1c06" opacity=".55"><circle cx="270" cy="250" r="1.600"/><circle cx="372" cy="226" r="1.400"/><circle cx="410" cy="300" r="1.600"/><circle cx="230" cy="330" r="1.300"/><circle cx="340" cy="300" r="1.500"/><circle cx="330" cy="398" r="1.400"/><circle cx="300" cy="238" r="1.200"/><circle cx="386" cy="372" r="1.500"/><circle cx="256" cy="372" r="1.300"/></g>
+    <use href="#bun-salt" transform="translate(236 218) rotate(20) scale(1.3)"/><use href="#bun-salt" transform="translate(214 236) rotate(-30) scale(1.1)"/><use href="#bun-salt" transform="translate(198 262) rotate(50) scale(1.4)"/><use href="#bun-salt" transform="translate(186 298) rotate(-10) scale(1.2)"/><use href="#bun-salt" transform="translate(200 332) rotate(70) scale(1.3)"/><use href="#bun-salt" transform="translate(214 366) rotate(12) scale(1.1)"/><use href="#bun-salt" transform="translate(244 392) rotate(-40) scale(1.3)"/><use href="#bun-salt" transform="translate(258 240) rotate(24) scale(1.0)"/>
+    <use href="#bun-salt" transform="translate(404 216) rotate(-16) scale(1.3)"/><use href="#bun-salt" transform="translate(432 230) rotate(34) scale(1.2)"/><use href="#bun-salt" transform="translate(452 262) rotate(-24) scale(1.4)"/><use href="#bun-salt" transform="translate(462 300) rotate(60) scale(1.1)"/><use href="#bun-salt" transform="translate(446 336) rotate(-36) scale(1.3)"/><use href="#bun-salt" transform="translate(430 370) rotate(18) scale(1.2)"/><use href="#bun-salt" transform="translate(402 396) rotate(-50) scale(1.1)"/><use href="#bun-salt" transform="translate(384 236) rotate(8) scale(1.0)"/>
+    <use href="#bun-salt" transform="translate(300 284) rotate(-22) scale(1.1)"/><use href="#bun-salt" transform="translate(346 290) rotate(40) scale(1.2)"/><use href="#bun-salt" transform="translate(322 316) rotate(28) scale(1.0)"/><use href="#bun-salt" transform="translate(296 428) rotate(-12) scale(1.1)"/><use href="#bun-salt" transform="translate(352 430) rotate(30) scale(1.2)"/><use href="#bun-salt" transform="translate(364 364) rotate(-28) scale(1.0)"/>
   </g>
   </g>
   <g>
-    <!-- fallen sugar and crumbs: the smallest scale, and proof that the bun sits on the plate -->
-    <use href="#bun-sugar" transform="translate(96 250) rotate(30) scale(1.5)"/><use href="#bun-sugar" transform="translate(560 440) rotate(-20) scale(1.3)"/><use href="#bun-sugar" transform="translate(150 500) rotate(64) scale(1.2)"/><use href="#bun-sugar" transform="translate(548 196) rotate(10) scale(1.1)"/>
+    <!-- fallen salt and crumbs: the smallest scale, and proof that the pretzel sits on the plate -->
+    <use href="#bun-salt" transform="translate(96 250) rotate(30) scale(1.2)"/><use href="#bun-salt" transform="translate(560 440) rotate(-20) scale(1.1)"/><use href="#bun-salt" transform="translate(150 500) rotate(64) scale(1.0)"/><use href="#bun-salt" transform="translate(548 196) rotate(10) scale(.9)"/><use href="#bun-salt" transform="translate(338 300) rotate(-34) scale(.9)"/>
     <use href="#bun-crumb" transform="translate(110 330)"/><use href="#bun-crumb" transform="translate(566 350) scale(1.3)"/><use href="#bun-crumb" transform="translate(230 530) scale(.9)"/><use href="#bun-crumb" transform="translate(520 500)"/><use href="#bun-crumb" transform="translate(120 420) scale(.8)"/><use href="#bun-crumb" transform="translate(574 270) scale(.9)"/><use href="#bun-crumb" transform="translate(440 536) scale(.7)"/>
   </g>
 
@@ -154,9 +152,8 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
   <g transform="rotate(-6 96 88)">
     <rect x="24" y="40" width="204" height="84" rx="4" fill="#3b2a14" opacity=".3" filter="url(#bun-tight)" transform="translate(4 6)"/>
     <rect x="24" y="40" width="204" height="84" rx="4" fill="#fbf6ea"/>
-    <text x="44" y="74" font-family="var(--font-display)" font-size="19" font-weight="600" fill="#2c2114" letter-spacing="-.3">Kardemummabulle</text>
-    <text x="44" y="98" font-family="var(--font-text)" font-size="12.500" fill="#7b6a52">Baked at six · €3.80</text>
-    
+    <text x="44" y="74" font-family="var(--font-display)" font-size="19" font-weight="600" fill="#2c2114" letter-spacing="-.3">Laugenbrezel</text>
+    <text x="44" y="98" font-family="var(--font-text)" font-size="12.500" fill="#7b6a52">Out of the oven at four · €2.90</text>
   </g>
 </svg>
       </div>
@@ -166,14 +163,15 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
   <section class="moves" aria-label="The moves that made the difference">
     <h3>The moves that made the difference</h3>
     <ol>
-<li><b>Silhouette first</b> The bun is built from what it is made of: five strands of dough, each one path. Drawing them back to front makes the knot; the outline comes from the construction, not from a circle.</li>
-<li><b>Gradient along the form</b> Each strand is the same path stroked four times: 98 px crust, 90 px base, a 50 px lit crown shifted toward the light, a 9 px broken gloss. Tone follows the strand, never the bounding box.</li>
-<li><b>One light, three tones</b> Light from the upper left. One radial shade and one glow, masked to the bun's silhouette, turn five strands into one lit object.</li>
-<li><b>Highlight, core, contact</b> A tight 50% shadow and a wide 28% one under the bun, the same pair under the plate, all thrown to the lower right.</li>
-<li><b>Detail at three scales</b> Large: plate and bun. Medium: strands, napkin, card. Small: twenty sugar lumps with their own shade and shadow, crumbs, the seams of filling.</li>
-<li><b>Crop by the frame</b> The plate is 592 px across in a 640 px frame and leaves it on two sides; the napkin leaves it on a third. The bun is the largest thing in the picture.</li>
+<li><b>Silhouette first</b> The pretzel is built from what it is made of: one rope of dough, one path. Two pieces of the same path are drawn again on top, so one arm crosses the other and both ends lie on the belly; the outline comes from the construction, not from a ring.</li>
+<li><b>Gradient along the form</b> The rope is the same path stroked four times: 60 px crust, 54 px base, a 30 px lit crown shifted toward the light, a 5 px broken gloss. Tone follows the rope, never the bounding box.</li>
+<li><b>One light, three tones</b> Light from the upper left. One radial shade and one glow, masked to the pretzel's silhouette, turn the rope and its two overlaps into one lit object.</li>
+<li><b>Highlight, core, contact</b> A tight 50% shadow and a wide 26% one under the pretzel, the same pair under the plate, and a tight one where an arm lies on the rope, all thrown to the lower right.</li>
+<li><b>Detail at three scales</b> Large: plate and pretzel. Medium: the arms, the split in the belly, napkin, card. Small: twenty-two grains of salt with their own shade and shadow, and crumbs.</li>
+<li><b>Crop by the frame</b> The plate is 592 px across in a 640 px frame and leaves it on two sides; the napkin leaves it on a third. The pretzel is the largest thing in the picture.</li>
     </ol>
   </section>
+
 </article>
 </main>
 </body>
