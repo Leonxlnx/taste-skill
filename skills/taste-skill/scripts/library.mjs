@@ -231,10 +231,10 @@ export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recen
   // lively or loud one; no WebGL or cursor move off tech and gaming pages
   const moves = [];
   const quiet = temper === 'quiet';
-  const WILD = /rotat|tilt|skew|blur|scale 0\.[0-6]|bounce|elastic|back\.out|scramble|glitch/i;
+  const WILD = /rotat|tilt|skew|blur|scale 0\.[0-6]|bounce|elastic|back\.out|scramble|glitch|\d+ degrees/i;
   const DECOR = /cut-?outs?|icons?|decor|stickers?|doodles?|3d|particles?|blobs?|characters?|mascot|cursor|pointer/i;
-  // (the name and what count too: a scramble decode says so only there)
-  const plain = p => !quiet || (!WILD.test((p.blueprint?.at1440 || '') + ' ' + p.id + ' ' + (p.name || '') + ' ' + (p.what || '')) && !DECOR.test(p.what || ''));
+  // (the id, name and what count too: a scramble decode or a 3D card turn says so only there)
+  const plain = p => !quiet || (!WILD.test((p.blueprint?.at1440 || '') + ' ' + p.id + ' ' + (p.name || '') + ' ' + (p.what || '')) && !DECOR.test(p.id + ' ' + (p.what || '')));
   const pickMove = filter => {
     const pool = [];
     for (const p of L.patterns.motion) {
