@@ -30,7 +30,10 @@
   to both checkers as they are.
   The checks, one at a time, each in its own headless Chrome with its own temp profile:
     consistency.mjs --quick --widths 1440,390 --json   (with the marker's --page kind, --category, --primary, --root;
-                                                        it walks the page at 320x640 too: overflow, collide, tap-size)
+                                                        it walks the page at 320x640 too: overflow, collide, tap-size;
+                                                        and in tabs of their own the owner's rules, scripts/rule-checks.mjs:
+                                                        heading-lines at 1440, 1024, 768 and 390, too-much-text,
+                                                        cramped at 1440 and 390, picture-mix, motion-missing, each FAIL)
     assets/layout/check.mjs --sizes 1440x900,390x844 --json   (the layout rules, then the finish checks of
         layout-check.js lyFinish: empty-band, blank-screen, placeholder, moment-target, moment-hidden, entrance-heavy,
         reveal-heavy, hover-shift, and console-error for every error or failed file on load; its WARNs (empty-band 15-25%,

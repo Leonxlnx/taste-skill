@@ -41,6 +41,8 @@ jobs:
         run: node tests/round-8.mjs --no-browser
       - name: What the round-9 builders ran into (dealer, checks; no browser)
         run: node tests/round-9.mjs --no-browser
+      - name: The owner's rules (heading words, word budgets, motion checks relaxed to the contract; no browser)
+        run: node tests/round-10.mjs --no-browser
       - name: The photo search for an interior studio asks for rooms (no network)
         run: node tests/photos-search.mjs
       - name: Scripts parse
