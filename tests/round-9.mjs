@@ -269,15 +269,15 @@ if (want('close-row')) {
   const fika = closeRun('the box of six buns with its price', ['--has', 'photo', '--action', 'order'], 'fika');
   assert.equal(fika.p.close, 'close-split', 'an order page whose close row shows the box: a close with a picture slot');
   const sixth = fika.out.match(/^  section 6 .*$/m)[0];
-  assert.match(sixth, /the close, close-split: the subject in its picture slot · pair bun$/, sixth);
+  assert.match(sixth, /the close, close-split: the subject in its picture slot · pair photo-product$/, sixth);
   assert.doesNotMatch(sixth, /pricing/, 'no layout pair on the close row');
-  assert.deepEqual(fika.p.pairs.sections[5], ['bun']);
+  assert.deepEqual(fika.p.pairs.sections[5], ['photo-product']);   // a photographic page: the photograph twin, never the drawn bun
   assert.match(fika.out, /^  close        close-split: a tinted panel .*section 6 is this close \(dealt for the close row: close-type has no picture/m);
   assert.match(fika.out, /^  order .*delivery and return terms at the close as its facts$/m);
-  // a photograph the page does not have yet: the close row names the drawn stand-in's pair
+  // a photograph the page does not have yet: still a photographic page, so no drawn stand-in, the photograph pair
   const stand = closeRun('a photograph of the box of buns', ['--has', 'logo', '--action', 'order'], 'stand');
   assert.equal(stand.p.close, 'close-split');
-  assert.deepEqual(stand.p.pairs.sections[5], ['photo-stand-in', 'bun'], JSON.stringify(stand.p.pairs.sections[5]));
+  assert.deepEqual(stand.p.pairs.sections[5], ['photo-product'], JSON.stringify(stand.p.pairs.sections[5]));
   for (let i = 0; i < 6; i++) {
     const shown = closeRun('the box of six buns with its price', ['--has', 'photo,pictures:3', '--action', 'visit'], 'shown-' + i);
     assert.ok(['close-split', 'close-photo'].includes(shown.p.close), 'a close row with a subject: ' + shown.p.close);

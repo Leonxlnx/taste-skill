@@ -1110,18 +1110,29 @@ if (cmd === 'deal') {
   // the closest finished pair in assets/craft/pairs for each visual the plan names (references/craft.md): the builder
   // opens it before drawing and sets its own crops beside it in the polish rounds
   const dark = !!(palette.bg && color.isDark(palette.bg));
-  const heroPair = page === 'gaming' ? (assets.has('art') ? null : 'game-hero')
+  const heroPairRaw = page === 'gaming' ? (assets.has('art') ? null : 'game-hero')
     : physical ? (assets.has('photo') ? 'callout' : 'camera')
     : hero.window || variant === 'wide' || (['software', 'tech'].includes(page) && assets.has('ui')) ? (dark ? 'dark-hero' : 'product-window')
     : ['statement', 'word', 'centred', 'editorial'].includes(hero.id) && !picture ? 'type-hero'
     : ['photo', 'film', 'place', 'collage', 'triptych', 'split', 'product'].includes(hero.id) && !assets.has('photo') && !assets.has('film') ? (page === 'place' ? 'shop-front' : 'photo-stand-in')
     : null;
-  const viewPairs = physical ? ['camera', 'callout'] : page === 'gaming' ? ['game-hero']
+  const viewPairsRaw = physical ? ['camera', 'callout'] : page === 'gaming' ? ['game-hero']
     : ['product-window', ...(/\b(app|phone|mobile|ios|android)\b/i.test(briefWords) || page === 'software' && trade === 'app' ? ['phone-app'] : [])];
   // the close row's pairs: only a drawing guide for the picture in a close that has one, never a layout of its own
   // (pricing, quote, proof, features, a split section): the close's recipe is the layout
   const LAYOUT_PAIRS = ['pricing', 'quote', 'proof-row', 'feature-grid', 'icons', 'section', 'type-hero', 'data-picture'];
-  const sectionPairs = shows ? shows.map((subject, i) => i === closeRow ? (closeShows && ['close-split', 'close-photo'].includes(close) ? drawPairs(subject, assets, LAYOUT_PAIRS) : []) : pairsFor(subject, rhythm.families[i], assets)) : null;
+  const sectionPairsRaw = shows ? shows.map((subject, i) => i === closeRow ? (closeShows && ['close-split', 'close-photo'].includes(close) ? drawPairs(subject, assets, LAYOUT_PAIRS) : []) : pairsFor(subject, rhythm.families[i], assets)) : null;
+  // one picture language a page: a drawn pair only on a drawn page (gaming, a mascot, supplied art or an illustrated
+  // brand); a photographic page takes its photograph twin or none, and keeps the product window, the device in HTML,
+  // the chart, the type-led and the layout pairs
+  const drawnPage = page === 'gaming' || !!sub.mascot || assets.has('art') || /\b(?:illustrat\w*|hand[- ]drawn|drawn|cartoon|comic)\b/i.test(briefWords);
+  const DRAWN_PAIRS = new Set(['bun', 'callout', 'camera', 'floor-plan', 'game-hero', 'iso-object', 'mascot', 'quay', 'route-map', 'shop-front', 'photo-stand-in', 'feature-grid']);
+  const PHOTO_TWIN = { camera: 'photo-product', callout: 'photo-product', bun: 'photo-product', 'shop-front': 'photo-hero', quay: 'photo-hero' };
+  const pairOk = id => !id || drawnPage || !DRAWN_PAIRS.has(id) ? id : PHOTO_TWIN[id] || null;
+  const pairList = list => [...new Set(list.map(pairOk).filter(Boolean))];
+  const heroPair = pairOk(heroPairRaw);
+  const viewPairs = pairList(viewPairsRaw);
+  const sectionPairs = sectionPairsRaw ? sectionPairsRaw.map(pairList) : null;
   const CLOSE_RECIPE = {
     'close-type': 'the h2 large, one line and the button at its own width, the terms in .terms beside it; no picture (starter.html: the default closing__cta close--type)',
     'close-word': 'the h2 and the button on one row, then the name across the .wrap; no picture (starter.html: template close-word)',
