@@ -710,13 +710,17 @@ function groundsFor(pattern, n) {
   }
   return { pattern, bySection };
 }
-function groundLine({ bySection }) {
+// the ground a footer type stands on of its own (system.css footer types): it counts toward a quiet page's two
+const FOOTER_GROUND = { 'footer-dark': 'ground-inverse', 'footer-statement': 'ground-lit' };
+function groundLine({ bySection }, footer) {
   const names = [...new Set(bySection)].map(g => g === 'ground-surface' ? 'tint' : g === 'ground-inverse' ? 'dark' : g === 'ground-brand' ? 'brand' : 'page');
+  const fg = FOOTER_GROUND[footer], fname = fg === 'ground-inverse' ? 'dark' : 'lit';
+  const foot = !fg ? '' : ' The ' + footer + ' stands on the ' + fname + ' ground' + (bySection.includes(fg) ? ', one of these.' : names.length === 1 ? ': the page\'s second ground, so no section takes a ground of its own.' : '.');
   // the order is dealt before the builder's section rows are built, so it is a suggestion (r9 Tern: the builder gave
   // the signature section the tint the deal had put on the price row); the count and the kinds are the deal
-  if (names.length === 1) return '1 ground (' + names[0] + '): every section on it.';
+  if (names.length === 1) return '1 ground (' + names[0] + '): every section on it.' + foot;
   return names.length + ' grounds (' + names.join(', ') + '). Keep the count and the kinds; the order is a suggestion dealt before your section rows: ' + bySection.join(', ') +
-    '. Move a ' + names.filter(n => n !== 'page').join(' or ') + ' ground to the section whose content wants it (the signature, a drawn object on its own ground), never onto the hero.';
+    '. Move a ' + names.filter(n => n !== 'page').join(' or ') + ' ground to the section whose content wants it (the signature, a drawn object on its own ground), never onto the hero.' + foot;
 }
 function dealIdeas(h, carry) {
   const recent = (h.ideas || []).slice(-8);
@@ -770,6 +774,17 @@ function dealLayout(h) {
       bySection.fill('ground-surface', Math.floor(sections / 2));
     }
     out.grounds = {pattern, bySection};
+    // a quiet page stands on two grounds at most, the footer's own ground counted (footer-dark is the dark ground,
+    // footer-statement the lit one): a footer that would add a third gives way to one of the kind's footers that adds
+    // none; with none left the sections keep to the page ground (r10 Harborline: a footer type asked for a third ground)
+    const kinds = new Set(bySection), fg = FOOTER_GROUND[out.footer];
+    if (fg && !kinds.has(fg) && kinds.size >= 2) {
+      const alt = get('footer').split('|').filter(f => !FOOTER_GROUND[f] || kinds.has(FOOTER_GROUND[f]));
+      if (alt.length) {
+        out.footer = alt[Math.floor(Math.random() * alt.length)];
+        L[`${k}:footer`][L[`${k}:footer`].length - 1] = out.footer;
+      } else out.grounds = { pattern: 'one', bySection: Array(sections).fill('page') };
+    }
   }
   const densities = techPage ? 'compact|regular|compact|regular|open' : page === 'product' ? 'open|regular|compact' : 'open|regular|open|regular|compact';
   out.density = pick(`${k}:density`, densities);
@@ -806,7 +821,7 @@ function dealLayout(h) {
   if (cmd === 'plan') return out;
   console.log(`\nLAYOUT for ${k} (build the frame as dealt, choose section forms from the content):`);
   console.log(`  nav ${out.nav} · footer ${out.footer} · close ${out.close} · buttons ${out.buttons} · mark ${out.mark}`);
-  console.log('  grounds: ' + groundLine(out.grounds));
+  console.log('  grounds: ' + groundLine(out.grounds, out.footer));
   if (lines.length) {
     console.log('  compositions (markup: sections-library.md, Compositions; use only the sections the page has):');
     for (const l of lines) console.log('    ' + l);
@@ -1073,10 +1088,12 @@ if (cmd === 'deal') {
   const libContent = { pictures: ['photo', 'archive', 'setting', 'product', 'film', 'art'].some(a => assets.has(a)) || [...assets].some(a => /^(?:pictures|photos):\d+$/.test(a)) || carry.has('photos') || page === 'gaming',
     ui: assets.has('ui'), logos: [...assets].some(a => /^logos(?::\d+)?$/.test(a)),
     steps: carry.has('steps'), list: carry.has('list'), figures: carry.has('figures'), words: carry.has('words') };
-  const library = keep?.patterns || dealLibrary({ kind: page, rows: contentRows, content: libContent, temper, rand: rng(seed + ':library'), recent: (h.patterns || []).slice(-24), manifest: kitSections });
-  if (!keep) h.patterns = [...(h.patterns || []), ...library.sections.map(s => s.id), ...library.heroes.map(x => x.id)].slice(-40);
   // a chapters or two-part-promise page changes ground only where a chapter or half begins (the dealt pattern stays in the history)
   if ((!keep || newStory) && expressive && ['chapters', 'two-part-promise'].includes(story.id)) layout.grounds = chapterGrounds(story.id, sections);
+  // a colour turn turns a section to the page's second ground: a page whose sections stand on one ground is dealt none
+  const secondGround = new Set(layout.grounds?.bySection || ['page']).size > 1;
+  const library = keep?.patterns || dealLibrary({ kind: page, rows: contentRows, content: libContent, temper, rand: rng(seed + ':library'), recent: (h.patterns || []).slice(-24), manifest: kitSections, secondGround });
+  if (!keep) h.patterns = [...(h.patterns || []), ...library.sections.map(s => s.id), ...library.heroes.map(x => x.id)].slice(-40);
   const sub = {};
   if (page === 'gaming' && !assets.has('art')) sub.illustrate = "draw the game's own world";
   if (['product', 'tech'].includes(page) && !assets.has('photo')) sub.illustrate = 'show the product itself in a built picture';
@@ -1235,7 +1252,7 @@ if (cmd === 'deal') {
   // the class the checks read (footer--visit, --dark, --statement; footer-columns is the plain footer) (r8: not said)
   line('footer', plan.footer + (plan.footer === 'footer-columns' ? ' (<footer class="footer">)' : ' (<footer class="footer ' + plan.footer.replace('footer-', 'footer--') + '">)') + (footerWordmark ? ' with data-wordmark="large"' : '') + ': group supplied product parts, page sections, company routes and legal links by task. Set the name, links and supplied legal line in a row for sparse destinations. A column heading needs at least three links. Put a statement or gradient ground on the closing section, leaving the links on their own ground.');
   line('buttons', 'data-buttons="' + plan.buttons + '" on <html>' + (expressive ? ' (an expressive family, expressive.css; name its source, else take solid)' : '') + (plan.buttons === 'arrow' ? ' (keep the main button text-only)' : '') + ' · mark data-mark="' + plan.mark + '" (or the client\'s logo)');
-  line('grounds', groundLine(plan.grounds) + (plan.grounds?.lit ? ' Use data-ground="' + plan.grounds.lit + '" on <html>.' : ''));
+  line('grounds', groundLine(plan.grounds, plan.footer) + (plan.grounds?.lit ? ' Use data-ground="' + plan.grounds.lit + '" on <html>.' : ''));
   line('density', 'data-density="' + plan.density + '" on <html>');
   line('align', plan.align + (plan.align === 'left' ? '' : gradient?.slot === 'close' ? ': use .section-head--center on proof only' : ': use .section-head--center on those headings') + '. Keep headings left on bands with a left text zone. A dealt pattern\'s own heading alignment wins inside its section (its pattern line says so).');
   line('pictures', plan.pictures + ': set data-pictures="' + (plan.pictures === 'square' ? 'square' : 'soft') + '" on <html>' + (plan.pictures.includes('mask') ? ' and data-picture-mask on one inset picture frame' : ''));
@@ -1268,7 +1285,9 @@ if (cmd === 'deal') {
     : plan.align !== 'left' ? 'heading on the left: this pattern\'s own alignment wins inside its section, whatever the align line says.' : '';
   library.sections.forEach((s, i) => { line('pattern ' + (i + 1), s.id + ' on ' + s.row + ': ' + s.why); if (alignNote(s)) console.log(pad + alignNote(s)); blue(s.id, s.kit); });
   library.heroes.forEach((x, i) => { console.log('  hero option ' + (i + 1) + '  ' + x.id + ' (' + formName(x.form) + '): an alternative to the dealt hero when the content suits it better (then data-pattern="' + x.id + '" on the hero)'); blue(x.id, x.kit); });
-  library.motion.forEach((m, i) => { line('move ' + (i + 1), m.id + ' (' + m.kind + ') on ' + m.on); blue(m.id); });
+  const groundName = g => ({ 'ground-surface': 'tint', 'ground-inverse': 'dark', 'ground-brand': 'brand' })[g] || g;
+  const turnTo = [...new Set(plan.grounds?.bySection || [])].filter(g => g !== 'page').map(groundName);
+  library.motion.forEach((m, i) => { line('move ' + (i + 1), m.id + ' (' + m.kind + ') on ' + m.on + (m.kind === 'colour-turn' ? ': it turns that section to the dealt ' + (turnTo.join(' or ') || 'second') + ' ground (put that ground there), never a colour of its own' : '')); blue(m.id); });
   if (library.motion.length || library.sections.length) line('timing', 'the milliseconds and eases above are what the studied sites did; build every reveal and move with the kit timing: 600 to 900ms on cubic-bezier(.16,1,.3,1), 60 to 90ms apart, 16 to 32px of travel, never a bounce; headings rise by line from a mask (references/motion.md)');
   motion.picks.forEach((m, i) => {
     const place = motion.rides[m.id] ? rideLine(motion.rides[m.id]) : m.fits.includes('closing') ? 'at the close' : 'in a content section';

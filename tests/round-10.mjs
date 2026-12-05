@@ -178,6 +178,34 @@ if (want('lit')) {
   ok('the lit ground is dealt once, kept in plan.json and printed the same on every print and after --story');
 }
 
+if (want('grounds')) {
+  // a quiet page stands on two grounds at most with the footer's own counted (r10 Harborline: a footer type asked for a
+  // third), and a colour turn only where the sections have a second ground (r10 Studio Vale: one ground and a colour turn)
+  const FOOT = { 'footer-dark': 'ground-inverse', 'footer-statement': 'ground-lit' };
+  const dir = fs.mkdtempSync(path.join(TMP, 'grounds-'));
+  let footers = 0, turns = 0;
+  for (const kind of ['software', 'service', 'product', 'tech']) for (let i = 0; i < 12; i++) {
+    const { p, out } = planRun(['--page', kind, '--sections', String(7 + (i % 3)), '--seed', 'grounds-' + kind + '-' + i, '--no-record', '--redeal'], dir);
+    assert.equal(p.temper, 'quiet');
+    const all = new Set([...p.grounds.bySection, ...(FOOT[p.footer] ? [FOOT[p.footer]] : [])]);
+    assert.ok(all.size <= 2, `${kind}/${i}: ${[...all].join(', ')} with ${p.footer}: three grounds on a quiet page`);
+    if (FOOT[p.footer]) { footers++; assert.match(out, new RegExp(`^  grounds +.*The ${p.footer} stands on the (dark|lit) ground`, 'm')); }
+    for (const m of p.patterns.motion.filter((x) => x.kind === 'colour-turn')) {
+      turns++;
+      assert.ok(new Set(p.grounds.bySection).size > 1, `${kind}/${i}: a colour turn on a page whose sections stand on one ground`);
+      assert.match(out, new RegExp(`^  move \\d +${m.id} \\(colour-turn\\) on .*: it turns that section to the dealt (tint|dark|brand)`, 'm'));
+    }
+  }
+  assert.ok(footers > 0, 'no footer with a ground of its own in 48 deals');
+  const { dealLibrary } = await import('file:///' + path.join(SKILL, 'scripts/library.mjs').split(path.sep).join('/'));
+  const { rng } = await import('file:///' + path.join(SKILL, 'scripts/moments.mjs').split(path.sep).join('/'));
+  const rows = [{ id: '#belief', family: 'editorial-statement', shows: 'what the studio believes' }, { id: '#close', family: 'closing-action', shows: 'nothing' }];
+  const kinds = (second) => Array.from({ length: 20 }, (_, i) => dealLibrary({ kind: 'service', rows, content: {}, rand: rng('turn-' + i), secondGround: second }).motion.map((m) => m.kind)).flat();
+  assert.ok(kinds(true).includes('colour-turn'), 'a statement row on two grounds is never dealt a colour turn');
+  assert.ok(!kinds(false).includes('colour-turn'), 'a page on one ground was dealt a colour turn');
+  ok(`a quiet page keeps two grounds with its footer (${footers} footers with a ground of their own in 48 deals); a colour turn only on two section grounds (${turns} dealt)`);
+}
+
 if (!browser) { console.log('(--no-browser: the browser checks were not run)'); process.exit(0); }
 
 // ---------------------------------------------------------------- the browser checks, both ways

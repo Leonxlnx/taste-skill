@@ -139,7 +139,9 @@ const materialOk = (p, content) => !PHOTOISH.test(p.id + ' ' + p.name) || conten
 
 // rows: [{ id, text, family, shows }] after the hero; content: { pictures, ui, logos, steps, list, figures, words } of the
 // page; rand: a seeded generator; recent: ids dealt to this folder lately; manifest: assets/sections/manifest.json
-export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recent = [], manifest = [] }) {
+// secondGround: the page's sections stand on two grounds; a colour turn turns a section to that second ground, so a page
+// on one ground is dealt none (r10 Studio Vale: one ground and a colour turn that needed a second)
+export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recent = [], manifest = [], secondGround = true }) {
   const L = loadLibrary();
   const draw = (list, k) => { const top = list.filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, k); let t = rand() * top.reduce((n, x) => n + x[1], 0); for (const x of top) if ((t -= x[1]) <= 0) return x[0]; return top[top.length - 1]?.[0] || null; };
   const kitForm = m => m.form || KIT_FORMS[m.id] || L.byId.get(m.id)?.form || null;
@@ -214,7 +216,7 @@ export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recen
     if (moves.length - 1 >= want) break;
     if (usedRows.has(at.id)) continue;
     for (const k of MOVE_BY_FORM[at.form] || []) {
-      if (used.has(k)) continue;
+      if (used.has(k) || (k === 'colour-turn' && !secondGround)) continue;
       const p = pickMove(m => m.kind === k && m.scroll && plain(m));
       if (!p) continue;
       used.add(k); usedRows.add(at.id);
@@ -225,7 +227,7 @@ export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recen
   // too few fitting rows: a colour turn or a gentle parallax on a row that has none yet
   for (const k of ['colour-turn', 'media-scale', 'parallax', 'scroll-scrub']) {
     if (moves.length - 1 >= want) break;
-    if (used.has(k) || (['parallax', 'media-scale'].includes(k) && !content.pictures && !content.ui)) continue;
+    if (used.has(k) || (k === 'colour-turn' && !secondGround) || (['parallax', 'media-scale'].includes(k) && !content.pictures && !content.ui)) continue;
     const at = places.find(r => !usedRows.has(r.id)) || places[0];
     const p = pickMove(m => m.kind === k && m.scroll && plain(m));
     if (!p) continue;
