@@ -136,6 +136,13 @@ function kitFits(m, kind, content) {
 const formName = f => f.replace(/-/g, ' ');
 const PHOTOISH = /photo|video|film|footage|portrait|picture|image/i;
 const materialOk = (p, content) => !PHOTOISH.test(p.id + ' ' + p.name) || content.pictures;
+// a pattern whose look turns things (a tilt, a fan, a turning disc, a tumble: its recipe says "dealt on lively and loud pages
+// only") is never dealt on a quiet page, where nothing turns (SKILL.md, Never; r10 Harborline: "alternating tilt")
+const livelyOnly = p => /dealt on lively and loud pages only/.test(p.recipe || '');
+// a move a page never takes, whatever its temper: a bounce or an overshoot, or a scroll run past four screens (a pin holds one
+// screen a step at most, references/motion.md; r10 Harborline: a berth scrub over 7200px of scroll)
+const MAX_SCROLL = 3600;
+const neverMove = p => /bounce|elastic|back\.out|overshoot/i.test((p.blueprint?.at1440 || '') + ' ' + (p.motion || '')) || (p.blueprint?.numbers?.scrollPx || 0) > MAX_SCROLL;
 
 // rows: [{ id, text, family, shows }] after the hero; content: { pictures, ui, logos, steps, list, figures, words } of the
 // page; rand: a seeded generator; recent: ids dealt to this folder lately; manifest: assets/sections/manifest.json
@@ -152,19 +159,30 @@ export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recen
     if (sections.length >= 6) break;
     const forms = rowForms(row, content);
     if (!forms.length) continue;
+    const about = (String(row.family || '') + ' ' + String(row.shows || '') + ' ' + String(row.text || '')).toLowerCase().replace(/-/g, ' ');
     let dealt = null;
-    // form by form, the best first: a finished kit section of that form, else a library pattern of it
+    // a finished kit section of any of the row's forms wins, the best form first (r10: 3 of 10 builders started from one)
     for (const f of forms) {
       const fit = kits.filter(m => !m.id.startsWith('hero-') && kitForm(m) === f && !taken.has(m.id));
       if (fit.length) { const m = draw(fit.map(x => [x, recent.includes(x.id) ? 0.3 : 1]), fit.length); dealt = { id: m.id, form: f, kit: m.file || ('assets/sections/' + m.id + '.html'), why: 'a finished kit section for ' + formName(f) + (m.summary ? ': ' + short(m.summary, 14) : '') }; break; }
+    }
+    // else a library pattern of the row's first two forms that have one, the second at half weight, so a row is not
+    // always the same form; a pattern whose name gives it a subject only on a row about that subject
+    if (!dealt) {
       const pool = [];
-      for (const p of L.patterns.sections) {
-        if (!p.deal || taken.has(p.id) || p.form !== f || !materialOk(p, content)) continue;
-        const aff = affinity(p, kind); if (!aff) continue;
-        pool.push([p, aff * (1 + Math.log2(1 + (p.sites || 1)) / 3) * (recent.includes(p.id) ? 0.25 : 1)]);
+      let found = 0;
+      for (const f of forms) {
+        if (found >= 2) break;
+        const before = pool.length;
+        for (const p of L.patterns.sections) {
+          if (!p.deal || taken.has(p.id) || p.form !== f || !materialOk(p, content) || (temper === 'quiet' && livelyOnly(p))) continue;
+          const aff = affinity(p, kind); if (!aff) continue;
+          pool.push([p, aff * (1 + Math.log2(1 + (p.sites || 1)) / 3) * (recent.includes(p.id) ? 0.25 : 1) * (found ? 0.5 : 1)]);
+        }
+        if (pool.length > before) found++;
       }
-      const p = draw(pool, 6);
-      if (p) { dealt = { id: p.id, form: p.form, kit: null, why: formName(p.form) + ' for ' + (row.shows ? '"' + short(row.shows, 10) + '"' : 'this row') + ' (seen on ' + p.sites + ' sites, ' + p.companySites + ' of them companies)' }; break; }
+      const p = draw(pool, 8);
+      if (p) dealt = { id: p.id, form: p.form, kit: null, why: formName(p.form) + ' for ' + (row.shows ? '"' + short(row.shows, 10) + '"' : 'this row') + ' (seen on ' + p.sites + ' sites, ' + p.companySites + ' of them companies)' };
     }
     if (!dealt) continue;
     taken.add(dealt.id);
@@ -178,7 +196,7 @@ export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recen
   while (heroes.length < 2) {
     const pool = [];
     for (const p of L.patterns.heroes) {
-      if (!p.deal || heroes.some(h => h.id === p.id) || !heroForms.includes(p.form) || !materialOk(p, content) || (PHOTO_FORMS.has(p.form) && !content.pictures && !content.ui) || (UI_FORMS.has(p.form) && !content.ui)) continue;
+      if (!p.deal || heroes.some(h => h.id === p.id) || !heroForms.includes(p.form) || !materialOk(p, content) || (temper === 'quiet' && livelyOnly(p)) || (PHOTO_FORMS.has(p.form) && !content.pictures && !content.ui) || (UI_FORMS.has(p.form) && !content.ui)) continue;
       const aff = affinity(p, kind) || 0.3 * (kindOk(p, kind) ? 1 : 0); if (!aff) continue;
       pool.push([p, aff * (1 + Math.log2(1 + (p.sites || 1)) / 3) * (heroForms.indexOf(p.form) === 0 ? 1.5 : 1) * (recent.includes(p.id) ? 0.25 : 1)]);
     }
@@ -197,7 +215,7 @@ export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recen
   const pickMove = filter => {
     const pool = [];
     for (const p of L.patterns.motion) {
-      if (moves.some(m => m.id === p.id) || !filter(p) || !kindOk(p, kind) || ['cursor', 'webgl-scene', 'shader-background', 'physics', 'preloader', 'page-transition'].includes(p.kind)) continue;
+      if (moves.some(m => m.id === p.id) || !filter(p) || !kindOk(p, kind) || neverMove(p) || ['cursor', 'webgl-scene', 'shader-background', 'physics', 'preloader', 'page-transition'].includes(p.kind)) continue;
       pool.push([p, (affinity(p, kind) || 0.3) * (1 + Math.log2(1 + (p.sites || 1)) / 2) * (recent.includes(p.id) ? 0.3 : 1)]);
     }
     return draw(pool, 6);
@@ -252,6 +270,8 @@ export function patternLines(id, { recipe = true } = {}) {
     '390: ' + (b.at390 || p.phone || ''),
     ...(p.motion && p.family !== 'motion' ? ['motion: ' + p.motion] : []),
     ...(p.leaveOut ? ['leave out (house rules): ' + p.leaveOut.join(', ')] : []),
+    // the studied site's scroll length is not the house's: a pin holds one screen a step at most (references/motion.md)
+    ...(p.family === 'motion' && /\bpinned\b/.test(b.at1440 || '') ? ['house rule: hold the pin one screen of scroll a step at most, whatever the studied site ran'] : []),
     seen,
   ];
 }

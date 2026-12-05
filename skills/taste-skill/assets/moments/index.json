@@ -1,6 +1,6 @@
 {
  "version": 3,
- "generated": "2026-11-25T22:47:25.225Z",
+ "generated": "2026-12-05T07:15:03.185Z",
  "count": 18,
  "dealt": 6,
  "kinds": {
@@ -1264,13 +1264,13 @@
     "playful"
    ],
    "intensity": "quiet",
-   "look": "A complete statement stands in readable muted ink. Words take full ink in reading order as the heading crosses the middle of the screen.",
+   "look": "A complete statement paragraph stands in readable muted ink. Words take full ink in reading order as it crosses the middle of the screen.",
    "reduced": "The statement in ink.",
-   "phone": "The full heading stays in flow with the same change of ink. Reduced motion holds the final colour.",
+   "phone": "The full paragraph stays in flow with the same change of ink. Reduced motion holds the final colour.",
    "maxPerPage": 1,
    "weight": 1,
    "needs": {
-    "words": "One existing statement of 12 to 40 words on a heading.",
+    "words": "One existing statement of 12 to 40 words in a lead or statement paragraph (.mo-wh__text on a <p>), never on an h2: an h2 holds 8 words at most.",
     "carry": [
      "words"
     ]
@@ -1280,7 +1280,7 @@
      12,
      40
     ],
-    "sel": "h2, .mo-wh__text"
+    "sel": ".mo-wh__text, p"
    },
    "avoidWith": [
     "giant-type-pass"

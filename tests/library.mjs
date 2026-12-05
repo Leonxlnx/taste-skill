@@ -239,4 +239,35 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
   for (const p of families.heroes.filter((x) => x.deal && ['hero-product', 'hero-split'].includes(x.form))) assert.match(p.recipe, /880 × 480px/, p.id + ': its recipe does not hold the window to 880 x 480');
   ok(`a built hero option is the page's hero for deal-drift; ${splits} split or collage heroes with a product window all run the window across (880 x 480)`);
 }
+// the dealable recipes and moves keep the house rules (r10: "alternating tilt" on a quiet page, a berth scrub over 7200px,
+// word-highlight on a 12-40 word h2): no h2 over 8 words, one screen a pinned step, no tag, badge or outline in a name, nothing
+// that turns on a quiet page, no move past four screens or with a bounce
+{
+  const recipes = [...families.sections, ...families.heroes].filter((p) => p.deal);
+  for (const p of recipes) {
+    for (const m of p.recipe.matchAll(/(\d+) to (\d+) words as the h2/g)) assert.ok(Number(m[2]) <= 8, p.id + ': an h2 of ' + m[0]);
+    if (/\bpinned\b/.test(p.recipe) && p.form === 'steps') assert.match(p.recipe, /one screen of scroll a step at most/, p.id + ': a pinned step recipe without its screen');
+    const name = p.recipe.split('. ')[0].replace(/\([^)]*\)/g, '');
+    assert.ok(!/\b(?:tag|badges?|outlined|label|cycling|loop|typed|headline-less|tilt(?:ed)?|rotating|tumble)\b/i.test(name), p.id + ': its recipe name asks for ' + name);
+    if (/tilt|rotat|tumble|fans?-|sticker/.test(p.id)) assert.match(p.recipe, /dealt on lively and loud pages only/, p.id + ': a turning pattern dealable on a quiet page');
+  }
+  const LONG = (p) => (p.blueprint?.numbers?.scrollPx || 0) > 3600 || /bounce|elastic|back\.out|overshoot/i.test((p.blueprint?.at1440 || '') + ' ' + (p.motion || ''));
+  const quietRows = (kind) => ROWS[kind].map((t, j) => ({ id: 'r' + j, text: t, family: t.split(' |')[0], shows: t.split('shows ')[1] }));
+  let lively = 0;
+  for (const kind of ['place', 'software', 'service', 'product', 'tech', 'gaming']) for (let i = 0; i < 30; i++) for (const temper of ['quiet', 'lively']) {
+    const d = dealLibrary({ kind, rows: [...quietRows(kind), { id: 'statement', family: 'editorial-statement', shows: 'the belief' }, { id: 'steps', family: 'steps', shows: 'three steps' }], content: { ...CONTENT[kind], steps: true }, temper, rand: rng(kind + '-rules-' + temper + i) });
+    for (const s of [...d.sections, ...d.heroes]) {
+      const p = byId.get(s.id);
+      if (temper === 'quiet') assert.ok(!/dealt on lively and loud pages only/.test(p?.recipe || ''), kind + ': a quiet page was dealt ' + s.id);
+      else if (/dealt on lively and loud pages only/.test(p?.recipe || '')) lively++;
+    }
+    for (const m of d.motion) assert.ok(!LONG(byId.get(m.id)), kind + '/' + temper + ': the move ' + m.id + ' runs past four screens or bounces');
+  }
+  assert.ok(lively > 0, 'a lively page never took a pattern that turns');
+  const wh = JSON.parse(fs.readFileSync(path.join(root, 'assets/moments/word-highlight/meta.json'), 'utf8'));
+  assert.ok(!/\bh2\b/.test(wh.text.sel) && /never on an h2/.test(wh.needs.words), 'word-highlight still asks for an h2: ' + wh.text.sel + ' / ' + wh.needs.words);
+  assert.ok(!/querySelector\([^)]*\bh2\b/.test(fs.readFileSync(path.join(root, 'assets/moments/word-highlight/moment.js'), 'utf8')), 'word-highlight still lights an h2');
+  assert.match(fs.readFileSync(path.join(root, 'scripts/moments.mjs'), 'utf8'), /m\.id === 'word-highlight'\) \{ rides\[m\.id\] = statement \? 'close' : 'statement'/);
+  ok(`the dealable recipes keep the h2 to 8 words, a pinned step to one screen and their names free of tags, badges, outlines and turns; quiet pages get no turning pattern (lively took ${lively}); no move past four screens or with a bounce; word-highlight lights a paragraph`);
+}
 fs.rmSync(dir, { recursive: true, force: true });
