@@ -140,6 +140,138 @@ if (want('relaxed')) {
   ok('motion-lint: hover motion, a 24px rise, a heading by line, a picture by clip or scale and a 60-90ms stagger pass; a tilt, 120px of travel, a blur and a 400ms stagger still WARN');
 }
 
+// ---------------------------------------------------------------- the r10 builders' notes on the deal (fix-16a)
+// start.mjs plan in a fresh folder: the printed PLAN and plan.json
+const planRun = (args, dir = fs.mkdtempSync(path.join(TMP, 'plan-'))) => {
+  fs.mkdirSync(path.join(dir, '.taste-skill'), { recursive: true });
+  const r = node([path.join(SKILL, 'scripts/start.mjs'), 'plan', '--no-recent', ...args], dir);
+  assert.equal(r.status, 0, args.join(' ') + ': ' + (r.error || r.stderr));
+  return { out: r.stdout, p: JSON.parse(fs.readFileSync(path.join(dir, '.taste-skill/plan.json'), 'utf8')), dir };
+};
+if (want('letter')) {
+  // the signed letter only for a brief that names someone to sign it (r10 Lumen and Studio Vale: dealt with no one)
+  const nobody = 'Studio Vale designs interiors for canal houses in Amsterdam.';
+  const named = 'Studio Vale designs interiors for canal houses in Amsterdam, run by Ines Vale and two architects.';
+  const stories = (brief) => Array.from({ length: 12 }, (_, i) => planRun(['--page', 'service', '--carry', 'words', '--action', 'contact', '--brief', brief, '--seed', 'letter-' + i, '--no-record']).p.story);
+  const without = stories(nobody), withName = stories(named);
+  assert.ok(!without.includes('letter'), 'a brief that names no one was dealt the letter: ' + without);
+  assert.ok(withName.includes('letter'), 'a brief that names its founder never deals the letter: ' + withName);
+  assert.equal(planRun(['--page', 'service', '--brief', nobody, '--story', 'letter', '--no-record']).p.story, 'letter', '--story letter still chooses it');
+  ok('the story letter is dealt only when the brief names someone to sign it (12 seeds each way); --story letter still chooses it');
+}
+
+if (want('lit')) {
+  // the lit ground (data-ground) is dealt once and kept: every print of a kept deal and a --story run name the same one
+  // (r10 Moss, Harborline: it changed on every print and when the story alone was dealt again)
+  const first = planRun(['--page', 'software', '--has', 'ui', '--carry', 'steps', '--seed', 'lit-1']);
+  const litOf = (out) => (out.match(/^  grounds +.* Use data-ground="(sand|sky|sage)" on <html>\./m) || [])[1];
+  const lits = [litOf(first.out)];
+  for (let i = 0; i < 5; i++) lits.push(litOf(planRun(['--page', 'software', '--has', 'ui', '--carry', 'steps', '--seed', 'lit-1'], first.dir).out));
+  const other = first.p.story === 'work-path' ? 'problem-turn' : 'work-path';
+  const restoried = planRun(['--page', 'software', '--has', 'ui', '--carry', 'steps', '--seed', 'lit-1', '--story', other], first.dir);
+  assert.equal(restoried.p.story, other);
+  lits.push(litOf(restoried.out));
+  assert.ok(lits[0] && lits.every((l) => l === lits[0]), 'the lit ground moved between prints: ' + lits);
+  assert.equal(restoried.p.grounds.lit, lits[0], 'plan.json keeps the lit ground with the grounds');
+  const place = planRun(['--page', 'place', '--seed', 'lit-2']);
+  assert.ok(!place.p.grounds.lit && !/data-ground=/.test(place.out), 'a place page is dealt no lit ground');
+  ok('the lit ground is dealt once, kept in plan.json and printed the same on every print and after --story');
+}
+
+if (want('grounds')) {
+  // a quiet page stands on two grounds at most with the footer's own counted (r10 Harborline: a footer type asked for a
+  // third), and a colour turn only where the sections have a second ground (r10 Studio Vale: one ground and a colour turn)
+  const FOOT = { 'footer-dark': 'ground-inverse', 'footer-statement': 'ground-lit' };
+  const dir = fs.mkdtempSync(path.join(TMP, 'grounds-'));
+  let footers = 0, turns = 0;
+  for (const kind of ['software', 'service', 'product', 'tech']) for (let i = 0; i < 12; i++) {
+    const { p, out } = planRun(['--page', kind, '--sections', String(7 + (i % 3)), '--seed', 'grounds-' + kind + '-' + i, '--no-record', '--redeal'], dir);
+    assert.equal(p.temper, 'quiet');
+    const all = new Set([...p.grounds.bySection, ...(FOOT[p.footer] ? [FOOT[p.footer]] : [])]);
+    assert.ok(all.size <= 2, `${kind}/${i}: ${[...all].join(', ')} with ${p.footer}: three grounds on a quiet page`);
+    if (FOOT[p.footer]) { footers++; assert.match(out, new RegExp(`^  grounds +.*The ${p.footer} stands on the (dark|lit) ground`, 'm')); }
+    for (const m of p.patterns.motion.filter((x) => x.kind === 'colour-turn')) {
+      turns++;
+      assert.ok(new Set(p.grounds.bySection).size > 1, `${kind}/${i}: a colour turn on a page whose sections stand on one ground`);
+      assert.match(out, new RegExp(`^  move \\d +${m.id} \\(colour-turn\\) on .*: it turns that section to the dealt (tint|dark|brand)`, 'm'));
+    }
+  }
+  assert.ok(footers > 0, 'no footer with a ground of its own in 48 deals');
+  const { dealLibrary } = await import('file:///' + path.join(SKILL, 'scripts/library.mjs').split(path.sep).join('/'));
+  const { rng } = await import('file:///' + path.join(SKILL, 'scripts/moments.mjs').split(path.sep).join('/'));
+  const rows = [{ id: '#belief', family: 'editorial-statement', shows: 'what the studio believes' }, { id: '#close', family: 'closing-action', shows: 'nothing' }];
+  const kinds = (second) => Array.from({ length: 20 }, (_, i) => dealLibrary({ kind: 'service', rows, content: {}, rand: rng('turn-' + i), secondGround: second }).motion.map((m) => m.kind)).flat();
+  assert.ok(kinds(true).includes('colour-turn'), 'a statement row on two grounds is never dealt a colour turn');
+  assert.ok(!kinds(false).includes('colour-turn'), 'a page on one ground was dealt a colour turn');
+  ok(`a quiet page keeps two grounds with its footer (${footers} footers with a ground of their own in 48 deals); a colour turn only on two section grounds (${turns} dealt)`);
+}
+
+if (want('violet')) {
+  // never violet: the gradient's four hues and every colour of a dealt palette stay out of OKLCH 268-332 (r10 Pebble: the
+  // dealt gradient held violet; a red or pink accent's spectrum ran through magenta into it)
+  const colour = await import('file:///' + path.join(SKILL, 'tools/lib/colour.js').split(path.sep).join('/'));
+  const { color } = await import('file:///' + path.join(SKILL, 'assets/effects/fx.js').split(path.sep).join('/'));
+  const hue = (c) => colour.oklch(c)[2];
+  const violet = (c) => colour.oklch(c)[1] > 0.03 && colour.violetHue(hue(c));
+  assert.ok(violet('#8a2be2') && violet('#b474f3') && !violet('#d1150a') && !violet('#3f6a92'), 'the violet band itself');
+  for (const accent of ['#d1150a', '#ff488b', '#f74b60', '#cf0a9f', '#f53fd6', '#fe7141', '#3f6a92', '#55795e']) {
+    const hues = colour.spectrum(accent, 0.88);
+    assert.equal(hues.length, 4);
+    assert.ok(!hues.some(violet), accent + ' gives a violet hue: ' + hues.join(', '));
+  }
+  for (let h = 0; h < 360; h += 7) {
+    const a = colour.fromLch(0.62, 0.15, h * Math.PI / 180);
+    if (violet(a)) continue;   // a violet accent is never dealt
+    assert.ok(!colour.spectrum(a, 0.88).some(violet), 'hue ' + h + ': ' + colour.spectrum(a, 0.88).join(', '));
+  }
+  const pals = JSON.parse(fs.readFileSync(path.join(SKILL, 'library/palettes.json'), 'utf8'));
+  for (const p of pals) assert.ok(!colour.spectrum(p.accent, 0.88).some(violet), p.id + ': its gradient carries violet');
+  // the deal: palettes and gradients printed by start.mjs plan on pages that take a show gradient
+  let gradients = 0;
+  for (let i = 0; i < 16; i++) {
+    const { p } = planRun(['--page', i % 2 ? 'software' : 'tech', '--has', 'ui', '--seed', 'violet-' + i, '--no-record']);
+    const pal = pals.find((x) => x.id === p.palette);
+    assert.ok(pal && ![pal.bg, pal.surface, pal.ink, pal.muted, pal.accent, ...(pal.fields || []).flatMap((f) => [f.bg, f.ink])].filter(Boolean).some((c) => { const [, C, H] = color.lch(c); return C > 0.03 && H >= 268 && H <= 332; }), 'a violet colour in the dealt palette ' + p.palette);
+    if (p.gradient?.hues) { gradients++; assert.ok(!p.gradient.hues.some(violet), 'the dealt gradient ' + p.gradient.hues.join(', ')); }
+  }
+  assert.ok(gradients > 0, 'no show gradient in 16 deals');
+  ok(`never violet: the gradient spectrum of every accent and every palette, and ${gradients} dealt gradients, stay out of OKLCH 268-332`);
+}
+
+if (want('palette-ink')) {
+  // the palette script never prints #000 (references/system.md: one near-black ink, never #000; r10 Harborline): a light
+  // accent's label is the scheme's own near-black
+  const black = /#000(?:000)?\b/i;
+  let dark = 0;
+  for (const brand of ['#f2b84b', '#e9e4d8', '#9fd3c7', '#3f6a92']) for (const preset of ['light', 'dark']) for (const temperature of ['true', 'brand']) for (const format of ['css', 'json']) {
+    const r = node([path.join(SKILL, 'tools/palette.mjs'), '--brand', brand, '--preset', preset, '--temperature', temperature, '--format', format]);
+    assert.equal(r.status, 0, r.stderr);
+    assert.ok(!black.test(r.stdout), `palette.mjs --brand ${brand} --preset ${preset} --temperature ${temperature} --format ${format} prints #000: ${r.stdout.match(/.*#000.*/)?.[0]}`);
+    const label = r.stdout.match(/--p-accent-ink: (#[0-9a-f]{6})/i)?.[1];
+    if (label && label !== '#ffffff') dark++;
+  }
+  assert.ok(dark > 0, 'no light accent took a dark label');
+  const css = node([path.join(SKILL, 'scripts/start.mjs'), 'css', '--page', 'software', '--brand', '#f2b84b', '--type', JSON.parse(fs.readFileSync(path.join(SKILL, 'library/type.json'), 'utf8')).find((t) => (t.kinds || {}).software > 0).id, '--history', path.join(TMP, 'palette-ink-history.json')]);
+  assert.equal(css.status, 0, css.stderr);
+  assert.ok(!black.test(css.stdout.slice(css.stdout.indexOf(':root'))), 'start.mjs css --brand prints #000: ' + css.stdout.match(/.*#000.*/)?.[0]);
+  ok(`the palette script prints no #000: ${dark} light accents take the scheme's near-black label`);
+}
+
+if (want('art')) {
+  // --has art is files the client supplied, never a style the brief names (r10 Moss: "pixel-art" counted as client art)
+  const artLine = (brief, page = 'gaming') => (planRun(['--page', page, '--has', 'art', '--brief', brief, '--no-record']).out.match(/^  art +(.*)$/m) || [])[1] || '';
+  for (const brief of ['Moss & Ember, a cosy pixel-art farming game on Steam.', 'A puzzle game in a line art style.', 'A fishing game with 16-bit art and chiptune music.', 'Drawn in a watercolour style, a slow game about tides.']) {
+    const l = artLine(brief);
+    assert.match(l, /^left out: --has art is the client's own artwork in hand, and the brief names none\. Art means files the client supplied, never a style the brief names/, brief + ': ' + l);
+  }
+  for (const brief of ['Moss & Ember, a cosy pixel-art farming game; the studio supplies its sprites and key art.', 'A farming game. Key art and a sprite sheet are attached.', 'The client provides its pixel-art illustrations of every crop.']) {
+    assert.match(artLine(brief), /^the client's own artwork, named in the brief as supplied files/, brief);
+  }
+  assert.match(artLine('A habit app; the client supplies its illustrations of the pebble mascot', 'software'), /^the client's own artwork/);
+  assert.match(fs.readFileSync(path.join(SKILL, 'SKILL.md'), 'utf8'), /files the client supplied, never a style the brief names/);
+  ok('--has art holds only for art the brief says the client supplies; a style it names (pixel art, line art, 16-bit art) is left out, and the plan and SKILL.md say so');
+}
+
 if (!browser) { console.log('(--no-browser: the browser checks were not run)'); process.exit(0); }
 
 // ---------------------------------------------------------------- the browser checks, both ways

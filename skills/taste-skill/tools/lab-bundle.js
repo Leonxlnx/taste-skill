@@ -45,12 +45,30 @@ const uri=art=>'data:image/svg+xml,'+encodeURIComponent(art).replace(/'/g,'%27')
 function background(name,art) {
   return {svg:art,css:`.ts-${name} { --${name}-art: url("${uri(art)}"); background-image: var(--${name}-art); background-size: 100% 100%; }`};
 }
+// the primary button on a gradient band (2.5.4, r8: the show field's dark ground took the page's inverse action, a
+// near-black button on a near-black band): the first pair whose fill stands 3:1 off every colour of the band's text zone
+// and whose label reads 4.5:1 on it: the page's own action, then its inverse, then the band's ink on the band's ground
+function bandAction(zone, pairs) {
+  const ok = pairs.filter(([fill, label]) => fill && label);
+  for (const [fill, label] of ok) {
+    if (contrast(fill, label) >= 4.5 && zone.every(c => contrast(fill, c) >= 3)) return {fill, label, ratio: Math.min(...zone.map(c => contrast(fill, c)))};
+  }
+  const [fill, label] = ok[ok.length - 1];
+  return {fill, label, ratio: Math.min(...zone.map(c => contrast(fill, c)))};
+}
+// the secondary on the band: no fill, label and outline in the band's ink, measured against every colour of the zone
+function bandSecondary(zone, ink) {
+  return {label: ink, ratio: Math.min(...zone.map(c => contrast(ink, c)))};
+}
+function bandCss(pair) {
+  return '  --gradient-action: ' + pair.fill + ';\n  --gradient-action-ink: ' + pair.label + ';\n';
+}
 function config(options) {
   const palette={bg:'#f5f3ee',ink:'#242622',accent:'#55795e',...options.palette};
   return {...palette,rng:random(options.seed),amount:number(options.amount??.5,0,1)};
 }
 
-return {random,number,rgb,hex,mix,luminance,contrast,svg,uri,background,config};})();
+return {random,number,rgb,hex,mix,luminance,contrast,svg,uri,background,bandAction,bandSecondary,bandCss,config};})();
 toolbox["colour"]=(()=>{
 const {hex,rgb}=toolbox["common"];
 // OKLab matrices convert between linear sRGB and the perceptual coordinates.
@@ -72,12 +90,22 @@ function neighbour(colour,degrees){
 }
 
 function fromLab(value){return hex(channels(value))}
+// OKLCH hues from 268 to 332 degrees read as violet, purple or lavender, which a page never invents (SKILL.md, Never)
+const VIOLET=[268,332];
+const degrees=h=>((h*180/Math.PI)%360+360)%360;
+const violetHue=h=>{const d=degrees(h);return d>=VIOLET[0]&&d<=VIOLET[1]};
+// four hues from the accent, 29 degrees apart, turning away from violet: toward lower hues unless that path crosses the
+// violet band, then toward higher ones; a hue still inside the band moves to its nearer edge (r10: a red accent's
+// spectrum ran through magenta into violet)
 function spectrum(accent,rich){
   const [,a,b]=lab(accent), start=Math.atan2(b,a);
   const levels=[.48,.58,.68,.81];
   if(Math.hypot(a,b)<.008)return levels.map(L=>fromLab([L,a*rich,b*rich]));
+  const step=29*Math.PI/180, path=sign=>levels.map((_,i)=>start+sign*i*step);
+  const hues=path(-1).some(violetHue)?path(1):path(-1);
+  const away=h=>{if(!violetHue(h))return h;const d=degrees(h),mid=(VIOLET[0]+VIOLET[1])/2;return((d<mid?VIOLET[0]-1:VIOLET[1]+1))*Math.PI/180};
   return levels.map((L,i)=>{
-    const h=start-i*29*Math.PI/180;
+    const h=away(hues[i]);
     const colour=c=>channels([L,c*Math.cos(h),c*Math.sin(h)]);
     let low=0,high=.45;
     for(let n=0;n<13;n++){
@@ -105,7 +133,7 @@ function fromLch(lightness,chroma,hue) {
   return hex(at(lo));
 }
 
-return {blend,neighbour,spectrum,oklch,fromLch};})();
+return {blend,neighbour,violetHue,spectrum,oklch,fromLch};})();
 toolbox["tile"]=(()=>{
 // Indexed PNG with a stored DEFLATE block. A small palette keeps tiles compact.
 function chunk(type,data){
@@ -258,7 +286,7 @@ function vector(layers,base,grain){
 return {vector};})();
 toolbox["show"]=(()=>{
 const {vector}=toolbox["show-svg"];
-const {config, rgb, hex, contrast, mix, luminance}=toolbox["common"];
+const {config, rgb, hex, contrast, mix, luminance, bandAction, bandSecondary, bandCss}=toolbox["common"];
 const {blend, spectrum}=toolbox["colour"];
 const {png}=toolbox["tile"];
 
@@ -334,11 +362,15 @@ function native(form,c,base){
     default:throw Error('Unknown CSS form '+form);
   }
 }
+const TOP_ZONE=.53;
 function show(options){
-  const {accent,bg,rng}=config(options), form=options.preset;
+  const {accent,bg,rng,action,actionInk,invAction,invActionInk}=config(options), form=options.preset;
   const placement=options.placement??(luminance(bg)>.4?'panel':'ground');
   if(!['ground','panel'].includes(placement))throw Error('Choose panel or ground.');
-  if(options.zone&&options.zone!=='left')throw Error('Show presets reserve the left text zone.');
+  if(options.zone&&!['left','top'].includes(options.zone))throw Error('Show presets reserve the left or the top text zone.');
+  // top: a headline across the hero over its window (r8): the words take the top TOP_ZONE of the field, the part a
+  // 1440x900 screen leaves above a window's 420 px (900 - 420 = 480 px, 53%); left: the left 38%
+  const top=options.zone==='top', Z=top?TOP_ZONE:.38;
   const rich=Number(options.rich??.88);
   if(!Number.isFinite(rich)||rich<0||rich>1)throw Error('rich must be between 0 and 1.');
   const hues=options.hues?String(options.hues).split(','):spectrum(accent,rich);
@@ -349,6 +381,8 @@ function show(options){
   const raster=['selvedge','current','organza','drape'].includes(form);
   const width=form==='selvedge'?448:320,height=Math.round(width*630/1200),phase=rng()*.65;
   let pixels,ratio=raster?21:contrast(ink,mix(mix(base,'#ffffff',.075),'#ffffff',alpha/255));
+  // the colours of the left text zone, where the band's words and its button sit
+  const zone=raster?[]:[mix(mix(base,'#ffffff',.075),'#ffffff',alpha/255),mix(base,'#000000',alpha/255)];
   if(raster){
     const stops=[base,...hues], lut=Array.from({length:256},(_,i)=>{
       const t=i/255*4,k=Math.min(3,Math.floor(t));return rgb(blend(stops[k],stops[k+1],t-k));
@@ -362,21 +396,25 @@ function show(options){
       const light=form==='current'?field(form,u,v,phase):(
         field(form,u-dx,v-dy,phase)+field(form,u+dx,v-dy,phase)+
         field(form,u-dx,v+dy,phase)+field(form,u+dx,v+dy,phase))/4;
-      const t=clamp((u-.38)/.29), fade=.065+.935*t*t*(3-2*t), colour=lut[Math.round(clamp(light)*255)];
+      const t=clamp(((top?v:u)-Z)/.29), fade=.065+.935*t*t*(3-2*t), colour=lut[Math.round(clamp(light)*255)];
       const offset=(y*width+x)*3;
       for(let k=0;k<3;k++)pixels[offset+k]=Math.round(ground[k]+(colour[k]-ground[k])*fade);
     }
     const seen=new Set();
-    for(let y=0;y<height;y++)for(let x=0;x<Math.floor(width*.38);x++){
+    for(let y=0;y<(top?Math.floor(height*Z):height);y++)for(let x=0;x<(top?width:Math.floor(width*Z));x++){
       const offset=3*(y*width+x),key=pixels[offset]*65536+pixels[offset+1]*256+pixels[offset+2];
       if(seen.has(key))continue;
       seen.add(key);ratio=Math.min(ratio,contrast(ink,mix(hex(pixels.subarray(offset,offset+3)),'#ffffff',alpha/255)));
+      zone.push(mix(hex(pixels.subarray(offset,offset+3)),'#ffffff',alpha/255),mix(hex(pixels.subarray(offset,offset+3)),'#000000',alpha/255));
     }
   }
-  const layer=raster?'url("'+filename+'")':'linear-gradient(90deg,'+base+'ed 38%, '+base+'d9 46%, '+base+'80 54%, '+base+'29 62%, transparent 69%),'+native(form,hues,base);
+  const veil=top?'linear-gradient(180deg,'+base+'ed 53%, '+base+'d9 60%, '+base+'80 67%, '+base+'29 74%, transparent 81%),':'linear-gradient(90deg,'+base+'ed 38%, '+base+'d9 46%, '+base+'80 54%, '+base+'29 62%, transparent 69%),';
+  const layer=raster?'url("'+filename+'")':veil+native(form,hues,base);
   const texture='url("'+grain+'"), ';
   const perceptual=raster?'':'  background-image: '+texture+layer.replace(/(-gradient\([^,]+),/g,'$1 in oklab,')+';\n';
-  const css='.ts-gradient {\n  color: '+ink+';\n  background-color: '+base+';\n  background-position: left center;\n  background-image: '+texture+layer+';\n'+perceptual+'  background-size: 24px 24px, cover'+(raster?'':', cover, cover')+';\n}';
+  const button=bandAction(zone,[[action,actionInk],[invAction,invActionInk],[ink,base]]);
+  const secondary=bandSecondary(zone,ink);
+  const css='.ts-gradient {\n  --gradient-ink: '+ink+';\n'+bandCss(button)+'  color: '+ink+';\n  background-color: '+base+';\n  background-position: '+(top?'center top':'left center')+';\n  background-image: '+texture+layer+';\n'+perceptual+'  background-size: 24px 24px, cover'+(raster?'':', cover, cover')+';\n}';
   const svg=raster?'<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><defs><pattern id="dust" patternUnits="userSpaceOnUse" width="24" height="24"><image href="'+grain+'" width="24" height="24"/></pattern></defs><image href="'+filename+'" width="1200" height="630"/><rect width="100%" height="100%" fill="url(#dust)"/></svg>':vector(layer,base,grain);
   const settings={
     effect:forms[form],seed:options.seed??1,colours:hues,
@@ -389,13 +427,13 @@ function show(options){
     settings.frame={unit:'fraction',centre:horizon?[1.07,1.46]:[.86,.85],
       radius:horizon?[1.06*.824,1.38*.824]:[.45*.806,.85*.806],sourceSize:96};
   }
-  return {css,svg,hues,pixels,width,height,placement,ratio,zone:'left',settings};
+  return {css,svg,hues,pixels,width,height,placement,ratio,button,secondary,zone:top?'top':'left',settings};
 }
 
-return {forms,show};})();
+return {forms,TOP_ZONE,show};})();
 toolbox["gradient"]=(()=>{
 const {forms, show}=toolbox["show"];
-const {config, mix, contrast, number, svg}=toolbox["common"];
+const {config, mix, contrast, number, svg, bandAction, bandSecondary, bandCss}=toolbox["common"];
 const {blend, neighbour}=toolbox["colour"];
 const {png}=toolbox["tile"];
 
@@ -437,7 +475,7 @@ function svgStops(colours) {
 
 function generate(options) {
   if (Object.hasOwn(forms,options.preset)) return show(options);
-  const {bg,accent,ink,rng} = config(options);
+  const {bg,accent,ink,rng,action,actionInk,invAction,invActionInk} = config(options);
   const [cx,cy,rx,ry] = fields[options.preset ?? 'shore'];
   const zone = options.zone ?? 'left';
   if (!Object.hasOwn(zoneId,zone)) throw Error('Unknown text zone '+zone);
@@ -470,8 +508,12 @@ function generate(options) {
   const sweepStops = `${bright}00 252deg, ${bright}1f 288deg, ${bright}00 324deg`;
   const angularLayer = space => sweep ? `conic-gradient(at 108% 110%${space}, ${sweepStops}), ` : '';
   const layers = `url("${noise}"), ${cover}`;
+  // the band's button: against the ground of its text zone (the grain's light and dark dots over it)
+  const button = bandAction([mix(base,'#ffffff',alpha/255), mix(base,'#000000',alpha/255)], [[action,actionInk],[invAction,invActionInk],[ink,base]]);
+  const secondary = bandSecondary([mix(base,'#ffffff',alpha/255), mix(base,'#000000',alpha/255)], ink);
   const css = `.ts-gradient {
   --gradient-ink: ${ink};
+${bandCss(button).replace(/\n$/, '')}
   color: var(--gradient-ink);
   background-image: ${layers}${angularLayer('')}radial-gradient(${focus}, ${ramp});
   background-image: ${layers}${angularLayer(' in oklab')}radial-gradient(${focus} in oklab, ${ramp});
@@ -482,7 +524,7 @@ function generate(options) {
   const packed = colour => parseInt(colour.slice(1),16);
   const settings = {field:1, sweep:Number(sweep), zone:zoneId[zone], base:packed(base), bright:packed(bright),
     edge:packed(edge), middle:packed(middle), x:x/100, y:y/100, w:w/100, h:h/100};
-  return {css, svg:art, ratio:zone==='none'?null:safeRatio(base), settings};
+  return {css, svg:art, ratio:zone==='none'?null:safeRatio(base), button, secondary, settings};
 }
 
 return {showPresets,presets,uses,knobs,generate};})();
@@ -729,12 +771,16 @@ function scheme(brand, second, dark, temperature, paper, strength) {
     const candidate = neutral(dark ? i/1000 : 1-i/1000);
     if (Math.min(contrast(candidate,bg),contrast(candidate,surface)) >= 7.05) { muted=candidate; break; }
   }
+  // the label on the accent: white, or the scheme's own near-black (references/system.md: one near-black ink, never #000;
+  // r10: the script printed #000000); the accent moves away from the ground until one of them reads 4.5:1 on it
+  const nearBlack = neutral(.2);
+  const labelRatio = c => Math.max(contrast('#ffffff',c), contrast(nearBlack,c));
   const accentAt = l => fromLch(l,C*(.61+.6*strength),h);
   let accent = accentAt(L);
-  for (let i=1;contrast(accent,bg)<3.05 && i<=500;i++) {
+  for (let i=1;(contrast(accent,bg)<3.05 || labelRatio(accent)<4.5) && i<=500;i++) {
     accent=accentAt(L+((dark?1:0)-L)*i/500);
   }
-  const accentInk = contrast('#ffffff',accent)>contrast('#000000',accent)?'#ffffff':'#000000';
+  const accentInk = contrast('#ffffff',accent)>contrast(nearBlack,accent)?'#ffffff':nearBlack;
   return {bg,surface,ink,muted,accent,accentInk,
     line:blend(bg,ink,dark?.24:.17),tint:blend(bg,second??accent,dark?.24:.13)};
 }

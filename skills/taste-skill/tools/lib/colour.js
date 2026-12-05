@@ -18,12 +18,22 @@ export function neighbour(colour,degrees){
 }
 
 function fromLab(value){return hex(channels(value))}
+// OKLCH hues from 268 to 332 degrees read as violet, purple or lavender, which a page never invents (SKILL.md, Never)
+const VIOLET=[268,332];
+const degrees=h=>((h*180/Math.PI)%360+360)%360;
+export const violetHue=h=>{const d=degrees(h);return d>=VIOLET[0]&&d<=VIOLET[1]};
+// four hues from the accent, 29 degrees apart, turning away from violet: toward lower hues unless that path crosses the
+// violet band, then toward higher ones; a hue still inside the band moves to its nearer edge (r10: a red accent's
+// spectrum ran through magenta into violet)
 export function spectrum(accent,rich){
   const [,a,b]=lab(accent), start=Math.atan2(b,a);
   const levels=[.48,.58,.68,.81];
   if(Math.hypot(a,b)<.008)return levels.map(L=>fromLab([L,a*rich,b*rich]));
+  const step=29*Math.PI/180, path=sign=>levels.map((_,i)=>start+sign*i*step);
+  const hues=path(-1).some(violetHue)?path(1):path(-1);
+  const away=h=>{if(!violetHue(h))return h;const d=degrees(h),mid=(VIOLET[0]+VIOLET[1])/2;return((d<mid?VIOLET[0]-1:VIOLET[1]+1))*Math.PI/180};
   return levels.map((L,i)=>{
-    const h=start-i*29*Math.PI/180;
+    const h=away(hues[i]);
     const colour=c=>channels([L,c*Math.cos(h),c*Math.sin(h)]);
     let low=0,high=.45;
     for(let n=0;n<13;n++){

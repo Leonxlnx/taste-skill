@@ -21,6 +21,7 @@ import './lib/help.mjs';   // first: --help prints the comment at the top and ex
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { patternAlign } from './lib/pattern-check.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const LIB = path.join(here, '..', 'library');
@@ -76,7 +77,7 @@ const FAMILY_FORMS = {
   'wide-product-view': ['product-view', 'product-tour'], 'code-panel': ['product-view'], 'logo-wall': ['logos'], logos: ['logos'], 'integration-grid': ['logos', 'feature-list'],
   'feature-grid': ['bento', 'feature-list'], features: ['feature-list', 'bento'], bento: ['bento'], comparison: ['comparison'], 'single-quote': ['testimonial'], quote: ['testimonial'], testimonial: ['testimonial'], testimonials: ['testimonial'],
   pricing: ['pricing'], 'price-and-delivery': ['pricing'], plans: ['pricing'], evidence: ['figures'], figures: ['figures'], stats: ['figures'],
-  'annotated-plate': ['product-view', 'photo-story'], 'object-in-use': ['photo-story'], specifications: ['comparison', 'index-list'], 'box-contents': ['feature-list'], compatibility: ['index-list', 'logos'],
+  'annotated-plate': ['photo-story'], 'object-in-use': ['photo-story'], specifications: ['comparison', 'index-list'], 'box-contents': ['feature-list'], compatibility: ['index-list', 'logos'],
   steps: ['steps', 'product-tour'], timeline: ['steps'], process: ['steps'], 'case-studies': ['case-list', 'horizontal-gallery'], work: ['case-list', 'gallery'], projects: ['case-list', 'gallery'],
   inventory: ['product-grid', 'index-list'], 'product-shelf': ['product-grid', 'menu-offer', 'horizontal-gallery'], shop: ['product-grid'], products: ['product-grid'],
   'editorial-statement': ['statement'], statement: ['statement'], story: ['photo-story', 'statement'], 'photo-gallery': ['gallery', 'horizontal-gallery'], gallery: ['gallery', 'horizontal-gallery'],
@@ -94,18 +95,21 @@ const SUBJECT_FORMS = [
   [/\bmenu\b|dishes|bakes|cakes|pastr|drinks list|price list/, ['menu-offer', 'product-grid']],
   [/\bui\b|window|dashboard|\bview\b|screen|\bapp\b|editor|inbox|record|crm|interface|console|board|call view|transcript/, ['product-view', 'product-tour']],
   [/photo|room|interior|portrait|landscape|shop ?front|workshop|studio|garden|counter|baker|maker|at work|in use|place/, ['photo-story', 'gallery']],
-  [/\bprojects?\b|case stud|\bwork\b|portfolio/, ['case-list', 'gallery']], [/\bproducts?\b|range|collection|linen|goods|\bshop\b|catalogue|\bbox\b|cushions?|throws?|sheets?/, ['product-grid', 'horizontal-gallery']],
+  [/\bprojects?\b|case stud|\bwork\b|portfolio/, ['case-list', 'gallery']], [/\bproducts?\b|range|collection|linen|goods|\bshop\b|catalogue|\bbox\b|cushions?|throws?|sheets?|pillowcases?|\bpieces\b|\bitems\b|editions?|\bprints\b/, ['product-grid', 'horizontal-gallery']],
   [/statement|belief|promise|manifesto|\bwhy\b/, ['statement']], [/features?|capabilit|benefits/, ['feature-list', 'bento']],
   [/\bnews\b|journal|events?|classes|courses|\blist\b|releases/, ['index-list']], [/trailer|\bfilm\b|video/, ['photo-story']], [/world|levels?|characters?|maps? of|art\b/, ['gallery', 'horizontal-gallery', 'photo-story']],
 ];
+const BOUND_FORMS = new Set(['pricing', 'faq', 'booking', 'logos', 'testimonial', 'figures', 'comparison', 'close-cta', 'visit-map', 'team', 'menu-offer']);
 export function rowForms(row, content = {}) {
   const fam = String(row.family || '').toLowerCase();
   const subject = String(row.shows || row.text || '').toLowerCase();
   const out = [];
   for (const [re, forms] of SUBJECT_FORMS) if (re.test(subject)) out.push(...forms);
   const byFamily = FAMILY_FORMS[fam] || FAMILY_FORMS[fam.replace(/^split-.*/, 'split')] || [];
-  // the family leads; a split or an own row is decided by its subject
-  const list = [...new Set([...byFamily, ...out])];
+  // the family leads; a split or an own row is decided by its subject; a family bound to one kind of content (prices,
+  // questions, a form, logos, quotes, figures, a comparison, the close, the visit, a team, a menu) keeps its own forms
+  const bound = byFamily.length && byFamily.every(x => BOUND_FORMS.has(x));
+  const list = [...new Set([...byFamily, ...(bound ? [] : out)])];
   if (content.ui && list.includes('product-tour') && list.includes('steps')) { list.splice(list.indexOf('product-tour'), 1); list.splice(list.indexOf('steps'), 0, 'product-tour'); }
   return list.filter(f => (!PHOTO_FORMS.has(f) || content.pictures) && (!UI_FORMS.has(f) || content.ui));
 }
@@ -133,12 +137,40 @@ function kitFits(m, kind, content) {
   return true;
 }
 const formName = f => f.replace(/-/g, ' ');
+// a pattern whose name gives it a subject (news or articles, a team, jobs, events, a menu, prices, quotes, logos) fits only a
+// row about that subject (r10 Ostra: three news article cards were dealt for a shop's pieces)
+const NAMED_SUBJECTS = [
+  [/\b(?:news|articles?|journal|blog|press|posts?)\b/, /\b(?:news|articles?|journal|blog|press|posts?|stories|updates|writing|notes)\b/],
+  [/\b(?:team|people|founders?|staff)\b/, /\b(?:team|people|staff|founders?|partners|crew|makers|who|portraits?)\b/],
+  [/\b(?:jobs?|careers?|hiring)\b/, /\b(?:jobs?|careers?|hiring|roles|openings)\b/],
+  [/\b(?:events?|calendar|dated)\b/, /\b(?:events?|classes|courses|dates?|dated|calendar|programme|program|workshops?|week|season|releases?|timeline)\b/],
+  [/\b(?:menu|dishes|wines?)\b/, /\b(?:menu|dishes|wines?|drinks|food|bakes|cakes|coffee)\b/],
+  [/\b(?:pric(?:e|es|ing)|plans?)\b/, /\b(?:pric(?:e|es|ing)|plans?|tiers?|cost)\b/],
+  [/\b(?:quotes?|testimonials?|reviews?)\b/, /\b(?:quotes?|testimonials?|reviews?|says)\b/],
+  [/\b(?:logos?|clients?)\b/, /\b(?:logos?|clients?|customers|partners?|marks|press)\b/],
+  [/\blink index\b/, /\b(?:links?|pages|guides?|resources|docs|destinations|categories|collections|ranges?|places|routes)\b/],
+];
+const subjectOk = (id, about) => { const name = id.replace(/-/g, ' '); return NAMED_SUBJECTS.every(([named, row]) => !named.test(name) || row.test(about)); };
 const PHOTOISH = /photo|video|film|footage|portrait|picture|image/i;
-const materialOk = (p, content) => !PHOTOISH.test(p.id + ' ' + p.name) || content.pictures;
+// (a name that says "without images" or "no images" asks for none)
+const materialOk = (p, content) => !PHOTOISH.test((p.id + ' ' + p.name).replace(/\b(?:without|no)[ -]images?\b/gi, '')) || content.pictures;
+// a pattern whose look turns things (a tilt, a fan, a turning disc, a tumble: its recipe says "dealt on lively and loud pages
+// only") is never dealt on a quiet page, where nothing turns (SKILL.md, Never; r10 Harborline: "alternating tilt")
+const livelyOnly = p => /dealt on lively and loud pages only/.test(p.recipe || '');
+// a move a page never takes, whatever its temper: a bounce or an overshoot, or a scroll run past four screens (a pin holds one
+// screen a step at most, references/motion.md; r10 Harborline: a berth scrub over 7200px of scroll)
+// Nor scroll-jacking ("no native scroll", the wheel driving scenes), a loop or a blink on words or figures, or a text move
+// that runs on a timer (r10 sample plans: an endless scene loop, a blinking clock and a looping glyph roll were dealt)
+const MAX_SCROLL = 3600;
+const neverMove = p => /bounce|elastic|back\.out|overshoot/i.test((p.blueprint?.at1440 || '') + ' ' + (p.motion || '')) || (p.blueprint?.numbers?.scrollPx || 0) > MAX_SCROLL
+  || /no native scroll|hijack|scroll-?jack|wheel moves|endless|looping|\bloops?\b|blink/i.test(p.what || '')
+  || (p.trigger === 'time' && ['text-split-reveal', 'counter'].includes(p.kind));
 
 // rows: [{ id, text, family, shows }] after the hero; content: { pictures, ui, logos, steps, list, figures, words } of the
 // page; rand: a seeded generator; recent: ids dealt to this folder lately; manifest: assets/sections/manifest.json
-export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recent = [], manifest = [] }) {
+// secondGround: the page's sections stand on two grounds; a colour turn turns a section to that second ground, so a page
+// on one ground is dealt none (r10 Studio Vale: one ground and a colour turn that needed a second)
+export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recent = [], manifest = [], secondGround = true }) {
   const L = loadLibrary();
   const draw = (list, k) => { const top = list.filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, k); let t = rand() * top.reduce((n, x) => n + x[1], 0); for (const x of top) if ((t -= x[1]) <= 0) return x[0]; return top[top.length - 1]?.[0] || null; };
   const kitForm = m => m.form || KIT_FORMS[m.id] || L.byId.get(m.id)?.form || null;
@@ -149,23 +181,35 @@ export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recen
     if (sections.length >= 6) break;
     const forms = rowForms(row, content);
     if (!forms.length) continue;
+    const about = (String(row.family || '') + ' ' + String(row.shows || '') + ' ' + String(row.text || '')).toLowerCase().replace(/-/g, ' ');
     let dealt = null;
-    // form by form, the best first: a finished kit section of that form, else a library pattern of it
+    // a finished kit section of any of the row's forms wins, the best form first (r10: 3 of 10 builders started from one)
     for (const f of forms) {
-      const fit = kits.filter(m => !m.id.startsWith('hero-') && kitForm(m) === f && !taken.has(m.id));
+      const fit = kits.filter(m => !m.id.startsWith('hero-') && kitForm(m) === f && !taken.has(m.id) && subjectOk(m.id, about));
       if (fit.length) { const m = draw(fit.map(x => [x, recent.includes(x.id) ? 0.3 : 1]), fit.length); dealt = { id: m.id, form: f, kit: m.file || ('assets/sections/' + m.id + '.html'), why: 'a finished kit section for ' + formName(f) + (m.summary ? ': ' + short(m.summary, 14) : '') }; break; }
+    }
+    // else a library pattern of the row's first two forms that have one, the second at half weight, so a row is not
+    // always the same form; a pattern whose name gives it a subject only on a row about that subject
+    if (!dealt) {
       const pool = [];
-      for (const p of L.patterns.sections) {
-        if (!p.deal || taken.has(p.id) || p.form !== f || !materialOk(p, content)) continue;
-        const aff = affinity(p, kind); if (!aff) continue;
-        pool.push([p, aff * (1 + Math.log2(1 + (p.sites || 1)) / 3) * (recent.includes(p.id) ? 0.25 : 1)]);
+      let found = 0;
+      for (const f of forms) {
+        if (found >= 2) break;
+        const before = pool.length;
+        for (const p of L.patterns.sections) {
+          if (!p.deal || taken.has(p.id) || p.form !== f || !materialOk(p, content) || (temper === 'quiet' && livelyOnly(p)) || !subjectOk(p.id, about)) continue;
+          const aff = affinity(p, kind); if (!aff) continue;
+          pool.push([p, aff * (1 + Math.log2(1 + (p.sites || 1)) / 3) * (recent.includes(p.id) ? 0.25 : 1) * (found ? 0.5 : 1)]);
+        }
+        if (pool.length > before) found++;
       }
-      const p = draw(pool, 6);
-      if (p) { dealt = { id: p.id, form: p.form, kit: null, why: formName(p.form) + ' for ' + (row.shows ? '"' + short(row.shows, 10) + '"' : 'this row') + ' (seen on ' + p.sites + ' sites, ' + p.companySites + ' of them companies)' }; break; }
+      const p = draw(pool, 8);
+      if (p) dealt = { id: p.id, form: p.form, kit: null, why: formName(p.form) + ' for ' + (row.shows ? '"' + short(row.shows, 10) + '"' : 'this row') + ' (seen on ' + p.sites + ' sites, ' + p.companySites + ' of them companies)' };
     }
     if (!dealt) continue;
     taken.add(dealt.id);
-    sections.push({ id: dealt.id, row: row.id, form: dealt.form, shows: row.shows || '', why: dealt.why, ...(dealt.kit ? { kit: dealt.kit } : {}) });
+    // align: the pattern's own heading alignment, which wins inside its section (the PLAN prints it on the pattern's line)
+    sections.push({ id: dealt.id, row: row.id, form: dealt.form, align: patternAlign(dealt.id), shows: row.shows || '', why: dealt.why, ...(dealt.kit ? { kit: dealt.kit } : {}) });
   }
   // two hero blueprints as alternatives to the dealt hero, of the forms the page's material allows; a kit hero first
   const heroForms = content.ui ? ['hero-product', 'hero-media-below', 'hero-split'] : content.pictures ? ['hero-photo', 'hero-split', 'hero-media-below'] : ['hero-type', 'hero-split'];
@@ -174,7 +218,7 @@ export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recen
   while (heroes.length < 2) {
     const pool = [];
     for (const p of L.patterns.heroes) {
-      if (!p.deal || heroes.some(h => h.id === p.id) || !heroForms.includes(p.form) || !materialOk(p, content) || (PHOTO_FORMS.has(p.form) && !content.pictures && !content.ui) || (UI_FORMS.has(p.form) && !content.ui)) continue;
+      if (!p.deal || heroes.some(h => h.id === p.id) || !heroForms.includes(p.form) || !materialOk(p, content) || (temper === 'quiet' && livelyOnly(p)) || (PHOTO_FORMS.has(p.form) && !content.pictures && !content.ui) || (UI_FORMS.has(p.form) && !content.ui)) continue;
       const aff = affinity(p, kind) || 0.3 * (kindOk(p, kind) ? 1 : 0); if (!aff) continue;
       pool.push([p, aff * (1 + Math.log2(1 + (p.sites || 1)) / 3) * (heroForms.indexOf(p.form) === 0 ? 1.5 : 1) * (recent.includes(p.id) ? 0.25 : 1)]);
     }
@@ -187,13 +231,14 @@ export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recen
   // lively or loud one; no WebGL or cursor move off tech and gaming pages
   const moves = [];
   const quiet = temper === 'quiet';
-  const WILD = /rotat|tilt|skew|blur|scale 0\.[0-6]|bounce|elastic|back\.out|scramble|glitch/i;
+  const WILD = /rotat|tilt|skew|blur|scale 0\.[0-6]|bounce|elastic|back\.out|scramble|glitch|\d+ degrees/i;
   const DECOR = /cut-?outs?|icons?|decor|stickers?|doodles?|3d|particles?|blobs?|characters?|mascot|cursor|pointer/i;
-  const plain = p => !quiet || (!WILD.test(p.blueprint?.at1440 || '') && !DECOR.test(p.what || ''));
+  // (the id, name and what count too: a scramble decode or a 3D card turn says so only there)
+  const plain = p => !quiet || (!WILD.test((p.blueprint?.at1440 || '') + ' ' + p.id + ' ' + (p.name || '') + ' ' + (p.what || '')) && !DECOR.test(p.id + ' ' + (p.what || '')));
   const pickMove = filter => {
     const pool = [];
     for (const p of L.patterns.motion) {
-      if (moves.some(m => m.id === p.id) || !filter(p) || !kindOk(p, kind) || ['cursor', 'webgl-scene', 'shader-background', 'physics', 'preloader', 'page-transition'].includes(p.kind)) continue;
+      if (moves.some(m => m.id === p.id) || !filter(p) || !kindOk(p, kind) || neverMove(p) || ['cursor', 'webgl-scene', 'shader-background', 'physics', 'preloader', 'page-transition'].includes(p.kind)) continue;
       pool.push([p, (affinity(p, kind) || 0.3) * (1 + Math.log2(1 + (p.sites || 1)) / 2) * (recent.includes(p.id) ? 0.3 : 1)]);
     }
     return draw(pool, 6);
@@ -212,7 +257,7 @@ export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recen
     if (moves.length - 1 >= want) break;
     if (usedRows.has(at.id)) continue;
     for (const k of MOVE_BY_FORM[at.form] || []) {
-      if (used.has(k)) continue;
+      if (used.has(k) || (k === 'colour-turn' && !secondGround)) continue;
       const p = pickMove(m => m.kind === k && m.scroll && plain(m));
       if (!p) continue;
       used.add(k); usedRows.add(at.id);
@@ -223,7 +268,7 @@ export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recen
   // too few fitting rows: a colour turn or a gentle parallax on a row that has none yet
   for (const k of ['colour-turn', 'media-scale', 'parallax', 'scroll-scrub']) {
     if (moves.length - 1 >= want) break;
-    if (used.has(k) || (['parallax', 'media-scale'].includes(k) && !content.pictures && !content.ui)) continue;
+    if (used.has(k) || (k === 'colour-turn' && !secondGround) || (['parallax', 'media-scale'].includes(k) && !content.pictures && !content.ui)) continue;
     const at = places.find(r => !usedRows.has(r.id)) || places[0];
     const p = pickMove(m => m.kind === k && m.scroll && plain(m));
     if (!p) continue;
@@ -248,6 +293,8 @@ export function patternLines(id, { recipe = true } = {}) {
     '390: ' + (b.at390 || p.phone || ''),
     ...(p.motion && p.family !== 'motion' ? ['motion: ' + p.motion] : []),
     ...(p.leaveOut ? ['leave out (house rules): ' + p.leaveOut.join(', ')] : []),
+    // the studied site's scroll length is not the house's: a pin holds one screen a step at most (references/motion.md)
+    ...(p.family === 'motion' && /\bpinned\b/.test(b.at1440 || '') ? ['house rule: hold the pin one screen of scroll a step at most, whatever the studied site ran'] : []),
     seen,
   ];
 }

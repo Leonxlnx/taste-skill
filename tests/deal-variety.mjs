@@ -105,7 +105,9 @@ for (const kind of kindsToRun) {
     assert.equal(p.reveals, 'rise');
     assert(!/^  moment +none/m.test(printed) && !/^  reveals +none/m.test(printed));
     assert(p.patterns.sections.length <= 6 && p.patterns.sections.every(s => s.form && s.row), kind + '/' + i + ' patterns ' + JSON.stringify(p.patterns.sections));
-    assert.equal(p.patterns.heroes.length, 2);
+    // two hero options, one where the material allows no second (a quiet page with no photograph or UI: the only other
+    // type hero turns its words, lively and loud pages only; fix-16a item 7)
+    assert(p.patterns.heroes.length === 2 || (p.patterns.heroes.length === 1 && p.temper === "quiet"), kind + "/" + i + " heroes " + p.patterns.heroes.length);
     assert(p.patterns.motion.length >= 3 && p.patterns.motion.length <= 4);
     assert.equal(p.patterns.motion[0].kind, 'text-split-reveal');
     for (const s of p.patterns.sections) assert(printed.includes(s.id + ' on ' + s.row + ': '), 'the PLAN does not print ' + s.id);
@@ -118,7 +120,9 @@ for (const kind of kindsToRun) {
     // keeps the dealt pattern, away from the last two
     const story = stories.find(st => st.id === p.story);
     assert(story && story.kinds.includes(kind), kind + '/' + i + ' story ' + p.story);
-    assert(!recentStories.slice(-Math.min(3, stories.filter(st => st.kinds.includes(kind)).length - 1)).includes(p.story), kind + '/' + i + ' story repeated: ' + p.story);
+    // (no --brief names a signer here, so the letter is never dealt: fix-16a item 2)
+    assert.notEqual(p.story, 'letter', kind + '/' + i + ': the letter was dealt with no one named to sign it');
+    assert(!recentStories.slice(-Math.min(3, stories.filter(st => st.kinds.includes(kind) && st.id !== 'letter').length - 1)).includes(p.story), kind + '/' + i + ' story repeated: ' + p.story);
     recentStories.push(p.story);
     assert(printed.includes('  story        ' + p.story + ': ' + story.line));
     story.beats.forEach((b, ix) => assert(printed.includes('beat ' + (ix + 1)), 'beat ' + (ix + 1) + ' not printed'));

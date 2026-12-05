@@ -15,7 +15,7 @@ node <skill>/scripts/moments.mjs pick --page service --motion ask --sections 7 -
 | `picture-develops` | An existing section’s main picture | One clear subject from the carried photographs, at least half the container wide. Use the film look. |
 | `window-parallax` | A wide picture already in the section | A photograph with room above and below its subject for a small crop. |
 | `closing-lift` | The close | A closing photograph, line and action. Light text needs a calm, dark lower third. Use a solid reading band if the crop is bright. |
-| `word-highlight` | An existing h2 or closing heading | `--carry words` and a statement of 12–40 words. Mark the heading itself or its text with `.mo-wh__text`. |
+| `word-highlight` | The lead or statement paragraph of the main claim, or the close's lead | `--carry words` and a statement of 12–40 words in a paragraph under a short h2. Mark the paragraph `.mo-wh__text`; never an h2, which holds 8 words at most. |
 
 Headings reveal by line on every page (house rule 5); a loud page may give one heading the larger `lines-rise`. Use `liquid-hover` for a game or creative tool whose picture is the product.
 

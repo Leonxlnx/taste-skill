@@ -31,7 +31,7 @@
   node scripts/start.mjs types --page <kind>
       every pairing the kind can be dealt, with its exact Google Fonts link
   node scripts/start.mjs plan --page <kind> [--trade <trade>] [--type <page type>]
-      [--sections N] [--section-plan <file>] [--motion ask] [--effect ask] [--street "<street from brief>"] [--long] [--has photo,ui,film,object,setting,logo,art] (art: the client's own artwork in hand, named in --brief; never what you will draw)
+      [--sections N] [--section-plan <file>] [--motion ask] [--effect ask] [--street "<street from brief>"] [--long] [--has photo,ui,film,object,setting,logo,art] (art: files the client supplied, named in --brief as supplied; never what you will draw, never a style the brief names such as pixel art)
       [--carry words,list,photos,steps,figures] [--action booking|order|trial|visit|contact|link] [--booking stay|table|class] [--last-section form]
       [--tone warm|editorial|product|tech|playful] [--axis] [--story <id>] [--history .taste-skill/history.json]
       [--hero <id>]   a hero layout the brief prescribes (assets/layout/heroes.json: split, centred, photo, ...): planned
@@ -85,8 +85,13 @@ const cmd = args[0];
 const opt = (k, d) => { const i = args.indexOf('--' + k); return i < 0 ? d : (args[i + 1] !== undefined && !args[i + 1].startsWith('--') ? args[i + 1] : true); };
 
 // company-site palettes: quiet grounds
-const isViolet = c => { const [, C, h] = color.lch(c); return C > 0.05 && h > 275 && h < 330; };
-const paletteOk = p => color.chroma(p.bg) < 0.045 && !isViolet(p.accent) && !p.tags.includes('flat-loud');
+// never violet (SKILL.md, Never): no colour of a dealt palette (ground, surface, ink, muted, accent, fields) carries a
+// violet, purple or lavender hue, OKLCH 268 to 332 degrees, the band tools/lib/colour.js keeps the gradient out of
+// (r10 Pebble: the dealt gradient held violet)
+const isViolet = c => { if (!c) return false; const [, C, h] = color.lch(c); return C > 0.03 && h >= 268 && h <= 332; };
+const paletteColours = p => [p.bg, p.surface, p.ink, p.muted, p.accent, p.headingInk, ...(p.fields || []).flatMap(f => [f.bg, f.ink])].filter(Boolean);
+const violetFree = p => !paletteColours(p).some(isViolet);
+const paletteOk = p => color.chroma(p.bg) < 0.045 && violetFree(p) && !p.tags.includes('flat-loud');
 
 const palettes = lib('palettes.json').filter(paletteOk);
 
@@ -248,8 +253,15 @@ const TEMPER_WORDS = {
   lively: /\b(fun|playful|weird|cute|cos[yz]|mascot|character|kids?|toys?|snacks?|candy|drinks?|soda|music|festival|merch|silly|cartoon)\b/i,
 };
 const ART_STYLE = /\b(pixel|sprites?|hand[- ]?drawn|painted|drawn|cartoon|illustrated)\b/i;
-// the brief names artwork of the client's own (for --has art): art, artwork, key art, illustrations, paintings, sprites
-const ART_SUPPLIED = /\b(?:art(?:work)?s?|key[- ]art|illustrat\w*|drawings?|paintings?|painted|sprites?|comics?|sketch(?:es|book)?)\b/i;
+// the brief names artwork of the client's own (for --has art): files the client supplied (art, artwork, key art,
+// illustrations, paintings, sprites) with a word that says they are in hand (supplies, provided, attached, their own,
+// we have ...), or a file kind that is always the client's (key art, box art, a sprite sheet). A style the brief names
+// (pixel art, line art, an art style) is how the page may look, never art in hand (r10 Moss: "pixel-art" in the brief
+// was counted as client art)
+const ART_STYLE_NAMED = /\b(?:pixel|line|ascii|vector|voxel|low[- ]?poly|flat|digital|clip|concept|8[- ]?bit|16[- ]?bit|hand[- ]?drawn|hand[- ]?painted|painted|cartoon|comic|retro|isometric)[- ]?(?:art(?:work)?|style|illustrations?|look|graphics)\b|\bart[- ](?:style|direction|deco|nouveau)\b|\b(?:in|with) (?:a|an|the) [\w -]{0,24}style\b/gi;
+const ART_NOUN = String.raw`(?:art(?:work)?s?|illustrations?|drawings?|paintings?|sprites?|comics?|sketch(?:es|book)?|renders?)`;
+const ART_SUPPLIED = new RegExp(String.raw`\b(?:key|box|cover)[- ]art\b|\bsprite[- ]?sheets?\b|\b(?:suppl(?:y|ies|ied)|provid(?:e|es|ed)|attach(?:ed|es)?|includ(?:e|es|ed)|sends?|sent|deliver(?:s|ed)?|shar(?:e|es|ed)|hands? over|handed over|we have|they have|has|have|their|its own|our|own|existing|client'?s?|commissioned)\b[^.;]{0,40}\b${ART_NOUN}\b|\b${ART_NOUN}\b[^.;]{0,30}\b(?:supplied|provided|attached|included|in hand|from the client|by the client|we have|they have|files?)\b`, 'i');
+const artSupplied = words => ART_SUPPLIED.test(String(words || '').replace(ART_STYLE_NAMED, ' '));
 const briefWords = typeof opt('brief') === 'string' ? opt('brief') : '';
 
 // The pairs of assets/craft/pairs a section's subject (its "shows" words) and family point to, at most two: the first
@@ -315,7 +327,7 @@ function decideTemper({ kind, words = '', has = '', forced } = {}) {
   else if (kind === 'product' && (['leisure','food-brand','drink-brand'].includes(pageArg) || /\b(?:food|leisure|children|children’s|children's|juice|coffee|tea|beverage|bread|spice|ice cream)\b/i.test(words))) { t='lively'; why='a food, children’s or leisure product'; }
   else if (kind === 'software' && /\b(streaks?|points|badges|habits?|levels?|xp|game)\b/i.test(words)) { t = 'lively'; why = 'an app with a game mechanic'; }
   else if (kind === 'product' && /\b(drinks?|soda|snacks?|toys?|apparel|sneakers?|music gear|synth|candy|chocolate|beer|cider)\b/i.test(words)) { t = 'lively'; why = 'a drink, snack, toy, apparel or music brand'; }
-  const art = String(has).split(',').map(s => s.trim()).includes('art') && ART_STYLE.test(words);
+  const art = String(has).split(',').map(s => s.trim()).includes('art') && artSupplied(words) && ART_STYLE.test(words);
   if (art && t !== 'loud' && (t === 'lively' || kind === 'gaming')) { t = t === 'quiet' ? 'lively' : 'loud'; why += `, supplied ${(words.match(ART_STYLE) || [])[0].toLowerCase()} art`; }
   return { temper: t, why };
 }
@@ -651,6 +663,19 @@ const STORY_FAVOURS = {
   has: { ui: { 'work-path': 1.5, 'problem-turn': 1.3 }, object: { chapters: 1.5, sequel: 1.2 }, product: { chapters: 1.3 },
     setting: { 'day-with-it': 1.5 }, art: { 'day-with-it': 1.3, chapters: 1.2 }, photo: { 'day-with-it': 1.3 }, archive: { 'catalogue-argued': 1.5 } },
 };
+// the story letter is signed: it is dealt only when the brief names someone to sign it, a person (founded by, run by,
+// "<role> <Name>", "<Name>, the founder", "I am <Name>") or a small team speaking as "we" with a named founder (r10: it
+// was dealt twice for briefs that named no one, and both builders dealt again)
+const NAME = "(?!(?:The|Our|Its|Their|This|That|These|A|An|My|Your|We|They|Each|Every|Some|Two|Three|Four)\\b)\\p{Lu}[\\p{Ll}'’-]+";
+const ROLE = '(?:[Cc]o-?)?[Ff]ounders?|[Oo]wners?|[Cc]hefs?|[Hh]ead [Bb]akers?|[Bb]akers?|[Mm]akers?|[Pp]otters?|[Ww]eavers?|[Bb]rewers?|[Rr]oasters?|[Dd]irectors?|[Pp]rincipals?|[Pp]artners?|[Pp]roprietors?|[Hh]osts?|[Ll]andlady|[Ll]andlord|[Aa]rchitects?|[Dd]esigners?';
+const SIGNER = [
+  new RegExp(`\\b(?:founded|run|owned|started|opened|made|kept|led|baked|brewed|built|designed|written|signed)\\s+by\\s+${NAME}`, 'u'),
+  new RegExp(`\\b(?:${ROLE})\\b[,:]?\\s+(?:is\\s+)?${NAME}`, 'u'),
+  new RegExp(`${NAME}(?:\\s+${NAME})?,?\\s+(?:the\\s+|our\\s+|its\\s+)?(?:${ROLE})\\b`, 'u'),
+  new RegExp(`\\b(?:I am|I'm|I’m|my name is)\\s+${NAME}`, 'u'),
+  new RegExp(`${NAME}\\s+(?:and|&)\\s+${NAME}\\s+(?:run|own|founded|started|opened|make|bake|brew|built)\\b`, 'u'),
+];
+const namesSigner = words => SIGNER.some(re => re.test(String(words || '')));
 function dealStory(h, { carry, action: act, assets, rand, forced, mappedCount }) {
   const all = lib('stories.json');
   h.stories = Array.isArray(h.stories) ? h.stories : [];
@@ -659,7 +684,8 @@ function dealStory(h, { carry, action: act, assets, rand, forced, mappedCount })
     story = all.find(s => s.id === forced);
     if (!story) throw new Error('--story needs one of ' + all.map(s => s.id).join(', '));
   } else {
-    const eligible = all.filter(s => s.kinds.includes(page));
+    const signer = namesSigner(briefWords);
+    const eligible = all.filter(s => s.kinds.includes(page) && (s.id !== 'letter' || signer));
     const withinRows = eligible.filter(s => s.beats.filter(b => b.required).length <= mappedCount);
     const fits = withinRows.length ? withinRows : eligible;
     const recent = h.stories.slice(-Math.min(3, fits.length - 1));
@@ -696,13 +722,17 @@ function groundsFor(pattern, n) {
   }
   return { pattern, bySection };
 }
-function groundLine({ bySection }) {
+// the ground a footer type stands on of its own (system.css footer types): it counts toward a quiet page's two
+const FOOTER_GROUND = { 'footer-dark': 'ground-inverse', 'footer-statement': 'ground-lit' };
+function groundLine({ bySection }, footer) {
   const names = [...new Set(bySection)].map(g => g === 'ground-surface' ? 'tint' : g === 'ground-inverse' ? 'dark' : g === 'ground-brand' ? 'brand' : 'page');
+  const fg = FOOTER_GROUND[footer], fname = fg === 'ground-inverse' ? 'dark' : 'lit';
+  const foot = !fg ? '' : ' The ' + footer + ' stands on the ' + fname + ' ground' + (bySection.includes(fg) ? ', one of these.' : names.length === 1 ? ': the page\'s second ground, so no section takes a ground of its own.' : '.');
   // the order is dealt before the builder's section rows are built, so it is a suggestion (r9 Tern: the builder gave
   // the signature section the tint the deal had put on the price row); the count and the kinds are the deal
-  if (names.length === 1) return '1 ground (' + names[0] + '): every section on it.';
+  if (names.length === 1) return '1 ground (' + names[0] + '): every section on it.' + foot;
   return names.length + ' grounds (' + names.join(', ') + '). Keep the count and the kinds; the order is a suggestion dealt before your section rows: ' + bySection.join(', ') +
-    '. Move a ' + names.filter(n => n !== 'page').join(' or ') + ' ground to the section whose content wants it (the signature, a drawn object on its own ground), never onto the hero.';
+    '. Move a ' + names.filter(n => n !== 'page').join(' or ') + ' ground to the section whose content wants it (the signature, a drawn object on its own ground), never onto the hero.' + foot;
 }
 function dealIdeas(h, carry) {
   const recent = (h.ideas || []).slice(-8);
@@ -756,6 +786,17 @@ function dealLayout(h) {
       bySection.fill('ground-surface', Math.floor(sections / 2));
     }
     out.grounds = {pattern, bySection};
+    // a quiet page stands on two grounds at most, the footer's own ground counted (footer-dark is the dark ground,
+    // footer-statement the lit one): a footer that would add a third gives way to one of the kind's footers that adds
+    // none; with none left the sections keep to the page ground (r10 Harborline: a footer type asked for a third ground)
+    const kinds = new Set(bySection), fg = FOOTER_GROUND[out.footer];
+    if (fg && !kinds.has(fg) && kinds.size >= 2) {
+      const alt = get('footer').split('|').filter(f => !FOOTER_GROUND[f] || kinds.has(FOOTER_GROUND[f]));
+      if (alt.length) {
+        out.footer = alt[Math.floor(Math.random() * alt.length)];
+        L[`${k}:footer`][L[`${k}:footer`].length - 1] = out.footer;
+      } else out.grounds = { pattern: 'one', bySection: Array(sections).fill('page') };
+    }
   }
   const densities = techPage ? 'compact|regular|compact|regular|open' : page === 'product' ? 'open|regular|compact' : 'open|regular|open|regular|compact';
   out.density = pick(`${k}:density`, densities);
@@ -792,7 +833,7 @@ function dealLayout(h) {
   if (cmd === 'plan') return out;
   console.log(`\nLAYOUT for ${k} (build the frame as dealt, choose section forms from the content):`);
   console.log(`  nav ${out.nav} · footer ${out.footer} · close ${out.close} · buttons ${out.buttons} · mark ${out.mark}`);
-  console.log('  grounds: ' + groundLine(out.grounds));
+  console.log('  grounds: ' + groundLine(out.grounds, out.footer));
   if (lines.length) {
     console.log('  compositions (markup: sections-library.md, Compositions; use only the sections the page has):');
     for (const l of lines) console.log('    ' + l);
@@ -831,7 +872,7 @@ function dealFrame(h, artPalette = false) {
   if (artPalette) palette = {id:'art'};
   else if (!opt('types-only')) {
     // a loud page may take a flat poster palette (flat-loud): four flat grounds at most, the expressive limit
-    let pals = temper === 'loud' ? lib('palettes.json').filter(p => paletteOk(p) || (p.tags.includes('flat-loud') && !isViolet(p.accent))) : palettes;
+    let pals = temper === 'loud' ? lib('palettes.json').filter(p => paletteOk(p) || (p.tags.includes('flat-loud') && violetFree(p))) : palettes;
     if (!techPage && page) pals = pals.filter(p => !color.isDark(p.bg)); // dark pages are tech only
     if (opt('dark')) pals = pals.filter(p => color.isDark(p.bg));
     if (opt('light')) pals = pals.filter(p => !color.isDark(p.bg));
@@ -922,10 +963,10 @@ if (cmd === 'deal') {
   // plan takes its palette and hero from it, so it is planned only when the brief names it (r8: --has art made the plan
   // assume client artwork the brief did not give)
   let artNote = '';
-  if (assets.has('art') && !ART_SUPPLIED.test(briefWords)) {
+  if (assets.has('art') && !artSupplied(briefWords)) {
     assets.delete('art'); has = [...assets].join(',');
-    artNote = 'left out: --has art is the client\'s own artwork in hand, and the brief names none' + (briefWords ? '' : ' (no --brief)') + '. What you draw is yours, finished to its pair; to plan on supplied art, name it in --brief.';
-  } else if (assets.has('art')) artNote = 'the client\'s own artwork, named in the brief: the palette and the hero are taken from it.';
+    artNote = 'left out: --has art is the client\'s own artwork in hand, and the brief names none' + (briefWords ? '' : ' (no --brief)') + '. Art means files the client supplied, never a style the brief names (pixel art, line art: the look you draw in). What you draw is yours, finished to its pair; to plan on supplied art, say in --brief that the client supplies it.';
+  } else if (assets.has('art')) artNote = 'the client\'s own artwork, named in the brief as supplied files: the palette and the hero are taken from it.';
   const carry = carryFor(page, opt('carry'));
   const run = (file, args) => {
     const result = runNode(file, [...args, '--json'], { encoding: 'utf8' });
@@ -1059,10 +1100,12 @@ if (cmd === 'deal') {
   const libContent = { pictures: ['photo', 'archive', 'setting', 'product', 'film', 'art'].some(a => assets.has(a)) || [...assets].some(a => /^(?:pictures|photos):\d+$/.test(a)) || carry.has('photos') || page === 'gaming',
     ui: assets.has('ui'), logos: [...assets].some(a => /^logos(?::\d+)?$/.test(a)),
     steps: carry.has('steps'), list: carry.has('list'), figures: carry.has('figures'), words: carry.has('words') };
-  const library = keep?.patterns || dealLibrary({ kind: page, rows: contentRows, content: libContent, temper, rand: rng(seed + ':library'), recent: (h.patterns || []).slice(-24), manifest: kitSections });
-  if (!keep) h.patterns = [...(h.patterns || []), ...library.sections.map(s => s.id), ...library.heroes.map(x => x.id)].slice(-40);
   // a chapters or two-part-promise page changes ground only where a chapter or half begins (the dealt pattern stays in the history)
   if ((!keep || newStory) && expressive && ['chapters', 'two-part-promise'].includes(story.id)) layout.grounds = chapterGrounds(story.id, sections);
+  // a colour turn turns a section to the page's second ground: a page whose sections stand on one ground is dealt none
+  const secondGround = new Set(layout.grounds?.bySection || ['page']).size > 1;
+  const library = keep?.patterns || dealLibrary({ kind: page, rows: contentRows, content: libContent, temper, rand: rng(seed + ':library'), recent: (h.patterns || []).slice(-24), manifest: kitSections, secondGround });
+  if (!keep) h.patterns = [...(h.patterns || []), ...library.sections.map(s => s.id), ...library.heroes.map(x => x.id)].slice(-40);
   const sub = {};
   if (page === 'gaming' && !assets.has('art')) sub.illustrate = "draw the game's own world";
   if (['product', 'tech'].includes(page) && !assets.has('photo')) sub.illustrate = 'show the product itself in a built picture';
@@ -1095,6 +1138,11 @@ if (cmd === 'deal') {
   let headline = 'across';
   if (hero.id === 'place' && (form === 'split' || form === 'bleed' && acrossRoll < .5)) headline = 'split';
   if (split && opt('view') !== 'wide' && (expressive || acrossRoll >= stackChance)) headline = 'split';
+  // a hero window of the product's own UI needs 880 x 480 at 1440 (SKILL.md, compose.md): beside a split's copy it gets
+  // five of twelve columns, about 483px, so a desktop window always runs across below the headline; only a phone view
+  // (300 x 600) fits beside it (r10 Lumen: a five-column window could not meet the rule)
+  const windowHero = !!hero.window && assets.has('ui') && !/\b(?:phone|mobile|ios|android|iphone)\b/i.test(briefWords);
+  if (split && windowHero && headline === 'split') headline = 'across';
   if (keep?.headline) headline = keep.headline;
   // a show gradient behind a hero whose headline runs across above the window: the words take the field's top, not its
   // left (r8: the left text zone fought the headline across and the window's 420 px)
@@ -1142,6 +1190,9 @@ if (cmd === 'deal') {
     'close-split': 'a tinted panel with the h2, one line, up to three supplied facts and the button, beside one picture (starter.html: template close-split)',
     'close-photo': 'the head row (h2, one line, the button), then the client’s photograph down to the links (starter.html: template close-photo)',
   };
+  // the lit ground of a tech page (data-ground on <html>): dealt from the seed and kept in plan.json with the grounds, so a
+  // second print and a --story run name the same one (r10 Moss, Harborline: it changed on every print)
+  if (techPage && layout.grounds) layout.grounds.lit = layout.grounds.lit || ['sand', 'sky', 'sage'][Math.floor(rng(seed + ':lit')() * 3)];
   const plan = {
     rhythm,
     actionColour, footerWordmark, headline, ...(requestedMascot ? {mascot: placements} : {}), ...(shows ? {shows} : {}),
@@ -1218,9 +1269,9 @@ if (cmd === 'deal') {
   // the class the checks read (footer--visit, --dark, --statement; footer-columns is the plain footer) (r8: not said)
   line('footer', plan.footer + (plan.footer === 'footer-columns' ? ' (<footer class="footer">)' : ' (<footer class="footer ' + plan.footer.replace('footer-', 'footer--') + '">)') + (footerWordmark ? ' with data-wordmark="large"' : '') + ': group supplied product parts, page sections, company routes and legal links by task. Set the name, links and supplied legal line in a row for sparse destinations. A column heading needs at least three links. Put a statement or gradient ground on the closing section, leaving the links on their own ground.');
   line('buttons', 'data-buttons="' + plan.buttons + '" on <html>' + (expressive ? ' (an expressive family, expressive.css; name its source, else take solid)' : '') + (plan.buttons === 'arrow' ? ' (keep the main button text-only)' : '') + ' · mark data-mark="' + plan.mark + '" (or the client\'s logo)');
-  line('grounds', groundLine(plan.grounds) + (techPage ? ' Use data-ground="' + ['sand', 'sky', 'sage'][Math.floor(Math.random() * 3)] + '" on <html>.' : ''));
+  line('grounds', groundLine(plan.grounds, plan.footer) + (plan.grounds?.lit ? ' Use data-ground="' + plan.grounds.lit + '" on <html>.' : ''));
   line('density', 'data-density="' + plan.density + '" on <html>');
-  line('align', plan.align + (plan.align === 'left' ? '' : gradient?.slot === 'close' ? ': use .section-head--center on proof only' : ': use .section-head--center on those headings') + '. Keep headings left on bands with a left text zone.');
+  line('align', plan.align + (plan.align === 'left' ? '' : gradient?.slot === 'close' ? ': use .section-head--center on proof only' : ': use .section-head--center on those headings') + '. Keep headings left on bands with a left text zone. A dealt pattern\'s own heading alignment wins inside its section (its pattern line says so).');
   line('pictures', plan.pictures + ': set data-pictures="' + (plan.pictures === 'square' ? 'square' : 'soft') + '" on <html>' + (plan.pictures.includes('mask') ? ' and data-picture-mask on one inset picture frame' : ''));
   for (const [key, v] of Object.entries(comps)) {
     if (key === 'feature' && !assets.has('photo')) continue;
@@ -1243,13 +1294,21 @@ if (cmd === 'deal') {
     // (a 13px label, 47px padding or a hairline there contradict the gate's cramped and section-air checks)
     const ls = patternLines(id), raw = !ls.some(l => l.startsWith('recipe: '));
     for (const l of kit ? ls.filter(l => /^(recipe|seen on) /.test(l)).map(l => raw && l.startsWith('seen on ') ? l + ' (the raw blueprint: library.mjs show ' + id + ')' : l) : ls) console.log(pad + l); };
-  library.sections.forEach((s, i) => { line('pattern ' + (i + 1), s.id + ' on ' + s.row + ': ' + s.why); blue(s.id, s.kit); });
+  // a pattern's own heading alignment wins inside its section, the page's align line holds elsewhere (r10: three builders
+  // were dealt left headings and a pattern with a centred header, and the gate failed the centred one)
+  const { patternAlign } = await import('./lib/pattern-check.mjs');
+  const alignNote = s => (s.align || patternAlign(s.id)) === 'centre'
+    ? 'heading centred: this pattern\'s own alignment wins inside its section. Set data-align="centre" on its <section> beside data-pattern and .section-head--center on its heading block; the align line holds everywhere else.'
+    : plan.align !== 'left' ? 'heading on the left: this pattern\'s own alignment wins inside its section, whatever the align line says.' : '';
+  library.sections.forEach((s, i) => { line('pattern ' + (i + 1), s.id + ' on ' + s.row + ': ' + s.why); if (alignNote(s)) console.log(pad + alignNote(s)); blue(s.id, s.kit); });
   library.heroes.forEach((x, i) => { console.log('  hero option ' + (i + 1) + '  ' + x.id + ' (' + formName(x.form) + '): an alternative to the dealt hero when the content suits it better (then data-pattern="' + x.id + '" on the hero)'); blue(x.id, x.kit); });
-  library.motion.forEach((m, i) => { line('move ' + (i + 1), m.id + ' (' + m.kind + ') on ' + m.on); blue(m.id); });
+  const groundName = g => ({ 'ground-surface': 'tint', 'ground-inverse': 'dark', 'ground-brand': 'brand' })[g] || g;
+  const turnTo = [...new Set(plan.grounds?.bySection || [])].filter(g => g !== 'page').map(groundName);
+  library.motion.forEach((m, i) => { line('move ' + (i + 1), m.id + ' (' + m.kind + ') on ' + m.on + (m.kind === 'colour-turn' ? ': it turns that section to the dealt ' + (turnTo.join(' or ') || 'second') + ' ground (put that ground there), never a colour of its own' : '')); blue(m.id); });
   if (library.motion.length || library.sections.length) line('timing', 'the milliseconds and eases above are what the studied sites did; build every reveal and move with the kit timing: 600 to 900ms on cubic-bezier(.16,1,.3,1), 60 to 90ms apart, 16 to 32px of travel, never a bounce; headings rise by line from a mask (references/motion.md)');
   motion.picks.forEach((m, i) => {
     const place = motion.rides[m.id] ? rideLine(motion.rides[m.id]) : m.fits.includes('closing') ? 'at the close' : 'in a content section';
-    line('moment ' + (i + 1), m.id + ' ' + place + (i === 0 && m.early ? ', within the first three screens' : '') + ': ' + momentSource(m.id) + ', link assets/moments/' + m.id + '/moment.css' + textRule(m.text) + (m.id === 'photo-chapters' ? '. Phone photographs flow with their captions' : m.phoneRuns ? '. Runs on a phone' : '') + ' (references/moments.md)');
+    line('moment ' + (i + 1), m.id + ' ' + place + (i === 0 && m.early ? ', within the first three screens' : '') + ': ' + momentSource(m.id) + ', link assets/moments/' + m.id + '/moment.css' + textRule(m.text) + (m.id === 'word-highlight' ? '. It lights a lead or statement paragraph (.mo-wh__text on a <p> under a short h2), never the h2: an h2 holds 8 words at most' : '') + (m.id === 'photo-chapters' ? '. Phone photographs flow with their captions' : m.phoneRuns ? '. Runs on a phone' : '') + ' (references/moments.md)');
   });
   line('scene', motion.scene ? motion.scene + ' ' + (sceneHero ? 'as the hero' : sceneClose ? 'at the close' : 'in the matching content section') + ': ' + ref + '/assets/scenes/' + motion.scene + '/demo.html. Link scenes.css and ' + motion.scene + '/scene.css and load scenes.js.' : 'none');
   line('parts', 'Copy matching static markup and its local stylesheet and script (references/interactions.md).');

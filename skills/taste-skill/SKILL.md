@@ -188,18 +188,22 @@ world within the limits of `expressive.md`, each naming its source.
    node <skill>/scripts/start.mjs plan --section-plan .taste-skill/sections.txt --page <kind> --trade <trade> --sections <n> --brief "<client words>" [--view wide] --has <photo,ui,film,object,setting,logo,art> --carry <words,list,photos,steps,figures> --action <booking|order|trial|visit|contact|link> --history .taste-skill/history.json
    ```
 
-   `--has` lists material available for this build, including verified stand-ins from the picture ladder (`art` is the client's own artwork in hand, named in the brief, never art you will draw); `--carry` is what the copy notes really hold (a price alone is no `figures`; use a meter only with several supplied prices). Pass `--subjects 3` only for three independent subjects that each need an exhibit. A single workflow gets one view. For a dated place reservation pass `--action booking --booking stay|table|class`, choosing the booked item. A service intro call uses `--action contact`; a store, download or app link `--action link` (never a form). Pass `--last-section form` when the page ends with its own form or booking panel.
+   `--has` lists material available for this build, including verified stand-ins from the picture ladder (`art` is the client's own artwork in hand, named in the brief, never art you will draw: files the client supplied, never a style the brief names, such as pixel art or line art); `--carry` is what the copy notes really hold (a price alone is no `figures`; use a meter only with several supplied prices). Pass `--subjects 3` only for three independent subjects that each need an exhibit. A single workflow gets one view. For a dated place reservation pass `--action booking --booking stay|table|class`, choosing the booked item. A service intro call uses `--action contact`; a store, download or app link `--action link` (never a form). Pass `--last-section form` when the page ends with its own form or booking panel.
    It ends with a PLAN block and writes `.taste-skill/plan.json`; run again with the same inputs it keeps that deal and prints it again (`--redeal` deals a new one). Keep the section file as input. Record the PLAN after the kind in your working plan and in the comment at the top of `<body>` when building.
    A deal history shared across projects is opt-in (`--recent <file>`); nothing is written outside the project.
 
    - **Story:** the dealt shape and its beats; keep it, or deal again with `--story <id>` for the
      one your `## Story` names (it changes the story only; the rest of the deal is kept), and say why on plan line 3.
+     The signed `letter` is dealt only when `--brief` names someone to sign it (a founder, owner or
+     maker by name, or a small team with a named founder).
    - **Temper:** pass the brief's words with `--brief "<words>"`; a lively or loud PLAN names
      `expressive.md`.
    - **Built as dealt:** palette and type (the `start.mjs css` line it prints; the client's own
      colours go through `start.mjs brand`), hero and its entrance, nav, footer, close, buttons,
      mark, action colour, headline width, wordmark, `data-density`, heading alignment, picture
-     corners. Never violet: deal again.
+     corners. A dealt pattern's own heading alignment wins inside its section: when its pattern line
+     says "heading centred", set `data-align="centre"` on that `<section>` beside `data-pattern`; the
+     align line holds everywhere else. Never violet: deal again.
    - **Grounds:** use the dealt surface for each section. **Compositions** suggest layouts for photographs with words.
    - **Prompts:** four `ideas` seeds. Take one where your content has that shape, or compose
      something else; a seed is never a part to paste.

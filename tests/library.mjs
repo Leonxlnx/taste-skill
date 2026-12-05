@@ -176,4 +176,132 @@ fs.rmSync(path.join(dot, 'plan.json'));
 assert.deepEqual(patternChecks('<main></main>', dot), [], 'no plan.json, and still a FAIL');
 assert.ok(fs.readFileSync(path.join(root, 'scripts/gate.mjs'), 'utf8').includes("(await import('./lib/pattern-check.mjs')).patternChecks("), 'gate.mjs does not run the pattern check');
 ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unknown swap FAIL pattern-missing');
+
+// heading alignment (r10: three builders were dealt left headings and a pattern with a centred header): a pattern's own
+// heading alignment wins inside its section, data-align="centre" on that section; anywhere else it FAILs pattern-align
+{
+  const { patternAlign } = await import(pathToUrl(path.join(root, 'scripts/lib/pattern-check.mjs')));
+  assert.equal(patternAlign('sec-centred-header-over-ui-card-collage'), 'centre');
+  assert.equal(patternAlign('sec-centred-heading-four-rounded-cutout-tiles'), 'centre');
+  assert.equal(patternAlign('sec-split-square-tile-pair-centred-object'), 'left', 'a centred object is no centred heading');
+  assert.equal(patternAlign('sec-news-three-article-cards-centred-link'), 'left');
+  const centredRow = { id: '#tiles', family: 'product-shelf', shows: 'four relics as tiles', text: 'four relics as tiles' };
+  const kitCentred = [{ id: 'sec-centred-header-over-ui-card-collage', file: 'assets/sections/sec-centred-header-over-ui-card-collage.html', kinds: ['software'], needs: { ui: 'cards' }, motion: ['reveal:up'] }];
+  const d = dealLibrary({ kind: 'software', content: { ui: true }, rand: rng('align'), manifest: kitCentred, rows: [{ id: '#crm', family: 'wide-product-view', shows: 'the CRM record' }, centredRow] });
+  const crm = d.sections.find(s => s.row === '#crm');
+  assert.ok(crm && crm.id === 'sec-centred-header-over-ui-card-collage' && crm.align === 'centre', 'the kit collage is dealt with align centre: ' + JSON.stringify(d.sections));
+  for (const s of d.sections) assert.equal(s.align, patternAlign(s.id), s.id + ' align');
+  fs.writeFileSync(path.join(dot, 'plan.json'), JSON.stringify({ patterns: { sections: [{ id: 'sec-centred-header-over-ui-card-collage', row: '#crm', align: 'centre' }, { id: 'sec-tile-pair-caption-inside', row: '#pair', align: 'left' }] } }));
+  fs.rmSync(path.join(dot, 'copy.md'), { force: true });
+  const body = '<h2>A heading</h2><p>Real words in this section, enough of them to count as content.</p>';
+  const centredOk = `<section data-pattern="sec-centred-header-over-ui-card-collage" data-align="centre">${body}</section><section data-pattern="sec-tile-pair-caption-inside">${body}</section>`;
+  assert.deepEqual(patternChecks(centredOk, dot), [], 'a centred pattern with data-align="centre": ' + JSON.stringify(patternChecks(centredOk, dot)));
+  f = patternChecks(`<section data-pattern="sec-centred-header-over-ui-card-collage">${body}</section><section data-pattern="sec-tile-pair-caption-inside" data-align="centre">${body}</section>`, dot);
+  assert.deepEqual(f.map(x => x.check), ['pattern-align'], 'data-align="centre" on a left pattern: ' + JSON.stringify(f));
+  assert.match(f[0].msg, /sec-tile-pair-caption-inside, which the plan did not deal with a centred heading/);
+  f = patternChecks(centredOk + `<section data-align="center">${body}</section>`, dot);
+  assert.deepEqual(f.map(x => x.check), ['pattern-align'], 'data-align on a section with no pattern: ' + JSON.stringify(f));
+  const printed = spawnSync(process.execPath, [path.join(root, 'scripts/start.mjs'), 'plan', '--page', 'place', '--trade', 'bakery', '--carry', 'photos,list', '--seed', 'lib-plan', '--no-recent', '--no-record', '--redeal'], { cwd: dir, encoding: 'utf8', windowsHide: true, timeout: 60000 });
+  assert.equal(printed.status, 0, printed.stderr);
+  const p2 = JSON.parse(fs.readFileSync(path.join(dot, 'plan.json'), 'utf8'));
+  for (const s of p2.patterns.sections) {
+    assert.equal(s.align, patternAlign(s.id), 'plan.json records each pattern\'s align');
+    const at = printed.stdout.indexOf(s.id + ' on ' + s.row + ': '), next = printed.stdout.slice(at).split('\n')[1];
+    if (s.align === 'centre') assert.match(next, /heading centred: this pattern's own alignment wins inside its section\. Set data-align="centre"/);
+    else if (p2.align === 'left') assert.ok(!/heading centred/.test(next), 'a left pattern is told to centre');
+  }
+  assert.match(printed.stdout, /^  align +.*A dealt pattern's own heading alignment wins inside its section/m);
+  ok('heading alignment: a pattern\'s own wins in its section (align in plan.json, the PLAN line, data-align="centre"); data-align elsewhere FAILs pattern-align');
+}
+// a dealt hero option built in place of the dealt hero (r10 Lumen: the plan's alternative heroes failed deal-drift), and no
+// hero window under 880 x 480: a split's five columns hold about 483px, so a desktop window runs across
+{
+  const { builtHeroOption } = await import(pathToUrl(path.join(root, 'scripts/lib/pattern-check.mjs')));
+  const plan = { patterns: { heroes: [{ id: 'hero-split-text-left-device-mockups-right', form: 'hero-product' }, { id: 'hero-centred-headline-then-wide-media', form: 'hero-media-below' }] } };
+  const hero = (id) => `<main><section class="hero"${id ? ` data-pattern="${id}"` : ''}><h1>Calls become notes</h1><p>Every sales call written into the CRM.</p></section></main>`;
+  assert.equal(builtHeroOption(hero('hero-centred-headline-then-wide-media'), plan), 'hero-centred-headline-then-wide-media', 'a built hero option is found');
+  assert.equal(builtHeroOption(hero(null), plan), null, 'a hero without data-pattern is no option');
+  assert.equal(builtHeroOption(hero('hero-tilted-sticker-word-pair'), plan), null, 'a hero option the plan did not deal');
+  assert.equal(builtHeroOption(hero('hero-centred-headline-then-wide-media'), {}), null, 'no dealt options');
+  assert.ok(fs.readFileSync(path.join(root, 'scripts/gate.mjs'), 'utf8').includes("builtHeroOption(html, machine)"), 'gate.mjs deal-drift does not read the built hero option');
+  const heroes = JSON.parse(fs.readFileSync(path.join(root, 'assets/layout/heroes.json'), 'utf8')).heroes;
+  const windowed = new Set(heroes.filter((x) => x.window).map((x) => x.id));
+  const hdir = fs.mkdtempSync(path.join(temp, 'window-'));
+  fs.mkdirSync(path.join(hdir, '.taste-skill'));
+  let splits = 0;
+  for (let i = 0; i < 24; i++) {
+    const r = spawnSync(process.execPath, [path.join(root, 'scripts/start.mjs'), 'plan', '--page', 'software', '--has', 'ui', '--seed', 'window-' + i, '--no-recent', '--no-record', '--redeal', '--brief', 'Lumen writes the CRM notes of every sales call'], { cwd: hdir, encoding: 'utf8', windowsHide: true, timeout: 60000 });
+    assert.equal(r.status, 0, r.stderr);
+    const q = JSON.parse(fs.readFileSync(path.join(hdir, '.taste-skill/plan.json'), 'utf8'));
+    if (windowed.has(q.hero) && ['split', 'collage', 'triptych'].includes(q.hero)) { splits++; assert.equal(q.headline, 'across', `seed ${i}: a ${q.hero} hero with a product window was dealt the split headline (five columns, under 880px)`); }
+  }
+  assert.ok(splits > 0, 'no split or collage hero in 24 software deals');
+  for (const p of families.heroes.filter((x) => x.deal && ['hero-product', 'hero-split'].includes(x.form))) assert.match(p.recipe, /880 × 480px/, p.id + ': its recipe does not hold the window to 880 x 480');
+  ok(`a built hero option is the page's hero for deal-drift; ${splits} split or collage heroes with a product window all run the window across (880 x 480)`);
+}
+// the dealable recipes and moves keep the house rules (r10: "alternating tilt" on a quiet page, a berth scrub over 7200px,
+// word-highlight on a 12-40 word h2): no h2 over 8 words, one screen a pinned step, no tag, badge or outline in a name, nothing
+// that turns on a quiet page, no move past four screens or with a bounce
+{
+  const recipes = [...families.sections, ...families.heroes].filter((p) => p.deal);
+  for (const p of recipes) {
+    for (const m of p.recipe.matchAll(/(\d+) to (\d+) words as the h2/g)) assert.ok(Number(m[2]) <= 8, p.id + ': an h2 of ' + m[0]);
+    if (/\bpinned\b/.test(p.recipe) && p.form === 'steps') assert.match(p.recipe, /one screen of scroll a step at most/, p.id + ': a pinned step recipe without its screen');
+    const name = p.recipe.split('. ')[0].replace(/\([^)]*\)/g, '');
+    assert.ok(!/\b(?:tag|badges?|outlined|label|cycling|loop|typed|headline-less|tilt(?:ed)?|rotating|tumble)\b/i.test(name), p.id + ': its recipe name asks for ' + name);
+    if (/tilt|rotat|tumble|fans?-|sticker/.test(p.id)) assert.match(p.recipe, /dealt on lively and loud pages only/, p.id + ': a turning pattern dealable on a quiet page');
+  }
+  const LONG = (p) => (p.blueprint?.numbers?.scrollPx || 0) > 3600 || /bounce|elastic|back\.out|overshoot/i.test((p.blueprint?.at1440 || '') + ' ' + (p.motion || ''));
+  const NEVER = ['mo-scroll-infinite-scene-loop', 'mo-loop-clock-blink', 'mo-text-glyph-slot-roll'];   // a scroll-jack, a blink, a looping heading
+  let scramble = 0;
+  const quietRows = (kind) => ROWS[kind].map((t, j) => ({ id: 'r' + j, text: t, family: t.split(' |')[0], shows: t.split('shows ')[1] }));
+  let lively = 0;
+  for (const kind of ['place', 'software', 'service', 'product', 'tech', 'gaming']) for (let i = 0; i < 30; i++) for (const temper of ['quiet', 'lively']) {
+    const d = dealLibrary({ kind, rows: [...quietRows(kind), { id: 'statement', family: 'editorial-statement', shows: 'the belief' }, { id: 'steps', family: 'steps', shows: 'three steps' }], content: { ...CONTENT[kind], steps: true }, temper, rand: rng(kind + '-rules-' + temper + i) });
+    for (const s of [...d.sections, ...d.heroes]) {
+      const p = byId.get(s.id);
+      if (temper === 'quiet') assert.ok(!/dealt on lively and loud pages only/.test(p?.recipe || ''), kind + ': a quiet page was dealt ' + s.id);
+      else if (/dealt on lively and loud pages only/.test(p?.recipe || '')) lively++;
+    }
+    for (const m of d.motion) assert.ok(!LONG(byId.get(m.id)), kind + '/' + temper + ': the move ' + m.id + ' runs past four screens or bounces');
+    for (const m of d.motion) assert.ok(!NEVER.includes(m.id), kind + '/' + temper + ': the move ' + m.id + ' jacks the scroll or loops');
+    if (temper === 'quiet' && d.motion.some((m) => /scramble|3d/.test(m.id))) scramble++;
+  }
+  assert.ok(lively > 0, 'a lively page never took a pattern that turns');
+  assert.equal(scramble, 0, 'a quiet page took a scramble decode or a 3D turn');
+  const wh = JSON.parse(fs.readFileSync(path.join(root, 'assets/moments/word-highlight/meta.json'), 'utf8'));
+  assert.ok(!/\bh2\b/.test(wh.text.sel) && /never on an h2/.test(wh.needs.words), 'word-highlight still asks for an h2: ' + wh.text.sel + ' / ' + wh.needs.words);
+  assert.ok(!/querySelector\([^)]*\bh2\b/.test(fs.readFileSync(path.join(root, 'assets/moments/word-highlight/moment.js'), 'utf8')), 'word-highlight still lights an h2');
+  assert.match(fs.readFileSync(path.join(root, 'scripts/moments.mjs'), 'utf8'), /m\.id === 'word-highlight'\) \{ rides\[m\.id\] = statement \? 'close' : 'statement'/);
+  ok(`the dealable recipes keep the h2 to 8 words, a pinned step to one screen and their names free of tags, badges, outlines and turns; quiet pages get no turning pattern (lively took ${lively}); no move past four screens or with a bounce; word-highlight lights a paragraph`);
+}
+// weak fits (r10 Ostra: three news article cards on a shop's pieces) and kit sections (r10: 3 of 10 builders started from
+// one): a pattern whose name gives it a subject only on a row about it, a family bound to one content keeps its forms, an
+// annotated plate is a picture, and a kit section of any of a row's forms wins
+{
+  const pieces = { id: '#pieces', family: 'inventory', shows: 'sheets, pillowcases and throws with prices', text: 'sheets, pillowcases and throws with prices' };
+  const journal = { id: '#journal', family: 'event-list', shows: 'the latest news and articles from the studio', text: 'the latest news and articles from the studio' };
+  let news = 0;
+  for (let i = 0; i < 20; i++) {
+    const shop = dealLibrary({ kind: 'product', rows: [pieces], content: {}, rand: rng('pieces-' + i) });
+    assert.ok(!shop.sections.some((s) => /news|article|link-index/.test(s.id)), 'a shop\'s pieces were dealt ' + JSON.stringify(shop.sections.map((s) => s.id)));
+    if (dealLibrary({ kind: 'service', rows: [journal], content: { pictures: true }, rand: rng('journal-' + i) }).sections.some((s) => /news/.test(s.id))) news++;
+  }
+  assert.ok(news > 0, 'a journal row is never dealt a news pattern');
+  assert.deepEqual(rowForms({ family: 'pricing', shows: 'the three ways to work with us' }, { pictures: true }), ['pricing'], 'a pricing row took the forms of its words');
+  assert.deepEqual(rowForms({ family: 'faq', shows: 'questions about the work and the rooms' }, { pictures: true }), ['faq']);
+  assert.ok(!rowForms({ family: 'annotated-plate', shows: 'the camera with its parts named' }, { ui: true, pictures: true }).includes('product-view'), 'an annotated plate is no product UI view');
+  assert.ok(rowForms({ family: 'split', shows: 'the studio at work' }, { pictures: true }).includes('photo-story'), 'a split row still takes the forms of its words');
+  const manifest = JSON.parse(fs.readFileSync(path.join(root, 'assets/sections/manifest.json'), 'utf8'));
+  const kitList = Array.isArray(manifest) ? manifest : manifest.sections;
+  let kitsDealt = 0, deals = 0;
+  for (const kind of ['place', 'service', 'software']) for (let i = 0; i < 10; i++) {
+    const rows = ROWS[kind].map((t, j) => ({ id: 'r' + j, text: t, family: t.split(' |')[0], shows: t.split('shows ')[1] }));
+    const d = dealLibrary({ kind, rows, content: CONTENT[kind], rand: rng(kind + '-kits-' + i), manifest: kitList });
+    kitsDealt += d.sections.filter((s) => s.kit).length; deals++;
+    for (const s of d.sections.filter((x) => x.kit)) assert.ok(rowForms(rows.find((r) => r.id === s.row), CONTENT[kind]).includes(s.form), s.id + ' dealt on a row whose forms it does not fit');
+  }
+  assert.ok(kitsDealt / deals >= 2, 'kit sections per deal: ' + (kitsDealt / deals).toFixed(1));
+  ok(`no news, article or link-index pattern on a shop's pieces (a journal row takes one ${news} of 20 times); bound families keep their forms; ${(kitsDealt / deals).toFixed(1)} kit sections a deal on place, service and software`);
+}
 fs.rmSync(dir, { recursive: true, force: true });

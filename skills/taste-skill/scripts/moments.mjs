@@ -568,6 +568,9 @@ function cmdPick(a) {
   const rideRoll = rng(out.seed + ':headings');
   for (const [i, m] of out.picks.entries()) {
     if (!headingMoments.has(m.id)) continue;
+    // word-highlight needs 12 to 40 words, which an h2 (8 at most) never holds: it lights the statement paragraph of the
+    // main claim, else the close's lead, never an h2 of a content section (r10 Pebble)
+    if (m.id === 'word-highlight') { rides[m.id] = statement ? 'close' : 'statement'; statement = true; continue; }
     if (carry.has('words') && !statement && rideRoll() < 1 / 3) { rides[m.id] = 'statement'; statement = true; }
     else rides[m.id] = i > 0 && !sceneMeta?.fits?.includes('close') && !out.picks.some(p => p.fits.length === 1 && p.fits[0] === 'closing') && rideRoll() < 0.5 ? 'close' : 'h2';
   }
