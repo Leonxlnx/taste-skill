@@ -10223,7 +10223,8 @@
    "subject": "detail",
    "motif": "pillow",
    "trades": [
-    "hotel"
+    "hotel",
+    "shop"
    ],
    "orientation": "landscape",
    "ratio": 1.5,
@@ -10253,7 +10254,8 @@
    "subject": "detail",
    "motif": "bedding",
    "trades": [
-    "hotel"
+    "hotel",
+    "shop"
    ],
    "orientation": "landscape",
    "ratio": 1.25,
@@ -10284,7 +10286,8 @@
    "motif": "window seat",
    "trades": [
     "hotel",
-    "wellness"
+    "wellness",
+    "interior"
    ],
    "orientation": "portrait",
    "ratio": 0.66,
@@ -12337,9 +12340,14 @@
     {
      "w": 1800,
      "file": "img/m64480682-1800.webp"
+    },
+    {
+     "w": 2400,
+     "file": "img/m64480682-2400.webp"
     }
    ],
-   "lqip": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAABQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JagCdMoADQxzfGmQ3URJ0XdbQAPl7CXzgnguNFT/4f6uZrhc0Sglenw3nUk7dL+lKDysyeJcVNnHFYabHJhGKU2cgKr5iXUMSUvpK9cU+hibOxVWoBIrHZIOXt9JPEP2t/Wec/nX+2kiVFzAb+H+pwj/VAAAA"
+   "lqip": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAABQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JagCdMoADQxzfGmQ3URJ0XdbQAPl7CXzgnguNFT/4f6uZrhc0Sglenw3nUk7dL+lKDysyeJcVNnHFYabHJhGKU2cgKr5iXUMSUvpK9cU+hibOxVWoBIrHZIOXt9JPEP2t/Wec/nX+2kiVFzAb+H+pwj/VAAAA",
+   "lead": true
   },
   {
    "id": "m61660046",
@@ -12736,9 +12744,14 @@
     {
      "w": 1800,
      "file": "img/m62280658-1800.webp"
+    },
+    {
+     "w": 2400,
+     "file": "img/m62280658-2400.webp"
     }
    ],
-   "lqip": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAADQAwCdASoYABAAPu1iqU2ppaQiMAgBMB2JYwCw7B6Q+0XP/KM+VYAA/u6hlKiD2cTfQCDh+PvixqWg1A0ygFEtvuaqsU7gANLQgZ+cL9t6mJZy0C5kPYo0lswXyt29sSwAAA=="
+   "lqip": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAADQAwCdASoYABAAPu1iqU2ppaQiMAgBMB2JYwCw7B6Q+0XP/KM+VYAA/u6hlKiD2cTfQCDh+PvixqWg1A0ygFEtvuaqsU7gANLQgZ+cL9t6mJZy0C5kPYo0lswXyt29sSwAAA==",
+   "lead": true
   },
   {
    "id": "m61660299",
@@ -12775,9 +12788,14 @@
     {
      "w": 1800,
      "file": "img/m61660299-1800.webp"
+    },
+    {
+     "w": 2400,
+     "file": "img/m61660299-2400.webp"
     }
    ],
-   "lqip": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAAAQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JagCdMoACABTTmOkKV6JNAADL/qeXRK/oCoYb6tK2Nt7m8Rr+26ftQhRw1EgnOWsU6DZE3gGzgGNcfR0KfScx/VSY4LHTbqroeozNncLdi1sJ2lWs4kbm3b7Tp+2Rumn2SKFzTNuiRXcuYIxYc9Vnrpq48asYj+Os6tB2q3WRgNC9mAdEJ9NFFDDwYAAA"
+   "lqip": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAAAQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JagCdMoACABTTmOkKV6JNAADL/qeXRK/oCoYb6tK2Nt7m8Rr+26ftQhRw1EgnOWsU6DZE3gGzgGNcfR0KfScx/VSY4LHTbqroeozNncLdi1sJ2lWs4kbm3b7Tp+2Rumn2SKFzTNuiRXcuYIxYc9Vnrpq48asYj+Os6tB2q3WRgNC9mAdEJ9NFFDDwYAAA",
+   "lead": true
   },
   {
    "id": "m61664165",
@@ -13158,7 +13176,7 @@
    ],
    "calm": "none",
    "quality": 7,
-   "by": "henry fournier henryatpull",
+   "by": "henry fournier",
    "licence": "CC0 1.0",
    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
    "page": "https://commons.wikimedia.org/wiki/File:Row_of_wine_glasses_in_close-up_(Unsplash).jpg",
@@ -13441,7 +13459,7 @@
    ],
    "calm": "none",
    "quality": 7,
-   "by": "wu yi takeshi2",
+   "by": "wu yi",
    "licence": "CC0 1.0",
    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
    "page": "https://commons.wikimedia.org/wiki/File:Wu_yi_2017_(Unsplash).jpg",
@@ -14391,7 +14409,8 @@
      "file": "img/m74176853-2400.webp"
     }
    ],
-   "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAwBACdASoYAA4APu1iqk2ppaQiMAgBMB2JaACdMoR8eCmtLUszvWdTKIAA96UWQurw/Z6q8URES4QYFjvf3+Li6GG6T3fmEsFfQ/7CAHh5uOIvrP0M4kzbMD+qbsvEA94l9hxgQ2ykk0We/sM0dMeGQofn6O1AYAA="
+   "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAwBACdASoYAA4APu1iqk2ppaQiMAgBMB2JaACdMoR8eCmtLUszvWdTKIAA96UWQurw/Z6q8URES4QYFjvf3+Li6GG6T3fmEsFfQ/7CAHh5uOIvrP0M4kzbMD+qbsvEA94l9hxgQ2ykk0We/sM0dMeGQofn6O1AYAA=",
+   "house": true
   },
   {
    "id": "m62222857",
@@ -15931,7 +15950,7 @@
    ],
    "calm": "none",
    "quality": 7,
-   "by": "manu schwendener manuschwendener",
+   "by": "manu schwendener",
    "licence": "CC0 1.0",
    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
    "page": "https://commons.wikimedia.org/wiki/File:Carpenter_and_wheelwright_from_Borre_(Unsplash).jpg",
@@ -16012,7 +16031,7 @@
    ],
    "calm": "none",
    "quality": 7,
-   "by": "s w wengenroad",
+   "by": "s w",
    "licence": "CC0 1.0",
    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
    "page": "https://commons.wikimedia.org/wiki/File:Woodworking_workshop_(Unsplash).jpg",
@@ -16540,7 +16559,7 @@
    ],
    "calm": "top",
    "quality": 7,
-   "by": "freddie marriage fredmarriage",
+   "by": "freddie marriage",
    "licence": "CC0 1.0",
    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
    "page": "https://commons.wikimedia.org/wiki/File:Laptop_on_desk_book_stacks_(Unsplash).jpg",
@@ -16657,7 +16676,7 @@
    ],
    "calm": "none",
    "quality": 8,
-   "by": "chuttersnap chuttersnap",
+   "by": "chuttersnap",
    "licence": "CC0 1.0",
    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
    "page": "https://commons.wikimedia.org/wiki/File:Container_terminal_from_above_(Unsplash).jpg",
@@ -16701,7 +16720,7 @@
    ],
    "calm": "none",
    "quality": 7,
-   "by": "chuttersnap chuttersnap",
+   "by": "chuttersnap",
    "licence": "CC0 1.0",
    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
    "page": "https://commons.wikimedia.org/wiki/File:Large_cargo_port_(Unsplash).jpg",
@@ -16784,7 +16803,7 @@
    ],
    "calm": "none",
    "quality": 7,
-   "by": "chuttersnap chuttersnap",
+   "by": "chuttersnap",
    "licence": "CC0 1.0",
    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
    "page": "https://commons.wikimedia.org/wiki/File:Shipping_terminal_in_Singapore_(Unsplash).jpg",
@@ -17115,6 +17134,575 @@
     }
    ],
    "lqip": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAAAQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JQBOgA/Cy8jwJUqRqR0x/QAD+oqrjMvh2dNsOpO9N/l1li8s13/ZJzh60dJpd9txpB7LDNEC6BJHSLisViKa7wsu0Dv2poehYxQgXu1r3m17qgb1aUzWN7E3agUgD0QyJY5VQdM2zkBoQedVOPeplKbeGP0AGuMi1DCMxAAA="
+  },
+  {
+   "id": "m61715593",
+   "source": "commons",
+   "alt": "Bentwood chair at a round wooden table with a cup in a pale room",
+   "subject": "detail",
+   "motif": "bentwood chair",
+   "trades": [
+    "interior"
+   ],
+   "orientation": "portrait",
+   "ratio": 0.66,
+   "tone": "mid",
+   "colours": [
+    "brown",
+    "dark brown",
+    "sage",
+    "beige"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Ryan Riggins",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Ryan_Riggins_2017-02-13_(Unsplash).jpg",
+   "width": 3264,
+   "height": 4928,
+   "set": "stock-2026-12-interior-light",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61715593-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61715593-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAABwAwCdASoQABgAPu1iqU2ppaOiMAgBMB2JQAALH5LJBCuDgBAA/ouin93fJinD704OnxHJO5X/eU7oNBIOaS9pTIZ56aAIngfgoARB5UPf/DENX1ZLIMWim9p2c31TIamvjDBHvWmZavwmYqssn2I63WhACAAA"
+  },
+  {
+   "id": "m61803613",
+   "source": "commons",
+   "alt": "White table with two potted succulents and a cup of pencils before a grey sofa",
+   "subject": "detail",
+   "motif": "table with succulents",
+   "trades": [
+    "interior",
+    "office"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "light",
+   "colours": [
+    "light grey",
+    "dark brown",
+    "white",
+    "slate blue"
+   ],
+   "calm": "bottom",
+   "quality": 7,
+   "by": "Breather",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Chairs,_sofa,_plants,_pencils_(Unsplash).jpg",
+   "width": 5457,
+   "height": 3638,
+   "set": "stock-2026-12-interior-light",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61803613-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61803613-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAAAQBACdASoYABAAPu1iqU2ppaQiMAgBMB2JZQAARqaZkXbdHy9lcz4vMAD+2q/kuVDWflUQzkiqLn4woifW7/lFFlihfeXy6RAmYc2EOCH+gIGQP7BVjHWlqPQetnBY2a6jKcsgiBpRyErUI9U0kzwHClxCg/bdTOfeK9cVd1BFb2ffDRxN1rVv35IO/WFjH9/hjMtchgAAAA=="
+  },
+  {
+   "id": "m61802737",
+   "source": "commons",
+   "alt": "Pale desk with a black wall lamp and cards on a leaning ladder",
+   "subject": "detail",
+   "motif": "desk and wall lamp",
+   "trades": [
+    "interior",
+    "studio"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "light",
+   "colours": [
+    "white",
+    "off-white",
+    "grey"
+   ],
+   "calm": "right",
+   "quality": 7,
+   "by": "Breather",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Minimalist_office_decor_at_1540_7th_St_(Unsplash).jpg",
+   "width": 3600,
+   "height": 2400,
+   "set": "stock-2026-12-interior-light",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61802737-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61802737-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAADwAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JaQAAXBugvKkfR2OaqIZgAP7vw6C0uEmyQfDMrrPTPdszc9B+la7R9aDCxd4IM27/f1nC5rRFO3at+XYvGjoo1InISK0rp6JOyM+E9v8th/fqjJ8vAAAA"
+  },
+  {
+   "id": "m61879398",
+   "source": "commons",
+   "alt": "White pillows on a bed against a dark blue wall with a brass bedside lamp",
+   "subject": "detail",
+   "motif": "pillows and lamp",
+   "trades": [
+    "hotel"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "black",
+    "dark green",
+    "white",
+    "charcoal"
+   ],
+   "calm": "none",
+   "quality": 8,
+   "by": "Rhema Kallianpur",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Bedside_(Unsplash).jpg",
+   "width": 4096,
+   "height": 2730,
+   "set": "stock-2026-12-hotel-rooms",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61879398-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61879398-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAQBACdASoYABAAPu1iqU2ppaQiMAgBMB2JZQAAQxlBa5u/WlNZlEE2wAD+8Nr/Fn+oN1H7lgokzfZI601m2Iuv5qN1igsSSX5HjH5A+hqeXdsbYd0XX6fhzN62Jpv2v3quWn1QDdEikF/oH8IAAA=="
+  },
+  {
+   "id": "m61782104",
+   "source": "commons",
+   "alt": "Wooden hut on a golden alpine meadow below grey peaks",
+   "subject": "landscape",
+   "motif": "hut on the meadow",
+   "trades": [
+    "hotel",
+    "outdoors"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.78,
+   "tone": "light",
+   "colours": [
+    "beige",
+    "brown",
+    "cream",
+    "warm brown"
+   ],
+   "calm": "top",
+   "quality": 8,
+   "by": "Pietro De Grandi",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Pietro_De_Grandi_2017_(Unsplash).jpg",
+   "width": 6000,
+   "height": 3375,
+   "set": "stock-2026-12-alpine",
+   "terrain": [
+    "mountain",
+    "field"
+   ],
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61782104-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61782104-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADQAwCdASoYAA4APu1iqk2ppaQiMAgBMB2JZgC06B6DUvUh4HKPwHAA/o04j6lcN48/cXcRp7A3f6QYR3y74O2HvQ6pJE1h6364juY9llF0Zom1E7R4MGvrv4R/DJvagdjrXRAA"
+  },
+  {
+   "id": "m61699422",
+   "source": "commons",
+   "alt": "Alpine meadow with fir trees and a long valley of blue ridges",
+   "subject": "landscape",
+   "motif": "meadow and firs",
+   "trades": [
+    "hotel",
+    "outdoors"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "slate blue",
+    "charcoal",
+    "gold",
+    "white"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Roman Schurte",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Villages_in_the_mountain_valley_(Unsplash).jpg",
+   "width": 6000,
+   "height": 4000,
+   "set": "stock-2026-12-alpine",
+   "lead": true,
+   "terrain": [
+    "mountain",
+    "forest",
+    "field"
+   ],
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61699422-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61699422-1800.webp"
+    },
+    {
+     "w": 2400,
+     "file": "img/m61699422-2400.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAAAwBACdASoYABAAPu1iqk4ppaQiMAgBMB2JbACdMoADUh8UarGUizGAdMAA/rIyNOluiX+CaXdoT3OyXSMIZJWuWCLXP1nPIU5GdV7+F7iJZeV4aCKyQaNyC4cxveDRnKQCMoyjPqor/S2zwkI4IGC2zlcbemH30A85tX9e45yni5H1yF0FAAAA"
+  },
+  {
+   "id": "m61657078",
+   "source": "commons",
+   "alt": "Green valley with scattered huts below sharp snowy peaks",
+   "subject": "landscape",
+   "motif": "green valley",
+   "trades": [
+    "hotel",
+    "outdoors"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "charcoal",
+    "sky blue",
+    "slate blue"
+   ],
+   "calm": "top",
+   "quality": 8,
+   "by": "Gabriel Garcia Marengo",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Picturesque_mountain_valley_(Unsplash).jpg",
+   "width": 7360,
+   "height": 4912,
+   "set": "stock-2026-12-alpine",
+   "lead": true,
+   "terrain": [
+    "mountain",
+    "field"
+   ],
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61657078-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61657078-1800.webp"
+    },
+    {
+     "w": 2400,
+     "file": "img/m61657078-2400.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JaACdK78AvmacgPIDv+myJAD4zIPBROza9rcHmCOTF5AJzeAtj7BVEQn1i7G27pPy5B14NhrwRNMrvIIHflmWo7wNUox+y+/seGl/jxMqWbge9/CkK8ewtz1chBAsMAA="
+  },
+  {
+   "id": "m61671753",
+   "source": "commons",
+   "alt": "Ski village at the foot of a snowy peak with runs above the roofs",
+   "subject": "landscape",
+   "motif": "ski village",
+   "trades": [
+    "hotel",
+    "outdoors"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "light",
+   "colours": [
+    "light grey",
+    "slate blue",
+    "sky blue",
+    "white"
+   ],
+   "calm": "none",
+   "quality": 8,
+   "by": "Toa Heftiba",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Snowy_village_and_mountains_(Unsplash).jpg",
+   "width": 5184,
+   "height": 3456,
+   "set": "stock-2026-12-alpine",
+   "lead": true,
+   "terrain": [
+    "snow",
+    "mountain"
+   ],
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61671753-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61671753-1800.webp"
+    },
+    {
+     "w": 2400,
+     "file": "img/m61671753-2400.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAADwAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JZQCdAB6uiceJ5mquhB6AAP7tch3FGmPqBWoXqHQbgO6lNUBYo/SI1mLaj9nBQrw2okK4N9CkP0Ir7DjwP/AORxj/PwruN8q/xg83KMDNfH858W4CM+snP/woJQvkj1xpKGVZ8dbmZujdxqqjMttAAAA="
+  },
+  {
+   "id": "m62217851",
+   "source": "commons",
+   "alt": "Snowy mountain village among firs at dusk",
+   "subject": "landscape",
+   "motif": "village at dusk",
+   "trades": [
+    "hotel",
+    "outdoors"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "slate blue",
+    "navy",
+    "grey",
+    "teal"
+   ],
+   "calm": "top",
+   "quality": 7,
+   "by": "Alexandr Podvalny",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Bukovel_mountain_sunset_(Unsplash).jpg",
+   "width": 4256,
+   "height": 2832,
+   "set": "stock-2026-12-alpine",
+   "terrain": [
+    "snow",
+    "mountain",
+    "forest"
+   ],
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m62217851-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m62217851-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAADwAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JQBOmUABpuqUIwmph2mQwAP1QhdbZJJ4oN0LN7H5D6Ovtt0CFeYmfA4rrCnV3ClTuEaaZ3UJ6PYgktSMiRyY3y/HoMGr69Vm8wSikhr3V8qCwwVlmekGi7T8Jd/NWLpMYVrM8pFfSHhuY+TF9IAAA"
+  },
+  {
+   "id": "m50678590",
+   "source": "commons",
+   "alt": "Village with a white church in a green valley below a dark peak",
+   "subject": "landscape",
+   "motif": "valley village",
+   "trades": [
+    "hotel",
+    "outdoors"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "sky blue",
+    "navy",
+    "moss green",
+    "charcoal"
+   ],
+   "calm": "top",
+   "quality": 8,
+   "by": "kira_fotografie",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:%D0%A5%D0%B8%D1%80%D1%88%D0%B5%D0%B3%D0%B3.jpg",
+   "width": 6000,
+   "height": 4000,
+   "set": "stock-2026-12-alpine",
+   "lead": true,
+   "terrain": [
+    "mountain",
+    "field"
+   ],
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m50678590-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m50678590-1800.webp"
+    },
+    {
+     "w": 2400,
+     "file": "img/m50678590-2400.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAAAQBACdASoYABAAPu1iqU2ppaQiMAgBMB2JbACdACHSx8aCCp2O6Y3dvgD+WUN+SKuZtK5iuSPAMmeQTW7ucO8MaairCQ7bMWcfCGlb2F5N8wlpnixuMT+OPRFXWUOuMEs7KLdkJTNL7r8sZdkfB3SLwZRQKTZmyWrMEW2MKSJX6cthM5pNN5gFHAA="
+  },
+  {
+   "id": "m62189504",
+   "source": "commons",
+   "alt": "Green slopes and boulders below snow-streaked mountains",
+   "subject": "landscape",
+   "motif": "snowy slopes",
+   "trades": [
+    "hotel",
+    "outdoors"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "dark green",
+    "moss green",
+    "charcoal",
+    "light grey"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Cosmic Timetraveler",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Grassy_snowy_mountains,_Geiranger_(Unsplash).jpg",
+   "width": 5999,
+   "height": 3989,
+   "set": "stock-2026-12-alpine",
+   "terrain": [
+    "mountain"
+   ],
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m62189504-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m62189504-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAADQAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JQBYdg3ZcnV9fwYweOToA/t9hR0dg+0imaw3at60NtB/n5MHzDn5x/9nO4WT98bTRXr3sMZL6cAuaL5s9vz9De2CziS2OYNzYBiYBeqYSbQxoqYf/GAAA"
+  },
+  {
+   "id": "m61889441",
+   "source": "commons",
+   "alt": "Frosted pine forest on rolling hills under a blue sky",
+   "subject": "landscape",
+   "motif": "frosted forest",
+   "trades": [
+    "hotel",
+    "outdoors"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "dark",
+   "colours": [
+    "navy",
+    "charcoal",
+    "slate blue",
+    "teal"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Gérôme Bruneau",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:A_cabin_among_the_snowy_forest_(Unsplash).jpg",
+   "width": 3888,
+   "height": 2592,
+   "set": "stock-2026-12-alpine",
+   "terrain": [
+    "snow",
+    "forest"
+   ],
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61889441-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61889441-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAABQBACdASoYABAAPu1iqU2ppaQiMAgBMB2JZACdEf/gPI3Y77oa2AZ5UdlAAP7aYSc5n8tLjHsoDtt3Zjj04u759vyfRKdxol8Hbx3VWo5a3+8ecOL90bF5t8mXVuOJcnDEGaA6wqJ5aLX+3NIskbPanhVkCq2iJHt4R9z4AAAAAA=="
+  },
+  {
+   "id": "m58811588",
+   "source": "commons",
+   "alt": "Leather, a pair of dividers and small tools on a worn wooden bench",
+   "subject": "detail",
+   "motif": "leather bench",
+   "trades": [
+    "workshop"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.33,
+   "tone": "mid",
+   "colours": [
+    "black",
+    "beige",
+    "warm brown",
+    "tan"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Jeff Sheldon",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Workbench_and_tools_(Unsplash).jpg",
+   "width": 4000,
+   "height": 3000,
+   "set": "stock-2026-12-workshop",
+   "craft": "leather",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m58811588-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m58811588-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAAAwBQCdASoYABIAPu1qrVCppaQiqAqpMB2JYwCdMt8BAY2pR6CZHNakmgbFeMvLzyewYAD9gaar+b6sg1f9l0W0ec6yN+wloKKzbA70iSmQENRNitmnllIzwQJ0IBrYfJ1/VCd8mnzNTBZFU8ptB2IpurFYeZeTYYBumrWqMre4U2Q2wtPX2pTmiqB6ALzvBAQBYlvmKvjOXV8QVAaGKgthr8KXjgUMcJzRe63nHQw3ZtwOVneaBJM48owwpKEtlT/aMdn0AAA="
   }
  ]
 }

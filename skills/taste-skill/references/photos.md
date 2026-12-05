@@ -101,7 +101,8 @@ node <skill>/scripts/photos.mjs credits --out . --write     # the footer line an
   stand-ins from a live search (`search --trade restaurant`, the table above), else type. A **workshop**
   names its craft (`--trade blacksmith`, `weaving`, `letterpress`): only that craft's frames are dealt, so a smith's page
   never shows a weaver's loom; no craft named, nothing is dealt.
-- `--sections` takes subject words in page order. Repeat a subject only when distinct views are useful. For `rooms` the detail library leaves the slot open. Supply a whole room or building, with any detail beside it. An empty deal leaves the choice of a built picture, a better source or type.
+- `--sections` takes subject words in page order. Repeat a subject only when distinct views are useful. For `rooms` a finished page leaves the slot open: supply a whole room or building, with any detail beside it. An empty deal leaves the choice of a built picture, a better source or type.
+- **Rooms** (`room`: a living room, a kitchen, a guest room, a café, a laid restaurant table, an empty meeting room) are dealt to `--trade interior` (an interior design studio, a renovation firm) and, for every other trade, only with `--draft-lead`, as stand-ins the report lists. Each trade's rooms and details come from one shoot-like set (`set: stock-2026-12-…`), so a page keeps one light.
 - `--pictures N`: how many pictures the whole page carries, the client's own included (12 if not said). At most N/3
   library frames are dealt, earlier sections first; the later ones come back empty and say so. With `--draft-lead`
   the cap lifts: every section that is not text gets a frame when the library has one.
@@ -114,8 +115,9 @@ node <skill>/scripts/photos.mjs credits --out . --write     # the footer line an
   deals the Westfjords; `--place Iceland` every photograph of Iceland; `--place "Reykjavik, Iceland"` neither the Westfjords nor
   a frame tagged only "Iceland" (a broader tag than the client's place is never dealt); names match whole, so "Senjavegen"
   is not Senja. Several places go in one value: `--place "Iceland; Norway; Faroe Islands"`. A place the source names
-  overrides `--setting`; `--setting coast,mountain,...` only narrows frames whose source names no place, and never
-  deals land by itself. With a `--place` and no photograph of it, the land sections stay empty.
+  overrides `--setting`; `--setting coast,mountain,...` only narrows frames whose source names no place. On a finished page it
+  never deals land by itself; in a draft (`--draft-lead`) it deals unnamed land whose terrain it names in full (an alpine valley,
+  a hut in snow, a trail for `--setting mountain,snow,forest,field`), listed as stand-ins. With a `--place` and no photograph of it, the land sections stay empty.
 - Frames marked `moodOnly` (the file names a business, or it is another's named room) are never the client's room,
   counter or product: not the lead, not dealt to a trade that has its own premises (cafe, bakery, hotel, bar, bike,
   florist, workshop, food, shop, farm), and into a mood or interior section only for the rest.
@@ -124,8 +126,9 @@ node <skill>/scripts/photos.mjs credits --out . --write     # the footer line an
   up. `--own-land`: see above. `--detail-only` is accepted and does nothing: it is the default.
 - `--commons-only`: Wikimedia Commons files only (the credit line then reads "Photographs via Wikimedia Commons").
 - `--tone light|dark`, `--mono` (black and white, one deliberate frame), `--shop` (every make).
+- `--trade logistics` (a port, a forwarder, a haulier) deals container yards, cranes and quays with no readable line name. A workshop's crafts include `sewing` and `leather`.
 - `list` gives current trade counts. Look at the pixels before accepting an id. `hands` can yield a desk detail and `breakfast` may yield one ingredient. Neither proves a whole scene. Treat placement hints from `pick` as suggestions and follow the actual crop.
-- **Variety:** the seed ranks the deal (a frame rated 8 or more has a head start of 0.3 in a 0-1 draw, not a place at the top), so a cafe's or a bike shop's deals differ from seed to seed; a trade with only a few frames (bakery 4, office 3, the two breakfast frames) returns the same set in every seed, in a different order. `--history` varies the deals of one site: pass it every time, and a frame dealt before goes behind the fresh ones. **Across folders**, set `TASTE_SKILL_RECENT=<file>` to share recent frames and palettes: `pick` and `fetch` then keep the frames of every build in that one small file (unset, the default, nothing is written outside the project; `--no-recent` leaves it out for one run), and a frame another build used lately goes behind the fresh ones of its subject, the most recent furthest back, so two cafes built in two folders show different frames where the library has them; when it has none left `pick` says so, and a live search fills the rest. A frame marked `soft` (the rusty chain on a cassette, bike) is dealt only when no sharper frame of its subject is left, and never leads.
+- **Variety:** the seed ranks the deal (a frame rated 8 or more has a head start of 0.3 in a 0-1 draw, not a place at the top), so a cafe's or a bike shop's deals differ from seed to seed; a trade with only a few frames (books 3, wellness 4) returns the same set in every seed, in a different order. `--history` varies the deals of one site: pass it every time, and a frame dealt before goes behind the fresh ones. **Across folders**, set `TASTE_SKILL_RECENT=<file>` to share recent frames and palettes: `pick` and `fetch` then keep the frames of every build in that one small file (unset, the default, nothing is written outside the project; `--no-recent` leaves it out for one run), and a frame another build used lately goes behind the fresh ones of its subject, the most recent furthest back, so two cafes built in two folders show different frames where the library has them; when it has none left `pick` says so, and a live search fills the rest. A frame marked `soft` (the rusty chain on a cassette, bike) is dealt only when no sharper frame of its subject is left, and never leads.
 
 ## Place them
 

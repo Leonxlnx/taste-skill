@@ -160,7 +160,7 @@ const ALIAS = [
   [INTERIOR, 'interior'], [/logistic|freight|shipping|haulage|\bport\b|container|cargo terminal/i, 'logistics'],
   [/bakery|bakehouse|boulangerie|\bbaker\b|sourdough|\bbread\b/i, 'bakery'], [/florist|flower ?(?:shop|stall)|bouquet/i, 'florist'],
   [/caf[eé]|coffee|espresso|roast/i, 'cafe'], [/guest ?house|hotel|inn\b|lodge|hostel|cabin|b&b|bed and breakfast|holiday (?:home|rooms?)|stay/i, 'hotel'],
-  [/bike|bicycle|cycl/i, 'bike'], [/\bblacksmith|\bsmith(?:y|ing|s)?\b|forge|farrier|joiner|carpent|wood ?work|cabinet ?maker|weav|\bloom\b|letterpress|printing press|luthier|workshop/i, 'workshop'], [/\bspa\b|sauna|yoga|pilates|wellness|clinic|massage|retreat/i, 'wellness'], [/\bdeli\b|farm ?shop|food|grocer|market/i, 'food'], [/studio|agency|architect|design/i, 'studio'],
+  [/bike|bicycle|cycl/i, 'bike'], [/\bblacksmith|\bsmith(?:y|ing|s)?\b|forge|farrier|joiner|carpent|wood ?work|cabinet ?maker|weav|\bloom\b|letterpress|printing press|luthier|\bsew|seamstress|dressmak|embroider|quilt|leather ?work|saddler|workshop/i, 'workshop'], [/\bspa\b|sauna|yoga|pilates|wellness|clinic|massage|retreat/i, 'wellness'], [/\bdeli\b|farm ?shop|food|grocer|market/i, 'food'], [/studio|agency|architect|design/i, 'studio'],
   [/office|cowork|firm|practice|consult/i, 'office'], [/book|publish|\bstationer|\bwrit(?:er|ing)\b|bindery|binderies/i, 'books'], [/shop|store|boutique|gift|homeware/i, 'shop'],
   [/tour|guide|outdoor|hike|camp|travel/i, 'outdoors'],
   [/farm|garden|nursery|grow/i, 'farm'], [/wine|vineyard|winery/i, 'wine'], [/bar\b|taproom|brew|pub|cocktail/i, 'bar'],
@@ -184,7 +184,8 @@ const NORTH = /iceland|norw|fjord|faroe|lofoten|svalbard|greenland|lapland|arcti
 const SLOTTED = new Set(['cafe', 'hotel', 'bike', 'food', 'shop', 'farm', 'wine', 'bar', 'bakery', 'florist', 'workshop']);
 // the craft a workshop brief names: a smith's page is only ever dealt a smithy, a weaver's a loom
 const CRAFTS = [['smith', /\bblacksmith|\bsmith(?:y|ing|s)?\b|forge|farrier|metal ?work|iron ?work/i], ['weaving', /weav|\bloom\b|textile|tapestry|yarn/i], ['printing', /letterpress|printing press|printer|type ?setting|typograph/i],
-  ['wood', /wood|joiner|carpent|cabinet|timber/i], ['instrument', /luthier|violin|guitar maker|lutherie/i], ['bookbinding', /bookbind|bindery|binderies/i]];
+  ['wood', /wood|joiner|carpent|cabinet|timber/i], ['instrument', /luthier|violin|guitar maker|lutherie/i], ['bookbinding', /bookbind|bindery|binderies/i],
+  ['sewing', /\bsew|seamstress|dressmak|alteration|embroider|quilt|haberdash/i], ['leather', /leather|saddler|tanner/i]];
 const craftOf = (word) => CRAFTS.filter(([, re]) => re.test(String(word))).map(([c]) => c);
 // a frame tagged with a craft is another business's work unless the brief names that craft: a bookbinder's hands go to a bindery only, a smith's to a smithy only
 const craftFits = (p, trade, names) => trade === 'workshop' ? names.includes(p.craft) : (!p.craft || names.includes(p.craft));
@@ -194,8 +195,9 @@ const DETAIL_SUBJECTS = new Set(['hands', 'detail', 'part', 'load', 'oven', 'dou
 // a whole room (a living room, a guest room, a cafe, a bar, a meeting room: the stock-2026-12 sets) is an interior studio's subject; any other
 // trade is dealt one only in a draft (--draft-lead), as a stand-in the report lists, never as the client's own room
 const roomOK = (p, trade, draft) => p.subject === 'room' && (trade === 'interior' || !!draft);
-// loaves on a shelf are a bakery's product, not a detail of its making: the oven and the dough are; a plate of breakfast is a guesthouse's, never a deli's menu
-const isDetailIn = (p, trade, draft) => roomOK(p, trade, draft) || (DETAIL_SUBJECTS.has(p.subject) && !(trade === 'bakery' && p.subject === 'food') && !(p.subject === 'breakfast' && trade !== 'hotel'));
+// a drink on a table (a glass of wine, a cup) is the menu's picture: a draft deals it into a drinks or wine section, a finished page keeps the menu in type
+// loaves on a shelf are a bakery's product, not a detail of its making (a draft stands them in, listed in the report): the oven and the dough are; a plate of breakfast is a guesthouse's, never a deli's menu
+const isDetailIn = (p, trade, draft) => roomOK(p, trade, draft) || (!!draft && p.subject === 'drink') || (DETAIL_SUBJECTS.has(p.subject) && !(trade === 'bakery' && p.subject === 'food' && !draft) && !(p.subject === 'breakfast' && trade !== 'hotel'));
 const PD = (p) => /public domain/i.test(p.licence || '');
 
 // a Commons file whose author field is empty, "Unknown", or a link to a category ("Category:Government of ...") has no
