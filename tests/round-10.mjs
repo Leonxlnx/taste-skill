@@ -241,6 +241,41 @@ async function inPage(name, html, fn, { width = 1440, height = 900 } = {}) {
   } finally { await b.close(); await srv.close(); }
 }
 
+// ---------------------------------------------------------------- fix-16b item 1: the one display figure
+// r10 Fika (a 216px bun count in the signature section over a 64px h1) and Haus Alma (figures over 44px place h2s):
+// heading-scale FAILed the one display numeral compose.md allows. One figure marked as the kit marks a figure
+// (data-reveal="count", data-m-count, .t-stat) or set in the signature section, never a heading, may leave the scale;
+// a second one, or an unmarked one, still FAILs. And a place page's h2 is the kit's 56px at 1440, 32 at 390
+if (want('figure')) {
+  const scale = async (name, body) => {
+    const file = path.join(TMP, name + '.html');
+    fs.writeFileSync(file, `<!doctype html><html lang="en" data-type="place"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Fika: buns and coffee on Rosengatan</title><link rel="stylesheet" href="assets/system.css"></head><body><main>
+<section class="section" id="intro"><div class="wrap"><h1>Cardamom buns and coffee on Rosengatan</h1><p class="lead">Baked at six, gone by noon.</p></div></section>
+<section class="section" id="menu"><div class="wrap"><h2>What we bake each morning</h2><p>Buns, loaves and a cake on Fridays.</p></div></section>
+${body}
+<section class="section" id="visit"><div class="wrap"><h2>Find us on Rosengatan</h2><p>Open daily from seven.</p></div></section></main></body></html>`);
+    const r = await runCheck([path.join(SKILL, 'scripts/consistency.mjs'), file, '--quick', '--widths', '1440', '--json', '--no-sweep', '--no-narrow', '--no-rules', '--no-motion', '--profile', profile, '--out', path.join(TMP, name)], TMP, 480000);
+    if (r.timedOut || ![0, 1].includes(r.status)) throw new Error(name + ': ' + (r.error || r.stderr));
+    const rep = JSON.parse(r.stdout.slice(r.stdout.indexOf('{')));
+    return rep.widths.flatMap((w) => w.findings).filter((x) => x.check === 'heading-scale' && x.sev === 'FAIL');
+  };
+  const fig = (attrs, n = '6') => `<p style="margin:0"><span ${attrs} style="display:block;font:400 216px/1 Georgia,serif">${n}</span>buns in the box</p>`;
+  const box = (inner, sig = '') => `<section class="section own" id="box" data-own="box"${sig}><div class="wrap"><h2>Fill a box of six</h2>${inner}</div></section>`;
+  const counted = await scale('figure-count', box(fig('data-reveal="count"')));
+  assert.deepEqual(counted.map((x) => x.msg), [], 'one 216px figure marked data-reveal="count": ' + show(counted));
+  const signed = await scale('figure-signature', box(fig(''), ' data-signature'));
+  assert.deepEqual(signed.map((x) => x.msg), [], 'one 216px figure in the signature section: ' + show(signed));
+  const plain = await scale('figure-plain', box(fig('')));
+  assert.ok(plain.some((x) => /the figure "6" is set at 216px, larger than the h1/.test(x.msg)), 'an unmarked 216px figure outside the signature still FAILs: ' + show(plain));
+  const two = await scale('figure-two', box(fig('data-reveal="count"') + fig('data-m-count', '12'), ' data-signature'));
+  assert.equal(two.length, 1, 'a second display figure FAILs, the first is let go: ' + show(two));
+  assert.match(two[0].msg, /the figure "(6|12)" is set at 216px/);
+  const sizes = await inPage('place-h2', `<!doctype html><html lang="en" data-type="place"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Place</title><link rel="stylesheet" href="assets/system.css"></head><body><main><section class="section"><div class="wrap"><h1>A place</h1><h2>A place heading</h2></div></section></main></body></html>`,
+    ({ ev }) => ev(`[getComputedStyle(document.querySelector('h1')).fontSize, getComputedStyle(document.querySelector('h2')).fontSize].join(' ')`));
+  assert.equal(sizes, '72px 56px', 'a place page: h1 72px, h2 the kit\'s 56px at 1440');
+  ok('heading-scale lets one display figure go (data-reveal="count", data-m-count, .t-stat or the signature section) and FAILs a second or an unmarked one; a place h2 is 56px');
+}
+
 // ---------------------------------------------------------------- fix-16b item 2: data-m-count, one meaning
 // r10 Pebble: motion.js read data-m-count as the duration, the checker (layout-check.js still-wrong) as the final value.
 // Now data-m-count is the final value in both, data-m-count-ms the duration. motion.js runs (data-motion="live" lifts the

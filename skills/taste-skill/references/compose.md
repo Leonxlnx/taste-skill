@@ -73,7 +73,7 @@ A section about goods, dishes or rooms shows them. Spend the available photograp
 </section>
 ```
 
-One `.wrap`, h2 first. Name `data-own` in one or two words. Put scoped rules in one `<style id="own-css">` in the head after the kit stylesheets, or link `own.css` there. Use the kit's fonts, type scale, palette, radii and `--s-1` through `--s-10`. One display numeral or word per page may leave the type scale.
+One `.wrap`, h2 first. Name `data-own` in one or two words. Put scoped rules in one `<style id="own-css">` in the head after the kit stylesheets, or link `own.css` there. Use the kit's fonts, type scale, palette, radii and `--s-1` through `--s-10`. One display numeral or word per page may leave the type scale: a numeral is never a heading, and it is marked as a figure (`data-reveal="count"`, `data-m-count` or `.t-stat`) or sits in the signature section, so the checker lets that one go; a second is held to the h2.
 
 Use any layout on the wrap lines and `.grid` where twelve columns help. Tabs, a two-state toggle, slider, stepper, accordion, switcher and copy button respond to click, tap and keyboard. Give a chart the same readout on hover and focus. A section may pin or stack with `position: sticky` as one of the page's scroll-driven moments (`layout-v4.md`).
 

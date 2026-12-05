@@ -132,6 +132,7 @@
 //   severity   text-only FAILs a quote or the closing call, and every text-only section when there are two or more (a lone
 //              FAQ or price list stays a WARN; a closing call drawn as one great button is its own picture);
 //              heading-scale FAILs a figure set over the section headings (1.08x the h2 or more), not only over the h1
+//              (fix-16b: the page's one display numeral, marked as a figure or in the signature section, is let go)
 //   added in v5 (what the adversarial check found passing)
 //   render     empty-visual also shoots each screen again with every picture's, canvas's and effect canvas's own content
 //              hidden: the same pixels both times is a visual that shows only its ground, a gradient as much as one
@@ -8788,7 +8789,9 @@ function lib(itemContext) {
       if (SKIP.has(e.tagName) || isSvgPart(e) || !ownText(e) || inDrawn(e) || inFixed(e) || e.closest('header nav, nav, ' + INTER)) continue;
       const t = full(e); if (t.length > 16 || !/\d/.test(t) || !visible(e)) continue;
       const fs = parseFloat(CS(e).fontSize) || 16; if (fs < 24) continue;
-      out.figures.push({ ownData: !!e.closest('section[data-own] figure'), id: idOf(e), sel: sel(e), text: t, fs: Math.round(fs * 10) / 10, head: !!e.closest(HEADS), foot: !!e.closest('footer'), sec: secIndex(e), doc: doc(e) });
+      out.figures.push({ ownData: !!e.closest('section[data-own] figure'), id: idOf(e), sel: sel(e), text: t, fs: Math.round(fs * 10) / 10, head: !!e.closest(HEADS), foot: !!e.closest('footer'), sec: secIndex(e), doc: doc(e),
+        // the kit marks a figure with data-reveal="count", data-m-count or .t-stat (motion.md, system.css)
+        marked: !!e.closest('[data-reveal="count"], [data-m-count], .t-stat'), sig: !!e.closest('[data-signature]') });
     }
     // where each section's heading starts (a left-aligned heading off the page margin), and whether a visual sits left of it
     S.forEach((s, i) => {
@@ -9816,8 +9819,12 @@ function extrasFindings(X, PG, AU, first, later, vw) {
   const push = (check, sev, x, msg, extra) => later.push(Object.assign({ check, sev, id: x ? x.id || 0 : 0, sel: x ? x.sel : '(the page)', text: x ? String(x.text || '').slice(0, 48) : '', msg, doc: x ? x.doc || null : null }, extra || {}));
   for (const u of X.units.filter((x) => !x.drawn).slice(0, 4)) push('unit-break', 'WARN', u, `"${u.what}" breaks across two lines: the number ends one line and its unit starts the next`);
   for (const t of X.tabWraps) push('tab-wrap', 'WARN', t, `the row of ${t.n} tabs wraps onto ${t.rows} lines and leaves "${t.text.slice(0, 30)}" alone on the last`);
-  // figures: one larger than the h1 (a FAIL), figures of the page in sizes far apart (a WARN)
-  const figs = X.figures.filter((f) => !f.foot && !f.head);
+  // figures: one larger than the h1 (a FAIL), figures of the page in sizes far apart (a WARN). The page's one display
+  // numeral (compose.md: "one display numeral or word per page may leave the type scale") is let go: the largest
+  // figure that is no heading and is marked as the kit marks a figure (data-reveal="count", data-m-count, .t-stat) or
+  // set in the signature section (r10 Fika: a 216px bun count in #box over a 64px h1; Haus Alma). A second one is not
+  const display = X.figures.filter((f) => !f.foot && !f.head && (f.marked || f.sig)).sort((a, b) => b.fs - a.fs)[0] || null;
+  const figs = X.figures.filter((f) => !f.foot && !f.head && f !== display);
   const h1s = PG ? PG.heads.filter((h) => h.level === 1 && !h.foot).map((h) => h.fs) : [];
   const top = h1s.length ? Math.max(...h1s) : null;
   const overTitle = figs.filter(x => top && x.fs > top + 0.5);
