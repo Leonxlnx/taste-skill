@@ -581,7 +581,12 @@ export const motionRuleMod = {
   async run(ctx) {
     const F = [], REF = 'references/motion.md, assets/sections/';
     const miss = (sel, msg, fix) => F.push({ check: 'motion-missing', sev: 'FAIL', id: 0, sel, text: '', msg, fix: `${fix} (${REF})` });
+    // motion allowed: a runtime that keeps still for a headless browser (the kit's motion.js reads HeadlessChrome in the
+    // user agent as a screenshot) sees the browser it would see in a visitor's hands
+    const ua = String((await ctx.cdp.send('Browser.getVersion', {}).catch(() => null))?.userAgent || '').replace(/HeadlessChrome/g, 'Chrome');
+    const asVisitor = (t) => (ua ? t.send('Emulation.setUserAgentOverride', { userAgent: ua }).catch(() => {}) : null);
     const w = ctx.width, tab = await ctx.openTab({ width: w, height: HEIGHT(w), mobile: w < 700 });
+    await asVisitor(tab);
     try {
       await tab.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] }).catch(() => {});
       await tab.send('Page.addScriptToEvaluateOnNewDocument', { source: LOAD_WATCH });
@@ -608,6 +613,7 @@ export const motionRuleMod = {
     // reduced motion: everything ends visible
     const r = await ctx.openTab({ width: w, height: HEIGHT(w), mobile: w < 700 });
     try {
+      await asVisitor(r);
       await r.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
       await r.goto(ctx.url);
       await ctx.safe('motion reduced', () => settle(ctx, r));

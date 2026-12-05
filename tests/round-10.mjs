@@ -46,7 +46,7 @@ const show = (f) => JSON.stringify(f.map((x) => `${x.check} ${x.sel}: ${x.msg}`)
 const WORDS = (n, w = 'oak') => Array.from({ length: n }, (_, i) => (i % 9 === 8 ? w + '.' : w)).join(' ');
 function page(o = {}) {
   const pad = o.pad ?? 128, gap = o.gap ?? 24, head = o.head ?? 56;
-  const css = `*{box-sizing:border-box}body{margin:0;font:18px/1.5 Georgia,serif;color:#222;background:#fbfaf7}
+  let css = `*{box-sizing:border-box}body{margin:0;font:18px/1.5 Georgia,serif;color:#222;background:#fbfaf7}
 .wrap{max-width:1200px;margin:0 auto;padding:0 48px}main>section{padding:${pad}px 0}
 h1{font:400 clamp(40px,5.8vw,84px)/1.02 Georgia,serif;margin:0;max-width:${o.h1w || '24ch'}}h2{font:400 clamp(32px,3.9vw,56px)/1.06 Georgia,serif;margin:0;max-width:22ch}h3{font-size:22px;margin:0 0 8px}
 .head{margin-bottom:${head}px}.lead{font-size:20px;margin:20px 0 0;max-width:40ch}p{margin:0 0 12px}
@@ -63,6 +63,10 @@ ${o.still ? '' : `@keyframes up{from{opacity:0;transform:translateY(24px)}to{opa
 .step{opacity:0;transform:translateY(20px);transition:opacity .3s,transform .3s}.step.on{opacity:1;transform:none}`}
 ${o.badReduced ? '' : '@media (prefers-reduced-motion:reduce){.rv,.step{opacity:1;transform:none;transition:none}.hero .e{animation:none}.par{animation:none}}'}
 ${o.css || ''}`;
+  // a runtime that keeps still for a headless browser (as the kit's motion.js does for HeadlessChrome): its motion lives
+  // under html.live, set only for a visitor's browser
+  const gate = o.uaGate ? `<script>if(!/HeadlessChrome/.test(navigator.userAgent))document.documentElement.classList.add('live')</script>` : '';
+  if (o.uaGate) for (const s of ['.hero .e{', '.hero .e:nth-child', '.rv{', '.rv.in{', '.par{', '.step{', '.step.on{']) css = css.split(s).join('.live ' + s);
   const js = o.still ? '' : `<script>
 const io=new IntersectionObserver((es)=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}},{rootMargin:'0px 0px -10% 0px'});
 ${o.badReduced ? "if(!matchMedia('(prefers-reduced-motion: reduce)').matches)" : ''}document.querySelectorAll('.rv').forEach((el)=>io.observe(el));
@@ -80,7 +84,7 @@ addEventListener('scroll',tick,{passive:true});tick();
   const stage = o.noPin ? '' : `<section class="pin" id="steps"><div class="stage"><div class="wrap"><h2${rv ? ' class="rv"' : ''}>Four weeks, three steps</h2><div class="steps"><p class="step">Week one: we measure.</p><p class="step">Weeks two and three: we build.</p><p class="step">Week four: we fit.</p></div></div></div></section>`;
   const visit = `<section id="visit"><div class="wrap"><div class="head${rv}"><h2>Visit the workshop</h2></div><p class="${rv.trim()}">Open Monday to Friday, eight to five.</p>${o.extra || ''}</div></section>`;
   return `<!doctype html><html lang="en" data-type="${o.type || 'service'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Larch &amp; Co: oak kitchens for homes in Leeds</title><style>${css}</style></head><body><main>${hero}${work}${story}${stage}${visit}${o.more || ''}</main>${js}</body></html>`;
+<title>Larch &amp; Co: oak kitchens for homes in Leeds</title>${gate}<style>${css}</style></head><body><main>${hero}${work}${story}${stage}${visit}${o.more || ''}</main>${js}</body></html>`;
 }
 
 // ---------------------------------------------------------------- copy-lint: heading words and the draft's budgets
@@ -209,6 +213,8 @@ if (want('motion-missing')) {
   assert.ok(of(one, 'motion-missing').some((x) => /one scroll-driven moment/.test(x.msg)) && of(one, 'motion-missing').length === 1, 'the parallax alone is one moment: ' + show(one));
   const reduced = await rules('reduced', page({ badReduced: true }), ['--no-rules']);
   assert.ok(of(reduced, 'motion-missing').some((x) => /under reduced motion \d+ parts? stays? hidden/.test(x.msg)), 'reveals left at opacity 0 under reduced motion: ' + show(reduced));
-  ok('motion-missing: a static page FAILs the entrance, the reveals, the moments and the hovers; one moment is not two; reduced motion must end visible');
+  const gated = await rules('ua-gated', page({ uaGate: true }), ['--no-rules']);
+  assert.deepEqual(of(gated, 'motion-missing'), [], 'motion that keeps still for HeadlessChrome is measured as a visitor sees it: ' + show(gated));
+  ok('motion-missing: a static page FAILs the entrance, the reveals, the moments and the hovers; one moment is not two; reduced motion must end visible; a runtime that keeps still for a headless browser is measured as a visitor sees it');
 }
 console.log('round-10: all checks passed');
