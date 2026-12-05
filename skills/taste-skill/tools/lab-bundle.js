@@ -771,12 +771,16 @@ function scheme(brand, second, dark, temperature, paper, strength) {
     const candidate = neutral(dark ? i/1000 : 1-i/1000);
     if (Math.min(contrast(candidate,bg),contrast(candidate,surface)) >= 7.05) { muted=candidate; break; }
   }
+  // the label on the accent: white, or the scheme's own near-black (references/system.md: one near-black ink, never #000;
+  // r10: the script printed #000000); the accent moves away from the ground until one of them reads 4.5:1 on it
+  const nearBlack = neutral(.2);
+  const labelRatio = c => Math.max(contrast('#ffffff',c), contrast(nearBlack,c));
   const accentAt = l => fromLch(l,C*(.61+.6*strength),h);
   let accent = accentAt(L);
-  for (let i=1;contrast(accent,bg)<3.05 && i<=500;i++) {
+  for (let i=1;(contrast(accent,bg)<3.05 || labelRatio(accent)<4.5) && i<=500;i++) {
     accent=accentAt(L+((dark?1:0)-L)*i/500);
   }
-  const accentInk = contrast('#ffffff',accent)>contrast('#000000',accent)?'#ffffff':'#000000';
+  const accentInk = contrast('#ffffff',accent)>contrast(nearBlack,accent)?'#ffffff':nearBlack;
   return {bg,surface,ink,muted,accent,accentInk,
     line:blend(bg,ink,dark?.24:.17),tint:blend(bg,second??accent,dark?.24:.13)};
 }

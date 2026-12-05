@@ -238,6 +238,25 @@ if (want('violet')) {
   ok(`never violet: the gradient spectrum of every accent and every palette, and ${gradients} dealt gradients, stay out of OKLCH 268-332`);
 }
 
+if (want('palette-ink')) {
+  // the palette script never prints #000 (references/system.md: one near-black ink, never #000; r10 Harborline): a light
+  // accent's label is the scheme's own near-black
+  const black = /#000(?:000)?\b/i;
+  let dark = 0;
+  for (const brand of ['#f2b84b', '#e9e4d8', '#9fd3c7', '#3f6a92']) for (const preset of ['light', 'dark']) for (const temperature of ['true', 'brand']) for (const format of ['css', 'json']) {
+    const r = node([path.join(SKILL, 'tools/palette.mjs'), '--brand', brand, '--preset', preset, '--temperature', temperature, '--format', format]);
+    assert.equal(r.status, 0, r.stderr);
+    assert.ok(!black.test(r.stdout), `palette.mjs --brand ${brand} --preset ${preset} --temperature ${temperature} --format ${format} prints #000: ${r.stdout.match(/.*#000.*/)?.[0]}`);
+    const label = r.stdout.match(/--p-accent-ink: (#[0-9a-f]{6})/i)?.[1];
+    if (label && label !== '#ffffff') dark++;
+  }
+  assert.ok(dark > 0, 'no light accent took a dark label');
+  const css = node([path.join(SKILL, 'scripts/start.mjs'), 'css', '--page', 'software', '--brand', '#f2b84b', '--type', JSON.parse(fs.readFileSync(path.join(SKILL, 'library/type.json'), 'utf8')).find((t) => (t.kinds || {}).software > 0).id, '--history', path.join(TMP, 'palette-ink-history.json')]);
+  assert.equal(css.status, 0, css.stderr);
+  assert.ok(!black.test(css.stdout.slice(css.stdout.indexOf(':root'))), 'start.mjs css --brand prints #000: ' + css.stdout.match(/.*#000.*/)?.[0]);
+  ok(`the palette script prints no #000: ${dark} light accents take the scheme's near-black label`);
+}
+
 if (!browser) { console.log('(--no-browser: the browser checks were not run)'); process.exit(0); }
 
 // ---------------------------------------------------------------- the browser checks, both ways
