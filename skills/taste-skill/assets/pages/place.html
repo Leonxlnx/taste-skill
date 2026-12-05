@@ -447,10 +447,26 @@
         object-fit: cover;
         object-position: center 45%;
       }
+      /* the panel holds an 8-word place headline on two lines at the place h1 (72px at 1440): 46ch of body text
+         (a 513px box) set it on three */
       .place-reference .ref-hero .wrap > div:first-child {
-        max-width: 46ch;
+        max-width: min(100%, 880px);
         background: var(--bg);
         padding: var(--s-6);
+      }
+      .place-reference .ref-hero h1 {
+        max-width: 22ch;
+      }
+      .place-reference #opening .wrap > .hero-text {
+        grid-column: 1 / -1;
+      }
+      @media (min-width: 1200px) {
+        .place-reference #opening .wrap > .hero-text {
+          grid-column: 1 / span 8;
+        }
+      }
+      .place-reference .ref-hero p {
+        max-width: 40ch;
       }
       .place-reference :is(h1, h2, .brand) {
         font-family: Georgia, serif;
