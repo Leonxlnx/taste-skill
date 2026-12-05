@@ -160,6 +160,24 @@ if (want('letter')) {
   ok('the story letter is dealt only when the brief names someone to sign it (12 seeds each way); --story letter still chooses it');
 }
 
+if (want('lit')) {
+  // the lit ground (data-ground) is dealt once and kept: every print of a kept deal and a --story run name the same one
+  // (r10 Moss, Harborline: it changed on every print and when the story alone was dealt again)
+  const first = planRun(['--page', 'software', '--has', 'ui', '--carry', 'steps', '--seed', 'lit-1']);
+  const litOf = (out) => (out.match(/^  grounds +.* Use data-ground="(sand|sky|sage)" on <html>\./m) || [])[1];
+  const lits = [litOf(first.out)];
+  for (let i = 0; i < 5; i++) lits.push(litOf(planRun(['--page', 'software', '--has', 'ui', '--carry', 'steps', '--seed', 'lit-1'], first.dir).out));
+  const other = first.p.story === 'work-path' ? 'problem-turn' : 'work-path';
+  const restoried = planRun(['--page', 'software', '--has', 'ui', '--carry', 'steps', '--seed', 'lit-1', '--story', other], first.dir);
+  assert.equal(restoried.p.story, other);
+  lits.push(litOf(restoried.out));
+  assert.ok(lits[0] && lits.every((l) => l === lits[0]), 'the lit ground moved between prints: ' + lits);
+  assert.equal(restoried.p.grounds.lit, lits[0], 'plan.json keeps the lit ground with the grounds');
+  const place = planRun(['--page', 'place', '--seed', 'lit-2']);
+  assert.ok(!place.p.grounds.lit && !/data-ground=/.test(place.out), 'a place page is dealt no lit ground');
+  ok('the lit ground is dealt once, kept in plan.json and printed the same on every print and after --story');
+}
+
 if (!browser) { console.log('(--no-browser: the browser checks were not run)'); process.exit(0); }
 
 // ---------------------------------------------------------------- the browser checks, both ways

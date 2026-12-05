@@ -1156,6 +1156,9 @@ if (cmd === 'deal') {
     'close-split': 'a tinted panel with the h2, one line, up to three supplied facts and the button, beside one picture (starter.html: template close-split)',
     'close-photo': 'the head row (h2, one line, the button), then the client’s photograph down to the links (starter.html: template close-photo)',
   };
+  // the lit ground of a tech page (data-ground on <html>): dealt from the seed and kept in plan.json with the grounds, so a
+  // second print and a --story run name the same one (r10 Moss, Harborline: it changed on every print)
+  if (techPage && layout.grounds) layout.grounds.lit = layout.grounds.lit || ['sand', 'sky', 'sage'][Math.floor(rng(seed + ':lit')() * 3)];
   const plan = {
     rhythm,
     actionColour, footerWordmark, headline, ...(requestedMascot ? {mascot: placements} : {}), ...(shows ? {shows} : {}),
@@ -1232,7 +1235,7 @@ if (cmd === 'deal') {
   // the class the checks read (footer--visit, --dark, --statement; footer-columns is the plain footer) (r8: not said)
   line('footer', plan.footer + (plan.footer === 'footer-columns' ? ' (<footer class="footer">)' : ' (<footer class="footer ' + plan.footer.replace('footer-', 'footer--') + '">)') + (footerWordmark ? ' with data-wordmark="large"' : '') + ': group supplied product parts, page sections, company routes and legal links by task. Set the name, links and supplied legal line in a row for sparse destinations. A column heading needs at least three links. Put a statement or gradient ground on the closing section, leaving the links on their own ground.');
   line('buttons', 'data-buttons="' + plan.buttons + '" on <html>' + (expressive ? ' (an expressive family, expressive.css; name its source, else take solid)' : '') + (plan.buttons === 'arrow' ? ' (keep the main button text-only)' : '') + ' · mark data-mark="' + plan.mark + '" (or the client\'s logo)');
-  line('grounds', groundLine(plan.grounds) + (techPage ? ' Use data-ground="' + ['sand', 'sky', 'sage'][Math.floor(Math.random() * 3)] + '" on <html>.' : ''));
+  line('grounds', groundLine(plan.grounds) + (plan.grounds?.lit ? ' Use data-ground="' + plan.grounds.lit + '" on <html>.' : ''));
   line('density', 'data-density="' + plan.density + '" on <html>');
   line('align', plan.align + (plan.align === 'left' ? '' : gradient?.slot === 'close' ? ': use .section-head--center on proof only' : ': use .section-head--center on those headings') + '. Keep headings left on bands with a left text zone. A dealt pattern\'s own heading alignment wins inside its section (its pattern line says so).');
   line('pictures', plan.pictures + ': set data-pictures="' + (plan.pictures === 'square' ? 'square' : 'soft') + '" on <html>' + (plan.pictures.includes('mask') ? ' and data-picture-mask on one inset picture frame' : ''));
