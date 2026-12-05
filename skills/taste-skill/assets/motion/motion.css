@@ -253,3 +253,122 @@ html:not([data-motion="off"]) .field__error[hidden] { opacity: 0; }
   html:not([data-motion="off"]) .rows > li::after, .m-swap__w > span { transition: none; }
   .m-swatch:active { transform: none; }
 }
+
+/* ================================================================ page motion (references/motion.md)
+   The contract's moves: a hero stagger, reveals as content arrives, scroll-driven parts and hover. Every hidden or
+   moved state sits under html.m-live, which motion.js sets only when motion runs; reduced motion, a still shot,
+   data-motion="off" and a page without script show every part in its finished place. Transform and opacity only,
+   except the colour turn, which changes the section's colours once. */
+@property --m-p { syntax: '<number>'; inherits: true; initial-value: 1; }
+:root {
+  --m-out-ease: cubic-bezier(.16, 1, .3, 1);
+  --m-soft-ease: cubic-bezier(.22, 1, .36, 1);
+  --m-show: 800ms; --m-stagger: 75ms; --m-travel: 24px;
+}
+
+/* the hero stagger: held before its first frame by the starter's m-enter mark, released by motion.js */
+@media screen and (prefers-reduced-motion: no-preference) {
+  html.m-enter:not(.m-enter-done, [data-motion="off"]) .hero[data-enter="stagger"]:not(.is-entered)
+    :is(h1, h1 ~ *, [data-enter-media], .hero__bg, .hero__media, .hero__stage, .hero__art, .hero__window, .hero-visual) { opacity: 0; }
+}
+/* headline lines rise out of a mask; the descenders keep their room */
+.m-split .m-w { display: inline-block; overflow: clip; vertical-align: top; padding-block: .06em .14em; margin-block: -.06em -.14em; }
+.m-split .m-w__in { display: inline-block; }
+
+/* reveals: data-reveal="lines | up | stagger | scale | clip | count" */
+html.m-live .m-rv:not(.is-in) { opacity: 0; }
+html.m-live .m-rv[data-reveal="stagger"]:not(.is-in) { opacity: 1; }
+html.m-live .m-rv[data-reveal="stagger"]:not(.is-in) > * { opacity: 0; }
+html.m-live .m-rv[data-reveal="clip"]:not(.is-in) { opacity: 1; }
+[data-reveal="scale"], [data-reveal="clip"] { overflow: clip; }
+html.m-live [data-reveal="clip"] { position: relative; }
+html.m-live [data-reveal="clip"].m-rv::after {
+  content: ""; position: absolute; inset: 0; z-index: 2; background: var(--bg); pointer-events: none;
+  transform-origin: 50% 0; transform: scaleY(0);
+}
+html.m-live [data-reveal="clip"].m-rv:not(.is-in)::after { transform: scaleY(1); }
+.m-count__n { display: inline-block; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* scroll progress: --m-p runs 0 to 1 on a CSS view timeline (m-sdt) or from motion.js's one rAF loop.
+   data-range: cover (default, entering to leaving), enter (entering to the middle), exit, contain (a pinned part) */
+@keyframes m-p { from { --m-p: 0; } to { --m-p: 1; } }
+html.m-live.m-sdt :is([data-scroll="scrub"], [data-scroll="parallax"], [data-scroll="grow"], [data-scroll="words"], [data-scroll="pan"].m-pan-on) {
+  animation: m-p linear both; animation-timeline: view();
+}
+html.m-live.m-sdt [data-scroll][data-range="enter"] { animation-range: cover 0% cover 50%; }
+html.m-live.m-sdt [data-scroll][data-range="exit"] { animation-range: cover 50% cover 100%; }
+html.m-live.m-sdt :is([data-scroll][data-range="contain"], [data-scroll="pan"].m-pan-on) { animation-range: contain; }
+
+/* parallax: the picture travels --depth (96px) more slowly than its frame; at rest it sits centred */
+[data-scroll="parallax"] { --m-p: .5; overflow: clip; }
+[data-scroll="parallax"] > :is(img, video, picture) {
+  display: block; width: 100%; height: calc(100% + var(--depth, 96px)); margin-top: calc(var(--depth, 96px) / -2); object-fit: cover;
+}
+html.m-live [data-scroll="parallax"] > :is(img, video, picture) { translate: 0 calc((var(--m-p) - .5) * var(--depth, 96px)); will-change: translate; }
+
+/* grow: a picture rises from an inset frame (--from, .76) to the full bleed as it comes to the middle */
+html.m-live [data-scroll="grow"] { scale: calc(var(--from, .76) + (1 - var(--from, .76)) * var(--m-p)); transform-origin: 50% 50%; will-change: scale; }
+html.m-live [data-scroll="grow"] > :is(img, video) { scale: calc(1.16 - .16 * var(--m-p)); }
+
+/* words: a statement lights up word by word (never from 0: a stopped scroll still reads) */
+html.m-live [data-scroll="words"] .m-word { opacity: clamp(.2, calc(var(--m-p) * 1.35 * var(--n, 20) - var(--i, 0)), 1); }
+
+/* pan: a track of cards; it scrolls sideways by touch, and on a desktop it is pinned while the page scroll moves it */
+[data-scroll="pan"] [data-pan-track] { display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+[data-scroll="pan"] [data-pan-track] > * { flex: none; scroll-snap-align: start; }
+[data-scroll="pan"] [data-pan-track]::-webkit-scrollbar { display: none; }
+[data-scroll="pan"].m-pan-on [data-pan-stage] { position: sticky; top: 0; height: var(--vh100, 100svh); overflow: clip; display: flex; flex-direction: column; justify-content: center; }
+[data-scroll="pan"].m-pan-on [data-pan-track] { overflow: visible; scroll-snap-type: none; translate: calc(var(--m-p) * -1 * var(--m-pan, 0px)) 0; will-change: translate; }
+
+/* stack: cards stick one over the other (CSS alone); with motion the card underneath steps back */
+[data-scroll="stack"] > [data-stack-card] { position: sticky; top: calc(var(--nav) + var(--s-5) + var(--i, 0) * 16px); transform-origin: 50% 0; }
+[data-scroll="stack"] > [data-stack-card]:nth-child(2) { --i: 1; }
+[data-scroll="stack"] > [data-stack-card]:nth-child(3) { --i: 2; }
+[data-scroll="stack"] > [data-stack-card]:nth-child(4) { --i: 3; }
+[data-scroll="stack"] > [data-stack-card]:nth-child(5) { --i: 4; }
+[data-scroll="stack"] > [data-stack-card]:nth-child(n+6) { --i: 5; }
+html.m-live [data-scroll="stack"] > [data-stack-card] { scale: calc(1 - var(--m-s, 0) * .05); }
+
+/* steps: each [data-step] carries its own picture ([data-step-media]); on a desktop with motion the pictures move
+   into the sticky [data-stage] and change as each step crosses the middle of the screen */
+[data-scroll="steps"] [data-stage] { display: none; }
+[data-scroll="steps"].m-steps-on [data-stage] { display: grid; }
+[data-scroll="steps"].m-steps-on [data-step-media] { display: none; }
+[data-scroll="steps"] .m-view { grid-area: 1 / 1; min-width: 0; opacity: 0; scale: 1.04; transition: opacity 600ms var(--m-soft-ease), scale 900ms var(--m-out-ease); }
+[data-scroll="steps"] .m-view.is-active { opacity: 1; scale: 1; }
+[data-scroll="steps"].m-steps-on [data-step] { opacity: .34; transition: opacity 500ms var(--m-soft-ease); }
+[data-scroll="steps"].m-steps-on [data-step].is-active { opacity: 1; }
+
+/* marquee: a row of names or logos that drifts and stops under the pointer; without motion the row wraps, all of it seen */
+[data-scroll="marquee"] { overflow: clip; }
+[data-scroll="marquee"] [data-marquee-track] { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; }
+[data-scroll="marquee"] [data-marquee-track] > * { flex: none; padding-inline: calc(var(--m-gap, 64px) / 2); }
+[data-scroll="marquee"].m-marquee-on [data-marquee-track] { flex-wrap: nowrap; justify-content: flex-start; width: max-content; animation: m-marquee var(--m-marquee, 40s) linear infinite; }
+[data-scroll="marquee"].m-marquee-on:hover [data-marquee-track] { animation-play-state: paused; }
+@keyframes m-marquee { to { translate: -50% 0; } }
+
+/* colour turn: the section arrives on the page's ground and turns to its own as it reaches the upper half */
+:where(html.m-live [data-scroll="turn"].m-turn-on, html.m-live [data-scroll="turn"].m-turn-on *) {
+  transition: background-color 900ms var(--m-soft-ease), color 900ms var(--m-soft-ease), border-color 900ms var(--m-soft-ease);
+}
+html.m-live [data-scroll="turn"].m-turn-on:not(.is-turned) {
+  --bg: var(--turn-bg, var(--p-bg)); --ink: var(--turn-ink, var(--p-ink)); --muted: var(--turn-muted, var(--p-muted));
+  --heading-ink: var(--turn-ink, var(--p-ink)); --surface: var(--turn-surface, var(--p-surface));
+  --line: color-mix(in oklab, var(--turn-ink, var(--p-ink)) 11%, transparent);
+}
+
+/* hover: buttons lift 2px, linked cards 4px, a text link draws its line, a picture grows inside its frame */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html:root:not([data-motion="off"]) :is(.btn, a.card, [data-hover="lift"]) { transition-property: scale, color, background-color, border-color, box-shadow, translate; }
+  html:root:not([data-motion="off"]) .btn:hover { translate: 0 -2px; transition-duration: var(--m-press), var(--m-in), var(--m-in), var(--m-in), var(--m-in), 300ms; transition-timing-function: var(--m-out-ease); }
+  html:root:not([data-motion="off"]) :is(a.card, [data-hover="lift"]) { transition-duration: var(--m-press), var(--m-out), var(--m-out), var(--m-out), var(--m-out), 500ms; transition-timing-function: var(--m-out-ease); }
+  html:root:not([data-motion="off"]) :is(a.card, [data-hover="lift"]):hover { translate: 0 -4px; }
+  html:not([data-motion="off"]) :is(.m-zoom, [data-hover] .m-zoom) :is(img, video) { transition: scale 900ms var(--m-out-ease); }
+  html:not([data-motion="off"]) :is(.m-zoom:hover, a:hover .m-zoom, [data-hover]:hover .m-zoom) :is(img, video) { scale: 1.045; }
+}
+.m-zoom { overflow: clip; }
+.m-line { background: linear-gradient(color-mix(in oklab, currentColor 35%, transparent), color-mix(in oklab, currentColor 35%, transparent)) 0 100% / 100% 1px no-repeat; padding-bottom: 3px; position: relative; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="off"]) .m-line::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: 100% 50%; transition: transform 500ms var(--m-out-ease); }
+  html:not([data-motion="off"]) :is(.m-line:hover, a:hover .m-line, .m-line:focus-visible)::after { transform: scaleX(1); transform-origin: 0 50%; }
+}

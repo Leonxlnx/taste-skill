@@ -555,10 +555,294 @@ document.addEventListener('click', event => {
 });
 reducedQ.addEventListener('change', contentMotion);
 
+/* ---------------------------------------------------------------- page motion (references/motion.md)
+   One runtime for the contract's moves: the hero stagger, reveals as content arrives, the scroll-driven parts and
+   hover. Every hidden or moved state is armed under html.m-live, which this script sets only when motion runs
+   (no reduced motion, not a still shot, not data-motion="off"); without it every part sits in its finished place. */
+const OUT = 'cubic-bezier(.16, 1, .3, 1)';
+const SOFT = 'cubic-bezier(.22, 1, .36, 1)';
+const SHOW = 800, STAGGER = 75, TRAVEL = 24;
+const live = () => html.classList.contains('m-live');
+const desk = matchMedia('(min-width: 1024px)');
+
+// words wrapped in masks, grouped by the line the browser set them on; restore() puts the heading back as it was
+function splitLines(el) {
+  if (el.querySelector('svg, img, .m-w')) return null;
+  const own = document.createDocumentFragment();
+  own.append(...el.childNodes);
+  const copy = own.cloneNode(true);
+  const words = [];
+  const walk = node => [...node.childNodes].forEach(n => {
+    if (n.nodeType === 1) return walk(n);
+    if (n.nodeType !== 3) return;
+    const frag = document.createDocumentFragment();
+    n.textContent.split(/(\s+)/).forEach(part => {
+      if (!part) return;
+      if (/^\s+$/.test(part)) { frag.append(part); return; }
+      const w = document.createElement('span'), i = document.createElement('span');
+      w.className = 'm-w'; i.className = 'm-w__in'; i.textContent = part;
+      w.setAttribute('aria-hidden', 'true');
+      w.append(i); frag.append(w); words.push(w);
+    });
+    n.replaceWith(frag);
+  });
+  walk(copy);
+  const label = el.hasAttribute('aria-label');
+  if (!label) el.setAttribute('aria-label', own.textContent.replace(/\s+/g, ' ').trim());
+  el.classList.add('m-split');
+  el.append(copy);
+  const lines = [];
+  let top = null;
+  words.forEach(w => { const t = w.getBoundingClientRect().top; if (top === null || Math.abs(t - top) > 3) { lines.push([]); top = t; } lines.at(-1).push(w.firstChild); });
+  return { lines, restore() { el.replaceChildren(own); el.classList.remove('m-split'); if (!label) el.removeAttribute('aria-label'); } };
+}
+// headline lines rise from their masks, one line after the other; resolves when the last has landed
+function riseLines(el, delay = 0) {
+  const split = splitLines(el);
+  if (!split) return { end: delay, done: el.animate([{ opacity: 0, translate: `0 ${TRAVEL}px` }, { opacity: 1, translate: '0 0' }], { duration: SHOW, delay, easing: OUT, fill: 'backwards' }).finished };
+  const anims = [];
+  split.lines.forEach((words, i) => words.forEach(w => anims.push(w.animate([{ translate: '0 105%' }, { translate: '0 0' }], { duration: 900, delay: delay + i * 90, easing: OUT, fill: 'backwards' }))));
+  const done = Promise.allSettled(anims.map(a => a.finished)).then(() => split.restore());
+  return { end: delay + split.lines.length * 90, done };
+}
+const rise = (el, delay) => el.animate([{ opacity: 0, translate: `0 ${TRAVEL}px` }, { opacity: 1, translate: '0 0' }], { duration: SHOW, delay, easing: OUT, fill: 'backwards' });
+
+/* the hero: <section class="hero" data-enter="stagger">. The headline rises by line, then the words after it in its
+   column (lead, actions, a note) one by one, then the picture ([data-enter-media] or the hero's media class) */
+function staggerHero(hero) {
+  const h1 = hero.querySelector('h1');
+  if (!h1) return;
+  const { end } = riseLines(h1, 60);
+  const col = h1.closest('[data-enter-copy]') || h1.parentElement;
+  const after = [...col.children].filter(c => c !== h1 && (h1.compareDocumentPosition(c) & Node.DOCUMENT_POSITION_FOLLOWING));
+  after.forEach((c, i) => rise(c, end + 120 + i * STAGGER));
+  const media = hero.querySelector(ENTER_MEDIA);
+  if (media && !media.contains(h1)) {
+    media.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700, delay: 200, easing: SOFT, fill: 'backwards' });
+    const pic = media.querySelector('img, video, picture, [data-ui]');
+    pic?.animate([{ scale: 1.08 }, { scale: 1 }], { duration: 1400, delay: 200, easing: OUT, fill: 'backwards' });
+  }
+}
+
+/* reveals: data-reveal="lines" (a heading), "up" (one block), "stagger" (its children), "clip" or "scale" (a picture
+   frame), "count" (a number). Armed only below the fold; what arrives together goes in reading order, 75ms apart */
+function armCount(el) {
+  const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  let node, p;
+  while ((node = walk.nextNode()) && !(p = parse(node.data))) { /* next */ }
+  if (!node || !p) return null;
+  const after = node.splitText(p.index);
+  after.splitText(p.raw.length);
+  const span = document.createElement('span');
+  span.className = 'm-count__n';
+  span.textContent = p.raw;
+  after.replaceWith(span);
+  span.style.minWidth = span.getBoundingClientRect().width + 'px';
+  span.textContent = format(0, p);
+  return { run(delay) {
+    const t0 = performance.now() + delay, ms = 1400;
+    const step = now => {
+      const k = Math.max(0, Math.min(1, (now - t0) / ms));
+      span.textContent = k < 1 ? format(p.value * (1 - Math.pow(1 - k, 4)), p) : p.raw;
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }, show() { span.textContent = p.raw; } };
+}
+let revealIO = null;
+const armed = new Set();
+function play(el, delay) {
+  const kind = el.dataset.reveal;
+  el.classList.add('is-in');
+  if (kind === 'lines') return riseLines(el, delay).end + 120;
+  if (kind === 'stagger') { [...el.children].forEach((c, i) => rise(c, delay + i * STAGGER)); return delay + el.children.length * STAGGER; }
+  if (kind === 'scale') {
+    const pic = el.querySelector('img, video, picture') || el;
+    el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay, easing: SOFT, fill: 'backwards' });
+    pic.animate([{ scale: 1.12 }, { scale: 1 }], { duration: 1200, delay, easing: OUT, fill: 'backwards' });
+    return delay + STAGGER;
+  }
+  if (kind === 'clip') {
+    // a cover in the ground's colour draws up off the picture (transform only) while the picture settles from 1.1
+    const pic = el.querySelector('img, video, picture');
+    el.animate([{ transform: 'scaleY(1)' }, { transform: 'scaleY(0)' }], { pseudoElement: '::after', duration: 900, delay, easing: OUT, fill: 'backwards' });
+    pic?.animate([{ scale: 1.1 }, { scale: 1 }], { duration: 1200, delay, easing: OUT, fill: 'backwards' });
+    return delay + STAGGER;
+  }
+  if (kind === 'count') { el.__mCountRun?.run(delay); rise(el, delay); return delay + STAGGER; }
+  rise(el, delay);
+  return delay + STAGGER;
+}
+function revealAll() {
+  for (const el of armed) { el.classList.add('is-in'); el.__mCountRun?.show(); }
+  armed.clear();
+  revealIO?.disconnect();
+}
+function reveals2() {
+  const els = [...document.querySelectorAll('[data-reveal]:not([data-reveal="fade"])')].filter(el => !el.__mRv && !el.closest('.hero[data-enter="stagger"]'));
+  if (!els.length) return;
+  if (!live() || !window.IntersectionObserver) { els.forEach(el => { el.__mRv = 1; el.classList.add('is-in'); }); return; }
+  revealIO ||= new IntersectionObserver(entries => {
+    let delay = 0;
+    entries.filter(e => e.isIntersecting).map(e => e.target)
+      .sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1))
+      .forEach(el => { revealIO.unobserve(el); armed.delete(el); delay = play(el, delay); });
+  }, { rootMargin: '0px 0px -10% 0px' });
+  for (const el of els) {
+    el.__mRv = 1;
+    // already on the first screen when the script runs: it stays as the visitor first saw it
+    if (el.getBoundingClientRect().top < innerHeight * .9) { el.classList.add('is-in'); continue; }
+    if (el.dataset.reveal === 'count') el.__mCountRun = armCount(el);
+    el.classList.add('m-rv');
+    armed.add(el);
+    revealIO.observe(el);
+  }
+}
+
+/* scroll-driven parts: data-scroll="scrub | parallax | grow | pan | stack | steps | marquee | turn". scrub, parallax,
+   grow and pan read --m-p (0 to 1) from a CSS view timeline where the browser has one, else from one rAF loop */
+const nativeScroll = typeof CSS !== 'undefined' && CSS.supports?.('animation-timeline: view()');
+const progressParts = new Set();
+let scrollFrame = 0;
+function rangeOf(el) {
+  const r = el.getBoundingClientRect(), vh = innerHeight, range = el.dataset.range || (el.dataset.scroll === 'pan' ? 'contain' : 'cover');
+  if (range === 'contain') return (0 - r.top) / Math.max(1, r.height - vh);
+  if (range === 'enter') return (vh - r.top) / Math.max(1, (vh + r.height) / 2);
+  if (range === 'exit') return ((vh - r.top) - (vh + r.height) / 2) / Math.max(1, (vh + r.height) / 2);
+  return (vh - r.top) / (vh + r.height);
+}
+function stackFrame(stack) {
+  const cards = [...stack.querySelectorAll(':scope > [data-stack-card]')];
+  cards.forEach((card, i) => {
+    const next = cards[i + 1];
+    if (!next) return card.style.setProperty('--m-s', '0');
+    const a = card.getBoundingClientRect(), b = next.getBoundingClientRect();
+    card.style.setProperty('--m-s', Math.min(1, Math.max(0, (a.bottom - b.top) / Math.max(1, a.height))).toFixed(3));
+  });
+}
+function scrollTick() {
+  scrollFrame = 0;
+  for (const el of progressParts) {
+    if (!el.isConnected) { progressParts.delete(el); continue; }
+    if (el.dataset.scroll === 'stack') { stackFrame(el); continue; }
+    el.style.setProperty('--m-p', Math.min(1, Math.max(0, rangeOf(el))).toFixed(4));
+  }
+}
+const queueScroll = () => { if (!scrollFrame && progressParts.size) scrollFrame = requestAnimationFrame(scrollTick); };
+
+function panSize(part) {
+  const stage = part.querySelector('[data-pan-stage]'), track = part.querySelector('[data-pan-track]');
+  if (!stage || !track) return;
+  const on = live() && desk.matches;
+  part.classList.toggle('m-pan-on', on);
+  if (!on) { part.style.removeProperty('height'); part.style.removeProperty('--m-pan'); return; }
+  const dist = Math.max(0, track.scrollWidth - stage.clientWidth);
+  part.style.setProperty('--m-pan', dist + 'px');
+  part.style.height = `calc(var(--vh100, 100svh) + ${dist}px)`;
+}
+
+function steps(part) {
+  const list = [...part.querySelectorAll('[data-step]')];
+  const stage = part.querySelector('[data-stage]');
+  if (!list.length || !stage) return;
+  if (!stage.childElementCount) list.forEach((step, i) => {
+    const media = step.querySelector('[data-step-media]');
+    const view = document.createElement('div');
+    view.className = 'm-view'; view.setAttribute('aria-hidden', 'true'); view.dataset.i = i;
+    if (media) view.append(...[...media.childNodes].map(n => n.cloneNode(true)));
+    view.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+    stage.append(view);
+  });
+  const set = i => {
+    part.style.setProperty('--m-step', i);
+    list.forEach((s, k) => s.classList.toggle('is-active', k === i));
+    [...stage.children].forEach((v, k) => v.classList.toggle('is-active', k === i));
+  };
+  set(0);
+  const sync = () => part.classList.toggle('m-steps-on', live() && desk.matches);
+  sync(); desk.addEventListener('change', sync);
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) set(list.indexOf(e.target)); }), { rootMargin: '-48% 0px -48% 0px' });
+  list.forEach(s => io.observe(s));
+}
+
+function marquee(part) {
+  const track = part.querySelector('[data-marquee-track]');
+  if (!track || !live() || track.dataset.mDup) return;
+  track.dataset.mDup = '1';
+  const items = [...track.children];
+  // copies until one set is at least as wide as the screen, then the set once more for the seam
+  let sets = 1;
+  while (track.scrollWidth < innerWidth * 1.2 && sets < 6) { items.forEach(n => { const c = n.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelectorAll('a, button').forEach(a => a.tabIndex = -1); track.append(c); }); sets++; }
+  [...track.children].forEach(n => { const c = n.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelectorAll('a, button').forEach(a => a.tabIndex = -1); track.append(c); });
+  const speed = +part.dataset.speed || 48;   // px per second
+  track.style.setProperty('--m-marquee', (track.scrollWidth / 2 / speed).toFixed(1) + 's');
+  part.classList.add('m-marquee-on');
+}
+
+function turn(part) {
+  if (!live()) return;
+  part.classList.add('m-turn-on');
+  new IntersectionObserver(es => es.forEach(e => part.classList.toggle('is-turned', e.isIntersecting || e.boundingClientRect.top < 0)), { rootMargin: '0px 0px -45% 0px' }).observe(part);
+}
+
+// a statement whose words light up in reading order as it rises: each word gets --i, the block --n (motion.css)
+function words(part) {
+  const target = part.querySelector('[data-words]') || part;
+  if (target.querySelector('.m-word')) return;
+  let i = 0;
+  const walk = node => [...node.childNodes].forEach(n => {
+    if (n.nodeType === 1) return walk(n);
+    if (n.nodeType !== 3) return;
+    const frag = document.createDocumentFragment();
+    n.textContent.split(/(\s+)/).forEach(t => {
+      if (!t) return;
+      if (/^\s+$/.test(t)) { frag.append(t); return; }
+      const w = document.createElement('span'); w.className = 'm-word'; w.style.setProperty('--i', i++); w.textContent = t; frag.append(w);
+    });
+    n.replaceWith(frag);
+  });
+  walk(target);
+  part.style.setProperty('--n', i);
+}
+
+function scrollParts() {
+  const parts = [...document.querySelectorAll('[data-scroll]')].filter(el => !el.__mSc);
+  for (const part of parts) {
+    part.__mSc = 1;
+    const kind = part.dataset.scroll;
+    try {
+      if (kind === 'steps') steps(part);
+      else if (kind === 'words') { if (live()) { words(part); if (!nativeScroll) progressParts.add(part); } }
+      else if (kind === 'marquee') marquee(part);
+      else if (kind === 'turn') turn(part);
+      else if (kind === 'pan') { panSize(part); addEventListener('resize', () => panSize(part)); desk.addEventListener('change', () => panSize(part)); if (!nativeScroll && live()) progressParts.add(part); }
+      else if (kind === 'stack') { if (live()) progressParts.add(part); }
+      else if (!nativeScroll && live()) progressParts.add(part);
+    } catch (e) { console.warn('motion.js: scroll part ' + kind, e); }
+  }
+  if (progressParts.size) { addEventListener('scroll', queueScroll, { passive: true }); addEventListener('resize', queueScroll); queueScroll(); }
+}
+
+function pageMotion() {
+  const on = !reduced() && !shot() && html.dataset.motion !== 'off';
+  html.classList.toggle('m-live', on);
+  html.classList.toggle('m-sdt', on && nativeScroll);
+  const hero = document.querySelector('.hero[data-enter="stagger"]');
+  if (hero && !hero.classList.contains('is-entered')) {
+    hero.classList.add('is-entered');
+    if (on && html.classList.contains('m-enter') && !html.classList.contains('m-enter-done')) staggerHero(hero);
+  }
+  reveals2();
+  scrollParts();
+}
+reducedQ.addEventListener('change', () => { if (reduced()) { html.classList.remove('m-live', 'm-sdt'); revealAll(); document.querySelectorAll('[data-scroll="pan"]').forEach(panSize); document.querySelectorAll('.m-steps-on').forEach(p => p.classList.remove('m-steps-on')); } });
+addEventListener('beforeprint', revealAll);
+
 /* ---------------------------------------------------------------- start */
 export function init() {
   if (html.dataset.motion === 'off') { html.classList.add('m-enter-done'); return; }
   if (!html.hasAttribute('data-motion')) html.setAttribute('data-motion', '');
+  try { pageMotion(); } catch (e) { console.warn('motion.js: page motion', e); html.classList.remove('m-live'); revealAll(); }
   try { enter(); } catch (e) { console.warn('motion.js: enter', e); document.querySelector('.hero[data-enter]')?.classList.add('is-entered'); }
   try { nav(); } catch (e) { console.warn('motion.js: nav', e); }
   try { tabs(); } catch (e) { console.warn('motion.js: tabs', e); }
