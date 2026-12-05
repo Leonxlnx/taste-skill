@@ -1242,12 +1242,12 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
 <article class="craft-pair" data-pair="camera" id="camera">
   <header class="craft-head">
     <h2>A drawn hardware product</h2>
-    <p>A thermal camera that plugs into a phone's USB-C port. The crude drawing is a set of flat shapes floating in a grey panel. The finished one is the same object, built from its silhouette, lit from one side and resting on a surface.</p>
+    <p>A pocket microscope that plugs into a phone's USB-C port. The crude drawing is a set of flat shapes floating in a grey panel. The finished one is the same object, built from its silhouette, lit from one side and resting on a surface.</p>
   </header>
   <div class="pair" data-layout="side">
     <figure class="crude">
       <div class="stage">
-<svg viewBox="0 0 560 480" role="img" aria-label="Crude drawing: a thermal camera as flat shapes in a grey panel">
+<svg viewBox="0 0 560 480" role="img" aria-label="Crude drawing: a pocket microscope as flat shapes in a grey panel">
   <rect width="560" height="480" fill="#ececea"/>
   <g stroke="#bcbebb" stroke-width="1"><path d="M26 41v-15h15m478 0h15v15M26 439v15h15m478 0h15v-15" fill="none"/></g>
   <path d="M250 149v-50q0-9 10-12l64-13 18 8v51z" fill="#979c9c"/>
@@ -1266,11 +1266,11 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
   <text x="160" y="357" transform="rotate(-12 160 357)" fill="#e3e4df" font-family="Arial" font-size="18" letter-spacing="1">Varlo</text>
 </svg>
       </div>
-      <figcaption><b>As built.</b> The hero drawing of a test page for a thermal camera (round 7): 560 x 480, eleven flat fills, no light and no shadow, the object at about a third of its frame.</figcaption>
+      <figcaption><b>As built.</b> The hero drawing as first built: 560 x 480, eleven flat fills, no light and no shadow, the object at about a third of its frame.</figcaption>
     </figure>
     <figure class="finished">
       <div class="stage">
-<svg viewBox="0 0 640 548" role="img" aria-label="Finished drawing: the thermal camera plugged into the bottom of a phone, seen from above, lit from the upper left">
+<svg viewBox="0 0 640 548" role="img" aria-label="Finished drawing: the microscope plugged into the bottom of a phone, a magnified leaf on its screen, seen from above, lit from the upper left">
   <defs>
     <!-- the ground: a lit table, brightest where the light lands (upper left), falling off to the lower right -->
     <radialGradient id="cam-ground" cx=".3" cy=".22" r="1">
@@ -1297,9 +1297,9 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
     <linearGradient id="cam-ring" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#7d858a"/><stop offset=".3" stop-color="#3b4145"/><stop offset=".62" stop-color="#15181a"/><stop offset="1" stop-color="#454c50"/>
     </linearGradient>
-    <!-- glass: dark in the middle, coated colour toward the rim (a germanium lens reads amber to violet) -->
+    <!-- glass: dark in the middle, coated colour toward the rim (a coated glass lens reads blue to green) -->
     <radialGradient id="cam-glass" cx=".42" cy=".4" r=".62">
-      <stop offset="0" stop-color="#08090c"/><stop offset=".45" stop-color="#1b1220"/><stop offset=".72" stop-color="#5a2a1c"/><stop offset=".9" stop-color="#b3652c"/><stop offset="1" stop-color="#3a1d12"/>
+      <stop offset="0" stop-color="#08090c"/><stop offset=".45" stop-color="#1b1220"/><stop offset=".72" stop-color="#1c3a5a"/><stop offset=".9" stop-color="#2c8a9b"/><stop offset="1" stop-color="#12263a"/>
     </radialGradient>
     <linearGradient id="cam-glare" x1="0" y1="0" x2=".6" y2="1">
     </linearGradient>
@@ -1309,12 +1309,12 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
     <linearGradient id="cam-phone" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#c9cdcf"/><stop offset=".04" stop-color="#f4f5f5"/><stop offset=".1" stop-color="#9aa0a3"/><stop offset=".9" stop-color="#8b9195"/><stop offset=".97" stop-color="#d7dadb"/><stop offset="1" stop-color="#6d7377"/>
     </linearGradient>
-    <!-- the thermal picture on the phone: a warm pipe across a cold wall -->
+    <!-- the picture on the phone: a leaf at 200 times, a vein across its cells -->
     <linearGradient id="cam-cold" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#1b1464"/><stop offset=".6" stop-color="#2a1f8a"/><stop offset="1" stop-color="#3d1f7a"/>
+      <stop offset="0" stop-color="#1d4a1e"/><stop offset=".6" stop-color="#2c6a2a"/><stop offset="1" stop-color="#3a7a2c"/>
     </linearGradient>
-    <!-- the palette bar of the thermal app -->
-    <linearGradient id="cam-scale" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#1b1464"/><stop offset=".35" stop-color="#b02a80"/><stop offset=".65" stop-color="#f2762c"/><stop offset="1" stop-color="#ffe680"/></linearGradient>
+    <!-- the zoom bar of the app -->
+    <linearGradient id="cam-scale" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#3a3f42"/><stop offset=".65" stop-color="#9aa3a8"/><stop offset="1" stop-color="#eef1f2"/></linearGradient>
     <!-- matte grain for the shell, kept under 8% -->
     <filter id="cam-grain" x="0" y="0" width="100%" height="100%">
       <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7"/>
@@ -1349,19 +1349,19 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
       <rect x="160" y="-246" width="320" height="370" rx="38" fill="#0c0e10"/>
       <g clip-path="url(#cam-screen)">
         <rect x="166" y="-240" width="308" height="356" fill="url(#cam-cold)"/>
-        <!-- cold wall detail: faint tile joints -->
-        <g stroke="#5a49c8" stroke-opacity=".28" stroke-width="1"><path d="M166 -40H474M166 52H474M210 -40V52M430 -90V-40M440 52V72"/></g>
-        <!-- the pipe: a blurred halo, then the body with the hot core along its axis -->
-        <path d="M166 18H352q26 0 26 26V72" fill="none" stroke="#e0457a" stroke-opacity=".55" stroke-width="54" filter="url(#cam-tight)"/>
-        <path d="M166 18H352q26 0 26 26V72" fill="none" stroke="#f2762c" stroke-width="30" stroke-linecap="butt"/>
-        <path d="M166 18H352q26 0 26 26V72" fill="none" stroke="#ffe680" stroke-width="12" filter="url(#cam-blur2)"/>
-        <rect x="232" y="-2" width="14" height="40" rx="3" fill="#ffd25e"/><rect x="228" y="-6" width="22" height="6" rx="2" fill="#f79a3c"/><rect x="228" y="36" width="22" height="6" rx="2" fill="#f79a3c"/>
-        <!-- spot reading: crosshair and a value, the detail a real thermal view always has -->
+        <!-- the leaf's cells: faint walls -->
+        <g stroke="#8fc46a" stroke-opacity=".32" stroke-width="1"><path d="M166 -40H474M166 52H474M210 -40V52M430 -90V-40M440 52V72"/></g>
+        <!-- the vein: a blurred halo, then the body with the pale core along its axis -->
+        <path d="M166 18H352q26 0 26 26V72" fill="none" stroke="#8fbf58" stroke-opacity=".55" stroke-width="54" filter="url(#cam-tight)"/>
+        <path d="M166 18H352q26 0 26 26V72" fill="none" stroke="#c4df8a" stroke-width="30" stroke-linecap="butt"/>
+        <path d="M166 18H352q26 0 26 26V72" fill="none" stroke="#f2f7d2" stroke-width="12" filter="url(#cam-blur2)"/>
+        <ellipse cx="239" cy="18" rx="9" ry="14" fill="#e3efb4" opacity=".8"/>
+        <!-- crosshair and the magnification, the detail a real microscope view always shows -->
         <g stroke="#fff" stroke-width="1.5" fill="none"><circle cx="300" cy="18" r="9"/><path d="M300 2v7M300 27v7M284 18h7M309 18h7"/></g>
-        <g font-family="var(--font-text)" font-size="13" font-weight="600" fill="#fff"><rect x="316" y="-22" width="62" height="22" rx="6" fill="#0c0e10" fill-opacity=".72"/><text x="326" y="-7">61.4 °C</text></g>
+        <g font-family="var(--font-text)" font-size="13" font-weight="600" fill="#fff"><rect x="316" y="-22" width="62" height="22" rx="6" fill="#0c0e10" fill-opacity=".72"/><text x="326" y="-7">× 200</text></g>
         <!-- the app's bottom bar -->
         <rect x="166" y="72" width="308" height="44" fill="#0c0e10"/>
-        <g font-family="var(--font-text)" font-size="11" fill="#aeb4b8"><text x="184" y="98">18 °C</text><text x="432" y="98" text-anchor="end">64 °C</text></g>
+        <g font-family="var(--font-text)" font-size="11" fill="#aeb4b8"><text x="184" y="98">× 20</text><text x="432" y="98" text-anchor="end">× 200</text></g>
         <rect x="222" y="90" width="170" height="8" rx="4" fill="url(#cam-scale)"/>
         <circle cx="452" cy="94" r="11" fill="none" stroke="#fff" stroke-width="2"/><circle cx="452" cy="94" r="7.5" fill="#fff"/>
       </g>
@@ -1400,7 +1400,7 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
       <circle cx="246" cy="310" r="80" fill="#0e1012"/>
       <circle cx="246" cy="310" r="79.25" fill="none" stroke="url(#cam-inset)" stroke-width="1.5"/>
       <circle cx="246" cy="310" r="72" fill="#17191b"/>
-      <text font-family="var(--font-text)" font-size="7.5" letter-spacing="1.6" fill="#8f979b"><textPath href="#cam-engrave" startOffset="2%">LWIR 8–14 µm · f/1.1 · 256 × 192</textPath></text>
+      <text font-family="var(--font-text)" font-size="7.5" letter-spacing="1.6" fill="#8f979b"><textPath href="#cam-engrave" startOffset="2%">f/2.0 · 20–200 × · 5 MP</textPath></text>
       <path id="cam-engrave" d="M171.5 310a74.5 74.5 0 0 1 149 0" fill="none"/>
       <circle cx="246" cy="310" r="67" fill="url(#cam-glass)"/>
       <g clip-path="url(#cam-lens)">
@@ -3492,20 +3492,20 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
 <article class="craft-pair" data-pair="callout" id="callout">
   <header class="craft-head">
     <h2>An annotated product</h2>
-    <p>A pocket thermal camera, with its parts named. The crude version is the drawing of eleven flat shapes beside a table of three specifications: the reader has to guess which part each line means. The finished version draws the camera large and from the front, with light and material, and runs a line from each part to its name.</p>
+    <p>A pocket microscope, with its parts named. The crude version is the drawing of eleven flat shapes beside a table of three specifications: the reader has to guess which part each line means. The finished version draws the camera large and from the front, with light and material, and runs a line from each part to its name.</p>
   </header>
   <div class="pair" data-layout="stack">
     <figure class="crude">
       <div class="stage">
-<svg viewBox="0 0 560 480" role="img" aria-label="Crude: Varlo thermal camera with a USB-C connector and infrared lens"><rect width="560" height="480" fill="#ececea"/><g stroke="#bcbebb" stroke-width="1"><path d="M26 41v-15h15m478 0h15v15M26 439v15h15m478 0h15v-15" fill="none"/></g><path d="M250 149v-50q0-9 10-12l64-13 18 8v51z" fill="#979c9c"/><path d="M250 98l74-16v55l-74 15z" fill="#cfd1ce"/><path d="M258 99l54-12v6l-54 12z" fill="#4b5051"/><path d="M95 196q0-14 14-18l303-65q10-2 19 3l32 15q8 4 8 14v161q0 16-15 20l-303 68q-12 3-22-3l-27-16q-9-5-9-18z" fill="#484c4b"/><path d="M135 213q0-13 13-16l301-66q13-3 13 11v160q0 13-13 16l-301 68q-13 3-13-12z" fill="#25292a"/><path d="M151 208.78v108" stroke="#434746" stroke-width="2.8"/><path d="M158 207.24v108" stroke="#434746" stroke-width="2.8"/><path d="M165 205.7v108" stroke="#434746" stroke-width="2.8"/><path d="M172 204.16v108" stroke="#434746" stroke-width="2.8"/><path d="M179 202.62v108" stroke="#434746" stroke-width="2.8"/><path d="M186 201.08v108" stroke="#434746" stroke-width="2.8"/><path d="M193 199.54v108" stroke="#434746" stroke-width="2.8"/><path d="M200 198.0v108" stroke="#434746" stroke-width="2.8"/><path d="M207 196.46v108" stroke="#434746" stroke-width="2.8"/><path d="M214 194.92v108" stroke="#434746" stroke-width="2.8"/><path d="M221 193.38v108" stroke="#434746" stroke-width="2.8"/><path d="M228 191.84v108" stroke="#434746" stroke-width="2.8"/><path d="M235 190.3v108" stroke="#434746" stroke-width="2.8"/><path d="M242 188.76v108" stroke="#434746" stroke-width="2.8"/><path d="M249 187.22v108" stroke="#434746" stroke-width="2.8"/><path d="M256 185.68v108" stroke="#434746" stroke-width="2.8"/><g transform="translate(357 229) skewY(-12) scale(.94 1)"><circle r="70" fill="#151819"/><circle r="65" fill="#444948"/><circle r="58" fill="#1a1c1d"/><circle r="51" fill="#353a3b"/><circle r="44" fill="#161a1b"/><circle r="37" fill="#613e30"/><circle r="31" fill="#92624a"/><circle r="25" fill="#3b3230"/><circle r="17" fill="#171e20"/><path d="M-23-17q13-19 32-11" stroke="#d9ad80" stroke-width="4" fill="none"/></g><text x="160" y="357" transform="rotate(-12 160 357)" fill="#e3e4df" font-family="Arial" font-size="18" letter-spacing="1">Varlo</text></svg>
-<div class="cc-spec"><h4>What the sensor measures</h4><div><span>Sensor resolution</span><b>256 × 192</b></div><div><span>Connection</span><b>USB-C</b></div><div><span>Camera weight</span><b>9 g</b></div></div>
+<svg viewBox="0 0 560 480" role="img" aria-label="Crude: Varlo microscope with a USB-C connector and a glass lens"><rect width="560" height="480" fill="#ececea"/><g stroke="#bcbebb" stroke-width="1"><path d="M26 41v-15h15m478 0h15v15M26 439v15h15m478 0h15v-15" fill="none"/></g><path d="M250 149v-50q0-9 10-12l64-13 18 8v51z" fill="#979c9c"/><path d="M250 98l74-16v55l-74 15z" fill="#cfd1ce"/><path d="M258 99l54-12v6l-54 12z" fill="#4b5051"/><path d="M95 196q0-14 14-18l303-65q10-2 19 3l32 15q8 4 8 14v161q0 16-15 20l-303 68q-12 3-22-3l-27-16q-9-5-9-18z" fill="#484c4b"/><path d="M135 213q0-13 13-16l301-66q13-3 13 11v160q0 13-13 16l-301 68q-13 3-13-12z" fill="#25292a"/><path d="M151 208.78v108" stroke="#434746" stroke-width="2.8"/><path d="M158 207.24v108" stroke="#434746" stroke-width="2.8"/><path d="M165 205.7v108" stroke="#434746" stroke-width="2.8"/><path d="M172 204.16v108" stroke="#434746" stroke-width="2.8"/><path d="M179 202.62v108" stroke="#434746" stroke-width="2.8"/><path d="M186 201.08v108" stroke="#434746" stroke-width="2.8"/><path d="M193 199.54v108" stroke="#434746" stroke-width="2.8"/><path d="M200 198.0v108" stroke="#434746" stroke-width="2.8"/><path d="M207 196.46v108" stroke="#434746" stroke-width="2.8"/><path d="M214 194.92v108" stroke="#434746" stroke-width="2.8"/><path d="M221 193.38v108" stroke="#434746" stroke-width="2.8"/><path d="M228 191.84v108" stroke="#434746" stroke-width="2.8"/><path d="M235 190.3v108" stroke="#434746" stroke-width="2.8"/><path d="M242 188.76v108" stroke="#434746" stroke-width="2.8"/><path d="M249 187.22v108" stroke="#434746" stroke-width="2.8"/><path d="M256 185.68v108" stroke="#434746" stroke-width="2.8"/><g transform="translate(357 229) skewY(-12) scale(.94 1)"><circle r="70" fill="#151819"/><circle r="65" fill="#444948"/><circle r="58" fill="#1a1c1d"/><circle r="51" fill="#353a3b"/><circle r="44" fill="#161a1b"/><circle r="37" fill="#613e30"/><circle r="31" fill="#92624a"/><circle r="25" fill="#3b3230"/><circle r="17" fill="#171e20"/><path d="M-23-17q13-19 32-11" stroke="#d9ad80" stroke-width="4" fill="none"/></g><text x="160" y="357" transform="rotate(-12 160 357)" fill="#e3e4df" font-family="Arial" font-size="18" letter-spacing="1">Varlo</text></svg>
+<div class="cc-spec"><h4>What the lens sees</h4><div><span>Magnification</span><b>20 to 200 ×</b></div><div><span>Connection</span><b>USB-C</b></div><div><span>Weight</span><b>14 g</b></div></div>
       </div>
-      <figcaption><b>As built.</b> The camera drawing of a test page for the thermal camera (round 7), the builder's own SVG, set beside the three specifications of that page as a table: nothing connects a row to a part.</figcaption>
+      <figcaption><b>As built.</b> The drawing as first built, set beside the three specifications of that page as a table: nothing connects a row to a part.</figcaption>
     </figure>
     <figure class="finished">
       <div class="stage">
 <!-- Light: upper left. Back to front: ground, shadows, cord, plug and eyelet, body, lens, small parts, then the callouts over everything. -->
-<svg viewBox="0 0 1280 660" role="img" aria-label="Finished: the Varlo camera seen from the front, with seven of its parts named on lines">
+<svg viewBox="0 0 1280 660" role="img" aria-label="Finished: the Varlo microscope seen from the front, with seven of its parts named on lines">
   <defs>
     <radialGradient id="co-ground" cx="50%" cy="52%" r="62%"><stop offset="0" stop-color="#fbfaf7"/><stop offset=".6" stop-color="#eceae5"/><stop offset="1" stop-color="#dcd9d2"/></radialGradient>
     <!-- body: matte graphite, light from the upper left -->
@@ -3562,7 +3562,7 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
   <circle cx="566" cy="370" r="104" fill="#17191d"/><circle cx="566" cy="370" r="104" fill="none" stroke="url(#co-rim)" stroke-width="2"/>
   <circle cx="566" cy="370" r="98" fill="none" stroke="#6a707a" stroke-width="9" stroke-dasharray="1.600 3.200"/>
   <circle cx="566" cy="370" r="84" fill="none" stroke="url(#co-metal)" stroke-width="17"/><circle cx="566" cy="370" r="92.500" fill="none" stroke="#fff" stroke-opacity=".5"/><circle cx="566" cy="370" r="75.500" fill="none" stroke="#000" stroke-opacity=".5"/>
-  <text font-family="system-ui, 'Segoe UI', sans-serif" font-size="8.500" font-weight="600" letter-spacing="2.400" fill="#1b1d22"><textPath href="#co-ring" startOffset="2%">VARLO · 3.2 mm f/1.1 · LWIR 8 to 14 µm · 256 × 192</textPath></text>
+  <text font-family="system-ui, 'Segoe UI', sans-serif" font-size="8.500" font-weight="600" letter-spacing="2.400" fill="#1b1d22"><textPath href="#co-ring" startOffset="2%">VARLO · 4 mm f/2.0 · 20 to 200 × · 5 MP</textPath></text>
   <circle cx="566" cy="370" r="75" fill="#08090b"/><circle cx="566" cy="370" r="70.500" fill="none" stroke="#fff" stroke-opacity=".12"/>
   <circle cx="566" cy="370" r="67" fill="url(#co-glass)"/>
   <g clip-path="url(#co-lens)">
@@ -3589,16 +3589,16 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
   <g fill="#fbfaf7" stroke="#1b1d22" stroke-width="1.500"><circle cx="491" cy="326" r="4"/><circle cx="391" cy="470" r="4"/><circle cx="674" cy="169" r="4"/><circle cx="740" cy="250" r="4"/><circle cx="840" cy="365" r="4"/><circle cx="918" cy="445" r="4"/></g>
   <circle cx="547" cy="371" r="5" fill="#e8611a" stroke="#fff" stroke-width="1.500"/>
   <g font-family="system-ui, 'Segoe UI', sans-serif" fill="#1b1d22">
-    <g text-anchor="end"><text x="302" y="260" font-size="17" font-weight="600">Germanium lens</text><text x="302" y="280" font-size="13.500" fill="#676560">3.2 mm, f/1.1, hard coated</text>
-      <text x="302" y="372" font-size="17" font-weight="600" fill="#c44e0e">Thermal sensor</text><text x="302" y="392" font-size="13.500" fill="#676560">256 × 192 pixels, 25 pictures a second</text>
+    <g text-anchor="end"><text x="302" y="260" font-size="17" font-weight="600">Glass lens</text><text x="302" y="280" font-size="13.500" fill="#676560">4 mm, f/2.0, coated both sides</text>
+      <text x="302" y="372" font-size="17" font-weight="600" fill="#c44e0e">Image sensor</text><text x="302" y="392" font-size="13.500" fill="#676560">5 megapixels, 30 pictures a second</text>
       <text x="302" y="484" font-size="17" font-weight="600">Ribbed grip</text><text x="302" y="504" font-size="13.500" fill="#676560">rubber, on both sides</text></g>
     <text x="990" y="164" font-size="17" font-weight="600">USB-C plug</text><text x="990" y="184" font-size="13.500" fill="#676560">powered by the phone, no battery</text>
     <text x="990" y="260" font-size="17" font-weight="600">Status light</text><text x="990" y="280" font-size="13.500" fill="#676560">green when the picture is ready</text>
     <text x="990" y="372" font-size="17" font-weight="600">Vents</text><text x="990" y="392" font-size="13.500" fill="#676560">cooled by air, no fan</text>
     <text x="990" y="484" font-size="17" font-weight="600">Steel eyelet</text><text x="990" y="504" font-size="13.500" fill="#676560">for the cord in the box</text>
     <!-- heading, and the one figure -->
-    <text x="64" y="96" font-size="44" font-weight="600" letter-spacing="-1.300">What is in</text><text x="64" y="144" font-size="44" font-weight="600" letter-spacing="-1.300">nine grams</text>
-    <text x="64" y="590" font-size="13.500" fill="#676560">Measures from</text><text x="64" y="628" font-size="38" font-weight="600" letter-spacing="-1.200">−20 to 550 °C</text>
+    <text x="64" y="96" font-size="44" font-weight="600" letter-spacing="-1.300">What is in</text><text x="64" y="144" font-size="44" font-weight="600" letter-spacing="-1.300">fourteen grams</text>
+    <text x="64" y="590" font-size="13.500" fill="#676560">Magnifies</text><text x="64" y="628" font-size="38" font-weight="600" letter-spacing="-1.200">20 to 200 times</text>
   </g>
 </svg>
       </div>
@@ -3613,7 +3613,7 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
 <li><b>One light, three tones</b> Light from the upper left: the body runs from #5a606a to #1b1d22, with a light rim on the lit edge and a dark one opposite; the faceplate is set in, so its rims are the other way round.</li>
 <li><b>Material cues</b> Matte body with grain at 6%; brushed ring in hard light and dark bands; glass with a dark centre, an orange rim, one window-shaped reflection and its echo; a braided cord.</li>
 <li><b>Detail at three scales</b> Body and lens at a glance; vents, plug, eyelet and name at reading size; screws, the engraving around the lens, the gold of the plug's contacts and the status light in the close-up.</li>
-<li><b>One focal colour</b> Orange is the sensor's: the rim of the glass, its line and its name, the cord. The other six callouts are ink.</li>
+<li><b>One focal colour</b> Orange is the sensor's, as on the box: the rim of the glass, its line and its name, the cord. The other six callouts are ink.</li>
     </ol>
   </section>
 </article>

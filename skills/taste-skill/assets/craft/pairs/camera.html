@@ -50,12 +50,12 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
 <article class="craft-pair" data-pair="camera" id="camera">
   <header class="craft-head">
     <h1>A drawn hardware product</h1>
-    <p>A thermal camera that plugs into a phone's USB-C port. The crude drawing is a set of flat shapes floating in a grey panel. The finished one is the same object, built from its silhouette, lit from one side and resting on a surface.</p>
+    <p>A pocket microscope that plugs into a phone's USB-C port. The crude drawing is a set of flat shapes floating in a grey panel. The finished one is the same object, built from its silhouette, lit from one side and resting on a surface.</p>
   </header>
   <div class="pair" data-layout="side">
     <figure class="crude">
       <div class="stage">
-<svg viewBox="0 0 560 480" role="img" aria-label="Crude drawing: a thermal camera as flat shapes in a grey panel">
+<svg viewBox="0 0 560 480" role="img" aria-label="Crude drawing: a pocket microscope as flat shapes in a grey panel">
   <rect width="560" height="480" fill="#ececea"/>
   <g stroke="#bcbebb" stroke-width="1"><path d="M26 41v-15h15m478 0h15v15M26 439v15h15m478 0h15v-15" fill="none"/></g>
   <path d="M250 149v-50q0-9 10-12l64-13 18 8v51z" fill="#979c9c"/>
@@ -74,11 +74,11 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
   <text x="160" y="357" transform="rotate(-12 160 357)" fill="#e3e4df" font-family="Arial" font-size="18" letter-spacing="1">Varlo</text>
 </svg>
       </div>
-      <figcaption><b>As built.</b> The hero drawing of a test page for a thermal camera (round 7): 560 x 480, eleven flat fills, no light and no shadow, the object at about a third of its frame.</figcaption>
+      <figcaption><b>As built.</b> The hero drawing as first built: 560 x 480, eleven flat fills, no light and no shadow, the object at about a third of its frame.</figcaption>
     </figure>
     <figure class="finished">
       <div class="stage">
-<svg viewBox="0 0 640 548" role="img" aria-label="Finished drawing: the thermal camera plugged into the bottom of a phone, seen from above, lit from the upper left">
+<svg viewBox="0 0 640 548" role="img" aria-label="Finished drawing: the microscope plugged into the bottom of a phone, a magnified leaf on its screen, seen from above, lit from the upper left">
   <defs>
     <!-- the ground: a lit table, brightest where the light lands (upper left), falling off to the lower right -->
     <radialGradient id="cam-ground" cx=".3" cy=".22" r="1">
@@ -105,9 +105,9 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
     <linearGradient id="cam-ring" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#7d858a"/><stop offset=".3" stop-color="#3b4145"/><stop offset=".62" stop-color="#15181a"/><stop offset="1" stop-color="#454c50"/>
     </linearGradient>
-    <!-- glass: dark in the middle, coated colour toward the rim (a germanium lens reads amber to violet) -->
+    <!-- glass: dark in the middle, coated colour toward the rim (a coated glass lens reads blue to green) -->
     <radialGradient id="cam-glass" cx=".42" cy=".4" r=".62">
-      <stop offset="0" stop-color="#08090c"/><stop offset=".45" stop-color="#1b1220"/><stop offset=".72" stop-color="#5a2a1c"/><stop offset=".9" stop-color="#b3652c"/><stop offset="1" stop-color="#3a1d12"/>
+      <stop offset="0" stop-color="#08090c"/><stop offset=".45" stop-color="#1b1220"/><stop offset=".72" stop-color="#1c3a5a"/><stop offset=".9" stop-color="#2c8a9b"/><stop offset="1" stop-color="#12263a"/>
     </radialGradient>
     <linearGradient id="cam-glare" x1="0" y1="0" x2=".6" y2="1">
     </linearGradient>
@@ -117,12 +117,12 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
     <linearGradient id="cam-phone" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#c9cdcf"/><stop offset=".04" stop-color="#f4f5f5"/><stop offset=".1" stop-color="#9aa0a3"/><stop offset=".9" stop-color="#8b9195"/><stop offset=".97" stop-color="#d7dadb"/><stop offset="1" stop-color="#6d7377"/>
     </linearGradient>
-    <!-- the thermal picture on the phone: a warm pipe across a cold wall -->
+    <!-- the picture on the phone: a leaf at 200 times, a vein across its cells -->
     <linearGradient id="cam-cold" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#1b1464"/><stop offset=".6" stop-color="#2a1f8a"/><stop offset="1" stop-color="#3d1f7a"/>
+      <stop offset="0" stop-color="#1d4a1e"/><stop offset=".6" stop-color="#2c6a2a"/><stop offset="1" stop-color="#3a7a2c"/>
     </linearGradient>
-    <!-- the palette bar of the thermal app -->
-    <linearGradient id="cam-scale" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#1b1464"/><stop offset=".35" stop-color="#b02a80"/><stop offset=".65" stop-color="#f2762c"/><stop offset="1" stop-color="#ffe680"/></linearGradient>
+    <!-- the zoom bar of the app -->
+    <linearGradient id="cam-scale" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#3a3f42"/><stop offset=".65" stop-color="#9aa3a8"/><stop offset="1" stop-color="#eef1f2"/></linearGradient>
     <!-- matte grain for the shell, kept under 8% -->
     <filter id="cam-grain" x="0" y="0" width="100%" height="100%">
       <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7"/>
@@ -157,19 +157,19 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
       <rect x="160" y="-246" width="320" height="370" rx="38" fill="#0c0e10"/>
       <g clip-path="url(#cam-screen)">
         <rect x="166" y="-240" width="308" height="356" fill="url(#cam-cold)"/>
-        <!-- cold wall detail: faint tile joints -->
-        <g stroke="#5a49c8" stroke-opacity=".28" stroke-width="1"><path d="M166 -40H474M166 52H474M210 -40V52M430 -90V-40M440 52V72"/></g>
-        <!-- the pipe: a blurred halo, then the body with the hot core along its axis -->
-        <path d="M166 18H352q26 0 26 26V72" fill="none" stroke="#e0457a" stroke-opacity=".55" stroke-width="54" filter="url(#cam-tight)"/>
-        <path d="M166 18H352q26 0 26 26V72" fill="none" stroke="#f2762c" stroke-width="30" stroke-linecap="butt"/>
-        <path d="M166 18H352q26 0 26 26V72" fill="none" stroke="#ffe680" stroke-width="12" filter="url(#cam-blur2)"/>
-        <rect x="232" y="-2" width="14" height="40" rx="3" fill="#ffd25e"/><rect x="228" y="-6" width="22" height="6" rx="2" fill="#f79a3c"/><rect x="228" y="36" width="22" height="6" rx="2" fill="#f79a3c"/>
-        <!-- spot reading: crosshair and a value, the detail a real thermal view always has -->
+        <!-- the leaf's cells: faint walls -->
+        <g stroke="#8fc46a" stroke-opacity=".32" stroke-width="1"><path d="M166 -40H474M166 52H474M210 -40V52M430 -90V-40M440 52V72"/></g>
+        <!-- the vein: a blurred halo, then the body with the pale core along its axis -->
+        <path d="M166 18H352q26 0 26 26V72" fill="none" stroke="#8fbf58" stroke-opacity=".55" stroke-width="54" filter="url(#cam-tight)"/>
+        <path d="M166 18H352q26 0 26 26V72" fill="none" stroke="#c4df8a" stroke-width="30" stroke-linecap="butt"/>
+        <path d="M166 18H352q26 0 26 26V72" fill="none" stroke="#f2f7d2" stroke-width="12" filter="url(#cam-blur2)"/>
+        <ellipse cx="239" cy="18" rx="9" ry="14" fill="#e3efb4" opacity=".8"/>
+        <!-- crosshair and the magnification, the detail a real microscope view always shows -->
         <g stroke="#fff" stroke-width="1.5" fill="none"><circle cx="300" cy="18" r="9"/><path d="M300 2v7M300 27v7M284 18h7M309 18h7"/></g>
-        <g font-family="var(--font-text)" font-size="13" font-weight="600" fill="#fff"><rect x="316" y="-22" width="62" height="22" rx="6" fill="#0c0e10" fill-opacity=".72"/><text x="326" y="-7">61.4 °C</text></g>
+        <g font-family="var(--font-text)" font-size="13" font-weight="600" fill="#fff"><rect x="316" y="-22" width="62" height="22" rx="6" fill="#0c0e10" fill-opacity=".72"/><text x="326" y="-7">× 200</text></g>
         <!-- the app's bottom bar -->
         <rect x="166" y="72" width="308" height="44" fill="#0c0e10"/>
-        <g font-family="var(--font-text)" font-size="11" fill="#aeb4b8"><text x="184" y="98">18 °C</text><text x="432" y="98" text-anchor="end">64 °C</text></g>
+        <g font-family="var(--font-text)" font-size="11" fill="#aeb4b8"><text x="184" y="98">× 20</text><text x="432" y="98" text-anchor="end">× 200</text></g>
         <rect x="222" y="90" width="170" height="8" rx="4" fill="url(#cam-scale)"/>
         <circle cx="452" cy="94" r="11" fill="none" stroke="#fff" stroke-width="2"/><circle cx="452" cy="94" r="7.5" fill="#fff"/>
       </g>
@@ -208,7 +208,7 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
       <circle cx="246" cy="310" r="80" fill="#0e1012"/>
       <circle cx="246" cy="310" r="79.25" fill="none" stroke="url(#cam-inset)" stroke-width="1.5"/>
       <circle cx="246" cy="310" r="72" fill="#17191b"/>
-      <text font-family="var(--font-text)" font-size="7.5" letter-spacing="1.6" fill="#8f979b"><textPath href="#cam-engrave" startOffset="2%">LWIR 8–14 µm · f/1.1 · 256 × 192</textPath></text>
+      <text font-family="var(--font-text)" font-size="7.5" letter-spacing="1.6" fill="#8f979b"><textPath href="#cam-engrave" startOffset="2%">f/2.0 · 20–200 × · 5 MP</textPath></text>
       <path id="cam-engrave" d="M171.5 310a74.5 74.5 0 0 1 149 0" fill="none"/>
       <circle cx="246" cy="310" r="67" fill="url(#cam-glass)"/>
       <g clip-path="url(#cam-lens)">
