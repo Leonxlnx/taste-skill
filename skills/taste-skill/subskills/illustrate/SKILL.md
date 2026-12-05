@@ -1,9 +1,11 @@
 ---
 name: taste-illustrate
-description: Draw a product, its output or a game's world when the page needs to show the actual subject and suitable artwork is missing.
+description: Draw a product, its output or a game's world for a drawn page (a game, a mascot app, an illustrated brand) when suitable artwork is missing. Never for a photographic page.
 ---
 
 # Illustrate
+
+For a drawn page only: a game world, a mascot app or an illustrated brand, marked `data-drawn`. A page that shows photographs takes no drawing beside them and none in a photograph's place (house rule 6); without the client's photographs it shows the product's UI, type-led sections or a library photograph of the right subject (`references/photos.md`). The pairs for product views, devices, charts and type-led heroes stay the bar on every page.
 
 1. Write what a viewer must recognise and one question the image should answer. Use supplied product photography, official game art or a real interface when it already answers that question. Skip speculative drawings when the reader needs an exact record of a person, site, defect or measurement.
 2. Choose one visual language for the page. A second drawing should answer the next question: for example, tools for the repair and the complete bicycle for the sale. Flat cut shapes suit a world with overlapping land, water and figures. Single-weight linework suits assembly and attachment. A coarse pixel grid suits a game or a sampled sensor output. Isometric blocks suit spatial relationships whose sides matter. Write down the viewpoint, edge rule and light direction. Draw with the project’s palette and use its spacing, radius and display tokens around the art. When working alone, take these from existing headings, controls and surfaces.
@@ -23,4 +25,4 @@ description: Draw a product, its output or a game's world when the page needs to
 
 Draw the still first. A small canvas scene can play one action and its consequence by itself, with a pause control and click or keyboard input to take over. Keep the still for reduced motion and without script.
 
-When a physical product lacks a photograph, draw the object itself in the hero before showing its companion app. Mark the bought part with `data-subject` inside its named figure. At 390×844 check that the actual item and its connection remain visible.
+On a drawn page, when a physical product lacks a photograph, draw the object itself in the hero before showing its companion app; on a photographic page, show the companion UI and output instead and list the product shots under Client must supply. Mark the bought part with `data-subject` inside its named figure. At 390×844 check that the actual item and its connection remain visible.

@@ -1,12 +1,14 @@
 # Craft: from a good idea to a finished picture
 
-An idea is not a picture yet. A thermal camera drawn as eleven flat shapes, a phone with three rows, a mascot that only moves one arm: each has the idea and none is finished. This file holds the moves that finish a visual. Each move has a name, an instruction and a number to check. The same names appear under the pairs in `assets/craft/index.html`, where every idea is shown twice, as first built and finished. Read the pair of your kind before you draw.
+An idea is not a picture yet: a thermal camera as eleven flat shapes or a phone with three rows has the idea and is not finished. This file holds the moves that finish a visual. Each move has a name, an instruction and a number to check. The same names appear under the pairs in `assets/craft/index.html`, where every idea is shown twice, as first built and finished. Read the pair of your kind before you draw.
 
 Your idea stays yours. These moves say how to execute it.
 
+Product views, devices, data pictures, type-led compositions, sections and photographs are the bar on every page. Drawn objects, characters and scenes belong to drawn pages only (a game world, a mascot app, an illustrated brand; `data-drawn`), never on a photographic page or in a photograph's place (house rule 6).
+
 ## Drawn objects
 
-Pairs: `assets/craft/pairs/camera.html`, `bun.html`, `iso-object.html`, `callout.html`; for drawings in line, `floor-plan.html`, `route-map.html`, `icons.html`.
+Drawn pages only. Pairs: `assets/craft/pairs/camera.html`, `bun.html`, `iso-object.html`, `callout.html`; for drawings in line, `floor-plan.html`, `route-map.html`, `icons.html`.
 
 - **Silhouette first.** Fill the object black. If you cannot tell what it is, fix the outline before anything else. Build it from what it is made of (a shell and a neck, five strands of dough), and let one part break the outline: a plug, a key, a handle.
 - **One light, three tones.** Choose one direction, upper left unless the scene says otherwise, and write it in a comment. Every part gets a light, a base and a dark tone in that direction, 8 to 14 lightness points apart. One fill a shape is a diagram.
@@ -22,7 +24,7 @@ Clip art is the sum of the misses: one fill a shape, an even outline, no shadow,
 
 ## Characters and mascots
 
-Pair: `assets/craft/pairs/mascot.html`.
+Drawn pages only. Pair: `assets/craft/pairs/mascot.html`.
 
 - **Shape language.** One base shape, and every part a smaller version of it: a stone has round feet, round hands, oval cheeks, no corners. Make it slightly lopsided; symmetry reads as a logo.
 - **A face that reads at 48.** Two eyes, a glint in each, one mouth: five marks, set wide and low. Each eye is at least 6% of the body's width, so it is 3 px at 48. Render the character at 48 and 24 px beside the large one; if the face is gone, enlarge it.
@@ -31,13 +33,14 @@ Pair: `assets/craft/pairs/mascot.html`.
 
 ## Illustrated scenes
 
-Pairs: `assets/craft/pairs/quay.html`, `shop-front.html`, `game-hero.html`.
+Drawn pages only. Pairs: `assets/craft/pairs/quay.html`, `shop-front.html`, `game-hero.html`, `photo-stand-in.html`.
 
 - **Layers with overlap.** Four to six layers, back to front, each partly covering the one behind. The order of drawing is the depth. Something in front must cross the subject: a crane over the cargo, a wall over the waterline.
 - **Atmospheric depth.** Far is lighter, greyer and plainer; near is darker and sharper. Step the lightness 8 to 12 points a layer. Add a haze band at 20 to 40% above the horizon.
 - **Palette of five.** Take five colours from the page's tokens: a dark, a mid, a light, the accent and one warm or cool counter. Every other tone is a tint or shade of these. Give the counter under 10% of the area.
 - **Crop by the frame.** The subject is larger than its frame on at least one side and leaves it. A whole object centred with even margins is a catalogue shot. Put one small figure in for scale.
 - **Lettering with depth.** A game's name is drawn, not typed: a face in three tones from light to dark, a line of light along the top of each stroke, a side two units deep, a dark outline, at 35 to 60% of the width. In pixel art everything stays on one grid; nothing is blurred or turned.
+- **Stand-in with a subject.** On a drawn page, a room or street the world needs is drawn in two inks of the page with grain. On a photographic page a missing photograph is a library photograph of its subject or a type-led section, never a drawing; the file to shoot goes in the build report. A grey box with a word is not a placeholder.
 
 ## Product views
 
@@ -88,18 +91,17 @@ Pair: `assets/craft/pairs/section.html`.
 
 ## Sections built from parts
 
-Pairs: `assets/craft/pairs/dark-hero.html`, `pricing.html`, `quote.html`, `proof-row.html`, `feature-grid.html`, `photo-stand-in.html`.
+Pairs: `assets/craft/pairs/dark-hero.html`, `pricing.html`, `quote.html`, `proof-row.html`, `feature-grid.html`.
 
 - **Light behind the subject.** On a dark ground, keep the ground within five lightness points of black and give it one glow, in the accent at 20 to 30%, behind the product's upper edge. The window's top edge is a hairline at 20%; its text is two steps dimmer than the headline. Grain at 6% keeps the glow from banding. A second glow is decoration.
 - **Plans as objects.** Each plan is a thing: a picture of what it includes, a name, one price at 64 px or more, one action. Draw the differences to one scale, as bars or dots with the value at the end. The recommended plan is larger, darker or raised, and carries the selected mark.
 - **Quote with its context.** Set the sentence at 36 to 52 px with a hanging mark, and mark the phrase that carries the claim. Beside it put what the words are about: the person's own picture, screen or result, with a date and one measured figure. Name, trade and place go under it. Never invent the person.
 - **Marks in one ink.** In a wall of customers every mark is in the page's ink at 70 to 85% and fits one box, in cells divided by hairlines. Two cells go to the figure the names add up to. Fix a drawn wordmark's width with `textLength`. Real customers with permission, or no wall.
 - **A picture in every card.** Each feature card shows its own moment of the product on more than half of the card, in one palette and one light. One card is two to four times the others. An icon in a tinted square is not a picture.
-- **Stand-in with a subject.** Until a photograph arrives, its frame holds the subject drawn in two inks of the page, in the photograph's proportion and crop, with grain; the file it stands in for is named in the build report, never on the page. A grey box with a word is not a placeholder.
 
 ## Photographs
 
-Pairs: `assets/craft/pairs/photo-hero.html`, `photo-set.html`, `photo-menu.html`, `photo-product.html`, `photo-project.html`, `photo-portraits.html`, `photo-fact.html`, `photo-grade.html`. A photograph is composed like a drawing: you decide what it shows, how large, and where the words go.
+Pairs: `assets/craft/pairs/photo-hero.html`, `photo-set.html`, `photo-menu.html`, `photo-product.html`, `photo-project.html`, `photo-portraits.html`, `photo-fact.html`, `photo-grade.html`.
 
 - **One picture carries it.** The lead photograph fills its section edge to edge, or at least 60% of it, and is cut by the frame on two sides or more. A strip under 300 px tall, or a rounded box at 40% of the width beside the text, is a thumbnail. A product stands on its own surface at the section's full height.
 - **Crop for the subject.** Name the subject in three words, then set `object-position` (and a scale of 1.2 to 2 where the file allows) so it sits on a third and nothing of it is cut. Never leave the default centre. In a set, the same kind of thing has the same size in every frame.
@@ -134,9 +136,6 @@ Ask these of every visual in a 2x close-up.
 
 ## How to look at your own work
 
-1. Render the page at device pixel ratio 2 and crop each visual to itself: `scripts/inspect.mjs index.html --round` writes the crops, contact sheets and measured hints. Judge the crop, not the page.
-2. Answer the finish questions for its kind (`references/craft-checklist.json`).
-3. Open the pair of the same kind in `assets/craft/pairs/` and set your crop beside its finished half at the same size.
-4. Write down what reads cheaper in yours, in measurable terms: tones, shadows, size in frame, rows, weights.
-5. Fix those things only. Render and look again. Three rounds is normal; the first render is never the finished one.
-6. If after five rounds it still reads cheaper, draw less: a smaller idea executed fully beats a large one left crude.
+1. Render at device pixel ratio 2 and crop each visual to itself (`scripts/inspect.mjs index.html --round`). Judge the crop, not the page.
+2. Answer the finish questions for its kind (`references/craft-checklist.json`) and set the crop beside the finished half of its pair at the same size.
+3. Write down what reads cheaper, in measurable terms (tones, shadows, size in frame, rows, weights), fix those only and look again. After five rounds, draw less: a smaller idea executed fully beats a large one left crude.

@@ -1,15 +1,15 @@
 # Photographs
 
-On quiet pages, check aligned 1440 × 900 screens, including the last partial screen. At least three in four show the section’s subject. A product window in HTML, a photograph from the ladder, a drawing, a figure from supplied numbers, a map, a document or a named logo can carry the point. Use another view for another claim. Decorative shapes, icon tiles and unrelated photographs add no evidence.
+On quiet pages, check aligned 1440 × 900 screens, including the last partial screen. At least three in four show the section’s subject. A product window in HTML, a photograph from the ladder, a drawing on a drawn page, a figure from supplied numbers, a map, a document or a named logo can carry the point. Use another view for another claim. Decorative shapes, icon tiles and unrelated photographs add no evidence.
 
 
 ## Choose the picture
 
 1. **The client's own pictures.** Start with the photographs, art, screenshots or renders supplied with the brief.
-2. **A built picture of the thing itself.** Show the product UI in HTML, draw the product, its output or its world in one style, or build a chart or scale from the data. Start here for a game without art files, an unphotographed product or a software claim. Read `subskills/illustrate/SKILL.md` for a drawing and `subskills/data-picture/SKILL.md` for figures. Finish whatever you build to `craft.md` and compare it with its pair in `assets/craft/pairs/`: an idea drawn in flat shapes at a third of its frame is not yet a picture.
+2. **A built picture of the thing itself.** Show the product UI in HTML or build a chart or scale from the data; start here for a software claim. A drawn page (a game without art files, a mascot app, an illustrated brand) draws the product, its output or its world in one style; a photographic page never takes a drawing in a photograph's place (house rule 6). Read `subskills/illustrate/SKILL.md` for a drawing and `subskills/data-picture/SKILL.md` for figures. Finish whatever you build to `craft.md` and compare it with its pair in `assets/craft/pairs/`: an idea drawn in flat shapes at a third of its frame is not yet a picture.
 3. **A photograph whose subject fits.** A stand-in can show a landscape, street, material, hands at work or a room of the right kind. A room needs the whole room or the building. A detail belongs beside a whole view. Never another maker's product, carrots for breakfast, a pillow for a room or mood beside prices. If no frame shows the claim, build its picture or leave it in type.
 
-For photographs, write `data-source` and `data-subject` on the image. For a drawing of an attachment and its companion screen, put `data-subject` on the bought part, so the phone crop checks that part. Sources include `client`, `commissioned`, `phone`, `supplier`, `illustration`, a library id or `stand-in`. Keep one drawing style across the page and use real logos.
+For photographs, write `data-source` and `data-subject` on the image. For a drawing of an attachment and its companion screen, put `data-subject` on the bought part, so the phone crop checks that part. Sources include `client`, `commissioned`, `phone`, `supplier`, `illustration`, a library id or `stand-in`. Keep one picture language across the page (photographs or drawings, never both) and use real logos.
 
 ## Where to find a photograph
 
@@ -17,11 +17,11 @@ The library supplies licensed detail photographs of hands, tools, materials and 
 
 If the brief names a region, pass `--place "<region>"` or `--brief BRIEF.md`. A landscape of that region can lead. Use `--own-land` for land sections when the brief says the business uses that land. A live search can supply a street, a room of the right kind or the material the page names. Do not claim stock depicts a named client's work.
 
-For a project case, show the client’s photograph when supplied. Otherwise use a whole interior of the right kind, identify the reference in the case and list it as a stand-in in the report. A plan can explain the change beside that picture. List the client shots needed to replace stand-ins. Where no photograph of the right kind exists yet, the frame holds a drawn stand-in: its subject in two inks of the page, in the photograph's proportion; the file it stands in for is named in the build report, never on the page (`assets/craft/pairs/photo-stand-in.html`). Never a grey box. For a guesthouse ask for each whole room from the door, the building, the breakfast as served and a daylight detail. For a workshop ask for the bench, a hand using the tool and the finished piece.
+For a project case, show the client’s photograph when supplied. Otherwise use a whole interior of the right kind, identify the reference in the case and list it as a stand-in in the report. A plan can explain the change beside that picture. List the client shots needed to replace stand-ins. Where no photograph of the right kind exists yet, build the section type-led or around the product's UI and name the file to shoot in the build report, never on the page. Never a grey box, never a drawing in a photograph's place. For a guesthouse ask for each whole room from the door, the building, the breakfast as served and a daylight detail. For a workshop ask for the bench, a hand using the tool and the finished piece.
 
 ## A product without photographs (PH-04)
 
-Draw the product from its known shape, controls and output, with one light, three tones a part and a contact shadow (`craft.md`, Drawn objects). A dimension view can show fit. For variants, tie each swatch to its matching picture and price. Use a supplied render or the product-render helper when the brief asks for 3D (`effects-objects.md`). A material or workshop photograph can show context. Cropping the badge off someone else's product does not make it the client's. For the shot list, ask for the product whole, its use and the parts named in the copy.
+Show what it does and what it is made of: its UI or output built in HTML, its dimensions and specs as type, a material or workshop photograph. A drawing of the product belongs to a drawn page only (an illustrated brand; `craft.md`, Drawn objects), never in a photograph's place. For variants, tie each swatch to its matching picture and price. Use a supplied render or the product-render helper when the brief asks for 3D (`effects-objects.md`). Cropping the badge off someone else's product does not make it the client's. For the shot list, ask for the product whole, its use and the parts named in the copy.
 
 ## Live search (stand-ins for what the library lacks)
 
@@ -36,7 +36,7 @@ its source's own (Commons, creativecommons.org, Unsplash). With `--trade` and no
 |---|---|
 | yoga, pilates, spa, wellness | yoga studio, yoga class, pilates studio, sauna interior |
 | pottery, ceramics | pottery wheel, pottery studio, ceramics workshop |
-| an interior design studio, interiors, home styling | living room interior, kitchen interior, bedroom interior, dining room interior (no people, no restaurant, bar, hotel or shop: those results are left out; with none left, draw the room to the `photo-stand-in` pair) |
+| an interior design studio, interiors, home styling | living room interior, kitchen interior, bedroom interior, dining room interior (no people, no restaurant, bar, hotel or shop: those results are left out; with none left, the section is type-led until the client's photographs arrive) |
 | a studio (art, design, photography) | artist studio, design studio, photography studio |
 | bike shop or workshop | bicycle workshop, bicycle repair stand, bicycle mechanic, city bicycle, cargo bicycle |
 | hotel, guesthouse, inn | hotel facade, guesthouse, hotel room, hotel bedroom, inn exterior (the building and the rooms: never the library) |

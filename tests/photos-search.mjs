@@ -6,7 +6,7 @@
 //     studio asks for rooms too; a yoga studio, a restaurant and a hotel keep their words;
 //  2. the query for a room of a home leaves out people and other businesses, a restaurant's query does not;
 //  3. a result whose title or categories name a shop, a bar, a hotel or a person is dropped, a plain room is kept;
-//  4. when nothing fitting comes back, search prints the drawn stand-in (the photo-stand-in pair) instead;
+//  4. when nothing fitting comes back, search names a type-led section, never a drawn stand-in (house rule 6);
 //  5. a CC BY or CC BY-SA file is never kept: search keeps CC0 and the public domain only.
 //   node tests/photos-search.mjs
 import assert from 'node:assert/strict';
@@ -65,12 +65,13 @@ let r = search(unfit, ['--trade', 'studio']);
 assert.deepEqual(r.log.map((q) => q.split(' filetype:')[0]), ROOMS, '--trade studio with an interior studio brief searches rooms\n' + r.out);
 assert(r.log.every((q) => / -people\b/.test(q)), 'every room query leaves out people\n' + r.log.join('\n'));
 assert(!r.found, 'nothing unfitting is kept in found.json\n' + r.out);
-assert.match(r.out, /photo-stand-in\.html/, 'nothing fits: the drawn stand-in is named\n' + r.out);
+assert.match(r.out, /type-led/, 'nothing fits: a type-led section is named\n' + r.out);
+assert.doesNotMatch(r.out, /photo-stand-in\.html|drawn stand-in/, 'nothing fits: never a drawn stand-in\n' + r.out);
 r = search([...unfit, page('Living Room Mid-City New Orleans', 'Living rooms in Louisiana')], ['living room interior']);
 assert(r.found && /Living Room Mid-City/.test(r.out) && !/IKEA|Campbell|woman seated/.test(r.out), 'the room is kept, the shop, the bar and the woman are not\n' + r.out);
-assert.doesNotMatch(r.out, /photo-stand-in\.html/, 'a fitting room: no drawn stand-in line\n' + r.out);
+assert.doesNotMatch(r.out, /type-led/, 'a fitting room: no type-led line\n' + r.out);
 // 5. the licence: the same room under CC BY or CC BY-SA is not kept
 r = search([page('Living Room Mid-City New Orleans', 'Living rooms in Louisiana', 'CC BY 4.0'), page('Kitchen of 1940s apartment at Nordiska museet', 'Kitchens', 'CC BY-SA 4.0')], ['living room interior']);
 assert(!r.found && !/Mid-City|Nordiska/.test(r.out), 'a CC BY or CC BY-SA file is never kept\n' + r.out);
 fs.rmSync(tmp, { recursive: true, force: true });
-console.log('ok - photos.mjs search: an interior studio asks for rooms, drops shops, bars, hotels and people, keeps CC0 and public-domain files only, and names the drawn stand-in when nothing fits');
+console.log('ok - photos.mjs search: an interior studio asks for rooms, drops shops, bars, hotels and people, keeps CC0 and public-domain files only, and names a type-led section when nothing fits');

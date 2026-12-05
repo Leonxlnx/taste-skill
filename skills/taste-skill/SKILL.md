@@ -308,7 +308,7 @@ Sub-skills, each one small job, read only when the plan names it:
 
 | Sub-skill | Makes |
 |---|---|
-| `subskills/illustrate` | the product, its output or a game's world drawn in one style, in code |
+| `subskills/illustrate` | the product, its output or a game's world drawn in one style, in code (drawn pages only) |
 | `subskills/data-picture` | a chart, scale, comparison or timeline from believable data |
 | `subskills/image-direction` | photographs with scale contrast, deliberate crops, overlap and type on a calm part |
 | `subskills/brand-mark` | a logo mark, wordmark and favicon for a client with none |

@@ -25,7 +25,7 @@ Build with plain `<img>` in ratio-reserved boxes, intrinsic `width` and `height`
 
 **Shot test.** For reach, fit, size or movement, name the two reference points that let the eye judge the claim and keep both in the frame. For an accessory, show the part the buyer receives and its connection to the host.
 
-Until the photographs arrive, each frame holds a **Stand-in with a subject** (`assets/craft/pairs/photo-stand-in.html`), never a grey box; the file it stands in for is named in the build report, never on the page.
+Until the photographs arrive, a frame holds a library photograph of the same subject (`scripts/photos.mjs pick` or `search`) or the section is built type-led; never a grey box and never a drawing, since this page is photographic (house rule 6). The file to shoot is named in the build report, never on the page.
 
 **Reject** a strip of photograph as a hero, equal boxes for pictures that are not goods to compare, a picture cropped at its centre, a small photograph in a grey panel, several colour casts side by side, a veil over the whole picture, an inset covering the reason for the main picture, and a stock interior or face presented as the client's own.
 

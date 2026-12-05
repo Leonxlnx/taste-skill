@@ -36,7 +36,7 @@
                   ("Lofoten, Norway", "Iceland; Faroe Islands"; list --places): a frame is dealt when its source
                   names the client's place exactly or a place inside it; a broader tag (Iceland for Reykjavik) is not.
                   --setting (coast, mountain, lake...) only narrows frames with no named place.
-  A physical product uses the client's picture or a built drawing of the product and its parts.
+  A physical product uses the client's picture; without one, its UI, output and facts (a drawing only on a drawn page).
   A stand-in may show the actual material or process. Use --shop for a shop that fixes many makes.
   search asks Wikimedia Commons for JPEGs under CC0 or in the public domain (never CC BY or CC BY-SA), at least --min pixels wide
   (1600), and keeps them in .taste-skill/found.json under --out, so fetch and credits treat them as library frames. With
@@ -96,7 +96,7 @@ const positional = () => { const out = []; for (let i = 1; i < argv.length; i++)
 const die = (m) => { console.error('photos: ' + m); process.exit(1); };
 
 // ------------------------------------------------------------------ a physical product without photographs
-const PRODUCT = "Show the client's own picture first. Without one, build the product and its output in one drawing style (subskills/illustrate/SKILL.md). A stand-in may show a matching material, setting or process. Never show another maker's product as this one. List the product views the client should supply.";
+const PRODUCT = "Show the client's own picture first. Without one, show what it does: its UI or output built in HTML and its facts as type; a stand-in photograph may show a matching material, setting or process. A drawn product belongs to a drawn page only (an illustrated brand: subskills/illustrate/SKILL.md), never in a photograph's place (house rule 6). Never show another maker's product as this one. List the product views the client should supply.";
 function refuse(trade, why) {
   if (opt('json')) console.log(JSON.stringify({ trade: trade || null, refused: true, why, ids: [], photos: [], next: PRODUCT, search: [] }, null, 1));
   else console.log(PRODUCT);
@@ -164,7 +164,7 @@ const ALIAS = [
   [/tour|guide|outdoor|hike|camp|travel/i, 'outdoors'],
   [/farm|garden|nursery|grow/i, 'farm'], [/wine|vineyard|winery/i, 'wine'], [/bar\b|taproom|brew|pub|cocktail/i, 'bar'],
 ];
-const NO_TRADE = (word) => `no trade for "${word}": the library holds ${Object.keys(lib.trades).join(', ')}, and none shows this business without passing another's work, room or goods as its own. Use the client's own photographs; until they exist, stand-ins from a live search (photos.mjs search${termsFor(word).length ? ` --trade "${word}"` : ' "<its subject>"'}), each listed in the report, else type and its real UI. A physical product: pick --product-without-photos (build its own form and output).`;
+const NO_TRADE = (word) => `no trade for "${word}": the library holds ${Object.keys(lib.trades).join(', ')}, and none shows this business without passing another's work, room or goods as its own. Use the client's own photographs; until they exist, stand-ins from a live search (photos.mjs search${termsFor(word).length ? ` --trade "${word}"` : ' "<its subject>"'}), each listed in the report, else type and its real UI. A physical product: pick --product-without-photos (its UI, output and facts).`;
 function tradeOf(word) {
   if (!word || word === true) die('name a trade: --trade ' + Object.keys(lib.trades).join('|') + ' (a physical product without photographs: --product-without-photos)');
   if (lib.trades[word]) return word;
@@ -696,7 +696,7 @@ const NOT_A_ROOM = /\b(?:restaurants?|caf[eé]s?|coffee ?(?:shop|house)s?|(?<!br
 export const offRoom = (title, categories = '') => NOT_A_ROOM.test(String(title) + ' | ' + String(categories));
 export const searchText = (q, trade) => q + ' filetype:bitmap -painting -paintings -drawing -engraving -illustration -lithograph -poster -map' +
   (homeRoom(q, trade) ? ' -people -woman -man -portrait -restaurant -cafe -bar -hotel -store -shop -showroom -ikea' : '');
-const DRAWN = `a drawn stand-in is the better choice than a photograph of the wrong room: the room in two inks of the page at the photograph's crop, finished to the pair ${slash(path.join(HERE, '..', 'assets', 'craft', 'pairs', 'photo-stand-in.html'))} (a shopfront or a street: shop-front.html beside it); list it under Client must supply with the photograph to shoot`;
+const DRAWN = `rather than a photograph of the wrong room, build the section type-led (or around the product's UI) and list the photograph to shoot under Client must supply; never a drawing in a photograph's place (house rule 6)`;
 const stripHtml = (s) => String(s || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;|&#160;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 async function searchCmd() {
   const words = positional().join(' ').trim();
