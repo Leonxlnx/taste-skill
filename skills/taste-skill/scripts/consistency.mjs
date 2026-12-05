@@ -2202,7 +2202,16 @@ function measure(opt) {
   // a big scene ([data-big-scene]; [data-scene] is the objects kit's photo scene, no big scene) or a dealt scroll moment ([data-scroll-moment], [data-moment])
   const SCENEQ = '[data-big-scene], [data-scroll-moment], [data-moment][data-moment-mounted]';
   // the kit's dealt parts that are uneven on purpose: the offset pair (.comp-offset) and marquee-row's running track
-  const KIT_UNEVEN = '.comp-offset, .item-row.stagger, [data-moment="marquee-row"]';
+  // the kit sections (assets/sections) uneven by design: the mixed-size bento (a tall card beside two rows) and the UI cards
+  // scattered over a photograph
+  const KIT_UNEVEN = '.comp-offset, .item-row.stagger, [data-moment="marquee-row"], [data-pattern="sec-stats-mixed-size-bento-big-numbers"] .bento, [data-pattern="sec-centred-header-over-ui-card-collage"] .collage, [data-pattern] [data-scroll="pan"], [data-pattern] [data-scroll="steps"]';
+  // the kit's horizontal pan (assets/sections, a scroll moment of the motion contract): a track of cards that runs past the
+  // right line and scrolls sideways by touch, pinned and carried by the page scroll on a desktop. Its track, its cards and
+  // its snap are the pattern, not a cut carousel
+  const KIT_PAN = '[data-pattern] [data-scroll="pan"]';
+  const KIT_ROW = '[data-pattern] :is([data-scroll="pan"], [data-scroll="marquee"])';
+  // a kit section's full-bleed row beside its one .wrap: the pan (which holds the wrap) or a running marquee of names
+  const kitRow = (inflow, wraps) => inflow.some((k) => k.matches('[data-pattern] > :is([data-scroll="pan"], [data-scroll="marquee"])')) && inflow.every((k) => k.classList.contains('wrap') || k.matches('[data-pattern] > :is([data-scroll="pan"], [data-scroll="marquee"])')) && wraps.length + inflow.filter((k) => k.matches(KIT_PAN) && k.querySelector('.wrap')).length === 1;
   const sceneSec = (s) => window.lyRules.holdsStage(s.el);
   // the kit's own big scene (scenes.js mounted it: data-big-scene-mounted): a full-screen stage of its own, no .wrap, its
   // words centred on the stage by its module; its section is not held to the container (SR-6 T1)
@@ -2592,7 +2601,8 @@ function measure(opt) {
     // fills are left out
     const cap = phone ? 144 : 240;
     for (const s of S) {
-      if (s.isHero || sceneSec(s) || layered(s)) continue;
+      // the kit's pan and marquee rows (assets/sections) hold their cards in a clipped track the extent does not read
+      if (s.isHero || sceneSec(s) || layered(s) || s.el.querySelector('[data-pattern] :is([data-scroll="pan"], [data-scroll="marquee"])')) continue;
       const E = extentOf(s);
       if (!E) { hOff.push(off(s.el, secR(s), `the section shows no content: ${px(s.h)}px of ground`, { sev: 'FAIL', d: 100 })); hv = 'FAIL'; continue; }
       const st = cs(s.el), airT = Math.min(parseFloat(st.paddingTop) || 0, cap), airB = Math.min(parseFloat(st.paddingBottom) || 0, cap + (s.isClosing ? barH : 0));
@@ -2635,7 +2645,7 @@ function measure(opt) {
     }
     T.push(test('T-fit', fOff.length ? 'FAIL' : 'PASS', fOff));
     // T-snap (ST-02, SR-9 T1): the rhythm comes from heights and padding only, never from scroll-snap
-    { const sn = [de, body, ...allEls].filter((e) => { const v = cs(e).scrollSnapType; return v && v !== 'none' && !window.lyRules.itemRail(e) && !(v.startsWith('x') && e.matches('[data-part="snap-gallery"] .gallery-track')); });
+    { const sn = [de, body, ...allEls].filter((e) => { const v = cs(e).scrollSnapType; return v && v !== 'none' && !window.lyRules.itemRail(e) && !(v.startsWith('x') && e.matches('[data-part="snap-gallery"] .gallery-track')) && !(v.startsWith('x') && e.closest(KIT_PAN)); });
       T.push(test('T-snap', sn.length ? 'FAIL' : 'PASS', sn.slice(0, 3).map((e) => off(e === de || e === body ? null : e, null, `scroll-snap-type: ${cs(e).scrollSnapType} on ${e === de ? 'the html element' : e === body ? 'the body' : q(e)}: the scroll is the browser's own`, { moving: null, doc: null })))); }
     return T;
   });
@@ -2795,7 +2805,7 @@ function measure(opt) {
       // (2.5.2: the place hero's photograph is in the flow in its band, split and name forms: layout.css 0b)
       const inflow = kids.filter((k) => !/absolute|fixed/.test(cs(k).position) && !picImg(k) && !window.lyRules.edgePicture(k) && !(k.matches('.hero__bg') && s.el.matches('.hero--place')));
       const wraps = inflow.filter((k) => k.classList.contains('wrap'));
-      if ((wraps.length !== 1 || inflow.length !== 1) && !kitSceneSec(s)) sOff.push(off(s.el, { l: s.l, r: s.r, t: s.top, b: Math.min(s.bottom, s.top + 0.6 * H) }, `The section has ${inflow.length} in-flow children including ${wraps.length} wraps and needs one child, so place its content inside a single .wrap.`));
+      if ((wraps.length !== 1 || inflow.length !== 1) && !kitSceneSec(s) && !kitRow(inflow, wraps)) sOff.push(off(s.el, { l: s.l, r: s.r, t: s.top, b: Math.min(s.bottom, s.top + 0.6 * H) }, `The section has ${inflow.length} in-flow children including ${wraps.length} wraps and needs one child, so place its content inside a single .wrap.`));
       let heroLayers = 0;
       for (const k of kids) {
         if (inflow.includes(k) || window.lyRules.edgePicture(k) || k === window.lyRules.picks(s.el)) continue;
@@ -2818,6 +2828,7 @@ function measure(opt) {
     // header and the action bar boxes exempt
     const cOff = [];
     const t2 = (el, z, r, kind) => {
+      if (el.closest(KIT_ROW)) return;
       if (typeof z === 'number' && layerOf(el)) return;
       if (el === header || el === actionbar || el === window.lyRules.picks(S[0].el) || bleedPic(el, r) || window.lyRules.edgePicture(el)) return;
       const c = C(z);
@@ -2887,6 +2898,9 @@ function measure(opt) {
       if (typeof it.z !== 'number') continue;
       const el = it.el, tag = TU(el), z = it.z, c = C(z), cw = c.r - c.l;
       if (el.closest('[data-big-scene="closing-line-in-a-field-of-words"] .clf-field')) continue;
+      // the kit's running and panned rows and its sticky stack of padded sheets (assets/sections) set their own lefts
+      // and a caption laid over the photograph of a linked tile (the kit's tile pair) sits on the picture's own inset
+      if (el.closest(KIT_ROW + ', [data-pattern] [data-scroll="stack"] > *, [data-pattern] a:has(> img) > *')) continue;
       if (!(TEXTTAG.test(tag) || (cs(el).display === 'block' && hasDirectText(el)))) continue;
       if (!contentAnc.has(el) || el.closest('.app-frame,.hero__window,[data-ui]')) continue;
       let ex = null;
@@ -3050,7 +3064,7 @@ function measure(opt) {
     // container and shows whole cards only
     const oOff = [];
     for (const el of allEls) {
-      if (!visible(el) || el.closest('[data-moment="marquee-row"]') || el.matches('[data-part="logo-row"] .stock-mask')) continue;   // the kit's running row clips its track on purpose
+      if (!visible(el) || el.closest('[data-moment="marquee-row"]') || el.matches('[data-part="logo-row"] .stock-mask') || el.closest(KIT_PAN)) continue;   // the kit's running row clips its track on purpose
       const s = cs(el), extra = el.scrollWidth - el.clientWidth;
       if (extra <= 2) continue;
       if (/auto|scroll/.test(s.overflowX)) {
@@ -3073,14 +3087,14 @@ function measure(opt) {
     T.push(test('T-overflow', oOff.length ? 'FAIL' : 'PASS', oOff));
     // T-clipped-cards: no row item partly clipped by an ancestor
     const pOff = [];
-    for (const el of [...new Set(rows.flatMap((r) => r.items.map((x) => x.el)))]) {
+    for (const el of [...new Set(rows.flatMap((r) => r.items.map((x) => x.el)))].filter((el) => !el.closest(KIT_PAN))) {
       const raw = rectOf(el), v = inter(raw, clipFor(el));
       if (wd(v) > 0 && ht(v) > 0 && (wd(raw) - wd(v) > 2 || ht(raw) - ht(v) > 2)) pOff.push(off(el, raw, `a row item is cut by a frame round it: ${px(wd(v))} x ${px(ht(v))}px of its ${px(wd(raw))} x ${px(ht(raw))}px shows`, { d: Math.max(wd(raw) - wd(v), ht(raw) - ht(v)), ref: [box(v)] }));
     }
     T.push(test('T-clipped-cards', pOff.length ? 'FAIL' : 'PASS', pOff));
     // T-right: no content box's right past wrap.right + 2px (layers exempt)
     const xOff = [];
-    for (const b of boxes) { if (typeof b.z !== 'number' || bleedPic(b.el, b.r) || window.lyRules.edgePicture(b.el)) continue; const c = C(b.z); if (b.r.r > c.r + 2) xOff.push(off(b.el, b.r, `${q(b.el)} ends at ${px(b.r.r - SX)}px, past the container's right line at ${px(c.r - SX)}px`, { d: b.r.r - c.r, ref: [lineX(c.r, b.r.t, b.r.b)] })); }
+    for (const b of boxes) { if (typeof b.z !== 'number' || bleedPic(b.el, b.r) || window.lyRules.edgePicture(b.el) || b.el.closest(KIT_ROW)) continue; const c = C(b.z); if (b.r.r > c.r + 2) xOff.push(off(b.el, b.r, `${q(b.el)} ends at ${px(b.r.r - SX)}px, past the container's right line at ${px(c.r - SX)}px`, { d: b.r.r - c.r, ref: [lineX(c.r, b.r.t, b.r.b)] })); }
     T.push(test('T-right', xOff.length ? 'FAIL' : 'PASS', xOff));
     return T;
   });
@@ -5397,8 +5411,9 @@ function lib(itemContext) {
     // the craft move "laid across the large picture's edge" (craft.md, Break the grid; Detail beside the whole): a
     // picture marked data-overlap lies across its neighbour's or a band's edge on purpose. The mark sits on the picture
     // (or its figure), never on what it overlaps; an unmarked overlap is still a spill, and running off the screen is
-    // still off-viewport (r9 Haus Alma: the detail laid 96 px across the main picture's foot FAILed spill)
-    const lapOf = (el) => { const m = el.closest('[data-overlap]'); return m && !secs.has(m) && !m.matches('main, body, .wrap, [class~="grid"]') && (m.matches('img, picture, figure, svg, video, canvas, .pl-photo') || !!m.querySelector('img, picture, svg, video, canvas')) ? m : null; };
+    // still off-viewport (r9 Haus Alma: the detail laid 96 px across the main picture's foot FAILed spill). A product UI
+    // card (.ui, [data-ui]) laid over a photograph on purpose takes the same mark (the kit's UI card collage)
+    const lapOf = (el) => { const m = el.closest('[data-overlap]'); return m && !secs.has(m) && !m.matches('main, body, .wrap, [class~="grid"]') && (m.matches('img, picture, figure, svg, video, canvas, .pl-photo, .ui, [data-ui]') || !!m.querySelector('img, picture, svg, video, canvas')) ? m : null; };
     for (const B of boxes) {
       if (!first(seen.spill, B.el, B.r)) continue;
       if (secs.has(B.el)) continue; // sections that overlap are told under section-gaps
@@ -5671,6 +5686,8 @@ function lib(itemContext) {
       let best = null, n = 0; for (const [s, c] of counts) if (c > n) { best = s; n = c; }
       if (n < 3) continue;
       const rows = kids.filter((k) => sig(k) === best).map((k) => ({ k, q: k.getBoundingClientRect() })).sort((a, b) => a.q.top - b.q.top);
+      // pieces laid over a picture on purpose (data-overlap, the kit's UI card collage) are a scatter, not rows of a list
+      if (rows.every(({ k }) => k.closest('[data-overlap]'))) continue;
       // the page's own sections (a centred hero beside left-aligned sections) are not rows of a list
       const tops = new Set(sectionsList());
       if (rows.some(({ k }) => tops.has(k) || /^(SECTION|FOOTER|HEADER|MAIN)$/.test(k.tagName))) continue;
@@ -7933,7 +7950,8 @@ function lib(itemContext) {
     const fragOf = (e) => [...e.querySelectorAll(FRAG)].filter((f) => !(f.parentElement && f.parentElement.closest(FRAG))).map((f) => f.getAttribute('data-ui') || [...f.classList].filter((c) => /^ui-/.test(c)).join('.')).sort().join('+');
     const seenG = new Set();
     for (const p of document.body.querySelectorAll('*')) {
-      if (p.closest('section[data-own]')) continue;
+      // a sticky stack of sheets (the kit's data-scroll="stack", assets/sections) is one card drawn again on purpose
+      if (p.closest('section[data-own]') || p.matches('[data-pattern] [data-scroll="stack"]')) continue;
       if (p.children.length < 3 || inFixed(p) || p.closest(FRAG) || inChrome(p, 'footer')) continue;
       const kids = [...p.children].filter((k) => !SKIP.has(k.tagName) && visible(k));
       const cards = kids.filter((k) => { const q = k.getBoundingClientRect(); return q.width >= 140 && q.height >= 90 && q.width < vw * 0.9 && (k.matches(FRAG + ', [data-fx]') || k.querySelector(FRAG + ', [data-fx], img, video, canvas')) && (surface(k) || k.matches('[data-fx], .card, .panel, .tile, .frame') || k.querySelector('[data-fx], .panel, .frame')); });

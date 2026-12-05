@@ -10,31 +10,35 @@
 <link rel="stylesheet" href="sections.css">
 <style data-section>
 /* sec-quote-offset-dark-band: a short dark band with one client's words set large from a third of the width, the
-   opening mark hanging in the margin, the name under it. The quote rises line by line (data-reveal="lines"). It can
-   come back between projects through the page. */
+   opening mark hanging in the margin, the name under it, and a picture of the work in the last third (a quote section
+   needs a visual: a photograph of the work, else the client's logo; a split keeps its words on the left). The quote rises line by line (data-reveal="lines"). It can come back between projects through the page. */
 main > section[data-pattern="sec-quote-offset-dark-band"] { padding-block: 112px 128px; }
 [data-pattern="sec-quote-offset-dark-band"] {
-  & blockquote { margin-left: calc(100% / 3); max-width: 820px; }
+  & .qb { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: start; }
+  & .qb figure { grid-column: 9 / -1; aspect-ratio: 4 / 3; min-height: 0; border-radius: var(--r-sm); overflow: clip; position: relative; }
+  & .qb figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  & blockquote { grid-column: 1 / span 7; margin: 0; }
   & blockquote p { position: relative; font-family: var(--font-display); font-weight: 400; font-size: clamp(26px, 2.8vw, 40px); line-height: 1.22; letter-spacing: -.025em; text-wrap: balance; }
   & blockquote p::before { content: "\201C"; position: absolute; right: 100%; margin-right: .12em; }
   & footer { margin-top: var(--s-5); color: var(--muted); font-size: var(--t-small); }
 }
-@media (max-width: 1023px) { [data-pattern="sec-quote-offset-dark-band"] blockquote { margin-left: 8%; } }
+@media (max-width: 1023px) { [data-pattern="sec-quote-offset-dark-band"] { & .qb figure { grid-column: 8 / -1; } & blockquote { grid-column: 1 / span 6; } } }
 @media (max-width: 639px) {
   main > section[data-pattern="sec-quote-offset-dark-band"] { padding-block: 80px; }
-  [data-pattern="sec-quote-offset-dark-band"] blockquote { margin-left: 16px; }
+  [data-pattern="sec-quote-offset-dark-band"] { & .qb { grid-template-columns: 1fr; gap: var(--head-gap); } & :is(.qb figure, blockquote) { grid-column: 1; } & blockquote p::before { position: static; margin-right: .08em; } }
 }
 </style>
 </head>
 <body>
 <main>
 <section data-pattern="sec-quote-offset-dark-band" class="brand-service ground-inverse">
-  <div class="wrap">
+  <div class="wrap"><div class="qb">
     <blockquote>
       <p data-reveal="lines">They asked what the children needed before what we wanted, and the school works because of it.</p>
       <footer data-reveal="up">Kari Lund, head teacher, Lind School</footer>
     </blockquote>
-  </div>
+    <figure data-reveal="clip"><img src="../objects/photo-kit/photos/room.jpg" alt="A long wooden table with white chairs beside tall windows" loading="lazy"></figure>
+  </div></div>
 </section>
 </main>
 <script type="module" src="../motion/motion.js"></script>

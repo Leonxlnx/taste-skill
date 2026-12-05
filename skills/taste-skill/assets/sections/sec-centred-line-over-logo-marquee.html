@@ -14,7 +14,7 @@
    the row wraps and every name shows. A client's own logo files go where the wordmarks are. */
 main > section[data-pattern="sec-centred-line-over-logo-marquee"] { padding-block: 112px; }
 [data-pattern="sec-centred-line-over-logo-marquee"] {
-  & p { text-align: center; color: var(--muted); font-size: var(--t-lead); }
+  & p { text-align: center; color: var(--muted); font-size: var(--t-lead); max-width: 40ch; margin-inline: auto; }
   & .names { margin-top: 48px; --m-gap: 72px; }
   & .names [data-marquee-track] { row-gap: 28px; }
   & .names li { font-size: 30px; line-height: 1; color: color-mix(in oklab, var(--ink) 78%, var(--bg)); white-space: nowrap; }
@@ -33,7 +33,7 @@ main > section[data-pattern="sec-centred-line-over-logo-marquee"] { padding-bloc
 <body>
 <main>
 <section data-pattern="sec-centred-line-over-logo-marquee" class="brand-sw ground-base">
-  <div class="wrap"><p data-reveal="up">Finance teams at 1,400 companies close with Ledgerline</p></div>
+  <div class="wrap"><div class="section-head--center"><p data-reveal="up">Finance teams at 1,400 companies close with Ledgerline</p></div></div>
   <div class="names" data-scroll="marquee" data-speed="40" aria-label="Customers">
     <ul data-marquee-track>
       <li class="n1">Kestrel Print</li><li class="n2">Alder Studio</li><li class="n3">Nordvik</li><li class="n4">Morrow &amp; Co</li>

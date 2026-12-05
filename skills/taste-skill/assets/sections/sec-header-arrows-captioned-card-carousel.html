@@ -21,6 +21,7 @@ main > section[data-pattern="sec-header-arrows-captioned-card-carousel"] { paddi
   & [data-pan-stage] { padding-block: var(--padt) var(--padb); }
   & .m-pan-on { --card-w: clamp(280px, 25vw, 368px); }
   & .m-pan-on [data-pan-stage] { padding-block: 48px; }
+  & .wrap { position: relative; z-index: 1; }
   & .head { display: flex; justify-content: space-between; align-items: end; gap: var(--s-6); margin-bottom: var(--head-gap); }
   & .head p { margin-top: var(--s-5); color: var(--muted); font-size: var(--t-lead); max-width: 34ch; }
   & .arrows { display: flex; gap: var(--s-3); }
@@ -31,15 +32,16 @@ main > section[data-pattern="sec-header-arrows-captioned-card-carousel"] { paddi
   & .walk { width: var(--card-w); display: grid; gap: var(--s-5); }
   & .walk figure { aspect-ratio: 4 / 5; min-height: 0; border-radius: var(--r-sm); }
   & .walk img { width: 100%; height: 100%; object-fit: cover; }
-  & .walk h3 { font-family: var(--font-display); font-size: 28px; font-weight: 400; letter-spacing: -.015em; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
-  & .walk h3 small { font-family: var(--font-text); font-size: var(--t-small); color: var(--muted); letter-spacing: 0; white-space: nowrap; }
+  & .walk__top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  & .walk h3 { font-family: var(--font-display); font-size: clamp(24px, 2.2vw, 32px); font-weight: 400; letter-spacing: -.015em; }
+  & .walk__top span { font-size: var(--t-small); color: var(--muted); white-space: nowrap; }
   & .walk p { margin-top: var(--s-2); color: var(--muted); max-width: 32ch; }
 }
 @media (max-width: 639px) {
   [data-pattern="sec-header-arrows-captioned-card-carousel"] {
     --card-w: 78vw;
     & .arrows { display: none; }
-    & [data-pan-track] { gap: 12px; }
+    & [data-pan-track] { gap: 20px; }
   }
 }
 </style>
@@ -52,17 +54,17 @@ main > section[data-pattern="sec-header-arrows-captioned-card-carousel"] { paddi
       <div class="wrap"><div class="head">
         <div>
           <h2 data-reveal="lines">Six walks that start at our door</h2>
-          <p data-reveal="up">Boots by the stairs, a flask at the desk, maps for each one.</p>
+          <p data-reveal="up">Boots by the stairs and a map for each.</p>
         </div>
         <div class="arrows"><button type="button" data-pan-prev aria-label="Previous walk"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3 5 9l6 6"/></svg></button><button type="button" data-pan-next aria-label="Next walk"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m7 3 6 6-6 6"/></svg></button></div>
       </div></div>
       <ul data-pan-track data-reveal="stagger">
-        <li class="walk"><figure class="m-zoom"><img src="../scenes/_demo/photo-507.jpg" alt="A long fjord between steep green walls, seen from a high rocky edge"></figure><h3>Fjord edge <small>3 h</small></h3><p>Up the old post road to the ledge above the water.</p></li>
-        <li class="walk"><figure class="m-zoom"><img src="../photos/img/m111881197-1200.webp" alt="A valley running down to a grey fjord under low cloud"></figure><h3>Valley road <small>90 min</small></h3><p>Flat and gravelled, good on a grey morning.</p></li>
-        <li class="walk"><figure class="m-zoom"><img src="../layout/img/photo-465.jpg" alt="A dark rocky peak coming out of thick white cloud"></figure><h3>Above the cloud <small>5 h</small></h3><p>The high pass, for a clear day and an early start.</p></li>
-        <li class="walk"><figure class="m-zoom"><img src="../moments/_demo/photo-1049.jpg" alt="A rock island mirrored on a wet beach"></figure><h3>Tide island <small>2 h</small></h3><p>Cross at low water; the desk keeps the tide times.</p></li>
-        <li class="walk"><figure class="m-zoom"><img src="../photos/img/m108358720-1200.webp" alt="A gravel road cut into a mossy basalt slope"></figure><h3>Moss road <small>70 min</small></h3><p>A loop along the slope, back in time for coffee.</p></li>
-        <li class="walk"><figure class="m-zoom"><img src="../layout/img/photo-559.jpg" alt="A snowy lane between bare frosted trees"></figure><h3>Winter lane <small>45 min</small></h3><p>Lit until ten, the one walk for a dark evening.</p></li>
+        <li class="walk"><figure class="m-zoom"><img src="../scenes/_demo/photo-507.jpg" alt="A long fjord between steep green walls, seen from a high rocky edge"></figure><div class="walk__top"><h3>Fjord edge</h3><span>3 h</span></div><p>The old post road to the ledge.</p></li>
+        <li class="walk"><figure class="m-zoom"><img src="../photos/img/m111881197-1200.webp" alt="A valley running down to a grey fjord under low cloud"></figure><div class="walk__top"><h3>Valley road</h3><span>90 min</span></div><p>Flat gravel for grey mornings.</p></li>
+        <li class="walk"><figure class="m-zoom"><img src="../layout/img/photo-465.jpg" alt="A dark rocky peak coming out of thick white cloud"></figure><div class="walk__top"><h3>Above the cloud</h3><span>5 h</span></div><p>The high pass on clear days.</p></li>
+        <li class="walk"><figure class="m-zoom"><img src="../moments/_demo/photo-1049.jpg" alt="A rock island mirrored on a wet beach"></figure><div class="walk__top"><h3>Tide island</h3><span>2 h</span></div><p>Cross at low water; ask for tides.</p></li>
+        <li class="walk"><figure class="m-zoom"><img src="../photos/img/m108358720-1200.webp" alt="A gravel road cut into a mossy basalt slope"></figure><div class="walk__top"><h3>Moss road</h3><span>70 min</span></div><p>A loop along the slope.</p></li>
+        <li class="walk"><figure class="m-zoom"><img src="../layout/img/photo-559.jpg" alt="A snowy lane between bare frosted trees"></figure><div class="walk__top"><h3>Winter lane</h3><span>45 min</span></div><p>Lit until ten for dark evenings.</p></li>
       </ul>
     </div>
   </div>

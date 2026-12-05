@@ -13,29 +13,30 @@
    card holding underline fields (name and company side by side, email, a message) and a full-width send button. The
    words rise in order, the card rises and its fields follow one by one. */
 [data-pattern="sec-copy-left-dark-form-card-right"] {
-  & .cols { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 96px; align-items: center; }
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: center; }
+  & .copy { grid-column: 1 / span 6; }
+  & .box { grid-column: 8 / -1; }
   & .copy { display: grid; gap: var(--s-5); align-content: start; }
   & .copy h2 { max-width: 12ch; }
   & .copy p { color: var(--muted); font-size: var(--t-lead); max-width: 30ch; }
   & .lines { display: grid; gap: var(--s-3); margin-top: var(--s-7); font-size: var(--t-lead); }
   & .lines a { justify-self: start; }
-  & .card { background: var(--p-inv-bg); color: var(--p-inv-ink); border-radius: 10px; padding: 48px 40px 40px; --line: color-mix(in oklab, var(--p-inv-ink) 28%, transparent); }
-  & form { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 24px; }
-  & label { display: grid; gap: 6px; font-size: var(--t-small); color: var(--p-inv-muted); }
+  & .box { background: var(--p-inv-bg); color: var(--p-inv-ink); border-radius: 10px; padding: 48px 40px 40px; --line: color-mix(in oklab, var(--p-inv-ink) 28%, transparent); }
+  & form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; }
+  & label { display: grid; min-width: 0; gap: 6px; font-size: var(--t-small); color: var(--p-inv-muted); }
   & label.wide { grid-column: 1 / -1; }
-  & input, & textarea { font: inherit; font-size: var(--t-body); color: var(--p-inv-ink); background: none; border: 0; border-bottom: 1px solid var(--line); padding: 8px 0 10px; border-radius: 0; outline: none; transition: border-color 300ms var(--m-soft-ease); }
+  & input, & textarea { width: 100%; min-width: 0; font: inherit; font-size: var(--t-body); color: var(--p-inv-ink); background: none; border: 0; border-bottom: 1px solid var(--line); padding: 8px 0 10px; border-radius: 0; outline: none; transition: border-color 300ms var(--m-soft-ease); }
   & textarea { height: 110px; resize: vertical; }
   & input:focus, & textarea:focus { border-color: var(--p-inv-ink); }
-  & button { grid-column: 1 / -1; height: 56px; border: 0; border-radius: 6px; background: var(--p-inv-ink); color: var(--p-inv-bg); font: inherit; font-weight: 500; cursor: pointer; transition: translate 300ms var(--m-out-ease), background-color 200ms var(--m-soft-ease); }
-  & button:hover { background: #fff; }
+  & button { grid-column: 1 / -1; justify-content: center; }
 }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) { [data-pattern="sec-copy-left-dark-form-card-right"] button:hover { translate: 0 -2px; } }
 @media (max-width: 1023px) {
   [data-pattern="sec-copy-left-dark-form-card-right"] .cols { grid-template-columns: 1fr; gap: var(--head-gap); }
+  [data-pattern="sec-copy-left-dark-form-card-right"] :is(.copy, .box) { grid-column: 1 / -1; }
 }
 @media (max-width: 639px) {
   [data-pattern="sec-copy-left-dark-form-card-right"] {
-    & .card { padding: 32px 20px 20px; }
+    & .box { padding: 32px 20px 20px; }
     & form { grid-template-columns: 1fr; gap: 24px; }
   }
 }
@@ -50,13 +51,13 @@
       <p data-reveal="up">We answer within two working days, with a first idea of cost.</p>
       <div class="lines" data-reveal="stagger"><a class="m-line" href="tel:+4755000000">+47 55 00 00 00</a><a class="m-line" href="mailto:studio@holm.example">studio@holm.example</a></div>
     </div>
-    <div class="card" data-reveal="up">
+    <div class="box" data-reveal="up">
       <form data-reveal="stagger" action="#contact">
         <label>Name<input name="name" autocomplete="name"></label>
         <label>Company or household<input name="org" autocomplete="organization"></label>
         <label class="wide">Email<input name="email" type="email" autocomplete="email"></label>
         <label class="wide">About the site<textarea name="site"></textarea></label>
-        <button type="submit">Send</button>
+        <button class="btn btn--primary" type="submit">Send</button>
       </form>
     </div>
   </div></div>

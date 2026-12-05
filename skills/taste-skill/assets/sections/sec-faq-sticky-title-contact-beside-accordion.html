@@ -9,33 +9,35 @@
 <link rel="stylesheet" href="../motion/motion.css">
 <link rel="stylesheet" href="sections.css">
 <style data-section>
-/* sec-faq-sticky-title-contact-beside-accordion: questions on a dark ground. The left column holds the title, one
+/* sec-faq-sticky-title-contact-beside-accordion: questions on a dark ground, ruled rows (FAQ answers are a list: data-list). The left column (4 of 12) holds the title, one
    photograph and the desk's number; it stays in place while the questions scroll past on the right. Every answer is
    open (the kit's rule); the questions arrive one by one and the photograph is drawn open (data-reveal="clip"). */
 [data-pattern="sec-faq-sticky-title-contact-beside-accordion"] {
   /* a picture fills its box whatever its own size, so boxes in one row stay equal */
   & :is(figure, .media, .tile, [data-step-media]):not([data-scroll="parallax"]):has(> img) { position: relative; min-height: 0; }
   & :is(figure, .media, .tile, [data-step-media]):not([data-scroll="parallax"]) > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  & .cols { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 96px; align-items: start; }
-  & .side { position: sticky; top: calc(var(--nav) + 32px); display: grid; gap: var(--s-6); }
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: start; }
+  & .side { grid-column: 1 / span 4; }
+  & .qs { grid-column: 6 / -1; }
+  & .side { position: sticky; top: calc(var(--nav) + 32px); display: grid; gap: var(--head-gap); }
   & .side figure { aspect-ratio: 4 / 3; min-height: 0; border-radius: 2px; }
   & .side img { width: 100%; height: 100%; object-fit: cover; }
   & .desk { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-5); }
-  & .desk .btn { border-radius: 999px; }
   & .desk span { color: var(--muted); }
-  & .qs { display: grid; gap: 12px; }
-  & .q { padding: 32px 36px; border-radius: var(--r-sm); background: var(--surface); }
-  & .q h3 { font-family: var(--font-display); font-size: 26px; font-weight: 400; letter-spacing: -.01em; line-height: 1.2; }
+  & .qs { display: grid; }
+  & .q { padding: 28px 0; border-top: 1px solid var(--line); }
+  & .q h3 { font-family: var(--font-display); font-size: clamp(24px, 2.2vw, 32px); font-weight: 400; letter-spacing: -.01em; line-height: 1.2; }
   & .q p { margin-top: var(--s-3); color: var(--muted); max-width: 52ch; }
 }
 @media (max-width: 1023px) {
   [data-pattern="sec-faq-sticky-title-contact-beside-accordion"] {
     & .cols { grid-template-columns: 1fr; gap: var(--head-gap); }
+    & :is(.side, .qs) { grid-column: 1 / -1; }
     & .side { position: static; }
   }
 }
 @media (max-width: 639px) {
-  [data-pattern="sec-faq-sticky-title-contact-beside-accordion"] .q { padding: 24px 20px; }
+  [data-pattern="sec-faq-sticky-title-contact-beside-accordion"] .q { padding: 24px 0; }
 }
 </style>
 </head>
@@ -48,7 +50,7 @@
       <figure data-reveal="clip"><img src="../photos/img/m108358720-1200.webp" alt="The gravel road up to the hotel, cut into a mossy basalt slope" loading="lazy"></figure>
       <div class="desk" data-reveal="up"><a class="btn btn--primary" href="tel:+4757000000">Call the desk</a><span>Open 7 to 23</span></div>
     </div>
-    <div class="qs" data-reveal="stagger">
+    <div class="qs" data-list data-reveal="stagger">
       <div class="q"><h3>How do I get here without a car?</h3><p>The bus from Bergen stops at the quay twice a day. Tell us the time and we meet you there.</p></div>
       <div class="q"><h3>Is the road open in winter?</h3><p>Yes. It is ploughed by seven each morning; studded tyres are wise from November to March.</p></div>
       <div class="q"><h3>Can we bring a dog?</h3><p>In the two garden rooms, with a blanket and a bowl waiting. The dining room stays dog-free.</p></div>

@@ -10,19 +10,19 @@
 <link rel="stylesheet" href="sections.css">
 <style data-section>
 /* sec-stats-mixed-size-bento-big-numbers: a colour ground holding a bento of five square-cornered cards over three
-   columns, dark and light, each carrying one very large figure that counts up once as it arrives
+   columns in one fill, the tall one dark (the featured card, the product's own chart), each carrying one very large figure that counts up once as it arrives
    (data-reveal="count"), one tall card with a small chart from the product */
 [data-pattern="sec-stats-mixed-size-bento-big-numbers"] {
   & h2 { max-width: 16ch; margin-bottom: var(--head-gap); }
   & .bento { display: grid; grid-template-columns: 1fr 1fr .66fr; grid-template-rows: 340px 340px; gap: 24px; }
-  & .c { position: relative; padding: 32px; display: flex; flex-direction: column; justify-content: space-between; overflow: clip; border-radius: 2px; }
+  & .c { position: relative; padding: 32px; display: flex; flex-direction: column; justify-content: flex-end; gap: 16px; overflow: clip; border-radius: 2px; }
   & .dark { background: var(--p-inv-bg); color: var(--p-inv-ink); }
   & .light { background: var(--p-bg); color: var(--p-ink); }
-  & .c--tall { grid-column: 2; grid-row: 1 / span 2; }
-  & .fig { font-family: var(--font-display); font-weight: 500; font-size: clamp(56px, 5.6vw, 80px); line-height: .9; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+  & .c--tall { grid-column: 2; grid-row: 1 / span 2; justify-content: space-between; }
+  & .fig { font-family: var(--font-display); font-weight: 500; font-size: var(--t-h2); line-height: .9; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
   & .fig small { font-size: .38em; letter-spacing: -.02em; margin-left: .1em; }
   & .c p { font-size: var(--t-lead); max-width: 22ch; opacity: .82; }
-  & .c--small .fig { font-size: clamp(48px, 4.4vw, 64px); }
+  & .c--small .fig { font-size: calc(var(--t-h2) * .86); }
   & .chart { display: flex; align-items: end; gap: 10px; height: 180px; margin-block: 24px; }
   & .chart i { flex: 1; height: var(--h); background: color-mix(in oklab, var(--p-accent) 85%, var(--p-bg)); border-radius: 2px 2px 0 0; }
   & .chart i:last-child { background: var(--p-accent); }
@@ -49,12 +49,12 @@
   <div class="wrap">
     <h2 data-reveal="lines">March, across 6,000 closes</h2>
     <div class="bento" data-reveal="stagger">
-      <div class="c dark"><div class="fig" data-reveal="count">4<small>days</small></div><p>The median close, down from eleven a year ago.</p></div>
-      <div class="c light c--tall"><div class="fig" data-reveal="count">92%</div>
+      <div class="c light"><div class="fig" data-reveal="count">4<small>days</small></div><p>The median close, down from eleven a year ago.</p></div>
+      <div class="c dark c--tall" data-ui><div class="fig" data-reveal="count">92%</div>
         <div><div class="chart" role="img" aria-label="Share of lines matched without a click, rising from 61% in October to 92% in March"><i style="--h:61%"></i><i style="--h:68%"></i><i style="--h:74%"></i><i style="--h:80%"></i><i style="--h:87%"></i><i style="--h:92%"></i></div>
         <div class="axis"><span>Oct</span><span>Mar</span></div></div>
         <p>of bank lines matched without a click.</p></div>
-      <div class="c dark c--small"><div class="fig" data-reveal="count">11<small>h</small></div><p>back each week, per accountant.</p></div>
+      <div class="c light c--small"><div class="fig" data-reveal="count">11<small>h</small></div><p>back each week, per accountant.</p></div>
       <div class="c light"><div class="fig" data-reveal="count">1,400</div><p>finance teams, from four people to four hundred.</p></div>
       <div class="c light c--small"><div class="fig" data-reveal="count">38</div><p>banks connected directly.</p></div>
     </div>

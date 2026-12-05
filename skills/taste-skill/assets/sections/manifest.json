@@ -456,13 +456,17 @@
   ],
   "needs": {
    "quote": "15-28 words",
-   "name": true
+   "name": true,
+   "demoPhotos": [
+    "assets/objects/photo-kit/photos/room.jpg"
+   ]
   },
   "motion": [
+   "reveal:clip",
    "reveal:lines",
    "reveal:up"
   ],
-  "summary": "A short dark band with one client's words set large from a third of the width, the opening mark hanging."
+  "summary": "A short dark band with one client's words set large on the left, the opening mark hanging, a picture of the work (or the client's logo) in the last third."
  },
  {
   "id": "sec-split-title-closing-on-growing-media",

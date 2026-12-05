@@ -13,16 +13,18 @@
    then groups: each group's name in the left half and its rows in the right half, a name left and a count right. No
    pictures. The title rises by line, the rows of each group follow one by one, a row answers the pointer. */
 [data-pattern="sec-grouped-ruled-lists-labels-left-rows-right"] {
-  & .top { display: flex; justify-content: space-between; align-items: end; gap: var(--s-6); padding-bottom: 48px; border-bottom: 2px solid var(--ink); }
+  & .top { display: flex; justify-content: space-between; align-items: end; gap: var(--s-6); padding-bottom: var(--head-gap); }
   & .top h2 { font-size: calc(var(--t-h2) * 1.28); line-height: .95; letter-spacing: -.03em; }
   & .top p { color: var(--muted); font-size: var(--t-lead); max-width: 22ch; text-align: right; }
-  & .group { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); padding-block: 40px 56px; border-bottom: 2px solid var(--ink); }
-  & .group h3 { font-family: var(--font-display); font-size: 36px; font-weight: 400; letter-spacing: -.01em; display: flex; align-items: baseline; gap: 10px; }
-  & .group h3 small { font-family: var(--font-text); font-size: var(--t-small); color: var(--muted); letter-spacing: 0; }
-  & .rows li { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-5); padding: 18px 0; border-bottom: 1px solid var(--line); font-size: 22px; letter-spacing: -.01em; }
-  & .rows li:first-child { padding-top: 4px; }
+  & .group { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); padding-block: 40px 56px; border-bottom: 2px solid var(--ink); }
+  & .group h3 { font-family: var(--font-display); font-size: clamp(24px, 2.2vw, 32px); font-weight: 400; letter-spacing: -.01em; }
+  & .gh { grid-column: 1 / span 4; }
+  & .rows { grid-column: 6 / -1; }
+  & .gh { display: flex; align-items: baseline; gap: 10px; align-self: start; }
+  & .gh span { font-size: var(--t-small); color: var(--muted); }
+  & .rows li { display: flex; justify-content: space-between; align-items: center; gap: var(--s-5); padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 22px; letter-spacing: -.01em; }
   & .rows li:last-child { border-bottom: 0; }
-  & .rows a { display: inline-block; transition: translate 400ms var(--m-out-ease); }
+  & .rows a { display: inline-flex; align-items: center; min-height: 44px; transition: translate 400ms var(--m-out-ease); }
   & .rows span { color: var(--muted); font-size: var(--t-small); font-variant-numeric: tabular-nums; }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -30,10 +32,12 @@
 }
 @media (max-width: 639px) {
   [data-pattern="sec-grouped-ruled-lists-labels-left-rows-right"] {
-    & .top { flex-direction: column; align-items: start; gap: var(--s-4); padding-bottom: 32px; }
+    & .top { flex-direction: column; align-items: start; gap: var(--s-4); }
+    & .top h2 { font-size: var(--t-h2); }
     & .top p { text-align: left; }
     & .group { grid-template-columns: 1fr; gap: 16px; padding-block: 32px 40px; }
-    & .rows li { font-size: 19px; padding: 14px 0; }
+    & :is(.gh, .rows) { grid-column: 1 / -1; }
+    & .rows li { font-size: 19px; padding: 6px 0; }
   }
 }
 </style>
@@ -43,11 +47,11 @@
 <section data-pattern="sec-grouped-ruled-lists-labels-left-rows-right" class="brand-studio ground-base">
   <div class="wrap">
     <div class="top"><h2 data-reveal="lines">What we make</h2><p data-reveal="up">31 projects in six years, most of them still in use.</p></div>
-    <div class="group"><h3 data-reveal="up">Buildings <small>17</small></h3><ul class="rows" data-reveal="stagger">
+    <div class="group"><div class="gh" data-reveal="up"><h3>Buildings</h3><span>17</span></div><ul class="rows" data-reveal="stagger">
       <li><a href="#housing">Housing</a><span>6</span></li><li><a href="#schools">Schools</a><span>4</span></li><li><a href="#libraries">Libraries</a><span>3</span></li><li><a href="#work">Workplaces</a><span>4</span></li></ul></div>
-    <div class="group"><h3 data-reveal="up">Brands <small>10</small></h3><ul class="rows" data-reveal="stagger">
+    <div class="group"><div class="gh" data-reveal="up"><h3>Brands</h3><span>10</span></div><ul class="rows" data-reveal="stagger">
       <li><a href="#names">Names and identities</a><span>5</span></li><li><a href="#signs">Signs and wayfinding</a><span>3</span></li><li><a href="#type">Typefaces</a><span>2</span></li></ul></div>
-    <div class="group"><h3 data-reveal="up">Places <small>4</small></h3><ul class="rows" data-reveal="stagger">
+    <div class="group"><div class="gh" data-reveal="up"><h3>Places</h3><span>4</span></div><ul class="rows" data-reveal="stagger">
       <li><a href="#squares">Squares and streets</a><span>3</span></li><li><a href="#plans">Masterplans</a><span>1</span></li></ul></div>
   </div>
 </section>

@@ -11,13 +11,13 @@
 <link rel="stylesheet" href="sections.css">
 <style data-section>
 /* hero-centred-headline-then-wide-media: a centred two-line headline, a short lead and two actions, then one wide
-   product window whose top shows on the first screen; it grows to its full width as it rises (data-scroll="grow") */
-main > section[data-pattern="hero-centred-headline-then-wide-media"] { height: auto; max-height: none; min-height: 0; padding: 160px 0 var(--padb); overflow: clip; }
+   product window (a peek hero: .hero--peek, .hero__window, 396px of it on a 1440x900 first screen) whose top shows on the first screen; it grows to its full width as it rises (data-scroll="grow") */
+main > section[data-pattern="hero-centred-headline-then-wide-media"] { height: auto; max-height: none; min-height: 0; padding: clamp(104px, 13svh, 136px) 0 var(--padb); overflow: clip; }
 [data-pattern="hero-centred-headline-then-wide-media"] .hcw__copy { display: grid; justify-items: center; text-align: center; max-width: 980px; margin-inline: auto; }
 [data-pattern="hero-centred-headline-then-wide-media"] h1 { max-width: 15ch; }
-[data-pattern="hero-centred-headline-then-wide-media"] .t-lead { margin-top: var(--s-5); max-width: 36ch; color: var(--muted); }
-[data-pattern="hero-centred-headline-then-wide-media"] .hcw__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-3); margin-top: var(--s-7); }
-[data-pattern="hero-centred-headline-then-wide-media"] .hcw__media { width: min(100% - 48px, 1392px); margin: 112px auto 0; }
+[data-pattern="hero-centred-headline-then-wide-media"] .t-lead { margin-top: var(--s-5); max-width: 48ch; color: var(--muted); }
+[data-pattern="hero-centred-headline-then-wide-media"] .hcw__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-3); margin-top: var(--s-6); }
+[data-pattern="hero-centred-headline-then-wide-media"] .hcw__media { margin-top: 48px; }
 [data-pattern="hero-centred-headline-then-wide-media"] .hcw__frame { border-radius: var(--r-lg); overflow: clip; background: var(--ink); padding: 40px 40px 0; }
 [data-pattern="hero-centred-headline-then-wide-media"] .app { display: grid; grid-template-columns: 220px 1fr; background: var(--bg); border-radius: var(--r-md) var(--r-md) 0 0; min-height: 560px; font-size: 14px; }
 [data-pattern="hero-centred-headline-then-wide-media"] .app__side { padding: 24px 16px; border-right: 1px solid var(--line); display: grid; align-content: start; gap: 4px; color: var(--muted); }
@@ -26,7 +26,7 @@ main > section[data-pattern="hero-centred-headline-then-wide-media"] { height: a
 [data-pattern="hero-centred-headline-then-wide-media"] .app__side span[aria-current] { background: var(--surface); color: var(--ink); }
 [data-pattern="hero-centred-headline-then-wide-media"] .app__main { padding: 28px 32px; display: grid; align-content: start; gap: 24px; }
 [data-pattern="hero-centred-headline-then-wide-media"] .app__top { display: flex; justify-content: space-between; align-items: end; gap: 24px; }
-[data-pattern="hero-centred-headline-then-wide-media"] .app__top h2 { font-size: 22px; letter-spacing: -.02em; }
+[data-pattern="hero-centred-headline-then-wide-media"] .app__top .app__title { font-size: 22px; letter-spacing: -.02em; }
 [data-pattern="hero-centred-headline-then-wide-media"] .app__top p { color: var(--muted); }
 [data-pattern="hero-centred-headline-then-wide-media"] .meter { width: 240px; display: grid; gap: 8px; }
 [data-pattern="hero-centred-headline-then-wide-media"] .meter i { display: block; height: 6px; border-radius: 6px; background: linear-gradient(90deg, var(--accent) 0 78%, var(--surface) 78%); }
@@ -42,7 +42,7 @@ main > section[data-pattern="hero-centred-headline-then-wide-media"] { height: a
 }
 @media (max-width: 639px) {
   main > section[data-pattern="hero-centred-headline-then-wide-media"] { padding-top: 112px; }
-  [data-pattern="hero-centred-headline-then-wide-media"] .hcw__media { margin-top: 64px; width: calc(100% - 24px); }
+  [data-pattern="hero-centred-headline-then-wide-media"] .hcw__media { margin-top: 48px; }
   [data-pattern="hero-centred-headline-then-wide-media"] .hcw__frame { padding: 16px 16px 0; }
   [data-pattern="hero-centred-headline-then-wide-media"] .app { min-height: 380px; }
   [data-pattern="hero-centred-headline-then-wide-media"] .app__main { padding: 20px 16px; }
@@ -54,21 +54,21 @@ main > section[data-pattern="hero-centred-headline-then-wide-media"] { height: a
 </head>
 <body>
 <main>
-<section data-pattern="hero-centred-headline-then-wide-media" class="hero brand-sw ground-base" data-enter="stagger">
+<section data-pattern="hero-centred-headline-then-wide-media" class="hero hero--peek brand-sw ground-base" data-enter="stagger">
   <div class="wrap">
+   <div class="hero-text">
     <div class="hcw__copy" data-enter-copy>
       <h1>Close the month in four days, not twelve</h1>
-      <p class="t-lead">Bank lines meet their invoices as they land, so the close starts before the month ends.</p>
+      <p class="t-lead">Bank lines meet their invoices as they land, so finance teams start the close before the month ends.</p>
       <div class="hcw__actions"><a class="btn btn--primary" href="#start">Start a trial</a><a class="btn btn--secondary" href="#close">Watch a close</a></div>
     </div>
-  </div>
   <div class="hcw__media" data-enter-media>
-    <div class="hcw__frame" data-scroll="grow" data-range="enter" style="--from:.92">
+    <div class="hcw__frame hero__window" data-scroll="grow" data-range="enter" style="--from:.92">
       <div class="app" role="img" aria-label="The Ledgerline close view: 78% of March matched, with bank lines and their invoices">
         <div class="app__side"><b>Ledgerline</b><span aria-current="page">March close</span><span>Bank lines</span><span>Invoices</span><span>Accruals</span><span>Reports</span></div>
         <div class="app__main">
           <div class="app__top">
-            <div><h2>March close</h2><p>Day 3 of 4 &middot; 1,284 lines</p></div>
+            <div><p class="app__title">March close</p><p>Day 3 of 4 &middot; 1,284 lines</p></div>
             <div class="meter"><span>78% matched</span><i></i></div>
           </div>
           <table>
@@ -84,6 +84,8 @@ main > section[data-pattern="hero-centred-headline-then-wide-media"] { height: a
         </div>
       </div>
     </div>
+  </div>
+   </div>
   </div>
 </section>
 </main>

@@ -19,7 +19,7 @@
   & .pic { aspect-ratio: 3 / 2; min-height: 0; border-radius: 2px; --depth: 140px; }
   & .info { display: grid; gap: var(--s-4); padding-bottom: 8px; }
   & .info small { color: var(--muted); font-size: var(--t-small); }
-  & .info h3 { font-family: var(--font-display); font-size: 40px; font-weight: 400; line-height: 1.05; letter-spacing: -.02em; }
+  & .info h3 { font-family: var(--font-display); font-size: clamp(24px, 2.2vw, 32px); font-weight: 400; line-height: 1.05; letter-spacing: -.02em; }
   & .info p { color: var(--muted); font-size: var(--t-lead); max-width: 26ch; }
   & .stat { display: flex; align-items: center; gap: var(--s-4); margin-top: var(--s-4); }
   & .stat b { font-weight: 500; font-size: 24px; padding: 6px 16px; border-radius: 999px; background: var(--surface); font-variant-numeric: tabular-nums; }
@@ -34,7 +34,6 @@
 @media (max-width: 639px) {
   [data-pattern="sec-framed-parallax-photo-left-info-right-rows"] {
     & .pic { --depth: 72px; aspect-ratio: 4 / 3; }
-    & .info h3 { font-size: 32px; }
   }
 }
 </style>
