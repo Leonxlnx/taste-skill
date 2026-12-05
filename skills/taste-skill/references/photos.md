@@ -9,7 +9,7 @@ On quiet pages, check aligned 1440 × 900 screens, including the last partial sc
 2. **A built picture of the thing itself.** Show the product UI in HTML or build a chart or scale from the data; start here for a software claim. A drawn page (a game without art files, a mascot app, an illustrated brand) draws the product, its output or its world in one style; a photographic page never takes a drawing in a photograph's place (house rule 6). Read `subskills/illustrate/SKILL.md` for a drawing and `subskills/data-picture/SKILL.md` for figures. Finish whatever you build to `craft.md` and compare it with its pair in `assets/craft/pairs/`: an idea drawn in flat shapes at a third of its frame is not yet a picture.
 3. **A photograph whose subject fits.** A stand-in can show a landscape, street, material, hands at work or a room of the right kind. A room needs the whole room or the building. A detail belongs beside a whole view. Never another maker's product, carrots for breakfast, a pillow for a room or mood beside prices. If no frame shows the claim, build its picture or leave it in type.
 
-For photographs, write `data-source` and `data-subject` on the image. For a drawing of an attachment and its companion screen, put `data-subject` on the bought part, so the phone crop checks that part. Sources include `client`, `commissioned`, `phone`, `supplier`, `illustration`, a library id or `stand-in`. Keep one picture language across the page (photographs or drawings, never both) and use real logos.
+For photographs, write `data-source` and `data-subject` on the image. For a picture of an attachment and its companion screen, put `data-subject` on the bought part, so the phone crop checks that part. Sources include `client`, `commissioned`, `phone`, `supplier`, `illustration`, a library id or `stand-in`. Keep one picture language across the page (photographs or drawings, never both) and use real logos.
 
 ## Where to find a photograph
 
@@ -21,7 +21,7 @@ For a project case, show the client’s photograph when supplied. Otherwise use 
 
 ## A product without photographs (PH-04)
 
-Show what it does and what it is made of: its UI or output built in HTML, its dimensions and specs as type, a material or workshop photograph. A drawing of the product belongs to a drawn page only (an illustrated brand; `craft.md`, Drawn objects), never in a photograph's place. For variants, tie each swatch to its matching picture and price. Use a supplied render or the product-render helper when the brief asks for 3D (`effects-objects.md`). Cropping the badge off someone else's product does not make it the client's. For the shot list, ask for the product whole, its use and the parts named in the copy.
+Show what it does and what it is made of: its UI or output built in HTML, its dimensions and specs as type, a material or workshop photograph. Without the client's photographs, a stand-in photograph of the right kind of product, unbranded (linen bedding for a linen shop), listed under “Client must supply”. A drawing of the product belongs to a drawn page only (an illustrated brand; `craft.md`, Drawn objects), never in a photograph's place. For variants, tie each swatch to its matching picture and price. Use a supplied render or the product-render helper when the brief asks for 3D (`effects-objects.md`). Cropping the badge off someone else's product does not make it the client's. For the shot list, ask for the product whole, its use and the parts named in the copy.
 
 ## Live search (stand-ins for what the library lacks)
 
@@ -188,4 +188,4 @@ prints the same line and list as plain text for a report. Every word on a page i
 - A live search result used without looking at it full size, with another business's name or logo readable, or left
   out of the report's stand-ins.
 
-When a physical product lacks a photograph, draw the object itself in the hero before showing its companion app, to `craft.md` (`assets/craft/pairs/camera.html`): at least 60% of its frame, lit, on a surface. At 390×844 check that the actual item and its connection remain visible.
+When a physical product lacks a photograph, the hero shows a stand-in photograph of the right kind of product (unbranded, at least 60% of its frame, listed under “Client must supply”) before its companion app; never a drawing of the object on a photographic page (house rule 6; a drawn page draws it to `craft.md`). At 390×844 check that the item and its connection remain visible.

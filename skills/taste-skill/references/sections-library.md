@@ -248,7 +248,7 @@ the rest in `<span class="muted">`. 48px below, `.frame.frame--hero` on `span-12
 below, three facts on `span-4`: the value at 28px with its unit, a grey line. A
 technical product may show the client's render or its object of its own kind instead (`.frame--lit`
 with `<div data-print="print-…">`, its `hero` preset large and right of centre, the facts in
-`div.frame__text` at the lower left). For a product without photographs, draw its known shape or output. A requested 3D view uses `data-product` (`effects-objects.md`).
+`div.frame__text` at the lower left). For a product without photographs, a stand-in photograph of the right kind of product (unbranded, listed under “Client must supply”) or its output built in HTML; a drawing only on a drawn page (house rule 6). A requested 3D view uses `data-product` (`effects-objects.md`).
 
 **At 390.** The h2 at 30px; the frame square, facts under it as a list.
 

@@ -157,6 +157,24 @@ if (want('weights')) {
   ok('the kit\'s cards, sections and own sections set text at 400 or 500 (a scan that finds a 600)');
 }
 
+// ---------------------------------------------------------------- drawn stand-ins in the references (fix-16b, item 6)
+// r10 Ostra and Kestrel: house rule 6 forbids a drawn object as a stand-in, yet sections.md, photos.md and
+// sections-library.md told the builder to draw an unphotographed product. They now name a stand-in photograph of the
+// right kind of product, its UI or its specifications in type; a drawing only on a drawn page
+if (want('drawn-stand-in')) {
+  const DRAW = /\bdraw (?:the|its) (?:product|object|known shape)\b|\bdraw the object itself\b|\bdraw the product or its (?:world|output)\b|beside a (?:dimension )?drawing\b|recolours the drawing/i;
+  assert.ok(DRAW.test('If there is no product picture, draw the product or its output to craft.md'), 'the scan finds the old line');
+  assert.ok(DRAW.test('When a physical product lacks a photograph, draw the object itself in the hero'), 'and the other');
+  for (const f of ['sections.md', 'photos.md', 'sections-library.md']) {
+    const t = fs.readFileSync(path.join(SKILL, 'references', f), 'utf8');
+    const hit = t.split('\n').filter((l) => DRAW.test(l) && !/drawn page/.test(l));
+    assert.deepEqual(hit.map((l) => l.slice(0, 90)), [], f + ' tells the builder to draw the product outside a drawn page');
+  }
+  const sec = fs.readFileSync(path.join(SKILL, 'references/sections.md'), 'utf8');
+  assert.match(sec, /stand-in photograph of the right kind of product, unbranded \(linen bedding for a linen shop/);
+  ok('sections.md, photos.md and sections-library.md show an unphotographed product as a stand-in photograph of its kind, its UI or its specifications, never drawn (a drawing only on a drawn page)');
+}
+
 if (!browser) { console.log('(--no-browser: the browser checks were not run)'); process.exit(0); }
 
 // ---------------------------------------------------------------- the browser checks, both ways
