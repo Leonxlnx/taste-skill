@@ -25,8 +25,8 @@ Draw the product from its known shape, controls and output, with one light, thre
 
 ## Live search (stand-ins for what the library lacks)
 
-`photos.mjs search` asks Wikimedia Commons for photographs (JPEG, 1600 px wide or more; CC0, CC BY, CC BY-SA or public
-domain; files named as paintings, drawings, maps, logos or posters left out; one file of a series) and keeps the
+`photos.mjs search` asks Wikimedia Commons for photographs (JPEG, 1600 px wide or more; CC0 or public domain, never
+CC BY or CC BY-SA; files named as paintings, drawings, maps, logos or posters left out; one file of a series) and keeps the
 results in `.taste-skill/found.json` under `--out`, so `fetch` and `credits` take their ids (`f` and a number) like
 library ids. `fetch` reads an entry only as `search` wrote it (an `f` id, a Commons file and its Commons page, no
 `files`): an entry made or changed by hand is skipped with a warning, and `credits` skips a credit whose links are not

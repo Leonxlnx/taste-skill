@@ -23,8 +23,6 @@
   "fallback": "The photograph itself, greyed into the palette (multiplied into light paper, screened on dark): shown under the canvas before the first frame and while the canvas is released off screen, and kept when WebGL is missing, the shader fails to compile or link, the shader uses a GLSL ES reserved word (refused by photo-kit's lint, so CPU WebGL shows what a GPU would), or the photograph's host sends no CORS headers. Checked with a broken shader and with a reserved word: the still shows, never an empty frame. With no photograph at all: the effects' palette ground.",
   "params": "cell (2 CSS px), tones (3: ink, a colour and paper; 2: ink and paper), pattern (1 blue noise, 0 Bayer), colour (1 the photograph's colours, 0 the page's ink and accent), ground (1 the surface as paper, 0 the page), clean (the lightest 0.1 of the tones print no grain), breathe, speed, radius, clarity, contrast, exposure, focusX, focusY",
   "testedOn": [
-    "lamp: product, Commons d88, LoMit, CC BY-SA 4.0 (high-key)",
-    "bowls of beans: Commons c70, Alorin (high-key, white on white)",
     "chair at a window: Unsplash 311, Logan Adermatt (dark)",
     "room: picsum 625, Breather, Unsplash licence",
     "concrete: picsum 942, Carl Nenzen Loven, Unsplash licence"

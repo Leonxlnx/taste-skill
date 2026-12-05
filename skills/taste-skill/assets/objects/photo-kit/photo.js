@@ -1089,11 +1089,10 @@ export function printTones(P, midFrom = 'accent', midMix = 1) {
 const escHTML = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 /**
   The credit a photograph needs, as HTML: the author linked to the source, the licence linked to its
-  deed, where it came from, and "adapted" (a print changes the picture, which CC BY-SA asks to be
-  said). p: an entry of the site's assets/img/credits.json (written by scripts/photos.mjs fetch), of the
+  deed, where it came from, and "adapted" (a print changes the picture: say so). p: an entry of the site's assets/img/credits.json (written by scripts/photos.mjs fetch), of the
   skill's photos.json, or of photo-kit/photos.json: { by, page, licence, licenceUrl, source }. The
   client's own photograph has no `by` and needs no credit: ''.
-    photoCredit(p) -> 'Photo: <a href="...">LoMit</a>, <a href="...">CC BY-SA 4.0</a>, via Wikimedia Commons, adapted'
+    photoCredit(p) -> 'Photo: <a href="...">Irene van der Poel</a>, <a href="...">CC0</a>, via Wikimedia Commons, adapted'
   It goes in the page's one credits line in the footer (photos.mjs credits --out <site> --adapted <id>
   writes the whole line, or creditsLine() below), never as a caption under the picture.
 */
@@ -1109,7 +1108,7 @@ export function photoCredit(p, { adapted = true, prefix = 'Photo: ' } = {}) {
 /**
   The footer's one credits line for the photographs a page shows (entries as above; those printed
   through a photo object marked adapted, by `adapted: true` on the entry or their id in `adapted`):
-    creditsLine(list, { adapted: ['d88'] }) -> 'Photographs: A on Unsplash; B, CC BY-SA 4.0, via Wikimedia Commons, adapted.'
+    creditsLine(list, { adapted: ['lamp'] }) -> 'Photographs: A on Unsplash; B, CC0, via Wikimedia Commons, adapted.'
   '' when none needs a credit (the client's own photographs).
 */
 export function creditsLine(list, { adapted = [] } = {}) {
@@ -1119,7 +1118,7 @@ export function creditsLine(list, { adapted = [] } = {}) {
 /**
   A site footer's credits, in the form scripts/photos.mjs credits prints (one short line that opens the
   list), for photographs that did not come through photos.mjs; a printed one is marked adapted:
-    creditsBlock(list, { adapted: ['d88'] }) -> '<details class="credits"><summary>Photographs via Wikimedia Commons</summary><p>...</p></details>'
+    creditsBlock(list, { adapted: ['lamp'] }) -> '<details class="credits"><summary>Photographs via Wikimedia Commons</summary><p>...</p></details>'
   '' when none needs a credit (the client's own photographs).
 */
 export function creditsBlock(list, { adapted = [] } = {}) {

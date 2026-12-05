@@ -6,7 +6,8 @@
 //     studio asks for rooms too; a yoga studio, a restaurant and a hotel keep their words;
 //  2. the query for a room of a home leaves out people and other businesses, a restaurant's query does not;
 //  3. a result whose title or categories name a shop, a bar, a hotel or a person is dropped, a plain room is kept;
-//  4. when nothing fitting comes back, search prints the drawn stand-in (the photo-stand-in pair) instead.
+//  4. when nothing fitting comes back, search prints the drawn stand-in (the photo-stand-in pair) instead;
+//  5. a CC BY or CC BY-SA file is never kept: search keeps CC0 and the public domain only.
 //   node tests/photos-search.mjs
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -46,9 +47,9 @@ globalThis.fetch = async (u) => { fs.appendFileSync(process.env.STUB_LOG, new UR
   return new Response(JSON.stringify({ query: { pages } }), { status: 200, headers: { 'content-type': 'application/json' } }); };
 `);
 let id = 1000;
-const page = (title, cats = '') => ({ pageid: ++id, index: id, title: 'File:' + title + '.jpg', imageinfo: [{ url: `https://upload.wikimedia.org/wikipedia/commons/a/ab/F${id}.jpg`,
+const page = (title, cats = '', licence = 'CC0') => ({ pageid: ++id, index: id, title: 'File:' + title + '.jpg', imageinfo: [{ url: `https://upload.wikimedia.org/wikipedia/commons/a/ab/F${id}.jpg`,
   descriptionurl: `https://commons.wikimedia.org/wiki/File:F${id}.jpg`, width: 3000, height: 2000, mime: 'image/jpeg',
-  extmetadata: { LicenseShortName: { value: 'CC BY 4.0' }, LicenseUrl: { value: 'https://creativecommons.org/licenses/by/4.0' }, Artist: { value: 'A. Photographer' }, ObjectName: { value: title }, Categories: { value: cats } } }] });
+  extmetadata: { LicenseShortName: { value: licence }, LicenseUrl: { value: licence === 'CC0' ? 'https://creativecommons.org/publicdomain/zero/1.0/' : 'https://creativecommons.org/licenses/by/4.0' }, Artist: { value: 'A. Photographer' }, ObjectName: { value: title }, Categories: { value: cats } } }] });
 function search(pages, args) {
   const dir = fs.mkdtempSync(path.join(tmp, 'p-'));
   fs.mkdirSync(path.join(dir, '.taste-skill'));
@@ -68,5 +69,8 @@ assert.match(r.out, /photo-stand-in\.html/, 'nothing fits: the drawn stand-in is
 r = search([...unfit, page('Living Room Mid-City New Orleans', 'Living rooms in Louisiana')], ['living room interior']);
 assert(r.found && /Living Room Mid-City/.test(r.out) && !/IKEA|Campbell|woman seated/.test(r.out), 'the room is kept, the shop, the bar and the woman are not\n' + r.out);
 assert.doesNotMatch(r.out, /photo-stand-in\.html/, 'a fitting room: no drawn stand-in line\n' + r.out);
+// 5. the licence: the same room under CC BY or CC BY-SA is not kept
+r = search([page('Living Room Mid-City New Orleans', 'Living rooms in Louisiana', 'CC BY 4.0'), page('Kitchen of 1940s apartment at Nordiska museet', 'Kitchens', 'CC BY-SA 4.0')], ['living room interior']);
+assert(!r.found && !/Mid-City|Nordiska/.test(r.out), 'a CC BY or CC BY-SA file is never kept\n' + r.out);
 fs.rmSync(tmp, { recursive: true, force: true });
-console.log('ok - photos.mjs search: an interior studio asks for rooms, drops shops, bars, hotels and people, and names the drawn stand-in when nothing fits');
+console.log('ok - photos.mjs search: an interior studio asks for rooms, drops shops, bars, hotels and people, keeps CC0 and public-domain files only, and names the drawn stand-in when nothing fits');

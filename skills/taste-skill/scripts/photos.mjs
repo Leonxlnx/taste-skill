@@ -10,7 +10,7 @@
                                     [--pictures 12] [--brief BRIEF.md] [--draft-lead | --no-client-photos] [--own-land] [--shop] [--mono] [--commons-only] [--json]
     node <skill>/scripts/photos.mjs pick --product-without-photos   a physical product with no photographs: no library frame; prints the picture ladder
     node <skill>/scripts/photos.mjs search "yoga studio interior" [--trade wellness] [--count 12] [--min 1600] [--orientation landscape|portrait] [--out .]
-    node <skill>/scripts/photos.mjs search --trade hotel          a live search of Wikimedia Commons (CC0, CC BY, CC BY-SA, public domain JPEGs), by
+    node <skill>/scripts/photos.mjs search --trade hotel          a live search of Wikimedia Commons (CC0 and public-domain JPEGs only), by
                                                                   the trade's own search words when no words are given; writes .taste-skill/found.json
     node <skill>/scripts/photos.mjs fetch 326,m61713103,f12345 --out <site folder> [--hero 326] [--big id] [--lqip] [--dir assets/img]
     node <skill>/scripts/photos.mjs credits --out <site folder> [--adapted c141] [--write] [--text]    the ONE footer line and the credits list for the photographs the pages use
@@ -38,7 +38,7 @@
                   --setting (coast, mountain, lake...) only narrows frames with no named place.
   A physical product uses the client's picture or a built drawing of the product and its parts.
   A stand-in may show the actual material or process. Use --shop for a shop that fixes many makes.
-  search asks Wikimedia Commons for JPEGs under CC0, CC BY, CC BY-SA or in the public domain, at least --min pixels wide
+  search asks Wikimedia Commons for JPEGs under CC0 or in the public domain (never CC BY or CC BY-SA), at least --min pixels wide
   (1600), and keeps them in .taste-skill/found.json under --out, so fetch and credits treat them as library frames. With
   no words it runs the trade's own search words (TERMS below: yoga and studio interiors, bike workshop benches and whole
   bikes, hotel buildings and rooms, weddings, a game's setting...). Every result is a candidate: look at it full size.
@@ -407,7 +407,7 @@ function pick() {
   if (landHeld && !ownHeld) {
     if (!ownLandFlag) notes.push(`no land is dealt: scenery is only the client's own landscape (PH-03, PH-50), so the ${trade} trade's land, road, street and sky stay the client's own photographs, unless the brief names the client's region: pass --brief BRIEF.md (or --place "Lofoten, Norway") and the frames whose source names that region are dealt (list --places shows the names the library knows)`);
     else if (!placeHeads.length) notes.push('--own-land needs --place or a --brief that names the region: the land is only ever the client\'s own place (list --places shows the names the library knows)');
-    else notes.push(`the library holds no photograph of ${opt('place')} for ${trade} with these options: the land sections stay empty (never another place's coast, fog or sky); give them the client's own photographs, or open on type or the rooms; search the open collections for the place itself (CC0, CC BY, CC BY-SA, looked at full size)`);
+    else notes.push(`the library holds no photograph of ${opt('place')} for ${trade} with these options: the land sections stay empty (never another place's coast, fog or sky); give them the client's own photographs, or open on type or the rooms; search the open collections for the place itself (CC0 or public domain, looked at full size)`);
   }
   const untoned = pool;
   if (tone) {
@@ -682,7 +682,8 @@ function readFound(...outs) {
   }
   return m;
 }
-const LICENCE_OK = /^(cc0|cc[ -]by(-sa)?[ -]\d|public domain|pd\b|pdm)/i;
+// CC0 and the public domain only: a CC BY or CC BY-SA file is never kept (the library holds none since 5 Dec 2026)
+const LICENCE_OK = /^(cc0|public domain|pd\b|pdm)/i;
 // a file of something other than a photograph of the subject, or one a builder cannot pass as a neutral stand-in
 const NOT_A_PHOTO = /\b(logo|sign(?:age|board)?|map|diagram|drawing|poster|screenshot|chart|plan|coat of arms|flag|painting|illustration|engraving|lithograph|stamp|postcard|advert|brochure|label|render(?:ing)?|3d|cgi|collage)\b/i;
 // a room of a home (an interior studio's living room, kitchen, bedroom): the search leaves out people and other
@@ -770,7 +771,7 @@ async function searchCmd() {
   }
   const rooms = queries.some((q) => homeRoom(q, trade));
   if (opt('json')) { console.log(JSON.stringify({ queries, photos: keep, failed, ...(offRooms ? { leftOut: offRooms } : {}), ...(rooms && !keep.length ? { drawn: DRAWN } : {}) }, null, 1)); return; }
-  console.log(`search: ${keep.length} candidate${keep.length === 1 ? '' : 's'} from Wikimedia Commons (JPEG, ${min}px wide or more, CC0, CC BY, CC BY-SA or public domain) for ${queries.map((q) => `"${q}"`).join(', ')}\n`);
+  console.log(`search: ${keep.length} candidate${keep.length === 1 ? '' : 's'} from Wikimedia Commons (JPEG, ${min}px wide or more, CC0 or public domain) for ${queries.map((q) => `"${q}"`).join(', ')}\n`);
   for (const p of keep) {
     console.log(`${p.id.padEnd(11)} ${String(p.width + 'x' + p.height).padEnd(10)} ${p.orientation.padEnd(9)} ${p.licence.padEnd(13)} ${p.by.slice(0, 40)}${recent.has(p.id) ? '  [another build used it lately]' : ''}`);
     console.log(`            ${p.alt.slice(0, 110)}  (${p.query})`);

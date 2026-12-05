@@ -27,8 +27,6 @@
   "hover": "A loupe grows in under the cursor: a round lens with a hairline rim and a soft shadow shows the photograph itself, in its own colours, magnified 1.35 times.",
   "params": "pitch (dot spacing, 5 CSS px), angle, tint (0 ink, 1 accent), ground (1 the surface as paper, 0 the page), clean (shares under 0.1 print no dot), outline (dots along edges, 0.4), magnify, radius, clarity, contrast, exposure, focusX, focusY",
   "testedOn": [
-    "lamp: product, Commons d88, LoMit, CC BY-SA 4.0 (high-key)",
-    "bowls of beans: Commons c70, Alorin (high-key, white on white)",
     "chair at a window: Unsplash 311, Logan Adermatt (dark)",
     "room: picsum 625, Breather, Unsplash licence",
     "concrete: picsum 942, Carl Nenzen Loven, Unsplash licence"

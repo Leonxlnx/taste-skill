@@ -32,16 +32,6 @@
    "source": "Wikimedia Commons"
   },
   {
-   "file": "photo-d88.jpg",
-   "id": "d88",
-   "alt": "Cream ceramic table lamp on a glossy side table, low sun throwing long shadows across a white wall",
-   "by": "LoMit",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "page": "https://commons.wikimedia.org/wiki/File:Lamp_with_a_lampshade_illuminated_by_sunlight.jpg",
-   "source": "Wikimedia Commons"
-  },
-  {
    "file": "photo-855.jpg",
    "id": "855",
    "alt": "Small figure walking past a huge bright yellow wall",
@@ -102,26 +92,6 @@
    "source": "Wikimedia Commons"
   },
   {
-   "file": "photo-c70.jpg",
-   "id": "c70",
-   "alt": "Three white bowls of coffee beans, dark to light roast, in a row on a white surface, seen from above",
-   "by": "Alorin",
-   "licence": "CC BY 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-   "page": "https://commons.wikimedia.org/wiki/File:Row_of_15_grams_of_coffee_roasted_to_different_degrees.jpg",
-   "source": "Wikimedia Commons"
-  },
-  {
-   "file": "photo-d540.jpg",
-   "id": "d540",
-   "alt": "Orange gravel road bending through autumn forest under a stormy grey sky",
-   "by": "Tony Webster from Minneapolis, Minnesota, United States",
-   "licence": "CC BY 2.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
-   "page": "https://commons.wikimedia.org/wiki/File:Autumn_on_Ottawa_National_Forest_Road_Trip_-_Michigan_Upper_Peninsula_Fall_Colors_(29423477943).jpg",
-   "source": "Wikimedia Commons"
-  },
-  {
    "file": "photo-m61660576.jpg",
    "id": "m61660576",
    "alt": "Copper wire basket of courgettes, yellow squash and tomatoes on a dark wooden counter",
@@ -129,16 +99,6 @@
    "licence": "CC0",
    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
    "page": "https://commons.wikimedia.org/wiki/File:Healthy_Harvest_(Unsplash).jpg",
-   "source": "Wikimedia Commons"
-  },
-  {
-   "file": "photo-d534.jpg",
-   "id": "d534",
-   "alt": "Tree-lined forest lane under an arch of golden autumn beeches, with soft mist and leaves on the road",
-   "by": "Dietmar Rabich",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "page": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_B%C3%B6rnste,_Waldweg_--_2015_--_4649.jpg",
    "source": "Wikimedia Commons"
   },
   {
@@ -160,17 +120,6 @@
    "licenceUrl": "https://unsplash.com/license",
    "page": "https://unsplash.com/photos/yNaGxHqjOuw",
    "source": "Unsplash"
-  },
-  {
-   "file": "photo-c400.jpg",
-   "id": "c400",
-   "alt": "Tiered waterfall spreading in veils over dark basalt steps above a mossy green slope, Westfjords of Iceland",
-   "where": "Westfjords, Iceland",
-   "by": "Diego Delso",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "page": "https://commons.wikimedia.org/wiki/File:Cascada_Dynjandi,_Vestfir%C3%B0ir,_Islandia,_2014-08-14,_DD_136-138_HDR.JPG",
-   "source": "Wikimedia Commons"
   },
   {
    "file": "photo-beans-hand.jpg",
@@ -220,6 +169,106 @@
    "licenceUrl": "https://unsplash.com/license",
    "page": "https://unsplash.com/photos/7sMHTVJ0OTA",
    "source": "Unsplash"
+  },
+  {
+   "file": "photo-c325.jpg",
+   "id": "c325",
+   "alt": "Shadow of a window frame and potted plants falling on a sheer cream curtain in soft daylight",
+   "by": "Steinar Engeland",
+   "licence": "CC0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Window_frame_shadow_on_a_curtain_(Unsplash).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-m61880133.jpg",
+   "id": "m61880133",
+   "alt": "Cushions on a window seat under a white blind, a small lamp on the sill",
+   "by": "Irene van der Poel",
+   "licence": "CC0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Cozy_bed_by_a_windowsill_(Unsplash).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-m61713028.jpg",
+   "id": "m61713028",
+   "alt": "Espresso running from a bottomless portafilter at a chrome machine",
+   "by": "Blake Richard Verdoorn",
+   "licence": "CC0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Latte_in_a_coffee_machine_(Unsplash).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-m62054123.jpg",
+   "id": "m62054123",
+   "alt": "A hand sorting green coffee beans in a wide basket",
+   "by": "Joshua Newton",
+   "licence": "CC0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Joshua_Newton_2016-10-01_(Unsplash_XpyD7z6AP4g).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-m61712989.jpg",
+   "id": "m61712989",
+   "alt": "Roasted beans turning in a roaster's cooling tray under the stirring arm",
+   "by": "Alex Jones",
+   "licence": "CC0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Alex_Jones_2014_(Unsplash).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-c140.jpg",
+   "id": "c140",
+   "alt": "A hand locking a portafilter as espresso streams into a white cup at a chrome machine, dark moody light",
+   "by": "Chevanon Photography",
+   "licence": "CC0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Close-up_of_Hand_Holding_Coffee_Machine_-_Credit_to_http_homedust.com_(42368420594).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-923.jpg",
+   "id": "923",
+   "alt": "Misty autumn forest path covered in red fallen leaves",
+   "by": "Sebastian Unrau",
+   "licence": "Unsplash License",
+   "licenceUrl": "https://unsplash.com/license",
+   "page": "https://unsplash.com/photos/CoD2Q92UaEg",
+   "source": "Unsplash"
+  },
+  {
+   "file": "photo-650.jpg",
+   "id": "650",
+   "alt": "Road curving past dark pine forest into fog",
+   "by": "Lou Levit",
+   "licence": "Unsplash License",
+   "licenceUrl": "https://unsplash.com/license",
+   "page": "https://unsplash.com/photos/_6xC5v5fLpU",
+   "source": "Unsplash"
+  },
+  {
+   "file": "photo-509.jpg",
+   "id": "509",
+   "alt": "Tall waterfall pouring over a green mossy cliff into mist",
+   "by": "Jeff Sheldon",
+   "licence": "Unsplash License",
+   "licenceUrl": "https://unsplash.com/license",
+   "page": "https://unsplash.com/photos/SdSc4sWVMRU",
+   "source": "Unsplash"
+  },
+  {
+   "file": "photo-m61713103.jpg",
+   "id": "m61713103",
+   "alt": "Filter coffee dripping into a glass server on a scale, kettles behind, warm low light",
+   "by": "Thomas Martinsen",
+   "licence": "CC0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Drip_brewing_(Unsplash).jpg",
+   "source": "Wikimedia Commons"
   }
  ]
 }
