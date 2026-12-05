@@ -159,8 +159,12 @@ const materialOk = (p, content) => !PHOTOISH.test((p.id + ' ' + p.name).replace(
 const livelyOnly = p => /dealt on lively and loud pages only/.test(p.recipe || '');
 // a move a page never takes, whatever its temper: a bounce or an overshoot, or a scroll run past four screens (a pin holds one
 // screen a step at most, references/motion.md; r10 Harborline: a berth scrub over 7200px of scroll)
+// Nor scroll-jacking ("no native scroll", the wheel driving scenes), a loop or a blink on words or figures, or a text move
+// that runs on a timer (r10 sample plans: an endless scene loop, a blinking clock and a looping glyph roll were dealt)
 const MAX_SCROLL = 3600;
-const neverMove = p => /bounce|elastic|back\.out|overshoot/i.test((p.blueprint?.at1440 || '') + ' ' + (p.motion || '')) || (p.blueprint?.numbers?.scrollPx || 0) > MAX_SCROLL;
+const neverMove = p => /bounce|elastic|back\.out|overshoot/i.test((p.blueprint?.at1440 || '') + ' ' + (p.motion || '')) || (p.blueprint?.numbers?.scrollPx || 0) > MAX_SCROLL
+  || /no native scroll|hijack|scroll-?jack|wheel moves|endless|looping|\bloops?\b|blink/i.test(p.what || '')
+  || (p.trigger === 'time' && ['text-split-reveal', 'counter'].includes(p.kind));
 
 // rows: [{ id, text, family, shows }] after the hero; content: { pictures, ui, logos, steps, list, figures, words } of the
 // page; rand: a seeded generator; recent: ids dealt to this folder lately; manifest: assets/sections/manifest.json
@@ -229,7 +233,8 @@ export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recen
   const quiet = temper === 'quiet';
   const WILD = /rotat|tilt|skew|blur|scale 0\.[0-6]|bounce|elastic|back\.out|scramble|glitch/i;
   const DECOR = /cut-?outs?|icons?|decor|stickers?|doodles?|3d|particles?|blobs?|characters?|mascot|cursor|pointer/i;
-  const plain = p => !quiet || (!WILD.test(p.blueprint?.at1440 || '') && !DECOR.test(p.what || ''));
+  // (the name and what count too: a scramble decode says so only there)
+  const plain = p => !quiet || (!WILD.test((p.blueprint?.at1440 || '') + ' ' + p.id + ' ' + (p.name || '') + ' ' + (p.what || '')) && !DECOR.test(p.what || ''));
   const pickMove = filter => {
     const pool = [];
     for (const p of L.patterns.motion) {

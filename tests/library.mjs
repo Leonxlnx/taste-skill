@@ -252,6 +252,8 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
     if (/tilt|rotat|tumble|fans?-|sticker/.test(p.id)) assert.match(p.recipe, /dealt on lively and loud pages only/, p.id + ': a turning pattern dealable on a quiet page');
   }
   const LONG = (p) => (p.blueprint?.numbers?.scrollPx || 0) > 3600 || /bounce|elastic|back\.out|overshoot/i.test((p.blueprint?.at1440 || '') + ' ' + (p.motion || ''));
+  const NEVER = ['mo-scroll-infinite-scene-loop', 'mo-loop-clock-blink', 'mo-text-glyph-slot-roll'];   // a scroll-jack, a blink, a looping heading
+  let scramble = 0;
   const quietRows = (kind) => ROWS[kind].map((t, j) => ({ id: 'r' + j, text: t, family: t.split(' |')[0], shows: t.split('shows ')[1] }));
   let lively = 0;
   for (const kind of ['place', 'software', 'service', 'product', 'tech', 'gaming']) for (let i = 0; i < 30; i++) for (const temper of ['quiet', 'lively']) {
@@ -262,8 +264,11 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
       else if (/dealt on lively and loud pages only/.test(p?.recipe || '')) lively++;
     }
     for (const m of d.motion) assert.ok(!LONG(byId.get(m.id)), kind + '/' + temper + ': the move ' + m.id + ' runs past four screens or bounces');
+    for (const m of d.motion) assert.ok(!NEVER.includes(m.id), kind + '/' + temper + ': the move ' + m.id + ' jacks the scroll or loops');
+    if (temper === 'quiet' && d.motion.some((m) => /scramble/.test(m.id))) scramble++;
   }
   assert.ok(lively > 0, 'a lively page never took a pattern that turns');
+  assert.equal(scramble, 0, 'a quiet page took a scramble decode');
   const wh = JSON.parse(fs.readFileSync(path.join(root, 'assets/moments/word-highlight/meta.json'), 'utf8'));
   assert.ok(!/\bh2\b/.test(wh.text.sel) && /never on an h2/.test(wh.needs.words), 'word-highlight still asks for an h2: ' + wh.text.sel + ' / ' + wh.needs.words);
   assert.ok(!/querySelector\([^)]*\bh2\b/.test(fs.readFileSync(path.join(root, 'assets/moments/word-highlight/moment.js'), 'utf8')), 'word-highlight still lights an h2');
