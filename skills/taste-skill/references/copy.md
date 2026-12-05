@@ -102,9 +102,9 @@ Five seconds: <what a stranger says after reading only the hero: what is sold, w
 
 ## Draft
 H1: <the hero line in the chosen form>
-Lead: <one fact or one mechanism, 15 to 30 words; a place: the fact and today's hours>
+Lead: <one fact or one mechanism, 22 words at most; a place: the fact and today's hours>
 Button: <verb and object>
-H2: <each section's heading, then its lines>
+H2: <each section's heading (8 words at most), then its lines (60 running words at most)>
 Body: <...>
 H2: <the close: something new, never the ask of the section above>
 Button: <the main action, the same words as the hero's>
@@ -175,8 +175,8 @@ line is a line with no fact; a hero form is a choice with its fact beside it.)
 
 ## Headlines and text
 
-- **Hero sub-line:** software, product and service: how it works and the main benefit, 15 to 30
-  words, one line to two sentences. A place: the fact, 80 characters at most, with today's hours
+- **Hero sub-line:** software, product and service: how it works and the main benefit, 22 words
+  at most, one or two lines. The hero holds 32 words at most with headline and terms. A place: the fact, 80 characters at most, with today's hours
   ("Sourdough, rye and cardamom buns from 7:30, Tuesday to Sunday."); a hotel the rooms and the town.
 - **Section headings** name the thing ("Rooms and prices", "Works with your tools") or make a short
   plain claim ("Pays staff on the same day"), 1 to 6 words, at most two lines. A noun phrase, "we
@@ -190,11 +190,11 @@ line is a line with no fact; a hero form is a choice with its fact beside it.)
   coy label ("The market run"). A heading with a grey second half is two sentences: the first ends
   with a full stop before the `.muted` span ("Rooms and prices. <span class="muted">Breakfast
   included.</span>"), never two phrases that run into one [run-on].
-- **Under a heading** one line to two sentences (10 to 40 words); a card body 1 or 2 sentences, 25
-  words at most, in the buyer's words with one concrete detail; no paragraph over five lines at
-  1440. A price does the selling, not a mood heading ("Rooms from 140 € a night, breakfast
+- **Under a heading** a lead of one or two lines (22 words at most); a card body one sentence, 18
+  words at most, in the buyer's words with one concrete detail; a paragraph 40 words at most; a
+  section 60 running words at most. A price does the selling, not a mood heading ("Rooms from 140 € a night, breakfast
   included").
-- **Words per screen.** For general copy at 1440, aim for roughly 47 words on product, 44 on place, 34 on service and 60 to 80 on tech (software, gaming and hardware). Exclude product UI, diagrams, code, devlog posts, FAQ answers, spec rows, menus and price lists. Give each item the words it needs. Cut repeated claims first.
+- **Words per page.** At most 650 running words on a place, product or service page and 800 on a software page. Exclude product UI, diagrams, code, devlog posts, forms, tables, FAQ answers, spec rows, menus and price lists. When a section runs over 60, cut repeated claims first, then let a picture or the product's UI say it.
 - **Guesthouses.** Name the room types, beds and rates, and what breakfast includes. Give the dishes and serving time when known. Mark any assumed room or breakfast facts `data-assumed` and record them in the notes. A rate for each room may be derived from the rate the brief gives, never under its “from”: write the rates in the fact sheet on one line with the brief’s rate (`Rates: from €140 (brief); balcony room €165, family room €230, derived from it`), so the check reads them as derived, not invented.
 - **Numbers** sit in sentences with their unit ("4.5 hours a week"), uneven where real (212, 38%).
   A real claim from the brief that needs a source gets a numbered footnote near the footer (13px

@@ -26,7 +26,7 @@ Motion: `assets/ui/ui.js`. Objects instead of photographs: `assets/ui/_lab/objec
   frame that holds a visual or UI with `.frame` or `[data-visual]` so it never counts as a band.
 - A boxed item uses `--r-lg` (16px on soft) and 24px padding, 20px on phones. A filled split panel pads 48.
 - Title one line at the card-title token (20/18), weight 500. 8px, then at most two lines at 16/24
-  in secondary ink (`--c-text`), at most 46ch. All running text in a card
+  in secondary ink (`--c-text`), at most 46ch and 18 words. All running text in a card
   is 16/24 in that ink: points, the line under a stat, plan lines and lists, a quote's name and role, a
   result's bar labels. Muted small text is for labels only (a price's "/ month", a section tag).
   `.card--row` holds the lines at 2 from 1024px so titles and panels line up across a row.

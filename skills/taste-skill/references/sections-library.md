@@ -148,7 +148,7 @@ section 3; paste the dealt one from `assets/layout/hero-<id>.html` and rewrite i
 pictures. What the recipes add:
 
 - **Copy** (`copy.md`): the h1 names the category and the buyer or place in 2 to 8 words; the
-  sub-line 15 to 30 words on how it works and the main benefit, with one hard fact (a place: 80
+  sub-line of 22 words at most on how it works and the main benefit, with one hard fact (a place: 80
   characters with today's hours); the primary as a verb and an object, word for word in the nav, the
   close and the phone bar, and one quieter action (a place: none). Example, Halden Dental (a clinic
   in Malmö): "Dental clinic in central Malmö"; "Check-ups, cleaning and fillings from €95. Book
@@ -273,7 +273,7 @@ When one feature matters more, use the bento.
 **At 1440.** `.section-head` with an h2 that runs on in grey. 48px below, `.grid` with four
 `article.card.card--row.span-6`, two boxes deep: on a light page `.card--open` (the title and lines
 on the page ground, the panel under them), on a dark page the card's box with `.panel.panel--flush`
-(x.ai's cards). Each card: the title, two lines in ink (16 to 20 words), then the panel (page CSS
+(x.ai's cards). Each card: the title, one or two lines in ink (18 words at most), then the panel (page CSS
 `#<section> .panel { --p-h: 336px }`) holding a `.stage.stage--fade-b` with one pasted fragment:
 - `chat` `.at-rise.fit` (`--fit-max: 400px; --ax: max(24px, 50% - 200px)`, `--ay` and `--ay-sm`
   56px): out through the bottom by 24px or more; `search` or `stat` the same with `.to-edge`
@@ -289,8 +289,8 @@ Not `calendar` (its month must show whole), `doc` or `code` (wider than the 324p
 **At 1024.** The panels are 372 wide: a `.fit` fragment narrows to 324, the others stay cut.
 **At 768 and 390.** One card per row; each fragment at its corner in its own layout.
 
-**Copy.** The h2 at most 12 words with its grey part. Titles: a verb and a concrete object. Lines:
-one or two sentences with one concrete detail. No buttons in the cards. Example, Ferrow: "Run your
+**Copy.** The h2 at most 8 words with its grey part. Titles: a verb and a concrete object. Lines:
+one sentence of 18 words at most with one concrete detail. No buttons in the cards. Example, Ferrow: "Run your
 practice from one app. <grey>Bookings, notes and payments.</grey>"; "Takes online bookings", "Takes
 card payments", "Builds treatment plans", "Sends text reminders".
 
@@ -340,7 +340,7 @@ photos. The date, amount and VAT are filled in."; small: "Matches bank payments"
 **Job and use.** One thing the product does, in a few sentences and three facts, beside a picture
 that shows exactly that. The workhorse for software, products and studios.
 
-**At 1440.** `.grid`, top-aligned: the text on `span-5` (h2; 24px; two or three sentences at 20px;
+**At 1440.** `.grid`, top-aligned: the text on `span-5` (h2; 24px; one or two sentences at 20px, 22 words at most;
 24px; up to three short facts as plain lines; 24px; one `.link`) and
 `.frame.frame--split.span-6.start-7` (5:4, square on a phone) holding a `.stage.stage--fade-br`. The
 main piece is cut by the bottom, never floating with ground on all four sides:
@@ -395,12 +395,12 @@ session", "Move an appointment", "Pay by card", "Follow exercises".
 
 ## chapter
 
-**Job and use.** One feature area in depth: a paragraph, a link, a wide frame of the product doing
+**Job and use.** One feature area in depth: a lead, a link, a wide frame of the product doing
 it, four feature names. Two to four in a row for a platform: a chapter series is the one place
 where neighbours share a layout.
 
-**At 1440.** `.grid`, top-aligned: the h2 on `span-5`, and on `span-6 start-7` a grey paragraph
-(about 25 words) with a `.link`. 64px below, `.frame.frame--hero` with a `.stage` (16:7): the area's
+**At 1440.** `.grid`, top-aligned: the h2 on `span-5`, and on `span-6 start-7` a grey lead
+(22 words at most) with a `.link`. 64px below, `.frame.frame--hero` with a `.stage` (16:7): the area's
 main screen (`window`, `code`, `doc` or `files`) `.at-rise.to-edge` 64px down and the one action
 (`cursor`, `notify`, `stat`, `search`) `.at-over` its right edge. 48px below, four `div.span-3`: a
 feature name and one grey line.
@@ -437,7 +437,7 @@ and its detail ("Retry settle jobs · +4 −3"), the status chip the product's o
 the open item (24 or more for a diff) that both panes run past the frame's bottom: the frame cuts
 them under its fade, never an empty strip of pane under the last row.
 
-**At 1440.** `.grid`, top-aligned: the h2 on `span-5`, a grey paragraph (about 25 words) with one
+**At 1440.** `.grid`, top-aligned: the h2 on `span-5`, a grey lead (22 words at most) with one
 `.link` on `span-6 start-7`. 48px below, the frame across the wrap, 560px tall (640 on a tablet,
 480 on a phone: the panes run past its foot and it cuts them):
 
