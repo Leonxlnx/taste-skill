@@ -51,6 +51,10 @@
     copy-heading-echo   WARN: two headings (h1, h2) share three content words or more.
     copy-heading-words  WARN: an h1 or h2 over 8 words; FAIL over 11 (the page's and the draft's; the gate's
                         heading-lines measures its rendered lines in the browser).
+    copy-budget         FAIL (copy.md only): the draft over its word budgets: a section 60 running words, a paragraph
+                        40, a lead 22, the hero 32 (headline, lead and terms), the page 650 (800 for software, tech and
+                        gaming); buttons, labels, form messages, FAQ answers and the footer are not counted. The page
+                        itself is measured in the browser (too-much-text).
   [NEED: ...] in a .md draft is INFO (copy-need: list it under "Client must supply"); on a page it is residue.
   Exit 0 no FAIL, 1 a FAIL in any file, 2 usage or an unreadable file.
 */
@@ -1114,15 +1118,75 @@ function lintRead(R, isHtml) {
   }
 
   // ---- the owner's rules (references/copy.md, The budgets): an h1 or h2 of 8 words at most (WARN over 8, FAIL over 11),
+  // and in the draft (.taste-skill/copy.md) the word budgets the gate measures on the page (too-much-text)
   for (const h of R.headings.filter((x) => !x.footer && !x.item && x.level <= 2 && wc(x.text) > 8)) {
     const n = wc(h.text);
     add(n > 11 ? 'FAIL' : 'WARN', 'copy-heading-words', [h.text], `the h${h.level} "${clip(h.text, 70)}" has ${n} words (8 at most${n > 11 ? ', over 11 fails' : ''})`,
       'cut it to 8 words or fewer: the heading names the thing and the lead under it carries the rest; it must sit on two lines at 1440, 1024 and 768 (heading-lines)');
   }
+  if (!isHtml && /^copy\.md$/i.test(path.basename(R.file || ''))) for (const [sev, hits, msg, fix] of draftBudgets(R.raw, R.file)) add(sev, 'copy-budget', hits, msg, fix);
 
   const order = { FAIL: 0, WARN: 1, INFO: 2 };
   out.sort((a, b) => order[a.sev] - order[b.sev]);
   return { words, headings: hText, findings: out, asks };
+}
+
+// ---------------------------------------------------------------- the draft's word budgets
+// The draft under ## Draft, read part by part (H1:, Lead:, Body: ...; a draft written with # headings reads its
+// paragraphs as body and the first one under a heading as its lead). The hero is the H1 and what follows it up to the
+// first H2; every H2 opens a section. Running words are the lead, body, line, text, card and quote parts: headings,
+// buttons, labels, the form's messages, FAQ answers (Q:, A:), the footer and the meta lines are not. Budgets: a section
+// 60, a paragraph 40, a lead 22, the hero 32 (its headline, lead and terms), the page 650 (800 for software, tech and
+// gaming, as --kind or the plan.json beside the notes names the kind). Each over budget is a FAIL.
+const RUNNING = /^(lead|sub-?line|body|line|text|card|quote)$/i;
+function draftBudgets(raw, file) {
+  let kind = KIND;
+  if (!kind) try { kind = String(JSON.parse(fs.readFileSync(path.join(path.dirname(file), 'plan.json'), 'utf8')).kind || ''); } catch { /* no plan */ }
+  const cap = /^(software|tech|gaming)$/.test(kind) ? 800 : 650;
+  let src = tidy(raw).split(/\r?\n/);
+  const d = src.findIndex((l) => DRAFT_START.test(l.trim()));
+  if (d < 0) return [];
+  src = src.slice(d + 1);
+  const e = src.findIndex((l) => DRAFT_END.test(l.trim()));
+  if (e >= 0) src = src.slice(0, e);
+  const parted = src.some((l) => /^([-*]\s+)?h1\s*:/i.test(l.trim()));
+  const parts = []; let fence = false, foot = false, sinceHead = 9;
+  for (const l0 of src) {
+    const l = l0.trim();
+    if (/^(```|~~~)/.test(l)) { fence = !fence; continue; }
+    if (fence || !l || CARD.test(l.replace(/^[-*]\s+/, ''))) continue;
+    const md = l.match(/^(#{1,6})\s+(.*)$/);
+    if (md) {
+      foot = /^(the\s+)?footer\b/i.test(md[2]);
+      if (!parted && !DRAFT_LABEL.test(md[2])) { parts.push({ kind: 'h' + Math.min(md[1].length, 4), text: md[2] }); sinceHead = 0; }
+      continue;
+    }
+    if (foot) continue;
+    const p = l.replace(/^[-*]\s+/, '').match(PART);
+    if (p) parts.push({ kind: p[1].toLowerCase().replace('-', ''), text: p[2].trim() });
+    else if (!parted) { parts.push({ kind: sinceHead === 0 ? 'lead' : 'body', text: l.replace(/^[-*]\s+/, '') }); sinceHead++; }
+  }
+  const out = [], secs = []; let cur = null;
+  for (const p of parts) {
+    if (p.kind === 'h1' || p.kind === 'h2') { cur = { head: p.text, hero: p.kind === 'h1', words: 0, heroWords: p.kind === 'h1' ? wc(p.text) : 0, longest: null }; secs.push(cur); continue; }
+    if (p.kind === 'footer' || !cur) continue;
+    const n = wc(p.text);
+    if (cur.hero && (RUNNING.test(p.kind) || p.kind === 'terms')) cur.heroWords += n;
+    if (!RUNNING.test(p.kind)) continue;
+    cur.words += n;
+    if (!cur.longest || n > cur.longest.n) cur.longest = { n, text: p.text };
+    if (/^(lead|subline)$/.test(p.kind) && n > 22) out.push(['FAIL', [p.text], `a lead of ${n} words under "${clip(cur.head, 50)}" (22 at most)`, 'one sentence that adds what the heading leaves out']);
+    else if (n > 40) out.push(['FAIL', [p.text], `a paragraph of ${n} words under "${clip(cur.head, 50)}" (40 at most)`, 'cut it to two short sentences, or set what is a list as a list']);
+  }
+  const first = (s) => (s.longest ? `cut "${clip(s.longest.text, 50)}" (${s.longest.n} words) first` : 'cut its longest paragraph first');
+  for (const s of secs) {
+    if (s.hero && s.heroWords > 32) out.push(['FAIL', [s.head], `the hero "${clip(s.head, 50)}" holds ${s.heroWords} words (headline, lead and terms: 32 at most)`, first(s)]);
+    else if (!s.hero && s.words > 60) out.push(['FAIL', [s.head], `the section "${clip(s.head, 50)}" holds ${s.words} running words (60 a section at most)`, first(s)]);
+  }
+  const total = secs.reduce((a, s) => a + s.words, 0);
+  if (total > cap) out.push(['FAIL', [String(total)], `the draft holds ${total} running words (${cap} at most on a ${cap === 800 ? 'software' : 'place, product or service'} page)`,
+    `cut the longest sections first: ${[...secs].sort((a, b) => b.words - a.words).slice(0, 2).map((s) => `"${clip(s.head, 40)}" (${s.words})`).join(', ')}`]);
+  return out;
 }
 
 // ---------------------------------------------------------------- across files
