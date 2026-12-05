@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-asymmetric-two-portrait-lookbook</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-asymmetric-two-portrait-lookbook: two bare portraits split 40/60 with a wide gap, one black and white, one in
+   colour; the large one is taller than the screen and drifts slower than the page (data-scroll="parallax"), the small
+   one is drawn open (data-reveal="clip") with a short paragraph under it. Mirror the sides on the next one. */
+[data-pattern="sec-asymmetric-two-portrait-lookbook"] {
+  /* a picture fills its box whatever its own size, so boxes in one row stay equal */
+  & :is(figure, .media, .tile, [data-step-media]):not([data-scroll="parallax"]):has(> img) { position: relative; min-height: 0; }
+  & :is(figure, .media, .tile, [data-step-media]):not([data-scroll="parallax"]) > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  & .look { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: clamp(48px, 11vw, 168px); align-items: start; }
+  & .small { aspect-ratio: 3 / 4; min-height: 0; }
+  & .small img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); }
+  & .text { margin-top: 72px; max-width: 30ch; }
+  & .text h2 { font-size: clamp(32px, 3.6vw, 56px); }
+  & .text p { margin-top: var(--s-5); color: var(--muted); font-size: var(--t-lead); }
+  & .large { aspect-ratio: 3 / 4; min-height: min(calc(var(--vh100, 100svh) * 1.1), 1000px); --depth: 200px; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-asymmetric-two-portrait-lookbook"] {
+    & .look { grid-template-columns: 1fr; gap: 48px; }
+    & .small { width: 72%; }
+    & .text { margin-top: 32px; }
+    & .large { min-height: 0; --depth: 80px; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-asymmetric-two-portrait-lookbook" class="brand-product ground-base">
+  <div class="wrap"><div class="look">
+    <div>
+      <figure class="small" data-reveal="clip"><img src="../layout/img/photo-beans-hand.jpg" alt="A hand reaching for a heap of roasted coffee beans on a white table" loading="lazy"></figure>
+      <div class="text"><h2 data-reveal="lines">The house roast</h2><p data-reveal="up">Chocolate, dried cherry, a little smoke. Roasted on Tuesday, rested a week, gone by Saturday.</p></div>
+    </div>
+    <figure class="large" data-scroll="parallax"><img src="../layout/img/photo-c8.jpg" alt="Milk poured into a latte held in one hand, warm light behind" loading="lazy"></figure>
+  </div></div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

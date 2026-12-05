@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-centred-display-cta-docking-pill</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-centred-display-cta-docking-pill: the close on a black band. A centred two-line display headline rises line by
+   line, an outlined pill sits under it and fills from the left under the pointer, one small line under that. */
+[data-pattern="sec-centred-display-cta-docking-pill"] {
+  text-align: center;
+  & h2 { font-size: calc(var(--t-h2) * 1.28); line-height: .94; max-width: 20ch; margin-inline: auto; }
+  & .pill { position: relative; display: inline-grid; place-items: center; margin-top: 88px; height: 64px; padding: 0 40px; border-radius: 999px; border: 1.5px solid var(--accent); color: var(--accent); font-weight: 600; font-size: 18px; overflow: clip; isolation: isolate; transition: color 500ms var(--m-out-ease); }
+  & .pill::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; transition: transform 600ms var(--m-out-ease); }
+  & .pill:hover { color: var(--accent-ink); }
+  & .pill:hover::before { transform: scaleX(1); }
+  & .small { margin-top: var(--s-6); color: var(--muted); }
+}
+@media (prefers-reduced-motion: reduce) { [data-pattern="sec-centred-display-cta-docking-pill"] .pill::before { transition: none; } }
+@media (max-width: 639px) { [data-pattern="sec-centred-display-cta-docking-pill"] .pill { margin-top: 56px; } }
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-centred-display-cta-docking-pill" class="brand-game ground-base">
+  <div class="wrap">
+    <h2 data-reveal="lines">Your first fleet is waiting in orbit</h2>
+    <div data-reveal="stagger"><a class="pill" href="#wishlist">Add to your wishlist</a><p class="small">PC and Mac, out 14 May</p></div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

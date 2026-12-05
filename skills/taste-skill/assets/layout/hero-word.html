@@ -37,6 +37,8 @@
 .offer__sum { font-weight: 500; color: #16181a; }
 .price-rows + .btn-row { margin-top: var(--s-6); }
 @media (max-width: 1023px) { .quote-card { margin-top: var(--s-7); } }
+/* the larger section air (104 on a tablet) would leave the next heading on the fold: the hero reaches to 100px above it */
+@media (min-width: 640px) and (max-width: 1023px) { main > .hero--word { min-height: calc(var(--vh100, 100svh) - 100px); } }
 </style>
 <script src="../backgrounds/backgrounds.js"></script>
 </head>

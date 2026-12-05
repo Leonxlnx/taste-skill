@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit sections: every finished, moving section in one page</title>
+<!-- The gallery of assets/sections: it reads manifest.json and mounts every section file live, one after another, with
+     its id above it, then starts the one motion runtime. Open it over http (a module script and fetch do not run from
+     file://), for example: node <skill>/scripts/shoot.mjs --url <skill>/assets/sections/index.html ... -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+</head>
+<body>
+<header class="gallery-head">
+  <h1>Kit sections</h1>
+  <p>Each section below is one file in assets/sections, named by its pattern id, with its demo brand. Scroll slowly: every one moves through the runtime in assets/motion.</p>
+</header>
+<main id="sections"></main>
+<footer class="gallery-credits" id="credits"></footer>
+<script type="module">
+const main = document.getElementById('sections');
+const list = await (await fetch('manifest.json')).json();
+const parser = new DOMParser();
+for (const item of list) {
+  const file = item.file.split('/').pop();
+  try {
+    const doc = parser.parseFromString(await (await fetch(file)).text(), 'text/html');
+    const style = doc.querySelector('style[data-section]');
+    const section = doc.querySelector(`section[data-pattern="${item.id}"]`);
+    if (!section) continue;
+    if (style) document.head.append(document.adoptNode(style));
+    const bar = document.createElement('div');
+    bar.className = 'gallery-id';
+    const name = document.createElement('span'), link = document.createElement('a');
+    name.textContent = `${item.id} · ${item.kinds.join(', ')}`;
+    link.href = file; link.textContent = 'open alone';
+    bar.append(name, link);
+    main.append(bar, document.adoptNode(section));
+  } catch (e) { console.warn('gallery: ' + file, e); }
+}
+try {
+  const credits = await (await fetch('credits.json')).json();
+  document.getElementById('credits').textContent = 'Photographs: ' + credits.photos.map(c => `${c.by} (${c.source}, ${c.licence})`).filter((v, i, a) => a.indexOf(v) === i).join('; ') + '.';
+} catch { /* no credits file */ }
+await import('../motion/motion.js');
+</script>
+</body>
+</html>

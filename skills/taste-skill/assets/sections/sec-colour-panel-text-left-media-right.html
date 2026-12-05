@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-colour-panel-text-left-media-right</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-colour-panel-text-left-media-right: one wide panel in the brand colour, the words on the left centred in its
+   height, a large photograph inset at the right. The words rise in order; the photograph is drawn open
+   (data-reveal="clip") and drifts a little inside its frame (data-scroll="parallax"). */
+main > section[data-pattern="sec-colour-panel-text-left-media-right"] { padding-block: 112px; }
+[data-pattern="sec-colour-panel-text-left-media-right"] {
+  & .panel { width: min(100% - 48px, 1392px); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 64px; align-items: center;
+             padding: 96px 56px 96px 80px; border-radius: var(--r-sm); background: var(--p-accent); color: var(--p-accent-ink); --bg: var(--p-accent); }
+  & .text { display: grid; gap: var(--s-5); justify-items: start; }
+  & .text h2 { color: inherit; max-width: 15ch; }
+  & .text p { color: inherit; font-size: var(--t-lead); max-width: 26ch; opacity: .86; }
+  & .text .btn { margin-top: var(--s-5); background: var(--p-accent-ink); color: var(--p-accent); }
+  & .media { aspect-ratio: 892 / 560; min-height: 0; border-radius: 4px; --depth: 80px; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-colour-panel-text-left-media-right"] .panel { grid-template-columns: 1fr; padding: 56px 40px; gap: 48px; }
+}
+@media (max-width: 639px) {
+  main > section[data-pattern="sec-colour-panel-text-left-media-right"] { padding-block: 80px; }
+  [data-pattern="sec-colour-panel-text-left-media-right"] {
+    & .panel { width: calc(100% - 24px); padding: 40px 24px 24px; gap: 40px; }
+    & .media { aspect-ratio: 4 / 3; --depth: 48px; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-colour-panel-text-left-media-right" class="brand-product ground-base">
+  <div class="panel">
+    <div class="text" data-reveal="stagger">
+      <h2>Forged the week you order</h2>
+      <p>Hooks, chains and hinges made to your length in our Bergen forge.</p>
+      <a class="btn" href="#order">Order to size</a>
+    </div>
+    <div data-reveal="clip"><div class="media" data-scroll="parallax"><img src="../photos/img/m117663639-1200.webp" alt="A worn chain wrapped on a seven-speed cassette, close up" loading="lazy"></div></div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

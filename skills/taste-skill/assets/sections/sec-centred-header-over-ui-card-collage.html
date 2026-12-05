@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-centred-header-over-ui-card-collage</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-centred-header-over-ui-card-collage: a centred header (headline, two lines, one outline button), then a collage
+   of one photograph and white cards from the product, overlapping and set to one side. The cards arrive one by one,
+   drift at their own depth as the page scrolls (data-scroll="scrub", --d per card) and grow a little under the pointer. */
+[data-pattern="sec-centred-header-over-ui-card-collage"] {
+  & .head { display: grid; justify-items: center; text-align: center; gap: var(--s-5); max-width: 760px; margin: 0 auto 112px; }
+  & .head p { color: var(--muted); font-size: var(--t-lead); max-width: 40ch; }
+  & .head .btn { margin-top: var(--s-4); }
+  & .collage { position: relative; height: 640px; --m-p: .5; }
+  & .collage > * { position: absolute; translate: 0 calc((var(--m-p) - .5) * var(--d, 0px)); }
+  & .photo { left: 6%; top: 0; width: 58%; height: 560px; border-radius: var(--r-lg); --d: -40px; }
+  & .photo img { width: 100%; height: 100%; object-fit: cover; }
+  & .ui { background: #fff; color: var(--ink); border-radius: var(--r-md); padding: 20px; font-size: 14px; box-shadow: 0 0 0 1px var(--line), 0 24px 48px -24px rgb(20 21 25 / .28); }
+  & .ui h4 { font-size: 14px; font-weight: 600; }
+  & .ui { transition: scale 500ms var(--m-out-ease); }
+  & .ui .muted { color: var(--muted); }
+  & .ui--search { left: 50%; top: 56px; width: 360px; --d: 80px; }
+  & .search { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: var(--r-sm); background: var(--surface); }
+  & .search svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+  & .hit { display: flex; justify-content: space-between; padding: 10px 4px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  & .hit:last-child { border: 0; }
+  & .ui--dialog { left: 62%; top: 330px; width: 340px; display: grid; gap: 12px; --d: 150px; }
+  & .ui--dialog .row { display: flex; gap: 8px; }
+  & .ui--dialog .btn { height: 36px; padding: 0 14px; font-size: 13px; }
+  & .ui--file { left: 0; top: 440px; width: 260px; display: flex; align-items: center; gap: 12px; --d: 110px; }
+  & .file { width: 36px; height: 44px; border-radius: 6px; background: color-mix(in oklab, var(--accent) 14%, #fff); display: grid; place-items: center; color: var(--accent); font-size: 11px; font-weight: 600; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  [data-pattern="sec-centred-header-over-ui-card-collage"] .ui:hover { scale: 1.03; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-centred-header-over-ui-card-collage"] {
+    & .collage { height: auto; display: grid; gap: 16px; }
+    & .collage > * { position: relative; left: auto; top: auto; width: auto; translate: none; }
+    & .photo { height: 360px; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-centred-header-over-ui-card-collage" class="brand-sw ground-base">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">Every receipt finds its line</h2>
+      <p data-reveal="up">Forward it, photograph it or let the card feed send it. Ledgerline reads it and files it.</p>
+      <a class="btn btn--secondary" href="#receipts" data-reveal="up">How receipts work</a>
+    </div>
+    <div class="collage" data-scroll="scrub" data-reveal="stagger">
+      <figure class="photo"><img src="../layout/img/photo-c823.jpg" alt="Sheets of pale card scattered at angles on a table, seen from above" loading="lazy"></figure>
+      <div class="ui ui--search"><div class="search"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>Kestrel</div>
+        <div class="hit"><span>INV-2101 Kestrel Print</span><span>&euro;1,206.40</span></div><div class="hit"><span>INV-2044 Kestrel Print</span><span>&euro;880.00</span></div></div>
+      <div class="ui ui--dialog"><h4>Approve 3 receipts?</h4><p class="muted">Travel, March. All within policy.</p><div class="row"><span class="btn btn--primary">Approve</span><span class="btn btn--secondary">Review</span></div></div>
+      <div class="ui ui--file"><span class="file">PDF</span><div><h4>Taxi, 14 March</h4><span class="muted">&euro;38.50 &middot; matched</span></div></div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

@@ -25,6 +25,8 @@
 }
 .hero--statement .pill { margin-bottom: var(--s-6); }
 @media (min-width: 1024px) and (max-width: 1199px) { #funds.section { padding-top: var(--s-7); } }
+/* the larger section air (128) would leave the next heading on the fold: the hero reaches to 120px above it */
+@media (min-width: 1200px) { main > .hero--statement { min-height: calc(var(--vh100, 100svh) - 120px); } }
 .funds { position: relative; overflow: hidden; border-radius: var(--r-lg); height: min(512px, var(--ly-fit)); display: grid; place-items: center;
   background: radial-gradient(70% 70% at 30% 20%, color-mix(in oklab, var(--ground-surface) 80%, white), transparent 70%), var(--ground-bg); }
 .funds .d-card { width: min(420px, calc(100% - 48px)); padding: 20px 22px; }
@@ -76,9 +78,9 @@
 
   <section class="section" id="funds" aria-labelledby="funds-h">
     <div class="wrap grid grid--middle">
-      <div class="span-5">
+      <div class="span-6">
         <div class="section-head">
-          <h2 id="funds-h">Every fund on one page.</h2>
+          <h2 id="funds-h">One page per fund.</h2>
           <p class="lead">What came in, what was spent and what is left, by grant.</p>
           <p>Restricted money stays restricted: Fundbook keeps each grant's spending apart from the day it lands to the day you report it.</p>
         </div>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-sticky-notched-media-beside-text-steps</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-sticky-notched-media-beside-text-steps: a product tour. Short steps scroll on the left; on a desktop with motion
+   one sticky product window on the right changes to each step's view as the step crosses the middle of the screen, and
+   a marker on the window's edge walks down with it. Phones and still shots show each step above its own view. */
+[data-pattern="sec-sticky-notched-media-beside-text-steps"] {
+  & .head { max-width: 760px; margin-bottom: var(--head-gap); }
+  & .head p { margin-top: var(--s-5); color: var(--muted); font-size: var(--t-lead); max-width: 34ch; }
+  & .tour__list { display: grid; gap: 96px; counter-reset: step; }
+  & [data-step] { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 96px; align-items: center; }
+  & [data-step] h3 { font-size: clamp(24px, 2.4vw, 34px); line-height: 1.15; letter-spacing: -.02em; font-weight: 500; }
+  & [data-step] p { margin-top: var(--s-4); color: var(--muted); font-size: var(--t-lead); max-width: 28ch; }
+  & .view { position: relative; aspect-ratio: 4 / 3; min-height: 0; border-radius: var(--r-lg); background: var(--surface); padding: 48px 56px; display: grid; align-content: center; overflow: clip; font-size: 15px; }
+  & .panel { background: var(--bg); border-radius: var(--r-md); padding: 28px; display: grid; gap: 14px; box-shadow: 0 1px 0 var(--line), 0 24px 48px -32px rgb(20 21 25 / .3); }
+  & .panel h4 { font-size: 15px; font-weight: 600; display: flex; justify-content: space-between; }
+  & .panel h4 small { font-weight: 400; color: var(--muted); font-size: 13px; }
+  & .row { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  & .row span:first-child { color: var(--muted); }
+  & .tag { padding: 2px 10px; border-radius: 99px; background: color-mix(in oklab, var(--accent) 12%, var(--bg)); color: var(--accent); font-size: 13px; }
+  & .link { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: center; }
+  & .link > div { background: var(--surface); border-radius: var(--r-sm); padding: 12px 14px; display: grid; gap: 2px; }
+  & .link b { font-weight: 600; }
+  & .link i { width: 32px; height: 2px; background: var(--accent); }
+  & .bar { height: 8px; border-radius: 8px; background: linear-gradient(90deg, var(--accent) 0 var(--w), color-mix(in oklab, var(--ink) 8%, var(--bg)) var(--w)); }
+  & .check { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+  & .check::before { content: ""; width: 18px; height: 18px; border-radius: 6px; background: var(--accent); flex: none; }
+  & .check.is-open::before { background: none; box-shadow: inset 0 0 0 1.5px var(--line-strong); }
+  & .check em { margin-left: auto; font-style: normal; color: var(--muted); }
+
+  /* the live tour: steps left, one sticky window right; the marker on its edge follows --m-step */
+  & .tour.m-steps-on { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 96px; }
+  & .tour.m-steps-on .tour__list { gap: 0; padding-block: 18vh 30vh; }
+  & .tour.m-steps-on [data-step] { grid-template-columns: 1fr; min-height: 62vh; align-content: center; }
+  & .tour [data-stage] { position: sticky; top: calc(50vh - 260px); align-self: start; }
+  & .tour [data-stage]::before {
+    content: ""; position: absolute; left: -24px; top: 0; width: 2px; height: 25%; border-radius: 2px; background: var(--accent);
+    translate: 0 calc(var(--m-step, 0) * 100%); transition: translate 700ms var(--m-out-ease); z-index: 1;
+  }
+  & .tour [data-stage]::after { content: ""; position: absolute; left: -24px; top: 0; bottom: 0; width: 2px; background: var(--line); }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-sticky-notched-media-beside-text-steps"] {
+    & [data-step] { grid-template-columns: 1fr; gap: var(--s-6); }
+    & .tour__list { gap: 72px; }
+    & .view { padding: 20px; aspect-ratio: 5 / 4; }
+  }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-sticky-notched-media-beside-text-steps"] {
+    & .view { aspect-ratio: auto; padding: 16px; }
+    & .link { grid-template-columns: 1fr; }
+    & .link i { width: 2px; height: 16px; justify-self: center; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-sticky-notched-media-beside-text-steps" class="brand-sw ground-base">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">Four quiet steps from bank line to sign-off</h2>
+    </div>
+    <div class="tour" data-scroll="steps">
+      <ol class="tour__list">
+        <li data-step><div><h3>Bank lines arrive every hour</h3><p>Each account syncs on its own, with no files to upload.</p></div>
+          <div data-step-media><div class="view" role="img" aria-label="A feed of bank lines synced in the last hour"><div class="panel"><h4>Bank lines <small>synced 09:00</small></h4>
+            <div class="row"><span>Nordbank 4471</span><span>&euro;12,480.00</span></div><div class="row"><span>Nordbank 4472</span><span>&euro;1,206.40</span></div><div class="row"><span>Card 0912</span><span>&euro;318.90</span></div><div class="row"><span>Nordbank 4475</span><span>&euro;7,940.00</span></div></div></div></div></li>
+        <li data-step><div><h3>Matches suggest themselves</h3><p>Amount, date and reference meet their invoice; you confirm.</p></div>
+          <div data-step-media><div class="view" role="img" aria-label="A bank line linked to its invoice, 98% sure"><div class="panel"><h4>Suggested match <small>98% sure</small></h4>
+            <div class="link"><div><span>Bank line</span><b>&euro;12,480.00</b></div><i></i><div><span>INV-2093</span><b>Harbour Freight</b></div></div><div class="row"><span>Reference</span><span class="tag">Same</span></div><div class="row"><span>Date</span><span>2 days apart</span></div></div></div></div></li>
+        <li data-step><div><h3>Accruals post on the last day</h3><p>Open costs book themselves and reverse on the first.</p></div>
+          <div data-step-media><div class="view" role="img" aria-label="Accruals booked for March, with their share of the budget"><div class="panel"><h4>March accruals <small>3 posted</small></h4>
+            <div class="row"><span>Freight</span><span>&euro;4,200</span></div><div class="bar" style="--w:72%"></div><div class="row"><span>Legal</span><span>&euro;1,850</span></div><div class="bar" style="--w:38%"></div><div class="row"><span>Hosting</span><span>&euro;960</span></div><div class="bar" style="--w:21%"></div></div></div></div></li>
+        <li data-step><div><h3>Sign-off sits in one place</h3><p>The controller sees what is open and who holds it.</p></div>
+          <div data-step-media><div class="view" role="img" aria-label="The sign-off list: three steps done, one open with the controller"><div class="panel"><h4>Sign-off <small>March</small></h4>
+            <div class="check">Bank reconciled <em>Ana</em></div><div class="check">Accruals checked <em>Jonas</em></div><div class="check">VAT prepared <em>Ana</em></div><div class="check is-open">Controller sign-off <em>Mira</em></div></div></div></div></li>
+      </ol>
+      <div data-stage></div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

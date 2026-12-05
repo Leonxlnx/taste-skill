@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-pinned-stacking-sheets-safe-area-frames</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-pinned-stacking-sheets-safe-area-frames: a process as large sheets; each sticks near the top while the next one
+   rises over it, and the one underneath steps back (data-scroll="stack"). Each sheet: a big title and a link on the
+   left, one photograph on the right, the grounds alternating. */
+[data-pattern="sec-pinned-stacking-sheets-safe-area-frames"] {
+  /* a picture fills its box whatever its own size, so boxes in one row stay equal */
+  & :is(figure, .media, .tile, [data-step-media]):not([data-scroll="parallax"]):has(> img) { position: relative; min-height: 0; }
+  & :is(figure, .media, .tile, [data-step-media]):not([data-scroll="parallax"]) > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  & .head { display: flex; justify-content: space-between; align-items: end; gap: var(--s-6); margin-bottom: var(--head-gap); }
+  & .head p { color: var(--muted); font-size: var(--t-lead); max-width: 30ch; }
+  & .sheets { display: grid; gap: 48px; }
+  & .sheet { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; min-height: min(calc(var(--vh100, 100svh) * .74), 660px); padding: 48px; border-radius: var(--r-lg); background: var(--surface); }
+  & .sheet:nth-child(2) { background: color-mix(in oklab, var(--accent) 14%, var(--bg)); }
+  & .sheet:nth-child(3) { background: var(--p-inv-bg); color: var(--p-inv-ink); --muted: var(--p-inv-muted); }
+  & .sheet:nth-child(4) { background: color-mix(in oklab, var(--ink) 10%, var(--bg)); }
+  & .sheet__text { display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-6); }
+  & .sheet__n { font-size: var(--t-small); color: var(--muted); }
+  & .sheet h3 { font-size: clamp(40px, 5vw, 72px); line-height: 1; letter-spacing: -.04em; font-weight: 500; margin-top: var(--s-3); }
+  & .sheet p { color: var(--muted); font-size: var(--t-lead); max-width: 26ch; }
+  & .sheet figure { border-radius: var(--r-md); min-height: 320px; }
+  & .sheet img { width: 100%; height: 100%; object-fit: cover; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-pinned-stacking-sheets-safe-area-frames"] {
+    & .sheet { grid-template-columns: 1fr; gap: 32px; padding: 32px; min-height: 0; }
+    & .sheet figure { min-height: 0; aspect-ratio: 16 / 10; }
+  }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-pinned-stacking-sheets-safe-area-frames"] {
+    & .head { flex-direction: column; align-items: start; gap: var(--s-4); }
+    & .sheets { gap: 24px; }
+    & .sheet { padding: 24px; gap: 24px; }
+    & [data-stack-card] { top: calc(var(--nav) + var(--i, 0) * 10px) !important; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-pinned-stacking-sheets-safe-area-frames" class="brand-service ground-base">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">How a building comes together</h2>
+      <p data-reveal="up">Four stages, one team from the first visit to the keys.</p>
+    </div>
+    <ol class="sheets" data-scroll="stack">
+      <li class="sheet" data-stack-card><div class="sheet__text"><div><span class="sheet__n">Stage 1 of 4</span><h3>Walk the site</h3></div><p>We spend a day there before we draw a line.</p></div>
+        <figure class="m-zoom"><img src="../layout/img/photo-954.jpg" alt="A narrow opening in a white wall showing a white stair" loading="lazy"></figure></li>
+      <li class="sheet" data-stack-card><div class="sheet__text"><div><span class="sheet__n">Stage 2 of 4</span><h3>Sketch three ways</h3></div><p>Three plans side by side, priced, so the choice is yours.</p></div>
+        <figure class="m-zoom"><img src="../layout/img/photo-887.jpg" alt="A white housing block with repeating balconies" loading="lazy"></figure></li>
+      <li class="sheet" data-stack-card><div class="sheet__text"><div><span class="sheet__n">Stage 3 of 4</span><h3>Draw it to the bolt</h3></div><p>Drawings the builder can price without a single query.</p></div>
+        <figure class="m-zoom"><img src="../layout/img/photo-949.jpg" alt="A white spiral atrium under a glass dome, seen from below" loading="lazy"></figure></li>
+      <li class="sheet" data-stack-card><div class="sheet__text"><div><span class="sheet__n">Stage 4 of 4</span><h3>Stay on site</h3></div><p>We visit weekly until the last door is hung.</p></div>
+        <figure class="m-zoom"><img src="../layout/img/photo-1081.jpg" alt="A stepped white building corner against a pale sky" loading="lazy"></figure></li>
+    </ol>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

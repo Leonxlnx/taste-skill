@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-pinned-centred-statement-char-reveal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-pinned-centred-statement-char-reveal: one centred statement on its own screen. With motion the screen holds for
+   a little over one more screen of scroll while the words light up in reading order, from faint to full
+   (data-scroll="words" over the pinned range); without it the statement simply stands there, full strength. */
+[data-pattern="sec-pinned-centred-statement-char-reveal"] {
+  & .inner { display: grid; justify-items: center; text-align: center; gap: var(--s-6); }
+  & .label { color: var(--muted); font-size: var(--t-small); }
+  & .statement { font-family: var(--font-display); font-weight: 500; font-size: clamp(30px, 4.1vw, 60px); line-height: 1.12; letter-spacing: -.035em; max-width: 27ch; text-wrap: balance; }
+  & .who { color: var(--muted); }
+}
+html.m-live main > section[data-pattern="sec-pinned-centred-statement-char-reveal"] { padding-block: 0; }
+html.m-live [data-pattern="sec-pinned-centred-statement-char-reveal"] {
+  & .pin { height: calc(var(--vh100, 100svh) * 2.2); }
+  & .stage { position: sticky; top: 0; height: var(--vh100, 100svh); display: grid; align-content: center; }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-pinned-centred-statement-char-reveal" class="brand-service ground-base">
+  <div class="pin" data-scroll="words" data-range="contain">
+    <div class="stage"><div class="wrap inner">
+      <p class="label">What we hold to</p>
+      <p class="statement" data-words>We draw buildings that are cheap to heat, easy to mend and good to live in for a hundred years.</p>
+      <p class="who">Holm Arkitekter, since 1998</p>
+    </div></div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

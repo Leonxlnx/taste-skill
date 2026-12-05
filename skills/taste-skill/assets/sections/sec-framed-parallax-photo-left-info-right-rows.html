@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-framed-parallax-photo-left-info-right-rows</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-framed-parallax-photo-left-info-right-rows: case studies as rows. Each row: a wide frame left of centre whose
+   larger photograph drifts inside it with the scroll (data-scroll="parallax"), and on the right a title, two lines and
+   one figure on a chip. The whole row is the link; its picture grows a little under the pointer. */
+[data-pattern="sec-framed-parallax-photo-left-info-right-rows"] {
+  & h2 { margin-bottom: var(--head-gap); max-width: 14ch; }
+  & .cases { display: grid; gap: 112px; }
+  & .case { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--gutter) 96px; align-items: end; }
+  & .pic { aspect-ratio: 3 / 2; min-height: 0; border-radius: 2px; --depth: 140px; }
+  & .info { display: grid; gap: var(--s-4); padding-bottom: 8px; }
+  & .info small { color: var(--muted); font-size: var(--t-small); }
+  & .info h3 { font-family: var(--font-display); font-size: 40px; font-weight: 400; line-height: 1.05; letter-spacing: -.02em; }
+  & .info p { color: var(--muted); font-size: var(--t-lead); max-width: 26ch; }
+  & .stat { display: flex; align-items: center; gap: var(--s-4); margin-top: var(--s-4); }
+  & .stat b { font-weight: 500; font-size: 24px; padding: 6px 16px; border-radius: 999px; background: var(--surface); font-variant-numeric: tabular-nums; }
+  & .stat span { color: var(--muted); font-size: var(--t-small); max-width: 16ch; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-framed-parallax-photo-left-info-right-rows"] {
+    & .case { grid-template-columns: 1fr; gap: var(--s-6); }
+    & .cases { gap: 80px; }
+  }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-framed-parallax-photo-left-info-right-rows"] {
+    & .pic { --depth: 72px; aspect-ratio: 4 / 3; }
+    & .info h3 { font-size: 32px; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-framed-parallax-photo-left-info-right-rows" class="brand-studio ground-base">
+  <div class="wrap">
+    <h2 data-reveal="lines">Three projects, start to finish</h2>
+    <div class="cases">
+      <a class="case" href="#atrium" data-hover>
+        <div class="pic m-zoom" data-scroll="parallax"><img src="../layout/img/photo-949.jpg" alt="A white spiral atrium under a glass dome, seen from below" loading="lazy"></div>
+        <div class="info" data-reveal="stagger"><small>Library, Lund, 2024</small><h3>Lund Atrium</h3><p>A library rebuilt around one spiral stair and its daylight.</p><div class="stat"><b>+38%</b><span>visitors in the first year</span></div></div>
+      </a>
+      <a class="case" href="#block" data-hover>
+        <div class="pic m-zoom" data-scroll="parallax"><img src="../layout/img/photo-887.jpg" alt="A white housing block with rows of balconies" loading="lazy"></div>
+        <div class="info" data-reveal="stagger"><small>Housing, Malm&ouml;, 2022</small><h3>Kvarter 9</h3><p>Ninety homes, each with windows on two sides.</p><div class="stat"><b>90</b><span>homes, let in six weeks</span></div></div>
+      </a>
+      <a class="case" href="#yellow" data-hover>
+        <div class="pic m-zoom" data-scroll="parallax"><img src="../layout/img/photo-855.jpg" alt="A small figure walking past a huge yellow wall" loading="lazy"></div>
+        <div class="info" data-reveal="stagger"><small>Brand, Oslo, 2023</small><h3>Yellow Wall</h3><p>A name, a colour card and shopfronts for a paint maker.</p><div class="stat"><b>14</b><span>colours in the first range</span></div></div>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-quote-offset-dark-band</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-quote-offset-dark-band: a short dark band with one client's words set large from a third of the width, the
+   opening mark hanging in the margin, the name under it. The quote rises line by line (data-reveal="lines"). It can
+   come back between projects through the page. */
+main > section[data-pattern="sec-quote-offset-dark-band"] { padding-block: 112px 128px; }
+[data-pattern="sec-quote-offset-dark-band"] {
+  & blockquote { margin-left: calc(100% / 3); max-width: 820px; }
+  & blockquote p { position: relative; font-family: var(--font-display); font-weight: 400; font-size: clamp(26px, 2.8vw, 40px); line-height: 1.22; letter-spacing: -.025em; text-wrap: balance; }
+  & blockquote p::before { content: "\201C"; position: absolute; right: 100%; margin-right: .12em; }
+  & footer { margin-top: var(--s-5); color: var(--muted); font-size: var(--t-small); }
+}
+@media (max-width: 1023px) { [data-pattern="sec-quote-offset-dark-band"] blockquote { margin-left: 8%; } }
+@media (max-width: 639px) {
+  main > section[data-pattern="sec-quote-offset-dark-band"] { padding-block: 80px; }
+  [data-pattern="sec-quote-offset-dark-band"] blockquote { margin-left: 16px; }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-quote-offset-dark-band" class="brand-service ground-inverse">
+  <div class="wrap">
+    <blockquote>
+      <p data-reveal="lines">They asked what the children needed before what we wanted, and the school works because of it.</p>
+      <footer data-reveal="up">Kari Lund, head teacher, Lind School</footer>
+    </blockquote>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

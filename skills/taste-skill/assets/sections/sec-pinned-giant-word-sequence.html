@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-pinned-giant-word-sequence</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-pinned-giant-word-sequence: the game's four verbs, one giant word at a time. On a desktop with motion the screen
+   holds while each word rises out of its mask in the centre and gives way to the next (data-scroll="steps"); a small
+   line under it says what the verb means in play. Without motion the four words stand one under the other. */
+[data-pattern="sec-pinned-giant-word-sequence"] {
+  & .head { display: flex; justify-content: space-between; align-items: end; gap: var(--s-6); margin-bottom: var(--head-gap); }
+  & .head p { color: var(--muted); font-size: var(--t-lead); max-width: 26ch; }
+  & .verbs { display: grid; }
+  & [data-step] { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: var(--s-7); padding-block: 24px; border-top: 1px solid var(--line); }
+  & .w { font-family: var(--font-display); font-weight: 900; font-stretch: 62%; text-transform: uppercase; font-size: clamp(64px, 11vw, 176px); line-height: .86; letter-spacing: -.01em; }
+  & [data-step] p { color: var(--muted); font-size: var(--t-lead); max-width: 26ch; }
+  & [data-step] b { color: var(--accent); font-weight: 600; }
+  & [data-step-media] { display: none; }
+
+  & [data-scroll="steps"].m-steps-on { display: grid; }
+  & .m-steps-on > * { grid-area: 1 / 1; }
+  & .m-steps-on [data-step] { display: block; min-height: 80vh; border: 0; visibility: hidden; }
+  & .m-steps-on [data-step]:first-child { min-height: 100vh; }
+  & [data-stage] { position: sticky; top: 0; align-self: start; height: var(--vh100, 100svh); place-items: center; text-align: center; overflow: clip; }
+  & .m-view { display: grid; justify-items: center; gap: var(--s-6); scale: 1; }
+  & .m-view .w { font-size: clamp(120px, 17vw, 260px); }
+  & .m-view .mask { overflow: clip; padding-top: .04em; }
+  & .m-view .mask .w { display: block; translate: 0 104%; transition: translate 900ms var(--m-out-ease); }
+  & .m-view.is-active .mask .w { translate: 0 0; }
+  & .m-view p { color: var(--muted); font-size: var(--t-lead); }
+  & .hud { position: absolute; inset: auto var(--gut) 40px; display: flex; justify-content: space-between; color: var(--muted); font-size: var(--t-small); font-variant-numeric: tabular-nums; }
+  & .hud b { color: var(--accent); font-weight: 600; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-pinned-giant-word-sequence"] {
+    & .head { flex-direction: column; align-items: start; gap: var(--s-4); }
+    & [data-step] { grid-template-columns: 1fr; gap: 8px; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-pinned-giant-word-sequence" class="brand-game ground-base">
+  <div class="wrap">
+    <div class="head"><h2 data-reveal="lines">Four verbs, one galaxy</h2><p data-reveal="up">Every turn of Low Orbit is one of these.</p></div>
+  </div>
+  <div data-scroll="steps">
+    <div class="wrap verbs">
+      <div data-step><span class="w">Scout</span><p>Chart 400 systems by hand. <b>No fog lifts itself.</b></p><div data-step-media><div class="mask"><span class="w">Scout</span></div><p>Chart 400 systems by hand.</p></div></div>
+      <div data-step><span class="w">Settle</span><p>Pick a moon, then live with its weather.</p><div data-step-media><div class="mask"><span class="w">Settle</span></div><p>Pick a moon, then live with its weather.</p></div></div>
+      <div data-step><span class="w">Trade</span><p>Prices move with every ship you send.</p><div data-step-media><div class="mask"><span class="w">Trade</span></div><p>Prices move with every ship you send.</p></div></div>
+      <div data-step><span class="w">Hold</span><p>Keep what you built when the rivals come.</p><div data-step-media><div class="mask"><span class="w">Hold</span></div><p>Keep what you built when the rivals come.</p></div></div>
+    </div>
+    <div data-stage><div class="hud" aria-hidden="true"><span>Low Orbit <b>Season 3</b></span><span>Out 14 May</span></div></div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

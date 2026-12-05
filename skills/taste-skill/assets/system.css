@@ -5,11 +5,13 @@
   Do not add a second grid, spacing scale, type scale, radius scale, button or card style.
 */
 
-/* Section air in CSS pixels. The incoming section owns the adjustment on a shared ground. */
+/* Section air in CSS pixels (the contract: 128 top and bottom at 1440, compact 112, open 160, 80 at 390). Two
+   sections on one ground share their air: the incoming one pads to --same-distance (256, twice the padding) from the
+   last line above. */
 :root {
   --density: 1;
-  --air-side: 96px;
-  --same-distance: 144px;
+  --air-side: 128px;
+  --same-distance: 256px;
   --thin-side: 64px;
   --padt: calc(var(--air-side) * var(--density));
   --padb: calc(var(--air-side) * var(--density));
@@ -17,13 +19,14 @@
   --air-thin: calc(var(--thin-side) * var(--density));
 }
 @media (640px <= width < 1024px) {
-  :root { --air-side: 80px; --same-distance: 128px; --thin-side: 56px; }
+  :root { --air-side: 104px; --same-distance: 208px; --thin-side: 56px; }
 }
 @media (width < 640px) {
-  :root { --air-side: 72px; --same-distance: 120px; --thin-side: 48px; }
+  :root { --air-side: 80px; --same-distance: 160px; --thin-side: 48px; }
 }
-html[data-density="compact"] { --density: .85; }
-html[data-density="open"] { --density: 1.15; }
+html[data-density="compact"] { --density: .875; }
+html[data-density="open"] { --density: 1.25; }
+@media (width < 640px) { html[data-density] { --density: 1; } }
 
 /* ---------------------------------------------------------------- tokens */
 :root {
@@ -76,20 +79,20 @@ html[data-density="open"] { --density: 1.15; }
   --section: 40px;      /* only a .section outside main (the kit's demo pages); every main > section and
                            footer.closing take --padt and --padb */
   --section-band: 56px; /* the same for an older footer outside footer.closing */
-  --head-gap: 48px;     /* the one heading-to-content gap, 32 on a phone (layout.css reads it as --ly-head-gap) */
-  --card-pad: 16px;     /* card padding (cards.css sets its own for cards with a panel) */
-  --card-gap: 16px;     /* gap between cards */
+  --head-gap: 56px;     /* the one heading-to-content gap, 40 on a phone (layout.css reads it as --ly-head-gap) */
+  --card-pad: 24px;     /* card padding (cards.css sets its own for cards with a panel), 20 on a phone */
+  --card-gap: 24px;     /* gap between cards, 20 on a phone */
 
   /* type scale (the only sizes on the page) */
   --t-label: 13px;
   --t-small: 14px;
   --t-body: 16px;
-  --t-lead: 16px;
+  --t-lead: 18px;      /* 20 at 1024 and up: a lead is never the body size */
   --t-card: 18px;
   --t-h3: 18px;
-  /* straight lines from the phone size at 390 to the desktop size at 1440 (system.md's table) */
-  --t-h2: clamp(28px, calc(28px + (100vw - 390px) * 12 / 1050), 40px);
-  --t-h1: clamp(36px, calc(36px + (100vw - 390px) * 28 / 1050), 64px);
+  /* straight lines from the phone size at 390 to the desktop size at 1440 (the contract: h1 40 to 84, h2 32 to 56) */
+  --t-h2: clamp(28px, calc(32px + (100vw - 390px) * 24 / 1050), 56px);   /* under 390 (a 320 phone) it keeps falling */
+  --t-h1: clamp(34px, calc(40px + (100vw - 390px) * 44 / 1050), 84px);
   /* a big number stays a step under the h2 (VI-11): 38 at 1440, 28 at 390, so it never reads as a
      section heading; a stats row and a price set their own, smaller still */
   --t-stat: clamp(28px, .952vw + 24.29px, 38px);
@@ -127,22 +130,22 @@ html[data-radius] .panel { --p-r: var(--r-md); }
 
 /* Phone header, content gutters and heading gap. */
 @media (max-width: 639px) {
-  :root { --nav: 56px; --hero-clearance: 74px; --hgap: 40px; --hpadb: 24px; --gut: 24px; --gutter: 12px; --card-gap: 20px; --head-gap: 32px; }
+  :root { --nav: 56px; --hero-clearance: 74px; --hgap: 40px; --hpadb: 24px; --gut: 24px; --gutter: 12px; --card-gap: 20px; --card-pad: 20px; --head-gap: 40px; }
 }
 @media (min-width: 640px) {
   :root { --gut: 48px; --section: 48px; --section-band: 72px; --card-pad: 24px; }
 }
 @media (min-width: 1024px) {
   :root { --gut: 80px; --section: 56px; --section-band: 96px; --card-gap: 24px;
-          --t-lead: 18px; --t-card: 20px; --t-h3: 20px; }
+          --t-lead: 20px; --t-card: 20px; --t-h3: 20px; }
 }
-/* a place (VI-06, ST-96, PH-23): its own smaller type (h1 48/53 and 32/37, h2 40/50 and 28/35, titles
+/* a place (VI-06, ST-96, PH-23): its own type, a step under the default (h1 72 and 36, h2 44 and 30, titles
    and the sub-line 20 and 18), the Recipe 3 hero's gap under its photograph (40, 24 on a phone),
    square photographs and cards and 2px buttons, whatever data-radius and data-buttons say */
 :root[data-type="place"] {
   --hgap: 40px;
-  --t-h1: clamp(32px, 1.524vw + 26.06px, 48px);
-  --t-h2: clamp(28px, calc(28px + (100vw - 390px) * 12 / 1050), 40px);
+  --t-h1: clamp(36px, calc(36px + (100vw - 390px) * 36 / 1050), 72px);
+  --t-h2: clamp(30px, calc(30px + (100vw - 390px) * 14 / 1050), 44px);
   --t-h3: var(--t-card);
   --r-sm: 2px; --r-md: 0px; --r-lg: 0px; --r-btn: 2px;
 }
@@ -664,6 +667,8 @@ html[data-buttons="arrow"] { --btn-glyph: url("data:image/svg+xml,%3Csvg xmlns='
   display: flex; flex-direction: column; gap: var(--s-2); min-width: 0;
   background: none; border: 0; padding: 0;
 }
+/* a card's picture keeps its title 16px off (the gap and 8 more; ui/cards.css, whose cards have no gap, gives 16) */
+.card > :is(img, picture, figure, video, .media, .tile__media) + * { margin-top: var(--s-2); }
 .card:is(.card--boxed,.card--plan,.plan) {
   background: var(--card); border: 1px solid var(--line-strong); border-radius: var(--r-lg); padding: var(--card-pad);
 }
@@ -1259,7 +1264,7 @@ footer.closing > .wrap { display: grid; grid-auto-rows: auto; row-gap: var(--s-1
 /* the close's photograph: across the .wrap at 16:7 (beside the panel in close--split: as tall as the panel, 320px at least) */
 .closing__cta > .close__media { flex: none; aspect-ratio: 16 / 7; min-height: 240px; position: relative; overflow: clip; border-radius: var(--r-lg); background: var(--surface); }
 .close__media > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--pos, 50% 50%); }
-.closing__cta.close--type h2 { font-size: clamp(var(--t-h2), min(5.6vw, calc(var(--vh100, 100svh) * .08)), 120px); line-height: 1.02; max-width: 16ch; }
+.closing__cta.close--type h2 { font-size: clamp(var(--t-h2), min(5.6vw, calc(var(--vh100, 100svh) * .08)), 120px); line-height: 1.02; max-width: 20ch; }
 /* close--split: <div class="closing__cta close--split"><div class="close__panel"> h2, line, [dl.close__facts], button </div>
    <div class="close__media"><img ..></div></div> */
 .closing__cta.close--split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gutter); }
@@ -1347,7 +1352,7 @@ main > .photo-band--hero:first-child > .photo-band__text { padding-top: calc(var
 .photo-band > :is(img, video, picture) { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; max-width: none; object-fit: cover; }
 .photo-band > picture > img { width: 100%; height: 100%; object-fit: cover; }
 .photo-band__text { position: relative; display: grid; gap: var(--s-4); justify-items: start; color: var(--ink); }
-.photo-band__text > :is(h1, h2, p) { max-width: 18ch; }
+.photo-band__text > :is(h1, h2) { max-width: 24ch; }
 .photo-band__text > p { max-width: 44ch; font-size: var(--t-lead); }
 /* from 640: a solid box in the section's colours, 32px in from the photograph's lower-left corner;
    on a full-bleed band it starts on the page's left line */
