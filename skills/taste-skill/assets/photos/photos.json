@@ -16193,6 +16193,928 @@
     }
    ],
    "lqip": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAAAQBQCdASoYABEAPu1qq1EppaOiqAqpMB2JZQDA3BEaB4g9OLJ3kqy46vIR8Sbd4toAAP7edMCaRIkVUOFP5wBBsblxOlY3NSka5rkQihdnxzMWQEXHVZO5I+/x0gl7ZhswBGy/AvBkEAtEEAyUBSfkoW0WvFU/fqhyqyuorocRnE1nD5Xr1E7Az67ZP9MAAAA="
+  },
+  {
+   "id": "m61682773",
+   "source": "commons",
+   "alt": "White meeting room with dark chairs and a herringbone floor",
+   "subject": "room",
+   "motif": "meeting room",
+   "trades": [
+    "office"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "light",
+   "colours": [
+    "light grey",
+    "slate blue",
+    "off-white",
+    "white"
+   ],
+   "calm": "none",
+   "quality": 8,
+   "by": "Breather",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Bright_conference_room_(Unsplash).jpg",
+   "width": 7242,
+   "height": 4833,
+   "set": "stock-2026-12-office",
+   "lead": true,
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61682773-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61682773-1800.webp"
+    },
+    {
+     "w": 2400,
+     "file": "img/m61682773-2400.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAABQBACdASoYABAAPu1iqk2ppaQiMAgBMB2JYwCdACIj8Eq243LIJhqkJZOAAP7GAnLPo9/LZLz/uh6X6MC95n0D2omINcS232xzt0wQ3ojx/8L1tvIiLJnzkFeClQT3eajjYlDzByUzF53lvBU/weKitgidPHdW6VwAp+vGIAAAAA=="
+  },
+  {
+   "id": "m61681904",
+   "source": "commons",
+   "alt": "Meeting room with grey chairs, white walls and black window frames",
+   "subject": "room",
+   "motif": "grey chairs",
+   "trades": [
+    "office"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "light",
+   "colours": [
+    "brown",
+    "light grey",
+    "grey",
+    "white"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Breather",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Neat_conference_room_(Unsplash).jpg",
+   "width": 5616,
+   "height": 3744,
+   "set": "stock-2026-12-office",
+   "lead": true,
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61681904-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61681904-1800.webp"
+    },
+    {
+     "w": 2400,
+     "file": "img/m61681904-2400.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAACwAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JZQCw7BtpCqw6K/+iAAD+tvKYcZSY/swqW3oZnraWc16UQ1MtiygNYDCqumAHZBnP0d3GmsOmLn92t5aRwKW87xsHkbPLmo+3oV0A4IOBw+y+XSOhAPWBejpHDBXRXNR8i8RLCTAzLPq9CfVb56OQZSNwAA=="
+  },
+  {
+   "id": "m61682253",
+   "source": "commons",
+   "alt": "White meeting table and chairs before a whiteboard",
+   "subject": "room",
+   "motif": "whiteboard room",
+   "trades": [
+    "office"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "light",
+   "colours": [
+    "warm brown",
+    "light grey",
+    "white",
+    "tan"
+   ],
+   "calm": "top",
+   "quality": 7,
+   "by": "Breather",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:White_conference_room_(Unsplash).jpg",
+   "width": 5616,
+   "height": 3744,
+   "set": "stock-2026-12-office",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61682253-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61682253-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAwBACdASoYABAAPu1iqk4ppaQiMAgBMB2JQBdiP/wG007XzxHosN6KlgAA/dJuagXgI6fvMv4M/oENxXz3KSKR9G6y/BiOi5Mp7jkE1FofgZdt996DRXYsRwBFqxmqFay9Jg2N5Pg8v4nCIgA="
+  },
+  {
+   "id": "m61684729",
+   "source": "commons",
+   "alt": "Long tables and black chairs in a bright loft office",
+   "subject": "room",
+   "motif": "loft office",
+   "trades": [
+    "office"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "light",
+   "colours": [
+    "charcoal",
+    "off-white",
+    "white",
+    "light grey"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Breather",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Large_meeting_room_(Unsplash).jpg",
+   "width": 4920,
+   "height": 3280,
+   "set": "stock-2026-12-office",
+   "lead": true,
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61684729-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61684729-1800.webp"
+    },
+    {
+     "w": 2400,
+     "file": "img/m61684729-2400.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAwBACdASoYABAAPu1iqk2ppaQiMAgBMB2JZwDImB6WiOF7dPgH5itHD3gA/sQ/lfBkY4aFSmH6Z/jN5TdPbRSyemXDfV7T4MjlbaE9d2H0l6vNHk0azSYc8KRjVDkaeK42J/N5TfaKZztWGiHqsVWeFCsi8DQCZqKo2snCuO9//NXSUsAAAA=="
+  },
+  {
+   "id": "m62049879",
+   "source": "commons",
+   "alt": "White conference table with three small plants",
+   "subject": "room",
+   "motif": "three plants",
+   "trades": [
+    "office"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "light",
+   "colours": [
+    "light grey",
+    "off-white",
+    "grey"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Breather",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Succulents_in_conference_room_(Unsplash).jpg",
+   "width": 5616,
+   "height": 3744,
+   "set": "stock-2026-12-office",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m62049879-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m62049879-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADwAwCdASoYABAAPu1iqk2ppaQiMAgBMB2JZwC/OB6uAiQ3GcRrZ4MAAP6vngtU810sSum4F8ui108yl+A9I+plk8e6WlKsKBSu5cJ8S0Kn1kMBTzMbe5qcnmkvxrh+xNwnEt9xreNLrMcykTo+Z4Vdn8AAAA=="
+  },
+  {
+   "id": "m61682037",
+   "source": "commons",
+   "alt": "Office lounge with leather armchairs and a meeting table beyond",
+   "subject": "room",
+   "motif": "office lounge",
+   "trades": [
+    "office"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.48,
+   "tone": "light",
+   "colours": [
+    "brown",
+    "off-white",
+    "light grey",
+    "dusty pink"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Breather",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Leather_chairs_in_meeting_room_(Unsplash).jpg",
+   "width": 3558,
+   "height": 2400,
+   "set": "stock-2026-12-office",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61682037-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61682037-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAABwBACdASoYABAAPu1iqU2ppaQiMAgBMB2JQBbbP/wG0vQBOc2AenpZ926QOAD+38LTAtIv/9Y6hcg9YCRCze8HMAjv/9+wZSDVeArlzqAYbmfJlPX4nLG332NBDI2hv9hry/SVTNWdCEg8nwWEhDbaPfuUxN9PibzCbxXMyT2JonLPDEjhlrZvLVcE8YvrkGmrsAAA"
+  },
+  {
+   "id": "m61682215",
+   "source": "commons",
+   "alt": "Meeting room with a brick wall and steel chairs",
+   "subject": "room",
+   "motif": "brick meeting room",
+   "trades": [
+    "office"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.48,
+   "tone": "mid",
+   "colours": [
+    "brown",
+    "dark brown",
+    "light grey",
+    "grey"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Breather",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:1731_Berkeley_Avenue,_Los_Angeles,_California_(Unsplash).jpg",
+   "width": 3542,
+   "height": 2387,
+   "set": "stock-2026-12-office",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61682215-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61682215-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAADwAwCdASoYABAAPu1iqk4ppaQiMAgBMB2JaACdABogO3gub+GJHr9gAP7LclYHIb/SzLr2W/iHKKM+kjZF56PPNvNzgfLT87Me4CanXmXRUYwlXiJQZcEg+bf5cn4sCn3/bQV1cD4+51xmPGh8SIGGNddmH6U9lt5xZHJ7QWo0BFIaReV5JolL+jv0ki91dSFgAA=="
+  },
+  {
+   "id": "m61682208",
+   "source": "commons",
+   "alt": "Meeting table under tall factory windows",
+   "subject": "room",
+   "motif": "factory windows",
+   "trades": [
+    "office"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "light",
+   "colours": [
+    "light grey",
+    "off-white",
+    "white",
+    "grey"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Breather",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:120_E_8th_Street,_Los_Angeles,_California_(Unsplash).jpg",
+   "width": 3600,
+   "height": 2400,
+   "set": "stock-2026-12-office",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61682208-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61682208-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAQBACdASoYABAAPu1iqU2ppaQiMAgBMB2JZwAOcAP/xRAhlEfyUyDkwAD+36evoT2imhDu6cGnaXAdS/SQgT3SA5vnd0lRgM8zDl7gmvYvACoTTsI1yOT1beoYnjrQiD7HPVGHxRs7zrafFl1t/CyxPasrHm/34pkLRRhmYpn6O8w46awoAA=="
+  },
+  {
+   "id": "m61739578",
+   "source": "commons",
+   "alt": "White desk with a lamp, a laptop and papers against a bright wall",
+   "subject": "desk",
+   "motif": "desk lamp",
+   "trades": [
+    "office",
+    "studio"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "light",
+   "colours": [
+    "white",
+    "off-white",
+    "grey"
+   ],
+   "calm": "top",
+   "quality": 7,
+   "by": "freddie marriage fredmarriage",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Laptop_on_desk_book_stacks_(Unsplash).jpg",
+   "width": 5184,
+   "height": 3456,
+   "set": "stock-2026-12-office",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61739578-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61739578-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAACwAwCdASoYABAAPu1kq04ppaQiMAgBMB2JZwAAW+lqdeWZxPFLgAD+6HAVBLlmpIqrEiKFLOWdde9aWHEGbqWBh8LsRzA25PwHLFT82e2rxnMFeHwnvtU6K3YeQAAA"
+  },
+  {
+   "id": "m58856472",
+   "source": "commons",
+   "alt": "Small white desk and chair against a white wall",
+   "subject": "desk",
+   "motif": "small desk",
+   "trades": [
+    "office",
+    "studio"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "light",
+   "colours": [
+    "white",
+    "light grey"
+   ],
+   "calm": "top",
+   "quality": 7,
+   "by": "Bench Accounting",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Bench_Accounting_2015-12-04_(Unsplash).jpg",
+   "width": 3500,
+   "height": 2333,
+   "set": "stock-2026-12-office",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m58856472-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m58856472-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAACQAwCdASoYABAAPu1iqk2ppaQiMAgBMB2JaQAAW+s7uQkGq6IAAP7vscd34mtKEAxRO1igAAA="
+  },
+  {
+   "id": "m61681597",
+   "source": "commons",
+   "alt": "Spiral notebook and pen on a white desk",
+   "subject": "desk",
+   "motif": "notebook",
+   "trades": [
+    "office",
+    "books"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "light",
+   "colours": [
+    "light grey",
+    "grey",
+    "off-white",
+    "white"
+   ],
+   "calm": "left",
+   "quality": 7,
+   "by": "Oli Dale",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Ruler_and_laptop_on_a_desk_(Unsplash).jpg",
+   "width": 5472,
+   "height": 3648,
+   "set": "stock-2026-12-office",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61681597-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61681597-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAABwAwCdASoYABAAPu1iqU2ppaQiMAgBMB2JZQC7ABii5h3o+TAA/teO1Wx5TEvt2JIuc29XxUv7iZEPYecVBLoWpM3vG36KvsPMvY6MoLt9nq/U2itLRwx9+QyngCn+58uJLHYehuKXmGboUQAAAA=="
+  },
+  {
+   "id": "m62282733",
+   "source": "commons",
+   "alt": "Rows of coloured containers and a straddle carrier from above",
+   "subject": "port",
+   "motif": "aerial containers",
+   "trades": [
+    "logistics"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "charcoal",
+    "brown",
+    "copper",
+    "slate blue"
+   ],
+   "calm": "none",
+   "quality": 8,
+   "by": "chuttersnap chuttersnap",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Container_terminal_from_above_(Unsplash).jpg",
+   "width": 3936,
+   "height": 2624,
+   "set": "stock-2026-12-port",
+   "lead": true,
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m62282733-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m62282733-1800.webp"
+    },
+    {
+     "w": 2400,
+     "file": "img/m62282733-2400.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAADQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZgCdIIpJtjeBcGLVRYYC5LfLtqQT0ADN8LP6tq5IShkhsh6vj5gZGGAR/Jo0vdRhZDeQSs/AoQf2d5nDCYVAozNIOoCywE5u4XZqlsf5lcwxqU6+dqECVAr5+fyvapT7nG0c78mn1nCinc4069jtIK7/JKSdfeujtZr/l1hc4YMMwf27eJfk2/IOTX6Hz+GUZHaAncg+KAAA"
+  },
+  {
+   "id": "m62282673",
+   "source": "commons",
+   "alt": "Container terminal stretching to the water",
+   "subject": "port",
+   "motif": "container terminal",
+   "trades": [
+    "logistics"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "charcoal",
+    "warm brown",
+    "light grey",
+    "sage"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "chuttersnap chuttersnap",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Large_cargo_port_(Unsplash).jpg",
+   "width": 3763,
+   "height": 2509,
+   "set": "stock-2026-12-port",
+   "lead": true,
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m62282673-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m62282673-1800.webp"
+    },
+    {
+     "w": 2400,
+     "file": "img/m62282673-2400.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAAAwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JQBdmUDX/xvAuCJjhtCfVEGAA+LL4IS0gyhpkq37Cz8SpOViJJTgPMp0ZBcTYb/NEJRoFsb0SWFjHbuv0+8sziPzLjbNVe87D+k91dppjCyZ95USnOiKDMxHyceeN3dhta198aBYMJPVSc5N0b7uazRKUQAOwCsljCYewwwEC8AAA"
+  },
+  {
+   "id": "m61720823",
+   "source": "commons",
+   "alt": "Grid of coloured container roofs from above",
+   "subject": "port",
+   "motif": "container roofs",
+   "trades": [
+    "logistics"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.38,
+   "tone": "mid",
+   "colours": [
+    "copper",
+    "brown",
+    "charcoal",
+    "olive"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Guillaume Bolduc",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Shipping_container_pattern_(Unsplash).jpg",
+   "width": 4430,
+   "height": 3204,
+   "set": "stock-2026-12-port",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61720823-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61720823-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAACwBQCdASoYABEAPu1ur1IppiQiqAgBMB2JbACdMuvABIBdpoCBNb7q7fKPZJA8Cy6cVfggjWgA+pK0SE8+howfJPfyIzITjg5ilf/zGPSyutALoWpOF0O7qd1EidJhWooVQMmUyZ4Ca7jBQVRQg7Kw/hoLTHcB1UMB5ZULbHonhayCfl7By/2F3guscZiQlKX0R18H3Nu2Wgl2xnC5sV2+W+KjQhLnLxIJJOQRq2mQAAAA"
+  },
+  {
+   "id": "m61637764",
+   "source": "commons",
+   "alt": "Diagonal rows of containers seen from above",
+   "subject": "port",
+   "motif": "diagonal rows",
+   "trades": [
+    "logistics"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "charcoal",
+    "grey",
+    "olive",
+    "sage"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "chuttersnap chuttersnap",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Shipping_terminal_in_Singapore_(Unsplash).jpg",
+   "width": 3991,
+   "height": 2661,
+   "set": "stock-2026-12-port",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61637764-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61637764-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAADQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JYwCdMoGv/i2IlU6pK0vs8WpKSVXHIAD+g+BHGlEI9NUEJPzmMVTKR3o7dZ9eeHUHJXI882Vp7u2jIlZ+zhpU4r5VCz71oZS1Jx9CDlMuFvaQxNsMOUoYxJURbpMbzC8vDMiePDTPev0ECTniLS7+m/f4BFN7a62wx5j1FuOv0zfsUKl2W2dn2L2EgjiVA8rceUr/L2BP4jAAAAA="
+  },
+  {
+   "id": "m62364438",
+   "source": "commons",
+   "alt": "Quay with containers by dark water from above",
+   "subject": "port",
+   "motif": "quay aerial",
+   "trades": [
+    "logistics"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.78,
+   "tone": "dark",
+   "colours": [
+    "navy",
+    "slate blue",
+    "sage",
+    "charcoal"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Enrapture Media",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:The_Docks_in_St._Peter_Port,_Guernsey_(Unsplash).jpg",
+   "width": 5464,
+   "height": 3070,
+   "set": "stock-2026-12-port",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m62364438-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m62364438-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAAAwBACdASoYAA4APu1kqU2ppaOiMAgBMB2JZgCdMoADTqHYMuhvCLgTWKAA/ujFdl0jium97MVYUQuR96Naa+Pc0SpTfyDdbkkzi2GfJQNe8YX3PSfpAP5+vFd/7n5bddOYeK2J+cUzcQksn2N3vTUUQ5aKMIuRd3fg4vP9+UQAAA=="
+  },
+  {
+   "id": "m53345212",
+   "source": "commons",
+   "alt": "Yellow harbour cranes along a quay",
+   "subject": "port",
+   "motif": "harbour cranes",
+   "trades": [
+    "logistics"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.47,
+   "tone": "mid",
+   "colours": [
+    "sky blue",
+    "moss green",
+    "tan",
+    "sage"
+   ],
+   "calm": "top",
+   "quality": 7,
+   "by": "Kopiersperre",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Romania-cranes-1611969.jpg",
+   "width": 3801,
+   "height": 2591,
+   "set": "stock-2026-12-port",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m53345212-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m53345212-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JQBOmUGQ6iTcDtVz04i2x5yAA/lCd8qTgBjKvf1IU5bEq1yGghsu+vNHAfidcgN9JJHG0/9EXHikLg0S+B6K9rl+fhz7XheLcA4buP6y+4P0N5qcNSXQFSGsMpGGAAAA="
+  },
+  {
+   "id": "m62118092",
+   "source": "commons",
+   "alt": "Bulk ship at a quay between cranes from above",
+   "subject": "port",
+   "motif": "ship at the quay",
+   "trades": [
+    "logistics"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.47,
+   "tone": "light",
+   "colours": [
+    "charcoal",
+    "off-white",
+    "grey",
+    "light grey"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Ian Simmonds",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Mission_Bay,_San_Francisco,_United_States_(Unsplash).jpg",
+   "width": 3274,
+   "height": 2224,
+   "set": "stock-2026-12-port",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m62118092-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m62118092-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAAAQBACdASoYABAAPu1iqk4ppaQiMAgBMB2JQBdgBDw2HQdkbbQbpm/KuAD+56bOfs4qpNYh1bN1vvDh105Z9Isdw93nO43nGoCVC12ncbXYYd3OK7jRonotGfrKrk6uBOMCyo/ylBFe+X33f2dYq5sNteH9x/PFJ1kpskulJcoT63AA"
+  },
+  {
+   "id": "m86098294",
+   "source": "commons",
+   "alt": "Therapist's hands on a client's back during a massage",
+   "subject": "hands",
+   "motif": "massage",
+   "trades": [
+    "wellness"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "burgundy",
+    "black",
+    "dusty pink",
+    "light grey"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "chiaravdberg",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Shiatsu.jpg",
+   "width": 4187,
+   "height": 2791,
+   "set": "stock-2026-12-clinic",
+   "people": "hands",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m86098294-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m86098294-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAAAwBACdASoYABAAPu1iqU2ppaQiMAgBMB2JZACdABdkH3oBVQfLTsghtAAA/tOdn2+cFtIZXSFeyBB2DTb7xWOWNrcmIWqD975nKeOsI8X+F+xMIwQbM94IUK5Z2hSnX3uA/om+5eMDEsVk7Rybxmnf4zsenj44IJwqqGmTe0Db/IDsvzgHK6OnfNrbVSaVdVZkMOl7NNEkAAAA"
+  },
+  {
+   "id": "m61737233",
+   "source": "commons",
+   "alt": "Brown leather saddle on weathered wood",
+   "subject": "part",
+   "motif": "leather saddle",
+   "trades": [
+    "bike"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "sage",
+    "charcoal",
+    "light grey",
+    "grey"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Alex Read",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Eastbourne_bicycle_(Unsplash).jpg",
+   "width": 6000,
+   "height": 4000,
+   "set": "stock-2026-12-bike-parts",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61737233-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61737233-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAAAwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JQAqkmaG3rh4dxPCALFgIcFAA9yxaa4xPzeNlbAwRcxwb6PcWBUbMqy+Y6qqLU13cvz1E0WO/ks0eCbgPAIWmseD5A1rAgOZRjl/ThnFCw/Pic8ZZAM2ci2VnsKG5rw7CqyxGu3eE3rOajKu6e057G6C895aZj4VZN2cCldIFwhtWdsa8diOna4Wi7fuYyHljAAAA"
+  },
+  {
+   "id": "m61736420",
+   "source": "commons",
+   "alt": "Blue bicycle frame and spokes close up",
+   "subject": "part",
+   "motif": "frame detail",
+   "trades": [
+    "bike"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "moss green",
+    "olive",
+    "charcoal",
+    "sage"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Markus Spiske",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Bike_Wheel_(Unsplash).jpg",
+   "width": 5760,
+   "height": 3840,
+   "set": "stock-2026-12-bike-parts",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61736420-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61736420-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAADwAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JZAC06CBjfNbC9JMHiooAAP1FT0Lgek5owpLt/Qjn1A34TuH0cY5GXPEHDGkAo16ED1X7pTAmItzGc6Ibgr8bYoIxdtwx4BubtqW5PbZzqZ5SCKqo0TxF+NaCjmifgAA="
+  },
+  {
+   "id": "m61734816",
+   "source": "commons",
+   "alt": "Spokes and hub of a wheel against warm light",
+   "subject": "part",
+   "motif": "wheel spokes",
+   "trades": [
+    "bike"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "dark brown",
+    "copper",
+    "orange",
+    "warm brown"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Pietro De Grandi",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Bicycle_wheel_(Unsplash).jpg",
+   "width": 5106,
+   "height": 3404,
+   "set": "stock-2026-12-bike-parts",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61734816-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61734816-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JbACdMoMYAEKgIWkzTVFpZPUAAP7MMu7GR0NIK8Ni7C3ftH1fkSgO34nyi5A22z+E7b4Fd81STbmGEkOJW5HAGOC26BxsfgnHzBKkMv6P4fcqa5yd9GRa1IxJb8mmWi40NjFEoy2rHSAAAAA="
+  },
+  {
+   "id": "m61735297",
+   "source": "commons",
+   "alt": "Drop handlebar wrapped in brown tape",
+   "subject": "part",
+   "motif": "handlebar",
+   "trades": [
+    "bike"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "light",
+   "colours": [
+    "charcoal",
+    "beige",
+    "light grey",
+    "sage"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Brina Blum",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Mainz,_Germany_(Unsplash_sMHhx5m3MbM).jpg",
+   "width": 5184,
+   "height": 3456,
+   "set": "stock-2026-12-bike-parts",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61735297-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61735297-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAAAQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JQBOgA/Cy8jwJUqRqR0x/QAD+oqrjMvh2dNsOpO9N/l1li8s13/ZJzh60dJpd9txpB7LDNEC6BJHSLisViKa7wsu0Dv2poehYxQgXu1r3m17qgb1aUzWN7E3agUgD0QyJY5VQdM2zkBoQedVOPeplKbeGP0AGuMi1DCMxAAA="
   }
  ]
 }
