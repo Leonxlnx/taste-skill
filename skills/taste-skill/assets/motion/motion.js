@@ -741,11 +741,27 @@ function panSize(part) {
   part.style.height = `calc(var(--vh100, 100svh) + ${dist}px)`;
 }
 
+// [data-pan-prev] and [data-pan-next] buttons inside a pan: one card back or on, by the track's own scroll or, while
+// it is pinned, by the page's
+function panButtons(part) {
+  const track = part.querySelector('[data-pan-track]');
+  const go = dir => {
+    const card = track?.firstElementChild;
+    if (!card) return;
+    const step = card.getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) || 0);
+    const behavior = reduced() ? 'auto' : 'smooth';
+    if (part.classList.contains('m-pan-on')) scrollBy({ top: dir * step, behavior });
+    else track.scrollBy({ left: dir * step, behavior });
+  };
+  part.querySelectorAll('[data-pan-prev]').forEach(b => b.addEventListener('click', () => go(-1)));
+  part.querySelectorAll('[data-pan-next]').forEach(b => b.addEventListener('click', () => go(1)));
+}
+
 function steps(part) {
   const list = [...part.querySelectorAll('[data-step]')];
   const stage = part.querySelector('[data-stage]');
   if (!list.length || !stage) return;
-  if (!stage.childElementCount) list.forEach((step, i) => {
+  if (!stage.querySelector(':scope > .m-view')) list.forEach((step, i) => {
     const media = step.querySelector('[data-step-media]');
     const view = document.createElement('div');
     view.className = 'm-view'; view.setAttribute('aria-hidden', 'true'); view.dataset.i = i;
@@ -756,7 +772,7 @@ function steps(part) {
   const set = i => {
     part.style.setProperty('--m-step', i);
     list.forEach((s, k) => s.classList.toggle('is-active', k === i));
-    [...stage.children].forEach((v, k) => v.classList.toggle('is-active', k === i));
+    stage.querySelectorAll(':scope > .m-view').forEach(v => v.classList.toggle('is-active', +v.dataset.i === i));
   };
   set(0);
   const sync = () => part.classList.toggle('m-steps-on', live() && desk.matches);
@@ -805,7 +821,37 @@ function words(part) {
   part.style.setProperty('--n', i);
 }
 
+/* an index list: data-hover="index" on a list of [data-index-row] rows, each holding its own small picture, and one
+   [data-index-window]. With a mouse on a desktop, pointing at a row dims the others and the window glides to the row
+   and shows its picture; elsewhere each row keeps its small picture */
+function indexList(part) {
+  const rows = [...part.querySelectorAll('[data-index-row]')];
+  const win = part.querySelector('[data-index-window]');
+  if (!rows.length || !win || part.__mIdx) return;
+  part.__mIdx = 1;
+  rows.forEach((row, i) => {
+    const img = row.querySelector('img');
+    if (!img) return;
+    const v = img.cloneNode();
+    v.removeAttribute('id'); v.removeAttribute('loading'); v.alt = ''; v.className = 'm-idx-img'; v.dataset.i = i;
+    win.append(v);
+  });
+  const fine = matchMedia('(hover: hover) and (pointer: fine)');
+  const sync = () => part.classList.toggle('m-index-on', live() && fine.matches && desk.matches);
+  sync(); desk.addEventListener('change', sync);
+  const show = i => {
+    const row = rows[i];
+    win.style.setProperty('--y', `${row.offsetTop + row.offsetHeight / 2 - win.offsetHeight / 2}px`);
+    part.classList.add('is-pointing');
+    rows.forEach((r, k) => r.classList.toggle('is-active', k === i));
+    [...win.children].forEach(c => c.classList.toggle('is-active', +c.dataset.i === i));
+  };
+  rows.forEach((r, i) => { r.addEventListener('pointerenter', () => show(i)); r.addEventListener('focusin', () => show(i)); });
+  part.addEventListener('pointerleave', () => { part.classList.remove('is-pointing'); rows.forEach(r => r.classList.remove('is-active')); });
+}
+
 function scrollParts() {
+  document.querySelectorAll('[data-hover="index"]').forEach(p => { try { indexList(p); } catch (e) { console.warn('motion.js: index list', e); } });
   const parts = [...document.querySelectorAll('[data-scroll]')].filter(el => !el.__mSc);
   for (const part of parts) {
     part.__mSc = 1;
@@ -815,7 +861,7 @@ function scrollParts() {
       else if (kind === 'words') { if (live()) { words(part); if (!nativeScroll) progressParts.add(part); } }
       else if (kind === 'marquee') marquee(part);
       else if (kind === 'turn') turn(part);
-      else if (kind === 'pan') { panSize(part); addEventListener('resize', () => panSize(part)); desk.addEventListener('change', () => panSize(part)); if (!nativeScroll && live()) progressParts.add(part); }
+      else if (kind === 'pan') { panButtons(part); panSize(part); addEventListener('resize', () => panSize(part)); desk.addEventListener('change', () => panSize(part)); if (!nativeScroll && live()) progressParts.add(part); }
       else if (kind === 'stack') { if (live()) progressParts.add(part); }
       else if (!nativeScroll && live()) progressParts.add(part);
     } catch (e) { console.warn('motion.js: scroll part ' + kind, e); }

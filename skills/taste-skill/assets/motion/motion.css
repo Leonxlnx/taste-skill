@@ -299,10 +299,11 @@ html.m-live.m-sdt [data-scroll][data-range="enter"] { animation-range: cover 0% 
 html.m-live.m-sdt [data-scroll][data-range="exit"] { animation-range: cover 50% cover 100%; }
 html.m-live.m-sdt :is([data-scroll][data-range="contain"], [data-scroll="pan"].m-pan-on) { animation-range: contain; }
 
-/* parallax: the picture travels --depth (96px) more slowly than its frame; at rest it sits centred */
-[data-scroll="parallax"] { --m-p: .5; overflow: clip; }
+/* parallax: the picture travels --depth (96px) more slowly than its frame; at rest it sits centred. The frame
+   keeps its own size (a height or an aspect-ratio); the picture is laid over it, --depth taller */
+[data-scroll="parallax"] { --m-p: .5; overflow: clip; position: relative; }
 [data-scroll="parallax"] > :is(img, video, picture) {
-  display: block; width: 100%; height: calc(100% + var(--depth, 96px)); margin-top: calc(var(--depth, 96px) / -2); object-fit: cover;
+  display: block; position: absolute; left: 0; top: calc(var(--depth, 96px) / -2); width: 100%; height: calc(100% + var(--depth, 96px)); object-fit: cover;
 }
 html.m-live [data-scroll="parallax"] > :is(img, video, picture) { translate: 0 calc((var(--m-p) - .5) * var(--depth, 96px)); will-change: translate; }
 
@@ -320,8 +321,8 @@ html.m-live [data-scroll="words"] .m-word { opacity: clamp(.2, calc(var(--m-p) *
 [data-scroll="pan"].m-pan-on [data-pan-stage] { position: sticky; top: 0; height: var(--vh100, 100svh); overflow: clip; display: flex; flex-direction: column; justify-content: center; }
 [data-scroll="pan"].m-pan-on [data-pan-track] { overflow: visible; scroll-snap-type: none; translate: calc(var(--m-p) * -1 * var(--m-pan, 0px)) 0; will-change: translate; }
 
-/* stack: cards stick one over the other (CSS alone); with motion the card underneath steps back */
-[data-scroll="stack"] > [data-stack-card] { position: sticky; top: calc(var(--nav) + var(--s-5) + var(--i, 0) * 16px); transform-origin: 50% 0; }
+/* stack: with motion the cards stick one over the other and the one underneath steps back; still, they form a list */
+html.m-live [data-scroll="stack"] > [data-stack-card] { position: sticky; top: calc(var(--nav) + var(--s-5) + var(--i, 0) * 16px); transform-origin: 50% 0; }
 [data-scroll="stack"] > [data-stack-card]:nth-child(2) { --i: 1; }
 [data-scroll="stack"] > [data-stack-card]:nth-child(3) { --i: 2; }
 [data-scroll="stack"] > [data-stack-card]:nth-child(4) { --i: 3; }
@@ -372,3 +373,18 @@ html.m-live [data-scroll="turn"].m-turn-on:not(.is-turned) {
   html:not([data-motion="off"]) .m-line::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: 100% 50%; transition: transform 500ms var(--m-out-ease); }
   html:not([data-motion="off"]) :is(.m-line:hover, a:hover .m-line, .m-line:focus-visible)::after { transform: scaleX(1); transform-origin: 0 50%; }
 }
+
+/* index list: data-hover="index" (motion.js). The rows keep their small pictures until a mouse points on a desktop with
+   motion; then one window glides to the row it points at and shows its picture, and the other rows dim */
+[data-hover="index"] [data-index-window] { display: none; }
+[data-hover="index"].m-index-on { position: relative; }
+[data-hover="index"].m-index-on [data-index-window] {
+  display: block; position: absolute; top: 0; right: 0; z-index: 2; overflow: clip; pointer-events: none; opacity: 0;
+  translate: 0 var(--y, 0px); transition: translate 900ms var(--m-out-ease), opacity 400ms var(--m-soft-ease);
+}
+[data-hover="index"].m-index-on.is-pointing [data-index-window] { opacity: 1; }
+[data-hover="index"].m-index-on [data-index-row] img { display: none; }
+[data-hover="index"] [data-index-row] { transition: opacity 400ms var(--m-soft-ease); }
+[data-hover="index"].m-index-on.is-pointing [data-index-row]:not(.is-active) { opacity: .3; }
+.m-idx-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; scale: 1.08; transition: opacity 500ms var(--m-soft-ease), scale 900ms var(--m-out-ease); }
+.m-idx-img.is-active { opacity: 1; scale: 1; }

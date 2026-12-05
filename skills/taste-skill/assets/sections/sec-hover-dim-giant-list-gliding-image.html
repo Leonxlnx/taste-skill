@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-hover-dim-giant-list-gliding-image</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-hover-dim-giant-list-gliding-image: a dark ground, a narrow rail on the left and the work as very large names on
+   the right. Pointing at a name keeps it bright, dims the rest, and a small picture window glides along the right edge
+   to that line and shows its project (data-hover="index"). Touch and still shots: each row shows its own small picture. */
+[data-pattern="sec-hover-dim-giant-list-gliding-image"] {
+  & .cols { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--gutter); }
+  & .rail { display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-7); padding-top: 18px; }
+  & .rail h2 { font-family: var(--font-text); font-size: var(--t-lead); font-weight: 500; letter-spacing: 0; }
+  & .rail p { color: var(--muted); max-width: 24ch; }
+  & .rail a { color: var(--ink); }
+  & ul { position: relative; }
+  & [data-index-row] { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--s-6); border-bottom: 1px solid var(--line); }
+  & [data-index-row] a { display: flex; align-items: baseline; gap: var(--s-5); padding-block: 14px; min-width: 0; }
+  & .name { font-family: var(--font-display); font-size: clamp(44px, 6.4vw, 96px); line-height: 1; letter-spacing: -.03em; white-space: nowrap; }
+  & .meta { color: var(--muted); font-size: var(--t-small); white-space: nowrap; }
+  & [data-index-row] img { width: 96px; height: 120px; object-fit: cover; border-radius: 2px; }
+  & [data-index-window] { width: 220px; height: 276px; border-radius: 2px; }
+  & .m-index-on [data-index-row] { padding-right: 260px; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-hover-dim-giant-list-gliding-image"] {
+    & .cols { grid-template-columns: 1fr; gap: var(--head-gap); }
+    & .rail { padding-top: 0; }
+  }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-hover-dim-giant-list-gliding-image"] {
+    & [data-index-row] a { flex-direction: column; gap: 6px; }
+    & .name { font-size: 40px; }
+    & [data-index-row] img { width: 64px; height: 80px; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-hover-dim-giant-list-gliding-image" class="brand-studio ground-inverse">
+  <div class="wrap"><div class="cols">
+    <div class="rail">
+      <div><h2 data-reveal="up">Selected work, 2019 to now</h2><p data-reveal="up" style="margin-top:12px">Buildings and the brands that live in them.</p></div>
+      <a class="m-line" href="#work" data-reveal="up">All 31 projects</a>
+    </div>
+    <ul data-hover="index" data-reveal="stagger">
+      <li data-index-row><a href="#atrium"><span class="name">Lund Atrium</span><span class="meta">Library, 2024</span></a><img src="../layout/img/photo-949.jpg" alt="A white spiral atrium under a glass dome" loading="lazy"></li>
+      <li data-index-row><a href="#stair"><span class="name">Stair House</span><span class="meta">Home, 2023</span></a><img src="../layout/img/photo-954.jpg" alt="A white stair seen through a narrow opening" loading="lazy"></li>
+      <li data-index-row><a href="#yellow"><span class="name">Yellow Wall</span><span class="meta">Brand, 2023</span></a><img src="../layout/img/photo-855.jpg" alt="A small figure walking past a huge yellow wall" loading="lazy"></li>
+      <li data-index-row><a href="#block"><span class="name">Kvarter 9</span><span class="meta">Housing, 2022</span></a><img src="../layout/img/photo-887.jpg" alt="A white housing block with repeating balconies" loading="lazy"></li>
+      <li data-index-row><a href="#corner"><span class="name">North Corner</span><span class="meta">Offices, 2021</span></a><img src="../layout/img/photo-1081.jpg" alt="A stepped white building corner under a pale sky" loading="lazy"></li>
+      <li data-index-row><a href="#night"><span class="name">Night Hall</span><span class="meta">Theatre, 2019</span></a><img src="../objects/photo-kit/photos/concrete.jpg" alt="An angular white concrete building against a black sky" loading="lazy"></li>
+      <li data-index-window aria-hidden="true"></li>
+    </ul>
+  </div></div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+{
+ "note": "The photographs the kit sections show, all from the kit's own photo set under the Unsplash License, CC0 or the Public Domain Mark. A builder's page uses the client's pictures or deals its own (scripts/photos.mjs) and prints their credits.",
+ "photos": [
+  {
+   "file": "../layout/img/photo-1068.jpg",
+   "by": "Padurariu Alexandru",
+   "licence": "Unsplash License",
+   "source": "Unsplash"
+  },
+  {
+   "file": "../layout/img/photo-1081.jpg",
+   "by": "Julien Moreau",
+   "licence": "Unsplash License",
+   "source": "Unsplash"
+  },
+  {
+   "file": "../layout/img/photo-465.jpg",
+   "by": "Paula Vermeulen",
+   "licence": "Unsplash License",
+   "source": "Unsplash"
+  },
+  {
+   "file": "../layout/img/photo-559.jpg",
+   "by": "Ali Inay",
+   "licence": "Unsplash License",
+   "source": "Unsplash"
+  },
+  {
+   "file": "../layout/img/photo-855.jpg",
+   "by": "Rodion Kutsaev",
+   "licence": "Unsplash License",
+   "source": "Unsplash"
+  },
+  {
+   "file": "../layout/img/photo-887.jpg",
+   "by": "Roman Kraft",
+   "licence": "Unsplash License",
+   "source": "Unsplash"
+  },
+  {
+   "file": "../layout/img/photo-949.jpg",
+   "by": "Drew Patrick Miller",
+   "licence": "Unsplash License",
+   "source": "Unsplash"
+  },
+  {
+   "file": "../layout/img/photo-954.jpg",
+   "by": "Todd Quackenbush",
+   "licence": "Unsplash License",
+   "source": "Unsplash"
+  },
+  {
+   "file": "../layout/img/photo-beans-hand.jpg",
+   "by": "www.Pixel.la Free Stock Photos",
+   "licence": "CC0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../layout/img/photo-c166.jpg",
+   "by": "Katerina Pavlickova",
+   "licence": "CC0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../layout/img/photo-c7.jpg",
+   "by": "Drew Coffman",
+   "licence": "CC0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../layout/img/photo-c8.jpg",
+   "by": "Kim Sanso",
+   "licence": "CC0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../layout/img/photo-c823.jpg",
+   "by": "Brandi Redd",
+   "licence": "CC0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../layout/img/photo-c96.jpg",
+   "by": "Kim Sanso",
+   "licence": "CC0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../layout/img/photo-m61757972.jpg",
+   "by": "Leonie Wise",
+   "licence": "CC0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../moments/_demo/photo-1049.jpg",
+   "by": "Rosan Harmens",
+   "licence": "Unsplash License",
+   "source": "Unsplash"
+  },
+  {
+   "file": "../moments/_demo/photo-702-tall.jpg",
+   "by": "Dominik Schröder",
+   "licence": "Unsplash License",
+   "source": "Unsplash"
+  },
+  {
+   "file": "../objects/photo-kit/photos/concrete.jpg",
+   "by": "Carl Nenzen Loven",
+   "licence": "Unsplash licence",
+   "source": "Unsplash, via Lorem Picsum"
+  },
+  {
+   "file": "../objects/photo-kit/photos/platform.jpg",
+   "by": "Eutah Mizushima",
+   "licence": "Unsplash licence",
+   "source": "Unsplash, via Lorem Picsum"
+  },
+  {
+   "file": "../objects/photo-kit/photos/room.jpg",
+   "by": "Breather",
+   "licence": "Unsplash licence",
+   "source": "Unsplash, via Lorem Picsum"
+  },
+  {
+   "file": "../photos/img/m108358720-1200.webp",
+   "by": "Barry Marsh",
+   "licence": "Public Domain Mark 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m111881197-1200.webp",
+   "by": "Barry Marsh",
+   "licence": "Public Domain Mark 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m117663639-1200.webp",
+   "by": "NonNerd",
+   "licence": "CC0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m130857602-1200.webp",
+   "by": "Kleseus",
+   "licence": "CC0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m162973523-1200.webp",
+   "by": "Cornettesax",
+   "licence": "CC0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../scenes/_demo/photo-507.jpg",
+   "by": "Jeff Sheldon",
+   "licence": "Unsplash License",
+   "source": "Unsplash"
+  }
+ ]
+}

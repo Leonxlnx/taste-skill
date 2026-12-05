@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-pinned-three-step-media-panel-and-word-roller</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-pinned-three-step-media-panel-and-word-roller: three steps of a way of working. On a desktop with motion a sticky
+   stage holds a very large two-word line whose second word rolls to the next as each step crosses the middle of the
+   screen, and a rounded photo panel that changes with it (data-scroll="steps", --m-step); the step texts scroll on the
+   left. Phones and still shots show each step with its own title and photo. */
+[data-pattern="sec-pinned-three-step-media-panel-and-word-roller"] {
+  /* a picture fills its box whatever its own size, so boxes in one row stay equal */
+  & :is(figure, .media, .tile, [data-step-media]):not([data-scroll="parallax"]):has(> img) { position: relative; min-height: 0; }
+  & :is(figure, .media, .tile, [data-step-media]):not([data-scroll="parallax"]) > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  & .head { margin-bottom: var(--head-gap); }
+  & ol { display: grid; gap: 80px; }
+  & [data-step] { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 96px; align-items: center; }
+  & [data-step] h3 { font-size: clamp(40px, 5.4vw, 88px); line-height: 1; letter-spacing: -.045em; font-weight: 500; }
+  & [data-step] p { margin-top: var(--s-5); font-size: clamp(20px, 1.8vw, 26px); line-height: 1.35; letter-spacing: -.01em; max-width: 22ch; color: var(--muted); }
+  & [data-step-media] { aspect-ratio: 6 / 7; border-radius: 24px; overflow: clip; }
+  & [data-step-media] img, & .m-view img { width: 100%; height: 100%; object-fit: cover; }
+
+  & .pin { display: none; }
+  & [data-scroll="steps"].m-steps-on { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 96px; }
+  & .m-steps-on ol { gap: 0; padding-block: 20vh 30vh; }
+  & .m-steps-on [data-step] { grid-template-columns: 1fr; min-height: 60vh; align-content: center; }
+  & .m-steps-on [data-step] p { font-size: clamp(24px, 2.2vw, 32px); color: var(--ink); }
+  & .m-steps-on [data-step] h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  & .m-steps-on .pin { display: grid; gap: 32px; position: sticky; top: calc(50vh - 340px); align-self: start; }
+  & .roller div { font-size: clamp(56px, 7vw, 104px); line-height: 1.05; letter-spacing: -.05em; font-weight: 500; display: flex; gap: .25em; }
+  & .roller .mask { display: block; height: 1.05em; overflow: clip; }
+  & .roller .words { display: grid; translate: 0 calc(var(--m-step, 0) * -1.05em); transition: translate 900ms var(--m-out-ease); }
+  & [data-stage] { height: min(540px, calc(var(--vh100, 100svh) - 360px)); border-radius: 24px; overflow: clip; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-pinned-three-step-media-panel-and-word-roller"] {
+    & [data-step] { grid-template-columns: 1fr; gap: 32px; }
+    & [data-step-media] { aspect-ratio: 4 / 3; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-pinned-three-step-media-panel-and-word-roller" class="brand-service ground-surface">
+  <div class="wrap">
+    <div class="head"><h2 data-reveal="lines">How we work with you</h2></div>
+    <div data-scroll="steps">
+      <ol>
+        <li data-step><div><h3>We listen</h3><p>A day on site and an evening with the people who will use it.</p></div><div data-step-media><img src="../layout/img/photo-1068.jpg" alt="A small plant in a vase on a white table against a blue wall" loading="lazy"></div></li>
+        <li data-step><div><h3>We draw</h3><p>Three plans, priced side by side. You choose; we refine.</p></div><div data-step-media><img src="../layout/img/photo-c823.jpg" alt="Sheets of pale card scattered on a table, seen from above" loading="lazy"></div></li>
+        <li data-step><div><h3>We build</h3><p>A visit every week until the last door is hung.</p></div><div data-step-media><img src="../objects/photo-kit/photos/concrete.jpg" alt="An angular white concrete building against a black sky" loading="lazy"></div></li>
+      </ol>
+      <div class="pin"><div class="roller" aria-hidden="true"><div>We<span class="mask"><span class="words"><span>listen</span><span>draw</span><span>build</span></span></span></div></div><div data-stage></div></div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-stats-mixed-size-bento-big-numbers</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-stats-mixed-size-bento-big-numbers: a colour ground holding a bento of five square-cornered cards over three
+   columns, dark and light, each carrying one very large figure that counts up once as it arrives
+   (data-reveal="count"), one tall card with a small chart from the product */
+[data-pattern="sec-stats-mixed-size-bento-big-numbers"] {
+  & h2 { max-width: 16ch; margin-bottom: var(--head-gap); }
+  & .bento { display: grid; grid-template-columns: 1fr 1fr .66fr; grid-template-rows: 340px 340px; gap: 24px; }
+  & .c { position: relative; padding: 32px; display: flex; flex-direction: column; justify-content: space-between; overflow: clip; border-radius: 2px; }
+  & .dark { background: var(--p-inv-bg); color: var(--p-inv-ink); }
+  & .light { background: var(--p-bg); color: var(--p-ink); }
+  & .c--tall { grid-column: 2; grid-row: 1 / span 2; }
+  & .fig { font-family: var(--font-display); font-weight: 500; font-size: clamp(72px, 9vw, 152px); line-height: .9; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+  & .fig small { font-size: .38em; letter-spacing: -.02em; margin-left: .1em; }
+  & .c p { font-size: var(--t-lead); max-width: 22ch; opacity: .82; }
+  & .c--small .fig { font-size: clamp(56px, 6vw, 96px); }
+  & .chart { display: flex; align-items: end; gap: 10px; height: 180px; margin-block: 24px; }
+  & .chart i { flex: 1; height: var(--h); background: color-mix(in oklab, var(--p-accent) 85%, var(--p-bg)); border-radius: 2px 2px 0 0; }
+  & .chart i:last-child { background: var(--p-accent); }
+  & .axis { display: flex; justify-content: space-between; font-size: 13px; opacity: .6; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-stats-mixed-size-bento-big-numbers"] {
+    & .bento { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    & .c { min-height: 280px; }
+    & .c--tall { grid-column: 1 / -1; grid-row: auto; }
+  }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-stats-mixed-size-bento-big-numbers"] {
+    & .bento { grid-template-columns: 1fr; gap: 16px; }
+    & .c { min-height: 220px; padding: 24px; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-stats-mixed-size-bento-big-numbers" class="brand-sw ground-brand">
+  <div class="wrap">
+    <h2 data-reveal="lines">March, across 6,000 closes</h2>
+    <div class="bento" data-reveal="stagger">
+      <div class="c dark"><div class="fig" data-reveal="count">4<small>days</small></div><p>The median close, down from eleven a year ago.</p></div>
+      <div class="c light c--tall"><div class="fig" data-reveal="count">92%</div>
+        <div><div class="chart" role="img" aria-label="Share of lines matched without a click, rising from 61% in October to 92% in March"><i style="--h:61%"></i><i style="--h:68%"></i><i style="--h:74%"></i><i style="--h:80%"></i><i style="--h:87%"></i><i style="--h:92%"></i></div>
+        <div class="axis"><span>Oct</span><span>Mar</span></div></div>
+        <p>of bank lines matched without a click.</p></div>
+      <div class="c dark c--small"><div class="fig" data-reveal="count">11<small>h</small></div><p>back each week, per accountant.</p></div>
+      <div class="c light"><div class="fig" data-reveal="count">1,400</div><p>finance teams, from four people to four hundred.</p></div>
+      <div class="c light c--small"><div class="fig" data-reveal="count">38</div><p>banks connected directly.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

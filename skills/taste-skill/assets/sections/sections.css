@@ -1,0 +1,64 @@
+/* The demo brands of the kit sections (assets/sections/*.html) and the gallery's frame. A builder's page sets its own
+   palette and fonts on :root (start.mjs); a section copied from here takes them from there. Each brand class sets the
+   --p-* palette and fonts on its section, and a ground class on the same element (ground-base, ground-surface,
+   ground-inverse) turns them into --bg, --ink and the rest. */
+body { margin: 0; }
+[data-pattern] { font-family: var(--font-text); font-size: var(--t-body); line-height: 1.55; }
+
+/* software: Ledgerline, month-end close for finance teams */
+.brand-sw {
+  --p-bg: #f5f4f0; --p-surface: #e9e7e1; --p-ink: #141519; --p-muted: #585a62; --p-accent: #3446e6; --p-accent-ink: #ffffff;
+  --p-action: #3446e6; --p-action-ink: #ffffff;
+  --p-inv-bg: #121318; --p-inv-surface: #1d1f26; --p-inv-ink: #f2f1ec; --p-inv-muted: #a2a4ad; --p-inv-accent: #9fa9ff; --p-inv-accent-ink: #121318;
+  --p-inv-action: #f2f1ec; --p-inv-action-ink: #121318;
+  --font-display: "Geist", system-ui, sans-serif; --font-text: "Geist", system-ui, sans-serif; --display-weight: 500; --display-tracking: -.03em;
+}
+/* place: Fjellhus, a twelve-room hotel above a fjord */
+.brand-place {
+  --p-bg: #f2ede5; --p-surface: #e5ded2; --p-ink: #1f1c18; --p-muted: #5d564c; --p-accent: #7d4f32; --p-accent-ink: #ffffff;
+  --p-action: #1f1c18; --p-action-ink: #f2ede5;
+  --p-inv-bg: #1c1a17; --p-inv-surface: #292622; --p-inv-ink: #f2ede5; --p-inv-muted: #b3aa9d; --p-inv-accent: #e0b892; --p-inv-accent-ink: #1c1a17;
+  --p-inv-action: #f2ede5; --p-inv-action-ink: #1c1a17;
+  --font-display: "Fraunces", Georgia, serif; --font-text: "Figtree", system-ui, sans-serif; --display-weight: 380; --display-tracking: -.02em;
+}
+/* product: Halde, a coffee roaster with a bar; and Ironside, a forge that makes kitchen tools */
+.brand-product {
+  --p-bg: #f4efe7; --p-surface: #e8e0d3; --p-ink: #1d1a16; --p-muted: #5f574c; --p-accent: #a4482a; --p-accent-ink: #ffffff;
+  --p-action: #1d1a16; --p-action-ink: #f4efe7;
+  --p-inv-bg: #201b17; --p-inv-surface: #2d2721; --p-inv-ink: #f4efe7; --p-inv-muted: #b9ad9e; --p-inv-accent: #f0a57f; --p-inv-accent-ink: #201b17;
+  --p-inv-action: #f4efe7; --p-inv-action-ink: #201b17;
+  --font-display: "Instrument Serif", Georgia, serif; --font-text: "Inter Tight", system-ui, sans-serif; --display-weight: 400; --display-tracking: -.01em;
+}
+/* service: Holm Arkitekter, a practice for housing and schools */
+.brand-service {
+  --p-bg: #fbfaf7; --p-surface: #efede7; --p-ink: #16181b; --p-muted: #575b60; --p-accent: #1f5a4b; --p-accent-ink: #ffffff;
+  --p-action: #1f5a4b; --p-action-ink: #ffffff;
+  --p-inv-bg: #142420; --p-inv-surface: #1d302b; --p-inv-ink: #eef1ec; --p-inv-muted: #a6b3ac; --p-inv-accent: #b9d8c8; --p-inv-accent-ink: #142420;
+  --p-inv-action: #eef1ec; --p-inv-action-ink: #142420;
+  --font-display: "Inter Tight", system-ui, sans-serif; --font-text: "Inter Tight", system-ui, sans-serif; --display-weight: 500; --display-tracking: -.035em;
+}
+/* studio: Field Office, a design studio for buildings and brands */
+.brand-studio {
+  --p-bg: #ecebe6; --p-surface: #dfddd6; --p-ink: #111111; --p-muted: #55544f; --p-accent: #111111; --p-accent-ink: #ecebe6;
+  --p-action: #111111; --p-action-ink: #ecebe6;
+  --p-inv-bg: #0e0e0e; --p-inv-surface: #1a1a1a; --p-inv-ink: #ecebe6; --p-inv-muted: #9c9b95; --p-inv-accent: #ecebe6; --p-inv-accent-ink: #0e0e0e;
+  --p-inv-action: #ecebe6; --p-inv-action-ink: #0e0e0e;
+  --font-display: "Instrument Serif", Georgia, serif; --font-text: "Inter Tight", system-ui, sans-serif; --display-weight: 400; --display-tracking: -.015em;
+}
+/* gaming and tech: Low Orbit, a space strategy game */
+.brand-game {
+  --p-bg: #0b0c10; --p-surface: #16181f; --p-ink: #eef0f5; --p-muted: #9a9fad; --p-accent: #c8f53c; --p-accent-ink: #0b0c10;
+  --p-action: #c8f53c; --p-action-ink: #0b0c10;
+  --p-inv-bg: #c8f53c; --p-inv-surface: #b4dd34; --p-inv-ink: #0b0c10; --p-inv-muted: #2c3310; --p-inv-accent: #0b0c10; --p-inv-accent-ink: #c8f53c;
+  --p-inv-action: #0b0c10; --p-inv-action-ink: #c8f53c;
+  --font-display: "Archivo", system-ui, sans-serif; --font-text: "Archivo", system-ui, sans-serif; --display-weight: 800; --display-tracking: -.02em;
+}
+.brand-game :is(h1, h2, .display) { font-stretch: 72%; text-transform: uppercase; }
+
+/* the gallery (index.html): each section's id above it */
+.gallery-id { display: flex; justify-content: space-between; gap: 16px; padding: 12px var(--gut); background: #111; color: #eee; font: 500 13px/1.4 system-ui, sans-serif; }
+.gallery-id a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.gallery-head { padding: 96px var(--gut) 64px; background: #111; color: #eee; font-family: system-ui, sans-serif; }
+.gallery-head h1 { font-size: clamp(36px, 5vw, 64px); line-height: 1.05; color: #fff; }
+.gallery-head p { margin-top: 16px; max-width: 60ch; color: #bbb; }
+.gallery-credits { padding: 48px var(--gut); background: #111; color: #aaa; font: 13px/1.6 system-ui, sans-serif; }

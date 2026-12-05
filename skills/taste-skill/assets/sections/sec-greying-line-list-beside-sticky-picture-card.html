@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-greying-line-list-beside-sticky-picture-card</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-greying-line-list-beside-sticky-picture-card: a menu in large lines with its photographs. On a desktop with motion
+   the lines scroll past a sticky picture card: the line at the middle of the screen is dark, the rest pale, and the card
+   changes to that line's photograph (data-scroll="steps"). Phones and still shots show each line with a small photo. */
+[data-pattern="sec-greying-line-list-beside-sticky-picture-card"] {
+  /* a picture fills its box whatever its own size, so boxes in one row stay equal */
+  & :is(figure, .media, .tile, [data-step-media]):not([data-scroll="parallax"]):has(> img) { position: relative; min-height: 0; }
+  & :is(figure, .media, .tile, [data-step-media]):not([data-scroll="parallax"]) > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  & .head { display: flex; justify-content: space-between; align-items: end; gap: var(--s-6); margin-bottom: var(--head-gap); }
+  & .head p { color: var(--muted); font-size: var(--t-lead); max-width: 28ch; }
+  & .menu { display: grid; }
+  & [data-step] { display: grid; grid-template-columns: 112px 1fr auto; gap: var(--s-6); align-items: center; padding-block: var(--s-5); border-top: 1px solid var(--line); }
+  & [data-step]:last-child { border-bottom: 1px solid var(--line); }
+  & [data-step-media] { width: 112px; aspect-ratio: 1; min-height: 0; border-radius: var(--r-sm); overflow: clip; }
+  & [data-step-media] img, & .m-view img { width: 100%; height: 100%; object-fit: cover; }
+  & .name { font-family: var(--font-display); font-size: clamp(28px, 3.4vw, 48px); line-height: 1.1; letter-spacing: -.015em; }
+  & .name small { display: block; margin-top: 6px; font-family: var(--font-text); font-size: var(--t-body); letter-spacing: 0; color: var(--muted); }
+  & .price { font-size: var(--t-lead); font-variant-numeric: tabular-nums; }
+
+  /* live: lines left, one sticky card right */
+  & [data-scroll="steps"].m-steps-on { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 96px; }
+  & .m-steps-on .menu { padding-block: 22vh 34vh; }
+  & .m-steps-on [data-step] { grid-template-columns: 1fr auto; min-height: 20vh; border: 0; }
+  & .m-steps-on [data-step]:not(.is-active) { opacity: .22; }
+  & [data-stage] { position: sticky; top: calc(50vh - 300px); height: 600px; border-radius: var(--r-lg); overflow: clip; align-self: start; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-greying-line-list-beside-sticky-picture-card"] {
+    & .head { flex-direction: column; align-items: start; gap: var(--s-4); }
+    & [data-step] { grid-template-columns: 72px 1fr auto; gap: var(--s-4); }
+    & [data-step-media] { width: 72px; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-greying-line-list-beside-sticky-picture-card" class="brand-product ground-base">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">What we pour at the bar</h2>
+      <p data-reveal="up">Prices in euro. Oat milk at no charge.</p>
+    </div>
+    <div data-scroll="steps">
+      <ul class="menu">
+        <li data-step><div data-step-media><img src="../layout/img/photo-c96.jpg" alt="Water poured from a copper kettle into a pour-over dripper" loading="lazy"></div><span class="name">Filter, single origin<small>Kenya this week, poured over</small></span><span class="price">4.20</span></li>
+        <li data-step><div data-step-media><img src="../layout/img/photo-c7.jpg" alt="A rosetta drawn in a flat white on a slate table" loading="lazy"></div><span class="name">Flat white<small>Double shot, whole or oat</small></span><span class="price">3.80</span></li>
+        <li data-step><div data-step-media><img src="../layout/img/photo-c166.jpg" alt="A cappuccino dusted with cinnamon beside a croissant" loading="lazy"></div><span class="name">Cappuccino and a bun<small>Cardamom buns from nine</small></span><span class="price">6.40</span></li>
+        <li data-step><div data-step-media><img src="../layout/img/photo-c8.jpg" alt="Milk poured into a latte held in one hand" loading="lazy"></div><span class="name">Latte<small>Tall glass, a little sweeter</small></span><span class="price">4.10</span></li>
+        <li data-step><div data-step-media><img src="../layout/img/photo-beans-hand.jpg" alt="A hand reaching for a heap of roasted beans" loading="lazy"></div><span class="name">Beans, 250 g<small>Ground for you while you wait</small></span><span class="price">14.00</span></li>
+        <li data-step><div data-step-media><img src="../layout/img/photo-m61757972.jpg" alt="A woven basket of asparagus, avocados, peppers and tomatoes" loading="lazy"></div><span class="name">Saturday market box<small>Order by Thursday, collect at nine</small></span><span class="price">32.00</span></li>
+      </ul>
+      <div data-stage></div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

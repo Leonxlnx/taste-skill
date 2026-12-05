@@ -27,7 +27,7 @@ Load `assets/motion/motion.css` after the component styles and `motion.js` as a 
 | `data-scroll="steps"` | a block of `[data-step]` items and one `[data-stage]` | Each step holds its own `[data-step-media]`. On a desktop the pictures move into the sticky stage and change as each step crosses the middle of the screen; the other steps dim. Phones, reduced motion and no script show each step with its own picture. |
 | `data-scroll="pan"` | a block holding `[data-pan-stage] > [data-pan-track]` | A row of cards. On a desktop it is pinned and the page scroll moves it sideways; elsewhere it scrolls by touch with snap. |
 | `data-scroll="stack"` | a list of `[data-stack-card]` | The cards stick one over the other; the one underneath steps back to .95. |
-| `data-scroll="parallax"` | a frame holding one picture | The picture travels `--depth` (96px) more slowly than its frame. |
+| `data-scroll="parallax"` | a frame with its own height or aspect-ratio, holding one picture | The picture travels `--depth` (96px) more slowly than its frame. |
 | `data-scroll="grow"` | a full-bleed picture frame | It grows from an inset frame (`--from`, .76) to the full bleed as it reaches the middle. |
 | `data-scroll="scrub"` | any block | It gets `--m-p` from 0 to 1 as it crosses the screen; write the transform in your CSS. `data-range` picks `cover` (default), `enter`, `exit` or `contain`. |
 | `data-scroll="words"` | a statement (or its `[data-words]` child) | Its words light up in reading order as it rises, from 20% to full. |

@@ -1,0 +1,593 @@
+[
+ {
+  "id": "hero-centred-headline-then-wide-media",
+  "file": "assets/sections/hero-centred-headline-then-wide-media.html",
+  "kinds": [
+   "software",
+   "tech",
+   "product"
+  ],
+  "needs": {
+   "headline": true,
+   "lead": true,
+   "actions": 2,
+   "ui": "one wide product window"
+  },
+  "motion": [
+   "enter:stagger",
+   "scroll:grow"
+  ],
+  "summary": "A centred two-line headline, a short lead and two actions over one wide product window whose top shows on the first screen and grows to full width as it rises."
+ },
+ {
+  "id": "sec-asymmetric-two-portrait-lookbook",
+  "file": "assets/sections/sec-asymmetric-two-portrait-lookbook.html",
+  "kinds": [
+   "product",
+   "studio"
+  ],
+  "needs": {
+   "photos": 2,
+   "words": "one short paragraph",
+   "demoPhotos": [
+    "assets/layout/img/photo-beans-hand.jpg",
+    "assets/layout/img/photo-c8.jpg"
+   ]
+  },
+  "motion": [
+   "reveal:clip",
+   "reveal:lines",
+   "reveal:up",
+   "scroll:parallax"
+  ],
+  "summary": "Two bare portraits split 40/60, one black and white; the large one drifts slower than the page, the small one is drawn open."
+ },
+ {
+  "id": "sec-centred-display-cta-docking-pill",
+  "file": "assets/sections/sec-centred-display-cta-docking-pill.html",
+  "kinds": [
+   "gaming",
+   "tech",
+   "software"
+  ],
+  "needs": {
+   "headline": true,
+   "action": 1
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger"
+  ],
+  "summary": "The close on a black band: a two-line display headline rising by line and an outlined pill that fills under the pointer."
+ },
+ {
+  "id": "sec-centred-header-over-ui-card-collage",
+  "file": "assets/sections/sec-centred-header-over-ui-card-collage.html",
+  "kinds": [
+   "software"
+  ],
+  "needs": {
+   "photos": 1,
+   "ui": "3 small product cards",
+   "demoPhotos": [
+    "assets/layout/img/photo-c823.jpg"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger",
+   "reveal:up",
+   "scroll:scrub"
+  ],
+  "summary": "A centred header over a collage of one photograph and small product cards that drift at their own depths."
+ },
+ {
+  "id": "sec-centred-line-over-logo-marquee",
+  "file": "assets/sections/sec-centred-line-over-logo-marquee.html",
+  "kinds": [
+   "software",
+   "service",
+   "studio",
+   "tech"
+  ],
+  "needs": {
+   "logos": "8-20"
+  },
+  "motion": [
+   "reveal:up",
+   "scroll:marquee"
+  ],
+  "summary": "One centred line over a drifting row of customer logos that stops under the pointer."
+ },
+ {
+  "id": "sec-colour-panel-text-left-media-right",
+  "file": "assets/sections/sec-colour-panel-text-left-media-right.html",
+  "kinds": [
+   "product",
+   "software",
+   "service"
+  ],
+  "needs": {
+   "photos": 1,
+   "headline": true,
+   "action": 1,
+   "demoPhotos": [
+    "assets/photos/img/m117663639-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:clip",
+   "reveal:stagger",
+   "scroll:parallax"
+  ],
+  "summary": "A wide panel in the brand colour, the words left, a large photograph inset right and drawn open."
+ },
+ {
+  "id": "sec-copy-left-dark-form-card-right",
+  "file": "assets/sections/sec-copy-left-dark-form-card-right.html",
+  "kinds": [
+   "service",
+   "studio",
+   "software",
+   "place"
+  ],
+  "needs": {
+   "form": "name, company, email, message",
+   "contact": "phone and mail"
+  },
+  "motion": [
+   "hover:line",
+   "reveal:lines",
+   "reveal:stagger",
+   "reveal:up"
+  ],
+  "summary": "A contact band: a two-line heading, phone and mail on the left, a dark card with underline fields on the right."
+ },
+ {
+  "id": "sec-edge-split-title-above-full-width-media",
+  "file": "assets/sections/sec-edge-split-title-above-full-width-media.html",
+  "kinds": [
+   "place",
+   "product",
+   "studio"
+  ],
+  "needs": {
+   "photos": 1,
+   "words": "two display words",
+   "demoPhotos": [
+    "assets/objects/photo-kit/photos/room.jpg"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger",
+   "scroll:grow",
+   "scroll:parallax"
+  ],
+  "summary": "Two serif capital words flush left and right over a full-width photograph that grows from an inset frame."
+ },
+ {
+  "id": "sec-faq-sticky-title-contact-beside-accordion",
+  "file": "assets/sections/sec-faq-sticky-title-contact-beside-accordion.html",
+  "kinds": [
+   "place",
+   "service",
+   "product"
+  ],
+  "needs": {
+   "photos": 1,
+   "faq": "4-8 questions",
+   "contact": "phone or button",
+   "demoPhotos": [
+    "assets/photos/img/m108358720-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:clip",
+   "reveal:lines",
+   "reveal:stagger",
+   "reveal:up",
+   "scroll:parallax"
+  ],
+  "summary": "Open answers scrolling beside a sticky column with the title, one photograph and the desk's number."
+ },
+ {
+  "id": "sec-flat-screen-centred-display-line",
+  "file": "assets/sections/sec-flat-screen-centred-display-line.html",
+  "kinds": [
+   "gaming",
+   "tech",
+   "software",
+   "product"
+  ],
+  "needs": {
+   "words": "one display line of 6-12 words"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "scroll:turn"
+  ],
+  "summary": "One screen of a flat colour with one display line; it arrives on the page ground and turns to the brand colour."
+ },
+ {
+  "id": "sec-framed-parallax-photo-left-info-right-rows",
+  "file": "assets/sections/sec-framed-parallax-photo-left-info-right-rows.html",
+  "kinds": [
+   "studio",
+   "service"
+  ],
+  "needs": {
+   "photos": "2-4",
+   "items": "title, two lines, one figure",
+   "demoPhotos": [
+    "assets/layout/img/photo-949.jpg",
+    "assets/layout/img/photo-887.jpg",
+    "assets/layout/img/photo-855.jpg"
+   ]
+  },
+  "motion": [
+   "hover:zoom",
+   "reveal:lines",
+   "reveal:stagger",
+   "scroll:parallax"
+  ],
+  "summary": "Case studies as rows: a wide frame whose photograph drifts inside it, and a title, two lines and one figure on a chip."
+ },
+ {
+  "id": "sec-full-bleed-photo-caption-lower-left",
+  "file": "assets/sections/sec-full-bleed-photo-caption-lower-left.html",
+  "kinds": [
+   "product",
+   "place",
+   "service"
+  ],
+  "needs": {
+   "photos": 1,
+   "headline": true,
+   "link": 1,
+   "demoPhotos": [
+    "assets/layout/img/photo-c96.jpg"
+   ]
+  },
+  "motion": [
+   "hover:line",
+   "reveal:stagger",
+   "scroll:parallax"
+  ],
+  "summary": "A photograph past the side margins with its caption at the lower left over a dark fade; the picture drifts inside its frame."
+ },
+ {
+  "id": "sec-greying-line-list-beside-sticky-picture-card",
+  "file": "assets/sections/sec-greying-line-list-beside-sticky-picture-card.html",
+  "kinds": [
+   "product",
+   "place"
+  ],
+  "needs": {
+   "photos": "4-7",
+   "menu": "name, note, price",
+   "demoPhotos": [
+    "assets/layout/img/photo-c96.jpg",
+    "assets/layout/img/photo-c7.jpg",
+    "assets/layout/img/photo-c166.jpg",
+    "assets/layout/img/photo-c8.jpg",
+    "assets/layout/img/photo-beans-hand.jpg",
+    "assets/layout/img/photo-m61757972.jpg"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "scroll:parallax",
+   "scroll:steps"
+  ],
+  "summary": "A menu or price list in large lines; the line in the middle of the screen is dark and the sticky card beside it shows its photograph."
+ },
+ {
+  "id": "sec-grouped-ruled-lists-labels-left-rows-right",
+  "file": "assets/sections/sec-grouped-ruled-lists-labels-left-rows-right.html",
+  "kinds": [
+   "studio",
+   "service"
+  ],
+  "needs": {
+   "groups": "2-4",
+   "items": "names with counts"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger",
+   "reveal:up"
+  ],
+  "summary": "A very large title, then groups: each name in the left half, its ruled rows with counts in the right half."
+ },
+ {
+  "id": "sec-header-arrows-captioned-card-carousel",
+  "file": "assets/sections/sec-header-arrows-captioned-card-carousel.html",
+  "kinds": [
+   "place",
+   "product",
+   "studio"
+  ],
+  "needs": {
+   "photos": "5-8",
+   "items": "title, length, one line each",
+   "demoPhotos": [
+    "assets/scenes/_demo/photo-507.jpg",
+    "assets/photos/img/m111881197-1200.webp",
+    "assets/layout/img/photo-465.jpg",
+    "assets/moments/_demo/photo-1049.jpg",
+    "assets/photos/img/m108358720-1200.webp",
+    "assets/layout/img/photo-559.jpg"
+   ]
+  },
+  "motion": [
+   "hover:zoom",
+   "reveal:lines",
+   "reveal:stagger",
+   "reveal:up",
+   "scroll:pan",
+   "scroll:parallax"
+  ],
+  "summary": "A header with arrows, then a row of photo cards from the margin; pinned and carried sideways by the scroll on a desktop."
+ },
+ {
+  "id": "sec-hover-dim-giant-list-gliding-image",
+  "file": "assets/sections/sec-hover-dim-giant-list-gliding-image.html",
+  "kinds": [
+   "studio",
+   "service"
+  ],
+  "needs": {
+   "photos": "5-7",
+   "items": "name and one fact",
+   "demoPhotos": [
+    "assets/layout/img/photo-949.jpg",
+    "assets/layout/img/photo-954.jpg",
+    "assets/layout/img/photo-855.jpg",
+    "assets/layout/img/photo-887.jpg",
+    "assets/layout/img/photo-1081.jpg",
+    "assets/objects/photo-kit/photos/concrete.jpg"
+   ]
+  },
+  "motion": [
+   "hover:index",
+   "hover:line",
+   "reveal:stagger",
+   "reveal:up"
+  ],
+  "summary": "The work as very large names on a dark ground; pointing at one dims the rest and a picture window glides to it."
+ },
+ {
+  "id": "sec-pinned-centred-statement-char-reveal",
+  "file": "assets/sections/sec-pinned-centred-statement-char-reveal.html",
+  "kinds": [
+   "service",
+   "studio",
+   "software",
+   "place",
+   "product"
+  ],
+  "needs": {
+   "statement": "15-25 words"
+  },
+  "motion": [
+   "scroll:words"
+  ],
+  "summary": "One centred statement on its own screen; the screen holds while the words light up in reading order."
+ },
+ {
+  "id": "sec-pinned-giant-word-sequence",
+  "file": "assets/sections/sec-pinned-giant-word-sequence.html",
+  "kinds": [
+   "gaming",
+   "tech",
+   "software"
+  ],
+  "needs": {
+   "words": "3-6 single words with one line each"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "scroll:steps"
+  ],
+  "summary": "One giant word at a time in the centre of a held screen, each rising out of its mask as the scroll goes on."
+ },
+ {
+  "id": "sec-pinned-stacking-sheets-safe-area-frames",
+  "file": "assets/sections/sec-pinned-stacking-sheets-safe-area-frames.html",
+  "kinds": [
+   "service",
+   "studio",
+   "software"
+  ],
+  "needs": {
+   "steps": "3-5",
+   "photos": "one per step",
+   "demoPhotos": [
+    "assets/layout/img/photo-954.jpg",
+    "assets/layout/img/photo-887.jpg",
+    "assets/layout/img/photo-949.jpg",
+    "assets/layout/img/photo-1081.jpg"
+   ]
+  },
+  "motion": [
+   "hover:zoom",
+   "reveal:lines",
+   "reveal:up",
+   "scroll:parallax",
+   "scroll:stack"
+  ],
+  "summary": "A process as large sheets that stick one over the other, each with a big title and one photograph."
+ },
+ {
+  "id": "sec-pinned-three-step-media-panel-and-word-roller",
+  "file": "assets/sections/sec-pinned-three-step-media-panel-and-word-roller.html",
+  "kinds": [
+   "service",
+   "studio"
+  ],
+  "needs": {
+   "steps": 3,
+   "photos": "one per step",
+   "words": "a verb per step",
+   "demoPhotos": [
+    "assets/layout/img/photo-1068.jpg",
+    "assets/layout/img/photo-c823.jpg",
+    "assets/objects/photo-kit/photos/concrete.jpg"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "scroll:parallax",
+   "scroll:steps"
+  ],
+  "summary": "Three steps: a very large two-word line whose second word rolls with each step beside a photo panel that changes with it."
+ },
+ {
+  "id": "sec-quote-offset-dark-band",
+  "file": "assets/sections/sec-quote-offset-dark-band.html",
+  "kinds": [
+   "service",
+   "studio",
+   "software"
+  ],
+  "needs": {
+   "quote": "15-28 words",
+   "name": true
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up"
+  ],
+  "summary": "A short dark band with one client's words set large from a third of the width, the opening mark hanging."
+ },
+ {
+  "id": "sec-split-title-closing-on-growing-media",
+  "file": "assets/sections/sec-split-title-closing-on-growing-media.html",
+  "kinds": [
+   "studio",
+   "service",
+   "product"
+  ],
+  "needs": {
+   "photos": 1,
+   "words": "two display words",
+   "action": 1,
+   "demoPhotos": [
+    "assets/objects/photo-kit/photos/platform.jpg"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger",
+   "scroll:parallax",
+   "scroll:scrub"
+  ],
+  "summary": "The close: two huge words close in over a photograph that grows to nearly the full width, then one line and a button."
+ },
+ {
+  "id": "sec-stats-mixed-size-bento-big-numbers",
+  "file": "assets/sections/sec-stats-mixed-size-bento-big-numbers.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "needs": {
+   "figures": "4-5",
+   "ui": "one small chart"
+  },
+  "motion": [
+   "reveal:count",
+   "reveal:lines",
+   "reveal:stagger"
+  ],
+  "summary": "A colour ground holding a mixed bento of very large figures that count up once, one tall card with a chart."
+ },
+ {
+  "id": "sec-sticky-notched-media-beside-text-steps",
+  "file": "assets/sections/sec-sticky-notched-media-beside-text-steps.html",
+  "kinds": [
+   "software",
+   "tech"
+  ],
+  "needs": {
+   "steps": "3-5",
+   "ui": "one view per step"
+  },
+  "motion": [
+   "reveal:lines",
+   "scroll:steps"
+  ],
+  "summary": "A product tour: short steps scroll on the left while one sticky product window on the right changes to each step's view."
+ },
+ {
+  "id": "sec-tile-pair-caption-inside",
+  "file": "assets/sections/sec-tile-pair-caption-inside.html",
+  "kinds": [
+   "product",
+   "place",
+   "service"
+  ],
+  "needs": {
+   "photos": 2,
+   "headline": "one per tile",
+   "link": "one pill per tile",
+   "demoPhotos": [
+    "assets/photos/img/m130857602-1200.webp",
+    "assets/photos/img/m162973523-1200.webp"
+   ]
+  },
+  "motion": [
+   "hover:zoom",
+   "reveal:lines",
+   "reveal:scale",
+   "scroll:parallax"
+  ],
+  "summary": "Two equal photo tiles with their captions inside over a dark fade; the photographs settle as they arrive and grow under the pointer."
+ },
+ {
+  "id": "sec-wheel-panned-artwork-row-on-flat-ground",
+  "file": "assets/sections/sec-wheel-panned-artwork-row-on-flat-ground.html",
+  "kinds": [
+   "gaming",
+   "tech",
+   "product"
+  ],
+  "needs": {
+   "items": "5-8 cards",
+   "ui": "the product's own stats per card"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger",
+   "reveal:up",
+   "scroll:pan"
+  ],
+  "summary": "One row of tall cards on a flat ground, pinned and carried sideways by the scroll on a desktop."
+ },
+ {
+  "id": "sec-wordless-full-bleed-parallax-photo",
+  "file": "assets/sections/sec-wordless-full-bleed-parallax-photo.html",
+  "kinds": [
+   "place",
+   "product",
+   "studio",
+   "service"
+  ],
+  "needs": {
+   "photos": 1,
+   "demoPhotos": [
+    "assets/moments/_demo/photo-702-tall.jpg"
+   ]
+  },
+  "motion": [
+   "reveal:up",
+   "scroll:parallax"
+  ],
+  "summary": "One edge-to-edge photograph without words, a little taller than the screen, drifting slower than the page."
+ }
+]
