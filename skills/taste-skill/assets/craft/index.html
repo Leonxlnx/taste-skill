@@ -206,12 +206,12 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
 [data-pair="product-window"] .pw-row code i { font-style: normal; color: var(--faint); margin-right: 6px; }
 [data-pair="product-window"] .pw-kind { display: inline-flex; align-items: center; gap: 6px; }
 [data-pair="product-window"] .pw-kind::before { content: ""; width: 7px; height: 7px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--faint); }
-[data-pair="product-window"] .pw-kind[data-k="error"] { color: var(--accent); font-weight: 600; } [data-pair="product-window"] .pw-kind[data-k="error"]::before { background: var(--accent); box-shadow: none; }
-[data-pair="product-window"] .pw-kind[data-k="deploy"]::before { border-radius: 2px; background: var(--ink); box-shadow: none; }
+[data-pair="product-window"] .pw-kind[data-k="bounce"] { color: var(--accent); font-weight: 600; } [data-pair="product-window"] .pw-kind[data-k="bounce"]::before { background: var(--accent); box-shadow: none; }
+[data-pair="product-window"] .pw-kind[data-k="send"]::before { border-radius: 2px; background: var(--ink); box-shadow: none; }
 /* duration as a bar under the number: the eye compares lengths before it reads digits */
 [data-pair="product-window"] .pw-dur { display: grid; grid-template-columns: 52px 1fr; white-space: nowrap; align-items: center; gap: 8px; }
 [data-pair="product-window"] .pw-dur i { height: 4px; border-radius: 2px; background: var(--line-strong); width: calc(var(--d) * 1%); }
-[data-pair="product-window"] .pw-row[data-err] .pw-dur i { background: var(--accent); }
+[data-pair="product-window"] .pw-row[data-bad] .pw-dur i { background: var(--accent); }
 [data-pair="product-window"] .pw-rel { font: 11.5px var(--font-mono); color: var(--muted); }
 /* the one selected row: a tint, a 2 px bar in the focal colour, stronger text */
 [data-pair="product-window"] .pw-row[data-sel] { background: color-mix(in oklab, var(--accent) 6%, #fff); }
@@ -1533,117 +1533,117 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
 <article class="craft-pair" data-pair="product-window" id="product-window">
   <header class="craft-head">
     <h2>A product window of a web app</h2>
-    <p>An error monitor that puts errors, slow requests and deploys on one timeline. The crude window has the right content and no product around it. The finished one is a whole application: navigation, toolbar, a chart, ten rows, one selected error and its detail.</p>
+    <p>A mail delivery service for newsletters that puts sends, delays and bounces on one timeline. The crude window has the right content and no product around it. The finished one is a whole application: navigation, toolbar, a chart, eleven rows, one selected bounce and its detail.</p>
   </header>
   <div class="pair" data-layout="stack">
     <figure class="crude">
       <div class="stage">
 <div class="cw" role="img" aria-label="Crude: a table of eight events and an inspector in a plain bordered box">
-  <div class="cw-top">Tracewell / Storefront <span>Example</span></div>
-  <div class="cw-tabs"><b>Timeline</b><span>Production</span><span>16 Oct · UTC</span></div>
+  <div class="cw-top">Fernpost / Field Notes <span>Example</span></div>
+  <div class="cw-tabs"><b>Timeline</b><span>Newsletters</span><span>16 Oct · UTC</span></div>
   <div class="cw-body">
     <table>
       <tr><th>Time</th><th>Event</th><th>Result</th></tr>
-      <tr><td>14:08:21</td><td>○ <b>GET /inventory</b> Slow request</td><td>840 ms</td></tr>
-      <tr data-sel><td>14:07:46</td><td>● <b>POST /checkout</b> Error</td><td>500</td></tr>
-      <tr><td>14:07:12</td><td>○ <b>POST /checkout</b> Slow request</td><td>1.84 s</td></tr>
-      <tr><td>14:06:03</td><td>■ <b>checkout-api</b> Deploy</td><td>v2.18.4</td></tr>
-      <tr><td>14:04:51</td><td>● <b>GET /session</b> Error</td><td>502</td></tr>
-      <tr><td>14:03:28</td><td>■ <b>storefront</b> Deploy</td><td>v1.42.0</td></tr>
-      <tr><td>14:02:15</td><td>○ <b>GET /products</b> Slow request</td><td>920 ms</td></tr>
-      <tr><td>14:01:04</td><td>■ <b>checkout-api</b> Deploy</td><td>v2.18.3</td></tr>
+      <tr><td>14:08:21</td><td>○ <b>brevbox</b> Delayed</td><td>14 min</td></tr>
+      <tr data-sel><td>14:07:46</td><td>● <b>northmail</b> Bounce</td><td>550</td></tr>
+      <tr><td>14:07:12</td><td>○ <b>northmail</b> Delayed</td><td>31 min</td></tr>
+      <tr><td>14:06:03</td><td>■ <b>October letter</b> Send</td><td>18,400</td></tr>
+      <tr><td>14:04:51</td><td>● <b>kitemail</b> Bounce</td><td>552</td></tr>
+      <tr><td>14:03:28</td><td>■ <b>Receipts</b> Send</td><td>212</td></tr>
+      <tr><td>14:02:15</td><td>○ <b>posthaven</b> Delayed</td><td>15 min</td></tr>
+      <tr><td>14:01:04</td><td>■ <b>Welcome series</b> Send</td><td>96</td></tr>
     </table>
-    <div class="cw-side"><p>Selected error</p><p><b>POST /checkout</b><br>Upstream timeout</p><p><span>Status</span><span>500</span></p><p><span>Service</span><span>checkout-api</span></p><p><span>Occurred</span><span>14:07:46 UTC</span></p><p><span>Release</span><span>v2.18.4</span></p></div>
+    <div class="cw-side"><p>Selected bounce</p><p><b>northmail</b><br>Signature did not verify</p><p><span>Status</span><span>550</span></p><p><span>Stream</span><span>Newsletters</span></p><p><span>Occurred</span><span>14:07:46 UTC</span></p><p><span>Send</span><span>October letter</span></p></div>
   </div>
 </div>
       </div>
-      <figcaption><b>As built.</b> The hero window of a test page for an error monitor (round 7), rebuilt: eight rows and an inspector, no sidebar, no toolbar, 11 px grey text on grey, opaque #ddd borders, no shadow.</figcaption>
+      <figcaption><b>As built.</b> The hero window of a round 7 test page for a monitoring tool, rebuilt with the words of another product: eight rows and an inspector, no sidebar, no toolbar, 11 px grey text on grey, opaque #ddd borders, no shadow.</figcaption>
     </figure>
     <figure class="finished">
       <div class="stage">
-<div class="pw" role="img" aria-label="Finished: the whole application window with navigation, toolbar, error chart, ten events and the selected error's detail">
+<div class="pw" role="img" aria-label="Finished: the whole application window with navigation, toolbar, bounce chart, eleven events and the selected bounce in detail">
 
   <!-- 1. navigation: eight destinations with icons and counts, one active, then the projects -->
   <aside class="pw-side">
-    <div class="pw-org"><i><svg viewBox="0 0 14 14" width="12" height="12"><path d="M1 8h3l2-5 3 9 2-4h2" stroke="#fff" stroke-width="1.8"/></svg></i>Tracewell<svg viewBox="0 0 14 14" width="13" height="13"><path d="M4 5.500l3-3 3 3M4 8.500l3 3 3-3"/></svg></div>
+    <div class="pw-org"><i><svg viewBox="0 0 14 14" width="12" height="12"><path d="M1 8h3l2-5 3 9 2-4h2" stroke="#fff" stroke-width="1.8"/></svg></i>Fernpost<svg viewBox="0 0 14 14" width="13" height="13"><path d="M4 5.500l3-3 3 3M4 8.500l3 3 3-3"/></svg></div>
     <div class="pw-nav" data-on><svg viewBox="0 0 16 16"><path d="M2 4h12M2 8h12M2 12h12"/><circle cx="5" cy="4" r="1.500" fill="currentColor"/><circle cx="10.500" cy="8" r="1.500" fill="currentColor"/><circle cx="7" cy="12" r="1.500" fill="currentColor"/></svg>Timeline<em>218</em></div>
-    <div class="pw-nav"><svg viewBox="0 0 16 16"><path d="M8 2.200l6.200 10.800H1.800zM8 6.500v3M8 11.200v.1"/></svg>Errors<em data-hot>3</em></div>
-    <div class="pw-nav"><svg viewBox="0 0 16 16"><circle cx="8" cy="8.500" r="5.500"/><path d="M8 5.500v3l2 1.500M6 1.500h4"/></svg>Slow requests<em>41</em></div>
-    <div class="pw-nav"><svg viewBox="0 0 16 16"><path d="M8 1.800l5.500 3.100v6.200L8 14.200l-5.500-3.100V4.900zM2.500 4.900L8 8l5.500-3.100M8 8v6.200"/></svg>Deploys<em>12</em></div>
+    <div class="pw-nav"><svg viewBox="0 0 16 16"><path d="M8 2.200l6.200 10.800H1.800zM8 6.500v3M8 11.200v.1"/></svg>Bounces<em data-hot>3</em></div>
+    <div class="pw-nav"><svg viewBox="0 0 16 16"><circle cx="8" cy="8.500" r="5.500"/><path d="M8 5.500v3l2 1.500M6 1.500h4"/></svg>Delayed<em>41</em></div>
+    <div class="pw-nav"><svg viewBox="0 0 16 16"><path d="M8 1.800l5.500 3.100v6.200L8 14.200l-5.500-3.100V4.900zM2.500 4.900L8 8l5.500-3.100M8 8v6.200"/></svg>Sends<em>12</em></div>
     <div class="pw-nav"><svg viewBox="0 0 16 16"><path d="M4 11.500V7a4 4 0 0 1 8 0v4.500l1 1.500H3zM6.500 13.500a1.600 1.600 0 0 0 3 0"/></svg>Alerts</div>
-    <div class="pw-nav"><svg viewBox="0 0 16 16"><path d="M2 13V3M2 13h12M5 10.500l3-3.500 2.500 2 3-4.500"/></svg>Performance</div>
-    <div class="pw-group">Projects</div>
-    <div class="pw-nav"><b style="background:#e5484d"></b>Storefront<em>live</em></div>
-    <div class="pw-nav"><b style="background:#3e63dd"></b>checkout-api</div>
-    <div class="pw-nav"><b style="background:#30a46c"></b>inventory</div>
-    <div class="pw-nav"><b style="background:#f5a623"></b>session-gateway</div>
+    <div class="pw-nav"><svg viewBox="0 0 16 16"><path d="M2 13V3M2 13h12M5 10.500l3-3.500 2.500 2 3-4.500"/></svg>Reputation</div>
+    <div class="pw-group">Streams</div>
+    <div class="pw-nav"><b style="background:#e5484d"></b>Newsletters<em>live</em></div>
+    <div class="pw-nav"><b style="background:#3e63dd"></b>Receipts</div>
+    <div class="pw-nav"><b style="background:#30a46c"></b>Welcome series</div>
+    <div class="pw-nav"><b style="background:#f5a623"></b>Password mail</div>
     <div class="pw-group">Team</div>
     <div class="pw-nav"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.200"/><path d="M8 1.800v2M8 12.200v2M1.800 8h2M12.200 8h2M3.600 3.600l1.400 1.400M11 11l1.400 1.400M3.600 12.400L5 11M11 5l1.400-1.400"/></svg>Settings</div>
   </aside>
 
   <!-- 2. toolbar: where you are, what you are looking at, how to search -->
   <header class="pw-bar">
-    <span class="pw-crumb">Storefront&ensp;/&ensp;<b>Timeline</b></span>
-    <span class="pw-seg"><span data-on>Production</span><span>Staging</span></span>
+    <span class="pw-crumb">Field Notes&ensp;/&ensp;<b>Timeline</b></span>
+    <span class="pw-seg"><span data-on>Live</span><span>Test</span></span>
     <span class="pw-chip"><svg viewBox="0 0 14 14"><rect x="1.500" y="2.500" width="11" height="10" rx="2"/><path d="M1.500 5.500h11M4.500 1v2.500M9.500 1v2.500"/></svg>16 Oct, 13:40 to 14:10 UTC</span>
     <span class="pw-chip pw-search"><svg viewBox="0 0 14 14"><circle cx="6" cy="6" r="4"/><path d="M9.200 9.200l3 3"/></svg>Search events<kbd>/</kbd></span>
     <span class="pw-avatars"><span class="pw-av" style="background:#3e63dd">MK</span><span class="pw-av" style="background:#30a46c">JO</span><span class="pw-av" style="background:#8e4ec6">+2</span></span>
   </header>
 
   <main class="pw-main">
-    <!-- 3. the chart: one figure set large, one series in the focal colour, the deploys as marks on the same axis -->
+    <!-- 3. the chart: one figure set large, one series in the focal colour, the sends as marks on the same axis -->
     <section class="pw-chart">
-      <header><b>2.4%</b><span>of requests failed in the last 30 minutes</span><em>up from 0.3% after v2.18.4</em></header>
+      <header><b>2.4%</b><span>of mail bounced in the last 30 minutes</span><em>up from 0.3% after the October letter</em></header>
       <svg viewBox="0 0 620 132" preserveAspectRatio="none" aria-hidden="true">
         <defs><linearGradient id="pw-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e5484d" stop-opacity=".26"/><stop offset="1" stop-color="#e5484d" stop-opacity="0"/></linearGradient></defs>
         <!-- three gridlines at 6%: there to be felt, not read -->
         <g stroke="#1b1d21" stroke-opacity=".07"><path d="M0 28H620M0 62H620M0 96H620"/></g>
-        <!-- request volume as thin grey bars behind -->
+        <!-- mail volume as thin grey bars behind -->
         <g fill="#1b1d21" fill-opacity=".09"><rect x="6" y="84" width="5" height="34"/><rect x="16" y="80" width="5" height="38"/><rect x="26" y="86" width="5" height="32"/><rect x="36" y="78" width="5" height="40"/><rect x="46" y="82" width="5" height="36"/><rect x="56" y="76" width="5" height="42"/><rect x="66" y="80" width="5" height="38"/><rect x="76" y="74" width="5" height="44"/><rect x="86" y="78" width="5" height="40"/><rect x="96" y="72" width="5" height="46"/><rect x="106" y="76" width="5" height="42"/><rect x="116" y="70" width="5" height="48"/><rect x="126" y="74" width="5" height="44"/><rect x="136" y="72" width="5" height="46"/><rect x="146" y="68" width="5" height="50"/><rect x="156" y="72" width="5" height="46"/><rect x="166" y="66" width="5" height="52"/><rect x="176" y="70" width="5" height="48"/><rect x="186" y="74" width="5" height="44"/><rect x="196" y="68" width="5" height="50"/><rect x="206" y="64" width="5" height="54"/><rect x="216" y="70" width="5" height="48"/><rect x="226" y="66" width="5" height="52"/><rect x="236" y="62" width="5" height="56"/><rect x="246" y="68" width="5" height="50"/><rect x="256" y="64" width="5" height="54"/><rect x="266" y="60" width="5" height="58"/><rect x="276" y="66" width="5" height="52"/><rect x="286" y="62" width="5" height="56"/><rect x="296" y="58" width="5" height="60"/><rect x="306" y="64" width="5" height="54"/><rect x="316" y="60" width="5" height="58"/><rect x="326" y="66" width="5" height="52"/><rect x="336" y="62" width="5" height="56"/><rect x="346" y="58" width="5" height="60"/><rect x="356" y="64" width="5" height="54"/><rect x="366" y="60" width="5" height="58"/><rect x="376" y="56" width="5" height="62"/><rect x="386" y="62" width="5" height="56"/><rect x="396" y="58" width="5" height="60"/><rect x="406" y="64" width="5" height="54"/><rect x="416" y="60" width="5" height="58"/><rect x="426" y="66" width="5" height="52"/><rect x="436" y="62" width="5" height="56"/><rect x="446" y="58" width="5" height="60"/><rect x="456" y="64" width="5" height="54"/><rect x="466" y="68" width="5" height="50"/><rect x="476" y="62" width="5" height="56"/><rect x="486" y="66" width="5" height="52"/><rect x="496" y="60" width="5" height="58"/><rect x="506" y="64" width="5" height="54"/><rect x="516" y="68" width="5" height="50"/><rect x="526" y="62" width="5" height="56"/><rect x="536" y="66" width="5" height="52"/><rect x="546" y="60" width="5" height="58"/><rect x="556" y="64" width="5" height="54"/><rect x="566" y="58" width="5" height="60"/><rect x="576" y="62" width="5" height="56"/><rect x="586" y="66" width="5" height="52"/><rect x="596" y="60" width="5" height="58"/><rect x="606" y="64" width="5" height="54"/></g>
-        <!-- the error rate: flat until the deploy, then the climb -->
+        <!-- the bounce rate: flat until the send, then the climb -->
         <path d="M0 112L40 111 80 112 120 110 160 111 200 112 240 110 280 111 320 112 360 110 400 111 420 109 440 96 460 70 480 54 500 60 520 40 540 46 560 30 580 36 600 22 620 26V118H0Z" fill="url(#pw-fade)"/>
         <path d="M0 112L40 111 80 112 120 110 160 111 200 112 240 110 280 111 320 112 360 110 400 111 420 109 440 96 460 70 480 54 500 60 520 40 540 46 560 30 580 36 600 22 620 26" fill="none" stroke="#e5484d" stroke-width="2" vector-effect="non-scaling-stroke"/>
-        <!-- deploy marks on the same axis; the one that matters gets a label -->
+        <!-- the sends as marks on the same axis; the one that matters is solid -->
         <g stroke="#1b1d21" stroke-width="1" vector-effect="non-scaling-stroke"><path d="M150 14V118" stroke-opacity=".28" stroke-dasharray="2 3"/><path d="M300 14V118" stroke-opacity=".28" stroke-dasharray="2 3"/><path d="M420 14V118" stroke-opacity=".8"/></g>
         <path d="M0 118H620" stroke="#1b1d21" stroke-opacity=".16"/>
       </svg>
     </section>
     <!-- 4. the table: ten rows of typical data, three kinds, one selected -->
-    <div class="pw-th"><span>Time</span><span>Kind</span><span>Event</span><span>Duration</span><span>Release</span></div>
-    <div class="pw-row"><span>14:08:21</span><span class="pw-kind">Slow</span><span><code><i>GET</i>/inventory?store=ham-2</code></span><span class="pw-dur" style="--d:42">840 ms<i></i></span><span class="pw-rel">v3.2.0</span></div>
-    <div class="pw-row" data-sel data-err><span>14:07:46</span><span class="pw-kind" data-k="error">Error 500</span><span><code><i>POST</i>/checkout</code>&ensp;Upstream timeout</span><span class="pw-dur" style="--d:100">2.00 s<i></i></span><span class="pw-rel">v2.18.4</span></div>
-    <div class="pw-row"><span>14:07:12</span><span class="pw-kind">Slow</span><span><code><i>POST</i>/checkout</code></span><span class="pw-dur" style="--d:92">1.84 s<i></i></span><span class="pw-rel">v2.18.4</span></div>
-    <div class="pw-row"><span>14:06:03</span><span class="pw-kind" data-k="deploy">Deploy</span><span>checkout-api to production · Mira K.</span><span class="pw-dur" style="--d:0">48 s<i></i></span><span class="pw-rel">v2.18.4</span></div>
-    <div class="pw-row" data-err><span>14:04:51</span><span class="pw-kind" data-k="error">Error 502</span><span><code><i>GET</i>/session</code>&ensp;Bad gateway</span><span class="pw-dur" style="--d:30">610 ms<i></i></span><span class="pw-rel">v1.9.2</span></div>
-    <div class="pw-row"><span>14:03:28</span><span class="pw-kind" data-k="deploy">Deploy</span><span>storefront to production · Jonas O.</span><span class="pw-dur" style="--d:0">72 s<i></i></span><span class="pw-rel">v1.42.0</span></div>
-    <div class="pw-row"><span>14:02:15</span><span class="pw-kind">Slow</span><span><code><i>GET</i>/products?sort=new</code></span><span class="pw-dur" style="--d:46">920 ms<i></i></span><span class="pw-rel">v1.41.3</span></div>
-    <div class="pw-row"><span>14:01:04</span><span class="pw-kind" data-k="deploy">Deploy</span><span>checkout-api to production · Mira K.</span><span class="pw-dur" style="--d:0">51 s<i></i></span><span class="pw-rel">v2.18.3</span></div>
-    <div class="pw-row"><span>13:58:40</span><span class="pw-kind">Slow</span><span><code><i>GET</i>/cart</code></span><span class="pw-dur" style="--d:36">710 ms<i></i></span><span class="pw-rel">v2.18.2</span></div>
-    <div class="pw-row"><span>13:55:02</span><span class="pw-kind">Slow</span><span><code><i>GET</i>/inventory?store=ham-1</code></span><span class="pw-dur" style="--d:40">790 ms<i></i></span><span class="pw-rel">v3.2.0</span></div>
-    <div class="pw-row"><span>13:51:19</span><span class="pw-kind">Slow</span><span><code><i>GET</i>/search?q=lamp</code></span><span class="pw-dur" style="--d:38">760 ms<i></i></span><span class="pw-rel">v1.41.3</span></div>
+    <div class="pw-th"><span>Time</span><span>Kind</span><span>Event</span><span>Delay</span><span>Send</span></div>
+    <div class="pw-row"><span>14:08:21</span><span class="pw-kind">Delayed</span><span><code><i>MX</i>brevbox</code>&ensp;Greylisted, retry 2</span><span class="pw-dur" style="--d:42">14 min<i></i></span><span class="pw-rel">L-041</span></div>
+    <div class="pw-row" data-sel data-bad><span>14:07:46</span><span class="pw-kind" data-k="bounce">Bounce 550</span><span><code><i>MX</i>northmail</code>&ensp;Signature did not verify</span><span class="pw-dur" style="--d:100">0 s<i></i></span><span class="pw-rel">L-041</span></div>
+    <div class="pw-row"><span>14:07:12</span><span class="pw-kind">Delayed</span><span><code><i>MX</i>northmail</code>&ensp;Rate limited</span><span class="pw-dur" style="--d:92">31 min<i></i></span><span class="pw-rel">L-041</span></div>
+    <div class="pw-row"><span>14:06:03</span><span class="pw-kind" data-k="send">Send</span><span>October letter to 18,400 readers · Mira K.</span><span class="pw-dur" style="--d:0">48 s<i></i></span><span class="pw-rel">L-041</span></div>
+    <div class="pw-row" data-bad><span>14:04:51</span><span class="pw-kind" data-k="bounce">Bounce 552</span><span><code><i>MX</i>kitemail</code>&ensp;Mailbox full</span><span class="pw-dur" style="--d:30">0 s<i></i></span><span class="pw-rel">R-088</span></div>
+    <div class="pw-row"><span>14:03:28</span><span class="pw-kind" data-k="send">Send</span><span>Receipts to 212 buyers · automatic</span><span class="pw-dur" style="--d:0">2 s<i></i></span><span class="pw-rel">R-088</span></div>
+    <div class="pw-row"><span>14:02:15</span><span class="pw-kind">Delayed</span><span><code><i>MX</i>posthaven</code>&ensp;Greylisted, retry 1</span><span class="pw-dur" style="--d:46">15 min<i></i></span><span class="pw-rel">W-003</span></div>
+    <div class="pw-row"><span>14:01:04</span><span class="pw-kind" data-k="send">Send</span><span>Welcome series, step 3 to 96 readers</span><span class="pw-dur" style="--d:0">1 s<i></i></span><span class="pw-rel">W-003</span></div>
+    <div class="pw-row"><span>13:58:40</span><span class="pw-kind">Delayed</span><span><code><i>MX</i>brevbox</code>&ensp;Greylisted, retry 1</span><span class="pw-dur" style="--d:36">12 min<i></i></span><span class="pw-rel">W-003</span></div>
+    <div class="pw-row"><span>13:55:02</span><span class="pw-kind">Delayed</span><span><code><i>MX</i>altamail</code>&ensp;Connection timed out</span><span class="pw-dur" style="--d:40">13 min<i></i></span><span class="pw-rel">R-087</span></div>
+    <div class="pw-row"><span>13:51:19</span><span class="pw-kind">Delayed</span><span><code><i>MX</i>kitemail</code>&ensp;Rate limited</span><span class="pw-dur" style="--d:38">12 min<i></i></span><span class="pw-rel">R-087</span></div>
   </main>
 
   <!-- 5. the inspector: what the selected row means, with the micro-detail a real tool has -->
   <aside class="pw-insp">
-    <div><span class="pw-badge">Error 500 · first seen 14:07</span></div>
-    <div><h4>Upstream timeout in POST /checkout</h4><p>41 events, 38 users, since the deploy of v2.18.4.</p></div>
+    <div><span class="pw-badge">Bounce 550 · first seen 14:07</span></div>
+    <div><h4>northmail rejects the signature of the October letter</h4><p>41 bounces, 38 readers, since the send began.</p></div>
     <dl class="pw-facts">
-      <dt>Service</dt><dd>checkout-api</dd>
-      <dt>Release</dt><dd><span class="pw-rel">v2.18.4</span> · 103 s before</dd>
+      <dt>Stream</dt><dd>Newsletters</dd>
+      <dt>Send</dt><dd><span class="pw-rel">L-041</span> · 103 s before</dd>
       <dt>Assignee</dt><dd><span class="pw-av" style="background:#3e63dd;margin:0;box-shadow:none;width:20px;height:20px;font-size:9px">MK</span>Mira Kovac</dd>
-      <dt>Trace</dt><dd><span class="pw-rel">8f2c…a41e</span></dd>
+      <dt>Message</dt><dd><span class="pw-rel">8f2c…a41e</span></dd>
     </dl>
-<pre class="pw-trace"><b>TimeoutError</b>: payments, no answer in 2 s
-<i>  at</i> Payments.authorize <i>(payments.ts:88)</i>
-<mark><i>  at</i> createOrder <i>(order.ts:142)</i></mark><i>  at</i> POST /checkout <i>(routes/checkout.ts:31)</i>
-<i>  at</i> withSession <i>(session.ts:17)</i></pre>
+<pre class="pw-trace"><b>550 5.7.26</b>: mail rejected, not signed
+<i>  &gt;</i> MAIL FROM <i>(letters, Field Notes)</i>
+<mark><i>  &lt;</i> dkim=fail <i>(key "fn2" not found)</i></mark><i>  &lt;</i> spf=pass <i>(sender is allowed)</i>
+<i>  &lt;</i> 550 5.7.26 <i>(closing)</i></pre>
     <!-- what else moved with it: three counted rows, each with a bar -->
-    <div class="pw-also"><p>Also failing since the deploy</p>
-      <div><code>POST /checkout</code><i style="--d:100"></i><span>41</span></div>
-      <div><code>POST /checkout/retry</code><i style="--d:34"></i><span>14</span></div>
-      <div><code>GET /orders/latest</code><i style="--d:12"></i><span>5</span></div>
+    <div class="pw-also"><p>Also bouncing since the send</p>
+      <div><code>northmail</code><i style="--d:100"></i><span>41</span></div>
+      <div><code>northmail business</code><i style="--d:34"></i><span>14</span></div>
+      <div><code>altamail</code><i style="--d:12"></i><span>5</span></div>
     </div>
-    <div class="pw-acts"><span class="pw-btn" data-main>Roll back to v2.18.3</span><span class="pw-btn">Open trace<kbd>T</kbd></span></div>
+    <div class="pw-acts"><span class="pw-btn" data-main>Pause this send</span><span class="pw-btn">Open mail<kbd>M</kbd></span></div>
   </aside>
 </div>
       </div>
@@ -1653,12 +1653,12 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
   <section class="moves" aria-label="The moves that made the difference">
     <h3>The moves that made the difference</h3>
     <ol>
-<li><b>Whole screen</b> Navigation with eight destinations, a toolbar with breadcrumb, environment, time range and search, then chart, table and inspector. The crude window is one pane of a product, not a product.</li>
-<li><b>Typical data</b> Ten rows in three kinds, with real paths, services, durations and releases, and a chart of 62 volume bars. Each row is 36 px; the text is 13 px in three tones.</li>
-<li><b>One focal colour</b> Red appears only on what failed: the rate line, two error rows, the count in the navigation, the badge and one trace line. Everything else is ink at four strengths.</li>
-<li><b>One selected state</b> The failing request is tinted 6%, has a 2 px bar on its left, and the inspector explains it. The deploy before it is the one solid mark on the chart.</li>
+<li><b>Whole screen</b> Navigation with eight destinations, a toolbar with breadcrumb, mode, time range and search, then chart, table and inspector. The crude window is one pane of a product, not a product.</li>
+<li><b>Typical data</b> Eleven rows in three kinds, with mail providers, reasons, delays and sends, and a chart of 62 volume bars. Each row is 36 px; the text is 13 px in three tones.</li>
+<li><b>One focal colour</b> Red appears only on what failed: the rate line, two bounce rows, the count in the navigation, the badge and one line of the log. Everything else is ink at four strengths.</li>
+<li><b>One selected state</b> The bounced message is tinted 6%, has a 2 px bar on its left, and the inspector explains it. The send before it is the one solid mark on the chart.</li>
 <li><b>Hairlines</b> Every border is the ink at 9 or 16%, 1 px. The window has a 1 px ring, a tight shadow and a wide one; the crude one has opaque #ddd lines and no shadow.</li>
-<li><b>Micro-detail</b> Counts, avatars, a keyboard hint, method prefixes in mono, duration bars, a trace id, a highlighted line of a stack trace. Each is small; together they say this is used.</li>
+<li><b>Micro-detail</b> Counts, avatars, a keyboard hint, record prefixes in mono, delay bars, a message id, a highlighted line of the mail log. Each is small; together they say this is used.</li>
     </ol>
   </section>
 </article>
