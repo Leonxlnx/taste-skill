@@ -77,12 +77,12 @@ a design studio's "work", the same oven twice in a row.
 ```bash
 node <skill>/scripts/photos.mjs list                       # trades: detail frames dealt by default, land, can lead
 node <skill>/scripts/photos.mjs list --places              # the place names the library knows, for --place
-node <skill>/scripts/photos.mjs pick --trade bakery --sections oven,dough,bread --pictures 14 \
+node <skill>/scripts/photos.mjs pick --trade bike --shop --sections repairs,parts --pictures 14 \
      --history .taste-skill/history.json
 node <skill>/scripts/photos.mjs pick --trade cafe --sections hero,bar,bar,coffee,coffee,beans,beans,hands --draft-lead --pictures 12 \
      --history .taste-skill/history.json                                                     # no client photographs
 node <skill>/scripts/photos.mjs pick --trade guesthouse --sections hero,breakfast --pictures 12 \
-     --draft-lead --own-land --place "Lofoten, Norway" --history .taste-skill/history.json
+     --draft-lead --own-land --place "Westfjords, Iceland" --history .taste-skill/history.json
 node <skill>/scripts/photos.mjs search --trade "yoga studio" --out .                       # what the library lacks: stand-ins
 node <skill>/scripts/photos.mjs search "linen weave" --count 8 --out .                     # a material detail
 node <skill>/scripts/photos.mjs fetch <ids> [--hero <lead id>] --out . [--big id] [--lqip]   # run from the project root
@@ -110,8 +110,8 @@ node <skill>/scripts/photos.mjs credits --out . --write     # the footer line an
   review held back (`weak`, with its reason in `photos.json`) is never dealt.
 - **The land is only ever the client's own.** Library land is a draft stand-in, dealt only for the region a `--place` or the `--brief` names (as the lead; `--own-land` adds the land sections).
   A photograph's source names its places, the most exact first (Westfjords, Iceland), and a frame is dealt when its
-  most exact name is the client's place, or the client's place is a broader one it lies in. `--place "Lofoten, Norway"`
-  deals Lofoten; `--place Iceland` every photograph of Iceland; `--place "Reykjavik, Iceland"` neither the Westfjords nor
+  most exact name is the client's place, or the client's place is a broader one it lies in. `--place Westfjords`
+  deals the Westfjords; `--place Iceland` every photograph of Iceland; `--place "Reykjavik, Iceland"` neither the Westfjords nor
   a frame tagged only "Iceland" (a broader tag than the client's place is never dealt); names match whole, so "Senjavegen"
   is not Senja. Several places go in one value: `--place "Iceland; Norway; Faroe Islands"`. A place the source names
   overrides `--setting`; `--setting coast,mountain,...` only narrows frames whose source names no place, and never

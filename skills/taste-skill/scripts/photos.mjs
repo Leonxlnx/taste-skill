@@ -6,7 +6,7 @@
     node <skill>/scripts/photos.mjs list --trade hotel            every photograph a trade may be dealt
     node <skill>/scripts/photos.mjs list --places                 the place names the library knows, for --place
     node <skill>/scripts/photos.mjs pick --trade cafe --sections hero,bar,roastery,coffee,visit --seed s1 --history .taste-skill/history.json
-                                    [--count 6] [--tone light|dark] [--place "Lofoten, Norway"] [--setting coast,mountain]
+                                    [--count 6] [--tone light|dark] [--place "Westfjords, Iceland"] [--setting coast,mountain]
                                     [--pictures 12] [--brief BRIEF.md] [--draft-lead | --no-client-photos] [--own-land] [--shop] [--mono] [--commons-only] [--json]
     node <skill>/scripts/photos.mjs pick --product-without-photos   a physical product with no photographs: no library frame; prints the picture ladder
     node <skill>/scripts/photos.mjs search "yoga studio interior" [--trade wellness] [--count 12] [--min 1600] [--orientation landscape|portrait] [--out .]
@@ -33,7 +33,7 @@
                   when the --brief or --place names its region (a lead needs no --own-land); with no region, its frames still come and the hero is the statement. --no-client-photos is the same flag.
     --own-land    the brief says the client IS that landscape (a tour, a lodge on its own land): with --place, frames
                   of that place (landscape, road) are dealt. --place names the place as the library names it
-                  ("Lofoten, Norway", "Iceland; Faroe Islands"; list --places): a frame is dealt when its source
+                  ("Westfjords, Iceland", "Iceland; Faroe Islands"; list --places): a frame is dealt when its source
                   names the client's place exactly or a place inside it; a broader tag (Iceland for Reykjavik) is not.
                   --setting (coast, mountain, lake...) only narrows frames with no named place.
   A physical product uses the client's picture; without one, its UI, output and facts (a drawing only on a drawn page).
@@ -795,7 +795,7 @@ const LAND_SUBJECTS = new Set(['landscape', 'road', 'street', 'sky']);
 function listPlaces() {
   const n = new Map();
   for (const p of lib.photos) if (p.where && !p.weak && p.quality >= 7) for (const w of p.where) n.set(w, (n.get(w) || 0) + 1);
-  console.log('place names the library knows (--place takes one as written, most exact first: "Lofoten, Norway"; a frame is dealt when its source names your place or one inside it):');
+  console.log('place names the library knows (--place takes one as written, most exact first: "Westfjords, Iceland"; a frame is dealt when its source names your place or one inside it):');
   for (const [w, c] of [...n].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))) console.log('  ' + w.padEnd(24) + c);
 }
 function list() {
