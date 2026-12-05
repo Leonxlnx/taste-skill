@@ -213,4 +213,30 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
   assert.match(printed.stdout, /^  align +.*A dealt pattern's own heading alignment wins inside its section/m);
   ok('heading alignment: a pattern\'s own wins in its section (align in plan.json, the PLAN line, data-align="centre"); data-align elsewhere FAILs pattern-align');
 }
+// a dealt hero option built in place of the dealt hero (r10 Lumen: the plan's alternative heroes failed deal-drift), and no
+// hero window under 880 x 480: a split's five columns hold about 483px, so a desktop window runs across
+{
+  const { builtHeroOption } = await import(pathToUrl(path.join(root, 'scripts/lib/pattern-check.mjs')));
+  const plan = { patterns: { heroes: [{ id: 'hero-split-text-left-device-mockups-right', form: 'hero-product' }, { id: 'hero-centred-headline-then-wide-media', form: 'hero-media-below' }] } };
+  const hero = (id) => `<main><section class="hero"${id ? ` data-pattern="${id}"` : ''}><h1>Calls become notes</h1><p>Every sales call written into the CRM.</p></section></main>`;
+  assert.equal(builtHeroOption(hero('hero-centred-headline-then-wide-media'), plan), 'hero-centred-headline-then-wide-media', 'a built hero option is found');
+  assert.equal(builtHeroOption(hero(null), plan), null, 'a hero without data-pattern is no option');
+  assert.equal(builtHeroOption(hero('hero-tilted-sticker-word-pair'), plan), null, 'a hero option the plan did not deal');
+  assert.equal(builtHeroOption(hero('hero-centred-headline-then-wide-media'), {}), null, 'no dealt options');
+  assert.ok(fs.readFileSync(path.join(root, 'scripts/gate.mjs'), 'utf8').includes("builtHeroOption(html, machine)"), 'gate.mjs deal-drift does not read the built hero option');
+  const heroes = JSON.parse(fs.readFileSync(path.join(root, 'assets/layout/heroes.json'), 'utf8')).heroes;
+  const windowed = new Set(heroes.filter((x) => x.window).map((x) => x.id));
+  const hdir = fs.mkdtempSync(path.join(temp, 'window-'));
+  fs.mkdirSync(path.join(hdir, '.taste-skill'));
+  let splits = 0;
+  for (let i = 0; i < 24; i++) {
+    const r = spawnSync(process.execPath, [path.join(root, 'scripts/start.mjs'), 'plan', '--page', 'software', '--has', 'ui', '--seed', 'window-' + i, '--no-recent', '--no-record', '--redeal', '--brief', 'Lumen writes the CRM notes of every sales call'], { cwd: hdir, encoding: 'utf8', windowsHide: true, timeout: 60000 });
+    assert.equal(r.status, 0, r.stderr);
+    const q = JSON.parse(fs.readFileSync(path.join(hdir, '.taste-skill/plan.json'), 'utf8'));
+    if (windowed.has(q.hero) && ['split', 'collage', 'triptych'].includes(q.hero)) { splits++; assert.equal(q.headline, 'across', `seed ${i}: a ${q.hero} hero with a product window was dealt the split headline (five columns, under 880px)`); }
+  }
+  assert.ok(splits > 0, 'no split or collage hero in 24 software deals');
+  for (const p of families.heroes.filter((x) => x.deal && ['hero-product', 'hero-split'].includes(x.form))) assert.match(p.recipe, /880 × 480px/, p.id + ': its recipe does not hold the window to 880 x 480');
+  ok(`a built hero option is the page's hero for deal-drift; ${splits} split or collage heroes with a product window all run the window across (880 x 480)`);
+}
 fs.rmSync(dir, { recursive: true, force: true });

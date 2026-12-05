@@ -1138,6 +1138,11 @@ if (cmd === 'deal') {
   let headline = 'across';
   if (hero.id === 'place' && (form === 'split' || form === 'bleed' && acrossRoll < .5)) headline = 'split';
   if (split && opt('view') !== 'wide' && (expressive || acrossRoll >= stackChance)) headline = 'split';
+  // a hero window of the product's own UI needs 880 x 480 at 1440 (SKILL.md, compose.md): beside a split's copy it gets
+  // five of twelve columns, about 483px, so a desktop window always runs across below the headline; only a phone view
+  // (300 x 600) fits beside it (r10 Lumen: a five-column window could not meet the rule)
+  const windowHero = !!hero.window && assets.has('ui') && !/\b(?:phone|mobile|ios|android|iphone)\b/i.test(briefWords);
+  if (split && windowHero && headline === 'split') headline = 'across';
   if (keep?.headline) headline = keep.headline;
   // a show gradient behind a hero whose headline runs across above the window: the words take the field's top, not its
   // left (r8: the left text zone fought the headline across and the window's 420 px)

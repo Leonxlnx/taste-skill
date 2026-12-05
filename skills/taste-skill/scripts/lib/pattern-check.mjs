@@ -63,6 +63,15 @@ function swaps(dot) {
   for (const m of t.matchAll(/^[ \t>*-]*\**Pattern\**[ \t]*:[ \t]*`?([a-z0-9-]+)`?[ \t]*(?:->|→)[ \t]*`?([a-z0-9-]+)`?[ \t]*\|[ \t]*(\S.{3,})$/gim)) out.set(m[1], { to: m[2], why: m[3].trim() });
   return out;
 }
+// a hero option the plan dealt (plan.json patterns.heroes, the PLAN's "hero option" lines) built in place of the dealt
+// hero, with data-pattern="<id>" and real content: its id, else null. The gate's deal-drift then takes the hero, its
+// variant and its peek from that option (r10 Lumen: the plan's alternative heroes failed deal-drift when used)
+export function builtHeroOption(html, plan) {
+  const ids = (plan?.patterns?.heroes || []).map(x => x && x.id).filter(Boolean);
+  if (!ids.length || !html) return null;
+  const built = patterned(strip(html));
+  return ids.find(id => built.get(id)) || null;
+}
 export function patternChecks(html, dot) {
   let plan;
   try { plan = JSON.parse(fs.readFileSync(path.join(dot, 'plan.json'), 'utf8')); } catch { return []; }

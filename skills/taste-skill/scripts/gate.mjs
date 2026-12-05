@@ -766,9 +766,14 @@ async function dealDrift(html, dot, kind, page, frame, source) {
     for (const id of machine.moments || []) if (!archived.has(id) && !has('data-moment',id) && !replacements.has(id)) record('moment', id);
     if (machine.scene && !archived.has(machine.scene) && !has('data-big-scene',machine.scene)) record('scene',machine.scene);
     if (frame) {
+      // a hero option the plan dealt (plan.json patterns.heroes, "hero option 1/2" in the PLAN) built in place of the dealt
+      // hero, with its data-pattern: the hero, its variant and its peek are that option's (r10 Lumen: the plan's
+      // alternative heroes failed deal-drift when used)
+      const heroOption = (await import('./lib/pattern-check.mjs')).builtHeroOption(html, machine);
       for (const key of ['hero','entrance','nav','footer','close','buttons','mark']) {
         if (key === 'nav' && frame.nav === 'direct') continue;
         if (key === 'mark' && frame.mark === 'client-logo') continue;
+        if (key === 'hero' && heroOption) continue;
         // the contract's hero entrance (references/motion.md, SKILL.md rule 5) is data-enter="stagger": it stands for a
         // dealt quiet fade or rise, which the PLAN now prints as the stagger
         if (key === 'entrance' && frame.entrance === 'stagger' && ['fade','rise'].includes(machine.entrance)) continue;
@@ -776,9 +781,9 @@ async function dealDrift(html, dot, kind, page, frame, source) {
             (!frame.entrance || ['still','off','focus','exposure','aperture','doors','product-at-work'].includes(frame.entrance))) continue;
         if (machine[key] && machine[key] !== frame[key]) record(key,machine[key],frame[key]);
       }
-      if (machine.heroVariant && !has('data-view',machine.heroVariant)) record('hero variant',machine.heroVariant);
+      if (machine.heroVariant && !heroOption && !has('data-view',machine.heroVariant)) record('hero variant',machine.heroVariant);
       for (const [part,label] of [['heroPeek','hero--peek'],['heroBook','hero-book']]) {
-        if (machine[part] !== true || frame[part]) continue;
+        if (machine[part] !== true || frame[part] || (part === 'heroPeek' && heroOption)) continue;
         const msg = part === 'heroBook'
           ? 'The hero has 0 booking bars and the plan in ' + which + ' requires 1, so add the hero-book form from hero-place.html inside the hero.'
           : 'The plan in ' + which + ' requires a peek hero and the page has none, so use the hero--peek layout for its product window.';
