@@ -322,6 +322,10 @@ if (want('craft-subjects')) {
     'proof-row': /port logistics|quaylink|vessel|berth/i,
     section: /port logistics|truck|vessel|berth|\bquay\b/i,
     'photo-menu': /café|cardamom/i, 'photo-set': /café|vierlande/i, camera: /thermal|germanium|°C|LWIR/i, callout: /thermal|germanium|°C|LWIR|256 × 192/i, icons: /habit|streak/i, 'route-map': /bakery/i, 'data-picture': /habit|stretch|streak/i, pricing: /error|deploy|storefront|checkout-api|tracewell|\bevents?\b/i, 'phone-app': /habit|stretch|read ten|call home|lights out|\bflint\b/i,
+    // craft-2: the last eight (a pair's own id is left out of its pattern: "bun-rope" and "quay-box" are ids of the drawing)
+    bun: /cardamom|kardemumma|pearl sugar|bakery/i, 'shop-front': /caf[eé]|bakery|\bbuns?\b|kaffe|bullar|\bbaker\b/i, quote: /electrician|thermal|breaker|°C|256 × 192/i,
+    'dark-hero': /error|deploy|tracewell|checkout|storefront|dev teams/i, 'product-window': /error|deploy|tracewell|checkout|storefront|slow request/i,
+    'feature-grid': /habit|pebble|streak|\bflint\b|stretch/i, 'iso-object': /drone|warehouse|pallet|\brack/i, quay: /container|\bship\b|berth|port logistics|docker|\bhull\b|crane/i,
   };
   assert.ok(SUBJECT['game-hero'].test('A pixel-art roguelike about a tiny mushroom knight') && SUBJECT.mascot.test('Flint, the stone that keeps a habit tracker company'), 'the scan finds the old subjects');
   const gallery = fs.readFileSync(path.join(SKILL, 'assets/craft/index.html'), 'utf8');
