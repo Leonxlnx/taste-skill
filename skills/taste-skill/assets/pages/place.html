@@ -508,12 +508,8 @@
       }
       /* a phone: the heading block 40px (--head-gap) above what follows it */
       @media (max-width: 650px) {
-        #brew-counter .intro,
-        .ref-page .ref-close .intro {
+        #brew-counter .intro {
           margin-bottom: var(--head-gap);
-        }
-        #main .ref-close .btn {
-          margin-top: var(--s-5);
         }
       }
       #bean-journal .intro {
@@ -963,8 +959,9 @@
         #main #close .reading-column {
           display: block;
         }
+        /* the close's heading block stands --head-gap (40px) above its button, as every heading block on a phone */
         #main #close .reading-column p {
-          margin: 12px 0 20px;
+          margin: 12px 0 var(--head-gap);
         }
         #main #proof .stage > svg {
           height: auto;
