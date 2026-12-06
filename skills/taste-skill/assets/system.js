@@ -543,7 +543,14 @@ function pictures() {
     if (img.complete && img.getAttribute('src') && !img.naturalWidth) img.decode().catch(() => fail(img));
     else img.addEventListener('error', () => fail(img), { once: true });
   });
-  const eager = () => document.querySelectorAll('img[loading="lazy"]').forEach(img => { img.loading = 'eager'; });
+  // a lazy picture whose sizes starts with auto (photos.mjs prints it so) is first given its own laid-out width, so the
+  // file its srcset picks fits its box once it turns eager (auto alone counts only while lazy). Never one a scene grows
+  // to the full screen: that one keeps the list after auto
+  const eager = () => document.querySelectorAll('img[loading="lazy"]').forEach(img => {
+    const w = img.offsetWidth;
+    if (/^\s*auto\b/i.test(img.getAttribute('sizes') || '') && w > 0 && !img.closest('[data-big-scene]')) img.sizes = w + 'px';
+    img.loading = 'eager';
+  });
   const idle = window.requestIdleCallback || (f => setTimeout(f, 200));
   if (document.readyState === 'complete') idle(eager);
   else window.addEventListener('load', () => idle(eager), { once: true });

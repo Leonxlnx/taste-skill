@@ -31,7 +31,7 @@ Reading the numbers:
 | Effect, object or component module loaded, never mounted | 1 or 2 | 3 or more |
 | Broken request, sideways overflow | | any |
 
-Sizes are KiB (1024 bytes). The 2.2x rule already covers a 2x screen; a photo that is also upscaled (natural under 0.75x shown) warns. "Never mounted" counts entry files only (`effect.js`, `object.js`, `component.js`, a ui `fragment.js`); shared helpers such as `photo-kit` never count. An object has no marker, so objects are judged by count: more object modules loaded than canvases or fallback hosts drawn.
+Sizes are KiB (1024 bytes). The 2.2x rule already covers a 2x screen; a picture inside a held scene (`[data-big-scene]`) is not counted, as the scene grows it, up to the full screen. photos.mjs fetch hands out a 300, 600 and 1200 with sizes="auto, ...", which passes it in any slot; a photo that is also upscaled (natural under 0.75x shown) warns. "Never mounted" counts entry files only (`effect.js`, `object.js`, `component.js`, a ui `fragment.js`); shared helpers such as `photo-kit` never count. An object has no marker, so objects are judged by count: more object modules loaded than canvases or fallback hosts drawn.
 
 ## Every visual renders
 

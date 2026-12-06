@@ -733,4 +733,48 @@ if (browser && want('demo-loop')) {
   assert(before.faded.length > 0, 'the 2.5.4 demo loop should show a part-faded word: ' + JSON.stringify(before));
   ok('the demo loop changes its row and toast in place, never part-faded (' + now.row.join(', ') + '; ' + now.toast.join(' / ') + '); the 2.5.4 part faded ' + before.faded.length + ' word states, like "' + before.faded[0] + '"');
 }
+// ---------------------------------------------------------------- fix-20 item 4: the default photo hand-out passes perf
+// r11 Haus Alma re-encoded kit photographs with ffmpeg to pass perf: photos.mjs handed any picture but the hero its 1200
+// alone (sizes 50vw), and perf counts a file over 2.2x its shown width as oversized (four or more FAIL), so a row of
+// cards or a strip of thumbnails failed. Now fetch adds a 300 and a 600 (ffmpeg) and prints sizes="auto, ...";
+// system.js gives a lazy auto picture its laid-out width before it turns it eager. A row of three cards and four
+// thumbnails from the hand-out passes the oversized check; the same slots with the 2.5.4 hand-out (the 1200 alone)
+// fail it. A picture inside a held scene (grown to the full screen) is never counted.
+if (browser && want('photo-weight')) {
+  const site = path.join(TMP, 'photo-weight');
+  fs.mkdirSync(site, { recursive: true });
+  const ids = ['m106905779', 'm108358720', 'm111881197', 'm130857602'];
+  const f = node([path.join(SKILL, 'scripts/photos.mjs'), 'fetch', ids.join(','), '--out', site]);
+  assert.equal(f.status, 0, f.stderr + f.stdout);
+  const tags = f.stdout.split('\n').filter((l) => l.startsWith('<img '));
+  assert.equal(tags.length, 4, f.stdout);
+  for (const t of tags) {
+    assert.match(t, / sizes="auto, /, 'the hand-out has no sizes auto: ' + t);
+    assert.match(t, /-300\.webp 300w, [^"]*-600\.webp 600w, [^"]*-1200\.webp 1200w/, 'the hand-out has no 300 and 600: ' + t);
+  }
+  fs.mkdirSync(path.join(site, 'assets'), { recursive: true });
+  fs.copyFileSync(path.join(SKILL, 'assets/system.js'), path.join(site, 'assets/system.js'));
+  // the 2.5.4 hand-out of the same frames: the 1200 alone, sized for half the screen
+  const old = (t) => t.replace(/srcset="[^"]*"/, (m) => 'srcset="' + m.match(/assets\/img\/photo-[^ ]*-1200\.webp 1200w/)[0] + '"').replace(/sizes="auto, /, 'sizes="');
+  const page = (list) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Photo slots</title><style>body{margin:0;font:18px/1.5 Georgia,serif}main{max-width:1200px;margin:0 auto;padding:0 40px}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:1100px 0 80px}.thumbs{display:flex;gap:16px;margin-bottom:900px}.thumbs img{width:200px;height:150px}img{display:block;width:100%;height:auto;object-fit:cover}
+.sc .tile{width:220px}</style></head><body><main><h1>Photo slots</h1>
+<div class="row">${list.slice(0, 3).join('')}</div><div class="thumbs">${list.join('')}</div>
+<section class="sc" data-big-scene="thumbnail-becomes-the-stage"><div class="tile">${list[3].replace(/ sizes="[^"]*"/, ' sizes="(max-width: 1023px) 100vw, 50vw"').replace(/srcset="[^"]*"/, (m) => 'srcset="' + m.match(/assets\/img\/photo-[^ ]*-1200\.webp 1200w/)[0] + '"')}</div></section>
+</main><script type="module" src="assets/system.js"></script></body></html>`;
+  const perf = (name, html) => {
+    const file = path.join(site, name + '.html');
+    fs.writeFileSync(file, html);
+    const out = path.join(site, name + '.json');
+    const r = node([path.join(SKILL, 'scripts/perf.mjs'), file, '--w', '1440', '--runs', '1', '--port', '5760', '--json', out], site);
+    assert.ok([0, 1].includes(r.status), name + ': ' + r.stderr);
+    const res = JSON.parse(fs.readFileSync(out, 'utf8')).results;
+    return (Array.isArray(res) ? res : Object.values(res)).flatMap((x) => x.rows || x).find((x) => /^oversized images/.test(x.name));
+  };
+  const now = perf('handout', page(tags));
+  const before = perf('handout-254', page(tags.map(old)));
+  assert.equal(now?.verdict, 'PASS', 'the hand-out in a row of three and four thumbnails: ' + JSON.stringify(now));
+  assert.ok(before && before.verdict !== 'PASS' && before.value >= 4, 'the 2.5.4 hand-out should be oversized in the same slots: ' + JSON.stringify(before));
+  ok(`the photo hand-out (300, 600, 1200 and sizes auto) passes perf's oversized check in a row of three and four thumbnails, the scene's grown picture not counted; the 2.5.4 hand-out in the same slots: ${before.value} oversized (${before.verdict}, ${before.note})`);
+}
 console.log('round-10: all checks passed');

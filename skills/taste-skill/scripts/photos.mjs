@@ -56,7 +56,9 @@
   file inside the weight caps (a hero 400 KB, any other 250 KB: a larger one is left out of the srcset; the page's
   images together stay under 2,400 KiB at 1440, the figure perf.mjs FAILs above: fetch prints the estimate), writes
   credits.json and prints the <img> to paste, with data-source="library-057" (a search result: data-source="stand-in")
-  and data-subject. A --hero also gets a
+  and data-subject. Any picture but the hero also gets a 300 and a 600 (made with ffmpeg from the 1200) and
+  sizes="auto, ...": its own box picks the file (system.js sets that width before it turns a lazy picture eager), so a
+  card row or a thumbnail strip passes perf.mjs's oversized check without re-encoding. A --hero also gets a
   780x975 (4:5) crop for the phone (a <picture>, needs ffmpeg) and sizes="100vw"; without ffmpeg its phone sizes term
   covers a 4:5 box instead. Either way it carries data-phone-fill, so a place hero's photograph may grow on a phone into
   what its words leave (assets/layout/layout.css). The hero's 2x at 1440 (2880 wide) is not
@@ -934,12 +936,26 @@ function cropFile(from, to, focus) {
   try { moveFile(tmp, to); } catch { try { fs.rmSync(tmp, { force: true }); } catch { /* left */ } return false; }
   return fs.existsSync(to);
 }
+// a smaller width of a library frame for small slots (a card in a row, a thumbnail): scaled from its smallest file
+// (perf.mjs counts a file over 2.2x its shown width as oversized: a 1200 alone is over for any slot under 546px, so
+// the row and thumbnail slots take the 300 and 600; r11 Haus Alma made these by hand with ffmpeg)
+const SMALL_STEPS = [300, 600];
+function scaleFile(from, to, w) {
+  if (!hasFfmpeg()) return false;
+  const tmp = path.join(path.dirname(to), `.${path.basename(to)}.${process.pid}.${Math.random().toString(36).slice(2, 10)}.webp`);
+  const r = ffmpeg(['-loglevel', 'error', '-n', '-i', from, '-vf', `scale=${w}:-2:flags=lanczos`, '-c:v', 'libwebp', '-quality', '76', '-compression_level', '6', tmp]);
+  if (r.status !== 0 || !fs.existsSync(tmp)) { try { fs.rmSync(tmp, { force: true }); } catch { /* none */ } return false; }
+  try { moveFile(tmp, to); } catch { try { fs.rmSync(tmp, { force: true }); } catch { /* left */ } return false; }
+  return fs.existsSync(to);
+}
 function sizesFor(p, hero) {
   const r = Math.max(1, Math.round(p.ratio * 100) / 100);
   // a hero without its phone crop: on a phone the file must cover a 4:5 box (the place hero grows to it), so its width there is the box's height times the ratio
   if (hero) return hero === 'crop' ? '100vw' : `(max-width: 639px) ${Math.ceil(r * 125)}vw, 100vw`;
-  if (p.orientation === 'landscape' && !p.wide) return `(max-width: 639px) ${Math.round(r * 125)}vw, (max-width: 1023px) 100vw, 50vw`;
-  return '(max-width: 1023px) 100vw, 50vw';
+  // any other picture is lazy: sizes auto (its own laid-out width picks the file; system.js sets that width in px before
+  // it fetches the lazy ones), the list after it for a browser without auto
+  if (p.orientation === 'landscape' && !p.wide) return `auto, (max-width: 639px) ${Math.round(r * 125)}vw, (max-width: 1023px) 100vw, 50vw`;
+  return 'auto, (max-width: 1023px) 100vw, 50vw';
 }
 const LIB_DIR = path.join(HERE, '..', 'assets', 'photos');
 // a file fetch copies or writes: a plain name (letters, digits, dot, dash, underscore) that resolves inside its folder, never a path
@@ -1004,6 +1020,11 @@ async function fetchCmd() {
           const name = 'photo-' + id + '-' + f.w + path.extname(f.file);
           copyFile(libFile(f), fileIn(dir, name));
           files.push({ file: name, w: f.w, kb: Math.round(fs.statSync(fileIn(dir, name)).size / 1024) });
+        }
+        // any picture but the hero also gets a 300 and a 600 for the small slots (ffmpeg; without it the srcset starts at the library's smallest)
+        if (!isHero) for (const w of SMALL_STEPS.filter((x) => x < files[0].w).reverse()) {
+          const name = 'photo-' + id + '-' + w + '.webp';
+          if (scaleFile(fileIn(dir, files[0].file), fileIn(dir, name), w)) files.unshift({ file: name, w, kb: kb(fileIn(dir, name)) });
         }
       } else {
         const big = Math.min(isHero ? 1920 : 1280, p.width || 1920);
@@ -1070,7 +1091,7 @@ async function fetchCmd() {
     console.log('\npage images at 1440 (the file each of the ' + wt.length + ' photograph' + (wt.length === 1 ? '' : 's') + ' in this folder loads, the hero at 2x): about ' + n(total) + ' KiB of ' + n(PAGE_KIB.fail) + ' - ' + verdict);
     if (total > PAGE_KIB.warn) console.log('  heaviest: ' + [...wt].sort((a, b) => b.kb - a.kb).slice(0, 3).map((r) => r.n + ' ' + r.kb + ' KiB').join(', '));
   }
-  if (tags.length) console.log('\nthe <img> for each (the hero is sized 100vw, as Recipe 3 shows it full width, with a 780x975 phone crop in a <picture>; keep data-phone-fill on the hero picture or img; any other picture is sized for a half-width or full-width frame: set sizes to the shown width; the hero eager, the rest lazy, none hidden or faded in; a photograph in a nav menu, a tab, a carousel or a sideways-scrolling row drops loading="lazy", which may never fire there; data-source and data-subject stay on every picture):\n' + tags.join('\n'));
+  if (tags.length) console.log('\nthe <img> for each (the hero is sized 100vw, as Recipe 3 shows it full width, with a 780x975 phone crop in a <picture>; keep data-phone-fill on the hero picture or img; any other picture carries sizes="auto, ..." and a 300, 600 and 1200 file, so its own box picks the file (keep it lazy; a picture a scene grows to the full screen keeps the list after auto); the hero eager, the rest lazy, none hidden or faded in; a photograph in a nav menu, a tab, a carousel or a sideways-scrolling row drops loading="lazy", which may never fire there; data-source and data-subject stay on every picture):\n' + tags.join('\n'));
   console.log('\n' + slash(credFile) + '\nonce the page\'s markup uses these files (credits reads the page for them, so not before): node ' + cmdPath(path.join(HERE, 'photos.mjs')) + ' credits --out ' + cmdPath(out) + (rel !== 'assets/img' ? ' --dir ' + rel : '') + ' prints the footer credits for the photographs it uses');
   if (failed.length) { console.log('\nnot saved:\n' + failed.join('\n')); process.exitCode = 1; }
 }
