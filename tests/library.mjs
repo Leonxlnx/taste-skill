@@ -165,9 +165,28 @@ for (let i = 0; i < 10; i++) {
   const d = dealLibrary({ kind: 'place', content: { pictures: true }, rand: rng('place-kit-' + i), manifest: kitManifest, rows: ROWS.place.map((t, j) => ({ id: 'r' + j, text: t, family: t.split(' |')[0], shows: t.split('shows ')[1] })) });
   assert.ok(!d.sections.some(s => s.id === 'sec-pinned-giant-word-sequence'), 'a gaming kit section on a place page');
   for (const s of d.sections) { const p = byId.get(s.id); assert.ok(s.kit || (p.deal && !p.webgl), 'place: ' + s.id); }
-  if (i === 0) assert.ok(d.sections.some(s => s.kit), 'a fitting kit section was not dealt first');
 }
-ok('rows are matched by form (UI and photo forms only with that material, no fit no pattern), kit sections first, no WebGL, cursor or art piece off tech and gaming');
+ok('rows are matched by form (UI and photo forms only with that material, no fit no pattern), no WebGL, cursor or art piece off tech and gaming');
+// deal-2 item 1: no kit-first. A kit section and the library's patterns of one form compete at one weight (the kit came
+// first, so a form with one kit section got it on every page); one the folder's last plan dealt is never dealt again
+// while another fits, and one of its recent pages at a quarter
+{
+  const kitAll = JSON.parse(fs.readFileSync(path.join(root, 'assets/sections/manifest.json'), 'utf8'));
+  const marquee = 'sec-centred-line-over-logo-marquee';
+  const logoRow = [{ id: '#logos', family: 'logo-wall', shows: 'six customer logos', text: 'six customer logos' }];
+  const dealt = (extra, i) => dealLibrary({ kind: 'software', rows: logoRow, content: { ui: true, logos: true }, rand: rng('kit-first-' + i), manifest: kitAll, ...extra }).sections[0]?.id;
+  const others = new Set(); let kit = 0, kitLast = 0, kitRecent = 0;
+  for (let i = 0; i < 200; i++) {
+    const a = dealt({}, i); if (a === marquee) kit++; else others.add(a);
+    if (dealt({ last: [marquee] }, i) === marquee) kitLast++;
+    if (dealt({ recent: [marquee] }, i) === marquee) kitRecent++;
+  }
+  assert.ok(others.size >= 3, 'the logos row saw only ' + others.size + ' library patterns beside the kit section');
+  assert.ok(kit > 0 && kit < 200 * 2 / (others.size + 1), `the kit section ${marquee} took ${kit} of 200 logo rows beside ${others.size} library patterns: it still comes first`);
+  assert.equal(kitLast, 0, 'the kit section the last plan dealt was dealt again');
+  assert.ok(kitRecent < kit, 'a recent kit section kept its full weight');
+  ok(`no kit-first: the logos kit section takes ${kit} of 200 logo rows beside ${others.size} library patterns (${kitRecent} when recent, 0 when the last plan had it)`);
+}
 
 // the plan prints and records them
 const temp = process.env.TASTE_SKILL_TMP || os.tmpdir();
@@ -396,7 +415,7 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
 }
 // weak fits (r10 Ostra: three news article cards on a shop's pieces) and kit sections (r10: 3 of 10 builders started from
 // one): a pattern whose name gives it a subject only on a row about it, a family bound to one content keeps its forms, an
-// annotated plate is a picture, and a kit section of any of a row's forms wins
+// annotated plate is a picture, and kit sections of a row's forms are dealt among the patterns
 {
   const pieces = { id: '#pieces', family: 'inventory', shows: 'sheets, pillowcases and throws with prices', text: 'sheets, pillowcases and throws with prices' };
   const journal = { id: '#journal', family: 'event-list', shows: 'the latest news and articles from the studio', text: 'the latest news and articles from the studio' };
@@ -420,7 +439,7 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
     kitsDealt += d.sections.filter((s) => s.kit).length; deals++;
     for (const s of d.sections.filter((x) => x.kit)) assert.ok(rowForms(rows.find((r) => r.id === s.row), CONTENT[kind]).includes(s.form), s.id + ' dealt on a row whose forms it does not fit');
   }
-  assert.ok(kitsDealt / deals >= 2, 'kit sections per deal: ' + (kitsDealt / deals).toFixed(1));
+  assert.ok(kitsDealt / deals >= 1 && kitsDealt / deals <= 4, 'kit sections per deal: ' + (kitsDealt / deals).toFixed(1));
   ok(`no news, article or link-index pattern on a shop's pieces (a journal row takes one ${news} of 20 times); bound families keep their forms; ${(kitsDealt / deals).toFixed(1)} kit sections a deal on place, service and software`);
 }
 // a kit section is dealt by its manifest entry's own form when library.mjs's KIT_FORMS table does not name it, and the
@@ -428,7 +447,8 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
 {
   const faqRow = { id: '#questions', family: 'faq', shows: 'questions before the stay' };
   const priceRow = { id: '#prices', family: 'pricing', shows: 'the three room rates' };
-  const deal = (manifest, row) => dealLibrary({ kind: 'place', rows: [row], content: { pictures: true }, rand: rng('kit-form-' + row.id), manifest }).sections.find((s) => s.row === row.id);
+  // (the kit competes with the library at one weight: the entry is looked for over 40 seeds, the first deal that has it)
+  const deal = (manifest, row) => { let first = null; for (let i = 0; i < 40; i++) { const s = dealLibrary({ kind: 'place', rows: [row], content: { pictures: true }, rand: rng('kit-form-' + row.id + i), manifest }).sections.find((x) => x.row === row.id); first ||= s; if (s && manifest.some((m) => m.id === s.id)) return s; } return first; };
   const own = { id: 'sec-test-own-form-only', file: 'assets/sections/sec-test-own-form-only.html', kinds: ['place'], form: 'faq', needs: {}, motion: [], summary: 'A test entry.' };
   let s = deal([own], faqRow);
   assert.equal(s?.id, own.id, 'a manifest entry outside KIT_FORMS was not dealt by its own form: ' + JSON.stringify(s));

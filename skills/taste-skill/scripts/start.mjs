@@ -1173,7 +1173,7 @@ if (cmd === 'deal') {
       sceneAfter = { row: nextRow, ground: 'ground-inverse' };
     }
   }
-  const library = keep?.patterns || dealLibrary({ kind: page, rows: sceneAt ? contentRows.filter(r => r.id !== sceneAt) : contentRows, content: libContent, temper, rand: rng(seed + ':library'), recent: (h.patterns || []).slice(-24), manifest: kitSections, secondGround, scene: !!motion.scene, order: contentRows.map(r => r.id), sceneRow: sceneAt });
+  const library = keep?.patterns || dealLibrary({ kind: page, rows: sceneAt ? contentRows.filter(r => r.id !== sceneAt) : contentRows, content: libContent, temper, rand: rng(seed + ':library'), recent: (h.patterns || []).slice(-24), last: Array.isArray(h.patternsLast) ? h.patternsLast : [], manifest: kitSections, secondGround, scene: !!motion.scene, order: contentRows.map(r => r.id), sceneRow: sceneAt });
   // the page's one big moment (SKILL.md rule 5, the peak): the dealt scene, else a kit section that holds its stage
   // (manifest "big"), on the row that suits it. Every page gets one, whatever its temper (r10: 0 scenes on 10 pages)
   let big = keep ? keep.big || null : null;
@@ -1202,6 +1202,8 @@ if (cmd === 'deal') {
     }
   }
   if (!keep) h.patterns = [...(h.patterns || []), ...library.sections.map(s => s.id), ...library.heroes.map(x => x.id)].slice(-40);
+  // the last plan's section patterns: the next plan in this folder deals none of them again while another fits (library.mjs)
+  if (!keep) h.patternsLast = library.sections.map(s => s.id);
   const sub = {};
   if (page === 'gaming' && !assets.has('art')) sub.illustrate = "draw the game's own world";
   if (['product', 'tech'].includes(page) && !assets.has('photo')) sub.illustrate = 'show the product itself in a built picture';

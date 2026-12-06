@@ -54,7 +54,8 @@ const needOk = (p, n) => { const v = p.fits?.needs?.[n]; return typeof v === 'nu
 // Only the curated patterns are dealt (deal: true in patterns.json: seen on two sites or more, one of them a company
 // site, never a loader, a gate, a never-scrolling or art piece; WebGL ones on tech and gaming pages only), each by its
 // form. A section row asks for forms from its family and its subject; a photo form needs photographs, a UI form the
-// product's UI. The kit's finished sections (assets/sections/manifest.json) of a fitting form come first.
+// product's UI. The kit's finished sections (assets/sections/manifest.json and its manifest-*.json fragments) of a fitting
+// form compete with the patterns at one weight.
 const AFFINITY = {
   software: { software: 1, tech: 0.8, product: 0.45, studio: 0.4, editorial: 0.35, gaming: 0.3, service: 0.35, place: 0.2 },
   gaming: { gaming: 1, software: 0.6, tech: 0.6, studio: 0.5, editorial: 0.45, product: 0.35 },
@@ -186,7 +187,9 @@ const neverMove = p => /bounce|elastic|back\.out|overshoot/i.test((p.blueprint?.
   || (p.trigger === 'time' && ['text-split-reveal', 'counter'].includes(p.kind));
 
 // rows: [{ id, text, family, shows }] after the hero; content: { pictures, ui, logos, steps, list, figures, words } of the
-// page; rand: a seeded generator; recent: ids dealt to this folder lately; manifest: assets/sections/manifest.json
+// page; rand: a seeded generator; recent: ids dealt to this folder lately; last: the ids the folder's last plan dealt
+// (history.json patternsLast), none of them dealt again while another fits; manifest: the kit's sections
+// (lib/kit-manifest.mjs: manifest.json and every manifest-*.json beside it)
 // secondGround: the page's sections stand on two grounds; a colour turn turns a section to that second ground, so a page
 // on one ground is dealt none (r10 Studio Vale: one ground and a colour turn that needed a second)
 // a kit section that pins a stage beside steps (manifest motion scroll:steps on a steps or product-tour section) needs a row
@@ -198,13 +201,13 @@ const stepsRow = (row, content) => !!content.steps || /\b(?:steps?|stages?|how i
 // beside it; without one, one such section at most (r11 Kanto: a scene and the pinned giant-word sequence on one page)
 // order: every content row id of the page in its order (the scene's row too); sceneRow: the row the scene stands on.
 // Returns pinned: the rows that hold a pinned stage of the deal (a kit section, a pattern or a move)
-export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recent = [], manifest = [], secondGround = true, scene = false, order = null, sceneRow = null }) {
+export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recent = [], last = [], manifest = [], secondGround = true, scene = false, order = null, sceneRow = null, exclude = [] }) {
   const L = loadLibrary();
   const draw = (list, k) => { const top = list.filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, k); let t = rand() * top.reduce((n, x) => n + x[1], 0); for (const x of top) if ((t -= x[1]) <= 0) return x[0]; return top[top.length - 1]?.[0] || null; };
   // a kit section's form: the table's for the first sections, else the manifest entry's own, else its library pattern's
   const kitForm = m => KIT_FORMS[m.id] || (typeof m.form === 'string' && m.form.trim()) || L.byId.get(m.id)?.form || null;
   const kits = (Array.isArray(manifest) ? manifest : []).filter(m => m && m.id && kitFits(m, kind, content));
-  const taken = new Set();
+  const taken = new Set(exclude);
   const sections = [];
   const rowOrder = Array.isArray(order) && order.length ? order : rows.map(r => r.id);
   const pinned = new Set(sceneRow ? [sceneRow] : []);
@@ -218,31 +221,32 @@ export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recen
     if (!forms.length) continue;
     const about = (String(row.family || '') + ' ' + String(row.shows || '') + ' ' + String(row.text || '')).toLowerCase().replace(/-/g, ' ');
     let dealt = null;
-    // a finished kit section of any of the row's forms wins, the best form first (r10: 3 of 10 builders started from one)
+    // the kit's finished sections and the library's curated patterns compete at one weight within a form (2.5.4 deal-2: the
+    // kit came first, so a form with one kit section got it on every page: 77% of the dealt patterns were kit sections,
+    // a place saw 9 distinct patterns over 40 pages). The row's first two forms that have a candidate, the second at half
+    // weight; a kit section or pattern of this folder's recent pages at a quarter, one of the last plan's at none while
+    // another fits (never the same section twice in a row); on the page, never one twice (taken)
+    const pool = [];
+    let found = 0;
+    const away = (id, w) => w * (recent.includes(id) ? 0.25 : 1);
     for (const f of forms) {
+      if (found >= 2) break;
+      const before = pool.length;
       // a kit section that holds its stage (manifest big) is the page's peak: never the first row after the hero of a
-      // longer page (bigPlace below)
+      // longer page (bigPlace below), never beside a scene or a second one
       const fit = kits.filter(m => !m.id.startsWith('hero-') && kitForm(m) === f && !taken.has(m.id) && subjectOk(m.id, about) && (!pinnedSteps(m, f) || stepsRow(row, content)) && !(m.big && (scene || ri === 0 && rows.length >= 3 || sections.some(s => kits.find(k => k.id === s.id)?.big))) && !(kitPins(m) && besidePin(row.id)));
-      if (fit.length) { const m = draw(fit.map(x => [x, recent.includes(x.id) ? 0.3 : 1]), fit.length); dealt = { id: m.id, form: f, kit: m.file || ('assets/sections/' + m.id + '.html'), pins: kitPins(m), why: 'a finished kit section for ' + formName(f) + (m.summary ? ': ' + short(m.summary, 14) : '') }; break; }
-    }
-    // else a library pattern of the row's first two forms that have one, the second at half weight, so a row is not
-    // always the same form; a pattern whose name gives it a subject only on a row about that subject
-    if (!dealt) {
-      const pool = [];
-      let found = 0;
-      for (const f of forms) {
-        if (found >= 2) break;
-        const before = pool.length;
-        for (const p of L.patterns.sections) {
-          if (!p.deal || taken.has(p.id) || p.form !== f || !materialOk(p, content) || (temper === 'quiet' && livelyOnly(p)) || !subjectOk(p.id, about) || (pins(p) && besidePin(row.id))) continue;
-          const aff = affinity(p, kind); if (!aff) continue;
-          pool.push([p, aff * (1 + Math.log2(1 + (p.sites || 1)) / 3) * (recent.includes(p.id) ? 0.25 : 1) * (found ? 0.5 : 1)]);
-        }
-        if (pool.length > before) found++;
+      for (const m of fit) pool.push([{ m, f }, away(m.id, found ? 0.5 : 1)]);
+      for (const p of L.patterns.sections) {
+        if (!p.deal || taken.has(p.id) || p.form !== f || fit.some(m => m.id === p.id) || !materialOk(p, content) || (temper === 'quiet' && livelyOnly(p)) || !subjectOk(p.id, about) || (pins(p) && besidePin(row.id))) continue;
+        const aff = affinity(p, kind); if (!aff) continue;
+        pool.push([{ p, f }, away(p.id, aff * (found ? 0.5 : 1))]);
       }
-      const p = draw(pool, 8);
-      if (p) dealt = { id: p.id, form: p.form, kit: null, pins: pins(p), why: formName(p.form) + ' for ' + (row.shows ? '"' + short(row.shows, 10) + '"' : 'this row') + ' (seen on ' + p.sites + ' sites, ' + p.companySites + ' of them companies)' };
+      if (pool.length > before) found++;
     }
+    const fresh = pool.map(([x, w]) => [x, last.includes((x.m || x.p).id) ? 0 : w]);
+    const pick = draw(fresh.some(([, w]) => w > 0) ? fresh : pool, pool.length);
+    if (pick?.m) { const m = pick.m; dealt = { id: m.id, form: pick.f, kit: m.file || ('assets/sections/' + m.id + '.html'), pins: kitPins(m), why: 'a finished kit section for ' + formName(pick.f) + (m.summary ? ': ' + short(m.summary, 14) : '') }; }
+    else if (pick?.p) { const p = pick.p; dealt = { id: p.id, form: p.form, kit: null, pins: pins(p), why: formName(p.form) + ' for ' + (row.shows ? '"' + short(row.shows, 10) + '"' : 'this row') + ' (seen on ' + p.sites + ' sites, ' + p.companySites + ' of them companies)' }; }
     if (!dealt) continue;
     taken.add(dealt.id);
     if (dealt.pins) pinned.add(row.id);
