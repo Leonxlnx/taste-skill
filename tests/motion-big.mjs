@@ -159,7 +159,7 @@ document.querySelector('.panel')?.classList.add('on');
   const B = of(floor, 'motion-big');
   assert.equal(B.length, 1, 'a page of reveals and a parallax: ' + show(floor));
   assert.match(B[0].msg, /no big moment: nothing is held on screen for a screen of scroll or more/);
-  assert.match(B[0].fix, /a held or scrubbed stage that changes at least half the screen over 1\.5 to 3 screens of scroll.*references\/motion\.md, The peak/);
+  assert.match(B[0].fix, /a held or scrubbed stage that changes at least half the screen over 1 to 3 screens of scroll.*references\/motion\.md, The peak/);
   const corner = await gate('corner', page({ stage: 'corner' }));
   assert.equal(of(corner, 'motion-big').length, 1, 'a held screen where one dot changes: ' + show(corner));
   assert.match(of(corner, 'motion-big')[0].msg, /largest held stage, #story .*stays for 2(\.\d+)? screens of scroll while \d+% of the screen changes inside it \(40% at least\)/);
