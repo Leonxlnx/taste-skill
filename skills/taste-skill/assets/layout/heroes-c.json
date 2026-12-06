@@ -528,6 +528,80 @@
     "bars without values, or more than six",
     "a count-up that loops or runs longer than 1.5 s"
    ]
+  },
+  {
+   "id": "headline-photo-strip",
+   "name": "Headline over a strip of photographs",
+   "from": "bakeries, barbers, workshops and practices that show the work in one row: a large two-line headline at the top left, then three to five photographs side by side, then the address and hours",
+   "demo": "hero-headline-photo-strip.html",
+   "job": "A large headline stands at the top left, its one button at the right end of the same row. Under it runs one row of four photographs, equal in height and three columns wide each, from the left line to the right line. Two facts (where, when) and one sentence close the screen under the strip. Each photograph shows one subject and they alternate close and wide; none carries a caption.",
+   "types": {
+    "place": 3,
+    "service": 3,
+    "product": 1,
+    "software": 0,
+    "gaming": 0
+   },
+   "needs": [
+    "photo"
+   ],
+   "avoid": [
+    "ui"
+   ],
+   "h1": {
+    "token": "own: clamp(38px, 38px + (100vw − 390px) × 46 / 1050, 84px); with data-hero-scale the kit's size",
+    "size": [
+     84,
+     38
+    ],
+    "leading": 1,
+    "lines": [
+     2,
+     2
+    ],
+    "maxChars": 34,
+    "maxCharsAt": {
+     "quiet": 40,
+     "large": 30
+    }
+   },
+   "grid": {
+    "h1": "columns 1 to 9",
+    "button": "columns 10 to 12, ending on the right line, on the headline's last baseline",
+    "strip": "four photographs of 3 columns each, to the foot",
+    "facts": "columns 1 to 6 under the strip",
+    "sentence": "columns 7 to 12 under the strip"
+   },
+   "at1440": {
+    "hero": "900px tall. Content edges at x 80 and 1360.",
+    "h1": "84px on 2 lines at x 80, y 104.",
+    "strip": "four photographs of 302 × 476px, 24px apart, from y 320.",
+    "facts": "14px, from y 830, with a 16px sentence on 2 lines beside them."
+   },
+   "at390": {
+    "hero": "844px tall. Content edges at x 24 and 366.",
+    "h1": "38px on 2 lines at x 24, y 80, then a full-width button.",
+    "strip": "two by two, each 165 × 241px, 12px apart.",
+    "facts": "side by side under the photographs."
+   },
+   "moment": "none",
+   "moments": [],
+   "grounds": [],
+   "effects": [],
+   "scales": [
+    "large",
+    "quiet"
+   ],
+   "aligns": [
+    "left"
+   ],
+   "mistakes": [
+    "three photographs of the same kind: alternate close and wide, hands and room",
+    "photographs of different heights without a rule",
+    "a caption on every photograph",
+    "fewer than three photographs (that is a split), or more than five",
+    "the strip as a slider on a phone: it stands two by two"
+   ]
   }
  ]
 }

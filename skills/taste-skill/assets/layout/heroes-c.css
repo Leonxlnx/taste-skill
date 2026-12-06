@@ -333,3 +333,42 @@ main > .hero--number-led { min-height: var(--vh100, 100svh); }
   .hero--number-led .hero__foot { gap: var(--s-5); justify-items: stretch; }
   .hero--number-led .hero__bars { gap: var(--s-4); margin-top: 0; }
 }
+
+/* ---------------------------------------------------------------- headline-photo-strip
+   A large headline at the top left with the action at its right end, and under it one row of four photographs
+   side by side, equal in height, each three columns wide; three facts and one sentence close the screen.
+   Each photograph shows one subject and they alternate close and wide. No captions.
+   <section class="hero hero--headline-photo-strip"><div class="wrap"><div class="hero-text hero__in">
+   <div class="hero__top"><h1>Wood-oven bread,<br>baked before six.</h1><div class="btn-row">..</div></div>
+   <div class="hero__strip"><figure class="hero__media"><img ..></figure> x 4</div>
+   <div class="hero__foot"><dl class="hero__facts"><div><dt>..</dt><dd>..</dd></div> x 3</dl><p class="hero__lead">..</p></div></div></div></section> */
+main > .hero--headline-photo-strip { min-height: var(--vh100, 100svh); display: flex; flex-direction: column; padding-top: calc(var(--nav) + var(--s-6)); padding-bottom: var(--s-6); }
+main > .hero--headline-photo-strip > .wrap { flex: 1 1 auto; display: flex; flex-direction: column; }
+main > .hero--headline-photo-strip > .wrap > .hero-text { flex: 1 1 auto; }
+/* the headline at the size the form was studied at; a page with data-hero-scale takes the kit's size instead */
+:root:root:not([data-hero-scale]) .hero--headline-photo-strip h1 { font-size: clamp(38px, calc(38px + (100vw - 390px) * 46 / 1050), 84px); }
+:root:root .hero--headline-photo-strip h1 { line-height: 1; max-width: none; margin: 0; }
+.hero--headline-photo-strip .hero__top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; }
+.hero--headline-photo-strip .hero__top > h1 { grid-column: 1 / span 9; }
+.hero--headline-photo-strip .hero__top > .btn-row { grid-column: 10 / -1; justify-content: flex-end; margin: 0 0 .4em; }
+.hero--headline-photo-strip .hero__strip { flex: 1 1 260px; min-height: 260px; margin-top: var(--s-7); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
+.hero--headline-photo-strip .hero__strip > .hero__media { margin: 0; min-height: 0; height: 100%; border-radius: var(--r-md); }
+.hero--headline-photo-strip .hero__foot { margin-top: var(--s-5); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+.hero--headline-photo-strip .hero__facts { grid-column: 1 / span 6; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2) var(--gutter); }
+.hero--headline-photo-strip .hero__facts > div { grid-column: auto; }
+.hero--headline-photo-strip .hero__facts dd { font-size: var(--t-small); }
+.hero--headline-photo-strip .hero__foot > .hero__lead { grid-column: 7 / -1; font-size: var(--t-body); line-height: 1.5; margin: 0; max-width: 52ch; }
+@media (max-width: 1023px) {
+  /* a tall screen: the four photographs stand two by two */
+  .hero--headline-photo-strip .hero__top > h1 { grid-column: 1 / -1; }
+  .hero--headline-photo-strip .hero__top > .btn-row { grid-column: 1 / -1; justify-content: flex-start; margin: var(--s-5) 0 0; }
+  .hero--headline-photo-strip .hero__strip { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: var(--s-6); }
+}
+@media (max-width: 639px) {
+  /* a phone keeps the four photographs two by two, closer together, between the headline and the facts */
+  main > .hero--headline-photo-strip { padding-top: calc(var(--nav) + var(--s-5)); padding-bottom: var(--s-5); }
+  .hero--headline-photo-strip .hero__strip { gap: var(--s-3); margin-top: var(--s-5); }
+  .hero--headline-photo-strip .hero__top > .btn-row { margin-top: var(--s-4); }
+  .hero--headline-photo-strip .hero__foot { display: flex; flex-direction: column; gap: var(--s-4); margin-top: var(--s-4); }
+  .hero--headline-photo-strip .hero__foot > .hero__lead { display: none; }
+}
