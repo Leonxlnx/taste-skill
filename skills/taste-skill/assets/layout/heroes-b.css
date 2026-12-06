@@ -8,6 +8,7 @@
 :root {
   --hb-h1-statement: calc(var(--ly-scale) * clamp(44px, 6.476vw + 18.74px, 112px));   /* 112 / 44: centred-statement */
   --hb-h1-halves: calc(var(--ly-scale) * 96px);                                         /* 96, capped by its half: split-halves */
+  --hb-h1-object: calc(var(--ly-scale) * clamp(40px, 3.048vw + 28.11px, 72px));        /* 72 / 40: object-then-words */
 }
 
 /* The quiet-page rule in layout.css (:root:not([data-temper=lively|loud]) .hero h1) sets every hero headline to
@@ -83,4 +84,34 @@ main > .hero--split-halves { height: var(--vh100, 100svh); min-height: 600px; pa
   .hero--split-halves .hero__lead { margin-top: var(--s-4); }
   .hb-pair { margin-top: var(--s-6); }
   .hb-pair > a { padding: 0 16px; }
+}
+
+/* ------------------------------------------------------------ object-then-words
+   One object centred in the upper half (an app icon, a mark, a drawing or a render, 208px here: 14% of the width,
+   with air round it), the h1 centred under it at 72px on two lines, one line, two buttons and a short note.
+   The object is the motion (heroes-b.js data-hb-turn: the icon's day turns once). A phone keeps the order. */
+main > .hero--object-then-words { height: clamp(calc(var(--vh100, 100svh) * .72 + 2px), calc(56vw + 360px), var(--vh100, 100svh)); min-height: 640px; padding: var(--nav) 0 0; }
+.hero--object-then-words > .wrap { height: 100%; }
+.hero--object-then-words .hero__in { height: 100%; justify-content: center; align-items: center; text-align: center; padding-bottom: var(--s-8); }
+.hb-object { flex: none; margin-bottom: var(--s-7); }
+:root .hero.hero--object-then-words h1 { font-size: var(--hb-h1-object); line-height: 1.04; width: auto; max-width: 13em; margin-inline: auto; letter-spacing: -0.03em; }
+.hero--object-then-words .hero__lead { margin: var(--s-5) auto 0; max-width: 36em; }
+.hero--object-then-words .btn-row { justify-content: center; margin-top: var(--s-6); }
+.hb-note { margin-top: var(--s-4); font-size: var(--t-small); color: var(--muted); }
+/* the app icon: a squircle-ish tile with the day and the date, its only colour the accent */
+.hb-icon { position: relative; width: 208px; aspect-ratio: 1; border-radius: 22.5%; display: grid; grid-template-rows: auto 1fr; justify-items: center; overflow: hidden;
+  background: linear-gradient(180deg, #ffffff, #f3f4f4); color: var(--p-ink);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / .06), 0 1px 2px rgb(0 0 0 / .06), 0 22px 40px -22px rgb(20 30 35 / .45); }
+.hb-icon__day { margin-top: 15%; font: 600 26px/1 var(--font-text); letter-spacing: -0.01em; color: var(--accent); }
+.hb-icon__num { position: relative; display: grid; place-items: center; width: 100%; overflow: hidden; }
+.hb-icon__num > span { grid-area: 1 / 1; font: 500 112px/1 var(--font-display); letter-spacing: -0.05em; font-variant-numeric: tabular-nums; translate: -2% -6%; }
+@media (max-width: 639px) {
+  main > .hero--object-then-words { height: auto; min-height: var(--vh100, 100svh); }
+  .hero--object-then-words .hero__in { min-height: calc(var(--vh100, 100svh) - var(--nav)); padding: var(--s-7) 0 var(--s-7); }
+  .hb-object { margin-bottom: var(--s-6); }
+  .hb-icon { width: 168px; }
+  .hb-icon__day { font-size: 21px; }
+  .hb-icon__num > span { font-size: 90px; }
+  .hero--object-then-words .btn-row { flex-direction: column; align-self: stretch; }
+  .hero--object-then-words .btn-row .btn { width: 100%; }
 }
