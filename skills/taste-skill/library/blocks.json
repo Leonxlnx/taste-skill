@@ -1,13 +1,13 @@
 {
  "note": "The small building blocks the skill ships, one line each, for an own idea (idea-check.mjs, library.mjs blocks). Written by scripts/blocks-index.mjs from the files themselves; never edit by hand, run it again after a section, attribute, part or example is added.",
- "count": 263,
+ "count": 274,
  "types": {
   "section": 63,
   "recipe": 42,
-  "scene": 31,
+  "scene": 37,
   "moment": 18,
   "part": 16,
-  "attribute": 23,
+  "attribute": 28,
   "own": 54,
   "tool": 16
  },
@@ -513,29 +513,31 @@
   {
    "id": "sec-pinned-giant-word-sequence",
    "type": "section",
-   "does": "One giant word at a time in the centre of a held screen, each rising out of its mask as the scroll goes on.",
+   "does": "Three to six single words, one at a time, each filling a held screen on the page's other ground and rising over the last as the scroll goes on.",
    "keywords": [
     "pin",
     "scrub",
-    "mask",
     "type",
     "ui",
     "pinned",
     "giant",
     "word",
     "sequence",
+    "single",
     "time",
-    "centre",
+    "filling",
     "held",
     "screen",
-    "rising",
-    "scroll"
+    "ground"
    ],
    "where": "assets/sections/sec-pinned-giant-word-sequence.html",
    "fits": [
     "software",
     "gaming",
-    "tech"
+    "tech",
+    "product",
+    "service",
+    "place"
    ],
    "form": "statement",
    "needs": []
@@ -652,7 +654,8 @@
    "where": "assets/sections/sec-split-title-closing-on-growing-media.html",
    "fits": [
     "product",
-    "service"
+    "service",
+    "place"
    ],
    "form": "photo-story",
    "needs": [
@@ -3074,6 +3077,40 @@
    "needs": []
   },
   {
+   "id": "scene:arrive-and-settle-track",
+   "type": "scene",
+   "does": "A held row slides sideways with the scroll and each item's height and tilt come from where it is on screen, so the letters of one giant closing line enter scattered at the...",
+   "keywords": [
+    "scrub",
+    "letters",
+    "horizontal",
+    "ui",
+    "arrive",
+    "settle",
+    "track",
+    "sideway",
+    "held",
+    "slide",
+    "scroll",
+    "item",
+    "height",
+    "tilt"
+   ],
+   "where": "assets/scenes/arrive-and-settle-track/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ],
+   "slots": [
+    "close"
+   ],
+   "intensity": "quiet"
+  },
+  {
    "id": "scene:closing-cut-under-the-rise",
    "type": "scene",
    "does": "A cut-out lifted from the closing product photograph rises into place.",
@@ -3174,6 +3211,40 @@
    "intensity": "lively"
   },
   {
+   "id": "scene:depth-card-flythrough",
+   "type": "scene",
+   "does": "The camera runs forward into one picture with a strong vanishing point (a jetty, a road, a long hall) while captioned photo cards grow out of the distance on alternating sides...",
+   "keywords": [
+    "scrub",
+    "scale",
+    "photo",
+    "ui",
+    "depth",
+    "flythrough",
+    "camera",
+    "run",
+    "forward",
+    "picture",
+    "strong",
+    "vanishing",
+    "point",
+    "jetty"
+   ],
+   "where": "assets/scenes/depth-card-flythrough/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ],
+   "slots": [
+    "statement"
+   ],
+   "intensity": "bold"
+  },
+  {
    "id": "scene:descend-through-weather",
    "type": "scene",
    "does": "The first screen sinks through a cloud deck onto the place below: a full-bleed photograph from above the weather stands behind a flat band of the page's ground across the foot...",
@@ -3205,39 +3276,37 @@
    "intensity": "bold"
   },
   {
-   "id": "scene:dither-field-opener",
+   "id": "scene:dot-becomes-the-full-stop",
    "type": "scene",
-   "does": "The first screen is printed, not pictured: one huge numeral, year or initial in the page's display face turns slowly inside a drifting noise field, and the whole field, mark...",
+   "does": "One large dot drops onto the page's ground and the claim grows out of it to the left one whole word at a time, the first word right behind the drop.",
    "keywords": [
     "scrub",
-    "mask",
-    "letters",
-    "count",
-    "horizontal",
-    "form",
-    "ui",
-    "dither",
-    "field",
-    "opener",
-    "screen",
-    "printed",
-    "pictured",
-    "huge",
-    "numeral",
-    "year",
-    "initial"
+    "steps",
+    "scale",
+    "become",
+    "full",
+    "stop",
+    "drop",
+    "ground",
+    "claim",
+    "grow",
+    "left",
+    "word",
+    "time"
    ],
-   "where": "assets/scenes/dither-field-opener/",
+   "where": "assets/scenes/dot-becomes-the-full-stop/",
    "fits": [
     "software",
     "gaming",
     "tech",
-    "service"
+    "product",
+    "service",
+    "place"
    ],
    "slots": [
-    "hero"
+    "statement"
    ],
-   "intensity": "bold"
+   "intensity": "lively"
   },
   {
    "id": "scene:fixed-hero-object",
@@ -3363,6 +3432,75 @@
     "tech",
     "product",
     "service"
+   ],
+   "slots": [
+    "statement"
+   ],
+   "intensity": "lively"
+  },
+  {
+   "id": "scene:letter-bar-floods-the-ground",
+   "type": "scene",
+   "does": "A statement of 2-4 words stands on one line at display size with one straight-stemmed letter (l or I) on the centre of the screen.",
+   "keywords": [
+    "scrub",
+    "mask",
+    "letters",
+    "scale",
+    "type",
+    "ui",
+    "letter",
+    "flood",
+    "ground",
+    "statement",
+    "word",
+    "stand",
+    "line",
+    "display",
+    "size",
+    "straight"
+   ],
+   "where": "assets/scenes/letter-bar-floods-the-ground/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service"
+   ],
+   "slots": [
+    "between",
+    "statement"
+   ],
+   "intensity": "lively"
+  },
+  {
+   "id": "scene:light-flood",
+   "type": "scene",
+   "does": "One sentence on a held stage plays out a day: a soft dome of colour rises behind it like a sun, swells until the whole screen is lit, then night falls from the top and the last...",
+   "keywords": [
+    "pin",
+    "scrub",
+    "ui",
+    "light",
+    "flood",
+    "sentence",
+    "held",
+    "stage",
+    "play",
+    "soft",
+    "dome",
+    "rise",
+    "behind"
+   ],
+   "where": "assets/scenes/light-flood/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
    ],
    "slots": [
     "statement"
@@ -3599,6 +3737,42 @@
     "product"
    ],
    "intensity": "bold"
+  },
+  {
+   "id": "scene:raster-cut",
+   "type": "scene",
+   "does": "On a held stage the next chapter's full-bleed picture prints over the current ground through a raster of horizontal slats with whole-pixel edges, while the chapter title, drawn...",
+   "keywords": [
+    "pin",
+    "scrub",
+    "steps",
+    "lines",
+    "horizontal",
+    "canvas",
+    "photo",
+    "raster",
+    "chapter",
+    "held",
+    "stage",
+    "full",
+    "bleed",
+    "picture",
+    "print",
+    "current",
+    "ground"
+   ],
+   "where": "assets/scenes/raster-cut/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service"
+   ],
+   "slots": [
+    "between"
+   ],
+   "intensity": "lively"
   },
   {
    "id": "scene:room-walk-track",
@@ -4040,6 +4214,38 @@
     "gaming",
     "tech",
     "product",
+    "service"
+   ],
+   "slots": [
+    "statement"
+   ],
+   "intensity": "lively"
+  },
+  {
+   "id": "scene:type-flip-relayout",
+   "type": "scene",
+   "does": "A short list in giant capitals on a held, picture-free stage is re-set three times by the scroll: its ragged lines spread into a justified slab and the short last item slides...",
+   "keywords": [
+    "scrub",
+    "letters",
+    "lines",
+    "photo",
+    "flip",
+    "relayout",
+    "layout",
+    "short",
+    "list",
+    "giant",
+    "capital",
+    "held",
+    "picture",
+    "free"
+   ],
+   "where": "assets/scenes/type-flip-relayout/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
     "service"
    ],
    "slots": [
@@ -5405,9 +5611,149 @@
     "frame",
     "inset",
     "reach",
-    "middle"
+    "middle",
+    "data",
+    "deep"
    ],
    "where": "data-scroll=\"grow\" on a full-bleed picture frame",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:data-scroll=line",
+   "type": "attribute",
+   "does": "The rows slide past each other, --travel (14vw) over one pass of the screen.",
+   "keywords": [
+    "type",
+    "ui",
+    "line",
+    "block",
+    "data",
+    "row",
+    "display",
+    "size",
+    "slide",
+    "past",
+    "travel",
+    "pass"
+   ],
+   "where": "data-scroll=\"line\" on a block of two or three [data-line] rows at display size",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:data-scroll=gap",
+   "type": "attribute",
+   "does": "The two halves start together over the small picture and part by --gap (30vw) while it grows from .4.",
+   "keywords": [
+    "scale",
+    "photo",
+    "display",
+    "heading",
+    "data",
+    "picture",
+    "frame",
+    "halve",
+    "start",
+    "together",
+    "grow"
+   ],
+   "where": "data-scroll=\"gap\" on a display heading: [data-gap], one picture frame, [data-gap]",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:data-scroll=open",
+   "type": "attribute",
+   "does": "It opens from an inset, rounded window (18% and 22% in) to the full bleed.",
+   "keywords": [
+    "photo",
+    "ui",
+    "open",
+    "full",
+    "width",
+    "picture",
+    "frame",
+    "inset",
+    "rounded",
+    "window",
+    "bleed",
+    "settle"
+   ],
+   "where": "data-scroll=\"open\" on a full-width picture frame",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:data-scroll=wipe",
+   "type": "attribute",
+   "does": "The section opens over the page as a circle growing from its top edge (data-wipe=\"side\": an edge crossing from the left).",
+   "keywords": [
+    "mask",
+    "wipe",
+    "ground",
+    "open",
+    "circle",
+    "growing",
+    "edge",
+    "data",
+    "crossing",
+    "left"
+   ],
+   "where": "data-scroll=\"wipe\" on a section on its own ground",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:data-scroll=sequence",
+   "type": "attribute",
+   "does": "The stage is pinned and each frame wipes up over the last, one screen of scroll a frame.",
+   "keywords": [
+    "pin",
+    "mask",
+    "ui",
+    "sequence",
+    "block",
+    "holding",
+    "data",
+    "stage",
+    "frame",
+    "pinned",
+    "wipe",
+    "screen",
+    "scroll"
+   ],
+   "where": "data-scroll=\"sequence\" on a block holding [data-seq-stage] with two to six [data-seq] frames",
    "fits": [
     "software",
     "gaming",
