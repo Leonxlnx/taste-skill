@@ -52,13 +52,18 @@ for (const p of palettes) {
   const original = p.surface || color.mix(p.bg, p.ink, 0.05);
   const before = Math.abs(l - color.lab(original)[0]);
   const difference = Math.abs(l - color.lab(surface)[0]);
-  assert(difference >= 0.04 && difference <= 0.09, p.id + ': ' + difference);
+  // the tint reads as a second ground (1.08:1 at least: r11 Lumen got #010101 on #000000), 4 to 9% of OKLab lightness
+  // from the ground, further only where a 6% step does not read (near black)
+  const step6 = color.lighten(bg, color.isDark(bg) ? 0.06 : -0.06);
+  const steep = color.contrast(step6, bg) < 1.08;
+  assert(color.contrast(surface, bg) >= 1.08, p.id + ': the tint ' + surface + ' does not read on ' + bg);
+  assert(difference >= 0.04 && (difference <= 0.09 || steep), p.id + ': ' + difference);
   low = Math.min(low, difference);
   high = Math.max(high, difference);
-  if (before < 0.04 || before > 0.09) {
+  if (before < 0.04 || before > 0.09 || color.contrast(original, p.bg) < 1.08) {
     derived++;
     assert(css.includes('Surface tint derived'), p.id);
-    assert.equal(surface, color.lighten(bg, color.isDark(bg) ? 0.06 : -0.06));
+    if (!steep) assert.equal(surface, step6);
   } else {
     assert(!css.includes('Surface tint derived'), p.id);
     assert.equal(surface, color.hex(original));
@@ -119,16 +124,24 @@ assert.equal(sparsePlan.gradient,null);
 for (const id of ['nav-highlight','menu-sheet','form-states']) assert(sparsePlan.parts.some(p=>p.id===id));
 const input = {page:'software',assets:new Set(['ui']),rows:[],palette:{bg:'#fff',accent:'#4567ab'},heroWindow:true,brief:'Start a timer, tag the client, and send the invoice.'};
 const deals = Array.from({length:1000}, (_,i) => dealContent({...input,seed:String(i)}));
-for (const [filter,low,high] of [[x=>x.demo,.59,.73],[x=>x.gradient?.slot==='hero',.27,.39],[x=>x.gradient?.slot==='close',.15,.25]]) {
-  const share = deals.filter(filter).length / deals.length;
-  assert(share > low && share < high);
+// a hero that shows the product window never takes the show gradient behind it (mockup-glow, r11 Lumen): the slot the
+// roll gives the hero goes to the closing band; a hero free of a window, a photograph or a world keeps it
+const free = Array.from({length:1000}, (_,i) => dealContent({...input,heroWindow:false,seed:String(i)}));
+for (const [list,filter,low,high] of [[deals,x=>x.demo,.59,.73],[deals,x=>x.gradient?.slot==='hero',-1,.001],[deals,x=>x.gradient?.slot==='close',.42,.64],
+  [free,x=>x.gradient?.slot==='hero',.27,.39],[free,x=>x.gradient?.slot==='close',.15,.25]]) {
+  const share = list.filter(filter).length / list.length;
+  assert(share > low && share < high, 'gradient slot share ' + share);
 }
-const heroSeed = String(deals.findIndex(x=>x.gradient?.slot==='hero' && x.demo));
-const fixture = extra=>dealContent({...input,seed:heroSeed,...extra});
+const heroSeed = String(free.findIndex(x=>x.gradient?.slot==='hero' && x.demo));
+const fixture = extra=>dealContent({...input,heroWindow:false,seed:heroSeed,...extra});
+assert.equal(fixture({}).gradient.slot,'hero');
 assert.equal(fixture({}).gradient.placement,'panel');
 assert.equal(fixture({dark:true}).gradient.placement,'ground');
 assert.equal(fixture({sceneHero:true}).gradient,null);
-assert.equal(fixture({moving:true}).demo.place,'core-view section');
+assert.equal(fixture({heroWindow:true}).gradient.slot,'close', 'a show gradient behind the hero window');
+assert.equal(fixture({heroTaken:true}).gradient.slot,'close', 'a show gradient under a full-bleed hero picture or world');
+assert.equal(fixture({heroTaken:true,sceneClose:true}).gradient,null);
+assert.equal(fixture({heroWindow:true,moving:true}).demo.place,'hero window');
 assert.equal(fixture({}).demo.source,'Start a timer → tag the client → send the invoice');
 assert.equal(fixture({assets:new Set()}).demo,null);
 for (const page of ['place','service','product']) assert.equal(fixture({page}).gradient,null);
@@ -268,4 +281,28 @@ for (const page of ['software', 'tech', 'gaming', 'product', 'service', 'place']
   assert(!fs.existsSync(path.join(dir,'off')));
   assert.equal(fs.readFileSync(shared,'utf8'),state);
   console.log('ok - 14 fresh projects share bounded ID histories, off disables recording, and triptych requires three subjects');
+}
+// the big moment spreads over the scene pool (r11: four of nine pages got one of two type scenes): over 360 seeded deals a
+// kind, with no history, the type-only scenes take at most a quarter and no one scene more than half; a page with
+// photographs meets a photo scene's need whatever --carry says
+{
+  const { typeOnly } = await import('../skills/taste-skill/scripts/moments.mjs');
+  const sc = readScenes();
+  const HAS = { software: ['ui', 'ui,logo', 'ui,photo'], tech: ['ground', 'object,photo', 'ui'], gaming: ['setting', 'setting,art'], product: ['ground', 'photo', 'product,photo'], place: ['photo', 'pictures:8,photo'], service: ['photo', 'photo,archive'] };
+  const CARRY = ['', 'words', 'list,figures', 'steps,photos', 'words,list,photos,steps,figures', 'words,list'];
+  const rows = [];
+  for (const page of Object.keys(HAS)) {
+    const n = {}; let t = 0, N = 0;
+    for (let i = 0; i < 360; i++) {
+      const o = dealScene(sc, { page, temper: page === 'gaming' ? 'lively' : 'quiet', seed: 'spread-' + page + i, has: HAS[page][i % HAS[page].length], carry: CARRY[i % CARRY.length] });
+      if (!o.scene) continue; N++; n[o.scene.id] = (n[o.scene.id] || 0) + 1; if (typeOnly(o.scene)) t++;
+    }
+    const [topId, topN] = Object.entries(n).sort((a, b) => b[1] - a[1])[0];
+    rows.push(`${page} type ${(t / N).toFixed(2)} top ${topId} ${(topN / N).toFixed(2)}`);
+    assert(t / N <= 0.25, page + ': type-only scenes took ' + (t / N).toFixed(2) + ' of the big moments');
+    assert(topN / N <= 0.5, page + ': ' + topId + ' took ' + (topN / N).toFixed(2) + ' of the big moments');
+  }
+  const words = Array.from({ length: 30 }, (_, i) => dealScene(sc, { page: 'place', temper: 'quiet', seed: 'carry-words-' + i, has: 'photo', carry: 'words' }).scene).filter(Boolean);
+  assert(words.filter((x) => !typeOnly(x)).length >= 0.7 * words.length, 'a place page with photographs and --carry words got mostly type scenes: ' + words.map((x) => x.id).join(', '));
+  console.log('ok - the big moment spreads: ' + rows.join('; '));
 }

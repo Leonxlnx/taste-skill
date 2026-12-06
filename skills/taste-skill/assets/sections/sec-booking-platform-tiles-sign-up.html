@@ -20,7 +20,7 @@
   & .copy > p { color: var(--muted); font-size: var(--t-lead); max-width: 32ch; }
   & .facts { display: grid; gap: var(--s-2); margin-top: var(--s-4); }
   & .facts li { display: flex; gap: var(--s-3); align-items: center; }
-  & .facts svg { width: 18px; height: 18px; color: var(--accent); flex: none; }
+  & .facts .i { flex: none; align-self: start; width: 6px; height: 6px; margin-top: calc(.775em - 3px); background: currentColor; color: var(--accent); }
   & .form { grid-column: 7 / -1; gap: var(--s-5) var(--s-4); }
   & fieldset { grid-column: 1 / -1; border: 0; padding: 0; margin: 0; min-width: 0; }
   & legend { padding: 0; margin-bottom: var(--s-4); font-weight: 500; font-size: 18px; }
@@ -69,8 +69,8 @@
       <h2 data-reveal="lines">Join the closed beta</h2>
       <p data-reveal="up">Two weekends in March, four thousand pilots. Keys go out by email a week before.</p>
       <ul class="facts" data-reveal="stagger">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Your save carries into the full game</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Free, no card, no store account</li>
+        <li><span class="i" aria-hidden="true"></span>Your save carries into the full game</li>
+        <li><span class="i" aria-hidden="true"></span>Free, no card, no store account</li>
       </ul>
     </div>
     <form class="form" data-reveal="up" action="mailto:beta@loworbit.example" method="post" enctype="text/plain" data-endpoint="" data-sent="You are on the beta list. Keys go out in the first week of March." novalidate>

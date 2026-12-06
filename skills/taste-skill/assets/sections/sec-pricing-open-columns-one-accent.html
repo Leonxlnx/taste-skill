@@ -11,9 +11,9 @@
 <style data-section>
 /* sec-pricing-open-columns-one-accent: a dark band, the heading and one line, then three open columns with 48px between them: no cards, no borders,
    no rules. Each: the plan's name, its price in the display face at 72px with the unit beside it, one line, a
-   full-width button and a list of checks. Only the recommended plan carries the accent, on its price, its checks
+   full-width button and a list of points. Only the recommended plan carries the accent, on its price, its bullets
    and its filled button; the others are ink and outline. On a phone the plans stack 48px apart: the name on the
-   left and the price on the right of one line, the checks in two columns. */
+   left and the price on the right of one line, the points in two columns. */
 [data-pattern="sec-pricing-open-columns-one-accent"] {
   & .head { display: grid; gap: var(--s-4); margin-bottom: var(--head-gap); }
   & h2 { max-width: 16ch; }
@@ -27,7 +27,7 @@
   & .plan .btn { justify-content: center; margin-block: var(--s-4); }
   & .inc { display: grid; gap: var(--s-3); list-style: none; margin-inline: 0; margin-bottom: 0; padding: 0; }
   & .inc li { display: flex; gap: var(--s-3); align-items: start; }
-  & .inc .i { flex: none; margin-top: 2px; color: var(--muted); }
+  & .inc .i { flex: none; align-self: start; width: 6px; height: 6px; margin-top: calc(.775em - 3px); background: currentColor; color: var(--muted); }
   & .plan--pick .price b, & .plan--pick .inc .i { color: var(--accent); }
   }
 :root [data-pattern="sec-pricing-open-columns-one-accent"] .plan--pick .btn.btn--primary { background: var(--accent); color: var(--accent-ink); }
@@ -53,13 +53,13 @@
     <div class="plans" data-reveal="stagger">
       <div class="plan"><h3>Starter</h3><p class="price"><b>€190</b><span>a month</span></p><p>One company, one currency.</p>
         <a class="btn btn--secondary" href="#start">Start with Starter</a>
-        <ul class="inc"><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>1 legal entity</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>3 bank feeds</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Matching rules</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Email support</li></ul></div>
+        <ul class="inc"><li><span class="i" aria-hidden="true"></span>1 legal entity</li><li><span class="i" aria-hidden="true"></span>3 bank feeds</li><li><span class="i" aria-hidden="true"></span>Matching rules</li><li><span class="i" aria-hidden="true"></span>Email support</li></ul></div>
       <div class="plan plan--pick"><h3>Group</h3><p class="price"><b>€540</b><span>a month</span></p><p>For a group that consolidates.</p>
         <a class="btn btn--primary" href="#group">Start with Group</a>
-        <ul class="inc"><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Up to 8 entities</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Unlimited bank feeds</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Intercompany matching</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Close checklist and sign-off</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>A named onboarding lead</li></ul></div>
+        <ul class="inc"><li><span class="i" aria-hidden="true"></span>Up to 8 entities</li><li><span class="i" aria-hidden="true"></span>Unlimited bank feeds</li><li><span class="i" aria-hidden="true"></span>Intercompany matching</li><li><span class="i" aria-hidden="true"></span>Close checklist and sign-off</li><li><span class="i" aria-hidden="true"></span>A named onboarding lead</li></ul></div>
       <div class="plan"><h3>Enterprise</h3><p class="price"><b>€1,900</b><span>a month</span></p><p>When audit sets the rules.</p>
         <a class="btn btn--secondary" href="#talk">Talk to us</a>
-        <ul class="inc"><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Unlimited entities</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Single sign-on</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Your own data region</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>A 99.9% uptime contract</li></ul></div>
+        <ul class="inc"><li><span class="i" aria-hidden="true"></span>Unlimited entities</li><li><span class="i" aria-hidden="true"></span>Single sign-on</li><li><span class="i" aria-hidden="true"></span>Your own data region</li><li><span class="i" aria-hidden="true"></span>A 99.9% uptime contract</li></ul></div>
     </div>
   </div>
 </section>

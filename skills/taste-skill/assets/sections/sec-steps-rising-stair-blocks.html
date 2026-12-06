@@ -21,7 +21,7 @@
   & .stairs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); list-style: none; margin-inline: 0; margin-bottom: 0; padding: 0; }
   & .stairs > li { display: flex; flex-direction: column; justify-content: flex-end; }
   & .t { display: grid; gap: var(--s-2); justify-items: start; padding: 0 var(--s-6) var(--s-5) 0; }
-  & .n { display: grid; place-items: center; width: 32px; height: 32px; margin-bottom: var(--s-3); border-radius: 50%; background: var(--ink); color: var(--bg); font-size: var(--t-small); font-weight: 500; font-variant-numeric: tabular-nums; }
+  & .nr { display: grid; place-items: center; width: 32px; height: 32px; margin-bottom: var(--s-3); border-radius: 50%; background: var(--ink); color: var(--bg); font-size: var(--t-small); font-weight: 500; font-variant-numeric: tabular-nums; }
   & .t p { color: var(--muted); max-width: 26ch; }
   & .riser { display: flex; align-items: end; height: calc(var(--k) * 96px); padding: var(--s-4) var(--s-5); background: var(--surface); font-size: var(--t-small); font-weight: 500; transform-origin: 50% 100%; transition: scale 1000ms var(--m-out-ease); }
   & li:not(:last-child) .riser { margin-right: calc(-1 * var(--gutter)); }
@@ -44,9 +44,9 @@ html.m-live [data-pattern="sec-steps-rising-stair-blocks"] .stairs.m-rv:not(.is-
 <div class="wrap">
     <div class="head"><h2 data-reveal="lines">Live in three weeks</h2><p data-reveal="up">Your next month-end closes in Ledgerline.</p></div>
     <ol class="stairs" data-reveal="stagger">
-      <li><div class="t"><span class="n">1</span><h3>Connect</h3><p>Link your banks and your ledger.</p></div><div class="riser" style="--k:1">Week 1</div></li>
-      <li><div class="t"><span class="n">2</span><h3>Import</h3><p>We bring twelve months of history.</p></div><div class="riser" style="--k:2">Week 2</div></li>
-      <li><div class="t"><span class="n">3</span><h3>Close</h3><p>Run March side by side with us.</p></div><div class="riser" style="--k:3">Week 3</div></li>
+      <li><div class="t"><span class="nr">1</span><h3>Connect</h3><p>Link your banks and your ledger.</p></div><div class="riser" style="--k:1">Week 1</div></li>
+      <li><div class="t"><span class="nr">2</span><h3>Import</h3><p>We bring twelve months of history.</p></div><div class="riser" style="--k:2">Week 2</div></li>
+      <li><div class="t"><span class="nr">3</span><h3>Close</h3><p>Run March side by side with us.</p></div><div class="riser" style="--k:3">Week 3</div></li>
     </ol>
   </div>
 </section>

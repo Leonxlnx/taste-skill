@@ -22,7 +22,7 @@ main > section[data-pattern="sec-wheel-panned-artwork-row-on-flat-ground"] { pad
   & .ship { width: 320px; height: 440px; padding: 28px; border-radius: 4px; background: var(--surface); display: flex; flex-direction: column; justify-content: space-between; box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow 300ms var(--m-soft-ease), translate 500ms var(--m-out-ease); }
   & .ship:hover { box-shadow: inset 0 0 0 1px var(--accent); }
   & .ship small { color: var(--muted); font-size: var(--t-small); display: flex; justify-content: space-between; }
-  & .ship h3 { font-family: var(--font-display); font-weight: 900; font-stretch: 62%; text-transform: uppercase; font-size: 64px; line-height: .9; letter-spacing: 0; }
+  & .ship h3 { font-family: var(--font-display); font-weight: 900; font-stretch: 62%; font-size: 64px; line-height: .9; letter-spacing: 0; }
   & .ship .core { flex: 1; display: grid; place-items: center; }
   & .ring { width: 140px; aspect-ratio: 1; border-radius: 50%; background: conic-gradient(var(--accent) 0 var(--a), color-mix(in oklab, var(--ink) 12%, transparent) var(--a)); -webkit-mask: radial-gradient(closest-side, transparent 78%, #000 79%); mask: radial-gradient(closest-side, transparent 78%, #000 79%); }
   & dl { display: grid; gap: 10px; font-size: 13px; }
@@ -38,6 +38,8 @@ main > section[data-pattern="sec-wheel-panned-artwork-row-on-flat-ground"] { pad
     & [data-pan-track] { gap: 12px; }
   }
 }
+/* capitals on a lively or loud page only (SKILL.md, Never: capitals on a quiet page) */
+:root:is([data-temper="lively"], [data-temper="loud"]) [data-pattern="sec-wheel-panned-artwork-row-on-flat-ground"] .ship h3 { text-transform: uppercase; }
 </style>
 </head>
 <body>

@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="sections.css">
 <style data-section>
 /* sec-bento-sliding-colour-panels: a row of three wide panels (radius 16, 56px padding), the first and third on the surface fill and the middle
-   one dark. Each: a large title, one line, three checks and a button on the left, one product view on a card on the
+   one dark. Each: a large title, one line, three points and a button on the left, one product view on a card on the
    right. The next panel always shows at the right edge. On a desktop the screen holds and the page scroll carries
    the row sideways (data-scroll="pan"); on a phone the panels scroll by touch and snap, each with its view under
    its words. */
@@ -29,6 +29,7 @@ main > section[data-pattern="sec-bento-sliding-colour-panels"] { padding-block: 
   & .words > p { color: var(--muted); max-width: 30ch; }
   & .words ul { display: grid; gap: var(--s-3); list-style: none; padding: 0; margin: var(--s-3) 0 var(--s-4); }
   & .words li { display: flex; gap: var(--s-3); align-items: center; }
+  & .words li > .i { flex: none; align-self: start; width: 6px; height: 6px; margin-top: calc(.775em - 3px); background: currentColor; }
   & .panel--dark .btn { background: var(--p-inv-ink); color: var(--p-inv-bg); border-color: transparent; }
   & .view { min-height: 320px; padding: var(--s-5); border-radius: var(--r-md); background: var(--bg); color: var(--ink); font-size: var(--t-small); display: grid; gap: var(--s-4); align-content: start; }
   & .panel--dark .view { background: var(--p-inv-surface); color: var(--p-inv-ink); }
@@ -70,7 +71,7 @@ main > section[data-pattern="sec-bento-sliding-colour-panels"] { padding-block: 
       <ul data-pan-track data-reveal="stagger">
         <li class="panel">
           <div class="words"><h3>The bank feed, matched</h3><p>Lines meet their invoices overnight.</p>
-            <ul><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>38 banks direct</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Rules you can read</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>One click to split</li></ul>
+            <ul><li><span class="i" aria-hidden="true"></span>38 banks direct</li><li><span class="i" aria-hidden="true"></span>Rules you can read</li><li><span class="i" aria-hidden="true"></span>One click to split</li></ul>
             <a class="btn btn--secondary" href="#feed">See the feed</a></div>
           <div class="view at-right" data-ui><header><b>Nordbank ···4471</b><span>Today, 06:02</span></header>
             <ul><li><span>Hallmark Freight</span><span>−2,318.77</span><span class="state state--on">Matched</span></li><li><span>Stripe payout</span><span>14,902.10</span><span class="state state--on">Matched</span></li><li><span>Card ···0921, Oslo</span><span>−86.40</span><span class="state">Needs receipt</span></li><li><span>Verdane Lettings</span><span>−18,400.00</span><span class="state state--on">Matched</span></li><li><span>Transfer, ref 88213</span><span>−1,250.00</span><span class="state">To review</span></li></ul>
@@ -78,7 +79,7 @@ main > section[data-pattern="sec-bento-sliding-colour-panels"] { padding-block: 
         </li>
         <li class="panel panel--dark">
           <div class="words"><h3>The checklist, owned</h3><p>Every task has a name and a day.</p>
-            <ul><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Preparer and reviewer</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Due days, not dates</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Blocked tasks flagged</li></ul>
+            <ul><li><span class="i" aria-hidden="true"></span>Preparer and reviewer</li><li><span class="i" aria-hidden="true"></span>Due days, not dates</li><li><span class="i" aria-hidden="true"></span>Blocked tasks flagged</li></ul>
             <a class="btn btn--secondary" href="#checklist">See the checklist</a></div>
           <div class="view at-right" data-ui><header><b>March close</b><span>Day 3 of 4</span></header>
             <div class="bar" style="--v:72%" role="img" aria-label="18 of 25 tasks done"></div>
@@ -87,7 +88,7 @@ main > section[data-pattern="sec-bento-sliding-colour-panels"] { padding-block: 
         </li>
         <li class="panel">
           <div class="words"><h3>The pack, already built</h3><p>It fills in as the accounts tick off.</p>
-            <ul><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>P&amp;L, balance, cash</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Notes on each variance</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>PDF or live link</li></ul>
+            <ul><li><span class="i" aria-hidden="true"></span>P&amp;L, balance, cash</li><li><span class="i" aria-hidden="true"></span>Notes on each variance</li><li><span class="i" aria-hidden="true"></span>PDF or live link</li></ul>
             <a class="btn btn--secondary" href="#pack">Open a sample</a></div>
           <div class="view at-right" data-ui><header><b>Operating margin</b><span>Oct to Mar</span></header>
             <p class="big">18.4% <span class="state state--on">+2.1 pts</span></p>

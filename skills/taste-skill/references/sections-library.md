@@ -1016,7 +1016,7 @@ row. On a dark page system.css keeps it a step darker than the page with a hairl
 
 ## footer-statement
 
-On a tech page apply the statement ground to the closing section. Keep the heading and action together in its text zone. The footer follows on its own ground.
+On a tech page apply the statement ground to the closing section (`class="... footer--statement"` on the last section of main). Keep the heading and action together in its text zone. The footer follows on its own ground as a plain `<footer class="footer">`: one statement a page, never one in the footer as well.
 
 # Page plans
 

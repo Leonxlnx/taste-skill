@@ -777,10 +777,18 @@ main > .hero[data-view="world"] { --photo: 0px; position: relative; isolation: i
 .hero[data-view="world"] > .wrap { position: relative; z-index: 1; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr; }
 .hero[data-view="world"] .hero__text { width: fit-content; max-width: min(31rem,100%); padding: var(--s-5); background: var(--p-bg); color: var(--p-ink); border-radius: 0; }
 .hero[data-view="world"] .hero__text p { margin-block: var(--s-3) var(--s-4); color: inherit; }
+/* Under 1024px the world stands on its own above the words, the hero one screen tall: the drawing takes the room the
+   words leave (40% of the screen at least, 30% on a phone) under the
+   nav, its slice kept round the subject (data-focus on the drawing, object-position on a picture), and the words on
+   the page ground under it, so the plate never lies over the subject (r11 Moss: the knight was hidden at 768 and 390). */
+@media (max-width: 1023px) {
+  main > .hero[data-view="world"] { display: flex; flex-direction: column; min-height: var(--vh100, 100svh); height: auto; max-height: none; overflow: clip; padding-top: var(--nav); padding-bottom: var(--padb); background: var(--bg); }
+  main > .hero[data-view="world"] > .hero__bg { position: relative; inset: auto; display: block; width: 100%; flex: 1 1 auto; height: auto; min-height: max(240px, calc(var(--vh100, 100svh) * .4)); }
+  main > .hero[data-view="world"] > .wrap { flex: none; padding-top: var(--s-5); padding-bottom: 0; }
+  .hero[data-view="world"] .hero__text { width: 100%; max-width: none; padding: 0; background: none; color: var(--ink); }
+}
 @media (max-width: 639px) {
-  main > .hero[data-view="world"]:has(> .wrap) { display: flex; flex-direction: column; justify-content: flex-end; }
-  main > .hero[data-view="world"] > .wrap { flex: none; padding-block: 0; }
-  .hero[data-view="world"] .hero__text { align-self: start; }
+  main > .hero[data-view="world"] > .hero__bg { min-height: max(220px, calc(var(--vh100, 100svh) * .3)); }
 }
 
 /* The quiet headline occupies the copy column, even when the text is short. */

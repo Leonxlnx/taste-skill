@@ -11,7 +11,7 @@
 <style data-section>
 /* sec-pricing-two-editions-colour-field: a band in the brand colour, the heading and one line at the top left. Two cards on six columns each, 24px
    apart, in two tints: the first a quiet tint of the field, the second dark with a small tag on its top edge. Each:
-   the edition's name, one line, the price in the display face at 88px, a full-width button and three or four checks.
+   the edition's name, one line, the price in the display face at 88px, a full-width button and three or four points.
    One line under the cards states what both share. Cards lift 4px under the pointer. On a phone they stack, the
    tagged one first. */
 [data-pattern="sec-pricing-two-editions-colour-field"] {
@@ -26,7 +26,7 @@
   & .ed .btn { justify-content: center; margin-block: var(--s-3); }
   & .inc { display: grid; gap: var(--s-3); list-style: none; margin-inline: 0; margin-bottom: 0; padding: 0; }
   & .inc li { display: flex; gap: var(--s-3); align-items: start; }
-  & .inc .i { flex: none; margin-top: 2px; }
+  & .inc .i { flex: none; align-self: start; width: 6px; height: 6px; margin-top: calc(.775em - 3px); background: currentColor; }
   & .ed p { color: inherit; }
   & .ed--dark { background: var(--p-bg); color: var(--p-ink); --action: var(--p-accent); }
   & .ed--dark .inc .i { color: var(--p-accent); }
@@ -50,10 +50,10 @@
     <div class="pair" data-reveal="stagger">
       <div class="ed" data-hover="lift"><h3>Standard</h3><p>The full game and every season map.</p><p class="price"><b>€29</b><span>once</span></p>
         <a class="btn btn--primary" href="#standard">Buy Standard</a>
-        <ul class="inc"><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Six starting hulls</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ranked and open systems</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Cross-play on PC and console</li></ul></div>
+        <ul class="inc"><li><span class="i" aria-hidden="true"></span>Six starting hulls</li><li><span class="i" aria-hidden="true"></span>Ranked and open systems</li><li><span class="i" aria-hidden="true"></span>Cross-play on PC and console</li></ul></div>
       <div class="ed ed--dark" data-hover="lift"><span class="tag">Picked by 7 in 10</span><h3>Founder</h3><p>For commanders who start on day one.</p><p class="price"><b>€49</b><span>once</span></p>
         <a class="btn btn--primary" href="#founder">Buy Founder</a>
-        <ul class="inc"><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Everything in Standard</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Three days of early access</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>The Meridian hull paint</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Your name on the first star chart</li></ul></div>
+        <ul class="inc"><li><span class="i" aria-hidden="true"></span>Everything in Standard</li><li><span class="i" aria-hidden="true"></span>Three days of early access</li><li><span class="i" aria-hidden="true"></span>The Meridian hull paint</li><li><span class="i" aria-hidden="true"></span>Your name on the first star chart</li></ul></div>
     </div>
     <p class="both" data-reveal="up">No season pass and no paid hulls. Both editions get every update.</p>
   </div>

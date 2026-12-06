@@ -197,7 +197,10 @@ export function needsMet(x, has, carry) {
     if (key === 'pictures' && pictures < Number(count)) { missing.push(need); continue; }
     if (['names', 'series'].includes(key) && count && ![...has].some(v => v.startsWith(key + ':') && Number(v.split(':')[1]) >= Number(count))) { missing.push(need); continue; }
     const material = { pictures: 'photos', 'product-photo': 'photos', names: 'list', series: 'list' }[key] || key;
-    if (carry && carryNames.includes(material) && !carry.has(material)) missing.push(need);
+    // photographs are material the page has (--has photo, stand-ins counted), not words the copy carries: a page with them
+    // meets a scene's photos need whatever --carry says, and the product's UI names its own parts, so a UI scene's list
+    // comes with --has ui (r11: --carry words left only the type scenes in the pool)
+    if (carry && carryNames.includes(material) && !carry.has(material) && !(material === 'photos' && (has.has('photo') || has.has('film'))) && !(material === 'list' && needs.has('product-ui') && has.has('ui'))) missing.push(need);
     else if (key === 'pictures' && !has.has('photo') && !has.has('film')) missing.push(need);
     else if (key === 'product-photo' && !has.has('product')) missing.push(need);
     else if (key === 'product-ui' && !has.has('ui')) missing.push(need);
@@ -377,6 +380,12 @@ export function readScenes() {
   }
   return out;
 }
+// a scene's material: what its needs list asks the page to supply (photographs, the product's UI or photograph, a film,
+// a route, an object, a site, a logo, a series); pictures:0 and a count of names are words, not material
+export const sceneMaterial = s => (s.needs?.list || []).filter(n => !/^(?:pictures:0|names:\d+)$/.test(String(n)));
+export const typeOnly = s => sceneMaterial(s).length === 0;
+export const TYPE_SHARE = 0.2, ONE_SHARE = 0.3;
+const sceneWeight = s => (s.weight ?? 1) * (typeOnly(s) ? 1 : 1 + 0.5 * sceneMaterial(s).length);
 // Choose among eligible scenes, cycling the eligible pool before repeating.
 export function dealScene(scenes, { page, tone, temper, seed, history = [], chance = 1, exclude = [], has, carry, keepClose = false, keepHero = false, room = BUDGET, accepts = () => true } = {}) {
   seed = seed != null ? String(seed) : crypto.randomBytes(4).toString('hex');
@@ -412,9 +421,19 @@ export function dealScene(scenes, { page, tone, temper, seed, history = [], chan
   }
   const cands = fresh.size ? pool.filter(s => fresh.has(s.id)) : pool.filter(s => pool.length === 1 || s.id !== last);
   if (rand() >= chance) return { seed, scene: null, notes: ['scene: none this time'] };
-  const total = cands.reduce((t, s) => t + (s.weight ?? 1), 0);
+  // the big moment spreads over the pool (r11: four of nine pages got one of two type scenes, the letter that floods the
+  // ground and the dot that becomes the full stop): a scene that shows the page's own material (photographs, the product's
+  // UI, a list, a route) weighs more for each kind of it, and the scenes with no material (type only) share at most
+  // TYPE_SHARE of the weight when anything else fits
+  const w = new Map(cands.map(s => [s, sceneWeight(s)]));
+  const typeW = cands.filter(typeOnly).reduce((t, s) => t + w.get(s), 0), restW = cands.filter(s => !typeOnly(s)).reduce((t, s) => t + w.get(s), 0);
+  if (typeW > 0 && restW > 0 && typeW / (typeW + restW) > TYPE_SHARE) { const k = TYPE_SHARE * restW / ((1 - TYPE_SHARE) * typeW); for (const s of cands.filter(typeOnly)) w.set(s, w.get(s) * k); }
+  // and no one scene takes more than ONE_SHARE of the weight where four or more fit (a software page's one UI scene took
+  // over half the deals)
+  if (cands.length >= 4) { const sum = cands.reduce((t, s) => t + w.get(s), 0); for (const s of cands) { const rest = sum - w.get(s); if (w.get(s) / sum > ONE_SHARE) w.set(s, ONE_SHARE * rest / (1 - ONE_SHARE)); } }
+  const total = cands.reduce((t, s) => t + w.get(s), 0);
   let r = rand() * total, chosen = cands[cands.length - 1];
-  for (const s of cands) { r -= (s.weight ?? 1); if (r <= 0) { chosen = s; break; } }
+  for (const s of cands) { r -= w.get(s); if (r <= 0) { chosen = s; break; } }
   return { seed, scene: chosen, notes };
 }
 export function deal(moments, { count = 1, seed, history = [], exclude = [], kinds, fits, photo = false, page, tone, temper, used: spent = 0, has, carry } = {}) {

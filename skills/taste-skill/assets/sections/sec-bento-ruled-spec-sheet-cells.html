@@ -10,9 +10,9 @@
 <link rel="stylesheet" href="sections.css">
 <style data-section>
 /* sec-bento-ruled-spec-sheet-cells: a sheet on the page ground, cut into cells by three 1px dashed rules and one upright one; no fills, no gaps, no
-   radius, every cell's words on a line of the 12-column grid. Row one is a single wide cell: a title and three check lists side by side. Row two is two cells: one large figure counted up as it
+   radius, every cell's words on a line of the 12-column grid. Row one is a single wide cell: a title and three lists side by side. Row two is two cells: one large figure counted up as it
    arrives with one line, and a small table from the product. The dashed rules are the sheet's structure, the only
-   lines drawn. Checks are one glyph in the ink colour. On a phone every cell is a row and the lists stack. */
+   lines drawn. Each point has a small square bullet, never a check icon. On a phone every cell is a row and the lists stack. */
 [data-pattern="sec-bento-ruled-spec-sheet-cells"] {
   & h2 { max-width: 14ch; }
   & .sheet { --rule: 1px dashed var(--line-strong); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); border-top: var(--rule); }
@@ -26,7 +26,7 @@
   & .lists h4 { font-size: var(--t-small); color: var(--muted); font-weight: 500; margin-bottom: var(--s-4); }
   & .lists ul { display: grid; gap: var(--s-3); list-style: none; padding: 0; margin: 0; }
   & .lists li { display: flex; gap: var(--s-3); align-items: center; }
-  & .lists .i { flex: none; color: var(--accent); }
+  & .lists .i { flex: none; align-self: start; width: 6px; height: 6px; margin-top: calc(.775em - 3px); background: currentColor; color: var(--accent); }
   & .fig { font-family: var(--font-display); font-weight: var(--display-weight); font-stretch: 72%; font-size: clamp(88px, 10vw, 152px); line-height: .8; font-variant-numeric: tabular-nums; }
   & .cell > p { color: var(--muted); max-width: 30ch; }
   & table { width: 100%; border-collapse: collapse; font-size: var(--t-small); font-variant-numeric: tabular-nums; }
@@ -56,9 +56,9 @@
       <div class="cell cell--wide">
         <h3>New on 14 May</h3>
         <div class="lists" data-reveal="stagger">
-          <div><h4>Hulls</h4><ul><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Kite scout</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Atlas carrier</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Shrike raider</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Hearth settler</li></ul></div>
-          <div><h4>Maps</h4><ul><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>The Narrows</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Cinder Belt</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Twin Wells</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Far Lantern</li></ul></div>
-          <div><h4>Rules</h4><ul><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Treaties with terms</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Gate tariffs</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Salvage rights</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Night cycles</li></ul></div>
+          <div><h4>Hulls</h4><ul><li><span class="i" aria-hidden="true"></span>Kite scout</li><li><span class="i" aria-hidden="true"></span>Atlas carrier</li><li><span class="i" aria-hidden="true"></span>Shrike raider</li><li><span class="i" aria-hidden="true"></span>Hearth settler</li></ul></div>
+          <div><h4>Maps</h4><ul><li><span class="i" aria-hidden="true"></span>The Narrows</li><li><span class="i" aria-hidden="true"></span>Cinder Belt</li><li><span class="i" aria-hidden="true"></span>Twin Wells</li><li><span class="i" aria-hidden="true"></span>Far Lantern</li></ul></div>
+          <div><h4>Rules</h4><ul><li><span class="i" aria-hidden="true"></span>Treaties with terms</li><li><span class="i" aria-hidden="true"></span>Gate tariffs</li><li><span class="i" aria-hidden="true"></span>Salvage rights</li><li><span class="i" aria-hidden="true"></span>Night cycles</li></ul></div>
         </div>
       </div>
       <div class="cell"><div class="fig" data-reveal="count">64</div><p>Commanders in one system, up from 40.</p></div>

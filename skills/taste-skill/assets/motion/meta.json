@@ -86,7 +86,7 @@
       "id": "set-type",
       "name": "Set type",
       "markup": "data-enter=\"set-type\"",
-      "sees": "The heading rises by line.",
+      "sees": "The headline's words rise by line, then the lead, the actions and the picture follow one by one.",
       "ms": 360,
       "needs": [],
       "tones": [

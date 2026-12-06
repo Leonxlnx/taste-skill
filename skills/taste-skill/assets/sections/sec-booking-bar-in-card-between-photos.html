@@ -16,7 +16,7 @@
    and the two photographs follow side by side. */
 [data-pattern="sec-booking-bar-in-card-between-photos"] {
   & :is(h2 + *, h2 + p + *) { margin-top: 0; }
-  & .stage { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: stretch; }
+  & .held-stage { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: stretch; }
   & .ph { margin: 0; border-radius: var(--r-md); min-height: 560px; height: 100%; }
   & .ph img { width: 100%; height: calc(100% + 96px); object-fit: cover; }
   & .ph-l { grid-column: 1 / span 3; grid-row: 1; }
@@ -24,7 +24,7 @@
   & .card { grid-column: 4 / span 6; grid-row: 1; background: var(--card); border-radius: var(--r-lg); padding: 48px; display: flex; flex-direction: column; justify-content: center; }
   & > .wrap > h2 { margin-bottom: var(--head-gap); }
   & .card > p { color: var(--muted); font-size: var(--t-lead); margin-bottom: var(--s-7); max-width: 34ch; }
-  & .stage .form { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: var(--s-5) 0; align-items: end; border: 0; padding: 0; background: none; }
+  & .held-stage .form { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: var(--s-5) 0; align-items: end; border: 0; padding: 0; background: none; }
   & .field { padding: 0 var(--s-4); min-width: 0; }
   & .field + .field { border-left: 1px solid var(--line-strong); }
   & .field:first-child { padding-left: 0; }
@@ -34,7 +34,7 @@
   & .form .btn-row { grid-column: 1 / -1; }
   & .form .btn-row .btn { width: 100%; }
   & .btn[aria-busy="true"] { opacity: .72; cursor: progress; }
-  & .stage .form .terms { margin-top: 0; color: var(--muted); }
+  & .held-stage .form .terms { margin-top: 0; color: var(--muted); }
 }
 @media (max-width: 1279px) {
   [data-pattern="sec-booking-bar-in-card-between-photos"] {
@@ -46,9 +46,9 @@
 }
 @media (max-width: 639px) {
   [data-pattern="sec-booking-bar-in-card-between-photos"] {
-    & .stage { gap: 12px; }
+    & .held-stage { gap: 12px; }
     & .card { padding: 24px 20px; }
-    & .stage .form { grid-template-columns: 1fr 1fr; }
+    & .held-stage .form { grid-template-columns: 1fr 1fr; }
     & .field { padding: 0; }
     & .field + .field { border-left: 0; }
     & .field:nth-child(2) { padding-left: var(--s-4); border-left: 1px solid var(--line-strong); }
@@ -63,7 +63,7 @@
 <section data-pattern="sec-booking-bar-in-card-between-photos" class="brand-place ground-surface">
   <div class="wrap">
     <h2 data-reveal="lines">Book a table for dinner</h2>
-    <div class="stage">
+    <div class="held-stage">
     <div class="card" data-reveal="up">
       <p>Four courses from the fjord and the farm, Wednesday to Sunday from six.</p>
       <form class="form" action="mailto:table@fjellhus.example" method="post" enctype="text/plain" data-endpoint="" data-sent="Your table request is in. We confirm by email within the hour." novalidate>

@@ -196,8 +196,13 @@ function tokens(p, adjustSurface = true) {
   const bg = color.hex(p.bg), ink = readingInk(p.ink);
   const supplied = color.hex(p.surface || color.mix(bg, ink, 0.05));
   const distance = Math.abs(color.lab(supplied)[0] - color.lab(bg)[0]);
-  const derived = adjustSurface && (distance < 0.04 || distance > 0.09);
-  const surface = derived ? color.lighten(bg, color.isDark(bg) ? 0.06 : -0.06) : supplied;
+  // the tint ground must read as a second ground: OKLab lightness is steep near black, so a 6% step from #000000 is
+  // #010101, the ground itself (r11 Lumen: candy-on-black's tint #010101 on #000000). Below 1.08:1 against the ground
+  // it is derived again, stepping on until it reads
+  const SEEN = 1.08;
+  const derived = adjustSurface && (distance < 0.04 || distance > 0.09 || color.contrast(supplied, bg) < SEEN);
+  let surface = derived ? color.lighten(bg, color.isDark(bg) ? 0.06 : -0.06) : supplied;
+  for (let d = 0.08; derived && color.contrast(surface, bg) < SEEN && d <= 0.3; d += 0.02) surface = color.lighten(bg, color.isDark(bg) ? d : -d);
   const muted = readableMuted([bg, surface], p.muted && readingInk(p.muted));
   const accent = color.hex(p.accent || ink);
   const preferred = readingInk(p.accentInk || bg);
@@ -944,12 +949,16 @@ if (cmd === 'deal') {
   const priorFile = path.join(dir, 'plan.json');
   const prior = (() => { try { const p = JSON.parse(fs.readFileSync(priorFile, 'utf8')); return p?.version === '2.5.4' && p.deal?.inputs ? p : null; } catch { return null; } })();
   const changed = prior ? [...new Set([...Object.keys(inputs), ...Object.keys(prior.deal.inputs)])].filter(k => JSON.stringify(inputs[k] ?? null) !== JSON.stringify(prior.deal.inputs[k] ?? null)) : [];
-  const keep = prior && !opt('redeal') && !changed.length ? prior : null;
+  // a section count alone (one more row in the plan) keeps the deal: the frame, the patterns and the big moment stay, the
+  // new row takes the page's grounds (r11 Pebble: one more section dealt everything again)
+  const countOnly = changed.length > 0 && changed.every(k => k === 'sections');
+  const keep = prior && !opt('redeal') && (!changed.length || countOnly) ? prior : null;
   const dealtAt = keep ? keep.deal.at : new Date().toISOString();
   const seed = keep ? String(keep.seed) : String(opt('seed', randomBytes(8).toString('hex')));
   const planName = path.relative('.', priorFile).split(path.sep).join('/') || priorFile;
   const newStory = keep && typeof opt('story') === 'string' && opt('story') !== keep.story ? opt('story') : null;
   if (newStory) console.log(`start: ${planName} holds the deal of ${dealtAt.slice(0, 16).replace('T', ' ')} (seed ${seed}): --story ${newStory} deals the story only (it was ${keep.story}); the palette, type, hero, close and every other dealt part are kept. --redeal deals them all again.`);
+  else if (keep && countOnly) console.log(`start: ${planName} holds the deal of ${dealtAt.slice(0, 16).replace('T', ' ')} (seed ${seed}); only the section count changed (${prior.deal.inputs.sections ?? 'none'} to ${inputs.sections ?? 'none'}), so the deal is kept and printed again. --redeal deals a new one.`);
   else if (keep) console.log(`start: ${planName} holds the deal of ${dealtAt.slice(0, 16).replace('T', ' ')} (seed ${seed}) for these inputs: it is kept and printed again. --redeal deals a new one.`);
   else if (prior) console.log(`start: ${planName} held the deal of ${String(prior.deal.at).slice(0, 16).replace('T', ' ')} (seed ${prior.seed}); ${opt('redeal') ? '--redeal deals' : 'other inputs (' + changed.map(k => '--' + k).join(', ') + ') deal'} a new one, which replaces it. Build this one.`);
   const requestedType = opt('type', ({ gaming: 'software', tech: 'product' })[page] || page);
@@ -1031,17 +1040,55 @@ if (cmd === 'deal') {
   const reserveClose = ownFormClose || layout.close === 'close-form' || rows.length > 0;
   const common = ['--page', page, '--history', histFile, '--seed', seed, ...(tone ? ['--tone', tone] : []),
     ...(opt('no-record') ? ['--no-record'] : [])];
-  const motion = keep ? keptMotion(keep) : run(path.join(here, 'moments.mjs'), ['pick', ...common, '--temper', temper, ...(opt('motion') === 'ask' ? ['--motion','ask'] : []), '--scene', 'deal', '--has', has,
-    '--carry', [...carry].join(','), '--sections', String(sections), ...(opt('long') ? ['--long'] : []),
+  // how many shops, offices or venues the client has: --has locations:N, else the brief's words ("two shops", "our
+  // branches", "studios in Leipzig and Halle"), else one; a section of several (manifest needs.locations) needs as many
+  const locationCount = (words, has) => {
+    const given = [...has].map(a => /^locations:(\d+)$/.exec(a)).find(Boolean);
+    if (given) return Number(given[1]);
+    const PLACES = /(?:shops|stores|locations|branches|cafes|cafés|bakeries|studios|offices|venues|restaurants|bars|salons|clinics|outlets)/.source;
+    const n = { two: 2, both: 2, three: 3, four: 4, five: 5, six: 6, several: 2 };
+    const m = new RegExp(/\b(two|both|three|four|five|six|several|[2-9])\s+(?:\w+\s+)?/.source + PLACES + /\b/.source, 'i').exec(words || '');
+    if (m) return n[m[1].toLowerCase()] || Number(m[1]) || 2;
+    return new RegExp(/\b(?:our|its|their)\s+(?:\w+\s+)?/.source + PLACES + /\b|\b/.source + PLACES + /\s+in\s+\p{Lu}\p{L}+(?:\s*,\s*\p{Lu}\p{L}+)*\s+and\s+\p{Lu}/.source, 'iu').test(words || '') ? 2 : 1;
+  };
+  // the content rows after the hero (the close row too on a short page): the rows the library deals patterns, moves and
+  // the big moment to
+  const contentRows = rows.length
+    // a page that ends with its own form: the close row is that form, a booking row to the deal (r11 Kanto: a close-cta
+    // pattern was dealt to the booking form that closes the page)
+    ? rows.map((row, i) => ({ id: row.split('|')[0].trim() || 'section ' + (i + 1), text: (shows[i] || '') + ' ' + row, family: ownFormClose && i === rows.length - 1 ? 'booking' : rhythm.families[i] || '', shows: shows[i] || '' }))
+      .filter((r, i, all) => i > 0 && (i < all.length - 1 || all.length - 2 < 4))
+    : rhythm.sequence.map((f, i) => ({ id: 'section ' + (i + 1) + ' (' + f + ')', text: f.replace(/-/g, ' '), family: f, shows: '' })).filter((r, i) => i > 0 && r.family !== 'closing-action');
+  const libContent = { pictures: ['photo', 'archive', 'setting', 'product', 'film', 'art'].some(a => assets.has(a)) || [...assets].some(a => /^(?:pictures|photos):\d+$/.test(a)) || carry.has('photos') || page === 'gaming',
+    ui: assets.has('ui'), logos: [...assets].some(a => /^logos(?::\d+)?$/.test(a)),
+    steps: carry.has('steps'), list: carry.has('list'), figures: carry.has('figures'), words: carry.has('words'), locations: locationCount(briefWords, assets) };
+  const { dealLibrary, dealBig, sceneRow, patternLines, MOVE_ATTRS } = await import('./library.mjs');
+  const sceneMetaOf = id => { try { return JSON.parse(fs.readFileSync(path.join(skill, 'assets/scenes', id, 'meta.json'), 'utf8')); } catch { return {}; } };
+  const dealMotion = exclude => run(path.join(here, 'moments.mjs'), ['pick', ...common, '--temper', temper, ...(opt('motion') === 'ask' ? ['--motion','ask'] : []), '--scene', 'deal', '--has', has,
+    '--carry', [...carry].join(','), '--sections', String(sections), ...(opt('long') ? ['--long'] : []), ...(exclude.length ? ['--exclude', exclude.join(',')] : []),
     ...(peek || book || variant ? ['--keep-hero'] : []), ...(reserveClose ? ['--keep-close'] : []), ...(action ? ['--action', action] : [])]);
+  // the dealt scene's own row (library.mjs sceneRow): in the middle of the page, never the first row after the hero of a
+  // longer page nor the close, never a row its own notes keep it off (meta avoidRows: "not on the work"). A scene that
+  // finds no row on this page is dealt again without it (r11 Kanto: the relay, whose notes say not on the work, was dealt
+  // to #work)
+  const sceneRowOf = (mo, meta) => mo.sceneFits.includes('hero') || mo.sceneFits.includes('close') ? undefined
+    : sceneRow({ rows: contentRows, content: libContent, roles: meta.roles || [], avoid: meta.avoidRows || [] });
+  let motion = keep ? keptMotion(keep) : dealMotion([]);
+  for (const tried = []; !keep && motion.scene && contentRows.length && tried.length < 6 && sceneRowOf(motion, sceneMetaOf(motion.scene)) === null;) {
+    tried.push(motion.scene);
+    motion = dealMotion(tried);
+  }
   const sceneHero = motion.sceneFits.includes('hero');
   const sceneClose = motion.sceneFits.includes('close');
   const effectRequest = opt('effect') === 'ask' || /\b(?:add|use|want|include|with|show)\s+(?:an? |a subtle |a quiet )?(?:shader|background effect|canvas background)\b/i.test(briefWords);
   const { dealContent } = await import('./content-deal.mjs');
+  const occupiedHero = variant === 'wide' || hero.window && assets.has('ui') || ['photo','film','place','collage','triptych'].includes(hero.id) || ['split','product'].includes(hero.id) && assets.has('photo');
+  // heroTaken: a product window, a full-bleed photograph or a drawn world fills the hero, so a show gradient there would
+  // glow behind the product view (mockup-glow) or vanish under the picture; it goes to the closing band (r11 Lumen, Moss)
   let { parts, gradient, demo, tools } = dealContent({ page, hardware: trade === 'hardware' || ['hardware','device'].includes(pageArg),
     assets: typeof opt('has') === 'string' ? assets : new Set(), rows, seed, palette, heroWindow: hero.window || variant === 'wide',
+    heroTaken: occupiedHero || !!hero.window || page === 'gaming',
     dark: palette.bg && color.isDark(palette.bg), sceneHero, sceneClose, moving: effectRequest || opt('motion') === 'ask', brief: briefWords });
-  const occupiedHero = variant === 'wide' || hero.window && assets.has('ui') || ['photo','film','place','collage','triptych'].includes(hero.id) || ['split','product'].includes(hero.id) && assets.has('photo');
   if (keep) { gradient = keep.gradient ?? null; demo = keep.demo ?? null; }
   let effect = keep ? keep.effect ?? null : gradient?.moving ? gradient.effect : null;
   if (!keep && !gradient && effectRequest && techPage && !sceneHero && !occupiedHero && !expressive) {
@@ -1094,32 +1141,28 @@ if (cmd === 'deal') {
   h.stories = frameHistory.stories;
   // the reference library (references/library.md): 4 to 6 section patterns on the section rows, 2 hero blueprints and
   // 3 to 4 motion moves, seeded and kept off this folder's recent ones; a kept deal keeps them
-  const { dealLibrary, dealBig, patternLines, MOVE_ATTRS } = await import('./library.mjs');
   const kitSections = (() => { try { const m = JSON.parse(fs.readFileSync(path.join(skill, 'assets/sections/manifest.json'), 'utf8')); return Array.isArray(m) ? m : m.sections || []; } catch { return []; } })();
-  const contentRows = rows.length
-    ? rows.map((row, i) => ({ id: row.split('|')[0].trim() || 'section ' + (i + 1), text: (shows[i] || '') + ' ' + row, family: rhythm.families[i] || '', shows: shows[i] || '' }))
-      .filter((r, i, all) => i > 0 && (i < all.length - 1 || all.length - 2 < 4))
-    : rhythm.sequence.map((f, i) => ({ id: 'section ' + (i + 1) + ' (' + f + ')', text: f.replace(/-/g, ' '), family: f, shows: '' })).filter((r, i) => i > 0 && r.family !== 'closing-action');
-  const libContent = { pictures: ['photo', 'archive', 'setting', 'product', 'film', 'art'].some(a => assets.has(a)) || [...assets].some(a => /^(?:pictures|photos):\d+$/.test(a)) || carry.has('photos') || page === 'gaming',
-    ui: assets.has('ui'), logos: [...assets].some(a => /^logos(?::\d+)?$/.test(a)),
-    steps: carry.has('steps'), list: carry.has('list'), figures: carry.has('figures'), words: carry.has('words') };
   // a chapters or two-part-promise page changes ground only where a chapter or half begins (the dealt pattern stays in the history)
   if ((!keep || newStory) && expressive && ['chapters', 'two-part-promise'].includes(story.id)) layout.grounds = chapterGrounds(story.id, sections);
   // a colour turn turns a section to the page's second ground: a page whose sections stand on one ground is dealt none
   const secondGround = new Set(layout.grounds?.bySection || ['page']).size > 1;
-  const library = keep?.patterns || dealLibrary({ kind: page, rows: contentRows, content: libContent, temper, rand: rng(seed + ':library'), recent: (h.patterns || []).slice(-24), manifest: kitSections, secondGround });
+  // the dealt scene's row gets no pattern and no move: the scene is that section (r11 Fika: the scene and a pattern were
+  // dealt to the same section)
+  const sceneAt = keep ? (keep.big?.kind === 'scene' ? keep.big.row || null : null) : motion.scene ? sceneRowOf(motion, sceneMetaOf(motion.scene)) || null : null;
+  const library = keep?.patterns || dealLibrary({ kind: page, rows: sceneAt ? contentRows.filter(r => r.id !== sceneAt) : contentRows, content: libContent, temper, rand: rng(seed + ':library'), recent: (h.patterns || []).slice(-24), manifest: kitSections, secondGround, scene: !!motion.scene });
   // the page's one big moment (SKILL.md rule 5, the peak): the dealt scene, else a kit section that holds its stage
   // (manifest "big"), on the row that suits it. Every page gets one, whatever its temper (r10: 0 scenes on 10 pages)
   let big = keep ? keep.big || null : null;
   if (!keep) {
-    if (motion.scene) big = { kind: 'scene', id: motion.scene, third: motion.sceneThird || 'middle', hold: Math.min(3, motion.sceneHold || 1), ...(motion.fetch ? { fetch: motion.fetch } : {}) };
+    if (motion.scene) big = { kind: 'scene', id: motion.scene, ...(sceneAt ? { row: sceneAt } : {}), third: motion.sceneThird || 'middle', hold: Math.min(3, motion.sceneHold || 1), ...(motion.fetch ? { fetch: motion.fetch } : {}) };
     else {
       const k = dealBig({ kind: page, rows: contentRows, content: libContent, sections: library.sections, manifest: kitSections, rand: rng(seed + ':big'), recent: (h.patterns || []).slice(-24) });
       if (k) {
         if (!k.already) {
           const at = library.sections.findIndex(s => s.row === k.row);
-          const entry = { id: k.id, row: k.row, form: k.form, align: k.align, shows: k.shows || '', why: k.why, kit: k.kit };
-          if (at >= 0) library.sections[at] = entry; else library.sections.push(entry);
+          const entry = { id: k.id, row: k.row, form: k.form, forms: k.forms, align: k.align, shows: k.shows || '', why: k.why, kit: k.kit };
+          // (six patterns at most: on a row that had none, the last dealt pattern makes room)
+          if (at >= 0) library.sections[at] = entry; else { if (library.sections.length >= 6) library.sections.pop(); library.sections.push(entry); }
           // the kit section moves itself: a library move dealt to its row goes to a row that has none yet
           const taken = on => library.motion.some(m => String(m.on).startsWith(on)) || on === k.row;
           for (const m of library.motion.filter(m => String(m.on).startsWith(k.row))) {
@@ -1267,7 +1310,7 @@ if (cmd === 'deal') {
   else line('palette', palette.id + ', type ' + type.id + ': node ' + ref + '/scripts/start.mjs css --page ' + page + ' --palette ' + palette.id + ' --type ' + type.id + ' --radius ' + (placePage ? 'sharp' : 'soft') + (expressive ? ' --temper ' + temper : '') + ' --action-colour ' + actionColour + ' --history ' + histFile.split(path.sep).join('/'));
   const heroPairLine = heroPair ? ' · pair ' + heroPair + ' for its visual' : '';
   if (variant==='wide') line('hero',hero.id+' with data-view="wide" and class hero--peek: copy the frame from '+ref+'/assets/layout/wide-view.html and show the project’s working view. Keep labels beside their values on phones.' + heroPairLine);
-  else if (variant==='world') line('hero',hero.id+' with data-view="world": copy the hero from '+ref+'/assets/expressive/demo.html. Use the supplied or illustrated world edge to edge with the game name as lettering on a plate. A phone shows a narrow slice of it: name the subject\'s place with data-focus="x y" on the svg (fractions of the drawing; layout.js keeps that point in view at every width) and look at the 390 shot, or draw a phone composition of its own.' + heroPairLine);
+  else if (variant==='world') line('hero',hero.id+' with data-view="world": copy the hero from '+ref+'/assets/expressive/demo.html. Use the supplied or illustrated world edge to edge with the game name as lettering on a plate. Under 1024px the drawing stands as a band above the words (layout.css), so a tablet and a phone show a slice of it: name the subject\'s place with data-focus="x y" on the svg (fractions of the drawing; layout.js keeps that point in view at every width) and look at the 390 shot, or draw a phone composition of its own.' + heroPairLine);
   else line('hero', hero.id + (form ? ' data-form="' + form + '"' : '') + ': copy the hero section of ' + ref + '/assets/layout/' + hero.demo + (form === 'foot' ? ' · Use a photograph with a calm lower left at both crops. Fall back to bleed when it has none.' : '') + (['split','collage'].includes(hero.id) && page === 'software' && headline === 'across' ? ' · For a work-led window add data-work-window.' : '') + (peek ? ' · ' + peekLine : '') + (sceneHero ? '. Use the dealt scene for the hero visual and entrance.' : '') + heroPairLine);
   if (book) console.log('  ' + bookLine);
   if (action === 'trial') line('destination','Use a link button to the app. With no address use https://app.brand.example/signup and data-needs="sign-up address". List it first under Client must supply.');
@@ -1293,7 +1336,9 @@ if (cmd === 'deal') {
       : ' Without them, link the sections the page has; a Quickstart only for a setup step.') : ''));
   line('close', closeTaken ? 'none: ' + closeTaken + ' is the close. Keep only the footer links row.' : close + (close === 'close-form' ? ' (the full form in the last section of main, starter.html close-form template)' : ': ' + CLOSE_RECIPE[close] + ', in the last section of main (use only if the final section has no form or booking panel)' + (closeRow >= 0 ? '; section ' + (closeRow + 1) + ' is this close' : '') + (closeWhy ? ' (dealt for the close row: ' + closeWhy + ')' : '')));
   // the class the checks read (footer--visit, --dark, --statement; footer-columns is the plain footer) (r8: not said)
-  line('footer', plan.footer + (plan.footer === 'footer-columns' ? ' (<footer class="footer">)' : ' (<footer class="footer ' + plan.footer.replace('footer-', 'footer--') + '">)') + (footerWordmark ? ' with data-wordmark="large"' : '') + ': group supplied product parts, page sections, company routes and legal links by task. Set the name, links and supplied legal line in a row for sparse destinations. A column heading needs at least three links. Put a statement or gradient ground on the closing section, leaving the links on their own ground.');
+  // footer-statement is the lit ground of the close, never a second statement in the footer: the closing section carries
+  // footer--statement, the <footer> stays plain (r11 Tempo: the statement was built on both)
+  line('footer', plan.footer + (plan.footer === 'footer-statement' ? ' (the closing section, the last of main, carries class="footer--statement": the lit slab with the close\'s line and button; the <footer class="footer"> after it holds the links on its own ground, with no statement of its own)' : plan.footer === 'footer-columns' ? ' (<footer class="footer">)' : ' (<footer class="footer ' + plan.footer.replace('footer-', 'footer--') + '">)') + (footerWordmark ? ' with data-wordmark="large"' : '') + ': group supplied product parts, page sections, company routes and legal links by task. Set the name, links and supplied legal line in a row for sparse destinations. A column heading needs at least three links.' + (plan.footer === 'footer-statement' ? ' One statement a page: the close.' : ' Put a statement or gradient ground on the closing section, leaving the links on their own ground.'));
   line('buttons', 'data-buttons="' + plan.buttons + '" on <html>' + (expressive ? ' (an expressive family, expressive.css; name its source, else take solid)' : '') + (plan.buttons === 'arrow' ? ' (keep the main button text-only)' : '') + ' · mark data-mark="' + plan.mark + '" (or the client\'s logo)');
   line('grounds', groundLine(plan.grounds, plan.footer) + (plan.grounds?.lit ? ' Use data-ground="' + plan.grounds.lit + '" on <html>.' : ''));
   line('density', 'data-density="' + plan.density + '" on <html>');
@@ -1312,7 +1357,7 @@ if (cmd === 'deal') {
   line('reveals', reveals === 'rise' ? 'rise · every content section reveals as it enters: data-reveal="lines" on its h2 (the lines rise from a mask), "stagger" on a list or grid and "up" on a block (the content follows 60 to 90ms apart), "clip" or "scale" on a picture frame (the kit sections in assets/sections carry them); 600 to 900ms on cubic-bezier(.16,1,.3,1), travel 16 to 32px, never a bounce. With reduced motion everything sits in place; with no script everything is visible (references/motion.md)'
     : reveals === 'fade' ? 'fade · mark one section content block data-reveal="fade".' : 'none');
   // the library deal: section patterns on their rows, hero alternatives and motion moves, each with its blueprint
-  line('library', 'dealt from the studied sites (references/library.md). Build each pattern on its row with data-pattern="<id>" on the <section>: take its structure and numbers, never a site\'s words. To swap one, write "Pattern: <dealt id> -> <other library id> | <why>" in .taste-skill/copy.md (node ' + ref + '/scripts/library.mjs search finds one); a dealt pattern neither built nor swapped FAILs pattern-missing at the gate.');
+  line('library', 'dealt from the studied sites (references/library.md). Build each pattern on its row with data-pattern="<id>" on the <section>: take its structure and numbers, never a site\'s words. To swap one, write "Pattern: <dealt id> -> <other id> | <why>" in .taste-skill/copy.md and build that one: another library pattern (node ' + ref + '/scripts/library.mjs search finds one) or a finished kit section of a form the row takes (' + ref + '/assets/sections/manifest.json); a dealt pattern neither built nor swapped FAILs pattern-missing at the gate.');
   const formName = f => String(f || '').replace(/-/g, ' ');
   const kitEntry = id => kitSections.find(m => m && m.id === id);
   const blue = (id, kit) => { if (kit) { const m = kitEntry(id) || {}; console.log(pad + 'kit: ' + ref + '/' + kit + ': the finished section; copy it and put your content in' + (m.summary ? ' (' + m.summary + ')' : '') + (m.motion?.length ? '; it moves: ' + m.motion.join(', ') : '')); }
@@ -1340,12 +1385,14 @@ if (cmd === 'deal') {
     const third = motion.scene && motion.thirds?.[m.id] ? ', in the ' + motion.thirds[m.id] + ' third of the page (the scene holds the ' + (motion.sceneThird || 'middle') + ' third; one plain section between them)' : '';
     line('moment ' + (i + 1), m.id + ' ' + place + (i === 0 && m.early && !third ? ', within the first three screens' : '') + third + ': ' + momentSource(m.id) + ', link assets/moments/' + m.id + '/moment.css' + textRule(m.text) + (m.id === 'word-highlight' ? '. It lights a lead or statement paragraph (.mo-wh__text on a <p> under a short h2), never the h2: an h2 holds 8 words at most' : '') + (m.id === 'photo-chapters' ? '. Phone photographs flow with their captions' : m.phoneRuns ? '. Runs on a phone' : '') + ' (references/moments.md)');
   });
-  line('scene', motion.scene ? motion.scene + ' ' + (sceneHero ? 'as the hero' : sceneClose ? 'at the close' : 'in the matching content section') + ': ' + ref + '/assets/scenes/' + motion.scene + '/demo.html. Link scenes.css and ' + motion.scene + '/scene.css and load scenes.js.'
+  const sceneOn = big?.kind === 'scene' && big.row ? big.row : null;
+  const rowShows = id => { const r = contentRows.find(x => x.id === id); return r?.shows ? ' (' + r.shows.split(' ').slice(0, 8).join(' ') + ')' : ''; };
+  line('scene', motion.scene ? motion.scene + ' ' + (sceneHero ? 'as the hero' : sceneClose ? 'at the close' : sceneOn ? 'on ' + sceneOn + rowShows(sceneOn) + ', that section itself (no pattern or move is dealt there)' : 'in the matching content section') + ': ' + ref + '/assets/scenes/' + motion.scene + '/demo.html. Link scenes.css and ' + motion.scene + '/scene.css and load scenes.js.'
     + (big?.fetch ? ' Fetch ' + big.fetch + ' photographs for this scene (photos.mjs): the page\'s --has photo was counted as stand-ins.' : '') : 'none fits this page\'s material');
   // the peak of rule 5: one big moment a page, named here so nobody has to find it among the lines above
   line('big moment', !big ? 'none dealt: build one yourself, a held or scrubbed stage that changes at least half the screen over 1.5 to 3 screens of scroll (references/motion.md, The peak); the gate\'s motion-big measures it'
-    : big.kind === 'scene' ? 'the scene ' + big.id + ', in the ' + big.third + ' third of the page, held for ' + big.hold + ' screen' + (big.hold === 1 ? '' : 's') + ' of scroll (the one scene of a page may hold up to 3: its hold option, where its meta.json lists one). It is the page\'s peak: it changes at least half the screen while it is held. Build it first after the hero and finish it to the bar of the studied sites; the gate\'s motion-big measures it with motion on (references/motion.md, The peak; references/scenes.md)'
-    : 'the kit section ' + big.id + ' on ' + big.row + ': it holds its stage for about ' + big.hold + ' screens of scroll while at least half the screen changes. Keep its pin, its sizes and its range as the file has them (never cut down to a reveal); the gate\'s motion-big measures it with motion on (references/motion.md, The peak)');
+    : big.kind === 'scene' ? 'the scene ' + big.id + (big.row ? ' on ' + big.row : '') + ', in the ' + big.third + ' third of the page, held for ' + big.hold + ' screen' + (big.hold === 1 ? '' : 's') + ' of scroll (the one scene of a page may hold up to 3: its hold option, where its meta.json lists one). It is the page\'s peak: it changes at least half the screen while it is held. It stands where this line says; build it first, before the other sections after the hero, and finish it to the bar of the studied sites; the gate\'s motion-big measures it with motion on (references/motion.md, The peak; references/scenes.md)'
+    : 'the kit section ' + big.id + ' on ' + big.row + ': it holds its stage for about ' + big.hold + ' screens of scroll while at least half the screen changes. It stands on that row; build it first, before the other sections after the hero. Keep its pin, its sizes and its range as the file has them (never cut down to a reveal); the gate\'s motion-big measures it with motion on (references/motion.md, The peak)');
   line('parts', 'Copy matching static markup and its local stylesheet and script (references/interactions.md).');
   for (const part of parts) line('  ' + part.id, ref + '/' + part.path + ' · ' + part.needs);
   if (parts.some(p => ['feature-tabs','logo-row','video-inview'].includes(p.id))) line('playback', 'When two frames can share a viewport or more than two play automatically, set data-playback="manual" on extra tabs, film or logo rows.');
@@ -1400,7 +1447,7 @@ if (cmd === 'deal') {
   }
   const radius = ['sharp', 'soft', 'round'].includes(opt('radius')) ? opt('radius') : 'soft';
   const tk = tokens(p, cmd === 'css');
-  if (tk.derived) console.log('<!-- Surface tint derived from the page ground at 6% OKLCH lightness distance. -->');
+  if (tk.derived) console.log('<!-- Surface tint derived from the page ground at 6% OKLCH lightness distance (further near black, until it reads at 1.08:1). -->');
   const planFile = path.join(path.dirname(histFile), 'plan.json');
   const materials = [];
   if (fs.existsSync(planFile)) {

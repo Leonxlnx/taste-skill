@@ -5405,8 +5405,11 @@ function lib(itemContext) {
       if (!el.matches('h1, h2, h3') || !first(seen.hlines, el, r) || inDrawn(el) || inFixed(el)) continue;
       // a picture set in the line (the editorial hero's pills, .ly-pic) is part of the line it starts
       const pics = [...el.querySelectorAll('img, picture, svg, video, .ly-pic')].filter((m) => !(m.parentElement && m.parentElement.closest('svg, picture, .ly-pic'))).map((m) => m.getBoundingClientRect()).filter((q) => q.width >= 4 && q.height >= 4);
-      const rs = [...deepLines(el, true), ...pics].sort((a, b) => a.top - b.top), ls = [];
+      const rs = deepLines(el, true).sort((a, b) => a.top - b.top), ls = [];
       for (const q of rs) { const L = ls.find((x) => Math.abs(x.top - q.top) < 0.5 * Math.min(x.height, q.height)); if (L) { L.left = Math.min(L.left, q.left); L.right = Math.max(L.right, q.right); } else ls.push({ left: q.left, right: q.right, top: q.top, height: q.height, width: 0 }); }
+      // a picture or an icon tile set in a line (taller than the words, so its top sits above theirs) joins the line its
+      // middle falls in, never a line of its own (r11 Tempo: an inline icon tile read as a line starting mid-heading)
+      for (const q of pics.sort((a, b) => a.top - b.top)) { const mid = q.top + q.height / 2; const L = ls.find((x) => mid >= x.top - 0.25 * x.height && mid <= x.top + 1.25 * x.height) || ls.find((x) => Math.abs(x.top - q.top) < 0.5 * Math.min(x.height, q.height)); if (L) { L.left = Math.min(L.left, q.left); L.right = Math.max(L.right, q.right); } else ls.push({ left: q.left, right: q.right, top: q.top, height: q.height, width: 0 }); }
       if (ls.length < 2) continue;
       for (const L of ls) L.width = L.right - L.left;
       const sp = (k) => Math.max(...ls.map(k)) - Math.min(...ls.map(k));
@@ -7671,6 +7674,7 @@ function lib(itemContext) {
     const offerFindings = [];
     const flagOffer = (check, el, msg, sev = 'WARN') => offerFindings.push({ check, sev, id: idOf(el), sel: sel(el), text: full(el).slice(0,80), doc: doc(el), msg });
     const builder = /\b(?:preview|stand[- ]in|placeholder|live (?:sign[- ]?up |booking |payment )?service|does(?: not|n['’]t) send|demo data)\b|\b(?:this|the) (?:site|page|website|form) (?:was|is|has been) (?:built|generated|scaffolded|mocked up)\b|\b(?:we|i) (?:built|generated|scaffolded) (?:this|the) (?:site|page|website)\b|^\s*(?:site |website )?(?:built|generated|scaffolded) (?:with|using|by|in)\b/i;
+    const PRODUCT_PREVIEW = /\b(?:live|instant|link|print|image|code) previews?\b|\bpreviews? (?:pane|panel|window|tab|frame|area)\b|\b(?:the|its|a) preview (?:updates|shows|runs|renders|refreshes|follows|reloads|changes|redraws)\b|\bpreview (?:updates|shows|runs|renders|refreshes|follows|reloads|changes|redraws)\b/gi;
     const reported = new Set();
     for (const el of document.body.querySelectorAll('*')) {
       if (SKIP.has(el.tagName) || el.closest('script,style,template,svg defs')) continue;
@@ -7680,7 +7684,9 @@ function lib(itemContext) {
       const block = fieldText ? el : el.closest('p,button,a,h1,h2,h3,label,li,figcaption,small') || el;
       if (reported.has(block)) continue;
       const copy = fieldText || block.innerText?.trim() || '';
-      if (!builder.test(copy)) continue;
+      // a product's own preview (a live preview, the preview pane, the preview that updates as you type) is a feature, not a
+      // build note (r11 Tempo: a code playground's preview FAILed builder-words)
+      if (!builder.test(copy.replace(PRODUCT_PREVIEW, ' '))) continue;
       const exampleLabel = block.closest('[data-ui],[data-work-window],.app-frame,.app-window,.hero__window,.panel__screen') &&
         /^(?:demo data|(?:[a-z0-9-]+ ){0,2}preview|preview of [\w -]{1,24})[.:]?$/i.test(copy);
       if (exampleLabel) continue;
@@ -11886,6 +11892,8 @@ try {
 // widths that could not be walked: the page is not checked there (exit 2, said first and last)
 const missed = [...report.widths.filter((w) => w.failed).map((w) => w.width), ...WIDTHS.slice(report.widths.length).map((w) => w.w)];
 if (missed.length) { report.notCheckedAt = missed; if (!code) code = 2; }
+// the dealt kit scene's held stage: its picture, height and air checks are a WARN there (lib/scene-stage.mjs)
+try { const { sceneStage } = await import('./lib/scene-stage.mjs'); const src = PAGE_FILE ? readFileSync(PAGE_FILE, 'utf8') : ''; for (const w of report.widths) w.findings = sceneStage(w.findings, src); if (report.narrow) report.narrow.findings = sceneStage(report.narrow.findings, src); if (report.sweep) report.sweep.findings = sceneStage(report.sweep.findings, src); } catch (e) { console.error('consistency: scene stage: ' + e.message); }
 // what caption or empty-visual told at one width is not told again by the visuals block at another (caption reads once)
 { const all = report.widths.flatMap((w) => w.findings); for (const w of report.widths) w.findings = w.findings.filter((f) => !sameFault(f, all)); }
 const lists = [...report.widths.map((w) => w.findings), report.sweep ? report.sweep.findings : [], report.narrow ? report.narrow.findings : []];

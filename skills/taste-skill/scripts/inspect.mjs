@@ -184,7 +184,7 @@ export function polishVerdict(o) {
   const file = path.join(o.dot, POLISH_FILE), rec = readPolish(file), R = rec.rounds;
   const key = hash8(rec.text + '|' + (o.fp || ''));
   const where = o.record || '.taste-skill/polish.md';
-  const fix = `run ${o.run}; open ${o.open.join(', ')} and each crop it lists at full size; under **Changed** in ${where} write one line per visual you changed (its id and what you changed); rebuild; run inspect.mjs --round again; then run the gate`;
+  const fix = `run ${o.run}; open ${o.open.join(', ')} and each crop it lists at full size; under **Changed** in ${where} write one line per visual you changed (its id and what you changed); rebuild; run inspect.mjs --round again; then the quick check of the sections you changed (consistency.mjs index.html --quick --widths 1440,390) and only then the gate: a polish change that breaks a check costs a round`;
   const fail = (check, msg) => ({ check, where, msg, fix, widths: [], key, from: 'polish' });
   if (!R.length) return fail('polish-missing', `every other check passed, but this page's visuals were never looked at up close: ${where} has no round`);
   if (R.length < 2) return fail('polish-once', `${where} has one round: after looking, write under its **Changed** what you changed, rebuild, and run inspect.mjs --round again for a second look at the changed page`);
@@ -306,7 +306,7 @@ async function main() {
     for (const f of [...sheets, 'inspect.md']) copyFile(path.join(out, f), path.join(keep, f));
     const rec = slash(path.relative(process.cwd(), path.join(dot, POLISH_FILE))) || POLISH_FILE;
     console.log(`polish round ${n} appended to ${rec}${fresh && fresh.fp ? ` (fingerprint ${fresh.fp})` : ' (no fingerprint: gate.mjs --fingerprint did not answer)'}; its sheets are kept in ${relOut(`round-${n}`)}.`);
-    console.log(`next: look at the sheets and crops, write under **Changed** of round ${n} what you change for which visual, rebuild, then run inspect.mjs --round again`);
+    console.log(`next: look at the sheets and crops, write under **Changed** of round ${n} what you change for which visual, rebuild, then run inspect.mjs --round again; before the gate, run consistency.mjs index.html --quick --widths 1440,390 on what you changed, so a polish change never brings a new FAIL into the last round`);
   }
   return 0;
 }

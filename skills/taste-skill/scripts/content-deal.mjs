@@ -18,7 +18,10 @@ function workflowNotes(brief, rows) {
 
 }
 
-export function dealContent({ page, hardware = false, assets, rows, seed, palette, heroWindow, dark, sceneHero, sceneClose, moving, brief }) {
+// heroTaken: the hero is filled by a product window, a full-bleed photograph or a drawn world: a show gradient dealt to
+// the hero goes to the closing band instead (behind a product view it is the glow mockups.md bans and the gate's
+// mockup-glow FAILs; under a full-bleed picture nobody sees it: r11 Lumen, Moss), or to none when a scene holds the close
+export function dealContent({ page, hardware = false, assets, rows, seed, palette, heroWindow, heroTaken = false, dark, sceneHero, sceneClose, moving, brief }) {
   const text = rows.join(' ').toLowerCase();
   const count = key => Math.max(0, ...Array.from(assets, token => {
     const [name, n] = token.split(':');
@@ -51,7 +54,8 @@ export function dealContent({ page, hardware = false, assets, rows, seed, palett
   }
   let gradient = null;
   const roll = rng(seed + ':show')();
-  const slot = roll < 1/3 ? 'hero' : roll < 1/3 + 1/5 ? 'close' : null;
+  const dealtSlot = roll < 1/3 ? 'hero' : roll < 1/3 + 1/5 ? 'close' : null;
+  const slot = dealtSlot === 'hero' && (heroTaken || heroWindow) ? 'close' : dealtSlot;
   const hardwareObject = ['product','tech'].includes(page) && count('object') && (hardware || /\b(hardware|keyboard|headphones|device|controller|robot|drone)\b/i.test(brief || ''));
   if (['software','gaming','tech'].includes(page) && !hardwareObject && slot && !(slot === 'hero' ? sceneHero : sceneClose)) {
     const presets = Object.keys(forms), preset = presets[Math.floor(rng(seed + ':preset')() * presets.length)];

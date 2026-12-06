@@ -21,14 +21,14 @@
   & .side > p { color: var(--muted); max-width: 24ch; }
   & fieldset { display: grid; margin: var(--s-5) 0 0; padding: 0; border: 0; }
   & legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  & .f { position: relative; display: flex; align-items: center; gap: var(--s-3); min-height: 44px; color: var(--muted); cursor: pointer; transition: color var(--m-state) var(--m-ease); }
-  & .f input { position: absolute; inset: 0; appearance: none; background: none; border: 0; border-radius: inherit; margin: 0; cursor: pointer; border-radius: var(--r-sm); }
-  & .f input:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
-  & .f::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); scale: 0; transition: scale var(--m-state) var(--m-ease); margin-right: -20px; }
-  & .f:hover { color: var(--ink); }
-  & .f:has(input:checked) { color: var(--ink); font-weight: 500; }
-  & .f:has(input:checked)::before { scale: 1; margin-right: 0; }
-  & .f small { margin-left: auto; font-size: var(--t-small); font-weight: 400; font-variant-numeric: tabular-nums; color: var(--muted); }
+  & .filt { position: relative; display: flex; align-items: center; gap: var(--s-3); min-height: 44px; color: var(--muted); cursor: pointer; transition: color var(--m-state) var(--m-ease); }
+  & .filt input { position: absolute; inset: 0; appearance: none; background: none; border: 0; border-radius: inherit; margin: 0; cursor: pointer; border-radius: var(--r-sm); }
+  & .filt input:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+  & .filt::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); scale: 0; transition: scale var(--m-state) var(--m-ease); margin-right: -20px; }
+  & .filt:hover { color: var(--ink); }
+  & .filt:has(input:checked) { color: var(--ink); font-weight: 500; }
+  & .filt:has(input:checked)::before { scale: 1; margin-right: 0; }
+  & .filt small { margin-left: auto; font-size: var(--t-small); font-weight: 400; font-variant-numeric: tabular-nums; color: var(--muted); }
   & .list { grid-column: 6 / -1; }
   & .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-7) var(--s-5); list-style: none; margin-inline: 0; margin-bottom: 0; padding: 0; }
   & .work { display: grid; gap: var(--s-4); text-decoration: none; }
@@ -36,13 +36,13 @@
   & .work img { width: 100%; height: 100%; object-fit: cover; }
   & .cap { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-4); }
   & .cap span { color: var(--muted); font-size: var(--t-small); white-space: nowrap; }
-  &:has(.f:nth-of-type(2) input:checked) .tiles > li:not([data-kind="home"]),
-  &:has(.f:nth-of-type(3) input:checked) .tiles > li:not([data-kind="office"]),
-  &:has(.f:nth-of-type(4) input:checked) .tiles > li:not([data-kind="hotel"]) { display: none; }
+  &:has(.filt:nth-of-type(2) input:checked) .tiles > li:not([data-kind="home"]),
+  &:has(.filt:nth-of-type(3) input:checked) .tiles > li:not([data-kind="office"]),
+  &:has(.filt:nth-of-type(4) input:checked) .tiles > li:not([data-kind="hotel"]) { display: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  html.m-live [data-pattern="sec-case-list-sticky-filter-beside-tiles"]:has(.f:not(:first-of-type) input:checked) .tiles > li { animation: sec-case-list-filter-in 500ms var(--m-out-ease) backwards; }
-  html.m-live [data-pattern="sec-case-list-sticky-filter-beside-tiles"]:has(.f:not(:first-of-type) input:checked) .tiles > li:nth-child(even) { animation-delay: 80ms; }
+  html.m-live [data-pattern="sec-case-list-sticky-filter-beside-tiles"]:has(.filt:not(:first-of-type) input:checked) .tiles > li { animation: sec-case-list-filter-in 500ms var(--m-out-ease) backwards; }
+  html.m-live [data-pattern="sec-case-list-sticky-filter-beside-tiles"]:has(.filt:not(:first-of-type) input:checked) .tiles > li:nth-child(even) { animation-delay: 80ms; }
 }
 @keyframes sec-case-list-filter-in { from { opacity: 0; translate: 0 16px; } }
 @media (max-width: 899px) {
@@ -51,11 +51,11 @@
   [data-pattern="sec-case-list-sticky-filter-beside-tiles"] .side { position: static; }
   [data-pattern="sec-case-list-sticky-filter-beside-tiles"] h2 { max-width: none; }
   [data-pattern="sec-case-list-sticky-filter-beside-tiles"] fieldset { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-4); }
-  [data-pattern="sec-case-list-sticky-filter-beside-tiles"] .f { padding: 0 var(--s-4); border-radius: 44px; background: var(--surface); }
-  [data-pattern="sec-case-list-sticky-filter-beside-tiles"] .f::before { content: none; }
-  [data-pattern="sec-case-list-sticky-filter-beside-tiles"] .f small { margin-left: var(--s-1); }
-  [data-pattern="sec-case-list-sticky-filter-beside-tiles"] .f:has(input:checked) { background: var(--ink); color: var(--bg); }
-  [data-pattern="sec-case-list-sticky-filter-beside-tiles"] .f:has(input:checked) small { color: inherit; }
+  [data-pattern="sec-case-list-sticky-filter-beside-tiles"] .filt { padding: 0 var(--s-4); border-radius: 44px; background: var(--surface); }
+  [data-pattern="sec-case-list-sticky-filter-beside-tiles"] .filt::before { content: none; }
+  [data-pattern="sec-case-list-sticky-filter-beside-tiles"] .filt small { margin-left: var(--s-1); }
+  [data-pattern="sec-case-list-sticky-filter-beside-tiles"] .filt:has(input:checked) { background: var(--ink); color: var(--bg); }
+  [data-pattern="sec-case-list-sticky-filter-beside-tiles"] .filt:has(input:checked) small { color: inherit; }
 }
 @media (max-width: 639px) { [data-pattern="sec-case-list-sticky-filter-beside-tiles"] .tiles { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); } }
 </style>
@@ -68,10 +68,10 @@
       <h2 data-reveal="lines">Built work</h2>
       <p data-reveal="up">Eight of the 214 buildings we have handed over.</p>
       <fieldset data-reveal="up"><legend>Kind of building</legend>
-        <label class="f"><input type="radio" name="sec-case-list-kind" checked>All<small>8</small></label>
-        <label class="f"><input type="radio" name="sec-case-list-kind">Homes<small>3</small></label>
-        <label class="f"><input type="radio" name="sec-case-list-kind">Offices<small>3</small></label>
-        <label class="f"><input type="radio" name="sec-case-list-kind">Hotels<small>2</small></label>
+        <label class="filt"><input type="radio" name="sec-case-list-kind" checked>All<small>8</small></label>
+        <label class="filt"><input type="radio" name="sec-case-list-kind">Homes<small>3</small></label>
+        <label class="filt"><input type="radio" name="sec-case-list-kind">Offices<small>3</small></label>
+        <label class="filt"><input type="radio" name="sec-case-list-kind">Hotels<small>2</small></label>
       </fieldset>
     </div>
     <div class="list">

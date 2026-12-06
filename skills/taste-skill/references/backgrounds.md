@@ -74,4 +74,4 @@ never animated, never over UI, text or photographs. Recipes, all still:
   band, a data panel or the footer, never over text. A hairline ledger (header cells, a line-up,
   footer frame) is 1px repeated sibling rules at 12-15% ink, never between sections.
 
-A dealt show gradient replaces the ground in its named hero, panel or close. Keep other section grounds plain. Follow the command and text zone on the plan.
+A dealt show gradient replaces the ground in its named hero, panel or close. It is dealt to the hero only when nothing fills the hero: a hero with the product window, a full-bleed photograph or a game's world takes it on the closing band instead (behind a product view it is the glow `mockups.md` bans). Keep other section grounds plain. Follow the command and text zone on the plan.

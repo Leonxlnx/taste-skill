@@ -14,11 +14,14 @@
    (data-scroll="grow"), and two short caption lines under it */
 main > section[data-pattern="sec-edge-split-title-above-full-width-media"] { padding-bottom: var(--padb); }
 [data-pattern="sec-edge-split-title-above-full-width-media"] {
+  /* one .wrap holds the title, the picture and its line; the picture runs to the screen's edges from inside it (the
+     section is its container: 50cqw is half the section) */
+  container-type: inline-size;
   /* a picture fills its box whatever its own size, so boxes in one row stay equal */
   & :is(figure, .media, .tile, [data-step-media]):not([data-scroll="parallax"]):has(> img) { position: relative; min-height: 0; }
   & :is(figure, .media, .tile, [data-step-media]):not([data-scroll="parallax"]) > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  & h2 { display: flex; justify-content: space-between; gap: var(--s-6); font-size: calc(var(--t-h2) * 1.28); line-height: .95; letter-spacing: -.02em; text-transform: uppercase; font-weight: 340; }
-  & .media { margin-top: 96px; height: min(calc(var(--vh100, 100svh) * .92), 880px); overflow: clip; }
+  & h2 { display: flex; justify-content: space-between; gap: var(--s-6); font-size: calc(var(--t-h2) * 1.28); line-height: .95; letter-spacing: -.02em; font-weight: 340; }
+  & .media { margin-top: 96px; margin-inline: calc(50% - 50vw); margin-inline: calc(50% - 50cqw); height: min(calc(var(--vh100, 100svh) * .92), 880px); overflow: clip; }
   & .media img { width: 100%; height: 100%; object-fit: cover; }
   & .cap { display: flex; justify-content: space-between; gap: var(--s-6); margin-top: var(--s-6); }
   & .cap p:first-child { font-size: var(--t-lead); max-width: 34ch; }
@@ -38,14 +41,14 @@ main > section[data-pattern="sec-edge-split-title-above-full-width-media"] { pad
 <section data-pattern="sec-edge-split-title-above-full-width-media" class="brand-place ground-surface">
   <div class="wrap">
     <h2 data-reveal="lines"><span>Slow</span> <span>mornings</span></h2>
-  </div>
   <div class="media" data-scroll="grow" data-range="enter" style="--from:.84">
     <img src="../objects/photo-kit/photos/room.jpg" alt="A long wooden table with white chairs beside tall windows" loading="lazy">
   </div>
-  <div class="wrap"><div class="cap" data-reveal="stagger">
+  <div class="cap" data-reveal="stagger">
     <p>Breakfast runs until eleven, at one long table by the windows.</p>
     <p>Fjellhus, Sandvik</p>
-  </div></div>
+  </div>
+  </div>
 </section>
 </main>
 <script type="module" src="../motion/motion.js"></script>

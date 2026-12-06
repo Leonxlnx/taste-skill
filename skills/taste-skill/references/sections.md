@@ -97,7 +97,7 @@ Build the palette, type pairing, hero, entrance, nav, footer, close, buttons, ma
   the middle), `nav-split` (the words left, the name in the middle). `nav--tone` puts the bar on the
   inverse ground (tech only).
 - **Footer** (after main, name, link groups and legal line): `footer-columns`, `footer-dark`, `footer-statement` (the lit
-  ground on the preceding close, tech only), `footer-visit` (a place or a service with a door).
+  ground on the preceding close, tech only: `footer--statement` on the closing section, the `<footer>` plain), `footer-visit` (a place or a service with a door).
 - **Close** (last section of main, with its dealt ground): `close-type` (the h2 large, a
   line, the big button at its own width at the row's foot), `close-photo` (the head row, then the
   client's photograph down to the links), `close-word` (the h2 and the button, with the name across the wrap only for a dealt large wordmark on a quiet page), `close-split` (a tinted panel with the h2, one line, up to three short facts

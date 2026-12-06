@@ -43,7 +43,9 @@ function checkNeeds(part, carry, assets) {
     const [name, num] = n.split(':');
     if (name === 'pictures' && Number(num) === 0) continue;
     let required = { pictures: 'photos', 'product-photo': 'photos', names: 'list', series: 'list' }[name] || name;
-    if (['words', 'photos', 'list', 'steps', 'figures'].includes(required)) assert(carry.includes(required), part.id + ' needs ' + n);
+    // photographs the page has meet a photos need, and the product's UI names its own parts (moments.mjs needsMet)
+    const met = required === 'photos' && ['photo', 'film', 'archive', 'setting'].some((a) => assets.includes(a)) || required === 'list' && assets.includes('ui') && (part.needs?.list || []).includes('product-ui');
+    if (['words', 'photos', 'list', 'steps', 'figures'].includes(required) && !met) assert(carry.includes(required), part.id + ' needs ' + n);
     if (name === 'pictures' && Number(num) > 8) assert(assets.includes('archive'));
     if (name === 'product-ui') assert(assets.includes('ui'));
     if (name === 'product-photo') assert(assets.includes('product') || assets.includes('object'));
@@ -51,7 +53,7 @@ function checkNeeds(part, carry, assets) {
     if (name === 'route') assert(assets.includes('route'));
     if (name === 'site') assert(assets.includes('site') || assets.includes('setting'));
   }
-  if (part.needs?.photo && !/^optional/i.test(String(part.needs.photo))) assert(carry.includes('photos'));
+  if (part.needs?.photo && !/^optional/i.test(String(part.needs.photo))) assert(carry.includes('photos') || ['photo', 'film', 'archive', 'setting'].some((a) => assets.includes(a)), part.id + ' needs a photograph');
   if (part.needs?.ui) assert(assets.includes('ui'));
   if (part.needs?.object) assert(assets.includes('object'));
   if (part.needs?.mark) assert(assets.includes('logo'));
@@ -107,6 +109,14 @@ for (const kind of kindsToRun) {
       assert(p.patterns.sections.some(s => s.id === p.big.id && s.row === p.big.row && s.kit), kind + '/' + i + ': the big kit section is not among the dealt patterns');
     }
     assert(new RegExp('^  big moment   the (scene|kit section) ' + p.big.id, 'm').test(printed), kind + '/' + i + ': no big moment line');
+    // it stands in the middle: never the first content row of a longer page, never the close; a scene's row takes no
+    // pattern and no move, and no big kit section stands beside a scene (r11 Moss, Fika, Kanto)
+    const content = p.rhythm.sequence.map((f, j) => ({ id: 'section ' + (j + 1) + ' (' + f + ')', f })).filter((r, j) => j > 0 && r.f !== 'closing-action');
+    if (p.big.row) assert(!(content.length >= 3 && p.big.row === content[0].id) && !/closing-action/.test(p.big.row), kind + '/' + i + ': the big moment stands on ' + p.big.row);
+    if (p.big.kind === 'scene') {
+      assert(!p.patterns.sections.some(s => kitSections.find(m => m.id === s.id)?.big), kind + '/' + i + ': a big kit section beside the scene');
+      if (p.big.row) assert(!p.patterns.sections.some(s => s.row === p.big.row) && !p.patterns.motion.some(m => String(m.on).startsWith(p.big.row + ' ') || m.on === p.big.row), kind + '/' + i + ': a pattern or move on the scene\'s row');
+    }
     assert(!/^  timing .*build every reveal and move/m.test(printed), kind + '/' + i + ': the timing line still cuts dealt moves down to a reveal');
     counts.big = counts.big || {}; counts.big[p.big.kind] = (counts.big[p.big.kind] || 0) + 1;
     // every page enters and reveals (quiet pages too) and deals from the library: up to 6 section patterns on content
@@ -118,7 +128,7 @@ for (const kind of kindsToRun) {
     // two hero options, one where the material allows no second (a quiet page with no photograph or UI: the only other
     // type hero turns its words, lively and loud pages only; fix-16a item 7)
     assert(p.patterns.heroes.length === 2 || (p.patterns.heroes.length === 1 && p.temper === "quiet"), kind + "/" + i + " heroes " + p.patterns.heroes.length);
-    assert(p.patterns.motion.length >= 3 && p.patterns.motion.length <= 4);
+    assert(p.patterns.motion.length >= 3 && p.patterns.motion.length <= 4, kind + "/" + i + " moves " + JSON.stringify(p.patterns.motion) + " big " + JSON.stringify(p.big) + " rows " + p.rhythm.sequence);
     assert.equal(p.patterns.motion[0].kind, 'text-split-reveal');
     for (const s of p.patterns.sections) assert(printed.includes(s.id + ' on ' + s.row + ': '), 'the PLAN does not print ' + s.id);
     for (const m of p.patterns.motion) assert(printed.includes(m.id + ' (' + m.kind + ') on '));

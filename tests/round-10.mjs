@@ -661,4 +661,36 @@ ${left('team', 'Four architects, one studio')}
   assert.ok(off.lines.some((x) => /The h2 starts \d+px from the wrap edge/.test(x.msg)), 'a heading off its section\'s axis: ' + show(off.lines));
   ok('a heading centred on the axis of a section[data-pattern][data-align="centre"] is a centred section heading (T3, heading-align); without the attribute, without a pattern or off the axis it is told as before');
 }
+// ---------------------------------------------------------------- fix-19: every entrance staggers what follows the headline
+// r11 Moss: the loud set-type entrance moved the h1's words alone; the lead, the actions and the picture stood still.
+// Now set-type and line-blocks hand over to the same follow-up as the stagger entrance (motion.js followHero)
+if (browser && want('set-type')) {
+  const hero = (enter, temper) => `<!doctype html><html lang="en" class="m-enter" data-temper="${temper}" data-motion="live"><head><meta charset="utf-8"><title>Moss</title><link rel="stylesheet" href="assets/system.css"><link rel="stylesheet" href="assets/motion/motion.css"></head><body><main>
+<section class="hero" data-enter="${enter}"><div class="wrap"><div class="hero__copy"><h1>A knight lights the sunken forest</h1><p id="lead">A roguelike in pixels, out now in early access.</p><a class="btn btn--primary" id="act" href="#buy">Buy on Steam</a></div><div class="hero__media" data-enter-media><img src="assets/layout/img/photo-1068.jpg" alt="The forest" width="1200" height="800"></div></div></section>
+<section id="buy"><div class="wrap"><h2>Buy it tonight</h2></div></section></main><script type="module" src="assets/motion/motion.js"></script></body></html>`;
+  // which parts of the hero run an animation in the first frames (the headline's words, the lead, the action, the picture)
+  const moved = `new Promise((done) => setTimeout(() => done(document.getAnimations().map((a) => a.effect?.target).filter(Boolean).map((t) => t.closest('h1') ? 'h1' : t.id || (t.closest('[data-enter-media]') ? 'media' : t.tagName.toLowerCase()))), 120))`;
+  for (const enter of ['set-type', 'line-blocks']) {
+    const parts = await inPage('enter-' + enter, hero(enter, 'loud'), async ({ ev }) => ev(moved));
+    for (const part of ['h1', 'lead', 'act', 'media']) assert.ok(parts.includes(part), `${enter} on a loud page: ${part} does not move (${JSON.stringify(parts)})`);
+  }
+  // the other way: a quiet page never takes set-type (meta tempers: loud), and there it moves nothing at all
+  const quiet = await inPage('enter-set-type-quiet', hero('set-type', 'quiet'), async ({ ev }) => ev(moved));
+  assert.deepEqual(quiet, [], 'set-type moved parts on a quiet page: ' + JSON.stringify(quiet));
+  ok('set-type and line-blocks on a loud page move the headline, then the lead, the action and the picture; on a quiet page set-type moves nothing');
+}
+// fix-19: a scene's lazy pictures below the fold are fetched when the scene library gets ready (r11 Fika: they never
+// decoded, the scene was measured without them); a lazy picture outside a scene stays lazy
+if (browser && want('scene-lazy')) {
+  const page = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Fika</title></head><body><main><section style="height:3000px"><h1>Fika Nord</h1></section>
+<section class="sc scene"><img id="in" src="assets/layout/img/photo-1068.jpg" width="1200" height="800" alt="Buns" loading="lazy"></section>
+<section style="height:3000px"></section><section><img id="out" src="assets/layout/img/photo-465.jpg" width="1200" height="800" alt="Bar" loading="lazy"></section></main>
+<script type="module">import { ready } from './assets/scenes/lib.js'; const t = setTimeout(() => { window.__done = 'timeout'; }, 4000); ready().then(() => { clearTimeout(t); window.__done = 'ready'; });</script></body></html>`;
+  const got = await inPage('scene-lazy', page, async ({ ev }) => {
+    for (let i = 0; i < 30 && !(await ev('!!window.__done')); i++) await new Promise((r) => setTimeout(r, 200));
+    return ev('({ done: window.__done, inside: [document.getElementById("in").loading, document.getElementById("in").complete && document.getElementById("in").naturalWidth > 0], outside: document.getElementById("out").loading })');
+  });
+  assert.deepEqual(got, { done: 'ready', inside: ['eager', true], outside: 'lazy' }, 'a scene\'s lazy picture: ' + JSON.stringify(got));
+  ok('a scene\'s lazy picture below the fold is fetched and decoded when the scene library gets ready; one outside a scene stays lazy');
+}
 console.log('round-10: all checks passed');

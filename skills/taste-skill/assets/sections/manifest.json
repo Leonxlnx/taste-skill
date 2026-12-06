@@ -1217,7 +1217,7 @@
    "product"
   ],
   "form": "visit-map",
-  "needs": {
+  "needs": {"locations": 2, 
    "list": "2 to 4 locations with street, hours and contact",
    "headline": true
   },
@@ -1296,7 +1296,7 @@
    "service"
   ],
   "form": "visit-map",
-  "needs": {
+  "needs": {"locations": 2, 
    "list": "2 to 4 shops with street, hours and phone",
    "headline": true
   },
@@ -1315,7 +1315,7 @@
    "product"
   ],
   "form": "visit-map",
-  "needs": {
+  "needs": {"locations": 2, 
    "photos": 2,
    "list": "2 places with area, street and hours",
    "headline": true,
@@ -1628,7 +1628,7 @@
    "reveal:stagger",
    "reveal:up"
   ],
-  "summary": "A sheet of cells cut by dashed rules on the page ground: a wide cell of three check lists over two cells, one with a large counted figure and one with a small table from the product."
+  "summary": "A sheet of cells cut by dashed rules on the page ground: a wide cell of three lists over two cells, one with a large counted figure and one with a small table from the product."
  },
  {
   "id": "sec-bento-sliding-colour-panels",
@@ -1648,7 +1648,7 @@
    "reveal:stagger",
    "scroll:pan"
   ],
-  "summary": "Three wide panels in a row, each a large title, three checks and a button beside one product view; the next panel shows at the right edge and the page scroll carries the row sideways on a desktop."
+  "summary": "Three wide panels in a row, each a large title, three points and a button beside one product view; the next panel shows at the right edge and the page scroll carries the row sideways on a desktop."
  },
  {
   "id": "sec-bento-spanning-cards-cropped-ui",
@@ -1925,7 +1925,7 @@
    "reveal:stagger",
    "reveal:up"
   ],
-  "summary": "Three plans as open columns on a dark ground, no cards and no rules: a name, a large price, one line, a button and a list of checks; the recommended plan alone takes the accent on its price, checks and button."
+  "summary": "Three plans as open columns on a dark ground, no cards and no rules: a name, a large price, one line, a button and a list of points; the recommended plan alone takes the accent on its price, checks and button."
  },
  {
   "id": "sec-pricing-price-boxes-ruled-columns",
@@ -2045,7 +2045,7 @@
    "reveal:stagger",
    "reveal:up"
   ],
-  "summary": "Two edition cards in two tints on a field of the brand colour, the second with a small tag sitting on its top edge: a name, one line, the price in the display face, a button and three or four checks."
+  "summary": "Two edition cards in two tints on a field of the brand colour, the second with a small tag sitting on its top edge: a name, one line, the price in the display face, a button and three or four points."
  },
  {
   "id": "sec-comparison-raised-card-zebra-rows",
