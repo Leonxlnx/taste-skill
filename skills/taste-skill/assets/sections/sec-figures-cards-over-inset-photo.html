@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-figures-cards-over-inset-photo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-figures-cards-over-inset-photo: a heading with one line beside it, then one wide photograph (2:1, radius 16) drifting slower than the page.
+   Three cards on the tinted fill overlap the photograph's foot by half their height, inset 24px from its
+   sides: each a figure in the display face, counted up once, over a short label. On a phone the photograph is 4:5
+   and the three cards stay in one row with smaller figures. */
+[data-pattern="sec-figures-cards-over-inset-photo"] {
+  & .head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-4); align-items: start; margin-bottom: var(--head-gap); }
+  & .head > h2 { grid-column: 1 / span 8; }
+  & .head > :not(h2) { grid-column: 9 / -1; }
+  & h2 { max-width: 12ch; }
+  & .head p { color: var(--muted); font-size: var(--t-lead); max-width: 28ch; }
+  & figure { margin: 0; aspect-ratio: 2 / 1; overflow: clip; border-radius: var(--r-lg); --depth: 72px; }
+  & figure img { width: 100%; height: 100%; object-fit: cover; }
+  & .cards { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); margin: -92px var(--s-5) 0; }
+  & .cards > div { display: grid; gap: var(--s-3); padding: var(--s-6); border-radius: var(--r-md); background: var(--surface); }
+  & .fig { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(48px, 6vw, 88px); line-height: .9; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+  & .fig small { font-size: .36em; letter-spacing: 0; margin-left: .2em; }
+  & .cards span { color: var(--muted); }
+}
+@media (max-width: 899px) {
+  [data-pattern="sec-figures-cards-over-inset-photo"] .cards { gap: var(--s-4); margin-inline: var(--s-4); margin-top: -64px; }
+  [data-pattern="sec-figures-cards-over-inset-photo"] .cards > div { padding: var(--s-5); }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-figures-cards-over-inset-photo"] .head > h2, [data-pattern="sec-figures-cards-over-inset-photo"] .head > :not(h2) { grid-column: 1 / -1; }
+  [data-pattern="sec-figures-cards-over-inset-photo"] figure { aspect-ratio: 4 / 5; }
+  [data-pattern="sec-figures-cards-over-inset-photo"] .cards { gap: var(--s-2); margin: -56px var(--s-2) 0; }
+  [data-pattern="sec-figures-cards-over-inset-photo"] .cards > div { padding: var(--s-4) var(--s-3); gap: var(--s-2); border-radius: var(--r-sm); }
+  [data-pattern="sec-figures-cards-over-inset-photo"] .fig { font-size: 34px; }
+  [data-pattern="sec-figures-cards-over-inset-photo"] .fig small { font-size: 13px; }
+  [data-pattern="sec-figures-cards-over-inset-photo"] .cards span { font-size: var(--t-small); line-height: 1.35; }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-figures-cards-over-inset-photo" class="brand-place ground-base">
+<div class="wrap">
+    <div class="head"><h2 data-reveal="lines">Small on purpose</h2><p data-reveal="up">We would rather know every guest by name.</p></div>
+    <figure data-reveal="clip" data-scroll="parallax"><img src="../photos/img/m74176853-1200.webp" alt="An alpine meadow with a lone chalet and blue ranges behind" loading="lazy"></figure>
+    <div class="cards" data-reveal="stagger">
+      <div><div class="fig" data-reveal="count">12</div><span>rooms, all facing the water</span></div>
+      <div><div class="fig" data-reveal="count">640<small>m</small></div><span>above the fjord</span></div>
+      <div><div class="fig" data-reveal="count">9<small>km</small></div><span>of marked trail from the door</span></div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
