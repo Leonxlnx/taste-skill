@@ -1,0 +1,6262 @@
+{
+ "note": "The small building blocks the skill ships, one line each, for an own idea (idea-check.mjs, library.mjs blocks). Written by scripts/blocks-index.mjs from the files themselves; never edit by hand, run it again after a section, attribute, part or example is added.",
+ "count": 224,
+ "types": {
+  "section": 27,
+  "recipe": 42,
+  "scene": 31,
+  "moment": 18,
+  "part": 16,
+  "attribute": 20,
+  "own": 54,
+  "tool": 16
+ },
+ "blocks": [
+  {
+   "id": "hero-centred-headline-then-wide-media",
+   "type": "section",
+   "does": "A centred two-line headline, a short lead and two actions over one wide product window whose top shows on the first screen and grows to full width as it rises.",
+   "keywords": [
+    "scrub",
+    "scale",
+    "ui",
+    "hero",
+    "centred",
+    "headline",
+    "wide",
+    "media",
+    "line",
+    "short",
+    "lead",
+    "action",
+    "product"
+   ],
+   "where": "assets/sections/hero-centred-headline-then-wide-media.html",
+   "fits": [
+    "software",
+    "tech",
+    "product"
+   ],
+   "form": "hero-media-below",
+   "needs": [
+    "ui"
+   ]
+  },
+  {
+   "id": "sec-asymmetric-two-portrait-lookbook",
+   "type": "section",
+   "does": "Two bare portraits split 40/60, one black and white.",
+   "keywords": [
+    "scrub",
+    "mask",
+    "parallax",
+    "photo",
+    "asymmetric",
+    "portrait",
+    "lookbook",
+    "bare",
+    "split",
+    "black",
+    "white",
+    "drift",
+    "slower",
+    "drawn"
+   ],
+   "where": "assets/sections/sec-asymmetric-two-portrait-lookbook.html",
+   "fits": [
+    "product",
+    "service"
+   ],
+   "form": "gallery",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-centred-display-cta-docking-pill",
+   "type": "section",
+   "does": "The close on a black band: a two-line display headline rising by line and an outlined pill that fills under the pointer.",
+   "keywords": [
+    "lines",
+    "hover",
+    "centred",
+    "display",
+    "docking",
+    "pill",
+    "close",
+    "black",
+    "band",
+    "line",
+    "headline",
+    "rising"
+   ],
+   "where": "assets/sections/sec-centred-display-cta-docking-pill.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech"
+   ],
+   "form": "close-cta",
+   "needs": []
+  },
+  {
+   "id": "sec-centred-header-over-ui-card-collage",
+   "type": "section",
+   "does": "A centred header over a collage of one photograph and small product cards that drift at their own depths.",
+   "keywords": [
+    "scrub",
+    "photo",
+    "ui",
+    "centred",
+    "header",
+    "collage",
+    "photograph",
+    "product",
+    "drift",
+    "depth",
+    "line",
+    "stagger",
+    "scroll"
+   ],
+   "where": "assets/sections/sec-centred-header-over-ui-card-collage.html",
+   "fits": [
+    "software"
+   ],
+   "form": "product-view",
+   "needs": [
+    "photos",
+    "ui"
+   ]
+  },
+  {
+   "id": "sec-centred-line-over-logo-marquee",
+   "type": "section",
+   "does": "One centred line over a drifting row of customer logos that stops under the pointer.",
+   "keywords": [
+    "scrub",
+    "marquee",
+    "hover",
+    "centred",
+    "line",
+    "logo",
+    "drifting",
+    "customer",
+    "stop",
+    "pointer",
+    "scroll"
+   ],
+   "where": "assets/sections/sec-centred-line-over-logo-marquee.html",
+   "fits": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "form": "logos",
+   "needs": [
+    "logos"
+   ]
+  },
+  {
+   "id": "sec-colour-panel-text-left-media-right",
+   "type": "section",
+   "does": "A wide panel in the brand colour, the words left, a large photograph inset right and drawn open.",
+   "keywords": [
+    "scrub",
+    "mask",
+    "parallax",
+    "photo",
+    "panel",
+    "text",
+    "left",
+    "media",
+    "right",
+    "wide",
+    "brand",
+    "word",
+    "photograph",
+    "inset"
+   ],
+   "where": "assets/sections/sec-colour-panel-text-left-media-right.html",
+   "fits": [
+    "software",
+    "product",
+    "service"
+   ],
+   "form": "photo-story",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-copy-left-dark-form-card-right",
+   "type": "section",
+   "does": "A contact band: a two-line heading, phone and mail on the left, a dark card with underline fields on the right.",
+   "keywords": [
+    "form",
+    "copy",
+    "left",
+    "dark",
+    "right",
+    "contact",
+    "band",
+    "line",
+    "heading",
+    "phone",
+    "mail"
+   ],
+   "where": "assets/sections/sec-copy-left-dark-form-card-right.html",
+   "fits": [
+    "software",
+    "service",
+    "place"
+   ],
+   "form": "booking",
+   "needs": []
+  },
+  {
+   "id": "sec-edge-split-title-above-full-width-media",
+   "type": "section",
+   "does": "Two serif capital words flush left and right over a full-width photograph that grows from an inset frame.",
+   "keywords": [
+    "scrub",
+    "parallax",
+    "scale",
+    "photo",
+    "edge",
+    "split",
+    "title",
+    "full",
+    "width",
+    "media",
+    "serif",
+    "capital",
+    "word",
+    "flush"
+   ],
+   "where": "assets/sections/sec-edge-split-title-above-full-width-media.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "photo-story",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-faq-sticky-title-contact-beside-accordion",
+   "type": "section",
+   "does": "Open answers scrolling beside a sticky column with the title, one photograph and the desk's number.",
+   "keywords": [
+    "sticky",
+    "scrub",
+    "mask",
+    "parallax",
+    "photo",
+    "title",
+    "contact",
+    "accordion",
+    "open",
+    "answer",
+    "scrolling",
+    "column",
+    "photograph",
+    "desk",
+    "number"
+   ],
+   "where": "assets/sections/sec-faq-sticky-title-contact-beside-accordion.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "faq",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-flat-screen-centred-display-line",
+   "type": "section",
+   "does": "One screen of a flat colour with one display line.",
+   "keywords": [
+    "scrub",
+    "type",
+    "ui",
+    "flat",
+    "screen",
+    "centred",
+    "display",
+    "line",
+    "arrive",
+    "ground",
+    "turn",
+    "brand",
+    "scroll"
+   ],
+   "where": "assets/sections/sec-flat-screen-centred-display-line.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product"
+   ],
+   "form": "statement",
+   "needs": []
+  },
+  {
+   "id": "sec-framed-parallax-photo-left-info-right-rows",
+   "type": "section",
+   "does": "Case studies as rows: a wide frame whose photograph drifts inside it, and a title, two lines and one figure on a chip.",
+   "keywords": [
+    "scrub",
+    "parallax",
+    "scale",
+    "toggle",
+    "photo",
+    "framed",
+    "left",
+    "info",
+    "right",
+    "row",
+    "case",
+    "study",
+    "wide",
+    "frame",
+    "whose"
+   ],
+   "where": "assets/sections/sec-framed-parallax-photo-left-info-right-rows.html",
+   "fits": [
+    "service"
+   ],
+   "form": "index-list",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-full-bleed-photo-caption-lower-left",
+   "type": "section",
+   "does": "A photograph past the side margins with its caption at the lower left over a dark fade.",
+   "keywords": [
+    "scrub",
+    "parallax",
+    "photo",
+    "full",
+    "bleed",
+    "caption",
+    "lower",
+    "left",
+    "photograph",
+    "past",
+    "margin",
+    "dark",
+    "fade"
+   ],
+   "where": "assets/sections/sec-full-bleed-photo-caption-lower-left.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "photo-story",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-greying-line-list-beside-sticky-picture-card",
+   "type": "section",
+   "does": "A menu or price list in large lines.",
+   "keywords": [
+    "sticky",
+    "scrub",
+    "steps",
+    "parallax",
+    "photo",
+    "ui",
+    "price",
+    "greying",
+    "line",
+    "list",
+    "picture",
+    "menu",
+    "middle",
+    "screen",
+    "dark",
+    "photograph",
+    "step"
+   ],
+   "where": "assets/sections/sec-greying-line-list-beside-sticky-picture-card.html",
+   "fits": [
+    "product",
+    "place"
+   ],
+   "form": "menu-offer",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-grouped-ruled-lists-labels-left-rows-right",
+   "type": "section",
+   "does": "A very large title, then groups: each name in the left half, its ruled rows with counts in the right half.",
+   "keywords": [
+    "count",
+    "grouped",
+    "ruled",
+    "list",
+    "label",
+    "left",
+    "row",
+    "right",
+    "title",
+    "group",
+    "name"
+   ],
+   "where": "assets/sections/sec-grouped-ruled-lists-labels-left-rows-right.html",
+   "fits": [
+    "service"
+   ],
+   "form": "index-list",
+   "needs": []
+  },
+  {
+   "id": "sec-header-arrows-captioned-card-carousel",
+   "type": "section",
+   "does": "A header with arrows, then a row of photo cards from the margin.",
+   "keywords": [
+    "pin",
+    "scrub",
+    "horizontal",
+    "parallax",
+    "scale",
+    "photo",
+    "header",
+    "arrow",
+    "captioned",
+    "carousel",
+    "margin",
+    "pinned",
+    "carried",
+    "sideway",
+    "scroll",
+    "desktop"
+   ],
+   "where": "assets/sections/sec-header-arrows-captioned-card-carousel.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "horizontal-gallery",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-hover-dim-giant-list-gliding-image",
+   "type": "section",
+   "does": "The work as very large names on a dark ground.",
+   "keywords": [
+    "hover",
+    "photo",
+    "ui",
+    "giant",
+    "list",
+    "gliding",
+    "image",
+    "work",
+    "name",
+    "dark",
+    "ground",
+    "pointing",
+    "dim"
+   ],
+   "where": "assets/sections/sec-hover-dim-giant-list-gliding-image.html",
+   "fits": [
+    "service"
+   ],
+   "form": "case-list",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-pinned-centred-statement-char-reveal",
+   "type": "section",
+   "does": "A short centred heading on its own screen.",
+   "keywords": [
+    "pin",
+    "scrub",
+    "words",
+    "reveal",
+    "ui",
+    "pinned",
+    "centred",
+    "statement",
+    "char",
+    "short",
+    "heading",
+    "screen",
+    "hold",
+    "lead",
+    "light"
+   ],
+   "where": "assets/sections/sec-pinned-centred-statement-char-reveal.html",
+   "fits": [
+    "software",
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "statement",
+   "needs": []
+  },
+  {
+   "id": "sec-pinned-giant-word-sequence",
+   "type": "section",
+   "does": "One giant word at a time in the centre of a held screen, each rising out of its mask as the scroll goes on.",
+   "keywords": [
+    "pin",
+    "scrub",
+    "steps",
+    "mask",
+    "type",
+    "ui",
+    "pinned",
+    "giant",
+    "word",
+    "sequence",
+    "time",
+    "centre",
+    "held",
+    "screen",
+    "rising",
+    "scroll"
+   ],
+   "where": "assets/sections/sec-pinned-giant-word-sequence.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech"
+   ],
+   "form": "statement",
+   "needs": []
+  },
+  {
+   "id": "sec-pinned-stacking-sheets-safe-area-frames",
+   "type": "section",
+   "does": "A process as large sheets that stick one over the other, each with a big title and one photograph.",
+   "keywords": [
+    "pin",
+    "sticky",
+    "scrub",
+    "parallax",
+    "scale",
+    "stack",
+    "photo",
+    "pinned",
+    "stacking",
+    "sheet",
+    "safe",
+    "area",
+    "frame",
+    "process",
+    "stick",
+    "title",
+    "photograph"
+   ],
+   "where": "assets/sections/sec-pinned-stacking-sheets-safe-area-frames.html",
+   "fits": [
+    "software",
+    "service"
+   ],
+   "form": "steps",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-pinned-three-step-media-panel-and-word-roller",
+   "type": "section",
+   "does": "Three steps: a very large two-word line whose second word rolls with each step beside a photo panel that changes with it.",
+   "keywords": [
+    "pin",
+    "scrub",
+    "steps",
+    "parallax",
+    "photo",
+    "pinned",
+    "step",
+    "media",
+    "panel",
+    "word",
+    "roller",
+    "line",
+    "whose",
+    "second",
+    "roll"
+   ],
+   "where": "assets/sections/sec-pinned-three-step-media-panel-and-word-roller.html",
+   "fits": [
+    "service"
+   ],
+   "form": "steps",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-quote-offset-dark-band",
+   "type": "section",
+   "does": "A short dark band with one client's words set large on the left, the opening mark hanging, a picture of the work (or the client's logo) in the last third.",
+   "keywords": [
+    "mask",
+    "type",
+    "photo",
+    "quote",
+    "offset",
+    "dark",
+    "band",
+    "short",
+    "client",
+    "word",
+    "left",
+    "opening",
+    "mark"
+   ],
+   "where": "assets/sections/sec-quote-offset-dark-band.html",
+   "fits": [
+    "software",
+    "service"
+   ],
+   "form": "testimonial",
+   "needs": []
+  },
+  {
+   "id": "sec-split-title-closing-on-growing-media",
+   "type": "section",
+   "does": "The close: two huge words close in over a photograph that grows to nearly the full width, then one line and a button.",
+   "keywords": [
+    "scrub",
+    "parallax",
+    "scale",
+    "photo",
+    "split",
+    "title",
+    "closing",
+    "growing",
+    "media",
+    "close",
+    "huge",
+    "word",
+    "photograph",
+    "grow"
+   ],
+   "where": "assets/sections/sec-split-title-closing-on-growing-media.html",
+   "fits": [
+    "product",
+    "service"
+   ],
+   "form": "photo-story",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-stats-mixed-size-bento-big-numbers",
+   "type": "section",
+   "does": "A colour ground holding a mixed bento of very large figures that count up once, one tall card with a chart.",
+   "keywords": [
+    "count",
+    "chart",
+    "stat",
+    "mixed",
+    "size",
+    "bento",
+    "number",
+    "ground",
+    "holding",
+    "figure",
+    "tall",
+    "line"
+   ],
+   "where": "assets/sections/sec-stats-mixed-size-bento-big-numbers.html",
+   "fits": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "form": "figures",
+   "needs": [
+    "ui",
+    "figures"
+   ]
+  },
+  {
+   "id": "sec-sticky-notched-media-beside-text-steps",
+   "type": "section",
+   "does": "A product tour: short steps scroll on the left while one sticky product window on the right changes to each step's view.",
+   "keywords": [
+    "sticky",
+    "scrub",
+    "steps",
+    "ui",
+    "notched",
+    "media",
+    "text",
+    "step",
+    "product",
+    "tour",
+    "short",
+    "scroll",
+    "left",
+    "window"
+   ],
+   "where": "assets/sections/sec-sticky-notched-media-beside-text-steps.html",
+   "fits": [
+    "software",
+    "tech"
+   ],
+   "form": "product-tour",
+   "needs": [
+    "ui"
+   ]
+  },
+  {
+   "id": "sec-tile-pair-caption-inside",
+   "type": "section",
+   "does": "Two equal photo tiles with their captions inside over a dark fade.",
+   "keywords": [
+    "scrub",
+    "parallax",
+    "scale",
+    "hover",
+    "photo",
+    "tile",
+    "pair",
+    "caption",
+    "inside",
+    "equal",
+    "dark",
+    "fade",
+    "photograph",
+    "settle",
+    "arrive"
+   ],
+   "where": "assets/sections/sec-tile-pair-caption-inside.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "photo-story",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-wheel-panned-artwork-row-on-flat-ground",
+   "type": "section",
+   "does": "One row of tall cards on a flat ground, pinned and carried sideways by the scroll on a desktop.",
+   "keywords": [
+    "pin",
+    "scrub",
+    "horizontal",
+    "wheel",
+    "panned",
+    "artwork",
+    "flat",
+    "ground",
+    "tall",
+    "pinned",
+    "carried",
+    "sideway",
+    "scroll"
+   ],
+   "where": "assets/sections/sec-wheel-panned-artwork-row-on-flat-ground.html",
+   "fits": [
+    "gaming",
+    "tech",
+    "product"
+   ],
+   "form": "horizontal-gallery",
+   "needs": [
+    "ui"
+   ]
+  },
+  {
+   "id": "sec-wordless-full-bleed-parallax-photo",
+   "type": "section",
+   "does": "One edge-to-edge photograph without words, a little taller than the screen, drifting slower than the page.",
+   "keywords": [
+    "scrub",
+    "parallax",
+    "photo",
+    "ui",
+    "wordless",
+    "full",
+    "bleed",
+    "edge",
+    "photograph",
+    "word",
+    "little",
+    "taller",
+    "screen",
+    "drifting"
+   ],
+   "where": "assets/sections/sec-wordless-full-bleed-parallax-photo.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "photo-story",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "recipe:nav-mega",
+   "type": "recipe",
+   "does": "The company's map one hover away: the product grouped by what the visitor wants, each link named and explained in one grey line, the newest release in one picture card.",
+   "keywords": [
+    "map",
+    "hover",
+    "form",
+    "grid",
+    "photo",
+    "price",
+    "mega",
+    "company",
+    "away",
+    "product",
+    "grouped",
+    "visitor",
+    "want",
+    "link",
+    "named",
+    "explained"
+   ],
+   "where": "references/sections-library.md#nav-mega",
+   "fits": [
+    "software",
+    "product"
+   ],
+   "group": "Navigation",
+   "needs": []
+  },
+  {
+   "id": "recipe:nav-cards",
+   "type": "recipe",
+   "does": "Two to four distinct products shown as picture cards with a plain name and one line.",
+   "keywords": [
+    "steps",
+    "form",
+    "grid",
+    "photo",
+    "ui",
+    "price",
+    "distinct",
+    "product",
+    "picture",
+    "plain",
+    "name",
+    "line",
+    "resource",
+    "link",
+    "column",
+    "company"
+   ],
+   "where": "references/sections-library.md#nav-cards",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "group": "Navigation",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "recipe:nav-centre",
+   "type": "recipe",
+   "does": "The quietest bar: the words in the middle of the bar, the logo on the left line, the main action on the right line.",
+   "keywords": [
+    "toggle",
+    "centre",
+    "quietest",
+    "word",
+    "middle",
+    "logo",
+    "left",
+    "line",
+    "main",
+    "action",
+    "right"
+   ],
+   "where": "references/sections-library.md#nav-centre",
+   "fits": [
+    "software",
+    "service"
+   ],
+   "group": "Navigation",
+   "needs": []
+  },
+  {
+   "id": "recipe:nav-split",
+   "type": "recipe",
+   "does": "A place, shop, restaurant or studio people visit: the name in the middle, three short words on the left, the main action on the right.",
+   "keywords": [
+    "toggle",
+    "grid",
+    "photo",
+    "ui",
+    "price",
+    "split",
+    "place",
+    "shop",
+    "restaurant",
+    "studio",
+    "people",
+    "visit",
+    "name",
+    "middle",
+    "short"
+   ],
+   "where": "references/sections-library.md#nav-split",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "group": "Navigation",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "recipe:logo-row",
+   "type": "recipe",
+   "does": "Real organisations that use the product, docked under the hero's content (software and product only): only the client's real customers whose logos may be shown.",
+   "keywords": [
+    "marquee",
+    "grid",
+    "logo",
+    "organisation",
+    "product",
+    "docked",
+    "hero",
+    "content",
+    "software",
+    "client",
+    "customer",
+    "whose"
+   ],
+   "where": "references/sections-library.md#logo-row",
+   "fits": [
+    "software",
+    "product"
+   ],
+   "group": "Proof",
+   "needs": []
+  },
+  {
+   "id": "recipe:quote-stat",
+   "type": "recipe",
+   "does": "A named customer describes a change and the brief supplies the number to back it up.",
+   "keywords": [
+    "count",
+    "form",
+    "grid",
+    "photo",
+    "quote",
+    "stat",
+    "named",
+    "customer",
+    "describe",
+    "change",
+    "brief",
+    "supply",
+    "number",
+    "merge"
+   ],
+   "where": "references/sections-library.md#quote-stat",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ],
+   "group": "Proof",
+   "needs": []
+  },
+  {
+   "id": "recipe:customer-proof-row",
+   "type": "recipe",
+   "does": "Three named customers from the brief, one measured result each.",
+   "keywords": [
+    "pin",
+    "steps",
+    "count",
+    "toggle",
+    "loop",
+    "photo",
+    "ui",
+    "customer",
+    "proof",
+    "named",
+    "brief",
+    "measured",
+    "result",
+    "software",
+    "studio",
+    "product",
+    "sold"
+   ],
+   "where": "references/sections-library.md#customer-proof-row",
+   "fits": [
+    "software",
+    "product",
+    "service"
+   ],
+   "group": "Proof",
+   "needs": []
+  },
+  {
+   "id": "recipe:product-statement",
+   "type": "recipe",
+   "does": "One plain paragraph on what the product is and what makes it different, then the product in one wide picture with three facts.",
+   "keywords": [
+    "3d",
+    "hover",
+    "chart",
+    "photo",
+    "product",
+    "statement",
+    "plain",
+    "paragraph",
+    "different",
+    "wide",
+    "picture",
+    "fact",
+    "place",
+    "straight"
+   ],
+   "where": "references/sections-library.md#product-statement",
+   "fits": [
+    "product",
+    "place"
+   ],
+   "group": "Features",
+   "needs": []
+  },
+  {
+   "id": "recipe:features-2x2",
+   "type": "recipe",
+   "does": "What it does, in one screen: four features of equal weight, each with its own small working visual (the 2x2: a headline, two lines, an inset panel with a smaller card on it).",
+   "keywords": [
+    "steps",
+    "timeline",
+    "stack",
+    "toggle",
+    "grid",
+    "ui",
+    "feature",
+    "screen",
+    "equal",
+    "weight",
+    "working",
+    "visual",
+    "headline",
+    "line",
+    "inset",
+    "panel"
+   ],
+   "where": "references/sections-library.md#features-2x2",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ],
+   "group": "Features",
+   "needs": []
+  },
+  {
+   "id": "recipe:bento",
+   "type": "recipe",
+   "does": "One main feature large and four small.",
+   "keywords": [
+    "pin",
+    "steps",
+    "stack",
+    "hover",
+    "toggle",
+    "loop",
+    "grid",
+    "photo",
+    "ui",
+    "price",
+    "bento",
+    "main",
+    "feature",
+    "software",
+    "lead",
+    "product",
+    "photograph",
+    "detail",
+    "article",
+    "span"
+   ],
+   "where": "references/sections-library.md#bento",
+   "fits": [
+    "software",
+    "product"
+   ],
+   "group": "Features",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "recipe:split-text-left",
+   "type": "recipe",
+   "does": "One thing the product does, in a few sentences and three facts, beside a picture that shows exactly that.",
+   "keywords": [
+    "steps",
+    "lines",
+    "hover",
+    "drag",
+    "toggle",
+    "grid",
+    "photo",
+    "ui",
+    "split",
+    "text",
+    "left",
+    "thing",
+    "product",
+    "sentence",
+    "fact",
+    "picture",
+    "exactly",
+    "workhorse"
+   ],
+   "where": "references/sections-library.md#split-text-left",
+   "fits": [
+    "software",
+    "product",
+    "service"
+   ],
+   "group": "Features",
+   "needs": []
+  },
+  {
+   "id": "recipe:tabs-tour",
+   "type": "recipe",
+   "does": "Three to six uses of one subject share a frame.",
+   "keywords": [
+    "steps",
+    "toggle",
+    "loop",
+    "grid",
+    "ui",
+    "tab",
+    "tour",
+    "subject",
+    "share",
+    "frame",
+    "switch",
+    "click",
+    "keyboard",
+    "worked",
+    "example"
+   ],
+   "where": "references/sections-library.md#tabs-tour",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ],
+   "group": "Features",
+   "needs": []
+  },
+  {
+   "id": "recipe:chapter",
+   "type": "recipe",
+   "does": "One feature area in depth: a lead, a link, a wide frame of the product doing it, four feature names.",
+   "keywords": [
+    "scrub",
+    "steps",
+    "reveal",
+    "hover",
+    "form",
+    "loop",
+    "grid",
+    "ui",
+    "chapter",
+    "feature",
+    "area",
+    "depth",
+    "lead",
+    "link",
+    "wide",
+    "frame",
+    "product",
+    "doing"
+   ],
+   "where": "references/sections-library.md#chapter",
+   "fits": [
+    "product",
+    "place"
+   ],
+   "group": "Features",
+   "needs": []
+  },
+  {
+   "id": "recipe:app-frame",
+   "type": "recipe",
+   "does": "Build the product's list and selected item in one window when that is its central view.",
+   "keywords": [
+    "map",
+    "timeline",
+    "toggle",
+    "form",
+    "grid",
+    "ui",
+    "frame",
+    "build",
+    "product",
+    "list",
+    "selected",
+    "item",
+    "window",
+    "central",
+    "view",
+    "board"
+   ],
+   "where": "references/sections-library.md#app-frame",
+   "fits": [
+    "product"
+   ],
+   "group": "Features",
+   "needs": []
+  },
+  {
+   "id": "recipe:steps",
+   "type": "recipe",
+   "does": "How the product is used, in order, each step's result shown.",
+   "keywords": [
+    "pin",
+    "steps",
+    "count",
+    "timeline",
+    "reveal",
+    "hover",
+    "loop",
+    "grid",
+    "photo",
+    "step",
+    "product",
+    "order",
+    "result",
+    "head",
+    "article",
+    "span",
+    "title",
+    "verb",
+    "object"
+   ],
+   "where": "references/sections-library.md#steps",
+   "fits": [
+    "product"
+   ],
+   "group": "Features",
+   "needs": []
+  },
+  {
+   "id": "recipe:photo-band",
+   "type": "recipe",
+   "does": "One photograph fills the section.",
+   "keywords": [
+    "3d",
+    "photo",
+    "ui",
+    "band",
+    "photograph",
+    "fill",
+    "headline",
+    "space",
+    "stay",
+    "calm",
+    "desktop",
+    "phone",
+    "bleed"
+   ],
+   "where": "references/sections-library.md#photo-band",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ],
+   "group": "Photographs, rooms, services and people",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "recipe:photo-pair",
+   "type": "recipe",
+   "does": "Two photographs side by side: inside and out, a detail and the whole, two cases of work.",
+   "keywords": [
+    "compare",
+    "grid",
+    "photo",
+    "pair",
+    "photograph",
+    "inside",
+    "detail",
+    "case",
+    "work",
+    "light",
+    "heavier",
+    "journal",
+    "example"
+   ],
+   "where": "references/sections-library.md#photo-pair",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ],
+   "group": "Photographs, rooms, services and people",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "recipe:line-up",
+   "type": "recipe",
+   "does": "The models or sizes of a product, picture first, each with a price from, so the buyer can choose (8 of 15 good product sites show the range early).",
+   "keywords": [
+    "compare",
+    "grid",
+    "photo",
+    "price",
+    "line",
+    "model",
+    "size",
+    "product",
+    "picture",
+    "buyer",
+    "choose",
+    "good",
+    "site",
+    "range"
+   ],
+   "where": "references/sections-library.md#line-up",
+   "fits": [
+    "product"
+   ],
+   "group": "Photographs, rooms, services and people",
+   "needs": []
+  },
+  {
+   "id": "recipe:rooms-list",
+   "type": "recipe",
+   "does": "Rooms, cabins or studios to rent.",
+   "keywords": [
+    "timeline",
+    "compare",
+    "photo",
+    "price",
+    "room",
+    "list",
+    "cabin",
+    "studio",
+    "rent",
+    "place",
+    "tile",
+    "service",
+    "product",
+    "working"
+   ],
+   "where": "references/sections-library.md#rooms-list",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "group": "Photographs, rooms, services and people",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "recipe:services-list",
+   "type": "recipe",
+   "does": "What a clinic, firm or trade does, each service with one line and a price from: a list beside one photograph of the work, never a grid of icon cards.",
+   "keywords": [
+    "grid",
+    "photo",
+    "price",
+    "service",
+    "list",
+    "clinic",
+    "firm",
+    "trade",
+    "line",
+    "photograph",
+    "work",
+    "icon",
+    "aligned"
+   ],
+   "where": "references/sections-library.md#services-list",
+   "fits": [
+    "service"
+   ],
+   "group": "Photographs, rooms, services and people",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "recipe:peek-list",
+   "type": "recipe",
+   "does": "A short list beside one photograph that changes to the row under the pointer, the focus or a tap: a studio's rooms, a clinic's treatments, a bakery's kinds of bread.",
+   "keywords": [
+    "hover",
+    "grid",
+    "photo",
+    "peek",
+    "list",
+    "short",
+    "photograph",
+    "change",
+    "pointer",
+    "focus",
+    "studio",
+    "room",
+    "clinic"
+   ],
+   "where": "references/sections-library.md#peek-list",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "group": "Photographs, rooms, services and people",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "recipe:people-row",
+   "type": "recipe",
+   "does": "The people a client will meet, a portrait each, for a service or a small maker, only the real team the brief gives.",
+   "keywords": [
+    "grid",
+    "photo",
+    "people",
+    "client",
+    "meet",
+    "portrait",
+    "service",
+    "maker",
+    "team",
+    "brief",
+    "head",
+    "tile"
+   ],
+   "where": "references/sections-library.md#people-row",
+   "fits": [
+    "service"
+   ],
+   "group": "Photographs, rooms, services and people",
+   "needs": []
+  },
+  {
+   "id": "recipe:integrations-grid",
+   "type": "recipe",
+   "does": "Which tools and file types the product works with, by their real logos in their own colours (house rule).",
+   "keywords": [
+    "pin",
+    "loop",
+    "grid",
+    "integration",
+    "tool",
+    "file",
+    "product",
+    "work",
+    "logo",
+    "house",
+    "rule",
+    "point",
+    "feed"
+   ],
+   "where": "references/sections-library.md#integrations-grid",
+   "fits": [
+    "product"
+   ],
+   "group": "Sections for a kind of content",
+   "needs": []
+  },
+  {
+   "id": "recipe:calendar-frame",
+   "type": "recipe",
+   "does": "The dates the product deals with, on the client's real month, beside what they are for.",
+   "keywords": [
+    "count",
+    "scale",
+    "timeline",
+    "compare",
+    "form",
+    "calendar",
+    "frame",
+    "date",
+    "product",
+    "deal",
+    "client",
+    "month",
+    "tech",
+    "worked",
+    "example"
+   ],
+   "where": "references/sections-library.md#calendar-frame",
+   "fits": [
+    "tech",
+    "product"
+   ],
+   "group": "Sections for a kind of content",
+   "needs": []
+  },
+  {
+   "id": "recipe:timeline-rail",
+   "type": "recipe",
+   "does": "Four dated moments in order on one line, each with a small panel: releases, a history.",
+   "keywords": [
+    "timeline",
+    "form",
+    "loop",
+    "grid",
+    "rail",
+    "dated",
+    "moment",
+    "order",
+    "line",
+    "panel",
+    "release",
+    "history",
+    "software",
+    "product"
+   ],
+   "where": "references/sections-library.md#timeline-rail",
+   "fits": [
+    "software",
+    "product",
+    "place"
+   ],
+   "group": "Sections for a kind of content",
+   "needs": []
+  },
+  {
+   "id": "recipe:menu-in-type",
+   "type": "recipe",
+   "does": "Group a menu or price list in live text.",
+   "keywords": [
+    "chart",
+    "price",
+    "menu",
+    "group",
+    "list",
+    "live",
+    "text",
+    "item",
+    "product",
+    "sold",
+    "weight",
+    "size"
+   ],
+   "where": "references/sections-library.md#menu-in-type",
+   "fits": [
+    "product"
+   ],
+   "group": "Sections for a kind of content",
+   "needs": []
+  },
+  {
+   "id": "recipe:visit-map",
+   "type": "recipe",
+   "does": "Where the place is, when it opens and how to get there, with the practical facts (parking, dogs, step-free access, check-in) as two to six rows.",
+   "keywords": [
+    "pin",
+    "steps",
+    "map",
+    "timeline",
+    "photo",
+    "visit",
+    "place",
+    "open",
+    "practical",
+    "fact",
+    "parking",
+    "dog",
+    "step",
+    "free",
+    "access"
+   ],
+   "where": "references/sections-library.md#visit-map",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "group": "Sections for a kind of content",
+   "needs": []
+  },
+  {
+   "id": "recipe:booking-form",
+   "type": "recipe",
+   "does": "The one task of a place or service page: send a booking request.",
+   "keywords": [
+    "count",
+    "form",
+    "photo",
+    "booking",
+    "task",
+    "place",
+    "service",
+    "send",
+    "request",
+    "client",
+    "book",
+    "system",
+    "link"
+   ],
+   "where": "references/sections-library.md#booking-form",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "group": "Sections for a kind of content",
+   "needs": []
+  },
+  {
+   "id": "recipe:client-slots",
+   "type": "recipe",
+   "does": "The client's own trailer, key art, in-engine screenshots, CAD renders, exploded model or motion video, when the brief says the client has them (sections.md section 1): each...",
+   "keywords": [
+    "photo",
+    "ui",
+    "client",
+    "slot",
+    "trailer",
+    "engine",
+    "screenshot",
+    "render",
+    "exploded",
+    "model",
+    "motion",
+    "video"
+   ],
+   "where": "references/sections-library.md#client-slots",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product"
+   ],
+   "group": "Sections for a kind of content",
+   "needs": []
+  },
+  {
+   "id": "recipe:pricing-three",
+   "type": "recipe",
+   "does": "Software: three plans side by side, the middle one recommended, an optional monthly or yearly switch.",
+   "keywords": [
+    "compare",
+    "hover",
+    "toggle",
+    "price",
+    "pricing",
+    "software",
+    "plan",
+    "middle",
+    "recommended",
+    "optional",
+    "monthly",
+    "yearly",
+    "switch",
+    "head"
+   ],
+   "where": "references/sections-library.md#pricing-three",
+   "fits": [
+    "software"
+   ],
+   "group": "Price and questions",
+   "needs": []
+  },
+  {
+   "id": "recipe:pricing-two",
+   "type": "recipe",
+   "does": "A free and a paid plan, or two fixed prices for a service.",
+   "keywords": [
+    "grid",
+    "price",
+    "pricing",
+    "free",
+    "paid",
+    "plan",
+    "fixed",
+    "service",
+    "include",
+    "said",
+    "worked",
+    "example"
+   ],
+   "where": "references/sections-library.md#pricing-two",
+   "fits": [
+    "service"
+   ],
+   "group": "Price and questions",
+   "needs": []
+  },
+  {
+   "id": "recipe:comparison-table",
+   "type": "recipe",
+   "does": "Plans or models, or the product against how the job is done today, row by row.",
+   "keywords": [
+    "horizontal",
+    "compare",
+    "grid",
+    "price",
+    "comparison",
+    "table",
+    "plan",
+    "model",
+    "product",
+    "today",
+    "worked",
+    "example",
+    "asset",
+    "exposure"
+   ],
+   "where": "references/sections-library.md#comparison-table",
+   "fits": [
+    "product"
+   ],
+   "group": "Price and questions",
+   "needs": []
+  },
+  {
+   "id": "recipe:faq",
+   "type": "recipe",
+   "does": "Answer the buyer's questions about price, terms or use.",
+   "keywords": [
+    "price",
+    "answer",
+    "buyer",
+    "question",
+    "term",
+    "short",
+    "subject",
+    "raised",
+    "worked",
+    "example",
+    "asset"
+   ],
+   "where": "references/sections-library.md#faq",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ],
+   "group": "Price and questions",
+   "needs": []
+  },
+  {
+   "id": "recipe:close-type",
+   "type": "recipe",
+   "does": "A final reason to act.",
+   "keywords": [
+    "price",
+    "close",
+    "final",
+    "reason",
+    "omit",
+    "repeated",
+    "action",
+    "decision",
+    "directly",
+    "width",
+    "immediately"
+   ],
+   "where": "references/sections-library.md#close-type",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ],
+   "group": "Closes",
+   "needs": []
+  },
+  {
+   "id": "recipe:close-photo",
+   "type": "recipe",
+   "does": "The close for a place, a product or a service: the main action beside a photograph of the place or the product in use.",
+   "keywords": [
+    "photo",
+    "close",
+    "place",
+    "product",
+    "service",
+    "main",
+    "action",
+    "photograph",
+    "start",
+    "deal",
+    "closing"
+   ],
+   "where": "references/sections-library.md#close-photo",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "group": "Closes",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "recipe:close-word",
+   "type": "recipe",
+   "does": "The h2 and the button, then the client's name set across the .wrap in the display face only when the quiet plan also deals a large wordmark.",
+   "keywords": [
+    "stack",
+    "type",
+    "close",
+    "word",
+    "button",
+    "client",
+    "name",
+    "across",
+    "wrap",
+    "display",
+    "face",
+    "quiet"
+   ],
+   "where": "references/sections-library.md#close-word",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ],
+   "group": "Closes",
+   "needs": []
+  },
+  {
+   "id": "recipe:close-split",
+   "type": "recipe",
+   "does": "Any kind with a photograph left to show: the main action on a tinted panel with the facts that decide it, beside a photograph.",
+   "keywords": [
+    "count",
+    "photo",
+    "close",
+    "split",
+    "photograph",
+    "left",
+    "main",
+    "action",
+    "tinted",
+    "panel",
+    "fact",
+    "decide"
+   ],
+   "where": "references/sections-library.md#close-split",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ],
+   "group": "Closes",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "recipe:close-form",
+   "type": "recipe",
+   "does": "The full booking form at the close.",
+   "keywords": [
+    "form",
+    "close",
+    "full",
+    "booking",
+    "hero",
+    "carry",
+    "choice",
+    "shop",
+    "order",
+    "delivery",
+    "return"
+   ],
+   "where": "references/sections-library.md#close-form",
+   "fits": [
+    "place"
+   ],
+   "group": "Closes",
+   "needs": []
+  },
+  {
+   "id": "recipe:footer-columns",
+   "type": "recipe",
+   "does": "The quiet footer on the base ground: the company in one plain line, the sitemap, the legal row.",
+   "keywords": [
+    "stack",
+    "footer",
+    "column",
+    "quiet",
+    "base",
+    "ground",
+    "company",
+    "plain",
+    "line",
+    "sitemap",
+    "legal"
+   ],
+   "where": "references/sections-library.md#footer-columns",
+   "fits": [
+    "software",
+    "product",
+    "service"
+   ],
+   "group": "Footers",
+   "needs": []
+  },
+  {
+   "id": "recipe:footer-dark",
+   "type": "recipe",
+   "does": "A dark ground for the company name and link columns.",
+   "keywords": [
+    "steps",
+    "type",
+    "grid",
+    "footer",
+    "dark",
+    "ground",
+    "company",
+    "name",
+    "link",
+    "column",
+    "software",
+    "product",
+    "band"
+   ],
+   "where": "references/sections-library.md#footer-dark",
+   "fits": [
+    "software",
+    "product"
+   ],
+   "group": "Footers",
+   "needs": []
+  },
+  {
+   "id": "recipe:footer-visit",
+   "type": "recipe",
+   "does": "<footer class=\"footer footer--visit\"> (the checks read the class).",
+   "keywords": [
+    "footer",
+    "visit",
+    "class",
+    "check",
+    "read",
+    "name",
+    "link",
+    "supplied",
+    "route",
+    "legal"
+   ],
+   "where": "references/sections-library.md#footer-visit",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ],
+   "group": "Footers",
+   "needs": []
+  },
+  {
+   "id": "recipe:footer-statement",
+   "type": "recipe",
+   "does": "On a tech page apply the statement ground to the closing section.",
+   "keywords": [
+    "footer",
+    "statement",
+    "tech",
+    "apply",
+    "ground",
+    "closing",
+    "heading",
+    "action",
+    "together",
+    "text"
+   ],
+   "where": "references/sections-library.md#footer-statement",
+   "fits": [
+    "tech"
+   ],
+   "group": "Footers",
+   "needs": []
+  },
+  {
+   "id": "scene:closing-cut-under-the-rise",
+   "type": "scene",
+   "does": "A cut-out lifted from the closing product photograph rises into place.",
+   "keywords": [
+    "scrub",
+    "photo",
+    "closing",
+    "rise",
+    "lifted",
+    "product",
+    "photograph",
+    "place",
+    "position",
+    "complete",
+    "sentence",
+    "action"
+   ],
+   "where": "assets/scenes/closing-cut-under-the-rise/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "place"
+   ],
+   "intensity": "lively"
+  },
+  {
+   "id": "scene:closing-line-in-a-field-of-words",
+   "type": "scene",
+   "does": "The closing section holds one line still at the lower left of a calm ground, at display size in two lines with the page's one action after its last word, while a stream of...",
+   "keywords": [
+    "scrub",
+    "scale",
+    "3d",
+    "form",
+    "type",
+    "photo",
+    "ui",
+    "closing",
+    "line",
+    "field",
+    "word",
+    "still",
+    "hold",
+    "lower",
+    "left",
+    "calm",
+    "ground"
+   ],
+   "where": "assets/scenes/closing-line-in-a-field-of-words/",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "intensity": "lively"
+  },
+  {
+   "id": "scene:closing-object-turns",
+   "type": "scene",
+   "does": "In the last screen the one object the page is about, a cut-out photograph of something flat (a book, a card, a ticket, a box lid, a label), rises from below, square, with a...",
+   "keywords": [
+    "scrub",
+    "horizontal",
+    "3d",
+    "form",
+    "type",
+    "photo",
+    "ui",
+    "closing",
+    "object",
+    "turn",
+    "screen",
+    "photograph",
+    "something",
+    "flat",
+    "book",
+    "ticket",
+    "label"
+   ],
+   "where": "assets/scenes/closing-object-turns/",
+   "fits": [
+    "software",
+    "tech",
+    "product",
+    "service"
+   ],
+   "intensity": "lively"
+  },
+  {
+   "id": "scene:descend-through-weather",
+   "type": "scene",
+   "does": "The first screen sinks through a cloud deck onto the place below: a full-bleed photograph from above the weather stands behind a flat band of the page's ground across the foot...",
+   "keywords": [
+    "scrub",
+    "lines",
+    "photo",
+    "ui",
+    "descend",
+    "weather",
+    "screen",
+    "sink",
+    "cloud",
+    "deck",
+    "place",
+    "full",
+    "bleed",
+    "photograph"
+   ],
+   "where": "assets/scenes/descend-through-weather/",
+   "fits": [
+    "gaming",
+    "tech",
+    "service"
+   ],
+   "intensity": "bold"
+  },
+  {
+   "id": "scene:dither-field-opener",
+   "type": "scene",
+   "does": "The first screen is printed, not pictured: one huge numeral, year or initial in the page's display face turns slowly inside a drifting noise field, and the whole field, mark...",
+   "keywords": [
+    "scrub",
+    "mask",
+    "letters",
+    "count",
+    "horizontal",
+    "form",
+    "ui",
+    "dither",
+    "field",
+    "opener",
+    "screen",
+    "printed",
+    "pictured",
+    "huge",
+    "numeral",
+    "year",
+    "initial"
+   ],
+   "where": "assets/scenes/dither-field-opener/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "service"
+   ],
+   "intensity": "bold"
+  },
+  {
+   "id": "scene:fixed-hero-object",
+   "type": "scene",
+   "does": "One product stays on its own layer and turns with the scroll while the page's first chapters pass beneath it: it opens as the hero with the title and the action in the clear...",
+   "keywords": [
+    "scrub",
+    "steps",
+    "fixed",
+    "hero",
+    "object",
+    "product",
+    "stay",
+    "layer",
+    "turn",
+    "scroll",
+    "chapter",
+    "pass"
+   ],
+   "where": "assets/scenes/fixed-hero-object/",
+   "fits": [
+    "gaming",
+    "tech",
+    "product"
+   ],
+   "intensity": "bold"
+  },
+  {
+   "id": "scene:fly-into-the-shape",
+   "type": "scene",
+   "does": "The brand's own mark, a clean clip of its true shape with the next chapter's photograph already inside it and the chapter's title on its face, rises to the centre of the stage...",
+   "keywords": [
+    "scrub",
+    "steps",
+    "mask",
+    "scale",
+    "reveal",
+    "canvas",
+    "photo",
+    "ui",
+    "shape",
+    "brand",
+    "mark",
+    "clean",
+    "clip",
+    "true",
+    "chapter",
+    "photograph",
+    "already",
+    "inside"
+   ],
+   "where": "assets/scenes/fly-into-the-shape/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service"
+   ],
+   "intensity": "bold"
+  },
+  {
+   "id": "scene:instrument-dial-stage",
+   "type": "scene",
+   "does": "A stage drawn like an instrument reads off three to six items one at a time: a wide dial arc lights tick by tick to each item's own number, a bezel clicks round to it, the...",
+   "keywords": [
+    "scrub",
+    "steps",
+    "reveal",
+    "photo",
+    "instrument",
+    "dial",
+    "stage",
+    "drawn",
+    "read",
+    "item",
+    "time",
+    "wide",
+    "light",
+    "tick"
+   ],
+   "where": "assets/scenes/instrument-dial-stage/",
+   "fits": [
+    "software",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ],
+   "intensity": "lively"
+  },
+  {
+   "id": "scene:lens-over-thumbnail-stream",
+   "type": "scene",
+   "does": "A held strip of colour thumbnails grouped by project slides left under an unseen lens, and every picture near it swells and heaps into a collage of its project before sinking...",
+   "keywords": [
+    "scrub",
+    "letters",
+    "photo",
+    "len",
+    "thumbnail",
+    "stream",
+    "held",
+    "strip",
+    "grouped",
+    "project",
+    "slide",
+    "left",
+    "unseen"
+   ],
+   "where": "assets/scenes/lens-over-thumbnail-stream/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service"
+   ],
+   "intensity": "lively"
+  },
+  {
+   "id": "scene:object-lowered-onto-the-last-line",
+   "type": "scene",
+   "does": "The type is the table.",
+   "keywords": [
+    "scrub",
+    "steps",
+    "letters",
+    "type",
+    "photo",
+    "ui",
+    "price",
+    "object",
+    "lowered",
+    "line",
+    "table",
+    "sentence",
+    "case",
+    "closing",
+    "run",
+    "across",
+    "nearly"
+   ],
+   "where": "assets/scenes/object-lowered-onto-the-last-line/",
+   "fits": [
+    "software",
+    "tech",
+    "product"
+   ],
+   "intensity": "quiet"
+  },
+  {
+   "id": "scene:one-figure-reforms",
+   "type": "scene",
+   "does": "One held stage carries three to five chapters on a single large window in the accent that re-forms under the scroll instead of cutting: a tall bar rounds into a disc, the disc...",
+   "keywords": [
+    "pin",
+    "scrub",
+    "steps",
+    "mask",
+    "count",
+    "draw",
+    "timeline",
+    "form",
+    "ui",
+    "figure",
+    "reform",
+    "forming",
+    "window",
+    "held",
+    "stage",
+    "carry",
+    "chapter",
+    "single",
+    "accent"
+   ],
+   "where": "assets/scenes/one-figure-reforms/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "service"
+   ],
+   "intensity": "lively"
+  },
+  {
+   "id": "scene:orbit-to-formation",
+   "type": "scene",
+   "does": "One set of square photographs rides a single invisible wheel that changes shape as the page scrolls: a huge arch turning over the opening statement, then a ring closing round...",
+   "keywords": [
+    "scrub",
+    "grid",
+    "photo",
+    "ui",
+    "orbit",
+    "formation",
+    "square",
+    "photograph",
+    "ride",
+    "single",
+    "invisible",
+    "wheel",
+    "change",
+    "shape"
+   ],
+   "where": "assets/scenes/orbit-to-formation/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service"
+   ],
+   "intensity": "bold"
+  },
+  {
+   "id": "scene:page-lifts-off-closing-picture",
+   "type": "scene",
+   "does": "The last content section slides up like a sheet, at its full width and in its own ground, and uncovers a picture that was held underneath it all along.",
+   "keywords": [
+    "scrub",
+    "scale",
+    "type",
+    "photo",
+    "ui",
+    "lift",
+    "closing",
+    "picture",
+    "content",
+    "slide",
+    "sheet",
+    "full",
+    "width",
+    "ground",
+    "uncover"
+   ],
+   "where": "assets/scenes/page-lifts-off-closing-picture/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ],
+   "intensity": "quiet"
+  },
+  {
+   "id": "scene:panels-reproportion-on-arrival",
+   "type": "scene",
+   "does": "A short statement holds at display size in a solid column of the page's ground on the left, as tall as the stage, while four to six large panels arrive one at a time beside it...",
+   "keywords": [
+    "scrub",
+    "steps",
+    "mask",
+    "horizontal",
+    "scale",
+    "timeline",
+    "type",
+    "photo",
+    "ui",
+    "panel",
+    "reproportion",
+    "arrival",
+    "proportion",
+    "arrive",
+    "short",
+    "statement",
+    "hold",
+    "display",
+    "size"
+   ],
+   "where": "assets/scenes/panels-reproportion-on-arrival/",
+   "fits": [
+    "software",
+    "tech",
+    "service",
+    "place"
+   ],
+   "intensity": "quiet"
+  },
+  {
+   "id": "scene:peel-tear-and-drag",
+   "type": "scene",
+   "does": "A physical thing brings in the next section: a cloud deck closes over the old chapter, a huge photographed plane breaks out of it, slows as it pulls the next page in behind it...",
+   "keywords": [
+    "scrub",
+    "steps",
+    "drag",
+    "peel",
+    "tear",
+    "physical",
+    "thing",
+    "bring",
+    "cloud",
+    "deck",
+    "close",
+    "chapter",
+    "huge"
+   ],
+   "where": "assets/scenes/peel-tear-and-drag/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product"
+   ],
+   "intensity": "bold"
+  },
+  {
+   "id": "scene:powers-of-ten-pullback",
+   "type": "scene",
+   "does": "The stage opens on the product's own interface filling the whole screen.",
+   "keywords": [
+    "scrub",
+    "steps",
+    "ui",
+    "power",
+    "pullback",
+    "pull",
+    "stage",
+    "open",
+    "product",
+    "interface",
+    "filling",
+    "screen",
+    "camera"
+   ],
+   "where": "assets/scenes/powers-of-ten-pullback/",
+   "fits": [
+    "software",
+    "tech",
+    "product"
+   ],
+   "intensity": "bold"
+  },
+  {
+   "id": "scene:room-walk-track",
+   "type": "scene",
+   "does": "A full-height row of flat-coloured rooms is walked sideways at one screen of width per screen of scroll, each room with its own moment (a photograph that swaps in a frame...",
+   "keywords": [
+    "scrub",
+    "horizontal",
+    "reveal",
+    "photo",
+    "ui",
+    "room",
+    "walk",
+    "track",
+    "sideway",
+    "full",
+    "height",
+    "flat",
+    "coloured",
+    "walked",
+    "screen"
+   ],
+   "where": "assets/scenes/room-walk-track/",
+   "fits": [
+    "software",
+    "tech",
+    "service",
+    "place"
+   ],
+   "intensity": "lively"
+  },
+  {
+   "id": "scene:route-journey",
+   "type": "scene",
+   "does": "A traveller (a top-down truck, a boat, a drone) stays parked on screen while a tilted map slides and turns under it along a route that draws itself, stopping at three to five...",
+   "keywords": [
+    "scrub",
+    "count",
+    "draw",
+    "map",
+    "chart",
+    "ui",
+    "route",
+    "journey",
+    "traveller",
+    "truck",
+    "boat",
+    "drone",
+    "stay",
+    "parked",
+    "screen",
+    "tilted"
+   ],
+   "where": "assets/scenes/route-journey/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ],
+   "intensity": "lively"
+  },
+  {
+   "id": "scene:scatter-and-lock",
+   "type": "scene",
+   "does": "One photograph is cut into a grid of big live pieces scattered through real 3D space.",
+   "keywords": [
+    "scrub",
+    "steps",
+    "scale",
+    "3d",
+    "grid",
+    "photo",
+    "scatter",
+    "lock",
+    "photograph",
+    "live",
+    "piece",
+    "scattered",
+    "space",
+    "scroll",
+    "flie",
+    "home"
+   ],
+   "where": "assets/scenes/scatter-and-lock/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service"
+   ],
+   "intensity": "lively"
+  },
+  {
+   "id": "scene:scroll-turned-drum",
+   "type": "scene",
+   "does": "A list of short names sits on the face of a horizontal drum that the scroll cranks like a slot reel, the name on the front line in full ink while the others roll back into...",
+   "keywords": [
+    "pin",
+    "scrub",
+    "count",
+    "horizontal",
+    "timeline",
+    "photo",
+    "scroll",
+    "turned",
+    "drum",
+    "list",
+    "short",
+    "name",
+    "sit",
+    "face",
+    "crank",
+    "slot"
+   ],
+   "where": "assets/scenes/scroll-turned-drum/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ],
+   "intensity": "lively"
+  },
+  {
+   "id": "scene:scrubbed-transformation-sequence",
+   "type": "scene",
+   "does": "One object goes through one change of state as the page scrolls (raw to finished, closed to open, lifted and handed over), played as a frame sequence on a canvas on the page's...",
+   "keywords": [
+    "scrub",
+    "canvas",
+    "scrubbed",
+    "transformation",
+    "sequence",
+    "object",
+    "goe",
+    "change",
+    "state",
+    "scroll",
+    "finished",
+    "closed"
+   ],
+   "where": "assets/scenes/scrubbed-transformation-sequence/",
+   "fits": [
+    "software",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ],
+   "intensity": "lively"
+  },
+  {
+   "id": "scene:seam-pocket-gathers-the-words",
+   "type": "scene",
+   "does": "The stage holds a section's heading and sentence across the top, with eight to twelve short words (what the section was about, one or two words each) lying scattered under them...",
+   "keywords": [
+    "scrub",
+    "steps",
+    "scale",
+    "reveal",
+    "type",
+    "photo",
+    "ui",
+    "seam",
+    "pocket",
+    "gather",
+    "word",
+    "bend",
+    "scattered",
+    "stage",
+    "hold",
+    "heading",
+    "sentence"
+   ],
+   "where": "assets/scenes/seam-pocket-gathers-the-words/",
+   "fits": [
+    "software",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ],
+   "intensity": "quiet"
+  },
+  {
+   "id": "scene:shaped-edge-ground-change",
+   "type": "scene",
+   "does": "A photograph with a wide, even sky zooms slowly while a field painted exactly in the sky's colour rises over it as a full-width arch, a short heading spreading word by word...",
+   "keywords": [
+    "scrub",
+    "steps",
+    "letters",
+    "words",
+    "scale",
+    "colour",
+    "form",
+    "photo",
+    "shaped",
+    "edge",
+    "ground",
+    "change",
+    "carry",
+    "photograph",
+    "wide",
+    "zoom",
+    "slowly",
+    "field"
+   ],
+   "where": "assets/scenes/shaped-edge-ground-change/",
+   "fits": [
+    "software",
+    "tech",
+    "service",
+    "place"
+   ],
+   "intensity": "quiet"
+  },
+  {
+   "id": "scene:shaped-window-over-fixed-world",
+   "type": "scene",
+   "does": "One full-bleed photograph of the client's site stays still behind a shutter painted in the page's ground.",
+   "keywords": [
+    "scrub",
+    "steps",
+    "mask",
+    "compare",
+    "reveal",
+    "photo",
+    "ui",
+    "shaped",
+    "window",
+    "fixed",
+    "world",
+    "full",
+    "bleed",
+    "photograph",
+    "client",
+    "site",
+    "stay"
+   ],
+   "where": "assets/scenes/shaped-window-over-fixed-world/",
+   "fits": [
+    "gaming",
+    "tech",
+    "product"
+   ],
+   "intensity": "bold"
+  },
+  {
+   "id": "scene:sheets-tip-in-and-away",
+   "type": "scene",
+   "does": "Three to five chapters lie in one held stage as full-screen sheets of the page's own ground, each with its name set very large along the top edge and a photograph filling the rest.",
+   "keywords": [
+    "pin",
+    "scrub",
+    "steps",
+    "stack",
+    "type",
+    "photo",
+    "ui",
+    "sheet",
+    "away",
+    "chapter",
+    "held",
+    "stage",
+    "full",
+    "screen",
+    "ground",
+    "name",
+    "along"
+   ],
+   "where": "assets/scenes/sheets-tip-in-and-away/",
+   "fits": [
+    "software",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ],
+   "intensity": "lively"
+  },
+  {
+   "id": "scene:speed-bent-row",
+   "type": "scene",
+   "does": "The stage holds for two screens while the page scroll carries one row of six to eight pictures of one body of work sideways along a gentle curved surface in CSS 3D, each with...",
+   "keywords": [
+    "pin",
+    "scrub",
+    "steps",
+    "horizontal",
+    "3d",
+    "drag",
+    "type",
+    "loop",
+    "photo",
+    "ui",
+    "speed",
+    "bent",
+    "scroll",
+    "bend",
+    "stage",
+    "hold",
+    "screen",
+    "carry",
+    "picture",
+    "body"
+   ],
+   "where": "assets/scenes/speed-bent-row/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service"
+   ],
+   "intensity": "lively"
+  },
+  {
+   "id": "scene:through-the-openings",
+   "type": "scene",
+   "does": "Five to eight full-screen sheets of the page's own ground, each with one opening cut into it (round arches, square doorways or pointed arches, one family a page), stand at...",
+   "keywords": [
+    "scrub",
+    "type",
+    "photo",
+    "ui",
+    "opening",
+    "full",
+    "screen",
+    "sheet",
+    "ground",
+    "round",
+    "arch",
+    "square",
+    "doorway",
+    "pointed"
+   ],
+   "where": "assets/scenes/through-the-openings/",
+   "fits": [
+    "software",
+    "tech",
+    "service",
+    "place"
+   ],
+   "intensity": "lively"
+  },
+  {
+   "id": "scene:thumbnail-becomes-the-stage",
+   "type": "scene",
+   "does": "A statement of one or two lines at display size sits over a row of large thumbnails on the layout's columns, whose middle one is a keyhole onto a full-screen chapter.",
+   "keywords": [
+    "scrub",
+    "steps",
+    "scale",
+    "type",
+    "loop",
+    "photo",
+    "ui",
+    "thumbnail",
+    "become",
+    "stage",
+    "statement",
+    "line",
+    "display",
+    "size",
+    "sit",
+    "layout",
+    "column"
+   ],
+   "where": "assets/scenes/thumbnail-becomes-the-stage/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ],
+   "intensity": "lively"
+  },
+  {
+   "id": "scene:twin-image-scanner",
+   "type": "scene",
+   "does": "Two registered pictures of one subject are stacked, its surface (a photograph on the light ground) and its structure (a line drawing on the dark ground), and a scan line rising...",
+   "keywords": [
+    "scrub",
+    "mask",
+    "compare",
+    "stack",
+    "reveal",
+    "photo",
+    "twin",
+    "image",
+    "scanner",
+    "registered",
+    "picture",
+    "subject",
+    "stacked",
+    "surface",
+    "photograph",
+    "light"
+   ],
+   "where": "assets/scenes/twin-image-scanner/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service"
+   ],
+   "intensity": "lively"
+  },
+  {
+   "id": "scene:window-names-its-parts",
+   "type": "scene",
+   "does": "The product's own window takes stock of itself.",
+   "keywords": [
+    "pin",
+    "scrub",
+    "steps",
+    "horizontal",
+    "3d",
+    "stack",
+    "hover",
+    "ui",
+    "window",
+    "name",
+    "product",
+    "stock",
+    "held",
+    "stage",
+    "html",
+    "separate",
+    "flat",
+    "ground"
+   ],
+   "where": "assets/scenes/window-names-its-parts/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech"
+   ],
+   "intensity": "lively"
+  },
+  {
+   "id": "scene:window-relay-with-stamps",
+   "type": "scene",
+   "does": "A short set of four to six pictures of one family is told as a relay on a held stage.",
+   "keywords": [
+    "pin",
+    "scrub",
+    "steps",
+    "scale",
+    "toggle",
+    "type",
+    "photo",
+    "ui",
+    "window",
+    "relay",
+    "stamp",
+    "trail",
+    "short",
+    "picture",
+    "family",
+    "told",
+    "held",
+    "stage"
+   ],
+   "where": "assets/scenes/window-relay-with-stamps/",
+   "fits": [
+    "software",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ],
+   "intensity": "lively"
+  },
+  {
+   "id": "moment:closing-lift",
+   "type": "moment",
+   "does": "The last section uncovers the closing photograph.",
+   "keywords": [
+    "scrub",
+    "photo",
+    "closing",
+    "lift",
+    "uncover",
+    "photograph",
+    "settle",
+    "close",
+    "crop",
+    "line",
+    "stay",
+    "full"
+   ],
+   "where": "assets/moments/closing-lift/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ],
+   "intensity": "lively"
+  },
+  {
+   "id": "moment:counter-rolls",
+   "type": "moment",
+   "does": "The digits of two to four proof figures roll once like an odometer when the row comes on screen, the right-most digit turning most.",
+   "keywords": [
+    "count",
+    "compare",
+    "ui",
+    "counter",
+    "roll",
+    "digit",
+    "proof",
+    "figure",
+    "odometer",
+    "come",
+    "screen",
+    "right",
+    "turning"
+   ],
+   "where": "assets/moments/counter-rolls/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ],
+   "intensity": "lively"
+  },
+  {
+   "id": "moment:cursor-spotlight",
+   "type": "moment",
+   "does": "A soft light on the hero's ground follows the pointer with a short lag and shows a fine dot grid around it.",
+   "keywords": [
+    "hover",
+    "grid",
+    "cursor",
+    "spotlight",
+    "soft",
+    "light",
+    "hero",
+    "ground",
+    "follow",
+    "pointer",
+    "short",
+    "fine"
+   ],
+   "where": "assets/moments/cursor-spotlight/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ],
+   "intensity": "quiet"
+  },
+  {
+   "id": "moment:giant-type-pass",
+   "type": "moment",
+   "does": "Two to four words set at 12vw with a photograph showing through the letters under a 65% ink tint, dark enough to read over any photograph.",
+   "keywords": [
+    "scrub",
+    "letters",
+    "type",
+    "photo",
+    "ui",
+    "giant",
+    "pass",
+    "picture",
+    "passing",
+    "word",
+    "photograph",
+    "showing",
+    "letter",
+    "tint",
+    "dark"
+   ],
+   "where": "assets/moments/giant-type-pass/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ],
+   "intensity": "lively"
+  },
+  {
+   "id": "moment:headline-arrives",
+   "type": "moment",
+   "does": "The hero headline's words rise once out of their masks, 38 ms apart, and settle.",
+   "keywords": [
+    "mask",
+    "words",
+    "headline",
+    "arrive",
+    "hero",
+    "word",
+    "rise",
+    "apart",
+    "settle",
+    "line",
+    "button",
+    "fade"
+   ],
+   "where": "assets/moments/headline-arrives/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ],
+   "intensity": "quiet"
+  },
+  {
+   "id": "moment:iris-opens",
+   "type": "moment",
+   "does": "A section that sits on a new ground keeps that ground edge to edge.",
+   "keywords": [
+    "scrub",
+    "mask",
+    "reveal",
+    "photo",
+    "iris",
+    "open",
+    "sit",
+    "ground",
+    "edge",
+    "inside",
+    "inset",
+    "panel",
+    "gutter",
+    "corner"
+   ],
+   "where": "assets/moments/iris-opens/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ],
+   "intensity": "lively"
+  },
+  {
+   "id": "moment:letters-assemble",
+   "type": "moment",
+   "does": "A statement of two to five words, set very large: its letters start scattered, shifted and turned, and fly into the line one after the other as the statement rises through the...",
+   "keywords": [
+    "scrub",
+    "letters",
+    "type",
+    "ui",
+    "letter",
+    "assemble",
+    "statement",
+    "word",
+    "start",
+    "scattered",
+    "shifted",
+    "turned",
+    "line",
+    "rise"
+   ],
+   "where": "assets/moments/letters-assemble/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ],
+   "intensity": "lively"
+  },
+  {
+   "id": "moment:line-carries-colour",
+   "type": "moment",
+   "does": "A section that sits on a new ground keeps that ground edge to edge.",
+   "keywords": [
+    "scrub",
+    "reveal",
+    "canvas",
+    "photo",
+    "line",
+    "carry",
+    "sit",
+    "ground",
+    "edge",
+    "inside",
+    "inset",
+    "panel",
+    "gutter",
+    "corner"
+   ],
+   "where": "assets/moments/line-carries-colour/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ],
+   "intensity": "lively"
+  },
+  {
+   "id": "moment:lines-rise",
+   "type": "moment",
+   "does": "On a loud page a content heading rises line by line on first entry, with 90 ms between lines.",
+   "keywords": [
+    "lines",
+    "line",
+    "rise",
+    "loud",
+    "content",
+    "heading",
+    "entry",
+    "surrounding",
+    "stay",
+    "readable",
+    "older"
+   ],
+   "where": "assets/moments/lines-rise/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ],
+   "intensity": "quiet"
+  },
+  {
+   "id": "moment:liquid-hover",
+   "type": "moment",
+   "does": "The pointer pushes a photograph like the surface of water: the picture bends along the pointer's path with a wet shine and a hair of colour split, and the ripple diffuses away...",
+   "keywords": [
+    "hover",
+    "photo",
+    "liquid",
+    "pointer",
+    "push",
+    "photograph",
+    "surface",
+    "water",
+    "picture",
+    "bend",
+    "along",
+    "path"
+   ],
+   "where": "assets/moments/liquid-hover/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ],
+   "intensity": "bold"
+  },
+  {
+   "id": "moment:liquid-type",
+   "type": "moment",
+   "does": "A very large headline ripples and stretches like type seen through water: one ripple passes through it from left to right each time it comes on screen, the pointer ripples it...",
+   "keywords": [
+    "letters",
+    "horizontal",
+    "hover",
+    "drag",
+    "ui",
+    "liquid",
+    "headline",
+    "ripple",
+    "stretch",
+    "water",
+    "passe",
+    "left",
+    "right",
+    "time",
+    "come"
+   ],
+   "where": "assets/moments/liquid-type/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ],
+   "intensity": "lively"
+  },
+  {
+   "id": "moment:marquee-row",
+   "type": "moment",
+   "does": "One row of client words, trades, cities or formats moves slowly sideways in a loop, fading at both edges, the first word whole as it starts.",
+   "keywords": [
+    "horizontal",
+    "marquee",
+    "hover",
+    "loop",
+    "client",
+    "word",
+    "trade",
+    "city",
+    "format",
+    "move",
+    "slowly",
+    "sideway",
+    "fading",
+    "edge"
+   ],
+   "where": "assets/moments/marquee-row/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ],
+   "intensity": "lively"
+  },
+  {
+   "id": "moment:photo-chapters",
+   "type": "moment",
+   "does": "Each step depends on the last and shows a distinct result.",
+   "keywords": [
+    "scrub",
+    "steps",
+    "compare",
+    "photo",
+    "chapter",
+    "step",
+    "depend",
+    "distinct",
+    "result",
+    "independent",
+    "detail",
+    "compact",
+    "list",
+    "captioned"
+   ],
+   "where": "assets/moments/photo-chapters/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ],
+   "intensity": "lively"
+  },
+  {
+   "id": "moment:picture-develops",
+   "type": "moment",
+   "does": "The photograph develops from grey to colour once, with the film look.",
+   "keywords": [
+    "photo",
+    "picture",
+    "develop",
+    "photograph",
+    "grey",
+    "film",
+    "look",
+    "transition"
+   ],
+   "where": "assets/moments/picture-develops/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ],
+   "intensity": "quiet"
+  },
+  {
+   "id": "moment:pinned-chapters",
+   "type": "moment",
+   "does": "Each step depends on the last and shows a distinct result.",
+   "keywords": [
+    "pin",
+    "scrub",
+    "steps",
+    "compare",
+    "pinned",
+    "chapter",
+    "step",
+    "depend",
+    "distinct",
+    "result",
+    "independent",
+    "detail",
+    "compact",
+    "list"
+   ],
+   "where": "assets/moments/pinned-chapters/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ],
+   "intensity": "lively"
+  },
+  {
+   "id": "moment:window-parallax",
+   "type": "moment",
+   "does": "One wide photograph seen through a frame moves a little slower than the page, so the frame reads as a window onto a larger picture.",
+   "keywords": [
+    "scrub",
+    "parallax",
+    "photo",
+    "ui",
+    "window",
+    "wide",
+    "photograph",
+    "frame",
+    "move",
+    "little",
+    "slower",
+    "read",
+    "larger",
+    "picture"
+   ],
+   "where": "assets/moments/window-parallax/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ],
+   "intensity": "quiet"
+  },
+  {
+   "id": "moment:word-highlight",
+   "type": "moment",
+   "does": "A complete statement paragraph stands in readable muted ink.",
+   "keywords": [
+    "scrub",
+    "words",
+    "ui",
+    "word",
+    "highlight",
+    "statement",
+    "light",
+    "complete",
+    "paragraph",
+    "stand",
+    "readable",
+    "muted",
+    "full"
+   ],
+   "where": "assets/moments/word-highlight/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ],
+   "intensity": "quiet"
+  },
+  {
+   "id": "moment:word-rotate",
+   "type": "moment",
+   "does": "The authored word stays in the heading.",
+   "keywords": [
+    "word",
+    "rotate",
+    "authored",
+    "stay",
+    "heading",
+    "text"
+   ],
+   "where": "assets/moments/word-rotate/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ],
+   "intensity": "lively"
+  },
+  {
+   "id": "part:accordion",
+   "type": "part",
+   "does": "Accordion specifications and questions: short headings with independent answers.",
+   "keywords": [
+    "accordion",
+    "specification",
+    "question",
+    "short",
+    "heading",
+    "independent",
+    "answer"
+   ],
+   "where": "assets/motion/parts/accordion/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "part:card-light",
+   "type": "part",
+   "does": "Card light a material or product card: a readable card with a destination.",
+   "keywords": [
+    "light",
+    "material",
+    "product",
+    "readable",
+    "destination"
+   ],
+   "where": "assets/motion/parts/card-light/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "part:compare",
+   "type": "part",
+   "does": "Compare a proofing or editing section: two registered images at the same scale.",
+   "keywords": [
+    "compare",
+    "proofing",
+    "editing",
+    "registered",
+    "image"
+   ],
+   "where": "assets/motion/parts/compare/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "part:copy-button",
+   "type": "part",
+   "does": "Copy button beside a reusable value: the exact selectable text.",
+   "keywords": [
+    "copy",
+    "button",
+    "reusable",
+    "value",
+    "exact",
+    "selectable",
+    "text"
+   ],
+   "where": "assets/motion/parts/copy-button/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "part:count-once",
+   "type": "part",
+   "does": "Count once an inventory or results figure: a final value supplied by the brief.",
+   "keywords": [
+    "count",
+    "inventory",
+    "result",
+    "figure",
+    "final",
+    "value",
+    "supplied",
+    "brief"
+   ],
+   "where": "assets/motion/parts/count-once/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "part:demo-loop",
+   "type": "part",
+   "does": "Demo loop inside the hero’s product window: one workflow with a starting state, action and visible result.",
+   "keywords": [
+    "loop",
+    "ui",
+    "demo",
+    "inside",
+    "hero",
+    "product",
+    "window",
+    "workflow",
+    "starting",
+    "state",
+    "action",
+    "visible"
+   ],
+   "where": "assets/motion/parts/demo-loop/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "part:feature-tabs",
+   "type": "part",
+   "does": "Feature tabs beside a shared media frame: two or more features with matching images and labels.",
+   "keywords": [
+    "toggle",
+    "feature",
+    "tab",
+    "shared",
+    "media",
+    "frame",
+    "matching",
+    "image",
+    "label"
+   ],
+   "where": "assets/motion/parts/feature-tabs/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "part:form-states",
+   "type": "part",
+   "does": "Form states a real form: validation, a persistence operation and its outcome.",
+   "keywords": [
+    "form",
+    "state",
+    "validation",
+    "persistence",
+    "operation",
+    "outcome"
+   ],
+   "where": "assets/motion/parts/form-states/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "part:lightbox",
+   "type": "part",
+   "does": "Lightbox a photograph with inspectable detail: a thumbnail, full image and description.",
+   "keywords": [
+    "photo",
+    "lightbox",
+    "photograph",
+    "inspectable",
+    "detail",
+    "thumbnail",
+    "full",
+    "image",
+    "description"
+   ],
+   "where": "assets/motion/parts/lightbox/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "part:logo-row",
+   "type": "part",
+   "does": "Logo row a stockist or customer strip: six or more approved, similarly sized marks.",
+   "keywords": [
+    "logo",
+    "stockist",
+    "customer",
+    "strip",
+    "approved",
+    "similarly",
+    "sized",
+    "mark"
+   ],
+   "where": "assets/motion/parts/logo-row/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "part:menu-sheet",
+   "type": "part",
+   "does": "Menu sheet the mobile header: a short list of working destinations.",
+   "keywords": [
+    "menu",
+    "sheet",
+    "mobile",
+    "header",
+    "short",
+    "list",
+    "working",
+    "destination"
+   ],
+   "where": "assets/motion/parts/menu-sheet/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "part:nav-highlight",
+   "type": "part",
+   "does": "Nav highlight desktop navigation: short destinations and a real group of child links.",
+   "keywords": [
+    "highlight",
+    "desktop",
+    "navigation",
+    "short",
+    "destination",
+    "group",
+    "child",
+    "link"
+   ],
+   "where": "assets/motion/parts/nav-highlight/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "part:price-toggle",
+   "type": "part",
+   "does": "Price toggle beside prices: both totals, periods and currency.",
+   "keywords": [
+    "toggle",
+    "price",
+    "total",
+    "period",
+    "currency"
+   ],
+   "where": "assets/motion/parts/price-toggle/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "part:snap-gallery",
+   "type": "part",
+   "does": "Snap gallery a sequence of related plates: images, captions and meaningful order.",
+   "keywords": [
+    "snap",
+    "gallery",
+    "sequence",
+    "related",
+    "plate",
+    "image",
+    "caption",
+    "meaningful",
+    "order"
+   ],
+   "where": "assets/motion/parts/snap-gallery/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "part:step-rail",
+   "type": "part",
+   "does": "Step rail a multi-stage reading sequence: a distinct visual for each step.",
+   "keywords": [
+    "steps",
+    "step",
+    "rail",
+    "multi",
+    "stage",
+    "reading",
+    "sequence",
+    "distinct",
+    "visual"
+   ],
+   "where": "assets/motion/parts/step-rail/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "part:video-inview",
+   "type": "part",
+   "does": "Video inview a framed process demonstration: a film, representative poster and controls.",
+   "keywords": [
+    "photo",
+    "video",
+    "inview",
+    "framed",
+    "process",
+    "demonstration",
+    "film",
+    "representative",
+    "poster",
+    "control"
+   ],
+   "where": "assets/motion/parts/video-inview/",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:data-enter=stagger",
+   "type": "attribute",
+   "does": "Headline lines rise one after another, then each block after the h1 in its column (lead, actions), then the picture ([data-enter-media]) fades in as it settles from 1.08.",
+   "keywords": [
+    "lines",
+    "reveal",
+    "photo",
+    "data",
+    "enter",
+    "stagger",
+    "hero",
+    "headline",
+    "line",
+    "rise",
+    "block",
+    "column",
+    "lead"
+   ],
+   "where": "data-enter=\"stagger\" on the .hero",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:data-reveal=lines",
+   "type": "attribute",
+   "does": "Its lines rise from a mask, 90ms apart.",
+   "keywords": [
+    "mask",
+    "lines",
+    "line",
+    "statement",
+    "rise",
+    "apart"
+   ],
+   "where": "data-reveal=\"lines\" on an h2 or a statement",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:data-reveal=up",
+   "type": "attribute",
+   "does": "It rises 24px as it fades in, 800ms.",
+   "keywords": [
+    "reveal",
+    "block",
+    "rise",
+    "fade"
+   ],
+   "where": "data-reveal=\"up\" on one block",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:data-reveal=stagger",
+   "type": "attribute",
+   "does": "Its children rise one after another, 75ms apart.",
+   "keywords": [
+    "grid",
+    "stagger",
+    "list",
+    "children",
+    "rise",
+    "apart"
+   ],
+   "where": "data-reveal=\"stagger\" on a list, grid or row",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:data-reveal=scale",
+   "type": "attribute",
+   "does": "The frame fades in while the picture settles from 1.12 inside it.",
+   "keywords": [
+    "reveal",
+    "photo",
+    "picture",
+    "frame",
+    "fade",
+    "settle",
+    "inside"
+   ],
+   "where": "data-reveal=\"scale\" on a picture frame",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:data-reveal=clip",
+   "type": "attribute",
+   "does": "A cover in the ground's colour draws up off the picture.",
+   "keywords": [
+    "mask",
+    "photo",
+    "clip",
+    "picture",
+    "frame",
+    "cover",
+    "ground"
+   ],
+   "where": "data-reveal=\"clip\" on a picture frame",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:data-reveal=count",
+   "type": "attribute",
+   "does": "The number counts up from 0 once, 1.4s (data-m-count-ms sets another duration).",
+   "keywords": [
+    "count",
+    "figure",
+    "number",
+    "data",
+    "duration",
+    "write",
+    "final",
+    "html"
+   ],
+   "where": "data-reveal=\"count\" on a figure",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:data-m-count",
+   "type": "attribute",
+   "does": "After a click on a control in that section, the number counts up from 0, 400ms.",
+   "keywords": [
+    "count",
+    "data",
+    "figure",
+    "click",
+    "control",
+    "number",
+    "attribute",
+    "name",
+    "final",
+    "value",
+    "optional"
+   ],
+   "where": "data-m-count on a figure in a data-own section",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:data-scroll=steps",
+   "type": "attribute",
+   "does": "Each step holds its own [data-step-media].",
+   "keywords": [
+    "pin",
+    "sticky",
+    "steps",
+    "photo",
+    "ui",
+    "step",
+    "block",
+    "data",
+    "item",
+    "stage",
+    "hold",
+    "media",
+    "desktop",
+    "picture",
+    "move"
+   ],
+   "where": "data-scroll=\"steps\" on a block of [data-step] items and one [data-stage]",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:data-scroll=pan",
+   "type": "attribute",
+   "does": "A row of cards. On a desktop it is pinned and the page scroll moves it sideways.",
+   "keywords": [
+    "pin",
+    "scrub",
+    "steps",
+    "horizontal",
+    "block",
+    "holding",
+    "data",
+    "stage",
+    "track",
+    "desktop",
+    "pinned",
+    "scroll",
+    "move",
+    "sideway"
+   ],
+   "where": "data-scroll=\"pan\" on a block holding [data-pan-stage] > [data-pan-track]",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:data-scroll=stack",
+   "type": "attribute",
+   "does": "The cards stick one over the other.",
+   "keywords": [
+    "sticky",
+    "steps",
+    "stack",
+    "list",
+    "data",
+    "stick",
+    "underneath",
+    "step"
+   ],
+   "where": "data-scroll=\"stack\" on a list of [data-stack-card]",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:data-scroll=parallax",
+   "type": "attribute",
+   "does": "The picture travels --depth (96px) more slowly than its frame.",
+   "keywords": [
+    "parallax",
+    "photo",
+    "frame",
+    "height",
+    "aspect",
+    "ratio",
+    "holding",
+    "picture",
+    "travel",
+    "depth",
+    "slowly"
+   ],
+   "where": "data-scroll=\"parallax\" on a frame with its own height or aspect-ratio, holding one picture",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:data-scroll=grow",
+   "type": "attribute",
+   "does": "It grows from an inset frame (--from, .76) to the full bleed as it reaches the middle.",
+   "keywords": [
+    "scale",
+    "photo",
+    "grow",
+    "full",
+    "bleed",
+    "picture",
+    "frame",
+    "inset",
+    "reach",
+    "middle"
+   ],
+   "where": "data-scroll=\"grow\" on a full-bleed picture frame",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:data-scroll=scrub",
+   "type": "attribute",
+   "does": "It gets --m-p from 0 to 1 as it crosses the screen.",
+   "keywords": [
+    "scrub",
+    "ui",
+    "block",
+    "get",
+    "crosse",
+    "screen",
+    "write",
+    "transform",
+    "data",
+    "range",
+    "pick",
+    "cover"
+   ],
+   "where": "data-scroll=\"scrub\" on any block",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:data-scroll=words",
+   "type": "attribute",
+   "does": "Its words light up in reading order as it rises, from 20% to full.",
+   "keywords": [
+    "words",
+    "word",
+    "statement",
+    "data",
+    "child",
+    "light",
+    "reading",
+    "order",
+    "rise",
+    "full"
+   ],
+   "where": "data-scroll=\"words\" on a statement (or its [data-words] child)",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:data-scroll=marquee",
+   "type": "attribute",
+   "does": "The row drifts sideways (data-speed, 48px a second) and stops under the pointer.",
+   "keywords": [
+    "horizontal",
+    "marquee",
+    "hover",
+    "block",
+    "holding",
+    "data",
+    "track",
+    "drift",
+    "sideway",
+    "speed",
+    "second",
+    "stop",
+    "pointer"
+   ],
+   "where": "data-scroll=\"marquee\" on a block holding [data-marquee-track]",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:data-scroll=turn",
+   "type": "attribute",
+   "does": "It arrives on the page ground (--turn-bg, --turn-ink) and turns to its own as it reaches the upper half.",
+   "keywords": [
+    "turn",
+    "ground",
+    "arrive",
+    "reach",
+    "upper",
+    "half"
+   ],
+   "where": "data-scroll=\"turn\" on a section on its own ground",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:class-m-zoom",
+   "type": "attribute",
+   "does": "The picture grows to 1.045 inside its frame on hover of the frame or its link.",
+   "keywords": [
+    "scale",
+    "hover",
+    "photo",
+    "zoom",
+    "picture",
+    "frame",
+    "grow",
+    "inside",
+    "link"
+   ],
+   "where": ".m-zoom on a picture frame",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:class-m-line",
+   "type": "attribute",
+   "does": "A line draws under it on hover.",
+   "keywords": [
+    "draw",
+    "hover",
+    "line",
+    "text",
+    "link"
+   ],
+   "where": ".m-line on a text link",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:data-hover=lift",
+   "type": "attribute",
+   "does": "It lifts 4px on hover, as a linked .card does.",
+   "keywords": [
+    "hover",
+    "lift",
+    "link",
+    "linked",
+    "button"
+   ],
+   "where": "data-hover=\"lift\" on a card that is no link",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:rail",
+   "type": "own",
+   "does": "Rail: A process with a deliverable at every stop.",
+   "keywords": [
+    "steps",
+    "rail",
+    "process",
+    "deliverable",
+    "stop",
+    "rewrite",
+    "step",
+    "handoff",
+    "duration",
+    "supplied",
+    "brief"
+   ],
+   "where": "assets/own/rail.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:states",
+   "type": "own",
+   "does": "States: One object held through three to five states (a return, an order, an incident).",
+   "keywords": [
+    "steps",
+    "form",
+    "state",
+    "object",
+    "held",
+    "return",
+    "order",
+    "incident",
+    "record",
+    "field",
+    "change",
+    "step"
+   ],
+   "where": "assets/own/states.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:chapter-stage",
+   "type": "own",
+   "does": "Chapter stage: Stages of a physical change.",
+   "keywords": [
+    "steps",
+    "chapter",
+    "stage",
+    "physical",
+    "change",
+    "replace",
+    "account",
+    "drawing",
+    "keeping",
+    "subject",
+    "angle"
+   ],
+   "where": "assets/own/chapter-stage.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:chapter-links",
+   "type": "own",
+   "does": "Chapter links: A guide with a retained reference sheet.",
+   "keywords": [
+    "steps",
+    "chart",
+    "chapter",
+    "link",
+    "guide",
+    "retained",
+    "reference",
+    "sheet",
+    "change",
+    "anchor",
+    "sketch",
+    "instruction"
+   ],
+   "where": "assets/own/chapter-links.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:margin-track",
+   "type": "own",
+   "does": "Margin track: A run of chapters on one product, use first and machine last.",
+   "keywords": [
+    "steps",
+    "margin",
+    "track",
+    "chapter",
+    "product",
+    "machine",
+    "change",
+    "stop",
+    "head",
+    "drawing",
+    "fact"
+   ],
+   "where": "assets/own/margin-track.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:day-bar",
+   "type": "own",
+   "does": "Day bar: Recurring hours on the same clock for a week.",
+   "keywords": [
+    "timeline",
+    "grid",
+    "recurring",
+    "hour",
+    "clock",
+    "week",
+    "change",
+    "open",
+    "close",
+    "label",
+    "column",
+    "starting"
+   ],
+   "where": "assets/own/day-bar.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:meter",
+   "type": "own",
+   "does": "Meter: Flat-rate tiers driven by one quantity.",
+   "keywords": [
+    "stepper",
+    "chart",
+    "price",
+    "meter",
+    "flat",
+    "rate",
+    "tier",
+    "driven",
+    "quantity",
+    "range",
+    "cap",
+    "match",
+    "initial"
+   ],
+   "where": "assets/own/meter.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:billing-matrix",
+   "type": "own",
+   "does": "Billing matrix: A catalogue with two billing periods and shared entitlements.",
+   "keywords": [
+    "price",
+    "billing",
+    "matrix",
+    "catalogue",
+    "period",
+    "shared",
+    "entitlement",
+    "change",
+    "feature",
+    "row",
+    "matching"
+   ],
+   "where": "assets/own/billing-matrix.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:fee-comparison",
+   "type": "own",
+   "does": "Fee comparison: Two offers with comparable fixed and unit costs.",
+   "keywords": [
+    "compare",
+    "price",
+    "comparison",
+    "offer",
+    "comparable",
+    "fixed",
+    "unit",
+    "cost",
+    "change",
+    "integer",
+    "cent",
+    "tariff"
+   ],
+   "where": "assets/own/fee-comparison.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:receipt",
+   "type": "own",
+   "does": "Receipt: A fixed offer with itemised costs and included equipment.",
+   "keywords": [
+    "form",
+    "price",
+    "receipt",
+    "fixed",
+    "offer",
+    "itemised",
+    "cost",
+    "included",
+    "equipment",
+    "supplied",
+    "item",
+    "term"
+   ],
+   "where": "assets/own/receipt.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:booking-bar",
+   "type": "own",
+   "does": "Booking bar: A small stay with a calculable price before enquiry.",
+   "keywords": [
+    "form",
+    "price",
+    "booking",
+    "stay",
+    "calculable",
+    "enquiry",
+    "date",
+    "rate",
+    "capacity",
+    "supplement",
+    "client",
+    "address"
+   ],
+   "where": "assets/own/booking-bar.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:configurator",
+   "type": "own",
+   "does": "Configurator: A product with a small set of visible options.",
+   "keywords": [
+    "price",
+    "configurator",
+    "product",
+    "visible",
+    "option",
+    "change",
+    "drawing",
+    "radio",
+    "value",
+    "finish",
+    "token"
+   ],
+   "where": "assets/own/configurator.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:edition-outlets",
+   "type": "own",
+   "does": "Edition outlets: Editions on several platforms, with gaps in availability.",
+   "keywords": [
+    "price",
+    "edition",
+    "outlet",
+    "several",
+    "platform",
+    "gap",
+    "availability",
+    "update",
+    "pack",
+    "drawing",
+    "content"
+   ],
+   "where": "assets/own/edition-outlets.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:core-view",
+   "type": "own",
+   "does": "Core view: A job moving across teams on one clock.",
+   "keywords": [
+    "timeline",
+    "core",
+    "view",
+    "moving",
+    "across",
+    "team",
+    "clock",
+    "change",
+    "time",
+    "axis",
+    "track"
+   ],
+   "where": "assets/own/core-view.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:switcher",
+   "type": "own",
+   "does": "Switcher: One space or product with several useful configurations.",
+   "keywords": [
+    "toggle",
+    "switcher",
+    "space",
+    "product",
+    "several",
+    "useful",
+    "configuration",
+    "change",
+    "name",
+    "drawing",
+    "accessible"
+   ],
+   "where": "assets/own/switcher.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:system-paths",
+   "type": "own",
+   "does": "System paths: Converging inputs with a decision and two destinations.",
+   "keywords": [
+    "system",
+    "path",
+    "converging",
+    "input",
+    "decision",
+    "destination",
+    "change",
+    "source",
+    "validation",
+    "rule"
+   ],
+   "where": "assets/own/system-paths.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:annotated-source",
+   "type": "own",
+   "does": "Annotated source: Specific lines of working source explained.",
+   "keywords": [
+    "steps",
+    "letters",
+    "annotated",
+    "source",
+    "specific",
+    "line",
+    "working",
+    "explained",
+    "change",
+    "code",
+    "invocation",
+    "result"
+   ],
+   "where": "assets/own/annotated-source.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:environment-setup",
+   "type": "own",
+   "does": "Environment setup: A first task in several runtimes.",
+   "keywords": [
+    "environment",
+    "setup",
+    "task",
+    "several",
+    "runtime",
+    "change",
+    "fixture",
+    "prerequisite",
+    "file",
+    "literal"
+   ],
+   "where": "assets/own/environment-setup.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:connector-finder",
+   "type": "own",
+   "does": "Connector finder: Integrations the reader knows by name or type.",
+   "keywords": [
+    "connector",
+    "finder",
+    "integration",
+    "reader",
+    "know",
+    "name",
+    "change",
+    "record",
+    "available",
+    "drawing"
+   ],
+   "where": "assets/own/connector-finder.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:model-matrix",
+   "type": "own",
+   "does": "Model matrix: Models compared on shared properties.",
+   "keywords": [
+    "compare",
+    "model",
+    "matrix",
+    "compared",
+    "shared",
+    "property",
+    "change",
+    "silhouette",
+    "value",
+    "common",
+    "phone"
+   ],
+   "where": "assets/own/model-matrix.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:coverage-map",
+   "type": "own",
+   "does": "Coverage map: A route or service area with known stops.",
+   "keywords": [
+    "map",
+    "coverage",
+    "route",
+    "service",
+    "area",
+    "known",
+    "stop",
+    "change",
+    "coordinate",
+    "geography",
+    "weekday"
+   ],
+   "where": "assets/own/coverage-map.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:bars",
+   "type": "own",
+   "does": "Bars: Two comparable measurements with a common baseline.",
+   "keywords": [
+    "bar",
+    "comparable",
+    "measurement",
+    "common",
+    "baseline",
+    "measured",
+    "value",
+    "proportional",
+    "length",
+    "difference"
+   ],
+   "where": "assets/own/bars.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:scale",
+   "type": "own",
+   "does": "Scale: A measured range with familiar points of reference.",
+   "keywords": [
+    "measured",
+    "range",
+    "familiar",
+    "point",
+    "reference",
+    "change",
+    "unit",
+    "mark",
+    "value",
+    "condition"
+   ],
+   "where": "assets/own/scale.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:source-ledger",
+   "type": "own",
+   "does": "Source ledger: Figures with different units or counting rules.",
+   "keywords": [
+    "source",
+    "ledger",
+    "figure",
+    "different",
+    "unit",
+    "counting",
+    "rule",
+    "change",
+    "shared",
+    "date"
+   ],
+   "where": "assets/own/source-ledger.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:evidence-grid",
+   "type": "own",
+   "does": "Evidence grid: A job that needs several kinds of proof before approval.",
+   "keywords": [
+    "count",
+    "grid",
+    "evidence",
+    "need",
+    "several",
+    "proof",
+    "approval",
+    "replace",
+    "spread",
+    "trim",
+    "bleed",
+    "stock"
+   ],
+   "where": "assets/own/evidence-grid.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:witness-selector",
+   "type": "own",
+   "does": "Witness selector: Named customer accounts from the brief, each tied to a thing.",
+   "keywords": [
+    "witness",
+    "selector",
+    "named",
+    "customer",
+    "account",
+    "brief",
+    "tied",
+    "thing",
+    "replace",
+    "quotation"
+   ],
+   "where": "assets/own/witness-selector.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:case-rows",
+   "type": "own",
+   "does": "Case rows: A short portfolio with one concrete fact line per project.",
+   "keywords": [
+    "photo",
+    "case",
+    "row",
+    "short",
+    "portfolio",
+    "concrete",
+    "fact",
+    "line",
+    "project",
+    "supplied",
+    "title"
+   ],
+   "where": "assets/own/case-rows.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:case-foldout",
+   "type": "own",
+   "does": "Case foldout: Cases that each have a measured result.",
+   "keywords": [
+    "case",
+    "foldout",
+    "measured",
+    "result",
+    "replace",
+    "summary",
+    "workshop",
+    "drawing",
+    "fact",
+    "corresponding"
+   ],
+   "where": "assets/own/case-foldout.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:field-roster",
+   "type": "own",
+   "does": "Field roster: People or crews with unequal numbers of actions.",
+   "keywords": [
+    "form",
+    "photo",
+    "field",
+    "roster",
+    "people",
+    "crew",
+    "unequal",
+    "number",
+    "action",
+    "replace",
+    "portrait",
+    "named"
+   ],
+   "where": "assets/own/field-roster.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:media-desk",
+   "type": "own",
+   "does": "Media desk: A press collection in several formats.",
+   "keywords": [
+    "mask",
+    "media",
+    "desk",
+    "press",
+    "collection",
+    "several",
+    "format",
+    "replace",
+    "poster",
+    "drawing",
+    "clip"
+   ],
+   "where": "assets/own/media-desk.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:letter",
+   "type": "own",
+   "does": "Letter: A signed letter from a named owner or maker: news, a change of course, a price change.",
+   "keywords": [
+    "letters",
+    "price",
+    "letter",
+    "signed",
+    "named",
+    "owner",
+    "maker",
+    "new",
+    "change",
+    "course",
+    "brief",
+    "person"
+   ],
+   "where": "assets/own/letter.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:release-register",
+   "type": "own",
+   "does": "Release register: Dated releases with differing attachments.",
+   "keywords": [
+    "release",
+    "register",
+    "dated",
+    "differing",
+    "attachment",
+    "change",
+    "record",
+    "notice",
+    "payload",
+    "filename"
+   ],
+   "where": "assets/own/release-register.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:lead-digest",
+   "type": "own",
+   "does": "Lead digest: One chosen report and a few shorter ones.",
+   "keywords": [
+    "lead",
+    "digest",
+    "chosen",
+    "report",
+    "shorter",
+    "replace",
+    "drawing",
+    "teaser",
+    "text",
+    "date"
+   ],
+   "where": "assets/own/lead-digest.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:answer-finder",
+   "type": "own",
+   "does": "Answer finder: Support answers grouped by topic.",
+   "keywords": [
+    "answer",
+    "finder",
+    "support",
+    "grouped",
+    "topic",
+    "replace",
+    "heading",
+    "question",
+    "keeping",
+    "public"
+   ],
+   "where": "assets/own/answer-finder.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:run-waterfall",
+   "type": "own",
+   "does": "Parallel jobs: Parallel jobs: job waterfall, start, duration, common clock.",
+   "keywords": [
+    "timeline",
+    "waterfall",
+    "parallel",
+    "job",
+    "start",
+    "duration",
+    "common",
+    "clock"
+   ],
+   "where": "assets/own/run-waterfall.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:build-distribution",
+   "type": "own",
+   "does": "Spread of results: Spread of results: distribution and figures, intervals, counts and units.",
+   "keywords": [
+    "count",
+    "chart",
+    "build",
+    "distribution",
+    "spread",
+    "result",
+    "figure",
+    "interval",
+    "unit"
+   ],
+   "where": "assets/own/build-distribution.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:failure-excerpt",
+   "type": "own",
+   "does": "Failed assertion: Failed assertion: code panel, source, expected and observed value.",
+   "keywords": [
+    "failure",
+    "excerpt",
+    "failed",
+    "assertion",
+    "code",
+    "panel",
+    "source",
+    "expected",
+    "observed",
+    "value"
+   ],
+   "where": "assets/own/failure-excerpt.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:runner-plans",
+   "type": "own",
+   "does": "Price choices: Price choices: pricing columns, comparable unit and capacity.",
+   "keywords": [
+    "price",
+    "runner",
+    "plan",
+    "choice",
+    "pricing",
+    "column",
+    "comparable",
+    "unit",
+    "capacity"
+   ],
+   "where": "assets/own/runner-plans.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:run-questions",
+   "type": "own",
+   "does": "Practical questions: Practical questions: question list, short independent answers.",
+   "keywords": [
+    "question",
+    "practical",
+    "list",
+    "short",
+    "independent",
+    "answer"
+   ],
+   "where": "assets/own/run-questions.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:ridge-notebook",
+   "type": "own",
+   "does": "A route: A route: map and facts, named turns, scale or distance.",
+   "keywords": [
+    "map",
+    "ridge",
+    "notebook",
+    "route",
+    "fact",
+    "named",
+    "turn",
+    "distance"
+   ],
+   "where": "assets/own/ridge-notebook.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:field-observations",
+   "type": "own",
+   "does": "Timed entries: Timed entries: timeline, time and change at each stop.",
+   "keywords": [
+    "timeline",
+    "form",
+    "field",
+    "observation",
+    "timed",
+    "entry",
+    "time",
+    "change",
+    "stop"
+   ],
+   "where": "assets/own/field-observations.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:trail-editions",
+   "type": "own",
+   "does": "Related walks: Related walks: gallery, distinct pictures and route lengths.",
+   "keywords": [
+    "map",
+    "photo",
+    "trail",
+    "edition",
+    "related",
+    "walk",
+    "gallery",
+    "distinct",
+    "picture",
+    "route",
+    "length"
+   ],
+   "where": "assets/own/trail-editions.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:walk-export",
+   "type": "own",
+   "does": "Output formats: Output formats: feature grid, example output and its use.",
+   "keywords": [
+    "grid",
+    "walk",
+    "export",
+    "output",
+    "format",
+    "feature",
+    "example"
+   ],
+   "where": "assets/own/walk-export.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:walk-extract",
+   "type": "own",
+   "does": "One source excerpt: One source excerpt: single quote, exact passage and attribution.",
+   "keywords": [
+    "walk",
+    "extract",
+    "source",
+    "excerpt",
+    "single",
+    "quote",
+    "exact",
+    "passage",
+    "attribution"
+   ],
+   "where": "assets/own/walk-extract.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:meter-portrait",
+   "type": "own",
+   "does": "Physical controls: Physical controls: annotated object, a whole-object view.",
+   "keywords": [
+    "chart",
+    "photo",
+    "meter",
+    "portrait",
+    "physical",
+    "control",
+    "annotated",
+    "object",
+    "view"
+   ],
+   "where": "assets/own/meter-portrait.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:exposure-pairs",
+   "type": "own",
+   "does": "Equivalent choices: Equivalent choices: comparison table, shared conditions and units.",
+   "keywords": [
+    "compare",
+    "exposure",
+    "pair",
+    "equivalent",
+    "choice",
+    "comparison",
+    "table",
+    "shared",
+    "condition",
+    "unit"
+   ],
+   "where": "assets/own/exposure-pairs.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:meter-sequence",
+   "type": "own",
+   "does": "Physical steps: Physical steps: steps, the part touched at each step.",
+   "keywords": [
+    "steps",
+    "chart",
+    "meter",
+    "sequence",
+    "physical",
+    "step",
+    "touched"
+   ],
+   "where": "assets/own/meter-sequence.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:meter-contents",
+   "type": "own",
+   "does": "An inventory: An inventory: inventory, part, size or material.",
+   "keywords": [
+    "chart",
+    "meter",
+    "content",
+    "inventory",
+    "size",
+    "material"
+   ],
+   "where": "assets/own/meter-contents.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:light-studies",
+   "type": "own",
+   "does": "Two cases: Two cases: paired cases, evidence from each case.",
+   "keywords": [
+    "light",
+    "study",
+    "case",
+    "paired",
+    "evidence"
+   ],
+   "where": "assets/own/light-studies.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:coffee-service",
+   "type": "own",
+   "does": "Items for sale: Items for sale: product shelf, picture, name and price.",
+   "keywords": [
+    "photo",
+    "price",
+    "coffee",
+    "service",
+    "item",
+    "sale",
+    "product",
+    "shelf",
+    "picture",
+    "name"
+   ],
+   "where": "assets/own/coffee-service.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:roast-notes",
+   "type": "own",
+   "does": "A house position: A house position: editorial statement, a specific reason and consequence.",
+   "keywords": [
+    "roast",
+    "note",
+    "house",
+    "position",
+    "editorial",
+    "statement",
+    "specific",
+    "reason",
+    "consequence"
+   ],
+   "where": "assets/own/roast-notes.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:counter-calendar",
+   "type": "own",
+   "does": "Upcoming events: Upcoming events: event list, date, time and subject.",
+   "keywords": [
+    "count",
+    "timeline",
+    "counter",
+    "calendar",
+    "upcoming",
+    "event",
+    "list",
+    "date",
+    "time",
+    "subject"
+   ],
+   "where": "assets/own/counter-calendar.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:bean-journal",
+   "type": "own",
+   "does": "Related articles: Related articles: article list, distinct subjects and thumbnails.",
+   "keywords": [
+    "bean",
+    "journal",
+    "related",
+    "article",
+    "list",
+    "distinct",
+    "subject",
+    "thumbnail"
+   ],
+   "where": "assets/own/bean-journal.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "own:brew-counter",
+   "type": "own",
+   "does": "One service: One service: service split, a useful picture and serving time.",
+   "keywords": [
+    "count",
+    "photo",
+    "brew",
+    "counter",
+    "service",
+    "split",
+    "useful",
+    "picture",
+    "serving",
+    "time"
+   ],
+   "where": "assets/own/brew-counter.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "tool:palette",
+   "type": "tool",
+   "does": "Palette: Brand colours for a page, interface or campaign, with measured ink and action contrasts",
+   "keywords": [
+    "ui",
+    "palette",
+    "brand",
+    "interface",
+    "campaign",
+    "measured",
+    "action",
+    "contrast",
+    "check",
+    "actual",
+    "ground"
+   ],
+   "where": "tools/palette.mjs",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "tool:device",
+   "type": "tool",
+   "does": "Device: Browser, terminal and hardware frames for a screenshot, walkthrough or transcript",
+   "keywords": [
+    "ui",
+    "device",
+    "browser",
+    "terminal",
+    "hardware",
+    "frame",
+    "screenshot",
+    "walkthrough",
+    "transcript",
+    "nest",
+    "screen"
+   ],
+   "where": "tools/device.mjs",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "tool:grade",
+   "type": "tool",
+   "does": "Grade: One photographic treatment for an essay, property gallery or product series",
+   "keywords": [
+    "compare",
+    "grade",
+    "photographic",
+    "treatment",
+    "essay",
+    "property",
+    "gallery",
+    "product",
+    "series",
+    "cool",
+    "duotone"
+   ],
+   "where": "tools/grade.mjs",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "tool:chart",
+   "type": "tool",
+   "does": "Chart: Directly labelled SVG for a usage meter, route profile or measured comparison",
+   "keywords": [
+    "map",
+    "compare",
+    "chart",
+    "directly",
+    "labelled",
+    "usage",
+    "meter",
+    "route",
+    "profile",
+    "measured",
+    "comparison",
+    "supplied",
+    "number"
+   ],
+   "where": "tools/chart.mjs",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "tool:frame",
+   "type": "tool",
+   "does": "Frame: Corner marks, rules and measurements for a media crop, inset panel or drawing",
+   "keywords": [
+    "frame",
+    "corner",
+    "mark",
+    "rule",
+    "measurement",
+    "media",
+    "crop",
+    "inset",
+    "panel",
+    "drawing"
+   ],
+   "where": "tools/frame.mjs",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "tool:scribble",
+   "type": "tool",
+   "does": "Scribble: A seeded pen mark for a word, margin annotation or directional cue",
+   "keywords": [
+    "draw",
+    "scribble",
+    "seeded",
+    "mark",
+    "word",
+    "margin",
+    "annotation",
+    "directional",
+    "quiet",
+    "helper",
+    "inline"
+   ],
+   "where": "tools/scribble.mjs",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "tool:object",
+   "type": "tool",
+   "does": "Object: Seeded linework or planes for an abstract hero, chapter opener or cover",
+   "keywords": [
+    "steps",
+    "form",
+    "object",
+    "seeded",
+    "linework",
+    "plane",
+    "abstract",
+    "hero",
+    "chapter",
+    "opener",
+    "cover",
+    "frame"
+   ],
+   "where": "tools/object.mjs",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "tool:typescale",
+   "type": "tool",
+   "does": "Typescale: Six fluid text roles for a product page, long read or dense interface",
+   "keywords": [
+    "letters",
+    "count",
+    "ui",
+    "typescale",
+    "fluid",
+    "text",
+    "role",
+    "product",
+    "long",
+    "read",
+    "dense",
+    "interface",
+    "adjust"
+   ],
+   "where": "tools/typescale.mjs",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "tool:share",
+   "type": "tool",
+   "does": "Share: A link picture, publication card and favicon set",
+   "keywords": [
+    "photo",
+    "share",
+    "link",
+    "picture",
+    "publication",
+    "favicon",
+    "mark",
+    "ring",
+    "dot",
+    "support",
+    "export"
+   ],
+   "where": "tools/share.mjs",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "tool:gradient",
+   "type": "tool",
+   "does": "Gradient: A still for a hero, share image or product panel",
+   "keywords": [
+    "photo",
+    "gradient",
+    "still",
+    "hero",
+    "share",
+    "image",
+    "product",
+    "panel",
+    "preset",
+    "picture",
+    "reserve"
+   ],
+   "where": "tools/gradient.mjs",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "tool:grain",
+   "type": "tool",
+   "does": "Grain: A repeating tile for a closing band, a print specimen or the grain over a drawing on a drawn page",
+   "keywords": [
+    "grain",
+    "repeating",
+    "tile",
+    "closing",
+    "band",
+    "print",
+    "specimen",
+    "drawing",
+    "drawn",
+    "inspect"
+   ],
+   "where": "tools/grain.mjs",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "tool:pattern",
+   "type": "tool",
+   "does": "Pattern: Marks for a diagram, section band or map inset",
+   "keywords": [
+    "map",
+    "pattern",
+    "mark",
+    "diagram",
+    "band",
+    "inset",
+    "dissolve",
+    "paragraph"
+   ],
+   "where": "tools/pattern.mjs",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "tool:shape",
+   "type": "tool",
+   "does": "Shape: A responsive mask for a portrait, product picture or avatar",
+   "keywords": [
+    "mask",
+    "photo",
+    "shape",
+    "responsive",
+    "portrait",
+    "product",
+    "picture",
+    "avatar",
+    "leave",
+    "enough",
+    "room",
+    "subject"
+   ],
+   "where": "tools/shape.mjs",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "tool:shadow",
+   "type": "tool",
+   "does": "Shadow: Depth for a product window, menu or dialog",
+   "keywords": [
+    "ui",
+    "shadow",
+    "depth",
+    "product",
+    "window",
+    "menu",
+    "dialog",
+    "object",
+    "float"
+   ],
+   "where": "tools/shadow.mjs",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "tool:surface",
+   "type": "tool",
+   "does": "Surface: A material for navigation over imagery, an instrument panel or a document sheet",
+   "keywords": [
+    "surface",
+    "material",
+    "navigation",
+    "imagery",
+    "instrument",
+    "panel",
+    "document",
+    "sheet",
+    "object"
+   ],
+   "where": "tools/surface.mjs",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "tool:divider",
+   "type": "tool",
+   "does": "Divider: An edge between sections, an article break or a footer rule",
+   "keywords": [
+    "divider",
+    "edge",
+    "article",
+    "break",
+    "footer",
+    "rule",
+    "match",
+    "filled",
+    "incoming",
+    "ground"
+   ],
+   "where": "tools/divider.mjs",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  }
+ ]
+}

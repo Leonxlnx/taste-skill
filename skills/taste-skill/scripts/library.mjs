@@ -61,7 +61,7 @@ const GL_KINDS = new Set(['tech', 'gaming']);
 const PHOTO_FORMS = new Set(['gallery', 'horizontal-gallery', 'photo-story', 'team', 'case-list', 'product-grid', 'hero-photo', 'hero-media-below', 'hero-split']);
 const UI_FORMS = new Set(['product-view', 'product-tour', 'hero-product']);
 // the kit's finished sections by form, until the manifest carries a form of its own
-const KIT_FORMS = {
+export const KIT_FORMS = {
   'hero-centred-headline-then-wide-media': 'hero-media-below', 'sec-asymmetric-two-portrait-lookbook': 'gallery', 'sec-centred-display-cta-docking-pill': 'close-cta',
   'sec-centred-header-over-ui-card-collage': 'product-view', 'sec-centred-line-over-logo-marquee': 'logos', 'sec-colour-panel-text-left-media-right': 'photo-story',
   'sec-copy-left-dark-form-card-right': 'booking', 'sec-edge-split-title-above-full-width-media': 'photo-story', 'sec-faq-sticky-title-contact-beside-accordion': 'faq',
