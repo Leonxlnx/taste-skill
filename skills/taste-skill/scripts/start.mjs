@@ -1149,12 +1149,36 @@ if (cmd === 'deal') {
   // the dealt scene's row gets no pattern and no move: the scene is that section (r11 Fika: the scene and a pattern were
   // dealt to the same section)
   const sceneAt = keep ? (keep.big?.kind === 'scene' ? keep.big.row || null : null) : motion.scene ? sceneRowOf(motion, sceneMetaOf(motion.scene)) || null : null;
+  // a scene whose column or cut becomes the next section's ground (meta after: "inverse") has the inverse ground dealt to
+  // the section after its row, on its own row the page's ground (r11 Harborline: the type scene asked for the inverse
+  // section after it, its notes said never a light one, and the deal gave the dark page one ground). A quiet page keeps
+  // two grounds, the footer's own counted: the other band goes, and a footer on a third ground gives way to one on none
+  let sceneAfter = keep?.big?.after || null;
+  if (!keep && sceneAt && sceneMetaOf(motion.scene).after === 'inverse') {
+    const at = rows.length ? rows.findIndex((row, i) => (row.split('|')[0].trim() || 'section ' + (i + 1)) === sceneAt) : Number(/^section (\d+)/.exec(sceneAt)?.[1] || 0) - 1;
+    if (at >= 0 && at + 1 < sections) {
+      const by = expressive ? layout.grounds.bySection.slice() : Array(sections).fill('page');
+      by[at] = 'page'; by[at + 1] = 'ground-inverse';
+      layout.grounds = { ...layout.grounds, pattern: expressive ? layout.grounds.pattern : 'band', bySection: by };
+      const own = FOOTER_GROUND[layout.footer];
+      if (!expressive && own && own !== 'ground-inverse') {
+        const alt = (LISTS.footer[page] || '').split('|').filter(f => !FOOTER_GROUND[f] || FOOTER_GROUND[f] === 'ground-inverse');
+        if (alt.length) {
+          layout.footer = alt[Math.floor(rng(seed + ':scene-footer')() * alt.length)];
+          const fh = frameHistory.layout?.[page + ':footer'];
+          if (Array.isArray(fh) && fh.length) fh[fh.length - 1] = layout.footer;
+        }
+      }
+      const nextRow = rows.length ? (rows[at + 1].split('|')[0].trim() || 'section ' + (at + 2)) : 'section ' + (at + 2);
+      sceneAfter = { row: nextRow, ground: 'ground-inverse' };
+    }
+  }
   const library = keep?.patterns || dealLibrary({ kind: page, rows: sceneAt ? contentRows.filter(r => r.id !== sceneAt) : contentRows, content: libContent, temper, rand: rng(seed + ':library'), recent: (h.patterns || []).slice(-24), manifest: kitSections, secondGround, scene: !!motion.scene });
   // the page's one big moment (SKILL.md rule 5, the peak): the dealt scene, else a kit section that holds its stage
   // (manifest "big"), on the row that suits it. Every page gets one, whatever its temper (r10: 0 scenes on 10 pages)
   let big = keep ? keep.big || null : null;
   if (!keep) {
-    if (motion.scene) big = { kind: 'scene', id: motion.scene, ...(sceneAt ? { row: sceneAt } : {}), third: motion.sceneThird || 'middle', hold: Math.min(3, motion.sceneHold || 1), ...(motion.fetch ? { fetch: motion.fetch } : {}) };
+    if (motion.scene) big = { kind: 'scene', id: motion.scene, ...(sceneAt ? { row: sceneAt } : {}), ...(sceneAfter ? { after: sceneAfter } : {}), third: motion.sceneThird || 'middle', hold: Math.min(3, motion.sceneHold || 1), ...(motion.fetch ? { fetch: motion.fetch } : {}) };
     else {
       const k = dealBig({ kind: page, rows: contentRows, content: libContent, sections: library.sections, manifest: kitSections, rand: rng(seed + ':big'), recent: (h.patterns || []).slice(-24) });
       if (k) {
@@ -1388,7 +1412,8 @@ if (cmd === 'deal') {
   const sceneOn = big?.kind === 'scene' && big.row ? big.row : null;
   const rowShows = id => { const r = contentRows.find(x => x.id === id); return r?.shows ? ' (' + r.shows.split(' ').slice(0, 8).join(' ') + ')' : ''; };
   line('scene', motion.scene ? motion.scene + ' ' + (sceneHero ? 'as the hero' : sceneClose ? 'at the close' : sceneOn ? 'on ' + sceneOn + rowShows(sceneOn) + ', that section itself (no pattern or move is dealt there)' : 'in the matching content section') + ': ' + ref + '/assets/scenes/' + motion.scene + '/demo.html. Link scenes.css and ' + motion.scene + '/scene.css and load scenes.js.'
-    + (big?.fetch ? ' Fetch ' + big.fetch + ' photographs for this scene (photos.mjs): the page\'s --has photo was counted as stand-ins.' : '') : 'none fits this page\'s material');
+    + (big?.fetch ? ' Fetch ' + big.fetch + ' photographs for this scene (photos.mjs): the page\'s --has photo was counted as stand-ins.' : '')
+    + (big?.after ? ' The section after it, ' + big.after.row + ', stands on the inverse ground (' + (palette.bg && color.isDark(palette.bg) ? 'light on this dark page' : 'dark on this light page') + ', --p-inv-bg): the scene\'s column becomes that ground, so keep it there whatever the grounds line suggests.' : '') : 'none fits this page\'s material');
   // the peak of rule 5: one big moment a page, named here so nobody has to find it among the lines above
   line('big moment', !big ? 'none dealt: build one yourself, a held or scrubbed stage that changes at least half the screen over 1.5 to 3 screens of scroll (references/motion.md, The peak); the gate\'s motion-big measures it'
     : big.kind === 'scene' ? 'the scene ' + big.id + (big.row ? ' on ' + big.row : '') + ', in the ' + big.third + ' third of the page, held for ' + big.hold + ' screen' + (big.hold === 1 ? '' : 's') + ' of scroll (the one scene of a page may hold up to 3: its hold option, where its meta.json lists one). It is the page\'s peak: it changes at least half the screen while it is held. It stands where this line says; build it first, before the other sections after the hero, and finish it to the bar of the studied sites; the gate\'s motion-big measures it with motion on (references/motion.md, The peak; references/scenes.md)'

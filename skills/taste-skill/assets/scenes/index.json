@@ -1,6 +1,6 @@
 {
  "version": 2,
- "generated": "2026-12-06T02:02:51.657Z",
+ "generated": "2026-12-06T10:28:16.093Z",
  "count": 46,
  "dealt": 37,
  "retired": [
@@ -699,7 +699,7 @@
    "maxPerPage": 1,
    "weight": 0.7,
    "needs": {
-    "words": "one claim of 4-6 words ending on a full stop, in a display face whose full stop is a round dot, and optionally one line of 8-16 words; the section after it on the inverse ground when the cut is used",
+    "words": "one claim of 4-6 words ending on a full stop, in a display face whose full stop is a round dot, and optionally one line of 8-16 words; the section after it on the inverse ground, where the cut lands (the plan deals it there)",
     "carry": [
      "words"
     ],
@@ -727,7 +727,8 @@
    "avoidMoments": [
     "word-highlight",
     "counter-rolls"
-   ]
+   ],
+   "after": "inverse"
   },
   {
    "tempers": [
@@ -1216,13 +1217,13 @@
    "maxPerPage": 1,
    "weight": 0.7,
    "needs": {
-    "words": "a statement of 2-4 words with an l or an I near its middle, the next section's opening statement of 4-8 words with one line, and a following section on the inverse ground; no pictures",
+    "words": "a statement of 2-4 words with an l or an I near its middle, the next section's opening statement of 4-8 words with one line, and the section after it on the inverse ground (the column's colour: dark on a light page, light on a dark one; the plan deals it there); no pictures",
     "carry": [
      "words"
     ],
     "list": []
    },
-   "never": "an accent on the column; a statement whose stem letter has a curl, a bar or a serif; a light section after it",
+   "never": "an accent on the column; a statement whose stem letter has a curl, a bar or a serif; a section after it on any ground but the inverse (the column is the ink, so the ground after it is dark on a light page and light on a dark one)",
    "avoidWith": [
     "dot-becomes-the-full-stop",
     "letter-physics"
@@ -1247,7 +1248,8 @@
     "giant-type-pass",
     "letters-assemble",
     "iris-opens"
-   ]
+   ],
+   "after": "inverse"
   },
   {
    "tempers": [
@@ -1709,6 +1711,13 @@
     "work"
    ],
    "position": "middle",
+   "avoidRows": [
+    "work",
+    "our work",
+    "portfolio",
+    "projects",
+    "case studies"
+   ],
    "sectors": [
     "agency",
     "studio-portfolio",
@@ -3894,6 +3903,13 @@
     "list"
    ],
    "position": "middle",
+   "avoidRows": [
+    "work",
+    "our work",
+    "portfolio",
+    "projects",
+    "case studies"
+   ],
    "sectors": [
     "culture",
     "hospitality",
