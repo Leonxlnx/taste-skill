@@ -1,0 +1,44 @@
+/*
+  taste-skill heroes-c.css - the type-led and editorial heroes (heroes-c.json): type at the size the form needs,
+  whatever the page's temper. Each block holds one hero: .hero--<id> first on the section, the kit's tokens only.
+  A size here is a straight line over the viewport width times the pairing's --ly-scale, so a wide or a narrow
+  face keeps the two lines its maxChars promises.
+*/
+
+/* ---------------------------------------------------------------- shared */
+/* a hero of this file that fills the first screen with words alone: the .wrap is a column the words share out */
+main > :is(.hero--giant-left-type, .hero--stepped-type, .hero--number-led, .hero--title-page) { display: flex; flex-direction: column; }
+main > :is(.hero--giant-left-type, .hero--stepped-type, .hero--number-led, .hero--title-page) > .wrap { flex: 1 1 auto; display: flex; flex-direction: column; }
+main > :is(.hero--giant-left-type, .hero--stepped-type, .hero--number-led, .hero--title-page) > .wrap > .hero-text { flex: 1 1 auto; }
+
+/* ---------------------------------------------------------------- giant-left-type
+   Two lines of very large type, set left, running nearly the whole container; the lead and the action in one
+   small row at the foot. The size is fitted, not guessed: --hc-n on the h1 is the number of characters in its
+   longer line (8 to 14, spaces counted), and the line then spans the container, up to 230px and a quarter of the
+   screen's height. Break the lines yourself with one <br>.
+   <section class="hero hero--giant-left-type"><div class="wrap"><div class="hero-text hero__in">
+   <h1 style="--hc-n: 11">Green in 40<br>seconds.</h1>
+   <div class="hero__foot"><p class="hero__lead">..</p><div class="btn-row">..</div></div></div></div></section> */
+main > .hero--giant-left-type { min-height: var(--vh100, 100svh); }
+.hero--giant-left-type { --hc-w: min(100vw - 2 * var(--gut), var(--container)); }
+.hero--giant-left-type .hero__in { justify-content: space-between; gap: var(--s-8); }
+:root:root .hero--giant-left-type h1 {
+  font-size: clamp(44px, calc(var(--hc-w) / (var(--hc-n, 13) * var(--hc-em, .46))), min(230px, 25svh));
+  line-height: .92; letter-spacing: -.035em; max-width: none; text-wrap: balance;
+}
+.hero--giant-left-type .hero__foot { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; margin-top: 0; }
+.hero--giant-left-type .hero__foot > .hero__lead { grid-column: 1 / span 5; max-width: 40ch; }
+.hero--giant-left-type .hero__foot > .btn-row { grid-column: 7 / -1; flex-direction: row-reverse; justify-content: flex-start; margin: 0; }
+@media (max-width: 1023px) {
+  /* a tall screen: the headline stands on the foot row, the air is above it */
+  .hero--giant-left-type .hero__in { justify-content: flex-end; gap: var(--s-7); }
+  .hero--giant-left-type .hero__foot > .hero__lead { grid-column: 1 / span 7; }
+  .hero--giant-left-type .hero__foot > .btn-row { grid-column: 8 / -1; }
+}
+@media (max-width: 639px) {
+  main > .hero--giant-left-type { min-height: calc(var(--vh100, 100svh) * .72); }
+  .hero--giant-left-type .hero__in { justify-content: flex-start; gap: var(--s-6); }
+  :root:root .hero--giant-left-type h1 { line-height: .96; letter-spacing: -.03em; }
+  .hero--giant-left-type .hero__foot { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-5); }
+  .hero--giant-left-type .hero__foot > .btn-row { flex-direction: column; }
+}

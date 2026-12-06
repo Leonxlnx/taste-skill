@@ -1,0 +1,105 @@
+<!doctype html>
+<!-- layout v4 demo: hero-giant-left-type (heroes-c.json "giant-left-type"). type: software. fonts: familjen.  -->
+<html lang="en" data-type="software" data-radius="soft" data-buttons="solid">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="site-kind" content="software">
+<title>Kiln: continuous integration that finishes in 40 seconds</title>
+<meta name="description" content="Kiln runs a test suite on 64 cores and caches every step, so a pull request is checked in about 40 seconds.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../ui/cards.css">
+<link rel="stylesheet" href="layout.css">
+<link rel="stylesheet" href="heroes-c.css">
+<style>
+:root {
+  --p-bg: #0f1110; --p-surface: #191c1a; --p-ink: #f3f1e8; --p-muted: #b9b8ad; --p-accent: #d7f25c; --p-accent-ink: #0f1110; --p-action: #d7f25c; --p-action-ink: #0f1110; --p-inv-bg: #f3f1e8; --p-inv-surface: #e7e4d8; --p-inv-ink: #0f1110; --p-inv-muted: #44463f; --p-inv-accent: #56700a; --p-inv-accent-ink: #ffffff; --p-inv-action: #0f1110; --p-inv-action-ink: #f3f1e8;
+  --font-display: "Familjen Grotesk", system-ui, sans-serif; --font-text: "Familjen Grotesk", system-ui, sans-serif;
+  --display-weight: 500; --display-tracking: -0.02em; --display-tracking-xl: -.02em; --ly-scale: 1; color-scheme: dark;
+}
+.rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); }
+.rows .rows__value { font-variant-numeric: tabular-nums; }
+.quote-card { display: grid; gap: var(--s-5); align-content: center; padding: var(--s-7); border-radius: var(--r-lg); background: var(--surface); margin: 0; align-self: stretch; }
+.quote-card blockquote { font: var(--display-weight) var(--t-h3)/1.3 var(--font-display); letter-spacing: -0.012em; font-size: clamp(20px, 1.6vw, 26px); }
+.quote-card figcaption { font-size: var(--t-small); color: var(--muted); }
+@media (max-width: 1023px) { .quote-card { margin-top: var(--s-7); padding: var(--s-6); } }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>Kiln</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#runs">Product</a></div>
+      <div class="nav__item"><a class="nav__link" href="#runs">Pricing</a></div>
+      <div class="nav__item"><a class="nav__link" href="#runs">Docs</a></div>
+      <div class="nav__item"><a class="nav__link" href="#runs">Changelog</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#close">Start building</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero hero--giant-left-type" data-statement data-enter="still" aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text hero__in">
+      <h1 id="hero-h" style="--hc-n: 11">Green in 40<br>seconds.</h1>
+      <div class="hero__foot">
+        <p class="hero__lead">Continuous integration that runs your tests on 64 cores and caches every step.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#close">Start building</a><a class="btn btn--secondary" href="#runs">Read the docs</a></div>
+      </div>
+    </div></div>
+  </section>
+
+<section class="section" id="runs" aria-labelledby="runs-h">
+    <div class="wrap grid">
+      <div class="span-6">
+        <div class="section-head">
+          <h2 id="runs-h">Where the time goes</h2>
+          <p class="lead">One run of a 9,400-test suite, step by step.</p>
+        </div>
+        <ul class="rows">
+          <li><span class="rows__name">Restore the cache<small>Dependencies and build output from the last green commit</small></span><span class="rows__value">4 s</span></li>
+          <li><span class="rows__name">Build what changed<small>Three of 212 packages</small></span><span class="rows__value">9 s</span></li>
+          <li><span class="rows__name">Run the tests<small>Split over 64 cores by past duration</small></span><span class="rows__value">24 s</span></li>
+          <li><span class="rows__name">Report to the pull request<small>One comment, failures first</small></span><span class="rows__value">3 s</span></li>
+        </ul>
+      </div>
+      <figure class="quote-card span-5 start-8">
+        <blockquote>“We merged 61 pull requests on Tuesday. Nobody waited for a build.”</blockquote>
+        <figcaption>Ines Okafor, platform lead at Marlow Freight</figcaption>
+      </figure>
+    </div>
+  </section>
+<section class="section closing" data-family="closing-action" id="close" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head"><h2 id="close-h">Connect a repository</h2></div>
+      <a class="btn btn--primary btn--xl" href="#top">Start building</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer" aria-label="Footer"><div class="wrap">
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-5">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>Kiln</a>
+        </div>
+        <div class="span-3 start-7 footer__col"><h4>Product</h4><ul><li><a href="#runs">Pricing</a></li><li><a href="#runs">Docs</a></li><li><a href="#runs">Changelog</a></li></ul></div>
+        <div class="span-3 footer__col"><h4>Company</h4><ul><li><a href="#runs">Status</a></li><li><a href="#runs">Security</a></li><li><a href="mailto:hello@kiln.example">Write to us</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Kiln Systems Ltd</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<script type="module" src="../system.js"></script>
+<script type="module" src="layout.js"></script>
+</body>
+</html>

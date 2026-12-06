@@ -1,0 +1,86 @@
+{
+ "about": "Hero fragment of group c: the type-led and editorial heroes. Same fields as heroes.json (read its \"fields\"), plus scales (which of quiet, large and display the hero takes) and aligns (left, centre, right). CSS in heroes-c.css, motion in heroes-c.js.",
+ "heroes": [
+  {
+   "id": "giant-left-type",
+   "name": "Giant left headline that fills the width",
+   "from": "developer tools, studios and event pages whose headline is the picture: two lines of 110 to 230px type set left across the container, the lead and one button in a small row at the foot",
+   "demo": "hero-giant-left-type.html",
+   "job": "The headline is the picture. Two lines of very large type, set left, run nearly the whole container; the lead and the buttons share one small row at the foot. Set --hc-n on the h1 to the number of characters in its longer line and break the lines with one <br>: the size is fitted to the container from that count.",
+   "types": {
+    "software": 3,
+    "service": 2,
+    "gaming": 2,
+    "product": 1,
+    "place": 0
+   },
+   "needs": [
+    "ground"
+   ],
+   "avoid": [
+    "photo",
+    "film",
+    "ui",
+    "object"
+   ],
+   "h1": {
+    "token": "fitted: container / (--hc-n × .46em), at most 230px and 25svh",
+    "size": [
+     225,
+     68
+    ],
+    "leading": 0.92,
+    "lines": [
+     2,
+     2
+    ],
+    "maxChars": 22
+   },
+   "grid": {
+    "h1": "columns 1 to 12, left",
+    "lead": "columns 1 to 5 at the foot",
+    "buttons": "columns 7 to 12 at the foot, ending on the right line"
+   },
+   "at1440": {
+    "hero": "900px tall. Content edges at x 80 and 1360.",
+    "h1": "225px on 2 lines. Box 1280 × 414px at x 80, y 194; the longer line is 1,020px wide.",
+    "lead": "20px. Box 453 × 60px at x 80, y 776."
+   },
+   "at390": {
+    "hero": "608px tall. Content edges at x 24 and 366.",
+    "h1": "68px on 2 lines. Box 342 × 130px at x 24, y 130.",
+    "lead": "18px. Box 342 × 54px at x 24, y 292."
+   },
+   "moment": "none",
+   "moments": [],
+   "grounds": [
+    {
+     "id": "grain",
+     "only": "tech"
+    },
+    {
+     "id": "dots",
+     "only": "tech"
+    },
+    {
+     "id": "paper",
+     "only": "tech"
+    }
+   ],
+   "effects": [],
+   "scales": [
+    "display"
+   ],
+   "aligns": [
+    "left"
+   ],
+   "mistakes": [
+    "a headline over 22 characters: it will not hold two lines at this size",
+    "--hc-n left off or set too low, so a line breaks a third time",
+    "a neutral face at this size (it reads as a default): take a pairing with character",
+    "a photograph behind the letters",
+    "the lead and the button floating in the middle instead of standing on the foot line"
+   ]
+  }
+ ]
+}
