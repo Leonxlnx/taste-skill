@@ -1,5 +1,5 @@
 // finish-checks.mjs: the owner's 6 Dec rules for lines, icons and product mockups, measured in a real browser at 1440
-// (references/gate.md, "The owner's rules"; references/craft.md, "Product mockups"). No browser of its own and no
+// (references/gate.md, "The owner's rules"; references/mockups.md). No browser of its own and no
 // packages: consistency.mjs registers the block below in its MODULES list and runs it in a tab it opens itself (phase
 // 'pass', at the first width when that is a desktop width).
 //
