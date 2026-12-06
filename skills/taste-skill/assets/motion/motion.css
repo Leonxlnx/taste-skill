@@ -268,7 +268,7 @@ html:not([data-motion="off"]) .field__error[hidden] { opacity: 0; }
 
 /* the hero stagger: held before its first frame by the starter's m-enter mark, released by motion.js */
 @media screen and (prefers-reduced-motion: no-preference) {
-  html.m-enter:not(.m-enter-done, [data-motion="off"]) .hero[data-enter="stagger"]:not(.is-entered)
+  html.m-enter:not(.m-enter-done, [data-motion="off"]) .hero:is([data-enter="stagger"], html[data-temper="loud"] [data-enter="set-type"], html[data-temper="loud"] [data-enter="line-blocks"]):not(.is-entered)
     :is(h1, h1 ~ *, [data-enter-media], .hero__bg, .hero__media, .hero__stage, .hero__art, .hero__window, .hero-visual) { opacity: 0; }
 }
 /* headline lines rise out of a mask; the descenders keep their room */

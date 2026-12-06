@@ -52,7 +52,7 @@ By name in the brief only (they change too little of the screen to be a page's b
 
 Copy the chosen demo’s section as a direct child of `main`. Keep its stage class, rest height, `data-big-scene` ID and options. Replace the demo material with the client’s words and assets. Link `assets/scenes/scenes.css` and `assets/scenes/<id>/scene.css` in the head. Keep the demo’s early `sc-js` safety mark. Load `assets/scenes/scenes.js` once as a module at the end of the body. Modern scenes use `.sc__stage`. Classic ones use `.scene-stage` and the shared classic runtime. Keep the demo’s dependency paths intact.
 
-A closing scene holds the page’s last action and the footer keeps its links row. A hero scene needs a one-screen resting composition. Longer resting scenes go below the hero. Take the scene’s live height from its demo and follow its phone layout. Reduced motion shows the finished composition. Check the closing action from the first frame.
+A closing scene holds the page’s last action and the footer keeps its links row. A hero scene needs a one-screen resting composition. Longer resting scenes go below the hero. Take the scene’s live height from its demo and follow its phone layout. Its pictures may keep `loading="lazy"` below the fold, with `width` and `height` set: the scene fetches them when it starts and measures again once they arrive. Reduced motion shows the finished composition. Check the closing action from the first frame.
 
 ## Check every set piece
 

@@ -349,6 +349,8 @@ function enter() {
     }
   }
   Promise.allSettled(animations.map(a => a.finished)).then(() => masks.restore());
+  // the floor of every entrance: the lead, the actions and the picture follow the headline
+  followHero(hero, h1, 300 + Math.min(masks.lines.length - 1, 3) * 20);
 }
 
 function reveals() {
@@ -617,6 +619,11 @@ function staggerHero(hero) {
   const h1 = hero.querySelector('h1');
   if (!h1) return;
   const { end } = riseLines(h1, 60);
+  followHero(hero, h1, end);
+}
+/* after the headline, in every entrance that sets it (stagger, set-type, line-blocks): the words after it in its column
+   (lead, actions, a note) one by one, then the picture (r11 Moss: set-type moved the h1 alone, with no stagger) */
+function followHero(hero, h1, end) {
   const col = h1.closest('[data-enter-copy]') || h1.parentElement;
   const after = [...col.children].filter(c => c !== h1 && (h1.compareDocumentPosition(c) & Node.DOCUMENT_POSITION_FOLLOWING));
   after.forEach((c, i) => rise(c, end + 120 + i * STAGGER));

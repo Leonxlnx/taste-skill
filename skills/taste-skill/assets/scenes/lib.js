@@ -22,7 +22,7 @@
                         Live, the stage carries data-edge-free (the layout check skips a held stage: it is one screen of a two-screen section and its pieces move);
                         at rest the attribute goes and the finished composition is checked like any section.
                         Returns { ctx, p, refresh(), at(p), destroy() }.
-  ready()               fonts and the scenes' pictures decoded, then every live scene measured again.
+  ready()               fonts and the scenes' pictures (a lazy one fetched at once) decoded, then every live scene measured again.
   seg(p, a, b, e)       0 before a, 1 after b, eased between (linear without e): every frame is built from it.
   track(p, keys, e)     a value keyframed as [[p, v], ...].
   ease                  linear, in, out, inOut, in2, out2, out5, quint, expo, back, outBack, smooth(t), smoothstep(a, b, x)
@@ -221,7 +221,12 @@ export const stage = scene;
 /** fonts and the scenes' pictures, then every live scene measured again */
 export function ready() {
   if (!HAS_DOM) return Promise.resolve();
-  const imgs = [...document.querySelectorAll('.sc img')].map(i => (i.complete ? null : i.decode().catch(() => {}))).filter(Boolean);
+  // a scene measures its pictures, so a lazy one is fetched now: the page keeps loading="lazy" in its source (the speed
+  // check reads that), and a lazy picture below the fold would otherwise never decode, leaving the scene unmeasured and
+  // data-scenes-ready unset (r11 Fika: the relay set its heading against frames that had not arrived)
+  const pics = [...document.querySelectorAll('.sc img')];
+  for (const i of pics) if (i.loading === 'lazy') i.loading = 'eager';
+  const imgs = pics.map(i => (i.complete ? null : i.decode().catch(() => {}))).filter(Boolean);
   return Promise.all([document.fonts ? document.fonts.ready : null, ...imgs]).then(() => { for (const s of scenes) s.refresh(); });
 }
 

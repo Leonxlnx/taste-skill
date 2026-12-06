@@ -308,7 +308,7 @@ export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recen
 // or more follow the hero, never the close. bigOrder lists the rows it may take, the middle first (r11 Moss: the rule
 // said "right after the hero" while the deal put the moment on row three; r11 Fika: the scene had no row of its own).
 const bigPlace = (i, n) => Math.abs((i + 1) / (n + 1) - 0.5) + (i === 0 && n >= 3 ? 1 : 0);
-const closeRow = r => /(?:closing|close|cta)/.test(String(r.family || '').replace(/-/g, ' '));
+const closeRow = r => /\b(?:closing|close|cta)\b/.test(String(r.family || '').replace(/-/g, ' '));
 function bigOrder(rows) {
   const n = rows.length;
   const open = rows.map((r, i) => ({ r, i })).filter(({ r, i }) => !closeRow(r) && !(i === 0 && n >= 3));
