@@ -160,7 +160,7 @@ ${parts.map((x) => x.section).join('\n')}</main><footer class="footer"><div clas
   const wide = await mounted('one-wrap', WIDE.map((id) => mount(id)));
   assert.deepEqual(twoWraps(wide).map((x) => x.msg), [], 'a wide kit section with more than one .wrap: ' + show(twoWraps(wide)));
   // the other way: the giant-word section as r11 copied it, its heading and its steps in two .wrap
-  const old = mount(WIDE[0], (x) => x.replace('<div data-scroll="steps">\n    <div class="verbs">', '</div>\n  <div data-scroll="steps">\n    <div class="wrap verbs">').replace(/<\/div>\n  <\/div>\n<\/section>$/, '</div>\n</section>'));
+  const old = mount(WIDE[0], (x) => x.replace(/<div data-scroll="steps">\s*<div class="verbs">/, '</div>\n  <div data-scroll="steps">\n    <div class="wrap verbs">').replace(/<\/div>\s*<\/div>\s*<\/section>$/, '</div>\n</section>'));
   assert.ok(/<\/div>\s*<div data-scroll="steps">\s*<div class="wrap verbs">/.test(old.section), 'the r11 markup was not rebuilt: ' + old.section.slice(0, 400));
   assert.ok(twoWraps(await mounted('two-wraps', [old])).length === 1, 'two .wrap in the giant-word section passed');
   ok('container-edges: the giant-word, edge-split and closing-band sections hold one .wrap with their wide rows inside it; the r11 giant-word markup (two .wrap) FAILs');
