@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-testimonial-masonry-review-wall</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-testimonial-masonry-review-wall: a heading on the left and a link to every review on the right; under them nine reviews in
+   three masonry columns (three lists, so the hand decides which reviews stand side by side), 24px apart: quiet filled cards of very different lengths, each the customer's words over a
+   round initial (role=img, where the customer's 40px photograph goes when there is one), the name and the role. No stars and no logos: the varied lengths are what make it read as real. The
+   columns stretch to one height (their cards keep their own). The cards arrive in turn (data-reveal="stagger") and lift under the pointer. Two columns under 900px (the third list
+   steps out); under 640px one column of five, the link under them. Write six to twelve reviews, some of one line, one of five. */
+[data-pattern="sec-testimonial-masonry-review-wall"] {
+  & .wall { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+  & .col { display: grid; gap: var(--gutter); align-content: start; }
+  & .col figure { margin: 0; padding: var(--s-6); border-radius: var(--r-lg); background: var(--surface); display: grid; gap: var(--s-5); }
+  & blockquote { margin: 0; font-size: 17px; line-height: 1.5; text-wrap: pretty; }
+  & .big blockquote { font-size: 22px; line-height: 1.32; letter-spacing: -.01em; }
+  & figcaption { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: var(--s-3); align-items: center; font-size: var(--t-small); line-height: 1.35; color: var(--muted); }
+  & figcaption i { grid-row: 1 / span 2; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in oklab, var(--ink) 9%, var(--surface)); color: var(--ink); font-style: normal; font-weight: 500; }
+  & figcaption b { font-weight: 500; color: var(--ink); }
+  & .more { display: none; }
+}
+@media (max-width: 899px) { [data-pattern="sec-testimonial-masonry-review-wall"] { & .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); } & .col:nth-child(3) { display: none; } } }
+@media (max-width: 639px) {
+  [data-pattern="sec-testimonial-masonry-review-wall"] {
+    & .wall { grid-template-columns: minmax(0, 1fr); gap: var(--s-3); } & .col { gap: var(--s-3); } & .col figure { padding: var(--s-5); }
+    & .col:nth-child(2) figure:nth-child(n+3) { display: none; }
+    & .section-head--split .link { display: none; } & .more { display: inline-block; margin-top: var(--s-6); }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-testimonial-masonry-review-wall" class="brand-sw ground-base">
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <h2 data-reveal="lines">Why finance teams stay</h2>
+      <a class="link m-line" href="#reviews" data-reveal="up">Read all 212 reviews</a>
+    </div>
+    <div class="wall" data-reveal="stagger">
+      <div class="col masonry-col">
+        <figure data-hover="lift"><blockquote>We closed March in four days. It used to take eleven, and two of those were spent finding the spreadsheet.</blockquote><figcaption><i role="img" aria-hidden="true">RN</i><b>Ruth Nyberg</b><span>Controller, Kestrel Print</span></figcaption></figure>
+        <figure data-hover="lift" class="big"><blockquote>The auditors asked for nothing twice.</blockquote><figcaption><i role="img" aria-hidden="true">DO</i><b>Daniel Okafor</b><span>CFO, Lumen Dairy</span></figcaption></figure>
+        <figure data-hover="lift"><blockquote>I can see who is waiting on whom without sending a message.</blockquote><figcaption><i role="img" aria-hidden="true">MS</i><b>Maria Sandoval</b><span>Finance lead, Oakline</span></figcaption></figure>
+      </div>
+      <div class="col masonry-col">
+        <figure data-hover="lift" class="big"><blockquote>Month-end is a Tuesday now.</blockquote><figcaption><i role="img" aria-hidden="true">TB</i><b>Tom Becker</b><span>Head of finance, Pinecrest</span></figcaption></figure>
+        <figure data-hover="lift"><blockquote>We moved three entities over in a weekend. Our old system took a quarter and a consultant. What I like most is that sign-off happens in order, so nothing reaches me before it has been reviewed.</blockquote><figcaption><i role="img" aria-hidden="true">PA</i><b>Priya Anand</b><span>Group controller, Tessera</span></figcaption></figure>
+        <figure data-hover="lift"><blockquote>Bank feeds are there at six. By the time I have coffee, the matching is done and only the odd ones are left for me.</blockquote><figcaption><i role="img" aria-hidden="true">JH</i><b>Jens Holm</b><span>Accountant, Nordvik</span></figcaption></figure>
+      </div>
+      <div class="col masonry-col">
+        <figure data-hover="lift"><blockquote>Support answered in nine minutes, on the last day of the quarter.</blockquote><figcaption><i role="img" aria-hidden="true">LM</i><b>Lucy Marsh</b><span>Controller, Brightwater</span></figcaption></figure>
+        <figure data-hover="lift"><blockquote>Every journal has a name and a reason on it. Our new hires learn the close by reading last month’s.</blockquote><figcaption><i role="img" aria-hidden="true">AK</i><b>Anders Krog</b><span>Finance manager, Halcyon</span></figcaption></figure>
+        <figure data-hover="lift"><blockquote>It replaced a checklist, a shared drive and a standing meeting.</blockquote><figcaption><i role="img" aria-hidden="true">EW</i><b>Ella Whitford</b><span>CFO, Morrow &amp; Co</span></figcaption></figure>
+      </div>
+    </div>
+    <a class="link more" href="#reviews">Read all 212 reviews</a>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

@@ -41,5 +41,28 @@
       "reveal:up"
     ],
     "summary": "On a dark ground one client's sentence at display size across nine columns with the opening mark hanging and the client's mark over it; under it a split: the speaker's name on the left, two shorter quotes side by side in the right seven columns, each led by its client's mark. Three sizes of type from top left to lower right, no cards."
+  },
+  {
+    "id": "sec-testimonial-masonry-review-wall",
+    "file": "assets/sections/sec-testimonial-masonry-review-wall.html",
+    "kinds": [
+      "software",
+      "tech",
+      "product"
+    ],
+    "form": "testimonial",
+    "needs": {
+      "reviews": "6-12 of very different lengths, one line to five",
+      "names": "name, role, company",
+      "link": 1
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:stagger",
+      "reveal:up",
+      "hover:lift",
+      "hover:line"
+    ],
+    "summary": "A heading with a link to every review, then nine reviews in three masonry columns of quiet filled cards of very different lengths, each over a round initial, the name and the role; the lengths make it read as real."
   }
 ]
