@@ -1,0 +1,21 @@
+[
+ {
+  "id": "sec-gallery-index-table-expanding-rows",
+  "file": "assets/sections/sec-gallery-index-table-expanding-rows.html",
+  "kinds": ["studio", "service", "place"],
+  "form": "gallery",
+  "needs": {
+   "photos": "2 per project, 3:2",
+   "projects": "10-20, a name, a kind, a place, a year and one sentence each",
+   "lead": "8-14 words",
+   "demoPhotos": [
+    "assets/photos/img/m62125506-1200.webp",
+    "assets/photos/img/m61715382-1200.webp",
+    "assets/photos/img/m61682773-1200.webp",
+    "assets/photos/img/m61681904-1200.webp"
+   ]
+  },
+  "motion": ["reveal:lines", "reveal:up", "reveal:stagger", "hover:line", "state:fold"],
+  "summary": "The work as a four-column table with no thumbnails: project, kind, place and year on the 12-column grid, rows set apart by space and one rule under the head; a row opens (one at a time, no script) to a sentence and two photographs on the same grid, the newest open at rest."
+ }
+]
