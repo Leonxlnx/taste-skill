@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-close-cta-game-dialog-window</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-close-cta-game-dialog-window: the close in the game's own interface. On the dark ground a quiet grid of dots
+   (the game's map ground), and on it the heading and one line on columns 1 to 5, and one window on 7 to 12: a title bar (the window's name and three
+   small controls), a line icon, the launch line and two buttons. The window opens from 96% as it arrives (a scale
+   reveal, no bounce); the words follow in order. */
+[data-pattern="sec-close-cta-game-dialog-window"] {
+  & :is(h2 + *, h2 + p + *) { margin-top: 0; }
+  background-image: radial-gradient(color-mix(in oklab, var(--ink) 16%, transparent) 1px, transparent 1.5px);
+  background-size: 32px 32px; background-position: center;
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); }
+  & .head { grid-column: 1 / span 5; display: grid; gap: var(--s-5); align-content: start; }
+  & .head p { color: var(--muted); font-size: var(--t-lead); max-width: 34ch; }
+  & .win { grid-column: 7 / -1; background: var(--surface); border: 1px solid color-mix(in oklab, var(--ink) 18%, transparent); border-radius: var(--r-md); overflow: hidden; }
+  & .bar { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); height: 48px; padding: 0 20px; border-bottom: 1px solid color-mix(in oklab, var(--ink) 14%, transparent); color: var(--muted); font-size: var(--t-small); }
+  & .ctl { display: flex; gap: 8px; }
+  & .ctl i { width: 12px; height: 12px; border-radius: 3px; border: 1px solid color-mix(in oklab, var(--ink) 35%, transparent); }
+  & .ctl i:last-child { background: var(--accent); border-color: var(--accent); }
+  & .body { display: grid; justify-items: start; gap: var(--s-5); padding: 40px; }
+  & .body svg { width: 56px; height: 56px; color: var(--accent); }
+  & .body .t { display: grid; gap: var(--s-2); }
+  & .body .t b { font-size: 22px; font-weight: 500; }
+  & .body .t span { color: var(--muted); }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-close-cta-game-dialog-window"] .cols { grid-template-columns: 1fr; gap: var(--head-gap); }
+  [data-pattern="sec-close-cta-game-dialog-window"] :is(.head, .win) { grid-column: 1 / -1; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-close-cta-game-dialog-window"] {
+    & .body { padding: 24px 20px; }
+    & .btn-row, & .btn-row .btn { width: 100%; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-close-cta-game-dialog-window" class="brand-game ground-base">
+  <div class="wrap"><div class="cols">
+    <div class="head">
+      <h2 data-reveal="lines">Low Orbit lands on 12 March</h2>
+      <p data-reveal="up">Wishlist it now and we send one email on launch day. Nothing before, nothing after.</p>
+    </div>
+    <div class="win" data-reveal="scale">
+      <div class="bar"><span>Launch window</span><span class="ctl" aria-hidden="true"><i></i><i></i><i></i></span></div>
+      <div class="body">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 4c7 5 10 13 8 24l-8 6-8-6C14 17 17 9 24 4Z"/><circle cx="24" cy="18" r="3.5"/><path d="M16 28l-6 4 2 8 6-4M32 28l6 4-2 8-6-4M21 38l3 6 3-6"/></svg>
+        <p class="t"><b>Wishlist now, play on day one</b><span>Steam, PC and Mac. The beta save carries over.</span></p>
+        <div class="btn-row"><a class="btn btn--primary" href="#wishlist">Wishlist the game</a><a class="btn btn--secondary" href="#trailer">Watch the trailer</a></div>
+      </div>
+    </div>
+  </div></div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

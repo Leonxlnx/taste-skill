@@ -289,7 +289,7 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
     assert.deepEqual(issues, [], m.id);
     if (patternAlign(m.id) === 'centre' && m.id.startsWith('sec-')) centredKits++;
   }
-  assert.equal(centredKits, 6, 'six kit sections centre their heading');
+  assert.equal(centredKits, 7, 'seven kit sections centre their heading');
   // the other way: the v2.5.4 statement section and its manifest entry, and a centred kit section without the attribute
   const oldStatement = '<section data-pattern="sec-pinned-centred-statement-char-reveal" class="brand-service ground-base"><div class="pin" data-scroll="words" data-range="contain"><div class="stage"><div class="wrap inner"><p class="label">What we hold to</p><p class="statement" data-words>We draw buildings that are cheap to heat, easy to mend and good to live in for a hundred years.</p><p class="who">Holm Arkitekter, since 1998</p></div></div></div></section>';
   assert.deepEqual(kitIssues('sec-pinned-centred-statement-char-reveal', oldStatement, { needs: { statement: '15-25 words' } }), ['its pattern centres the heading and the <section> has no data-align="centre"', 'needs.statement asks for 15 to 25 words', 'no h2 of 4 to 8 words']);
@@ -388,5 +388,30 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
   }
   assert.ok(kitsDealt / deals >= 2, 'kit sections per deal: ' + (kitsDealt / deals).toFixed(1));
   ok(`no news, article or link-index pattern on a shop's pieces (a journal row takes one ${news} of 20 times); bound families keep their forms; ${(kitsDealt / deals).toFixed(1)} kit sections a deal on place, service and software`);
+}
+// a kit section is dealt by its manifest entry's own form when library.mjs's KIT_FORMS table does not name it, and the
+// table's form still wins for the first sections it names; an entry with neither (and no library pattern) is never dealt
+{
+  const faqRow = { id: '#questions', family: 'faq', shows: 'questions before the stay' };
+  const priceRow = { id: '#prices', family: 'pricing', shows: 'the three room rates' };
+  const deal = (manifest, row) => dealLibrary({ kind: 'place', rows: [row], content: { pictures: true }, rand: rng('kit-form-' + row.id), manifest }).sections.find((s) => s.row === row.id);
+  const own = { id: 'sec-test-own-form-only', file: 'assets/sections/sec-test-own-form-only.html', kinds: ['place'], form: 'faq', needs: {}, motion: [], summary: 'A test entry.' };
+  let s = deal([own], faqRow);
+  assert.equal(s?.id, own.id, 'a manifest entry outside KIT_FORMS was not dealt by its own form: ' + JSON.stringify(s));
+  assert.equal(s.form, 'faq');
+  assert.equal(s.kit, own.file);
+  s = deal([{ ...own, form: undefined }], faqRow);
+  assert.notEqual(s?.id, own.id, 'an entry with no form, in no table and no library was dealt');
+  s = deal([{ ...own, form: 'pricing' }], faqRow);
+  assert.notEqual(s?.id, own.id, 'an entry was dealt for a form it does not carry');
+  // the other way: an id KIT_FORMS names keeps the table's form over a manifest form that says otherwise
+  const named = { ...own, id: 'sec-faq-sticky-title-contact-beside-accordion', file: 'assets/sections/sec-faq-sticky-title-contact-beside-accordion.html', form: 'pricing' };
+  assert.equal(deal([named], faqRow)?.id, named.id, 'a KIT_FORMS section lost its table form to the manifest');
+  assert.notEqual(deal([named], priceRow)?.id, named.id, 'a KIT_FORMS section was dealt by the manifest form over its table form');
+  // and every kit section in the manifest has a form the deal can read
+  const kitManifest = JSON.parse(fs.readFileSync(path.join(root, 'assets/sections/manifest.json'), 'utf8'));
+  const known = new Set(Object.values(JSON.parse(fs.readFileSync(lib('patterns.json'), 'utf8')).families).flat().map((p) => p.form).filter(Boolean));
+  for (const m of kitManifest.filter((x) => x.form)) assert.ok(known.has(m.form), m.id + ': its manifest form "' + m.form + '" is no form of the library');
+  ok('a kit section outside KIT_FORMS is dealt by its own manifest form, one in the table keeps the table\'s form, one with neither is never dealt; every manifest form is a library form');
 }
 fs.rmSync(dir, { recursive: true, force: true });

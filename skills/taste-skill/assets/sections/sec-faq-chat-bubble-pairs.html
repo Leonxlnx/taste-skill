@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-faq-chat-bubble-pairs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-faq-chat-bubble-pairs: the questions read like the support chat they came from. Two columns of pairs; a question
+   is a dark bubble on the left (its lower-left corner tight), the answer a light bubble under it set in by 48px (its
+   lower-right corner tight). Each pair arrives as a unit and its answer follows 160ms later, like a reply. All answers
+   are open. The heading sits above, one button closes the set. */
+[data-pattern="sec-faq-chat-bubble-pairs"] {
+  & :is(h2 + *, h2 + p + *) { margin-top: 0; }
+  & .head { display: flex; justify-content: space-between; align-items: end; gap: var(--s-6); flex-wrap: wrap; margin-bottom: var(--head-gap); }
+  & .head h2 { max-width: 14ch; }
+  & .pairs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-7) var(--gutter); align-items: start; }
+  & .pair { display: grid; gap: var(--s-2); }
+  & .q, & .a { max-width: 88%; padding: 16px 20px; border-radius: 20px; }
+  & .q { justify-self: start; background: var(--ink); color: var(--bg); border-bottom-left-radius: 6px; }
+  & .q h3 { font-family: var(--font-text); font-size: 18px; font-weight: 500; line-height: 1.35; color: var(--bg); }
+  & .a { justify-self: end; background: var(--card); border-bottom-right-radius: 6px; color: var(--ink); }
+  & .a span { display: block; margin-top: var(--s-2); color: var(--muted); font-size: var(--t-small); }
+}
+html.m-live [data-pattern="sec-faq-chat-bubble-pairs"] .pairs.m-rv .a { transition: opacity 600ms var(--m-out-ease) 160ms, translate 600ms var(--m-out-ease) 160ms; }
+html.m-live [data-pattern="sec-faq-chat-bubble-pairs"] .pairs.m-rv:not(.is-in) .a { opacity: 0; translate: 0 12px; }
+@media (max-width: 1023px) {
+  [data-pattern="sec-faq-chat-bubble-pairs"] .pairs { grid-template-columns: 1fr; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-faq-chat-bubble-pairs"] {
+    & .q, & .a { max-width: 92%; padding: 14px 16px; }
+    & .head .btn { width: 100%; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-faq-chat-bubble-pairs" class="brand-sw ground-surface">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">Asked in the chat this month</h2>
+      <a class="btn btn--primary" href="#chat" data-reveal="up">Ask your own question</a>
+    </div>
+    <div class="pairs" data-list data-reveal="stagger">
+      <div class="pair" data-faq-item><div class="q"><h3>Does it work with our current ERP?</h3></div><div class="a"><p>Yes, if it exports a trial balance. We read the file each night; no plug-in on your side.</p><span>Maya, support</span></div></div>
+      <div class="pair" data-faq-item><div class="q"><h3>How long does the set-up take?</h3></div><div class="a"><p>One afternoon for the accounts, then one close run side by side with your old way.</p><span>Jon, onboarding</span></div></div>
+      <div class="pair" data-faq-item><div class="q"><h3>Who can see the numbers?</h3></div><div class="a"><p>Only people you invite, each with a role. Every view and every change is logged.</p><span>Maya, support</span></div></div>
+      <div class="pair" data-faq-item><div class="q"><h3>Can we leave and take our data?</h3></div><div class="a"><p>Any day, as CSV and PDF, with the full audit trail. No fee and no form to fill in.</p><span>Jon, onboarding</span></div></div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

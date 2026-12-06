@@ -66,7 +66,8 @@ const AFFINITY = {
 const GL_KINDS = new Set(['tech', 'gaming']);
 const PHOTO_FORMS = new Set(['gallery', 'horizontal-gallery', 'photo-story', 'team', 'case-list', 'product-grid', 'hero-photo', 'hero-media-below', 'hero-split']);
 const UI_FORMS = new Set(['product-view', 'product-tour', 'hero-product']);
-// the kit's finished sections by form, until the manifest carries a form of its own
+// the kit's first finished sections by form, written before the manifest carried one; an entry not in this table is
+// dealt by its own manifest `form` (kitForm in dealLibrary), so a new kit section needs no line here
 export const KIT_FORMS = {
   'hero-centred-headline-then-wide-media': 'hero-media-below', 'sec-asymmetric-two-portrait-lookbook': 'gallery', 'sec-centred-display-cta-docking-pill': 'close-cta',
   'sec-centred-header-over-ui-card-collage': 'product-view', 'sec-centred-line-over-logo-marquee': 'logos', 'sec-colour-panel-text-left-media-right': 'photo-story',
@@ -179,7 +180,8 @@ const neverMove = p => /bounce|elastic|back\.out|overshoot/i.test((p.blueprint?.
 export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recent = [], manifest = [], secondGround = true }) {
   const L = loadLibrary();
   const draw = (list, k) => { const top = list.filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, k); let t = rand() * top.reduce((n, x) => n + x[1], 0); for (const x of top) if ((t -= x[1]) <= 0) return x[0]; return top[top.length - 1]?.[0] || null; };
-  const kitForm = m => m.form || KIT_FORMS[m.id] || L.byId.get(m.id)?.form || null;
+  // a kit section's form: the table's for the first sections, else the manifest entry's own, else its library pattern's
+  const kitForm = m => KIT_FORMS[m.id] || (typeof m.form === 'string' && m.form.trim()) || L.byId.get(m.id)?.form || null;
   const kits = (Array.isArray(manifest) ? manifest : []).filter(m => m && m.id && kitFits(m, kind, content));
   const taken = new Set();
   const sections = [];

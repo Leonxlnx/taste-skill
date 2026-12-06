@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-faq-answer-signed-by-a-person</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-faq-answer-signed-by-a-person: one human touch. Columns 1 to 4: the heading and a link to ask, held in place while
+   the questions pass (sticky from 1024). Columns 6 to 12: the questions, all open, apart by air (no rules); each answer
+   ends with who wrote it: a round initial, the first name and role, and a link to write to them that draws its line on hover. */
+[data-pattern="sec-faq-answer-signed-by-a-person"] {
+  & :is(h2 + *, h2 + p + *) { margin-top: 0; }
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: start; }
+  & .side { grid-column: 1 / span 4; position: sticky; top: calc(var(--nav) + 32px); display: grid; gap: var(--s-5); justify-items: start; }
+  & .side p { color: var(--muted); font-size: var(--t-lead); }
+  & .qs { grid-column: 6 / -1; display: grid; gap: var(--s-9); }
+  & .q { display: grid; gap: var(--s-4); }
+  & .q h3 { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(22px, .8vw + 18px, 28px); letter-spacing: -.01em; line-height: 1.25; }
+  & .q > p { font-size: var(--t-lead); color: var(--ink); max-width: 52ch; }
+  & .sig { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s-2) var(--s-3); color: var(--muted); }
+  & .sig b { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--surface); color: var(--ink); font: 500 14px/1 var(--font-text); }
+  & .sig a { color: var(--ink); display: inline-flex; align-items: center; min-height: 32px; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-faq-answer-signed-by-a-person"] {
+    & .cols { grid-template-columns: 1fr; gap: var(--head-gap); }
+    & :is(.side, .qs) { grid-column: 1 / -1; }
+    & .side { position: static; }
+  }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-faq-answer-signed-by-a-person"] .qs { gap: var(--s-8); }
+  [data-pattern="sec-faq-answer-signed-by-a-person"] .sig a { min-height: 44px; }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-faq-answer-signed-by-a-person" class="brand-service ground-base">
+  <div class="wrap"><div class="cols">
+    <div class="side">
+      <h2 data-reveal="lines">Questions we hear first</h2>
+      <p data-reveal="up">Answered by the people who will draw your house.</p>
+      <a class="link" href="#contact" data-reveal="up">Ask your own</a>
+    </div>
+    <div class="qs" data-list data-reveal="stagger">
+      <div class="q" data-faq-item><h3>What does a first sketch cost?</h3><p>Nothing. We visit the site, listen for an hour and send three rough plans with a cost range a week later.</p>
+        <p class="sig"><b aria-hidden="true">K</b>Kari, partner · <a class="m-line" href="mailto:kari@holm.example">Write to Kari</a></p></div>
+      <div class="q" data-faq-item><h3>Do you handle the building permit?</h3><p>Yes. We draw what the council needs, file it and answer their questions until the permit is granted.</p>
+        <p class="sig"><b aria-hidden="true">E</b>Erik, architect · <a class="m-line" href="mailto:erik@holm.example">Write to Erik</a></p></div>
+      <div class="q" data-faq-item><h3>Can you work with an old house?</h3><p>Most of our work is old houses. We measure everything first and keep what can stay.</p>
+        <p class="sig"><b aria-hidden="true">S</b>Sofie, architect · <a class="m-line" href="mailto:sofie@holm.example">Write to Sofie</a></p></div>
+      <div class="q" data-faq-item><h3>How long until we can build?</h3><p>Six to nine months for a house: three for drawings, the rest waiting on the permit and a builder.</p>
+        <p class="sig"><b aria-hidden="true">K</b>Kari, partner · <a class="m-line" href="mailto:kari@holm.example">Write to Kari</a></p></div>
+    </div>
+  </div></div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

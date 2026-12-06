@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-visit-map-city-names-stack</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-visit-map-city-names-stack: big type as the structure. Under the heading, the cities stacked in the display face
+   at headline size in grey on columns 1 to 7; the chosen city stands in full ink. The names are radio buttons,
+   so a click, a tap or the arrow keys choose one; the card on columns 8 to 12 then shows that studio's street, hours,
+   phone and mail (CSS :has, no script). A name slides 12px right under the pointer. */
+[data-pattern="sec-visit-map-city-names-stack"] {
+  & :is(h2 + *, h2 + p + *) { margin-top: 0; }
+  & h2 { margin-bottom: var(--head-gap); }
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: start; }
+  & fieldset { grid-column: 1 / span 7; border: 0; margin: 0; padding: 0; min-width: 0; }
+  & .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  & .city { position: relative; display: block; width: fit-content; cursor: pointer; font: var(--display-weight) clamp(56px, 9.6vw, 152px)/1.02 var(--font-display); letter-spacing: -.03em;
+    color: color-mix(in oklab, var(--ink) 52%, var(--bg)); transition: color var(--m-state) var(--m-ease), translate 500ms var(--m-out-ease); }
+  & .city:hover { translate: 12px 0; color: color-mix(in oklab, var(--ink) 75%, var(--bg)); }
+  & .city:has(:checked) { color: var(--ink); }
+  & .city input { appearance: none; -webkit-appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border: 0; border-radius: inherit; background: transparent; cursor: pointer; outline-offset: 2px; }
+  & input:focus-visible { outline: 2px solid var(--action); }
+  & .cards { grid-column: 8 / -1; padding-top: .2em; font-size: 1rem; }
+  & .card { display: none; gap: var(--s-4); padding: 32px; background: var(--surface); border-radius: var(--r-lg); }
+  & .card h3 { font-size: 20px; }
+  & .card address { font-style: normal; color: var(--ink); }
+  & .card .hours { color: var(--muted); }
+  & .card a { justify-self: start; display: inline-flex; align-items: center; min-height: 32px; }
+  &:has(#cns-oslo:checked) .card[data-city="oslo"],
+  &:has(#cns-leeds:checked) .card[data-city="leeds"],
+  &:has(#cns-lisbon:checked) .card[data-city="lisbon"] { display: grid; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-visit-map-city-names-stack"] {
+    & .cols { grid-template-columns: 1fr; gap: var(--s-7); }
+    & :is(fieldset, .cards) { grid-column: 1 / -1; }
+  }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-visit-map-city-names-stack"] {
+    & .card { padding: 24px 20px; }
+    & .card a { min-height: 44px; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-visit-map-city-names-stack" class="brand-studio ground-base">
+  <div class="wrap">
+    <h2 data-reveal="lines">Three studios, one practice</h2>
+    <div class="cols">
+      <fieldset data-reveal="stagger">
+        <legend class="vh">Choose a studio</legend>
+        <label class="city"><input type="radio" name="cns-city" id="cns-oslo" checked>Oslo</label>
+        <label class="city"><input type="radio" name="cns-city" id="cns-leeds">Leeds</label>
+        <label class="city"><input type="radio" name="cns-city" id="cns-lisbon">Lisbon</label>
+      </fieldset>
+      <div class="cards" data-reveal="up" aria-live="polite">
+        <div class="card" data-city="oslo"><h3>Oslo</h3><address>Tollbugata, Oslo sentrum</address>
+          <dl class="hours" data-assumed><dt data-days="mon-fri">Mon to Fri</dt><dd>9:00 to 17:00</dd></dl>
+          <a class="m-line" href="tel:+4722000000">+47 22 00 00 00</a><a class="m-line" href="mailto:oslo@fieldoffice.example">oslo@fieldoffice.example</a></div>
+        <div class="card" data-city="leeds"><h3>Leeds</h3><address>Call Lane, Leeds city centre</address>
+          <dl class="hours" data-assumed><dt data-days="mon-fri">Mon to Fri</dt><dd>9:00 to 17:30</dd></dl>
+          <a class="m-line" href="tel:+441130000000">+44 113 000 0000</a><a class="m-line" href="mailto:leeds@fieldoffice.example">leeds@fieldoffice.example</a></div>
+        <div class="card" data-city="lisbon"><h3>Lisbon</h3><address>Rua da Rosa, Bairro Alto</address>
+          <dl class="hours" data-assumed><dt data-days="mon-fri">Mon to Fri</dt><dd>9:30 to 18:00</dd></dl>
+          <a class="m-line" href="tel:+351210000000">+351 21 000 0000</a><a class="m-line" href="mailto:lisboa@fieldoffice.example">lisboa@fieldoffice.example</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

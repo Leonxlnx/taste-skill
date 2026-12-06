@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-visit-map-storefront-photo-pair</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-visit-map-storefront-photo-pair: where to go, shown. The heading, then two tall photographs of the two rooms on
+   columns 1 to 6 and 7 to 12, tops on one line, each drawn open by a cover and drifting slower than the page; under
+   each: the area in the display face, the street, one line of hours and a directions link. A photograph grows a
+   little inside its frame under the pointer. On a phone the two stack, each with its words under it. */
+[data-pattern="sec-visit-map-storefront-photo-pair"] {
+  & :is(h2 + *, h2 + p + *) { margin-top: 0; }
+  & h2 { margin-bottom: var(--head-gap); }
+  & .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); }
+  & .place { display: grid; gap: var(--s-5); align-content: start; }
+  & figure { margin: 0; aspect-ratio: 4 / 5; max-height: 680px; width: 100%; border-radius: var(--r-md); }
+  & figure img { width: 100%; height: calc(100% + 96px); object-fit: cover; }
+  & .txt { display: grid; grid-template-columns: 1fr auto; gap: var(--s-2) var(--s-5); align-items: baseline; }
+  & .txt h3 { font: var(--display-weight) clamp(26px, 1vw + 20px, 34px)/1.15 var(--font-display); letter-spacing: var(--display-tracking); }
+  & .txt a { grid-column: 2; grid-row: 1; display: inline-flex; align-items: center; min-height: 32px; }
+  & .txt p { grid-column: 1 / -1; color: var(--muted); }
+  & .txt p:first-of-type { color: var(--ink); font-size: var(--t-lead); }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-visit-map-storefront-photo-pair"] {
+    & .pair { grid-template-columns: 1fr; gap: var(--s-8); }
+    & .txt a { min-height: 44px; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-visit-map-storefront-photo-pair" class="brand-product ground-surface">
+  <div class="wrap">
+    <h2 data-reveal="lines">Two bars in Oslo</h2>
+    <div class="pair" data-reveal="stagger">
+      <div class="place">
+        <figure class="m-zoom" data-reveal="clip" data-scroll="parallax"><img src="../photos/img/m61804909-1200.webp" alt="The Grünerløkka bar: arched green windows over a leather banquette" loading="lazy"></figure>
+        <div class="txt"><h3>Grünerløkka</h3><a class="m-line" href="#directions-lokka">Directions</a><p>Vinkelgata, by the river</p><p>Daily 7:30 to 17:00</p></div>
+      </div>
+      <div class="place">
+        <figure class="m-zoom" data-reveal="clip" data-scroll="parallax"><img src="../photos/img/m61717699-1200.webp" alt="The Majorstuen bar: a window counter with a stool behind green frames" loading="lazy"></figure>
+        <div class="txt"><h3>Majorstuen</h3><a class="m-line" href="#directions-majo">Directions</a><p>Bogstadveien, near the station</p><p>Daily 7:30 to 17:00</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

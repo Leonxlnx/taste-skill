@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-menu-offer-printed-one-ink-menu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-menu-offer-printed-one-ink-menu: small businesses look best printed. The whole section in one ink (the brand's own
+   colour, 5:1 on the paper ground) on the paper tone: the heading, then three columns of items: the group's name in the
+   display face, each item's name at 500 with its price as a plain number on the right (the currency said once under
+   the menu), what is in it on the line under. No cards, no rules, no photographs. The columns arrive one by one. */
+[data-pattern="sec-menu-offer-printed-one-ink-menu"] {
+  --ink: var(--p-accent); --muted: var(--p-accent); --heading-ink: var(--p-accent); color: var(--p-accent);
+  & .head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--s-5); margin-bottom: var(--head-gap); }
+  & .menu { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-8) var(--gutter); }
+  & .col h3 { font: var(--display-weight) clamp(26px, .8vw + 20px, 32px)/1.15 var(--font-display); letter-spacing: var(--display-tracking); margin-bottom: var(--s-6); }
+  & ul { display: grid; gap: var(--s-5); }
+  & li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--s-5); }
+  & .nm { font-weight: 500; font-size: 17px; }
+  & .pr { font-variant-numeric: tabular-nums; font-size: 17px; text-align: right; }
+  & .dc { grid-column: 1 / -1; font-size: 15px; max-width: 32ch; }
+  & .foot { margin-top: var(--s-8); display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-7); font-size: 15px; }
+  & .foot a { display: inline-flex; align-items: center; min-height: 32px; font-weight: 500; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-menu-offer-printed-one-ink-menu"] .menu { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-menu-offer-printed-one-ink-menu"] {
+    & .menu { grid-template-columns: 1fr; gap: var(--s-8); }
+    & .foot a { min-height: 44px; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-menu-offer-printed-one-ink-menu" class="brand-product ground-base">
+  <div class="wrap">
+    <div class="head"><h2 data-reveal="lines">At the bar today</h2></div>
+    <div class="menu" data-list data-reveal="stagger">
+      <div class="col"><h3>Coffee</h3><ul>
+          <li><span class="nm">Espresso</span><span class="pr">34</span><span class="dc">a double, from this week's roast</span></li>
+          <li><span class="nm">Cortado</span><span class="pr">42</span><span class="dc">espresso, the same of warm milk</span></li>
+          <li><span class="nm">Flat white</span><span class="pr">48</span><span class="dc">double shot, whole or oat milk</span></li>
+          <li><span class="nm">Filter</span><span class="pr">42</span><span class="dc">by the cup, two origins to choose</span></li>
+          <li><span class="nm">Batch brew</span><span class="pr">36</span><span class="dc">refills free while you sit</span></li>
+        </ul></div>
+      <div class="col"><h3>From the oven</h3><ul>
+          <li><span class="nm">Cardamom bun</span><span class="pr">42</span><span class="dc">baked at seven, then at eleven</span></li>
+          <li><span class="nm">Sourdough toast</span><span class="pr">58</span><span class="dc">butter and our marmalade</span></li>
+          <li><span class="nm">Rye and cheese</span><span class="pr">72</span><span class="dc">aged gouda, pickled cucumber</span></li>
+          <li><span class="nm">Almond cake</span><span class="pr">46</span><span class="dc">a slice, gluten free</span></li>
+        </ul></div>
+      <div class="col"><h3>Cold</h3><ul>
+          <li><span class="nm">Iced filter</span><span class="pr">46</span><span class="dc">over clear ice, no sugar</span></li>
+          <li><span class="nm">Cold brew tonic</span><span class="pr">58</span><span class="dc">twelve hours, tonic, orange peel</span></li>
+          <li><span class="nm">Apple juice</span><span class="pr">44</span><span class="dc">pressed on a farm in Hardanger</span></li>
+          <li><span class="nm">Sparkling water</span><span class="pr">28</span><span class="dc">still or with bubbles</span></li>
+        </ul></div>
+    </div>
+    <div class="foot" data-reveal="up"><p>Prices in kroner. Oat milk at no extra cost.</p><a class="m-line" href="#order">Order ahead for pick-up</a></div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

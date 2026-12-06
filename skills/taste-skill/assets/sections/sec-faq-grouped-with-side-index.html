@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-faq-grouped-with-side-index</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-faq-grouped-with-side-index: for a shop's or an app's longer set. The heading, then columns 1 to 3: an index of
+   the groups with a count each, held in place beside the list (sticky from 1024), each link drawing its line on hover.
+   Columns 6 to 12: the groups, each a small heading over folding questions (details and summary, so they open without
+   script); the first is open. A question is a 56px row with a plus that turns to a cross; the open one takes
+   the full ink, the closed ones stay grey; rows part by space, not by rules. On a phone the index becomes a row of links that scrolls sideways. */
+[data-pattern="sec-faq-grouped-with-side-index"] {
+  & :is(h2 + *, h2 + p + *) { margin-top: 0; }
+  & h2 { margin-bottom: var(--head-gap); max-width: 14ch; }
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: start; }
+  & nav { grid-column: 1 / span 3; position: sticky; top: calc(var(--nav) + 32px); }
+  & nav ul { display: grid; gap: var(--s-1); }
+  & nav a { display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0 var(--s-4); border-radius: var(--r-sm); transition: background-color var(--m-out) var(--m-ease); }
+  & nav a:hover { background: color-mix(in oklab, var(--ink) 6%, transparent); }
+  & nav .n { color: var(--muted); font-variant-numeric: tabular-nums; }
+  & .groups { grid-column: 6 / -1; display: grid; gap: var(--s-8); }
+  & .group { scroll-margin-top: calc(var(--nav) + 32px); }
+  & .group h3 { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 28px; letter-spacing: -.01em; margin-bottom: var(--s-4); }
+  & details + details { margin-top: var(--s-1); }
+  & summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); min-height: 56px; padding: 0; font-size: var(--t-lead); font-weight: 500; color: var(--muted); cursor: pointer; transition: color var(--m-state) var(--m-ease); }
+  & details[open] > summary { color: var(--ink); }
+  & summary::-webkit-details-marker { display: none; }
+  & summary::after { content: ""; flex: none; width: 14px; height: 14px; background: linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat, linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat; transition: rotate var(--m-state) var(--m-ease); }
+  & details[open] > summary::after { rotate: 45deg; }
+  & summary:hover { color: var(--ink); }
+  & details p { padding: 0 var(--s-8) var(--s-5) 0; color: var(--ink); max-width: 60ch; }
+  & details::details-content { transition: content-visibility var(--m-state) allow-discrete, height var(--m-state) var(--m-ease); }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-faq-grouped-with-side-index"] {
+    & .cols { grid-template-columns: 1fr; gap: var(--s-7); }
+    & :is(nav, .groups) { grid-column: 1 / -1; }
+    & nav { position: static; overflow-x: auto; margin-inline: calc(var(--gut) * -1); padding-inline: var(--gut); scrollbar-width: none; }
+    & nav ul { display: flex; gap: var(--s-2); width: max-content; }
+    & nav a { gap: var(--s-3); border: 1px solid color-mix(in oklab, var(--ink) 40%, transparent); border-radius: 999px; }
+  }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-faq-grouped-with-side-index"] {
+    & summary { padding: 12px 0; font-size: 17px; }
+    & details p { padding: 0 0 var(--s-4); }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-faq-grouped-with-side-index" class="brand-product ground-surface">
+  <div class="wrap">
+    <h2 data-reveal="lines">Help with beans and orders</h2>
+    <div class="cols">
+      <nav aria-label="Question groups" data-reveal="up"><ul>
+        <li><a href="#gsi-orders"><span>Orders and post</span><span class="n">3</span></a></li>
+        <li><a href="#gsi-subs"><span>Subscription</span><span class="n">3</span></a></li>
+        <li><a href="#gsi-brewing"><span>Brewing</span><span class="n">2</span></a></li>
+        <li><a href="#gsi-trade"><span>Cafés and offices</span><span class="n">2</span></a></li>
+      </ul></nav>
+      <div class="groups" data-list data-reveal="stagger">
+      <div class="group" id="gsi-orders"><h3>Orders and post</h3>
+          <details open><summary>When does my order ship?</summary><p>Beans ship the morning after they are roasted: Tuesdays and Fridays. You get the tracking link the same day.</p></details>
+          <details><summary>Can I change the address?</summary><p>Until the bag is roasted, yes: reply to your order email with the new address.</p></details>
+          <details><summary>Do you post abroad?</summary><p>Within the EU in four to six days. Postage shows before you pay.</p></details>
+      </div>
+      <div class="group" id="gsi-subs"><h3>Subscription</h3>
+          <details><summary>How do I pause?</summary><p>In your account, one tap per delivery, or pause with no end date. Nothing is charged while paused.</p></details>
+          <details><summary>Can I change the coffee?</summary><p>Any time before Wednesday. Pick a single origin or let us choose.</p></details>
+          <details><summary>How do I stop?</summary><p>In your account, before Wednesday. The bag already roasted still comes.</p></details>
+      </div>
+      <div class="group" id="gsi-brewing"><h3>Brewing</h3>
+          <details><summary>How fine should I grind?</summary><p>For a filter, like coarse sand; for espresso, like fine salt. Each bag carries our recipe.</p></details>
+          <details><summary>How long do beans keep?</summary><p>At their best from day five to day thirty after roasting. Keep them closed, dark and cool.</p></details>
+      </div>
+      <div class="group" id="gsi-trade"><h3>Cafés and offices</h3>
+          <details><summary>Do you supply cafés?</summary><p>Yes, from 5 kg a week, with training on your machine at the start.</p></details>
+          <details><summary>Can an office order?</summary><p>Yes, monthly on one invoice. Tell us how many cups a day and we suggest an amount.</p></details>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

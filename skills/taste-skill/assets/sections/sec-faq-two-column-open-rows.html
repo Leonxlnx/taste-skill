@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-faq-two-column-open-rows</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-faq-two-column-open-rows: for few questions that need a real answer. The heading, then one row per question:
+   the question in the display face on columns 1 to 5, the answer as a paragraph on 7 to 12 at the lead size. Rows part
+   by 64px of air, no rules; each row rises on its own as it comes into view, so a long answer is never revealed
+   before the reader gets there. */
+[data-pattern="sec-faq-two-column-open-rows"] {
+  & :is(h2 + *, h2 + p + *) { margin-top: 0; }
+  & h2 { margin-bottom: var(--head-gap); max-width: 14ch; }
+  & .rows2 { display: grid; gap: var(--s-8); }
+  & .row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-4) var(--gutter); align-items: start; }
+  & .row h3 { grid-column: 1 / span 5; font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(24px, 1vw + 18px, 32px); line-height: 1.2; letter-spacing: -.012em; }
+  & .row div { grid-column: 7 / -1; display: grid; gap: var(--s-3); }
+  & .row p { font-size: var(--t-lead); max-width: 52ch; }
+  & .row p + p { color: var(--muted); font-size: var(--t-body); }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-faq-two-column-open-rows"] .row :is(h3, div) { grid-column: 1 / -1; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-faq-two-column-open-rows"] .rows2 { gap: var(--s-7); }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-faq-two-column-open-rows" class="brand-place ground-surface">
+  <div class="wrap">
+    <h2 data-reveal="lines">Before you book a room</h2>
+    <div class="rows2" data-list>
+      <div class="row" data-faq-item data-reveal="up"><h3>Can we cancel?</h3><div><p>Free until seven days before you arrive, the whole sum back to your card within a week.</p><p>Inside seven days we keep the first night, unless we can let the room again.</p></div></div>
+      <div class="row" data-faq-item data-reveal="up"><h3>How do we get up here?</h3><div><p>By car it is 40 minutes from the airport, the last eight on a gravel road that is ploughed all winter.</p><p>Without a car, the bus stops at the quay twice a day. Tell us the time and we fetch you.</p></div></div>
+      <div class="row" data-faq-item data-reveal="up"><h3>Is breakfast included?</h3><div><p>Yes, from half past seven until eleven, at the long table by the window.</p><p>Bread from our oven, eggs from the farm below, fruit and coffee as long as you stay.</p></div></div>
+      <div class="row" data-faq-item data-reveal="up"><h3>Can children and dogs come?</h3><div><p>Children of every age, with cots and high chairs ready. Dogs in the two garden rooms.</p><p>The dining room and the sauna stay dog-free.</p></div></div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

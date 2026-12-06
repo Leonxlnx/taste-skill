@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-booking-waitlist-beside-photo-grid</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-booking-waitlist-beside-photo-grid: the list and what it is for. The heading and one line above; then columns
+   1 to 5: a dark panel holding name, email and the button. Columns 6 to 12: one large photograph of the bar, as tall as
+   the panel, drawn open and drifting in its frame, and a close detail (the beans in a hand) laid across its lower edge
+   (data-overlap), settling into its frame as it arrives. On a phone the panel comes first, then the large photograph
+   alone. */
+[data-pattern="sec-booking-waitlist-beside-photo-grid"] {
+  & :is(h2 + *, h2 + p + *) { margin-top: 0; }
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: stretch; }
+  & .panel { grid-column: 1 / span 5; padding: 48px; border-radius: var(--r-lg); display: grid; align-content: start; gap: var(--s-6); }
+  & .head { display: grid; gap: var(--s-5); margin-bottom: var(--head-gap); }
+  & .head p { color: var(--muted); font-size: var(--t-lead); max-width: 40ch; }
+  & .panel h3 { font-size: 22px; }
+  & .form { grid-template-columns: 1fr; gap: var(--s-4); }
+  & .field :is(input) { background: var(--surface); border-color: transparent; color: var(--ink); }
+  & .field input:focus { border-color: var(--ink); }
+  & .btn-row .btn { width: 100%; }
+  & .btn[aria-busy="true"] { opacity: .72; cursor: progress; }
+  & .terms { color: var(--muted); }
+  & .pics { grid-column: 6 / -1; position: relative; min-height: 420px; }
+  & .big { position: absolute; inset: 0; margin: 0; border-radius: var(--r-md); }
+  & .big img { width: 100%; height: calc(100% + 96px); object-fit: cover; }
+  & .detail { position: absolute; left: 48px; bottom: -72px; width: 200px; aspect-ratio: 1; margin: 0; border-radius: var(--r-md); overflow: hidden; outline: 8px solid var(--bg); }
+  & .detail img { width: 100%; height: 100%; object-fit: cover; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-booking-waitlist-beside-photo-grid"] {
+    & .cols { grid-template-columns: 1fr; }
+    & :is(.panel, .pics) { grid-column: 1 / -1; }
+    & .pics { min-height: 0; aspect-ratio: 4 / 3; }
+  }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-booking-waitlist-beside-photo-grid"] {
+    & .panel { padding: 32px 20px 20px; }
+    & .pics { aspect-ratio: 1; }
+    & .detail { display: none; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-booking-waitlist-beside-photo-grid" class="brand-product ground-base">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">A seat at Thursday cupping</h2>
+      <p data-reveal="up">Eight seats, six coffees, one hour after closing. It is free; we write when a seat opens.</p>
+    </div>
+    <div class="cols">
+    <div class="panel ground-inverse" data-reveal="up">
+      <h3>Put me on the list</h3>
+      <form class="form" action="mailto:cupping@halde.example" method="post" enctype="text/plain" data-endpoint="" data-sent="You are on the list. We write when a Thursday seat opens." novalidate>
+        <div class="field"><label for="wpg-name">Name</label>
+          <input id="wpg-name" name="name" type="text" autocomplete="name" required aria-describedby="wpg-name-err">
+          <p class="field__error" id="wpg-name-err" hidden>Write the name we should keep the seat under.</p></div>
+        <div class="field"><label for="wpg-email">Email</label>
+          <input id="wpg-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="wpg-email-err">
+          <p class="field__error" id="wpg-email-err" hidden>Write an email address with an @, like name@example.com.</p></div>
+        <div class="btn-row"><button class="btn btn--primary" type="submit">Join the list</button></div>
+        <p class="terms">Opens your email with the request filled in.</p>
+        <p class="form__status" role="status" data-form-status></p>
+      </form>
+    </div>
+    <div class="pics">
+      <figure class="big m-zoom" data-reveal="clip" data-scroll="parallax"><img src="../photos/img/m99398571-1800.webp" alt="Espresso running from a double spout into two brown cups" loading="lazy"></figure>
+      <figure class="detail" data-overlap data-reveal="scale"><img src="../photos/img/m61713130-1200.webp" alt="Two hands holding a heap of freshly roasted beans" loading="lazy"></figure>
+    </div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+<script type="module">import { forms } from '../motion/parts/form-states/forms.js'; forms();</script>
+</body>
+</html>

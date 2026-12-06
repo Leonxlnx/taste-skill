@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-booking-day-strip-form-card</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-booking-day-strip-form-card: a split on one top line: the words on columns 1 to 5, the card on 7 to 12. The card: its own question as title,
+   name and email, then the next five working days as a strip of tall day buttons (weekday, date, month) on a quiet fill,
+   the chosen one in ink, and one full-width button. The days are radio inputs; they rise one after another. */
+[data-pattern="sec-booking-day-strip-form-card"] {
+  & :is(h2 + *, h2 + p + *) { margin-top: 0; }
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: start; }
+  & .copy { grid-column: 1 / span 5; grid-row: 1; display: grid; gap: var(--s-5); align-content: start; }
+  & .card { grid-column: 7 / -1; grid-row: 1; border: 1px solid var(--line-strong); border-radius: var(--r-lg); padding: 40px; background: var(--card); }
+  & .copy p { color: var(--muted); font-size: var(--t-lead); max-width: 34ch; }
+  & .copy .link { justify-self: start; }
+  & .card h3 { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 28px; letter-spacing: -.01em; margin-bottom: var(--s-6); }
+  & .form { gap: var(--s-5) var(--s-4); }
+  & fieldset { grid-column: 1 / -1; border: 0; padding: 0; margin: 0; min-width: 0; }
+  & legend { padding: 0; margin-bottom: var(--s-2); font-size: var(--t-small); font-weight: 500; }
+  & .strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s-2); }
+  & .day { position: relative; display: grid; justify-items: center; gap: 2px; padding: 14px 4px; border-radius: var(--r-md); background: color-mix(in oklab, var(--ink) 6%, var(--card)); cursor: pointer; line-height: 1.25; transition: background-color var(--m-out) var(--m-ease), color var(--m-out) var(--m-ease), scale var(--m-press) var(--m-ease); }
+  & .day:hover { background: color-mix(in oklab, var(--ink) 12%, var(--card)); }
+  & .day:active { scale: .96; }
+  & .day b { font: var(--display-weight) 28px/1.1 var(--font-display); }
+  & .day span { font-size: var(--t-small); color: var(--muted); }
+  & .day:has(:checked) { background: var(--ink); color: var(--bg); }
+  & .day:has(:checked) span { color: color-mix(in oklab, var(--bg) 78%, var(--ink)); }
+  & .day input { appearance: none; -webkit-appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border: 0; border-radius: inherit; background: transparent; color: inherit; cursor: pointer; }
+  & input:focus-visible { outline: 2px solid currentColor; outline-offset: -6px; }
+  & .btn-row .btn { width: 100%; }
+  & .btn[aria-busy="true"] { opacity: .72; cursor: progress; }
+  & .terms { color: var(--muted); }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-booking-day-strip-form-card"] {
+    & .cols { grid-template-columns: 1fr; gap: var(--head-gap); }
+    & :is(.copy, .card) { grid-column: 1 / -1; grid-row: auto; }
+  }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-booking-day-strip-form-card"] {
+    & .card { padding: 24px 20px; }
+    & .strip { gap: 4px; }
+    & .day { padding: 12px 0; }
+    & .day b { font-size: 22px; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-booking-day-strip-form-card" class="brand-service ground-base">
+  <div class="wrap"><div class="cols">
+    <div class="copy">
+      <h2 data-reveal="lines">See the site with an architect</h2>
+      <p data-reveal="up">One hour on site, free in Oslo and Akershus. You get our notes and a first idea of cost a week later.</p>
+      <a class="link" href="#work" data-reveal="up">See houses we have drawn</a>
+    </div>
+    <div class="card" data-reveal="up">
+      <h3>Which day suits you?</h3>
+      <form class="form" action="mailto:visits@holm.example" method="post" enctype="text/plain" data-endpoint="" data-sent="Your visit request is in. We confirm the hour by phone within a day." novalidate>
+        <div class="field"><label for="dsf-name">Name</label>
+          <input id="dsf-name" name="name" type="text" autocomplete="name" required aria-describedby="dsf-name-err">
+          <p class="field__error" id="dsf-name-err" hidden>Write the name the visit is under.</p></div>
+        <div class="field"><label for="dsf-email">Email</label>
+          <input id="dsf-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="dsf-email-err">
+          <p class="field__error" id="dsf-email-err" hidden>Write an email address with an @, like name@example.com.</p></div>
+        <fieldset>
+          <legend>Day of the visit</legend>
+          <div class="strip" data-reveal="stagger">
+            <label class="day"><input type="radio" name="day" value="2026-12-08" required><span>Tue</span><b>8</b><span>Dec</span></label>
+            <label class="day"><input type="radio" name="day" value="2026-12-09" checked><span>Wed</span><b>9</b><span>Dec</span></label>
+            <label class="day"><input type="radio" name="day" value="2026-12-10"><span>Thu</span><b>10</b><span>Dec</span></label>
+            <label class="day"><input type="radio" name="day" value="2026-12-11"><span>Fri</span><b>11</b><span>Dec</span></label>
+            <label class="day"><input type="radio" name="day" value="2026-12-14"><span>Mon</span><b>14</b><span>Dec</span></label>
+          </div>
+        </fieldset>
+        <div class="btn-row"><button class="btn btn--primary" type="submit">Request the visit</button></div>
+        <p class="terms">Opens your email with the request filled in.</p>
+        <p class="form__status" role="status" data-form-status></p>
+      </form>
+    </div>
+  </div></div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+<script type="module">import { forms } from '../motion/parts/form-states/forms.js'; forms();</script>
+</body>
+</html>

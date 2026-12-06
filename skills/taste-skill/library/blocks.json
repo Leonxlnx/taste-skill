@@ -1,8 +1,8 @@
 {
  "note": "The small building blocks the skill ships, one line each, for an own idea (idea-check.mjs, library.mjs blocks). Written by scripts/blocks-index.mjs from the files themselves; never edit by hand, run it again after a section, attribute, part or example is added.",
- "count": 227,
+ "count": 263,
  "types": {
-  "section": 27,
+  "section": 63,
   "recipe": 42,
   "scene": 31,
   "moment": 18,
@@ -811,6 +811,1004 @@
    "needs": [
     "photos"
    ]
+  },
+  {
+   "id": "sec-booking-sentence-with-field-at-its-tail",
+   "type": "section",
+   "does": "A newsletter sign-up as one sentence: the two-line heading runs on the dark ground and the email field and its square button sit on the baseline of its last line.",
+   "keywords": [
+    "form",
+    "booking",
+    "sentence",
+    "field",
+    "tail",
+    "newsletter",
+    "sign",
+    "line",
+    "heading",
+    "run",
+    "dark"
+   ],
+   "where": "assets/sections/sec-booking-sentence-with-field-at-its-tail.html",
+   "fits": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "form": "booking",
+   "needs": []
+  },
+  {
+   "id": "sec-booking-giant-email-field",
+   "type": "section",
+   "does": "A sign-up where the email field is the display type: a short heading, then one field set as large as a headline over a full-width line that draws itself in, the arrow button at...",
+   "keywords": [
+    "draw",
+    "form",
+    "booking",
+    "giant",
+    "email",
+    "field",
+    "sign",
+    "display",
+    "short",
+    "heading",
+    "headline",
+    "full"
+   ],
+   "where": "assets/sections/sec-booking-giant-email-field.html",
+   "fits": [
+    "software",
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "booking",
+   "needs": []
+  },
+  {
+   "id": "sec-booking-scheduler-frame-month-and-times",
+   "type": "section",
+   "does": "A demo booking built as the scheduler itself: the call's facts beside one frame holding a month with the free days filled, a column of times, then name and email, all one real form.",
+   "keywords": [
+    "form",
+    "booking",
+    "scheduler",
+    "frame",
+    "month",
+    "time",
+    "demo",
+    "call",
+    "fact",
+    "holding",
+    "free"
+   ],
+   "where": "assets/sections/sec-booking-scheduler-frame-month-and-times.html",
+   "fits": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "form": "booking",
+   "needs": []
+  },
+  {
+   "id": "sec-booking-contact-directory-beside-form",
+   "type": "section",
+   "does": "Contact on a dark ground with people first: four named addresses for new work, press, jobs and the rest, the street and the phone, and beside them a lighter card with a short form.",
+   "keywords": [
+    "form",
+    "booking",
+    "contact",
+    "directory",
+    "dark",
+    "ground",
+    "people",
+    "named",
+    "address",
+    "work",
+    "press"
+   ],
+   "where": "assets/sections/sec-booking-contact-directory-beside-form.html",
+   "fits": [
+    "software",
+    "service"
+   ],
+   "form": "booking",
+   "needs": []
+  },
+  {
+   "id": "sec-booking-day-strip-form-card",
+   "type": "section",
+   "does": "A visit request in a bordered card with its own question as title, two fields and a strip of five weekdays to tap, beside a short heading, two lines and a link.",
+   "keywords": [
+    "form",
+    "booking",
+    "strip",
+    "visit",
+    "request",
+    "bordered",
+    "question",
+    "title",
+    "field",
+    "weekday",
+    "short"
+   ],
+   "where": "assets/sections/sec-booking-day-strip-form-card.html",
+   "fits": [
+    "software",
+    "service",
+    "place"
+   ],
+   "form": "booking",
+   "needs": []
+  },
+  {
+   "id": "sec-booking-time-chip-cloud",
+   "type": "section",
+   "does": "A one-tap booking: the free times of the next days as a cloud of pills to pick from, one already chosen, then guests, name and email.",
+   "keywords": [
+    "timeline",
+    "toggle",
+    "form",
+    "booking",
+    "time",
+    "chip",
+    "cloud",
+    "free",
+    "day",
+    "pill",
+    "pick",
+    "already",
+    "chosen"
+   ],
+   "where": "assets/sections/sec-booking-time-chip-cloud.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "booking",
+   "needs": []
+  },
+  {
+   "id": "sec-booking-folder-tab-panel",
+   "type": "section",
+   "does": "A sign-up drawn as a filed folder: a panel with a small tab rising from its top edge, the heading and one line on its left, an underline email field and a dark button on its right.",
+   "keywords": [
+    "toggle",
+    "form",
+    "booking",
+    "folder",
+    "panel",
+    "sign",
+    "drawn",
+    "filed",
+    "rising",
+    "edge",
+    "heading",
+    "line"
+   ],
+   "where": "assets/sections/sec-booking-folder-tab-panel.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "booking",
+   "needs": []
+  },
+  {
+   "id": "sec-booking-bar-in-card-between-photos",
+   "type": "section",
+   "does": "A table booking between two tall photographs, the room and the plate: the light card in the middle holds the heading, one line and a joined date, time and guests bar.",
+   "keywords": [
+    "scrub",
+    "parallax",
+    "form",
+    "photo",
+    "booking",
+    "table",
+    "tall",
+    "photograph",
+    "room",
+    "plate",
+    "light",
+    "middle",
+    "hold",
+    "heading"
+   ],
+   "where": "assets/sections/sec-booking-bar-in-card-between-photos.html",
+   "fits": [
+    "place"
+   ],
+   "form": "booking",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-booking-underline-fields-beside-address",
+   "type": "section",
+   "does": "An editorial enquiry: the heading on the left with the street and phone pinned to the column's foot, and on the right a lead line over quiet underline fields at a larger size.",
+   "keywords": [
+    "pin",
+    "form",
+    "booking",
+    "underline",
+    "field",
+    "address",
+    "editorial",
+    "enquiry",
+    "heading",
+    "left",
+    "street",
+    "phone"
+   ],
+   "where": "assets/sections/sec-booking-underline-fields-beside-address.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "booking",
+   "needs": []
+  },
+  {
+   "id": "sec-booking-waitlist-beside-photo-grid",
+   "type": "section",
+   "does": "A waiting list on a dark panel with two fields and a button, beside one large photograph of the place and a close detail laid across its lower edge.",
+   "keywords": [
+    "scrub",
+    "mask",
+    "parallax",
+    "form",
+    "grid",
+    "photo",
+    "booking",
+    "waitlist",
+    "waiting",
+    "list",
+    "dark",
+    "panel",
+    "field",
+    "button",
+    "photograph",
+    "place"
+   ],
+   "where": "assets/sections/sec-booking-waitlist-beside-photo-grid.html",
+   "fits": [
+    "product",
+    "place"
+   ],
+   "form": "booking",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-booking-joined-field-right-half",
+   "type": "section",
+   "does": "A quiet sign-up: the heading on the left, and on the right one full-ink line on what arrives, the email field and its button joined in one bordered box, and one legal line.",
+   "keywords": [
+    "form",
+    "booking",
+    "joined",
+    "field",
+    "right",
+    "half",
+    "quiet",
+    "sign",
+    "heading",
+    "left",
+    "full"
+   ],
+   "where": "assets/sections/sec-booking-joined-field-right-half.html",
+   "fits": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "form": "booking",
+   "needs": []
+  },
+  {
+   "id": "sec-booking-platform-tiles-sign-up",
+   "type": "section",
+   "does": "A beta sign-up for a game: the platforms as three tiles with one-colour icons to tick, the email, an age check and one button.",
+   "keywords": [
+    "form",
+    "booking",
+    "platform",
+    "tile",
+    "sign",
+    "beta",
+    "game",
+    "icon",
+    "tick",
+    "email",
+    "check"
+   ],
+   "where": "assets/sections/sec-booking-platform-tiles-sign-up.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech"
+   ],
+   "form": "booking",
+   "needs": []
+  },
+  {
+   "id": "sec-close-cta-drifting-photos-card",
+   "type": "section",
+   "does": "The close as one deep field: a one-line heading and the button at the top left, small photographs of the place drifting across the rest at their own depths as the page scrolls...",
+   "keywords": [
+    "scrub",
+    "form",
+    "photo",
+    "close",
+    "drifting",
+    "deep",
+    "field",
+    "line",
+    "heading",
+    "button",
+    "left",
+    "photograph",
+    "place"
+   ],
+   "where": "assets/sections/sec-close-cta-drifting-photos-card.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "close-cta",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-close-cta-two-paths-with-letter-card",
+   "type": "section",
+   "does": "A close with two paths on a dark ground: the heading and the trial and demo buttons on the left, and for those not ready a card with a line icon, two lines and an email field.",
+   "keywords": [
+    "letters",
+    "form",
+    "close",
+    "path",
+    "letter",
+    "dark",
+    "ground",
+    "heading",
+    "trial",
+    "demo",
+    "button",
+    "left"
+   ],
+   "where": "assets/sections/sec-close-cta-two-paths-with-letter-card.html",
+   "fits": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "form": "close-cta",
+   "needs": []
+  },
+  {
+   "id": "sec-close-cta-offer-line-under-display-title",
+   "type": "section",
+   "does": "A printed-looking close: a large two-line title, the offer as one serif price line whose number counts up once, a small pill button and one line of terms, beside one photograph...",
+   "keywords": [
+    "scrub",
+    "mask",
+    "count",
+    "parallax",
+    "photo",
+    "price",
+    "close",
+    "offer",
+    "line",
+    "display",
+    "title",
+    "printed",
+    "looking",
+    "serif",
+    "whose",
+    "number"
+   ],
+   "where": "assets/sections/sec-close-cta-offer-line-under-display-title.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "close-cta",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-close-cta-centred-heading-band-turns-colour",
+   "type": "section",
+   "does": "The close arrives on the page's ground and turns to the brand ground as it reaches the upper half of the screen: a centred two-line heading, one line and the button over three...",
+   "keywords": [
+    "scrub",
+    "colour",
+    "photo",
+    "ui",
+    "close",
+    "centred",
+    "heading",
+    "band",
+    "turn",
+    "arrive",
+    "ground",
+    "brand",
+    "reach",
+    "upper"
+   ],
+   "where": "assets/sections/sec-close-cta-centred-heading-band-turns-colour.html",
+   "fits": [
+    "software",
+    "product",
+    "service"
+   ],
+   "form": "close-cta",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-close-cta-split-line-beside-staged-photo",
+   "type": "section",
+   "does": "A close split in two: the heading, one line and two buttons on the left, a tall photograph of the product in someone's hands on the right, drawn open and drifting slower than...",
+   "keywords": [
+    "scrub",
+    "mask",
+    "parallax",
+    "photo",
+    "close",
+    "split",
+    "line",
+    "staged",
+    "heading",
+    "button",
+    "left",
+    "tall",
+    "photograph",
+    "product"
+   ],
+   "where": "assets/sections/sec-close-cta-split-line-beside-staged-photo.html",
+   "fits": [
+    "product",
+    "place"
+   ],
+   "form": "close-cta",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-close-cta-game-dialog-window",
+   "type": "section",
+   "does": "A game's close drawn as one of its own interface windows: a title bar, a line icon, the release heading, one line and the wishlist and trailer buttons, set on a quiet grid of dots.",
+   "keywords": [
+    "grid",
+    "ui",
+    "close",
+    "game",
+    "dialog",
+    "window",
+    "drawn",
+    "interface",
+    "title",
+    "line",
+    "icon",
+    "release"
+   ],
+   "where": "assets/sections/sec-close-cta-game-dialog-window.html",
+   "fits": [
+    "gaming"
+   ],
+   "form": "close-cta",
+   "needs": []
+  },
+  {
+   "id": "sec-close-cta-wordmark-rises-under-action",
+   "type": "section",
+   "does": "The close as a head row (heading left, button right) over the client's name set across the whole wrap with one photograph of their work set into it as a pill, the letters...",
+   "keywords": [
+    "scrub",
+    "letters",
+    "type",
+    "photo",
+    "close",
+    "wordmark",
+    "rise",
+    "action",
+    "head",
+    "heading",
+    "left",
+    "button",
+    "right",
+    "client"
+   ],
+   "where": "assets/sections/sec-close-cta-wordmark-rises-under-action.html",
+   "fits": [
+    "product",
+    "service"
+   ],
+   "form": "close-cta",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-close-cta-photo-grows-from-inset",
+   "type": "section",
+   "does": "A place's close: a head row with the heading, one line of terms and the button, then one landscape photograph that grows from an inset frame to the full width of the wrap as it...",
+   "keywords": [
+    "scrub",
+    "scale",
+    "photo",
+    "ui",
+    "close",
+    "grow",
+    "inset",
+    "place",
+    "head",
+    "heading",
+    "line",
+    "term",
+    "button",
+    "landscape"
+   ],
+   "where": "assets/sections/sec-close-cta-photo-grows-from-inset.html",
+   "fits": [
+    "product",
+    "place"
+   ],
+   "form": "close-cta",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-faq-open-three-columns",
+   "type": "section",
+   "does": "Questions with every answer open in three columns, no toggles and no lines: the question in full ink, the answer under it, wide air between the rows.",
+   "keywords": [
+    "toggle",
+    "open",
+    "column",
+    "question",
+    "answer",
+    "line",
+    "full",
+    "wide",
+    "row",
+    "stagger"
+   ],
+   "where": "assets/sections/sec-faq-open-three-columns.html",
+   "fits": [
+    "software",
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "faq",
+   "needs": []
+  },
+  {
+   "id": "sec-faq-chat-bubble-pairs",
+   "type": "section",
+   "does": "Questions set as a conversation: each question a dark bubble, its answer a light bubble under it, in two columns, the pairs arriving one after another like replies, then a...",
+   "keywords": [
+    "chat",
+    "bubble",
+    "pair",
+    "question",
+    "conversation",
+    "dark",
+    "answer",
+    "light",
+    "column",
+    "arriving"
+   ],
+   "where": "assets/sections/sec-faq-chat-bubble-pairs.html",
+   "fits": [
+    "software",
+    "product",
+    "service"
+   ],
+   "form": "faq",
+   "needs": []
+  },
+  {
+   "id": "sec-faq-answer-signed-by-a-person",
+   "type": "section",
+   "does": "Open questions beside a title that stays in place, each answer signed by the person who gives it: a round initial, a first name and role, and their address.",
+   "keywords": [
+    "pin",
+    "answer",
+    "signed",
+    "person",
+    "open",
+    "question",
+    "title",
+    "stay",
+    "place",
+    "round",
+    "initial"
+   ],
+   "where": "assets/sections/sec-faq-answer-signed-by-a-person.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "faq",
+   "needs": []
+  },
+  {
+   "id": "sec-faq-grouped-with-side-index",
+   "type": "section",
+   "does": "A longer help set: an index of the groups with their counts held beside the questions, each group a short folding list whose answers open in place.",
+   "keywords": [
+    "grouped",
+    "index",
+    "longer",
+    "help",
+    "group",
+    "held",
+    "question",
+    "short",
+    "folding",
+    "list"
+   ],
+   "where": "assets/sections/sec-faq-grouped-with-side-index.html",
+   "fits": [
+    "software",
+    "product",
+    "place"
+   ],
+   "form": "faq",
+   "needs": []
+  },
+  {
+   "id": "sec-faq-two-column-open-rows",
+   "type": "section",
+   "does": "Few questions with longer answers, all open: each row sets the question large on the left and its answer as a paragraph on the right, rows apart by air, each rising as it comes...",
+   "keywords": [
+    "column",
+    "open",
+    "row",
+    "question",
+    "longer",
+    "answer",
+    "left",
+    "paragraph",
+    "right",
+    "apart"
+   ],
+   "where": "assets/sections/sec-faq-two-column-open-rows.html",
+   "fits": [
+    "software",
+    "service",
+    "place"
+   ],
+   "form": "faq",
+   "needs": []
+  },
+  {
+   "id": "sec-faq-exclusive-fold-beside-changing-photo",
+   "type": "section",
+   "does": "Questions that fold one at a time beside one photograph that changes to the subject of the open answer: the room, the breakfast, the road, the walk.",
+   "keywords": [
+    "mask",
+    "photo",
+    "exclusive",
+    "fold",
+    "changing",
+    "question",
+    "time",
+    "photograph",
+    "change",
+    "subject",
+    "open",
+    "answer"
+   ],
+   "where": "assets/sections/sec-faq-exclusive-fold-beside-changing-photo.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "faq",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-visit-map-city-names-stack",
+   "type": "section",
+   "does": "Several offices as a stack of city names in large grey type.",
+   "keywords": [
+    "map",
+    "stack",
+    "visit",
+    "city",
+    "name",
+    "several",
+    "office",
+    "grey",
+    "chosen",
+    "turn",
+    "full",
+    "street"
+   ],
+   "where": "assets/sections/sec-visit-map-city-names-stack.html",
+   "fits": [
+    "product",
+    "service"
+   ],
+   "form": "visit-map",
+   "needs": []
+  },
+  {
+   "id": "sec-visit-map-venue-card-photo-thumbs",
+   "type": "section",
+   "does": "A café's visit section: the name, street, week's hours, a short story and two buttons on the left, and on the right a large photograph of the room with three thumbnails under...",
+   "keywords": [
+    "mask",
+    "map",
+    "photo",
+    "visit",
+    "venue",
+    "thumb",
+    "name",
+    "street",
+    "week",
+    "hour",
+    "short",
+    "story",
+    "button"
+   ],
+   "where": "assets/sections/sec-visit-map-venue-card-photo-thumbs.html",
+   "fits": [
+    "product",
+    "place"
+   ],
+   "form": "visit-map",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-visit-map-open-now-week-strip",
+   "type": "section",
+   "does": "Opening hours as a week strip of seven columns with today marked, under a live line that says whether the place is open now and until when, beside the street and a directions link.",
+   "keywords": [
+    "map",
+    "timeline",
+    "visit",
+    "open",
+    "week",
+    "strip",
+    "opening",
+    "hour",
+    "column",
+    "today",
+    "marked",
+    "live"
+   ],
+   "where": "assets/sections/sec-visit-map-open-now-week-strip.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "visit-map",
+   "needs": []
+  },
+  {
+   "id": "sec-visit-map-shop-stacks-on-brand-ground",
+   "type": "section",
+   "does": "Several shops on the brand ground, each a plain stack of area, street, hours and phone with a directions link, set side by side like the back of a printed card.",
+   "keywords": [
+    "map",
+    "compare",
+    "stack",
+    "visit",
+    "shop",
+    "brand",
+    "ground",
+    "several",
+    "plain",
+    "area",
+    "street",
+    "hour",
+    "phone"
+   ],
+   "where": "assets/sections/sec-visit-map-shop-stacks-on-brand-ground.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "visit-map",
+   "needs": []
+  },
+  {
+   "id": "sec-visit-map-storefront-photo-pair",
+   "type": "section",
+   "does": "Two places as two tall photographs side by side, each drawn open and drifting in its frame, with the area, street, hours and a directions link under it.",
+   "keywords": [
+    "scrub",
+    "mask",
+    "parallax",
+    "map",
+    "compare",
+    "photo",
+    "visit",
+    "storefront",
+    "pair",
+    "place",
+    "tall",
+    "photograph",
+    "drawn",
+    "open",
+    "drifting",
+    "frame"
+   ],
+   "where": "assets/sections/sec-visit-map-storefront-photo-pair.html",
+   "fits": [
+    "product",
+    "place"
+   ],
+   "form": "visit-map",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-menu-offer-printed-one-ink-menu",
+   "type": "section",
+   "does": "A menu set like a printed card in one ink on a paper ground: three columns of items, each name with a line of what is in it and a plain number for the price, no cards, lines or...",
+   "keywords": [
+    "photo",
+    "price",
+    "menu",
+    "offer",
+    "printed",
+    "paper",
+    "ground",
+    "column",
+    "item",
+    "name",
+    "line",
+    "plain"
+   ],
+   "where": "assets/sections/sec-menu-offer-printed-one-ink-menu.html",
+   "fits": [
+    "product",
+    "place"
+   ],
+   "form": "menu-offer",
+   "needs": []
+  },
+  {
+   "id": "sec-menu-offer-serif-category-words-photo-cards",
+   "type": "section",
+   "does": "A menu chosen by its category words: Breakfast, Lunch and Dinner set large in the display face in one row, the chosen one in full ink with a dot, and under it three photograph...",
+   "keywords": [
+    "type",
+    "photo",
+    "price",
+    "menu",
+    "offer",
+    "serif",
+    "category",
+    "word",
+    "chosen",
+    "breakfast",
+    "lunch",
+    "dinner",
+    "display"
+   ],
+   "where": "assets/sections/sec-menu-offer-serif-category-words-photo-cards.html",
+   "fits": [
+    "product",
+    "place"
+   ],
+   "form": "menu-offer",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-menu-offer-price-list-dotted-leaders",
+   "type": "section",
+   "does": "A price list read across: two groups of services side by side, each name joined to its price by a dotted leader that draws in as the rows arrive, the booking button under them.",
+   "keywords": [
+    "draw",
+    "compare",
+    "form",
+    "price",
+    "menu",
+    "offer",
+    "list",
+    "dotted",
+    "leader",
+    "read",
+    "across",
+    "group",
+    "service",
+    "name"
+   ],
+   "where": "assets/sections/sec-menu-offer-price-list-dotted-leaders.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "menu-offer",
+   "needs": []
+  },
+  {
+   "id": "sec-menu-offer-tasting-courses-photo-rows",
+   "type": "section",
+   "does": "A set menu told course by course: one row per course, its name, what is in it and the wine beside a photograph of the plate, each photograph drawn open and drifting, the price...",
+   "keywords": [
+    "scrub",
+    "mask",
+    "parallax",
+    "form",
+    "photo",
+    "price",
+    "menu",
+    "offer",
+    "tasting",
+    "course",
+    "row",
+    "told",
+    "name",
+    "wine",
+    "photograph",
+    "plate"
+   ],
+   "where": "assets/sections/sec-menu-offer-tasting-courses-photo-rows.html",
+   "fits": [
+    "place"
+   ],
+   "form": "menu-offer",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-menu-offer-beans-list-with-weight-switch",
+   "type": "section",
+   "does": "A price list of goods sold by weight: a two-way switch for the bag size beside the heading changes every price in the list at once, each row the name, origin, taste and price...",
+   "keywords": [
+    "hover",
+    "toggle",
+    "price",
+    "menu",
+    "offer",
+    "bean",
+    "list",
+    "weight",
+    "switch",
+    "good",
+    "sold",
+    "size",
+    "heading"
+   ],
+   "where": "assets/sections/sec-menu-offer-beans-list-with-weight-switch.html",
+   "fits": [
+    "product",
+    "place"
+   ],
+   "form": "menu-offer",
+   "needs": []
   },
   {
    "id": "recipe:nav-mega",

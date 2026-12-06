@@ -44,6 +44,9 @@ try {
   const credits = await (await fetch('credits.json')).json();
   document.getElementById('credits').textContent = 'Photographs: ' + credits.photos.map(c => `${c.by} (${c.source}, ${c.licence})`).filter((v, i, a) => a.indexOf(v) === i).join('; ') + '.';
 } catch { /* no credits file */ }
+// as on a built page: system.js runs the forms (errors under their fields, the status line) and fills a dl.hours'
+// open-now line; then the one motion runtime
+await import('../system.js');
 await import('../motion/motion.js');
 </script>
 </body>

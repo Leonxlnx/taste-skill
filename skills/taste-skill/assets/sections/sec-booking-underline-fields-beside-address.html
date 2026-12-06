@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-booking-underline-fields-beside-address</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-booking-underline-fields-beside-address: an enquiry set like a letter. Columns 1 to 5: the heading at the top
+   and the address block at the foot, the column as tall as the form. Columns 7 to 12: a lead line in full ink, then
+   the fields drawn as single underlines (their labels above, their text at the lead size), the message growing with
+   what is written, and the button. The fields arrive one after another; each line darkens on focus. */
+[data-pattern="sec-booking-underline-fields-beside-address"] {
+  & :is(h2 + *, h2 + p + *) { margin-top: 0; }
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: stretch; }
+  & .side { grid-column: 1 / span 5; display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-8); }
+  & .side h2 { max-width: 11ch; }
+  & .addr { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5); }
+  & .addr div { display: grid; gap: var(--s-1); align-content: start; }
+  & .addr span { color: var(--muted); font-size: var(--t-small); }
+  & .addr :is(a, address) { justify-self: start; font-style: normal; }
+  & .main { grid-column: 7 / -1; }
+  & .main > p { font-size: var(--t-lead); max-width: 36ch; margin-bottom: var(--s-7); }
+  & .cols .form { gap: var(--s-6) var(--s-5); border: 0; background: none; padding: 0; }
+  & .field { color: var(--muted); }
+  & .form .field :is(input, textarea) { border: 0; border-bottom: 1px solid color-mix(in oklab, var(--ink) 35%, transparent); border-radius: 0; background: none; padding: 0; font-size: var(--t-lead); color: var(--ink); transition: border-color var(--m-out) var(--m-ease); }
+  & .form .field textarea { min-height: 96px; padding-top: var(--s-2); field-sizing: content; }
+  & .form .field :is(input, textarea):focus { border-bottom-color: var(--ink); outline: none; }
+  & .form .field :is(input, textarea)[aria-invalid="true"] { border: 0; border-bottom: 2px solid var(--error); }
+  & .btn[aria-busy="true"] { opacity: .72; cursor: progress; }
+  & .terms { color: var(--muted); }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-booking-underline-fields-beside-address"] {
+    & .cols { grid-template-columns: 1fr; gap: var(--head-gap); }
+    & :is(.side, .main) { grid-column: 1 / -1; }
+    & .side { display: contents; }
+    & .side h2 { order: 1; }
+    & .main { order: 2; }
+    & .addr { order: 3; margin-top: var(--s-5); }
+  }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-booking-underline-fields-beside-address"] {
+    & .btn-row .btn { width: 100%; }
+    & .addr { grid-template-columns: 1fr; }
+    & .addr :is(a, address) { display: inline-flex; align-items: center; min-height: 44px; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-booking-underline-fields-beside-address" class="brand-service ground-surface">
+  <div class="wrap"><div class="cols">
+    <div class="side">
+      <h2 data-reveal="lines">Tell us about the building</h2>
+      <div class="addr" data-reveal="stagger">
+        <div><span>Office</span><address>Pilestredet, Oslo sentrum</address></div>
+        <div><span>Phone and mail</span><a class="m-line" href="tel:+4722000000">+47 22 00 00 00</a><a class="m-line" href="mailto:studio@holm.example">studio@holm.example</a></div>
+      </div>
+    </div>
+    <div class="main">
+      <p data-reveal="up">A few lines are enough. We answer within two working days, with a first idea of cost.</p>
+      <form class="form" data-reveal="stagger" action="mailto:studio@holm.example" method="post" enctype="text/plain" data-endpoint="" data-sent="Your enquiry is with us. We answer within two working days." novalidate>
+        <div class="field"><label for="ufa-name">Name</label>
+          <input id="ufa-name" name="name" type="text" autocomplete="name" required aria-describedby="ufa-name-err">
+          <p class="field__error" id="ufa-name-err" hidden>Write your name so we know who to answer.</p></div>
+        <div class="field"><label for="ufa-email">Email</label>
+          <input id="ufa-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="ufa-email-err">
+          <p class="field__error" id="ufa-email-err" hidden>Write an email address with an @, like name@example.com.</p></div>
+        <div class="field field--full"><label for="ufa-site">Where is the site?</label>
+          <input id="ufa-site" name="site" type="text" autocomplete="address-level2"></div>
+        <div class="field field--full"><label for="ufa-msg">What would you like to build?</label>
+          <textarea id="ufa-msg" name="message" rows="3" required aria-describedby="ufa-msg-err"></textarea>
+          <p class="field__error" id="ufa-msg-err" hidden>Write a line about the building or the plot.</p></div>
+        <div class="btn-row"><button class="btn btn--primary" type="submit">Send the enquiry</button></div>
+        <p class="terms">Opens your email with the enquiry filled in.</p>
+        <p class="form__status" role="status" data-form-status></p>
+      </form>
+    </div>
+  </div></div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+<script type="module">import { forms } from '../motion/parts/form-states/forms.js'; forms();</script>
+</body>
+</html>
