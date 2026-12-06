@@ -1,5 +1,5 @@
 {
- "about": "Vetted photographs for place and product pages, dealt by scripts/photos.mjs. Only licences that ask nothing of the page are held: Unsplash photographs are served by Lorem Picsum (picsum.photos) under the Unsplash License; a Wikimedia Commons file is CC0 or carries the Public Domain Mark (whose licenceUrl is the Mark's own page). CC BY and CC BY-SA files are never held: the 84 the library had (most of the ingest sets' ovens, florists' benches, roasteries, bars, guesthouse breakfasts and Nordic land) were taken out on 5 Dec 2026, and nothing under those licences comes back. The Commons files that have WebP copies ship them in assets/photos/img (always a 1200, some also a 1800 or 2400, none over the weight caps in a srcset) and fetch copies them, so a build needs no network for those. Every entry keeps its photographer (by), licence and source page: photos.mjs credits prints them as one footer line that opens the list. The stock-2026-12 sets (5 Dec 2026) add Commons copies of Unsplash, Pixabay and Pexels files that were CC0 when they were uploaded, each shot by one photographer and kept in one light per trade: rooms of homes, the café bar and bakery, an evening wine bar, guest rooms and breakfast, alpine land, linen, flowers, workshop hands, meeting rooms and a container port; every file ships in assets/photos/img (1200 and 1800, a lead also 2400). A photograph is a library frame: stock of another place, a detail or process slot at most (references/photos.md), never the client's room, product, shopfront or people. Looked at photograph by photograph: no faces, whole figures, animals, vehicles, landmarks, logos or violet; a photograph of a trade shows its subject (the oven, the roasting, the stems), never mood. A whole figure is flagged (people: figure) and never dealt; a photograph rated below 7 is never dealt. A trade's held counts are never written in this file: photos.mjs list prints them live (detail frames dealt by default, land, leads).",
+ "about": "Vetted photographs for place and product pages, dealt by scripts/photos.mjs. Only licences that ask nothing of the page are held: Unsplash photographs are served by Lorem Picsum (picsum.photos) under the Unsplash License; a Wikimedia Commons file is CC0 or carries the Public Domain Mark (whose licenceUrl is the Mark's own page). CC BY and CC BY-SA files are never held: the 84 the library had (most of the ingest sets' ovens, florists' benches, roasteries, bars, guesthouse breakfasts and Nordic land) were taken out on 5 Dec 2026, and nothing under those licences comes back. The Commons files that have WebP copies ship them in assets/photos/img (always a 1200, some also a 1800 or 2400, none over the weight caps in a srcset) and fetch copies them, so a build needs no network for those. Every entry keeps its photographer (by), licence and source page: photos.mjs credits prints them as one footer line that opens the list. The stock-2026-12 sets (5 Dec 2026) add Commons copies of Unsplash, Pixabay and Pexels files that were CC0 when they were uploaded, each shot by one photographer and kept in one light per trade: rooms of homes, the café bar and bakery, an evening wine bar, guest rooms and breakfast, alpine land, linen, flowers, workshop hands, meeting rooms and a container port; every file ships in assets/photos/img (1200 and 1800, a lead also 2400). The 6 Dec 2026 sets add, from the same Commons copies and from CC0 and public-domain Commons uploads, the trades small places show: a barbershop at work (one shoot, hands and backs only), a salon floor and nails, a sauna and bath house, a climbing hall and gym equipment, a dental room and its instruments, and a wood-fired oven with its fire, dough and firewood. A photograph is a library frame: stock of another place, a detail or process slot at most (references/photos.md), never the client's room, product, shopfront or people. Looked at photograph by photograph: no faces, whole figures, animals, vehicles, landmarks, logos or violet; a photograph of a trade shows its subject (the oven, the roasting, the stems), never mood. A whole figure is flagged (people: figure) and never dealt; a photograph rated below 7 is never dealt. A trade's held counts are never written in this file: photos.mjs list prints them live (detail frames dealt by default, land, leads).",
  "fields": {
   "subject": "what kind of picture it is, for placing it: bar (the bar at work: espresso, milk, a grinder, a tray, hands or backs only), roast (roasting and green beans), drink, breakfast, food, hands, detail (a room or table detail that belongs to no one), desk, street, road, landscape, building, texture, sky, plant, bike (a whole bicycle), part (a bicycle part), load (what a bike carries), room (a whole room of a home, a guest room, a café, a bar or a meeting room: dealt only to the interior trade and to a draft, as a stand-in), port (containers, cranes and quays)",
   "motif": "the main thing in it, so one deal never repeats it",
@@ -26,7 +26,7 @@
   "needsSetting": "a frame that reads as one kind of place (a snowy fjord from the air, a snowy ridge in a window): dealt only when --setting names all its terrain, and a land frame only with --own-land and its named place",
   "files": "local WebP files, smallest first: [{ w: real width, file: path under assets/photos }]. fetch copies them (no download): 1200 always, some also 1600, 1800, 2144 or 2400. A file over the cap (hero 400 KB, other 250 KB) is left out of the srcset. The hero's 2x at 1440 (2880) is not in the library",
   "lqip": "a 24 px WebP data URI of the picture: fetch --lqip puts it behind the <img> so a slow connection shows its colours, never an empty frame",
-  "craft": "the craft it shows (smith, weaving, printing, wood, instrument, bookbinding): another business's work unless the brief names that craft. A craft in --trade (blacksmith, loom, letterpress, bindery) deals only that craft; no craft named deals none of them (a smithy is never a weaver's bench, a bookshop never shows a bookbinder's hands)",
+  "craft": "the craft it shows (smith, weaving, printing, wood, instrument, bookbinding, sewing, leather; for a clinic dental or massage; for wellness sauna or yoga): another business's work unless the brief names that craft. A craft in --trade (blacksmith, loom, letterpress, bindery) deals only that craft; no craft named deals none of them (a smithy is never a weaver's bench, a bookshop never shows a bookbinder's hands). A clinic frame carries its speciality (dental, massage): a dentist's brief gets only dental frames, a physiotherapist's only massage hands, a plain clinic both; massage hands also go to wellness; a sauna frame goes only to a spa, sauna or bath-house brief and a yoga room only to a yoga or pilates studio",
   "licenceTag": "the Commons licence tag as the file page prints it (PD-author-FlickrPDM): the licence is the Public Domain Mark 1.0, licenceUrl its page; no permission is needed, the photographer is still named",
   "why": "weak entries: why it is never dealt (kept with its credit for the record; no file is copied)",
   "mood": "one line: the feeling of the frame, for choosing between two of one subject; never copy",
@@ -239,20 +239,24 @@
    "ownLand": true
   },
   "wellness": {
-   "for": "a spa, a sauna, a yoga or treatment studio, a clinic",
-   "show": "water, fog, forest, plants, pebbles and linen: calm surfaces",
-   "never": "a silhouette at sunrise; a stethoscope; a person posing",
+   "for": "a spa, a sauna, a bath house, a massage or treatment room, a yoga or pilates studio, a retreat (a gym or climbing hall is gym, a clinic or physiotherapist is clinic)",
+   "show": "water, fog, forest, plants, pebbles and linen: calm surfaces; for a sauna or bath house the sauna itself (benches, the stove and its glowing stones, a bucket and ladle, a headrest on the bench, a towel on dark tiles; in a draft the whole sauna room) and massage hands; for a yoga or pilates studio a yoga room corner (a draft)",
+   "never": "a silhouette at sunrise; a stethoscope; a person posing; a body in a bath or pool; a resort pool at sunset",
    "lead": [
     "landscape",
-    "plant"
+    "plant",
+    "room"
    ],
    "mix": [
     "landscape",
     "plant",
     "texture",
-    "detail"
+    "detail",
+    "room",
+    "hands"
    ],
    "search": [
+    "sauna interior",
     "still water stones",
     "linen towel texture"
    ],
@@ -381,6 +385,103 @@
    "search": [
     "container terminal aerial",
     "harbour cranes"
+   ]
+  },
+  "barber": {
+   "for": "a barbershop, a men's grooming room",
+   "show": "the work close and from behind (stock-2026-12-barber, one shop in one grey light): a clipper over a comb at the nape, scissors in a section of hair, a clipper up the back of the head, a beard trimmed, shaving brushes on the counter; in a draft also the shop floor (chairs, mirrors, plants)",
+   "never": "a face as the client's customer or barber, a staged smile, another shop's sign, pole or name, a product with a readable label; a whole shop outside a draft (it would pass for the client's own)",
+   "lead": [
+    "hands",
+    "room"
+   ],
+   "mix": [
+    "hands",
+    "detail",
+    "room"
+   ],
+   "search": [
+    "barber shop",
+    "barber clippers",
+    "barber cutting hair"
+   ]
+  },
+  "salon": {
+   "for": "a hair salon, a hairdresser, a beauty or nail salon",
+   "show": "scissors and comb in a section of hair (the barbershop set), nails being painted; in a draft the salon floor in daylight (chairs and mirrors)",
+   "never": "a face, a before-and-after, a styled head posing, products with a readable brand; a whole salon outside a draft",
+   "lead": [
+    "room",
+    "hands"
+   ],
+   "mix": [
+    "hands",
+    "detail",
+    "room"
+   ],
+   "search": [
+    "hair salon interior",
+    "hairdresser scissors",
+    "nail salon"
+   ]
+  },
+  "gym": {
+   "for": "a gym, a climbing or bouldering hall, a boxing club, a personal trainer (a yoga or pilates studio is wellness)",
+   "show": "the equipment close and the hall with nobody in it (stock-2026-12-gym): bouldering volumes over a crash mat, ropes on a lead wall, dumbbells, medicine balls, a hand lifting a dumbbell; in a draft an empty training hall or an empty boxing ring",
+   "never": "a body posing in a mirror, a face, a sweaty portrait, a brand on a plate, a bar or a wall; a whole hall outside a draft",
+   "lead": [
+    "room",
+    "hands"
+   ],
+   "mix": [
+    "detail",
+    "hands",
+    "room"
+   ],
+   "search": [
+    "climbing gym",
+    "gym interior",
+    "dumbbells"
+   ]
+  },
+  "clinic": {
+   "for": "a clinic, a dental practice, a physiotherapist, a doctor's practice",
+   "show": "a calm treatment room and its instruments (stock-2026-12-dental): a dental chair in daylight or a treatment couch (a draft), instruments on a tray or a cloth, picks in a steel tray, hands at work on a model, massage hands; no faces",
+   "never": "a patient's face or open mouth, a stethoscope still life, blood, a needle, an x-ray, another practice's sign; a whole treatment room outside a draft",
+   "lead": [
+    "room",
+    "hands"
+   ],
+   "mix": [
+    "room",
+    "hands",
+    "detail"
+   ],
+   "search": [
+    "dental clinic",
+    "dental instruments",
+    "treatment room"
+   ],
+   "day": true
+  },
+  "pizza": {
+   "for": "a pizzeria, a wood-fired kitchen or oven bakery (a restaurant with no oven at its heart shows its own room and dishes: no deal)",
+   "show": "the wood oven at work (stock-2026-12-wood-oven): the fire inside it, the cook from behind, flames over the oven floor, a pizza on the peel, dough in the hand, firewood stacked and burning",
+   "never": "a plated pizza standing for the client's menu (the menu is type; a draft may show the peel), a face as staff, another pizzeria's sign, boxes or name",
+   "lead": [
+    "oven"
+   ],
+   "mix": [
+    "oven",
+    "dough",
+    "hands",
+    "food",
+    "detail"
+   ],
+   "search": [
+    "wood fired pizza oven",
+    "pizza dough",
+    "pizza peel"
    ]
   }
  },
@@ -16956,7 +17057,8 @@
    "subject": "hands",
    "motif": "massage",
    "trades": [
-    "wellness"
+    "wellness",
+    "clinic"
    ],
    "orientation": "landscape",
    "ratio": 1.5,
@@ -16987,7 +17089,8 @@
      "file": "img/m86098294-1800.webp"
     }
    ],
-   "lqip": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAAAwBACdASoYABAAPu1iqU2ppaQiMAgBMB2JZACdABdkH3oBVQfLTsghtAAA/tOdn2+cFtIZXSFeyBB2DTb7xWOWNrcmIWqD975nKeOsI8X+F+xMIwQbM94IUK5Z2hSnX3uA/om+5eMDEsVk7Rybxmnf4zsenj44IJwqqGmTe0Db/IDsvzgHK6OnfNrbVSaVdVZkMOl7NNEkAAAA"
+   "lqip": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAAAwBACdASoYABAAPu1iqU2ppaQiMAgBMB2JZACdABdkH3oBVQfLTsghtAAA/tOdn2+cFtIZXSFeyBB2DTb7xWOWNrcmIWqD975nKeOsI8X+F+xMIwQbM94IUK5Z2hSnX3uA/om+5eMDEsVk7Rybxmnf4zsenj44IJwqqGmTe0Db/IDsvzgHK6OnfNrbVSaVdVZkMOl7NNEkAAAA",
+   "craft": "massage"
   },
   {
    "id": "m61737233",
@@ -18884,6 +18987,1747 @@
     }
    ],
    "lqip": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAABwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JYgCdMoMYAEj+PmgE96VcSUia2AD8VABQSxt1IuAPsOEOQXnSkBt88BGUUGCoaRyTOO5S0w0zcm6005lXIOVHU8LWZ7y3jW6sLx5NnJdmxW0rrLnm/S8SRcNU0ABpUS4D1hoOVHh9oAAA"
+  },
+  {
+   "id": "m116671231",
+   "source": "commons",
+   "alt": "Clipper running over a comb at the nape of a client's neck, seen from behind",
+   "subject": "hands",
+   "motif": "clipper over a comb",
+   "trades": [
+    "barber"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "charcoal",
+    "moss green",
+    "sage",
+    "grey"
+   ],
+   "calm": "none",
+   "quality": 8,
+   "by": "Mostafameraji",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Beauty_salons_06.jpg",
+   "width": 5000,
+   "height": 3333,
+   "set": "stock-2026-12-barber",
+   "lead": true,
+   "people": "hands",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m116671231-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m116671231-1800.webp"
+    },
+    {
+     "w": 2400,
+     "file": "img/m116671231-2400.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAAAwBACdASoYABAAPu1iqU2ppaQiMAgBMB2JZQC+SB06S+pXWpSH3qoW+YAA1v1c491Tz61V0Cg1olOtyACm69+RFPkbZds2z/xrncEHcJf6Kwb3EZAx2SW1ymuXmFVhlVKAjuhjbvh0p4/qM8WJjmgkEjHbu+L/RxEkerD9w429eFfCaEymKIjoZAuAAA=="
+  },
+  {
+   "id": "m116533686",
+   "source": "commons",
+   "alt": "Scissors cutting a section of dark hair held between two fingers",
+   "subject": "hands",
+   "motif": "scissors in a section",
+   "trades": [
+    "barber",
+    "salon"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "black",
+    "moss green",
+    "charcoal",
+    "grey"
+   ],
+   "calm": "none",
+   "quality": 8,
+   "by": "Mostafameraji",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Barbershop_In_Iran_-_Barber,_Hairdresser_12.jpg",
+   "width": 4000,
+   "height": 2667,
+   "set": "stock-2026-12-barber",
+   "people": "hands",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m116533686-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m116533686-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAABQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JQBYdg3Bd4bygbMqH75K5J68AAP6jTL5+YYwqKJXN1iuU1C5kNQrHPUY1+weoe+fMJnb6TqnnaUBouSjsUlQoNdVIeyyHL/tTkQL0GepfFDALdVc0f9R2g1z3W/cxXOkuLC88rAAAAA=="
+  },
+  {
+   "id": "m116670884",
+   "source": "commons",
+   "alt": "Steel comb and scissors at the side of a client's head",
+   "subject": "hands",
+   "motif": "comb and scissors at the side",
+   "trades": [
+    "barber",
+    "salon"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "black",
+    "moss green",
+    "dark green",
+    "charcoal"
+   ],
+   "calm": "bottom",
+   "quality": 7,
+   "by": "Mostafameraji",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Beauty_salons_in_iran_10.jpg",
+   "width": 4000,
+   "height": 2667,
+   "set": "stock-2026-12-barber",
+   "people": "hands",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m116670884-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m116670884-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAQBACdASoYABAAPu1iqU2ppaQiMAgBMB2JYwAAQd4eNvdZewkG37rSyAD+wYIRi3YVy3hDia8bpWI0cm2cF2w8v+K31FUfp2GQ8IU1N/J1QpC69iu+DWloFJ+TgKTA/f3jFDbNZ2iA34I98/AYfxI6v70Uzw4A"
+  },
+  {
+   "id": "m116670878",
+   "source": "commons",
+   "alt": "Comb and scissors lifting a section of hair, the client seen from behind",
+   "subject": "hands",
+   "motif": "cut from behind",
+   "trades": [
+    "barber",
+    "salon"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "dark",
+   "colours": [
+    "black",
+    "charcoal",
+    "moss green",
+    "grey"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Mostafameraji",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Beauty_salons_in_iran_05.jpg",
+   "width": 4000,
+   "height": 2667,
+   "set": "stock-2026-12-barber",
+   "people": "back",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m116670878-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m116670878-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAQBACdASoYABAAPu1kqk4ppaQiMAgBMB2JZQAAXF2WjGQa9BGd3m4+gAD+2QqkCd98m6XwlEgWcWy2aV1D/8geWfelXC0YIQqPCBR5ZMwvTktwtsVPBuGpUfJgn8ZYp/zxHKXJq9Z92eMPgYVNjwBAAAA="
+  },
+  {
+   "id": "m116670517",
+   "source": "commons",
+   "alt": "Long hair parted into sections with clips and combed out, seen from behind",
+   "subject": "hands",
+   "motif": "sectioned hair",
+   "trades": [
+    "barber",
+    "salon"
+   ],
+   "orientation": "portrait",
+   "ratio": 0.67,
+   "tone": "mid",
+   "colours": [
+    "sage",
+    "dark brown",
+    "grey",
+    "charcoal"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Mostafameraji",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Barbershop_In_Iran,_Mashhad_City,_Canon_Photography,_Wikipedia_Free_Photo_06.jpg",
+   "width": 3333,
+   "height": 5000,
+   "set": "stock-2026-12-barber",
+   "people": "back",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m116670517-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m116670517-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAADwAwCdASoQABgAPu1iqU2ppaOiMAgBMB2JQAAFsi86ibBRewX2t8yAAP6e40ViCJvCoEoHP1dbG8tW221RRTYK4wvZitlAk2+WYLdH0Mfw2Lv0uFlyA/sZWwTNOwdYH5ye1TOgv24a9dQO4LOqBlXCWobOkFlPsTPOM1Qxb8CztIDEHvgp84ZnEqzd1PgA"
+  },
+  {
+   "id": "m116671061",
+   "source": "commons",
+   "alt": "Two barbers working through clipped sections of a client's hair, seen from behind",
+   "subject": "hands",
+   "motif": "clipped sections",
+   "trades": [
+    "barber",
+    "salon"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "dark green",
+    "grey",
+    "charcoal",
+    "moss green"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Mostafameraji",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:A_beauty_salon_in_Iran,_Mashhad,_Free_Photo_Wikipedia,_Mostafa_Meraji_05.jpg",
+   "width": 4000,
+   "height": 2667,
+   "set": "stock-2026-12-barber",
+   "people": "back",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m116671061-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m116671061-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAAAQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JYwDCgBo8C2jKPoEB1QcVgAD+hRKLi2QZjuFUym6bbk2kbtyEGL3oWP1mOBLt+WJ8mW8jXgR40Cq+glTk5bGD7VNDCh62+G+sAMQAnmC72iqBnteA7TwiOnVcy52Cwh2zFcF2QMHj5GgprDs++jAXsEr1CoTQTDZSEAAA"
+  },
+  {
+   "id": "m116533190",
+   "source": "commons",
+   "alt": "Barber seen from behind running a clipper up the back of a client's head",
+   "subject": "hands",
+   "motif": "clipper up the back",
+   "trades": [
+    "barber"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "charcoal",
+    "sage",
+    "beige",
+    "moss green"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Mostafameraji",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Beauty_salon_in_iran,_Job_or_business_in_iran,_Iranian_Barbershop,_Mashhad_city,_free_Photo_10.jpg",
+   "width": 5000,
+   "height": 3333,
+   "set": "stock-2026-12-barber",
+   "people": "back",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m116533190-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m116533190-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAACQAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JQAAGyoy0gudFSxYAAP6OJS7ioalNk1xn2YVoyp30KtJgR6PqAXUC4GB/cPuXpPKCZ3fmycDk62tekuur/ZYEfMyU7y2hlu3v46bsxliX4QOOvl5+KZ6Zo5hoOelHIIbK4AAA"
+  },
+  {
+   "id": "m116671235",
+   "source": "commons",
+   "alt": "Scissors trimming a beard while a dryer works on the hair, the client turned away",
+   "subject": "hands",
+   "motif": "beard trim and dryer",
+   "trades": [
+    "barber"
+   ],
+   "orientation": "portrait",
+   "ratio": 0.67,
+   "tone": "mid",
+   "colours": [
+    "charcoal",
+    "grey",
+    "slate blue",
+    "moss green"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Mostafameraji",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Beauty_salons_08.jpg",
+   "width": 2667,
+   "height": 4000,
+   "set": "stock-2026-12-barber",
+   "people": "back",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m116671235-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m116671235-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAADQAwCdASoQABgAPu1iqU2ppaQiMAgBMB2JYwC7ABoQGRe6cpWjdgAAyHRM/5uWjZjTTCkZRaLzYdG7oZSNNE/WGpNdpRJ3Gqo8Dgsn2QgwjiK3jG4EmKYvILOvVFTQJQ2cETCm17p+FNk2Z0cCA+q7C172jqqQD/5Mk4AA"
+  },
+  {
+   "id": "m115202838",
+   "source": "commons",
+   "alt": "Barber chairs, tall mirrors and potted plants on a concrete floor",
+   "subject": "room",
+   "motif": "chairs and mirrors",
+   "trades": [
+    "barber"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.17,
+   "tone": "mid",
+   "colours": [
+    "black",
+    "moss green",
+    "charcoal",
+    "grey"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Mostafameraji",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Barbershop_in_iran_04.jpg",
+   "width": 5429,
+   "height": 4640,
+   "set": "stock-2026-12-barber",
+   "lead": true,
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m115202838-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m115202838-1800.webp"
+    },
+    {
+     "w": 2400,
+     "file": "img/m115202838-2400.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRswAAABXRUJQVlA4IMAAAABwBQCdASoYABUAPu1urlIppiQiqAgBMB2JZQDI2agxgAOpGv2Pl4SEDgczVl9AG8YT2o+AAP7vWQAiqfvkzFIecR3YFhePyLX8++phAVDFCQ0gothl3qyHVwEFD0g2tGc/gZRlG3zYGhOLwv7vaqqcB4fpqLjVYbtdv9CotZ6wTdcKmY578P+PG/6v4trhKQr8OrHUJlk8OU1TUK7XyyhUiAPlUBBdAlC1BzHGTb1ikH3VCCJfsNf2HcCD1F/CoAA="
+  },
+  {
+   "id": "m16234669",
+   "source": "commons",
+   "alt": "Four shaving brushes standing in a row on a white counter",
+   "subject": "detail",
+   "motif": "shaving brushes",
+   "trades": [
+    "barber"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.71,
+   "tone": "mid",
+   "colours": [
+    "light grey",
+    "grey",
+    "charcoal",
+    "sage"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Incuso",
+   "licence": "Public Domain Mark 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Shaving_brushes_comparison.jpg",
+   "width": 3312,
+   "height": 1936,
+   "set": "stock-2026-12-barber",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m16234669-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m16234669-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAADwAwCdASoYAA4APu1iqU2ppaQiMAgBMB2JYwAASmoPfo5Mch2Xa33IAP3boC/KlD5dG1DVtH1ktAezrkaS1TIvcHT1oSUpSNN+yZ1JoRtlKALJ3ezcT0R8wAUCS2FPOTNiWSgxbgftg81V+qyiwVIXwttYgHCfDqotefU+RkMyl7oGoH2AAAAA"
+  },
+  {
+   "id": "m152759009",
+   "source": "commons",
+   "alt": "Hair salon in daylight with leather chairs and mirrors along a wooden floor",
+   "subject": "room",
+   "motif": "salon floor",
+   "trades": [
+    "salon"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.33,
+   "tone": "mid",
+   "colours": [
+    "brown",
+    "dark brown",
+    "warm brown",
+    "grey"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Daderot",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Hair_salon_-_Arlington,_MA.jpg",
+   "width": 3024,
+   "height": 2268,
+   "set": "stock-2026-12-salon",
+   "lead": true,
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m152759009-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m152759009-1800.webp"
+    },
+    {
+     "w": 2400,
+     "file": "img/m152759009-2400.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAAAwBQCdASoYABIAPu1ur1IppiQiqAgBMB2JQBbcaqgF9i8KOmtXzfDWJbPoGCbJ5zCAiAD489m2mkQBVj0QfWKNxAC97pzCZInVZ7LJjlULFkps/c6/ZGDI4MFElAA4iAEjsf3S1Cm+Qohj9dphR3BQcklYGegdhdoFo5AzjVog82XxOVdAatby72Zv3WLuWj2Im77w9ZjE3y1BwSQJJh8RJMaPG0KgKuvsFMeVuaAQ7VVQpAIN/CAA"
+  },
+  {
+   "id": "m61905220",
+   "source": "commons",
+   "alt": "Hands painting a client's nails a deep red",
+   "subject": "hands",
+   "motif": "nail polish",
+   "trades": [
+    "salon"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "black",
+    "cream",
+    "beige",
+    "brown"
+   ],
+   "calm": "left",
+   "quality": 7,
+   "by": "Kris Atomic",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Getting_her_nails_painted_(Unsplash).jpg",
+   "width": 5616,
+   "height": 3744,
+   "set": "stock-2026-12-salon",
+   "people": "hands",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61905220-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61905220-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAACQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JagCdEfqgN/pu+e9Eca/9PiSlnQAA/u2e1dBS+Fu0PWC5hJfV+lVztC6f5akinh1QQPXNWEf+b6lRvOWwyUzEjxbc3c3/S6NFRV0MGmQqtykY67AMHFwqOVHROdO1DqD/3vQb4+7sWIUzvNkJJYzXV9A4iIcacn+aQEi7RgHvioHEHll29Svb3GAAAA=="
+  },
+  {
+   "id": "m61501320",
+   "source": "commons",
+   "alt": "Dark log sauna with slatted benches and light from a small window",
+   "subject": "room",
+   "motif": "log sauna",
+   "trades": [
+    "wellness"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.33,
+   "tone": "dark",
+   "colours": [
+    "black",
+    "dark brown",
+    "moss green",
+    "sage"
+   ],
+   "calm": "none",
+   "quality": 8,
+   "by": "Ypsilon from Finland",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Tamminiemi_sauna_interior.jpg",
+   "width": 4608,
+   "height": 3456,
+   "set": "stock-2026-12-sauna",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61501320-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61501320-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAACQBACdASoYABIAPu1ur1KppiQiqAgBMB2JZQDBzA36UiMHAPizK9thDfm9xwAA/gpksk91isJ3EMm/aIbnPZ38WpYo+KCsVIA5RYqAicZ471h5HlZ0viyyBrfv1R+jxF2TL84UFIQ4WuXYOPPBvsk+RhUSbhD8PbL4lgDL6AXmgAAA",
+   "craft": "sauna",
+   "moodOnly": true
+  },
+  {
+   "id": "m169646709",
+   "source": "commons",
+   "alt": "Wooden headrest on a folded linen towel on a sauna bench",
+   "subject": "detail",
+   "motif": "headrest on the bench",
+   "trades": [
+    "wellness"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "gold",
+    "brown",
+    "warm brown",
+    "copper"
+   ],
+   "calm": "none",
+   "quality": 8,
+   "by": "MKFI",
+   "licence": "Public Domain Mark 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Sauna_headrest.JPG",
+   "width": 6000,
+   "height": 4000,
+   "set": "stock-2026-12-sauna",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m169646709-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m169646709-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAwBACdASoYABAAPu1iqU2ppaQiMAgBMB2JaACxG1ABx7Qk1w61Qbf4hJgA/ioz29g+eXH7fA5Tp16uApZ2uG/W5EzgT/WVPsOJc4kvBXV4ZxNn9itMHX1kOVDYCRRPf+QAAA==",
+   "craft": "sauna"
+  },
+  {
+   "id": "m197751618",
+   "source": "commons",
+   "alt": "Pale wooden sauna with tiered benches and a steel bucket",
+   "subject": "room",
+   "motif": "benches and bucket",
+   "trades": [
+    "wellness"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.33,
+   "tone": "mid",
+   "colours": [
+    "dark brown",
+    "tan",
+    "warm brown",
+    "moss green"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Salgo60",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Ut%C3%B6_Gula_villan_sauna_20260814_03.jpg",
+   "width": 4032,
+   "height": 3024,
+   "set": "stock-2026-12-sauna",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m197751618-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m197751618-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAABwBACdASoYABIAPu1urlIppiQiqAgBMB2JQBXDgeBf9xXVWrFIo55p7yLIwAD+Ta6hDMx7Y3n3W0V1FjDlCaHiqhfImLzNOPOjF6bvdaA62MWFyIVar0bX14ALgnwRuAVQuFC+Mg/2CxC5jIngtobLQLU4FHCAYArXrAcJAKndgNtvkN+IhG/eNGOHznAlMbGsAA==",
+   "craft": "sauna",
+   "moodOnly": true
+  },
+  {
+   "id": "m60548536",
+   "source": "commons",
+   "alt": "Sauna bench beside a stove filled with stones",
+   "subject": "detail",
+   "motif": "bench and stove",
+   "trades": [
+    "wellness"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "dark brown",
+    "copper",
+    "warm brown",
+    "brown"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "W.carter",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Fj%C3%A4llastugan_sauna_with_heater.jpg",
+   "width": 5472,
+   "height": 3648,
+   "set": "stock-2026-12-sauna",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m60548536-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m60548536-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAADwAwCdASoYABAAPu1iqk4ppaQiMAgBMB2JagCdABVRZh+2s0xS0zKAAP6g1lxIbkq/jfIWCg8NuljGhhZfwEuuNza6+g13fqdd1Jet40ybQeKVSwJ3kkpNaXrzPRTrZF1d2dWX8+N9dBi1/IGknWT4NRwcoUzOEAA=",
+   "craft": "sauna",
+   "moodOnly": true
+  },
+  {
+   "id": "m87201230",
+   "source": "commons",
+   "alt": "Open wooden sauna door with a bucket and ladle on the tiles",
+   "subject": "detail",
+   "motif": "open sauna door",
+   "trades": [
+    "wellness"
+   ],
+   "orientation": "portrait",
+   "ratio": 0.63,
+   "tone": "mid",
+   "colours": [
+    "dark brown",
+    "warm brown",
+    "copper",
+    "gold"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Valentin R. from France",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Le_vrai_sauna_des_bains_municipaux_(49548940813).jpg",
+   "width": 3021,
+   "height": 4833,
+   "set": "stock-2026-12-sauna",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m87201230-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m87201230-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAACQBACdASoPABgAPu1kqU2ppaQiMAgBMB2JbACdMoADYJD72sLS+mkvp0p090AAzFQcOHP1D2aqHQjQTBYC2Nhmza8tZ45lDfcMOb/nXaRqu2iivGaJrD39uhuRfnebcahmUH/hXb8DbtD2REWigrXa1+jbCWI+XVhf+pYAAAA=",
+   "craft": "sauna"
+  },
+  {
+   "id": "m149899110",
+   "source": "commons",
+   "alt": "Sauna stones glowing red inside the stove",
+   "subject": "detail",
+   "motif": "glowing stones",
+   "trades": [
+    "wellness"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.33,
+   "tone": "dark",
+   "colours": [
+    "black",
+    "dark brown",
+    "rust"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Omegaosiris",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Heat_Storage_Sauna_Stove.jpg",
+   "width": 3843,
+   "height": 2882,
+   "set": "stock-2026-12-sauna",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m149899110-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m149899110-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAABQBACdASoYABIAPu1mq0+ppSOiMBgIATAdiWwAAC51X2hMNV8Lbir6W12gAP70I3xSx0QD40jdcI+wgagC6D9TPkJwV3Jxfp2xcv2oha4t++B8T40keP8MF8JSTxnAYuAsBInYTo1vyICV66kcTqs6BN1+gAAA",
+   "craft": "sauna"
+  },
+  {
+   "id": "m62078989",
+   "source": "commons",
+   "alt": "White towel hanging on a rail against dark stone tiles",
+   "subject": "detail",
+   "motif": "towel on dark tiles",
+   "trades": [
+    "wellness"
+   ],
+   "orientation": "portrait",
+   "ratio": 0.62,
+   "tone": "dark",
+   "colours": [
+    "black",
+    "dark brown",
+    "charcoal"
+   ],
+   "calm": "left",
+   "quality": 7,
+   "by": "David Cohen",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:White_towel_in_tiled_bathroom_(Unsplash).jpg",
+   "width": 2604,
+   "height": 4183,
+   "set": "stock-2026-12-sauna",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m62078989-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m62078989-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAABwAwCdASoPABgAPu1kqk2ppaQiMAgBMB2JZwDE2CHfYkYPiLAA/vDGFHd2RJMuHgRsuc199KCBR06J4hRscN/5mAA=",
+   "craft": "sauna"
+  },
+  {
+   "id": "m61759627",
+   "source": "commons",
+   "alt": "Wooden bucket, brushes and a scoop on a slatted bench in a bath house",
+   "subject": "detail",
+   "motif": "wooden bucket and brushes",
+   "trades": [
+    "wellness"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "black",
+    "slate blue",
+    "sage",
+    "dark brown"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Jennifer Burk",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Sturbridge_dishes_(Unsplash).jpg",
+   "width": 3680,
+   "height": 2456,
+   "set": "stock-2026-12-sauna",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61759627-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61759627-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAACwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JYwC/OdwLf/S+PkWlrBr48ICE4HQAAP6jOH8mX6cZl7eD+onDCf9RRFzAjEPJzL7t0A2szmW6wUyypiiF3aowBng0fyoe4up4HDoQObKnpHL5xx2ytCHlq5dTen/0V1v5frjXWhvykxol0Tf0DOpE4XjU6NlS2+uGXVR7y1pBw1h37wvfCzfL+tWpDJrusMAAAA==",
+   "craft": "sauna"
+  },
+  {
+   "id": "m133494813",
+   "source": "commons",
+   "alt": "Empty training hall with yellow and blue mats and wall bars",
+   "subject": "room",
+   "motif": "empty hall with mats",
+   "trades": [
+    "gym"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "light",
+   "colours": [
+    "orange",
+    "slate blue",
+    "sky blue",
+    "gold"
+   ],
+   "calm": "bottom",
+   "quality": 7,
+   "by": "Sergej Majboroda via Poly Haven",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:07_Wrestling_gym_(Poly_Haven).jpg",
+   "width": 5568,
+   "height": 3712,
+   "set": "stock-2026-12-gym",
+   "lead": true,
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m133494813-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m133494813-1800.webp"
+    },
+    {
+     "w": 2400,
+     "file": "img/m133494813-2400.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAACwAwCdASoYABAALrV2u12jqampiYC0S2AE6ZQdwAC1Dkmgca/2KAD905AS3BLX6PLpr6nBYOd/jvn5BZ3SYY7Wc83b9bP+V0dK1hUEvkk8XA49uZc7N+y05DqGelNVH+k9FgEkslcXLM7GRvjFrKzO/HjE9Up14AA="
+  },
+  {
+   "id": "m62290561",
+   "source": "commons",
+   "alt": "Two iron dumbbells on a concrete floor",
+   "subject": "detail",
+   "motif": "pair of dumbbells",
+   "trades": [
+    "gym"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.49,
+   "tone": "light",
+   "colours": [
+    "light grey",
+    "sage",
+    "slate blue",
+    "dusty pink"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Cyril Saulnier",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Pair_of_8kg_dumbbells_(Unsplash).jpg",
+   "width": 2439,
+   "height": 1632,
+   "set": "stock-2026-12-gym",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m62290561-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m62290561-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAwBACdASoYABAAPu1krU6ppaSiMAgBMB2JQAALSQB/0aw3BWcAEvYM9AAA/udjwz8E9vCV4F6fLeRNgYG+6bRZqV3hRb2dHBpe9EUPUvd8Ozp9NDFWFtG3kdQKlAZrS68dIemUZ1uuqchtpQL0QpiuXD7Y7AwAAAA="
+  },
+  {
+   "id": "m50483573",
+   "source": "commons",
+   "alt": "Medicine balls of seven and nine kilos on a rack",
+   "subject": "detail",
+   "motif": "medicine balls",
+   "trades": [
+    "gym"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "black",
+    "sage",
+    "light grey",
+    "charcoal"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "nikkiUR",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Medicine_balls-1038438.jpg",
+   "width": 3789,
+   "height": 2526,
+   "set": "stock-2026-12-gym",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m50483573-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m50483573-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAAAQBQCdASoYABAAPu1iqU2ppaOiMAgBMB2JZQDE3rALRUcuezoP0A1UI27OM35m6MxAAP7giNukCyW1IrriiPCqnrHWhUTIoNSsUD/xMZPN7LQvyyFfWiVb4W0fV91Q4/Reoz/C5zyhEkQk0+NcN8ADQnsitzyOP97qkFYpoKXy7/0D/npoXeHIDpm/eDctW5+S/bO6z+Cj5lP/DZf32WuK0gbU7O2jAAA="
+  },
+  {
+   "id": "m194891748",
+   "source": "commons",
+   "alt": "Hand lifting a dumbbell from a rack",
+   "subject": "hands",
+   "motif": "dumbbell from the rack",
+   "trades": [
+    "gym"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "dark",
+   "colours": [
+    "black",
+    "charcoal",
+    "warm brown",
+    "beige"
+   ],
+   "calm": "left",
+   "quality": 7,
+   "by": "U.S. Air Force photo by Airman 1st Class Paden Henry",
+   "licence": "Public Domain Mark 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Two_Miles_Ahead_of_the_Curve-_86_MXSO_Airman_embraces_new_fitness_standards_(9782534).jpg",
+   "width": 4327,
+   "height": 2885,
+   "set": "stock-2026-12-gym",
+   "people": "hands",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m194891748-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m194891748-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAAAQBACdASoYABAAPu1iqU2ppaQiMAgBMB2JZAAAXwVneLmfm3CmfVGiQAD+7Jn8guoE7rmHw4uqdnkp7a2shDZVjCJL7mODHMMU6Rc/avOIdG0c4E8ZPZDsokfa4/hUHRAnkQwHkbNUfj2dnK3Ei6EXVk1gGk4CCd3PhIbXi/qKlKRaiXKB/hM70ETHN1SM4y/6yxro/2pbC+PCMY6UWXYCihL6+QkAAAA="
+  },
+  {
+   "id": "m62051209",
+   "source": "commons",
+   "alt": "Dental chair and lamp in a bright white treatment room",
+   "subject": "room",
+   "motif": "dental chair",
+   "trades": [
+    "clinic"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "light",
+   "colours": [
+    "off-white",
+    "light grey",
+    "grey",
+    "white"
+   ],
+   "calm": "none",
+   "quality": 8,
+   "by": "Daniel Frank",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Dentist_(Unsplash).jpg",
+   "width": 3888,
+   "height": 2592,
+   "set": "stock-2026-12-dental",
+   "lead": true,
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m62051209-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m62051209-1800.webp"
+    },
+    {
+     "w": 2400,
+     "file": "img/m62051209-2400.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAABQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZwC/OCHc819R7g+z2oZBplPYAP7nFCHoZromGiuZYCzNqy2VrnjZzmui+Q1wMz+t+5HeJn7Gt6qhoDeMHJxngulFvhiLNjS/0bOEFTSz285tgSfmfEpW1YmBGGse4ifGDckP4AA=",
+   "craft": "dental"
+  },
+  {
+   "id": "m62130887",
+   "source": "commons",
+   "alt": "Dental instruments on a white tray beside a window",
+   "subject": "detail",
+   "motif": "instrument tray by the window",
+   "trades": [
+    "clinic"
+   ],
+   "orientation": "portrait",
+   "ratio": 0.75,
+   "tone": "mid",
+   "colours": [
+    "dark brown",
+    "moss green",
+    "light grey",
+    "grey"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Jon Tyson",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Dentist_tools_and_window_(Unsplash).jpg",
+   "width": 3024,
+   "height": 4032,
+   "set": "stock-2026-12-dental",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m62130887-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m62130887-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAAAwBQCdASoSABgAPu1qrlCppaQiqAqpMB2JZQCdAAzqjS156sLCUCI4Xg70aX59pYIIAADN/MACZrWBCSEnC55pQuuQhWGEP17Rae+0ldMIsvMEB0az3stFjbvn10WJYnbsYyaw5wf0axDJaiVdnWCET/E0OQMGIrDsb9hC4/oF7BDAflc8v5oDQiLN9B8xuZhRt+dUHSJvphogAAA=",
+   "craft": "dental"
+  },
+  {
+   "id": "m62359936",
+   "source": "commons",
+   "alt": "Hands pointing a probe at a model of teeth with an implant",
+   "subject": "hands",
+   "motif": "implant model",
+   "trades": [
+    "clinic"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "light",
+   "colours": [
+    "tan",
+    "white",
+    "off-white"
+   ],
+   "calm": "top",
+   "quality": 7,
+   "by": "Peter Kasprzyk",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Dental_implants_(Unsplash).jpg",
+   "width": 3750,
+   "height": 2499,
+   "set": "stock-2026-12-dental",
+   "people": "hands",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m62359936-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m62359936-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADwAwCdASoYABAAPu1iqU2ppaQiMAgBMB2JQBadBDz9/vP93dkFI9RIAP7tQpYxL1iG5K3lQQbDFkugJ4e1CncgLa6/vuXwe9Uqe84QsRa+Mlxy9PD+bygy8CIAjgrCkdQNLU2vSwAAAA==",
+   "craft": "dental"
+  },
+  {
+   "id": "m90162760",
+   "source": "commons",
+   "alt": "Dental instruments laid out on a blue cloth",
+   "subject": "detail",
+   "motif": "instruments on cloth",
+   "trades": [
+    "clinic"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "grey",
+    "charcoal",
+    "moss green",
+    "slate blue"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Navy Medicine from Washington, DC, USA",
+   "licence": "Public Domain Mark 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:200501-N-LW757-4054_(49891138472).jpg",
+   "width": 3244,
+   "height": 2159,
+   "set": "stock-2026-12-dental",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m90162760-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m90162760-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAQBACdASoYABAAPu1kqk4ppaQiMAgBMB2JZQDG9q/w2TVOnO0xVvoxAAD+IZQ7wmJac6YEmUgSyOneE97jmQdHVNP+C2SjMsk+Wv5hOF0sPmzAxQz7NS6gwccw8f6RDTfNHG+KKUHQwcRXIcpaiIEoCxTY0mclRAAAAA==",
+   "craft": "dental"
+  },
+  {
+   "id": "m26442826",
+   "source": "commons",
+   "alt": "Row of dental picks in a steel tray on a blue cloth",
+   "subject": "detail",
+   "motif": "picks in the tray",
+   "trades": [
+    "clinic"
+   ],
+   "orientation": "portrait",
+   "ratio": 0.67,
+   "tone": "mid",
+   "colours": [
+    "moss green",
+    "charcoal",
+    "grey",
+    "sky blue"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "U.S. Air Force photo by Senior Airman Anthony Sanchelli",
+   "licence": "Public Domain Mark 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Dental_picks.JPG",
+   "width": 2832,
+   "height": 4256,
+   "set": "stock-2026-12-dental",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m26442826-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m26442826-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAADwAwCdASoQABgAPu1iqU2ppaOiMAgBMB2JagCdACIIlv/SjX/cgx0AAP5zRtzd7DLSqQ/OPW6kB4T8HU4hkdrq/UvL+W1uZKIWVfEY82LJWIt14I1OqI7ncMA1YpqQEbJYKZMyiR5q2g1OX7UgBseiQXEd596L7tOHAosoOd2YeyyxYSPDrm8bp62nI58rBhoBozGPJiQ0XMHY5evO4cURNNAAAA==",
+   "craft": "dental"
+  },
+  {
+   "id": "m62311875",
+   "source": "commons",
+   "alt": "Wood-fired oven with a fire burning inside, the cook working behind it",
+   "subject": "oven",
+   "motif": "wood oven with fire",
+   "trades": [
+    "pizza"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "dark brown",
+    "dusty pink",
+    "white",
+    "burgundy"
+   ],
+   "calm": "none",
+   "quality": 8,
+   "by": "Cathal Mac an Bheatha",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Cathal_Mac_an_Bheatha_2017-03-15_(Unsplash).jpg",
+   "width": 3165,
+   "height": 2110,
+   "set": "stock-2026-12-wood-oven",
+   "lead": true,
+   "people": "back",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m62311875-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m62311875-1800.webp"
+    },
+    {
+     "w": 2400,
+     "file": "img/m62311875-2400.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAABwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JaACsABxMvofBugqO0+3+tykVAAD+79cZGkOqManW+uElaihGrN7svEEVQjYkFiHGvk9Lmcco/lesIi7D3724P9kqFytFThgrCobLvW2SZk7MIxLU+waHU17hcQv4scdGkHskvymaz9WXA8dF/oT8ODyhEmhKGvNICe0IwSS6wgOpSUoUly+zGwUks90Arv9vWmscyWWHb4oJ0B4AAA=="
+  },
+  {
+   "id": "m61660665",
+   "source": "commons",
+   "alt": "Pizza with rocket, olives and peppers on a wooden peel",
+   "subject": "food",
+   "motif": "pizza on a peel",
+   "trades": [
+    "pizza"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "olive",
+    "brown",
+    "sky blue",
+    "tan"
+   ],
+   "calm": "none",
+   "quality": 8,
+   "by": "David Nuescheler",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:A_well_garnished_pizza_(Unsplash).jpg",
+   "width": 4928,
+   "height": 3280,
+   "set": "stock-2026-12-wood-oven",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61660665-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61660665-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAACQBACdASoYABAAPu1kqU2ppaQiMAgBMB2JZgCdACLJ1FVOf3FFFD3uuMYxqwAAyUYFWneas+vHNc3HWfBdRwgRxOjJpnIGI/Utm/g6ym0G5LnHwz4XPx4mQGHFArqOcWuoQXzseqmGNViQ/hXZWedBC4fl8UHywOpDaSzUHMZ5jkshWqeiRrOmTv8uL9jQxnzc2QBCHcH4tqh8mtJuA0lFaIgAAA=="
+  },
+  {
+   "id": "m62096179",
+   "source": "commons",
+   "alt": "Flames and glowing embers across the floor of an oven",
+   "subject": "oven",
+   "motif": "flames in the oven",
+   "trades": [
+    "pizza"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "dark",
+   "colours": [
+    "black",
+    "dark brown",
+    "burgundy",
+    "yellow"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "raquel raclette raquelraclette",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Raquel_raclette_2017-05-22_(Unsplash_MYjFOiVWWT8).jpg",
+   "width": 4896,
+   "height": 3264,
+   "set": "stock-2026-12-wood-oven",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m62096179-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m62096179-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAACQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JbACdMoAltwvW3IdFpqZqJvEz4KgA9p4OLChVwnTi5ks20nIGvzkNWaZJZOHhrnNRanqzjVqitXDgaKFxanVoj9fK3E8fG3nMGBrgqRFERiNWjbIjuR2pbxYEZhvCV2E9rOm5NHufofejwGcCnXY0liMPz/qFSeQM7iOE4jSdlqYdM3KtCQ++VB2MqKfmAAA="
+  },
+  {
+   "id": "m61667266",
+   "source": "commons",
+   "alt": "Hand crumbling dough over a glass bowl on a dark table",
+   "subject": "dough",
+   "motif": "dough in the hand",
+   "trades": [
+    "pizza",
+    "bakery"
+   ],
+   "orientation": "portrait",
+   "ratio": 0.67,
+   "tone": "dark",
+   "colours": [
+    "black",
+    "charcoal"
+   ],
+   "calm": "top",
+   "quality": 7,
+   "by": "Gaelle Marcel",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Making_Bread_(Unsplash).jpg",
+   "width": 3850,
+   "height": 5767,
+   "set": "stock-2026-12-wood-oven",
+   "people": "hands",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61667266-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61667266-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADwAwCdASoQABgAPu1kq04ppaQiMAgBMB2JZQDA3GlfgjxRxAaF70cEAP792qohl8U5MmC8XqfCl7K4/2TH20fLsUDXCcCkN3qz3xfYuhOn+dDVnKIx+i9v+IazdDcX6boOeqtS1Eda7XQAAAA="
+  },
+  {
+   "id": "m147421284",
+   "source": "commons",
+   "alt": "Tiled dome oven with pizzas baking inside on an evening terrace",
+   "subject": "oven",
+   "motif": "tiled oven at night",
+   "trades": [
+    "pizza"
+   ],
+   "orientation": "portrait",
+   "ratio": 0.75,
+   "tone": "dark",
+   "colours": [
+    "black",
+    "charcoal",
+    "grey",
+    "moss green"
+   ],
+   "calm": "top",
+   "quality": 7,
+   "by": "Carolineliebes",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Pizza_Oven.jpg",
+   "width": 3024,
+   "height": 4032,
+   "set": "stock-2026-12-wood-oven",
+   "night": true,
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m147421284-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m147421284-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADwBACdASoSABgAPuFUpU2opCOiN/qoARAcCWUAxkAhu+tIeqlMBMCm1bQaDgA8GIAA/vVrju14NNBBF07DMuRRrat7vbyH2oZKhKHLaQWj+8dhMyw1OmBl4z/UctGoGxEde7pjs9fzhmrUjv5f2H6XmKAAAA=="
+  },
+  {
+   "id": "m61726441",
+   "source": "commons",
+   "alt": "Split firewood stacked in a neat wall",
+   "subject": "detail",
+   "motif": "stacked firewood",
+   "trades": [
+    "pizza"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.33,
+   "tone": "mid",
+   "colours": [
+    "black",
+    "grey",
+    "tan",
+    "brown"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Patrick Tomasso",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Log_pile_(Unsplash).jpg",
+   "width": 4592,
+   "height": 3448,
+   "set": "stock-2026-12-wood-oven",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61726441-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61726441-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRuoAAABXRUJQVlA4IN4AAACwBQCdASoYABIAPu1sqlEppaOiqAqpMB2JZQC7BaucYGkyZqCny8a9E8h4fgqq0mpNCaQJboAA/tz1nm1nWRTPl8+/W1wlPZrUVQH9ld1pCMiOrbfawdQRlfJzX34etwVmyr6CIYjhtbC7Z+wUKx441Qc+fgrWxu8Yj+HrnIVPuALtL2MaI2IdFF/x6fz6GgPXdnBBzsnOkXSQQjb60hUGFAE43fkGgMUlpfVNPcu7EPYqcK3ySVDThWi18S1xgOXXW/BQiIoG+sizm9eE1LWo4e6sKTjPHXsO0NY4AAA="
+  },
+  {
+   "id": "m62098431",
+   "source": "commons",
+   "alt": "Flames rising from logs in a dark hearth",
+   "subject": "detail",
+   "motif": "fire on the logs",
+   "trades": [
+    "pizza"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "dark",
+   "colours": [
+    "black",
+    "brown",
+    "dusty pink"
+   ],
+   "calm": "right",
+   "quality": 7,
+   "by": "Josh Howard",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Bonfire_flames_(Unsplash).jpg",
+   "width": 6016,
+   "height": 4016,
+   "set": "stock-2026-12-wood-oven",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m62098431-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m62098431-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZgC06BjL0D8REuYrDef0AAD+9DLbO/adkExVfmcbwpmTSNqvZeeWPtFXTPK64m0dbQyOW/tUTkD8My2M3ae2lDbho8fq/59ij5i2xHLHu5wbAAA="
+  },
+  {
+   "id": "m62188362",
+   "source": "commons",
+   "alt": "Split birch logs stacked beside a stone hearth",
+   "subject": "detail",
+   "motif": "firewood by the hearth",
+   "trades": [
+    "pizza"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "grey",
+    "charcoal",
+    "brown",
+    "beige"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "andre govia andregovia1",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Winter_Warmer_(Unsplash).jpg",
+   "width": 5420,
+   "height": 3613,
+   "set": "stock-2026-12-wood-oven",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m62188362-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m62188362-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAADwAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JYwCdAA8lvr19HtklQo5gAP6Bi8P+0HvjeQdDecaQjqQPKSDhOzm/TrwtaO7cMw6LETkXy4ssE9+zE/Hcah4sg2meoZLWv36H0ozdZwWPL/brOz8cIvvXfLdSd0RQkcYtvccjQpZHdsz3AaxP3Luf/zDoD/4AAAA="
+  },
+  {
+   "id": "m167711167a",
+   "source": "commons",
+   "alt": "Grey bouldering wall set with yellow, red and black volumes above a blue crash mat",
+   "subject": "detail",
+   "motif": "bouldering volumes over the mat",
+   "trades": [
+    "gym"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "moss green",
+    "charcoal",
+    "slate blue",
+    "grey"
+   ],
+   "calm": "none",
+   "quality": 8,
+   "by": "Dimitrios Savva and Jarod Guest via Poly Haven",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Climbing_gym_%E2%80%93_Panorama_(Greg_Zaal_and_Jarod_Guest_via_Poly_Haven).jpg",
+   "width": 2400,
+   "height": 1600,
+   "set": "stock-2026-12-gym",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m167711167a-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m167711167a-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAADwAwCdASoYABAAPu1iqU2ppaQiMAgBMB2JYgCdABe7pIzP9HbPMpvYAM38c6JmRdBd2qVRik7YemuIRNY5g2yNzYYGAYdE0Wd1rxhJBnnqqCcpjhrDFjBRlnR0cRZYVi2Tca185DwdtWzght55moUajm+KPax9Rqsea6z/aCJAxdMQR2tIcAAA"
+  },
+  {
+   "id": "m167711167b",
+   "source": "commons",
+   "alt": "Ropes hanging from quickdraws on a grey lead wall set with red and pink holds",
+   "subject": "detail",
+   "motif": "ropes on the lead wall",
+   "trades": [
+    "gym"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "moss green",
+    "charcoal",
+    "grey",
+    "olive"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Dimitrios Savva and Jarod Guest via Poly Haven",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Climbing_gym_%E2%80%93_Panorama_(Greg_Zaal_and_Jarod_Guest_via_Poly_Haven).jpg",
+   "width": 2400,
+   "height": 1600,
+   "set": "stock-2026-12-gym",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m167711167b-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m167711167b-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAACQAwCdASoYABAAPu1kq04ppaQiMAgBMB2JZQCdABoOX46OfUsAAPZegpfhS8Wu4+MMl74O9h8RnncTGFgBty1X+FeDY+d2XX0oQqnPwP4zCuAA"
+  },
+  {
+   "id": "m167711167c",
+   "source": "commons",
+   "alt": "Corner of a climbing wall with holds and hanging ropes beside a raised platform",
+   "subject": "detail",
+   "motif": "wall corner and ropes",
+   "trades": [
+    "gym"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "moss green",
+    "grey",
+    "charcoal",
+    "olive"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Dimitrios Savva and Jarod Guest via Poly Haven",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Climbing_gym_%E2%80%93_Panorama_(Greg_Zaal_and_Jarod_Guest_via_Poly_Haven).jpg",
+   "width": 2400,
+   "height": 1600,
+   "set": "stock-2026-12-gym",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m167711167c-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m167711167c-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAACQAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JZwAAKmE6hvK9yzrAAP0hknJe3yr65H+IkrvomMsHCp4E1O6/DUp35OAYf/Ry8mDrLUhbsnrc4yPNN+kPTmVrlSKUvFEWsXKAMKmyAAA="
+  },
+  {
+   "id": "m133831356a",
+   "source": "commons",
+   "alt": "Empty boxing ring with blue ropes on a red floor, a heavy bag and skipping ropes on the wall",
+   "subject": "room",
+   "motif": "empty boxing ring",
+   "trades": [
+    "gym"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "charcoal",
+    "warm brown",
+    "grey",
+    "copper"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Sergej Majboroda via Poly Haven",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Basement_boxing_ring_-_Panorama_(Poly_Haven).jpg",
+   "width": 1800,
+   "height": 1200,
+   "set": "stock-2026-12-gym",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m133831356a-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m133831356a-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAQBACdASoYABAAPu1iqU2ppaQiMAgBMB2JZgCdMoAC2EJxpelSgpYsAADxPbYOB7sDnQNKJ3uuq+jGWahtIuua5I0YgtJASuJ87dl2aujFLyTNIbsm0uBpxMgHcM7zlsZQI6koM4corZyW8dvFAiS54IYKmACp4AA="
+  },
+  {
+   "id": "m133835034a",
+   "source": "commons",
+   "alt": "Corner of a yoga room with exercise balls on a slatted wall, plants and a parquet floor",
+   "subject": "room",
+   "motif": "yoga room corner",
+   "trades": [
+    "wellness"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "grey",
+    "charcoal",
+    "olive",
+    "sage"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Sergej Majboroda via Poly Haven",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Yoga_room_-_Panorama_(Sergej_Majboroda_via_Poly_Haven).jpg",
+   "width": 1800,
+   "height": 1200,
+   "set": "stock-2026-12-yoga",
+   "lead": true,
+   "craft": "yoga",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m133835034a-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m133835034a-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAADQAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JQBWABDz9RJMNsN3KztwA/rBvR8tls14fEGIJs0bbmYjkzLVFL70dO1dQ7gLF3GYgMmzlbYEhre3wpsAruyuZM8RYnk8gxKCgUhBMfcTIdA0BhkS90TxsOx0JE8e+ExG4AAAA"
+  },
+  {
+   "id": "m150002607a",
+   "source": "commons",
+   "alt": "Treatment room with a padded couch, a steel trolley and a basin under white cabinets",
+   "subject": "room",
+   "motif": "treatment room",
+   "trades": [
+    "clinic"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "olive",
+    "grey",
+    "moss green",
+    "sage"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Oliksiy Yakovlyev via Poly Haven",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Hospital_room_%E2%80%93_Panorama_(Oliksiy_Yakovlyev_via_Poly_Haven).jpg",
+   "width": 1800,
+   "height": 1200,
+   "set": "stock-2026-12-clinic-room",
+   "craft": "massage",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m150002607a-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m150002607a-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAADwAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JZQDCgBbY8ZF2+0c/22mWAPxZi7QvIknva1d/TgdNSJRoB7gmfoOtobO/KNt3m5lrexKrJrrUWHc5naLoczhuLZwzmpuWQ2AAAA==",
+   "lead": true
   }
  ]
 }
