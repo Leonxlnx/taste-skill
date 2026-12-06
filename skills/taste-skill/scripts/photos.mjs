@@ -291,10 +291,10 @@ const SECTIONS = [
   // a barbershop or salon, a spa, a gym, a clinic (stock-2026-12, 6 Dec): the work close, the room only in a draft
   [/\bnails?\b|manicur|pedicur/, ['hands', 'detail'], /nail/i],
   [/\bcuts?\b|fades?\b|trim|shav|beard|razor|clipper|groom|barber|\bhair|salon/, ['hands', 'detail'], /hair|beard|clipper|scissors|comb/i],
-  [/sauna|steam|\bpools?\b|bath ?house|plunge|soak|towels?|\bspa\b|thermal|hammam/, ['room', 'detail', 'texture']],
+  [/sauna|steam|\bpools?\b|bath ?house|plunge|soak|towels?|\bspa\b|thermal|hammam/, ['room', 'detail', 'texture'], /sauna|towel|bench|stove|stone|bucket|tile|bath/i],
   [/climb|boulder|\bholds?\b|\brope/, ['room', 'detail', 'hands'], /climb|hold|wall|rope|boulder/i],
   [/\bgym\b|train|weights?|lift|equipment/, ['room', 'detail', 'hands'], /dumbbell|medicine|weight|training hall/i],
-  [/treat|massage|dental|dentist|teeth|clinic|physio|therap|surgery|check-?up/, ['room', 'hands', 'detail']],
+  [/treat|massage|dental|dentist|teeth|clinic|physio|therap|surgery|check-?up|instrument/, ['room', 'hands', 'detail']],
   [/workshop|forge|smith|bench|craft|tools?|materials?|loom|weav|letterpress|joiner|carpent/, ['hands', 'detail']],
   [/bouquet|arrang|stems?|wrap|bucket|buds?|bloom/, ['hands', 'plant']],
   [/roast|bean|green|origin|sourc|bags?$|retail|subscri|wholesale|^shop$/, ['roast']],
@@ -845,7 +845,7 @@ function list() {
       const ps = lib.photos.filter((p) => p.trades.includes(id) && dealable(p, T));
       const details = ps.filter((p) => isDetailIn(p, id)).length, land = ps.filter((p) => LAND_SUBJECTS.has(p.subject)).length;
       const subj = {}; for (const p of ps) subj[p.subject] = (subj[p.subject] || 0) + 1;
-      console.log(`  ${id.padEnd(9)} ${String(ps.length).padStart(3)} (${details} detail frames dealt by default, ${land} land with --own-land, ${ps.filter((p) => leadable(p, T)).length} can lead with --draft-lead)  ${T.for}${T.shopOnly ? ' [--shop only]' : ''}${id === 'workshop' ? ' [one craft: name it in --trade, e.g. blacksmith, weaving, letterpress]' : ''}\n            ${Object.entries(subj).map(([k, v]) => `${k} ${v}`).join(', ')}${id === 'workshop' ? '; by craft: ' + CRAFTS.map(([c]) => `${c} ${ps.filter((p) => p.craft === c && isDetailIn(p, id)).length}`).join(', ') : ''}${details <= 3 ? '  [thin: a page gets at most ' + details + ', the rest is for photographs of the client]' : ''}`);
+      console.log(`  ${id.padEnd(9)} ${String(ps.length).padStart(3)} (${details} detail frames dealt by default, ${land} land with --own-land, ${ps.filter((p) => leadable(p, T)).length} can lead with --draft-lead)  ${T.for}${T.shopOnly ? ' [--shop only]' : ''}${id === 'workshop' ? ' [one craft: name it in --trade, e.g. blacksmith, weaving, letterpress]' : ''}\n            ${Object.entries(subj).map(([k, v]) => `${k} ${v}`).join(', ')}${id === 'workshop' ? '; by craft: ' + CRAFTS.filter(([c]) => !['dental', 'massage', 'sauna'].includes(c)).map(([c]) => `${c} ${ps.filter((p) => p.craft === c && isDetailIn(p, id)).length}`).join(', ') : ''}${details <= 3 ? '  [thin: a page gets at most ' + details + ', the rest is for photographs of the client]' : ''}`);
     }
     console.log('  a physical product without its own photographs: none (pick --product-without-photos says what to show instead)');
     return;
