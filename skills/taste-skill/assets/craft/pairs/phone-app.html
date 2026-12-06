@@ -69,8 +69,6 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
 [data-pair="phone-app"] .ph::before { content: ""; position: absolute; right: -3px; top: 150px; width: 3px; height: 62px; border-radius: 0 2px 2px 0; background: linear-gradient(#4a5256, #1a1d1f); }
 /* nested radii: the screen's radius is the body's radius minus the bezel (46 - 6 = 40); a thin frame, never a thick one for show */
 [data-pair="phone-app"] .ph-screen { position: relative; height: 100%; border-radius: 40px; overflow: hidden; background: var(--surface); color: var(--ink); }
-/* glass: one diagonal sheen at 9%, above everything */
-[data-pair="phone-app"] .ph-screen::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, rgb(255 255 255 / .16) 0%, rgb(255 255 255 / .05) 30%, transparent 30.2%); pointer-events: none; }
 [data-pair="phone-app"] .ph-status { height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 6px 24px 0; font-size: 13px; font-weight: 600; position: relative; }
 [data-pair="phone-app"] .ph-status::before { content: ""; position: absolute; left: 50%; top: 10px; width: 82px; height: 24px; margin-left: -41px; border-radius: 12px; background: #0b0d0e; }
 [data-pair="phone-app"] .ph-status svg { height: 11px; width: auto; }
@@ -173,11 +171,11 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
     <h3>The moves that made the difference</h3>
     <ol>
 <li><b>Fill the frame</b> The phone is 304 px wide in a 628 px panel and taller than the panel, so the lower edge crops it. The crude phone is 140 px wide and floats.</li>
-<li><b>Whole screen, few words</b> Status bar, dated header, a summary card, four rows and a progress chip, about 40 words. Three rows in an empty rectangle read as a wireframe; a paragraph in a phone reads as a brochure.</li>
+<li><b>Typical data</b> Status bar, dated header, a summary card, four rows and a progress chip, about 40 words. Three rows in an empty rectangle read as a wireframe; a paragraph in a phone reads as a brochure.</li>
 <li><b>One focal colour</b> Teal carries the summary card, the done ticks and the ring around the next task. Every glyph is the ink on one neutral tile: a tile per colour reads as a toy.</li>
-<li><b>One selected state</b> Two rows done, one row next (tinted, ringed), two open. A list where every row looks the same shows no moment in time.</li>
-<li><b>Thin frame, nested radii</b> A 6 px frame (2% of the width), body 46, screen 40, cards 22 and 18, icon tiles 10: every inner corner is the outer one minus the gap.</li>
-<li><b>Nothing around it</b> Lit ground and the phone with a tight and a wide shadow in black. No floating card or chip on its edge and no coloured glow: a real app's store picture shows the screen.</li>
+<li><b>One selected state</b> Two rows done, one row next (tinted, ringed), one open. A list where every row looks the same shows no moment in time.</li>
+<li><b>Nested radii</b> Body 46, screen 40, cards 22 and 18, icon tiles 10: every inner corner is the outer one minus the gap.</li>
+<li><b>Screen first</b> A 6 px frame (2% of the width), no sheen, and a tight and a wide black shadow on the lit ground. No floating card or chip on its edge and no coloured glow: a real app's store picture shows the screen.</li>
     </ol>
   </section>
 </article>

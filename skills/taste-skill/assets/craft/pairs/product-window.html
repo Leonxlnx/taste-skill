@@ -113,7 +113,7 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
 [data-pair="product-window"] .pw-chart svg { display: block; width: 100%; height: 132px; stroke: none; }
 [data-pair="product-window"] .pw-th, [data-pair="product-window"] .pw-row { display: grid; grid-template-columns: 62px 84px minmax(0, 1fr) 112px 54px; align-items: center; gap: 0 12px; padding: 0 18px; }
 [data-pair="product-window"] .pw-th { height: 32px; font-size: 11.5px; color: var(--faint); border-bottom: 1px solid var(--line); }
-[data-pair="product-window"] .pw-row { height: 36px; border-bottom: 1px solid var(--line); color: var(--muted); font-variant-numeric: tabular-nums; position: relative; }
+[data-pair="product-window"] .pw-row { height: 36px; color: var(--muted); font-variant-numeric: tabular-nums; position: relative; }
 [data-pair="product-window"] .pw-row > :nth-child(3) { color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 [data-pair="product-window"] .pw-row code { font: 12px var(--font-mono); }
 [data-pair="product-window"] .pw-row code i { font-style: normal; color: var(--faint); margin-right: 6px; }
@@ -280,7 +280,7 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
 <li><b>Typical data</b> Eleven rows in three kinds, with mail providers, reasons, delays and sends, and a chart of 62 volume bars. Each row is 36 px; the text is 13 px in three tones.</li>
 <li><b>One focal colour</b> Red appears only on what failed: the rate line, two bounce rows, the count in the navigation, the badge and one line of the log. Everything else is ink at four strengths.</li>
 <li><b>One selected state</b> The bounced message is tinted 6%, has a 2 px bar on its left, and the inspector explains it. The send before it is the one solid mark on the chart.</li>
-<li><b>Hairlines</b> Every border is the ink at 9 or 16%, 1 px. The window has a 1 px ring, a tight shadow and a wide one; the crude one has opaque #ddd lines and no shadow.</li>
+<li><b>Few lines</b> The rows are apart by their 36 px height, with no rule under each; every border is the ink at 9 or 16%, 1 px. The window has a 1 px ring, a tight shadow and a wide one; the crude one has opaque #ddd lines and no shadow.</li>
 <li><b>Micro-detail</b> Counts, avatars, a keyboard hint, record prefixes in mono, delay bars, a message id, a highlighted line of the mail log. Each is small; together they say this is used.</li>
     </ol>
   </section>
