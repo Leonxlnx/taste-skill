@@ -1,0 +1,25 @@
+[
+  {
+    "id": "sec-testimonial-big-rating-beside-review-rows",
+    "file": "assets/sections/sec-testimonial-big-rating-beside-review-rows.html",
+    "kinds": [
+      "place",
+      "service",
+      "product"
+    ],
+    "form": "testimonial",
+    "needs": {
+      "rating": "the real average, its count and the platform it comes from",
+      "reviews": "3-5, 8-20 words each, name and month",
+      "link": 1
+    },
+    "motion": [
+      "reveal:count",
+      "reveal:stagger",
+      "reveal:up",
+      "scroll:sticky",
+      "hover:line"
+    ],
+    "summary": "The rating as one very large figure with five stars, the count and its source in the left columns, staying in view; in the right seven columns four short reviews as open rows in the display face, no boxes and no rules."
+  }
+]
