@@ -61,13 +61,13 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
   background: radial-gradient(120% 90% at 62% 30%, #2a8b93 0%, #0f5a63 42%, #0a3c44 100%);
 }
 /* the phone: 300 wide, taller than the panel, so the panel's lower edge crops it */
-[data-pair="phone-app"] .ph { position: absolute; left: 50%; top: 7%; width: 304px; height: 640px; margin-left: -158px; border-radius: 50px; padding: 10px; box-sizing: border-box;
+[data-pair="phone-app"] .ph { position: absolute; left: 50%; top: 7%; width: 304px; height: 640px; margin-left: -152px; border-radius: 46px; padding: 6px; box-sizing: border-box;
   /* body: a dark frame with a lit edge on the left and a darker edge on the right */
   background: linear-gradient(100deg, #5d666a 0%, #23282b 6%, #15181a 50%, #0c0e0f 94%, #3a4144 100%);
   /* outer shadows: a tight contact one and a wide soft one, both thrown down and to the right; inner 1 px ring = the polished rim */
   box-shadow: 0 0 0 1px rgb(0 0 0 / .55), inset 0 0 0 1.5px rgb(255 255 255 / .16), 10px 14px 18px rgb(3 25 28 / .38), 36px 60px 90px rgb(3 25 28 / .5); }
 [data-pair="phone-app"] .ph::before { content: ""; position: absolute; right: -3px; top: 150px; width: 3px; height: 62px; border-radius: 0 2px 2px 0; background: linear-gradient(#4a5256, #1a1d1f); }
-/* nested radii: the screen's radius is the body's radius minus the bezel (50 - 10 = 40) */
+/* nested radii: the screen's radius is the body's radius minus the bezel (46 - 6 = 40); a thin frame, never a thick one for show */
 [data-pair="phone-app"] .ph-screen { position: relative; height: 100%; border-radius: 40px; overflow: hidden; background: var(--surface); color: var(--ink); }
 /* glass: one diagonal sheen at 9%, above everything */
 [data-pair="phone-app"] .ph-screen::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, rgb(255 255 255 / .16) 0%, rgb(255 255 255 / .05) 30%, transparent 30.2%); pointer-events: none; }
@@ -80,11 +80,11 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
 [data-pair="phone-app"] .ph-streak { display: flex; align-items: center; gap: 5px; height: 30px; padding: 0 11px 0 8px; border-radius: 15px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgb(16 32 31 / .08); font-size: 13px; font-weight: 650; font-variant-numeric: tabular-nums; }
 [data-pair="phone-app"] .ph-streak svg { width: 14px; height: 14px; }
 /* the screen's own focal object: one filled card in the one focal colour */
-[data-pair="phone-app"] .ph-hero { margin: 0 14px; padding: 16px; border-radius: 22px; color: #fff; background: linear-gradient(160deg, #17838d, #0d5d66); box-shadow: inset 0 1px 0 rgb(255 255 255 / .22), 0 10px 22px -8px rgb(13 93 102 / .65); display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; }
+[data-pair="phone-app"] .ph-hero { margin: 0 14px; padding: 16px; border-radius: 22px; color: #fff; background: linear-gradient(160deg, #17838d, #0d5d66); box-shadow: inset 0 1px 0 rgb(255 255 255 / .22), 0 10px 22px -10px rgb(3 25 28 / .45); display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; }
 [data-pair="phone-app"] .ph-hero b { font-size: 21px; letter-spacing: -0.02em; font-weight: 650; }
 [data-pair="phone-app"] .ph-hero p { margin: 2px 0 0; font-size: 12px; line-height: 1.35; opacity: .82; }
 [data-pair="phone-app"] .ph-hero svg { grid-row: 1 / 3; grid-column: 2; width: 62px; height: 62px; }
-[data-pair="phone-app"] .ph-week { grid-column: 1 / 3; display: grid; grid-template-columns: repeat(7, 1fr); margin-top: 12px; padding-top: 12px; border-top: 1px solid rgb(255 255 255 / .16); text-align: center; font-size: 10px; }
+[data-pair="phone-app"] .ph-week { grid-column: 1 / 3; display: grid; grid-template-columns: repeat(7, 1fr); margin-top: 12px; padding-top: 12px; text-align: center; font-size: 12px; }
 [data-pair="phone-app"] .ph-week i { display: block; width: 18px; height: 18px; margin: 5px auto 0; border-radius: 50%; background: rgb(255 255 255 / .92); }
 [data-pair="phone-app"] .ph-week i[data-part] { background: conic-gradient(rgb(255 255 255 / .92) 66%, rgb(255 255 255 / .22) 0); }
 [data-pair="phone-app"] .ph-week i[data-none] { background: none; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .35); }
@@ -94,10 +94,11 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
 [data-pair="phone-app"] .ph-list { margin: 0 14px; background: #fff; border-radius: 18px; box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgb(16 32 31 / .05); }
 [data-pair="phone-app"] .ph-item { display: grid; grid-template-columns: 34px 1fr 28px; gap: 11px; align-items: center; padding: 10px 12px; position: relative; }
 [data-pair="phone-app"] .ph-item + .ph-item::before { content: ""; position: absolute; left: 57px; right: 0; top: 0; border-top: 1px solid var(--line); }
-[data-pair="phone-app"] .ph-ic { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: color-mix(in oklab, var(--tint) 16%, #fff); color: var(--tint); }
+/* every glyph in one colour, the ink, on one neutral tile: never a tint per row */
+[data-pair="phone-app"] .ph-ic { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: color-mix(in oklab, var(--ink) 6%, #fff); color: var(--ink); }
 [data-pair="phone-app"] .ph-ic svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 [data-pair="phone-app"] .ph-item b { display: block; font-size: 14px; font-weight: 600; letter-spacing: -0.005em; }
-[data-pair="phone-app"] .ph-item small { font-size: 11.5px; color: var(--muted); }
+[data-pair="phone-app"] .ph-item small { font-size: 12px; color: var(--muted); }
 [data-pair="phone-app"] .ph-item[data-done] b { color: var(--muted); text-decoration: line-through; text-decoration-color: color-mix(in oklab, var(--muted) 30%, transparent); }
 [data-pair="phone-app"] .ph-check { width: 28px; height: 28px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--ink) 22%, transparent); display: grid; place-items: center; }
 [data-pair="phone-app"] .ph-item[data-done] .ph-check { background: var(--accent); box-shadow: none; }
@@ -106,21 +107,6 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
 [data-pair="phone-app"] .ph-item[data-next] { background: color-mix(in oklab, var(--accent) 7%, #fff); }
 [data-pair="phone-app"] .ph-item[data-next] .ph-check { box-shadow: inset 0 0 0 2px var(--accent), 0 0 0 4px color-mix(in oklab, var(--accent) 16%, transparent); }
 
-/* two cards overlap the phone: depth by layering, and they tie the stat to the screen */
-[data-pair="phone-app"] .ph-float { position: absolute; background: #fff; color: #10201f; border-radius: 18px; padding: 14px 16px; box-shadow: 0 0 0 1px rgb(3 25 28 / .08), 0 2px 4px rgb(3 25 28 / .14), 0 22px 44px -10px rgb(3 25 28 / .5); }
-[data-pair="phone-app"] .ph-float--stat { left: 3%; top: 51%; width: 168px; }
-[data-pair="phone-app"] .ph-float--stat small { font-size: 12px; color: #5d6f6d; }
-[data-pair="phone-app"] .ph-float--stat b { display: block; font-size: 44px; line-height: 1; letter-spacing: -0.04em; font-weight: 650; margin: 4px 0 10px; font-variant-numeric: tabular-nums; }
-[data-pair="phone-app"] .ph-float--stat b span { font-size: 14px; letter-spacing: 0; font-weight: 500; color: #5d6f6d; margin-left: 6px; }
-[data-pair="phone-app"] .ph-run { display: grid; grid-template-columns: repeat(14, 1fr); gap: 3px; }
-[data-pair="phone-app"] .ph-run i { height: 16px; border-radius: 3px; background: #0f6b74; }
-[data-pair="phone-app"] .ph-run i:nth-child(-n+2) { background: #d9dedc; }
-[data-pair="phone-app"] .ph-run i:last-child { box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #0f6b74; }
-[data-pair="phone-app"] .ph-float--note { right: 2.5%; top: 15%; width: 172px; display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: center; padding: 11px 13px; border-radius: 16px; }
-[data-pair="phone-app"] .ph-float--note i { width: 30px; height: 30px; border-radius: 9px; background: #0f6b74; display: grid; place-items: center; }
-[data-pair="phone-app"] .ph-float--note i svg { width: 16px; height: 16px; }
-[data-pair="phone-app"] .ph-float--note b { display: block; font-size: 12.5px; font-weight: 650; }
-[data-pair="phone-app"] .ph-float--note small { font-size: 11.5px; color: #5d6f6d; }
 </style>
 </head>
 <body>
@@ -129,7 +115,7 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
 <article class="craft-pair" data-pair="phone-app" id="phone-app">
   <header class="craft-head">
     <h1>An app screen in a phone</h1>
-    <p>The Today screen of a plant-care app. The crude one is a small outlined phone with three rows, set beside a number and a mascot that have nothing to do with each other. The finished one is a whole screen in a phone that fills its panel, with two things overlapping it.</p>
+    <p>The Today screen of a plant-care app. The crude one is a small outlined phone with three rows, set beside a number and a mascot that have nothing to do with each other. The finished one is a whole screen in a phone that fills its panel: few words, one colour for every glyph, a thin frame, and nothing stuck around it.</p>
   </header>
   <div class="pair" data-layout="side">
     <figure class="crude">
@@ -160,30 +146,25 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
     </div>
     <div class="ph-head">
       <div><small>Sunday, 12 October</small><b>Today</b></div>
-      <span class="ph-streak"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1C9.600 4.600 11 6.700 11 8.800a4 4 0 0 1-8 0C3 6.700 4.400 4.600 7 1z" fill="#4a9bd1"/></svg>12</span>
+      <span class="ph-streak"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1C9.600 4.600 11 6.700 11 8.800a4 4 0 0 1-8 0C3 6.700 4.400 4.600 7 1z" fill="#0f6b74"/></svg>12</span>
     </div>
     <!-- 2. the focal card: the one filled object on the screen -->
     <div class="ph-hero">
-      <div><b>2 of 3 done</b><p>Feeding the basil is the last task today.</p></div>
+      <div><b>2 of 3 done</b><p>Basil is next.</p></div>
       <svg viewBox="0 0 62 62" aria-hidden="true"><circle cx="31" cy="31" r="25" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="7"/><circle cx="31" cy="31" r="25" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-dasharray="104.7 157.1" transform="rotate(-90 31 31)"/><text x="31" y="36" text-anchor="middle" font-size="14" font-weight="650" fill="#fff" font-family="var(--font-text)">67%</text></svg>
       <div class="ph-week"><span>M<i></i></span><span>T<i></i></span><span>W<i data-part></i></span><span>T<i></i></span><span>F<i></i></span><span>S<i></i></span><span data-today>S<i data-part></i></span></div>
     </div>
-    <div class="ph-label"><b>Plants</b><span>3 of 5 today</span></div>
-    <!-- 3. the list: typical rows, each with an icon tile, two lines and a control; one done, one next, one open -->
+    <div class="ph-label"><b>Plants</b><span>4 today</span></div>
+    <!-- 3. the list: four rows, each with one ink glyph, two short lines and a control; two done, one next, one open -->
     <div class="ph-list">
-      <div class="ph-item" data-done style="--tint:#0f6b74"><span class="ph-ic"><svg viewBox="0 0 18 18"><path d="M9 2.500C11.500 6 13.500 8.300 13.500 11a4.500 4.500 0 0 1-9 0C4.500 8.300 6.500 6 9 2.500z"/></svg></span><div><b>Water the fern</b><small>Every three days</small></div><span class="ph-check"><svg viewBox="0 0 13 13"><path d="M2.500 6.800l2.800 2.800 5.200-6"/></svg></span></div>
-      <div class="ph-item" data-done style="--tint:#b8662a"><span class="ph-ic"><svg viewBox="0 0 18 18"><path d="M14 9a5 5 0 1 1-1.500-3.600M12.500 2.500v3h-3"/></svg></span><div><b>Turn the monstera</b><small>Once a week, to the light</small></div><span class="ph-check"><svg viewBox="0 0 13 13"><path d="M2.500 6.800l2.800 2.800 5.200-6"/></svg></span></div>
-      <div class="ph-item" data-next style="--tint:#3f8a4f"><span class="ph-ic"><svg viewBox="0 0 18 18"><path d="M9 16V9M9 9C9 6 7 4 3.500 4c0 3.500 2 5 5.500 5zM9 11c0-2.500 1.800-4.500 5.500-4.500 0 3.200-2 4.500-5.500 4.500z"/></svg></span><div><b>Feed the basil</b><small>Sundays and Wednesdays</small></div><span class="ph-check"></span></div>
-      <div class="ph-item" style="--tint:#4a6fa5"><span class="ph-ic"><svg viewBox="0 0 18 18"><path d="M14.500 10.500A6 6 0 0 1 7.500 3.500a6 6 0 1 0 7 7z"/></svg></span><div><b>Mist the orchid</b><small>Tonight, 21:00</small></div><span class="ph-check"></span></div>
-      <div class="ph-item" style="--tint:#c2476a"><span class="ph-ic"><svg viewBox="0 0 18 18"><path d="M4 8h10l-1.500 7h-7zM3 6h12v2H3zM9 6V3"/></svg></span><div><b>Repot the fig</b><small>Once a month</small></div><span class="ph-check"></span></div>
+      <div class="ph-item" data-done><span class="ph-ic"><svg viewBox="0 0 18 18"><path d="M9 2.500C11.500 6 13.500 8.300 13.500 11a4.500 4.500 0 0 1-9 0C4.500 8.300 6.500 6 9 2.500z"/></svg></span><div><b>Water the fern</b><small>Every three days</small></div><span class="ph-check"><svg viewBox="0 0 13 13"><path d="M2.500 6.800l2.800 2.800 5.200-6"/></svg></span></div>
+      <div class="ph-item" data-done><span class="ph-ic"><svg viewBox="0 0 18 18"><path d="M14 9a5 5 0 1 1-1.500-3.600M12.500 2.500v3h-3"/></svg></span><div><b>Turn the monstera</b><small>Once a week, to the light</small></div><span class="ph-check"><svg viewBox="0 0 13 13"><path d="M2.500 6.800l2.800 2.800 5.200-6"/></svg></span></div>
+      <div class="ph-item" data-next><span class="ph-ic"><svg viewBox="0 0 18 18"><path d="M9 16V9M9 9C9 6 7 4 3.500 4c0 3.500 2 5 5.500 5zM9 11c0-2.500 1.800-4.500 5.500-4.500 0 3.200-2 4.500-5.500 4.500z"/></svg></span><div><b>Feed the basil</b><small>Sundays and Wednesdays</small></div><span class="ph-check"></span></div>
+      <div class="ph-item"><span class="ph-ic"><svg viewBox="0 0 18 18"><path d="M14.500 10.500A6 6 0 0 1 7.500 3.500a6 6 0 1 0 7 7z"/></svg></span><div><b>Mist the orchid</b><small>Tonight, 21:00</small></div><span class="ph-check"></span></div>
     </div>
   </div>
 </div>
-<!-- 4. two cards in front of the phone. Each crosses the phone's edge, so there are three layers: ground, phone, cards. -->
-<div class="ph-float ph-float--stat"><small>Fern, watered on time</small><b>12<span>days</span></b>
-  <div class="ph-run" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-</div>
-<div class="ph-float ph-float--note"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.400l3.200 3.200L13 4.400" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><b>Week ready</b><small>17 of 21 tasks</small></div></div>
+<!-- 4. nothing around the phone: no card stuck on its edge, no chip beside it. What a card would say is on the screen. -->
       </div>
       <figcaption><b>Finished.</b> The same idea, executed with the moves below.</figcaption>
     </figure>
@@ -192,11 +173,11 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
     <h3>The moves that made the difference</h3>
     <ol>
 <li><b>Fill the frame</b> The phone is 304 px wide in a 628 px panel and taller than the panel, so the lower edge crops it. The crude phone is 140 px wide and floats.</li>
-<li><b>Whole screen</b> Status bar, dated header, a summary card, a list of five rows and a progress chip. Three rows in an empty rectangle read as a wireframe.</li>
-<li><b>One focal colour</b> Teal carries the summary card, the done ticks and the ring around the next task. Icon tiles are tinted at 16%, so they add life without competing.</li>
+<li><b>Whole screen, few words</b> Status bar, dated header, a summary card, four rows and a progress chip, about 40 words. Three rows in an empty rectangle read as a wireframe; a paragraph in a phone reads as a brochure.</li>
+<li><b>One focal colour</b> Teal carries the summary card, the done ticks and the ring around the next task. Every glyph is the ink on one neutral tile: a tile per colour reads as a toy.</li>
 <li><b>One selected state</b> Two rows done, one row next (tinted, ringed), two open. A list where every row looks the same shows no moment in time.</li>
-<li><b>Nested radii</b> Body 50, bezel 10, screen 40, cards 22 and 18, icon tiles 10: every inner corner is the outer one minus the gap.</li>
-<li><b>Depth by layering</b> Lit ground, phone, then two cards that cross the phone's edges, each with a tight and a wide shadow thrown the same way.</li>
+<li><b>Thin frame, nested radii</b> A 6 px frame (2% of the width), body 46, screen 40, cards 22 and 18, icon tiles 10: every inner corner is the outer one minus the gap.</li>
+<li><b>Nothing around it</b> Lit ground and the phone with a tight and a wide shadow in black. No floating card or chip on its edge and no coloured glow: a real app's store picture shows the screen.</li>
     </ol>
   </section>
 </article>

@@ -42,16 +42,30 @@ Drawn pages only. Pairs: `assets/craft/pairs/quay.html`, `shop-front.html`, `gam
 - **Lettering with depth.** A game's name is drawn, not typed: a face in three tones from light to dark, a line of light along the top of each stroke, a side two units deep, a dark outline, at 35 to 60% of the width. In pixel art everything stays on one grid; nothing is blurred or turned.
 - **Stand-in with a subject.** On a drawn page, a room or street the world needs is drawn in two inks of the page with grain. On a photographic page a missing photograph is a library photograph of its subject or a type-led section, never a drawing; the file to shoot goes in the build report. A grey box with a word is not a placeholder.
 
+## Product mockups: the bar
+
+A phone screen or an app window on the page looks like a real, seriously designed product, never a cheap illustration of one. Measured on 246 shipped app screens (168 phone, 78 web):
+
+- **Few words.** A phone screen about 45 words, never over 70; an app window about 110, never over 150 [mockup-words]. Words come as labels, names, numbers and dates; one sentence at most (a subtitle or a helper line). A mockup on a page shows less than the real screen, never more.
+- **Icons in one colour.** Outline glyphs from one set at one stroke width, in the ink or a grey; the active tab filled. A second hue only where it means something: a real logo, a status (green done, red declined), a data series. Never a tile per colour [icon-rainbow].
+- **The page's serious UI face.** The interface's sans, 3 or 4 sizes (phone: title 20 to 28, body 14 to 15, captions 12 to 13; window: body 13, headers 12), two weights, tabular figures. Never a playful, rounded or display face inside the UI, never mono outside code and IDs, never an eyebrow.
+- **One accent or none.** On the primary button, the selected item, a toggle, the chart line. Shadows only on what floats inside the screen (a menu, a sheet, a toast).
+- **The screen is the picture.** No frame, or a thin one: the screen with its 40 to 48 radius, a frame of 2.5% of the width at most (6 to 8 px on a 300 px phone) [device-bezel]. No reflections for show, no 3D render of a device or an object that explains nothing.
+- **Nothing floats around the device.** No card, chip or note stuck on its edge or hugging it [device-satellites]; an overlay belongs to the screen (a toast, a sheet, a popover), inside its frame. What a satellite card would say goes on the screen or into the page's text.
+- **No glow.** No coloured shadow, glow or light behind a window, a phone, a plan or a card: a 1 px ring and a black shadow at most [mockup-glow].
+- **A chart or scale reads at a glance.** One series in one hue, six labels or so (never more than twelve), the page's labels 12 px or larger (11 inside a product view), no minor ticks; one headline number above it [diagram-dense]. An info graphic nobody can read is no picture.
+- **Real.** True-to-life data (odd cents, times with minutes, ids, an ellipsis), one state (a selected row, a pending chip, a disabled button), one job a screen. Lines only where they carry meaning; 65% of real phone screens have none.
+
 ## Product views
 
 Pairs: `assets/craft/pairs/product-window.html`, `phone-app.html`.
 
 - **Whole screen.** Navigation with six or more destinations, a toolbar that says where you are (breadcrumb, switch, search), a main pane and a detail pane. One pane alone is a component.
-- **Typical data.** Six to twelve rows of data the product would really show: names, paths, times, amounts, states, in two or three kinds. Rows 32 to 40 px, text 12 to 14 px in three tones. Add a chart or a summary where the product has one.
+- **Typical data, few words.** Five to eight rows of data the product would really show: names, paths, times, amounts, states, in two or three kinds, within the word limits of the bar above. Rows 32 to 44 px, text 12 to 14 px in three tones. Add a chart or a summary where the product has one.
 - **One selected state.** One row is selected and the detail pane explains it. One item done, one next, the rest open. A screen where every row looks alike shows no moment.
 - **One focal colour.** One colour marks what matters (the error, the selection, the next action) and appears five to eight times. Everything else is ink at three or four strengths. Tints for icons stay under 20%.
-- **Micro-detail.** Counts, avatars, a keyboard hint, a status dot, a mono id, a bar under a number, a time. Each is under 20 px; six of them make the view real.
-- **Nested radii.** An inner corner is the outer corner minus the gap between them: body 50, bezel 10, screen 40.
+- **Micro-detail.** Counts, avatars, a keyboard hint, a status dot, a mono id, a bar under a number, a time. Each is under 20 px; a few make the view real, in the one ink and the one accent.
+- **Nested radii.** An inner corner is the outer corner minus the gap between them: body 46, frame 6, screen 40.
 - **Few lines.** Rows are apart by space or a quiet fill, never a rule under every row. A rule only where it carries meaning: a table header, one divider between panes. A border is the ink at 8 to 16%, 1 px, never an opaque grey. A floating window gets a 1 px ring at 12 to 15%, a tight shadow and a wide one in black (y 30 to 40, blur 60 to 80, 20 to 35%), never a coloured one.
 - **Fill the frame.** A product window takes 85 to 100% of its container and may be cut by the section's lower edge. A phone is at least 300 × 600 px at 1440, its screen filled, and 75% of its panel's height. At a third of the frame the view is a thumbnail and its text unreadable.
 
@@ -59,8 +73,8 @@ Pairs: `assets/craft/pairs/product-window.html`, `phone-app.html`.
 
 Pairs: `assets/craft/pairs/phone-app.html`, `camera.html`.
 
-- **Device proportions.** A phone is about 1 to 2.1, corner radius 15 to 17% of its width, bezel 3 to 3.5%. A laptop screen is 16 to 10 with a base 2 to 3% thick. Take real dimensions when the product has them.
-- **Glass and bezel.** The screen sits inside a dark bezel with a lighter 1 to 1.5 px inner rim. Over the screen one diagonal sheen at 6 to 10%, hard-edged, covering under a third. A status bar or an island makes it a phone, not a rounded rectangle.
+- **Device proportions.** A phone is about 1 to 2.1, corner radius 15 to 17% of its width, a frame of 2.5% at most, or none. A laptop screen is 16 to 10 with a base 2 to 3% thick. Take real dimensions when the product has them.
+- **Screen first.** The screen sits inside a thin dark frame (or none) with a lighter 1 px inner rim. A status bar or an island makes it a phone, not a rounded rectangle. No sheen or reflection for show, no cards around it.
 - **Grounded shadow.** A standing device has a tight shadow where it meets the ground and a wide soft one behind; a lying one a tight and a wide shadow offset the same way. Draw shadows before the object.
 
 ## Data pictures
@@ -93,7 +107,7 @@ Pair: `assets/craft/pairs/section.html`.
 
 Pairs: `assets/craft/pairs/dark-hero.html`, `pricing.html`, `quote.html`, `proof-row.html`, `feature-grid.html`.
 
-- **Light behind the subject.** On a dark ground, keep the ground within five lightness points of black and give it one glow, in the accent at 20 to 30%, behind the product's upper edge. The window's top edge is a hairline at 20%; its text is two steps dimmer than the headline. Grain at 6% keeps the glow from banding. A second glow is decoration.
+- **A quiet dark ground.** On a dark ground, keep the ground within five lightness points of black, with at most one step of neutral light and grain at 6%; never a coloured glow behind the product or around a card. The window's top edge is a hairline at 20%; its text is two steps dimmer than the headline; its shadow is black.
 - **Plans as objects.** Each plan is a thing: a picture of what it includes, a name, one price at 64 px or more, one action. Draw the differences to one scale, as bars or dots with the value at the end. The recommended plan is larger, darker or raised, and carries the selected mark.
 - **Quote with its context.** Set the sentence at 36 to 52 px with a hanging mark, and mark the phrase that carries the claim. Beside it put what the words are about: the person's own picture, screen or result, with a date and one measured figure. Name, trade and place go under it. Never invent the person.
 - **Marks in one ink.** In a wall of customers every mark is in the page's ink at 70 to 85% and fits one box, in cells apart by space or on one quiet fill. Two cells go to the figure the names add up to. Fix a drawn wordmark's width with `textLength`. Real customers with permission, or no wall.
@@ -129,7 +143,7 @@ Ask these of every visual in a 2x close-up.
 9. Does the subject fill most of its frame, or leave it?
 10. Does something overlap something?
 11. Is exactly one thing the focal point, and one colour the focal colour?
-12. Does a screen have navigation, six or more rows, and one selected state?
+12. Does a screen have navigation, five to eight rows, one selected state, and few words (45 on a phone, 110 in a window)?
 13. Are rows apart by space (a rule only where it carries meaning), every border 1px at 8 to 16% ink, and all radii nested?
 14. Is every label on the thing it names?
 15. Is the largest size six times the smallest?

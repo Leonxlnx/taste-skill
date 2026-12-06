@@ -37,7 +37,8 @@ Only a local page or dev server is checked, but headless Chrome then loads what 
   - `icon-rainbow`: the small icons (10 to 48 px, and the tile behind one) of a section or a product view in three hues or more. An `img` and anything inside `[data-logo]`, `.logo`, `.brand` or `[data-mark]` is a real logo and keeps its colours.
   - `mockup-glow`: a coloured box-shadow or drop-shadow with a blur of 24 px or more reaching 16 px past its box, or a coloured radial glow or blurred blob on, in or behind a product view, a device or a card.
   - `device-satellites`: a card (a filled, shadowed or outlined box of 60 × 32 px or more) laid over a device frame or within 32 px beside it. `device-bezel`: a phone whose screen sits more than 8 px and 2.5% of its width inside its frame.
-  - `diagram-dense`: a chart or scale (named so, or mostly figures) with more than 12 labels, or any diagram with three labels or more under 12 px. A drawing inside a product view is the product's own.
+  - `diagram-dense`: a chart or scale (named so, or mostly figures) with more than 12 labels, or any diagram with three labels or more under 12 px (11 px for a chart inside a product view). A drawing inside a product view is the product's own.
+  - `mockup-words`: a phone screen over 70 words or a product window over 150 (real screens hold about 45 and 110; `craft.md`, Product mockups).
   - `hero-empty-column`: in a split hero at 1440, the text column stands more than 160 px blank above or below its words beside the picture. Centre the stack against the picture.
 - A missing dealt moment fails `deal-drift`. The gate promotes a `photo-repeat` warning to a failure. Broken resources, console errors, clipped content, missing controls and edited kit files still block.
 

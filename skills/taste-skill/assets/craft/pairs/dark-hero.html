@@ -62,11 +62,11 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
   --bg: #070d08; --ink: #f1f6ee; --muted: #93a093; --accent: #c6f19d; --hot: #ff8a5c; --line: rgb(241 246 238 / .09);
   height: 760px; color: var(--ink); background: var(--bg);
 }
-/* LIGHT BEHIND THE SUBJECT: one glow in the accent, behind the window's upper edge, right of centre. Nothing else is lit. */
+/* A QUIET GROUND: one step of light in the ground's own neutral, no coloured glow (the owner, 6 Dec: no glow; real app
+   screens: 0 of 246 glow). The window stands on its own edge and shadow. */
 [data-pair="dark-hero"] .dh-light { position: absolute; inset: 0; background:
-  radial-gradient(46% 38% at 68% 56%, rgb(198 241 157 / .30), rgb(198 241 157 / .08) 55%, transparent 75%),
-  radial-gradient(90% 60% at 60% 60%, rgb(60 110 70 / .35), transparent 70%); }
-/* grain at 6% so the glow does not band */
+  linear-gradient(180deg, rgb(255 255 255 / .035), transparent 60%); }
+/* grain at 6% so the ground's step does not band */
 [data-pair="dark-hero"] .dh-grain { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .07; mix-blend-mode: overlay; }
 [data-pair="dark-hero"] .dh-nav { position: absolute; left: 64px; right: 64px; top: 28px; display: flex; align-items: center; gap: 30px; font-size: 14px; color: var(--muted); }
 [data-pair="dark-hero"] .dh-nav b { color: var(--ink); font-size: 16px; font-weight: 650; display: flex; align-items: center; gap: 9px; margin-right: 18px; }
@@ -78,14 +78,14 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
   background: linear-gradient(180deg, #ffffff 40%, #cfe6c2); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: 6px; }
 [data-pair="dark-hero"] .dh-head p { margin: 0 0 26px; font-size: 18px; line-height: 1.5; color: var(--muted); max-width: 44ch; }
 [data-pair="dark-hero"] .dh-cta { display: flex; align-items: center; gap: 22px; font-size: 15px; }
-[data-pair="dark-hero"] .dh-cta b { background: linear-gradient(180deg, #d6f7b6, #b4e884); color: #10200f; font-weight: 650; padding: 12px 20px; border-radius: 10px; box-shadow: inset 0 1px 0 rgb(255 255 255 / .6), 0 8px 24px -6px rgb(198 241 157 / .5); }
+[data-pair="dark-hero"] .dh-cta b { background: linear-gradient(180deg, #d6f7b6, #b4e884); color: #10200f; font-weight: 650; padding: 12px 20px; border-radius: 10px; box-shadow: inset 0 1px 0 rgb(255 255 255 / .6); }
 [data-pair="dark-hero"] .dh-cta span { color: var(--muted); }
 
 /* the product window: comes up from the lower edge and is cut by it */
 [data-pair="dark-hero"] .dh-win { position: absolute; left: 64px; right: 64px; top: 438px; height: 420px; border-radius: 14px 14px 0 0; overflow: hidden; font-size: 12px; color: #aab5a8;
   background: linear-gradient(180deg, #121d14, #0c150e);
-  /* a hairline ring, a lit top edge, and the glow of the light behind it */
-  box-shadow: 0 0 0 1px rgb(241 246 238 / .10), inset 0 1px 0 rgb(241 246 238 / .22), 0 -24px 80px -10px rgb(198 241 157 / .16), 0 30px 60px rgb(0 0 0 / .6);
+  /* a hairline ring, a lit top edge and a black shadow: no coloured glow */
+  box-shadow: 0 0 0 1px rgb(241 246 238 / .10), inset 0 1px 0 rgb(241 246 238 / .22), 0 30px 60px rgb(0 0 0 / .6);
   display: grid; grid-template-columns: 196px 1fr; grid-template-rows: 44px 1fr; }
 [data-pair="dark-hero"] .dh-bar { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; padding: 0 16px; border-bottom: 1px solid var(--line); }
 [data-pair="dark-hero"] .dh-bar b { color: var(--ink); font-weight: 600; }
@@ -207,11 +207,11 @@ body { margin: 0; background: var(--p-bg, #fff); color: var(--p-ink, #111); }
   <section class="moves" aria-label="The moves that made the difference">
     <h3>The moves that made the difference</h3>
     <ol>
-<li><b>Light behind the subject</b> The ground is #070d08 and holds one glow, in the accent at 30%, behind the window's upper edge. The window's top edge is a lighter hairline, so it reads as lit from behind. The crude ground is one flat green with no light at all.</li>
+<li><b>A quiet ground</b> The ground is #070d08 with one step of neutral light at the top and grain; no coloured glow. The window's top edge is a lighter hairline and its shadow is black, so it stands on its own edge. The crude ground is one flat green.</li>
 <li><b>Scale contrast</b> The headline is 72 px with leading 0.98; the text in the window is 12 px. Six to one. The crude headline is 40 px over 11 px text and reads as a label.</li>
 <li><b>Whole screen</b> A sidebar with nine entries, a toolbar with a breadcrumb, a switch, a search and avatars, three lanes on one time axis and the event rows. The crude panel has a title and three dots.</li>
 <li><b>One focal colour</b> Orange marks the peak only: the bars over the limit, the mean line, the selected row, the count. The accent green is kept for the switch-on and the button. Everything else is the ink at four strengths.</li>
-<li><b>Depth by layering</b> Ground, glow, window, and the switch-on card in front, lying across the window's upper edge with a tight and a wide shadow and a leader down to its mark.</li>
+<li><b>Depth by layering</b> Ground, window, and the switch-on card in front, lying across the window's upper edge with a tight and a wide shadow and a leader down to its mark.</li>
 <li><b>Crop by the frame</b> The window is 1,152 px wide and runs out of the lower edge after three rows; the page continues below it. The crude panel ends inside the frame with empty lanes.</li>
     </ol>
   </section>

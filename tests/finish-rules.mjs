@@ -2,7 +2,7 @@
 // The owner's 6 Dec rules (grey hairlines everywhere, rainbow icon tiles, cheap mockups: glow, cards stuck on a phone, a
 // thick bezel, a scale nobody can read, a blank half beside the hero's picture), each check both ways: a fixture page that
 // keeps every rule and passes, and one that breaks each rule in its own section and FAILs each.
-//   hairline-heavy, icon-rainbow, mockup-glow, device-satellites, device-bezel, diagram-dense, hero-empty-column
+//   hairline-heavy, icon-rainbow, mockup-glow, device-satellites, device-bezel, diagram-dense, mockup-words, hero-empty-column
 //   (consistency.mjs, scripts/finish-checks.mjs), and the measures alone on the kit's split heroes and the starter.
 //   node tests/finish-rules.mjs   (scratch in $TASTE_SKILL_TMP when set, else the OS temp folder; one headless Chrome at a
 //   time; $TASTE_SKILL_CHROME_PROFILE names the profile folder)
@@ -20,7 +20,7 @@ const TMP = fs.mkdtempSync(path.join(process.env.TASTE_SKILL_TMP || os.tmpdir(),
 const ok = (m) => console.log('ok - ' + m);
 const profile = process.env.TASTE_SKILL_CHROME_PROFILE || path.join(TMP, 'profile');
 fs.symlinkSync(path.join(SKILL, 'assets'), path.join(TMP, 'assets'), process.platform === 'win32' ? 'junction' : 'dir');
-const IDS = /^(hairline-heavy|icon-rainbow|mockup-glow|device-satellites|device-bezel|diagram-dense|hero-empty-column)$/;
+const IDS = /^(hairline-heavy|icon-rainbow|mockup-glow|device-satellites|device-bezel|diagram-dense|mockup-words|hero-empty-column)$/;
 const OTHERS = ['--no-visuals', '--no-address', '--no-rhythm', '--no-motion-hooks', '--no-area', '--no-basics', '--no-story', '--no-choices', '--no-rules', '--no-motion'];
 async function finish(name, html) {
   const file = path.join(TMP, name + '.html');
@@ -71,7 +71,7 @@ ${rowSec('plans', 'Two ways to pay')}
 <section id="tools"><div class="wrap"><h2>It works with your tools</h2><div class="icons">${o.rainbow ? svg('#1f8a4c', 'rgb(31 138 76 / .14)') + svg('#d9661f', 'rgb(217 102 31 / .14)') + svg('#2266cc', 'rgb(34 102 204 / .14)') : svg('#1f6f5c') + svg('#1f6f5c') + svg('#1f6f5c')}<span class="logo" data-logo><svg viewBox="0 0 24 24" width="32" height="32"><rect width="12" height="24" fill="#e33"/><rect x="12" width="12" height="24" fill="#33e"/><circle cx="12" cy="12" r="5" fill="#fc0"/></svg></span></div></div></section>
 <section id="app"><div class="wrap stage"><div class="device" data-device><div class="screen"><p>Crate 14</p><p>18.4 kg</p><p>Saved at 9:12</p></div></div>
 ${o.sats ? '<div class="float" style="left:250px;top:120px">18.4 kg, saved</div><div class="float" style="left:345px;top:420px">Battery 3 weeks</div>' : ''}<div><p>Every weight lands on the phone in the cart.</p></div></div></section>
-<section id="view"><div class="wrap"><h2>The season on one screen</h2><div class="window" data-ui><p>Example</p><p>Crates today 42</p>${scale}</div></div></section>
+<section id="view"><div class="wrap"><h2>The season on one screen</h2><div class="window" data-ui><p>Example</p><p>Crates today 42</p>${o.wordy ? `<p>${Array.from({ length: 16 }, (_, i) => `Crate ${i + 1} from the north field weighed in at eighteen kilos today.`).join(' ')}</p>` : ''}${scale}</div></div></section>
 <section id="buy"><div class="wrap"><h2>Order a scale</h2><p>Ships in a week.</p></div></section>
 </main></body></html>`;
 }
@@ -90,9 +90,9 @@ ${o.sats ? '<div class="float" style="left:250px;top:120px">18.4 kg, saved</div>
 // ---------------------------------------------------------------- both ways in the browser
 const pass = await finish('keeps', page());
 assert.equal(pass.length, 0, 'a page that keeps every rule: ' + show(pass));
-ok('a page with spaced rows, one icon colour, a logo in its own colours, a ruled five-column table, a thin phone, a neutral window shadow, a six-label scale and a centred hero passes all seven');
+ok('a page with spaced rows, one icon colour, a logo in its own colours, a ruled five-column table, a thin phone, a neutral window shadow, a six-label scale and a centred hero passes all eight');
 
-const fail = await finish('breaks', page({ navRule: true, heroTop: true, rowRules: true, rainbow: true, bezel: true, sats: true, glow: true, dense: true }));
+const fail = await finish('breaks', page({ navRule: true, heroTop: true, rowRules: true, rainbow: true, bezel: true, sats: true, glow: true, dense: true, wordy: true }));
 const H = of(fail, 'hairline-heavy');
 assert.ok(H.some((f) => /3 sections rule their rows/.test(f.msg)), 'three sections of ruled rows: ' + show(fail));
 assert.ok(H.some((f) => /visible 1px lines on one 1440x900 screen/.test(f.msg) && /header\.nav \(fixed\)/.test(f.msg)), 'a screen of rules, the header\'s among them: ' + show(H));
@@ -109,6 +109,7 @@ const D = of(fail, 'diagram-dense');
 assert.equal(D.length, 1, 'the dense scale: ' + show(fail));
 assert.match(D[0].msg, /16 labels/, D[0].msg);
 assert.match(of(fail, 'hero-empty-column')[0]?.msg || '', /blank under its last line/, 'the top-aligned hero: ' + show(fail));
-ok('a page that rules three lists and its header, tints three icons three hues, glows its window, sticks two cards on a thick phone, sets a 16-label scale and top-aligns its hero FAILs each of the seven');
+assert.match(of(fail, 'mockup-words')[0]?.msg || '', /product window .* holds \d{3} words \(150 at most/, 'a window of 200 words: ' + show(fail));
+ok('a page that rules three lists and its header, tints three icons three hues, glows its window and fills it with 200 words, sticks two cards on a thick phone, sets a 16-label scale and top-aligns its hero FAILs each of the eight');
 
 fs.rmSync(TMP, { recursive: true, force: true });

@@ -17,14 +17,16 @@
 //            hugs it within 32px, outside it),
 //            device-bezel (FAIL: a phone frame whose screen sits more than 8px and 2.5% of its width inside the frame),
 //            diagram-dense (FAIL: a chart or scale (named so, or mostly figures) with more than 12 labels, or any diagram
-//            with 3 labels or more under 12px; a drawing inside a product view is the product's own),
+//            with 3 labels or more under 12px, 11px inside a product view; a drawing inside a product view is the product's
+//            own), mockup-words (FAIL: a phone screen over 70 words, a product window over 150; real screens hold about 45
+//            and 110),
 //            hero-empty-column (FAIL: a split hero at 1440 whose text column stands more than 160px blank beside its picture)
 // --no-finish skips the block.
 import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 
 // the numbers, calibrated on the round 10 pages and the kit (research/dec06/out/fix-17.md)
 export const FINISH = { lineMin: 48, lineMax: 2, screenLines: 7, ruledSections: 2, ruledRows: 3, iconMin: 10, iconMax: 48, hues: 3, glowBlur: 24, glowReach: 16,
-  hug: 32, cardMinW: 60, cardMinH: 32, bezelPx: 8, bezelShare: 0.025, labels: 12, labelPx: 12, smallLabels: 3, emptyColumn: 160 };
+  hug: 32, cardMinW: 60, cardMinH: 32, bezelPx: 8, bezelShare: 0.025, labels: 12, labelPx: 12, phoneWords: 70, windowWords: 150, smallLabels: 3, emptyColumn: 160 };
 
 // ---------------------------------------------------------------- the in-page library (serialised: nothing from module scope)
 export function finishLib(N) {
@@ -227,10 +229,18 @@ export function finishLib(N) {
       // a radial glow or a blurred coloured blob on, in or behind a view or a card (a full-bleed ground is the toolbox's)
       const near = e.matches(CARD) || !!e.closest(CARD) || !!e.querySelector(CARD) || [...(e.parentElement ? e.parentElement.children : [])].some((x) => x !== e && x.matches(CARD) && cs.position === 'absolute');
       if (near && r.width < innerWidth * 0.9) {
-        if (/radial-gradient/.test(cs.backgroundImage)) {
-          const stops = [...cs.backgroundImage.matchAll(/(rgba?\([^)]*\)|oklch\([^)]*\)|color\([^)]*\))/g)].map((m) => col(m[1]));
-          const c = stops.map((x) => chroma(x, 0.12)).find(Boolean);
-          if (c && stops.some((x) => x && x[3] < 0.05)) why.push(`a radial glow in a ${Math.round(c.h)}° hue`);
+        // a soft radial: a coloured stop fading to nothing over 8% or more of its radius (a hard edge is a drawn shape,
+        // a hill or a disc); the toolbox's dealt gradient ground (.ts-gradient) is a material of its own (tools.md)
+        if (/radial-gradient/.test(cs.backgroundImage) && !e.matches('.ts-gradient, [data-gradient]')) {
+          for (const g of cs.backgroundImage.split(/,\s*(?=radial-gradient|linear-gradient|conic-gradient|url\()/)) {
+            if (!/^radial-gradient/.test(g)) continue;
+            const stops = [...g.matchAll(/(rgba?\([^)]*\)|oklch\([^)]*\)|oklab\([^)]*\)|color\([^)]*\)|transparent)\s*([\d.]+%)?/g)].map((m) => ({ c: m[1] === 'transparent' ? [0, 0, 0, 0] : col(m[1]), at: m[2] ? parseFloat(m[2]) : null }));
+            stops.forEach((x, i) => { if (x.at == null) x.at = i === 0 ? 0 : i === stops.length - 1 ? 100 : null; });
+            for (let i = 1; i < stops.length; i++) if (stops[i].at == null) stops[i].at = stops[i - 1].at;
+            let hit = null;
+            for (let i = 0; i < stops.length - 1 && !hit; i++) { const c = chroma(stops[i].c, 0.12); if (c && stops[i + 1].c && stops[i + 1].c[3] < stops[i].c[3] * 0.5 && stops[i + 1].at - stops[i].at >= 8) hit = c; }
+            if (hit) { why.push(`a radial glow in a ${Math.round(hit.h)}° hue`); break; }
+          }
         }
         const blur = String(cs.filter).match(/(?:^|\s)blur\(([\d.]+)px\)/);
         if (blur && parseFloat(blur[1]) >= 16) { const c = chroma(col(cs.backgroundColor), 0.12) || (/gradient/.test(cs.backgroundImage) && [...cs.backgroundImage.matchAll(/(rgba?\([^)]*\))/g)].map((m) => chroma(col(m[1]), 0.12)).find(Boolean)); if (c) why.push(`a blurred coloured blob (blur ${blur[1]}px)`); }
@@ -321,11 +331,26 @@ export function finishLib(N) {
     C = C.map((e) => ({ e, L: labelsOf(e) })).filter((x) => x.L.length >= 3 && x.L.every((l) => l.words <= 12));
     C = C.filter((x) => !C.some((o) => o !== x && o.e.contains(x.e)));
     return C.map(({ e, L }) => {
-      const small = L.filter((l) => l.px < N.labelPx - 0.25), r = e.getBoundingClientRect();
+      const inMock = !!e.closest(MOCK), floor = inMock ? N.labelPx - 1 : N.labelPx, small = L.filter((l) => l.px < floor - 0.25), r = e.getBoundingClientRect();
       const numeric = L.filter((l) => /\d/.test(l.t) && l.t.replace(/[\d\s.,:%°+\-−×/]|[a-z]{1,3}|[A-Z]/gu, '').length <= 2).length / L.length;
       const chart = e.matches('[data-chart], [data-scale], .chart, [class*="chart"], [class*="scale"], [class*="axis"], [class*="gauge"], [class*="graph"], [class*="ticks"], [class*="ruler"]') || numeric > 0.5;
-      return { sel: sel(e), sec: e.closest(SECTION) ? nameOf(e.closest(SECTION)) : '', inMock: !!e.closest(MOCK), chart, numeric: Math.round(numeric * 100), labels: L.length, small: small.length, minPx: Math.round(Math.min(...L.map((l) => l.px)) * 10) / 10, area: Math.round(r.width * r.height / 1000), like: L.slice(0, 4).map((l) => l.t.slice(0, 18)) };
+      return { sel: sel(e), sec: e.closest(SECTION) ? nameOf(e.closest(SECTION)) : '', inMock, floor, chart, numeric: Math.round(numeric * 100), labels: L.length, small: small.length, minPx: Math.round(Math.min(...L.map((l) => l.px)) * 10) / 10, area: Math.round(r.width * r.height / 1000), like: L.slice(0, 4).map((l) => l.t.slice(0, 18)) };
     });
+  }
+
+  // ------------------------------------------------ words in a product view: a phone screen or an app window
+  function mockups() {
+    const W = (t) => String(t || '').split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+    let V = [...document.querySelectorAll('main ' + MOCK.split(', ').join(', main '))].filter((e) => shown(e) && !e.closest('[aria-hidden="true"] [aria-hidden="true"]'));
+    V = V.filter((v) => !V.some((o) => o !== v && o.contains(v)));
+    const out = [];
+    for (const v of V) {
+      const r = v.getBoundingClientRect(); if (r.width < 200 || r.height < 200) continue;
+      let n = 0; const tw = document.createTreeWalker(v, NodeFilter.SHOW_TEXT);
+      for (let t = tw.nextNode(); t; t = tw.nextNode()) { const p = t.parentElement; if (p && !p.closest('script, style, .sr-only, .visually-hidden') && shown(p)) n += W(t.data); }
+      out.push({ sel: sel(v), sec: v.closest(SECTION) ? nameOf(v.closest(SECTION)) : '', phone: r.height >= r.width * 1.5, w: Math.round(r.width), h: Math.round(r.height), words: n });
+    }
+    return out;
   }
 
   // ------------------------------------------------ the hero's text column beside its picture
@@ -354,7 +379,7 @@ export function finishLib(N) {
     return { sel: nameOf(hero), col: sel(col), pic: sel(pic.p), picH: Math.round(P.height), textH: Math.round(bottom - top), above, below, blank: Math.max(above, below) };
   }
 
-  window.__fl = { hairlines, icons, glows, devices, diagrams, heroColumn };
+  window.__fl = { hairlines, icons, glows, devices, diagrams, mockups, heroColumn };
   return 1;
 }
 
@@ -387,7 +412,11 @@ export function finishFindings(M, N = FINISH) {
   }
   for (const c of M.diagrams || []) {
     if (c.chart && c.labels > N.labels) add('diagram-dense', c.sel, `${c.sel} in ${c.sec} carries ${c.labels} labels (${N.labels} at most: like ${c.like.join(', ')})`);
-    else if (c.small >= N.smallLabels) add('diagram-dense', c.sel, `${c.sel} in ${c.sec} sets ${c.small} of its ${c.labels} labels under ${N.labelPx}px (the smallest ${c.minPx}px)`);
+    else if (c.small >= N.smallLabels) add('diagram-dense', c.sel, `${c.sel} in ${c.sec} sets ${c.small} of its ${c.labels} labels under ${c.floor || N.labelPx}px (the smallest ${c.minPx}px)`);
+  }
+  for (const m of M.mockups || []) {
+    const cap = m.phone ? N.phoneWords : N.windowWords;
+    if (m.words > cap) add('mockup-words', m.sel, `the ${m.phone ? 'phone screen' : 'product window'} ${m.sel} in ${m.sec} holds ${m.words} words (${cap} at most; real ${m.phone ? 'phone screens hold about 45' : 'app windows about 110'})`);
   }
   const h = M.hero;
   if (h && h.blank > N.emptyColumn) add('hero-empty-column', h.sel, `the hero's text column ${h.col} stands ${h.blank}px blank ${h.below >= h.above ? 'under its last line' : 'above its first line'} beside ${h.pic} (${h.picH}px tall picture, ${h.textH}px of text; ${N.emptyColumn} at most)`);
@@ -403,6 +432,7 @@ export const finishMod = {
     { id: 'device-satellites', sev: 'FAIL', what: 'a card laid over a device frame or hugging it within 32px' },
     { id: 'device-bezel', sev: 'FAIL', what: 'a phone frame whose screen sits more than 8px and 2.5% of its width inside it' },
     { id: 'diagram-dense', sev: 'FAIL', what: 'a chart or scale with more than 12 labels, or a diagram with 3 labels or more under 12px' },
+    { id: 'mockup-words', sev: 'FAIL', what: 'a phone screen over 70 words or a product window over 150 (real screens: about 45 and 110)' },
     { id: 'hero-empty-column', sev: 'FAIL', what: 'a split hero whose text column stands more than 160px blank beside its picture at 1440' },
   ],
   fixes: {
@@ -412,6 +442,7 @@ export const finishMod = {
     'device-satellites': 'take the cards off the device: what they said goes on the screen itself, or beside the device as page text at 48px or more',
     'device-bezel': 'a thin frame or none: the screen 3% of the width inside the frame (about 8px on a 300px phone), or the screen alone with its radius',
     'diagram-dense': 'show the one value the sentence is about: six labels at most, each 12px or larger; drop the scale\'s minor ticks',
+    'mockup-words': 'cut the view to labels, names, numbers and dates, one sentence at most: about 45 words on a phone screen, 110 in a window',
     'hero-empty-column': 'centre the text stack against the picture (align-items: center), or make the picture as tall as the words',
   },
   summary: [
@@ -419,7 +450,8 @@ export const finishMod = {
     '             icon-rainbow (small icons of a section or product view in 3 hues or more, real logos aside), mockup-glow',
     '             (a coloured shadow or glow, blur 24px or more), device-satellites (cards over or within 32px of a device),',
     '             device-bezel (a phone frame thicker than 8px and 2.5% of its width), diagram-dense (a chart with more than 12',
-    '             labels or 3 under 12px), hero-empty-column (a split hero\'s text column 160px blank beside its picture), each FAIL',
+    '             labels or 3 under 12px; 11 inside a product view), mockup-words (a phone screen over 70 words, a window',
+    '             over 150), hero-empty-column (a split hero\'s text column 160px blank beside its picture), each FAIL',
   ].join('\n'),
   flags: [],
   when: (ctx) => ctx.first && ctx.width >= 1200,
@@ -430,7 +462,7 @@ export const finishMod = {
       await ctx.safe('finish settle', () => settle(ctx, tab));
       await tab.eval('(' + finishLib.toString() + ')(' + JSON.stringify(FINISH) + ')');
       const M = {};
-      for (const k of ['hairlines', 'icons', 'glows', 'devices', 'diagrams']) M[k] = await ctx.safe('finish ' + k, () => tab.eval(`window.__fl.${k}()`));
+      for (const k of ['hairlines', 'icons', 'glows', 'devices', 'diagrams', 'mockups']) M[k] = await ctx.safe('finish ' + k, () => tab.eval(`window.__fl.${k}()`));
       await tab.eval('scrollTo(0, 0)');
       M.hero = await ctx.safe('finish hero', () => tab.eval('window.__fl.heroColumn()'));
       return finishFindings(M);

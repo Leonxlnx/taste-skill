@@ -29,7 +29,7 @@
     var(--ground-bg); }
 .hero__art::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .22; mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .3 0 0 0 0 .3 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-.hero__art > .ly-piece--note { left: var(--s-6); bottom: var(--s-6); width: 300px; z-index: 2; }
+.hero__art > .ly-piece--note { left: calc(var(--s-8) + var(--s-5)); bottom: var(--s-6); width: 300px; z-index: 2; }   /* a toast inside the window's frame, part of the screen: never a card stuck on its corner (the owner, 6 Dec) */
 .d-note__line { display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 13px; color: #3d4247; border-top: 1px solid rgb(0 0 0 / .06); }
 .d-note__line:first-of-type { border-top: 0; }
 .d-note__line i { width: 18px; height: 18px; border-radius: 50%; flex: none; display: grid; place-items: center; background: #e7f4ec; color: #17673f; font-style: normal; font-size: 13px; font-weight: 700; }
@@ -50,7 +50,7 @@
 .d-receipt { display: grid; gap: 2px; font: 400 13px/1.35 var(--font-text); }
 .d-receipt .ln { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 7px 0; border-top: 1px solid rgb(0 0 0 / .06); color: #3d4247; }
 .d-receipt .ln b { font-weight: 500; color: #16181a; } .d-receipt .ln em { font-style: normal; color: #a3271b; } .d-receipt .ln span:last-child { color: #7b8086; text-align: right; }
-@media (max-width: 1023px) { .hero__art > .ly-piece--note { left: var(--s-4); bottom: var(--s-4); width: 270px; } }
+@media (max-width: 1023px) { .hero__art > .ly-piece--note { left: calc(var(--s-6) + var(--s-4)); bottom: var(--s-4); width: 270px; } }
 /* three cards across from 1024 (their fragments are made to fit a 220px panel, so the kit's 1024-1279
    two-up rule for span-4 panels is not needed: these cards carry no span class); text beside the panel
    from 640 to 1023; stacked with a 148px panel on a phone, so three cards stay a short read */
