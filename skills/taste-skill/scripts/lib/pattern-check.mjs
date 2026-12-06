@@ -8,7 +8,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { KIT_FORMS, loadLibrary } from '../library.mjs';
 
 // the library ids, read from library/patterns.json (an id merged into another counts too); no library beside the
 // script: every swap is taken at its word
@@ -21,17 +20,17 @@ function libraryIds() {
   } catch { ids = false; }
   return ids;
 }
-// the kit's finished sections (assets/sections/manifest.json, no hero), each with its form: the manifest's own, else the
-// table in library.mjs, else its library pattern's (the form dealLibrary deals it by)
+// the kit's finished sections (assets/sections/manifest.json, no hero), each with its manifest form (every kit section
+// that is no library pattern carries one; a library pattern is a swap target by its id, with no form check). No import
+// of library.mjs: a copy of the gate without it still runs (tests/gate-flow.mjs)
 let kits = null;
 export function kitSectionForms() {
   if (kits) return kits;
   kits = new Map();
   try {
     const m = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'assets', 'sections', 'manifest.json'), 'utf8'));
-    let lib = null; try { lib = loadLibrary().byId; } catch { /* no library: the manifest and the table */ }
     for (const e of Array.isArray(m) ? m : m.sections || []) if (e && e.id && !e.id.startsWith('hero-'))
-      kits.set(e.id, (typeof e.form === 'string' && e.form.trim()) || KIT_FORMS[e.id] || lib?.get(e.id)?.form || null);
+      kits.set(e.id, (typeof e.form === 'string' && e.form.trim()) || null);
   } catch { /* no manifest: no kit swaps */ }
   return kits;
 }
