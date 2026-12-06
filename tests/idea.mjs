@@ -178,9 +178,55 @@ const known = new Set([...lib.moves.map(m => m.id), ...lib.blocks.map(b => b.id)
   const res = checkIdea({ rows, signature: s, idea: i, lib, kind: 'place' });
   assert.equal(res.rows[0].verdict, 'kept');
   const gate = fs.readFileSync(path.join(SKILL, 'scripts/gate.mjs'), 'utf8');
-  assert.match(gate, /ideaGateChecks\(dot, SKILL\)/, 'gate.mjs does not run the idea check');
+  assert.match(gate, /ideaGateChecks\(dot, SKILL, html \|\| renderedHtml\)/, 'gate.mjs does not run the idea check on the page');
   assert.match(gate, /'idea\.md','idea\.json'/, 'the gate fingerprint does not cover idea.md and idea.json');
   for (const f of ['SKILL.md', 'references/gate.md']) assert.match(fs.readFileSync(path.join(SKILL, f), 'utf8'), /idea-missing/, f + ' does not name idea-missing');
   ok('the row, signature and idea parsers; gate.mjs runs the check and fingerprints idea.md and idea.json');
+}
+
+// ---------------------------------------------------------------- 6. what is built: a row called own and built as a common form
+// r11 Ostra: #sizes and #trial turned own by renaming their form words in sections.txt. The gate reads the page too.
+{
+  const { builtForms } = await import(pathToFileURL(path.join(SKILL, 'scripts/lib/idea.mjs')).href);
+  const sec = (id, body) => `<section id="${id}"><div class="wrap"><h2>A heading for ${id}</h2>${body}</div></section>`;
+  const icon = '<svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/></svg>';
+  const card = (i, pic = '') => `<article class="card">${pic}${i}<h3>Card ${i}</h3><p>One line about this card.</p></article>`;
+  const FORMS = {
+    icons: sec('icons', `<div class="cards">${[1, 2, 3].map(i => card(icon.replace('M4', 'M' + i))).join('')}</div>`),
+    cards: sec('cards', `<div class="cards">${[1, 2, 3].map(i => card('', `<img src="c${i}.jpg" alt="c">`)).join('')}</div>`),
+    zig: sec('zig', `<div class="rows">${[1, 2, 3].map(i => i % 2 ? `<div class="row"><img src="z${i}.jpg" alt="z"><div><h3>Row ${i}</h3><p>Words beside it.</p></div></div>` : `<div class="row"><div><h3>Row ${i}</h3><p>Words beside it.</p></div><img src="z${i}.jpg" alt="z"></div>`).join('')}</div>`),
+    logos: sec('logos', `<ul class="logos">${[1, 2, 3, 4, 5].map(i => `<li><img src="l${i}.svg" alt="Logo ${i}"></li>`).join('')}</ul>`),
+    slider: sec('slider', '<div class="quotes"><blockquote>Lovely stay.</blockquote></div><button aria-label="Previous">&lt;</button><button aria-label="Next">&gt;</button>'),
+    prices: sec('prices', `<div class="plans">${['€0', '€12', '€24'].map(p => `<div class="plan"><h3>Plan</h3><p>${p} a month</p><ul><li>Ten calls</li></ul></div>`).join('')}</div>`),
+    band: '<section id="band"><div class="wrap"><h2>Book a table for tonight</h2><p>We hold tables until seven.</p><a class="btn btn--primary" href="#b">Book a table</a></div></section>',
+    own: sec('own', '<ol class="route"><li>Pier, 18:00</li><li>Lock, 18:40</li></ol><svg role="img" viewBox="0 0 100 10"><path d="M0 5h100"/></svg><form><label>Party <input type="number"></label><button class="btn">Book</button></form>'),
+    two: sec('two', `<div class="cards">${[1, 2].map(i => card(icon)).join('')}</div>`),
+  };
+  const got = builtForms('<main>' + Object.values(FORMS).join('') + '</main>');
+  assert.deepEqual(Object.fromEntries(got), { icons: 'icon-feature-row', cards: 'three-card-row', zig: 'zigzag-rows', logos: 'logo-row', slider: 'testimonial-slider', prices: 'pricing-table', band: 'closing-cta-band' }, 'the built forms: ' + JSON.stringify(Object.fromEntries(got)));
+  // the gate: an own plan (section 4's river boat), its #deck built as three icon cards FAILs; an Unlike line keeps it
+  const rows = [
+    '#top | beat arrival | what is this | the name over the river at night with the season dates | ground page | family hero | width bleed | shows the river at night | stand-in photograph',
+    '#route | beat stage | where does the boat go | the river drawn as a route that draws itself as you scroll, the six stops lighting in turn with their times | ground page | family map | width wide | shows the route | built drawing',
+    '#deck | beat stage | where will we sit | the boat seen from above, a party stepper lighting the seats | ground page | family plan | width wide | shows the deck plan with the seats lit | built drawing',
+    '#book | beat close | how do we book | the booking form for a date and a party | ground page | family booking | width content | shows the booking form | built form',
+  ].join('\n') + '\n';
+  const sig = 'Signature: #route | the river route drawing itself stop by stop as the visitor scrolls | an SVG path with data-m-draw, the stops lit by data-scroll="steps"';
+  const idea = 'Kind: place\nIdea: an evening boat whose page is its route.\n#route | form: the river as one drawn line with six stops | motion: the line draws with the scroll, each stop lights as it passes\n#deck | form: the deck from above with a party stepper | motion: the seats light as the party grows\n';
+  const p = project({ rows, sig, idea });
+  check(p.dir);
+  const ownPage = '<main>' + sec('route', '<svg role="img" viewBox="0 0 100 10"><path d="M0 5h100"/></svg><ol><li>Pier</li><li>Lock</li></ol>') + sec('deck', '<svg role="img" viewBox="0 0 10 10"><rect width="10" height="10"/></svg><form><label>Party <input type="number"></label></form>') + '</main>';
+  assert.deepEqual(await ideaGateChecks(p.dot, SKILL, ownPage), [], 'the own rows built as their idea');
+  const cardsPage = ownPage.replace(/<section id="deck">[\s\S]*?<\/section>/, FORMS.icons.replace('id="icons"', 'id="deck"'));
+  let f = await ideaGateChecks(p.dot, SKILL, cardsPage);
+  assert.equal(f.length, 1, JSON.stringify(f)); assert.equal(f[0].check, 'idea-generic'); assert.match(f[0].msg, /#deck is called own .* icon-feature-row/);
+  // the signature built as a closing band FAILs too (a band is the expected close only on a row that is no signature)
+  f = await ideaGateChecks(p.dot, SKILL, ownPage.replace(/<section id="route">[\s\S]*?<\/section>/, FORMS.band.replace('id="band"', 'id="route"')));
+  assert.ok(f.some(x => /#route is called own .* closing-cta-band/.test(x.msg)), JSON.stringify(f));
+  // kept with an Unlike line: no finding
+  fs.appendFileSync(path.join(p.dot, 'idea.md'), 'Unlike: #deck | three cards, each a deck of the boat with its seats lit\n');
+  check(p.dir);
+  assert.deepEqual(await ideaGateChecks(p.dot, SKILL, cardsPage), [], 'an Unlike line keeps the built form');
+  ok('what is built: icon cards, photo cards, a zigzag, a logo row, a quote slider, a price table and a closing band are read from the page; a row called own and built as one FAILs idea-generic unless an Unlike line keeps it');
 }
 fs.rmSync(TMP, { recursive: true, force: true });

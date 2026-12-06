@@ -390,11 +390,93 @@ export function ideaVerdicts(result) {
   return F;
 }
 
+// ---------------------------------------------------------------- what is built (the gate reads the page too)
+// A row the idea check calls own may still be built as the common form: renaming the form's words in sections.txt
+// flipped two r11 rows to own (Ostra #sizes, #trial). The gate reads each section of the page for the structures the
+// studied sites show most (library/generic.json): a row of three or four alike cards with an icon, a title and text
+// (icon-feature-row) or a title and text (three-card-row), text and pictures alternating sides (zigzag-rows), a row of
+// four logos or more (logo-row), an arrow carousel (carousel-arrows) or a slider of quotes (testimonial-slider), three
+// price cards or more (pricing-table), a band of a heading, a line and a button alone (closing-cta-band).
+const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
+// a small tree of the markup: { tag, attrs, kids, text } (scripts, styles, templates and comments left out)
+export function htmlTree(html) {
+  const src = String(html || '').replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style|template)\b[\s\S]*?<\/\1>/gi, '');
+  const root = { tag: '#root', attrs: '', kids: [], text: '' };
+  const stack = [root];
+  const re = /<(\/?)([a-zA-Z][\w-]*)((?:[^>"']|"[^"]*"|'[^']*')*)>|([^<]+)/g;
+  let m;
+  while ((m = re.exec(src))) {
+    const top = stack[stack.length - 1];
+    if (m[4] !== undefined) { top.kids.push({ tag: '#text', text: m[4] }); continue; }
+    const tag = m[2].toLowerCase();
+    if (m[1]) { for (let i = stack.length - 1; i > 0; i--) if (stack[i].tag === tag) { stack.length = i; break; } continue; }
+    const el = { tag, attrs: m[3] || '', kids: [] };
+    top.kids.push(el);
+    if (!VOID.has(tag) && !/\/\s*$/.test(m[3] || '') && tag !== 'svg' || tag === 'svg' && !/\/\s*$/.test(m[3] || '')) stack.push(el);
+  }
+  return root;
+}
+const attr = (el, name) => { const m = new RegExp('\\s' + name + '\\s*=\\s*(?:"([^"]*)"|\'([^\']*)\'|([^\\s>]+))', 'i').exec(' ' + (el.attrs || '')); return m ? (m[1] ?? m[2] ?? m[3]) : null; };
+const els = el => (el.kids || []).filter(k => k.tag !== '#text');
+const textOf = el => el.tag === '#text' ? el.text : (el.kids || []).map(textOf).join(' ');
+const wordsOf = el => textOf(el).replace(/&[a-z#0-9]+;/gi, ' ').split(/\s+/).filter(w => /\p{L}|\d/u.test(w)).length;
+function walk(el, fn) { for (const k of els(el)) { fn(k); walk(k, fn); } }
+const has = (el, test) => { let hit = false; walk(el, k => { if (!hit && test(k)) hit = true; }); return hit; };
+const isPic = k => ['img', 'picture', 'video'].includes(k.tag) || k.tag === 'svg' && /role\s*=\s*"img"/.test(k.attrs || '');
+const isIcon = k => k.tag === 'svg' && !/role\s*=\s*"img"/.test(k.attrs || '') || /\b(?:icon|ic|glyph|i)\b/.test(attr(k, 'class') || '') && ['span', 'i', 'svg', 'img'].includes(k.tag);
+const isHead = k => /^h[2-4]$/.test(k.tag);
+const PRICE = /(?:[€$£¥]\s?\d|\d[\d.,]*\s?(?:€|EUR|USD|GBP|kr)\b)/;
+const sig = k => k.tag + '.' + ((attr(k, 'class') || '').trim().split(/\s+/)[0] || '');
+// the generic structure one section is built as, else null
+export function builtForm(section) {
+  const found = [];
+  if (has(section, k => k.tag === 'button' && /\b(?:prev(?:ious)?|next|back|forward)\b/i.test((attr(k, 'aria-label') || '') + ' ' + textOf(k))) || has(section, k => /\b(?:carousel|slider|swiper|splide|glide|slick)\b/i.test(attr(k, 'class') || ''))) {
+    found.push(has(section, k => k.tag === 'blockquote') ? 'testimonial-slider' : 'carousel-arrows');
+  }
+  walk(section, c => {
+    const kids = els(c);
+    if (kids.length < 3) return;
+    const groups = new Map();
+    for (const k of kids) groups.set(sig(k), [...(groups.get(sig(k)) || []), k]);
+    for (const alike of groups.values()) {
+      if (alike.length < 3) continue;
+      if (alike.length >= 4 && alike.every(k => wordsOf(k) <= 2 && (isPic(k) || has(k, isPic) || has(k, x => x.tag === 'svg')))) found.push('logo-row');
+      else if (alike.every(k => PRICE.test(textOf(k)) && has(k, x => x.tag === 'ul'))) found.push('pricing-table');
+      else if (alike.length <= 4 && alike.every(k => has(k, isHead) && has(k, x => x.tag === 'p'))) {
+        const pics = alike.map(k => { const order = []; walk(k, x => { if (isPic(x)) order.push('pic'); else if (isHead(x)) order.push('head'); }); return order; });
+        const picFirst = pics.map(o => o.indexOf('pic') >= 0 && o.indexOf('pic') < o.indexOf('head'));
+        const alternates = pics.every(o => o.includes('pic')) && picFirst.some((v, i) => i > 0 && v !== picFirst[i - 1]);
+        if (alternates || pics.every(o => o.includes('pic')) && alike.some(k => /\b(?:zigzag|alternat\w*|reverse|mirror(?:ed)?|flip(?:ped)?)\b/i.test(attr(k, 'class') || ''))) found.push('zigzag-rows');
+        else if (alike.every(k => has(k, isIcon) && !has(k, isPic))) found.push('icon-feature-row');
+        else if (alike.length === 3 || alike.length === 4) found.push('three-card-row');
+      }
+    }
+  });
+  if (!found.length) {
+    const inner = { ...section };
+    const plain = !has(inner, x => isPic(x) || ['form', 'ul', 'ol', 'table', 'input', 'select', 'textarea', 'dl', 'canvas', 'iframe', 'blockquote'].includes(x.tag) || x.tag === 'svg' && !/\bm-arrow\b/.test(attr(x, 'class') || ''));
+    const heads = []; walk(section, x => { if (/^h[1-6]$/.test(x.tag)) heads.push(x); });
+    const buttons = []; walk(section, x => { if ((x.tag === 'a' || x.tag === 'button') && /\bbtn\b/.test(attr(x, 'class') || '')) buttons.push(x); });
+    if (plain && heads.length === 1 && heads[0].tag === 'h2' && buttons.length >= 1 && buttons.length <= 2 && wordsOf(section) <= 45) found.push('closing-cta-band');
+  }
+  return found[0] || null;
+}
+// each <section id> of the page's main (or the page) with the generic structure it is built as
+export function builtForms(html) {
+  const out = new Map();
+  const root = htmlTree(html);
+  let main = null; walk(root, k => { if (!main && k.tag === 'main') main = k; });
+  walk(main || root, k => { if (k.tag === 'section' && attr(k, 'id')) { const f = builtForm(k); if (f) out.set(attr(k, 'id'), f); } });
+  return out;
+}
+
 // ---------------------------------------------------------------- the gate
 // FAIL idea-missing: .taste-skill/sections.txt exists and idea.json is missing, or was written for another
 // sections.txt, idea.md or signature line (idea-check.mjs records their fingerprints). FAIL idea-generic: the signature
-// is not own, or more than a third of the rows stay generic. No sections.txt: no check. No library: idea-missing only.
-export async function ideaGateChecks(dot, skillDir) {
+// is not own, or more than a third of the rows stay generic, or a row called own is built on the page as a common form
+// (builtForms: a card row, a zigzag, a logo row, a carousel, a price table, a closing band) with no Unlike line; the
+// signature row built so FAILs as well. No sections.txt: no check. No library: idea-missing only. html: the page.
+export async function ideaGateChecks(dot, skillDir, html = '') {
   const read = f => { try { return fs.readFileSync(path.join(dot, f), 'utf8'); } catch { return null; } };
   const sections = read('sections.txt');
   if (sections === null || !parseRows(sections).length) return [];
@@ -414,6 +496,21 @@ export async function ideaGateChecks(dot, skillDir) {
   try { lib = loadIdeaLibrary(skillDir); } catch { return []; }
   let rowForms = null;
   try { rowForms = (await import('../library.mjs')).rowForms; } catch { /* no deal module beside the gate: no kit top-up */ }
-  const result = checkIdea({ rows: parseRows(sections), signature: sig, idea: parseIdea(ideaText || ''), lib, kind: rec.kind, rowForms });
-  return ideaVerdicts(result).map(v => ({ check: 'idea-generic', where: v.what === 'signature' ? '.taste-skill/copy.md (Signature)' : '.taste-skill/sections.txt', msg: v.msg, fix: v.fix }));
+  const idea = parseIdea(ideaText || '');
+  const rows = parseRows(sections);
+  const result = checkIdea({ rows, signature: sig, idea, lib, kind: rec.kind, rowForms });
+  const out = ideaVerdicts(result).map(v => ({ check: 'idea-generic', where: v.what === 'signature' ? '.taste-skill/copy.md (Signature)' : '.taste-skill/sections.txt', msg: v.msg, fix: v.fix }));
+  // what is built: a row the words call own, built as a common form, with no Unlike line (r11 Ostra: two rows turned own
+  // by renaming their form words). A closing band on the close row is the expected close, unless that row is the signature
+  if (html) {
+    const built = builtForms(html);
+    const share = id => Math.round(((lib.generic?.forms || []).find(g => g.id === id)?.share || 0) * 100);
+    for (const r of result.rows) {
+      const form = built.get(r.id);
+      if (!form || r.verdict !== 'own' || idea.unlike.get(r.id) || rows.find(x => x.id === r.id)?.unlike) continue;
+      if (EXPECTED.has(form) && !r.signature) continue;
+      out.push({ check: 'idea-generic', where: 'section#' + r.id, msg: '#' + r.id + ' is called own in the plan, and the page builds it as ' + form + ' (the common form on ' + share(form) + '% of studied sites)', fix: 'build the own idea the row names, or keep the common form with "Unlike: #' + r.id + ' | <what makes yours unlike it>" in .taste-skill/idea.md and run idea-check.mjs again' });
+    }
+  }
+  return out;
 }
