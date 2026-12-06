@@ -25,6 +25,7 @@ import { runCheck } from './run-check.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SKILL = path.join(ROOT, 'skills', 'taste-skill');
 const ok = (m) => console.log('ok - ' + m);
+const ONLY = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1] : '';
 
 // ---------------------------------------------------------------- the audit of every kit section (no browser)
 // capitals or a monospace face on a small label are banned (SKILL.md, Never); a rule set only on a lively or loud page
@@ -80,6 +81,23 @@ export function auditSection(id, html) {
   assert.deepEqual(auditSection('x', '<style>:root:is([data-temper="lively"], [data-temper="loud"]) [data-pattern="x"] .w { text-transform: uppercase; }</style><section><div class="wrap"><h2>Plans</h2><ul><li>Ten calls</li></ul></div></section>'), [], 'capitals set for a lively page only');
   ok(`the audit: ${manifest.length} kit sections carry no check-icon list, kicker, small label in capitals or monospace, second .wrap, long h2, rainbow of icons or glow; each ban is seen on a bad section`);
 }
+// ---------------------------------------------------------------- the dealt scene's stage (no browser)
+// r11 Pebble, Tempo, Ostra waived no-visual, empty-band, empty-area, one-section and cramped on the scene they were dealt;
+// Fika, Kanto and Lumen built the relay and the window scene. On a section that holds a kit scene those checks are a
+// WARN (lib/scene-stage.mjs); on any other section, or a scene id the kit does not ship, they stay FAILs
+{
+  const { sceneStage, STAGE_CHECKS } = await import(new URL('../skills/taste-skill/scripts/lib/scene-stage.mjs', import.meta.url).href);
+  for (const scene of ['dot-becomes-the-full-stop', 'letter-bar-floods-the-ground', 'window-relay-with-stamps', 'window-names-its-parts']) {
+    const html = `<main><section id="work"><div class="wrap"><h2>Work</h2></div></section><section class="sc scene" id="stage" data-big-scene="${scene}"><div class="scene-stage"></div></section><section id="next"><div class="wrap"><h2>Next</h2></div></section></main>`;
+    const f = [...STAGE_CHECKS].map((check) => ({ check, sev: 'FAIL', sel: check === 'empty-band' ? 'section#stage / section#next' : 'section#stage', msg: 'r11' }));
+    const out = sceneStage([...f, { check: 'no-visual', sev: 'FAIL', sel: 'section#work', msg: 'plain' }, { check: 'links', sev: 'FAIL', sel: 'section#stage', msg: 'a dead link' }], html);
+    assert.ok(out.slice(0, f.length).every((x) => x.sev === 'WARN' && x.msg.includes(scene)), scene + ': ' + JSON.stringify(out));
+    assert.deepEqual(out.slice(f.length).map((x) => x.sev), ['FAIL', 'FAIL'], scene + ': a plain section or another check lost its FAIL');
+    const own = sceneStage(f, html.replace(`data-big-scene="${scene}"`, 'data-big-scene="my-own-scene"'));
+    assert.ok(own.every((x) => x.sev === 'FAIL'), scene + ': a scene id the kit does not ship lost its FAILs');
+  }
+  ok('the dealt scene\'s stage: no-visual, empty-band, empty-area, one-section, cramped and section-height are a WARN on a kit scene\'s section (the four r11 scenes), FAILs on a plain section, another check or a scene of the builder\'s own');
+}
 if (process.argv.includes('--no-browser')) { console.log('kit-sections: browser checks skipped (--no-browser)'); process.exit(0); }
 const TMP = fs.mkdtempSync(path.join(process.env.TASTE_SKILL_TMP || os.tmpdir(), 'kit-sections-'));
 const profile = process.env.TASTE_SKILL_CHROME_PROFILE || path.join(TMP, 'profile');
@@ -103,7 +121,7 @@ const at = (f, check, id) => f.filter((x) => x.check === check && x.sev === 'FAI
 
 // ---------------------------------------------------------------- data-figure="giant"
 const giant = (id, attrs, fig, cls = 'giant') => `<section class="section" id="${id}"${attrs}><div class="wrap"><h2>Sunday was our busiest night</h2><div class="${cls}"${fig}>64,112</div><p>Commanders in orbit at once, without a queue.</p></div></section>`;
-{
+if (!ONLY || ONLY === 'giant') {
   const PAT = ' data-pattern="sec-figures-one-giant-counted-figure"';
   const f = await check('giant', giant('g1', PAT, ' data-figure="giant"') + giant('g2', PAT, ' data-figure="giant"'));
   assert.deepEqual(at(f, 'no-visual', 'g1').map((x) => x.msg), [], 'the first giant figure in its pattern is the picture: ' + show(at(f, 'no-visual', 'g1')));
@@ -119,7 +137,7 @@ const giant = (id, attrs, fig, cls = 'giant') => `<section class="section" id="$
 // ---------------------------------------------------------------- data-cards="goods"
 const tile = (img, name, price) => `<li class="tile"><img src="assets/layout/img/photo-${img}.jpg" alt="${name}"><h3>${name}</h3>${price ? `<p>${price}</p>` : '<p>Roasted on Tuesday</p>'}</li>`;
 const goods = (id, attrs, imgs, priced = true) => `<section class="section" id="${id}"${attrs}><div class="wrap"><h2>Roasted this week</h2><ul class="goods">${imgs.map((n, i) => tile(n, ['Kenya Kiambu', 'Peru Cajamarca', 'Brazil Mogiana', 'Ethiopia Guji'][i], priced ? `€${14 + i}` : '')).join('')}</ul></div></section>`;
-{
+if (!ONLY || ONLY === 'goods') {
   const PAT = ' data-pattern="sec-product-grid-mood-photo-break" data-cards="goods"';
   const f = await check('goods', goods('c1', PAT, [1068, 1081, 559, 509]) + goods('c2', ' data-pattern="sec-product-grid-mood-photo-break"', [650, 855, 887, 923])
     + goods('c3', PAT, [949, 954, 949, 954]) + goods('c4', PAT, [1068, 1081, 559, 509], false));
@@ -136,17 +154,19 @@ const mount = (id, tweak = (x) => x) => {
   const html = fs.readFileSync(path.join(SKILL, 'assets/sections', id + '.html'), 'utf8');
   return { style: tweak((html.match(/<style data-section>([\s\S]*?)<\/style>/) || [, ''])[1]), section: tweak(html.match(/<section\b[\s\S]*<\/section>/)[0].replace(/\.\.\//g, 'assets/')) };
 };
-async function mounted(name, parts) {
+// rules: the rule checks at 1440 (cramped); without them the layout's own tests run as the gate's quick check does
+// (the rule flags leave out the container tests, which read the one .wrap of a section)
+async function mounted(name, parts, rules = true) {
   const file = path.join(TMP, name + '.html');
   fs.writeFileSync(file, `<!doctype html><html lang="en" data-type="service"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Field Office: buildings and brands</title><link rel="stylesheet" href="assets/system.css"><link rel="stylesheet" href="assets/motion/motion.css"><style>${parts.map((x) => x.style).join('\n')}</style></head><body><main>
 <section class="hero section"><div class="wrap"><h1>Buildings and brands from Leipzig</h1><img src="assets/layout/img/photo-1068.jpg" alt="The studio" style="display:block;width:100%;height:420px;object-fit:cover;margin-top:40px"></div></section>
 <section class="section" id="work"><div class="wrap"><h2>Four projects a year</h2><p>We take on four new projects a year, each from the first sketch to the opening.</p></div></section>
 ${parts.map((x) => x.section).join('\n')}</main><footer class="footer"><div class="wrap"><p>Field Office</p></div></footer></body></html>`);
-  const r = await runCheck([path.join(SKILL, 'scripts/consistency.mjs'), file, '--quick', '--widths', '1440', '--json', '--no-sweep', '--no-narrow', '--no-motion', '--rules-widths', '1440', '--no-visuals', '--no-address', '--no-rhythm', '--no-motion-hooks', '--no-area', '--no-story', '--no-choices', '--profile', profile, '--out', path.join(TMP, name)], TMP, 480000);
+  const r = await runCheck([path.join(SKILL, 'scripts/consistency.mjs'), file, '--quick', '--widths', '1440', '--json', '--no-sweep', '--no-narrow', '--no-motion', ...(rules ? ['--rules-widths', '1440', '--no-visuals', '--no-address', '--no-rhythm', '--no-motion-hooks', '--no-area', '--no-story', '--no-choices'] : []), '--profile', profile, '--out', path.join(TMP, name)], TMP, 480000);
   if (r.timedOut || ![0, 1].includes(r.status)) throw new Error(name + ': ' + (r.error || r.stderr));
   return JSON.parse(r.stdout.slice(r.stdout.indexOf('{'))).widths.flatMap((w) => w.findings);
 }
-{
+if (!ONLY || ONLY === 'wide') {
   const CLOSE = 'sec-close-cta-wordmark-rises-under-action';
   const pad = (f) => f.filter((x) => x.check === 'cramped' && x.sev === 'FAIL' && /padded bottom/.test(x.msg) && /Have a building in mind/.test(x.sel || ''));
   const now = await mounted('close-word', [mount(CLOSE)]);
@@ -157,12 +177,13 @@ ${parts.map((x) => x.section).join('\n')}</main><footer class="footer"><div clas
   ok('cramped: the wordmark close keeps the page\'s bottom air; with its padding at 0 (r11) it FAILs');
   const WIDE = ['sec-pinned-giant-word-sequence', 'sec-edge-split-title-above-full-width-media', 'sec-split-title-closing-on-growing-media'];
   const twoWraps = (f) => f.filter((x) => x.check === 'container-edges' && x.sev === 'FAIL' && /wraps and needs one child/.test(x.msg));
-  const wide = await mounted('one-wrap', WIDE.map((id) => mount(id)));
+  const wide = await mounted('one-wrap', WIDE.map((id) => mount(id)), false);
   assert.deepEqual(twoWraps(wide).map((x) => x.msg), [], 'a wide kit section with more than one .wrap: ' + show(twoWraps(wide)));
   // the other way: the giant-word section as r11 copied it, its heading and its steps in two .wrap
   const old = mount(WIDE[0], (x) => x.replace(/<div data-scroll="steps">\s*<div class="verbs">/, '</div>\n  <div data-scroll="steps">\n    <div class="wrap verbs">').replace(/<\/div>\s*<\/div>\s*<\/section>$/, '</div>\n</section>'));
   assert.ok(/<\/div>\s*<div data-scroll="steps">\s*<div class="wrap verbs">/.test(old.section), 'the r11 markup was not rebuilt: ' + old.section.slice(0, 400));
-  assert.ok(twoWraps(await mounted('two-wraps', [old])).length === 1, 'two .wrap in the giant-word section passed');
+  const two = await mounted('two-wraps', [old], false);
+  assert.ok(twoWraps(two).length === 1, 'two .wrap in the giant-word section passed: ' + show(two.filter((x) => /wrap|container/.test(x.check + x.msg))));
   ok('container-edges: the giant-word, edge-split and closing-band sections hold one .wrap with their wide rows inside it; the r11 giant-word markup (two .wrap) FAILs');
 }
 fs.rmSync(TMP, { recursive: true, force: true });
