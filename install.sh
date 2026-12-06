@@ -111,7 +111,7 @@ if [[ $mode == uninstall ]]; then
         if owned_by_repo "$link"; then
           remove_link "$link"; echo "removed  $link"
         fi
-      elif [[ -d $link && -f $link/SKILL.md ]] && grep -q "$(basename "$link")" <(for d in "$SKILLS_DIR"/*/; do install_name "$d/SKILL.md"; done) 2>/dev/null; then
+      elif [[ -d $link && -f $link/SKILL.md ]] && grep -Fqx -- "$(basename "$link")" <(for d in "$SKILLS_DIR"/*/; do install_name "$d/SKILL.md"; done) 2>/dev/null; then
         echo "left     $link (a copy, not a link -- delete it by hand)" >&2
         problems=$((problems + 1))
       fi
