@@ -223,8 +223,11 @@ if (want('phone-view')) {
   if (browser) {
     const pair = fs.readFileSync(path.join(SKILL, 'assets/craft/pairs/phone-app.html'), 'utf8');
     const styles = [...pair.matchAll(/<style>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n');
-    const finished = pair.slice(pair.indexOf('<div class="ph" role="img"'), pair.indexOf('<!-- 4. two cards')).replace('<div class="ph" role="img"', '<div class="ph" data-ui role="img"');
-    const crude = pair.slice(pair.indexOf('<div class="cr-phone" role="img"'), pair.indexOf('<p class="cr-stat">')).replace('<div class="cr-phone" role="img"', '<div class="cr-phone" data-ui role="img"');
+    // each phone runs from its own div to the marker after it (the finished phone's fourth comment, the crude one's
+    // stat): a marker that is gone would slice to the end of the file and break the fixture page, so both must be found
+    const cut = (from, to) => { const a = pair.indexOf(from), b = pair.indexOf(to, a); assert.ok(a > 0 && b > a, 'the pair has ' + from + ' and then ' + to); return pair.slice(a, b); };
+    const finished = cut('<div class="ph" role="img"', '<!-- 4. ').replace('<div class="ph" role="img"', '<div class="ph" data-ui role="img"');
+    const crude = cut('<div class="cr-phone" role="img"', '<p class="cr-stat">').replace('<div class="cr-phone" role="img"', '<div class="cr-phone" data-ui role="img"');
     assert.ok(finished.length > 2000 && crude.length > 200, 'the pair\'s two phones were found');
     const html = `<!doctype html><html lang="en" data-type="software"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pebble: a habit tracker for iPhone and Android</title>
 <link rel="stylesheet" href="assets/system.css"><link rel="stylesheet" href="assets/layout/layout.css"><style>${styles}

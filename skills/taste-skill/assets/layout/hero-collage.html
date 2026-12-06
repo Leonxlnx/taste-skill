@@ -72,9 +72,11 @@
 @media (max-width: 639px) {
   .hero[data-work-window]:not(.hero--peek) .d-rows > :nth-child(n+3) { display: none; }
 }
-/* two scroll moments (data-scroll="scrub": motion.js sets --m-p from 0 to 1 as the block crosses the screen): the
-   window rises a little as the hero leaves, the middle card's stage drifts against its panel; still under reduced motion */
-.hero__art[data-scroll] > .ly-piece--main { translate: 0 calc(var(--m-p, 0) * -48px); }
+/* two scroll moments (data-scroll="scrub": motion.js sets --m-p from 0 to 1 over the block's range): the window sinks
+   96px into its frame as the hero leaves (data-range="exit": it stands where it is laid out until the frame is past the
+   screen's middle; the frame's bottom edge cuts it, as it always does; about 80px is the least a visitor sees as a move,
+   motion-missing), the middle card's stage drifts against its panel; still under reduced motion */
+.hero__art[data-scroll] > .ly-piece--main { translate: 0 calc(var(--m-p, 0) * 96px); }
 .open-cards .panel[data-scroll] .stage { translate: 0 calc((0.5 - var(--m-p, 0.5)) * 32px); }
 @media (prefers-reduced-motion: reduce) { .hero__art[data-scroll] > .ly-piece--main, .open-cards .panel[data-scroll] .stage { translate: none; } }
 @media (min-width: 640px) {
@@ -119,7 +121,7 @@
         <div class="btn-row"><a class="btn btn--primary" href="#how">Start free for 30 days</a><a class="btn btn--secondary" href="#how">Book a demo</a></div>
         <p class="hero__proof">Reads sales from Square, SumUp and Zettle.</p>
       </div>
-      <div class="hero__art span-5 start-8" data-scroll="scrub" role="img" aria-label="Pickwell's stock list with oat milk running low, and an order sent to a wholesaler">
+      <div class="hero__art span-5 start-8" data-scroll="scrub" data-range="exit" role="img" aria-label="Pickwell's stock list with oat milk running low, and an order sent to a wholesaler">
         <div class="ly-piece ly-piece--main d-win" data-ui aria-hidden="true">
           <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span>Pickwell · Corner Shop, Stockbridge</span></div>
           <div class="d-win__body">
