@@ -13,13 +13,14 @@
    1 to 7, the button on the right line. Under it the client's name in the display face across the wrap, as large as
    the wrap holds, one photograph of the work set into it as a pill between the two words (the editorial hero's move); each letter rises from below as the section scrolls in (data-scroll="scrub" with data-range="enter",
    --i per letter), so the name assembles left to right and stands still once the section is on screen. The name and its pill are
-   decoration here (aria-hidden): the heading carries the words. */
+   decoration here (aria-hidden): the heading carries the words. The section keeps the page's bottom padding: the name
+   ends the page with its air under it, never on the section's edge (r11 Lumen: padding 0 FAILed cramped); the name keeps .2em under its line box, where the
+   letters' own box reaches. */
 [data-pattern="sec-close-cta-wordmark-rises-under-action"] {
   & :is(h2 + *, h2 + p + *) { margin-top: 0; }
-  padding-bottom: 0 !important;
   & .head { display: flex; justify-content: space-between; align-items: end; gap: var(--s-6); flex-wrap: wrap; }
   & .head h2 { max-width: 14ch; }
-  & .name { display: flex; align-items: baseline; margin-top: var(--s-9); overflow: clip; padding: .14em 0 .04em;
+  & .name { display: flex; align-items: baseline; margin-top: var(--s-9); overflow: clip; padding: .14em 0 .2em;
     font: var(--display-weight) clamp(44px, 16.8vw, 246px)/.86 var(--font-display); letter-spacing: -.02em; white-space: nowrap; }
   & .name span { display: inline-block; }
   & .name .word-photo { flex: none; width: 1.5em; height: .62em; margin: 0 .08em; align-self: center; border-radius: 999px; overflow: hidden; translate: 0 .04em; }

@@ -14,11 +14,14 @@
    photograph grows to nearly the full width (data-scroll="scrub" over the pinned range, --m-p). The line and the button
    sit under it. Without motion: the words above, the photograph at full size, the line under. */
 [data-pattern="sec-split-title-closing-on-growing-media"] {
+  /* one .wrap holds the pinned band and the line under it; with motion on a desktop the band runs to the screen's edges
+     from inside it (the section is its container: 50cqw is half the section) */
+  container-type: inline-size;
   /* a picture fills its box whatever its own size, so boxes in one row stay equal */
   & :is(figure, .media, .tile, [data-step-media]):not([data-scroll="parallax"]):has(> img) { position: relative; min-height: 0; }
   & :is(figure, .media, .tile, [data-step-media]):not([data-scroll="parallax"]) > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   & .words { display: flex; justify-content: space-between; font-family: var(--font-display); font-size: clamp(64px, 11vw, 168px); line-height: .9; letter-spacing: -.03em; font-style: italic; }
-  & .media { width: min(100% - 2 * var(--gut), 1280px); margin: 56px auto 0; aspect-ratio: 16 / 9; min-height: 0; border-radius: var(--r-sm); overflow: clip; }
+  & .media { width: 100%; margin: 56px auto 0; aspect-ratio: 16 / 9; min-height: 0; border-radius: var(--r-sm); overflow: clip; }
   & .media img { width: 100%; height: 100%; object-fit: cover; }
   & .end { display: grid; justify-items: center; text-align: center; gap: var(--s-6); margin-top: 72px; }
   & .end p { font-size: var(--t-lead); color: var(--muted); max-width: 30ch; }
@@ -26,7 +29,7 @@
 html.m-live main > section[data-pattern="sec-split-title-closing-on-growing-media"] { padding-top: 0; }
 @media (min-width: 1024px) {
   html.m-live [data-pattern="sec-split-title-closing-on-growing-media"] {
-    & .pin { height: calc(var(--vh100, 100svh) * 2); }
+    & .pin { height: calc(var(--vh100, 100svh) * 2); margin-inline: calc(50% - 50vw); margin-inline: calc(50% - 50cqw); }
     & .stage { position: sticky; top: 0; height: var(--vh100, 100svh); display: grid; place-items: center; overflow: clip; }
     & .media { position: absolute; inset: 0; margin: auto; width: 89vw; height: auto; scale: calc(.26 + .74 * var(--m-p)); }
     & .words { position: absolute; inset: 0; align-items: center; padding-inline: var(--gut); z-index: 1; color: #fff; mix-blend-mode: difference; pointer-events: none; }
@@ -42,16 +45,18 @@ html.m-live main > section[data-pattern="sec-split-title-closing-on-growing-medi
 <body>
 <main>
 <section data-pattern="sec-split-title-closing-on-growing-media" class="brand-studio ground-inverse">
+  <div class="wrap">
   <div class="pin" data-scroll="scrub" data-range="contain">
     <div class="stage">
-      <div class="wrap words-wrap"><p class="words" data-reveal="lines" aria-label="Start here"><span>Start</span> <span>here</span></p></div>
+      <div class="words-wrap"><p class="words" data-reveal="lines" aria-label="Start here"><span>Start</span> <span>here</span></p></div>
       <figure class="media"><img src="../objects/photo-kit/photos/platform.jpg" alt="A woman on a platform as a train blurs past" loading="lazy"></figure>
     </div>
   </div>
-  <div class="wrap"><div class="end" data-reveal="stagger">
+  <div class="end" data-reveal="stagger">
     <p>We take on four new projects a year. Tell us about yours.</p>
     <a class="btn btn--primary" href="#contact">Write to us</a>
-  </div></div>
+  </div>
+  </div>
 </section>
 </main>
 <script type="module" src="../motion/motion.js"></script>

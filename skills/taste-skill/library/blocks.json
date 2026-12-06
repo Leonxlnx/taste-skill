@@ -2014,7 +2014,7 @@
   {
    "id": "sec-bento-ruled-spec-sheet-cells",
    "type": "section",
-   "does": "A sheet of cells cut by dashed rules on the page ground: a wide cell of three check lists over two cells, one with a large counted figure and one with a small table from the...",
+   "does": "A sheet of cells cut by dashed rules on the page ground: a wide cell of three lists over two cells, one with a large counted figure and one with a small table from the product.",
    "keywords": [
     "count",
     "grid",
@@ -2027,7 +2027,7 @@
     "rule",
     "ground",
     "wide",
-    "check"
+    "list"
    ],
    "where": "assets/sections/sec-bento-ruled-spec-sheet-cells.html",
    "fits": [
@@ -2044,7 +2044,7 @@
   {
    "id": "sec-bento-sliding-colour-panels",
    "type": "section",
-   "does": "Three wide panels in a row, each a large title, three checks and a button beside one product view.",
+   "does": "Three wide panels in a row, each a large title, three points and a button beside one product view.",
    "keywords": [
     "scrub",
     "horizontal",
@@ -2054,7 +2054,7 @@
     "panel",
     "wide",
     "title",
-    "check",
+    "point",
     "button",
     "product",
     "view",
@@ -2400,7 +2400,7 @@
   {
    "id": "sec-pricing-open-columns-one-accent",
    "type": "section",
-   "does": "Three plans as open columns on a dark ground, no cards and no rules: a name, a large price, one line, a button and a list of checks.",
+   "does": "Three plans as open columns on a dark ground, no cards and no rules: a name, a large price, one line, a button and a list of points.",
    "keywords": [
     "price",
     "pricing",
