@@ -1,6 +1,6 @@
 # Moments
 
-Every page takes at least two scroll-driven moments that suit its content (house rule 5), quiet pages too; the plan deals them from the library moves. Pass `--motion ask` when the brief asks for more.
+A moment is a smaller set piece than a scene. Every page already has its floor (two scroll-driven moves from the library, house rule 5) and its one big moment (a scene or a kit section that holds its stage: `motion.md`, The peak). A lively or loud page, or `--motion ask` when the brief asks for more, takes one moment besides, in another third of the page than the big moment.
 
 ```sh
 node <skill>/scripts/moments.mjs pick --page service --motion ask --sections 7 --carry photos,steps --history .taste-skill/history.json
@@ -10,8 +10,8 @@ node <skill>/scripts/moments.mjs pick --page service --motion ask --sections 7 -
 
 | Moment | Use it on | What the content supplies |
 | --- | --- | --- |
-| `photo-chapters` | A picture story | Three or four related photographs, each with a title and two lines. The steps scroll past a small sticky side photograph. On a phone each photograph flows above its words. |
-| `pinned-chapters` | A process or product explanation | Two steps or short descriptions flow beside their frames. Only the small side frame sticks on desktop. Phones show each step with its frame. |
+| `photo-chapters` | A picture story | Three or four related photographs, each with a title and two lines. The steps scroll past a sticky photograph half the screen wide. On a phone each photograph flows above its words. |
+| `pinned-chapters` | A process or product explanation | Two steps or short descriptions flow beside their frames. The frame, half the screen wide, sticks on desktop. Phones show each step with its frame. |
 | `picture-develops` | An existing section’s main picture | One clear subject from the carried photographs, at least half the container wide. Use the film look. |
 | `window-parallax` | A wide picture already in the section | A photograph with room above and below its subject for a small crop. |
 | `closing-lift` | The close | A closing photograph, line and action. Light text needs a calm, dark lower third. Use a solid reading band if the crop is bright. |
@@ -33,6 +33,6 @@ Quiet pages exclude `word-highlight`, `picture-develops` and `closing-lift`. Kee
 
 Film the live range at 1440 and 390. Keep one plain section between set pieces. Every frame preserves reading order, whole sentences and legible words. Check display type at 3:1 and body type at 4.5:1 against the pixels behind them. The effect must visibly change its host without moving the layout.
 
-A stretch with less than 12% of the viewport different from the ground may last at most 0.15 screen. An empty panel in a second colour still counts as empty. Allow at most one screen of held scroll per chapter with its own picture or per 25 words. Reveal anything to read or buy within a quarter screen and 300 ms. Use the client’s picture where a picture carries the effect. Its crop and the material in the brief must meet the part’s needs.
+A stretch with less than 12% of the viewport different from the ground may last at most 0.15 screen; display type that fills its own statement screen is exempt while its words are on screen. An empty panel in a second colour still counts as empty. Allow at most one screen of held scroll per chapter with its own picture or per 25 words. Reveal anything to read or buy within a quarter screen and 300 ms. Use the client’s picture where a picture carries the effect. Its crop and the material in the brief must meet the part’s needs.
 
 Animate transforms, clips or opacity. Keep per-frame custom properties off elements with more than 20 descendants. Never animate top, height, width or a mask image in a set piece. Without script and under reduced motion, show the complete content in ordinary flow.

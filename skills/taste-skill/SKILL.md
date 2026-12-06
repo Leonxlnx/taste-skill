@@ -49,14 +49,20 @@ These ten win over everything else in this skill.
    is complete and correct without script: a counter shows its final number, nothing waits hidden.
 3. **Keep the hero's headline, lead, action and terms in one stack.** Size a content-led opening to its words between 72 and 100svh. A large picture or product window can fill the screen. A complete heading from the next section may show.
 4. **Equal left and right content edges.**
-5. **Every page moves like a professional site** (`motion.md`, `assets/sections/`): the hero
-   enters with a stagger (headline by line, then lead, action, picture); every content section
-   reveals on scroll (heading lines rise from a mask, the content staggers, pictures open by clip or
-   scale); at least two scroll-driven moments from the dealt library moves (a pin with steps, scrub,
-   pan, sticky stack, parallax, media scale, marquee, colour turn, counter); buttons, cards, links
-   and pictures answer hover with motion. Reveals take 600 to 900ms on `cubic-bezier(.16,1,.3,1)`,
-   stagger 60 to 90ms, travel 16 to 32px, never a bounce. Reduced motion: everything in place; no
-   script: everything visible. Shaders and WebGL: tech and gaming pages only.
+5. **Every page moves like a professional site, and has one big moment** (`motion.md`,
+   `assets/sections/`, `assets/scenes/`).
+   - **The floor, everywhere:** the hero enters with a stagger (headline by line, then lead, action,
+     picture); every content section reveals on scroll (heading lines rise from a mask, the content
+     staggers, pictures open by clip or scale); at least two scroll-driven moves from the dealt
+     library moves, each built with its kit attribute at that attribute's range; buttons, cards,
+     links and pictures answer hover with motion. Reveals take 600 to 900ms on
+     `cubic-bezier(.16,1,.3,1)`, stagger 60 to 90ms, travel 16 to 32px, never a bounce.
+   - **The peak, once:** one big moment a page, quiet pages too: a held or scrubbed stage that
+     changes at least half the screen over 1.5 to 3 screens of scroll, built from the dealt scene
+     or kit section (the plan's `big moment` line) and finished to the bar of the studied sites.
+     The small ranges above are for reveals, never for it: keep its pin, its sizes and its range.
+   Reduced motion: everything in place; no script: everything visible. Shaders and WebGL: tech and
+   gaming pages only.
 6. **Show the thing itself, in one picture language a page.** A photographic page: photographs,
    the product's UI as live HTML, charts, icons. A drawn page (a game world, a mascot app, an
    illustrated brand): drawings in one style (`data-drawn`), never beside a photograph. Without the
@@ -211,7 +217,7 @@ world within the limits of `expressive.md`, each naming its source.
      mark, a chart, photo direction). Read the ones printed and use each where its condition holds: `subskills/<name>/SKILL.md`.
    - **Parts.** Pass actual content with `--has ui,views:2,steps,logos:6,questions,periods:2,pictures:3,compare,command,film,form`. Mount the matching parts from the plan. Script the single dealt demo in its named window. Other product windows run no scripted loop of their own; they take the page's entrance, reveals and scroll moves like every section.
    - **Patterns from the library.** The plan deals up to 6 section patterns from 312 studied sites (`references/library.md`), each on a row of your section plan whose form it fits (a kit section from `assets/sections` first), plus two hero blueprints as alternatives to the dealt hero; a row with no fitting form gets none. Build each on its row with `data-pattern="<id>"` on the `<section>`, to its printed recipe: its structure and proportions in the kit's tokens, your own content. To swap one, write `Pattern: <dealt> -> <other id> | <why>` in `.taste-skill/copy.md` and build that one; the gate FAILs `pattern-missing` otherwise. Search the library with `node <skill>/scripts/library.mjs search --family sections --kind <kind> --needs pictures --q "<words>"`, then `show <id>`, `site <name>` or `norms --kind <kind>`.
-   - **Motion.** Every page moves, quiet ones too: the hero entrance `data-enter="stagger"`, a reveal in every content section (`data-reveal="lines"` on the h2, `stagger` or `up` on the content, `clip` or `scale` on pictures), and 3 to 4 dealt moves: a text split reveal on the headings and at least two scroll-driven moves on the rows the plan names, each with its timing. Pass `--motion ask` when the brief asks for animation, scroll effects or “wow”: a requested, lively or loud page can also take one fitting moment or a scene, never both. Follow the named gradient or effect slot (`--effect ask` for a requested moving field); shader and WebGL stay on tech and gaming pages.
+   - **Motion.** Every page moves, quiet ones too: the hero entrance `data-enter="stagger"`, a reveal in every content section (`data-reveal="lines"` on the h2, `stagger` or `up` on the content, `clip` or `scale` on pictures), and 3 to 4 dealt moves: a text split reveal on the headings and at least two scroll-driven moves on the rows the plan names, each with a `build` line that names its kit attribute (a dealt move keeps that attribute's range; only reveals take the 16 to 32px timing). Every plan also deals **one big moment** (the `big moment` line): a scene from `assets/scenes` that fits the page's material, or a kit section that holds its stage where none fits. Build it right after the hero; the gate's `motion-big` measures it with motion on (a stage held for a screen of scroll or more while 40% of the viewport changes inside it). A lively or loud page, or `--motion ask` when the brief asks for animation, scroll effects or “wow”, also takes one moment in another third of the page. Follow the named gradient or effect slot (`--effect ask` for a requested moving field); shader and WebGL stay on tech and gaming pages.
 
 5. **Build.** Copy the kit into the page once at the start from the installed skill folder, never from a working copy of the skill repository. Copy `assets/starter.html` to `index.html`. In it set `<html lang data-type data-radius data-buttons data-density
    data-pictures data-motion>`, the metas, the head block (`system.md`, Head) and the nav class. Link directly unless several related destinations share a panel; copy only the
