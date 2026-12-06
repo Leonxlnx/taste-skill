@@ -1,0 +1,22 @@
+[
+ {
+  "id": "sec-feature-list-reason-lines-large",
+  "file": "assets/sections/sec-feature-list-reason-lines-large.html",
+  "kinds": [
+   "studio",
+   "service",
+   "place"
+  ],
+  "form": "feature-list",
+  "needs": {
+   "list": "3-4 reasons, one full sentence of 10-16 words each",
+   "lead": "8-12 words"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger",
+   "reveal:up"
+  ],
+  "summary": "The heading in the left columns, three or four reasons right as large sentences in the display face, a hanging dash before each, space between them and nothing else."
+ }
+]
