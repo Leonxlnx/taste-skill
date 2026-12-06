@@ -26,7 +26,7 @@
   "needsSetting": "a frame that reads as one kind of place (a snowy fjord from the air, a snowy ridge in a window): dealt only when --setting names all its terrain, and a land frame only with --own-land and its named place",
   "files": "local WebP files, smallest first: [{ w: real width, file: path under assets/photos }]. fetch copies them (no download): 1200 always, some also 1600, 1800, 2144 or 2400. A file over the cap (hero 400 KB, other 250 KB) is left out of the srcset. The hero's 2x at 1440 (2880) is not in the library",
   "lqip": "a 24 px WebP data URI of the picture: fetch --lqip puts it behind the <img> so a slow connection shows its colours, never an empty frame",
-  "craft": "the craft it shows (smith, weaving, printing, wood, instrument, bookbinding, sewing, leather; for a clinic dental or massage): another business's work unless the brief names that craft. A craft in --trade (blacksmith, loom, letterpress, bindery) deals only that craft; no craft named deals none of them (a smithy is never a weaver's bench, a bookshop never shows a bookbinder's hands). A clinic frame carries its speciality (dental, massage): a dentist's brief gets only dental frames, a physiotherapist's only massage hands, a plain clinic both; massage hands also go to wellness",
+  "craft": "the craft it shows (smith, weaving, printing, wood, instrument, bookbinding, sewing, leather; for a clinic dental or massage; for wellness sauna): another business's work unless the brief names that craft. A craft in --trade (blacksmith, loom, letterpress, bindery) deals only that craft; no craft named deals none of them (a smithy is never a weaver's bench, a bookshop never shows a bookbinder's hands). A clinic frame carries its speciality (dental, massage): a dentist's brief gets only dental frames, a physiotherapist's only massage hands, a plain clinic both; massage hands also go to wellness; a sauna frame goes only to a spa, sauna or bath-house brief, never to a yoga studio",
   "licenceTag": "the Commons licence tag as the file page prints it (PD-author-FlickrPDM): the licence is the Public Domain Mark 1.0, licenceUrl its page; no permission is needed, the photographer is still named",
   "why": "weak entries: why it is never dealt (kept with its credit for the record; no file is copied)",
   "mood": "one line: the feeling of the frame, for choosing between two of one subject; never copy",
@@ -19527,7 +19527,8 @@
      "file": "img/m61501320-2400.webp"
     }
    ],
-   "lqip": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAACQBACdASoYABIAPu1ur1KppiQiqAgBMB2JZQDBzA36UiMHAPizK9thDfm9xwAA/gpksk91isJ3EMm/aIbnPZ38WpYo+KCsVIA5RYqAicZ471h5HlZ0viyyBrfv1R+jxF2TL84UFIQ4WuXYOPPBvsk+RhUSbhD8PbL4lgDL6AXmgAAA"
+   "lqip": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAACQBACdASoYABIAPu1ur1KppiQiqAgBMB2JZQDBzA36UiMHAPizK9thDfm9xwAA/gpksk91isJ3EMm/aIbnPZ38WpYo+KCsVIA5RYqAicZ471h5HlZ0viyyBrfv1R+jxF2TL84UFIQ4WuXYOPPBvsk+RhUSbhD8PbL4lgDL6AXmgAAA",
+   "craft": "sauna"
   },
   {
    "id": "m169646709",
@@ -19566,7 +19567,8 @@
      "file": "img/m169646709-1800.webp"
     }
    ],
-   "lqip": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAwBACdASoYABAAPu1iqU2ppaQiMAgBMB2JaACxG1ABx7Qk1w61Qbf4hJgA/ioz29g+eXH7fA5Tp16uApZ2uG/W5EzgT/WVPsOJc4kvBXV4ZxNn9itMHX1kOVDYCRRPf+QAAA=="
+   "lqip": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAwBACdASoYABAAPu1iqU2ppaQiMAgBMB2JaACxG1ABx7Qk1w61Qbf4hJgA/ioz29g+eXH7fA5Tp16uApZ2uG/W5EzgT/WVPsOJc4kvBXV4ZxNn9itMHX1kOVDYCRRPf+QAAA==",
+   "craft": "sauna"
   },
   {
    "id": "m197751618",
@@ -19605,7 +19607,8 @@
      "file": "img/m197751618-1800.webp"
     }
    ],
-   "lqip": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAABwBACdASoYABIAPu1urlIppiQiqAgBMB2JQBXDgeBf9xXVWrFIo55p7yLIwAD+Ta6hDMx7Y3n3W0V1FjDlCaHiqhfImLzNOPOjF6bvdaA62MWFyIVar0bX14ALgnwRuAVQuFC+Mg/2CxC5jIngtobLQLU4FHCAYArXrAcJAKndgNtvkN+IhG/eNGOHznAlMbGsAA=="
+   "lqip": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAABwBACdASoYABIAPu1urlIppiQiqAgBMB2JQBXDgeBf9xXVWrFIo55p7yLIwAD+Ta6hDMx7Y3n3W0V1FjDlCaHiqhfImLzNOPOjF6bvdaA62MWFyIVar0bX14ALgnwRuAVQuFC+Mg/2CxC5jIngtobLQLU4FHCAYArXrAcJAKndgNtvkN+IhG/eNGOHznAlMbGsAA==",
+   "craft": "sauna"
   },
   {
    "id": "m60548536",
@@ -19644,7 +19647,8 @@
      "file": "img/m60548536-1800.webp"
     }
    ],
-   "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAADwAwCdASoYABAAPu1iqk4ppaQiMAgBMB2JagCdABVRZh+2s0xS0zKAAP6g1lxIbkq/jfIWCg8NuljGhhZfwEuuNza6+g13fqdd1Jet40ybQeKVSwJ3kkpNaXrzPRTrZF1d2dWX8+N9dBi1/IGknWT4NRwcoUzOEAA="
+   "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAADwAwCdASoYABAAPu1iqk4ppaQiMAgBMB2JagCdABVRZh+2s0xS0zKAAP6g1lxIbkq/jfIWCg8NuljGhhZfwEuuNza6+g13fqdd1Jet40ybQeKVSwJ3kkpNaXrzPRTrZF1d2dWX8+N9dBi1/IGknWT4NRwcoUzOEAA=",
+   "craft": "sauna"
   },
   {
    "id": "m87201230",
@@ -19683,7 +19687,8 @@
      "file": "img/m87201230-1800.webp"
     }
    ],
-   "lqip": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAACQBACdASoPABgAPu1kqU2ppaQiMAgBMB2JbACdMoADYJD72sLS+mkvp0p090AAzFQcOHP1D2aqHQjQTBYC2Nhmza8tZ45lDfcMOb/nXaRqu2iivGaJrD39uhuRfnebcahmUH/hXb8DbtD2REWigrXa1+jbCWI+XVhf+pYAAAA="
+   "lqip": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAACQBACdASoPABgAPu1kqU2ppaQiMAgBMB2JbACdMoADYJD72sLS+mkvp0p090AAzFQcOHP1D2aqHQjQTBYC2Nhmza8tZ45lDfcMOb/nXaRqu2iivGaJrD39uhuRfnebcahmUH/hXb8DbtD2REWigrXa1+jbCWI+XVhf+pYAAAA=",
+   "craft": "sauna"
   },
   {
    "id": "m149899110",
@@ -19721,7 +19726,8 @@
      "file": "img/m149899110-1800.webp"
     }
    ],
-   "lqip": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAABQBACdASoYABIAPu1mq0+ppSOiMBgIATAdiWwAAC51X2hMNV8Lbir6W12gAP70I3xSx0QD40jdcI+wgagC6D9TPkJwV3Jxfp2xcv2oha4t++B8T40keP8MF8JSTxnAYuAsBInYTo1vyICV66kcTqs6BN1+gAAA"
+   "lqip": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAABQBACdASoYABIAPu1mq0+ppSOiMBgIATAdiWwAAC51X2hMNV8Lbir6W12gAP70I3xSx0QD40jdcI+wgagC6D9TPkJwV3Jxfp2xcv2oha4t++B8T40keP8MF8JSTxnAYuAsBInYTo1vyICV66kcTqs6BN1+gAAA",
+   "craft": "sauna"
   },
   {
    "id": "m62078989",
@@ -19759,7 +19765,8 @@
      "file": "img/m62078989-1800.webp"
     }
    ],
-   "lqip": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAABwAwCdASoPABgAPu1kqk2ppaQiMAgBMB2JZwDE2CHfYkYPiLAA/vDGFHd2RJMuHgRsuc199KCBR06J4hRscN/5mAA="
+   "lqip": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAABwAwCdASoPABgAPu1kqk2ppaQiMAgBMB2JZwDE2CHfYkYPiLAA/vDGFHd2RJMuHgRsuc199KCBR06J4hRscN/5mAA=",
+   "craft": "sauna"
   },
   {
    "id": "m61759627",
@@ -19798,7 +19805,8 @@
      "file": "img/m61759627-1800.webp"
     }
    ],
-   "lqip": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAACwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JYwC/OdwLf/S+PkWlrBr48ICE4HQAAP6jOH8mX6cZl7eD+onDCf9RRFzAjEPJzL7t0A2szmW6wUyypiiF3aowBng0fyoe4up4HDoQObKnpHL5xx2ytCHlq5dTen/0V1v5frjXWhvykxol0Tf0DOpE4XjU6NlS2+uGXVR7y1pBw1h37wvfCzfL+tWpDJrusMAAAA=="
+   "lqip": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAACwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JYwC/OdwLf/S+PkWlrBr48ICE4HQAAP6jOH8mX6cZl7eD+onDCf9RRFzAjEPJzL7t0A2szmW6wUyypiiF3aowBng0fyoe4up4HDoQObKnpHL5xx2ytCHlq5dTen/0V1v5frjXWhvykxol0Tf0DOpE4XjU6NlS2+uGXVR7y1pBw1h37wvfCzfL+tWpDJrusMAAAA==",
+   "craft": "sauna"
   },
   {
    "id": "m186469050",
@@ -20369,6 +20377,324 @@
    ],
    "lqip": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAADQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JbACdMoMYLJBz/4DvhIWoBLPtp0A3wAD+gpARqao54BxWifUOmklV+cHCE0wS2Ya5IpjPEOH3dqpjYo5PKXkCpMxf8H+6s+bk8Rt8XZzphqOQYegHXR2D+ji0kCEqA6KZWxviJA7rqgTJoCtqnfbMCPPqBdodZRIve9UlgnqiOhR/3Zpm6RTMAAA=",
    "craft": "dental"
+  },
+  {
+   "id": "m62311875",
+   "source": "commons",
+   "alt": "Wood-fired oven with a fire burning inside, the cook working behind it",
+   "subject": "oven",
+   "motif": "wood oven with fire",
+   "trades": [
+    "pizza"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "dark brown",
+    "dusty pink",
+    "white",
+    "burgundy"
+   ],
+   "calm": "none",
+   "quality": 8,
+   "by": "Cathal Mac an Bheatha",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Cathal_Mac_an_Bheatha_2017-03-15_(Unsplash).jpg",
+   "width": 3165,
+   "height": 2110,
+   "set": "stock-2026-12-wood-oven",
+   "lead": true,
+   "people": "back",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m62311875-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m62311875-1800.webp"
+    },
+    {
+     "w": 2400,
+     "file": "img/m62311875-2400.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAABwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JaACsABxMvofBugqO0+3+tykVAAD+79cZGkOqManW+uElaihGrN7svEEVQjYkFiHGvk9Lmcco/lesIi7D3724P9kqFytFThgrCobLvW2SZk7MIxLU+waHU17hcQv4scdGkHskvymaz9WXA8dF/oT8ODyhEmhKGvNICe0IwSS6wgOpSUoUly+zGwUks90Arv9vWmscyWWHb4oJ0B4AAA=="
+  },
+  {
+   "id": "m61660665",
+   "source": "commons",
+   "alt": "Pizza with rocket, olives and peppers on a wooden peel",
+   "subject": "food",
+   "motif": "pizza on a peel",
+   "trades": [
+    "pizza"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "olive",
+    "brown",
+    "sky blue",
+    "tan"
+   ],
+   "calm": "none",
+   "quality": 8,
+   "by": "David Nuescheler",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:A_well_garnished_pizza_(Unsplash).jpg",
+   "width": 4928,
+   "height": 3280,
+   "set": "stock-2026-12-wood-oven",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61660665-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61660665-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAACQBACdASoYABAAPu1kqU2ppaQiMAgBMB2JZgCdACLJ1FVOf3FFFD3uuMYxqwAAyUYFWneas+vHNc3HWfBdRwgRxOjJpnIGI/Utm/g6ym0G5LnHwz4XPx4mQGHFArqOcWuoQXzseqmGNViQ/hXZWedBC4fl8UHywOpDaSzUHMZ5jkshWqeiRrOmTv8uL9jQxnzc2QBCHcH4tqh8mtJuA0lFaIgAAA=="
+  },
+  {
+   "id": "m62096179",
+   "source": "commons",
+   "alt": "Flames and glowing embers across the floor of an oven",
+   "subject": "oven",
+   "motif": "flames in the oven",
+   "trades": [
+    "pizza"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "dark",
+   "colours": [
+    "black",
+    "dark brown",
+    "burgundy",
+    "yellow"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "raquel raclette raquelraclette",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Raquel_raclette_2017-05-22_(Unsplash_MYjFOiVWWT8).jpg",
+   "width": 4896,
+   "height": 3264,
+   "set": "stock-2026-12-wood-oven",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m62096179-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m62096179-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAACQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JbACdMoAltwvW3IdFpqZqJvEz4KgA9p4OLChVwnTi5ks20nIGvzkNWaZJZOHhrnNRanqzjVqitXDgaKFxanVoj9fK3E8fG3nMGBrgqRFERiNWjbIjuR2pbxYEZhvCV2E9rOm5NHufofejwGcCnXY0liMPz/qFSeQM7iOE4jSdlqYdM3KtCQ++VB2MqKfmAAA="
+  },
+  {
+   "id": "m61667266",
+   "source": "commons",
+   "alt": "Hand crumbling dough over a glass bowl on a dark table",
+   "subject": "dough",
+   "motif": "dough in the hand",
+   "trades": [
+    "pizza",
+    "bakery"
+   ],
+   "orientation": "portrait",
+   "ratio": 0.67,
+   "tone": "dark",
+   "colours": [
+    "black",
+    "charcoal"
+   ],
+   "calm": "top",
+   "quality": 7,
+   "by": "Gaelle Marcel",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Making_Bread_(Unsplash).jpg",
+   "width": 3850,
+   "height": 5767,
+   "set": "stock-2026-12-wood-oven",
+   "people": "hands",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61667266-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61667266-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADwAwCdASoQABgAPu1kq04ppaQiMAgBMB2JZQDA3GlfgjxRxAaF70cEAP792qohl8U5MmC8XqfCl7K4/2TH20fLsUDXCcCkN3qz3xfYuhOn+dDVnKIx+i9v+IazdDcX6boOeqtS1Eda7XQAAAA="
+  },
+  {
+   "id": "m147421284",
+   "source": "commons",
+   "alt": "Tiled dome oven with pizzas baking inside on an evening terrace",
+   "subject": "oven",
+   "motif": "tiled oven at night",
+   "trades": [
+    "pizza"
+   ],
+   "orientation": "portrait",
+   "ratio": 0.75,
+   "tone": "dark",
+   "colours": [
+    "black",
+    "charcoal",
+    "grey",
+    "moss green"
+   ],
+   "calm": "top",
+   "quality": 7,
+   "by": "Carolineliebes",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Pizza_Oven.jpg",
+   "width": 3024,
+   "height": 4032,
+   "set": "stock-2026-12-wood-oven",
+   "night": true,
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m147421284-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m147421284-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADwBACdASoSABgAPuFUpU2opCOiN/qoARAcCWUAxkAhu+tIeqlMBMCm1bQaDgA8GIAA/vVrju14NNBBF07DMuRRrat7vbyH2oZKhKHLaQWj+8dhMyw1OmBl4z/UctGoGxEde7pjs9fzhmrUjv5f2H6XmKAAAA=="
+  },
+  {
+   "id": "m61726441",
+   "source": "commons",
+   "alt": "Split firewood stacked in a neat wall",
+   "subject": "detail",
+   "motif": "stacked firewood",
+   "trades": [
+    "pizza"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.33,
+   "tone": "mid",
+   "colours": [
+    "black",
+    "grey",
+    "tan",
+    "brown"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Patrick Tomasso",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Log_pile_(Unsplash).jpg",
+   "width": 4592,
+   "height": 3448,
+   "set": "stock-2026-12-wood-oven",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61726441-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61726441-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRuoAAABXRUJQVlA4IN4AAACwBQCdASoYABIAPu1sqlEppaOiqAqpMB2JZQC7BaucYGkyZqCny8a9E8h4fgqq0mpNCaQJboAA/tz1nm1nWRTPl8+/W1wlPZrUVQH9ld1pCMiOrbfawdQRlfJzX34etwVmyr6CIYjhtbC7Z+wUKx441Qc+fgrWxu8Yj+HrnIVPuALtL2MaI2IdFF/x6fz6GgPXdnBBzsnOkXSQQjb60hUGFAE43fkGgMUlpfVNPcu7EPYqcK3ySVDThWi18S1xgOXXW/BQiIoG+sizm9eE1LWo4e6sKTjPHXsO0NY4AAA="
+  },
+  {
+   "id": "m62098431",
+   "source": "commons",
+   "alt": "Flames rising from logs in a dark hearth",
+   "subject": "detail",
+   "motif": "fire on the logs",
+   "trades": [
+    "pizza"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "dark",
+   "colours": [
+    "black",
+    "brown",
+    "dusty pink"
+   ],
+   "calm": "right",
+   "quality": 7,
+   "by": "Josh Howard",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Bonfire_flames_(Unsplash).jpg",
+   "width": 6016,
+   "height": 4016,
+   "set": "stock-2026-12-wood-oven",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m62098431-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m62098431-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZgC06BjL0D8REuYrDef0AAD+9DLbO/adkExVfmcbwpmTSNqvZeeWPtFXTPK64m0dbQyOW/tUTkD8My2M3ae2lDbho8fq/59ij5i2xHLHu5wbAAA="
+  },
+  {
+   "id": "m62188362",
+   "source": "commons",
+   "alt": "Split birch logs stacked beside a stone hearth",
+   "subject": "detail",
+   "motif": "firewood by the hearth",
+   "trades": [
+    "pizza"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "grey",
+    "charcoal",
+    "brown",
+    "beige"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "andre govia andregovia1",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Winter_Warmer_(Unsplash).jpg",
+   "width": 5420,
+   "height": 3613,
+   "set": "stock-2026-12-wood-oven",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m62188362-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m62188362-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAADwAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JYwCdAA8lvr19HtklQo5gAP6Bi8P+0HvjeQdDecaQjqQPKSDhOzm/TrwtaO7cMw6LETkXy4ssE9+zE/Hcah4sg2meoZLWv36H0ozdZwWPL/brOz8cIvvXfLdSd0RQkcYtvccjQpZHdsz3AaxP3Luf/zDoD/4AAAA="
   }
  ]
 }

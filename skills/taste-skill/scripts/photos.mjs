@@ -197,7 +197,9 @@ const CRAFTS = [['smith', /\bblacksmith|\bsmith(?:y|ing|s)?\b|forge|farrier|meta
   ['wood', /wood|joiner|carpent|cabinet|timber/i], ['instrument', /luthier|violin|guitar maker|lutherie/i], ['bookbinding', /bookbind|bindery|binderies/i],
   ['sewing', /\bsew|seamstress|dressmak|alteration|embroider|quilt|haberdash/i], ['leather', /leather|saddler|tanner/i],
   // a clinic's speciality: a dentist is never dealt massage hands, a physiotherapist never a dental tray; a plain clinic gets both
-  ['dental', /dent(?:ist|al)|orthodont|teeth|tooth/i], ['massage', /physio|massage|osteopath|chiropract|therap|shiatsu/i]];
+  ['dental', /dent(?:ist|al)|orthodont|teeth|tooth/i], ['massage', /physio|massage|osteopath|chiropract|therap|shiatsu/i],
+  // a sauna's benches and stove go to a spa, a sauna or a bath house, never to a yoga studio
+  ['sauna', /sauna|bath ?house|banya|hammam|\bspa\b|steam|thermal|onsen/i]];
 const craftOf = (word) => CRAFTS.filter(([, re]) => re.test(String(word))).map(([c]) => c);
 // a frame tagged with a craft is another business's work unless the brief names that craft: a bookbinder's hands go to a bindery only, a smith's to a smithy only
 const craftFits = (p, trade, names) => trade === 'workshop' ? names.includes(p.craft)
@@ -210,8 +212,8 @@ const DETAIL_SUBJECTS = new Set(['hands', 'detail', 'part', 'load', 'oven', 'dou
 // trade is dealt one only in a draft (--draft-lead), as a stand-in the report lists, never as the client's own room
 const roomOK = (p, trade, draft) => p.subject === 'room' && (trade === 'interior' || !!draft);
 // a drink on a table (a glass of wine, a cup) is the menu's picture: a draft deals it into a drinks or wine section, a finished page keeps the menu in type
-// loaves on a shelf are a bakery's product, not a detail of its making (a draft stands them in, listed in the report): the oven and the dough are; a plate of breakfast is a guesthouse's, never a deli's menu
-const isDetailIn = (p, trade, draft) => roomOK(p, trade, draft) || (!!draft && p.subject === 'drink') || (DETAIL_SUBJECTS.has(p.subject) && !(trade === 'bakery' && p.subject === 'food' && !draft) && !(p.subject === 'breakfast' && trade !== 'hotel'));
+// loaves on a shelf are a bakery's product (a pizza on the peel a pizzeria's), not a detail of its making (a draft stands them in, listed in the report): the oven and the dough are; a plate of breakfast is a guesthouse's, never a deli's menu
+const isDetailIn = (p, trade, draft) => roomOK(p, trade, draft) || (!!draft && p.subject === 'drink') || (DETAIL_SUBJECTS.has(p.subject) && !((trade === 'bakery' || trade === 'pizza') && p.subject === 'food' && !draft) && !(p.subject === 'breakfast' && trade !== 'hotel'));
 const PD = (p) => /public domain/i.test(p.licence || '');
 
 // a Commons file whose author field is empty, "Unknown", or a link to a category ("Category:Government of ...") has no
@@ -281,15 +283,17 @@ const SECTIONS = [
   [/\bclos(?:e|ing)\b|\bcta\b|\bbook(?:ing|ings)?\b|reserv|contact|newsletter|signup|footer|\bend\b/, 'a closing, contact or booking section is the client\'s own: its shopfront or room from the door, never a library frame, sky or land'],
   [/visit|terrace|\bfind\b|hours|location|address|street|town|\bmap\b|direction/, 'the visit is the client\'s own shopfront and street: the library holds other towns\' streets, so it is dealt nothing'],
   [/dough|prov(?:e|ing)|\brise|rising|flour|stretch/, ['dough', 'oven']],
-  [/oven|bak(?:e|ing|ery)|fire|peel|pizz|wood-?fired/, ['oven', 'food', 'dough']],
+  // a pizza on the peel stands in only in a draft (a finished page keeps its menu in type); the fire and the wood are the oven's details
+  [/pizzas?\b|peel/, ['food', 'oven'], /peel|pizza/i],
+  [/firewood|\blogs?\b|embers?/, ['detail', 'oven'], /fire|flame|wood|log|ember/i],
+  [/oven|bak(?:e|ing|ery)|fire|wood-?fired/, ['oven', 'food', 'dough']],
   [/bread|loaf|loaves|shelf|shelves/, ['food', 'oven', 'dough']],
   // a barbershop or salon, a spa, a gym, a clinic (stock-2026-12, 6 Dec): the work close, the room only in a draft
   [/\bnails?\b|manicur|pedicur/, ['hands', 'detail'], /nail/i],
-  [/\bcuts?\b|fades?\b|trim|shav|beard|razor|clipper|groom|barber|\bhair|salon|styling/, ['hands', 'detail'], /hair|beard|clipper|scissors|comb/i],
-  [/chairs?|mirrors?/, ['room', 'detail']],
-  [/sauna|steam|\bpools?\b|\bbaths?\b|bath ?house|plunge|soak|towels?|\bspa\b|thermal|hammam/, ['room', 'detail', 'texture']],
-  [/climb|boulder|\bholds?\b|\bwall\b|\brope/, ['room', 'detail', 'hands'], /climb|hold|wall|rope|boulder/i],
-  [/\bgym\b|train|weights?|lift|equipment|\bclass(?:es)?\b|\bmats?\b/, ['room', 'detail', 'hands'], /dumbbell|medicine|weight|training hall/i],
+  [/\bcuts?\b|fades?\b|trim|shav|beard|razor|clipper|groom|barber|\bhair|salon/, ['hands', 'detail'], /hair|beard|clipper|scissors|comb/i],
+  [/sauna|steam|\bpools?\b|bath ?house|plunge|soak|towels?|\bspa\b|thermal|hammam/, ['room', 'detail', 'texture']],
+  [/climb|boulder|\bholds?\b|\brope/, ['room', 'detail', 'hands'], /climb|hold|wall|rope|boulder/i],
+  [/\bgym\b|train|weights?|lift|equipment/, ['room', 'detail', 'hands'], /dumbbell|medicine|weight|training hall/i],
   [/treat|massage|dental|dentist|teeth|clinic|physio|therap|surgery|check-?up/, ['room', 'hands', 'detail']],
   [/workshop|forge|smith|bench|craft|tools?|materials?|loom|weav|letterpress|joiner|carpent/, ['hands', 'detail']],
   [/bouquet|arrang|stems?|wrap|bucket|buds?|bloom/, ['hands', 'plant']],
