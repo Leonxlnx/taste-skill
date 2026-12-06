@@ -224,6 +224,81 @@
     "a lead as well: the rail says it",
     "the same facts again in the next section"
    ]
+  },
+  {
+   "id": "shaped-window",
+   "name": "Picture in a shaped window",
+   "from": "Florists, bridal studios, barbers and venues that show their one photograph through an arch, an oval or a circle beside a large headline on a plain ground",
+   "demo": "hero-shaped-window.html",
+   "job": "One bold shape instead of a rectangle: the photograph shows through an arch (or an oval, a circle: data-shape) as tall as the hero on columns 8-12, and the headline at 112px stands beside it on the plain page ground with the lead and one button.",
+   "types": {
+    "place": 3,
+    "service": 2,
+    "product": 1,
+    "gaming": 1
+   },
+   "needs": [
+    "photo|art"
+   ],
+   "avoid": [],
+   "h1": {
+    "token": "--lya-xl",
+    "size": [
+     112,
+     44
+    ],
+    "leading": 0.98,
+    "lines": [
+     2,
+     3
+    ],
+    "maxChars": 26,
+    "maxCharsAt": {
+     "display": 26,
+     "large": 30,
+     "quiet": 44
+    }
+   },
+   "scales": [
+    "display",
+    "large",
+    "quiet"
+   ],
+   "aligns": [
+    "left"
+   ],
+   "grid": {
+    "words": "columns 1-7, centred against the shape: h1, 24 under it the lead (40ch), 36 under that one button",
+    "shape": "columns 8-12 (519px at 1440), from 48 under the header to 48 above the fold; the arch's top is a half circle",
+    "below": "on a phone the words come first and the shape stands under them at 78% of the width, taking the height that is left"
+   },
+   "at1440": {
+    "hero": "900px tall. Content edges at x 80 and 1360.",
+    "h1": "112px on 2 lines. Box 737 × 220px at x 80, y 292.",
+    "lead": "20px on 2 lines, 513px wide.",
+    "picture": "519 × 732px at x 841, y 120."
+   },
+   "at390": {
+    "hero": "844px tall. Content edges at x 24 and 366.",
+    "h1": "44px on 2 lines. Box 342 × 86px at x 24, y 80.",
+    "lead": "18px on 3 lines, 342px wide.",
+    "picture": "267 × 453px at x 62, y 367."
+   },
+   "moment": "none",
+   "moments": [],
+   "grounds": [
+    {
+     "id": "paper"
+    }
+   ],
+   "effects": [],
+   "mistakes": [
+    "more than one shape, or outline drawings added round it",
+    "a blob with no geometric logic",
+    "a shape that crops the face or the product: the subject sits in the middle with room at the edges",
+    "a wide scene in a narrow arch",
+    "the headline over the picture"
+   ]
   }
  ]
 }

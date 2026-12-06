@@ -133,3 +133,35 @@ main > .hero--facts-rail { --rail: 120px; padding: var(--nav) 0 0; background: v
   .hero--facts-rail .hero__text .btn { width: 100%; height: 52px; }
   .hero__rail { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-4); align-content: center; }
 }
+
+/* ---------------------------------------------------------------- hero--shaped-window
+   One bold shape instead of a rectangle: the picture shows through an arch (data-shape="arch", the
+   default), an oval or a circle on columns 8-12, as tall as the hero, and the 112px headline stands
+   beside it on the plain ground. One shape only, nothing drawn around it.
+   <section class="hero hero--shaped-window" data-shape="arch" data-enter="fade">
+     <div class="wrap"><div class="hero-text">
+       <div class="hero__text" data-enter-copy><h1>..</h1><p class="hero__lead">..</p><div class="btn-row">..</div></div>
+       <figure class="hero__media"><img src=".." alt=".."></figure>
+     </div></div></section> */
+:root { --lya-xl: calc(var(--ly-scale, 1) * clamp(44px, 6.476vw + 18.74px, 112px)); }   /* 112 / 44 */
+main > .hero--shaped-window { padding: calc(var(--nav) + var(--s-7)) 0 var(--s-7); }
+.hero--shaped-window > .wrap > .hero-text { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; height: 100%; }
+.hero--shaped-window .hero__text { grid-column: 1 / span 7; grid-row: 1; position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-5); }
+.hero--shaped-window .hero__text > * { margin: 0; }
+:root:root .hero.hero--shaped-window h1 { font-size: var(--lya-h1, var(--lya-xl)); line-height: .98; width: 100%; max-width: none; text-wrap: balance; }
+:root:root .hero.hero--shaped-window p.hero__lead { max-width: 40ch; }
+.hero--shaped-window .btn-row { margin-top: var(--s-3); }
+.hero--shaped-window .hero__media { grid-column: 8 / -1; grid-row: 1; align-self: stretch; margin: 0; min-height: 0; border-radius: 999px 999px 0 0; }
+.hero--shaped-window[data-shape="oval"] .hero__media { border-radius: 50%; }
+.hero--shaped-window[data-shape="circle"] .hero__media { border-radius: 50%; aspect-ratio: 1; align-self: center; }
+@media (max-width: 1023px) {
+  main > .hero--shaped-window { padding-top: calc(var(--nav) + var(--s-6)); }
+}
+@media (max-width: 639px) {
+  main > .hero--shaped-window { padding: calc(var(--nav) + var(--s-5)) 0 calc(var(--s-5) + var(--bar, 0px)); }
+  .hero--shaped-window > .wrap > .hero-text { display: flex; flex-direction: column; align-items: stretch; gap: var(--s-5); min-height: calc(var(--vh100, 100svh) - var(--nav) - 2 * var(--s-5) - var(--bar, 0px)); }
+  .hero--shaped-window .hero__text { gap: var(--s-4); align-items: stretch; }
+  .hero--shaped-window .hero__text .btn { width: 100%; height: 52px; }
+  .hero--shaped-window .hero__media { flex: 1 1 auto; align-self: center; width: 78%; min-height: 260px; }
+  .hero--shaped-window .hero__media > img { object-position: var(--ly-pos-phone, var(--ly-pos, 50% 50%)); }
+}
