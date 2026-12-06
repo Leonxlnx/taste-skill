@@ -1,0 +1,86 @@
+/*
+  taste-skill heroes-b.css - the split, centred and object heroes of group b (heroes-b.json): link it after
+  layout.css. Each hero is <section class="hero hero--<id> ..">; everything below is scoped to that class.
+  Sizes are straight lines from 390 to 1440 like layout.css's (times the pairing's --ly-scale), measured from
+  the studied first screens (lab: hero-study, 6 Dec). Words on a picture get no scrim here: each hero puts
+  them on a flat ground or a calm part of the picture.
+*/
+:root {
+  --hb-h1-statement: calc(var(--ly-scale) * clamp(44px, 6.476vw + 18.74px, 112px));   /* 112 / 44: centred-statement */
+  --hb-h1-halves: calc(var(--ly-scale) * 96px);                                         /* 96, capped by its half: split-halves */
+}
+
+/* The quiet-page rule in layout.css (:root:not([data-temper=lively|loud]) .hero h1) sets every hero headline to
+   --ly-h1 (64px at most). The large heroes here are large on a quiet page too, so their h1 rules carry the same
+   weight (:root .hero.hero--<id> h1) and come later. */
+
+/* the parts the group shares */
+.hb-centre { align-items: center; text-align: center; }
+.hb-centre > .hero__lead { margin-inline: auto; }
+.hb-centre > .btn-row { justify-content: center; }
+.hb-link { display: inline-flex; align-items: center; gap: var(--s-2); height: var(--btn-h); font-weight: 500; text-decoration: underline;
+  text-decoration-thickness: 1px; text-underline-offset: 5px; text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+  transition: text-decoration-color var(--dur) var(--ease); }
+.hb-link:hover { text-decoration-color: currentColor; }
+.hb-link svg { width: 16px; height: 16px; transition: translate var(--dur) var(--ease); }
+.hb-link:hover svg { translate: 3px 0; }
+
+/* ------------------------------------------------------------ centred-statement
+   Only words on a plain ground: the headline at 112px on two lines in the optical centre (its middle 47% down
+   the screen), one line under it, one button and a text link; a row of three short facts on the bottom 120px,
+   in the flow under the words. A phone keeps it centred at 44px on up to three lines. */
+main > .hero--centred-statement { height: clamp(calc(var(--vh100, 100svh) * .72 + 2px), calc(56vw + 360px), var(--vh100, 100svh)); min-height: 560px; padding: var(--nav) 0 0; }   /* a tall tablet: the next heading rises into the fold */
+.hero--centred-statement > .wrap { height: 100%; }
+.hero--centred-statement .hero__in { height: 100%; }
+.hb-stmt { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; padding-top: var(--s-6); }
+:root .hero.hero--centred-statement h1 { font-size: var(--hb-h1-statement); line-height: 1; width: auto; max-width: 9.6em; margin-inline: auto; font-weight: 500; letter-spacing: -0.03em; }
+.hero--centred-statement .hero__lead { margin-top: var(--s-6); max-width: 44em; }
+.hero--centred-statement .btn-row { margin-top: var(--s-6); gap: var(--s-5); }
+.hb-facts { flex: none; height: 120px; display: flex; align-items: center; justify-content: center; gap: var(--s-8);
+  margin: 0; padding: 0; list-style: none; font-size: var(--t-small); color: var(--muted); }
+.hb-facts li { display: inline-flex; align-items: center; gap: var(--s-2); }
+.hb-facts svg { width: 16px; height: 16px; color: var(--accent); flex: none; }
+@media (max-width: 1023px) { .hb-facts { gap: var(--s-6); } }
+@media (max-width: 639px) {
+  main > .hero--centred-statement { height: auto; min-height: var(--vh100, 100svh); }
+  .hero--centred-statement .hero__in { min-height: calc(var(--vh100, 100svh) - var(--nav)); }
+  .hb-stmt { padding-top: var(--s-7); }
+  :root .hero.hero--centred-statement h1 { letter-spacing: -0.025em; line-height: 1.02; }
+  .hero--centred-statement .hero__lead { margin-top: var(--s-5); }
+  .hero--centred-statement .btn-row { flex-direction: column; align-items: center; gap: var(--s-2); margin-top: var(--s-5); }
+  .hb-facts { flex-direction: column; justify-content: center; gap: var(--s-2); height: 136px; padding-bottom: var(--s-5); }
+}
+
+/* ------------------------------------------------------------ split-halves
+   Two halves edge to edge under the bar, no container and no gutter: the photograph x 0-720 and a flat field of the
+   brand colour x 720-1440 holding the words centred in it (h1 96px on two lines, a line, a joined pair of outlined
+   buttons). The h1 is capped by its half (17cqi of the text column) so it keeps two lines at 1024. Below 1024 the
+   halves stack: the photograph first at 46% of the screen, then the field at its own colour. */
+main > .hero--split-halves { height: var(--vh100, 100svh); min-height: 600px; padding: var(--nav) 0 0; }
+.hb-halves { display: grid; grid-template-columns: 1fr 1fr; height: 100%; }
+.hb-halves__pic { position: relative; overflow: hidden; min-height: 0; background: var(--surface); }
+.hb-halves__pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--ly-pos, 50% 50%); }
+.hb-halves__field { --bg: var(--accent); --ink: var(--accent-ink); --muted: color-mix(in oklab, var(--accent-ink) 88%, var(--accent)); display: flex; align-items: center; justify-content: center;
+  padding: var(--s-8) var(--s-8); background: var(--accent); color: var(--ink); }
+.hb-halves__in { width: 100%; max-width: 600px; container-type: inline-size; display: flex; flex-direction: column; align-items: center; text-align: center; }
+:root .hero.hero--split-halves h1 { font-size: min(var(--hb-h1-halves), 17cqi); line-height: .98; width: auto; max-width: none; color: inherit; letter-spacing: -0.025em; }
+.hero--split-halves .hero__lead { color: var(--muted); max-width: 38ch; margin-top: var(--s-6); }
+.hb-pair { display: inline-flex; margin-top: var(--s-7); }
+.hb-pair > a { display: inline-flex; align-items: center; height: var(--btn-h); padding: 0 22px; border: 1px solid color-mix(in oklab, currentColor 60%, transparent);
+  font-size: 15px; font-weight: 500; transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease); }
+.hb-pair > a:first-child { border-radius: var(--r-btn) 0 0 var(--r-btn); background: var(--accent-ink); color: var(--accent); border-color: var(--accent-ink); }
+.hb-pair > a + a { margin-left: -1px; border-radius: 0 var(--r-btn) var(--r-btn) 0; }
+.hb-pair > a:first-child:hover { background: color-mix(in oklab, var(--accent-ink) 88%, var(--accent)); }
+.hb-pair > a + a:hover { background: color-mix(in oklab, currentColor 12%, transparent); }
+@media (max-width: 1023px) {
+  main > .hero--split-halves { height: auto; min-height: var(--vh100, 100svh); display: flex; flex-direction: column; }
+  .hb-halves { flex: 1 1 auto; grid-template-columns: 1fr; grid-template-rows: minmax(260px, 50fr) minmax(0, 50fr); }
+  .hb-halves__field { padding: var(--s-8) var(--gut); }
+}
+@media (max-width: 639px) {
+  .hb-halves { grid-template-rows: minmax(220px, 42fr) auto; }
+  .hb-halves__field { padding: var(--s-7) var(--gut) var(--s-8); }
+  .hero--split-halves .hero__lead { margin-top: var(--s-4); }
+  .hb-pair { margin-top: var(--s-6); }
+  .hb-pair > a { padding: 0 16px; }
+}
