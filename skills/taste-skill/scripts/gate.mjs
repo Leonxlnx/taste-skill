@@ -398,7 +398,7 @@ function fingerprint(dir, m, P, html) {
       h.update(file + '\0' + (st?.isFile() ? `${st.size}:${st.mtimeMs}` : 'absent'));
     } catch { /* malformed href */ }
   }
-  for (const name of ['copy.md','plan.json','sections.txt','history.json','layout-history.json']) {
+  for (const name of ['copy.md','plan.json','sections.txt','history.json','layout-history.json','idea.md','idea.json']) {
     try { h.update(name).update(fs.readFileSync(path.join(dir,'.taste-skill',name))); } catch { /* optional building input */ }
   }
   for (const f of files) {
@@ -1369,6 +1369,7 @@ else if (state.fp === FP && state.found && Array.isArray(state.found.crashed) &&
     const pp = await safely('photo-product', () => productChecks(html || renderedHtml, dot), []);
     const sig = await safely('signature', () => signatureChecks(html || renderedHtml, dot), []);
     sig.push(...await safely('pattern', async () => (await import('./lib/pattern-check.mjs')).patternChecks(html || renderedHtml, dot), []));   // lib/pattern-check.mjs: pattern-missing
+    sig.push(...await safely('idea', async () => (await import('./lib/idea.mjs')).ideaGateChecks(dot, SKILL), []));   // lib/idea.mjs: idea-missing, idea-generic
     const headingMessages = new Set(b.fails.filter(f => f.check === 'copy-headings').map(f => f.msg));
     const sourceFails = c.fails.filter(f => f.check !== 'copy-headings' || !headingMessages.has(f.msg));
     const covered = new Set((c.asks || []).flatMap(a=>a.playControls || []));
