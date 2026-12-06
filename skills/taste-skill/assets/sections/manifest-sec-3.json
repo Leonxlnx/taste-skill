@@ -18,5 +18,28 @@
    "reveal:up"
   ],
   "summary": "The heading in the left columns, three or four reasons right as large sentences in the display face, a hanging dash before each, space between them and nothing else."
+ },
+ {
+  "id": "sec-feature-list-definition-entry",
+  "file": "assets/sections/sec-feature-list-definition-entry.html",
+  "kinds": [
+   "software",
+   "tech",
+   "product"
+  ],
+  "form": "feature-list",
+  "needs": {
+   "name": "a coined or unusual product name",
+   "list": "2 numbered senses of one sentence each",
+   "lead": "2 short paragraphs",
+   "ui": "one small product output, such as a signed report"
+  },
+  "motion": [
+   "reveal:clip",
+   "reveal:lines",
+   "reveal:stagger",
+   "reveal:up"
+  ],
+  "summary": "The product defined like a dictionary entry: the name large, its pronunciation and word class, two numbered senses and two short paragraphs, beside one product output on a quiet panel."
  }
 ]

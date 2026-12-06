@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-feature-list-definition-entry</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-feature-list-definition-entry: the product defined like a dictionary entry, for a coined or unusual name. Columns 1
+   to 6: the name as the h2, its pronunciation and word class on one quiet line, two numbered senses (the product's
+   job first, the word's older meaning second), then two short paragraphs. Columns 7 to 12: the proof as the product's
+   own output, a signed close report drawn in HTML on a surface panel, a second page lying under it offset by 24px, flat,
+   no tilt. The entry rises line by line, the panel is drawn open. On a phone the entry comes first and the report
+   follows at its own height. Once a page, and only where the name needs explaining. */
+[data-pattern="sec-feature-list-definition-entry"] {
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; }
+  & .entry { grid-column: 1 / span 5; }
+  & h2 { font-size: calc(var(--t-h2) * 1.25); line-height: 1; }
+  & .say { display: flex; flex-wrap: wrap; gap: var(--s-4); margin-top: var(--s-4); font-size: var(--t-lead); color: var(--muted); }
+  & .senses { display: grid; gap: var(--s-4); margin: var(--s-7) 0 0; }
+  & .senses p { font-size: var(--t-lead); line-height: 1.45; max-width: 30em; }
+  & .senses b { font-weight: 500; margin-right: .35em; }
+  & .senses p + p { color: var(--muted); }
+  & .more { display: grid; gap: var(--s-4); margin-top: var(--s-7); max-width: 46ch; color: var(--muted); }
+  & .proof { grid-column: 7 / -1; position: relative; display: grid; place-items: center; margin: 0; padding: var(--s-9) var(--s-8); border-radius: var(--r-lg); background: var(--surface); }
+  & .pages { display: grid; width: min(100%, 440px); }
+  & .page { position: relative; grid-area: 1 / 1; padding: var(--s-6); border-radius: var(--r-sm); background: var(--bg); box-shadow: 0 1px 2px rgb(0 0 0 / .06), 0 12px 32px -16px rgb(0 0 0 / .18);
+    font-size: 13px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+  & .pages::before { content: ""; grid-area: 1 / 1; translate: 24px 24px; border-radius: var(--r-sm); background: var(--bg); opacity: .7; }
+  & .page header { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: var(--s-4); row-gap: 2px; align-items: baseline; padding-bottom: var(--s-4); }
+  & .page header b { font-size: 15px; font-weight: 600; }
+  & .page header span, & .page .dim { color: var(--muted); }
+  & .page dl { display: grid; gap: var(--s-2); margin: 0; }
+  & .page dl div { display: flex; justify-content: space-between; gap: var(--s-4); padding: 6px 0; }
+  & .page dd { margin: 0; }
+  & .page .tot { margin-top: var(--s-2); padding-top: var(--s-3); border-top: 1px solid var(--line); font-weight: 600; }
+  & .page .sign { display: flex; align-items: center; gap: var(--s-3); margin-top: var(--s-5); padding: var(--s-3) var(--s-4); border-radius: var(--r-sm); background: color-mix(in oklab, var(--accent) 9%, var(--bg)); }
+  & .page .sign i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; }
+  & .page .sign b { font-weight: 500; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-feature-list-definition-entry"] .entry { grid-column: 1 / span 6; }
+  [data-pattern="sec-feature-list-definition-entry"] .proof { padding: var(--s-8) var(--s-6); }
+}
+@media (max-width: 899px) {
+  [data-pattern="sec-feature-list-definition-entry"] .cols { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-8); }
+  [data-pattern="sec-feature-list-definition-entry"] :is(.entry, .proof) { grid-column: 1; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-feature-list-definition-entry"] .proof { padding: var(--s-6) var(--s-5) var(--s-8); }
+  [data-pattern="sec-feature-list-definition-entry"] .page { padding: var(--s-5); }
+  [data-pattern="sec-feature-list-definition-entry"] .pages::before { translate: 12px 16px; }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-feature-list-definition-entry" class="brand-sw ground-base">
+<div class="wrap"><div class="cols">
+    <div class="entry">
+      <h2 data-reveal="lines">ledgerline</h2>
+      <p class="say" data-reveal="up"><span>/&#712;l&#603;d&#658;&#601;r&#716;la&#618;n/</span><span>noun</span></p>
+      <div class="senses" data-reveal="stagger">
+        <p><b>1.</b>Software that closes a company&rsquo;s books in four days instead of twelve.</p>
+        <p><b>2.</b>In music, a short line that holds a note above or below the staff.</p>
+      </div>
+      <div class="more" data-reveal="up">
+        <p>We took the second meaning for the first. A finance team works at the edges of the month, where the usual lines run out.</p>
+        <p>Ledgerline matches the bank, posts the accruals and keeps the sign-off in one list.</p>
+      </div>
+    </div>
+    <figure class="proof" data-reveal="clip" role="img" aria-label="A close report for March, signed off on 3 April">
+      <div class="pages">
+      <div class="page">
+        <header><b>March close</b><span>Northwind Freight GmbH</span></header>
+        <dl>
+          <div><dt>Bank lines matched</dt><dd>1,284 of 1,284</dd></div>
+          <div><dt>Accruals posted</dt><dd>&euro;7,010.00</dd></div>
+          <div><dt>Open invoices</dt><dd>3</dd></div>
+          <div><dt>Days to close</dt><dd>4</dd></div>
+          <div class="tot"><dt>Net result</dt><dd>&euro;184,320.57</dd></div>
+        </dl>
+        <p class="sign"><i></i><span><b>Signed off</b> <span class="dim">by Mira Kovac, 3 April</span></span></p>
+      </div>
+      </div>
+    </figure>
+  </div></div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
