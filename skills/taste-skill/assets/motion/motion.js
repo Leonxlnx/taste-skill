@@ -703,13 +703,14 @@ function reveals2() {
   }
 }
 
-/* scroll-driven parts: data-scroll="scrub | parallax | grow | pan | stack | steps | marquee | turn". scrub, parallax,
-   grow and pan read --m-p (0 to 1) from a CSS view timeline where the browser has one, else from one rAF loop */
+/* scroll-driven parts: data-scroll="scrub | parallax | grow | pan | stack | steps | marquee | turn | line | gap | open |
+   wipe | sequence". All but stack, steps, marquee and turn read --m-p (0 to 1) from a CSS view timeline where the
+   browser has one, else from one rAF loop */
 const nativeScroll = typeof CSS !== 'undefined' && CSS.supports?.('animation-timeline: view()');
 const progressParts = new Set();
 let scrollFrame = 0;
 function rangeOf(el) {
-  const r = el.getBoundingClientRect(), vh = innerHeight, range = el.dataset.range || (el.dataset.scroll === 'pan' ? 'contain' : 'cover');
+  const r = el.getBoundingClientRect(), vh = innerHeight, range = el.dataset.range || ({ pan: 'contain', sequence: 'contain', gap: 'enter', open: 'enter', wipe: 'enter' })[el.dataset.scroll] || 'cover';
   if (range === 'contain') return (0 - r.top) / Math.max(1, r.height - vh);
   if (range === 'enter') return (vh - r.top) / Math.max(1, (vh + r.height) / 2);
   if (range === 'exit') return ((vh - r.top) - (vh + r.height) / 2) / Math.max(1, (vh + r.height) / 2);
@@ -783,6 +784,16 @@ function steps(part) {
   sync(); desk.addEventListener('change', sync);
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) set(list.indexOf(e.target)); }), { rootMargin: '-48% 0px -48% 0px' });
   list.forEach(s => io.observe(s));
+}
+
+// a pinned picture sequence: --n frames on the part, --i on each; pinned (m-seq-on) on a desktop with motion only
+function sequence(part) {
+  const frames = [...part.querySelectorAll('[data-seq]')];
+  if (frames.length < 2) return;
+  part.style.setProperty('--n', frames.length);
+  frames.forEach((f, i) => f.style.setProperty('--i', i));
+  const sync = () => part.classList.toggle('m-seq-on', live() && desk.matches);
+  sync(); desk.addEventListener('change', sync);
 }
 
 function marquee(part) {
@@ -867,6 +878,7 @@ function scrollParts() {
       else if (kind === 'turn') turn(part);
       else if (kind === 'pan') { panButtons(part); panSize(part); addEventListener('resize', () => panSize(part)); desk.addEventListener('change', () => panSize(part)); if (!nativeScroll && live()) progressParts.add(part); }
       else if (kind === 'stack') { if (live()) progressParts.add(part); }
+      else if (kind === 'sequence') { sequence(part); if (!nativeScroll && live()) progressParts.add(part); }
       else if (!nativeScroll && live()) progressParts.add(part);
     } catch (e) { console.warn('motion.js: scroll part ' + kind, e); }
   }
@@ -885,7 +897,7 @@ function pageMotion() {
   reveals2();
   scrollParts();
 }
-reducedQ.addEventListener('change', () => { if (reduced()) { html.classList.remove('m-live', 'm-sdt'); revealAll(); document.querySelectorAll('[data-scroll="pan"]').forEach(panSize); document.querySelectorAll('.m-steps-on').forEach(p => p.classList.remove('m-steps-on')); } });
+reducedQ.addEventListener('change', () => { if (reduced()) { html.classList.remove('m-live', 'm-sdt'); revealAll(); document.querySelectorAll('[data-scroll="pan"]').forEach(panSize); document.querySelectorAll('.m-steps-on').forEach(p => p.classList.remove('m-steps-on')); document.querySelectorAll('.m-seq-on').forEach(p => p.classList.remove('m-seq-on')); } });
 addEventListener('beforeprint', revealAll);
 
 /* ---------------------------------------------------------------- start */
