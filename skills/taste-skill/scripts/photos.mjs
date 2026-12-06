@@ -280,7 +280,8 @@ const SECTIONS = [
   [/oven|bak(?:e|ing|ery)|fire|peel|pizz|wood-?fired/, ['oven', 'food', 'dough']],
   [/bread|loaf|loaves|shelf|shelves/, ['food', 'oven', 'dough']],
   // a barbershop or salon, a spa, a gym, a clinic (stock-2026-12, 6 Dec): the work close, the room only in a draft
-  [/\bcuts?\b|fades?\b|trim|shav|beard|razor|clipper|groom|barber|\bhair|salon|\bnails?\b|manicur|styling/, ['hands', 'detail']],
+  [/\bnails?\b|manicur|pedicur/, ['hands', 'detail'], /nail/i],
+  [/\bcuts?\b|fades?\b|trim|shav|beard|razor|clipper|groom|barber|\bhair|salon|styling/, ['hands', 'detail'], /hair|beard|clipper|scissors|comb/i],
   [/chairs?|mirrors?/, ['room', 'detail']],
   [/sauna|steam|\bpools?\b|\bbaths?\b|bath ?house|plunge|soak|towels?|\bspa\b|thermal|hammam/, ['room', 'detail', 'texture']],
   [/\bgym\b|train|climb|boulder|weights?|equipment|\bclass(?:es)?\b|\bholds?\b|\bwall\b|\bmats?\b/, ['room', 'detail', 'hands']],

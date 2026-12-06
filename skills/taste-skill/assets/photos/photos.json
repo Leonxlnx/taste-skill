@@ -19398,6 +19398,90 @@
     }
    ],
    "lqip": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAADwAwCdASoYAA4APu1iqU2ppaQiMAgBMB2JYwAASmoPfo5Mch2Xa33IAP3boC/KlD5dG1DVtH1ktAezrkaS1TIvcHT1oSUpSNN+yZ1JoRtlKALJ3ezcT0R8wAUCS2FPOTNiWSgxbgftg81V+qyiwVIXwttYgHCfDqotefU+RkMyl7oGoH2AAAAA"
+  },
+  {
+   "id": "m152759009",
+   "source": "commons",
+   "alt": "Hair salon in daylight with leather chairs and mirrors along a wooden floor",
+   "subject": "room",
+   "motif": "salon floor",
+   "trades": [
+    "salon"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.33,
+   "tone": "mid",
+   "colours": [
+    "brown",
+    "dark brown",
+    "warm brown",
+    "grey"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Daderot",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Hair_salon_-_Arlington,_MA.jpg",
+   "width": 3024,
+   "height": 2268,
+   "set": "stock-2026-12-salon",
+   "lead": true,
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m152759009-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m152759009-1800.webp"
+    },
+    {
+     "w": 2400,
+     "file": "img/m152759009-2400.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAAAwBQCdASoYABIAPu1ur1IppiQiqAgBMB2JQBbcaqgF9i8KOmtXzfDWJbPoGCbJ5zCAiAD489m2mkQBVj0QfWKNxAC97pzCZInVZ7LJjlULFkps/c6/ZGDI4MFElAA4iAEjsf3S1Cm+Qohj9dphR3BQcklYGegdhdoFo5AzjVog82XxOVdAatby72Zv3WLuWj2Im77w9ZjE3y1BwSQJJh8RJMaPG0KgKuvsFMeVuaAQ7VVQpAIN/CAA"
+  },
+  {
+   "id": "m61905220",
+   "source": "commons",
+   "alt": "Hands painting a client's nails a deep red",
+   "subject": "hands",
+   "motif": "nail polish",
+   "trades": [
+    "salon"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "black",
+    "cream",
+    "beige",
+    "brown"
+   ],
+   "calm": "left",
+   "quality": 7,
+   "by": "Kris Atomic",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Getting_her_nails_painted_(Unsplash).jpg",
+   "width": 5616,
+   "height": 3744,
+   "set": "stock-2026-12-salon",
+   "people": "hands",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61905220-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61905220-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAACQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JagCdEfqgN/pu+e9Eca/9PiSlnQAA/u2e1dBS+Fu0PWC5hJfV+lVztC6f5akinh1QQPXNWEf+b6lRvOWwyUzEjxbc3c3/S6NFRV0MGmQqtykY67AMHFwqOVHROdO1DqD/3vQb4+7sWIUzvNkJJYzXV9A4iIcacn+aQEi7RgHvioHEHll29Svb3GAAAA=="
   }
  ]
 }
