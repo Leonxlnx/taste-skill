@@ -24,6 +24,8 @@
 // 13. the signature move (off in the other sections: GATE_TEST_SIGNATURE): no Signature line in copy.md FAILs
 //     signature-notes, a line with a <placeholder> left FAILs it too, no data-signature on the page FAILs
 //     signature-unmarked (naming the #id the notes give); both present: PASS.
+// 15. the idea check (lib/idea.mjs): a section plan with no idea.json FAILs idea-missing; after idea-check.mjs, four of
+//     six rows generic FAIL idea-generic; an Unlike line and a Take line resolve two of them and the gate passes.
 //   node tests/gate-flow.mjs        (scratch in $TASTE_SKILL_TMP when set, else the OS temp folder)
 import fs from 'node:fs';
 import os from 'node:os';
@@ -60,6 +62,9 @@ const GATE = path.join(SKILL, 'scripts', 'gate.mjs');
 fs.writeFileSync(GATE, gateSrc);
 // the gate's own modules (processes, link-checked writes, the watchdog) and the close look (inspect.mjs) come with it
 fs.cpSync(path.join(SCRIPTS, 'lib'), path.join(SKILL, 'scripts', 'lib'), { recursive: true });
+// the idea check reads the generic forms, the studied moves and the blocks (section 15)
+fs.mkdirSync(path.join(SKILL, 'library'), { recursive: true });
+for (const f of ['generic.json', 'studied-moves.json', 'blocks.json']) fs.copyFileSync(path.join(SCRIPTS, '..', 'library', f), path.join(SKILL, 'library', f));
 fs.copyFileSync(path.join(SCRIPTS, 'inspect.mjs'), path.join(SKILL, 'scripts', 'inspect.mjs'));
 fs.copyFileSync(path.join(SCRIPTS, 'craft-checks.mjs'), path.join(SKILL, 'scripts', 'craft-checks.mjs'));   // inspect.mjs reads its frame share
 const STUB = "import fs from 'node:fs';\nconst s = JSON.parse(fs.readFileSync(process.env.GATE_STUB, 'utf8'));\nif (s.sleep) await new Promise((r) => setTimeout(r, s.sleep));\n";
@@ -589,6 +594,37 @@ for (const whole of [false, true]) {
   fs.writeFileSync(path.join(dir, 'index.html'), fs.readFileSync(path.join(dir, 'index.html'), 'utf8').replace('<section id="board">', '<section id="board" data-own="frame sizes" data-signature>'));
   r = gate(dir, [], { env });
   check(r.last === 'GATE: PASS', `  named in the notes and marked on the page: PASS (${r.last})`, r.out);
+}
+
+// ---------------------------------------------------------------- 15. the idea check
+{
+  const dir = project('none', 'Frame sizes', 'Frame');
+  const dot = path.join(dir, '.taste-skill');
+  fs.writeFileSync(path.join(dot, 'sections.txt'), [
+    '#hero | beat arrival | what is it | the frame shop over its window | ground page | family hero | width bleed | shows the shop window | stand-in photograph',
+    '#board | beat stage | which size fits | the frame sizes laid on a real desk at full scale, a size stepper growing the frame | ground page | family wide-product-view | width wide | shows the frames on a desk | built drawing',
+    '#story | beat stage | who makes them | the workshop beside a photograph of the bench | ground page | family split | width content | shows the bench | stand-in photograph',
+    '#reviews | beat proof | do people like them | testimonials in a slider | ground page | family testimonials | width content | shows three quotes | brief',
+    '#faq | beat practical | what about delivery | five questions | ground page | family faq | width reading | shows nothing | brief',
+    '#close | beat close | how do I order | the close with the order action | ground page | family closing-action | width reading | shows nothing | type',
+  ].join('\n') + '\n');
+  fs.appendFileSync(path.join(dot, 'copy.md'), 'Signature: #board | the frame sizes laid on a real desk at full scale | a size stepper bound with data-m-progress, the frame growing to scale\n');
+  fs.writeFileSync(path.join(dot, 'idea.md'), 'Kind: product\nIdea: frames you can try on a desk.\n');
+  const ideaCheck = () => spawnSync(process.execPath, [path.join(SCRIPTS, 'idea-check.mjs')], { cwd: dir, encoding: 'utf8', timeout: 60000 });
+  gate(dir, ['--start', 'index.html']);
+  const ids = () => ((state(dir).found || {}).fails || []).map(f => f.check);
+  let r = gate(dir, []);
+  check(/^GATE: FAIL/.test(r.last) && ids().includes('idea-missing'), `a section plan and no idea.json: idea-missing (${r.last})`, r.out);
+  let c = ideaCheck();
+  check(c.status === 0 && fs.existsSync(path.join(dot, 'idea.json')), '  idea-check.mjs writes idea.json', c.stderr);
+  r = gate(dir, []);
+  check(/^GATE: FAIL/.test(r.last) && ids().includes('idea-generic') && !ids().includes('idea-missing'), `  four of six rows generic: idea-generic (${r.last})`, r.out);
+  fs.appendFileSync(path.join(dot, 'idea.md'), 'Unlike: #story | the bench seen from above with every tool for one frame laid out in order\nTake: #reviews -> quote-stat\n');
+  r = gate(dir, []);
+  check(ids().includes('idea-missing'), `  idea.md changed after the check: idea-missing (${r.last})`, r.out);
+  c = ideaCheck();
+  r = gate(dir, []);
+  check(r.last === 'GATE: PASS', `  two rows resolved, the FAQ and the close ordinary, the signature own: PASS (${r.last})`, r.out + c.stdout);
 }
 
 // ---------------------------------------------------------------- 14. progress lines while the checks run

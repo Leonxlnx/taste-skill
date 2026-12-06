@@ -56,6 +56,43 @@ r = cli('--help'); assert.equal(r.status, 0); assert.match(r.stdout, /search the
 r = cli('search', '--kind', 'castle'); assert.equal(r.status, 2);
 ok('library.mjs search, show, site, norms and --help');
 
+// the studied moves, the generic forms and the blocks: no address, no site name from sites.json, every id an
+// alternative names exists; library.mjs moves and blocks list and show them, read-only
+{
+  const files = ['studied-moves', 'generic', 'blocks'].map(f => [f, fs.readFileSync(lib(f + '.json'), 'utf8')]);
+  for (const [f, text] of files) assert.ok(!/https?:\/\/|www\.[a-z]/i.test(text), f + '.json holds an address');
+  const moves = JSON.parse(files[0][1]).moves, generic = JSON.parse(files[1][1]).forms, blocks = JSON.parse(files[2][1]).blocks;
+  assert.ok(moves.length >= 200, 'fewer than 200 studied moves');
+  assert.ok(generic.length >= 20, 'fewer than 20 generic forms');
+  for (const m of moves) assert.ok(m.id && m.area && ['calm', 'bold', 'wild'].includes(m.level) && m.what && m.mechanics && m.rebuild && Array.isArray(m.fits), 'a studied move lacks a field: ' + m.id);
+  const moveIds = new Set(moves.map(m => m.id)), blockIds = new Set(blocks.map(b => b.id));
+  for (const g of generic) {
+    assert.ok(g.share > 0 && g.share < 1 && new RegExp(g.pattern, 'i'), g.id + ': no share or pattern');
+    for (const a of g.alternatives) { const id = a.replace(/\s*\(.*$/, ''); assert.ok(id.startsWith('kit:') ? blockIds.has(id.slice(4)) || blockIds.has('recipe:' + id.slice(4)) : moveIds.has(id), g.id + ' names an unknown alternative ' + id); }
+  }
+  // the studied site names, from sites.json: none in the moves (a capitalised word inside a sentence)
+  // (Framer is also the motion library a mechanics line quotes: "Framer appear", a tool, not the site)
+  const TOOLS = new Set(['Framer']);
+  const names = sites.map(s => s.name).filter(n => n.length > 4 && /^[A-Z][a-z]+(?: [A-Z][a-z]+)*$/.test(n) && !TOOLS.has(n));
+  const movesText = files[0][1];
+  for (const n of names) assert.ok(!new RegExp('[a-z,;] ' + n + '\\b').test(movesText), 'studied-moves.json names the site ' + n);
+  for (const t of ['section', 'recipe', 'scene', 'moment', 'part', 'attribute', 'own', 'tool']) assert.ok(blocks.some(b => b.type === t), 'blocks.json has no ' + t);
+  for (const b of blocks) assert.ok(b.id && b.does && b.where && b.keywords.length && b.fits.length, 'a block lacks a field: ' + b.id);
+  for (const a of ['data-scroll="steps"', 'data-scroll="scrub"', 'data-m-progress']) assert.ok(blocks.some(b => b.type === 'attribute' && b.where.startsWith(a)), 'blocks.json lacks the attribute ' + a);
+  // blocks.json is what blocks-index.mjs writes from the files today
+  const idx = spawnSync(process.execPath, [path.join(root, 'scripts/blocks-index.mjs'), '--check'], { encoding: 'utf8', windowsHide: true });
+  assert.equal(idx.status, 0, 'blocks.json is out of date: ' + idx.stdout + idx.stderr);
+  r = cli('moves', '--area', 'big-motion', '--kind', 'place'); assert.equal(r.status, 0, r.stderr); assert.match(r.stdout, /^[a-z0-9-]+ +big-motion, (?:calm|bold|wild)/m);
+  const firstMove = r.stdout.split('\n')[0].split(/\s+/)[0];
+  r = cli('moves', firstMove); assert.equal(r.status, 0, r.stderr); for (const w of ['what:', 'why:', 'mechanics:', 'rebuild:']) assert.ok(r.stdout.includes(w), 'moves <id> lacks ' + w);
+  r = cli('moves', '--q', 'zzzz-nothing'); assert.equal(r.status, 0); assert.match(r.stdout, /no studied move matches/);
+  r = cli('moves', 'no-such-move'); assert.equal(r.status, 2);
+  r = cli('blocks', '--type', 'attribute', '--q', 'scroll'); assert.equal(r.status, 0, r.stderr); assert.match(r.stdout, /^attr:data-scroll=/m);
+  r = cli('blocks', 'own:receipt'); assert.equal(r.status, 0, r.stderr); assert.match(r.stdout, /where: assets\/own\/receipt\.html/);
+  r = cli('blocks', '--kind', 'castle'); assert.equal(r.status, 2);
+  ok(`${moves.length} studied moves, ${generic.length} generic forms, ${blocks.length} blocks: no address or site name, every alternative exists; library.mjs moves and blocks`);
+}
+
 // the curation: 80 to 150 dealable sections, each seen on two sites or more (one a company site), with a form and a
 // recipe in the kit's tokens whose headings run two lines at most; the art pieces are never dealable off tech and gaming
 const dealable = families.sections.filter(p => p.deal), dealHeroes = families.heroes.filter(p => p.deal);
