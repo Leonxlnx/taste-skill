@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-action="ink" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-gallery-staggered-two-columns</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-gallery-staggered-two-columns: two columns of six grid columns each. Left: the heading, then two 4:5 project photographs. Right: one line
+   and a link to all work with its count where the heading is on the left, then two photographs that start 96px
+   lower than the left ones. Under each photograph: the project's name and, at the right, its place and year. Each
+   photograph is drawn open as it arrives and grows 4% under the pointer; the right column drifts 64px upward
+   against the left as the section crosses the screen (data-scroll="scrub"). On a phone: one column, no offset. */
+[data-pattern="sec-gallery-staggered-two-columns"] {
+  & .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  & .col { display: grid; gap: var(--s-8); }
+  & h2 { max-width: 14ch; }
+  & .intro { display: grid; gap: var(--s-4); justify-items: start; }
+  & .intro p { color: var(--muted); font-size: var(--t-lead); max-width: 30ch; }
+  & .col--b { padding-top: var(--s-3); translate: 0 calc((.5 - var(--m-p, .5)) * 64px); }
+  & .col--b .intro { margin-bottom: var(--s-7); }
+  & .work { display: grid; gap: var(--s-4); text-decoration: none; }
+  & .work figure { margin: 0; aspect-ratio: 4 / 5; overflow: clip; }
+  & .work img { width: 100%; height: 100%; object-fit: cover; }
+  & .cap { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-4); }
+  & .cap span { color: var(--muted); font-size: var(--t-small); white-space: nowrap; }
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-gallery-staggered-two-columns"] .cols { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-7); }
+  [data-pattern="sec-gallery-staggered-two-columns"] .col { gap: var(--s-7); }
+  [data-pattern="sec-gallery-staggered-two-columns"] .col--b { padding-top: 0; translate: none; }
+  [data-pattern="sec-gallery-staggered-two-columns"] .col--b .intro { order: 3; margin: 0; }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-gallery-staggered-two-columns" class="brand-studio ground-base">
+<div class="wrap"><div class="cols">
+    <div class="col">
+      <h2 data-reveal="lines">Rooms we finished lately</h2>
+      <a class="work m-zoom" href="#halden"><figure data-reveal="clip"><img src="../photos/img/m58833482-1200.webp" alt="A long white living room with two grey sofas, a patterned rug and factory windows" loading="lazy"></figure><div class="cap"><h3>Halden loft</h3><span>Oslo, 2026</span></div></a>
+      <a class="work m-zoom" href="#kestrow"><figure data-reveal="clip"><img src="../photos/img/m62050585-1200.webp" alt="A white kitchen with black pendant lamps and two stools at the counter" loading="lazy"></figure><div class="cap"><h3>Kestrow kitchen</h3><span>Bergen, 2025</span></div></a>
+    </div>
+    <div class="col col--b" data-scroll="scrub">
+      <div class="intro" data-reveal="up"><p>Homes and small offices, drawn and built by one team.</p><a class="link" href="#work">All 24 projects</a></div>
+      <a class="work m-zoom" href="#fenn"><figure data-reveal="clip"><img src="../photos/img/m61682828-1200.webp" alt="A white dining corner with a round table, black chairs and wall shelves" loading="lazy"></figure><div class="cap"><h3>Fenn dining room</h3><span>Oslo, 2026</span></div></a>
+      <a class="work m-zoom" href="#rotaro"><figure data-reveal="clip"><img src="../photos/img/m61845647-1200.webp" alt="A grey sofa with patterned cushions under a framed print on a white wall" loading="lazy"></figure><div class="cap"><h3>Rotaro flat</h3><span>Tromsø, 2025</span></div></a>
+    </div>
+  </div></div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
