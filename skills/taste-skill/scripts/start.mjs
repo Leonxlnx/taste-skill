@@ -1139,7 +1139,7 @@ if (cmd === 'deal') {
   const ideaDeck = lib('ideas.json');
   const ideas = keep ? (keep.ideas || []).map(id => ideaDeck.find(s => s.id === id)).filter(Boolean) : dealIdeas(h, carry);
   h.stories = frameHistory.stories;
-  // the reference library (references/library.md): 4 to 6 section patterns on the section rows, 2 hero blueprints and
+  // the reference library (references/library.md): 4 to 6 section patterns on the section rows (no hero: one is dealt) and
   // 3 to 4 motion moves, seeded and kept off this folder's recent ones; a kept deal keeps them
   const kitSections = (() => { try { const m = JSON.parse(fs.readFileSync(path.join(skill, 'assets/sections/manifest.json'), 'utf8')); return Array.isArray(m) ? m : m.sections || []; } catch { return []; } })();
   // a chapters or two-part-promise page changes ground only where a chapter or half begins (the dealt pattern stays in the history)
@@ -1383,7 +1383,7 @@ if (cmd === 'deal') {
   if (!techPage || assets.has('photo')) line('photos', "show the subject itself with client pictures, a built view or a matching photograph (references/photos.md)");
   line('reveals', reveals === 'rise' ? 'rise · every content section reveals as it enters: data-reveal="lines" on its h2 (the lines rise from a mask), "stagger" on a list or grid and "up" on a block (the content follows 60 to 90ms apart), "clip" or "scale" on a picture frame (the kit sections in assets/sections carry them); 600 to 900ms on cubic-bezier(.16,1,.3,1), travel 16 to 32px, never a bounce. With reduced motion everything sits in place; with no script everything is visible (references/motion.md)'
     : reveals === 'fade' ? 'fade · mark one section content block data-reveal="fade".' : 'none');
-  // the library deal: section patterns on their rows, hero alternatives and motion moves, each with its blueprint
+  // the library deal: section patterns on their rows and motion moves, each with its blueprint
   line('library', 'dealt from the studied sites (references/library.md). Build each pattern on its row with data-pattern="<id>" on the <section>: take its structure and numbers, never a site\'s words. To swap one, write "Pattern: <dealt id> -> <other id> | <why>" in .taste-skill/copy.md and build that one: another library pattern (node ' + ref + '/scripts/library.mjs search finds one) or a finished kit section of a form the row takes (' + ref + '/assets/sections/manifest.json); a dealt pattern neither built nor swapped FAILs pattern-missing at the gate.');
   const formName = f => String(f || '').replace(/-/g, ' ');
   const kitEntry = id => kitSections.find(m => m && m.id === id);
@@ -1399,7 +1399,8 @@ if (cmd === 'deal') {
     ? 'heading centred: this pattern\'s own alignment wins inside its section. Set data-align="centre" on its <section> beside data-pattern and .section-head--center on its heading block; the align line holds everywhere else.'
     : plan.align !== 'left' ? 'heading on the left: this pattern\'s own alignment wins inside its section, whatever the align line says.' : '';
   library.sections.forEach((s, i) => { line('pattern ' + (i + 1), s.id + ' on ' + s.row + ': ' + s.why); if (alignNote(s)) console.log(pad + alignNote(s)); blue(s.id, s.kit); });
-  library.heroes.forEach((x, i) => { console.log('  hero option ' + (i + 1) + '  ' + x.id + ' (' + formName(x.form) + '): an alternative to the dealt hero when the content suits it better (then data-pattern="' + x.id + '" on the hero)'); blue(x.id, x.kit); });
+  // one hero to build, the dealt one: no alternative hero is printed beside it (deal-1 item 2: the builder took its
+  // favourite whenever one was offered). A kept plan from before keeps its options in plan.json, unprinted.
   const groundName = g => ({ 'ground-surface': 'tint', 'ground-inverse': 'dark', 'ground-brand': 'brand' })[g] || g;
   const turnTo = [...new Set(plan.grounds?.bySection || [])].filter(g => g !== 'page').map(groundName);
   library.motion.forEach((m, i) => { line('move ' + (i + 1), m.id + ' (' + m.kind + ') on ' + m.on + (m.kind === 'colour-turn' ? ': it turns that section to the dealt ' + (turnTo.join(' or ') || 'second') + ' ground (put that ground there), never a colour of its own' : ''));

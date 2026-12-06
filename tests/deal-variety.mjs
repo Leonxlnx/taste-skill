@@ -140,9 +140,10 @@ for (const kind of kindsToRun) {
     assert.equal(p.reveals, 'rise');
     assert(!/^  moment +none/m.test(printed) && !/^  reveals +none/m.test(printed));
     assert(p.patterns.sections.length <= 6 && p.patterns.sections.every(s => s.form && s.row), kind + '/' + i + ' patterns ' + JSON.stringify(p.patterns.sections));
-    // two hero options, one where the material allows no second (a quiet page with no photograph or UI: the only other
-    // type hero turns its words, lively and loud pages only; fix-16a item 7)
-    assert(p.patterns.heroes.length === 2 || (p.patterns.heroes.length === 1 && p.temper === "quiet"), kind + "/" + i + " heroes " + p.patterns.heroes.length);
+    // one hero to build, the dealt one: no library hero is offered beside it as an alternative (deal-1 item 2: the builder
+    // took its favourite whenever one was offered)
+    assert.equal(p.patterns.heroes.length, 0, kind + '/' + i + ': hero alternatives dealt ' + JSON.stringify(p.patterns.heroes));
+    assert(!/^  hero option /m.test(printed) && (printed.match(/^  hero  +/gm) || []).length === 1, kind + '/' + i + ': the PLAN prints more than one hero to build');
     assert(p.patterns.motion.length >= 3 && p.patterns.motion.length <= 4, kind + "/" + i + " moves " + JSON.stringify(p.patterns.motion) + " big " + JSON.stringify(p.big) + " rows " + p.rhythm.sequence);
     assert.equal(p.patterns.motion[0].kind, 'text-split-reveal');
     for (const s of p.patterns.sections) assert(printed.includes(s.id + ' on ' + s.row + ': '), 'the PLAN does not print ' + s.id);

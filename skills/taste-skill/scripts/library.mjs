@@ -250,21 +250,11 @@ export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recen
     // forms: every form the row takes, so a swap to a kit section of one of them passes the gate (lib/pattern-check.mjs)
     sections.push({ id: dealt.id, row: row.id, form: dealt.form, forms, align: patternAlign(dealt.id), shows: row.shows || '', why: dealt.why, ...(dealt.kit ? { kit: dealt.kit } : {}) });
   }
-  // two hero blueprints as alternatives to the dealt hero, of the forms the page's material allows; a kit hero first
-  const heroForms = content.ui ? ['hero-product', 'hero-media-below', 'hero-split'] : content.pictures ? ['hero-photo', 'hero-split', 'hero-media-below'] : ['hero-type', 'hero-split'];
+  // no hero here: the plan prints one hero to build, the one deal.mjs dealt (deal-1 item 2). The library's hero
+  // blueprints have no buildable template, and offered beside the dealt hero as alternatives they handed the choice back
+  // to the builder, who took its favourite. A studied hero joins the deal once it is built as assets/layout/hero-<id>.html
+  // with its heroes.json entry. (heroes stays in the result, empty, for older callers and kept plans.)
   const heroes = [];
-  for (const m of kits.filter(m => m.id.startsWith('hero-') && heroForms.includes(kitForm(m)))) if (heroes.length < 1) heroes.push({ id: m.id, form: kitForm(m), kit: m.file });
-  while (heroes.length < 2) {
-    const pool = [];
-    for (const p of L.patterns.heroes) {
-      if (!p.deal || heroes.some(h => h.id === p.id) || !heroForms.includes(p.form) || !materialOk(p, content) || (temper === 'quiet' && livelyOnly(p)) || (PHOTO_FORMS.has(p.form) && !content.pictures && !content.ui) || (UI_FORMS.has(p.form) && !content.ui)) continue;
-      const aff = affinity(p, kind) || 0.3 * (kindOk(p, kind) ? 1 : 0); if (!aff) continue;
-      pool.push([p, aff * (1 + Math.log2(1 + (p.sites || 1)) / 3) * (heroForms.indexOf(p.form) === 0 ? 1.5 : 1) * (recent.includes(p.id) ? 0.25 : 1)]);
-    }
-    const p = draw(pool, 8);
-    if (!p) break;
-    heroes.push({ id: p.id, form: p.form });
-  }
   // motion: a text split reveal for the headings, then scroll moves that suit the dealt sections (a pin for steps or a
   // product tour, a pan for a gallery, a marquee for logos, a counter for figures), two on a quiet page, three on a
   // lively or loud one; no WebGL or cursor move off tech and gaming pages
