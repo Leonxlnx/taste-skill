@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-booking-contact-directory-beside-form</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-booking-contact-directory-beside-form: people first, form second. Columns 1 to 6 hold the heading and a
+   two-by-three directory: what the message is about, the person who answers (a round initial, a first name) and their
+   address, then the street and the phone. Columns 7 to 12 hold a slightly lighter card with its own small heading and
+   the form. The cells rise in turn; each address draws its line on hover. */
+[data-pattern="sec-booking-contact-directory-beside-form"] {
+  & :is(h2 + *, h2 + p + *) { margin-top: 0; }
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: start; }
+  & .dir { grid-column: 1 / span 6; }
+  & .card { grid-column: 7 / -1; }
+  & .dir h2 { margin-bottom: var(--head-gap); max-width: 12ch; }
+  & .cells { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-8) var(--gutter); }
+  & .cell { display: grid; gap: var(--s-3); align-content: start; }
+  & .cell h3 { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 24px; letter-spacing: -.01em; }
+  & .who { display: flex; align-items: center; gap: var(--s-3); }
+  & .who b { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--surface); font: 500 15px/1 var(--font-text); }
+  & .cell a, & .cell address { justify-self: start; font-style: normal; }
+  & .cell p, & .cell address { color: var(--muted); }
+  & .card { background: var(--surface); border-radius: var(--r-lg); padding: 48px; }
+  & .card h3 { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 28px; letter-spacing: -.01em; margin-bottom: var(--s-6); }
+  & .form { gap: var(--s-5) var(--s-4); }
+  & .field :is(input, select, textarea) { background: var(--bg); border-color: transparent; }
+  & .field :is(input, select, textarea):focus { border-color: var(--ink); }
+  & .terms { color: var(--muted); }
+  & .btn[aria-busy="true"] { opacity: .72; cursor: progress; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-booking-contact-directory-beside-form"] {
+    & .cols { grid-template-columns: 1fr; gap: var(--s-9); }
+    & :is(.dir, .card) { grid-column: 1 / -1; }
+  }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-booking-contact-directory-beside-form"] {
+    & .cols { gap: var(--s-8); }
+    & .cells { grid-template-columns: 1fr; gap: var(--s-2); }
+    & .cell { background: var(--surface); border-radius: var(--r-md); padding: 16px 20px; gap: var(--s-2); }
+    & .cell h3 { font-size: 22px; }
+    & .cell a { display: inline-flex; align-items: center; min-height: 44px; }
+    & .who b { background: var(--bg); }
+    & .card { padding: 24px 20px; }
+    & .btn-row .btn { width: 100%; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-booking-contact-directory-beside-form" class="brand-studio ground-inverse">
+  <div class="wrap"><div class="cols">
+    <div class="dir">
+      <h2 data-reveal="lines">Write to the right desk</h2>
+      <div class="cells" data-reveal="stagger">
+        <div class="cell"><h3>A new building</h3><span class="who"><b aria-hidden="true">I</b>Ingrid</span><a class="m-line" href="mailto:new@fieldoffice.example">new@fieldoffice.example</a></div>
+        <div class="cell"><h3>Writing about us</h3><span class="who"><b aria-hidden="true">T</b>Tomas</span><a class="m-line" href="mailto:words@fieldoffice.example">words@fieldoffice.example</a></div>
+        <div class="cell"><h3>Working here</h3><span class="who"><b aria-hidden="true">A</b>Amira</span><a class="m-line" href="mailto:work@fieldoffice.example">work@fieldoffice.example</a></div>
+        <div class="cell"><h3>Anything else</h3><span class="who"><b aria-hidden="true">J</b>Jonas</span><a class="m-line" href="mailto:hello@fieldoffice.example">hello@fieldoffice.example</a></div>
+        <div class="cell"><h3>The studio</h3><address>Tollbugata, Oslo sentrum</address></div>
+        <div class="cell"><h3>By phone, 9 to 17</h3><a class="m-line" href="tel:+4722000000">+47 22 00 00 00</a></div>
+      </div>
+    </div>
+    <div class="card" data-reveal="up">
+      <h3>Or send a note</h3>
+      <form class="form" action="mailto:hello@fieldoffice.example" method="post" enctype="text/plain" data-endpoint="" data-sent="Your note is with us. The right person answers within two working days." novalidate>
+        <div class="field"><label for="cdf-name">Name</label>
+          <input id="cdf-name" name="name" type="text" autocomplete="name" required aria-describedby="cdf-name-err">
+          <p class="field__error" id="cdf-name-err" hidden>Write your name so we know who to answer.</p></div>
+        <div class="field"><label for="cdf-email">Email</label>
+          <input id="cdf-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="cdf-email-err">
+          <p class="field__error" id="cdf-email-err" hidden>Write an email address with an @, like name@example.com.</p></div>
+        <div class="field field--full"><label for="cdf-about">About</label>
+          <select id="cdf-about" name="about"><option>A new building</option><option>Writing about us</option><option>Working here</option><option>Anything else</option></select></div>
+        <div class="field field--full"><label for="cdf-msg">Your note</label>
+          <textarea id="cdf-msg" name="message" rows="4" required aria-describedby="cdf-msg-err"></textarea>
+          <p class="field__error" id="cdf-msg-err" hidden>Write a line or two about what you need.</p></div>
+        <div class="btn-row"><button class="btn btn--primary" type="submit">Send the note</button></div>
+        <p class="terms">Opens your email with the note filled in.</p>
+        <p class="form__status" role="status" data-form-status></p>
+      </form>
+    </div>
+  </div></div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+<script type="module">import { forms } from '../motion/parts/form-states/forms.js'; forms();</script>
+</body>
+</html>

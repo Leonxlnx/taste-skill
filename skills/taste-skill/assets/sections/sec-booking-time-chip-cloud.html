@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-booking-time-chip-cloud</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-booking-time-chip-cloud: picking is one tap. Columns 1 to 5: the heading, one line and three facts (length, size,
+   price) as a short list spaced apart. Columns 7 to 12: the free times grouped by day as rows of pills (radio inputs);
+   the chosen one is filled, a taken one is struck and dimmed; then guests, name, email and the button. The pills
+   rise in turn and press in under the pointer. */
+[data-pattern="sec-booking-time-chip-cloud"] {
+  & :is(h2 + *, h2 + p + *) { margin-top: 0; }
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: start; }
+  & .copy { grid-column: 1 / span 5; display: grid; gap: var(--s-5); }
+  & .copy > p { color: var(--muted); font-size: var(--t-lead); max-width: 32ch; }
+  & .facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: var(--s-7); margin-top: var(--s-5); }
+  & .facts dt { color: var(--muted); font-size: var(--t-small); }
+  & .facts dd { margin: 0; font: var(--display-weight) 28px/1.2 var(--font-display); }
+  & .cols .form { grid-column: 7 / -1; gap: var(--s-5) var(--s-4); padding: 40px; border-radius: var(--r-lg); border-color: transparent; }
+  & fieldset { grid-column: 1 / -1; border: 0; padding: 0; margin: 0 0 var(--s-3); min-width: 0; display: grid; gap: var(--s-5); }
+  & legend { padding: 0; margin-bottom: var(--s-4); font-size: 18px; font-weight: 500; }
+  & .day { display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: var(--s-4); }
+  & .day > span { color: var(--muted); }
+  & .chips { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  & .chip { position: relative; display: inline-grid; place-items: center; height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line-strong); font-weight: 500; font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color var(--m-out) var(--m-ease), border-color var(--m-out) var(--m-ease), color var(--m-out) var(--m-ease), scale var(--m-press) var(--m-ease); }
+  & .chip:hover { border-color: var(--ink); }
+  & .chip:active { scale: .96; }
+  & .chip input { appearance: none; -webkit-appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border: 0; border-radius: inherit; background: transparent; color: inherit; cursor: pointer; }
+  & input:focus-visible { outline: 2px solid currentColor; outline-offset: -6px; }
+  & .chip:has(:checked) { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  & .chip:has(:disabled) { color: var(--muted); text-decoration: line-through; border-style: dashed; cursor: not-allowed; }
+  & .terms { color: var(--muted); }
+  & .btn[aria-busy="true"] { opacity: .72; cursor: progress; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-booking-time-chip-cloud"] {
+    & .cols { grid-template-columns: 1fr; gap: var(--head-gap); }
+    & :is(.copy, .cols .form) { grid-column: 1 / -1; }
+  }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-booking-time-chip-cloud"] {
+    & .facts { gap: var(--s-5); }
+    & .facts dd { font-size: 22px; }
+    & .day { grid-template-columns: 1fr; gap: var(--s-2); }
+    & .chip { padding: 0 14px; }
+    & .cols .form { padding: 24px 20px; }
+    & .btn-row .btn { width: 100%; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-booking-time-chip-cloud" class="brand-place ground-surface">
+  <div class="wrap"><div class="cols">
+    <div class="copy">
+      <h2 data-reveal="lines">A sauna hour by the fjord</h2>
+      <p data-reveal="up">Wood-fired, on the jetty, with a ladder into the water. Towels and robes are in the hut.</p>
+      <dl class="facts" data-reveal="stagger">
+        <div><dt>Length</dt><dd>60 min</dd></div>
+        <div><dt>Up to</dt><dd>6 guests</dd></div>
+        <div><dt>Price</dt><dd>NOK 450</dd></div>
+      </dl>
+    </div>
+    <form class="form" action="mailto:sauna@fjellhus.example" method="post" enctype="text/plain" data-endpoint="" data-sent="Your sauna hour is booked. The fire is lit thirty minutes before." novalidate>
+      <fieldset data-reveal="stagger">
+        <legend>Pick a free hour</legend>
+        <div class="day"><span>Today</span><div class="chips">
+          <label class="chip"><input type="radio" name="slot" value="today 17:00" required>17:00</label>
+          <label class="chip"><input type="radio" name="slot" value="today 18:30" checked>18:30</label>
+          <label class="chip"><input type="radio" name="slot" value="today 20:00" disabled>20:00</label></div></div>
+        <div class="day"><span>Tomorrow</span><div class="chips">
+          <label class="chip"><input type="radio" name="slot" value="tomorrow 07:30">07:30</label>
+          <label class="chip"><input type="radio" name="slot" value="tomorrow 09:00">09:00</label>
+          <label class="chip"><input type="radio" name="slot" value="tomorrow 17:00">17:00</label>
+          <label class="chip"><input type="radio" name="slot" value="tomorrow 20:00">20:00</label></div></div>
+        <div class="day"><span>Saturday</span><div class="chips">
+          <label class="chip"><input type="radio" name="slot" value="saturday 10:00">10:00</label>
+          <label class="chip"><input type="radio" name="slot" value="saturday 15:30" disabled>15:30</label>
+          <label class="chip"><input type="radio" name="slot" value="saturday 19:00">19:00</label></div></div>
+      </fieldset>
+      <div class="field"><label for="tcc-name">Name</label>
+        <input id="tcc-name" name="name" type="text" autocomplete="name" required aria-describedby="tcc-name-err">
+        <p class="field__error" id="tcc-name-err" hidden>Write the name the hour is booked under.</p></div>
+      <div class="field"><label for="tcc-guests">Guests</label>
+        <input id="tcc-guests" name="guests" type="text" inputmode="numeric" autocomplete="off" pattern="[1-6]" required aria-describedby="tcc-guests-err">
+        <p class="field__error" id="tcc-guests-err" hidden>Write how many of you, a number from 1 to 6.</p></div>
+      <div class="field field--full"><label for="tcc-email">Email</label>
+        <input id="tcc-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="tcc-email-err">
+        <p class="field__error" id="tcc-email-err" hidden>Write an email address with an @, like name@example.com.</p></div>
+      <div class="btn-row"><button class="btn btn--primary" type="submit">Book the sauna</button></div>
+      <p class="terms">Opens your email with the booking filled in.</p>
+      <p class="form__status" role="status" data-form-status></p>
+    </form>
+  </div></div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+<script type="module">import { forms } from '../motion/parts/form-states/forms.js'; forms();</script>
+</body>
+</html>

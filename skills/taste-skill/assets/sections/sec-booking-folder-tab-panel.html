@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-booking-folder-tab-panel</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-booking-folder-tab-panel: the form has a place. The heading and one line on columns 1 to 5; on 7 to 12 the form
+   in a panel on the surface tone with a small tab (the list's name) standing up from its top-left edge, so it reads
+   as a folder pulled from a drawer. The tab slides up out of the panel as it arrives. In the folder: what arrives, an
+   underline email field and the button. */
+[data-pattern="sec-booking-folder-tab-panel"] {
+  & :is(h2 + *, h2 + p + *) { margin-top: 0; }
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: start; }
+  & .copy { grid-column: 1 / span 5; }
+  & .folder { grid-column: 7 / -1; position: relative; overflow: clip; }
+  & .panel { background: var(--surface); border-radius: 0 var(--r-lg) var(--r-lg) var(--r-lg); padding: 48px 40px 40px; display: grid; gap: var(--s-6); }
+  & .panel > p { font-size: var(--t-lead); max-width: 32ch; }
+  & .tab { position: relative; width: fit-content; height: 44px; display: flex; align-items: center; padding: 0 24px; background: var(--surface); border-radius: var(--r-md) var(--r-md) 0 0; font-weight: 500; }
+  & .tab::after { content: ""; position: absolute; left: 100%; bottom: 0; width: 16px; height: 16px; background: radial-gradient(circle at 100% 0, transparent 15.5px, var(--surface) 16px); }
+  & .copy { display: grid; gap: var(--s-5); }
+  & .copy p { color: var(--muted); font-size: var(--t-lead); max-width: 34ch; }
+  & .form { grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-2) var(--s-4); align-items: end; }
+  & .field input { border: 0; border-bottom: 1px solid color-mix(in oklab, var(--ink) 45%, transparent); border-radius: 0; background: none; padding: 0 2px; font-size: 18px; transition: border-color var(--m-out) var(--m-ease); }
+  & .field input:focus { border-bottom-color: var(--ink); outline: none; }
+  & .field input[aria-invalid="true"] { border: 0; border-bottom: 2px solid var(--error); }
+  & .btn-row { grid-column: 2; grid-row: 1; }
+  & .btn { border-radius: 999px; background: var(--ink); color: var(--bg); }
+  & .btn:hover { background: color-mix(in oklab, var(--ink) 84%, var(--bg)); }
+  & .btn[aria-busy="true"] { opacity: .72; cursor: progress; }
+  & .terms { color: var(--muted); }
+}
+html.m-live [data-pattern="sec-booking-folder-tab-panel"] .folder.m-rv .tab { transition: translate 800ms var(--m-out-ease) 250ms; }
+html.m-live [data-pattern="sec-booking-folder-tab-panel"] .folder.m-rv:not(.is-in) .tab { translate: 0 100%; }
+@media (max-width: 1023px) {
+  [data-pattern="sec-booking-folder-tab-panel"] {
+    & .cols { grid-template-columns: 1fr; gap: var(--head-gap); }
+    & :is(.copy, .folder) { grid-column: 1 / -1; }
+  }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-booking-folder-tab-panel"] {
+    & .panel { padding: 32px 20px 24px; }
+    & .form { grid-template-columns: 1fr; }
+    & .btn-row { grid-column: 1; grid-row: auto; margin-top: var(--s-3); }
+    & .btn { width: 100%; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-booking-folder-tab-panel" class="brand-product ground-base">
+  <div class="wrap">
+    <div class="cols">
+      <div class="copy">
+        <h2 data-reveal="lines">New roasts every second Friday</h2>
+        <p data-reveal="up">Which beans came in, how we roast them and the day they reach the bar. Four lines, no offers.</p>
+      </div>
+      <div class="folder" data-reveal="up">
+        <span class="tab">Roast notes</span>
+        <div class="panel">
+        <p>The next note: a washed Ethiopian, roasted light on Friday.</p>
+        <form class="form" action="mailto:notes@halde.example" method="post" enctype="text/plain" data-endpoint="" data-sent="You are on the list. The next roast note comes on Friday." novalidate>
+          <div class="field"><label for="ftp-email">Email</label>
+            <input id="ftp-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="ftp-email-err">
+            <p class="field__error" id="ftp-email-err" hidden>Write an email address with an @, like name@example.com.</p></div>
+          <div class="btn-row"><button class="btn" type="submit">Sign up</button></div>
+          <p class="terms">Opens your email with the request filled in.</p>
+          <p class="form__status" role="status" data-form-status></p>
+        </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+<script type="module">import { forms } from '../motion/parts/form-states/forms.js'; forms();</script>
+</body>
+</html>

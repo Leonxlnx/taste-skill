@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-booking-scheduler-frame-month-and-times</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-booking-scheduler-frame-month-and-times: the booking is the tool. One frame on the card ground in two panes,
+   split by a line because they are the tool's own parts: the
+   month (free days on a quiet fill, the chosen one in the action colour, the rest plain grey numbers) and the times
+   of the chosen day as a column of pills. Under the panes, inside the frame: name, work email and the button. The
+   frame holds columns 5 to 12; the heading, the line and the call's facts stand on columns 1 to 4. Days and
+   times are radio inputs, so the form is real without script; the panes rise in turn. */
+[data-pattern="sec-booking-scheduler-frame-month-and-times"] {
+  & :is(h2 + *, h2 + p + *) { margin-top: 0; }
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: start; }
+  & .side { grid-column: 1 / span 4; display: grid; gap: var(--s-8); }
+  & .form.frame { grid-column: 5 / -1; }
+  & .head { display: grid; gap: var(--s-5); }
+  & .head p { color: var(--muted); font-size: var(--t-lead); }
+  & .form.frame { display: block; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); }
+  & .panes { display: grid; grid-template-columns: 5fr 3fr; }
+  & .pane { padding: 8px 32px 32px 0; min-width: 0; }
+  & .pane + .pane { padding: 8px 0 32px 32px; }
+  & .pane + .pane { border-left: 1px solid var(--line); }
+  & .what { display: grid; align-content: start; gap: var(--s-4); }
+  & .what h3 { font-size: 24px; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: -.01em; }
+  & .what p { color: var(--muted); }
+  & .facts { display: grid; gap: var(--s-3); margin-top: var(--s-3); }
+  & .facts li { display: flex; align-items: center; gap: var(--s-3); }
+  & .facts svg { width: 18px; height: 18px; flex: none; color: var(--ink); }
+  & fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  & legend { padding: 0; margin-bottom: var(--s-4); font-weight: 500; font-size: 18px; }
+  & .wk, & .month { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center; }
+  & .wk { color: var(--muted); font-size: 13px; margin-bottom: var(--s-2); }
+  & .day { display: grid; place-items: center; height: 44px; border-radius: var(--r-sm); font-variant-numeric: tabular-nums; position: relative; }
+  & .day.off { color: color-mix(in oklab, var(--ink) 40%, var(--card)); }
+  & label.day { background: color-mix(in oklab, var(--ink) 7%, var(--card)); font-weight: 500; cursor: pointer; transition: background-color var(--m-out) var(--m-ease), scale var(--m-press) var(--m-ease); }
+  & label.day:hover { background: color-mix(in oklab, var(--ink) 14%, var(--card)); }
+  & label.day:active, & label.time:active { scale: .96; }
+  & label.day:has(:checked) { background: var(--action); color: var(--action-ink); }
+  & :is(.day, .time) input { appearance: none; -webkit-appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border: 0; border-radius: inherit; background: transparent; color: inherit; cursor: pointer; }
+  & input:focus-visible { outline: 2px solid currentColor; outline-offset: -6px; }
+  & .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  & .times { display: grid; gap: var(--s-2); }
+  & .time { position: relative; display: grid; place-items: center; height: 44px; border: 1px solid var(--line-strong); border-radius: var(--r-btn); font-weight: 500; font-variant-numeric: tabular-nums; cursor: pointer; transition: border-color var(--m-out) var(--m-ease), background-color var(--m-out) var(--m-ease), scale var(--m-press) var(--m-ease); }
+  & .time:hover { border-color: var(--ink); }
+  & .time:has(:checked) { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  & .who { display: grid; grid-template-columns: 1fr 1fr auto; gap: var(--s-4); align-items: start; padding: 24px 0 0; border-top: 1px solid var(--line); }
+  & .who .btn-row { padding-top: 30px; }
+  & .who .field__error, & .who .form__status, & .who .terms { grid-column: 1 / -1; }
+  & .who .terms { margin: 0; color: var(--muted); }
+  & .btn[aria-busy="true"] { opacity: .72; cursor: progress; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-booking-scheduler-frame-month-and-times"] {
+    & .cols { grid-template-columns: 1fr; gap: var(--head-gap); }
+    & :is(.side, .form.frame) { grid-column: 1 / -1; }
+    & .side { grid-template-columns: 1fr 1fr; gap: var(--gutter); align-items: start; }
+
+    & .who { grid-template-columns: 1fr 1fr; }
+    & .who .btn-row { padding-top: 0; grid-column: 1 / -1; }
+  }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-booking-scheduler-frame-month-and-times"] {
+    & .panes { grid-template-columns: 1fr; }
+    & .pane, & .pane + .pane { padding: 0 0 20px; }
+    & .pane + .pane { padding-top: 20px; }
+    & .side { grid-template-columns: 1fr; gap: var(--s-6); }
+    & .pane + .pane { border-left: 0; border-top: 1px solid var(--line); }
+    & .times { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    & .who { grid-template-columns: 1fr; padding: 20px 0 0; }
+    & .who .btn-row .btn { width: 100%; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-booking-scheduler-frame-month-and-times" class="brand-sw ground-surface">
+  <div class="wrap">
+    <div class="cols">
+    <div class="side">
+      <div class="head">
+        <h2 data-reveal="lines">Book a short demo</h2>
+        <p data-reveal="up">Thirty minutes on video. Pick a day and a time; we show your own month-end on the call.</p>
+      </div>
+        <div class="what" data-reveal="up">
+        <h3>Ledgerline demo</h3>
+        <p>A product lead walks through a close with your chart of accounts.</p>
+        <ul class="facts">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>30 minutes</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>Video call</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>London time</li>
+        </ul>
+      </div>
+    </div>
+    <form class="form frame" data-reveal="up" action="mailto:demo@ledgerline.example" method="post" enctype="text/plain" data-endpoint="" data-sent="Your demo is booked. The invite is on its way to your inbox." novalidate>
+      <div class="panes" data-reveal="stagger">
+        <fieldset class="pane">
+          <legend>December 2026</legend>
+          <div class="wk" aria-hidden="true"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>
+          <div class="month">
+          <span class="blank" aria-hidden="true"></span>
+          <span class="day off" aria-hidden="true">1</span>
+          <label class="day"><input type="radio" name="day" value="2026-12-02" required><span aria-hidden="true">2</span><span class="vh">Wednesday 2 December</span></label>
+          <label class="day"><input type="radio" name="day" value="2026-12-03" required><span aria-hidden="true">3</span><span class="vh">Thursday 3 December</span></label>
+          <label class="day"><input type="radio" name="day" value="2026-12-04" required><span aria-hidden="true">4</span><span class="vh">Friday 4 December</span></label>
+          <span class="day off" aria-hidden="true">5</span>
+          <span class="day off" aria-hidden="true">6</span>
+          <label class="day"><input type="radio" name="day" value="2026-12-07" required><span aria-hidden="true">7</span><span class="vh">Monday 7 December</span></label>
+          <label class="day"><input type="radio" name="day" value="2026-12-08" required><span aria-hidden="true">8</span><span class="vh">Tuesday 8 December</span></label>
+          <label class="day"><input type="radio" name="day" value="2026-12-09" required><span aria-hidden="true">9</span><span class="vh">Wednesday 9 December</span></label>
+          <label class="day"><input type="radio" name="day" value="2026-12-10" checked required><span aria-hidden="true">10</span><span class="vh">Thursday 10 December</span></label>
+          <label class="day"><input type="radio" name="day" value="2026-12-11" required><span aria-hidden="true">11</span><span class="vh">Friday 11 December</span></label>
+          <span class="day off" aria-hidden="true">12</span>
+          <span class="day off" aria-hidden="true">13</span>
+          <label class="day"><input type="radio" name="day" value="2026-12-14" required><span aria-hidden="true">14</span><span class="vh">Monday 14 December</span></label>
+          <label class="day"><input type="radio" name="day" value="2026-12-15" required><span aria-hidden="true">15</span><span class="vh">Tuesday 15 December</span></label>
+          <label class="day"><input type="radio" name="day" value="2026-12-16" required><span aria-hidden="true">16</span><span class="vh">Wednesday 16 December</span></label>
+          <label class="day"><input type="radio" name="day" value="2026-12-17" required><span aria-hidden="true">17</span><span class="vh">Thursday 17 December</span></label>
+          <span class="day off" aria-hidden="true">18</span>
+          <span class="day off" aria-hidden="true">19</span>
+          <span class="day off" aria-hidden="true">20</span>
+          <span class="day off" aria-hidden="true">21</span>
+          <span class="day off" aria-hidden="true">22</span>
+          <span class="day off" aria-hidden="true">23</span>
+          <span class="day off" aria-hidden="true">24</span>
+          <span class="day off" aria-hidden="true">25</span>
+          <span class="day off" aria-hidden="true">26</span>
+          <span class="day off" aria-hidden="true">27</span>
+          <span class="day off" aria-hidden="true">28</span>
+          <span class="day off" aria-hidden="true">29</span>
+          <span class="day off" aria-hidden="true">30</span>
+          <span class="day off" aria-hidden="true">31</span>
+          </div>
+        </fieldset>
+        <fieldset class="pane">
+          <legend>Times that day</legend>
+          <div class="times">
+          <label class="time"><input type="radio" name="time" value="09:00" required><span>09:00</span></label>
+          <label class="time"><input type="radio" name="time" value="09:30" required><span>09:30</span></label>
+          <label class="time"><input type="radio" name="time" value="11:00" checked required><span>11:00</span></label>
+          <label class="time"><input type="radio" name="time" value="13:30" required><span>13:30</span></label>
+          <label class="time"><input type="radio" name="time" value="15:00" required><span>15:00</span></label>
+          <label class="time"><input type="radio" name="time" value="16:30" required><span>16:30</span></label>
+          </div>
+        </fieldset>
+      </div>
+      <div class="who">
+        <div class="field"><label for="sch-name">Name</label>
+          <input id="sch-name" name="name" type="text" autocomplete="name" required aria-describedby="sch-name-err">
+          <p class="field__error" id="sch-name-err" hidden>Write the name the invite should carry.</p></div>
+        <div class="field"><label for="sch-email">Work email</label>
+          <input id="sch-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="sch-email-err">
+          <p class="field__error" id="sch-email-err" hidden>Write an email address with an @, like name@company.com.</p></div>
+        <div class="btn-row"><button class="btn btn--primary" type="submit">Book the demo</button></div>
+        <p class="terms">Opens your email with the request filled in.</p>
+        <p class="form__status" role="status" data-form-status></p>
+      </div>
+    </form>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+<script type="module">import { forms } from '../motion/parts/form-states/forms.js'; forms();</script>
+</body>
+</html>

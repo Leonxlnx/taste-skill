@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-booking-platform-tiles-sign-up</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-booking-platform-tiles-sign-up: a sign-up that asks one real question. Columns 1 to 5: the heading, one line and
+   two plain facts. Columns 7 to 12: the platforms as three tiles (checkboxes with one line icon each, in one colour),
+   ticked ones outlined in the accent with a tick in their corner; then the email, the age check and the button. The
+   tiles rise in turn and lift under the pointer. */
+[data-pattern="sec-booking-platform-tiles-sign-up"] {
+  & :is(h2 + *, h2 + p + *) { margin-top: 0; }
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: start; }
+  & .copy { grid-column: 1 / span 5; display: grid; gap: var(--s-5); }
+  & .copy > p { color: var(--muted); font-size: var(--t-lead); max-width: 32ch; }
+  & .facts { display: grid; gap: var(--s-2); margin-top: var(--s-4); }
+  & .facts li { display: flex; gap: var(--s-3); align-items: center; }
+  & .facts svg { width: 18px; height: 18px; color: var(--accent); flex: none; }
+  & .form { grid-column: 7 / -1; gap: var(--s-5) var(--s-4); }
+  & fieldset { grid-column: 1 / -1; border: 0; padding: 0; margin: 0; min-width: 0; }
+  & legend { padding: 0; margin-bottom: var(--s-4); font-weight: 500; font-size: 18px; }
+  & .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); }
+  & .tile { position: relative; display: grid; gap: var(--s-4); padding: 20px; border-radius: var(--r-md); background: var(--surface); border: 1px solid transparent; cursor: pointer; font-weight: 500; transition: border-color var(--m-out) var(--m-ease), translate 500ms var(--m-out-ease); }
+  & .tile:hover { translate: 0 -4px; }
+  & .tile svg.ic { width: 32px; height: 32px; color: var(--ink); }
+  & .tile input { appearance: none; -webkit-appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border: 0; border-radius: inherit; background: transparent; color: inherit; cursor: pointer; }
+  & input:focus-visible { outline: 2px solid currentColor; outline-offset: -6px; }
+  & .tile .tick { position: absolute; top: 14px; right: 14px; width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line-strong); display: grid; place-items: center; }
+  & .tile .tick svg { width: 12px; height: 12px; opacity: 0; color: var(--accent-ink); }
+  & .tile:has(:checked) { border-color: var(--accent); }
+  & .tile:has(:checked) .tick { background: var(--accent); border-color: var(--accent); }
+  & .tile:has(:checked) .tick svg { opacity: 1; }
+  & .field :is(input) { background: var(--surface); border-color: transparent; }
+  & .field input:focus { border-color: var(--ink); }
+  & .check { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--s-3); min-height: 44px; cursor: pointer; }
+  & .check input { width: 22px; height: 22px; margin: 0; accent-color: var(--accent); }
+  & .check input:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  & .check-err { grid-column: 1 / -1; margin-top: calc(var(--s-4) * -1); }
+  & .btn[aria-busy="true"] { opacity: .72; cursor: progress; }
+  & .terms { color: var(--muted); }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-booking-platform-tiles-sign-up"] {
+    & .cols { grid-template-columns: 1fr; gap: var(--head-gap); }
+    & :is(.copy, .form) { grid-column: 1 / -1; }
+  }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-booking-platform-tiles-sign-up"] {
+    & .tiles { gap: 8px; }
+    & .tile { padding: 14px 12px; font-size: 15px; }
+    & .tile svg.ic { width: 26px; height: 26px; }
+    & .tile .tick { top: 10px; right: 10px; }
+    & .btn-row .btn { width: 100%; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-booking-platform-tiles-sign-up" class="brand-game ground-base">
+  <div class="wrap"><div class="cols">
+    <div class="copy">
+      <h2 data-reveal="lines">Join the closed beta</h2>
+      <p data-reveal="up">Two weekends in March, four thousand pilots. Keys go out by email a week before.</p>
+      <ul class="facts" data-reveal="stagger">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Your save carries into the full game</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Free, no card, no store account</li>
+      </ul>
+    </div>
+    <form class="form" data-reveal="up" action="mailto:beta@loworbit.example" method="post" enctype="text/plain" data-endpoint="" data-sent="You are on the beta list. Keys go out in the first week of March." novalidate>
+      <fieldset>
+        <legend>Where do you play?</legend>
+        <div class="tiles" data-reveal="stagger">
+          <label class="tile"><input type="checkbox" name="platform" value="pc" checked><svg class="ic" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="24" height="15" rx="2"/><path d="M12 26h8M16 21v5"/></svg>PC<span class="tick"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 6 2.5 2.5 4.5-5"/></svg></span></label>
+          <label class="tile"><input type="checkbox" name="platform" value="mac"><svg class="ic" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="18" height="12" rx="1.5"/><path d="M4 24h24l-2-5H6l-2 5Z"/></svg>Mac<span class="tick"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 6 2.5 2.5 4.5-5"/></svg></span></label>
+          <label class="tile"><input type="checkbox" name="platform" value="handheld"><svg class="ic" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="26" height="14" rx="4"/><rect x="11" y="12" width="10" height="8" rx="1"/><path d="M6.5 16h2M7.5 15v2"/><circle cx="25" cy="15" r=".6"/><circle cx="24" cy="18" r=".6"/></svg>Handheld<span class="tick"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 6 2.5 2.5 4.5-5"/></svg></span></label>
+        </div>
+      </fieldset>
+      <div class="field field--full"><label for="pts-email">Email</label>
+        <input id="pts-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="pts-email-err">
+        <p class="field__error" id="pts-email-err" hidden>Write an email address with an @, like name@example.com.</p></div>
+      <label class="check"><input type="checkbox" name="age" value="16+" required aria-describedby="pts-age-err">I am 16 or older</label>
+      <p class="field__error check-err" id="pts-age-err" hidden>Tick the box: the beta is open from 16.</p>
+      <div class="btn-row"><button class="btn btn--primary" type="submit">Request a beta key</button></div>
+      <p class="terms">Opens your email with the request filled in.</p>
+      <p class="form__status" role="status" data-form-status></p>
+    </form>
+  </div></div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+<script type="module">import { forms } from '../motion/parts/form-states/forms.js'; forms();</script>
+</body>
+</html>

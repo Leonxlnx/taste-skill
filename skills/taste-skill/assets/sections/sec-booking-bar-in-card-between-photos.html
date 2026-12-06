@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-booking-bar-in-card-between-photos</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-booking-bar-in-card-between-photos: the booking sits between the room and the plate. Three tops on one line: a
+   tall photograph of the room on columns 1 to 3, a light card on 4 to 9, a photograph of a plate on 10 to 12; both
+   photographs drift slower than the page inside their frames. The heading sits above, on the left line; the card holds one line and one joined bar
+   of date, time and guests (split by lines, as one control), the button under it. From 1023px down the card comes first
+   and the two photographs follow side by side. */
+[data-pattern="sec-booking-bar-in-card-between-photos"] {
+  & :is(h2 + *, h2 + p + *) { margin-top: 0; }
+  & .stage { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: stretch; }
+  & .ph { margin: 0; border-radius: var(--r-md); min-height: 560px; height: 100%; }
+  & .ph img { width: 100%; height: calc(100% + 96px); object-fit: cover; }
+  & .ph-l { grid-column: 1 / span 3; grid-row: 1; }
+  & .ph-r { grid-column: 10 / span 3; grid-row: 1; }
+  & .card { grid-column: 4 / span 6; grid-row: 1; background: var(--card); border-radius: var(--r-lg); padding: 48px; display: flex; flex-direction: column; justify-content: center; }
+  & > .wrap > h2 { margin-bottom: var(--head-gap); }
+  & .card > p { color: var(--muted); font-size: var(--t-lead); margin-bottom: var(--s-7); max-width: 34ch; }
+  & .stage .form { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: var(--s-5) 0; align-items: end; border: 0; padding: 0; background: none; }
+  & .field { padding: 0 var(--s-4); min-width: 0; }
+  & .field + .field { border-left: 1px solid var(--line-strong); }
+  & .field:first-child { padding-left: 0; }
+  & .form .field :is(input, select) { border: 0; border-bottom: 1px solid var(--line-strong); border-radius: 0; background: none; padding: 0; font-size: 17px; }
+  & .form .field :is(input, select):focus { border-bottom-color: var(--ink); outline: none; }
+  & .form .field :is(input, select)[aria-invalid="true"] { border: 0; border-bottom: 2px solid var(--error); }
+  & .form .btn-row { grid-column: 1 / -1; }
+  & .form .btn-row .btn { width: 100%; }
+  & .btn[aria-busy="true"] { opacity: .72; cursor: progress; }
+  & .stage .form .terms { margin-top: 0; color: var(--muted); }
+}
+@media (max-width: 1279px) {
+  [data-pattern="sec-booking-bar-in-card-between-photos"] {
+    & .card { grid-column: 1 / -1; grid-row: 1; }
+    & .ph { grid-row: 2; min-height: 0; height: auto; aspect-ratio: 4 / 3; }
+    & .ph-l { grid-column: 1 / span 6; }
+    & .ph-r { grid-column: 7 / span 6; }
+  }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-booking-bar-in-card-between-photos"] {
+    & .stage { gap: 12px; }
+    & .card { padding: 24px 20px; }
+    & .stage .form { grid-template-columns: 1fr 1fr; }
+    & .field { padding: 0; }
+    & .field + .field { border-left: 0; }
+    & .field:nth-child(2) { padding-left: var(--s-4); border-left: 1px solid var(--line-strong); }
+    & .field:nth-child(3) { grid-column: 1 / -1; }
+    & .ph { aspect-ratio: 1; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-booking-bar-in-card-between-photos" class="brand-place ground-surface">
+  <div class="wrap">
+    <h2 data-reveal="lines">Book a table for dinner</h2>
+    <div class="stage">
+    <div class="card" data-reveal="up">
+      <p>Four courses from the fjord and the farm, Wednesday to Sunday from six.</p>
+      <form class="form" action="mailto:table@fjellhus.example" method="post" enctype="text/plain" data-endpoint="" data-sent="Your table request is in. We confirm by email within the hour." novalidate>
+        <div class="field"><label for="bcp-date">Date</label>
+          <input id="bcp-date" name="date" type="date" min="2026-12-09" required aria-describedby="bcp-date-err">
+          <p class="field__error" id="bcp-date-err" hidden>Choose the evening you want to come.</p></div>
+        <div class="field"><label for="bcp-time">Time</label>
+          <select id="bcp-time" name="time"><option>18:00</option><option selected>19:00</option><option>20:00</option><option>21:00</option></select></div>
+        <div class="field"><label for="bcp-guests">Guests</label>
+          <select id="bcp-guests" name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+        <div class="btn-row"><button class="btn btn--primary" type="submit">Request a table</button></div>
+        <p class="terms">Opens your email with the request filled in.</p>
+        <p class="form__status" role="status" data-form-status></p>
+      </form>
+    </div>
+    <figure class="ph ph-l" data-scroll="parallax"><img src="../photos/img/m61911937-1200.webp" alt="A long dinner table set with glasses and candles" loading="lazy"></figure>
+    <figure class="ph ph-r" data-scroll="parallax"><img src="../photos/img/m61661577-1200.webp" alt="A plate of fish and greens set down at a candlelit table" loading="lazy"></figure>
+  </div></div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+<script type="module">import { forms } from '../motion/parts/form-states/forms.js'; forms();</script>
+</body>
+</html>

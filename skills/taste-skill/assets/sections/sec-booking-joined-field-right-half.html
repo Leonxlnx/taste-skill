@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-booking-joined-field-right-half</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-booking-joined-field-right-half: two halves on one top line. Columns 1 to 5 the heading; columns 7 to 12 a lead in
+   full ink, then the label and one bordered box holding the field and the button side by side, split by one line
+   because they are one control; the box takes the ink on focus and the button's arrow steps forward under the
+   pointer. The right column's parts arrive one after another. */
+[data-pattern="sec-booking-joined-field-right-half"] {
+  & :is(h2 + *, h2 + p + *) { margin-top: 0; }
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: start; }
+  & h2 { grid-column: 1 / span 5; }
+  & .right { grid-column: 7 / -1; display: grid; gap: var(--s-6); }
+  & .right > p { font-size: var(--t-lead); max-width: 38ch; }
+  & .form { display: block; }
+  & .field { gap: var(--s-2); }
+  & .box { display: flex; height: 56px; border: 1px solid var(--line-strong); border-radius: var(--r-md); overflow: hidden; transition: border-color var(--m-out) var(--m-ease); }
+  & .box:focus-within { border-color: var(--ink); }
+  & .box:has([aria-invalid="true"]) { border: 2px solid var(--error); }
+  & .box input { flex: 1; min-width: 0; height: 100%; border: 0; border-radius: 0; background: none; padding: 0 var(--s-4); outline: none; }
+  & .box input[aria-invalid="true"] { border: 0; }
+  & .box .btn { height: 100%; border-radius: 0; border: 0; gap: var(--s-3); }
+
+  & .box .btn svg { width: 16px; height: 16px; transition: translate 300ms var(--m-out-ease); }
+  & .box .btn:hover svg { translate: 3px 0; }
+  & .btn[aria-busy="true"] { opacity: .72; cursor: progress; }
+  & .field__error { margin-top: var(--s-2); }
+  & .legal { color: var(--muted); font-size: var(--t-small); }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-booking-joined-field-right-half"] {
+    & .cols { grid-template-columns: 1fr; gap: var(--head-gap); }
+    & :is(h2, .right) { grid-column: 1 / -1; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-booking-joined-field-right-half" class="brand-sw ground-base">
+  <div class="wrap"><div class="cols">
+    <h2 data-reveal="lines">Release notes in your inbox</h2>
+    <div class="right" data-reveal="stagger">
+      <p>What shipped, what changed in the API and what comes next. Every other Tuesday, five minutes to read.</p>
+      <form class="form" action="mailto:releases@ledgerline.example" method="post" enctype="text/plain" data-endpoint="" data-sent="You are subscribed. The next notes come on Tuesday." novalidate>
+        <div class="field"><label for="jfr-email">Work email</label>
+          <div class="box">
+            <input id="jfr-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="jfr-email-err">
+            <button class="btn btn--primary" type="submit">Subscribe<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button>
+          </div>
+          <p class="field__error" id="jfr-email-err" hidden>Write an email address with an @, like name@company.com.</p></div>
+        <p class="form__status" role="status" data-form-status></p>
+      </form>
+      <p class="legal terms">Opens your email with the request filled in. Leave with one click in any issue.</p>
+    </div>
+  </div></div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+<script type="module">import { forms } from '../motion/parts/form-states/forms.js'; forms();</script>
+</body>
+</html>

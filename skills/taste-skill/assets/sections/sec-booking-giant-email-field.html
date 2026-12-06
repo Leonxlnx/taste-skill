@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-booking-giant-email-field</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-booking-giant-email-field: the field is the picture. A short heading and one line on the left, then one email
+   field across the whole wrap, its text in the display face at headline size, over one line that draws in from the
+   left as it arrives and turns to full ink on focus. The visible label sits above it; the round arrow button ends the
+   line. Two small notes under the line, at its two ends. */
+[data-pattern="sec-booking-giant-email-field"] {
+  & :is(h2 + *, h2 + p + *) { margin-top: 0; }
+  & .head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-5) var(--gutter); margin-bottom: var(--head-gap); }
+  & .head h2 { grid-column: 1 / span 7; }
+  & .head p { grid-column: 1 / span 6; color: var(--muted); font-size: var(--t-lead); max-width: 40ch; }
+  & .form { display: block; }
+  & .field { gap: var(--s-3); color: var(--muted); }
+  & .big { position: relative; display: flex; align-items: center; gap: var(--s-5); padding-bottom: var(--s-4);
+    background: linear-gradient(var(--ink), var(--ink)) 0 100% / 0% 1px no-repeat, linear-gradient(var(--line-strong), var(--line-strong)) 0 100% / 100% 1px no-repeat;
+    transition: background-size 600ms var(--m-out-ease); }
+  & .big:focus-within { background-size: 100% 1px, 100% 1px; }
+  & .big:has([aria-invalid="true"]) { background: linear-gradient(var(--error), var(--error)) 0 100% / 100% 2px no-repeat; }
+  & .big input { flex: 1; min-width: 0; height: auto; padding: 0; border: 0; border-radius: 0; background: none; outline: none;
+    min-height: 52px; font: var(--display-weight) clamp(34px, 4.6vw + 8px, 88px)/1.15 var(--font-display); letter-spacing: var(--display-tracking); color: var(--ink); }
+  & .big input::placeholder { color: color-mix(in oklab, var(--ink) 38%, var(--bg)); }
+  & .big input[aria-invalid="true"] { border: 0; }
+  & .go { flex: none; width: 72px; height: 72px; padding: 0; border-radius: 999px; }
+  & .go svg { width: 26px; height: 26px; transition: translate 300ms var(--m-out-ease); }
+  & .go:hover svg { translate: 4px 0; }
+  & .go[aria-busy="true"] { opacity: .72; cursor: progress; }
+  & .notes { display: flex; justify-content: space-between; gap: var(--s-5); margin-top: var(--s-4); color: var(--muted); font-size: var(--t-small); }
+  & .form__status:not(:empty) { margin-top: var(--s-3); }
+}
+html.m-live [data-pattern="sec-booking-giant-email-field"] .m-rv .big { transition: background-size 1100ms var(--m-out-ease) 200ms; }
+html.m-live [data-pattern="sec-booking-giant-email-field"] .m-rv:not(.is-in) .big { background-size: 0% 1px, 0% 1px; }
+@media (max-width: 1023px) {
+  [data-pattern="sec-booking-giant-email-field"] .head :is(h2, p) { grid-column: 1 / -1; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-booking-giant-email-field"] {
+    & .go { width: 52px; height: 52px; }
+    & .go svg { width: 20px; height: 20px; }
+    & .notes { flex-direction: column; gap: var(--s-2); }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-booking-giant-email-field" class="brand-studio ground-base">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">Four letters a year from the studio</h2>
+      <p data-reveal="up">New buildings, the drawings behind them and a few books we read on the way.</p>
+    </div>
+    <form class="form" data-reveal="up" action="mailto:letters@fieldoffice.example" method="post" enctype="text/plain" data-endpoint="" data-sent="You are on the list. The winter letter comes in January." novalidate>
+      <div class="field"><label for="gef-email">Your email</label>
+        <div class="big">
+          <input id="gef-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="name@studio.com" required aria-describedby="gef-email-err">
+          <button class="btn btn--primary go" type="submit" aria-label="Subscribe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+        </div>
+        <p class="field__error" id="gef-email-err" hidden>Write an email address with an @, like name@studio.com.</p></div>
+      <div class="notes"><p class="terms">Opens your email with the request filled in.</p><p>March, June, September, December</p></div>
+      <p class="form__status" role="status" data-form-status></p>
+    </form>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+<script type="module">import { forms } from '../motion/parts/form-states/forms.js'; forms();</script>
+</body>
+</html>

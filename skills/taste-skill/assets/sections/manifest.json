@@ -595,5 +595,267 @@
    "scroll:parallax"
   ],
   "summary": "One edge-to-edge photograph without words, a little taller than the screen, drifting slower than the page."
+ },
+ {
+  "id": "sec-booking-sentence-with-field-at-its-tail",
+  "file": "assets/sections/sec-booking-sentence-with-field-at-its-tail.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "booking",
+  "needs": {
+   "form": "email",
+   "headline": true
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "hover:press"
+  ],
+  "summary": "A newsletter sign-up as one sentence: the two-line heading runs on the dark ground and the email field and its square button sit on the baseline of its last line."
+ },
+ {
+  "id": "sec-booking-giant-email-field",
+  "file": "assets/sections/sec-booking-giant-email-field.html",
+  "kinds": [
+   "service",
+   "product",
+   "software",
+   "place"
+  ],
+  "form": "booking",
+  "needs": {
+   "form": "email",
+   "headline": true
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "hover:press"
+  ],
+  "summary": "A sign-up where the email field is the display type: a short heading, then one field set as large as a headline over a full-width line that draws itself in, the arrow button at its end."
+ },
+ {
+  "id": "sec-booking-scheduler-frame-month-and-times",
+  "file": "assets/sections/sec-booking-scheduler-frame-month-and-times.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "booking",
+  "needs": {
+   "form": "day, time, name, email",
+   "headline": true
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "hover:press"
+  ],
+  "summary": "A demo booking built as the scheduler itself: the call's facts beside one frame holding a month with the free days filled, a column of times, then name and email, all one real form."
+ },
+ {
+  "id": "sec-booking-contact-directory-beside-form",
+  "file": "assets/sections/sec-booking-contact-directory-beside-form.html",
+  "kinds": [
+   "service",
+   "studio",
+   "software"
+  ],
+  "form": "booking",
+  "needs": {
+   "form": "name, email, subject, message",
+   "contact": "four named addresses, street and district, phone"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger",
+   "reveal:up",
+   "hover:line",
+   "hover:press"
+  ],
+  "summary": "Contact on a dark ground with people first: four named addresses for new work, press, jobs and the rest, the street and the phone, and beside them a lighter card with a short form."
+ },
+ {
+  "id": "sec-booking-day-strip-form-card",
+  "file": "assets/sections/sec-booking-day-strip-form-card.html",
+  "kinds": [
+   "service",
+   "place",
+   "software"
+  ],
+  "form": "booking",
+  "needs": {
+   "form": "name, email, day",
+   "headline": true
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "hover:press"
+  ],
+  "summary": "A visit request in a bordered card with its own question as title, two fields and a strip of five weekdays to tap, beside a short heading, two lines and a link."
+ },
+ {
+  "id": "sec-booking-time-chip-cloud",
+  "file": "assets/sections/sec-booking-time-chip-cloud.html",
+  "kinds": [
+   "place",
+   "service"
+  ],
+  "form": "booking",
+  "needs": {
+   "form": "time, guests, name, email",
+   "headline": true,
+   "facts": "length, size, price"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger",
+   "reveal:up",
+   "hover:press"
+  ],
+  "summary": "A one-tap booking: the free times of the next days as a cloud of pills to pick from, one already chosen, then guests, name and email; no calendar."
+ },
+ {
+  "id": "sec-booking-folder-tab-panel",
+  "file": "assets/sections/sec-booking-folder-tab-panel.html",
+  "kinds": [
+   "product",
+   "place",
+   "service"
+  ],
+  "form": "booking",
+  "needs": {
+   "form": "email",
+   "headline": true
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "hover:press"
+  ],
+  "summary": "A sign-up drawn as a filed folder: a panel with a small tab rising from its top edge, the heading and one line on its left, an underline email field and a dark button on its right."
+ },
+ {
+  "id": "sec-booking-bar-in-card-between-photos",
+  "file": "assets/sections/sec-booking-bar-in-card-between-photos.html",
+  "kinds": [
+   "place"
+  ],
+  "form": "booking",
+  "needs": {
+   "photos": 2,
+   "form": "date, time, guests",
+   "headline": true,
+   "demoPhotos": [
+    "assets/photos/img/m61911937-1200.webp",
+    "assets/photos/img/m61661577-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "scroll:parallax",
+   "hover:press"
+  ],
+  "summary": "A table booking between two tall photographs, the room and the plate: the light card in the middle holds the heading, one line and a joined date, time and guests bar."
+ },
+ {
+  "id": "sec-booking-underline-fields-beside-address",
+  "file": "assets/sections/sec-booking-underline-fields-beside-address.html",
+  "kinds": [
+   "service",
+   "studio",
+   "place"
+  ],
+  "form": "booking",
+  "needs": {
+   "form": "name, email, site, message",
+   "contact": "street, phone, email"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "hover:line",
+   "hover:press"
+  ],
+  "summary": "An editorial enquiry: the heading on the left with the street and phone pinned to the column's foot, and on the right a lead line over quiet underline fields at a larger size."
+ },
+ {
+  "id": "sec-booking-waitlist-beside-photo-grid",
+  "file": "assets/sections/sec-booking-waitlist-beside-photo-grid.html",
+  "kinds": [
+   "product",
+   "place"
+  ],
+  "form": "booking",
+  "needs": {
+   "photos": 2,
+   "form": "name, email",
+   "headline": true,
+   "demoPhotos": [
+    "assets/photos/img/m99398571-1800.webp",
+    "assets/photos/img/m61713130-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:clip",
+   "reveal:scale",
+   "scroll:parallax",
+   "hover:zoom",
+   "hover:press"
+  ],
+  "summary": "A waiting list on a dark panel with two fields and a button, beside one large photograph of the place and a close detail laid across its lower edge."
+ },
+ {
+  "id": "sec-booking-joined-field-right-half",
+  "file": "assets/sections/sec-booking-joined-field-right-half.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "booking",
+  "needs": {
+   "form": "email",
+   "headline": true
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger",
+   "hover:press"
+  ],
+  "summary": "A quiet sign-up: the heading on the left, and on the right one full-ink line on what arrives, the email field and its button joined in one bordered box, and one legal line."
+ },
+ {
+  "id": "sec-booking-platform-tiles-sign-up",
+  "file": "assets/sections/sec-booking-platform-tiles-sign-up.html",
+  "kinds": [
+   "gaming",
+   "tech",
+   "software"
+  ],
+  "form": "booking",
+  "needs": {
+   "form": "platforms, email, age",
+   "headline": true
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "hover:lift",
+   "hover:press"
+  ],
+  "summary": "A beta sign-up for a game: the platforms as three tiles with one-colour icons to tick, the email, an age check and one button."
  }
 ]
