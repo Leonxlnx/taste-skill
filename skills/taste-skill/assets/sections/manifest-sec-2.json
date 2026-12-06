@@ -1,0 +1,30 @@
+[
+ {
+  "id": "sec-faq-vertical-tabs-photo-answer",
+  "file": "assets/sections/sec-faq-vertical-tabs-photo-answer.html",
+  "kinds": [
+   "service",
+   "place"
+  ],
+  "form": "faq",
+  "needs": {
+   "photos": 4,
+   "list": "3 to 5 steps a new customer asks about, each a question, an answer, two facts and a photograph",
+   "headline": true,
+   "demoPhotos": [
+    "assets/photos/img/m62051209-1200.webp",
+    "assets/photos/img/m90162760-1200.webp",
+    "assets/photos/img/m62130887-1200.webp",
+    "assets/photos/img/m62359936-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "click:tabs",
+   "state:crossfade"
+  ],
+  "summary": "A first visit one step at a time: a centred heading, then a vertical list of tabs in the display face beside the open tab's panel, a tinted answer card with two facts beside its photograph. Arrow keys move between the tabs; without script every panel shows."
+ }
+]

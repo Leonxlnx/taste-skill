@@ -1,0 +1,29 @@
+{
+ "note": "Credits for the photographs the sec-2 sections and closes show that credits.json does not list yet; the same shape, folded in with the manifest fragment.",
+ "photos": [
+  {
+   "file": "../photos/img/m62051209-1200.webp",
+   "by": "Daniel Frank",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m90162760-1200.webp",
+   "by": "Navy Medicine from Washington, DC, USA",
+   "licence": "Public Domain Mark 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m62130887-1200.webp",
+   "by": "Jon Tyson",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m62359936-1200.webp",
+   "by": "Peter Kasprzyk",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}
