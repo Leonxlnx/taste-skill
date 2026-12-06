@@ -42,3 +42,52 @@ main > .hero--giant-left-type { min-height: var(--vh100, 100svh); }
   .hero--giant-left-type .hero__foot { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-5); }
   .hero--giant-left-type .hero__foot > .btn-row { flex-direction: column; }
 }
+
+/* ---------------------------------------------------------------- stepped-type
+   Two lines of large type that start on different columns: the second line steps in five columns, onto the
+   page's split line; the lead stands in the notch it leaves, and the picture under the block starts on the same
+   step, with the action in the column beside it. --hc-n on the section is the number of characters in the longer
+   line (10 to 16); a narrow face sets --hc-em, its average character width in em, lower than .46.
+   <section class="hero hero--stepped-type" style="--hc-n: 14"><div class="wrap"><div class="hero-text hero__in">
+   <h1><span>Oak furniture</span> <span>built by hand.</span></h1><p class="hero__lead">..</p>
+   <div class="btn-row">..</div><dl class="hero__facts">two facts, desktop only</dl><figure class="hero__media"><img ..></figure></div></div></section> */
+.hero--stepped-type {
+  --hc-w: min(100vw - 2 * var(--gut), var(--container));
+  --hc-step: calc((var(--hc-w) + var(--gutter)) * 5 / 12);     /* five of the twelve columns: line two starts on column 6 */
+  --hc-size: clamp(40px, calc((var(--hc-w) - var(--hc-step)) / (var(--hc-n, 14) * var(--hc-em, .46))), min(150px, 17svh));
+}
+:root:root .hero--stepped-type h1 { font-size: var(--hc-size); line-height: 1; letter-spacing: -.03em; max-width: none; text-wrap: wrap; }
+.hero--stepped-type h1 > span { display: block; }
+.hero--stepped-type h1 > span + span { padding-left: var(--hc-step); }
+.hero--stepped-type .hero__media { min-height: 0; margin: 0; }
+@media (min-width: 1024px) {
+  .hero--stepped-type .hero__in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); grid-template-rows: var(--hc-size) var(--hc-size) minmax(0, 1fr); height: 100%; }
+  .hero--stepped-type h1 { grid-column: 1 / -1; grid-row: 1 / 3; }
+  .hero--stepped-type .hero__lead { grid-column: 1 / span 4; grid-row: 2; align-self: end; margin: 0 0 calc(var(--hc-size) * .15); max-width: 34ch; }
+  .hero--stepped-type .btn-row { grid-column: 1 / span 5; grid-row: 3; align-self: start; margin-top: var(--s-7); }
+  .hero--stepped-type .hero__facts { grid-column: 1 / span 5; grid-row: 3; align-self: end; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4) var(--gutter); margin: 0; }
+  .hero--stepped-type .hero__facts > div { grid-column: auto; }
+  @media (max-width: 1279px) { .hero--stepped-type .hero__lead { font-size: var(--t-body); line-height: 1.5; } }
+  .hero--stepped-type .hero__media { grid-column: 6 / -1; grid-row: 3; margin-top: var(--s-7); height: auto; }
+}
+@media (max-width: 1023px) {
+  /* the step flattens to two columns with a short rule in the notch; the lead and the action share a row, the picture takes the rest */
+  .hero--stepped-type { --hc-step: calc((var(--hc-w) + var(--gutter)) / 6); }
+  .hero--stepped-type .hero__in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); grid-template-rows: auto auto minmax(240px, 1fr); height: 100%; }
+  .hero--stepped-type h1 { grid-column: 1 / -1; }
+  .hero--stepped-type .hero__lead { grid-column: 1 / span 6; }
+  .hero--stepped-type .btn-row { grid-column: 7 / -1; }
+  .hero--stepped-type .hero__facts { display: none; }
+  .hero--stepped-type h1 > span + span { position: relative; }
+  .hero--stepped-type h1 > span + span::before { content: ""; position: absolute; left: 0; top: .56em; width: calc(var(--hc-step) - .28em); height: max(2px, .035em); background: currentColor; }
+  .hero--stepped-type .hero__lead { margin-top: var(--s-6); align-self: center; }
+  .hero--stepped-type .btn-row { margin-top: var(--s-6); align-self: center; }
+  .hero--stepped-type .hero__media { grid-column: 1 / -1; margin-top: var(--s-6); height: auto; }
+}
+@media (max-width: 639px) {
+  .hero--stepped-type { --hc-step: 28px; --hc-em: .46 !important; }   /* a phone keeps the safe width: an optical-size face runs wider when small */
+  .hero--stepped-type .hero__in { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto minmax(220px, 1fr); }
+  .hero--stepped-type .hero__lead, .hero--stepped-type .btn-row { grid-column: 1 / -1; }
+  .hero--stepped-type h1 > span + span::before { width: 18px; }
+  .hero--stepped-type .hero__lead, .hero--stepped-type .btn-row { margin-top: var(--s-5); }
+}

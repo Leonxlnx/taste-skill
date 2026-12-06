@@ -81,6 +81,74 @@
     "a photograph behind the letters",
     "the lead and the button floating in the middle instead of standing on the foot line"
    ]
+  },
+  {
+   "id": "stepped-type",
+   "name": "Stepped lines",
+   "from": "studios, trades and practices whose two headline lines start on different columns, with the lead, a rule or a small picture in the notch and a picture band under the block",
+   "demo": "hero-stepped-type.html",
+   "job": "Two lines of large type that step across the screen: line one starts on the left line, line two five columns in, on the page's split line. The lead stands in the notch, the picture under the block starts on the same step and the action stands in the column beside it. Set --hc-n on the section to the characters of the longer line; write each line in its own span.",
+   "types": {
+    "service": 3,
+    "place": 2,
+    "product": 2,
+    "software": 1,
+    "gaming": 0
+   },
+   "needs": [
+    "photo|art|film"
+   ],
+   "avoid": [],
+   "h1": {
+    "token": "fitted: (container − 5 columns) / (--hc-n × --hc-em), at most 150px and 17svh",
+    "size": [
+     142,
+     49
+    ],
+    "leading": 1,
+    "lines": [
+     2,
+     2
+    ],
+    "maxChars": 28
+   },
+   "grid": {
+    "h1": "line one from column 1, line two from column 6",
+    "lead": "columns 1 to 4, on line two's baseline",
+    "buttons": "columns 1 to 5, under the lead",
+    "facts": "columns 1 to 5 at the foot, two at most",
+    "picture": "columns 6 to 12, to the foot"
+   },
+   "at1440": {
+    "hero": "900px tall. Content edges at x 80 and 1360.",
+    "h1": "142px on 2 lines. Box 1280 × 284px at x 80, y 194; line two starts at x 623.",
+    "lead": "20px. Box 411 × 60px at x 80, y 397.",
+    "picture": "737 × 310px at x 623, y 526."
+   },
+   "at390": {
+    "hero": "844px tall. Content edges at x 24 and 366.",
+    "h1": "49px on 2 lines. Box 342 × 98px at x 24, y 130; line two steps in 28px behind a short rule.",
+    "lead": "18px. Box 342 × 54px at x 24, y 252.",
+    "picture": "342 × 359px at x 24, y 462."
+   },
+   "moment": "none",
+   "moments": [],
+   "grounds": [],
+   "effects": [],
+   "scales": [
+    "large",
+    "display"
+   ],
+   "aligns": [
+    "left"
+   ],
+   "mistakes": [
+    "a step that lands between column lines",
+    "the notch left empty: the lead, a rule or a small picture stands in it",
+    "more than two lines, or a headline that does not break into two phrases",
+    "a lead longer than three short lines in the notch",
+    "the picture starting on the left line instead of the step"
+   ]
   }
  ]
 }
