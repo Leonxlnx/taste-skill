@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-bento-sliding-colour-panels</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-bento-sliding-colour-panels: a row of three wide panels (radius 16, 56px padding), the first and third on the surface fill and the middle
+   one dark. Each: a large title, one line, three checks and a button on the left, one product view on a card on the
+   right. The next panel always shows at the right edge. On a desktop the screen holds and the page scroll carries
+   the row sideways (data-scroll="pan"); on a phone the panels scroll by touch and snap, each with its view under
+   its words. */
+main > section[data-pattern="sec-bento-sliding-colour-panels"] { padding-block: 0; }
+[data-pattern="sec-bento-sliding-colour-panels"] {
+  & [data-pan-stage] { padding-block: var(--padt) var(--padb); }
+  & .m-pan-on [data-pan-stage] { padding-block: 0; }
+  & .wrap { position: relative; z-index: 1; }
+  & h2 { max-width: 16ch; margin-bottom: var(--head-gap); }
+  & .panel--dark .btn:focus-visible { outline: 2px solid var(--p-inv-ink); outline-offset: 3px; }
+  & [data-pan-track] { gap: var(--s-5); padding-inline: max(var(--gut), (100vw - var(--container)) / 2); scroll-padding-inline: max(var(--gut), (100vw - var(--container)) / 2); list-style: none; margin-inline: 0; margin-bottom: 0; }
+  & .panel { width: min(1080px, 78vw); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--s-7); align-items: center; padding: var(--s-7); border-radius: var(--r-lg); background: var(--surface); }
+  & .panel--dark { background: var(--p-inv-bg); color: var(--p-inv-ink); --action: var(--p-inv-ink); --muted: var(--p-inv-muted); --card: var(--p-inv-surface); --line: color-mix(in oklab, var(--p-inv-ink) 12%, transparent); --accent: var(--p-inv-accent); }
+  & .words { display: grid; gap: var(--s-4); justify-items: start; }
+  & h3 { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(28px, 3vw, 40px); line-height: 1.1; max-width: 14ch; }
+  & .words > p { color: var(--muted); max-width: 30ch; }
+  & .words ul { display: grid; gap: var(--s-3); list-style: none; padding: 0; margin: var(--s-3) 0 var(--s-4); }
+  & .words li { display: flex; gap: var(--s-3); align-items: center; }
+  & .panel--dark .btn { background: var(--p-inv-ink); color: var(--p-inv-bg); border-color: transparent; }
+  & .view { min-height: 320px; padding: var(--s-5); border-radius: var(--r-md); background: var(--bg); color: var(--ink); font-size: var(--t-small); display: grid; gap: var(--s-4); align-content: start; }
+  & .panel--dark .view { background: var(--p-inv-surface); color: var(--p-inv-ink); }
+  & .view header { display: flex; justify-content: space-between; align-items: baseline; }
+  & .view header b { font-size: var(--t-body); font-weight: 500; }
+  & .view header span, & .view .dim { color: var(--muted); }
+  & .view ul { display: grid; gap: 2px; list-style: none; padding: 0; margin: 0; }
+  & .view li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: var(--s-4); align-items: center; padding: 10px 12px; border-radius: 8px; font-variant-numeric: tabular-nums; }
+  & .view li:nth-child(odd) { background: color-mix(in oklab, currentColor 5%, transparent); }
+  & .view li > :first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  & .state { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
+  & .state::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  & .state--on { color: var(--accent); }
+  & .bar { height: 6px; border-radius: 6px; background: linear-gradient(90deg, var(--accent) 0 var(--v), color-mix(in oklab, currentColor 12%, transparent) var(--v)); }
+  & .big { font-size: 28px; font-weight: 500; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  & .cols { display: flex; align-items: end; gap: 10px; height: 132px; }
+  & .cols i { flex: 1; height: var(--h); border-radius: 3px 3px 0 0; background: color-mix(in oklab, currentColor 14%, transparent); }
+  & .cols i:last-child { background: var(--accent); }
+  & .axis { display: flex; justify-content: space-between; color: var(--muted); }
+}
+@media (max-width: 899px) {
+  [data-pattern="sec-bento-sliding-colour-panels"] .panel { width: 82vw; grid-template-columns: 1fr; gap: var(--s-6); align-items: start; padding: var(--s-6); }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-bento-sliding-colour-panels"] .panel { width: 86vw; padding: var(--s-5); }
+  [data-pattern="sec-bento-sliding-colour-panels"] [data-pan-track] { gap: var(--s-3); }
+  [data-pattern="sec-bento-sliding-colour-panels"] .view { min-height: 0; padding: var(--s-4); }
+  [data-pattern="sec-bento-sliding-colour-panels"] .view li { grid-template-columns: minmax(0, 1fr) auto; }
+  [data-pattern="sec-bento-sliding-colour-panels"] .view li > :nth-child(3) { display: none; }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-bento-sliding-colour-panels" class="brand-sw ground-base">
+<div data-scroll="pan">
+    <div data-pan-stage>
+      <div class="wrap"><h2 data-reveal="lines">One close, three screens</h2></div>
+      <ul data-pan-track data-reveal="stagger">
+        <li class="panel">
+          <div class="words"><h3>The bank feed, matched</h3><p>Lines meet their invoices overnight.</p>
+            <ul><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>38 banks direct</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Rules you can read</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>One click to split</li></ul>
+            <a class="btn btn--secondary" href="#feed">See the feed</a></div>
+          <div class="view at-right" data-ui><header><b>Nordbank ···4471</b><span>Today, 06:02</span></header>
+            <ul><li><span>Hallmark Freight</span><span>−2,318.77</span><span class="state state--on">Matched</span></li><li><span>Stripe payout</span><span>14,902.10</span><span class="state state--on">Matched</span></li><li><span>Card ···0921, Oslo</span><span>−86.40</span><span class="state">Needs receipt</span></li><li><span>Verdane Lettings</span><span>−18,400.00</span><span class="state state--on">Matched</span></li><li><span>Transfer, ref 88213</span><span>−1,250.00</span><span class="state">To review</span></li></ul>
+            <p class="dim">212 of 231 lines matched</p></div>
+        </li>
+        <li class="panel panel--dark">
+          <div class="words"><h3>The checklist, owned</h3><p>Every task has a name and a day.</p>
+            <ul><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Preparer and reviewer</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Due days, not dates</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Blocked tasks flagged</li></ul>
+            <a class="btn btn--secondary" href="#checklist">See the checklist</a></div>
+          <div class="view at-right" data-ui><header><b>March close</b><span>Day 3 of 4</span></header>
+            <div class="bar" style="--v:72%" role="img" aria-label="18 of 25 tasks done"></div>
+            <ul><li><span>Bank reconciliations</span><span>Ines O.</span><span class="state state--on">Done</span></li><li><span>Payroll accrual</span><span>Tom V.</span><span class="state state--on">Done</span></li><li><span>Intercompany</span><span>Mara L.</span><span class="state">In review</span></li><li><span>Fixed assets</span><span>Jon H.</span><span class="state">Day 4</span></li></ul>
+            <p class="dim">18 of 25 tasks done</p></div>
+        </li>
+        <li class="panel">
+          <div class="words"><h3>The pack, already built</h3><p>It fills in as the accounts tick off.</p>
+            <ul><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>P&amp;L, balance, cash</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Notes on each variance</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>PDF or live link</li></ul>
+            <a class="btn btn--secondary" href="#pack">Open a sample</a></div>
+          <div class="view at-right" data-ui><header><b>Operating margin</b><span>Oct to Mar</span></header>
+            <p class="big">18.4% <span class="state state--on">+2.1 pts</span></p>
+            <div class="cols" role="img" aria-label="Operating margin by month, rising from 14.2% in October to 18.4% in March"><i style="--h:62%"></i><i style="--h:58%"></i><i style="--h:70%"></i><i style="--h:74%"></i><i style="--h:83%"></i><i style="--h:96%"></i></div>
+            <div class="axis"><span>Oct</span><span>Nov</span><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span></div></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

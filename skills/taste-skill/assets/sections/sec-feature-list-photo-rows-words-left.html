@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-feature-list-photo-rows-words-left</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-feature-list-photo-rows-words-left: three rows parted by 64px of space, no rules. Each row: a large display title and one line at the top of columns 1 to 5 with the link at their foot, and a 3:2
+   photograph on columns 7 to 12 on the same top line, drawn open as it arrives and drifting a little slower than
+   the page. The photograph grows 4% under the pointer. On a phone each row is its words over the
+   photograph at 3:2. */
+[data-pattern="sec-feature-list-photo-rows-words-left"] {
+  & h2 { max-width: 14ch; }
+  & .rows-list { display: grid; gap: var(--s-8); list-style: none; margin-inline: 0; padding: 0; }
+  & .rows-list > li { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  & figure { grid-column: 7 / -1; margin: 0; aspect-ratio: 3 / 2; overflow: clip; border-radius: var(--r-md); --depth: 40px; }
+  & figure img { width: 100%; height: 100%; object-fit: cover; }
+  & .words { grid-column: 1 / span 5; align-self: stretch; display: grid; grid-template-rows: auto auto 1fr; gap: var(--s-4); justify-items: start; }
+  & .words .link { align-self: end; }
+  & h3 { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(30px, 3.6vw, 52px); line-height: 1.05; max-width: 12ch; }
+  & .words p { color: var(--muted); font-size: var(--t-lead); max-width: 36ch; }
+}
+@media (max-width: 899px) {
+  [data-pattern="sec-feature-list-photo-rows-words-left"] figure { grid-column: 7 / -1; }
+  [data-pattern="sec-feature-list-photo-rows-words-left"] .words { grid-column: 1 / span 5; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-feature-list-photo-rows-words-left"] .rows-list { gap: var(--s-7); }
+  [data-pattern="sec-feature-list-photo-rows-words-left"] .rows-list > li { grid-template-columns: 1fr; row-gap: var(--s-5); }
+  [data-pattern="sec-feature-list-photo-rows-words-left"] figure, [data-pattern="sec-feature-list-photo-rows-words-left"] .words { grid-column: 1; }
+  [data-pattern="sec-feature-list-photo-rows-words-left"] figure { aspect-ratio: 3 / 2; }
+  [data-pattern="sec-feature-list-photo-rows-words-left"] .words { gap: var(--s-3); }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-feature-list-photo-rows-words-left" class="brand-product ground-base">
+<div class="wrap">
+    <h2 data-reveal="lines">What goes into a knife</h2>
+    <ul class="rows-list">
+      <li><div class="words" data-reveal="up"><h3>One bar of carbon steel</h3><p>Drawn out by hammer, never stamped.</p><a class="link" href="#steel">About the steel</a></div>
+        <figure class="m-zoom" data-reveal="clip" data-scroll="parallax"><img src="../photos/img/m130857602-1200.webp" alt="A heavy anvil wrapped in a chain on an oak block in a brick-floored forge" loading="lazy"></figure></li>
+      <li><div class="words" data-reveal="up"><h3>A handle of local oak</h3><p>Planed to your grip, oiled three times.</p><a class="link" href="#handles">Choose a handle</a></div>
+        <figure class="m-zoom" data-reveal="clip" data-scroll="parallax"><img src="../photos/img/m61681452-1200.webp" alt="A hand plane resting on a board among curled wood shavings" loading="lazy"></figure></li>
+      <li><div class="words" data-reveal="up"><h3>A sheath cut to fit</h3><p>Saddle leather, stitched at our bench.</p><a class="link" href="#sheaths">See the sheaths</a></div>
+        <figure class="m-zoom" data-reveal="clip" data-scroll="parallax"><img src="../photos/img/m58811588-1200.webp" alt="Leather, a pair of dividers and small tools on a worn wooden bench" loading="lazy"></figure></li>
+    </ul>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

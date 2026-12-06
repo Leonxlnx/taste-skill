@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" data-action="ink" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-product-grid-two-up-annotated-cards</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-product-grid-two-up-annotated-cards: two cards on six columns each, 24px apart, on the tinted fill with a 4px radius and 32px padding. In each: a
+   sentence with one word in the display italic at the upper left, the product's name and weight at the upper right,
+   its photograph in the middle at 3:2 settling from 1.12 as it arrives, three size options as radio pills at the
+   lower left and the price beside its button at the lower right. The chosen pill fills in ink. On a phone the
+   cards stack and the foot of each card becomes two rows. */
+[data-pattern="sec-product-grid-two-up-annotated-cards"] {
+  & h2 { max-width: 14ch; }
+  & .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5); }
+  & .card { display: grid; gap: var(--s-6); padding: var(--s-6); border: 0; border-radius: 4px; background: var(--surface); }
+  & .top { display: flex; justify-content: space-between; align-items: start; gap: var(--s-5); }
+  & .say { font-family: var(--font-display); font-size: clamp(24px, 2.2vw, 30px); line-height: 1.15; max-width: 14ch; color: var(--ink); }
+  & .say em { font-style: italic; }
+  & .top div { text-align: right; }
+  & .top div span { display: block; font-size: var(--t-small); color: var(--muted); }
+  & figure { margin: 0; aspect-ratio: 3 / 2; overflow: clip; border-radius: 2px; }
+  & figure img { width: 100%; height: 100%; object-fit: cover; }
+  & .foot { display: flex; justify-content: space-between; align-items: center; gap: var(--s-5); }
+  & fieldset { display: flex; gap: var(--s-2); margin: 0; padding: 0; border: 0; }
+  & legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  & .opt { position: relative; display: grid; place-items: center; min-height: 44px; padding: 0 var(--s-4); border-radius: 44px; background: var(--bg); font-size: var(--t-small); font-weight: 500; cursor: pointer; transition: background-color var(--m-state) var(--m-ease), color var(--m-state) var(--m-ease); }
+  & .opt input { position: absolute; inset: 0; appearance: none; background: none; border: 0; border-radius: inherit; margin: 0; cursor: pointer; }
+  & .opt input:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; box-shadow: inset 0 0 0 2px var(--bg); }
+  & .opt:has(input:checked) { background: var(--ink); color: var(--bg); }
+  & .buy { display: flex; align-items: center; gap: var(--s-5); }
+  & .buy b { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 32px; line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
+}
+@media (max-width: 1199px) {
+  [data-pattern="sec-product-grid-two-up-annotated-cards"] .foot { flex-direction: column; align-items: stretch; }
+  [data-pattern="sec-product-grid-two-up-annotated-cards"] .buy { justify-content: space-between; }
+}
+@media (max-width: 767px) { [data-pattern="sec-product-grid-two-up-annotated-cards"] .pair { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 639px) {
+  [data-pattern="sec-product-grid-two-up-annotated-cards"] .card { padding: var(--s-5); gap: var(--s-5); }
+  [data-pattern="sec-product-grid-two-up-annotated-cards"] .opt { flex: 1; padding: 0 var(--s-2); }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-product-grid-two-up-annotated-cards" class="brand-product ground-base">
+<div class="wrap">
+    <h2 data-reveal="lines">Two loaves we never change</h2>
+    <div class="pair" data-reveal="stagger">
+      <form class="card" action="#basket">
+        <div class="top"><p class="say">Sour, open and <em>chewy</em>.</p><div><h3>Country sourdough</h3><span>900 g, wheat and rye</span></div></div>
+        <figure class="m-zoom" data-reveal="scale"><img src="../photos/img/m61664165-1200.webp" alt="A scored sourdough loaf on a wooden board from above" loading="lazy"></figure>
+        <div class="foot"><fieldset><legend>How you want it</legend>
+            <label class="opt"><input type="radio" name="cut-sourdough" value="whole" checked>Whole</label><label class="opt"><input type="radio" name="cut-sourdough" value="half">Half</label><label class="opt"><input type="radio" name="cut-sourdough" value="sliced">Sliced</label></fieldset>
+          <p class="buy"><b>€6.80</b><button class="btn btn--primary" type="submit">Reserve one</button></p></div>
+      </form>
+      <form class="card" action="#basket">
+        <div class="top"><p class="say">Baked <em>dark</em>, keeps a week.</p><div><h3>Dark rye</h3><span>1 kg, whole rye</span></div></div>
+        <figure class="m-zoom" data-reveal="scale"><img src="../photos/img/m61664789-1200.webp" alt="Halved rye loaves on a floured board from above" loading="lazy"></figure>
+        <div class="foot"><fieldset><legend>How you want it</legend>
+            <label class="opt"><input type="radio" name="cut-rye" value="whole">Whole</label><label class="opt"><input type="radio" name="cut-rye" value="half" checked>Half</label><label class="opt"><input type="radio" name="cut-rye" value="sliced">Sliced</label></fieldset>
+          <p class="buy"><b>€7.40</b><button class="btn btn--primary" type="submit">Reserve one</button></p></div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

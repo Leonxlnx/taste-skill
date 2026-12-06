@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-feature-list-line-emblem-columns</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-feature-list-line-emblem-columns: three open columns on the 12-column grid, no cards and no rules. Each feature is led by a 96px emblem drawn
+   in code in one stroke width and the ink colour (nested squares, a sphere of arcs, a fine grid), then a 20px title,
+   one line and a link. The emblem turns a quarter while its column is under the pointer. On a phone the emblem sits
+   left of its words. */
+[data-pattern="sec-feature-list-line-emblem-columns"] {
+  & h2 { max-width: 14ch; }
+  & .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-8) var(--gutter); list-style: none; margin-inline: 0; padding: 0; }
+  & .cols > li { padding-right: var(--s-7); }
+  & .t { display: grid; gap: var(--s-3); align-content: start; justify-items: start; }
+  & .emblem { width: 96px; height: 96px; margin-bottom: var(--s-6); color: var(--ink); transition: rotate 900ms var(--m-soft-ease); }
+  & .emblem * { fill: none; stroke: currentColor; stroke-width: 1.25; vector-effect: non-scaling-stroke; }
+  & li:hover .emblem { rotate: 90deg; }
+  & p { color: var(--muted); max-width: 30ch; }
+  & .link { margin-top: var(--s-3); }
+}
+@media (max-width: 899px) {
+  [data-pattern="sec-feature-list-line-emblem-columns"] .cols { grid-template-columns: 1fr; gap: var(--s-7); }
+  [data-pattern="sec-feature-list-line-emblem-columns"] .cols > li { display: flex; align-items: start; gap: var(--s-6); padding-right: 0; }
+  [data-pattern="sec-feature-list-line-emblem-columns"] .emblem { flex: none; margin: 0; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-feature-list-line-emblem-columns"] .cols > li { gap: var(--s-4); }
+  [data-pattern="sec-feature-list-line-emblem-columns"] .emblem { width: 56px; height: 56px; }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-feature-list-line-emblem-columns" class="brand-sw ground-base">
+<div class="wrap">
+    <h2 data-reveal="lines">Three jobs, one close</h2>
+    <ul class="cols" data-reveal="stagger">
+      <li>
+        <svg class="emblem" viewBox="0 0 72 72" aria-hidden="true"><rect x="6" y="6" width="60" height="60"/><rect x="15" y="15" width="42" height="42" transform="rotate(45 36 36)"/><rect x="21" y="21" width="30" height="30"/><rect x="28" y="28" width="16" height="16" transform="rotate(45 36 36)"/></svg>
+        <div class="t"><h3>Match</h3><p>Bank lines find their invoices overnight.</p><a class="link" href="#match">How matching works</a></div>
+      </li>
+      <li>
+        <svg class="emblem" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="30"/><ellipse cx="36" cy="36" rx="30" ry="11"/><ellipse cx="36" cy="36" rx="30" ry="21"/><ellipse cx="36" cy="36" rx="11" ry="30"/><ellipse cx="36" cy="36" rx="21" ry="30"/></svg>
+        <div class="t"><h3>Reconcile</h3><p>Every account ticks off against its statement.</p><a class="link" href="#reconcile">See a reconciliation</a></div>
+      </li>
+      <li>
+        <svg class="emblem" viewBox="0 0 72 72" aria-hidden="true"><rect x="6" y="6" width="60" height="60"/><path d="M18 6v60M30 6v60M42 6v60M54 6v60M6 18h60M6 30h60M6 42h60M6 54h60"/><circle cx="36" cy="36" r="12"/></svg>
+        <div class="t"><h3>Report</h3><p>The pack builds itself as the books close.</p><a class="link" href="#report">Open a sample pack</a></div>
+      </li>
+    </ul>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

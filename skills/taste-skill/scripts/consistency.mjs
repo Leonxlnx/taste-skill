@@ -7258,6 +7258,7 @@ function lib(itemContext) {
     const UTILITY = /^(privacy( policy| notice)?|datenschutz(erkl(ä|ae)rung)?|terms( of (use|service|sale)| and conditions)?|agb|imprint|impressum|legal( notice)?|mentions l(é|e)gales|credits|cookies?( policy)?)$/i;
     const utility = UTILITY.test(decodeURIComponent(location.pathname.split('/').pop() || '').replace(/\.html?$/i, '').replace(/[-_]+/g, ' ').trim())
       || UTILITY.test(((document.querySelector('main h1') || document.querySelector('h1') || {}).textContent || '').replace(/\s+/g, ' ').trim());
+    let giantSeen = false;
     for (const s of S) {
       if (s.tagName === 'FOOTER' || s.tagName === 'NAV' || !s.isConnected) continue;
       let r = s.getBoundingClientRect(); if (r.height < vh * 0.25 || r.width < vw * 0.5) continue;
@@ -7277,6 +7278,15 @@ function lib(itemContext) {
       const STATEMENT = '.statement, [class*="section--statement"], [data-statement]', HERO_TYPE = '.hero--statement, [class*="hero--statement"], .hero--word, .hero--editorial';
       const shortPage = !!document.querySelector('[data-page-mode="short"]');
       if (s.matches('[data-moment][data-moment-mounted], [data-scroll-moment]') || s.querySelector('[data-moment][data-moment-mounted], [data-scroll-moment]') || s.matches(STATEMENT) || (s === S[0] && s.matches(HERO_TYPE)) || (shortPage && !s.matches('.hero, [class*="hero"]'))) { judge = false; quiet = false; }
+      // a kit section whose one picture is a figure set nearly as wide as the page (sec-figures-one-giant-counted-figure)
+      // is type-led as a statement is: the number is the picture. Marked data-figure="giant" in a section[data-pattern], it
+      // counts as one figure only (digits and their separators, then a % or a unit of up to 3 letters; 12 characters at
+      // most), set at twice the section's h2 or more, half the section wide or wider; the page's first one only
+      if (judge || quiet) {
+        const g = s.matches('section[data-pattern]') && !giantSeen ? s.querySelector('[data-figure="giant"]') : null;
+        const h2 = g && s.querySelector('h2'), gq = g && g.getBoundingClientRect(), gt = g ? (g.textContent || '').replace(/\s+/g, ' ').trim() : '';
+        if (g && h2 && gt.length <= 12 && /^[+\u2212-]?\d[\d.,'\u2009\u202f ]*\s?(%|[a-z]{1,3})?$/i.test(gt) && (parseFloat(CS(g).fontSize) || 0) >= 2 * (parseFloat(CS(h2).fontSize) || 1e9) && gq.width >= 0.5 * r.width && shown(g, gq)) { giantSeen = true; judge = false; quiet = false; }
+      }
       const hd = heldInfo.find((x) => s.contains(x.el));
       scrollToY(hd ? Math.round((hd.y0 + hd.y1) / 2) : Math.max(0, Math.round(r.top + scrollY - vh * 0.1)));
       await wait(150); await settle(s, 1500); fresh();
@@ -7995,6 +8005,13 @@ function lib(itemContext) {
       const cards = kids.filter((k) => { const q = k.getBoundingClientRect(); return q.width >= 140 && q.height >= 90 && q.width < vw * 0.9 && (k.matches(FRAG + ', [data-fx]') || k.querySelector(FRAG + ', [data-fx], img, video, canvas')) && (surface(k) || k.matches('[data-fx], .card, .panel, .tile, .frame') || k.querySelector('[data-fx], .panel, .frame')); });
       if (cards.length < 3 || cards.length < kids.length - 2 || seenG.has(p)) continue;
       seenG.add(p);
+      // a shop's goods in a kit section that says so (section[data-pattern][data-cards="goods"]) are alike by nature: no
+      // copies of one card when every card shows its own photograph (no src twice) and a price; a card with no
+      // photograph, a photograph used twice or a card with no price, and any other section, are judged as before
+      if (p.closest('section[data-pattern][data-cards="goods"]')) {
+        const srcs = cards.map((k) => { const im = k.querySelector('img'); return im ? im.currentSrc || im.src : ''; });
+        if (srcs.every(Boolean) && new Set(srcs).size === srcs.length && cards.every((k) => PRICE.test(full(k)))) continue;
+      }
       const info = cards.map((k) => ({ k, cls: kitCls(k), ground: groundOf(k), place: placeOf(k), frag: fragOf(k) }));
       out.groups.push({ id: idOf(p), sel: sel(p), text: label(cards[0]), sec: secKey(p), n: cards.length, doc: doc(p), cards: info.map(({ k, ...x }) => Object.assign(x, { doc: doc(k) })) });
     }

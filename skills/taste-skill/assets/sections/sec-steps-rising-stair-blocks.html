@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-steps-rising-stair-blocks</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-steps-rising-stair-blocks: three columns of one height with no gap; each column keeps its step at its foot. Each step is a numbered dot, a title and one line standing on a
+   filled block; the blocks are 96, 192 and 288px tall, so the steps climb like a staircase, and each block carries
+   its week at its lower left. The first two blocks are a quiet fill, the last is dark (the arrival). As the section
+   arrives the blocks grow up from the floor one after another, 120ms apart. On a phone the steps stack and each
+   block is a bar under its words, a third, two thirds and the full width. */
+[data-pattern="sec-steps-rising-stair-blocks"] {
+  & .head { display: grid; gap: var(--s-4); margin-bottom: var(--head-gap); }
+  & h2 { max-width: 14ch; }
+  & .head p { color: var(--muted); font-size: var(--t-lead); max-width: 36ch; }
+  & .stairs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); list-style: none; margin-inline: 0; margin-bottom: 0; padding: 0; }
+  & .stairs > li { display: flex; flex-direction: column; justify-content: flex-end; }
+  & .t { display: grid; gap: var(--s-2); justify-items: start; padding: 0 var(--s-6) var(--s-5) 0; }
+  & .n { display: grid; place-items: center; width: 32px; height: 32px; margin-bottom: var(--s-3); border-radius: 50%; background: var(--ink); color: var(--bg); font-size: var(--t-small); font-weight: 500; font-variant-numeric: tabular-nums; }
+  & .t p { color: var(--muted); max-width: 26ch; }
+  & .riser { display: flex; align-items: end; height: calc(var(--k) * 96px); padding: var(--s-4) var(--s-5); background: var(--surface); font-size: var(--t-small); font-weight: 500; transform-origin: 50% 100%; transition: scale 1000ms var(--m-out-ease); }
+  & li:not(:last-child) .riser { margin-right: calc(-1 * var(--gutter)); }
+  & li:nth-child(2) .riser { background: color-mix(in oklab, var(--surface) 86%, var(--ink)); transition-delay: 120ms; }
+  & li:nth-child(3) .riser { background: var(--p-inv-bg); color: var(--p-inv-ink); transition-delay: 240ms; }
+}
+html.m-live [data-pattern="sec-steps-rising-stair-blocks"] .stairs.m-rv:not(.is-in) .riser { scale: 1 0; }
+@media (max-width: 639px) {
+  [data-pattern="sec-steps-rising-stair-blocks"] .stairs { grid-template-columns: 1fr; gap: var(--s-6); }
+  [data-pattern="sec-steps-rising-stair-blocks"] .t { padding: 0 0 var(--s-4); }
+  [data-pattern="sec-steps-rising-stair-blocks"] li:not(:last-child) .riser { margin-right: 0; }
+  [data-pattern="sec-steps-rising-stair-blocks"] .riser { height: 44px; width: calc(var(--k) * 33.34%); min-width: 120px; padding: 0 var(--s-4); align-items: center; transform-origin: 0 50%; white-space: nowrap; }
+  html.m-live [data-pattern="sec-steps-rising-stair-blocks"] .stairs.m-rv:not(.is-in) .riser { scale: 0 1; }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-steps-rising-stair-blocks" class="brand-sw ground-surface">
+<div class="wrap">
+    <div class="head"><h2 data-reveal="lines">Live in three weeks</h2><p data-reveal="up">Your next month-end closes in Ledgerline.</p></div>
+    <ol class="stairs" data-reveal="stagger">
+      <li><div class="t"><span class="n">1</span><h3>Connect</h3><p>Link your banks and your ledger.</p></div><div class="riser" style="--k:1">Week 1</div></li>
+      <li><div class="t"><span class="n">2</span><h3>Import</h3><p>We bring twelve months of history.</p></div><div class="riser" style="--k:2">Week 2</div></li>
+      <li><div class="t"><span class="n">3</span><h3>Close</h3><p>Run March side by side with us.</p></div><div class="riser" style="--k:3">Week 3</div></li>
+    </ol>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

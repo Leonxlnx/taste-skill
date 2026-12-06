@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-figures-cards-over-inset-photo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-figures-cards-over-inset-photo: a heading with one line under it, then one wide photograph (2:1, radius 16) that grows from an inset frame
+   to its full size as it comes to the middle of the screen (data-scroll="grow").
+   A card in the page's paper colour is notched into its lower right corner, flush with the photograph's right and
+   bottom edges and six columns wide, its outer corner taking the photograph's radius: three figures side by side
+   on it, each counted up once over a short label, at the h2 size or under. Under 900px the photograph is 4:5 and
+   the three figures stand in a row under it on the page ground. */
+[data-pattern="sec-figures-cards-over-inset-photo"] {
+  & .head { display: grid; gap: var(--s-4); margin-bottom: var(--head-gap); }
+  & h2 { max-width: 14ch; }
+  & .head p { color: var(--muted); font-size: var(--t-lead); max-width: 36ch; }
+  & figure { --w: calc((100% + var(--gutter)) / 2); --from: .88; position: relative; margin: 0; aspect-ratio: 2 / 1; overflow: clip; border-radius: var(--r-lg); }
+  & figure img { width: 100%; height: 100%; object-fit: cover; }
+  & .cards { position: absolute; z-index: 1; right: 0; bottom: 0; width: calc(var(--w) - var(--gutter)); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); padding: var(--s-6) 0 0 var(--s-6); border-radius: var(--r-lg) 0 var(--r-lg) 0; background: var(--bg); }
+  & .cards > div { display: grid; gap: var(--s-2); align-content: start; }
+  & .fig { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(32px, 3.4vw, 48px); line-height: 1; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+  & .fig small { font-size: .45em; letter-spacing: 0; margin-left: .15em; }
+  & .cards span { color: var(--muted); font-size: var(--t-small); line-height: 1.4; max-width: 16ch; }
+}
+@media (max-width: 899px) {
+  [data-pattern="sec-figures-cards-over-inset-photo"] figure { aspect-ratio: auto; overflow: visible; border-radius: 0; }
+  [data-pattern="sec-figures-cards-over-inset-photo"] figure > img { height: auto; aspect-ratio: 4 / 5; border-radius: var(--r-lg); }
+  [data-pattern="sec-figures-cards-over-inset-photo"] .cards { position: static; width: auto; margin-top: var(--s-6); padding: 0; border-radius: 0; background: none; gap: var(--s-4); }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-figures-cards-over-inset-photo"] .fig { font-size: 32px; }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-figures-cards-over-inset-photo" class="brand-place ground-base">
+<div class="wrap">
+    <div class="head"><h2 data-reveal="lines">Small on purpose</h2><p data-reveal="up">We would rather know every guest by name.</p></div>
+    <figure data-reveal="clip" data-scroll="grow"><img src="../photos/img/m74176853-1200.webp" alt="An alpine meadow with a lone chalet and blue ranges behind" loading="lazy">
+      <div class="cards" data-reveal="stagger">
+        <div><div class="fig" data-reveal="count">12</div><span>rooms, all facing the water</span></div>
+        <div><div class="fig" data-reveal="count">640<small>m</small></div><span>above the fjord</span></div>
+        <div><div class="fig" data-reveal="count">9<small>km</small></div><span>of marked trail from the door</span></div>
+      </div>
+    </figure>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

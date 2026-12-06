@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-feature-list-ruled-columns-giant-numerals</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-feature-list-ruled-columns-giant-numerals: a dark band of four columns parted by three full-height 1px rules (the only lines). Each column is 380px tall:
+   its name and a giant numeral in the display face at the top, a two-line 20px title and a quiet link at its foot.
+   Under the pointer a 2px bar in the accent draws across the column's top, the numeral takes the accent and the
+   column the surface fill. On a phone the columns become rows with the numeral in a narrow left column. */
+[data-pattern="sec-feature-list-ruled-columns-giant-numerals"] {
+  & h2 { max-width: 14ch; }
+  & .cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; margin-inline: 0; padding: 0; }
+  & .cols > li { position: relative; display: flex; flex-direction: column; min-height: 400px; padding: var(--s-5) var(--s-5) var(--s-6); border-left: 1px solid var(--line-strong); transition: background-color 300ms var(--m-soft-ease); }
+  & .cols > li:last-child { border-right: 1px solid var(--line-strong); }
+  & .cols > li::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--accent); scale: 0 1; transform-origin: 0 50%; transition: scale 500ms var(--m-out-ease); }
+  & .cols > li:hover { background: var(--surface); }
+  & .cols > li:hover::before { scale: 1 1; }
+  & .name { font-size: var(--t-small); font-weight: 500; }
+  & .num { margin-top: var(--s-5); font-family: var(--font-display); font-weight: var(--display-weight); font-stretch: 72%; font-size: clamp(88px, 9vw, 128px); line-height: .8; letter-spacing: -.02em; font-variant-numeric: tabular-nums; transition: color 300ms var(--m-soft-ease); }
+  & .cols > li:hover .num { color: var(--accent); }
+  & h3 { margin-top: auto; max-width: 14ch; font-family: var(--font-text); font-stretch: 100%; text-transform: none; line-height: 1.25; }
+  & .more { margin-top: var(--s-4); font-size: var(--t-small); color: var(--muted); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-strong); transition: color var(--m-out) var(--m-ease), text-decoration-color var(--m-out) var(--m-ease); align-self: start; }
+  & .more:hover { color: var(--ink); text-decoration-color: currentColor; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-feature-list-ruled-columns-giant-numerals"] .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-5); }
+  [data-pattern="sec-feature-list-ruled-columns-giant-numerals"] .cols > li { min-height: 340px; }
+  [data-pattern="sec-feature-list-ruled-columns-giant-numerals"] .cols > li:nth-child(2) { border-right: 1px solid var(--line-strong); }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-feature-list-ruled-columns-giant-numerals"] .cols { grid-template-columns: 1fr; row-gap: 0; border-left: 1px solid var(--line-strong); }
+  [data-pattern="sec-feature-list-ruled-columns-giant-numerals"] .cols > li, [data-pattern="sec-feature-list-ruled-columns-giant-numerals"] .cols > li:nth-child(2), [data-pattern="sec-feature-list-ruled-columns-giant-numerals"] .cols > li:last-child { min-height: 0; border: 0; display: grid; grid-template-columns: 72px minmax(0, 1fr); column-gap: var(--s-4); row-gap: var(--s-2); padding: var(--s-5) 0 var(--s-5) var(--s-5); }
+  [data-pattern="sec-feature-list-ruled-columns-giant-numerals"] .num { grid-column: 1; grid-row: 1 / span 3; margin: 0; font-size: 56px; }
+  [data-pattern="sec-feature-list-ruled-columns-giant-numerals"] .cols > li > :not(.num) { grid-column: 2; }
+  [data-pattern="sec-feature-list-ruled-columns-giant-numerals"] .cols > li::before { right: auto; width: 2px; height: 100%; scale: 1 0; transform-origin: 50% 0; }
+  [data-pattern="sec-feature-list-ruled-columns-giant-numerals"] .cols > li:hover::before { scale: 1 1; }
+  [data-pattern="sec-feature-list-ruled-columns-giant-numerals"] h3 { margin-top: var(--s-2); max-width: none; }
+  [data-pattern="sec-feature-list-ruled-columns-giant-numerals"] .more { margin-top: var(--s-1); }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-feature-list-ruled-columns-giant-numerals" class="brand-game ground-base">
+<div class="wrap">
+    <h2 data-reveal="lines">Four ways to hold a system</h2>
+    <ol class="cols" data-reveal="stagger">
+      <li><p class="name">Fleets</p><p class="num" aria-hidden="true">01</p><h3>Build hulls that fit your own doctrine</h3><a class="more" href="#fleets">The shipyard</a></li>
+      <li><p class="name">Lanes</p><p class="num" aria-hidden="true">02</p><h3>Tax the trade that crosses your gates</h3><a class="more" href="#lanes">The economy</a></li>
+      <li><p class="name">Pacts</p><p class="num" aria-hidden="true">03</p><h3>Sign treaties that outlast a season</h3><a class="more" href="#pacts">Diplomacy</a></li>
+      <li><p class="name">Seasons</p><p class="num" aria-hidden="true">04</p><h3>Start level with everyone, every 12 weeks</h3><a class="more" href="#seasons">Season rules</a></li>
+    </ol>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

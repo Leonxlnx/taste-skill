@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../skills/taste-skill');
 const lib = f => path.join(root, 'library', f);
@@ -410,8 +410,9 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
   assert.notEqual(deal([named], priceRow)?.id, named.id, 'a KIT_FORMS section was dealt by the manifest form over its table form');
   // and every kit section in the manifest has a form the deal can read
   const kitManifest = JSON.parse(fs.readFileSync(path.join(root, 'assets/sections/manifest.json'), 'utf8'));
-  const known = new Set(Object.values(JSON.parse(fs.readFileSync(lib('patterns.json'), 'utf8')).families).flat().map((p) => p.form).filter(Boolean));
-  for (const m of kitManifest.filter((x) => x.form)) assert.ok(known.has(m.form), m.id + ': its manifest form "' + m.form + '" is no form of the library');
+  const { ROW_FORMS } = await import(pathToFileURL(path.join(root, 'scripts/library.mjs')).href);
+  const known = new Set([...Object.values(JSON.parse(fs.readFileSync(lib('patterns.json'), 'utf8')).families).flat().map((p) => p.form).filter(Boolean), ...ROW_FORMS]);
+  for (const m of kitManifest.filter((x) => x.form)) assert.ok(known.has(m.form), m.id + ': its manifest form "' + m.form + '" is no form of the library or of a section row');
   ok('a kit section outside KIT_FORMS is dealt by its own manifest form, one in the table keeps the table\'s form, one with neither is never dealt; every manifest form is a library form');
 }
 fs.rmSync(dir, { recursive: true, force: true });

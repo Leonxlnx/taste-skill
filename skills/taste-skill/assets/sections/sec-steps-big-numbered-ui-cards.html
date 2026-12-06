@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-steps-big-numbered-ui-cards</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-steps-big-numbered-ui-cards: three tall cards, 24px apart, on the surface fill with a 4px radius. Each opens with a large title in the
+   display face, the number grey and the verb in full ink, holds a fragment of the product for that step in its
+   middle (rows, one bar, one accent) and ends with one line. Cards rise in order and lift 4px under the pointer.
+   On a phone they stack at their own height. */
+[data-pattern="sec-steps-big-numbered-ui-cards"] {
+  & h2 { max-width: 14ch; }
+  & .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); list-style: none; margin-inline: 0; margin-bottom: 0; padding: 0; }
+  & .cards > li { display: flex; flex-direction: column; gap: var(--s-6); padding: var(--s-6); border-radius: 4px; background: var(--surface); }
+  & h3 { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(36px, 3.6vw, 52px); line-height: .9; letter-spacing: 0; }
+  & h3 span { color: color-mix(in oklab, var(--ink) 42%, transparent); margin-right: .18em; font-variant-numeric: tabular-nums; }
+  & .frag { flex: 1; display: grid; gap: var(--s-3); align-content: start; padding: var(--s-5); border-radius: 4px; background: var(--bg); font-size: var(--t-small); font-variant-numeric: tabular-nums; }
+  & .frag .row { display: flex; justify-content: space-between; gap: var(--s-4); white-space: nowrap; }
+  & .frag .row > :last-child, & .frag .dim { color: var(--muted); }
+  & .frag .on, & .frag .row.on > * { color: var(--accent); }
+  & .frag b { font-size: var(--t-body); font-weight: 500; }
+  & .bar { height: 6px; border-radius: 6px; background: linear-gradient(90deg, var(--v-c, var(--ink)) 0 var(--v), color-mix(in oklab, var(--ink) 12%, transparent) var(--v)); }
+  & .bar.on { --v-c: var(--accent); }
+  & .cards > li > p { color: var(--muted); max-width: 28ch; }
+}
+@media (max-width: 899px) {
+  [data-pattern="sec-steps-big-numbered-ui-cards"] .cards { grid-template-columns: minmax(0, 1fr); }
+  [data-pattern="sec-steps-big-numbered-ui-cards"] .cards > li { gap: var(--s-5); }
+}
+@media (max-width: 639px) { [data-pattern="sec-steps-big-numbered-ui-cards"] .cards > li { padding: var(--s-5); gap: var(--s-6); } [data-pattern="sec-steps-big-numbered-ui-cards"] .frag { padding: var(--s-4); } [data-pattern="sec-steps-big-numbered-ui-cards"] h3 { font-size: 28px; } }
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-steps-big-numbered-ui-cards" class="brand-game ground-base">
+<div class="wrap">
+    <h2 data-reveal="lines">Your first hour in orbit</h2>
+    <ol class="cards" data-reveal="stagger">
+      <li data-hover="lift"><h3 class="display"><span>01</span>Scout</h3>
+        <div class="frag" data-ui><p class="row"><b>Long-range scan</b><span>3 found</span></p><p class="row on"><span>Vesper IV</span><span>2.1 ly · Unclaimed</span></p><p class="row"><span>Orrin</span><span>3.4 ly · Low Tide</span></p><p class="row"><span>Halcyon Gate</span><span>5.0 ly · Contested</span></p></div>
+        <p>Find a system nobody holds yet.</p></li>
+      <li data-hover="lift"><h3 class="display"><span>02</span>Claim</h3>
+        <div class="frag" data-ui><p class="row"><b>Beacon, Vesper IV</b><span>64%</span></p><div class="bar on" style="--v:64%" role="img" aria-label="Beacon 64% charged"></div><p class="row"><span>Time left</span><span>06:12</span></p><p class="row"><span>Garrison</span><span>2 of 3 hulls</span></p></div>
+        <p>Charge a beacon and keep it alive.</p></li>
+      <li data-hover="lift"><h3 class="display"><span>03</span>Hold</h3>
+        <div class="frag" data-ui><p class="row"><b>Vesper IV</b><span class="on">Yours</span></p><p class="row"><span>Hull</span><span>84%</span></p><div class="bar" style="--v:84%" role="img" aria-label="Hull 84%"></div><p class="row"><span>Supply</span><span>58%</span></p><div class="bar" style="--v:58%" role="img" aria-label="Supply 58%"></div></div>
+        <p>Supply it, or lose it by morning.</p></li>
+    </ol>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

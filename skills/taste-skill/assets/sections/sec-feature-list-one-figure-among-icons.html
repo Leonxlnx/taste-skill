@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-feature-list-one-figure-among-icons</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-feature-list-one-figure-among-icons: five cards on three columns, 24px apart, no borders and no shadows. The first is dark and as tall as the
+   two rows beside it (the four others sit in their own two-by-two grid on columns 2 and 3): a large
+   figure in place of an icon, counted up once as it arrives, its title and line, and the product's own bar chart
+   filling the rest. The four others are quiet fills with a 24px icon in the ink colour over the title and one line.
+   Each card lifts 4px under the pointer. On a phone the dark card leads and the others become compact rows, icon
+   left. */
+[data-pattern="sec-feature-list-one-figure-among-icons"] {
+  & h2 { max-width: 16ch; }
+  & .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); }
+  & .more { grid-column: 2 / -1; }
+  & .quad { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5); list-style: none; margin: 0; padding: 0; }
+  & .c { display: flex; flex-direction: column; padding: var(--s-6); border-radius: var(--r-lg); background: var(--surface); }
+  & .chart { flex: 1; display: flex; align-items: end; gap: 10px; min-height: 120px; margin-top: var(--s-6); }
+  & .chart i { flex: 1; height: var(--h); border-radius: 3px 3px 0 0; background: color-mix(in oklab, var(--p-inv-ink) 16%, transparent); }
+  & .chart i:last-child { background: var(--p-inv-accent); }
+  & .axis { display: flex; justify-content: space-between; margin-top: var(--s-3); font-size: var(--t-small); color: var(--p-inv-muted); }
+  & .cards .i { color: var(--ink); }
+  & h3 { margin-top: var(--s-6); }
+  & .cards p { margin-top: var(--s-2); color: var(--muted); max-width: 28ch; }
+  & .lead { background: var(--p-inv-bg); color: var(--p-inv-ink); }
+  & .lead p { color: var(--p-inv-muted); }
+  & .fig { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(64px, 7vw, 104px); line-height: .85; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  & .fig small { font-size: .4em; letter-spacing: -.01em; margin-left: .12em; }
+}
+@media (max-width: 899px) {
+  [data-pattern="sec-feature-list-one-figure-among-icons"] .cards { grid-template-columns: minmax(0, 1fr); }
+  [data-pattern="sec-feature-list-one-figure-among-icons"] .more { grid-column: 1; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-feature-list-one-figure-among-icons"] .cards, [data-pattern="sec-feature-list-one-figure-among-icons"] .quad { grid-template-columns: minmax(0, 1fr); gap: var(--s-3); }
+  [data-pattern="sec-feature-list-one-figure-among-icons"] .c { min-height: 0; padding: var(--s-5); }
+  [data-pattern="sec-feature-list-one-figure-among-icons"] .quad > .c { display: grid; grid-template-columns: 24px minmax(0, 1fr); column-gap: var(--s-4); }
+  [data-pattern="sec-feature-list-one-figure-among-icons"] .quad > .c .i { grid-row: 1 / span 2; margin-top: 2px; }
+  [data-pattern="sec-feature-list-one-figure-among-icons"] .quad > .c h3 { margin: 0; padding: 0; }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-feature-list-one-figure-among-icons" class="brand-sw ground-surface">
+<div class="wrap">
+    <h2 data-reveal="lines">Fast where it counts</h2>
+    <div class="cards">
+      <div class="c lead" data-ui data-reveal="up" data-hover="lift"><div class="fig" data-reveal="count">92<small>%</small></div><h3>Matched without a click</h3><p>Of all bank lines, last March.</p>
+        <div class="chart" role="img" aria-label="Share of bank lines matched without a click, rising from 61% in October to 92% in March"><i style="--h:61%"></i><i style="--h:68%"></i><i style="--h:74%"></i><i style="--h:80%"></i><i style="--h:87%"></i><i style="--h:92%"></i></div><div class="axis"><span>Oct</span><span>Mar</span></div></div>
+      <div class="more">
+      <ul class="quad" data-reveal="stagger">
+      <li class="c" data-hover="lift"><svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><h3>38 banks, direct</h3><p>Feeds arrive by six each morning.</p></li>
+      <li class="c" data-hover="lift"><svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 5.2a3.5 3.5 0 0 1 0 6.6M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg><h3>Sign-off in order</h3><p>Preparer, reviewer, controller.</p></li>
+      <li class="c" data-hover="lift"><svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3h8l4 4v14h-12zM14.5 3v4h4M9.5 12.5h6M9.5 16.5h6"/></svg><h3>Every entry sourced</h3><p>The invoice sits behind each line.</p></li>
+      <li class="c" data-hover="lift"><svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><h3>Locked periods</h3><p>A closed month stays closed.</p></li>
+      </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

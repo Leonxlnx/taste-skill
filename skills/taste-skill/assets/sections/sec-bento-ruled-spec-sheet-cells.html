@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-bento-ruled-spec-sheet-cells</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-bento-ruled-spec-sheet-cells: a sheet on the page ground, cut into cells by three 1px dashed rules and one upright one; no fills, no gaps, no
+   radius, every cell's words on a line of the 12-column grid. Row one is a single wide cell: a title and three check lists side by side. Row two is two cells: one large figure counted up as it
+   arrives with one line, and a small table from the product. The dashed rules are the sheet's structure, the only
+   lines drawn. Checks are one glyph in the ink colour. On a phone every cell is a row and the lists stack. */
+[data-pattern="sec-bento-ruled-spec-sheet-cells"] {
+  & h2 { max-width: 14ch; }
+  & .sheet { --rule: 1px dashed var(--line-strong); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); border-top: var(--rule); }
+  & .cell { position: relative; padding-block: var(--s-7); display: grid; gap: var(--s-6); align-content: start; }
+  & .cell--wide { grid-column: 1 / -1; border-bottom: var(--rule); }
+  & .cell:nth-child(2) { grid-column: 1 / span 5; padding-bottom: 0; }
+  & .cell:nth-child(3) { grid-column: 6 / -1; padding-bottom: 0; }
+  & .cell:nth-child(3)::before { content: ""; position: absolute; left: calc(var(--gutter) / -2); top: 0; bottom: 0; border-left: var(--rule); }
+  & h3 { font-family: var(--font-text); font-stretch: 100%; text-transform: none; }
+  & .lists { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6) var(--gutter); }
+  & .lists h4 { font-size: var(--t-small); color: var(--muted); font-weight: 500; margin-bottom: var(--s-4); }
+  & .lists ul { display: grid; gap: var(--s-3); list-style: none; padding: 0; margin: 0; }
+  & .lists li { display: flex; gap: var(--s-3); align-items: center; }
+  & .lists .i { flex: none; color: var(--accent); }
+  & .fig { font-family: var(--font-display); font-weight: var(--display-weight); font-stretch: 72%; font-size: clamp(88px, 10vw, 152px); line-height: .8; font-variant-numeric: tabular-nums; }
+  & .cell > p { color: var(--muted); max-width: 30ch; }
+  & table { width: 100%; border-collapse: collapse; font-size: var(--t-small); font-variant-numeric: tabular-nums; }
+  & th { text-align: left; font-weight: 500; color: var(--muted); padding: 0 0 var(--s-3); }
+  & td { padding: 10px 0; }
+  & :is(th, td):not(:first-child) { text-align: right; }
+  & tr.me td { color: var(--accent); }
+}
+@media (max-width: 899px) {
+  [data-pattern="sec-bento-ruled-spec-sheet-cells"] .cell:nth-child(2), [data-pattern="sec-bento-ruled-spec-sheet-cells"] .cell:nth-child(3) { grid-column: 1 / -1; }
+  [data-pattern="sec-bento-ruled-spec-sheet-cells"] .cell:nth-child(2) { padding-bottom: var(--s-7); border-bottom: var(--rule); }
+  [data-pattern="sec-bento-ruled-spec-sheet-cells"] .cell:nth-child(3)::before { content: none; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-bento-ruled-spec-sheet-cells"] .cell, [data-pattern="sec-bento-ruled-spec-sheet-cells"] .cell:nth-child(2) { padding-block: var(--s-6); }
+  [data-pattern="sec-bento-ruled-spec-sheet-cells"] .cell:nth-child(3) { padding-bottom: 0; }
+  [data-pattern="sec-bento-ruled-spec-sheet-cells"] .lists { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-4); }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-bento-ruled-spec-sheet-cells" class="brand-game ground-base">
+<div class="wrap">
+    <h2 data-reveal="lines">Season three, in full</h2>
+    <div class="sheet" data-reveal="up">
+      <div class="cell cell--wide">
+        <h3>New on 14 May</h3>
+        <div class="lists" data-reveal="stagger">
+          <div><h4>Hulls</h4><ul><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Kite scout</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Atlas carrier</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Shrike raider</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Hearth settler</li></ul></div>
+          <div><h4>Maps</h4><ul><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>The Narrows</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Cinder Belt</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Twin Wells</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Far Lantern</li></ul></div>
+          <div><h4>Rules</h4><ul><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Treaties with terms</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Gate tariffs</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Salvage rights</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Night cycles</li></ul></div>
+        </div>
+      </div>
+      <div class="cell"><div class="fig" data-reveal="count">64</div><p>Commanders in one system, up from 40.</p></div>
+      <div class="cell" data-ui>
+        <h3>Last season, top of the board</h3>
+        <table><thead><tr><th>Alliance</th><th>Systems</th><th>Score</th></tr></thead>
+          <tbody><tr><td>Pale Meridian</td><td>41</td><td>918,204</td></tr><tr class="me"><td>Low Tide</td><td>38</td><td>902,551</td></tr><tr><td>Ninth Lantern</td><td>29</td><td>771,090</td></tr><tr><td>Ashfall Pact</td><td>22</td><td>640,318</td></tr></tbody></table>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

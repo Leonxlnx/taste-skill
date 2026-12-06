@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-pricing-plan-glyph-cards-yearly-switch</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-pricing-plan-glyph-cards-yearly-switch: the heading on the left, a switch on the right ("Pay yearly"). Four compact cards, 24px apart, no borders: at
+   the upper right of each a 40px glyph in the ink colour that gains a part per plan (one dot, two, three, four);
+   the name, one line, the price with its unit, three points and a full-width button, filled on one plan only. The
+   switch is a checkbox: each price holds both figures stacked in a 1-line window; the one not chosen waits below or
+   above it, hidden (visibility), so it is never seen at rest, and the switch rolls one out and the other in over
+   500ms. The rolling figures are hidden from screen readers; one line for them says both prices. Cards lift 4px under the pointer. Two by two below 1100px, one column on a phone. */
+[data-pattern="sec-pricing-plan-glyph-cards-yearly-switch"] {
+  & .head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-4); align-items: start; margin-bottom: var(--head-gap); }
+  & .head > h2 { grid-column: 1 / span 8; }
+  & .head > :not(h2) { grid-column: 9 / -1; }
+  & h2 { max-width: 14ch; }
+  & .switch { justify-self: end; align-self: end; display: flex; align-items: center; gap: var(--s-3); min-height: 44px; font-weight: 500; cursor: pointer; }
+  & .switch input { appearance: none; flex: none; width: 44px; height: 26px; margin: 0; border-radius: 26px; background: color-mix(in oklab, var(--ink) 22%, transparent); cursor: pointer; transition: background-color var(--m-state) var(--m-ease); position: relative; }
+  & .switch input::after { content: ""; position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--surface); transition: translate var(--m-state) var(--m-ease); }
+  & .switch input:checked { background: var(--action); }
+  & .switch input:checked::after { translate: 18px 0; }
+  & .switch small { font-size: var(--t-small); font-weight: 400; color: var(--muted); }
+  & .plans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-5); }
+  & .plan { position: relative; display: flex; flex-direction: column; gap: var(--s-3); padding: var(--s-6) var(--s-5) var(--s-5); border-radius: var(--r-lg); background: var(--surface); }
+  & .glyph { position: absolute; right: var(--s-5); top: var(--s-5); width: 40px; height: 40px; color: var(--ink); }
+  & .plan > p { color: var(--muted); min-height: 3.1em; max-width: 22ch; }
+  & .price { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-1) var(--s-2); margin-top: var(--s-3); color: var(--muted); }
+  & .roll { display: grid; height: 1em; overflow: clip; font-family: var(--font-display); font-weight: var(--display-weight); font-size: 40px; line-height: 1; letter-spacing: -.03em; color: var(--ink); font-variant-numeric: tabular-nums; }
+  & .roll span { grid-area: 1 / 1; transition: translate 500ms var(--m-out-ease), visibility 500ms; }
+  & .roll span + span { translate: 0 120%; visibility: hidden; }
+  &:has(.switch input:checked) .roll span:first-child { translate: 0 -120%; visibility: hidden; }
+  &:has(.switch input:checked) .roll span + span { translate: 0 0; visibility: visible; }
+  & .inc { display: grid; gap: var(--s-3); list-style: none; margin: var(--s-4) 0 var(--s-5); padding: 0; font-size: var(--t-small); }
+  & .inc li { display: flex; gap: var(--s-3); align-items: start; }
+  & .inc .i { flex: none; margin-top: 1px; }
+  & .plan .btn { margin-top: auto; justify-content: center; }
+}
+@media (max-width: 1099px) { [data-pattern="sec-pricing-plan-glyph-cards-yearly-switch"] .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 639px) {
+  [data-pattern="sec-pricing-plan-glyph-cards-yearly-switch"] .head > h2, [data-pattern="sec-pricing-plan-glyph-cards-yearly-switch"] .head > :not(h2) { grid-column: 1 / -1; }
+  [data-pattern="sec-pricing-plan-glyph-cards-yearly-switch"] .plans { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
+  [data-pattern="sec-pricing-plan-glyph-cards-yearly-switch"] .plan > p { min-height: 0; }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-pricing-plan-glyph-cards-yearly-switch" class="brand-sw ground-surface">
+<div class="wrap">
+    <div class="head"><h2 data-reveal="lines">Pick a size, change it later</h2>
+      <label class="switch" data-reveal="up"><input type="checkbox" role="switch"><span>Pay yearly <small>two months free</small></span></label></div>
+    <div class="plans" data-reveal="stagger">
+      <div class="plan" data-hover="lift"><svg class="glyph" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="5" fill="currentColor"/></svg>
+        <h3>Solo</h3><p>One bookkeeper, one company.</p><p class="price"><span class="sr-only">€49, or €41 paid yearly,</span><b class="roll" aria-hidden="true"><span>€49</span><span>€41</span></b><span>a month</span></p>
+        <ul class="inc"><li><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>1 entity</li><li><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>2 bank feeds</li><li><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Rules and matching</li></ul><a class="btn btn--secondary" href="#solo">Choose Solo</a></div>
+      <div class="plan" data-hover="lift"><svg class="glyph" viewBox="0 0 40 40" aria-hidden="true"><circle cx="12" cy="20" r="5" fill="currentColor"/><circle cx="28" cy="20" r="5" fill="currentColor"/></svg>
+        <h3>Team</h3><p>A finance team that closes together.</p><p class="price"><span class="sr-only">€190, or €158 paid yearly,</span><b class="roll" aria-hidden="true"><span>€190</span><span>€158</span></b><span>a month</span></p>
+        <ul class="inc"><li><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>3 entities</li><li><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Unlimited feeds</li><li><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Checklist and sign-off</li></ul><a class="btn btn--primary" href="#team">Choose Team</a></div>
+      <div class="plan" data-hover="lift"><svg class="glyph" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="11" r="5" fill="currentColor"/><circle cx="11" cy="27" r="5" fill="currentColor"/><circle cx="29" cy="27" r="5" fill="currentColor"/></svg>
+        <h3>Group</h3><p>Several companies, one set of books.</p><p class="price"><span class="sr-only">€540, or €450 paid yearly,</span><b class="roll" aria-hidden="true"><span>€540</span><span>€450</span></b><span>a month</span></p>
+        <ul class="inc"><li><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>8 entities</li><li><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Intercompany matching</li><li><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Consolidated pack</li></ul><a class="btn btn--secondary" href="#group">Choose Group</a></div>
+      <div class="plan" data-hover="lift"><svg class="glyph" viewBox="0 0 40 40" aria-hidden="true"><circle cx="11" cy="11" r="5" fill="currentColor"/><circle cx="29" cy="11" r="5" fill="currentColor"/><circle cx="11" cy="29" r="5" fill="currentColor"/><circle cx="29" cy="29" r="5" fill="currentColor"/></svg>
+        <h3>Enterprise</h3><p>When audit sets the rules.</p><p class="price"><span class="sr-only">€1,900, or €1,583 paid yearly,</span><b class="roll" aria-hidden="true"><span>€1,900</span><span>€1,583</span></b><span>a month</span></p>
+        <ul class="inc"><li><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Unlimited entities</li><li><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Single sign-on</li><li><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Your own data region</li></ul><a class="btn btn--secondary" href="#talk">Talk to us</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

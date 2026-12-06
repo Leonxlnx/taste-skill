@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-figures-one-giant-counted-figure</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-figures-one-giant-counted-figure: a band in the brand colour. A short heading at the top left, then one figure in the display face set almost as
+   wide as the page (about 24% of the screen's width per line height), counted up over 1.8s as it arrives and scaled
+   from 94% to 100% as the section crosses the screen. Under it, on the right half, one sentence and a link. Nothing
+   else: the figure is the section's picture, and data-figure="giant" tells the checker so (one figure, set at twice
+   the h2 or more and half the section wide or wider). On a phone the figure still spans the full width. */
+[data-pattern="sec-figures-one-giant-counted-figure"] {
+  overflow-x: clip;
+  & h2 { max-width: 16ch; }
+  & .fig { margin-top: var(--head-gap); font-family: var(--font-display); font-weight: 900; font-stretch: 68%; font-size: clamp(120px, 33vw, 540px); line-height: .76; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; transform-origin: 0 100%; scale: calc(.94 + .06 * var(--m-p, 1)); }
+  & .foot { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); margin-top: var(--s-7); }
+  & .foot > div { grid-column: 7 / -1; display: grid; gap: var(--s-4); justify-items: start; }
+  & .foot p { font-size: var(--t-lead); max-width: 34ch; }
+}
+@media (max-width: 899px) { [data-pattern="sec-figures-one-giant-counted-figure"] .foot > div { grid-column: 1 / -1; } }
+@media (max-width: 639px) { [data-pattern="sec-figures-one-giant-counted-figure"] .fig { font-size: 34vw; } [data-pattern="sec-figures-one-giant-counted-figure"] .foot { margin-top: var(--s-6); } }
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-figures-one-giant-counted-figure" class="brand-game ground-inverse">
+<div class="wrap">
+    <h2 data-reveal="lines">Sunday was our busiest night</h2>
+    <div class="fig" data-figure="giant" data-reveal="count" data-m-count-ms="1800" data-scroll="scrub" data-range="enter">64,112</div>
+    <div class="foot"><div data-reveal="up"><p>Commanders in orbit at once, across 1,004 systems, without a queue.</p><a class="m-line" href="#status">See live server status</a></div></div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

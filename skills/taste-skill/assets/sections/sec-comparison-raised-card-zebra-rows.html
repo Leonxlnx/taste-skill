@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-comparison-raised-card-zebra-rows</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-comparison-raised-card-zebra-rows: the heading, then a table. The first column (the row labels and three small group labels) sits on the page
+   ground at the left edge; the three plan columns sit together on one card (radius 16, the surface fill) whose head
+   holds each plan's name, price and button. No rules anywhere: every second row is a faint band inside the card,
+   and the row under the pointer darkens. Checks are one glyph in the accent, a dash where a plan has none. Under
+   768px a three-way switch (radio buttons) shows one plan's column beside the labels. No script. */
+[data-pattern="sec-comparison-raised-card-zebra-rows"] {
+  & h2 { max-width: 14ch; }
+  & .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  & .tbl { position: relative; }
+  & .tbl::before { content: ""; position: absolute; left: 34%; right: 0; top: 0; bottom: 0; border-radius: var(--r-lg); background: var(--surface); }
+  & table { position: relative; width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
+  & col.lab { width: 34%; }
+  & :is(td, thead th) { text-align: center; }
+  & thead th { padding: var(--s-6) var(--s-4) var(--s-5); font-weight: 400; vertical-align: top; }
+  & .nm { display: block; font-size: var(--t-h3); font-weight: 500; }
+  & .pr { display: block; margin: var(--s-1) 0 var(--s-4); color: var(--muted); }
+  & tbody th { text-align: left; font-weight: 400; padding: 14px var(--s-5) 14px 0; }
+  & tbody td { padding: 14px var(--s-4); transition: background-color var(--m-out) var(--m-ease); }
+  & tr.grp th { padding-top: var(--s-6); font-size: var(--t-small); font-weight: 500; color: var(--muted); }
+  & tbody tr:not(.grp):nth-child(even) td { background: color-mix(in oklab, var(--ink) 4%, transparent); }
+  & tbody tr:not(.grp):hover td { background: color-mix(in oklab, var(--ink) 9%, transparent); }
+  & tbody tr:last-child td { padding-bottom: var(--s-6); }
+  & .yes { color: var(--accent); display: inline-grid; }
+  & .no { color: var(--muted); }
+  & .pick { display: none; }
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-comparison-raised-card-zebra-rows"] .pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 0 0 var(--s-5); padding: 4px; border: 0; border-radius: var(--r-md); background: var(--surface); }
+  [data-pattern="sec-comparison-raised-card-zebra-rows"] .pick legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  [data-pattern="sec-comparison-raised-card-zebra-rows"] .pick label { position: relative; display: grid; place-items: center; min-height: 44px; border-radius: var(--r-sm); font-weight: 500; cursor: pointer; transition: background-color var(--m-state) var(--m-ease), color var(--m-state) var(--m-ease); }
+  [data-pattern="sec-comparison-raised-card-zebra-rows"] .pick input { position: absolute; inset: 0; appearance: none; background: none; border: 0; border-radius: inherit; margin: 0; cursor: pointer; }
+  [data-pattern="sec-comparison-raised-card-zebra-rows"] .pick input:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+  [data-pattern="sec-comparison-raised-card-zebra-rows"] .pick label:has(input:checked) { background: var(--ink); color: var(--bg); }
+  [data-pattern="sec-comparison-raised-card-zebra-rows"] table { table-layout: auto; }
+  [data-pattern="sec-comparison-raised-card-zebra-rows"] colgroup { display: none; }
+  [data-pattern="sec-comparison-raised-card-zebra-rows"] tbody th { width: 56%; }
+  [data-pattern="sec-comparison-raised-card-zebra-rows"] .tbl::before { left: 56%; }
+  [data-pattern="sec-comparison-raised-card-zebra-rows"] table :is(th, td):nth-child(n+2):not([colspan]) { display: none; }
+  [data-pattern="sec-comparison-raised-card-zebra-rows"]:has(.pick label:nth-of-type(1) input:checked) table :is(th, td):nth-child(2):not([colspan]),
+  [data-pattern="sec-comparison-raised-card-zebra-rows"]:has(.pick label:nth-of-type(2) input:checked) table :is(th, td):nth-child(3):not([colspan]),
+  [data-pattern="sec-comparison-raised-card-zebra-rows"]:has(.pick label:nth-of-type(3) input:checked) table :is(th, td):nth-child(4):not([colspan]) { display: table-cell; }
+  [data-pattern="sec-comparison-raised-card-zebra-rows"] thead th { padding-inline: var(--s-2); }
+  [data-pattern="sec-comparison-raised-card-zebra-rows"] tbody th { padding-right: var(--s-3); }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-comparison-raised-card-zebra-rows" class="brand-sw ground-base">
+<div class="wrap">
+    <h2 data-reveal="lines">What each plan includes</h2>
+    <div data-reveal="up">
+      <fieldset class="pick"><legend>Plan to show</legend>
+        <label><input type="radio" name="sec-comparison-plan">Starter</label>
+        <label><input type="radio" name="sec-comparison-plan" checked>Group</label>
+        <label><input type="radio" name="sec-comparison-plan">Enterprise</label>
+      </fieldset>
+      <div class="tbl">
+        <table>
+          <colgroup><col class="lab"><col><col><col></colgroup>
+          <thead><tr><td></td>
+            <th scope="col"><span class="nm">Starter</span><span class="pr">€190 a month</span><a class="btn btn--secondary" href="#starter">Choose</a></th>
+            <th scope="col"><span class="nm">Group</span><span class="pr">€540 a month</span><a class="btn btn--primary" href="#group">Choose</a></th>
+            <th scope="col"><span class="nm">Enterprise</span><span class="pr">€1,900 a month</span><a class="btn btn--secondary" href="#talk">Talk to us</a></th></tr></thead>
+          <tbody>
+          <tr class="grp"><th scope="colgroup" colspan="4">Books</th></tr>
+          <tr><th scope="row">Legal entities</th><td>1</td><td>8</td><td>Unlimited</td></tr>
+          <tr><th scope="row">Bank feeds</th><td>3</td><td>Unlimited</td><td>Unlimited</td></tr>
+          <tr><th scope="row">Matching rules</th><td><span class="yes"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></td><td><span class="yes"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></td><td><span class="yes"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></td></tr>
+          <tr><th scope="row">Intercompany matching</th><td><span class="no" aria-label="Not included">–</span></td><td><span class="yes"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></td><td><span class="yes"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></td></tr>
+          <tr class="grp"><th scope="colgroup" colspan="4">Close</th></tr>
+          <tr><th scope="row">Checklist and sign-off</th><td><span class="no" aria-label="Not included">–</span></td><td><span class="yes"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></td><td><span class="yes"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></td></tr>
+          <tr><th scope="row">Locked periods</th><td><span class="yes"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></td><td><span class="yes"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></td><td><span class="yes"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></td></tr>
+          <tr><th scope="row">Consolidated report pack</th><td><span class="no" aria-label="Not included">–</span></td><td><span class="yes"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></td><td><span class="yes"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></td></tr>
+          <tr class="grp"><th scope="colgroup" colspan="4">Control</th></tr>
+          <tr><th scope="row">Audit trail kept</th><td>1 year</td><td>7 years</td><td>10 years</td></tr>
+          <tr><th scope="row">Single sign-on</th><td><span class="no" aria-label="Not included">–</span></td><td><span class="no" aria-label="Not included">–</span></td><td><span class="yes"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></td></tr>
+          <tr><th scope="row">Your own data region</th><td><span class="no" aria-label="Not included">–</span></td><td><span class="no" aria-label="Not included">–</span></td><td><span class="yes"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

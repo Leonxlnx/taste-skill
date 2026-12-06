@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-figures-corner-tick-card-strip</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-figures-corner-tick-card-strip: a heading, then one row of four cards, 24px apart, on the wrap's four columns. A card has no border and
+   no fill: four small L-shaped ticks mark its corners, and they grow under the pointer. Inside: a two-line note at
+   the top, the figure at the h2 size at the foot, counted up once. The row arrives fanned out to the right (each
+   card one step further, the last past the screen's edge, which the section clips) and closes up into its columns
+   as the section crosses the screen (data-scroll="scrub"); at rest every card sits whole inside the wrap. Under
+   900px the row is a touch strip that scrolls sideways and snaps, its cards 264px wide. */
+[data-pattern="sec-figures-corner-tick-card-strip"] {
+  overflow-x: clip;
+  & h2 { max-width: 14ch; }
+  & .strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); list-style: none; margin-inline: 0; margin-bottom: 0; padding: 0; }
+  & .strip > li { --t: 14px; --c: var(--ink); display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-6); min-height: 248px; padding: var(--s-6);
+    translate: calc((1 - var(--m-p, 1)) * var(--i) * 112px) 0;
+    background:
+      linear-gradient(var(--c) 0 0) 0 0 / var(--t) 1px, linear-gradient(var(--c) 0 0) 0 0 / 1px var(--t),
+      linear-gradient(var(--c) 0 0) 100% 0 / var(--t) 1px, linear-gradient(var(--c) 0 0) 100% 0 / 1px var(--t),
+      linear-gradient(var(--c) 0 0) 0 100% / var(--t) 1px, linear-gradient(var(--c) 0 0) 0 100% / 1px var(--t),
+      linear-gradient(var(--c) 0 0) 100% 100% / var(--t) 1px, linear-gradient(var(--c) 0 0) 100% 100% / 1px var(--t);
+    background-repeat: no-repeat; transition: --t 400ms var(--m-out-ease); }
+  & .strip > li:nth-child(2) { --i: 1; }
+  & .strip > li:nth-child(3) { --i: 2; }
+  & .strip > li:nth-child(4) { --i: 3; }
+  & .strip p { color: var(--muted); max-width: 22ch; }
+  & .fig { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: var(--t-h2); line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  & .fig small { font-size: .5em; letter-spacing: 0; margin-left: .1em; }
+  & .strip > li:hover { --t: 28px; }
+}
+@property --t { syntax: "<length>"; inherits: true; initial-value: 14px; }
+@media (max-width: 899px) {
+  [data-pattern="sec-figures-corner-tick-card-strip"] { overflow-x: visible; }
+  [data-pattern="sec-figures-corner-tick-card-strip"] .rail { margin-inline: calc(-1 * var(--gut)); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; scroll-padding-inline: var(--gut); }
+  [data-pattern="sec-figures-corner-tick-card-strip"] .rail::-webkit-scrollbar { display: none; }
+  [data-pattern="sec-figures-corner-tick-card-strip"] .strip { display: flex; width: max-content; padding-inline: var(--gut); gap: var(--s-4); }
+  [data-pattern="sec-figures-corner-tick-card-strip"] .strip > li { width: 264px; min-height: 220px; padding: var(--s-5); scroll-snap-align: start; translate: none; }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-figures-corner-tick-card-strip" class="brand-service ground-base">
+<div class="wrap">
+    <h2 data-reveal="lines">Twenty-eight years of building</h2>
+    <div class="rail">
+      <ul class="strip" data-scroll="scrub" data-reveal="stagger">
+        <li><p>Homes handed over since 1998.</p><div class="fig" data-reveal="count">2,140</div></li>
+        <li><p>Schools, from two rooms to forty.</p><div class="fig" data-reveal="count">31</div></li>
+        <li><p>Of our buildings are heated without gas.</p><div class="fig" data-reveal="count">92<small>%</small></div></li>
+        <li><p>Median cost over the agreed budget.</p><div class="fig" data-reveal="count">1.8<small>%</small></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

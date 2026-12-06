@@ -1,8 +1,8 @@
 {
  "note": "The small building blocks the skill ships, one line each, for an own idea (idea-check.mjs, library.mjs blocks). Written by scripts/blocks-index.mjs from the files themselves; never edit by hand, run it again after a section, attribute, part or example is added.",
- "count": 274,
+ "count": 310,
  "types": {
-  "section": 63,
+  "section": 99,
   "recipe": 42,
   "scene": 37,
   "moment": 18,
@@ -1812,6 +1812,1049 @@
    ],
    "form": "menu-offer",
    "needs": []
+  },
+  {
+   "id": "sec-feature-list-line-emblem-columns",
+   "type": "section",
+   "does": "Three open columns, each led by a 96px line emblem drawn in one stroke that turns a quarter under the pointer, then a title, one line and a link.",
+   "keywords": [
+    "draw",
+    "hover",
+    "feature",
+    "list",
+    "line",
+    "emblem",
+    "column",
+    "open",
+    "drawn",
+    "stroke",
+    "turn",
+    "quarter"
+   ],
+   "where": "assets/sections/sec-feature-list-line-emblem-columns.html",
+   "fits": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "form": "feature-list",
+   "needs": []
+  },
+  {
+   "id": "sec-feature-list-ruled-columns-giant-numerals",
+   "type": "section",
+   "does": "Four tall columns parted by full-height vertical rules: a name and a giant numeral at the top, a two-line title and a link at the foot.",
+   "keywords": [
+    "count",
+    "hover",
+    "type",
+    "feature",
+    "list",
+    "ruled",
+    "column",
+    "giant",
+    "numeral",
+    "tall",
+    "parted",
+    "full",
+    "height"
+   ],
+   "where": "assets/sections/sec-feature-list-ruled-columns-giant-numerals.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech"
+   ],
+   "form": "feature-list",
+   "needs": []
+  },
+  {
+   "id": "sec-feature-list-prompt-and-answer-columns",
+   "type": "section",
+   "does": "Three columns on a dark ground, each a title and one line over a short exchange: the question as a bubble on the right, the answer under it as a card of four real rows.",
+   "keywords": [
+    "feature",
+    "list",
+    "prompt",
+    "answer",
+    "column",
+    "dark",
+    "ground",
+    "title",
+    "line",
+    "short"
+   ],
+   "where": "assets/sections/sec-feature-list-prompt-and-answer-columns.html",
+   "fits": [
+    "software",
+    "tech"
+   ],
+   "form": "feature-list",
+   "needs": [
+    "ui"
+   ]
+  },
+  {
+   "id": "sec-feature-list-one-figure-among-icons",
+   "type": "section",
+   "does": "One tall dark card with a large counted figure over its own chart, beside four quiet cards in a two-by-two grid that each carry one icon in the ink colour, a title and one line.",
+   "keywords": [
+    "count",
+    "chart",
+    "grid",
+    "feature",
+    "list",
+    "figure",
+    "icon",
+    "tall",
+    "dark",
+    "counted",
+    "quiet",
+    "carry",
+    "title"
+   ],
+   "where": "assets/sections/sec-feature-list-one-figure-among-icons.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech"
+   ],
+   "form": "feature-list",
+   "needs": [
+    "ui",
+    "figures"
+   ]
+  },
+  {
+   "id": "sec-feature-list-shared-edge-cells",
+   "type": "section",
+   "does": "Eight cells in two rows of four drawn only by shared 1px edges, each a 32px icon over a two-word label.",
+   "keywords": [
+    "hover",
+    "grid",
+    "feature",
+    "list",
+    "shared",
+    "edge",
+    "cell",
+    "row",
+    "drawn",
+    "icon",
+    "word",
+    "label"
+   ],
+   "where": "assets/sections/sec-feature-list-shared-edge-cells.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "feature-list",
+   "needs": []
+  },
+  {
+   "id": "sec-feature-list-photo-rows-words-left",
+   "type": "section",
+   "does": "Three rows parted by space: a large title with one line and a link on the left, and on the right half a landscape photograph, drawn open and drifting slower than the page.",
+   "keywords": [
+    "scrub",
+    "mask",
+    "parallax",
+    "photo",
+    "feature",
+    "list",
+    "row",
+    "word",
+    "left",
+    "parted",
+    "space",
+    "title",
+    "line",
+    "link"
+   ],
+   "where": "assets/sections/sec-feature-list-photo-rows-words-left.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "feature-list",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-bento-checkerboard-photo-and-colour",
+   "type": "section",
+   "does": "Four cards in two rows, 5 and 7 columns then 7 and 5: a card in the brand colour and a dark one sit diagonally, the two wide cards hold their words beside a photograph that...",
+   "keywords": [
+    "photo",
+    "bento",
+    "checkerboard",
+    "row",
+    "column",
+    "brand",
+    "dark",
+    "diagonally",
+    "wide",
+    "hold",
+    "word"
+   ],
+   "where": "assets/sections/sec-bento-checkerboard-photo-and-colour.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "bento",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-bento-ruled-spec-sheet-cells",
+   "type": "section",
+   "does": "A sheet of cells cut by dashed rules on the page ground: a wide cell of three check lists over two cells, one with a large counted figure and one with a small table from the...",
+   "keywords": [
+    "count",
+    "grid",
+    "bento",
+    "ruled",
+    "spec",
+    "sheet",
+    "cell",
+    "dashed",
+    "rule",
+    "ground",
+    "wide",
+    "check"
+   ],
+   "where": "assets/sections/sec-bento-ruled-spec-sheet-cells.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech"
+   ],
+   "form": "bento",
+   "needs": [
+    "ui",
+    "figures"
+   ]
+  },
+  {
+   "id": "sec-bento-sliding-colour-panels",
+   "type": "section",
+   "does": "Three wide panels in a row, each a large title, three checks and a button beside one product view.",
+   "keywords": [
+    "scrub",
+    "horizontal",
+    "ui",
+    "bento",
+    "sliding",
+    "panel",
+    "wide",
+    "title",
+    "check",
+    "button",
+    "product",
+    "view",
+    "right"
+   ],
+   "where": "assets/sections/sec-bento-sliding-colour-panels.html",
+   "fits": [
+    "software",
+    "tech",
+    "product"
+   ],
+   "form": "bento",
+   "needs": [
+    "ui"
+   ]
+  },
+  {
+   "id": "sec-bento-spanning-cards-cropped-ui",
+   "type": "section",
+   "does": "Six cards on four columns, two of them two columns wide and one dark: an icon and title, one line, and a piece of the real product cut by the card's foot, its top or its side...",
+   "keywords": [
+    "ui",
+    "bento",
+    "spanning",
+    "cropped",
+    "column",
+    "wide",
+    "dark",
+    "icon",
+    "title",
+    "line",
+    "piece"
+   ],
+   "where": "assets/sections/sec-bento-spanning-cards-cropped-ui.html",
+   "fits": [
+    "software",
+    "tech"
+   ],
+   "form": "bento",
+   "needs": [
+    "ui"
+   ]
+  },
+  {
+   "id": "sec-steps-giant-numeral-rows-sticky-intro",
+   "type": "section",
+   "does": "A sticky heading, lead and button on the left while the steps pass on the right as tall rows, each a display numeral about 220px high drifting against its step name and one line.",
+   "keywords": [
+    "sticky",
+    "scrub",
+    "steps",
+    "count",
+    "type",
+    "step",
+    "giant",
+    "numeral",
+    "row",
+    "intro",
+    "heading",
+    "lead",
+    "button",
+    "left",
+    "pass"
+   ],
+   "where": "assets/sections/sec-steps-giant-numeral-rows-sticky-intro.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "steps",
+   "needs": []
+  },
+  {
+   "id": "sec-steps-rising-stair-blocks",
+   "type": "section",
+   "does": "Three steps standing on filled blocks of rising height, a staircase across the full width.",
+   "keywords": [
+    "steps",
+    "scale",
+    "step",
+    "rising",
+    "stair",
+    "block",
+    "standing",
+    "filled",
+    "height",
+    "staircase",
+    "across",
+    "full"
+   ],
+   "where": "assets/sections/sec-steps-rising-stair-blocks.html",
+   "fits": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "form": "steps",
+   "needs": []
+  },
+  {
+   "id": "sec-steps-big-numbered-ui-cards",
+   "type": "section",
+   "does": "Three tall cards on a dark ground, each opened by a large grey number and one white verb, with a fragment of the product for that step in the middle and one line at the foot.",
+   "keywords": [
+    "ui",
+    "step",
+    "numbered",
+    "tall",
+    "dark",
+    "ground",
+    "opened",
+    "grey",
+    "number",
+    "white",
+    "verb"
+   ],
+   "where": "assets/sections/sec-steps-big-numbered-ui-cards.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech"
+   ],
+   "form": "steps",
+   "needs": [
+    "ui"
+   ]
+  },
+  {
+   "id": "sec-steps-numbered-photo-cards",
+   "type": "section",
+   "does": "Four equal columns, each a square photograph with a small numbered dot at its upper left over a title and one line.",
+   "keywords": [
+    "scale",
+    "reveal",
+    "hover",
+    "photo",
+    "step",
+    "numbered",
+    "equal",
+    "column",
+    "square",
+    "photograph",
+    "upper",
+    "left",
+    "title",
+    "line"
+   ],
+   "where": "assets/sections/sec-steps-numbered-photo-cards.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "steps",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-steps-route-line-fills-beside-photo",
+   "type": "section",
+   "does": "A vertical line of four numbered stops that fills in ink as the section crosses the screen, each stop a title, one line and its time, beside one tall photograph that is drawn...",
+   "keywords": [
+    "scrub",
+    "mask",
+    "parallax",
+    "map",
+    "photo",
+    "ui",
+    "step",
+    "route",
+    "line",
+    "fill",
+    "vertical",
+    "numbered",
+    "stop",
+    "cross",
+    "screen",
+    "title"
+   ],
+   "where": "assets/sections/sec-steps-route-line-fills-beside-photo.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "steps",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-steps-accordion-rows-swap-photo",
+   "type": "section",
+   "does": "Numbered steps as an accordion of which one is open at a time, beside one photograph frame that cross-fades to the picture of the open step.",
+   "keywords": [
+    "photo",
+    "step",
+    "accordion",
+    "row",
+    "swap",
+    "numbered",
+    "open",
+    "time",
+    "photograph",
+    "frame",
+    "cross"
+   ],
+   "where": "assets/sections/sec-steps-accordion-rows-swap-photo.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "steps",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-figures-split-flap-board",
+   "type": "section",
+   "does": "Four figures as a split-flap board on a dark ground: a label on the left of each row and five tiles on the right, blanks before a short figure, every digit flipping up through...",
+   "keywords": [
+    "figure",
+    "split",
+    "flap",
+    "board",
+    "dark",
+    "ground",
+    "label",
+    "left",
+    "tile",
+    "right"
+   ],
+   "where": "assets/sections/sec-figures-split-flap-board.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "service"
+   ],
+   "form": "figures",
+   "needs": [
+    "figures"
+   ]
+  },
+  {
+   "id": "sec-figures-cards-over-inset-photo",
+   "type": "section",
+   "does": "One wide inset photograph, drawn open and growing to its full size as it comes to the middle of the screen, with a paper card notched into its lower right corner holding three...",
+   "keywords": [
+    "scrub",
+    "mask",
+    "count",
+    "scale",
+    "photo",
+    "ui",
+    "figure",
+    "inset",
+    "wide",
+    "photograph",
+    "drawn",
+    "open",
+    "growing",
+    "full",
+    "size",
+    "come"
+   ],
+   "where": "assets/sections/sec-figures-cards-over-inset-photo.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "figures",
+   "needs": [
+    "photos",
+    "figures"
+   ]
+  },
+  {
+   "id": "sec-figures-corner-tick-card-strip",
+   "type": "section",
+   "does": "A row of four figure cards marked only by L-shaped ticks at their corners, a short note at the top and the figure at the foot.",
+   "keywords": [
+    "scrub",
+    "horizontal",
+    "ui",
+    "figure",
+    "corner",
+    "tick",
+    "strip",
+    "marked",
+    "shaped",
+    "short",
+    "note",
+    "foot",
+    "arrive"
+   ],
+   "where": "assets/sections/sec-figures-corner-tick-card-strip.html",
+   "fits": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "form": "figures",
+   "needs": [
+    "figures"
+   ]
+  },
+  {
+   "id": "sec-figures-one-giant-counted-figure",
+   "type": "section",
+   "does": "One figure set almost as wide as the page on the brand colour, counting up as it arrives and growing the last few percent with the scroll, over one sentence and a link.",
+   "keywords": [
+    "scrub",
+    "count",
+    "figure",
+    "giant",
+    "counted",
+    "almost",
+    "wide",
+    "brand",
+    "counting",
+    "arrive",
+    "growing",
+    "percent"
+   ],
+   "where": "assets/sections/sec-figures-one-giant-counted-figure.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product"
+   ],
+   "form": "figures",
+   "needs": [
+    "figures"
+   ]
+  },
+  {
+   "id": "sec-pricing-open-columns-one-accent",
+   "type": "section",
+   "does": "Three plans as open columns on a dark ground, no cards and no rules: a name, a large price, one line, a button and a list of checks.",
+   "keywords": [
+    "price",
+    "pricing",
+    "open",
+    "column",
+    "accent",
+    "plan",
+    "dark",
+    "ground",
+    "rule",
+    "name",
+    "line"
+   ],
+   "where": "assets/sections/sec-pricing-open-columns-one-accent.html",
+   "fits": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "form": "pricing",
+   "needs": []
+  },
+  {
+   "id": "sec-pricing-price-boxes-ruled-columns",
+   "type": "section",
+   "does": "Three offers as columns parted by two dashed rules, each opened by a tinted box with its name at the top and its price at the foot, then square-bulleted points and a button.",
+   "keywords": [
+    "price",
+    "pricing",
+    "box",
+    "ruled",
+    "column",
+    "offer",
+    "parted",
+    "dashed",
+    "rule",
+    "opened",
+    "tinted"
+   ],
+   "where": "assets/sections/sec-pricing-price-boxes-ruled-columns.html",
+   "fits": [
+    "software",
+    "service"
+   ],
+   "form": "pricing",
+   "needs": []
+  },
+  {
+   "id": "sec-pricing-plan-pair-plus-add-on",
+   "type": "section",
+   "does": "Two plan cards, the first dark, and beside them the add-on card, joined to the pair by a round plus sitting on the seam.",
+   "keywords": [
+    "price",
+    "pricing",
+    "plan",
+    "pair",
+    "plus",
+    "dark",
+    "joined",
+    "round",
+    "sitting",
+    "seam",
+    "name"
+   ],
+   "where": "assets/sections/sec-pricing-plan-pair-plus-add-on.html",
+   "fits": [
+    "software",
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "pricing",
+   "needs": []
+  },
+  {
+   "id": "sec-pricing-folder-tabs-rate-rows",
+   "type": "section",
+   "does": "The heading, one line and a photograph of a room on the left half.",
+   "keywords": [
+    "mask",
+    "reveal",
+    "toggle",
+    "photo",
+    "price",
+    "pricing",
+    "folder",
+    "tab",
+    "rate",
+    "row",
+    "heading",
+    "line",
+    "photograph",
+    "room",
+    "left"
+   ],
+   "where": "assets/sections/sec-pricing-folder-tabs-rate-rows.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "pricing",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-pricing-plan-glyph-cards-yearly-switch",
+   "type": "section",
+   "does": "Four compact plan cards, each with a small one-colour glyph at its upper right that gains a part per plan, and a switch beside the heading that rolls every price from its...",
+   "keywords": [
+    "letters",
+    "toggle",
+    "price",
+    "pricing",
+    "plan",
+    "glyph",
+    "yearly",
+    "switch",
+    "compact",
+    "upper",
+    "right",
+    "gain",
+    "heading"
+   ],
+   "where": "assets/sections/sec-pricing-plan-glyph-cards-yearly-switch.html",
+   "fits": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "form": "pricing",
+   "needs": []
+  },
+  {
+   "id": "sec-pricing-two-editions-colour-field",
+   "type": "section",
+   "does": "Two edition cards in two tints on a field of the brand colour, the second with a small tag sitting on its top edge: a name, one line, the price in the display face, a button...",
+   "keywords": [
+    "form",
+    "price",
+    "pricing",
+    "edition",
+    "field",
+    "tint",
+    "brand",
+    "second",
+    "sitting",
+    "edge",
+    "name",
+    "line"
+   ],
+   "where": "assets/sections/sec-pricing-two-editions-colour-field.html",
+   "fits": [
+    "software",
+    "gaming",
+    "product"
+   ],
+   "form": "pricing",
+   "needs": []
+  },
+  {
+   "id": "sec-comparison-raised-card-zebra-rows",
+   "type": "section",
+   "does": "A comparison whose row labels sit on the page ground while the three plan columns share one card with faintly banded rows and no lines.",
+   "keywords": [
+    "compare",
+    "toggle",
+    "comparison",
+    "raised",
+    "zebra",
+    "row",
+    "whose",
+    "label",
+    "ground",
+    "plan",
+    "column",
+    "share"
+   ],
+   "where": "assets/sections/sec-comparison-raised-card-zebra-rows.html",
+   "fits": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "form": "comparison",
+   "needs": []
+  },
+  {
+   "id": "sec-comparison-two-column-paper-card",
+   "type": "section",
+   "does": "The heading, one line and a button on the left.",
+   "keywords": [
+    "compare",
+    "price",
+    "comparison",
+    "column",
+    "paper",
+    "heading",
+    "line",
+    "button",
+    "left",
+    "right",
+    "half",
+    "holding"
+   ],
+   "where": "assets/sections/sec-comparison-two-column-paper-card.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "comparison",
+   "needs": []
+  },
+  {
+   "id": "sec-product-grid-mood-photo-break",
+   "type": "section",
+   "does": "Rows of four product tiles broken by one wide photograph of the material, drifting slower than the page, with a single offer on a paper card in its lower left.",
+   "keywords": [
+    "scrub",
+    "mask",
+    "parallax",
+    "hover",
+    "grid",
+    "photo",
+    "product",
+    "mood",
+    "break",
+    "row",
+    "tile",
+    "broken",
+    "wide",
+    "photograph",
+    "material",
+    "drifting"
+   ],
+   "where": "assets/sections/sec-product-grid-mood-photo-break.html",
+   "fits": [
+    "product",
+    "place"
+   ],
+   "form": "product-grid",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-product-grid-ruled-cells-archive",
+   "type": "section",
+   "does": "Eight goods in cells that share thin edges, four to a row and square-cornered: the name and price in each cell's upper corners, the photograph inset in its middle.",
+   "keywords": [
+    "scale",
+    "hover",
+    "grid",
+    "photo",
+    "price",
+    "product",
+    "ruled",
+    "cell",
+    "archive",
+    "good",
+    "share",
+    "thin",
+    "edge",
+    "square",
+    "cornered"
+   ],
+   "where": "assets/sections/sec-product-grid-ruled-cells-archive.html",
+   "fits": [
+    "product",
+    "place"
+   ],
+   "form": "product-grid",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-product-grid-wide-room-photo-cell",
+   "type": "section",
+   "does": "One wide cell two columns across and as tall as the two tiles beside it: a photograph of the goods in a room with the set's own card standing in it.",
+   "keywords": [
+    "grid",
+    "photo",
+    "price",
+    "product",
+    "wide",
+    "room",
+    "cell",
+    "column",
+    "across",
+    "tall",
+    "tile",
+    "photograph",
+    "good"
+   ],
+   "where": "assets/sections/sec-product-grid-wide-room-photo-cell.html",
+   "fits": [
+    "product",
+    "place"
+   ],
+   "form": "product-grid",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-product-grid-two-up-annotated-cards",
+   "type": "section",
+   "does": "Two large tinted cards, one product each: a sentence at the upper left, the name and weight at the upper right, the photograph in the middle, three working size options at the...",
+   "keywords": [
+    "grid",
+    "photo",
+    "price",
+    "product",
+    "annotated",
+    "tinted",
+    "sentence",
+    "upper",
+    "left",
+    "name",
+    "weight",
+    "right",
+    "photograph"
+   ],
+   "where": "assets/sections/sec-product-grid-two-up-annotated-cards.html",
+   "fits": [
+    "product",
+    "place"
+   ],
+   "form": "product-grid",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-gallery-staggered-two-columns",
+   "type": "section",
+   "does": "Four project photographs in two columns that do not line up: the left starts under the heading, the right lower, under one line and the link to all work, and the right column...",
+   "keywords": [
+    "scrub",
+    "mask",
+    "photo",
+    "ui",
+    "gallery",
+    "staggered",
+    "column",
+    "project",
+    "photograph",
+    "line",
+    "left",
+    "start",
+    "heading",
+    "right"
+   ],
+   "where": "assets/sections/sec-gallery-staggered-two-columns.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "gallery",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-gallery-giant-count-dense-grid",
+   "type": "section",
+   "does": "A giant display word with its count in grey over a tight four-column grid of twelve 16:9 thumbnails, 4px apart.",
+   "keywords": [
+    "hover",
+    "grid",
+    "gallery",
+    "giant",
+    "dense",
+    "display",
+    "word",
+    "grey",
+    "tight",
+    "column",
+    "twelve",
+    "thumbnail"
+   ],
+   "where": "assets/sections/sec-gallery-giant-count-dense-grid.html",
+   "fits": [
+    "gaming",
+    "product",
+    "service"
+   ],
+   "form": "gallery",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-gallery-expanding-photo-strips",
+   "type": "section",
+   "does": "Five tall strips of photograph in one row: the strip under the pointer or the focus opens to half the row over 700ms and shows its name and one line on a paper plate, the...",
+   "keywords": [
+    "hover",
+    "photo",
+    "gallery",
+    "expanding",
+    "strip",
+    "tall",
+    "photograph",
+    "pointer",
+    "focus",
+    "open",
+    "half",
+    "name"
+   ],
+   "where": "assets/sections/sec-gallery-expanding-photo-strips.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "gallery",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-case-list-sticky-filter-beside-tiles",
+   "type": "section",
+   "does": "A sticky column of four with the title, the count and a working filter of kinds.",
+   "keywords": [
+    "sticky",
+    "scrub",
+    "scale",
+    "hover",
+    "photo",
+    "case",
+    "list",
+    "filter",
+    "tile",
+    "column",
+    "title",
+    "working",
+    "left",
+    "open",
+    "project"
+   ],
+   "where": "assets/sections/sec-case-list-sticky-filter-beside-tiles.html",
+   "fits": [
+    "product",
+    "service"
+   ],
+   "form": "case-list",
+   "needs": [
+    "photos"
+   ]
   },
   {
    "id": "recipe:nav-mega",

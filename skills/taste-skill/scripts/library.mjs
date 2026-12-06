@@ -107,6 +107,8 @@ const SUBJECT_FORMS = [
   [/\bnews\b|journal|events?|classes|courses|\blist\b|releases/, ['index-list']], [/trailer|\bfilm\b|video/, ['photo-story']], [/world|levels?|characters?|maps? of|art\b/, ['gallery', 'horizontal-gallery', 'photo-story']],
 ];
 const BOUND_FORMS = new Set(['pricing', 'faq', 'booking', 'logos', 'testimonial', 'figures', 'comparison', 'close-cta', 'visit-map', 'team', 'menu-offer']);
+// every form a section row can ask for (its family, its subject, a bound family): a kit section's manifest form is one
+export const ROW_FORMS = new Set([...Object.values(FAMILY_FORMS).flat(), ...SUBJECT_FORMS.flatMap(([, f]) => f), ...BOUND_FORMS]);
 export function rowForms(row, content = {}) {
   const fam = String(row.family || '').toLowerCase();
   const subject = String(row.shows || row.text || '').toLowerCase();

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-steps-accordion-rows-swap-photo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-steps-accordion-rows-swap-photo: two columns. Columns 1 to 5: the heading and three numbered rows built on details elements that share a
+   name, so one is open at a time; the open row is in full ink with its number on the accent (the closed ones are muted, their numbers in a
+   thin ring; no rules and no boxes), its chevron turns and its line and time show. Columns 7 to 12: one 5:4 frame holding a photograph per step, cross-fading to the open step's
+   picture over 600ms. It needs no script. On a phone the rows come first and the frame follows at 3:2. */
+[data-pattern="sec-steps-accordion-rows-swap-photo"] {
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  & .text { grid-column: 1 / span 5; grid-row: 1; }
+  & h2 { max-width: 10ch; margin-bottom: var(--head-gap); }
+  & .acc { display: grid; gap: var(--s-3); }
+  & details { margin: 0; padding: 0; border: 0; }
+  & summary { display: grid; grid-template-columns: 32px minmax(0, 1fr) 20px; gap: var(--s-4); align-items: center; min-height: 56px; margin: 0; padding: 0; cursor: pointer; list-style: none; border-radius: var(--r-sm); }
+  & details:not([open]) summary h3 { color: var(--muted); transition: color var(--m-out) var(--m-ease); }
+  & details:not([open]) summary:hover h3 { color: var(--ink); }
+  & summary::-webkit-details-marker { display: none; }
+  & .n { display: grid; place-items: center; box-sizing: border-box; width: 32px; height: 32px; border: 1px solid var(--line-strong); border-radius: 50%; font-size: var(--t-small); font-weight: 500; transition: background-color 300ms var(--m-soft-ease), border-color 300ms var(--m-soft-ease), color 300ms var(--m-soft-ease); }
+  & details[open] .n { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+  & summary .i { color: var(--muted); transition: rotate var(--m-state) var(--m-ease); }
+  & details[open] summary .i { rotate: 180deg; }
+  & summary:hover .i { color: var(--ink); }
+  & .body { display: flex; justify-content: space-between; gap: var(--s-5); padding: 0 0 var(--s-4); color: var(--muted); }
+  & .body span { white-space: nowrap; font-size: var(--t-small); font-variant-numeric: tabular-nums; padding-top: 2px; }
+  & .pics { grid-column: 7 / -1; grid-row: 1; position: relative; margin: 0; aspect-ratio: 5 / 4; overflow: clip; border-radius: var(--r-lg); background: var(--surface); }
+  & .pics img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; scale: 1.04; transition: opacity 600ms var(--m-soft-ease), scale 1200ms var(--m-out-ease); }
+  & .pics img:first-child { opacity: 1; scale: 1; }
+  &:has(details:nth-of-type(2)[open], details:nth-of-type(3)[open]) .pics img:first-child { opacity: 0; scale: 1.04; }
+  &:has(details:nth-of-type(2)[open]) .pics img:nth-child(2), &:has(details:nth-of-type(3)[open]) .pics img:nth-child(3) { opacity: 1; scale: 1; }
+}
+@media (max-width: 899px) {
+  [data-pattern="sec-steps-accordion-rows-swap-photo"] .cols { grid-template-columns: 1fr; row-gap: var(--s-7); }
+  [data-pattern="sec-steps-accordion-rows-swap-photo"] .text, [data-pattern="sec-steps-accordion-rows-swap-photo"] .pics { grid-column: 1; grid-row: auto; }
+  [data-pattern="sec-steps-accordion-rows-swap-photo"] .pics { aspect-ratio: 3 / 2; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-steps-accordion-rows-swap-photo"] summary { gap: var(--s-3); }
+  [data-pattern="sec-steps-accordion-rows-swap-photo"] .body { flex-direction: column; gap: var(--s-2); padding: 0 0 var(--s-4); }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-steps-accordion-rows-swap-photo" class="brand-service ground-surface">
+<div class="wrap"><div class="cols">
+    <div class="text">
+      <h2 data-reveal="lines">Three steps to a plan</h2>
+      <div class="acc" data-reveal="stagger">
+        <details name="sec-steps-accordion" open><summary><span class="n">1</span><h3>Tell us about the home</h3><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="body"><p>A call about how you live and what is missing.</p><span>30 minutes, free</span></div></details>
+        <details name="sec-steps-accordion"><summary><span class="n">2</span><h3>We measure every room</h3><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="body"><p>One visit, with a laser and a notebook.</p><span>Half a day</span></div></details>
+        <details name="sec-steps-accordion"><summary><span class="n">3</span><h3>You get three layouts</h3><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="body"><p>Drawn to scale, each with its cost.</p><span>Within 14 days</span></div></details>
+      </div>
+    </div>
+    <figure class="pics" data-reveal="scale">
+      <img src="../photos/img/m124613442-1200.webp" alt="Fabric and colour swatches fanned out on a table" loading="lazy">
+      <img src="../photos/img/m61683431-1200.webp" alt="Hands cutting along a steel rule with a knife" loading="lazy">
+      <img src="../photos/img/m62125506-1200.webp" alt="A bright living room with a blue sofa, a herringbone floor and tall windows" loading="lazy">
+    </figure>
+  </div></div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-action="ink" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-pricing-folder-tabs-rate-rows</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-pricing-folder-tabs-rate-rows: a split of two halves. On the left the heading, one line under it and a photograph of a room (16:10,
+   radius 16) that fills the column to about the panel's foot; on the right three folder-shaped
+   tabs and their panel. The open tab takes the panel's tint and joins it, the others are plain words. The panel
+   (radius 16, 32px padding) holds one row per offer: the name and one line, then the price in the display face with
+   its unit and a button on the line under it; rows are parted by space, and each rises 90ms after the one above
+   when its tab opens. The tabs are radio buttons in labels, so it works by keyboard and without script. Under
+   900px the heading and the photograph sit over the tabs; on a narrow phone the button goes under its price. */
+[data-pattern="sec-pricing-folder-tabs-rate-rows"] {
+  & .split { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--head-gap); align-items: start; }
+  & .split > .head { grid-column: 1 / span 6; display: grid; gap: var(--s-4); }
+  & .split > .rates { grid-column: 7 / -1; }
+  & .head figure { margin: var(--s-6) 0 0; aspect-ratio: 16 / 10; overflow: clip; border-radius: var(--r-lg); }
+  & .head figure img { width: 100%; height: 100%; object-fit: cover; }
+  & h2 { max-width: 12ch; }
+  & .head p { color: var(--muted); font-size: var(--t-lead); max-width: 30ch; }
+  & .tabs { display: flex; gap: var(--s-1); margin: 0; padding: 0; border: 0; }
+  & .tabs legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  & .ftab { position: relative; display: grid; place-items: center; min-height: 52px; padding: 0 var(--s-6); border-radius: var(--r-md) var(--r-md) 0 0; font-weight: 500; color: var(--muted); cursor: pointer; transition: background-color var(--m-state) var(--m-ease), color var(--m-state) var(--m-ease); }
+  & .ftab input { position: absolute; inset: 0; appearance: none; background: none; border: 0; border-radius: inherit; margin: 0; cursor: pointer; }
+  & .ftab input:focus-visible { outline: 2px solid var(--action); outline-offset: -4px; }
+  & .ftab:hover { color: var(--ink); }
+  & .ftab:has(input:checked) { background: var(--surface); color: var(--ink); }
+  & .panel { display: none; gap: var(--s-7); padding: var(--s-6); border-radius: 0 var(--r-lg) var(--r-lg) var(--r-lg); background: var(--surface); list-style: none; margin-inline: 0; margin-bottom: 0; }
+  &:has(.ftab:nth-of-type(1) input:checked) .panel:nth-of-type(1), &:has(.ftab:nth-of-type(2) input:checked) .panel:nth-of-type(2), &:has(.ftab:nth-of-type(3) input:checked) .panel:nth-of-type(3) { display: grid; }
+  &:has(.ftab:nth-of-type(2) input:checked, .ftab:nth-of-type(3) input:checked) .panel { border-top-left-radius: var(--r-lg); }
+  & .panel > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-4) var(--s-5); align-items: center; }
+  & .panel > li > div { grid-column: 1 / -1; }
+  & .panel p { margin-top: var(--s-1); color: var(--muted); }
+  & .price { display: flex; align-items: baseline; gap: var(--s-3); color: var(--muted); white-space: nowrap; }
+  & .price b { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(32px, 3vw, 44px); line-height: 1; color: var(--ink); font-variant-numeric: lining-nums tabular-nums; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.m-live [data-pattern="sec-pricing-folder-tabs-rate-rows"] .panel > li { animation: sec-pricing-tabs-row 500ms var(--m-out-ease) backwards; }
+  html.m-live [data-pattern="sec-pricing-folder-tabs-rate-rows"] .panel > li:nth-child(2) { animation-delay: 90ms; }
+  html.m-live [data-pattern="sec-pricing-folder-tabs-rate-rows"] .panel > li:nth-child(3) { animation-delay: 180ms; }
+}
+@keyframes sec-pricing-tabs-row { from { opacity: 0; translate: 0 16px; } }
+@media (max-width: 899px) {
+  [data-pattern="sec-pricing-folder-tabs-rate-rows"] .split > .head, [data-pattern="sec-pricing-folder-tabs-rate-rows"] .split > .rates { grid-column: 1 / -1; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-pricing-folder-tabs-rate-rows"] .ftab { flex: 1; padding: 0 var(--s-2); }
+  [data-pattern="sec-pricing-folder-tabs-rate-rows"] .panel { padding: var(--s-6) var(--s-5); gap: var(--s-6); border-radius: 0 0 var(--r-lg) var(--r-lg); }
+  [data-pattern="sec-pricing-folder-tabs-rate-rows"]:has(.ftab:nth-of-type(2) input:checked, .ftab:nth-of-type(3) input:checked) .panel { border-top-left-radius: 0; }
+  [data-pattern="sec-pricing-folder-tabs-rate-rows"] .price b { font-size: 32px; }
+}
+@media (max-width: 439px) {
+  [data-pattern="sec-pricing-folder-tabs-rate-rows"] .panel > li { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-pricing-folder-tabs-rate-rows" class="brand-place ground-base">
+<div class="wrap">
+    <div class="split">
+    <div class="head"><h2 data-reveal="lines">Rates by season</h2><p data-reveal="up">Breakfast, the sauna and the boat are in every rate.</p><figure data-reveal="clip"><img src="../photos/img/m61716739-1200.webp" alt="A timber-lined room with two armchairs facing tall windows on the woods" loading="lazy"></figure></div>
+    <div class="rates" data-reveal="up">
+      <fieldset class="tabs"><legend>Season</legend>
+        <label class="ftab"><input type="radio" name="sec-pricing-season" checked>Summer</label>
+        <label class="ftab"><input type="radio" name="sec-pricing-season">Autumn</label>
+        <label class="ftab"><input type="radio" name="sec-pricing-season">Winter</label>
+      </fieldset>
+      <ul class="panel">
+        <li><div><h3>Fjord room</h3><p>Two guests, 24 m², a balcony.</p></div><p class="price"><b>€260</b><span>a night</span></p><a class="btn btn--secondary" href="#fjord">Check dates</a></li>
+        <li><div><h3>Corner room</h3><p>Two guests, 31 m², windows on two sides.</p></div><p class="price"><b>€310</b><span>a night</span></p><a class="btn btn--secondary" href="#corner">Check dates</a></li>
+        <li><div><h3>Boathouse</h3><p>Four guests, its own kitchen and pier.</p></div><p class="price"><b>€480</b><span>a night</span></p><a class="btn btn--secondary" href="#boathouse">Check dates</a></li>
+      </ul>
+      <ul class="panel">
+        <li><div><h3>Fjord room</h3><p>Two guests, 24 m², a balcony.</p></div><p class="price"><b>€210</b><span>a night</span></p><a class="btn btn--secondary" href="#fjord">Check dates</a></li>
+        <li><div><h3>Corner room</h3><p>Two guests, 31 m², windows on two sides.</p></div><p class="price"><b>€250</b><span>a night</span></p><a class="btn btn--secondary" href="#corner">Check dates</a></li>
+        <li><div><h3>Boathouse</h3><p>Four guests, its own kitchen and pier.</p></div><p class="price"><b>€390</b><span>a night</span></p><a class="btn btn--secondary" href="#boathouse">Check dates</a></li>
+      </ul>
+      <ul class="panel">
+        <li><div><h3>Fjord room</h3><p>Two guests, 24 m², a wood stove.</p></div><p class="price"><b>€180</b><span>a night</span></p><a class="btn btn--secondary" href="#fjord">Check dates</a></li>
+        <li><div><h3>Corner room</h3><p>Two guests, 31 m², windows on two sides.</p></div><p class="price"><b>€220</b><span>a night</span></p><a class="btn btn--secondary" href="#corner">Check dates</a></li>
+        <li><div><h3>Boathouse</h3><p>Closed from December to March.</p></div><p class="price"><span>Opens 1 April</span></p><a class="btn btn--secondary" href="#boathouse">See spring dates</a></li>
+      </ul>
+    </div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

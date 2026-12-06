@@ -34,7 +34,7 @@ Build each dealt section with `data-pattern="<id>"` on its `<section>`. When the
 Pattern: sec-dealt-id -> sec-other-id | the menu has 40 dishes, a list carries them better than a carousel
 ```
 
-The gate's pattern check FAILs `pattern-missing` for a dealt pattern that is neither built nor swapped. When the PLAN names a kit file (`assets/sections/<id>.html`), start from it.
+The gate's pattern check FAILs `pattern-missing` for a dealt pattern that is neither built nor swapped. When the PLAN names a kit file (`assets/sections/<id>.html`), start from it. Keep the marks a kit file carries: `data-figure="giant"` on a figure set nearly as wide as the page (that number is its section's picture) and `data-cards="goods"` on a shop's grid (tiles that each show their own photograph and price are no copies of one card). The gate reads them only in a `section[data-pattern]` and only within their limits.
 
 ## library.mjs
 
