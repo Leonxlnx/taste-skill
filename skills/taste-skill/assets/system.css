@@ -472,7 +472,7 @@ main > .hero:where(:not(.hero--peek):not(:has(.hero-picks))):has(.hero__media,.h
    as tall as the hero's content box (at most 716 at 1440x900); a phone stacks words, then the picture
    in what is left */
 .hero-text.hero-split { height: 100%; align-items: stretch; }
-.hero-split > .hero-copy { align-self: start; }
+.hero-split > .hero-copy { align-self: center; }   /* the words centred against the picture (hero-empty-column; held below too) */
 .hero-split > .hero-visual { position: relative; min-height: 0; height: 100%; }
 @media (max-width: 1023px) {
   .hero-text.hero-split { display: flex; flex-direction: column; gap: var(--s-6); }
@@ -681,7 +681,9 @@ html[data-buttons="arrow"] { --btn-glyph: url("data:image/svg+xml,%3Csvg xmlns='
 /* at most two boxes one inside the other (sections.md): a card whose panel holds UI drops its own
    box, so its title and lines sit on the page ground over the panel (Figma's tiles), or runs the
    panel flush to its sides and bottom (cards.css .panel--flush) */
-.card.card--open { --c-pad: 0px; background: none; border: 0; box-shadow: none; padding: 0; overflow: visible; }
+.card.card--open { --c-pad: 0px; background: none; border: 0; box-shadow: none; padding: 0; overflow: visible; transition: transform var(--dur) var(--ease); }
+/* a card that holds a control (a link, a loop's pause button) answers the pointer: a 4px lift (house rule 5) */
+@media (hover: hover) { .card.card--open:has(a[href], button):hover { transform: translateY(-4px); } }
 .card.card--open > .panel { margin: var(--s-5) 0 0; border-radius: var(--r-lg); }
 .card.card--open > .panel--top { margin: 0 0 var(--s-5); }
 .card--plan.is-featured { border-color: var(--ink); box-shadow: none; }
@@ -746,6 +748,9 @@ html[data-buttons="arrow"] { --btn-glyph: url("data:image/svg+xml,%3Csvg xmlns='
   justify-content: flex-start;
   align-content: start;
 }
+/* the hero's words centred against its picture: a stack left at the top beside a tall picture leaves a blank half
+   (the owner, 6 Dec; hero-empty-column) */
+.hero-text.hero-split > .hero-copy { align-self: center; }
 main > .section .split-row > * > .section-head,
 main > .section .split-col > .section-head { margin-bottom: 0; }
 .split-col > .split-col__end { margin-top: var(--s-5); }

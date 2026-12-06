@@ -87,7 +87,9 @@ ${o.sats ? '<div class="float" style="left:250px;top:120px">18.4 kg, saved</div>
   M.hero = { blank: 201, above: 190, below: 201 };
   assert.match(finishFindings(M).find((f) => f.check === 'hero-empty-column').msg, /above and below its words .*200 at most a side/, 'past 200 a side when centred');
   M.diagrams[0].chart = false; M.diagrams[0].small = 3;
-  assert.match(finishFindings(M).find((f) => f.check === 'diagram-dense').msg, /3 of its 13 labels under 12px/, 'a drawing that is no chart is held to its label size only');
+  assert.ok(!finishFindings(M).some((f) => f.check === 'diagram-dense'), 'a drawing that is no chart (an object, a plan) is not held to the chart limits');
+  M.diagrams[0].chart = true; M.diagrams[0].labels = 9;
+  assert.match(finishFindings(M).find((f) => f.check === 'diagram-dense').msg, /3 of its 9 labels under 12px/, 'a chart with three small labels');
   ok('the limits: 7 lines a screen, 2 ruled sections, 3 hues, 8px and 2.5% of bezel, 12 labels, 3 small labels, 160px blank');
 }
 

@@ -12,6 +12,9 @@
 <link rel="stylesheet" href="../system.css">
 <link rel="stylesheet" href="../ui/cards.css">
 <link rel="stylesheet" href="layout.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<!-- the hero's entrance (motion.js): armed before the first paint, released after 700ms if motion.js is late -->
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <link rel="stylesheet" href="demo.css">
 <style>
 :root {
@@ -67,6 +70,11 @@
 @media (max-width: 639px) {
   .hero[data-work-window]:not(.hero--peek) .d-rows > :nth-child(n+3) { display: none; }
 }
+/* two scroll moments (data-scroll="scrub": motion.js sets --m-p from 0 to 1 as the block crosses the screen): the
+   window rises a little as the hero leaves, the middle card's stage drifts against its panel; still under reduced motion */
+.hero__art[data-scroll] > .ly-piece--main { translate: 0 calc(var(--m-p, 0) * -48px); }
+.open-cards .panel[data-scroll] .stage { translate: 0 calc((0.5 - var(--m-p, 0.5)) * 32px); }
+@media (prefers-reduced-motion: reduce) { .hero__art[data-scroll] > .ly-piece--main, .open-cards .panel[data-scroll] .stage { translate: none; } }
 @media (min-width: 640px) {
   .hero[data-work-window] .d-main { padding-right: min(32%, 340px); }
   .hero[data-work-window] .ly-piece--note { left: auto; right: var(--s-6); bottom: var(--s-6); width: min(25%, 280px); }
@@ -101,7 +109,7 @@
 
 <main id="top">
   <!-- Add hero--peek to let the product view in .hero__art continue below the fold. -->
-  <section class="hero hero--collage" data-work-window data-enter="still" aria-labelledby="hero-h">
+  <section class="hero hero--collage" data-work-window data-enter="stagger" aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-7">
         <h1 id="hero-h">Stock and orders for independent grocers</h1>
@@ -109,7 +117,7 @@
         <div class="btn-row"><a class="btn btn--primary" href="#how">Start free for 30 days</a><a class="btn btn--secondary" href="#how">Book a demo</a></div>
         <p class="hero__proof">Reads sales from Square, SumUp and Zettle.</p>
       </div>
-      <div class="hero__art span-5 start-8" role="img" aria-label="Pickwell's stock list with oat milk running low, and an order sent to a wholesaler">
+      <div class="hero__art span-5 start-8" data-scroll="scrub" role="img" aria-label="Pickwell's stock list with oat milk running low, and an order sent to a wholesaler">
         <div class="ly-piece ly-piece--main d-win" data-ui aria-hidden="true">
           <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span>Pickwell · Corner Shop, Stockbridge</span></div>
           <div class="d-win__body">
@@ -144,9 +152,9 @@
   <section class="section" id="how" aria-labelledby="how-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="how-h">From the till to the wholesaler. <span class="muted">Three things Pickwell does every night.</span></h2>
+        <h2 id="how-h" data-reveal="lines">From the till to the wholesaler</h2>
       </div>
-      <div class="grid open-cards">
+      <div class="grid open-cards" data-reveal="stagger">
         <article class="card card--row">
           <h3>Counts every sale</h3>
           <p>Each sale at the till comes off the count. Deliveries go in from your phone.</p>
@@ -162,7 +170,7 @@
         <article class="card card--row">
           <h3>Warns before you run out</h3>
           <p>It learns each line's weekday sales, so oat milk is flagged on Wednesday.</p>
-          <div class="panel panel--inset" role="img" aria-label="Oat milk flagged on Wednesday: six left, it sells nine on a Friday">
+          <div class="panel panel--inset" data-scroll="scrub" role="img" aria-label="Oat milk flagged on Wednesday: six left, it sells nine on a Friday">
             <div class="stage"><div class="at-rise fit"><div class="d-card" aria-hidden="true">
               <div class="d-card__row"><h5>Oat milk</h5><span class="d-chip d-chip--low">Low by Fri</span></div>
               <p>6 left, sells 9 on a Friday</p>
@@ -189,8 +197,8 @@
 <section class="section closing" data-family="closing-action" aria-labelledby="close-h">
   <div class="wrap">
     <div class="closing__cta close--type">
-      <div class="section-head"><h2 id="close-h">Start free for 30 days</h2></div>
-      <a class="btn btn--primary btn--xl btn--wide" href="#how">Start free for 30 days</a>
+      <div class="section-head"><h2 id="close-h" data-reveal="lines">Start free for 30 days</h2></div>
+      <a class="btn btn--primary btn--xl btn--wide" href="#how" data-reveal="up">Start free for 30 days</a>
     </div>
   </div>
 </section>
@@ -213,5 +221,6 @@
 </footer>
 <script type="module" src="../system.js"></script>
 <script type="module" src="layout.js"></script>
+<script type="module" src="../motion/motion.js"></script>
 </body>
 </html>

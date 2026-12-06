@@ -140,12 +140,13 @@
   <!-- HERO: the first screen, with a product window continuing below it when dealt; the fixed header lies over its top. Paste the dealt hero from
        assets/layout/hero-<id>.html (layout/deal.mjs deals it; heroes.json has its numbers) in place of
        this one, keeping its shape: section.hero > .wrap > .hero-text (+ one docked strip at most), and give it
-       data-enter="<the dealt entrance>" from the PLAN. An empty value stands still.
+       data-enter="<the dealt entrance>" from the PLAN (stagger here: the headline by line, the lead, the action, the
+       picture). Every page moves (house rule 5): keep the reveals and the two scroll moments below, or the dealt ones.
        A place's hero is always assets/layout/hero-place.html in the form deal.mjs deals: copy its section and set
        data-form="band|bleed|foot|split|name" (layout.css 0b); use a calm crop or the page ground behind its words.
        For reveals fade, mark one later content block with data-reveal="fade".
        This split uses seven columns for copy and five for the subject. Keep the main action text-only. -->
-  <section class="hero hero--split" data-enter="still" aria-labelledby="hero-h">
+  <section class="hero hero--split" data-enter="stagger" aria-labelledby="hero-h">
     <div class="wrap">
       <div class="hero-text grid hero-split">
         <div class="hero-copy span-7">
@@ -165,7 +166,7 @@
         <!-- a photograph of the client's work, place or product. A .fact-line of up to 60 characters may give
              its name, place, size, year or price. Leave out explaining captions;
              or a window, a phone or an object as the dealt hero says -->
-        <div class="hero-visual frame frame--photo span-5 start-8">
+        <div class="hero-visual frame frame--photo span-5 start-8" data-scroll="parallax">
           <img class="frame__img" src="[photo]" alt="[what it shows]" fetchpriority="high" data-source="[client | library | shoot]" data-subject="[what it is of]">
         </div>
       </div>
@@ -181,9 +182,9 @@
   <section class="section" id="features" aria-labelledby="features-h">
     <div class="wrap">
         <div class="section-head">
-          <h2 id="features-h">[What it does.] <span class="muted">[One sentence that sums up the four.]</span></h2>
+          <h2 id="features-h" data-reveal="lines">[What it does.] <span class="muted">[One sentence that sums up the four.]</span></h2>
         </div>
-        <div class="grid">
+        <div class="grid" data-reveal="stagger">
           <article class="card card--row card--open span-6">
             <h3>[Verb + object]</h3>
             <p>[One or two short sentences with one concrete detail.]</p>
@@ -211,7 +212,7 @@
           <!-- the second tile of row 1: a different fragment (notify, files with real icons, a diagram
                from assets/diagrams) or the client's photograph in the panel (<img class="frame__img">) -->
           <article class="card card--row card--open span-6">
-            <div class="panel panel--top"><img class="frame__img" src="[photo or screen]" alt="[what it shows]" loading="lazy"></div>
+            <div class="panel panel--top" data-scroll="parallax"><img class="frame__img" src="[photo or screen]" alt="[what it shows]" loading="lazy"></div>
             <h3>[Verb + object]</h3>
             <p>[One or two short sentences with one concrete detail.]</p>
           </article>
@@ -334,10 +335,10 @@
          a reason or the risk taken away, never the button's words or the ask of the section above (copy.md). -->
     <div class="closing__cta close--type">
       <div class="section-head">
-        <h2 id="close-h">[Something new: a fact or a reason, never the button]</h2>
-        <p>[One line: the trial, the price or the reply time.]</p>
+        <h2 id="close-h" data-reveal="lines">[Something new: a fact or a reason, never the button]</h2>
+        <p data-reveal="up">[One line: the trial, the price or the reply time.]</p>
       </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="#[section id]">[Main action]</a>
+      <a class="btn btn--primary btn--xl btn--wide" href="#[section id]" data-reveal="up">[Main action]</a>
     </div>
   </div>
 </section>

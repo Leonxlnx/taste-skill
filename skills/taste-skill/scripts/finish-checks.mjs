@@ -16,9 +16,9 @@
 //            device-satellites (FAIL: a card (a filled, shadowed or bordered box 60x32 or more) that overlaps a device frame or
 //            hugs it within 32px, outside it),
 //            device-bezel (FAIL: a phone frame whose screen sits more than 8px and 2.5% of its width inside the frame),
-//            diagram-dense (FAIL: a chart or scale (named so, or mostly figures) with more than 12 labels, or any diagram
-//            with 3 labels or more under 12px, 11px inside a product view; a drawing inside a product view is the product's
-//            own), mockup-words (FAIL: a phone screen over 70 words, a product window over 150; real screens hold about 45
+//            diagram-dense (FAIL: a chart or scale (named so, or mostly figures) with more than 12 labels, or 3 labels or
+//            more under 12px, 11px inside a product view; a drawing (an object, a plan) is no chart, and one inside a
+//            product view is the product's own), mockup-words (FAIL: a phone screen over 70 words, a product window over 150; real screens hold about 45
 //            and 110),
 //            hero-empty-column (FAIL: a split hero at 1440 whose text column stands more than 160px blank above or below its
 //            words beside its picture; 200px a side when the stack is centred, its two blanks within 48px of each other)
@@ -413,7 +413,7 @@ export function finishFindings(M, N = FINISH) {
   }
   for (const c of M.diagrams || []) {
     if (c.chart && c.labels > N.labels) add('diagram-dense', c.sel, `${c.sel} in ${c.sec} carries ${c.labels} labels (${N.labels} at most: like ${c.like.join(', ')})`);
-    else if (c.small >= N.smallLabels) add('diagram-dense', c.sel, `${c.sel} in ${c.sec} sets ${c.small} of its ${c.labels} labels under ${c.floor || N.labelPx}px (the smallest ${c.minPx}px)`);
+    else if (c.chart && c.small >= N.smallLabels) add('diagram-dense', c.sel, `${c.sel} in ${c.sec} sets ${c.small} of its ${c.labels} labels under ${c.floor || N.labelPx}px (the smallest ${c.minPx}px)`);
   }
   for (const m of M.mockups || []) {
     const cap = m.phone ? N.phoneWords : N.windowWords;
@@ -435,7 +435,7 @@ export const finishMod = {
     { id: 'mockup-glow', sev: 'FAIL', what: 'a coloured shadow or glow with a large blur on, in or behind a product view, a device or a card' },
     { id: 'device-satellites', sev: 'FAIL', what: 'a card laid over a device frame or hugging it within 32px' },
     { id: 'device-bezel', sev: 'FAIL', what: 'a phone frame whose screen sits more than 8px and 2.5% of its width inside it' },
-    { id: 'diagram-dense', sev: 'FAIL', what: 'a chart or scale with more than 12 labels, or a diagram with 3 labels or more under 12px' },
+    { id: 'diagram-dense', sev: 'FAIL', what: 'a chart or scale with more than 12 labels, or 3 labels or more under 12px (11 inside a product view)' },
     { id: 'mockup-words', sev: 'FAIL', what: 'a phone screen over 70 words or a product window over 150 (real screens: about 45 and 110)' },
     { id: 'hero-empty-column', sev: 'FAIL', what: 'a split hero whose text column stands more than 160px blank beside its picture at 1440' },
   ],

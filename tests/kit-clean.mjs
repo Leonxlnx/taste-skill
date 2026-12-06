@@ -21,7 +21,8 @@
 // The starter is a template: a builder copies it beside the kit's assets folder, so it is checked from a scratch folder
 // under --out holding a copy of it as index.html and a link to assets/ (nothing is written into the kit). Its bracketed
 // stand-ins ("[Name]", "#[section id]", "[photo]") are the template's own: a FAIL of the checks that read words, links
-// and files (placeholder, links, assets, empty-visual, lang) whose message or element names one, and a copy-* FAIL (its
+// and files (placeholder, links, assets, empty-visual, lang) or a heading's lines (heading-lines) whose message or element
+// names one, and a copy-* FAIL (its
 // copy is all stand-ins), is listed under "template stand-ins" and does not fail the run; every other FAIL of the
 // starter (its layout, its sections, its motion) does. A gallery of worked examples (own/index.html, gallery-own-*.html)
 // holds many pages' sections on one, so hairline-heavy's count of sections with ruled rows is listed as held there; its
@@ -91,7 +92,9 @@ const dropSite = (site) => {
 const LIMIT = 9 * 60 * 1000;
 
 // the checks a template stand-in can trip (its words, links and files), and the copy checks
-const HELD = new Set(['placeholder', 'links', 'assets', 'empty-visual', 'lang']);
+// heading-lines: a stand-in heading ("[Something new: a fact or a reason, never the button]") is an instruction, not
+// the copy: its length says nothing about the heading a builder writes (the check reads the real one on their page)
+const HELD = new Set(['placeholder', 'links', 'assets', 'empty-visual', 'lang', 'heading-lines']);
 const GALLERY = /assets\/own\/(index|gallery-own-[a-z])\.html$/;
 
 const rows = [];

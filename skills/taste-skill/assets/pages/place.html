@@ -14,6 +14,9 @@
     <meta name="site-kind" content="other" />
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="../system.css" />
+    <link rel="stylesheet" href="../motion/motion.css" />
+    <!-- the hero's entrance (motion.js): armed before the first paint, released after 700ms if motion.js is late -->
+    <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
     <style id="own-css">
       :root {
         --p-bg: #f9f5ea;
@@ -206,7 +209,7 @@
       }
       .journal article:first-child img {
         aspect-ratio: 2.4;
-        margin-bottom: var(--s-3);
+        margin-bottom: var(--s-5);
       }
       .journal article:not(:first-child) {
         grid-template-columns: 35% 1fr;
@@ -501,7 +504,35 @@
         max-height: none;
       }
       #roast-notes .intro {
-        margin-bottom: var(--s-5);
+        margin-bottom: var(--head-gap);
+      }
+      /* a phone: the heading block 40px (--head-gap) above what follows it */
+      @media (max-width: 650px) {
+        #brew-counter .intro,
+        .ref-page .ref-close .intro {
+          margin-bottom: var(--head-gap);
+        }
+        #main .ref-close .btn {
+          margin-top: var(--s-5);
+        }
+      }
+      #bean-journal .intro {
+        margin-bottom: var(--head-gap);
+      }
+      /* two scroll moments (data-scroll="scrub", motion.js gives --m-p from 0 to 1 as the block crosses the screen):
+         the roast sample and the journal's lead photograph drift against the page from 651px up; a phone and reduced
+         motion keep them still */
+      @media (min-width: 651px) {
+        #roast-notes .roast-sample,
+        .journal article:first-child img {
+          transform: translateY(calc((0.5 - var(--m-p, 0.5)) * 32px));
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #roast-notes .roast-sample,
+        .journal article:first-child img {
+          transform: none;
+        }
       }
       #light-studies figure:nth-child(2) img {
         object-position: 54% center;
@@ -1002,7 +1033,7 @@
     <main id="main">
       <section
         class="hero hero--place ref-hero layout-work"
-        data-enter="still"
+        data-enter="stagger"
         aria-labelledby="hero-title"
         id="opening"
         data-family="hero"
@@ -1036,7 +1067,7 @@
         aria-labelledby="day-bar-title"
       >
         <div class="wrap">
-          <h2 id="day-bar-title">Find the counter</h2>
+          <h2 id="day-bar-title" data-reveal="lines">Find the counter</h2>
           <p class="t-lead measure">
             Mill Lane, East Quarter. Walk in for coffee and Saturday tastings.
             We close on Mondays.
@@ -1089,8 +1120,8 @@
         aria-labelledby="coffee-service-title"
       >
         <div class="wrap">
-          <h2 id="coffee-service-title">Coffee at the counter</h2>
-          <p class="intro">
+          <h2 id="coffee-service-title" data-reveal="lines">Coffee at the counter</h2>
+          <p class="intro" data-reveal="up">
             Choose your cup at Birchroom. Filter changes with the morning batch.
           </p>
           <div class="trio drinks">
@@ -1139,8 +1170,8 @@
         aria-labelledby="brew-counter-title"
       >
         <div class="wrap">
-          <h2 id="brew-counter-title">The morning pour</h2>
-          <p class="intro">
+          <h2 id="brew-counter-title" data-reveal="lines">The morning pour</h2>
+          <p class="intro" data-reveal="up">
             At eight we grind the first filter batch. By ten the hand brewer is
             out for anyone who wants a single cup.
           </p>
@@ -1168,13 +1199,14 @@
         <div class="wrap">
           <div class="reading-column">
             <img
+              data-scroll="scrub"
               class="roast-sample"
               src="../layout/img/photo-beans-hand.jpg"
               alt="A handful of beans on the roastery sample table"
               loading="eager"
             />
-            <h2 id="roast-notes-title">Why we roast for filter</h2>
-            <p class="intro">
+            <h2 id="roast-notes-title" data-reveal="lines">Why we roast for filter</h2>
+            <p class="intro" data-reveal="up">
               Our house filter, brewed at the counter each morning.
             </p>
             <div class="roast-letter">
@@ -1199,8 +1231,8 @@
         aria-labelledby="counter-calendar-title"
       >
         <div class="wrap">
-          <h2 id="counter-calendar-title">Saturday at the brew bar</h2>
-          <p class="intro">
+          <h2 id="counter-calendar-title" data-reveal="lines">Saturday at the brew bar</h2>
+          <p class="intro" data-reveal="up">
             Small tastings take place before lunch. Seats are first come, first
             served.
           </p>
@@ -1251,14 +1283,15 @@
         aria-labelledby="bean-journal-title"
       >
         <div class="wrap">
-          <h2 id="bean-journal-title">From the roastery</h2>
-          <p class="intro">
+          <h2 id="bean-journal-title" data-reveal="lines">From the roastery</h2>
+          <p class="intro" data-reveal="up">
             Short field notes on picking coffee, brewing it and tasting the
             difference.
           </p>
-          <div class="journal">
+          <div class="journal" data-reveal="stagger">
             <article class="line">
               <img
+                data-scroll="scrub"
                 src="../layout/img/photo-m62054123.jpg"
                 alt="A hand sorting green coffee beans in a wide basket"
                 width="960"
@@ -1306,10 +1339,10 @@
       >
         <div class="wrap">
           <div class="reading-column">
-            <h2 id="proof-title">Start with sixteen grams</h2>
-            <p class="intro">
-              For our morning filter, pour 250 grams of water over 16 grams of
-              ground coffee. Leave the first pour to bloom for half a minute.
+            <h2 id="proof-title" data-reveal="lines">Start with sixteen grams</h2>
+            <p class="intro" data-reveal="up">
+              Pour 250 grams of water over 16 grams of ground coffee, and let
+              the first pour bloom for half a minute.
             </p>
             <div class="stage">
               <svg
@@ -1450,8 +1483,8 @@
       >
         <div class="wrap">
           <div class="reading-column">
-            <h2>Come to the next tasting</h2>
-            <p class="intro">
+            <h2 data-reveal="lines">Come to the next tasting</h2>
+            <p class="intro" data-reveal="up">
               Saturday 5 December at 10:00, on Mill Lane. Save the half-hour
               tasting to your calendar.
             </p>
@@ -1492,5 +1525,7 @@
         </div>
       </div>
     </footer>
+    <script type="module" src="../system.js"></script>
+    <script type="module" src="../motion/motion.js"></script>
   </body>
 </html>
