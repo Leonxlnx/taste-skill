@@ -14,6 +14,7 @@
   --hd-h1-ask: clamp(36px, 2.286vw + 27.09px, 60px);       /* 60 / 36: chooser, the question */
   --hd-h1-map: clamp(36px, 1.905vw + 28.57px, 56px);       /* 56 / 36: map-ground, two lines beside the map */
   --hd-h1-cell: clamp(34px, 1.524vw + 28.06px, 50px);      /* 50 / 34: cell-grid, two lines in the headline cell */
+  --hd-h1-list: clamp(24px, .762vw + 21.03px, 32px);       /* 32 / 24: list-hero, the line that says what the list is */
 }
 /* a hero that sets its own top: under the header by --hd-top, the bottom by --hpadb */
 main > section.hero:is(.hero--menu-board, .hero--chooser, .hero--map-ground, .hero--cell-grid, .hero--list-hero,
@@ -233,3 +234,73 @@ main > section.hero.hero--cell-grid { height: var(--vh100, 100svh); --hd-top: va
   .cg-note .cg-buy a { margin-block: -12px -10px; }
 }
 main:has(> .hero--cell-grid) > :not(.hero) h2 { font-size: min(var(--t-h2), calc(var(--hd-h1-cell) * .86)); }
+
+/* ---------------------------------------------------------------- list-hero
+   The hero is a list: one line that says what the business is (the h1, two lines at most) and one short note with a
+   text link on the right, then four to eight large rows across the container, each a link: the name in the display
+   face (64px at 1440) on columns 1-6, the place and the year on columns 11-12, one hairline between rows. One picture
+   per row, all in one format (3:2), stands on columns 7-10 beside the row in use: hover or focus moves it to that row
+   and changes the picture, and the row's name takes the accent and steps in 20px (heroes-d.js; without it the first
+   row's picture stands at the top). Under 1024 the picture of the first row stands above the list, full width,
+   taking what the screen leaves; the rows shrink to 28px names, 56px tall on a phone. */
+main > section.hero.hero--list-hero { display: flex; flex-direction: column; height: auto; min-height: var(--vh100, 100svh); max-height: none; --hd-top: var(--s-7);
+  --lh-row: min(clamp(56px, 3.048vw + 44.11px, 88px), calc((var(--vh100, 100svh) - 330px) / 6)); }
+.hero--list-hero > .wrap { flex: 1 1 auto; height: auto; display: flex; flex-direction: column; }
+.hero--list-hero .lh-body { flex: 1 1 auto; height: auto; display: flex; flex-direction: column; }
+.lh-top { align-items: start; }
+.lh-say { grid-column: 1 / span 6; }
+:root .hero.hero--list-hero h1 { font-size: var(--hd-h1-list); line-height: 1.12; max-width: 24em; text-wrap: balance; }
+.hero--list-hero .hero__lead { margin-top: var(--s-3); font-size: var(--t-body); color: var(--muted); }
+.lh-act { grid-column: 7 / span 6; display: flex; justify-content: flex-end; }
+.lh-top { padding-bottom: var(--s-8); }
+.lh-list { position: relative; margin-block: auto; }
+.lh-rows { list-style: none; margin: 0; padding: 0; }
+.lh-rows li + li { border-top: 1px solid var(--line); }
+.lh-row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center;
+  min-height: var(--lh-row); color: var(--ink); text-decoration: none; }
+.lh-name { grid-column: 1 / span 6; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font: var(--display-weight) min(clamp(28px, 3.429vw + 14.63px, 64px), calc(var(--lh-row) * .72))/1.1 var(--font-display);
+  letter-spacing: var(--display-tracking); padding-block: .04em;
+  transition: transform 600ms var(--ease), color var(--m-state) var(--ease); }
+.lh-meta { grid-column: 11 / span 2; display: flex; justify-content: space-between; gap: var(--s-3); font-size: var(--t-body); color: var(--muted); }
+.lh-row[data-on] .lh-name { color: var(--accent); }
+.lh-row:is(:hover, :focus-visible) .lh-name { transform: translateX(20px); }
+.lh-row[data-on] .lh-meta { color: var(--ink); }
+.lh-row:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; border-radius: var(--r-sm); }
+/* the picture: columns 7-10 of the list, beside the row in use (--lh-y, set by heroes-d.js) */
+.lh-pic { --lh-col: calc((100% - 11 * var(--gutter)) / 12); --lh-from: 6; position: absolute; z-index: 1; top: 0; margin: 0;
+  left: calc(var(--lh-from) * (var(--lh-col) + var(--gutter))); width: calc(4 * var(--lh-col) + 3 * var(--gutter)); aspect-ratio: 3 / 2;
+  overflow: hidden; border-radius: var(--r-sm); background: var(--surface); pointer-events: none;
+  transform: translateY(var(--lh-y, 0px)); transition: transform 700ms var(--ease); }
+.lh-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 400ms var(--ease); }
+.lh-pic img.is-on { opacity: 1; }
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .lh-name { grid-column: 1 / span 5; }
+  .lh-pic { --lh-from: 5; }
+  .lh-meta { grid-column: 10 / span 3; }
+}
+@media (max-width: 1023px) {
+  main > section.hero.hero--list-hero { --lh-row: clamp(56px, 3.048vw + 44.11px, 88px); }
+  .lh-top { display: block; }
+  .lh-act { margin-top: var(--s-5); justify-content: flex-start; }
+  .lh-top { padding-bottom: var(--s-6); }
+  .lh-list { flex: 1 1 auto; display: flex; flex-direction: column; margin-block: 0; }
+  .lh-pic { position: relative; left: auto; width: 100%; aspect-ratio: auto; flex: 1 1 0; min-height: 160px; margin-bottom: var(--s-5);
+    transform: none; transition: none; border-radius: var(--r-md); }
+  .lh-name { grid-column: 1 / span 8; }
+  .lh-meta { grid-column: 9 / span 4; justify-content: flex-end; gap: var(--s-5); }
+  .lh-row:is(:hover, :focus-visible) .lh-name { transform: translateX(12px); }
+}
+@media (max-width: 639px) {
+  main > section.hero.hero--list-hero { --hd-top: var(--s-5); padding-bottom: var(--s-3); }
+  .lh-act { margin-top: var(--s-4); }
+  .lh-act .btn { width: 100%; }
+  .lh-top { padding-bottom: var(--s-5); }
+  .lh-pic { margin-bottom: var(--s-3); }
+  .lh-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .lh-name { grid-column: 1; }
+  .lh-meta { grid-column: 2; font-size: var(--t-small); }
+  .lh-meta > :first-child { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .lh-pic, .lh-pic img, .lh-name { transition: none; } }
+main:has(> .hero--list-hero) > :not(.hero) h2 { font-size: min(var(--t-h2), calc(var(--hd-h1-list) * .86)); }

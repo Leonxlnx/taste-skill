@@ -1,0 +1,117 @@
+<!doctype html>
+<!-- layout v4 demo: hero-list-hero (heroes-d.json "list-hero"). type: service. fonts: instrument-serif. palette: oxblood-grey. -->
+<html lang="en" data-type="service" data-radius="soft" data-buttons="solid" data-action="accent">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="site-kind" content="other">
+<title>Wren Hale: interiors for homes, small hotels and restaurants, Leith</title>
+<meta name="description" content="An interior design studio in Leith. Homes, small hotels and restaurants across Scotland, from the first drawing to the last lamp.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Instrument+Sans:wdth,wght@75..100,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../ui/cards.css">
+<link rel="stylesheet" href="layout.css">
+<link rel="stylesheet" href="heroes-d.css">
+<style>
+:root {
+  --p-bg: #fcfcfc; --p-surface: #e8e8e8; --p-ink: #433938; --p-muted: #4a4a4a;
+  --p-accent: #83060f; --p-accent-ink: #ffffff; --p-action: #83060f; --p-action-ink: #ffffff;
+  --p-inv-bg: #7d0c14; --p-inv-surface: #882524; --p-inv-ink: #fcfcfc; --p-inv-muted: #ededed;
+  --p-inv-accent: #fcfcfc; --p-inv-accent-ink: #111111; --p-inv-action: #fcfcfc; --p-inv-action-ink: #111111;
+  --font-display: "Instrument Serif", Georgia, serif; --font-text: "Instrument Sans", system-ui, sans-serif;
+  --display-weight: 400; --display-tracking: -0.012em; --display-tracking-xl: -0.016em; --ly-scale: 1.12;
+}
+.studio__photo { position: relative; overflow: hidden; border-radius: var(--r-lg); aspect-ratio: 4 / 3; background: var(--surface); }
+.studio__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 1023px) { .studio__photo { margin-top: var(--s-7); } }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="nav__logo" href="#top">Wren Hale</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#top" aria-current="page">Work</a></div>
+      <div class="nav__item"><a class="nav__link" href="#studio">Studio</a></div>
+      <div class="nav__item"><a class="nav__link" href="#studio">Journal</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="#studio">Contact</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--list-hero" data-enter="still" aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text lh-body">
+      <div class="lh-top grid">
+        <div class="lh-say">
+          <h1 id="hero-h">Interiors for homes, small hotels and restaurants, from Leith.</h1>
+          <p class="hero__lead">Taking on new rooms from spring 2027.</p>
+        </div>
+        <div class="lh-act"><a class="btn btn--primary" href="#studio">Start a project</a></div>
+      </div>
+      <div class="lh-list">
+        <figure class="lh-pic hero__media">
+          <img class="is-on" src="../photos/img/m62125506-1200.webp" alt="Bright living room with a blue sofa, a herringbone floor and tall windows" data-source="library-m62125506" data-subject="flat living room" fetchpriority="high">
+          <img src="../photos/img/m62122014-1200.webp" alt="Hotel bedroom with a white bed, a floor lamp and long curtains" data-source="library-m62122014" data-subject="hotel bedroom">
+          <img src="../photos/img/m61782491-1200.webp" alt="Timber roof beams and copper pendant lamps over a stone wall" data-source="library-m61782491" data-subject="restaurant beams">
+          <img src="../photos/img/m62050585-1200.webp" alt="White kitchen with black pendant lamps and two stools at the counter" data-source="library-m62050585" data-subject="kitchen">
+          <img src="../photos/img/m58833482-1200.webp" alt="Long white living room with two grey sofas, a patterned rug and factory windows" data-source="library-m58833482" data-subject="loft living room">
+          <img src="../photos/img/m62122886-1200.webp" alt="Two yellow armchairs and a round table before a tall window" data-source="library-m62122886" data-subject="reading room">
+        </figure>
+        <ol class="lh-rows" aria-label="Recent projects">
+          <li><a class="lh-row" href="#studio" data-on><span class="lh-name">Marchmont flat</span><span class="lh-meta"><span>Edinburgh</span><span class="hd-num">2026</span></span></a></li>
+          <li><a class="lh-row" href="#studio"><span class="lh-name">The Shore rooms</span><span class="lh-meta"><span>Leith</span><span class="hd-num">2025</span></span></a></li>
+          <li><a class="lh-row" href="#studio"><span class="lh-name">Cask and Beam</span><span class="lh-meta"><span>Dundee</span><span class="hd-num">2025</span></span></a></li>
+          <li><a class="lh-row" href="#studio"><span class="lh-name">Grange kitchen</span><span class="lh-meta"><span>Edinburgh</span><span class="hd-num">2024</span></span></a></li>
+          <li><a class="lh-row" href="#studio"><span class="lh-name">Finnieston loft</span><span class="lh-meta"><span>Glasgow</span><span class="hd-num">2024</span></span></a></li>
+          <li><a class="lh-row" href="#studio"><span class="lh-name">Reading room</span><span class="lh-meta"><span>Portobello</span><span class="hd-num">2023</span></span></a></li>
+        </ol>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="studio" aria-labelledby="studio-h">
+    <div class="wrap grid grid--middle">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="studio-h">A studio of five on Constitution Street</h2>
+          <p class="lead">We draw every room by hand first, then source the furniture, lamps and cloth from makers we have visited.</p>
+        </div>
+        <dl class="hours">
+          <dt>Studio</dt><dd>Constitution Street, Leith</dd>
+          <dt>Open</dt><dd>Monday to Friday, 9:00 to 17:30</dd>
+          <dt>Phone</dt><dd><a href="tel:+441314960225">0131 496 0225</a></dd>
+        </dl>
+        <p class="btn-row"><a class="btn btn--primary" href="mailto:studio@wrenhale.co.uk">Write to the studio</a></p>
+      </div>
+      <div class="span-6 start-7">
+        <div class="studio__photo"><img src="../photos/img/m61802737-1200.webp" alt="Pale desk with a black wall lamp and cards on a leaning ladder" loading="lazy" data-source="library-m61802737" data-subject="studio desk"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer" aria-label="Footer"><div class="wrap">
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-5">
+          <a class="nav__logo" href="#top">Wren Hale</a>
+        </div>
+        <div class="span-3 start-7 footer__col"><h4>Studio</h4><ul><li><a href="#top">Work</a></li><li><a href="#studio">Contact</a></li></ul></div>
+        <div class="span-3 footer__col"><h4>Visit</h4><ul><li>Constitution Street</li><li>Leith, Edinburgh</li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Wren Hale Interiors</span>
+        <details class="credits"><summary>Photographs: Jarosław Ceborski, Ali Inay and others, via Wikimedia Commons</summary><p>Living room by Jarosław Ceborski, bedroom by Ali Inay, beams and armchairs by Michael Browning, kitchen by Naomi Hébert, loft and desk by Breather (all CC0, via Wikimedia Commons).</p></details>
+      </div>
+    </div>
+  </div>
+</footer>
+<script type="module" src="../system.js"></script>
+<script type="module" src="layout.js"></script>
+<script src="heroes-d.js" defer></script>
+</body>
+</html>

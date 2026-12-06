@@ -271,6 +271,75 @@
    "aligns": [
     "left"
    ]
+  },
+  {
+   "id": "list-hero",
+   "name": "A list as the hero",
+   "from": "Studio, practice and restaurant-group sites whose first screen is an index: one line saying what the business is, then four to eight large named rows, each a link, with one picture per row shown beside the row in use",
+   "demo": "hero-list-hero.html",
+   "job": "Show the range of the work by name before any picture: the rows are the first thing read and the way in. One line (the h1) says what the business is, a short lead and one button stand above the list; each row's picture appears beside it on hover or focus, so the screen holds one picture at a time.",
+   "types": {
+    "service": 3,
+    "place": 2,
+    "product": 1
+   },
+   "needs": [
+    "photo"
+   ],
+   "carry": [
+    "list",
+    "photos"
+   ],
+   "h1": {
+    "token": "--hd-h1-list",
+    "size": [
+     32,
+     24
+    ],
+    "leading": 1.12,
+    "lines": [
+     1,
+     2
+    ],
+    "maxChars": 64
+   },
+   "grid": {
+    "top": "columns 1-6: the h1 (one line at 1440, two at 1024 and on a phone) and a one-line lead at 16px; columns 7-12: one button, flush right, its top level with the h1",
+    "list": "four to eight rows across the container under 64px of air, the list centred in what the screen leaves: each row a link of 88px (75 at 1024, 56 on a phone; never more than (screen height - 330px) / 6), the name in the display face at 64px (28 on a phone) on columns 1-6 on one line, the place and the year at 16px on columns 11-12, one hairline between rows",
+    "picture": "columns 7-10 (6-9 at 1024-1279), 3:2, radius --r-sm, over the hairlines: beside the row in use, kept inside the list; all pictures share the format",
+    "below": "under 1024: the h1, the lead and the button, then the first row's picture full width taking what the screen leaves (160px at least), then the rows (the name on columns 1-8, the place and year right; a phone drops the place)"
+   },
+   "at1440": {
+    "hero": "900px tall. Content edges at x 80 and 1360.",
+    "h1": "32px on 1 line. Box 628 × 36px at x 80, y 120.",
+    "lead": "16px. Box 448 wide, 1 line.",
+    "picture": "411 × 274px at x 732, y 279. Six rows of 88px from y 279, the names at 64px."
+   },
+   "at390": {
+    "hero": "844px tall. Content edges at x 24 and 366.",
+    "h1": "24px on 2 lines. Box 342 × 54px at x 24, y 80.",
+    "lead": "16px. Box 342 wide, 1 line.",
+    "picture": "342 × 225px at x 24, y 254. Six rows of 56px from y 491, the names at 28px."
+   },
+   "moment": "hover or focus on a row moves the picture beside it (700ms ease-out) and cross-fades to that row's picture (400ms); the row's name takes the accent and steps in 20px while pointed at. The first row is marked at rest and its picture stands beside it. Reduced motion: the picture changes and jumps, nothing slides. No script: the first row's picture stays. A phone shows the first row's picture above the list.",
+   "moments": [],
+   "grounds": [],
+   "effects": [],
+   "mistakes": [
+    "names that wrap to two lines: keep each to about 20 characters, or cut the row",
+    "more than eight rows, or rows that run past the fold",
+    "a picture only on hover with nothing on a phone (the phone shows the first row's picture above the list)",
+    "pictures in mixed formats or crops: one format for all",
+    "a card, an arrow or a paragraph in each row: a row is a name, a place and a year",
+    "a picture that chases the pointer: it stands beside the row in use"
+   ],
+   "scales": [
+    "quiet",
+    "large"
+   ],
+   "aligns": [
+    "left"
+   ]
   }
  ]
 }
