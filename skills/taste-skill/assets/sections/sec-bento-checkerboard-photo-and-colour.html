@@ -18,7 +18,7 @@
 [data-pattern="sec-bento-checkerboard-photo-and-colour"] {
   & h2 { max-width: 16ch; }
   & .board { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-5); }
-  & .c { display: flex; min-height: 320px; border-radius: var(--r-lg); overflow: clip; background: var(--surface); }
+  & .cell { display: flex; min-height: 320px; border-radius: var(--r-lg); overflow: clip; background: var(--surface); }
   & .c--5 { grid-column: span 5; } & .c--7 { grid-column: span 7; }
   & .words { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: start; gap: var(--s-4); padding: var(--s-6); }
   & h3 { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(30px, 3vw, 44px); line-height: 1.05; max-width: 11ch; }
@@ -34,13 +34,13 @@
 }
 @media (max-width: 1199px) {
   [data-pattern="sec-bento-checkerboard-photo-and-colour"] .c--5, [data-pattern="sec-bento-checkerboard-photo-and-colour"] .c--7 { grid-column: 1 / -1; }
-  [data-pattern="sec-bento-checkerboard-photo-and-colour"] .c { min-height: 240px; }
+  [data-pattern="sec-bento-checkerboard-photo-and-colour"] .cell { min-height: 240px; }
   [data-pattern="sec-bento-checkerboard-photo-and-colour"] .c--7 .words { width: calc(6 * (100% + var(--s-5)) / 12); }
 }
 @media (max-width: 639px) {
   [data-pattern="sec-bento-checkerboard-photo-and-colour"] .board { gap: var(--s-4); }
-  [data-pattern="sec-bento-checkerboard-photo-and-colour"] .c { flex-direction: column; min-height: 0; }
-  [data-pattern="sec-bento-checkerboard-photo-and-colour"] .c figure { order: -1; flex: none; aspect-ratio: 3 / 2; }
+  [data-pattern="sec-bento-checkerboard-photo-and-colour"] .cell { flex-direction: column; min-height: 0; }
+  [data-pattern="sec-bento-checkerboard-photo-and-colour"] .cell figure { order: -1; flex: none; aspect-ratio: 3 / 2; }
   [data-pattern="sec-bento-checkerboard-photo-and-colour"] .words, [data-pattern="sec-bento-checkerboard-photo-and-colour"] .c--7 .words { width: auto; padding: var(--s-5); gap: var(--s-3); }
   [data-pattern="sec-bento-checkerboard-photo-and-colour"] .words .more { padding-block: 10px; margin-block: -10px; }
   [data-pattern="sec-bento-checkerboard-photo-and-colour"] .words p { padding-top: var(--s-4); }
@@ -53,12 +53,12 @@
 <div class="wrap">
     <h2 data-reveal="lines">Fresh, and you know when</h2>
     <div class="board" data-reveal="stagger">
-      <div class="c c--5 c--colour" data-hover="lift"><div class="words"><h3>Roasted every Tuesday</h3><a class="more" href="#calendar">See the roast calendar</a></div></div>
-      <div class="c c--7 m-zoom"><div class="words"><h3>Six farms, all named</h3><p>Whole lots from growers we visit each year.</p><a class="more" href="#farms">Meet the farms</a></div>
+      <div class="cell c--5 c--colour" data-hover="lift"><div class="words"><h3>Roasted every Tuesday</h3><a class="more" href="#calendar">See the roast calendar</a></div></div>
+      <div class="cell c--7 m-zoom"><div class="words"><h3>Six farms, all named</h3><p>Whole lots from growers we visit each year.</p><a class="more" href="#farms">Meet the farms</a></div>
         <figure><img src="../photos/img/m61713130-1200.webp" alt="Two hands holding a heap of roasted coffee beans" loading="lazy"></figure></div>
-      <div class="c c--7 m-zoom"><div class="words"><h3>A recipe per coffee</h3><p>Tested on a home kettle, not a lab bench.</p><a class="more" href="#guides">Brew guides</a></div>
+      <div class="cell c--7 m-zoom"><div class="words"><h3>A recipe per coffee</h3><p>Tested on a home kettle, not a lab bench.</p><a class="more" href="#guides">Brew guides</a></div>
         <figure><img src="../photos/img/m58799075-1200.webp" alt="A kettle pouring into a paper filter above a glass carafe" loading="lazy"></figure></div>
-      <div class="c c--5 c--dark" data-hover="lift"><div class="words"><h3>Pause any week</h3><a class="more" href="#subscribe">How subscriptions work</a></div></div>
+      <div class="cell c--5 c--dark" data-hover="lift"><div class="words"><h3>Pause any week</h3><a class="more" href="#subscribe">How subscriptions work</a></div></div>
     </div>
   </div>
 </section>

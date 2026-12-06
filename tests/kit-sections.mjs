@@ -81,6 +81,22 @@ export function auditSection(id, html) {
   assert.deepEqual(auditSection('x', '<style>:root:is([data-temper="lively"], [data-temper="loud"]) [data-pattern="x"] .w { text-transform: uppercase; }</style><section><div class="wrap"><h2>Plans</h2><ul><li>Ten calls</li></ul></div></section>'), [], 'capitals set for a lively page only');
   ok(`the audit: ${manifest.length} kit sections carry no check-icon list, kicker, small label in capitals or monospace, second .wrap, long h2, rainbow of icons or glow; each ban is seen on a bad section`);
 }
+// ---------------------------------------------------------------- kit section classes against the kit's own (no browser)
+// r11 Tempo, Ostra: a copied kit section's .stage took ui/cards.css's .stage (its children turned absolute) and its .n met
+// a code fragment's .n. A kit section never styles a class the kit's stylesheets lay out at the top level for another
+// part: the card stage, panel and plan (ui/cards.css) and the fragments' one-letter token classes
+{
+  const TAKEN = ['stage', 'n', 'c', 'f', 'k', 's', 'ln'];
+  const manifest = JSON.parse(fs.readFileSync(path.join(SKILL, 'assets/sections/manifest.json'), 'utf8'));
+  const hits = [];
+  for (const m of manifest) {
+    const css = ((fs.readFileSync(path.join(SKILL, m.file), 'utf8').match(/<style data-section>([\s\S]*?)<\/style>/) || [, ''])[1]).replace(/\/\*[\s\S]*?\*\//g, '');
+    for (const c of TAKEN) if (new RegExp('\\.' + c + '(?![\\w-])').test(css)) hits.push(m.id + ' .' + c);
+  }
+  assert.deepEqual(hits, [], 'kit sections style a class the kit lays out for another part: ' + hits.join(', '));
+  assert.ok(/^\.stage > \* \{ position: absolute/m.test(fs.readFileSync(path.join(SKILL, 'assets/ui/cards.css'), 'utf8')), 'the card stage rule moved: check the list of taken classes');
+  ok('kit section classes: none styles .stage, .n or another class the kit lays out for another part (the r11 collisions)');
+}
 // ---------------------------------------------------------------- the dealt scene's stage (no browser)
 // r11 Pebble, Tempo, Ostra waived no-visual, empty-band, empty-area, one-section and cramped on the scene they were dealt;
 // Fika, Kanto and Lumen built the relay and the window scene. On a section that holds a kit scene those checks are a

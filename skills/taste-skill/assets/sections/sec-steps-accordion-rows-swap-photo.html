@@ -23,8 +23,8 @@
   & details:not([open]) summary h3 { color: var(--muted); transition: color var(--m-out) var(--m-ease); }
   & details:not([open]) summary:hover h3 { color: var(--ink); }
   & summary::-webkit-details-marker { display: none; }
-  & .n { display: grid; place-items: center; box-sizing: border-box; width: 32px; height: 32px; border: 1px solid var(--line-strong); border-radius: 50%; font-size: var(--t-small); font-weight: 500; transition: background-color 300ms var(--m-soft-ease), border-color 300ms var(--m-soft-ease), color 300ms var(--m-soft-ease); }
-  & details[open] .n { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+  & .nr { display: grid; place-items: center; box-sizing: border-box; width: 32px; height: 32px; border: 1px solid var(--line-strong); border-radius: 50%; font-size: var(--t-small); font-weight: 500; transition: background-color 300ms var(--m-soft-ease), border-color 300ms var(--m-soft-ease), color 300ms var(--m-soft-ease); }
+  & details[open] .nr { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
   & summary .i { color: var(--muted); transition: rotate var(--m-state) var(--m-ease); }
   & details[open] summary .i { rotate: 180deg; }
   & summary:hover .i { color: var(--ink); }
@@ -54,9 +54,9 @@
     <div class="text">
       <h2 data-reveal="lines">Three steps to a plan</h2>
       <div class="acc" data-reveal="stagger">
-        <details name="sec-steps-accordion" open><summary><span class="n">1</span><h3>Tell us about the home</h3><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="body"><p>A call about how you live and what is missing.</p><span>30 minutes, free</span></div></details>
-        <details name="sec-steps-accordion"><summary><span class="n">2</span><h3>We measure every room</h3><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="body"><p>One visit, with a laser and a notebook.</p><span>Half a day</span></div></details>
-        <details name="sec-steps-accordion"><summary><span class="n">3</span><h3>You get three layouts</h3><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="body"><p>Drawn to scale, each with its cost.</p><span>Within 14 days</span></div></details>
+        <details name="sec-steps-accordion" open><summary><span class="nr">1</span><h3>Tell us about the home</h3><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="body"><p>A call about how you live and what is missing.</p><span>30 minutes, free</span></div></details>
+        <details name="sec-steps-accordion"><summary><span class="nr">2</span><h3>We measure every room</h3><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="body"><p>One visit, with a laser and a notebook.</p><span>Half a day</span></div></details>
+        <details name="sec-steps-accordion"><summary><span class="nr">3</span><h3>You get three layouts</h3><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="body"><p>Drawn to scale, each with its cost.</p><span>Within 14 days</span></div></details>
       </div>
     </div>
     <figure class="pics" data-reveal="scale">

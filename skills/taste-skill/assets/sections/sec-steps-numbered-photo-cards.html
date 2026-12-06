@@ -18,14 +18,14 @@
   & .steps > li { display: grid; gap: var(--s-2); align-content: start; }
   & figure { position: relative; margin: 0 0 var(--s-4); aspect-ratio: 1; overflow: clip; border-radius: var(--r-md); }
   & figure img { width: 100%; height: 100%; object-fit: cover; }
-  & .n { position: absolute; left: var(--s-4); top: var(--s-4); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--p-bg); color: var(--p-ink); font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; }
+  & .nr { position: absolute; left: var(--s-4); top: var(--s-4); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--p-bg); color: var(--p-ink); font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; }
   & .steps p { color: var(--muted); max-width: 24ch; }
 }
 @media (max-width: 899px) { [data-pattern="sec-steps-numbered-photo-cards"] .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 639px) {
   [data-pattern="sec-steps-numbered-photo-cards"] .steps { gap: var(--s-6) var(--s-3); }
   [data-pattern="sec-steps-numbered-photo-cards"] figure { margin-bottom: var(--s-3); }
-  [data-pattern="sec-steps-numbered-photo-cards"] .n { left: var(--s-3); top: var(--s-3); width: 32px; height: 32px; }
+  [data-pattern="sec-steps-numbered-photo-cards"] .nr { left: var(--s-3); top: var(--s-3); width: 32px; height: 32px; }
 }
 </style>
 </head>
@@ -35,10 +35,10 @@
 <div class="wrap">
     <h2 data-reveal="lines">How the bread gets made</h2>
     <ol class="steps" data-reveal="stagger">
-      <li><figure class="m-zoom"><img src="../photos/img/m126382736-1200.webp" alt="Cubes of butter on a heap of flour on a worktop" loading="lazy"><span class="n">1</span></figure><h3>Mix at four</h3><p>Flour, water, salt and old dough.</p></li>
-      <li><figure class="m-zoom"><img src="../photos/img/m61664694-1200.webp" alt="A baker's hands holding a round loaf in a linen cloth" loading="lazy"><span class="n">2</span></figure><h3>Shape by hand</h3><p>Each loaf rests in its own cloth.</p></li>
-      <li><figure class="m-zoom"><img src="../photos/img/m62280658-1200.webp" alt="Loaves resting on the wooden shelves of a bakery rack" loading="lazy"><span class="n">3</span></figure><h3>Bake at six</h3><p>Forty minutes on the stone.</p></li>
-      <li><figure class="m-zoom"><img src="../photos/img/m62289413-1200.webp" alt="Buns and loaves behind the glass of a bakery counter" loading="lazy"><span class="n">4</span></figure><h3>Sold by nine</h3><p>What is left goes to the school.</p></li>
+      <li><figure class="m-zoom"><img src="../photos/img/m126382736-1200.webp" alt="Cubes of butter on a heap of flour on a worktop" loading="lazy"><span class="nr">1</span></figure><h3>Mix at four</h3><p>Flour, water, salt and old dough.</p></li>
+      <li><figure class="m-zoom"><img src="../photos/img/m61664694-1200.webp" alt="A baker's hands holding a round loaf in a linen cloth" loading="lazy"><span class="nr">2</span></figure><h3>Shape by hand</h3><p>Each loaf rests in its own cloth.</p></li>
+      <li><figure class="m-zoom"><img src="../photos/img/m62280658-1200.webp" alt="Loaves resting on the wooden shelves of a bakery rack" loading="lazy"><span class="nr">3</span></figure><h3>Bake at six</h3><p>Forty minutes on the stone.</p></li>
+      <li><figure class="m-zoom"><img src="../photos/img/m62289413-1200.webp" alt="Buns and loaves behind the glass of a bakery counter" loading="lazy"><span class="nr">4</span></figure><h3>Sold by nine</h3><p>What is left goes to the school.</p></li>
     </ol>
   </div>
 </section>

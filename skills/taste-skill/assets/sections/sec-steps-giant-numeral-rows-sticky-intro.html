@@ -25,8 +25,8 @@
   & .t { display: grid; gap: var(--s-2); padding-bottom: var(--s-3); }
   & .t h3 { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(26px, 2.6vw, 36px); line-height: 1.1; }
   & .t p { color: var(--muted); max-width: 24ch; }
-  & .n { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(160px, 19vw, 280px); line-height: .74; letter-spacing: -.04em; font-variant-numeric: lining-nums; }
-  & li + li .n { translate: 0 calc(var(--m-p, 0) * -40px); }
+  & .nr { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(160px, 19vw, 280px); line-height: .74; letter-spacing: -.04em; font-variant-numeric: lining-nums; }
+  & li + li .nr { translate: 0 calc(var(--m-p, 0) * -40px); }
 }
 @media (max-width: 899px) {
   [data-pattern="sec-steps-giant-numeral-rows-sticky-intro"] .cols { grid-template-columns: 1fr; row-gap: var(--head-gap); }
@@ -37,8 +37,8 @@
 @media (max-width: 639px) {
   [data-pattern="sec-steps-giant-numeral-rows-sticky-intro"] .nrows { gap: var(--s-6); }
   [data-pattern="sec-steps-giant-numeral-rows-sticky-intro"] .nrows > li { gap: var(--s-4); }
-  [data-pattern="sec-steps-giant-numeral-rows-sticky-intro"] .n { font-size: 112px; }
-  [data-pattern="sec-steps-giant-numeral-rows-sticky-intro"] li + li .n { translate: none; }
+  [data-pattern="sec-steps-giant-numeral-rows-sticky-intro"] .nr { font-size: 112px; }
+  [data-pattern="sec-steps-giant-numeral-rows-sticky-intro"] li + li .nr { translate: none; }
 }
 </style>
 </head>
@@ -52,10 +52,10 @@
       <a class="btn btn--primary" data-reveal="up" href="#start">Start a project</a>
     </div>
     <ol class="nrows">
-      <li data-reveal="up"><div class="t"><h3>Brief</h3><p>Two weeks of questions, on site.</p></div><span class="n" aria-hidden="true" data-scroll="scrub">1</span></li>
-      <li data-reveal="up"><div class="t"><h3>Concept</h3><p>Three directions, one chosen together.</p></div><span class="n" aria-hidden="true" data-scroll="scrub">2</span></li>
-      <li data-reveal="up"><div class="t"><h3>Build</h3><p>Drawings, samples and weekly visits.</p></div><span class="n" aria-hidden="true" data-scroll="scrub">3</span></li>
-      <li data-reveal="up"><div class="t"><h3>Handover</h3><p>Files, keys and a year of support.</p></div><span class="n" aria-hidden="true" data-scroll="scrub">4</span></li>
+      <li data-reveal="up"><div class="t"><h3>Brief</h3><p>Two weeks of questions, on site.</p></div><span class="nr" aria-hidden="true" data-scroll="scrub">1</span></li>
+      <li data-reveal="up"><div class="t"><h3>Concept</h3><p>Three directions, one chosen together.</p></div><span class="nr" aria-hidden="true" data-scroll="scrub">2</span></li>
+      <li data-reveal="up"><div class="t"><h3>Build</h3><p>Drawings, samples and weekly visits.</p></div><span class="nr" aria-hidden="true" data-scroll="scrub">3</span></li>
+      <li data-reveal="up"><div class="t"><h3>Handover</h3><p>Files, keys and a year of support.</p></div><span class="nr" aria-hidden="true" data-scroll="scrub">4</span></li>
     </ol>
   </div></div>
 </section>

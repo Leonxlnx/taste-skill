@@ -30,7 +30,7 @@ html.m-live main > section[data-pattern="sec-split-title-closing-on-growing-medi
 @media (min-width: 1024px) {
   html.m-live [data-pattern="sec-split-title-closing-on-growing-media"] {
     & .pin { height: calc(var(--vh100, 100svh) * 2); margin-inline: calc(50% - 50vw); margin-inline: calc(50% - 50cqw); }
-    & .stage { position: sticky; top: 0; height: var(--vh100, 100svh); display: grid; place-items: center; overflow: clip; }
+    & .held-stage { position: sticky; top: 0; height: var(--vh100, 100svh); display: grid; place-items: center; overflow: clip; }
     & .media { position: absolute; inset: 0; margin: auto; width: 89vw; height: auto; scale: calc(.26 + .74 * var(--m-p)); }
     & .words { position: absolute; inset: 0; align-items: center; padding-inline: var(--gut); z-index: 1; color: #fff; mix-blend-mode: difference; pointer-events: none; }
     & .words span:first-child { translate: calc(var(--m-p) * 16vw) 0; }
@@ -47,7 +47,7 @@ html.m-live main > section[data-pattern="sec-split-title-closing-on-growing-medi
 <section data-pattern="sec-split-title-closing-on-growing-media" class="brand-studio ground-inverse">
   <div class="wrap">
   <div class="pin" data-scroll="scrub" data-range="contain">
-    <div class="stage">
+    <div class="held-stage">
       <div class="words-wrap"><p class="words" data-reveal="lines" aria-label="Start here"><span>Start</span> <span>here</span></p></div>
       <figure class="media"><img src="../objects/photo-kit/photos/platform.jpg" alt="A woman on a platform as a train blurs past" loading="lazy"></figure>
     </div>
