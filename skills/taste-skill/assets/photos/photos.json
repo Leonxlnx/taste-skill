@@ -17057,7 +17057,8 @@
    "subject": "hands",
    "motif": "massage",
    "trades": [
-    "wellness"
+    "wellness",
+    "clinic"
    ],
    "orientation": "landscape",
    "ratio": 1.5,
@@ -19482,6 +19483,321 @@
     }
    ],
    "lqip": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAACQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JagCdEfqgN/pu+e9Eca/9PiSlnQAA/u2e1dBS+Fu0PWC5hJfV+lVztC6f5akinh1QQPXNWEf+b6lRvOWwyUzEjxbc3c3/S6NFRV0MGmQqtykY67AMHFwqOVHROdO1DqD/3vQb4+7sWIUzvNkJJYzXV9A4iIcacn+aQEi7RgHvioHEHll29Svb3GAAAA=="
+  },
+  {
+   "id": "m61501320",
+   "source": "commons",
+   "alt": "Dark log sauna with slatted benches and light from a small window",
+   "subject": "room",
+   "motif": "log sauna",
+   "trades": [
+    "wellness"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.33,
+   "tone": "dark",
+   "colours": [
+    "black",
+    "dark brown",
+    "moss green",
+    "sage"
+   ],
+   "calm": "none",
+   "quality": 8,
+   "by": "Ypsilon from Finland",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Tamminiemi_sauna_interior.jpg",
+   "width": 4608,
+   "height": 3456,
+   "set": "stock-2026-12-sauna",
+   "lead": true,
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61501320-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61501320-1800.webp"
+    },
+    {
+     "w": 2400,
+     "file": "img/m61501320-2400.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAACQBACdASoYABIAPu1ur1KppiQiqAgBMB2JZQDBzA36UiMHAPizK9thDfm9xwAA/gpksk91isJ3EMm/aIbnPZ38WpYo+KCsVIA5RYqAicZ471h5HlZ0viyyBrfv1R+jxF2TL84UFIQ4WuXYOPPBvsk+RhUSbhD8PbL4lgDL6AXmgAAA"
+  },
+  {
+   "id": "m169646709",
+   "source": "commons",
+   "alt": "Wooden headrest on a folded linen towel on a sauna bench",
+   "subject": "detail",
+   "motif": "headrest on the bench",
+   "trades": [
+    "wellness"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "gold",
+    "brown",
+    "warm brown",
+    "copper"
+   ],
+   "calm": "none",
+   "quality": 8,
+   "by": "MKFI",
+   "licence": "Public Domain Mark 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Sauna_headrest.JPG",
+   "width": 6000,
+   "height": 4000,
+   "set": "stock-2026-12-sauna",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m169646709-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m169646709-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAwBACdASoYABAAPu1iqU2ppaQiMAgBMB2JaACxG1ABx7Qk1w61Qbf4hJgA/ioz29g+eXH7fA5Tp16uApZ2uG/W5EzgT/WVPsOJc4kvBXV4ZxNn9itMHX1kOVDYCRRPf+QAAA=="
+  },
+  {
+   "id": "m197751618",
+   "source": "commons",
+   "alt": "Pale wooden sauna with tiered benches and a steel bucket",
+   "subject": "room",
+   "motif": "benches and bucket",
+   "trades": [
+    "wellness"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.33,
+   "tone": "mid",
+   "colours": [
+    "dark brown",
+    "tan",
+    "warm brown",
+    "moss green"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Salgo60",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Ut%C3%B6_Gula_villan_sauna_20260814_03.jpg",
+   "width": 4032,
+   "height": 3024,
+   "set": "stock-2026-12-sauna",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m197751618-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m197751618-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAABwBACdASoYABIAPu1urlIppiQiqAgBMB2JQBXDgeBf9xXVWrFIo55p7yLIwAD+Ta6hDMx7Y3n3W0V1FjDlCaHiqhfImLzNOPOjF6bvdaA62MWFyIVar0bX14ALgnwRuAVQuFC+Mg/2CxC5jIngtobLQLU4FHCAYArXrAcJAKndgNtvkN+IhG/eNGOHznAlMbGsAA=="
+  },
+  {
+   "id": "m60548536",
+   "source": "commons",
+   "alt": "Sauna bench beside a stove filled with stones",
+   "subject": "detail",
+   "motif": "bench and stove",
+   "trades": [
+    "wellness"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "dark brown",
+    "copper",
+    "warm brown",
+    "brown"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "W.carter",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Fj%C3%A4llastugan_sauna_with_heater.jpg",
+   "width": 5472,
+   "height": 3648,
+   "set": "stock-2026-12-sauna",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m60548536-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m60548536-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAADwAwCdASoYABAAPu1iqk4ppaQiMAgBMB2JagCdABVRZh+2s0xS0zKAAP6g1lxIbkq/jfIWCg8NuljGhhZfwEuuNza6+g13fqdd1Jet40ybQeKVSwJ3kkpNaXrzPRTrZF1d2dWX8+N9dBi1/IGknWT4NRwcoUzOEAA="
+  },
+  {
+   "id": "m87201230",
+   "source": "commons",
+   "alt": "Open wooden sauna door with a bucket and ladle on the tiles",
+   "subject": "detail",
+   "motif": "open sauna door",
+   "trades": [
+    "wellness"
+   ],
+   "orientation": "portrait",
+   "ratio": 0.63,
+   "tone": "mid",
+   "colours": [
+    "dark brown",
+    "warm brown",
+    "copper",
+    "gold"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Valentin R. from France",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Le_vrai_sauna_des_bains_municipaux_(49548940813).jpg",
+   "width": 3021,
+   "height": 4833,
+   "set": "stock-2026-12-sauna",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m87201230-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m87201230-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAACQBACdASoPABgAPu1kqU2ppaQiMAgBMB2JbACdMoADYJD72sLS+mkvp0p090AAzFQcOHP1D2aqHQjQTBYC2Nhmza8tZ45lDfcMOb/nXaRqu2iivGaJrD39uhuRfnebcahmUH/hXb8DbtD2REWigrXa1+jbCWI+XVhf+pYAAAA="
+  },
+  {
+   "id": "m149899110",
+   "source": "commons",
+   "alt": "Sauna stones glowing red inside the stove",
+   "subject": "detail",
+   "motif": "glowing stones",
+   "trades": [
+    "wellness"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.33,
+   "tone": "dark",
+   "colours": [
+    "black",
+    "dark brown",
+    "rust"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Omegaosiris",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Heat_Storage_Sauna_Stove.jpg",
+   "width": 3843,
+   "height": 2882,
+   "set": "stock-2026-12-sauna",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m149899110-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m149899110-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAABQBACdASoYABIAPu1mq0+ppSOiMBgIATAdiWwAAC51X2hMNV8Lbir6W12gAP70I3xSx0QD40jdcI+wgagC6D9TPkJwV3Jxfp2xcv2oha4t++B8T40keP8MF8JSTxnAYuAsBInYTo1vyICV66kcTqs6BN1+gAAA"
+  },
+  {
+   "id": "m62078989",
+   "source": "commons",
+   "alt": "White towel hanging on a rail against dark stone tiles",
+   "subject": "detail",
+   "motif": "towel on dark tiles",
+   "trades": [
+    "wellness"
+   ],
+   "orientation": "portrait",
+   "ratio": 0.62,
+   "tone": "dark",
+   "colours": [
+    "black",
+    "dark brown",
+    "charcoal"
+   ],
+   "calm": "left",
+   "quality": 7,
+   "by": "David Cohen",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:White_towel_in_tiled_bathroom_(Unsplash).jpg",
+   "width": 2604,
+   "height": 4183,
+   "set": "stock-2026-12-sauna",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m62078989-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m62078989-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAABwAwCdASoPABgAPu1kqk2ppaQiMAgBMB2JZwDE2CHfYkYPiLAA/vDGFHd2RJMuHgRsuc199KCBR06J4hRscN/5mAA="
+  },
+  {
+   "id": "m61759627",
+   "source": "commons",
+   "alt": "Wooden bucket, brushes and a scoop on a slatted bench in a bath house",
+   "subject": "detail",
+   "motif": "wooden bucket and brushes",
+   "trades": [
+    "wellness"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "black",
+    "slate blue",
+    "sage",
+    "dark brown"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Jennifer Burk",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Sturbridge_dishes_(Unsplash).jpg",
+   "width": 3680,
+   "height": 2456,
+   "set": "stock-2026-12-sauna",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m61759627-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m61759627-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAACwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JYwC/OdwLf/S+PkWlrBr48ICE4HQAAP6jOH8mX6cZl7eD+onDCf9RRFzAjEPJzL7t0A2szmW6wUyypiiF3aowBng0fyoe4up4HDoQObKnpHL5xx2ytCHlq5dTen/0V1v5frjXWhvykxol0Tf0DOpE4XjU6NlS2+uGXVR7y1pBw1h37wvfCzfL+tWpDJrusMAAAA=="
   }
  ]
 }

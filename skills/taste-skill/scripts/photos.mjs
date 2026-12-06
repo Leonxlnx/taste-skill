@@ -285,7 +285,7 @@ const SECTIONS = [
   [/chairs?|mirrors?/, ['room', 'detail']],
   [/sauna|steam|\bpools?\b|\bbaths?\b|bath ?house|plunge|soak|towels?|\bspa\b|thermal|hammam/, ['room', 'detail', 'texture']],
   [/\bgym\b|train|climb|boulder|weights?|equipment|\bclass(?:es)?\b|\bholds?\b|\bwall\b|\bmats?\b/, ['room', 'detail', 'hands']],
-  [/treat|dental|dentist|teeth|clinic|physio|therap|surgery|check-?up/, ['room', 'hands', 'detail']],
+  [/treat|massage|dental|dentist|teeth|clinic|physio|therap|surgery|check-?up/, ['room', 'hands', 'detail']],
   [/workshop|forge|smith|bench|craft|tools?|materials?|loom|weav|letterpress|joiner|carpent/, ['hands', 'detail']],
   [/bouquet|arrang|stems?|wrap|bucket|buds?|bloom/, ['hands', 'plant']],
   [/roast|bean|green|origin|sourc|bags?$|retail|subscri|wholesale|^shop$/, ['roast']],
