@@ -314,6 +314,34 @@
    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
    "page": "https://commons.wikimedia.org/wiki/File:Shaving_wood_(Unsplash).jpg",
    "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-m61879398-1800.webp",
+   "files": [
+    "photo-m61879398-1200.webp",
+    "photo-m61879398-1800.webp"
+   ],
+   "id": "m61879398",
+   "alt": "White pillows on a bed against a dark blue wall with a brass bedside lamp",
+   "by": "Rhema Kallianpur",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Bedside_(Unsplash).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-m61638395-1800.webp",
+   "files": [
+    "photo-m61638395-1200.webp",
+    "photo-m61638395-1800.webp"
+   ],
+   "id": "m61638395",
+   "alt": "Lodge dining room with tall windows facing snowy mountains",
+   "by": "Raphael Schaller",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Adventure_in_an_empty_hotel_(Unsplash).jpg",
+   "source": "Wikimedia Commons"
   }
  ]
 }

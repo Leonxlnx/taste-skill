@@ -12,6 +12,7 @@
   --hb-h1-prompt: calc(var(--ly-scale) * clamp(38px, 2.857vw + 26.86px, 68px));        /* 68 / 38: prompt-centre */
   --hb-h1-stage: calc(var(--ly-scale) * clamp(36px, 2.286vw + 27.09px, 60px));         /* 60 / 36: object-stage */
   --hb-h1-flank: calc(var(--ly-scale) * clamp(36px, 1.524vw + 30.06px, 52px));         /* 52 / 36: object-flank */
+  --hb-h1-diptych: calc(var(--ly-scale) * clamp(32px, 2.095vw + 23.83px, 54px));       /* 54 / 32, capped by its label, floored over the h2: diptych */
 }
 
 /* The quiet-page rule in layout.css (:root:not([data-temper=lively|loud]) .hero h1) sets every hero headline to
@@ -221,4 +222,49 @@ main > .hero--object-flank { height: clamp(calc(var(--vh100, 100svh) * .72 + 2px
   :root .hero.hero--object-flank h1 { max-width: none; }
   .hb-flank__buy { justify-self: stretch; justify-content: space-between; }
   .hb-flank__price { text-align: left; }
+}
+
+/* ------------------------------------------------------------ diptych
+   Two photographs edge to edge under the bar like an open spread (720 x 828 each at 1440, no gap), one close and
+   one wide; each is a door: a short title at its top and one small white pill. The titles stand on lines of the
+   page grid, as the gate's container-edges and split-pair ask: the left one on the container's left line (x 80), the
+   right one on column 8 (x 841), so the words sit in the one .wrap > .hero-text as a 12-column grid (columns 1-6 and
+   8-12). The left title is the h1 (54px, two lines of at most 9.6em, capped at 4.55cqi of the container so it keeps
+   two lines at 1024, and at 1280 up and on a phone kept 4px over the page's h2, which heading-scale asks); the right
+   one is the same size. The pictures are the kit's edge photos (.colour-half > .edge-photo: one half each). No scrim: each title stands on a dark, calm part of its picture (the crop is chosen for
+   it). From 768 down the pictures stack inside the screen, 55% and 45% of it under the bar, each title at its top (both
+   phone crops keep the lamps clear of the titles). */
+main > .hero--diptych { position: relative; height: var(--vh100, 100svh); min-height: 600px; padding: var(--nav) 0 0; overflow: clip; background: #1b2530; }
+.hero--diptych > .hb-dip__pic { position: absolute; z-index: 0; top: var(--nav); bottom: 0; width: 50%; height: auto; overflow: hidden; }
+/* system.css places every .colour-half picture with .colour-half:nth-child(odd of .colour-half) > .edge-photo (0,4,0) */
+main > .hero.hero--diptych > .hb-dip__pic.edge-photo:nth-of-type(1) { inset-inline: 0 auto; }
+main > .hero.hero--diptych > .hb-dip__pic.edge-photo:nth-of-type(2) { inset-inline: auto 0; }
+.hero--diptych > .hb-dip__pic > img { width: 100%; height: 100%; object-fit: cover; object-position: var(--ly-pos, 50% 50%);
+  transition: scale 1200ms var(--m-out-ease, cubic-bezier(.16, 1, .3, 1)); }
+.hero--diptych > .wrap { position: relative; z-index: 1; height: 100%; }
+.hero--diptych > .wrap { container-type: inline-size; --hb-dip-cap: 4.55cqi; }
+.hb-dip__labels { height: 100%; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start;
+  padding-top: var(--s-8); --ink: #ffffff; --muted: #ffffff; color: #fff; }
+.hb-dip__label { grid-column: 1 / span 6; display: grid; justify-items: start; gap: var(--s-5); }
+.hb-dip__label + .hb-dip__label { grid-column: 8 / span 5; }
+:root .hero.hero--diptych h1, .hb-dip__title { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight, 400); font-size: min(var(--hb-h1-diptych), var(--hb-dip-cap));
+  line-height: 1.04; letter-spacing: var(--display-tracking); width: auto; max-width: 9.6em; color: inherit; text-wrap: balance; }
+@media (min-width: 1280px), (max-width: 639px) {
+  :root .hero.hero--diptych h1, .hb-dip__title { font-size: max(calc(var(--t-h2) + 4px), min(var(--hb-h1-diptych), var(--hb-dip-cap))); }
+}
+.hb-dip__go { position: static; display: inline-flex; align-items: center; margin: 0; height: var(--btn-h-sm); padding: 0 var(--s-4); border-radius: 999px; background: #fff; color: #16202a;
+  font-size: var(--t-small); font-weight: 500; transition: background-color var(--dur) var(--ease); }
+.hb-dip__go:hover { background: color-mix(in oklab, #fff 86%, #16202a); }
+.hb-dip__go:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.hero--diptych:has(.hb-dip__label:nth-child(1) .hb-dip__go:hover) > .hb-dip__pic:nth-of-type(1) > img,
+.hero--diptych:has(.hb-dip__label:nth-child(2) .hb-dip__go:hover) > .hb-dip__pic:nth-of-type(2) > img { scale: 1.025; }
+@media (prefers-reduced-motion: reduce) { .hero--diptych > .hb-dip__pic > img { transition: none; scale: none !important; } }
+@media (max-width: 767px) {
+  .hero--diptych > .hb-dip__pic { position: absolute; width: 100%; aspect-ratio: auto; left: 0; right: 0; }
+  .hero--diptych > .hb-dip__pic:nth-of-type(1) { bottom: auto; height: calc((100% - var(--nav)) * .55); }
+  .hero--diptych > .hb-dip__pic:nth-of-type(2) { top: calc(var(--nav) + (100% - var(--nav)) * .55); bottom: 0; }
+  .hero--diptych > .hb-dip__pic > img { object-position: var(--ly-pos-phone, var(--ly-pos, 50% 50%)); }
+  .hero--diptych > .wrap { --hb-dip-cap: 10.4cqi; }
+  .hb-dip__labels { grid-template-columns: 1fr; grid-template-rows: 55fr 45fr; padding-top: 0; }
+  .hb-dip__label, .hb-dip__label + .hb-dip__label { grid-column: 1; align-self: start; padding-top: var(--s-6); gap: var(--s-4); }
 }

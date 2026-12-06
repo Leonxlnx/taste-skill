@@ -437,6 +437,71 @@
    "aligns": [
     "left"
    ]
+  },
+  {
+   "id": "diptych",
+   "name": "Two pictures side by side, each a door",
+   "from": "Shops, restaurants, hotels and studios that open on two portrait photographs edge to edge like an open magazine spread, one close and one wide, each with a short title and a small button in the same corner and no headline over the whole",
+   "demo": "hero-diptych.html",
+   "job": "The screen under the bar is two photographs of two sides of the business (rooms and dining, women and men, the kitchen and the workshop), 720 x 828 each at 1440 with no gap, one close and one wide. Each is a door: a short title (the left one is the h1, 54px on two lines) and one small white pill at its top, on lines of the page grid. The titles together say what is offered.",
+   "types": {
+    "place": 3,
+    "product": 2,
+    "service": 1,
+    "software": 0,
+    "gaming": 0
+   },
+   "needs": [
+    "photo"
+   ],
+   "avoid": [],
+   "h1": {
+    "token": "--hb-h1-diptych",
+    "size": [
+     54,
+     32
+    ],
+    "leading": 1.04,
+    "lines": [
+     2,
+     2
+    ],
+    "maxChars": 40
+   },
+   "grid": {
+    "pictures": "two halves edge to edge under the bar, 720 x 828 each at 1440, no gap and no container (the kit edge photos: .colour-half > .edge-photo); each cropped (object-position) so its title stands on a dark, calm part",
+    "titles": "the left picture's title is the h1, the right one a p at the same size, both at most 9.6em wide (two lines), 64px under the bar on lines of the page grid: x 80 (the container line) and x 841 (column 8), in one 12-column grid inside .wrap",
+    "actions": "one small white pill (36px) under each title, 24px down; nothing else in the hero",
+    "below": "from 767 down the pictures stack inside the screen, 55% and 45% of the height under the bar, each title at its top; at 768 to 1023 they stay side by side as two tall halves"
+   },
+   "at1440": {
+    "hero": "900px tall: two pictures of 720 x 828 at x 0 and x 720, y 72.",
+    "h1": "60px on 2 lines (54 x the pairing's 1.12, kept 4px over the h2). Box 576 x 125px at x 80, y 136.",
+    "second": "the right title the same size at x 841, y 136.",
+    "actions": "a 36px white pill under each title at y 285."
+   },
+   "at390": {
+    "hero": "844px tall: the first picture 390 x 433 under the bar, the second 390 x 355 from y 489 to the fold.",
+    "h1": "36px on 2 lines. Box 342 x 75px at x 24, y 88.",
+    "actions": "a 44px white pill at y 179; the second title at y 521, its pill at y 612."
+   },
+   "moment": "the dealt entrance only (fade: the pictures and titles come up together); on hover of a pill its picture grows 2.5% over 1200ms (ease-out), none under reduced motion",
+   "moments": [],
+   "grounds": [],
+   "effects": [],
+   "mistakes": [
+    "two pictures alike in scale or subject: one close, one wide, of two different sides of the business",
+    "a title over a bright or busy part of the picture (a lamp, a window): choose the crop, at every width, so the title stands on a dark, plain part (no scrim)",
+    "no word anywhere that names the kind of business: the two titles must say it",
+    "a third button or a lead paragraph: each picture carries one title and one pill",
+    "the right title on the half's own margin (x 800): it goes on a line of the page grid, column 8, and the page's other splits start there too"
+   ],
+   "scales": [
+    "quiet"
+   ],
+   "aligns": [
+    "left"
+   ]
   }
  ]
 }
