@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-menu-offer-tasting-courses-photo-rows</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-menu-offer-tasting-courses-photo-rows: the evening in order. The heading and the price line, then one row
+   per course: the words on columns 1 to 5, a photograph of the plate on 7 to 12 (the words stay on the left line, so
+   every row reads from it). Each photograph is drawn open and drifts slower than the page; the words rise as
+   they arrive. Rows part by air. On a phone each course is its words, then its photograph. */
+[data-pattern="sec-menu-offer-tasting-courses-photo-rows"] {
+  & .head { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: var(--s-5) var(--s-7); margin-bottom: var(--head-gap); }
+  & .head .act { display: flex; align-items: center; gap: var(--s-5); flex-wrap: wrap; }
+  & .head .act p { font: var(--display-weight) 24px/1.2 var(--font-display); }
+  & .courses { display: grid; gap: var(--s-8); }
+  & .course { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: center; }
+  & .course figure { grid-column: 7 / -1; grid-row: 1; margin: 0; aspect-ratio: 3 / 2; border-radius: var(--r-md); }
+  & .course figure img { width: 100%; height: calc(100% + 96px); object-fit: cover; }
+  & .course .txt { grid-column: 1 / span 5; grid-row: 1; display: grid; gap: var(--s-4); }
+  & .txt h3 { font: var(--display-weight) clamp(28px, 1.2vw + 20px, 40px)/1.12 var(--font-display); letter-spacing: var(--display-tracking); }
+  & .txt p { font-size: var(--t-lead); max-width: 34ch; }
+  & .txt .wine { color: var(--muted); font-size: var(--t-body); }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-menu-offer-tasting-courses-photo-rows"] {
+    & .courses { gap: var(--s-8); }
+    & .course { grid-template-columns: 1fr; gap: var(--s-5); }
+    & .course :is(figure, .txt) { grid-column: 1 / -1; grid-row: auto; }
+  }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-menu-offer-tasting-courses-photo-rows"] .head .act .btn { width: 100%; }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-menu-offer-tasting-courses-photo-rows" class="brand-place ground-base">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">Four courses tonight</h2>
+      <div class="act" data-reveal="up"><p>NOK 895, wine NOK 550</p><a class="btn btn--primary" href="#table">Book a table</a></div>
+    </div>
+    <ol class="courses" data-list>
+      <li class="course">
+        <div class="txt" data-reveal="up"><h3>Smoked trout and rye</h3><p>From the smokehouse by the quay, with pickled onion and rye crumbs.</p><p class="wine">With a dry white from the Mosel</p></div>
+        <figure data-scroll="parallax" data-reveal="clip"><img src="../photos/img/m61664191-1200.webp" alt="Two small plates and a glass of white wine on a wooden table" loading="lazy"></figure>
+      </li>
+      <li class="course">
+        <div class="txt" data-reveal="up"><h3>Tagliatelle and chanterelles</h3><p>Pasta rolled in the morning, mushrooms picked above the hotel.</p><p class="wine">With a light red, served cool</p></div>
+        <figure data-scroll="parallax" data-reveal="clip"><img src="../photos/img/m62125591-1200.webp" alt="A bowl of tagliatelle on a wooden table" loading="lazy"></figure>
+      </li>
+      <li class="course">
+        <div class="txt" data-reveal="up"><h3>Cod, brown butter and kale</h3><p>Line-caught that morning, kale from the garden behind the kitchen.</p><p class="wine">With a white from the Jura</p></div>
+        <figure data-scroll="parallax" data-reveal="clip"><img src="../photos/img/m61661577-1200.webp" alt="A plate of fish and greens at a candlelit table" loading="lazy"></figure>
+      </li>
+      <li class="course">
+        <div class="txt" data-reveal="up"><h3>Blue cheese, fig and walnut</h3><p>From the dairy in the next valley, with figs baked in honey.</p><p class="wine">With a glass of cider from Hardanger</p></div>
+        <figure data-scroll="parallax" data-reveal="clip"><img src="../photos/img/m61666260-1200.webp" alt="Blue cheese, figs and walnuts on a dark board" loading="lazy"></figure>
+      </li>
+    </ol>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

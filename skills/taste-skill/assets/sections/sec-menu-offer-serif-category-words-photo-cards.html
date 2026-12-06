@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-menu-offer-serif-category-words-photo-cards</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-menu-offer-serif-category-words-photo-cards: the categories are the control. Under the heading the menu's names in
+   the display face at a large size in one row: the chosen one in full ink with a small dot under it, the others grey;
+   they are radio buttons, so a click, a tap or the arrow keys switch (CSS :has, no script). Under them three square
+   photograph cards of that menu's dishes: the photograph, the dish's name, its price and what is in it. A new menu's
+   cards rise into place one after another. On a phone the words stay in one row and the cards slide sideways. */
+[data-pattern="sec-menu-offer-serif-category-words-photo-cards"] {
+  & h2 { margin-bottom: var(--s-7); }
+  & .cats { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-7); border: 0; margin: 0 0 var(--s-7); padding: 0; }
+  & .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  & .cat { position: relative; cursor: pointer; padding-bottom: 14px; font: var(--display-weight) clamp(32px, 2.2vw + 22px, 56px)/1.1 var(--font-display); letter-spacing: var(--display-tracking);
+    color: color-mix(in oklab, var(--ink) 52%, var(--bg)); transition: color var(--m-state) var(--m-ease); }
+  & .cat::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--ink); scale: 0; transition: scale 300ms var(--m-out-ease); }
+  & .cat:hover { color: color-mix(in oklab, var(--ink) 75%, var(--bg)); }
+  & .cat:has(:checked) { color: var(--ink); }
+  & .cat:has(:checked)::after { scale: 1; }
+  & .cat input { appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border: 0; background: transparent; cursor: pointer; }
+  & .cat input:focus-visible { outline: 2px solid var(--action); outline-offset: 4px; }
+  & .panel { display: none; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+  &:has(#scw-breakfast:checked) .panel[data-cat="breakfast"],
+  &:has(#scw-lunch:checked) .panel[data-cat="lunch"],
+  &:has(#scw-dinner:checked) .panel[data-cat="dinner"] { display: grid; }
+  & .dish { display: grid; gap: var(--s-4); align-content: start; }
+  & .dish figure { margin: 0; aspect-ratio: 1; border-radius: var(--r-md); }
+  & .dish img { width: 100%; height: 100%; object-fit: cover; }
+  & .txt { display: grid; grid-template-columns: 1fr auto; gap: var(--s-1) var(--s-4); }
+  & .txt h3 { font-size: 20px; }
+  & .txt .pr { font-variant-numeric: tabular-nums; font-size: 18px; }
+  & .txt p { grid-column: 1 / -1; color: var(--muted); }
+}
+@keyframes scw-rise { from { opacity: 0; translate: 0 24px; } }
+@media (prefers-reduced-motion: no-preference) {
+  html.m-live [data-pattern="sec-menu-offer-serif-category-words-photo-cards"] .panel .dish { animation: scw-rise 700ms var(--m-out-ease) both; }
+  html.m-live [data-pattern="sec-menu-offer-serif-category-words-photo-cards"] .panel .dish:nth-child(2) { animation-delay: 80ms; }
+  html.m-live [data-pattern="sec-menu-offer-serif-category-words-photo-cards"] .panel .dish:nth-child(3) { animation-delay: 160ms; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-menu-offer-serif-category-words-photo-cards"] {
+    & .cats { gap: var(--s-4); flex-wrap: nowrap; }
+    & .cat { font-size: clamp(22px, 7.4vw, 30px); min-height: 48px; display: inline-flex; align-items: flex-end; }
+    & .panel { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--gut) * -1); padding-inline: var(--gut); scroll-padding-inline: var(--gut); scrollbar-width: none; gap: 12px; }
+    & .dish { scroll-snap-align: start; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-menu-offer-serif-category-words-photo-cards" class="brand-place ground-base">
+  <div class="wrap">
+    <h2 data-reveal="lines">From the kitchen</h2>
+    <fieldset class="cats" data-reveal="stagger">
+      <legend class="vh">Choose a menu</legend>
+        <label class="cat"><input type="radio" name="scw-cat" id="scw-breakfast" checked>Breakfast</label>
+        <label class="cat"><input type="radio" name="scw-cat" id="scw-lunch">Lunch</label>
+        <label class="cat"><input type="radio" name="scw-cat" id="scw-dinner">Dinner</label>
+    </fieldset>
+    <div class="panels" data-list data-reveal="up">
+      <ul class="panel" data-cat="breakfast" aria-label="Breakfast">
+          <li class="dish"><figure class="m-zoom"><img src="../photos/img/m61857324-1200.webp" alt="French toast with berries and coffee on a wooden table" loading="lazy"></figure><div class="txt"><h3>French toast</h3><span class="pr">NOK 145</span><p>Brioche, berries, cultured cream</p></div></li>
+          <li class="dish"><figure class="m-zoom"><img src="../photos/img/m61717467-1200.webp" alt="A breakfast of cheese, fruit and coffee laid out on paper" loading="lazy"></figure><div class="txt"><h3>The farm plate</h3><span class="pr">NOK 165</span><p>Cheese, eggs, fruit, our bread</p></div></li>
+          <li class="dish"><figure class="m-zoom"><img src="../photos/img/m61665671-1200.webp" alt="Plates of toast and greens on a white table" loading="lazy"></figure><div class="txt"><h3>Toast and greens</h3><span class="pr">NOK 125</span><p>Sourdough, soft egg, herbs</p></div></li>
+      </ul>
+      <ul class="panel" data-cat="lunch" aria-label="Lunch">
+          <li class="dish"><figure class="m-zoom"><img src="../photos/img/m62125591-1200.webp" alt="A bowl of pasta on a wooden table" loading="lazy"></figure><div class="txt"><h3>Fjord pasta</h3><span class="pr">NOK 215</span><p>Mussels, cream, dill</p></div></li>
+          <li class="dish"><figure class="m-zoom"><img src="../photos/img/m61664191-1200.webp" alt="Two small plates and a glass of white wine" loading="lazy"></figure><div class="txt"><h3>Small plates</h3><span class="pr">NOK 185</span><p>Three from the kitchen, daily</p></div></li>
+          <li class="dish"><figure class="m-zoom"><img src="../photos/img/m61666260-1200.webp" alt="Blue cheese, figs and walnuts on a dark board" loading="lazy"></figure><div class="txt"><h3>Cheese board</h3><span class="pr">NOK 175</span><p>Blue cheese, figs, walnuts</p></div></li>
+      </ul>
+      <ul class="panel" data-cat="dinner" aria-label="Dinner">
+          <li class="dish"><figure class="m-zoom"><img src="../photos/img/m61661577-1200.webp" alt="A plate of fish and greens at a candlelit table" loading="lazy"></figure><div class="txt"><h3>Cod and greens</h3><span class="pr">NOK 325</span><p>Brown butter, kale, potato</p></div></li>
+          <li class="dish"><figure class="m-zoom"><img src="../photos/img/m61902966-1200.webp" alt="Small plates and a dark beer on a wooden table at night" loading="lazy"></figure><div class="txt"><h3>Plates to share</h3><span class="pr">NOK 295</span><p>Four, with a dark beer</p></div></li>
+          <li class="dish"><figure class="m-zoom"><img src="../photos/img/m61668133-1200.webp" alt="Plates of bistro food beside a glass" loading="lazy"></figure><div class="txt"><h3>Bistro supper</h3><span class="pr">NOK 345</span><p>Steak, pickles, fries</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

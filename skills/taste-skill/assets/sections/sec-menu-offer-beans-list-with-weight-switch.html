@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-menu-offer-beans-list-with-weight-switch</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-menu-offer-beans-list-with-weight-switch: one control, every price. The heading on the left, a two-way switch for
+   the bag size on the right line (radio buttons drawn as one pill whose filled half slides to the choice). Under them
+   the list: each row the bean and its origin, the taste notes and the price for the chosen size, rows apart by space;
+   a row takes a quiet fill under the pointer. The swap is CSS :has, so it works without script; the new prices rise in. */
+[data-pattern="sec-menu-offer-beans-list-with-weight-switch"] {
+  & .head { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: var(--s-5); margin-bottom: var(--head-gap); }
+  & .switch { position: relative; display: grid; grid-template-columns: 1fr 1fr; border: 0; margin: 0; padding: 4px; border-radius: 999px; background: var(--surface); min-width: 240px; }
+  & .switch::before { content: ""; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px; background: var(--ink); transition: translate 400ms var(--m-out-ease); }
+  &:has(#bws-1k:checked) .switch::before { translate: 100% 0; }
+  & .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  & .opt { position: relative; z-index: 1; display: grid; place-items: center; height: 44px; padding: 0 var(--s-5); font-weight: 500; cursor: pointer; transition: color var(--m-state) var(--m-ease); }
+  & .opt:has(:checked) { color: var(--bg); }
+  & .opt input { appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border: 0; border-radius: 999px; background: transparent; cursor: pointer; }
+  & .opt input:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+  & .list { display: grid; gap: var(--s-2); }
+  & .list li { display: grid; grid-template-columns: 4fr 5fr 2fr; gap: var(--gutter); align-items: baseline; padding: 20px 24px; margin-inline: -24px; border-radius: var(--r-md); transition: background-color var(--m-out) var(--m-ease); }
+  & .list li:hover { background: var(--surface); }
+  & .nm h3 { font-family: var(--font-text); font-weight: 500; letter-spacing: 0; font-size: 19px; }
+  & .nm p, & .notes { color: var(--muted); }
+  & .pr { text-align: right; font: var(--display-weight) 24px/1.2 var(--font-display); font-variant-numeric: tabular-nums; }
+  & .p1k { display: none; }
+  &:has(#bws-1k:checked) .p1k { display: inline; }
+  &:has(#bws-1k:checked) .p250 { display: none; }
+  & .note { margin-top: var(--s-6); color: var(--muted); }
+}
+@keyframes bws-in { from { opacity: 0; translate: 0 8px; } }
+@media (prefers-reduced-motion: no-preference) {
+  html.m-live [data-pattern="sec-menu-offer-beans-list-with-weight-switch"] .pr span { display: inline-block; animation: bws-in 450ms var(--m-out-ease) both; }
+  html.m-live [data-pattern="sec-menu-offer-beans-list-with-weight-switch"] .pr span:is(.p1k, .p250) { animation-name: bws-in; }
+}
+@media (max-width: 1279px) {
+  [data-pattern="sec-menu-offer-beans-list-with-weight-switch"] .list li { margin-inline: 0; padding-inline: 0; }
+  [data-pattern="sec-menu-offer-beans-list-with-weight-switch"] .list li:hover { background: none; }
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-menu-offer-beans-list-with-weight-switch"] {
+    & .list li { grid-template-columns: 1fr auto; gap: var(--s-1) var(--s-4); padding-block: 16px; }
+    & .notes { grid-column: 1 / -1; grid-row: 2; }
+    & .pr { grid-column: 2; grid-row: 1; font-size: 20px; }
+  }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-menu-offer-beans-list-with-weight-switch"] .switch { width: 100%; }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-menu-offer-beans-list-with-weight-switch" class="brand-product ground-base">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">Beans by the bag</h2>
+      <fieldset class="switch" data-reveal="up">
+        <legend class="vh">Bag size</legend>
+        <label class="opt"><input type="radio" name="bws-size" id="bws-250" checked>250 g</label>
+        <label class="opt"><input type="radio" name="bws-size" id="bws-1k">1 kg</label>
+      </fieldset>
+    </div>
+    <ul class="list" data-list data-reveal="stagger">
+        <li><div class="nm"><h3>Halde house</h3><p>Brazil and Ethiopia</p></div><p class="notes">Chocolate, red apple, for milk drinks</p><p class="pr"><span class="p250">NOK 135</span><span class="p1k">NOK 420</span></p></li>
+        <li><div class="nm"><h3>Yirgacheffe Konga</h3><p>Ethiopia, washed</p></div><p class="notes">Jasmine, lemon, black tea</p><p class="pr"><span class="p250">NOK 165</span><span class="p1k">NOK 560</span></p></li>
+        <li><div class="nm"><h3>La Esperanza</h3><p>Colombia, honey</p></div><p class="notes">Cherry, cane sugar, round</p><p class="pr"><span class="p250">NOK 155</span><span class="p1k">NOK 520</span></p></li>
+        <li><div class="nm"><h3>Kiambu AA</h3><p>Kenya, washed</p></div><p class="notes">Blackcurrant, grapefruit, juicy</p><p class="pr"><span class="p250">NOK 175</span><span class="p1k">NOK 590</span></p></li>
+        <li><div class="nm"><h3>Santa Rosa decaf</h3><p>Peru, sugarcane process</p></div><p class="notes">Cocoa, almond, soft</p><p class="pr"><span class="p250">NOK 145</span><span class="p1k">NOK 480</span></p></li>
+        <li><div class="nm"><h3>Espresso no. 4</h3><p>Guatemala and Burundi</p></div><p class="notes">Caramel, plum, for espresso</p><p class="pr"><span class="p250">NOK 140</span><span class="p1k">NOK 450</span></p></li>
+    </ul>
+    <p class="note" data-reveal="up">Roasted on Tuesdays and Fridays, posted the same day. Whole beans, or ground for your brewer.</p>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

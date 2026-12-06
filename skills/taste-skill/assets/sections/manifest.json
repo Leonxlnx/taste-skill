@@ -1320,5 +1320,127 @@
    "hover:line"
   ],
   "summary": "Two places as two tall photographs side by side, each drawn open and drifting in its frame, with the area, street, hours and a directions link under it."
+ },
+ {
+  "id": "sec-menu-offer-printed-one-ink-menu",
+  "file": "assets/sections/sec-menu-offer-printed-one-ink-menu.html",
+  "kinds": [
+   "place",
+   "product"
+  ],
+  "form": "menu-offer",
+  "needs": {
+   "list": "a menu of 10 to 20 items in 2 to 4 groups, with prices",
+   "headline": true
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger",
+   "reveal:up",
+   "hover:line"
+  ],
+  "summary": "A menu set like a printed card in one ink on a paper ground: three columns of items, each name with a line of what is in it and a plain number for the price, no cards, lines or pictures."
+ },
+ {
+  "id": "sec-menu-offer-serif-category-words-photo-cards",
+  "file": "assets/sections/sec-menu-offer-serif-category-words-photo-cards.html",
+  "kinds": [
+   "place",
+   "product"
+  ],
+  "form": "menu-offer",
+  "needs": {
+   "photos": 9,
+   "list": "2 to 4 menus of 3 dishes each, with prices",
+   "headline": true,
+   "demoPhotos": [
+    "assets/photos/img/m61857324-1200.webp",
+    "assets/photos/img/m61717467-1200.webp",
+    "assets/photos/img/m61665671-1200.webp",
+    "assets/photos/img/m62125591-1200.webp",
+    "assets/photos/img/m61664191-1200.webp",
+    "assets/photos/img/m61666260-1200.webp",
+    "assets/photos/img/m61661577-1200.webp",
+    "assets/photos/img/m61902966-1200.webp",
+    "assets/photos/img/m61668133-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger",
+   "state:swap",
+   "hover:zoom",
+   "hover:shift"
+  ],
+  "summary": "A menu chosen by its category words: Breakfast, Lunch and Dinner set large in the display face in one row, the chosen one in full ink with a dot, and under it three photograph cards of its dishes with prices."
+ },
+ {
+  "id": "sec-menu-offer-price-list-dotted-leaders",
+  "file": "assets/sections/sec-menu-offer-price-list-dotted-leaders.html",
+  "kinds": [
+   "place",
+   "service"
+  ],
+  "form": "menu-offer",
+  "needs": {
+   "list": "a price list of 6 to 12 services in 2 or 3 groups",
+   "headline": true,
+   "action": 1
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "hover:press"
+  ],
+  "summary": "A price list read across: two groups of services side by side, each name joined to its price by a dotted leader that draws in as the rows arrive, the booking button under them."
+ },
+ {
+  "id": "sec-menu-offer-tasting-courses-photo-rows",
+  "file": "assets/sections/sec-menu-offer-tasting-courses-photo-rows.html",
+  "kinds": [
+   "place"
+  ],
+  "form": "menu-offer",
+  "needs": {
+   "photos": 4,
+   "list": "a set menu of 3 to 5 courses, each with a photograph",
+   "headline": true,
+   "action": 1,
+   "demoPhotos": [
+    "assets/photos/img/m61664191-1200.webp",
+    "assets/photos/img/m62125591-1200.webp",
+    "assets/photos/img/m61661577-1200.webp",
+    "assets/photos/img/m61666260-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:clip",
+   "scroll:parallax",
+   "hover:press"
+  ],
+  "summary": "A set menu told course by course: one row per course, its name, what is in it and the wine beside a photograph of the plate, each photograph drawn open and drifting, the price and the booking button at the end."
+ },
+ {
+  "id": "sec-menu-offer-beans-list-with-weight-switch",
+  "file": "assets/sections/sec-menu-offer-beans-list-with-weight-switch.html",
+  "kinds": [
+   "product",
+   "place"
+  ],
+  "form": "menu-offer",
+  "needs": {
+   "list": "4 to 10 products sold by weight or size, with two prices each",
+   "headline": true
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger",
+   "state:swap",
+   "hover:press"
+  ],
+  "summary": "A price list of goods sold by weight: a two-way switch for the bag size beside the heading changes every price in the list at once, each row the name, origin, taste and price, rows parted by air and a quiet fill under the pointer."
  }
 ]

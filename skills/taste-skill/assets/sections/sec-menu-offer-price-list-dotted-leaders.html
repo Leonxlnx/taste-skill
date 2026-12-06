@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-menu-offer-price-list-dotted-leaders</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-menu-offer-price-list-dotted-leaders: a price list read across. The heading and one line, then two groups on the
+   section's own ground, on columns 1 to 5 and 7 to 12; each row the service's name, a dotted leader and the price (the
+   leader carries the eye from name to price, so it is the one line here), what it is on the line under. The button and
+   the currency, said once, under both. As the rows arrive their leaders draw in from the left. */
+[data-pattern="sec-menu-offer-price-list-dotted-leaders"] {
+  & .head { display: grid; gap: var(--s-5); margin-bottom: var(--head-gap); }
+  & .head p { color: var(--muted); font-size: var(--t-lead); max-width: 40ch; }
+
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-8) var(--gutter); }
+  & .col:nth-child(1) { grid-column: 1 / span 5; }
+  & .col:nth-child(2) { grid-column: 7 / -1; }
+  & .col h3 { font: var(--display-weight) clamp(26px, .8vw + 20px, 32px)/1.15 var(--font-display); letter-spacing: var(--display-tracking); margin-bottom: var(--s-6); }
+  & ul { display: grid; gap: var(--s-5); }
+  & li { display: grid; grid-template-columns: auto minmax(24px, 1fr) auto; align-items: baseline; gap: 2px var(--s-3); }
+  & .nm { font-weight: 500; font-size: 18px; }
+  & li i { align-self: end; margin-bottom: .35em; height: 0; border-bottom: 2px dotted color-mix(in oklab, var(--ink) 35%, transparent); transform-origin: left; transition: scale 900ms var(--m-out-ease); }
+  & .pr { font-variant-numeric: tabular-nums; font-size: 18px; min-width: 5ch; text-align: right; }
+  & .dc { grid-column: 1 / -1; color: var(--muted); }
+  & .foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-5); margin-top: var(--s-8); }
+  & .foot p { color: var(--muted); }
+}
+html.m-live [data-pattern="sec-menu-offer-price-list-dotted-leaders"] .cols.m-rv:not(.is-in) li i { scale: 0 1; }
+html.m-live [data-pattern="sec-menu-offer-price-list-dotted-leaders"] .cols.m-rv li i { transition-delay: 300ms; }
+@media (max-width: 1023px) {
+  [data-pattern="sec-menu-offer-price-list-dotted-leaders"] .cols { grid-template-columns: 1fr; }
+  [data-pattern="sec-menu-offer-price-list-dotted-leaders"] .col:nth-child(n) { grid-column: 1 / -1; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-menu-offer-price-list-dotted-leaders"] {
+    & .foot .btn { width: 100%; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-menu-offer-price-list-dotted-leaders" class="brand-place ground-surface">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">Sauna and treatments</h2>
+      <p data-reveal="up">The sauna stands on the jetty; treatments are in the old boathouse, booked a day ahead.</p>
+    </div>
+    <div class="board">
+      <div class="cols" data-list data-reveal="stagger">
+        <div class="col"><h3>Sauna</h3><ul>
+            <li><span class="nm">Private hour</span><i aria-hidden="true"></i><span class="pr">450</span><span class="dc">up to six, robes and towels</span></li>
+            <li><span class="nm">Evening for two</span><i aria-hidden="true"></i><span class="pr">700</span><span class="dc">90 minutes, tea after</span></li>
+            <li><span class="nm">Morning swim and sauna</span><i aria-hidden="true"></i><span class="pr">250</span><span class="dc">7:00 to 8:30, weekends</span></li>
+          </ul></div>
+        <div class="col"><h3>Treatments</h3><ul>
+            <li><span class="nm">Massage</span><i aria-hidden="true"></i><span class="pr">1,100</span><span class="dc">50 minutes, warm oil</span></li>
+            <li><span class="nm">Back and neck</span><i aria-hidden="true"></i><span class="pr">750</span><span class="dc">30 minutes</span></li>
+            <li><span class="nm">Facial</span><i aria-hidden="true"></i><span class="pr">900</span><span class="dc">45 minutes, plant oils</span></li>
+            <li><span class="nm">Foot ritual</span><i aria-hidden="true"></i><span class="pr">600</span><span class="dc">30 minutes, after the walk</span></li>
+          </ul></div>
+      </div>
+      <div class="foot" data-reveal="up"><a class="btn btn--primary" href="#book-spa">Book a treatment</a><p>Prices in kroner, per person unless said.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
