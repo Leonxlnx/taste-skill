@@ -13,8 +13,10 @@
 <link rel="stylesheet" href="../ui/cards.css">
 <link rel="stylesheet" href="layout.css">
 <link rel="stylesheet" href="../motion/motion.css">
-<!-- the hero's entrance (motion.js): armed before the first paint, released after 700ms if motion.js is late -->
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<!-- the hero's entrance (motion.js: the headline rises by line, then the lead, the buttons, the note, the window):
+     armed before the first paint. The fonts' stylesheet holds the page's scripts until it arrives, so the 700ms
+     fallback counts from DOMContentLoaded (after motion.js has run), and only a motion.js that failed waits for it. -->
+<script>document.documentElement.classList.add('m-enter');addEventListener('DOMContentLoaded',()=>setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700),{once:true})</script>
 <link rel="stylesheet" href="demo.css">
 <style>
 :root {
