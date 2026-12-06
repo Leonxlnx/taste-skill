@@ -563,6 +563,50 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
   fs.rmSync(shop, { recursive: true, force: true });
   ok(`the big moment stands in the middle (never right after the hero of a longer page, never the close, never a row its scene's notes exclude: the relay stays off #work), its row takes no pattern or move, no big kit section beside a scene; several-shop sections only for several shops (${two} of 30 with two); an own-form close takes no close-cta pattern`);
 }
+// deal-2 item 3: the nav, the footer and the close are decks (assets/parts/manifest.json, every parts-<builder>.json beside it,
+// the kit's close-cta sections), dealt evenly from the plan's seed and away from the folder's last ones; an order is no
+// longer always close-type, a booking no longer always close-form; the PLAN prints each with its demo
+{
+  const { partsDeck, partFits, dealPart } = await import(pathToFileURL(path.join(root, 'scripts/lib/parts.mjs')).href);
+  const tmp = fs.mkdtempSync(path.join(temp, 'parts-'));
+  fs.mkdirSync(path.join(tmp, 'assets/parts'), { recursive: true }); fs.mkdirSync(path.join(tmp, 'assets/sections'), { recursive: true });
+  const P = (id, part, extra = {}) => ({ id, part, file: 'assets/parts/' + id + '.html', kinds: ['software'], summary: 'A test part.', ...extra });
+  fs.writeFileSync(path.join(tmp, 'assets/parts/manifest.json'), JSON.stringify({ fields: {}, parts: [P('nav-test-bar', 'nav')] }));
+  fs.writeFileSync(path.join(tmp, 'assets/parts/parts-s9.json'), JSON.stringify({ parts: [P('nav-test-bar', 'footer'), P('nav-test-rail', 'nav', { kinds: ['studio'] }), P('footer-test-no-kinds', 'footer', { kinds: [] }), P('close-test-wide', 'close', { needs: { photos: 3 } })] }));
+  fs.writeFileSync(path.join(tmp, 'assets/sections/manifest.json'), JSON.stringify([{ id: 'sec-close-cta-test', file: 'assets/sections/sec-close-cta-test.html', kinds: ['software'], form: 'close-cta', needs: { photos: 1 }, motion: [], summary: 'A test close.' }]));
+  const d = partsDeck(tmp);
+  assert.deepEqual(d.map((e) => e.part + ':' + e.id), ['nav:nav-test-bar', 'nav:nav-test-rail', 'close:close-test-wide', 'close:sec-close-cta-test'], 'the deck: ' + JSON.stringify(d.map((e) => e.part + ':' + e.id)));
+  assert.deepEqual(d.skipped, ['footer-test-no-kinds (parts-s9.json)']);
+  assert.equal(d.find((e) => e.id === 'nav-test-rail').kinds[0], 'service', 'studio is the service kind');
+  assert.equal(d.find((e) => e.id === 'sec-close-cta-test').match, '[data-pattern="sec-close-cta-test"]');
+  const page = { kind: 'software', temper: 'quiet', pictures: 1 };
+  assert.ok(!partFits(d.find((e) => e.id === 'close-test-wide'), page) && partFits(d.find((e) => e.id === 'sec-close-cta-test'), page), 'a close that needs three photographs fits a page with one');
+  fs.rmSync(tmp, { recursive: true, force: true });
+  // evenly, away from the last ones: every nav of the software deck dealt, never the same twice running
+  const navs = partsDeck().filter((e) => e.part === 'nav' && partFits(e, page));
+  const counts = {}; let recent = [], twice = 0;
+  for (let i = 0; i < 300; i++) { const e = dealPart(navs, { rand: rng('nav-' + i), recent }); counts[e.id] = (counts[e.id] || 0) + 1; if (recent[recent.length - 1] === e.id) twice++; recent = [...recent, e.id].slice(-8); }
+  assert.equal(Object.keys(counts).length, navs.length, 'a nav of the deck never dealt: ' + JSON.stringify(counts));
+  assert.equal(twice, 0, 'the same nav twice in a row');
+  // the plan: an order page and a place booking over six seeds each
+  const pd = fs.mkdtempSync(path.join(temp, 'frame-'));
+  const plan = (seed, ...extra) => { const r = spawnSync(process.execPath, [path.join(root, 'scripts/start.mjs'), 'plan', '--seed', seed, '--no-recent', '--no-record', '--redeal', ...extra], { cwd: pd, encoding: 'utf8', windowsHide: true, timeout: 60000 }); assert.equal(r.status, 0, r.stderr); return { out: r.stdout, p: JSON.parse(fs.readFileSync(path.join(pd, '.taste-skill/plan.json'), 'utf8')) }; };
+  const orders = new Set(), bookings = new Set();
+  for (let i = 0; i < 6; i++) {
+    const o = plan('order-' + i, '--page', 'product', '--trade', 'consumer-product', '--has', 'photo', '--action', 'order');
+    orders.add(o.p.close);
+    for (const key of ['nav', 'footer', 'close']) assert.match(o.out, new RegExp('^  ' + key + ' +' + o.p[key] + '[: ].*· demo <skill>/assets/', 'm'), 'the PLAN prints no demo for the ' + key + ' ' + o.p[key]);
+    const b = plan('book-' + i, '--page', 'place', '--trade', 'cafe', '--has', 'photo', '--action', 'booking', '--booking', 'table');
+    bookings.add(b.p.compositions.form + '/' + b.p.close);
+  }
+  assert.ok(orders.size >= 2 && !(orders.size === 1 && orders.has('close-type')), 'an order page is always dealt ' + [...orders]);
+  assert.ok([...bookings].some((x) => !x.startsWith('close-form')), 'a booking is always dealt close-form: ' + [...bookings]);
+  const again = plan('order-0', '--page', 'product', '--trade', 'consumer-product', '--has', 'photo', '--action', 'order');
+  const first = plan('order-0', '--page', 'product', '--trade', 'consumer-product', '--has', 'photo', '--action', 'order');
+  assert.deepEqual([again.p.nav, again.p.footer, again.p.close], [first.p.nav, first.p.footer, first.p.close], 'one seed dealt two frames');
+  fs.rmSync(pd, { recursive: true, force: true });
+  ok(`the nav, footer and close decks: fragments read, ${navs.length} navs dealt evenly (${Object.values(counts).join(', ')} of 300), never twice running; order closes ${[...orders].join(', ')}; booking forms ${[...bookings].join(', ')}; the PLAN prints each demo; one seed, one frame`);
+}
 // one more section keeps the deal (r11 Pebble: re-running the plan with one more section dealt everything again); another
 // input still deals a new one
 {

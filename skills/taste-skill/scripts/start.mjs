@@ -70,6 +70,7 @@
 import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import fs from 'node:fs';
 import { dealRhythm } from './page-rhythm.mjs';
+import { partsDeck, partFits, dealPart } from './lib/parts.mjs';
 import { mascotRequest } from './heading-copy.mjs';
 import { suppliedStreet } from './place-address.mjs';
 import path from 'node:path';
@@ -557,14 +558,13 @@ function describe(t, withLink) {
 // ---------------------------------------------------------------- the layout deal (sections.md section 2)
 // In testing every page of one kind had the same parts in the same order: one place hero, one close (a big
 // button across the .wrap), the same visit split. So the parts a template fixes are dealt here with the
-// palette and the pairing, each away from the last pages' (h.layout keeps the last ids per part).
+// palette and the pairing, each away from the last pages' (h.layout keeps the last ids per part). The nav, the footer
+// and the close are decks (assets/parts/manifest.json, its parts-*.json fragments and the kit's close-cta sections;
+// lib/parts.mjs): every entry that fits the page, evenly, so a new part is dealt the moment its entry lands.
+// A plan draws them from its seed (layoutRand), so 400 seeded plans give the same 400 frames again.
+let layoutRand = Math.random;
+const PART_DECK = partsDeck();
 const LISTS = {
-  nav: { software: 'nav-mega|nav-cards|nav-centre', gaming: 'nav-mega|nav-centre|nav-cards', tech: 'nav-cards|nav-split|nav-mega',
-    product: 'nav-cards|nav-split|nav-mega', service: 'nav-mega|nav-split|nav-centre', place: 'nav-split|nav-cards|nav-centre' },
-  footer: { software: 'footer-dark|footer-statement|footer-columns', gaming: 'footer-dark|footer-statement', tech: 'footer-columns|footer-dark',
-    product: 'footer-columns|footer-dark', service: 'footer-visit|footer-dark|footer-columns', place: 'footer-visit|footer-columns' },
-  close: { software: 'close-type|close-word|close-split', gaming: 'close-word|close-type|close-split', tech: 'close-photo|close-type|close-word|close-split',
-    product: 'close-photo|close-type|close-word|close-split', service: 'close-type|close-photo|close-split|close-word', place: 'close-photo|close-split|close-word|close-type' },
   buttons: { software: 'solid|pill|tonal|arrow', gaming: 'solid|pill|block', tech: 'arrow|solid|block|pill', product: 'arrow|solid|block|pill',
     service: 'solid|tonal|block|arrow', place: 'block|solid|arrow' },
   mark: { place: 'dots|arc|ring|petal|leaf|stack', '*': 'wordmark|initial|arc|ring|stack|dots' },
@@ -721,10 +721,10 @@ function groundsFor(pattern, n) {
     if (n > 1) bySection[n - 1] = 'ground-inverse';
   } else if (pattern === 'islands') {
     if (n > 1) bySection[Math.max(1, Math.floor(n / 3))] = 'ground-inverse';
-    if (n > 2) bySection[Math.min(n - 1, Math.ceil(n * 2 / 3))] = Math.random() < 0.5 ? 'ground-brand' : 'ground-surface';
+    if (n > 2) bySection[Math.min(n - 1, Math.ceil(n * 2 / 3))] = layoutRand() < 0.5 ? 'ground-brand' : 'ground-surface';
   } else if (n > 1) {
-    bySection[middle] = Math.random() < 0.5 ? 'ground-surface' : 'ground-inverse';
-    if (n >= 5 && Math.random() < 0.5) bySection[n - 1] = 'ground-brand';
+    bySection[middle] = layoutRand() < 0.5 ? 'ground-surface' : 'ground-inverse';
+    if (n >= 5 && layoutRand() < 0.5) bySection[n - 1] = 'ground-brand';
   }
   return { pattern, bySection };
 }
@@ -760,34 +760,40 @@ function dealLayout(h) {
     const all = line.split('|'), opts = all.filter(o => !not.includes(o)), list = opts.length ? opts : all;
     const recent = (L[key] || []).slice(-avoidLast);
     const fresh = list.filter(o => !recent.includes(o)), pool = fresh.length ? fresh : list;
-    const v = pool[Math.floor(Math.random() * pool.length)];
+    const v = pool[Math.floor(layoutRand() * pool.length)];
     L[key] = [...(L[key] || []), v].slice(-8);
     return v;
   };
   const k = page;
-  const closeDeck = lib('closes.json');
   const materials = String(opt('has', ['place','service'].includes(k) ? 'photo' : '')).split(',');
   const amount = materials.find(v => /^pictures:\d+$/.test(v));
   const pictures = amount ? Number(amount.split(':')[1]) : materials.some(v => ['photo','setting','archive'].includes(v)) ? 1 : 0;
   const carry = opt('carry');
-  const acceptsClose = entry => entry.kinds.includes(k) && entry.tempers.includes(temper) &&
-    entry.needs.every(need => need === 'form' ? ['order','booking','contact'].includes(action) || !action :
-      pictures >= Number(need.split(':')[1]) && (carry === undefined || String(carry).split(',').includes('photos')));
-  const get = key => {
-    const options = LISTS[key][k] || LISTS[key]['*'];
-    return key === 'close' ? options.split('|').filter(id => closeDeck.some(entry => entry.id === id && acceptsClose(entry))).join('|') : options;
-  };
+  // Name the supplied street explicitly when the brief uses a local address format.
+  const namedStreet = opt('street');
+  const hasStreet = !!suppliedStreet(briefWords) || typeof namedStreet === 'string' && briefWords.toLowerCase().includes(namedStreet.toLowerCase()) &&
+    (/\p{L}/u.test(namedStreet) && /\d/.test(namedStreet) || /^(?:rue|via|calle|rua|avenida|quai|chemin|piazza)\s+\S/i.test(namedStreet));
+  const partPage = { kind: k, temper, pictures, carry: carry === undefined ? undefined : new Set(String(carry).split(',').map(x => x.trim())), action, logo: materials.includes('logo'), street: hasStreet };
+  const deckOf = part => PART_DECK.filter(e => e.part === part && !e.composition && partFits(e, partPage));
+  const acceptsClose = id => { const e = PART_DECK.find(x => x.id === id); return !!e && partFits(e, partPage); };
+  const get = key => LISTS[key][k] || LISTS[key]['*'];
   const out = {};
-  for (const key of ['nav', 'footer', 'close', 'buttons', 'mark']) out[key] = pick(`${k}:${key}`, key === 'buttons' && expressive ? EXPRESSIVE_BUTTONS : get(key), key === 'close' ? 2 : 1);
+  // the nav, the footer and the close: one entry of the deck that fits the page, evenly, away from this folder's last ones
+  for (const key of ['nav', 'footer', 'close']) {
+    const e = dealPart(deckOf(key), { rand: layoutRand, recent: L[`${k}:${key}`] || [] });
+    out[key] = e ? e.id : key === 'close' ? 'close-type' : null;
+    L[`${k}:${key}`] = [...(L[`${k}:${key}`] || []), out[key]].slice(-8);
+  }
+  for (const key of ['buttons', 'mark']) out[key] = pick(`${k}:${key}`, key === 'buttons' && expressive ? EXPRESSIVE_BUTTONS : get(key), 1);
   if (expressive) out.grounds = groundsFor(pick(k + ':grounds', get('grounds'), 2), sections);
   else {
     const eligible = sections >= 8 || !!opt('story');
-    const roll = Math.random() * (eligible ? 100 : 85);
+    const roll = layoutRand() * (eligible ? 100 : 85);
     const pattern = sections === 1 || roll < 45 ? 'one' : roll < 85 ? 'band' : 'chapters';
     const bySection = Array(sections).fill('page');
     if (pattern === 'band') {
-      const at = 1 + Math.floor(Math.random() * (sections - 1));
-      bySection[at] = Math.random() < .27 ? 'ground-brand' : 'ground-surface';
+      const at = 1 + Math.floor(layoutRand() * (sections - 1));
+      bySection[at] = layoutRand() < .27 ? 'ground-brand' : 'ground-surface';
     } else if (pattern === 'chapters') {
       bySection.fill('ground-surface', Math.floor(sections / 2));
     }
@@ -797,9 +803,9 @@ function dealLayout(h) {
     // none; with none left the sections keep to the page ground (r10 Harborline: a footer type asked for a third ground)
     const kinds = new Set(bySection), fg = FOOTER_GROUND[out.footer];
     if (fg && !kinds.has(fg) && kinds.size >= 2) {
-      const alt = get('footer').split('|').filter(f => !FOOTER_GROUND[f] || kinds.has(FOOTER_GROUND[f]));
+      const alt = deckOf('footer').filter(e => !FOOTER_GROUND[e.id] || kinds.has(FOOTER_GROUND[e.id]));
       if (alt.length) {
-        out.footer = alt[Math.floor(Math.random() * alt.length)];
+        out.footer = dealPart(alt, { rand: layoutRand, recent: L[`${k}:footer`].slice(0, -1) }).id;
         L[`${k}:footer`][L[`${k}:footer`].length - 1] = out.footer;
       } else out.grounds = { pattern: 'one', bySection: Array(sections).fill('page') };
     }
@@ -811,10 +817,6 @@ function dealLayout(h) {
   out.compositions = {};
   const lines = [], used = [];
   const dealt = v => { if (ONCE_A_PAGE.includes(v)) used.push(v); return v; };
-  // Name the supplied street explicitly when the brief uses a local address format.
-  const namedStreet = opt('street');
-  const hasStreet = !!suppliedStreet(briefWords) || typeof namedStreet === 'string' && briefWords.toLowerCase().includes(namedStreet.toLowerCase()) &&
-    (/\p{L}/u.test(namedStreet) && /\d/.test(namedStreet) || /^(?:rue|via|calle|rua|avenida|quai|chemin|piazza)\s+\S/i.test(namedStreet));
   for (const sec of KIND_COMPS[k] || []) {
     if (sec === 'form' && LINK_ACTIONS.includes(action)) continue;
     const edgeOptions = ['place', 'product', 'service'].includes(k) && ['showcase', 'feature'].includes(sec);
@@ -825,9 +827,9 @@ function dealLayout(h) {
       out.compositions.feature = [a, b];
       lines.push(`${COMP_WHAT.feature}: ${a}, then ${b} (no composition twice in a row)`);
     } else {
-      const booking = action === 'booking' && k === 'place' && !!bookingSubject;
-      const options = sec === 'form' && booking ? 'close-form' : pool.split('|').filter(id =>
-        id !== 'close-form' || acceptsClose(closeDeck.find(entry => entry.id === id))).join('|');
+      // (the booking form of a place is dealt among the form's compositions like any other: close-form is one of them, no
+      // longer every booking's; 2.5.4 deal-2)
+      const options = pool.split('|').filter(id => id !== 'close-form' || acceptsClose(id)).join('|');
       const v = dealt(pick(`${k}:${sec}`, options, 2, used));
       out.compositions[sec] = v;
       // a form dealt as close-form is the page's close: no other close row beside it (2.5.3: close-photo and
@@ -1011,6 +1013,7 @@ if (cmd === 'deal') {
   if (rhythm.families.includes(null)) throw new Error('Each section row needs | family <layout-family>.');
   if (rhythm.families.some((f,i,a) => f === 'split' && a[i-1] === f && a[i-2] === f)) throw new Error('Three consecutive splits. Choose another family for one subject.');
   const artPalette = expressive && (assets.has('art') || page === 'gaming');
+  if (!keep) layoutRand = rng(seed + ':layout');
   const { palette, type, layout } = keep ? keptFrame(keep) : dealFrame(frameHistory, artPalette);
   // a kept deal over a section file of another length: the kept grounds, the close's ground kept last
   if (keep && layout.grounds?.bySection?.length !== sections) {
@@ -1116,7 +1119,8 @@ if (cmd === 'deal') {
   const closeMoment = motion.picks.find(p => p.fits.length === 1 && p.fits[0] === 'closing');
   const closeTaken = ownFormClose ? 'the final form section' : sceneClose ? motion.scene : closeMoment?.id;
   const order = action === 'order';
-  let close = keep ? keep.close ?? null : closeTaken ? null : order ? 'close-type' : layout.close;
+  // the close is the deck's for every page, an order's too (2.5.4 deal-2: an order always took close-type)
+  let close = keep ? keep.close ?? null : closeTaken ? null : layout.close;
   // the close row of the section plan (its last row) and the dealt close agree: one close, one recipe. A close row that
   // shows a subject takes a close with a picture slot (close-split: the panel with the h2, the facts and the button,
   // beside it), one that shows nothing a close without one (close-type). (r9 Fika: an order page was dealt close-type
@@ -1124,9 +1128,13 @@ if (cmd === 'deal') {
   const closeRow = shows && close && close !== 'close-form' ? shows.length - 1 : -1;
   const closeShows = closeRow >= 0 && !/^nothing\.?$/i.test(shows[closeRow]);
   let closeWhy = '';
-  if (!keep && closeRow >= 0) {
-    if (closeShows && ['close-type', 'close-word'].includes(close)) { closeWhy = `${close} has no picture and the close row shows ${shows[closeRow]}`; close = 'close-split'; }
-    else if (!closeShows && ['close-split', 'close-photo'].includes(close)) { closeWhy = `${close} needs a picture and the close row shows nothing`; close = 'close-type'; }
+  // a close with a picture slot: the starter's split and photo closes and any deck entry that needs photographs
+  const pictured = id => ['close-split', 'close-photo'].includes(id) || Number(PART_DECK.find(e => e.id === id)?.needs?.pictures ?? PART_DECK.find(e => e.id === id)?.needs?.photos) > 0;
+  if (!keep && closeRow >= 0 && close !== 'close-form') {
+    const fitsHere = e => e.part === 'close' && !e.composition && e.kinds.includes(page) && (!e.tempers || e.tempers.includes(temper));
+    const swapTo = want => dealPart(PART_DECK.filter(e => fitsHere(e) && pictured(e.id) === want && (want || !Object.keys(e.needs || {}).length)), { rand: rng(seed + ':close-row'), recent: frameHistory.layout?.[page + ':close'] || [] });
+    if (closeShows && !pictured(close)) { closeWhy = `${close} has no picture and the close row shows ${shows[closeRow]}`; close = swapTo(true)?.id || 'close-split'; }
+    else if (!closeShows && pictured(close)) { closeWhy = `${close} needs a picture and the close row shows nothing`; close = swapTo(false)?.id || 'close-type'; }
   }
   const comps = layout.compositions;
   if (!keep && (closeTaken || order) && comps.form === 'close-form') {
@@ -1162,7 +1170,7 @@ if (cmd === 'deal') {
       layout.grounds = { ...layout.grounds, pattern: expressive ? layout.grounds.pattern : 'band', bySection: by };
       const own = FOOTER_GROUND[layout.footer];
       if (!expressive && own && own !== 'ground-inverse') {
-        const alt = (LISTS.footer[page] || '').split('|').filter(f => !FOOTER_GROUND[f] || FOOTER_GROUND[f] === 'ground-inverse');
+        const alt = PART_DECK.filter(e => e.part === 'footer' && e.kinds.includes(page) && (!FOOTER_GROUND[e.id] || FOOTER_GROUND[e.id] === 'ground-inverse')).map(e => e.id);
         if (alt.length) {
           layout.footer = alt[Math.floor(rng(seed + ':scene-footer')() * alt.length)];
           const fh = frameHistory.layout?.[page + ':footer'];
@@ -1359,15 +1367,20 @@ if (cmd === 'deal') {
   const told = briefWords + ' ' + (shows || []).join(' ');
   const setupStep = trade === 'devtool' || assets.has('command') || /\b(?:install|set ?up|setup|npm|pip|brew|cli|sdk|api keys?|quickstart|self-host\w*|docker)\b/i.test(told);
   const consumerApp = !setupStep && (action === 'link' || /\b(?:iphone|android|app store|google play|ios app|mobile app|download the app|habit app)\b/i.test(told));
-  line('nav', plan.nav + ': link directly. A panel groups several real destinations.' + (page === 'software' ? ' Put supplied sign-in, docs, status or store routes here and in the footer.' +
+  // a part of the deck: its demo, and for a new part its markup and its own <style data-part> to copy (assets/parts)
+  const partDemo = id => { const e = PART_DECK.find(x => x.id === id); if (!e) return '';
+    return e.kit ? ' · demo ' + ref + '/' + e.file + ': copy the finished kit section as the last section of main, data-pattern="' + e.id + '" on it'
+      : e.starter ? ' · demo ' + ref + '/' + e.file + (e.template ? ' (template data-part="' + e.template + '")' : '') + (e.recipe ? ', recipe ' + e.recipe : '')
+      : ' · demo ' + ref + '/' + e.file + ': copy its markup and its <style data-part>, data-part="' + e.id + '" stays on it (' + (e.summary || '').replace(/\.$/, '') + ')'; };
+  line('nav', plan.nav + partDemo(plan.nav) + ': link directly. A panel groups several real destinations.' + (page === 'software' ? ' Put supplied sign-in, docs, status or store routes here and in the footer.' +
     (setupStep ? ' Without them, link the setup section as Quickstart in both.'
       : consumerApp ? ' Without them, the route is the download or store link (a reserved address with data-needs while it is missing), never a Quickstart.'
       : ' Without them, link the sections the page has; a Quickstart only for a setup step.') : ''));
-  line('close', closeTaken ? 'none: ' + closeTaken + ' is the close. Keep only the footer links row.' : close + (close === 'close-form' ? ' (the full form in the last section of main, starter.html close-form template)' : ': ' + CLOSE_RECIPE[close] + ', in the last section of main (use only if the final section has no form or booking panel)' + (closeRow >= 0 ? '; section ' + (closeRow + 1) + ' is this close' : '') + (closeWhy ? ' (dealt for the close row: ' + closeWhy + ')' : '')));
+  line('close', closeTaken ? 'none: ' + closeTaken + ' is the close. Keep only the footer links row.' : close + (close === 'close-form' ? ' (the full form in the last section of main, starter.html close-form template)' : ': ' + (CLOSE_RECIPE[close] || (PART_DECK.find(e => e.id === close)?.summary || '').replace(/\.$/, '')) + partDemo(close) + ', in the last section of main (use only if the final section has no form or booking panel)' + (closeRow >= 0 ? '; section ' + (closeRow + 1) + ' is this close' : '') + (closeWhy ? ' (dealt for the close row: ' + closeWhy + ')' : '')));
   // the class the checks read (footer--visit, --dark, --statement; footer-columns is the plain footer) (r8: not said)
   // footer-statement is the lit ground of the close, never a second statement in the footer: the closing section carries
   // footer--statement, the <footer> stays plain (r11 Tempo: the statement was built on both)
-  line('footer', plan.footer + (plan.footer === 'footer-statement' ? ' (the closing section, the last of main, carries class="footer--statement": the lit slab with the close\'s line and button; the <footer class="footer"> after it holds the links on its own ground, with no statement of its own)' : plan.footer === 'footer-columns' ? ' (<footer class="footer">)' : ' (<footer class="footer ' + plan.footer.replace('footer-', 'footer--') + '">)') + (footerWordmark ? ' with data-wordmark="large"' : '') + ': group supplied product parts, page sections, company routes and legal links by task. Set the name, links and supplied legal line in a row for sparse destinations. A column heading needs at least three links.' + (plan.footer === 'footer-statement' ? ' One statement a page: the close.' : ' Put a statement or gradient ground on the closing section, leaving the links on their own ground.'));
+  line('footer', plan.footer + partDemo(plan.footer) + (plan.footer === 'footer-statement' ? ' (the closing section, the last of main, carries class="footer--statement": the lit slab with the close\'s line and button; the <footer class="footer"> after it holds the links on its own ground, with no statement of its own)' : plan.footer === 'footer-columns' ? ' (<footer class="footer">)' : PART_DECK.find(e => e.id === plan.footer)?.starter ? ' (<footer class="footer ' + plan.footer.replace('footer-', 'footer--') + '">)' : '') + (footerWordmark ? ' with data-wordmark="large"' : '') + ': group supplied product parts, page sections, company routes and legal links by task. Set the name, links and supplied legal line in a row for sparse destinations. A column heading needs at least three links.' + (plan.footer === 'footer-statement' ? ' One statement a page: the close.' : ' Put a statement or gradient ground on the closing section, leaving the links on their own ground.'));
   line('buttons', 'data-buttons="' + plan.buttons + '" on <html>' + (expressive ? ' (an expressive family, expressive.css; name its source, else take solid)' : '') + (plan.buttons === 'arrow' ? ' (keep the main button text-only)' : '') + ' · mark data-mark="' + plan.mark + '" (or the client\'s logo)');
   line('grounds', groundLine(plan.grounds, plan.footer) + (plan.grounds?.lit ? ' Use data-ground="' + plan.grounds.lit + '" on <html>.' : ''));
   line('density', 'data-density="' + plan.density + '" on <html>');

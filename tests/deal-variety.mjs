@@ -226,7 +226,9 @@ for (const kind of kindsToRun) {
     if (p.hero === 'film') assert(assets.includes('film'));
     if (['product', 'tech'].includes(kind) && !assets.includes('photo') && !assets.includes('art')) assert.notEqual(p.hero, 'product');
     assert.equal(p.heroBook, kind === 'place' && action === 'booking' && !!booking);
-    if (p.heroBook) assert.equal(p.close, 'close-form');
+    // a booking is no longer always close-form (2.5.4 deal-2): its form is dealt among the form compositions, and the close
+    // is close-form exactly when the form is
+    if (p.heroBook) { assert(p.compositions.form, kind + '/' + i + ': a booking page with no form composition'); assert.equal(p.close === 'close-form', p.compositions.form === 'close-form', kind + '/' + i + ': close ' + p.close + ' beside the form ' + p.compositions.form); }
     if (action === 'trial' || action === 'visit') {
       assert.notEqual(p.close, 'close-form');
       assert(!('form' in p.compositions));
