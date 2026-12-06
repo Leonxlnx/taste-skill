@@ -850,9 +850,9 @@ if (browser && want('ui-scenes-fit')) {
 // same figure in a plain section still FAILs
 if (browser && want('scene-edges')) {
   const pageOf = (scene) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ostra</title><link rel="stylesheet" href="assets/system.css">
-<style>.f { margin: 0; width: 90vw; height: 320px; background: #8a8478; } .plain .f { margin-left: calc((100% - 100vw) / 2); } .stage { min-height: 100vh; }</style></head><body><main>
+<style>.f { margin: 0; width: 90vw; height: 320px; background: #8a8478; } .plain .f { margin-left: calc((100% - 100vw) / 2); } .scene-stage { min-height: 100vh; }</style></head><body><main>
 <section class="section section--hero"><div class="wrap"><h1>Linen sheets from one mill</h1><p>Woven, cut and sewn in one place.</p></div></section>
-${scene ? '<section class="sc" id="linen" data-big-scene="sheets-tip-in-and-away"><div class="stage"><h2 class="wrap">One cloth for every piece</h2><article><figure class="f"></figure></article></div></section>'
+${scene ? '<section class="sc" id="linen" data-big-scene="sheets-tip-in-and-away"><div class="scene-stage"><h2 class="wrap">One cloth for every piece</h2><article><figure class="f"></figure></article></div></section>'
     : '<section class="section plain" id="linen"><div class="wrap"><h2>One cloth for every piece</h2><article><figure class="f"></figure></article></div></section>'}
 <section class="section" id="sizes"><div class="wrap"><h2>Four sizes</h2><p>Single, double, king and super king.</p></div></section></main></body></html>`;
   const bleed = async (name, html) => {
