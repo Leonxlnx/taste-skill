@@ -112,6 +112,14 @@ export function auditSection(id, html) {
     const own = sceneStage(f, html.replace(`data-big-scene="${scene}"`, 'data-big-scene="my-own-scene"'));
     assert.ok(own.every((x) => x.sev === 'FAIL'), scene + ': a scene id the kit does not ship lost its FAILs');
   }
+  // fix-20: a big kit section (manifest big: true) is the page's held stage as the kit ships it, as a kit scene is; a
+  // pattern that does not hold its stage keeps its FAILs
+  {
+    const html = (id) => `<main><section class="section" id="night" data-pattern="${id}" data-align="centre"><div class="wrap"><h2>One night</h2></div></section></main>`;
+    const f = [{ check: 'no-visual', sev: 'FAIL', sel: 'section#night', msg: 'type only' }, { check: 'section-height', sev: 'FAIL', sel: 'section#night', msg: 'held' }, { check: 'links', sev: 'FAIL', sel: 'section#night', msg: 'a dead link' }];
+    assert.deepEqual(sceneStage(f, html('sec-pinned-giant-word-sequence')).map((x) => x.sev), ['WARN', 'WARN', 'FAIL'], 'the giant word sequence is no held stage to scene-stage');
+    assert.deepEqual(sceneStage(f, html('sec-sticky-notched-media-beside-text-steps')).map((x) => x.sev), ['FAIL', 'FAIL', 'FAIL'], 'a pattern that holds no stage lost its FAILs');
+  }
   ok('the dealt scene\'s stage: no-visual, empty-band, empty-area, one-section, cramped and section-height are a WARN on a kit scene\'s section (the four r11 scenes), FAILs on a plain section, another check or a scene of the builder\'s own');
 }
 if (process.argv.includes('--no-browser')) { console.log('kit-sections: browser checks skipped (--no-browser)'); process.exit(0); }

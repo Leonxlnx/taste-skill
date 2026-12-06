@@ -22,7 +22,9 @@
   & .head { display: grid; justify-items: center; text-align: center; gap: var(--s-5); margin-inline: auto; margin-bottom: var(--head-gap); }
   & .head p { color: var(--muted); font-size: var(--t-lead); max-width: 26ch; }
   & .verbs { display: grid; }
-  & [data-step] { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: var(--s-7); padding-block: 24px; }
+  & [data-step] { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter, 24px); align-items: baseline; padding-block: 24px; }
+  & [data-step] > .w { grid-column: 1 / span 7; }
+  & [data-step] > p { grid-column: 8 / -1; }
   & .w { font-family: var(--font-display); font-weight: 900; font-stretch: 62%; font-size: clamp(64px, 11vw, 176px); line-height: .86; letter-spacing: -.01em; white-space: nowrap; }
   & [data-step] p { color: var(--muted); font-size: var(--t-lead); max-width: 26ch; }
   & [data-step] b { color: var(--accent); font-weight: 500; }
@@ -48,7 +50,8 @@
 @media (max-width: 639px) {
   [data-pattern="sec-pinned-giant-word-sequence"] {
     & .head { gap: var(--s-4); }
-    & [data-step] { grid-template-columns: 1fr; gap: 8px; }
+    & [data-step] { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    & [data-step] > :is(.w, p) { grid-column: 1; }
   }
 }
 </style>

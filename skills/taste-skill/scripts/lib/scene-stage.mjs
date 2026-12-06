@@ -11,6 +11,14 @@ import { fileURLToPath } from 'node:url';
 export const STAGE_CHECKS = new Set(['no-visual', 'empty-band', 'empty-area', 'one-section', 'cramped', 'section-height']);
 const SKILL = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const isKitScene = id => /^[a-z0-9-]+$/.test(id) && fs.existsSync(path.join(SKILL, 'assets', 'scenes', id, 'meta.json'));
+// the kit sections that hold their stage (assets/sections/manifest.json big: true): the page's big moment as the kit
+// ships it, a type-only stage among them (the giant word sequence), so the same checks are a WARN there (fix-20: the
+// expressive demo's night hours)
+let bigKit = null;
+const isBigKit = id => {
+  if (!bigKit) { try { const m = JSON.parse(fs.readFileSync(path.join(SKILL, 'assets', 'sections', 'manifest.json'), 'utf8')); bigKit = new Set((Array.isArray(m) ? m : m.sections || []).filter(x => x && x.big).map(x => x.id)); } catch { bigKit = new Set(); } }
+  return bigKit.has(id);
+};
 
 // the ids of the sections that hold a kit scene (the section itself, or one inside it), from the page source
 export function sceneSections(html) {
@@ -21,7 +29,9 @@ export function sceneSections(html) {
     const id = (m[1].match(/\sid\s*=\s*["']?([\w-]+)/i) || [])[1];
     const upto = i + 1 < opens.length ? opens[i + 1].index : src.length;
     const scene = (src.slice(m.index, upto).match(/\sdata-big-scene\s*=\s*["']?([\w-]+)/i) || [])[1];
+    const pattern = (m[1].match(/\sdata-pattern\s*=\s*["']?([\w-]+)/i) || [])[1];
     if (id && scene && isKitScene(scene)) out.push({ id, scene });
+    else if (id && pattern && isBigKit(pattern)) out.push({ id, scene: pattern });
   });
   return out;
 }

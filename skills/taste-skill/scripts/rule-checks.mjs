@@ -136,12 +136,14 @@ export function rulesLib() {
     const big = (r) => r.width >= S.width * 0.85 && r.height >= S.height * 0.85;
     const tw = document.createTreeWalker(s, NodeFilter.SHOW_TEXT), rg = document.createRange();
     for (let n = tw.nextNode(); n; n = tw.nextNode()) {
-      const p = n.parentElement; if (!/\S/.test(n.data) || p.closest('.sr-only, .visually-hidden, [hidden], script, style, template') || !shown(p)) continue;
+      const p = n.parentElement; if (!/\S/.test(n.data) || p.closest('.sr-only, .visually-hidden, [hidden], script, style, template, [data-crossing]') || !shown(p)) continue;
       rg.selectNodeContents(n);
       for (const q of rg.getClientRects()) if (q.width > 1 && q.height > 4) out.push({ el: p, r: q, text: true });
     }
     for (const e of s.querySelectorAll('*')) {
       if (e.closest('svg') && e.localName !== 'svg') continue;
+      // crossing art (expressive.css [data-crossing]) sits on the section's edge by design: never content padded inside it
+      if (e.closest('[data-crossing]')) continue;
       if (!shown(e)) continue;
       const r = clipped(e, e.getBoundingClientRect(), s); if (r.width <= 1 || r.height <= 1 || big(r)) continue;
       const cs = getComputedStyle(e);
