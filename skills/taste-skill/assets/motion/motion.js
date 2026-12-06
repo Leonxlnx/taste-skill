@@ -270,88 +270,10 @@ document.addEventListener('click', e => {
   sw.setAttribute('aria-checked', String(sw.getAttribute('aria-checked') !== 'true'));
 });
 
-/* Entrances use existing groups. Only an explicit loud entrance needs word masks. */
+/* The hero's media: the picture, window or stage an entrance treats as one part. */
 const ENTER_MEDIA = '[data-enter-media], .hero__bg, .hero__media, .hero__stage, .hero__art, .hero__window, .hero-visual, .ly-collage';
 const ease = () => getComputedStyle(html).getPropertyValue('--m-ease').trim() || 'cubic-bezier(.4, 0, .2, 1)';
 const time = name => parseFloat(getComputedStyle(html).getPropertyValue(name)) || 0;
-function maskWords(h1) {
-  // an h1 another script reworks (layout.js: a live word, letters, a picture in the line) rises whole
-  if (h1.matches('[data-ly-letters], [data-enter-whole]') || h1.querySelector('.ly-word, .ly-pic, .ly-mark, svg, img')) return null;
-  const own = document.createDocumentFragment();
-  own.append(...h1.childNodes);
-  const copy = own.cloneNode(true);
-  const words = [];
-  const walk = node => [...node.childNodes].forEach(n => {
-    if (n.nodeType === 1) return walk(n);
-    if (n.nodeType !== 3) return;
-    const frag = document.createDocumentFragment();
-    n.textContent.split(/(\s+)/).forEach(part => {
-      if (!part) return;
-      if (/^\s+$/.test(part)) { frag.append(part); return; }
-      const w = document.createElement('span'), i = document.createElement('span');
-      w.className = 'm-w'; i.className = 'm-w__in'; i.textContent = part;
-      w.append(i); frag.append(w); words.push(w);
-    });
-    n.replaceWith(frag);
-  });
-  walk(copy);
-  const label = h1.hasAttribute('aria-label');
-  if (!label) h1.setAttribute('aria-label', own.textContent.replace(/\s+/g, ' ').trim());
-  h1.append(copy);
-  h1.querySelectorAll('.m-w').forEach(w => w.setAttribute('aria-hidden', 'true'));
-  // words grouped into the lines the browser set them on
-  const lines = [];
-  let top = null;
-  words.forEach(w => { const t = w.getBoundingClientRect().top; if (top === null || Math.abs(t - top) > 3) { lines.push([]); top = t; } lines[lines.length - 1].push(w.firstChild); });
-  return { lines, restore() { h1.replaceChildren(own); if (!label) h1.removeAttribute('aria-label'); } };
-}
-
-function enter() {
-  const hero = document.querySelector('.hero[data-enter]');
-  if (!hero || hero.classList.contains('is-entered')) return;
-  hero.classList.add('is-entered');
-  if (!html.classList.contains('m-enter') || html.classList.contains('m-enter-done') || reduced() || shot()) return;
-  const variant = hero.dataset.enter;
-  const h1 = hero.querySelector('h1');
-  if (!h1) return;
-  if (variant === 'fade' || variant === 'rise') {
-    const media = hero.querySelector(ENTER_MEDIA);
-    // Animate the existing copy group, including its lead and actions. A flat custom layout
-    // can opt in by marking its copy container; otherwise it keeps its finished state.
-    const copy = h1.closest('[data-enter-copy]') ||
-      h1.closest('.hero-copy, .hero__copy, .hero__head, .hero__text, .hero__c') || h1.parentElement;
-    if (copy === hero || copy.contains(media)) return;
-    const rise = variant === 'rise';
-    const options = { id: 'kit-hero-entrance', duration: time(rise ? '--m-rise' : '--m-fade'), easing: ease() };
-    const fade = [{ opacity: 0 }, { opacity: 1 }];
-    copy.animate(rise ? [{ opacity: 0, translate: '0 10px' }, { opacity: 1, translate: '0 0' }] : fade, options);
-    if (media && !media.contains(copy)) media.animate(fade, options);
-    return;
-  }
-  if (html.dataset.temper !== 'loud' || !['set-type', 'line-blocks'].includes(variant)) return;
-  const masks = maskWords(h1);
-  if (!masks) return;
-  const animations = [];
-  for (const [i, words] of masks.lines.entries()) {
-    const options = { duration: 300, delay: Math.min(i, 3) * 20, easing: ease(), fill: 'backwards' };
-    if (variant === 'set-type') {
-      for (const word of words) animations.push(word.animate([{ translate: '0 100%' }, { translate: '0 0' }], options));
-    } else {
-      const first = words[0].parentElement.getBoundingClientRect();
-      const last = words.at(-1).parentElement.getBoundingClientRect();
-      const box = h1.getBoundingClientRect();
-      const block = document.createElement('span');
-      block.className = 'm-block';
-      block.setAttribute('aria-hidden', 'true');
-      Object.assign(block.style, { left: first.left-box.left+'px', top: first.top-box.top+'px', width: last.right-first.left+'px', height: first.height+'px' });
-      h1.append(block);
-      animations.push(block.animate([{ scale: '1 1' }, { scale: '0 1' }], { ...options, fill: 'both' }));
-    }
-  }
-  Promise.allSettled(animations.map(a => a.finished)).then(() => masks.restore());
-  // the floor of every entrance: the lead, the actions and the picture follow the headline
-  followHero(hero, h1, 300 + Math.min(masks.lines.length - 1, 3) * 20);
-}
 
 function reveals() {
   const block = document.querySelector('main section[data-reveal="fade"], main section [data-reveal="fade"]');
@@ -572,7 +494,7 @@ const live = () => html.classList.contains('m-live');
 const desk = matchMedia('(min-width: 1024px)');
 
 // words wrapped in masks, grouped by the line the browser set them on; restore() puts the heading back as it was
-function splitLines(el) {
+function splitLines(el, open = false) {
   if (el.querySelector('svg, img, .m-w')) return null;
   const own = document.createDocumentFragment();
   own.append(...el.childNodes);
@@ -596,11 +518,12 @@ function splitLines(el) {
   const label = el.hasAttribute('aria-label');
   if (!label) el.setAttribute('aria-label', own.textContent.replace(/\s+/g, ' ').trim());
   el.classList.add('m-split');
+  el.classList.toggle('m-split--open', open);
   el.append(copy);
   const lines = [];
   let top = null;
   words.forEach(w => { const t = w.getBoundingClientRect().top; if (top === null || Math.abs(t - top) > 3) { lines.push([]); top = t; } lines.at(-1).push(w.firstChild); });
-  return { lines, restore() { el.replaceChildren(own); el.classList.remove('m-split'); if (!label) el.removeAttribute('aria-label'); } };
+  return { lines, restore() { el.replaceChildren(own); el.classList.remove('m-split', 'm-split--open'); if (!label) el.removeAttribute('aria-label'); } };
 }
 // headline lines rise from their masks, one line after the other; resolves when the last has landed
 function riseLines(el, delay = 0) {
@@ -613,26 +536,121 @@ function riseLines(el, delay = 0) {
 }
 const rise = (el, delay) => el.animate([{ opacity: 0, translate: `0 ${TRAVEL}px` }, { opacity: 1, translate: '0 0' }], { duration: SHOW, delay, easing: OUT, fill: 'backwards' });
 
-/* the hero: <section class="hero" data-enter="stagger">. The headline rises by line, then the words after it in its
-   column (lead, actions, a note) one by one, then the picture ([data-enter-media] or the hero's media class) */
-function staggerHero(hero) {
-  const h1 = hero.querySelector('h1');
-  if (!h1) return;
-  const { end } = riseLines(h1, 60);
-  followHero(hero, h1, end);
-}
-/* after the headline, in every entrance that sets it (stagger, set-type, line-blocks): the words after it in its column
-   (lead, actions, a note) one by one, then the picture (r11 Moss: set-type moved the h1 alone, with no stagger) */
-function followHero(hero, h1, end) {
+/* ---------------------------------------------------------------- the hero entrance (references/motion.md)
+   <section class="hero" data-enter="...">, one of a dealt deck. Every one is over within a second, starts with the
+   picture (the largest thing on the screen never comes last) and takes every visible part of the hero along: a
+   booking bar, a form, a second column, a background layer.
+     still            nothing moves: the first frame is the finished hero
+     fade             every part fades in together, 500ms
+     rise             the picture fades; the headline and each block after it rise 16px, 60ms apart
+     settle           the type stands; the picture fades in as it settles from 1.06
+     aperture         the type stands; the picture opens from a window in its middle
+     words            the headline's words come one by one; the rest fades in under them
+     stagger          the headline's lines rise from masks, then the blocks after it
+     product-at-work  the window is there at once and its [data-enter-step] parts land one after another
+     set-type, line-blocks   the two loud ones */
+const HERO_TYPE_STANDS = ['settle', 'aperture'];
+const HERO_ENTRANCES = ['fade', 'rise', 'words', 'stagger', 'product-at-work', 'set-type', 'line-blocks', ...HERO_TYPE_STANDS];
+const FADE = [{ opacity: 0 }, { opacity: 1 }];
+const RISE = px => [{ opacity: 0, translate: `0 ${px}px` }, { opacity: 1, translate: '0 0' }];
+const heroAnim = (el, frames, o) => el.animate(frames, { easing: OUT, fill: 'backwards', ...o });
+const painted = el => {
+  const c = getComputedStyle(el);
+  return c.backgroundImage !== 'none' || c.boxShadow !== 'none' || c.backdropFilter && c.backdropFilter !== 'none' ||
+    !/rgba\(\d+, \d+, \d+, 0\)|transparent/.test(c.backgroundColor) || parseFloat(c.borderTopWidth) + parseFloat(c.borderBottomWidth) > 0;
+};
+// every visible part of the hero, in reading order: the blocks beside the h1 in its column, then what stands beside
+// that column on the way up to the hero (a booking bar, a form, a second column), the media, and the boxes (a card or
+// panel that holds the headline: it fades as one surface while its words move)
+function heroParts(hero, h1) {
+  const found = hero.querySelector(ENTER_MEDIA);
+  const media = found && !found.contains(h1) ? found : null;
+  const seen = el => !/^(script|style|template|link)$/.test(el.localName) && el.getBoundingClientRect().width > 0 && el.getBoundingClientRect().height > 0;
+  const blocks = [], boxes = [];
+  const take = el => {
+    if (el === media || !seen(el)) return;
+    if (media && el.contains(media)) { [...el.children].forEach(take); return; }
+    blocks.push(el);
+  };
   const col = h1.closest('[data-enter-copy]') || h1.parentElement;
-  const after = [...col.children].filter(c => c !== h1 && (h1.compareDocumentPosition(c) & Node.DOCUMENT_POSITION_FOLLOWING));
-  after.forEach((c, i) => rise(c, end + 120 + i * STAGGER));
-  const media = hero.querySelector(ENTER_MEDIA);
-  if (media && !media.contains(h1)) {
-    media.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700, delay: 200, easing: SOFT, fill: 'backwards' });
-    const pic = media.querySelector('img, video, picture, [data-ui]');
-    pic?.animate([{ scale: 1.08 }, { scale: 1 }], { duration: 1400, delay: 200, easing: OUT, fill: 'backwards' });
+  [...col.children].filter(c => c !== h1).forEach(take);
+  for (let node = col; node && node !== hero; node = node.parentElement) {
+    if (painted(node)) boxes.push(node);
+    if (node.parentElement) [...node.parentElement.children].filter(c => c !== node).forEach(take);
   }
+  blocks.sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+  const r = media?.getBoundingClientRect(), t = h1.getBoundingClientRect();
+  // the type stands on the picture: a full-bleed photograph under the headline
+  const under = !!r && r.left < t.right && r.right > t.left && r.top < t.bottom && r.bottom > t.top;
+  return { media, blocks, boxes, under, pic: media?.querySelector('img, video, picture, [data-ui]') || null };
+}
+// an h1 another script reworks (layout.js: a live word, letters, a picture in the line) moves whole
+const wholeH1 = h1 => h1.matches('[data-ly-letters], [data-enter-whole]') || !!h1.querySelector('.ly-word, .ly-pic, .ly-mark, svg, img');
+function enterHero(hero) {
+  const variant = hero.dataset.enter, h1 = hero.querySelector('h1');
+  if (!h1 || !HERO_ENTRANCES.includes(variant)) return;
+  if (['set-type', 'line-blocks'].includes(variant) && html.dataset.temper !== 'loud') return;
+  const P = heroParts(hero, h1);
+  const { media, pic, blocks } = P;
+  // the picture first, at 0ms: it fades in 500ms while it settles from 1.04 over 900ms
+  const picture = (from = 1.04) => {
+    if (!media) return;
+    heroAnim(media, FADE, { duration: 500, easing: SOFT });
+    (pic || media).animate([{ scale: from }, { scale: 1 }], { duration: 900, easing: OUT, fill: 'backwards' });
+  };
+  // the blocks after the headline, 60ms apart; the last one starts 380ms in at the latest, so all is over by a second
+  const follow = (start, px = TRAVEL) => blocks.forEach((b, i) => heroAnim(b, RISE(px), { duration: 600, delay: Math.min(start + i * 60, 380) }));
+  if (HERO_TYPE_STANDS.includes(variant)) {
+    if (!media) return;
+    if (variant === 'aperture' && !P.under) {
+      // from a window in its middle out past its edges (the end lies outside the box, so a shadow is not cut)
+      heroAnim(media, [{ clipPath: 'inset(16% 20% round 20px)' }, { clipPath: 'inset(-48px round 0px)' }], { duration: 900 });
+      (pic || media).animate([{ scale: 1.08 }, { scale: 1 }], { duration: 900, easing: OUT, fill: 'backwards' });
+    } else picture(1.06);
+    return;
+  }
+  P.boxes.forEach(b => heroAnim(b, FADE, { duration: 400, easing: SOFT }));
+  if (variant === 'fade') { [h1, ...blocks, media].forEach(el => el && heroAnim(el, FADE, { duration: 500, easing: SOFT })); return; }
+  if (variant === 'rise') { picture(1); heroAnim(h1, RISE(TRAVEL), { duration: 600 }); follow(60); return; }
+  if (variant === 'product-at-work') {
+    // the window stands at once; its marked parts (two to four) land one after another: the product is live
+    if (media) heroAnim(media, FADE, { duration: 400, easing: SOFT });
+    heroAnim(h1, RISE(TRAVEL), { duration: 600 });
+    follow(60);
+    const steps = [...hero.querySelectorAll('[data-enter-step]')].slice(0, 6);
+    steps.forEach((s, i) => heroAnim(s, RISE(8), { duration: 420, delay: 260 + i * Math.min(150, 480 / Math.max(1, steps.length - 1)) }));
+    return;
+  }
+  picture();
+  const split = wholeH1(h1) ? null : splitLines(h1, variant === 'words');
+  if (!split) { heroAnim(h1, RISE(TRAVEL), { duration: 600 }); follow(60); return; }
+  const anims = [];
+  let end = 0;
+  if (variant === 'words') {
+    // one word after the other, each fading up a third of its height; the whole headline is in within 450ms + 500ms
+    const all = split.lines.flat(), step = Math.min(45, 450 / Math.max(1, all.length - 1));
+    all.forEach((w, i) => anims.push(heroAnim(w, [{ opacity: 0, translate: '0 .35em' }, { opacity: 1, translate: '0 0' }], { duration: 500, delay: i * step })));
+    end = 160;
+  } else if (variant === 'line-blocks') {
+    for (const [i, words] of split.lines.entries()) {
+      const first = words[0].parentElement.getBoundingClientRect(), last = words.at(-1).parentElement.getBoundingClientRect(), box = h1.getBoundingClientRect();
+      const block = document.createElement('span');
+      block.className = 'm-block';
+      block.setAttribute('aria-hidden', 'true');
+      Object.assign(block.style, { left: first.left - box.left + 'px', top: first.top - box.top + 'px', width: last.right - first.left + 'px', height: first.height + 'px' });
+      h1.append(block);
+      anims.push(block.animate([{ scale: '1 1' }, { scale: '0 1' }], { duration: 300, delay: Math.min(i, 3) * 20, easing: ease(), fill: 'both' }));
+    }
+    end = 300 + Math.min(split.lines.length - 1, 3) * 20;
+  } else {
+    // stagger and set-type: the lines rise from their masks, 80ms apart, 700ms each (three lines are in by 860ms)
+    const loud = variant === 'set-type';
+    split.lines.forEach((words, i) => words.forEach(w => anims.push(w.animate([{ translate: '0 105%' }, { translate: '0 0' }],
+      { duration: loud ? 300 : 700, delay: Math.min(i, 3) * (loud ? 20 : 80), easing: loud ? ease() : OUT, fill: 'backwards' }))));
+    end = loud ? 300 + Math.min(split.lines.length - 1, 3) * 20 : Math.min(split.lines.length, 3) * 80 + 40;
+  }
+  Promise.allSettled(anims.map(a => a.finished)).then(() => split.restore());
+  follow(end);
 }
 
 /* reveals: data-reveal="lines" (a heading), "up" (one block), "stagger" (its children), "clip" or "scale" (a picture
@@ -690,7 +708,7 @@ function revealAll() {
   revealIO?.disconnect();
 }
 function reveals2() {
-  const els = [...document.querySelectorAll('[data-reveal]:not([data-reveal="fade"])')].filter(el => !el.__mRv && !el.closest('.hero[data-enter="stagger"]'));
+  const els = [...document.querySelectorAll('[data-reveal]:not([data-reveal="fade"])')].filter(el => !el.__mRv && !el.closest('.hero[data-enter]:not([data-enter="still"], [data-enter="off"], [data-enter=""])'));
   if (!els.length) return;
   if (!live() || !window.IntersectionObserver) { els.forEach(el => { el.__mRv = 1; el.classList.add('is-in'); }); return; }
   revealIO ||= new IntersectionObserver(entries => {
@@ -896,10 +914,13 @@ function pageMotion() {
   const on = !reduced() && !shot() && html.dataset.motion !== 'off';
   html.classList.toggle('m-live', on);
   html.classList.toggle('m-sdt', on && nativeScroll);
-  const hero = document.querySelector('.hero[data-enter="stagger"]');
+  const hero = document.querySelector('.hero[data-enter]');
   if (hero && !hero.classList.contains('is-entered')) {
     hero.classList.add('is-entered');
-    if (on && html.classList.contains('m-enter') && !html.classList.contains('m-enter-done')) staggerHero(hero);
+    // only while the starter's early mark still holds the hero: once it was released (a slow load) the hero stays
+    if (on && html.classList.contains('m-enter') && !html.classList.contains('m-enter-done')) {
+      try { enterHero(hero); } catch (e) { console.warn('motion.js: hero entrance', e); }
+    }
   }
   reveals2();
   scrollParts();
@@ -911,8 +932,7 @@ addEventListener('beforeprint', revealAll);
 export function init() {
   if (html.dataset.motion === 'off') { html.classList.add('m-enter-done'); return; }
   if (!html.hasAttribute('data-motion')) html.setAttribute('data-motion', '');
-  try { pageMotion(); } catch (e) { console.warn('motion.js: page motion', e); html.classList.remove('m-live'); revealAll(); }
-  try { enter(); } catch (e) { console.warn('motion.js: enter', e); document.querySelector('.hero[data-enter]')?.classList.add('is-entered'); }
+  try { pageMotion(); } catch (e) { console.warn('motion.js: page motion', e); html.classList.remove('m-live'); revealAll(); document.querySelector('.hero[data-enter]')?.classList.add('is-entered'); }
   try { nav(); } catch (e) { console.warn('motion.js: nav', e); }
   try { tabs(); } catch (e) { console.warn('motion.js: tabs', e); }
   contentMotion();

@@ -13,11 +13,6 @@
 
 @media screen and (prefers-reduced-motion: no-preference) {
   .m-reveal-wait:not(:focus-within, :target) { opacity: 0; }
-  /* The starter sets m-enter before paint and releases it after 700ms even if the module fails.
-     Hold only the opt-in groups so they cannot flash fully drawn before their first frame. */
-  html.m-enter:not(.m-enter-done, [data-motion="off"]) .hero:is([data-enter="fade"], [data-enter="rise"]):not(.is-entered, :focus-within)
-    :is([data-enter-copy], [data-enter-media], .hero-copy, .hero__copy, .hero__head, .hero__text, .hero__c,
-        .hero__bg, .hero__media, .hero__stage, .hero__art, .hero__window, .hero-visual, .ly-collage) { opacity: 0; }
 }
 
 .m-arrow { width: 12px; height: 12px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -166,9 +161,7 @@ html:not([data-motion="off"]) .field :is(input, select, textarea):focus, .m-inpu
 }
 [data-m-loop].is-m-off, [data-m-loop].is-m-paused, [data-m-loop].is-m-off *, [data-m-loop].is-m-paused * { animation-play-state: paused !important; }
 
-/* Word masks and covers belong to the two loud entrances only. */
-html[data-temper="loud"] .hero .m-w { display: inline-block; overflow: clip; vertical-align: bottom; }
-html[data-temper="loud"] .hero .m-w__in { display: inline-block; }
+/* The colour blocks of the loud line-blocks entrance. */
 .hero[data-enter="line-blocks"] h1 { position: relative; }
 .m-block { position: absolute; pointer-events: none; background: var(--m-block, var(--accent)); transform-origin: right; }
 
@@ -266,14 +259,27 @@ html:not([data-motion="off"]) .field__error[hidden] { opacity: 0; }
   --m-show: 800ms; --m-stagger: 75ms; --m-travel: 24px;
 }
 
-/* the hero stagger: held before its first frame by the starter's m-enter mark, released by motion.js */
+/* the hero entrance (data-enter, one of the dealt deck): held before its first frame by the starter's m-enter mark and
+   released by motion.js (.is-entered). An entrance that moves the whole hero holds every child of it, so no booking
+   bar, form or second column stands alone on an empty hero; settle and aperture hold the picture only (the type
+   stands); still and off hold nothing. */
 @media screen and (prefers-reduced-motion: no-preference) {
-  html.m-enter:not(.m-enter-done, [data-motion="off"]) .hero:is([data-enter="stagger"], html[data-temper="loud"] [data-enter="set-type"], html[data-temper="loud"] [data-enter="line-blocks"]):not(.is-entered)
-    :is(h1, h1 ~ *, [data-enter-media], .hero__bg, .hero__media, .hero__stage, .hero__art, .hero__window, .hero-visual) { opacity: 0; }
+  html.m-enter:not(.m-enter-done, [data-motion="off"]) .hero:is([data-enter="fade"], [data-enter="rise"], [data-enter="words"], [data-enter="stagger"], [data-enter="product-at-work"],
+    html[data-temper="loud"] [data-enter="set-type"], html[data-temper="loud"] [data-enter="line-blocks"]):not(.is-entered, :focus-within) > *,
+  html.m-enter:not(.m-enter-done, [data-motion="off"]) .hero:is([data-enter="settle"], [data-enter="aperture"]):not(.is-entered)
+    :is([data-enter-media], .hero__bg, .hero__media, .hero__stage, .hero__art, .hero__window, .hero-visual, .ly-collage) { opacity: 0; }
+  /* the script never came (a slow or failed load): the starter releases the mark and what was held fades in over
+     200ms instead of cutting in */
+  html.m-enter.m-enter-done:not([data-motion="off"]) .hero:is([data-enter="fade"], [data-enter="rise"], [data-enter="words"], [data-enter="stagger"], [data-enter="product-at-work"],
+    html[data-temper="loud"] [data-enter="set-type"], html[data-temper="loud"] [data-enter="line-blocks"]):not(.is-entered, :focus-within) > *,
+  html.m-enter.m-enter-done:not([data-motion="off"]) .hero:is([data-enter="settle"], [data-enter="aperture"]):not(.is-entered)
+    :is([data-enter-media], .hero__bg, .hero__media, .hero__stage, .hero__art, .hero__window, .hero-visual, .ly-collage) { animation: m-enter-late 200ms var(--m-soft-ease) both; }
 }
-/* headline lines rise out of a mask; the descenders keep their room */
+@keyframes m-enter-late { from { opacity: 0; } }
+/* headline lines rise out of a mask; the descenders keep their room. The words entrance splits without masks */
 .m-split .m-w { display: inline-block; overflow: clip; vertical-align: top; padding-block: .06em .14em; margin-block: -.06em -.14em; }
 .m-split .m-w__in { display: inline-block; }
+.m-split.m-split--open .m-w { overflow: visible; }
 
 /* reveals: data-reveal="lines | up | stagger | scale | clip | count" */
 html.m-live .m-rv:not(.is-in) { opacity: 0; }

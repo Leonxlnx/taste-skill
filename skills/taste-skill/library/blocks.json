@@ -1,13 +1,13 @@
 {
  "note": "The small building blocks the skill ships, one line each, for an own idea (idea-check.mjs, library.mjs blocks). Written by scripts/blocks-index.mjs from the files themselves; never edit by hand, run it again after a section, attribute, part or example is added.",
- "count": 313,
+ "count": 320,
  "types": {
   "section": 99,
   "recipe": 42,
   "scene": 40,
   "moment": 18,
   "part": 16,
-  "attribute": 28,
+  "attribute": 35,
   "own": 54,
   "tool": 16
  },
@@ -6436,23 +6436,199 @@
    ]
   },
   {
+   "id": "attr:data-enter=still",
+   "type": "attribute",
+   "does": "No entrance: the first frame is the finished hero.",
+   "keywords": [
+    "still",
+    "hero",
+    "entrance",
+    "frame",
+    "finished"
+   ],
+   "where": "data-enter=\"still\" on the .hero",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:data-enter=fade",
+   "type": "attribute",
+   "does": "Every part of the hero fades in together, 500ms.",
+   "keywords": [
+    "reveal",
+    "fade",
+    "hero",
+    "together"
+   ],
+   "where": "data-enter=\"fade\" on the .hero",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:data-enter=rise",
+   "type": "attribute",
+   "does": "The picture fades in at once.",
+   "keywords": [
+    "reveal",
+    "photo",
+    "rise",
+    "hero",
+    "picture",
+    "fade",
+    "headline",
+    "block",
+    "apart"
+   ],
+   "where": "data-enter=\"rise\" on the .hero",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:data-enter=words",
+   "type": "attribute",
+   "does": "The picture fades in at once.",
+   "keywords": [
+    "words",
+    "reveal",
+    "photo",
+    "word",
+    "light",
+    "hero",
+    "picture",
+    "fade",
+    "headline",
+    "arrive",
+    "lead",
+    "action",
+    "follow"
+   ],
+   "where": "data-enter=\"words\" on the .hero",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:data-enter=settle",
+   "type": "attribute",
+   "does": "The type stands; the picture ([data-enter-media]) fades in as it settles from 1.06.",
+   "keywords": [
+    "reveal",
+    "photo",
+    "settle",
+    "hero",
+    "picture",
+    "stand",
+    "data",
+    "enter",
+    "media",
+    "fade"
+   ],
+   "where": "data-enter=\"settle\" on the .hero, picture beside the type",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:data-enter=aperture",
+   "type": "attribute",
+   "does": "The type stands; the picture opens from a rounded window in its middle.",
+   "keywords": [
+    "photo",
+    "ui",
+    "aperture",
+    "hero",
+    "picture",
+    "stand",
+    "open",
+    "rounded",
+    "window",
+    "middle"
+   ],
+   "where": "data-enter=\"aperture\" on the .hero, picture beside the type",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:data-enter=product-at-work",
+   "type": "attribute",
+   "does": "The window is there at once, the headline rises, and two to four parts marked data-enter-step inside the window land one after another.",
+   "keywords": [
+    "ui",
+    "product",
+    "work",
+    "hero",
+    "window",
+    "headline",
+    "rise",
+    "marked",
+    "data",
+    "enter",
+    "step"
+   ],
+   "where": "data-enter=\"product-at-work\" on a .hero with a product window",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
    "id": "attr:data-enter=stagger",
    "type": "attribute",
-   "does": "Headline lines rise one after another, then each block after the h1 in its column (lead, actions), then the picture ([data-enter-media]) fades in as it settles from 1.08.",
+   "does": "The picture fades in at once.",
    "keywords": [
+    "mask",
     "lines",
     "reveal",
+    "form",
     "photo",
     "stagger",
     "hero",
+    "picture",
+    "fade",
     "headline",
     "line",
     "rise",
+    "apart",
     "block",
-    "column",
-    "lead",
-    "action",
-    "picture"
+    "lead"
    ],
    "where": "data-enter=\"stagger\" on the .hero",
    "fits": [

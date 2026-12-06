@@ -771,15 +771,14 @@ async function dealDrift(html, dot, kind, page, frame, source) {
       // hero, with its data-pattern: the hero, its variant and its peek are that option's (r10 Lumen: the plan's
       // alternative heroes failed deal-drift when used)
       const heroOption = (await import('./lib/pattern-check.mjs')).builtHeroOption(html, machine);
+      const motionDeal = await import('./lib/motion-deal.mjs');
       for (const key of ['hero','entrance','nav','footer','close','buttons','mark']) {
         if (key === 'nav' && frame.nav === 'direct') continue;
         if (key === 'mark' && frame.mark === 'client-logo') continue;
         if (key === 'hero' && heroOption) continue;
-        // the contract's hero entrance (references/motion.md, SKILL.md rule 5) is data-enter="stagger": it stands for a
-        // dealt quiet fade or rise, which the PLAN now prints as the stagger
-        if (key === 'entrance' && frame.entrance === 'stagger' && ['fade','rise'].includes(machine.entrance)) continue;
-        if (key === 'entrance' && ['still','off','focus','exposure','aperture','doors','product-at-work'].includes(machine.entrance) &&
-            (!frame.entrance || ['still','off','focus','exposure','aperture','doors','product-at-work'].includes(frame.entrance))) continue;
+        // the hero entrance is dealt from a deck and printed as dealt (lib/motion-deal.mjs): the page's data-enter is the
+        // plan's, so no page falls back to the one stagger. A plan from before the deck keeps its old reading
+        if (key === 'entrance') { if (motionDeal.entranceDrift(machine, frame.entrance)) record(key, machine.entrance, frame.entrance || 'still'); continue; }
         if (machine[key] && machine[key] !== frame[key]) record(key,machine[key],frame[key]);
       }
       if (machine.heroVariant && !heroOption && !has('data-view',machine.heroVariant)) record('hero variant',machine.heroVariant);

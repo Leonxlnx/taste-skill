@@ -30,8 +30,10 @@ const headings = ['letters-assemble', 'word-highlight', 'word-rotate', 'lines-ri
 for (const id of ['edge-split','colour-half','intro-rail','shopfronts','name-foot','story-line','menu-tabs','pantry-tiles','archive-prints','record-handoff','setup-by-environment','test-record','release-documents']) {
   assert.equal(seeds.filter(seed => seed.id === id).length, 1, 'missing or duplicate idea: ' + id);
 }
-const keys = 'deal rhythm parts demo gradient tools seed actionColour footerWordmark headline version kind pageType trade temper temperWhy sections palette type hero heroPeek heroBook entrance reveals nav footer close buttons mark grounds density align pictures compositions own ideas sub moments rides thirds big scene effect story pairs patterns'.split(' ');
+const keys = 'deal rhythm parts demo gradient tools seed actionColour footerWordmark headline version kind pageType trade temper temperWhy sections palette type hero heroPeek heroBook entrance motionDeal reveals nav footer close buttons mark grounds density align pictures compositions own ideas sub moments rides thirds big scene effect story pairs patterns'.split(' ');
 const varied = 'palette type hero entrance nav footer close buttons mark grounds density align pictures compositions ideas sub moments scene effect'.split(' ');
+const ENTRANCES = ['still', 'fade', 'rise', 'words', 'settle', 'aperture', 'product-at-work', 'stagger', 'set-type', 'line-blocks'];
+const entrances = {};
 const kindsToRun = opt('kind') ? [opt('kind')] : kinds;
 const hasByKind = { software: 'ui,logo', gaming: 'setting', tech: 'ui', product: 'object', service: 'photo', place: 'photo' };
 const textNeeds = {
@@ -136,7 +138,11 @@ for (const kind of kindsToRun) {
     counts.big = counts.big || {}; counts.big[p.big.kind] = (counts.big[p.big.kind] || 0) + 1;
     // every page enters and reveals (quiet pages too) and deals from the library: up to 6 section patterns on content
     // rows (4 when the page has four content rows), two hero blueprints, a text split reveal and two scroll moves or more
-    assert(['fade','rise'].includes(p.entrance) || (p.entrance === 'still' && p.scene), kind + '/' + i + ' entrance ' + p.entrance);
+    // the entrance is dealt from the deck and printed as dealt (motion-fix item 1: 340 of 340 plans printed the stagger)
+    assert(ENTRANCES.includes(p.entrance), kind + '/' + i + ' entrance ' + p.entrance);
+    assert(new RegExp('^  entrance +data-enter="' + p.entrance + '" on the hero', 'm').test(printed), kind + '/' + i + ': the plan prints another entrance than the dealt ' + p.entrance);
+    assert.equal(p.motionDeal, 2);
+    entrances[p.entrance] = (entrances[p.entrance] || 0) + 1;
     assert.equal(p.reveals, 'rise');
     assert(!/^  moment +none/m.test(printed) && !/^  reveals +none/m.test(printed));
     assert(p.patterns.sections.length <= 6 && p.patterns.sections.every(s => s.form && s.row), kind + '/' + i + ' patterns ' + JSON.stringify(p.patterns.sections));
@@ -302,6 +308,15 @@ if (!opt('kind') || opt('kind') === 'gaming') {
     }
   }
   console.log('ok - a link action (named or read from the armed primary) is never dealt a form; a form action keeps it');
+}
+{
+  const total = Object.values(entrances).reduce((a, b) => a + b, 0), top = Math.max(...Object.values(entrances));
+  if (!opt('kind')) {
+    assert(Object.keys(entrances).length >= 6, 'fewer than six hero entrances dealt: ' + JSON.stringify(entrances));
+    assert(top / total <= 0.4, 'one hero entrance on more than 40% of the deals: ' + JSON.stringify(entrances));
+    assert((entrances.stagger || 0) / total <= 0.15, 'the line-mask stagger on more than 15% of the deals: ' + JSON.stringify(entrances));
+  }
+  console.log('ok - the hero entrance is dealt and printed as dealt: ' + Object.entries(entrances).sort((a, b) => b[1] - a[1]).map(([k, n]) => k + ' ' + n).join(', '));
 }
 console.log('ok - no two pinned stages side by side: ' + pinPages + ' deals with a pinned stage, ' + pinPairs + ' with two or more, each with a plain section between');
 console.table(table);

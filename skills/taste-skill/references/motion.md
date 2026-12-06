@@ -4,12 +4,12 @@ Every page moves, quiet pages too, and every page has one big moment. Of 93 prof
 
 ## The floor: every section
 
-- **Hero entrance.** A stagger: the headline by line, then the lead, the actions and the picture. Write `data-enter="stagger"` on the `.hero`.
+- **Hero entrance.** Dealt from a deck, never chosen: the plan's `entrance` line names one `data-enter` value and the page carries exactly that one (the gate's deal-drift checks it). Of 236 studied heroes 45 have no entrance at all, 59 fade or rise plainly, 39 set their words or letters, 11 open or settle the picture, and 4 raise the headline from line masks, so the line masks are dealt rarely. Every entrance starts with the picture, takes every visible part of the hero along and is over within a second.
 - **A reveal in every content section.** Heading lines rise from a mask, the content staggers, pictures reveal by clip or scale.
 - **Hover** on buttons, cards, links and pictures.
 - **Further scroll moves are optional.** The plan offers two or three for its rows; build one where it suits the content, at a range a visitor sees (about 80px of travel or .15 of scale; a picture that scales from .93 does not count): a pinned picture sequence, a horizontal pan, a sticky stack, parallax, a grow, a display line scrub, a split headline gap, a colour wipe or a counter. The big moment comes first and is done fully. Shader and WebGL stay on tech and gaming pages.
 
-Reveal timing (the studied sites' median: 800ms, 14px, 78ms apart; the hero entrance 950ms, the middle half 525 to 1950ms): the hero entrance as a whole may run to about 1.2s; a reveal takes 600 to 900ms on `cubic-bezier(.16,1,.3,1)` (`--m-out-ease`) or `(.22,1,.36,1)` (`--m-soft-ease`), stagger 60 to 90ms, travel 16 to 32px. Never a bounce. Transform, clip and opacity only. This timing is for reveals. A dealt move keeps the range of its attribute, and the big moment its own.
+Reveal timing (the studied sites' median: 800ms, 14px, 78ms apart; the hero entrance 950ms, the middle half 525 to 1950ms): the hero entrance is over within a second; a reveal takes 600 to 900ms on `cubic-bezier(.16,1,.3,1)` (`--m-out-ease`) or `(.22,1,.36,1)` (`--m-soft-ease`), stagger 60 to 90ms, travel 16 to 32px. Never a bounce. Transform, clip and opacity only. This timing is for reveals. A dealt move keeps the range of its attribute, and the big moment its own.
 
 ## The peak: one big moment a page
 
@@ -28,7 +28,14 @@ Load `assets/motion/motion.css` after the component styles and `motion.js` as a 
 
 | Attribute | On | What happens |
 |---|---|---|
-| `data-enter="stagger"` | the `.hero` | Headline lines rise one after another, then each block after the h1 in its column (lead, actions), then the picture (`[data-enter-media]`) fades in as it settles from 1.08. |
+| `data-enter="still"` | the `.hero` | No entrance: the first frame is the finished hero. |
+| `data-enter="fade"` | the `.hero` | Every part of the hero fades in together, 500ms. |
+| `data-enter="rise"` | the `.hero` | The picture fades in at once; the headline and each block after it rise 16px, 60ms apart. |
+| `data-enter="words"` | the `.hero` | The picture fades in at once; the headline arrives word by word; the lead and actions follow. |
+| `data-enter="settle"` | the `.hero`, picture beside the type | The type stands; the picture (`[data-enter-media]`) fades in as it settles from 1.06. |
+| `data-enter="aperture"` | the `.hero`, picture beside the type | The type stands; the picture opens from a rounded window in its middle. |
+| `data-enter="product-at-work"` | a `.hero` with a product window | The window is there at once, the headline rises, and two to four parts marked `data-enter-step` inside the window land one after another. |
+| `data-enter="stagger"` | the `.hero` | The picture fades in at once; the headline lines rise from masks, 80ms apart, then each block after the h1 (lead, actions, a booking bar, a form). |
 | `data-reveal="lines"` | an h2 or a statement | Its lines rise from a mask, 90ms apart. |
 | `data-reveal="up"` | one block | It rises 24px as it fades in, 800ms. |
 | `data-reveal="stagger"` | a list, grid or row | Its children rise one after another, 75ms apart. |

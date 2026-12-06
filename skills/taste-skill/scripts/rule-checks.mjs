@@ -633,11 +633,11 @@ export const rulesMod = {
 
 export const motionRuleMod = {
   id: 'motion', phase: 'pass', quick: true,
-  checks: [{ id: 'motion-missing', sev: 'FAIL', what: 'no hero entrance of 3 parts in 1.5 s, reveals in under 80% of the content sections, no scroll-driven moment with a range a visitor sees (about 80px or .15 of scale), a button or card with no hover transition, or content left hidden under reduced motion' },
+  checks: [{ id: 'motion-missing', sev: 'FAIL', what: 'a hero that does not enter as dealt (3 parts in 1.5 s; the picture for settle and aperture; nothing for still), reveals in under 80% of the content sections, no scroll-driven moment with a range a visitor sees (about 80px or .15 of scale), a button or card with no hover transition, or content left hidden under reduced motion' },
     { id: 'motion-big', sev: 'FAIL', what: 'no big moment: no stage held on screen for a screen of scroll or more while at least 40% of the viewport changes inside it, measured on the pixels with motion on at a desktop width' }],
-  fixes: { 'motion-big': 'build the big moment the plan dealt, as dealt: a held or scrubbed stage that changes at least half the screen over 1 to 3 screens of scroll (references/motion.md, The peak)', 'motion-missing': 'build the motion the contract asks for (references/motion.md; the sections in assets/sections/ carry it): a staggered hero entrance, a reveal in every content section, two scroll-driven moments, hover transitions, and a reduced-motion rule that shows everything' },
+  fixes: { 'motion-big': 'build the big moment the plan dealt, as dealt: a held or scrubbed stage that changes at least half the screen over 1 to 3 screens of scroll (references/motion.md, The peak)', 'motion-missing': 'build the motion the contract asks for (references/motion.md; the sections in assets/sections/ carry it): the dealt hero entrance, a reveal in every content section, two scroll-driven moments, hover transitions, and a reduced-motion rule that shows everything' },
   summary: [
-    '  motion     motion-missing (measured with motion allowed: 3 hero parts moving in the first 1.5 s, a reveal in 80% of',
+    '  motion     motion-missing (measured with motion allowed: the dealt hero entrance in the first 1.5 s, a reveal in 80% of',
     '             the content sections, one scroll-driven moment at a visible range (a transform that follows the scroll there and back, or a held',
     '             stage whose content changes), a hover transition on every button and card, everything visible under reduced motion),',
     '             motion-big (one stage held for a screen of scroll or more while 40% of the viewport changes inside it), each FAIL',
@@ -659,7 +659,12 @@ export const motionRuleMod = {
       await tab.goto(ctx.url);
       await tab.eval('new Promise((r) => { const t0 = performance.now(); const k = () => (window.__rmLoad && window.__rmLoad.done) || performance.now() - t0 > 9000 ? r(1) : setTimeout(k, 100); k(); })', 20000).catch(() => {});
       const H = await ctx.safe('motion load', () => tab.eval('window.__rmHero ? window.__rmHero() : null'));
-      if (H && H.n < 3) miss('the hero entrance', `the hero moves ${H.n === 0 ? 'nothing' : plural(H.n, 'part') + ` (${H.parts.join(', ')})`} in its first 1.5 s (3 parts at least)`, 'stagger the hero in: the headline by line, then the lead, the action and the picture, 600-900ms each, 60-90ms apart');
+      // the dealt entrance decides how much of the hero moves (assets/motion/meta.json): a still hero moves nothing, settle
+      // and aperture move the picture alone (the type stands), every other entrance at least three parts. The gate's
+      // deal-drift holds data-enter to the plan, so a page cannot write "still" to skip its dealt entrance
+      const enter = await ctx.safe('motion enter', () => tab.eval('(document.querySelector(".hero[data-enter]") || { getAttribute: () => null }).getAttribute("data-enter")'));
+      const need = ['still', 'off'].includes(enter) ? 0 : ['settle', 'aperture'].includes(enter) ? 1 : 3;
+      if (H && H.n < need) miss('the hero entrance', `the hero moves ${H.n === 0 ? 'nothing' : plural(H.n, 'part') + ` (${H.parts.join(', ')})`} in its first 1.5 s (${need === 1 ? 'its picture at least: data-enter="' + enter + '"' : '3 parts at least'})`, 'build the entrance the plan dealt: write its data-enter on the hero and keep the starter\'s early m-enter mark; the kit moves the parts');
       await ctx.waitReady(tab);
       await tab.eval('(' + motionLib.toString() + ')()');
       const wait = 380, stepPx = Math.round(HEIGHT(w) * 0.34);

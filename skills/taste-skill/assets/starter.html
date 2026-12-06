@@ -58,9 +58,10 @@
 <!-- a diagram card (assets/diagrams, references/diagrams.md): its stylesheet here and mount.js after the
      other scripts; delete both lines when the page has no diagram -->
 <link rel="stylesheet" href="assets/diagrams/diagram.css">
-<!-- Set the entrance guard before paint. A dealt fade or rise starts the copy and media together.
-     Still heroes show at once. The 700ms fallback releases the guard if motion.js is late. -->
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<!-- Set the entrance guard before paint: the dealt entrance (data-enter on the hero) starts from an empty hero.
+     Still heroes show at once. If motion.js is late or fails, the guard is released just after the document is
+     parsed (1200ms at the latest) and the hero fades in over 200ms. -->
+<script>(d=>{d.classList.add('m-enter');const done=()=>d.classList.add('m-enter-done'),t=setTimeout(done,1200);addEventListener('DOMContentLoaded',()=>{clearTimeout(t);setTimeout(done,100)},{once:true})})(document.documentElement)</script>
 <!-- The screen height in px, read once: --vh100 for system.css and layout.css, and html.vh-800, vh-720 and vh-700 at
      that height or less in place of height queries. Chrome and Brave on iOS resize the page when their toolbar hides
      on a scroll, so svh, lvh and dvh change mid-scroll there. On a touch screen the height follows until the first

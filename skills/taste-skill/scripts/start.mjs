@@ -1101,14 +1101,14 @@ if (cmd === 'deal') {
   const picture = assets.has('art') || assets.has('photo') || assets.has('film') || assets.has('object') || ['place', 'split', 'photo', 'product', 'film'].includes(hero.id);
   const meets = need => /window|ui/i.test(need) ? hero.window && assets.has('ui')
     : /moving|scene/i.test(need) ? sceneHero || hero.id === 'film'
+    : /beside/i.test(need) ? picture && besideType(hero) && !['bleed', 'foot', 'name'].includes(form)
     : /70%|half/i.test(need) ? picture && (form || hero.id) !== 'split'
     : /photograph/i.test(need) ? assets.has('photo') : /picture/i.test(need) ? picture : true;
-  // every page enters (references/library.md: 98 of 179 company sites reveal their headings by line): the still
-  // hero is left for a scene that is the hero
-  const pool = deck.filter(e => e.id !== 'still' && (!e.tempers || e.tempers.includes(temper)) && fitsKind(e, page, { tone }) && e.needs.every(meets));
-  let ticket = rng(seed + ':entrance')() * pool.reduce((sum, e) => sum + (e.weight ?? 1), 0);
-  const still = deck.find(e => e.default);
-  const entrance = (keep && deck.find(e => e.id === keep.entrance)) || (sceneHero ? still : pool.find(e => (ticket -= e.weight ?? 1) < 0) || still);
+  // the entrance is dealt from the deck by weight (lib/motion-deal.mjs): the studied heroes stand, fade, rise, set
+  // their words or open their picture, and only 2 in 100 raise the headline from line masks
+  const { dealEntrance, entranceLine, besideType, MOTION_DEAL } = await import('./lib/motion-deal.mjs');
+  const entrance = (keep && deck.find(e => e.id === keep.entrance)) || dealEntrance({ deck, sceneHero, recent: h.entrances || [], rand: rng(seed + ':entrance'),
+    fits: e => (!e.tempers || e.tempers.includes(temper)) && fitsKind(e, page, { tone }), meets });
   // every content section reveals as it enters, quiet pages too (the moves dealt from the library below)
   const reveals = keep ? keep.reveals : 'rise';
   if (!keep) h.entrances = [...(h.entrances || []), entrance.id].slice(-8);
@@ -1293,7 +1293,7 @@ if (cmd === 'deal') {
     rhythm,
     actionColour, footerWordmark, headline, ...(requestedMascot ? {mascot: placements} : {}), ...(shows ? {shows} : {}),
     version: '2.5.4', kind: page, pageType, trade: trade || null, temper, temperWhy, sections, palette: artPalette ? "art" : palette.id, type: type.id,
-    hero: hero.id, ...(variant ? {heroVariant:variant} : {}), ...(form ? { heroForm: form } : {}), heroPeek: peek, heroBook: book, entrance: entrance.id, reveals, nav: layout.nav, footer: layout.footer,
+    hero: hero.id, ...(variant ? {heroVariant:variant} : {}), ...(form ? { heroForm: form } : {}), heroPeek: peek, heroBook: book, entrance: entrance.id, motionDeal: keep ? keep.motionDeal : MOTION_DEAL, reveals, nav: layout.nav, footer: layout.footer,
     close, buttons: layout.buttons, mark: layout.mark, grounds: layout.grounds, density: layout.density,
     align: gradient?.slot === 'close' && layout.align !== 'left' ? 'centred heads on proof, left on the closing band' : layout.align, pictures: layout.pictures, compositions: comps, own: sections < 6 ? 1 : 2,
     ideas: ideas.map(s => s.id), sub: Object.keys(sub), moments: motion.picks.map(m => m.id), rides: motion.rides, thirds: motion.thirds || {}, big,
@@ -1344,10 +1344,7 @@ if (cmd === 'deal') {
   if (action === 'link') line('destination','Use a link button to the store, download or app page. With no address use a reserved URL such as https://store.brand.example/ and data-needs="store address". List it first under Client must supply. No form.');
   if (page === 'service') line('work', 'Use supplied project titles or caption the kinds of work. List every stand-in with its section first under Client must supply. Give process steps their deliverables and only durations from the brief.');
   if (order) line('order', 'put the configurator or order pad within the first three sections; give supplied delivery and return terms at the close' + (close === 'close-split' ? ' as its facts' : close ? ' in its .terms line' : ''));
-  const entranceDetail = entrance.markup.replace(/^data-enter(?:="[\w-]+")?\s*/, '').replace(/^\((.*)\)$/, '$1');
-  // a dealt quiet fade or rise is built as the contract's stagger (SKILL.md rule 5, references/motion.md); the gate accepts it
-  if (['fade','rise'].includes(entrance.id)) line('entrance', 'data-enter="stagger" on the hero: the headline rises by line, then the lead, the actions and the picture ([data-enter-media]); 600 to 900ms a part, 60 to 90ms apart, 16 to 32px, about 1.2s in all at most, never a bounce (references/motion.md)');
-  else line('entrance', 'data-enter="' + entrance.id + '" on the hero' + (entranceDetail && entrance.id !== 'rise' ? ' ' + entranceDetail : '') + '. ' + entrance.sees + ' (references/motion.md, Build the plan)');
+  line('entrance', keep && !keep.motionDeal && ['fade','rise'].includes(entrance.id) ? 'data-enter="stagger" on the hero, as this plan first printed it (references/motion.md)' : entranceLine(entrance));
   line('headline', headline + (split && headline === 'across' ? ': add data-headline="across" to stack the picture below the full-width copy.' : form === 'bleed' && headline === 'split' ? ': add data-headline="split" for a seven-column panel.' : split && headline === 'split' ? ': keep seven copy columns and five picture columns. Omit data-work-window from the side-by-side template.' : ''));
   line('action', actionColour + ': set data-action="' + actionColour + '" on html.');
   if (shows) shows.forEach((subject,i) => line('section ' + (i+1), 'shows  ' + subject + (i === closeRow ? ' · the close, ' + close + (closeShows ? ': the subject in its picture slot' : '') : '') + (sectionPairs[i].length ? ' · pair ' + sectionPairs[i].join(', ') : '')));
