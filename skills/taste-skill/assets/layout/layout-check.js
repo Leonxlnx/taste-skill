@@ -430,6 +430,8 @@ window.lyRules = (() => {
     const pics = [hero, ...hero.querySelectorAll('*')].filter(e => {
       if (e.closest('[data-fx], [data-fx-mounted], .hero-book, .btn, nav') || e === h1 || h1.contains(e)) return false;
       if (e !== hero && e.matches(PIC)) return true;
+      // a dealt show gradient or a ground painted as a background image is the hero's ground, never its picture
+      if (e.matches('.ts-gradient, [data-gradient], [data-ground], [class*="ground-"], [class*="bg-"]:not(.bg-photo)')) return false;
       const bg = getComputedStyle(e).backgroundImage;
       return /url\(/.test(bg || '');
     }).filter(seen);
