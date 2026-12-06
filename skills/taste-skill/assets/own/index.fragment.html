@@ -42,7 +42,9 @@
 [data-own="index"] .fact-line { padding-top: var(--s-2); font-size: var(--t-small); }
 [data-own="index"] table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 [data-own="index"] caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-[data-own="index"] th, [data-own="index"] td { text-align: left; border-bottom: 1px solid var(--line); font-weight: 400; }
+[data-own="index"] th, [data-own="index"] td { text-align: left; font-weight: 400; }
+[data-own="index"] thead th { border-bottom: 1px solid var(--line); }   /* one rule under the head; the rows apart by a quiet fill (the owner, 6 Dec) */
+[data-own="index"] tbody tr:nth-child(odd) > * { background: color-mix(in oklab, var(--ink) 4%, transparent); }
 [data-own="index"] thead th { color: var(--muted); font-size: var(--t-small); padding-block: 0 var(--s-2); }
 [data-own="index"] th:last-child, [data-own="index"] td:last-child { text-align: right; }
 [data-own="index"] button { width: 100%; min-height: var(--btn-h); border: 0; background: none; padding: var(--s-2) var(--s-2) var(--s-2) 0; text-align: left; cursor: pointer; font-weight: 500; }

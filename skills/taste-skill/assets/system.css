@@ -844,12 +844,13 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
 @media (prefers-reduced-motion: reduce) { .loop-pause { display: none; } }
 
 /* ---------------------------------------------------------------- navigation */
-/* The header: fixed, opaque, one hairline under it, the same at every depth (no blur, no shadow, no
-   floating pill, never hidden on scroll). Its .wrap is the page's, so the logo starts on the left line
+/* The header: fixed, opaque, no rule under it at rest (the owner, 6 Dec: grey lines under the nav read cheap; its
+   opaque ground already separates it), the same at every depth (no blur, no shadow, no floating pill, never hidden
+   on scroll). Its .wrap is the page's, so the logo starts on the left line
    and the main button ends on the right one. Plain words, 15px, sentence case; one filled button. */
 .nav {
   position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--nav);
-  background: var(--bg); color: var(--ink); border-bottom: 1px solid var(--line);
+  background: var(--bg); color: var(--ink);
 }
 .nav__bar { height: 100%; display: flex; align-items: center; gap: var(--s-8); }
 /* a text logo: the display face at 500, 22px (the client's SVG logo replaces it when there is one) */
@@ -1181,11 +1182,11 @@ html[data-tone="dark"] .footer--statement {
    time zone (never the visitor's clock); the labels are read, so they stay in ink */
 .hours { display: grid; grid-template-columns: auto 1fr; gap: var(--s-2) var(--s-5); font-variant-numeric: tabular-nums; }
 .hours dt { color: var(--ink); } .hours dd { margin: 0; white-space: nowrap; }
-/* a phone, or any column under 280px: the hours are a ruled list, the days left and the times right on one line
+/* a phone, or any column under 280px: the hours are a spaced list, the days left and the times right on one line
    ("7:00 to 16:00" never breaks over three lines) */
 @media (max-width: 639px) {
   .hours { grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--s-4); }
-  .hours > :is(dt, dd) { padding-block: var(--s-2); border-top: 1px solid var(--line); }
+  .hours > :is(dt, dd) { padding-block: var(--s-2); }
   .hours > dd { text-align: right; }
 }
 .hours .is-today { font-weight: 500; }
@@ -1216,7 +1217,7 @@ html[data-tone="dark"] .footer--statement {
 .visit__col > .t-label { margin-bottom: var(--s-3); color: var(--muted); }
 .visit__address { font: 400 20px/30px var(--font-text); font-style: normal; }
 .visit__rows { display: grid; margin: 0; padding: 0; list-style: none; }
-.visit__rows > li { display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); min-height: 44px; border-top: 1px solid var(--line); }
+.visit__rows > li { display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); min-height: 44px; }   /* space between, no rule */
 .visit__rows > li > :first-child { color: var(--muted); }
 .visit__rows > li > :last-child { text-align: right; }
 @media (min-width: 1024px) {
@@ -1483,12 +1484,16 @@ main > .photo-band--hero:first-child > .photo-band__text { padding-top: calc(var
 :where([data-peek-to] > .frame) { --ratio: 75%; }
 [data-peek] [data-peek-to] > .frame { grid-column: 1 / -1; grid-row: auto; flex: none; height: auto; min-height: 0; margin-top: var(--s-3); }
 
-/* .rows: a list read across, a name (and a line) left, a value right, hairlines between: a menu, a
-   price list, services with prices, specs, hours. Never cards for these. */
-.rows { border-top: 0; }   /* each row closes with its own rule; no rule above the first (ST-43) */
-.rows > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-1) var(--s-5); padding-block: var(--s-4); }
-/* no rule above the first row, so no padding either: its words start on the line beside it (a photograph's top) */
+/* .rows: a list read across, a name (and a line) left, a value right, space between, no rules (the owner, 6 Dec:
+   a grey line under every row reads cheap): a menu, a price list, services with prices, specs, hours. Never cards
+   for these. .rows--fill sets every second row on a quiet fill, for a long list read across a wide column. */
+.rows { border-top: 0; }   /* no rule above the first (ST-43) and none between */
+.rows > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-1) var(--s-5); padding-block: var(--s-3); }
+/* the first row's words start on the line beside it (a photograph's top) */
 .rows > li:first-child { padding-top: 0; }
+.rows--fill > li { padding-inline: var(--s-4); border-radius: var(--r-sm); }
+.rows--fill > li:first-child { padding-top: var(--s-3); }
+.rows--fill > li:nth-child(odd) { background: color-mix(in oklab, var(--ink) 4%, transparent); }
 .rows__name { font-weight: 500; }
 /* a line under the name written inside it (<span class="rows__name">Day pass<small>Whole session</small></span>):
    its own line, in the body face and ink (in testing it ran on: "Day passWhole session") */
@@ -1651,8 +1656,8 @@ html.has-chapter-bar main section[id] { scroll-margin-top: calc(var(--nav) + var
 .note-mark { font-size: .7em; line-height: 0; vertical-align: super; }
 .note-mark a { display: inline-block; min-width: 1.6em; padding: 0 .15em; color: var(--action); text-decoration: none; font-variant-numeric: tabular-nums; }
 .end-notes { margin: 0; padding: 0; list-style: none; counter-reset: note; max-width: 62ch; }
-.end-notes li { counter-increment: note; display: grid; grid-template-columns: 2em 1fr; gap: var(--s-2); padding-block: var(--s-3);
-  border-top: 1px solid var(--line); font-size: var(--t-small); line-height: 1.5; color: var(--ink); }
+.end-notes li { counter-increment: note; display: grid; grid-template-columns: 2em 1fr; gap: var(--s-2); padding-block: var(--s-2);
+  font-size: var(--t-small); line-height: 1.5; color: var(--ink); }
 .end-notes li::before { content: counter(note); color: var(--muted); font-variant-numeric: tabular-nums; }
 .end-notes li:target { background: color-mix(in oklab, var(--action) 8%, transparent); }
 .end-notes a.note-back { display: inline-flex; align-items: center; min-height: 24px; margin-left: var(--s-2); color: var(--action); }

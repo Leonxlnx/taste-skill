@@ -52,7 +52,7 @@ Pairs: `assets/craft/pairs/product-window.html`, `phone-app.html`.
 - **One focal colour.** One colour marks what matters (the error, the selection, the next action) and appears five to eight times. Everything else is ink at three or four strengths. Tints for icons stay under 20%.
 - **Micro-detail.** Counts, avatars, a keyboard hint, a status dot, a mono id, a bar under a number, a time. Each is under 20 px; six of them make the view real.
 - **Nested radii.** An inner corner is the outer corner minus the gap between them: body 50, bezel 10, screen 40.
-- **Hairlines.** Borders are the ink at 8 to 16%, 1 px, never an opaque grey. A floating window gets a 1 px ring at 12 to 15%, a tight shadow and a wide one (y 30 to 40, blur 60 to 80, 30 to 45%).
+- **Few lines.** Rows are apart by space or a quiet fill, never a rule under every row. A rule only where it carries meaning: a table header, one divider between panes. A border is the ink at 8 to 16%, 1 px, never an opaque grey. A floating window gets a 1 px ring at 12 to 15%, a tight shadow and a wide one in black (y 30 to 40, blur 60 to 80, 20 to 35%), never a coloured one.
 - **Fill the frame.** A product window takes 85 to 100% of its container and may be cut by the section's lower edge. A phone is at least 300 × 600 px at 1440, its screen filled, and 75% of its panel's height. At a third of the frame the view is a thumbnail and its text unreadable.
 
 ## Devices
@@ -96,7 +96,7 @@ Pairs: `assets/craft/pairs/dark-hero.html`, `pricing.html`, `quote.html`, `proof
 - **Light behind the subject.** On a dark ground, keep the ground within five lightness points of black and give it one glow, in the accent at 20 to 30%, behind the product's upper edge. The window's top edge is a hairline at 20%; its text is two steps dimmer than the headline. Grain at 6% keeps the glow from banding. A second glow is decoration.
 - **Plans as objects.** Each plan is a thing: a picture of what it includes, a name, one price at 64 px or more, one action. Draw the differences to one scale, as bars or dots with the value at the end. The recommended plan is larger, darker or raised, and carries the selected mark.
 - **Quote with its context.** Set the sentence at 36 to 52 px with a hanging mark, and mark the phrase that carries the claim. Beside it put what the words are about: the person's own picture, screen or result, with a date and one measured figure. Name, trade and place go under it. Never invent the person.
-- **Marks in one ink.** In a wall of customers every mark is in the page's ink at 70 to 85% and fits one box, in cells divided by hairlines. Two cells go to the figure the names add up to. Fix a drawn wordmark's width with `textLength`. Real customers with permission, or no wall.
+- **Marks in one ink.** In a wall of customers every mark is in the page's ink at 70 to 85% and fits one box, in cells apart by space or on one quiet fill. Two cells go to the figure the names add up to. Fix a drawn wordmark's width with `textLength`. Real customers with permission, or no wall.
 - **A picture in every card.** Each feature card shows its own moment of the product on more than half of the card, in one palette and one light. One card is two to four times the others. An icon in a tinted square is not a picture.
 
 ## Photographs
@@ -110,7 +110,7 @@ Pairs: `assets/craft/pairs/photo-hero.html`, `photo-set.html`, `photo-menu.html`
 - **The phone crop.** Use `picture` with a source under 700 px: a frame of 3 to 4 or 4 to 5, the smaller file (the large one at 2x), its own position. Find the quiet areas again; a sentence that sat on the left slope may belong in the sky at 390. The subject must be free of text at both widths.
 - **One light across a set.** Put one grade on every photograph of a page (`tools/grade.mjs`; neutral-match or warm-film at 0.5 to 0.85, duotone for people), then set each picture's exposure in stops until whites and darkest tones agree side by side. Give the one that still differs the smallest frame, or drop it.
 - **Rhythm of sizes.** Three to six photographs get three sizes, about four, two and one in area, on one grid with one gutter of 12 to 16 px and shared outer lines: one height in several widths, or one large beside two stacked. Equal boxes are for goods to compare, nothing else.
-- **Detail beside the whole.** Next to the picture of the room, building or dish, set a second one three to four times closer: a joint, a handle, a crust. Lay it 60 to 120 px across the large picture's edge and mark it `data-overlap` (the gate's `spill` reads an unmarked overlap as a box that ran out of its panel). Under it, the facts as a table on hairlines, not as a sentence.
+- **Detail beside the whole.** Next to the picture of the room, building or dish, set a second one three to four times closer: a joint, a handle, a crust. Lay it 60 to 120 px across the large picture's edge and mark it `data-overlap` (the gate's `spill` reads an unmarked overlap as a box that ran out of its panel). Under it, the facts as short rows apart by space, not as a sentence.
 - **The picture proves a fact.** Put each photograph beside the statement it shows: the road beside the directions, the drink on its row of the menu, the vegetables beside the box's list. Write one or two of the facts onto the thing itself with a ring and a hairline. If the picture could be swapped for another with no change of text, it proves nothing.
 - **One series.** People are shown in one frame, one scale (the head, or the working hand, the same width and on one line in each), one ground tone and one grade, with the name on a shared baseline. Circles cropped at the centre of unrelated pictures are not a team. A library face never stands for the client's people; hands at work can, until the portraits arrive.
 
@@ -130,7 +130,7 @@ Ask these of every visual in a 2x close-up.
 10. Does something overlap something?
 11. Is exactly one thing the focal point, and one colour the focal colour?
 12. Does a screen have navigation, six or more rows, and one selected state?
-13. Are all borders hairlines and all radii nested?
+13. Are rows apart by space (a rule only where it carries meaning), every border 1px at 8 to 16% ink, and all radii nested?
 14. Is every label on the thing it names?
 15. Is the largest size six times the smallest?
 

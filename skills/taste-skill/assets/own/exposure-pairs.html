@@ -72,8 +72,11 @@
       }
       #exposure-pairs .exposure :is(th, td) {
         text-align: left;
-        border-bottom: 1px solid var(--line);
-        padding: var(--s-4) var(--s-2);
+        padding: var(--s-4) var(--s-3);
+      }
+      /* rows apart by a quiet fill on every second one, no rule under each (the owner, 6 Dec) */
+      #exposure-pairs .exposure tbody tr:nth-child(odd) > * {
+        background: color-mix(in oklab, var(--ink) 4%, transparent);
       }
       #exposure-pairs .wrap {
         max-width: 78ch;

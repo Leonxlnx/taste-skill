@@ -23,7 +23,7 @@ At 1440 a headline-across window spans the content width. In a split give it at 
 4. **Keep pairs together.** Use an uneven grid only where the content needs it. Short definition lists use `.facts--compact` (42rem maximum). Put the caption in its own figure and keep menu name and price on one row in a column sized for both.
 5. **Type is the first tool.** One display-size numeral or word for the thing that matters, the
    scale's steps for the rest, tabular numerals in every column of numbers, labels in the small
-   size and the muted colour. Space separates list entries, hairlines define tables, and a ground is for the one
+   size and the muted colour. Space or a quiet fill separates list entries and rows (a rule only in a table of four columns or more, or as one divider), and a ground is for the one
    thing that is a surface (a window, a ticket, a card). No decoration that carries no fact.
 6. **Build it with the kit's tokens** and this client's content: real names, plausible numbers
    rounded as a person would write them, units. Changing one item preserves every other item’s selection.

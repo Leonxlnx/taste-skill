@@ -439,16 +439,14 @@ html:is([data-buttons="arrow"], [data-buttons="block"]) .hero--photo[data-box="n
 .hero--word .hero__foot { margin-top: var(--s-5); align-items: start; }
 .hero--word .hero__foot .btn-row { margin-top: var(--s-6); }
 .hero--word .hero__facts { margin-top: var(--s-8); }
-/* facts as a column: one row each, the label left and the value right, hairlines between */
+/* facts as a column: one row each, the label left and the value right, space between (no rules: the owner, 6 Dec) */
 .hero__facts.hero__facts--col { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 0; padding-top: 0; border-top: 0; margin-top: 0; }
 .hero__facts--col > div { grid-column: auto; display: flex; align-items: baseline; justify-content: flex-start; column-gap: 1rem;
-                          padding-block: var(--s-3); border-top: 1px solid var(--line); }
-.hero__facts--col > div:last-child { border-bottom: 1px solid var(--line); }
+                          padding-block: var(--s-2); }
 .hero__facts--col dd { text-align: start; }
 @media (max-width: 1023px) {
   .hero--word .hero__foot > .hero__facts--col { margin-top: var(--s-7); grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); }
   .hero__facts--col > div { display: grid; gap: var(--s-1); justify-content: start; }
-  .hero__facts--col > div:nth-last-child(2) { border-bottom: 1px solid var(--line); }
   .hero__facts--col dd { text-align: left; }
 }
 /* In an earlier heading with several alternatives, keep the first word readable. */

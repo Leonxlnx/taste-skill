@@ -337,8 +337,10 @@ For your eyes first, then the gate (its check ids in brackets):
   at every width; no explaining caption [visual-empty, no-visual, visual-caption]; no stand-in of
   the wrong subject.
 - **Finished, not crude:** light, three tones, a contact shadow, the subject filling its frame,
-  hairlines in a view, one large thing in a type-led hero; two polish rounds [flat-drawing,
-  no-shadow, one-weight, small-in-frame, opaque-borders, no-scale-contrast, use-unstyled, polish-*].
+  one large thing in a type-led hero; two polish rounds [flat-drawing, no-shadow, one-weight,
+  small-in-frame, opaque-borders, no-scale-contrast, use-unstyled, polish-*].
+- **Few lines:** rows apart by space or a quiet fill, no rule under the header; a rule only where it
+  carries meaning (a table of four columns or more, one divider) [hairline-heavy].
 - **Nothing ships broken:** no console error or failed file, every link lands, forms send or open
   an email draft with real fields and each error under its field [console-error,
   links, forms, form-fields].

@@ -41,7 +41,7 @@ Read `compose.md` before the first page. Look up a recipe here when it fits the 
 
 # Navigation
 
-All four share the bar in `system.md`: fixed, opaque, 72px (56 on a phone), a 1px hairline, the
+All four share the bar in `system.md`: fixed, opaque, 72px (56 on a phone), no rule under it, the
 same at every depth; a panel opens after 150ms of hover with a fade and a 6px drop, a click on the
 word goes to its section, never `preventDefault`. system.js adds the phone sheet, Esc and
 `aria-expanded`; never write a second handler.
