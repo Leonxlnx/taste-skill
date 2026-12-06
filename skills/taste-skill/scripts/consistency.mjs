@@ -11886,6 +11886,8 @@ try {
 // widths that could not be walked: the page is not checked there (exit 2, said first and last)
 const missed = [...report.widths.filter((w) => w.failed).map((w) => w.width), ...WIDTHS.slice(report.widths.length).map((w) => w.w)];
 if (missed.length) { report.notCheckedAt = missed; if (!code) code = 2; }
+// the dealt kit scene's held stage: its picture, height and air checks are a WARN there (lib/scene-stage.mjs)
+try { const { sceneStage } = await import('./lib/scene-stage.mjs'); const src = PAGE_FILE ? readFileSync(PAGE_FILE, 'utf8') : ''; for (const w of report.widths) w.findings = sceneStage(w.findings, src); if (report.narrow) report.narrow.findings = sceneStage(report.narrow.findings, src); if (report.sweep) report.sweep.findings = sceneStage(report.sweep.findings, src); } catch (e) { console.error('consistency: scene stage: ' + e.message); }
 // what caption or empty-visual told at one width is not told again by the visuals block at another (caption reads once)
 { const all = report.widths.flatMap((w) => w.findings); for (const w of report.widths) w.findings = w.findings.filter((f) => !sameFault(f, all)); }
 const lists = [...report.widths.map((w) => w.findings), report.sweep ? report.sweep.findings : [], report.narrow ? report.narrow.findings : []];
