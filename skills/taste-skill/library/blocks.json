@@ -4099,7 +4099,7 @@
   {
    "id": "recipe:footer-statement",
    "type": "recipe",
-   "does": "On a tech page apply the statement ground to the closing section.",
+   "does": "On a tech page apply the statement ground to the closing section (class=\"...",
    "keywords": [
     "footer",
     "statement",
@@ -4107,10 +4107,10 @@
     "apply",
     "ground",
     "closing",
+    "class",
+    "main",
     "heading",
-    "action",
-    "together",
-    "text"
+    "action"
    ],
    "where": "references/sections-library.md#footer-statement",
    "fits": [

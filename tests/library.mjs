@@ -533,4 +533,21 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
   fs.rmSync(cnt, { recursive: true, force: true });
   ok('one more section keeps the deal (frame, patterns, big moment) and fits the grounds to the new count; another input deals again');
 }
+// the statement footer is the close's lit ground, never a second statement in the footer (r11 Tempo built it on both)
+{
+  const sf = fs.mkdtempSync(path.join(temp, 'footer-'));
+  let seen = null;
+  for (let i = 0; i < 40 && !seen; i++) {
+    const r = spawnSync(process.execPath, [path.join(root, 'scripts/start.mjs'), 'plan', '--page', 'software', '--has', 'ui', '--seed', 'footer-' + i, '--no-recent', '--no-record', '--redeal', '--history', '.taste-skill/history.json'], { cwd: sf, encoding: 'utf8', windowsHide: true, timeout: 60000 });
+    assert.equal(r.status, 0, r.stderr);
+    const line = (r.stdout.match(/^  footer +(.*)$/m) || [])[1] || '';
+    if (/^footer-statement/.test(line)) seen = line;
+    else assert.ok(!/footer--statement/.test(line), 'another footer names the statement class: ' + line);
+  }
+  assert.ok(seen, 'no software deal of 40 took the statement footer');
+  assert.match(seen, /the closing section, the last of main, carries class="footer--statement"/);
+  assert.ok(!/<footer class="footer footer--statement">/.test(seen) && /One statement a page: the close\./.test(seen), seen);
+  fs.rmSync(sf, { recursive: true, force: true });
+  ok('the statement footer is dealt as the close\'s lit ground with a plain <footer> after it: one statement a page');
+}
 fs.rmSync(dir, { recursive: true, force: true });
