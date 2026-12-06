@@ -307,6 +307,136 @@
    "aligns": [
     "centre"
    ]
+  },
+  {
+   "id": "object-stage",
+   "name": "Object stage under centred words",
+   "from": "Hardware, product and device makers that centre the product's name, one line and two pills at the top and stand the product large beneath on a seamless ground, its base on the fold",
+   "demo": "hero-object-stage.html",
+   "job": "The product's name as the h1 (60px, one line) with one line and two pills centred at the top, then the product itself large beneath on the page's ground: a cut-out or a render with its floor shadow, never boxed, about 70% of the width, its base on the fold.",
+   "types": {
+    "product": 3,
+    "gaming": 1,
+    "software": 0,
+    "service": 0,
+    "place": 0
+   },
+   "needs": [
+    "object|photo"
+   ],
+   "avoid": [],
+   "h1": {
+    "token": "--hb-h1-stage",
+    "size": [
+     60,
+     36
+    ],
+    "leading": 1.04,
+    "lines": [
+     1,
+     2
+    ],
+    "maxChars": 28
+   },
+   "grid": {
+    "words": "centred, the h1 at most 16em, the lead at most 40em (one or two lines), two pills 24px under it",
+    "object": "centred, at most 1000px wide (69% at 1440), from 32px under the pills to the fold; the image anchored at its foot so the base and shadow sit on the fold",
+    "below": "a phone keeps the order (name, line, pills, object at the wrap's width, centred in the space left); a tall tablet ends the hero at 56vw + 360px"
+   },
+   "at1440": {
+    "hero": "900px tall. Content edges at x 80 and 1360.",
+    "h1": "58px on 1 line (60 × the pairing's 0.96). Box 800 × 60px at x 320, y 136.",
+    "lead": "20px on 2 lines. Box 800 × 60px at x 320, y 212.",
+    "object": "1000 × 564px centred, from y 372 to the fold."
+   },
+   "at390": {
+    "hero": "844px tall. Content edges at x 24 and 366.",
+    "h1": "35px on 1 line. Box 342 × 36px at x 24, y 104.",
+    "lead": "18px on 3 lines. Box 342 × 81px at x 24, y 156.",
+    "object": "342px wide, centred in the space under the stacked buttons."
+   },
+   "moment": "the dealt entrance only (fade: the words and the object come up together); a product film that plays once, or a render that turns on scroll (assets/objects/product-render), may take the still's place on a tech product",
+   "moments": [],
+   "grounds": [],
+   "effects": [],
+   "mistakes": [
+    "a lifestyle scene instead of the object",
+    "three buttons",
+    "a glow or a gradient blob behind the object",
+    "the object in a grey box or a card",
+    "another model or another kind of product than the one sold"
+   ],
+   "scales": [
+    "quiet"
+   ],
+   "aligns": [
+    "centre"
+   ]
+  },
+  {
+   "id": "object-flank",
+   "name": "Object with name left and price right",
+   "from": "Shops for one hero product (a lamp, a bike, a ring, a speaker) that stand it full height in the middle with its name at its left and the price and one small button at its right, all on one line at mid height",
+   "demo": "hero-object-flank.html",
+   "job": "The product stands full height in the middle (a cut-out or render on the page's ground, 85% of the screen under the bar); its name is the h1 at its left (52px, the kind of thing in grey on the second line) and the price with one small pill at its right, on the same line at mid height. Nothing above or below.",
+   "types": {
+    "product": 3,
+    "software": 0,
+    "service": 0,
+    "place": 0,
+    "gaming": 0
+   },
+   "needs": [
+    "object|photo"
+   ],
+   "avoid": [],
+   "h1": {
+    "token": "--hb-h1-flank",
+    "size": [
+     52,
+     36
+    ],
+    "leading": 1.06,
+    "lines": [
+     2,
+     2
+    ],
+    "maxChars": 20
+   },
+   "grid": {
+    "object": "centred, behind the words, from 4% to 97% of the hero's height under the bar, at most 62vw (1000px) wide, contained and anchored at its foot",
+    "name": "on the left line at mid height, at most 8.5em: the name on line one, the kind of thing in --muted on line two",
+    "buy": "on the right line, the same mid line: the price (16px, its material or finish in 14px under it) and one 36px pill",
+    "below": "a tablet sets the name and the buy row on the hero's foot; a phone puts the object on top (the space left, at least 260px), the name under it and the price and pill on one row"
+   },
+   "at1440": {
+    "hero": "900px tall. Content edges at x 80 and 1360.",
+    "object": "about 815 × 760px centred from y 105.",
+    "h1": "47px on 2 lines (52 × the pairing's 0.9). Box 398 × 99px at x 80, y 436.",
+    "buy": "the pill 102 × 36px ending at x 1360, y 468; the price left of it."
+   },
+   "at390": {
+    "hero": "844px tall. Content edges at x 24 and 366.",
+    "object": "342px wide in the top 600px.",
+    "h1": "32px on 2 lines. Box 342 × 69px at x 24, y 673.",
+    "buy": "the price left, the pill 102 × 44px right, on one row at y 767."
+   },
+   "moment": "the dealt entrance only (fade); a slowly turning render (assets/objects/product-render with its turn) or the object's own film may replace the still on a tech product; reduced motion shows the still",
+   "moments": [],
+   "grounds": [],
+   "effects": [],
+   "mistakes": [
+    "a long name that wraps and breaks the line: two to four words",
+    "name and price too small to read as a headline for an unknown brand",
+    "a busy lifestyle photograph instead of a studio shot or render",
+    "words over the object's busiest part: the name and price stand where the object leaves air"
+   ],
+   "scales": [
+    "quiet"
+   ],
+   "aligns": [
+    "left"
+   ]
   }
  ]
 }

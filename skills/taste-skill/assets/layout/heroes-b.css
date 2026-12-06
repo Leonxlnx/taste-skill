@@ -10,6 +10,8 @@
   --hb-h1-halves: calc(var(--ly-scale) * 96px);                                         /* 96, capped by its half: split-halves */
   --hb-h1-object: calc(var(--ly-scale) * clamp(40px, 3.048vw + 28.11px, 72px));        /* 72 / 40: object-then-words */
   --hb-h1-prompt: calc(var(--ly-scale) * clamp(38px, 2.857vw + 26.86px, 68px));        /* 68 / 38: prompt-centre */
+  --hb-h1-stage: calc(var(--ly-scale) * clamp(36px, 2.286vw + 27.09px, 60px));         /* 60 / 36: object-stage */
+  --hb-h1-flank: calc(var(--ly-scale) * clamp(36px, 1.524vw + 30.06px, 52px));         /* 52 / 36: object-flank */
 }
 
 /* The quiet-page rule in layout.css (:root:not([data-temper=lively|loud]) .hero h1) sets every hero headline to
@@ -167,4 +169,56 @@ main > .hero--prompt-centre { height: clamp(calc(var(--vh100, 100svh) * .72 + 2p
   .hb-ask__field { padding: 16px 14px 12px 16px; border-radius: 16px; }
   .hb-ask__field textarea { font-size: 17px; min-height: 76px; }
   .hb-chips li:nth-child(n+4) { display: none; }
+}
+
+/* ------------------------------------------------------------ object-stage
+   The product's name and one line centred at the top, two pills, and the product itself large beneath on the
+   page's ground (a cut-out or a render with its floor shadow, never boxed): 1000px wide at 1440 (69%), its base on
+   the fold. A phone gives it the width (92%) under the words. */
+main > .hero--object-stage { height: clamp(calc(var(--vh100, 100svh) * .72 + 2px), calc(56vw + 360px), var(--vh100, 100svh)); min-height: 640px; padding: calc(var(--nav) + var(--s-8)) 0 0; overflow: hidden; }
+.hero--object-stage > .wrap { height: 100%; }
+.hero--object-stage .hero__in { height: 100%; align-items: center; text-align: center; }
+:root .hero.hero--object-stage h1 { font-size: var(--hb-h1-stage); line-height: 1.04; width: auto; max-width: 16em; margin-inline: auto; letter-spacing: -0.025em; }
+.hero--object-stage .hero__lead { margin: var(--s-4) auto 0; max-width: 40em; }
+.hero--object-stage .btn-row { justify-content: center; margin-top: var(--s-5); }
+.hb-stage { position: relative; flex: 1 1 auto; min-height: 0; width: min(100%, 1000px); margin-top: var(--s-6); }
+.hb-stage > img { position: absolute; left: 50%; bottom: -2%; translate: -50% 0; width: 100%; height: auto; max-height: 100%; object-fit: contain; object-position: 50% 100%; }
+@media (max-width: 1023px) { .hb-stage { width: 100%; } }
+@media (max-width: 639px) {
+  main > .hero--object-stage { height: auto; min-height: var(--vh100, 100svh); padding-top: calc(var(--nav) + var(--s-7)); }
+  .hero--object-stage .hero__in { min-height: calc(var(--vh100, 100svh) - var(--nav) - var(--s-7)); }
+  .hb-stage { min-height: 220px; margin-top: var(--s-5); }
+  .hb-stage > img { top: 50%; bottom: auto; translate: -50% -50%; }
+}
+
+/* ------------------------------------------------------------ object-flank
+   The product stands full height in the middle (a cut-out or render, 85% of the screen under the bar, about 57%
+   of the width); its name sits at its left and the price with one small pill at its right, both on one line at
+   mid height. Nothing above or below. A phone puts the object on top (58% of the screen), the name under it and
+   the price and pill on one row. */
+main > .hero--object-flank { height: clamp(calc(var(--vh100, 100svh) * .72 + 2px), calc(56vw + 360px), var(--vh100, 100svh)); min-height: 600px; padding: var(--nav) 0 0; overflow: hidden; }
+.hero--object-flank > .wrap { height: 100%; }
+.hb-flank { position: relative; height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.hb-flank__obj { position: absolute; z-index: -1; left: 50%; top: 4%; bottom: 3%; translate: -50% 0; width: min(62vw, 1000px); }
+.hb-flank__obj img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+.hb-flank__name { align-self: center; }
+:root .hero.hero--object-flank h1 { font-size: var(--hb-h1-flank); line-height: 1.06; width: auto; max-width: 8.5em; letter-spacing: -0.02em; font-weight: 500; }
+.hb-flank__name h1 .muted { display: block; color: var(--muted); font-weight: 400; }
+.hb-flank__buy { display: flex; align-items: center; gap: var(--s-4); justify-self: end; }
+.hb-flank__price { display: grid; text-align: right; font-size: var(--t-body); font-weight: 500; font-variant-numeric: tabular-nums; }
+.hb-flank__price small { font-size: var(--t-small); font-weight: 400; color: var(--muted); }
+.hero--object-flank .btn { height: var(--btn-h-sm); padding-inline: var(--s-4); font-size: var(--t-small); }
+@media (max-width: 1023px) {
+  .hb-flank__obj { width: 76vw; top: 10%; bottom: 14%; }
+  .hb-flank { align-items: end; padding-bottom: var(--s-7); }
+  .hb-flank__name { align-self: end; }
+}
+@media (max-width: 639px) {
+  main > .hero--object-flank { height: auto; min-height: var(--vh100, 100svh); }
+  .hb-flank { min-height: calc(var(--vh100, 100svh) - var(--nav)); grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(260px, 1fr) auto auto; align-items: end; row-gap: var(--s-5); padding-bottom: var(--s-6); }
+  .hb-flank__obj { position: relative; z-index: 0; left: auto; top: auto; bottom: auto; translate: none; width: 100%; height: 100%; grid-row: 1; }
+  .hb-flank__obj img { position: absolute; inset: 0; object-position: 50% 62%; }
+  :root .hero.hero--object-flank h1 { max-width: none; }
+  .hb-flank__buy { justify-self: stretch; justify-content: space-between; }
+  .hb-flank__price { text-align: left; }
 }
