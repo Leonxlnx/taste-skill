@@ -37,5 +37,24 @@
    "reveal:up"
   ],
   "summary": "The band is a grid of faint rounded squares; fourteen of them, scattered, hold a partner; the heading and a button stand in the empty middle."
+ },
+ {
+  "id": "sec-integrations-name-cloud",
+  "file": "assets/sections/sec-integrations-name-cloud.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "integrations",
+  "needs": {
+   "names": "16-24 formats, standards or APIs",
+   "words": "a heading, one line, a link"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger"
+  ],
+  "summary": "Text at the left; at the right a loose cloud of format and standard names in the display face, a few on a filled chip."
  }
 ]
