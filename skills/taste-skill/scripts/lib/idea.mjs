@@ -136,7 +136,7 @@ const TUNE = {
   'testimonial-slider': { families: ['testimonials', 'testimonial', 'reviews', 'quote-row', 'quotes'], not: /\bpreviews?\b/i },
   'three-card-row': { families: ['feature-grid', 'features', 'feature-cards', 'card-grid'], also: /\bthree (?:feature |benefit )?(?:cards|tiles|columns)\b|\bcards? in a row\b/i },
   'stats-row': { families: ['figures', 'stats', 'evidence', 'stats-row', 'numbers'], also: /\b(?:three|four) (?:big )?(?:figures|numbers|stats)\b|\bbig numbers\b/i },
-  'pricing-table': { families: ['pricing', 'plans', 'price-and-delivery', 'pricing-table'], also: /\b(?:two|three|four) plans\b|\bplans side by side\b|\bplan cards\b/i, not: /\bfloor plans?\b|\bseat plans?\b|\broom plans?\b/i },
+  'pricing-table': { families: ['pricing', 'plans', 'price-and-delivery', 'pricing-table'], pattern: /\bpricing table\b|\bthree plans\b|\b(?:plan|pricing|price|feature|tier) comparison\b|\bcomparison (?:table|ticks|grid)\b|\bplans? side by side\b|\bplan cards\b|\bfree and (?:a )?(?:paid|pro) plan\b/i },
   'faq-accordion': { families: ['faq', 'question-list', 'questions', 'faqs'], not: /\bvisitor'?s? question\b/i },
   'closing-cta-band': { families: ['closing-action', 'close', 'cta', 'closing', 'close-cta'] },
   'team-grid': { families: ['team', 'people', 'team-grid'] },
@@ -288,9 +288,12 @@ export function alternativesFor(g, row, lib, kind, mat, forms = [], matcher = nu
     if (matcher && matcher.textMatch(b.id.replace(/-/g, ' ') + ' ' + b.does)) continue;
     out.push({ id: b.id, type: b.type, does: one(b.does), where: b.where });
   }
-  if (out.length < 2) for (const x of movesFor([row.form, row.shows].join(' '), lib, kind, mat, 4, ['type', 'colour', 'copy'])) {
-    if (out.length >= 2) break;
-    if (!out.some(o => o.id === x.id)) out.push({ id: x.id, type: 'move', level: x.level, does: x.what });
+  // too few: the worked own sections and kit sections closest to the row's own words (an inventory for a size table),
+  // never one that is itself a generic form
+  if (out.length < 2) for (const x of blocksFor([row.form, row.shows].join(' '), lib, kind, mat, 8)) {
+    if (out.length >= 3) break;
+    if (!['own', 'section', 'recipe'].includes(x.type) || out.some(o => o.id === x.id) || (matcher && matcher.textMatch(x.id.replace(/^[a-z]+:/, '').replace(/-/g, ' ') + ' ' + x.does))) continue;
+    out.push({ id: x.id, type: x.type, does: one(x.does), where: x.where });
   }
   return out.slice(0, 4);
 }
@@ -330,12 +333,18 @@ export function checkIdea({ rows, signature, idea, lib, kind = null, rowForms = 
   const ids = knownIds(lib);
   const out = [];
   for (const row of rows) {
-    const own = idea.rows.get(row.id) || '';
+    // (the labels of an idea line, "form:" and "motion:", are no craft words)
+    const said = idea.rows.get(row.id) || '';
+    const own = said.replace(/\b(?:form|motion)\s*:/gi, ' ');
     const isSig = signature && signature.id === row.id;
     const words = [row.form, row.shows, own, isSig ? signature.what + ' ' + signature.how : ''].join(' ');
-    const hit = M.rowMatch(row);
+    let hit = M.rowMatch(row);
     const r = { id: row.id, family: row.family || null, signature: !!isSig };
-    const motionText = (own.match(/\bmotion\s*:\s*([^|]+)/i) || [])[1] || '';
+    // a row in a generic family (a product shelf, a pricing row) whose own words carry two motion moves or more (letters
+    // rising from masks, a pin with a scrub) is an own take on that family, not the common form
+    const moves3 = [...craftTerms([row.form, own].join(' '))].filter(t => CRAFT_WEIGHT[t] === 3);
+    if (hit && hit.by === 'family' && moves3.length >= 2) { r.ownTake = hit.g.id; hit = null; }
+    const motionText = (said.match(/\bmotion\s*:\s*([^|]+)/i) || [])[1] || '';
     const motionGeneric = M.motionMatch(motionText);
     if (motionGeneric) r.motion = { verdict: 'generic', generic: motionGeneric.id, share: motionGeneric.share, alternatives: alternativesFor(motionGeneric, row, lib, kind, mat, [], M) };
     if (hit) {

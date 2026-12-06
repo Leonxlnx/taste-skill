@@ -70,7 +70,7 @@ const record = {
   rows: result.rows.map(r => ({
     id: r.id, verdict: r.verdict,
     ...(r.generic ? { generic: r.generic, share: r.share } : {}),
-    ...(r.took ? { took: r.took } : {}), ...(r.unlike ? { unlike: r.unlike } : {}),
+    ...(r.took ? { took: r.took } : {}), ...(r.ownTake ? { ownTake: r.ownTake } : {}), ...(r.unlike ? { unlike: r.unlike } : {}),
     ...(r.alternatives ? { alternatives: r.alternatives.map(a => a.id) } : {}),
     ...(r.blocks ? { blocks: r.blocks.map(b => b.id), moves: r.moves.map(m => m.id) } : {}),
     ...(r.motion ? { motion: { verdict: r.motion.verdict, generic: r.motion.generic, alternatives: r.motion.alternatives.map(a => a.id) } } : {}),
@@ -90,10 +90,10 @@ const pad = s => s.padEnd(Math.max(...result.rows.map(r => r.id.length)) + 2);
 for (const r of result.rows) {
   L.push('');
   if (r.verdict === 'own') {
-    L.push(`#${pad(r.id)}OWN${r.signature ? ' (signature)' : ''}${r.craft.length ? '  craft: ' + r.craft.join(', ') : ''}`);
+    L.push(`#${pad(r.id)}OWN${r.signature ? ' (signature)' : ''}${r.ownTake ? ' (its own take on ' + r.ownTake + ')' : ''}${r.craft.length ? '  craft: ' + r.craft.join(', ') : ''}`);
     if (r.blocks.length) { L.push('  build it from:'); for (const b of r.blocks) L.push(`    ${b.id}  ${b.does}  [${b.where}]`); }
-    else L.push('  no block shares its craft words: name the moves in idea.md (pin, scrub, mask, count, draw ...), or build it in own-css');
-    if (r.moves.length) { L.push('  studied moves to learn the craft from (library.mjs moves --show <id>):'); for (const m of r.moves) L.push(`    ${m.id} (${m.level})  ${m.what}`); }
+    else L.push(r.hero ? '  the hero: its layout and entrance are dealt in step 4; name a move in idea.md for a moment of its own' : '  no block shares its craft words: name the moves in idea.md (pin, scrub, mask, count, draw ...), or build it in own-css');
+    if (r.moves.length) { L.push('  studied moves to learn the craft from (library.mjs moves <id>):'); for (const m of r.moves) L.push(`    ${m.id} (${m.level})  ${m.what}`); }
   } else {
     const tag = r.verdict === 'generic' ? 'GENERIC' : r.verdict === 'kept' ? 'GENERIC, KEPT' : 'GENERIC, ALTERNATIVE TAKEN';
     L.push(`#${pad(r.id)}${tag}${r.signature ? ' (signature)' : ''}  ${r.generic}: ${r.form.toLowerCase()}, on ${pct(r.share)} of studied sites`);
