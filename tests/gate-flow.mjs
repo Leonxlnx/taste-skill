@@ -484,6 +484,8 @@ for (const whole of [false, true]) {
   r = gate(dir, [], { env });
   check(/^GATE: FAIL 1 \(polish-missing: the polish step, not a round\)/.test(r.last) && has(dir, 'build.json') && state(dir).round === 1 && /inspect\.mjs" "index\.html" --round/.test(r.out),
     `every check passes at the build's last round: the polish step is open, no round spent, the build stays open (${r.last})`, r.out);
+  // r11 Tempo: polish changes after the last round brought new FAILs; the polish step names the quick check before the gate
+  check(/consistency.mjs index.html --quick --widths 1440,390/.test(r.out), `the polish step names the quick check to run before the last gate round`, r.out);
   fs.writeFileSync(path.join(dir, '.taste-skill', 'waivers.json'), JSON.stringify([{ check: 'polish-missing', target: '.taste-skill/polish.md', reason: 'a stand-in reason, long enough' }]));
   r = gate(dir, [], { env });
   check(/^GATE: FAIL 1 \(polish-missing/.test(r.last), `  a waiver does not waive it (${r.last})`, r.out);

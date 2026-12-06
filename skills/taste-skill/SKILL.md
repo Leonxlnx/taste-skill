@@ -296,7 +296,8 @@ world within the limits of `expressive.md`, each naming its source.
    (`craft-checklist.json`). Under **Changed** of that round in `.taste-skill/polish.md`, write
    one line per visual you change: its id and what reads cheaper, in numbers (tones, shadows,
    share of the frame, rows, line weights), the signature section first. Change the page, run
-   `inspect.mjs --round` again, look at the new crops, then the gate. It wants two rounds at
+   `inspect.mjs --round` again, look at the new crops, run `consistency.mjs index.html --quick --widths 1440,390`
+   on what you changed and fix its FAILs, then the gate: a polish change that breaks a check costs the last round. It wants two rounds at
    least and a change listed before the last; a larger edit after the last round asks for one
    more. The polish step is never a round and cannot be waived.
 
