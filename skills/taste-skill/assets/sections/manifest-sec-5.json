@@ -1,0 +1,3 @@
+[
+ {"id":"sec-pricing-range-dominant","file":"assets/sections/sec-pricing-range-dominant.html","kinds":["service","studio"],"form":"pricing","needs":{"plans":1,"shape":"price board","price":"one quoted range (the high end at most about twice the low)","list":"3 real jobs from across the range, a fee each; 4-6 things the fee covers","action":1},"motion":["reveal:lines","reveal:stagger","reveal:up"],"summary":"One service quoted as a range and set as the picture: the range in the display face at twice the h2 on seven columns, three real jobs from across it in three columns under it (the fee over the job), and on the right what the fee covers, one button and its term."}
+]
