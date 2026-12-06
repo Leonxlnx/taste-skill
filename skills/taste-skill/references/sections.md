@@ -91,7 +91,7 @@ Build the palette, type pairing, hero, entrance, nav, footer, close, buttons, ma
 - `story` names the dealt shape from `library/stories.json` with its beats, its thread and how it is faked (`story.md`). Keep it or name a better fit on plan line 3. Keep non-tech heroes off bands.
 - `density` sets `data-density="open|regular|compact"` on `html`. Follow `align` for left headings throughout or centred heads on proof and close. Apply `pictures` to picture corners: square, soft, or soft with one shaped mask.
 - `composition` suggests a layout for photographs with words. Use it where it fits. A different form for steps, plans or a central view is part of the plan. Name the own sections. Each `ideas <id>: <line>` is one of four prompts to try or leave. `sub <name>: <why>` names the sub-skill to read (`compose.md`).
-- Every page takes at least two scroll-driven moments that suit its content (house rule 5), quiet pages too. A scene needs suitable material and a request or a lively or loud temper. See `moments.md` and `scenes.md`.
+- Every page takes one big moment (house rule 5), quiet pages too: the dealt scene, or a kit section that holds its stage where no scene fits the material. Further scroll moves are optional. See `moments.md` and `scenes.md`.
 - **Nav** (direct links unless several related destinations share a panel; one fixed, opaque bar on the `.wrap`; `system.md`): `nav-mega` (link columns and one
   picture card in the panel), `nav-cards` (three or four picture cards), `nav-centre` (the words in
   the middle), `nav-split` (the words left, the name in the middle). `nav--tone` puts the bar on the

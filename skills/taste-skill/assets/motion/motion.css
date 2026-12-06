@@ -292,9 +292,13 @@ html.m-live [data-reveal="clip"].m-rv:not(.is-in)::after { transform: scaleY(1);
 /* scroll progress: --m-p runs 0 to 1 on a CSS view timeline (m-sdt) or from motion.js's one rAF loop.
    data-range: cover (default, entering to leaving), enter (entering to the middle), exit, contain (a pinned part) */
 @keyframes m-p { from { --m-p: 0; } to { --m-p: 1; } }
-html.m-live.m-sdt :is([data-scroll="scrub"], [data-scroll="parallax"], [data-scroll="grow"], [data-scroll="words"], [data-scroll="pan"].m-pan-on) {
+html.m-live.m-sdt :is([data-scroll="scrub"], [data-scroll="parallax"], [data-scroll="grow"], [data-scroll="words"], [data-scroll="pan"].m-pan-on,
+  [data-scroll="line"], [data-scroll="gap"], [data-scroll="open"], [data-scroll="wipe"], [data-scroll="sequence"].m-seq-on) {
   animation: m-p linear both; animation-timeline: view();
 }
+/* gap, open and wipe are done by the middle of the screen; a sequence runs while it is pinned */
+html.m-live.m-sdt :is([data-scroll="gap"], [data-scroll="open"], [data-scroll="wipe"]):not([data-range]) { animation-range: cover 0% cover 50%; }
+html.m-live.m-sdt [data-scroll="sequence"].m-seq-on { animation-range: contain; }
 html.m-live.m-sdt [data-scroll][data-range="enter"] { animation-range: cover 0% cover 50%; }
 html.m-live.m-sdt [data-scroll][data-range="exit"] { animation-range: cover 50% cover 100%; }
 html.m-live.m-sdt :is([data-scroll][data-range="contain"], [data-scroll="pan"].m-pan-on) { animation-range: contain; }
@@ -310,6 +314,55 @@ html.m-live [data-scroll="parallax"] > :is(img, video, picture) { translate: 0 c
 /* grow: a picture rises from an inset frame (--from, .76) to the full bleed as it comes to the middle */
 html.m-live [data-scroll="grow"] { scale: calc(var(--from, .76) + (1 - var(--from, .76)) * var(--m-p)); transform-origin: 50% 50%; will-change: scale; }
 html.m-live [data-scroll="grow"] > :is(img, video) { scale: calc(1.16 - .16 * var(--m-p)); }
+
+html.m-live [data-scroll="grow"][data-from="deep"] { --from: .4; }
+
+/* The moves below are the library's most used ones as code, each at a range a visitor sees (references/motion.md,
+   Moves as code). All rest in their finished state: without script, under reduced motion and in a still nothing is
+   moved or clipped.
+
+   line: two or three display rows ([data-line]) slide past each other, --travel (14vw) over one pass of the screen */
+[data-scroll="line"] { overflow: clip; }
+[data-scroll="line"] [data-line] { display: block; white-space: nowrap; }
+html.m-live [data-scroll="line"] [data-line] { translate: calc((.5 - var(--m-p)) * var(--travel, 14vw)) 0; will-change: translate; }
+html.m-live [data-scroll="line"] [data-line]:nth-child(even) { translate: calc((var(--m-p) - .5) * var(--travel, 14vw)) 0; }
+
+/* gap: a display heading in two halves ([data-gap], first and last child) with one picture frame between them. The
+   halves start together over the small picture and part by --gap (30vw) as it grows from .4; at rest: word, picture, word */
+[data-scroll="gap"] { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: var(--s-6, 32px); }
+[data-scroll="gap"] > [data-gap] { position: relative; z-index: 1; white-space: nowrap; }
+[data-scroll="gap"] > [data-gap]:first-child { justify-self: end; }
+[data-scroll="gap"] > [data-gap]:last-child { justify-self: start; }
+@media (min-width: 768px) {
+  html.m-live [data-scroll="gap"] > [data-gap]:first-child { translate: calc((1 - var(--m-p)) * var(--gap, 30vw) / 2) 0; will-change: translate; }
+  html.m-live [data-scroll="gap"] > [data-gap]:last-child { translate: calc((1 - var(--m-p)) * var(--gap, 30vw) / -2) 0; will-change: translate; }
+  html.m-live [data-scroll="gap"] > :not([data-gap]) { scale: calc(.4 + .6 * var(--m-p)); will-change: scale; }
+}
+@media (max-width: 767px) {
+  [data-scroll="gap"] { grid-template-columns: 1fr; justify-items: center; row-gap: var(--s-5, 24px); }
+  [data-scroll="gap"] > [data-gap] { justify-self: center !important; white-space: normal; text-align: center; }
+}
+
+/* open: a full-width picture frame opens from an inset, rounded window (18% and 22% in) to the full bleed while its
+   picture settles from 1.2 */
+[data-scroll="open"] { overflow: clip; }
+html.m-live [data-scroll="open"] { clip-path: inset(calc((1 - var(--m-p)) * 18%) calc((1 - var(--m-p)) * 22%) round calc((1 - var(--m-p)) * 32px)); will-change: clip-path; }
+html.m-live [data-scroll="open"] > :is(img, video, picture) { scale: calc(1.2 - .2 * var(--m-p)); }
+
+/* wipe: a section on its own ground opens over the page as a circle that grows from its top edge (data-wipe="side":
+   as an edge that crosses from the left); open by the time it reaches the middle of the screen */
+html.m-live [data-scroll="wipe"] { clip-path: circle(calc(var(--m-p) * 160%) at 50% 0%); will-change: clip-path; }
+html.m-live [data-scroll="wipe"][data-wipe="side"] { clip-path: inset(0 calc((1 - var(--m-p)) * 100%) 0 0); }
+
+/* sequence: a pinned screen of pictures ([data-seq-stage] holding two to six [data-seq] frames). On a desktop with
+   motion the stage is held and each frame wipes up over the last, one screen of scroll a frame (motion.js sets --n and
+   --i and the class m-seq-on); elsewhere the frames stand one under the other */
+[data-scroll="sequence"] [data-seq-stage] { display: grid; gap: var(--s-6, 32px); }
+[data-scroll="sequence"].m-seq-on { height: calc(var(--vh100, 100svh) * var(--n, 3)); }
+[data-scroll="sequence"].m-seq-on [data-seq-stage] { position: sticky; top: 0; height: var(--vh100, 100svh); overflow: clip; gap: 0; }
+[data-scroll="sequence"].m-seq-on [data-seq] { grid-area: 1 / 1; min-height: 0; height: 100%; margin: 0;
+  clip-path: inset(calc((1 - clamp(0, var(--m-p) * (var(--n, 3) - 1) - var(--i, 0) + 1, 1)) * 100%) 0 0 0); will-change: clip-path; }
+[data-scroll="sequence"].m-seq-on [data-seq] > :is(img, video, picture) { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 /* words: a statement lights up word by word (never from 0: a stopped scroll still reads) */
 html.m-live [data-scroll="words"] .m-word { opacity: clamp(.2, calc(var(--m-p) * 1.35 * var(--n, 20) - var(--i, 0)), 1); }

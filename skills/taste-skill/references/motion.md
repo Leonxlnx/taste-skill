@@ -1,15 +1,25 @@
 # Motion
 
-Every page moves, quiet pages too. Of 181 company sites in the library, 98 reveal headings by line, and most carry six to eight motion moves: 73 pin a sequence, 55 run a marquee, 47 scrub with the scroll, 43 use parallax. The motion is calm and finished: it shows how the page is built, then gets out of the way.
+Every page moves, quiet pages too, and every page has one big moment. Of 93 professional sites studied in December, 52 have a big animation (studios, apps and AI products nearly all; a coffee shop or a food shop seldom), and only 28 have a second scroll moment beyond the header, a marquee or a loop: good sites do one moment fully. Their reveals are small: 800ms, 14px of travel and 78ms apart at the median, and 36 reveal by fades alone. 46 animate text: line masks 14, rotating words 12, counters 10, marquee text 10, letters 8, typed text 6, words lit by the scroll 4. The motion is calm and finished: it shows how the page is built, then one moment is worth remembering.
 
-## The rule for every page
+## The floor: every section
 
 - **Hero entrance.** A stagger: the headline by line, then the lead, the actions and the picture. Write `data-enter="stagger"` on the `.hero`.
 - **A reveal in every content section.** Heading lines rise from a mask, the content staggers, pictures reveal by clip or scale.
-- **At least two scroll-driven moments** that suit the content: a pin with steps, scrub, horizontal pan, sticky stack, parallax, media scale, marquee, colour turn or counter. Shader and WebGL stay on tech and gaming pages.
 - **Hover** on buttons, cards, links and pictures.
+- **Further scroll moves are optional.** The plan offers two or three for its rows; build one where it suits the content, at a range a visitor sees (about 80px of travel or .15 of scale; a picture that scales from .93 does not count): a pinned picture sequence, a horizontal pan, a sticky stack, parallax, a grow, a display line scrub, a split headline gap, a colour wipe or a counter. The big moment comes first and is done fully. Shader and WebGL stay on tech and gaming pages.
 
-Timing: reveals take 600 to 900ms on `cubic-bezier(.16,1,.3,1)` (`--m-out-ease`) or `(.22,1,.36,1)` (`--m-soft-ease`), stagger 60 to 90ms, travel 16 to 32px. Never a bounce. Transform and opacity only.
+Reveal timing (the studied sites' median: 800ms, 14px, 78ms apart; the hero entrance 950ms, the middle half 525 to 1950ms): the hero entrance as a whole may run to about 1.2s; a reveal takes 600 to 900ms on `cubic-bezier(.16,1,.3,1)` (`--m-out-ease`) or `(.22,1,.36,1)` (`--m-soft-ease`), stagger 60 to 90ms, travel 16 to 32px. Never a bounce. Transform, clip and opacity only. This timing is for reveals. A dealt move keeps the range of its attribute, and the big moment its own.
+
+## The peak: one big moment a page
+
+Reveals show how a page is built; nobody remembers them. Every page, a quiet one too, has **one big moment: a held or scrubbed stage that changes at least half the screen over 1.5 to 3 screens of scroll, built from the dealt scene or kit section, finished to the bar of the studied sites.**
+
+- **Dealt, never invented from nothing.** The plan's `big moment` line names it: a scene from `assets/scenes` (`scenes.md`) that fits the page's material, or, where no scene fits, a kit section that holds its stage (`sec-pinned-giant-word-sequence`, `sec-pinned-stacking-sheets-safe-area-frames`, `sec-split-title-closing-on-growing-media`). Copy it and put the page's own words and pictures in.
+- **Kept whole.** Its pin, its sizes and its range stay as the file has them. A giant word stays giant; a scene set to one screen passes in under a second of wheel, so the page's one scene may hold up to 3 screens.
+- **One.** A second set piece (a moment, on a lively or loud page) stands in another third of the page with a plain section between. Everything else on the page is the floor.
+- **Measured.** The gate's `motion-big` walks the page with motion on and FAILs a page with no stage held for a screen of scroll or more while at least 40% of the viewport changes inside it (on the pixels: a sticky picture a fifth of the screen wide does not count). The close look films it: `inspect.mjs` puts six frames across every held stage on `moments-1440.jpg`. Look at the strip before you call the page done.
+- **Still correct at rest.** Reduced motion, no script and a still show its finished composition, complete and in reading order.
 
 ## The attributes
 
@@ -29,7 +39,12 @@ Load `assets/motion/motion.css` after the component styles and `motion.js` as a 
 | `data-scroll="pan"` | a block holding `[data-pan-stage] > [data-pan-track]` | A row of cards. On a desktop it is pinned and the page scroll moves it sideways; elsewhere it scrolls by touch with snap. |
 | `data-scroll="stack"` | a list of `[data-stack-card]` | The cards stick one over the other; the one underneath steps back to .95. |
 | `data-scroll="parallax"` | a frame with its own height or aspect-ratio, holding one picture | The picture travels `--depth` (96px) more slowly than its frame. |
-| `data-scroll="grow"` | a full-bleed picture frame | It grows from an inset frame (`--from`, .76) to the full bleed as it reaches the middle. |
+| `data-scroll="grow"` | a full-bleed picture frame | It grows from an inset frame (`--from`, .76) to the full bleed as it reaches the middle. `data-from="deep"` starts at .4. |
+| `data-scroll="line"` | a block of two or three `[data-line]` rows at display size | The rows slide past each other, `--travel` (14vw) over one pass of the screen. |
+| `data-scroll="gap"` | a display heading: `[data-gap]`, one picture frame, `[data-gap]` | The two halves start together over the small picture and part by `--gap` (30vw) while it grows from .4. |
+| `data-scroll="open"` | a full-width picture frame | It opens from an inset, rounded window (18% and 22% in) to the full bleed; the picture settles from 1.2. |
+| `data-scroll="wipe"` | a section on its own ground | The section opens over the page as a circle growing from its top edge (`data-wipe="side"`: an edge crossing from the left). |
+| `data-scroll="sequence"` | a block holding `[data-seq-stage]` with two to six `[data-seq]` frames | The stage is pinned and each frame wipes up over the last, one screen of scroll a frame. |
 | `data-scroll="scrub"` | any block | It gets `--m-p` from 0 to 1 as it crosses the screen; write the transform in your CSS. `data-range` picks `cover` (default), `enter`, `exit` or `contain`. |
 | `data-scroll="words"` | a statement (or its `[data-words]` child) | Its words light up in reading order as it rises, from 20% to full. |
 | `data-scroll="marquee"` | a block holding `[data-marquee-track]` | The row drifts sideways (`data-speed`, 48px a second) and stops under the pointer. |
@@ -44,6 +59,27 @@ How it holds:
 - Scroll progress runs on a CSS view timeline where the browser has one, else on one light rAF loop. Reveals use one IntersectionObserver.
 - A block already on the first screen when the script runs stays as it was painted. Never fade content in from 0 with a scroll-driven animation: `words` stops at 20%.
 
+## Moves as code
+
+The library's most used moves, each as one attribute at a range a visitor sees. The plan prints the attribute under every dealt move (its `build` line). All of them are on one page: `assets/motion/moves.html`.
+
+| Dealt move (library kind) | Attribute | Range | Phone | Reduced motion, no script, a still |
+|---|---|---|---|---|
+| text split reveal | `data-reveal="lines"` on every heading | lines rise from a mask, 90ms apart | the same | the heading in place |
+| display line scrub (text split, scroll scrub) | `data-scroll="line"` with `[data-line]` rows | 14vw of travel a row, opposite ways | the same | the rows in place, unmoved |
+| split headline gap (scroll scrub) | `data-scroll="gap"` with two `[data-gap]` and one frame | the halves part by 30vw, the picture grows from .4 | word, picture, word, one under the other, still | word, picture, word in a row |
+| media scale | `data-scroll="grow" data-from="deep"` | scale .4 to 1 | the same | full size |
+| inset to full bleed (media scale) | `data-scroll="open"` | inset 18% and 22%, radius 32px, to 0; picture 1.2 to 1 | the same | the full bleed |
+| colour wipe (colour turn) | `data-scroll="wipe"` on the section | a circle from 0 to past the section's corners | the same | the section on its ground |
+| colour turn | `data-scroll="turn"` | the ground and ink cross-fade once | the same | the section on its ground |
+| pinned picture sequence (pin sequence) | `data-scroll="sequence"` | one screen of scroll a frame, each wiping up 100% | the frames one under the other | the frames one under the other |
+| pinned steps (pin sequence) | `data-scroll="steps"` | a sticky stage, a step a screen at most | each step with its picture | each step with its picture |
+| horizontal pan | `data-scroll="pan"` | pinned for the width of the track | touch scroll with snap | a row that scrolls by hand |
+| parallax | `data-scroll="parallax"` | 96px (`--depth`; 160px on a full bleed) | the same | the picture centred |
+| sticky stack | `data-scroll="stack"` | each card sticks, the one under it steps back to .95 | the same | the cards in a column |
+
+A dealt move is built with its attribute at this range. Cutting it to a 16px rise or a scale from .93 is building a reveal in its place: the gate's `motion-missing` no longer counts it.
+
 ## Controls and timing
 
 Use `--m-ease: cubic-bezier(.4, 0, .2, 1)` for controls. Hover uses `--m-in` (130ms) and `--m-out` (150ms); press scales to .98 over `--m-press` (100ms). Tabs, accordion answers and menus use `--m-state` (180ms); dialogs and sheets `--m-sheet` (280ms). Keyboard focus has a visible ring.
@@ -56,4 +92,4 @@ A loop belongs inside the product window or media frame it explains. A loop over
 
 ## Never
 
-A bounce or an overshoot, a loop on a background, heading or whole card, scroll hijacking, a pin longer than one screen per step, motion that hides words a visitor stopped on. Choose each motion part by its content in `interactions.md`.
+A bounce or an overshoot, a loop on a background, heading or whole card, scroll hijacking, a pin longer than one screen per step (the page's one big moment: 3 screens in all at most), motion that hides words a visitor stopped on, a page with no big moment. Choose each motion part by its content in `interactions.md`.

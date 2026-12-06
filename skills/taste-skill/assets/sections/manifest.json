@@ -382,10 +382,16 @@
  {
   "id": "sec-pinned-giant-word-sequence",
   "file": "assets/sections/sec-pinned-giant-word-sequence.html",
+  "big": true,
+  "hold": 2.4,
   "kinds": [
    "gaming",
    "tech",
-   "software"
+   "software",
+   "product",
+   "service",
+   "studio",
+   "place"
   ],
   "needs": {
    "words": "3-6 single words with one line each"
@@ -395,11 +401,13 @@
    "reveal:up",
    "scroll:steps"
   ],
-  "summary": "One giant word at a time in the centre of a held screen, each rising out of its mask as the scroll goes on."
+  "summary": "Three to six single words, one at a time, each filling a held screen on the page's other ground and rising over the last as the scroll goes on."
  },
  {
   "id": "sec-pinned-stacking-sheets-safe-area-frames",
   "file": "assets/sections/sec-pinned-stacking-sheets-safe-area-frames.html",
+  "big": true,
+  "hold": 1.5,
   "kinds": [
    "service",
    "studio",
@@ -427,6 +435,8 @@
  {
   "id": "sec-pinned-three-step-media-panel-and-word-roller",
   "file": "assets/sections/sec-pinned-three-step-media-panel-and-word-roller.html",
+  "big": true,
+  "hold": 1.6,
   "kinds": [
    "service",
    "studio"
@@ -473,10 +483,13 @@
  {
   "id": "sec-split-title-closing-on-growing-media",
   "file": "assets/sections/sec-split-title-closing-on-growing-media.html",
+  "big": true,
+  "hold": 1,
   "kinds": [
    "studio",
    "service",
-   "product"
+   "product",
+   "place"
   ],
   "needs": {
    "photos": 1,

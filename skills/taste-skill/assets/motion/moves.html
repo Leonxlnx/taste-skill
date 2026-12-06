@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moves as code: line, gap, open, wipe, sequence, grow from .4</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="../sections/sections.css">
+<style>
+/* The six moves of references/motion.md, Moves as code, on one page: copy the block you were dealt and its few layout
+   lines. The attributes carry the motion (motion.css, motion.js); the rules here only size the type and the frames. */
+.mv-display { font-family: var(--font-display); font-weight: var(--display-weight, 400); letter-spacing: var(--display-tracking, -.015em); line-height: .92; }
+.mv-line { font-size: clamp(64px, 13vw, 200px); padding-block: var(--s-8, 64px); }
+.mv-line [data-line]:nth-child(2) { font-style: italic; text-align: right; }
+.mv-gap { font-size: clamp(56px, 10vw, 152px); }
+.mv-gap figure { margin: 0; width: clamp(200px, 28vw, 420px); aspect-ratio: 4 / 5; border-radius: var(--r, 12px); overflow: clip; }
+.mv-gap img, .mv-open img, .mv-grow img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.mv-open { height: min(88svh, 800px); margin: 0; }
+.mv-grow { margin: 0 auto; width: min(100%, 1200px); aspect-ratio: 16 / 9; border-radius: var(--r, 12px); overflow: clip; }
+.mv-wipe .wrap { display: grid; gap: var(--s-6, 32px); justify-items: center; text-align: center; }
+.mv-wipe h2 { font-size: clamp(48px, 8vw, 120px); max-width: 12ch; }
+.mv-seq [data-seq] { position: relative; }
+.mv-seq figcaption { position: absolute; left: var(--gut, 48px); bottom: var(--s-8, 64px); font-family: var(--font-display); font-size: clamp(48px, 9vw, 136px); line-height: .92; color: #fff; text-shadow: 0 2px 28px rgb(0 0 0 / .32); }
+.mv-head { display: grid; gap: var(--s-4, 16px); margin-bottom: var(--head-gap, 56px); }
+.mv-head p { color: var(--muted); max-width: 44ch; }
+</style>
+</head>
+<body>
+<main class="brand-studio">
+<section class="hero ground-base" style="min-height: 72svh; display: grid; align-items: end; padding-block: var(--s-9, 96px)">
+  <div class="wrap mv-head"><h1 class="mv-display" style="font-size: clamp(48px, 7vw, 104px); max-width: 14ch">Six moves, each at a range you can see</h1><p>Scroll. Every block below is one attribute from motion.md.</p></div>
+</section>
+
+<!-- line: display rows slide past each other, 14vw over one pass -->
+<section class="ground-base" id="line">
+  <div class="mv-display mv-line" data-scroll="line" aria-label="Drawn once, built to stay">
+    <span data-line>Drawn once, built</span>
+    <span data-line>to stay for good</span>
+  </div>
+</section>
+
+<!-- gap: two halves part by 30vw over the picture between them, which grows from .4 -->
+<section class="ground-base" id="gap">
+  <div class="wrap">
+    <h2 class="mv-display mv-gap" data-scroll="gap"><span data-gap>Quiet</span><figure><img src="../layout/img/photo-949.jpg" alt="A white spiral atrium seen from below"></figure><span data-gap>rooms</span></h2>
+  </div>
+</section>
+
+<!-- grow from .4 -->
+<section class="ground-base" id="grow">
+  <div class="wrap">
+    <div class="mv-head"><h2 data-reveal="lines">One building, start to finish</h2></div>
+    <figure class="mv-grow" data-scroll="grow" data-from="deep"><img src="../layout/img/photo-887.jpg" alt="A white housing block with rows of windows"></figure>
+  </div>
+</section>
+
+<!-- wipe: the section's own ground opens over the page as a growing circle -->
+<section class="ground-inverse mv-wipe" id="wipe" data-scroll="wipe">
+  <div class="wrap">
+    <h2 class="mv-display" data-reveal="lines">Then the evening light</h2>
+    <p data-reveal="up" style="color: var(--muted); max-width: 40ch">A section on the page's second ground arrives as a circle that opens from its top edge.</p>
+  </div>
+</section>
+
+<!-- open: an inset, rounded window opens to the full bleed -->
+<section class="ground-base" id="open" style="padding-inline: 0">
+  <figure class="mv-open" data-scroll="open"><img src="../layout/img/photo-954.jpg" alt="A pale timber stair in a white room"></figure>
+</section>
+
+<!-- sequence: a pinned screen, each frame wipes up over the last, a screen of scroll each -->
+<section class="ground-base mv-seq" id="sequence" style="padding-block: 0">
+  <div data-scroll="sequence">
+    <div data-seq-stage>
+      <figure data-seq><img src="../layout/img/photo-1081.jpg" alt="A stepped concrete building under a pale sky"><figcaption>Measure</figcaption></figure>
+      <figure data-seq><img src="../layout/img/photo-855.jpg" alt="A figure walking past a yellow wall"><figcaption>Draw</figcaption></figure>
+      <figure data-seq><img src="../layout/img/photo-1068.jpg" alt="A blue table against a blue wall"><figcaption>Build</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="ground-base">
+  <div class="wrap mv-head"><h2 data-reveal="lines">At rest, everything is in place</h2><p data-reveal="up">Without script, under reduced motion and in a still, every block above stands finished: nothing moved, nothing clipped.</p></div>
+</section>
+</main>
+<script type="module" src="motion.js"></script>
+</body>
+</html>

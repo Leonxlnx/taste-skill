@@ -19,11 +19,12 @@ main > [data-moment="photo-chapters"][data-moment]:not(.is-live) { height: auto;
 
 main > [data-moment="photo-chapters"].is-live { height: auto; min-height: 0; }
 main [data-moment="photo-chapters"].is-live[data-moment] > .mo-ph { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
-[data-moment="photo-chapters"].is-live .mo-ph__list { grid-column: 1 / span 7; }
-[data-moment="photo-chapters"].is-live .mo-ph__stage { grid-column: 8 / -1; }
-[data-moment="photo-chapters"].is-live .mo-ph__ch { padding-block: var(--s-6); }
+/* the stage is half the screen: the photograph is what changes, so it gets the room (6 Dec: a fifth of the screen read as a thumbnail) */
+[data-moment="photo-chapters"].is-live .mo-ph__list { grid-column: 1 / span 5; }
+[data-moment="photo-chapters"].is-live .mo-ph__stage { grid-column: 7 / -1; }
+[data-moment="photo-chapters"].is-live .mo-ph__ch { padding-block: var(--s-6); min-height: 46svh; align-content: center; }
 [data-moment="photo-chapters"].is-live .mo-ph__stage { position: sticky; top: calc(var(--nav) + var(--s-4)); align-self: start; width: 100%; margin: 0; padding: 0; }
 [data-moment="photo-chapters"].is-live .mo-ph__pic { margin: 0; }
-[data-moment="photo-chapters"].is-live .mo-ph__stage img { width: 100%; max-height: 42svh; object-fit: contain; }
+[data-moment="photo-chapters"].is-live .mo-ph__stage img { width: 100%; height: min(76svh, 760px); aspect-ratio: auto; object-fit: cover; }
 [data-moment="photo-chapters"].is-live .mo-ph__stage [hidden] { display: none; }
 [data-moment="photo-chapters"].is-live .mo-ph__head { grid-column: 1 / -1; }

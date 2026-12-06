@@ -298,7 +298,7 @@ export function rulesLib() {
 // running animations)
 export const LOAD_WATCH = `(() => {
   if (window.__rmLoad) return;
-  const W = window.__rmLoad = { changed: new Set(), t0: 0, done: false, frames: 0, hero: null };
+  const W = window.__rmLoad = { changed: new Set(), t0: 0, first: 0, done: false, frames: 0, hero: null };
   const key = (e) => { const c = getComputedStyle(e); return c.opacity + '|' + c.transform + '|' + c.translate + '|' + c.scale + '|' + c.rotate + '|' + c.clipPath; };
   let els = null, last = null;
   const ready = () => document.readyState !== 'loading' && [...document.querySelectorAll('link[rel~="stylesheet"]')].every((l) => l.sheet || l.disabled || l.media === 'print');
@@ -313,15 +313,19 @@ export const LOAD_WATCH = `(() => {
     if (!els) { if (ready()) { els = pick(); if (els) { last = els.map(key); W.t0 = performance.now(); } } }
     else {
       W.frames++;
-      els.forEach((e, i) => { const k = key(e); if (k !== last[i]) { W.changed.add(e); last[i] = k; } });
+      els.forEach((e, i) => { const k = key(e); if (k !== last[i]) { W.changed.add(e); last[i] = k; if (!W.first) W.first = performance.now(); } });
       for (const a of document.getAnimations()) {
         const tg = a.effect && a.effect.target; if (!(tg instanceof Element) || !els.includes(tg)) continue;
         const tm = a.effect.getComputedTiming(); if (tm.iterations === Infinity) continue;
         const kf = a.effect.getKeyframes ? a.effect.getKeyframes() : [];
-        if (a.transitionProperty ? /opacity|transform|translate|scale|rotate|clip/.test(a.transitionProperty) : kf.some((f) => f.opacity != null || f.transform != null || f.translate != null || f.scale != null || f.clipPath != null)) W.changed.add(tg);
+        if (a.transitionProperty ? /opacity|transform|translate|scale|rotate|clip/.test(a.transitionProperty) : kf.some((f) => f.opacity != null || f.transform != null || f.translate != null || f.scale != null || f.clipPath != null)) { W.changed.add(tg); if (!W.first) W.first = performance.now(); }
       }
     }
-    if (!els || performance.now() - W.t0 < 1600) (document.hidden ? setTimeout : requestAnimationFrame)(tick, 16); else W.done = true;
+    // the 1.6 s run from the first part that moves, not from the stylesheets: on a busy machine the page's script
+    // starts its entrance late, and a window that closed before it counted nothing (a pass and a fail on one file).
+    // A page where nothing moves is given 4 s.
+    const now = performance.now();
+    if (!els || (W.first ? now - W.first < 1600 : now - W.t0 < 4000)) (document.hidden ? setTimeout : requestAnimationFrame)(tick, 16); else W.done = true;
   };
   setTimeout(tick, 0);
   window.__rmHero = () => {
@@ -334,6 +338,8 @@ export const LOAD_WATCH = `(() => {
     return { n: use.length, parts: use.slice(0, 6).map(name), frames: W.frames, done: W.done };
   };
 })();`;
+
+import { bigMoments, CHANGE_MIN } from './lib/motion-stage.mjs';
 
 export function motionLib() {
   if (window.__rm) return 1;
@@ -354,6 +360,32 @@ export function motionLib() {
     const p = (s) => (s === 'none' ? [0, 0] : s.split(/\s+/).map(parseFloat).concat([0, 0]).slice(0, 2));
     return [...v, ...p(tr), ...(sc === 'none' ? [100] : [parseFloat(sc) * 100]), ro === 'none' ? 0 : parseFloat(ro) || 0];
   };
+  // a range a visitor sees between two read transforms: about 80px of travel or .15 of scale over a full pass of the
+  // screen, read here at the walk's steps (which catch about four fifths of a pass): 60px, .12, 8 degrees, or half the
+  // opacity (2.5.4 motion-1: r10 pages passed on pictures scaling .93 to 1)
+  // (full: the two ends of a move's whole range, read from its keyframes, take the whole measure: 80px, .15)
+  const seen = (a, b, ka, kb, full = false) => {
+    const d = a.map((x, i) => Math.abs(x - b[i]));
+    return Math.max(d[0], d[1], d[2], d[3], d[8]) >= (full ? 15 : 12) || Math.max(d[4], d[5], d[6], d[7]) >= (full ? 80 : 60) || d[9] >= 8
+      || Math.abs(parseFloat(ka) - parseFloat(kb)) >= 0.5;
+  };
+  // the whole range of a scroll-timeline animation, whatever part of its pass the walk caught (a part near the end of
+  // the page never finishes its pass): its own first and last keyframe set on its target, and what the target and the
+  // parts inside it then show. Keyframes of custom properties (the kit's --m-p) are set as properties.
+  const fullRange = (a) => {
+    const t = a.effect.target, kf = a.effect.getKeyframes ? a.effect.getKeyframes() : [];
+    if (kf.length < 2) return false;
+    const first = kf[0], last = kf[kf.length - 1];
+    const props = Object.keys(first).filter((k) => !/^(offset|easing|composite|computedOffset)$/.test(k) && first[k] !== last[k]);
+    if (!props.length) return false;
+    const els = [t, ...t.querySelectorAll('*')].slice(0, 80), old = t.getAttribute('style');
+    const css = (k) => (k.startsWith('--') ? k : k === 'cssFloat' ? 'float' : k.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase()));
+    const at = (f) => { t.style.setProperty('animation', 'none', 'important'); t.style.setProperty('transition', 'none', 'important'); for (const k of props) t.style.setProperty(css(k), f[k], 'important'); return els.map((e) => key(getComputedStyle(e))); };
+    let hit = false;
+    try { const A = at(first), B = at(last); hit = els.some((e, i) => seen(nums(A[i]), nums(B[i]), A[i], B[i], true)); } catch { /* a value the property does not take */ }
+    if (old == null) t.removeAttribute('style'); else t.setAttribute('style', old);
+    return hit;
+  };
   const dist = (a, b) => Math.max(...a.map((x, i) => Math.abs(x - b[i])));
   // the tracked parts: everything in the sections but the inside of an svg, four thousand at most
   const track = [];
@@ -370,7 +402,9 @@ export function motionLib() {
     loopsNow();
     return track.map(({ e }) => { const c = getComputedStyle(e); const r = e.getBoundingClientRect(); return { k: key(c), top: r.top, left: r.left, h: r.height, w: r.width, fixed: c.position === 'fixed' }; });
   }
-  const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+  // a wait that also sees two frames drawn: a scroll timeline and a sticky part take their place on a frame, and a
+  // timer alone can fire before one on a busy machine
+  const pause = (ms) => new Promise((r) => { const t = setTimeout(() => r(), ms + 400); requestAnimationFrame(() => requestAnimationFrame(() => { clearTimeout(t); setTimeout(r, ms); })); });
   // one scroll step: read at once and again after the wait, so a reveal that runs in between is caught
   async function walk(stepPx, wait) {
     document.documentElement.style.scrollBehavior = 'auto';
@@ -387,7 +421,8 @@ export function motionLib() {
   }
   async function analyse(wait) {
     const inView = (q) => q.top < innerHeight && q.top + q.h > 0 && q.h > 0;
-    const per = new Map(secs.map((s) => [s, { reveal: [], linked: [], held: [] }]));
+    const per = new Map(secs.map((s) => [s, { reveal: [], linked: [], held: [], faint: [] }]));
+    const wide = new Set();   // the parts whose transform or opacity covers a range a visitor sees on the way down
     // what moved in the first screen and a half as the page loaded (a section on the first screen reveals then)
     const L = window.__rmLoad ? window.__rmLoad.changed : new Set();
     for (const e of L) { const t = track.find((x) => x.e === e); if (t && !isLoop(e)) { const P = per.get(t.s); if (P.reveal.length < 6) P.reveal.push(e); } }
@@ -411,10 +446,14 @@ export function motionLib() {
       // scroll-linked: three settled transforms or more on the way down, and the same ones on the way back
       const fw = S.steps.map((st, i) => ({ i, q: st.b[j] })).filter((x) => inView(x.q));
       const vals = fw.map((x) => nums(x.q.k));
-      let range = 0; for (const a of vals) for (const b of vals) range = Math.max(range, dist(a, b));
-      if (range >= 2 && new Set(fw.map((x) => x.q.k)).size >= 3) {
+let range = 0, visible = false; for (const [i, a] of vals.entries()) for (const [k, b] of vals.entries()) { range = Math.max(range, dist(a, b)); if (!visible && seen(a, b, fw[i].q.k, fw[k].q.k)) visible = true; }
+      // opacity that follows the scroll counts as well (words that light up): its range as the transform's
+      if (range < 2) { const os = fw.map((x) => parseFloat(x.q.k) * 100); range = os.length ? Math.max(...os) - Math.min(...os) : 0; }
+      if (range >= 2 && !visible && new Set(fw.map((x) => x.q.k)).size >= 3 && P.faint.length < 4) P.faint.push(e);
+      if (range >= 2 && visible && new Set(fw.map((x) => x.q.k)).size >= 3) {
+        wide.add(e);
         let same = 0, diff = 0;
-        for (const { i, b } of back) { const f = S.steps[i].b[j]; if (!inView(f)) continue; if (dist(nums(b[j].k), nums(f.k)) <= range * 0.35) same++; else diff++; }
+        for (const { i, b } of back) { const f = S.steps[i].b[j]; if (!inView(f)) continue; if (Math.max(dist(nums(b[j].k), nums(f.k)), Math.abs(parseFloat(b[j].k) - parseFloat(f.k)) * 100) <= range * 0.35) same++; else diff++; }
         if (same >= 2 && same > diff && P.linked.length < 4) P.linked.push(e);
       }
       // held: a large part whose top stays put on screen over two steps or more of scroll while the page moves on
@@ -428,14 +467,15 @@ export function motionLib() {
         if (states.size >= 3 && P.held.length < 2 && !P.held.some((x) => x.contains(e) || e.contains(x))) P.held.push(e);
       }
     });
-    const rows = secs.filter((s) => s !== hero).map((s) => { const P = per.get(s); return { sel: nameOf(s), reveal: P.reveal.length > 0 || P.linked.length > 0, parts: P.reveal.slice(0, 3).map(sel), linked: P.linked.slice(0, 3).map(sel), held: P.held.slice(0, 2).map(sel) }; });
-    const heroRow = per.get(hero) ? { sel: nameOf(hero), linked: per.get(hero).linked.slice(0, 3).map(sel), held: per.get(hero).held.slice(0, 2).map(sel) } : null;
+    const rows = secs.filter((s) => s !== hero).map((s) => { const P = per.get(s); return { sel: nameOf(s), reveal: P.reveal.length > 0 || P.linked.length > 0, parts: P.reveal.slice(0, 3).map(sel), linked: P.linked.slice(0, 3).map(sel), held: P.held.slice(0, 2).map(sel), faint: P.faint.filter((e) => !P.linked.includes(e)).slice(0, 2).map(sel) }; });
+    const heroRow = per.get(hero) ? { sel: nameOf(hero), linked: per.get(hero).linked.slice(0, 3).map(sel), held: per.get(hero).held.slice(0, 2).map(sel), faint: [] } : null;
     // a CSS scroll-driven animation (a scroll() or view() timeline) follows the scroll wherever it sits
     const timelines = [];
     for (const a of document.getAnimations()) {
       const t = a.effect && a.effect.target, tl = a.timeline;
       if (!(t instanceof Element) || !tl || tl === document.timeline) continue;
-      const s = secs.find((x) => x.contains(t)); if (s) timelines.push({ s: nameOf(s), el: sel(t) });
+// (it follows the scroll by definition; it counts when it, or a part inside it, covers a visible range)
+      const s = secs.find((x) => x.contains(t)); if (s) timelines.push({ s: nameOf(s), el: sel(t), seen: [...wide].some((e) => e === t || t.contains(e)) || fullRange(a) });
     }
     return { rows, hero: heroRow, timelines, steps: n };
   }
@@ -591,12 +631,14 @@ export const rulesMod = {
 
 export const motionRuleMod = {
   id: 'motion', phase: 'pass', quick: true,
-  checks: [{ id: 'motion-missing', sev: 'FAIL', what: 'no hero entrance of 3 parts in 1.5 s, reveals in under 80% of the content sections, fewer than two scroll-driven moments, a button or card with no hover transition, or content left hidden under reduced motion' }],
-  fixes: { 'motion-missing': 'build the motion the contract asks for (references/motion.md; the sections in assets/sections/ carry it): a staggered hero entrance, a reveal in every content section, two scroll-driven moments, hover transitions, and a reduced-motion rule that shows everything' },
+  checks: [{ id: 'motion-missing', sev: 'FAIL', what: 'no hero entrance of 3 parts in 1.5 s, reveals in under 80% of the content sections, no scroll-driven moment with a range a visitor sees (about 80px or .15 of scale), a button or card with no hover transition, or content left hidden under reduced motion' },
+    { id: 'motion-big', sev: 'FAIL', what: 'no big moment: no stage held on screen for a screen of scroll or more while at least 40% of the viewport changes inside it, measured on the pixels with motion on at a desktop width' }],
+  fixes: { 'motion-big': 'build the big moment the plan dealt, as dealt: a held or scrubbed stage that changes at least half the screen over 1.5 to 3 screens of scroll (references/motion.md, The peak)', 'motion-missing': 'build the motion the contract asks for (references/motion.md; the sections in assets/sections/ carry it): a staggered hero entrance, a reveal in every content section, two scroll-driven moments, hover transitions, and a reduced-motion rule that shows everything' },
   summary: [
     '  motion     motion-missing (measured with motion allowed: 3 hero parts moving in the first 1.5 s, a reveal in 80% of',
-    '             the content sections, two scroll-driven moments (a transform that follows the scroll there and back, or a held',
-    '             stage whose content changes), a hover transition on every button and card, everything visible under reduced motion)',
+    '             the content sections, one scroll-driven moment at a visible range (a transform that follows the scroll there and back, or a held',
+    '             stage whose content changes), a hover transition on every button and card, everything visible under reduced motion),',
+    '             motion-big (one stage held for a screen of scroll or more while 40% of the viewport changes inside it), each FAIL',
   ].join('\n'),
   flags: [],
   when: (ctx) => ctx.first,
@@ -613,7 +655,7 @@ export const motionRuleMod = {
       await tab.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] }).catch(() => {});
       await tab.send('Page.addScriptToEvaluateOnNewDocument', { source: LOAD_WATCH });
       await tab.goto(ctx.url);
-      await tab.eval('new Promise((r) => { const t0 = performance.now(); const k = () => (window.__rmLoad && window.__rmLoad.done) || performance.now() - t0 > 6000 ? r(1) : setTimeout(k, 100); k(); })', 15000).catch(() => {});
+      await tab.eval('new Promise((r) => { const t0 = performance.now(); const k = () => (window.__rmLoad && window.__rmLoad.done) || performance.now() - t0 > 9000 ? r(1) : setTimeout(k, 100); k(); })', 20000).catch(() => {});
       const H = await ctx.safe('motion load', () => tab.eval('window.__rmHero ? window.__rmHero() : null'));
       if (H && H.n < 3) miss('the hero entrance', `the hero moves ${H.n === 0 ? 'nothing' : plural(H.n, 'part') + ` (${H.parts.join(', ')})`} in its first 1.5 s (3 parts at least)`, 'stagger the hero in: the headline by line, then the lead, the action and the picture, 600-900ms each, 60-90ms apart');
       await ctx.waitReady(tab);
@@ -624,8 +666,27 @@ export const motionRuleMod = {
       if (A) {
         const rows = A.rows, none = rows.filter((r) => !r.reveal);
         if (rows.length && (rows.length - none.length) / rows.length < 0.8) miss('the section reveals', `${rows.length - none.length} of ${rows.length} content sections reveal as they are scrolled to (80% at least); still: ${none.slice(0, 4).map((r) => r.sel).join(', ')}${none.length > 4 ? ', ...' : ''}`, 'reveal every content section as it enters: the heading lines rise from a mask, the content staggers, pictures reveal by clip or scale');
-        const moments = new Set([...[...rows, ...(A.hero ? [A.hero] : [])].filter((r) => r.linked.length || r.held.length).map((r) => r.sel), ...A.timelines.map((t) => t.s)]);
-        if (moments.size < 2) miss('the scroll moments', `${moments.size === 0 ? 'no scroll-driven moment' : `one scroll-driven moment (${[...moments][0]})`}: two at least (a part that follows the scroll position, or a held stage whose content changes)`, 'add moments that suit the content: a pin with steps, a scrub, a horizontal pan, a sticky stack, parallax, a media scale, a colour turn or a counter');
+        // a moment is a part that follows the scroll over a range a visitor sees (read from its transforms on the walk, or
+        // a scroll timeline whose part covers such a range), or a held stage whose content changes
+        const moments = new Set([...[...rows, ...(A.hero ? [A.hero] : [])].filter((r) => r.linked.length || r.held.length).map((r) => r.sel), ...A.timelines.filter((t) => t.seen).map((t) => t.s)]);
+        const faint = [...new Set([...rows.filter((r) => !moments.has(r.sel) && r.faint.length).map((r) => `${r.faint[0]} in ${r.sel}`), ...A.timelines.filter((t) => !t.seen && !moments.has(t.s)).map((t) => `${t.el} in ${t.s}`)])];
+        // one at least (2.5.4, 93 studied sites: 28 have a second scroll moment; one done fully is the rule, motion-big asks for it)
+        if (moments.size < 1) miss('the scroll moments', `no scroll-driven moment with a range a visitor sees: one at least (a part that follows the scroll by about 80px or .15 of scale, or a held stage whose content changes)${faint.length ? `; too small to count: ${faint.slice(0, 3).join(', ')}` : ''}`, 'build the big moment the plan dealt, or a move that suits the content at the kit range: a pin with steps, a scrub, a horizontal pan, a sticky stack, a 96px parallax, a media scale from .76 or less, a colour wipe; a picture that scales from .93 does not count');
+        // motion-big: the one big moment, on the pixels (lib/motion-stage.mjs): a stage held for a screen of scroll or
+        // more while at least 40% of the viewport changes inside it. Read on a desktop width of a whole page (a hero and
+        // three sections or more); a page that asks for no motion (data-motion="off") is not read.
+        const whole = await tab.eval('document.querySelectorAll("main > section, main > [role=region], main > article").length >= 4 && document.documentElement.dataset.motion !== "off"').catch(() => false);
+        if (w >= 1000 && whole) {
+          const B = await ctx.safe('motion big', () => bigMoments({ eval: (x, ms) => tab.eval(x, ms), send: (m, p, ms) => tab.send(m, p, ms) }, { max: 5 }));
+          if (B) {
+            const best = [...B.stages].sort((a, b) => b.share - a.share)[0];
+            const pct = (x) => Math.round(x * 100) + '%';
+            if (!best || best.share < CHANGE_MIN) F.push({ check: 'motion-big', sev: 'FAIL', id: 0, sel: best ? best.sel : '(the page)', text: '',
+              msg: best ? `the page has no big moment: its largest held stage, ${best.sel}, stays for ${best.screens} screen${best.screens === 1 ? '' : 's'} of scroll while ${pct(best.share)} of the screen changes inside it (${pct(CHANGE_MIN)} at least${best.area < CHANGE_MIN ? `; the stage itself covers ${pct(best.area)} of the screen` : ''})`
+                : 'the page has no big moment: nothing is held on screen for a screen of scroll or more while it changes (reveals, parallax and small scrubs pass by with the page)',
+              fix: `build the big moment the plan dealt, as dealt (its big moment line: the scene, or the kit section with its pin, sizes and range kept): a held or scrubbed stage that changes at least half the screen over 1.5 to 3 screens of scroll${best && best.area < CHANGE_MIN ? '; give the stage the whole screen, or at least half of it' : ''} (references/motion.md, The peak; assets/scenes/, assets/sections/)` });
+          }
+        }
       }
       await tab.eval('scrollTo(0, 0)');
       const V = await ctx.safe('motion hover', () => tab.eval('window.__rm.hover()'));

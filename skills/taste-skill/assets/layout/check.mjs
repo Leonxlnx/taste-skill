@@ -200,11 +200,16 @@ try {
         const r = control.getBoundingClientRect(), x = r.left+r.width/2, y = r.top+r.height/2;
         if (x < 0 || y < 0 || x >= innerWidth || y >= innerHeight || !control.contains(document.elementFromPoint(x,y))) return null;
         const nodes = [control,...control.querySelectorAll('svg,svg path,img,.icon,span')];
+        // each part's own move, size and turn as numbers: [x, y, scale, degrees]
         const geometry = nodes.flatMap(el => [null,'::before','::after'].map(pseudo => {
           const cs = getComputedStyle(el,pseudo);
-          if (pseudo && parseFloat(cs.height) <= 3 && parseFloat(cs.width) > 3) return '';
-          return [cs.transform,cs.translate,cs.rotate,cs.scale].join(' ');
-        })).join('|');
+          if (pseudo && parseFloat(cs.height) <= 3 && parseFloat(cs.width) > 3) return [0,0,1,0];
+          let m = new DOMMatrixReadOnly();
+          try { if (cs.transform && cs.transform !== 'none') m = new DOMMatrixReadOnly(cs.transform); } catch {}
+          const t = cs.translate === 'none' ? [] : cs.translate.split(' ').map(parseFloat);
+          return [m.m41 + (t[0] || 0), m.m42 + (t[1] || 0), Math.hypot(m.m11, m.m12) * (cs.scale === 'none' ? 1 : parseFloat(cs.scale) || 1),
+            Math.atan2(m.m12, m.m11) * 180 / Math.PI + (cs.rotate === 'none' ? 0 : parseFloat(cs.rotate) || 0)];
+        }));
         return { x,y, geometry, open: control.getAttribute('aria-expanded') === 'true', name: control.id || control.textContent.trim().slice(0,50) };
       })()`;
       await S('Input.dispatchMouseEvent',{type:'mouseMoved',x:0,y:0});
@@ -214,9 +219,15 @@ try {
         await S('Input.dispatchMouseEvent',{type:'mouseMoved',x:before.x,y:before.y});
         await sleep(220);
         const after = await ev(signature);
-        if (after && !after.open && before.geometry !== after.geometry) res.findings.push({
-          rule:'hover-shift', where:before.name, detail:'The control or its icon moves on hover.', sev:'WARN'
-        });
+        // house rule 5 asks for hover motion: a button lifts 2px, its arrow moves a little, a part may grow to 1.06.
+        // Told only past that: a part that travels over 8px, grows or shrinks by more than .06, or turns
+        if (after && !after.open && after.geometry.length === before.geometry.length) {
+          let move = 0, grow = 0, turn = 0;
+          before.geometry.forEach((b, i) => { const a = after.geometry[i]; move = Math.max(move, Math.hypot(a[0]-b[0], a[1]-b[1])); grow = Math.max(grow, Math.abs(a[2]-b[2])); turn = Math.max(turn, Math.abs(a[3]-b[3])); });
+          if (move > 8 || grow > .06 || turn > .5) res.findings.push({
+            rule:'hover-shift', where:before.name, detail:'The control or its icon ' + (turn > .5 ? 'turns ' + turn.toFixed(1) + ' degrees' : move > 8 ? 'travels ' + Math.round(move) + 'px' : 'changes size by ' + grow.toFixed(2)) + ' on hover: a lift of 2px, an arrow that moves up to 8px and a scale up to 1.06 are the contract (references/motion.md, Hover).', sev:'WARN'
+          });
+        }
         await S('Input.dispatchMouseEvent',{type:'mouseMoved',x:0,y:0});
       }
     }

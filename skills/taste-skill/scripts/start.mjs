@@ -39,7 +39,8 @@
       Deal the frame, four prompts for the content and one story shape (library/stories.json: one that lists the kind,
       weighted by --carry, --action and --has, away from the folder's last three; --story <id> chooses it). On quiet pages, one ground or a single band is usual.
       A requested story or eight sections also permits a two-ground chapter run. Sections include the hero and close (default: mapped row count, otherwise the kind’s suggested sequence).
-      Quiet plans have no moment or scene unless --motion ask is set; eligible pages get one moment. --carry names what the
+      Every plan holds one big moment, whatever its temper: a scene, or a pinned kit section where no scene fits the
+      material (the big moment line). A lively or loud page, or --motion ask, also gets one moment in another third. --carry names what the
       copy notes hold. With no flag only place, product and service assume photos. --has names actual
       assets, including product for a photograph of the client's own product, archive for a large set,
       film for footage, route or site for those subjects. For a dated place reservation pass --booking stay|table|class. Service enquiries use one action.
@@ -864,7 +865,7 @@ function keptMotion(kept) {
   const picks = (kept.moments || []).map((id, i) => { const m = deck.find(x => x.id === id) || { fits: [] };
     return { id, fits: m.fits || [], early: i === 0 && m.intensity !== 'quiet' && (m.fits || []).some(f => f !== 'closing'), text: m.text || null, phoneRuns: !!m.phoneRuns }; });
   const scene = kept.scene ? read('assets/scenes/' + kept.scene + '/meta.json') : null;
-  return { picks, rides: kept.rides || {}, scene: kept.scene || null, sceneFits: scene?.fits || [] };
+  return { picks, rides: kept.rides || {}, scene: kept.scene || null, sceneFits: scene?.fits || [], thirds: kept.thirds || {}, sceneThird: kept.big?.third || null, fetch: kept.big?.fetch || 0, sceneHold: scene?.hold ?? null };
 }
 function dealFrame(h, artPalette = false) {
   let palette;
@@ -1025,7 +1026,9 @@ if (cmd === 'deal') {
   const variant = keep ? keep.heroVariant || null : dealtHero.variant;
   const peek = keep ? !!keep.heroPeek : dealtHero.peek;
   const ownFormClose = opt('last-section') === 'form';
-  const reserveClose = ownFormClose || layout.close === 'close-form';
+  // a section plan maps its last row to the close (its subject, its recipe): the big moment is then never a closing
+  // scene, which would take that close's place (every page is dealt a scene now, so this met every mapped page)
+  const reserveClose = ownFormClose || layout.close === 'close-form' || rows.length > 0;
   const common = ['--page', page, '--history', histFile, '--seed', seed, ...(tone ? ['--tone', tone] : []),
     ...(opt('no-record') ? ['--no-record'] : [])];
   const motion = keep ? keptMotion(keep) : run(path.join(here, 'moments.mjs'), ['pick', ...common, '--temper', temper, ...(opt('motion') === 'ask' ? ['--motion','ask'] : []), '--scene', 'deal', '--has', has,
@@ -1091,7 +1094,7 @@ if (cmd === 'deal') {
   h.stories = frameHistory.stories;
   // the reference library (references/library.md): 4 to 6 section patterns on the section rows, 2 hero blueprints and
   // 3 to 4 motion moves, seeded and kept off this folder's recent ones; a kept deal keeps them
-  const { dealLibrary, patternLines } = await import('./library.mjs');
+  const { dealLibrary, dealBig, patternLines, MOVE_ATTRS } = await import('./library.mjs');
   const kitSections = (() => { try { const m = JSON.parse(fs.readFileSync(path.join(skill, 'assets/sections/manifest.json'), 'utf8')); return Array.isArray(m) ? m : m.sections || []; } catch { return []; } })();
   const contentRows = rows.length
     ? rows.map((row, i) => ({ id: row.split('|')[0].trim() || 'section ' + (i + 1), text: (shows[i] || '') + ' ' + row, family: rhythm.families[i] || '', shows: shows[i] || '' }))
@@ -1105,6 +1108,29 @@ if (cmd === 'deal') {
   // a colour turn turns a section to the page's second ground: a page whose sections stand on one ground is dealt none
   const secondGround = new Set(layout.grounds?.bySection || ['page']).size > 1;
   const library = keep?.patterns || dealLibrary({ kind: page, rows: contentRows, content: libContent, temper, rand: rng(seed + ':library'), recent: (h.patterns || []).slice(-24), manifest: kitSections, secondGround });
+  // the page's one big moment (SKILL.md rule 5, the peak): the dealt scene, else a kit section that holds its stage
+  // (manifest "big"), on the row that suits it. Every page gets one, whatever its temper (r10: 0 scenes on 10 pages)
+  let big = keep ? keep.big || null : null;
+  if (!keep) {
+    if (motion.scene) big = { kind: 'scene', id: motion.scene, third: motion.sceneThird || 'middle', hold: Math.min(3, motion.sceneHold || 1), ...(motion.fetch ? { fetch: motion.fetch } : {}) };
+    else {
+      const k = dealBig({ kind: page, rows: contentRows, content: libContent, sections: library.sections, manifest: kitSections, rand: rng(seed + ':big'), recent: (h.patterns || []).slice(-24) });
+      if (k) {
+        if (!k.already) {
+          const at = library.sections.findIndex(s => s.row === k.row);
+          const entry = { id: k.id, row: k.row, form: k.form, align: k.align, shows: k.shows || '', why: k.why, kit: k.kit };
+          if (at >= 0) library.sections[at] = entry; else library.sections.push(entry);
+          // the kit section moves itself: a library move dealt to its row goes to a row that has none yet
+          const taken = on => library.motion.some(m => String(m.on).startsWith(on)) || on === k.row;
+          for (const m of library.motion.filter(m => String(m.on).startsWith(k.row))) {
+            const to = contentRows.find(r => !taken(r.id));
+            m.on = to ? to.id + (to.shows ? ' (' + to.shows.split(' ').slice(0, 8).join(' ') + ')' : '') : 'a content section that has no move yet';
+          }
+        }
+        big = { kind: 'kit', id: k.id, row: k.row, hold: k.hold || 2 };
+      }
+    }
+  }
   if (!keep) h.patterns = [...(h.patterns || []), ...library.sections.map(s => s.id), ...library.heroes.map(x => x.id)].slice(-40);
   const sub = {};
   if (page === 'gaming' && !assets.has('art')) sub.illustrate = "draw the game's own world";
@@ -1200,7 +1226,7 @@ if (cmd === 'deal') {
     hero: hero.id, ...(variant ? {heroVariant:variant} : {}), ...(form ? { heroForm: form } : {}), heroPeek: peek, heroBook: book, entrance: entrance.id, reveals, nav: layout.nav, footer: layout.footer,
     close, buttons: layout.buttons, mark: layout.mark, grounds: layout.grounds, density: layout.density,
     align: gradient?.slot === 'close' && layout.align !== 'left' ? 'centred heads on proof, left on the closing band' : layout.align, pictures: layout.pictures, compositions: comps, own: sections < 6 ? 1 : 2,
-    ideas: ideas.map(s => s.id), sub: Object.keys(sub), moments: motion.picks.map(m => m.id), rides: motion.rides,
+    ideas: ideas.map(s => s.id), sub: Object.keys(sub), moments: motion.picks.map(m => m.id), rides: motion.rides, thirds: motion.thirds || {}, big,
     parts, gradient, demo, tools, seed, scene: motion.scene, effect, story: story.id, ...(briefWords ? { brief: briefWords } : {}),
     pairs: { hero: heroPair, views: viewPairs, ...(sectionPairs ? { sections: sectionPairs } : {}) },
     patterns: library,
@@ -1250,7 +1276,7 @@ if (cmd === 'deal') {
   if (order) line('order', 'put the configurator or order pad within the first three sections; give supplied delivery and return terms at the close' + (close === 'close-split' ? ' as its facts' : close ? ' in its .terms line' : ''));
   const entranceDetail = entrance.markup.replace(/^data-enter(?:="[\w-]+")?\s*/, '').replace(/^\((.*)\)$/, '$1');
   // a dealt quiet fade or rise is built as the contract's stagger (SKILL.md rule 5, references/motion.md); the gate accepts it
-  if (['fade','rise'].includes(entrance.id)) line('entrance', 'data-enter="stagger" on the hero: the headline rises by line, then the lead, the actions and the picture ([data-enter-media]); 600 to 900ms, 60 to 90ms apart, 16 to 32px, never a bounce (references/motion.md)');
+  if (['fade','rise'].includes(entrance.id)) line('entrance', 'data-enter="stagger" on the hero: the headline rises by line, then the lead, the actions and the picture ([data-enter-media]); 600 to 900ms a part, 60 to 90ms apart, 16 to 32px, about 1.2s in all at most, never a bounce (references/motion.md)');
   else line('entrance', 'data-enter="' + entrance.id + '" on the hero' + (entranceDetail && entrance.id !== 'rise' ? ' ' + entranceDetail : '') + '. ' + entrance.sees + ' (references/motion.md, Build the plan)');
   line('headline', headline + (split && headline === 'across' ? ': add data-headline="across" to stack the picture below the full-width copy.' : form === 'bleed' && headline === 'split' ? ': add data-headline="split" for a seven-column panel.' : split && headline === 'split' ? ': keep seven copy columns and five picture columns. Omit data-work-window from the side-by-side template.' : ''));
   line('action', actionColour + ': set data-action="' + actionColour + '" on html.');
@@ -1304,13 +1330,22 @@ if (cmd === 'deal') {
   library.heroes.forEach((x, i) => { console.log('  hero option ' + (i + 1) + '  ' + x.id + ' (' + formName(x.form) + '): an alternative to the dealt hero when the content suits it better (then data-pattern="' + x.id + '" on the hero)'); blue(x.id, x.kit); });
   const groundName = g => ({ 'ground-surface': 'tint', 'ground-inverse': 'dark', 'ground-brand': 'brand' })[g] || g;
   const turnTo = [...new Set(plan.grounds?.bySection || [])].filter(g => g !== 'page').map(groundName);
-  library.motion.forEach((m, i) => { line('move ' + (i + 1), m.id + ' (' + m.kind + ') on ' + m.on + (m.kind === 'colour-turn' ? ': it turns that section to the dealt ' + (turnTo.join(' or ') || 'second') + ' ground (put that ground there), never a colour of its own' : '')); blue(m.id); });
-  if (library.motion.length || library.sections.length) line('timing', 'the milliseconds and eases above are what the studied sites did; build every reveal and move with the kit timing: 600 to 900ms on cubic-bezier(.16,1,.3,1), 60 to 90ms apart, 16 to 32px of travel, never a bounce; headings rise by line from a mask (references/motion.md)');
+  library.motion.forEach((m, i) => { line('move ' + (i + 1), m.id + ' (' + m.kind + ') on ' + m.on + (m.kind === 'colour-turn' ? ': it turns that section to the dealt ' + (turnTo.join(' or ') || 'second') + ' ground (put that ground there), never a colour of its own' : ''));
+    // the kit attribute that builds this kind of move at a visible range (references/motion.md, Moves as code)
+    if (MOVE_ATTRS[m.kind]) console.log(pad + 'build: ' + MOVE_ATTRS[m.kind]);
+    blue(m.id); });
+  if (library.motion.length || library.sections.length) line('timing', 'reveals take the kit timing whatever a studied site ran: 600 to 900ms on cubic-bezier(.16,1,.3,1), 60 to 90ms apart, 16 to 32px of travel, never a bounce; headings rise by line from a mask. A dealt move keeps its own range: build it with the attribute on its build line at that attribute\'s range (a grow from .4, a 96px parallax, a pin of a screen a step), never cut down to a reveal (references/motion.md)');
   motion.picks.forEach((m, i) => {
     const place = motion.rides[m.id] ? rideLine(motion.rides[m.id]) : m.fits.includes('closing') ? 'at the close' : 'in a content section';
-    line('moment ' + (i + 1), m.id + ' ' + place + (i === 0 && m.early ? ', within the first three screens' : '') + ': ' + momentSource(m.id) + ', link assets/moments/' + m.id + '/moment.css' + textRule(m.text) + (m.id === 'word-highlight' ? '. It lights a lead or statement paragraph (.mo-wh__text on a <p> under a short h2), never the h2: an h2 holds 8 words at most' : '') + (m.id === 'photo-chapters' ? '. Phone photographs flow with their captions' : m.phoneRuns ? '. Runs on a phone' : '') + ' (references/moments.md)');
+    const third = motion.scene && motion.thirds?.[m.id] ? ', in the ' + motion.thirds[m.id] + ' third of the page (the scene holds the ' + (motion.sceneThird || 'middle') + ' third; one plain section between them)' : '';
+    line('moment ' + (i + 1), m.id + ' ' + place + (i === 0 && m.early && !third ? ', within the first three screens' : '') + third + ': ' + momentSource(m.id) + ', link assets/moments/' + m.id + '/moment.css' + textRule(m.text) + (m.id === 'word-highlight' ? '. It lights a lead or statement paragraph (.mo-wh__text on a <p> under a short h2), never the h2: an h2 holds 8 words at most' : '') + (m.id === 'photo-chapters' ? '. Phone photographs flow with their captions' : m.phoneRuns ? '. Runs on a phone' : '') + ' (references/moments.md)');
   });
-  line('scene', motion.scene ? motion.scene + ' ' + (sceneHero ? 'as the hero' : sceneClose ? 'at the close' : 'in the matching content section') + ': ' + ref + '/assets/scenes/' + motion.scene + '/demo.html. Link scenes.css and ' + motion.scene + '/scene.css and load scenes.js.' : 'none');
+  line('scene', motion.scene ? motion.scene + ' ' + (sceneHero ? 'as the hero' : sceneClose ? 'at the close' : 'in the matching content section') + ': ' + ref + '/assets/scenes/' + motion.scene + '/demo.html. Link scenes.css and ' + motion.scene + '/scene.css and load scenes.js.'
+    + (big?.fetch ? ' Fetch ' + big.fetch + ' photographs for this scene (photos.mjs): the page\'s --has photo was counted as stand-ins.' : '') : 'none fits this page\'s material');
+  // the peak of rule 5: one big moment a page, named here so nobody has to find it among the lines above
+  line('big moment', !big ? 'none dealt: build one yourself, a held or scrubbed stage that changes at least half the screen over 1.5 to 3 screens of scroll (references/motion.md, The peak); the gate\'s motion-big measures it'
+    : big.kind === 'scene' ? 'the scene ' + big.id + ', in the ' + big.third + ' third of the page, held for ' + big.hold + ' screen' + (big.hold === 1 ? '' : 's') + ' of scroll (the one scene of a page may hold up to 3: its hold option, where its meta.json lists one). It is the page\'s peak: it changes at least half the screen while it is held. Build it first after the hero and finish it to the bar of the studied sites; the gate\'s motion-big measures it with motion on (references/motion.md, The peak; references/scenes.md)'
+    : 'the kit section ' + big.id + ' on ' + big.row + ': it holds its stage for about ' + big.hold + ' screens of scroll while at least half the screen changes. Keep its pin, its sizes and its range as the file has them (never cut down to a reveal); the gate\'s motion-big measures it with motion on (references/motion.md, The peak)');
   line('parts', 'Copy matching static markup and its local stylesheet and script (references/interactions.md).');
   for (const part of parts) line('  ' + part.id, ref + '/' + part.path + ' · ' + part.needs);
   if (parts.some(p => ['feature-tabs','logo-row','video-inview'].includes(p.id))) line('playback', 'When two frames can share a viewport or more than two play automatically, set data-playback="manual" on extra tabs, film or logo rows.');

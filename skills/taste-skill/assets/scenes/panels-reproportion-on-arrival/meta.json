@@ -1,6 +1,15 @@
 {
-  "tempers": ["quiet", "lively", "loud"],
-  "kinds": ["service", "place", "tech", "software"],
+  "tempers": [
+    "quiet",
+    "lively",
+    "loud"
+  ],
+  "kinds": [
+    "service",
+    "place",
+    "tech",
+    "software"
+  ],
   "id": "panels-reproportion-on-arrival",
   "name": "Panels re-proportion as they arrive",
   "family": "horizontal-travel",
@@ -81,5 +90,7 @@
       "wait": 600
     }
   },
-  "load": "<link rel=\"stylesheet\" href=\"assets/scenes/scenes.css\"><link rel=\"stylesheet\" href=\"assets/scenes/panels-reproportion-on-arrival/scene.css\"> in <head>; <section class=\"sc scene\" data-big-scene=\"panels-reproportion-on-arrival\" data-big-scene-opts='{…}'><div class=\"scene-stage\">…</div></section> as in demo.html; the loader runs it on the classic stage (GSAP 3.15.0 from cdn.jsdelivr.net, loaded once)"
+  "load": "<link rel=\"stylesheet\" href=\"assets/scenes/scenes.css\"><link rel=\"stylesheet\" href=\"assets/scenes/panels-reproportion-on-arrival/scene.css\"> in <head>; <section class=\"sc scene\" data-big-scene=\"panels-reproportion-on-arrival\" data-big-scene-opts='{…}'><div class=\"scene-stage\">…</div></section> as in demo.html; the loader runs it on the classic stage (GSAP 3.15.0 from cdn.jsdelivr.net, loaded once)",
+  "big": false,
+  "bigWhy": "Not dealt as a page’s big moment: the panels change width only (24% of the screen changes). By name only."
 }

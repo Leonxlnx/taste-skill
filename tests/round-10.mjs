@@ -408,12 +408,13 @@ if (want('motion-missing')) {
     assert.ok(M.some((x) => re.test(x.msg)), re + ': ' + show(M));
   assert.ok(M.every((x) => /references\/motion\.md, assets\/sections\//.test(x.fix)), 'each points to motion.md and the sections');
   const one = await rules('one-moment', page({ noPin: true }), ['--no-rules']);
-  assert.ok(of(one, 'motion-missing').some((x) => /one scroll-driven moment/.test(x.msg)) && of(one, 'motion-missing').length === 1, 'the parallax alone is one moment: ' + show(one));
+  // one scroll moment at a visible range is enough (93 studied sites: 28 have a second); the big moment is motion-big's
+  assert.deepEqual(of(one, 'motion-missing'), [], 'the parallax alone is one moment, and one is enough: ' + show(one));
   const reduced = await rules('reduced', page({ badReduced: true }), ['--no-rules']);
   assert.ok(of(reduced, 'motion-missing').some((x) => /under reduced motion \d+ parts? stays? hidden/.test(x.msg)), 'reveals left at opacity 0 under reduced motion: ' + show(reduced));
   const gated = await rules('ua-gated', page({ uaGate: true }), ['--no-rules']);
   assert.deepEqual(of(gated, 'motion-missing'), [], 'motion that keeps still for HeadlessChrome is measured as a visitor sees it: ' + show(gated));
-  ok('motion-missing: a static page FAILs the entrance, the reveals, the moments and the hovers; one moment is not two; reduced motion must end visible; a runtime that keeps still for a headless browser is measured as a visitor sees it');
+  ok('motion-missing: a static page FAILs the entrance, the reveals, the moments and the hovers; one moment at a visible range is enough; reduced motion must end visible; a runtime that keeps still for a headless browser is measured as a visitor sees it');
 }
 // one page in the skill's own headless Chrome (lib/browser.mjs, a fresh profile under the given one, removed at close),
 // served from the scratch folder (lib/serve.mjs); fn gets ev(expression)
