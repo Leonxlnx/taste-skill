@@ -364,6 +364,84 @@
     "nothing but the name on the first screen: the sentence beside the picture says what the business is",
     "a neutral text face: the name needs a face with character"
    ]
+  },
+  {
+   "id": "masthead",
+   "name": "Masthead",
+   "from": "valleys, festivals, museums, schools and makers with something new to say each day or season: a name band with a small note at each end, a rule, a row of nav words, then the lead picture and the lead story",
+   "demo": "hero-masthead.html",
+   "job": "The page opens like a publication. In place of a header bar stands a name band: the name centred at 110 to 180px, a two-line note at its left end (the date, the issue) and one at its right end (a fact of today), then a row of four to six plain nav words between two rules. Under it the lead picture runs across the container, and one row closes the screen: the lead story's headline, one sentence and a link. The name is the h1 (data-lettering); --hc-n is its character count. The page has no other header.",
+   "types": {
+    "place": 3,
+    "service": 1,
+    "product": 1,
+    "gaming": 1,
+    "software": 0
+   },
+   "needs": [
+    "photo|art"
+   ],
+   "avoid": [
+    "ui"
+   ],
+   "h1": {
+    "token": "fitted: 60% of the container / (--hc-n × --hc-em), at most 180px and 18svh; the name, data-lettering",
+    "size": [
+     162,
+     86
+    ],
+    "leading": 0.9,
+    "lines": [
+     1,
+     1
+    ],
+    "maxChars": 12,
+    "maxCharsAt": {
+     "display": 12,
+     "large": 12,
+     "quiet": 12
+    }
+   },
+   "grid": {
+    "h1": "columns 3 to 10, centred",
+    "notes": "columns 1 to 2 and 11 to 12, two lines each, on the name's baseline",
+    "nav words": "one centred row between two rules",
+    "picture": "columns 1 to 12",
+    "lead story": "headline columns 1 to 5, sentence columns 6 to 9, link ending on the right line"
+   },
+   "at1440": {
+    "hero": "900px tall, no header bar. Content edges at x 80 and 1360.",
+    "h1": "162px on 1 line, 598px wide, centred, cap top at y 32.",
+    "nav row": "between rules at y 161 and 224.",
+    "picture": "1280 × 522px at x 80, y 249.",
+    "lead story": "34px headline on 2 lines, a 16px sentence, one button, in a row from y 795."
+   },
+   "at390": {
+    "hero": "844px tall. Content edges at x 24 and 366.",
+    "h1": "86px on 1 line. Box 342 × 56px at x 24, y 24.",
+    "notes": "side by side under the name.",
+    "picture": "342px wide between the nav row and the story.",
+    "lead story": "headline, sentence and a full-width button."
+   },
+   "moment": "none",
+   "moments": [],
+   "grounds": [],
+   "effects": [],
+   "scales": [
+    "display",
+    "large"
+   ],
+   "aligns": [
+    "centre"
+   ],
+   "mistakes": [
+    "newspaper costume on a business with nothing to publish: the notes and the lead story are true and of today",
+    "more than two notes around the name",
+    "a header bar or a logo above the masthead",
+    "the band taller than 40% of the screen",
+    "the lead picture cropped to a sliver",
+    "rules anywhere but around the nav row"
+   ]
   }
  ]
 }
