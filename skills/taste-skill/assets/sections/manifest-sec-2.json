@@ -26,5 +26,27 @@
    "state:crossfade"
   ],
   "summary": "A first visit one step at a time: a centred heading, then a vertical list of tabs in the display face beside the open tab's panel, a tinted answer card with two facts beside its photograph. Arrow keys move between the tabs; without script every panel shows."
+ },
+ {
+  "id": "sec-faq-two-columns-on-tint",
+  "file": "assets/sections/sec-faq-two-columns-on-tint.html",
+  "kinds": [
+   "service",
+   "studio",
+   "software"
+  ],
+  "form": "faq",
+  "needs": {
+   "list": "6 short questions with short answers",
+   "action": 1,
+   "headline": true
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "state:fold"
+  ],
+  "summary": "Six short questions on the section's tint: the heading on the left with one link at the right at its foot, then two independent columns of light rounded rows with a chevron from line to line; opening a row pushes down only its own column."
  }
 ]
