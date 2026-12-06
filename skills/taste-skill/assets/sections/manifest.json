@@ -435,6 +435,8 @@
  {
   "id": "sec-pinned-three-step-media-panel-and-word-roller",
   "file": "assets/sections/sec-pinned-three-step-media-panel-and-word-roller.html",
+  "big": true,
+  "hold": 1.6,
   "kinds": [
    "service",
    "studio"

@@ -33,12 +33,13 @@ main > [data-moment="pinned-chapters"][data-moment]:not(.is-live) { height: auto
 
 main > [data-moment="pinned-chapters"].is-live { height: auto; min-height: 0; }
 main [data-moment="pinned-chapters"].is-live[data-moment] > .mo-pc__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
-[data-moment="pinned-chapters"].is-live .mo-pc__text { grid-column: 1 / span 7; }
-[data-moment="pinned-chapters"].is-live .mo-pc__visuals { grid-column: 8 / -1; }
-[data-moment="pinned-chapters"].is-live .mo-pc__step { padding-block: var(--s-6); }
+/* the frame is half the screen (6 Dec: a fifth of the screen read as a thumbnail) */
+[data-moment="pinned-chapters"].is-live .mo-pc__text { grid-column: 1 / span 5; }
+[data-moment="pinned-chapters"].is-live .mo-pc__visuals { grid-column: 7 / -1; }
+[data-moment="pinned-chapters"].is-live .mo-pc__step { padding-block: var(--s-6); min-height: 46svh; align-content: center; }
 [data-moment="pinned-chapters"].is-live .mo-pc__visuals { position: sticky; top: calc(var(--nav) + var(--s-4)); align-self: start; width: 100%; margin: 0; padding: 0; }
 [data-moment="pinned-chapters"].is-live .mo-pc__visual { margin: 0; }
-[data-moment="pinned-chapters"].is-live .mo-pc__visuals img { width: 100%; max-height: 42svh; object-fit: contain; }
+[data-moment="pinned-chapters"].is-live .mo-pc__visuals img { width: 100%; max-height: 72svh; object-fit: contain; }
 [data-moment="pinned-chapters"].is-live .mo-pc__visuals [hidden] { display: none; }
 /* Compact states are native buttons. On a narrow screen the open detail follows its button. */
 .is-compact .mo-pc__step button {

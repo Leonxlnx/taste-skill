@@ -26,16 +26,21 @@
   & [data-step-media] img, & .m-view img { width: 100%; height: 100%; object-fit: cover; }
 
   & .pin { display: none; }
-  & [data-scroll="steps"].m-steps-on { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 96px; }
+  /* the stage takes the larger half and most of the screen's height: the photograph is what changes (6 Dec: at a
+     third of the screen it read as a side picture; it now covers over 40% and counts as a big moment) */
+  & [data-scroll="steps"].m-steps-on { --stage-h: min(760px, calc(var(--vh100, 100svh) - 210px)); display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: 64px; }
   & .m-steps-on ol { gap: 0; padding-block: 20vh 30vh; }
-  & .m-steps-on [data-step] { grid-template-columns: 1fr; min-height: 60vh; align-content: center; }
+  & .m-steps-on [data-step] { grid-template-columns: 1fr; min-height: 70vh; align-content: center; }
   & .m-steps-on [data-step] p { font-size: clamp(24px, 2.2vw, 32px); color: var(--ink); }
   & .m-steps-on [data-step] h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  & .m-steps-on .pin { display: grid; gap: 32px; position: sticky; top: calc(50vh - 340px); align-self: start; }
+  & .m-steps-on .pin { display: grid; gap: 24px; position: sticky; top: max(calc(var(--nav, 72px) + 16px), calc(50vh - var(--stage-h) / 2 - 76px)); align-self: start; }
   & .roller div { font-size: clamp(56px, 7vw, 104px); line-height: 1.05; letter-spacing: -.05em; font-weight: 500; display: flex; gap: .25em; }
   & .roller .mask { display: block; height: 1.05em; overflow: clip; }
   & .roller .words { display: grid; translate: 0 calc(var(--m-step, 0) * -1.05em); transition: translate 900ms var(--m-out-ease); }
-  & [data-stage] { height: min(540px, calc(var(--vh100, 100svh) - 360px)); border-radius: 24px; overflow: clip; }
+  & [data-stage] { height: var(--stage-h, 540px); border-radius: 24px; overflow: clip; }
+  /* the pictures change as whole sheets, each rising over the last, never a cross-fade through an empty frame */
+  & .m-steps-on .m-view { opacity: 1; scale: 1; clip-path: inset(0); transition: clip-path 900ms var(--m-out-ease); }
+  & .m-steps-on .m-view.is-active ~ .m-view { clip-path: inset(100% 0 0 0); }
 }
 @media (max-width: 1023px) {
   [data-pattern="sec-pinned-three-step-media-panel-and-word-roller"] {

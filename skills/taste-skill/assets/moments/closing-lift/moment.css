@@ -10,7 +10,13 @@
   background: var(--mo-cl-band, transparent); --ink: #fff; --muted: rgb(255 255 255 / .8); --action: #fff; --action-ink: #111; }
 /* A solid caption inside a content wrap leaves the sides of the photograph visible. */
 [data-moment="closing-lift"] .mo-cl__under > .wrap { position: relative; z-index: 1; padding-bottom: var(--air-thin); }
-[data-moment="closing-lift"] .mo-cl__under > .wrap > .mo-cl__band { display: grid; gap: var(--s-4); width: min(100%, 600px); padding: var(--s-6); }
+/* The closing words stand on the photograph itself, at display size, over a soft shade that rises from its lower edge:
+   no box (6 Dec: a dark 600px box on the picture read as a cookie banner). A bright crop that needs a solid ground sets
+   --mo-cl-band on the band, which then runs the full width of the wrap as a band, never as a small card. */
+[data-moment="closing-lift"] .mo-cl__under::after { content: ""; position: absolute; inset: 35% 0 0 0; z-index: 0; pointer-events: none; background: linear-gradient(to top, rgb(0 0 0 / .62), rgb(0 0 0 / .28) 55%, rgb(0 0 0 / 0)); }
+[data-moment="closing-lift"] .mo-cl__under > .wrap > .mo-cl__band { display: grid; gap: var(--s-5); width: 100%; padding: 0; }
+[data-moment="closing-lift"] .mo-cl__under > .wrap > .mo-cl__band[style*="--mo-cl-band"] { padding: var(--s-7) var(--s-6); border-radius: var(--r-md); }
+[data-moment="closing-lift"] .mo-cl__under > .wrap > .mo-cl__band h2 { font-size: calc(var(--t-h2) * 1.28); line-height: .96; max-width: 14ch; }
 /* the closing words on the page's own left edge: the container as everywhere else on the page */
 [data-moment="closing-lift"] .mo-cl__band .container { display: grid; gap: var(--s-4); }
 [data-moment="closing-lift"] .mo-cl__band h2 { max-width: 18ch; color: #fff; }

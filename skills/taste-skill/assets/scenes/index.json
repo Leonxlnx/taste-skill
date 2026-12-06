@@ -1,6 +1,6 @@
 {
  "version": 2,
- "generated": "2026-12-06T01:36:33.368Z",
+ "generated": "2026-12-06T02:02:51.657Z",
  "count": 46,
  "dealt": 37,
  "retired": [
@@ -697,7 +697,7 @@
    "reduced": "The claim and the line as a plain statement section.",
    "phone": "The light version: the same stage, nothing overlapping, the claim on two rows.",
    "maxPerPage": 1,
-   "weight": 1,
+   "weight": 0.7,
    "needs": {
     "words": "one claim of 4-6 words ending on a full stop, in a display face whose full stop is a round dot, and optionally one line of 8-16 words; the section after it on the inverse ground when the cut is used",
     "carry": [
@@ -1214,7 +1214,7 @@
    "reduced": "The statement on the page ground, then the next statement on the inverse ground under it.",
    "phone": "The finished composition.",
    "maxPerPage": 1,
-   "weight": 1,
+   "weight": 0.7,
    "needs": {
     "words": "a statement of 2-4 words with an l or an I near its middle, the next section's opening statement of 4-8 words with one line, and a following section on the inverse ground; no pictures",
     "carry": [
@@ -1365,7 +1365,7 @@
    "reduced": "The finished composition: the markup as the page writes it, nothing moving.",
    "phone": "The same day with phone numbers: a broad, low dome, smaller blur steps; hold 1.2.",
    "maxPerPage": 1,
-   "weight": 1,
+   "weight": 0.7,
    "place": "In the middle, between the hero and the detail, as the intro or the about; or as the last word before the booking or the action. The section after it starts on the night colour. Once per page.",
    "content": "No pictures. One sentence in two lines of 18 characters or fewer each, spaces and punctuation counted: a lead of 2-4 setup words, which must read alone as the title for the first quarter, and a key phrase of 2-3 words. Nothing else on the stage: no body copy, buttons, labels or logos. Six colours (day, halo, core, night, ink, key) or a checked preset; the core needs a relative luminance of 0.15-0.25.",
    "options": "palette '' | 'dusk' | 'sky' | 'sage' (sets all six colours); direction 'dusk' (day, light, night) | 'dawn' (night, light, day; add class lf--dawn); ending 'night' | 'flood' (holds on the full flood; add class lf--flood); focus 'rack' (the lead goes soft, the key comes sharp) | 'flat' (opacity only); hold 1.2 (1-1.5); phoneHold 1.2 (1-1.5); flood 3 (2.4-3.6) end scale of the dome; phoneFlood 3.6 (2.4-4.2); scrub 0.6; header '', the selector of a fixed header, and headerClass 'is-dark', the class it gets while the night is under it; phone 'same' | 'rest'.",
