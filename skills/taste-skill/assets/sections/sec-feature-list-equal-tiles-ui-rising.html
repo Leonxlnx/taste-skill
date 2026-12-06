@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-feature-list-equal-tiles-ui-rising</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-feature-list-equal-tiles-ui-rising: an even row of four tinted tiles (span 3 each, 24px apart, about 300 x 440 at
+   1440). Each opens with its title and two lines at the top; from the tile's foot one real piece of the product rises
+   and is cut by the tile's bottom edge (a slot picker, a text reminder, a note template, a deposit receipt), all at
+   one scale, one accent, a few words each. The tiles rise in order; under the pointer the piece lifts 8px out of the
+   tile. On a phone the row scrolls sideways with snap, one tile and a peek of the next. */
+[data-pattern="sec-feature-list-equal-tiles-ui-rising"] {
+  & .head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; margin-bottom: var(--head-gap); }
+  & h2 { grid-column: 1 / span 6; }
+  & .head p { grid-column: 9 / -1; color: var(--muted); max-width: 32ch; }
+  & .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); margin: 0; padding: 0; list-style: none; }
+  & .et { position: relative; display: grid; grid-template-rows: auto 1fr; gap: var(--s-6); height: 448px; padding: var(--s-6) var(--s-6) 0; border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+  & h3 { font-size: var(--t-card); font-weight: 500; }
+  & .et > div > p { margin-top: var(--s-2); color: var(--muted); font-size: 15px; }
+  & .piece { align-self: end; display: grid; align-content: start; gap: var(--s-3); height: 264px; margin-bottom: -40px; padding: var(--s-5) var(--s-5) 48px; border-radius: var(--r-md) var(--r-md) 0 0; background: var(--bg);
+    box-shadow: 0 1px 2px rgb(0 0 0 / .05), 0 12px 32px -20px rgb(0 0 0 / .22); font-size: 13px; line-height: 1.35; font-variant-numeric: tabular-nums;
+    transition: translate 400ms var(--m-out-ease); }
+  & .et:hover .piece { translate: 0 -8px; }
+  & .piece header { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-3); }
+  & .piece header b { font-size: 14px; font-weight: 600; }
+  & .piece .dim { color: var(--muted); }
+  & .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-2); }
+  & .slots span { display: grid; place-items: center; height: 36px; border-radius: var(--r-sm); background: var(--surface); }
+  & .slots .on { background: var(--accent); color: var(--accent-ink); font-weight: 500; }
+  & .slots .gone { color: color-mix(in oklab, var(--ink) 38%, transparent); text-decoration: line-through; }
+  & .sms { justify-self: start; max-width: 92%; padding: var(--s-3) var(--s-4); border-radius: 16px 16px 16px 4px; background: var(--surface); }
+  & .sms.me { justify-self: end; border-radius: 16px 16px 4px 16px; background: var(--accent); color: var(--accent-ink); }
+  & .nf { display: grid; gap: 4px; padding: var(--s-2) var(--s-3); border-radius: var(--r-sm); background: var(--surface); }
+  & .nf span { color: var(--muted); font-size: 12px; }
+  & .line { display: flex; justify-content: space-between; gap: var(--s-3); }
+  & .paid { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); font-weight: 500; }
+  & .paid svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-feature-list-equal-tiles-ui-rising"] .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 899px) {
+  [data-pattern="sec-feature-list-equal-tiles-ui-rising"] .head { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-4); }
+  [data-pattern="sec-feature-list-equal-tiles-ui-rising"] :is(h2, .head p) { grid-column: 1; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-feature-list-equal-tiles-ui-rising"] {
+    & .tiles { display: flex; gap: var(--s-4); margin-inline: calc(-1 * var(--gut)); padding-inline: var(--gut); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gut); scrollbar-width: none; }
+    & .tiles::-webkit-scrollbar { display: none; }
+    & .et { flex: none; width: 80vw; height: 420px; scroll-snap-align: start; padding: var(--s-5) var(--s-5) 0; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-feature-list-equal-tiles-ui-rising" class="brand-service ground-base">
+<div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">The front desk, done for you</h2>
+      <p data-reveal="up">Tidewell runs booking, reminders, notes and payments for physio clinics.</p>
+    </div>
+    <ul class="tiles" data-reveal="stagger">
+      <li class="et"><div><h3>Online booking</h3><p>Patients pick a free slot from your website.</p></div>
+        <div class="piece" role="img" aria-label="Free slots on Tuesday, 10:30 chosen"><header><b>Tue 14 May</b><span class="dim">Lena Vogt</span></header>
+          <div class="slots"><span class="gone">08:00</span><span>09:15</span><span class="on">10:30</span><span>11:45</span><span class="gone">14:00</span><span>15:15</span></div><p class="dim">40 min, first visit</p></div></li>
+      <li class="et"><div><h3>Reminders</h3><p>A text the day before, with a link to move it.</p></div>
+        <div class="piece" role="img" aria-label="A reminder text and the patient's reply"><header><b>Text to Jakob</b><span class="dim">Mon 17:00</span></header>
+          <p class="sms">Your visit with Lena is tomorrow at 10:30. Reply 1 to confirm.</p><p class="sms me">1</p></div></li>
+      <li class="et"><div><h3>Treatment notes</h3><p>Your own templates, filled in during the visit.</p></div>
+        <div class="piece" role="img" aria-label="A treatment note: knee, pain 4 of 10"><header><b>Knee, follow-up</b><span class="dim">Visit 3</span></header>
+          <div class="nf"><span>Pain today</span>4 of 10, down from 7</div><div class="nf"><span>Flexion</span>118&deg;, left side</div></div></li>
+      <li class="et"><div><h3>Payments</h3><p>A deposit at booking, the rest after the visit.</p></div>
+        <div class="piece" role="img" aria-label="A deposit of 20 euros paid"><header><b>Deposit</b><span class="paid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Paid</span></header>
+          <p class="line"><span class="dim">First visit</span><span>&euro;85.00</span></p><p class="line"><span class="dim">Paid at booking</span><span>&euro;20.00</span></p><p class="line"><b>Due after visit</b><b>&euro;65.00</b></p></div></li>
+    </ul>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

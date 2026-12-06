@@ -41,5 +41,26 @@
    "reveal:up"
   ],
   "summary": "The product defined like a dictionary entry: the name large, its pronunciation and word class, two numbered senses and two short paragraphs, beside one product output on a quiet panel."
+ },
+ {
+  "id": "sec-feature-list-equal-tiles-ui-rising",
+  "file": "assets/sections/sec-feature-list-equal-tiles-ui-rising.html",
+  "kinds": [
+   "software",
+   "service",
+   "tech"
+  ],
+  "form": "feature-list",
+  "needs": {
+   "list": "4 features, a title and one line each",
+   "lead": "8-14 words",
+   "ui": "one small product fragment per feature"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger",
+   "reveal:up"
+  ],
+  "summary": "Four equal tall tiles in a row, the title and one line at the top, a small piece of the product rising from the foot and cut by the tile's edge; a snap row on a phone."
  }
 ]
