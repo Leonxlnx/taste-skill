@@ -82,6 +82,10 @@ ${o.sats ? '<div class="float" style="left:250px;top:120px">18.4 kg, saved</div>
   assert.deepEqual(finishFindings(M).map((f) => f.check), ['hairline-heavy'], 'the limits themselves pass: 2 ruled sections, 2 hues, 8px bezel, 12 labels, 2 small, 160px blank; 8 lines on a screen FAIL');
   M.hairlines.screen.n = FINISH.screenLines; M.icons[0].hues = 3; M.devices[0].bezel = 9; M.diagrams[0].labels = 13; M.hero.blank = 161;
   assert.deepEqual(finishFindings(M).map((f) => f.check).sort(), ['device-bezel', 'diagram-dense', 'hero-empty-column', 'icon-rainbow'], 'one past each limit FAILs');
+  M.hero = { blank: 200, above: 170, below: 200 };
+  assert.ok(!finishFindings(M).some((f) => f.check === 'hero-empty-column'), 'a centred stack: 200px a side');
+  M.hero = { blank: 201, above: 190, below: 201 };
+  assert.match(finishFindings(M).find((f) => f.check === 'hero-empty-column').msg, /above and below its words .*200 at most a side/, 'past 200 a side when centred');
   M.diagrams[0].chart = false; M.diagrams[0].small = 3;
   assert.match(finishFindings(M).find((f) => f.check === 'diagram-dense').msg, /3 of its 13 labels under 12px/, 'a drawing that is no chart is held to its label size only');
   ok('the limits: 7 lines a screen, 2 ruled sections, 3 hues, 8px and 2.5% of bezel, 12 labels, 3 small labels, 160px blank');

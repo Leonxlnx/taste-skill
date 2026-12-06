@@ -20,13 +20,14 @@
 //            with 3 labels or more under 12px, 11px inside a product view; a drawing inside a product view is the product's
 //            own), mockup-words (FAIL: a phone screen over 70 words, a product window over 150; real screens hold about 45
 //            and 110),
-//            hero-empty-column (FAIL: a split hero at 1440 whose text column stands more than 160px blank beside its picture)
+//            hero-empty-column (FAIL: a split hero at 1440 whose text column stands more than 160px blank above or below its
+//            words beside its picture; 200px a side when the stack is centred, its two blanks within 48px of each other)
 // --no-finish skips the block.
 import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 
 // the numbers, calibrated on the round 10 pages and the kit (research/dec06/out/fix-17.md)
 export const FINISH = { lineMin: 48, lineMax: 2, screenLines: 7, ruledSections: 2, ruledRows: 3, iconMin: 10, iconMax: 48, hues: 3, glowBlur: 24, glowReach: 16,
-  hug: 32, cardMinW: 60, cardMinH: 32, bezelPx: 8, bezelShare: 0.025, labels: 12, labelPx: 12, phoneWords: 70, windowWords: 150, smallLabels: 3, emptyColumn: 160 };
+  hug: 32, cardMinW: 60, cardMinH: 32, bezelPx: 8, bezelShare: 0.025, labels: 12, labelPx: 12, phoneWords: 70, windowWords: 150, smallLabels: 3, emptyColumn: 160, centred: 48, emptyCentred: 200 };
 
 // ---------------------------------------------------------------- the in-page library (serialised: nothing from module scope)
 export function finishLib(N) {
@@ -419,7 +420,10 @@ export function finishFindings(M, N = FINISH) {
     if (m.words > cap) add('mockup-words', m.sel, `the ${m.phone ? 'phone screen' : 'product window'} ${m.sel} in ${m.sec} holds ${m.words} words (${cap} at most; real ${m.phone ? 'phone screens hold about 45' : 'app windows about 110'})`);
   }
   const h = M.hero;
-  if (h && h.blank > N.emptyColumn) add('hero-empty-column', h.sel, `the hero's text column ${h.col} stands ${h.blank}px blank ${h.below >= h.above ? 'under its last line' : 'above its first line'} beside ${h.pic} (${h.picH}px tall picture, ${h.textH}px of text; ${N.emptyColumn} at most)`);
+  // a stack centred against its picture (its two blanks within 48px of each other) reads as balanced up to 200px a side;
+  // one left at the top or the bottom leaves a blank half past 160px (r10 Oriel 278, Lumen 237)
+  const centred = h && Math.abs(h.above - h.below) <= N.centred, cap = centred ? N.emptyCentred : N.emptyColumn;
+  if (h && h.blank > cap) add('hero-empty-column', h.sel, `the hero's text column ${h.col} stands ${h.blank}px blank ${centred ? 'above and below its words' : h.below >= h.above ? 'under its last line' : 'above its first line'} beside ${h.pic} (${h.picH}px tall picture, ${h.textH}px of text; ${cap} at most${centred ? ' a side when centred' : ''})`);
   return F;
 }
 

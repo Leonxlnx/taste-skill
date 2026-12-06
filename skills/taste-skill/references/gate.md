@@ -39,7 +39,7 @@ Only a local page or dev server is checked, but headless Chrome then loads what 
   - `device-satellites`: a card (a filled, shadowed or outlined box of 60 × 32 px or more) laid over a device frame or within 32 px beside it. `device-bezel`: a phone whose screen sits more than 8 px and 2.5% of its width inside its frame.
   - `diagram-dense`: a chart or scale (named so, or mostly figures) with more than 12 labels, or any diagram with three labels or more under 12 px (11 px for a chart inside a product view). A drawing inside a product view is the product's own.
   - `mockup-words`: a phone screen over 70 words or a product window over 150 (real screens hold about 45 and 110; `craft.md`, Product mockups).
-  - `hero-empty-column`: in a split hero at 1440, the text column stands more than 160 px blank above or below its words beside the picture. Centre the stack against the picture.
+  - `hero-empty-column`: in a split hero at 1440, the text column stands more than 160 px blank above or below its words beside the picture (200 px a side when the stack is centred against it). Centre the stack, or make the picture as tall as the words need.
 - A missing dealt moment fails `deal-drift`. The gate promotes a `photo-repeat` warning to a failure. Broken resources, console errors, clipped content, missing controls and edited kit files still block.
 
 ## The polish step
