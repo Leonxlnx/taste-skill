@@ -23,6 +23,25 @@
    "summary": "A plain bar whose action is not a button but a block: as tall as the bar, flush to the top and to the right screen edge, in the accent with an arrow. The bar is clear over the hero and takes the page ground once the hero has passed; the block keeps its colour in both states. On a phone the block is the bar's right third."
   },
   {
+   "id": "nav-booking-bar",
+   "part": "nav",
+   "file": "assets/parts/nav-booking-bar.html",
+   "kinds": [
+    "place"
+   ],
+   "needs": {
+    "links": "3 to 4",
+    "form": "arrival, departure and guests, sent to the booking page",
+    "action": "Book"
+   },
+   "motion": [
+    "hover:fill",
+    "menu:sheet",
+    "form:error-under-bar"
+   ],
+   "summary": "The booking fields are the bar: the name at the left, then arrival, departure and guests as three quiet cells in one filled group with the Book button closing it, and three plain links at the right. A wrong date range is named in a line under the group. On a phone the bar keeps the name and Book, which opens a sheet with the same fields stacked above the links."
+  },
+  {
    "id": "nav-corners",
    "part": "nav",
    "file": "assets/parts/nav-corners.html",
