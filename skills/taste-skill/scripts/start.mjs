@@ -196,8 +196,13 @@ function tokens(p, adjustSurface = true) {
   const bg = color.hex(p.bg), ink = readingInk(p.ink);
   const supplied = color.hex(p.surface || color.mix(bg, ink, 0.05));
   const distance = Math.abs(color.lab(supplied)[0] - color.lab(bg)[0]);
-  const derived = adjustSurface && (distance < 0.04 || distance > 0.09);
-  const surface = derived ? color.lighten(bg, color.isDark(bg) ? 0.06 : -0.06) : supplied;
+  // the tint ground must read as a second ground: OKLab lightness is steep near black, so a 6% step from #000000 is
+  // #010101, the ground itself (r11 Lumen: candy-on-black's tint #010101 on #000000). Below 1.08:1 against the ground
+  // it is derived again, stepping on until it reads
+  const SEEN = 1.08;
+  const derived = adjustSurface && (distance < 0.04 || distance > 0.09 || color.contrast(supplied, bg) < SEEN);
+  let surface = derived ? color.lighten(bg, color.isDark(bg) ? 0.06 : -0.06) : supplied;
+  for (let d = 0.08; derived && color.contrast(surface, bg) < SEEN && d <= 0.3; d += 0.02) surface = color.lighten(bg, color.isDark(bg) ? d : -d);
   const muted = readableMuted([bg, surface], p.muted && readingInk(p.muted));
   const accent = color.hex(p.accent || ink);
   const preferred = readingInk(p.accentInk || bg);
@@ -1073,10 +1078,13 @@ if (cmd === 'deal') {
   const sceneClose = motion.sceneFits.includes('close');
   const effectRequest = opt('effect') === 'ask' || /\b(?:add|use|want|include|with|show)\s+(?:an? |a subtle |a quiet )?(?:shader|background effect|canvas background)\b/i.test(briefWords);
   const { dealContent } = await import('./content-deal.mjs');
+  const occupiedHero = variant === 'wide' || hero.window && assets.has('ui') || ['photo','film','place','collage','triptych'].includes(hero.id) || ['split','product'].includes(hero.id) && assets.has('photo');
+  // heroTaken: a product window, a full-bleed photograph or a drawn world fills the hero, so a show gradient there would
+  // glow behind the product view (mockup-glow) or vanish under the picture; it goes to the closing band (r11 Lumen, Moss)
   let { parts, gradient, demo, tools } = dealContent({ page, hardware: trade === 'hardware' || ['hardware','device'].includes(pageArg),
     assets: typeof opt('has') === 'string' ? assets : new Set(), rows, seed, palette, heroWindow: hero.window || variant === 'wide',
+    heroTaken: occupiedHero || !!hero.window || page === 'gaming',
     dark: palette.bg && color.isDark(palette.bg), sceneHero, sceneClose, moving: effectRequest || opt('motion') === 'ask', brief: briefWords });
-  const occupiedHero = variant === 'wide' || hero.window && assets.has('ui') || ['photo','film','place','collage','triptych'].includes(hero.id) || ['split','product'].includes(hero.id) && assets.has('photo');
   if (keep) { gradient = keep.gradient ?? null; demo = keep.demo ?? null; }
   let effect = keep ? keep.effect ?? null : gradient?.moving ? gradient.effect : null;
   if (!keep && !gradient && effectRequest && techPage && !sceneHero && !occupiedHero && !expressive) {
@@ -1433,7 +1441,7 @@ if (cmd === 'deal') {
   }
   const radius = ['sharp', 'soft', 'round'].includes(opt('radius')) ? opt('radius') : 'soft';
   const tk = tokens(p, cmd === 'css');
-  if (tk.derived) console.log('<!-- Surface tint derived from the page ground at 6% OKLCH lightness distance. -->');
+  if (tk.derived) console.log('<!-- Surface tint derived from the page ground at 6% OKLCH lightness distance (further near black, until it reads at 1.08:1). -->');
   const planFile = path.join(path.dirname(histFile), 'plan.json');
   const materials = [];
   if (fs.existsSync(planFile)) {
