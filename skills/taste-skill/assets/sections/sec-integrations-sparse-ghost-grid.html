@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-integrations-sparse-ghost-grid</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-integrations-sparse-ghost-grid: the whole band is a grid of faint rounded squares, twelve across and five down;
+   fourteen of them, scattered, hold a partner: a plain one-colour mark over its name. The six-by-three block in the
+   middle has no squares: the heading, one line and the button stand there, centred. From 640 to 1099 the grid is
+   eight across with the words in a row of their own between two pairs of rows; on a phone four across, nine
+   partners. */
+[data-pattern="sec-integrations-sparse-ghost-grid"] {
+  & .field { display: grid; }
+  & .field > * { grid-area: 1 / 1; }
+  & .field ul { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-5); margin: 0; padding: 0; list-style: none; }
+  & .field ul::before { content: ""; grid-column: 4 / span 6; grid-row: 2 / span 3; }   /* the hole the words stand in */
+  & .cell { aspect-ratio: 1; border-radius: var(--r-md); background: color-mix(in oklab, var(--ink) 4%, transparent); }
+  & .cell.on { display: grid; place-content: center; justify-items: center; gap: var(--s-2); background: var(--card); color: var(--ink); }
+  & .cell svg { width: 24px; height: 24px; fill: currentColor; }
+  & .cell span { font-size: var(--t-label); font-weight: 500; line-height: 1.2; text-align: center; }
+  & .mid { place-self: center; width: 50%; display: grid; justify-items: center; gap: var(--s-4); text-align: center; padding: 0 var(--s-5); }
+  & .mid p { color: var(--muted); font-size: var(--t-lead); max-width: 30ch; }
+  & h2 { max-width: 12ch; }
+}
+@media (max-width: 1099px) {
+  [data-pattern="sec-integrations-sparse-ghost-grid"] .field ul { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: var(--s-4); }
+  [data-pattern="sec-integrations-sparse-ghost-grid"] .cell:not(.t) { display: none; }
+  [data-pattern="sec-integrations-sparse-ghost-grid"] .field ul::before { grid-column: 1 / -1; grid-row: 3; height: 340px; }
+  [data-pattern="sec-integrations-sparse-ghost-grid"] .mid { width: auto; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-integrations-sparse-ghost-grid"] .field ul { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-3); }
+  [data-pattern="sec-integrations-sparse-ghost-grid"] .cell:not(.p) { display: none; }
+  [data-pattern="sec-integrations-sparse-ghost-grid"] .field ul::before { height: 300px; }
+  [data-pattern="sec-integrations-sparse-ghost-grid"] .mid { padding: 0; }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="integrations" data-pattern="sec-integrations-sparse-ghost-grid" data-align="centre" class="brand-sw ground-surface">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="sig-disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></symbol>
+    <symbol id="sig-ring" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 6a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"/></symbol>
+    <symbol id="sig-square" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/></symbol>
+    <symbol id="sig-tri" viewBox="0 0 24 24"><path d="M12 3 22 21H2Z"/></symbol>
+    <symbol id="sig-half" viewBox="0 0 24 24"><path d="M2 14a10 10 0 0 1 20 0Z"/><rect x="2" y="17" width="20" height="3" rx="1.5"/></symbol>
+    <symbol id="sig-bars" viewBox="0 0 24 24"><rect x="3" y="12" width="5" height="9" rx="1.5"/><rect x="9.5" y="7" width="5" height="14" rx="1.5"/><rect x="16" y="3" width="5" height="18" rx="1.5"/></symbol>
+    <symbol id="sig-diamond" viewBox="0 0 24 24"><path d="M12 2 22 12 12 22 2 12Z"/></symbol>
+    <symbol id="sig-quarter" viewBox="0 0 24 24"><path d="M3 21V3a18 18 0 0 1 18 18Z"/></symbol>
+  </svg>
+  <div class="wrap">
+    <div class="field" data-reveal="up">
+      <div class="mid">
+        <h2 data-reveal="lines">Works with what you run</h2>
+        <p>64 connections to banks, payroll and billing, kept by our own team.</p>
+        <a class="btn btn--secondary" href="#integrations">Browse connections</a>
+      </div>
+      <ul>
+      <li class="cell p t" aria-hidden="true"></li>
+      <li class="cell on p t"><svg aria-hidden="true"><use href="#sig-ring"/></svg><span>Norden Bank</span></li>
+      <li class="cell t" aria-hidden="true"></li>
+      <li class="cell p t" aria-hidden="true"></li>
+      <li class="cell on p t"><svg aria-hidden="true"><use href="#sig-bars"/></svg><span>Payloop</span></li>
+      <li class="cell t" aria-hidden="true"></li>
+      <li class="cell p t" aria-hidden="true"></li>
+      <li class="cell t" aria-hidden="true"></li>
+      <li class="cell t" aria-hidden="true"></li>
+      <li class="cell t" aria-hidden="true"></li>
+      <li class="cell on p t"><svg aria-hidden="true"><use href="#sig-diamond"/></svg><span>Sheetfold</span></li>
+      <li class="cell p t" aria-hidden="true"></li>
+      <li class="cell t" aria-hidden="true"></li>
+      <li class="cell on p t"><svg aria-hidden="true"><use href="#sig-half"/></svg><span>Tallyworks</span></li>
+      <li class="cell t" aria-hidden="true"></li>
+      <li class="cell p t" aria-hidden="true"></li>
+      <li class="cell t" aria-hidden="true"></li>
+      <li class="cell on p t"><svg aria-hidden="true"><use href="#sig-square"/></svg><span>Clearfile</span></li>
+      <li class="cell t" aria-hidden="true"></li>
+      <li class="cell t" aria-hidden="true"></li>
+      <li class="cell on p t"><svg aria-hidden="true"><use href="#sig-tri"/></svg><span>Fennel HR</span></li>
+      <li class="cell p t" aria-hidden="true"></li>
+      <li class="cell on p t"><svg aria-hidden="true"><use href="#sig-quarter"/></svg><span>Harbor</span></li>
+      <li class="cell p t" aria-hidden="true"></li>
+      <li class="cell on p t"><svg aria-hidden="true"><use href="#sig-disc"/></svg><span>Kestrel</span></li>
+      <li class="cell t" aria-hidden="true"></li>
+      <li class="cell t" aria-hidden="true"></li>
+      <li class="cell on p t"><svg aria-hidden="true"><use href="#sig-ring"/></svg><span>Docket</span></li>
+      <li class="cell t" aria-hidden="true"></li>
+      <li class="cell t" aria-hidden="true"></li>
+      <li class="cell on t"><svg aria-hidden="true"><use href="#sig-bars"/></svg><span>Mintroll</span></li>
+      <li class="cell t" aria-hidden="true"></li>
+      <li class="cell" aria-hidden="true"></li>
+      <li class="cell on"><svg aria-hidden="true"><use href="#sig-diamond"/></svg><span>Vaultic</span></li>
+      <li class="cell" aria-hidden="true"></li>
+      <li class="cell" aria-hidden="true"></li>
+      <li class="cell on"><svg aria-hidden="true"><use href="#sig-half"/></svg><span>Quillpad</span></li>
+      <li class="cell" aria-hidden="true"></li>
+      <li class="cell on"><svg aria-hidden="true"><use href="#sig-square"/></svg><span>Stacklane</span></li>
+      <li class="cell" aria-hidden="true"></li>
+      <li class="cell" aria-hidden="true"></li>
+      <li class="cell on"><svg aria-hidden="true"><use href="#sig-tri"/></svg><span>Cinder</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
