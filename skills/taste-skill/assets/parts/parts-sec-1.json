@@ -1,6 +1,28 @@
 {
  "parts": [
   {
+   "id": "nav-action-block",
+   "part": "nav",
+   "file": "assets/parts/nav-action-block.html",
+   "kinds": [
+    "place",
+    "service",
+    "product",
+    "gaming"
+   ],
+   "needs": {
+    "links": "4 to 5",
+    "action": "two or three words",
+    "hero": "a photograph or a dark ground the bar lies over"
+   },
+   "motion": [
+    "scroll:solid-after-hero",
+    "hover:arrow",
+    "menu:sheet"
+   ],
+   "summary": "A plain bar whose action is not a button but a block: as tall as the bar, flush to the top and to the right screen edge, in the accent with an arrow. The bar is clear over the hero and takes the page ground once the hero has passed; the block keeps its colour in both states. On a phone the block is the bar's right third."
+  },
+  {
    "id": "nav-corners",
    "part": "nav",
    "file": "assets/parts/nav-corners.html",
