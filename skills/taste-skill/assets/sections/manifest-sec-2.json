@@ -90,5 +90,29 @@
    "state:fold"
   ],
   "summary": "The questions as a band of the brand's own colour: one centred column of eight holds the heading and the questions in the display face, apart by space alone; the open one sits on a quiet fill one step darker than the band, its answer under it."
+ },
+ {
+  "id": "sec-faq-numbered-rows-beside-icon-box",
+  "file": "assets/sections/sec-faq-numbered-rows-beside-icon-box.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "faq",
+  "needs": {
+   "list": "4 to 6 questions that come in an order (setup, the first month, leaving)",
+   "headline": true,
+   "icon": 1,
+   "action": 1
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "state:fold",
+   "hover:line"
+  ],
+  "summary": "Questions in the order a new customer meets them on a dark ground: one line icon in a thin box, the heading, two lines and a link on the left; on the right five numbered rows on a quiet fill, no rules, the open row's number in the accent."
  }
 ]
