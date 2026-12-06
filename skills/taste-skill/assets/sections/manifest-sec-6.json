@@ -1,0 +1,22 @@
+[
+ {
+  "id": "sec-integrations-orbit-around-mark",
+  "file": "assets/sections/sec-integrations-orbit-around-mark.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "integrations",
+  "needs": {
+   "partners": "6-8 names with a mark each",
+   "words": "a heading, one line, a link"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "loop:orbit (160s, pauses on hover, focus and its button)"
+  ],
+  "summary": "The heading at the left; at the right the product's name on an ink disc with eight partners on two thin orbits that turn slowly as one piece."
+ }
+]
