@@ -222,7 +222,7 @@
           display: block;
         }
       }
-      #brew-counter .wrap {
+      #brew-counter .pour-stage {
         display: grid;
         grid-template-columns: 1fr 1.65fr;
         column-gap: var(--s-7);
@@ -243,7 +243,7 @@
         object-fit: cover;
       }
       @media (max-width: 650px) {
-        #brew-counter .wrap {
+        #brew-counter .pour-stage {
           display: block;
         }
       }
@@ -528,6 +528,54 @@
         #roast-notes .roast-sample,
         .journal article:first-child img {
           transform: none;
+        }
+      }
+      /* the big moment (house rule 5, motion-big): "The morning pour" holds for a screen and a half while its
+         photograph opens from the right-hand column to the container's width and the screen's height and settles
+         from 1.08, so the kettle comes into the picture. The pin is data-scroll="scrub" data-range="contain": --m-p
+         runs 0 to 1 while the stage is held; the window is open at .7 of it (--q) and stays open for the rest. Its
+         label rides the window's corner. The pin and its stage sit inside the section's one .wrap (SR-6). From
+         1024px with motion only: a phone, reduced motion and a still keep the split as laid out. */
+      @media (min-width: 1024px) {
+        html.m-live #brew-counter .pour-pin {
+          height: calc(var(--vh100, 100svh) * 2.5);
+        }
+        html.m-live #brew-counter .pour-stage {
+          position: sticky;
+          top: 0;
+          height: var(--vh100, 100svh);
+          overflow: clip;
+          display: grid;
+          align-items: center;
+          --q: min(1, calc(var(--m-p, 0) / 0.7));
+          --open: calc(1 - var(--q));
+        }
+        html.m-live #brew-counter .brew-wide {
+          position: absolute;
+          inset: 0;
+          margin: 0;
+          z-index: 1;
+          clip-path: inset(
+            calc(var(--open) * 14%) 0 calc(var(--open) * 14%)
+              calc(var(--open) * 46%) round var(--r-md, 12px)
+          );
+        }
+        html.m-live #brew-counter .brew-wide img {
+          width: 100%;
+          height: 100%;
+          aspect-ratio: auto;
+          object-fit: cover;
+          object-position: center 60%;
+          scale: calc(1.08 - 0.08 * var(--q));
+        }
+        html.m-live #brew-counter .brew-wide .plate-label {
+          position: absolute;
+          z-index: 1;
+          left: calc(var(--open) * 46% + 24px);
+          top: calc(var(--open) * 14% + 24px);
+          padding: 6px 12px;
+          border-radius: var(--r-sm, 6px);
+          background: var(--bg);
         }
       }
       #light-studies figure:nth-child(2) img {
@@ -1167,22 +1215,26 @@
         aria-labelledby="brew-counter-title"
       >
         <div class="wrap">
-          <h2 id="brew-counter-title" data-reveal="lines">The morning pour</h2>
-          <p class="intro" data-reveal="up">
-            At eight we grind the first filter batch. By ten the hand brewer is
-            out for anyone who wants a single cup.
-          </p>
-          <article class="brew-wide">
-            <header class="plate-label">
-              Hand filter · served until 14:00
-            </header>
-            <img
-              src="../layout/img/photo-c96.jpg"
-              alt="Hot water poured from a copper gooseneck kettle into a pour-over dripper, jars and cups on a pale table, seen from above"
-              width="960"
-              height="640"
-            />
-          </article>
+          <div class="pour-pin" data-scroll="scrub" data-range="contain">
+            <div class="pour-stage">
+              <h2 id="brew-counter-title" data-reveal="lines">The morning pour</h2>
+              <p class="intro" data-reveal="up">
+                At eight we grind the first filter batch. By ten the hand brewer
+                is out for anyone who wants a single cup.
+              </p>
+              <article class="brew-wide">
+                <header class="plate-label">
+                  Hand filter · served until 14:00
+                </header>
+                <img
+                  src="../layout/img/photo-c96.jpg"
+                  alt="Hot water poured from a copper gooseneck kettle into a pour-over dripper, jars and cups on a pale table, seen from above"
+                  width="960"
+                  height="640"
+                />
+              </article>
+            </div>
+          </div>
         </div>
       </section>
       <section
