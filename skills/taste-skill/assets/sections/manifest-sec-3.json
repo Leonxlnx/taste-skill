@@ -90,5 +90,35 @@
    "reveal:up"
   ],
   "summary": "Four tall photograph tiles two by two, each feature's word large in the display face with one line and a pill on the photograph, at the foot or the head in turn over a dark scrim."
+ },
+ {
+  "id": "sec-feature-list-sticky-heading-photo-cards",
+  "file": "assets/sections/sec-feature-list-sticky-heading-photo-cards.html",
+  "kinds": [
+   "service",
+   "place",
+   "studio"
+  ],
+  "form": "feature-list",
+  "needs": {
+   "list": "4 features, a title and one line each",
+   "lead": "14-22 words",
+   "action": 1,
+   "photos": 4,
+   "demoPhotos": [
+    "assets/photos/img/m150002607a-1200.webp",
+    "assets/photos/img/m86098294-1200.webp",
+    "assets/photos/img/m133494813-1200.webp",
+    "assets/photos/img/m50483573-1200.webp"
+   ]
+  },
+  "motion": [
+   "hover:zoom",
+   "reveal:lines",
+   "reveal:stagger",
+   "reveal:up",
+   "scroll:sticky"
+  ],
+  "summary": "The heading, a lead and one button stay in the left columns while four cards on the surface fill pass on the right, each a small square photograph beside its title and line, the picture left and right in turn."
  }
 ]
