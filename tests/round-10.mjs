@@ -693,4 +693,44 @@ if (browser && want('scene-lazy')) {
   assert.deepEqual(got, { done: 'ready', inside: ['eager', true], outside: 'lazy' }, 'a scene\'s lazy picture: ' + JSON.stringify(got));
   ok('a scene\'s lazy picture below the fold is fetched and decoded when the scene library gets ready; one outside a scene stays lazy');
 }
+// ---------------------------------------------------------------- fix-20 item 2: the hero demo loop never fades words
+// r11 Harborline: the kit's demo loop faded its row and toast through opacity, so their words read under 4.5:1 while
+// they faded (and 1.0:1 while hidden); the builder rebuilt them to change in place. Now a row or a toast with
+// data-start swaps its words, one without is hidden (visibility) and wipes in at full colour. Sampled over one whole
+// loop: no word is ever shown part-faded, and the row and the toast still change. The 2.5.4 part (git, before fix-20)
+// still fades.
+if (browser && want('demo-loop')) {
+  const loop = (base) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Folio</title><link rel="stylesheet" href="assets/system.css"><link rel="stylesheet" href="assets/motion/motion.css"><link rel="stylesheet" href="${base}/part.css"><script defer src="${base}/part.js"></script></head><body><main class="wrap"><section data-part="demo-loop"><h1>From proof to press</h1>
+<div class="part-frame proof"><header>Folio / Editions</header><div class="proof-details"><h3>Autumn catalogue</h3>
+<div class="row">Cover proof <strong data-status data-start="In review">Approved</strong></div>
+<div class="row" data-row>Production note <span data-text>Send to bindery</span></div>
+<div data-toast data-start="Unsaved draft">Decision saved</div></div>
+<i data-pointer aria-hidden="true">↖</i><button class="pause loop-pause" hidden aria-label="Pause playback">Ⅱ</button>
+<template data-cycle="8000"><i data-at="0" data-action="wait"></i><i data-at="900" data-action="move" data-target="[data-status]"></i><i data-at="1500" data-action="press" data-target="[data-status]"></i><i data-at="1700" data-action="status">Approved</i><i data-at="2600" data-action="row"></i><i data-at="3200" data-action="type">Send to bindery</i><i data-at="5200" data-action="toast"></i><i data-at="7000" data-action="wait"></i></template>
+</div></section></main></body></html>`;
+  // every 40ms for one loop and a little: the words shown part-faded (visible, effective opacity between .04 and .96),
+  // and the states the row and the toast pass through
+  const SAMPLE = `new Promise((done) => { const frame = document.querySelector('.part-frame'), faded = new Set(), row = new Set(), toast = new Set(); const t0 = performance.now();
+    const eff = (el) => { let o = 1; for (let e = el; e && e !== document.body; e = e.parentElement) o *= +getComputedStyle(e).opacity; return o; };
+    (function tick() { for (const el of frame.querySelectorAll('.row, [data-row], [data-toast], [data-status], [data-text], h3, header')) {
+        const cs = getComputedStyle(el), text = el.textContent.trim(); if (!text || cs.visibility === 'hidden') continue; const o = eff(el);
+        if (o > 0.04 && o < 0.96) faded.add(text.slice(0, 24) + ' @' + o.toFixed(2)); }
+      const r = frame.querySelector('[data-row]'), q = frame.querySelector('[data-toast]');
+      row.add(getComputedStyle(r).visibility + ':' + (+getComputedStyle(r).opacity > .5 ? 'on' : 'off')); toast.add(q.textContent.trim() + ':' + (+getComputedStyle(q).opacity > .5 ? 'on' : 'off'));
+      if (performance.now() - t0 < 9000) setTimeout(tick, 40); else done({ faded: [...faded].slice(0, 6), row: [...row].sort(), toast: [...toast].sort() }); })(); })`;
+  const old = path.join(TMP, 'demo-loop-254');
+  fs.mkdirSync(old, { recursive: true });
+  for (const f of ['part.js', 'part.css']) {
+    const g = spawnSync('git', ['show', '3340500:skills/taste-skill/assets/motion/parts/demo-loop/' + f], { cwd: ROOT, encoding: 'utf8' });
+    assert.equal(g.status, 0, 'git show ' + f + ': ' + g.stderr);
+    fs.writeFileSync(path.join(old, f), g.stdout);
+  }
+  const now = await inPage('demo-loop', loop('assets/motion/parts/demo-loop'), ({ ev }) => ev(SAMPLE));
+  assert.deepEqual(now.faded, [], 'the demo loop shows words part-faded: ' + JSON.stringify(now));
+  assert(now.row.includes('hidden:on') && now.row.includes('visible:on'), 'the row never changes: ' + JSON.stringify(now.row));
+  assert.deepEqual(now.toast, ['Decision saved:on', 'Unsaved draft:on'], 'the toast does not change its words in place: ' + JSON.stringify(now.toast));
+  const before = await inPage('demo-loop-254', loop('demo-loop-254'), ({ ev }) => ev(SAMPLE));
+  assert(before.faded.length > 0, 'the 2.5.4 demo loop should show a part-faded word: ' + JSON.stringify(before));
+  ok('the demo loop changes its row and toast in place, never part-faded (' + now.row.join(', ') + '; ' + now.toast.join(' / ') + '); the 2.5.4 part faded ' + before.faded.length + ' word states, like "' + before.faded[0] + '"');
+}
 console.log('round-10: all checks passed');

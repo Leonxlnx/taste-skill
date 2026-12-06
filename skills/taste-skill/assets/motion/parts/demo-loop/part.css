@@ -33,10 +33,7 @@
     transform 650ms var(--m-ease),
     opacity 180ms;
 }
-.proof [data-row],
-.proof [data-toast] {
-  transition: opacity var(--m-state) var(--m-ease);
-}
+/* a row or a toast changes in place (part.js): never an opacity fade, which reads under 4.5:1 while it runs */
 .proof.phone {
   max-width: 340px;
   border: 6px solid #25302c;
