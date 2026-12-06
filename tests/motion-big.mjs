@@ -90,6 +90,24 @@ const { dealBig, MOVE_ATTRS } = await lib('library.mjs');
   ok('the deal: every kind gets a kit section that holds its stage when no scene fits, a scene marked big: false is never dealt, the plan names the big moment and the attribute of every move');
 }
 
+// ---------------------------------------------------------------- fix-21 item 3: the hold rule and the scenes agree
+// r11 and r12 builders (Kestrel, Pebble) were dealt a scene whose meta says hold 1 while the rule asked 1.5 to 3. The
+// rule now follows the scenes: one to three screens, one for a scene of one gesture, 1.5 to 3 for steps or chapters; a
+// route or a walk through rooms takes what its stops need. Every scene the deal can hand out as the big moment says so
+{
+  const holdOk = (s) => s.hold >= 1 && (s.hold <= 3 || ['route-journey', 'room-walk-track'].includes(s.id));
+  const dealt = readScenes().filter((s) => !s.retired && (s.weight ?? 1) > 0 && s.big !== false);
+  const off = dealt.filter((s) => !holdOk(s)).map((s) => s.id + ' ' + s.hold);
+  assert.deepEqual(off, [], 'dealt scenes whose hold is outside the rule: ' + off.join(', '));
+  assert.ok(!holdOk({ id: 'x', hold: 0.8 }) && !holdOk({ id: 'x', hold: 4 }) && holdOk({ id: 'x', hold: 1 }));
+  for (const f of ['SKILL.md', 'references/motion.md', 'scripts/rule-checks.mjs', 'scripts/start.mjs']) {
+    const t = fs.readFileSync(path.join(SKILL, f), 'utf8');
+    assert.ok(/over 1 to 3 screens of scroll/.test(t) && !/over 1\.5 to 3 screens/.test(t), f + ' states another hold than 1 to 3 screens');
+  }
+  assert.match(fs.readFileSync(path.join(SKILL, 'references/scenes.md'), 'utf8'), /one scene holds 1 to 3 screens of scroll in all/);
+  ok(dealt.length + ' dealt scenes hold 1 to 3 screens (a route or a room walk longer), and SKILL.md, motion.md, scenes.md, the gate and the plan state that rule');
+}
+
 if (!browser) { console.log('motion-big: the browser part was left out (--no-browser)'); process.exit(0); }
 
 // ---------------------------------------------------------------- the check, through consistency.mjs
@@ -141,7 +159,7 @@ document.querySelector('.panel')?.classList.add('on');
   const B = of(floor, 'motion-big');
   assert.equal(B.length, 1, 'a page of reveals and a parallax: ' + show(floor));
   assert.match(B[0].msg, /no big moment: nothing is held on screen for a screen of scroll or more/);
-  assert.match(B[0].fix, /a held or scrubbed stage that changes at least half the screen over 1\.5 to 3 screens of scroll.*references\/motion\.md, The peak/);
+  assert.match(B[0].fix, /a held or scrubbed stage that changes at least half the screen over 1 to 3 screens of scroll.*references\/motion\.md, The peak/);
   const corner = await gate('corner', page({ stage: 'corner' }));
   assert.equal(of(corner, 'motion-big').length, 1, 'a held screen where one dot changes: ' + show(corner));
   assert.match(of(corner, 'motion-big')[0].msg, /largest held stage, #story .*stays for 2(\.\d+)? screens of scroll while \d+% of the screen changes inside it \(40% at least\)/);
@@ -170,7 +188,8 @@ async function measure(files) {
   try {
     await b.ready;
     const ua = String((await b.call('Browser.getVersion')).userAgent).replace(/HeadlessChrome/g, 'Chrome');
-    for (const file of files) {
+    for (const entry of files) {
+      const file = entry.file || entry, key = entry.key || file;
       const { targetId } = await b.call('Target.createTarget', { url: 'about:blank' });
       const { sessionId } = await b.call('Target.attachToTarget', { targetId, flatten: true });
       const S = (m, p) => b.call(m, p, sessionId, 60000);
@@ -181,9 +200,10 @@ async function measure(files) {
       await S('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
       await S('Page.navigate', { url: srv.url(path.join(SKILL, file)) });
       for (let i = 0; i < 50; i++) { await new Promise((r) => setTimeout(r, 200)); if (await tab.eval('document.readyState === "complete"')) break; }
+      if (entry.css) await tab.eval(`(() => { const s = document.createElement('style'); s.textContent = ${JSON.stringify(entry.css)}; document.head.appendChild(s); })()`);
       await new Promise((r) => setTimeout(r, 1500));
       const m = await bigMoments(tab, { max: 4 });
-      out.set(file, [...m.stages].sort((x, y) => y.share - x.share)[0] || null);
+      out.set(key, [...m.stages].sort((x, y) => y.share - x.share)[0] || null);
       await b.call('Target.closeTarget', { targetId });
     }
   } finally { await b.close(); await srv.close(); }
@@ -207,6 +227,14 @@ if (flag('--scenes')) {
   const bad = [...M].filter(([, s]) => !s || s.screens < HOLD_MIN || s.share < CHANGE_MIN).map(([f, s]) => f.split('/')[2] + ' ' + JSON.stringify(s && { screens: s.screens, share: s.share }));
   assert.deepEqual(bad, [], 'scenes the deal can reach that do not measure as a big moment');
   ok(scenes.length + ' scenes the deal can reach each hold a stage for a screen or more while 40% of it changes');
+  // fix-21 item 1: the window that steps through states measured 37% on a page whose states change little inside the window
+  // (r12 Harborline: no panel sliding over the list). The scene's own travel (the window rises and grows over the run) must
+  // carry the measure: the demo with its sliding panel taken out still measures 40%; with the window held still as well, it does not
+  const ws = 'assets/scenes/window-steps-through-states/demo.html';
+  const W = await measure([{ file: ws, key: 'quiet', css: '.ws__detail { display: none !important; }' }, { file: ws, key: 'still', css: '.ws__detail { display: none !important; } .ws__win { transform: none !important; }' }]);
+  assert.ok(W.get('quiet') && W.get('quiet').share >= CHANGE_MIN + 0.04, 'the window scene with quiet states: ' + JSON.stringify(W.get('quiet')));
+  assert.ok(!W.get('still') || W.get('still').share < CHANGE_MIN, 'the window scene held still should measure too small: ' + JSON.stringify(W.get('still')));
+  ok(`the window scene measures ${W.get('quiet').share} with states that change little inside it (${W.get('still') ? W.get('still').share : 0} with the window held still)`);
 }
 if (typeof flag('--r10') === 'string') {
   const dirs = fs.readdirSync(flag('--r10')).filter((d) => /^r10-/.test(d) && fs.existsSync(path.join(flag('--r10'), d, 'index.html')));

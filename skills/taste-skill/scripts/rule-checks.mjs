@@ -635,7 +635,7 @@ export const motionRuleMod = {
   id: 'motion', phase: 'pass', quick: true,
   checks: [{ id: 'motion-missing', sev: 'FAIL', what: 'no hero entrance of 3 parts in 1.5 s, reveals in under 80% of the content sections, no scroll-driven moment with a range a visitor sees (about 80px or .15 of scale), a button or card with no hover transition, or content left hidden under reduced motion' },
     { id: 'motion-big', sev: 'FAIL', what: 'no big moment: no stage held on screen for a screen of scroll or more while at least 40% of the viewport changes inside it, measured on the pixels with motion on at a desktop width' }],
-  fixes: { 'motion-big': 'build the big moment the plan dealt, as dealt: a held or scrubbed stage that changes at least half the screen over 1.5 to 3 screens of scroll (references/motion.md, The peak)', 'motion-missing': 'build the motion the contract asks for (references/motion.md; the sections in assets/sections/ carry it): a staggered hero entrance, a reveal in every content section, two scroll-driven moments, hover transitions, and a reduced-motion rule that shows everything' },
+  fixes: { 'motion-big': 'build the big moment the plan dealt, as dealt: a held or scrubbed stage that changes at least half the screen over 1 to 3 screens of scroll (references/motion.md, The peak)', 'motion-missing': 'build the motion the contract asks for (references/motion.md; the sections in assets/sections/ carry it): a staggered hero entrance, a reveal in every content section, two scroll-driven moments, hover transitions, and a reduced-motion rule that shows everything' },
   summary: [
     '  motion     motion-missing (measured with motion allowed: 3 hero parts moving in the first 1.5 s, a reveal in 80% of',
     '             the content sections, one scroll-driven moment at a visible range (a transform that follows the scroll there and back, or a held',
@@ -686,7 +686,7 @@ export const motionRuleMod = {
             if (!best || best.share < CHANGE_MIN) F.push({ check: 'motion-big', sev: 'FAIL', id: 0, sel: best ? best.sel : '(the page)', text: '',
               msg: best ? `the page has no big moment: its largest held stage, ${best.sel}, stays for ${best.screens} screen${best.screens === 1 ? '' : 's'} of scroll while ${pct(best.share)} of the screen changes inside it (${pct(CHANGE_MIN)} at least${best.area < CHANGE_MIN ? `; the stage itself covers ${pct(best.area)} of the screen` : ''})`
                 : 'the page has no big moment: nothing is held on screen for a screen of scroll or more while it changes (reveals, parallax and small scrubs pass by with the page)',
-              fix: `build the big moment the plan dealt, as dealt (its big moment line: the scene, or the kit section with its pin, sizes and range kept): a held or scrubbed stage that changes at least half the screen over 1.5 to 3 screens of scroll${best && best.area < CHANGE_MIN ? '; give the stage the whole screen, or at least half of it' : ''} (references/motion.md, The peak; assets/scenes/, assets/sections/)` });
+              fix: `build the big moment the plan dealt, as dealt (its big moment line: the scene, or the kit section with its pin, sizes and range kept): a held or scrubbed stage that changes at least half the screen over 1 to 3 screens of scroll${best && best.area < CHANGE_MIN ? '; give the stage the whole screen, or at least half of it' : ''} (references/motion.md, The peak; assets/scenes/, assets/sections/)` });
           }
         }
       }

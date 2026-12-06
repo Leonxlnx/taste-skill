@@ -22,7 +22,7 @@
 
 /* ---------- the window */
 [data-big-scene="window-steps-through-states"] .ws__win { position: relative; display: grid; grid-template-columns: 168px minmax(0, 1fr); grid-template-rows: 46px minmax(0, 1fr);
-  height: clamp(440px, 66vh, 640px); border-radius: var(--r-lg, 16px); background: var(--ws-frame); font: 400 13px/1.35 var(--ui-font, var(--font-text)); color: var(--ink); overflow: hidden; }
+  height: clamp(440px, 72vh, 680px); border-radius: var(--r-lg, 16px); background: var(--ws-frame); font: 400 13px/1.35 var(--ui-font, var(--font-text)); color: var(--ink); overflow: hidden; }
 [data-big-scene="window-steps-through-states"] .ws__win svg { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 [data-big-scene="window-steps-through-states"] .ws__bar { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; padding: 0 14px 0 18px; }
 [data-big-scene="window-steps-through-states"] .ws__bar b { font-weight: 600; width: 150px; }
@@ -86,8 +86,13 @@
 [data-big-scene="window-steps-through-states"].is-live > .sc__stage { height: 100vh; height: 100svh; padding-block: calc(var(--nav-h, 64px) + 24px) 32px; }
 
 /* ---------- narrow screens: the side column goes; phones: one column, the window under the steps */
+/* under 1100 the heading leaves the narrow column and runs across the top (in a third of 1024 or 768 it broke to three
+   and four lines); the steps keep the left column, a little wider, beside the window */
 @media (max-width: 1099px) { [data-big-scene="window-steps-through-states"] .ws__win { grid-template-columns: minmax(0, 1fr); } [data-big-scene="window-steps-through-states"] .ws__side { display: none; }
-  [data-big-scene="window-steps-through-states"] > .sc__stage { gap: var(--s-6); } }
+  [data-big-scene="window-steps-through-states"] > .sc__stage { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-6); align-content: center; }
+  [data-big-scene="window-steps-through-states"] .ws__text { display: contents; }
+  [data-big-scene="window-steps-through-states"] .ws__text h2 { grid-column: 1 / -1; max-width: 24ch; } [data-big-scene="window-steps-through-states"] .ws__win { height: clamp(400px, 60vh, 640px); }
+  [data-big-scene="window-steps-through-states"] .ws__case { grid-template-columns: minmax(0, 1fr); } [data-big-scene="window-steps-through-states"] .ws__order { display: none; } }
 @media (max-width: 767px) {
   [data-big-scene="window-steps-through-states"] > .sc__stage { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }
   [data-big-scene="window-steps-through-states"] .ws__win { height: auto; grid-template-rows: 44px auto; }

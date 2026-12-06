@@ -58,7 +58,7 @@ These ten win over everything else in this skill.
      travel 16 to 32px, never a bounce; the hero entrance as a whole may run to about 1.2s. (Of
      93 studied sites: reveals 800ms, 14px and 78ms apart at the median, the hero entrance 950ms.)
    - **The peak, once:** one big moment a page, quiet pages too: a held or scrubbed stage that
-     changes at least half the screen over 1.5 to 3 screens of scroll, built from the dealt scene
+     changes at least half the screen over 1 to 3 screens of scroll, built from the dealt scene
      or kit section (the plan's `big moment` line) and finished to the bar of the studied sites.
      The small ranges above are for reveals, never for it: keep its pin, its sizes and its range.
      Do this one fully before anything else moves with the scroll: 52 of 93 studied sites have a
@@ -210,7 +210,7 @@ world within the limits of `expressive.md`, each naming its source.
    node <skill>/scripts/start.mjs plan --section-plan .taste-skill/sections.txt --page <kind> --trade <trade> --sections <n> --brief "<client words>" [--view wide] --has <photo,ui,film,object,setting,logo,art> --carry <words,list,photos,steps,figures> --action <booking|order|trial|visit|contact|link> --history .taste-skill/history.json
    ```
 
-   `--has` lists material available for this build, including verified stand-ins from the picture ladder (`art` is the client's own artwork in hand, named in the brief, never art you will draw: files the client supplied, never a style the brief names, such as pixel art or line art); `--carry` is what the copy notes really hold (a price alone is no `figures`; use a meter only with several supplied prices). Pass `--subjects 3` only for three independent subjects that each need an exhibit. A single workflow gets one view. For a dated place reservation pass `--action booking --booking stay|table|class`, choosing the booked item. A service intro call uses `--action contact`; a store, download or app link `--action link` (never a form). Pass `--last-section form` when the page ends with its own form or booking panel.
+   `--has` lists material available for this build, including verified stand-ins from the picture ladder (`art` is the client's own artwork in hand, named in the brief, never art you will draw: files the client supplied, never a style the brief names, such as pixel art or line art); `--carry` is what the copy notes really hold (`photos` for photographs that carry the page: the client's own, or the verified stand-ins `--has photo` lists; a price alone is no `figures`; use a meter only with several supplied prices). Pass `--subjects 3` only for three independent subjects that each need an exhibit. A single workflow gets one view. For a dated place reservation pass `--action booking --booking stay|table|class`, choosing the booked item. A service intro call uses `--action contact`; a store, download or app link `--action link` (never a form). Pass `--last-section form` when the page ends with its own form or booking panel.
    It ends with a PLAN block and writes `.taste-skill/plan.json`; run again with the same inputs it keeps that deal and prints it again (`--redeal` deals a new one). Keep the section file as input. Record the PLAN after the kind in your working plan and in the comment at the top of `<body>` when building.
    A deal history shared across projects is opt-in (`--recent <file>`); nothing is written outside the project.
 

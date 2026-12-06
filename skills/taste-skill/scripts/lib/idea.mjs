@@ -469,12 +469,14 @@ export function builtForm(section) {
   return found[0] || null;
 }
 // each <section id> of the page's main (or the page) with the generic structure it is built as; a section that carries a
-// dealt or swapped library pattern (data-pattern) is the library's form taken on purpose, never a row passed off as own
+// dealt or swapped library pattern (data-pattern) is the library's form taken on purpose, never a row passed off as own,
+// and a section that is a dealt scene's stage (data-big-scene, data-scene) is the scene's own composition: its three
+// sheets or panels are the scene's parts, never a card row (r12 Ostra: sheets-tip-in-and-away read as three-card-row)
 export function builtForms(html) {
   const out = new Map();
   const root = htmlTree(html);
   let main = null; walk(root, k => { if (!main && k.tag === 'main') main = k; });
-  walk(main || root, k => { if (k.tag === 'section' && attr(k, 'id') && !attr(k, 'data-pattern')) { const f = builtForm(k); if (f) out.set(attr(k, 'id'), f); } });
+  walk(main || root, k => { if (k.tag === 'section' && attr(k, 'id') && !attr(k, 'data-pattern') && !/\sdata-(?:big-scene|scene)\b/i.test(' ' + (k.attrs || ''))) { const f = builtForm(k); if (f) out.set(attr(k, 'id'), f); } });
   return out;
 }
 

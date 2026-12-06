@@ -24,10 +24,10 @@
   & .filt { position: relative; display: flex; align-items: center; gap: var(--s-3); min-height: 44px; color: var(--muted); cursor: pointer; transition: color var(--m-state) var(--m-ease); }
   & .filt input { position: absolute; inset: 0; appearance: none; background: none; border: 0; border-radius: inherit; margin: 0; cursor: pointer; border-radius: var(--r-sm); }
   & .filt input:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
-  & .filt::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); scale: 0; transition: scale var(--m-state) var(--m-ease); margin-right: -20px; }
+  & .filt::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); scale: .6; opacity: 0; transition: scale var(--m-state) var(--m-ease), opacity var(--m-state) var(--m-ease); margin-right: -20px; }
   & .filt:hover { color: var(--ink); }
   & .filt:has(input:checked) { color: var(--ink); font-weight: 500; }
-  & .filt:has(input:checked)::before { scale: 1; margin-right: 0; }
+  & .filt:has(input:checked)::before { scale: 1; opacity: 1; margin-right: 0; }
   & .filt small { margin-left: auto; font-size: var(--t-small); font-weight: 400; font-variant-numeric: tabular-nums; color: var(--muted); }
   & .list { grid-column: 6 / -1; }
   & .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-7) var(--s-5); list-style: none; margin-inline: 0; margin-bottom: 0; padding: 0; }

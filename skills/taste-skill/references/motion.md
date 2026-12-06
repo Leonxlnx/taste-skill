@@ -13,7 +13,7 @@ Reveal timing (the studied sites' median: 800ms, 14px, 78ms apart; the hero entr
 
 ## The peak: one big moment a page
 
-Reveals show how a page is built; nobody remembers them. Every page, a quiet one too, has **one big moment: a held or scrubbed stage that changes at least half the screen over 1.5 to 3 screens of scroll, built from the dealt scene or kit section, finished to the bar of the studied sites.**
+Reveals show how a page is built; nobody remembers them. Every page, a quiet one too, has **one big moment: a held or scrubbed stage that changes at least half the screen over 1 to 3 screens of scroll (one screen for a scene of one gesture, 1.5 to 3 for one of steps or chapters: the hold its `meta.json` gives), built from the dealt scene or kit section, finished to the bar of the studied sites.**
 
 - **Dealt, never invented from nothing.** The plan's `big moment` line names it: a scene from `assets/scenes` (`scenes.md`) that fits the page's material, or, where no scene fits, a kit section that holds its stage (`sec-pinned-giant-word-sequence`, `sec-pinned-stacking-sheets-safe-area-frames`, `sec-split-title-closing-on-growing-media`). Copy it and put the page's own words and pictures in.
 - **Kept whole.** Its pin, its sizes and its range stay as the file has them. A giant word stays giant; a scene set to one screen passes in under a second of wheel, so the page's one scene may hold up to 3 screens.
@@ -34,8 +34,8 @@ Load `assets/motion/motion.css` after the component styles and `motion.js` as a 
 | `data-reveal="stagger"` | a list, grid or row | Its children rise one after another, 75ms apart. |
 | `data-reveal="scale"` | a picture frame | The frame fades in while the picture settles from 1.12 inside it. |
 | `data-reveal="clip"` | a picture frame | A cover in the ground's colour draws up off the picture. |
-| `data-reveal="count"` | a figure | The number counts up from 0 once, 1.4s (`data-m-count-ms` sets another duration). Write the final number in the HTML. |
-| `data-m-count` | a figure in a `data-own` section | After a click on a control in that section, the number counts up from 0, 400ms. Two attributes, one job each: `data-m-count="1240"` names the final value (optional; the checker reads it, and it must match the number written in the HTML), `data-m-count-ms="900"` how long it counts. |
+| `data-reveal="count"` | a figure | A plain figure, never a year or a price (the gate FAILs those as count-text), counts up from 0 once, 1.4s (`data-m-count-ms` sets another duration). Write the final number in the HTML. |
+| `data-m-count` | a figure in a `data-own` section | After a click on a control in that section, a plain figure, never a year or a price (the gate FAILs those as count-text), counts up from 0, 400ms. Two attributes, one job each: `data-m-count="1240"` names the final value (optional; the checker reads it, and it must match the number written in the HTML), `data-m-count-ms="900"` how long it counts. |
 | `data-scroll="steps"` | a block of `[data-step]` items and one `[data-stage]` | Each step holds its own `[data-step-media]`. On a desktop the pictures move into the sticky stage and change as each step crosses the middle of the screen; the other steps dim. Phones, reduced motion and no script show each step with its own picture. |
 | `data-scroll="pan"` | a block holding `[data-pan-stage] > [data-pan-track]` | A row of cards. On a desktop it is pinned and the page scroll moves it sideways; elsewhere it scrolls by touch with snap. |
 | `data-scroll="stack"` | a list of `[data-stack-card]` | The cards stick one over the other; the one underneath steps back to .95. |

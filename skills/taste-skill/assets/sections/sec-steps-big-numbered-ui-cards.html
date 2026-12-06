@@ -17,7 +17,7 @@
   & h2 { max-width: 14ch; }
   & .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); list-style: none; margin-inline: 0; margin-bottom: 0; padding: 0; }
   & .cards > li { display: flex; flex-direction: column; gap: var(--s-6); padding: var(--s-6); border-radius: 4px; background: var(--surface); }
-  & h3 { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(36px, 3.6vw, 52px); line-height: .9; letter-spacing: 0; }
+  & h3 { font-family: var(--font-display); font-weight: var(--display-weight); font-size: min(clamp(36px, 3.6vw, 52px), calc(var(--t-h2) * .9)); line-height: .9; letter-spacing: 0; }
   & h3 span { color: color-mix(in oklab, var(--ink) 42%, transparent); margin-right: .18em; font-variant-numeric: tabular-nums; }
   & .frag { flex: 1; display: grid; gap: var(--s-3); align-content: start; padding: var(--s-5); border-radius: 4px; background: var(--bg); font-size: var(--t-small); font-variant-numeric: tabular-nums; }
   & .frag .row { display: flex; justify-content: space-between; gap: var(--s-4); white-space: nowrap; }

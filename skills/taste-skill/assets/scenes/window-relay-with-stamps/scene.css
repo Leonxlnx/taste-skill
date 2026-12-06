@@ -164,11 +164,16 @@ html.sc-js [data-big-scene="window-relay-with-stamps"].is-live > .scene-stage {
   top: var(--wr-g);
   margin: 0;
   visibility: hidden;
+  container-type: inline-size;                   /* the name is sized from the band's width */
 }
 [data-big-scene="window-relay-with-stamps"].is-live .wr-piece.is-current .wr-cap { visibility: visible; }
 [data-big-scene="window-relay-with-stamps"].is-live .wr-name {
   margin-top: -0.06em;
-  font-size: clamp(48px, 8vw, 150px);
+  /* never wider than the band lets a seven-letter name stand on one line in a wide face (at 8vw alone a name
+     broke inside the word), and a word is never cut */
+  font-size: clamp(40px, min(8vw, 23cqi), 150px);
+  overflow-wrap: normal;
+  hyphens: manual; -webkit-hyphens: manual;
   line-height: 0.96;
   letter-spacing: -0.02em;
   text-wrap: balance;
@@ -186,7 +191,7 @@ html.sc-js [data-big-scene="window-relay-with-stamps"].is-live > .scene-stage {
   right: var(--wr-g);
   bottom: calc(var(--wr-g) + var(--wr-sw-v) * 1.25 + clamp(20px, 2.2vw, 36px));
   margin: 0;
-  max-width: 14ch;
+  max-width: none;                               /* the band's width: a six-word heading stays on two lines */
   font-size: clamp(26px, 2.3vw, 40px);
   line-height: 1.05;
 }

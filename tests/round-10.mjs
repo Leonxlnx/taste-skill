@@ -821,4 +821,91 @@ if (browser && want('ui-scenes')) {
   }
   ok('the three UI scenes: the film starts over the screen and ends in its slot, the window steps list, open, group, solve, the story starts at its start and ends done; under reduced motion and without script each shows its finished composition');
 }
+// ---------------------------------------------------------------- fix-21 item 1: the UI scenes' headings at every width
+// r12 Harborline: the window scene's six-word heading sat in a third of the wrap and broke to three lines at 1024 (four at
+// 768). Each of the three scenes' demos keeps its h2 on two lines at 1440, 1024 and 768 and three at 390, the window scene
+// with that six-word heading too; with the heading put back into the narrow column it breaks again.
+if (browser && want('ui-scenes-fit')) {
+  const html = (id, h2) => { let s = fs.readFileSync(path.join(SKILL, 'assets', 'scenes', id, 'demo.html'), 'utf8').replace(/(href|src)="\.\.\/\.\.\//g, '$1="assets/').replace(/(href|src)="\.\.\//g, '$1="assets/scenes/').replace(/(href|src)="(scene\.css)"/g, '$1="assets/scenes/' + id + '/$2"'); if (h2) s = s.replace(/(<h2 id="ws-h">)[^<]*/, '$1' + h2); return s; };
+  const lines = (name, page, width, height) => inPage(name, page, async ({ ev }) => {
+    for (let i = 0; i < 40 && !(await ev('!!document.documentElement.dataset.scenesReady').catch(() => false)); i++) await new Promise((r) => setTimeout(r, 200));
+    await ev('document.fonts.ready.then(() => 1)'); await new Promise((r) => setTimeout(r, 300));
+    return ev('(() => { const s = document.querySelector("[data-big-scene]"); const h = s.querySelector("h2"); const r = document.createRange(); r.selectNodeContents(h); return { lines: new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size, over: document.documentElement.scrollWidth - innerWidth }; })()');
+  }, { width, height });
+  const SIZES = [[1440, 900], [1024, 768], [768, 1024], [390, 844]];
+  const seen = [];
+  for (const [id, h2] of [['window-steps-through-states', 'Gate opens a slot per box'], ['film-shrinks-into-the-window', ''], ['product-plays-its-story', '']]) for (const [w, h] of SIZES) {
+    const r = await lines('fit-' + id + '-' + w, html(id, h2), w, h);
+    assert.ok(r.lines <= (w === 390 ? 3 : 2) && r.over <= 0, id + ' at ' + w + ': ' + JSON.stringify(r));
+    seen.push(w + ':' + r.lines);
+  }
+  const old = html('window-steps-through-states', 'Gate opens a slot per box').replace('</head>', '<style>@media (max-width: 1099px) { [data-big-scene] .ws__text { display: grid !important; } [data-big-scene] > .sc__stage { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr) !important; } [data-big-scene] .ws__text h2 { grid-column: auto !important; max-width: 16ch !important; } }</style></head>');
+  const o = await lines('fit-old-1024', old, 1024, 768);
+  assert.ok(o.lines > 2, 'the heading in the narrow column at 1024 should break past two lines: ' + JSON.stringify(o));
+  ok('the three UI scenes keep their h2 on two lines at 1440, 1024 and 768 and three at 390, with no sideways scroll (' + seen.join(' ') + '); the window scene\'s heading back in its narrow column at 1024: ' + o.lines + ' lines');
+}
+// ---------------------------------------------------------------- fix-21 item 2: a dealt scene's parts are no one-side bleed
+// r12 Ostra: the layout check read a sheet of the dealt scene sheets-tip-in-and-away, which comes in from the left edge,
+// as a block left running out to one side (bleed-one-side). A part inside a scene's stage is the scene's geometry; the
+// same figure in a plain section still FAILs
+if (browser && want('scene-edges')) {
+  const pageOf = (scene) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ostra</title><link rel="stylesheet" href="assets/system.css">
+<style>.f { margin: 0; width: 90vw; height: 320px; background: #8a8478; } .plain .f { margin-left: calc((100% - 100vw) / 2); } .scene-stage { min-height: 100vh; }</style></head><body><main>
+<section class="section section--hero"><div class="wrap"><h1>Linen sheets from one mill</h1><p>Woven, cut and sewn in one place.</p></div></section>
+${scene ? '<section class="sc" id="linen" data-big-scene="sheets-tip-in-and-away"><div class="scene-stage"><h2 class="wrap">One cloth for every piece</h2><article><figure class="f"></figure></article></div></section>'
+    : '<section class="section plain" id="linen"><div class="wrap"><h2>One cloth for every piece</h2><article><figure class="f"></figure></article></div></section>'}
+<section class="section" id="sizes"><div class="wrap"><h2>Four sizes</h2><p>Single, double, king and super king.</p></div></section></main></body></html>`;
+  const bleed = async (name, html) => {
+    const file = path.join(TMP, name + '.html');
+    fs.writeFileSync(file, html);
+    const l = await runCheck([path.join(SKILL, 'assets/layout/check.mjs'), '--url', file, '--profile', profile, '--sizes', '1440x900', '--json', '--no-stress', '--still'], TMP, 300000);
+    if (l.timedOut || ![0, 1].includes(l.status)) throw new Error(name + ' check.mjs: ' + (l.error || l.stderr));
+    return JSON.parse(l.stdout).flatMap((row) => row.findings.filter((x) => x.rule === 'bleed-one-side').map((x) => x.detail));
+  };
+  const plain = await bleed('edges-plain', pageOf(false));
+  const scene = await bleed('edges-scene', pageOf(true));
+  assert.ok(plain.length >= 1, 'a figure running out to the left edge of a plain section should FAIL bleed-one-side: ' + JSON.stringify(plain));
+  assert.deepEqual(scene, [], 'a part of a dealt scene read as a one-side bleed: ' + JSON.stringify(scene));
+  ok('bleed-one-side: a figure out to one edge FAILs in a plain section (' + plain.length + '), the same figure inside a dealt scene is the geometry of the scene');
+}
+// ---------------------------------------------------------------- fix-21 item 4: the split close's own gap
+// r12 Ostra: in the kit's .close--split the facts stood 26px under the heading block (the panel's own 24px gap), and
+// cramped FAILed it (40 at least at 1440, 28 at 390). The facts now stand 40px under the lines; at the old gap it FAILs
+if (browser && want('close-split')) {
+  const P = (css) => `<!doctype html><html lang="en" data-type="product"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ostra linen</title><link rel="stylesheet" href="assets/system.css"><link rel="stylesheet" href="assets/motion/motion.css"><style>${css}</style></head><body><main>
+<section class="hero section"><div class="wrap"><h1>Linen sheets from one mill</h1></div></section>
+<section class="section" id="sizes"><div class="wrap"><h2>Four sizes</h2><p>Single, double, king and super king.</p></div></section>
+<section class="section closing" id="close"><div class="wrap"><div class="closing__cta close--split"><div class="close__panel"><h2>On night 101 it is yours</h2><p class="t-lead">Until then it is on trial, in your own bed.</p>
+<dl class="close__facts"><div><dt>Duvet cover sets</dt><dd>from €169</dd></div><div><dt>EU shipping</dt><dd>free over €100</dd></div></dl><a class="btn btn--primary" href="#sizes">Order your bedding</a></div>
+<div class="close__media"><img src="assets/layout/img/photo-1081.jpg" alt="Grey linen on a bed"></div></div></div></section></main></body></html>`;
+  const facts = (f) => of(f, 'cramped').filter((x) => /#close .*heading block sits \d+px above/.test(x.msg)).map((x) => x.msg);
+  const good = await rules('close-split', P(''), ['--no-motion', '--rules-widths', '1440,390']);
+  assert.deepEqual(facts(good), [], 'the split close as the kit ships it: ' + show(of(good, 'cramped')));
+  const bad = await rules('close-split-old', P('.close__panel > .close__facts { margin-top: 0 !important; }'), ['--no-motion', '--rules-widths', '1440,390']);
+  assert.ok(facts(bad).length >= 1, 'the facts at the old 24px gap should FAIL cramped: ' + show(of(bad, 'cramped')));
+  ok('cramped: the split close keeps its facts 40px under the heading block at 1440 and 390; at the old 24px gap it FAILs');
+}
+// ---------------------------------------------------------------- fix-21 item 4: the relay scene's caption band
+// r12 Oriel: in the band beside the window a place name set at 8vw broke inside the word, and the six-word h2, held to
+// 14ch, ran to three lines. The name is sized from the band and never cut; the heading takes the band's width. With the
+// old sizes the name is cut again and the heading's box is the narrow one (a wide serif, an eight-letter name)
+if (browser && want('relay-band')) {
+  const id = 'window-relay-with-stamps';
+  const names = ['Douro', 'Colares', 'Bairrada', 'Pico', 'Setubal'];
+  let n = 0;
+  const base = fs.readFileSync(path.join(SKILL, 'assets', 'scenes', id, 'demo.html'), 'utf8').replace(/(href|src)="\.\.\/\.\.\//g, '$1="assets/').replace(/(href|src)="\.\.\//g, '$1="assets/scenes/').replace(/(href|src)="(scene\.css)"/g, '$1="assets/scenes/' + id + '/$2"')
+    .replace(/(wr-name">)[^<]*/g, (m, a) => a + names[n++ % names.length]).replace(/(<h2 class="wr-title"[^>]*>)[^<]*/, (m, a) => a + 'The list runs north to south');
+  const band = (name, css) => inPage(name, base.replace('</head>', '<style>.wr-name, .wr-title { font-family: Georgia, serif !important; font-stretch: normal !important; } ' + css + '</style></head>'), async ({ ev }) => {
+    for (let i = 0; i < 40 && !(await ev('!!document.documentElement.dataset.scenesReady').catch(() => false)); i++) await new Promise((r) => setTimeout(r, 200));
+    await ev(`(() => { const s = document.querySelector('[data-big-scene]'); const r = s.getBoundingClientRect(); scrollTo(0, scrollY + r.top + Math.max(0, s.offsetHeight - innerHeight) * 0.5); })()`);
+    await new Promise((r) => setTimeout(r, 1200));
+    return ev(`(() => { const lines = (h) => { const r = document.createRange(); r.selectNodeContents(h); return new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size; };
+      const s = document.querySelector('[data-big-scene]'); const name = s.querySelector('.wr-piece.is-current .wr-name'); return { live: /is-live/.test(s.className), name: name ? name.textContent : '', nameLines: name ? lines(name) : 0, h2: lines(s.querySelector('.wr-title')), h2w: Math.round(s.querySelector('.wr-title').getBoundingClientRect().width) }; })()`);
+  });
+  const now = await band('relay-band', '');
+  assert.ok(now.live && now.name && now.nameLines === 1 && now.h2 <= 2, 'the relay band as shipped: ' + JSON.stringify(now));
+  const old = await band('relay-band-old', '[data-big-scene].is-live .wr-name { font-size: clamp(48px, 8vw, 150px) !important; overflow-wrap: break-word !important; } [data-big-scene].is-live .wr-title { max-width: 14ch !important; }');
+  assert.ok(old.nameLines > 1 && old.h2w < now.h2w * 0.8, 'the old band sizes should cut the name and hold the heading to a narrower box: ' + JSON.stringify(old));
+  ok(`the relay band: "${now.name}" on one line and the six-word h2 on ${now.h2} at 1440 in a wide serif; at the old sizes the name takes ${old.nameLines} lines and the h2 a box of ${old.h2w}px, not ${now.h2w}`);
+}
 console.log('round-10: all checks passed');

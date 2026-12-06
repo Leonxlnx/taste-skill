@@ -202,6 +202,11 @@ const known = new Set([...lib.moves.map(m => m.id), ...lib.blocks.map(b => b.id)
     own: sec('own', '<ol class="route"><li>Pier, 18:00</li><li>Lock, 18:40</li></ol><svg role="img" viewBox="0 0 100 10"><path d="M0 5h100"/></svg><form><label>Party <input type="number"></label><button class="btn">Book</button></form>'),
     two: sec('two', `<div class="cards">${[1, 2].map(i => card(icon)).join('')}</div>`),
   };
+  // a dealt scene's stage is the scene's own composition (r12 Ostra: three tipping sheets read as a three-card row); the
+  // same three sheets in a section that is no scene still read as the card row
+  const sheets = [1, 2, 3].map(i => `<article class="st-sheet"><h3>Sheet ${i}</h3><p>One line.</p><figure><img src="s${i}.jpg" alt="s"></figure></article>`).join('');
+  const sceneGot = builtForms(`<main><section id="linen" class="sc" data-big-scene="sheets-tip-in-and-away"><div class="sc__stage"><h2>One cloth</h2>${sheets}</div></section><section id="old" data-scene="hinged-sheets"><div class="sc__stage">${sheets}</div></section><section id="plain"><div class="wrap">${sheets}</div></section></main>`);
+  assert.deepEqual(Object.fromEntries(sceneGot), { plain: 'three-card-row' }, 'a scene stage read for the common forms: ' + JSON.stringify(Object.fromEntries(sceneGot)));
   const got = builtForms('<main>' + Object.values(FORMS).join('') + '</main>');
   assert.deepEqual(Object.fromEntries(got), { icons: 'icon-feature-row', cards: 'three-card-row', zig: 'zigzag-rows', logos: 'logo-row', slider: 'testimonial-slider', prices: 'pricing-table', band: 'closing-cta-band' }, 'the built forms: ' + JSON.stringify(Object.fromEntries(got)));
   // the gate: an own plan (section 4's river boat), its #deck built as three icon cards FAILs; an Unlike line keeps it
@@ -228,5 +233,15 @@ const known = new Set([...lib.moves.map(m => m.id), ...lib.blocks.map(b => b.id)
   check(p.dir);
   assert.deepEqual(await ideaGateChecks(p.dot, SKILL, cardsPage), [], 'an Unlike line keeps the built form');
   ok('what is built: icon cards, photo cards, a zigzag, a logo row, a quote slider, a price table and a closing band are read from the page; a row called own and built as one FAILs idea-generic unless an Unlike line keeps it');
+}
+// fix-21 item 4: the count blocks say what the gate then holds them to (r12 Ostra: idea-check offered data-m-count for a
+// price, the gate FAILed it as count-text), and --carry photos has one definition in SKILL.md and scenes.md
+{
+  const blocks = JSON.parse(fs.readFileSync(path.join(SKILL, 'library/blocks.json'), 'utf8'));
+  const list = Array.isArray(blocks) ? blocks : blocks.blocks;
+  for (const id of ['attr:data-m-count', 'attr:data-reveal=count']) assert.match(list.find(b => b.id === id)?.does || '', /never a year or a price/, id + ' does not say a price never counts');
+  const same = /`photos` for photographs that carry the page[\s\S]{0,12}the client's own, or the verified stand-ins `--has photo` lists/;
+  for (const f of ['SKILL.md', 'references/scenes.md']) assert.match(fs.readFileSync(path.join(SKILL, f), 'utf8'), same, f + ' defines --carry photos another way');
+  ok('the count blocks say a year or a price never counts; --carry photos is defined once, the same in SKILL.md and scenes.md');
 }
 fs.rmSync(TMP, { recursive: true, force: true });
