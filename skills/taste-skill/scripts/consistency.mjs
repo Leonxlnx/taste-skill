@@ -7671,6 +7671,7 @@ function lib(itemContext) {
     const offerFindings = [];
     const flagOffer = (check, el, msg, sev = 'WARN') => offerFindings.push({ check, sev, id: idOf(el), sel: sel(el), text: full(el).slice(0,80), doc: doc(el), msg });
     const builder = /\b(?:preview|stand[- ]in|placeholder|live (?:sign[- ]?up |booking |payment )?service|does(?: not|n['’]t) send|demo data)\b|\b(?:this|the) (?:site|page|website|form) (?:was|is|has been) (?:built|generated|scaffolded|mocked up)\b|\b(?:we|i) (?:built|generated|scaffolded) (?:this|the) (?:site|page|website)\b|^\s*(?:site |website )?(?:built|generated|scaffolded) (?:with|using|by|in)\b/i;
+    const PRODUCT_PREVIEW = /\b(?:live|instant|link|print|image|code) previews?\b|\bpreviews? (?:pane|panel|window|tab|frame|area)\b|\b(?:the|its|a) preview (?:updates|shows|runs|renders|refreshes|follows|reloads|changes|redraws)\b|\bpreview (?:updates|shows|runs|renders|refreshes|follows|reloads|changes|redraws)\b/gi;
     const reported = new Set();
     for (const el of document.body.querySelectorAll('*')) {
       if (SKIP.has(el.tagName) || el.closest('script,style,template,svg defs')) continue;
@@ -7680,7 +7681,9 @@ function lib(itemContext) {
       const block = fieldText ? el : el.closest('p,button,a,h1,h2,h3,label,li,figcaption,small') || el;
       if (reported.has(block)) continue;
       const copy = fieldText || block.innerText?.trim() || '';
-      if (!builder.test(copy)) continue;
+      // a product's own preview (a live preview, the preview pane, the preview that updates as you type) is a feature, not a
+      // build note (r11 Tempo: a code playground's preview FAILed builder-words)
+      if (!builder.test(copy.replace(PRODUCT_PREVIEW, ' '))) continue;
       const exampleLabel = block.closest('[data-ui],[data-work-window],.app-frame,.app-window,.hero__window,.panel__screen') &&
         /^(?:demo data|(?:[a-z0-9-]+ ){0,2}preview|preview of [\w -]{1,24})[.:]?$/i.test(copy);
       if (exampleLabel) continue;

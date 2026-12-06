@@ -61,7 +61,7 @@ function fixture(bad) {
   const parts = [
     section('a','<p>Join the team.</p>','',false),
     section('b','<p>Our process.</p><p class="terms" style="font-size:'+(bad?12:16)+'px">From 695 kronor.</p><p style="font-size:'+(bad?12:16)+'px">Ships March 4.</p>','',false),
-    section('c',(bad?'<p style="font-size:48px">The drawing</p><p>Signup preview.</p><input id="draft-label" type="button" value="Open preview">':'<p>The drawing.</p><div class="app-frame"><small>Demo data</small></div><span hidden>Signup preview.</span>'),'',false),
+    section('c',(bad?'<p style="font-size:48px">The drawing</p><p>Signup preview.</p><input id="draft-label" type="button" value="Open preview">':'<p>The drawing.</p><p>The preview redraws the plan as you type.</p><div class="app-frame"><small>Demo data</small></div><span hidden>Signup preview.</span>'),'',false),
     section('d','<p class="gone">Hours and rates</p><strong data-count="48">'+(bad?'24':'48')+'</strong><b id="observed">'+(bad?'8':'16')+'</b><div><span style="position:sticky;top:8px">Workshop hours</span></div>'+tabs+figure+(bad?'':'<span data-auto-advance></span><button data-pause>Pause schedule</button>')),
     section('e','<form action="mailto:test@shop.example"><label>Email<input type="email"></label><button type="submit">'+'Book a room'+'</button><p class="terms">'+(bad?'Request a room.':'Opens your email with the request filled in.')+'</p></form>',bad?'':'ground-surface',!bad),
     section('f',bad?'<div data-auto-advance></div>':'<p>Route map</p>',bad?'':'section--thin',false),
