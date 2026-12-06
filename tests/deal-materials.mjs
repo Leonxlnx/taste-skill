@@ -124,7 +124,8 @@ assert.deepEqual(JSON.parse(cli('scripts/effects.mjs', 'pick', '--page', 'produc
   console.log('ok - the even deal: every fitting hero and place form takes a near-even share in a new folder, and takes turns in a row');
   // the axes (deal-1 item 3): the headline scale and the alignment are dealt per page within what the template takes
   // (heroes.json scales, aligns), evenly; a template with one alignment keeps it
-  even('the centred hero\'s scales', shares(stats('--type', 'software', '--kind', 'software', '--has', 'ui', '--hero', 'centred'), 'scales'), ['quiet', 'large', 'display']);
+  even('the centred hero\'s scales', shares(stats('--type', 'software', '--kind', 'software', '--has', 'ui', '--hero', 'centred'), 'scales'), ['quiet', 'large']);
+  even('the collage\'s scales', shares(stats('--type', 'software', '--kind', 'software', '--has', 'ui', '--hero', 'collage'), 'scales'), ['quiet', 'large', 'display']);
   even('the centred hero\'s alignments', shares(stats('--type', 'software', '--kind', 'software', '--has', 'ui', '--hero', 'centred'), 'aligns'), ['centre', 'left']);
   even('the split\'s scales', shares(stats('--type', 'service', '--kind', 'service', '--has', 'photo', '--hero', 'split'), 'scales'), ['quiet', 'large']);
   even('the split\'s alignment', shares(stats('--type', 'service', '--kind', 'service', '--has', 'photo', '--hero', 'split'), 'aligns'), ['left']);
