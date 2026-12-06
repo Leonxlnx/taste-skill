@@ -122,6 +122,13 @@ export function rowForms(row, content = {}) {
   if (content.ui && list.includes('product-tour') && list.includes('steps')) { list.splice(list.indexOf('product-tour'), 1); list.splice(list.indexOf('steps'), 0, 'product-tour'); }
   return list.filter(f => (!PHOTO_FORMS.has(f) || content.pictures) && (!UI_FORMS.has(f) || content.ui));
 }
+// a pinned stage: a kit section that holds or pins its stage (manifest big, or a steps, pan or stack scroll), a library
+// pattern whose motion pins, a move that pins (a pin sequence, a sideways pan) and the dealt scene. Never two side by
+// side: one plain section at least between them (r11 Haus Alma: the scene and a pinned pattern next to each other)
+export const PIN_MOVES = ['pin-sequence', 'horizontal-pan'];
+export const kitPins = m => !!m?.big || (m?.motion || []).some(x => /^scroll:(?:steps|pan|stack)$/.test(x));
+export const patternPins = p => /\bpinned\b/.test(typeof p?.motion === 'string' ? p.motion : JSON.stringify(p?.motion || ''));
+const besideIn = (order, pinned, id) => { const i = order.indexOf(id); return i >= 0 && (pinned.has(order[i - 1]) || pinned.has(order[i + 1])); };
 const MOVE_BY_FORM = {
   'product-tour': ['pin-sequence'], steps: ['pin-sequence'], 'horizontal-gallery': ['horizontal-pan'], gallery: ['parallax', 'media-scale'], 'case-list': ['media-scale', 'horizontal-pan'],
   logos: ['marquee'], figures: ['counter'], 'photo-story': ['parallax', 'media-scale'], 'product-view': ['scroll-scrub', 'media-scale'], statement: ['colour-turn', 'scroll-scrub'],
@@ -189,7 +196,9 @@ const pinnedSteps = (m, f) => ['steps', 'product-tour'].includes(f) && (m.motion
 const stepsRow = (row, content) => !!content.steps || /\b(?:steps?|stages?|how it works|process|set ?up|onboard\w*|journey|minutes?|chapters?|in turn|one after (?:another|the other))\b/i.test(String(row.text || '') + ' ' + String(row.shows || ''));
 // scene: the page has a dealt scene, its one big moment, so no kit section that holds its stage (manifest big) is dealt
 // beside it; without one, one such section at most (r11 Kanto: a scene and the pinned giant-word sequence on one page)
-export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recent = [], manifest = [], secondGround = true, scene = false }) {
+// order: every content row id of the page in its order (the scene's row too); sceneRow: the row the scene stands on.
+// Returns pinned: the rows that hold a pinned stage of the deal (a kit section, a pattern or a move)
+export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recent = [], manifest = [], secondGround = true, scene = false, order = null, sceneRow = null }) {
   const L = loadLibrary();
   const draw = (list, k) => { const top = list.filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, k); let t = rand() * top.reduce((n, x) => n + x[1], 0); for (const x of top) if ((t -= x[1]) <= 0) return x[0]; return top[top.length - 1]?.[0] || null; };
   // a kit section's form: the table's for the first sections, else the manifest entry's own, else its library pattern's
@@ -197,6 +206,12 @@ export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recen
   const kits = (Array.isArray(manifest) ? manifest : []).filter(m => m && m.id && kitFits(m, kind, content));
   const taken = new Set();
   const sections = [];
+  const rowOrder = Array.isArray(order) && order.length ? order : rows.map(r => r.id);
+  const pinned = new Set(sceneRow ? [sceneRow] : []);
+  const besidePin = id => besideIn(rowOrder, pinned, id);
+  // a library pattern that is also a kit section pins when either says so
+  const kitById = new Map((Array.isArray(manifest) ? manifest : []).filter(m => m && m.id).map(m => [m.id, m]));
+  const pins = p => patternPins(p) || kitPins(kitById.get(p.id));
   for (const [ri, row] of rows.entries()) {
     if (sections.length >= 6) break;
     const forms = rowForms(row, content);
@@ -207,8 +222,8 @@ export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recen
     for (const f of forms) {
       // a kit section that holds its stage (manifest big) is the page's peak: never the first row after the hero of a
       // longer page (bigPlace below)
-      const fit = kits.filter(m => !m.id.startsWith('hero-') && kitForm(m) === f && !taken.has(m.id) && subjectOk(m.id, about) && (!pinnedSteps(m, f) || stepsRow(row, content)) && !(m.big && (scene || ri === 0 && rows.length >= 3 || sections.some(s => kits.find(k => k.id === s.id)?.big))));
-      if (fit.length) { const m = draw(fit.map(x => [x, recent.includes(x.id) ? 0.3 : 1]), fit.length); dealt = { id: m.id, form: f, kit: m.file || ('assets/sections/' + m.id + '.html'), why: 'a finished kit section for ' + formName(f) + (m.summary ? ': ' + short(m.summary, 14) : '') }; break; }
+      const fit = kits.filter(m => !m.id.startsWith('hero-') && kitForm(m) === f && !taken.has(m.id) && subjectOk(m.id, about) && (!pinnedSteps(m, f) || stepsRow(row, content)) && !(m.big && (scene || ri === 0 && rows.length >= 3 || sections.some(s => kits.find(k => k.id === s.id)?.big))) && !(kitPins(m) && besidePin(row.id)));
+      if (fit.length) { const m = draw(fit.map(x => [x, recent.includes(x.id) ? 0.3 : 1]), fit.length); dealt = { id: m.id, form: f, kit: m.file || ('assets/sections/' + m.id + '.html'), pins: kitPins(m), why: 'a finished kit section for ' + formName(f) + (m.summary ? ': ' + short(m.summary, 14) : '') }; break; }
     }
     // else a library pattern of the row's first two forms that have one, the second at half weight, so a row is not
     // always the same form; a pattern whose name gives it a subject only on a row about that subject
@@ -219,17 +234,18 @@ export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recen
         if (found >= 2) break;
         const before = pool.length;
         for (const p of L.patterns.sections) {
-          if (!p.deal || taken.has(p.id) || p.form !== f || !materialOk(p, content) || (temper === 'quiet' && livelyOnly(p)) || !subjectOk(p.id, about)) continue;
+          if (!p.deal || taken.has(p.id) || p.form !== f || !materialOk(p, content) || (temper === 'quiet' && livelyOnly(p)) || !subjectOk(p.id, about) || (pins(p) && besidePin(row.id))) continue;
           const aff = affinity(p, kind); if (!aff) continue;
           pool.push([p, aff * (1 + Math.log2(1 + (p.sites || 1)) / 3) * (recent.includes(p.id) ? 0.25 : 1) * (found ? 0.5 : 1)]);
         }
         if (pool.length > before) found++;
       }
       const p = draw(pool, 8);
-      if (p) dealt = { id: p.id, form: p.form, kit: null, why: formName(p.form) + ' for ' + (row.shows ? '"' + short(row.shows, 10) + '"' : 'this row') + ' (seen on ' + p.sites + ' sites, ' + p.companySites + ' of them companies)' };
+      if (p) dealt = { id: p.id, form: p.form, kit: null, pins: pins(p), why: formName(p.form) + ' for ' + (row.shows ? '"' + short(row.shows, 10) + '"' : 'this row') + ' (seen on ' + p.sites + ' sites, ' + p.companySites + ' of them companies)' };
     }
     if (!dealt) continue;
     taken.add(dealt.id);
+    if (dealt.pins) pinned.add(row.id);
     // align: the pattern's own heading alignment, which wins inside its section (the PLAN prints it on the pattern's line)
     // forms: every form the row takes, so a swap to a kit section of one of them passes the gate (lib/pattern-check.mjs)
     sections.push({ id: dealt.id, row: row.id, form: dealt.form, forms, align: patternAlign(dealt.id), shows: row.shows || '', why: dealt.why, ...(dealt.kit ? { kit: dealt.kit } : {}) });
@@ -280,10 +296,11 @@ export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recen
     if (moves.length - 1 >= want) break;
     if (usedRows.has(at.id)) continue;
     for (const k of MOVE_BY_FORM[at.form] || []) {
-      if (used.has(k) || (k === 'colour-turn' && !secondGround)) continue;
+      if (used.has(k) || (k === 'colour-turn' && !secondGround) || (PIN_MOVES.includes(k) && besidePin(at.id))) continue;
       const p = pickMove(m => m.kind === k && m.scroll && plain(m));
       if (!p) continue;
       used.add(k); usedRows.add(at.id);
+      if (PIN_MOVES.includes(k)) pinned.add(at.id);
       moves.push({ id: p.id, kind: p.kind, on: at.id + (at.shows ? ' (' + short(at.shows, 8) + ')' : '') });
       break;
     }
@@ -305,7 +322,8 @@ export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recen
     const p = at && pickMove(m => m.kind === 'scroll-scrub' && m.scroll && plain(m));
     if (p) { usedRows.add(at.id); moves.push({ id: p.id, kind: p.kind, on: at.id + (at.shows ? ' (' + short(at.shows, 8) + ')' : '') }); }
   }
-  return { sections, heroes, motion: moves };
+  if (sceneRow) pinned.delete(sceneRow);
+  return { sections, heroes, motion: moves, pinned: [...pinned] };
 }
 
 // Where the page's big moment stands (SKILL.md rule 5, references/motion.md, The peak; each scene's meta place): on a
@@ -345,7 +363,9 @@ export function sceneRow({ rows, content = {}, roles = [], avoid = [] }) {
 // stage for a screen or more while at least 40% of the viewport changes (manifest "big": true; tests/motion-big.mjs
 // measures each). One already dealt stands; else one is put on the row whose forms hold its form, else on the first
 // row that is not bound to one kind of content (prices, questions, a form), in place of that row's pattern.
-export function dealBig({ kind, rows, content, sections = [], manifest = [], rand, recent = [] }) {
+// pinned: the rows that hold a pinned stage of the deal (dealLibrary's pinned); the big section stands on none beside
+// them, the row it takes excepted (its pattern gives way)
+export function dealBig({ kind, rows, content, sections = [], manifest = [], rand, recent = [], pinned = [] }) {
   const L = loadLibrary();
   const kitForm = m => m.form || KIT_FORMS[m.id] || L.byId.get(m.id)?.form || null;
   const kits = (Array.isArray(manifest) ? manifest : []).filter(m => m && m.id && m.big && kitFits(m, kind, content));
@@ -355,8 +375,9 @@ export function dealBig({ kind, rows, content, sections = [], manifest = [], ran
   if (!kits.length || !rows.length) return null;
   const forms = new Map(rows.map(r => [r, rowForms(r, content)]));
   const about = r => (String(r.family || '') + ' ' + String(r.shows || '') + ' ' + String(r.text || '')).toLowerCase().replace(/-/g, ' ');
-  // the rows where a big moment may stand, the middle of the page first (bigPlace)
-  const order = bigOrder(rows);
+  // the rows where a big moment may stand, the middle of the page first (bigPlace), never beside another pinned stage
+  const ids = rows.map(r => r.id), pins = new Set(pinned);
+  const order = bigOrder(rows).filter(r => !besideIn(ids, new Set([...pins].filter(x => x !== r.id)), r.id));
   const free = order.filter(r => { const f = forms.get(r); return !f.length || !f.every(x => BOUND_FORMS.has(x)); });
   const pool = [];
   for (const m of kits) {

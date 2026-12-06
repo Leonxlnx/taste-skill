@@ -30,9 +30,21 @@ for (const root of document.querySelectorAll('[data-part="demo-loop"]')) {
       if (!step.target) continue;
       if (step.action === 'type' || step.action === 'status')
         step.target.textContent = restore.get(step.target);
-      if (step.action === 'row' || step.action === 'toast') step.target.style.opacity = '1';
+      if (step.action === 'row' || step.action === 'toast') show(step.target, step.text, false);
     }
     if (pointer) pointer.style.opacity = '0';
+  }
+  // a row or a toast changes in place, never through a fade (a faded word reads under 4.5:1 for as long as it fades,
+  // r11 Harborline): one with data-start swaps its words from that text to its own; one without is hidden at the
+  // loop's start (visibility, all or nothing) and wipes in from its leading edge at full colour
+  function hide(target) {
+    if (target.dataset.start != null) target.textContent = target.dataset.start;
+    else target.style.visibility = 'hidden';
+  }
+  function show(target, text, wipe) {
+    if (target.dataset.start != null) { target.textContent = text.trim() || restore.get(target); return; }
+    target.style.visibility = '';
+    if (wipe && target.animate) target.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 420, easing: 'cubic-bezier(.16,1,.3,1)' });
   }
   function reset() {
     elapsed = 0;
@@ -49,7 +61,7 @@ for (const root of document.querySelectorAll('[data-part="demo-loop"]')) {
         if (!step.target) continue;
         if (step.action === 'type' || step.action === 'status')
           step.target.textContent = step.target.dataset.start || '';
-        if (step.action === 'row' || step.action === 'toast') step.target.style.opacity = '0';
+        if (step.action === 'row' || step.action === 'toast') hide(step.target);
       }
       if (pointer) pointer.style.opacity = '0';
       frame.getBoundingClientRect(); // Commit the reset before the next timed step.
@@ -88,10 +100,10 @@ for (const root of document.querySelectorAll('[data-part="demo-loop"]')) {
           target.textContent = text;
           break;
         case 'row':
-          target.style.opacity = '1';
+          show(target, text, true);
           break;
         case 'toast':
-          target.style.opacity = '1';
+          show(target, text, true);
           if (pointer) pointer.style.opacity = '0';
           break;
       }

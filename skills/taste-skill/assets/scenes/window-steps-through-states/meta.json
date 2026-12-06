@@ -1,0 +1,40 @@
+{
+  "tempers": ["quiet", "lively", "loud"],
+  "kinds": ["software", "tech"],
+  "id": "window-steps-through-states",
+  "name": "Window steps through states",
+  "family": "product-tour",
+  "look": "One product window holds still beside a column of three to five short steps and a thin rail. The step the scroll reaches reads in the ink while the others stay muted, the rail fills in the accent, and the window takes that step's state: the case view slides in over the list, back out to the list regrouped by owner with its rows gliding to their new places, a status turns done and the reply appears in the thread. Every change is the product's own state, built in HTML, never a cross-fade of screenshots. Unlike the window that names its parts, the window is used, not taken apart; unlike a pinned tour of pictures, there is one window throughout.",
+  "fits": ["statement"],
+  "types": ["software", "tech"],
+  "tones": ["tech", "product"],
+  "intensity": "lively",
+  "webgl": 0,
+  "trigger": "scroll",
+  "hold": 2,
+  "restH": 1,
+  "cost": "low",
+  "reduced": "The finished composition: the heading and every step in the ink beside the window in the last step's state.",
+  "phone": "The finished composition: the heading and the steps, then the window in its last state at the full width (its side column and the rows marked data-crop left out, the case panel under the list). Option phone { hold } plays the steps on a phone too.",
+  "maxPerPage": 1,
+  "weight": 0.7,
+  "place": "In the middle of a software or AI product page, on how it works or the features, where three to five things the product does happen in one window, one after the other; a quiet section before and after it. Its last frame is a finished section.",
+  "content": "Three to five steps, each a short heading (five words or so) and one sentence, each naming the window state it shows (data-for). One product window rebuilt in HTML that holds every state at once, CSS showing each part by [data-state] on the window: a bar, a side column, a list of five to seven believable rows, a panel that opens, one status that changes, about 80 to 130 words in all; parts a state moves marked data-flip. Fills of the page's ground and ink tell the parts apart, never lines or shadows. A heading that is a plain sentence, two lines at most.",
+  "options": "hold 2 (1.5-3; half a screen to a screen a step); phone 'rest' (default) or { \"hold\": 1.6 }. Per step: data-for, the state it puts the window in. On the window: data-state, the last step's state (the finished composition). Per part: data-flip (glides when a state moves it), data-crop (left out on phones). CSS tokens: --ws-frame, --ws-panel, --ws-pick, --ws-done.",
+  "roles": ["how-it-works", "features"],
+  "position": "middle",
+  "sectors": ["saas", "dev-tool", "ai-product", "support", "productivity"],
+  "needs": {
+    "list": ["product-ui"],
+    "carry": [],
+    "content": "three to five things the product does in one window, and that window in HTML with every state"
+  },
+  "never": "screenshots that cross-fade; a step whose state does not change the window; more than five steps; a glow, a shadow or a device frame around the window; steps as tabs the visitor must click; the opening or the closing scene",
+  "avoidWith": [],
+  "avoidMoments": ["pinned-chapters"],
+  "states": {
+    "start": { "p": 0.05, "wait": 600 },
+    "middle": { "p": 0.6, "wait": 600 },
+    "end": { "p": 0.98, "wait": 700 }
+  }
+}

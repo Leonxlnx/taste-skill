@@ -138,7 +138,7 @@ const AUDIT = `(async () => {
     const r = im.getBoundingClientRect();
     out.imgs.push({ kind: 'img', src: (im.currentSrc || im.src || '').slice(-80), top: Math.round(r.top + sy), w: Math.round(r.width), h: Math.round(r.height), nw: im.naturalWidth, nh: im.naturalHeight,
       hasWH: im.hasAttribute('width') && im.hasAttribute('height'), lazy: im.loading === 'lazy' || srcLazy.get(im) === true, lazySwapped: im.loading !== 'lazy' && srcLazy.get(im) === true, visible: r.width > 0 && r.height > 0,
-      sized: getComputedStyle(im).aspectRatio !== 'auto' });
+      sized: getComputedStyle(im).aspectRatio !== 'auto', scene: !!im.closest('[data-big-scene]') });
   });
   // CSS background photos and SVG <image>: counted in the bytes already, checked here for slot size and place on the page
   const extra = [];
@@ -268,7 +268,8 @@ function analyse(m, W, timed, glRun, load) {
   if (heroLazy.length) add('above-fold image set lazy', heroLazy.length, 'WARN', nm(heroLazy));
   const bgFar = imgs.filter(i => i.kind !== 'img' && i.top > m.vh * 1.1 && reqBytes(i.src) > 40 * 1024);
   if (bgFar.length) add('below-fold photos as CSS/SVG background', bgFar.length, count(bgFar.length), 'cannot be lazy: use <img loading="lazy">; ' + nm(bgFar));
-  const over = imgs.filter(i => i.w > 40 && i.nw > Math.max(300, i.w * 2.2));
+  // (a picture inside a held scene is grown by the scene, up to the full screen: its file is sized for that, never counted)
+  const over = imgs.filter(i => i.w > 40 && !i.scene && i.nw > Math.max(300, i.w * 2.2));
   add('oversized images (natural > 2.2x shown)', over.length, count(over.length), over.slice(0, 3).map(i => `${nm([i])} ${i.nw}px for ${i.w}`).join('; '));
   const soft = imgs.filter(i => i.w > 120 && i.nw && i.nw < i.w * 0.75);
   if (soft.length) add('upscaled images (natural < 0.75x shown)', soft.length, 'WARN', soft.slice(0, 3).map(i => `${nm([i])} ${i.nw}px for ${i.w}`).join('; '));

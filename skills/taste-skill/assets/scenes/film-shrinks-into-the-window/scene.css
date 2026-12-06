@@ -1,0 +1,71 @@
+/* film-shrinks-into-the-window - at rest: the heading, then the product's window with its output in the slot. Live:
+   the output starts over the whole screen and shrinks into the slot while the window's bar, side panels and ground
+   come in around it; the heading arrives last. Fills tell the parts apart, never lines or shadows. */
+[data-big-scene="film-shrinks-into-the-window"] { background: var(--bg); color: var(--ink);
+  --fw-frame-bg: color-mix(in oklab, var(--ink) 5%, var(--bg)); --fw-panel: var(--bg); --fw-radius: 10px; --fw-pick: color-mix(in oklab, var(--ink) 8%, var(--bg)); }
+[data-big-scene="film-shrinks-into-the-window"] > .sc__stage { width: 100%; max-width: calc(var(--container) + 2 * var(--pad)); margin-inline: auto; padding-inline: var(--pad);
+  display: grid; gap: var(--s-7); align-content: center; }
+[data-big-scene="film-shrinks-into-the-window"] .fw__head { display: grid; gap: var(--s-4); max-width: 46rem; }
+[data-big-scene="film-shrinks-into-the-window"] .fw__head h2 { margin: 0; font-size: var(--t-h2); line-height: 1.08; max-width: 20ch; }
+[data-big-scene="film-shrinks-into-the-window"] .fw__lead { margin: 0; font-size: var(--t-lead); line-height: 1.5; color: var(--muted); max-width: 46ch; }
+
+/* ---------- the window: a frame fill, the bar on top, the data on the left, the output, the inspector */
+[data-big-scene="film-shrinks-into-the-window"] .fw__win { position: relative; display: grid; grid-template-columns: 200px minmax(0, 1fr) 224px; grid-template-rows: 46px minmax(0, 1fr);
+  height: clamp(380px, 60vh, 600px); border-radius: var(--r-lg, 16px); background: var(--fw-frame-bg); font: 400 13px/1.35 var(--ui-font, var(--font-text)); color: var(--ink); isolation: isolate; }
+[data-big-scene="film-shrinks-into-the-window"] .fw__bar { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; padding: 0 14px 0 18px; font-size: 13px; }
+[data-big-scene="film-shrinks-into-the-window"] .fw__bar b { font-weight: 600; }
+[data-big-scene="film-shrinks-into-the-window"] .fw__bar span { color: var(--muted); }
+[data-big-scene="film-shrinks-into-the-window"] .fw__bar .fw__sp { flex: 1; }
+[data-big-scene="film-shrinks-into-the-window"] .fw__bar .fw__btn { height: 28px; padding: 0 12px; border-radius: 7px; display: inline-flex; align-items: center; font-weight: 500; background: var(--fw-panel); color: var(--ink); }
+[data-big-scene="film-shrinks-into-the-window"] .fw__bar .fw__btn--go { background: var(--p-accent, var(--accent)); color: var(--p-accent-ink, #fff); }
+[data-big-scene="film-shrinks-into-the-window"] .fw__side { padding: 6px 10px 14px; display: grid; align-content: start; gap: 2px; }
+[data-big-scene="film-shrinks-into-the-window"] .fw__side h4, [data-big-scene="film-shrinks-into-the-window"] .fw__insp h4 { margin: 10px 8px 6px; font-size: 12px; font-weight: 500; color: var(--muted); }
+[data-big-scene="film-shrinks-into-the-window"] .fw__side span { display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 8px; border-radius: 7px; }
+[data-big-scene="film-shrinks-into-the-window"] .fw__side span[aria-current] { background: var(--fw-pick); font-weight: 500; }
+[data-big-scene="film-shrinks-into-the-window"] .fw__side svg, [data-big-scene="film-shrinks-into-the-window"] .fw__insp svg { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; color: var(--muted); }
+[data-big-scene="film-shrinks-into-the-window"] .fw__side em { margin-left: auto; font-style: normal; color: var(--muted); font-variant-numeric: tabular-nums; }
+[data-big-scene="film-shrinks-into-the-window"] .fw__insp { align-self: start; margin: 0 10px 10px 0; padding: 6px 10px 12px; border-radius: 10px; background: var(--fw-panel); display: grid; align-content: start; gap: 2px; }
+[data-big-scene="film-shrinks-into-the-window"] .fw__insp > div { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 32px; padding: 0 8px; }
+[data-big-scene="film-shrinks-into-the-window"] .fw__insp > div span { color: var(--muted); }
+[data-big-scene="film-shrinks-into-the-window"] .fw__insp > div b { font-weight: 500; display: inline-flex; align-items: center; gap: 6px; }
+[data-big-scene="film-shrinks-into-the-window"] .fw__dot { width: 9px; height: 9px; border-radius: 3px; background: var(--accent); }
+[data-big-scene="film-shrinks-into-the-window"] .fw__tog { width: 28px; height: 16px; border-radius: 99px; background: var(--accent); position: relative; }
+[data-big-scene="film-shrinks-into-the-window"] .fw__tog::after { content: ""; position: absolute; top: 2px; right: 2px; width: 12px; height: 12px; border-radius: 50%; background: var(--p-accent-ink, #fff); }
+[data-big-scene="film-shrinks-into-the-window"] .fw__slot { min-width: 0; min-height: 0; padding: 4px 18px 18px; display: grid; place-items: center; container-type: size; }
+
+/* ---------- the output: its own ground, laid out in its own width (cqw), so it reads the same at any size */
+[data-big-scene="film-shrinks-into-the-window"] .fw__film { position: relative; z-index: 2; width: min(100cqw, 100cqh * 1.6); aspect-ratio: 16 / 10; border-radius: var(--fw-radius);
+  overflow: hidden; background: var(--p-inv-bg, #15171a); color: var(--p-inv-ink, #f3f4f2); container-type: inline-size; transform-origin: 50% 50%; }
+[data-big-scene="film-shrinks-into-the-window"] .fw__film > img, [data-big-scene="film-shrinks-into-the-window"] .fw__film > video { display: block; width: 100%; height: 100%; object-fit: cover; }
+[data-big-scene="film-shrinks-into-the-window"] .fw__ground { position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--fw-frame-bg); pointer-events: none; }
+[data-big-scene="film-shrinks-into-the-window"].is-live .fw__win { background: transparent; }
+
+/* the demo's output, a board slide: one figure, one series, the week that matters in the accent */
+[data-big-scene="film-shrinks-into-the-window"] .fw-slide { position: absolute; inset: 0; padding: 6cqw 6.5cqw 5cqw; display: grid; grid-template-rows: auto auto 1fr auto; gap: 1.2cqw; font-family: var(--font-text); }
+[data-big-scene="film-shrinks-into-the-window"] .fw-slide p { margin: 0; font-size: 2.3cqw; color: var(--p-inv-muted, #a9adb0); }
+[data-big-scene="film-shrinks-into-the-window"] .fw-slide strong { font: var(--display-weight, 500) 8.4cqw/1 var(--font-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+[data-big-scene="film-shrinks-into-the-window"] .fw-slide strong small { font-size: 2.6cqw; letter-spacing: 0; margin-left: 1.6cqw; color: var(--p-inv-accent, var(--accent)); font-weight: 500; }
+[data-big-scene="film-shrinks-into-the-window"] .fw-bars { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.1cqw; align-items: end; padding-top: 3cqw; }
+[data-big-scene="film-shrinks-into-the-window"] .fw-bars i { display: block; height: calc(var(--v) * 1%); min-height: 1cqw; border-radius: 0.6cqw 0.6cqw 0 0; background: color-mix(in oklab, var(--p-inv-ink, #f3f4f2) 26%, transparent); }
+[data-big-scene="film-shrinks-into-the-window"] .fw-bars i[data-on] { background: var(--p-inv-accent, var(--accent)); }
+[data-big-scene="film-shrinks-into-the-window"] .fw-axis { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.1cqw; font-size: 1.9cqw; color: var(--p-inv-muted, #a9adb0); }
+[data-big-scene="film-shrinks-into-the-window"] .fw-axis span { grid-column: span 2; }
+
+/* ---------- live: one screen, the heading over the window, both centred in the stage */
+[data-big-scene="film-shrinks-into-the-window"].is-live > .sc__stage { height: 100vh; height: 100svh; padding-block: calc(var(--nav-h, 64px) + 32px) 32px; gap: var(--s-6); }
+[data-big-scene="film-shrinks-into-the-window"].is-live .fw__win { height: auto; min-height: 0; }
+[data-big-scene="film-shrinks-into-the-window"].is-live > .sc__stage { grid-template-rows: auto minmax(0, 1fr); }
+[data-big-scene="film-shrinks-into-the-window"].is-live .fw__film, [data-big-scene="film-shrinks-into-the-window"].is-live .fw__head,
+[data-big-scene="film-shrinks-into-the-window"].is-live .fw__bar, [data-big-scene="film-shrinks-into-the-window"].is-live .fw__side, [data-big-scene="film-shrinks-into-the-window"].is-live .fw__insp { will-change: transform, opacity; }
+
+/* ---------- narrow screens: the inspector goes; phones: the bar and the output only */
+@media (max-width: 1099px) { [data-big-scene="film-shrinks-into-the-window"] .fw__win { grid-template-columns: 180px minmax(0, 1fr); } [data-big-scene="film-shrinks-into-the-window"] .fw__insp { display: none; } }
+@media (max-width: 767px) {
+  [data-big-scene="film-shrinks-into-the-window"] > .sc__stage { gap: var(--s-6); }
+  [data-big-scene="film-shrinks-into-the-window"] .fw__win { grid-template-columns: minmax(0, 1fr); grid-template-rows: 44px auto; height: auto; }
+  [data-big-scene="film-shrinks-into-the-window"] .fw__side, [data-big-scene="film-shrinks-into-the-window"] .fw__bar .fw__hide { display: none; }
+  [data-big-scene="film-shrinks-into-the-window"] .fw__slot { container-type: inline-size; padding: 0 10px 10px; }
+  [data-big-scene="film-shrinks-into-the-window"] .fw__film { width: 100%; }
+  [data-big-scene="film-shrinks-into-the-window"].is-live > .sc__stage { grid-template-rows: auto auto; align-content: center; padding-top: calc(var(--nav-h, 64px) + 16px); }
+}
+@media (prefers-reduced-motion: reduce) { [data-big-scene="film-shrinks-into-the-window"] * { transition: none !important; } }

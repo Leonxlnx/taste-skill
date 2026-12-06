@@ -42,7 +42,7 @@
   "maxPerPage": 1,
   "weight": 0.7,
   "needs": {
-    "words": "one claim of 4-6 words ending on a full stop, in a display face whose full stop is a round dot, and optionally one line of 8-16 words; the section after it on the inverse ground when the cut is used",
+    "words": "one claim of 4-6 words ending on a full stop, in a display face whose full stop is a round dot, and optionally one line of 8-16 words; the section after it on the inverse ground, where the cut lands (the plan deals it there)",
     "carry": [
       "words"
     ],
@@ -70,5 +70,6 @@
   "avoidMoments": [
     "word-highlight",
     "counter-rolls"
-  ]
+  ],
+  "after": "inverse"
 }

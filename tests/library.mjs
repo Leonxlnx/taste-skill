@@ -567,4 +567,72 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
   fs.rmSync(sf, { recursive: true, force: true });
   ok('the statement footer is dealt as the close\'s lit ground with a plain <footer> after it: one statement a page');
 }
+// a scene whose column becomes the next section's ground (meta after: "inverse") has that ground dealt to the section
+// after its row (r11 Harborline: the type scene asked for the inverse section after it, its notes said never a light one,
+// and the dark page was dealt one ground). Harborline's rows on a dark page over 30 seeds
+{
+  const hb = fs.mkdtempSync(path.join(temp, 'harbor-'));
+  fs.mkdirSync(path.join(hb, '.taste-skill'));
+  const rows = ['#top | beat central-view | what is this | the timeline window | ground page | family hero | width content | shows the timeline window with a ship arriving | built UI',
+    '#call | beat central-view | how do the three fit | one call across three lanes | ground page | family wide-product-view | width wide | shows the shared timeline for one call | built UI',
+    '#berth | beat first-step | how is the quay planned | the quay plan | ground surface | family split | width content | shows the quay plan with one ship selected | built UI',
+    '#clearance | beat next-step | how does the paperwork move | the declaration list | ground surface | family app-frame | width content | shows the declaration list and one record | built UI',
+    '#gate | beat result | how do trucks get a slot | the slot board | ground page | family slot-board | width wide | shows the truck slot board for the day | built UI',
+    '#pricing | beat price | what does a terminal cost | the rate per terminal | ground page | family pricing | width reading | shows the price per terminal | brief',
+    '#demo | beat close | how do we see it | the demo form | ground band | family closing-action | width content | shows the demo request form | brief'];
+  fs.writeFileSync(path.join(hb, '.taste-skill/sections.txt'), rows.join('\n') + '\n');
+  const ids = rows.map((r) => r.split('|')[0].trim());
+  const FG = { 'footer-dark': 'ground-inverse', 'footer-statement': 'ground-lit' };
+  let after = 0, other = 0;
+  for (let i = 0; i < 30; i++) {
+    const r = spawnSync(process.execPath, [path.join(root, 'scripts/start.mjs'), 'plan', '--section-plan', '.taste-skill/sections.txt', '--page', 'software', '--trade', 'saas', '--sections', '7', '--has', 'ui,views:4,form', '--carry', 'words,steps',
+      '--action', 'contact', '--last-section', 'form', '--dark', '--seed', 'harbor-' + i, '--no-recent', '--no-record', '--redeal', '--brief', 'Harborline, one place for berth planning, customs paperwork and truck slots at 14 port terminals.'], { cwd: hb, encoding: 'utf8', windowsHide: true, timeout: 60000 });
+    assert.equal(r.status, 0, r.stderr);
+    const p = JSON.parse(fs.readFileSync(path.join(hb, '.taste-skill/plan.json'), 'utf8'));
+    const meta = p.big?.kind === 'scene' ? JSON.parse(fs.readFileSync(path.join(root, 'assets/scenes', p.big.id, 'meta.json'), 'utf8')) : {};
+    const scene = (r.stdout.match(/^  scene +(.*)$/m) || [])[1] || '';
+    if (meta.after === 'inverse' && p.big.row) {
+      after++;
+      const at = ids.indexOf(p.big.row);
+      assert.deepEqual(p.big.after, { row: ids[at + 1], ground: 'ground-inverse' }, i + ': ' + JSON.stringify(p.big));
+      assert.equal(p.grounds.bySection[at + 1], 'ground-inverse', i + ': the section after ' + p.big.id + ' is on ' + p.grounds.bySection[at + 1]);
+      assert.equal(p.grounds.bySection[at], 'page', i + ': the scene\'s own row is on ' + p.grounds.bySection[at]);
+      assert.ok(new Set([...p.grounds.bySection, FG[p.footer] || 'page']).size <= 2, i + ': a quiet page on three grounds: ' + p.grounds.bySection + ' + ' + p.footer);
+      assert.match(scene, new RegExp('The section after it, ' + ids[at + 1] + ', stands on the inverse ground \\(light on this dark page'), i + ': ' + scene);
+    } else { other++; assert.ok(!p.big?.after, i + ': ' + p.big?.id + ' has no after in its notes: ' + JSON.stringify(p.big)); assert.ok(!/stands on the inverse ground/.test(scene)); }
+  }
+  for (const id of ['letter-bar-floods-the-ground', 'dot-becomes-the-full-stop']) {
+    const m = JSON.parse(fs.readFileSync(path.join(root, 'assets/scenes', id, 'meta.json'), 'utf8'));
+    assert.equal(m.after, 'inverse', id);
+    assert.ok(!/a light section after it/.test(m.never) && /inverse ground/.test(m.needs.words), id + ': its notes and its needs disagree');
+  }
+  assert.ok(after >= 2 && other >= 2, `deals with and without an inverse-after scene: ${after}, ${other}`);
+  fs.rmSync(hb, { recursive: true, force: true });
+  ok(`a scene whose column becomes the next ground gets the inverse ground dealt after its row (${after} of 30 Harborline deals, light on the dark page, two grounds with the footer's); other scenes keep the dealt grounds (${other})`);
+}
+// never two pinned stages side by side (r11 Haus Alma: the scene and a pinned pattern next to each other): beside the
+// scene's row no kit section, pattern or move that pins; without the scene there, the same row takes one
+{
+  const { kitPins, patternPins, PIN_MOVES } = await import('../skills/taste-skill/scripts/library.mjs');
+  const man = JSON.parse(fs.readFileSync(path.join(root, 'assets/sections/manifest.json'), 'utf8'));
+  const pats = new Map(Object.values(JSON.parse(fs.readFileSync(path.join(root, 'library/patterns.json'), 'utf8')).families).flat().map((x) => [x.id, x]));
+  const rows = [{ id: '#intro', family: 'statement', shows: 'one sentence about the tool', text: 'what it is' },
+    { id: '#how', family: 'steps', shows: 'the four steps of a set-up', text: 'set up in four steps, one after the other' },
+    { id: '#scene', family: 'feature-list', shows: 'the product window', text: 'the features' },
+    { id: '#price', family: 'pricing', shows: 'two plans', text: 'the price' }];
+  const order = rows.map((r) => r.id);
+  const pinsOn = (d, id) => d.sections.some((s) => s.row === id && (man.find((m) => m.id === s.id) ? kitPins(man.find((m) => m.id === s.id)) : patternPins(pats.get(s.id))))
+    || d.motion.some((m) => PIN_MOVES.includes(m.kind) && String(m.on).startsWith(id));
+  let beside = 0, free = 0;
+  for (let i = 0; i < 30; i++) {
+    const base = { kind: 'software', rows: rows.filter((r) => r.id !== '#scene'), content: { ui: true, steps: true }, manifest: man, order };
+    const a = dealLibrary({ ...base, rand: rng('pin' + i), scene: true, sceneRow: '#scene' });
+    if (pinsOn(a, '#how') || pinsOn(a, '#price')) beside++;
+    const b = dealLibrary({ ...base, rand: rng('pin' + i), scene: true, sceneRow: null });
+    if (pinsOn(b, '#how')) free++;
+  }
+  assert.equal(beside, 0, 'a pinned stage was dealt beside the scene');
+  assert.ok(free > 0, 'the steps row never takes a pinned stage when no scene stands beside it');
+  ok(`no pinned stage beside the scene's row (0 of 30); the same steps row takes one ${free} of 30 times with no scene beside it`);
+}
 fs.rmSync(dir, { recursive: true, force: true });

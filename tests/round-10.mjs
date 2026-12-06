@@ -693,4 +693,132 @@ if (browser && want('scene-lazy')) {
   assert.deepEqual(got, { done: 'ready', inside: ['eager', true], outside: 'lazy' }, 'a scene\'s lazy picture: ' + JSON.stringify(got));
   ok('a scene\'s lazy picture below the fold is fetched and decoded when the scene library gets ready; one outside a scene stays lazy');
 }
+// ---------------------------------------------------------------- fix-20 item 2: the hero demo loop never fades words
+// r11 Harborline: the kit's demo loop faded its row and toast through opacity, so their words read under 4.5:1 while
+// they faded (and 1.0:1 while hidden); the builder rebuilt them to change in place. Now a row or a toast with
+// data-start swaps its words, one without is hidden (visibility) and wipes in at full colour. Sampled over one whole
+// loop: no word is ever shown part-faded, and the row and the toast still change. The 2.5.4 part (git, before fix-20)
+// still fades.
+if (browser && want('demo-loop')) {
+  const loop = (base) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Folio</title><link rel="stylesheet" href="assets/system.css"><link rel="stylesheet" href="assets/motion/motion.css"><link rel="stylesheet" href="${base}/part.css"><script defer src="${base}/part.js"></script></head><body><main class="wrap"><section data-part="demo-loop"><h1>From proof to press</h1>
+<div class="part-frame proof"><header>Folio / Editions</header><div class="proof-details"><h3>Autumn catalogue</h3>
+<div class="row">Cover proof <strong data-status data-start="In review">Approved</strong></div>
+<div class="row" data-row>Production note <span data-text>Send to bindery</span></div>
+<div data-toast data-start="Unsaved draft">Decision saved</div></div>
+<i data-pointer aria-hidden="true">↖</i><button class="pause loop-pause" hidden aria-label="Pause playback">Ⅱ</button>
+<template data-cycle="8000"><i data-at="0" data-action="wait"></i><i data-at="900" data-action="move" data-target="[data-status]"></i><i data-at="1500" data-action="press" data-target="[data-status]"></i><i data-at="1700" data-action="status">Approved</i><i data-at="2600" data-action="row"></i><i data-at="3200" data-action="type">Send to bindery</i><i data-at="5200" data-action="toast"></i><i data-at="7000" data-action="wait"></i></template>
+</div></section></main></body></html>`;
+  // every 40ms for one loop and a little: the words shown part-faded (visible, effective opacity between .04 and .96),
+  // and the states the row and the toast pass through
+  const SAMPLE = `new Promise((done) => { const frame = document.querySelector('.part-frame'), faded = new Set(), row = new Set(), toast = new Set(); const t0 = performance.now();
+    const eff = (el) => { let o = 1; for (let e = el; e && e !== document.body; e = e.parentElement) o *= +getComputedStyle(e).opacity; return o; };
+    (function tick() { for (const el of frame.querySelectorAll('.row, [data-row], [data-toast], [data-status], [data-text], h3, header')) {
+        const cs = getComputedStyle(el), text = el.textContent.trim(); if (!text || cs.visibility === 'hidden') continue; const o = eff(el);
+        if (o > 0.04 && o < 0.96) faded.add(text.slice(0, 24) + ' @' + o.toFixed(2)); }
+      const r = frame.querySelector('[data-row]'), q = frame.querySelector('[data-toast]');
+      row.add(getComputedStyle(r).visibility + ':' + (+getComputedStyle(r).opacity > .5 ? 'on' : 'off')); toast.add(q.textContent.trim() + ':' + (+getComputedStyle(q).opacity > .5 ? 'on' : 'off'));
+      if (performance.now() - t0 < 9000) setTimeout(tick, 40); else done({ faded: [...faded].slice(0, 6), row: [...row].sort(), toast: [...toast].sort() }); })(); })`;
+  const old = path.join(TMP, 'demo-loop-254');
+  fs.mkdirSync(old, { recursive: true });
+  for (const f of ['part.js', 'part.css']) {
+    const g = spawnSync('git', ['show', '3340500:skills/taste-skill/assets/motion/parts/demo-loop/' + f], { cwd: ROOT, encoding: 'utf8' });
+    assert.equal(g.status, 0, 'git show ' + f + ': ' + g.stderr);
+    fs.writeFileSync(path.join(old, f), g.stdout);
+  }
+  const now = await inPage('demo-loop', loop('assets/motion/parts/demo-loop'), ({ ev }) => ev(SAMPLE));
+  assert.deepEqual(now.faded, [], 'the demo loop shows words part-faded: ' + JSON.stringify(now));
+  assert(now.row.includes('hidden:on') && now.row.includes('visible:on'), 'the row never changes: ' + JSON.stringify(now.row));
+  assert.deepEqual(now.toast, ['Decision saved:on', 'Unsaved draft:on'], 'the toast does not change its words in place: ' + JSON.stringify(now.toast));
+  const before = await inPage('demo-loop-254', loop('demo-loop-254'), ({ ev }) => ev(SAMPLE));
+  assert(before.faded.length > 0, 'the 2.5.4 demo loop should show a part-faded word: ' + JSON.stringify(before));
+  ok('the demo loop changes its row and toast in place, never part-faded (' + now.row.join(', ') + '; ' + now.toast.join(' / ') + '); the 2.5.4 part faded ' + before.faded.length + ' word states, like "' + before.faded[0] + '"');
+}
+// ---------------------------------------------------------------- fix-20 item 4: the default photo hand-out passes perf
+// r11 Haus Alma re-encoded kit photographs with ffmpeg to pass perf: photos.mjs handed any picture but the hero its 1200
+// alone (sizes 50vw), and perf counts a file over 2.2x its shown width as oversized (four or more FAIL), so a row of
+// cards or a strip of thumbnails failed. Now fetch adds a 300 and a 600 (ffmpeg) and prints sizes="auto, ...";
+// system.js gives a lazy auto picture its laid-out width before it turns it eager. A row of three cards and four
+// thumbnails from the hand-out passes the oversized check; the same slots with the 2.5.4 hand-out (the 1200 alone)
+// fail it. A picture inside a held scene (grown to the full screen) is never counted.
+if (browser && want('photo-weight')) {
+  const site = path.join(TMP, 'photo-weight');
+  fs.mkdirSync(site, { recursive: true });
+  const ids = ['m106905779', 'm108358720', 'm111881197', 'm130857602'];
+  const f = node([path.join(SKILL, 'scripts/photos.mjs'), 'fetch', ids.join(','), '--out', site]);
+  assert.equal(f.status, 0, f.stderr + f.stdout);
+  const tags = f.stdout.split('\n').filter((l) => l.startsWith('<img '));
+  assert.equal(tags.length, 4, f.stdout);
+  for (const t of tags) {
+    assert.match(t, / sizes="auto, /, 'the hand-out has no sizes auto: ' + t);
+    assert.match(t, /-300\.webp 300w, [^"]*-600\.webp 600w, [^"]*-1200\.webp 1200w/, 'the hand-out has no 300 and 600: ' + t);
+  }
+  fs.mkdirSync(path.join(site, 'assets'), { recursive: true });
+  fs.copyFileSync(path.join(SKILL, 'assets/system.js'), path.join(site, 'assets/system.js'));
+  // the 2.5.4 hand-out of the same frames: the 1200 alone, sized for half the screen
+  const old = (t) => t.replace(/srcset="[^"]*"/, (m) => 'srcset="' + m.match(/assets\/img\/photo-[^ ]*-1200\.webp 1200w/)[0] + '"').replace(/sizes="auto, /, 'sizes="');
+  const page = (list) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Photo slots</title><style>body{margin:0;font:18px/1.5 Georgia,serif}main{max-width:1200px;margin:0 auto;padding:0 40px}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:1100px 0 80px}.thumbs{display:flex;gap:16px;margin-bottom:900px}.thumbs img{width:200px;height:150px}img{display:block;width:100%;height:auto;object-fit:cover}
+.sc .tile{width:220px}</style></head><body><main><h1>Photo slots</h1>
+<div class="row">${list.slice(0, 3).join('')}</div><div class="thumbs">${list.join('')}</div>
+<section class="sc" data-big-scene="thumbnail-becomes-the-stage"><div class="tile">${list[3].replace(/ sizes="[^"]*"/, ' sizes="(max-width: 1023px) 100vw, 50vw"').replace(/srcset="[^"]*"/, (m) => 'srcset="' + m.match(/assets\/img\/photo-[^ ]*-1200\.webp 1200w/)[0] + '"')}</div></section>
+</main><script type="module" src="assets/system.js"></script></body></html>`;
+  const perf = (name, html) => {
+    const file = path.join(site, name + '.html');
+    fs.writeFileSync(file, html);
+    const out = path.join(site, name + '.json');
+    const r = node([path.join(SKILL, 'scripts/perf.mjs'), file, '--w', '1440', '--runs', '1', '--port', '5760', '--json', out], site);
+    assert.ok([0, 1].includes(r.status), name + ': ' + r.stderr);
+    const res = JSON.parse(fs.readFileSync(out, 'utf8')).results;
+    return (Array.isArray(res) ? res : Object.values(res)).flatMap((x) => x.rows || x).find((x) => /^oversized images/.test(x.name));
+  };
+  const now = perf('handout', page(tags));
+  const before = perf('handout-254', page(tags.map(old)));
+  assert.equal(now?.verdict, 'PASS', 'the hand-out in a row of three and four thumbnails: ' + JSON.stringify(now));
+  assert.ok(before && before.verdict !== 'PASS' && before.value >= 4, 'the 2.5.4 hand-out should be oversized in the same slots: ' + JSON.stringify(before));
+  ok(`the photo hand-out (300, 600, 1200 and sizes auto) passes perf's oversized check in a row of three and four thumbnails, the scene's grown picture not counted; the 2.5.4 hand-out in the same slots: ${before.value} oversized (${before.verdict}, ${before.note})`);
+}
+// ---------------------------------------------------------------- fix-20 item 6: the three UI scenes, live and at rest
+// Each new scene's demo, live at 1440: its stage holds and its window or panels change with the scroll (the film starts
+// over the screen and ends in its slot; the window takes each step's state; the story plays). Under reduced motion and
+// without script: the finished composition, the markup as written (the output in its slot, the last state, the end of
+// the story), nothing hidden.
+if (browser && want('ui-scenes')) {
+  const demo = (id) => path.join('assets', 'scenes', id, 'demo.html');
+  const read = (id, at, reduced) => inPage('ui-' + id + (reduced ? '-still' : ''), fs.readFileSync(path.join(SKILL, demo(id)), 'utf8').replace(/(href|src)="\.\.\/\.\.\//g, '$1="assets/').replace(/(href|src)="\.\.\//g, '$1="assets/scenes/').replace(/(href|src)="(scene\.css)"/g, '$1="assets/scenes/' + id + '/$2"'), async ({ ev, S }) => {
+    if (reduced) await S('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+    if (reduced) { await ev('location.reload()').catch(() => {}); await new Promise((r) => setTimeout(r, 800)); }
+    for (let i = 0; i < 40 && !(await ev('!!document.documentElement.dataset.scenesReady').catch(() => false)); i++) await new Promise((r) => setTimeout(r, 200));
+    const out = [];
+    for (const p of at) {
+      await ev(`(() => { const s = document.querySelector('[data-big-scene]'); const r = s.getBoundingClientRect(); const range = s.offsetHeight - innerHeight; scrollTo(0, scrollY + r.top + Math.max(0, range) * ${p}); })()`);
+      await new Promise((r) => setTimeout(r, 900));
+      out.push(await ev(`(() => { const s = document.querySelector('[data-big-scene]'); const q = (x) => s.querySelector(x);
+        return { cls: s.className, film: q('.fw__film') ? getComputedStyle(q('.fw__film')).transform : null, state: q('.ws__win')?.dataset.state || null,
+          side: q('.ps__flip') ? (q('.ps__flip').dataset.side || 'back') : null, num: q('.ps__num') ? (q('.ps__num').getAttribute('aria-label') || q('.ps__num').textContent) : null,
+          note: q('.ps__note') ? q('.ps__note').textContent : null, done: s.querySelectorAll('.ps__log li[data-done]').length, hidden: [...s.querySelectorAll('h2, h3, p, .fw__win, .ws__win, .ps__grid')].filter((e) => getComputedStyle(e).visibility === 'hidden' || +getComputedStyle(e).opacity < 0.99).length }; })()`));
+    }
+    return out;
+  });
+  // live: the film over the screen at the start (scaled), in its slot at the end; the window's states in order; the story at its start, then done
+  const [a0, a1] = await read('film-shrinks-into-the-window', [0.02, 0.98]);
+  assert.ok(/is-live/.test(a0.cls) && a0.film !== 'none' && /matrix\((\d+\.?\d*)/.exec(a0.film)[1] > 1.5, 'the film does not start over the screen: ' + JSON.stringify(a0));
+  assert.ok(/matrix\(1, 0, 0, 1, 0, 0\)|none/.test(a1.film), 'the film does not end in its slot: ' + JSON.stringify(a1));
+  const b = await read('window-steps-through-states', [0.05, 0.35, 0.6, 0.95]);
+  assert.deepEqual(b.map((x) => x.state), ['list', 'open', 'group', 'solve'], 'the window does not step through its states: ' + JSON.stringify(b));
+  const [c0, c1] = await read('product-plays-its-story', [0.005, 0.98]);
+  assert.ok(c0.side === 'front' && c0.done === 1 && c0.note === '', 'the story does not start at its start: ' + JSON.stringify(c0));
+  assert.ok(c1.side === 'back' && c1.done === 4 && /received/.test(c1.note), 'the story does not end done: ' + JSON.stringify(c1));
+  // reduced motion: every scene at rest on its finished composition, nothing hidden
+  for (const [id, want] of [['film-shrinks-into-the-window', (x) => x.film === 'none'], ['window-steps-through-states', (x) => x.state === 'solve'], ['product-plays-its-story', (x) => x.side === 'back' && x.done === 4 && x.num === '€43,074.40']]) {
+    const [r] = await read(id, [0.5], true);
+    assert.ok(/is-rest/.test(r.cls) && want(r) && r.hidden === 0, id + ' under reduced motion: ' + JSON.stringify(r));
+  }
+  // no script: the markup is the finished composition (the scene's own script never ran)
+  for (const id of ['film-shrinks-into-the-window', 'window-steps-through-states', 'product-plays-its-story']) {
+    const html = fs.readFileSync(path.join(SKILL, demo(id)), 'utf8');
+    if (id === 'window-steps-through-states') assert.match(html, /class="ws__win" data-state="solve"/);
+    if (id === 'product-plays-its-story') assert.ok(/>€43,074\.40</.test(html) && (html.match(/<li data-done/g) || []).length === 4, id + ': the markup is not the end of the story');
+  }
+  ok('the three UI scenes: the film starts over the screen and ends in its slot, the window steps list, open, group, solve, the story starts at its start and ends done; under reduced motion and without script each shows its finished composition');
+}
 console.log('round-10: all checks passed');

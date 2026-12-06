@@ -41,13 +41,13 @@
   "maxPerPage": 1,
   "weight": 0.7,
   "needs": {
-    "words": "a statement of 2-4 words with an l or an I near its middle, the next section's opening statement of 4-8 words with one line, and a following section on the inverse ground; no pictures",
+    "words": "a statement of 2-4 words with an l or an I near its middle, the next section's opening statement of 4-8 words with one line, and the section after it on the inverse ground (the column's colour: dark on a light page, light on a dark one; the plan deals it there); no pictures",
     "carry": [
       "words"
     ],
     "list": []
   },
-  "never": "an accent on the column; a statement whose stem letter has a curl, a bar or a serif; a light section after it",
+  "never": "an accent on the column; a statement whose stem letter has a curl, a bar or a serif; a section after it on any ground but the inverse (the column is the ink, so the ground after it is dark on a light page and light on a dark one)",
   "avoidWith": [
     "dot-becomes-the-full-stop",
     "letter-physics"
@@ -72,5 +72,6 @@
     "giant-type-pass",
     "letters-assemble",
     "iris-opens"
-  ]
+  ],
+  "after": "inverse"
 }

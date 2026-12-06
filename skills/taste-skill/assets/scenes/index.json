@@ -1,8 +1,8 @@
 {
  "version": 2,
- "generated": "2026-12-06T02:02:51.657Z",
- "count": 46,
- "dealt": 37,
+ "generated": "2026-12-06T11:10:43.662Z",
+ "count": 49,
+ "dealt": 40,
  "retired": [
   "dither-field-opener",
   "hinged-sheets",
@@ -16,7 +16,7 @@
  ],
  "fits": {
   "close": 7,
-  "statement": 28,
+  "statement": 31,
   "hero": 2,
   "between": 7,
   "product": 4
@@ -24,13 +24,13 @@
  "tones": {
   "warm": 20,
   "editorial": 34,
-  "product": 31,
-  "tech": 24,
+  "product": 34,
+  "tech": 27,
   "playful": 22
  },
  "intensity": {
   "quiet": 6,
-  "lively": 27,
+  "lively": 30,
   "bold": 13
  },
  "rule": "At most one big scene a page, on any kind of page whose fit it meets: its tones, intensity and webgl against the page kind (moments.mjs FIT; place and service pages take quiet or lively scenes without WebGL), its fits, types and needs against the brief (references/scenes.md). Every page whose material fits a scene is dealt one as its big moment (a bold or WebGL scene only on a lively or loud page and on tech and gaming); a retired scene, and one marked big: false, is never dealt. Phones and reduced motion get the finished composition or the light version; the rest of the page stays calm.",
@@ -699,7 +699,7 @@
    "maxPerPage": 1,
    "weight": 0.7,
    "needs": {
-    "words": "one claim of 4-6 words ending on a full stop, in a display face whose full stop is a round dot, and optionally one line of 8-16 words; the section after it on the inverse ground when the cut is used",
+    "words": "one claim of 4-6 words ending on a full stop, in a display face whose full stop is a round dot, and optionally one line of 8-16 words; the section after it on the inverse ground, where the cut lands (the plan deals it there)",
     "carry": [
      "words"
     ],
@@ -727,7 +727,86 @@
    "avoidMoments": [
     "word-highlight",
     "counter-rolls"
-   ]
+   ],
+   "after": "inverse"
+  },
+  {
+   "tempers": [
+    "quiet",
+    "lively",
+    "loud"
+   ],
+   "kinds": [
+    "software",
+    "tech"
+   ],
+   "id": "film-shrinks-into-the-window",
+   "name": "Film shrinks into the window",
+   "family": "product-reveal",
+   "look": "The product's output takes the whole screen first: its film, its finished chart or slide, its rendered page, edge to edge on its own ground. Under the scroll it shrinks, centred, into its own slot inside the product's window (one uniform scale and a move, the corners rounding as it lands), while the window's ground, its bar and its side panels come in around it from their own edges; the heading and one line arrive last over the whole window. The visitor sees what the product makes and then where it is made, in one move. Unlike the thumbnail that becomes the stage, nothing grows: the output starts big and ends in place; unlike the window that names its parts, the window is never taken apart.",
+   "fits": [
+    "statement"
+   ],
+   "types": [
+    "software",
+    "tech"
+   ],
+   "tones": [
+    "tech",
+    "product"
+   ],
+   "intensity": "lively",
+   "webgl": 0,
+   "trigger": "scroll",
+   "hold": 2,
+   "restH": 1,
+   "cost": "low",
+   "reduced": "The finished composition: the heading and the window with the output in its slot, nothing moving.",
+   "phone": "The light version (hold 1): the output starts over the screen and shrinks into the window, which keeps only its bar and the output on a phone; the heading arrives last. Option phone 'rest' shows the finished composition.",
+   "maxPerPage": 1,
+   "weight": 0.7,
+   "place": "In the middle of a software or AI product page whose product makes something you can see (a chart, a slide, a recording, a page, a design, a report), on the features or the showcase row; a quiet section before and after it. Its last frame is a finished section.",
+   "content": "The product's window rebuilt in HTML with three parts around one slot: a bar (the document's name, one or two buttons), a side panel (its data, its layers or its files, five to seven items, one selected) and an inspector (four or five settings), told apart by flat fills of the page's ground and ink, never lines or shadows; about 60 to 110 words in all. The output in the slot is the real thing the product makes: an HTML or SVG rebuild on its own ground (laid out in its own width, cqw, so it reads at full screen), a client's still (<img>) or a muted film (<video>, 6 to 12 seconds). A heading that is a plain sentence, two lines at most, and one line under it.",
+   "options": "hold 2 (1.5-2.5) screens of scroll; cover 1.02 (1-1.2), how far past the screen's edges the output starts; phone 'rest' (default the light version, hold 1). CSS tokens: --fw-frame-bg (the window's fill), --fw-panel (the inspector and buttons), --fw-pick (the selected item), --fw-radius (the output's corners).",
+   "roles": [
+    "showcase",
+    "features"
+   ],
+   "position": "middle",
+   "sectors": [
+    "saas",
+    "dev-tool",
+    "ai-product",
+    "design-tool",
+    "analytics"
+   ],
+   "needs": {
+    "list": [
+     "product-ui"
+    ],
+    "carry": [],
+    "content": "the product's window with its parts in HTML and one output it makes (rebuilt in HTML or SVG, a still or a short muted film)"
+   },
+   "never": "an output the product does not make; a screenshot of the whole window as the output; a glow or a shadow under the window; a film with sound; a third panel of words beside the inspector; the opening or the closing scene",
+   "avoidWith": [],
+   "avoidMoments": [
+    "iris-opens",
+    "media-scale"
+   ],
+   "states": {
+    "start": {
+     "p": 0.04,
+     "wait": 500
+    },
+    "middle": {
+     "p": 0.45,
+     "wait": 500
+    },
+    "end": {
+     "p": 0.98,
+     "wait": 600
+    }
+   }
   },
   {
    "tempers": [
@@ -1216,13 +1295,13 @@
    "maxPerPage": 1,
    "weight": 0.7,
    "needs": {
-    "words": "a statement of 2-4 words with an l or an I near its middle, the next section's opening statement of 4-8 words with one line, and a following section on the inverse ground; no pictures",
+    "words": "a statement of 2-4 words with an l or an I near its middle, the next section's opening statement of 4-8 words with one line, and the section after it on the inverse ground (the column's colour: dark on a light page, light on a dark one; the plan deals it there); no pictures",
     "carry": [
      "words"
     ],
     "list": []
    },
-   "never": "an accent on the column; a statement whose stem letter has a curl, a bar or a serif; a light section after it",
+   "never": "an accent on the column; a statement whose stem letter has a curl, a bar or a serif; a section after it on any ground but the inverse (the column is the ink, so the ground after it is dark on a light page and light on a dark one)",
    "avoidWith": [
     "dot-becomes-the-full-stop",
     "letter-physics"
@@ -1247,7 +1326,8 @@
     "giant-type-pass",
     "letters-assemble",
     "iris-opens"
-   ]
+   ],
+   "after": "inverse"
   },
   {
    "tempers": [
@@ -1709,6 +1789,13 @@
     "work"
    ],
    "position": "middle",
+   "avoidRows": [
+    "work",
+    "our work",
+    "portfolio",
+    "projects",
+    "case studies"
+   ],
    "sectors": [
     "agency",
     "studio-portfolio",
@@ -2220,6 +2307,83 @@
     "lines-rise"
    ],
    "retired": "By name only. The scene obscures the words or leaves too much of its hold empty."
+  },
+  {
+   "tempers": [
+    "quiet",
+    "lively",
+    "loud"
+   ],
+   "kinds": [
+    "software",
+    "tech"
+   ],
+   "id": "product-plays-its-story",
+   "name": "Product plays its story",
+   "family": "product-replay",
+   "look": "Three to five panels of the product, laid out as one bento on the page ground, play one short customer story once when the stage is held: a card turns over from its sent side to its paid side on the inverse ground, a total's digits roll one wheel at a time to the new figure while the month's bars make room for today's, a note types itself into its field, and each status in a log turns done in its turn. The clock runs it (about seven seconds) and the scroll carries it too, so it is never behind the visitor; a Replay button beside the heading plays it again. The markup is the end of the story, which is the finished still. Unlike the demo loop in a hero window, it plays once and stops; unlike the window that names its parts, every change is the product doing its job.",
+   "fits": [
+    "statement"
+   ],
+   "types": [
+    "software",
+    "tech"
+   ],
+   "tones": [
+    "tech",
+    "product"
+   ],
+   "intensity": "lively",
+   "webgl": 0,
+   "trigger": "scroll",
+   "hold": 1.5,
+   "restH": 1,
+   "cost": "low",
+   "reduced": "The finished still: every panel at the end of the story, no Replay button.",
+   "phone": "The panels in one column at the end of the story, the card first; the story plays once when the panels come into view and again on Replay.",
+   "maxPerPage": 1,
+   "weight": 0.7,
+   "place": "In the middle of a software or fintech page whose product does one job for a customer from start to end (a payment, an order, a ticket, a deploy, a signup), on the features or the proof row; a quiet section before and after it. Its last frame is a finished section.",
+   "content": "One customer story the product really runs, in four to six beats with real names, ids, times and amounts that add up (a total that equals the old total plus the payment). Three to five panels rebuilt in HTML: a card with two sides (.ps__flip, its back on the inverse ground), a figure with its first value (data-from) and bars with their first heights, a note that types (data-type), a log whose rows turn done (data-at), a button whose words swap (data-swap); about 50 to 90 words in all, flat fills of the page's ground and ink, one accent for done. A heading that is a plain sentence, two lines at most, and the Replay button beside it.",
+   "options": "hold 1.5 (1-2.5) screens of scroll; duration 7 (5-12) seconds; phone 'rest' (the default: the finished still, playing once in view). Per part: data-at (0-1, when it changes), data-from (a figure's or a bar's first value), data-type, data-swap with data-was and data-now children. CSS tokens: --ps-panel, --ps-done, --ps-done-ink, --ps-r.",
+   "roles": [
+    "features",
+    "proof"
+   ],
+   "position": "middle",
+   "sectors": [
+    "saas",
+    "fintech",
+    "dev-tool",
+    "ai-product",
+    "commerce"
+   ],
+   "needs": {
+    "list": [
+     "product-ui"
+    ],
+    "carry": [],
+    "content": "one customer story the product runs, with true-to-life names, ids, times and amounts, and three to five panels of the product in HTML"
+   },
+   "never": "a loop that never stops; a confetti, a glow or a coloured shadow; panels that float or tilt around a device; more than one accent; a story the product does not run; the opening or the closing scene",
+   "avoidWith": [],
+   "avoidMoments": [
+    "counter-rolls"
+   ],
+   "states": {
+    "start": {
+     "p": 0.02,
+     "wait": 300
+    },
+    "middle": {
+     "p": 0.4,
+     "wait": 300
+    },
+    "end": {
+     "p": 0.98,
+     "wait": 600
+    }
+   }
   },
   {
    "tempers": [
@@ -3894,6 +4058,13 @@
     "list"
    ],
    "position": "middle",
+   "avoidRows": [
+    "work",
+    "our work",
+    "portfolio",
+    "projects",
+    "case studies"
+   ],
    "sectors": [
     "culture",
     "hospitality",
@@ -3932,6 +4103,83 @@
     }
    },
    "load": "<link rel=\"stylesheet\" href=\"assets/scenes/scenes.css\"><link rel=\"stylesheet\" href=\"assets/scenes/window-relay-with-stamps/scene.css\"> in <head>; <section class=\"sc scene\" data-big-scene=\"window-relay-with-stamps\" data-big-scene-opts='{…}'><div class=\"scene-stage\">…</div></section> as in demo.html; the loader runs it on the classic stage (GSAP 3.15.0 from cdn.jsdelivr.net, loaded once)"
+  },
+  {
+   "tempers": [
+    "quiet",
+    "lively",
+    "loud"
+   ],
+   "kinds": [
+    "software",
+    "tech"
+   ],
+   "id": "window-steps-through-states",
+   "name": "Window steps through states",
+   "family": "product-tour",
+   "look": "One product window holds still beside a column of three to five short steps and a thin rail. The step the scroll reaches reads in the ink while the others stay muted, the rail fills in the accent, and the window takes that step's state: the case view slides in over the list, back out to the list regrouped by owner with its rows gliding to their new places, a status turns done and the reply appears in the thread. Every change is the product's own state, built in HTML, never a cross-fade of screenshots. Unlike the window that names its parts, the window is used, not taken apart; unlike a pinned tour of pictures, there is one window throughout.",
+   "fits": [
+    "statement"
+   ],
+   "types": [
+    "software",
+    "tech"
+   ],
+   "tones": [
+    "tech",
+    "product"
+   ],
+   "intensity": "lively",
+   "webgl": 0,
+   "trigger": "scroll",
+   "hold": 2,
+   "restH": 1,
+   "cost": "low",
+   "reduced": "The finished composition: the heading and every step in the ink beside the window in the last step's state.",
+   "phone": "The finished composition: the heading and the steps, then the window in its last state at the full width (its side column and the rows marked data-crop left out, the case panel under the list). Option phone { hold } plays the steps on a phone too.",
+   "maxPerPage": 1,
+   "weight": 0.7,
+   "place": "In the middle of a software or AI product page, on how it works or the features, where three to five things the product does happen in one window, one after the other; a quiet section before and after it. Its last frame is a finished section.",
+   "content": "Three to five steps, each a short heading (five words or so) and one sentence, each naming the window state it shows (data-for). One product window rebuilt in HTML that holds every state at once, CSS showing each part by [data-state] on the window: a bar, a side column, a list of five to seven believable rows, a panel that opens, one status that changes, about 80 to 130 words in all; parts a state moves marked data-flip. Fills of the page's ground and ink tell the parts apart, never lines or shadows. A heading that is a plain sentence, two lines at most.",
+   "options": "hold 2 (1.5-3; half a screen to a screen a step); phone 'rest' (default) or { \"hold\": 1.6 }. Per step: data-for, the state it puts the window in. On the window: data-state, the last step's state (the finished composition). Per part: data-flip (glides when a state moves it), data-crop (left out on phones). CSS tokens: --ws-frame, --ws-panel, --ws-pick, --ws-done.",
+   "roles": [
+    "how-it-works",
+    "features"
+   ],
+   "position": "middle",
+   "sectors": [
+    "saas",
+    "dev-tool",
+    "ai-product",
+    "support",
+    "productivity"
+   ],
+   "needs": {
+    "list": [
+     "product-ui"
+    ],
+    "carry": [],
+    "content": "three to five things the product does in one window, and that window in HTML with every state"
+   },
+   "never": "screenshots that cross-fade; a step whose state does not change the window; more than five steps; a glow, a shadow or a device frame around the window; steps as tabs the visitor must click; the opening or the closing scene",
+   "avoidWith": [],
+   "avoidMoments": [
+    "pinned-chapters"
+   ],
+   "states": {
+    "start": {
+     "p": 0.05,
+     "wait": 600
+    },
+    "middle": {
+     "p": 0.6,
+     "wait": 600
+    },
+    "end": {
+     "p": 0.98,
+     "wait": 700
+    }
+   }
   },
   {
    "tempers": [

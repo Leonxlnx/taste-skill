@@ -2,6 +2,7 @@
 // node tests/deal-variety.mjs (Node 22). To run bounded batches, give each --kind the same --run-dir.
 import assert from 'node:assert/strict';
 import { fitsKind, needsMet, hasFor } from '../skills/taste-skill/scripts/moments.mjs';
+import { kitPins, patternPins, PIN_MOVES } from '../skills/taste-skill/scripts/library.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -23,6 +24,8 @@ const seeds = load(path.join(root, 'library/ideas.json'));
 const stories = load(path.join(root, 'library/stories.json'));
 const moments = load(path.join(root, 'assets/moments/index.json')).moments;
 const kitSections = load(path.join(root, 'assets/sections/manifest.json'));
+const libPatterns = new Map(Object.values(load(path.join(root, 'library/patterns.json')).families).flat().map(x => [x.id, x]));
+let pinPairs = 0, pinPages = 0;
 const headings = ['letters-assemble', 'word-highlight', 'word-rotate', 'lines-rise', 'giant-type-pass', 'liquid-type'];
 for (const id of ['edge-split','colour-half','intro-rail','shopfronts','name-foot','story-line','menu-tabs','pantry-tiles','archive-prints','record-handoff','setup-by-environment','test-record','release-documents']) {
   assert.equal(seeds.filter(seed => seed.id === id).length, 1, 'missing or duplicate idea: ' + id);
@@ -116,6 +119,18 @@ for (const kind of kindsToRun) {
     if (p.big.kind === 'scene') {
       assert(!p.patterns.sections.some(s => kitSections.find(m => m.id === s.id)?.big), kind + '/' + i + ': a big kit section beside the scene');
       if (p.big.row) assert(!p.patterns.sections.some(s => s.row === p.big.row) && !p.patterns.motion.some(m => String(m.on).startsWith(p.big.row + ' ') || m.on === p.big.row), kind + '/' + i + ': a pattern or move on the scene\'s row');
+    }
+    // never two pinned stages side by side (the scene, a kit section that pins, a pattern whose motion pins, a pin move):
+    // one plain section at least between them (r11 Haus Alma)
+    {
+      const ids = content.map(r => r.id), pins = new Set();
+      if (p.big.kind === 'scene' && p.big.row) pins.add(p.big.row);
+      for (const s of p.patterns.sections) if (kitPins(kitSections.find(m => m.id === s.id)) || patternPins(libPatterns.get(s.id))) pins.add(s.row);
+      for (const m of p.patterns.motion) if (PIN_MOVES.includes(m.kind)) { const r = ids.find(id => String(m.on) === id || String(m.on).startsWith(id + ' (')); if (r) pins.add(r); }
+      const beside = ids.filter((id, j) => pins.has(id) && pins.has(ids[j + 1]));
+      assert.deepEqual(beside, [], kind + '/' + i + ': two pinned stages side by side at ' + beside.join(', ') + ' (pinned ' + [...pins].join(', ') + ')');
+      if (pins.size >= 2) pinPairs++;
+      if (pins.size) pinPages++;
     }
     assert(!/^  timing .*build every reveal and move/m.test(printed), kind + '/' + i + ': the timing line still cuts dealt moves down to a reveal');
     counts.big = counts.big || {}; counts.big[p.big.kind] = (counts.big[p.big.kind] || 0) + 1;
@@ -288,5 +303,6 @@ if (!opt('kind') || opt('kind') === 'gaming') {
   }
   console.log('ok - a link action (named or read from the armed primary) is never dealt a form; a form action keeps it');
 }
+console.log('ok - no two pinned stages side by side: ' + pinPages + ' deals with a pinned stage, ' + pinPairs + ' with two or more, each with a plain section between');
 console.table(table);
 console.log('Detailed counts and printed PLAN samples: ' + run);
