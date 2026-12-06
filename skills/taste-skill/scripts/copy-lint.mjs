@@ -925,8 +925,10 @@ function lintRead(R, isHtml) {
   // one unit down a column (75 min, 60 min, 45 min) is a timetable or a spec list, not a strip of claims
   const unit = (l) => (l.match(/[^\d\s.,]+\s*$/) || [''])[0].trim().toLowerCase();
   const endRun = () => {
+    // plain numbers counting up from 1 (1, 2, 3 on a row of cards) are step numbers, as 01, 02 are
+    const steps = run.l.length >= 2 && run.l.every((l, i) => /^\d{1,2}\.?$/.test(l) && parseInt(l, 10) === i + 1);
     const units = new Set(run.l.filter((l) => !TIME.test(l)).map(unit));
-    if ((run.s >= 3 || (run.s >= 2 && run.s + run.t >= 3)) && !(units.size === 1 && !units.has(''))) strips.push(run.l.join(' / '));
+    if (!steps && (run.s >= 3 || (run.s >= 2 && run.s + run.t >= 3)) && !(units.size === 1 && !units.has(''))) strips.push(run.l.join(' / '));
     run = { s: 0, t: 0, l: [] };
   };
   for (const { text: l } of R.lines) {

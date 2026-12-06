@@ -21,7 +21,7 @@
   & figure img { width: 100%; height: 100%; object-fit: cover; }
   & .words { grid-column: 1 / span 5; align-self: stretch; display: grid; grid-template-rows: auto auto 1fr; gap: var(--s-4); justify-items: start; }
   & .words .link { align-self: end; }
-  & h3 { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(30px, 3.6vw, 52px); line-height: 1.05; max-width: 12ch; }
+  & h3 { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: min(clamp(30px, 3.6vw, 52px), calc(var(--t-h2) * .9)); line-height: 1.05; max-width: 12ch; }
   & .words p { color: var(--muted); font-size: var(--t-lead); max-width: 36ch; }
 }
 @media (max-width: 899px) {

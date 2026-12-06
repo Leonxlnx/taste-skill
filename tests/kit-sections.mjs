@@ -143,6 +143,32 @@ export function auditSection(id, html) {
   fs.rmSync(dir, { recursive: true, force: true });
   ok(names.length + ' kit sections copied into a page pass motion-scale-zero; the menu dot written from scale 0 FAILs it');
 }
+// ---------------------------------------------------------------- numbered cards and the kit's h3 (no browser)
+// r12 Pebble: three cards numbered 1, 2, 3 read as a stat strip (copy-stat-strip; only 01, 02 were step numbers), and
+// the 52px h3 of two kit sections stood over a lively page's 48px h2. A run of plain numbers counting up from 1 is step
+// numbers; three figures are still a strip. A kit h3 that can pass 44px is bound to the page's h2 (--t-h2)
+{
+  const { spawnSync } = await import('node:child_process');
+  const dir = fs.mkdtempSync(path.join(process.env.TASTE_SKILL_TMP || os.tmpdir(), 'kit-cards-'));
+  const strip = (name, nums) => {
+    const f = path.join(dir, name + '.html');
+    fs.writeFileSync(f, `<!doctype html><html lang="en"><head><title>Pebble habits</title></head><body><main><section><h1>Habits in one tap</h1><p>Log a habit with one tap and see the week on one screen.</p></section>
+<section id="how"><h2>Three taps a day</h2><ol>${nums.map((n, i) => `<li><b>${n}</b><h3>${['Pick', 'Tap', 'Rest'][i]}</h3></li>`).join('')}</ol></section></main></body></html>`);
+    const r = spawnSync(process.execPath, [path.join(SKILL, 'scripts/copy-lint.mjs'), f, '--json'], { encoding: 'utf8', windowsHide: true, timeout: 120000 });
+    return JSON.parse(r.stdout.slice(r.stdout.indexOf('{'))).files[0].findings.filter((x) => x.id === 'copy-stat-strip').length;
+  };
+  assert.equal(strip('steps', ['1', '2', '3']), 0, 'cards numbered 1, 2, 3 read as a stat strip');
+  assert.equal(strip('steps-dot', ['1.', '2.', '3.']), 0, 'cards numbered 1., 2., 3. read as a stat strip');
+  assert.equal(strip('stats', ['98%', '12k', '4.9']), 1, 'three figures are a stat strip');
+  assert.equal(strip('counts', ['3', '7', '12']), 1, 'three counts that do not count up from 1 are a stat strip');
+  fs.rmSync(dir, { recursive: true, force: true });
+  const big = (css) => [...css.matchAll(/&\s*h3\s*\{[^}]*font-size:\s*([^;]+);/g)].map((m) => m[1]).filter((v) => Math.max(0, ...[...v.matchAll(/(\d+(?:\.\d+)?)px/g)].map((x) => +x[1])) > 44 && !/var\(--t-h2\)/.test(v));
+  const src = path.join(SKILL, 'assets', 'sections');
+  const over = fs.readdirSync(src).filter((n) => /^sec-.*\.html$/.test(n)).filter((n) => big(fs.readFileSync(path.join(src, n), 'utf8')).length);
+  assert.deepEqual(over, [], 'kit sections whose h3 can stand over a lively h2 (48px): ' + over.join(', '));
+  assert.equal(big('x { & h3 { font-size: clamp(36px, 3.6vw, 52px); } }').length, 1);
+  ok('numbered cards (1, 2, 3) are step numbers to copy-stat-strip, three figures still a strip; no kit h3 can pass 44px unless it is bound to --t-h2');
+}
 if (process.argv.includes('--no-browser')) { console.log('kit-sections: browser checks skipped (--no-browser)'); process.exit(0); }
 const TMP = fs.mkdtempSync(path.join(process.env.TASTE_SKILL_TMP || os.tmpdir(), 'kit-sections-'));
 const profile = process.env.TASTE_SKILL_CHROME_PROFILE || path.join(TMP, 'profile');
