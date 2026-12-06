@@ -174,7 +174,7 @@
     "token": "fitted: container / (--hc-n × --hc-em), at most 480px and 46svh; the name, data-lettering",
     "size": [
      291,
-     152
+     155
     ],
     "leading": 0.86,
     "lines": [
@@ -197,7 +197,7 @@
    },
    "at390": {
     "hero": "844px tall. Content edges at x 24 and 366.",
-    "h1": "152px on 2 lines, one word each. Box 342 × 276px at x 24, y 72.",
+    "h1": "155px on 2 lines, one word each. Box 342 × 283px at x 24, y 72.",
     "lead": "29px on 2 lines at x 24.",
     "card": "342px wide, between the second line and the note."
    },

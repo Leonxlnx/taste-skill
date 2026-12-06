@@ -125,7 +125,7 @@ main > .hero--wordmark-poster > .wrap > .hero-text { flex: 1 1 auto; }
 .hero--wordmark-poster .hero__card > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--ly-pos, 50% 50%); }
 @media (max-width: 1023px) and (orientation: portrait) {
   /* a tall screen stacks the words of the name, each line still the whole width */
-  .hero--wordmark-poster { --hc-size: clamp(64px, calc(var(--hc-w) / (var(--hc-np, 6) * (var(--hc-em, .44) - .03))), 30svh); }
+  .hero--wordmark-poster { --hc-size: clamp(64px, calc(var(--hc-w) / (var(--hc-np, 6) * var(--hc-em, .44))), 30svh); }
   .hero--wordmark-poster h1 > span { display: block; }
   .hero--wordmark-poster h1 > span + span { margin-top: .1em; }
   .hero--wordmark-poster .hero__lead { flex-direction: column; gap: .3em; font-size: calc(var(--hc-size) * .2); margin-top: var(--s-6); }
