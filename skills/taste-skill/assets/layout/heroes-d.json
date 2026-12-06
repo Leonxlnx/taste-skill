@@ -138,6 +138,69 @@
    "aligns": [
     "centre"
    ]
+  },
+  {
+   "id": "map-ground",
+   "name": "A drawn map of the home region as the ground",
+   "from": "Banks, carriers, couriers and local services whose first screen is a map of where they work: a dot field for the land, the routes or branches in the accent, a locator as the action",
+   "demo": "hero-map-ground.html",
+   "job": "Show where the business works before saying anything else about it: a map drawn for the page (never an embedded live map) of the real home region, 1-3 routes or 3-12 named places in the accent, and the words beside it with a locator (from and to, a postcode, a branch finder) as the action. A world map only for a business that really works across the world.",
+   "types": {
+    "service": 3,
+    "place": 2,
+    "software": 2
+   },
+   "needs": [
+    "route|site"
+   ],
+   "h1": {
+    "token": "--hd-h1-map",
+    "size": [
+     56,
+     36
+    ],
+    "leading": 1.04,
+    "lines": [
+     2,
+     2
+    ],
+    "maxChars": 34
+   },
+   "grid": {
+    "ground": "a dot field (1.5px dots on a 10px grid at 34% ink) from under the header to the foot and out to the right edge, fading to the plain ground across 36-58% of the width so the words stand clear",
+    "text": "columns 1-5, centred in the height: the h1 on two lines, the lead (40ch), then the locator 48px under it: two selects and one button in a row (520px), two rows under 1280",
+    "map": "columns 6-12, a 760:600 frame centred in the height (736 x 581 at 1440): the water in the page colour mixed with 9% accent, the routes as dotted accent lines, the places as accent pins with their names at 13px, the region's names (country, lake) in the muted colour",
+    "below": "under 1024 the words come first and the map follows as a band filling the rest of the screen, the dots only inside it; a phone runs the band edge to edge"
+   },
+   "at1440": {
+    "hero": "900px tall. Content edges at x 80 and 1360.",
+    "h1": "56px on 2 lines. Box 519 × 116px at x 80, y 317.",
+    "lead": "20px. Box 489 wide, 2 lines.",
+    "map": "737 × 582px at x 623, y 187 (the dot field runs from y 72 to the foot and out to x 1440)."
+   },
+   "at390": {
+    "hero": "844px tall. Content edges at x 24 and 366.",
+    "h1": "36px on 2 lines. Box 342 × 75px at x 24, y 80.",
+    "lead": "18px. Box 342 wide, 2 lines.",
+    "map": "390 × 393px at x 0, y 427, edge to edge; the 760:600 frame 390 × 308 inside it."
+   },
+   "moment": "the routes draw once from origin to destination (1.4s, ease-out, 180ms apart, CSS only) and then rest; reduced motion and no script show them drawn. A tech page may let the route dashes drift slowly; kind other rests",
+   "moments": [],
+   "grounds": [],
+   "effects": [],
+   "mistakes": [
+    "a world map on a one-city business",
+    "pins that mean nothing, or more than twelve",
+    "a map so strong the headline cannot be read on it: the dot field fades out under the words",
+    "an embedded live map as the hero (slow, grey, off-brand): draw it",
+    "names that collide on a phone: give each label a phone side"
+   ],
+   "scales": [
+    "quiet"
+   ],
+   "aligns": [
+    "left"
+   ]
   }
  ]
 }

@@ -12,6 +12,7 @@
 :root {
   --hd-h1-board: clamp(36px, 1.524vw + 30.06px, 52px);     /* 52 / 36: menu-board, the name over the day's rows */
   --hd-h1-ask: clamp(36px, 2.286vw + 27.09px, 60px);       /* 60 / 36: chooser, the question */
+  --hd-h1-map: clamp(36px, 1.905vw + 28.57px, 56px);       /* 56 / 36: map-ground, two lines beside the map */
 }
 /* a hero that sets its own top: under the header by --hd-top, the bottom by --hpadb */
 main > section.hero:is(.hero--menu-board, .hero--chooser, .hero--map-ground, .hero--cell-grid, .hero--list-hero,
@@ -99,3 +100,62 @@ main > section.hero.hero--chooser { height: var(--vh100, 100svh); display: flex;
   .hero--chooser .hero__media { min-height: 120px; margin-top: var(--s-5); }
 }
 main:has(> .hero--chooser) > :not(.hero) h2 { font-size: min(var(--t-h2), calc(var(--hd-h1-ask) * .84)); }
+
+/* ---------------------------------------------------------------- map-ground
+   A drawn map of the home region is the ground: a dot field (the land) runs out to the right edge and fades to the
+   plain ground under the words; the map's box (columns 6-12, 760:600) holds the water as the page colour, the
+   routes in the accent and the named places. The words on columns 1-5: the h1 on two lines, the lead and a locator
+   (from, to, one button). Under 1024 the words come first and the map is a band under them, its dots only inside it.
+   The routes draw once from origin to destination (1.4s, CSS only); reduced motion shows them drawn. */
+main > section.hero.hero--map-ground { height: var(--vh100, 100svh); overflow: hidden; }
+.hero--map-ground > .wrap { height: 100%; }
+.hero--map-ground .hero-text { height: 100%; align-items: center; }
+.mg-dots, .mg-map::before { --mg-dot: color-mix(in oklab, var(--ink) 34%, transparent);
+  background-image: radial-gradient(circle at 50% 50%, var(--mg-dot) 0 1.5px, transparent 2px); background-size: 10px 10px; }
+.hero--map-ground > .mg-dots { position: absolute; inset: var(--nav) 0 0 0; z-index: -1; pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 36%, #000 58%); mask-image: linear-gradient(90deg, transparent 36%, #000 58%); }
+.hero--map-ground .hero__text { grid-column: 1 / span 5; }
+:root .hero.hero--map-ground h1 { font-size: var(--hd-h1-map); line-height: 1.04; text-wrap: balance; }
+.hero--map-ground .hero__lead { margin-top: var(--s-5); max-width: 40ch; }
+.mg-find { margin-top: var(--s-7); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: var(--s-3); align-items: end; max-width: 520px; }
+.mg-find .field select { background-color: var(--bg); }
+@media (min-width: 640px) and (max-width: 1279px) { .mg-find { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .mg-find .btn { grid-column: 1 / -1; justify-self: start; } }
+.mg-map { grid-column: 6 / span 7; position: relative; width: 100%; align-self: center; margin: 0; }
+.mg-frame { position: relative; aspect-ratio: 760 / 600; width: 100%; margin-inline: auto; }
+@media (min-width: 1024px) and (max-width: 1279px) { .hero--map-ground .hero__text { grid-column: 1 / span 6; } .mg-map { grid-column: 7 / span 6; } }
+/* a short tablet held upright: the frame keeps its shape and gives up width so the hero stays one screen */
+@media (min-width: 640px) and (max-width: 1023px) { .mg-frame { width: min(100%, calc((var(--vh100, 100svh) - 560px) * 1.267)); } }
+.mg-frame > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
+.mg-map .mg-water { fill: color-mix(in oklab, var(--accent) 9%, var(--bg)); }
+@media (min-width: 1024px) { .mg-map { -webkit-mask-image: linear-gradient(90deg, transparent, #000 24%); mask-image: linear-gradient(90deg, transparent, #000 24%); } }
+.mg-map .mg-route { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: .1 7; }
+.mg-map .mg-reveal { fill: none; stroke: #fff; stroke-width: 12; stroke-dasharray: 1; stroke-dashoffset: 0; animation: mg-draw 1400ms var(--ease) both; }
+.mg-map .mg-reveal:nth-of-type(2) { animation-delay: 180ms; } .mg-map .mg-reveal:nth-of-type(3) { animation-delay: 360ms; }
+@keyframes mg-draw { from { stroke-dashoffset: 1; } }
+.mg-map .mg-pin { fill: var(--accent); stroke: var(--bg); stroke-width: 3; }
+.mg-place { position: absolute; transform: translate(-50%, -100%); padding-bottom: 10px; font-size: var(--t-label); font-weight: 500; line-height: 1.2; white-space: nowrap; color: var(--ink); }
+.mg-place--below { transform: translate(-50%, 0); padding: 10px 0 0; }
+.mg-place--left { transform: translate(-100%, -50%); padding: 0 12px 0 0; }
+.mg-place--right { transform: translate(0, -50%); padding: 0 0 0 12px; }
+.mg-area { position: absolute; transform: translate(-50%, -50%); font-size: var(--t-small); color: var(--muted); white-space: nowrap; }
+.mg-area--water { font-style: italic; color: color-mix(in oklab, var(--accent) 70%, var(--ink)); }
+@media (prefers-reduced-motion: reduce) { .mg-map .mg-reveal { animation: none; } }
+@media (max-width: 1023px) {
+  main > section.hero.hero--map-ground { display: flex; flex-direction: column; height: auto; min-height: var(--vh100, 100svh); max-height: none; }
+  .hero--map-ground > .mg-dots { display: none; }
+  .hero--map-ground > .wrap { flex: 1 1 auto; height: auto; display: flex; flex-direction: column; }
+  .hero--map-ground .hero-text { flex: 1 1 auto; height: auto; display: flex; flex-direction: column; align-items: stretch; gap: var(--s-7); }
+  .mg-map { align-self: stretch; flex: 1 1 auto; display: grid; align-content: center; }
+  .mg-map::before { content: ""; position: absolute; inset: 0; z-index: -1; }
+}
+@media (max-width: 639px) {
+  main > section.hero.hero--map-ground { --hd-top: var(--s-5); }
+  .hero--map-ground .hero-text { gap: var(--s-6); }
+  .mg-find { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: var(--s-6); }
+  .mg-find .btn { grid-column: 1 / -1; }
+  .mg-map { margin-inline: calc(-1 * var(--gut)); width: auto; }
+  .mg-place, .mg-area { font-size: 12px; }
+  .mg-place--phone-left { transform: translate(-100%, -50%); padding: 0 10px 0 0; }
+  .mg-place--phone-below { transform: translate(-50%, 0); padding: 10px 0 0; }
+}
+main:has(> .hero--map-ground) > :not(.hero) h2 { font-size: min(var(--t-h2), calc(var(--hd-h1-map) * .86)); }
