@@ -379,6 +379,21 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
   assert.match(fs.readFileSync(path.join(root, 'scripts/moments.mjs'), 'utf8'), /m\.id === 'word-highlight'\) \{ rides\[m\.id\] = statement \? 'close' : 'statement'/);
   ok(`the dealable recipes keep the h2 to 8 words, a pinned step to one screen and their names free of tags, badges, outlines and turns; quiet pages get no turning pattern (lively took ${lively}); no move past four screens or with a bounce; word-highlight lights a paragraph`);
 }
+// the recipe the PLAN prints for every dealable pattern, read for the skill's bans as the kit sections are
+// (tests/kit-sections.mjs, the audit): no check-icon list (a tick in a yes or no cell of a table is a value), no kicker
+// above a heading, no capitals or monospace labels, no glow (r11 Pebble: a pricing section with check-icon lists)
+{
+  const BANS = [['a check-icon list', /\b(?:check(?:mark)?s?|ticks?)\b(?![^.]*\b(?:yes or no|yes\/no)\b)/i], ['a kicker', /\b(?:eyebrows?|kickers?|overlines?|labels? above (?:the )?head)/i],
+    ['capitals', /\b(?:uppercase|all caps|in capitals)\b/i], ['a monospace face', /\bmono(?:space|spaced)?\b/i], ['a glow', /\bglow(?:s|ing)?\b/i]];
+  // (a ban the recipe states, 'no labels above headings', is no use of it)
+  const audit = (recipe) => { const said = String(recipe || '').replace(/\bticks? (?:only )?where [^.;]*\byes or no\b/gi, ' ').replace(/\b(?:no|never|without)\b[^.;]*/gi, ' '); return BANS.filter(([, re]) => re.test(said)).map(([ban]) => ban); };
+  const hits = Object.values(families).flat().filter((p) => p.deal).map((p) => [p.id, audit(p.recipe)]).filter(([, h]) => h.length);
+  assert.deepEqual(hits, [], 'dealable recipes against the bans: ' + JSON.stringify(hits));
+  for (const [ban, line] of [['a check-icon list', 'Three plan cards, each a price and a list of checks.'], ['a kicker', 'An eyebrow over each heading.'], ['capitals', 'Names set in uppercase.'], ['a monospace face', 'Labels in mono.'], ['a glow', 'A soft glow behind the window.']])
+    assert.deepEqual(audit(line), [ban], ban + ' not seen in "' + line + '"');
+  assert.deepEqual(audit('The product beside the usual way, one row a fact, ticks only where a fact is yes or no.'), [], 'a yes or no tick in a table is a value');
+  ok('the recipes of every dealable pattern carry no check-icon list, kicker, capitals, monospace or glow; each ban is seen in a bad line');
+}
 // weak fits (r10 Ostra: three news article cards on a shop's pieces) and kit sections (r10: 3 of 10 builders started from
 // one): a pattern whose name gives it a subject only on a row about it, a family bound to one content keeps its forms, an
 // annotated plate is a picture, and a kit section of any of a row's forms wins
