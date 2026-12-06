@@ -26,7 +26,7 @@
   "needsSetting": "a frame that reads as one kind of place (a snowy fjord from the air, a snowy ridge in a window): dealt only when --setting names all its terrain, and a land frame only with --own-land and its named place",
   "files": "local WebP files, smallest first: [{ w: real width, file: path under assets/photos }]. fetch copies them (no download): 1200 always, some also 1600, 1800, 2144 or 2400. A file over the cap (hero 400 KB, other 250 KB) is left out of the srcset. The hero's 2x at 1440 (2880) is not in the library",
   "lqip": "a 24 px WebP data URI of the picture: fetch --lqip puts it behind the <img> so a slow connection shows its colours, never an empty frame",
-  "craft": "the craft it shows (smith, weaving, printing, wood, instrument, bookbinding): another business's work unless the brief names that craft. A craft in --trade (blacksmith, loom, letterpress, bindery) deals only that craft; no craft named deals none of them (a smithy is never a weaver's bench, a bookshop never shows a bookbinder's hands)",
+  "craft": "the craft it shows (smith, weaving, printing, wood, instrument, bookbinding, sewing, leather; for a clinic dental or massage): another business's work unless the brief names that craft. A craft in --trade (blacksmith, loom, letterpress, bindery) deals only that craft; no craft named deals none of them (a smithy is never a weaver's bench, a bookshop never shows a bookbinder's hands). A clinic frame carries its speciality (dental, massage): a dentist's brief gets only dental frames, a physiotherapist's only massage hands, a plain clinic both; massage hands also go to wellness",
   "licenceTag": "the Commons licence tag as the file page prints it (PD-author-FlickrPDM): the licence is the Public Domain Mark 1.0, licenceUrl its page; no permission is needed, the photographer is still named",
   "why": "weak entries: why it is never dealt (kept with its credit for the record; no file is copied)",
   "mood": "one line: the feeling of the frame, for choosing between two of one subject; never copy",
@@ -17089,7 +17089,8 @@
      "file": "img/m86098294-1800.webp"
     }
    ],
-   "lqip": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAAAwBACdASoYABAAPu1iqU2ppaQiMAgBMB2JZACdABdkH3oBVQfLTsghtAAA/tOdn2+cFtIZXSFeyBB2DTb7xWOWNrcmIWqD975nKeOsI8X+F+xMIwQbM94IUK5Z2hSnX3uA/om+5eMDEsVk7Rybxmnf4zsenj44IJwqqGmTe0Db/IDsvzgHK6OnfNrbVSaVdVZkMOl7NNEkAAAA"
+   "lqip": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAAAwBACdASoYABAAPu1iqU2ppaQiMAgBMB2JZACdABdkH3oBVQfLTsghtAAA/tOdn2+cFtIZXSFeyBB2DTb7xWOWNrcmIWqD975nKeOsI8X+F+xMIwQbM94IUK5Z2hSnX3uA/om+5eMDEsVk7Rybxmnf4zsenj44IJwqqGmTe0Db/IDsvzgHK6OnfNrbVSaVdVZkMOl7NNEkAAAA",
+   "craft": "massage"
   },
   {
    "id": "m61737233",
@@ -20123,6 +20124,251 @@
     }
    ],
    "lqip": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAAAQBACdASoYABAAPu1iqU2ppaQiMAgBMB2JZAAAXwVneLmfm3CmfVGiQAD+7Jn8guoE7rmHw4uqdnkp7a2shDZVjCJL7mODHMMU6Rc/avOIdG0c4E8ZPZDsokfa4/hUHRAnkQwHkbNUfj2dnK3Ei6EXVk1gGk4CCd3PhIbXi/qKlKRaiXKB/hM70ETHN1SM4y/6yxro/2pbC+PCMY6UWXYCihL6+QkAAAA="
+  },
+  {
+   "id": "m62051209",
+   "source": "commons",
+   "alt": "Dental chair and lamp in a bright white treatment room",
+   "subject": "room",
+   "motif": "dental chair",
+   "trades": [
+    "clinic"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "light",
+   "colours": [
+    "off-white",
+    "light grey",
+    "grey",
+    "white"
+   ],
+   "calm": "none",
+   "quality": 8,
+   "by": "Daniel Frank",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Dentist_(Unsplash).jpg",
+   "width": 3888,
+   "height": 2592,
+   "set": "stock-2026-12-dental",
+   "lead": true,
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m62051209-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m62051209-1800.webp"
+    },
+    {
+     "w": 2400,
+     "file": "img/m62051209-2400.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAABQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZwC/OCHc819R7g+z2oZBplPYAP7nFCHoZromGiuZYCzNqy2VrnjZzmui+Q1wMz+t+5HeJn7Gt6qhoDeMHJxngulFvhiLNjS/0bOEFTSz285tgSfmfEpW1YmBGGse4ifGDckP4AA=",
+   "craft": "dental"
+  },
+  {
+   "id": "m62130887",
+   "source": "commons",
+   "alt": "Dental instruments on a white tray beside a window",
+   "subject": "detail",
+   "motif": "instrument tray by the window",
+   "trades": [
+    "clinic"
+   ],
+   "orientation": "portrait",
+   "ratio": 0.75,
+   "tone": "mid",
+   "colours": [
+    "dark brown",
+    "moss green",
+    "light grey",
+    "grey"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Jon Tyson",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Dentist_tools_and_window_(Unsplash).jpg",
+   "width": 3024,
+   "height": 4032,
+   "set": "stock-2026-12-dental",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m62130887-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m62130887-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAAAwBQCdASoSABgAPu1qrlCppaQiqAqpMB2JZQCdAAzqjS156sLCUCI4Xg70aX59pYIIAADN/MACZrWBCSEnC55pQuuQhWGEP17Rae+0ldMIsvMEB0az3stFjbvn10WJYnbsYyaw5wf0axDJaiVdnWCET/E0OQMGIrDsb9hC4/oF7BDAflc8v5oDQiLN9B8xuZhRt+dUHSJvphogAAA=",
+   "craft": "dental"
+  },
+  {
+   "id": "m62359936",
+   "source": "commons",
+   "alt": "Hands pointing a probe at a model of teeth with an implant",
+   "subject": "hands",
+   "motif": "implant model",
+   "trades": [
+    "clinic"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "light",
+   "colours": [
+    "tan",
+    "white",
+    "off-white"
+   ],
+   "calm": "top",
+   "quality": 7,
+   "by": "Peter Kasprzyk",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Dental_implants_(Unsplash).jpg",
+   "width": 3750,
+   "height": 2499,
+   "set": "stock-2026-12-dental",
+   "people": "hands",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m62359936-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m62359936-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADwAwCdASoYABAAPu1iqU2ppaQiMAgBMB2JQBadBDz9/vP93dkFI9RIAP7tQpYxL1iG5K3lQQbDFkugJ4e1CncgLa6/vuXwe9Uqe84QsRa+Mlxy9PD+bygy8CIAjgrCkdQNLU2vSwAAAA==",
+   "craft": "dental"
+  },
+  {
+   "id": "m90162760",
+   "source": "commons",
+   "alt": "Dental instruments laid out on a blue cloth",
+   "subject": "detail",
+   "motif": "instruments on cloth",
+   "trades": [
+    "clinic"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "grey",
+    "charcoal",
+    "moss green",
+    "slate blue"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Navy Medicine from Washington, DC, USA",
+   "licence": "Public Domain Mark 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:200501-N-LW757-4054_(49891138472).jpg",
+   "width": 3244,
+   "height": 2159,
+   "set": "stock-2026-12-dental",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m90162760-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m90162760-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAQBACdASoYABAAPu1kqk4ppaQiMAgBMB2JZQDG9q/w2TVOnO0xVvoxAAD+IZQ7wmJac6YEmUgSyOneE97jmQdHVNP+C2SjMsk+Wv5hOF0sPmzAxQz7NS6gwccw8f6RDTfNHG+KKUHQwcRXIcpaiIEoCxTY0mclRAAAAA==",
+   "craft": "dental"
+  },
+  {
+   "id": "m26442826",
+   "source": "commons",
+   "alt": "Row of dental picks in a steel tray on a blue cloth",
+   "subject": "detail",
+   "motif": "picks in the tray",
+   "trades": [
+    "clinic"
+   ],
+   "orientation": "portrait",
+   "ratio": 0.67,
+   "tone": "mid",
+   "colours": [
+    "moss green",
+    "charcoal",
+    "grey",
+    "sky blue"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "U.S. Air Force photo by Senior Airman Anthony Sanchelli",
+   "licence": "Public Domain Mark 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Dental_picks.JPG",
+   "width": 2832,
+   "height": 4256,
+   "set": "stock-2026-12-dental",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m26442826-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m26442826-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAADwAwCdASoQABgAPu1iqU2ppaOiMAgBMB2JagCdACIIlv/SjX/cgx0AAP5zRtzd7DLSqQ/OPW6kB4T8HU4hkdrq/UvL+W1uZKIWVfEY82LJWIt14I1OqI7ncMA1YpqQEbJYKZMyiR5q2g1OX7UgBseiQXEd596L7tOHAosoOd2YeyyxYSPDrm8bp62nI58rBhoBozGPJiQ0XMHY5evO4cURNNAAAA==",
+   "craft": "dental"
+  },
+  {
+   "id": "m26503459",
+   "source": "commons",
+   "alt": "Dental instruments in a steel cassette on a blue cloth",
+   "subject": "detail",
+   "motif": "instrument cassette",
+   "trades": [
+    "clinic"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "dark brown",
+    "brown",
+    "olive",
+    "grey"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Sgt. Marcy Sanchez",
+   "licence": "Public Domain Mark 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Tools_used_in_dentistry_lay_on_a_table_for_use_during_an_exam_in_the_dental_clinic_on_Marine_Corps_Recruit_Depot_Parris_Island,_S.C.,_Jan._24,_2013_130124-M-EK666-002.jpg",
+   "width": 5616,
+   "height": 3744,
+   "set": "stock-2026-12-dental",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m26503459-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m26503459-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAADQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JbACdMoMYLJBz/4DvhIWoBLPtp0A3wAD+gpARqao54BxWifUOmklV+cHCE0wS2Ya5IpjPEOH3dqpjYo5PKXkCpMxf8H+6s+bk8Rt8XZzphqOQYegHXR2D+ji0kCEqA6KZWxviJA7rqgTJoCtqnfbMCPPqBdodZRIve9UlgnqiOhR/3Zpm6RTMAAA=",
+   "craft": "dental"
   }
  ]
 }

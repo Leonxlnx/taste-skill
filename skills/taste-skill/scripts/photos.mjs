@@ -195,10 +195,14 @@ const SLOTTED = new Set(['cafe', 'hotel', 'bike', 'food', 'shop', 'farm', 'wine'
 // the craft a workshop brief names: a smith's page is only ever dealt a smithy, a weaver's a loom
 const CRAFTS = [['smith', /\bblacksmith|\bsmith(?:y|ing|s)?\b|forge|farrier|metal ?work|iron ?work/i], ['weaving', /weav|\bloom\b|textile|tapestry|yarn/i], ['printing', /letterpress|printing press|printer|type ?setting|typograph/i],
   ['wood', /wood|joiner|carpent|cabinet|timber/i], ['instrument', /luthier|violin|guitar maker|lutherie/i], ['bookbinding', /bookbind|bindery|binderies/i],
-  ['sewing', /\bsew|seamstress|dressmak|alteration|embroider|quilt|haberdash/i], ['leather', /leather|saddler|tanner/i]];
+  ['sewing', /\bsew|seamstress|dressmak|alteration|embroider|quilt|haberdash/i], ['leather', /leather|saddler|tanner/i],
+  // a clinic's speciality: a dentist is never dealt massage hands, a physiotherapist never a dental tray; a plain clinic gets both
+  ['dental', /dent(?:ist|al)|orthodont|teeth|tooth/i], ['massage', /physio|massage|osteopath|chiropract|therap|shiatsu/i]];
 const craftOf = (word) => CRAFTS.filter(([, re]) => re.test(String(word))).map(([c]) => c);
 // a frame tagged with a craft is another business's work unless the brief names that craft: a bookbinder's hands go to a bindery only, a smith's to a smithy only
-const craftFits = (p, trade, names) => trade === 'workshop' ? names.includes(p.craft) : (!p.craft || names.includes(p.craft));
+const craftFits = (p, trade, names) => trade === 'workshop' ? names.includes(p.craft)
+  : trade === 'clinic' ? (!names.length || !p.craft || names.includes(p.craft))
+  : (!p.craft || names.includes(p.craft) || (trade === 'wellness' && p.craft === 'massage'));
 // a library frame shows a detail or a process, never a lead, a place, a street, a room or a whole product (references/photos.md, --detail-only)
 // (desk: a pencil on a notebook, a binding, card and paper close up; breakfast: bread and butter, a jug and a bowl, a hotel's only)
 const DETAIL_SUBJECTS = new Set(['hands', 'detail', 'part', 'load', 'oven', 'dough', 'roast', 'bar', 'plant', 'texture', 'food', 'desk', 'breakfast', 'port']);
