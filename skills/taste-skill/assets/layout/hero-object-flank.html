@@ -1,0 +1,97 @@
+<!doctype html>
+<!-- layout v4 demo: hero-object-flank (heroes-b.json "object-flank"). type: product. fonts: archivo. object: the product render's three-quarter still (assets/objects/product-render, desk-lamp, ember orange). -->
+<html lang="en" data-type="product" data-radius="soft" data-buttons="pill">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="site-kind" content="other">
+<title>Pivot desk lamp, oak and steel | Werkstoff Leuchten</title>
+<meta name="description" content="The Pivot desk lamp: an oak base, a sprung steel arm and a shade in four colours. €240, made in Leipzig, every part sold as a spare.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../ui/cards.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="layout.css">
+<link rel="stylesheet" href="heroes-b.css">
+<style>
+:root {
+  --p-bg: #ffffff; --p-surface: #ebebeb; --p-ink: #1c1d1f; --p-muted: #4c4c4c;
+  --p-accent: #d1490a; --p-accent-ink: #000000; --p-action: #1c1d1f; --p-action-ink: #ffffff;
+  --p-inv-bg: #1c1d1f; --p-inv-surface: #292a2c; --p-inv-ink: #ffffff; --p-inv-muted: #bfbfbf;
+  --p-inv-accent: #d1490a; --p-inv-accent-ink: #000000; --p-inv-action: #ffffff; --p-inv-action-ink: #1c1d1f;
+  --font-display: "Archivo", system-ui, sans-serif; --font-text: "Archivo", system-ui, sans-serif;
+  --display-weight: 400; --display-tracking: -0.02em; --display-tracking-xl: -0.02em; --display-stretch: 110%; --ly-scale: 0.9;
+}
+.rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); }
+.parts { position: relative; overflow: hidden; border-radius: var(--r-lg); height: 100%; min-height: 380px; }
+.parts img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 1023px) { .parts { margin-top: var(--s-7); } }
+</style>
+</head>
+<body>
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="nav__logo" href="#top">Werkstoff</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#made">Desk</a></div>
+      <div class="nav__item"><a class="nav__link" href="#made">Floor</a></div>
+      <div class="nav__item"><a class="nav__link" href="#made">Wall</a></div>
+      <div class="nav__item"><a class="nav__link" href="#made">Spare parts</a></div>
+      <div class="nav__item"><a class="nav__link" href="#made">Workshop</a></div>
+    </nav>
+    <div class="nav__actions"><a class="nav__link" href="#made">Bag (0)</a></div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--object-flank" data-enter="fade" aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hb-flank">
+        <div class="hb-flank__obj" data-enter-media>
+          <img src="img/render-desk-lamp-orange.webp" srcset="img/render-desk-lamp-orange-733.webp 733w, img/render-desk-lamp-orange.webp 1466w" sizes="(max-width: 639px) 100vw, 62vw" width="1466" height="1259" alt="The Pivot desk lamp in ember orange, on its oak base, its arm raised and the shade turned down" fetchpriority="high" decoding="async" data-source="illustration" data-subject="desk lamp">
+        </div>
+        <div class="hb-flank__name" data-enter-copy>
+          <h1 id="hero-h">Pivot <span class="muted">desk lamp</span></h1>
+        </div>
+        <div class="hb-flank__buy">
+          <div class="hb-flank__price">€240<small>Oak and steel</small></div>
+          <a class="btn btn--primary" href="#made">Add to bag</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="made" aria-labelledby="made-h">
+    <div class="wrap grid">
+      <div class="span-5">
+        <div class="section-head"><h2 id="made-h">Made to be taken apart. <span class="muted">Every part is sold on its own.</span></h2></div>
+        <ul class="rows">
+          <li><span class="rows__name">Base<small>Solid oak, turned in Leipzig</small></span><span class="rows__value">€38</span></li>
+          <li><span class="rows__name">Arm<small>Sprung steel, two joints</small></span><span class="rows__value">€74</span></li>
+          <li><span class="rows__name">Shade<small>Ember, soft black or sage</small></span><span class="rows__value">€46</span></li>
+          <li><span class="rows__name">Bulb<small>E27, 2,700 K, dimmable</small></span><span class="rows__value">€9</span></li>
+        </ul>
+      </div>
+      <div class="span-6 start-7">
+        <div class="parts"><img src="img/photo-m61681452-1200.webp" alt="A hand plane resting on a board among curled shavings at the workshop bench" loading="lazy" data-source="library-057" data-subject="workshop"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer" aria-label="Footer"><div class="wrap">
+  <div class="closing__links">
+    <div class="grid">
+      <div class="span-6 stack-5"><a class="nav__logo" href="#top">Werkstoff</a></div>
+      <div class="span-3 start-7 footer__col"><h4>Lamps</h4><ul><li><a href="#made">Desk</a></li><li><a href="#made">Floor</a></li><li><a href="#made">Spare parts</a></li></ul></div>
+      <div class="span-3 footer__col"><h4>Workshop</h4><ul><li>Karl-Heine-Strasse 88, Leipzig</li><li><a href="#made">Repairs</a></li></ul></div>
+    </div>
+    <div class="footer__legal"><span>&copy; 2026 Werkstoff Leuchten</span><details class="credits"><summary>Photograph: via Wikimedia Commons (CC0)</summary><p>The workshop bench: a library frame, CC0, via Wikimedia Commons.</p></details></div>
+  </div>
+</div></footer>
+<script type="module" src="../system.js"></script>
+<script type="module" src="../motion/motion.js"></script>
+<script type="module" src="layout.js"></script>
+</body>
+</html>

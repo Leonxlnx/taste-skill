@@ -299,6 +299,21 @@
    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
    "page": "https://commons.wikimedia.org/wiki/File:Rivne,_Ukraine_(Unsplash).jpg",
    "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-m61681452-1200.webp",
+   "files": [
+    "photo-m61681452-300.webp",
+    "photo-m61681452-600.webp",
+    "photo-m61681452-1200.webp"
+   ],
+   "id": "m61681452",
+   "alt": "Hand plane resting on a board among curled wood shavings",
+   "by": "fireskystudios.com",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Shaving_wood_(Unsplash).jpg",
+   "source": "Wikimedia Commons"
   }
  ]
 }
