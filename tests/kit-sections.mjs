@@ -182,6 +182,17 @@ ${parts.map((x) => x.section).join('\n')}</main><footer class="footer"><div clas
   if (r.timedOut || ![0, 1].includes(r.status)) throw new Error(name + ': ' + (r.error || r.stderr));
   return JSON.parse(r.stdout.slice(r.stdout.indexOf('{'))).widths.flatMap((w) => w.findings);
 }
+// ---------------------------------------------------------------- a heading with inline icon tiles is no zigzag
+// r11 Tempo: sec-statement-inline-icon-tiles-over-app-window's heading (icon tiles set in its lines, taller than the
+// words) FAILed stagger as "a headline broken across columns"; a heading whose lines really start apart still FAILs
+if (!ONLY || ONLY === 'tiles') {
+  const tile = '<span style="display:inline-flex;align-items:center;justify-content:center;width:84px;height:84px;vertical-align:middle;margin-inline:12px;border-radius:16px;background:#e7e5df"><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path d="M4 4h16v16H4z" fill="#333"/></svg></span>';
+  const head = (id, h2) => `<section class="section" id="${id}"><div class="wrap"><h2 style="font-size:64px;line-height:1.1;max-width:900px">${h2}</h2><p>Edit the ranges and the page follows.</p></div></section>`;
+  const f = await check('tiles', head('t1', `Edit ${tile} the ranges, then ${tile} scroll the preview`) + head('t2', '<span style="display:block">Edit the ranges</span><span style="display:block;margin-left:360px">then scroll</span><span style="display:block">the preview</span>'));
+  assert.deepEqual(at(f, 'stagger', 't1').map((x) => x.msg), [], 'a heading with inline icon tiles read as a zigzag: ' + show(at(f, 'stagger', 't1')));
+  assert.ok(f.some((x) => x.check === 'stagger' && x.sev === 'FAIL' && /t2|then scroll/.test((x.sel || '') + (x.text || '') + x.msg)), 'a heading broken across columns passed: ' + show(f.filter((x) => x.check === 'stagger')));
+  ok('stagger: a heading with icon tiles set in its lines passes; one whose lines start apart still FAILs');
+}
 if (!ONLY || ONLY === 'wide') {
   const CLOSE = 'sec-close-cta-wordmark-rises-under-action';
   const pad = (f) => f.filter((x) => x.check === 'cramped' && x.sev === 'FAIL' && /padded bottom/.test(x.msg) && /Have a building in mind/.test(x.sel || ''));

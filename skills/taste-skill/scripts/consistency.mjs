@@ -5405,8 +5405,11 @@ function lib(itemContext) {
       if (!el.matches('h1, h2, h3') || !first(seen.hlines, el, r) || inDrawn(el) || inFixed(el)) continue;
       // a picture set in the line (the editorial hero's pills, .ly-pic) is part of the line it starts
       const pics = [...el.querySelectorAll('img, picture, svg, video, .ly-pic')].filter((m) => !(m.parentElement && m.parentElement.closest('svg, picture, .ly-pic'))).map((m) => m.getBoundingClientRect()).filter((q) => q.width >= 4 && q.height >= 4);
-      const rs = [...deepLines(el, true), ...pics].sort((a, b) => a.top - b.top), ls = [];
+      const rs = deepLines(el, true).sort((a, b) => a.top - b.top), ls = [];
       for (const q of rs) { const L = ls.find((x) => Math.abs(x.top - q.top) < 0.5 * Math.min(x.height, q.height)); if (L) { L.left = Math.min(L.left, q.left); L.right = Math.max(L.right, q.right); } else ls.push({ left: q.left, right: q.right, top: q.top, height: q.height, width: 0 }); }
+      // a picture or an icon tile set in a line (taller than the words, so its top sits above theirs) joins the line its
+      // middle falls in, never a line of its own (r11 Tempo: an inline icon tile read as a line starting mid-heading)
+      for (const q of pics.sort((a, b) => a.top - b.top)) { const mid = q.top + q.height / 2; const L = ls.find((x) => mid >= x.top - 0.25 * x.height && mid <= x.top + 1.25 * x.height) || ls.find((x) => Math.abs(x.top - q.top) < 0.5 * Math.min(x.height, q.height)); if (L) { L.left = Math.min(L.left, q.left); L.right = Math.max(L.right, q.right); } else ls.push({ left: q.left, right: q.right, top: q.top, height: q.height, width: 0 }); }
       if (ls.length < 2) continue;
       for (const L of ls) L.width = L.right - L.left;
       const sp = (k) => Math.max(...ls.map(k)) - Math.min(...ls.map(k));
