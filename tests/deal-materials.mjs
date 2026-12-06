@@ -96,9 +96,32 @@ assert.equal(withMaterial('--count', '3').picks.length, 2);
 assert.equal(withMaterial('--count', '1', '--sections', '9').picks.length, 1);
 assert(withMaterial('--contexts', '4').picks.every(p => !p.webgl));
 assert.deepEqual(JSON.parse(cli('scripts/effects.mjs', 'pick', '--page', 'product', '--tech-subject', '--palette', 'light', '--slots', 'hero', '--json')).picks, []);
-for (const kind of ['tech', 'product']) {
-  const distribution = cli('assets/layout/deal.mjs', '--type', 'product', '--kind', kind, '--has', 'object', '--stats', '40');
-  assert.match(distribution, /heroes: split 100%/);
+// the even deal (deal-1 item 1): "models aren't random", so whatever the deal leaves to taste comes out as the favourite.
+// In a new folder (no history, as every test page is built) each hero that fits the page takes a near-even share: no
+// hero is forced (a product without a photograph once always got the split, a place's form was split 62% of the
+// time, the centred hero had +2 on software and a 60% "across" group split decided before the draw)
+{
+  const shares = (out, what) => {
+    const line = out.split('\n').find(l => l.startsWith(what + ', a new folder each'))?.replace(/^[^:]*: /, '');
+    assert.ok(line, 'deal.mjs --stats prints no "' + what + ', a new folder each" line:\n' + out);
+    return Object.fromEntries(line.split(', ').map(x => { const m = /^(\S+) (\d+)%$/.exec(x); return [m[1], Number(m[2])]; }));
+  };
+  const even = (label, got, ids) => {
+    assert.deepEqual(Object.keys(got).sort(), [...ids].sort(), label + ': dealt ' + JSON.stringify(got));
+    for (const id of ids) assert.ok(Math.abs(got[id] - 100 / ids.length) <= 12, label + ': ' + id + ' took ' + got[id] + '% where ' + Math.round(100 / ids.length) + '% is even: ' + JSON.stringify(got));
+  };
+  const stats = (...flags) => cli('assets/layout/deal.mjs', ...flags, '--stats', '800');
+  for (const kind of ['tech', 'product']) even(kind + ' with a cut-out', shares(stats('--type', 'product', '--kind', kind, '--has', 'object'), 'heroes'), ['split', 'product']);
+  for (const temper of ['quiet', 'lively']) {
+    even('software with its UI (' + temper + ')', shares(stats('--type', 'software', '--kind', 'software', '--has', 'ui', '--temper', temper), 'heroes'), ['split', 'collage', 'centred']);
+    even('a service with photographs and a film (' + temper + ')', shares(stats('--type', 'service', '--kind', 'service', '--has', 'photo,film', '--temper', temper), 'heroes'), ['split', 'photo', 'film']);
+    even('a lively game with its setting (' + temper + ')', shares(stats('--type', 'software', '--kind', 'gaming', '--has', 'setting', '--illustrate', '--temper', temper), 'heroes'), ['split', 'photo']);
+    even('the place forms (' + temper + ')', shares(stats('--type', 'place', '--kind', 'place', '--has', 'photo', '--temper', temper), 'place forms'), ['band', 'bleed', 'split', 'name', 'foot']);
+  }
+  // in one folder in a row each deal stays away from the last 6: three heroes take turns
+  const row = stats('--type', 'software', '--kind', 'software', '--has', 'ui').match(/^heroes, in a row \(away from the last 6\): (.*)$/m)[1];
+  assert.match(row, /^\w+ 33%, \w+ 33%, \w+ 33%$/, 'in a row: ' + row);
+  console.log('ok - the even deal: every fitting hero and place form takes a near-even share in a new folder, and takes turns in a row');
 }
 // Ask through the normal planner. Product windows and photograph heroes own their first screen.
 const planned = (kind,...args) => {

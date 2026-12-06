@@ -75,7 +75,7 @@ Deal the hero from the page kind and the available material:
 node <skill>/assets/layout/deal.mjs --type software|product|place|service [--kind gaming|tech] --has photo,ui,film,object,setting --history .taste-skill/layout-history.json
 ```
 
-Use the page type from the PLAN. Gaming uses software with `--kind gaming`, hardware uses product with `--kind tech`. Pass assets the client actually supplied. A film hero needs a film. Without a product photo, art or film, hardware gets a split for its built view. An edge-to-edge product stage needs the product photograph or a drawing that shows it. Without game art, fill the dealt hero with the built world. For a place, use the dealt form below.
+Use the page type from the PLAN. Gaming uses software with `--kind gaming`, hardware uses product with `--kind tech`. Pass assets the client actually supplied. The deal is even: every hero the page type takes and the material meets is dealt at one weight, away from the last six deals, because a choice left to the builder comes out as its favourite every time. A film hero needs a film. A product with only a built view gets the split; with a cut-out or render (`--has object`), a photograph or art, the product stage too. Without game art, fill the dealt hero with the built world. For a place, use the dealt form below (the five forms are dealt evenly).
 
 It prints the hero (its demo, numbers, and the moment, ground and effect ids that fit the kind; on
 other only the hero itself counts). Copy only its `<section class="hero …">` from

@@ -1,10 +1,15 @@
 #!/usr/bin/env node
 /*
-  taste-skill layout deal - deals the hero (heroes.json) for a page at random, weighted by the business
-  type, away from the last pages' deals (references/layout-v4.md). It deals the hero only: the type
-  pairing comes from start.mjs (VI-02), and its :root lines stay as start.mjs prints them. A place
-  with a photograph gets hero-place, in one of five forms dealt here (band, bleed, split, name, foot: layout.css 0b),
-  away from the last two places' forms; --form <id> prints that one. No photograph: the statement hero.
+  taste-skill layout deal - deals the hero (heroes.json) for a page at random, away from the last pages' deals
+  (references/layout-v4.md). "Models aren't random": whatever is left to the builder comes out as its favourite, so
+  the deal is even. Every hero that fits is in the pool at the same weight: its type weight above 0 (a yes or no,
+  never a preference), its needs met by --has and nothing it avoids in --has; the last 6 heroes dealt (this folder's
+  --history and the shared recent file, recent.mjs) sit out while others are left. Only material narrows the pool:
+  three separate subjects for the triptych (--subjects 3), a wide view (--view wide) is the centred hero's, and a
+  place takes hero-place in one of five forms dealt here at even weight (band, bleed, split, name, foot: layout.css
+  0b), away from the last two places' forms (--form <id> prints that one); a place with no photograph, the statement
+  hero. It deals the hero only: the type pairing comes from start.mjs (VI-02), and its :root lines stay as start.mjs
+  prints them.
 
     node <skill>/assets/layout/deal.mjs --type software|product|place|service
          [--kind tech]                         hardware or a tech device (page type product, kind tech): the grounds, moments
@@ -17,7 +22,9 @@
          [--has photo,ui,film,object,setting,ground,logo,art]   material supplied by the brief (art: the client's own artwork in hand)
          [--action booking|order|trial|visit|contact|link]     add --booking stay|table|class for a dated place reservation
          [--hero <id>]                         print that one instead of dealing it
-         [--history .taste-skill/layout-history.json] [--json] [--stats 1000]
+         [--history .taste-skill/layout-history.json] [--json]
+         [--stats 1000]                        the shares over that many pages: each in a new folder (no history,
+                                               as every test page is) and in a row in one folder (away from the last 6)
 
   Prints the hero: its demo page, its numbers, and the moment and ground ids that fit the type.
   Start.mjs chooses an effect with the full page plan. word and editorial need a face with a wght or wdth
@@ -53,7 +60,7 @@ const histFile = opt('history');
 let hist = { heroes: [] };
 if (histFile) try { hist = { heroes: [], ...JSON.parse(fs.readFileSync(histFile, 'utf8')) }; } catch { /* a new history */ }
 
-// weighted draw, away from the recent ones while others are left
+// an even draw, away from the recent ones while others are left (the least recent of them when none is)
 function draw(list, weight, recent) {
   const eligible = list.filter(x => weight(x) > 0);
   const fresh = eligible.filter(x => !recent.includes(x.id));
@@ -75,66 +82,72 @@ const ids = list => (list || []).filter(fits).filter(x => !x.dark).map(x => x.id
 const darkIds = list => (list || []).filter(fits).filter(x => x.dark).map(x => x.id);
 
 const wideView = opt('view') === 'wide' && has.has('ui') && !gaming && (type === 'software' || opt('kind') === 'tech');
+// a lively or loud game whose photo hero is dealt draws its world edge to edge (the world variant); it is one hero of
+// the game's pool, never forced
 const worldView = gaming && ['lively','loud'].includes(opt('temper')) && (has.has('art') || opt('illustrate'));
-const productPage = type === 'product' || ['tech', 'product'].includes(opt('kind'));
+// The heroes that fit this page, all at one weight. A type weight in heroes.json says only whether the hero suits the
+// type (above 0) or not; none is preferred. Nothing else forces a hero: a product without a photograph deals every
+// hero its material meets (a built view beside the words, a cut-out or drawing on the product stage), a game deals
+// its world among the others, and no group of heroes is preferred. A place with a photograph takes the place hero (its
+// five forms are its variety), without one the statement hero.
+function fitting() {
+  if (type === 'place') return [heroes.find(h => h.id === (has.has('photo') ? 'place' : 'statement'))];
+  return heroes.filter(h => h.id !== 'place' && (h.types[weightKey] || 0) > 0 && needsMet(h) && (h.id !== 'triptych' || separateSubjects));
+}
+const even = () => 1;
 function dealOnce(recentHeroes, projectHeroes = []) {
   let hero = opt('hero') && opt('hero') !== true ? heroes.find(h => h.id === opt('hero')) : null;
   // a hero asked for by name is that hero or an error, never a dealt one in its place
   if (!hero && opt('hero') && opt('hero') !== true) { console.error(`deal: unknown --hero ${opt('hero')} (one of ${heroes.map(h => h.id).join(', ')})`); process.exit(2); }
+  // a wide working view the brief asks for (--view wide) is the centred hero's
   if (!hero && wideView) hero = heroes.find(h => h.id === 'centred');
-  if (!hero && worldView) hero = heroes.find(h => h.id === 'photo');
-  // a place: the place hero in one of its five forms (dealt below); with no photograph, the statement hero on the page ground
-  if (!hero && type === 'place') hero = heroes.find(h => h.id === (has.has('photo') ? 'place' : 'statement'));
-  if (!hero && !productPage && has.has('object') && !has.has('photo') && !has.has('film')) hero = heroes.find(h => h.id === 'product');
-  // A product with no photograph or art uses the split for its built view.
-  if (!hero && productPage && !has.has('photo') && !has.has('art') && !has.has('film')) hero = heroes.find(h => h.id === 'split');
-  if (!hero && gaming && has.has('setting') && !has.has('ui') && !has.has('film')) hero = heroes.find(h => h.id === 'photo');
   if (!hero) {
-    const ok = heroes.filter(h => h.id !== 'place' && (h.id !== 'triptych' || separateSubjects) && (h.id !== 'product' || !productPage || has.has('photo') || has.has('art')) && (h.types[weightKey] || 0) > 0 && needsMet(h));
+    const ok = fitting();
     if (!ok.length) { console.error(`deal: no hero for ${gaming ? 'a game' : type} with ${[...has].join(', ')}`); process.exit(1); }
+    // the shared recent ones (recent.mjs) sit out first, then this folder's: the folder's history never takes the last
+    // hero the shared file leaves fresh
     const fresh = ok.filter(h => !recentHeroes.includes(h.id));
-    const weight = h => h.types[weightKey] + (h.id === 'centred' && !separateSubjects && type === 'software' ? 2 : 0);
-    let pool = fresh.length ? fresh : ok;
-    if (fresh.length && !['lively', 'loud'].includes(opt('temper'))) {
-      const across = Math.random() < .6;
-      const group = pool.filter(h => !['split', 'triptych', 'collage'].includes(h.id) === across);
-      if (group.length) pool = group;
-    }
-    hero = draw(pool, weight, fresh.length ? projectHeroes : recentHeroes);
+    hero = draw(fresh.length ? fresh : ok, even, fresh.length ? projectHeroes : recentHeroes);
   }
   return hero;
 }
+// the place forms (layout.css 0b), all at one weight: band, the old place hero, is one of five like the others
+const PLACE_FORMS = [
+  { id: 'foot', how: 'the photograph needs a calm lower left for the heading, one line and action. Fall back to bleed when the crop has none. data-form="foot"' },
+  { id: 'band', how: 'the photograph under the header down to the words; the words end on the fold. data-form="band"' },
+  { id: 'bleed', how: 'the photograph over the whole first screen; the h1, the line and the button on a solid panel of the page ground in its lower left corner (data-corner="end" when the calm side is right). data-form="bleed"' },
+  { id: 'split', how: 'the words on seven columns (title, lead and action together at the top), the photograph on five down to the fold. data-form="split"' },
+  { id: 'name', how: 'band, with the name or the street set large across the .wrap first in .hero__text: <p class="hero__name">Henderson Street</p>. It is the page\'s one type moment (the address|name moment is then this). data-form="name"' },
+];
+const dealForm = recent => draw(PLACE_FORMS, even, recent);
 if (opt('stats')) {
-  const n = parseInt(opt('stats'), 10) || 1000, H = {};
-  const rh = [];
-  for (let i = 0; i < n; i++) { const h = dealOnce(rh.slice(-3)); rh.push(h.id); H[h.id] = (H[h.id] || 0) + 1; }
-  const show = o => Object.entries(o).sort((x, y) => y[1] - x[1]).map(([k, v]) => `${k} ${Math.round(100 * v / n)}%`).join(', ');
-  console.log(`${n} pages of ${gaming ? 'a game' : 'type ' + type} with ${[...has].join(', ')}, each away from the last pages' deals:
-heroes: ${show(H)}`);
+  const n = parseInt(opt('stats'), 10) || 1000;
+  const show = o => Object.entries(o).sort((x, y) => y[1] - x[1] || (x[0] < y[0] ? -1 : 1)).map(([k, v]) => `${k} ${Math.round(100 * v / n)}%`).join(', ');
+  const count = (o, k) => { o[k] = (o[k] || 0) + 1; };
+  // a new folder each time: no history, as every test page of a round is built
+  const F = {}, FF = {};
+  for (let i = 0; i < n; i++) { const h = dealOnce([]); count(F, h.id); if (h.id === 'place') count(FF, dealForm([]).id); }
+  // one folder in a row: each away from the last 6 heroes and the last two place forms
+  const R = {}, RF = {}, rh = [], rf = [];
+  for (let i = 0; i < n; i++) { const h = dealOnce(rh.slice(-6)); rh.push(h.id); count(R, h.id); if (h.id === 'place') { const f = dealForm(rf.slice(-2)); rf.push(f.id); count(RF, f.id); } }
+  console.log(`${n} pages of ${gaming ? 'a game' : 'type ' + type} with ${[...has].join(', ')}:
+heroes, a new folder each (no history): ${show(F)}
+heroes, in a row (away from the last 6): ${show(R)}${Object.keys(FF).length ? `
+place forms, a new folder each: ${show(FF)}
+place forms, in a row (away from the last 2): ${show(RF)}` : ''}`);
   process.exit(0);
 }
-const hero = dealOnce(recentIds('heroes'), hist.heroes.slice(-3));
+const hero = dealOnce(recentIds('heroes'), hist.heroes.slice(-6));
 if (hero && !opt('hero')) recordIds({heroes: hero.id});
 const variant = hero?.id === 'centred' && (wideView || (!separateSubjects && type === 'software' && has.has('ui'))) ? 'wide' : hero?.id === 'photo' && worldView ? 'world' : null;
 if (!hero) { console.error('deal: unknown --hero id'); process.exit(2); }
 
-// a place's hero has five forms (layout.css 0b), dealt away from the last two: two cafes in a row never share one.
+// a place's hero has five forms (layout.css 0b), dealt evenly away from the last two: two cafes in a row never share one.
 // A place with no photograph keeps the statement hero (sections.md section 2), so no form is dealt.
-// band is the old place hero the rework moves away from: it stays in the deck at the lowest weight
-const PLACE_FORMS = [
-  { id: 'foot', w: 3, how: 'the photograph needs a calm lower left for the heading, one line and action. Fall back to bleed when the crop has none. data-form="foot"' },
-  { id: 'band', w: 1, how: 'the photograph under the header down to the words; the words end on the fold. data-form="band"' },
-  { id: 'bleed', w: 3, how: 'the photograph over the whole first screen; the h1, the line and the button on a solid panel of the page ground in its lower left corner (data-corner="end" when the calm side is right). data-form="bleed"' },
-  { id: 'split', w: 3, how: 'the words on seven columns (title, lead and action together at the top), the photograph on five down to the fold. data-form="split"' },
-  { id: 'name', w: 2, how: 'band, with the name or the street set large across the .wrap first in .hero__text: <p class="hero__name">Henderson Street</p>. It is the page\'s one type moment (the address|name moment is then this). data-form="name"' },
-];
 let placeForm = null;
 if (hero.id === 'place') {
   const forced = opt('form') && opt('form') !== true ? PLACE_FORMS.find(f => f.id === opt('form')) : null;
-  const recent = (hist.placeForms || []).slice(-2);
-  const forms = !['lively','loud'].includes(opt('temper')) && !recent.includes('split') && Math.random() < .62
-    ? PLACE_FORMS.filter(f => f.id === 'split') : PLACE_FORMS;
-  placeForm = forced || draw(forms, f => f.w, recent);
+  placeForm = forced || dealForm((hist.placeForms || []).slice(-2));
 }
 
 const window = !!hero.window && has.has('ui') && tech;

@@ -85,7 +85,7 @@ for (const kind of kindsToRun) {
     const p = load(planFile);
     const printed = result.stdout.slice(result.stdout.indexOf('==== PLAN'));
     assert(printed.startsWith('==== PLAN'));
-    assert.deepEqual(Object.keys(p).sort(), [...keys, ...(p.hero === 'place' ? ['heroForm'] : []), ...((p.temper !== 'quiet' && kind==='gaming') || (kind==='software' && p.hero==='centred' && assets.includes('ui')) ? ['heroVariant'] : [])].sort());
+    assert.deepEqual(Object.keys(p).sort(), [...keys, ...(p.hero === 'place' ? ['heroForm'] : []), ...((p.temper !== 'quiet' && kind==='gaming' && p.hero==='photo') || (kind==='software' && p.hero==='centred' && assets.includes('ui')) ? ['heroVariant'] : [])].sort());
     if (p.hero === 'place') assert.ok(['band','bleed','split','name','foot'].includes(p.heroForm));
     assert.equal(p.version, '2.5.4');
     // the plan names the finished pair of each visual (assets/craft/pairs) and asks for the signature move
@@ -223,7 +223,9 @@ for (const kind of kindsToRun) {
     }
     if (quiet) assert.equal(p.effect, null);
     if (p.hero === 'film') assert(assets.includes('film'));
-    if (['product', 'tech'].includes(kind) && !assets.includes('photo') && !assets.includes('art')) assert.notEqual(p.hero, 'product');
+    // the product stage takes a photograph, the client's art or a cut-out or drawing of the object (deal.mjs deals it evenly
+    // where the material meets it: deal-1 item 1)
+    if (p.hero === 'product') assert(['photo', 'art', 'object'].some(a => assets.includes(a)), kind + '/' + i + ': the product hero with no picture of the product');
     assert.equal(p.heroBook, kind === 'place' && action === 'booking' && !!booking);
     if (p.heroBook) assert.equal(p.close, 'close-form');
     if (action === 'trial' || action === 'visit') {
