@@ -1,0 +1,62 @@
+/*
+  taste-skill heroes-d.css - the index and special-media heroes (heroes-d.json): menu-board, chooser, map-ground,
+  cell-grid, list-hero, badge-on-field, slider-stage, picture-wall, news-front, plain-document, live-demo,
+  index-first, horizontal-reel. Link it after layout.css; the motion some of them have is in heroes-d.js.
+  Each block starts with the hero's own class (<section class="hero hero--<id>">), uses the kit's tokens only
+  (system.css type, spacing, colour, radius) and draws its four widths: 1440x900, 1024x768, 820x1180, 390x844.
+  The section's own padding replaces the quiet heroes' 122px clearance where the archetype starts higher.
+*/
+
+/* ---------------------------------------------------------------- shared */
+/* each hero's headline size: straight lines from 390 to 1440 (heroes-d.json h1.token) */
+:root {
+  --hd-h1-board: clamp(36px, 1.524vw + 30.06px, 52px);     /* 52 / 36: menu-board, the name over the day's rows */
+}
+/* a hero that sets its own top: under the header by --hd-top, the bottom by --hpadb */
+main > section.hero:is(.hero--menu-board, .hero--chooser, .hero--map-ground, .hero--cell-grid, .hero--list-hero,
+  .hero--badge-on-field, .hero--slider-stage, .hero--picture-wall, .hero--news-front, .hero--plain-document,
+  .hero--live-demo, .hero--index-first, .hero--horizontal-reel) {
+  --hd-top: var(--s-7);
+  padding-top: calc(var(--nav) + var(--hd-top));
+}
+/* the headline: each hero sets its own size (the quiet pages' 64px rule in layout.css is :root:not(..) .hero h1,
+   so these rules start :root .hero.hero--<id>) */
+/* figures in a column line up */
+.hd-num { font-variant-numeric: tabular-nums; }
+
+/* ---------------------------------------------------------------- menu-board
+   The day's board: the name (one line), today's date and hours, four to seven priced rows and one button on
+   columns 1-6, a portrait picture of one item or the counter on columns 8-12 as tall as the hero. Under 1024 the
+   board comes first at full width and the picture takes what is left of the screen, full width. */
+main > section.hero.hero--menu-board { height: var(--vh100, 100svh); }
+.hero--menu-board > .wrap { height: 100%; }
+.hero--menu-board .hero-text { height: 100%; align-items: stretch; }
+.hero--menu-board .mb-board { grid-column: 1 / span 6; align-self: center; display: grid; }
+.hero--menu-board .hero__media { grid-column: 8 / span 5; height: 100%; min-height: 0; }
+:root .hero.hero--menu-board h1 { font-size: var(--hd-h1-board); line-height: 1.04; text-wrap: balance; }
+.hero--menu-board .mb-today { margin-top: var(--s-4); max-width: none; font-size: var(--t-body); color: var(--muted); }
+.hero--menu-board .mb-today b { font-weight: 500; color: var(--ink); }
+.mb-rows { list-style: none; margin: var(--s-7) 0 0; padding: 0; display: grid; gap: clamp(12px, .762vw + 9px, 20px); }
+.mb-rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-6); align-items: baseline; }
+.mb-rows .mb-item { font: var(--display-weight) clamp(22px, 1.143vw + 17.5px, 34px)/1.15 var(--font-display); letter-spacing: -0.012em; }
+.mb-rows .mb-price { font-size: clamp(17px, .476vw + 15.1px, 22px); font-weight: 500; font-variant-numeric: tabular-nums; text-align: right; }
+.hero--menu-board .mb-act { margin-top: var(--s-7); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); }
+.hero--menu-board .mb-act > span { font-size: var(--t-body); color: var(--muted); }
+.hero--menu-board .mb-act > span a { color: var(--ink); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
+/* the page's other headings stay a step under this small h1 (heading-scale) */
+main:has(> .hero--menu-board) > :not(.hero) h2 { font-size: min(var(--t-h2), calc(var(--hd-h1-board) * .82)); }
+@media (max-width: 1023px) {
+  main > section.hero.hero--menu-board { display: flex; flex-direction: column; height: auto; min-height: var(--vh100, 100svh); max-height: none; }
+  .hero--menu-board > .wrap { flex: 1 1 auto; height: auto; display: flex; flex-direction: column; }
+  .hero--menu-board .hero-text { flex: 1 1 auto; height: auto; display: flex; flex-direction: column; }
+  .hero--menu-board .mb-board { align-self: stretch; }
+  .hero--menu-board .hero__media { flex: 1 1 0; min-height: 220px; margin-top: var(--s-7); }
+}
+@media (max-width: 639px) {
+  main > section.hero.hero--menu-board { --hd-top: var(--s-5); }
+  .mb-rows { margin-top: var(--s-5); gap: var(--s-3); }
+  .hero--menu-board .mb-act { margin-top: var(--s-6); }
+  .hero--menu-board .mb-act .btn { flex: 1 1 100%; }
+  .hero--menu-board .mb-act > span { font-size: var(--t-small); }
+  .hero--menu-board .hero__media { min-height: 180px; margin-top: var(--s-6); }
+}

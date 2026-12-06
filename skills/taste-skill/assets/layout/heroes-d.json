@@ -1,0 +1,71 @@
+{
+ "about": "Group d of the 7 Dec hero templates: the index and special-media heroes, built from the 6 Dec study of 239 first screens (archetype ids as in the study). Same fields as heroes.json, plus scales (which of quiet, large, display the template takes) and aligns (left, centre, right). Each demo is hero-<id>.html in this folder, styled by heroes-d.css (each h1 size is a --hd-h1-* token there) with any hero motion in heroes-d.js. needs uses the --has words of deal.mjs and start.mjs (photo, ui, film, object, art, ground, route, site, archive); carry names what the copy notes must hold, in start.mjs --carry words (list, figures, words, steps, photos).",
+ "heroes": [
+  {
+   "id": "menu-board",
+   "name": "The day's board beside one picture",
+   "from": "A food or service business that opens on what it sells today: a short priced board and the hours beside one portrait picture of a dish or the counter",
+   "demo": "hero-menu-board.html",
+   "job": "Say what is on sale today and what it costs before anything else: the name in one line, today's date and hours, four to seven items with their prices in tabular figures, one button and the phone number as text, beside a portrait picture of one item or the counter. Real items and real prices only; a board without prices is the wrong hero.",
+   "types": {
+    "place": 3,
+    "service": 2,
+    "product": 1
+   },
+   "needs": [
+    "photo"
+   ],
+   "carry": [
+    "list"
+   ],
+   "h1": {
+    "token": "--hd-h1-board",
+    "size": [
+     52,
+     36
+    ],
+    "leading": 1.04,
+    "lines": [
+     1,
+     2
+    ],
+    "maxChars": 30
+   },
+   "grid": {
+    "board": "columns 1-6, centred against the picture: the h1, the date and hours (16px), 4-7 rows (the item 34px in the display face on the left, the price 22px on the right in tabular figures, 20px between rows, no rule), then one filled button with the phone as a text link beside it",
+    "media": "columns 8-12, a portrait picture as tall as the hero (519 x 716 at 1440x900): one item or the counter",
+    "below": "under 1024 the board comes first at full width and the picture takes the rest of the screen under it, full width (at least 220px, 180 on a phone)"
+   },
+   "at1440": {
+    "hero": "900px tall. Content edges at x 80 and 1360.",
+    "h1": "52px on 1 line. Box 628 × 54px at x 80, y 188.",
+    "lead": "16px. Box 628 wide, 1 line.",
+    "media": "519 × 716px at x 841, y 120."
+   },
+   "at390": {
+    "hero": "844px tall. Content edges at x 24 and 366.",
+    "h1": "36px on 1 line. Box 342 × 37px at x 24, y 80.",
+    "lead": "16px. Box 342 wide, 1 line.",
+    "media": "342 × 253px at x 24, y 567."
+   },
+   "moment": "none: the board rests (a page may swap the day's rows by the clock; nothing animates)",
+   "moments": [],
+   "grounds": [],
+   "effects": [],
+   "mistakes": [
+    "invented dishes or prices, or a board with no prices",
+    "more than seven rows, a note under every row, or rows that wrap",
+    "hairlines or dotted leaders between the rows: the space carries them",
+    "a landscape picture squeezed into the column: the picture is portrait, one item or the counter",
+    "the picture first on a phone: the board leads, the picture takes what is left",
+    "the page's h2s as large as this h1: heroes-d.css keeps them a step under it"
+   ],
+   "scales": [
+    "quiet"
+   ],
+   "aligns": [
+    "left"
+   ]
+  }
+ ]
+}
