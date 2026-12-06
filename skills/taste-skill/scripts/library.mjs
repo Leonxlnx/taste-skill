@@ -16,6 +16,12 @@
       one studied site's analysis (a part of the name is enough)
   node scripts/library.mjs norms [--kind software]
       the measured norms of a kind (also: companies, all); with no kind, the table of every kind
+  node scripts/library.mjs moves [<id>] [--area big-motion] [--level calm|bold|wild] [--kind place] [--q "scroll"]
+      the studied moves (library/studied-moves.json): what a visitor sees, why, the mechanics and how to rebuild it;
+      with an id, the whole move. Areas: big-motion, text-animation, reveal, entrance, interaction, story, layout, card,
+      picture, product-view, type, colour, copy, form
+  node scripts/library.mjs blocks [<id>] [--type section|recipe|scene|moment|part|attribute|own|tool] [--kind] [--q]
+      the kit's small building blocks (library/blocks.json, written by blocks-index.mjs); with an id, the whole block
 */
 import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import fs from 'node:fs';
@@ -351,8 +357,44 @@ function cli(argv) {
     console.log('  section height ' + n.sectionHeightPx.med + 'px (' + n.sectionHeightScreens.med + ' screens), density ' + JSON.stringify(n.density));
     console.log('  sites with each kind of move: ' + Object.entries(n.motionKindShare).map(([k, v]) => k + ' ' + Math.round(v * 100) + '%').join(', '));
     console.log('  estimated: ' + Object.values(n.estimated).filter(Boolean).join('; '));
+  } else if (cmd === 'moves' || cmd === 'blocks') {
+    // the studied moves (library/studied-moves.json) and the kit's blocks (library/blocks.json): read-only lists for
+    // an idea of your own (idea-check.mjs names them; references/library.md)
+    const file = cmd === 'moves' ? 'studied-moves.json' : 'blocks.json';
+    let list; try { list = JSON.parse(fs.readFileSync(path.join(LIB, file), 'utf8'))[cmd]; } catch { fail('no library/' + file); }
+    const id = argv[1] && !argv[1].startsWith('--') ? argv[1] : null;
+    const kind = opt('kind'); if (kind !== undefined && !KINDS.includes(kind)) fail('--kind needs one of ' + KINDS.join(', '));
+    const kindOf = k => ({ studio: 'service', editorial: 'service' }[k] || k);
+    if (id) {
+      const x = list.find(m => m.id === id) || list.find(m => m.id.replace(/^[a-z]+:/, '') === id);
+      if (!x) fail('no ' + (cmd === 'moves' ? 'studied move' : 'block') + ' ' + id + ' (library.mjs ' + cmd + ' --q <words> finds one)');
+      if (cmd === 'moves') {
+        console.log(x.id + '  [' + x.area + ', ' + x.level + ']  fits ' + x.fits.join(', ') + (x.needs.length ? '; needs ' + x.needs.join(', ') : '') + '; seen on ' + x.seen + ' site' + (x.seen > 1 ? 's' : ''));
+        for (const k of ['what', 'why', 'mechanics', 'rebuild']) console.log('  ' + k + ': ' + x[k]);
+      } else {
+        console.log(x.id + '  [' + x.type + ']  fits ' + x.fits.join(', ') + (x.form ? '; form ' + x.form : '') + (x.needs?.length ? '; needs ' + x.needs.join(', ') : ''));
+        console.log('  does: ' + x.does);
+        console.log('  where: ' + x.where);
+        console.log('  keywords: ' + x.keywords.join(', '));
+      }
+      return;
+    }
+    const words = opt('q') === undefined ? [] : String(opt('q')).toLowerCase().split(/\s+/).filter(Boolean);
+    const area = opt('area'), level = opt('level'), type = opt('type');
+    const limit = Number(opt('limit', 30)) || 30;
+    const hits = list.filter(x => (!kind || (x.fits || []).map(kindOf).includes(kind))
+      && (cmd !== 'moves' || ((!area || x.area === area) && (!level || x.level === level)))
+      && (cmd !== 'blocks' || !type || x.type === type)
+      && words.every(w => JSON.stringify([x.id, x.what, x.mechanics, x.rebuild, x.does, x.keywords]).toLowerCase().includes(w)));
+    if (cmd === 'moves') hits.sort((a, b) => b.seen - a.seen || a.id.localeCompare(b.id));
+    if (!hits.length) { console.log('no ' + (cmd === 'moves' ? 'studied move' : 'block') + ' matches'); return; }
+    const line = x => cmd === 'moves' ? x.id.padEnd(44) + ' ' + (x.area + ', ' + x.level).padEnd(20) + ' ' + short(x.what, 16)
+      : x.id.padEnd(52) + ' ' + x.type.padEnd(9) + ' ' + short(x.does, 16);
+    for (const x of hits.slice(0, limit)) console.log(line(x));
+    if (hits.length > limit) console.log('... ' + (hits.length - limit) + ' more (--limit)');
+    if (cmd === 'moves' && !area && !words.length) console.log('areas: ' + [...new Set(list.map(m => m.area))].sort().join(', '));
   } else {
-    console.log('usage: node scripts/library.mjs search [--family sections] [--kind place] [--needs pictures] [--q "timeline"] | show <id> | site <name> | norms [--kind software]   (--help for more)');
+    console.log('usage: node scripts/library.mjs search [--family sections] [--kind place] [--needs pictures] [--q "timeline"] | show <id> | site <name> | norms [--kind software] | moves [<id>] [--area big-motion] [--level calm|bold|wild] [--kind place] [--q words] | blocks [<id>] [--type section|recipe|scene|moment|part|attribute|own|tool] [--kind] [--q words]   (--help for more)');
     if (cmd) process.exit(2);
   }
 }

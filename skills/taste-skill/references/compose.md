@@ -34,6 +34,15 @@ At 1440 a headline-across window spans the content width. In a split give it at 
 A section is right when it could only belong to this client: take the words away and its shape
 still says what kind of business this is.
 
+**Your idea, then the check.** Write the form and motion of each row in your own words in
+`.taste-skill/idea.md` before you open the library, then run `idea-check.mjs`. When it calls a row
+generic (a split beside a photograph, three cards, a pricing table, a closing band), take an
+alternative it prints or write what makes yours unlike the common form. When it calls a row own,
+build it from the blocks it names: a motion.js attribute for the motion (`data-scroll="steps"`,
+`scrub`, `data-m-progress`), a worked own section or kit section for the structure, a tool for the
+material; open the studied moves it names (`library.mjs moves <id>`) for their timings and
+proportions. An own idea keeps its own shape; the blocks are how it is built, not what it becomes.
+
 ## The page is a sequence
 
 A section's form comes from its content; its place comes from the story (`story.md`). Read the h2s

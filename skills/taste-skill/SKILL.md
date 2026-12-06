@@ -184,6 +184,17 @@ world within the limits of `expressive.md`, each naming its source.
    ground, scale or motion, `motion.md`) and is finished to the bar of its pair before
    anything else is polished [signature-notes, signature-unmarked].
 
+   **Your idea first, then the library.** Before the deal, write the page as you would build it, in
+   your own words, in `.taste-skill/idea.md`: `Kind:`, `Idea:` the concept in one sentence, and
+   one line a row, `#<id> | form: <what you build> | motion: <how it moves>`. Then run
+   `node <skill>/scripts/idea-check.mjs`. It calls each row and the signature own or generic.
+   Keep an own idea and build it from the blocks it names, finished to the craft bar. A generic
+   row: take one of the alternatives it prints (name its id in the row), or keep it with
+   `Unlike: #<id> | <what makes yours unlike the common form>` in idea.md. The signature is never
+   generic, and at most a third of the rows stay generic; the footer, a FAQ and the close may be
+   ordinary. Run it again after every change to the rows [idea-missing, idea-generic]. Browse
+   with `library.mjs moves --area big-motion --kind <kind>` and `library.mjs blocks --q "<words>"`.
+
 4. **Deal the frame.**
 
    ```bash
