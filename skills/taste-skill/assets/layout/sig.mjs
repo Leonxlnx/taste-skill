@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /*
   taste-skill layout sig - measures each hero's composition on its demo at 1440x900 (layout-check.js lyRules.heroSig)
-  and writes it into heroes.json as the hero's "sig", and as "sigForms" for a hero with forms: the place hero's five
+  and writes it into heroes.json (or the fragment beside it the hero comes from, heroes-<group>.json) as the hero's "sig", and as "sigForms" for a hero with forms: the place hero's five
   data-form values, a split, collage or triptych with data-headline="across", the word hero centred. The gate's
   hero-match measures the built page's hero the same way and FAILs a composition that differs from the dealt hero's.
 
@@ -17,15 +17,16 @@ import path from 'node:path';
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { startChrome, findBrowser, CPU_GL } from '../../scripts/lib/browser.mjs';
-import { createStaticServer, listenLocal, pageRoot } from '../../scripts/lib/serve.mjs';
+import { createStaticServer, listenLocal } from '../../scripts/lib/serve.mjs';
 import { writeFile } from '../../scripts/lib/files.mjs';
-import { SIG_KEYS, sigForms } from '../../scripts/lib/hero-sig.mjs';
+import { SIG_KEYS, sigForms, loadHeroes } from '../../scripts/lib/hero-sig.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf('--' + k); return i < 0 ? d : (args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : true); };
-const file = path.join(here, 'heroes.json');
-const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+// heroes.json and every fragment beside it (heroes-<group>.json): each hero's signature goes back into its own file
+const { files, heroes: all } = loadHeroes(here);
+const touched = new Set();
 const only = typeof opt('only') === 'string' ? String(opt('only')).split(',') : null;
 const check = !!opt('check');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -35,7 +36,8 @@ const src = fs.readFileSync(path.join(here, 'layout-check.js'), 'utf8');
 const base = typeof opt('profile') === 'string' ? path.resolve(opt('profile')) : process.env.TASTE_SKILL_CHROME_PROFILE ? path.resolve(process.env.TASTE_SKILL_CHROME_PROFILE)
   : path.join(process.env.TASTE_SKILL_TMP || os.tmpdir(), 'chrome');
 
-const root = pageRoot(path.join(here, 'hero-split.html'));
+// the kit's assets folder: the demos load ../system.css and the other kit files from it, whatever folder this runs in
+const root = path.resolve(here, '..');
 const server = createStaticServer(root, { page: path.join(here, 'hero-split.html') });
 const port = await listenLocal(server, 5780, 5789).catch(() => 0);
 if (!port) { console.error('sig: no free port in 5780-5789'); process.exit(2); }
@@ -67,7 +69,7 @@ try {
     const sig = await ev(src + `\n;window.lyRules.heroSig(document.querySelector('main > section'))`);
     return sig && Object.fromEntries(SIG_KEYS.filter(k => k in sig).map(k => [k, sig[k]]));
   };
-  for (const h of data.heroes) {
+  for (const h of all) {
     if (only && !only.includes(h.id)) continue;
     const sig = await measure(h.demo, {});
     const forms = {};
@@ -78,7 +80,7 @@ try {
     const show = s => s ? `text ${s.text}, align ${s.align}, media ${s.media}${s.bleed ? ' (edge to edge)' : ''}, h1 ${s.h1}, ${s.height}` : 'none';
     console.log(`${h.id.padEnd(10)} ${show(sig)}${ok ? '' : check ? '   DIFFERS from heroes.json' : '   written'}`);
     for (const [f, s] of Object.entries(forms)) console.log(`${''.padEnd(10)}   ${f}: ${show(s)}`);
-    if (!ok) { if (check) differs++; else { h.sig = sig; if (formsOut) h.sigForms = formsOut; else delete h.sigForms; changed++; } }
+    if (!ok) { if (check) differs++; else { h.sig = sig; if (formsOut) h.sigForms = formsOut; else delete h.sigForms; changed++; touched.add(h.file); } }
   }
 } catch (e) {
   console.error('sig: ' + e.message);
@@ -90,7 +92,7 @@ try {
 }
 if (!check && changed && process.exitCode !== 2) {
   // a new file beside it, renamed over it (lib/files.mjs); key order kept, sig and sigForms after the hero's numbers
-  writeFile(file, JSON.stringify(data, null, 1) + '\n');
-  console.log(`sig: ${changed} hero${changed > 1 ? 'es' : ''} written to heroes.json`);
+  for (const f of files) if (touched.has(f.file)) writeFile(path.join(here, f.file), JSON.stringify(f.data, null, 1) + '\n');
+  console.log(`sig: ${changed} hero${changed > 1 ? 'es' : ''} written to ${[...touched].join(', ')}`);
 }
 if (check && differs) { console.error(`sig: ${differs} hero${differs > 1 ? 'es differ' : ' differs'} from heroes.json: run node <skill>/assets/layout/sig.mjs`); process.exitCode = 1; }
