@@ -85,7 +85,57 @@
     "a stock photograph standing in for the client's own place",
     "a picture corner that differs from the plan",
     "two buttons, or a pill button"
-   ]
+   ],
+   "sig": {
+    "text": "left",
+    "align": "left",
+    "media": "above",
+    "bleed": true,
+    "h1": "quiet",
+    "height": "screen"
+   },
+   "sigForms": {
+    "band": {
+     "text": "left",
+     "align": "left",
+     "media": "above",
+     "bleed": true,
+     "h1": "quiet",
+     "height": "screen"
+    },
+    "bleed": {
+     "text": "over",
+     "align": "left",
+     "media": "behind",
+     "bleed": true,
+     "h1": "quiet",
+     "height": "screen"
+    },
+    "split": {
+     "text": "left",
+     "align": "left",
+     "media": "right",
+     "bleed": false,
+     "h1": "quiet",
+     "height": "screen"
+    },
+    "name": {
+     "text": "left",
+     "align": "left",
+     "media": "above",
+     "bleed": true,
+     "h1": "quiet",
+     "height": "screen"
+    },
+    "foot": {
+     "text": "over",
+     "align": "left",
+     "media": "behind",
+     "bleed": true,
+     "h1": "quiet",
+     "height": "screen"
+    }
+   }
   },
   {
    "id": "split",
@@ -159,7 +209,33 @@
     "the float card covering the subject",
     "a second float card"
    ],
-   "window": true
+   "window": true,
+   "sig": {
+    "text": "left",
+    "align": "left",
+    "media": "right",
+    "bleed": false,
+    "h1": "quiet",
+    "height": "screen"
+   },
+   "sigForms": {
+    "across": {
+     "text": "left",
+     "align": "left",
+     "media": "below",
+     "bleed": false,
+     "h1": "quiet",
+     "height": "screen"
+    },
+    "beside": {
+     "text": "left",
+     "align": "left",
+     "media": "right",
+     "bleed": false,
+     "h1": "quiet",
+     "height": "screen"
+    }
+   }
   },
   {
    "id": "photo",
@@ -228,7 +304,15 @@
     "a scrim, gradient or veil over the photograph",
     "words straight on a busy or pale part of the photograph",
     "this hero on a place (a place has hero-place)"
-   ]
+   ],
+   "sig": {
+    "text": "over",
+    "align": "left",
+    "media": "behind",
+    "bleed": true,
+    "h1": "large",
+    "height": "screen"
+   }
   },
   {
    "id": "product",
@@ -314,7 +398,15 @@
     "a second object",
     "a game's stage holding an abstract effect, a pattern or a toy object instead of its world",
     "a game hero that never names the game"
-   ]
+   ],
+   "sig": {
+    "text": "left",
+    "align": "left",
+    "media": "below",
+    "bleed": true,
+    "h1": "large",
+    "height": "screen"
+   }
   },
   {
    "id": "editorial",
@@ -384,7 +476,15 @@
     "the headline centred",
     "a slogan instead of what the company does",
     "a frame under the type (then it is another hero)"
-   ]
+   ],
+   "sig": {
+    "text": "left",
+    "align": "left",
+    "media": "below",
+    "bleed": false,
+    "h1": "display",
+    "height": "screen"
+   }
   },
   {
    "id": "collage",
@@ -461,7 +561,33 @@
     "UI text under 12px",
     "a status chip cut by the frame's edge"
    ],
-   "window": true
+   "window": true,
+   "sig": {
+    "text": "left",
+    "align": "left",
+    "media": "below",
+    "bleed": false,
+    "h1": "quiet",
+    "height": "screen"
+   },
+   "sigForms": {
+    "across": {
+     "text": "left",
+     "align": "left",
+     "media": "below",
+     "bleed": false,
+     "h1": "quiet",
+     "height": "screen"
+    },
+    "beside": {
+     "text": "left",
+     "align": "left",
+     "media": "right",
+     "bleed": false,
+     "h1": "quiet",
+     "height": "screen"
+    }
+   }
   },
   {
    "id": "word",
@@ -556,7 +682,25 @@
     "film",
     "ui",
     "object"
-   ]
+   ],
+   "sig": {
+    "text": "left",
+    "align": "left",
+    "media": "none",
+    "bleed": false,
+    "h1": "display",
+    "height": "short"
+   },
+   "sigForms": {
+    "align-centre": {
+     "text": "centre",
+     "align": "centre",
+     "media": "none",
+     "bleed": false,
+     "h1": "display",
+     "height": "screen"
+    }
+   }
   },
   {
    "id": "film",
@@ -627,7 +771,15 @@
     "a poster that is a stock picture",
     "the frame narrower than the container",
     "a scrim or gradient over the film to carry white words"
-   ]
+   ],
+   "sig": {
+    "text": "over",
+    "align": "left",
+    "media": "behind",
+    "bleed": false,
+    "h1": "quiet",
+    "height": "screen"
+   }
   },
   {
    "id": "statement",
@@ -745,7 +897,15 @@
     "film",
     "ui",
     "object"
-   ]
+   ],
+   "sig": {
+    "text": "left",
+    "align": "left",
+    "media": "none",
+    "bleed": false,
+    "h1": "quiet",
+    "height": "short"
+   }
   },
   {
    "id": "triptych",
@@ -817,7 +977,33 @@
     "the button a different style from the page's primary",
     "a piece over another piece's text",
     "the pause disc on empty ground or over text"
-   ]
+   ],
+   "sig": {
+    "text": "left",
+    "align": "left",
+    "media": "right",
+    "bleed": false,
+    "h1": "quiet",
+    "height": "screen"
+   },
+   "sigForms": {
+    "across": {
+     "text": "left",
+     "align": "left",
+     "media": "below",
+     "bleed": false,
+     "h1": "quiet",
+     "height": "screen"
+    },
+    "beside": {
+     "text": "left",
+     "align": "left",
+     "media": "right",
+     "bleed": false,
+     "h1": "quiet",
+     "height": "screen"
+    }
+   }
   },
   {
    "id": "centred",
@@ -890,7 +1076,25 @@
     "a fade over the example",
     "hiding the result on a phone"
    ],
-   "window": true
+   "window": true,
+   "sig": {
+    "text": "centre",
+    "align": "centre",
+    "media": "below",
+    "bleed": false,
+    "h1": "quiet",
+    "height": "tall"
+   },
+   "sigForms": {
+    "align-left": {
+     "text": "left",
+     "align": "left",
+     "media": "below",
+     "bleed": false,
+     "h1": "quiet",
+     "height": "tall"
+    }
+   }
   }
  ]
 }

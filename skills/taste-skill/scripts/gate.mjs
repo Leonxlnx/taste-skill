@@ -46,6 +46,10 @@
   deal; a moment of it missing with no moment dealt after it standing in, a moment the plan names missing, a dealt
   scene missing, or a place hero dealt bleed, split or name built as band, FAILs, naming the history.json line and the
   page line that decided it; another hero form, close or composition WARNs; the fix names the file to copy from.
+  hero-match: the built hero's composition at 1440x900 (check.mjs's hero signature: where the words stand, where the
+  picture stands, the headline's size band and alignment) against the dealt hero's in plan.json (its heroes.json sig, the
+  form's for a place form or an across headline, turned to the dealt scale and alignment): a composition other than the
+  dealt one FAILs, naming both; a hero a scene holds is the scene's.
   photo-credit: every photograph of assets/img/credits.json the page uses has its line on the credits page the
   footer's credits link opens, that line names every source, and no author is a Commons category.
   photo-product (WARN): a heading names a product of the fact sheet (copy.md Products, else What it is) and its
@@ -714,6 +718,18 @@ function perfFindings(dot, file, files) {
   for (const x of by.values()) out.fails.push({ check: 'perf', where: `perf ${x.name}`, msg: `perf.mjs (${when}) FAILs ${x.name}: ${x.value}${x.note ? ` (${x.note})` : ''}`, fix: 'fix it as references/perf.md says (a layout shift: reserve the space the moving part takes), then run perf.mjs again: the gate reads its last run', widths: x.ws, from: 'perf' });
   return out;
 }
+// hero-match: the built hero's signature (check.mjs at 1440x900) against the dealt hero's (plan.json, heroes.json and its
+// fragments); a plan from before 2.5.4, a plan with no hero or a hero with no signature is not held
+async function heroMatchChecks(dot, built) {
+  if (!built) return [];
+  let plan = null;
+  try { plan = JSON.parse(fs.readFileSync(path.join(dot, 'plan.json'), 'utf8')); } catch { return []; }
+  if (plan?.version !== '2.5.4' || !plan.hero) return [];
+  const { loadHeroes, heroMatch } = await import('./lib/hero-sig.mjs');
+  let heroes;
+  try { heroes = loadHeroes(path.join(SKILL, 'assets', 'layout')).heroes; } catch { return []; }
+  return heroMatch(plan, built, heroes).map(f => ({ ...f, widths: [1440], from: 'layout' }));
+}
 async function dealDrift(html, dot, kind, page, frame, source) {
   const fails = [], warns = [];
   if (!html) return { fails, warns };
@@ -1042,7 +1058,11 @@ async function browserChecks(target, proj, opts, gateDir) {
     if (r.timedOut) res.crashed.push('check.mjs timed out');
     else if (r.code === 2 || !Array.isArray(rep)) res.crashed.push(`check.mjs could not run (exit ${r.code}${errLine(r.err)})`);
     // every finding fails but the finish checks' WARNs (empty-band under 25%, the repeats, moment-idle)
-    else for (const s of rep) for (const f of s.findings || []) (f.sev === 'WARN' ? res.warns : res.fails).push({ check: f.rule, where: f.where, msg: f.detail || '', fix: f.fix || LAYOUT_FIX[f.rule] || 'layout-v4.md', widths: [Number(String(s.size).split('x')[0])], from: 'layout' });
+    else {
+      // the hero's composition at 1440 (layout-check.js heroSig), for hero-match
+      res.heroSig = rep.find(s => /^1440x/.test(String(s.size)))?.hero?.sig || null;
+      for (const s of rep) for (const f of s.findings || []) (f.sev === 'WARN' ? res.warns : res.fails).push({ check: f.rule, where: f.where, msg: f.detail || '', fix: f.fix || LAYOUT_FIX[f.rule] || 'layout-v4.md', widths: [Number(String(s.size).split('x')[0])], from: 'layout' });
+    }
   } else res.crashed.push('no time left for check.mjs');
   return res;
 }
@@ -1366,6 +1386,8 @@ else if (state.fp === FP && state.found && Array.isArray(state.found.crashed) &&
     const mo = await step('motion-lint', '', () => safely('motion', () => motionChecks(P, kind, html, rendered), none, true));
     let renderedHtml = ''; if (!HAS_COPY.test(html) || fs.existsSync(path.join(dot,'plan.json'))) try { renderedHtml = fs.readFileSync(rendered, 'utf8'); } catch { /* none */ }
     const dd = await safely('deal-drift', () => dealDrift(renderedHtml || html, dot, kind, html ? relPage : null, b.frame, html), { fails: [], warns: [] });
+    // the hero as dealt: its composition at 1440 against the dealt hero's signature (lib/hero-sig.mjs)
+    const hm = await safely('hero-match', () => heroMatchChecks(dot, b.heroSig), []);
     const pp = await safely('photo-product', () => productChecks(html || renderedHtml, dot), []);
     const sig = await safely('signature', () => signatureChecks(html || renderedHtml, dot), []);
     sig.push(...await safely('pattern', async () => (await import('./lib/pattern-check.mjs')).patternChecks(html || renderedHtml, dot), []));   // lib/pattern-check.mjs: pattern-missing
@@ -1379,7 +1401,7 @@ else if (state.fp === FP && state.found && Array.isArray(state.found.crashed) &&
       if (widths.length) handoffs.push({check:'preview-handoff',where:'#'+ask.id,widths,msg:'The preview needs a visible body-size handoff beside its action.',fix:'Name what opens and explain it beside the button.'});
     }
     const staticFails = stat.filter(f=>f.check!=='play-dead' || !covered.has(f.at));
-    found = { asks: c.asks || [], fails: mergeFamilies(merge([...staticFails, ...b.fails, ...sourceFails, ...mo.fails, ...dd.fails, ...sig])), warns: merge([...b.warns, ...c.warns, ...mo.warns, ...dd.warns, ...handoffs, ...pp, ...thrown]), crashed: [...c.crashed, ...mo.crashed, ...b.crashed, ...skipped], seconds: b.seconds || {} };
+    found = { asks: c.asks || [], fails: mergeFamilies(merge([...staticFails, ...b.fails, ...sourceFails, ...mo.fails, ...dd.fails, ...hm, ...sig])), warns: merge([...b.warns, ...c.warns, ...mo.warns, ...dd.warns, ...handoffs, ...pp, ...thrown]), crashed: [...c.crashed, ...mo.crashed, ...b.crashed, ...skipped], seconds: b.seconds || {} };
   } catch (e) {
     for (const c of children) killTree(c);
     found = { fails: [], warns: [], crashed: ['the gate itself failed: ' + e.message], seconds: {} };
@@ -1404,7 +1426,7 @@ if (!HOOK && !QUICK) state.manual = true;   // the gate has been run by hand: ho
 // ---------------------------------------------------------------- the verdict
 const idsOf = f => (f.ids && f.ids.length > 1 ? `${f.check} (${f.ids.slice(1).join(', ')})` : f.check);
 // Keep the measurement and its remedy together in the short Stop-hook reply too.
-const directAdvice = f => ['container-edges','copy-headings','deal-drift','edge-right','hero-fold','hero-lines','hero-maxchars','no-visual','product-shown','split-pair'].includes(f.check) && /, so /.test(f.msg);
+const directAdvice = f => ['container-edges','copy-headings','deal-drift','hero-match','edge-right','hero-fold','hero-lines','hero-maxchars','no-visual','product-shown','split-pair'].includes(f.check) && /, so /.test(f.msg);
 const line = f => `${idsOf(f)}, ${f.where.slice(0, 80)}${f.widths && f.widths.length ? ` [${f.widths.join(',')}]` : ''}, ${directAdvice(f) ? f.msg : 'fix: ' + (f.fix || f.msg).slice(0, 160)}`;
 const waivedText = () => W.waived.length ? `Waived (put these in your report): ${W.waived.map(w => `${w.check} ${w.where.slice(0, 50)} - ${w.reason}`).join('; ')}.` : '';
 const waiverExample = w => {
