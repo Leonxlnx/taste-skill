@@ -282,3 +282,27 @@ for (const page of ['software', 'tech', 'gaming', 'product', 'service', 'place']
   assert.equal(fs.readFileSync(shared,'utf8'),state);
   console.log('ok - 14 fresh projects share bounded ID histories, off disables recording, and triptych requires three subjects');
 }
+// the big moment spreads over the scene pool (r11: four of nine pages got one of two type scenes): over 360 seeded deals a
+// kind, with no history, the type-only scenes take at most a quarter and no one scene more than half; a page with
+// photographs meets a photo scene's need whatever --carry says
+{
+  const { typeOnly } = await import('../skills/taste-skill/scripts/moments.mjs');
+  const sc = readScenes();
+  const HAS = { software: ['ui', 'ui,logo', 'ui,photo'], tech: ['ground', 'object,photo', 'ui'], gaming: ['setting', 'setting,art'], product: ['ground', 'photo', 'product,photo'], place: ['photo', 'pictures:8,photo'], service: ['photo', 'photo,archive'] };
+  const CARRY = ['', 'words', 'list,figures', 'steps,photos', 'words,list,photos,steps,figures', 'words,list'];
+  const rows = [];
+  for (const page of Object.keys(HAS)) {
+    const n = {}; let t = 0, N = 0;
+    for (let i = 0; i < 360; i++) {
+      const o = dealScene(sc, { page, temper: page === 'gaming' ? 'lively' : 'quiet', seed: 'spread-' + page + i, has: HAS[page][i % HAS[page].length], carry: CARRY[i % CARRY.length] });
+      if (!o.scene) continue; N++; n[o.scene.id] = (n[o.scene.id] || 0) + 1; if (typeOnly(o.scene)) t++;
+    }
+    const [topId, topN] = Object.entries(n).sort((a, b) => b[1] - a[1])[0];
+    rows.push(`${page} type ${(t / N).toFixed(2)} top ${topId} ${(topN / N).toFixed(2)}`);
+    assert(t / N <= 0.25, page + ': type-only scenes took ' + (t / N).toFixed(2) + ' of the big moments');
+    assert(topN / N <= 0.5, page + ': ' + topId + ' took ' + (topN / N).toFixed(2) + ' of the big moments');
+  }
+  const words = Array.from({ length: 30 }, (_, i) => dealScene(sc, { page: 'place', temper: 'quiet', seed: 'carry-words-' + i, has: 'photo', carry: 'words' }).scene).filter(Boolean);
+  assert(words.filter((x) => !typeOnly(x)).length >= 0.7 * words.length, 'a place page with photographs and --carry words got mostly type scenes: ' + words.map((x) => x.id).join(', '));
+  console.log('ok - the big moment spreads: ' + rows.join('; '));
+}

@@ -43,7 +43,9 @@ function checkNeeds(part, carry, assets) {
     const [name, num] = n.split(':');
     if (name === 'pictures' && Number(num) === 0) continue;
     let required = { pictures: 'photos', 'product-photo': 'photos', names: 'list', series: 'list' }[name] || name;
-    if (['words', 'photos', 'list', 'steps', 'figures'].includes(required)) assert(carry.includes(required), part.id + ' needs ' + n);
+    // photographs the page has meet a photos need, and the product's UI names its own parts (moments.mjs needsMet)
+    const met = required === 'photos' && ['photo', 'film', 'archive', 'setting'].some((a) => assets.includes(a)) || required === 'list' && assets.includes('ui') && (part.needs?.list || []).includes('product-ui');
+    if (['words', 'photos', 'list', 'steps', 'figures'].includes(required) && !met) assert(carry.includes(required), part.id + ' needs ' + n);
     if (name === 'pictures' && Number(num) > 8) assert(assets.includes('archive'));
     if (name === 'product-ui') assert(assets.includes('ui'));
     if (name === 'product-photo') assert(assets.includes('product') || assets.includes('object'));
@@ -51,7 +53,7 @@ function checkNeeds(part, carry, assets) {
     if (name === 'route') assert(assets.includes('route'));
     if (name === 'site') assert(assets.includes('site') || assets.includes('setting'));
   }
-  if (part.needs?.photo && !/^optional/i.test(String(part.needs.photo))) assert(carry.includes('photos'));
+  if (part.needs?.photo && !/^optional/i.test(String(part.needs.photo))) assert(carry.includes('photos') || ['photo', 'film', 'archive', 'setting'].some((a) => assets.includes(a)), part.id + ' needs a photograph');
   if (part.needs?.ui) assert(assets.includes('ui'));
   if (part.needs?.object) assert(assets.includes('object'));
   if (part.needs?.mark) assert(assets.includes('logo'));
