@@ -7,6 +7,8 @@
   - .hero--number-led [data-count]: the figure counts up once from zero to the number in the markup over 1.1 s
     (ease-out, tabular figures, the same decimals), and the bars grow with it. Tech kinds only: on kind other
     and on a place it stands finished.
+  - .hero--marquee-name .hero__band: the name band moves with the scroll and turns back with it; on tech kinds it
+    also drifts slowly by itself, with the pause button. At rest the name starts on the left line.
 */
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const other = () => { const m = document.querySelector('meta[name="site-kind"]'); return document.documentElement.dataset.type === 'place' || (!!m && m.content.trim().toLowerCase() === 'other'); };
@@ -28,3 +30,28 @@ function count(hero) {
   show(0); requestAnimationFrame(step);
 }
 document.querySelectorAll('.hero--number-led').forEach(count);
+
+/* ---------------------------------------------------------------- the name band (hero--marquee-name)
+   The band moves with the page: 0.5px for each pixel scrolled, so it turns back when the scroll does. On tech
+   kinds it also drifts by itself, 60px a second, with the kit's pause button; on kind other and on a place it
+   never moves by itself. One unit (a name and its dash) wraps round, so the line has no end. */
+async function band(hero) {
+  const box = hero.querySelector('.hero__band'), run = box && box.querySelector('.hero__run');
+  if (!run || reduced() || run.children.length < 2) return;
+  let unit = 0, drift = 0, last = 0, live = false, paused = false, seen = true;
+  const measure = () => { unit = run.children[1].getBoundingClientRect().left - run.children[0].getBoundingClientRect().left; };
+  const place = () => { if (unit > 0) run.style.transform = `translate3d(${-(((scrollY * .5 + drift) % unit) + unit) % unit}px,0,0)`; };
+  measure(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { measure(); place(); });
+  addEventListener('resize', () => { measure(); place(); });
+  addEventListener('scroll', place, { passive: true });
+  if (other()) return;
+  const tick = now => {
+    if (!live) return;
+    if (!paused && seen && !document.hidden) { drift += Math.min(50, now - last) * .06; place(); }
+    last = now; requestAnimationFrame(tick);
+  };
+  new IntersectionObserver(es => { seen = es[0].isIntersecting; }).observe(hero);
+  live = true; last = performance.now(); requestAnimationFrame(tick);
+  try { const ui = (await import('../ui/ui.js')).default; ui.pausable(box, { pause() { paused = true; }, resume() { paused = false; } }); } catch { /* no pause button, no drift */ live = false; }
+}
+document.querySelectorAll('.hero--marquee-name').forEach(band);

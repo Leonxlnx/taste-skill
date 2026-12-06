@@ -602,6 +602,81 @@
     "fewer than three photographs (that is a split), or more than five",
     "the strip as a slider on a phone: it stands two by two"
    ]
+  },
+  {
+   "id": "marquee-name",
+   "name": "Name as a rolling band",
+   "from": "bars, studios, makers and one-person practices whose subject stands alone on a flat field while the name crosses the lower third of the screen as one endless line of 200px type",
+   "demo": "hero-marquee-name.html",
+   "job": "One subject stands in the middle of a flat field: a cut-out, or a photograph whose own ground is the page's colour (data-melt fades its edges into the field), six columns of the container grid wide, from under the header to the fold. The name crosses the lower third in front of it as one endless line of very large type, a dash between repeats. Two small texts stand at mid height: what and where at the left, one fact and one button at the right. The h1 is the first name in the band and the repeats are aria-hidden; --hc-n is the name's character count, so the whole name stands between the lines at rest.",
+   "types": {
+    "place": 2,
+    "service": 3,
+    "product": 2,
+    "gaming": 2,
+    "software": 0
+   },
+   "needs": [
+    "object|photo"
+   ],
+   "avoid": [
+    "ui",
+    "film"
+   ],
+   "h1": {
+    "token": "15vw (64 to 230px), and at most container / (--hc-n × --hc-em); the name, data-lettering",
+    "size": [
+     216,
+     84
+    ],
+    "leading": 1.05,
+    "lines": [
+     1,
+     1
+    ],
+    "maxChars": 14,
+    "maxCharsAt": {
+     "display": 14,
+     "large": 14,
+     "quiet": 14
+    }
+   },
+   "grid": {
+    "subject": "columns 4 to 9 of the container grid, from under the header to 24px above the fold",
+    "band": "edge to edge in front of the subject, its first name starting on the left line, 9% of the screen above the fold",
+    "what and where": "columns 1 to 3, a quarter of the screen under the header",
+    "fact and button": "columns 10 to 12 on the same line"
+   },
+   "at1440": {
+    "hero": "900px tall, one flat field. Content edges at x 80 and 1360.",
+    "h1": "216px on 1 line, 865px wide at x 80, y 592; the band repeats past the right edge.",
+    "subject": "628 × 780px at x 406, y 96.",
+    "texts": "22px at y 330, left on x 80 and right on x 1058; one 44px button under the fact."
+   },
+   "at390": {
+    "hero": "844px tall. Content edges at x 24 and 366.",
+    "h1": "84px on 1 line at x 24, y 655: the name fills the width and crosses the subject's lower third.",
+    "subject": "342 × 616px at x 24, y 204.",
+    "texts": "above the subject: what and where on one line, then the fact beside the button."
+   },
+   "moment": "heroes-c.js moves the band with the page, half a pixel for each pixel scrolled, so it turns back when the scroll does. On tech kinds it also drifts by itself at 60px a second with the kit's pause button; on kind other and on a place it never moves by itself. At rest, without script and under reduced motion the name starts on the left line and the band is still.",
+   "moments": [],
+   "grounds": [],
+   "effects": [],
+   "scales": [
+    "display"
+   ],
+   "aligns": [
+    "left"
+   ],
+   "mistakes": [
+    "a band of slogan words instead of the name",
+    "two bands",
+    "a band fast enough to distract: 60px a second at most",
+    "a photograph with a busy ground as the subject: cut it out, or match its ground to the field",
+    "letters crossing a face",
+    "no still state: the name rests on the left line"
+   ]
   }
  ]
 }

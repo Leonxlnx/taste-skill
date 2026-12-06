@@ -201,7 +201,7 @@ main > .hero--wordmark-top > .wrap > .hero-text { flex: 1 1 auto; }
 .hero--wordmark-top .hero__band { flex: 1 1 auto; min-height: 0; margin-top: var(--s-6); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
 .hero--wordmark-top .hero__media { grid-column: 1 / span 8; margin: 0; min-height: 0; height: 100%; border-radius: var(--r-md); }
 .hero--wordmark-top .hero__side { grid-column: 9 / -1; display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-5); min-height: 0; }
-.hero--wordmark-top .hero__lead { font-size: clamp(20px, 1.6vw, 24px); line-height: 1.35; color: var(--ink); max-width: 26ch; }
+:root:root .hero--wordmark-top .hero__lead { font-size: clamp(20px, 1.6vw, 24px); line-height: 1.35; color: var(--ink); max-width: 26ch; }
 .hero--wordmark-top .hero__card { margin: auto 0 0; width: 100%; display: grid; gap: var(--s-3); }
 .hero--wordmark-top .hero__side > .btn { flex: none; }
 .hero--wordmark-top .hero__card > img { display: block; width: 100%; height: clamp(140px, 28svh, 300px); object-fit: cover; object-position: var(--ly-pos, 50% 50%); border-radius: var(--r-md); }
@@ -304,7 +304,7 @@ main > .hero--number-led { min-height: var(--vh100, 100svh); }
 .hero--number-led .hero__bars > li.is-own { color: var(--ink); font-weight: 500; }
 .hero--number-led .hero__bars > li.is-own::after { background: var(--accent); }
 .hero--number-led .hero__foot { margin: 0; display: grid; gap: var(--s-6); justify-items: start; }
-.hero--number-led .hero__foot > .hero__lead { font-size: clamp(20px, 1.9vw, 28px); line-height: 1.3; color: var(--ink); max-width: 30ch; }
+:root:root .hero--number-led .hero__foot > .hero__lead { font-size: clamp(20px, 1.9vw, 28px); line-height: 1.3; color: var(--ink); max-width: 30ch; }
 .hero--number-led .hero__source { font-size: var(--t-small); line-height: 1.5; color: var(--muted); margin: 0; max-width: 46ch; }
 @media (prefers-reduced-motion: no-preference) {
   .hero--number-led.is-counting .hero__bars > li::after { animation: hc-bar 1100ms cubic-bezier(.22, .8, .3, 1) backwards; }
@@ -371,4 +371,50 @@ main > .hero--headline-photo-strip > .wrap > .hero-text { flex: 1 1 auto; }
   .hero--headline-photo-strip .hero__top > .btn-row { margin-top: var(--s-4); }
   .hero--headline-photo-strip .hero__foot { display: flex; flex-direction: column; gap: var(--s-4); margin-top: var(--s-4); }
   .hero--headline-photo-strip .hero__foot > .hero__lead { display: none; }
+}
+
+/* ---------------------------------------------------------------- marquee-name
+   One subject stands in the middle of a flat field (a cut-out, or a photograph whose ground is the page's own
+   colour, six columns wide, down to the fold) and the name crosses the lower third of the screen in front
+   of it as one endless line of very large type. Two small texts stand at mid height: what and where at the
+   left, a fact and one button at the right. The h1 is the first name in the band; the repeats are aria-hidden.
+   heroes-c.js moves the band with the scroll (and, on tech kinds, lets it drift slowly with a pause button);
+   at rest, without script and under reduced motion the name starts on the left line.
+   <section class="hero hero--marquee-name"><div class="wrap"><div class="hero-text hero__in"><p class="hero__lead">..</p>
+   <figure class="hero__media"><img ..></figure><div class="hero__side"><p>..</p><a class="btn btn--primary">..</a></div></div></div>
+   <div class="hero__band" data-media-frame><div class="hero__run"><h1 data-lettering>Caffè Ombra</h1><span aria-hidden="true">Caffè Ombra</span> x 3</div></div></section> */
+main > .hero--marquee-name { height: var(--vh100, 100svh); min-height: 560px; overflow: clip; }
+:root:root main > .hero--marquee-name { padding-block: calc(var(--nav) + var(--s-5)) var(--s-5); }
+/* 15vw, and never more than lets the whole name stand between the lines at rest (--hc-n: its character count) */
+.hero--marquee-name { --hc-w: min(100vw - 2 * var(--gut), var(--container)); --hc-size: min(clamp(64px, 15vw, 230px), calc(var(--hc-w) / (var(--hc-n, 11) * var(--hc-em, .46)))); }
+.hero--marquee-name > .wrap { height: 100%; }
+main > .hero--marquee-name > .wrap > .hero__in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); column-gap: var(--gutter); height: 100%; padding: 0; margin: 0; max-width: none; }
+.hero--marquee-name .hero__media { grid-column: 4 / span 6; grid-row: 1; margin: 0; height: 100%; min-height: 0; border-radius: 0; background: none; }
+.hero--marquee-name[data-melt] .hero__media { -webkit-mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 90%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 90%, transparent); mask-composite: intersect; }
+:root:root .hero--marquee-name .hero__in > .hero__lead { grid-column: 1 / span 3; grid-row: 1; align-self: start; position: relative; z-index: 2; margin: 26svh 0 0; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.35; color: var(--ink); }
+.hero--marquee-name .hero__side { grid-column: 10 / -1; grid-row: 1; align-self: start; position: relative; z-index: 2; margin-top: 26svh; display: grid; gap: var(--s-4); justify-items: start; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.35; }
+.hero--marquee-name .hero__side > p { margin: 0; }
+.hero--marquee-name .hero__band { position: absolute; z-index: 1; left: 0; right: 0; bottom: 9svh; overflow: clip; }
+.hero--marquee-name .hero__run { display: flex; width: max-content; padding-left: var(--gut); will-change: transform; }
+.hero--marquee-name .hero__run > * { flex: none; }
+:root:root .hero--marquee-name h1, .hero--marquee-name .hero__run > span {
+  font: var(--display-weight, 500) var(--hc-size)/1.05 var(--font-display); letter-spacing: -.03em; white-space: nowrap; text-wrap: nowrap; width: auto; max-width: none; margin: 0; color: var(--ink);
+}
+.hero--marquee-name .hero__run > * + *::before { content: "\2014"; margin: 0 .22em; }   /* the dash between repeats; the h1 holds the name alone */
+@media (max-width: 1023px) {
+  /* the two texts in one row at the top, the subject under them, eight columns wide */
+  main > .hero--marquee-name > .wrap > .hero__in { grid-template-rows: auto minmax(0, 1fr); row-gap: var(--s-6); }
+  .hero--marquee-name .hero__media { grid-column: 3 / span 8; grid-row: 2; }
+  :root:root .hero--marquee-name .hero__in > .hero__lead { grid-column: 1 / span 6; margin-top: var(--s-6); }
+  .hero--marquee-name .hero__side { grid-column: 8 / -1; margin-top: var(--s-6); }
+  .hero--marquee-name .hero__band { bottom: 14svh; }
+}
+@media (max-width: 639px) {
+  /* a phone: the two texts stand above the subject, the subject takes the width, the name fills the width and crosses its lower third */
+  .hero--marquee-name { --hc-size: calc(var(--hc-w) / (var(--hc-n, 11) * var(--hc-em, .46))); }
+  main > .hero--marquee-name > .wrap > .hero__in { grid-template-rows: auto auto minmax(0, 1fr); row-gap: var(--s-4); }
+  :root:root .hero--marquee-name .hero__in > .hero__lead { grid-column: 1 / -1; grid-row: 1; margin-top: var(--s-5); }
+  .hero--marquee-name .hero__side { grid-column: 1 / -1; grid-row: 2; margin-top: 0; display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); font-size: var(--t-body); }
+  .hero--marquee-name .hero__media { grid-column: 1 / -1; grid-row: 3; }
+  .hero--marquee-name .hero__band { bottom: 12svh; }
 }
