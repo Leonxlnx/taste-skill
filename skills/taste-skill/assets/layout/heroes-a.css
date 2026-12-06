@@ -80,3 +80,26 @@ main > .hero--bleed-foot-left { padding: var(--nav) 0 var(--s-8); }
   .hero--bleed-foot-left .hero__foot { margin-top: var(--s-5); }
   .hero--bleed-foot-left .hero__foot .btn { width: 100%; height: 52px; }
 }
+
+/* ---------------------------------------------------------------- hero--bleed-centre
+   One centred headline of one or two lines on the picture, one line under it and one button; nothing else.
+   data-calm says where the picture is plain: top (the default: the words in the upper part, the subject
+   below), centre or bottom.
+   <section class="hero hero--bleed-centre" data-calm="top" data-enter="fade"><img class="hero__bg" ..>
+     <div class="wrap"><div class="hero-text"><div class="hero__text" data-enter-copy>
+       <h1>..</h1><p class="hero__lead">..</p><div class="btn-row"><a class="btn btn--primary">..</a></div>
+     </div></div></div></section> */
+main > .hero--bleed-centre { padding: calc(var(--nav) + var(--s-7)) 0 var(--s-9); }
+.hero--bleed-centre > .wrap > .hero-text { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; height: 100%; }
+.hero--bleed-centre[data-calm="centre"] > .wrap > .hero-text { justify-content: center; }
+.hero--bleed-centre[data-calm="bottom"] > .wrap > .hero-text { justify-content: flex-end; }
+.hero--bleed-centre[data-calm="centre"] { padding-block: var(--nav); }
+.hero--bleed-centre .hero__text { display: flex; flex-direction: column; align-items: center; gap: var(--s-5); width: min(100%, 1000px); text-align: center; }
+.hero--bleed-centre .hero__text > * { margin: 0; }
+:root:root .hero.hero--bleed-centre h1 { font-size: var(--lya-h1, var(--lya-large)); line-height: 1; text-wrap: balance; }
+:root:root .hero.hero--bleed-centre p.hero__lead { font-size: var(--t-lead); line-height: 1.45; max-width: 60ch; color: #fff; text-wrap: balance; }
+.hero--bleed-centre .btn-row { justify-content: center; margin-top: var(--s-2); }
+@media (max-width: 639px) {
+  main > .hero--bleed-centre { padding: calc(var(--nav) + var(--s-8)) 0 calc(var(--s-8) + var(--bar, 0px)); }
+  .hero--bleed-centre .hero__text { gap: var(--s-4); }
+}
