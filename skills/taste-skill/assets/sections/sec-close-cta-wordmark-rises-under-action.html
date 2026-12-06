@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-close-cta-wordmark-rises-under-action</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-close-cta-wordmark-rises-under-action: the name is the last thing on the page. A head row: the heading on columns
+   1 to 7, the button on the right line. Under it the client's name in the display face across the wrap, as large as
+   the wrap holds, one photograph of the work set into it as a pill between the two words (the editorial hero's move); each letter rises from below as the section scrolls in (data-scroll="scrub" with data-range="enter",
+   --i per letter), so the name assembles left to right and stands still once the section is on screen. The name and its pill are
+   decoration here (aria-hidden): the heading carries the words. */
+[data-pattern="sec-close-cta-wordmark-rises-under-action"] {
+  & :is(h2 + *, h2 + p + *) { margin-top: 0; }
+  padding-bottom: 0 !important;
+  & .head { display: flex; justify-content: space-between; align-items: end; gap: var(--s-6); flex-wrap: wrap; }
+  & .head h2 { max-width: 14ch; }
+  & .name { display: flex; align-items: baseline; margin-top: var(--s-9); overflow: clip; padding: .14em 0 .04em;
+    font: var(--display-weight) clamp(44px, 16.8vw, 246px)/.86 var(--font-display); letter-spacing: -.02em; white-space: nowrap; }
+  & .name span { display: inline-block; }
+  & .name .word-photo { flex: none; width: 1.5em; height: .62em; margin: 0 .08em; align-self: center; border-radius: 999px; overflow: hidden; translate: 0 .04em; }
+  & .name .word-photo img { width: 100%; height: 100%; object-fit: cover; }
+}
+html.m-live [data-pattern="sec-close-cta-wordmark-rises-under-action"] .name span { translate: 0 calc((1 - min(1, var(--m-p) * 1.6 - var(--i) * .045)) * 100%); will-change: translate; }
+@media (max-width: 639px) {
+  [data-pattern="sec-close-cta-wordmark-rises-under-action"] {
+    & .head .btn { width: 100%; }
+    & .name { margin-top: var(--s-8); }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-close-cta-wordmark-rises-under-action" class="brand-studio ground-inverse">
+  <div class="wrap" data-scroll="scrub" data-range="enter">
+    <div class="head">
+      <h2 data-reveal="lines">Have a building in mind?</h2>
+      <a class="btn btn--primary" href="#contact" data-reveal="up">Start a conversation</a>
+    </div>
+    <p class="name" aria-hidden="true"><span style="--i:0">F</span><span style="--i:1">i</span><span style="--i:2">e</span><span style="--i:3">l</span><span style="--i:4">d</span><span style="--i:5" class="word-photo"><img src="../photos/img/m124613442-1200.webp" alt="" loading="lazy"></span><span style="--i:6">O</span><span style="--i:7">f</span><span style="--i:8">f</span><span style="--i:9">i</span><span style="--i:10">c</span><span style="--i:11">e</span></p>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

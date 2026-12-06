@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-close-cta-centred-heading-band-turns-colour</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-close-cta-centred-heading-band-turns-colour: the page ends in its colour. The section is on the brand ground but
+   arrives on the page's own (data-scroll="turn"), then turns once as it reaches the upper half, so the last screen
+   changes colour as the visitor gets there. Centred: the heading (two lines at most), one line and the button; under
+   them three photographs of finished work across the wrap, rising one after another. */
+[data-pattern="sec-close-cta-centred-heading-band-turns-colour"] {
+  & :is(h2 + *, h2 + p + *) { margin-top: 0; }
+  & .in { display: grid; justify-items: center; text-align: center; gap: var(--s-5); margin-bottom: var(--s-9); }
+  & .work { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); margin: 0; }
+  & .work img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-md); }
+  & h2 { max-width: 16ch; font-size: clamp(40px, 3.4vw + 26px, 76px); line-height: 1.04; }
+  & .in > p { font-size: var(--t-lead); max-width: 36ch; color: var(--muted); }
+  & .btn { margin-top: var(--s-5); }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-close-cta-centred-heading-band-turns-colour"] {
+    & .in { margin-bottom: var(--s-8); }
+    & .work { grid-template-columns: 1fr 1fr; gap: 12px; }
+    & .work img:first-child { grid-column: 1 / -1; }
+    & .btn { width: 100%; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-close-cta-centred-heading-band-turns-colour" data-align="centre" class="brand-service ground-brand" data-scroll="turn">
+  <div class="wrap"><div class="in">
+    <h2 data-reveal="lines">Let us draw your next building</h2>
+    <p data-reveal="up">A first meeting is free. Bring the plot, a sketch or only an idea.</p>
+    <a class="btn btn--primary" href="#contact" data-reveal="up">Book a first meeting</a>
+  </div>
+  <figure class="work" data-reveal="stagger">
+    <img src="../photos/img/m58833482-1200.webp" alt="A long white living room with factory windows in a converted warehouse" loading="lazy">
+    <img src="../photos/img/m61681665-1200.webp" alt="A white loft corner with a tall window" loading="lazy">
+    <img src="../photos/img/m61682828-1200.webp" alt="A white dining corner with a round table and wall shelves" loading="lazy">
+  </figure>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

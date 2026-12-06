@@ -252,7 +252,7 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
     assert.deepEqual(issues, [], m.id);
     if (patternAlign(m.id) === 'centre' && m.id.startsWith('sec-')) centredKits++;
   }
-  assert.equal(centredKits, 6, 'six kit sections centre their heading');
+  assert.equal(centredKits, 7, 'seven kit sections centre their heading');
   // the other way: the v2.5.4 statement section and its manifest entry, and a centred kit section without the attribute
   const oldStatement = '<section data-pattern="sec-pinned-centred-statement-char-reveal" class="brand-service ground-base"><div class="pin" data-scroll="words" data-range="contain"><div class="stage"><div class="wrap inner"><p class="label">What we hold to</p><p class="statement" data-words>We draw buildings that are cheap to heat, easy to mend and good to live in for a hundred years.</p><p class="who">Holm Arkitekter, since 1998</p></div></div></div></section>';
   assert.deepEqual(kitIssues('sec-pinned-centred-statement-char-reveal', oldStatement, { needs: { statement: '15-25 words' } }), ['its pattern centres the heading and the <section> has no data-align="centre"', 'needs.statement asks for 15 to 25 words', 'no h2 of 4 to 8 words']);

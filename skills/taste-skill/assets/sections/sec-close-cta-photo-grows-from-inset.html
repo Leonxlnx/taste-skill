@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-close-cta-photo-grows-from-inset</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-close-cta-photo-grows-from-inset: the close opens onto the place. A head row: the heading on columns 1 to 7, the
+   terms and the button on 8 to 12 at the row's foot. Then one landscape photograph across the wrap, 640px tall at
+   1440, which starts as an inset frame (scale .76, rounded) and grows to the wrap's full width as it reaches the
+   middle of the screen (data-scroll="grow"); the picture inside settles from 1.16 at the same time. */
+[data-pattern="sec-close-cta-photo-grows-from-inset"] {
+  & :is(h2 + *, h2 + p + *) { margin-top: 0; }
+  & .head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: end; margin-bottom: var(--head-gap); }
+  & .head h2 { grid-column: 1 / span 7; }
+  & .act { grid-column: 9 / -1; display: grid; gap: var(--s-4); justify-items: start; }
+  & .act p { color: var(--muted); }
+  & .grow { height: min(640px, calc(100vh - 160px)); overflow: hidden; margin: 0; border-radius: var(--r-md); }
+  & .grow img { width: 100%; height: 100%; object-fit: cover; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-close-cta-photo-grows-from-inset"] {
+    & .head { grid-template-columns: 1fr; gap: var(--s-5); }
+    & :is(.head h2, .act) { grid-column: 1 / -1; }
+    & .grow { height: 480px; }
+  }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-close-cta-photo-grows-from-inset"] {
+    & .act .btn { width: 100%; }
+    & .act { justify-items: stretch; }
+    & .grow { height: 420px; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-close-cta-photo-grows-from-inset" class="brand-place ground-base">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">Come up for the weekend</h2>
+      <div class="act" data-reveal="up"><p>Two nights with breakfast, from NOK 3,400 for two.</p><a class="btn btn--primary" href="#book">Book a room</a></div>
+    </div>
+  <figure class="grow" data-scroll="grow"><img src="../photos/img/m111881197-2400.webp" alt="The valley down to the grey fjord below the hotel, rust and moss on the slopes" loading="lazy"></figure>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

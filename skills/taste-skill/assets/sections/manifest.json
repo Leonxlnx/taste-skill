@@ -857,5 +857,209 @@
    "hover:press"
   ],
   "summary": "A beta sign-up for a game: the platforms as three tiles with one-colour icons to tick, the email, an age check and one button."
+ },
+ {
+  "id": "sec-close-cta-drifting-photos-card",
+  "file": "assets/sections/sec-close-cta-drifting-photos-card.html",
+  "kinds": [
+   "place",
+   "service",
+   "product"
+  ],
+  "form": "close-cta",
+  "needs": {
+   "photos": 5,
+   "headline": true,
+   "action": 1,
+   "demoPhotos": [
+    "assets/photos/img/m62122014-1200.webp",
+    "assets/photos/img/m61665671-1200.webp",
+    "assets/photos/img/m61638395-1200.webp",
+    "assets/photos/img/m111881197-1200.webp",
+    "assets/photos/img/m108358720-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "scroll:scrub",
+   "hover:press"
+  ],
+  "summary": "The close as one deep field: a one-line heading and the button at the top left, small photographs of the place drifting across the rest at their own depths as the page scrolls, two of them softly out of focus."
+ },
+ {
+  "id": "sec-close-cta-two-paths-with-letter-card",
+  "file": "assets/sections/sec-close-cta-two-paths-with-letter-card.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "close-cta",
+  "needs": {
+   "headline": true,
+   "actions": 2,
+   "form": "email"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "hover:press"
+  ],
+  "summary": "A close with two paths on a dark ground: the heading and the trial and demo buttons on the left, and for those not ready a card with a line icon, two lines and an email field."
+ },
+ {
+  "id": "sec-close-cta-offer-line-under-display-title",
+  "file": "assets/sections/sec-close-cta-offer-line-under-display-title.html",
+  "kinds": [
+   "product",
+   "service",
+   "place"
+  ],
+  "form": "close-cta",
+  "needs": {
+   "photos": 1,
+   "headline": true,
+   "offer": "one price line",
+   "action": 1,
+   "demoPhotos": [
+    "assets/photos/img/m61713130-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:count",
+   "reveal:up",
+   "reveal:clip",
+   "scroll:parallax",
+   "hover:press"
+  ],
+  "summary": "A printed-looking close: a large two-line title, the offer as one serif price line whose number counts up once, a small pill button and one line of terms, beside one photograph of what is sold."
+ },
+ {
+  "id": "sec-close-cta-centred-heading-band-turns-colour",
+  "file": "assets/sections/sec-close-cta-centred-heading-band-turns-colour.html",
+  "kinds": [
+   "service",
+   "software",
+   "product",
+   "studio"
+  ],
+  "form": "close-cta",
+  "needs": {
+   "photos": 3,
+   "headline": true,
+   "action": 1,
+   "demoPhotos": [
+    "assets/photos/img/m58833482-1200.webp",
+    "assets/photos/img/m61681665-1200.webp",
+    "assets/photos/img/m61682828-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "scroll:turn",
+   "hover:press"
+  ],
+  "summary": "The close arrives on the page's ground and turns to the brand ground as it reaches the upper half of the screen: a centred two-line heading, one line and the button over three photographs of finished work."
+ },
+ {
+  "id": "sec-close-cta-split-line-beside-staged-photo",
+  "file": "assets/sections/sec-close-cta-split-line-beside-staged-photo.html",
+  "kinds": [
+   "product",
+   "place"
+  ],
+  "form": "close-cta",
+  "needs": {
+   "photos": 1,
+   "headline": true,
+   "actions": 2,
+   "demoPhotos": [
+    "assets/photos/img/m61874604-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:clip",
+   "scroll:parallax",
+   "hover:press"
+  ],
+  "summary": "A close split in two: the heading, one line and two buttons on the left, a tall photograph of the product in someone's hands on the right, drawn open and drifting slower than the page."
+ },
+ {
+  "id": "sec-close-cta-game-dialog-window",
+  "file": "assets/sections/sec-close-cta-game-dialog-window.html",
+  "kinds": [
+   "gaming"
+  ],
+  "form": "close-cta",
+  "needs": {
+   "headline": true,
+   "actions": 2,
+   "date": "the release day"
+  },
+  "motion": [
+   "reveal:scale",
+   "reveal:lines",
+   "reveal:stagger",
+   "hover:press"
+  ],
+  "summary": "A game's close drawn as one of its own interface windows: a title bar, a line icon, the release heading, one line and the wishlist and trailer buttons, set on a quiet grid of dots."
+ },
+ {
+  "id": "sec-close-cta-wordmark-rises-under-action",
+  "file": "assets/sections/sec-close-cta-wordmark-rises-under-action.html",
+  "kinds": [
+   "service",
+   "studio",
+   "product"
+  ],
+  "form": "close-cta",
+  "needs": {
+   "photos": 1,
+   "headline": true,
+   "action": 1,
+   "name": "the client's name, short",
+   "demoPhotos": [
+    "assets/photos/img/m124613442-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "scroll:scrub",
+   "hover:press"
+  ],
+  "summary": "The close as a head row (heading left, button right) over the client's name set across the whole wrap with one photograph of their work set into it as a pill, the letters rising out of the section's foot one after another as it scrolls in."
+ },
+ {
+  "id": "sec-close-cta-photo-grows-from-inset",
+  "file": "assets/sections/sec-close-cta-photo-grows-from-inset.html",
+  "kinds": [
+   "place",
+   "product"
+  ],
+  "form": "close-cta",
+  "needs": {
+   "photos": 1,
+   "headline": true,
+   "action": 1,
+   "demoPhotos": [
+    "assets/photos/img/m111881197-2400.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "scroll:grow",
+   "hover:press"
+  ],
+  "summary": "A place's close: a head row with the heading, one line of terms and the button, then one landscape photograph that grows from an inset frame to the full width of the wrap as it reaches the middle of the screen."
  }
 ]

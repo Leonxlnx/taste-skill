@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-close-cta-drifting-photos-card</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-close-cta-drifting-photos-card: the ask and the place in one card. A rounded card on the surface tone across the
+   wrap; the heading (one line at 1440), one line and the button at its top left; five small photographs of the place at
+   three sizes over the lower and right parts, two softened as if out of focus, all inside the wrap's lines. As the
+   stage crosses the screen each photograph drifts at its own speed (data-scroll="scrub", --d per photograph), so the
+   field reads deep. Without script and on a phone they sit still where the layout puts them. */
+[data-pattern="sec-close-cta-drifting-photos-card"] {
+  & :is(h2 + *, h2 + p + *) { margin-top: 0; }
+  & .card { position: relative; overflow: clip; min-height: 640px; }
+  & .copy { position: relative; z-index: 2; display: grid; gap: var(--s-5); justify-items: start; max-width: 760px; }
+  & .copy p { color: var(--muted); font-size: var(--t-lead); }
+  & .copy .btn { margin-top: var(--s-3); }
+  & .ph { position: absolute; margin: 0; border-radius: var(--r-md); overflow: hidden; width: var(--w); aspect-ratio: var(--r, 4 / 5); left: var(--x); top: var(--y); }
+  & .ph img { width: 100%; height: 100%; object-fit: cover; }
+  & .ph.soft { filter: blur(3px); opacity: .9; }
+}
+html.m-live [data-pattern="sec-close-cta-drifting-photos-card"] .ph { translate: 0 calc((.5 - var(--m-p)) * var(--d, 80px)); will-change: translate; }
+@media (max-width: 1023px) {
+  [data-pattern="sec-close-cta-drifting-photos-card"] .card { min-height: 680px; }
+  [data-pattern="sec-close-cta-drifting-photos-card"] .ph { --w2: calc(var(--w) * .8); width: var(--w2); }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-close-cta-drifting-photos-card"] {
+    & .card { min-height: 0; display: grid; gap: var(--s-7); }
+    & .pics { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; align-items: stretch; }
+    & .ph { aspect-ratio: auto; min-height: 140px; }
+    & .ph img { position: absolute; inset: 0; }
+    & .ph, & .ph.soft { position: relative; left: auto; top: auto; width: auto; translate: none; filter: none; opacity: 1; }
+    & .ph:nth-child(1) { grid-column: 1 / span 4; }
+    & .ph:nth-child(2) { grid-column: 5 / span 2; }
+    & .ph:nth-child(3) { grid-column: 1 / span 2; }
+    & .ph:nth-child(4) { grid-column: 3 / span 4; }
+    & .ph:nth-child(n+5) { display: none; }
+  }
+  html.m-live [data-pattern="sec-close-cta-drifting-photos-card"] .ph { translate: none; }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-close-cta-drifting-photos-card" class="brand-place ground-surface">
+  <div class="wrap">
+    <div class="card" data-scroll="scrub">
+      <div class="copy">
+        <h2 data-reveal="lines">Stay a night above the fjord</h2>
+        <p data-reveal="up">Twelve rooms, breakfast until eleven, the sauna on the jetty.</p>
+        <a class="btn btn--primary" href="#book" data-reveal="up">Book a room</a>
+      </div>
+      <div class="pics" data-reveal="stagger">
+        <figure class="ph" style="--w: 300px; --x: 0%; --y: 300px; --r: 4 / 3; --d: 120px"><img src="../photos/img/m62122014-1200.webp" alt="A bright bedroom with a white bed and long curtains" loading="lazy"></figure>
+        <figure class="ph" style="--w: 150px; --x: 36%; --y: 420px; --d: 220px"><img src="../photos/img/m61665671-1200.webp" alt="Breakfast plates of toast and greens on a white table" loading="lazy"></figure>
+        <figure class="ph" style="--w: 260px; --x: 62%; --y: 200px; --d: 80px"><img src="../photos/img/m61638395-1200.webp" alt="The lodge dining room with tall windows facing snowy mountains" loading="lazy"></figure>
+        <figure class="ph soft" style="--w: 180px; --x: 85%; --y: 430px; --r: 1; --d: 260px"><img src="../photos/img/m111881197-1200.webp" alt="The valley down to the grey fjord" loading="lazy"></figure>
+        <figure class="ph soft" style="--w: 120px; --x: 27%; --y: 470px; --r: 1; --d: 300px"><img src="../photos/img/m108358720-1200.webp" alt="" loading="lazy"></figure>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-close-cta-two-paths-with-letter-card</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-close-cta-two-paths-with-letter-card: buy now, or stay in touch. Columns 1 to 6: the heading, one line and the
+   two buttons. Columns 8 to 12: a card on the lighter dark tone with one line icon, a small heading, two lines and an
+   email field joined to a round arrow button. The card arrives after the words; its arrow steps forward on hover. */
+[data-pattern="sec-close-cta-two-paths-with-letter-card"] {
+  & :is(h2 + *, h2 + p + *) { margin-top: 0; }
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: start; }
+  & .copy { grid-column: 1 / span 6; display: grid; gap: var(--s-5); justify-items: start; }
+  & .copy p { color: var(--muted); font-size: var(--t-lead); max-width: 34ch; }
+  & .btn-row { margin-top: var(--s-3); }
+  & .letter { grid-column: 8 / -1; background: var(--surface); border-radius: var(--r-lg); padding: 40px; display: grid; gap: var(--s-4); }
+  & .letter svg.ic { width: 32px; height: 32px; color: var(--ink); }
+  & .letter h3 { font-size: 22px; }
+  & .letter > p { color: var(--ink); }
+  & .form { display: block; margin-top: var(--s-3); }
+  & .row { display: flex; gap: var(--s-2); }
+  & .row input { flex: 1; min-width: 0; background: var(--bg); border-color: transparent; border-radius: 999px; padding: 0 var(--s-5); }
+  & .row input:focus { border-color: var(--ink); }
+  & .go { width: 44px; padding: 0; border-radius: 999px; flex: none; }
+  & .go svg { width: 18px; height: 18px; transition: translate 300ms var(--m-out-ease); }
+  & .go:hover svg { translate: 3px 0; }
+  & .btn[aria-busy="true"] { opacity: .72; cursor: progress; }
+  & .field__error, & .form__status:not(:empty) { margin-top: var(--s-2); }
+  & .terms { color: var(--muted); font-size: var(--t-small); margin-top: var(--s-3); }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-close-cta-two-paths-with-letter-card"] {
+    & .cols { grid-template-columns: 1fr; gap: var(--head-gap); }
+    & :is(.copy, .letter) { grid-column: 1 / -1; }
+  }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-close-cta-two-paths-with-letter-card"] {
+    & .btn-row, & .btn-row .btn { width: 100%; }
+    & .letter { padding: 24px 20px; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-close-cta-two-paths-with-letter-card" class="brand-sw ground-inverse">
+  <div class="wrap"><div class="cols">
+    <div class="copy">
+      <h2 data-reveal="lines">Close your next month in days</h2>
+      <p data-reveal="up">Free for 30 days with your own ledger. No card, and your data leaves with you.</p>
+      <div class="btn-row" data-reveal="up"><a class="btn btn--primary" href="#start">Start free trial</a><a class="btn btn--secondary" href="#demo">Book a demo</a></div>
+    </div>
+    <div class="letter" data-reveal="up">
+      <svg class="ic" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="24" height="18" rx="2"/><path d="m5 9 11 8 11-8"/></svg>
+      <h3>Not ready yet?</h3>
+      <p>One letter a month on faster closes. Read it until the timing is right.</p>
+      <form class="form" action="mailto:letters@ledgerline.example" method="post" enctype="text/plain" data-endpoint="" data-sent="You are on the list. The next letter comes on the first Monday." novalidate>
+        <div class="field"><label for="tpl-email">Work email</label>
+          <div class="row">
+            <input id="tpl-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="tpl-email-err">
+            <button class="btn btn--secondary go" type="submit" aria-label="Subscribe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
+          </div>
+          <p class="field__error" id="tpl-email-err" hidden>Write an email address with an @, like name@company.com.</p></div>
+        <p class="terms">Opens your email with the request filled in.</p>
+        <p class="form__status" role="status" data-form-status></p>
+      </form>
+    </div>
+  </div></div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+<script type="module">import { forms } from '../motion/parts/form-states/forms.js'; forms();</script>
+</body>
+</html>
