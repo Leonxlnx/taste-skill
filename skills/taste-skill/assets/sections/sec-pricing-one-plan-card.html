@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-action="ink" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-pricing-one-plan-card</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-pricing-one-plan-card: one membership, one card across the wrap. The heading on the left line; under it one
+   card on the page's other ground (radius 16, 48px in) split on its own twelve columns: on the first five the
+   plan's name and line, the price in the display face at 112px with its unit, the yearly figure, a full-width
+   button and the term; on the last six what a year of it holds, four lines with an icon each, parted by space. Under the card, on
+   the card's inner line, one quiet row for the one add-on and its price. The card rises, the lines stagger. On a
+   phone: the card holds price, button, then the lines; the add-on row under it, on the wrap's edge. Fits one membership or
+   subscription (a workshop, a clinic, a club, a single software plan): one price, a buy box. */
+[data-pattern="sec-pricing-one-plan-card"] {
+  & h2 { max-width: 14ch; }
+  & .plan { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); padding: var(--s-7); border-radius: var(--r-lg); background: var(--surface); }
+  & .buy { grid-column: 1 / span 5; display: flex; flex-direction: column; align-items: stretch; }
+  & :is(.buy, .holds) h3 { font-family: var(--font-text); font-weight: 500; font-size: var(--t-card); line-height: 1.3; letter-spacing: 0; }
+  & .buy > p { margin: var(--s-2) 0 0; color: var(--muted); }
+  & .price { display: flex; align-items: baseline; gap: var(--s-3); margin-top: var(--s-7) !important; color: var(--ink) !important; }
+  & .price b { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(72px, 7.8vw, 112px); line-height: .85; font-variant-numeric: lining-nums; }
+  & .price span { font-size: var(--t-lead); }
+  & .buy .yr { margin-top: var(--s-3); }
+  & .buy .btn { margin-top: var(--s-6); width: 100%; }
+  & .buy .terms { margin: var(--s-3) 0 0; color: var(--muted); text-align: center; }
+  & .holds { grid-column: 7 / -1; display: grid; gap: var(--s-5); align-content: start; }
+  & .holds ul { display: grid; gap: var(--s-4); }
+  & .holds li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: var(--s-3); align-items: start; }
+  & .holds li svg { margin-top: 2px; color: var(--muted); }
+  & .holds li b { font-weight: 500; }
+  & .holds li span { display: block; color: var(--muted); }
+  & .extra { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) var(--s-5); margin-top: var(--s-5); padding-inline: var(--s-7); }
+  & .extra b { font-weight: 500; }
+  & .extra span { color: var(--muted); }
+  & .extra .link { margin-left: auto; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-pricing-one-plan-card"] .buy { grid-column: 1 / span 6; }
+  [data-pattern="sec-pricing-one-plan-card"] .holds { grid-column: 8 / -1; }
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-pricing-one-plan-card"] .plan { padding: var(--s-6); row-gap: var(--s-7); }
+  [data-pattern="sec-pricing-one-plan-card"] .buy, [data-pattern="sec-pricing-one-plan-card"] .holds { grid-column: 1 / -1; }
+  [data-pattern="sec-pricing-one-plan-card"] .extra { padding-inline: var(--s-6); }
+  [data-pattern="sec-pricing-one-plan-card"] .extra .link { margin-left: 0; padding-block: 10px; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-pricing-one-plan-card"] .plan { padding: var(--s-5); }
+  [data-pattern="sec-pricing-one-plan-card"] .extra { padding-inline: 0; flex-direction: column; }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-pricing-one-plan-card" class="brand-product ground-surface">
+<div class="wrap">
+    <h2 data-reveal="lines">Your bike, looked after all year</h2>
+    <div class="plan" data-reveal="up">
+      <div class="buy">
+        <h3>Workshop membership</h3>
+        <p>For one bike, at the Ferrygate workshop.</p>
+        <p class="price"><b>€12</b><span>a month</span></p>
+        <p class="yr">Or €120 a year, paid once.</p>
+        <a class="btn btn--primary" href="#join">Become a member</a>
+        <p class="terms">Stop at the end of any month.</p>
+      </div>
+      <div class="holds">
+        <h3>A year of it</h3>
+        <ul data-reveal="stagger">
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><div><b>Two full services</b><span>Booked when it suits you.</span></div></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><div><b>Punctures while you wait</b><span>Tube and labour, as often as it happens.</span></div></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/></svg><div><b>A loan bike</b><span>While yours is on the stand.</span></div></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg><div><b>10% off parts and tyres</b><span>Fitted or to take home.</span></div></li>
+        </ul>
+      </div>
+    </div>
+    <p class="extra" data-reveal="up"><b>A second bike at home?</b><span>Add it for €6 a month.</span><a class="link" href="#join">Add it when you join</a></p>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
