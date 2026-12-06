@@ -269,6 +269,36 @@
    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
    "page": "https://commons.wikimedia.org/wiki/File:Drip_brewing_(Unsplash).jpg",
    "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-m61663184-1800.webp",
+   "files": [
+    "photo-m61663184-1200.webp",
+    "photo-m61663184-1800.webp",
+    "photo-m61663184-780x975.webp"
+   ],
+   "id": "m61663184",
+   "alt": "Rows of pains au chocolat on bakery trays",
+   "by": "Mink Mingle",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Mink_Mingle_2017_(Unsplash).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-m61660046-1200.webp",
+   "files": [
+    "photo-m61660046-300.webp",
+    "photo-m61660046-600.webp",
+    "photo-m61660046-1200.webp"
+   ],
+   "id": "m61660046",
+   "alt": "Croissants on a baking tray just out of the oven",
+   "by": "Olia Gozha",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Rivne,_Ukraine_(Unsplash).jpg",
+   "source": "Wikimedia Commons"
   }
  ]
 }
