@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-action="ink" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-product-grid-mood-photo-break</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-product-grid-mood-photo-break: a heading with the count beside it, then a row of four product tiles (4:5, square corners): a name, a price at
+   the right, one small line. Then one wide photograph of the material itself (21:9), drawn open and drifting slower
+   than the page, with one offer on a card in the page's paper colour at its lower left: name, price, button. Then
+   the grid goes on. Each tile's photograph grows 4% under the pointer and a round 44px add button rises in its
+   corner (always there on touch). Two columns on a phone; the offer card sits under its photograph. */
+[data-pattern="sec-product-grid-mood-photo-break"] {
+  & h2 { max-width: 16ch; }
+  & h2 sup { font-family: var(--font-text); font-size: var(--t-lead); font-weight: 400; letter-spacing: 0; color: var(--muted); vertical-align: super; margin-left: .3em; }
+  & .grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-7) var(--s-5); list-style: none; margin-inline: 0; margin-bottom: 0; padding: 0; }
+  & .tile { position: relative; display: grid; gap: var(--s-4); align-content: start; }
+  & .pic { position: relative; aspect-ratio: 4 / 5; overflow: clip; background: var(--surface); }
+  & .pic a { display: block; height: 100%; }
+  & .pic img { width: 100%; height: 100%; object-fit: cover; }
+  & .add { position: absolute; right: var(--s-3); bottom: var(--s-3); display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--p-bg); color: var(--p-ink); cursor: pointer; transition: opacity var(--m-out) var(--m-ease), translate 300ms var(--m-out-ease), background-color var(--m-out) var(--m-ease), color var(--m-out) var(--m-ease); }
+  & .add:hover { background: var(--p-ink); color: var(--p-bg); }
+  & .add:active { scale: .96; }
+  & .cap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-1) var(--s-4); align-items: baseline; }
+  & .cap h3 { font-family: var(--font-text); font-weight: 500; font-size: var(--t-body); line-height: 1.4; letter-spacing: 0; }
+  & .cap h3 a { text-decoration: none; }
+  & .cap h3 a::after { content: ""; position: absolute; inset: 0 0 0 0; }
+  & .tile .add { z-index: 1; }
+  & .price { font-variant-numeric: tabular-nums; }
+  & .cap p { grid-column: 1 / -1; font-size: var(--t-small); color: var(--muted); }
+  & .mood { position: relative; margin-block: var(--s-8); }
+  & .mood figure { margin: 0; aspect-ratio: 21 / 9; overflow: clip; --depth: 64px; }
+  & .mood figure img { width: 100%; height: 100%; object-fit: cover; }
+  & .offer { position: absolute; left: var(--s-5); bottom: var(--s-5); display: grid; gap: var(--s-2); justify-items: start; width: min(340px, calc(100% - 2 * var(--s-5))); padding: var(--s-5); background: var(--bg); }
+  & .offer h3 { font-family: var(--font-text); font-weight: 500; font-size: var(--t-card); letter-spacing: 0; }
+  & .offer p { color: var(--muted); }
+  & .offer .btn { margin-top: var(--s-3); }
+}
+@media (hover: hover) {
+  [data-pattern="sec-product-grid-mood-photo-break"] .add { opacity: 0; translate: 0 8px; }
+  [data-pattern="sec-product-grid-mood-photo-break"] .tile:hover .add, [data-pattern="sec-product-grid-mood-photo-break"] .add:focus-visible { opacity: 1; translate: 0 0; }
+}
+@media (max-width: 899px) { [data-pattern="sec-product-grid-mood-photo-break"] .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 639px) {
+  [data-pattern="sec-product-grid-mood-photo-break"] .grid4 { gap: var(--s-6) var(--s-3); }
+  [data-pattern="sec-product-grid-mood-photo-break"] .mood { margin-block: var(--s-7); }
+  [data-pattern="sec-product-grid-mood-photo-break"] .mood figure { aspect-ratio: 4 / 3; }
+  [data-pattern="sec-product-grid-mood-photo-break"] .offer { position: static; width: auto; padding: var(--s-5) 0 0; }
+  [data-pattern="sec-product-grid-mood-photo-break"] .cap { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-product-grid-mood-photo-break" class="brand-product ground-base">
+<div class="wrap">
+    <h2 data-reveal="lines">Cut this week <sup>8</sup></h2>
+    <ul class="grid4" data-reveal="stagger">
+      <li class="tile"><div class="pic m-zoom"><a href="#eucalyptus-bunch" tabindex="-1" aria-hidden="true"><img src="../photos/img/m61805714-1200.webp" alt="A bunch of eucalyptus in a paper wrap on white" loading="lazy"></a><button class="add" type="button" aria-label="Add Eucalyptus bunch to the basket"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div><div class="cap"><h3><a href="#eucalyptus-bunch">Eucalyptus bunch</a></h3><span class="price">€14</span><p>Ten stems, three weeks in water</p></div></li>
+      <li class="tile"><div class="pic m-zoom"><a href="#stocks" tabindex="-1" aria-hidden="true"><img src="../photos/img/m61806629-1200.webp" alt="Purple stocks in a white enamel jug against a grey wall" loading="lazy"></a><button class="add" type="button" aria-label="Add Stocks to the basket"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div><div class="cap"><h3><a href="#stocks">Stocks</a></h3><span class="price">€22</span><p>Scented, sold by the armful</p></div></li>
+      <li class="tile"><div class="pic m-zoom"><a href="#field-tulips" tabindex="-1" aria-hidden="true"><img src="../photos/img/m61810283-1200.webp" alt="White and pink tulips in a white jug on a white table" loading="lazy"></a><button class="add" type="button" aria-label="Add Field tulips to the basket"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div><div class="cap"><h3><a href="#field-tulips">Field tulips</a></h3><span class="price">€18</span><p>Twenty, cut on the day</p></div></li>
+      <li class="tile"><div class="pic m-zoom"><a href="#green-stems" tabindex="-1" aria-hidden="true"><img src="../photos/img/m61806570-1200.webp" alt="Green stems in two glass bottles on a windowsill" loading="lazy"></a><button class="add" type="button" aria-label="Add Green stems to the basket"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div><div class="cap"><h3><a href="#green-stems">Green stems</a></h3><span class="price">€12</span><p>Two bottles for a windowsill</p></div></li>
+    </ul>
+    <div class="mood">
+      <figure data-reveal="clip" data-scroll="parallax"><img src="../photos/img/m61820493-1200.webp" alt="Eucalyptus leaves on loose cream linen" loading="lazy"></figure>
+      <div class="offer" data-reveal="up"><h3>The Sunday bunch</h3><p>Whatever is best that morning, tied in linen.</p><p class="price">€38</p><a class="btn btn--primary" href="#sunday">Order for Sunday</a></div>
+    </div>
+    <ul class="grid4" data-reveal="stagger">
+      <li class="tile"><div class="pic m-zoom"><a href="#one-white-stem" tabindex="-1" aria-hidden="true"><img src="../photos/img/m61815918-1200.webp" alt="A single white stem in a slim glass vase against a pale wall" loading="lazy"></a><button class="add" type="button" aria-label="Add One white stem to the basket"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div><div class="cap"><h3><a href="#one-white-stem">One white stem</a></h3><span class="price">€11</span><p>With its slim glass vase</p></div></li>
+      <li class="tile"><div class="pic m-zoom"><a href="#monstera-leaf" tabindex="-1" aria-hidden="true"><img src="../photos/img/m61806738-1200.webp" alt="A single monstera leaf in a clear glass vase on white" loading="lazy"></a><button class="add" type="button" aria-label="Add Monstera leaf to the basket"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div><div class="cap"><h3><a href="#monstera-leaf">Monstera leaf</a></h3><span class="price">€16</span><p>With its glass vase</p></div></li>
+      <li class="tile"><div class="pic m-zoom"><a href="#meadow-daisies" tabindex="-1" aria-hidden="true"><img src="../photos/img/m61808496-1200.webp" alt="Daisies in a glass by a bright window" loading="lazy"></a><button class="add" type="button" aria-label="Add Meadow daisies to the basket"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div><div class="cap"><h3><a href="#meadow-daisies">Meadow daisies</a></h3><span class="price">€8</span><p>A small jar of them</p></div></li>
+      <li class="tile"><div class="pic m-zoom"><a href="#peach-roses" tabindex="-1" aria-hidden="true"><img src="../photos/img/m61777844-1200.webp" alt="A wrapped bouquet of peach roses on a white cloth" loading="lazy"></a><button class="add" type="button" aria-label="Add Peach roses to the basket"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div><div class="cap"><h3><a href="#peach-roses">Peach roses</a></h3><span class="price">€28</span><p>Twelve, wrapped in paper</p></div></li>
+    </ul>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
