@@ -26,7 +26,7 @@
   "needsSetting": "a frame that reads as one kind of place (a snowy fjord from the air, a snowy ridge in a window): dealt only when --setting names all its terrain, and a land frame only with --own-land and its named place",
   "files": "local WebP files, smallest first: [{ w: real width, file: path under assets/photos }]. fetch copies them (no download): 1200 always, some also 1600, 1800, 2144 or 2400. A file over the cap (hero 400 KB, other 250 KB) is left out of the srcset. The hero's 2x at 1440 (2880) is not in the library",
   "lqip": "a 24 px WebP data URI of the picture: fetch --lqip puts it behind the <img> so a slow connection shows its colours, never an empty frame",
-  "craft": "the craft it shows (smith, weaving, printing, wood, instrument, bookbinding, sewing, leather; for a clinic dental or massage; for wellness sauna): another business's work unless the brief names that craft. A craft in --trade (blacksmith, loom, letterpress, bindery) deals only that craft; no craft named deals none of them (a smithy is never a weaver's bench, a bookshop never shows a bookbinder's hands). A clinic frame carries its speciality (dental, massage): a dentist's brief gets only dental frames, a physiotherapist's only massage hands, a plain clinic both; massage hands also go to wellness; a sauna frame goes only to a spa, sauna or bath-house brief, never to a yoga studio",
+  "craft": "the craft it shows (smith, weaving, printing, wood, instrument, bookbinding, sewing, leather; for a clinic dental or massage; for wellness sauna or yoga): another business's work unless the brief names that craft. A craft in --trade (blacksmith, loom, letterpress, bindery) deals only that craft; no craft named deals none of them (a smithy is never a weaver's bench, a bookshop never shows a bookbinder's hands). A clinic frame carries its speciality (dental, massage): a dentist's brief gets only dental frames, a physiotherapist's only massage hands, a plain clinic both; massage hands also go to wellness; a sauna frame goes only to a spa, sauna or bath-house brief and a yoga room only to a yoga or pilates studio",
   "licenceTag": "the Commons licence tag as the file page prints it (PD-author-FlickrPDM): the licence is the Public Domain Mark 1.0, licenceUrl its page; no permission is needed, the photographer is still named",
   "why": "weak entries: why it is never dealt (kept with its credit for the record; no file is copied)",
   "mood": "one line: the feeling of the frame, for choosing between two of one subject; never copy",
@@ -240,7 +240,7 @@
   },
   "wellness": {
    "for": "a spa, a sauna, a bath house, a massage or treatment room, a yoga or pilates studio, a retreat (a gym or climbing hall is gym, a clinic or physiotherapist is clinic)",
-   "show": "water, fog, forest, plants, pebbles and linen: calm surfaces; for a sauna or bath house the sauna itself (benches, the stove and its glowing stones, a bucket and ladle, a headrest on the bench, a towel on dark tiles; in a draft the whole sauna room) and massage hands",
+   "show": "water, fog, forest, plants, pebbles and linen: calm surfaces; for a sauna or bath house the sauna itself (benches, the stove and its glowing stones, a bucket and ladle, a headrest on the bench, a towel on dark tiles; in a draft the whole sauna room) and massage hands; for a yoga or pilates studio a yoga room corner (a draft)",
    "never": "a silhouette at sunrise; a stethoscope; a person posing; a body in a bath or pool; a resort pool at sunset",
    "lead": [
     "landscape",
@@ -427,7 +427,7 @@
   },
   "gym": {
    "for": "a gym, a climbing or bouldering hall, a boxing club, a personal trainer (a yoga or pilates studio is wellness)",
-   "show": "the equipment close and the hall with nobody in it (stock-2026-12-gym): a bouldering wall and its mats, a hand on a hold, a rope through a belay device, dumbbells, medicine balls; in a draft an empty training hall",
+   "show": "the equipment close and the hall with nobody in it (stock-2026-12-gym): bouldering volumes over a crash mat, ropes on a lead wall, dumbbells, medicine balls, a hand lifting a dumbbell; in a draft an empty training hall or an empty boxing ring",
    "never": "a body posing in a mirror, a face, a sweaty portrait, a brand on a plate, a bar or a wall; a whole hall outside a draft",
    "lead": [
     "room",
@@ -446,7 +446,7 @@
   },
   "clinic": {
    "for": "a clinic, a dental practice, a physiotherapist, a doctor's practice",
-   "show": "a calm treatment room and its instruments (stock-2026-12-dental): a dental chair in daylight (a draft), instruments on a tray or in a cassette, hands at work on a model, massage hands; no faces",
+   "show": "a calm treatment room and its instruments (stock-2026-12-dental): a dental chair in daylight or a treatment couch (a draft), instruments on a tray or a cloth, picks in a steel tray, hands at work on a model, massage hands; no faces",
    "never": "a patient's face or open mouth, a stethoscope still life, blood, a needle, an x-ray, another practice's sign; a whole treatment room outside a draft",
    "lead": [
     "room",
@@ -19512,7 +19512,6 @@
    "width": 4608,
    "height": 3456,
    "set": "stock-2026-12-sauna",
-   "lead": true,
    "files": [
     {
      "w": 1200,
@@ -19521,14 +19520,11 @@
     {
      "w": 1800,
      "file": "img/m61501320-1800.webp"
-    },
-    {
-     "w": 2400,
-     "file": "img/m61501320-2400.webp"
     }
    ],
    "lqip": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAACQBACdASoYABIAPu1ur1KppiQiqAgBMB2JZQDBzA36UiMHAPizK9thDfm9xwAA/gpksk91isJ3EMm/aIbnPZ38WpYo+KCsVIA5RYqAicZ471h5HlZ0viyyBrfv1R+jxF2TL84UFIQ4WuXYOPPBvsk+RhUSbhD8PbL4lgDL6AXmgAAA",
-   "craft": "sauna"
+   "craft": "sauna",
+   "moodOnly": true
   },
   {
    "id": "m169646709",
@@ -19608,7 +19604,8 @@
     }
    ],
    "lqip": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAABwBACdASoYABIAPu1urlIppiQiqAgBMB2JQBXDgeBf9xXVWrFIo55p7yLIwAD+Ta6hDMx7Y3n3W0V1FjDlCaHiqhfImLzNOPOjF6bvdaA62MWFyIVar0bX14ALgnwRuAVQuFC+Mg/2CxC5jIngtobLQLU4FHCAYArXrAcJAKndgNtvkN+IhG/eNGOHznAlMbGsAA==",
-   "craft": "sauna"
+   "craft": "sauna",
+   "moodOnly": true
   },
   {
    "id": "m60548536",
@@ -19648,7 +19645,8 @@
     }
    ],
    "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAADwAwCdASoYABAAPu1iqk4ppaQiMAgBMB2JagCdABVRZh+2s0xS0zKAAP6g1lxIbkq/jfIWCg8NuljGhhZfwEuuNza6+g13fqdd1Jet40ybQeKVSwJ3kkpNaXrzPRTrZF1d2dWX8+N9dBi1/IGknWT4NRwcoUzOEAA=",
-   "craft": "sauna"
+   "craft": "sauna",
+   "moodOnly": true
   },
   {
    "id": "m87201230",
@@ -19807,169 +19805,6 @@
    ],
    "lqip": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAACwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JYwC/OdwLf/S+PkWlrBr48ICE4HQAAP6jOH8mX6cZl7eD+onDCf9RRFzAjEPJzL7t0A2szmW6wUyypiiF3aowBng0fyoe4up4HDoQObKnpHL5xx2ytCHlq5dTen/0V1v5frjXWhvykxol0Tf0DOpE4XjU6NlS2+uGXVR7y1pBw1h37wvfCzfL+tWpDJrusMAAAA==",
    "craft": "sauna"
-  },
-  {
-   "id": "m186469050",
-   "source": "commons",
-   "alt": "Bouldering wall in yellow, black and white, set with holds over blue mats",
-   "subject": "room",
-   "motif": "bouldering wall",
-   "trades": [
-    "gym"
-   ],
-   "orientation": "landscape",
-   "ratio": 2.09,
-   "tone": "mid",
-   "colours": [
-    "black",
-    "moss green",
-    "sage",
-    "tan"
-   ],
-   "calm": "none",
-   "quality": 8,
-   "by": "Vatealyo",
-   "licence": "CC0 1.0",
-   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "page": "https://commons.wikimedia.org/wiki/File:Gorliz_sports_center_climbing_gym.jpg",
-   "width": 6890,
-   "height": 3296,
-   "set": "stock-2026-12-gym",
-   "lead": true,
-   "files": [
-    {
-     "w": 1200,
-     "file": "img/m186469050-1200.webp"
-    },
-    {
-     "w": 1800,
-     "file": "img/m186469050-1800.webp"
-    },
-    {
-     "w": 2400,
-     "file": "img/m186469050-2400.webp"
-    }
-   ],
-   "lqip": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAABQBACdASoYAAwAPu1iqU2ppaOiMAgBMB2JbACdAB9x+g783yKdPFfnEM0QAP6wxFRMe/Tg+ev2MVNoUFi2yxjmAlLvQsB+u8vRPkVS1umPnm9HaB1YhVrn/HDS7i0GnW3UHb03TmMRPtPZ4/R16uP0V0vfH3z24iYgx5U+CbxLsy/LBzKarUnExG/tvgqdMYrFkaD+doAvAAAA"
-  },
-  {
-   "id": "m165606478",
-   "source": "commons",
-   "alt": "Artificial rock wall set with coloured holds above black crash mats",
-   "subject": "detail",
-   "motif": "wall and crash mats",
-   "trades": [
-    "gym"
-   ],
-   "orientation": "landscape",
-   "ratio": 1.33,
-   "tone": "mid",
-   "colours": [
-    "grey",
-    "charcoal",
-    "slate blue",
-    "beige"
-   ],
-   "calm": "none",
-   "quality": 7,
-   "by": "Onychestra",
-   "licence": "CC0 1.0",
-   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "page": "https://commons.wikimedia.org/wiki/File:UGA_Bouldering_Wall.jpg",
-   "width": 4032,
-   "height": 3024,
-   "set": "stock-2026-12-gym",
-   "files": [
-    {
-     "w": 1200,
-     "file": "img/m165606478-1200.webp"
-    },
-    {
-     "w": 1800,
-     "file": "img/m165606478-1800.webp"
-    }
-   ],
-   "lqip": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAAAQBQCdASoYABIAPu1sqlGppaOiqAqpMB2JZQC7AA3aDpLChyd5GaFfHUxFjk3FalaAAPxiVfa0iYWvU2inHi2pkNEswLGzPpKF4kqB+3ZYvKKE0bTibYO0w9yl6jDnam5ZtPbDw7Jo4ZzJGJB16xHIF+dTmrB1UMNgShgcODYdi/Ce46jf/cSe+6gO1hqxadg1lBV9QKRxGnLnIsqTcRbF1CFnx2C50lTvoUpYAAA="
-  },
-  {
-   "id": "m34006023",
-   "source": "commons",
-   "alt": "Hand gripping a yellow hold on a dark climbing wall",
-   "subject": "hands",
-   "motif": "hand on a hold",
-   "trades": [
-    "gym"
-   ],
-   "orientation": "landscape",
-   "ratio": 1.46,
-   "tone": "dark",
-   "colours": [
-    "charcoal",
-    "black",
-    "brown",
-    "dark brown"
-   ],
-   "calm": "none",
-   "quality": 7,
-   "by": "Cpl. Charles Santamaria",
-   "licence": "Public Domain Mark 1.0",
-   "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-   "page": "https://commons.wikimedia.org/wiki/File:Aric_Pope,_recreational_attendant,_West_Gym,_grips_a_handle_on_the_rock-climbing_wall_at_the_West_Gym,_Marine_Corps_Air_Ground_Combat_Center_Twentynine_Palms,_Calif.,_June_3,_2014_140603-M-YE994-554.jpg",
-   "width": 5076,
-   "height": 3468,
-   "set": "stock-2026-12-gym",
-   "people": "hands",
-   "files": [
-    {
-     "w": 1200,
-     "file": "img/m34006023-1200.webp"
-    },
-    {
-     "w": 1800,
-     "file": "img/m34006023-1800.webp"
-    }
-   ],
-   "lqip": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAQBACdASoYABAAPu1kqk2ppaQiMAgBMB2JYgCdAGlf4DHIMX4f1FDUAAD+9XL11LuKqdwjsQeqczvYRjhWHRCs6h9NGk0K2GosTW96h5oxacVpdgeWLa4uNqqAHyHMHOX4pWQAAAA="
-  },
-  {
-   "id": "m62178720",
-   "source": "commons",
-   "alt": "Hands holding a rope that runs through a belay device",
-   "subject": "hands",
-   "motif": "rope and belay device",
-   "trades": [
-    "gym"
-   ],
-   "orientation": "portrait",
-   "ratio": 0.67,
-   "tone": "mid",
-   "colours": [
-    "charcoal",
-    "sage",
-    "grey",
-    "brown"
-   ],
-   "calm": "none",
-   "quality": 7,
-   "by": "Igor Ovsyannykov",
-   "licence": "CC0 1.0",
-   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "page": "https://commons.wikimedia.org/wiki/File:Vertical_Rock_Indoor_Climbing_Center,_Manassas,_United_States_(Unsplash).jpg",
-   "width": 4000,
-   "height": 6000,
-   "set": "stock-2026-12-gym",
-   "people": "hands",
-   "files": [
-    {
-     "w": 1200,
-     "file": "img/m62178720-1200.webp"
-    },
-    {
-     "w": 1800,
-     "file": "img/m62178720-1800.webp"
-    }
-   ],
-   "lqip": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAABQBACdASoQABgAPu1iqU2ppaOiMAgBMB2JYgCdACLEtJVlAdxuwepWN9ekAPfIlNVkLWxIEeWfA2omlM2KDXa0w2J2/0azbemO1hQTnThBkCQ3XNbO/QE6vH9JGBggESN7SqAhWoTzHlrNGlmho+DZqnuVijYhmhtg5stA0M2Lc+TS1U3L8JrrV1DeSVZAgU00phHKyFy+b5qs9GNwNAAA"
   },
   {
    "id": "m133494813",
@@ -20339,46 +20174,6 @@
    "craft": "dental"
   },
   {
-   "id": "m26503459",
-   "source": "commons",
-   "alt": "Dental instruments in a steel cassette on a blue cloth",
-   "subject": "detail",
-   "motif": "instrument cassette",
-   "trades": [
-    "clinic"
-   ],
-   "orientation": "landscape",
-   "ratio": 1.5,
-   "tone": "mid",
-   "colours": [
-    "dark brown",
-    "brown",
-    "olive",
-    "grey"
-   ],
-   "calm": "none",
-   "quality": 7,
-   "by": "Sgt. Marcy Sanchez",
-   "licence": "Public Domain Mark 1.0",
-   "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-   "page": "https://commons.wikimedia.org/wiki/File:Tools_used_in_dentistry_lay_on_a_table_for_use_during_an_exam_in_the_dental_clinic_on_Marine_Corps_Recruit_Depot_Parris_Island,_S.C.,_Jan._24,_2013_130124-M-EK666-002.jpg",
-   "width": 5616,
-   "height": 3744,
-   "set": "stock-2026-12-dental",
-   "files": [
-    {
-     "w": 1200,
-     "file": "img/m26503459-1200.webp"
-    },
-    {
-     "w": 1800,
-     "file": "img/m26503459-1800.webp"
-    }
-   ],
-   "lqip": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAADQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JbACdMoMYLJBz/4DvhIWoBLPtp0A3wAD+gpARqao54BxWifUOmklV+cHCE0wS2Ya5IpjPEOH3dqpjYo5PKXkCpMxf8H+6s+bk8Rt8XZzphqOQYegHXR2D+ji0kCEqA6KZWxviJA7rqgTJoCtqnfbMCPPqBdodZRIve9UlgnqiOhR/3Zpm6RTMAAA=",
-   "craft": "dental"
-  },
-  {
    "id": "m62311875",
    "source": "commons",
    "alt": "Wood-fired oven with a fire burning inside, the cook working behind it",
@@ -20695,6 +20490,244 @@
     }
    ],
    "lqip": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAADwAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JYwCdAA8lvr19HtklQo5gAP6Bi8P+0HvjeQdDecaQjqQPKSDhOzm/TrwtaO7cMw6LETkXy4ssE9+zE/Hcah4sg2meoZLWv36H0ozdZwWPL/brOz8cIvvXfLdSd0RQkcYtvccjQpZHdsz3AaxP3Luf/zDoD/4AAAA="
+  },
+  {
+   "id": "m167711167a",
+   "source": "commons",
+   "alt": "Grey bouldering wall set with yellow, red and black volumes above a blue crash mat",
+   "subject": "detail",
+   "motif": "bouldering volumes over the mat",
+   "trades": [
+    "gym"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "moss green",
+    "charcoal",
+    "slate blue",
+    "grey"
+   ],
+   "calm": "none",
+   "quality": 8,
+   "by": "Dimitrios Savva and Jarod Guest via Poly Haven",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Climbing_gym_%E2%80%93_Panorama_(Greg_Zaal_and_Jarod_Guest_via_Poly_Haven).jpg",
+   "width": 2400,
+   "height": 1600,
+   "set": "stock-2026-12-gym",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m167711167a-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m167711167a-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAADwAwCdASoYABAAPu1iqU2ppaQiMAgBMB2JYgCdABe7pIzP9HbPMpvYAM38c6JmRdBd2qVRik7YemuIRNY5g2yNzYYGAYdE0Wd1rxhJBnnqqCcpjhrDFjBRlnR0cRZYVi2Tca185DwdtWzght55moUajm+KPax9Rqsea6z/aCJAxdMQR2tIcAAA"
+  },
+  {
+   "id": "m167711167b",
+   "source": "commons",
+   "alt": "Ropes hanging from quickdraws on a grey lead wall set with red and pink holds",
+   "subject": "detail",
+   "motif": "ropes on the lead wall",
+   "trades": [
+    "gym"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "moss green",
+    "charcoal",
+    "grey",
+    "olive"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Dimitrios Savva and Jarod Guest via Poly Haven",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Climbing_gym_%E2%80%93_Panorama_(Greg_Zaal_and_Jarod_Guest_via_Poly_Haven).jpg",
+   "width": 2400,
+   "height": 1600,
+   "set": "stock-2026-12-gym",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m167711167b-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m167711167b-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAACQAwCdASoYABAAPu1kq04ppaQiMAgBMB2JZQCdABoOX46OfUsAAPZegpfhS8Wu4+MMl74O9h8RnncTGFgBty1X+FeDY+d2XX0oQqnPwP4zCuAA"
+  },
+  {
+   "id": "m167711167c",
+   "source": "commons",
+   "alt": "Corner of a climbing wall with holds and hanging ropes beside a raised platform",
+   "subject": "detail",
+   "motif": "wall corner and ropes",
+   "trades": [
+    "gym"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "moss green",
+    "grey",
+    "charcoal",
+    "olive"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Dimitrios Savva and Jarod Guest via Poly Haven",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Climbing_gym_%E2%80%93_Panorama_(Greg_Zaal_and_Jarod_Guest_via_Poly_Haven).jpg",
+   "width": 2400,
+   "height": 1600,
+   "set": "stock-2026-12-gym",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m167711167c-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m167711167c-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAACQAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JZwAAKmE6hvK9yzrAAP0hknJe3yr65H+IkrvomMsHCp4E1O6/DUp35OAYf/Ry8mDrLUhbsnrc4yPNN+kPTmVrlSKUvFEWsXKAMKmyAAA="
+  },
+  {
+   "id": "m133831356a",
+   "source": "commons",
+   "alt": "Empty boxing ring with blue ropes on a red floor, a heavy bag and skipping ropes on the wall",
+   "subject": "room",
+   "motif": "empty boxing ring",
+   "trades": [
+    "gym"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "charcoal",
+    "warm brown",
+    "grey",
+    "copper"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Sergej Majboroda via Poly Haven",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Basement_boxing_ring_-_Panorama_(Poly_Haven).jpg",
+   "width": 1800,
+   "height": 1200,
+   "set": "stock-2026-12-gym",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m133831356a-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m133831356a-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAQBACdASoYABAAPu1iqU2ppaQiMAgBMB2JZgCdMoAC2EJxpelSgpYsAADxPbYOB7sDnQNKJ3uuq+jGWahtIuua5I0YgtJASuJ87dl2aujFLyTNIbsm0uBpxMgHcM7zlsZQI6koM4corZyW8dvFAiS54IYKmACp4AA="
+  },
+  {
+   "id": "m133835034a",
+   "source": "commons",
+   "alt": "Corner of a yoga room with exercise balls on a slatted wall, plants and a parquet floor",
+   "subject": "room",
+   "motif": "yoga room corner",
+   "trades": [
+    "wellness"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "grey",
+    "charcoal",
+    "olive",
+    "sage"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Sergej Majboroda via Poly Haven",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Yoga_room_-_Panorama_(Sergej_Majboroda_via_Poly_Haven).jpg",
+   "width": 1800,
+   "height": 1200,
+   "set": "stock-2026-12-yoga",
+   "lead": true,
+   "craft": "yoga",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m133835034a-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m133835034a-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAADQAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JQBWABDz9RJMNsN3KztwA/rBvR8tls14fEGIJs0bbmYjkzLVFL70dO1dQ7gLF3GYgMmzlbYEhre3wpsAruyuZM8RYnk8gxKCgUhBMfcTIdA0BhkS90TxsOx0JE8e+ExG4AAAA"
+  },
+  {
+   "id": "m150002607a",
+   "source": "commons",
+   "alt": "Treatment room with a padded couch, a steel trolley and a basin under white cabinets",
+   "subject": "room",
+   "motif": "treatment room",
+   "trades": [
+    "clinic"
+   ],
+   "orientation": "landscape",
+   "ratio": 1.5,
+   "tone": "mid",
+   "colours": [
+    "olive",
+    "grey",
+    "moss green",
+    "sage"
+   ],
+   "calm": "none",
+   "quality": 7,
+   "by": "Oliksiy Yakovlyev via Poly Haven",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Hospital_room_%E2%80%93_Panorama_(Oliksiy_Yakovlyev_via_Poly_Haven).jpg",
+   "width": 1800,
+   "height": 1200,
+   "set": "stock-2026-12-clinic-room",
+   "craft": "massage",
+   "files": [
+    {
+     "w": 1200,
+     "file": "img/m150002607a-1200.webp"
+    },
+    {
+     "w": 1800,
+     "file": "img/m150002607a-1800.webp"
+    }
+   ],
+   "lqip": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAADwAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JZQDCgBbY8ZF2+0c/22mWAPxZi7QvIknva1d/TgdNSJRoB7gmfoOtobO/KNt3m5lrexKrJrrUWHc5naLoczhuLZwzmpuWQ2AAAA==",
+   "lead": true
   }
  ]
 }

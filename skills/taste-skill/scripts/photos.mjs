@@ -199,7 +199,9 @@ const CRAFTS = [['smith', /\bblacksmith|\bsmith(?:y|ing|s)?\b|forge|farrier|meta
   // a clinic's speciality: a dentist is never dealt massage hands, a physiotherapist never a dental tray; a plain clinic gets both
   ['dental', /dent(?:ist|al)|orthodont|teeth|tooth/i], ['massage', /physio|massage|osteopath|chiropract|therap|shiatsu/i],
   // a sauna's benches and stove go to a spa, a sauna or a bath house, never to a yoga studio
-  ['sauna', /sauna|bath ?house|banya|hammam|\bspa\b|steam|thermal|onsen/i]];
+  ['sauna', /sauna|bath ?house|banya|hammam|\bspa\b|steam|thermal|onsen/i],
+  // a yoga room goes to a yoga or pilates studio, never to a sauna
+  ['yoga', /yoga|pilates/i]];
 const craftOf = (word) => CRAFTS.filter(([, re]) => re.test(String(word))).map(([c]) => c);
 // a frame tagged with a craft is another business's work unless the brief names that craft: a bookbinder's hands go to a bindery only, a smith's to a smithy only
 const craftFits = (p, trade, names) => trade === 'workshop' ? names.includes(p.craft)
@@ -845,7 +847,7 @@ function list() {
       const ps = lib.photos.filter((p) => p.trades.includes(id) && dealable(p, T));
       const details = ps.filter((p) => isDetailIn(p, id)).length, land = ps.filter((p) => LAND_SUBJECTS.has(p.subject)).length;
       const subj = {}; for (const p of ps) subj[p.subject] = (subj[p.subject] || 0) + 1;
-      console.log(`  ${id.padEnd(9)} ${String(ps.length).padStart(3)} (${details} detail frames dealt by default, ${land} land with --own-land, ${ps.filter((p) => leadable(p, T)).length} can lead with --draft-lead)  ${T.for}${T.shopOnly ? ' [--shop only]' : ''}${id === 'workshop' ? ' [one craft: name it in --trade, e.g. blacksmith, weaving, letterpress]' : ''}\n            ${Object.entries(subj).map(([k, v]) => `${k} ${v}`).join(', ')}${id === 'workshop' ? '; by craft: ' + CRAFTS.filter(([c]) => !['dental', 'massage', 'sauna'].includes(c)).map(([c]) => `${c} ${ps.filter((p) => p.craft === c && isDetailIn(p, id)).length}`).join(', ') : ''}${details <= 3 ? '  [thin: a page gets at most ' + details + ', the rest is for photographs of the client]' : ''}`);
+      console.log(`  ${id.padEnd(9)} ${String(ps.length).padStart(3)} (${details} detail frames dealt by default, ${land} land with --own-land, ${ps.filter((p) => leadable(p, T)).length} can lead with --draft-lead)  ${T.for}${T.shopOnly ? ' [--shop only]' : ''}${id === 'workshop' ? ' [one craft: name it in --trade, e.g. blacksmith, weaving, letterpress]' : ''}\n            ${Object.entries(subj).map(([k, v]) => `${k} ${v}`).join(', ')}${id === 'workshop' ? '; by craft: ' + CRAFTS.filter(([c]) => !['dental', 'massage', 'sauna', 'yoga'].includes(c)).map(([c]) => `${c} ${ps.filter((p) => p.craft === c && isDetailIn(p, id)).length}`).join(', ') : ''}${details <= 3 ? '  [thin: a page gets at most ' + details + ', the rest is for photographs of the client]' : ''}`);
     }
     console.log('  a physical product without its own photographs: none (pick --product-without-photos says what to show instead)');
     return;
