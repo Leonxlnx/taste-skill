@@ -149,6 +149,76 @@
     "a lead longer than three short lines in the notch",
     "the picture starting on the left line instead of the step"
    ]
+  },
+  {
+   "id": "wordmark-poster",
+   "name": "Poster: name on a colour field",
+   "from": "bars, bakeries, schools and festivals whose first screen is a poster: the name in 270 to 480px lettering across one flat colour, a second line that says what and where, and almost nothing else",
+   "demo": "hero-wordmark-poster.html",
+   "job": "The whole first screen is a poster. The name, in huge lettering, spans the container on one flat colour (ground-brand on the section and the header). A second line split left and right says what it is and where. A short note with one link stands at the lower left, one small picture card in the lower right corner. The header carries a mark and links, never the name a second time. A tall screen stacks the words of the name.",
+   "types": {
+    "place": 3,
+    "product": 2,
+    "service": 1,
+    "gaming": 1,
+    "software": 0
+   },
+   "needs": [
+    "ground"
+   ],
+   "avoid": [
+    "film",
+    "ui"
+   ],
+   "h1": {
+    "token": "fitted: container / (--hc-n × --hc-em), at most 480px and 46svh; the name, data-lettering",
+    "size": [
+     291,
+     152
+    ],
+    "leading": 0.86,
+    "lines": [
+     1,
+     2
+    ],
+    "maxChars": 12
+   },
+   "grid": {
+    "h1": "columns 1 to 12, one line",
+    "second line": "what it is from column 1, where it is ending on column 12, a quarter of the name's size",
+    "note": "columns 1 to 5 at the foot",
+    "card": "columns 10 to 12 at the foot, 4:3"
+   },
+   "at1440": {
+    "hero": "900px tall. Content edges at x 80 and 1360.",
+    "h1": "291px on 1 line. Box 1280 × 250px at x 80, y 96.",
+    "lead": "73px, split left and right. Box 1280 × 52px at x 80, y 381.",
+    "card": "302 × 227px at x 1058, y 609."
+   },
+   "at390": {
+    "hero": "844px tall. Content edges at x 24 and 366.",
+    "h1": "152px on 2 lines, one word each. Box 342 × 276px at x 24, y 72.",
+    "lead": "29px on 2 lines at x 24.",
+    "card": "342px wide, between the second line and the note."
+   },
+   "moment": "none",
+   "moments": [],
+   "grounds": [],
+   "effects": [],
+   "scales": [
+    "display"
+   ],
+   "aligns": [
+    "left"
+   ],
+   "mistakes": [
+    "a plain text face typed big: the name needs a face with character (a poster condensed, a slab, drawn lettering)",
+    "a name over 12 characters",
+    "two strong colours fighting: one field, one ink",
+    "no word about what the place sells: the second line says it",
+    "the name again as a logo in the header",
+    "a photograph behind the name"
+   ]
   }
  ]
 }
