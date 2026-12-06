@@ -1,0 +1,496 @@
+{
+ "version": "draft-dec06",
+ "note": "Forms that were ordinary on the studied sites: share is the part of the sites that showed the form; pattern is a case-insensitive regular expression for a section plan line; alternatives are studied move ids (studied-moves.json) or kit sections and recipes (kit:<id>). Written by scripts/studied-import.mjs; never edit by hand. Read by idea-check.mjs.",
+ "count": 30,
+ "forms": [
+  {
+   "id": "footer-link-columns",
+   "form": "Footer of link columns (three to five), often dark, often with a newsletter",
+   "share": 0.69,
+   "sites": 64,
+   "keywords": [
+    "footer columns",
+    "link columns",
+    "sitemap footer",
+    "dark footer"
+   ],
+   "pattern": "footer columns|link columns|sitemap footer|dark footer",
+   "alternatives": [
+    "giant-wordmark-end",
+    "footer-on-photo",
+    "kit:footer-statement",
+    "kit:footer-visit"
+   ]
+  },
+  {
+   "id": "news-cards",
+   "form": "Rows of news or blog cards",
+   "share": 0.54,
+   "sites": 50,
+   "keywords": [
+    "news",
+    "blog",
+    "latest articles",
+    "journal"
+   ],
+   "pattern": "news|blog|latest articles|journal",
+   "alternatives": [
+    "colour-band-breaks-grid",
+    "kit:sec-grouped-ruled-lists-labels-left-rows-right",
+    "kit:sec-hover-dim-giant-list-gliding-image"
+   ]
+  },
+  {
+   "id": "carousel-arrows",
+   "form": "Carousel or slider with arrows (products, reviews, news)",
+   "share": 0.49,
+   "sites": 46,
+   "keywords": [
+    "carousel",
+    "slider",
+    "with arrows",
+    "slideshow"
+   ],
+   "pattern": "carousel|slider|with arrows|slideshow",
+   "alternatives": [
+    "picture-marquee",
+    "rows-drift-by-scroll",
+    "kit:sec-wheel-panned-artwork-row-on-flat-ground",
+    "kit:sec-header-arrows-captioned-card-carousel"
+   ]
+  },
+  {
+   "id": "logo-row",
+   "form": "Logo row or logo marquee of customers, press or partners",
+   "share": 0.4,
+   "sites": 37,
+   "keywords": [
+    "logo row",
+    "logo marquee",
+    "trusted by",
+    "press logos",
+    "partner logos",
+    "customer logos"
+   ],
+   "pattern": "logo row|logo marquee|trusted by|press logos|partner logos|customer logos",
+   "alternatives": [
+    "kit:sec-centred-line-over-logo-marquee (merged into a statement, not its own band)",
+    "kit:customer-proof-row",
+    "kit:quote-stat"
+   ]
+  },
+  {
+   "id": "newsletter-band",
+   "form": "Newsletter band or field above or in the footer",
+   "share": 0.34,
+   "sites": 32,
+   "keywords": [
+    "newsletter",
+    "subscribe band",
+    "email signup"
+   ],
+   "pattern": "newsletter|subscribe band|email signup",
+   "alternatives": [
+    "kit:close-form",
+    "floating-pill-bar"
+   ]
+  },
+  {
+   "id": "testimonial-slider",
+   "form": "Testimonial or review slider and quote rows",
+   "share": 0.3,
+   "sites": 28,
+   "keywords": [
+    "testimonials",
+    "reviews",
+    "quote slider",
+    "customer quotes"
+   ],
+   "pattern": "testimonials|reviews|quote slider|customer quotes",
+   "alternatives": [
+    "kit:sec-quote-offset-dark-band",
+    "kit:quote-stat",
+    "book-per-person"
+   ]
+  },
+  {
+   "id": "three-card-row",
+   "form": "Three cards in a row (services, news, features, reviews)",
+   "share": 0.26,
+   "sites": 24,
+   "keywords": [
+    "three cards",
+    "3 cards",
+    "three columns of cards",
+    "card grid",
+    "feature cards"
+   ],
+   "pattern": "three cards|3 cards|three columns of cards|card grid|feature cards",
+   "alternatives": [
+    "ui-fragment-per-tile",
+    "card-by-tone-step",
+    "feature-drawing-performs",
+    "kit:features-2x2"
+   ]
+  },
+  {
+   "id": "learn-more-links",
+   "form": "'Learn more' or 'read more' on every card, outline button on every row",
+   "share": 0.17,
+   "sites": 16,
+   "keywords": [
+    "learn more",
+    "read more"
+   ],
+   "pattern": "learn more|read more",
+   "alternatives": [
+    "hover-leave-and-return",
+    "card-by-tone-step"
+   ]
+  },
+  {
+   "id": "stats-row",
+   "form": "Row of three or four big figures",
+   "share": 0.16,
+   "sites": 15,
+   "keywords": [
+    "stats row",
+    "four stats",
+    "three numbers",
+    "figures row",
+    "key numbers"
+   ],
+   "pattern": "stats row|four stats|three numbers|figures row|key numbers",
+   "alternatives": [
+    "odometer-digits",
+    "kit:sec-stats-mixed-size-bento-big-numbers",
+    "kit:quote-stat"
+   ]
+  },
+  {
+   "id": "cookie-popups",
+   "form": "Cookie, newsletter or promo layer over the first screen",
+   "share": 0.16,
+   "sites": 15,
+   "keywords": [
+    "popup",
+    "modal on load"
+   ],
+   "pattern": "popup|modal on load",
+   "alternatives": []
+  },
+  {
+   "id": "zigzag-rows",
+   "form": "Alternating text and picture rows (zigzag)",
+   "share": 0.14,
+   "sites": 13,
+   "keywords": [
+    "alternating rows",
+    "zigzag",
+    "text left image right",
+    "image right text left"
+   ],
+   "pattern": "alternating rows|zigzag|text left image right|image right text left",
+   "alternatives": [
+    "steps-beside-held-picture",
+    "lead-holds-beside-list",
+    "kit:sec-sticky-notched-media-beside-text-steps",
+    "kit:sec-pinned-three-step-media-panel-and-word-roller"
+   ]
+  },
+  {
+   "id": "closing-cta-band",
+   "form": "Centred closing call to action band",
+   "share": 0.14,
+   "sites": 13,
+   "keywords": [
+    "closing cta",
+    "final cta",
+    "cta band",
+    "get started band"
+   ],
+   "pattern": "closing cta|final cta|cta band|get started band",
+   "alternatives": [
+    "giant-wordmark-end",
+    "kit:close-word",
+    "kit:sec-split-title-closing-on-growing-media",
+    "kit:sec-centred-display-cta-docking-pill"
+   ]
+  },
+  {
+   "id": "fade-up-everything",
+   "form": "The same small fade-up on every block, nothing else moving",
+   "share": 0.14,
+   "sites": 13,
+   "keywords": [
+    "fade up on scroll",
+    "fade in",
+    "reveal on scroll"
+   ],
+   "pattern": "fade up on scroll|fade in|reveal on scroll",
+   "alternatives": [
+    "words-rise-from-masks",
+    "cards-arrive-turned",
+    "words-light-by-scroll",
+    "page-slides-over-picture"
+   ]
+  },
+  {
+   "id": "social-grid",
+   "form": "Instagram-style social photo grid or community collage",
+   "share": 0.14,
+   "sites": 13,
+   "keywords": [
+    "instagram grid",
+    "social feed",
+    "gallery"
+   ],
+   "pattern": "instagram grid|social feed|gallery",
+   "alternatives": [
+    "picture-marquee",
+    "kit:sec-asymmetric-two-portrait-lookbook"
+   ]
+  },
+  {
+   "id": "faq-accordion",
+   "form": "FAQ accordion",
+   "share": 0.11,
+   "sites": 10,
+   "keywords": [
+    "faq",
+    "accordion",
+    "questions"
+   ],
+   "pattern": "faq|accordion|questions",
+   "alternatives": [
+    "kit:sec-faq-sticky-title-contact-beside-accordion",
+    "kit:faq"
+   ]
+  },
+  {
+   "id": "announcement-strip",
+   "form": "Announcement or utility strip above the nav",
+   "share": 0.11,
+   "sites": 10,
+   "keywords": [
+    "announcement bar",
+    "promo strip",
+    "top bar"
+   ],
+   "pattern": "announcement bar|promo strip|top bar",
+   "alternatives": []
+  },
+  {
+   "id": "product-grid-rail",
+   "form": "Product grid or rail of four-up cards with stars",
+   "share": 0.1,
+   "sites": 9,
+   "keywords": [
+    "product grid",
+    "four products",
+    "bestsellers"
+   ],
+   "pattern": "product grid|four products|bestsellers",
+   "alternatives": [
+    "colour-pair-per-item",
+    "card-by-tone-step",
+    "kit:sec-tile-pair-caption-inside"
+   ]
+  },
+  {
+   "id": "store-badges",
+   "form": "App store badges and payment marks rows",
+   "share": 0.1,
+   "sites": 9,
+   "keywords": [
+    "app store badges",
+    "download badges"
+   ],
+   "pattern": "app store badges|download badges",
+   "alternatives": []
+  },
+  {
+   "id": "pricing-table",
+   "form": "Pricing tabs, tables and comparison ticks",
+   "share": 0.1,
+   "sites": 9,
+   "keywords": [
+    "pricing table",
+    "three plans",
+    "comparison"
+   ],
+   "pattern": "pricing table|three plans|comparison",
+   "alternatives": [
+    "kit:pricing-two",
+    "kit:comparison-table"
+   ]
+  },
+  {
+   "id": "icon-feature-row",
+   "form": "Row of icon features or value cards",
+   "share": 0.09,
+   "sites": 8,
+   "keywords": [
+    "icon row",
+    "features with icons",
+    "value props",
+    "benefits"
+   ],
+   "pattern": "icon row|features with icons|value props|benefits",
+   "alternatives": [
+    "feature-drawing-performs",
+    "ui-fragment-per-tile",
+    "kit:features-2x2",
+    "kit:bento"
+   ]
+  },
+  {
+   "id": "eyebrows-mono-labels",
+   "form": "Eyebrow labels, mono caps tags and numbered section labels over headings",
+   "share": 0.09,
+   "sites": 8,
+   "keywords": [
+    "eyebrow",
+    "label above heading",
+    "section number"
+   ],
+   "pattern": "eyebrow|label above heading|section number",
+   "alternatives": [
+    "two-tone-heading",
+    "second-face-one-job"
+   ]
+  },
+  {
+   "id": "map-list",
+   "form": "Embedded map with a location list",
+   "share": 0.08,
+   "sites": 7,
+   "keywords": [
+    "map",
+    "locations list"
+   ],
+   "pattern": "map|locations list",
+   "alternatives": [
+    "own-drawn-map",
+    "kit:visit-map"
+   ]
+  },
+  {
+   "id": "hero-slider",
+   "form": "Full-screen hero slider or showreel with dots and arrows",
+   "share": 0.06,
+   "sites": 6,
+   "keywords": [
+    "hero slider",
+    "hero slideshow",
+    "showreel hero"
+   ],
+   "pattern": "hero slider|hero slideshow|showreel hero",
+   "alternatives": [
+    "photo-strip-hero",
+    "wordless-picture-hero",
+    "kit:hero-centred-headline-then-wide-media"
+   ]
+  },
+  {
+   "id": "split-photo-hero",
+   "form": "Split hero: text left, photo right; two-pill hero",
+   "share": 0.06,
+   "sites": 6,
+   "keywords": [
+    "split hero",
+    "text left photo right"
+   ],
+   "pattern": "split hero|text left photo right",
+   "alternatives": [
+    "wordless-picture-hero",
+    "photo-strip-hero",
+    "hero-asks-the-task",
+    "search-as-first-task"
+   ]
+  },
+  {
+   "id": "burger-desktop",
+   "form": "Burger menu hiding all navigation on desktop",
+   "share": 0.05,
+   "sites": 5,
+   "keywords": [
+    "burger menu",
+    "hamburger"
+   ],
+   "pattern": "burger menu|hamburger",
+   "alternatives": [
+    "kit:nav-split",
+    "kit:nav-centre"
+   ]
+  },
+  {
+   "id": "team-grid",
+   "form": "Team grid with names and roles",
+   "share": 0.04,
+   "sites": 4,
+   "keywords": [
+    "team grid",
+    "meet the team",
+    "our people"
+   ],
+   "pattern": "team grid|meet the team|our people",
+   "alternatives": [
+    "book-per-person",
+    "kit:people-row"
+   ]
+  },
+  {
+   "id": "hairline-rows",
+   "form": "Hairline under every row, tables of rules",
+   "share": 0.04,
+   "sites": 4,
+   "keywords": [
+    "table with rules",
+    "divided list"
+   ],
+   "pattern": "table with rules|divided list",
+   "alternatives": [
+    "card-by-tone-step",
+    "kit:sec-grouped-ruled-lists-labels-left-rows-right"
+   ]
+  },
+  {
+   "id": "chat-bubble",
+   "form": "Chat bubble fixed bottom right",
+   "share": 0.03,
+   "sites": 3,
+   "keywords": [
+    "chat widget"
+   ],
+   "pattern": "chat widget",
+   "alternatives": [
+    "floating-pill-bar"
+   ]
+  },
+  {
+   "id": "loader-logo",
+   "form": "Black loader screen with a centred logo",
+   "share": 0.02,
+   "sites": 2,
+   "keywords": [
+    "loader",
+    "preloader"
+   ],
+   "pattern": "loader|preloader",
+   "alternatives": []
+  },
+  {
+   "id": "custom-cursor-smooth",
+   "form": "Custom cursor or smooth scrolling as the only effect",
+   "share": 0.01,
+   "sites": 1,
+   "keywords": [
+    "custom cursor",
+    "smooth scroll"
+   ],
+   "pattern": "custom cursor|smooth scroll",
+   "alternatives": []
+  }
+ ]
+}
