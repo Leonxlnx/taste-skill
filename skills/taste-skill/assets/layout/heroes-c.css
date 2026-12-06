@@ -274,3 +274,62 @@ main > .hero--masthead > .wrap > .hero-text { flex: 1 1 auto; }
   .hero--masthead .hero__foot { display: flex; flex-direction: column; align-items: stretch; gap: var(--s-4); margin-top: var(--s-4); }
   .hero--masthead .hero__foot > .hero__lead { display: block; }
 }
+
+/* ---------------------------------------------------------------- number-led
+   One figure does the picture's job: two to five characters at 200 to 360px on columns 1 to 7, its unit at 45%
+   of the size on the same baseline (data-unit on the h1, with the whole figure in its aria-label); the sentence that explains it under it, then the action. Beside it, on
+   columns 8 to 12 and standing on the figure's baseline, four to six labelled bars that put the figure in
+   context (ours in the accent), with the source in one small line. The figure is true, has its unit and its
+   source. --hc-n on the section is the figure's character count (the unit counts as half a character).
+   heroes-c.js counts the figure up once on tech kinds; without script and under reduced motion it stands finished.
+   <section class="hero hero--number-led" style="--hc-n: 3.5"><div class="wrap"><div class="hero-text hero__in">
+   <h1 data-unit="%" aria-label="4.1%"><span data-count>4.1</span></h1>
+   <ul class="hero__bars" aria-label=".."><li class="is-own" style="--v: 1"><span>name</span><b>4.1%</b></li>..</ul>
+   <div class="hero__foot"><p class="hero__lead">..</p><div class="btn-row">..</div></div><p class="hero__source">..</p></div></div></section> */
+main > .hero--number-led { min-height: var(--vh100, 100svh); }
+.hero--number-led {
+  --hc-w: min(100vw - 2 * var(--gut), var(--container));
+  --hc-size: clamp(120px, calc(var(--hc-w) * .56 / (var(--hc-n, 3.5) * var(--hc-em, .5))), min(460px, 48svh));
+}
+:root:root .hero--number-led h1 {
+  font-size: var(--hc-size); line-height: .8; letter-spacing: -.02em; max-width: none; width: auto; white-space: nowrap; text-wrap: nowrap;
+  font-variant-numeric: tabular-nums lining-nums; text-box: trim-both cap alphabetic; margin: 0;
+}
+.hero--number-led h1 > [data-count] { display: inline-block; margin-left: -.03em; }
+.hero--number-led h1[data-unit]::after { content: attr(data-unit); font-size: .45em; letter-spacing: 0; margin-left: .06em; }   /* the unit, on the figure's baseline */
+.hero--number-led .hero__bars { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-5); }
+.hero--number-led .hero__bars > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-4); row-gap: var(--s-2); align-items: baseline; font-size: var(--t-small); color: var(--muted); }
+.hero--number-led .hero__bars > li > b { font-weight: 500; font-variant-numeric: tabular-nums; color: var(--ink); }
+.hero--number-led .hero__bars > li::after { content: ""; grid-column: 1 / -1; height: 10px; width: calc(100% * var(--v, 1)); background: color-mix(in srgb, var(--ink) 24%, transparent); border-radius: 2px; transform-origin: 0 50%; }
+.hero--number-led .hero__bars > li.is-own { color: var(--ink); font-weight: 500; }
+.hero--number-led .hero__bars > li.is-own::after { background: var(--accent); }
+.hero--number-led .hero__foot { margin: 0; display: grid; gap: var(--s-6); justify-items: start; }
+.hero--number-led .hero__foot > .hero__lead { font-size: clamp(20px, 1.9vw, 28px); line-height: 1.3; color: var(--ink); max-width: 30ch; }
+.hero--number-led .hero__source { font-size: var(--t-small); line-height: 1.5; color: var(--muted); margin: 0; max-width: 46ch; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero--number-led.is-counting .hero__bars > li::after { animation: hc-bar 1100ms cubic-bezier(.22, .8, .3, 1) backwards; }
+  .hero--number-led.is-counting .hero__bars > li:nth-child(2)::after { animation-delay: 80ms; }
+  .hero--number-led.is-counting .hero__bars > li:nth-child(3)::after { animation-delay: 160ms; }
+  .hero--number-led.is-counting .hero__bars > li:nth-child(n + 4)::after { animation-delay: 240ms; }
+}
+@keyframes hc-bar { from { transform: scaleX(0); } }
+@media (min-width: 1024px) {
+  .hero--number-led .hero__in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); grid-template-rows: minmax(0, 1fr) auto; row-gap: var(--s-8); height: 100%; }
+  .hero--number-led h1 { grid-column: 1 / span 7; grid-row: 1; align-self: end; }
+  .hero--number-led .hero__bars { grid-column: 8 / -1; grid-row: 1; align-self: end; }
+  .hero--number-led .hero__foot { grid-column: 1 / span 6; grid-row: 2; }
+  .hero--number-led .hero__source { grid-column: 8 / -1; grid-row: 2; align-self: start; }
+}
+@media (max-width: 1023px) {
+  /* a tall screen: the figure on top, the sentence and the action, then the bars across the width */
+  .hero--number-led { --hc-size: clamp(120px, calc(var(--hc-w) * .8 / (var(--hc-n, 3.5) * var(--hc-em, .5))), min(340px, 30svh)); }
+  .hero--number-led .hero__in { justify-content: center; gap: var(--s-7); }
+  .hero--number-led .hero__bars { margin-top: var(--s-4); }
+}
+@media (max-width: 639px) {
+  main > .hero--number-led { min-height: 0; height: auto; }
+  .hero--number-led { --hc-size: clamp(120px, calc(var(--hc-w) * .78 / (var(--hc-n, 3.5) * var(--hc-em, .5))), 180px); }
+  .hero--number-led .hero__in { justify-content: flex-start; gap: var(--s-6); }
+  .hero--number-led .hero__foot { gap: var(--s-5); justify-items: stretch; }
+  .hero--number-led .hero__bars { gap: var(--s-4); margin-top: 0; }
+}

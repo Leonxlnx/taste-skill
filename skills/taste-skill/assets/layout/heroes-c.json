@@ -442,6 +442,92 @@
     "the lead picture cropped to a sliver",
     "rules anywhere but around the nav row"
    ]
+  },
+  {
+   "id": "number-led",
+   "name": "A number as the picture",
+   "from": "developer tools, banks, trades and events that open on one figure set far larger than everything else (a rate, a speed, a count of years), with the sentence that explains it small beside it and a few bars for context",
+   "demo": "hero-number-led.html",
+   "job": "One true figure does the picture's job. Two to five characters at 200 to 460px stand on columns 1 to 7, the unit at 45% of the size on the same baseline (data-unit on the h1, the whole figure in its aria-label). Under it the sentence that explains the figure, then the buttons. On columns 8 to 12, standing on the figure's baseline, four to six labelled bars put it in context, ours in the accent, with the source in one small line under them. Set --hc-n on the section to the figure's character count (the unit counts as half) and --hc-em to the width of the face's digits.",
+   "types": {
+    "software": 3,
+    "service": 2,
+    "gaming": 1,
+    "product": 1,
+    "place": 0
+   },
+   "needs": [
+    "ground"
+   ],
+   "avoid": [
+    "photo",
+    "film",
+    "ui",
+    "object"
+   ],
+   "h1": {
+    "token": "fitted: 56% of the container / (--hc-n × --hc-em), at most 460px and 48svh; tabular figures",
+    "size": [
+     432,
+     180
+    ],
+    "leading": 0.8,
+    "lines": [
+     1,
+     1
+    ],
+    "maxChars": 5,
+    "maxCharsAt": {
+     "display": 5,
+     "large": 5,
+     "quiet": 5
+    }
+   },
+   "grid": {
+    "h1": "columns 1 to 7, the figure",
+    "bars": "columns 8 to 12, the last bar on the figure's baseline",
+    "sentence and buttons": "columns 1 to 6 under the figure",
+    "source": "columns 8 to 12 under the bars"
+   },
+   "at1440": {
+    "hero": "900px tall. Content edges at x 80 and 1360.",
+    "h1": "432px on 1 line, cap top at y 279, baseline at y 625; the figure with its unit is about 470px wide.",
+    "bars": "4 bars, 519px wide at x 841, 10px thick, 64px apart.",
+    "lead": "27px on 2 lines, 460px wide, then two buttons."
+   },
+   "at390": {
+    "hero": "840px tall. Content edges at x 24 and 366.",
+    "h1": "180px on 1 line at x 24, y 130.",
+    "bars": "full width under the figure.",
+    "lead": "20px on 2 lines, the buttons, then the source."
+   },
+   "moment": "heroes-c.js counts the figure up once from zero over 1.1 s (ease-out, tabular figures, the same decimals) while the bars grow from the left, then everything rests; tech kinds only. Without script, under reduced motion, on kind other and on a place the figure and the bars stand finished.",
+   "moments": [],
+   "grounds": [
+    {
+     "id": "grain",
+     "only": "tech"
+    },
+    {
+     "id": "paper",
+     "only": "tech"
+    }
+   ],
+   "effects": [],
+   "scales": [
+    "display"
+   ],
+   "aligns": [
+    "left"
+   ],
+   "mistakes": [
+    "an invented or vague number (\"10x\", \"99%\" of nothing)",
+    "a number without its unit and its source",
+    "three figures of the same size: that is a stats row, not a hero",
+    "a figure over five characters",
+    "bars without values, or more than six",
+    "a count-up that loops or runs longer than 1.5 s"
+   ]
   }
  ]
 }
