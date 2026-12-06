@@ -63,6 +63,25 @@
    "summary": "The booking fields are the bar: the name at the left, then arrival, departure and guests as three quiet cells in one filled group with the Book button closing it, and three plain links at the right. A wrong date range is named in a line under the group. On a phone the bar keeps the name and Book, which opens a sheet with the same fields stacked above the links."
   },
   {
+   "id": "nav-capsule",
+   "part": "nav",
+   "file": "assets/parts/nav-capsule.html",
+   "kinds": [
+    "product",
+    "place"
+   ],
+   "needs": {
+    "links": "6 to 8 behind the menu",
+    "wordmark": "short",
+    "hero": "a home page that carries the shop's main routes itself"
+   },
+   "motion": [
+    "menu:capsule-opens-down",
+    "hover:fill"
+   ],
+   "summary": "A narrow dark capsule, 600px wide, floating 16px under the top edge and centred: the menu button at its left, the wordmark in its middle, the bag with its count at its right. Nothing else. The menu opens as a card of the same width directly under it, with the shop's routes in two columns."
+  },
+  {
    "id": "nav-corners",
    "part": "nav",
    "file": "assets/parts/nav-corners.html",
