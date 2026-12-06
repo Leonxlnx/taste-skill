@@ -90,6 +90,24 @@ const { dealBig, MOVE_ATTRS } = await lib('library.mjs');
   ok('the deal: every kind gets a kit section that holds its stage when no scene fits, a scene marked big: false is never dealt, the plan names the big moment and the attribute of every move');
 }
 
+// ---------------------------------------------------------------- fix-21 item 3: the hold rule and the scenes agree
+// r11 and r12 builders (Kestrel, Pebble) were dealt a scene whose meta says hold 1 while the rule asked 1.5 to 3. The
+// rule now follows the scenes: one to three screens, one for a scene of one gesture, 1.5 to 3 for steps or chapters; a
+// route or a walk through rooms takes what its stops need. Every scene the deal can hand out as the big moment says so
+{
+  const holdOk = (s) => s.hold >= 1 && (s.hold <= 3 || ['route-journey', 'room-walk-track'].includes(s.id));
+  const dealt = readScenes().filter((s) => !s.retired && (s.weight ?? 1) > 0 && s.big !== false);
+  const off = dealt.filter((s) => !holdOk(s)).map((s) => s.id + ' ' + s.hold);
+  assert.deepEqual(off, [], 'dealt scenes whose hold is outside the rule: ' + off.join(', '));
+  assert.ok(!holdOk({ id: 'x', hold: 0.8 }) && !holdOk({ id: 'x', hold: 4 }) && holdOk({ id: 'x', hold: 1 }));
+  for (const f of ['SKILL.md', 'references/motion.md', 'scripts/rule-checks.mjs', 'scripts/start.mjs']) {
+    const t = fs.readFileSync(path.join(SKILL, f), 'utf8');
+    assert.ok(/over 1 to 3 screens of scroll/.test(t) && !/over 1\.5 to 3 screens/.test(t), f + ' states another hold than 1 to 3 screens');
+  }
+  assert.match(fs.readFileSync(path.join(SKILL, 'references/scenes.md'), 'utf8'), /one scene holds 1 to 3 screens of scroll in all/);
+  ok(dealt.length + ' dealt scenes hold 1 to 3 screens (a route or a room walk longer), and SKILL.md, motion.md, scenes.md, the gate and the plan state that rule');
+}
+
 if (!browser) { console.log('motion-big: the browser part was left out (--no-browser)'); process.exit(0); }
 
 // ---------------------------------------------------------------- the check, through consistency.mjs

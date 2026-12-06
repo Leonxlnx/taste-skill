@@ -58,7 +58,7 @@ These ten win over everything else in this skill.
      travel 16 to 32px, never a bounce; the hero entrance as a whole may run to about 1.2s. (Of
      93 studied sites: reveals 800ms, 14px and 78ms apart at the median, the hero entrance 950ms.)
    - **The peak, once:** one big moment a page, quiet pages too: a held or scrubbed stage that
-     changes at least half the screen over 1.5 to 3 screens of scroll, built from the dealt scene
+     changes at least half the screen over 1 to 3 screens of scroll, built from the dealt scene
      or kit section (the plan's `big moment` line) and finished to the bar of the studied sites.
      The small ranges above are for reveals, never for it: keep its pin, its sizes and its range.
      Do this one fully before anything else moves with the scroll: 52 of 93 studied sites have a
