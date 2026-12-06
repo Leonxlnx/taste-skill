@@ -30,12 +30,12 @@
   & legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   & .opt { position: relative; display: grid; place-items: center; min-height: 44px; padding: 0 var(--s-4); border-radius: 44px; background: var(--bg); font-size: var(--t-small); font-weight: 500; cursor: pointer; transition: background-color var(--m-state) var(--m-ease), color var(--m-state) var(--m-ease); }
   & .opt input { position: absolute; inset: 0; appearance: none; background: none; border: 0; border-radius: inherit; margin: 0; cursor: pointer; }
-  & .opt input:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+  & .opt input:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; box-shadow: inset 0 0 0 2px var(--bg); }
   & .opt:has(input:checked) { background: var(--ink); color: var(--bg); }
   & .buy { display: flex; align-items: center; gap: var(--s-5); }
   & .buy b { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 32px; line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
 }
-@media (max-width: 1023px) {
+@media (max-width: 1199px) {
   [data-pattern="sec-product-grid-two-up-annotated-cards"] .foot { flex-direction: column; align-items: stretch; }
   [data-pattern="sec-product-grid-two-up-annotated-cards"] .buy { justify-content: space-between; }
 }

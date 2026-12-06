@@ -13,7 +13,7 @@
    the right, one small line. Then one wide photograph of the material itself (21:9), drawn open and drifting slower
    than the page, with one offer on a card in the page's paper colour at its lower left: name, price, button. Then
    the grid goes on. Each tile's photograph grows 4% under the pointer and a round 44px add button rises in its
-   corner (always there on touch). Two columns on a phone; the offer card sits under its photograph. */
+   corner (always there on touch). Two columns under 900px, where the offer sits under its photograph and a price under its name. */
 [data-pattern="sec-product-grid-mood-photo-break"] {
   & h2 { max-width: 16ch; }
   & h2 sup { font-family: var(--font-text); font-size: var(--t-lead); font-weight: 400; letter-spacing: 0; color: var(--muted); vertical-align: super; margin-left: .3em; }
@@ -44,19 +44,21 @@
   [data-pattern="sec-product-grid-mood-photo-break"] .add { opacity: 0; translate: 0 8px; }
   [data-pattern="sec-product-grid-mood-photo-break"] .tile:hover .add, [data-pattern="sec-product-grid-mood-photo-break"] .add:focus-visible { opacity: 1; translate: 0 0; }
 }
-@media (max-width: 899px) { [data-pattern="sec-product-grid-mood-photo-break"] .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 899px) {
+  [data-pattern="sec-product-grid-mood-photo-break"] .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [data-pattern="sec-product-grid-mood-photo-break"] .offer { position: static; width: auto; padding: var(--s-5) 0 0; }
+  [data-pattern="sec-product-grid-mood-photo-break"] .cap { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 639px) {
   [data-pattern="sec-product-grid-mood-photo-break"] .grid4 { gap: var(--s-6) var(--s-3); }
   [data-pattern="sec-product-grid-mood-photo-break"] .mood { margin-block: var(--s-7); }
   [data-pattern="sec-product-grid-mood-photo-break"] .mood figure { aspect-ratio: 4 / 3; }
-  [data-pattern="sec-product-grid-mood-photo-break"] .offer { position: static; width: auto; padding: var(--s-5) 0 0; }
-  [data-pattern="sec-product-grid-mood-photo-break"] .cap { grid-template-columns: minmax(0, 1fr); }
 }
 </style>
 </head>
 <body>
 <main>
-<section data-pattern="sec-product-grid-mood-photo-break" class="brand-product ground-base">
+<section data-pattern="sec-product-grid-mood-photo-break" data-cards="goods" class="brand-product ground-base">
 <div class="wrap">
     <h2 data-reveal="lines">Cut this week <sup>8</sup></h2>
     <ul class="grid4" data-reveal="stagger">

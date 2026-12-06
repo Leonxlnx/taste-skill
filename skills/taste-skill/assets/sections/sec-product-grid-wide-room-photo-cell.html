@@ -9,14 +9,16 @@
 <link rel="stylesheet" href="../motion/motion.css">
 <link rel="stylesheet" href="sections.css">
 <style data-section>
-/* sec-product-grid-wide-room-photo-cell: a heading with its count. A three-column grid, 24px apart: the first cell spans two columns and two rows and
-   holds one photograph of the goods in use, settling from 1.12 as it arrives, with a card in the page's paper
-   colour at its lower left (the set's name, what is in it, its price, a button). The five other cells are plain
-   4:5 tiles: a name, a price at the right, one small line; a round add button rises under the pointer. On a phone
+/* sec-product-grid-wide-room-photo-cell: a heading with its count. Three columns, 24px apart. First a split: on the left two columns, as tall as
+   the two tiles stacked at its right (two cells of one row), the first holds one photograph of the goods in use, settling from 1.12 as it arrives, with a card in the page's paper
+   colour at its lower left (the set's name, what is in it, its price, a button). Under it a row of three. The five
+   tiles are plain 4:5 tiles: a name, a price at the right, one small line; a round add button rises under the pointer. On a phone
    the room photograph leads at 4:5 with its card under it, then the tiles two to a row. */
 [data-pattern="sec-product-grid-wide-room-photo-cell"] {
   & h2 { max-width: 16ch; }
   & h2 sup { font-family: var(--font-text); font-size: var(--t-lead); font-weight: 400; letter-spacing: 0; color: var(--muted); vertical-align: super; margin-left: .3em; }
+  & .top { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-7) var(--s-5); margin-bottom: var(--s-7); }
+  & .side { display: grid; gap: var(--s-7); list-style: none; margin: 0; padding: 0; }
   & .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-7) var(--s-5); list-style: none; margin-inline: 0; margin-bottom: 0; padding: 0; }
   & .tile { position: relative; display: grid; gap: var(--s-4); align-content: start; }
   & .pic { position: relative; aspect-ratio: 4 / 5; overflow: clip; background: var(--surface); }
@@ -32,7 +34,8 @@
   & .tile .add { z-index: 1; }
   & .price { font-variant-numeric: tabular-nums; }
   & .cap p { grid-column: 1 / -1; font-size: var(--t-small); color: var(--muted); }
-  & .room { position: relative; grid-column: span 2; grid-row: span 2; overflow: clip; background: var(--surface); min-height: 520px; }
+  & .top > .cell:first-child { grid-column: span 2; }
+  & .room { position: relative; height: 100%; overflow: clip; background: var(--surface); min-height: 520px; }
   & .room > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   & .offer { position: absolute; left: var(--s-5); bottom: var(--s-5); display: grid; gap: var(--s-2); justify-items: start; width: min(320px, calc(100% - 2 * var(--s-5))); padding: var(--s-5); background: var(--bg); }
   & .offer h3 { font-family: var(--font-text); font-weight: 500; font-size: var(--t-card); letter-spacing: 0; }
@@ -44,13 +47,17 @@
   [data-pattern="sec-product-grid-wide-room-photo-cell"] .tile:hover .add, [data-pattern="sec-product-grid-wide-room-photo-cell"] .add:focus-visible { opacity: 1; translate: 0 0; }
 }
 @media (max-width: 899px) {
-  [data-pattern="sec-product-grid-wide-room-photo-cell"] .grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  [data-pattern="sec-product-grid-wide-room-photo-cell"] .room { grid-row: auto; aspect-ratio: 4 / 3; min-height: 0; }
+  [data-pattern="sec-product-grid-wide-room-photo-cell"] .top { grid-template-columns: minmax(0, 1fr); }
+  [data-pattern="sec-product-grid-wide-room-photo-cell"] .side, [data-pattern="sec-product-grid-wide-room-photo-cell"] .grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [data-pattern="sec-product-grid-wide-room-photo-cell"] .side { column-gap: var(--s-5); }
+  [data-pattern="sec-product-grid-wide-room-photo-cell"] .top > .cell:first-child { grid-column: 1; }
+  [data-pattern="sec-product-grid-wide-room-photo-cell"] .room { height: auto; aspect-ratio: 4 / 3; min-height: 0; }
   [data-pattern="sec-product-grid-wide-room-photo-cell"] .grid3 > .tile:last-child { grid-column: 1 / -1; }
   [data-pattern="sec-product-grid-wide-room-photo-cell"] .grid3 > .tile:last-child .pic { aspect-ratio: 16 / 9; }
 }
 @media (max-width: 639px) {
-  [data-pattern="sec-product-grid-wide-room-photo-cell"] .grid3 { gap: var(--s-6) var(--s-3); }
+  [data-pattern="sec-product-grid-wide-room-photo-cell"] .top { row-gap: var(--s-6); margin-bottom: var(--s-6); }
+  [data-pattern="sec-product-grid-wide-room-photo-cell"] .side, [data-pattern="sec-product-grid-wide-room-photo-cell"] .grid3 { gap: var(--s-6) var(--s-3); }
   [data-pattern="sec-product-grid-wide-room-photo-cell"] .room { aspect-ratio: auto; overflow: visible; background: none; display: grid; }
   [data-pattern="sec-product-grid-wide-room-photo-cell"] .room > img { position: static; aspect-ratio: 4 / 5; }
   [data-pattern="sec-product-grid-wide-room-photo-cell"] .offer { position: static; width: auto; padding: var(--s-5) 0 0; }
@@ -60,14 +67,18 @@
 </head>
 <body>
 <main>
-<section data-pattern="sec-product-grid-wide-room-photo-cell" class="brand-product ground-base">
+<section data-pattern="sec-product-grid-wide-room-photo-cell" data-cards="goods" class="brand-product ground-base">
 <div class="wrap">
     <h2 data-reveal="lines">Made for sitting still <sup>12</sup></h2>
+    <div class="top">
+      <div class="cell"><div class="room" data-reveal="scale"><img src="../photos/img/m61717126-1800.webp" alt="A window seat with a sheepskin, cushions, books and a tray" loading="lazy">
+        <div class="offer"><h3>The window-seat set</h3><p>A sheepskin, two cushions and a tray.</p><p class="price">€240</p><a class="btn btn--primary" href="#set">View the set</a></div></div></div>
+      <div class="cell"><ul class="side" data-reveal="stagger">
+        <li class="tile"><div class="pic m-zoom"><a href="#linen-cushion" tabindex="-1" aria-hidden="true"><img src="../photos/img/m61777547-1200.webp" alt="A white cushion on a wooden armchair in soft window light" loading="lazy"></a><button class="add" type="button" aria-label="Add Linen cushion to the basket"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div><div class="cap"><h3><a href="#linen-cushion">Linen cushion</a></h3><span class="price">€48</span><p>Washed, 50 by 50 cm</p></div></li>
+        <li class="tile"><div class="pic m-zoom"><a href="#woven-runner" tabindex="-1" aria-hidden="true"><img src="../photos/img/m62278645-1200.webp" alt="A close view of a patterned woven rug" loading="lazy"></a><button class="add" type="button" aria-label="Add Woven runner to the basket"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div><div class="cap"><h3><a href="#woven-runner">Woven runner</a></h3><span class="price">€190</span><p>Wool, 70 by 200 cm</p></div></li>
+      </ul></div>
+    </div>
     <ul class="grid3" data-reveal="stagger">
-      <li class="room"><img src="../photos/img/m61717126-1800.webp" alt="A window seat with a sheepskin, cushions, books and a tray" loading="lazy">
-        <div class="offer"><h3>The window-seat set</h3><p>A sheepskin, two cushions and a tray.</p><p class="price">€240</p><a class="btn btn--primary" href="#set">View the set</a></div></li>
-      <li class="tile"><div class="pic m-zoom"><a href="#linen-cushion" tabindex="-1" aria-hidden="true"><img src="../photos/img/m61777547-1200.webp" alt="A white cushion on a wooden armchair in soft window light" loading="lazy"></a><button class="add" type="button" aria-label="Add Linen cushion to the basket"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div><div class="cap"><h3><a href="#linen-cushion">Linen cushion</a></h3><span class="price">€48</span><p>Washed, 50 by 50 cm</p></div></li>
-      <li class="tile"><div class="pic m-zoom"><a href="#woven-runner" tabindex="-1" aria-hidden="true"><img src="../photos/img/m62278645-1200.webp" alt="A close view of a patterned woven rug" loading="lazy"></a><button class="add" type="button" aria-label="Add Woven runner to the basket"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div><div class="cap"><h3><a href="#woven-runner">Woven runner</a></h3><span class="price">€190</span><p>Wool, 70 by 200 cm</p></div></li>
       <li class="tile"><div class="pic m-zoom"><a href="#glazed-vase" tabindex="-1" aria-hidden="true"><img src="../photos/img/m62084632-1200.webp" alt="Rows of green and blue ceramic vases on a shelf" loading="lazy"></a><button class="add" type="button" aria-label="Add Glazed vase to the basket"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div><div class="cap"><h3><a href="#glazed-vase">Glazed vase</a></h3><span class="price">€36</span><p>Thrown in small batches</p></div></li>
       <li class="tile"><div class="pic m-zoom"><a href="#striped-bedding" tabindex="-1" aria-hidden="true"><img src="../photos/img/m62114600-1200.webp" alt="Striped white bedding with two old books and a sprig of flowers" loading="lazy"></a><button class="add" type="button" aria-label="Add Striped bedding to the basket"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div><div class="cap"><h3><a href="#striped-bedding">Striped bedding</a></h3><span class="price">€120</span><p>Cotton, double set</p></div></li>
       <li class="tile"><div class="pic m-zoom"><a href="#mending-yarn" tabindex="-1" aria-hidden="true"><img src="../photos/img/m62097789-1200.webp" alt="An orange ball of yarn on striped bed linen" loading="lazy"></a><button class="add" type="button" aria-label="Add Mending yarn to the basket"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div><div class="cap"><h3><a href="#mending-yarn">Mending yarn</a></h3><span class="price">€9</span><p>Lambswool, 50 g</p></div></li>
