@@ -1194,5 +1194,131 @@
    "state:crossfade"
   ],
   "summary": "Questions that fold one at a time beside one photograph that changes to the subject of the open answer: the room, the breakfast, the road, the walk."
+ },
+ {
+  "id": "sec-visit-map-city-names-stack",
+  "file": "assets/sections/sec-visit-map-city-names-stack.html",
+  "kinds": [
+   "service",
+   "studio",
+   "product"
+  ],
+  "form": "visit-map",
+  "needs": {
+   "list": "2 to 4 locations with street, hours and contact",
+   "headline": true
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger",
+   "reveal:up",
+   "hover:shift",
+   "state:swap"
+  ],
+  "summary": "Several offices as a stack of city names in large grey type; the chosen one turns to full ink and its card beside the stack shows the street, hours and contacts."
+ },
+ {
+  "id": "sec-visit-map-venue-card-photo-thumbs",
+  "file": "assets/sections/sec-visit-map-venue-card-photo-thumbs.html",
+  "kinds": [
+   "place",
+   "product"
+  ],
+  "form": "visit-map",
+  "needs": {
+   "photos": 3,
+   "words": "a short story of the place",
+   "hours": true,
+   "headline": true,
+   "actions": 2,
+   "demoPhotos": [
+    "assets/photos/img/m61714241-1800.webp",
+    "assets/photos/img/m61709164-1800.webp",
+    "assets/photos/img/m58806290-1800.webp",
+    "assets/photos/img/m61714241-1200.webp",
+    "assets/photos/img/m61709164-1200.webp",
+    "assets/photos/img/m58806290-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:clip",
+   "reveal:stagger",
+   "state:crossfade",
+   "hover:zoom",
+   "hover:press"
+  ],
+  "summary": "A café's visit section: the name, street, week's hours, a short story and two buttons on the left, and on the right a large photograph of the room with three thumbnails under it that change it, the new picture fading in."
+ },
+ {
+  "id": "sec-visit-map-open-now-week-strip",
+  "file": "assets/sections/sec-visit-map-open-now-week-strip.html",
+  "kinds": [
+   "place",
+   "product",
+   "service"
+  ],
+  "form": "visit-map",
+  "needs": {
+   "hours": "the week, with the venue's time zone",
+   "address": "street and district",
+   "headline": true,
+   "action": 1
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "state:open-now"
+  ],
+  "summary": "Opening hours as a week strip of seven columns with today marked, under a live line that says whether the place is open now and until when, beside the street and a directions link."
+ },
+ {
+  "id": "sec-visit-map-shop-stacks-on-brand-ground",
+  "file": "assets/sections/sec-visit-map-shop-stacks-on-brand-ground.html",
+  "kinds": [
+   "product",
+   "place",
+   "service"
+  ],
+  "form": "visit-map",
+  "needs": {
+   "list": "2 to 4 shops with street, hours and phone",
+   "headline": true
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger",
+   "hover:line"
+  ],
+  "summary": "Several shops on the brand ground, each a plain stack of area, street, hours and phone with a directions link, set side by side like the back of a printed card."
+ },
+ {
+  "id": "sec-visit-map-storefront-photo-pair",
+  "file": "assets/sections/sec-visit-map-storefront-photo-pair.html",
+  "kinds": [
+   "place",
+   "product"
+  ],
+  "form": "visit-map",
+  "needs": {
+   "photos": 2,
+   "list": "2 places with area, street and hours",
+   "headline": true,
+   "demoPhotos": [
+    "assets/photos/img/m61804909-1200.webp",
+    "assets/photos/img/m61717699-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:clip",
+   "scroll:parallax",
+   "reveal:stagger",
+   "hover:zoom",
+   "hover:line"
+  ],
+  "summary": "Two places as two tall photographs side by side, each drawn open and drifting in its frame, with the area, street, hours and a directions link under it."
  }
 ]

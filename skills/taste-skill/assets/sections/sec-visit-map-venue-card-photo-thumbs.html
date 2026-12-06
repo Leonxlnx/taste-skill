@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-visit-map-venue-card-photo-thumbs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-visit-map-venue-card-photo-thumbs: the venue as a card beside its room. Columns 1 to 4: the heading, the street
+   (the one accent mark), the week's hours, a short story and two buttons. Columns 6 to 12: one large photograph of the room
+   and three named thumbnails under it across the same columns; a thumbnail is a radio button with its name, so a click, a tap or the arrow
+   keys bring its picture up, fading in over the last (CSS :has, no script, no sideways scroll). The frame is drawn
+   open as it arrives. */
+[data-pattern="sec-visit-map-venue-card-photo-thumbs"] {
+  & :is(h2 + *, h2 + p + *) { margin-top: 0; }
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: start; }
+  & .venue { grid-column: 1 / span 4; display: grid; gap: var(--s-5); align-content: start; }
+  & .street { color: var(--accent); font-size: var(--t-lead); }
+  & .venue .hours { margin-top: var(--s-2); }
+  & .story { color: var(--muted); }
+  & .btn-row { margin-top: var(--s-3); }
+  & .slider { grid-column: 6 / -1; min-width: 0; display: grid; gap: var(--gutter); }
+  & .big { position: relative; margin: 0; aspect-ratio: 3 / 2; border-radius: var(--r-md); overflow: hidden; }
+  & .big img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; scale: 1.04; transition: opacity 500ms var(--m-soft-ease), scale 900ms var(--m-out-ease); }
+  &:has(#vcs-0:checked) .big img:nth-child(1), &:has(#vcs-1:checked) .big img:nth-child(2), &:has(#vcs-2:checked) .big img:nth-child(3),
+  &:not(:has(.thumbs :checked)) .big img:first-child { opacity: 1; scale: 1; }
+  & .thumbs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); border: 0; margin: 0; padding: 0; min-width: 0; }
+  & .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  & .thumb { position: relative; display: grid; gap: var(--s-2); cursor: pointer; color: var(--muted); transition: color var(--m-state) var(--m-ease); }
+  & .thumb .pic { display: block; aspect-ratio: 3 / 2; border-radius: var(--r-sm); overflow: hidden; opacity: .6; transition: opacity var(--m-state) var(--m-ease); }
+  & .thumb:hover .pic { opacity: .9; }
+  & .thumb:has(:checked) { color: var(--ink); }
+  & .thumb:has(:checked) .pic { opacity: 1; }
+  & .thumb img { width: 100%; height: 100%; object-fit: cover; transition: scale 600ms var(--m-out-ease); }
+  & .thumb:hover img { scale: 1.05; }
+  & .thumb .nm { font-size: var(--t-small); font-weight: 500; }
+  & .thumb input { appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border: 0; border-radius: inherit; background: transparent; cursor: pointer; z-index: 1; }
+  & .thumb input:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-visit-map-venue-card-photo-thumbs"] {
+    & .cols { grid-template-columns: 1fr; gap: var(--head-gap); }
+    & :is(.venue, .slider) { grid-column: 1 / -1; }
+  }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-visit-map-venue-card-photo-thumbs"] {
+    & .btn-row, & .btn-row .btn { width: 100%; }
+    & .big { aspect-ratio: 4 / 3; }
+    & .thumbs { gap: 8px; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-visit-map-venue-card-photo-thumbs" class="brand-product ground-base">
+  <div class="wrap"><div class="cols">
+    <div class="venue">
+      <h2 data-reveal="lines">The roastery bar</h2>
+      <p class="street" data-reveal="up">Vinkelgata, Grünerløkka</p>
+      <dl class="hours" data-tz="Europe/Oslo" data-reveal="up">
+        <dt data-days="mon-fri">Mon to Fri</dt><dd>7:30 to 17:00</dd>
+        <dt data-days="sat">Saturday</dt><dd>9:00 to 17:00</dd>
+        <dt data-days="sun">Sunday</dt><dd>10:00 to 16:00</dd>
+      </dl>
+      <p class="story" data-reveal="up">The roaster runs behind the glass on Tuesdays and Fridays. Sit at the long counter, try the week's filter and take a bag home.</p>
+      <div class="btn-row" data-reveal="up"><a class="btn btn--primary" href="#directions">Get directions</a><a class="btn btn--secondary" href="#menu">See the menu</a></div>
+    </div>
+    <div class="slider">
+      <figure class="big" data-reveal="clip">
+        <img src="../photos/img/m61714241-1800.webp" alt="Round wooden tables and a leather banquette under the brick wall">
+        <img src="../photos/img/m61709164-1800.webp" alt="The bright corner with a grey banquette, small tables and iced drinks">
+        <img src="../photos/img/m58806290-1800.webp" alt="A long wooden table with a cup by the window">
+      </figure>
+      <fieldset class="thumbs" data-reveal="stagger">
+        <legend class="vh">Choose a photograph</legend>
+        <label class="thumb"><input type="radio" name="vcs-photo" id="vcs-0" checked><span class="pic"><img src="../photos/img/m61714241-1200.webp" alt=""></span><span class="nm">The bar</span></label>
+        <label class="thumb"><input type="radio" name="vcs-photo" id="vcs-1"><span class="pic"><img src="../photos/img/m61709164-1200.webp" alt=""></span><span class="nm">The corner</span></label>
+        <label class="thumb"><input type="radio" name="vcs-photo" id="vcs-2"><span class="pic"><img src="../photos/img/m58806290-1200.webp" alt=""></span><span class="nm">The long table</span></label>
+      </fieldset>
+    </div>
+  </div></div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

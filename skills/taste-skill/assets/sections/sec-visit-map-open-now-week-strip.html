@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-visit-map-open-now-week-strip</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-visit-map-open-now-week-strip: the hours as the visitor asks them: is it open now? Columns 1 to 6: the heading
+   and the live line (system.js fills [data-open-now] from the dl.hours and its data-tz: "Open now, until 22:00" or
+   "Closed, opens Wednesday at 17:00"). Columns 8 to 12: the street, the phone and the directions button. Under both,
+   the week as seven columns on a quiet fill, day over time; system.js marks today, which takes the ink ground. On a
+   phone the week is the kit's ruled list (system.css), days left, times right. Without script every row reads plain. */
+[data-pattern="sec-visit-map-open-now-week-strip"] {
+  & :is(h2 + *, h2 + p + *) { margin-top: 0; }
+  & .top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: end; margin-bottom: var(--head-gap); }
+  & .say { grid-column: 1 / span 6; display: grid; gap: var(--s-5); }
+  & .now { font: var(--display-weight) clamp(22px, 1vw + 16px, 30px)/1.25 var(--font-display); color: var(--muted); min-height: 1.25em; }
+  & .now:empty { display: none; }
+  & .where { grid-column: 8 / -1; display: grid; gap: var(--s-2); justify-items: start; }
+  & .where address { font-style: normal; font-size: var(--t-lead); }
+  & .where a.m-line { display: inline-flex; align-items: center; min-height: 32px; }
+  & .where .btn { margin-top: var(--s-4); }
+}
+@media (min-width: 640px) {
+  [data-pattern="sec-visit-map-open-now-week-strip"] {
+    & .week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: auto auto; grid-auto-flow: column; gap: 0 var(--s-2); }
+    & .week > dt, & .week > dd { margin: 0; padding: 0 var(--s-4); background: var(--surface); }
+    & .week > dt { padding-top: var(--s-5); border-radius: var(--r-md) var(--r-md) 0 0; color: var(--muted); }
+    & .week > dd { padding-bottom: var(--s-5); padding-top: var(--s-2); border-radius: 0 0 var(--r-md) var(--r-md); font: var(--display-weight) 20px/1.3 var(--font-display); white-space: nowrap; }
+    & .week > dt.is-today, & .week > dt.is-today + dd { background: var(--ink); color: var(--bg); }
+    & .week > dt.is-today::after { background: var(--bg); }
+  }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-visit-map-open-now-week-strip"] {
+    & .top { grid-template-columns: 1fr; gap: var(--s-6); }
+    & :is(.say, .where) { grid-column: 1 / -1; }
+    & .week > dd { font-size: 16px; }
+    & .week > :is(dt, dd) { padding-inline: var(--s-3); }
+  }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-visit-map-open-now-week-strip"] {
+    & .where .btn { width: 100%; }
+    & .where a.m-line { min-height: 44px; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-visit-map-open-now-week-strip" class="brand-place ground-base">
+  <div class="wrap">
+    <div class="top">
+      <div class="say">
+        <h2 data-reveal="lines">When the kitchen is open</h2>
+        <p class="now" data-open-now data-reveal="up"></p>
+      </div>
+      <div class="where" data-reveal="up">
+        <address>Fjordvegen, Balestrand</address>
+        <a class="m-line" href="tel:+4757000000">+47 57 00 00 00</a>
+        <a class="btn btn--primary" href="#directions">Get directions</a>
+      </div>
+    </div>
+    <dl class="hours week" data-tz="Europe/Oslo" data-reveal="stagger">
+      <dt data-days="mon">Monday</dt><dd>Closed</dd>
+      <dt data-days="tue">Tuesday</dt><dd>Closed</dd>
+      <dt data-days="wed">Wednesday</dt><dd>17:00–22:00</dd>
+      <dt data-days="thu">Thursday</dt><dd>17:00–22:00</dd>
+      <dt data-days="fri">Friday</dt><dd>17:00–23:00</dd>
+      <dt data-days="sat">Saturday</dt><dd>12:00–23:00</dd>
+      <dt data-days="sun">Sunday</dt><dd>12:00–20:00</dd>
+    </dl>
+  </div>
+</section>
+</main>
+<script type="module" src="../system.js"></script>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
