@@ -291,6 +291,79 @@
     "a scrim or a box behind the letters",
     "three lines"
    ]
+  },
+  {
+   "id": "wordmark-top",
+   "name": "Wordmark across the top",
+   "from": "studios, shops and practices whose name runs the full width at the top of the page in place of a logo, 120 to 270px tall, with the pictures starting directly under it",
+   "demo": "hero-wordmark-top.html",
+   "job": "The name is the first thing and spans the container at the top, letter by letter from the left line to the right line. Directly under it: one wide picture on columns 1 to 8, and in columns 9 to 12 the sentence that says what the business is, one link and a small second picture with its caption on the foot line. The name is the h1 (data-lettering, one span per letter, aria-label with the name); --hc-n is its character count. The header carries a mark and links, never the name a second time.",
+   "types": {
+    "service": 3,
+    "product": 2,
+    "place": 2,
+    "software": 0,
+    "gaming": 0
+   },
+   "needs": [
+    "photo|art|film"
+   ],
+   "avoid": [
+    "ui"
+   ],
+   "h1": {
+    "token": "fitted: container / (--hc-n × --hc-em), at most 300px and 30svh; the name, data-lettering",
+    "size": [
+     267,
+     71
+    ],
+    "leading": 0.9,
+    "lines": [
+     1,
+     1
+    ],
+    "maxChars": 9,
+    "maxCharsAt": {
+     "display": 9,
+     "large": 9,
+     "quiet": 9
+    }
+   },
+   "grid": {
+    "h1": "columns 1 to 12, one line, the letters spread from line to line",
+    "picture": "columns 1 to 8, from under the name to the foot",
+    "sentence and link": "columns 9 to 12, level with the picture's top",
+    "second picture": "columns 9 to 12, standing on the foot line with a caption"
+   },
+   "at1440": {
+    "hero": "900px tall. Content edges at x 80 and 1360.",
+    "h1": "267px on 1 line. Box 1280 × 240px at x 80, y 84.",
+    "picture": "845 × 512px at x 80, y 356.",
+    "lead": "23px on 3 lines, 377px wide, at x 949."
+   },
+   "at390": {
+    "hero": "844px tall. Content edges at x 24 and 366.",
+    "h1": "71px on 1 line. Box 342 × 64px at x 24, y 68.",
+    "lead": "20px on 3 lines, then the link.",
+    "picture": "342 × 499px at x 24, y 321, to the foot."
+   },
+   "moment": "none",
+   "moments": [],
+   "grounds": [],
+   "effects": [],
+   "scales": [
+    "display"
+   ],
+   "aligns": [
+    "left"
+   ],
+   "mistakes": [
+    "the name again as a logo in the header",
+    "a name over 9 characters: the letters get too small to be the first thing",
+    "a wordmark so tall the picture starts below the middle of the screen",
+    "nothing but the name on the first screen: the sentence beside the picture says what the business is",
+    "a neutral text face: the name needs a face with character"
+   ]
   }
  ]
 }
