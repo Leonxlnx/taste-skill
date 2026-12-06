@@ -844,4 +844,28 @@ if (browser && want('ui-scenes-fit')) {
   assert.ok(o.lines > 2, 'the heading in the narrow column at 1024 should break past two lines: ' + JSON.stringify(o));
   ok('the three UI scenes keep their h2 on two lines at 1440, 1024 and 768 and three at 390, with no sideways scroll (' + seen.join(' ') + '); the window scene\'s heading back in its narrow column at 1024: ' + o.lines + ' lines');
 }
+// ---------------------------------------------------------------- fix-21 item 2: a dealt scene's parts are no one-side bleed
+// r12 Ostra: the layout check read a sheet of the dealt scene sheets-tip-in-and-away, which comes in from the left edge,
+// as a block left running out to one side (bleed-one-side). A part inside a scene's stage is the scene's geometry; the
+// same figure in a plain section still FAILs
+if (browser && want('scene-edges')) {
+  const pageOf = (scene) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ostra</title><link rel="stylesheet" href="assets/system.css">
+<style>.f { margin: 0; width: 90vw; height: 320px; background: #8a8478; } .plain .f { margin-left: calc((100% - 100vw) / 2); } .stage { min-height: 100vh; }</style></head><body><main>
+<section class="section section--hero"><div class="wrap"><h1>Linen sheets from one mill</h1><p>Woven, cut and sewn in one place.</p></div></section>
+${scene ? '<section class="sc" id="linen" data-big-scene="sheets-tip-in-and-away"><div class="stage"><h2 class="wrap">One cloth for every piece</h2><article><figure class="f"></figure></article></div></section>'
+    : '<section class="section plain" id="linen"><div class="wrap"><h2>One cloth for every piece</h2><article><figure class="f"></figure></article></div></section>'}
+<section class="section" id="sizes"><div class="wrap"><h2>Four sizes</h2><p>Single, double, king and super king.</p></div></section></main></body></html>`;
+  const bleed = async (name, html) => {
+    const file = path.join(TMP, name + '.html');
+    fs.writeFileSync(file, html);
+    const l = await runCheck([path.join(SKILL, 'assets/layout/check.mjs'), '--url', file, '--profile', profile, '--sizes', '1440x900', '--json', '--no-stress', '--still'], TMP, 300000);
+    if (l.timedOut || ![0, 1].includes(l.status)) throw new Error(name + ' check.mjs: ' + (l.error || l.stderr));
+    return JSON.parse(l.stdout).flatMap((row) => row.findings.filter((x) => x.rule === 'bleed-one-side').map((x) => x.detail));
+  };
+  const plain = await bleed('edges-plain', pageOf(false));
+  const scene = await bleed('edges-scene', pageOf(true));
+  assert.ok(plain.length >= 1, 'a figure running out to the left edge of a plain section should FAIL bleed-one-side: ' + JSON.stringify(plain));
+  assert.deepEqual(scene, [], 'a part of a dealt scene read as a one-side bleed: ' + JSON.stringify(scene));
+  ok('bleed-one-side: a figure out to one edge FAILs in a plain section (' + plain.length + '), the same figure inside a dealt scene is the geometry of the scene');
+}
 console.log('round-10: all checks passed');

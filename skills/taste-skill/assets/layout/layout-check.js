@@ -467,6 +467,9 @@ window.lyCheck = function lyCheck(opts = {}) {
     const sec = el.closest('main > *');
     if (sec) { if (!bySection.has(sec)) bySection.set(sec, []); bySection.get(sec).push({ el, r, full, bleedR, bleedL, text, cen }); }
     if (full || window.lyRules.edgePicture(el)) continue;
+    // a dealt scene's stage places and moves its own parts (a sheet tipping in from one edge): its parts are the scene's
+    // geometry, never a block left running out to one side (r12 Ostra, sheets-tip-in-and-away)
+    if ((bleedR || bleedL) && el.closest('[data-big-scene], [data-scene]')) continue;
     if (bleedR) { add('bleed-one-side', name(el), `runs from x ${R1(r.left)} out to the right viewport edge; the left side stays at ${R1(L)}`); continue; }
     if (bleedL) { add('bleed-one-side', name(el), `runs from the left viewport edge to x ${R1(r.right)}; the right side stays at ${R1(vw - R)} from the edge`); continue; }
     if (r.left < L - tol || r.right > R + tol) {

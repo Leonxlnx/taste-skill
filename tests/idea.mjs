@@ -202,6 +202,11 @@ const known = new Set([...lib.moves.map(m => m.id), ...lib.blocks.map(b => b.id)
     own: sec('own', '<ol class="route"><li>Pier, 18:00</li><li>Lock, 18:40</li></ol><svg role="img" viewBox="0 0 100 10"><path d="M0 5h100"/></svg><form><label>Party <input type="number"></label><button class="btn">Book</button></form>'),
     two: sec('two', `<div class="cards">${[1, 2].map(i => card(icon)).join('')}</div>`),
   };
+  // a dealt scene's stage is the scene's own composition (r12 Ostra: three tipping sheets read as a three-card row); the
+  // same three sheets in a section that is no scene still read as the card row
+  const sheets = [1, 2, 3].map(i => `<article class="st-sheet"><h3>Sheet ${i}</h3><p>One line.</p><figure><img src="s${i}.jpg" alt="s"></figure></article>`).join('');
+  const sceneGot = builtForms(`<main><section id="linen" class="sc" data-big-scene="sheets-tip-in-and-away"><div class="sc__stage"><h2>One cloth</h2>${sheets}</div></section><section id="old" data-scene="hinged-sheets"><div class="sc__stage">${sheets}</div></section><section id="plain"><div class="wrap">${sheets}</div></section></main>`);
+  assert.deepEqual(Object.fromEntries(sceneGot), { plain: 'three-card-row' }, 'a scene stage read for the common forms: ' + JSON.stringify(Object.fromEntries(sceneGot)));
   const got = builtForms('<main>' + Object.values(FORMS).join('') + '</main>');
   assert.deepEqual(Object.fromEntries(got), { icons: 'icon-feature-row', cards: 'three-card-row', zig: 'zigzag-rows', logos: 'logo-row', slider: 'testimonial-slider', prices: 'pricing-table', band: 'closing-cta-band' }, 'the built forms: ' + JSON.stringify(Object.fromEntries(got)));
   // the gate: an own plan (section 4's river boat), its #deck built as three icon cards FAILs; an Unlike line keeps it
