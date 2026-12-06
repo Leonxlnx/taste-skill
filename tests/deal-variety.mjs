@@ -22,11 +22,12 @@ const planFile = path.join(cwd, '.taste-skill/plan.json');
 const seeds = load(path.join(root, 'library/ideas.json'));
 const stories = load(path.join(root, 'library/stories.json'));
 const moments = load(path.join(root, 'assets/moments/index.json')).moments;
+const kitSections = load(path.join(root, 'assets/sections/manifest.json'));
 const headings = ['letters-assemble', 'word-highlight', 'word-rotate', 'lines-rise', 'giant-type-pass', 'liquid-type'];
 for (const id of ['edge-split','colour-half','intro-rail','shopfronts','name-foot','story-line','menu-tabs','pantry-tiles','archive-prints','record-handoff','setup-by-environment','test-record','release-documents']) {
   assert.equal(seeds.filter(seed => seed.id === id).length, 1, 'missing or duplicate idea: ' + id);
 }
-const keys = 'deal rhythm parts demo gradient tools seed actionColour footerWordmark headline version kind pageType trade temper temperWhy sections palette type hero heroPeek heroBook entrance reveals nav footer close buttons mark grounds density align pictures compositions own ideas sub moments rides scene effect story pairs patterns'.split(' ');
+const keys = 'deal rhythm parts demo gradient tools seed actionColour footerWordmark headline version kind pageType trade temper temperWhy sections palette type hero heroPeek heroBook entrance reveals nav footer close buttons mark grounds density align pictures compositions own ideas sub moments rides thirds big scene effect story pairs patterns'.split(' ');
 const varied = 'palette type hero entrance nav footer close buttons mark grounds density align pictures compositions ideas sub moments scene effect'.split(' ');
 const kindsToRun = opt('kind') ? [opt('kind')] : kinds;
 const hasByKind = { software: 'ui,logo', gaming: 'setting', tech: 'ui', product: 'object', service: 'photo', place: 'photo' };
@@ -94,11 +95,20 @@ for (const kind of kindsToRun) {
     const eligible = moments.filter(m => !m.retired && m.weight > 0 && m.counts !== false && !m.pointerOnly
       && fitsKind(m, kind) && needsMet(m, hasFor(kind, assets.join(',')), new Set(carry)).length === 0
       && !(action !== 'contact' && m.fits.every(f => f === 'closing')));
-    // a moment or a scene, never both: a page dealt a scene takes no moment
-    const expected = p.temper === 'quiet' || p.scene ? 0 : Number(eligible.length > 0);
-    assert.equal(p.moments.length, expected, kind + '/' + i + ' moment count');
-    assert(!(p.scene && p.moments.length), kind + '/' + i + ': a scene and a moment on one page');
-    if (p.temper === 'quiet') assert.equal(p.scene, null);
+    // a quiet page takes no moment; a lively one takes one, beside a scene one at most and in another third
+    if (p.temper === 'quiet') assert.equal(p.moments.length, 0, kind + '/' + i + ' moment count');
+    else if (!p.scene) assert.equal(p.moments.length, Number(eligible.length > 0), kind + '/' + i + ' moment count');
+    else { assert(p.moments.length <= 1, kind + '/' + i + ': two moments beside a scene'); for (const id of p.moments) assert(p.thirds[id] && p.thirds[id] !== p.big.third, kind + '/' + i + ': ' + id + ' in the third of the scene'); }
+    // every page is dealt one big moment, whatever its temper (2.5.4 motion-1): its scene, else a kit section that holds its stage
+    assert(p.big && ['scene', 'kit'].includes(p.big.kind), kind + '/' + i + ': no big moment dealt');
+    if (p.scene) assert.deepEqual([p.big.kind, p.big.id], ['scene', p.scene]);
+    else {
+      assert(kitSections.find(m => m.id === p.big.id)?.big, kind + '/' + i + ': ' + p.big.id + ' is no big kit section');
+      assert(p.patterns.sections.some(s => s.id === p.big.id && s.row === p.big.row && s.kit), kind + '/' + i + ': the big kit section is not among the dealt patterns');
+    }
+    assert(new RegExp('^  big moment   the (scene|kit section) ' + p.big.id, 'm').test(printed), kind + '/' + i + ': no big moment line');
+    assert(!/^  timing .*build every reveal and move/m.test(printed), kind + '/' + i + ': the timing line still cuts dealt moves down to a reveal');
+    counts.big = counts.big || {}; counts.big[p.big.kind] = (counts.big[p.big.kind] || 0) + 1;
     // every page enters and reveals (quiet pages too) and deals from the library: up to 6 section patterns on content
     // rows (4 when the page has four content rows), two hero blueprints, a text split reveal and two scroll moves or more
     assert(['fade','rise'].includes(p.entrance) || (p.entrance === 'still' && p.scene), kind + '/' + i + ' entrance ' + p.entrance);
@@ -183,6 +193,8 @@ for (const kind of kindsToRun) {
       const s = load(path.join(root, 'assets/scenes', p.scene, 'meta.json'));
       checkNeeds(s, carry, assets);
       if (quiet) assert.equal(s.webgl || 0, 0);
+      // a bold or WebGL scene only on a lively or loud page, or on tech and gaming
+      if (p.temper === 'quiet' && !['tech', 'gaming'].includes(kind)) assert(s.intensity !== 'bold' && !s.webgl, kind + '/' + i + ': a quiet page was dealt the bold scene ' + p.scene);
     }
     if (quiet) assert.equal(p.effect, null);
     if (p.hero === 'film') assert(assets.includes('film'));

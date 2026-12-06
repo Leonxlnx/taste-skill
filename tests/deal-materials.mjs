@@ -65,10 +65,23 @@ for (const p of palettes) {
   }
 }
 console.log(palettes.length + ' palettes: ' + derived + ' derived, ' + (palettes.length - derived) + ' retained. Emitted OKLCH distances ' + (low * 100).toFixed(2) + '% to ' + (high * 100).toFixed(2) + '%.');
+const scenes = readScenes();
 const pick = (...flags) => JSON.parse(cli('scripts/moments.mjs', 'pick', '--page', 'software', '--json', '--seed', 'copy', ...flags));
 assert.equal(pick().picks.length, 0);
 assert.deepEqual(pick('--carry','words,photos,steps','--scene','deal').picks, []);
-assert.equal(pick('--carry','words,photos,steps','--scene','deal').scene, null);
+// every page is dealt its big moment, a quiet one too (2.5.4 motion-1; r10: 8 of 10 pages were quiet and got no scene):
+// a quiet software page takes a scene of intensity quiet or lively without WebGL, never a bold one; a page whose
+// material no scene fits takes none here (start.mjs plan then deals a pinned kit section)
+{
+  const meta = id => scenes.find(s => s.id === id);
+  for (let i = 0; i < 12; i++) {
+    const q = pick('--carry','words,photos,steps','--scene','deal','--seed','quiet-' + i);
+    assert.ok(q.scene, 'a quiet software page was dealt no scene: ' + JSON.stringify(q));
+    assert.ok(['quiet','lively'].includes(meta(q.scene).intensity) && !meta(q.scene).webgl, 'a quiet software page was dealt the bold or WebGL scene ' + q.scene);
+    assert.deepEqual(q.picks, [], 'a quiet page takes no moment beside its scene');
+  }
+  assert.equal(pick('--carry','','--has','','--scene','deal').scene, null, 'a page with no material takes no scene');
+}
 assert(pick('--motion','ask','--carry','photos,steps').picks.every(p => !['word-highlight','picture-develops','closing-lift'].includes(p.id)));
 const withMaterial = (...flags) => pick('--temper','lively','--carry', 'words,photos,steps', ...flags);
 assert.equal(withMaterial('--sections', '6').picks.length, 1);
@@ -138,7 +151,6 @@ for (const assets of ['photo', 'logo', 'ground', 'art', 'setting', '']) {
 }
 console.log('Standalone pick counts, the four-context limit, game and hardware hero material, and the legacy --tech-subject flag passed.');
 
-const scenes = readScenes();
 const field = scenes.filter(s => s.id === 'closing-line-in-a-field-of-words');
 for (const temper of ['lively','loud']) {
   for (const [page,n,eligible] of [['place',5,false],['place',16,true],['software',16,false]]) {
@@ -158,15 +170,19 @@ assert.ok(!closingActionMatches('Book a table',[{label:'Read our story',href:'ht
 const conflictingScene = 'fly-into-the-shape';
 const alternatives = scenes.filter(s => s.id !== conflictingScene).map(s => s.id);
 const material = {page:'product',tone:'product',seed:'product-32',has:'photo,logo,pictures:3',carry:'words,photos',exclude:alternatives};
-assert.equal(dealScene(scenes, {...material, chance:1}).scene?.id, conflictingScene);
+// (a bold scene: a lively product page takes it, a quiet one never)
+assert.equal(dealScene(scenes, {...material, temper:'lively'}).scene?.id, conflictingScene);
+assert.equal(dealScene(scenes, {...material, temper:'quiet'}).scene, null);
 const crowded = JSON.parse(cli('scripts/moments.mjs', 'pick', '--page', 'product', '--temper','lively', '--count','2', '--sections', '7',
   '--has', material.has, '--carry', material.carry, '--fits', 'statement,closing', '--tone', 'product', '--scene', 'deal', '--seed', 'product-32', '--exclude', [...alternatives,'window-parallax','photo-chapters','word-rotate','pinned-chapters'].join(','), '--json'));
-// a moment or a scene, never both (r8: a lively page dealt both): a dealt scene leaves no moment; without one, the
-// moments asked for
-assert.equal(crowded.picks.length, crowded.scene ? 0 : 2, 'a scene and moments on one page: ' + JSON.stringify(crowded));
+// a scene and one moment may share a page in different thirds (2.5.4 motion-1): beside a scene one moment at most,
+// never in the scene's third; without a scene, the moments asked for
+assert.equal(crowded.scene, conflictingScene);
+assert.ok(crowded.picks.length <= 1, 'two moments beside a scene: ' + JSON.stringify(crowded));
+for (const p of crowded.picks) assert.ok(crowded.thirds[p.id] && crowded.thirds[p.id] !== crowded.sceneThird, 'a moment in the third of the scene: ' + JSON.stringify(crowded));
 const named = JSON.parse(cli('scripts/moments.mjs', 'pick', '--page', 'product', '--temper','lively', '--sections', '7',
   '--has', material.has, '--carry', material.carry, '--tone', 'product', '--scene', conflictingScene, '--seed', 'product-32', '--json'));
-assert.deepEqual(named.picks, [], 'a page with a named scene takes no moment');
+assert.ok(named.picks.length <= 1 && named.picks.every(p => named.thirds[p.id] !== named.sceneThird), 'a page with a named scene takes one moment at most, in another third');
 const bare = JSON.parse(cli('scripts/moments.mjs', 'pick', '--page', 'product', '--temper','lively', '--sections', '7',
   '--has', material.has, '--carry', material.carry, '--tone', 'product', '--seed', 'product-32', '--json'));
 assert.equal(bare.picks.length, 1, 'a page without a scene takes its moment');
@@ -175,11 +191,28 @@ for (let i = 0; i < 24; i++) {
   const p = JSON.parse(cli('scripts/moments.mjs', 'pick', '--page', 'product', '--temper','lively', '--sections', '7',
     '--has', material.has, '--carry', material.carry, '--tone', 'product', '--scene', 'deal', '--seed', 'both-' + i, '--json'));
   if (p.scene) sceneDeals++;
-  assert.ok(!(p.scene && p.picks.length), 'a scene and a moment dealt together: ' + JSON.stringify(p));
-  assert.ok(p.scene || p.picks.length === 1, 'no scene and no moment: ' + JSON.stringify(p));
+  assert.ok(p.scene, 'a page whose material fits a scene was dealt none: ' + JSON.stringify(p));
+  assert.ok(p.picks.length <= 1 && p.picks.every(m => p.thirds[m.id] !== p.sceneThird), 'a moment in the third of the scene: ' + JSON.stringify(p));
 }
-assert.ok(sceneDeals > 0, 'no scene in 24 deals');
-console.log('A page takes a moment or a scene, never both (' + sceneDeals + ' scenes in 24 lively deals).');
+assert.equal(sceneDeals, 24, 'every page whose material fits a scene is dealt one');
+console.log('Every eligible page is dealt its scene, and a moment beside it stands in another third (' + sceneDeals + ' scenes in 24 lively deals).');
+// stand-in photographs: an uncounted --has photo on a place page counts as four pictures, so a scene of two to four
+// pictures is dealt and the deal says how many to fetch; an explicit pictures:1 stays one
+{
+  const place = (...flags) => JSON.parse(cli('scripts/moments.mjs', 'pick', '--page', 'place', '--json', '--scene', 'deal', '--carry', 'photos', ...flags));
+  const multi = id => Math.max(0, ...(scenes.find(s => s.id === id)?.needs?.list || []).map(v => (/^pictures:(\d+)$/.exec(v) || [])[1] | 0));
+  let many = 0;
+  for (let i = 0; i < 16; i++) {
+    const a = place('--has', 'photo', '--seed', 'stand-' + i), b = place('--has', 'photo,pictures:1', '--seed', 'stand-' + i);
+    assert.ok(a.scene, 'a place page with photographs was dealt no scene');
+    assert.ok(multi(a.scene) <= 4, a.scene + ' needs more than four pictures');
+    if (multi(a.scene) > 1) { many++; assert.equal(a.fetch, multi(a.scene), 'the deal does not say how many photographs to fetch for ' + a.scene); }
+    assert.ok(!b.scene || multi(b.scene) <= 1, 'pictures:1 was dealt ' + b.scene);
+    assert.equal(b.fetch, 0);
+  }
+  assert.ok(many > 0, 'no scene of several pictures in 16 place deals');
+  console.log('Stand-in photographs count as four pictures on a place page (' + many + ' of 16 scenes need two to four).');
+}
 for (const page of ['software', 'tech', 'gaming', 'product', 'service', 'place']) {
   const history = [];
   for (let i = 0; i < 300; i++) {
@@ -189,7 +222,8 @@ for (const page of ['software', 'tech', 'gaming', 'product', 'service', 'place']
     });
     if (scene) history.push(scene.id);
   }
-  assert(history.length > 65 && history.length < 135, page + ': ' + history.length + ' scenes');
+  assert.equal(history.length, 300, page + ': ' + history.length + ' scenes');
+  assert.equal(dealScene(scenes, { page, seed: page + '/never', chance: 0, has: 'photo,ui,film,product,object,archive,route,site,logo', carry: 'words,list,photos,steps,figures' }).scene, null);
   console.log(page + ': ' + history.length + ' scenes in 300 eligible deals');
 }
 

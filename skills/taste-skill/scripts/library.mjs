@@ -278,6 +278,51 @@ export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recen
   return { sections, heroes, motion: moves };
 }
 
+// the page's one big moment when no scene fits its material (SKILL.md rule 5, the peak): a kit section that holds its
+// stage for a screen or more while at least 40% of the viewport changes (manifest "big": true; tests/motion-big.mjs
+// measures each). One already dealt stands; else one is put on the row whose forms hold its form, else on the first
+// row that is not bound to one kind of content (prices, questions, a form), in place of that row's pattern.
+export function dealBig({ kind, rows, content, sections = [], manifest = [], rand, recent = [] }) {
+  const L = loadLibrary();
+  const kitForm = m => m.form || KIT_FORMS[m.id] || L.byId.get(m.id)?.form || null;
+  const kits = (Array.isArray(manifest) ? manifest : []).filter(m => m && m.id && m.big && kitFits(m, kind, content));
+  const made = k => ({ id: k.id, hold: k.hold || 2 });
+  const has = sections.find(s => kits.some(m => m.id === s.id));
+  if (has) return { ...made(kits.find(m => m.id === has.id)), row: has.row, already: true };
+  if (!kits.length || !rows.length) return null;
+  const forms = new Map(rows.map(r => [r, rowForms(r, content)]));
+  const about = r => (String(r.family || '') + ' ' + String(r.shows || '') + ' ' + String(r.text || '')).toLowerCase().replace(/-/g, ' ');
+  const free = rows.filter(r => { const f = forms.get(r); return !f.length || !f.every(x => BOUND_FORMS.has(x)); });
+  const pool = [];
+  for (const m of kits) {
+    const f = kitForm(m);
+    const own = rows.find(r => forms.get(r).includes(f) && subjectOk(m.id, about(r)));
+    // a statement or a steps section can stand on any free row; a picture or product one needs a row of its form
+    const row = own || (['statement', 'steps', 'photo-story'].includes(f) ? free.find(r => !sections.some(s => s.row === r.id && s.kit)) || free[0] : null);
+    if (row) pool.push([{ m, row, f }, (own ? 2 : 1) * (recent.includes(m.id) ? 0.3 : 1)]);
+  }
+  if (!pool.length) return null;
+  let t = rand() * pool.reduce((n, x) => n + x[1], 0), pick = pool[pool.length - 1][0];
+  for (const x of pool) if ((t -= x[1]) <= 0) { pick = x[0]; break; }
+  const { m, row, f } = pick;
+  return { ...made(m), row: row.id, form: f, align: patternAlign(m.id), shows: row.shows || '', kit: m.file || ('assets/sections/' + m.id + '.html'),
+    why: 'the big moment of the page, a finished kit section that holds its stage' + (m.summary ? ': ' + short(m.summary, 14) : '') };
+}
+
+// the kit attribute that builds each kind of dealt move at a range a visitor sees (references/motion.md, Moves as code;
+// assets/motion/motion.js and motion.css). The PLAN prints the line under the move.
+export const MOVE_ATTRS = {
+  'text-split-reveal': 'data-reveal="lines" on every heading (the floor). One display line a page may scrub instead: data-scroll="line" on a block of two or three [data-line] rows at display size, which slide past each other by 14vw as the page scrolls',
+  'scroll-scrub': 'data-scroll="gap" on a display heading of two [data-gap] halves that part by 30vw over the picture between them, or data-scroll="line" on display rows that slide past each other by 14vw; a small part follows with data-scroll="scrub" (48px)',
+  'pin-sequence': 'data-scroll="sequence" (a pinned screen, its [data-seq] pictures wipe in one after the other, a screen of scroll each) or data-scroll="steps" (a sticky [data-stage] beside the [data-step] texts)',
+  'horizontal-pan': 'data-scroll="pan" ([data-pan-stage] pinned for the width of [data-pan-track])',
+  'parallax': 'data-scroll="parallax" on the picture frame (96px of travel; style="--depth: 160px" for a full-bleed picture)',
+  'media-scale': 'data-scroll="grow" data-from="deep" on the picture frame (it grows from .4 to its full size as it enters), or data-scroll="open" on a full-width frame (it opens from an inset, rounded window to the full bleed)',
+  'marquee': 'data-scroll="marquee" with a [data-marquee-track] (48px a second)',
+  'counter': 'data-reveal="count" on the figure',
+  'colour-turn': 'data-scroll="wipe" on the section (the second ground opens over it as a growing circle, data-wipe="up" as a rising edge), or data-scroll="turn" for a plain fade to that ground',
+};
+
 // the lines the PLAN prints for one pattern: the recipe of a dealt pattern (the kit's tokens), else its blueprint
 export function patternLines(id, { recipe = true } = {}) {
   const p = loadLibrary().byId.get(id);

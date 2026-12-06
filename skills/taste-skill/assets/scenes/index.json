@@ -1,22 +1,16 @@
 {
  "version": 2,
- "generated": "2026-11-25T22:44:37.733Z",
+ "generated": "2026-12-06T01:36:33.368Z",
  "count": 46,
- "dealt": 31,
+ "dealt": 37,
  "retired": [
-  "arrive-and-settle-track",
-  "depth-card-flythrough",
-  "dot-becomes-the-full-stop",
+  "dither-field-opener",
   "hinged-sheets",
-  "letter-bar-floods-the-ground",
   "letter-physics",
-  "light-flood",
   "object-through-giant-type",
   "parts-lock-into-the-whole",
   "product-assembles-into-its-action",
-  "raster-cut",
   "stepped-columns-raise-a-stage",
-  "type-flip-relayout",
   "warp-jump",
   "wordmark-under-strain"
  ],
@@ -39,7 +33,7 @@
   "lively": 27,
   "bold": 13
  },
- "rule": "At most one big scene a page, on any kind of page whose fit it meets: its tones, intensity and webgl against the page kind (moments.mjs FIT; place and service pages take quiet or lively scenes without WebGL), its fits, types and needs against the brief (references/scenes.md). About one eligible page in three gets one; a retired scene is never dealt. Phones and reduced motion get the finished composition or the light version; the rest of the page stays calm.",
+ "rule": "At most one big scene a page, on any kind of page whose fit it meets: its tones, intensity and webgl against the page kind (moments.mjs FIT; place and service pages take quiet or lively scenes without WebGL), its fits, types and needs against the brief (references/scenes.md). Every page whose material fits a scene is dealt one as its big moment (a bold or WebGL scene only on a lively or loud page and on tech and gaming); a retired scene, and one marked big: false, is never dealt. Phones and reduced motion get the finished composition or the light version; the rest of the page stays calm.",
  "load": "<link rel=\"stylesheet\" href=\"assets/scenes/scenes.css\"> and <link rel=\"stylesheet\" href=\"assets/scenes/<id>/scene.css\"> in <head>; <section class=\"sc\" data-big-scene=\"<id>\" data-big-scene-opts='{…}'><div class=\"sc__stage\">…</div></section> (a classic scene: class=\"sc scene\" and <div class=\"scene-stage\">, as its demo.html writes it); <script type=\"module\" src=\"assets/scenes/scenes.js\"></script> once at the end of <body>.",
  "scenes": [
   {
@@ -87,8 +81,7 @@
    "reduced": "The finished composition: the markup as the page writes it, nothing moving.",
    "phone": "No pin and no sideways travel: the line stands stacked as in the finished composition, and once half of it is on screen its letters swoop onto their lines in reading order on a clock of 0.9s, never with the scroll, so the line is whole wherever the reader stops; the support line and button rise in after them; while the line is still wholly below the screen they all wait at their place; cards rise 16vh each.",
    "maxPerPage": 1,
-   "weight": 0,
-   "retired": "Not dealt since the 2.4 audits (rounds 10 and 11); kept for reference. A page takes it only by id, after its demo has been checked again.",
+   "weight": 1,
    "place": "At the end of the page, as the call to action before the footer. With a preset it can carry the testimonials (stair, real quotes only) or the work (rise) instead. A quiet section comes before it.",
    "content": "Type preset: one line of 3-5 words, 14-28 characters, a question or an invitation, its first word of four letters or more and no word over 16 characters; a support line of 6-12 words and a button of 2-3 words. No pictures: the type is the picture, on one flat ground. The end frame shows the whole line, verb included: read the 100% frame at 1440, 768 and 390, and if it rests on the last words alone, shorten the line or set it smaller. The line is set at --display-weight (600 when the page sets none): set that token to a weight the page loads, or load 600 of the display face. Stair preset: a heading of six words or fewer and 5-7 real quotes of 25-45 words, each with name, role and a square portrait. Rise preset: a heading of up to five words and one sentence, 3-5 projects each with a 1.46:1 picture, a 1-3 word title, 12-20 words and a link, and one closing sentence with an action.",
    "options": "preset 'type' | 'stair' | 'rise' (the data-settle attribute); speed 0.7-1.3, px of sideways travel per px of scroll (1 type, 1 stair, 1.2 rise; the hold is measured from it, 1-4 screens); rest 0.2-0.6 screens of still end frame (0.2); maxHold 1 type, 3 stair, 2.5 rise: a longer line swoops faster instead of holding longer; amp 0.6-1.5 letter offset in letter heights (1.5; the letters on screen when the section arrives take at most 0.45 of the font size, so the page measured from the top reads one line); tilt 0-20 degrees (18; cards 0); lift 20-60 vh card offset (36 stair, 60 rise); curve 'swoop' | 'calm' | 'linear' (swoop type, linear stair, calm rise); settle 0.30-0.60 share of the width by which an item has settled (0.45, 0.30, 0.50); enter 1.00-1.25 where the move begins (1.04, 1.20, 1.20); inset px of a fixed header to keep the letters clear of (0); scrub true with Lenis, else 0.5.",
@@ -126,7 +119,9 @@
      "wait": 600
     }
    },
-   "load": "<link rel=\"stylesheet\" href=\"assets/scenes/scenes.css\"><link rel=\"stylesheet\" href=\"assets/scenes/arrive-and-settle-track/scene.css\"> in <head>; <section class=\"sc scene\" data-big-scene=\"arrive-and-settle-track\" data-big-scene-opts='{…}'><div class=\"scene-stage\">…</div></section> as in demo.html; the loader runs it on the classic stage (GSAP 3.15.0 from cdn.jsdelivr.net, loaded once)"
+   "load": "<link rel=\"stylesheet\" href=\"assets/scenes/scenes.css\"><link rel=\"stylesheet\" href=\"assets/scenes/arrive-and-settle-track/scene.css\"> in <head>; <section class=\"sc scene\" data-big-scene=\"arrive-and-settle-track\" data-big-scene-opts='{…}'><div class=\"scene-stage\">…</div></section> as in demo.html; the loader runs it on the classic stage (GSAP 3.15.0 from cdn.jsdelivr.net, loaded once)",
+   "big": false,
+   "bigWhy": "Not dealt as a page’s big moment: the letters cross a third of the screen (36% changes over its hold). By name only."
   },
   {
    "tempers": [
@@ -444,8 +439,7 @@
    "reduced": "The finished composition: the markup as the page writes it, nothing moving.",
    "phone": "The same fly-through with phone numbers: two cards in the air, each coming out at the foot of the focal object, growing to about 72% of the width and leaving through the bottom edge. More than nine cards and the phone gets the finished composition.",
    "maxPerPage": 1,
-   "weight": 0,
-   "retired": "Not dealt since the 2.4 audits (rounds 10 and 11); kept for reference. A page takes it only by id, after its demo has been checked again.",
+   "weight": 0.6,
    "place": "In the middle of the page, after the hero: the intro, the work or the proof, where the visitor should feel the size of the subject's world. On the work it flies through the pieces themselves; before the work it holds three screens at most, so the work is not kept waiting. A quiet text section follows it.",
    "content": "One backdrop picture, landscape, 2400px wide or more, with a strong one-point perspective (a jetty, a road, a runway, a rail line, a long hall) whose lines meet on the vertical centre line, and a calm band above that point for the statement; or a 6-10 s muted forward move as a video encoded with a keyframe on every frame. Five to twelve card photographs (six hold three screens, and each more adds about 0.36), landscape 3:2 at 1200x800, at most two 4:5 portraits and never two in a row, all of the subject's world and all in one grade baked into the files; on the work, the cards are the work itself, each piece once. The cards stand apart from the backdrop: dim, soften or flatten the backdrop, or mat each card in the ground colour, so a card never melts into a busy picture of the same grade, and keep endScale near 4 so each card passes at more than half the screen's width. On the work, 4-6 pieces in stop mode (byRole below), each stopped flat and large with its own title. One statement per card, 4-7 words (about 34 characters); one caption per card, 1-4 words. Set --fly-vp, --fly-ground and --fly-focus-w to the backdrop's own lines. Without a picture whose lines meet at one point, or with photographs that cannot be made to look like one place, redraw.",
    "options": "stop 0 (0.3-0.8) screens each card rests flat at the centre, 0 = the flight; inAir 3 (2-4) cards in the air at once; phoneInAir 2 (2-3); hold 0.36 a card slot, 3.3 for seven cards (1.5-6); sideX 0.32 (0.28-0.38) how far out the cards fly; endScale 4 (2.5-5): 4 a bold pass at the edge, 2.5 a calm drift; yaw 8 (0-10) degrees the cards turn inward, 0 flat; perspective 300 (240-600); title 1.3 (1-1.6) how much larger the first statement opens; dolly 1.8 for a still (1.6-2), 1.08 for a video (1-1.3); run 0.45 (0-0.7) how far the camera runs over the ground of a still, 0 for a backdrop with no ground; arrive true, a short settling beat at the end; haze 0 (0-0.3) fog left on the nearest card; count true, a plain \"3 of 7\" under the statement; phone 'same' | 'rest'; phoneMax 9 (3-12), more cards and the phone rests; phoneSideX 0.33 (0.1-0.45); phoneDy (0-40, measured when left out); phoneYaw 3 (0-10).",
@@ -618,7 +612,7 @@
    "reduced": "The finished composition: the markup as the page writes it, nothing moving.",
    "phone": "The same scene with a phone plan: one column with the mark filling the space above the copy, 4px dots (phoneDot), a smaller swing (16 degrees), the field drawn at 30 frames a second, the disturbance tuned to touch flicks (full at 3000 px/s, from 750), no pointer trail. phone 'rest' shows one still dithered frame instead.",
    "maxPerPage": 1,
-   "weight": 1,
+   "weight": 0,
    "place": "The first screen, as the hero, with the headline as the h1, one sentence and the one action on the clear run of ground; the header bar sits over the stage and is kept clear of the dots too (option nav). It scrolls away like an ordinary section (hold 0) onto a quiet section on the same ground, which the field melts into at its foot. Once per page, and only as the opener: the field is never spread behind other sections.",
    "content": "No pictures. One mark of 1-4 characters that belongs to the subject: an issue number, a version, a year, the initial of the name; never a decorative glyph or a stand-in. A headline of 4-7 words on two lines at most, a sentence of 14-30 words and one action. One ground, one ink and one accent from the page's tokens (the accent only for the disturbance and the action). The display face needs a strong, open figure or letter at very large size; hairline serifs under about 4% of the em break up in 4px dots.",
    "options": "mark '' (the text of .df-mark); dot 4 (3-6) CSS px per dot, rounded to whole device pixels; phoneDot 4 (3-6); speed 1 (0-3) the field's drift; turn 24 (0-40) degrees the mark swings either way; phoneTurn 16 (0-30); period 20 (8-60) seconds a swing; field 0.4 (0.1-0.6) the field's densest share of dots; ink 0.86 (0.6-1) the mark's share of dots; grain 1 (0.5-2) the size of the field's clouds; sensitivity 1800 (600-8000) px/s of scroll for the full disturbance, starting at 25% of it; phoneSensitivity 3000; clear '.df-copy' boxes kept clear of dots; nav '' the header bar's selector, kept clear too; pad 28 (0-96) px of clear ground around each box; feather 64 (0-200) px over which the dots dissolve back in (ragged); foot 0.16 (0-0.5) share of the height over which the field dissolves at its foot; trail false, true adds a short accent trail behind a fine pointer on desktop; still -16 (-40-40) the mark's turn in the still frame; intro 1.1 (0-3) seconds the dots take to print in; seed 7; phone 'same' | 'rest'.",
@@ -657,7 +651,9 @@
      "wait": 600
     }
    },
-   "load": "<link rel=\"stylesheet\" href=\"assets/scenes/scenes.css\"><link rel=\"stylesheet\" href=\"assets/scenes/dither-field-opener/scene.css\"> in <head>; <section class=\"sc scene\" data-big-scene=\"dither-field-opener\" data-big-scene-opts='{…}'><div class=\"scene-stage\">…</div></section> as in demo.html; the loader runs it on the classic stage (GSAP 3.15.0 from cdn.jsdelivr.net, loaded once)"
+   "load": "<link rel=\"stylesheet\" href=\"assets/scenes/scenes.css\"><link rel=\"stylesheet\" href=\"assets/scenes/dither-field-opener/scene.css\"> in <head>; <section class=\"sc scene\" data-big-scene=\"dither-field-opener\" data-big-scene-opts='{…}'><div class=\"scene-stage\">…</div></section> as in demo.html; the loader runs it on the classic stage (GSAP 3.15.0 from cdn.jsdelivr.net, loaded once)",
+   "big": false,
+   "retired": "A hero effect, not a scene: it holds no stage and its four frames are the same. By name only."
   },
   {
    "tempers": [
@@ -701,7 +697,7 @@
    "reduced": "The claim and the line as a plain statement section.",
    "phone": "The light version: the same stage, nothing overlapping, the claim on two rows.",
    "maxPerPage": 1,
-   "weight": 0,
+   "weight": 1,
    "needs": {
     "words": "one claim of 4-6 words ending on a full stop, in a display face whose full stop is a round dot, and optionally one line of 8-16 words; the section after it on the inverse ground when the cut is used",
     "carry": [
@@ -731,8 +727,7 @@
    "avoidMoments": [
     "word-highlight",
     "counter-rolls"
-   ],
-   "retired": "By name only. The scene obscures the words or leaves too much of its hold empty."
+   ]
   },
   {
    "tempers": [
@@ -1022,7 +1017,7 @@
    "reduced": "The finished composition: the markup as the page writes it, nothing moving.",
    "phone": "The same dial with phone numbers: the ring fitted under the heading, the list of items hidden, the value full width at the foot; hold 0.9 of the desktop's.",
    "maxPerPage": 1,
-   "weight": 0.15,
+   "weight": 0.8,
    "place": "In the middle, on the features, the range, the figures, a few projects with one number each, or the stages of a climb or a process.",
    "content": "Three to six items (up to twelve work; the hold grows), each with a name of one word, 8 letters or fewer (it becomes the huge word); one 4:5 picture, 840x1050 or more, all from the same angle and in the same light (photographs of the products when the items are products; otherwise real pictures of each item's world, as the demo's four heights of one climb); a line of a few words; one value with its unit (9 characters or fewer) and a caption of 4 words or fewer. Each picture shows its own item, and its caption names only what the picture shows. Optional data-at (the reading on the dial) and data-tone (the item's ground); give range and data-at when the items are readings on one scale, so the dial reads as an instrument. A heading of 6-10 words on two lines. Not for long copy or items with more than one number.",
    "options": "The held scroll is capped at 1 screen plus the stage. See the demo for framing options.",
@@ -1219,7 +1214,7 @@
    "reduced": "The statement on the page ground, then the next statement on the inverse ground under it.",
    "phone": "The finished composition.",
    "maxPerPage": 1,
-   "weight": 0,
+   "weight": 1,
    "needs": {
     "words": "a statement of 2-4 words with an l or an I near its middle, the next section's opening statement of 4-8 words with one line, and a following section on the inverse ground; no pictures",
     "carry": [
@@ -1252,8 +1247,7 @@
     "giant-type-pass",
     "letters-assemble",
     "iris-opens"
-   ],
-   "retired": "By name only. The scene obscures the words or leaves too much of its hold empty."
+   ]
   },
   {
    "tempers": [
@@ -1371,7 +1365,7 @@
    "reduced": "The finished composition: the markup as the page writes it, nothing moving.",
    "phone": "The same day with phone numbers: a broad, low dome, smaller blur steps; hold 1.2.",
    "maxPerPage": 1,
-   "weight": 0,
+   "weight": 1,
    "place": "In the middle, between the hero and the detail, as the intro or the about; or as the last word before the booking or the action. The section after it starts on the night colour. Once per page.",
    "content": "No pictures. One sentence in two lines of 18 characters or fewer each, spaces and punctuation counted: a lead of 2-4 setup words, which must read alone as the title for the first quarter, and a key phrase of 2-3 words. Nothing else on the stage: no body copy, buttons, labels or logos. Six colours (day, halo, core, night, ink, key) or a checked preset; the core needs a relative luminance of 0.15-0.25.",
    "options": "palette '' | 'dusk' | 'sky' | 'sage' (sets all six colours); direction 'dusk' (day, light, night) | 'dawn' (night, light, day; add class lf--dawn); ending 'night' | 'flood' (holds on the full flood; add class lf--flood); focus 'rack' (the lead goes soft, the key comes sharp) | 'flat' (opacity only); hold 1.2 (1-1.5); phoneHold 1.2 (1-1.5); flood 3 (2.4-3.6) end scale of the dome; phoneFlood 3.6 (2.4-4.2); scrub 0.6; header '', the selector of a fixed header, and headerClass 'is-dark', the class it gets while the night is under it; phone 'same' | 'rest'.",
@@ -1411,8 +1405,7 @@
      "wait": 600
     }
    },
-   "load": "<link rel=\"stylesheet\" href=\"assets/scenes/scenes.css\"><link rel=\"stylesheet\" href=\"assets/scenes/light-flood/scene.css\"> in <head>; <section class=\"sc scene\" data-big-scene=\"light-flood\" data-big-scene-opts='{…}'><div class=\"scene-stage\">…</div></section> as in demo.html; the loader runs it on the classic stage (GSAP 3.15.0 from cdn.jsdelivr.net, loaded once)",
-   "retired": "By name only. The scene obscures the words or leaves too much of its hold empty."
+   "load": "<link rel=\"stylesheet\" href=\"assets/scenes/scenes.css\"><link rel=\"stylesheet\" href=\"assets/scenes/light-flood/scene.css\"> in <head>; <section class=\"sc scene\" data-big-scene=\"light-flood\" data-big-scene-opts='{…}'><div class=\"scene-stage\">…</div></section> as in demo.html; the loader runs it on the classic stage (GSAP 3.15.0 from cdn.jsdelivr.net, loaded once)"
   },
   {
    "tempers": [
@@ -1495,7 +1488,9 @@
     }
    },
    "load": "<link rel=\"stylesheet\" href=\"assets/scenes/scenes.css\"><link rel=\"stylesheet\" href=\"assets/scenes/object-lowered-onto-the-last-line/scene.css\"> in <head>; <section class=\"sc scene\" data-big-scene=\"object-lowered-onto-the-last-line\" data-big-scene-opts='{…}'><div class=\"scene-stage\">…</div></section> as in demo.html; the loader runs it on the classic stage (GSAP 3.15.0 from cdn.jsdelivr.net, loaded once)",
-   "demoted": true
+   "demoted": true,
+   "big": false,
+   "bigWhy": "Not dealt as a page’s big moment: holds no stage: the object travels a short way as the page scrolls. By name only."
   },
   {
    "tempers": [
@@ -1702,7 +1697,7 @@
    "reduced": "The finished composition: the markup as the page writes it, nothing moving.",
    "phone": "The same wheel with phone numbers: a tall ten-card ring, then the wheel sinks to the bottom edge instead of rolling aside and the figures rise out from behind it; hold 4.",
    "maxPerPage": 1,
-   "weight": 0.15,
+   "weight": 0.6,
    "place": "In the middle, on the about, the gallery or the figures: the stretch that says who the people are or how long the place has been there. Hold 4, the lowest the scene file allows (it raises a lower hold to 4 and still defaults to 5): where the sheet gives less, set {\"hold\":4}. Not on the work: its cards are small, so the work is shown at size elsewhere.",
    "content": "Twelve to sixteen distinct square photographs (14 by default; phones use the first ten), 560px or more, in one grade, the subject inside the central 60% so a tilted or upside-down card still reads. Never the same picture twice, at most two from one source (one film, one shoot, one building) and never side by side; with fewer than twelve distinct pictures, redraw rather than repeat them (the script repeats a short set whole, which reads as padding). People, hands and studio moments only when they are the client's own; otherwise real pictures of its world (the place, its materials, its work in use: modern, well-lit photographs, never archive or documentary ones), never stand-ins for its team. A statement of 6-10 words that holds two lines (about 45 characters keeps the full size). One figure of 4 glyphs or fewer (a year, a count) with an optional second line of 3 words or fewer, and a caption of 12 words or fewer. Four rows of figures (2-6 work), each of 4 glyphs or fewer with a label of 4 words or fewer: real facts about the subject from the brief (a year, a height, a number of rooms or days), never invented business numbers, never a constant of the medium (25 frames a second) or a figure worked out from another on the list; count true only with such real figures.",
    "options": "The held scroll is capped at 2 screens plus the stage. See the demo for framing options.",
@@ -1940,7 +1935,9 @@
      "wait": 600
     }
    },
-   "load": "<link rel=\"stylesheet\" href=\"assets/scenes/scenes.css\"><link rel=\"stylesheet\" href=\"assets/scenes/panels-reproportion-on-arrival/scene.css\"> in <head>; <section class=\"sc scene\" data-big-scene=\"panels-reproportion-on-arrival\" data-big-scene-opts='{…}'><div class=\"scene-stage\">…</div></section> as in demo.html; the loader runs it on the classic stage (GSAP 3.15.0 from cdn.jsdelivr.net, loaded once)"
+   "load": "<link rel=\"stylesheet\" href=\"assets/scenes/scenes.css\"><link rel=\"stylesheet\" href=\"assets/scenes/panels-reproportion-on-arrival/scene.css\"> in <head>; <section class=\"sc scene\" data-big-scene=\"panels-reproportion-on-arrival\" data-big-scene-opts='{…}'><div class=\"scene-stage\">…</div></section> as in demo.html; the loader runs it on the classic stage (GSAP 3.15.0 from cdn.jsdelivr.net, loaded once)",
+   "big": false,
+   "bigWhy": "Not dealt as a page’s big moment: the panels change width only (24% of the screen changes). By name only."
   },
   {
    "tempers": [
@@ -2267,8 +2264,7 @@
    "reduced": "The finished composition: the markup as the page writes it, nothing moving.",
    "phone": "The same cut with twelve slats and the title fitted to two lines; hold 1.2.",
    "maxPerPage": 1,
-   "weight": 0,
-   "retired": "Not dealt since the 2.4 audits (rounds 10 and 11); kept for reference. A page takes it only by id, after its demo has been checked again.",
+   "weight": 0.8,
    "place": "Between two sections, carrying the title of the one it opens (the intro, the work, the menu, the rooms, the contact). Up to three a page, three or more screens apart, never in neighbouring sections.",
    "content": "Two grounds: A, the current chapter (a full-bleed picture with a calm middle band, or flat), and B, the next. B is a full-bleed picture, never flat: a title alone on two flat grounds reads as an empty screen. Pictures 16:10 or wider, 2400px or more. Four colours, --a-ground, --a-ink, --b-ground and --b-ink, each ink 7:1 or better on its ground and the two grounds 50 or more apart in lightness; the next section's background is exactly --b-ground. A title of 2-4 words, 22 characters at most, written in both layers, and a deck of 12-22 words in B only. Nothing else on the stage.",
    "options": "pattern 'slats' | 'blinds' | 'bands'; count 12 (slats 3-24, bands 3-8, blinds 2-5); phoneCount 12; order 'interlace' | 'bottom' | 'top' (a footer curtain) | 'centre' | 'shuffle' (blinds 'right' | 'left'); steps 4 (0-8) whole steps a slat grows in; amount 0.40 (0.2-0.5) stagger spread; ease 'power2.out' | 'none' | 'power3.out'; flip 0.5 (0.25-1); hold 1.2 (0.8-2; above 1.5 only with the bands line); phoneHold 1.2 (0.8-2); phone 'same' | 'rest'; fold 'auto' (a B picture lifts off the stage's foot so the next section joins on flat ground) | false; seed 7; nav '', the selector of a fixed nav that takes each ground's ink; scrub 0.5, true with Lenis.",
@@ -2448,7 +2444,7 @@
    "reduced": "The finished composition: the markup as the page writes it, nothing moving.",
    "phone": "The same journey with phone numbers: tilt 46, zoom 0.9, the traveller centred, the intro across the top and the stops on a plate at the foot; hold 0.85 of the desktop's.",
    "maxPerPage": 1,
-   "weight": 0.15,
+   "weight": 1,
    "place": "In the middle, on how it works or the about (the route a shipment, a walker or a season really takes), or as the contact when the way to the place is the story. The arrival line and its action close that part of the argument. Never for a plain list of steps, and only when the map can be drawn as the real place: a coast, a fjord or a mountain road is drawn as one, never as the demo's inland town.",
    "content": "One route as an SVG path in map pixels, 3000-4200 long, corners of 160px radius or more (300 at the stops), the first leg heading up the map; three to five stops (four by default), each with a 2-4 word title, a 25-40 word body and a gauge value in one real unit (km, days, metres, a year). A heading of 4-8 words, a lede of 30 words or fewer, an arrival line of 6-10 words and a 2-3 word action. Draw the map for this subject as the page's own .route-art, in the scene's classes so it takes the page's colours: the real route and what it really passes, with water, coast and relief where they really lie (traced from an open map of the place, in map px), and the destination drawn as the subject itself seen from above, as #route-dest (the house by the water, the shop front, the farm; never a grid of tiles), with the parts that light up on arrival classed .rd-lit. Without .route-art the scene rides a bare ground with only the road on it: honest but empty, a stand-in, never the place. The demo's town, lakes, fields and tile plot are placeholders, and a fjord or a coast shown as an inland town reads as the demo. The traveller is drawn in SVG; a cut-out of the real vehicle can replace it. Never invent a route for something that does not travel.",
    "options": "hold 1.6 + 0.8 a leg, 4.0 for four stops, at most 5 (1-6); phoneHold hold x 0.85; phone 'same' | 'rest'; scrub 0.6 (0-1), locked with Lenis; heading 'up' (the road ahead points up the screen) | 'north'; tilt 52 (0-62), 0 a flat map chase; phoneTilt 46; zoom 1.25 (1-1.5); phoneZoom 0.9; push 0.09 (0-0.12) push-in at each stop; phonePush 0.07; arrive 2.0 (1.3-2.4) zoom over the destination; phoneArrive 1.0; orbit 8 (0-12) degrees of swing at each stop; smooth 320 (160-400) map px of heading smoothing; plotGap 96 map px from the route's end to the centre of #route-dest; unit 'auto' or a step such as 0.5; perspective 1000 desktop, 900 compact, 760 phone (600-2400); bake true (the map is painted into bitmaps before the ride) | false.",
@@ -3233,7 +3229,9 @@
      "wait": 600
     }
    },
-   "load": "<link rel=\"stylesheet\" href=\"assets/scenes/scenes.css\"><link rel=\"stylesheet\" href=\"assets/scenes/speed-bent-row/scene.css\"> in <head>; <section class=\"sc scene\" data-big-scene=\"speed-bent-row\" data-big-scene-opts='{…}'><div class=\"scene-stage\">…</div></section> as in demo.html; the loader runs it on the classic stage (GSAP 3.15.0 from cdn.jsdelivr.net, loaded once)"
+   "load": "<link rel=\"stylesheet\" href=\"assets/scenes/scenes.css\"><link rel=\"stylesheet\" href=\"assets/scenes/speed-bent-row/scene.css\"> in <head>; <section class=\"sc scene\" data-big-scene=\"speed-bent-row\" data-big-scene-opts='{…}'><div class=\"scene-stage\">…</div></section> as in demo.html; the loader runs it on the classic stage (GSAP 3.15.0 from cdn.jsdelivr.net, loaded once)",
+   "big": false,
+   "bigWhy": "Not dealt as a page’s big moment: at rest an ordinary picture row; the bend shows only while moving (20% changes). By name only."
   },
   {
    "tempers": [
@@ -3631,8 +3629,7 @@
    "reduced": "The finished composition: the markup as the page writes it, nothing moving.",
    "phone": "By default the finished composition (heading, justified slab, paragraph) as an ordinary section; with phone 'same', a poster that spreads and slides the list without the relay or the fold.",
    "maxPerPage": 1,
-   "weight": 0,
-   "retired": "Not dealt since the 2.4 audits (rounds 10 and 11); kept for reference. A page takes it only by id, after its demo has been checked again.",
+   "weight": 0.8,
    "place": "In the middle, on the services, the programme or the about: a section that is really a list of four to six things.",
    "content": "No pictures. A heading of one word, 4-7 letters (the section's name); a list of 3-6 items (up to twelve work, smaller), one line each: every item but the last 2-4 words and 11-16 characters, the last 1-2 words and 9 characters at most, no item but the last a single word; a paragraph of about 25 words, three lines at most at statement size. One display face in capitals, one flat ground and one ink at 7:1.",
    "options": "hold 3 (2-4); phone 'rest' (the finished composition) | 'same' (a poster version that only spreads and slides); phoneHold 1.5 (1-3); scrub 0.8, true with Lenis; size 12 (6-16) the largest display size in vw; gap 1.2 (0.6-3) the tightest justified gap in em; fill 0.94 (0.8-0.98); cols 12 (4-12) columns the list may span; index 'auto' or 14-32 px; relay true (false keeps the heading still and lands the index under it); grow true (the heading swells after the relay); dot 0.3 (0.12-0.4) a letter's scale in flight; stagger 0.016 (0.010-0.025).",
@@ -3713,7 +3710,6 @@
    "phone": "The same ride with fewer rays and the principles in a centred column, four at most a beat, standing in a dark mouth of the column's shape (a tablet held upright too); hold one screen a beat.",
    "maxPerPage": 1,
    "weight": 0,
-   "retired": "Not dealt since the 2.4 audits (rounds 10 and 11); kept for reference. A page takes it only by id, after its demo has been checked again.",
    "place": "In the middle, as the intro or the about: the page's principles in one ride. The section after it starts on the accent (any colour with exit 'release'). Once per page. Three beats (the anchor with one ending, up to four principles, the final line) hold three screens, since the hold is one screen a beat; more beats only on a page with no other long scene.",
    "content": "No pictures. Words written fresh for the subject, 35-60 in all: an anchor of 1-2 words (10 letters or fewer); two or three endings of 2-4 words (16 letters or fewer, 12 on a phone); three to twelve principles of two short sentences each (4-8 words, 40 letters or fewer); a final line of 3-6 words on two lines. One accent of any hue but violet, indigo or purple, light enough to read as a 1px line on black. enter 'photo' adds one photograph 1600px wide or more (an aerial view, terrain, a machine, a city at night) and a lead sentence of 8-16 words.",
    "options": "exit 'disc' (an accent disc swallows the field) | 'flood' (the streaks become a tunnel of accent that closes like an iris) | 'release' (no exit; the field holds and the page scrolls on); enter 'field' | 'photo' (opens on a photograph and zooms through it, one more screen); speed 1 (0.5-1.4) and accentMax 0.5 (0.2-0.7), the restraint dials: 0.5 and 0.25 calm, 1.4 and 0.7 a loud launch; rays 1100 (600-1600); hold beats (3-8), one screen a beat; phoneHold beats (3-7); phone 'same' | 'rest'; scrub 0.5; count true, a plain \"2 of 4\" while the beats run; progressVar false.",
@@ -3763,7 +3759,8 @@
      "wait": 600
     }
    },
-   "load": "<link rel=\"stylesheet\" href=\"assets/scenes/scenes.css\"><link rel=\"stylesheet\" href=\"assets/scenes/warp-jump/scene.css\"> in <head>; <section class=\"sc scene\" data-big-scene=\"warp-jump\" data-big-scene-opts='{…}'><div class=\"scene-stage\">…</div></section> as in demo.html; the loader runs it on the classic stage (GSAP 3.15.0 from cdn.jsdelivr.net, loaded once)"
+   "load": "<link rel=\"stylesheet\" href=\"assets/scenes/scenes.css\"><link rel=\"stylesheet\" href=\"assets/scenes/warp-jump/scene.css\"> in <head>; <section class=\"sc scene\" data-big-scene=\"warp-jump\" data-big-scene-opts='{…}'><div class=\"scene-stage\">…</div></section> as in demo.html; the loader runs it on the classic stage (GSAP 3.15.0 from cdn.jsdelivr.net, loaded once)",
+   "retired": "By name only. On the CPU WebGL the gate runs, its star field changes 13% of the screen over the hold: no big moment."
   },
   {
    "tempers": [

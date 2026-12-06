@@ -1,6 +1,16 @@
 {
-  "tempers": ["quiet", "lively", "loud"],
-  "kinds": ["product", "service", "place", "tech", "software"],
+  "tempers": [
+    "quiet",
+    "lively",
+    "loud"
+  ],
+  "kinds": [
+    "product",
+    "service",
+    "place",
+    "tech",
+    "software"
+  ],
   "id": "instrument-dial-stage",
   "name": "Instrument dial stage",
   "family": "media-sequence",
@@ -30,7 +40,7 @@
   "reduced": "The finished composition: the markup as the page writes it, nothing moving.",
   "phone": "The same dial with phone numbers: the ring fitted under the heading, the list of items hidden, the value full width at the foot; hold 0.9 of the desktop's.",
   "maxPerPage": 1,
-  "weight": 0.15,
+  "weight": 0.8,
   "place": "In the middle, on the features, the range, the figures, a few projects with one number each, or the stages of a climb or a process.",
   "content": "Three to six items (up to twelve work; the hold grows), each with a name of one word, 8 letters or fewer (it becomes the huge word); one 4:5 picture, 840x1050 or more, all from the same angle and in the same light (photographs of the products when the items are products; otherwise real pictures of each item's world, as the demo's four heights of one climb); a line of a few words; one value with its unit (9 characters or fewer) and a caption of 4 words or fewer. Each picture shows its own item, and its caption names only what the picture shows. Optional data-at (the reading on the dial) and data-tone (the item's ground); give range and data-at when the items are readings on one scale, so the dial reads as an instrument. A heading of 6-10 words on two lines. Not for long copy or items with more than one number.",
   "options": "The held scroll is capped at 1 screen plus the stage. See the demo for framing options.",

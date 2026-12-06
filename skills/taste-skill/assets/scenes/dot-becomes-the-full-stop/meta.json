@@ -1,6 +1,17 @@
 {
-  "tempers": ["quiet", "lively", "loud"],
-  "kinds": ["product", "service", "place", "software", "tech", "gaming"],
+  "tempers": [
+    "quiet",
+    "lively",
+    "loud"
+  ],
+  "kinds": [
+    "product",
+    "service",
+    "place",
+    "software",
+    "tech",
+    "gaming"
+  ],
   "id": "dot-becomes-the-full-stop",
   "name": "The dot becomes the full stop",
   "family": "type-choreography",
@@ -29,7 +40,7 @@
   "reduced": "The claim and the line as a plain statement section.",
   "phone": "The light version: the same stage, nothing overlapping, the claim on two rows.",
   "maxPerPage": 1,
-  "weight": 0,
+  "weight": 1,
   "needs": {
     "words": "one claim of 4-6 words ending on a full stop, in a display face whose full stop is a round dot, and optionally one line of 8-16 words; the section after it on the inverse ground when the cut is used",
     "carry": [
@@ -59,6 +70,5 @@
   "avoidMoments": [
     "word-highlight",
     "counter-rolls"
-  ],
-  "retired": "By name only. The scene obscures the words or leaves too much of its hold empty."
+  ]
 }

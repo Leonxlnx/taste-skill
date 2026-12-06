@@ -1,6 +1,16 @@
 {
-  "tempers": ["quiet", "lively", "loud"],
-  "kinds": ["product", "service", "tech", "software", "gaming"],
+  "tempers": [
+    "quiet",
+    "lively",
+    "loud"
+  ],
+  "kinds": [
+    "product",
+    "service",
+    "tech",
+    "software",
+    "gaming"
+  ],
   "id": "speed-bent-row",
   "name": "A row the scroll speed bends",
   "family": "horizontal-travel",
@@ -74,5 +84,7 @@
       "wait": 600
     }
   },
-  "load": "<link rel=\"stylesheet\" href=\"assets/scenes/scenes.css\"><link rel=\"stylesheet\" href=\"assets/scenes/speed-bent-row/scene.css\"> in <head>; <section class=\"sc scene\" data-big-scene=\"speed-bent-row\" data-big-scene-opts='{…}'><div class=\"scene-stage\">…</div></section> as in demo.html; the loader runs it on the classic stage (GSAP 3.15.0 from cdn.jsdelivr.net, loaded once)"
+  "load": "<link rel=\"stylesheet\" href=\"assets/scenes/scenes.css\"><link rel=\"stylesheet\" href=\"assets/scenes/speed-bent-row/scene.css\"> in <head>; <section class=\"sc scene\" data-big-scene=\"speed-bent-row\" data-big-scene-opts='{…}'><div class=\"scene-stage\">…</div></section> as in demo.html; the loader runs it on the classic stage (GSAP 3.15.0 from cdn.jsdelivr.net, loaded once)",
+  "big": false,
+  "bigWhy": "Not dealt as a page’s big moment: at rest an ordinary picture row; the bend shows only while moving (20% changes). By name only."
 }

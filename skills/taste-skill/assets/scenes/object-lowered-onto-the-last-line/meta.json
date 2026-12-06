@@ -1,6 +1,14 @@
 {
-  "tempers": ["quiet", "lively", "loud"],
-  "kinds": ["product", "tech", "software"],
+  "tempers": [
+    "quiet",
+    "lively",
+    "loud"
+  ],
+  "kinds": [
+    "product",
+    "tech",
+    "software"
+  ],
   "id": "object-lowered-onto-the-last-line",
   "name": "Object lowered onto the last line",
   "family": "object-scrub",
@@ -71,5 +79,7 @@
     }
   },
   "load": "<link rel=\"stylesheet\" href=\"assets/scenes/scenes.css\"><link rel=\"stylesheet\" href=\"assets/scenes/object-lowered-onto-the-last-line/scene.css\"> in <head>; <section class=\"sc scene\" data-big-scene=\"object-lowered-onto-the-last-line\" data-big-scene-opts='{…}'><div class=\"scene-stage\">…</div></section> as in demo.html; the loader runs it on the classic stage (GSAP 3.15.0 from cdn.jsdelivr.net, loaded once)",
-  "demoted": true
+  "demoted": true,
+  "big": false,
+  "bigWhy": "Not dealt as a page’s big moment: holds no stage: the object travels a short way as the page scrolls. By name only."
 }
