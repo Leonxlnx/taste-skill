@@ -1,0 +1,80 @@
+{
+ "about": "The full-bleed and frame heroes (heroes-a.css, heroes-a.js): same fields as heroes.json, plus scales (the headline scales the hero takes through data-hero-scale: quiet, large, display; the first is the demo's own) and aligns (data-hero-align). h1.maxChars is the budget at the demo's scale; h1.maxCharsAt gives it per scale. Every one of them puts white words straight on the photograph: the frame needs a dark, plain part where they stand (the gate's contrast check reads the pixels under them), and --ly-exposure (1 to .7) on the picture lowers a frame that is a touch too bright; never a card, a scrim or a gradient.",
+ "heroes": [
+  {
+   "id": "bleed-foot-left",
+   "name": "Full-bleed picture, the claim on its bottom edge",
+   "from": "Hotels, baths, restaurants and architects whose first screen is one photograph with a poster line set large on its lower-left edge and a short text under or beside it",
+   "demo": "hero-bleed-foot-left.html",
+   "job": "The picture owns the whole screen. The claim sits on the bottom-left edge at 132px on two lines (columns 1-8); the lead and one button stand on columns 9-12 with their foot on the last baseline of the claim, so the foot is filled from line to line and the upper two thirds belong to the picture. No card, no scrim.",
+   "types": {
+    "place": 3,
+    "service": 2,
+    "product": 1
+   },
+   "needs": [
+    "photo|film"
+   ],
+   "avoid": [],
+   "h1": {
+    "token": "--lya-display",
+    "size": [
+     132,
+     46
+    ],
+    "leading": 0.96,
+    "lines": [
+     2,
+     2
+    ],
+    "maxChars": 24,
+    "maxCharsAt": {
+     "display": 24,
+     "large": 32,
+     "quiet": 44
+    }
+   },
+   "scales": [
+    "display",
+    "large",
+    "quiet"
+   ],
+   "aligns": [
+    "left"
+   ],
+   "grid": {
+    "picture": "full bleed from the top edge to the fold",
+    "h1": "columns 1-8 from the left line, its last baseline 64 above the fold",
+    "foot": "columns 9-12: the lead (three lines, 32ch at most) and 24 under it one filled button whose foot stands on the last baseline of the h1; under 1024 the lead and the button go under the h1 on the left line",
+    "below": "on a phone the picture starts under the opaque header in a portrait crop (--ly-pos-phone); h1, lead and a full-width button stack on its foot"
+   },
+   "at1440": {
+    "hero": "900px tall. Content edges at x 80 and 1360.",
+    "h1": "132px on 2 lines. Box 845 × 215px at x 80, y 621.",
+    "lead": "20px on 3 lines, 358px wide.",
+    "picture": "1440 × 900px at x 0, y 0."
+   },
+   "at390": {
+    "hero": "844px tall. Content edges at x 24 and 366.",
+    "h1": "46px on 2 lines. Box 342 × 75px at x 24, y 559.",
+    "lead": "18px on 3 lines, 342px wide.",
+    "picture": "390 × 788px at x 0, y 56."
+   },
+   "moment": "none: the photograph is the hero; the header is clear over the picture from 640px up and becomes the opaque bar when the hero has scrolled away (heroes-a.js; data-header=\"bar\" keeps the bar)",
+   "moments": [],
+   "grounds": [
+    {
+     "id": "photo"
+    }
+   ],
+   "effects": [],
+   "mistakes": [
+    "a busy or pale lower half behind the claim: the subject belongs in the upper half or at the right",
+    "a claim of three lines at this size",
+    "a white card or a scrim under the words",
+    "two buttons",
+    "a pale sky behind white header words: set data-header=\"bar\""
+   ]
+  }
+ ]
+}

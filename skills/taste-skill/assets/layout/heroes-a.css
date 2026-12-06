@@ -1,0 +1,82 @@
+/*
+  taste-skill heroes-a.css - the full-bleed and frame heroes (heroes-a.json). Link it after layout.css;
+  load heroes-a.js after layout.js.
+
+  Each hero is <section class="hero hero--<id>" data-enter=".."> first in main, one screen tall, with the
+  picture as <img class="hero__bg"> (full bleed) or inside .hero__frame (inset), and the words in
+  .hero__text. The words stand straight on the picture: no card, no scrim, no gradient. The photograph is
+  chosen for it (a dark, plain part where the words go), and --ly-pos / --ly-pos-phone crop it there.
+
+  Over a full-bleed picture the header is clear (its words in white) until the hero has scrolled away,
+  then it is the kit's opaque bar again (heroes-a.js sets data-solid; hover, focus and the open menu
+  also make it solid; without script, and on a phone, it stays the opaque bar and the picture starts under it).
+  data-header="bar" on the hero keeps the opaque bar at every width: for a picture whose top is too pale for white words.
+*/
+
+:root {
+  /* display sizes: straight lines from 390 to 1440, times the pairing's --ly-scale */
+  --lya-large:   calc(var(--ly-scale, 1) * clamp(40px, 5.333vw + 19.2px, 96px));     /*  96 / 40 */
+  --lya-display: calc(var(--ly-scale, 1) * clamp(46px, 8.19vw + 14.06px, 132px));    /* 132 / 46 */
+}
+/* The dealt headline scale (data-hero-scale on the hero): each hero here names its own size as --lya-h1 and
+   takes the scales heroes-a.json lists for it. quiet is the kit's hero size (--ly-h1, 64 / 36). */
+.hero[data-hero-scale="quiet"] { --lya-h1: var(--ly-h1); }
+.hero[data-hero-scale="large"] { --lya-h1: var(--lya-large); }
+.hero[data-hero-scale="display"] { --lya-h1: var(--lya-display); }
+
+/* ---------------------------------------------------------------- shared: a picture under white words */
+:is(.hero--bleed-foot-left, .hero--bleed-left-stack, .hero--bleed-centre, .hero--bleed-silent, .hero--bleed-emblem, .hero--bleed-doors, .hero--wordmark-foot, .hero--facts-rail, .hero--caption-bar, .hero--keyart-lockup) {
+  --ink: #fff; --muted: #fff; --heading-ink: #fff; --line: rgb(255 255 255 / .34); --line-strong: rgb(255 255 255 / .6);
+  --action: #fff; --action-ink: #141414; --accent: #fff;
+  --bg: #141414; color: #fff; background: #141414; overflow: clip;
+}
+:is(.hero--bleed-foot-left, .hero--bleed-left-stack, .hero--bleed-centre, .hero--bleed-silent, .hero--bleed-emblem, .hero--bleed-doors, .hero--wordmark-foot, .hero--facts-rail, .hero--caption-bar, .hero--keyart-lockup) > .hero__bg {
+  position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; max-width: none;
+  object-fit: cover; object-position: var(--ly-pos, 50% 50%);
+  filter: brightness(clamp(.7, var(--ly-exposure, 1), 1));   /* the photograph's exposure, 1 by default; .7 at the lowest, for a frame a touch too bright under white words */
+}
+:is(.hero--bleed-foot-left, .hero--bleed-left-stack, .hero--bleed-centre, .hero--bleed-silent, .hero--bleed-emblem, .hero--bleed-doors, .hero--wordmark-foot, .hero--facts-rail, .hero--caption-bar, .hero--keyart-lockup) > .wrap { position: relative; z-index: 1; }
+@media (max-width: 639px) {
+  /* a phone: the header is the opaque bar and the picture starts under it */
+  :is(.hero--bleed-foot-left, .hero--bleed-left-stack, .hero--bleed-centre, .hero--bleed-silent, .hero--bleed-emblem, .hero--bleed-doors, .hero--wordmark-foot, .hero--facts-rail, .hero--caption-bar, .hero--keyart-lockup) > .hero__bg { top: var(--nav); height: calc(100% - var(--nav)); object-position: var(--ly-pos-phone, var(--ly-pos, 50% 50%)); }
+}
+
+/* the header over the picture */
+@media (scripting: enabled) and (min-width: 640px) {
+  .nav:has(~ main > :is(.hero--bleed-foot-left, .hero--bleed-left-stack, .hero--bleed-centre, .hero--bleed-silent, .hero--bleed-emblem, .hero--bleed-doors, .hero--wordmark-foot, .hero--facts-rail, .hero--caption-bar, .hero--keyart-lockup):first-child:not([data-header="bar"])):not([data-solid], :hover, :focus-within, :has([aria-expanded="true"])) {
+    background: transparent; color: #fff;
+    --ink: #fff; --muted: #fff; --accent: #fff; --action: #fff; --action-ink: #141414;
+    --line: rgb(255 255 255 / .34); --line-strong: rgb(255 255 255 / .6);
+  }
+  .nav:has(~ main > :is(.hero--bleed-foot-left, .hero--bleed-left-stack, .hero--bleed-centre, .hero--bleed-silent, .hero--bleed-emblem, .hero--bleed-doors, .hero--wordmark-foot, .hero--facts-rail, .hero--caption-bar, .hero--keyart-lockup):first-child:not([data-header="bar"])) { transition: background-color 200ms ease-out, color 200ms ease-out; }
+}
+
+/* ---------------------------------------------------------------- hero--bleed-foot-left
+   The picture owns the screen; the claim sits on the bottom-left edge like the line on a poster, at
+   132px on two lines (columns 1-8); the lead and one button stand on columns 9-12, on the claim's last
+   baseline, so the foot is filled from line to line and the upper two thirds stay the picture's.
+   <section class="hero hero--bleed-foot-left" data-enter="fade"><img class="hero__bg" ..>
+     <div class="wrap"><div class="hero-text"><div class="hero__text" data-enter-copy>
+       <h1>..</h1>
+       <div class="hero__foot"><p class="hero__lead">..</p><div class="btn-row"><a class="btn btn--primary">..</a></div></div>
+     </div></div></div></section> */
+main > .hero--bleed-foot-left { padding: var(--nav) 0 var(--s-8); }
+.hero--bleed-foot-left > .wrap > .hero-text { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; }
+.hero--bleed-foot-left .hero__text { position: relative; --col: calc((100% - 11 * var(--gutter)) / 12); }
+.hero--bleed-foot-left .hero__text > *, .hero--bleed-foot-left .hero__foot > * { margin: 0; }
+:root:root .hero.hero--bleed-foot-left h1 { font-size: var(--lya-h1, var(--lya-display)); line-height: .96; max-width: calc(8 * var(--col) + 7 * var(--gutter)); width: auto; letter-spacing: var(--display-tracking-xl, -0.02em); text-box: trim-both cap alphabetic; }
+/* the lead and the button: columns 9-12, their foot on the claim's last baseline */
+.hero--bleed-foot-left .hero__foot { position: absolute; right: 0; bottom: 0; width: calc(4 * var(--col) + 3 * var(--gutter)); }
+.hero--bleed-foot-left .hero__foot > .btn-row { margin-top: var(--s-5); }
+:root:root .hero.hero--bleed-foot-left p.hero__lead { font-size: var(--t-lead); line-height: 1.45; max-width: 32ch; color: #fff; }
+@media (max-width: 1023px) {
+  main > .hero--bleed-foot-left { padding-bottom: var(--s-7); }
+  :root:root .hero.hero--bleed-foot-left h1 { max-width: none; }
+  .hero--bleed-foot-left .hero__foot { position: static; width: auto; margin-top: var(--s-6); }
+  :root:root .hero.hero--bleed-foot-left p.hero__lead { max-width: 40ch; }
+}
+@media (max-width: 639px) {
+  main > .hero--bleed-foot-left { padding-bottom: calc(var(--s-6) + var(--bar, 0px)); }
+  .hero--bleed-foot-left .hero__foot { margin-top: var(--s-5); }
+  .hero--bleed-foot-left .hero__foot .btn { width: 100%; height: 52px; }
+}
