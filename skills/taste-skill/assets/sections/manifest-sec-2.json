@@ -114,5 +114,30 @@
    "hover:line"
   ],
   "summary": "Questions in the order a new customer meets them on a dark ground: one line icon in a thin box, the heading, two lines and a link on the left; on the right five numbered rows on a quiet fill, no rules, the open row's number in the accent."
+ },
+ {
+  "id": "sec-faq-open-label-bars-beside-photo",
+  "file": "assets/sections/sec-faq-open-label-bars-beside-photo.html",
+  "kinds": [
+   "place",
+   "service"
+  ],
+  "form": "faq",
+  "needs": {
+   "photos": 1,
+   "list": "6 short questions and answers",
+   "contact": "a phone number the brief gives and the walk-in hours",
+   "headline": true,
+   "demoPhotos": [
+    "assets/photos/img/m115202838-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger",
+   "reveal:up",
+   "reveal:clip"
+  ],
+  "summary": "A shop's six answers all open: two columns of three, each question on a light label bar with its short answer under it; beside them the phone number and walk-in hours over one photograph of the room. No toggles, no rules."
  }
 ]
