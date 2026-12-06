@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-action="ink" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-steps-route-line-fills-beside-photo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-steps-route-line-fills-beside-photo: two columns. Columns 1 to 6: the heading, then a vertical 2px line with four numbered dots; each stop is a 20px
+   title, one line and its time at the right. The line fills in ink from the top as the section crosses the screen
+   (data-scroll="scrub"). Columns 8 to 12: one 4:5 photograph, drawn open as it arrives and drifting slower than the
+   page. The line is the route itself, the one line the section draws. On a phone the photograph follows the route
+   at 4:3. */
+[data-pattern="sec-steps-route-line-fills-beside-photo"] {
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  & .text { grid-column: 1 / span 6; }
+  & h2 { max-width: 12ch; margin-bottom: var(--head-gap); }
+  & .route { position: relative; display: grid; gap: var(--s-7); list-style: none; margin: 0 0 var(--s-7); padding: 0; counter-reset: stop; }
+  & .route::before, & .route::after { content: ""; position: absolute; left: 17px; top: 18px; bottom: 18px; width: 2px; background: var(--line-strong); }
+  & .route::after { background: var(--ink); transform-origin: 50% 0; scale: 1 var(--m-p, 1); }
+  & .route > li { position: relative; z-index: 1; display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; column-gap: var(--s-5); row-gap: 0; padding-block: 0; align-items: start; counter-increment: stop; }
+  & .route > li::before { content: counter(stop); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--ink); color: var(--bg); font-size: var(--t-small); font-weight: 500; box-shadow: 0 0 0 6px var(--bg); }
+  & .route > li:last-child { background: var(--bg); }
+  & .route h3 { padding-top: 5px; }
+  & .route p { grid-column: 2; margin-top: var(--s-1); color: var(--muted); }
+  & .route time { grid-column: 3; grid-row: 1; padding-top: 7px; font-size: var(--t-small); font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+  & .text > a { margin-left: calc(36px + var(--s-5)); }
+  & figure { grid-column: 8 / -1; margin: 0; aspect-ratio: 4 / 5; overflow: clip; border-radius: var(--r-md); --depth: 56px; }
+  & figure img { width: 100%; height: 100%; object-fit: cover; }
+}
+@media (max-width: 899px) {
+  [data-pattern="sec-steps-route-line-fills-beside-photo"] .cols { grid-template-columns: 1fr; row-gap: var(--s-8); }
+  [data-pattern="sec-steps-route-line-fills-beside-photo"] .text, [data-pattern="sec-steps-route-line-fills-beside-photo"] figure { grid-column: 1; }
+  [data-pattern="sec-steps-route-line-fills-beside-photo"] figure { aspect-ratio: 4 / 3; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-steps-route-line-fills-beside-photo"] .route { gap: var(--s-6); }
+  [data-pattern="sec-steps-route-line-fills-beside-photo"] .route > li { column-gap: var(--s-4); }
+  [data-pattern="sec-steps-route-line-fills-beside-photo"] .text > a { margin-left: calc(36px + var(--s-4)); }
+  [data-pattern="sec-steps-route-line-fills-beside-photo"] .cols { row-gap: var(--s-7); }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-steps-route-line-fills-beside-photo" class="brand-place ground-base">
+<div class="wrap"><div class="cols">
+    <div class="text">
+      <h2 data-reveal="lines">Getting to the house</h2>
+      <ol class="route rows" data-scroll="scrub" data-reveal="stagger">
+        <li><h3>Fly to the coast</h3><time>Day before</time><p>The airport is ninety minutes from the quay.</p></li>
+        <li><h3>Take the morning ferry</h3><time>9:40</time><p>Tickets are sold on board.</p></li>
+        <li><h3>We meet the boat</h3><time>11:15</time><p>Your bags ride up in the truck.</p></li>
+        <li><h3>Walk the last mile</h3><time>11:40</time><p>Twenty minutes through the birch wood.</p></li>
+      </ol>
+      <a class="link" href="#timetable">See the ferry timetable</a>
+    </div>
+    <figure data-reveal="clip" data-scroll="parallax"><img src="../photos/img/m43752960-1200.webp" alt="A trail between green trees toward grey peaks" loading="lazy"></figure>
+  </div></div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
