@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-feature-list-tabs-progress-swap-frame</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-feature-list-tabs-progress-swap-frame: four features as a tab list beside one product frame. Columns 1 to 4: the
+   h2, then the features; closed ones show their name in the muted ink, the open one its name in full ink, two lines
+   and a 2px line that fills over six seconds. Columns 6 to 12: one framed product view (4:3, the surface fill, one
+   accent) that swaps to the open feature's screen with a 180ms fade (system.js tabs: arrows, Home and a click all
+   work). With motion on, the list moves on by itself when the line is full; it holds while the pointer or the focus is
+   in the section, while it is off the screen, under reduced motion, and after the pause button in the frame's corner.
+   On a phone the list comes first and the frame follows. */
+[data-pattern="sec-feature-list-tabs-progress-swap-frame"] {
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; }
+  & .text { grid-column: 1 / span 4; }
+  & h2 { margin-bottom: var(--head-gap); }
+  & .feats { display: grid; gap: var(--s-5); }
+  & .feat [role="tab"] { display: block; width: 100%; min-height: 44px; padding: 0; border: 0; background: none; color: color-mix(in oklab, var(--ink) 66%, transparent); font: inherit; font-size: clamp(20px, 1.6vw, 22px); font-weight: 500; text-align: left; cursor: pointer; transition: color var(--m-state) var(--m-ease); }
+  & .feat [role="tab"]:hover, & .feat [role="tab"][aria-selected="true"] { color: var(--ink); }
+  & .feat > p { margin-top: var(--s-2); color: var(--muted); max-width: 34ch; }
+  & .track { display: block; height: 2px; margin-top: var(--s-4); border-radius: 2px; background: var(--line); overflow: hidden; }
+  & .feat:not(:has([aria-selected="true"])) .track { display: none; }
+  & .track i { display: block; height: 100%; background: var(--ink); transform-origin: 0 50%; }
+  & .tframe { grid-column: 6 / -1; position: relative; display: grid; aspect-ratio: 4 / 3; padding: var(--s-8); border-radius: var(--r-lg); background: var(--surface); }
+  & .screen { grid-area: 1 / 1; align-self: center; display: grid; gap: var(--s-3); padding: var(--s-6); border-radius: var(--r-md); background: var(--bg); box-shadow: 0 1px 2px rgb(0 0 0 / .06), 0 16px 40px -24px rgb(0 0 0 / .25); font-size: 13px; line-height: 1.45; }
+  & .screen header { display: flex; justify-content: space-between; gap: var(--s-4); align-items: baseline; padding-bottom: var(--s-2); }
+  & .screen header b { font-size: 15px; font-weight: 600; }
+  & .screen header span { white-space: nowrap; }
+  & .screen .dim { color: var(--muted); }
+  & .clause { padding: var(--s-3) var(--s-4); border-radius: var(--r-sm); background: var(--surface); }
+  & .clause.flag { background: color-mix(in oklab, var(--accent) 10%, var(--bg)); }
+  & .clause b { display: block; margin-bottom: 2px; font-weight: 600; }
+  & del { color: var(--muted); }
+  & ins { text-decoration: none; background: color-mix(in oklab, var(--accent) 14%, var(--bg)); }
+  & .q { justify-self: end; max-width: 80%; padding: var(--s-2) var(--s-4); border-radius: 14px 14px 4px 14px; background: var(--surface); }
+  & .cite { color: var(--accent); }
+  & .who { display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); padding: var(--s-2) 0; }
+  & .state { padding: 2px 10px; border-radius: 99px; background: var(--surface); color: var(--muted); }
+  & .state.done { background: color-mix(in oklab, var(--accent) 14%, var(--bg)); color: var(--ink); }
+  & .pause { position: absolute; right: var(--s-4); bottom: var(--s-4); width: 44px; height: 44px; display: none; place-items: center; border: 0; border-radius: 50%; background: var(--bg); color: var(--ink); cursor: pointer; transition: background-color var(--m-out) var(--m-ease); }
+  & .pause:hover { background: color-mix(in oklab, var(--ink) 8%, var(--bg)); }
+  & .pause svg { width: 16px; height: 16px; fill: currentColor; }
+  & .pause .play, &.is-paused .pause .stop { display: none; }
+  &.is-paused .pause .play { display: block; }
+}
+html.m-live [data-pattern="sec-feature-list-tabs-progress-swap-frame"] {
+  & .pause { display: grid; }
+  & [aria-selected="true"] + p + .track i { animation: tabs-fill 6s linear both; }
+  &:is(:hover, :focus-within, .is-paused, .is-away) .track i { animation-play-state: paused; }
+}
+@keyframes tabs-fill { from { scale: 0 1; } to { scale: 1 1; } }
+@media (max-width: 1199px) {
+  [data-pattern="sec-feature-list-tabs-progress-swap-frame"] .text { grid-column: 1 / span 5; }
+  [data-pattern="sec-feature-list-tabs-progress-swap-frame"] .tframe { grid-column: 7 / -1; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-feature-list-tabs-progress-swap-frame"] .text { grid-column: 1 / span 5; }
+  [data-pattern="sec-feature-list-tabs-progress-swap-frame"] .tframe { padding: var(--s-5); aspect-ratio: auto; min-height: 420px; }
+}
+@media (max-width: 899px) {
+  [data-pattern="sec-feature-list-tabs-progress-swap-frame"] .cols { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-7); }
+  [data-pattern="sec-feature-list-tabs-progress-swap-frame"] :is(.text, .tframe) { grid-column: 1; }
+  [data-pattern="sec-feature-list-tabs-progress-swap-frame"] .tframe { min-height: 0; padding: var(--s-4); }
+  html.m-live [data-pattern="sec-feature-list-tabs-progress-swap-frame"] .tframe { padding-bottom: 72px; }
+  [data-pattern="sec-feature-list-tabs-progress-swap-frame"] .screen { padding: var(--s-5); }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-feature-list-tabs-progress-swap-frame" class="brand-sw ground-base">
+<div class="wrap"><div class="cols">
+    <div class="text">
+      <h2 data-reveal="lines">Read less of every contract</h2>
+      <div class="feats" role="tablist" aria-orientation="vertical" aria-label="Countersign features" data-reveal="stagger">
+        <div class="feat"><button type="button" role="tab" id="cs-t1" aria-selected="true" aria-controls="cs-d1 cs-s1">Review</button><p id="cs-d1">Risky clauses are marked before you open the file.</p><span class="track" aria-hidden="true"><i></i></span></div>
+        <div class="feat"><button type="button" role="tab" id="cs-t2" aria-selected="false" aria-controls="cs-d2 cs-s2">Compare</button><p id="cs-d2" hidden>Each change against your own playbook, in one redline.</p><span class="track" aria-hidden="true"><i></i></span></div>
+        <div class="feat"><button type="button" role="tab" id="cs-t3" aria-selected="false" aria-controls="cs-d3 cs-s3">Ask</button><p id="cs-d3" hidden>Questions answered with the clause they come from.</p><span class="track" aria-hidden="true"><i></i></span></div>
+        <div class="feat"><button type="button" role="tab" id="cs-t4" aria-selected="false" aria-controls="cs-d4 cs-s4">Sign</button><p id="cs-d4" hidden>Sent for signature and filed when the last name is in.</p><span class="track" aria-hidden="true"><i></i></span></div>
+      </div>
+    </div>
+    <div class="tframe m-tab-stack" data-ui data-reveal="scale">
+      <div class="screen" id="cs-s1" role="tabpanel" aria-labelledby="cs-t1"><header><b>Supply agreement, Halvorsen AS</b><span class="dim">2 flags</span></header>
+        <div class="clause"><b>4.1 Term</b>Three years from signature, renewing for one year at a time.</div>
+        <div class="clause flag"><b>9.2 Liability</b>Unlimited for indirect loss. Your playbook caps it at 12 months of fees.</div>
+        <div class="clause flag"><b>14.3 Termination</b>180 days&rsquo; notice. Your standard is 90.</div></div>
+      <div class="screen" id="cs-s2" role="tabpanel" aria-labelledby="cs-t2" hidden><header><b>9.2 Liability</b><span class="dim">against playbook v7</span></header>
+        <div class="clause">Neither party is liable for indirect loss <del>without limit</del> <ins>beyond the fees paid in the 12 months before the claim</ins>.</div>
+        <div class="clause">Notice to end this agreement is <del>180</del> <ins>90</ins> days.</div>
+        <p class="dim">2 changes, both from your standard terms</p></div>
+      <div class="screen" id="cs-s3" role="tabpanel" aria-labelledby="cs-t3" hidden><header><b>Ask this contract</b><span class="dim">Halvorsen AS</span></header>
+        <p class="q">Can they raise prices during the term?</p>
+        <div class="clause">Once a year, by no more than the consumer price index, with 60 days&rsquo; written notice. <span class="cite">Clause 6.4</span></div></div>
+      <div class="screen" id="cs-s4" role="tabpanel" aria-labelledby="cs-t4" hidden><header><b>Signatures</b><span class="dim">sent 11 Jun, 09:12</span></header>
+        <p class="who"><span>Ingrid Halvorsen, CEO</span><span class="state done">Signed</span></p>
+        <p class="who"><span>Tomas Berg, CFO</span><span class="state done">Signed</span></p>
+        <p class="who"><span>Ana Lindqvist, Legal</span><span class="state">Waiting</span></p></div>
+      <button type="button" class="pause" aria-label="Pause the tour"><svg class="stop" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg><svg class="play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11a.5.5 0 0 0 .77.42l8.5-5.5a.5.5 0 0 0 0-.84l-8.5-5.5A.5.5 0 0 0 4 2.5Z"/></svg></button>
+    </div>
+  </div></div>
+</section>
+</main>
+<script type="module" src="../system.js"></script>
+<script type="module" src="../motion/motion.js"></script>
+<script type="module">
+// the tour moves on when the open line is full (motion on only); hover, focus, the pause button and the screen edge hold it
+const sec = document.querySelector('[data-pattern="sec-feature-list-tabs-progress-swap-frame"]');
+const tabs = [...sec.querySelectorAll('[role="tab"]')];
+const pause = sec.querySelector('.pause');
+pause.addEventListener('click', () => { const on = sec.classList.toggle('is-paused'); pause.setAttribute('aria-label', on ? 'Play the tour' : 'Pause the tour'); });
+new IntersectionObserver(([e]) => sec.classList.toggle('is-away', !e.isIntersecting)).observe(sec);
+sec.addEventListener('animationend', (e) => {
+  if (e.animationName !== 'tabs-fill') return;
+  const i = tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true');
+  tabs[(i + 1) % tabs.length].click();
+});
+</script>
+</body>
+</html>
