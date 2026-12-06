@@ -135,6 +135,9 @@ function recentIds(r, trade) {
 const INTERIOR = /\binterior(?:s\b| (?:design|architect|decorat|styl))|\bhome styl|\brenovat/i;
 const TERMS = [
   [/yoga|pilates|wellness|\bspa\b|sauna|massage|retreat/i, ['yoga studio', 'yoga class', 'pilates studio', 'sauna interior']],
+  [/\bgym\b|fitness|climb|boulder|boxing/i, ['climbing gym', 'gym interior', 'dumbbells']],
+  [/dent(?:ist|al)|clinic|physio|doctor|medical/i, ['dental clinic', 'dental instruments', 'treatment room']],
+  [/pizz|wood-?fired/i, ['wood fired pizza oven', 'pizza dough', 'pizza peel']],
   [/potter|ceramic|clay/i, ['pottery wheel', 'pottery studio', 'ceramics workshop']],
   [INTERIOR, ['living room interior', 'kitchen interior', 'bedroom interior', 'dining room interior']],
   [/studio|atelier/i, ['artist studio', 'design studio', 'photography studio']],
@@ -152,15 +155,22 @@ export const termsFor = (word) => { const hit = TERMS.find(([re]) => re.test(Str
 
 // a brief's word for its trade
 // no trade: a business whose subject the library cannot show without passing another's work as its own
-const NONE = /ceramic|potter|restaurant|bistro|brasserie|trattoria|pizzeria|sushi|patisserie|jewel|(?:gold|silver|lock|word|copper|tin|white|gun)smith|tattoo|salon|barber|hairdress|nail|tailor|gallery|museum|gym\b|fitness|dentist|\bvet\b/i;
+// (6 Dec 2026: a barbershop, a hair or nail salon, a gym, a clinic or dental practice and a pizzeria have trades of their own now)
+const NONE = /ceramic|potter|restaurant|bistro|brasserie|trattoria|sushi|patisserie|jewel|(?:gold|silver|lock|word|copper|tin|white|gun)smith|tattoo|tailor|gallery|museum|\bvet\b/i;
+// a pizzeria or a wood-fired kitchen is its own trade even where the brief calls it a restaurant
+const PIZZA = /pizz|wood[- ]?fired/i;
 // a thing that is made and sold: its own photographs or its object, never stock (a shop, rental or repair of every make is a place)
 const OBJECT = /maker|manufactur|device|hardware|gadget|furniture|appliance|scooter|e-?bike|skateboard|sneaker|shoe|boots?\b|backpack|\bbags?\b|luggage|chair|sofa|\btables?\b|lamp|lighting|headphone|speaker|watch|eyewear|glasses|bottle|apparel|clothing|garment|cosmetic|skincare|candle|\btoys?\b|instrument|guitar|camera|drone|kettle|knife|knives|cookware|tableware|\bmugs?\b|helmet|snowboard|surfboard|\bkit\b/i;
 const PLACE_WORD = /shop|store|rental|hire|repair|boutique/i;
 const ALIAS = [
+  [PIZZA, 'pizza'], [/barber|men'?s grooming|beard|\bshave\b/i, 'barber'],
+  [/hair ?(?:dress|salon|stylist|studio)|hairdress|\bsalon\b|beauty (?:salon|parlou?r|studio)|\bnails?\b|manicur|pedicur|\blash/i, 'salon'],
+  [/dent(?:ist|al)|orthodont|clinic|physio|osteopath|chiropract|doctor|\bgp\b|medical (?:practice|centre|center)|surgery/i, 'clinic'],
+  [/\bgym\b|fitness|crossfit|climbing (?:gym|hall|wall|cent)|boulder|boxing|martial art|dojo|personal train/i, 'gym'],
   [INTERIOR, 'interior'], [/logistic|freight|shipping|haulage|\bport\b|container|cargo terminal/i, 'logistics'],
   [/bakery|bakehouse|boulangerie|\bbaker\b|sourdough|\bbread\b/i, 'bakery'], [/florist|flower ?(?:shop|stall)|bouquet/i, 'florist'],
   [/caf[eé]|coffee|espresso|roast/i, 'cafe'], [/guest ?house|hotel|inn\b|lodge|hostel|cabin|b&b|bed and breakfast|holiday (?:home|rooms?)|stay/i, 'hotel'],
-  [/bike|bicycle|cycl/i, 'bike'], [/\bblacksmith|\bsmith(?:y|ing|s)?\b|forge|farrier|joiner|carpent|wood ?work|cabinet ?maker|weav|\bloom\b|letterpress|printing press|luthier|\bsew|seamstress|dressmak|embroider|quilt|leather ?work|saddler|workshop/i, 'workshop'], [/\bspa\b|sauna|yoga|pilates|wellness|clinic|massage|retreat/i, 'wellness'], [/\bdeli\b|farm ?shop|food|grocer|market/i, 'food'], [/studio|agency|architect|design/i, 'studio'],
+  [/bike|bicycle|cycl/i, 'bike'], [/\bblacksmith|\bsmith(?:y|ing|s)?\b|forge|farrier|joiner|carpent|wood ?work|cabinet ?maker|weav|\bloom\b|letterpress|printing press|luthier|\bsew|seamstress|dressmak|embroider|quilt|leather ?work|saddler|workshop/i, 'workshop'], [/\bspa\b|sauna|bath ?house|hammam|thermal bath|banya|onsen|yoga|pilates|wellness|massage|retreat/i, 'wellness'], [/\bdeli\b|farm ?shop|food|grocer|market/i, 'food'], [/studio|agency|architect|design/i, 'studio'],
   [/office|cowork|firm|practice|consult/i, 'office'], [/book|publish|\bstationer|\bwrit(?:er|ing)\b|bindery|binderies/i, 'books'], [/shop|store|boutique|gift|homeware/i, 'shop'],
   [/tour|guide|outdoor|hike|camp|travel/i, 'outdoors'],
   [/farm|garden|nursery|grow/i, 'farm'], [/wine|vineyard|winery/i, 'wine'], [/bar\b|taproom|brew|pub|cocktail/i, 'bar'],
@@ -169,7 +179,7 @@ const NO_TRADE = (word) => `no trade for "${word}": the library holds ${Object.k
 function tradeOf(word) {
   if (!word || word === true) die('name a trade: --trade ' + Object.keys(lib.trades).join('|') + ' (a physical product without photographs: --product-without-photos)');
   if (lib.trades[word]) return word;
-  if (NONE.test(word)) die(NO_TRADE(word));
+  if (NONE.test(word) && !PIZZA.test(word)) die(NO_TRADE(word));
   if (OBJECT.test(word) && !PLACE_WORD.test(word)) return '__product';
   const hit = ALIAS.find(([re]) => re.test(word));
   if (hit) return hit[1];
@@ -181,7 +191,7 @@ function tradeOf(word) {
 const norm = (s) => String(s).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 const NORTH = /iceland|norw|fjord|faroe|lofoten|svalbard|greenland|lapland|arctic|nordic|scandinav|finland|sweden|shetland|orkney|hebrides|alaska|yukon/;
 // trades whose pages have slots for the client's own rooms, products or dishes: a mood-only picture never goes there
-const SLOTTED = new Set(['cafe', 'hotel', 'bike', 'food', 'shop', 'farm', 'wine', 'bar', 'bakery', 'florist', 'workshop']);
+const SLOTTED = new Set(['cafe', 'hotel', 'bike', 'food', 'shop', 'farm', 'wine', 'bar', 'bakery', 'florist', 'workshop', 'barber', 'salon', 'gym', 'clinic', 'pizza']);
 // the craft a workshop brief names: a smith's page is only ever dealt a smithy, a weaver's a loom
 const CRAFTS = [['smith', /\bblacksmith|\bsmith(?:y|ing|s)?\b|forge|farrier|metal ?work|iron ?work/i], ['weaving', /weav|\bloom\b|textile|tapestry|yarn/i], ['printing', /letterpress|printing press|printer|type ?setting|typograph/i],
   ['wood', /wood|joiner|carpent|cabinet|timber/i], ['instrument', /luthier|violin|guitar maker|lutherie/i], ['bookbinding', /bookbind|bindery|binderies/i],
@@ -266,9 +276,15 @@ const SECTIONS = [
   [/menu|prices?|pastr|cake|dish|lunch|dinner/, 'a menu is the list in type (or the client\'s own photograph of its dishes)'],
   [/\bclos(?:e|ing)\b|\bcta\b|\bbook(?:ing|ings)?\b|reserv|contact|newsletter|signup|footer|\bend\b/, 'a closing, contact or booking section is the client\'s own: its shopfront or room from the door, never a library frame, sky or land'],
   [/visit|terrace|\bfind\b|hours|location|address|street|town|\bmap\b|direction/, 'the visit is the client\'s own shopfront and street: the library holds other towns\' streets, so it is dealt nothing'],
-  [/dough|prov(?:e|ing)|\brise|rising|flour/, ['dough', 'oven']],
-  [/oven|bak(?:e|ing|ery)|fire/, ['oven', 'food', 'dough']],
+  [/dough|prov(?:e|ing)|\brise|rising|flour|stretch/, ['dough', 'oven']],
+  [/oven|bak(?:e|ing|ery)|fire|peel|pizz|wood-?fired/, ['oven', 'food', 'dough']],
   [/bread|loaf|loaves|shelf|shelves/, ['food', 'oven', 'dough']],
+  // a barbershop or salon, a spa, a gym, a clinic (stock-2026-12, 6 Dec): the work close, the room only in a draft
+  [/\bcuts?\b|fades?\b|trim|shav|beard|razor|clipper|groom|barber|\bhair|salon|\bnails?\b|manicur|styling/, ['hands', 'detail']],
+  [/chairs?|mirrors?/, ['room', 'detail']],
+  [/sauna|steam|\bpools?\b|\bbaths?\b|bath ?house|plunge|soak|towels?|\bspa\b|thermal|hammam/, ['room', 'detail', 'texture']],
+  [/\bgym\b|train|climb|boulder|weights?|equipment|\bclass(?:es)?\b|\bholds?\b|\bwall\b|\bmats?\b/, ['room', 'detail', 'hands']],
+  [/treat|dental|dentist|teeth|clinic|physio|therap|surgery|check-?up/, ['room', 'hands', 'detail']],
   [/workshop|forge|smith|bench|craft|tools?|materials?|loom|weav|letterpress|joiner|carpent/, ['hands', 'detail']],
   [/bouquet|arrang|stems?|wrap|bucket|buds?|bloom/, ['hands', 'plant']],
   [/roast|bean|green|origin|sourc|bags?$|retail|subscri|wholesale|^shop$/, ['roast']],

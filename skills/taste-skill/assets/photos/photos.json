@@ -1,5 +1,5 @@
 {
- "about": "Vetted photographs for place and product pages, dealt by scripts/photos.mjs. Only licences that ask nothing of the page are held: Unsplash photographs are served by Lorem Picsum (picsum.photos) under the Unsplash License; a Wikimedia Commons file is CC0 or carries the Public Domain Mark (whose licenceUrl is the Mark's own page). CC BY and CC BY-SA files are never held: the 84 the library had (most of the ingest sets' ovens, florists' benches, roasteries, bars, guesthouse breakfasts and Nordic land) were taken out on 5 Dec 2026, and nothing under those licences comes back. The Commons files that have WebP copies ship them in assets/photos/img (always a 1200, some also a 1800 or 2400, none over the weight caps in a srcset) and fetch copies them, so a build needs no network for those. Every entry keeps its photographer (by), licence and source page: photos.mjs credits prints them as one footer line that opens the list. The stock-2026-12 sets (5 Dec 2026) add Commons copies of Unsplash, Pixabay and Pexels files that were CC0 when they were uploaded, each shot by one photographer and kept in one light per trade: rooms of homes, the café bar and bakery, an evening wine bar, guest rooms and breakfast, alpine land, linen, flowers, workshop hands, meeting rooms and a container port; every file ships in assets/photos/img (1200 and 1800, a lead also 2400). A photograph is a library frame: stock of another place, a detail or process slot at most (references/photos.md), never the client's room, product, shopfront or people. Looked at photograph by photograph: no faces, whole figures, animals, vehicles, landmarks, logos or violet; a photograph of a trade shows its subject (the oven, the roasting, the stems), never mood. A whole figure is flagged (people: figure) and never dealt; a photograph rated below 7 is never dealt. A trade's held counts are never written in this file: photos.mjs list prints them live (detail frames dealt by default, land, leads).",
+ "about": "Vetted photographs for place and product pages, dealt by scripts/photos.mjs. Only licences that ask nothing of the page are held: Unsplash photographs are served by Lorem Picsum (picsum.photos) under the Unsplash License; a Wikimedia Commons file is CC0 or carries the Public Domain Mark (whose licenceUrl is the Mark's own page). CC BY and CC BY-SA files are never held: the 84 the library had (most of the ingest sets' ovens, florists' benches, roasteries, bars, guesthouse breakfasts and Nordic land) were taken out on 5 Dec 2026, and nothing under those licences comes back. The Commons files that have WebP copies ship them in assets/photos/img (always a 1200, some also a 1800 or 2400, none over the weight caps in a srcset) and fetch copies them, so a build needs no network for those. Every entry keeps its photographer (by), licence and source page: photos.mjs credits prints them as one footer line that opens the list. The stock-2026-12 sets (5 Dec 2026) add Commons copies of Unsplash, Pixabay and Pexels files that were CC0 when they were uploaded, each shot by one photographer and kept in one light per trade: rooms of homes, the café bar and bakery, an evening wine bar, guest rooms and breakfast, alpine land, linen, flowers, workshop hands, meeting rooms and a container port; every file ships in assets/photos/img (1200 and 1800, a lead also 2400). The 6 Dec 2026 sets add, from the same Commons copies and from CC0 and public-domain Commons uploads, the trades small places show: a barbershop at work (one shoot, hands and backs only), a salon floor and nails, a sauna and bath house, a climbing hall and gym equipment, a dental room and its instruments, and a wood-fired oven with its fire, dough and firewood. A photograph is a library frame: stock of another place, a detail or process slot at most (references/photos.md), never the client's room, product, shopfront or people. Looked at photograph by photograph: no faces, whole figures, animals, vehicles, landmarks, logos or violet; a photograph of a trade shows its subject (the oven, the roasting, the stems), never mood. A whole figure is flagged (people: figure) and never dealt; a photograph rated below 7 is never dealt. A trade's held counts are never written in this file: photos.mjs list prints them live (detail frames dealt by default, land, leads).",
  "fields": {
   "subject": "what kind of picture it is, for placing it: bar (the bar at work: espresso, milk, a grinder, a tray, hands or backs only), roast (roasting and green beans), drink, breakfast, food, hands, detail (a room or table detail that belongs to no one), desk, street, road, landscape, building, texture, sky, plant, bike (a whole bicycle), part (a bicycle part), load (what a bike carries), room (a whole room of a home, a guest room, a café, a bar or a meeting room: dealt only to the interior trade and to a draft, as a stand-in), port (containers, cranes and quays)",
   "motif": "the main thing in it, so one deal never repeats it",
@@ -239,20 +239,24 @@
    "ownLand": true
   },
   "wellness": {
-   "for": "a spa, a sauna, a yoga or treatment studio, a clinic",
-   "show": "water, fog, forest, plants, pebbles and linen: calm surfaces",
-   "never": "a silhouette at sunrise; a stethoscope; a person posing",
+   "for": "a spa, a sauna, a bath house, a massage or treatment room, a yoga or pilates studio, a retreat (a gym or climbing hall is gym, a clinic or physiotherapist is clinic)",
+   "show": "water, fog, forest, plants, pebbles and linen: calm surfaces; for a sauna or bath house the sauna itself (benches, the stove and its glowing stones, a bucket and ladle, a headrest on the bench, a towel on dark tiles; in a draft the whole sauna room) and massage hands",
+   "never": "a silhouette at sunrise; a stethoscope; a person posing; a body in a bath or pool; a resort pool at sunset",
    "lead": [
     "landscape",
-    "plant"
+    "plant",
+    "room"
    ],
    "mix": [
     "landscape",
     "plant",
     "texture",
-    "detail"
+    "detail",
+    "room",
+    "hands"
    ],
    "search": [
+    "sauna interior",
     "still water stones",
     "linen towel texture"
    ],
@@ -381,6 +385,103 @@
    "search": [
     "container terminal aerial",
     "harbour cranes"
+   ]
+  },
+  "barber": {
+   "for": "a barbershop, a men's grooming room",
+   "show": "the work close and from behind (stock-2026-12-barber, one shop in one grey light): a clipper over a comb at the nape, scissors in a section of hair, a clipper up the back of the head, a beard trimmed, shaving brushes on the counter; in a draft also the shop floor (chairs, mirrors, plants)",
+   "never": "a face as the client's customer or barber, a staged smile, another shop's sign, pole or name, a product with a readable label; a whole shop outside a draft (it would pass for the client's own)",
+   "lead": [
+    "hands",
+    "room"
+   ],
+   "mix": [
+    "hands",
+    "detail",
+    "room"
+   ],
+   "search": [
+    "barber shop",
+    "barber clippers",
+    "barber cutting hair"
+   ]
+  },
+  "salon": {
+   "for": "a hair salon, a hairdresser, a beauty or nail salon",
+   "show": "scissors and comb in a section of hair (the barbershop set), nails being painted; in a draft the salon floor in daylight (chairs and mirrors)",
+   "never": "a face, a before-and-after, a styled head posing, products with a readable brand; a whole salon outside a draft",
+   "lead": [
+    "room",
+    "hands"
+   ],
+   "mix": [
+    "hands",
+    "detail",
+    "room"
+   ],
+   "search": [
+    "hair salon interior",
+    "hairdresser scissors",
+    "nail salon"
+   ]
+  },
+  "gym": {
+   "for": "a gym, a climbing or bouldering hall, a boxing club, a personal trainer (a yoga or pilates studio is wellness)",
+   "show": "the equipment close and the hall with nobody in it (stock-2026-12-gym): a bouldering wall and its mats, a hand on a hold, a rope through a belay device, dumbbells, medicine balls; in a draft an empty training hall",
+   "never": "a body posing in a mirror, a face, a sweaty portrait, a brand on a plate, a bar or a wall; a whole hall outside a draft",
+   "lead": [
+    "room",
+    "hands"
+   ],
+   "mix": [
+    "detail",
+    "hands",
+    "room"
+   ],
+   "search": [
+    "climbing gym",
+    "gym interior",
+    "dumbbells"
+   ]
+  },
+  "clinic": {
+   "for": "a clinic, a dental practice, a physiotherapist, a doctor's practice",
+   "show": "a calm treatment room and its instruments (stock-2026-12-dental): a dental chair in daylight (a draft), instruments on a tray or in a cassette, hands at work on a model, massage hands; no faces",
+   "never": "a patient's face or open mouth, a stethoscope still life, blood, a needle, an x-ray, another practice's sign; a whole treatment room outside a draft",
+   "lead": [
+    "room",
+    "hands"
+   ],
+   "mix": [
+    "room",
+    "hands",
+    "detail"
+   ],
+   "search": [
+    "dental clinic",
+    "dental instruments",
+    "treatment room"
+   ],
+   "day": true
+  },
+  "pizza": {
+   "for": "a pizzeria, a wood-fired kitchen or oven bakery (a restaurant with no oven at its heart shows its own room and dishes: no deal)",
+   "show": "the wood oven at work (stock-2026-12-wood-oven): the fire inside it, the cook from behind, flames over the oven floor, a pizza on the peel, dough in the hand, firewood stacked and burning",
+   "never": "a plated pizza standing for the client's menu (the menu is type; a draft may show the peel), a face as staff, another pizzeria's sign, boxes or name",
+   "lead": [
+    "oven"
+   ],
+   "mix": [
+    "oven",
+    "dough",
+    "hands",
+    "food",
+    "detail"
+   ],
+   "search": [
+    "wood fired pizza oven",
+    "pizza dough",
+    "pizza peel"
    ]
   }
  },

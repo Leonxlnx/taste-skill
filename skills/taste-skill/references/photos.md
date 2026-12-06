@@ -34,6 +34,9 @@ its source's own (Commons, creativecommons.org, Unsplash). With `--trade` and no
 
 | Trade | search words |
 |---|---|
+| gym, climbing hall, boxing | climbing gym, gym interior, dumbbells |
+| clinic, dentist, physiotherapist | dental clinic, dental instruments, treatment room |
+| pizzeria, wood-fired kitchen | wood fired pizza oven, pizza dough, pizza peel |
 | yoga, pilates, spa, wellness | yoga studio, yoga class, pilates studio, sauna interior |
 | pottery, ceramics | pottery wheel, pottery studio, ceramics workshop |
 | an interior design studio, interiors, home styling | living room interior, kitchen interior, bedroom interior, dining room interior (no people, no restaurant, bar, hotel or shop: those results are left out; with none left, the section is type-led until the client's photographs arrive) |
@@ -96,8 +99,8 @@ node <skill>/scripts/photos.mjs credits --out . --write     # the footer line an
   photographs: before that it exits 1 with "none of the fetched photographs is on the page".
 
 - `--trade`: cafe, bakery, hotel, bike (--shop only), food, florist, workshop, studio, office, shop, books,
-  outdoors, wellness, farm, wine, bar; a brief's word works (roastery, bread, inn, bookshop, yoga studio, blacksmith). No trade for a
-  restaurant, a ceramics studio, a patisserie, a salon, a jeweller, a goldsmith, a locksmith: its own photographs, else
+  outdoors, wellness, farm, wine, bar, interior, logistics, barber, salon, gym, clinic, pizza; a brief's word works (roastery, bread, inn, bookshop, yoga studio, blacksmith). No trade for a
+  restaurant, a ceramics studio, a patisserie, a jeweller, a goldsmith, a locksmith: its own photographs, else
   stand-ins from a live search (`search --trade restaurant`, the table above), else type. A **workshop**
   names its craft (`--trade blacksmith`, `weaving`, `letterpress`): only that craft's frames are dealt, so a smith's page
   never shows a weaver's loom; no craft named, nothing is dealt.
@@ -127,6 +130,7 @@ node <skill>/scripts/photos.mjs credits --out . --write     # the footer line an
 - `--commons-only`: Wikimedia Commons files only (the credit line then reads "Photographs via Wikimedia Commons").
 - `--tone light|dark`, `--mono` (black and white, one deliberate frame), `--shop` (every make).
 - `--trade logistics` (a port, a forwarder, a haulier) deals container yards, cranes and quays with no readable line name. A workshop's crafts include `sewing` and `leather`.
+- `--trade barber` (a barbershop: one shop's shoot, hands and backs only), `salon` (hair, beauty, nails), `gym` (a gym, a climbing hall, a boxing club), `clinic` (a clinic, a dentist, a physiotherapist) and `pizza` (a pizzeria, a wood-fired kitchen) deal the work close: a clipper at the nape, a hand on a hold, instruments on a tray, the fire in the oven, a pizza on the peel. A sauna or bath house is `wellness`, which now holds the sauna's benches, stove and stones. Their whole rooms (a shop floor, a bouldering wall, a dental chair, a sauna) are rooms: dealt only in a draft, listed as stand-ins. A face, a posing body and a plated menu dish are never dealt.
 - `list` gives current trade counts. Look at the pixels before accepting an id. `hands` can yield a desk detail and `breakfast` may yield one ingredient. Neither proves a whole scene. Treat placement hints from `pick` as suggestions and follow the actual crop.
 - **Variety:** the seed ranks the deal (a frame rated 8 or more has a head start of 0.3 in a 0-1 draw, not a place at the top), so a cafe's or a bike shop's deals differ from seed to seed; a trade with only a few frames (books 3, wellness 4) returns the same set in every seed, in a different order. `--history` varies the deals of one site: pass it every time, and a frame dealt before goes behind the fresh ones. **Across folders**, set `TASTE_SKILL_RECENT=<file>` to share recent frames and palettes: `pick` and `fetch` then keep the frames of every build in that one small file (unset, the default, nothing is written outside the project; `--no-recent` leaves it out for one run), and a frame another build used lately goes behind the fresh ones of its subject, the most recent furthest back, so two cafes built in two folders show different frames where the library has them; when it has none left `pick` says so, and a live search fills the rest. A frame marked `soft` (the rusty chain on a cassette, bike) is dealt only when no sharper frame of its subject is left, and never leads.
 
