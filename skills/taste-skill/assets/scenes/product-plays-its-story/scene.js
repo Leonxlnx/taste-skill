@@ -35,7 +35,7 @@ export default function mount(root, opts = {}) {
   const swaps = [...root.querySelectorAll('[data-swap]')].map(el => ({ el, at: Number(el.dataset.at ?? 0.9) }));
   const notes = [...root.querySelectorAll('[data-type]')].map(el => ({ el, text: el.textContent.trim(), at: Number(el.dataset.at ?? 0.5) }));
   const bars = [...root.querySelectorAll('.ps__bars i[data-from]')].map(el => ({ el, from: Number(el.dataset.from), to: Number(getComputedStyle(el).getPropertyValue('--v')) || Number(el.style.getPropertyValue('--v')) }));
-  // a figure rolls digit by digit: each changed digit turns on its own wheel, 40ms after the one on its left
+  // a figure rolls digit by digit: each changed digit turns on its own wheel, a beat after the one on its left
   const nums = [...root.querySelectorAll('.ps__num[data-from]')].map(el => {
     const to = el.textContent.trim(), from = el.dataset.from;
     if (from.length !== to.length) return { el, to, from, wheels: null, at: Number(el.dataset.at ?? 0.28) };
