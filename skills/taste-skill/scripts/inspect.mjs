@@ -18,6 +18,9 @@
     visuals-1440.jpg, visuals-390.jpg   contact sheets, each crop labelled with its id (D1.. at 1440, M1.. at 390)
     d01.png .. m01.png ..               the crops at 2x: open each at full size
     sections-1440.jpg                   every section at 1x, labelled S1..
+    moments-1440.jpg                    the filmed strip: with motion on, six frames across every stage the page holds
+                                        on screen (F1..: how long it is held and how much of the screen changes in it)
+                                        and across every other scroll part ([data-scroll], [data-moment]) as it passes
     inspect.md                          per visual: id, file, selector, kind, size and measured hints, then the finish
                                         questions of references/craft-checklist.json for the kinds on the page
     inspect.json                        the same, as data
@@ -54,6 +57,7 @@ import { serveFolder, pageRoot } from './lib/serve.mjs';
 import { writeFile, ensureDir, copyFile } from './lib/files.mjs';
 import { runNode } from './lib/proc.mjs';
 import { FRAME_SHARE } from './craft-checks.mjs';
+import { findStages, filmStage, stageLib, CHANGE_MIN, FRAMES } from './lib/motion-stage.mjs';
 
 const SELF = fileURLToPath(import.meta.url);
 const HERE = path.dirname(SELF);
@@ -246,7 +250,7 @@ async function main() {
     return 1;
   }
   ensureDir(out);
-  for (const f of fs.readdirSync(out)) if (/^([dm]\d{2,}\.png|visuals-\d+\.jpg|sections-\d+\.jpg|inspect\.(md|json)|_sheet-[\w-]+\.html)$/.test(f)) fs.rmSync(path.join(out, f), { force: true });
+  for (const f of fs.readdirSync(out)) if (/^([dm]\d{2,}\.png|visuals-\d+\.jpg|sections-\d+\.jpg|moments-\d+\.jpg|inspect\.(md|json)|_sheet-[\w-]+\.html)$/.test(f)) fs.rmSync(path.join(out, f), { force: true });
   const tmp = path.join(out, '_tmp'); fs.rmSync(tmp, { recursive: true, force: true }); ensureDir(tmp);
 
   // --profile is the folder the run's profile goes in (lib/browser.mjs makes a fresh one there and removes it at close)
@@ -257,17 +261,19 @@ async function main() {
   const served = isUrl ? { url: target, close() {} } : await serveFile(file, rootArg, Number(opt('port', 5300)));
   if (!served) return 1;
   const held = {};
-  const guard = setTimeout(() => { console.error('inspect: timed out after 5 minutes'); if (held.kill) held.kill(); served.close(); process.exit(1); }, 300000);
+  const guard = setTimeout(() => { console.error('inspect: timed out after 7 minutes'); if (held.kill) held.kill(); served.close(); process.exit(1); }, 420000);
   let browser;
   try { browser = await openChrome(profile, 1440, 900, held); } catch (e) { clearTimeout(guard); served.close(); console.error('inspect: ' + e.message); return 1; }
   const views = [];
-  let failed = null;
+  let failed = null, film = { stages: [], parts: [] };
   try {
     for (const [W, VH, letter] of [[1440, 900, 'd'], [390, 844, 'm']]) {
       dbg('width', W);
       views.push(await renderWidth(browser, served.url, W, VH, letter, out, tmp, W === 1440));
     }
-    await makeSheets(browser, views, out, tmp, isUrl ? target : slash(path.relative(projDir, file)), Number(opt('port', 5300)));
+    // the filmed strip, last: the page once more as a visitor's browser sees it, motion on
+    film = await filmMoments(browser, served.url, tmp).catch((e) => { dbg('film', e.message); return { stages: [], parts: [], error: e.message.split('\n')[0] }; });
+    await makeSheets(browser, views, out, tmp, isUrl ? target : slash(path.relative(projDir, file)), Number(opt('port', 5300)), film);
   } catch (e) { failed = e; } finally {
     clearTimeout(guard);
     await browser.close();
@@ -279,12 +285,14 @@ async function main() {
   const pageName = isUrl ? target : slash(path.relative(projDir, file)) || path.basename(file);
   const checklist = readChecklist();
   const relOut = (f) => slash(path.relative(projDir, path.join(out, f))) || f;
-  const sheets = ['visuals-1440.jpg', 'visuals-390.jpg', ...(views[0].sections.length ? ['sections-1440.jpg'] : [])].filter((f) => fs.existsSync(path.join(out, f)));
-  const md = writeNotes(views, { page: pageName, sheets, checklist, seconds: Math.round((Date.now() - T0) / 1000) });
+  const sheets = ['visuals-1440.jpg', 'visuals-390.jpg', ...(views[0].sections.length ? ['sections-1440.jpg'] : []), 'moments-1440.jpg'].filter((f) => fs.existsSync(path.join(out, f)));
+  const md = writeNotes(views, { page: pageName, sheets, checklist, seconds: Math.round((Date.now() - T0) / 1000), film });
   writeFile(path.join(out, 'inspect.md'), md);
   // the same, as data (a test or a script reads it)
-  writeFile(path.join(out, 'inspect.json'), JSON.stringify({ page: pageName, at: new Date().toISOString(), seconds: Math.round((Date.now() - T0) / 1000), views: views.map((v) => ({ width: v.W, found: v.found, sections: v.sections.map(({ files, ...s }) => s), visuals: v.visuals.map((x) => ({ ...x, px: x.px ? (({ groundRGB, ...p }) => p)(x.px) : null, hints: hintLines(x) })) })) }, null, 1) + '\n');
+  writeFile(path.join(out, 'inspect.json'), JSON.stringify({ page: pageName, at: new Date().toISOString(), seconds: Math.round((Date.now() - T0) / 1000), film: { stages: film.stages.map(({ files, ...s }) => ({ ...s, frames: files.length })), parts: film.parts.map(({ files, ...p }) => ({ ...p, frames: files.length })) }, views: views.map((v) => ({ width: v.W, found: v.found, sections: v.sections.map(({ files, ...s }) => s), visuals: v.visuals.map((x) => ({ ...x, px: x.px ? (({ groundRGB, ...p }) => p)(x.px) : null, hints: hintLines(x) })) })) }, null, 1) + '\n');
   const crops = views.flatMap((v) => v.visuals.map((x) => x.file));
+  { const big = film.stages.filter((s) => s.share >= CHANGE_MIN);
+    console.log(`filmed: ${film.stages.length} held stage${film.stages.length === 1 ? '' : 's'}${film.stages.length ? ' (' + film.stages.map((s) => `${s.id} ${Math.round(s.share * 100)}% over ${s.screens} screens`).join(', ') + ')' : ''}, ${film.parts.length} other scroll part${film.parts.length === 1 ? '' : 's'}${big.length ? '' : '; no big moment: no stage is held for a screen of scroll while ' + Math.round(CHANGE_MIN * 100) + '% of the screen changes (references/motion.md, The peak)'}`); }
   console.log(`inspect: ${views.map((v) => `${v.visuals.length} visual${v.visuals.length === 1 ? '' : 's'} at ${v.W}`).join(', ')}; ${views[0].sections.length} sections at 1440 (${Math.round((Date.now() - T0) / 1000)} s)`);
   console.log(`open: ${sheets.map((f) => relOut(f)).join(', ')}, then each crop at full size; the hints are in ${relOut('inspect.md')}`);
 
@@ -827,9 +835,59 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const KIND = { svg: 'svg', raster: 'raster', canvas: 'canvas', 'product-view': 'product view', diagram: 'diagram', figure: 'figure' };
 // the sheets are pages in <out>/_tmp with the crops of <out> as pictures, served from <out> by lib/serve.mjs (no script
 // in them, no file:// page in the browser)
-async function makeSheets(B, views, out, tmp, page, from = 5300) {
+async function makeSheets(B, views, out, tmp, page, from = 5300, film = null) {
   const srv = await serveFolder(out, { from, to: from >= 5300 && from <= 5399 ? 5399 : from + 9 });
-  try { await drawSheets({ ...B, url: srv.url }, views, out, tmp, page); } finally { await srv.close(); }
+  try { await drawSheets({ ...B, url: srv.url }, views, out, tmp, page); if (film) await drawFilm({ ...B, url: srv.url }, film, out, tmp, page); } finally { await srv.close(); }
+}
+/* ---------------------------------------------------------------- the filmed strip (motion on) */
+// The stills above show every part at rest. This opens the page once more at 1440 as a visitor's browser (the kit's
+// motion.js keeps still for a user agent that says Headless), finds every stage held on screen for a screen of scroll or
+// more (lib/motion-stage.mjs, the measure of the gate's motion-big) and films six frames across each hold, then six
+// across every other scroll part as it passes the screen, six parts at most.
+async function filmMoments(B, url, tmp) {
+  const { S, ev } = B, W = 1440, VH = 900;
+  const ua = String((await S('Browser.getVersion')).userAgent || '').replace(/HeadlessChrome/g, 'Chrome');
+  await S('Emulation.setDeviceMetricsOverride', { width: W, height: VH, deviceScaleFactor: 1, mobile: false });
+  if (ua) await S('Emulation.setUserAgentOverride', { userAgent: ua });
+  await S('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] }).catch(() => {});
+  let off = null;
+  const loaded = new Promise((r) => { off = B.on((m) => { if (m.method === 'Page.loadEventFired') r(); }); });
+  await S('Page.navigate', { url });
+  await Promise.race([loaded, sleep(20000)]);
+  if (typeof off === 'function') off();
+  await ev(`new Promise(r => { const t = performance.now(), kit = !!document.querySelector('script[src*="system.js"]'); (function w() { if (document.documentElement.dataset.ready || performance.now() - t > (kit ? 6000 : 1200)) r(1); else setTimeout(w, 50); })(); })`);
+  await ev('document.fonts ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 4000))]).then(() => 1) : 1');
+  const tab = { eval: (x) => ev(x), send: (m, p) => S(m, p) };
+  const found = await findStages(tab);
+  const stages = [];
+  for (const [i, st] of found.stages.slice(0, 5).entries()) {
+    const f = await filmStage(tab, st, { vw: found.vw, vh: found.vh, full: 1 / 3 });
+    const files = f.frames.map((fr, k) => { if (!fr.jpeg) return null; const p = path.join(tmp, `f${i + 1}-${k}.jpg`); writeFile(p, Buffer.from(fr.jpeg, 'base64')); return p; }).filter(Boolean);
+    stages.push({ id: 'F' + (i + 1), sel: st.sel, y0: st.y0, y1: st.y1, screens: st.screens, area: st.area, share: f.share, files });
+  }
+  // the other scroll parts: each as it crosses the screen, from its top at the lower edge to its bottom at the upper
+  await ev('(' + stageLib.toString() + ')()');
+  const list = await ev(`(() => { const vh = innerHeight; return [...document.querySelectorAll('[data-scroll]:not([data-scroll="marquee"]), [data-moment], [data-big-scene], [data-scroll-moment]')].filter((e) => !e.parentElement.closest('[data-scroll], [data-moment], [data-big-scene]')).map((e) => { const r = e.getBoundingClientRect(); const top = r.top + scrollY; return { sel: (e.closest('main > *') && e.closest('main > *').id ? '#' + e.closest('main > *').id + ' ' : '') + e.localName + (e.dataset.scroll ? '[data-scroll=' + e.dataset.scroll + ']' : e.dataset.moment ? '[data-moment=' + e.dataset.moment + ']' : '[data-big-scene]'), y0: Math.max(0, Math.round(top - vh * 0.85)), y1: Math.round(Math.min(document.documentElement.scrollHeight - vh, top + r.height - vh * 0.15)), area: r.width * Math.min(r.height, vh) }; }).filter((x) => x.y1 - x.y0 > 200 && x.area > 40000); })()`);
+  const parts = [];
+  for (const p of list.filter((p) => !found.stages.some((s) => Math.min(p.y1, s.y1) - Math.max(p.y0, s.y0) > (p.y1 - p.y0) * 0.5)).sort((a, b) => b.area - a.area).slice(0, 6).sort((a, b) => a.y0 - b.y0)) {
+    const files = [];
+    for (let k = 0; k < FRAMES; k++) {
+      const at = await ev(`window.__stage.jump(${Math.round(p.y0 + ((p.y1 - p.y0) * k) / (FRAMES - 1))}, 380)`);
+      const { data } = await S('Page.captureScreenshot', { format: 'jpeg', quality: 70, clip: { x: 0, y: at, width: W, height: VH, scale: 1 / 3 } });
+      const f = path.join(tmp, `p${parts.length + 1}-${k}.jpg`); writeFile(f, Buffer.from(data, 'base64')); files.push(f);
+    }
+    parts.push({ id: 'P' + (parts.length + 1), sel: p.sel, y0: p.y0, y1: p.y1, files });
+  }
+  return { stages, parts };
+}
+async function drawFilm(B, film, out, tmp, page) {
+  if (!film.stages.length && !film.parts.length) return;
+  const day = new Date().toISOString().slice(0, 16).replace('T', ' ');
+  const row = (x, label) => `<div class="s"><p class="l"><b>${x.id}</b>${esc(x.sel)} ${esc(label)}</p><div class="f">${x.files.map((f) => `<img src="${esc(B.url(f))}" width="480" height="300">`).join('')}</div></div>`;
+  const body = [...film.stages.map((s) => row(s, `held for ${s.screens} screen${s.screens === 1 ? '' : 's'} of scroll, ${Math.round(s.share * 100)}% of the screen changes inside it${s.share >= CHANGE_MIN ? '' : ' (under ' + Math.round(CHANGE_MIN * 100) + '%: no big moment)'}`)),
+    ...film.parts.map((p) => row(p, 'as it crosses the screen'))].join('');
+  const style = 'body{margin:0;background:#2b2b2b;color:#ededed;font:14px/1.35 "Segoe UI",system-ui,Arial,sans-serif;padding:20px;width:1476px}h1{font-size:16px;font-weight:600;margin:0 0 14px}.s{margin:0 0 22px}.l{margin:0 0 6px}.l b{display:inline-block;background:#ededed;color:#111;padding:1px 7px;margin-right:8px}.f{display:grid;grid-template-columns:repeat(3,480px);gap:12px}.f img{display:block;background:#444}';
+  await sheet(B, `<!doctype html><meta charset="utf-8"><style>${style}</style><h1>Filmed with motion on at 1440: ${esc(page)}, ${day}. Six frames, in scroll order, across each held stage (F) and each other scroll part (P)</h1>${body}`, 1516, path.join(out, 'moments-1440.jpg'), tmp, 'moments');
 }
 async function drawSheets(B, views, out, tmp, page) {
   const day = new Date().toISOString().slice(0, 16).replace('T', ' ');
@@ -954,6 +1012,20 @@ function writeNotes(views, o) {
   }
   const s = views[0].sections;
   if (s.length) { L.push('## Sections at 1440', '', ...s.map((x) => `- ${x.id}: \`${x.sel}\`, ${x.w}×${x.h} px (${Math.round((x.h / views[0].VH) * 100) / 100} screens)${x.cut ? ', cut at three screens in the sheet' : ''}`), ''); }
+  // the filmed strip: what moves, in frames (moments-1440.jpg)
+  if (o.film) {
+    const f = o.film, pc = (x) => Math.round(x * 100) + '%', q = String.fromCharCode(96);
+    L.push('## Filmed with motion on, at 1440', '');
+    if (f.error) L.push('The strip could not be filmed: ' + f.error, '');
+    else if (!f.stages.length && !f.parts.length) L.push('Nothing on the page is held on screen or follows the scroll: there is no strip. Every page takes one big moment and two scroll moves (' + q + 'references/motion.md' + q + ').', '');
+    else {
+      L.push('Open ' + q + 'moments-1440.jpg' + q + ': six frames in scroll order across each part. Look at the move, not at one still: does half the screen change, do the frames differ from each other, is every frame a finished composition with whole words?', '');
+      for (const s of f.stages) L.push('- ' + s.id + ': ' + q + s.sel + q + ' is held for ' + s.screens + ' screen' + (s.screens === 1 ? '' : 's') + ' of scroll (from ' + s.y0 + ' to ' + s.y1 + 'px); ' + pc(s.share) + ' of the screen changes inside it' + (s.share >= CHANGE_MIN ? '.' : ' (' + pc(CHANGE_MIN) + ' at least for a big moment' + (s.area < CHANGE_MIN ? '; the stage covers ' + pc(s.area) + ' of the screen' : '') + ').'));
+      for (const p of f.parts) L.push('- ' + p.id + ': ' + q + p.sel + q + ', as it crosses the screen (from ' + p.y0 + ' to ' + p.y1 + 'px).');
+      if (!f.stages.some((s) => s.share >= CHANGE_MIN)) L.push('', 'No big moment: no stage is held for a screen of scroll or more while ' + pc(CHANGE_MIN) + ' of the screen changes inside it. Build the big moment the plan dealt, as dealt; the motion-big check of the gate FAILs the page without one.');
+      L.push('');
+    }
+  }
   L.push('## Finish questions', '', 'Ask them of each visual in its crop, at full size (`references/craft-checklist.json`; the ids are named under each visual):', '');
   for (const q of qs) L.push(`- **${q.id}** (${q.kinds.map((k) => (k === '*' ? 'every visual' : KIND[k] || k)).join(', ')}): ${q.question}`);
   L.push('');
