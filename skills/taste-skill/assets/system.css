@@ -1276,6 +1276,8 @@ footer.closing > .wrap { display: grid; grid-auto-rows: auto; row-gap: var(--s-1
 .closing__cta.close--split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gutter); }
 .close__panel { display: flex; flex-direction: column; gap: var(--s-5); padding: var(--s-7); background: var(--g-alt, var(--surface)); border-radius: var(--r-lg); }
 .close__panel > .btn { align-self: flex-start; }
+/* the facts stand 40px under the heading and its lines (the panel's own 24px gap reads cramped under a heading block) */
+.close__panel > .close__facts { margin-top: var(--s-4); }
 .close__panel h2 { margin: 0; font-size: clamp(var(--t-h2), min(4vw, calc(var(--vh100, 100svh) * .06)), 80px); line-height: 1.04; }
 .close__facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); margin: 0; }
 .close__facts > div { display: grid; gap: var(--s-1); } .close__facts dt { color: var(--muted); font-size: var(--t-small); } .close__facts dd { margin: 0; font-weight: 500; }

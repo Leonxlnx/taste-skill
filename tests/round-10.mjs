@@ -868,4 +868,44 @@ ${scene ? '<section class="sc" id="linen" data-big-scene="sheets-tip-in-and-away
   assert.deepEqual(scene, [], 'a part of a dealt scene read as a one-side bleed: ' + JSON.stringify(scene));
   ok('bleed-one-side: a figure out to one edge FAILs in a plain section (' + plain.length + '), the same figure inside a dealt scene is the geometry of the scene');
 }
+// ---------------------------------------------------------------- fix-21 item 4: the split close's own gap
+// r12 Ostra: in the kit's .close--split the facts stood 26px under the heading block (the panel's own 24px gap), and
+// cramped FAILed it (40 at least at 1440, 28 at 390). The facts now stand 40px under the lines; at the old gap it FAILs
+if (browser && want('close-split')) {
+  const P = (css) => `<!doctype html><html lang="en" data-type="product"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ostra linen</title><link rel="stylesheet" href="assets/system.css"><link rel="stylesheet" href="assets/motion/motion.css"><style>${css}</style></head><body><main>
+<section class="hero section"><div class="wrap"><h1>Linen sheets from one mill</h1></div></section>
+<section class="section" id="sizes"><div class="wrap"><h2>Four sizes</h2><p>Single, double, king and super king.</p></div></section>
+<section class="section closing" id="close"><div class="wrap"><div class="closing__cta close--split"><div class="close__panel"><h2>On night 101 it is yours</h2><p class="t-lead">Until then it is on trial, in your own bed.</p>
+<dl class="close__facts"><div><dt>Duvet cover sets</dt><dd>from €169</dd></div><div><dt>EU shipping</dt><dd>free over €100</dd></div></dl><a class="btn btn--primary" href="#sizes">Order your bedding</a></div>
+<div class="close__media"><img src="assets/layout/img/photo-1081.jpg" alt="Grey linen on a bed"></div></div></div></section></main></body></html>`;
+  const facts = (f) => of(f, 'cramped').filter((x) => /#close .*heading block sits \d+px above/.test(x.msg)).map((x) => x.msg);
+  const good = await rules('close-split', P(''), ['--no-motion', '--rules-widths', '1440,390']);
+  assert.deepEqual(facts(good), [], 'the split close as the kit ships it: ' + show(of(good, 'cramped')));
+  const bad = await rules('close-split-old', P('.close__panel > .close__facts { margin-top: 0 !important; }'), ['--no-motion', '--rules-widths', '1440,390']);
+  assert.ok(facts(bad).length >= 1, 'the facts at the old 24px gap should FAIL cramped: ' + show(of(bad, 'cramped')));
+  ok('cramped: the split close keeps its facts 40px under the heading block at 1440 and 390; at the old 24px gap it FAILs');
+}
+// ---------------------------------------------------------------- fix-21 item 4: the relay scene's caption band
+// r12 Oriel: in the band beside the window a place name set at 8vw broke inside the word, and the six-word h2, held to
+// 14ch, ran to three lines. The name is sized from the band and never cut; the heading takes the band's width. With the
+// old sizes the name is cut again and the heading's box is the narrow one (a wide serif, an eight-letter name)
+if (browser && want('relay-band')) {
+  const id = 'window-relay-with-stamps';
+  const names = ['Douro', 'Colares', 'Bairrada', 'Pico', 'Setubal'];
+  let n = 0;
+  const base = fs.readFileSync(path.join(SKILL, 'assets', 'scenes', id, 'demo.html'), 'utf8').replace(/(href|src)="\.\.\/\.\.\//g, '$1="assets/').replace(/(href|src)="\.\.\//g, '$1="assets/scenes/').replace(/(href|src)="(scene\.css)"/g, '$1="assets/scenes/' + id + '/$2"')
+    .replace(/(wr-name">)[^<]*/g, (m, a) => a + names[n++ % names.length]).replace(/(<h2 class="wr-title"[^>]*>)[^<]*/, (m, a) => a + 'The list runs north to south');
+  const band = (name, css) => inPage(name, base.replace('</head>', '<style>.wr-name, .wr-title { font-family: Georgia, serif !important; font-stretch: normal !important; } ' + css + '</style></head>'), async ({ ev }) => {
+    for (let i = 0; i < 40 && !(await ev('!!document.documentElement.dataset.scenesReady').catch(() => false)); i++) await new Promise((r) => setTimeout(r, 200));
+    await ev(`(() => { const s = document.querySelector('[data-big-scene]'); const r = s.getBoundingClientRect(); scrollTo(0, scrollY + r.top + Math.max(0, s.offsetHeight - innerHeight) * 0.5); })()`);
+    await new Promise((r) => setTimeout(r, 1200));
+    return ev(`(() => { const lines = (h) => { const r = document.createRange(); r.selectNodeContents(h); return new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size; };
+      const s = document.querySelector('[data-big-scene]'); const name = s.querySelector('.wr-piece.is-current .wr-name'); return { live: /is-live/.test(s.className), name: name ? name.textContent : '', nameLines: name ? lines(name) : 0, h2: lines(s.querySelector('.wr-title')), h2w: Math.round(s.querySelector('.wr-title').getBoundingClientRect().width) }; })()`);
+  });
+  const now = await band('relay-band', '');
+  assert.ok(now.live && now.name && now.nameLines === 1 && now.h2 <= 2, 'the relay band as shipped: ' + JSON.stringify(now));
+  const old = await band('relay-band-old', '[data-big-scene].is-live .wr-name { font-size: clamp(48px, 8vw, 150px) !important; overflow-wrap: break-word !important; } [data-big-scene].is-live .wr-title { max-width: 14ch !important; }');
+  assert.ok(old.nameLines > 1 && old.h2w < now.h2w * 0.8, 'the old band sizes should cut the name and hold the heading to a narrower box: ' + JSON.stringify(old));
+  ok(`the relay band: "${now.name}" on one line and the six-word h2 on ${now.h2} at 1440 in a wide serif; at the old sizes the name takes ${old.nameLines} lines and the h2 a box of ${old.h2w}px, not ${now.h2w}`);
+}
 console.log('round-10: all checks passed');
