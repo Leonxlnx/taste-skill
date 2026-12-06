@@ -12,7 +12,8 @@
 /* sec-pricing-open-columns-one-accent: a dark band, the heading and one line, then three open columns with 48px between them: no cards, no borders,
    no rules. Each: the plan's name, its price in the display face at 72px with the unit beside it, one line, a
    full-width button and a list of checks. Only the recommended plan carries the accent, on its price, its checks
-   and its filled button; the others are ink and outline. On a phone the plans stack with 64px between them. */
+   and its filled button; the others are ink and outline. On a phone the plans stack 48px apart: the name on the
+   left and the price on the right of one line, the checks in two columns. */
 [data-pattern="sec-pricing-open-columns-one-accent"] {
   & .head { display: grid; gap: var(--s-4); margin-bottom: var(--head-gap); }
   & h2 { max-width: 16ch; }
@@ -33,6 +34,14 @@
 @media (max-width: 899px) {
   [data-pattern="sec-pricing-open-columns-one-accent"] .plans { grid-template-columns: minmax(0, 1fr); gap: var(--s-8); }
   [data-pattern="sec-pricing-open-columns-one-accent"] .plan { max-width: 440px; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-pricing-open-columns-one-accent"] .plans { gap: var(--s-7); }
+  [data-pattern="sec-pricing-open-columns-one-accent"] .plan { max-width: none; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; }
+  [data-pattern="sec-pricing-open-columns-one-accent"] .plan > :not(h3, .price) { grid-column: 1 / -1; }
+  [data-pattern="sec-pricing-open-columns-one-accent"] .price { margin-top: 0; }
+  [data-pattern="sec-pricing-open-columns-one-accent"] .price b { font-size: 48px; }
+  [data-pattern="sec-pricing-open-columns-one-accent"] .inc { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-4); }
 }
 </style>
 </head>

@@ -9,39 +9,34 @@
 <link rel="stylesheet" href="../motion/motion.css">
 <link rel="stylesheet" href="sections.css">
 <style data-section>
-/* sec-pricing-plan-pair-plus-add-on: two plan cards side by side, 24px apart: the first dark with a light button, the second a quiet
-   fill. Each: name, one line, a price in the display face, a button. Under them, 24px lower, one wide card for the
-   add-on: its name, price and button on the left, four checks in two columns on the right. A 48px round badge with
-   a plus sits on the seam between the pair and the add-on and turns a quarter as it arrives. On a phone everything
-   stacks and the plus stays on the seam. */
+/* sec-pricing-plan-pair-plus-add-on: one row of three cards, 24px apart: two plans, the first dark with a light button, the second a quiet
+   fill, then the add-on. Each: name, one line, a price in the display face, three checks and a button; the add-on
+   sets its name in the text face, so it reads as an extra, not a third plan. A 48px round
+   badge with a plus sits on the seam between the pair and the add-on and turns a quarter as it arrives. On a phone
+   the cards stack and the plus sits on the seam above the add-on. */
 [data-pattern="sec-pricing-plan-pair-plus-add-on"] {
   & h2 { max-width: 14ch; }
-  & .set { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5); }
-  & .card { display: grid; gap: var(--s-4); align-content: start; justify-items: start; padding: var(--s-7) var(--s-6) var(--s-6); border: 0; border-radius: var(--r-lg); background: var(--surface); }
+  & .set { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); }
+  & .card { position: relative; display: flex; flex-direction: column; align-items: start; gap: var(--s-4); padding: var(--s-7) var(--s-6) var(--s-6); border: 0; border-radius: var(--r-lg); background: var(--surface); }
   & .card > p { color: inherit; max-width: 30ch; }
-  & .price { display: flex; align-items: baseline; gap: var(--s-3); margin-block: var(--s-3) var(--s-4); }
-  & .price b { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(48px, 5vw, 72px); line-height: .9; font-variant-numeric: lining-nums; }
+  & .price { display: flex; align-items: baseline; gap: var(--s-3); margin-block: auto var(--s-4); padding-top: var(--s-3); }
+  & .price b { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(44px, 4.4vw, 64px); line-height: .9; font-variant-numeric: lining-nums; }
   & .card--dark { background: var(--p-inv-bg); color: var(--p-inv-ink); --action: var(--p-inv-ink); }
   & .card--dark .btn { background: var(--p-inv-ink); color: var(--p-inv-bg); border-color: transparent; }
   & .card--dark .btn:focus-visible { outline: 2px solid var(--p-inv-ink); outline-offset: 3px; }
-  & .addon { grid-column: 1 / -1; grid-template-columns: auto repeat(2, minmax(0, 1fr)); grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-5); align-items: center; padding-block: var(--s-7); }
-  & .addon > div { display: grid; gap: var(--s-4); justify-items: start; }
-  & .addon .price { margin-block: 0 var(--s-2); }
-  & .addon .price b { font-size: clamp(36px, 3.4vw, 48px); }
-  & .inc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4) var(--s-5); list-style: none; margin-inline: 0; margin-bottom: 0; padding: 0; }
+  & .inc { display: grid; gap: var(--s-3); list-style: none; margin: 0 0 var(--s-5); padding: 0; font-size: var(--t-small); }
   & .inc li { display: flex; gap: var(--s-3); align-items: start; }
-  & .inc .i { flex: none; margin-top: 2px; }
-  & .addon { position: relative; }
+  & .inc .i { flex: none; margin-top: 1px; }
   & .addon h3 { font-family: var(--font-text); font-weight: 500; font-size: var(--t-card); line-height: 1.3; letter-spacing: 0; }
-  & .plus { position: absolute; left: 50%; top: calc(var(--s-5) / -2); z-index: 1; translate: -50% -50%; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--ink); color: var(--bg); box-shadow: 0 0 0 6px var(--bg); transition: rotate 800ms var(--m-out-ease) 300ms; }
+  & .plus { position: absolute; left: calc(var(--s-5) / -2); top: 50%; z-index: 1; translate: -50% -50%; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--ink); color: var(--bg); box-shadow: 0 0 0 6px var(--bg); transition: rotate 800ms var(--m-out-ease) 300ms; }
 }
 html.m-live [data-pattern="sec-pricing-plan-pair-plus-add-on"] .set.m-rv:not(.is-in) .plus { rotate: -90deg; }
 @media (max-width: 899px) {
   [data-pattern="sec-pricing-plan-pair-plus-add-on"] .set { grid-template-columns: minmax(0, 1fr); }
   [data-pattern="sec-pricing-plan-pair-plus-add-on"] .card { padding: var(--s-6) var(--s-5); }
-  [data-pattern="sec-pricing-plan-pair-plus-add-on"] .addon { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-6); }
+  [data-pattern="sec-pricing-plan-pair-plus-add-on"] .price { margin-top: 0; }
+  [data-pattern="sec-pricing-plan-pair-plus-add-on"] .plus { left: 50%; top: calc(var(--s-5) / -2); }
 }
-@media (max-width: 479px) { [data-pattern="sec-pricing-plan-pair-plus-add-on"] .inc { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
 <body>
@@ -50,10 +45,9 @@ html.m-live [data-pattern="sec-pricing-plan-pair-plus-add-on"] .set.m-rv:not(.is
 <div class="wrap">
     <h2 data-reveal="lines">Coffee by post, your pace</h2>
     <div class="set" data-reveal="stagger">
-      <div class="card card--dark" data-hover="lift"><h3>One bag</h3><p>250 g, enough for a cup a day.</p><p class="price"><b>€14</b><span>every two weeks</span></p><a class="btn btn--primary" href="#one">Start with one bag</a></div>
-      <div class="card" data-hover="lift"><h3>Two bags</h3><p>Two coffees each time, or one twice.</p><p class="price"><b>€26</b><span>every two weeks</span></p><a class="btn btn--secondary" href="#two">Start with two bags</a></div>
-      <div class="card addon"><span class="plus" aria-hidden="true"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><div><h3>Add the brew kit</h3><p class="price"><b>€9</b><span>a month, for a year</span></p><a class="btn btn--secondary" href="#kit">Add the kit</a></div>
-        <ul class="inc"><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>A hand grinder</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>A glass dripper</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>100 paper filters</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Yours after month twelve</li></ul></div>
+      <div class="card card--dark" data-hover="lift"><h3>One bag</h3><p>250 g, enough for a cup a day.</p><p class="price"><b>€14</b><span>every two weeks</span></p><ul class="inc"><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Roasted the Monday before</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Free postage</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Pause any week</li></ul><a class="btn btn--primary" href="#one">Start with one bag</a></div>
+      <div class="card" data-hover="lift"><h3>Two bags</h3><p>Two coffees each time, or one twice.</p><p class="price"><b>€26</b><span>every two weeks</span></p><ul class="inc"><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Two origins, or one twice</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Free postage</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Pause any week</li></ul><a class="btn btn--secondary" href="#two">Start with two bags</a></div>
+      <div class="card addon"><span class="plus" aria-hidden="true"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><h3>Add the brew kit</h3><p>Everything to brew a cup by hand.</p><p class="price"><b>€9</b><span>a month</span></p><ul class="inc"><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>A hand grinder</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>A glass dripper and filters</li><li><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Yours after a year</li></ul><a class="btn btn--secondary" href="#kit">Add the kit</a></div>
     </div>
   </div>
 </section>

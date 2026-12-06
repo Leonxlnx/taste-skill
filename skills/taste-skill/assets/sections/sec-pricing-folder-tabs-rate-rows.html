@@ -9,15 +9,19 @@
 <link rel="stylesheet" href="../motion/motion.css">
 <link rel="stylesheet" href="sections.css">
 <style data-section>
-/* sec-pricing-folder-tabs-rate-rows: the heading on the left with one line at its right. Then three folder-shaped tabs; the open one takes the
-   panel's tint and joins it, the others are plain words. The panel (radius 16, 40px padding) holds one row per
-   offer: a name and one line, the price in the display face with its unit, and a button; rows are parted by space,
-   and each rises 90ms after the one above when its tab opens. The tabs are radio buttons in labels, so it works by
-   keyboard and without script. On a phone a row is its name and price on one line over its button. */
+/* sec-pricing-folder-tabs-rate-rows: a split of two halves. On the left the heading, one line under it and a photograph of a room (16:10,
+   radius 16) that fills the column to about the panel's foot; on the right three folder-shaped
+   tabs and their panel. The open tab takes the panel's tint and joins it, the others are plain words. The panel
+   (radius 16, 32px padding) holds one row per offer: the name and one line, then the price in the display face with
+   its unit and a button on the line under it; rows are parted by space, and each rises 90ms after the one above
+   when its tab opens. The tabs are radio buttons in labels, so it works by keyboard and without script. Under
+   900px the heading and the photograph sit over the tabs; on a narrow phone the button goes under its price. */
 [data-pattern="sec-pricing-folder-tabs-rate-rows"] {
-  & .head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-4); align-items: start; margin-bottom: var(--head-gap); }
-  & .head > h2 { grid-column: 1 / span 8; }
-  & .head > :not(h2) { grid-column: 9 / -1; }
+  & .split { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--head-gap); align-items: start; }
+  & .split > .head { grid-column: 1 / span 6; display: grid; gap: var(--s-4); }
+  & .split > .rates { grid-column: 7 / -1; }
+  & .head figure { margin: var(--s-6) 0 0; aspect-ratio: 16 / 10; overflow: clip; border-radius: var(--r-lg); }
+  & .head figure img { width: 100%; height: 100%; object-fit: cover; }
   & h2 { max-width: 12ch; }
   & .head p { color: var(--muted); font-size: var(--t-lead); max-width: 30ch; }
   & .tabs { display: flex; gap: var(--s-1); margin: 0; padding: 0; border: 0; }
@@ -27,13 +31,14 @@
   & .ftab input:focus-visible { outline: 2px solid var(--action); outline-offset: -4px; }
   & .ftab:hover { color: var(--ink); }
   & .ftab:has(input:checked) { background: var(--surface); color: var(--ink); }
-  & .panel { display: none; gap: var(--s-7); padding: var(--s-7); border-radius: 0 var(--r-lg) var(--r-lg) var(--r-lg); background: var(--surface); list-style: none; margin-inline: 0; margin-bottom: 0; }
+  & .panel { display: none; gap: var(--s-7); padding: var(--s-6); border-radius: 0 var(--r-lg) var(--r-lg) var(--r-lg); background: var(--surface); list-style: none; margin-inline: 0; margin-bottom: 0; }
   &:has(.ftab:nth-of-type(1) input:checked) .panel:nth-of-type(1), &:has(.ftab:nth-of-type(2) input:checked) .panel:nth-of-type(2), &:has(.ftab:nth-of-type(3) input:checked) .panel:nth-of-type(3) { display: grid; }
   &:has(.ftab:nth-of-type(2) input:checked, .ftab:nth-of-type(3) input:checked) .panel { border-top-left-radius: var(--r-lg); }
-  & .panel > li { display: grid; grid-template-columns: minmax(0, 1fr) 220px auto; gap: var(--s-6); align-items: center; }
+  & .panel > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-4) var(--s-5); align-items: center; }
+  & .panel > li > div { grid-column: 1 / -1; }
   & .panel p { margin-top: var(--s-1); color: var(--muted); }
   & .price { display: flex; align-items: baseline; gap: var(--s-3); color: var(--muted); white-space: nowrap; }
-  & .price b { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(36px, 3.4vw, 48px); line-height: 1; color: var(--ink); font-variant-numeric: lining-nums tabular-nums; }
+  & .price b { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(32px, 3vw, 44px); line-height: 1; color: var(--ink); font-variant-numeric: lining-nums tabular-nums; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html.m-live [data-pattern="sec-pricing-folder-tabs-rate-rows"] .panel > li { animation: sec-pricing-tabs-row 500ms var(--m-out-ease) backwards; }
@@ -42,17 +47,16 @@
 }
 @keyframes sec-pricing-tabs-row { from { opacity: 0; translate: 0 16px; } }
 @media (max-width: 899px) {
-  [data-pattern="sec-pricing-folder-tabs-rate-rows"] .panel > li { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--s-4); }
-  [data-pattern="sec-pricing-folder-tabs-rate-rows"] .panel .btn { grid-column: 1 / -1; justify-content: center; }
+  [data-pattern="sec-pricing-folder-tabs-rate-rows"] .split > .head, [data-pattern="sec-pricing-folder-tabs-rate-rows"] .split > .rates { grid-column: 1 / -1; }
 }
 @media (max-width: 639px) {
-  [data-pattern="sec-pricing-folder-tabs-rate-rows"] .head > h2, [data-pattern="sec-pricing-folder-tabs-rate-rows"] .head > :not(h2) { grid-column: 1 / -1; }
   [data-pattern="sec-pricing-folder-tabs-rate-rows"] .ftab { flex: 1; padding: 0 var(--s-2); }
   [data-pattern="sec-pricing-folder-tabs-rate-rows"] .panel { padding: var(--s-6) var(--s-5); gap: var(--s-6); border-radius: 0 0 var(--r-lg) var(--r-lg); }
   [data-pattern="sec-pricing-folder-tabs-rate-rows"]:has(.ftab:nth-of-type(2) input:checked, .ftab:nth-of-type(3) input:checked) .panel { border-top-left-radius: 0; }
-  [data-pattern="sec-pricing-folder-tabs-rate-rows"] .panel > li { gap: var(--s-4); align-items: start; }
-  [data-pattern="sec-pricing-folder-tabs-rate-rows"] .price { flex-direction: column; align-items: end; gap: 0; font-size: var(--t-small); }
   [data-pattern="sec-pricing-folder-tabs-rate-rows"] .price b { font-size: 32px; }
+}
+@media (max-width: 439px) {
+  [data-pattern="sec-pricing-folder-tabs-rate-rows"] .panel > li { grid-template-columns: minmax(0, 1fr); justify-items: start; }
 }
 </style>
 </head>
@@ -60,8 +64,9 @@
 <main>
 <section data-pattern="sec-pricing-folder-tabs-rate-rows" class="brand-place ground-base">
 <div class="wrap">
-    <div class="head"><h2 data-reveal="lines">Rates by season</h2><p data-reveal="up">Breakfast, the sauna and the boat are in every rate.</p></div>
-    <div data-reveal="up">
+    <div class="split">
+    <div class="head"><h2 data-reveal="lines">Rates by season</h2><p data-reveal="up">Breakfast, the sauna and the boat are in every rate.</p><figure data-reveal="clip"><img src="../photos/img/m61716739-1200.webp" alt="A timber-lined room with two armchairs facing tall windows on the woods" loading="lazy"></figure></div>
+    <div class="rates" data-reveal="up">
       <fieldset class="tabs"><legend>Season</legend>
         <label class="ftab"><input type="radio" name="sec-pricing-season" checked>Summer</label>
         <label class="ftab"><input type="radio" name="sec-pricing-season">Autumn</label>
@@ -82,6 +87,7 @@
         <li><div><h3>Corner room</h3><p>Two guests, 31 m², windows on two sides.</p></div><p class="price"><b>€220</b><span>a night</span></p><a class="btn btn--secondary" href="#corner">Check dates</a></li>
         <li><div><h3>Boathouse</h3><p>Closed from December to March.</p></div><p class="price"><span>Opens 1 April</span></p><a class="btn btn--secondary" href="#boathouse">See spring dates</a></li>
       </ul>
+    </div>
     </div>
   </div>
 </section>
