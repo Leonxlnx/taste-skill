@@ -21,5 +21,25 @@
       "hover:line"
     ],
     "summary": "The rating as one very large figure with five stars, the count and its source in the left columns, staying in view; in the right seven columns four short reviews as open rows in the display face, no boxes and no rules."
+  },
+  {
+    "id": "sec-testimonial-large-quote-over-two-small",
+    "file": "assets/sections/sec-testimonial-large-quote-over-two-small.html",
+    "kinds": [
+      "studio",
+      "service"
+    ],
+    "form": "testimonial",
+    "needs": {
+      "quotes": "one of 6-14 words and two of 10-18",
+      "names": "name, role, client",
+      "logos": "the three clients' marks"
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:stagger",
+      "reveal:up"
+    ],
+    "summary": "On a dark ground one client's sentence at display size across nine columns with the opening mark hanging and the client's mark over it; under it a split: the speaker's name on the left, two shorter quotes side by side in the right seven columns, each led by its client's mark. Three sizes of type from top left to lower right, no cards."
   }
 ]
