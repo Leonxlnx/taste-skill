@@ -1,0 +1,22 @@
+[
+  {
+    "id": "sec-menu-offer-category-blocks-condensed-list",
+    "file": "assets/sections/sec-menu-offer-category-blocks-condensed-list.html",
+    "kinds": [
+      "place",
+      "product"
+    ],
+    "form": "menu-offer",
+    "needs": {
+      "list": "a menu of 12 to 30 items in 3 to 5 groups, each with one line of what is in it and a price",
+      "headline": true
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:up",
+      "state:swap",
+      "hover:colour"
+    ],
+    "summary": "A long menu read one group at a time: the group words stacked as blocks at the left, the chosen one a solid block in the ink, and beside them that group's dishes as large condensed greyed names with one small line and the price at the far edge; no rules, no pictures."
+  }
+]

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-menu-offer-category-blocks-condensed-list</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-menu-offer-category-blocks-condensed-list: a long menu read one group at a time. Columns 1 to 3: the group words
+   stacked as blocks with no gap, the chosen one a solid block in the ink (radio buttons, so arrow keys work and no
+   script is needed). Columns 6 to 12: the chosen group's dishes as tall rows without rules: the name large, condensed
+   and greyed, what is on it in one small line under, the price at the right edge. The row under the pointer turns to
+   full ink; the new list fades in when the group changes. At 390 the blocks are a two by two grid above the list. */
+[data-pattern="sec-menu-offer-category-blocks-condensed-list"] {
+  & .head { display: grid; gap: var(--s-5); margin-bottom: var(--head-gap); }
+  & .head p { color: var(--muted); font-size: var(--t-lead); max-width: 44ch; }
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: start; }
+  & .groups { grid-column: 1 / span 3; display: grid; border: 0; margin: 0; padding: 0; min-width: 0; position: sticky; top: calc(var(--nav-h, 72px) + 24px); }
+  & .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  & .grp { position: relative; display: flex; align-items: center; min-height: 64px; padding: 0 var(--s-5); cursor: pointer;
+    font: 700 24px/1 var(--font-display); font-stretch: 72%; text-transform: uppercase; letter-spacing: .01em;
+    transition: background-color var(--m-state) var(--m-ease), color var(--m-state) var(--m-ease); }
+  & .grp:hover { background: color-mix(in oklab, var(--ink) 8%, transparent); }
+  & .grp:has(:checked) { background: var(--ink); color: var(--bg); }
+  & .grp input { appearance: none; -webkit-appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border: 0; background: transparent; cursor: pointer; }
+  & .grp:has(:focus-visible) { z-index: 1; }
+  & .grp input:focus-visible { outline: 2px solid var(--ink); outline-offset: -6px; }
+  & .grp input:checked:focus-visible { outline-color: var(--bg); }
+  & .lists { grid-column: 6 / -1; display: grid; }
+  & .list { display: none; align-content: start; }
+  &:has(#cbl-1:checked) .list:nth-child(1), &:has(#cbl-2:checked) .list:nth-child(2),
+  &:has(#cbl-3:checked) .list:nth-child(3), &:has(#cbl-4:checked) .list:nth-child(4) { display: grid; animation: cbl-in 240ms var(--m-ease) both; }
+  & .list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: var(--s-5); min-height: 76px; padding: 10px 0; align-content: center;
+    color: color-mix(in oklab, var(--ink) 58%, var(--bg)); transition: color var(--m-state) var(--m-ease); }
+  & .list li:hover { color: var(--ink); }
+  & .nm { font: 700 30px/1.05 var(--font-display); font-stretch: 72%; text-transform: uppercase; letter-spacing: .005em; }
+  & .pr { font: 600 24px/1 var(--font-display); font-stretch: 72%; font-variant-numeric: tabular-nums; }
+  & .on { grid-column: 1; font-size: var(--t-small); line-height: 1.4; color: var(--muted); margin-top: 4px; }
+  & .foot { grid-column: 6 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-5); margin-top: var(--s-7, 40px); }
+  & .foot p { color: var(--muted); max-width: 40ch; }
+}
+@keyframes cbl-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { [data-pattern="sec-menu-offer-category-blocks-condensed-list"] .list { animation: none !important; } }
+@media (max-width: 1023px) {
+  [data-pattern="sec-menu-offer-category-blocks-condensed-list"] {
+    & .groups { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); position: static; }
+    & .grp { justify-content: center; padding: 0 var(--s-2); }
+    & :is(.lists, .foot) { grid-column: 1 / -1; }
+    & .lists { margin-top: var(--s-4); }
+  }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-menu-offer-category-blocks-condensed-list"] {
+    & .groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    & .grp { min-height: 52px; font-size: 20px; }
+    & .nm { font-size: 24px; } & .pr { font-size: 20px; }
+    & .list li { min-height: 68px; }
+    & .foot .btn { width: 100%; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-menu-offer-category-blocks-condensed-list" class="brand-game ground-base">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">Pizza from the wood oven</h2>
+      <p data-reveal="up">Dough rested for two days, baked for ninety seconds. The same menu at lunch and at night.</p>
+    </div>
+    <div class="cols">
+      <fieldset class="groups" data-reveal="up">
+        <legend class="vh">Part of the menu</legend>
+        <label class="grp"><input type="radio" name="cbl" id="cbl-1" checked>Red</label>
+        <label class="grp"><input type="radio" name="cbl" id="cbl-2">White</label>
+        <label class="grp"><input type="radio" name="cbl" id="cbl-3">Green</label>
+        <label class="grp"><input type="radio" name="cbl" id="cbl-4">Sides</label>
+      </fieldset>
+      <div class="lists" data-reveal="up">
+        <ul class="list">
+          <li><span class="nm">Marinara</span><span class="pr">149</span><span class="on">tomato, garlic, oregano, olive oil</span></li>
+          <li><span class="nm">Margherita</span><span class="pr">169</span><span class="on">tomato, fior di latte, basil</span></li>
+          <li><span class="nm">Salame e olive</span><span class="pr">199</span><span class="on">tomato, spicy salami, black olives, mozzarella</span></li>
+          <li><span class="nm">Capricciosa</span><span class="pr">209</span><span class="on">tomato, ham, artichoke, mushrooms, olives</span></li>
+          <li><span class="nm">Nduja</span><span class="pr">215</span><span class="on">tomato, nduja, red onion, burrata</span></li>
+          <li><span class="nm">Acciughe</span><span class="pr">205</span><span class="on">tomato, anchovies, capers, chilli</span></li>
+        </ul>
+        <ul class="list">
+          <li><span class="nm">Bianca</span><span class="pr">159</span><span class="on">mozzarella, rosemary, sea salt</span></li>
+          <li><span class="nm">Quattro formaggi</span><span class="pr">209</span><span class="on">mozzarella, gorgonzola, taleggio, parmesan</span></li>
+          <li><span class="nm">Patate</span><span class="pr">195</span><span class="on">potato, pancetta, rosemary, provola</span></li>
+          <li><span class="nm">Funghi</span><span class="pr">199</span><span class="on">mushrooms, thyme, garlic cream</span></li>
+          <li><span class="nm">Mortadella</span><span class="pr">219</span><span class="on">mortadella, pistachio, stracciatella</span></li>
+          <li><span class="nm">Salsiccia</span><span class="pr">215</span><span class="on">fennel sausage, friarielli, smoked provola</span></li>
+        </ul>
+        <ul class="list">
+          <li><span class="nm">Ortolana</span><span class="pr">189</span><span class="on">tomato, aubergine, courgette, peppers</span></li>
+          <li><span class="nm">Verde</span><span class="pr">185</span><span class="on">pesto, potato, green beans</span></li>
+          <li><span class="nm">Zucca</span><span class="pr">195</span><span class="on">pumpkin cream, sage, hazelnut</span></li>
+          <li><span class="nm">Rucola</span><span class="pr">179</span><span class="on">tomato, rocket, cherry tomatoes, lemon</span></li>
+          <li><span class="nm">Cipolla</span><span class="pr">175</span><span class="on">slow onions, olives, thyme</span></li>
+          <li><span class="nm">Carciofi</span><span class="pr">199</span><span class="on">artichoke cream, capers, parsley</span></li>
+        </ul>
+        <ul class="list">
+          <li><span class="nm">Burrata</span><span class="pr">129</span><span class="on">with tomatoes and basil oil</span></li>
+          <li><span class="nm">Oven bread</span><span class="pr">59</span><span class="on">with olive oil and salt</span></li>
+          <li><span class="nm">Green salad</span><span class="pr">79</span><span class="on">leaves, lemon, parmesan</span></li>
+          <li><span class="nm">Olives</span><span class="pr">55</span><span class="on">warm, with orange peel</span></li>
+          <li><span class="nm">Tiramisu</span><span class="pr">95</span><span class="on">made every morning</span></li>
+          <li><span class="nm">Lemon sorbet</span><span class="pr">75</span><span class="on">two scoops</span></li>
+        </ul>
+      </div>
+      <div class="foot" data-reveal="up"><p>Prices in kroner. Any pizza on a gluten-free base, 25 more.</p><a class="btn btn--primary" href="#table">Book a table</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
