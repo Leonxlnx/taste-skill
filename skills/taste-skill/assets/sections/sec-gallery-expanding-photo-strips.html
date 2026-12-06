@@ -9,30 +9,31 @@
 <link rel="stylesheet" href="../motion/motion.css">
 <link rel="stylesheet" href="sections.css">
 <style data-section>
-/* sec-gallery-expanding-photo-strips: the heading with one line at its right, then one row of five strips, 560px tall and 8px apart, each a link
-   holding one photograph. At rest the first strip is open (five shares of the width) and the others narrow (one
-   share each); the strip under the pointer or holding the focus opens instead, over 700ms, and shows a plate in the
+/* sec-gallery-expanding-photo-strips: the heading with one line under it, then one row of five strips, 560px tall and 8px apart, each a link
+   holding one photograph: a grid of five tracks. At rest the first strip is open (five shares of the width) and the
+   others narrow (one share each); the strip under the pointer or holding the focus opens instead, its track growing
+   over 700ms, and shows a plate in the
    page's paper colour at its lower left with its name and one line. No script. On a phone the strips are bands
    stacked in a column, the open one 300px tall and the others 72px. */
 [data-pattern="sec-gallery-expanding-photo-strips"] {
-  & .head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-4); align-items: start; margin-bottom: var(--head-gap); }
-  & .head > h2 { grid-column: 1 / span 8; }
-  & .head > :not(h2) { grid-column: 9 / -1; }
+  & .head { display: grid; gap: var(--s-4); margin-bottom: var(--head-gap); }
   & h2 { max-width: 12ch; }
-  & .head p { color: var(--muted); font-size: var(--t-lead); max-width: 28ch; }
-  & .strips { display: flex; gap: var(--s-2); height: 560px; list-style: none; margin-inline: 0; margin-bottom: 0; padding: 0; }
-  & .strips > li { flex: 1 1 0; min-width: 0; transition: flex-grow 700ms var(--m-out-ease); }
+  & .head p { color: var(--muted); font-size: var(--t-lead); max-width: 36ch; }
+  & .strips { display: grid; grid-template-columns: 5fr 1fr 1fr 1fr 1fr; gap: var(--s-2); height: 560px; list-style: none; margin-inline: 0; margin-bottom: 0; padding: 0; transition: grid-template-columns 700ms var(--m-out-ease); }
+  & .strips > li { min-width: 0; }
+  & .strips:has(> li:nth-child(2):is(:hover, :focus-within)) { grid-template-columns: 1fr 5fr 1fr 1fr 1fr; }
+  & .strips:has(> li:nth-child(3):is(:hover, :focus-within)) { grid-template-columns: 1fr 1fr 5fr 1fr 1fr; }
+  & .strips:has(> li:nth-child(4):is(:hover, :focus-within)) { grid-template-columns: 1fr 1fr 1fr 5fr 1fr; }
+  & .strips:has(> li:nth-child(5):is(:hover, :focus-within)) { grid-template-columns: 1fr 1fr 1fr 1fr 5fr; }
   & .strips a { position: relative; display: block; height: 100%; overflow: clip; border-radius: var(--r-md); }
   & .strips img { width: 100%; height: 100%; object-fit: cover; }
   & .plate { position: absolute; left: var(--s-4); bottom: var(--s-4); display: grid; gap: 2px; width: max-content; max-width: 280px; padding: var(--s-4) var(--s-5); border-radius: var(--r-sm); background: var(--p-bg); color: var(--p-ink); opacity: 0; translate: 0 8px; transition: opacity 200ms var(--m-ease), translate 400ms var(--m-out-ease); }
   & .plate span { font-size: var(--t-small); color: var(--p-muted); }
-  & .strips:not(:hover, :focus-within) > li:first-child, & .strips > li:is(:hover, :focus-within) { flex-grow: 5; }
   & .strips:not(:hover, :focus-within) > li:first-child .plate, & .strips > li:is(:hover, :focus-within) .plate { opacity: 1; translate: 0 0; transition-delay: 250ms; }
 }
 @media (max-width: 899px) { [data-pattern="sec-gallery-expanding-photo-strips"] .strips { height: 440px; } }
 @media (max-width: 639px) {
-  [data-pattern="sec-gallery-expanding-photo-strips"] .head > h2, [data-pattern="sec-gallery-expanding-photo-strips"] .head > :not(h2) { grid-column: 1 / -1; }
-  [data-pattern="sec-gallery-expanding-photo-strips"] .strips { flex-direction: column; height: auto; }
+  [data-pattern="sec-gallery-expanding-photo-strips"] .strips, [data-pattern="sec-gallery-expanding-photo-strips"] .strips:has(> li:is(:hover, :focus-within)) { grid-template-columns: minmax(0, 1fr); height: auto; }
   [data-pattern="sec-gallery-expanding-photo-strips"] .strips > li { flex: none; height: 72px; transition: height 600ms var(--m-out-ease); }
   [data-pattern="sec-gallery-expanding-photo-strips"] .strips:not(:hover, :focus-within) > li:first-child, [data-pattern="sec-gallery-expanding-photo-strips"] .strips > li:is(:hover, :focus-within) { height: 300px; }
   [data-pattern="sec-gallery-expanding-photo-strips"] .plate { left: var(--s-3); bottom: var(--s-3); padding: var(--s-3) var(--s-4); }

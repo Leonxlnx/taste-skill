@@ -12,7 +12,8 @@
 /* sec-gallery-giant-count-dense-grid: a dark band. One display word about 200px tall with the count beside it in grey, and at the right one line.
    Then twelve 16:9 thumbnails in four columns with 4px between them and no captions. While the pointer is over the
    grid every thumbnail dims to 40% except the one under it, which shows its name on a small plate in its lower left
-   corner. On a phone: two columns and the names always on, under each thumbnail. */
+   corner. Under 900px the line goes under the word; on a phone the count stands at the right end of the word's line,
+   two columns of thumbnails and the names always on, under each. */
 [data-pattern="sec-gallery-giant-count-dense-grid"] {
   & .head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-4); align-items: start; margin-bottom: var(--head-gap); }
   & .head > h2 { grid-column: 1 / span 8; }
@@ -31,9 +32,10 @@
 @media (hover: hover) { [data-pattern="sec-gallery-giant-count-dense-grid"] .thumbs:hover a:not(:hover) { opacity: .4; } }
 @media (max-width: 899px) {
   [data-pattern="sec-gallery-giant-count-dense-grid"] .thumbs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  [data-pattern="sec-gallery-giant-count-dense-grid"] .head > .title, [data-pattern="sec-gallery-giant-count-dense-grid"] .head > :not(.title) { grid-column: 1 / -1; }
 }
 @media (max-width: 639px) {
-  [data-pattern="sec-gallery-giant-count-dense-grid"] .head > h2, [data-pattern="sec-gallery-giant-count-dense-grid"] .head > :not(h2) { grid-column: 1 / -1; }
+  [data-pattern="sec-gallery-giant-count-dense-grid"] .head > .title { justify-content: space-between; }
   [data-pattern="sec-gallery-giant-count-dense-grid"] .thumbs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) 4px; }
   [data-pattern="sec-gallery-giant-count-dense-grid"] .thumbs a { aspect-ratio: auto; overflow: visible; }
   [data-pattern="sec-gallery-giant-count-dense-grid"] .thumbs img { aspect-ratio: 16 / 9; height: auto; }

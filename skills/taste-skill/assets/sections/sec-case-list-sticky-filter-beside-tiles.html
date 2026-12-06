@@ -9,14 +9,14 @@
 <link rel="stylesheet" href="../motion/motion.css">
 <link rel="stylesheet" href="sections.css">
 <style data-section>
-/* sec-case-list-sticky-filter-beside-tiles: columns 1 to 3: the heading, one line, and a filter of four kinds with their counts (radio buttons in labels,
+/* sec-case-list-sticky-filter-beside-tiles: columns 1 to 4: the heading, one line, and a filter of four kinds with their counts (radio buttons in labels,
    44px rows, the chosen one in full ink with a dot); the column is sticky under the nav while the tiles pass.
-   Columns 5 to 12: project tiles in two columns, 24px apart, each a 4:3 photograph over the project's name with its
+   Column 5 stays open; columns 6 to 12: project tiles in two columns, 24px apart, each a 4:3 photograph over the project's name with its
    kind and year at the right. Choosing a kind hides the other tiles and the rest rise in again; it needs no script
    (:has). On a phone the filter is a row of pills over one column of tiles. */
 [data-pattern="sec-case-list-sticky-filter-beside-tiles"] {
   & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
-  & .side { grid-column: 1 / span 3; position: sticky; top: calc(var(--nav) + var(--s-7)); display: grid; gap: var(--s-4); }
+  & .side { grid-column: 1 / span 4; position: sticky; top: calc(var(--nav) + var(--s-7)); display: grid; gap: var(--s-4); }
   & h2 { max-width: 8ch; }
   & .side > p { color: var(--muted); max-width: 24ch; }
   & fieldset { display: grid; margin: var(--s-5) 0 0; padding: 0; border: 0; }
@@ -29,7 +29,8 @@
   & .f:has(input:checked) { color: var(--ink); font-weight: 500; }
   & .f:has(input:checked)::before { scale: 1; margin-right: 0; }
   & .f small { margin-left: auto; font-size: var(--t-small); font-weight: 400; font-variant-numeric: tabular-nums; color: var(--muted); }
-  & .tiles { grid-column: 5 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-7) var(--s-5); list-style: none; margin-inline: 0; margin-bottom: 0; padding: 0; }
+  & .list { grid-column: 6 / -1; }
+  & .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-7) var(--s-5); list-style: none; margin-inline: 0; margin-bottom: 0; padding: 0; }
   & .work { display: grid; gap: var(--s-4); text-decoration: none; }
   & .work figure { margin: 0; aspect-ratio: 4 / 3; overflow: clip; border-radius: var(--r-md); }
   & .work img { width: 100%; height: 100%; object-fit: cover; }
@@ -46,7 +47,7 @@
 @keyframes sec-case-list-filter-in { from { opacity: 0; translate: 0 16px; } }
 @media (max-width: 899px) {
   [data-pattern="sec-case-list-sticky-filter-beside-tiles"] .cols { grid-template-columns: minmax(0, 1fr); row-gap: var(--head-gap); }
-  [data-pattern="sec-case-list-sticky-filter-beside-tiles"] .side, [data-pattern="sec-case-list-sticky-filter-beside-tiles"] .tiles { grid-column: 1; }
+  [data-pattern="sec-case-list-sticky-filter-beside-tiles"] .side, [data-pattern="sec-case-list-sticky-filter-beside-tiles"] .list { grid-column: 1; }
   [data-pattern="sec-case-list-sticky-filter-beside-tiles"] .side { position: static; }
   [data-pattern="sec-case-list-sticky-filter-beside-tiles"] h2 { max-width: none; }
   [data-pattern="sec-case-list-sticky-filter-beside-tiles"] fieldset { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-4); }
@@ -73,7 +74,8 @@
         <label class="f"><input type="radio" name="sec-case-list-kind">Hotels<small>2</small></label>
       </fieldset>
     </div>
-    <ul class="tiles" data-reveal="stagger">
+    <div class="list">
+      <ul class="tiles" data-reveal="stagger">
       <li data-kind="home"><a class="work m-zoom" href="#lindqvist"><figure><img src="../photos/img/m62125506-1200.webp" alt="A bright living room with a blue sofa, a herringbone floor and tall windows" loading="lazy"></figure><div class="cap"><h3>Lindqvist house</h3><span>Home, 2026</span></div></a></li>
       <li data-kind="office"><a class="work m-zoom" href="#quay"><figure><img src="../photos/img/m61682773-1200.webp" alt="A white meeting room with dark chairs and a herringbone floor" loading="lazy"></figure><div class="cap"><h3>Quay 9 offices</h3><span>Office, 2026</span></div></a></li>
       <li data-kind="hotel"><a class="work m-zoom" href="#skar"><figure><img src="../photos/img/m62126290-1200.webp" alt="A timber-lined living room with low sofas facing a wall of windows" loading="lazy"></figure><div class="cap"><h3>Skar lodge</h3><span>Hotel, 2025</span></div></a></li>
@@ -83,6 +85,7 @@
       <li data-kind="hotel"><a class="work m-zoom" href="#pass"><figure><img src="../photos/img/m61638395-1200.webp" alt="A lodge dining room with tall windows facing snowy mountains" loading="lazy"></figure><div class="cap"><h3>Pass hotel</h3><span>Hotel, 2024</span></div></a></li>
       <li data-kind="home"><a class="work m-zoom" href="#vasquez"><figure><img src="../photos/img/m61853899-1200.webp" alt="A loft living room with a grey sofa against an old brick wall" loading="lazy"></figure><div class="cap"><h3>Vasquez flat</h3><span>Home, 2024</span></div></a></li>
     </ul>
+    </div>
   </div></div>
 </section>
 </main>
