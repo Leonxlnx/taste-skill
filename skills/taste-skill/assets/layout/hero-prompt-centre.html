@@ -1,0 +1,115 @@
+<!doctype html>
+<!-- layout v4 demo: hero-prompt-centre (heroes-b.json "prompt-centre"). type: software (AI). fonts: familjen. ground: an inset SVG gradient panel on a dark page (tech only). -->
+<html lang="en" data-type="software" data-radius="round" data-buttons="pill">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="site-kind" content="software">
+<title>Plotline: ask your database a question, get the chart</title>
+<meta name="description" content="Plotline writes the SQL, runs it on a read-only copy of your database and draws the chart. Free for one database.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../ui/cards.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="layout.css">
+<link rel="stylesheet" href="heroes-b.css">
+<style>
+:root {
+  --p-bg: #0a0d14; --p-surface: #131824; --p-ink: #e9edf3; --p-muted: #acacac;
+  --p-accent: #5ab9fc; --p-accent-ink: #000000; --p-action: #5ab9fc; --p-action-ink: #000000;
+  --p-inv-bg: #e9edf3; --p-inv-surface: #d7dbe1; --p-inv-ink: #0a0d14; --p-inv-muted: #3d3d3d;
+  --p-inv-accent: #0a0d14; --p-inv-accent-ink: #ffffff; --p-inv-action: #0a0d14; --p-inv-action-ink: #ffffff;
+  --font-display: "Familjen Grotesk", system-ui, sans-serif; --font-text: "Familjen Grotesk", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400; --display-tracking: -0.02em; --display-tracking-xl: -0.02em;
+}
+.answers { display: grid; gap: var(--card-gap); }
+.answer { display: grid; gap: var(--s-4); align-content: start; padding: var(--s-5); border-radius: var(--r-lg); background: var(--surface); }
+.answer h3 { font-size: var(--t-card); font-weight: 500; }
+.answer p { font-size: var(--t-small); color: var(--muted); }
+.answer svg { display: block; width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Plotline</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#answers">Examples</a></div>
+      <div class="nav__item"><a class="nav__link" href="#answers">Databases</a></div>
+      <div class="nav__item"><a class="nav__link" href="#answers">Security</a></div>
+      <div class="nav__item"><a class="nav__link" href="#answers">Pricing</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="#answers">Sign in</a>
+      <a class="btn btn--primary" href="#answers">Connect a database</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--prompt-centre" data-enter="rise" aria-labelledby="hero-h">
+    <svg class="hb-ground" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 100 100"><defs><linearGradient id="hb-ground-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color: var(--p-surface)"/><stop offset=".62" style="stop-color: #121a2b"/><stop offset="1" style="stop-color: #1d3550"/></linearGradient></defs><rect width="100" height="100" fill="url(#hb-ground-g)"/></svg>
+    <div class="wrap"><div class="hero-text hero__in">
+      <div class="hb-prompt" data-enter-copy>
+      <h1 id="hero-h">Ask your database anything</h1>
+      <p class="hero__lead">Plotline writes the SQL, runs it on a read-only copy and draws the chart.</p>
+      <form class="hb-ask" action="#answers" role="search" aria-label="Ask your data">
+        <div class="hb-ask__field">
+          <label class="sr-only" for="hb-q">Your question</label>
+          <textarea id="hb-q" name="q" rows="2" placeholder="Which plans lost the most customers in March?" data-hb-type="Which plans lost the most customers in March?|Revenue by region for the last twelve weeks|Our ten largest accounts by seats, with their owners"></textarea>
+          <span class="hb-ask__src"><svg viewBox="0 0 16 16" aria-hidden="true"><ellipse cx="8" cy="3.5" rx="5.5" ry="2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2.5 3.5v9c0 1.1 2.5 2 5.5 2s5.5-.9 5.5-2v-9M2.5 8c0 1.1 2.5 2 5.5 2s5.5-.9 5.5-2" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>sales_prod, read-only</span>
+          <button class="hb-ask__go" type="submit" aria-label="Ask"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 14.5v-11M4.5 8 9 3.5 13.5 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <ul class="hb-chips" aria-label="Examples">
+          <li><button type="button" data-hb-fill="#hb-q">Churn by plan</button></li>
+          <li><button type="button" data-hb-fill="#hb-q">Weekly sign-ups</button></li>
+          <li><button type="button" data-hb-fill="#hb-q">Revenue by region</button></li>
+          <li><button type="button" data-hb-fill="#hb-q">Slowest queries today</button></li>
+        </ul>
+      </form>
+      </div>
+      <div class="hb-strip" role="list" aria-label="Answers it gave today">
+        <figure role="listitem"><figcaption>Trial to paid, by week</figcaption><svg viewBox="0 0 280 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 92 L35 84 L70 88 L105 70 L140 74 L175 52 L210 58 L245 38 L280 30" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/></svg></figure>
+        <figure role="listitem"><figcaption>Orders by country</figcaption><svg viewBox="0 0 280 110" preserveAspectRatio="none" aria-hidden="true"><g fill="var(--accent)"><rect x="0" y="20" width="44" height="90" rx="4"/><rect x="58" y="44" width="44" height="66" rx="4" opacity=".75"/><rect x="116" y="60" width="44" height="50" rx="4" opacity=".6"/><rect x="174" y="76" width="44" height="34" rx="4" opacity=".45"/><rect x="232" y="88" width="44" height="22" rx="4" opacity=".35"/></g></svg></figure>
+        <figure role="listitem"><figcaption>Seats per account</figcaption><svg viewBox="0 0 280 110" preserveAspectRatio="none" aria-hidden="true"><g fill="var(--accent)"><rect x="0" y="6" width="250" height="16" rx="4"/><rect x="0" y="34" width="190" height="16" rx="4" opacity=".75"/><rect x="0" y="62" width="150" height="16" rx="4" opacity=".6"/><rect x="0" y="90" width="96" height="16" rx="4" opacity=".45"/></g></svg></figure>
+        <figure role="listitem"><figcaption>Refunds against orders</figcaption><svg viewBox="0 0 280 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 L35 56 L70 64 L105 50 L140 58 L175 46 L210 52 L245 40 L280 44" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/><path d="M0 96 L35 94 L70 97 L105 92 L140 95 L175 90 L210 93 L245 91 L280 92" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="2" stroke-linejoin="round"/></svg></figure>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="answers" aria-labelledby="answers-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="answers-h">Questions teams asked this week. <span class="muted">Each answer keeps its SQL.</span></h2></div>
+      <div class="grid answers">
+        <article class="answer span-4"><h3>Churn by plan, Q1</h3>
+          <svg viewBox="0 0 320 150" role="img" aria-label="Bar chart: churn by plan, highest on the monthly starter plan"><g fill="var(--accent)"><rect x="10" y="30" width="56" height="110" rx="4"/><rect x="86" y="72" width="56" height="68" rx="4" opacity=".7"/><rect x="162" y="96" width="56" height="44" rx="4" opacity=".55"/><rect x="238" y="118" width="56" height="22" rx="4" opacity=".4"/></g></svg>
+          <p>Starter monthly lost 6.1%; the yearly plans under 1%.</p></article>
+        <article class="answer span-4"><h3>Weekly sign-ups</h3>
+          <svg viewBox="0 0 320 150" role="img" aria-label="Line chart: weekly sign-ups rising over twelve weeks"><path d="M10 120 L37 112 L64 116 L91 98 L118 102 L145 84 L172 88 L199 70 L226 62 L253 66 L280 44 L310 30" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M10 140 H310" stroke="currentColor" stroke-opacity=".2"/></svg>
+          <p>1,284 last week, up 18% on the same week in January.</p></article>
+        <article class="answer span-4"><h3>Revenue by region</h3>
+          <svg viewBox="0 0 320 150" role="img" aria-label="Horizontal bars: revenue by region, Europe first"><g fill="var(--accent)"><rect x="10" y="14" width="290" height="22" rx="4"/><rect x="10" y="50" width="214" height="22" rx="4" opacity=".7"/><rect x="10" y="86" width="132" height="22" rx="4" opacity=".55"/><rect x="10" y="122" width="70" height="22" rx="4" opacity=".4"/></g></svg>
+          <p>Europe 41%, North America 30%, Asia 19%, the rest 10%.</p></article>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer" aria-label="Footer"><div class="wrap">
+  <div class="closing__links">
+    <div class="grid">
+      <div class="span-6 stack-5"><a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Plotline</a></div>
+      <div class="span-3 start-7 footer__col"><h4>Product</h4><ul><li><a href="#answers">Examples</a></li><li><a href="#answers">Databases</a></li><li><a href="#answers">Pricing</a></li></ul></div>
+      <div class="span-3 footer__col"><h4>Trust</h4><ul><li><a href="#answers">Security</a></li><li><a href="#answers">Data handling</a></li></ul></div>
+    </div>
+    <div class="footer__legal"><span>&copy; 2026 Plotline Labs</span></div>
+  </div>
+</div></footer>
+<script type="module" src="../system.js"></script>
+<script type="module" src="../motion/motion.js"></script>
+<script type="module" src="layout.js"></script>
+<script type="module" src="heroes-b.js"></script>
+</body>
+</html>

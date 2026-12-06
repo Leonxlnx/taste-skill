@@ -3,6 +3,9 @@
   system.js. Each part starts from the finished hero in the markup: with no script, under reduced motion or in
   a screenshot browser it stays as written. Ease-out curves, 600-1200ms, nothing bounces.
     [data-hb-turn="<before>"]   object-then-words: the icon's number turns once from <before> to its own value
+    [data-hb-type="a|b|c"]      prompt-centre: the field's placeholder types each example (55ms a letter), holds 2.2s,
+                                clears and types the next; it stops for good once the visitor focuses or types.
+                                [data-hb-fill] buttons put their words in the field named by the attribute
 */
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const shot = () => /HeadlessChrome/.test(navigator.userAgent) || new URLSearchParams(location.search).has('shot');
@@ -20,8 +23,42 @@ function turn(el) {
   now.animate([{ transform: 'translateY(70%)', opacity: 0 }, { transform: 'translateY(0)', opacity: 1 }], o);
 }
 
+function type(field) {
+  const list = field.dataset.hbType.split('|').map(s => s.trim()).filter(Boolean);
+  if (!list.length) return;
+  let i = 0, n = 0, dir = 1, timer = 0, stopped = false;
+  const stop = () => { stopped = true; clearTimeout(timer); };
+  field.addEventListener('focus', stop, { once: true });
+  field.addEventListener('input', stop, { once: true });
+  const step = () => {
+    if (stopped) return;
+    const text = list[i];
+    n += dir;
+    field.placeholder = text.slice(0, n);
+    if (dir > 0 && n >= text.length) { dir = -1; timer = setTimeout(step, 2200); return; }
+    if (dir < 0 && n <= 0) { dir = 1; i = (i + 1) % list.length; timer = setTimeout(step, 400); return; }
+    timer = setTimeout(step, dir > 0 ? 55 : 18);
+  };
+  n = list[0].length; dir = -1; field.placeholder = list[0];
+  timer = setTimeout(step, 2600);
+}
+
+function fill() {
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-hb-fill]');
+    if (!b) return;
+    const field = document.querySelector(b.dataset.hbFill);
+    if (!field) return;
+    field.value = b.textContent.trim();
+    field.dispatchEvent(new Event('input'));
+    field.focus();
+  });
+}
+
 function init() {
+  fill();
   if (reduced() || shot()) return;
   document.querySelectorAll('[data-hb-turn]').forEach(turn);
+  document.querySelectorAll('[data-hb-type]').forEach(type);
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

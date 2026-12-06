@@ -9,6 +9,7 @@
   --hb-h1-statement: calc(var(--ly-scale) * clamp(44px, 6.476vw + 18.74px, 112px));   /* 112 / 44: centred-statement */
   --hb-h1-halves: calc(var(--ly-scale) * 96px);                                         /* 96, capped by its half: split-halves */
   --hb-h1-object: calc(var(--ly-scale) * clamp(40px, 3.048vw + 28.11px, 72px));        /* 72 / 40: object-then-words */
+  --hb-h1-prompt: calc(var(--ly-scale) * clamp(38px, 2.857vw + 26.86px, 68px));        /* 68 / 38: prompt-centre */
 }
 
 /* The quiet-page rule in layout.css (:root:not([data-temper=lively|loud]) .hero h1) sets every hero headline to
@@ -114,4 +115,56 @@ main > .hero--object-then-words { height: clamp(calc(var(--vh100, 100svh) * .72 
   .hb-icon__num > span { font-size: 90px; }
   .hero--object-then-words .btn-row { flex-direction: column; align-self: stretch; }
   .hero--object-then-words .btn-row .btn { width: 100%; }
+}
+
+/* ------------------------------------------------------------ prompt-centre
+   The product's own input is the action: a centred h1 (68px, one or two lines), one line, then the field itself
+   (760px wide, a send button at its right end, the data source it reads at its left) and four example chips under
+   it, on a ground panel inset 8px from the screen's edges (an SVG layer, radius 24). The placeholder types the
+   examples one after another (heroes-b.js data-hb-type, about 55ms a letter); a chip fills the field. */
+main > .hero--prompt-centre { height: clamp(calc(var(--vh100, 100svh) * .72 + 2px), calc(56vw + 360px), var(--vh100, 100svh)); min-height: 640px; padding: var(--nav) 0 var(--near); }
+.hb-ground { position: absolute; z-index: -1; inset: var(--nav) var(--near) var(--near); width: calc(100% - 2 * var(--near)); height: calc(100% - var(--nav) - var(--near));
+  border-radius: 24px; display: block; }
+.hero--prompt-centre > .wrap { height: 100%; }
+.hero--prompt-centre .hero__in { height: 100%; }
+.hb-prompt { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding-bottom: var(--s-6); }
+/* the answers it gave, cut by the panel's foot: four tiles of one family, no words to read beyond a title */
+.hb-strip { flex: none; height: 128px; overflow: hidden; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); margin: 0; }
+.hb-strip > figure { margin: 0; height: 168px; padding: 14px 16px; border-radius: 16px 16px 0 0; background: color-mix(in oklab, var(--surface) 80%, var(--ink) 6%);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 9%, transparent); display: grid; grid-template-rows: auto 1fr; gap: 10px; }
+.hb-strip figcaption { font-size: var(--t-small); color: var(--muted); }
+.hb-strip svg { width: 100%; height: 100%; display: block; }
+:root .hero.hero--prompt-centre h1 { font-size: var(--hb-h1-prompt); line-height: 1.04; width: auto; max-width: 14em; margin-inline: auto; letter-spacing: -0.03em; }
+.hero--prompt-centre .hero__lead { margin: var(--s-4) auto 0; max-width: 40em; }
+.hb-ask { width: min(100%, 760px); margin-top: var(--s-7); display: grid; gap: var(--s-4); text-align: left; }
+.hb-ask__field { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; gap: var(--s-3) var(--s-3); padding: 18px 18px 14px 22px;
+  border-radius: 20px; background: color-mix(in oklab, var(--surface) 86%, var(--ink)); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 14%, transparent);
+  transition: box-shadow var(--dur) var(--ease); }
+.hb-ask__field:focus-within { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 70%, transparent); }
+.hb-ask__field textarea { grid-column: 1 / -1; min-height: 56px; resize: none; border: 0; outline: 0; padding: 0; background: none; color: var(--ink);
+  font: 400 19px/1.45 var(--font-text); }
+.hb-ask__field textarea::placeholder { color: color-mix(in oklab, var(--ink) 55%, transparent); }
+.hb-ask__src { align-self: center; display: inline-flex; align-items: center; gap: var(--s-2); font-size: var(--t-small); color: var(--muted); }
+.hb-ask__src svg { width: 16px; height: 16px; }
+.hb-ask__go { width: 40px; height: 40px; border-radius: 50%; border: 0; display: grid; place-items: center; background: var(--action); color: var(--action-ink); cursor: pointer;
+  transition: background-color var(--dur) var(--ease); }
+.hb-ask__go:hover { background: color-mix(in oklab, var(--action) 84%, var(--bg)); }
+.hb-ask__go svg { width: 18px; height: 18px; transition: translate var(--dur) var(--ease); }
+.hb-ask__go:hover svg { translate: 0 -2px; }
+.hb-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
+.hb-chips button { height: 34px; padding: 0 14px; border-radius: 999px; border: 0; background: color-mix(in oklab, var(--ink) 8%, transparent); color: var(--ink);
+  font: 500 var(--t-small)/1 var(--font-text); cursor: pointer; transition: background-color var(--dur) var(--ease); }
+.hb-chips button:hover { background: color-mix(in oklab, var(--ink) 15%, transparent); }
+@media (max-width: 1023px) { .hb-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); } .hb-strip > figure:nth-child(4) { display: none; } }
+@media (max-width: 639px) {
+  main > .hero--prompt-centre { height: auto; min-height: var(--vh100, 100svh); }
+  .hb-ground { border-radius: 18px; }
+  .hero--prompt-centre .hero__in { min-height: calc(var(--vh100, 100svh) - var(--nav) - var(--near)); }
+  .hb-prompt { padding: var(--s-7) 0 var(--s-5); }
+  .hb-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); height: 96px; }
+  .hb-strip > figure:nth-child(n+3) { display: none; }
+  .hb-ask { margin-top: var(--s-6); }
+  .hb-ask__field { padding: 16px 14px 12px 16px; border-radius: 16px; }
+  .hb-ask__field textarea { font-size: 17px; min-height: 76px; }
+  .hb-chips li:nth-child(n+4) { display: none; }
 }
