@@ -298,7 +298,7 @@ export function rulesLib() {
 // running animations)
 export const LOAD_WATCH = `(() => {
   if (window.__rmLoad) return;
-  const W = window.__rmLoad = { changed: new Set(), t0: 0, done: false, frames: 0, hero: null };
+  const W = window.__rmLoad = { changed: new Set(), t0: 0, first: 0, done: false, frames: 0, hero: null };
   const key = (e) => { const c = getComputedStyle(e); return c.opacity + '|' + c.transform + '|' + c.translate + '|' + c.scale + '|' + c.rotate + '|' + c.clipPath; };
   let els = null, last = null;
   const ready = () => document.readyState !== 'loading' && [...document.querySelectorAll('link[rel~="stylesheet"]')].every((l) => l.sheet || l.disabled || l.media === 'print');
@@ -313,15 +313,19 @@ export const LOAD_WATCH = `(() => {
     if (!els) { if (ready()) { els = pick(); if (els) { last = els.map(key); W.t0 = performance.now(); } } }
     else {
       W.frames++;
-      els.forEach((e, i) => { const k = key(e); if (k !== last[i]) { W.changed.add(e); last[i] = k; } });
+      els.forEach((e, i) => { const k = key(e); if (k !== last[i]) { W.changed.add(e); last[i] = k; if (!W.first) W.first = performance.now(); } });
       for (const a of document.getAnimations()) {
         const tg = a.effect && a.effect.target; if (!(tg instanceof Element) || !els.includes(tg)) continue;
         const tm = a.effect.getComputedTiming(); if (tm.iterations === Infinity) continue;
         const kf = a.effect.getKeyframes ? a.effect.getKeyframes() : [];
-        if (a.transitionProperty ? /opacity|transform|translate|scale|rotate|clip/.test(a.transitionProperty) : kf.some((f) => f.opacity != null || f.transform != null || f.translate != null || f.scale != null || f.clipPath != null)) W.changed.add(tg);
+        if (a.transitionProperty ? /opacity|transform|translate|scale|rotate|clip/.test(a.transitionProperty) : kf.some((f) => f.opacity != null || f.transform != null || f.translate != null || f.scale != null || f.clipPath != null)) { W.changed.add(tg); if (!W.first) W.first = performance.now(); }
       }
     }
-    if (!els || performance.now() - W.t0 < 1600) (document.hidden ? setTimeout : requestAnimationFrame)(tick, 16); else W.done = true;
+    // the 1.6 s run from the first part that moves, not from the stylesheets: on a busy machine the page's script
+    // starts its entrance late, and a window that closed before it counted nothing (a pass and a fail on one file).
+    // A page where nothing moves is given 4 s.
+    const now = performance.now();
+    if (!els || (W.first ? now - W.first < 1600 : now - W.t0 < 4000)) (document.hidden ? setTimeout : requestAnimationFrame)(tick, 16); else W.done = true;
   };
   setTimeout(tick, 0);
   window.__rmHero = () => {
@@ -398,7 +402,9 @@ export function motionLib() {
     loopsNow();
     return track.map(({ e }) => { const c = getComputedStyle(e); const r = e.getBoundingClientRect(); return { k: key(c), top: r.top, left: r.left, h: r.height, w: r.width, fixed: c.position === 'fixed' }; });
   }
-  const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+  // a wait that also sees two frames drawn: a scroll timeline and a sticky part take their place on a frame, and a
+  // timer alone can fire before one on a busy machine
+  const pause = (ms) => new Promise((r) => { const t = setTimeout(() => r(), ms + 400); requestAnimationFrame(() => requestAnimationFrame(() => { clearTimeout(t); setTimeout(r, ms); })); });
   // one scroll step: read at once and again after the wait, so a reveal that runs in between is caught
   async function walk(stepPx, wait) {
     document.documentElement.style.scrollBehavior = 'auto';
@@ -625,12 +631,12 @@ export const rulesMod = {
 
 export const motionRuleMod = {
   id: 'motion', phase: 'pass', quick: true,
-  checks: [{ id: 'motion-missing', sev: 'FAIL', what: 'no hero entrance of 3 parts in 1.5 s, reveals in under 80% of the content sections, fewer than two scroll-driven moments with a range a visitor sees (about 80px or .15 of scale), a button or card with no hover transition, or content left hidden under reduced motion' },
+  checks: [{ id: 'motion-missing', sev: 'FAIL', what: 'no hero entrance of 3 parts in 1.5 s, reveals in under 80% of the content sections, no scroll-driven moment with a range a visitor sees (about 80px or .15 of scale), a button or card with no hover transition, or content left hidden under reduced motion' },
     { id: 'motion-big', sev: 'FAIL', what: 'no big moment: no stage held on screen for a screen of scroll or more while at least 40% of the viewport changes inside it, measured on the pixels with motion on at a desktop width' }],
   fixes: { 'motion-big': 'build the big moment the plan dealt, as dealt: a held or scrubbed stage that changes at least half the screen over 1.5 to 3 screens of scroll (references/motion.md, The peak)', 'motion-missing': 'build the motion the contract asks for (references/motion.md; the sections in assets/sections/ carry it): a staggered hero entrance, a reveal in every content section, two scroll-driven moments, hover transitions, and a reduced-motion rule that shows everything' },
   summary: [
     '  motion     motion-missing (measured with motion allowed: 3 hero parts moving in the first 1.5 s, a reveal in 80% of',
-    '             the content sections, two scroll-driven moments (a transform that follows the scroll there and back, or a held',
+    '             the content sections, one scroll-driven moment at a visible range (a transform that follows the scroll there and back, or a held',
     '             stage whose content changes), a hover transition on every button and card, everything visible under reduced motion),',
     '             motion-big (one stage held for a screen of scroll or more while 40% of the viewport changes inside it), each FAIL',
   ].join('\n'),
@@ -649,7 +655,7 @@ export const motionRuleMod = {
       await tab.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] }).catch(() => {});
       await tab.send('Page.addScriptToEvaluateOnNewDocument', { source: LOAD_WATCH });
       await tab.goto(ctx.url);
-      await tab.eval('new Promise((r) => { const t0 = performance.now(); const k = () => (window.__rmLoad && window.__rmLoad.done) || performance.now() - t0 > 6000 ? r(1) : setTimeout(k, 100); k(); })', 15000).catch(() => {});
+      await tab.eval('new Promise((r) => { const t0 = performance.now(); const k = () => (window.__rmLoad && window.__rmLoad.done) || performance.now() - t0 > 9000 ? r(1) : setTimeout(k, 100); k(); })', 20000).catch(() => {});
       const H = await ctx.safe('motion load', () => tab.eval('window.__rmHero ? window.__rmHero() : null'));
       if (H && H.n < 3) miss('the hero entrance', `the hero moves ${H.n === 0 ? 'nothing' : plural(H.n, 'part') + ` (${H.parts.join(', ')})`} in its first 1.5 s (3 parts at least)`, 'stagger the hero in: the headline by line, then the lead, the action and the picture, 600-900ms each, 60-90ms apart');
       await ctx.waitReady(tab);
@@ -664,7 +670,8 @@ export const motionRuleMod = {
         // a scroll timeline whose part covers such a range), or a held stage whose content changes
         const moments = new Set([...[...rows, ...(A.hero ? [A.hero] : [])].filter((r) => r.linked.length || r.held.length).map((r) => r.sel), ...A.timelines.filter((t) => t.seen).map((t) => t.s)]);
         const faint = [...new Set([...rows.filter((r) => !moments.has(r.sel) && r.faint.length).map((r) => `${r.faint[0]} in ${r.sel}`), ...A.timelines.filter((t) => !t.seen && !moments.has(t.s)).map((t) => `${t.el} in ${t.s}`)])];
-        if (moments.size < 2) miss('the scroll moments', `${moments.size === 0 ? 'no scroll-driven moment' : `one scroll-driven moment (${[...moments][0]})`} with a range a visitor sees: two at least (a part that follows the scroll by about 80px or .15 of scale, or a held stage whose content changes)${faint.length ? `; too small to count: ${faint.slice(0, 3).join(', ')}` : ''}`, 'add moments that suit the content at the kit range: a pin with steps, a scrub, a horizontal pan, a sticky stack, a 96px parallax, a media scale from .76 or less, a colour wipe; a picture that scales from .93 does not count');
+        // one at least (2.5.4, 93 studied sites: 28 have a second scroll moment; one done fully is the rule, motion-big asks for it)
+        if (moments.size < 1) miss('the scroll moments', `no scroll-driven moment with a range a visitor sees: one at least (a part that follows the scroll by about 80px or .15 of scale, or a held stage whose content changes)${faint.length ? `; too small to count: ${faint.slice(0, 3).join(', ')}` : ''}`, 'build the big moment the plan dealt, or a move that suits the content at the kit range: a pin with steps, a scrub, a horizontal pan, a sticky stack, a 96px parallax, a media scale from .76 or less, a colour wipe; a picture that scales from .93 does not count');
         // motion-big: the one big moment, on the pixels (lib/motion-stage.mjs): a stage held for a screen of scroll or
         // more while at least 40% of the viewport changes inside it. Read on a desktop width of a whole page (a hero and
         // three sections or more); a page that asks for no motion (data-motion="off") is not read.

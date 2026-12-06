@@ -153,9 +153,10 @@ document.querySelector('.panel')?.classList.add('on');
   assert.deepEqual(of(off, 'motion-big'), [], 'a page that asks for no motion is not read: ' + show(off));
   ok('motion-big: reveals and a parallax FAIL, a held stage with one changing dot FAILs with its share, a small sticky picture FAILs, a full held stage passes, data-motion="off" is not read');
   // motion-missing: a move too small to see is no scroll moment (the parallax of 120px and the held stage are two)
-  assert.ok(!of(full, 'motion-missing').some((x) => /scroll-driven moment/.test(x.msg)), 'a 120px parallax and a held stage are two moments: ' + show(full));
-  const faint = await gate('faint', page({ stage: 'full', faint: true }));
-  assert.ok(of(faint, 'motion-missing').some((x) => /one scroll-driven moment .* with a range a visitor sees/.test(x.msg) && /too small to count: /.test(x.msg)), 'a 16px parallax still counts: ' + show(faint));
+  assert.ok(!of(full, 'motion-missing').some((x) => /scroll-driven moment/.test(x.msg)), 'a 120px parallax and a held stage: ' + show(full));
+  assert.ok(!of(floor, 'motion-missing').some((x) => /scroll-driven moment/.test(x.msg)), 'a 120px parallax alone is one moment, and one is enough: ' + show(floor));
+  const faint = await gate('faint', page({ faint: true }));
+  assert.ok(of(faint, 'motion-missing').some((x) => /no scroll-driven moment with a range a visitor sees: one at least/.test(x.msg) && /too small to count: /.test(x.msg)), 'a 16px parallax still counts: ' + show(faint));
   ok('motion-missing: a 16px drift on a scroll timeline is told as too small to count; 120px counts');
 }
 

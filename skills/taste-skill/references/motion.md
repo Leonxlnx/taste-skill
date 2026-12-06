@@ -1,15 +1,15 @@
 # Motion
 
-Every page moves, quiet pages too, and every page has one big moment. Of 181 company sites in the library, 98 reveal headings by line, and most carry six to eight motion moves: 73 pin a sequence, 55 run a marquee, 47 scrub with the scroll, 43 use parallax. The motion is calm and finished: it shows how the page is built, then gets out of the way.
+Every page moves, quiet pages too, and every page has one big moment. Of 93 professional sites studied in December, 52 have a big animation (studios, apps and AI products nearly all; a coffee shop or a food shop seldom), and only 28 have a second scroll moment beyond the header, a marquee or a loop: good sites do one moment fully. Their reveals are small: 800ms, 14px of travel and 78ms apart at the median, and 36 reveal by fades alone. 46 animate text: line masks 14, rotating words 12, counters 10, marquee text 10, letters 8, typed text 6, words lit by the scroll 4. The motion is calm and finished: it shows how the page is built, then one moment is worth remembering.
 
 ## The floor: every section
 
 - **Hero entrance.** A stagger: the headline by line, then the lead, the actions and the picture. Write `data-enter="stagger"` on the `.hero`.
 - **A reveal in every content section.** Heading lines rise from a mask, the content staggers, pictures reveal by clip or scale.
-- **At least two scroll-driven moves** that suit the content, each at a range a visitor sees (about 80px of travel or .15 of scale; a picture that scales from .93 does not count): a pin with steps, a pinned picture sequence, a horizontal pan, a sticky stack, parallax, a grow, a display line scrub, a split headline gap, a colour wipe or a counter. Shader and WebGL stay on tech and gaming pages.
 - **Hover** on buttons, cards, links and pictures.
+- **Further scroll moves are optional.** The plan offers two or three for its rows; build one where it suits the content, at a range a visitor sees (about 80px of travel or .15 of scale; a picture that scales from .93 does not count): a pinned picture sequence, a horizontal pan, a sticky stack, parallax, a grow, a display line scrub, a split headline gap, a colour wipe or a counter. The big moment comes first and is done fully. Shader and WebGL stay on tech and gaming pages.
 
-Reveal timing: 600 to 900ms on `cubic-bezier(.16,1,.3,1)` (`--m-out-ease`) or `(.22,1,.36,1)` (`--m-soft-ease`), stagger 60 to 90ms, travel 16 to 32px. Never a bounce. Transform, clip and opacity only. This timing is for reveals. A dealt move keeps the range of its attribute, and the big moment its own.
+Reveal timing (the studied sites' median: 800ms, 14px, 78ms apart; the hero entrance 950ms, the middle half 525 to 1950ms): the hero entrance as a whole may run to about 1.2s; a reveal takes 600 to 900ms on `cubic-bezier(.16,1,.3,1)` (`--m-out-ease`) or `(.22,1,.36,1)` (`--m-soft-ease`), stagger 60 to 90ms, travel 16 to 32px. Never a bounce. Transform, clip and opacity only. This timing is for reveals. A dealt move keeps the range of its attribute, and the big moment its own.
 
 ## The peak: one big moment a page
 

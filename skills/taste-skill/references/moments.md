@@ -1,6 +1,6 @@
 # Moments
 
-A moment is a smaller set piece than a scene. Every page already has its floor (two scroll-driven moves from the library, house rule 5) and its one big moment (a scene or a kit section that holds its stage: `motion.md`, The peak). A lively or loud page, or `--motion ask` when the brief asks for more, takes one moment besides, in another third of the page than the big moment.
+A moment is a smaller set piece than a scene. Every page already has its floor (entrance, reveals, hover: house rule 5) and its one big moment (a scene or a kit section that holds its stage: `motion.md`, The peak). A lively or loud page, or `--motion ask` when the brief asks for more, takes one moment besides, in another third of the page than the big moment.
 
 ```sh
 node <skill>/scripts/moments.mjs pick --page service --motion ask --sections 7 --carry photos,steps --history .taste-skill/history.json

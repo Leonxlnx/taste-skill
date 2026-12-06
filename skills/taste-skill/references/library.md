@@ -16,7 +16,7 @@ Three files in `library/`:
 - 2 hero blueprints of the forms the page's material allows, as alternatives to the dealt hero.
 
 Only the curated patterns are dealt (`deal: true`, 131 sections and 21 heroes): each is seen on two sites or more, one of them a company site, and is no loader, gate, never-scrolling or art piece; a WebGL one only on tech and gaming pages. Each carries a `form` and a `recipe`: its structure and proportions in the kit's tokens (headings two lines at most at kit sizes, the page palette and type, no labels above headings). The PLAN prints the recipe; `library.mjs show` keeps the raw blueprint.
-- 3 to 4 motion moves: always a text split reveal for headings, and at least two scroll-driven moves that suit the dealt sections (a pin for steps or a product tour, a pan for a gallery, a marquee for logos, a counter for figures). No WebGL or cursor move off tech and gaming pages.
+- 3 to 4 motion moves: always a text split reveal for headings, and two or three scroll-driven moves offered for the dealt sections, optional beside the big moment (a pin for steps or a product tour, a pan for a gallery, a marquee for logos, a counter for figures). No WebGL or cursor move off tech and gaming pages.
 
 Build each dealt section with `data-pattern="<id>"` on its `<section>`. When the content wants another pattern, swap it for another library id and write one line in `.taste-skill/copy.md`:
 

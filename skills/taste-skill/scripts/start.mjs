@@ -1026,7 +1026,9 @@ if (cmd === 'deal') {
   const variant = keep ? keep.heroVariant || null : dealtHero.variant;
   const peek = keep ? !!keep.heroPeek : dealtHero.peek;
   const ownFormClose = opt('last-section') === 'form';
-  const reserveClose = ownFormClose || layout.close === 'close-form';
+  // a section plan maps its last row to the close (its subject, its recipe): the big moment is then never a closing
+  // scene, which would take that close's place (every page is dealt a scene now, so this met every mapped page)
+  const reserveClose = ownFormClose || layout.close === 'close-form' || rows.length > 0;
   const common = ['--page', page, '--history', histFile, '--seed', seed, ...(tone ? ['--tone', tone] : []),
     ...(opt('no-record') ? ['--no-record'] : [])];
   const motion = keep ? keptMotion(keep) : run(path.join(here, 'moments.mjs'), ['pick', ...common, '--temper', temper, ...(opt('motion') === 'ask' ? ['--motion','ask'] : []), '--scene', 'deal', '--has', has,
@@ -1274,7 +1276,7 @@ if (cmd === 'deal') {
   if (order) line('order', 'put the configurator or order pad within the first three sections; give supplied delivery and return terms at the close' + (close === 'close-split' ? ' as its facts' : close ? ' in its .terms line' : ''));
   const entranceDetail = entrance.markup.replace(/^data-enter(?:="[\w-]+")?\s*/, '').replace(/^\((.*)\)$/, '$1');
   // a dealt quiet fade or rise is built as the contract's stagger (SKILL.md rule 5, references/motion.md); the gate accepts it
-  if (['fade','rise'].includes(entrance.id)) line('entrance', 'data-enter="stagger" on the hero: the headline rises by line, then the lead, the actions and the picture ([data-enter-media]); 600 to 900ms, 60 to 90ms apart, 16 to 32px, never a bounce (references/motion.md)');
+  if (['fade','rise'].includes(entrance.id)) line('entrance', 'data-enter="stagger" on the hero: the headline rises by line, then the lead, the actions and the picture ([data-enter-media]); 600 to 900ms a part, 60 to 90ms apart, 16 to 32px, about 1.2s in all at most, never a bounce (references/motion.md)');
   else line('entrance', 'data-enter="' + entrance.id + '" on the hero' + (entranceDetail && entrance.id !== 'rise' ? ' ' + entranceDetail : '') + '. ' + entrance.sees + ' (references/motion.md, Build the plan)');
   line('headline', headline + (split && headline === 'across' ? ': add data-headline="across" to stack the picture below the full-width copy.' : form === 'bleed' && headline === 'split' ? ': add data-headline="split" for a seven-column panel.' : split && headline === 'split' ? ': keep seven copy columns and five picture columns. Omit data-work-window from the side-by-side template.' : ''));
   line('action', actionColour + ': set data-action="' + actionColour + '" on html.');

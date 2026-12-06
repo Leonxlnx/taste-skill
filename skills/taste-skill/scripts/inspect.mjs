@@ -1017,7 +1017,7 @@ function writeNotes(views, o) {
     const f = o.film, pc = (x) => Math.round(x * 100) + '%', q = String.fromCharCode(96);
     L.push('## Filmed with motion on, at 1440', '');
     if (f.error) L.push('The strip could not be filmed: ' + f.error, '');
-    else if (!f.stages.length && !f.parts.length) L.push('Nothing on the page is held on screen or follows the scroll: there is no strip. Every page takes one big moment and two scroll moves (' + q + 'references/motion.md' + q + ').', '');
+    else if (!f.stages.length && !f.parts.length) L.push('Nothing on the page is held on screen or follows the scroll: there is no strip. Every page takes one big moment (' + q + 'references/motion.md' + q + ').', '');
     else {
       L.push('Open ' + q + 'moments-1440.jpg' + q + ': six frames in scroll order across each part. Look at the move, not at one still: does half the screen change, do the frames differ from each other, is every frame a finished composition with whole words?', '');
       for (const s of f.stages) L.push('- ' + s.id + ': ' + q + s.sel + q + ' is held for ' + s.screens + ' screen' + (s.screens === 1 ? '' : 's') + ' of scroll (from ' + s.y0 + ' to ' + s.y1 + 'px); ' + pc(s.share) + ' of the screen changes inside it' + (s.share >= CHANGE_MIN ? '.' : ' (' + pc(CHANGE_MIN) + ' at least for a big moment' + (s.area < CHANGE_MIN ? '; the stage covers ' + pc(s.area) + ' of the screen' : '') + ').'));
