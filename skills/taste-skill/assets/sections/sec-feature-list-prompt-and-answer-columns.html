@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-feature-list-prompt-and-answer-columns</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-feature-list-prompt-and-answer-columns: a dark band of three columns with 24px between them and no rules. Each column: a 20px title and one line, then
+   a small exchange from the product: the visitor's question in a bubble on the right, the answer under it as a card
+   of four rows with amounts in tabular figures. The bubble and the
+   card rise one after the other. One accent, on the one row the answer points at. */
+[data-pattern="sec-feature-list-prompt-and-answer-columns"] {
+  & h2 { max-width: 14ch; }
+  & .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-8) var(--gutter); list-style: none; margin-inline: 0; padding: 0; }
+  & .cols > li { display: flex; flex-direction: column; padding-right: var(--s-5); }
+  & .cols p.line { margin-top: var(--s-3); color: var(--muted); max-width: 30ch; }
+  & .talk { display: grid; gap: var(--s-3); margin-top: var(--s-7); font-size: var(--t-small); line-height: 1.45; }
+  & .ask { justify-self: end; max-width: 26ch; padding: 10px 16px; border-radius: 18px 18px 4px 18px; background: var(--ink); color: var(--bg); font-weight: 500; }
+  & .answer { padding: var(--s-5); border-radius: var(--r-md); background: var(--surface); }
+  & .answer > p { color: var(--muted); margin-bottom: var(--s-4); }
+  & .answer > p b { color: var(--ink); font-weight: 500; }
+  & .answer ul { display: grid; gap: var(--s-3); list-style: none; padding: 0; margin: 0; }
+  & .answer li { display: flex; justify-content: space-between; gap: var(--s-4); }
+  & .answer li span:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--muted); }
+  & .answer li.hit span { color: var(--accent); }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-feature-list-prompt-and-answer-columns"] .cols { grid-template-columns: 1fr; }
+  [data-pattern="sec-feature-list-prompt-and-answer-columns"] .cols > li { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); padding-right: 0; align-items: start; }
+  [data-pattern="sec-feature-list-prompt-and-answer-columns"] .cols h3, [data-pattern="sec-feature-list-prompt-and-answer-columns"] .cols p.line { grid-column: 1; }
+  [data-pattern="sec-feature-list-prompt-and-answer-columns"] .talk { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-feature-list-prompt-and-answer-columns"] .cols { gap: var(--s-8); }
+  [data-pattern="sec-feature-list-prompt-and-answer-columns"] .cols > li { grid-template-columns: 1fr; }
+  [data-pattern="sec-feature-list-prompt-and-answer-columns"] .talk { grid-column: 1; grid-row: auto; margin-top: var(--s-5); }
+  [data-pattern="sec-feature-list-prompt-and-answer-columns"] .answer { padding: var(--s-4); }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-feature-list-prompt-and-answer-columns" class="brand-sw ground-inverse">
+<div class="wrap">
+    <h2 data-reveal="lines">Ask the ledger anything</h2>
+    <ul class="cols">
+      <li>
+        <h3 data-reveal="up">It explains a variance</h3>
+        <p class="line" data-reveal="up">Down to the three payments that moved it.</p>
+        <div class="talk" data-ui data-reveal="stagger">
+          <p class="ask">Why is cash down on February?</p>
+          <div class="answer" data-hover="lift"><p><b>Three payments</b> fell in March this year.</p>
+            <ul><li class="hit"><span>Rent, second quarter</span><span>−18,400.00</span></li><li><span>Fleet insurance</span><span>−6,210.40</span></li><li><span>Payroll tax, Feb</span><span>−4,087.15</span></li><li><span>Other, 14 lines</span><span>−912.30</span></li></ul></div>
+        </div>
+      </li>
+      <li>
+        <h3 data-reveal="up">It drafts the journal</h3>
+        <p class="line" data-reveal="up">You read it, change it and post it.</p>
+        <div class="talk" data-ui data-reveal="stagger">
+          <p class="ask">Accrue the March cloud bill</p>
+          <div class="answer" data-hover="lift"><p><b>Draft JE-0412</b>, from the last three bills.</p>
+            <ul><li><span>6420 Hosting</span><span>2,318.77</span></li><li class="hit"><span>2150 Accrued costs</span><span>−2,318.77</span></li><li><span>Reverses on</span><span>1 Apr</span></li><li><span>Based on</span><span>3 bills</span></li></ul></div>
+        </div>
+      </li>
+      <li>
+        <h3 data-reveal="up">It chases what is missing</h3>
+        <p class="line" data-reveal="up">One reminder each, sent on Monday.</p>
+        <div class="talk" data-ui data-reveal="stagger">
+          <p class="ask">Who still owes receipts?</p>
+          <div class="answer" data-hover="lift"><p><b>Four people</b>, 11 card lines in all.</p>
+            <ul><li class="hit"><span>Ines Okafor</span><span>5 lines</span></li><li><span>Tom Vasquez</span><span>3 lines</span></li><li><span>Mara Lindqvist</span><span>2 lines</span></li><li><span>Jon Hale</span><span>1 line</span></li></ul></div>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
