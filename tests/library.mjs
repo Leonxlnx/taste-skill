@@ -533,6 +533,23 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
   fs.rmSync(cnt, { recursive: true, force: true });
   ok('one more section keeps the deal (frame, patterns, big moment) and fits the grounds to the new count; another input deals again');
 }
+// a pinned steps section only on a row that has steps (r11 Pebble: one streak grid was dealt the sticky product tour and
+// its three short facts became tabs)
+{
+  const man = JSON.parse(fs.readFileSync(path.join(root, 'assets/sections/manifest.json'), 'utf8'));
+  const single = { id: '#streaks', family: 'wide-product-view', shows: 'the streak grid', text: 'four weeks of pebble rows per habit, one habit selected with its detail' };
+  const steps = { id: '#call', family: 'wide-product-view', shows: 'the call clock', text: 'one call in four minutes: each step a moment of the call' };
+  const tour = 'sec-sticky-notched-media-beside-text-steps';
+  let a = 0, b = 0, c = 0;
+  for (let i = 0; i < 30; i++) {
+    if (dealLibrary({ kind: 'software', rows: [single], content: { ui: true }, rand: rng('st' + i), manifest: man }).sections.some((s) => s.id === tour)) a++;
+    if (dealLibrary({ kind: 'software', rows: [steps], content: { ui: true }, rand: rng('st' + i), manifest: man }).sections.some((s) => s.id === tour)) b++;
+    if (dealLibrary({ kind: 'software', rows: [single], content: { ui: true, steps: true }, rand: rng('st' + i), manifest: man }).sections.some((s) => s.id === tour)) c++;
+  }
+  assert.equal(a, 0, 'the pinned product tour was dealt to a row with one view and no steps');
+  assert.ok(b > 0 && c > 0, `a row with steps never got it (${b}, ${c})`);
+  ok(`a pinned steps section goes only to a row that has steps (${b} of 30 on a steps row, 0 on one view)`);
+}
 // the statement footer is the close's lit ground, never a second statement in the footer (r11 Tempo built it on both)
 {
   const sf = fs.mkdtempSync(path.join(temp, 'footer-'));

@@ -182,6 +182,11 @@ const neverMove = p => /bounce|elastic|back\.out|overshoot/i.test((p.blueprint?.
 // page; rand: a seeded generator; recent: ids dealt to this folder lately; manifest: assets/sections/manifest.json
 // secondGround: the page's sections stand on two grounds; a colour turn turns a section to that second ground, so a page
 // on one ground is dealt none (r10 Studio Vale: one ground and a colour turn that needed a second)
+// a kit section that pins a stage beside steps (manifest motion scroll:steps on a steps or product-tour section) needs a row
+// that has steps: three short facts in it turn into tabs, never a held scroll (r11 Pebble: a single streak grid was dealt
+// the sticky product tour)
+const pinnedSteps = (m, f) => ['steps', 'product-tour'].includes(f) && (m.motion || []).includes('scroll:steps');
+const stepsRow = (row, content) => !!content.steps || /\b(?:steps?|stages?|how it works|process|set ?up|onboard\w*|journey|minutes?|chapters?|in turn|one after (?:another|the other))\b/i.test(String(row.text || '') + ' ' + String(row.shows || ''));
 // scene: the page has a dealt scene, its one big moment, so no kit section that holds its stage (manifest big) is dealt
 // beside it; without one, one such section at most (r11 Kanto: a scene and the pinned giant-word sequence on one page)
 export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recent = [], manifest = [], secondGround = true, scene = false }) {
@@ -202,7 +207,7 @@ export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recen
     for (const f of forms) {
       // a kit section that holds its stage (manifest big) is the page's peak: never the first row after the hero of a
       // longer page (bigPlace below)
-      const fit = kits.filter(m => !m.id.startsWith('hero-') && kitForm(m) === f && !taken.has(m.id) && subjectOk(m.id, about) && !(m.big && (scene || ri === 0 && rows.length >= 3 || sections.some(s => kits.find(k => k.id === s.id)?.big))));
+      const fit = kits.filter(m => !m.id.startsWith('hero-') && kitForm(m) === f && !taken.has(m.id) && subjectOk(m.id, about) && (!pinnedSteps(m, f) || stepsRow(row, content)) && !(m.big && (scene || ri === 0 && rows.length >= 3 || sections.some(s => kits.find(k => k.id === s.id)?.big))));
       if (fit.length) { const m = draw(fit.map(x => [x, recent.includes(x.id) ? 0.3 : 1]), fit.length); dealt = { id: m.id, form: f, kit: m.file || ('assets/sections/' + m.id + '.html'), why: 'a finished kit section for ' + formName(f) + (m.summary ? ': ' + short(m.summary, 14) : '') }; break; }
     }
     // else a library pattern of the row's first two forms that have one, the second at half weight, so a row is not
