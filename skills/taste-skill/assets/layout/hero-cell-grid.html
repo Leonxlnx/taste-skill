@@ -1,0 +1,117 @@
+<!doctype html>
+<!-- layout v4 demo: hero-cell-grid (heroes-d.json "cell-grid"). type: product. fonts: bricolage. palette: the roaster's own (start.mjs brand). -->
+<html lang="en" data-type="product" data-radius="soft" data-buttons="solid">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="site-kind" content="other">
+<title>Kiln Coffee: roasted in Glasgow on Tuesdays, posted on Wednesdays</title>
+<meta name="description" content="Single-origin coffee from four farms, roasted in Glasgow every Tuesday and posted in a letterbox bag. Your first bag is £4.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..700&family=Figtree:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../ui/cards.css">
+<link rel="stylesheet" href="layout.css">
+<link rel="stylesheet" href="heroes-d.css">
+<style>
+:root {
+  --p-bg: #f6f3ee; --p-surface: #eae7e2; --p-ink: #1d1916; --p-muted: #434343;
+  --p-accent: #c05129; --p-accent-ink: #ffffff; --p-action: #c05129; --p-action-ink: #ffffff;
+  --p-inv-bg: #1d1916; --p-inv-surface: #292522; --p-inv-ink: #f6f3ee; --p-inv-muted: #bbbbbb;
+  --p-inv-accent: #c05129; --p-inv-accent-ink: #ffffff; --p-inv-action: #c05129; --p-inv-action-ink: #ffffff;
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif; --font-text: "Figtree", system-ui, sans-serif;
+  --display-weight: 400; --display-tracking: -0.02em; --display-tracking-xl: -0.02em; --display-stretch: 96%; --ly-scale: 1;
+}
+.farm-rows .rows__name small { color: var(--muted); font-size: var(--t-small); }
+.cup__photo { position: relative; overflow: hidden; border-radius: var(--r-lg); height: 100%; min-height: 320px; background: var(--surface); }
+#farms .grid > .start-8 { align-self: stretch; }
+.cup__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 1023px) { .cup__photo { margin-top: var(--s-7); height: auto; min-height: 0; aspect-ratio: 4 / 3; } }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="leaf" aria-hidden="true"></span>Kiln Coffee</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#farms">Coffee</a></div>
+      <div class="nav__item"><a class="nav__link" href="#farms">Subscriptions</a></div>
+      <div class="nav__item"><a class="nav__link" href="#farms">Farms</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="#farms">Bag (0)</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--cell-grid" data-enter="still" aria-labelledby="hero-h">
+    <div class="cg-grid">
+      <div class="cg-side">
+        <div class="cg-cell cg-head ground-inverse" data-edge-free>
+          <h1 id="hero-h">Roasted on Tuesday, posted Wednesday</h1>
+          <p class="hero__lead">Beans from four farms, in a bag for the letterbox.</p>
+          <div class="btn-row"><a class="btn btn--primary" href="#farms">Shop coffee</a><a class="btn btn--secondary" href="#farms">Subscribe</a></div>
+        </div>
+        <div class="cg-cell cg-fact ground-brand" data-edge-free>
+          <b>£4</b>
+          <div class="cg-fact__foot">
+            <p>for your first bag of any coffee</p>
+            <a class="cg-go" href="#farms" aria-label="Choose your first bag"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5l4.5 4.5-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </div>
+        <div class="cg-cell cg-note ground-surface" data-edge-free>
+          <figure class="cg-note__pic"><img src="../photos/img/m58799075-1200.webp" alt="Kettle pouring into a paper filter above a glass carafe" style="--ly-pos: 50% 40%" data-source="library-m58799075" data-subject="filter coffee"></figure>
+          <div class="cg-note__text">
+            <p class="cg-name">Guji, Ethiopia</p>
+            <p class="cg-buy"><span>250 g, £11.50</span><a href="#farms">Add to bag</a></p>
+          </div>
+        </div>
+      </div>
+      <figure class="cg-cell cg-pic" data-edge-free>
+        <img src="../photos/img/m61713130-1800.webp" alt="Two hands holding a heap of roasted coffee beans" style="--ly-pos: 50% 50%" data-source="library-m61713130" data-subject="roasted coffee beans" fetchpriority="high">
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="farms" aria-labelledby="farms-h">
+    <div class="wrap grid grid--middle">
+      <div class="span-6">
+        <div class="section-head">
+          <h2 id="farms-h">Four farms, every year</h2>
+          <p class="lead">We pay before the harvest and roast each lot for as long as it lasts.</p>
+        </div>
+        <ul class="rows farm-rows">
+          <li><span class="rows__name">Guji, Ethiopia<small>Washed, peach and black tea</small></span><span class="rows__value">£11.50</span></li>
+          <li><span class="rows__name">Huila, Colombia<small>Washed, red apple and cocoa</small></span><span class="rows__value">£10.50</span></li>
+          <li><span class="rows__name">Nyeri, Kenya<small>Washed, blackcurrant</small></span><span class="rows__value">£12.00</span></li>
+          <li><span class="rows__name">Cerrado, Brazil<small>Natural, hazelnut and toffee</small></span><span class="rows__value">£9.50</span></li>
+        </ul>
+      </div>
+      <div class="span-5 start-8">
+        <div class="cup__photo"><img src="../photos/img/m99398571-1200.webp" alt="Espresso running from a double spout into two brown cups" loading="lazy" data-source="library-m99398571" data-subject="espresso"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer" aria-label="Footer"><div class="wrap">
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-5">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="leaf" aria-hidden="true"></span>Kiln Coffee</a>
+        </div>
+        <div class="span-3 start-7 footer__col"><h4>Shop</h4><ul><li><a href="#farms">Coffee</a></li><li><a href="#farms">Subscriptions</a></li></ul></div>
+        <div class="span-3 footer__col"><h4>Help</h4><ul><li><a href="#farms">Postage</a></li><li><a href="#farms">Grind sizes</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Kiln Coffee</span>
+        <details class="credits"><summary>Photographs: Nathan Dumlao, Karl Fredrickson and Chevanon Photography, via Wikimedia Commons</summary><p>Coffee beans by Nathan Dumlao (CC0); filter coffee by Karl Fredrickson (CC0); espresso by Chevanon Photography (CC0); all via Wikimedia Commons.</p></details>
+      </div>
+    </div>
+  </div>
+</footer>
+<script type="module" src="../system.js"></script>
+<script type="module" src="layout.js"></script>
+</body>
+</html>

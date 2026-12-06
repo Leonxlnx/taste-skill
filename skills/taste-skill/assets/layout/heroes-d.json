@@ -201,6 +201,76 @@
    "aligns": [
     "left"
    ]
+  },
+  {
+   "id": "cell-grid",
+   "name": "The hero as a grid of four different cells",
+   "from": "Shops, finance and software sites whose first screen is a tight grid of cells of different kinds: one holds the headline and the action, one a photograph, one a flat colour with an offer or a figure, one a named thing",
+   "demo": "hero-cell-grid.html",
+   "job": "Say three or four different true things at once without a long page: the headline and the action in their own cell on the inverse ground, one photograph of the product or its use as tall as the grid, one offer or figure on the accent with a round arrow link, one named item under its own small picture (this week's product, an event, a date) on the surface. The cells differ in colour and content, never in style.",
+   "types": {
+    "product": 3,
+    "software": 2,
+    "service": 1
+   },
+   "needs": [
+    "photo"
+   ],
+   "carry": [
+    "figures"
+   ],
+   "h1": {
+    "token": "--hd-h1-cell",
+    "size": [
+     50,
+     34
+    ],
+    "leading": 1.04,
+    "lines": [
+     2,
+     2
+    ],
+    "maxChars": 36
+   },
+   "grid": {
+    "frame": "from 8px under the header to 24px above the fold, 8px from the screen edges and between cells, radius --r-md; 12 columns of the screen less 8px a side, gutter 8",
+    "side": "columns 1-5: one group of three cells (two rows at 1.25 : 1), so the word column reads as filled beside the photograph",
+    "head": "the upper row of the group, on the inverse ground: the h1, a one-line lead and two buttons at the foot of the cell, the words on the container's left line (x 80 at 1440)",
+    "fact": "lower left, on the accent: one figure at 128px (64 on a phone) at the top, a short line and a 48px round arrow link at the foot",
+    "note": "lower right, on the surface: a picture filling the cell above one line with the item's name (26px), its price and a text link",
+    "photo": "columns 6-12, the full height: one photograph, cover (827px at 1440: 65% of the content, over the product pages' 60%)",
+    "below": "1024-1279: the group on columns 1-7, the photograph 8-12. An upright tablet stacks the headline cell, the photograph (220px at least) and the two small cells side by side (the note without its picture); a phone stacks the headline cell, the photograph (150px at least), the offer as one band (figure, line, arrow) and the item as one row with its picture at the right"
+   },
+   "at1440": {
+    "hero": "900px tall. Content edges at x 80 and 1360.",
+    "h1": "50px on 2 lines. Box 485 × 104px at x 80, y 244.",
+    "lead": "20px. Box 436 wide, 1 line.",
+    "photo": "827 × 796px at x 605, y 80. Headline cell 589 × 438 at x 8, y 80; the offer and the item cells 290 × 350 at y 526."
+   },
+   "at390": {
+    "hero": "844px tall. Content edges at x 24 and 366.",
+    "h1": "34px on 2 lines. Box 336 × 71px at x 24, y 96.",
+    "lead": "18px. Box 336 wide, 2 lines.",
+    "photo": "378 × 275px at x 6, y 399. Headline cell 378 × 329 at y 64; the offer band 378 × 82 at y 680, the item row 378 × 71 at y 767."
+   },
+   "moment": "none: the cells rest (a campaign changes the accent cell, not a timer)",
+   "moments": [],
+   "grounds": [],
+   "effects": [],
+   "mistakes": [
+    "every cell a card with a title and a paragraph: that is a bento section, not a hero",
+    "more than six cells, or cells of equal size and weight",
+    "a shadow, a border or a gradient on a cell: cells differ in colour only",
+    "a figure in the accent cell that the brief does not give",
+    "the headline cell's words off the container's left line",
+    "white words on an accent that reads under 4.5:1 (darken the accent a step)"
+   ],
+   "scales": [
+    "quiet"
+   ],
+   "aligns": [
+    "left"
+   ]
   }
  ]
 }
