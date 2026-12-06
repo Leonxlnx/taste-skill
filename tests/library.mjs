@@ -209,6 +209,25 @@ assert.equal(f.length, 1, 'a swap written but not built passed');
 fs.writeFileSync(path.join(dot, 'copy.md'), `Pattern: ${dealt[0].id} -> sec-no-such-pattern | because\n`);
 f = patternChecks(section('sec-no-such-pattern') + dealt.slice(1).map(s => section(s.id)).join(''), dot);
 assert.equal(f.length, 1, 'a swap to an id outside the library passed');
+// a swap to a finished kit section that is no library pattern (r11 Lumen, Fika): one of a form its row takes passes, one
+// of another form FAILs and names the forms the row takes
+{
+  const { kitSectionForms } = await import(pathToUrl(path.join(root, 'scripts/lib/pattern-check.mjs')));
+  const libIds = new Set(Object.values(families).flat().flatMap(x => [x.id, ...(x.also || [])]));
+  const kitOnly = [...kitSectionForms()].filter(([id]) => !libIds.has(id) && !dealt.some(s => s.id === id));
+  assert.ok(Array.isArray(dealt[0].forms) && dealt[0].forms.length, 'plan.json keeps no row forms with a dealt pattern: ' + JSON.stringify(dealt[0]));
+  const fitting = kitOnly.find(([, form]) => dealt[0].forms.includes(form));
+  const foreign = kitOnly.find(([, form]) => form && !dealt[0].forms.includes(form));
+  assert.ok(fitting && foreign, 'no kit-only sections to test with: ' + JSON.stringify(dealt[0].forms));
+  fs.writeFileSync(path.join(dot, 'copy.md'), `Pattern: ${dealt[0].id} -> ${fitting[0]} | the kit section carries this content better\n`);
+  f = patternChecks(section(fitting[0]) + dealt.slice(1).map(s => section(s.id)).join(''), dot);
+  assert.deepEqual(f, [], `a swap to the kit section ${fitting[0]} (${fitting[1]}) on a row that takes ${dealt[0].forms} still FAILs: ` + JSON.stringify(f));
+  fs.writeFileSync(path.join(dot, 'copy.md'), `Pattern: ${dealt[0].id} -> ${foreign[0]} | another form\n`);
+  f = patternChecks(section(foreign[0]) + dealt.slice(1).map(s => section(s.id)).join(''), dot);
+  assert.equal(f.length, 1, `a swap to the kit section ${foreign[0]} (${foreign[1]}) on a row that takes ${dealt[0].forms} passed`);
+  assert.ok(f[0].msg.includes(foreign[1]) && f[0].msg.includes(dealt[0].forms[0]), 'the FAIL names neither form: ' + f[0].msg);
+  ok('pattern-check: a swap to a kit section of a form the row takes passes; one of another form FAILs');
+}
 fs.rmSync(path.join(dot, 'plan.json'));
 assert.deepEqual(patternChecks('<main></main>', dot), [], 'no plan.json, and still a FAIL');
 assert.ok(fs.readFileSync(path.join(root, 'scripts/gate.mjs'), 'utf8').includes("(await import('./lib/pattern-check.mjs')).patternChecks("), 'gate.mjs does not run the pattern check');

@@ -1118,7 +1118,7 @@ if (cmd === 'deal') {
       if (k) {
         if (!k.already) {
           const at = library.sections.findIndex(s => s.row === k.row);
-          const entry = { id: k.id, row: k.row, form: k.form, align: k.align, shows: k.shows || '', why: k.why, kit: k.kit };
+          const entry = { id: k.id, row: k.row, form: k.form, forms: k.forms, align: k.align, shows: k.shows || '', why: k.why, kit: k.kit };
           if (at >= 0) library.sections[at] = entry; else library.sections.push(entry);
           // the kit section moves itself: a library move dealt to its row goes to a row that has none yet
           const taken = on => library.motion.some(m => String(m.on).startsWith(on)) || on === k.row;
@@ -1312,7 +1312,7 @@ if (cmd === 'deal') {
   line('reveals', reveals === 'rise' ? 'rise · every content section reveals as it enters: data-reveal="lines" on its h2 (the lines rise from a mask), "stagger" on a list or grid and "up" on a block (the content follows 60 to 90ms apart), "clip" or "scale" on a picture frame (the kit sections in assets/sections carry them); 600 to 900ms on cubic-bezier(.16,1,.3,1), travel 16 to 32px, never a bounce. With reduced motion everything sits in place; with no script everything is visible (references/motion.md)'
     : reveals === 'fade' ? 'fade · mark one section content block data-reveal="fade".' : 'none');
   // the library deal: section patterns on their rows, hero alternatives and motion moves, each with its blueprint
-  line('library', 'dealt from the studied sites (references/library.md). Build each pattern on its row with data-pattern="<id>" on the <section>: take its structure and numbers, never a site\'s words. To swap one, write "Pattern: <dealt id> -> <other library id> | <why>" in .taste-skill/copy.md (node ' + ref + '/scripts/library.mjs search finds one); a dealt pattern neither built nor swapped FAILs pattern-missing at the gate.');
+  line('library', 'dealt from the studied sites (references/library.md). Build each pattern on its row with data-pattern="<id>" on the <section>: take its structure and numbers, never a site\'s words. To swap one, write "Pattern: <dealt id> -> <other id> | <why>" in .taste-skill/copy.md and build that one: another library pattern (node ' + ref + '/scripts/library.mjs search finds one) or a finished kit section of a form the row takes (' + ref + '/assets/sections/manifest.json); a dealt pattern neither built nor swapped FAILs pattern-missing at the gate.');
   const formName = f => String(f || '').replace(/-/g, ' ');
   const kitEntry = id => kitSections.find(m => m && m.id === id);
   const blue = (id, kit) => { if (kit) { const m = kitEntry(id) || {}; console.log(pad + 'kit: ' + ref + '/' + kit + ': the finished section; copy it and put your content in' + (m.summary ? ' (' + m.summary + ')' : '') + (m.motion?.length ? '; it moves: ' + m.motion.join(', ') : '')); }

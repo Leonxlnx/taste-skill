@@ -1,11 +1,14 @@
 // The gate's pattern check (references/library.md): every section pattern start.mjs plan dealt from the library
 // (plan.json patterns.sections) is built: an element with data-pattern="<id>" that holds real content (four words or
-// more, or a picture, film or drawing). A dealt pattern may be swapped for another library id when the copy notes
-// (.taste-skill/copy.md) carry the line "Pattern: <dealt> -> <other> | <why>" and the other is built. Anything else
-// FAILs pattern-missing, naming the id and the row it was dealt for. No plan.json, or a plan without patterns: no check.
+// more, or a picture, film or drawing). A dealt pattern may be swapped for another library id, or for a finished kit
+// section (assets/sections/manifest.json) of a form its row takes, when the copy notes (.taste-skill/copy.md) carry the
+// line "Pattern: <dealt> -> <other> | <why>" and the other is built (r11 Lumen, Fika: 72 of the 99 kit sections are no
+// library ids, and a swap to one FAILed). Anything else FAILs pattern-missing, naming the id and the row it was dealt
+// for. No plan.json, or a plan without patterns: no check.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { KIT_FORMS, loadLibrary } from '../library.mjs';
 
 // the library ids, read from library/patterns.json (an id merged into another counts too); no library beside the
 // script: every swap is taken at its word
@@ -17,6 +20,20 @@ function libraryIds() {
     ids = new Set(Object.values(fams).flat().flatMap(p => [p.id, ...(p.also || [])]));
   } catch { ids = false; }
   return ids;
+}
+// the kit's finished sections (assets/sections/manifest.json, no hero), each with its form: the manifest's own, else the
+// table in library.mjs, else its library pattern's (the form dealLibrary deals it by)
+let kits = null;
+export function kitSectionForms() {
+  if (kits) return kits;
+  kits = new Map();
+  try {
+    const m = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'assets', 'sections', 'manifest.json'), 'utf8'));
+    let lib = null; try { lib = loadLibrary().byId; } catch { /* no library: the manifest and the table */ }
+    for (const e of Array.isArray(m) ? m : m.sections || []) if (e && e.id && !e.id.startsWith('hero-'))
+      kits.set(e.id, (typeof e.form === 'string' && e.form.trim()) || KIT_FORMS[e.id] || lib?.get(e.id)?.form || null);
+  } catch { /* no manifest: no kit swaps */ }
+  return kits;
 }
 
 // A pattern's own heading alignment wins inside its section, the page's alignment (the PLAN's align line) holds elsewhere.
@@ -79,17 +96,24 @@ export function patternChecks(html, dot) {
   if (!Array.isArray(dealt) || !dealt.length) return [];
   const built = patterned(strip(html));
   const swap = swaps(dot);
-  const known = id => { const all = libraryIds(); return all === false || all.has(id); };
+  const kit = kitSectionForms();
+  const known = id => { const all = libraryIds(); return all === false || all.has(id) || kit.has(id); };
+  // a kit section that is no library pattern fits a swap when its form is one its row takes (plan.json keeps the row's
+  // forms with each dealt pattern; an older plan without them: the dealt pattern's own form, else any)
+  const rowTakes = s => Array.isArray(s.forms) && s.forms.length ? s.forms : s.form ? [s.form] : null;
+  const fits = (s, to) => { const all = libraryIds(); if (all !== false && all.has(to) || !kit.has(to)) return true; const f = kit.get(to), takes = rowTakes(s); return !takes || !f || takes.includes(f); };
   const out = [];
   for (const s of dealt) {
     if (built.get(s.id)) continue;
     const sw = swap.get(s.id);
-    if (sw && known(sw.to) && built.get(sw.to)) continue;
-    const said = sw ? (!known(sw.to) ? `; the notes swap it for ${sw.to}, which is no library id` : `; the notes swap it for ${sw.to}, and no section with real content carries data-pattern="${sw.to}"`)
+    if (sw && known(sw.to) && fits(s, sw.to) && built.get(sw.to)) continue;
+    const said = sw ? (!known(sw.to) ? `; the notes swap it for ${sw.to}, which is no library id and no kit section`
+      : !fits(s, sw.to) ? `; the notes swap it for the kit section ${sw.to}, a ${kit.get(sw.to)} section, and ${s.row} takes ${rowTakes(s).join(' or ')}`
+      : `; the notes swap it for ${sw.to}, and no section with real content carries data-pattern="${sw.to}"`)
       : built.has(s.id) ? '; the element that carries it is empty' : '';
     out.push({ check: 'pattern-missing', where: `data-pattern="${s.id}" (${s.row})`,
       msg: `the plan dealt ${s.id} for ${s.row} and no section with real content carries data-pattern="${s.id}"${said}`,
-      fix: `build it on ${s.row} with data-pattern="${s.id}" on its <section> (node <skill>/scripts/library.mjs show ${s.id}), or swap it: one line in .taste-skill/copy.md, "Pattern: ${s.id} -> <other library id> | <why>", and build that one` });
+      fix: `build it on ${s.row} with data-pattern="${s.id}" on its <section> (node <skill>/scripts/library.mjs show ${s.id}), or swap it: one line in .taste-skill/copy.md, "Pattern: ${s.id} -> <other library id, or a kit section of a form ${s.row} takes> | <why>", and build that one` });
   }
   // data-align="centre" only on the section of a pattern dealt (or swapped in) with a centred heading
   const centred = new Set(dealt.filter(s => (s.align || patternAlign(s.id)) === 'centre').map(s => s.id));

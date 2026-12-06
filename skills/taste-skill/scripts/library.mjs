@@ -219,7 +219,8 @@ export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recen
     if (!dealt) continue;
     taken.add(dealt.id);
     // align: the pattern's own heading alignment, which wins inside its section (the PLAN prints it on the pattern's line)
-    sections.push({ id: dealt.id, row: row.id, form: dealt.form, align: patternAlign(dealt.id), shows: row.shows || '', why: dealt.why, ...(dealt.kit ? { kit: dealt.kit } : {}) });
+    // forms: every form the row takes, so a swap to a kit section of one of them passes the gate (lib/pattern-check.mjs)
+    sections.push({ id: dealt.id, row: row.id, form: dealt.form, forms, align: patternAlign(dealt.id), shows: row.shows || '', why: dealt.why, ...(dealt.kit ? { kit: dealt.kit } : {}) });
   }
   // two hero blueprints as alternatives to the dealt hero, of the forms the page's material allows; a kit hero first
   const heroForms = content.ui ? ['hero-product', 'hero-media-below', 'hero-split'] : content.pictures ? ['hero-photo', 'hero-split', 'hero-media-below'] : ['hero-type', 'hero-split'];
@@ -315,7 +316,7 @@ export function dealBig({ kind, rows, content, sections = [], manifest = [], ran
   let t = rand() * pool.reduce((n, x) => n + x[1], 0), pick = pool[pool.length - 1][0];
   for (const x of pool) if ((t -= x[1]) <= 0) { pick = x[0]; break; }
   const { m, row, f } = pick;
-  return { ...made(m), row: row.id, form: f, align: patternAlign(m.id), shows: row.shows || '', kit: m.file || ('assets/sections/' + m.id + '.html'),
+  return { ...made(m), row: row.id, form: f, forms: [...new Set([f, ...forms.get(row)])], align: patternAlign(m.id), shows: row.shows || '', kit: m.file || ('assets/sections/' + m.id + '.html'),
     why: 'the big moment of the page, a finished kit section that holds its stage' + (m.summary ? ': ' + short(m.summary, 14) : '') };
 }
 
