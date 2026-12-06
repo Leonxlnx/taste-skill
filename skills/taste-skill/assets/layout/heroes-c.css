@@ -138,3 +138,39 @@ main > .hero--wordmark-poster > .wrap > .hero-text { flex: 1 1 auto; }
   .hero--wordmark-poster .hero__foot { display: flex; flex-direction: column; align-items: stretch; gap: var(--s-5); padding-top: var(--s-5); }
   .hero--wordmark-poster .hero__card { width: 100%; aspect-ratio: auto; flex: 1 1 140px; min-height: 140px; order: -1; }
 }
+
+/* ---------------------------------------------------------------- type-over-panel
+   Very large type and one picture panel overlap on purpose: the panel stands on columns 7 to 12 and the two
+   headline lines, set left, run over its left edge by about a third of its width. The lead and the action stand
+   at the foot of the left columns. --hc-n on the section is the number of characters in the longer line; the
+   picture needs a calm, even area where the letters cross (never a face), and the letters one colour that holds
+   on both grounds. <section class="hero hero--type-over-panel" style="--hc-n: 10"><div class="wrap"><div class="hero-text hero__in">
+   <h1>Lamps made<br>in Aarhus.</h1><figure class="hero__media"><img ..></figure>
+   <div class="hero__foot"><p class="hero__lead">..</p><div class="btn-row">..</div></div></div></div></section> */
+.hero--type-over-panel {
+  --hc-w: min(100vw - 2 * var(--gut), var(--container));
+  --hc-size: clamp(48px, calc(var(--hc-w) * .66 / (var(--hc-n, 11) * var(--hc-em, .46))), min(240px, 24svh));
+}
+:root:root .hero--type-over-panel h1 { font-size: var(--hc-size); line-height: .9; letter-spacing: -.02em; max-width: none; white-space: nowrap; position: relative; z-index: 2; }
+.hero--type-over-panel .hero__media { margin: 0; min-height: 0; z-index: 1; }
+.hero--type-over-panel .hero__foot { margin: 0; display: grid; gap: var(--s-5); justify-items: start; position: relative; z-index: 2; }
+@media (min-width: 640px) {
+  .hero--type-over-panel .hero__in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); grid-template-rows: minmax(0, 1fr) auto; height: 100%; }
+  .hero--type-over-panel h1 { grid-column: 1 / -1; grid-row: 1; align-self: center; }
+  .hero--type-over-panel .hero__media { grid-column: 7 / -1; grid-row: 1 / 3; height: 100%; max-height: 680px; align-self: center; }
+  .hero--type-over-panel .hero__foot { grid-column: 1 / span 5; grid-row: 2; align-self: end; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  /* a tall screen: the panel takes one more column and the whole height above the foot row */
+  .hero--type-over-panel .hero__in { row-gap: var(--s-7); }
+  .hero--type-over-panel .hero__media { grid-column: 6 / -1; grid-row: 1; max-height: none; }
+  .hero--type-over-panel .hero__foot { grid-column: 1 / -1; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; }
+  .hero--type-over-panel .hero__foot > .hero__lead { grid-column: 1 / span 6; }
+  .hero--type-over-panel .hero__foot > .btn-row { grid-column: 7 / -1; }
+}
+@media (max-width: 639px) {
+  /* a phone: the type keeps the width, the panel follows it whole, without the overlap */
+  .hero--type-over-panel { --hc-size: clamp(48px, calc(var(--hc-w) / (var(--hc-n, 11) * var(--hc-em, .46))), 110px); }
+  .hero--type-over-panel .hero__in { display: flex; flex-direction: column; gap: var(--s-5); height: 100%; }
+  .hero--type-over-panel .hero__media { flex: 1 1 200px; min-height: 200px; height: auto; }
+}

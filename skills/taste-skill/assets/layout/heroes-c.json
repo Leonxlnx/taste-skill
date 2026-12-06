@@ -219,6 +219,78 @@
     "the name again as a logo in the header",
     "a photograph behind the name"
    ]
+  },
+  {
+   "id": "type-over-panel",
+   "name": "Giant type crossing a picture panel",
+   "from": "product makers, studios and trades whose two very large headline lines run over the edge of one picture panel on purpose, by about a third of the panel",
+   "demo": "hero-type-over-panel.html",
+   "job": "Type and picture overlap on purpose. One picture panel stands on columns 7 to 12; two headline lines, set left, run from the left line across the panel's left edge by a quarter to a third of its width. The lead and the buttons stand at the foot of the left columns. Set --hc-n on the section to the characters of the longer line and break the lines with one <br>. The picture has a calm, even area where the letters cross.",
+   "types": {
+    "product": 3,
+    "service": 2,
+    "place": 2,
+    "software": 0,
+    "gaming": 1
+   },
+   "needs": [
+    "photo|art"
+   ],
+   "avoid": [
+    "ui"
+   ],
+   "h1": {
+    "token": "fitted: 66% of the container / (--hc-n × --hc-em), at most 240px and 24svh",
+    "size": [
+     187,
+     76
+    ],
+    "leading": 0.9,
+    "lines": [
+     2,
+     2
+    ],
+    "maxChars": 22,
+    "maxCharsAt": {
+     "display": 22,
+     "large": 22,
+     "quiet": 22
+    }
+   },
+   "grid": {
+    "h1": "columns 1 to 8, over the panel's left edge, centred on the panel's height",
+    "picture": "columns 7 to 12, from under the header to the foot",
+    "lead and buttons": "columns 1 to 5 at the foot"
+   },
+   "at1440": {
+    "hero": "900px tall. Content edges at x 80 and 1360.",
+    "h1": "187px on 2 lines at x 80, y 282; the longer line ends near x 905, 173px into the panel.",
+    "lead": "20px on 2 lines, 481px wide, at the foot.",
+    "picture": "628 × 642px at x 732, y 194."
+   },
+   "at390": {
+    "hero": "844px tall. Content edges at x 24 and 366.",
+    "h1": "76px on 2 lines. Box 342 × 136px at x 24, y 130.",
+    "picture": "342 × 301px at x 24, y 290, whole, without the overlap.",
+    "lead": "18px on 3 lines under the picture, then the buttons."
+   },
+   "moment": "none",
+   "moments": [],
+   "grounds": [],
+   "effects": [],
+   "scales": [
+    "display"
+   ],
+   "aligns": [
+    "left"
+   ],
+   "mistakes": [
+    "letters crossing a face or a busy part of the picture",
+    "an overlap of a few pixels, which reads as an error: a quarter of the panel at least",
+    "type and picture in similar tones: the letters hold on both grounds in one colour",
+    "a scrim or a box behind the letters",
+    "three lines"
+   ]
   }
  ]
 }
