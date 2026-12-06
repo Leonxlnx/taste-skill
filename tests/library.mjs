@@ -434,4 +434,72 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
   for (const m of kitManifest.filter((x) => x.form)) assert.ok(known.has(m.form), m.id + ': its manifest form "' + m.form + '" is no form of the library or of a section row');
   ok('a kit section outside KIT_FORMS is dealt by its own manifest form, one in the table keeps the table\'s form, one with neither is never dealt; every manifest form is a library form');
 }
+// where the big moment stands (r11 Moss, Fika, Kanto): in the middle of the page, never the first row after the hero of a
+// longer page nor the close, never a row its scene's notes exclude; the scene's row takes no pattern and no move; a big
+// kit section is never dealt beside a scene; a section of several shops only for a client with several
+{
+  const { sceneRow, dealBig } = await import(pathToUrl(path.join(root, 'scripts/library.mjs')));
+  const kitManifest = JSON.parse(fs.readFileSync(path.join(root, 'assets/sections/manifest.json'), 'utf8'));
+  const relay = JSON.parse(fs.readFileSync(path.join(root, 'assets/scenes/window-relay-with-stamps/meta.json'), 'utf8'));
+  const R = (id, family, shows) => ({ id, family, shows, text: shows });
+  const rows = [R('#day', 'visit-hours', 'the four chairs day board'), R('#work', 'photo-gallery', 'a cut, a fade, a shave and the chairs'), R('#shop', 'editorial-statement', 'the room with its chairs'), R('#prices', 'pricing', 'the cut and the shave')];
+  assert.ok(relay.avoidRows?.includes('work'), 'the relay scene names no row it stays off');
+  assert.equal(sceneRow({ rows, content: { pictures: true }, roles: relay.roles }), '#work', 'without its notes the relay takes the gallery row');
+  assert.equal(sceneRow({ rows, content: { pictures: true }, roles: relay.roles, avoid: relay.avoidRows }), '#shop', 'the relay was put on a row its notes exclude');
+  assert.equal(sceneRow({ rows: [rows[0], rows[1]], content: { pictures: true }, roles: relay.roles, avoid: relay.avoidRows }), '#day', 'a short page: the first row may hold the scene');
+  assert.equal(sceneRow({ rows: [rows[1]], content: { pictures: true }, roles: relay.roles, avoid: relay.avoidRows }), null, 'a page with only a work row still got the relay');
+  // a longer page: never the first row after the hero, whatever fits it best; never the close
+  const five = [R('#gallery', 'photo-gallery', 'the rooms'), R('#story', 'editorial-statement', 'the house'), R('#menu', 'menu', 'the dishes'), R('#visit', 'visit-hours', 'the street'), R('#close', 'closing-action', 'nothing')];
+  assert.notEqual(sceneRow({ rows: five, content: { pictures: true }, roles: ['gallery'] }), '#gallery', 'the scene was put right after the hero');
+  for (let i = 0; i < 12; i++) {
+    const k = dealBig({ kind: 'place', rows: five, content: { pictures: true, words: true }, manifest: kitManifest, rand: rng('big-place-' + i) });
+    if (k) assert.ok(!['#gallery', '#close'].includes(k.row), 'the big kit section was dealt to ' + k.row);
+    const d = dealLibrary({ kind: 'place', rows: five, content: { pictures: true, words: true }, rand: rng('big-lib-' + i), manifest: kitManifest, scene: true });
+    assert.ok(!d.sections.some((s) => kitManifest.find((m) => m.id === s.id)?.big), 'a big kit section was dealt beside a scene: ' + JSON.stringify(d.sections.map((s) => s.id)));
+    const n = dealLibrary({ kind: 'place', rows: five, content: { pictures: true, words: true }, rand: rng('big-lib-' + i), manifest: kitManifest });
+    assert.ok(n.sections.filter((s) => kitManifest.find((m) => m.id === s.id)?.big).length <= 1 && !n.sections.some((s) => s.row === '#gallery' && kitManifest.find((m) => m.id === s.id)?.big), 'two big kit sections, or one right after the hero: ' + JSON.stringify(n.sections.map((s) => s.id + ' ' + s.row)));
+  }
+  // several shops: a storefront pair or a stack of cities only for a client with that many
+  const visit = [R('#visit', 'visit-hours', 'the shop and its hours')];
+  const multi = kitManifest.filter((m) => m.needs?.locations > 1).map((m) => m.id);
+  assert.ok(multi.includes('sec-visit-map-storefront-photo-pair') && multi.includes('sec-visit-map-city-names-stack'), 'no kit section asks for several locations: ' + multi);
+  let one = 0, two = 0;
+  for (let i = 0; i < 30; i++) {
+    if (multi.includes(dealLibrary({ kind: 'place', rows: visit, content: { pictures: true }, rand: rng('shops-' + i), manifest: kitManifest }).sections[0]?.id)) one++;
+    if (multi.includes(dealLibrary({ kind: 'place', rows: visit, content: { pictures: true, locations: 2 }, rand: rng('shops-' + i), manifest: kitManifest }).sections[0]?.id)) two++;
+  }
+  assert.equal(one, 0, 'a section of several shops was dealt to a client with one');
+  assert.ok(two > 0, 'a client with two shops never got a section of several');
+  // the whole deal: a barbershop's rows with its own booking form at the end, over several seeds
+  const shop = fs.mkdtempSync(path.join(temp, 'kanto-'));
+  fs.mkdirSync(path.join(shop, '.taste-skill'));
+  fs.writeFileSync(path.join(shop, '.taste-skill/sections.txt'), [
+    '#top | beat arrival | can I come in now | the noon rule | ground page | family hero | width content | shows the shop\'s chairs | stand-in',
+    '#day | beat practical | when can I come | one day across four chairs | ground surface | family visit-hours | width wide | shows the four chairs\' day board | brief',
+    '#work | beat stage | what do they do | the services one at a time | ground page | family photo-gallery | width wide | shows a cut, a fade, a shave and the chairs | stand-in',
+    '#shop | beat stage | how late can I come | the room edge to edge | ground page | family editorial-statement | width bleed | shows the room with its chairs | stand-in',
+    '#book | beat close | can I get an afternoon chair | the booking form | ground page | family closing-action | width content | shows nothing | brief'].join('\n') + '\n');
+  let scenes = 0;
+  for (let i = 0; i < 8; i++) {
+    const r = spawnSync(process.execPath, [path.join(root, 'scripts/start.mjs'), 'plan', '--section-plan', '.taste-skill/sections.txt', '--page', 'place', '--trade', 'barbershop', '--sections', '5', '--has', 'photo', '--carry', 'words,list,photos',
+      '--action', 'booking', '--booking', 'table', '--last-section', 'form', '--seed', 'kanto-' + i, '--no-recent', '--no-record', '--redeal', '--brief', 'Kanto, our barbershop in Leipzig-Plagwitz. Four chairs. People should see our work and book a chair online.'], { cwd: shop, encoding: 'utf8', windowsHide: true, timeout: 60000 });
+    assert.equal(r.status, 0, r.stderr);
+    const p = JSON.parse(fs.readFileSync(path.join(shop, '.taste-skill/plan.json'), 'utf8'));
+    const printed = r.stdout.slice(r.stdout.indexOf('==== PLAN'));
+    assert.ok(!p.patterns.sections.some((s) => multi.includes(s.id)), i + ': a section of several shops for one barbershop: ' + JSON.stringify(p.patterns.sections));
+    assert.ok(!p.patterns.sections.some((s) => s.row === '#book' && s.form === 'close-cta'), i + ': a close-cta pattern on the booking form that closes the page');
+    if (p.big?.kind === 'scene' && p.big.row) {
+      scenes++;
+      const meta = JSON.parse(fs.readFileSync(path.join(root, 'assets/scenes', p.big.id, 'meta.json'), 'utf8'));
+      assert.ok(!(meta.avoidRows || []).length || p.big.row !== '#work', i + ': ' + p.big.id + ' was put on #work against its notes');
+      assert.notEqual(p.big.row, '#day', i + ': the scene stands right after the hero');
+      assert.ok(!p.patterns.sections.some((s) => s.row === p.big.row) && !p.patterns.motion.some((m) => String(m.on).startsWith(p.big.row)), i + ': a pattern or move on the scene\'s row ' + p.big.row);
+      assert.ok(!p.patterns.sections.some((s) => kitManifest.find((m) => m.id === s.id)?.big), i + ': a big kit section beside the scene');
+      assert.ok(new RegExp('^  scene +' + p.big.id + ' on ' + p.big.row, 'm').test(printed) && new RegExp('^  big moment +the scene ' + p.big.id + ' on ' + p.big.row, 'm').test(printed), i + ': the PLAN does not name the scene\'s row');
+    } else if (p.big?.kind === 'kit') assert.notEqual(p.big.row, '#day', i + ': the big kit section stands right after the hero');
+  }
+  assert.ok(scenes >= 3, 'scenes with a row: ' + scenes + ' of 8');
+  fs.rmSync(shop, { recursive: true, force: true });
+  ok(`the big moment stands in the middle (never right after the hero of a longer page, never the close, never a row its scene's notes exclude: the relay stays off #work), its row takes no pattern or move, no big kit section beside a scene; several-shop sections only for several shops (${two} of 30 with two); an own-form close takes no close-cta pattern`);
+}
 fs.rmSync(dir, { recursive: true, force: true });

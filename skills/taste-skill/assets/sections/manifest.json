@@ -1217,7 +1217,7 @@
    "product"
   ],
   "form": "visit-map",
-  "needs": {
+  "needs": {"locations": 2, 
    "list": "2 to 4 locations with street, hours and contact",
    "headline": true
   },
@@ -1296,7 +1296,7 @@
    "service"
   ],
   "form": "visit-map",
-  "needs": {
+  "needs": {"locations": 2, 
    "list": "2 to 4 shops with street, hours and phone",
    "headline": true
   },
@@ -1315,7 +1315,7 @@
    "product"
   ],
   "form": "visit-map",
-  "needs": {
+  "needs": {"locations": 2, 
    "photos": 2,
    "list": "2 places with area, street and hours",
    "headline": true,

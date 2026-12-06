@@ -40,6 +40,7 @@
     "list"
   ],
   "position": "middle",
+  "avoidRows": ["work", "our work", "portfolio", "projects", "case studies"],
   "sectors": [
     "culture",
     "hospitality",

@@ -143,6 +143,9 @@ function kitFits(m, kind, content) {
   if (n.ui && !content.ui) return false;
   if (n.logos && !content.logos) return false;
   if (n.figures && !content.figures) return false;
+  // a section of several shops or offices (a storefront pair, a stack of cities) only for a client with that many
+  // (r11 Kanto: two storefronts and a street were dealt to one barbershop with no street)
+  if (n.locations && (content.locations || 1) < n.locations) return false;
   return true;
 }
 const formName = f => f.replace(/-/g, ' ');
@@ -179,7 +182,9 @@ const neverMove = p => /bounce|elastic|back\.out|overshoot/i.test((p.blueprint?.
 // page; rand: a seeded generator; recent: ids dealt to this folder lately; manifest: assets/sections/manifest.json
 // secondGround: the page's sections stand on two grounds; a colour turn turns a section to that second ground, so a page
 // on one ground is dealt none (r10 Studio Vale: one ground and a colour turn that needed a second)
-export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recent = [], manifest = [], secondGround = true }) {
+// scene: the page has a dealt scene, its one big moment, so no kit section that holds its stage (manifest big) is dealt
+// beside it; without one, one such section at most (r11 Kanto: a scene and the pinned giant-word sequence on one page)
+export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recent = [], manifest = [], secondGround = true, scene = false }) {
   const L = loadLibrary();
   const draw = (list, k) => { const top = list.filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, k); let t = rand() * top.reduce((n, x) => n + x[1], 0); for (const x of top) if ((t -= x[1]) <= 0) return x[0]; return top[top.length - 1]?.[0] || null; };
   // a kit section's form: the table's for the first sections, else the manifest entry's own, else its library pattern's
@@ -187,7 +192,7 @@ export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recen
   const kits = (Array.isArray(manifest) ? manifest : []).filter(m => m && m.id && kitFits(m, kind, content));
   const taken = new Set();
   const sections = [];
-  for (const row of rows) {
+  for (const [ri, row] of rows.entries()) {
     if (sections.length >= 6) break;
     const forms = rowForms(row, content);
     if (!forms.length) continue;
@@ -195,7 +200,9 @@ export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recen
     let dealt = null;
     // a finished kit section of any of the row's forms wins, the best form first (r10: 3 of 10 builders started from one)
     for (const f of forms) {
-      const fit = kits.filter(m => !m.id.startsWith('hero-') && kitForm(m) === f && !taken.has(m.id) && subjectOk(m.id, about));
+      // a kit section that holds its stage (manifest big) is the page's peak: never the first row after the hero of a
+      // longer page (bigPlace below)
+      const fit = kits.filter(m => !m.id.startsWith('hero-') && kitForm(m) === f && !taken.has(m.id) && subjectOk(m.id, about) && !(m.big && (scene || ri === 0 && rows.length >= 3 || sections.some(s => kits.find(k => k.id === s.id)?.big))));
       if (fit.length) { const m = draw(fit.map(x => [x, recent.includes(x.id) ? 0.3 : 1]), fit.length); dealt = { id: m.id, form: f, kit: m.file || ('assets/sections/' + m.id + '.html'), why: 'a finished kit section for ' + formName(f) + (m.summary ? ': ' + short(m.summary, 14) : '') }; break; }
     }
     // else a library pattern of the row's first two forms that have one, the second at half weight, so a row is not
@@ -286,7 +293,47 @@ export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recen
     used.add(k); if (at) usedRows.add(at.id);
     moves.push({ id: p.id, kind: p.kind, on: at ? at.id + (at.shows ? ' (' + short(at.shows, 8) + ')' : '') : 'a content section' });
   }
+  // a page with no pictures, no UI and one ground still takes two scroll moves: a second display-line scrub (its gap or
+  // line form) on a row that has none yet
+  if (moves.length - 1 < 2) {
+    const at = places.find(r => !usedRows.has(r.id));
+    const p = at && pickMove(m => m.kind === 'scroll-scrub' && m.scroll && plain(m));
+    if (p) { usedRows.add(at.id); moves.push({ id: p.id, kind: p.kind, on: at.id + (at.shows ? ' (' + short(at.shows, 8) + ')' : '') }); }
+  }
   return { sections, heroes, motion: moves };
+}
+
+// Where the page's big moment stands (SKILL.md rule 5, references/motion.md, The peak; each scene's meta place): on a
+// content row in the middle of the page with a section before it, never the first row after the hero when three rows
+// or more follow the hero, never the close. bigOrder lists the rows it may take, the middle first (r11 Moss: the rule
+// said "right after the hero" while the deal put the moment on row three; r11 Fika: the scene had no row of its own).
+const bigPlace = (i, n) => Math.abs((i + 1) / (n + 1) - 0.5) + (i === 0 && n >= 3 ? 1 : 0);
+const closeRow = r => /(?:closing|close|cta)/.test(String(r.family || '').replace(/-/g, ' '));
+function bigOrder(rows) {
+  const n = rows.length;
+  const open = rows.map((r, i) => ({ r, i })).filter(({ r, i }) => !closeRow(r) && !(i === 0 && n >= 3));
+  return (open.length ? open : rows.map((r, i) => ({ r, i }))).sort((a, b) => bigPlace(a.i, n) - bigPlace(b.i, n)).map(x => x.r);
+}
+// a scene's roles (its meta.json) to the forms of the rows it suits
+const ROLE_FORMS = { showcase: ['product-view', 'product-tour', 'gallery', 'photo-story', 'product-grid', 'case-list'], gallery: ['gallery', 'horizontal-gallery', 'product-grid', 'photo-story'],
+  work: ['case-list', 'gallery', 'horizontal-gallery'], list: ['index-list', 'product-grid', 'menu-offer', 'feature-list'], features: ['feature-list', 'bento', 'product-view', 'product-tour'],
+  'how-it-works': ['steps', 'product-tour'], about: ['statement', 'photo-story'], intro: ['statement', 'photo-story'], stats: ['figures'], proof: ['figures', 'testimonial'], testimonial: ['testimonial'] };
+// the content row a dealt scene stands on: of the rows a big moment may take (bigOrder) and its own notes allow (meta
+// avoidRows: words of a row it never stands on, "work" for a scene that is not the work's showcase), the first whose
+// forms its roles name and that is not bound to one kind of content (prices, questions, a form), else the first free
+// one, else the middle one; null when its notes keep it off every row (start.mjs plan then deals another scene).
+// start.mjs plan deals that row no pattern and no move: the scene is that section.
+export function sceneRow({ rows, content = {}, roles = [], avoid = [] }) {
+  if (!rows?.length) return null;
+  const want = new Set(roles.flatMap(x => ROLE_FORMS[x] || []));
+  // the row's id, family and subject (never "at work": a maker at work is no portfolio)
+  const words = r => (String(r.id || '') + ' ' + String(r.family || '') + ' ' + String(r.shows || '')).toLowerCase().replace(/[#-]/g, ' ').replace(/\bat work\b/g, ' ');
+  const off = avoid.length ? new RegExp('\\b(?:' + avoid.map(w => String(w).toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+')).join('|') + ')\\b') : null;
+  const order = bigOrder(rows).filter(r => !off || !off.test(words(r)));
+  if (!order.length) return null;
+  const forms = r => rowForms(r, content);
+  const free = r => { const f = forms(r); return !f.length || !f.every(x => BOUND_FORMS.has(x)); };
+  return (order.find(r => free(r) && forms(r).some(f => want.has(f))) || order.find(free) || order[0]).id;
 }
 
 // the page's one big moment when no scene fits its material (SKILL.md rule 5, the peak): a kit section that holds its
@@ -303,11 +350,13 @@ export function dealBig({ kind, rows, content, sections = [], manifest = [], ran
   if (!kits.length || !rows.length) return null;
   const forms = new Map(rows.map(r => [r, rowForms(r, content)]));
   const about = r => (String(r.family || '') + ' ' + String(r.shows || '') + ' ' + String(r.text || '')).toLowerCase().replace(/-/g, ' ');
-  const free = rows.filter(r => { const f = forms.get(r); return !f.length || !f.every(x => BOUND_FORMS.has(x)); });
+  // the rows where a big moment may stand, the middle of the page first (bigPlace)
+  const order = bigOrder(rows);
+  const free = order.filter(r => { const f = forms.get(r); return !f.length || !f.every(x => BOUND_FORMS.has(x)); });
   const pool = [];
   for (const m of kits) {
     const f = kitForm(m);
-    const own = rows.find(r => forms.get(r).includes(f) && subjectOk(m.id, about(r)));
+    const own = order.find(r => forms.get(r).includes(f) && subjectOk(m.id, about(r)));
     // a statement or a steps section can stand on any free row; a picture or product one needs a row of its form
     const row = own || (['statement', 'steps', 'photo-story'].includes(f) ? free.find(r => !sections.some(s => s.row === r.id && s.kit)) || free[0] : null);
     if (row) pool.push([{ m, row, f }, (own ? 2 : 1) * (recent.includes(m.id) ? 0.3 : 1)]);

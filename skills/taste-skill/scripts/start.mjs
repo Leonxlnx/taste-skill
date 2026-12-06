@@ -1031,9 +1031,44 @@ if (cmd === 'deal') {
   const reserveClose = ownFormClose || layout.close === 'close-form' || rows.length > 0;
   const common = ['--page', page, '--history', histFile, '--seed', seed, ...(tone ? ['--tone', tone] : []),
     ...(opt('no-record') ? ['--no-record'] : [])];
-  const motion = keep ? keptMotion(keep) : run(path.join(here, 'moments.mjs'), ['pick', ...common, '--temper', temper, ...(opt('motion') === 'ask' ? ['--motion','ask'] : []), '--scene', 'deal', '--has', has,
-    '--carry', [...carry].join(','), '--sections', String(sections), ...(opt('long') ? ['--long'] : []),
+  // how many shops, offices or venues the client has: --has locations:N, else the brief's words ("two shops", "our
+  // branches", "studios in Leipzig and Halle"), else one; a section of several (manifest needs.locations) needs as many
+  const locationCount = (words, has) => {
+    const given = [...has].map(a => /^locations:(\d+)$/.exec(a)).find(Boolean);
+    if (given) return Number(given[1]);
+    const PLACES = /(?:shops|stores|locations|branches|cafes|cafés|bakeries|studios|offices|venues|restaurants|bars|salons|clinics|outlets)/.source;
+    const n = { two: 2, both: 2, three: 3, four: 4, five: 5, six: 6, several: 2 };
+    const m = new RegExp(/\b(two|both|three|four|five|six|several|[2-9])\s+(?:\w+\s+)?/.source + PLACES + /\b/.source, 'i').exec(words || '');
+    if (m) return n[m[1].toLowerCase()] || Number(m[1]) || 2;
+    return new RegExp(/\b(?:our|its|their)\s+(?:\w+\s+)?/.source + PLACES + /\b|\b/.source + PLACES + /\s+in\s+\p{Lu}\p{L}+(?:\s*,\s*\p{Lu}\p{L}+)*\s+and\s+\p{Lu}/.source, 'iu').test(words || '') ? 2 : 1;
+  };
+  // the content rows after the hero (the close row too on a short page): the rows the library deals patterns, moves and
+  // the big moment to
+  const contentRows = rows.length
+    // a page that ends with its own form: the close row is that form, a booking row to the deal (r11 Kanto: a close-cta
+    // pattern was dealt to the booking form that closes the page)
+    ? rows.map((row, i) => ({ id: row.split('|')[0].trim() || 'section ' + (i + 1), text: (shows[i] || '') + ' ' + row, family: ownFormClose && i === rows.length - 1 ? 'booking' : rhythm.families[i] || '', shows: shows[i] || '' }))
+      .filter((r, i, all) => i > 0 && (i < all.length - 1 || all.length - 2 < 4))
+    : rhythm.sequence.map((f, i) => ({ id: 'section ' + (i + 1) + ' (' + f + ')', text: f.replace(/-/g, ' '), family: f, shows: '' })).filter((r, i) => i > 0 && r.family !== 'closing-action');
+  const libContent = { pictures: ['photo', 'archive', 'setting', 'product', 'film', 'art'].some(a => assets.has(a)) || [...assets].some(a => /^(?:pictures|photos):\d+$/.test(a)) || carry.has('photos') || page === 'gaming',
+    ui: assets.has('ui'), logos: [...assets].some(a => /^logos(?::\d+)?$/.test(a)),
+    steps: carry.has('steps'), list: carry.has('list'), figures: carry.has('figures'), words: carry.has('words'), locations: locationCount(briefWords, assets) };
+  const { dealLibrary, dealBig, sceneRow, patternLines, MOVE_ATTRS } = await import('./library.mjs');
+  const sceneMetaOf = id => { try { return JSON.parse(fs.readFileSync(path.join(skill, 'assets/scenes', id, 'meta.json'), 'utf8')); } catch { return {}; } };
+  const dealMotion = exclude => run(path.join(here, 'moments.mjs'), ['pick', ...common, '--temper', temper, ...(opt('motion') === 'ask' ? ['--motion','ask'] : []), '--scene', 'deal', '--has', has,
+    '--carry', [...carry].join(','), '--sections', String(sections), ...(opt('long') ? ['--long'] : []), ...(exclude.length ? ['--exclude', exclude.join(',')] : []),
     ...(peek || book || variant ? ['--keep-hero'] : []), ...(reserveClose ? ['--keep-close'] : []), ...(action ? ['--action', action] : [])]);
+  // the dealt scene's own row (library.mjs sceneRow): in the middle of the page, never the first row after the hero of a
+  // longer page nor the close, never a row its own notes keep it off (meta avoidRows: "not on the work"). A scene that
+  // finds no row on this page is dealt again without it (r11 Kanto: the relay, whose notes say not on the work, was dealt
+  // to #work)
+  const sceneRowOf = (mo, meta) => mo.sceneFits.includes('hero') || mo.sceneFits.includes('close') ? undefined
+    : sceneRow({ rows: contentRows, content: libContent, roles: meta.roles || [], avoid: meta.avoidRows || [] });
+  let motion = keep ? keptMotion(keep) : dealMotion([]);
+  for (const tried = []; !keep && motion.scene && contentRows.length && tried.length < 6 && sceneRowOf(motion, sceneMetaOf(motion.scene)) === null;) {
+    tried.push(motion.scene);
+    motion = dealMotion(tried);
+  }
   const sceneHero = motion.sceneFits.includes('hero');
   const sceneClose = motion.sceneFits.includes('close');
   const effectRequest = opt('effect') === 'ask' || /\b(?:add|use|want|include|with|show)\s+(?:an? |a subtle |a quiet )?(?:shader|background effect|canvas background)\b/i.test(briefWords);
@@ -1094,32 +1129,28 @@ if (cmd === 'deal') {
   h.stories = frameHistory.stories;
   // the reference library (references/library.md): 4 to 6 section patterns on the section rows, 2 hero blueprints and
   // 3 to 4 motion moves, seeded and kept off this folder's recent ones; a kept deal keeps them
-  const { dealLibrary, dealBig, patternLines, MOVE_ATTRS } = await import('./library.mjs');
   const kitSections = (() => { try { const m = JSON.parse(fs.readFileSync(path.join(skill, 'assets/sections/manifest.json'), 'utf8')); return Array.isArray(m) ? m : m.sections || []; } catch { return []; } })();
-  const contentRows = rows.length
-    ? rows.map((row, i) => ({ id: row.split('|')[0].trim() || 'section ' + (i + 1), text: (shows[i] || '') + ' ' + row, family: rhythm.families[i] || '', shows: shows[i] || '' }))
-      .filter((r, i, all) => i > 0 && (i < all.length - 1 || all.length - 2 < 4))
-    : rhythm.sequence.map((f, i) => ({ id: 'section ' + (i + 1) + ' (' + f + ')', text: f.replace(/-/g, ' '), family: f, shows: '' })).filter((r, i) => i > 0 && r.family !== 'closing-action');
-  const libContent = { pictures: ['photo', 'archive', 'setting', 'product', 'film', 'art'].some(a => assets.has(a)) || [...assets].some(a => /^(?:pictures|photos):\d+$/.test(a)) || carry.has('photos') || page === 'gaming',
-    ui: assets.has('ui'), logos: [...assets].some(a => /^logos(?::\d+)?$/.test(a)),
-    steps: carry.has('steps'), list: carry.has('list'), figures: carry.has('figures'), words: carry.has('words') };
   // a chapters or two-part-promise page changes ground only where a chapter or half begins (the dealt pattern stays in the history)
   if ((!keep || newStory) && expressive && ['chapters', 'two-part-promise'].includes(story.id)) layout.grounds = chapterGrounds(story.id, sections);
   // a colour turn turns a section to the page's second ground: a page whose sections stand on one ground is dealt none
   const secondGround = new Set(layout.grounds?.bySection || ['page']).size > 1;
-  const library = keep?.patterns || dealLibrary({ kind: page, rows: contentRows, content: libContent, temper, rand: rng(seed + ':library'), recent: (h.patterns || []).slice(-24), manifest: kitSections, secondGround });
+  // the dealt scene's row gets no pattern and no move: the scene is that section (r11 Fika: the scene and a pattern were
+  // dealt to the same section)
+  const sceneAt = keep ? (keep.big?.kind === 'scene' ? keep.big.row || null : null) : motion.scene ? sceneRowOf(motion, sceneMetaOf(motion.scene)) || null : null;
+  const library = keep?.patterns || dealLibrary({ kind: page, rows: sceneAt ? contentRows.filter(r => r.id !== sceneAt) : contentRows, content: libContent, temper, rand: rng(seed + ':library'), recent: (h.patterns || []).slice(-24), manifest: kitSections, secondGround, scene: !!motion.scene });
   // the page's one big moment (SKILL.md rule 5, the peak): the dealt scene, else a kit section that holds its stage
   // (manifest "big"), on the row that suits it. Every page gets one, whatever its temper (r10: 0 scenes on 10 pages)
   let big = keep ? keep.big || null : null;
   if (!keep) {
-    if (motion.scene) big = { kind: 'scene', id: motion.scene, third: motion.sceneThird || 'middle', hold: Math.min(3, motion.sceneHold || 1), ...(motion.fetch ? { fetch: motion.fetch } : {}) };
+    if (motion.scene) big = { kind: 'scene', id: motion.scene, ...(sceneAt ? { row: sceneAt } : {}), third: motion.sceneThird || 'middle', hold: Math.min(3, motion.sceneHold || 1), ...(motion.fetch ? { fetch: motion.fetch } : {}) };
     else {
       const k = dealBig({ kind: page, rows: contentRows, content: libContent, sections: library.sections, manifest: kitSections, rand: rng(seed + ':big'), recent: (h.patterns || []).slice(-24) });
       if (k) {
         if (!k.already) {
           const at = library.sections.findIndex(s => s.row === k.row);
           const entry = { id: k.id, row: k.row, form: k.form, forms: k.forms, align: k.align, shows: k.shows || '', why: k.why, kit: k.kit };
-          if (at >= 0) library.sections[at] = entry; else library.sections.push(entry);
+          // (six patterns at most: on a row that had none, the last dealt pattern makes room)
+          if (at >= 0) library.sections[at] = entry; else { if (library.sections.length >= 6) library.sections.pop(); library.sections.push(entry); }
           // the kit section moves itself: a library move dealt to its row goes to a row that has none yet
           const taken = on => library.motion.some(m => String(m.on).startsWith(on)) || on === k.row;
           for (const m of library.motion.filter(m => String(m.on).startsWith(k.row))) {
@@ -1340,12 +1371,14 @@ if (cmd === 'deal') {
     const third = motion.scene && motion.thirds?.[m.id] ? ', in the ' + motion.thirds[m.id] + ' third of the page (the scene holds the ' + (motion.sceneThird || 'middle') + ' third; one plain section between them)' : '';
     line('moment ' + (i + 1), m.id + ' ' + place + (i === 0 && m.early && !third ? ', within the first three screens' : '') + third + ': ' + momentSource(m.id) + ', link assets/moments/' + m.id + '/moment.css' + textRule(m.text) + (m.id === 'word-highlight' ? '. It lights a lead or statement paragraph (.mo-wh__text on a <p> under a short h2), never the h2: an h2 holds 8 words at most' : '') + (m.id === 'photo-chapters' ? '. Phone photographs flow with their captions' : m.phoneRuns ? '. Runs on a phone' : '') + ' (references/moments.md)');
   });
-  line('scene', motion.scene ? motion.scene + ' ' + (sceneHero ? 'as the hero' : sceneClose ? 'at the close' : 'in the matching content section') + ': ' + ref + '/assets/scenes/' + motion.scene + '/demo.html. Link scenes.css and ' + motion.scene + '/scene.css and load scenes.js.'
+  const sceneOn = big?.kind === 'scene' && big.row ? big.row : null;
+  const rowShows = id => { const r = contentRows.find(x => x.id === id); return r?.shows ? ' (' + r.shows.split(' ').slice(0, 8).join(' ') + ')' : ''; };
+  line('scene', motion.scene ? motion.scene + ' ' + (sceneHero ? 'as the hero' : sceneClose ? 'at the close' : sceneOn ? 'on ' + sceneOn + rowShows(sceneOn) + ', that section itself (no pattern or move is dealt there)' : 'in the matching content section') + ': ' + ref + '/assets/scenes/' + motion.scene + '/demo.html. Link scenes.css and ' + motion.scene + '/scene.css and load scenes.js.'
     + (big?.fetch ? ' Fetch ' + big.fetch + ' photographs for this scene (photos.mjs): the page\'s --has photo was counted as stand-ins.' : '') : 'none fits this page\'s material');
   // the peak of rule 5: one big moment a page, named here so nobody has to find it among the lines above
   line('big moment', !big ? 'none dealt: build one yourself, a held or scrubbed stage that changes at least half the screen over 1.5 to 3 screens of scroll (references/motion.md, The peak); the gate\'s motion-big measures it'
-    : big.kind === 'scene' ? 'the scene ' + big.id + ', in the ' + big.third + ' third of the page, held for ' + big.hold + ' screen' + (big.hold === 1 ? '' : 's') + ' of scroll (the one scene of a page may hold up to 3: its hold option, where its meta.json lists one). It is the page\'s peak: it changes at least half the screen while it is held. Build it first after the hero and finish it to the bar of the studied sites; the gate\'s motion-big measures it with motion on (references/motion.md, The peak; references/scenes.md)'
-    : 'the kit section ' + big.id + ' on ' + big.row + ': it holds its stage for about ' + big.hold + ' screens of scroll while at least half the screen changes. Keep its pin, its sizes and its range as the file has them (never cut down to a reveal); the gate\'s motion-big measures it with motion on (references/motion.md, The peak)');
+    : big.kind === 'scene' ? 'the scene ' + big.id + (big.row ? ' on ' + big.row : '') + ', in the ' + big.third + ' third of the page, held for ' + big.hold + ' screen' + (big.hold === 1 ? '' : 's') + ' of scroll (the one scene of a page may hold up to 3: its hold option, where its meta.json lists one). It is the page\'s peak: it changes at least half the screen while it is held. It stands where this line says; build it first, before the other sections after the hero, and finish it to the bar of the studied sites; the gate\'s motion-big measures it with motion on (references/motion.md, The peak; references/scenes.md)'
+    : 'the kit section ' + big.id + ' on ' + big.row + ': it holds its stage for about ' + big.hold + ' screens of scroll while at least half the screen changes. It stands on that row; build it first, before the other sections after the hero. Keep its pin, its sizes and its range as the file has them (never cut down to a reveal); the gate\'s motion-big measures it with motion on (references/motion.md, The peak)');
   line('parts', 'Copy matching static markup and its local stylesheet and script (references/interactions.md).');
   for (const part of parts) line('  ' + part.id, ref + '/' + part.path + ' · ' + part.needs);
   if (parts.some(p => ['feature-tabs','logo-row','video-inview'].includes(p.id))) line('playback', 'When two frames can share a viewport or more than two play automatically, set data-playback="manual" on extra tabs, film or logo rows.');
