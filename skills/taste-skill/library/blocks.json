@@ -1,10 +1,10 @@
 {
  "note": "The small building blocks the skill ships, one line each, for an own idea (idea-check.mjs, library.mjs blocks). Written by scripts/blocks-index.mjs from the files themselves; never edit by hand, run it again after a section, attribute, part or example is added.",
- "count": 310,
+ "count": 313,
  "types": {
   "section": 99,
   "recipe": 42,
-  "scene": 37,
+  "scene": 40,
   "moment": 18,
   "part": 16,
   "attribute": 28,
@@ -4352,6 +4352,38 @@
    "intensity": "lively"
   },
   {
+   "id": "scene:film-shrinks-into-the-window",
+   "type": "scene",
+   "does": "The product's output takes the whole screen first: its film, its finished chart or slide, its rendered page, edge to edge on its own ground.",
+   "keywords": [
+    "scrub",
+    "scale",
+    "reveal",
+    "chart",
+    "photo",
+    "ui",
+    "film",
+    "shrink",
+    "window",
+    "product",
+    "output",
+    "screen",
+    "finished",
+    "slide",
+    "rendered",
+    "edge"
+   ],
+   "where": "assets/scenes/film-shrinks-into-the-window/",
+   "fits": [
+    "software",
+    "tech"
+   ],
+   "slots": [
+    "statement"
+   ],
+   "intensity": "lively"
+  },
+  {
    "id": "scene:fixed-hero-object",
    "type": "scene",
    "does": "One product stays on its own layer and turns with the scroll while the page's first chapters pass beneath it: it opens as the hero with the title and the action in the clear...",
@@ -4780,6 +4812,39 @@
     "product"
    ],
    "intensity": "bold"
+  },
+  {
+   "id": "scene:product-plays-its-story",
+   "type": "scene",
+   "does": "Three to five panels of the product, laid out as one bento on the page ground, play one short customer story once when the stage is held: a card turns over from its sent side...",
+   "keywords": [
+    "scrub",
+    "count",
+    "timeline",
+    "form",
+    "loop",
+    "ui",
+    "price",
+    "product",
+    "play",
+    "story",
+    "panel",
+    "laid",
+    "bento",
+    "ground",
+    "short",
+    "customer",
+    "stage"
+   ],
+   "where": "assets/scenes/product-plays-its-story/",
+   "fits": [
+    "software",
+    "tech"
+   ],
+   "slots": [
+    "statement"
+   ],
+   "intensity": "lively"
   },
   {
    "id": "scene:raster-cut",
@@ -5361,6 +5426,37 @@
     "product",
     "service",
     "place"
+   ],
+   "slots": [
+    "statement"
+   ],
+   "intensity": "lively"
+  },
+  {
+   "id": "scene:window-steps-through-states",
+   "type": "scene",
+   "does": "One product window holds still beside a column of three to five short steps and a thin rail.",
+   "keywords": [
+    "pin",
+    "scrub",
+    "steps",
+    "photo",
+    "ui",
+    "window",
+    "step",
+    "state",
+    "product",
+    "hold",
+    "still",
+    "column",
+    "short",
+    "thin",
+    "rail"
+   ],
+   "where": "assets/scenes/window-steps-through-states/",
+   "fits": [
+    "software",
+    "tech"
    ],
    "slots": [
     "statement"

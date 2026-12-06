@@ -777,4 +777,48 @@ if (browser && want('photo-weight')) {
   assert.ok(before && before.verdict !== 'PASS' && before.value >= 4, 'the 2.5.4 hand-out should be oversized in the same slots: ' + JSON.stringify(before));
   ok(`the photo hand-out (300, 600, 1200 and sizes auto) passes perf's oversized check in a row of three and four thumbnails, the scene's grown picture not counted; the 2.5.4 hand-out in the same slots: ${before.value} oversized (${before.verdict}, ${before.note})`);
 }
+// ---------------------------------------------------------------- fix-20 item 6: the three UI scenes, live and at rest
+// Each new scene's demo, live at 1440: its stage holds and its window or panels change with the scroll (the film starts
+// over the screen and ends in its slot; the window takes each step's state; the story plays). Under reduced motion and
+// without script: the finished composition, the markup as written (the output in its slot, the last state, the end of
+// the story), nothing hidden.
+if (browser && want('ui-scenes')) {
+  const demo = (id) => path.join('assets', 'scenes', id, 'demo.html');
+  const read = (id, at, reduced) => inPage('ui-' + id + (reduced ? '-still' : ''), fs.readFileSync(path.join(SKILL, demo(id)), 'utf8').replace(/(href|src)="\.\.\/\.\.\//g, '$1="assets/').replace(/(href|src)="\.\.\//g, '$1="assets/scenes/').replace(/(href|src)="(scene\.css)"/g, '$1="assets/scenes/' + id + '/$2"'), async ({ ev, S }) => {
+    if (reduced) await S('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+    if (reduced) { await ev('location.reload()').catch(() => {}); await new Promise((r) => setTimeout(r, 800)); }
+    for (let i = 0; i < 40 && !(await ev('!!document.documentElement.dataset.scenesReady').catch(() => false)); i++) await new Promise((r) => setTimeout(r, 200));
+    const out = [];
+    for (const p of at) {
+      await ev(`(() => { const s = document.querySelector('[data-big-scene]'); const r = s.getBoundingClientRect(); const range = s.offsetHeight - innerHeight; scrollTo(0, scrollY + r.top + Math.max(0, range) * ${p}); })()`);
+      await new Promise((r) => setTimeout(r, 900));
+      out.push(await ev(`(() => { const s = document.querySelector('[data-big-scene]'); const q = (x) => s.querySelector(x);
+        return { cls: s.className, film: q('.fw__film') ? getComputedStyle(q('.fw__film')).transform : null, state: q('.ws__win')?.dataset.state || null,
+          side: q('.ps__flip') ? (q('.ps__flip').dataset.side || 'back') : null, num: q('.ps__num') ? (q('.ps__num').getAttribute('aria-label') || q('.ps__num').textContent) : null,
+          note: q('.ps__note') ? q('.ps__note').textContent : null, done: s.querySelectorAll('.ps__log li[data-done]').length, hidden: [...s.querySelectorAll('h2, h3, p, .fw__win, .ws__win, .ps__grid')].filter((e) => getComputedStyle(e).visibility === 'hidden' || +getComputedStyle(e).opacity < 0.99).length }; })()`));
+    }
+    return out;
+  });
+  // live: the film over the screen at the start (scaled), in its slot at the end; the window's states in order; the story at its start, then done
+  const [a0, a1] = await read('film-shrinks-into-the-window', [0.02, 0.98]);
+  assert.ok(/is-live/.test(a0.cls) && a0.film !== 'none' && /matrix\((\d+\.?\d*)/.exec(a0.film)[1] > 1.5, 'the film does not start over the screen: ' + JSON.stringify(a0));
+  assert.ok(/matrix\(1, 0, 0, 1, 0, 0\)|none/.test(a1.film), 'the film does not end in its slot: ' + JSON.stringify(a1));
+  const b = await read('window-steps-through-states', [0.05, 0.35, 0.6, 0.95]);
+  assert.deepEqual(b.map((x) => x.state), ['list', 'open', 'group', 'solve'], 'the window does not step through its states: ' + JSON.stringify(b));
+  const [c0, c1] = await read('product-plays-its-story', [0.005, 0.98]);
+  assert.ok(c0.side === 'front' && c0.done === 1 && c0.note === '', 'the story does not start at its start: ' + JSON.stringify(c0));
+  assert.ok(c1.side === 'back' && c1.done === 4 && /received/.test(c1.note), 'the story does not end done: ' + JSON.stringify(c1));
+  // reduced motion: every scene at rest on its finished composition, nothing hidden
+  for (const [id, want] of [['film-shrinks-into-the-window', (x) => x.film === 'none'], ['window-steps-through-states', (x) => x.state === 'solve'], ['product-plays-its-story', (x) => x.side === 'back' && x.done === 4 && x.num === '€43,074.40']]) {
+    const [r] = await read(id, [0.5], true);
+    assert.ok(/is-rest/.test(r.cls) && want(r) && r.hidden === 0, id + ' under reduced motion: ' + JSON.stringify(r));
+  }
+  // no script: the markup is the finished composition (the scene's own script never ran)
+  for (const id of ['film-shrinks-into-the-window', 'window-steps-through-states', 'product-plays-its-story']) {
+    const html = fs.readFileSync(path.join(SKILL, demo(id)), 'utf8');
+    if (id === 'window-steps-through-states') assert.match(html, /class="ws__win" data-state="solve"/);
+    if (id === 'product-plays-its-story') assert.ok(/>€43,074\.40</.test(html) && (html.match(/<li data-done/g) || []).length === 4, id + ': the markup is not the end of the story');
+  }
+  ok('the three UI scenes: the film starts over the screen and ends in its slot, the window steps list, open, group, solve, the story starts at its start and ends done; under reduced motion and without script each shows its finished composition');
+}
 console.log('round-10: all checks passed');

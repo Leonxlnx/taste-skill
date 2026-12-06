@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" data-radius="soft">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidebill, invoices that get paid on time</title>
+<meta name="description" content="Demo of the scene in which the product's panels play one invoice from sent to paid, on an invoicing tool's page.">
+<script>document.documentElement.classList.add('sc-js');setTimeout(()=>document.documentElement.classList.add('sc-safe'),2500)</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../system.css">
+<link rel="stylesheet" href="../_demo/demo.css">
+<link rel="stylesheet" href="../scenes.css">
+<link rel="stylesheet" href="scene.css">
+<style>
+  :root { --p-bg: #f8f7f3; --p-surface: #ecebe5; --p-ink: #17181a; --p-muted: #484a4c; --p-accent: #1f6a43; --p-accent-ink: #ffffff; --p-action: #17181a; --p-action-ink: #ffffff;
+          --p-inv-bg: #17181a; --p-inv-surface: #222326; --p-inv-ink: #f2f2ef; --p-inv-muted: #aaaba7; --p-inv-accent: #8fd3ae; --p-inv-accent-ink: #17181a; --p-inv-action: #f2f2ef; --p-inv-action-ink: #17181a;
+          --font-display: "Geist", system-ui, sans-serif; --font-text: "Geist", system-ui, sans-serif; --display-weight: 500; }
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6); margin-top: var(--s-7); }
+  .facts b { display: block; font: var(--display-weight) var(--t-h3)/1.1 var(--font-display); letter-spacing: -0.02em; }
+  .facts span { display: block; margin-top: var(--s-2); color: var(--muted); }
+  @media (max-width: 767px) { .facts { grid-template-columns: 1fr; gap: var(--s-5); } }
+</style>
+</head>
+<body>
+<header class="demo-nav"><div class="container">
+  <a class="demo-nav__logo" href="#"><i></i>Tidebill</a>
+  <nav class="demo-nav__links"><a href="#">Product</a><a href="#">Agencies</a><a href="#">Pricing</a><a href="#">Help</a></nav>
+  <div class="demo-nav__actions"><a class="btn btn--secondary btn--sm" href="#">Log in</a><a class="btn btn--primary btn--sm" href="#">Start free</a></div>
+</div></header>
+<main>
+  <section class="section section--hero">
+    <div class="container">
+      <div class="grid grid--middle">
+        <div class="span-6 stack-5">
+          <h1>Invoices that get paid without a chase</h1>
+          <p class="t-lead" style="margin-top:16px">Tidebill sends the invoice, reminds the client on the day and matches the payment when it lands. For studios and agencies, from €9 a month.</p>
+          <div class="btn-row" style="margin-top:24px"><a class="btn btn--primary" href="#">Start free</a><a class="btn btn--secondary" href="#">See pricing</a></div>
+        </div>
+        <div class="span-6 start-7">
+          <div class="ux" role="img" aria-label="The Tidebill invoice list for December: 14 invoices, 11 paid">
+            <div class="ux__bar"><i></i><i></i><i></i><b>Tidebill</b><span>December</span></div>
+            <div class="ux__body">
+              <div class="ux__side"><span class="on">Invoices<em>14</em></span><span>Clients</span><span>Payments</span><span>Reports</span></div>
+              <div class="ux__main">
+                <div class="ux__head"><h4>December</h4><span class="ux__btn">New invoice</span></div>
+                <div class="ux__tiles"><div class="ux__tile"><span>Received</span><b>€43,074</b></div><div class="ux__tile"><span>Paid</span><b>11 of 14</b></div><div class="ux__tile"><span>Days to pay</span><b>6.2</b></div></div>
+                <div class="ux__rows">
+                  <div class="ux__row"><div><b>Halden Foods</b><span>INV-2041</span></div><span>€4,860.00</span><span class="ux__tag ok">Paid</span></div>
+                  <div class="ux__row"><div><b>Orla Studio</b><span>INV-2042</span></div><span>€1,240.00</span><span class="ux__tag">Sent</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 style="max-width:20ch">Less time on money you are already owed</h2>
+      <div class="facts">
+        <div><b>6 days</b><span>The median time to payment across our studios in November.</span></div>
+        <div><b>One reminder</b><span>Sent on the due date, in your words, never a chain of them.</span></div>
+        <div><b>Matched</b><span>Bank payments matched to their invoice the moment they land.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sc" id="paid" data-big-scene="product-plays-its-story" data-big-scene-opts='{"hold":1.5}' style="--h: 1" aria-labelledby="ps-h">
+    <div class="sc__stage">
+      <div class="ps__head">
+        <h2 id="ps-h">From sent to paid without a chase</h2>
+        <button class="btn btn--secondary ps__replay" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.6-3.7M3 2.5v2.8h2.8"/></svg>See it again</button>
+      </div>
+      <div class="ps__grid" data-ui role="img" aria-label="One invoice in Tidebill: INV-2041 to Halden Foods for €4,860.00, opened, paid by bank transfer at 10:42, December's total rising to €43,074.40, and the receipt sent with a note">
+        <div class="ps__panel ps__card">
+          <div class="ps__flip" data-at="0.27">
+            <div class="ps__face">
+              <small><span>Invoice</span><span>INV-2041</span></small>
+              <b>Halden Foods</b>
+              <strong>€4,860.00</strong>
+              <dl><dt>Terms</dt><dd>14 days</dd><dt>Due</dt><dd>14 Dec</dd><dt>Status</dt><dd><span class="ps__chip">Sent</span></dd></dl>
+            </div>
+            <div class="ps__face ps__face--back">
+              <small><span>Receipt</span><span>INV-2041</span></small>
+              <b>Halden Foods</b>
+              <strong>€4,860.00</strong>
+              <dl><dt>Method</dt><dd>Bank transfer</dd><dt>Paid</dt><dd>9 Dec, 10:42</dd><dt>Status</dt><dd><span class="ps__chip">Paid</span></dd></dl>
+            </div>
+          </div>
+        </div>
+        <div class="ps__panel ps__fig">
+          <h4><span>Received in December</span><span>1 to 9 Dec</span></h4>
+          <b class="ps__num" data-from="€38,214.40" data-at="0.29">€43,074.40</b>
+          <div class="ps__bars" style="--n:9"><i style="--v:35.6" data-from="44.2"></i><i style="--v:62.6" data-from="77.6"></i><i style="--v:23.3" data-from="28.9"></i><i style="--v:70.9" data-from="88"></i><i style="--v:49.5" data-from="61.3"></i><i style="--v:13.5" data-from="16.7"></i><i style="--v:80.6" data-from="100"></i><i style="--v:56" data-from="69.4"></i><i style="--v:100" data-from="55.2" data-today></i></div>
+        </div>
+        <div class="ps__panel">
+          <h4><span>Note to Halden Foods</span></h4>
+          <p class="ps__note" data-type data-at="0.5" data-placeholder="Write a note">Thanks, Ana. We received €4,860.00 for INV-2041.</p>
+          <b class="ps__send" data-swap data-on data-at="0.86"><span data-was>Send receipt</span><span data-now>Receipt sent</span></b>
+        </div>
+        <div class="ps__panel">
+          <h4><span>INV-2041</span><span>Today</span></h4>
+          <ol class="ps__log">
+            <li data-done><i><svg viewBox="0 0 12 12"><path d="m2.5 6.2 2.3 2.3 4.7-5"/></svg></i><span>Sent</span><time>09:12</time></li>
+            <li data-done data-at="0.12"><i><svg viewBox="0 0 12 12"><path d="m2.5 6.2 2.3 2.3 4.7-5"/></svg></i><span>Opened</span><time>09:40</time></li>
+            <li data-done data-at="0.26"><i><svg viewBox="0 0 12 12"><path d="m2.5 6.2 2.3 2.3 4.7-5"/></svg></i><span>Paid</span><time>10:42</time></li>
+            <li data-done data-at="0.88"><i><svg viewBox="0 0 12 12"><path d="m2.5 6.2 2.3 2.3 4.7-5"/></svg></i><span>Receipt sent</span><time>10:43</time></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid">
+        <div class="span-5"><h2>€9 a month, every feature</h2><p class="t-lead" style="margin-top:16px">Unlimited invoices and clients. No fee on payments.</p></div>
+        <div class="span-6 start-7 stack-5">
+          <p class="t-lead">Invoices in your own layout, one reminder on the due date and payments matched from your bank every hour.</p>
+          <p class="t-lead">Thirty days free, then month by month. Export every invoice as PDF and CSV whenever you like.</p>
+          <div class="btn-row"><a class="btn btn--primary" href="#">Start free</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="container demo-footer"><span>Tidebill · demo page for the big scene “Product plays its story”</span></footer>
+<script type="module" src="../scenes.js"></script>
+</body>
+</html>

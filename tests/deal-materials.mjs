@@ -301,6 +301,8 @@ for (const page of ['software', 'tech', 'gaming', 'product', 'service', 'place']
     rows.push(`${page} type ${(t / N).toFixed(2)} top ${topId} ${(topN / N).toFixed(2)}`);
     assert(t / N <= 0.25, page + ': type-only scenes took ' + (t / N).toFixed(2) + ' of the big moments');
     assert(topN / N <= 0.5, page + ': ' + topId + ' took ' + (topN / N).toFixed(2) + ' of the big moments');
+    // software has four UI scenes since fix-20 (the film into the window, the window through its states, the product's own story, the window naming its parts): none takes over a quarter (before: the one UI scene took 0.49)
+    if (page === 'software') assert(topN / N <= 0.25, 'software: ' + topId + ' took ' + (topN / N).toFixed(2) + ' of the big moments');
   }
   const words = Array.from({ length: 30 }, (_, i) => dealScene(sc, { page: 'place', temper: 'quiet', seed: 'carry-words-' + i, has: 'photo', carry: 'words' }).scene).filter(Boolean);
   assert(words.filter((x) => !typeOnly(x)).length >= 0.7 * words.length, 'a place page with photographs and --carry words got mostly type scenes: ' + words.map((x) => x.id).join(', '));

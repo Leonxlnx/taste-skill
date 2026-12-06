@@ -1,0 +1,40 @@
+{
+  "tempers": ["quiet", "lively", "loud"],
+  "kinds": ["software", "tech"],
+  "id": "film-shrinks-into-the-window",
+  "name": "Film shrinks into the window",
+  "family": "product-reveal",
+  "look": "The product's output takes the whole screen first: its film, its finished chart or slide, its rendered page, edge to edge on its own ground. Under the scroll it shrinks, centred, into its own slot inside the product's window (one uniform scale and a move, the corners rounding as it lands), while the window's ground, its bar and its side panels come in around it from their own edges; the heading and one line arrive last over the whole window. The visitor sees what the product makes and then where it is made, in one move. Unlike the thumbnail that becomes the stage, nothing grows: the output starts big and ends in place; unlike the window that names its parts, the window is never taken apart.",
+  "fits": ["statement"],
+  "types": ["software", "tech"],
+  "tones": ["tech", "product"],
+  "intensity": "lively",
+  "webgl": 0,
+  "trigger": "scroll",
+  "hold": 2,
+  "restH": 1,
+  "cost": "low",
+  "reduced": "The finished composition: the heading and the window with the output in its slot, nothing moving.",
+  "phone": "The light version (hold 1): the output starts over the screen and shrinks into the window, which keeps only its bar and the output on a phone; the heading arrives last. Option phone 'rest' shows the finished composition.",
+  "maxPerPage": 1,
+  "weight": 0.7,
+  "place": "In the middle of a software or AI product page whose product makes something you can see (a chart, a slide, a recording, a page, a design, a report), on the features or the showcase row; a quiet section before and after it. Its last frame is a finished section.",
+  "content": "The product's window rebuilt in HTML with three parts around one slot: a bar (the document's name, one or two buttons), a side panel (its data, its layers or its files, five to seven items, one selected) and an inspector (four or five settings), told apart by flat fills of the page's ground and ink, never lines or shadows; about 60 to 110 words in all. The output in the slot is the real thing the product makes: an HTML or SVG rebuild on its own ground (laid out in its own width, cqw, so it reads at full screen), a client's still (<img>) or a muted film (<video>, 6 to 12 seconds). A heading that is a plain sentence, two lines at most, and one line under it.",
+  "options": "hold 2 (1.5-2.5) screens of scroll; cover 1.02 (1-1.2), how far past the screen's edges the output starts; phone 'rest' (default the light version, hold 1). CSS tokens: --fw-frame-bg (the window's fill), --fw-panel (the inspector and buttons), --fw-pick (the selected item), --fw-radius (the output's corners).",
+  "roles": ["showcase", "features"],
+  "position": "middle",
+  "sectors": ["saas", "dev-tool", "ai-product", "design-tool", "analytics"],
+  "needs": {
+    "list": ["product-ui"],
+    "carry": [],
+    "content": "the product's window with its parts in HTML and one output it makes (rebuilt in HTML or SVG, a still or a short muted film)"
+  },
+  "never": "an output the product does not make; a screenshot of the whole window as the output; a glow or a shadow under the window; a film with sound; a third panel of words beside the inspector; the opening or the closing scene",
+  "avoidWith": [],
+  "avoidMoments": ["iris-opens", "media-scale"],
+  "states": {
+    "start": { "p": 0.04, "wait": 500 },
+    "middle": { "p": 0.45, "wait": 500 },
+    "end": { "p": 0.98, "wait": 600 }
+  }
+}

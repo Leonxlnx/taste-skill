@@ -1,0 +1,40 @@
+{
+  "tempers": ["quiet", "lively", "loud"],
+  "kinds": ["software", "tech"],
+  "id": "product-plays-its-story",
+  "name": "Product plays its story",
+  "family": "product-replay",
+  "look": "Three to five panels of the product, laid out as one bento on the page ground, play one short customer story once when the stage is held: a card turns over from its sent side to its paid side on the inverse ground, a total's digits roll one wheel at a time to the new figure while the month's bars make room for today's, a note types itself into its field, and each status in a log turns done in its turn. The clock runs it (about seven seconds) and the scroll carries it too, so it is never behind the visitor; a Replay button beside the heading plays it again. The markup is the end of the story, which is the finished still. Unlike the demo loop in a hero window, it plays once and stops; unlike the window that names its parts, every change is the product doing its job.",
+  "fits": ["statement"],
+  "types": ["software", "tech"],
+  "tones": ["tech", "product"],
+  "intensity": "lively",
+  "webgl": 0,
+  "trigger": "scroll",
+  "hold": 1.5,
+  "restH": 1,
+  "cost": "low",
+  "reduced": "The finished still: every panel at the end of the story, no Replay button.",
+  "phone": "The panels in one column at the end of the story, the card first; the story plays once when the panels come into view and again on Replay.",
+  "maxPerPage": 1,
+  "weight": 0.7,
+  "place": "In the middle of a software or fintech page whose product does one job for a customer from start to end (a payment, an order, a ticket, a deploy, a signup), on the features or the proof row; a quiet section before and after it. Its last frame is a finished section.",
+  "content": "One customer story the product really runs, in four to six beats with real names, ids, times and amounts that add up (a total that equals the old total plus the payment). Three to five panels rebuilt in HTML: a card with two sides (.ps__flip, its back on the inverse ground), a figure with its first value (data-from) and bars with their first heights, a note that types (data-type), a log whose rows turn done (data-at), a button whose words swap (data-swap); about 50 to 90 words in all, flat fills of the page's ground and ink, one accent for done. A heading that is a plain sentence, two lines at most, and the Replay button beside it.",
+  "options": "hold 1.5 (1-2.5) screens of scroll; duration 7 (5-12) seconds; phone 'rest' (the default: the finished still, playing once in view). Per part: data-at (0-1, when it changes), data-from (a figure's or a bar's first value), data-type, data-swap with data-was and data-now children. CSS tokens: --ps-panel, --ps-done, --ps-done-ink, --ps-r.",
+  "roles": ["features", "proof"],
+  "position": "middle",
+  "sectors": ["saas", "fintech", "dev-tool", "ai-product", "commerce"],
+  "needs": {
+    "list": ["product-ui"],
+    "carry": [],
+    "content": "one customer story the product runs, with true-to-life names, ids, times and amounts, and three to five panels of the product in HTML"
+  },
+  "never": "a loop that never stops; a confetti, a glow or a coloured shadow; panels that float or tilt around a device; more than one accent; a story the product does not run; the opening or the closing scene",
+  "avoidWith": [],
+  "avoidMoments": ["counter-rolls"],
+  "states": {
+    "start": { "p": 0.02, "wait": 300 },
+    "middle": { "p": 0.4, "wait": 300 },
+    "end": { "p": 0.98, "wait": 600 }
+  }
+}
