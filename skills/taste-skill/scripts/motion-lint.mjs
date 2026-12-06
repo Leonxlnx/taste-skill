@@ -322,7 +322,7 @@ const RULES = {
   'motion-endless-info': ['INFO', 'an animation that never ends (judged on the page that links this file: a pause button, or a card loop)', ''],
   'motion-no-reduced-info': ['INFO', 'no prefers-reduced-motion rule in this file (judged on the page that links it)', ''],
   'motion-background': ['WARN', 'an animation steps or slides a background position: only a sprite strip ([data-sprite], assets/expressive) moves its background, frame by frame', 'move it with transform and opacity; a sprite sheet goes on a [data-sprite] element with steps(n)'],
-  'motion-stagger': ['WARN', 'a list that comes in item after item (a delay per nth-child or per index)', 'leave the heading and list in place'],
+  'motion-stagger': ['WARN', 'a list that comes in item after item with more than 120ms between the items: the last ones arrive late', 'keep the stagger and shorten its step to 60 to 90ms: data-reveal="stagger" on the list or grid does it (motion.js, 75ms apart, everything in place under reduced motion)'],
 };
 function lint(file) {
   const raw = fs.readFileSync(file, 'utf8');

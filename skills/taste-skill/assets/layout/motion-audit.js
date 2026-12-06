@@ -92,9 +92,15 @@
       group.add(el); sections.set(section, group);
       // 2.5.4 (the motion contract): every section reveals, its heading by line, its content in a stagger, its pictures
       // by clip or scale; a heading cut into words or letters (over 6 parts), a travel over 32px or a blur is still told
+      // 2.5.4 motion-1 (the peak of rule 5): inside the page's big moment or another dealt set piece (a scene, a moment,
+      // a dealt pattern or kit section, a [data-scroll] part) display type may come in by word or letter and travel its
+      // own range, and a scene's parts keep the scene's ranges; the 32px and six-part rules are for reveals
+      const piece = el.closest('[data-big-scene], [data-moment], [data-pattern], [data-scroll]');
+      const display = piece && (el.closest('h1,h2,h3,h4,h5,h6,[data-line],[data-gap]') || parseFloat(getComputedStyle(el).fontSize) >= 40);
+      if (el.closest('[data-big-scene]') || display) return;
       const heading = el.parentElement?.closest('h1,h2,h3,h4,h5,h6');
-      if (heading) { const n = (fragments.get(heading) || 0) + 1; fragments.set(heading, n); if (n === 7) warn('reveal-heavy', heading, 'A heading reveals in more than 6 parts (words or letters): reveal it by line.'); }
-      if (distance > 32 || blur) warn('reveal-heavy', el, distance > 32 ? 'Scroll travel is '+Math.round(distance)+'px (16-32 is the contract).' : 'A blur changes on scroll.');
+      if (heading) { const n = (fragments.get(heading) || 0) + 1; fragments.set(heading, n); if (n === 7) warn('reveal-heavy', heading, 'A heading reveals in more than 6 parts (words or letters): reveal it by line. (Display type inside the dealt big moment, a scene, a moment or a kit section may split further.)'); }
+      if (distance > 32 || blur) warn('reveal-heavy', el, distance > 32 ? 'Scroll travel is '+Math.round(distance)+'px (16-32 is the contract for a reveal; the big moment, a scene or a kit section keeps its own range).' : 'A blur changes on scroll.');
     }
   }
   for (const type of ['animationstart','transitionrun']) document.addEventListener(type, e => {
