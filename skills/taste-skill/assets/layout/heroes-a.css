@@ -103,3 +103,33 @@ main > .hero--bleed-centre { padding: calc(var(--nav) + var(--s-7)) 0 var(--s-9)
   main > .hero--bleed-centre { padding: calc(var(--nav) + var(--s-8)) 0 calc(var(--s-8) + var(--bar, 0px)); }
   .hero--bleed-centre .hero__text { gap: var(--s-4); }
 }
+
+/* ---------------------------------------------------------------- hero--facts-rail
+   The headline and one button on the picture's foot, and under the picture one row of three or four
+   true facts (hours, a price from, a count) on the page ground: a figure in the display face with a
+   small label, no boxes, no rules. The rail is the seam to the next section.
+   <section class="hero hero--facts-rail" data-enter="fade"><img class="hero__bg" ..>
+     <div class="wrap"><div class="hero-text">
+       <div class="hero__text" data-enter-copy><h1>..</h1><div class="btn-row"><a class="btn btn--primary">..</a></div></div>
+       <dl class="hero__rail"><div><dt>Open today</dt><dd>7:00 to 22:00</dd></div> x3 or x4</dl>
+     </div></div></section> */
+main > .hero--facts-rail { --rail: 120px; padding: var(--nav) 0 0; background: var(--p-bg); }
+.hero--facts-rail > .hero__bg { bottom: var(--rail); height: calc(100% - var(--rail)); }
+.hero--facts-rail > .wrap > .hero-text { display: flex; flex-direction: column; height: 100%; }
+.hero--facts-rail .hero__text { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: var(--s-6); padding-bottom: var(--s-7); }
+.hero--facts-rail .hero__text > * { margin: 0; }
+:root:root .hero.hero--facts-rail h1 { font-size: var(--lya-h1, var(--lya-large)); line-height: 1; max-width: 10em; width: auto; }
+.hero__rail {
+  --bg: var(--p-bg); --ink: var(--p-ink); --muted: var(--p-muted); color: var(--p-ink);
+  flex: none; height: var(--rail); margin: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); column-gap: var(--gutter); align-items: center;
+}
+.hero__rail > div { display: flex; flex-direction: column-reverse; gap: var(--s-1); }
+.hero__rail dd { margin: 0; font: var(--display-weight, 400) clamp(22px, .762vw + 19.03px, 30px)/1.1 var(--font-display); letter-spacing: var(--display-tracking, -0.01em); color: var(--p-ink); }
+.hero__rail dt { font-size: var(--t-small); line-height: 1.35; color: var(--p-muted); }
+@media (max-width: 639px) {
+  main > .hero--facts-rail { --rail: 168px; padding-bottom: var(--bar, 0px); }
+  .hero--facts-rail > .hero__bg { height: calc(100% - var(--nav) - var(--rail) - var(--bar, 0px)); bottom: auto; }
+  .hero--facts-rail .hero__text { padding-bottom: var(--s-5); gap: var(--s-5); align-items: stretch; }
+  .hero--facts-rail .hero__text .btn { width: 100%; height: 52px; }
+  .hero__rail { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-4); align-content: center; }
+}

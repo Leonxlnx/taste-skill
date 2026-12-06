@@ -152,6 +152,78 @@
     "a picture with no subject: a stock landscape under a slogan",
     "two buttons side by side outside software"
    ]
+  },
+  {
+   "id": "facts-rail",
+   "name": "Picture with a rail of facts on its foot",
+   "from": "Baths, clinics, restaurants and venues that close the first screen with one row of three to six short facts under the picture: hours, a price from, a count, a temperature",
+   "demo": "hero-facts-rail.html",
+   "job": "The headline at 96px and one button stand on the foot of the picture. Under the picture, on the page ground, one row of three or four true facts closes the screen: a figure in the display face with a small label under it, no boxes and no rules.",
+   "types": {
+    "place": 3,
+    "service": 2,
+    "product": 1
+   },
+   "needs": [
+    "photo|film",
+    "facts"
+   ],
+   "avoid": [],
+   "h1": {
+    "token": "--lya-large",
+    "size": [
+     96,
+     40
+    ],
+    "leading": 1,
+    "lines": [
+     2,
+     3
+    ],
+    "maxChars": 30,
+    "maxCharsAt": {
+     "large": 30,
+     "quiet": 44
+    }
+   },
+   "scales": [
+    "large",
+    "quiet"
+   ],
+   "aligns": [
+    "left"
+   ],
+   "grid": {
+    "picture": "full bleed from the top edge to 120 above the fold",
+    "words": "the h1 (10em wide at most) and one button on the left line, ending 48 above the picture's foot",
+    "rail": "the last 120px of the screen, on the page ground and the container lines: three or four equal cells, each a figure at 30px in the display face over a 14px label",
+    "below": "on a phone the rail is two rows of two under the picture (168px)"
+   },
+   "at1440": {
+    "hero": "900px tall. Content edges at x 80 and 1360.",
+    "h1": "96px on 2 lines. Box 960 × 192px at x 80, y 460.",
+    "picture": "1440 × 780px at x 0, y 0."
+   },
+   "at390": {
+    "hero": "844px tall. Content edges at x 24 and 366.",
+    "h1": "40px on 2 lines. Box 342 × 80px at x 24, y 496.",
+    "picture": "390 × 620px at x 0, y 56."
+   },
+   "moment": "none: the photograph is the hero; the header is clear over the picture from 640px up and becomes the opaque bar when the hero has scrolled away (heroes-a.js; data-header=\"bar\" keeps the bar)",
+   "moments": [],
+   "grounds": [
+    {
+     "id": "photo"
+    }
+   ],
+   "effects": [],
+   "mistakes": [
+    "invented figures: every fact comes from the brief",
+    "more than four cells, or a cell of more than four words",
+    "boxes, chips or rules round the facts",
+    "a lead as well: the rail says it",
+    "the same facts again in the next section"
+   ]
   }
  ]
 }
