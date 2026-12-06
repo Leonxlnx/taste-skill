@@ -377,12 +377,16 @@ export function checkIdea({ rows, signature, idea, lib, kind = null, rowForms = 
   const generic = out.filter(r => r.verdict === 'generic').length;
   return { kind, material: mat, concept: idea.concept || '', rows: out, signature: sig, counts: { rows: out.length, own: out.filter(r => r.verdict === 'own').length, generic, kept: out.filter(r => r.verdict === 'kept').length, alternative: out.filter(r => r.verdict === 'alternative').length } };
 }
+const EXPECTED = new Set(['closing-cta-band', 'footer-link-columns', 'faq-accordion']);
 // at most a third of the rows stay generic (no alternative taken, no "unlike" line); the signature is own
 export function ideaVerdicts(result) {
   const F = [];
-  const n = result.counts.rows, g = result.rows.filter(r => r.verdict === 'generic');
+  // the dealt close, the footer and a FAQ are expected on most pages: they still get their alternatives, but they do not
+  // count toward the third (6 of the 10 r10 plans failed on them alone)
+  const expected = result.rows.filter(r => r.verdict === 'generic' && EXPECTED.has(r.generic)).length;
+  const n = result.counts.rows - expected, g = result.rows.filter(r => r.verdict === 'generic' && !EXPECTED.has(r.generic));
   if (result.signature && result.signature.verdict !== 'own') F.push({ what: 'signature', msg: `the signature${result.signature.id ? ' on #' + result.signature.id : ''} is ${result.signature.verdict === 'alternative' ? 'taken from the library' : 'a generic form'}${result.signature.generic ? ' (' + result.signature.generic + ', on ' + Math.round((result.signature.share || 0) * 100) + '% of studied sites)' : ''}`, fix: 'make the signature your own idea for this content, from the brief: change its row in sections.txt and its line in copy.md, then run idea-check.mjs again' });
-  if (g.length * 3 > n) F.push({ what: 'rows', msg: `${g.length} of ${n} rows stay generic (${g.map(r => '#' + r.id + ' ' + r.generic).join(', ')}); at most a third may`, fix: 'for each, take one of the alternatives idea-check.mjs printed (name its id in the row, or "Take: #id -> <id>" in idea.md) or keep it with "Unlike: #id | <what makes yours unlike the common form>" in idea.md' });
+  if (g.length * 3 > n) F.push({ what: 'rows', msg: `${g.length} of ${n} rows stay generic${expected ? ' (besides the close, the footer and a FAQ)' : ''} (${g.map(r => '#' + r.id + ' ' + r.generic).join(', ')}); at most a third may`, fix: 'for each, take one of the alternatives idea-check.mjs printed (name its id in the row, or "Take: #id -> <id>" in idea.md) or keep it with "Unlike: #id | <what makes yours unlike the common form>" in idea.md' });
   return F;
 }
 

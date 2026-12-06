@@ -200,8 +200,8 @@ world within the limits of `expressive.md`, each naming its source.
    Keep an own idea and build it from the blocks it names, finished to the craft bar. A generic
    row: take one of the alternatives it prints (name its id in the row), or keep it with
    `Unlike: #<id> | <what makes yours unlike the common form>` in idea.md. The signature is never
-   generic, and at most a third of the rows stay generic; the footer, a FAQ and the close may be
-   ordinary. Run it again after every change to the rows [idea-missing, idea-generic]. Browse
+   generic, and at most a third of the other rows stay generic; the footer, a FAQ and the close may be
+   ordinary and do not count. Run it again after every change to the rows [idea-missing, idea-generic]. Browse
    with `library.mjs moves --area big-motion --kind <kind>` and `library.mjs blocks --q "<words>"`.
 
 4. **Deal the frame.**

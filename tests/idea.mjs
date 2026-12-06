@@ -78,7 +78,7 @@ const known = new Set([...lib.moves.map(m => m.id), ...lib.blocks.map(b => b.id)
   assert.equal(row(rec, 'menu').motion?.verdict, 'generic', 'a fade up alone is the generic reveal');
   assert.equal(rec.signature.verdict, 'own');
   assert.equal(rec.counts.generic, 4);
-  assert.match(r.stdout, /OPEN: 4 of 6 rows stay generic/);
+  assert.match(r.stdout, /OPEN: 2 of 4 rows stay generic \(besides the close, the footer and a FAQ\)/);
   assert.deepEqual(['sections.txt', 'copy.md', 'idea.md'].map(f => fs.readFileSync(path.join(dot, f), 'utf8')), before, 'idea-check changed the plan or the notes');
   const j = check(dir, '--json'); assert.equal(j.status, 0); assert.equal(JSON.parse(j.stdout).rows.length, 6);
   assert.equal(check(dir, '--kind', 'castle').status, 2);
@@ -111,10 +111,10 @@ const known = new Set([...lib.moves.map(m => m.id), ...lib.blocks.map(b => b.id)
   // a plan and no idea.json
   let p = project();
   assert.deepEqual(await ids(p.dot), ['idea-missing']);
-  // run: four rows stay generic, a third is two
+  // run: four rows stay generic; the FAQ and the close do not count, so two of the other four stay generic and a third is one
   check(p.dir);
   let f = await ideaGateChecks(p.dot, SKILL);
-  assert.deepEqual(f.map(x => x.check), ['idea-generic']); assert.match(f[0].msg, /4 of 6 rows stay generic/);
+  assert.deepEqual(f.map(x => x.check), ['idea-generic']); assert.match(f[0].msg, /2 of 4 rows stay generic/);
   // the rows change after the check: idea-missing again
   fs.appendFileSync(path.join(p.dot, 'sections.txt'), '#rooms | beat stage | which room | the four rooms as key tags with beds and rates | ground page | family inventory | width content | shows the room keys | built\n');
   f = await ideaGateChecks(p.dot, SKILL);
