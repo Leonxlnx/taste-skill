@@ -12,7 +12,8 @@
 /* sec-figures-one-giant-counted-figure: a band in the brand colour. A short heading at the top left, then one figure in the display face set almost as
    wide as the page (about 24% of the screen's width per line height), counted up over 1.8s as it arrives and scaled
    from 94% to 100% as the section crosses the screen. Under it, on the right half, one sentence and a link. Nothing
-   else. On a phone the figure still spans the full width. */
+   else: the figure is the section's picture, and data-figure="giant" tells the checker so (one figure, set at twice
+   the h2 or more and half the section wide or wider). On a phone the figure still spans the full width. */
 [data-pattern="sec-figures-one-giant-counted-figure"] {
   overflow-x: clip;
   & h2 { max-width: 16ch; }
@@ -30,7 +31,7 @@
 <section data-pattern="sec-figures-one-giant-counted-figure" class="brand-game ground-inverse">
 <div class="wrap">
     <h2 data-reveal="lines">Sunday was our busiest night</h2>
-    <div class="fig" data-reveal="count" data-m-count-ms="1800" data-scroll="scrub" data-range="enter">64,112</div>
+    <div class="fig" data-figure="giant" data-reveal="count" data-m-count-ms="1800" data-scroll="scrub" data-range="enter">64,112</div>
     <div class="foot"><div data-reveal="up"><p>Commanders in orbit at once, across 1,004 systems, without a queue.</p><a class="m-line" href="#status">See live server status</a></div></div>
   </div>
 </section>
