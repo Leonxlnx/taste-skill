@@ -1,0 +1,24 @@
+{
+ "parts": [
+  {
+   "id": "nav-corners",
+   "part": "nav",
+   "file": "assets/parts/nav-corners.html",
+   "kinds": [
+    "service",
+    "place",
+    "product"
+   ],
+   "needs": {
+    "links": "4 to 6 behind the word Menu",
+    "hero": "a full-bleed photograph or a plain ground; no bar is drawn"
+   },
+   "motion": [
+    "scroll:ink-follows-section",
+    "menu:full-overlay",
+    "hover:underline"
+   ],
+   "summary": "No bar and no ground: the name fixed in the top left corner, the words Menu and Contact fixed in the top right, both taking the ink of the section under them, light over a photograph or a dark ground and dark over a light one. Menu opens a full dark overlay with the destinations at display size."
+  }
+ ]
+}
