@@ -359,10 +359,28 @@ export function motionLib() {
   // a range a visitor sees between two read transforms: about 80px of travel or .15 of scale over a full pass of the
   // screen, read here at the walk's steps (which catch about four fifths of a pass): 60px, .12, 8 degrees, or half the
   // opacity (2.5.4 motion-1: r10 pages passed on pictures scaling .93 to 1)
-  const seen = (a, b, ka, kb) => {
+  // (full: the two ends of a move's whole range, read from its keyframes, take the whole measure: 80px, .15)
+  const seen = (a, b, ka, kb, full = false) => {
     const d = a.map((x, i) => Math.abs(x - b[i]));
-    return Math.max(d[0], d[1], d[2], d[3], d[8]) >= 12 || Math.max(d[4], d[5], d[6], d[7]) >= 60 || d[9] >= 8
+    return Math.max(d[0], d[1], d[2], d[3], d[8]) >= (full ? 15 : 12) || Math.max(d[4], d[5], d[6], d[7]) >= (full ? 80 : 60) || d[9] >= 8
       || Math.abs(parseFloat(ka) - parseFloat(kb)) >= 0.5;
+  };
+  // the whole range of a scroll-timeline animation, whatever part of its pass the walk caught (a part near the end of
+  // the page never finishes its pass): its own first and last keyframe set on its target, and what the target and the
+  // parts inside it then show. Keyframes of custom properties (the kit's --m-p) are set as properties.
+  const fullRange = (a) => {
+    const t = a.effect.target, kf = a.effect.getKeyframes ? a.effect.getKeyframes() : [];
+    if (kf.length < 2) return false;
+    const first = kf[0], last = kf[kf.length - 1];
+    const props = Object.keys(first).filter((k) => !/^(offset|easing|composite|computedOffset)$/.test(k) && first[k] !== last[k]);
+    if (!props.length) return false;
+    const els = [t, ...t.querySelectorAll('*')].slice(0, 80), old = t.getAttribute('style');
+    const css = (k) => (k.startsWith('--') ? k : k === 'cssFloat' ? 'float' : k.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase()));
+    const at = (f) => { t.style.setProperty('animation', 'none', 'important'); t.style.setProperty('transition', 'none', 'important'); for (const k of props) t.style.setProperty(css(k), f[k], 'important'); return els.map((e) => key(getComputedStyle(e))); };
+    let hit = false;
+    try { const A = at(first), B = at(last); hit = els.some((e, i) => seen(nums(A[i]), nums(B[i]), A[i], B[i], true)); } catch { /* a value the property does not take */ }
+    if (old == null) t.removeAttribute('style'); else t.setAttribute('style', old);
+    return hit;
   };
   const dist = (a, b) => Math.max(...a.map((x, i) => Math.abs(x - b[i])));
   // the tracked parts: everything in the sections but the inside of an svg, four thousand at most
@@ -451,7 +469,7 @@ let range = 0, visible = false; for (const [i, a] of vals.entries()) for (const 
       const t = a.effect && a.effect.target, tl = a.timeline;
       if (!(t instanceof Element) || !tl || tl === document.timeline) continue;
 // (it follows the scroll by definition; it counts when it, or a part inside it, covers a visible range)
-      const s = secs.find((x) => x.contains(t)); if (s) timelines.push({ s: nameOf(s), el: sel(t), seen: [...wide].some((e) => e === t || t.contains(e)) });
+      const s = secs.find((x) => x.contains(t)); if (s) timelines.push({ s: nameOf(s), el: sel(t), seen: [...wide].some((e) => e === t || t.contains(e)) || fullRange(a) });
     }
     return { rows, hero: heroRow, timelines, steps: n };
   }
