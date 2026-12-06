@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-bento-checkerboard-photo-and-colour</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-bento-checkerboard-photo-and-colour: four cards, 24px apart, in two rows on the 12-column grid: 5 and 7 columns, then 7 and 5. The two narrow cards are
+   text only, one in the brand colour and one dark, set diagonally; each holds a display title and a
+   link. The two wide cards hold their words on three grid columns and a photograph filling the other four to the
+   card's edges. Cards rise one after another; a photograph grows 4% under the pointer. On a
+   phone the cards stack and each photograph sits over its words. */
+[data-pattern="sec-bento-checkerboard-photo-and-colour"] {
+  & h2 { max-width: 16ch; }
+  & .board { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-5); }
+  & .c { display: flex; min-height: 320px; border-radius: var(--r-lg); overflow: clip; background: var(--surface); }
+  & .c--5 { grid-column: span 5; } & .c--7 { grid-column: span 7; }
+  & .words { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: start; gap: var(--s-4); padding: var(--s-6); }
+  & h3 { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(30px, 3vw, 44px); line-height: 1.05; max-width: 11ch; }
+  & .words p { margin-top: auto; padding-top: var(--s-5); max-width: 26ch; color: inherit; }
+  & .c--5 .more { margin-top: auto; }
+  & .more:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  & .words .more { font-weight: 500; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  & figure { flex: 1 1 0; min-width: 0; margin: 0; }
+  & figure img { width: 100%; height: 100%; object-fit: cover; }
+  & .c--7 .words { flex: none; width: calc(3 * (100% + var(--s-5)) / 7); }
+  & .c--colour { background: var(--p-accent); color: var(--p-accent-ink); --action: var(--p-accent-ink); }
+  & .c--dark { background: var(--p-inv-bg); color: var(--p-inv-ink); --action: var(--p-inv-ink); }
+}
+@media (max-width: 899px) {
+  [data-pattern="sec-bento-checkerboard-photo-and-colour"] .c--5, [data-pattern="sec-bento-checkerboard-photo-and-colour"] .c--7 { grid-column: 1 / -1; }
+  [data-pattern="sec-bento-checkerboard-photo-and-colour"] .c { min-height: 280px; }
+  [data-pattern="sec-bento-checkerboard-photo-and-colour"] .c--7 .words { width: 50%; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-bento-checkerboard-photo-and-colour"] .board { gap: var(--s-4); }
+  [data-pattern="sec-bento-checkerboard-photo-and-colour"] .c { flex-direction: column; min-height: 0; }
+  [data-pattern="sec-bento-checkerboard-photo-and-colour"] .c figure { order: -1; flex: none; aspect-ratio: 3 / 2; }
+  [data-pattern="sec-bento-checkerboard-photo-and-colour"] .words, [data-pattern="sec-bento-checkerboard-photo-and-colour"] .c--7 .words { width: auto; padding: var(--s-5); gap: var(--s-3); }
+  [data-pattern="sec-bento-checkerboard-photo-and-colour"] .words .more { padding-block: 10px; margin-block: -10px; }
+  [data-pattern="sec-bento-checkerboard-photo-and-colour"] .words p { padding-top: var(--s-4); }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-bento-checkerboard-photo-and-colour" class="brand-product ground-base">
+<div class="wrap">
+    <h2 data-reveal="lines">Fresh, and you know when</h2>
+    <div class="board" data-reveal="stagger">
+      <div class="c c--5 c--colour" data-hover="lift"><div class="words"><h3>Roasted every Tuesday</h3><a class="more" href="#calendar">See the roast calendar</a></div></div>
+      <div class="c c--7 m-zoom"><div class="words"><h3>Six farms, all named</h3><p>Whole lots from growers we visit each year.</p><a class="more" href="#farms">Meet the farms</a></div>
+        <figure><img src="../photos/img/m61713130-1200.webp" alt="Two hands holding a heap of roasted coffee beans" loading="lazy"></figure></div>
+      <div class="c c--7 m-zoom"><div class="words"><h3>A recipe per coffee</h3><p>Tested on a home kettle, not a lab bench.</p><a class="more" href="#guides">Brew guides</a></div>
+        <figure><img src="../photos/img/m58799075-1200.webp" alt="A kettle pouring into a paper filter above a glass carafe" loading="lazy"></figure></div>
+      <div class="c c--5 c--dark" data-hover="lift"><div class="words"><h3>Pause any week</h3><a class="more" href="#subscribe">How subscriptions work</a></div></div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
