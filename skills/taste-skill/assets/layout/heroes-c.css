@@ -418,3 +418,48 @@ main > .hero--marquee-name > .wrap > .hero__in { display: grid; grid-template-co
   .hero--marquee-name .hero__media { grid-column: 1 / -1; grid-row: 3; }
   .hero--marquee-name .hero__band { bottom: 12svh; }
 }
+
+/* ---------------------------------------------------------------- title-page
+   The first screen is set like the title page of a book, on one colour: a note in each top corner in place of a
+   header, the name centred on two lines, one line that says what it is, then a contents list of five to seven
+   rows (a word, a dotted leader, a numeral), which is the page's navigation. An imprint row closes the screen:
+   a note at each end and the one button in the middle. No picture, no header bar.
+   <section class="hero hero--title-page" data-statement><div class="wrap"><div class="hero-text hero__in">
+   <div class="hero__corners"><p>..</p><p>..</p></div>
+   <div class="hero__page"><h1>Name<br><em>second line</em></h1><p class="hero__lead">..</p>
+   <nav class="hero__contents" aria-label="Main"><ol><li><a href=".."><span>Word</span><i aria-hidden="true"></i><span>I</span></a></li> ..</ol></nav></div>
+   <div class="hero__imprint"><p>..</p><a class="btn btn--primary">..</a><p>..</p></div></div></div></section> */
+main > .hero--title-page { min-height: var(--vh100, 100svh); }
+:root:root main > .hero--title-page { padding-block: var(--s-6); }
+.hero--title-page .hero__in { justify-content: space-between; align-items: stretch; gap: var(--s-6); max-width: none; text-align: center; }
+.hero--title-page :is(.hero__corners, .hero__imprint) { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; column-gap: var(--gutter); font-size: var(--t-small); line-height: 1.45; color: var(--ink); }
+.hero--title-page .hero__corners { grid-template-columns: 1fr 1fr; align-items: start; }
+.hero--title-page .hero__imprint { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.hero--title-page .hero__imprint > p { grid-column: span 4; }
+.hero--title-page .hero__imprint > .btn { grid-column: span 4; justify-self: center; }
+.hero--title-page :is(.hero__corners, .hero__imprint) > p { margin: 0; text-align: left; }
+.hero--title-page :is(.hero__corners, .hero__imprint) > p:last-child { text-align: right; }
+.hero--title-page .hero__page { display: grid; justify-items: center; }
+:root:root .hero--title-page h1 { font-size: clamp(54px, max(9.4vw, 9svh), min(136px, 15svh)); line-height: .98; letter-spacing: -.025em; max-width: 100%; width: auto; margin: 0; text-wrap: balance; }
+.hero--title-page h1 > em { font-style: italic; }
+:root:root .hero--title-page .hero__page > .hero__lead { margin: var(--s-6) 0 0; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.35; color: var(--ink); max-width: 44ch; text-wrap: balance; }
+.hero--title-page { --hc-w: min(100vw - 2 * var(--gut), var(--container)); }
+.hero--title-page .hero__contents { width: calc((var(--hc-w) + var(--gutter)) * 2 / 3 - var(--gutter)); margin-top: var(--s-6); }   /* columns 3 to 10 */
+.hero--title-page .hero__contents > ol { list-style: none; margin: 0; padding: 0; }
+.hero--title-page .hero__contents a { display: flex; align-items: baseline; gap: var(--s-3); min-height: 48px; padding-block: 11px; box-sizing: border-box; font-size: clamp(17px, 1.4vw, 20px); line-height: 26px; font-weight: 500; color: var(--ink); text-decoration: none; }
+.hero--title-page .hero__contents a > i { flex: 1 1 auto; border-bottom: 1px dotted currentColor; opacity: .6; translate: 0 -5px; }
+.hero--title-page .hero__contents a > span:last-child { font-family: var(--font-display); font-size: 1.1em; font-weight: 400; }
+.hero--title-page .hero__contents a > span:first-child { transition: translate 300ms cubic-bezier(.22, .8, .3, 1); }
+.hero--title-page .hero__contents a:is(:hover, :focus-visible) > span:first-child { translate: 8px 0; }
+.hero--title-page .hero__contents a:is(:hover, :focus-visible) > i { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .hero--title-page .hero__contents a > span:first-child { transition: none; } }
+@media (max-width: 639px) {
+  :root:root main > .hero--title-page { padding-block: var(--s-5); }
+  .hero--title-page .hero__in { gap: var(--s-5); }
+  .hero--title-page .hero__contents { margin-top: var(--s-6); width: 100%; }
+  .hero--title-page .hero__contents a { min-height: 44px; padding-block: 9px; }
+  :root:root .hero--title-page h1 { font-size: 56px; }
+  .hero--title-page .hero__imprint { grid-template-columns: 1fr 1fr; row-gap: var(--s-4); }
+  .hero--title-page .hero__imprint > p { grid-column: auto; }
+  .hero--title-page .hero__imprint > .btn { grid-column: 1 / -1; grid-row: 2; width: 100%; justify-self: stretch; }
+}

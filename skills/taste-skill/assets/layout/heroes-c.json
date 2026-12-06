@@ -677,6 +677,86 @@
     "letters crossing a face",
     "no still state: the name rests on the left line"
    ]
+  },
+  {
+   "id": "title-page",
+   "name": "Title page with a contents list",
+   "from": "festivals, schools, studios and small houses that set their first screen like the title page of a book: the name centred, one line under it, a short contents list with numerals, and small notes in the corners",
+   "demo": "hero-title-page.html",
+   "job": "The first screen is a title page on one colour. A small note stands in each top corner in place of a header (when, where). The name is centred on two lines at 96 to 136px, the second line in the face's italic; one line under it says what this is. Then a contents list of five to seven rows on columns 3 to 10: a word at the left, a dotted leader, a numeral at the right. The rows are the page's navigation and each links to its section. An imprint row closes the screen: a note at each end, the one button in the middle. No picture, no header bar, no logo.",
+   "types": {
+    "place": 2,
+    "service": 2,
+    "product": 1,
+    "gaming": 0,
+    "software": 0
+   },
+   "needs": [
+    "ground"
+   ],
+   "avoid": [
+    "photo",
+    "film",
+    "ui",
+    "object"
+   ],
+   "h1": {
+    "token": "clamp(54px, max(9.4vw, 9svh), min(136px, 15svh)), 56px on a phone; the name, the second line in italic",
+    "size": [
+     135,
+     56
+    ],
+    "leading": 0.98,
+    "lines": [
+     2,
+     2
+    ],
+    "maxChars": 16,
+    "maxCharsAt": {
+     "display": 16,
+     "large": 16,
+     "quiet": 16
+    }
+   },
+   "grid": {
+    "corner notes": "columns 1 to 6 and 7 to 12 at the top, set left and right",
+    "h1, line and contents": "centred on the container; the contents on columns 3 to 10",
+    "imprint": "a note on columns 1 to 4, the button centred on columns 5 to 8, a note on columns 9 to 12 set right"
+   },
+   "at1440": {
+    "hero": "900px tall, one colour, no header bar. Content edges at x 80 and 1360.",
+    "h1": "135px on 2 lines, centred, 474px wide at y 112.",
+    "line": "22px on 1 line under the name.",
+    "contents": "6 rows of 48px on columns 3 to 10 (845px), 20px words.",
+    "imprint": "a 44px button centred on the foot line, a 14px note at each end; corner notes at y 32."
+   },
+   "at390": {
+    "hero": "844px tall. Content edges at x 24 and 366.",
+    "h1": "56px on 2 lines, centred, at y 150.",
+    "line": "18px on 2 lines.",
+    "contents": "6 rows of 44px across the full width.",
+    "imprint": "the two notes side by side, the button full width under them."
+   },
+   "moment": "none of its own: a hovered or focused row moves its word 8px to the right over 300ms and its leader darkens. Still under reduced motion.",
+   "moments": [],
+   "grounds": [],
+   "effects": [],
+   "scales": [
+    "display",
+    "large"
+   ],
+   "aligns": [
+    "centre"
+   ],
+   "mistakes": [
+    "more than seven rows, or fewer than five",
+    "a header bar or a logo above the title page",
+    "rows that link nowhere: each row is a section of this page",
+    "a picture: the title page is type on one colour",
+    "a business that has to explain itself in a paragraph",
+    "capitals in a monospace face for the rows",
+    "numerals that mean nothing next to rows that are not in that order on the page"
+   ]
   }
  ]
 }
