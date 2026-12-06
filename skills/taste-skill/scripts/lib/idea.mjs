@@ -22,27 +22,28 @@ export const CRAFT = [
   ['pin', 3, /\bpin(?:s|ned|ning)?\b|\bheld (?:stage|screen|in place)\b|\bstays? (?:put|in place|where it is)\b|\bholds? (?:still|in place|for)\b|\bsticky stage\b/i],
   ['sticky', 3, /\bsticky\b|position: ?sticky|\bsticks?\b/i],
   ['scrub', 3, /\bscrub(?:s|bed|bing)?\b|scroll progress|--m-p\b|\bwith (?:the )?(?:page )?scroll\b|\bby (?:the )?scroll\b|\bas (?:it|you|the page|the section|the visitor|one) scrolls?\b|\bscroll-driven\b|\bscroll drives?\b|\bscroll(?:ing)? (?:moves|turns|fills|draws|carries)\b/i],
-  ['steps', 2, /\bsteps?\b|\bstages?\b|\bchapters?\b/i],
+  ['steps', 2, /\b(?:two|three|four|five|six|[2-6]) (?:\w+ )?(?:steps|stages|states|chapters)\b|\bstep by step\b|\b(?:each|per|one) (?:step|stage|chapter)\b|\bsteps? (?:scroll|change|pass|rail)\b|\bchapters\b/i],
   ['mask', 3, /\bmask(?:s|ed)?\b|\bclip(?:s|ped|-path)?\b|\bwipes?\b|\biris\b|\bcover (?:draws|lifts)\b/i],
   ['letters', 3, /\bletters?\b|\bglyphs?\b|\bper-letter\b|\bletter by letter\b/i],
   ['lines', 3, /\bby line\b|\blines? rises?\b|\bline by line\b|\bheading lines\b|\bsplit (?:text|reveal)\b|\btext split\b/i],
   ['words', 3, /\bwords? (?:light|rise|take)\b|\bword by word\b|\bwords light up\b/i],
-  ['count', 3, /\bcount(?:s|ed|ing)? ?up\b|\bcounts?\b|\bcounter\b|\bodometer\b|\bdigits? roll|\btally\b|\bnumerals?\b|data-m-count/i],
+  ['count', 3, /\bcount(?:s|ed|ing)? ?(?:up|down)\b|\b(?:re)?counted\b|\brecounts?\b|\bcounts? as\b|\bodometer\b|\bdigits? roll|\btally\b|\bnumerals?\b|data-m-count|data-reveal="?count|\bcounter (?:rolls|runs|turns)\b|\b(?:a|the) [\w-]+ counter\b/i],
   ['horizontal', 3, /\bhorizontal\b|\bsideways\b|\bpan(?:s|ned|ning)?\b|\bleft to right\b|\bright to left\b|\bside-?scroll/i],
   ['marquee', 3, /\bmarquee\b|\bticker\b|\bdrifts? sideways\b/i],
   ['draw', 3, /\bstroke(?:-draw)?\b|\bline draws\b|\bdraws? (?:itself|in|on|out|its)\b|\bredraws?\b|data-m-draw|\btraces?\b|\bpath draws\b|\bdrawn on\b/i],
   ['parallax', 3, /\bparallax\b|\bslower than the page\b|\bdrifts? (?:slower|inside|down)\b|\blayers? (?:of|at) (?:different )?(?:depth|speed)/i],
-  ['scale', 3, /\bgrows?\b|\bscales? (?:up|down|from|to)\b|\bscaled\b|\bzoom(?:s|ed|ing)?\b|\bto full (?:width|bleed)\b|\bshrinks?\b/i],
+  ['scale', 3, /\bgrows?\b|\bscales? (?:up|down|from|to)\b|\bscaled\b|\bzooms? (?:in|out|into)\b|\bzoomed\b|\bzooming\b|\bto full (?:width|bleed)\b|\bshrinks?\b/i],
   ['map', 2, /\bmaps?\b|\broute\b|\bfloor ?plans?\b|\bseat(?:ing)? plan\b|\broom plan\b|\bcoordinates\b|\bplan of the\b/i],
   ['timeline', 2, /\btimeline\b|\bcalendar\b|\btime ?bar\b|\bhour axis\b|\bplayhead\b|\bschedule\b|\bweek strip\b|\bday by day\b|\bnight by night\b|\bclock\b/i],
   ['compare', 2, /\bcompar(?:e|es|ed|ison|ing)\b|\bbefore and after\b|\bbefore\/after\b|\bvs\b|\bversus\b|\btwo states\b|\bseasons?\b|\bwinter\b.*\bsummer\b|\bside by side\b/i],
   ['3d', 3, /\b3d\b|three\.js|\bwebgl\b|\bperspective\b|\brotate[xyz]\b|\bin space\b|\bshaders?\b|\bturns? in depth\b/i],
-  ['colour', 3, /\bcolou?r turn\b|\bturns? (?:to )?(?:its |the |a )?(?:own |new |dark |second )?(?:ground|colou?r)\b|\bground (?:change|turns)\b|\bcolou?r (?:shift|change|carried|fills?)\b|\bwarms? from\b|\bfills? (?:in|with) (?:the )?colou?r\b|\bin the colou?r\b/i],
+  ['colour', 3, /\bcolou?r turn\b|\bturns? (?:to )?(?:its |the |a )?(?:own |new |dark |second )?(?:ground|colou?r)\b|\bground (?:change|turns)\b|\bcolou?r (?:shift|change|carried|fills?)\b|\bwarms? from\b|\bfills? with (?:the )?colou?r\b/i],
   ['stack', 3, /\bstack(?:s|ed|ing)?\b|\bone over the other\b|\bpiles?\b|\bsheets? (?:slide|stick|pile)\b/i],
   ['reveal', 1, /\breveal(?:s|ed)?\b|\brises? in\b|\bfades? in\b|\bopens? by\b/i],
   ['hover', 2, /\bhover\b|\bpointer\b|\bcursor\b|\bcrosshair\b/i],
   ['drag', 3, /\bdrag(?:s|ged|ging)?\b|\bslider\b|\brange input\b|\bscrubber\b/i],
-  ['toggle', 2, /\btoggles?\b|\bswitch(?:es|er)?\b|\btabs?\b|\bchips?\b|\bsegmented\b|\bpress (?:winter|summer|one)\b/i],
+  // (a capital Switch is a games console, never a control)
+  ['toggle', 2, /\b(?:[Tt]oggles?|[Tt]abs?|[Cc]hips?|[Ss]egmented)\b|\bswitch(?:es|er|ed)?\b|\bpress (?:[Ww]inter|[Ss]ummer|one)\b/],
   ['stepper', 2, /\bstepper\b|\bquantity\b|\bparty size\b|\bplus and minus\b|\bcount stepper\b/i],
   ['form', 2, /\bforms?\b|\bfields?\b|\bbooking\b|\border (?:pad|form|slip)\b|\benquir(?:y|ies)\b|\bcheckout\b/i],
   ['chart', 2, /\bcharts?\b|\bbar chart\b|\bgraphs?\b|\bmeters?\b|\bgauges?\b|\bscale from\b|\breadouts?\b|\bdistribution\b/i],
@@ -65,7 +66,7 @@ export function nounsOf(text) {
   const out = new Set();
   for (const w of String(text || '').toLowerCase().replace(/[^a-z0-9 -]+/g, ' ').split(/[\s-]+/)) {
     if (w.length < 4 || STOP.has(w) || /\d/.test(w)) continue;
-    out.add(/(?:series|species|ss|us|is)$/.test(w) ? w : w.length > 5 && /ies$/.test(w) ? w.replace(/ies$/, 'y') : /(?:ches|shes|xes)$/.test(w) ? w.slice(0, -2) : w.replace(/s$/, ''));
+    out.add(/(?:series|species|ss|us|is)$/.test(w) ? w : w.length > 5 && /ies$/.test(w) ? w.replace(/ies$/, 'y') : /(?:ches|shes|xes|sses)$/.test(w) ? w.slice(0, -2) : w.replace(/s$/, ''));
   }
   return out;
 }
@@ -140,8 +141,8 @@ const TUNE = {
   'closing-cta-band': { families: ['closing-action', 'close', 'cta', 'closing', 'close-cta'] },
   'team-grid': { families: ['team', 'people', 'team-grid'] },
   'product-grid-rail': { families: ['product-shelf', 'products', 'shop', 'product-grid', 'product-row'], also: /\bcaptioned row of (?:photographs|photos|pictures|cards)\b|\b(?:four|six|eight) (?:products|plates|cards|items|pieces)\b/i },
-  'hairline-rows': { families: ['specifications', 'spec-rows', 'specs'], also: /\bruled (?:size |spec |price )?(?:table|list|rows)\b|\bspec rows\b/i },
-  'zigzag-rows': { families: ['split', 'zigzag', 'alternating'], also: /\bbeside (?:the |a |its )?(?:photo|photograph|picture|image)\b/i, notFamilies: ['hero'] },
+  'hairline-rows': { families: ['specifications', 'spec-rows', 'specs'], also: /\bruled (?:size |spec |price )?(?:table|list|rows)\b/i },
+  'zigzag-rows': { families: ['split', 'zigzag', 'alternating'], also: /\bbeside (?:the |a |its )?(?:photo|photograph|picture|image)\b/i, notFamilies: ['hero'], alsoFamilies: ['split', ''] },
   'carousel-arrows': { pattern: /\bcarousel\b|\bslideshow\b|\bwith arrows\b|\b(?:card|photo|product|image|review|testimonial|logo|news) slider\b|\bslider of\b/i },
   'news-cards': { pattern: /\bnews\b|\bblog\b|\blatest articles\b|\bjournal (?:cards|entries|posts)\b|\barticle cards\b/i },
   'map-list': { pattern: /\bmap with (?:a )?(?:list|pins)\b|\blocations list\b|\bembedded map\b|\bgoogle map\b|\bmap embed\b/i },
@@ -158,7 +159,7 @@ const asRegex = p => { try { return new RegExp('\\b(?:' + p + ')', 'i'); } catch
 export function genericMatcher(generic) {
   const forms = (generic?.forms || []).map(g => {
     const t = TUNE[g.id] || {};
-    return { ...g, re: t.pattern || asRegex(g.pattern), also: t.also || null, not: t.not || null, families: t.families || [], notFamilies: t.notFamilies || [], test: t.test || null, motionOnly: !!t.motionOnly };
+    return { ...g, re: t.pattern || asRegex(g.pattern), also: t.also || null, not: t.not || null, families: t.families || [], notFamilies: t.notFamilies || [], alsoFamilies: t.alsoFamilies || null, test: t.test || null, motionOnly: !!t.motionOnly };
   });
   // the row's form, family and subject (not its question or thread, which say what the visitor asks, not what is built)
   const rowMatch = row => {
@@ -169,7 +170,7 @@ export function genericMatcher(generic) {
       if (g.motionOnly || g.notFamilies.includes(fam)) continue;
       if (g.not && g.not.test(text) && !g.families.includes(fam)) continue;
       const by = g.families.includes(fam) ? 'family' : g.test ? (g.test(row) ? 'form' : null)
-        : (g.re && g.re.test(text)) || (g.also && g.also.test(text)) ? 'words' : null;
+        : (g.re && g.re.test(text)) || (g.also && (!g.alsoFamilies || g.alsoFamilies.includes(fam)) && g.also.test(text)) ? 'words' : null;
       if (by) hits.push({ g, by });
     }
     // the family names the form first; else the most common form the words name
@@ -208,44 +209,63 @@ const moveFits = (m, kind, mat) => fitsKind(m.fits, kind) && !(m.needs || []).so
 const blockFits = (b, kind, mat) => fitsKind(b.fits, kind) && !((b.needs || []).includes('photos') && !mat.photos) && !((b.needs || []).includes('ui') && !mat.ui);
 
 // a score of shared craft words (weighted) and shared nouns (a little)
+// (divided by the root of the other side's craft weight, so a block with many craft words, a long scene, does not win
+// on breadth alone)
 function score(terms, nouns, otherTerms, otherNouns) {
-  let s = 0;
+  let s = 0, all = 0;
   const shared = [];
+  for (const t of otherTerms) all += CRAFT_WEIGHT[t] || 1;
   for (const t of terms) if (otherTerms.has(t)) { s += CRAFT_WEIGHT[t] || 1; shared.push(t); }
   let n = 0;
   for (const w of nouns) if (otherNouns.has(w)) n++;
-  return { s: s + Math.min(n, 6) * 0.5, shared, nouns: n };
+  return { s: (s / Math.sqrt(Math.max(all, 4))) * 2 + Math.min(n, 4) * 0.35, shared, nouns: n };
+}
+// the attributes an idea names in so many words (data-scroll="scrub", data-m-progress): those blocks first
+export function attributesNamed(text, lib) {
+  const out = [];
+  for (const m of String(text || '').matchAll(/\b(data-[a-z]+(?:-[a-z]+)*)(?:\s*=\s*["']?([a-z-]+))?/gi)) {
+    const id = 'attr:' + m[1].toLowerCase() + (m[2] ? '=' + m[2].toLowerCase() : '');
+    const b = lib.blocks.find(x => x.id === id) || lib.blocks.find(x => x.id === 'attr:' + m[1].toLowerCase());
+    if (b && !out.includes(b)) out.push(b);
+  }
+  return out;
 }
 const one = s => { const t = String(s || '').replace(/\s+/g, ' ').trim(); const m = t.match(/^(.{20,170}?[.;])(?:\s|$)/); return m ? m[1] : t.length > 170 ? t.slice(0, 167).replace(/\s+\S*$/, '') + '...' : t; };
 
 // the blocks that build an own idea: the best by shared craft words, a motion attribute first when the idea moves,
 // at most two of a type, five in all
-export function blocksFor(text, lib, kind, mat, n = 5) {
+// (a hero row takes the hero's entrance, moments and kit heroes; a content row never a nav or footer recipe)
+export function blocksFor(text, lib, kind, mat, n = 5, { hero = false, close = false } = {}) {
   const terms = craftTerms(text), nouns = nounsOf(text);
-  const ranked = lib.blocks.filter(b => blockFits(b, kind, mat)).map(b => ({ b, ...score(terms, nouns, new Set((b.keywords || []).filter(k => k in CRAFT_WEIGHT)), new Set((b.keywords || []).filter(k => !(k in CRAFT_WEIGHT)))) }))
-    .filter(x => x.shared.some(t => (CRAFT_WEIGHT[t] || 1) >= 2) || x.nouns >= 2).sort((a, b) => b.s - a.s || a.b.id.localeCompare(b.b.id));
+  // a scene or moment made for one place on the page (the hero, the close) goes only there
+  const slotOk = b => !Array.isArray(b.slots) || !b.slots.length || (hero ? b.slots.includes('hero') : close ? b.slots.includes('close') || b.slots.some(x => !['hero', 'close'].includes(x)) : b.slots.some(x => !['hero', 'close'].includes(x)));
+  const fitsRow = b => slotOk(b) && (hero ? ['attribute', 'moment', 'scene'].includes(b.type) || b.id.startsWith('hero-') : !/^(?:navigation|footers)$/i.test(b.group || '') && !b.id.startsWith('hero-'));
+  const ranked = lib.blocks.filter(b => blockFits(b, kind, mat) && fitsRow(b)).map(b => ({ b, ...score(terms, nouns, new Set((b.keywords || []).filter(k => k in CRAFT_WEIGHT)), new Set((b.keywords || []).filter(k => !(k in CRAFT_WEIGHT)))) }))
+    .filter(x => x.shared.some(t => (CRAFT_WEIGHT[t] || 1) >= 2) || x.nouns >= 3).sort((a, b) => b.s - a.s || a.b.id.localeCompare(b.b.id));
   const out = [], perType = {};
-  const attr = ranked.find(x => x.b.type === 'attribute' && x.shared.some(t => CRAFT_WEIGHT[t] === 3));
+  for (const b of attributesNamed(text, lib).slice(0, 3)) { out.push({ b, shared: ['named'] }); perType.attribute = (perType.attribute || 0) + 1; }
+  const attr = !out.length && ranked.find(x => x.b.type === 'attribute' && x.shared.some(t => CRAFT_WEIGHT[t] === 3));
   if (attr) { out.push(attr); perType.attribute = 1; }
   for (const x of ranked) {
     if (out.length >= n) break;
-    if (out.includes(x) || (perType[x.b.type] || 0) >= 2) continue;
+    if (out.some(o => o.b === x.b) || (perType[x.b.type] || 0) >= (x.b.type === 'attribute' ? 3 : 2)) continue;
     perType[x.b.type] = (perType[x.b.type] || 0) + 1;
     out.push(x);
   }
   return out.map(x => ({ id: x.b.id, type: x.b.type, does: x.b.does, where: x.b.where, why: x.shared.join(', ') }));
 }
 // the studied moves whose mechanics are closest to the idea, as references for the craft
-export function movesFor(text, lib, kind, mat, n = 3) {
+export function movesFor(text, lib, kind, mat, n = 3, skipAreas = []) {
   const terms = craftTerms(text), nouns = nounsOf(text);
-  return lib.moves.filter(m => moveFits(m, kind, mat)).map(m => {
+  return lib.moves.filter(m => moveFits(m, kind, mat) && !skipAreas.includes(m.area)).map(m => {
     const body = [m.what, m.mechanics, m.rebuild].join(' ');
     return { m, ...score(terms, nouns, craftTerms(body), nounsOf(body)) };
   }).filter(x => x.shared.some(t => (CRAFT_WEIGHT[t] || 1) >= 2)).sort((a, b) => b.s - a.s || b.m.seen - a.m.seen || a.m.id.localeCompare(b.m.id)).slice(0, n)
     .map(x => ({ id: x.m.id, level: x.m.level, what: one(x.m.what), rebuild: one(x.m.rebuild), why: x.shared.join(', ') }));
 }
 // the alternatives to a generic form that fit the page: the study's own list first, then kit sections of the same form
-export function alternativesFor(g, row, lib, kind, mat, forms = []) {
+// (a kit section that is itself a generic form, a carousel with arrows, is never offered in its place)
+export function alternativesFor(g, row, lib, kind, mat, forms = [], matcher = null) {
   const out = [];
   const byBlock = new Map(lib.blocks.map(b => [b.id, b]));
   const byMove = new Map(lib.moves.map(m => [m.id, m]));
@@ -256,15 +276,19 @@ export function alternativesFor(g, row, lib, kind, mat, forms = []) {
       if (b && blockFits(b, kind, mat)) out.push({ id: b.id, type: b.type, does: one(b.does) + (note ? ' (' + note + ')' : ''), where: b.where });
     } else {
       const m = byMove.get(id);
-      if (m && moveFits(m, kind, mat)) out.push({ id: m.id, type: 'move', level: m.level, does: one(m.what) });
+      // the study's own pick fits the page's material; its kinds say where it was seen, so a fitting kind comes first
+      if (m && moveFits(m, null, mat)) out.push({ id: m.id, type: 'move', level: m.level, does: one(m.what), seenOn: fitsKind(m.fits, kind) ? 0 : 1 });
     }
   }
+  out.sort((a, b) => (a.seenOn || 0) - (b.seenOn || 0));
+  for (const o of out) delete o.seenOn;
   for (const b of lib.blocks) {
     if (out.length >= 4) break;
-    if (b.type !== 'section' || !b.form || !forms.includes(b.form) || out.some(x => x.id === b.id) || !blockFits(b, kind, mat)) continue;
+    if (b.type !== 'section' || !b.form || !forms.includes(b.form) || out.some(x => x.id === b.id) || !blockFits(b, kind, mat) || b.id.startsWith('hero-')) continue;
+    if (matcher && matcher.textMatch(b.id.replace(/-/g, ' ') + ' ' + b.does)) continue;
     out.push({ id: b.id, type: b.type, does: one(b.does), where: b.where });
   }
-  if (out.length < 2) for (const x of movesFor([row.form, row.shows].join(' '), lib, kind, mat, 4)) {
+  if (out.length < 2) for (const x of movesFor([row.form, row.shows].join(' '), lib, kind, mat, 4, ['type', 'colour', 'copy'])) {
     if (out.length >= 2) break;
     if (!out.some(o => o.id === x.id)) out.push({ id: x.id, type: 'move', level: x.level, does: x.what });
   }
@@ -273,16 +297,26 @@ export function alternativesFor(g, row, lib, kind, mat, forms = []) {
 
 // ---------------------------------------------------------------- the check
 // every id a builder may name to take an alternative: a studied move, a block, a kit recipe
+// a worked own example named by its one word (a receipt, a configurator) counts as taken; words a plan uses for
+// other things (states, bars, a scale, a letter, a rail, an index) count only with their prefix, own:<id>
+const COMMON_OWN = new Set(['states', 'bars', 'scale', 'letter', 'rail', 'index', 'meter']);
 function knownIds(lib) {
-  const s = new Set(lib.moves.map(m => m.id));
-  for (const b of lib.blocks) { s.add(b.id); if (b.id.startsWith('recipe:')) s.add(b.id.slice(7)); }
-  return s;
+  const s = new Set(lib.moves.map(m => m.id)), words = new Map();
+  for (const b of lib.blocks) {
+    s.add(b.id);
+    const bare = b.id.replace(/^[a-z]+:/, '');
+    if (bare.includes('-') && !s.has(bare)) s.add(bare);
+    if (b.type === 'own' && /^[a-z]{6,}$/.test(bare) && !COMMON_OWN.has(bare)) words.set(bare, b.id);
+  }
+  return { s, words };
 }
 const named = (text, ids) => {
-  for (const m of String(text || '').toLowerCase().matchAll(/(?:kit:|recipe:)?[a-z0-9]+(?:-[a-z0-9]+)+/g)) {
+  const t = String(text || '').toLowerCase();
+  for (const m of t.matchAll(/(?:(?:kit|recipe|own|part|scene|moment|tool):)?[a-z0-9]+(?:-[a-z0-9]+)*/g)) {
     const id = m[0].replace(/^kit:/, '');
-    if (ids.has(id)) return id;
+    if ((id.includes('-') || id.includes(':')) && ids.s.has(id)) return id;
   }
+  for (const [w, id] of ids.words) if (new RegExp('\\b' + w + 's?\\b').test(t)) return id;
   return null;
 };
 export function hashOf(text) { return crypto.createHash('sha1').update(String(text || '').replace(/\r\n/g, '\n')).digest('hex').slice(0, 16); }
@@ -303,7 +337,7 @@ export function checkIdea({ rows, signature, idea, lib, kind = null, rowForms = 
     const r = { id: row.id, family: row.family || null, signature: !!isSig };
     const motionText = (own.match(/\bmotion\s*:\s*([^|]+)/i) || [])[1] || '';
     const motionGeneric = M.motionMatch(motionText);
-    if (motionGeneric) r.motion = { verdict: 'generic', generic: motionGeneric.id, share: motionGeneric.share, alternatives: alternativesFor(motionGeneric, row, lib, kind, mat) };
+    if (motionGeneric) r.motion = { verdict: 'generic', generic: motionGeneric.id, share: motionGeneric.share, alternatives: alternativesFor(motionGeneric, row, lib, kind, mat, [], M) };
     if (hit) {
       const g = hit.g;
       r.generic = g.id; r.share = g.share; r.form = g.form; r.by = hit.by;
@@ -313,11 +347,12 @@ export function checkIdea({ rows, signature, idea, lib, kind = null, rowForms = 
       else if (unlike) { r.verdict = 'kept'; r.unlike = unlike; }
       else r.verdict = 'generic';
       const forms = rowForms ? rowForms({ id: row.id, family: row.family, shows: row.shows, text: row.form }, { pictures: mat.photos, ui: mat.ui, logos: true, figures: mat.figures }) : [];
-      r.alternatives = alternativesFor(g, row, lib, kind, mat, forms);
+      r.alternatives = alternativesFor(g, row, lib, kind, mat, forms, M);
     } else {
       r.verdict = 'own';
       r.craft = [...craftTerms(words)];
-      r.blocks = blocksFor(words, lib, kind, mat);
+      r.hero = /^hero$/i.test(row.family || '') || out.length === 0 && !row.family;
+      r.blocks = blocksFor(words, lib, kind, mat, 5, { hero: r.hero, close: /^(?:close|closing|closing-action|cta)$/i.test(row.family || '') });
       r.moves = movesFor(words, lib, kind, mat);
     }
     out.push(r);

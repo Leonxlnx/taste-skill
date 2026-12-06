@@ -46,6 +46,10 @@ function keywords(id, ...texts) {
 }
 const kindsOf = list => { const k = [...new Set((list || []).map(normKind).filter(Boolean))]; return k.length ? KINDS.filter(x => k.includes(x)) : [...KINDS]; };
 const kindsIn = s => { const t = String(s || '').toLowerCase(); const k = KINDS.filter(x => new RegExp('\\b' + x).test(t)); if (/\bstudios?\b|\bagenc/.test(t)) k.push('service'); if (/\bcaf[eé]s?\b|\bshops?\b|\bhotels?\b|\brestaurants?\b|\bbakery\b/.test(t)) k.push('place'); if (/\bb2b\b|\bsaas\b/.test(t)) k.push('software'); return kindsOf(k); };
+// a recipe fits every kind unless its job says otherwise: "tech only", "on a tech page", or two kinds or more named
+const KIND_WORD = '(?:software|gaming|tech|product|service|place|studio)';
+const ONLY = new RegExp('\\b' + KIND_WORD + '\\w* (?:pages? )?only\\b|\\bonly (?:on |for )?(?:an? )?' + KIND_WORD + '|\\bon an? ' + KIND_WORD + ' page\\b', 'i');
+const recipeKinds = job => { const k = kindsIn(job); return ONLY.test(job) || k.length >= 2 && k.length < KINDS.length ? k : [...KINDS]; };
 const blocks = [];
 const add = b => { if (!blocks.some(x => x.id === b.id)) blocks.push(b); };
 
@@ -68,18 +72,18 @@ for (const m of json('assets/sections/manifest.json')) {
     const body = m[2];
     const job = (body.match(/\*\*Job and use\.\*\*\s*([\s\S]*?)(?:\n\n|$)/) || [])[1] || body.split(/\n\n/)[0];
     const needs = [...(/photograph/i.test(job) ? ['photos'] : []), ...(/\bproduct'?s? (?:own )?(?:ui|screen|window)\b|app window/i.test(job) ? ['ui'] : [])];
-    add({ id: 'recipe:' + m[1], type: 'recipe', does: oneLine(job), keywords: keywords(m[1], job, body.slice(0, 1600)), where: 'references/sections-library.md#' + m[1], fits: kindsIn(job), group, needs });
+    add({ id: 'recipe:' + m[1], type: 'recipe', does: oneLine(job), keywords: keywords(m[1], job, body.slice(0, 1600)), where: 'references/sections-library.md#' + m[1], fits: recipeKinds(job), group, needs });
   }
 }
 // the big scenes still dealt
 for (const s of json('assets/scenes/index.json').scenes || []) {
   if (!s || !s.id || s.retired) continue;
-  add({ id: 'scene:' + s.id, type: 'scene', does: oneLine(s.look), keywords: keywords(s.id, s.name, s.look, s.family || '', s.trigger === 'scroll' ? 'with the scroll' : ''), where: 'assets/scenes/' + s.id + '/', fits: kindsOf(s.kinds || s.types), intensity: s.intensity || null });
+  add({ id: 'scene:' + s.id, type: 'scene', does: oneLine(s.look), keywords: keywords(s.id, s.name, s.look, s.family || '', s.trigger === 'scroll' ? 'with the scroll' : ''), where: 'assets/scenes/' + s.id + '/', fits: kindsOf(s.kinds || s.types), slots: (s.fits || []).map(x => x === 'closing' ? 'close' : x), intensity: s.intensity || null });
 }
 // the moments
 for (const m of json('assets/moments/index.json').moments || []) {
   if (!m || !m.id) continue;
-  add({ id: 'moment:' + m.id, type: 'moment', does: oneLine(m.look || m.name), keywords: keywords(m.id, m.name, m.look, m.kind, m.trigger === 'scroll' ? 'with the scroll' : ''), where: 'assets/moments/' + m.id + '/', fits: kindsOf(m.kinds || m.pages), intensity: m.intensity || null });
+  add({ id: 'moment:' + m.id, type: 'moment', does: oneLine(m.look || m.name), keywords: keywords(m.id, m.name, m.look, m.kind, m.trigger === 'scroll' ? 'with the scroll' : ''), where: 'assets/moments/' + m.id + '/', fits: kindsOf(m.kinds || m.pages), slots: (m.fits || []).map(x => x === 'closing' ? 'close' : x), intensity: m.intensity || null });
 }
 // the motion parts (content-led interactions: interactions.md); any kind of page may take one
 for (const d of fs.readdirSync(at('assets/motion/parts'), { withFileTypes: true })) {
@@ -87,13 +91,26 @@ for (const d of fs.readdirSync(at('assets/motion/parts'), { withFileTypes: true 
   let m; try { m = json(path.join('assets/motion/parts', d.name, 'meta.json')); } catch { continue; }
   add({ id: 'part:' + (m.id || d.name), type: 'part', does: oneLine((m.what ? m.what[0].toUpperCase() + m.what.slice(1) : d.name) + ' ' + [m.where, m.contentNeeded].filter(Boolean).map(s => s.toLowerCase()).join(': ') + '.'), keywords: keywords(m.id || d.name, m.what, m.where, m.contentNeeded), where: 'assets/motion/parts/' + d.name + '/', fits: [...KINDS] });
 }
-// the motion.js attributes, from the table in motion.md (a row added there appears here)
+// the motion.js attributes, from the table in motion.md (a row added there appears here); a value whose word is not
+// its craft word gets it here (turn is a colour turn, grow a scale, pan a sideways move)
+const HINT = { turn: 'colour turn', grow: 'it grows', pan: 'sideways', stack: 'stacked', words: 'words light up', lines: 'by line' };
 for (const line of text('references/motion.md').split('\n')) {
   const m = line.match(/^\|\s*`([^`]+)`\s*\|\s*([^|]+?)\s*\|\s*(.+?)\s*\|\s*$/);
   if (!m || /^attribute$/i.test(m[1])) continue;
   const attr = m[1].trim();
   const id = 'attr:' + attr.replace(/^\./, 'class-').replace(/"/g, '').replace(/\s+/g, '');
-  add({ id, type: 'attribute', does: oneLine(m[3]), keywords: keywords(attr.replace(/^data-(?:scroll|reveal|hover)="?/, '').replace(/"$/, ''), 'on ' + m[2], m[3]), where: attr + ' on ' + clean(m[2]), fits: [...KINDS] });
+  const value = attr.replace(/^data-(?:scroll|reveal|hover|enter)="?/, '').replace(/"$/, '');
+  add({ id, type: 'attribute', does: oneLine(m[3]), keywords: keywords(value, HINT[value] || '', 'on ' + m[2], m[3]), where: attr + ' on ' + clean(m[2]), fits: [...KINDS] });
+}
+// and the data-m-* helpers motion.md names in its prose (data-m-draw, data-m-progress), with the sentence that says how
+{
+  const prose = text('references/motion.md').split('\n').filter(l => !l.startsWith('|')).join(' ');
+  for (const m of prose.matchAll(/`(data-m-[a-z]+)(?:="[^"`]*")?`/g)) {
+    const name = m[1], id = 'attr:' + name;
+    if (blocks.some(b => b.id === id || b.id.startsWith(id + '='))) continue;
+    const sentence = (prose.slice(0, m.index).match(/[^.]*$/) || [''])[0] + prose.slice(m.index).match(/^[^.]*\.?/)[0];
+    add({ id, type: 'attribute', does: oneLine(sentence), keywords: keywords(name.replace(/^data-m-/, ''), { draw: 'line draws, a stroke', progress: 'a slider, a range input', count: 'counts up' }[name.replace(/^data-m-/, '')] || '', sentence), where: name + ' in a data-own section', fits: [...KINDS] });
+  }
 }
 // the worked own sections: the README's tables and the gallery table in layouts.md
 {

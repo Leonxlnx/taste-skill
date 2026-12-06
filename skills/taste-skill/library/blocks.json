@@ -1,13 +1,13 @@
 {
  "note": "The small building blocks the skill ships, one line each, for an own idea (idea-check.mjs, library.mjs blocks). Written by scripts/blocks-index.mjs from the files themselves; never edit by hand, run it again after a section, attribute, part or example is added.",
- "count": 224,
+ "count": 227,
  "types": {
   "section": 27,
   "recipe": 42,
   "scene": 31,
   "moment": 18,
   "part": 16,
-  "attribute": 20,
+  "attribute": 23,
   "own": 54,
   "tool": 16
  },
@@ -312,7 +312,6 @@
    "keywords": [
     "scrub",
     "parallax",
-    "scale",
     "toggle",
     "photo",
     "framed",
@@ -372,7 +371,6 @@
    "keywords": [
     "sticky",
     "scrub",
-    "steps",
     "parallax",
     "photo",
     "ui",
@@ -403,7 +401,6 @@
    "type": "section",
    "does": "A very large title, then groups: each name in the left half, its ruled rows with counts in the right half.",
    "keywords": [
-    "count",
     "grouped",
     "ruled",
     "list",
@@ -431,7 +428,6 @@
     "scrub",
     "horizontal",
     "parallax",
-    "scale",
     "photo",
     "header",
     "arrow",
@@ -521,7 +517,6 @@
    "keywords": [
     "pin",
     "scrub",
-    "steps",
     "mask",
     "type",
     "ui",
@@ -554,7 +549,6 @@
     "sticky",
     "scrub",
     "parallax",
-    "scale",
     "stack",
     "photo",
     "pinned",
@@ -853,7 +847,6 @@
    "type": "recipe",
    "does": "Two to four distinct products shown as picture cards with a plain name and one line.",
    "keywords": [
-    "steps",
     "form",
     "grid",
     "photo",
@@ -968,7 +961,6 @@
    "type": "recipe",
    "does": "A named customer describes a change and the brief supplies the number to back it up.",
    "keywords": [
-    "count",
     "form",
     "grid",
     "photo",
@@ -1001,7 +993,6 @@
    "does": "Three named customers from the brief, one measured result each.",
    "keywords": [
     "pin",
-    "steps",
     "count",
     "toggle",
     "loop",
@@ -1060,7 +1051,6 @@
    "type": "recipe",
    "does": "What it does, in one screen: four features of equal weight, each with its own small working visual (the 2x2: a headline, two lines, an inset panel with a smaller card on it).",
    "keywords": [
-    "steps",
     "timeline",
     "stack",
     "toggle",
@@ -1095,7 +1085,6 @@
    "does": "One main feature large and four small.",
    "keywords": [
     "pin",
-    "steps",
     "stack",
     "hover",
     "toggle",
@@ -1130,7 +1119,6 @@
    "type": "recipe",
    "does": "One thing the product does, in a few sentences and three facts, beside a picture that shows exactly that.",
    "keywords": [
-    "steps",
     "lines",
     "hover",
     "drag",
@@ -1163,7 +1151,6 @@
    "type": "recipe",
    "does": "Three to six uses of one subject share a frame.",
    "keywords": [
-    "steps",
     "toggle",
     "loop",
     "grid",
@@ -1247,7 +1234,12 @@
    ],
    "where": "references/sections-library.md#app-frame",
    "fits": [
-    "product"
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
    ],
    "group": "Features",
    "needs": []
@@ -1279,7 +1271,12 @@
    ],
    "where": "references/sections-library.md#steps",
    "fits": [
-    "product"
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
    ],
    "group": "Features",
    "needs": []
@@ -1372,7 +1369,12 @@
    ],
    "where": "references/sections-library.md#line-up",
    "fits": [
-    "product"
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
    ],
    "group": "Photographs, rooms, services and people",
    "needs": []
@@ -1429,7 +1431,12 @@
    ],
    "where": "references/sections-library.md#services-list",
    "fits": [
-    "service"
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
    ],
    "group": "Photographs, rooms, services and people",
    "needs": [
@@ -1485,7 +1492,12 @@
    ],
    "where": "references/sections-library.md#people-row",
    "fits": [
-    "service"
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
    ],
    "group": "Photographs, rooms, services and people",
    "needs": []
@@ -1511,7 +1523,12 @@
    ],
    "where": "references/sections-library.md#integrations-grid",
    "fits": [
-    "product"
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
    ],
    "group": "Sections for a kind of content",
    "needs": []
@@ -1521,7 +1538,6 @@
    "type": "recipe",
    "does": "The dates the product deals with, on the client's real month, beside what they are for.",
    "keywords": [
-    "count",
     "scale",
     "timeline",
     "compare",
@@ -1594,7 +1610,12 @@
    ],
    "where": "references/sections-library.md#menu-in-type",
    "fits": [
-    "product"
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
    ],
    "group": "Sections for a kind of content",
    "needs": []
@@ -1605,7 +1626,6 @@
    "does": "Where the place is, when it opens and how to get there, with the practical facts (parking, dogs, step-free access, check-in) as two to six rows.",
    "keywords": [
     "pin",
-    "steps",
     "map",
     "timeline",
     "photo",
@@ -1633,7 +1653,6 @@
    "type": "recipe",
    "does": "The one task of a place or service page: send a booking request.",
    "keywords": [
-    "count",
     "form",
     "photo",
     "booking",
@@ -1705,7 +1724,12 @@
    ],
    "where": "references/sections-library.md#pricing-three",
    "fits": [
-    "software"
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
    ],
    "group": "Price and questions",
    "needs": []
@@ -1730,7 +1754,12 @@
    ],
    "where": "references/sections-library.md#pricing-two",
    "fits": [
-    "service"
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
    ],
    "group": "Price and questions",
    "needs": []
@@ -1757,7 +1786,12 @@
    ],
    "where": "references/sections-library.md#comparison-table",
    "fits": [
-    "product"
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
    ],
    "group": "Price and questions",
    "needs": []
@@ -1883,7 +1917,6 @@
    "type": "recipe",
    "does": "Any kind with a photograph left to show: the main action on a tinted panel with the facts that decide it, beside a photograph.",
    "keywords": [
-    "count",
     "photo",
     "close",
     "split",
@@ -1929,6 +1962,11 @@
    ],
    "where": "references/sections-library.md#close-form",
    "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
     "place"
    ],
    "group": "Closes",
@@ -1965,7 +2003,6 @@
    "type": "recipe",
    "does": "A dark ground for the company name and link columns.",
    "keywords": [
-    "steps",
     "type",
     "grid",
     "footer",
@@ -2064,6 +2101,9 @@
     "product",
     "place"
    ],
+   "slots": [
+    "close"
+   ],
    "intensity": "lively"
   },
   {
@@ -2094,6 +2134,9 @@
     "product",
     "service",
     "place"
+   ],
+   "slots": [
+    "close"
    ],
    "intensity": "lively"
   },
@@ -2127,6 +2170,9 @@
     "product",
     "service"
    ],
+   "slots": [
+    "close"
+   ],
    "intensity": "lively"
   },
   {
@@ -2154,6 +2200,9 @@
     "gaming",
     "tech",
     "service"
+   ],
+   "slots": [
+    "statement"
    ],
    "intensity": "bold"
   },
@@ -2187,6 +2236,9 @@
     "tech",
     "service"
    ],
+   "slots": [
+    "hero"
+   ],
    "intensity": "bold"
   },
   {
@@ -2213,6 +2265,9 @@
     "tech",
     "product"
    ],
+   "slots": [
+    "statement"
+   ],
    "intensity": "bold"
   },
   {
@@ -2221,7 +2276,6 @@
    "does": "The brand's own mark, a clean clip of its true shape with the next chapter's photograph already inside it and the chapter's title on its face, rises to the centre of the stage...",
    "keywords": [
     "scrub",
-    "steps",
     "mask",
     "scale",
     "reveal",
@@ -2247,6 +2301,10 @@
     "product",
     "service"
    ],
+   "slots": [
+    "between",
+    "product"
+   ],
    "intensity": "bold"
   },
   {
@@ -2255,7 +2313,6 @@
    "does": "A stage drawn like an instrument reads off three to six items one at a time: a wide dial arc lights tick by tick to each item's own number, a bezel clicks round to it, the...",
    "keywords": [
     "scrub",
-    "steps",
     "reveal",
     "photo",
     "instrument",
@@ -2276,6 +2333,9 @@
     "product",
     "service",
     "place"
+   ],
+   "slots": [
+    "statement"
    ],
    "intensity": "lively"
   },
@@ -2306,6 +2366,9 @@
     "product",
     "service"
    ],
+   "slots": [
+    "statement"
+   ],
    "intensity": "lively"
   },
   {
@@ -2314,7 +2377,6 @@
    "does": "The type is the table.",
    "keywords": [
     "scrub",
-    "steps",
     "letters",
     "type",
     "photo",
@@ -2337,6 +2399,9 @@
     "tech",
     "product"
    ],
+   "slots": [
+    "close"
+   ],
    "intensity": "quiet"
   },
   {
@@ -2348,7 +2413,6 @@
     "scrub",
     "steps",
     "mask",
-    "count",
     "draw",
     "timeline",
     "form",
@@ -2370,6 +2434,9 @@
     "gaming",
     "tech",
     "service"
+   ],
+   "slots": [
+    "statement"
    ],
    "intensity": "lively"
   },
@@ -2401,6 +2468,9 @@
     "product",
     "service"
    ],
+   "slots": [
+    "statement"
+   ],
    "intensity": "bold"
   },
   {
@@ -2409,7 +2479,6 @@
    "does": "The last content section slides up like a sheet, at its full width and in its own ground, and uncovers a picture that was held underneath it all along.",
    "keywords": [
     "scrub",
-    "scale",
     "type",
     "photo",
     "ui",
@@ -2433,6 +2502,9 @@
     "service",
     "place"
    ],
+   "slots": [
+    "close"
+   ],
    "intensity": "quiet"
   },
   {
@@ -2441,7 +2513,6 @@
    "does": "A short statement holds at display size in a solid column of the page's ground on the left, as tall as the stage, while four to six large panels arrive one at a time beside it...",
    "keywords": [
     "scrub",
-    "steps",
     "mask",
     "horizontal",
     "scale",
@@ -2467,6 +2538,9 @@
     "service",
     "place"
    ],
+   "slots": [
+    "hero"
+   ],
    "intensity": "quiet"
   },
   {
@@ -2475,7 +2549,6 @@
    "does": "A physical thing brings in the next section: a cloud deck closes over the old chapter, a huge photographed plane breaks out of it, slows as it pulls the next page in behind it...",
    "keywords": [
     "scrub",
-    "steps",
     "drag",
     "peel",
     "tear",
@@ -2495,6 +2568,9 @@
     "tech",
     "product"
    ],
+   "slots": [
+    "between"
+   ],
    "intensity": "bold"
   },
   {
@@ -2503,7 +2579,6 @@
    "does": "The stage opens on the product's own interface filling the whole screen.",
    "keywords": [
     "scrub",
-    "steps",
     "ui",
     "power",
     "pullback",
@@ -2520,6 +2595,9 @@
    "fits": [
     "software",
     "tech",
+    "product"
+   ],
+   "slots": [
     "product"
    ],
    "intensity": "bold"
@@ -2552,6 +2630,9 @@
     "service",
     "place"
    ],
+   "slots": [
+    "statement"
+   ],
    "intensity": "lively"
   },
   {
@@ -2560,7 +2641,6 @@
    "does": "A traveller (a top-down truck, a boat, a drone) stays parked on screen while a tilted map slides and turns under it along a route that draws itself, stopping at three to five...",
    "keywords": [
     "scrub",
-    "count",
     "draw",
     "map",
     "chart",
@@ -2585,6 +2665,9 @@
     "service",
     "place"
    ],
+   "slots": [
+    "statement"
+   ],
    "intensity": "lively"
   },
   {
@@ -2593,7 +2676,6 @@
    "does": "One photograph is cut into a grid of big live pieces scattered through real 3D space.",
    "keywords": [
     "scrub",
-    "steps",
     "scale",
     "3d",
     "grid",
@@ -2617,6 +2699,9 @@
     "product",
     "service"
    ],
+   "slots": [
+    "statement"
+   ],
    "intensity": "lively"
   },
   {
@@ -2626,7 +2711,6 @@
    "keywords": [
     "pin",
     "scrub",
-    "count",
     "horizontal",
     "timeline",
     "photo",
@@ -2649,6 +2733,9 @@
     "product",
     "service",
     "place"
+   ],
+   "slots": [
+    "statement"
    ],
    "intensity": "lively"
   },
@@ -2678,6 +2765,9 @@
     "service",
     "place"
    ],
+   "slots": [
+    "statement"
+   ],
    "intensity": "lively"
   },
   {
@@ -2686,7 +2776,6 @@
    "does": "The stage holds a section's heading and sentence across the top, with eight to twelve short words (what the section was about, one or two words each) lying scattered under them...",
    "keywords": [
     "scrub",
-    "steps",
     "scale",
     "reveal",
     "type",
@@ -2711,6 +2800,9 @@
     "service",
     "place"
    ],
+   "slots": [
+    "between"
+   ],
    "intensity": "quiet"
   },
   {
@@ -2719,10 +2811,8 @@
    "does": "A photograph with a wide, even sky zooms slowly while a field painted exactly in the sky's colour rises over it as a full-width arch, a short heading spreading word by word...",
    "keywords": [
     "scrub",
-    "steps",
     "letters",
     "words",
-    "scale",
     "colour",
     "form",
     "photo",
@@ -2744,6 +2834,9 @@
     "service",
     "place"
    ],
+   "slots": [
+    "between"
+   ],
    "intensity": "quiet"
   },
   {
@@ -2752,7 +2845,6 @@
    "does": "One full-bleed photograph of the client's site stays still behind a shutter painted in the page's ground.",
    "keywords": [
     "scrub",
-    "steps",
     "mask",
     "compare",
     "reveal",
@@ -2774,6 +2866,9 @@
     "gaming",
     "tech",
     "product"
+   ],
+   "slots": [
+    "statement"
    ],
    "intensity": "bold"
   },
@@ -2808,6 +2903,9 @@
     "service",
     "place"
    ],
+   "slots": [
+    "statement"
+   ],
    "intensity": "lively"
   },
   {
@@ -2817,7 +2915,6 @@
    "keywords": [
     "pin",
     "scrub",
-    "steps",
     "horizontal",
     "3d",
     "drag",
@@ -2843,6 +2940,9 @@
     "tech",
     "product",
     "service"
+   ],
+   "slots": [
+    "statement"
    ],
    "intensity": "lively"
   },
@@ -2873,6 +2973,9 @@
     "service",
     "place"
    ],
+   "slots": [
+    "between"
+   ],
    "intensity": "lively"
   },
   {
@@ -2881,7 +2984,6 @@
    "does": "A statement of one or two lines at display size sits over a row of large thumbnails on the layout's columns, whose middle one is a keyhole onto a full-screen chapter.",
    "keywords": [
     "scrub",
-    "steps",
     "scale",
     "type",
     "loop",
@@ -2906,6 +3008,9 @@
     "product",
     "service",
     "place"
+   ],
+   "slots": [
+    "statement"
    ],
    "intensity": "lively"
   },
@@ -2939,6 +3044,9 @@
     "product",
     "service"
    ],
+   "slots": [
+    "statement"
+   ],
    "intensity": "lively"
   },
   {
@@ -2948,7 +3056,6 @@
    "keywords": [
     "pin",
     "scrub",
-    "steps",
     "horizontal",
     "3d",
     "stack",
@@ -2970,6 +3077,9 @@
     "software",
     "gaming",
     "tech"
+   ],
+   "slots": [
+    "statement"
    ],
    "intensity": "lively"
   },
@@ -3005,6 +3115,9 @@
     "service",
     "place"
    ],
+   "slots": [
+    "statement"
+   ],
    "intensity": "lively"
   },
   {
@@ -3033,6 +3146,9 @@
     "product",
     "service",
     "place"
+   ],
+   "slots": [
+    "close"
    ],
    "intensity": "lively"
   },
@@ -3064,6 +3180,9 @@
     "service",
     "place"
    ],
+   "slots": [
+    "statement"
+   ],
    "intensity": "lively"
   },
   {
@@ -3092,6 +3211,9 @@
     "product",
     "service",
     "place"
+   ],
+   "slots": [
+    "hero"
    ],
    "intensity": "quiet"
   },
@@ -3125,6 +3247,9 @@
     "service",
     "place"
    ],
+   "slots": [
+    "statement"
+   ],
    "intensity": "lively"
   },
   {
@@ -3153,6 +3278,9 @@
     "product",
     "service",
     "place"
+   ],
+   "slots": [
+    "hero"
    ],
    "intensity": "quiet"
   },
@@ -3185,6 +3313,9 @@
     "service",
     "place"
    ],
+   "slots": [
+    "section"
+   ],
    "intensity": "lively"
   },
   {
@@ -3215,6 +3346,9 @@
     "product",
     "service",
     "place"
+   ],
+   "slots": [
+    "statement"
    ],
    "intensity": "lively"
   },
@@ -3247,6 +3381,9 @@
     "service",
     "place"
    ],
+   "slots": [
+    "section"
+   ],
    "intensity": "lively"
   },
   {
@@ -3274,6 +3411,9 @@
     "product",
     "service",
     "place"
+   ],
+   "slots": [
+    "statement"
    ],
    "intensity": "quiet"
   },
@@ -3304,6 +3444,10 @@
     "service",
     "place"
    ],
+   "slots": [
+    "hero",
+    "section"
+   ],
    "intensity": "bold"
   },
   {
@@ -3321,7 +3465,7 @@
     "ripple",
     "stretch",
     "water",
-    "passe",
+    "pass",
     "left",
     "right",
     "time",
@@ -3335,6 +3479,10 @@
     "product",
     "service",
     "place"
+   ],
+   "slots": [
+    "hero",
+    "statement"
    ],
    "intensity": "lively"
   },
@@ -3367,6 +3515,9 @@
     "service",
     "place"
    ],
+   "slots": [
+    "section"
+   ],
    "intensity": "lively"
   },
   {
@@ -3398,6 +3549,9 @@
     "service",
     "place"
    ],
+   "slots": [
+    "section"
+   ],
    "intensity": "lively"
   },
   {
@@ -3422,6 +3576,10 @@
     "product",
     "service",
     "place"
+   ],
+   "slots": [
+    "section",
+    "hero"
    ],
    "intensity": "quiet"
   },
@@ -3454,6 +3612,9 @@
     "service",
     "place"
    ],
+   "slots": [
+    "section"
+   ],
    "intensity": "lively"
   },
   {
@@ -3485,6 +3646,9 @@
     "service",
     "place"
    ],
+   "slots": [
+    "section"
+   ],
    "intensity": "quiet"
   },
   {
@@ -3515,6 +3679,9 @@
     "service",
     "place"
    ],
+   "slots": [
+    "statement"
+   ],
    "intensity": "quiet"
   },
   {
@@ -3537,6 +3704,11 @@
     "product",
     "service",
     "place"
+   ],
+   "slots": [
+    "hero",
+    "statement",
+    "close"
    ],
    "intensity": "lively"
   },
@@ -3633,7 +3805,6 @@
    "type": "part",
    "does": "Count once an inventory or results figure: a final value supplied by the brief.",
    "keywords": [
-    "count",
     "inventory",
     "result",
     "figure",
@@ -3929,8 +4100,6 @@
     "lines",
     "reveal",
     "photo",
-    "data",
-    "enter",
     "stagger",
     "hero",
     "headline",
@@ -3938,7 +4107,9 @@
     "rise",
     "block",
     "column",
-    "lead"
+    "lead",
+    "action",
+    "picture"
    ],
    "where": "data-enter=\"stagger\" on the .hero",
    "fits": [
@@ -4149,8 +4320,8 @@
    "keywords": [
     "pin",
     "scrub",
-    "steps",
     "horizontal",
+    "sideway",
     "block",
     "holding",
     "data",
@@ -4159,8 +4330,7 @@
     "desktop",
     "pinned",
     "scroll",
-    "move",
-    "sideway"
+    "move"
    ],
    "where": "data-scroll=\"pan\" on a block holding [data-pan-stage] > [data-pan-track]",
    "fits": [
@@ -4178,8 +4348,8 @@
    "does": "The cards stick one over the other.",
    "keywords": [
     "sticky",
-    "steps",
     "stack",
+    "stacked",
     "list",
     "data",
     "stick",
@@ -4258,7 +4428,7 @@
     "ui",
     "block",
     "get",
-    "crosse",
+    "cross",
     "screen",
     "write",
     "transform",
@@ -4284,10 +4454,10 @@
    "keywords": [
     "words",
     "word",
+    "light",
     "statement",
     "data",
     "child",
-    "light",
     "reading",
     "order",
     "rise",
@@ -4337,6 +4507,7 @@
    "type": "attribute",
    "does": "It arrives on the page ground (--turn-bg, --turn-ink) and turns to its own as it reaches the upper half.",
    "keywords": [
+    "colour",
     "turn",
     "ground",
     "arrive",
@@ -4422,11 +4593,93 @@
    ]
   },
   {
+   "id": "attr:data-m-draw",
+   "type": "attribute",
+   "does": "In a section marked data-own, a button can show a count of completed steps with data-m-count (its final value.",
+   "keywords": [
+    "count",
+    "draw",
+    "chart",
+    "line",
+    "stroke",
+    "marked",
+    "data",
+    "button",
+    "completed",
+    "step",
+    "final",
+    "value",
+    "duration"
+   ],
+   "where": "data-m-draw in a data-own section",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:data-m-progress",
+   "type": "attribute",
+   "does": "For a view the visitor drives with a control, name it: data-m-progress=\"#wall-slider\" binds --p to a range or number input, a select, or a group of buttons with...",
+   "keywords": [
+    "drag",
+    "progress",
+    "slider",
+    "range",
+    "input",
+    "view",
+    "visitor",
+    "drive",
+    "control",
+    "name",
+    "data"
+   ],
+   "where": "data-m-progress in a data-own section",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:data-m-value",
+   "type": "attribute",
+   "does": "For a view the visitor drives with a control, name it: data-m-progress=\"#wall-slider\" binds --p to a range or number input, a select, or a group of buttons with...",
+   "keywords": [
+    "drag",
+    "value",
+    "view",
+    "visitor",
+    "drive",
+    "control",
+    "name",
+    "data",
+    "progress",
+    "wall",
+    "slider"
+   ],
+   "where": "data-m-value in a data-own section",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
    "id": "own:rail",
    "type": "own",
    "does": "Rail: A process with a deliverable at every stop.",
    "keywords": [
-    "steps",
     "rail",
     "process",
     "deliverable",
@@ -4481,7 +4734,6 @@
    "type": "own",
    "does": "Chapter stage: Stages of a physical change.",
    "keywords": [
-    "steps",
     "chapter",
     "stage",
     "physical",
@@ -4508,7 +4760,6 @@
    "type": "own",
    "does": "Chapter links: A guide with a retained reference sheet.",
    "keywords": [
-    "steps",
     "chart",
     "chapter",
     "link",
@@ -4865,7 +5116,6 @@
    "type": "own",
    "does": "Annotated source: Specific lines of working source explained.",
    "keywords": [
-    "steps",
     "letters",
     "annotated",
     "source",
@@ -5077,7 +5327,6 @@
    "type": "own",
    "does": "Evidence grid: A job that needs several kinds of proof before approval.",
    "keywords": [
-    "count",
     "grid",
     "evidence",
     "need",
@@ -5369,7 +5618,6 @@
    "type": "own",
    "does": "Spread of results: Spread of results: distribution and figures, intervals, counts and units.",
    "keywords": [
-    "count",
     "chart",
     "build",
     "distribution",
@@ -5759,7 +6007,6 @@
    "type": "own",
    "does": "Upcoming events: Upcoming events: event list, date, time and subject.",
    "keywords": [
-    "count",
     "timeline",
     "counter",
     "calendar",
@@ -5809,7 +6056,6 @@
    "type": "own",
    "does": "One service: One service: service split, a useful picture and serving time.",
    "keywords": [
-    "count",
     "photo",
     "brew",
     "counter",
@@ -5998,7 +6244,6 @@
    "type": "tool",
    "does": "Object: Seeded linework or planes for an abstract hero, chapter opener or cover",
    "keywords": [
-    "steps",
     "form",
     "object",
     "seeded",
@@ -6027,7 +6272,6 @@
    "does": "Typescale: Six fluid text roles for a product page, long read or dense interface",
    "keywords": [
     "letters",
-    "count",
     "ui",
     "typescale",
     "fluid",
