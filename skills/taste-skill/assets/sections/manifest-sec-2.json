@@ -70,5 +70,25 @@
    "state:fold"
   ],
   "summary": "The quick questions of a busy place as a stack of light rounded bars on the dark ground, in one centred reading column under a centred heading; each bar opens downward with its answer on the same light ground. An address to write to under them."
+ },
+ {
+  "id": "sec-faq-fold-column-on-brand-band",
+  "file": "assets/sections/sec-faq-fold-column-on-brand-band.html",
+  "kinds": [
+   "place",
+   "product",
+   "service"
+  ],
+  "form": "faq",
+  "needs": {
+   "list": "5 to 7 short questions with short answers",
+   "headline": true
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger",
+   "state:fold"
+  ],
+  "summary": "The questions as a band of the brand's own colour: one centred column of eight holds the heading and the questions in the display face, apart by space alone; the open one sits on a quiet fill one step darker than the band, its answer under it."
  }
 ]
