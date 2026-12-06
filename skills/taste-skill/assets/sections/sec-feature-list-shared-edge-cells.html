@@ -9,25 +9,22 @@
 <link rel="stylesheet" href="../motion/motion.css">
 <link rel="stylesheet" href="sections.css">
 <style data-section>
-/* sec-feature-list-shared-edge-cells: a heading and one line on the left, then seven cells drawn only by 1px edges they share (no gaps, no radius):
-   four in the first row, three centred in the second. Each cell holds a 32px icon in the ink colour and a two-word
+/* sec-feature-list-shared-edge-cells: a heading and one line on the left, then eight cells drawn only by 1px edges they share (no gaps, no radius):
+   two rows of four. Each cell holds a 32px icon in the ink colour and a two-word
    label, centred. Under the pointer a cell takes the surface fill and its icon rises 4px. These edges are the grid
-   itself, the one place the section draws lines. On a phone: two columns, the seventh cell across both. */
+   itself, the one place the section draws lines. Under 900px: two columns of four rows. */
 [data-pattern="sec-feature-list-shared-edge-cells"] {
   & .head { display: grid; gap: var(--s-4); margin-bottom: var(--head-gap); }
   & h2 { max-width: 16ch; }
   & .head p { color: var(--muted); font-size: var(--t-lead); max-width: 34ch; }
-  & .cells { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); list-style: none; margin-inline: 0; margin-bottom: 0; padding: 0 0 1px 1px; }
-  & .cells > li { grid-column: span 2; display: grid; place-content: center; justify-items: center; gap: var(--s-4); aspect-ratio: 4 / 3; margin: 0 0 -1px -1px; border: 1px solid var(--line-strong); text-align: center; font-weight: 500; transition: background-color 300ms var(--m-soft-ease); }
-  & .cells > li:nth-child(5) { grid-column: 2 / span 2; }
+  & .cells { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; margin-inline: 0; margin-bottom: 0; padding: 0 0 1px 1px; }
+  & .cells > li { display: grid; place-content: center; justify-items: center; gap: var(--s-4); aspect-ratio: 4 / 3; margin: 0 0 -1px -1px; border: 1px solid var(--line-strong); text-align: center; font-weight: 500; transition: background-color 300ms var(--m-soft-ease); }
   & .cells .i { transition: translate 400ms var(--m-out-ease); }
   & .cells > li:hover { background: var(--surface); }
   & .cells > li:hover .i { translate: 0 -4px; }
 }
 @media (max-width: 899px) {
   [data-pattern="sec-feature-list-shared-edge-cells"] .cells { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  [data-pattern="sec-feature-list-shared-edge-cells"] .cells > li, [data-pattern="sec-feature-list-shared-edge-cells"] .cells > li:nth-child(5) { grid-column: auto; }
-  [data-pattern="sec-feature-list-shared-edge-cells"] .cells > li:last-child { grid-column: 1 / -1; aspect-ratio: auto; padding-block: var(--s-6); }
 }
 @media (max-width: 639px) { [data-pattern="sec-feature-list-shared-edge-cells"] .cells > li { gap: var(--s-3); aspect-ratio: 5 / 4; } }
 </style>
@@ -45,6 +42,7 @@
       <li><svg class="i" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5.5" r="2"/><path d="M12 7.5V20M5 13a7 7 0 0 0 14 0M8.5 10.5h7"/></svg><span>Rowing boat</span></li>
       <li><svg class="i" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6.5l5.5-2 6 2 5.5-2v13l-5.5 2-6-2-5.5 2zM9 4.5v13M15 6.5v13"/></svg><span>Trail maps</span></li>
       <li><svg class="i" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Late checkout</span></li>
+      <li><svg class="i" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 7a2 2 0 1 1 3 1.7c-.6.4-1 .9-1 1.6V11"/><path d="M12 11l-8.4 6.2a1 1 0 0 0 .6 1.8h15.6a1 1 0 0 0 .6-1.8z"/></svg><span>Drying room</span></li>
     </ul>
   </div>
 </section>

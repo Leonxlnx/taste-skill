@@ -11,9 +11,10 @@
 <style data-section>
 /* sec-bento-checkerboard-photo-and-colour: four cards, 24px apart, in two rows on the 12-column grid: 5 and 7 columns, then 7 and 5. The two narrow cards are
    text only, one in the brand colour and one dark, set diagonally; each holds a display title and a
-   link. The two wide cards hold their words on three grid columns and a photograph filling the other four to the
-   card's edges. Cards rise one after another; a photograph grows 4% under the pointer. On a
-   phone the cards stack and each photograph sits over its words. */
+   link. The two wide cards hold their words on the first five columns of the card's own twelve and a photograph
+   filling the other seven to the card's edges. Cards rise one after another; a photograph grows 4% under the
+   pointer. Under 1200px every card takes the full row (a wide card's photograph from the middle of its own grid);
+   on a phone the cards stack and each photograph sits over its words. */
 [data-pattern="sec-bento-checkerboard-photo-and-colour"] {
   & h2 { max-width: 16ch; }
   & .board { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-5); }
@@ -27,14 +28,14 @@
   & .words .more { font-weight: 500; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
   & figure { flex: 1 1 0; min-width: 0; margin: 0; }
   & figure img { width: 100%; height: 100%; object-fit: cover; }
-  & .c--7 .words { flex: none; width: calc(3 * (100% + var(--s-5)) / 7); }
+  & .c--7 .words { flex: none; width: calc(5 * (100% + var(--s-5)) / 12); }
   & .c--colour { background: var(--p-accent); color: var(--p-accent-ink); --action: var(--p-accent-ink); }
   & .c--dark { background: var(--p-inv-bg); color: var(--p-inv-ink); --action: var(--p-inv-ink); }
 }
-@media (max-width: 899px) {
+@media (max-width: 1199px) {
   [data-pattern="sec-bento-checkerboard-photo-and-colour"] .c--5, [data-pattern="sec-bento-checkerboard-photo-and-colour"] .c--7 { grid-column: 1 / -1; }
-  [data-pattern="sec-bento-checkerboard-photo-and-colour"] .c { min-height: 280px; }
-  [data-pattern="sec-bento-checkerboard-photo-and-colour"] .c--7 .words { width: 50%; }
+  [data-pattern="sec-bento-checkerboard-photo-and-colour"] .c { min-height: 240px; }
+  [data-pattern="sec-bento-checkerboard-photo-and-colour"] .c--7 .words { width: calc(6 * (100% + var(--s-5)) / 12); }
 }
 @media (max-width: 639px) {
   [data-pattern="sec-bento-checkerboard-photo-and-colour"] .board { gap: var(--s-4); }
