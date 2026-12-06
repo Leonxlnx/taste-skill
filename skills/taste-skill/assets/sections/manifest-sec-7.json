@@ -2,7 +2,11 @@
  {
   "id": "sec-gallery-index-table-expanding-rows",
   "file": "assets/sections/sec-gallery-index-table-expanding-rows.html",
-  "kinds": ["studio", "service", "place"],
+  "kinds": [
+   "studio",
+   "service",
+   "place"
+  ],
   "form": "gallery",
   "needs": {
    "photos": "2 per project, 3:2",
@@ -15,7 +19,42 @@
     "assets/photos/img/m61681904-1200.webp"
    ]
   },
-  "motion": ["reveal:lines", "reveal:up", "reveal:stagger", "hover:line", "state:fold"],
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "hover:line",
+   "state:fold"
+  ],
   "summary": "The work as a four-column table with no thumbnails: project, kind, place and year on the 12-column grid, rows set apart by space and one rule under the head; a row opens (one at a time, no script) to a sentence and two photographs on the same grid, the newest open at rest."
+ },
+ {
+  "id": "sec-gallery-equal-height-rows-edge-anchored",
+  "file": "assets/sections/sec-gallery-equal-height-rows-edge-anchored.html",
+  "kinds": [
+   "product",
+   "studio",
+   "place"
+  ],
+  "form": "gallery",
+  "needs": {
+   "photos": "6-12, any ratio from 2:3 to 16:10",
+   "items": "6-12, a name and one short line each (material, size, price)",
+   "lead": "8-14 words",
+   "demoPhotos": [
+    "assets/photos/img/m61845609-1200.webp",
+    "assets/photos/img/m61845603-1200.webp",
+    "assets/photos/img/m61715593-1200.webp",
+    "assets/photos/img/m61717891-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "hover:zoom",
+   "hover:dim"
+  ],
+  "summary": "A centred heading over rows of three pieces where every photograph is one height and as wide as its own ratio: the first piece on the left line, the second on the centre axis, the third on the right line, open paper between; on a phone the rows are justified, two or three pieces sharing one height across the width."
  }
 ]
