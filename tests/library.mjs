@@ -502,4 +502,20 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
   fs.rmSync(shop, { recursive: true, force: true });
   ok(`the big moment stands in the middle (never right after the hero of a longer page, never the close, never a row its scene's notes exclude: the relay stays off #work), its row takes no pattern or move, no big kit section beside a scene; several-shop sections only for several shops (${two} of 30 with two); an own-form close takes no close-cta pattern`);
 }
+// one more section keeps the deal (r11 Pebble: re-running the plan with one more section dealt everything again); another
+// input still deals a new one
+{
+  const cnt = fs.mkdtempSync(path.join(temp, 'count-'));
+  const plan = (...extra) => { const r = spawnSync(process.execPath, [path.join(root, 'scripts/start.mjs'), 'plan', '--page', 'place', '--trade', 'bakery', '--has', 'photo', '--carry', 'photos,list', '--history', '.taste-skill/history.json', ...extra], { cwd: cnt, encoding: 'utf8', windowsHide: true, timeout: 60000 }); assert.equal(r.status, 0, r.stderr); return { out: r.stdout, p: JSON.parse(fs.readFileSync(path.join(cnt, '.taste-skill/plan.json'), 'utf8')) }; };
+  const frame = (p) => [p.seed, p.palette, p.type, p.hero, p.close, p.nav, p.big?.id, p.patterns.sections.map((s) => s.id).join(',')].join(' | ');
+  const a = plan('--sections', '6');
+  const b = plan('--sections', '7');
+  assert.equal(frame(b.p), frame(a.p), 'one more section dealt a new frame');
+  assert.equal(b.p.sections, 7); assert.equal(b.p.grounds.bySection.length, 7);
+  assert.match(b.out, /only the section count changed \(6 to 7\), so the deal is kept/);
+  const c = plan('--sections', '7', '--trade', 'cafe');
+  assert.notEqual(c.p.seed, b.p.seed, 'another trade kept the deal');
+  fs.rmSync(cnt, { recursive: true, force: true });
+  ok('one more section keeps the deal (frame, patterns, big moment) and fits the grounds to the new count; another input deals again');
+}
 fs.rmSync(dir, { recursive: true, force: true });

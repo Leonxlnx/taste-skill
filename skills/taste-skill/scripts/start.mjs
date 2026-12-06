@@ -949,12 +949,16 @@ if (cmd === 'deal') {
   const priorFile = path.join(dir, 'plan.json');
   const prior = (() => { try { const p = JSON.parse(fs.readFileSync(priorFile, 'utf8')); return p?.version === '2.5.4' && p.deal?.inputs ? p : null; } catch { return null; } })();
   const changed = prior ? [...new Set([...Object.keys(inputs), ...Object.keys(prior.deal.inputs)])].filter(k => JSON.stringify(inputs[k] ?? null) !== JSON.stringify(prior.deal.inputs[k] ?? null)) : [];
-  const keep = prior && !opt('redeal') && !changed.length ? prior : null;
+  // a section count alone (one more row in the plan) keeps the deal: the frame, the patterns and the big moment stay, the
+  // new row takes the page's grounds (r11 Pebble: one more section dealt everything again)
+  const countOnly = changed.length > 0 && changed.every(k => k === 'sections');
+  const keep = prior && !opt('redeal') && (!changed.length || countOnly) ? prior : null;
   const dealtAt = keep ? keep.deal.at : new Date().toISOString();
   const seed = keep ? String(keep.seed) : String(opt('seed', randomBytes(8).toString('hex')));
   const planName = path.relative('.', priorFile).split(path.sep).join('/') || priorFile;
   const newStory = keep && typeof opt('story') === 'string' && opt('story') !== keep.story ? opt('story') : null;
   if (newStory) console.log(`start: ${planName} holds the deal of ${dealtAt.slice(0, 16).replace('T', ' ')} (seed ${seed}): --story ${newStory} deals the story only (it was ${keep.story}); the palette, type, hero, close and every other dealt part are kept. --redeal deals them all again.`);
+  else if (keep && countOnly) console.log(`start: ${planName} holds the deal of ${dealtAt.slice(0, 16).replace('T', ' ')} (seed ${seed}); only the section count changed (${prior.deal.inputs.sections ?? 'none'} to ${inputs.sections ?? 'none'}), so the deal is kept and printed again. --redeal deals a new one.`);
   else if (keep) console.log(`start: ${planName} holds the deal of ${dealtAt.slice(0, 16).replace('T', ' ')} (seed ${seed}) for these inputs: it is kept and printed again. --redeal deals a new one.`);
   else if (prior) console.log(`start: ${planName} held the deal of ${String(prior.deal.at).slice(0, 16).replace('T', ' ')} (seed ${prior.seed}); ${opt('redeal') ? '--redeal deals' : 'other inputs (' + changed.map(k => '--' + k).join(', ') + ') deal'} a new one, which replaces it. Build this one.`);
   const requestedType = opt('type', ({ gaming: 'software', tech: 'product' })[page] || page);
