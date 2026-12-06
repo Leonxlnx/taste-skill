@@ -1,4 +1,29 @@
 {
  "note": "Credits for the photographs the sec-3 sections show, in the shape of credits.json, to be folded into it.",
- "photos": []
+ "photos": [
+  {
+   "file": "../photos/img/m61716739-1200.webp",
+   "by": "Drew Coffman",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61501320-1200.webp",
+   "by": "Ypsilon from Finland",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61638395-1200.webp",
+   "by": "Raphael Schaller",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m62125128-1200.webp",
+   "by": "David Lezcano",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  }
+ ]
 }

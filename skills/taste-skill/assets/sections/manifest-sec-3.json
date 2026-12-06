@@ -62,5 +62,33 @@
    "reveal:up"
   ],
   "summary": "Four equal tall tiles in a row, the title and one line at the top, a small piece of the product rising from the foot and cut by the tile's edge; a snap row on a phone."
+ },
+ {
+  "id": "sec-feature-list-full-height-photo-quad",
+  "file": "assets/sections/sec-feature-list-full-height-photo-quad.html",
+  "kinds": [
+   "place",
+   "service",
+   "product"
+  ],
+  "form": "feature-list",
+  "needs": {
+   "list": "4 features, one word, one line and a link each",
+   "lead": "8-14 words",
+   "photos": 4,
+   "demoPhotos": [
+    "assets/photos/img/m61716739-1200.webp",
+    "assets/photos/img/m61501320-1200.webp",
+    "assets/photos/img/m61638395-1200.webp",
+    "assets/photos/img/m62125128-1200.webp"
+   ]
+  },
+  "motion": [
+   "hover:zoom",
+   "reveal:lines",
+   "reveal:stagger",
+   "reveal:up"
+  ],
+  "summary": "Four tall photograph tiles two by two, each feature's word large in the display face with one line and a pill on the photograph, at the foot or the head in turn over a dark scrim."
  }
 ]
