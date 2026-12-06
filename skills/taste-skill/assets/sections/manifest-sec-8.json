@@ -18,5 +18,28 @@
       "hover:colour"
     ],
     "summary": "A long menu read one group at a time: the group words stacked as blocks at the left, the chosen one a solid block in the ink, and beside them that group's dishes as large condensed greyed names with one small line and the price at the far edge; no rules, no pictures."
+  },
+  {
+    "id": "sec-menu-offer-folding-cards-over-photo",
+    "file": "assets/sections/sec-menu-offer-folding-cards-over-photo.html",
+    "kinds": [
+      "place"
+    ],
+    "form": "menu-offer",
+    "needs": {
+      "photos": 1,
+      "list": "2 to 4 menus of 3 or 4 courses each, with when each is served and its price",
+      "headline": true,
+      "demoPhotos": [
+        "assets/photos/img/m61755721-2400.webp"
+      ]
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:stagger",
+      "reveal:up",
+      "state:open"
+    ],
+    "summary": "The menus of one kitchen as folded paper cards lying on a full-bleed photograph of the room: each closed card is one line with the menu's name and its hours, the open one shows the courses centred inside a double thin frame like a printed card, the price last; one card open at a time."
   }
 ]
