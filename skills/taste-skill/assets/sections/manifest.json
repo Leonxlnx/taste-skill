@@ -674,7 +674,7 @@
    "reveal:lines",
    "reveal:stagger"
   ],
-  "summary": "One tall dark card with a large counted figure over its own chart, beside four quiet cards that each carry one icon in the ink colour, a title and one line."
+  "summary": "One tall dark card with a large counted figure over its own chart, beside four quiet cards in a two-by-two grid that each carry one icon in the ink colour, a title and one line."
  },
  {
   "id": "sec-feature-list-shared-edge-cells",
@@ -686,7 +686,7 @@
   ],
   "form": "feature-list",
   "needs": {
-   "list": "7 short labels of two or three words"
+   "list": "8 short labels of two or three words"
   },
   "motion": [
    "hover:fill",
@@ -694,7 +694,7 @@
    "reveal:stagger",
    "reveal:up"
   ],
-  "summary": "Seven square cells drawn only by shared 1px edges, four in the first row and three centred under them, each a 32px icon over a two-word label; a cell fills and its icon rises under the pointer."
+  "summary": "Eight cells in two rows of four drawn only by shared 1px edges, each a 32px icon over a two-word label; a cell fills and its icon rises under the pointer."
  },
  {
   "id": "sec-feature-list-photo-rows-words-left",
@@ -971,7 +971,7 @@
    "reveal:lines",
    "reveal:up"
   ],
-  "summary": "Four figures as a split-flap board on a dark ground: a plain label on the left of each row and one tile per digit on the right, every tile flipping up through the numbers to its value as the board arrives."
+  "summary": "Four figures as a split-flap board on a dark ground: a label on the left of each row and five tiles on the right, blanks before a short figure, every digit flipping up through the numbers to its value as the board arrives."
  },
  {
   "id": "sec-figures-cards-over-inset-photo",
@@ -996,9 +996,9 @@
    "reveal:lines",
    "reveal:stagger",
    "reveal:up",
-   "scroll:parallax"
+   "scroll:grow"
   ],
-  "summary": "One wide inset photograph, drawn open and drifting slower than the page, with three tinted cards across its foot, each a large counted figure and a short label."
+  "summary": "One wide inset photograph, drawn open and growing to its full size as it comes to the middle of the screen, with a paper card notched into its lower right corner holding three counted figures over short labels; on a phone the figures stand in a row under the photograph."
  },
  {
   "id": "sec-figures-corner-tick-card-strip",
@@ -1011,7 +1011,7 @@
   ],
   "form": "figures",
   "needs": {
-   "figures": "5-6, a two-line note each"
+   "figures": "4, a two-line note each"
   },
   "motion": [
    "reveal:count",
@@ -1019,7 +1019,7 @@
    "reveal:stagger",
    "scroll:scrub"
   ],
-  "summary": "A strip of five figure cards marked only by L-shaped ticks at their corners, a short note at the top and the figure at the foot; the last card is cut by the right edge and the strip slides into place as the section crosses the screen."
+  "summary": "A row of four figure cards marked only by L-shaped ticks at their corners, a short note at the top and the figure at the foot; the row arrives fanned out to the right and closes into its columns as the section crosses the screen, and on a phone it scrolls sideways."
  },
  {
   "id": "sec-figures-one-giant-counted-figure",
@@ -1088,7 +1088,7 @@
    "reveal:stagger",
    "reveal:up"
   ],
-  "summary": "Three offers as columns parted by two dashed rules, each opened by a tinted box with its name at the top and its price at the foot, then square-bulleted points and a button; one wide row under them holds a small first offer."
+  "summary": "Three offers as columns parted by two dashed rules, each opened by a tinted box with its name at the top and its price at the foot, then square-bulleted points and a button; a third dashed rule runs under them to one plain row that holds a small first offer."
  },
  {
   "id": "sec-pricing-plan-pair-plus-add-on",
@@ -1102,8 +1102,9 @@
   "form": "pricing",
   "needs": {
    "plans": 2,
-   "addon": "one add-on with a price and 4 points",
-   "action": "one per plan"
+   "addon": "one add-on with a price, one line and 3 points",
+   "action": "one per plan",
+   "list": "3 points per plan"
   },
   "motion": [
    "hover:lift",
@@ -1112,29 +1113,33 @@
    "reveal:stagger",
    "reveal:up"
   ],
-  "summary": "Two plan cards, the first dark, and under them one wide add-on card joined to the pair by a round plus sitting on the seam: its price on the left, two columns of checks on the right."
+  "summary": "Two plan cards, the first dark, and beside them the add-on card, joined to the pair by a round plus sitting on the seam; its name is set in the text face so it reads as an extra, not a third plan."
  },
  {
   "id": "sec-pricing-folder-tabs-rate-rows",
   "file": "assets/sections/sec-pricing-folder-tabs-rate-rows.html",
   "kinds": [
    "place",
-   "service",
-   "software"
+   "service"
   ],
   "form": "pricing",
   "needs": {
+   "photos": 1,
    "tabs": "2-3 groups (seasons, sizes, audiences)",
    "plans": "3 rows per group",
-   "action": "one per row"
+   "action": "one per row",
+   "demoPhotos": [
+    "assets/photos/img/m61716739-1200.webp"
+   ]
   },
   "motion": [
    "click:tabs",
    "hover:button",
+   "reveal:clip",
    "reveal:lines",
    "reveal:up"
   ],
-  "summary": "Three folder tabs over one tinted panel; the open tab joins the panel and its offers show as rows: a name and one line, the price in the display face and a button, parted by space; rows rise in turn when a tab opens."
+  "summary": "The heading, one line and a photograph of a room on the left half; on the right half three folder tabs over one tinted panel. The open tab joins the panel and its offers show as rows: a name and one line, then the price in the display face and a button, parted by space; rows rise in turn when a tab opens."
  },
  {
   "id": "sec-pricing-plan-glyph-cards-yearly-switch",
@@ -1203,29 +1208,6 @@
    "reveal:up"
   ],
   "summary": "A comparison whose row labels sit on the page ground while the three plan columns share one card with faintly banded rows and no lines; on a phone a three-way switch shows one plan's column at a time."
- },
- {
-  "id": "sec-comparison-column-rules-only-dark",
-  "file": "assets/sections/sec-comparison-column-rules-only-dark.html",
-  "kinds": [
-   "gaming",
-   "tech",
-   "software",
-   "product"
-  ],
-  "form": "comparison",
-  "needs": {
-   "plans": 3,
-   "list": "8-10 rows in 2-3 groups",
-   "action": "one per plan"
-  },
-  "motion": [
-   "hover:row",
-   "reveal:lines",
-   "reveal:stagger",
-   "reveal:up"
-  ],
-  "summary": "A dark comparison with large column names over outlined buttons and only three upright rules between the columns: no row lines, groups named in 20px, the row under the pointer lit; on a phone each label sits over its three values."
  },
  {
   "id": "sec-comparison-two-column-paper-card",
@@ -1343,7 +1325,7 @@
    "reveal:scale",
    "reveal:stagger"
   ],
-  "summary": "A three-column product grid in which one cell is two columns wide and two rows tall: a photograph of the goods in a room with the set's own card standing in it, beside five plain tiles with a name, one line and a price."
+  "summary": "One wide cell two columns across and as tall as the two tiles beside it: a photograph of the goods in a room with the set's own card standing in it; under it a row of three plain tiles with a name, one line and a price."
  },
  {
   "id": "sec-product-grid-two-up-annotated-cards",
@@ -1499,6 +1481,6 @@
    "reveal:stagger",
    "scroll:sticky"
   ],
-  "summary": "A sticky narrow column with the title, the count and a working filter of kinds beside two columns of project tiles; choosing a kind leaves only its projects, and each tile's photograph grows under the pointer."
+  "summary": "A sticky column of four with the title, the count and a working filter of kinds; one column left open, then two columns of project tiles. Choosing a kind leaves only its projects, and each tile's photograph grows under the pointer."
  }
 ]
