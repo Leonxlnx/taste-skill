@@ -77,6 +77,8 @@ if (!/^https?:\/\//i.test(target)) {
   url = `http://127.0.0.1:${port}/${path.relative(root, file).split(path.sep).map(encodeURIComponent).join('/')}`;
 }
 const { heroes, twoLineChars } = JSON.parse(fs.readFileSync(path.join(here, 'heroes.json'), 'utf8'));
+// hero fragments (heroes-<group>.json) beside it join the list until they are folded into heroes.json
+for (const f of fs.readdirSync(here).filter(f => /^heroes-[a-z0-9]+\.json$/.test(f)).sort()) heroes.push(...JSON.parse(fs.readFileSync(path.join(here, f), 'utf8')).heroes);
 // the stress: the page's own h1 markup (from its source, before layout.js split it) with words from the
 // lead added to its last plain text until it holds maxChars characters; the letters moment is left off
 const STRESS = String.raw`(async (maxChars) => {
@@ -241,7 +243,7 @@ try {
       for (let k = 1; k < frames.length; k++) { await ev(`scrollTo(0, ${frames[k]})`); await sleep(700); await snap(path.join(shots, `screen-${W}-${k}.png`)); }
       await ev('scrollTo(0, 0)');
     }
-    const id = await ev(`(document.querySelector('main > section')?.className.match(/hero--([a-z]+)/) || [])[1] || ''`);
+    const id = await ev(`(document.querySelector('main > section')?.className.match(/hero--([a-z0-9-]+)/) || [])[1] || ''`);
     const h = heroes.find(x => x.id === id);
     const authored = await ev("document.querySelector('main h1')?.innerText.trim() || ''");
     const lines = res.hero?.h1?.lines;
