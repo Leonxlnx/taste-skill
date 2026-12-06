@@ -1,0 +1,13 @@
+# Product mockups: the bar
+
+A phone screen or an app window on the page looks like a real, seriously designed product, never a cheap illustration of one. The numbers come from 246 shipped app screens (168 phone, 78 web). The gate's check ids are in brackets. Pairs: `assets/craft/pairs/phone-app.html`, `product-window.html`; the rest of the craft (rows, selected state, radii, shadows, size in the frame) is in `craft.md`, Product views and Devices.
+
+- **Few words.** A phone screen about 45 words, never over 70; an app window about 110, never over 150 [mockup-words]. Words come as labels, names, numbers and dates; one sentence at most (a subtitle or a helper line). A mockup shows less than the real screen, never more.
+- **Icons in one colour.** Outline glyphs from one set at one stroke width, in the ink or a grey; the active tab filled. A second hue only where it means something: a real logo, a status (green done, red declined), a data series. Never a tile per colour [icon-rainbow].
+- **A serious UI face.** The interface's sans, 3 or 4 sizes (phone: title 20 to 28, body 14 to 15, captions 12 to 13; window: body 13, headers 12), two weights, tabular figures. Never a playful, rounded or display face inside the UI, never mono outside code and ids, never an eyebrow.
+- **One accent or none.** On the primary button, the selected item, a toggle, the chart line. Shadows only on what floats inside the screen (a menu, a sheet, a toast).
+- **The screen is the picture.** No frame, or a thin one: the screen with its 40 to 48 radius, a frame of 2.5% of the width at most (6 to 8 px on a 300 px phone) [device-bezel]. No reflections for show, no 3D render of a device or an object that explains nothing.
+- **Nothing around the device.** No card, chip or note stuck on its edge or within 32 px of it [device-satellites]. An overlay belongs to the screen (a toast, a sheet, a popover), inside its frame. What a card beside it would say goes on the screen or into the page's text.
+- **No glow.** No coloured shadow, glow or light behind a window, a phone, a plan or a card: a 1 px ring and a black shadow at most [mockup-glow].
+- **A chart reads at a glance.** One series in one hue, about six labels (never more than twelve), labels 12 px or larger (11 inside a product view), no minor ticks, one headline number above it [diagram-dense]. An info graphic nobody can read is no picture.
+- **Real.** True-to-life data (odd cents, times with minutes, ids, an ellipsis), one state (a selected row, a pending chip, a disabled button), one job a screen. Lines only where they carry meaning; 65% of real phone screens have none.

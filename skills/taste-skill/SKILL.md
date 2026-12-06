@@ -63,8 +63,10 @@ These ten win over everything else in this skill.
    client's photographs: the product's UI, type-led sections, or a stand-in photograph of the right
    subject (a landscape, a material, hands at work); never a drawn object as a stand-in, another
    maker's product, repeated pictures or icon tiles.
-7. **Real full-colour icons** (a known product's real icon, never a drawn look-alike); small
-   diagram visuals in cards (`diagrams.md`).
+7. **Logos in their own colours, every other icon in one.** A known product's real logo keeps its
+   colours (integrations, platforms: `icons.mjs`, never a drawn look-alike; `data-logo` on it). Feature,
+   list and product-view icons are one colour, from one set, at one stroke width; never a tile per
+   colour [icon-rainbow]. Small diagram visuals in cards (`diagrams.md`).
 8. **At least two sections are your own design for this content** (one on a page under six
    sections), marked `data-own`. What the brief names becomes an element on the page, never a
    mailto in its place, and the main action comes early: a booking bar on the hero for a stay or a
@@ -79,7 +81,7 @@ These ten win over everything else in this skill.
     160; 80 at 390), heading block to content 56px (40), heading to lead 20 to 24px, card gap and
     padding 24px or more.
 
-Build the product screen a user would see (`craft.md`, Product views). Put one small “Example” inside the window; sample names and figures stay in that picture, real prices and terms outside it. At 1440 give the hero window at least 880 × 480px and a section view seven columns by 360px; a phone as the view at least 300 × 600px, its screen filled. Reflow the phone view at 13px or larger.
+Build the product screen a user would see (`mockups.md`; `craft.md`, Product views): about 45 words on a phone screen and 110 in a window, icons in one colour, the page's serious UI face, a thin frame or none, nothing stuck around the device, no glow [mockup-words, device-satellites, device-bezel, mockup-glow]. Put one small “Example” inside the window; sample names and figures stay in that picture, real prices and terms outside it. At 1440 give the hero window at least 880 × 480px and a section view seven columns by 360px; a phone as the view at least 300 × 600px, its screen filled. Reflow the phone view at 13px or larger.
 
 ## 1. The kind of business
 
@@ -103,7 +105,7 @@ the door. "Tech" below means site-kind software, gaming or tech; "other" is ever
 What each kind leads with (the full plans: `sections.md` section 3):
 
 - **Software:** its own UI as live HTML showing what it works on, the central view built large,
-  real tool icons, a chart where the copy holds a figure. Never a generic dashboard.
+  the real logos of the tools it works with, a chart where the copy holds a figure. Never a generic dashboard.
 - **Gaming:** the game's name and its world. With the client's art, that art everywhere; without
   it, the world drawn in one style (`subskills/illustrate`), never a stock coastline in its place.
 - **Tech hardware and products:** the product big and whole, a different view each section, every
@@ -301,6 +303,7 @@ Before the first page, in full: `compose.md`, `sections.md`, `layout-v4.md`, `sy
 | Copy, voice, registers, hero forms, tells | `copy.md`, `copy-voice.md`, `copy-registers.md`, `copy-moves.md`, `copy-tells.md` | `scripts/copy-lint.mjs` |
 | Pictures and stand-ins | `photos.md` | `scripts/photos.mjs` |
 | Finishing a drawn or built visual, the close look | `craft.md`, `craft-checklist.json` | `assets/craft`, `scripts/inspect.mjs` |
+| A product view: a phone screen or an app window | `mockups.md` | `assets/craft/pairs/phone-app.html`, `tools/device.mjs` |
 | Generated materials and placement | `tools.md` | `tools/lab.html` |
 | Content-led motion parts | `interactions.md` | `assets/motion/parts` |
 | Motion floor, helpers, entrances | `motion.md` | `assets/motion` |
@@ -337,8 +340,10 @@ For your eyes first, then the gate (its check ids in brackets):
   at every width; no explaining caption [visual-empty, no-visual, visual-caption]; no stand-in of
   the wrong subject.
 - **Finished, not crude:** light, three tones, a contact shadow, the subject filling its frame,
-  hairlines in a view, one large thing in a type-led hero; two polish rounds [flat-drawing,
-  no-shadow, one-weight, small-in-frame, opaque-borders, no-scale-contrast, use-unstyled, polish-*].
+  one large thing in a type-led hero; two polish rounds [flat-drawing, no-shadow, one-weight,
+  small-in-frame, opaque-borders, no-scale-contrast, use-unstyled, polish-*].
+- **Few lines:** rows apart by space or a quiet fill, no rule under the header; a rule only where it
+  carries meaning (a table of four columns or more, one divider) [hairline-heavy].
 - **Nothing ships broken:** no console error or failed file, every link lands, forms send or open
   an email draft with real fields and each error under its field [console-error,
   links, forms, form-fields].

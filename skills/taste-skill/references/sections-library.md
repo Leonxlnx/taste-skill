@@ -41,7 +41,7 @@ Read `compose.md` before the first page. Look up a recipe here when it fits the 
 
 # Navigation
 
-All four share the bar in `system.md`: fixed, opaque, 72px (56 on a phone), a 1px hairline, the
+All four share the bar in `system.md`: fixed, opaque, 72px (56 on a phone), no rule under it, the
 same at every depth; a panel opens after 150ms of hover with a fade and a 6px drop, a click on the
 word goes to its section, never `preventDefault`. system.js adds the phone sheet, Esc and
 `aria-expanded`; never write a second handler.
@@ -625,7 +625,7 @@ on what they do.
 
 ## integrations-grid
 
-**Job and use.** Which tools and file types the product works with, by their real full-colour icons
+**Job and use.** Which tools and file types the product works with, by their real logos in their own colours
 (house rule). When the point is what feeds the product, a `fanin-warehouse` or `hub-tools` diagram card
 with the real icons on its spokes, inside a feature section. Up to eight tools: four cards. The big
 grid only for 9 or more tools the brief lists.

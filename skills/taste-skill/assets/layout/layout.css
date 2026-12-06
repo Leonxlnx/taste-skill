@@ -118,8 +118,10 @@ main > .section:not(:where(.own, [data-own])) .section-head { margin-bottom: var
       first screen leaves (at least 240px), so the hero is still one screen */
 .hero--split .hero__media { height: 100%; min-height: 0; }
 .hero--split .hero__grid { align-items: stretch; }
-.hero--split .hero__text { align-self: start; }
-.hero--collage .hero__text { align-self: start; }
+/* the words centred against the picture: a stack that ends far above a tall picture leaves a blank half beside it
+   (the owner, 6 Dec, r10 Oriel and Lumen: 250-330px; the gate FAILs hero-empty-column past 160px) */
+.hero--split .hero__text { align-self: center; }
+.hero--collage .hero__text { align-self: center; }
 /* the words' first line on the picture's top line: an h1 first in its column starts at its capitals */
 :is(.hero--split, .hero--collage) .hero__text > h1:first-child { text-box: trim-start cap alphabetic; }
 @media (max-width: 1023px) {
@@ -293,7 +295,7 @@ html:is([data-buttons="arrow"], [data-buttons="block"]) .hero--photo[data-box="n
     right: max(var(--gut), calc((100% - var(--container)) / 2));
     width: calc(min(100% - 2 * var(--gut), var(--container)) * 5 / 12 - var(--gutter) * 7 / 12);
   }
-  :root .hero--place[data-form="split"] > .wrap > .hero-text { height: 100%; }
+  :root .hero--place[data-form="split"] > .wrap > .hero-text { height: 100%; display: flex; flex-direction: column; justify-content: center; }   /* the words centred against the photograph (hero-empty-column) */
   :root .hero--place[data-form="split"] .hero__text { display: flex; flex-direction: column; width: calc(100% * 7 / 12 - var(--gutter) * 5 / 12); }
 }
 :root .hero--place[data-form="name"] .hero__name {
@@ -439,16 +441,14 @@ html:is([data-buttons="arrow"], [data-buttons="block"]) .hero--photo[data-box="n
 .hero--word .hero__foot { margin-top: var(--s-5); align-items: start; }
 .hero--word .hero__foot .btn-row { margin-top: var(--s-6); }
 .hero--word .hero__facts { margin-top: var(--s-8); }
-/* facts as a column: one row each, the label left and the value right, hairlines between */
+/* facts as a column: one row each, the label left and the value right, space between (no rules: the owner, 6 Dec) */
 .hero__facts.hero__facts--col { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 0; padding-top: 0; border-top: 0; margin-top: 0; }
 .hero__facts--col > div { grid-column: auto; display: flex; align-items: baseline; justify-content: flex-start; column-gap: 1rem;
-                          padding-block: var(--s-3); border-top: 1px solid var(--line); }
-.hero__facts--col > div:last-child { border-bottom: 1px solid var(--line); }
+                          padding-block: var(--s-2); }
 .hero__facts--col dd { text-align: start; }
 @media (max-width: 1023px) {
   .hero--word .hero__foot > .hero__facts--col { margin-top: var(--s-7); grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); }
   .hero__facts--col > div { display: grid; gap: var(--s-1); justify-content: start; }
-  .hero__facts--col > div:nth-last-child(2) { border-bottom: 1px solid var(--line); }
   .hero__facts--col dd { text-align: left; }
 }
 /* In an earlier heading with several alternatives, keep the first word readable. */

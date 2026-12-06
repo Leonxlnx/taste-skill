@@ -87,8 +87,8 @@ The centred proof and close deal uses `.section-head--center` on the heading or 
 
 ## Nav
 
-- `header.nav`: `position: fixed`, full width, `--nav` tall, opaque ground, a 1px hairline under it
-  from the first paint, `z-index: 10`, the same at every scroll depth: no blur, transparency,
+- `header.nav`: `position: fixed`, full width, `--nav` tall, opaque ground, no rule under it,
+  `z-index: 10`, the same at every scroll depth: no blur, transparency,
   shrink, hide, shadow, colour flip or floating pill. Its `.wrap` puts the logo and main action on the page's edges. Sticky content belongs inside its own section (`compose.md`); the one page-level exception is the `chapter-nav` (Story parts).
 - The dealt type is a class (`sections.md`): `nav` (nav-mega, nav-cards), `nav nav--centre`,
   `nav nav--split`; `nav--tone` puts the bar on the inverse ground (tech).

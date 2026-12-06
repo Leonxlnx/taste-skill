@@ -4,7 +4,7 @@
   {"id": "material", "kinds": ["svg", "figure", "raster"], "question": "Can you tell what each object is made of (matte, gloss, metal, glass, fabric, paper) from its highlights, edges and texture?"},
   {"id": "scales", "kinds": ["svg", "figure", "product-view", "diagram"], "question": "Is there detail at three scales: the silhouette, the parts, and small marks (screws, seams, labels, ticks, status dots)?"},
   {"id": "size", "kinds": ["*"], "question": "Does the visual fill its frame, with any empty margin a deliberate shape, or does it sit small in a large empty frame?"},
-  {"id": "density", "kinds": ["product-view"], "question": "Does the product view show a whole working screen: navigation, a toolbar, 6 to 12 rows of real-looking data, one selected state?"},
+  {"id": "density", "kinds": ["product-view"], "question": "Does the product view show a whole working screen with few words: navigation, a toolbar, 5 to 8 rows of real-looking data, one selected state, about 45 words on a phone and 110 in a window, icons in one colour, no glow and nothing stuck around it?"},
   {"id": "focal", "kinds": ["product-view", "diagram", "figure", "svg"], "question": "Is there one focal point, one item set apart by colour or weight, that the eye lands on first?"},
   {"id": "edges", "kinds": ["*"], "question": "Are edges and shadows consistent: nested radii, 1 px lines at low alpha, one shadow direction, nothing floating without a contact shadow?"},
   {"id": "alignment", "kinds": ["product-view", "diagram", "figure"], "question": "Do the parts inside sit on one grid: columns line up, baselines match, gaps repeat?"},

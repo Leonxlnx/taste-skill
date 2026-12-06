@@ -351,7 +351,7 @@
    "name": "UI collage cut by its frame",
    "from": "Linear, Attio, Ramp, Granola, Mercury (research: corner-window-bleed, 19 sites)",
    "demo": "hero-collage.html",
-   "job": "Software: the text on the left, the product's main window on a lit ground on the right six columns, the window cut by the frame's right and bottom edges, one small card over its lower-left corner showing the result.",
+   "job": "Software: the text on the left, the product's main window on a lit ground on the right six columns, the window cut by the frame's right and bottom edges, the result shown inside the window as a toast at its lower edge (part of the screen, never a card stuck on its corner or on a phone).",
    "types": {
     "software": 3
    },

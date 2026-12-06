@@ -8,7 +8,7 @@ export const choices={theme:['light','dark'],address:['shown','hidden']};
 
 // Body dimensions, corner radius, inset and title bar, in one coordinate system.
 const frames={
-  browser:[640,416,12,2,40], phone:[216,450,34,9,0],
+  browser:[640,416,12,2,40], phone:[216,450,34,5,0],
   tablet:[440,320,19,9,0], laptop:[544,344,12,8,0], terminal:[600,354,10,2,33],
 };
 

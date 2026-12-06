@@ -190,7 +190,7 @@ export function measureCraft(o = {}) {
       S.views.push({ sel: selOf(v), opaque, alpha, seen });
       if (opaque >= OPAQUE && opaque > alpha)
         emit(scope, i, 'opaque-borders', v, `${opaque} hairline borders in the product view are opaque greys (${alpha} in the ink at an alpha): the view reads as a wireframe`,
-          'draw borders in the ink at 8 to 16% (color-mix with transparent), and ring a floating window at 12 to 15% (references/craft.md, Hairlines)');
+          'draw borders in the ink at 8 to 16% (color-mix with transparent), and ring a floating window at 12 to 15% (references/craft.md, Few lines)');
     }
 
     // ---- type: the hero and a section led by type

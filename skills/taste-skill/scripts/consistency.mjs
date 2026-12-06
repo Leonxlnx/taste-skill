@@ -287,6 +287,15 @@
 //              80% of the content sections on a stepped scroll, two scroll-driven moments (a transform that follows the
 //              scroll there and back, or a held stage whose content changes), a hover transition on every button and
 //              card, and every part visible at the end under reduced motion); --no-motion
+//   added in 2.5.4 (the owner's 6 Dec rules, in a tab of their own at a first width of 1200 or more: scripts/finish-checks.mjs)
+//   finish     hairline-heavy (rows ruled by 1px lines in more than 2 sections, or more than 7 lines on one 1440x900
+//              screen; a table of four columns or more keeps its rules), icon-rainbow (the small icons of a section or a
+//              product view in 3 hues or more, logos aside), mockup-glow (a coloured shadow or glow, blur 24px or more,
+//              on, in or behind a view, a device or a card), device-satellites (a card over a device or within 32px of
+//              it), device-bezel (a phone frame thicker than 8px and 2.5% of its width), diagram-dense (a chart or scale
+//              with more than 12 labels or 3 under 12px), mockup-words (a phone screen over 70 words, a window over
+//              150), hero-empty-column (a split hero's text column more than 160px blank beside its picture, 200 a
+//              side when centred), each FAIL; --no-finish
 // Then the first screen at 1280, 1152, 1024, 896 and 768 for cut text, spills, overflow and nav faults (--no-sweep
 // skips it). Chrome runs headless on the CPU (--disable-gpu --use-angle=swiftshader), one Chrome at a time, and never
 // lets a page hold more than 4 live WebGL contexts: past 4 it frees the oldest one far off screen, or refuses the new
@@ -315,6 +324,7 @@ import { STOP, norm, words, stem, holds, holdsAny, headingSubjects, copyTerms, h
 import { areaInSource, suppliedStreet } from './place-address.mjs';
 import { storyProbe, storyFindings, findBeside } from './story-check.mjs';
 import { rulesMod, motionRuleMod } from './rule-checks.mjs';
+import { finishMod } from './finish-checks.mjs';
 
 const motionAudit = readFileSync(new URL('../assets/layout/motion-audit.js', import.meta.url), 'utf8');
 const layoutRules = readFileSync(new URL('../assets/layout/layout-check.js', import.meta.url), 'utf8');
@@ -4478,7 +4488,7 @@ async function run(ctx) {
 
 // the checks kept as blocks of their own: each runs on the walked tab at every width it names (phase 'width') or opens
 // its own tab (phase 'pass'); --no-<id> skips one
-const MODULES = [visualMod, addressMod, rhythmMod, motionMod, areaMod, basicsMod, storyMod, choiceMod, rulesMod, motionRuleMod];
+const MODULES = [visualMod, addressMod, rhythmMod, motionMod, areaMod, basicsMod, storyMod, choiceMod, rulesMod, motionRuleMod, finishMod];
 
 const OUT = opt('out', null);
 // the page's own file when a local page is checked (the story block reads the plan and the copy notes beside it)

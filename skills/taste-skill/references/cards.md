@@ -87,12 +87,12 @@ A card holds a picture, and the picture holds the product. That is all:
   (`.ui-agent`) is ink. **The accent appears once per fragment**: the row being worked on, the
   marked date, the marked line's bar, the last bar, the slider being dragged. A range, keywords,
   numbers, today's dot and status chips are ink tints. Never a row of green dots.
-- **Real icons in their own colours** (house rule: "more colour, more official"): a mark on a
+- **Real logos in their own colours, every other icon in one** (house rule 7): a known product's mark on a
   tile (`.ui-logo`, `.ui-file__icon`, `.ui-field__tile`) sits on a light tile on every surface, in
   its brand colours: a colour file from `assets/icons` (`icons.mjs fetch` or `scan`,
   `references/icons.md`) as `<img>`. The kit's sample marks are local files in `assets/ui/icons`
   (`<img src="assets/ui/icons/slack.svg">`): after pasting, write each as the client's tool,
-  `<img data-icon="<id>" src="assets/icons/<id>.svg" alt="">`, and `icons.mjs scan --colour` fetches it; no page calls a CDN for an icon. One treatment per set: never colour marks beside ink marks. A small mark inline beside text (a breadcrumb, a source chip) stays in the ink.
+  `<img data-icon="<id>" src="assets/icons/<id>.svg" alt="">`, and `icons.mjs scan --colour` fetches it; no page calls a CDN for an icon. One treatment per set: never colour marks beside ink marks. A small mark inline beside text (a breadcrumb, a source chip) stays in the ink. An interface glyph (a feature, a list row, a tab) is never a coloured tile: one colour for every glyph of the page, the ink or the accent [icon-rainbow].
   Glyph marks only; a wordmark (Zoom's) is illegible at tile size.
 - Placement (`.stage` holds them, absolute in the panel; each `meta.json` has its own `place`):
   - `.at-corner`: 28-40px from the top-left, cut by the right and bottom (19 of 41 sites).

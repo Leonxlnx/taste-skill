@@ -21,9 +21,12 @@
 // The starter is a template: a builder copies it beside the kit's assets folder, so it is checked from a scratch folder
 // under --out holding a copy of it as index.html and a link to assets/ (nothing is written into the kit). Its bracketed
 // stand-ins ("[Name]", "#[section id]", "[photo]") are the template's own: a FAIL of the checks that read words, links
-// and files (placeholder, links, assets, empty-visual, lang) whose message or element names one, and a copy-* FAIL (its
+// and files (placeholder, links, assets, empty-visual, lang) or a heading's lines (heading-lines) whose message or element
+// names one, and a copy-* FAIL (its
 // copy is all stand-ins), is listed under "template stand-ins" and does not fail the run; every other FAIL of the
-// starter (its layout, its sections, its motion) does.
+// starter (its layout, its sections, its motion) does. A gallery of worked examples (own/index.html, gallery-own-*.html)
+// holds many pages' sections on one, so hairline-heavy's count of sections with ruled rows is listed as held there; its
+// lines on one screen still fail.
 //
 // A checker that runs past nine minutes is stopped with its whole process tree (the checker and the Chrome it started), so no
 // Chrome is left behind; the page is listed as not checked.
@@ -89,7 +92,10 @@ const dropSite = (site) => {
 const LIMIT = 9 * 60 * 1000;
 
 // the checks a template stand-in can trip (its words, links and files), and the copy checks
-const HELD = new Set(['placeholder', 'links', 'assets', 'empty-visual', 'lang']);
+// heading-lines: a stand-in heading ("[Something new: a fact or a reason, never the button]") is an instruction, not
+// the copy: its length says nothing about the heading a builder writes (the check reads the real one on their page)
+const HELD = new Set(['placeholder', 'links', 'assets', 'empty-visual', 'lang', 'heading-lines']);
+const GALLERY = /assets\/own\/(index|gallery-own-[a-z])\.html$/;
 
 const rows = [];
 for (const [i, page] of todo.entries()) {
@@ -124,6 +130,10 @@ for (const [i, page] of todo.entries()) {
       // the template's own stand-ins: a bracketed placeholder named by a words, links or files check (in its message or
       // its element, never the section's heading it quotes), and the copy checks (its copy is all stand-ins)
       const own = template && (/^copy-/.test(f.check) || (HELD.has(f.check) && /\[[^\]]{1,60}\]|%5B[^%]{1,60}%5D/.test(`${f.sel || ''} ${f.msg || ''}`)));
+      // a gallery (own/index.html, own/gallery-own-*.html) shows the sections of many pages on one: the page's count of
+      // sections with ruled rows (hairline-heavy) is theirs added up, not one page's; its lines a screen still count
+      const gallery = GALLERY.test(name) && f.check === 'hairline-heavy' && /sections rule their rows/.test(f.msg || '');
+      if (gallery) { (row.held[id + ' (gallery)'] = row.held[id + ' (gallery)'] || []).push(f.at); continue; }
       if (!own) (row.issues ||= []).push({at:f.at, id, where:f.sel, section:f.section, message:f.msg, fix:f.fix});
       const into = own ? row.held : row.fails;
       (into[id] = into[id] || []).push(f.at);
@@ -169,7 +179,7 @@ console.log(`\n${'page'.padEnd(w)}  FAIL ids (widths)`);
 for (const r of rows) {
   const ids = Object.entries(r.fails).map(([id, at]) => `${id} (${[...new Set(at)].join(',')})`);
   const extra = r.error ? `NOT CHECKED: ${r.error}` : r.notCheckedAt.length ? `NOT CHECKED at ${r.notCheckedAt.join(', ')}` : '';
-  const held = Object.keys(r.held).length ? `(template stand-ins: ${Object.keys(r.held).join(', ')})` : '';
+  const held = Object.keys(r.held).length ? `(${/starter/.test(r.page) ? 'template stand-ins' : 'held'}: ${Object.keys(r.held).join(', ')})` : '';
   console.log(`${r.page.padEnd(w)}  ${[ids.join('; ') || (extra ? '' : '-'), extra, held].filter(Boolean).join('  ')}`);
   for (const f of r.layout || []) console.log(`${''.padEnd(w)}    ${f}`);
 }
