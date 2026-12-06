@@ -234,4 +234,14 @@ const known = new Set([...lib.moves.map(m => m.id), ...lib.blocks.map(b => b.id)
   assert.deepEqual(await ideaGateChecks(p.dot, SKILL, cardsPage), [], 'an Unlike line keeps the built form');
   ok('what is built: icon cards, photo cards, a zigzag, a logo row, a quote slider, a price table and a closing band are read from the page; a row called own and built as one FAILs idea-generic unless an Unlike line keeps it');
 }
+// fix-21 item 4: the count blocks say what the gate then holds them to (r12 Ostra: idea-check offered data-m-count for a
+// price, the gate FAILed it as count-text), and --carry photos has one definition in SKILL.md and scenes.md
+{
+  const blocks = JSON.parse(fs.readFileSync(path.join(SKILL, 'library/blocks.json'), 'utf8'));
+  const list = Array.isArray(blocks) ? blocks : blocks.blocks;
+  for (const id of ['attr:data-m-count', 'attr:data-reveal=count']) assert.match(list.find(b => b.id === id)?.does || '', /never a year or a price/, id + ' does not say a price never counts');
+  const same = /`photos` for photographs that carry the page[\s\S]{0,12}the client's own, or the verified stand-ins `--has photo` lists/;
+  for (const f of ['SKILL.md', 'references/scenes.md']) assert.match(fs.readFileSync(path.join(SKILL, f), 'utf8'), same, f + ' defines --carry photos another way');
+  ok('the count blocks say a year or a price never counts; --carry photos is defined once, the same in SKILL.md and scenes.md');
+}
 fs.rmSync(TMP, { recursive: true, force: true });

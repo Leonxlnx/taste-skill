@@ -6577,16 +6577,20 @@
   {
    "id": "attr:data-reveal=count",
    "type": "attribute",
-   "does": "The number counts up from 0 once, 1.4s (data-m-count-ms sets another duration).",
+   "does": "A plain figure, never a year or a price (the gate FAILs those as count-text), counts up from 0 once, 1.4s (data-m-count-ms sets another duration).",
    "keywords": [
     "count",
+    "price",
     "figure",
-    "number",
+    "plain",
+    "year",
+    "gate",
+    "fail",
+    "text",
     "data",
     "duration",
     "write",
-    "final",
-    "html"
+    "final"
    ],
    "where": "data-reveal=\"count\" on a figure",
    "fits": [
@@ -6601,19 +6605,20 @@
   {
    "id": "attr:data-m-count",
    "type": "attribute",
-   "does": "After a click on a control in that section, the number counts up from 0, 400ms.",
+   "does": "After a click on a control in that section, a plain figure, never a year or a price (the gate FAILs those as count-text), counts up from 0, 400ms.",
    "keywords": [
     "count",
+    "price",
     "data",
     "figure",
     "click",
     "control",
-    "number",
-    "attribute",
-    "name",
-    "final",
-    "value",
-    "optional"
+    "plain",
+    "year",
+    "gate",
+    "fail",
+    "text",
+    "attribute"
    ],
    "where": "data-m-count on a figure in a data-own section",
    "fits": [

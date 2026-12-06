@@ -122,6 +122,27 @@ export function auditSection(id, html) {
   }
   ok('the dealt scene\'s stage: no-visual, empty-band, empty-area, one-section, cramped and section-height are a WARN on a kit scene\'s section (the four r11 scenes), FAILs on a plain section, another check or a scene of the builder\'s own');
 }
+// ---------------------------------------------------------------- a kit section copied into a page (no browser)
+// r12 Oriel: the menu section's selected dot grew from scale 0, so its CSS FAILed motion-scale-zero once it stood in a
+// page (the kit's own files are skipped by the gate, a copy is not). Every kit section, read as a page's copy, keeps
+// that rule; the same dot written from scale 0 again FAILs
+{
+  const { spawnSync } = await import('node:child_process');
+  const dir = fs.mkdtempSync(path.join(process.env.TASTE_SKILL_TMP || os.tmpdir(), 'kit-copied-'));
+  const src = path.join(SKILL, 'assets', 'sections');
+  const names = fs.readdirSync(src).filter((n) => /^sec-.*\.html$/.test(n));
+  for (const n of names) fs.writeFileSync(path.join(dir, n), fs.readFileSync(path.join(src, n), 'utf8') + '\n<!-- copied into a page -->\n');
+  const menu = 'sec-menu-offer-serif-category-words-photo-cards.html';
+  const old = fs.readFileSync(path.join(src, menu), 'utf8').replace('scale: .6; opacity: 0;', 'scale: 0;');
+  assert.ok(old.includes('scale: 0;'), 'the menu section no longer holds the dot this test rewrites');
+  fs.writeFileSync(path.join(dir, 'old-menu.html'), old + '\n<!-- copied into a page -->\n');
+  const r = spawnSync(process.execPath, [path.join(SKILL, 'scripts/motion-lint.mjs'), ...names.map((n) => path.join(dir, n)), path.join(dir, 'old-menu.html'), '--json'], { encoding: 'utf8', windowsHide: true, timeout: 240000, maxBuffer: 64 * 1024 * 1024 });
+  const rep = JSON.parse(r.stdout.slice(r.stdout.indexOf('{')));
+  const zero = rep.files.filter((x) => x.findings.some((y) => y.id === 'motion-scale-zero')).map((x) => path.basename(x.file));
+  assert.deepEqual(zero, ['old-menu.html'], 'kit sections that grow something from scale 0 once copied: ' + zero.join(', '));
+  fs.rmSync(dir, { recursive: true, force: true });
+  ok(names.length + ' kit sections copied into a page pass motion-scale-zero; the menu dot written from scale 0 FAILs it');
+}
 if (process.argv.includes('--no-browser')) { console.log('kit-sections: browser checks skipped (--no-browser)'); process.exit(0); }
 const TMP = fs.mkdtempSync(path.join(process.env.TASTE_SKILL_TMP || os.tmpdir(), 'kit-sections-'));
 const profile = process.env.TASTE_SKILL_CHROME_PROFILE || path.join(TMP, 'profile');
