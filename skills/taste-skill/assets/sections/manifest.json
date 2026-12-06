@@ -1061,5 +1061,138 @@
    "hover:press"
   ],
   "summary": "A place's close: a head row with the heading, one line of terms and the button, then one landscape photograph that grows from an inset frame to the full width of the wrap as it reaches the middle of the screen."
+ },
+ {
+  "id": "sec-faq-open-three-columns",
+  "file": "assets/sections/sec-faq-open-three-columns.html",
+  "kinds": [
+   "product",
+   "place",
+   "service",
+   "software"
+  ],
+  "form": "faq",
+  "needs": {
+   "list": "6 to 9 short questions and answers",
+   "headline": true
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger"
+  ],
+  "summary": "Questions with every answer open in three columns, no toggles and no lines: the question in full ink, the answer under it, wide air between the rows."
+ },
+ {
+  "id": "sec-faq-chat-bubble-pairs",
+  "file": "assets/sections/sec-faq-chat-bubble-pairs.html",
+  "kinds": [
+   "software",
+   "service",
+   "product"
+  ],
+  "form": "faq",
+  "needs": {
+   "list": "4 to 6 questions with short answers",
+   "headline": true,
+   "action": 1
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger",
+   "hover:press"
+  ],
+  "summary": "Questions set as a conversation: each question a dark bubble, its answer a light bubble under it, in two columns, the pairs arriving one after another like replies, then a button to ask your own."
+ },
+ {
+  "id": "sec-faq-answer-signed-by-a-person",
+  "file": "assets/sections/sec-faq-answer-signed-by-a-person.html",
+  "kinds": [
+   "service",
+   "studio",
+   "place"
+  ],
+  "form": "faq",
+  "needs": {
+   "list": "4 to 6 questions with answers",
+   "people": "who answers each, with an address",
+   "headline": true
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger",
+   "reveal:up",
+   "hover:line"
+  ],
+  "summary": "Open questions beside a title that stays in place, each answer signed by the person who gives it: a round initial, a first name and role, and their address."
+ },
+ {
+  "id": "sec-faq-grouped-with-side-index",
+  "file": "assets/sections/sec-faq-grouped-with-side-index.html",
+  "kinds": [
+   "product",
+   "software",
+   "place"
+  ],
+  "form": "faq",
+  "needs": {
+   "list": "8 to 14 questions in 3 to 5 groups",
+   "headline": true
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger",
+   "reveal:up",
+   "hover:line",
+   "state:fold"
+  ],
+  "summary": "A longer help set: an index of the groups with their counts held beside the questions, each group a short folding list whose answers open in place."
+ },
+ {
+  "id": "sec-faq-two-column-open-rows",
+  "file": "assets/sections/sec-faq-two-column-open-rows.html",
+  "kinds": [
+   "place",
+   "service",
+   "software"
+  ],
+  "form": "faq",
+  "needs": {
+   "list": "3 to 5 questions with longer answers",
+   "headline": true
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up"
+  ],
+  "summary": "Few questions with longer answers, all open: each row sets the question large on the left and its answer as a paragraph on the right, rows apart by air, each rising as it comes into view."
+ },
+ {
+  "id": "sec-faq-exclusive-fold-beside-changing-photo",
+  "file": "assets/sections/sec-faq-exclusive-fold-beside-changing-photo.html",
+  "kinds": [
+   "place",
+   "product",
+   "service"
+  ],
+  "form": "faq",
+  "needs": {
+   "photos": 4,
+   "list": "3 to 5 questions, each with a picture of its subject",
+   "headline": true,
+   "demoPhotos": [
+    "assets/photos/img/m62122014-1200.webp",
+    "assets/photos/img/m61717467-1200.webp",
+    "assets/photos/img/m108358720-1200.webp",
+    "assets/photos/img/m111881197-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger",
+   "reveal:clip",
+   "state:fold",
+   "state:crossfade"
+  ],
+  "summary": "Questions that fold one at a time beside one photograph that changes to the subject of the open answer: the room, the breakfast, the road, the walk."
  }
 ]

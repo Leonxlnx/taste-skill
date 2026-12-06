@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-faq-exclusive-fold-beside-changing-photo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-faq-exclusive-fold-beside-changing-photo: each answer shows its subject. Columns 1 to 6: the heading and four
+   questions as one exclusive fold (details with one name: opening one closes the others; the first is open), each row
+   64px with a plus that turns to a cross, the open question in full ink and the others grey. Columns 8 to 12: one photograph frame held in place (sticky from 1024);
+   the picture of the open answer fades in over the others (CSS :has, no script). On a phone each picture sits inside
+   its own answer instead. */
+[data-pattern="sec-faq-exclusive-fold-beside-changing-photo"] {
+  & :is(h2 + *, h2 + p + *) { margin-top: 0; }
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: start; }
+  & .left { grid-column: 1 / span 6; }
+  & .left h2 { margin-bottom: var(--head-gap); max-width: 13ch; }
+  & details { border-radius: 0; }
+  & details + details { margin-top: var(--s-2); }
+  & summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); min-height: 64px; padding: 0; color: var(--muted); transition: color var(--m-state) var(--m-ease); font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(22px, .6vw + 18px, 26px); letter-spacing: -.01em; cursor: pointer; }
+  & summary::-webkit-details-marker { display: none; }
+  & summary::after { content: ""; flex: none; width: 16px; height: 16px; background: linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat, linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat; transition: rotate var(--m-state) var(--m-ease); }
+  & details[open] > summary::after { rotate: 45deg; }
+  & details[open] > summary, & summary:hover { color: var(--ink); }
+  & details p { padding: 0 0 var(--s-5); color: var(--muted); font-size: var(--t-lead); max-width: 44ch; }
+  & details figure { display: none; }
+  & .pics { grid-column: 8 / -1; position: sticky; top: calc(var(--nav) + 32px); aspect-ratio: 4 / 5; margin: 0; border-radius: var(--r-md); overflow: hidden; }
+  & .pics img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; scale: 1.04; transition: opacity 500ms var(--m-soft-ease), scale 900ms var(--m-out-ease); }
+  &:not(:has(details[open])) .pics img:first-child,
+  &:has(details:nth-of-type(1)[open]) .pics img:nth-child(1),
+  &:has(details:nth-of-type(2)[open]) .pics img:nth-child(2),
+  &:has(details:nth-of-type(3)[open]) .pics img:nth-child(3),
+  &:has(details:nth-of-type(4)[open]) .pics img:nth-child(4) { opacity: 1; scale: 1; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-faq-exclusive-fold-beside-changing-photo"] {
+    & .cols { grid-template-columns: 1fr; }
+    & .left { grid-column: 1 / -1; }
+    & .pics { display: none; }
+    & details figure { display: block; margin: 0 0 var(--s-5); aspect-ratio: 3 / 2; border-radius: var(--r-sm); overflow: hidden; }
+    & details figure img { width: 100%; height: 100%; object-fit: cover; }
+  }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-faq-exclusive-fold-beside-changing-photo"] {
+    & summary { padding: 12px 0; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-faq-exclusive-fold-beside-changing-photo" class="brand-place ground-base">
+  <div class="wrap"><div class="cols">
+    <div class="left">
+      <h2 data-reveal="lines">What guests ask before arriving</h2>
+      <div data-list data-reveal="stagger">
+        <details name="fjellhus-faq" open><summary>When is our room ready?</summary><p>From three in the afternoon. Arrive earlier and leave your bags; the sauna is warm from two.</p><figure><img src="../photos/img/m62122014-1200.webp" alt=""></figure></details>
+        <details name="fjellhus-faq"><summary>Until when is breakfast?</summary><p>Half past seven to eleven, at the long table. Bread from our oven and eggs from the farm below.</p><figure><img src="../photos/img/m61717467-1200.webp" alt=""></figure></details>
+        <details name="fjellhus-faq"><summary>Is the road open in winter?</summary><p>Yes, ploughed by seven each morning. Studded tyres are wise from November to March.</p><figure><img src="../photos/img/m108358720-1200.webp" alt=""></figure></details>
+        <details name="fjellhus-faq"><summary>Where can we walk?</summary><p>Three marked trails start at the door, the shortest an hour down to the fjord and back.</p><figure><img src="../photos/img/m111881197-1200.webp" alt=""></figure></details>
+      </div>
+    </div>
+    <figure class="pics" data-reveal="clip">
+      <img src="../photos/img/m62122014-1200.webp" alt="A bright guest room with a white bed and long curtains" loading="lazy">
+      <img src="../photos/img/m61717467-1200.webp" alt="Breakfast of cheese, fruit and coffee laid out on a table" loading="lazy">
+      <img src="../photos/img/m108358720-1200.webp" alt="The gravel road up to the hotel, cut into a mossy slope" loading="lazy">
+      <img src="../photos/img/m111881197-1200.webp" alt="The valley down to the grey fjord" loading="lazy">
+    </figure>
+  </div></div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

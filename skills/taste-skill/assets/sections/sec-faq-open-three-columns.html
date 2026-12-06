@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-faq-open-three-columns</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-faq-open-three-columns: calm and complete. The heading over three columns of open questions and answers; rows
+   apart by 64px of air, no rules, no toggles, so a visitor reads every answer at a glance. Best for six to nine short
+   answers. The pairs arrive one after another in reading order. */
+[data-pattern="sec-faq-open-three-columns"] {
+  & :is(h2 + *, h2 + p + *) { margin-top: 0; }
+  & h2 { max-width: 14ch; margin-bottom: var(--head-gap); }
+  & .qa { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-8) var(--gutter); }
+  & .qa > div { display: grid; gap: var(--s-3); align-content: start; }
+  & .qa h3 { font-family: var(--font-text); font-weight: 500; letter-spacing: 0; font-size: 20px; line-height: 1.35; }
+  & .qa p { color: var(--muted); max-width: 40ch; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-faq-open-three-columns"] .qa { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-faq-open-three-columns"] .qa { grid-template-columns: 1fr; gap: var(--s-7); }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-faq-open-three-columns" class="brand-product ground-base">
+  <div class="wrap">
+    <h2 data-reveal="lines">Questions about the subscription</h2>
+    <div class="qa" data-list data-reveal="stagger">
+      <div data-faq-item><h3>How often do the beans come?</h3><p>Every second Friday, posted the morning we roast. You can switch to once a month in your account.</p></div>
+      <div data-faq-item><h3>Can I pause it?</h3><p>Yes. Skip one delivery or pause for as long as you like; nothing is charged while it is paused.</p></div>
+      <div data-faq-item><h3>Whole beans or ground?</h3><p>Whole by default. Tell us your brewer and we grind for it on the day, at no extra cost.</p></div>
+      <div data-faq-item><h3>What if I do not like a coffee?</h3><p>Write to us within a week and the next bag is on the house, chosen with your note in mind.</p></div>
+      <div data-faq-item><h3>Do you post abroad?</h3><p>Within the EU, yes, in four to six days. Postage is shown before you pay and never changes after.</p></div>
+      <div data-faq-item><h3>How do I stop?</h3><p>In your account, any time before Wednesday. The bag already roasted still comes; then nothing more.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
