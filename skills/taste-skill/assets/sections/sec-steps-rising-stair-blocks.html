@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="../motion/motion.css">
 <link rel="stylesheet" href="sections.css">
 <style data-section>
-/* sec-steps-rising-stair-blocks: three columns with no gap, bottoms aligned. Each step is a numbered dot, a title and one line standing on a
+/* sec-steps-rising-stair-blocks: three columns of one height with no gap; each column keeps its step at its foot. Each step is a numbered dot, a title and one line standing on a
    filled block; the blocks are 96, 192 and 288px tall, so the steps climb like a staircase, and each block carries
    its week at its lower left. The first two blocks are a quiet fill, the last is dark (the arrival). As the section
    arrives the blocks grow up from the floor one after another, 120ms apart. On a phone the steps stack and each
@@ -18,8 +18,8 @@
   & .head { display: grid; gap: var(--s-4); margin-bottom: var(--head-gap); }
   & h2 { max-width: 14ch; }
   & .head p { color: var(--muted); font-size: var(--t-lead); max-width: 36ch; }
-  & .stairs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; list-style: none; margin-inline: 0; margin-bottom: 0; padding: 0; }
-  & .stairs > li { display: flex; flex-direction: column; }
+  & .stairs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); list-style: none; margin-inline: 0; margin-bottom: 0; padding: 0; }
+  & .stairs > li { display: flex; flex-direction: column; justify-content: flex-end; }
   & .t { display: grid; gap: var(--s-2); justify-items: start; padding: 0 var(--s-6) var(--s-5) 0; }
   & .n { display: grid; place-items: center; width: 32px; height: 32px; margin-bottom: var(--s-3); border-radius: 50%; background: var(--ink); color: var(--bg); font-size: var(--t-small); font-weight: 500; font-variant-numeric: tabular-nums; }
   & .t p { color: var(--muted); max-width: 26ch; }

@@ -10,8 +10,8 @@
 <link rel="stylesheet" href="sections.css">
 <style data-section>
 /* sec-steps-accordion-rows-swap-photo: two columns. Columns 1 to 5: the heading and three numbered rows built on details elements that share a
-   name, so one is open at a time; the open row is in full ink with its number on the accent (the closed ones are muted; no rules
-   and no boxes), its chevron turns and its line and time show. Columns 7 to 12: one 5:4 frame holding a photograph per step, cross-fading to the open step's
+   name, so one is open at a time; the open row is in full ink with its number on the accent (the closed ones are muted, their numbers in a
+   thin ring; no rules and no boxes), its chevron turns and its line and time show. Columns 7 to 12: one 5:4 frame holding a photograph per step, cross-fading to the open step's
    picture over 600ms. It needs no script. On a phone the rows come first and the frame follows at 3:2. */
 [data-pattern="sec-steps-accordion-rows-swap-photo"] {
   & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
@@ -23,8 +23,8 @@
   & details:not([open]) summary h3 { color: var(--muted); transition: color var(--m-out) var(--m-ease); }
   & details:not([open]) summary:hover h3 { color: var(--ink); }
   & summary::-webkit-details-marker { display: none; }
-  & .n { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: color-mix(in oklab, var(--ink) 8%, transparent); font-size: var(--t-small); font-weight: 500; transition: background-color 300ms var(--m-soft-ease), color 300ms var(--m-soft-ease); }
-  & details[open] .n { background: var(--accent); color: var(--accent-ink); }
+  & .n { display: grid; place-items: center; box-sizing: border-box; width: 32px; height: 32px; border: 1px solid var(--line-strong); border-radius: 50%; font-size: var(--t-small); font-weight: 500; transition: background-color 300ms var(--m-soft-ease), border-color 300ms var(--m-soft-ease), color 300ms var(--m-soft-ease); }
+  & details[open] .n { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
   & summary .i { color: var(--muted); transition: rotate var(--m-state) var(--m-ease); }
   & details[open] summary .i { rotate: 180deg; }
   & summary:hover .i { color: var(--ink); }
