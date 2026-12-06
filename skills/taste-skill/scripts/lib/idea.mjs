@@ -433,14 +433,21 @@ export function builtForm(section) {
   if (has(section, k => k.tag === 'button' && /\b(?:prev(?:ious)?|next|back|forward)\b/i.test((attr(k, 'aria-label') || '') + ' ' + textOf(k))) || has(section, k => /\b(?:carousel|slider|swiper|splide|glide|slick)\b/i.test(attr(k, 'class') || ''))) {
     found.push(has(section, k => k.tag === 'blockquote') ? 'testimonial-slider' : 'carousel-arrows');
   }
-  walk(section, c => {
+  // the page's own parts are not read for the common forms: a product view, a device, a drawing, a form, a nav, a held
+  // scene, and a sequence of steps (an ordered list, [data-step], [data-seq]) whose items are its steps, never cards
+  const OWN = x => ['svg', 'canvas', 'form', 'nav', 'figure', 'ol', 'table', 'pre', 'code'].includes(x.tag) || /\sdata-(?:ui|work-window|big-scene|scene|step|seq|stage|drawn|own-view)\b/i.test(' ' + (x.attrs || ''))
+    || /\b(?:hero__window|app-frame|app-window|device|panel__screen|ui|view|window|board|screen)\b/.test(attr(x, 'class') || '');
+  const open = (el, fn) => { for (const k of els(el)) { if (OWN(k)) continue; fn(k); open(k, fn); } };
+  // (a row of tabs or buttons that carry logos is a switcher, never a logo wall)
+  const isLogo = k => !['button', 'a'].includes(k.tag) && !/\srole\s*=\s*"tab"/.test(' ' + (k.attrs || '')) && !has(k, x => x.tag === 'button' || /\srole\s*=\s*"tab"/.test(' ' + (x.attrs || ''))) && (k.tag === 'img' || has(k, x => x.tag === 'img') || /\sdata-logo\b/.test(' ' + (k.attrs || '')) || has(k, x => /\sdata-logo\b/.test(' ' + (x.attrs || '')))) && wordsOf(k) <= 2;
+  open(section, c => {
     const kids = els(c);
     if (kids.length < 3) return;
     const groups = new Map();
-    for (const k of kids) groups.set(sig(k), [...(groups.get(sig(k)) || []), k]);
+    for (const k of kids) if (!OWN(k)) groups.set(sig(k), [...(groups.get(sig(k)) || []), k]);
     for (const alike of groups.values()) {
       if (alike.length < 3) continue;
-      if (alike.length >= 4 && alike.every(k => wordsOf(k) <= 2 && (isPic(k) || has(k, isPic) || has(k, x => x.tag === 'svg')))) found.push('logo-row');
+      if (alike.length >= 4 && alike.every(isLogo)) found.push('logo-row');
       else if (alike.every(k => PRICE.test(textOf(k)) && has(k, x => x.tag === 'ul'))) found.push('pricing-table');
       else if (alike.length <= 4 && alike.every(k => has(k, isHead) && has(k, x => x.tag === 'p'))) {
         const pics = alike.map(k => { const order = []; walk(k, x => { if (isPic(x)) order.push('pic'); else if (isHead(x)) order.push('head'); }); return order; });
@@ -461,12 +468,13 @@ export function builtForm(section) {
   }
   return found[0] || null;
 }
-// each <section id> of the page's main (or the page) with the generic structure it is built as
+// each <section id> of the page's main (or the page) with the generic structure it is built as; a section that carries a
+// dealt or swapped library pattern (data-pattern) is the library's form taken on purpose, never a row passed off as own
 export function builtForms(html) {
   const out = new Map();
   const root = htmlTree(html);
   let main = null; walk(root, k => { if (!main && k.tag === 'main') main = k; });
-  walk(main || root, k => { if (k.tag === 'section' && attr(k, 'id')) { const f = builtForm(k); if (f) out.set(attr(k, 'id'), f); } });
+  walk(main || root, k => { if (k.tag === 'section' && attr(k, 'id') && !attr(k, 'data-pattern')) { const f = builtForm(k); if (f) out.set(attr(k, 'id'), f); } });
   return out;
 }
 
