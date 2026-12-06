@@ -139,5 +139,34 @@
    "reveal:clip"
   ],
   "summary": "A shop's six answers all open: two columns of three, each question on a light label bar with its short answer under it; beside them the phone number and walk-in hours over one photograph of the room. No toggles, no rules."
+ },
+ {
+  "id": "sec-faq-plain-lines-beside-small-photo",
+  "file": "assets/sections/sec-faq-plain-lines-beside-small-photo.html",
+  "kinds": [
+   "place",
+   "studio",
+   "service"
+  ],
+  "form": "faq",
+  "needs": {
+   "photos": 1,
+   "list": "4 to 6 short questions",
+   "facts": "opening hours and an address to write to",
+   "action": 1,
+   "headline": true,
+   "demoPhotos": [
+    "assets/photos/img/m61717699-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:clip",
+   "reveal:up",
+   "reveal:stagger",
+   "state:fold",
+   "hover:line"
+  ],
+  "summary": "A small place's questions as plain lines of large display type with no box, rule or icon, beside the heading and one small photograph of the room; the open question shows its answer while the others step back to the quiet ink. A strip with the hours, an address and a button closes it."
  }
 ]
