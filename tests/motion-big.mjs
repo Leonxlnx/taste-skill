@@ -170,7 +170,8 @@ async function measure(files) {
   try {
     await b.ready;
     const ua = String((await b.call('Browser.getVersion')).userAgent).replace(/HeadlessChrome/g, 'Chrome');
-    for (const file of files) {
+    for (const entry of files) {
+      const file = entry.file || entry, key = entry.key || file;
       const { targetId } = await b.call('Target.createTarget', { url: 'about:blank' });
       const { sessionId } = await b.call('Target.attachToTarget', { targetId, flatten: true });
       const S = (m, p) => b.call(m, p, sessionId, 60000);
@@ -181,9 +182,10 @@ async function measure(files) {
       await S('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
       await S('Page.navigate', { url: srv.url(path.join(SKILL, file)) });
       for (let i = 0; i < 50; i++) { await new Promise((r) => setTimeout(r, 200)); if (await tab.eval('document.readyState === "complete"')) break; }
+      if (entry.css) await tab.eval(`(() => { const s = document.createElement('style'); s.textContent = ${JSON.stringify(entry.css)}; document.head.appendChild(s); })()`);
       await new Promise((r) => setTimeout(r, 1500));
       const m = await bigMoments(tab, { max: 4 });
-      out.set(file, [...m.stages].sort((x, y) => y.share - x.share)[0] || null);
+      out.set(key, [...m.stages].sort((x, y) => y.share - x.share)[0] || null);
       await b.call('Target.closeTarget', { targetId });
     }
   } finally { await b.close(); await srv.close(); }
@@ -207,6 +209,14 @@ if (flag('--scenes')) {
   const bad = [...M].filter(([, s]) => !s || s.screens < HOLD_MIN || s.share < CHANGE_MIN).map(([f, s]) => f.split('/')[2] + ' ' + JSON.stringify(s && { screens: s.screens, share: s.share }));
   assert.deepEqual(bad, [], 'scenes the deal can reach that do not measure as a big moment');
   ok(scenes.length + ' scenes the deal can reach each hold a stage for a screen or more while 40% of it changes');
+  // fix-21 item 1: the window that steps through states measured 37% on a page whose states change little inside the window
+  // (r12 Harborline: no panel sliding over the list). The scene's own travel (the window rises and grows over the run) must
+  // carry the measure: the demo with its sliding panel taken out still measures 40%; with the window held still as well, it does not
+  const ws = 'assets/scenes/window-steps-through-states/demo.html';
+  const W = await measure([{ file: ws, key: 'quiet', css: '.ws__detail { display: none !important; }' }, { file: ws, key: 'still', css: '.ws__detail { display: none !important; } .ws__win { transform: none !important; }' }]);
+  assert.ok(W.get('quiet') && W.get('quiet').share >= CHANGE_MIN + 0.04, 'the window scene with quiet states: ' + JSON.stringify(W.get('quiet')));
+  assert.ok(!W.get('still') || W.get('still').share < CHANGE_MIN, 'the window scene held still should measure too small: ' + JSON.stringify(W.get('still')));
+  ok(`the window scene measures ${W.get('quiet').share} with states that change little inside it (${W.get('still') ? W.get('still').share : 0} with the window held still)`);
 }
 if (typeof flag('--r10') === 'string') {
   const dirs = fs.readdirSync(flag('--r10')).filter((d) => /^r10-/.test(d) && fs.existsSync(path.join(flag('--r10'), d, 'index.html')));

@@ -56,14 +56,16 @@ export default function mount(root, opts = {}) {
       at = -1;
     },
     update(p, ctx) {
-      // each step holds an equal share of the hold; the rail fills with the scroll; the window pushes in slowly from
-      // 0.9 to 1 over the run, ending at its own size in the wrap. A jump across the hold (a link, the scrollbar, a
+      // each step holds an equal share of the hold; the rail fills with the scroll; the window rises a tenth of
+      // its height and grows from 0.86 to its own size over the run, so the whole stage moves even where a state changes
+      // little inside the window. A jump across the hold (a link, the scrollbar, a
       // key) lands on its state at once: nothing glides through the states it skipped
       const jump = Math.abs(ctx.v || 0) > 1.5;
       root.classList.toggle('ws-jump', jump);
       show(Math.min(steps.length - 1, Math.floor(clamp(p) * steps.length * 0.9999)), !jump);
       if (fill) fill.style.transform = `scaleY(${clamp(p).toFixed(4)})`;
-      win.style.transform = `scale(${(0.9 + 0.1 * clamp(p)).toFixed(4)})`;
+      const e = clamp(p);
+      win.style.transform = `translate3d(0, ${((1 - e) * 0.1 * win.offsetHeight).toFixed(1)}px, 0) scale(${(0.86 + 0.14 * e).toFixed(4)})`;
     },
     rest() {
       if (rail) { rail.remove(); rail = fill = null; }

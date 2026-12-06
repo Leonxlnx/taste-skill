@@ -821,4 +821,27 @@ if (browser && want('ui-scenes')) {
   }
   ok('the three UI scenes: the film starts over the screen and ends in its slot, the window steps list, open, group, solve, the story starts at its start and ends done; under reduced motion and without script each shows its finished composition');
 }
+// ---------------------------------------------------------------- fix-21 item 1: the UI scenes' headings at every width
+// r12 Harborline: the window scene's six-word heading sat in a third of the wrap and broke to three lines at 1024 (four at
+// 768). Each of the three scenes' demos keeps its h2 on two lines at 1440, 1024 and 768 and three at 390, the window scene
+// with that six-word heading too; with the heading put back into the narrow column it breaks again.
+if (browser && want('ui-scenes-fit')) {
+  const html = (id, h2) => { let s = fs.readFileSync(path.join(SKILL, 'assets', 'scenes', id, 'demo.html'), 'utf8').replace(/(href|src)="\.\.\/\.\.\//g, '$1="assets/').replace(/(href|src)="\.\.\//g, '$1="assets/scenes/').replace(/(href|src)="(scene\.css)"/g, '$1="assets/scenes/' + id + '/$2"'); if (h2) s = s.replace(/(<h2 id="ws-h">)[^<]*/, '$1' + h2); return s; };
+  const lines = (name, page, width, height) => inPage(name, page, async ({ ev }) => {
+    for (let i = 0; i < 40 && !(await ev('!!document.documentElement.dataset.scenesReady').catch(() => false)); i++) await new Promise((r) => setTimeout(r, 200));
+    await ev('document.fonts.ready.then(() => 1)'); await new Promise((r) => setTimeout(r, 300));
+    return ev('(() => { const s = document.querySelector("[data-big-scene]"); const h = s.querySelector("h2"); const r = document.createRange(); r.selectNodeContents(h); return { lines: new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size, over: document.documentElement.scrollWidth - innerWidth }; })()');
+  }, { width, height });
+  const SIZES = [[1440, 900], [1024, 768], [768, 1024], [390, 844]];
+  const seen = [];
+  for (const [id, h2] of [['window-steps-through-states', 'Gate opens a slot per box'], ['film-shrinks-into-the-window', ''], ['product-plays-its-story', '']]) for (const [w, h] of SIZES) {
+    const r = await lines('fit-' + id + '-' + w, html(id, h2), w, h);
+    assert.ok(r.lines <= (w === 390 ? 3 : 2) && r.over <= 0, id + ' at ' + w + ': ' + JSON.stringify(r));
+    seen.push(w + ':' + r.lines);
+  }
+  const old = html('window-steps-through-states', 'Gate opens a slot per box').replace('</head>', '<style>@media (max-width: 1099px) { [data-big-scene] .ws__text { display: grid !important; } [data-big-scene] > .sc__stage { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr) !important; } [data-big-scene] .ws__text h2 { grid-column: auto !important; max-width: 16ch !important; } }</style></head>');
+  const o = await lines('fit-old-1024', old, 1024, 768);
+  assert.ok(o.lines > 2, 'the heading in the narrow column at 1024 should break past two lines: ' + JSON.stringify(o));
+  ok('the three UI scenes keep their h2 on two lines at 1440, 1024 and 768 and three at 390, with no sideways scroll (' + seen.join(' ') + '); the window scene\'s heading back in its narrow column at 1024: ' + o.lines + ' lines');
+}
 console.log('round-10: all checks passed');
