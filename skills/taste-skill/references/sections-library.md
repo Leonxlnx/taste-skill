@@ -625,7 +625,7 @@ on what they do.
 
 ## integrations-grid
 
-**Job and use.** Which tools and file types the product works with, by their real full-colour icons
+**Job and use.** Which tools and file types the product works with, by their real logos in their own colours
 (house rule). When the point is what feeds the product, a `fanin-warehouse` or `hub-tools` diagram card
 with the real icons on its spokes, inside a feature section. Up to eight tools: four cards. The big
 grid only for 9 or more tools the brief lists.

@@ -63,8 +63,10 @@ These ten win over everything else in this skill.
    client's photographs: the product's UI, type-led sections, or a stand-in photograph of the right
    subject (a landscape, a material, hands at work); never a drawn object as a stand-in, another
    maker's product, repeated pictures or icon tiles.
-7. **Real full-colour icons** (a known product's real icon, never a drawn look-alike); small
-   diagram visuals in cards (`diagrams.md`).
+7. **Logos in their own colours, every other icon in one.** A known product's real logo keeps its
+   colours (integrations, platforms: `icons.mjs`, never a drawn look-alike; `data-logo` on it). Feature,
+   list and product-view icons are one colour, from one set, at one stroke width; never a tile per
+   colour [icon-rainbow]. Small diagram visuals in cards (`diagrams.md`).
 8. **At least two sections are your own design for this content** (one on a page under six
    sections), marked `data-own`. What the brief names becomes an element on the page, never a
    mailto in its place, and the main action comes early: a booking bar on the hero for a stay or a
@@ -103,7 +105,7 @@ the door. "Tech" below means site-kind software, gaming or tech; "other" is ever
 What each kind leads with (the full plans: `sections.md` section 3):
 
 - **Software:** its own UI as live HTML showing what it works on, the central view built large,
-  real tool icons, a chart where the copy holds a figure. Never a generic dashboard.
+  the real logos of the tools it works with, a chart where the copy holds a figure. Never a generic dashboard.
 - **Gaming:** the game's name and its world. With the client's art, that art everywhere; without
   it, the world drawn in one style (`subskills/illustrate`), never a stock coastline in its place.
 - **Tech hardware and products:** the product big and whole, a different view each section, every
