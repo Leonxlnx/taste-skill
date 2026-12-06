@@ -1,0 +1,89 @@
+// The hero's composition (heroes.json sig, measured by assets/layout/layout-check.js lyRules.heroSig at 1440x900):
+// which forms of a hero sig.mjs measures, the signature the plan's dealt hero should show, and the gate's hero-match
+// check, which FAILs a built hero whose composition differs from it. Node 18+, no packages.
+
+import fs from 'node:fs';
+import path from 'node:path';
+
+// every hero: heroes.json, then each fragment beside it (heroes-<group>.json, the same shape, until it is folded into
+// heroes.json), each entry with the file it came from (not enumerable, so a write of that file never carries it)
+export const FRAGMENT = /^heroes-[a-z0-9]+\.json$/;
+export function loadHeroes(dir) {
+  const main = JSON.parse(fs.readFileSync(path.join(dir, 'heroes.json'), 'utf8'));
+  const files = [{ file: 'heroes.json', data: main }];
+  for (const f of fs.readdirSync(dir).filter(f => FRAGMENT.test(f)).sort()) {
+    try { files.push({ file: f, data: JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')) }); } catch (e) { throw new Error(f + ': ' + e.message); }
+  }
+  const heroes = [];
+  for (const { file, data } of files) for (const h of data.heroes || []) { Object.defineProperty(h, 'file', { value: file, enumerable: false }); heroes.push(h); }
+  return { main, files, heroes };
+}
+// a hero's id from its section's classes: the first hero--<id> that is no modifier (ids may be hyphenated)
+export const MODIFIERS = new Set(['peek']);
+export const heroIdOf = className => (String(className || '').match(/\bhero--[a-z0-9-]+/g) || []).map(c => c.slice(6)).find(id => !MODIFIERS.has(id)) || '';
+
+// The axes deal.mjs deals per page within what the template takes. scales: a subset of quiet, large, display (missing:
+// the template's own fixed size, quiet); aligns: a subset of left, centre, right (missing: the template's own fixed
+// alignment, never dealt). The longest headline on two lines at a scale: h1.maxCharsAt[scale], else the quiet
+// maxChars times the size step (large about 1.5x, display about 2.2x).
+export const SCALE_STEP = { quiet: 1, large: 1.5, display: 2.2 };
+export const scalesOf = h => (Array.isArray(h.scales) && h.scales.length ? h.scales : ['quiet']).filter(s => s in SCALE_STEP);
+export const alignsOf = h => Array.isArray(h.aligns) && h.aligns.length ? h.aligns : null;
+export const maxCharsAt = (h, scale) => h.h1?.maxCharsAt?.[scale] ?? Math.round((h.h1?.maxChars || 45) / (SCALE_STEP[scale] || 1));
+
+// the words of a signature heroes.json keeps (layout-check.js measures px too, for the message)
+export const SIG_KEYS = ['text', 'align', 'media', 'bleed', 'h1', 'height'];
+// the heroes whose words stand across the wrap above the picture when the plan's headline line says across
+export const HEADLINE_FORMS = ['split', 'collage', 'triptych'];
+export const PLACE_FORMS = ['band', 'bleed', 'split', 'name', 'foot'];
+
+// the forms of a hero sig.mjs measures beside its demo as it ships, as the attributes set on its <section> for each
+export function sigForms(hero) {
+  const forms = {};
+  if (hero.id === 'place') for (const f of PLACE_FORMS) forms[f] = { 'data-form': f };
+  // (side by side the template drops data-work-window, as the PLAN's headline line says; null removes an attribute)
+  if (HEADLINE_FORMS.includes(hero.id)) { forms.across = { 'data-headline': 'across' }; forms.beside = { 'data-headline': 'split', 'data-work-window': null }; }
+  // a hero whose template takes both alignments (heroes.json h1.aligns) is measured in each
+  const aligns = alignsOf(hero) || [];
+  for (const a of aligns.slice(1)) forms['align-' + a] = { 'data-hero-align': a };
+  return forms;
+}
+
+// the signature the dealt hero shows: its form's (the place form, an across headline), turned to the dealt alignment,
+// with the dealt headline scale; null when the plan names no hero or heroes.json has no signature for it
+export function expectedSig(plan, heroes) {
+  const hero = plan && heroes.find(h => h.id === plan.hero);
+  if (!hero || !hero.sig) return null;
+  const forms = hero.sigForms || {};
+  const form = hero.id === 'place' ? plan.heroForm
+    : HEADLINE_FORMS.includes(hero.id) ? (plan.headline === 'across' ? 'across' : plan.headline === 'split' ? 'beside' : null) : null;
+  const alignForm = plan.heroAlign && forms['align-' + plan.heroAlign];
+  const sig = { ...(alignForm || (form && forms[form]) || hero.sig) };
+  if (plan.heroAlign && sig.text !== 'over') { sig.align = plan.heroAlign; if (plan.heroAlign === 'centre') sig.text = 'centre'; }
+  if (plan.heroScale) sig.h1 = plan.heroScale; else delete sig.h1;
+  return { hero, form: form || (plan.heroAlign && alignForm ? 'align-' + plan.heroAlign : null), sig };
+}
+
+const TEXT = { left: 'the words on the left', centre: 'the words centred', right: 'the words on the right', over: 'the words over the picture' };
+const MEDIA = { none: 'no picture', right: 'the picture to their right', left: 'the picture to their left', below: 'the picture below them', above: 'the picture above them', behind: 'the picture behind them' };
+export const describe = s => s ? [TEXT[s.text] || s.text, MEDIA[s.media] || s.media].join(', ') + (s.h1 ? ', the headline ' + s.h1 : '') : 'nothing measured';
+
+// the gate's hero-match: the built hero's signature (check.mjs at 1440x900) against the dealt hero's. Its composition
+// (where the words stand, where the picture stands), the headline's size band when the plan dealt a scale and the
+// alignment when it dealt one; how tall the hero is and whether its picture bleeds stay the template's business
+export function heroMatch(plan, built, heroes) {
+  if (!plan || !built || built.scene) return [];
+  const want = expectedSig(plan, heroes);
+  if (!want) return [];
+  const { hero, form, sig } = want;
+  const parts = [];
+  if (built.text !== sig.text) parts.push(['words', TEXT[built.text] || built.text, TEXT[sig.text] || sig.text]);
+  if (built.media !== sig.media) parts.push(['picture', MEDIA[built.media] || built.media, MEDIA[sig.media] || sig.media]);
+  if (sig.h1 && built.h1 !== sig.h1) parts.push(['headline', 'a ' + built.h1 + ' headline' + (built.px ? ' (' + built.px + 'px)' : ''), 'a ' + sig.h1 + ' one (data-hero-scale="' + sig.h1 + '")']);
+  if (plan.heroAlign && sig.text !== 'over' && built.align !== sig.align) parts.push(['alignment', 'lines aligned ' + built.align, 'lines aligned ' + sig.align + ' (data-hero-align="' + sig.align + '")']);
+  if (!parts.length) return [];
+  const label = hero.id + (form && !form.startsWith('align-') ? ' (' + (hero.id === 'place' ? 'data-form="' + form + '"' : 'data-headline="' + (form === 'beside' ? 'split' : form) + '"') + ')' : '');
+  const msg = 'The hero at 1440 shows ' + parts.map(p => p[1]).join(', ') + ' and the plan dealt ' + label + ' with ' + parts.map(p => p[2]).join(', ') + ', so build the dealt composition: ' + describe(sig) + '.';
+  return [{ check: 'hero-match', where: 'hero ' + label, msg,
+    fix: 'copy the hero section of <skill>/assets/layout/' + hero.demo + ' with the attributes the PLAN\'s hero lines print, and keep its composition (' + describe(sig) + '); a hero the brief prescribes is planned with start.mjs plan --hero <id>, never built in place of the dealt one' }];
+}

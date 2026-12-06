@@ -39,7 +39,9 @@ import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf('--' + k); return i < 0 ? d : (args[i + 1] !== undefined && !args[i + 1].startsWith('--') ? args[i + 1] : true); };
-const { heroes } = JSON.parse(fs.readFileSync(path.join(here, 'heroes.json'), 'utf8'));
+// heroes.json and every fragment beside it (heroes-<group>.json) until it is folded in (lib/hero-sig.mjs)
+import { loadHeroes, scalesOf, alignsOf, maxCharsAt } from '../../scripts/lib/hero-sig.mjs';
+const { heroes } = loadHeroes(here);
 const TYPES = ['software', 'product', 'place', 'service'];
 let type = opt('type');
 if (type === 'gaming') type = 'software';   // a game is page type software, kind gaming
@@ -81,6 +83,8 @@ const fits = x => (tech ? (!x.only || x.only === 'tech') : (!x.only && x.id === 
 const ids = list => (list || []).filter(fits).filter(x => !x.dark).map(x => x.id);
 const darkIds = list => (list || []).filter(fits).filter(x => x.dark).map(x => x.id);
 
+// a wide working view (--view wide) shapes the centred hero's window when that hero is dealt; it never deals the centred
+// hero itself (the model asked for it on 7 of 28 pages and it forced the headline above the window: audit-1)
 const wideView = opt('view') === 'wide' && has.has('ui') && !gaming && (type === 'software' || opt('kind') === 'tech');
 // a lively or loud game whose photo hero is dealt draws its world edge to edge (the world variant); it is one hero of
 // the game's pool, never forced
@@ -99,8 +103,6 @@ function dealOnce(recentHeroes, projectHeroes = []) {
   let hero = opt('hero') && opt('hero') !== true ? heroes.find(h => h.id === opt('hero')) : null;
   // a hero asked for by name is that hero or an error, never a dealt one in its place
   if (!hero && opt('hero') && opt('hero') !== true) { console.error(`deal: unknown --hero ${opt('hero')} (one of ${heroes.map(h => h.id).join(', ')})`); process.exit(2); }
-  // a wide working view the brief asks for (--view wide) is the centred hero's
-  if (!hero && wideView) hero = heroes.find(h => h.id === 'centred');
   if (!hero) {
     const ok = fitting();
     if (!ok.length) { console.error(`deal: no hero for ${gaming ? 'a game' : type} with ${[...has].join(', ')}`); process.exit(1); }
@@ -120,13 +122,21 @@ const PLACE_FORMS = [
   { id: 'name', how: 'band, with the name or the street set large across the .wrap first in .hero__text: <p class="hero__name">Henderson Street</p>. It is the page\'s one type moment (the address|name moment is then this). data-form="name"' },
 ];
 const dealForm = recent => draw(PLACE_FORMS, even, recent);
+// The headline scale and the alignment, dealt per page within what the template takes (heroes.json scales and aligns;
+// lib/hero-sig.mjs), evenly and away from the last page's, independently of the hero: the builder never picks its
+// favourite size. The hero carries them as data-hero-scale and data-hero-align (layout.css); --scale and --align print the given one (a kept deal).
+const SCALES = { quiet: 'the quiet size the template sets (64px at 1440, 36px at 390)', large: 'about 1.5x the quiet size: 96px at 1440, 44px at 390', display: "about 2.2x the quiet size: 140px at 1440, 52px at 390; the headline is the hero's picture" };
+// (a template with no aligns keeps its own fixed alignment: nothing is dealt or printed for it)
+const ALIGN_ATTR = { left: 'left', centre: 'centre', right: 'right' };
+const dealAxis = (list, given, recent) => typeof given === 'string' && list.includes(given) ? given : draw(list.map(id => ({ id })), even, recent).id;
 if (opt('stats')) {
   const n = parseInt(opt('stats'), 10) || 1000;
   const show = o => Object.entries(o).sort((x, y) => y[1] - x[1] || (x[0] < y[0] ? -1 : 1)).map(([k, v]) => `${k} ${Math.round(100 * v / n)}%`).join(', ');
   const count = (o, k) => { o[k] = (o[k] || 0) + 1; };
   // a new folder each time: no history, as every test page of a round is built
   const F = {}, FF = {};
-  for (let i = 0; i < n; i++) { const h = dealOnce([]); count(F, h.id); if (h.id === 'place') count(FF, dealForm([]).id); }
+  const FS = {}, FA = {};
+  for (let i = 0; i < n; i++) { const h = dealOnce([]); count(F, h.id); if (h.id === 'place') count(FF, dealForm([]).id); count(FS, dealAxis(scalesOf(h), null, [])); count(FA, alignsOf(h) ? dealAxis(alignsOf(h), null, []) : 'fixed'); }
   // one folder in a row: each away from the last 6 heroes and the last two place forms
   const R = {}, RF = {}, rh = [], rf = [];
   for (let i = 0; i < n; i++) { const h = dealOnce(rh.slice(-6)); rh.push(h.id); count(R, h.id); if (h.id === 'place') { const f = dealForm(rf.slice(-2)); rf.push(f.id); count(RF, f.id); } }
@@ -134,12 +144,14 @@ if (opt('stats')) {
 heroes, a new folder each (no history): ${show(F)}
 heroes, in a row (away from the last 6): ${show(R)}${Object.keys(FF).length ? `
 place forms, a new folder each: ${show(FF)}
-place forms, in a row (away from the last 2): ${show(RF)}` : ''}`);
+place forms, in a row (away from the last 2): ${show(RF)}` : ''}
+scales, a new folder each: ${show(FS)}
+aligns, a new folder each: ${show(FA)}`);
   process.exit(0);
 }
 const hero = dealOnce(recentIds('heroes'), hist.heroes.slice(-6));
 if (hero && !opt('hero')) recordIds({heroes: hero.id});
-const variant = hero?.id === 'centred' && (wideView || (!separateSubjects && type === 'software' && has.has('ui'))) ? 'wide' : hero?.id === 'photo' && worldView ? 'world' : null;
+const variant = hero?.id === 'centred' && wideView ? 'wide' : hero?.id === 'photo' && worldView ? 'world' : null;
 if (!hero) { console.error('deal: unknown --hero id'); process.exit(2); }
 
 // a place's hero has five forms (layout.css 0b), dealt evenly away from the last two: two cafes in a row never share one.
@@ -149,6 +161,11 @@ if (hero.id === 'place') {
   const forced = opt('form') && opt('form') !== true ? PLACE_FORMS.find(f => f.id === opt('form')) : null;
   placeForm = forced || dealForm((hist.placeForms || []).slice(-2));
 }
+const scale = dealAxis(scalesOf(hero), opt('scale'), (hist.heroScales || []).slice(-1));
+const align = alignsOf(hero) ? dealAxis(alignsOf(hero), opt('align'), (hist.heroAligns || []).slice(-1)) : null;
+const maxChars = maxCharsAt(hero, scale);
+const scaleLine = scale + ' (data-hero-scale="' + scale + '" on the hero)' + ': ' + SCALES[scale] + '; at most ' + maxChars + ' characters, so it stays on two lines';
+const alignLine = !align ? null : align + (alignsOf(hero).length > 1 ? ' (data-hero-align="' + ALIGN_ATTR[align] + '" on the hero; the template takes ' + alignsOf(hero).join(' or ') + ')' : " (the template's only alignment)");
 
 const window = !!hero.window && has.has('ui') && tech;
 const recentPeeks = (hist.heroPeek || []).slice(-2);
@@ -161,18 +178,21 @@ if (histFile && !opt('hero') && !opt('no-record')) {
   if (window) hist.heroPeek = [...(hist.heroPeek || []), peek].slice(-20);
   if (type !== 'place') { hist.heroes.push(hero.id); hist.heroes = hist.heroes.slice(-20); }
   if (placeForm && !opt('form')) hist.placeForms = [...(hist.placeForms || []), placeForm.id].slice(-12);
+  if (!opt('scale')) hist.heroScales = [...(hist.heroScales || []), scale].slice(-12);
+  if (align && !opt('align')) hist.heroAligns = [...(hist.heroAligns || []), align].slice(-12);
   // a new file beside it, renamed over it; never through a link (lib/files.mjs)
   writeFile(histFile, JSON.stringify(hist, null, 1) + '\n');
 }
 
 if (opt('json')) {
-  console.log(JSON.stringify({ type, kind: gaming ? 'gaming' : undefined, has: [...has], hero, variant, peek, book, peekLine, bookLine, form: placeForm ? placeForm.id : undefined }, null, 1));
+  console.log(JSON.stringify({ type, kind: gaming ? 'gaming' : undefined, has: [...has], hero, variant, peek, book, peekLine, bookLine, form: placeForm ? placeForm.id : undefined, scale, align, maxChars, scaleLine, alignLine }, null, 1));
 } else {
   const s = h => (typeof h === 'object' ? Object.entries(h).map(([k, v]) => `    ${k}: ${v}`).join('\n') : h);
   const axis = hero.id === 'word' || hero.id === 'editorial' ? ' This hero needs a face with a wght or wdth axis.' : '';
   console.log(`hero: ${hero.id} (${hero.name})  demo: <skill>/assets/layout/${hero.demo}${placeForm ? `\n  form: ${placeForm.id}: ${placeForm.how}` : ''}
   ${hero.job}${peek ? '\n  ' + peekLine : ''}${book ? '\n  ' + bookLine : ''}
-  h1: ${hero.h1.token} ${hero.h1.size.join(' / ')}px, leading ${hero.h1.leading}, at most ${hero.h1.lines.join(' / ')} lines, ${hero.h1.maxChars} characters
+  h1: ${hero.h1.token} ${hero.h1.size.join(' / ')}px, leading ${hero.h1.leading}, at most ${hero.h1.lines.join(' / ')} lines, ${maxChars} characters
+  scale: ${scaleLine}${alignLine ? '\n  align: ' + alignLine : ''}
   grid:\n${s(hero.grid)}
   at 1440:\n${s(hero.at1440)}
   at 390:\n${s(hero.at390)}

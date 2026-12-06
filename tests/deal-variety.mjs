@@ -85,7 +85,15 @@ for (const kind of kindsToRun) {
     const p = load(planFile);
     const printed = result.stdout.slice(result.stdout.indexOf('==== PLAN'));
     assert(printed.startsWith('==== PLAN'));
-    assert.deepEqual(Object.keys(p).sort(), [...keys, ...(p.hero === 'place' ? ['heroForm'] : []), ...((p.temper !== 'quiet' && kind==='gaming' && p.hero==='photo') || (kind==='software' && p.hero==='centred' && assets.includes('ui')) ? ['heroVariant'] : [])].sort());
+    // the headline scale and alignment are dealt per page within the template's (deal-1 item 3); no wide view is dealt
+    // on its own (audit-1: it forced the headline above the window), only a lively game's world on its photo hero
+    assert.deepEqual(Object.keys(p).sort(), [...keys, 'heroScale', ...(p.heroAlign ? ['heroAlign'] : []), ...(p.hero === 'place' ? ['heroForm'] : []), ...((p.temper !== 'quiet' && kind==='gaming' && p.hero==='photo') ? ['heroVariant'] : [])].sort());
+    {
+      const entry = JSON.parse(fs.readFileSync(path.join(root, 'assets/layout/heroes.json'), 'utf8')).heroes.find(h => h.id === p.hero);
+      assert((entry.scales || ['quiet']).includes(p.heroScale), kind + '/' + i + ': scale ' + p.heroScale + ' is not one ' + p.hero + ' takes');
+      if (p.heroAlign) assert(entry.aligns.includes(p.heroAlign), kind + '/' + i + ': alignment ' + p.heroAlign + ' is not one ' + p.hero + ' takes');
+      assert(new RegExp('^  hero size    ' + p.heroScale + ' \\(data-hero-scale="' + p.heroScale + '"', 'm').test(printed), kind + '/' + i + ': no hero size line');
+    }
     if (p.hero === 'place') assert.ok(['band','bleed','split','name','foot'].includes(p.heroForm));
     assert.equal(p.version, '2.5.4');
     // the plan names the finished pair of each visual (assets/craft/pairs) and asks for the signature move

@@ -635,7 +635,7 @@ if (['plan', 'deal'].includes(cmd)) {
   if (action !== undefined && !['booking', 'order', 'trial', 'visit', 'contact', 'link'].includes(action)) { console.error('start: --action needs booking, order, trial, visit, contact or link'); process.exit(2); }
   if (actionArg === undefined && action === 'link') console.log('start: the armed primary "' + inferredPrimary + '" is a link (store, download, install or sign-up): dealt as --action link, no form.');
   if (opt('hero') !== undefined) {
-    const heroIds = JSON.parse(fs.readFileSync(path.join(here, '..', 'assets', 'layout', 'heroes.json'), 'utf8')).heroes.map((h) => h.id);
+    const heroIds = (await import('./lib/hero-sig.mjs')).loadHeroes(path.join(here, '..', 'assets', 'layout')).heroes.map((h) => h.id);
     if (!heroIds.includes(opt('hero'))) { console.error('start: --hero needs one of ' + heroIds.join(', ')); process.exit(2); }
   }
 }
@@ -1027,11 +1027,12 @@ if (cmd === 'deal') {
     '--subjects', String(opt('subjects', 1)), ...(opt('no-recent') ? ['--no-recent'] : []),
     // a hero the brief prescribes is planned as given, so deal-drift holds the page to it (#223)
     // a kept deal names its hero and form: printed again, never dealt or recorded again
-    ...(keep ? ['--hero', keep.hero, ...(keep.heroForm ? ['--form', keep.heroForm] : []), '--no-record'] : typeof opt('hero') === 'string' ? ['--hero', opt('hero')] : []),
+    ...(keep ? ['--hero', keep.hero, ...(keep.heroForm ? ['--form', keep.heroForm] : []), ...(keep.heroScale ? ['--scale', keep.heroScale] : []), ...(keep.heroAlign ? ['--align', keep.heroAlign] : []), '--no-record'] : typeof opt('hero') === 'string' ? ['--hero', opt('hero')] : []),
     ...(opt('view') === 'wide' ? ['--view','wide'] : []), ...(page === 'gaming' && !assets.has('art') ? ['--illustrate'] : []), '--history', path.join(dir, 'layout-history.json'),
     ...(action ? ['--action', action] : []), ...(bookingSubject ? ['--booking', bookingSubject] : []), ...(opt('no-record') && !keep ? ['--no-record'] : []),
   ]);
-  const { hero, form, book, peekLine, bookLine } = dealtHero;
+  // the headline scale and alignment deal.mjs dealt within the template's (deal-1 item 3): printed, recorded, measured
+  const { hero, form, book, peekLine, bookLine, scale: heroScale, align: heroAlign, scaleLine, alignLine } = dealtHero;
   const variant = keep ? keep.heroVariant || null : dealtHero.variant;
   const peek = keep ? !!keep.heroPeek : dealtHero.peek;
   const ownFormClose = opt('last-section') === 'form';
@@ -1293,7 +1294,7 @@ if (cmd === 'deal') {
     rhythm,
     actionColour, footerWordmark, headline, ...(requestedMascot ? {mascot: placements} : {}), ...(shows ? {shows} : {}),
     version: '2.5.4', kind: page, pageType, trade: trade || null, temper, temperWhy, sections, palette: artPalette ? "art" : palette.id, type: type.id,
-    hero: hero.id, ...(variant ? {heroVariant:variant} : {}), ...(form ? { heroForm: form } : {}), heroPeek: peek, heroBook: book, entrance: entrance.id, reveals, nav: layout.nav, footer: layout.footer,
+    hero: hero.id, ...(variant ? {heroVariant:variant} : {}), ...(form ? { heroForm: form } : {}), heroScale, ...(heroAlign ? { heroAlign } : {}), heroPeek: peek, heroBook: book, entrance: entrance.id, reveals, nav: layout.nav, footer: layout.footer,
     close, buttons: layout.buttons, mark: layout.mark, grounds: layout.grounds, density: layout.density,
     align: gradient?.slot === 'close' && layout.align !== 'left' ? 'centred heads on proof, left on the closing band' : layout.align, pictures: layout.pictures, compositions: comps, own: sections < 6 ? 1 : 2,
     ideas: ideas.map(s => s.id), sub: Object.keys(sub), moments: motion.picks.map(m => m.id), rides: motion.rides, thirds: motion.thirds || {}, big,
@@ -1327,7 +1328,8 @@ if (cmd === 'deal') {
   console.log(pad + 'thread: ' + story.thread);
   console.log(pad + 'not this: ' + story.fake);
   console.log(pad + 'Take it, or another shape from ' + ref + '/library/stories.json when the brief fits it better (the table in references/story.md): deal again with --story <id> to match the story in your notes (the story only: every other dealt part is kept), and say why on plan line 3. Write the ## Story block in the copy notes first.');
-  if (['software','tech'].includes(page) && assets.has('ui') && !variant) line('view','For one wide timeline, schedule or board, deal again with --view wide.');
+  // (no invitation to --view wide: the model took it on 7 of 28 pages and it forced the headline above the window; the
+  // flag still shapes the centred hero's window when the deal gives that hero)
   // the signature move is written before the deal (SKILL.md step 3): the plan reads it back, or says it is missing
   // (r8: the order of steps let a builder write it after the deal, while the plan said "before the build")
   const signatureLine = (() => { try { return (fs.readFileSync(path.join(dir, 'copy.md'), 'utf8').match(/^Signature:[ \t]*(#[^|\r\n]+\|[^\r\n]{10,})$/m) || [])[1] || ''; } catch { return ''; } })();
@@ -1339,6 +1341,8 @@ if (cmd === 'deal') {
   if (variant==='wide') line('hero',hero.id+' with data-view="wide" and class hero--peek: copy the frame from '+ref+'/assets/layout/wide-view.html and show the project’s working view. Keep labels beside their values on phones.' + heroPairLine);
   else if (variant==='world') line('hero',hero.id+' with data-view="world": copy the hero from '+ref+'/assets/expressive/demo.html. Use the supplied or illustrated world edge to edge with the game name as lettering on a plate. Under 1024px the drawing stands as a band above the words (layout.css), so a tablet and a phone show a slice of it: name the subject\'s place with data-focus="x y" on the svg (fractions of the drawing; layout.js keeps that point in view at every width) and look at the 390 shot, or draw a phone composition of its own.' + heroPairLine);
   else line('hero', hero.id + (form ? ' data-form="' + form + '"' : '') + ': copy the hero section of ' + ref + '/assets/layout/' + hero.demo + (form === 'foot' ? ' · Use a photograph with a calm lower left at both crops. Fall back to bleed when it has none.' : '') + (['split','collage'].includes(hero.id) && page === 'software' && headline === 'across' ? ' · For a work-led window add data-work-window.' : '') + (peek ? ' · ' + peekLine : '') + (sceneHero ? '. Use the dealt scene for the hero visual and entrance.' : '') + heroPairLine);
+  line('hero size', scaleLine);
+  if (alignLine) line('hero align', alignLine);
   if (book) console.log('  ' + bookLine);
   if (action === 'trial') line('destination','Use a link button to the app. With no address use https://app.brand.example/signup and data-needs="sign-up address". List it first under Client must supply.');
   if (action === 'link') line('destination','Use a link button to the store, download or app page. With no address use a reserved URL such as https://store.brand.example/ and data-needs="store address". List it first under Client must supply. No form.');

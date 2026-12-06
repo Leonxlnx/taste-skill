@@ -33,6 +33,7 @@ import { startChrome, findBrowser, CPU_GL } from '../../scripts/lib/browser.mjs'
 import { createStaticServer, listenLocal, pageRoot } from '../../scripts/lib/serve.mjs';
 import { writeFile, ensureDir } from '../../scripts/lib/files.mjs';
 import {partFixture,inspectParts} from '../../scripts/part-fixtures.mjs';
+import { heroIdOf, maxCharsAt } from '../../scripts/lib/hero-sig.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
@@ -243,7 +244,9 @@ try {
       for (let k = 1; k < frames.length; k++) { await ev(`scrollTo(0, ${frames[k]})`); await sleep(700); await snap(path.join(shots, `screen-${W}-${k}.png`)); }
       await ev('scrollTo(0, 0)');
     }
-    const id = await ev(`(document.querySelector('main > section')?.className.match(/hero--([a-z0-9-]+)/) || [])[1] || ''`);
+    const id = heroIdOf(await ev(`document.querySelector('main > section')?.className || ''`));
+    // the dealt headline scale (data-hero-scale) sets the longest headline the stress tests (heroes.json maxCharsAt)
+    const scale = await ev(`document.querySelector('main > section')?.dataset.heroScale || 'quiet'`);
     const h = heroes.find(x => x.id === id);
     const authored = await ev("document.querySelector('main h1')?.innerText.trim() || ''");
     const lines = res.hero?.h1?.lines;
@@ -255,12 +258,13 @@ try {
       // an h1 set as lettering is the name itself (references/expressive.md): no test headline stands in for it
       const lettering = await ev(`!!document.querySelector('main > section h1[data-lettering], main > section h1 > [data-lettering]')`);
       if (h && !lettering) {
-        const st = await ev(`${STRESS}(${h.h1.maxChars})`);
+        const budget = maxCharsAt(h, scale);
+        const st = await ev(`${STRESS}(${budget})`);
         if (st) {
           const sev = kitDemo ? 'FAIL' : 'WARN';
           const again = st.changed ? await ev(src + '\n;window.lyCheck()') : res;
           const lines = again.hero?.h1?.lines ?? 0;
-          res.stress = { hero: id, maxChars: h.h1.maxChars, authored: st.authored, changed: st.changed, chars: st.chars, lines, height: again.hero?.height };
+          res.stress = { hero: id, scale, maxChars: budget, authored: st.authored, changed: st.changed, chars: st.chars, lines, height: again.hero?.height };
           const sameFold = f => res.findings.some(old => old.rule === f.rule && old.where === f.where && old.detail === f.detail);
           for (const f of again.findings.filter(f => st.changed && f.rule === 'hero-fold' && !sameFold(f))) res.findings.push({ sev, rule: 'hero-maxchars', where: f.where, detail: `With a test headline of ${st.chars} characters, ${f.detail[0].toLowerCase() + f.detail.slice(1)}` });
 

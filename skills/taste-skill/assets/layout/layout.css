@@ -756,9 +756,10 @@ main > .hero:has(> .wrap > .hero-book) > .wrap {
   :where(:root.vh-700) .hero--centred .hero__window { margin-top: var(--s-4); }
 }
 
-/* A wide work view keeps the explanation and action on the same edge. */
-.hero[data-view="wide"] .hero__c { justify-items: start; text-align: left; margin-inline: 0; max-width: 52rem; }
-.hero[data-view="wide"] .btn-row { justify-content: flex-start; }
+/* The centred hero's left form (its alignment is dealt: data-hero-align="left") keeps the explanation and action on the
+   window's left edge; a wide work view takes either alignment. */
+.hero--centred[data-hero-align="left"] .hero__c { justify-items: start; text-align: left; margin-inline: 0; max-width: 52rem; }
+.hero--centred[data-hero-align="left"] .btn-row { justify-content: flex-start; }
 .hero[data-view="wide"] .hero__window { width: 100%; max-width: none; margin-inline: 0; }
 .work-board { padding: clamp(20px,4vw,64px); background: var(--surface); color: var(--ink); }
 .work-board__head { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--s-4); justify-content: space-between; padding-bottom: var(--s-6); }
@@ -791,13 +792,14 @@ main > .hero[data-view="world"] { --photo: 0px; position: relative; isolation: i
   main > .hero[data-view="world"] > .hero__bg { min-height: max(220px, calc(var(--vh100, 100svh) * .3)); }
 }
 
-/* The quiet headline occupies the copy column, even when the text is short. */
+/* The quiet headline occupies the copy column, even when the text is short. Its size is no longer capped at 64px on a
+   quiet page (every hero once came out at 56 to 64px): the dealt scale decides (data-hero-scale, at the end of this
+   file); a hero without one keeps its template's own token. */
 :root:not([data-temper="lively"], [data-temper="loud"]) .hero {
-  --ly-h1: clamp(36px, calc(36px + (100vw - 390px) * 28 / 1050), 64px);
   --ly-lead: var(--t-lead);
 }
 :root:not([data-temper="lively"], [data-temper="loud"]) .hero h1 {
-  width: 100%; max-width: none; font-size: var(--ly-h1);
+  width: 100%; max-width: none;
   letter-spacing: max(-.02em, var(--display-tracking-xl, -.012em));
 }
 :root:not([data-temper="lively"], [data-temper="loud"]) .hero h1[data-long-title] { font-size: clamp(36px, 4vw, 48px); }
@@ -826,3 +828,27 @@ main > .hero[data-view="world"] { --photo: 0px; position: relative; isolation: i
     width: calc((100% + var(--gutter)) * 7 / 12 - var(--gutter) + 2 * var(--s-7));
   }
 }
+
+/* ---------------------------------------------------------------- the dealt headline scale and alignment
+   deal.mjs deals both per page, within what the template takes (heroes.json h1.scales and h1.aligns), and the PLAN's
+   hero size and hero align lines name them; the gate's hero-match measures them at 1440.
+   data-hero-scale on the hero: quiet is 64px at 1440 and 36px at 390; large is about 1.5x of it (96px at 1440, 44px at
+   390), display about 2.2x (140px, 52px). The studied heroes run from 55px (a quarter) to 76 (the median) and 130 (three
+   quarters) at 1440. The template's maxChars for that scale keeps the headline on two
+   lines; at display the headline is the hero's picture, so its lines sit closer. (.hero.hero: above every template's own
+   h1 size, the place hero's too.) */
+html:root .hero.hero[data-hero-scale="quiet"] h1 { font-size: clamp(36px, calc(36px + (100vw - 390px) * 28 / 1050), 64px); }
+html:root .hero.hero[data-hero-scale="large"] h1 { font-size: clamp(44px, calc(44px + (100vw - 390px) * 52 / 1050), 96px); line-height: 1; max-width: none; }
+html:root .hero.hero[data-hero-scale="display"] h1 { font-size: clamp(52px, calc(52px + (100vw - 390px) * 88 / 1050), 140px); line-height: .96; max-width: none; letter-spacing: max(-.03em, var(--display-tracking-xl, -.02em)); }
+/* data-hero-align="centre" where the template takes a centred form beside its left one: the words on the page's axis,
+   the lead and the actions under the headline's middle, the facts in one centred row under them */
+.hero[data-hero-align="centre"] :is(h1, .hero__lead) { text-align: center; margin-inline: auto; }
+.hero[data-hero-align="centre"] .hero__lead { max-width: 42ch; }
+.hero[data-hero-align="centre"] .btn-row { justify-content: center; }
+.hero[data-hero-align="centre"] .hero__foot { justify-items: center; text-align: center; }
+.hero[data-hero-align="centre"] .hero__foot > * { grid-column: 1 / -1; }
+.hero[data-hero-align="centre"] .hero__facts.hero__facts--col { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-3) var(--s-6); }
+.hero[data-hero-align="centre"] .hero__facts--col > div { display: grid; justify-items: center; gap: var(--s-1); }
+/* a type-only hero set large or display, or centred (its foot stacked), takes the whole first screen, so the next
+   section's heading never stands cut at the fold under the larger headline */
+main > .hero:is([data-hero-scale="large"], [data-hero-scale="display"], [data-hero-align="centre"]):not(:has(.hero__media, .hero__bg, .hero__art, .hero__window, .hero__stage, .ly-collage, .hero-visual, .frame--hero)) { min-height: var(--vh100, 100svh); }

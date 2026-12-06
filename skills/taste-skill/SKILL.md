@@ -207,7 +207,7 @@ world within the limits of `expressive.md`, each naming its source.
 4. **Deal the frame.**
 
    ```bash
-   node <skill>/scripts/start.mjs plan --section-plan .taste-skill/sections.txt --page <kind> --trade <trade> --sections <n> --brief "<client words>" [--view wide] --has <photo,ui,film,object,setting,logo,art> --carry <words,list,photos,steps,figures> --action <booking|order|trial|visit|contact|link> --history .taste-skill/history.json
+   node <skill>/scripts/start.mjs plan --section-plan .taste-skill/sections.txt --page <kind> --trade <trade> --sections <n> --brief "<client words>" --has <photo,ui,film,object,setting,logo,art> --carry <words,list,photos,steps,figures> --action <booking|order|trial|visit|contact|link> --history .taste-skill/history.json
    ```
 
    `--has` lists material available for this build, including verified stand-ins from the picture ladder (`art` is the client's own artwork in hand, named in the brief, never art you will draw: files the client supplied, never a style the brief names, such as pixel art or line art); `--carry` is what the copy notes really hold (`photos` for photographs that carry the page: the client's own, or the verified stand-ins `--has photo` lists; a price alone is no `figures`; use a meter only with several supplied prices). Pass `--subjects 3` only for three independent subjects that each need an exhibit. A single workflow gets one view. For a dated place reservation pass `--action booking --booking stay|table|class`, choosing the booked item. A service intro call uses `--action contact`; a store, download or app link `--action link` (never a form). Pass `--last-section form` when the page ends with its own form or booking panel.

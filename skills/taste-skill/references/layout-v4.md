@@ -97,7 +97,7 @@ dealt only without a strong photograph.
 | `triptych` | Three separate subjects in the exhibit, one action beneath the lead | Copy and button before the exhibit | Pause inside moving media |
 | `centred` | centred 84px h1, lead and main action above one complete product window on a wrap-wide matte | the window less its list column | the window's story (tech) |
 
-Keep one h1 within the hero's `maxChars` (`heroes.json`). Protect the action and the subject at the phone crop. Follow `photos.md` for type over pictures and `copy.md` for fact lines.
+Keep one h1 within the hero's `maxChars` (`heroes.json`). The plan deals the headline scale, and the alignment where the template takes two (`heroes.json` scales and aligns): set `data-hero-scale` (quiet 64px, large 96px, display 140px at 1440) and `data-hero-align` on the hero as the PLAN's hero size and hero align lines print, and keep the h1 within the characters that scale allows, so it stays on two lines. Protect the action and the subject at the phone crop. Follow `photos.md` for type over pictures and `copy.md` for fact lines.
 
 ### The place hero
 

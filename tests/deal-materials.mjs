@@ -122,6 +122,17 @@ assert.deepEqual(JSON.parse(cli('scripts/effects.mjs', 'pick', '--page', 'produc
   const row = stats('--type', 'software', '--kind', 'software', '--has', 'ui').match(/^heroes, in a row \(away from the last 6\): (.*)$/m)[1];
   assert.match(row, /^\w+ 33%, \w+ 33%, \w+ 33%$/, 'in a row: ' + row);
   console.log('ok - the even deal: every fitting hero and place form takes a near-even share in a new folder, and takes turns in a row');
+  // the axes (deal-1 item 3): the headline scale and the alignment are dealt per page within what the template takes
+  // (heroes.json scales, aligns), evenly; a template with one alignment keeps it
+  even('the centred hero\'s scales', shares(stats('--type', 'software', '--kind', 'software', '--has', 'ui', '--hero', 'centred'), 'scales'), ['quiet', 'large', 'display']);
+  even('the centred hero\'s alignments', shares(stats('--type', 'software', '--kind', 'software', '--has', 'ui', '--hero', 'centred'), 'aligns'), ['centre', 'left']);
+  even('the split\'s scales', shares(stats('--type', 'service', '--kind', 'service', '--has', 'photo', '--hero', 'split'), 'scales'), ['quiet', 'large']);
+  even('the split\'s alignment', shares(stats('--type', 'service', '--kind', 'service', '--has', 'photo', '--hero', 'split'), 'aligns'), ['left']);
+  const axes = JSON.parse(cli('assets/layout/deal.mjs', '--type', 'software', '--kind', 'software', '--has', 'ground', '--hero', 'word', '--scale', 'display', '--align', 'centre', '--json'));
+  assert.deepEqual([axes.scale, axes.align, axes.maxChars], ['display', 'centre', 20], 'a kept deal prints its scale and alignment: ' + JSON.stringify([axes.scale, axes.align, axes.maxChars]));
+  // a wide view never deals the centred hero (audit-1: the model asked for it on 7 of 28 pages)
+  assert.ok(!/centred 100%/.test(stats('--type', 'software', '--kind', 'software', '--has', 'ui', '--view', 'wide')), '--view wide still forces the centred hero');
+  console.log('ok - the scale and the alignment are dealt evenly within the template\'s, and printed with the hero');
 }
 // Ask through the normal planner. Product windows and photograph heroes own their first screen.
 const planned = (kind,...args) => {
