@@ -7,6 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { kitManifest as kitManifestAll } from '../skills/taste-skill/scripts/lib/kit-manifest.mjs';   // manifest.json and its manifest-*.json fragments
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../skills/taste-skill');
 const lib = f => path.join(root, 'library', f);
@@ -171,7 +172,7 @@ ok('rows are matched by form (UI and photo forms only with that material, no fit
 // first, so a form with one kit section got it on every page); one the folder's last plan dealt is never dealt again
 // while another fits, and one of its recent pages at a quarter
 {
-  const kitAll = JSON.parse(fs.readFileSync(path.join(root, 'assets/sections/manifest.json'), 'utf8'));
+  const kitAll = kitManifestAll();
   const marquee = 'sec-centred-line-over-logo-marquee';
   const logoRow = [{ id: '#logos', family: 'logo-wall', shows: 'six customer logos', text: 'six customer logos' }];
   const dealt = (extra, i) => dealLibrary({ kind: 'software', rows: logoRow, content: { ui: true, logos: true }, rand: rng('kit-first-' + i), manifest: kitAll, ...extra }).sections[0]?.id;
@@ -320,7 +321,7 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
     }
     return out;
   };
-  const manifest = JSON.parse(fs.readFileSync(path.join(root, 'assets/sections/manifest.json'), 'utf8'));
+  const manifest = kitManifestAll();
   let centredKits = 0;
   for (const m of manifest) {
     const issues = kitIssues(m.id, fs.readFileSync(path.join(root, m.file), 'utf8'), m);
@@ -430,7 +431,7 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
   assert.deepEqual(rowForms({ family: 'faq', shows: 'questions about the work and the rooms' }, { pictures: true }), ['faq']);
   assert.ok(!rowForms({ family: 'annotated-plate', shows: 'the camera with its parts named' }, { ui: true, pictures: true }).includes('product-view'), 'an annotated plate is no product UI view');
   assert.ok(rowForms({ family: 'split', shows: 'the studio at work' }, { pictures: true }).includes('photo-story'), 'a split row still takes the forms of its words');
-  const manifest = JSON.parse(fs.readFileSync(path.join(root, 'assets/sections/manifest.json'), 'utf8'));
+  const manifest = kitManifestAll();
   const kitList = Array.isArray(manifest) ? manifest : manifest.sections;
   let kitsDealt = 0, deals = 0;
   for (const kind of ['place', 'service', 'software']) for (let i = 0; i < 10; i++) {
@@ -463,18 +464,43 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
   assert.equal(deal([named], faqRow)?.id, named.id, 'a KIT_FORMS section lost its table form to the manifest');
   assert.notEqual(deal([named], priceRow)?.id, named.id, 'a KIT_FORMS section was dealt by the manifest form over its table form');
   // and every kit section in the manifest has a form the deal can read
-  const kitManifest = JSON.parse(fs.readFileSync(path.join(root, 'assets/sections/manifest.json'), 'utf8'));
+  const kitManifest = kitManifestAll();
   const { ROW_FORMS } = await import(pathToFileURL(path.join(root, 'scripts/library.mjs')).href);
   const known = new Set([...Object.values(JSON.parse(fs.readFileSync(lib('patterns.json'), 'utf8')).families).flat().map((p) => p.form).filter(Boolean), ...ROW_FORMS]);
   for (const m of kitManifest.filter((x) => x.form)) assert.ok(known.has(m.form), m.id + ': its manifest form "' + m.form + '" is no form of the library or of a section row');
   ok('a kit section outside KIT_FORMS is dealt by its own manifest form, one in the table keeps the table\'s form, one with neither is never dealt; every manifest form is a library form');
+}
+// the section builders' fragments (assets/sections/manifest-<builder>.json, the same entry shape) are read as if folded into
+// manifest.json, manifest.json winning on an id; the study's section types are forms of their own, dealt on their rows
+{
+  const tmp = fs.mkdtempSync(path.join(process.env.TASTE_SKILL_TMP || os.tmpdir(), 'fragments-'));
+  fs.mkdirSync(path.join(tmp, 'assets/sections'), { recursive: true });
+  const entry = (id, form, kinds = ['service']) => ({ id, file: 'assets/sections/' + id + '.html', kinds, form, needs: {}, motion: [], summary: 'A test entry.' });
+  fs.writeFileSync(path.join(tmp, 'assets/sections/manifest.json'), JSON.stringify([entry('sec-test-a', 'faq')]));
+  fs.writeFileSync(path.join(tmp, 'assets/sections/manifest-s9.json'), JSON.stringify([{ ...entry('sec-test-a', 'pricing') }, entry('sec-careers-test-open-roles', 'careers')]));
+  fs.writeFileSync(path.join(tmp, 'assets/sections/manifest-broken.json'), '{ not json');
+  const folded = kitManifestAll(tmp);
+  assert.deepEqual(folded.map((m) => m.id + ':' + m.form), ['sec-test-a:faq', 'sec-careers-test-open-roles:careers'], 'the fragments were not folded in: ' + JSON.stringify(folded));
+  fs.rmSync(tmp, { recursive: true, force: true });
+  const { ROW_FORMS: forms } = await import(pathToFileURL(path.join(root, 'scripts/library.mjs')).href);
+  for (const f of ['testimonial', 'integrations', 'security', 'contact', 'about', 'journal', 'careers', 'events', 'showcase']) assert.ok(forms.has(f), 'no row takes the form ' + f);
+  const R = (family, shows) => ({ id: '#' + family, family, shows, text: shows });
+  const want = [[R('careers', 'the open roles'), 'careers'], [R('contact', 'write to the studio'), 'contact'], [R('about', 'who we are'), 'about'], [R('journal', 'the latest notes'), 'journal'],
+    [R('event-list', 'the classes this week'), 'events'], [R('security', 'how the data is kept'), 'security'], [R('integration-grid', 'the tools it works with'), 'integrations'],
+    [R('single-quote', 'a client quote'), 'testimonial'], [R('wide-product-view', 'the board in detail'), 'showcase'], [R('split', 'our story since 1998'), 'about']];
+  for (const [row, f] of want) assert.ok(rowForms(row, { ui: true, pictures: true }).includes(f), row.family + ' row does not take ' + f + ': ' + rowForms(row, { ui: true, pictures: true }));
+  const careersKit = [entry('sec-careers-test-open-roles', 'careers')];
+  let got = 0;
+  for (let i = 0; i < 20; i++) if (dealLibrary({ kind: 'service', rows: [R('careers', 'the open roles')], content: { pictures: true }, rand: rng('careers-' + i), manifest: careersKit }).sections[0]?.id === 'sec-careers-test-open-roles') got++;
+  assert.ok(got > 0, 'a careers kit section was never dealt on a careers row');
+  ok(`the builders' manifest-*.json fragments fold into manifest.json (manifest.json wins on an id, a broken fragment adds nothing); the study's types are forms (careers kit section on ${got} of 20 careers rows)`);
 }
 // where the big moment stands (r11 Moss, Fika, Kanto): in the middle of the page, never the first row after the hero of a
 // longer page nor the close, never a row its scene's notes exclude; the scene's row takes no pattern and no move; a big
 // kit section is never dealt beside a scene; a section of several shops only for a client with several
 {
   const { sceneRow, dealBig } = await import(pathToUrl(path.join(root, 'scripts/library.mjs')));
-  const kitManifest = JSON.parse(fs.readFileSync(path.join(root, 'assets/sections/manifest.json'), 'utf8'));
+  const kitManifest = kitManifestAll();
   const relay = JSON.parse(fs.readFileSync(path.join(root, 'assets/scenes/window-relay-with-stamps/meta.json'), 'utf8'));
   const R = (id, family, shows) => ({ id, family, shows, text: shows });
   const rows = [R('#day', 'visit-hours', 'the four chairs day board'), R('#work', 'photo-gallery', 'a cut, a fade, a shave and the chairs'), R('#shop', 'editorial-statement', 'the room with its chairs'), R('#prices', 'pricing', 'the cut and the shave')];
@@ -556,7 +582,7 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
 // a pinned steps section only on a row that has steps (r11 Pebble: one streak grid was dealt the sticky product tour and
 // its three short facts became tabs)
 {
-  const man = JSON.parse(fs.readFileSync(path.join(root, 'assets/sections/manifest.json'), 'utf8'));
+  const man = kitManifestAll();
   const single = { id: '#streaks', family: 'wide-product-view', shows: 'the streak grid', text: 'four weeks of pebble rows per habit, one habit selected with its detail' };
   const steps = { id: '#call', family: 'wide-product-view', shows: 'the call clock', text: 'one call in four minutes: each step a moment of the call' };
   const tour = 'sec-sticky-notched-media-beside-text-steps';
@@ -634,7 +660,7 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
 // scene's row no kit section, pattern or move that pins; without the scene there, the same row takes one
 {
   const { kitPins, patternPins, PIN_MOVES } = await import('../skills/taste-skill/scripts/library.mjs');
-  const man = JSON.parse(fs.readFileSync(path.join(root, 'assets/sections/manifest.json'), 'utf8'));
+  const man = kitManifestAll();
   const pats = new Map(Object.values(JSON.parse(fs.readFileSync(path.join(root, 'library/patterns.json'), 'utf8')).families).flat().map((x) => [x.id, x]));
   const rows = [{ id: '#intro', family: 'statement', shows: 'one sentence about the tool', text: 'what it is' },
     { id: '#how', family: 'steps', shows: 'the four steps of a set-up', text: 'set up in four steps, one after the other' },

@@ -8,6 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { kitManifest as kitManifestAll } from '../skills/taste-skill/scripts/lib/kit-manifest.mjs';   // manifest.json and its manifest-*.json fragments
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../skills/taste-skill');
 const load = file => JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -23,7 +24,7 @@ const planFile = path.join(cwd, '.taste-skill/plan.json');
 const seeds = load(path.join(root, 'library/ideas.json'));
 const stories = load(path.join(root, 'library/stories.json'));
 const moments = load(path.join(root, 'assets/moments/index.json')).moments;
-const kitSections = load(path.join(root, 'assets/sections/manifest.json'));
+const kitSections = kitManifestAll();
 const libPatterns = new Map(Object.values(load(path.join(root, 'library/patterns.json')).families).flat().map(x => [x.id, x]));
 let pinPairs = 0, pinPages = 0;
 const headings = ['letters-assemble', 'word-highlight', 'word-rotate', 'lines-rise', 'giant-type-pass', 'liquid-type'];

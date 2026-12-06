@@ -1141,7 +1141,7 @@ if (cmd === 'deal') {
   h.stories = frameHistory.stories;
   // the reference library (references/library.md): 4 to 6 section patterns on the section rows, 2 hero blueprints and
   // 3 to 4 motion moves, seeded and kept off this folder's recent ones; a kept deal keeps them
-  const kitSections = (() => { try { const m = JSON.parse(fs.readFileSync(path.join(skill, 'assets/sections/manifest.json'), 'utf8')); return Array.isArray(m) ? m : m.sections || []; } catch { return []; } })();
+  const kitSections = (await import('./lib/kit-manifest.mjs')).kitManifest(skill);
   // a chapters or two-part-promise page changes ground only where a chapter or half begins (the dealt pattern stays in the history)
   if ((!keep || newStory) && expressive && ['chapters', 'two-part-promise'].includes(story.id)) layout.grounds = chapterGrounds(story.id, sections);
   // a colour turn turns a section to the page's second ground: a page whose sections stand on one ground is dealt none

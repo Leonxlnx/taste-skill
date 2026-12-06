@@ -8,7 +8,8 @@
 
   Each block: id, type, does (one line), keywords (its craft words first, then what it is about), where (the file or
   the attribute), fits (the kinds of page), with form and needs where the source gives them. The sources:
-    section    assets/sections/manifest.json (the kit's finished sections; its form, else library.mjs's table)
+    section    assets/sections/manifest.json and its manifest-*.json fragments (the kit's finished sections; its form, else
+               library.mjs's table)
     recipe     references/sections-library.md, one "## <id>" recipe each        (id recipe:<id>)
     scene      assets/scenes/index.json, the ones not retired                   (id scene:<id>)
     moment     assets/moments/index.json                                        (id moment:<id>)
@@ -25,6 +26,7 @@ import { fileURLToPath } from 'node:url';
 import { writeJson } from './lib/files.mjs';
 import { CRAFT, craftTerms, nounsOf, KINDS, normKind } from './lib/idea.mjs';
 import { KIT_FORMS } from './library.mjs';
+import { kitManifest } from './lib/kit-manifest.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const SKILL = path.join(here, '..');
@@ -54,7 +56,7 @@ const blocks = [];
 const add = b => { if (!blocks.some(x => x.id === b.id)) blocks.push(b); };
 
 // the kit's finished sections
-for (const m of json('assets/sections/manifest.json')) {
+for (const m of kitManifest()) {
   if (!m || !m.id) continue;
   const n = m.needs || {};
   const needs = [...(n.photos ? ['photos'] : []), ...(n.ui ? ['ui'] : []), ...(n.logos ? ['logos'] : []), ...(n.figures ? ['figures'] : [])];

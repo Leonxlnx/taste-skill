@@ -17,6 +17,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { runCheck } from './run-check.mjs';
+import { kitManifest as kitManifestAll } from '../skills/taste-skill/scripts/lib/kit-manifest.mjs';   // manifest.json and its manifest-*.json fragments
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SKILL = path.join(ROOT, 'skills', 'taste-skill');
@@ -44,7 +45,7 @@ const { dealBig, MOVE_ATTRS } = await lib('library.mjs');
 
 // ---------------------------------------------------------------- the deal
 {
-  const manifest = JSON.parse(fs.readFileSync(path.join(SKILL, 'assets/sections/manifest.json'), 'utf8'));
+  const manifest = kitManifestAll();
   const bigKits = manifest.filter((m) => m.big).map((m) => m.id);
   assert.ok(bigKits.length >= 3, 'three kit sections hold their stage: ' + bigKits);
   let n = 0; const rand = () => ((n = (n * 9301 + 49297) % 233280) / 233280);
@@ -210,7 +211,7 @@ async function measure(files) {
   return out;
 }
 {
-  const manifest = JSON.parse(fs.readFileSync(path.join(SKILL, 'assets/sections/manifest.json'), 'utf8'));
+  const manifest = kitManifestAll();
   const big = manifest.filter((m) => m.big).map((m) => m.file);
   const not = ['assets/sections/sec-pinned-centred-statement-char-reveal.html', 'assets/sections/sec-wordless-full-bleed-parallax-photo.html'];
   const scene = ['assets/scenes/letter-bar-floods-the-ground/demo.html', 'assets/motion/moves.html'];

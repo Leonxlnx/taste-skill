@@ -81,16 +81,22 @@ export const KIT_FORMS = {
   'sec-tile-pair-caption-inside': 'photo-story', 'sec-wheel-panned-artwork-row-on-flat-ground': 'horizontal-gallery', 'sec-wordless-full-bleed-parallax-photo': 'photo-story',
 };
 // a row's family (page-rhythm.mjs and the section plan's own words) to the forms that build it, the best first
+// (2.5.4 deal-2: the section study's types join as forms of their own, so the kit sections built for them are dealt on
+// their rows: integrations, security, contact, about, journal, careers, events, showcase; a form with no kit section or
+// pattern yet adds nothing to a row's deal)
 const FAMILY_FORMS = {
-  'wide-product-view': ['product-view', 'product-tour'], 'code-panel': ['product-view'], 'logo-wall': ['logos'], logos: ['logos'], 'integration-grid': ['logos', 'feature-list'],
+  'wide-product-view': ['product-view', 'product-tour', 'showcase'], 'code-panel': ['product-view'], 'logo-wall': ['logos'], logos: ['logos'], 'integration-grid': ['integrations', 'logos', 'feature-list'],
+  integrations: ['integrations', 'logos'], security: ['security'], trust: ['security'], compliance: ['security'], showcase: ['showcase', 'product-view', 'photo-story'],
+  about: ['about', 'statement', 'photo-story'], journal: ['journal', 'index-list'], news: ['journal', 'index-list'], blog: ['journal', 'index-list'],
+  careers: ['careers', 'index-list'], jobs: ['careers', 'index-list'],
   'feature-grid': ['bento', 'feature-list'], features: ['feature-list', 'bento'], bento: ['bento'], comparison: ['comparison'], 'single-quote': ['testimonial'], quote: ['testimonial'], testimonial: ['testimonial'], testimonials: ['testimonial'],
   pricing: ['pricing'], 'price-and-delivery': ['pricing'], plans: ['pricing'], evidence: ['figures'], figures: ['figures'], stats: ['figures'],
-  'annotated-plate': ['photo-story'], 'object-in-use': ['photo-story'], specifications: ['comparison', 'index-list'], 'box-contents': ['feature-list'], compatibility: ['index-list', 'logos'],
+  'annotated-plate': ['photo-story', 'showcase'], 'object-in-use': ['photo-story', 'showcase'], specifications: ['comparison', 'index-list'], 'box-contents': ['feature-list'], compatibility: ['index-list', 'logos'],
   steps: ['steps', 'product-tour'], timeline: ['steps'], process: ['steps'], 'case-studies': ['case-list', 'horizontal-gallery'], work: ['case-list', 'gallery'], projects: ['case-list', 'gallery'],
   inventory: ['product-grid', 'index-list'], 'product-shelf': ['product-grid', 'menu-offer', 'horizontal-gallery'], shop: ['product-grid'], products: ['product-grid'],
   'editorial-statement': ['statement'], statement: ['statement'], story: ['photo-story', 'statement'], 'photo-gallery': ['gallery', 'horizontal-gallery'], gallery: ['gallery', 'horizontal-gallery'],
-  team: ['team'], 'event-list': ['index-list'], events: ['index-list'], list: ['index-list'], 'visit-hours': ['visit-map'], visit: ['visit-map'], map: ['visit-map'],
-  menu: ['menu-offer'], offer: ['menu-offer', 'feature-list'], services: ['index-list', 'feature-list'], faq: ['faq'], booking: ['booking'], form: ['booking'], contact: ['booking'],
+  team: ['team'], 'event-list': ['events', 'index-list'], events: ['events', 'index-list'], list: ['index-list'], 'visit-hours': ['visit-map'], visit: ['visit-map'], map: ['visit-map'],
+  menu: ['menu-offer'], offer: ['menu-offer', 'feature-list'], services: ['index-list', 'feature-list'], faq: ['faq'], booking: ['booking'], form: ['booking'], contact: ['contact', 'booking'],
   'closing-action': ['close-cta'], close: ['close-cta'], cta: ['close-cta'],
 };
 // the subject's words to forms: they decide a generic row (split, own, timeline of a product) and add to the others
@@ -104,10 +110,13 @@ const SUBJECT_FORMS = [
   [/\bui\b|window|dashboard|\bview\b|screen|\bapp\b|editor|inbox|record|crm|interface|console|board|call view|transcript/, ['product-view', 'product-tour']],
   [/photo|room|interior|portrait|landscape|shop ?front|workshop|studio|garden|counter|baker|maker|at work|in use|place/, ['photo-story', 'gallery']],
   [/\bprojects?\b|case stud|\bwork\b|portfolio/, ['case-list', 'gallery']], [/\bproducts?\b|range|collection|linen|goods|\bshop\b|catalogue|\bbox\b|cushions?|throws?|sheets?|pillowcases?|\bpieces\b|\bitems\b|editions?|\bprints\b/, ['product-grid', 'horizontal-gallery']],
-  [/statement|belief|promise|manifesto|\bwhy\b/, ['statement']], [/features?|capabilit|benefits/, ['feature-list', 'bento']],
+  [/statement|belief|promise|manifesto|\bwhy\b/, ['statement']],
+  [/integrat|connects? (?:to|with)|works with|plug-?ins?|\bapi\b/, ['integrations']], [/security|privacy|complian|encrypt|soc ?2|gdpr|\baudit/, ['security']],
+  [/contact|get in touch|write to us|enquir|newsletter/, ['contact']], [/\babout (?:us|the (?:studio|company|team|house|firm|practice))\b|our story|who we are|history of|founded/, ['about']], [/showcase|deep[- ]dive|in detail|up close|close-?up/, ['showcase']], [/features?|capabilit|benefits/, ['feature-list', 'bento']],
+  [/\bnews\b|journal|\bblog\b|articles|\bposts?\b/, ['journal']], [/careers?|\bjobs?\b|hiring|open roles|vacanc/, ['careers']], [/\bevents?\b|classes|courses|workshops|programme|schedule/, ['events']],
   [/\bnews\b|journal|events?|classes|courses|\blist\b|releases/, ['index-list']], [/trailer|\bfilm\b|video/, ['photo-story']], [/world|levels?|characters?|maps? of|art\b/, ['gallery', 'horizontal-gallery', 'photo-story']],
 ];
-const BOUND_FORMS = new Set(['pricing', 'faq', 'booking', 'logos', 'testimonial', 'figures', 'comparison', 'close-cta', 'visit-map', 'team', 'menu-offer']);
+const BOUND_FORMS = new Set(['pricing', 'faq', 'booking', 'logos', 'testimonial', 'figures', 'comparison', 'close-cta', 'visit-map', 'team', 'menu-offer', 'security', 'contact', 'careers']);
 // every form a section row can ask for (its family, its subject, a bound family): a kit section's manifest form is one
 export const ROW_FORMS = new Set([...Object.values(FAMILY_FORMS).flat(), ...SUBJECT_FORMS.flatMap(([, f]) => f), ...BOUND_FORMS]);
 export function rowForms(row, content = {}) {
@@ -133,7 +142,7 @@ const besideIn = (order, pinned, id) => { const i = order.indexOf(id); return i 
 const MOVE_BY_FORM = {
   'product-tour': ['pin-sequence'], steps: ['pin-sequence'], 'horizontal-gallery': ['horizontal-pan'], gallery: ['parallax', 'media-scale'], 'case-list': ['media-scale', 'horizontal-pan'],
   logos: ['marquee'], figures: ['counter'], 'photo-story': ['parallax', 'media-scale'], 'product-view': ['scroll-scrub', 'media-scale'], statement: ['colour-turn', 'scroll-scrub'],
-  'product-grid': ['parallax'], 'menu-offer': ['parallax'], 'visit-map': ['parallax'], 'close-cta': ['colour-turn', 'media-scale'], bento: ['media-scale'], team: ['parallax'],
+  'product-grid': ['parallax'], 'menu-offer': ['parallax'], showcase: ['media-scale', 'parallax'], about: ['parallax'], 'visit-map': ['parallax'], 'close-cta': ['colour-turn', 'media-scale'], bento: ['media-scale'], team: ['parallax'],
 };
 const short = (s, n = 18) => { const w = String(s || '').split(/\s+/); return w.length > n ? w.slice(0, n).join(' ') + '...' : w.join(' '); };
 const kindOk = (p, kind) => p.webgl ? GL_KINDS.has(kind) : true;
@@ -215,6 +224,8 @@ export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recen
   // a library pattern that is also a kit section pins when either says so
   const kitById = new Map((Array.isArray(manifest) ? manifest : []).filter(m => m && m.id).map(m => [m.id, m]));
   const pins = p => patternPins(p) || kitPins(kitById.get(p.id));
+  // a kit section pins when its manifest or its library twin says so (the gate and tests/deal-variety.mjs read both)
+  const kitPinsAll = m => kitPins(m) || patternPins(L.byId.get(m.id));
   for (const [ri, row] of rows.entries()) {
     if (sections.length >= 6) break;
     const forms = rowForms(row, content);
@@ -234,10 +245,11 @@ export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recen
       const before = pool.length;
       // a kit section that holds its stage (manifest big) is the page's peak: never the first row after the hero of a
       // longer page (bigPlace below), never beside a scene or a second one
-      const fit = kits.filter(m => !m.id.startsWith('hero-') && kitForm(m) === f && !taken.has(m.id) && subjectOk(m.id, about) && (!pinnedSteps(m, f) || stepsRow(row, content)) && !(m.big && (scene || ri === 0 && rows.length >= 3 || sections.some(s => kits.find(k => k.id === s.id)?.big))) && !(kitPins(m) && besidePin(row.id)));
+      const fit = kits.filter(m => !m.id.startsWith('hero-') && kitForm(m) === f && !taken.has(m.id) && subjectOk(m.id, about) && (!pinnedSteps(m, f) || stepsRow(row, content)) && !(m.big && (scene || ri === 0 && rows.length >= 3 || sections.some(s => kits.find(k => k.id === s.id)?.big))) && !(kitPinsAll(m) && besidePin(row.id)));
       for (const m of fit) pool.push([{ m, f }, away(m.id, found ? 0.5 : 1)]);
+      // (a library pattern that is a kit section which holds its stage comes only as that kit section, with its rules)
       for (const p of L.patterns.sections) {
-        if (!p.deal || taken.has(p.id) || p.form !== f || fit.some(m => m.id === p.id) || !materialOk(p, content) || (temper === 'quiet' && livelyOnly(p)) || !subjectOk(p.id, about) || (pins(p) && besidePin(row.id))) continue;
+        if (!p.deal || taken.has(p.id) || p.form !== f || fit.some(m => m.id === p.id) || kitById.get(p.id)?.big || !materialOk(p, content) || (temper === 'quiet' && livelyOnly(p)) || !subjectOk(p.id, about) || (pins(p) && besidePin(row.id))) continue;
         const aff = affinity(p, kind); if (!aff) continue;
         pool.push([{ p, f }, away(p.id, aff * (found ? 0.5 : 1))]);
       }
@@ -245,7 +257,7 @@ export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recen
     }
     const fresh = pool.map(([x, w]) => [x, last.includes((x.m || x.p).id) ? 0 : w]);
     const pick = draw(fresh.some(([, w]) => w > 0) ? fresh : pool, pool.length);
-    if (pick?.m) { const m = pick.m; dealt = { id: m.id, form: pick.f, kit: m.file || ('assets/sections/' + m.id + '.html'), pins: kitPins(m), why: 'a finished kit section for ' + formName(pick.f) + (m.summary ? ': ' + short(m.summary, 14) : '') }; }
+    if (pick?.m) { const m = pick.m; dealt = { id: m.id, form: pick.f, kit: m.file || ('assets/sections/' + m.id + '.html'), pins: kitPinsAll(m), why: 'a finished kit section for ' + formName(pick.f) + (m.summary ? ': ' + short(m.summary, 14) : '') }; }
     else if (pick?.p) { const p = pick.p; dealt = { id: p.id, form: p.form, kit: null, pins: pins(p), why: formName(p.form) + ' for ' + (row.shows ? '"' + short(row.shows, 10) + '"' : 'this row') + ' (seen on ' + p.sites + ' sites, ' + p.companySites + ' of them companies)' }; }
     if (!dealt) continue;
     taken.add(dealt.id);
@@ -342,9 +354,9 @@ function bigOrder(rows) {
   return (open.length ? open : rows.map((r, i) => ({ r, i }))).sort((a, b) => bigPlace(a.i, n) - bigPlace(b.i, n)).map(x => x.r);
 }
 // a scene's roles (its meta.json) to the forms of the rows it suits
-const ROLE_FORMS = { showcase: ['product-view', 'product-tour', 'gallery', 'photo-story', 'product-grid', 'case-list'], gallery: ['gallery', 'horizontal-gallery', 'product-grid', 'photo-story'],
+const ROLE_FORMS = { showcase: ['product-view', 'product-tour', 'showcase', 'gallery', 'photo-story', 'product-grid', 'case-list'], gallery: ['gallery', 'horizontal-gallery', 'product-grid', 'photo-story'],
   work: ['case-list', 'gallery', 'horizontal-gallery'], list: ['index-list', 'product-grid', 'menu-offer', 'feature-list'], features: ['feature-list', 'bento', 'product-view', 'product-tour'],
-  'how-it-works': ['steps', 'product-tour'], about: ['statement', 'photo-story'], intro: ['statement', 'photo-story'], stats: ['figures'], proof: ['figures', 'testimonial'], testimonial: ['testimonial'] };
+  'how-it-works': ['steps', 'product-tour'], about: ['about', 'statement', 'photo-story'], intro: ['statement', 'photo-story'], stats: ['figures'], proof: ['figures', 'testimonial'], testimonial: ['testimonial'] };
 // the content row a dealt scene stands on: of the rows a big moment may take (bigOrder) and its own notes allow (meta
 // avoidRows: words of a row it never stands on, "work" for a scene that is not the work's showcase), the first whose
 // forms its roles name and that is not bound to one kind of content (prices, questions, a form), else the first free

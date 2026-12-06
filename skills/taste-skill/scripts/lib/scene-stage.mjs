@@ -7,6 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { kitManifest } from './kit-manifest.mjs';
 
 export const STAGE_CHECKS = new Set(['no-visual', 'empty-band', 'empty-area', 'one-section', 'cramped', 'section-height']);
 const SKILL = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -16,7 +17,7 @@ const isKitScene = id => /^[a-z0-9-]+$/.test(id) && fs.existsSync(path.join(SKIL
 // expressive demo's night hours)
 let bigKit = null;
 const isBigKit = id => {
-  if (!bigKit) { try { const m = JSON.parse(fs.readFileSync(path.join(SKILL, 'assets', 'sections', 'manifest.json'), 'utf8')); bigKit = new Set((Array.isArray(m) ? m : m.sections || []).filter(x => x && x.big).map(x => x.id)); } catch { bigKit = new Set(); } }
+  if (!bigKit) bigKit = new Set(kitManifest(SKILL).filter(x => x.big).map(x => x.id));
   return bigKit.has(id);
 };
 
