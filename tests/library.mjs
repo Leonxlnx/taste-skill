@@ -610,4 +610,29 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
   fs.rmSync(hb, { recursive: true, force: true });
   ok(`a scene whose column becomes the next ground gets the inverse ground dealt after its row (${after} of 30 Harborline deals, light on the dark page, two grounds with the footer's); other scenes keep the dealt grounds (${other})`);
 }
+// never two pinned stages side by side (r11 Haus Alma: the scene and a pinned pattern next to each other): beside the
+// scene's row no kit section, pattern or move that pins; without the scene there, the same row takes one
+{
+  const { kitPins, patternPins, PIN_MOVES } = await import('../skills/taste-skill/scripts/library.mjs');
+  const man = JSON.parse(fs.readFileSync(path.join(root, 'assets/sections/manifest.json'), 'utf8'));
+  const pats = new Map(Object.values(JSON.parse(fs.readFileSync(path.join(root, 'library/patterns.json'), 'utf8')).families).flat().map((x) => [x.id, x]));
+  const rows = [{ id: '#intro', family: 'statement', shows: 'one sentence about the tool', text: 'what it is' },
+    { id: '#how', family: 'steps', shows: 'the four steps of a set-up', text: 'set up in four steps, one after the other' },
+    { id: '#scene', family: 'feature-list', shows: 'the product window', text: 'the features' },
+    { id: '#price', family: 'pricing', shows: 'two plans', text: 'the price' }];
+  const order = rows.map((r) => r.id);
+  const pinsOn = (d, id) => d.sections.some((s) => s.row === id && (man.find((m) => m.id === s.id) ? kitPins(man.find((m) => m.id === s.id)) : patternPins(pats.get(s.id))))
+    || d.motion.some((m) => PIN_MOVES.includes(m.kind) && String(m.on).startsWith(id));
+  let beside = 0, free = 0;
+  for (let i = 0; i < 30; i++) {
+    const base = { kind: 'software', rows: rows.filter((r) => r.id !== '#scene'), content: { ui: true, steps: true }, manifest: man, order };
+    const a = dealLibrary({ ...base, rand: rng('pin' + i), scene: true, sceneRow: '#scene' });
+    if (pinsOn(a, '#how') || pinsOn(a, '#price')) beside++;
+    const b = dealLibrary({ ...base, rand: rng('pin' + i), scene: true, sceneRow: null });
+    if (pinsOn(b, '#how')) free++;
+  }
+  assert.equal(beside, 0, 'a pinned stage was dealt beside the scene');
+  assert.ok(free > 0, 'the steps row never takes a pinned stage when no scene stands beside it');
+  ok(`no pinned stage beside the scene's row (0 of 30); the same steps row takes one ${free} of 30 times with no scene beside it`);
+}
 fs.rmSync(dir, { recursive: true, force: true });

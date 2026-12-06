@@ -1062,7 +1062,7 @@ if (cmd === 'deal') {
   const libContent = { pictures: ['photo', 'archive', 'setting', 'product', 'film', 'art'].some(a => assets.has(a)) || [...assets].some(a => /^(?:pictures|photos):\d+$/.test(a)) || carry.has('photos') || page === 'gaming',
     ui: assets.has('ui'), logos: [...assets].some(a => /^logos(?::\d+)?$/.test(a)),
     steps: carry.has('steps'), list: carry.has('list'), figures: carry.has('figures'), words: carry.has('words'), locations: locationCount(briefWords, assets) };
-  const { dealLibrary, dealBig, sceneRow, patternLines, MOVE_ATTRS } = await import('./library.mjs');
+  const { dealLibrary, dealBig, sceneRow, patternLines, MOVE_ATTRS, PIN_MOVES } = await import('./library.mjs');
   const sceneMetaOf = id => { try { return JSON.parse(fs.readFileSync(path.join(skill, 'assets/scenes', id, 'meta.json'), 'utf8')); } catch { return {}; } };
   const dealMotion = exclude => run(path.join(here, 'moments.mjs'), ['pick', ...common, '--temper', temper, ...(opt('motion') === 'ask' ? ['--motion','ask'] : []), '--scene', 'deal', '--has', has,
     '--carry', [...carry].join(','), '--sections', String(sections), ...(opt('long') ? ['--long'] : []), ...(exclude.length ? ['--exclude', exclude.join(',')] : []),
@@ -1169,18 +1169,18 @@ if (cmd === 'deal') {
           if (Array.isArray(fh) && fh.length) fh[fh.length - 1] = layout.footer;
         }
       }
-      const nextRow = rows.length ? (rows[at + 1].split('|')[0].trim() || 'section ' + (at + 2)) : 'section ' + (at + 2);
+      const nextRow = rows.length ? (rows[at + 1].split('|')[0].trim() || 'section ' + (at + 2)) : (contentRows.find(r => r.id.startsWith('section ' + (at + 2) + ' '))?.id || 'section ' + (at + 2));
       sceneAfter = { row: nextRow, ground: 'ground-inverse' };
     }
   }
-  const library = keep?.patterns || dealLibrary({ kind: page, rows: sceneAt ? contentRows.filter(r => r.id !== sceneAt) : contentRows, content: libContent, temper, rand: rng(seed + ':library'), recent: (h.patterns || []).slice(-24), manifest: kitSections, secondGround, scene: !!motion.scene });
+  const library = keep?.patterns || dealLibrary({ kind: page, rows: sceneAt ? contentRows.filter(r => r.id !== sceneAt) : contentRows, content: libContent, temper, rand: rng(seed + ':library'), recent: (h.patterns || []).slice(-24), manifest: kitSections, secondGround, scene: !!motion.scene, order: contentRows.map(r => r.id), sceneRow: sceneAt });
   // the page's one big moment (SKILL.md rule 5, the peak): the dealt scene, else a kit section that holds its stage
   // (manifest "big"), on the row that suits it. Every page gets one, whatever its temper (r10: 0 scenes on 10 pages)
   let big = keep ? keep.big || null : null;
   if (!keep) {
     if (motion.scene) big = { kind: 'scene', id: motion.scene, ...(sceneAt ? { row: sceneAt } : {}), ...(sceneAfter ? { after: sceneAfter } : {}), third: motion.sceneThird || 'middle', hold: Math.min(3, motion.sceneHold || 1), ...(motion.fetch ? { fetch: motion.fetch } : {}) };
     else {
-      const k = dealBig({ kind: page, rows: contentRows, content: libContent, sections: library.sections, manifest: kitSections, rand: rng(seed + ':big'), recent: (h.patterns || []).slice(-24) });
+      const k = dealBig({ kind: page, rows: contentRows, content: libContent, sections: library.sections, manifest: kitSections, rand: rng(seed + ':big'), recent: (h.patterns || []).slice(-24), pinned: library.pinned || [] });
       if (k) {
         if (!k.already) {
           const at = library.sections.findIndex(s => s.row === k.row);
@@ -1189,8 +1189,11 @@ if (cmd === 'deal') {
           if (at >= 0) library.sections[at] = entry; else { if (library.sections.length >= 6) library.sections.pop(); library.sections.push(entry); }
           // the kit section moves itself: a library move dealt to its row goes to a row that has none yet
           const taken = on => library.motion.some(m => String(m.on).startsWith(on)) || on === k.row;
+          // (a move that pins never lands beside the big section or another pinned stage)
+          const ids = contentRows.map(r => r.id), pins = new Set([...(library.pinned || []), k.row]);
+          const near = id => { const i = ids.indexOf(id); return pins.has(ids[i - 1]) || pins.has(ids[i + 1]); };
           for (const m of library.motion.filter(m => String(m.on).startsWith(k.row))) {
-            const to = contentRows.find(r => !taken(r.id));
+            const to = contentRows.find(r => !taken(r.id) && !(PIN_MOVES.includes(m.kind) && (near(r.id) || pins.has(r.id))));
             m.on = to ? to.id + (to.shows ? ' (' + to.shows.split(' ').slice(0, 8).join(' ') + ')' : '') : 'a content section that has no move yet';
           }
         }
