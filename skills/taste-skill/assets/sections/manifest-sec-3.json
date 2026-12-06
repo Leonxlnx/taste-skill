@@ -120,5 +120,26 @@
    "scroll:sticky"
   ],
   "summary": "The heading, a lead and one button stay in the left columns while four cards on the surface fill pass on the right, each a small square photograph beside its title and line, the picture left and right in turn."
+ },
+ {
+  "id": "sec-feature-list-sticky-index-split-tiles",
+  "file": "assets/sections/sec-feature-list-sticky-index-split-tiles.html",
+  "kinds": [
+   "software",
+   "tech",
+   "gaming"
+  ],
+  "form": "feature-list",
+  "needs": {
+   "list": "3-4 tools, a name, one line and a command or short fact each",
+   "ui": "one small bar chart of the tool's own figures per tool"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger",
+   "scroll:steps",
+   "scroll:sticky"
+  ],
+  "summary": "A short index of the tool names stays left while split tiles pass on the right, each half a flat field with the name and one line, half the dark product side with a small bar chart; the tile at the middle of the screen takes the brand colour and its name in the index turns full ink."
  }
 ]

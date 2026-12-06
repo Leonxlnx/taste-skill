@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-feature-list-sticky-index-split-tiles</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-feature-list-sticky-index-split-tiles: the tools of one product, each with its number. Under the h2, columns 1 to 2
+   hold a short index of the tool names that stays put while columns 4 to 12 carry one tile per tool, 24px apart. Each
+   tile is split in half: a flat field in the page's light ink (name, two lines, the command) and the dark product half
+   with one small bar chart of that tool's own figures (one series, the tool's bar in the accent, labels 13px). With
+   motion on a desktop the index names are muted; the one whose tile crosses the middle of the screen turns full ink and
+   that tile's field turns to the brand colour (data-scroll="steps"), so the colour stands on one tile at a time (the
+   first in a still). The names link to their tiles. Four tools at most: more fields turn into a rainbow. On a
+   phone the index goes, the tiles stack and each splits top and bottom. */
+[data-pattern="sec-feature-list-sticky-index-split-tiles"] {
+  & h2 { max-width: 16ch; }
+  & .tools { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  & .tool-index { grid-column: 1 / span 2; position: sticky; top: calc(var(--nav) + var(--s-7)); display: grid; gap: var(--s-1); margin: 0; padding: 0; list-style: none; }
+  & .tool-index a { display: flex; align-items: center; min-height: 44px; color: var(--ink); font-size: var(--t-lead); font-weight: 500; text-decoration: none; transition: color 400ms var(--m-soft-ease); }
+  & .tools.m-steps-on .tool-index a { color: color-mix(in oklab, var(--ink) 40%, transparent); }
+  & .tools.m-steps-on .tool-index a:hover { color: var(--ink); }
+  & .tools:has(.tool:nth-child(1).is-active) .tool-index li:nth-child(1) a, & .tools:has(.tool:nth-child(2).is-active) .tool-index li:nth-child(2) a,
+    & .tools:has(.tool:nth-child(3).is-active) .tool-index li:nth-child(3) a, & .tools:has(.tool:nth-child(4).is-active) .tool-index li:nth-child(4) a { color: var(--ink); }
+  & .tool-list { grid-column: 4 / -1; display: grid; gap: var(--s-5); margin: 0; padding: 0; list-style: none; }
+  & .tools.m-steps-on .tool { opacity: 1; }
+  & [data-stage] { position: absolute; width: 0; height: 0; overflow: hidden; }
+  & .tool { display: grid; grid-template-columns: 1fr 1fr; min-height: 300px; border-radius: var(--r-lg); overflow: clip; scroll-margin-top: calc(var(--nav) + var(--s-7)); }
+  & .tool-field { display: grid; align-content: space-between; gap: var(--s-6); padding: var(--s-7); background: var(--ink); color: var(--bg); transition: background-color 500ms var(--m-soft-ease); }
+  & .tools:not(.m-steps-on) .tool:first-child .tool-field, & .tool.is-active .tool-field { background: var(--p-inv-bg); color: var(--p-inv-ink); }
+  & .tool-field h3 { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(26px, 3vw, 44px); line-height: 1; letter-spacing: var(--display-tracking); color: inherit; }
+  & .tool-field p { margin-top: var(--s-4); max-width: 30ch; color: inherit; opacity: .78; }
+  & .tool-field code { justify-self: start; padding: var(--s-2) var(--s-3); border-radius: var(--r-sm); background: rgb(11 12 16 / .1); font-size: 14px; }
+  & .tool-figs { display: grid; align-content: center; gap: var(--s-5); padding: var(--s-7); background: var(--surface); font-size: 13px; font-variant-numeric: tabular-nums; }
+  & .tool-figs > p { display: flex; justify-content: space-between; gap: var(--s-4); color: var(--muted); }
+  & .tool-figs > p b { color: var(--ink); font-size: 15px; font-weight: 600; }
+  & .tool-bars { display: grid; gap: var(--s-4); margin: 0; padding: 0; list-style: none; }
+  & .tool-bars li { display: grid; grid-template-columns: 88px minmax(0, 1fr) 56px; gap: var(--s-3); align-items: center; color: var(--muted); }
+  & .tool-bars i { height: 12px; width: var(--v); border-radius: 3px; background: color-mix(in oklab, var(--ink) 34%, transparent); }
+  & .tool-bars li.on i { background: var(--accent); }
+  & .tool-bars li.on { color: var(--ink); }
+  & .tool-bars span:last-child { text-align: right; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-feature-list-sticky-index-split-tiles"] .tool { grid-template-columns: 1fr; }
+  [data-pattern="sec-feature-list-sticky-index-split-tiles"] .tool-list { grid-column: 3 / -1; }
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-feature-list-sticky-index-split-tiles"] .tool-index { display: none; }
+  [data-pattern="sec-feature-list-sticky-index-split-tiles"] .tool-list { grid-column: 1 / -1; gap: var(--s-4); }
+  [data-pattern="sec-feature-list-sticky-index-split-tiles"] :is(.tool-field, .tool-figs) { padding: var(--s-5); }
+  [data-pattern="sec-feature-list-sticky-index-split-tiles"] .tool { min-height: 0; }
+  [data-pattern="sec-feature-list-sticky-index-split-tiles"] .tool-bars li { grid-template-columns: 72px minmax(0, 1fr) 52px; }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-feature-list-sticky-index-split-tiles" class="brand-game ground-base">
+<div class="wrap">
+    <h2 data-reveal="lines">Four tools, one binary</h2>
+    <div class="tools" data-scroll="steps">
+      <ol class="tool-index" aria-label="Tools">
+        <li><a href="#kiln-build">Build</a></li>
+        <li><a href="#kiln-test">Test</a></li>
+        <li><a href="#kiln-bundle">Bundle</a></li>
+        <li><a href="#kiln-deploy">Deploy</a></li>
+      </ol>
+      <ol class="tool-list">
+        <li class="tool" id="kiln-build" data-step>
+          <div class="tool-field"><div><h3>Build</h3><p>Compiles TypeScript and JSX in one pass, with no config file.</p></div><code>kiln build --watch</code></div>
+          <div class="tool-figs" role="img" aria-label="Cold build time: 0.4 seconds for 1,000 files, 1.9 for 10,000, 8.7 for 50,000"><p><b>Cold build</b><span>by project size</span></p>
+            <ul class="tool-bars"><li class="on"><span>1k files</span><i style="--v:5%"></i><span>0.4 s</span></li><li><span>10k files</span><i style="--v:22%"></i><span>1.9 s</span></li><li><span>50k files</span><i style="--v:100%"></i><span>8.7 s</span></li></ul></div>
+        </li>
+        <li class="tool" id="kiln-test" data-step>
+          <div class="tool-field"><div><h3>Test</h3><p>Runs your existing test files in parallel, one worker per core.</p></div><code>kiln test</code></div>
+          <div class="tool-figs" role="img" aria-label="1,812 tests: unit tests 0.8 seconds, integration 1.3, browser 6.1"><p><b>1,812 tests</b><span>on an 8-core laptop</span></p>
+            <ul class="tool-bars"><li class="on"><span>Unit</span><i style="--v:13%"></i><span>0.8 s</span></li><li><span>Integration</span><i style="--v:21%"></i><span>1.3 s</span></li><li><span>Browser</span><i style="--v:100%"></i><span>6.1 s</span></li></ul></div>
+        </li>
+        <li class="tool" id="kiln-bundle" data-step>
+          <div class="tool-field"><div><h3>Bundle</h3><p>Splits code by route and drops what nothing imports.</p></div><code>kiln bundle --split</code></div>
+          <div class="tool-figs" role="img" aria-label="Shipped JavaScript: 412 kilobytes before, 138 after"><p><b>Shipped JavaScript</b><span>one storefront</span></p>
+            <ul class="tool-bars"><li><span>Before</span><i style="--v:100%"></i><span>412 KB</span></li><li class="on"><span>After</span><i style="--v:33%"></i><span>138 KB</span></li></ul></div>
+        </li>
+        <li class="tool" id="kiln-deploy" data-step>
+          <div class="tool-field"><div><h3>Deploy</h3><p>Uploads only what changed and switches traffic when it is healthy.</p></div><code>kiln deploy prod</code></div>
+          <div class="tool-figs" role="img" aria-label="A deploy in 8 seconds: upload 3, health check 4, switch 1"><p><b>8 s to live</b><span>median, last 30 days</span></p>
+            <ul class="tool-bars"><li><span>Upload</span><i style="--v:75%"></i><span>3 s</span></li><li><span>Health check</span><i style="--v:100%"></i><span>4 s</span></li><li class="on"><span>Switch</span><i style="--v:25%"></i><span>1 s</span></li></ul></div>
+        </li>
+      </ol>
+      <div data-stage aria-hidden="true"></div>
+    </div>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
