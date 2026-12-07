@@ -117,7 +117,7 @@ assert.deepEqual(JSON.parse(cli('scripts/effects.mjs', 'pick', '--page', 'produc
   const { heroes: all } = loadHeroes(path.join(root, 'assets/layout'));
   const fitIds = (key, has, carry = []) => {
     const h = new Set([...has, 'ground']);
-    return all.filter(x => (x.types[key] || 0) > 0 && x.needs.every(n => n.split('|').some(k => h.has(k))) && !(x.avoid || []).some(k => h.has(k))
+    return all.filter(x => !x.held && (x.types[key] || 0) > 0 && x.needs.every(n => n.split('|').some(k => h.has(k))) && !(x.avoid || []).some(k => h.has(k))
       && (x.carry || []).every(c => carry.includes(c)) && x.id !== 'triptych').map(x => x.id);
   };
   const fitting = out => (out.match(/^fitting heroes: \d+ \((.*)\)$/m) || [, ''])[1].split(', ').filter(Boolean).sort();
@@ -308,7 +308,7 @@ for (const page of ['software', 'tech', 'gaming', 'product', 'service', 'place']
   });
   const weights = loadHeroes(path.join(root,'assets/layout')).heroes;
   const materials = new Set(['ui','photo','film','ground','art']);
-  const eligible = weights.filter(h => h.id !== 'place' && h.id !== 'triptych' && h.types.software > 0
+  const eligible = weights.filter(h => !h.held && h.id !== 'place' && h.id !== 'triptych' && h.types.software > 0
     && h.needs.every(n => n.split('|').some(k => materials.has(k))) && !(h.avoid || []).some(k => materials.has(k))
     && (h.carry || []).every(c => c === 'list'));
   for (let i=0;i<14;i++) {

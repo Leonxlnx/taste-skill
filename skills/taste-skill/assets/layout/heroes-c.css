@@ -295,7 +295,7 @@ main > .hero--number-led { min-height: var(--vh100, 100svh); }
   font-size: var(--hc-size); line-height: .8; letter-spacing: -.02em; max-width: none; width: auto; white-space: nowrap; text-wrap: nowrap;
   font-variant-numeric: tabular-nums lining-nums; text-box: trim-both cap alphabetic; margin: 0;
 }
-.hero--number-led h1 > [data-count] { display: inline-block; margin-left: -.03em; }
+.hero--number-led h1 > [data-count] { display: inline-block; }   /* the figure's box on the left line (container-edges) */
 .hero--number-led h1[data-unit]::after { content: attr(data-unit); font-size: .45em; letter-spacing: 0; margin-left: .06em; }   /* the unit, on the figure's baseline */
 .hero--number-led .hero__bars { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-5); }
 .hero--number-led .hero__bars > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-4); row-gap: var(--s-2); align-items: baseline; font-size: var(--t-small); color: var(--muted); }

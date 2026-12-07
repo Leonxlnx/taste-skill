@@ -490,7 +490,8 @@
     "bleed": false,
     "h1": "display",
     "height": "screen"
-   }
+   },
+   "held": "out of the deal: on a page its first screen has no header bar and no hero button, and its name and notes sit off the container lines (the gate's nav, cta, hero-screen and container-edges); dealt again once rebuilt"
   },
   {
    "id": "number-led",
@@ -745,7 +746,8 @@
     "bleed": false,
     "h1": "display",
     "height": "screen"
-   }
+   },
+   "held": "out of the deal: its name runs as an endless line cut at the screen's edges, which the gate's marquee, container-edges and row-lines rules refuse on every page; dealt again only when the owner accepts a running line"
   },
   {
    "id": "title-page",

@@ -108,7 +108,8 @@ const worldView = gaming && ['lively','loud'].includes(opt('temper')) && (has.ha
 // five forms are its variety) among every other template that takes a place and whose material the brief holds; without
 // a photograph the type-led ones (the statement hero among them).
 function fitting() {
-  return heroes.filter(h => (h.types[weightKey] || 0) > 0 && needsMet(h) && (h.id !== 'triptych' || separateSubjects));
+  // (a template its entry marks held, with the reason, stays out of the deal until it passes the gate on a page)
+  return heroes.filter(h => !h.held && (h.types[weightKey] || 0) > 0 && needsMet(h) && (h.id !== 'triptych' || separateSubjects));
 }
 const even = () => 1;
 function dealOnce(recentHeroes, projectHeroes = []) {
