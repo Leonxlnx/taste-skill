@@ -90,6 +90,7 @@
   },
   {
    "id": "footer-ground-blocks",
+   "held": "fix-24: three ground blocks run edge to edge with no wrap (the name and links only padded to the page margin), which the gate reads as a footer off the page's container (container-edges T1-margins 0px and T1-structure, no single .wrap) as dealt. Held until rebuilt on a .wrap.",
    "part": "footer",
    "file": "assets/parts/footer-ground-blocks.html",
    "kinds": [
