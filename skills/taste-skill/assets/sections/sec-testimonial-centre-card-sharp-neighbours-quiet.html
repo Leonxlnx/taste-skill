@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-testimonial-centre-card-sharp-neighbours-quiet</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-testimonial-centre-card-sharp-neighbours-quiet: a centred heading, then three guests' notes in one row, tops level: the chosen one in
+   the middle on six columns, a surface card with its photograph flush at the top and the sentence in the display
+   face; its two neighbours on three columns each, with no card, a smaller dimmed photograph and the note in small
+   muted type. A neighbour is a button: choosing it brings it to the middle and it fades in. The notes are radio
+   inputs, so it works with no script and by arrow keys. On a phone the chosen note comes first as the card and the
+   other two follow side by side. For a place or a service with three short, different voices and a picture each. */
+[data-pattern="sec-testimonial-centre-card-sharp-neighbours-quiet"] {
+  & h2 { max-width: 16ch; margin: 0 auto var(--head-gap); text-align: center; }
+  & .row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s-5); align-items: start; margin: 0; padding: 0; border: 0; min-width: 0; }
+  & .q { position: relative; grid-row: 1; grid-column: span 3; display: grid; gap: var(--s-4); align-content: start; color: var(--muted); cursor: pointer; transition: color var(--m-in, .2s) var(--ease-out, ease-out); }
+  & .q:hover { color: var(--ink); }
+  & .q input { appearance: none; -webkit-appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border: 0; border-radius: var(--r-lg); background: transparent; cursor: pointer; }
+  & .q input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  & .q input:checked { pointer-events: none; }
+  & .q img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-md); opacity: .55; transition: opacity var(--m-in, .2s) var(--ease-out, ease-out); }
+  & .q:hover img { opacity: .85; }
+  & blockquote { margin: 0; text-wrap: pretty; }
+  & .q cite { font-style: normal; font-size: var(--t-small); display: grid; }
+  & .q cite b { font-weight: 500; color: var(--ink); }
+  & .q:has(:checked) { gap: var(--s-6); padding: var(--s-6); border-radius: var(--r-lg); overflow: hidden; background: var(--surface); color: var(--ink); cursor: default; }
+  & .q:has(:checked) img { width: calc(100% + 2 * var(--s-6)); max-width: none; margin: calc(-1 * var(--s-6)) calc(-1 * var(--s-6)) 0; aspect-ratio: 16 / 9; border-radius: 0; opacity: 1; }
+  & .q:has(:checked) blockquote { font-family: var(--font-display); font-size: clamp(22px, 2.3vw, 34px); line-height: 1.2; font-weight: var(--display-weight, 500); letter-spacing: var(--display-tracking); text-wrap: balance; }
+  & .q:has(:checked) cite { color: var(--muted); font-size: var(--t-body); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-motion] [data-pattern="sec-testimonial-centre-card-sharp-neighbours-quiet"] .q:has(:checked) { animation: sec-testimonial-centre-card-sharp-neighbours-quiet-in .45s var(--ease-out, cubic-bezier(.2, .7, .2, 1)) both; }
+}
+@keyframes sec-testimonial-centre-card-sharp-neighbours-quiet-in { from { opacity: 0; transform: translateY(8px); } }
+@media (min-width: 1024px) {
+  [data-pattern="sec-testimonial-centre-card-sharp-neighbours-quiet"] .q:has(:checked) { grid-column: 4 / span 6; }
+  /* the two neighbours keep the reading order: the one after the chosen note stands at the right */
+  [data-pattern="sec-testimonial-centre-card-sharp-neighbours-quiet"]:has(#sec-testimonial-centre-card-sharp-neighbours-quiet-a:checked) .q:nth-of-type(2), [data-pattern="sec-testimonial-centre-card-sharp-neighbours-quiet"]:has(#sec-testimonial-centre-card-sharp-neighbours-quiet-b:checked) .q:nth-of-type(3), [data-pattern="sec-testimonial-centre-card-sharp-neighbours-quiet"]:has(#sec-testimonial-centre-card-sharp-neighbours-quiet-c:checked) .q:nth-of-type(1) { grid-column: 10 / span 3; }
+  [data-pattern="sec-testimonial-centre-card-sharp-neighbours-quiet"]:has(#sec-testimonial-centre-card-sharp-neighbours-quiet-a:checked) .q:nth-of-type(3), [data-pattern="sec-testimonial-centre-card-sharp-neighbours-quiet"]:has(#sec-testimonial-centre-card-sharp-neighbours-quiet-b:checked) .q:nth-of-type(1), [data-pattern="sec-testimonial-centre-card-sharp-neighbours-quiet"]:has(#sec-testimonial-centre-card-sharp-neighbours-quiet-c:checked) .q:nth-of-type(2) { grid-column: 1 / span 3; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-testimonial-centre-card-sharp-neighbours-quiet"] .row { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-6); }
+  [data-pattern="sec-testimonial-centre-card-sharp-neighbours-quiet"] .q { grid-row: 2; grid-column: auto; }
+  [data-pattern="sec-testimonial-centre-card-sharp-neighbours-quiet"] .q:has(:checked) { grid-row: 1; grid-column: 1 / -1; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-testimonial-centre-card-sharp-neighbours-quiet"] .row { column-gap: var(--s-4); row-gap: var(--s-5); }
+  [data-pattern="sec-testimonial-centre-card-sharp-neighbours-quiet"] .q:has(:checked) { padding: var(--card-pad); gap: var(--s-5); }
+  [data-pattern="sec-testimonial-centre-card-sharp-neighbours-quiet"] .q:has(:checked) img { width: calc(100% + 2 * var(--card-pad)); margin: calc(-1 * var(--card-pad)) calc(-1 * var(--card-pad)) 0; aspect-ratio: 4 / 3; }
+  [data-pattern="sec-testimonial-centre-card-sharp-neighbours-quiet"] .q:not(:has(:checked)) blockquote { font-size: var(--t-small); }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="guests" data-pattern="sec-testimonial-centre-card-sharp-neighbours-quiet" class="brand-place ground-base">
+  <div class="wrap">
+    <h2 data-reveal="lines">What guests wrote in the book</h2>
+    <fieldset class="row" data-reveal="up">
+      <legend class="sr-only">Choose a guest's note</legend>
+      <label class="q"><input type="radio" name="sec-testimonial-centre-card-sharp-neighbours-quiet" id="sec-testimonial-centre-card-sharp-neighbours-quiet-a" checked><img src="../photos/img/m62126290-1200.webp" alt="A timber-lined living room with low sofas facing a wall of windows on a lake" width="1200" height="800" loading="lazy"><blockquote>“We came for two nights and stayed five. The lake at six in the morning is worth the drive alone.”</blockquote><cite><b>Annika and Paul</b>Cabin 3, September</cite></label>
+      <label class="q"><input type="radio" name="sec-testimonial-centre-card-sharp-neighbours-quiet" id="sec-testimonial-centre-card-sharp-neighbours-quiet-b"><img src="../photos/img/m61717467-1200.webp" alt="A breakfast of cheese, fruit and coffee laid on paper on a table" width="1200" height="900" loading="lazy"><blockquote>“Breakfast on the jetty, a wood stove at night. Nobody asked us for anything all week.”</blockquote><cite><b>Rhea Kapoor</b>Cabin 1, October</cite></label>
+      <label class="q"><input type="radio" name="sec-testimonial-centre-card-sharp-neighbours-quiet" id="sec-testimonial-centre-card-sharp-neighbours-quiet-c"><img src="../photos/img/m61717126-1200.webp" alt="A window seat with a sheepskin, cushions, books and a tray" width="1200" height="800" loading="lazy"><blockquote>“The quietest place we have slept in years, and the best bread.”</blockquote><cite><b>Jonas Weber</b>Cabin 4, August</cite></label>
+    </fieldset>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

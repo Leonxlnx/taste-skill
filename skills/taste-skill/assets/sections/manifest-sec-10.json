@@ -226,5 +226,31 @@
    "reveal:up"
   ],
   "summary": "On the surface ground one customer, nothing boxed: mark and name, the sentence in the display face on seven columns with who said it and a link to the story, and at the right three measured figures stacked, each over what it counts."
+ },
+ {
+  "id": "sec-testimonial-centre-card-sharp-neighbours-quiet",
+  "file": "assets/sections/sec-testimonial-centre-card-sharp-neighbours-quiet.html",
+  "kinds": [
+   "place",
+   "hospitality",
+   "service"
+  ],
+  "form": "testimonial",
+  "needs": {
+   "photos": 3,
+   "quotes": "3 short notes (12-20 words), a name and one line of where or when each",
+   "demoPhotos": [
+    "assets/photos/img/m62126290-1200.webp",
+    "assets/photos/img/m61717467-1200.webp",
+    "assets/photos/img/m61717126-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "click:note (radio inputs; the chosen note moves to the middle and fades up 8px)",
+   "hover:neighbour"
+  ],
+  "summary": "Three guests' notes in one row, tops level: the chosen one in the middle on six columns as a surface card with its photograph flush at the top and the sentence in the display face; its two neighbours on three columns each, a dimmed photograph and small muted type. Choosing a neighbour brings it to the middle."
  }
 ]
