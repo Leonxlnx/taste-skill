@@ -1235,6 +1235,17 @@ if (cmd === 'deal') {
     if (closeShows && !pictured(close)) { closeWhy = `${close} has no picture and the close row shows ${shows[closeRow]}`; close = swapTo(true)?.id || 'close-split'; }
     else if (!closeShows && pictured(close)) { closeWhy = `${close} needs a picture and the close row shows nothing`; close = swapTo(false)?.id || 'close-type'; }
   }
+  // a gradient dealt to the closing band and a close that turns its own band to a colour (data-scroll="turn") or stands
+  // on the brand ground are one band asking for two grounds: the close is dealt again among the ones that keep the page's
+  // ground, else the gradient goes (r13 Seamline: the colour-turn close and the dealt gradient band)
+  // (its own band of colour: the part's element turns (data-scroll="turn") or stands on the brand ground)
+  const turnsColour = id => { const e = PART_DECK.find(x => x.id === id); if (!e?.file) return false; try { const tag = (fs.readFileSync(path.join(skill, e.file), 'utf8').match(new RegExp('<[a-z]+[^>]*data-(?:part|pattern)="' + id + '"[^>]*>')) || [''])[0]; return /data-scroll=["']?turn\b|\bground-brand\b/.test(tag); } catch { return false; } };
+  if (!keep && gradient?.slot === 'close' && close && turnsColour(close)) {
+    const was = close, want = pictured(close);
+    const alt = dealPart(PART_DECK.filter(e => e.part === 'close' && !e.composition && e.kinds.includes(page) && (!e.tempers || e.tempers.includes(temper)) && !turnsColour(e.id) && pictured(e.id) === want && (want || !Object.keys(e.needs || {}).length)), { rand: rng(seed + ':close-gradient'), recent: frameHistory.layout?.[page + ':close'] || [] });
+    if (alt) { close = alt.id; closeWhy = `${was} turns its band to a colour and the closing band carries the dealt gradient: one ground a band`; }
+    else { if (gradient.moving) effect = null; gradient = null; }
+  }
   const comps = layout.compositions;
   if (!keep && (closeTaken || order) && comps.form === 'close-form') {
     comps.form = assets.has('photo') ? 'form-photo' : 'form-band';

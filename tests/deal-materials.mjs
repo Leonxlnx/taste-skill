@@ -499,3 +499,21 @@ for (const page of ['software', 'tech', 'gaming', 'product', 'service', 'place']
     if (saved) fs.writeFileSync(file, saved); else fs.rmSync(file, { force: true });
   }
 }
+// a gradient band on the close and a close with its own band of colour (a colour turn, the brand ground) are never
+// dealt together (fix-23 item F, r13 Seamline): over 30 software deals whose hero window sends the gradient to the
+// close, no plan holds both
+{
+  const { partsDeck } = await import('../skills/taste-skill/scripts/lib/parts.mjs');
+  const deck = partsDeck();
+  const owns = (id) => { const e = deck.find((x) => x.id === id); if (!e?.file) return false; const tag = (fs.readFileSync(path.join(root, e.file), 'utf8').match(new RegExp('<[a-z]+[^>]*data-(?:part|pattern)="' + id + '"[^>]*>')) || [''])[0]; return /data-scroll=["']?turn\b|\bground-brand\b/.test(tag); };
+  assert(owns('sec-close-cta-centred-heading-band-turns-colour') && owns('close-three-cells-on-colour-with-rules') && !owns('close-type'), 'the closes with their own band of colour are not read as such');
+  const project = fs.mkdtempSync(path.join(dir, 'close-gradient-'));
+  const seen = {};
+  for (let i = 0; i < 30; i++) {
+    execFileSync(process.execPath, [path.join(root, 'scripts/start.mjs'), 'plan', '--page', 'software', '--has', 'ui', '--carry', 'steps', '--sections', '7', '--seed', 'close-gradient-' + i, '--redeal', '--no-record'], { cwd: project, encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, TASTE_SKILL_RECENT: 'off' } });
+    const p = JSON.parse(fs.readFileSync(path.join(project, '.taste-skill/plan.json'), 'utf8'));
+    assert(!(p.gradient?.slot === 'close' && p.close && owns(p.close)), 'seed ' + i + ': the close ' + p.close + ' turns its own band to a colour and the gradient was dealt to the closing band');
+    if (p.close && owns(p.close)) seen[p.close] = (seen[p.close] || 0) + 1;
+  }
+  console.log('ok - a gradient band is never dealt beside a close with its own band of colour (those closes dealt with the gradient on the hero or none: ' + (Object.entries(seen).map(([k, n]) => k + ' ' + n).join(', ') || 'none in 30') + ')');
+}
