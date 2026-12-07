@@ -273,9 +273,11 @@ assert.ok(closingActionMatches('Download Pebble',[apple,google]));
 assert.ok(!closingActionMatches('Download Pebble',[apple]));
 assert.ok(closingActionMatches('Book a table',[{label:'OpenTable',href:'https://www.opentable.com/r/sample'}]));
 assert.ok(!closingActionMatches('Book a table',[{label:'Read our story',href:'https://sample.example/about'}]));
-const conflictingScene = 'fly-into-the-shape';
+// (a bold scene that shows a story kind: fly-into-the-shape, the bold one this block used before, is held as spectacle,
+// moments.mjs SCENE_SHOWS)
+const conflictingScene = 'depth-card-flythrough';
 const alternatives = scenes.filter(s => s.id !== conflictingScene).map(s => s.id);
-const material = {page:'product',tone:'product',seed:'product-32',has:'photo,logo,pictures:3',carry:'words,photos',exclude:alternatives};
+const material = {page:'product',tone:'product',seed:'product-32',has:'photo,logo,pictures:6',carry:'words,photos',exclude:alternatives};
 // (a bold scene: a lively product page takes it, a quiet one never)
 assert.equal(dealScene(scenes, {...material, temper:'lively'}).scene?.id, conflictingScene);
 assert.equal(dealScene(scenes, {...material, temper:'quiet'}).scene, null);
