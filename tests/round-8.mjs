@@ -477,6 +477,28 @@ if (want('gradient-top')) {
   ok('a show gradient behind a headline across takes the top zone (53%), in the tool and in the plan');
 }
 
+// r13 Seamline (fix-23 item E): the contrast check read the close heading while it sat under the fixed nav (the nav's
+// white under white words, 1.0:1). Text under a bar that stays on screen (a fixed nav, a riding bar) is read where it
+// is clear of it; words all under the bar wait for a stop where they are clear. A white heading whose top runs under
+// the white fixed nav (dark picture behind it; 1.0:1 before) is not told; a white heading on a white picture in the open still FAILs
+if (want('contrast-bar') && browser) {
+  const svg = (fill) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900"><rect width="1600" height="900" fill="${fill}"/><circle cx="400" cy="300" r="120" fill="${fill === '#ffffff' ? '#fafafa' : '#262626'}"/></svg>`);
+  const html = `<!doctype html><html lang="en" data-type="software"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Barline: rota software for clinics</title>
+<link rel="stylesheet" href="assets/system.css"><style>:root{--font-display:system-ui,sans-serif;--font-text:system-ui,sans-serif}
+header.nav{position:fixed;inset:0 0 auto 0;height:72px;background:#ffffff;color:#111111;z-index:20;display:flex;align-items:center;padding-inline:80px}
+.pic{position:relative;min-height:900px;color:#ffffff}.pic > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.pic .wrap{position:relative;z-index:1}main,#under,#under .wrap{margin-top:0!important;padding-top:0!important}#under h2{margin:0;padding-top:52px;font-size:40px;line-height:48px}#open{margin-top:400px}#open h2{padding-top:300px;font-size:40px}</style></head>
+<body><header class="nav"><a href="#under">Barline</a></header><main>
+<section class="pic" id="under"><img src="${svg('#161616')}" alt="A dark ward corridor at night"><div class="wrap"><h2>Rotas that fill themselves</h2></div></section>
+<section class="pic" id="open"><img src="${svg('#ffffff')}" alt="A white wall"><div class="wrap"><h2>Lost in the white</h2></div></section>
+</main></body></html>`;
+  const f = await consistency('contrast-bar', html);
+  const c = f.filter((x) => x.check === 'contrast');
+  assert.ok(!c.some((x) => /Rotas that fill/.test(x.text || '')), 'the heading under the fixed nav was read against the nav: ' + JSON.stringify(c));
+  assert.ok(c.some((x) => /Lost in the white/.test(x.text || '') && x.sev === 'FAIL'), 'a white heading on a white picture in the open is no longer told: ' + JSON.stringify(c));
+  ok('contrast reads text where no fixed bar covers it: a heading under the fixed nav is not read against the nav; white on a white picture in the open still FAILs');
+}
+
 if (browser) {
   // the kit link first, alone (a non-recursive rmdir removes a junction, never what it points at), then the scratch
   try { fs.rmdirSync(path.join(TMP, 'assets')); } catch { try { fs.unlinkSync(path.join(TMP, 'assets')); } catch { /* gone */ } }

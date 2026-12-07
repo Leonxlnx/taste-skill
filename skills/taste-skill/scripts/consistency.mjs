@@ -5856,13 +5856,34 @@ function lib(itemContext) {
     }
   }
 
+  // the bars that stay on screen (a fixed nav, a riding booking bar, a stuck header): text under one at this stop is read
+  // where it is clear of them, and an element all under one waits for a later stop (r13 Seamline: the close heading was
+  // read under the fixed nav, 1.0:1)
+  function barRects(vh) {
+    const out = [];
+    for (const e of document.body.querySelectorAll('*')) {
+      const p = CS(e).position; if (p !== 'fixed' && p !== 'sticky') continue;
+      const q = e.getBoundingClientRect();
+      if (q.width < 40 || q.height < 16 || q.height > 0.5 * vh || q.bottom <= 0 || q.top >= vh) continue;
+      if (p === 'sticky' && q.top > 1 && q.bottom < vh - 1) continue;   // a sticky part not stuck to an edge is in the flow
+      const c = CS(e); if (c.visibility === 'hidden' || parseFloat(c.opacity) < 0.05) continue;
+      out.push({ e, q });
+    }
+    return out;
+  }
   function contrastCands(view, first, out, vw, vh) {
+    const bars = barRects(vh);
+    const underBar = (el, l) => bars.some(({ e, q }) => !e.contains(el) && !el.contains(e) && l.left < q.right && l.right > q.left && l.top < q.bottom && l.bottom > q.top);
     for (const [el, r] of view) {
-      if (!ownText(el) || !first(seen.contrast, el, r)) continue;
+      if (!ownText(el)) continue;
+      const ls0 = lines(el).filter((l) => l.top >= 0 && l.bottom <= vh && l.left >= 0 && l.right <= vw && l.width >= 4 && l.height >= 6);
+      const clear = ls0.filter((l) => !underBar(el, l));
+      if (ls0.length && !clear.length) continue;   // all under a bar here: read at a stop where it is clear
+      if (!first(seen.contrast, el, r)) continue;
       const c = CS(el); const fs = parseFloat(c.fontSize) || 16; if (fs < 9) continue;
       const col = rgba(c.color); if (col.a < 0.05) continue;
       if (c.webkitTextFillColor && rgba(c.webkitTextFillColor).a < 0.05) continue; // gradient-filled type
-      const ls = lines(el).filter((l) => l.top >= 0 && l.bottom <= vh && l.left >= 0 && l.right <= vw && l.width >= 4 && l.height >= 6).slice(0, 4);
+      const ls = clear.slice(0, 4);
       if (!ls.length) continue;
       let kind = null;
       for (const L of ls) { const u = under((L.left + L.right) / 2, (L.top + L.bottom) / 2, el); if (u.kind !== 'solid') { kind = u.kind; break; } }
