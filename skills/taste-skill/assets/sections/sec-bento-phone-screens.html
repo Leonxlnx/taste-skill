@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-bento-phone-screens</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-bento-phone-screens: a phone app told by its own screens. On the page's twelve columns: the heading, one line
+   and one button on 1 to 4; on 5 to 12 a bento of three pieces of the app, straight and without device frames: a
+   tall phone screen on 5 to 7, phone-shaped (the screen's own rounded corners, no bezel: a live journey with its stops, the train's
+   place between them in the accent), and on 8 to 12 a card of the notifications the app sends over a card of the
+   link a traveller shares, one height with the screen. The train's place pulses once on entry. At 1024 the words
+   take the top row and the bento the full width; on a phone the screen leads at full width and the two cards
+   follow. Fits a consumer app whose few screens explain it better than words. */
+[data-pattern="sec-bento-phone-screens"] {
+  & .split { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); }
+  & .head { grid-column: 1 / span 4; display: flex; flex-direction: column; align-items: start; gap: var(--s-4); }
+  & h2 { max-width: 12ch; }
+  & .head p { font-size: var(--t-lead); line-height: 1.5; color: var(--muted); max-width: 30ch; }
+  & .head .btn { margin-top: var(--s-4); }
+  & .board { grid-column: 5 / span 8; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: var(--gutter); }
+  & .screen { grid-column: span 3; min-height: 620px; display: flex; flex-direction: column; border-radius: 36px; background: var(--p-inv-bg); color: var(--p-inv-ink); --muted: var(--p-inv-muted); --accent: var(--p-inv-accent); font-size: var(--t-small); line-height: 1.35; font-variant-numeric: tabular-nums; }
+  & .in { flex: 1; display: flex; flex-direction: column; gap: var(--s-4); padding: var(--s-6) var(--s-5); }
+  & .bar { display: flex; justify-content: space-between; font-weight: 500; }
+  & .trip b { display: block; font-size: 24px; line-height: 1.2; font-weight: 500; }
+  & .trip span { color: var(--muted); }
+  & .state { align-self: start; display: inline-flex; align-items: center; gap: 6px; justify-self: start; padding: 4px 10px; border-radius: 999px; background: color-mix(in oklab, var(--accent) 20%, transparent); color: var(--accent); font-weight: 500; }
+  & .stops { display: grid; gap: 0; margin-top: var(--s-2); }
+  & .stop { position: relative; display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: var(--s-3); align-items: center; padding-block: 10px; }
+  & .stop::before { content: ""; position: absolute; left: 9px; top: 0; bottom: 0; width: 2px; background: color-mix(in oklab, var(--p-inv-ink) 18%, transparent); }
+  & .stop:first-child::before { top: 50%; } & .stop:last-child::before { bottom: 50%; }
+  & .stop.past::before { background: var(--accent); }
+  & .stop i { position: relative; z-index: 1; justify-self: center; width: 10px; height: 10px; border-radius: 50%; background: var(--p-inv-bg); box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--p-inv-ink) 40%, transparent); }
+  & .stop.past i { background: var(--accent); box-shadow: none; }
+  & .stop.now i { width: 14px; height: 14px; background: var(--accent); box-shadow: 0 0 0 4px var(--p-inv-bg); }
+  & .stop span:last-child { color: var(--muted); }
+  & .stop.now b { font-weight: 500; }
+  & .eta { margin-top: auto; display: flex; justify-content: space-between; align-items: baseline; padding: var(--s-4); border-radius: 18px; background: var(--p-inv-surface); }
+  & .eta span { color: var(--muted); }
+  & .eta b { font-size: 24px; line-height: 1; font-weight: 500; }
+  & .with { display: flex; align-items: center; gap: var(--s-3); color: var(--muted); }
+  & .av { display: flex; }
+  & .av i { display: grid; place-items: center; width: 28px; height: 28px; margin-left: -6px; border-radius: 50%; background: var(--p-inv-surface); box-shadow: 0 0 0 2px var(--p-inv-bg); color: var(--p-inv-ink); font-style: normal; font-weight: 500; font-size: 11px; }
+  & .av i:first-child { margin-left: 0; }
+  & .stack { grid-column: span 5; display: grid; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gutter); min-width: 0; }
+  & .cell { min-width: 0; display: flex; flex-direction: column; padding: var(--s-6); border-radius: var(--r-lg); background: var(--surface); }
+  & h3 { font-size: 20px; line-height: 1.25; font-weight: 500; }
+  & .cell > p { margin-top: var(--s-2); color: var(--muted); }
+  & .ui { margin-top: auto; padding-top: var(--s-5); display: grid; gap: var(--s-2); font-size: var(--t-small); line-height: 1.35; }
+  & .note { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: var(--s-3); align-items: center; padding: var(--s-3); border-radius: 14px; background: var(--bg); }
+  & .note svg { width: 20px; height: 20px; justify-self: center; color: var(--accent); }
+  & .note span:last-child { color: var(--muted); }
+  & .share { display: grid; gap: var(--s-3); padding: var(--s-4); border-radius: 14px; background: var(--bg); }
+  & .share b { font-weight: 500; }
+  & .share .dim { color: var(--muted); }
+  & .pill { justify-self: start; padding: 6px 12px; border-radius: 999px; background: var(--ink); color: var(--bg); font-weight: 500; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.m-live [data-pattern="sec-bento-phone-screens"] .board.is-in .stop.now i { animation: sec-bento-phone-screens-pulse 1200ms var(--m-out-ease, ease-out) 500ms 1; }
+  @keyframes sec-bento-phone-screens-pulse { 50% { scale: 1.4; } }
+}
+@media (max-width: 1199px) {
+  [data-pattern="sec-bento-phone-screens"] .head { grid-column: 1 / -1; padding-bottom: var(--s-6); }
+  [data-pattern="sec-bento-phone-screens"] .board { grid-column: 1 / -1; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  [data-pattern="sec-bento-phone-screens"] .screen { grid-column: span 5; }
+  [data-pattern="sec-bento-phone-screens"] .stack { grid-column: span 7; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-bento-phone-screens"] .board, [data-pattern="sec-bento-phone-screens"] .stack { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: var(--s-4); }
+  [data-pattern="sec-bento-phone-screens"] :is(.screen, .stack) { grid-column: 1; }
+  [data-pattern="sec-bento-phone-screens"] .screen { min-height: 0; border-radius: 28px; }
+  [data-pattern="sec-bento-phone-screens"] .cell { padding: var(--s-5); }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-bento-phone-screens" class="brand-sw ground-base">
+<div class="wrap">
+    <div class="split">
+      <div class="head">
+        <h2 data-reveal="lines">Let them see where you are</h2>
+        <p data-reveal="up">Share a train journey live in one tap. It stops sharing when you arrive.</p>
+        <a class="btn btn--primary" href="#app" data-reveal="up">Get the app</a>
+      </div>
+      <div class="board" data-reveal="stagger">
+        <div class="screen" data-ui role="img" aria-label="The app showing the 08:04 from Leeds to York, between Garforth and Church Fenton, on time">
+          <div class="in">
+          <div class="bar"><span>9:41</span><span>Trip</span></div>
+          <div class="trip"><b>Leeds to York</b><span>08:04 to 08:31, platform 4</span></div>
+          <span class="state">On time</span>
+          <div class="stops">
+            <div class="stop past"><i></i><span>Leeds</span><span>08:04</span></div>
+            <div class="stop past"><i></i><span>Cross Gates</span><span>08:09</span></div>
+            <div class="stop past now"><i></i><b>Garforth</b><span>08:13</span></div>
+            <div class="stop"><i></i><span>Church Fenton</span><span>08:21</span></div>
+            <div class="stop"><i></i><span>York</span><span>08:31</span></div>
+          </div>
+          <div class="eta"><span>York in</span><b>18 min</b></div>
+          <div class="with"><span class="av"><i>M</i><i>JS</i></span><span>Shared with Mum and Jo</span></div>
+          </div>
+        </div>
+        <div class="stack">
+          <div class="cell">
+            <h3>They hear when it matters</h3><p>Leaving, late, and nearly there.</p>
+            <div class="ui" data-ui aria-label="Three notifications the app sends">
+              <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0m-10.47-5.674A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg><span>Sam's train left Leeds</span><span>08:04</span></div>
+              <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0m-10.47-5.674A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg><span>York in 10 minutes</span><span>08:21</span></div>
+            </div>
+          </div>
+          <div class="cell">
+            <h3>One link, no account</h3><p>It opens in any browser.</p>
+            <div class="ui" data-ui aria-label="The link a traveller shares">
+              <div class="share"><b>Sam is on the 08:04 to York</b><span class="dim">Live until the train arrives</span><span class="pill">Copy link</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
