@@ -115,7 +115,6 @@
     "drift",
     "depth",
     "heading",
-    "stagger",
     "scroll"
    ],
    "where": "assets/sections/sec-centred-header-over-ui-card-collage.html",
@@ -1647,7 +1646,6 @@
    "does": "Two places as two tall photographs side by side, each drawn open and drifting in its frame, with the area, street, hours and a directions link under it.",
    "keywords": [
     "scrub",
-    "mask",
     "parallax",
     "map",
     "compare",
@@ -7134,7 +7132,7 @@
   {
    "id": "attr:data-scroll=wipe",
    "type": "attribute",
-   "does": "The section opens over the page as a circle growing from its top edge (data-wipe=\"side\": an edge crossing from the left).",
+   "does": "The section opens over the page as a circle growing from its top edge (data-wipe=\"side\": an edge crossing from the left, data-wipe=\"up\": a straight edge rising from its foot).",
    "keywords": [
     "mask",
     "wipe",
@@ -7145,7 +7143,8 @@
     "edge",
     "data",
     "crossing",
-    "left"
+    "left",
+    "straight"
    ],
    "where": "data-scroll=\"wipe\" on a section on its own ground",
    "fits": [

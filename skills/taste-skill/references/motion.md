@@ -55,7 +55,7 @@ Load `assets/motion/motion.css` after the component styles and `motion.js` as a 
 | `data-scroll="line"` | a block of two or three `[data-line]` rows at display size | The rows slide past each other, `--travel` (14vw) over one pass of the screen. |
 | `data-scroll="gap"` | a display heading: `[data-gap]`, one picture frame, `[data-gap]` | The two halves start together over the small picture and part by `--gap` (30vw) while it grows from .4. |
 | `data-scroll="open"` | a full-width picture frame | It opens from an inset, rounded window (18% and 22% in) to the full bleed; the picture settles from 1.2. |
-| `data-scroll="wipe"` | a section on its own ground | The section opens over the page as a circle growing from its top edge (`data-wipe="side"`: an edge crossing from the left; `data-wipe="up"`: a straight edge rising from its foot). |
+| `data-scroll="wipe"` | a section on its own ground | The section opens over the page as a circle growing from its top edge (`data-wipe="side"`: an edge crossing from the left, `data-wipe="up"`: a straight edge rising from its foot). |
 | `data-scroll="sequence"` | a block holding `[data-seq-stage]` with two to six `[data-seq]` frames | The stage is pinned and each frame wipes up over the last, one screen of scroll a frame. |
 | `data-scroll="scrub"` | any block | It gets `--m-p` from 0 to 1 as it crosses the screen; write the transform in your CSS. `data-range` picks `cover` (default), `enter`, `exit` or `contain`. |
 | `data-scroll="words"` | a statement (or its `[data-words]` child) | Its words light up in reading order as it rises, from 20% to full. |
