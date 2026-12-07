@@ -484,5 +484,29 @@
    "state:crossfade"
   ],
   "summary": "A centred heading over a held stage in three parts: a thin rail of four numbers at the left edge, one photograph on an offset tinted block in the middle, and the step's title, one sentence and one fact beside it; the photograph and the words change as each step passes and the rail marks where you are."
+ },
+ {
+  "id": "sec-photo-story-fixed-photo-card-over",
+  "file": "assets/sections/sec-photo-story-fixed-photo-card-over.html",
+  "kinds": [
+   "product",
+   "place",
+   "studio"
+  ],
+  "form": "photo-story",
+  "needs": {
+   "photos": "1 strong wide photograph, dark or calm at the upper left",
+   "card": "a title of 3-5 words, two lines and one button",
+   "demoPhotos": [
+    "assets/photos/img/m130857602-1800.webp"
+   ]
+  },
+  "motion": [
+   "hover:press",
+   "reveal:lines",
+   "reveal:up",
+   "scroll:sticky"
+  ],
+  "summary": "One full-bleed photograph holds still for about a screen and a half while the words pass over it: first a very large two-line headline in white at the upper left, then a light card in columns 8 to 12 with a title, two lines and one button; then the photograph leaves with the section."
  }
 ]
