@@ -56,5 +56,34 @@
    "hover:dim"
   ],
   "summary": "A centred heading over rows of three pieces where every photograph is one height and as wide as its own ratio: the first piece on the left line, the second on the centre axis, the third on the right line, open paper between; on a phone the rows are justified, two or three pieces sharing one height across the width."
+ },
+ {
+  "id": "sec-gallery-sticky-half-cards-verb-phrase",
+  "file": "assets/sections/sec-gallery-sticky-half-cards-verb-phrase.html",
+  "kinds": [
+   "service",
+   "studio"
+  ],
+  "form": "gallery",
+  "needs": {
+   "photos": "3-5, one per case, landscape",
+   "cases": "3-5, a client and year, a phrase of 4-8 words that finishes the heading, one result line each",
+   "heading": "an unfinished sentence of 3-5 words ending in an ellipsis",
+   "lead": "8-12 words",
+   "link": 1,
+   "demoPhotos": [
+    "assets/photos/img/m62118092-1200.webp",
+    "assets/photos/img/m62282733-1200.webp",
+    "assets/photos/img/m53345212-1200.webp",
+    "assets/photos/img/m62282673-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "scroll:stack",
+   "hover:line"
+  ],
+  "summary": "Cases as full-width cards that stick and stack, each a photograph in the left half and, on the right, the client, a large phrase that finishes the heading's unfinished sentence, and one result line."
  }
 ]
