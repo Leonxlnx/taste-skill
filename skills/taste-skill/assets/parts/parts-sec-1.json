@@ -142,6 +142,28 @@
     "hover:underline"
    ],
    "summary": "No bar and no ground: the name fixed in the top left corner, the words Menu and Contact fixed in the top right, both taking the ink of the section under them, light over a photograph or a dark ground and dark over a light one. Menu opens a full dark overlay with the destinations at display size."
+  },
+  {
+   "id": "nav-dock-bottom",
+   "part": "nav",
+   "file": "assets/parts/nav-dock-bottom.html",
+   "kinds": [
+    "product",
+    "place",
+    "service"
+   ],
+   "needs": {
+    "links": "3 to 4",
+    "action": 1,
+    "sections": "an id per link, so the dock can mark where the page is"
+   },
+   "motion": [
+    "enter:rise",
+    "scroll:current-link",
+    "hover:fill",
+    "menu:sheet-from-below"
+   ],
+   "summary": "No bar at the top, only the name in the left corner and one quiet word in the right, both scrolling away with the page: the navigation is a dark pill docked at the bottom centre of the screen, with the round initial, three or four links, and the one action; the link of the section on view carries a short line. On a phone the dock spans the width and its menu opens upward as a rounded sheet."
   }
  ]
 }
