@@ -41,5 +41,30 @@
       "state:open"
     ],
     "summary": "The menus of one kitchen as folded paper cards lying on a full-bleed photograph of the room: each closed card is one line with the menu's name and its hours, the open one shows the courses centred inside a double thin frame like a printed card, the price last; one card open at a time."
+  },
+  {
+    "id": "sec-menu-offer-heading-left-table-right-photo-between",
+    "file": "assets/sections/sec-menu-offer-heading-left-table-right-photo-between.html",
+    "kinds": [
+      "service",
+      "place"
+    ],
+    "form": "menu-offer",
+    "needs": {
+      "photos": 1,
+      "list": "2 or 3 groups of 4 services each, with one small line and a price",
+      "headline": true,
+      "demoPhotos": [
+        "assets/photos/img/m116671235-1200.webp"
+      ]
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:up",
+      "reveal:clip",
+      "state:swap",
+      "hover:colour"
+    ],
+    "summary": "A price table that leaves the left to the heading: a two-line heading in the large display size at the top left, one upright photograph at the lower middle, and at the right a short paragraph, three words that choose the group and that group's four rows of service and price; the button stands alone at the lower left."
   }
 ]

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-menu-offer-heading-left-table-right-photo-between</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-menu-offer-heading-left-table-right-photo-between: a price table that leaves the left half to the heading. Row one: the
+   two-line heading in the large display size on columns 1 to 6, one short paragraph on columns 9 to 12. Row two, on
+   columns 9 to 12: three words to choose the group (radio buttons; the chosen word is underlined), that group's four
+   rows of service and price as a real table, set apart by space. One upright photograph stands at the lower middle, on columns 5 to 8, its
+   foot on the table's foot, and the button at the lower left on the same foot line, so the section reads as a diagonal:
+   heading, picture, prices. At 390: heading, text, the photograph as a wide crop, the words, the table. */
+[data-pattern="sec-menu-offer-heading-left-table-right-photo-between"] {
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-8) var(--gutter); }
+  & h2 { grid-column: 1 / span 6; font-size: var(--t-h1); line-height: 1.04; max-width: 9em; text-wrap: balance; }
+  & .lead { grid-column: 9 / -1; color: var(--muted); font-size: var(--t-lead); max-width: 40ch; padding-top: .5em; }
+  & .pic { grid-column: 5 / span 4; grid-row: 2; align-self: end; margin: 0; aspect-ratio: 3 / 4; border-radius: var(--r-sm); overflow: hidden; }
+  & .pic img { width: 100%; height: 100%; object-fit: cover; }
+  & .side { grid-column: 9 / -1; grid-row: 2; align-self: end; display: grid; gap: var(--s-6); align-content: start; }
+  & .words { display: flex; gap: var(--s-6); border: 0; margin: 0; padding: 0; min-width: 0; }
+  & .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  & .word { position: relative; display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; font-weight: 500; color: var(--muted); transition: color var(--m-state) var(--m-ease); }
+  & .word::after { content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 2px; background: currentColor; scale: 0 1; transform-origin: left; transition: scale 260ms var(--m-out-ease, ease-out); }
+  & .word:hover { color: var(--ink); }
+  & .word:has(:checked) { color: var(--ink); }
+  & .word:has(:checked)::after { scale: 1 1; }
+  & .word input { appearance: none; -webkit-appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border: 0; background: transparent; cursor: pointer; }
+  & .word input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  & .tbl { display: none; width: 100%; border-collapse: collapse; }
+  &:has(#htp-1:checked) .tbl:nth-of-type(1), &:has(#htp-2:checked) .tbl:nth-of-type(2), &:has(#htp-3:checked) .tbl:nth-of-type(3) { display: table; animation: htp-in 240ms var(--m-ease) both; }
+  & .tbl :is(th, td) { padding: 0 0 var(--s-5); border: 0; text-align: start; vertical-align: baseline; font-size: var(--t-lead); }
+  & .tbl tr:last-child :is(th, td) { padding-bottom: 0; }
+  & .tbl th { font-weight: 500; }
+  & .tbl th small { display: block; margin-top: 2px; color: var(--muted); font-size: var(--t-small); font-weight: 400; }
+  & .tbl td { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  & .act { grid-column: 1 / span 4; grid-row: 2; align-self: end; }
+}
+@keyframes htp-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { [data-pattern="sec-menu-offer-heading-left-table-right-photo-between"] .tbl { animation: none !important; } }
+@media (max-width: 1023px) {
+  [data-pattern="sec-menu-offer-heading-left-table-right-photo-between"] {
+    & .cols { gap: var(--s-7, 40px) var(--gutter); }
+    & h2 { grid-column: 1 / -1; }
+    & .lead { grid-column: 1 / span 8; padding-top: 0; }
+    & .pic { grid-column: 1 / span 5; grid-row: 3; align-self: start; }
+    & .side { grid-column: 7 / -1; grid-row: 3; align-self: start; }
+    & .act { grid-column: 7 / -1; grid-row: 4; }
+  }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-menu-offer-heading-left-table-right-photo-between"] {
+    & .lead { grid-column: 1 / -1; }
+    & .pic { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 4 / 3; }
+    & :is(.side, .act) { grid-column: 1 / -1; grid-row: auto; }
+    & .act .btn { width: 100%; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-menu-offer-heading-left-table-right-photo-between" class="brand-studio ground-inverse">
+  <div class="wrap"><div class="cols">
+    <h2 data-reveal="lines">A good cut, plainly priced</h2>
+    <p class="lead" data-reveal="up">Every visit starts with five minutes of talk in the chair. The price on the list is the price you pay.</p>
+    <figure class="pic" data-reveal="clip"><img src="../photos/img/m116671235-1200.webp" alt="Scissors trimming a beard while a dryer works on the hair" loading="lazy"></figure>
+    <div class="side">
+      <fieldset class="words" data-reveal="up">
+        <legend class="vh">Kind of service</legend>
+        <label class="word"><input type="radio" name="htp" id="htp-1" checked>Hair</label>
+        <label class="word"><input type="radio" name="htp" id="htp-2">Beard</label>
+        <label class="word"><input type="radio" name="htp" id="htp-3">Colour</label>
+      </fieldset>
+      <div class="tables" data-reveal="up">
+        <table class="tbl"><tbody>
+          <tr><th scope="row">Cut<small>wash, cut and finish, 45 minutes</small></th><td>€42</td></tr>
+          <tr><th scope="row">Clipper cut<small>one or two lengths, 25 minutes</small></th><td>€30</td></tr>
+          <tr><th scope="row">Long hair<small>below the shoulder, 60 minutes</small></th><td>€55</td></tr>
+          <tr><th scope="row">Children<small>under twelve</small></th><td>€24</td></tr>
+        </tbody></table>
+        <table class="tbl"><tbody>
+          <tr><th scope="row">Beard trim<small>shape and line, 20 minutes</small></th><td>€22</td></tr>
+          <tr><th scope="row">Hot towel shave<small>open razor, 35 minutes</small></th><td>€38</td></tr>
+          <tr><th scope="row">Cut and beard<small>both, in one hour</small></th><td>€58</td></tr>
+          <tr><th scope="row">Neck tidy<small>between cuts, no booking</small></th><td>€8</td></tr>
+        </tbody></table>
+        <table class="tbl"><tbody>
+          <tr><th scope="row">Grey blending<small>soft, washes out over six weeks</small></th><td>€35</td></tr>
+          <tr><th scope="row">Full colour<small>one shade, with a cut €95</small></th><td>€65</td></tr>
+          <tr><th scope="row">Bleach and tone<small>short hair, about two hours</small></th><td>€110</td></tr>
+          <tr><th scope="row">Beard colour<small>matched to the hair</small></th><td>€25</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+    <p class="act" data-reveal="up"><a class="btn btn--primary" href="#chair">Book a chair</a></p>
+  </div></div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
