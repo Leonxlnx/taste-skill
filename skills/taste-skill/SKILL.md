@@ -71,7 +71,8 @@ These ten win over everything else in this skill.
    illustrated brand): drawings in one style (`data-drawn`), never beside a photograph. Without the
    client's photographs: the product's UI, type-led sections, or a stand-in photograph of the right
    subject (a landscape, a material, hands at work); never a drawn object as a stand-in, another
-   maker's product, repeated pictures or icon tiles.
+   maker's product, repeated pictures or icon tiles. The hero and the close take a photograph rated 8 or more,
+   never a soft one; no subject more than twice a page; one colour grade (`photos.md`, Pick and fetch).
 7. **Logos in their own colours, every other icon in one.** A known product's real logo keeps its
    colours (integrations, platforms: `icons.mjs`, never a drawn look-alike; `data-logo` on it). Feature,
    list and product-view icons are one colour, from one set, at one stroke width; never a tile per
