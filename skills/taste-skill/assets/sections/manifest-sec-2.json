@@ -219,5 +219,27 @@
    "hover:line"
   ],
   "summary": "No invented questions: the heading on the left, and on the right, set to its last line, one sentence on where the answers are and who reads the rest, then one link. As short as its heading; for a product whose help lives in a help centre or with a person."
+ },
+ {
+  "id": "sec-contact-phone-number-as-content",
+  "file": "assets/sections/sec-contact-phone-number-as-content.html",
+  "kinds": [
+   "service",
+   "place"
+  ],
+  "form": "contact",
+  "needs": {
+   "headline": true,
+   "phone": "a number the brief gives, and who answers",
+   "hours": "the week's hours, with a time zone",
+   "contact": "one address to write to instead"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "state:open-now",
+   "hover:line"
+  ],
+  "summary": "For a service where one call settles most things: no form, the phone number itself set in the display face a step larger than the heading as one tel: link, a live line that says whether the lines are open now, who answers, and beside it, level with the heading, the week's hours and a link to write instead."
  }
 ]
