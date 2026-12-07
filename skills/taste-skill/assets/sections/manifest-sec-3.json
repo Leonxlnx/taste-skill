@@ -557,5 +557,26 @@
    "scroll:sticky"
   ],
   "summary": "The whole section on the brand ground: the heading, one line and one button in the left columns, staying in view on a desktop, and three steps on the right, each a numeral at about 96px beside its title, one sentence and one fact, with space between them and nothing else."
+ },
+ {
+  "id": "sec-product-tour-numbered-stops-on-window",
+  "file": "assets/sections/sec-product-tour-numbered-stops-on-window.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "product-tour",
+  "needs": {
+   "ui": "one app window with three parts worth pointing at",
+   "list": "3 stops, a title of 4-5 words and one sentence each"
+  },
+  "motion": [
+   "hover:index",
+   "reveal:lines",
+   "reveal:stagger",
+   "reveal:up"
+  ],
+  "summary": "A tour of one screen by three numbered stops: the heading and an ordered list of three stops in the left columns, one app window on the right carrying the same three numbered discs on the parts they describe; pointing at a stop lights its disc on the window."
  }
 ]
