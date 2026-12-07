@@ -24,10 +24,10 @@
   & h3 { font-size: var(--t-h3); align-self: center; min-height: 32px; display: flex; align-items: center; }
   & li p { grid-column: 2; color: var(--muted); max-width: 34ch; }
   & figure { grid-column: 7 / -1; grid-row: 2; position: relative; margin: var(--head-gap) 0 0; }
-  & .n::before { content: attr(data-n); }
+  & .pt-n::before { content: attr(data-n); }
   & img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--r-lg); }
-  & .n { position: absolute; left: var(--x); top: var(--y); translate: -50% -50%; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: var(--bg); box-shadow: 0 0 0 3px color-mix(in oklab, var(--bg) 70%, transparent); font-size: var(--t-small); font-weight: 600; font-variant-numeric: tabular-nums; transition: background-color var(--m-in, .2s) var(--ease-out, ease-out), color var(--m-in, .2s) var(--ease-out, ease-out), scale var(--m-in, .2s) var(--ease-out, ease-out); }
-  &:has(li:nth-child(1):hover) .n:nth-of-type(1), &:has(li:nth-child(2):hover) .n:nth-of-type(2), &:has(li:nth-child(3):hover) .n:nth-of-type(3), &:has(li:nth-child(4):hover) .n:nth-of-type(4) { background: var(--accent); color: var(--accent-ink); scale: 1.15; }
+  & .pt-n { position: absolute; left: var(--x); top: var(--y); translate: -50% -50%; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: var(--bg); box-shadow: 0 0 0 3px color-mix(in oklab, var(--bg) 70%, transparent); font-size: var(--t-small); font-weight: 600; font-variant-numeric: tabular-nums; transition: background-color var(--m-in, .2s) var(--ease-out, ease-out), color var(--m-in, .2s) var(--ease-out, ease-out), scale var(--m-in, .2s) var(--ease-out, ease-out); }
+  &:has(li:nth-child(1):hover) .pt-n:nth-of-type(1), &:has(li:nth-child(2):hover) .pt-n:nth-of-type(2), &:has(li:nth-child(3):hover) .pt-n:nth-of-type(3), &:has(li:nth-child(4):hover) .pt-n:nth-of-type(4) { background: var(--accent); color: var(--accent-ink); scale: 1.15; }
 }
 @media (max-width: 1023px) {
   [data-pattern="sec-security-numbered-points-on-photo"] .wrap.grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
@@ -39,7 +39,7 @@
   [data-pattern="sec-security-numbered-points-on-photo"] ol { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-5); }
 }
 @media (max-width: 639px) {
-  [data-pattern="sec-security-numbered-points-on-photo"] .n, [data-pattern="sec-security-numbered-points-on-photo"] li::before { width: 28px; height: 28px; }
+  [data-pattern="sec-security-numbered-points-on-photo"] .pt-n, [data-pattern="sec-security-numbered-points-on-photo"] li::before { width: 28px; height: 28px; }
   [data-pattern="sec-security-numbered-points-on-photo"] li { grid-template-columns: 28px minmax(0, 1fr); }
   [data-pattern="sec-security-numbered-points-on-photo"] h3 { min-height: 28px; }
   [data-pattern="sec-security-numbered-points-on-photo"] ol { gap: var(--s-5); }
@@ -59,10 +59,10 @@
     </ol>
     <figure data-reveal="up">
       <img src="../photos/img/m62051209-1200.webp" alt="A dental chair, lamp and instrument unit in a bright white treatment room" width="1200" height="800" loading="lazy">
-      <span class="n" style="--x:35%;--y:12%" data-n="1" aria-hidden="true"></span>
-      <span class="n" style="--x:73%;--y:39%" data-n="2" aria-hidden="true"></span>
-      <span class="n" style="--x:36%;--y:74%" data-n="3" aria-hidden="true"></span>
-      <span class="n" style="--x:72%;--y:70%" data-n="4" aria-hidden="true"></span>
+      <span class="pt-n" style="--x:35%;--y:12%" data-n="1" aria-hidden="true"></span>
+      <span class="pt-n" style="--x:73%;--y:39%" data-n="2" aria-hidden="true"></span>
+      <span class="pt-n" style="--x:36%;--y:74%" data-n="3" aria-hidden="true"></span>
+      <span class="pt-n" style="--x:72%;--y:70%" data-n="4" aria-hidden="true"></span>
     </figure>
   </div>
 </section>
