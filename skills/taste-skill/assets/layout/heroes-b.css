@@ -7,7 +7,7 @@
 */
 :root {
   --hb-h1-statement: calc(var(--ly-scale) * clamp(44px, 6.476vw + 18.74px, 112px));   /* 112 / 44: centred-statement */
-  --hb-h1-halves: calc(var(--ly-scale) * 96px);                                         /* 96, capped by its half: split-halves */
+  --hb-h1-halves: calc(var(--ly-scale) * 84px);                                         /* 84, capped by its column: split-halves */
   --hb-h1-object: calc(var(--ly-scale) * clamp(40px, 3.048vw + 28.11px, 72px));        /* 72 / 40: object-then-words */
   --hb-h1-prompt: calc(var(--ly-scale) * clamp(38px, 2.857vw + 26.86px, 68px));        /* 68 / 38: prompt-centre */
   --hb-h1-stage: calc(var(--ly-scale) * clamp(36px, 2.286vw + 27.09px, 60px));         /* 60 / 36: object-stage */
@@ -62,37 +62,44 @@ main > .hero--centred-statement { height: clamp(calc(var(--vh100, 100svh) * .72 
 }
 
 /* ------------------------------------------------------------ split-halves
-   Two halves edge to edge under the bar, no container and no gutter: the photograph x 0-720 and a flat field of the
-   brand colour x 720-1440 holding the words centred in it (h1 96px on two lines, a line, a joined pair of outlined
-   buttons). The h1 is capped by its half (17cqi of the text column) so it keeps two lines at 1024. Below 1024 the
-   halves stack: the photograph first at 46% of the screen, then the field at its own colour. */
-main > .hero--split-halves { height: var(--vh100, 100svh); min-height: 600px; padding: var(--nav) 0 0; }
-.hb-halves { display: grid; grid-template-columns: 1fr 1fr; height: 100%; }
-.hb-halves__pic { position: relative; overflow: hidden; min-height: 0; background: var(--surface); }
-.hb-halves__pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--ly-pos, 50% 50%); }
-.hb-halves__field { --bg: var(--accent); --ink: var(--accent-ink); --muted: color-mix(in oklab, var(--accent-ink) 88%, var(--accent)); display: flex; align-items: center; justify-content: center;
-  padding: var(--s-8) var(--s-8); background: var(--accent); color: var(--ink); }
-.hb-halves__in { width: 100%; max-width: 600px; container-type: inline-size; display: flex; flex-direction: column; align-items: center; text-align: center; }
-:root .hero.hero--split-halves h1 { font-size: min(var(--hb-h1-halves), 17cqi); line-height: .98; width: auto; max-width: none; color: inherit; letter-spacing: -0.025em; }
-.hero--split-halves .hero__lead { color: var(--muted); max-width: 38ch; margin-top: var(--s-6); }
-.hb-pair { display: inline-flex; margin-top: var(--s-7); }
-.hb-pair > a { display: inline-flex; align-items: center; height: var(--btn-h); padding: 0 22px; border: 1px solid color-mix(in oklab, currentColor 60%, transparent);
-  font-size: 15px; font-weight: 500; transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease); }
-.hb-pair > a:first-child { border-radius: var(--r-btn) 0 0 var(--r-btn); background: var(--accent-ink); color: var(--accent); border-color: var(--accent-ink); }
-.hb-pair > a + a { margin-left: -1px; border-radius: 0 var(--r-btn) var(--r-btn) 0; }
-.hb-pair > a:first-child:hover { background: color-mix(in oklab, var(--accent-ink) 88%, var(--accent)); }
-.hb-pair > a + a:hover { background: color-mix(in oklab, currentColor 12%, transparent); }
-@media (max-width: 1023px) {
-  main > .hero--split-halves { height: auto; min-height: var(--vh100, 100svh); display: flex; flex-direction: column; }
-  .hb-halves { flex: 1 1 auto; grid-template-columns: 1fr; grid-template-rows: minmax(260px, 50fr) minmax(0, 50fr); }
-  .hb-halves__field { padding: var(--s-8) var(--gut); }
+   Two halves edge to edge under the bar, no gutter: the photograph x 0-720 and a flat field of the brand colour
+   x 720-1440 holding the words, left on column 8 (x 841) and centred in the height: h1 84px on two lines, a line,
+   two buttons, and the address and hours at the foot of the words. Built on the kit's colour-half composition so
+   the gate reads it: section.colour-half.ground-brand > .edge-photo (the left half) and .wrap > .hero-text.edge-copy
+   (columns 8-12). The field is the brand colour deepened to oklch lightness .45 at most so the white words keep 7:1
+   whatever accent is dealt; the buttons on it are white and outlined white. The h1 is capped at 16.5cqi of its
+   column so it keeps two lines at 1024. Below 1024 the halves stack: the photograph first (40% of a tablet's
+   screen, 32% of a phone's), then the field, the hero as tall as that. */
+main > .hero--split-halves { height: var(--vh100, 100svh); min-height: 600px; padding: var(--nav) 0 0;
+  --bg: oklch(from var(--p-accent) min(l, .45) c h); --ink: #ffffff; --accent: #ffffff; --action: #ffffff; --action-ink: oklch(from var(--p-accent) min(l, .45) c h); }
+main > .hero--split-halves > .edge-photo { top: var(--nav); height: auto; bottom: 0; overflow: hidden; }
+.hb-halves__pic img { width: 100%; height: 100%; object-fit: cover; object-position: var(--ly-pos, 50% 50%); }
+main > .hero--split-halves > .wrap { height: 100%; }
+.hero--split-halves .hb-halves__in { container-type: inline-size; height: 100%; min-height: 0; padding-block: var(--s-7); justify-content: center; gap: 0; }
+:root .hero.hero--split-halves h1 { font-size: min(var(--hb-h1-halves), 16.5cqi); line-height: .98; width: auto; max-width: 9em; color: inherit; letter-spacing: -0.025em; text-wrap: balance; }
+.hero--split-halves .hero__lead { max-width: 30ch; margin-top: var(--s-6); }
+.hero--split-halves .btn-row { margin-top: var(--s-7); }
+.hb-halves__hours { margin-top: var(--s-8) !important; font-size: var(--t-small); line-height: 1.6; color: var(--ink); }
+/* the buttons on the field: white and outlined white (system.css gives a brand ground the inverse action, which may
+   be the accent itself and vanish on its own colour) */
+:root .hero.hero--split-halves .btn.btn--primary { background: #ffffff; color: oklch(from var(--p-accent) min(l, .45) c h); border-color: transparent; }
+:root .hero.hero--split-halves .btn.btn--primary:hover { background: color-mix(in oklab, #ffffff 88%, var(--p-accent)); }
+:root .hero.hero--split-halves .btn.btn--secondary { background: transparent; color: #ffffff; border: 1px solid rgb(255 255 255 / .72); }
+:root .hero.hero--split-halves .btn.btn--secondary:hover { background: rgb(255 255 255 / .12); }
+@media (max-width: 1023px) {   /* a portrait tablet and a phone: the photograph on top, the field under it */
+  main > .hero--split-halves { height: auto; min-height: var(--vh100, 100svh); max-height: none; display: flex; flex-direction: column; }
+  main > .hero--split-halves > .edge-photo { position: relative; inset: auto; top: auto; flex: none; width: 100%; height: 40svh; aspect-ratio: auto; }
+  main > .hero--split-halves > .wrap { flex: 1 1 auto; height: auto; display: flex; }
+  .hero--split-halves .hb-halves__in { width: 100%; margin: 0; padding-block: var(--s-8); }
+  :root .hero.hero--split-halves h1 { font-size: min(var(--hb-h1-halves), 13cqi); }
 }
 @media (max-width: 639px) {
-  .hb-halves { grid-template-rows: minmax(220px, 42fr) auto; }
-  .hb-halves__field { padding: var(--s-7) var(--gut) var(--s-8); }
+  main > .hero--split-halves > .edge-photo { height: 32svh; }
+  .hero--split-halves .hb-halves__in { padding-block: var(--s-6); }
+  :root .hero.hero--split-halves h1 { font-size: min(var(--hb-h1-halves), 16.5cqi); }
   .hero--split-halves .hero__lead { margin-top: var(--s-4); }
-  .hb-pair { margin-top: var(--s-6); }
-  .hb-pair > a { padding: 0 16px; }
+  .hero--split-halves .btn-row { margin-top: var(--s-5); }
+  .hb-halves__hours { margin-top: var(--s-5) !important; }
 }
 
 /* ------------------------------------------------------------ object-then-words

@@ -83,9 +83,9 @@
   {
    "id": "split-halves",
    "name": "Two full halves, edge to edge",
-   "from": "Shops, bakeries, roasters, studios and events that cut the first screen into two halves: one photograph, one flat field of the brand colour with the words centred in it; no container, no gutter",
+   "from": "Shops, bakeries, roasters, studios and events that cut the first screen into two halves: one photograph, one flat field of the brand colour holding the words; no gutter",
    "demo": "hero-split-halves.html",
-   "job": "The screen under the bar is two halves that each run to their own edge: the client's photograph (it must work square or 4:5) and a flat field of the brand colour with the h1 at 96px on two lines, one line and a joined pair of buttons centred in it. The cut is a hard line on the centre.",
+   "job": "The screen under the bar is two halves that each run to their own edge: the client's photograph (it must work square or 4:5) and a flat field of the brand colour (deepened so white words keep 7:1) with the h1 at 84px on two lines, one line, two buttons (white, and outlined white) and the address and hours, left on column 8 and centred in the height. The cut is a hard line on the centre. Built on the kit's colour-half composition so the gate reads the halves.",
    "types": {
     "place": 2,
     "product": 2,
@@ -100,34 +100,35 @@
    "h1": {
     "token": "--hb-h1-halves",
     "size": [
-     96,
-     58
+     84,
+     56
     ],
     "leading": 0.98,
     "lines": [
      2,
-     3
+     2
     ],
     "maxChars": 22
    },
    "grid": {
-    "photo": "x 0-720 from under the bar to the fold, object-fit cover (set --ly-pos so the subject survives the square)",
-    "field": "x 720-1440, the brand colour (--accent) as its ground with --bg, --ink and --muted set on it; words centred, 64px padding, column at most 600px",
-    "h1": "min(96px, 17cqi of the text column): 96 at 1440, 65 at 1024, still two lines",
-    "actions": "a joined pair: the first filled in the field's ink, the second outlined; or one underlined link",
-    "below": "under 1024 the halves stack: the photograph first (50% of the screen on a tablet, 42% on a phone), then the field at its own colour; the nav keeps the name on the centre line from 1024 up (nav--split)"
+    "markup": "section.hero.hero--split-halves.colour-half.ground-brand > .edge-photo (the photograph) + .wrap > .hero-text.edge-copy (the words): the kit's colour-half, which the gate's edge-picture and edge-words rules read",
+    "photo": "x 0-720 from under the bar to the fold (.edge-photo, top: the nav), object-fit cover (set --ly-pos so the subject survives the square)",
+    "field": "the section's ground: oklch(from the accent, lightness .45 at most) with white ink, so any dealt accent holds 7:1; the words on columns 8-12 (x 841), centred in the height",
+    "h1": "min(84px, 16.5cqi of the words' column): 84 at 1440, 57 at 1024, two lines",
+    "actions": "two kit buttons: the primary white with the field's colour as its words, the secondary outlined white (overriding system.css's brand-ground pair, whose inverse action may be the accent itself); then the address and hours in 14px",
+    "below": "under 1024 the halves stack: the photograph first (40% of a tablet's screen, 32% of a phone's), then the field, the hero as tall as that"
    },
    "at1440": {
-    "hero": "900px tall: the photograph 720 × 828 at x 0, y 72; the field 720 × 828 at x 720, y 72.",
-    "h1": "96px on 2 lines. Box 592 × 188px at x 784, y 300.",
-    "lead": "20px on 2 lines. Box 487 × 60px at x 836, y 520.",
-    "actions": "a joined pair 310 × 44px centred under the lead, 48px down."
+    "hero": "900px tall: the photograph 720 x 828 at x 0, y 72; the field the right half.",
+    "h1": "84px on 2 lines. Box 519 x 165px at x 841, y 242.",
+    "lead": "20px on 3 lines, 385 wide.",
+    "actions": "two 44px buttons 48px under the lead; the address and hours 64px under them."
    },
    "at390": {
-    "hero": "844px tall: the photograph 390 × 390 under the bar, the field below it.",
-    "h1": "58px on 2 lines. Box 342 × 114px at x 24, y 493.",
-    "lead": "18px on 3 lines. Box 342 × 81px at x 24, y 623.",
-    "actions": "the joined pair centred, 32px under the lead."
+    "hero": "844px tall: the photograph 390 x 270 under the bar, the field below it.",
+    "h1": "56px on 2 lines at y 412.",
+    "lead": "18px on 3 lines.",
+    "actions": "two full-width buttons, then the address and hours."
    },
    "moment": "the dealt entrance only (fade suits it: the field's words and the photograph come up together); a film or a slideshow may take the photograph's half on a product page; a place rests",
    "moments": [],
@@ -138,13 +139,14 @@
     "both halves pictures with words on one: that is the diptych",
     "a cut that is not on the centre (or a clean 40/60)",
     "a photograph whose subject is lost in a square crop",
-    "the field in a pale colour the words cannot stand on: the brand colour, or the page's ink as the field"
+    "the field in a pale colour the words cannot stand on: the template deepens the accent to lightness .45",
+    "the photograph and the words in a grid of their own outside the .wrap: the gate then reads neither the halves nor the words' line"
    ],
    "scales": [
     "large"
    ],
    "aligns": [
-    "centre"
+    "left"
    ]
   },
   {

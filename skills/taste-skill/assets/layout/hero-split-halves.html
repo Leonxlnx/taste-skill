@@ -40,32 +40,31 @@
     </nav>
     <div class="nav__actions">
       <a class="nav__link" href="#visit">Henderson St, Leith</a>
-      <a class="btn btn--primary" href="#bake">Order</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
 </header>
 
 <main id="top">
-  <section class="hero hero--split-halves" data-enter="fade" aria-labelledby="hero-h">
-    <div class="hb-halves">
-      <div class="hb-halves__pic" data-enter-media>
-        <picture><source media="(max-width: 639px)" srcset="img/photo-m61663184-780x975.webp 780w" sizes="100vw"><img src="img/photo-m61663184-1800.webp" srcset="img/photo-m61663184-1200.webp 1200w, img/photo-m61663184-1800.webp 1800w" sizes="(max-width: 1023px) 100vw, 50vw" width="1800" height="1200" alt="Rows of pains au chocolat on the bakery's trays, just out of the oven" style="--ly-pos: 38% 60%" fetchpriority="high" decoding="async" data-source="library-057" data-subject="food"></picture>
-      </div>
-      <div class="hb-halves__field">
-        <div class="hb-halves__in hero__text" data-enter-copy>
-          <h1 id="hero-h">Baked before you wake</h1>
-          <p class="hero__lead">Croissants and country loaves from our oven in Leith. Order by 8 pm, collect from 7 am.</p>
-          <div class="hb-pair"><a href="#bake">Order for tomorrow</a><a href="#bake">Today's bake</a></div>
-        </div>
-      </div>
+  <section class="hero hero--split-halves colour-half ground-brand" data-enter="fade" aria-labelledby="hero-h">
+    <div class="edge-photo hb-halves__pic" data-enter-media>
+      <picture><source media="(max-width: 767px)" srcset="img/photo-m61663184-780x975.webp 780w" sizes="100vw"><img src="img/photo-m61663184-1800.webp" srcset="img/photo-m61663184-1200.webp 1200w, img/photo-m61663184-1800.webp 1800w" sizes="(max-width: 1023px) 100vw, 87vw" width="1800" height="1200" alt="Rows of pains au chocolat on the bakery's trays, just out of the oven" style="--ly-pos: 38% 60%" fetchpriority="high" decoding="async" data-source="library-057" data-subject="food"></picture>
     </div>
+    <div class="wrap"><div class="hero-text edge-copy hb-halves__in hero__text" data-enter-copy>
+      <h1 id="hero-h">Baked before you wake</h1>
+      <p class="hero__lead">Croissants and country loaves from our oven in Leith. Order by 8 pm, collect from 7 am.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="#bake">Order for tomorrow</a>
+        <a class="btn btn--secondary" href="#bake">Today's bake</a>
+      </div>
+      <p class="hb-halves__hours">Henderson Street, Leith<br>Tuesday to Sunday, 7 am to 3 pm</p>
+    </div></div>
   </section>
 
   <section class="section" id="bake" aria-labelledby="bake-h">
     <div class="wrap grid bake">
       <div class="span-5">
-        <div class="section-head"><h2 id="bake-h">Today's bake. <span class="muted">Out of the oven at six, on the counter by seven.</span></h2></div>
+        <div class="section-head"><h2 id="bake-h">Today's bake</h2></div>
         <ul class="rows">
           <li><span class="rows__name">Butter croissant<small>Three days from dough to oven</small></span><span class="rows__value">£2.60</span></li>
           <li><span class="rows__name">Pain au chocolat<small>Two bars of dark chocolate</small></span><span class="rows__value">£2.90</span></li>
@@ -83,8 +82,8 @@
   <div class="closing__links">
     <div class="grid">
       <div class="span-6 stack-5"><a class="nav__logo" href="#top">Ottoline</a></div>
-      <div class="span-3 start-7 footer__col"><h4>Visit</h4><ul><li>41 Henderson Street, Leith</li><li>Tue to Sun, 7:00 to 15:00</li></ul></div>
-      <div class="span-3 footer__col"><h4>Order</h4><ul><li><a href="#bake">For tomorrow</a></li><li><a href="#bake">Cakes, three days ahead</a></li></ul></div>
+      <div class="span-3 start-7 footer__col"><h3>Visit</h3><ul><li>Henderson Street, Leith</li><li>Tue to Sun, 7:00 to 15:00</li></ul></div>
+      <div class="span-3 footer__col"><h3>Order</h3><ul><li><a href="#bake">For tomorrow</a></li><li><a href="#bake">Cakes, three days ahead</a></li></ul></div>
     </div>
     <div class="footer__legal"><span>&copy; 2026 Ottoline Bakery</span><details class="credits"><summary>Photographs: Mink Mingle and others, via Wikimedia Commons (CC0)</summary><p>Pains au chocolat by Mink Mingle; croissants on a tray by Olia Gozha; both CC0, via Wikimedia Commons.</p></details></div>
   </div>
