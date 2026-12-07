@@ -57,7 +57,7 @@ h1{font:400 clamp(40px,5.8vw,84px)/1.02 Georgia,serif;margin:0;max-width:${o.h1w
 .pic{display:block;width:100%;height:380px;object-fit:cover;border-radius:12px}.split{display:grid;grid-template-columns:1fr 1fr;gap:${o.edge ?? 64}px;align-items:start}
 .pin{height:260vh;padding:0 !important}.stage{position:sticky;top:0;height:100vh;display:grid;place-items:center;overflow:hidden}.stage .wrap{width:100%}
 .steps{position:relative;height:200px;margin-top:56px}.card .pic{margin-bottom:${o.cardPic ?? 16}px}.step{position:absolute;inset:0;font-size:32px}
-@media (max-width:600px){main>section{padding:${o.padPhone ?? 80}px 0}.wrap{padding:0 20px}h1{font-size:40px}h2{font-size:32px}.cards,.split{grid-template-columns:1fr}.head{margin-bottom:40px}}
+@media (max-width:600px){main>section{padding:${o.padPhone ?? 80}px 0}.wrap{padding:0 20px}h1{font-size:clamp(28px,8vw,40px)}h2{font-size:32px}.cards,.split{grid-template-columns:1fr}.head{margin-bottom:40px}}
 ${o.still ? '' : `@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 .hero .e{animation:up .8s cubic-bezier(.16,1,.3,1) both}.hero .e:nth-child(2){animation-delay:.08s}.hero .e:nth-child(3){animation-delay:.16s}.hero .e:nth-child(4){animation-delay:.24s}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}.rv.in{opacity:1;transform:none}
