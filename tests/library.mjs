@@ -907,6 +907,9 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
   const FG = { 'footer-dark': 'ground-inverse', 'footer-statement': 'ground-lit' };
   let after = 0, other = 0;
   for (let i = 0; i < 30; i++) {
+    // the scene follows the story's turn (story-motion): every other seed the notes name a claim as the turn, so a type
+    // scene of a claim (the dot, after: inverse) comes up; the others turn on a change in the product
+    fs.writeFileSync(path.join(hb, '.taste-skill/copy.md'), i % 2 ? '# Notes\n\n## Story\nTurn: #call | claim | one place for three teams\n' : '# Notes\n\n## Story\nTurn: #clearance | change | a declaration cleared\n');
     const r = spawnSync(process.execPath, [path.join(root, 'scripts/start.mjs'), 'plan', '--section-plan', '.taste-skill/sections.txt', '--page', 'software', '--trade', 'saas', '--sections', '7', '--has', 'ui,views:4,form', '--carry', 'words,steps',
       '--action', 'contact', '--last-section', 'form', '--dark', '--seed', 'harbor-' + i, '--no-recent', '--no-record', '--redeal', '--brief', 'Harborline, one place for berth planning, customs paperwork and truck slots at 14 port terminals.'], { cwd: hb, encoding: 'utf8', windowsHide: true, timeout: 60000 });
     assert.equal(r.status, 0, r.stderr);
