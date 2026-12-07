@@ -268,6 +268,26 @@
     "menu:sheet"
    ],
    "summary": "Two rows. A thin utility row on the surface fill carries what a caller needs first: the areas served and the hours at the left, the phone number at the right. Under it the main row with the name, the links and the action. The utility row scrolls away with the page; the main row stays. On a phone the utility facts move into the menu sheet and the phone number stays in the bar."
+  },
+  {
+   "id": "nav-words-collapse",
+   "part": "nav",
+   "file": "assets/parts/nav-words-collapse.html",
+   "kinds": [
+    "place",
+    "service"
+   ],
+   "needs": {
+    "links": "4 to 5 short words",
+    "action": 1,
+    "fact": "today's hours"
+   },
+   "motion": [
+    "scroll:collapse-scrub",
+    "hover:underline",
+    "menu:sheet"
+   ],
+   "summary": "A tall header: the name, today's hours and the ticket button on one line, and under it the destinations as five large words across the width. Over the first 96px of scroll the words shrink and rise into the line above, so the header ends as one slim bar; scrolling back opens it again."
   }
  ]
 }
