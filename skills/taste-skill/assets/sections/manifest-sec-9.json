@@ -150,7 +150,7 @@
    "place",
    "studio"
   ],
-  "form": "shop",
+  "form": "product-grid",
   "needs": {
    "photos": "3, 4:5, each in a different light on a different ground",
    "goods": "3: a name, a price, one line of at most 8 words",
@@ -176,7 +176,7 @@
    "product",
    "place"
   ],
-  "form": "shop",
+  "form": "product-grid",
   "needs": {
    "photos": "6, 1:1 (three a category)",
    "categories": "2 or 3, each a name, a link with its count and 3 goods (name, price, one line)",
@@ -226,7 +226,7 @@
   "kinds": [
    "product"
   ],
-  "form": "shop",
+  "form": "product-grid",
   "needs": {
    "photos": "1, 2:1, the product shot on black or in a dark room",
    "goods": "1: a heading of at most 6 words, one sentence, a price, the terms",
@@ -274,7 +274,7 @@
    "product",
    "studio"
   ],
-  "form": "shop",
+  "form": "product-grid",
   "needs": {
    "photos": "6, 1:1",
    "goods": "6: a name of at most 3 words and a price",
@@ -303,7 +303,7 @@
    "product",
    "studio"
   ],
-  "form": "shop",
+  "form": "product-grid",
   "needs": {
    "photos": "4 or 5 works at their own ratios, upright and wide mixed, none cropped (each li carries its ratio as --r)",
    "goods": "per work a title, its size and its price",
@@ -359,7 +359,7 @@
    "product",
    "place"
   ],
-  "form": "shop",
+  "form": "product-grid",
   "needs": {
    "photos": "4, each a product shot on plain white (set with multiply on the band; --pos on the figure centres the object)",
    "goods": "4: a name and a price",
@@ -387,7 +387,7 @@
    "product",
    "studio"
   ],
-  "form": "shop",
+  "form": "product-grid",
   "needs": {
    "photos": "3, 3:4, quiet in their lower third",
    "categories": "3: a name of one word and two links (what is new, all with the count)",
@@ -411,7 +411,7 @@
    "product",
    "place"
   ],
-  "form": "shop",
+  "form": "product-grid",
   "needs": {
    "photos": "3, 4:5",
    "goods": "3: a name, a price, one line",
@@ -468,7 +468,7 @@
    "product",
    "studio"
   ],
-  "form": "shop",
+  "form": "product-grid",
   "needs": {
    "photos": "1 at 21:9 (at least 1800px wide) and 3 at 4:3",
    "goods": "the newest: a name, one sentence, a price; three older: a name and a price",
