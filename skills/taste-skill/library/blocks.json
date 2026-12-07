@@ -1,8 +1,8 @@
 {
  "note": "The small building blocks the skill ships, one line each, for an own idea (idea-check.mjs, library.mjs blocks). Written by scripts/blocks-index.mjs from the files themselves; never edit by hand, run it again after a section, attribute, part or example is added.",
- "count": 520,
+ "count": 552,
  "types": {
-  "section": 295,
+  "section": 327,
   "recipe": 42,
   "scene": 40,
   "moment": 18,
@@ -2854,6 +2854,384 @@
    "needs": [
     "photos"
    ]
+  },
+  {
+   "id": "sec-integrations-category-words-mark-rows",
+   "type": "section",
+   "does": "A count heading, then one row per job: the job as a large word in the display face, four partners with a one-colour mark on the same columns down the section, and a quiet link...",
+   "keywords": [
+    "integration",
+    "category",
+    "word",
+    "mark",
+    "row",
+    "heading",
+    "display",
+    "face",
+    "partner",
+    "column"
+   ],
+   "where": "assets/sections/sec-integrations-category-words-mark-rows.html",
+   "fits": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "form": "integrations",
+   "needs": []
+  },
+  {
+   "id": "sec-security-tabs-photo-spec-table",
+   "type": "section",
+   "does": "Three equal tabs across the page and one panel under them: what is checked in that room as a table of four rows with who signs it off, beside a photograph of the room on six...",
+   "keywords": [
+    "toggle",
+    "photo",
+    "security",
+    "tab",
+    "spec",
+    "table",
+    "equal",
+    "across",
+    "panel",
+    "checked",
+    "room",
+    "row"
+   ],
+   "where": "assets/sections/sec-security-tabs-photo-spec-table.html",
+   "fits": [
+    "place"
+   ],
+   "form": "security",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-integrations-three-install-cards",
+   "type": "section",
+   "does": "Three equal cards, one per way in: a line glyph, the name, one line and a field with the one command to run and a working copy button.",
+   "keywords": [
+    "letters",
+    "form",
+    "integration",
+    "install",
+    "equal",
+    "line",
+    "glyph",
+    "name",
+    "field",
+    "command",
+    "working",
+    "copy"
+   ],
+   "where": "assets/sections/sec-integrations-three-install-cards.html",
+   "fits": [
+    "software",
+    "tech"
+   ],
+   "form": "integrations",
+   "needs": []
+  },
+  {
+   "id": "sec-security-access-table-view",
+   "type": "section",
+   "does": "The product's own access screen across the page in a thin frame: five roles against four areas, a filled dot for edit, a ring for view, a dash for none, one time-limited role...",
+   "keywords": [
+    "ui",
+    "security",
+    "access",
+    "table",
+    "view",
+    "product",
+    "screen",
+    "across",
+    "thin",
+    "frame",
+    "role"
+   ],
+   "where": "assets/sections/sec-security-access-table-view.html",
+   "fits": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "form": "security",
+   "needs": []
+  },
+  {
+   "id": "sec-integrations-in-and-out-through-hub",
+   "type": "section",
+   "does": "One readable flow across the page: four partners the product reads from at the left, their thin lines meeting in the product's name on an ink tile, one line fanning out to the...",
+   "keywords": [
+    "integration",
+    "readable",
+    "flow",
+    "across",
+    "partner",
+    "product",
+    "read",
+    "left",
+    "thin",
+    "line"
+   ],
+   "where": "assets/sections/sec-integrations-in-and-out-through-hub.html",
+   "fits": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "form": "integrations",
+   "needs": []
+  },
+  {
+   "id": "sec-security-spec-card-beside-sticky-photo",
+   "type": "section",
+   "does": "On six columns the heading, a surface card with the product's five facts and three short questions that open in place.",
+   "keywords": [
+    "sticky",
+    "scrub",
+    "mask",
+    "photo",
+    "security",
+    "spec",
+    "column",
+    "heading",
+    "surface",
+    "product",
+    "fact",
+    "short",
+    "question",
+    "open"
+   ],
+   "where": "assets/sections/sec-security-spec-card-beside-sticky-photo.html",
+   "fits": [
+    "product",
+    "place"
+   ],
+   "form": "security",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-integrations-category-cards-mark-strips",
+   "type": "section",
+   "does": "Six cards in three columns, one per kind of tool: a strip of four partner marks on square tiles in the page's ground, the kind and its count as a link.",
+   "keywords": [
+    "count",
+    "integration",
+    "category",
+    "mark",
+    "strip",
+    "column",
+    "tool",
+    "partner",
+    "square",
+    "tile",
+    "ground"
+   ],
+   "where": "assets/sections/sec-integrations-category-cards-mark-strips.html",
+   "fits": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "form": "integrations",
+   "needs": []
+  },
+  {
+   "id": "sec-security-numbered-points-on-photo",
+   "type": "section",
+   "does": "The heading, then four numbered points on five columns beside one photograph of the room on six, shown whole, with the same four numbers set on the things they name.",
+   "keywords": [
+    "photo",
+    "security",
+    "numbered",
+    "point",
+    "heading",
+    "column",
+    "photograph",
+    "room",
+    "number",
+    "thing",
+    "name"
+   ],
+   "where": "assets/sections/sec-security-numbered-points-on-photo.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "security",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-testimonial-wide-photo-speaker-tabs-at-foot",
+   "type": "section",
+   "does": "One client's sentence at heading size over a wide photograph of that client's finished job, and along the photograph's foot three speakers side by side, each a thin progress...",
+   "keywords": [
+    "mask",
+    "compare",
+    "hover",
+    "toggle",
+    "photo",
+    "testimonial",
+    "wide",
+    "speaker",
+    "tab",
+    "foot",
+    "client",
+    "sentence",
+    "heading",
+    "size",
+    "photograph"
+   ],
+   "where": "assets/sections/sec-testimonial-wide-photo-speaker-tabs-at-foot.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "testimonial",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-testimonial-one-voice-beside-three-facts",
+   "type": "section",
+   "does": "On the surface ground one customer, nothing boxed: mark and name, the sentence in the display face on seven columns with who said it and a link to the story, and at the right...",
+   "keywords": [
+    "stack",
+    "testimonial",
+    "voice",
+    "fact",
+    "surface",
+    "ground",
+    "customer",
+    "nothing",
+    "boxed",
+    "mark",
+    "name"
+   ],
+   "where": "assets/sections/sec-testimonial-one-voice-beside-three-facts.html",
+   "fits": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "form": "testimonial",
+   "needs": []
+  },
+  {
+   "id": "sec-testimonial-centre-card-sharp-neighbours-quiet",
+   "type": "section",
+   "does": "Three guests' notes in one row, tops level: the chosen one in the middle on six columns as a surface card with its photograph flush at the top and the sentence in the display face.",
+   "keywords": [
+    "photo",
+    "testimonial",
+    "centre",
+    "sharp",
+    "neighbour",
+    "quiet",
+    "guest",
+    "note",
+    "top",
+    "level",
+    "chosen"
+   ],
+   "where": "assets/sections/sec-testimonial-centre-card-sharp-neighbours-quiet.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "testimonial",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-integrations-opening-rows-beside-sticky-view",
+   "type": "section",
+   "does": "At the left four partners as rows that open one at a time.",
+   "keywords": [
+    "sticky",
+    "scrub",
+    "ui",
+    "integration",
+    "opening",
+    "row",
+    "view",
+    "left",
+    "partner",
+    "open",
+    "time",
+    "right",
+    "column"
+   ],
+   "where": "assets/sections/sec-integrations-opening-rows-beside-sticky-view.html",
+   "fits": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "form": "integrations",
+   "needs": []
+  },
+  {
+   "id": "sec-security-photo-tile-beside-seal-tile",
+   "type": "section",
+   "does": "Two tiles of one size side by side, each with a short claim and one line under it: a surface panel holding three seals set in type (a ring with the grade, word or year, the...",
+   "keywords": [
+    "compare",
+    "photo",
+    "security",
+    "tile",
+    "seal",
+    "size",
+    "short",
+    "claim",
+    "line",
+    "surface",
+    "panel",
+    "holding"
+   ],
+   "where": "assets/sections/sec-security-photo-tile-beside-seal-tile.html",
+   "fits": [
+    "place"
+   ],
+   "form": "security",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-testimonial-open-columns-led-by-client-mark",
+   "type": "section",
+   "does": "Three customers' sentences side by side with no cards and no rules: each column opens with the customer's plain mark and name, then the sentence at lead size, then who said it...",
+   "keywords": [
+    "compare",
+    "testimonial",
+    "open",
+    "column",
+    "client",
+    "mark",
+    "customer",
+    "sentence",
+    "rule",
+    "plain",
+    "name"
+   ],
+   "where": "assets/sections/sec-testimonial-open-columns-led-by-client-mark.html",
+   "fits": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "form": "testimonial",
+   "needs": []
   },
   {
    "id": "sec-faq-vertical-tabs-photo-answer",
@@ -8283,6 +8661,532 @@
     "place"
    ],
    "form": "visit-map",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-journal-held-story-others-pass",
+   "type": "section",
+   "does": "The journal ranks its notes: the heading and one chosen story (a 3:2 photograph, date, display title, one line, a link) hold in the left half while four smaller notes pass in...",
+   "keywords": [
+    "sticky",
+    "scrub",
+    "mask",
+    "photo",
+    "journal",
+    "held",
+    "story",
+    "other",
+    "pass",
+    "rank",
+    "note",
+    "heading",
+    "chosen",
+    "photograph"
+   ],
+   "where": "assets/sections/sec-journal-held-story-others-pass.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "journal",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-journal-topic-rows",
+   "type": "section",
+   "does": "The journal sorted by topic: each row a topic's name in the display face with a chevron in the first of four equal cells, then three stories (16:9 photograph, headline, author...",
+   "keywords": [
+    "grid",
+    "photo",
+    "journal",
+    "topic",
+    "row",
+    "sorted",
+    "name",
+    "display",
+    "face",
+    "chevron",
+    "equal",
+    "cell"
+   ],
+   "where": "assets/sections/sec-journal-topic-rows.html",
+   "fits": [
+    "product",
+    "service"
+   ],
+   "form": "journal",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-journal-flat-colour-cards-without-pictures",
+   "type": "section",
+   "does": "A firm with no pictures posts its notes as three flat colour cards in one row, one wide and two narrow (3 : 1 : 1), each on its own ground (the inverse, the surface, a tint of...",
+   "keywords": [
+    "scale",
+    "stack",
+    "reveal",
+    "hover",
+    "photo",
+    "journal",
+    "flat",
+    "picture",
+    "firm",
+    "post",
+    "note",
+    "wide",
+    "narrow",
+    "ground",
+    "inverse"
+   ],
+   "where": "assets/sections/sec-journal-flat-colour-cards-without-pictures.html",
+   "fits": [
+    "product",
+    "service"
+   ],
+   "form": "journal",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-journal-headline-on-a-colour-strip",
+   "type": "section",
+   "does": "Three columns that touch in one rounded block: in each the headline stands at the foot of a strip of flat colour (accent, inverse, surface) with the reading time at its top...",
+   "keywords": [
+    "mask",
+    "stack",
+    "photo",
+    "journal",
+    "headline",
+    "strip",
+    "column",
+    "touch",
+    "rounded",
+    "block",
+    "stand",
+    "foot",
+    "flat"
+   ],
+   "where": "assets/sections/sec-journal-headline-on-a-colour-strip.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "journal",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-journal-giant-heading-behind-the-cards",
+   "type": "section",
+   "does": "The heading is one word about a quarter of the screen's width in size, and three paper cards (4:3 photograph, date, title) stand on its foot, covering the lower sixth of its...",
+   "keywords": [
+    "letters",
+    "stack",
+    "photo",
+    "ui",
+    "journal",
+    "giant",
+    "heading",
+    "behind",
+    "word",
+    "quarter",
+    "screen",
+    "width",
+    "size",
+    "paper"
+   ],
+   "where": "assets/sections/sec-journal-giant-heading-behind-the-cards.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "journal",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-shop-three-objects-three-lights",
+   "type": "section",
+   "does": "Three goods as three equal upright photographs that touch each other across the columns, each shot in its own light on its own ground.",
+   "keywords": [
+    "mask",
+    "stack",
+    "photo",
+    "price",
+    "shop",
+    "object",
+    "light",
+    "good",
+    "equal",
+    "upright",
+    "photograph",
+    "touch",
+    "across",
+    "column"
+   ],
+   "where": "assets/sections/sec-shop-three-objects-three-lights.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "shop",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-shop-category-bands-cards-hang-off-the-edge",
+   "type": "section",
+   "does": "The shop by category: each category a band in its own flat colour (accent, inverse) carrying only its name and the link to all of it, with a row of three paper cards (square...",
+   "keywords": [
+    "photo",
+    "price",
+    "shop",
+    "category",
+    "band",
+    "hang",
+    "edge",
+    "flat",
+    "accent",
+    "inverse",
+    "carrying",
+    "name"
+   ],
+   "where": "assets/sections/sec-shop-category-bands-cards-hang-off-the-edge.html",
+   "fits": [
+    "product",
+    "place"
+   ],
+   "form": "shop",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-journal-date-in-the-margin",
+   "type": "section",
+   "does": "A text journal: the heading and the archive link hold in columns 1-4 while the entries run in columns 6-12, each with its date small and muted in a 120px margin at its left...",
+   "keywords": [
+    "sticky",
+    "scrub",
+    "journal",
+    "date",
+    "margin",
+    "text",
+    "heading",
+    "archive",
+    "link",
+    "hold",
+    "column",
+    "entry"
+   ],
+   "where": "assets/sections/sec-journal-date-in-the-margin.html",
+   "fits": [
+    "product",
+    "service"
+   ],
+   "form": "journal",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-shop-product-alone-on-black",
+   "type": "section",
+   "does": "One product alone on the dark ground: a centred heading, one sentence and one button with its price and terms, then the product's photograph shot on black, as wide as the...",
+   "keywords": [
+    "mask",
+    "photo",
+    "price",
+    "shop",
+    "product",
+    "alone",
+    "black",
+    "dark",
+    "ground",
+    "centred",
+    "heading",
+    "sentence",
+    "button"
+   ],
+   "where": "assets/sections/sec-shop-product-alone-on-black.html",
+   "fits": [
+    "product"
+   ],
+   "form": "shop",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-journal-single-item-photo-and-sentence",
+   "type": "section",
+   "does": "The journal shows one item and nothing else: one 21:9 photograph across the columns and under it one sentence in the display face at 40 to 48px that ends in its link, the date...",
+   "keywords": [
+    "mask",
+    "photo",
+    "ui",
+    "journal",
+    "single",
+    "item",
+    "sentence",
+    "nothing",
+    "photograph",
+    "across",
+    "column",
+    "display",
+    "face"
+   ],
+   "where": "assets/sections/sec-journal-single-item-photo-and-sentence.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "journal",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-shop-colour-squares-between-products",
+   "type": "section",
+   "does": "The new goods as one block of twelve squares that touch, two rows of six on the columns: a product photograph, then a square of flat colour carrying that product's name and...",
+   "keywords": [
+    "mask",
+    "stack",
+    "photo",
+    "price",
+    "shop",
+    "square",
+    "product",
+    "good",
+    "block",
+    "twelve",
+    "touch",
+    "row",
+    "column",
+    "photograph"
+   ],
+   "where": "assets/sections/sec-shop-colour-squares-between-products.html",
+   "fits": [
+    "product",
+    "service"
+   ],
+   "form": "shop",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-shop-row-at-own-proportions",
+   "type": "section",
+   "does": "Works for sale hung in one justified row, each at its own proportion and none cropped: every picture has the same height and the width its ratio gives it, an upright print...",
+   "keywords": [
+    "stack",
+    "photo",
+    "price",
+    "shop",
+    "proportion",
+    "work",
+    "sale",
+    "hung",
+    "justified",
+    "cropped",
+    "picture",
+    "height",
+    "width"
+   ],
+   "where": "assets/sections/sec-shop-row-at-own-proportions.html",
+   "fits": [
+    "product",
+    "service"
+   ],
+   "form": "shop",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-journal-mosaic-title-on-picture",
+   "type": "section",
+   "does": "The journal as a tight mosaic: two rows of 400px-high photograph cards 12px apart, 7 and 5 columns then three equal ones, each with its date and its title in the display face...",
+   "keywords": [
+    "stack",
+    "grid",
+    "photo",
+    "journal",
+    "mosaic",
+    "title",
+    "picture",
+    "tight",
+    "row",
+    "high",
+    "photograph",
+    "apart",
+    "column"
+   ],
+   "where": "assets/sections/sec-journal-mosaic-title-on-picture.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "journal",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-shop-colour-panel-with-divided-cells",
+   "type": "section",
+   "does": "The whole section is a band in a tint of the brand colour: the heading and the shop link on top, then four product cells in one row parted only by thin vertical lines.",
+   "keywords": [
+    "grid",
+    "photo",
+    "price",
+    "shop",
+    "panel",
+    "divided",
+    "cell",
+    "band",
+    "tint",
+    "brand",
+    "heading",
+    "link",
+    "product"
+   ],
+   "where": "assets/sections/sec-shop-colour-panel-with-divided-cells.html",
+   "fits": [
+    "product",
+    "place"
+   ],
+   "form": "shop",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-shop-portrait-category-tiles",
+   "type": "section",
+   "does": "The shop's way in by category: three equal upright tiles (3:4), each a photograph with the category's name in the display face at its lower left on a dark fade and linking to...",
+   "keywords": [
+    "compare",
+    "stack",
+    "photo",
+    "shop",
+    "portrait",
+    "category",
+    "tile",
+    "equal",
+    "upright",
+    "photograph",
+    "name",
+    "display",
+    "face"
+   ],
+   "where": "assets/sections/sec-shop-portrait-category-tiles.html",
+   "fits": [
+    "product",
+    "service"
+   ],
+   "form": "shop",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-shop-three-goods-and-a-service-card",
+   "type": "section",
+   "does": "A row of four equal cards where the fourth is not a product: three paper cards each hold one good (4:5 photograph, name with price, one line), and the fourth, in a deepened...",
+   "keywords": [
+    "photo",
+    "price",
+    "shop",
+    "good",
+    "service",
+    "equal",
+    "fourth",
+    "product",
+    "paper",
+    "hold",
+    "photograph",
+    "name"
+   ],
+   "where": "assets/sections/sec-shop-three-goods-and-a-service-card.html",
+   "fits": [
+    "product",
+    "place"
+   ],
+   "form": "shop",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-journal-two-column-list-small-thumbs",
+   "type": "section",
+   "does": "Many notes in little room: a large heading with the archive link at its right, then six notes as a list in two columns, each a 120px square thumbnail with the title at 20px and...",
+   "keywords": [
+    "journal",
+    "column",
+    "list",
+    "thumb",
+    "note",
+    "little",
+    "room",
+    "heading",
+    "archive",
+    "link"
+   ],
+   "where": "assets/sections/sec-journal-two-column-list-small-thumbs.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "journal",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-shop-one-wide-banner-and-three-tiles",
+   "type": "section",
+   "does": "The newest thing first: one 21:9 photograph across the columns with one line of words under it (the name in the display face at the left, one sentence in the middle, the button...",
+   "keywords": [
+    "mask",
+    "stack",
+    "photo",
+    "price",
+    "shop",
+    "wide",
+    "banner",
+    "tile",
+    "newest",
+    "thing",
+    "photograph",
+    "across",
+    "column",
+    "line"
+   ],
+   "where": "assets/sections/sec-shop-one-wide-banner-and-three-tiles.html",
+   "fits": [
+    "product",
+    "service"
+   ],
+   "form": "shop",
    "needs": [
     "photos"
    ]
