@@ -39,7 +39,7 @@
    Only words on a plain ground: the headline at 112px on two lines in the optical centre (its middle 47% down
    the screen), one line under it, one button and a text link; a row of three short facts on the bottom 120px,
    in the flow under the words. A phone keeps it centred at 44px on up to three lines. */
-main > .hero--centred-statement { height: clamp(calc(var(--vh100, 100svh) * .72 + 2px), calc(56vw + 360px), calc(var(--vh100, 100svh) * .95)); min-height: 560px; padding: var(--nav) 0 0; }   /* a tall tablet: the next heading rises into the fold; at most 95% of the screen, so the gate's empty-area stays under half */
+:root main > .hero.hero.hero--centred-statement { height: clamp(calc(var(--vh100, 100svh) * .72 + 2px), calc(56vw + 360px), calc(var(--vh100, 100svh) * .95)); min-height: 560px; padding: var(--nav) 0 0; }   /* a tall tablet: the next heading rises into the fold; at most 95% of the screen, so the gate's empty-area stays under half */
 .hero--centred-statement > .wrap { height: 100%; }
 .hero--centred-statement .hero__in { height: 100%; }
 .hb-stmt { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; padding-top: var(--s-6); }
@@ -52,7 +52,7 @@ main > .hero--centred-statement { height: clamp(calc(var(--vh100, 100svh) * .72 
 .hb-facts svg { width: 16px; height: 16px; color: var(--accent); flex: none; }
 @media (max-width: 1023px) { .hb-facts { gap: var(--s-6); } }
 @media (max-width: 639px) {
-  main > .hero--centred-statement { height: auto; min-height: var(--vh100, 100svh); }
+  :root main > .hero.hero.hero--centred-statement { height: auto; min-height: var(--vh100, 100svh); }
   .hero--centred-statement .hero__in { min-height: calc(var(--vh100, 100svh) - var(--nav)); }
   .hb-stmt { padding-top: var(--s-7); }
   :root:root .hero.hero.hero--centred-statement h1 { letter-spacing: -0.025em; line-height: 1.02; }
