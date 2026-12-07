@@ -209,6 +209,26 @@
    "summary": "On the dark ground, centred: the name small, then every place the house has as one run of large light type, parted by dots and wrapping over two or three centred lines; each name is a link, and one not yet open carries a small word after it. Hovering one name dims the others. A row of links and the legal line sit under it."
   },
   {
+   "id": "footer-place-thumbs",
+   "part": "footer",
+   "file": "assets/parts/footer-place-thumbs.html",
+   "kinds": [
+    "place"
+   ],
+   "needs": {
+    "places": "5 to 8 houses, each with one landscape photograph in one picture language and a name of one or two words",
+    "links": "4 to 6",
+    "legal": "the legal line",
+    "pictures": "small files: each is shown about 200px wide"
+   },
+   "motion": [
+    "reveal:stagger",
+    "hover:picture-grows",
+    "hover:underline"
+   ],
+   "summary": "The footer opens with every house of the group as a small photograph with its name under it: six frames in one row across the content width on the dark ground, each a link. Under them the group's name stands at the left with the links in a row at the right, and the legal line closes it. On hover a picture grows a little inside its frame. On a phone the frames form two columns."
+  },
+  {
    "id": "footer-right-block",
    "part": "footer",
    "file": "assets/parts/footer-right-block.html",
