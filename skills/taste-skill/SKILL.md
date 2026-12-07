@@ -87,8 +87,8 @@ These ten win over everything else in this skill.
 9. **Addresses:** street and district only (no street given: the district), no house number,
    postcode or coordinates; no register or VAT numbers; no phone in a real format; contacts on
    `.example`.
-10. **Short words, generous air.** An h1 or h2: at most 8 words and two lines at 1440, 1024 and
-    768 (three at 390). Word budgets: hero 32 (headline, lead, terms), lead 22, card 18,
+10. **Short words, generous air.** An h1 or h2: at most 8 words; the h1 two lines at every width,
+    an h2 two lines at 1440, 1024 and 768 (three at 390). Word budgets: hero 32 (headline, lead, terms), lead 22, card 18,
     paragraph 40, section 60 running words (UI, forms, tables, menus, prices and FAQ answers don't
     count), page 650 (software 800). Air at 1440: sections 128px top and bottom (compact 112, open
     160; 80 at 390), heading block to content 56px (40), heading to lead 20 to 24px, card gap and
