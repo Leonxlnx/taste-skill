@@ -813,5 +813,60 @@
    "reveal:stagger"
   ],
   "summary": "On a surface ground: the headline of what changed, the version and date, a button and the upgrade command at the left; three short notes (a kind and one line each) at the right."
+ },
+ {
+  "id": "sec-events-filter-beside-rows",
+  "file": "assets/sections/sec-events-filter-beside-rows.html",
+  "kinds": [
+   "place",
+   "studio",
+   "service",
+   "shop"
+  ],
+  "form": "events",
+  "needs": {
+   "events": "5-9, each with a kind, a small photograph, a title, one line and a date, place and length",
+   "kinds": "2-4 kinds with counts",
+   "words": "a heading with the count",
+   "demoPhotos": [
+    {
+     "id": "m58901462",
+     "by": "Annie Spratt",
+     "alt": "Old black sewing machine on a wooden table"
+    },
+    {
+     "id": "m61681452",
+     "by": "fireskystudios.com",
+     "alt": "Hand plane resting on a board among curled wood shavings"
+    },
+    {
+     "id": "m61846416",
+     "by": "Annie Spratt",
+     "alt": "Embroidery hoop on patterned fabric"
+    },
+    {
+     "id": "m58811588",
+     "by": "Jeff Sheldon",
+     "alt": "Leather, a pair of dividers and small tools on a worn wooden bench"
+    },
+    {
+     "id": "m61683431",
+     "by": "Roman Kraft",
+     "alt": "Hands cutting along a steel rule with a knife"
+    },
+    {
+     "id": "m61847014",
+     "by": "Terri Bleeker",
+     "alt": "Wooden spools of coloured thread heaped together"
+    }
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "hover:the photograph grows 3%",
+   "state:a kind shows its rows and hides the rest"
+  ],
+  "summary": "The heading and an upright list of kinds with counts at the left, held in view; at the right the events as rows: a small photograph, the title, one line, and the date, place and length."
  }
 ]
