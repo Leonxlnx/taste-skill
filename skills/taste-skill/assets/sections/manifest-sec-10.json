@@ -180,5 +180,31 @@
    "hover:point (its number on the photograph turns to the accent)"
   ],
   "summary": "The heading, then four numbered points on five columns beside one photograph of the room on six, shown whole, with the same four numbers set on the things they name. Pointing at a point turns its number on the photograph to the accent."
+ },
+ {
+  "id": "sec-testimonial-wide-photo-speaker-tabs-at-foot",
+  "file": "assets/sections/sec-testimonial-wide-photo-speaker-tabs-at-foot.html",
+  "kinds": [
+   "studio",
+   "service",
+   "place"
+  ],
+  "form": "testimonial",
+  "needs": {
+   "photos": 3,
+   "quotes": "3, one sentence each (12 words at most), a name and the job",
+   "demoPhotos": [
+    "assets/photos/img/m62125506-1200.webp",
+    "assets/photos/img/m62050585-1200.webp",
+    "assets/photos/img/m61682828-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:up",
+   "reveal:clip",
+   "loop:turn (the chosen speaker's line fills in 7s, then the next; pauses on hover and focus, ends on a choice, off with reduced motion)",
+   "click:speaker (radio inputs; sentence and photograph cross-fade)"
+  ],
+  "summary": "One client's sentence at heading size over a wide photograph of that client's finished job, and along the photograph's foot three speakers side by side, each a thin progress line, a name and the job. The line fills in seven seconds and the next speaker takes over."
  }
 ]
