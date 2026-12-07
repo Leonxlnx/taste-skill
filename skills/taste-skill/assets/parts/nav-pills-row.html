@@ -12,7 +12,7 @@
 /* nav-pills-row: a fixed row, 72px tall, with no ground at the top of the page. Each link is a pill, 40px tall with
    a 1px line; the current one is filled with the ink. data-scrolled slides the page ground in behind the row. */
 [data-part="nav-pills-row"] {
-  position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--nav); color: var(--ink);
+  position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--nav); background: none; color: var(--ink);
   &::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--bg); transform: translateY(-100%); transition: transform var(--m-sheet) var(--m-ease); }
   &[data-scrolled]::before, &[data-menu-open]::before { transform: none; }
   & .pr { position: relative; height: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--s-5); }
@@ -54,10 +54,10 @@
 </style>
 </head>
 <body class="brand-product ground-base">
-<header data-part="nav-pills-row" data-menu-until="1024">
+<header class="nav" data-part="nav-pills-row" data-menu-until="1024">
   <div class="wrap pr">
     <a class="skip-link" href="#top">Skip to content</a>
-    <a class="pr__name" href="#top">Sol &amp; Salt</a>
+    <a class="pr__name nav__logo" href="#top">Sol &amp; Salt</a>
     <button class="pr__menu" type="button" data-menu-button aria-expanded="false" aria-controls="pr-pills" aria-label="Menu" data-close-label="Close menu">Menu</button>
     <nav class="pr__pills" id="pr-pills" aria-label="Main" data-menu-panel>
       <a href="#top" aria-current="page">Bakery</a>
