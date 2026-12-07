@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-comparison-collapsed-table-show-all</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-comparison-collapsed-table-show-all: three ways to run a website, compared on a table that opens on five rows.
+   The heading, one line and the key to the marks on columns 1 to 4; beside them, from column 5, a table: the row
+   labels on its first 40%, three columns after it,
+   the house's column lifted on a card of the lighter fill (radius 16) from its head to its last row. The marks are
+   round and one colour: a full dot for included, a half dot for partly or a paid extra, a ring for not offered, each
+   with a hidden word, and the key under the heading. Five rows show; a button under the table opens the other six
+   (a checkbox and :has, so it works without script and by keyboard; the opened rows fade in, 280ms). No rules: rows
+   are parted by space. Under 1180px the heading stands over the table. On a phone the three columns stay, narrow; the heads wrap. Fits software, a service or a
+   product set against the kinds of thing a buyer would otherwise choose, named honestly by kind. */
+[data-pattern="sec-comparison-collapsed-table-show-all"] {
+  & .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  & .split { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  & .head { grid-column: 1 / span 4; display: grid; gap: var(--s-4); padding-top: var(--s-6); }
+  & h2 { max-width: 12ch; }
+  & .head > p:not(.key) { font-size: var(--t-lead); line-height: 1.5; color: var(--muted); max-width: 30ch; }
+  & .side { grid-column: 5 / -1; }
+  & .tbl { position: relative; }
+  & .tbl::before { content: ""; position: absolute; top: 0; bottom: 0; left: 40%; width: 20%; border-radius: var(--r-lg); background: var(--surface); }
+  & table { position: relative; width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
+  & col.lab { width: 40%; }
+  & thead th { padding: var(--s-6) var(--s-4) var(--s-5); text-align: center; vertical-align: bottom; font-weight: 500; }
+  & thead th.own { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: 26px; line-height: 1.1; }
+  & thead th:not(.own) { color: var(--muted); font-weight: 400; }
+  & tbody th { padding: 14px var(--s-5) 14px 0; text-align: left; font-weight: 400; }
+  & tbody td { padding: 14px var(--s-4); text-align: center; }
+  & tbody tr:last-child td { padding-bottom: var(--s-6); }
+  & .mk { display: inline-grid; vertical-align: middle; }
+  & .mk svg { display: block; }
+  & .mk.y circle { fill: var(--ink); }
+  & .mk.p circle { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+  & .mk.p path { fill: var(--ink); }
+  & .mk.n circle { fill: none; stroke: color-mix(in oklab, var(--ink) 45%, transparent); stroke-width: 1.5; }
+  & tr.more { display: none; }
+  &:has(#cmp-all:checked) tr.more { display: table-row; }
+  & .foot { margin-top: var(--s-5); }
+  & .all { position: relative; cursor: pointer; }
+  & #cmp-all { position: absolute; inset: 0; margin: 0; appearance: none; background: none; border: 0; border-radius: inherit; cursor: pointer; }
+  & #cmp-all:focus-visible { outline: 2px solid var(--action); outline-offset: 3px; }
+  & .all .less, &:has(#cmp-all:checked) .all .open { display: none; }
+  &:has(#cmp-all:checked) .all .less { display: inline; }
+  & .key { display: grid; gap: var(--s-2); margin-top: var(--s-5); font-size: var(--t-small); color: var(--muted); }
+  & .key span { display: inline-flex; align-items: center; gap: var(--s-2); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.m-live [data-pattern="sec-comparison-collapsed-table-show-all"]:has(#cmp-all:checked) tr.more { animation: cmp-open 280ms var(--m-out-ease, cubic-bezier(.16, 1, .3, 1)) both; }
+}
+@keyframes cmp-open { from { opacity: 0; } }
+@media (max-width: 1179px) {
+  [data-pattern="sec-comparison-collapsed-table-show-all"] :is(.head, .side) { grid-column: 1 / -1; }
+  [data-pattern="sec-comparison-collapsed-table-show-all"] .head { padding-top: 0; }
+  [data-pattern="sec-comparison-collapsed-table-show-all"] .side { margin-top: var(--head-gap); }
+  [data-pattern="sec-comparison-collapsed-table-show-all"] .key { display: flex; flex-wrap: wrap; column-gap: var(--s-5); }
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-comparison-collapsed-table-show-all"] col.lab { width: 37%; }
+  [data-pattern="sec-comparison-collapsed-table-show-all"] .tbl::before { left: 37%; width: 21%; }
+  [data-pattern="sec-comparison-collapsed-table-show-all"] thead th { padding: var(--s-5) var(--s-1) var(--s-4); font-size: var(--t-small); }
+  [data-pattern="sec-comparison-collapsed-table-show-all"] thead th.own { font-size: 18px; }
+  [data-pattern="sec-comparison-collapsed-table-show-all"] tbody th { padding-right: var(--s-3); font-size: var(--t-small); }
+  [data-pattern="sec-comparison-collapsed-table-show-all"] tbody td { padding-inline: var(--s-1); font-size: var(--t-small); }
+  [data-pattern="sec-comparison-collapsed-table-show-all"] .all { width: 100%; }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-comparison-collapsed-table-show-all" class="brand-studio ground-surface">
+<div class="wrap">
+    <div class="split">
+    <div class="head">
+      <h2 data-reveal="lines">Three ways to run your site</h2>
+      <p data-reveal="up">Folio beside the two things most studios use instead: a hosted site builder, or a CMS on their own server.</p>
+      <p class="key" aria-hidden="true"><span><span class="mk y"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/></svg></span> Included</span><span><span class="mk p"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 1a7 7 0 0 1 0 14z"/></svg></span> Partly, or paid extra</span><span><span class="mk n"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/></svg></span> Not offered</span></p>
+    </div>
+    <div class="side">
+    <div class="tbl" data-reveal="up">
+      <table>
+          <colgroup><col class="lab"><col><col><col></colgroup>
+          <thead><tr><td></td><th scope="col" class="own">Folio</th><th scope="col">A site builder</th><th scope="col">A self-hosted CMS</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">Edit on the page itself</th><td><span class="mk y"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/></svg><span class="sr">Included</span></span></td><td><span class="mk y"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/></svg><span class="sr">Included</span></span></td><td><span class="mk n"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/></svg><span class="sr">Not offered</span></span></td></tr>
+          <tr><th scope="row">Use your own front end</th><td><span class="mk y"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/></svg><span class="sr">Included</span></span></td><td><span class="mk n"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/></svg><span class="sr">Not offered</span></span></td><td><span class="mk p"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 1a7 7 0 0 1 0 14z"/></svg><span class="sr">Partly, or a paid extra</span></span></td></tr>
+          <tr><th scope="row">Every change kept, with undo</th><td><span class="mk y"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/></svg><span class="sr">Included</span></span></td><td><span class="mk p"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 1a7 7 0 0 1 0 14z"/></svg><span class="sr">Partly, or a paid extra</span></span></td><td><span class="mk y"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/></svg><span class="sr">Included</span></span></td></tr>
+          <tr><th scope="row">Publish on a schedule</th><td><span class="mk y"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/></svg><span class="sr">Included</span></span></td><td><span class="mk y"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/></svg><span class="sr">Included</span></span></td><td><span class="mk p"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 1a7 7 0 0 1 0 14z"/></svg><span class="sr">Partly, or a paid extra</span></span></td></tr>
+          <tr><th scope="row">Roles and approvals</th><td><span class="mk y"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/></svg><span class="sr">Included</span></span></td><td><span class="mk p"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 1a7 7 0 0 1 0 14z"/></svg><span class="sr">Partly, or a paid extra</span></span></td><td><span class="mk p"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 1a7 7 0 0 1 0 14z"/></svg><span class="sr">Partly, or a paid extra</span></span></td></tr>
+          <tr class="more"><th scope="row">Images resized for you</th><td><span class="mk y"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/></svg><span class="sr">Included</span></span></td><td><span class="mk y"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/></svg><span class="sr">Included</span></span></td><td><span class="mk n"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/></svg><span class="sr">Not offered</span></span></td></tr>
+          <tr class="more"><th scope="row">Pages in several languages</th><td><span class="mk y"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/></svg><span class="sr">Included</span></span></td><td><span class="mk p"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 1a7 7 0 0 1 0 14z"/></svg><span class="sr">Partly, or a paid extra</span></span></td><td><span class="mk p"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 1a7 7 0 0 1 0 14z"/></svg><span class="sr">Partly, or a paid extra</span></span></td></tr>
+          <tr class="more"><th scope="row">Run it on your own servers</th><td><span class="mk p"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 1a7 7 0 0 1 0 14z"/></svg><span class="sr">Partly, or a paid extra</span></span></td><td><span class="mk n"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/></svg><span class="sr">Not offered</span></span></td><td><span class="mk y"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/></svg><span class="sr">Included</span></span></td></tr>
+          <tr class="more"><th scope="row">Export everything, any day</th><td><span class="mk y"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/></svg><span class="sr">Included</span></span></td><td><span class="mk n"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/></svg><span class="sr">Not offered</span></span></td><td><span class="mk y"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/></svg><span class="sr">Included</span></span></td></tr>
+          <tr class="more"><th scope="row">Help from a person</th><td><span class="mk y"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/></svg><span class="sr">Included</span></span></td><td><span class="mk p"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 1a7 7 0 0 1 0 14z"/></svg><span class="sr">Partly, or a paid extra</span></span></td><td><span class="mk n"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/></svg><span class="sr">Not offered</span></span></td></tr>
+          <tr class="more"><th scope="row">Five editors, a month</th><td>€60</td><td>€45</td><td>Your servers</td></tr>
+          </tbody>
+      </table>
+    </div>
+    <div class="foot" data-reveal="up">
+      <label class="all btn btn--secondary"><input type="checkbox" id="cmp-all"><span class="open">Show all 11 rows</span><span class="less">Show five rows</span></label>
+    </div>
+    </div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
