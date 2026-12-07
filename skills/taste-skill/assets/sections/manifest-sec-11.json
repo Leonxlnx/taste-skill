@@ -164,5 +164,34 @@
    "state:crossfade"
   ],
   "summary": "A morning told in four photographs read one at a time, like a roll on a light box: one large square frame in columns 1 to 7; in columns 9 to 12 the h2 at the top, the open frame's hour set large with one sentence, and the four frames as small square thumbnails at the foot. The thumbnails are tabs; the photograph and the hour change together."
+ },
+ {
+  "id": "sec-photo-story-word-and-photo-lines",
+  "file": "assets/sections/sec-photo-story-word-and-photo-lines.html",
+  "kinds": [
+   "place",
+   "product",
+   "studio"
+  ],
+  "form": "photo-story",
+  "needs": {
+   "heading": "three short words without descenders (no g, j, p, q, y), the trade's materials or steps",
+   "photos": "6 photographs, two per word, crops that hold at about 2:1",
+   "lead": "one paragraph of 15-20 words and one text link",
+   "demoPhotos": [
+    "assets/photos/img/m61667266-1200.webp",
+    "assets/photos/img/m126382736-1200.webp",
+    "assets/photos/img/m61726441-1200.webp",
+    "assets/photos/img/m62188362-1200.webp",
+    "assets/photos/img/m62096179-1200.webp",
+    "assets/photos/img/m61660665-1200.webp"
+   ]
+  },
+  "motion": [
+   "hover:line",
+   "reveal:clip",
+   "reveal:up"
+  ],
+  "summary": "Three words and six photographs set as three full lines from edge to edge: each line a word in the display face about 270px high on the left line and two photographs cut to the same height that take the rest of it, so the words read down as one sentence; under them one short paragraph and a text link in columns 7 to 12."
  }
 ]
