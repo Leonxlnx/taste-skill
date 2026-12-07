@@ -226,5 +226,31 @@
    "hover:fill"
   ],
   "summary": "A panel in a deep shade of the brand colour holds still (position: sticky) with the heading, one line and a wide photograph while a long, dense list of the year's courses scrolls beside it, rows set apart by space."
+ },
+ {
+  "id": "sec-team-line-with-drifting-name-tags",
+  "file": "assets/sections/sec-team-line-with-drifting-name-tags.html",
+  "kinds": [
+   "place",
+   "product",
+   "service"
+  ],
+  "form": "team",
+  "needs": {
+   "people": "15-25 (20 fill the four rows), a name and a role of one or two words each; no portraits",
+   "photos": "1 wide of the place at work",
+   "heading": "3-5 words with the count",
+   "line": "one sentence of 10-16 words",
+   "demoPhotos": [
+    "assets/photos/img/m62311875-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:clip",
+   "scroll:line"
+  ],
+  "summary": "The whole crew as a credits roll without portraits: four rows of five names in the display face with the role under each, drifting sideways with the scroll in opposite directions, under a centred heading and over one wide photograph of the place at work."
  }
 ]
