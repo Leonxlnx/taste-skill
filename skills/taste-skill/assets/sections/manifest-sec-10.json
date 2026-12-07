@@ -47,5 +47,27 @@
    "hover:tab"
   ],
   "summary": "Three equal tabs across the page and one panel under them: what is checked in that room as a table of four rows with who signs it off, beside a photograph of the room on six columns. The tabs are radio inputs and work with no script."
+ },
+ {
+  "id": "sec-integrations-three-install-cards",
+  "file": "assets/sections/sec-integrations-three-install-cards.html",
+  "kinds": [
+   "software",
+   "tech"
+  ],
+  "form": "integrations",
+  "needs": {
+   "ways": "3 ways in, each a name, one line and one command",
+   "partners": "4 names with a mark (what it runs on)",
+   "words": "a heading, one line, a link"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger",
+   "reveal:up",
+   "click:copy (the button says Copied for two seconds)",
+   "hover:button"
+  ],
+  "summary": "Three equal cards, one per way in: a line glyph, the name, one line and a field with the one command to run and a working copy button. Under them one quiet row of what it runs on and a link to the library."
  }
 ]
