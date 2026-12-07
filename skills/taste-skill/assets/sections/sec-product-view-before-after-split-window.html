@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-product-view-before-after-split-window</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-product-view-before-after-split-window: the same data twice in one frame. The h2 left and one line right;
+   under them one wide frame across the wrap, split down the middle by a 2px line in the ink. The left half is how
+   the work looks today: a spreadsheet drawn small and grey, many cells, one broken formula. The right half is the
+   product: the same five items as a clean list at reading size, one of them marked in the accent. Each half is
+   named in its upper corner (the old way, the product's name). The frame is drawn open from the left, so the old
+   half shows first and the product arrives after it. On a phone the halves stack, the old one cropped short above
+   the product. */
+[data-pattern="sec-product-view-before-after-split-window"] {
+  & .head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; margin-bottom: var(--head-gap); }
+  & h2 { grid-column: 1 / span 6; text-wrap: balance; }
+  & .head p { grid-column: 9 / -1; max-width: 32ch; color: var(--muted); }
+  & .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: var(--r-lg); overflow: clip; font-variant-numeric: tabular-nums; }
+  & .side { display: grid; align-content: start; gap: var(--s-6); min-height: 520px; padding: var(--s-7); }
+  & .name { font-weight: 600; }
+  & .old { background: var(--surface); color: var(--muted); border-right: 2px solid var(--ink); }
+  & .sheet { display: grid; grid-template-columns: 28px 1.6fr repeat(4, 1fr); font-size: 12px; line-height: 1; background: var(--bg); }
+  & .sheet span { display: flex; align-items: center; min-height: 28px; padding: 0 6px; box-shadow: inset -1px -1px 0 var(--line); white-space: nowrap; overflow: hidden; }
+  & .sheet .hd { justify-content: center; background: var(--surface); }
+  & .sheet .err { color: var(--ink); font-weight: 600; }
+  & .new { background: var(--bg); border-radius: 0 var(--r-lg) var(--r-lg) 0; box-shadow: inset 0 0 0 1px var(--line); }
+  & .list { display: grid; gap: var(--s-2); }
+  & .row { display: grid; grid-template-columns: minmax(0, 1fr) 72px 96px; align-items: center; gap: var(--s-4); min-height: 56px; padding: 0 var(--s-4); border-radius: var(--r-md); font-size: 16px; }
+  & .row.on { background: color-mix(in oklab, var(--accent) 10%, var(--bg)); }
+  & .row > :nth-child(2) { text-align: right; color: var(--muted); }
+  & .row > :last-child { justify-self: end; font-size: var(--t-small); color: var(--muted); }
+  & .row.on > :last-child { padding: 4px 10px; border-radius: 99px; background: var(--accent); color: var(--accent-ink); font-weight: 500; }
+}
+@media (max-width: 899px) {
+  [data-pattern="sec-product-view-before-after-split-window"] {
+    & .head { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-4); }
+    & :is(h2, .head p) { grid-column: 1; }
+    & .pair { grid-template-columns: minmax(0, 1fr); }
+    & .side { min-height: 0; padding: var(--s-5); gap: var(--s-4); }
+    & .old { height: 220px; overflow: clip; border-right: 0; border-bottom: 2px solid var(--ink); }
+    & .new { border-radius: 0 0 var(--r-lg) var(--r-lg); }
+    & .sheet { width: 520px; }
+    & .row { grid-template-columns: minmax(0, 1fr) 48px auto; gap: var(--s-3); padding: 0 var(--s-3); min-height: 52px; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-product-view-before-after-split-window" class="brand-product ground-base">
+<div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">The stock sheet, retired</h2>
+      <p data-reveal="up">Shelfwise keeps the count your spreadsheet tried to, and tells you what to reorder.</p>
+    </div>
+    <div data-reveal="clip">
+      <div class="pair">
+        <div class="side old" role="img" aria-label="Before: a stock spreadsheet with many small cells and a broken formula">
+          <p class="name">The spreadsheet</p>
+          <div class="sheet" aria-hidden="true">
+            <span class="hd"></span><span class="hd">A</span><span class="hd">B</span><span class="hd">C</span><span class="hd">D</span><span class="hd">E</span>
+            <span class="hd">1</span><span>item</span><span>qty</span><span>min</span><span>order?</span><span>cost</span>
+            <span class="hd">2</span><span>Oat milk 1l</span><span>14</span><span>24</span><span>=IF(B2&lt;C2</span><span>33.60</span>
+            <span class="hd">3</span><span>beans 1kg (new)</span><span>31</span><span>12</span><span>no</span><span>558</span>
+            <span class="hd">4</span><span>Cups 8oz</span><span>400?</span><span>500</span><span class="err">#REF!</span><span></span>
+            <span class="hd">5</span><span>lids</span><span>1,200</span><span>500</span><span>no</span><span>48.00</span>
+            <span class="hd">6</span><span>Syrup vanilla</span><span>3</span><span></span><span class="err">#REF!</span><span>27</span>
+            <span class="hd">7</span><span>beans 1kg OLD</span><span>0</span><span>12</span><span>yes</span><span>0</span>
+            <span class="hd">8</span><span></span><span></span><span></span><span></span><span></span>
+            <span class="hd">9</span><span>TOTAL</span><span></span><span></span><span></span><span class="err">#REF!</span>
+            <span class="hd">10</span><span></span><span></span><span></span><span></span><span></span>
+            <span class="hd">11</span><span>ask Mia re cups</span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+        <div class="side new" role="img" aria-label="Shelfwise: five items with their counts; oat milk is marked to reorder">
+          <p class="name">Shelfwise</p>
+          <div class="list">
+            <p class="row on"><span>Oat milk, 1 l</span><span>14</span><span>Reorder</span></p>
+            <p class="row"><span>Coffee beans, 1 kg</span><span>31</span><span>Fine</span></p>
+            <p class="row"><span>Cups, 8 oz</span><span>400</span><span>Low</span></p>
+            <p class="row"><span>Lids</span><span>1,200</span><span>Fine</span></p>
+            <p class="row"><span>Vanilla syrup</span><span>3</span><span>Fine</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
