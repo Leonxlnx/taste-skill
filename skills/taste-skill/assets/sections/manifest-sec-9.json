@@ -460,5 +460,33 @@
    "hover:zoom"
   ],
   "summary": "Many notes in little room: a large heading with the archive link at its right, then six notes as a list in two columns, each a 120px square thumbnail with the title at 20px and the date beside it; 40px between rows, no cards, no rules; on a phone one column with 88px thumbnails."
+ },
+ {
+  "id": "sec-shop-one-wide-banner-and-three-tiles",
+  "file": "assets/sections/sec-shop-one-wide-banner-and-three-tiles.html",
+  "kinds": [
+   "product",
+   "studio"
+  ],
+  "form": "shop",
+  "needs": {
+   "photos": "1 at 21:9 (at least 1800px wide) and 3 at 4:3",
+   "goods": "the newest: a name, one sentence, a price; three older: a name and a price",
+   "lead": "none",
+   "demoPhotos": [
+    "assets/photos/img/m61681452-1200.webp",
+    "assets/photos/img/m58793387-1200.webp",
+    "assets/photos/img/m58811588-1200.webp",
+    "assets/photos/img/m130857602-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:clip",
+   "reveal:up",
+   "reveal:stagger",
+   "hover:zoom"
+  ],
+  "summary": "The newest thing first: one 21:9 photograph across the columns with one line of words under it (the name in the display face at the left, one sentence in the middle, the button with its price at the right), then 64px lower three equal tiles for the three before it (4:3 photograph, name with price); on a phone a 4:3 banner with its words stacked and the three as short rows with a square thumbnail."
  }
 ]
