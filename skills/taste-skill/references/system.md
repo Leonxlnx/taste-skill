@@ -142,7 +142,7 @@ Only the dealt large-wordmark option adds `data-wordmark="large"` to the footer.
 - `.fact-line` styles one line under a picture. Add `.fact-line--beside` when it sits alongside. Content and length are in `copy.md`, house rule 1.
 - Use `section.own[data-own]` for a composed section. Put its scoped rules in `<style id="own-css">` after the kit styles or link `own.css` there. See `compose.md` for the markup and interaction limits.
 - A text moment rides on a heading. For a standalone main claim use `.section.statement.section--thin`.
-- `.hero--peek` lets the dealt hero window cross the fold. `.hero-book` docks a booking row inside the hero's wrap. See `layout-v4.md`, The hero.
+- `.hero--peek` lets the dealt hero window cross the fold. `.hero-book` is the booking row, in the place the plan deals (the hero's foot or words column, `.book-after`, `.nav-book`, `.book-ride`). See `layout-v4.md`, The hero.
 - Photo compositions and closes keep the markup in `sections-library.md`. `.btn--xl` fits the closing row.
 
 ## Story parts

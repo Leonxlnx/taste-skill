@@ -87,3 +87,23 @@ export function heroMatch(plan, built, heroes) {
   return [{ check: 'hero-match', where: 'hero ' + label, msg,
     fix: 'copy the hero section of <skill>/assets/layout/' + hero.demo + ' with the attributes the PLAN\'s hero lines print, and keep its composition (' + describe(sig) + '); a hero the brief prescribes is planned with start.mjs plan --hero <id>, never built in place of the dealt one' }];
 }
+
+// The booking bar's place (deal.mjs BOOK_PLACES, plan.json bookPlace) against where the built page's bar stands at
+// 1440x900 (layout-check.js lyRules.bookPlace, check.mjs's hero sig.book): the gate's book-match. A plan with no
+// booking bar or no dealt place (before deal-1 item 6) is not held; a page with no bar at all is deal-drift's.
+export const BOOK_WHERE = {
+  foot: "on the hero's foot, inside its .wrap after .hero-text",
+  words: "in the hero's words column, under the lead (.hero__text)",
+  section: 'in a short band right after the hero (main > section.book-after)',
+  nav: "in the nav's panel, opened by its main button (details.nav-book in .nav__actions)",
+  ride: 'on a compact bar right after the hero that rides under the nav (div.book-ride, sticky)',
+};
+export function bookMatch(plan, built) {
+  if (!plan?.heroBook || !plan.bookPlace || !built) return [];
+  const got = Array.isArray(built.book) ? built.book : [];
+  if (!got.length || (got.length === 1 && got[0] === plan.bookPlace)) return [];
+  const where = got.map(p => BOOK_WHERE[p] || p).join(' and ');
+  const msg = 'The booking bar at 1440 stands ' + where + ' and the plan dealt it ' + BOOK_WHERE[plan.bookPlace] + ', so move it there' + (got.length > 1 ? ' and keep only that one' : '') + '.';
+  return [{ check: 'book-match', where: 'booking bar ' + plan.bookPlace, msg,
+    fix: 'put the one form.hero-book ' + BOOK_WHERE[plan.bookPlace] + ', as the PLAN\'s booking line says (<skill>/assets/layout/hero-place.html shows each place in a comment); the full form stays at the close' }];
+}

@@ -1027,12 +1027,12 @@ if (cmd === 'deal') {
     '--subjects', String(opt('subjects', 1)), ...(opt('no-recent') ? ['--no-recent'] : []),
     // a hero the brief prescribes is planned as given, so deal-drift holds the page to it (#223)
     // a kept deal names its hero and form: printed again, never dealt or recorded again
-    ...(keep ? ['--hero', keep.hero, ...(keep.heroForm ? ['--form', keep.heroForm] : []), ...(keep.heroScale ? ['--scale', keep.heroScale] : []), ...(keep.heroAlign ? ['--align', keep.heroAlign] : []), '--no-record'] : typeof opt('hero') === 'string' ? ['--hero', opt('hero')] : []),
+    ...(keep ? ['--hero', keep.hero, ...(keep.heroForm ? ['--form', keep.heroForm] : []), ...(keep.heroScale ? ['--scale', keep.heroScale] : []), ...(keep.heroAlign ? ['--align', keep.heroAlign] : []), ...(keep.heroBook ? ['--book-place', keep.bookPlace || 'foot'] : []), '--no-record'] : typeof opt('hero') === 'string' ? ['--hero', opt('hero')] : []),
     ...(opt('view') === 'wide' ? ['--view','wide'] : []), ...(page === 'gaming' && !assets.has('art') ? ['--illustrate'] : []), '--history', path.join(dir, 'layout-history.json'),
     ...(action ? ['--action', action] : []), ...(bookingSubject ? ['--booking', bookingSubject] : []), ...(opt('no-record') && !keep ? ['--no-record'] : []),
   ]);
   // the headline scale and alignment deal.mjs dealt within the template's (deal-1 item 3): printed, recorded, measured
-  const { hero, form, book, peekLine, bookLine, scale: heroScale, align: heroAlign, scaleLine, alignLine } = dealtHero;
+  const { hero, form, book, bookPlace, peekLine, bookLine, scale: heroScale, align: heroAlign, scaleLine, alignLine } = dealtHero;
   const variant = keep ? keep.heroVariant || null : dealtHero.variant;
   const peek = keep ? !!keep.heroPeek : dealtHero.peek;
   const ownFormClose = opt('last-section') === 'form';
@@ -1294,7 +1294,7 @@ if (cmd === 'deal') {
     rhythm,
     actionColour, footerWordmark, headline, ...(requestedMascot ? {mascot: placements} : {}), ...(shows ? {shows} : {}),
     version: '2.5.4', kind: page, pageType, trade: trade || null, temper, temperWhy, sections, palette: artPalette ? "art" : palette.id, type: type.id,
-    hero: hero.id, ...(variant ? {heroVariant:variant} : {}), ...(form ? { heroForm: form } : {}), heroScale, ...(heroAlign ? { heroAlign } : {}), heroPeek: peek, heroBook: book, entrance: entrance.id, reveals, nav: layout.nav, footer: layout.footer,
+    hero: hero.id, ...(variant ? {heroVariant:variant} : {}), ...(form ? { heroForm: form } : {}), heroScale, ...(heroAlign ? { heroAlign } : {}), heroPeek: peek, heroBook: book, ...(book && bookPlace ? { bookPlace } : {}), entrance: entrance.id, reveals, nav: layout.nav, footer: layout.footer,
     close, buttons: layout.buttons, mark: layout.mark, grounds: layout.grounds, density: layout.density,
     align: gradient?.slot === 'close' && layout.align !== 'left' ? 'centred heads on proof, left on the closing band' : layout.align, pictures: layout.pictures, compositions: comps, own: sections < 6 ? 1 : 2,
     ideas: ideas.map(s => s.id), sub: Object.keys(sub), moments: motion.picks.map(m => m.id), rides: motion.rides, thirds: motion.thirds || {}, big,
@@ -1343,7 +1343,8 @@ if (cmd === 'deal') {
   else line('hero', hero.id + (form ? ' data-form="' + form + '"' : '') + ': copy the hero section of ' + ref + '/assets/layout/' + hero.demo + (form === 'foot' ? ' · Use a photograph with a calm lower left at both crops. Fall back to bleed when it has none.' : '') + (['split','collage'].includes(hero.id) && page === 'software' && headline === 'across' ? ' · For a work-led window add data-work-window.' : '') + (peek ? ' · ' + peekLine : '') + (sceneHero ? '. Use the dealt scene for the hero visual and entrance.' : '') + heroPairLine);
   line('hero size', scaleLine);
   if (alignLine) line('hero align', alignLine);
-  if (book) console.log('  ' + bookLine);
+  // where the booking bar stands, dealt per page (deal.mjs BOOK_PLACES); the gate's book-match holds the page to it
+  if (book) line('booking', bookLine);
   if (action === 'trial') line('destination','Use a link button to the app. With no address use https://app.brand.example/signup and data-needs="sign-up address". List it first under Client must supply.');
   if (action === 'link') line('destination','Use a link button to the store, download or app page. With no address use a reserved URL such as https://store.brand.example/ and data-needs="store address". List it first under Client must supply. No form.');
   if (page === 'service') line('work', 'Use supplied project titles or caption the kinds of work. List every stand-in with its section first under Client must supply. Give process steps their deliverables and only durations from the brief.');

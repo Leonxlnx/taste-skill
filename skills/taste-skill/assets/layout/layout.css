@@ -222,13 +222,13 @@ html:is([data-buttons="arrow"], [data-buttons="block"]) .hero--photo[data-box="n
   line-height: 1.104; text-box: trim-start cap alphabetic;
 }
 :is(.hero--place, :root[data-type="place"] .hero--photo) .hero__lead { font-size: var(--t-lead); line-height: 1.5; max-width: 40ch; color: var(--muted); }
-:is(.hero--place, :root[data-type="place"] .hero--photo) .hero__text > .btn-row { margin-top: var(--s-5); }
+:is(.hero--place, :root[data-type="place"] .hero--photo) .hero__text > :is(.btn-row, .hero-book, .hero-book-link) { margin-top: var(--s-5); }
 :is(.hero--place, :root[data-type="place"] .hero--photo) .btn { height: 48px; }
 :is(.hero--place, :root[data-type="place"] .hero--photo) .hero__facts { display: none; }
 @media (max-width: 1023px) {
   .hero--place, :root[data-type="place"] .hero--photo { --photo: min(56vw, calc(var(--vh100, 100svh) * .46)); }
   :is(.hero--place, :root[data-type="place"] .hero--photo) .hero__text { display: flex; flex-direction: column; gap: var(--s-5); }
-  :is(.hero--place, :root[data-type="place"] .hero--photo) .hero__text > .btn-row { margin-top: 0; }
+  :is(.hero--place, :root[data-type="place"] .hero--photo) .hero__text > :is(.btn-row, .hero-book, .hero-book-link) { margin-top: 0; }
 }
 /* a tablet held upright (820x1180): a 56vw photograph would leave a third of the screen empty under
    the button, so the photograph grows to a little over half the screen (656 at 820x1180) */
@@ -239,7 +239,7 @@ html:is([data-buttons="arrow"], [data-buttons="block"]) .hero--photo[data-box="n
   .hero--place, :root[data-type="place"] .hero--photo { --photo: 75vw; }
   :is(.hero--place, :root[data-type="place"] .hero--photo) .hero__text > h1 { line-height: 1.156; }
   :is(.hero--place, :root[data-type="place"] .hero--photo) .hero__lead { font-size: var(--t-lead); line-height: 1.5; }
-  :is(.hero--place, :root[data-type="place"] .hero--photo) .hero__text > .btn-row { margin-top: 0; }
+  :is(.hero--place, :root[data-type="place"] .hero--photo) .hero__text > :is(.btn-row, .hero-book, .hero-book-link) { margin-top: 0; }
   /* a photograph whose phone source is tall enough (data-phone-fill: photos.mjs prints it with its 4:5 phone crop,
      or with a phone sizes term that covers a 4:5 box) takes what the words leave of the first screen, from --photo
      (390x292 at 390) to 4:5 (390x488), so the screen ends on the button, never on an empty band under it (a 390x844
@@ -703,6 +703,48 @@ main > .hero:has(> .wrap > .hero-book) > .wrap {
   :root[data-type="service"] main > .hero--photo:has(.hero-book) { --photo: min(calc(var(--vh100, 100svh) * .32), 70vw); }
 }
 
+/* The booking bar's other places (deal.mjs BOOK_PLACES, the PLAN's booking line; layout-check.js lyRules.bookPlace
+   measures which one a page built and the gate's book-match holds it to the dealt one). The same form.hero-book in each:
+   foot (above: docked on the hero's foot), and these four. */
+/* words: the fields in the hero's words column, under the lead, in place of its button row */
+.hero .hero__text > .hero-book {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); align-items: end; gap: var(--s-3);
+  max-width: 36rem; margin-top: var(--s-6); padding: 0; border: 0; background: none;
+}
+.hero .hero__text > .hero-book > :is(button, .btn) { grid-column: 1 / -1; justify-self: start; }
+.hero .hero__text > .hero-book > small { grid-column: 1 / -1; align-self: start; }
+/* section: a short band right after the hero (main > section.book-after), its h2 beside the one-row bar */
+main > .book-after { padding-block: var(--s-8); background: var(--surface); }
+main > section.section.book-after > .wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-4) var(--gutter); align-items: center; }
+main > section.section.book-after > .wrap > h2 { grid-column: 1 / span 4; }
+main > section.section.book-after > .wrap > .hero-book { grid-column: 5 / -1; }
+main > .book-after h2 { margin: 0; font-size: min(var(--t-h2, 56px), 44px); }
+main > .book-after .hero-book { background: var(--bg); }
+/* nav: the nav's main button (the summary) opens the bar as a panel under the nav */
+.nav-book > summary { list-style: none; cursor: pointer; }
+.nav-book > summary::-webkit-details-marker { display: none; }
+.nav-book > .hero-book {
+  position: absolute; top: 100%; left: 0; right: 0; width: min(100% - 2 * var(--gut), var(--container)); margin: 0 auto;
+  border-top: 0; border-radius: 0 0 var(--r-md) var(--r-md);
+}
+@media (max-width: 1023px) { .nav__actions > .nav-book { display: block; } }
+/* ride: a compact bar right after the hero; it rides under the nav for the rest of the page */
+main > .book-ride { position: sticky; top: var(--nav); z-index: 40; padding-block: var(--s-3); background: var(--bg); }
+main > .book-ride > .hero-book { width: min(100% - 2 * var(--gut), var(--container)); margin: 0 auto; padding: 0; border: 0; background: none; align-items: center; gap: var(--s-3); }
+.book-ride .field { display: flex; align-items: center; gap: var(--s-2); white-space: nowrap; }
+.book-ride .field :is(input, select) { height: 44px; }
+main > .book-ride > .hero-book-link { display: none; }
+@media (max-width: 850px) {
+  main > section.section.book-after > .wrap > :is(h2, .hero-book) { grid-column: 1 / -1; }
+  main > .book-ride { position: static; padding-inline: var(--gut); }
+  main > .book-ride > .hero-book { display: none; }
+  main > .book-ride > .hero-book-link { display: inline-flex; width: 100%; justify-content: center; }
+}
+@media (max-width: 639px) {
+  .hero .hero__text > .hero-book:is([data-phone-link], :has(+ .hero-book-link)) { display: none; }
+  .hero .hero__text > .hero-book-link { align-self: stretch; justify-content: center; }
+}
+
 /* Previous split markup may still contain a definition list. Keep it in the copy stack. */
 .hero--split .hero__text > :is(.hero-facts,.hero__facts) {
   display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); margin-top: var(--s-2); padding: 0; border: 0;
@@ -711,7 +753,7 @@ main > .hero:has(> .wrap > .hero-book) > .wrap {
 
 :root .hero--place[data-form="split"] .hero__text { gap: 0; }
 :root .hero--place[data-form="split"] .hero__text > .hero__lead { margin-top: var(--s-5); }
-:root .hero--place[data-form="split"] .hero__text > .btn-row { margin-top: var(--s-6); }
+:root .hero--place[data-form="split"] .hero__text > :is(.btn-row, .hero-book, .hero-book-link) { margin-top: var(--s-6); }
 
 /* buttons keep the page's one hover (system.css, motion.css: the fill steps, the arrow moves 3px, the
    press sinks 1px; no shadow on a button, ST-105); a text link draws its underline from the left */

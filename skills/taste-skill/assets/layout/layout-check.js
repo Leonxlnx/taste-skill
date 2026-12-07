@@ -123,6 +123,31 @@ window.lyRules = (() => {
       [...hero.querySelectorAll('a[href]')].find(a => a.getAttribute('href') === form.getAttribute('action') && visible(a));
     return visible(form) || visible(link) || visible(band?.querySelector('summary')) ? form : null;
   }
+  // where the page's booking bar stands (deal.mjs BOOK_PLACES; the gate's book-match holds it to the dealt place):
+  // foot (in the hero, below its words), words (in the hero's words column), nav (in the header: the nav's button opens
+  // it), ride (outside the hero, on a sticky or fixed bar), section (in the first block after the hero). Every place a
+  // working bar (form.hero-book with two fields and a submit) stands in, in page order; a bar elsewhere (the close's
+  // full form is no .hero-book) is not counted. On a phone the hero's bar may sit in its band after the hero: still foot.
+  function bookPlace(hero) {
+    const bars = [...document.querySelectorAll('.hero-book:is(form,[role="form"])')].filter(f =>
+      f.querySelectorAll('input:not([type=hidden]),select').length >= 2 && f.querySelector('button:not([type]),button[type=submit],input[type=submit]'));
+    let after = hero?.nextElementSibling;
+    while (after && after.matches('details.booking-band, script, template, style')) after = after.nextElementSibling;
+    const places = [];
+    for (const f of bars) {
+      let place = null;
+      if (f.closest('header, .nav, body > nav')) place = 'nav';
+      else if (hero && (hero.contains(f) || f.closest('details.booking-band') === hero.nextElementSibling)) place = f.closest('.hero__text, .hero-text') ? 'words' : 'foot';
+      else {
+        let rides = false;
+        for (let e = f; e && e !== document.body && !e.matches('main'); e = e.parentElement) if (/sticky|fixed/.test(getComputedStyle(e).position)) { rides = true; break; }
+        if (rides) place = 'ride';
+        else if (after && after.contains(f)) place = 'section';
+      }
+      if (place && !places.includes(place)) places.push(place);
+    }
+    return places;
+  }
   function holdsStage(section) {
     if (section.matches('.mo-cl__under') && section.parentElement?.matches('[data-moment="closing-lift"].is-live') &&
         section.previousElementSibling?.matches('.mo-cl__sheet') && getComputedStyle(section).position === 'sticky') return true;
@@ -472,10 +497,12 @@ window.lyRules = (() => {
       h1: size < 80 ? 'quiet' : size < 119 ? 'large' : 'display',
       height: ratio < .9 ? 'short' : ratio <= 1.06 ? 'screen' : 'tall',
       ...(hero.matches('[data-big-scene]') || hero.querySelector('[data-big-scene]') ? { scene: true } : {}),
+      // where the booking bar stands (bookPlace), for the gate's book-match; absent with no bar
+      ...(() => { const b = bookPlace(hero); return b.length ? { book: b } : {}; })(),
       px: Math.round(size),
     };
   }
-  return {faqAnswers,choiceStatus,isPeek,peek,peekNeed,peekFrame,picks,edgePicture,edgeWords,itemRail,mirrored,booking,colour,air,holdsStage,stickyStage,fullPicture,emptyRun,blankRun,explaining,fact,page,still,counters,changedCounters,heroSig};
+  return {faqAnswers,choiceStatus,isPeek,peek,peekNeed,peekFrame,picks,edgePicture,edgeWords,itemRail,mirrored,booking,bookPlace,colour,air,holdsStage,stickyStage,fullPicture,emptyRun,blankRun,explaining,fact,page,still,counters,changedCounters,heroSig};
 })();
 
 window.lyCheck = function lyCheck(opts = {}) {

@@ -62,7 +62,7 @@ record, a sum, a booking, a character), with the same identity and a legible cha
 | Projects, rooms or goods with facts | Case rows or an index with a fact line per item |
 | Two states | Toggle or divider |
 | Hours or a schedule | Print identical days together. Use a day bar only for differences |
-| A dated stay, table or class | Booking bar on the hero, full form at the close |
+| A dated stay, table or class | Booking bar where the PLAN's booking line puts it (dealt per page), full form at the close |
 | Items sold or served | A captioned row of their pictures |
 | Goods sold here | Configurator or order pad within the first three sections |
 | Photographs with words | A dealt composition (`sections-library.md`) |

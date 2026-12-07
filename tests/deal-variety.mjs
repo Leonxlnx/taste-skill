@@ -87,7 +87,7 @@ for (const kind of kindsToRun) {
     assert(printed.startsWith('==== PLAN'));
     // the headline scale and alignment are dealt per page within the template's (deal-1 item 3); no wide view is dealt
     // on its own (audit-1: it forced the headline above the window), only a lively game's world on its photo hero
-    assert.deepEqual(Object.keys(p).sort(), [...keys, 'heroScale', ...(p.heroAlign ? ['heroAlign'] : []), ...(p.hero === 'place' ? ['heroForm'] : []), ...((p.temper !== 'quiet' && kind==='gaming' && p.hero==='photo') ? ['heroVariant'] : [])].sort());
+    assert.deepEqual(Object.keys(p).sort(), [...keys, 'heroScale', ...(p.heroAlign ? ['heroAlign'] : []), ...(p.heroBook ? ['bookPlace'] : []), ...(p.hero === 'place' ? ['heroForm'] : []), ...((p.temper !== 'quiet' && kind==='gaming' && p.hero==='photo') ? ['heroVariant'] : [])].sort());
     {
       const entry = JSON.parse(fs.readFileSync(path.join(root, 'assets/layout/heroes.json'), 'utf8')).heroes.find(h => h.id === p.hero);
       assert((entry.scales || ['quiet']).includes(p.heroScale), kind + '/' + i + ': scale ' + p.heroScale + ' is not one ' + p.hero + ' takes');
@@ -237,6 +237,8 @@ for (const kind of kindsToRun) {
     if (p.hero === 'product') assert(['photo', 'art', 'object'].some(a => assets.includes(a)), kind + '/' + i + ': the product hero with no picture of the product');
     assert.equal(p.heroBook, kind === 'place' && action === 'booking' && !!booking);
     if (p.heroBook) assert.equal(p.close, 'close-form');
+    // the booking bar's place is dealt with it (deal-1 item 6)
+    if (p.heroBook) assert(['foot', 'words', 'section', 'nav', 'ride'].includes(p.bookPlace), kind + '/' + i + ': a booking page with no dealt bar place');
     if (action === 'trial' || action === 'visit') {
       assert.notEqual(p.close, 'close-form');
       assert(!('form' in p.compositions));

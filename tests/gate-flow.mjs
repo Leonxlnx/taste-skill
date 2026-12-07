@@ -671,6 +671,22 @@ for (const whole of [false, true]) {
   check(r.last === 'GATE: PASS', `  the photograph built as dealt passes (${r.last})`, r.out);
 }
 
+// ---------------------------------------------------------------- 17. book-match: the booking bar where the deal put it
+// the plan dealt the bar to the nav's panel; the layout check's 1440 hero says where the page's bar stands (deal-1 item 6)
+{
+  const dir = project('none', 'Frame sizes', 'Frame');
+  fs.writeFileSync(path.join(dir, '.taste-skill', 'plan.json'), JSON.stringify({ version: '2.5.4', hero: 'photo', heroScale: 'quiet', heroAlign: 'left', heroBook: true, bookPlace: 'nav', moments: [], scene: null }));
+  const built = book => fs.writeFileSync(path.join(dir, 'stub.json'), JSON.stringify({ consistency: 'ok', layout: [{ size: '1440x900', hero: { sig: { text: 'over', align: 'left', media: 'behind', bleed: true, h1: 'quiet', height: 'screen', px: 64, book } }, findings: [] }] }));
+  built(['foot']);
+  gate(dir, ['--start', 'index.html']);
+  let r = gate(dir, []);
+  const bm = ((state(dir).found || {}).fails || []).find(f => f.check === 'book-match');
+  check(/^GATE: FAIL 1 /.test(r.last) && bm && /^The booking bar at 1440 stands on the hero's foot.* and the plan dealt it in the nav's panel.*, so move it there\.$/.test(bm.msg), `a bar on the hero's foot where the plan dealt the nav's panel FAILs book-match (${r.last})`, r.out);
+  built(['nav']); touch(dir, 1);
+  r = gate(dir, []);
+  check(r.last === 'GATE: PASS', `  the bar in the nav's panel, as dealt, passes (${r.last})`, r.out);
+}
+
 try { fs.rmSync(TMP, { recursive: true, force: true }); } catch { /* a profile still held: left in the temp folder */ }
 if (failed) { console.error(`\n${failed} check(s) failed`); process.exit(1); }
 console.log('\nall gate flow checks passed');

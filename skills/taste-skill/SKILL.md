@@ -78,8 +78,8 @@ These ten win over everything else in this skill.
    colour [icon-rainbow]. Small diagram visuals in cards (`diagrams.md`).
 8. **At least two sections are your own design for this content** (one on a page under six
    sections), marked `data-own`. What the brief names becomes an element on the page, never a
-   mailto in its place, and the main action comes early: a booking bar on the hero for a stay or a
-   table, the order within the first three sections for a shop.
+   mailto in its place, and the main action comes early: a booking bar for a stay or a table where
+   the PLAN's booking line puts it, the order within the first three sections for a shop.
 9. **Addresses:** street and district only (no street given: the district), no house number,
    postcode or coordinates; no register or VAT numbers; no phone in a real format; contacts on
    `.example`.

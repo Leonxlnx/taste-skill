@@ -50,6 +50,9 @@
   picture stands, the headline's size band and alignment) against the dealt hero's in plan.json (its heroes.json sig, the
   form's for a place form or an across headline, turned to the dealt scale and alignment): a composition other than the
   dealt one FAILs, naming both; a hero a scene holds is the scene's.
+  book-match: where the booking bar (form.hero-book) stands at 1440x900 (check.mjs's hero sig.book: the hero's foot, its
+  words column, the band after the hero, the nav's panel, the bar riding under the nav) against plan.json bookPlace: another
+  place, or bars in two places, FAILs.
   photo-credit: every photograph of assets/img/credits.json the page uses has its line on the credits page the
   footer's credits link opens, that line names every source, and no author is a Commons category.
   photo-product (WARN): a heading names a product of the fact sheet (copy.md Products, else What it is) and its
@@ -720,12 +723,14 @@ function perfFindings(dot, file, files) {
 }
 // hero-match: the built hero's signature (check.mjs at 1440x900) against the dealt hero's (plan.json, heroes.json and its
 // fragments); a plan from before 2.5.4, a plan with no hero or a hero with no signature is not held
-async function heroMatchChecks(dot, built) {
+// (part 'book': book-match, the booking bar's place against the dealt one, plan.json bookPlace)
+async function heroMatchChecks(dot, built, part = 'hero') {
   if (!built) return [];
   let plan = null;
   try { plan = JSON.parse(fs.readFileSync(path.join(dot, 'plan.json'), 'utf8')); } catch { return []; }
   if (plan?.version !== '2.5.4' || !plan.hero) return [];
-  const { loadHeroes, heroMatch } = await import('./lib/hero-sig.mjs');
+  const { loadHeroes, heroMatch, bookMatch } = await import('./lib/hero-sig.mjs');
+  if (part === 'book') return bookMatch(plan, built).map(f => ({ ...f, widths: [1440], from: 'layout' }));
   let heroes;
   try { heroes = loadHeroes(path.join(SKILL, 'assets', 'layout')).heroes; } catch { return []; }
   return heroMatch(plan, built, heroes).map(f => ({ ...f, widths: [1440], from: 'layout' }));
@@ -802,7 +807,7 @@ async function dealDrift(html, dot, kind, page, frame, source) {
       for (const [part,label] of [['heroPeek','hero--peek'],['heroBook','hero-book']]) {
         if (machine[part] !== true || frame[part] || (part === 'heroPeek' && heroOption)) continue;
         const msg = part === 'heroBook'
-          ? 'The hero has 0 booking bars and the plan in ' + which + ' requires 1, so add the hero-book form from hero-place.html inside the hero.'
+          ? 'The page has no booking bar (form.hero-book) and the plan in ' + which + ' requires one' + (machine.bookPlace ? ' at ' + machine.bookPlace : '') + ', so add it where the booking line of the PLAN says (hero-place.html shows each place).'
           : 'The plan in ' + which + ' requires a peek hero and the page has none, so use the hero--peek layout for its product window.';
         fails.push({check:'deal-drift', where:'hero ' + label, msg, fix:msg});
       }
@@ -1388,6 +1393,8 @@ else if (state.fp === FP && state.found && Array.isArray(state.found.crashed) &&
     const dd = await safely('deal-drift', () => dealDrift(renderedHtml || html, dot, kind, html ? relPage : null, b.frame, html), { fails: [], warns: [] });
     // the hero as dealt: its composition at 1440 against the dealt hero's signature (lib/hero-sig.mjs)
     const hm = await safely('hero-match', () => heroMatchChecks(dot, b.heroSig), []);
+    // the booking bar where the deal put it (lib/hero-sig.mjs bookMatch)
+    hm.push(...await safely('book-match', () => heroMatchChecks(dot, b.heroSig, 'book'), []));
     const pp = await safely('photo-product', () => productChecks(html || renderedHtml, dot), []);
     const sig = await safely('signature', () => signatureChecks(html || renderedHtml, dot), []);
     sig.push(...await safely('pattern', async () => (await import('./lib/pattern-check.mjs')).patternChecks(html || renderedHtml, dot), []));   // lib/pattern-check.mjs: pattern-missing
@@ -1426,7 +1433,7 @@ if (!HOOK && !QUICK) state.manual = true;   // the gate has been run by hand: ho
 // ---------------------------------------------------------------- the verdict
 const idsOf = f => (f.ids && f.ids.length > 1 ? `${f.check} (${f.ids.slice(1).join(', ')})` : f.check);
 // Keep the measurement and its remedy together in the short Stop-hook reply too.
-const directAdvice = f => ['container-edges','copy-headings','deal-drift','hero-match','edge-right','hero-fold','hero-lines','hero-maxchars','no-visual','product-shown','split-pair'].includes(f.check) && /, so /.test(f.msg);
+const directAdvice = f => ['book-match','container-edges','copy-headings','deal-drift','hero-match','edge-right','hero-fold','hero-lines','hero-maxchars','no-visual','product-shown','split-pair'].includes(f.check) && /, so /.test(f.msg);
 const line = f => `${idsOf(f)}, ${f.where.slice(0, 80)}${f.widths && f.widths.length ? ` [${f.widths.join(',')}]` : ''}, ${directAdvice(f) ? f.msg : 'fix: ' + (f.fix || f.msg).slice(0, 160)}`;
 const waivedText = () => W.waived.length ? `Waived (put these in your report): ${W.waived.map(w => `${w.check} ${w.where.slice(0, 50)} - ${w.reason}`).join('; ')}.` : '';
 const waiverExample = w => {
