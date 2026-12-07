@@ -299,6 +299,79 @@
     "a wide scene in a narrow arch",
     "the headline over the picture"
    ]
+  },
+  {
+   "id": "inset-frame",
+   "name": "Inset picture frame with the words inside",
+   "from": "Cafes, gyms, clinics and shops whose picture stops short of the screen edges under a solid header, as a rounded frame with the page ground around it, and whose headline and button stand inside the frame",
+   "demo": "hero-inset-frame.html",
+   "job": "The picture is one rounded frame on the container lines, from the opaque header to 24px above the fold, so the page ground shows around it. The headline, one or two lines of lead and one button stand centred inside the frame in its plain part: the top, the middle or the foot (data-calm).",
+   "types": {
+    "place": 2,
+    "service": 3,
+    "product": 2,
+    "software": 1
+   },
+   "needs": [
+    "photo|film"
+   ],
+   "avoid": [],
+   "h1": {
+    "token": "--ly-h1-xl",
+    "size": [
+     80,
+     44
+    ],
+    "leading": 1.02,
+    "lines": [
+     2,
+     3
+    ],
+    "maxChars": 36,
+    "maxCharsAt": {
+     "quiet": 36,
+     "large": 30
+    }
+   },
+   "scales": [
+    "quiet",
+    "large"
+   ],
+   "aligns": [
+    "centre"
+   ],
+   "grid": {
+    "frame": "the container lines (x 80 to 1360 at 1440), from under the header to 24 above the fold; the kit's large radius",
+    "words": "centred on the frame's axis, 96 from its top (or centred, or 64 from its foot): h1 up to 14em wide, lead up to 44ch, one button",
+    "below": "on a phone the frame keeps the container lines (24) and fills the screen under the header; the words inside at 20 from its edges"
+   },
+   "at1440": {
+    "hero": "900px tall. Content edges at x 80 and 1360.",
+    "h1": "80px on 2 lines. Box 1120 × 163px at x 160, y 168.",
+    "lead": "20px on 1 line, 423px wide.",
+    "picture": "1280 × 804px at x 80, y 72."
+   },
+   "at390": {
+    "hero": "844px tall. Content edges at x 24 and 366.",
+    "h1": "44px on 3 lines. Box 302 × 135px at x 44, y 104.",
+    "lead": "18px on 2 lines, 302px wide.",
+    "picture": "397 × 896px at x -3, y -68."
+   },
+   "moment": "none: the photograph is the hero and the header stays the opaque bar",
+   "moments": [],
+   "grounds": [
+    {
+     "id": "photo"
+    }
+   ],
+   "effects": [],
+   "mistakes": [
+    "the frame a few px off the container lines: it reads as a mistake",
+    "a radius over 36px with a thick ground border: a device bezel",
+    "a white card on top of the framed picture",
+    "the words over the subject: move them to the plain part (data-calm)",
+    "left-aligned words inside the frame: they leave the page's left line"
+   ]
   }
  ]
 }
