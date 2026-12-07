@@ -15,6 +15,7 @@
    words readable; without script they keep the first screen's tone and scroll away. The overlay is a fixed sheet on the inverse ground under the corners. */
 :root:has([data-part="nav-corners"]) { --nav: 0px; }
 [data-part="nav-corners"] {
+  position: static; height: auto; background: none;
   & .cn { position: fixed; inset: 0 0 auto 0; z-index: 52; height: 72px; color: var(--p-ink); pointer-events: none; transition: color var(--m-state) var(--m-ease); }
   & .cn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, color-mix(in oklab, var(--p-inv-bg) 50%, transparent), transparent); opacity: 0; transition: opacity var(--m-state) var(--m-ease); }
   &[data-over="dark"] .cn, &[data-menu-open] .cn { color: var(--p-inv-ink); }
@@ -60,11 +61,11 @@
 </style>
 </head>
 <body class="brand-service ground-base">
-<header data-part="nav-corners" data-over="dark">
+<header class="nav" data-part="nav-corners" data-over="dark">
   <div class="cn" data-nav>
     <div class="wrap cn__in">
       <a class="skip-link" href="#top">Skip to content</a>
-      <a class="cn__name" href="#top">Holm Arkitekter</a>
+      <a class="cn__name nav__logo" href="#top">Holm Arkitekter</a>
       <div class="cn__words">
         <button type="button" data-menu-button aria-expanded="false" aria-controls="cn-panel" aria-label="Menu" data-close-label="Close menu">Menu</button>
         <a href="#contact">Contact</a>
