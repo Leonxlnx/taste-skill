@@ -676,7 +676,7 @@ export const motionRuleMod = {
       const A = await ctx.safe('motion analyse', () => tab.eval(`window.__rm.analyse(${wait})`, 300000));
       if (A) {
         const rows = A.rows, none = rows.filter((r) => !r.reveal);
-        if (rows.length && (rows.length - none.length) / rows.length < 0.8) miss('the section reveals', `${rows.length - none.length} of ${rows.length} content sections reveal as they are scrolled to (80% at least); still: ${none.slice(0, 4).map((r) => r.sel).join(', ')}${none.length > 4 ? ', ...' : ''}`, 'reveal every content section as it enters: the heading lines rise from a mask, the content staggers, pictures reveal by clip or scale');
+        if (rows.length && (rows.length - none.length) / rows.length < 0.8) miss('the section reveals', `${rows.length - none.length} of ${rows.length} content sections reveal as they are scrolled to (80% at least); still: ${none.slice(0, 4).map((r) => r.sel).join(', ')}${none.length > 4 ? ', ...' : ''}`, 'reveal every content section as it enters: the heading the way the plan dealt (data-reveal="heading"), the content and its pictures by up or stagger (a picture takes the dealt data-picture-reveal)');
         // a moment is a part that follows the scroll over a range a visitor sees (read from its transforms on the walk, or
         // a scroll timeline whose part covers such a range), or a held stage whose content changes
         const moments = new Set([...[...rows, ...(A.hero ? [A.hero] : [])].filter((r) => r.linked.length || r.held.length).map((r) => r.sel), ...A.timelines.filter((t) => t.seen).map((t) => t.s)]);
