@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-action="ink" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-pricing-expandable-plan-rows</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-pricing-expandable-plan-rows: plans as a short index of rows across the wrap, each one line until it is opened.
+   A row (the surface fill, radius 16, 12px apart, no rules) holds on the page's twelve columns the plan's name in
+   the display face (columns 1 to 4), who it is for (5 to 8), the price in the display face (9 to 11) and a round
+   plus that turns into a minus (12). Opening a row shows what it covers in two text columns from column 5 and
+   its button. Native details and summary, so it works by keyboard and without script; the second row is open on load;
+   the answer fades and rises 8px as it opens. The summary line is a flex row sized to the page's columns. On a phone
+   the name beside the toggle, the price under it, then who it is for. Fits licences, memberships, retainers, any three to five plans whose terms need reading. */
+[data-pattern="sec-pricing-expandable-plan-rows"] {
+  & .head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-4); align-items: start; }
+  & .head h2 { grid-column: 1 / span 7; }
+  & .head p { grid-column: 8 / -1; margin: 0; font-size: var(--t-lead); line-height: 1.5; color: var(--muted); }
+  & .rows { margin-top: var(--head-gap); display: grid; gap: var(--s-3); }
+  & details { border-radius: var(--r-lg); background: var(--surface); }
+  & summary { --col: calc((100% - 11 * var(--gutter)) / 12); list-style: none; display: flex; gap: var(--gutter); align-items: center; min-height: 112px; padding: var(--s-5) var(--s-6); cursor: pointer; border-radius: inherit; }
+  & summary::-webkit-details-marker { display: none; }
+  & summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  & .nm, & .pr b { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(28px, 2.8vw, 40px); line-height: 1.05; }
+  & .nm, & .for { flex: none; width: calc(4 * var(--col) + 3 * var(--gutter)); }
+  & .for { color: var(--muted); padding-right: var(--s-6); }
+  & .pr { flex: none; width: calc(3 * var(--col) + 2 * var(--gutter)); display: flex; align-items: baseline; gap: var(--s-2); }
+  & .pr b { font-variant-numeric: lining-nums tabular-nums; }
+  & .pr span { color: var(--muted); font-size: var(--t-small); }
+  & .tg { flex: none; margin-left: auto; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--bg); transition: background-color var(--m-out) var(--m-ease); }
+  & .tg .v { transform-box: fill-box; transform-origin: center; transition: rotate var(--m-state) var(--m-ease), opacity var(--m-state) var(--m-ease); }
+  & details[open] .tg .v { rotate: 90deg; opacity: 0; }
+  & summary:hover .tg { background: color-mix(in oklab, var(--bg) 80%, var(--ink)); }
+  & .body { display: block; padding: 0 var(--s-6) var(--s-6) calc(var(--s-6) + 4 * (100% - 2 * var(--s-6) - 11 * var(--gutter)) / 12 + 4 * var(--gutter)); }
+  & .body ul { columns: 2; column-gap: var(--s-5); max-width: 44rem; }
+  & .body li { display: flex; gap: var(--s-3); break-inside: avoid; padding-bottom: var(--s-3); }
+  & .body li::before { content: ""; flex: none; width: 6px; height: 6px; margin-top: calc(.775em - 3px); background: currentColor; }
+  & .body .btn { margin-top: var(--s-5); }
+  & .after { margin-top: var(--s-6); display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-6); }
+  & .after a { font-weight: 500; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; text-decoration-color: var(--line-strong); padding-block: 10px; }
+  & .after a:hover { text-decoration-color: currentColor; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.m-live [data-pattern="sec-pricing-expandable-plan-rows"] details[open] .body { animation: xr-open 360ms var(--m-out-ease, cubic-bezier(.16, 1, .3, 1)) both; }
+}
+@keyframes xr-open { from { opacity: 0; translate: 0 -8px; } }
+@media (max-width: 1023px) {
+  [data-pattern="sec-pricing-expandable-plan-rows"] .body ul { columns: 1; }
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-pricing-expandable-plan-rows"] .head h2, [data-pattern="sec-pricing-expandable-plan-rows"] .head p { grid-column: 1 / -1; }
+  [data-pattern="sec-pricing-expandable-plan-rows"] summary { display: grid; grid-template-columns: minmax(0, 1fr) 44px; column-gap: var(--s-4); row-gap: var(--s-2); min-height: 0; padding: var(--s-5); }
+  [data-pattern="sec-pricing-expandable-plan-rows"] :is(.nm, .for, .pr) { width: auto; padding-right: 0; }
+  [data-pattern="sec-pricing-expandable-plan-rows"] .nm { grid-column: 1; grid-row: 1; }
+  [data-pattern="sec-pricing-expandable-plan-rows"] .pr { grid-column: 1; grid-row: 2; }
+  [data-pattern="sec-pricing-expandable-plan-rows"] .tg { grid-column: 2; grid-row: 1; margin: 0; }
+  [data-pattern="sec-pricing-expandable-plan-rows"] .for { grid-column: 1 / -1; grid-row: 3; }
+  [data-pattern="sec-pricing-expandable-plan-rows"] .body { padding: 0 var(--s-5) var(--s-5); }
+  [data-pattern="sec-pricing-expandable-plan-rows"] .body .btn { margin-top: var(--s-5); width: 100%; }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-pricing-expandable-plan-rows" class="brand-studio ground-base">
+<div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">Licences for the Halden family</h2>
+      <p data-reveal="up">Priced per style. Buy once, use it for as long as you like.</p>
+    </div>
+    <div class="rows" data-reveal="stagger">
+      <details>
+        <summary><span class="nm">Desktop</span><span class="for">Print, packaging and documents, on up to five computers</span><span class="pr"><b>€60</b><span>a style</span></span><span class="tg" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 12h14"/><path class="v" d="M12 5v14"/></svg></span></summary>
+        <div class="body"><ul><li>Posters, books and packaging</li><li>Logos and lettering</li><li>Office documents and slides</li><li>Five computers, one company</li></ul><a class="btn btn--secondary" href="#desktop">Buy a desktop licence</a></div>
+      </details>
+      <details open>
+        <summary><span class="nm">Web</span><span class="for">Your own sites, self-hosted, up to 500,000 views a month</span><span class="pr"><b>€90</b><span>a style</span></span><span class="tg" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 12h14"/><path class="v" d="M12 5v14"/></svg></span></summary>
+        <div class="body"><ul><li>WOFF2 files, subset as you need</li><li>Any number of your own domains</li><li>Emails and newsletters</li><li>More views for €40 per 500,000</li></ul><a class="btn btn--primary" href="#web">Buy a web licence</a></div>
+      </details>
+      <details>
+        <summary><span class="nm">Studio</span><span class="for">Every style for desktop, web and apps, for one team</span><span class="pr"><b>€1,200</b><span>the family</span></span><span class="tg" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 12h14"/><path class="v" d="M12 5v14"/></svg></span></summary>
+        <div class="body"><ul><li>All 14 styles and the variable font</li><li>Desktop for 25 computers</li><li>Web up to 5 million views</li><li>One app on iOS and Android</li></ul><a class="btn btn--secondary" href="#studio">Buy the studio licence</a></div>
+      </details>
+    </div>
+    <p class="after" data-reveal="up"><a href="#eula">Read the full licence</a><a href="#trial">Try the fonts free</a></p>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
