@@ -3,10 +3,11 @@
 // The stage holds the product's window, built in HTML from 12 to 18 separate flat parts (a frame, a sidebar, a
 // header, figure blocks, rows, buttons), beside a short list that has only its heading. Under the scroll the window
 // steps back a little and tips in CSS 3D while its parts lift apart in depth, tier by tier (sidebar and header a
-// little, figure blocks more, rows further, buttons furthest), shown only by the gaps between them. Then a solid band
-// in the accent crosses the window from left to right, behind every part's words; each part it reaches turns to the
+// little, figure blocks more, rows further, buttons furthest), each lifted part on a soft shadow in the page's ink.
+// Then a reading point crosses the window from left to right, unseen; each part it reaches takes a light tint of the
 // accent for a beat (a fill, never an outline) while its plain sentence-case name drops into the next slot of the
-// list. Last, the parts settle flat and the tilt eases out, the list complete beside the window. Scroll back undoes
+// list. (2.5.4 fix-25: the point was a solid band in the accent drawn on each part, and the band's flat stripes and
+// the full-accent parts read as rendering seams on a tipped window.) Last, the parts settle flat and the tilt eases out, the list complete beside the window. Scroll back undoes
 // it. The visitor watches the product name its parts instead of reading feature copy.
 // Needs stage.css + stage.js, GSAP 3.15.0 and ScrollTrigger (see stage.js for the script tags).
 //
@@ -58,8 +59,8 @@
 //   hold 1.5 (1.2-2)       screens the stage is held on desktop and tablet
 //   phoneHold 1.2 (1-1.6)  the same on phones
 //   scrub true             locked to the (Lenis-weighted) scroll; without Lenis 0.3s of catch-up. A number sets it
-//   tilt 15 (6-22)         degrees the window tips back
-//   turn 8 (-12-12)        degrees it turns about its upright axis (positive: its right edge away, toward the list)
+//   tilt 9 (4-22)          degrees the window tips back (15 and a turn of 8 read as pieces skewing apart, r13)
+//   turn 3 (-12-12)        degrees it turns about its upright axis (positive: its right edge away, toward the list)
 //   depth 0.92 (0.84-1)    the scale it steps back to
 //   lift [30,72,120,170]   px each tier lifts (tiers 1-4), shown only by the gaps. Seen from above the window
 //                          (--wn-persp-origin), a higher tier slides down and right of the one under it, so the gaps
@@ -214,8 +215,10 @@
         const els = table.filter((e) => e.tier === k).map((e) => e.el);
         // one tween each (a fromTo over several targets renders only its first target's start state when it is made)
         for (const el of els) {
-          tl.fromTo(el, { z: 0 }, { z: L, duration: LIFT_RUN, ease: 'power2.out' }, LIFT0 + (k - 1) * LIFT_STEP);
-          tl.fromTo(el, { z: L }, { z: 0, duration: SETTLE_RUN, ease: 'power2.inOut', immediateRender: false }, SETTLE[0] + (4 - k) * 0.015);
+          // --wn-up (0-1) grows the part's soft shadow with its lift, so a lifted part reads as a card above the
+          // window, separated by the page's own ground and ink (2.5.4 fix-25)
+          tl.fromTo(el, { z: 0, '--wn-up': 0 }, { z: L, '--wn-up': 1, duration: LIFT_RUN, ease: 'power2.out' }, LIFT0 + (k - 1) * LIFT_STEP);
+          tl.fromTo(el, { z: L, '--wn-up': 1 }, { z: 0, '--wn-up': 0, duration: SETTLE_RUN, ease: 'power2.inOut', immediateRender: false }, SETTLE[0] + (4 - k) * 0.015);
         }
       }
       tl.fromTo(win, { scale: o.depth, rotationX: o.tilt, rotationY: o.turn }, {
@@ -290,8 +293,8 @@
       hold: num(opts.hold, 1.5, 1.2, 2),
       phoneHold: num(opts.phoneHold, 1.2, 1, 1.6),
       scrub: opts.scrub != null && opts.scrub !== true ? num(opts.scrub, 0.3, 0, 0.8) || true : (Stage.lenis ? true : 0.3),
-      tilt: num(opts.tilt, 15, 6, 22),
-      turn: num(opts.turn, 8, -12, 12),
+      tilt: num(opts.tilt, 9, 4, 22),
+      turn: num(opts.turn, 3, -12, 12),
       depth: num(opts.depth, 0.92, 0.84, 1),
       lift,
       narrowLift: num(opts.narrowLift, 0.65, 0.3, 1),

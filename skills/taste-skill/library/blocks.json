@@ -1,13 +1,13 @@
 {
  "note": "The small building blocks the skill ships, one line each, for an own idea (idea-check.mjs, library.mjs blocks). Written by scripts/blocks-index.mjs from the files themselves; never edit by hand, run it again after a section, attribute, part or example is added.",
- "count": 563,
+ "count": 562,
  "types": {
   "section": 337,
   "recipe": 42,
   "scene": 40,
   "moment": 18,
   "part": 16,
-  "attribute": 40,
+  "attribute": 39,
   "own": 54,
   "tool": 16
  },
@@ -11966,10 +11966,9 @@
   {
    "id": "scene:type-flip-relayout",
    "type": "scene",
-   "does": "A short list in giant capitals on a held, picture-free stage is re-set three times by the scroll: its ragged lines spread into a justified slab and the short last item slides...",
+   "does": "A short list in giant capitals on a held, picture-free stage is re-set three times by the scroll: its ragged lines flip one after the other, each as one piece, from flush left...",
    "keywords": [
     "scrub",
-    "letters",
     "lines",
     "photo",
     "flip",
@@ -13070,60 +13069,23 @@
    ]
   },
   {
-   "id": "attr:data-enter=still",
-   "type": "attribute",
-   "does": "No entrance: the first frame is the finished hero.",
-   "keywords": [
-    "still",
-    "hero",
-    "entrance",
-    "frame",
-    "finished"
-   ],
-   "where": "data-enter=\"still\" on the .hero",
-   "fits": [
-    "software",
-    "gaming",
-    "tech",
-    "product",
-    "service",
-    "place"
-   ]
-  },
-  {
-   "id": "attr:data-enter=fade",
-   "type": "attribute",
-   "does": "Every part of the hero fades in together, 500ms.",
-   "keywords": [
-    "reveal",
-    "fade",
-    "hero",
-    "together"
-   ],
-   "where": "data-enter=\"fade\" on the .hero",
-   "fits": [
-    "software",
-    "gaming",
-    "tech",
-    "product",
-    "service",
-    "place"
-   ]
-  },
-  {
    "id": "attr:data-enter=rise",
    "type": "attribute",
-   "does": "The picture fades in at once.",
+   "does": "The picture settles from 1.07 as it fades in (a product window slides up 72px into place).",
    "keywords": [
     "reveal",
     "photo",
+    "ui",
     "rise",
     "hero",
     "picture",
+    "settle",
     "fade",
-    "headline",
-    "block",
-    "apart"
+    "product",
+    "window",
+    "slide",
+    "place",
+    "headline"
    ],
    "where": "data-enter=\"rise\" on the .hero",
    "fits": [
@@ -13138,21 +13100,20 @@
   {
    "id": "attr:data-enter=words",
    "type": "attribute",
-   "does": "The picture fades in at once.",
+   "does": "The picture moves as in rise.",
    "keywords": [
     "words",
-    "reveal",
     "photo",
     "word",
     "light",
     "hero",
     "picture",
-    "fade",
+    "move",
+    "rise",
     "headline",
     "arrive",
     "lead",
-    "action",
-    "follow"
+    "action"
    ],
    "where": "data-enter=\"words\" on the .hero",
    "fits": [
@@ -13167,18 +13128,20 @@
   {
    "id": "attr:data-enter=settle",
    "type": "attribute",
-   "does": "The type stands; the picture ([data-enter-media]) fades in as it settles from 1.06.",
+   "does": "The picture ([data-enter-media]) settles from 1.08 as it fades in over 1200ms, the largest move.",
    "keywords": [
     "reveal",
     "photo",
     "settle",
     "hero",
     "picture",
-    "stand",
     "data",
     "enter",
     "media",
-    "fade"
+    "fade",
+    "largest",
+    "move",
+    "headline"
    ],
    "where": "data-enter=\"settle\" on the .hero, picture beside the type",
    "fits": [
@@ -13193,18 +13156,20 @@
   {
    "id": "attr:data-enter=aperture",
    "type": "attribute",
-   "does": "The type stands; the picture opens from a rounded window in its middle.",
+   "does": "The picture opens from a rounded window in its middle out past its edges while it settles from 1.08.",
    "keywords": [
     "photo",
     "ui",
     "aperture",
     "hero",
     "picture",
-    "stand",
     "open",
     "rounded",
     "window",
-    "middle"
+    "middle",
+    "past",
+    "edge",
+    "settle"
    ],
    "where": "data-enter=\"aperture\" on the .hero, picture beside the type",
    "fits": [
@@ -13217,21 +13182,50 @@
    ]
   },
   {
+   "id": "attr:data-enter=unveil",
+   "type": "attribute",
+   "does": "The picture is uncovered from its lower edge up while it settles from 1.08.",
+   "keywords": [
+    "mask",
+    "lines",
+    "photo",
+    "unveil",
+    "hero",
+    "picture",
+    "uncovered",
+    "lower",
+    "edge",
+    "settle",
+    "headline",
+    "rise",
+    "line"
+   ],
+   "where": "data-enter=\"unveil\" on the .hero, with a picture",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
    "id": "attr:data-enter=product-at-work",
    "type": "attribute",
-   "does": "The window is there at once, the headline rises, and two to four parts marked data-enter-step inside the window land one after another.",
+   "does": "The window slides up 72px into place as the headline rises, and two to four parts marked data-enter-step inside the window land one after another once it stands.",
    "keywords": [
     "ui",
     "product",
     "work",
     "hero",
     "window",
+    "slide",
+    "place",
     "headline",
     "rise",
     "marked",
-    "data",
-    "enter",
-    "step"
+    "data"
    ],
    "where": "data-enter=\"product-at-work\" on a .hero with a product window",
    "fits": [
@@ -13246,20 +13240,19 @@
   {
    "id": "attr:data-enter=stagger",
    "type": "attribute",
-   "does": "The picture fades in at once.",
+   "does": "The picture moves as in rise.",
    "keywords": [
     "mask",
     "lines",
-    "reveal",
     "form",
     "photo",
     "stagger",
     "hero",
     "picture",
-    "fade",
+    "move",
+    "rise",
     "headline",
     "line",
-    "rise",
     "apart",
     "block",
     "lead"
@@ -13434,9 +13427,15 @@
    "does": "It rises 16px as it fades in, 800ms.",
    "keywords": [
     "reveal",
+    "photo",
+    "ui",
     "block",
     "rise",
-    "fade"
+    "fade",
+    "picture",
+    "product",
+    "window",
+    "instead"
    ],
    "where": "data-reveal=\"up\" on one block",
    "fits": [
@@ -13453,12 +13452,15 @@
    "type": "attribute",
    "does": "Its children rise one after another, 75ms apart.",
    "keywords": [
+    "reveal",
     "grid",
+    "photo",
     "stagger",
     "list",
     "children",
     "rise",
-    "apart"
+    "apart",
+    "picture"
    ],
    "where": "data-reveal=\"stagger\" on a list, grid or row",
    "fits": [

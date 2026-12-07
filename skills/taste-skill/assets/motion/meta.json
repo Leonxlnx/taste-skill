@@ -46,14 +46,15 @@
       "intensity": "quiet",
       "webgl": 0,
       "default": true,
-      "weight": 2
+      "weight": 0,
+      "dealt": "only to a hero that is a scene (its own load motion is the entrance); never drawn from the deck (2.5.4 fix-25)"
     },
     {
       "id": "fade",
       "name": "Fade together",
       "markup": "data-enter=\"fade\"",
-      "sees": "Every part of the hero fades in together over 500ms.",
-      "ms": 500,
+      "sees": "Every part of the hero fades in together over 600ms while the picture settles from 1.04.",
+      "ms": 600,
       "needs": [],
       "tones": [
         "warm",
@@ -64,14 +65,15 @@
       ],
       "intensity": "quiet",
       "webgl": 0,
-      "weight": 2.4
+      "weight": 0,
+      "dealt": "never: kept for older pages and a template's own markup; a dealt entrance moves the picture and the words (2.5.4 fix-25)"
     },
     {
       "id": "rise",
       "name": "Copy rise",
       "markup": "data-enter=\"rise\"",
-      "sees": "The picture fades in at once; the headline and each block after it rise 16px, 60ms apart.",
-      "ms": 980,
+      "sees": "The picture settles from 1.07 as it fades in (a product window slides up 72px into place); the headline rises 28px and each block after it 20px, 60ms apart.",
+      "ms": 1100,
       "needs": [],
       "tones": [
         "warm",
@@ -88,8 +90,8 @@
       "id": "words",
       "name": "Words one by one",
       "markup": "data-enter=\"words\"",
-      "sees": "The picture fades in at once; the headline arrives word by word, each fading up a third of its height; the lead and actions follow.",
-      "ms": 950,
+      "sees": "The picture settles from 1.07 as it fades in (a product window slides up 72px into place); the headline arrives word by word, each fading up a third of its height; the lead and actions follow.",
+      "ms": 1100,
       "needs": [],
       "tones": [
         "warm",
@@ -106,8 +108,8 @@
       "id": "settle",
       "name": "Picture settles",
       "markup": "data-enter=\"settle\"",
-      "sees": "The type stands from the first frame; the picture fades in as it settles from 1.06.",
-      "ms": 900,
+      "sees": "The picture settles from 1.08 as it fades in over 1200ms, the largest move; the headline rises 28px under it and the blocks after it follow.",
+      "ms": 1200,
       "needs": [
         "picture beside the type"
       ],
@@ -126,8 +128,8 @@
       "id": "aperture",
       "name": "Aperture",
       "markup": "data-enter=\"aperture\"",
-      "sees": "The type stands from the first frame; the picture opens from a rounded window in its middle out to its edges while it settles from 1.08.",
-      "ms": 900,
+      "sees": "The picture opens from a rounded window in its middle out to its edges while it settles from 1.08; the headline and the blocks after it rise.",
+      "ms": 1100,
       "needs": [
         "picture beside the type"
       ],
@@ -143,10 +145,30 @@
       "weight": 0.8
     },
     {
+      "id": "unveil",
+      "name": "Unveil",
+      "markup": "data-enter=\"unveil\"",
+      "sees": "The picture is uncovered from its lower edge up while it settles from 1.08; the headline rises line by line, 90ms apart, then the lead and the actions.",
+      "ms": 1200,
+      "needs": [
+        "picture"
+      ],
+      "tones": [
+        "warm",
+        "editorial",
+        "product",
+        "tech",
+        "playful"
+      ],
+      "intensity": "lively",
+      "webgl": 0,
+      "weight": 1.4
+    },
+    {
       "id": "product-at-work",
       "name": "Product at work",
       "markup": "data-enter=\"product-at-work\"",
-      "sees": "The window is there at once and the headline rises; then the marked parts of the window land one after another: the product shows it is live.",
+      "sees": "The window slides up 72px into place as the headline rises; then the marked parts of the window land one after another: the product shows it is live.",
       "build": "Mark two to four parts inside the hero window with data-enter-step (a row that lands, a figure, the selected item), in the order they should arrive.",
       "ms": 1150,
       "needs": [
@@ -164,8 +186,8 @@
       "id": "stagger",
       "name": "Line masks",
       "markup": "data-enter=\"stagger\"",
-      "sees": "The picture fades in at once; the headline lines rise from masks, 80ms apart, then the lead and the actions.",
-      "ms": 980,
+      "sees": "The picture settles from 1.07 as it fades in (a product window slides up into place); the headline lines rise from masks, 80ms apart, then the lead and the actions.",
+      "ms": 1100,
       "needs": [],
       "tones": [
         "warm",

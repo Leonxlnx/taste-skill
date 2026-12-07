@@ -662,12 +662,13 @@ export const motionRuleMod = {
       await tab.goto(ctx.url);
       await tab.eval('new Promise((r) => { const t0 = performance.now(); const k = () => (window.__rmLoad && window.__rmLoad.done) || performance.now() - t0 > 9000 ? r(1) : setTimeout(k, 100); k(); })', 20000).catch(() => {});
       const H = await ctx.safe('motion load', () => tab.eval('window.__rmHero ? window.__rmHero() : null'));
-      // the dealt entrance decides how much of the hero moves (assets/motion/meta.json): a still hero moves nothing, settle
-      // and aperture move the picture alone (the type stands), every other entrance at least three parts. The gate's
-      // deal-drift holds data-enter to the plan, so a page cannot write "still" to skip its dealt entrance
+      // the dealt entrance decides how much of the hero moves (assets/motion/meta.json): a still hero moves nothing (a
+      // scene hero, the one place still is dealt), settle and aperture the picture and the headline at least (2.5.4
+      // fix-25: the type no longer stands), every other entrance at least three parts. The gate's deal-drift holds
+      // data-enter to the plan, so a page cannot write "still" to skip its dealt entrance
       const enter = await ctx.safe('motion enter', () => tab.eval('(document.querySelector(".hero[data-enter]") || { getAttribute: () => null }).getAttribute("data-enter")'));
-      const need = ['still', 'off'].includes(enter) ? 0 : ['settle', 'aperture'].includes(enter) ? 1 : 3;
-      if (H && H.n < need) miss('the hero entrance', `the hero moves ${H.n === 0 ? 'nothing' : plural(H.n, 'part') + ` (${H.parts.join(', ')})`} in its first 1.5 s (${need === 1 ? 'its picture at least: data-enter="' + enter + '"' : '3 parts at least'})`, 'build the entrance the plan dealt: write its data-enter on the hero and keep the starter\'s early m-enter mark; the kit moves the parts');
+      const need = ['still', 'off'].includes(enter) ? 0 : ['settle', 'aperture'].includes(enter) ? 2 : 3;
+      if (H && H.n < need) miss('the hero entrance', `the hero moves ${H.n === 0 ? 'nothing' : plural(H.n, 'part') + ` (${H.parts.join(', ')})`} in its first 1.5 s (${need === 2 ? 'its picture and its headline at least: data-enter="' + enter + '"' : '3 parts at least'})`, 'build the entrance the plan dealt: write its data-enter on the hero and keep the starter\'s early m-enter mark; the kit moves the parts');
       await ctx.waitReady(tab);
       await tab.eval('(' + motionLib.toString() + ')()');
       const wait = 380, stepPx = Math.round(HEIGHT(w) * 0.34);

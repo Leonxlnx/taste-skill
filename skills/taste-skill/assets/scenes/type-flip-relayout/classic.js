@@ -2,10 +2,10 @@
 // tasteskill / scenes / type-flip-relayout.js — a list in giant capitals, re-set three times by the scroll.
 //
 // A short list (what a studio makes, a programme, a set of benefits) is set in capitals as large as the
-// measure allows, on a held, picture-free stage. First its ragged lines spread into a justified slab,
-// each line catching up a beat after the one above, and the short last item slides across to flush
-// right. Then the hierarchy swaps: the heading shrinks into small letters that relay one by one to the
-// opposite corner, the slab folds, line by line, into a small index in the corner the heading left, and
+// measure allows, on a held, picture-free stage. First its ragged lines flip from flush left to flush
+// right, each as one piece with its word gaps as set, a beat after the one above, and the short last
+// item slides across last. Then the hierarchy swaps: the heading travels as one word to the opposite
+// corner, the slab folds, line by line, into a small index in the corner the heading left, and
 // the heading swells to display size over a paragraph at statement size. The scene opens on a giant
 // list under a small title and ends on a giant title over a small index. Type, one flat ground and one
 // ink colour; for editorial, type-led and minimalist pages.
@@ -65,18 +65,17 @@
 //   relay      true    the heading's relay to the far corner; false keeps it still at the top left and
 //                      lands the index under it (a quieter scene, no swell)
 //   grow       true    after the relay, the heading swells to the width of the paragraph's columns
-//   dot        0.3     scale of a letter while it travels (0.12-0.4)
-//   stagger    0.016   delay between letters in the relay, as a share of the scene (0.010-0.025); a
-//                      long heading staggers tighter, so the whole relay spreads over 0.064 at most
+//   dot, stagger        read and no longer used: the heading travels as one word (2.5.4 fix-25)
 //
 // Progress map (desktop, 1440x900, the demo's five items fitted to 125px, a 52px heading):
 //   0      ragged list flush left in the bottom band (y 279-852), heading at the top left, paragraph hidden
-//   0.05   line i spreads to the full measure from 0.05 + 0.04i over 0.18 (its first word never moves);
-//          gaps open from 0.26em to 1.2-2.8em
+//   0.05   line i moves as one piece to flush right from 0.05 + 0.04i over 0.18, its gaps as set
+//          (2.5.4 fix-25: the lines spread their gaps open to a justified slab, which read as broken
+//          justification in every mid frame)
 //   0.30   the last item slides from flush left to flush right, 0.30-0.44
-//   0.44   rest: a justified slab from 40 to 1400, last item flush right
-//   0.52   the heading's letters shrink to 0.3 (16px), last letter first; they cross the top band and
-//          regrow at the top right by 0.70
+//   0.44   rest: a slab flush right at 1400
+//   0.52   the heading travels as one word, its letters at full size, to the top right by 0.64
+//          (the letters shrank to dots and relayed one by one, a word torn apart mid-frame)
 //   0.58   line i folds into index row i from 0.58 + 0.032i over 0.12: it rises, shrinks to the index
 //          size and its words close up; each line trails the one above it, so lines never cross. The
 //          fold waits (to 0.64 at most) until the heading's first letter is past the place where row 0
@@ -103,6 +102,7 @@
   const GAP = 0.26; // the base word gap in em, as in the CSS
   const HOLE = 4.4; // the loosest justified gap, in em: over 4.5em a gap reads as a hole (a little margin)
   const TIGHT = 0.6; // the tightest the live slab may justify when its lines differ a lot in length
+  const RELAY = 0.12; // the heading's travel to the far corner, as a share of the scene
   const WIDE = '(min-aspect-ratio: 10/11)'; // matches unless the window is clearly portrait
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const num = (v, d, a, b) => (typeof v === 'number' && isFinite(v) ? clamp(v, a, b) : d);
@@ -264,7 +264,9 @@
       const says = [];
       if (single.length) says.push(`${single.join(', ')} ${single.length > 1 ? 'are single words' : 'is a single word'}, so ${single.length > 1 ? 'they cannot justify and stay' : 'it cannot justify and stays'} flush left; give ${single.length > 1 ? 'each' : 'it'} a second word.`);
       if (worst && worst.gap > 4.5) says.push(`"${items[worst.li].name}" justifies with gaps of ${worst.gap.toFixed(1)}em, which read as holes; it is much shorter than the longest item, so give it another word or shorten the longest item.`);
-      S.note = says.join(' ');
+      // no line justifies any more (2.5.4 fix-25: every line keeps its word gaps), so neither is a fault of the copy
+      S.note = '';
+      void says;
     };
     const flushNote = () => { if (S.note && !S.warned) { S.warned = true; console.warn(`${ID}: ${S.note}`); } };
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(flushNote, 1500));
@@ -422,7 +424,8 @@
       const P = S.phone ? PLAN.phone : PLAN.desk;
       const L = lineWords.length;
 
-      // 1. spread: line i, all its words on one timing, to the justified setting
+      // 1. the flip: line i moves as one piece, its words on one timing and their gaps as set, to flush right (it
+      // spread its gaps open to a justified slab, and every mid frame read as broken justification)
       const sStep = L > 2 ? Math.min(P.spreadStep, P.spreadSpan / (L - 2)) : 0;
       for (let i = 0; i < L - 1; i++) {
         tl.fromTo(lineWords[i], { x: 0 }, T(lineWords[i], { x: val('dxJ'), duration: P.spreadDur, ease: 'power1.out' }), P.spreadAt + sStep * i);
@@ -431,22 +434,10 @@
       tl.fromTo(lineWords[L - 1], { x: 0 }, T(lineWords[L - 1], { x: val('dxJ'), duration: P.lastDur, ease: 'power1.inOut' }), P.lastAt);
 
       if (!S.phone) {
-        // 3. the heading relays to the far corner, last letter leading; a long word staggers tighter
+        // 3. the heading travels to the far corner as one word, its letters together at full size (2.5.4 fix-25:
+        // the letters shrank to dots and relayed one by one, and every mid frame read as a word torn apart)
         const n = o.relay ? chars.length : 0;
-        const st = n > 1 ? Math.min(o.stagger, 0.064 / (n - 1)) : 0;
-        if (n) {
-          const sh = st * 0.75;
-          chars.forEach((ch, i) => {
-            const k = n - 1 - i;
-            const d = (st - sh) * k; // the travel and the regrow, after this letter's shrink
-            // one letter's shrink, travel and regrow, held on its layer from the first to the last
-            const lt = gsap.timeline(Object.assign({ defaults: { immediateRender: false, force3D: false } }, hold(ch)));
-            lt.fromTo(ch, { scale: 1 }, { scale: o.dot, duration: 0.03, ease: 'power1.in' }, 0)
-              .fromTo(ch, { x: 0 }, { x: () => S.dxL * S.k, duration: 0.09, ease: 'power2.inOut' }, 0.02 + d)
-              .fromTo(ch, { scale: o.dot }, { scale: 1, duration: 0.03, ease: 'power1.out' }, 0.09 + d);
-            tl.add(lt, P.relayAt + sh * k);
-          });
-        }
+        if (n) tl.fromTo(chars, { x: 0 }, T(chars, { x: () => S.dxL * S.k, duration: RELAY, ease: 'power2.inOut' }), P.relayAt);
 
         // 4. fold: line i rises into index row i, shrinking about its top-left corner, words closing up
         const fStep = L > 1 ? Math.min(P.foldStep, P.foldSpan / (L - 1)) : 0;
@@ -474,7 +465,7 @@
           if (n && g && g.dy < 0 && S.dxL > 0) {
             const e = clamp((g.top - g.band) / -g.dy, 0, 1);
             const right = Math.max(...g.words.map((w) => w.left + w.dxJ + (w.dxI - w.dxJ) * e + w.width * (1 + (S.sI - 1) * e)));
-            const clear = P.relayAt + 0.02 + st * (n - 1) + 0.09 * inv((right + 16 - g.charLeft) / S.dxL);
+            const clear = P.relayAt + RELAY * inv((right + 16 - g.charLeft) / S.dxL);
             at = clamp(clear + 0.012 - P.foldDur * inv(e), P.foldAt, 0.64);
           }
           folds.forEach((tw, i) => tw.startTime(at + fStep * i));

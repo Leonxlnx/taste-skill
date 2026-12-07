@@ -34,10 +34,10 @@ const headings = ['letters-assemble', 'word-highlight', 'word-rotate', 'lines-ri
 for (const id of ['edge-split','colour-half','intro-rail','shopfronts','name-foot','story-line','menu-tabs','pantry-tiles','archive-prints','record-handoff','setup-by-environment','test-record','release-documents']) {
   assert.equal(seeds.filter(seed => seed.id === id).length, 1, 'missing or duplicate idea: ' + id);
 }
-const keys = 'deal rhythm parts demo gradient tools seed actionColour footerWordmark headline version kind pageType trade temper temperWhy sections palette type hero heroPeek heroBook entrance motionDeal headingReveal curve hover reveals nav footer close buttons mark grounds density align pictures compositions own ideas sub moments rides thirds big scene effect story pairs patterns'.split(' ');
+const keys = 'deal rhythm parts demo gradient tools seed actionColour footerWordmark headline version kind pageType trade temper temperWhy sections palette type hero heroPeek heroBook entrance motionDeal headingReveal pictureReveal curve hover reveals nav footer close buttons mark grounds density align pictures compositions own ideas sub moments rides thirds big scene effect story pairs patterns'.split(' ');
 const varied = 'palette type hero entrance nav footer close buttons mark grounds density align pictures compositions ideas sub moments scene effect'.split(' ');
-const ENTRANCES = ['still', 'fade', 'rise', 'words', 'settle', 'aperture', 'product-at-work', 'stagger', 'set-type', 'line-blocks'];
-const entrances = {}, headingReveals = {}, curves = {}, hovers = {};
+const ENTRANCES = ['still', 'fade', 'rise', 'words', 'settle', 'aperture', 'unveil', 'product-at-work', 'stagger', 'set-type', 'line-blocks'];
+const entrances = {}, headingReveals = {}, curves = {}, hovers = {}, pictureReveals = {};
 const kindsToRun = opt('kind') ? [opt('kind')] : kinds;
 const hasByKind = { software: 'ui,logo', gaming: 'setting', tech: 'ui', product: 'object', service: 'photo', place: 'photo' };
 const textNeeds = {
@@ -160,6 +160,9 @@ for (const kind of kindsToRun) {
     assert(new RegExp('^  headings +data-heading-reveal="' + p.headingReveal + '" on <html>', 'm').test(printed), kind + '/' + i + ': the plan does not print the dealt heading reveal');
     assert(!/data-reveal="lines" on (its h2|every heading)/.test(printed), kind + '/' + i + ': the plan still asks for line masks on every heading');
     headingReveals[p.headingReveal] = (headingReveals[p.headingReveal] || 0) + 1;
+    // reveals in two sizes (2.5.4 fix-25): the picture reveal is dealt and printed as dealt
+    assert(['rise', 'clip'].includes(p.pictureReveal) && new RegExp('^  reveal size +data-picture-reveal="' + p.pictureReveal + '" on <html>', 'm').test(printed), kind + '/' + i + ': the plan does not print the dealt picture reveal ' + p.pictureReveal);
+    pictureReveals[p.pictureReveal] = (pictureReveals[p.pictureReveal] || 0) + 1;
     assert(['out', 'soft', 'ease'].includes(p.curve) && new RegExp('^  curve +data-curve="' + p.curve + '" on <html>', 'm').test(printed), kind + '/' + i + ' curve ' + p.curve);
     curves[p.curve] = (curves[p.curve] || 0) + 1;
     // the hover is dealt: colour and fill, the card lift on about one page in five, no button lift printed (motion-fix item 4)
@@ -376,6 +379,8 @@ if (kindsToRun.includes('product') || kindsToRun.includes('tech')) {
   if (!opt('kind')) assert((hovers.lift || 0) / hTotal <= 0.3 && hovers.lift > 0, 'the card lift is on more than 30% of the pages or on none: ' + JSON.stringify(hovers));
   console.log('ok - the hover is dealt: ' + Object.entries(hovers).map(([k, n]) => k + ' ' + n).join(', '));
   console.log('ok - one curve a page, dealt: ' + Object.entries(curves).map(([k, n]) => k + ' ' + n).join(', '));
+  if (!opt('kind')) assert(Object.keys(pictureReveals).length === 2 && Math.max(...Object.values(pictureReveals)) / hTotal <= 0.7, 'the picture reveal is not dealt over both sizes: ' + JSON.stringify(pictureReveals));
+  console.log('ok - reveals in two sizes, the picture reveal dealt: ' + Object.entries(pictureReveals).map(([k, n]) => k + ' ' + n).join(', '));
   console.log('ok - one heading reveal a page, dealt: ' + Object.entries(headingReveals).sort((a, b) => b[1] - a[1]).map(([k, n]) => k + ' ' + n).join(', '));
   console.log('ok - the hero entrance is dealt and printed as dealt: ' + Object.entries(entrances).sort((a, b) => b[1] - a[1]).map(([k, n]) => k + ' ' + n).join(', '));
 }
