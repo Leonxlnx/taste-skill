@@ -13482,11 +13482,16 @@
     "photo",
     "picture",
     "frame",
+    "pattern",
+    "name",
     "fade",
     "settle",
-    "inside"
+    "inside",
+    "move",
+    "dealt",
+    "data"
    ],
-   "where": "data-reveal=\"scale\" on a picture frame",
+   "where": "data-reveal=\"scale\" on a picture frame a pattern names",
    "fits": [
     "software",
     "gaming",
@@ -13506,10 +13511,13 @@
     "clip",
     "picture",
     "frame",
+    "pattern",
+    "name",
     "cover",
-    "ground"
+    "ground",
+    "move"
    ],
-   "where": "data-reveal=\"clip\" on a picture frame",
+   "where": "data-reveal=\"clip\" on a picture frame a pattern names",
    "fits": [
     "software",
     "gaming",
