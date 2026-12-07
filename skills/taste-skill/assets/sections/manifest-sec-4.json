@@ -589,5 +589,25 @@
       "hover:fill"
     ],
     "summary": "Eight quiet tiles, four across: in each the publication's masthead at the top and, at the foot, one line it printed and the month, the lines on one shared foot; the whole tile links to the article. No pictures: eight letterings are the visual and each line says what was written. On a phone the first four tiles, masthead and month on one line over the quote. A press strip that says something."
+  },
+  {
+    "id": "sec-logos-rating-over-interlocking-rows",
+    "file": "assets/sections/sec-logos-rating-over-interlocking-rows.html",
+    "kinds": [
+      "software",
+      "tech",
+      "product"
+    ],
+    "form": "logos",
+    "needs": {
+      "rating": "a real score, review count and the site it comes from",
+      "logos": "11 customers' logo files (a drawn mark and lettered name in the demo)"
+    },
+    "motion": [
+      "reveal:up",
+      "reveal:stagger",
+      "hover:dim"
+    ],
+    "summary": "Centred: one line with five stars, the score and where it comes from, and under it eleven customer logos on quiet tiles laid in brick bond, six over five, each of the second row under a seam of the first, half bricks closing the second row at both edges. Four over three on a tablet; two, one, two, one, two on a phone. The rating names its source, and the wall makes a row of logos read as built rather than poured."
   }
 ]
