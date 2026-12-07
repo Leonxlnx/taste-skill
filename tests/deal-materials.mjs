@@ -154,7 +154,7 @@ assert.deepEqual(JSON.parse(cli('scripts/effects.mjs', 'pick', '--page', 'produc
     const gameOut = stats('--type', 'software', '--kind', 'gaming', '--has', 'setting', '--illustrate', '--temper', temper);
     if (temper === 'quiet') evenOver('a quiet game with its setting', gameOut, fitIds('gaming', ['setting']));
     else {
-      const ids = fitIds('gaming', ['setting', 'art']).filter(artLed);
+      const ids = fitIds('gaming', ['setting', 'art']).filter(artLed).filter(id => id !== 'product');   // (the product hero needs the product itself)
       assert.deepEqual(fitting(gameOut), [...ids].sort(), 'a lively game with its setting: the fitting heroes are the art-led ones');
       even('a lively game with its setting', shares(gameOut, 'heroes'), ids, oftenIds.filter(id => id !== 'photo'));
     }

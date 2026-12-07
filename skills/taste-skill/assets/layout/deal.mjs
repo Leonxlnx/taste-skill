@@ -91,8 +91,9 @@ function draw(list, weight, recent) {
   for (const x of pool) { r -= weight(x); if (r <= 0) return x; }
   return pool[pool.length - 1];
 }
-// (a lively or loud game with no art in hand draws its world, drawnWorld below: the drawing meets a need for art)
-const needsMet = h => h.needs.every(n => n.split('|').some(k => has.has(k) || (k === 'art' && drawnWorld))) && !(h.avoid || []).some(k => has.has(k))
+// (a lively or loud game with no art in hand draws its world, drawnWorld below: the drawing meets a need for art, except
+// the product hero's, which shows the product itself: a photograph, the client's art or an object)
+const needsMet = h => h.needs.every(n => n.split('|').some(k => has.has(k) || (k === 'art' && drawnWorld && h.id !== 'product'))) && !(h.avoid || []).some(k => has.has(k))
   && (h.carry || []).every(c => carry.has(c));
 // heroes.json moments and grounds are { id, only?, dark?, as? }: only "tech" is for software briefs
 // Tech is software, a game, or hardware passed as --kind tech. Every other page (product, service, place)
