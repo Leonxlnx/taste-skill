@@ -483,5 +483,29 @@
       "hover:photo-grows"
     ],
     "summary": "Three branches as three rooms: a heading row, then three equal tall photographs across the 12 columns with no gap, one rounded block, each one link with the branch name centred on it; the street and hours of a room stand under its name once the pointer or focus is on it. On touch, under reduced motion and below 1024 every room shows its facts; at 390 the rooms stack as three 4:3 photographs."
+  },
+  {
+    "id": "sec-visit-map-uneven-photo-tiles",
+    "file": "assets/sections/sec-visit-map-uneven-photo-tiles.html",
+    "kinds": [
+      "product",
+      "place",
+      "service"
+    ],
+    "form": "visit-map",
+    "needs": {
+      "photos": 4,
+      "photoKind": "one per place: two that hold an upright crop, one wide lead, one more",
+      "places": "4, each a name and one line of where and until when",
+      "headline": true,
+      "action": 1
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:stagger",
+      "hover:photo-grows",
+      "hover:press"
+    ],
+    "summary": "Four places as photographs of two sizes on an uneven grid: two small upright tiles and one large one in a first row of one height, then a single tile alone under the large one with two lines and the one action at its left; under every photograph the place's name and one small line of where and until when. Each tile is a link. At 390 the large tile leads, two small ones follow side by side, then the last with the note and the action beside it."
   }
 ]
