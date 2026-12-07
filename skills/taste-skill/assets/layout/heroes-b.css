@@ -43,7 +43,7 @@ main > .hero--centred-statement { height: clamp(calc(var(--vh100, 100svh) * .72 
 .hero--centred-statement > .wrap { height: 100%; }
 .hero--centred-statement .hero__in { height: 100%; }
 .hb-stmt { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; padding-top: var(--s-6); }
-:root .hero.hero--centred-statement h1 { font-size: var(--hb-h1-statement); line-height: 1; width: auto; max-width: 9.6em; margin-inline: auto; font-weight: 500; letter-spacing: -0.03em; }
+:root:root .hero.hero.hero--centred-statement h1 { font-size: var(--hb-h1-statement); line-height: 1; width: auto; max-width: 9.6em; margin-inline: auto; font-weight: 500; letter-spacing: -0.03em; }
 .hero--centred-statement .hero__lead { margin-top: var(--s-6); max-width: 44em; }
 .hero--centred-statement .btn-row { margin-top: var(--s-6); gap: var(--s-5); }
 .hb-facts { flex: none; height: 120px; display: flex; align-items: center; justify-content: center; gap: var(--s-8);
@@ -55,7 +55,7 @@ main > .hero--centred-statement { height: clamp(calc(var(--vh100, 100svh) * .72 
   main > .hero--centred-statement { height: auto; min-height: var(--vh100, 100svh); }
   .hero--centred-statement .hero__in { min-height: calc(var(--vh100, 100svh) - var(--nav)); }
   .hb-stmt { padding-top: var(--s-7); }
-  :root .hero.hero--centred-statement h1 { letter-spacing: -0.025em; line-height: 1.02; }
+  :root:root .hero.hero.hero--centred-statement h1 { letter-spacing: -0.025em; line-height: 1.02; }
   .hero--centred-statement .hero__lead { margin-top: var(--s-5); }
   .hero--centred-statement .btn-row { flex-direction: column; align-items: center; gap: var(--s-2); margin-top: var(--s-5); }
   .hb-facts { flex-direction: column; justify-content: center; gap: var(--s-2); height: 136px; padding-bottom: var(--s-5); }
