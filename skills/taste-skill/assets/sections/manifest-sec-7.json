@@ -688,5 +688,32 @@
    "reveal:stagger"
   ],
   "summary": "Text beside two arched photographs that overlap: columns 1-5 hold the h2, one sentence and a button, centred against the pictures; columns 7-12 hold two tall round-arched photographs on one bottom line, a smaller one at the left lapping a third over a larger one at the right, parted by a ring of the ground colour; on a phone the two arches stand side by side under the text."
+ },
+ {
+  "id": "sec-gallery-sticky-heading-tall-photos-right",
+  "file": "assets/sections/sec-gallery-sticky-heading-tall-photos-right.html",
+  "kinds": [
+   "studio",
+   "place",
+   "service"
+  ],
+  "form": "gallery",
+  "needs": {
+   "line": "one sentence of 8-12 words and one link, under the h2",
+   "items": "3 or 4 projects: a name of 1-3 words and one fact (place, size)",
+   "photos": "3 or 4 strong photographs that stand a tall 5:6 crop",
+   "demoPhotos": [
+    "assets/photos/img/m58833482-1800.webp",
+    "assets/photos/img/m62050585-1800.webp",
+    "assets/photos/img/m61804909-1800.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "hover:line",
+   "own:the heading block holds by CSS sticky while the photographs scroll"
+  ],
+  "summary": "The heading waits while the work passes: columns 1-5 hold the h2, one line and a link and stay put (CSS sticky) for the whole run; columns 7-12 hold three tall 5:6 photographs one under the other, 64px apart, each with its name at the left and one fact at the right under it; about three screens tall; on a phone a normal heading over full-width squares."
  }
 ]
