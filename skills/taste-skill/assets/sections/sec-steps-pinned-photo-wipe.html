@@ -31,6 +31,8 @@
 }
 main > section[data-pattern="sec-steps-pinned-photo-wipe"]:has(.m-seq-on) { padding-bottom: 0; }
 [data-pattern="sec-steps-pinned-photo-wipe"] .m-seq-on [data-seq] { aspect-ratio: auto; max-height: none; }
+/* held: a frame's words stay out until its photograph has covered the last one's words, so two sets of words never share the corner */
+[data-pattern="sec-steps-pinned-photo-wipe"] .m-seq-on [data-seq] .say { opacity: clamp(0, calc((var(--m-p) * (var(--n, 3) - 1) - var(--i, 0) + .45) * 4), 1); }
 @media (max-width: 899px) {
   [data-pattern="sec-steps-pinned-photo-wipe"] .head { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-4); }
   [data-pattern="sec-steps-pinned-photo-wipe"] :is(h2, .head p) { grid-column: 1; }
