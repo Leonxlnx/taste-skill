@@ -322,5 +322,27 @@
       "scroll:words"
     ],
     "summary": "One sentence at display size across the wrap with the figures standing inside it: the words in the secondary ink, each figure and its unit in full ink, so the eye lands on three numbers and the sentence joins them; one line naming the source and a link under it. The sentence lights up word by word as it rises. No boxes, no row of stats."
+  },
+  {
+    "id": "sec-figures-label-rows-one-figure-column",
+    "file": "assets/sections/sec-figures-label-rows-one-figure-column.html",
+    "kinds": [
+      "place",
+      "studio",
+      "service"
+    ],
+    "form": "figures",
+    "needs": {
+      "rows": "5, a plain label of two to five words and one figure each (a unit where it needs one)",
+      "heading": "up to 6 words",
+      "line": "one or two short sentences"
+    },
+    "motion": [
+      "reveal:count",
+      "reveal:lines",
+      "reveal:stagger",
+      "reveal:up"
+    ],
+    "summary": "The heading and a line in the left five columns; in the right six five rows, each a plain label and one large figure in the display face whose left edge sits on one column line at half the block's width, so the figures read down like a ledger. No rules and no boxes: space between rows and the shared edge do the work."
   }
 ]
