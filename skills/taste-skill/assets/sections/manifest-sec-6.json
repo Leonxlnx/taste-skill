@@ -249,5 +249,25 @@
    "reveal:up"
   ],
   "summary": "Heading, paragraph and link at the left; at the right one deep card with three large line seals side by side and a line on the auditor at its foot."
+ },
+ {
+  "id": "sec-security-figures-badges-split",
+  "file": "assets/sections/sec-security-figures-badges-split.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "security",
+  "needs": {
+   "figures": "3 measured numbers with a line each",
+   "certificates": "4 with a name and a date",
+   "words": "a heading, a link"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up"
+  ],
+  "summary": "A centred heading over two halves parted by one vertical rule: three large measured figures at the left, four seals with standard and date at the right."
  }
 ]

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-security-figures-badges-split</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-security-figures-badges-split: a centred heading, then two halves parted by one vertical rule. Left: what was
+   measured, three large figures each with one line. Right: what was certified, four seals (a filled ring with a line
+   icon) each with the standard and the year, two by two. The rule is the only line; it says measured on one side,
+   attested on the other. Under 900 the halves stack and the rule lies between them. */
+[data-pattern="sec-security-figures-badges-split"] {
+  & .head { display: grid; justify-items: center; text-align: center; margin-bottom: var(--head-gap); }
+  & h2 { max-width: 16ch; }
+  & .halves { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+  & .halves::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc((100% + var(--gutter)) * 5.5 / 12 - var(--gutter) / 2); width: 1px; background: var(--line-strong); }
+  & .half { display: grid; align-content: start; justify-items: start; gap: var(--s-7); }
+  & .half:first-child { grid-column: 1 / span 5; }
+  & .half + .half { grid-column: 7 / -1; }
+  & .half > p { color: var(--muted); font-size: var(--t-lead); max-width: 34ch; }
+  & .figs { display: grid; gap: var(--s-6); margin: 0; justify-self: stretch; }
+  & .figs div { display: grid; grid-template-columns: 5.4ch minmax(0, 1fr); align-items: center; column-gap: var(--s-6); font-size: var(--t-h2); }
+  & .figs dt { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 1em; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  & .figs dd { margin: 0; color: var(--muted); font-size: var(--t-body); max-width: 22ch; }
+  & .seals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-6) var(--gutter); margin: 0; padding: 0; list-style: none; justify-self: stretch; }
+  & .seals li { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: var(--s-4); align-items: center; }
+  & .ring { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); grid-row: 1 / span 2; }
+  & .ring svg { width: 24px; height: 24px; }
+  & .seals b { font-weight: 500; align-self: end; }
+  & .seals span:not(.ring) { color: var(--muted); font-size: var(--t-small); align-self: start; }
+}
+@media (max-width: 899px) {
+  [data-pattern="sec-security-figures-badges-split"] .head { justify-items: start; text-align: left; }
+  [data-pattern="sec-security-figures-badges-split"] .halves { grid-template-columns: minmax(0, 1fr); }
+  [data-pattern="sec-security-figures-badges-split"] .halves::before { display: none; }
+  [data-pattern="sec-security-figures-badges-split"] .half:first-child, [data-pattern="sec-security-figures-badges-split"] .half + .half { grid-column: 1; }
+  [data-pattern="sec-security-figures-badges-split"] .half:first-child { padding: 0 0 var(--s-7); }
+  [data-pattern="sec-security-figures-badges-split"] .half + .half { padding: var(--s-7) 0 0; border-top: 1px solid var(--line-strong); }
+  [data-pattern="sec-security-figures-badges-split"] .half { gap: var(--s-6); }
+}
+@media (max-width: 479px) {
+  [data-pattern="sec-security-figures-badges-split"] .seals { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); }
+  [data-pattern="sec-security-figures-badges-split"] .figs div { column-gap: var(--s-5); }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="record" data-pattern="sec-security-figures-badges-split" data-align="centre" class="brand-sw ground-base">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="sfb-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.5 3 8 7.500 9.500 4.500-1.500 7.500-5 7.500-9.500V6Z"/><path d="m9 12 2.200 2.200L15.200 10"/></symbol>
+    <symbol id="sfb-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.500" width="14" height="9.500" rx="2"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/></symbol>
+    <symbol id="sfb-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 8.500-8.500M16 7l2.500 2.500"/></symbol>
+    <symbol id="sfb-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c2.500 2.500 3.500 5.300 3.500 8.500s-1 6-3.500 8.500c-2.500-2.500-3.500-5.300-3.500-8.500s1-6 3.500-8.500Z"/></symbol>
+    <symbol id="sfb-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.500h7l4 4V19a1.500 1.500 0 0 1-1.500 1.500h-9.500A1.500 1.500 0 0 1 5.500 19V5A1.500 1.500 0 0 1 7 3.500Z"/><path d="M14 3.500v4h4M9 13h6M9 16.500h4"/></symbol>
+    <symbol id="sfb-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="sfb-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="16" height="6.500" rx="1.500"/><path d="M7.500 7.250h.01M7.500 16.750h.01"/></symbol>
+    <symbol id="sfb-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/></symbol>
+    <symbol id="sfb-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.500" r="3.500"/><path d="M2.500 20c0-3.500 3-5.500 6.500-5.500s6.500 2 6.500 5.500M16 5.200a3.500 3.500 0 0 1 0 6.600M18 14.800c2 .700 3.500 2.400 3.500 5.200"/></symbol>
+    <symbol id="sfb-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.500-5.800-6.500-11a6.500 6.500 0 0 1 13 0c0 5.200-6.500 11-6.500 11Z"/><circle cx="12" cy="10" r="2.300"/></symbol>
+  </svg>
+  <div class="wrap">
+    <div class="head"><h2 data-reveal="lines">Measured by us, checked by others</h2></div>
+    <div class="halves" data-reveal="up">
+      <div class="half">
+        <p>Our own numbers for the last twelve months.</p>
+        <dl class="figs">
+          <div><dt>99.99%</dt><dd>uptime across all regions</dd></div>
+          <div><dt>0</dt><dd>incidents that reached customer data</dd></div>
+          <div><dt>41 min</dt><dd>median time to a fix once paged</dd></div>
+        </dl>
+      </div>
+      <div class="half">
+        <p>What outside auditors signed.</p>
+        <ul class="seals">
+          <li><span class="ring"><svg aria-hidden="true"><use href="#sfb-shield"/></svg></span><b>SOC 2 Type II</b><span>Renewed October 2026</span></li>
+          <li><span class="ring"><svg aria-hidden="true"><use href="#sfb-file"/></svg></span><b>ISO 27001</b><span>Held since 2023</span></li>
+          <li><span class="ring"><svg aria-hidden="true"><use href="#sfb-globe"/></svg></span><b>GDPR</b><span>EU hosting, signed DPA</span></li>
+          <li><span class="ring"><svg aria-hidden="true"><use href="#sfb-key"/></svg></span><b>Penetration test</b><span>Twice a year</span></li>
+        </ul>
+        <a class="link" href="#record">Ask for the reports</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
