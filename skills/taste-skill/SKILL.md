@@ -24,7 +24,7 @@ hooks:
 # tasteskill 2.5
 
 Build the website a good company would ship: it says plainly what is sold, shows the subject on at least three in four desktop screens, and looks made for this client, not from a template and not like an art piece.
-figma.com, x.ai and the library's studied sites (`references/library.md`) are the bar (in words: `layout-v4.md`).
+The studied sites in `references/library.md` are the bar (in words: `layout-v4.md`).
 
 `<skill>` is this folder. Run its commands from the page project. It needs Node 22+ and Chrome, Edge or Chromium (ffmpeg optional).
 

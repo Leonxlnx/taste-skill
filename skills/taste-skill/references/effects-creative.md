@@ -62,7 +62,7 @@ A laptop's graphics chip shares about 2 GB with everything else; too many live c
 
 ## Feature cards with inset panels (`fx-feature-card`)
 
-The card reviewers point at, as x.ai and Figma build it: a 2x2 of cards, each a title and two grey lines,
+The card reviewers point at, as the studied product sites build it: a 2x2 of cards, each a title and two grey lines,
 then an inset panel with its own 8px margin (radius = card radius - margin). The panel holds a bright
 ground and one UI window that runs out through the panel's bottom edge.
 
@@ -79,7 +79,7 @@ ground and one UI window that runs out through the panel's bottom edge.
     gold (red-orange turns the crests rust). On a colour page, a light shade of the page colour.
   - `meadow`: daylight as a photograph shows it, whatever the page: a clear blue sky paling to the
     horizon, a blue far ridge, a sunlit field of grass (on a blue colour page the sky is the page colour).
-    The natural picture among the panels, as on x.ai's cards; one per grid.
+    The natural picture among the panels (a painting behind dark UI); one per grid.
   - A grid of four mixes them: for example `day`, a grain, `dusk`, `meadow`.
 - A grain panel: a light warm ground under a warm accent, a deep one under a cool accent, the page
   colour's own shades on a colour page.

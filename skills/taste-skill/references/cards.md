@@ -1,7 +1,7 @@
 # Cards
 
-How a feature card is built so it looks like x.ai's and Figma's, not a template. Measured from
-the reference recording (x.ai Grok Bot 2x2, Figma's tile wall) and a study of 41 company sites.
+How a feature card is built so it looks designed, not a template. Measured from a reference
+recording (a 2x2 of product cards, a wall of tool tiles) and a study of 41 company sites.
 Showcase: `assets/ui/cards.html` (nine layouts: 2x2, bento, split, stat, integrations,
 testimonial, pricing, tall cards, developer tools; light and dark). Every fragment on its own: `assets/ui/index.html`.
 Styles: `assets/ui/cards.css` (card, panel, placements) and `assets/ui/base.css` (fragments).
@@ -12,7 +12,7 @@ Motion: `assets/ui/ui.js`. Objects instead of photographs: `assets/ui/_lab/objec
 1. Ordinary repeats sit directly on the page. A boundary can group a plan, product, room or document with its action.
 2. The panel holds a real, lit picture (a painted landscape, a grain field, a mesh, satin), never a
    flat two-stop gradient and never a pattern of lines or dots. On a dark page it is the brightest
-   thing in the card: x.ai puts a daylight painting behind its dark UI.
+   thing in the card: a daylight painting behind a dark UI.
 3. The UI on it is a real product at true size, cut by the panel's edge: a glimpse of something
    bigger, not a toy floating in the middle.
 4. One thing moves inside a panel per tech card group. A linked card lifts 2 to 4px and its picture eases in on hover, with its border or ground (`motion.md`).
@@ -47,17 +47,17 @@ A card holds a picture, and the picture holds the product. That is all:
 
 ## The panel
 
-- Default (x.ai): side edges on the text column, runs off the card's bottom edge, top radius 12,
+- Default: side edges on the text column, runs off the card's bottom edge, top radius 12,
   the lower 60-65% of the card (`--p-h` 264-340px).
 - `.panel--inset`: even 8px margin; radius = card radius - margin (20 - 8 = 12), never under 6,
   so the corners read as one family. Every panel in a row has one ratio (4:3 or 16:10) and one
   inset. A smaller UI card on a panel is solid (never frosted), 40 to 60% of the panel's width,
   offset so the panel's bottom or right edge cuts it.
-- `.panel--flush`: runs to the card's side and bottom edges (Figma's image band).
+- `.panel--flush`: runs to the card's side and bottom edges (an image band).
 - `.panel--top`: on top with an 8px margin, the card's lines below (tall cards).
 - `.panel--device`: a status row on the card itself (app, muted context, a quiet status with a
-  still dot), then the ground as its screen, radius 12, running off the bottom: x.ai's "Computer"
-  card. The row is not a frame of its own (a filled device frame made a fourth box).
+  still dot), then the ground as its screen, radius 12, running off the bottom, as on a
+  product card that shows an agent at work. The row is not a frame of its own (a filled device frame made a fourth box).
 - A 1px inner edge (`::after`) sits over the ground and over any fragment it cuts.
 - The vignette (`::before`: `--vx`, `--vy`, `--calm-k`) calms the ground where the fragment sits.
   On a lit ground set `--calm-k: 0%` and use the effect's own `calm` params.
@@ -102,7 +102,7 @@ A card holds a picture, and the picture holds the product. That is all:
   - `.at-over`: a second fragment over the first one's lower-right edge. The `cursor` dialog only
     ever sits here, over a window: never alone on a ground, never centred.
   - `.at-center`: only a small control (at most about 250 x 130) on a focal tile: the compact
-    slider driving its ground (Figma's Texture tile). Never a window or a dialog. It never runs
+    slider driving its ground (a texture tile). Never a window or a dialog. It never runs
     past the panel (cards.css caps it at the panel less 24px a side, 16px on a phone).
   - `.fit` + `--fit-max: <true width>`: keeps its width on a wide panel, centred between the
     insets (even ground at both sides), and narrows on a small one, so 1024 never shows a 1-23px
@@ -188,7 +188,7 @@ A product window, code card or UI fragment takes the neutral matte of its sectio
   grain-gradient (its film grain moves otherwise). Where the bottom fade shows the ground, calm it
   there (`calmY` near 1) so the fade meets a quiet field, not a bright highlight.
 - A ground shows something behind something. A strip of effect under a stat or a line of text, holding
-  nothing, is decoration: leave the card plain (Figma's "64%" is a number and one line).
+  nothing, is decoration: leave the card plain (a "64%" tile is a number and one line).
 
 ## Light on a laptop GPU
 
@@ -269,7 +269,7 @@ every other fragment holds its finished picture.**
   `mix-blend-mode: darken` on dark (black text, `lighten`, on light); the card fill must be exactly
   `--card`.
 - **A live object in the UI**: on a dark surface `voice` mounts `orb-sphere` as the call's orb, a
-  pale nebula with specks of light (x.ai's voice orb); on a light surface it is a pearl drawn in
+  pale nebula with specks of light (a voice assistant's orb); on a light surface it is a pearl drawn in
   CSS with clouds of the accent and the ink turning slowly inside it and a few specks of light, never
   a plain white disc. The accent is only the thin ring round it. Never a dark glass ball on a light card.
 - **A real object, no photograph** (tech only): an object from `assets/objects` is the whole

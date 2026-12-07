@@ -37,8 +37,8 @@ ground's mood, roles, pairs, avoids and sections.
   edges, clear behind the heading; `dots` dots in the margins; `arcs` rings rising, for the close;
   `liquid` a still mesh of colour ellipses.
 - **Hard:** `grain` tint with film grain; `dusk` one tone melting into the page; `band` the lit
-  ground's second tone; `field` a grainy gradient (Figma's sand tile); `photo` a photograph layer;
-  `horizon` a dark band with a lit rim; `deep` near-black with a cool pool (x.ai's).
+  ground's second tone; `field` a grainy gradient (a sand-coloured tile); `photo` a photograph layer;
+  `horizon` a dark band with a lit rim; `deep` near-black with a cool pool of light.
 - Use the PLAN’s ground for each section. For a kit swatch comparison, `assets/backgrounds/pick.mjs` samples the CSS library independently. Its sample does not add grounds to a page plan.
 - **The effect rule:** a ground with grain, dither or texture (`grain`, `field`, `stage`, `deep` or `liquid`) uses the page’s effect slot. All section grounds stay still.
 - **The lit ground** (`<html data-ground="sand|sky|sage|painting">`) is tech only: behind UI, in a
