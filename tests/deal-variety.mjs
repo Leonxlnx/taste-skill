@@ -118,9 +118,13 @@ for (const kind of kindsToRun) {
     if (p.temper === 'quiet') assert.equal(p.moments.length, 0, kind + '/' + i + ' moment count');
     else if (!p.scene) assert.equal(p.moments.length, Number(eligible.length > 0), kind + '/' + i + ' moment count');
     else { assert(p.moments.length <= 1, kind + '/' + i + ': two moments beside a scene'); for (const id of p.moments) assert(p.thirds[id] && p.thirds[id] !== p.big.third, kind + '/' + i + ': ' + id + ' in the third of the scene'); }
-    // every page is dealt one big moment, whatever its temper (2.5.4 motion-1): its scene, else a kit section that holds its stage
-    assert(p.big && ['scene', 'kit'].includes(p.big.kind), kind + '/' + i + ': no big moment dealt');
+    // every page is dealt one big moment, whatever its temper (2.5.4 motion-1): its scene, else a kit section that holds its
+    // stage, else (story-motion) the story's turn as the builder's own held stage when nothing shows the turn's kind; each
+    // names a beat of the page's story
+    assert(p.big && ['scene', 'kit', 'own'].includes(p.big.kind), kind + '/' + i + ': no big moment dealt');
+    assert(stories.find(st => st.id === p.story).beats.some(b => b.id === p.big.beat), kind + '/' + i + ': the big moment names no beat of ' + p.story + ': ' + JSON.stringify(p.big));
     if (p.scene) assert.deepEqual([p.big.kind, p.big.id], ['scene', p.scene]);
+    else if (p.big.kind === 'own') assert.equal(p.big.beat, p.turn.beat, kind + '/' + i + ': the own big moment is not the turn');
     else {
       assert(kitSections.find(m => m.id === p.big.id)?.big, kind + '/' + i + ': ' + p.big.id + ' is no big kit section');
       assert(p.patterns.sections.some(s => s.id === p.big.id && s.row === p.big.row && s.kit), kind + '/' + i + ': the big kit section is not among the dealt patterns');

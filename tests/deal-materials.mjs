@@ -477,9 +477,11 @@ for (const page of ['software', 'tech', 'gaming', 'product', 'service', 'place']
     if (/photo/.test(has) || /photos/.test(carry) || page === 'product') {
       if (/photo|photos/.test(has + ',' + carry)) assert.match(out, /^  photos +left out: .*(--has photo|--carry photos)/m, page + '/' + i + ': the PLAN does not say the photographs were left out');
     }
-    if (page === 'product') { seen.hero.add(p.hero); if (p.scene) seen.scene.add(p.scene); }
+    // (the big moment: a scene, a kit section, or the story's turn built by the builder where nothing shows its kind,
+    // story-motion; the variety comes from the stories)
+    if (page === 'product') { seen.hero.add(p.hero); seen.scene.add(p.scene || p.big.kind + ':' + (p.big.id || p.story + '/' + p.big.beat)); }
   }
-  assert(seen.hero.size >= 2 && seen.scene.size >= 2, 'the no-photo product deal is not varied: heroes ' + [...seen.hero] + ', scenes ' + [...seen.scene]);
+  assert(seen.hero.size >= 2 && seen.scene.size >= 2, 'the no-photo product deal is not varied: heroes ' + [...seen.hero] + ', big moments ' + [...seen.scene]);
   // the client's own photographs named in the brief: photo heroes and scenes stay in the pool
   const own = halde + ' We supply our own photographs of every piece and glaze.';
   let photoHeroes = 0;
