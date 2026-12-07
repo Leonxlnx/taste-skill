@@ -24,14 +24,14 @@
   & .cards li:has(.at-top) { flex-direction: column-reverse; }
   & .cards li:has(.at-top)::before { background: linear-gradient(rgb(16 13 10 / .88), rgb(16 13 10 / .6) 28%, transparent 52%, transparent 70%, rgb(16 13 10 / .66)); }
   & .name, & .res { position: relative; z-index: 2; }
-  & .name { font-size: 24px; line-height: 1; white-space: nowrap; }
+  & .name { font-size: calc(var(--n, 24px) * var(--k, 1)); line-height: 1; white-space: nowrap; }
   & .res b { display: block; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: 26px; line-height: 1.14; text-wrap: balance; }
   & .res span { display: block; margin-top: var(--s-3); font-size: var(--t-small); color: rgb(255 255 255 / .86); }
   & .w1 { font-family: "Fraunces", serif; font-weight: 600; letter-spacing: -.02em; }
   & .w2 { font-family: "Archivo", sans-serif; font-weight: 800; font-stretch: 70%; text-transform: uppercase; letter-spacing: .02em; }
-  & .w3 { font-family: "Instrument Serif", serif; font-style: italic; font-size: 1.18em; }
+  & .w3 { font-family: "Instrument Serif", serif; font-style: italic; --k: 1.18; }
   & .w4 { font-family: "Inter Tight", sans-serif; font-weight: 600; letter-spacing: -.04em; }
-  & .w5 { font-family: "Figtree", sans-serif; font-weight: 400; letter-spacing: .16em; text-transform: uppercase; font-size: .74em; }
+  & .w5 { font-family: "Figtree", sans-serif; font-weight: 400; letter-spacing: .16em; text-transform: uppercase; --k: .74; }
   & .w6 { font-family: "Geist", sans-serif; font-weight: 500; letter-spacing: -.05em; }
 }
 @media (max-width: 1023px) { [data-pattern="sec-logos-customer-photo-cards-logo-and-result"] { & .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } & .cards li { aspect-ratio: 4 / 3; } } }

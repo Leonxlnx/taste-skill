@@ -23,16 +23,16 @@
   & .cards figure { margin: 0; aspect-ratio: 1; position: relative; overflow: clip; }
   & .cards img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   & .body { flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--s-4); padding: var(--s-6) var(--s-5) var(--s-5); text-align: center; }
-  & .name { font-size: 30px; line-height: 1; min-height: 36px; display: flex; align-items: center; white-space: nowrap; }
+  & .name { font-size: calc(var(--n, 30px) * var(--k, 1)); line-height: 1; min-height: 40px; display: flex; align-items: center; white-space: nowrap; }
   & .body h3 { font-family: var(--font-text); font-size: 17px; line-height: 1.35; font-weight: 500; letter-spacing: 0; color: inherit; text-wrap: balance; max-width: 22ch; }
   & .body small { margin-top: auto; padding-top: var(--s-3); font-size: var(--t-small); color: var(--p-muted); }
   & .w1 { font-family: "Fraunces", serif; font-weight: 600; letter-spacing: -.02em; }
   & .w2 { font-family: "Archivo", sans-serif; font-weight: 800; font-stretch: 70%; text-transform: uppercase; letter-spacing: .01em; }
-  & .w3 { font-family: "Instrument Serif", serif; font-style: italic; font-size: 1.3em; }
+  & .w3 { font-family: "Instrument Serif", serif; font-style: italic; --k: 1.3; }
   & .w6 { font-family: "Geist", sans-serif; font-weight: 500; letter-spacing: -.05em; }
 }
-@media (max-width: 1099px) { [data-pattern="sec-logos-press-cards-photo-masthead-headline"] { & .name { font-size: 25px; } } }
-@media (max-width: 1023px) { [data-pattern="sec-logos-press-cards-photo-masthead-headline"] { & .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } & .cards figure { aspect-ratio: 4 / 3; } & .name { font-size: 30px; } } }
+@media (max-width: 1099px) { [data-pattern="sec-logos-press-cards-photo-masthead-headline"] { & .name { --n: 25px; } } }
+@media (max-width: 1023px) { [data-pattern="sec-logos-press-cards-photo-masthead-headline"] { & .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } & .cards figure { aspect-ratio: 4 / 3; } & .name { --n: 30px; } } }
 @media (max-width: 639px) {
   [data-pattern="sec-logos-press-cards-photo-masthead-headline"] {
     & .cards { grid-template-columns: minmax(0, 1fr); gap: var(--s-3); }
@@ -40,7 +40,7 @@
     & .cards li:not(:first-child) a { flex-direction: row; }
     & .cards li:not(:first-child) figure { flex: none; width: 116px; aspect-ratio: auto; min-height: 132px; }
     & .cards li:not(:first-child) .body { align-items: flex-start; text-align: left; gap: var(--s-2); padding: var(--s-4); }
-    & .cards li:not(:first-child) .name { font-size: 22px; min-height: 28px; }
+    & .cards li:not(:first-child) .name { --n: 22px; min-height: 30px; }
     & .cards li:not(:first-child) h3 { font-size: 15px; }
     & .cards li:not(:first-child) small { padding-top: var(--s-2); }
   }
