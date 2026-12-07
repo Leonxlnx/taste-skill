@@ -311,3 +311,32 @@ main > .hero--caption-bar[data-field="inverse"] {
   .hero__bar { flex-direction: column; align-items: stretch; justify-content: flex-end; row-gap: var(--s-5); }
   .hero__bar > .btn { width: 100%; height: 52px; }
 }
+
+/* ---------------------------------------------------------------- hero--wordmark-foot
+   The name runs from line to line along the bottom edge (heroes-a.js fits it; --wm-chars is its letter
+   count, the size without script); a short statement and one button stand above it at the left
+   (data-calm="top": under the header instead, where the picture is plain).
+   <section class="hero hero--wordmark-foot" data-enter="fade"><img class="hero__bg" ..>
+     <div class="wrap"><div class="hero-text"><div class="hero__text" data-enter-copy>
+       <h1>..</h1><div class="btn-row"><a class="btn btn--primary">..</a></div></div>
+       <p class="hero__wordmark" aria-hidden="true" style="--wm-chars: 6">Name</p>
+     </div></div></section> */
+main > .hero--wordmark-foot { padding: var(--nav) 0 var(--s-5); }
+.hero--wordmark-foot > .wrap > .hero-text { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; overflow: clip; }
+.hero--wordmark-foot .hero__text { display: grid; gap: var(--s-5); justify-items: start; width: min(100%, 640px); margin-bottom: var(--s-7); }
+/* data-calm="top": the picture is plain at the top, so the statement stands under the header and the name alone on the foot */
+.hero--wordmark-foot[data-calm="top"] > .wrap > .hero-text { justify-content: space-between; padding-top: var(--s-7); }
+.hero--wordmark-foot[data-calm="top"] .hero__text { margin-bottom: 0; }
+.hero--wordmark-foot .hero__text > * { margin: 0; }
+:root:root .hero.hero--wordmark-foot h1 { font-size: var(--lya-h1, var(--ly-h1)); line-height: 1.06; text-wrap: balance; }
+.hero__wordmark {
+  margin: 0; white-space: nowrap; color: #fff; font-family: var(--font-display); font-weight: var(--display-weight, 400);
+  font-stretch: var(--display-stretch, 100%); letter-spacing: var(--wm-tracking, -0.02em); line-height: .8;
+  font-size: var(--wm-size, calc((100vw - 2 * var(--gut)) / (var(--wm-chars, 8) * var(--wm-ratio, .54))));
+  text-box: trim-both cap alphabetic; user-select: none;
+  padding-bottom: .12em;   /* the room under the baseline: the letters' descent stays inside the hero */
+}
+@media (max-width: 639px) {
+  main > .hero--wordmark-foot { padding-bottom: calc(var(--s-5) + var(--bar, 0px)); }
+  .hero--wordmark-foot .hero__text { margin-bottom: var(--s-6); gap: var(--s-4); }
+}
