@@ -35,9 +35,9 @@
   & .ui .conv { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--s-3); padding: var(--s-3) var(--s-4); border-radius: var(--r-sm); }
   & .ui .conv b { font-weight: 600; }
   & .ui .conv span { color: var(--muted); }
-  & .ui .conv .s { grid-column: 1 / -1; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  & .ui .conv .sub { grid-column: 1 / -1; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   & .ui .conv.on { background: var(--surface); }
-  & .ui .conv.on .s { color: var(--ink); }
+  & .ui .conv.on .sub { color: var(--ink); }
   & .ui .panes { position: relative; padding: var(--s-6); }
   & .ui .pane { display: grid; align-content: start; gap: var(--s-4); }
   & .ui .msg { display: grid; gap: var(--s-2); max-width: 480px; }
@@ -88,11 +88,11 @@
     </div>
     <div class="ui" data-ui data-reveal="up">
       <div class="list" aria-hidden="true">
-        <p class="conv on"><b>Lea Fischer</b><span>09:41</span><span class="s">Order 4468 came without the lid</span></p>
-        <p class="conv"><b>Marco Ruiz</b><span>09:30</span><span class="s">Can I change the delivery day?</span></p>
-        <p class="conv"><b>Hanna Berg</b><span>09:12</span><span class="s">Invoice for the office order</span></p>
-        <p class="conv"><b>Sam Osei</b><span>08:57</span><span class="s">Gift card not arriving</span></p>
-        <p class="conv"><b>Ruth Adler</b><span>08:40</span><span class="s">Thank you, the grinder works</span></p>
+        <p class="conv on"><b>Lea Fischer</b><span>09:41</span><span class="sub">Order 4468 came without the lid</span></p>
+        <p class="conv"><b>Marco Ruiz</b><span>09:30</span><span class="sub">Can I change the delivery day?</span></p>
+        <p class="conv"><b>Hanna Berg</b><span>09:12</span><span class="sub">Invoice for the office order</span></p>
+        <p class="conv"><b>Sam Osei</b><span>08:57</span><span class="sub">Gift card not arriving</span></p>
+        <p class="conv"><b>Ruth Adler</b><span>08:40</span><span class="sub">Thank you, the grinder works</span></p>
       </div>
       <div class="panes m-tab-stack">
         <div class="pane" id="dk-p1" role="tabpanel" aria-labelledby="dk-t1">

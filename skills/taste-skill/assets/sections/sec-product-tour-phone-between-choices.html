@@ -18,7 +18,7 @@
    follow in two rows of two. */
 [data-pattern="sec-product-tour-phone-between-choices"] {
   & h2 { max-width: 18ch; margin: 0 auto var(--head-gap); text-align: center; text-wrap: balance; }
-  & .stage { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; }
+  & .layout { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; }
   & .choices { display: contents; }
   & .side { grid-row: 1; display: grid; gap: var(--s-9); }
   & .side.l { grid-column: 1 / span 4; justify-items: end; text-align: right; }
@@ -29,7 +29,7 @@
   & [role="tab"][aria-selected="true"] { color: var(--ink); }
   & [role="tab"]:focus-visible { outline: 2px solid var(--action); outline-offset: 8px; border-radius: 6px; }
   & .phone { grid-column: 5 / span 4; grid-row: 1; justify-self: center; width: min(100%, 360px); padding: 8px; border-radius: 52px; background: var(--ink); }
-  & .ui { position: relative; display: grid; aspect-ratio: 9 / 17.6; border-radius: 44px; background: var(--bg); overflow: clip; font-family: var(--font-text); font-size: 14px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+  & .ui { position: relative; display: grid; aspect-ratio: 9 / 16.8; border-radius: 44px; background: var(--bg); overflow: clip; font-family: var(--font-text); font-size: 14px; line-height: 1.4; font-variant-numeric: tabular-nums; }
   & .ui .scr { display: grid; align-content: start; gap: var(--s-3); padding: 52px var(--s-4) var(--s-4); }
   & .ui .scr > b { font-size: 24px; font-weight: 600; line-height: 1.15; }
   & .ui .dim { color: var(--muted); font-size: 13px; }
@@ -54,7 +54,7 @@
 }
 @media (max-width: 899px) {
   [data-pattern="sec-product-tour-phone-between-choices"] {
-    & .stage { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-6) var(--s-4); }
+    & .layout { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-6) var(--s-4); }
     & .phone { margin-bottom: var(--s-3); }
     & .phone { grid-column: 1 / -1; grid-row: 1; width: 280px; }
     & .side { display: contents; }
@@ -69,7 +69,7 @@
 <section data-pattern="sec-product-tour-phone-between-choices" class="brand-place ground-base" data-align="centre">
 <div class="wrap">
     <h2 data-reveal="lines">The wall, your routes, in your pocket</h2>
-    <div class="stage">
+    <div class="layout">
       <div class="phone" data-ui data-reveal="up">
         <div class="ui m-tab-stack">
           <div class="scr" id="cx-p1" role="tabpanel" aria-labelledby="cx-t1">
@@ -78,7 +78,9 @@
             <p class="slot"><span>16:00</span><span class="dim">Full</span></p>
             <p class="slot on"><span>18:00</span><span class="dim">6 places</span></p>
             <p class="slot"><span>20:00</span><span class="dim">14 places</span></p>
+            <p class="slot"><span>21:30</span><span class="dim">20 places</span></p>
             <p class="book">Book Tue 18:00</p>
+            <p class="dim">Free to cancel until 16:00</p>
           </div>
           <div class="scr" id="cx-p2" role="tabpanel" aria-labelledby="cx-t2" hidden>
             <b>This week</b>
