@@ -29,5 +29,39 @@
    "scroll:sticky"
   ],
   "summary": "The journal ranks its notes: the heading and one chosen story (a 3:2 photograph, date, display title, one line, a link) hold in the left half while four smaller notes pass in columns 8-12, with one wide button to the whole journal at their foot; on a phone the chosen story leads and the four follow as thumbnail rows."
+ },
+ {
+  "id": "sec-journal-topic-rows",
+  "file": "assets/sections/sec-journal-topic-rows.html",
+  "kinds": [
+   "product",
+   "service",
+   "studio"
+  ],
+  "form": "journal",
+  "needs": {
+   "photos": "9, 16:9 (three a topic)",
+   "topics": "3 topics, each with 3 stories: a headline, the author and the reading time",
+   "lead": "none",
+   "demoPhotos": [
+    "assets/photos/img/m61681665-1200.webp",
+    "assets/photos/img/m61682828-1200.webp",
+    "assets/photos/img/m61879446-1200.webp",
+    "assets/photos/img/m62050585-1200.webp",
+    "assets/photos/img/m61754292-1200.webp",
+    "assets/photos/img/m61803613-1200.webp",
+    "assets/photos/img/m61845505-1200.webp",
+    "assets/photos/img/m62118191-1200.webp",
+    "assets/photos/img/m61802737-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "hover:zoom",
+   "hover:shift"
+  ],
+  "summary": "The journal sorted by topic: each row a topic's name in the display face with a chevron in the first of four equal cells, then three stories (16:9 photograph, headline, author and minutes); rows parted by space; on a phone the topic sits over a touch rail of its three stories."
  }
 ]
