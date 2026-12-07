@@ -13,7 +13,7 @@
    of four cells on the page grid: the first holds a short heading, one line and a link; the other three are tall
    tiles, each one partner's mark drawn large in the ink over its name, and at the tile's foot what moves between the
    two products. From 640 to 1099 the words stand over the three tiles; on a phone each tile is a row: the mark at the
-   left, the words beside it. */
+   left, the words beside it. The heading arrives the page's way, the line, the link and the tiles rise in turn. */
 [data-pattern="sec-integrations-few-big-tiles"] {
   & .row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
   & .copy { display: grid; align-content: start; gap: var(--s-5); justify-items: start; padding-right: var(--s-4); }
@@ -58,15 +58,15 @@
     <symbol id="sft-diamond" viewBox="0 0 24 24"><path d="M12 2 22 12 12 22 2 12Z"/></symbol>
     <symbol id="sft-quarter" viewBox="0 0 24 24"><path d="M3 21V3a18 18 0 0 1 18 18Z"/></symbol>
   </svg>
-  <div class="wrap"><div class="row" data-reveal="stagger">
+  <div class="wrap"><div class="row">
     <div class="copy">
-      <h2 data-reveal="lines">Our core three</h2>
-      <p>Your bank, payroll and billing, each wired in deep.</p>
-      <a class="link" href="#partners">Browse all 64 connections</a>
+      <h2 data-reveal="heading">Our core three</h2>
+      <p data-reveal="up">Your bank, payroll and billing, each wired in deep.</p>
+      <a class="link" href="#partners" data-reveal="up">Browse all 64 connections</a>
     </div>
-    <article class="tile"><div class="pm"><svg aria-hidden="true"><use href="#sft-ring"/></svg><b>Norden Bank</b></div><p><b>Bank feeds</b>Statements for every account, every four hours.</p></article>
-    <article class="tile"><div class="pm"><svg aria-hidden="true"><use href="#sft-bars"/></svg><b>Payloop</b></div><p><b>Payroll</b>Each run posts as one journal, split by team.</p></article>
-    <article class="tile"><div class="pm"><svg aria-hidden="true"><use href="#sft-quarter"/></svg><b>Harbor</b></div><p><b>Billing</b>Invoices reach receivables the minute they are sent.</p></article>
+    <article class="tile" data-reveal="up"><div class="pm"><svg aria-hidden="true"><use href="#sft-ring"/></svg><b>Norden Bank</b></div><p><b>Bank feeds</b>Statements for every account, every four hours.</p></article>
+    <article class="tile" data-reveal="up"><div class="pm"><svg aria-hidden="true"><use href="#sft-bars"/></svg><b>Payloop</b></div><p><b>Payroll</b>Each run posts as one journal, split by team.</p></article>
+    <article class="tile" data-reveal="up"><div class="pm"><svg aria-hidden="true"><use href="#sft-quarter"/></svg><b>Harbor</b></div><p><b>Billing</b>Invoices reach receivables the minute they are sent.</p></article>
   </div></div>
 </section>
 </main>

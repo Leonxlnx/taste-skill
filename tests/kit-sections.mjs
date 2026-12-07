@@ -136,19 +136,33 @@ export function auditSection(id, html) {
 {
   const { spawnSync } = await import('node:child_process');
   const dir = fs.mkdtempSync(path.join(process.env.TASTE_SKILL_TMP || os.tmpdir(), 'kit-copied-'));
+  // the copies stand where a page keeps the kit (assets/sections, assets/parts), so their links to the kit's motion.css
+  // resolve as on a page
+  const into = path.join(dir, 'assets', 'sections'), intoParts = path.join(dir, 'assets', 'parts');
+  fs.mkdirSync(into, { recursive: true }); fs.mkdirSync(intoParts, { recursive: true });
   const src = path.join(SKILL, 'assets', 'sections');
   const names = fs.readdirSync(src).filter((n) => /^sec-.*\.html$/.test(n));
-  for (const n of names) fs.writeFileSync(path.join(dir, n), fs.readFileSync(path.join(src, n), 'utf8') + '\n<!-- copied into a page -->\n');
+  for (const n of names) fs.writeFileSync(path.join(into, n), fs.readFileSync(path.join(src, n), 'utf8') + '\n<!-- copied into a page -->\n');
   const menu = 'sec-menu-offer-serif-category-words-photo-cards.html';
   const old = fs.readFileSync(path.join(src, menu), 'utf8').replace('scale: .6; opacity: 0;', 'scale: 0;');
   assert.ok(old.includes('scale: 0;'), 'the menu section no longer holds the dot this test rewrites');
-  fs.writeFileSync(path.join(dir, 'old-menu.html'), old + '\n<!-- copied into a page -->\n');
-  const r = spawnSync(process.execPath, [path.join(SKILL, 'scripts/motion-lint.mjs'), ...names.map((n) => path.join(dir, n)), path.join(dir, 'old-menu.html'), '--json'], { encoding: 'utf8', windowsHide: true, timeout: 240000, maxBuffer: 64 * 1024 * 1024 });
-  const rep = JSON.parse(r.stdout.slice(r.stdout.indexOf('{')));
+  fs.writeFileSync(path.join(into, 'old-menu.html'), old + '\n<!-- copied into a page -->\n');
+  // (in batches: one command line holds about 32k characters on Windows)
+  const lint = (files) => { const out = { files: [] }; for (let i = 0; i < files.length; i += 60) { const r = spawnSync(process.execPath, [path.join(SKILL, 'scripts/motion-lint.mjs'), ...files.slice(i, i + 60), '--json'], { encoding: 'utf8', windowsHide: true, timeout: 240000, maxBuffer: 64 * 1024 * 1024 }); assert.ok(r.stdout, 'motion-lint did not run: ' + (r.error || r.stderr)); out.files.push(...JSON.parse(r.stdout.slice(r.stdout.indexOf('{'))).files); } return out; };
+  const rep = lint([...names, 'old-menu.html'].map((n) => path.join(into, n)));
   const zero = rep.files.filter((x) => x.findings.some((y) => y.id === 'motion-scale-zero')).map((x) => path.basename(x.file));
   assert.deepEqual(zero, ['old-menu.html'], 'kit sections that grow something from scale 0 once copied: ' + zero.join(', '));
+  // r13 Seamline, Osteria Lume (notes 4, 17): no kit section and no part (nav, footer, close) FAILs motion-lint once
+  // copied into a page
+  const failing = (files) => files.filter((x) => path.basename(x.file) !== 'old-menu.html' && x.findings.some((y) => y.sev === 'FAIL')).map((x) => path.basename(x.file) + ' ' + x.findings.filter((y) => y.sev === 'FAIL').map((y) => y.id).join(','));
+  assert.deepEqual(failing(rep.files), [], 'kit sections that FAIL motion-lint once copied: ' + failing(rep.files).join('; '));
+  const partsSrc = path.join(SKILL, 'assets', 'parts');
+  const parts = fs.readdirSync(partsSrc).filter((n) => /^(nav|footer|close)-.*\.html$/.test(n));
+  for (const n of parts) fs.writeFileSync(path.join(intoParts, n), fs.readFileSync(path.join(partsSrc, n), 'utf8') + '\n<!-- copied into a page -->\n');
+  const repParts = lint(parts.map((n) => path.join(intoParts, n)));
+  assert.deepEqual(failing(repParts.files), [], 'parts that FAIL motion-lint once copied: ' + failing(repParts.files).join('; '));
   fs.rmSync(dir, { recursive: true, force: true });
-  ok(names.length + ' kit sections copied into a page pass motion-scale-zero; the menu dot written from scale 0 FAILs it');
+  ok(names.length + ' kit sections and ' + parts.length + ' parts copied into a page pass motion-lint with no FAIL; the menu dot written from scale 0 FAILs motion-scale-zero');
 }
 // ---------------------------------------------------------------- numbered cards and the kit's h3 (no browser)
 // r12 Pebble: three cards numbered 1, 2, 3 read as a stat strip (copy-stat-strip; only 01, 02 were step numbers), and

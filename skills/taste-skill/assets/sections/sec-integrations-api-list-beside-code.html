@@ -80,7 +80,7 @@
       </div>
     </div>
     <div class="window ground-inverse" data-reveal="up">
-      <button class="copy" type="button">Copy</button>
+      <button class="copy" type="button">Copy</button><span class="sr-only" role="status"></span>
 <pre role="tabpanel" id="sec-integrations-api-list-beside-code-p0" aria-labelledby="sec-integrations-api-list-beside-code-t0" tabindex="0"><i>POST</i> /v1/journals
 
 {
@@ -134,7 +134,12 @@ for (const sec of document.querySelectorAll('[data-pattern="sec-integrations-api
     t.addEventListener('click', () => show(i));
     t.addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); show((i + d + tabs.length) % tabs.length, true); } else if (e.key === 'Home') { e.preventDefault(); show(0, true); } else if (e.key === 'End') { e.preventDefault(); show(tabs.length - 1, true); } });
   });
-  copy.addEventListener('click', async () => { try { await navigator.clipboard.writeText(panels.find(p => !p.hidden).textContent); copy.textContent = 'Copied'; } catch { copy.textContent = 'Select to copy'; } setTimeout(() => { copy.textContent = 'Copy'; }, 1600); });
+  // "Copied" stays until the pointer or the focus leaves the button: no timer changes the words
+  const status = sec.querySelector('[role="status"]');
+  const reset = () => { copy.textContent = 'Copy'; };
+  copy.addEventListener('click', async () => { try { await navigator.clipboard.writeText(panels.find(p => !p.hidden).textContent); copy.textContent = 'Copied'; status.textContent = 'Copied: ' + tabs.find(t => t.getAttribute('aria-selected') === 'true').querySelector('b').textContent; } catch { copy.textContent = 'Select to copy'; } });
+  copy.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') reset(); });
+  copy.addEventListener('blur', reset);
 }
 </script>
 <script type="module" src="../motion/motion.js"></script>
