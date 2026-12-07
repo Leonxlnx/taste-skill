@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-security-thin-band</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-security-thin-band: not a section with a heading but a band between two sections: one rounded bar on the page
+   grid, 64px tall, that names the certificates in a row (a small shield before the first, a dot between the others)
+   and ends in a deep cell with the one link for a security reviewer. The band keeps the thin spacing (64px above and
+   below). Under 900 the deep cell becomes the bar's foot; on a phone the names stand two by two without dots. */
+[data-pattern="sec-security-thin-band"] { --padt: var(--thin-side); --padb: var(--thin-side);
+  & h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  & .bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; min-height: 64px; border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+  & .names { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-5); margin: 0; padding: var(--s-4) var(--s-6); list-style: none; font-weight: 500; }
+  & .names li { display: inline-flex; align-items: center; gap: var(--s-5); }
+  & .names li + li::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--muted); }
+  & .names svg { width: 20px; height: 20px; margin-right: calc(var(--s-3) * -1); }
+  & .names .q { color: var(--muted); font-weight: 400; }
+  & .go { display: inline-flex; align-items: center; gap: var(--s-2); padding: 0 var(--s-6); background: var(--ink); color: var(--bg); font-weight: 500; text-decoration: none; transition: background-color var(--m-state) var(--m-ease); }
+  & .go::after { content: "\2192"; transition: translate var(--m-state) var(--m-ease); }
+  & .go:hover { background: color-mix(in oklab, var(--ink) 86%, var(--bg)); }
+  & .go:hover::after { translate: 3px 0; }
+  & .go:focus-visible { outline: 2px solid var(--action); outline-offset: -4px; }
+}
+@media (max-width: 899px) {
+  [data-pattern="sec-security-thin-band"] .bar { grid-template-columns: minmax(0, 1fr); }
+  [data-pattern="sec-security-thin-band"] .names { padding: var(--s-5); gap: var(--s-3) var(--s-4); }
+  [data-pattern="sec-security-thin-band"] .names li { gap: var(--s-4); }
+  [data-pattern="sec-security-thin-band"] .go { min-height: 52px; padding: 0 var(--s-5); justify-content: space-between; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-security-thin-band"] .names { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3) var(--s-4); }
+  [data-pattern="sec-security-thin-band"] .names li { gap: var(--s-2); }
+  [data-pattern="sec-security-thin-band"] .names li + li::before { display: none; }
+  [data-pattern="sec-security-thin-band"] .names svg { margin-right: 0; }
+  [data-pattern="sec-security-thin-band"] .names .q { grid-column: 1 / -1; }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="trust" data-pattern="sec-security-thin-band" class="brand-sw ground-base">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="stb-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.5 3 8 7.500 9.500 4.500-1.500 7.500-5 7.500-9.500V6Z"/><path d="m9 12 2.200 2.200L15.200 10"/></symbol>
+    <symbol id="stb-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.500" width="14" height="9.500" rx="2"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/></symbol>
+    <symbol id="stb-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 8.500-8.500M16 7l2.500 2.500"/></symbol>
+    <symbol id="stb-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c2.500 2.500 3.500 5.300 3.500 8.500s-1 6-3.500 8.500c-2.500-2.500-3.500-5.300-3.500-8.500s1-6 3.500-8.500Z"/></symbol>
+    <symbol id="stb-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.500h7l4 4V19a1.500 1.500 0 0 1-1.500 1.500h-9.500A1.500 1.500 0 0 1 5.500 19V5A1.500 1.500 0 0 1 7 3.500Z"/><path d="M14 3.500v4h4M9 13h6M9 16.500h4"/></symbol>
+    <symbol id="stb-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="stb-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="16" height="6.500" rx="1.500"/><path d="M7.500 7.250h.01M7.500 16.750h.01"/></symbol>
+    <symbol id="stb-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/></symbol>
+    <symbol id="stb-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.500" r="3.500"/><path d="M2.500 20c0-3.500 3-5.500 6.500-5.500s6.500 2 6.500 5.500M16 5.200a3.500 3.500 0 0 1 0 6.600M18 14.800c2 .700 3.500 2.400 3.500 5.200"/></symbol>
+    <symbol id="stb-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.500-5.800-6.500-11a6.500 6.500 0 0 1 13 0c0 5.200-6.500 11-6.500 11Z"/><circle cx="12" cy="10" r="2.300"/></symbol>
+  </svg>
+  <div class="wrap">
+    <h2>Security and compliance</h2>
+    <div class="bar" data-reveal="up">
+      <ul class="names">
+        <li><svg aria-hidden="true"><use href="#stb-shield"/></svg>SOC 2 Type II</li>
+        <li>ISO 27001</li>
+        <li>GDPR</li>
+        <li>HIPAA</li>
+        <li class="q">99.99% uptime, by contract</li>
+      </ul>
+      <a class="go" href="#trust">For security teams</a>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

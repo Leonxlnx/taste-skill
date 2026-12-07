@@ -212,5 +212,23 @@
    "reveal:stagger"
   ],
   "summary": "A deep section: the heading and a link in one row, then four columns parted by vertical rules, each an outlined ring with a line icon, the standard and one line."
+ },
+ {
+  "id": "sec-security-thin-band",
+  "file": "assets/sections/sec-security-thin-band.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "security",
+  "needs": {
+   "certificates": "3-5 names, one promise",
+   "words": "one link"
+  },
+  "motion": [
+   "reveal:up"
+  ],
+  "summary": "A thin band between two sections: one rounded bar that names the certificates in a row and ends in a deep cell with the link for security teams."
  }
 ]
