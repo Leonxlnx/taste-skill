@@ -14,6 +14,8 @@
                                                                   the trade's own search words when no words are given; writes .taste-skill/found.json
     node <skill>/scripts/photos.mjs fetch 326,m61713103,f12345 --out <site folder> [--hero 326] [--big id] [--lqip] [--dir assets/img]
     node <skill>/scripts/photos.mjs credits --out <site folder> [--adapted c141] [--write] [--text]    the ONE footer line and the credits list for the photographs the pages use
+    node <skill>/scripts/photos.mjs measure [--write]               (the library's upkeep) each frame on disk's grade: its warmth and its luminance, read
+                                                                  from its pixels with ffmpeg; --write keeps them in photos.json for pick
 
   pick deals library frames as DETAIL slots: hands, tools, materials, process (the oven, the roasting drum, a hammer,
   stems, a bag of beans), never a hero, a room, a shopfront, a product or a person (PH-02), and at most 1 in 3 of the
@@ -22,8 +24,10 @@
   sections in order (bar, roastery, coffee, rooms, breakfast, oven...); each gets a detail of its subject or nothing:
   never a mood picture in its place. Hero, menu, visit, contact, booking and closing sections are dealt nothing, and
   so are land, sky and street. Only photographs rated 7 or more, with no whole figure, animal, vehicle, landmark or
-  mood frame (curtain, sky, fog, aurora, waterfall), are dealt. With a history file it never repeats a frame dealt
-  before. Two explicit exceptions, both for a draft, both listed in the report as stand-ins:
+  mood frame (curtain, sky, fog, aurora, waterfall), are dealt; a lead is rated 8 or more and never soft, and every
+  frame says whether it may close the page (close: yes). No subject more than twice on a page (the frames already
+  fetched into it count), and the frames keep near the first one's measured warmth (one grade). With a history file it
+  never repeats a frame dealt before. Two explicit exceptions, both for a draft, both listed in the report as stand-ins:
     --draft-lead  a hero frame may be dealt (the client has no hero photograph yet); Recipe 3, nothing on it. This is the DRAFT
                   path for a brief that supplies no photograph files (a cafe, a guesthouse): the 1-in-3 cap and the one frame per
                   section lift, so it deals the lead plus N frames (pick --draft-lead --pictures 8 --sections hero,bar,coffee,...:
@@ -349,6 +353,19 @@ function writeHistory(file, hist, deal) {
 }
 
 // ------------------------------------------------------------------ pick
+// round 13 (7 Dec): snapshots opened and closed pages (a parked car, garden chairs, a flat grey sky), one page showed six
+// glasses of wine, and a blue-sky frame sat on a clay palette. So: the hero and the close take a frame rated LEAD_MIN or
+// more and never one marked soft; no subject more than SUBJECT_MAX times on a page (the frames already fetched into the
+// page's folder count); and the frames of one page keep within GRADE_SPAN of the first one's warmth where the library allows
+const LEAD_MIN = 8, SUBJECT_MAX = 2, GRADE_SPAN = 0.08;
+export const closeOK = (p) => !!p && p.quality >= LEAD_MIN && !p.soft && !p.weak;
+// the page's frames so far: the library ids in credits.json in its picture folder (photos.mjs fetch writes it there)
+function pageFrames(root, dir) {
+  try {
+    const c = JSON.parse(fs.readFileSync(path.join(root, dir, 'credits.json'), 'utf8'));
+    return (Array.isArray(c.photos) ? c.photos : []).map((x) => byId.get(String(x.id))).filter(Boolean);
+  } catch { return []; }
+}
 function pick() {
   if (opt('product-without-photos')) refuse(opt('trade') === true ? '' : opt('trade'), 'a physical product without photographs');
   const word = opt('trade');
@@ -407,6 +424,11 @@ function pick() {
   for (const s of setting) if (!TERRAINS.includes(s)) die(`--setting takes ${TERRAINS.join(', ')}`);
   const histFile = opt('history');
   const hist = readHistory(histFile);
+  // the page's own frames so far (fetched into its folder: --out, else the folder that holds .taste-skill/history.json, else here)
+  const histDir = typeof histFile === 'string' ? path.dirname(path.resolve(histFile)) : '';
+  const root = typeof opt('out') === 'string' ? opt('out') : histDir && path.basename(histDir) === '.taste-skill' ? path.dirname(histDir) : '.';
+  const earlier = pageFrames(root, typeof opt('dir') === 'string' ? opt('dir') : 'assets/img');
+  const earlierIds = new Set(earlier.map((p) => p.id));
   const mine = hist.deals.filter((d) => d.trade === trade);
   const rnd = rngFrom(`${seed}|${trade}|${mine.length}`);
 
@@ -433,7 +455,7 @@ function pick() {
   // a frame fills a slot as a detail or, with --own-land, as the client's own land; it leads only with --draft-lead
   const slotOK = (p) => isDetail(p) || landOK(p);
   // a frame the library did not mark as a lead still leads when its source names the client's region (a wide landscape rated 7 or more)
-  const leadOK = (p) => draftLead && !p.moodOnly && !p.soft && (p.subject !== 'room' || roomOK(p, trade, draftPath)) && (p.lead || (LAND.has(p.subject) && named(p) >= 1)) && p.quality >= 7 && T.lead.includes(p.subject) && p.orientation === 'landscape' && (!LAND.has(p.subject) || landOK(p));
+  const leadOK = (p) => draftLead && !p.moodOnly && !p.soft && (p.subject !== 'room' || roomOK(p, trade, draftPath)) && (p.lead || (LAND.has(p.subject) && named(p) >= 1)) && p.quality >= LEAD_MIN && T.lead.includes(p.subject) && p.orientation === 'landscape' && (!LAND.has(p.subject) || landOK(p));
   const notes = [];
   // eligible: rated 7 or more, no whole figure, not the trade's stock shot, of a subject the trade deals, whatever the place
   const eligible = (p) => p.trades.includes(trade) && !p.cliche && !p.weak && p.quality >= 7 && p.people !== 'figure'
@@ -482,11 +504,11 @@ function pick() {
     for (const n of [3, 2, 1]) { const back = leadsBack(n); const fresh = leads.filter((p) => !back.has(p.id)); if (fresh.length) { leads = fresh; break; } }
     if (leads.length) { const lo = Math.min(...leads.map(elsewhere)); leads = leads.filter((p) => elsewhere(p) === lo); }   // the one other builds used least lately
     // a sharp, well-made photograph opens the page whenever these options leave one (older soft, hazy files stay in rows)
-    const strong = leads.filter((p) => p.quality >= 7); if (strong.length) leads = strong;
+    leads = leads.filter((p) => !full(p.subject));
     if (leads.length === 1 && leadsBack(1).has(leads[0].id) && mine.length) notes.push('only one photograph can lead this trade with these options: it led last time too');
     if (!leads.length) {
       if (!draftLead) notes.push('no hero is dealt: a library frame never leads a page (PH-02), the hero is the client\'s own photograph (Recipe 3 on a place), else type, its UI or its object. Only a draft (the brief supplies no photograph files) may stand one in: --draft-lead (or --no-client-photos)');
-      else notes.push(T.lead.length ? `no photograph can lead ${trade} with these options: the hero is the client's own photograph, else type, its UI or its object; never a row picture blown up` : `the ${trade} trade deals no hero: the hero is the client's own photograph`);
+      else notes.push(T.lead.length ? `no photograph can lead ${trade} with these options (a hero is a frame rated ${LEAD_MIN} or more, never one marked soft): the hero is the client's own photograph, else type, its UI or its object; never a row picture blown up` : `the ${trade} trade deals no hero: the hero is the client's own photograph`);
       return null;
     }
     leads.sort((a, b) => (named(b) - named(a)) || ((b.lead ? 1 : 0) - (a.lead ? 1 : 0)) || (uses(a) - uses(b)));
@@ -499,9 +521,17 @@ function pick() {
 
   // one look: once a dark or light photograph is dealt, the opposite tone goes behind the others (mid fits both)
   const clash = (p) => { const t = chosen.find((c) => c.p && c.p.tone !== 'mid')?.p.tone; return t && p.tone !== 'mid' && p.tone !== t ? 1 : 0; };
+  // no subject more than SUBJECT_MAX times on the page, the frames already fetched into it counted
+  const onPage = (s) => earlier.filter((p) => p.subject === s).length + chosen.filter((c) => c.p && c.p.subject === s).length;
+  const full = (s) => onPage(s) >= SUBJECT_MAX;
+  const capped2 = new Set();
+  // one grade: once a frame with a measured warmth is on the page, a frame more than GRADE_SPAN warmer or colder goes behind
+  const anchor = () => earlier.find((p) => typeof p.warmth === 'number') || chosen.map((c) => c.p).find((p) => p && typeof p.warmth === 'number') || null;
+  // (0 within the span; beyond it, one step a span, so a nearer frame still goes before a farther one)
+  const gradeOff = (p) => { const a = anchor(); return a && a !== p && typeof p.warmth === 'number' ? Math.floor(Math.abs(p.warmth - a.warmth) / GRADE_SPAN + 1e-9) : 0; };
   const chosen = []; // { p, slot, section }
   const motifs = new Set();
-  const left = pool.slice().sort(order);
+  const left = pool.filter((p) => !earlierIds.has(p.id)).sort(order);
   const take = (p, slot, section) => { left.splice(left.indexOf(p), 1); chosen.push({ p, slot, section }); motifs.add(p.motif); };
   const empty = [], capped = [];
   // a section the library cannot show, or one whose frames these options keep out (a land frame without --own-land, another craft, --shop, a tone, a motif already dealt)
@@ -530,9 +560,11 @@ function pick() {
       // a repeated word opens the row in the orientation most of its frames have (landscape on a tie), so a row is as long as the library allows
       const nOf = (o) => avail.filter((p) => subj.includes(p.subject) && p.orientation === o && (!p.moodOnly || mood)).length;
       const rowPref = nOf('landscape') >= nOf('portrait') ? 'landscape' : 'portrait';
-      const rank = (p) => [subj.indexOf(p.subject), repeated && p.orientation !== rowPref ? 1 : 0, elsewhere(p) * 2 + (hint && hint.test(p.alt) ? 0 : 1), motifs.has(p.motif) ? 1 : 0, clash(p), last.has(p.id) ? 1 : 0, uses(p), p.soft ? 1 : 0, score(p)];
-      const cands = avail.filter((p) => subj.includes(p.subject) && (!row || p.orientation === row) && (!p.moodOnly || mood)).map((p) => [rank(p), p])
-        .sort((a, b) => { for (let i = 0; i < 9; i++) if (a[0][i] !== b[0][i]) return a[0][i] - b[0][i]; return 0; });
+      const rank = (p) => [subj.indexOf(p.subject), repeated && p.orientation !== rowPref ? 1 : 0, elsewhere(p) * 2 + (hint && hint.test(p.alt) ? 0 : 1), motifs.has(p.motif) ? 1 : 0, clash(p), gradeOff(p), last.has(p.id) ? 1 : 0, uses(p), p.soft ? 1 : 0, score(p)];
+      const fits = avail.filter((p) => subj.includes(p.subject) && (!row || p.orientation === row) && (!p.moodOnly || mood));
+      if (fits.length && fits.every((p) => full(p.subject))) capped2.add(s);
+      const cands = fits.filter((p) => !full(p.subject)).map((p) => [rank(p), p])
+        .sort((a, b) => { for (let i = 0; i < a[0].length; i++) if (a[0][i] !== b[0][i]) return a[0][i] - b[0][i]; return 0; });
       const best = cands.find(([r]) => r[3] === 0) || null; // never the same motif twice: a section goes empty rather than repeat
       if (best) take(best[1], best[1].subject, s); else { empty.push(s); chosen.push({ p: null, slot: '', section: s }); }
     }
@@ -553,9 +585,9 @@ function pick() {
             if (!rule) continue;
             const [, subj, hint, mood] = rule;
             const row = chosen.find((c) => c.p && norm(c.section) === w)?.p.orientation;
-            const rank = (p) => [subj.indexOf(p.subject), clash(p), elsewhere(p) * 2 + (hint && hint.test(p.alt) ? 0 : 1), last.has(p.id) ? 1 : 0, uses(p), p.soft ? 1 : 0, score(p)];
-            const cands = avail.filter((p) => subj.includes(p.subject) && !motifs.has(p.motif) && (!p.moodOnly || mood) && (!strictRow || !row || p.orientation === row))
-              .map((p) => [rank(p), p]).sort((a, b) => { for (let i = 0; i < 7; i++) if (a[0][i] !== b[0][i]) return a[0][i] - b[0][i]; return 0; });
+            const rank = (p) => [subj.indexOf(p.subject), clash(p), gradeOff(p), elsewhere(p) * 2 + (hint && hint.test(p.alt) ? 0 : 1), last.has(p.id) ? 1 : 0, uses(p), p.soft ? 1 : 0, score(p)];
+            const cands = avail.filter((p) => subj.includes(p.subject) && !full(p.subject) && !motifs.has(p.motif) && (!p.moodOnly || mood) && (!strictRow || !row || p.orientation === row))
+              .map((p) => [rank(p), p]).sort((a, b) => { for (let i = 0; i < a[0].length; i++) if (a[0][i] !== b[0][i]) return a[0][i] - b[0][i]; return 0; });
             if (!cands.length) continue;
             const p = cands[0][1];
             const at = chosen.map((c) => norm(c.section)).lastIndexOf(w);
@@ -573,7 +605,7 @@ function pick() {
     if (why.length) { const by = new Map(); for (const [sec, r] of why) by.set(r, [...(by.get(r) || []), `"${sec}"`]); notes.push(`dealt nothing on purpose: ${[...by].map(([r, secs]) => `${secs.join(', ')}: ${r}`).join('; ')}`); }
     if (capped.length && draftPath) notes.push(`DRAFT: ${pictures} frames besides the lead are dealt (--pictures ${pictures}): ${capped.map((s) => `"${s}"`).join(', ')} take${capped.length === 1 ? 's' : ''} none; pass a larger --pictures to fill ${capped.length === 1 ? 'it' : 'them'}`);
     else if (capped.length) notes.push(`over the 1-in-3 cap (${libCap} library frame${libCap === 1 ? '' : 's'} of ${pictures} pictures): ${capped.map((s) => `"${s}"`).join(', ')} go to the client's own photographs; pass --pictures with the page's real count if it is not ${pictures}`);
-    const none = empty.filter((s) => !heldBack(norm(s))), held = empty.filter((s) => heldBack(norm(s)));
+    const none = empty.filter((s) => !heldBack(norm(s))), held = empty.filter((s) => heldBack(norm(s)) && !capped2.has(s));
     if (none.length) notes.push(`nothing in the library shows ${none.map((s) => `"${s}"`).join(', ')}: give ${none.length > 1 ? 'those sections' : 'that section'} the client's own photograph, its UI or object, or type; never a mood picture in its place (or search: ${T.search.map((q) => `"${q}"`).join(', ')})`);
     if (held.length) notes.push(`the library holds frames of ${held.map((s) => `"${s}"`).join(', ')} that these options keep out (land without --own-land and a --place, another craft, a tone, a motif or an orientation already dealt, no frame left after the others): give ${held.length > 1 ? 'those sections' : 'that section'} the client's own photograph, its UI or object, or type; never a mood picture in its place`);
   } else {
@@ -586,7 +618,7 @@ function pick() {
     const avail = left.filter(slotOK);
     const subjects = [...new Set([...mix, ...avail.map((p) => p.subject)])].filter((s) => avail.some((p) => p.subject === s));
     // first the photographs the last deal did not list, then all; no subject more than half the set, two skies or textures at most
-    const cap = (s) => (['sky', 'texture'].includes(s) ? 2 : Math.max(2, Math.ceil(count / 2)));
+    const cap = (s) => Math.min(SUBJECT_MAX - earlier.filter((p) => p.subject === s).length, ['sky', 'texture'].includes(s) ? 2 : Math.max(2, Math.ceil(count / 2)));
     const per = (s) => chosen.filter((c) => c.p.subject === s).length;
     for (const [fresh, newMotif] of [[true, true], [true, false], [false, true], [false, false]]) {
       let took = true;
@@ -596,7 +628,7 @@ function pick() {
           if (chosen.length >= count) break;
           if (per(s) >= cap(s)) continue;
           const fit = (q) => q.subject === s && slotOK(q) && !q.moodOnly && !(newMotif && motifs.has(q.motif)) && !(fresh && last.has(q.id));
-          const p = left.find((q) => fit(q) && !clash(q)) || left.find(fit);
+          const p = left.find((q) => fit(q) && !clash(q) && !gradeOff(q)) || left.find((q) => fit(q) && !clash(q)) || left.find(fit);
           if (!p) continue;
           take(p, p.subject, ''); took = true;
         }
@@ -630,6 +662,10 @@ function pick() {
   if (ps.some((p) => p.subject === 'street') && T.town) notes.push('a street here is another town\'s: never caption it as the client\'s');
   notes.push('every photograph stays plain and in colour: no halftone, dither, engraving or reveal over the lead, one short fact line where it belongs; credits go in the footer (photos.mjs credits)');
 
+  if (capped2.size) notes.push(`no subject more than ${SUBJECT_MAX} times on a page${earlier.length ? ` (the ${earlier.length} frame${earlier.length === 1 ? '' : 's'} already fetched into ${slash(path.join(root, 'assets/img'))} counted)` : ''}: ${[...capped2].map((x) => `"${x}"`).join(', ')} took none; give ${capped2.size > 1 ? 'those sections' : 'that section'} another subject, the client's own photograph or type`);
+  const warm = ps.filter((p) => typeof p.warmth === 'number').map((p) => p.warmth);
+  if (warm.length >= 2 && Math.max(...warm) - Math.min(...warm) > GRADE_SPAN * 2) notes.push(`these frames differ in colour temperature (warmth ${Math.min(...warm).toFixed(2)} to ${Math.max(...warm).toFixed(2)}): the page holds one grade; grade the set to one light (tools/grade.mjs) or leave the odd one out`);
+  if (ps.length) notes.push(`the hero and the close take only a frame rated ${LEAD_MIN} or more and never one marked soft: ${ps.filter(closeOK).length ? ps.filter(closeOK).map((p) => p.id).join(', ') + (ps.filter(closeOK).length === 1 ? ' is' : ' are') + ' one' : 'none of these is one, so the close is type, the product or the client\'s own photograph'}${ps.some(closeOK) ? ' (close: yes below)' : ''}`);
   const leadId = got.find((c) => c.slot === 'lead')?.p.id || null;
   const deal = { trade, ...(draftPath ? { draft: true } : {}), lead: leadId, ids: ps.map((p) => p.id), ...(sections.length ? { sections } : {}), seed, at: new Date().toISOString() };
   writeHistory(histFile, hist, deal);
@@ -648,7 +684,7 @@ function pick() {
   const standIn = (c) => (c.slot === 'lead'
     ? `stand-in for the client's hero photograph (${c.p.subject}, another place's): shoot the client's own ${LAND.has(c.p.subject) ? 'land from the house' : 'room or shopfront from the door'}, then replace it`
     : `stand-in for the client's own ${c.p.subject} (another place's): shoot the same subject at the client's${c.section ? ` for "${c.section}"` : ''}, then replace it`);
-  if (opt('json')) { console.log(JSON.stringify({ ...deal, pool: pool.length, notes, empty, photos: chosen.map((c) => (c.p ? { ...strip(c.p), section: c.section || undefined, slot: c.slot, place: where(c), words: wordsFor(c.p), credit: credit(c.p), ...(draftPath ? { standIn: standIn(c) } : {}) } : { section: c.section, empty: true })) }, null, 1)); return; }
+  if (opt('json')) { console.log(JSON.stringify({ ...deal, pool: pool.length, notes, empty, photos: chosen.map((c) => (c.p ? { ...strip(c.p), section: c.section || undefined, slot: c.slot, place: where(c), words: wordsFor(c.p), credit: credit(c.p), close: closeOK(c.p), ...(draftPath ? { standIn: standIn(c) } : {}) } : { section: c.section, empty: true })) }, null, 1)); return; }
 
   console.log(`${trade}: ${got.length} photograph${got.length === 1 ? '' : 's'} (seed ${seed}; ${pool.length} fit these options)`);
   console.log(`show: ${T.show}\nnever: ${T.never}\n`);
@@ -656,7 +692,7 @@ function pick() {
     const head = `${String(i + 1).padStart(2)}  ${c.section ? c.section.padEnd(10) : (c.slot === 'lead' ? 'LEAD' : '    ').padEnd(10)}`;
     if (!c.p) { console.log(`${head} (none: the client's photograph, its UI or object, or type)`); return; }
     const p = c.p;
-    console.log(`${head} ${p.id.padEnd(10)} ${p.subject.padEnd(9)} ${p.orientation} ${p.ratio}  ${p.tone}  calm: ${p.calm}${p.where ? '  where: ' + p.where.join(', ') : ''}${p.small ? '  small' : ''}${p.people ? '  people: ' + p.people : ''}${p.focus ? '  focus: ' + p.focus : ''}`);
+    console.log(`${head} ${p.id.padEnd(10)} ${p.subject.padEnd(9)} ${p.orientation} ${p.ratio}  ${p.tone}  calm: ${p.calm}${p.where ? '  where: ' + p.where.join(', ') : ''}${p.small ? '  small' : ''}${p.people ? '  people: ' + p.people : ''}${p.focus ? '  focus: ' + p.focus : ''}  close: ${closeOK(p) ? 'yes' : 'no'}`);
     if (p.wide) console.log('              crop: its subject runs across the width: --ratio: 66.7% on its frame at every width, never a square or taller crop');
     console.log(`              ${p.alt}`);
     console.log(`              place: ${where(c)}`);
@@ -1186,6 +1222,39 @@ function creditsCmd() {
   if (unknown.length) console.log('no author on Commons, credited as "' + UNKNOWN_BY + '": ' + unknown.map((c) => c.id).join(', '));
 }
 
+// ------------------------------------------------------------------ measure (the library's upkeep)
+// a frame's grade, read from its own pixels: the 1200 file scaled to 16x16 by area (ffmpeg), its mean red, green and
+// blue. warmth = (red - blue) / 255 (a golden evening frame +0.15, a blue sky -0.1), luma = its mean luminance (0-1).
+// pick keeps a page's frames near the first one's warmth (GRADE_SPAN), so one page never sets a cold blue frame beside
+// warm clay ones. Frames with no file on disk (an older remote frame) carry no grade and are ranked as any grade.
+export function gradeOf(rgb) {
+  const n = Math.floor(rgb.length / 3); if (!n) return null;
+  let r = 0, g = 0, b = 0;
+  for (let i = 0; i < n * 3; i += 3) { r += rgb[i]; g += rgb[i + 1]; b += rgb[i + 2]; }
+  r /= n; g /= n; b /= n;
+  const round = (x) => Math.round(x * 100) / 100;
+  return { warmth: round((r - b) / 255), luma: round((0.2126 * r + 0.7152 * g + 0.0722 * b) / 255) };
+}
+function measureCmd() {
+  if (!hasFfmpeg()) die('measure needs ffmpeg on the path');
+  let done = 0, failed = 0;
+  for (const p of lib.photos) {
+    if (!Array.isArray(p.files) || !p.files.length) continue;
+    const f = [...p.files].sort((a, b) => a.w - b.w)[0];
+    let file; try { file = libFile(f); } catch { failed++; continue; }
+    const r = ffmpeg(['-v', 'error', '-i', file, '-vf', 'scale=16:16:flags=area', '-f', 'rawvideo', '-pix_fmt', 'rgb24', 'pipe:1'], { maxBuffer: 1 << 20 });
+    const g = r.status === 0 && r.stdout && r.stdout.length >= 3 ? gradeOf(r.stdout) : null;
+    if (!g) { failed++; continue; }
+    p.warmth = g.warmth; p.luma = g.luma; done++;
+    if (!opt('write')) console.log(`${p.id.padEnd(12)} warmth ${g.warmth.toFixed(2).padStart(5)}  luma ${g.luma.toFixed(2)}  ${p.alt.slice(0, 60)}`);
+  }
+  if (opt('write')) {
+    lib.fields = { ...lib.fields, warmth: 'its grade, measured from its pixels (photos.mjs measure): (mean red - mean blue) / 255; pick keeps the frames of a page within ' + GRADE_SPAN + ' of the first one, so one page holds one colour temperature', luma: 'its mean luminance, 0 to 1, measured with warmth (photos.mjs measure)' };
+    fs.writeFileSync(LIB_FILE, JSON.stringify(lib, null, 1) + '\n');
+  }
+  console.log(`measured ${done} frames${failed ? `, ${failed} could not be read` : ''}${opt('write') ? ': written to photos.json' : ' (--write keeps them in photos.json)'}`);
+}
+
 // the commands run only when this file is the script (as in moments.mjs), so tests/photos-webp.mjs can import toWebp
 const realOf = (p) => { try { return fs.realpathSync(p).toLowerCase(); } catch { return path.resolve(p).toLowerCase(); } };
 const isMain = process.argv[1] && realOf(process.argv[1]) === realOf(fileURLToPath(import.meta.url));
@@ -1195,5 +1264,6 @@ if (isMain) {
   else if (cmd === 'fetch') await fetchCmd();
   else if (cmd === 'search') await searchCmd();
   else if (cmd === 'credits') creditsCmd();
+  else if (cmd === 'measure') measureCmd();
   else { console.log(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('*/')[0].replace(/^#!.*\n\/\*\n?/, '')); process.exitCode = cmd ? 1 : 0; }
 }

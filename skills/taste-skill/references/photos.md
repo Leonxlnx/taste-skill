@@ -23,6 +23,24 @@ For a project case, show the client’s photograph when supplied. Otherwise use 
 
 Show what it does and what it is made of: its UI or output built in HTML, its dimensions and specs as type, a material or workshop photograph. Without the client's photographs, a stand-in photograph of the right kind of product, unbranded (linen bedding for a linen shop), listed under “Client must supply”. A drawing of the product belongs to a drawn page only (an illustrated brand; `craft.md`, Drawn objects), never in a photograph's place. For variants, tie each swatch to its matching picture and price. Use a supplied render or the product-render helper when the brief asks for 3D (`effects-objects.md`). Cropping the badge off someone else's product does not make it the client's. For the shot list, ask for the product whole, its use and the parts named in the copy.
 
+**A shop whose brief gives no photographs of its goods** (a potter's plates, a roaster's bags) never stands in for them
+with generated textures, noise, glaze swatches, gradients or drawn squares: a grid of those reads as placeholder
+swatches, not products (round 13: a stoneware shop showed four glaze-noise squares for its plates). Do one of these:
+
+1. **Photographs of the same kind of goods as marked stand-ins**: plain stoneware plates for a potter, from the library
+   where it holds them or a live search (`photos.mjs search "stoneware plate" --out .`), unbranded, each
+   looked at full size, `data-source="stand-in"` on the image, credited in the one footer line, and each listed under
+   "Client must supply" with the photograph of the client's own piece to shoot in its place.
+2. **The product's real shape drawn**, only on a page whose picture language is drawings (`craft.md`, Drawn objects),
+   never on a page of photographs.
+3. **No picture**: the goods as type (name, size, price, glaze in words) in a list, beside one photograph of the
+   workshop or the material.
+
+A glaze or colour choice is a small chip next to the photograph of the piece, never the piece's picture. On a page of
+photographs the gate WARNs a product grid pictured by gradients, svg textures, noise or a canvas [product-texture], and
+FAILs a drawing in lines (seat circles, leader lines, a dot grid) beside the photographs [line-diagram]: one picture
+language a page.
+
 ## Live search (stand-ins for what the library lacks)
 
 `photos.mjs search` asks Wikimedia Commons for photographs (JPEG, 1600 px wide or more; CC0 or public domain, never
@@ -112,6 +130,17 @@ node <skill>/scripts/photos.mjs credits --out . --write     # the footer line an
 - Only photographs rated 7 or more, with no whole figure, no animal, no vehicle, no landmark and no mood frame (a
   curtain or plant shadows, a sky, fog, an aurora, a waterfall, a viewpoint), are dealt. A frame the curators or this
   review held back (`weak`, with its reason in `photos.json`) is never dealt.
+- **The hero and the close** take a frame rated 8 or more, never one marked `soft`: `pick` deals only such a lead and
+  marks every frame `close: yes` or `close: no`. A snapshot (someone's parked car, garden chairs, a flat grey sky) never
+  opens or closes a page. A trade with no such frame deals no hero: the hero is the client's own photograph, type or
+  the product's UI, never a row picture blown up. A live search result opens or closes a page only when it is that good.
+- **No subject more than twice on a page.** `pick` counts the frames already fetched into the page's folder
+  (`assets/img/credits.json`, found by `--out` or beside `.taste-skill/history.json`) with the ones it deals, and never
+  deals a third of one subject or a frame already on the page: six glasses of wine are one picture shown six times.
+- **One grade a page.** Every library frame on disk carries a measured `warmth` ((mean red - mean blue) / 255) and `luma`
+  (`photos.mjs measure`). `pick` keeps a page's frames within 0.08 of its first frame's warmth where the library allows
+  and says when the set spans more; leave the odd one out or bring the set to one light with `tools/grade.mjs`. A blue
+  sky never sits on a clay palette; a search result joins the page only in its light.
 - **The land is only ever the client's own.** Library land is a draft stand-in, dealt only for the region a `--place` or the `--brief` names (as the lead; `--own-land` adds the land sections).
   A photograph's source names its places, the most exact first (Westfjords, Iceland), and a frame is dealt when its
   most exact name is the client's place, or the client's place is a broader one it lies in. `--place Westfjords`

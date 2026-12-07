@@ -2,8 +2,8 @@
 // owner's rules"). No browser of its own and no packages: consistency.mjs registers the two blocks below in its
 // MODULES list and runs them in its own headless Chrome, each in tabs it opens itself (phase 'pass', at the first width).
 //
-//   rules       heading-lines (FAIL: the h1 and every section h2 on at most 2 rendered lines at 1440, 1024 and 768, at
-//               most 3 at 390; lines are counted from the text's line boxes, never from its characters), too-much-text
+//   rules       heading-lines (FAIL: the h1 on at most 2 rendered lines at every width, 390 included; every section h2 on
+//               at most 2 at 1440, 1024 and 768 and 3 at 390; lines are counted from the text's line boxes), too-much-text
 //               (FAIL: running words a section 60, a paragraph 40, a lead 22, the hero 32, the page 650, 800 on a
 //               software page; product UI, forms, tables, menus and price lists ([data-list], dl, table and the kit's
 //               list blocks), FAQ answers (details), the footer and legal lines are not running text), cramped (FAIL: a
@@ -542,19 +542,19 @@ function joinWidths(list) {
 export const rulesMod = {
   id: 'rules', phase: 'pass', quick: true,
   checks: [
-    { id: 'heading-lines', sev: 'FAIL', what: 'the h1 or a section h2 on more than 2 rendered lines at 1440, 1024 or 768, or more than 3 at 390' },
+    { id: 'heading-lines', sev: 'FAIL', what: 'the h1 on more than 2 rendered lines at any width (390 included), or a section h2 on more than 2 at 1440, 1024 or 768, more than 3 at 390' },
     { id: 'too-much-text', sev: 'FAIL', what: 'running words over budget: a section 60, a paragraph 40, a lead 22, the hero 32, the page 650 (800 on a software page)' },
     { id: 'cramped', sev: 'FAIL', what: 'a content section padded under 104px (64 at 390), a heading block under 40px (28) from its content, cards in a row under 20px apart, text under 16px from a picture or window edge' },
     { id: 'picture-mix', sev: 'FAIL', what: 'photographs and drawn illustrations on one page' },
   ],
   fixes: {
-    'heading-lines': 'cut the heading to the words named, or widen its box (a dealt width that forces a third line is the kit\'s: say so in the report)',
+    'heading-lines': 'cut the heading to the words named, or widen its box; on a phone scale the h1 down (clamp with a vw term) until it sets in two lines (a dealt width that forces a third line is the kit\'s: say so in the report)',
     'too-much-text': 'cut the paragraph named first; product UI, forms, tables, menus, price lists ([data-list]) and FAQ answers are not counted',
     'cramped': 'give the section the kit padding (128px at 1440, 80px at 390; .section--compact only for a strip), 56px from the heading block to the content, 24px between cards, 16px or more between text and a picture\'s edge',
     'picture-mix': 'choose one picture language: a photographic page keeps its photos, the product UI, charts, icons and logos; a drawn page keeps one drawing style, the product UI and charts',
   },
   summary: [
-    '  rules      heading-lines (the h1 and section h2s: 2 lines at most at 1440, 1024 and 768, 3 at 390, counted from line boxes),',
+    '  rules      heading-lines (the h1 2 lines at most at every width, 390 too; section h2s 2 at 1440, 1024, 768 and 3 at 390),',
     '             too-much-text (running words: section 60, paragraph 40, lead 22, hero 32, page 650 or 800 on software),',
     '             cramped (section padding 104px at 1440 and 64 at 390, heading block to content 40 and 28, cards 20px apart,',
     '             text 16px from a picture edge), picture-mix (photographs and drawn illustrations on one page), each FAIL',
@@ -570,8 +570,9 @@ export const rulesMod = {
         await ctx.safe('rules settle', () => settle(ctx, tab));
         await tab.eval('(' + rulesLib.toString() + ')()');
         // heading-lines: one finding a heading, every width it breaks at
-        const limit = w <= 600 ? 3 : 2;
+        // the h1 two lines at every width, a phone's included (round 13: three-line heroes at 390); a section h2 three on a phone
         for (const h of (await ctx.safe('heading-lines', () => tab.eval('window.__rl.headingLines()'))) || []) {
+          const limit = w <= 600 && h.tag !== 'h1' ? 3 : 2;
           if (h.lines <= limit) continue;
           const k = h.tag + '|' + h.text;
           if (!heads.has(k)) heads.set(k, { h, at: [] });

@@ -47,9 +47,10 @@
 }
 @media (max-width: 767px) {
   [data-pattern="sec-steps-stepper-over-api-panel"] {
-    & .stepper { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(-1 * var(--gut)); padding-inline: var(--gut); }
-    & .stepper::-webkit-scrollbar { display: none; }
-    & .stepper li { flex: none; width: 46%; scroll-snap-align: start; }
+    /* the four steps reflow into two rows of two (round 13: a hidden sideways scroller cut "Offered" at the screen's edge) */
+    & .stepper { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-5); }
+    & .stepper li:nth-child(odd) [role="tab"]::before { left: 50%; right: 0; }
+    & .stepper li:nth-child(even) [role="tab"]::before { left: 0; right: 50%; }
     & .call { grid-template-columns: minmax(0, 1fr); }
     & .pane { padding: var(--s-5); }
   }

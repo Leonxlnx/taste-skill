@@ -71,7 +71,11 @@ These ten win over everything else in this skill.
    illustrated brand): drawings in one style (`data-drawn`), never beside a photograph. Without the
    client's photographs: the product's UI, type-led sections, or a stand-in photograph of the right
    subject (a landscape, a material, hands at work); never a drawn object as a stand-in, another
-   maker's product, repeated pictures or icon tiles.
+   maker's product, repeated pictures or icon tiles. The hero and the close take a photograph rated 8 or more,
+   never a soft one; no subject more than twice a page; one colour grade (`photos.md`, Pick and fetch). A shop
+   without photographs of its goods shows stand-in photographs of the same kind of goods (credited, listed),
+   never textures, noise or drawn squares in their place; no line diagram (seat circles, leader lines) beside
+   photographs [product-texture, line-diagram].
 7. **Logos in their own colours, every other icon in one.** A known product's real logo keeps its
    colours (integrations, platforms: `icons.mjs`, never a drawn look-alike; `data-logo` on it). Feature,
    list and product-view icons are one colour, from one set, at one stroke width; never a tile per
@@ -358,6 +362,8 @@ For your eyes first, then the gate (its check ids in brackets):
   words in an empty band; no content cut or hidden to fit [section-height, empty-area,
   still-wrong].
 - **Air and grounds:** one ground is sufficient; 128px between sections at 1440; headings in two lines at most [section-air, empty-band].
+- **A designed phone layout:** the h1 in two lines at 390 too; steps and rows reflow, never cut at the edge; one bar
+  at the top, no dock, bottom bar or floating pill over the words [heading-lines, phone-cut, bar-covers].
 - **Equal text edges,** with the page inside the viewport [container-edges, right-edge,
   spill, off-viewport].
 - **Photo-led pages** take a picture to a screen edge after the hero and keep runs of boxed picture sections to two [boxed-run].
