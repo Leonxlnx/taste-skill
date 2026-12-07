@@ -21,6 +21,25 @@
    "summary": "The site's few destinations are the footer: six links set at display size, numbered 1 to 6, one per row in the right half; the name, one line and where to find it sit small in the left third. On hover a row moves 12px in and its arrow appears. The legal line and the social links close it as one quiet row."
   },
   {
+   "id": "footer-place-run",
+   "part": "footer",
+   "file": "assets/parts/footer-place-run.html",
+   "kinds": [
+    "place",
+    "service"
+   ],
+   "needs": {
+    "places": "6 to 12 towns, branches or venues, one or two words each",
+    "links": "4 to 6",
+    "legal": "the legal line"
+   },
+   "motion": [
+    "reveal:lines",
+    "hover:others-dim"
+   ],
+   "summary": "On the dark ground, centred: the name small, then every place the house has as one run of large light type, parted by dots and wrapping over two or three centred lines; each name is a link, and one not yet open carries a small word after it. Hovering one name dims the others. A row of links and the legal line sit under it."
+  },
+  {
    "id": "nav-action-block",
    "part": "nav",
    "file": "assets/parts/nav-action-block.html",
