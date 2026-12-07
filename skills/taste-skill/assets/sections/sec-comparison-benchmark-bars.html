@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-comparison-benchmark-bars</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-comparison-benchmark-bars: a comparison told by measurement. The heading and one line; three cards on four
+   columns each (the surface fill, radius 16, 32px in), one test per card: its name, which way is better, then three
+   rows, each a name and its figure on one line and a bar under them (an SVG rect, 16px, round ends) as long as the figure against
+   the card's largest. The house's bar is the accent, the two others the ink at two strengths, so the eye finds the
+   house without a legend. Under the cards one line says how it was measured, with a link to the script. The bars
+   grow from the left as the cards come in (scale, 800ms, ease-out, one row after another); with no script or reduced
+   motion they stand at length. On a phone the cards stack; each stays short. Fits software, hardware, a network,
+   anything with a figure a visitor can check. */
+[data-pattern="sec-comparison-benchmark-bars"] {
+  & .head { display: grid; gap: var(--s-4); }
+  & h2 { max-width: 16ch; }
+  & .head p { font-size: var(--t-lead); line-height: 1.5; color: var(--muted); max-width: 44ch; }
+  & .cards { margin-top: var(--head-gap); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+  & .card { display: grid; align-content: start; gap: var(--s-6); padding: var(--s-6); border-radius: var(--r-lg); background: var(--surface); }
+  & .card h3 { font-family: var(--font-text); font-weight: 500; font-size: var(--t-card); line-height: 1.3; letter-spacing: 0; }
+  & .card h3 + p { margin-top: var(--s-1); font-size: var(--t-small); color: var(--muted); }
+  & .runs { display: grid; gap: var(--s-5); }
+  & .runs li { display: grid; grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--s-2); align-items: baseline; }
+  & .runs .v { font-variant-numeric: tabular-nums; font-weight: 500; }
+  & .runs .n { color: var(--muted); }
+  & .runs .own .n { color: var(--ink); font-weight: 500; }
+  & .bar { grid-column: 1 / -1; display: block; width: 100%; height: 18px; overflow: visible; }
+  & .bar rect { fill: color-mix(in oklab, var(--ink) 28%, transparent); transform-box: fill-box; transform-origin: left center; transition: scale 800ms var(--m-out-ease, cubic-bezier(.16, 1, .3, 1)); }
+  & li:nth-child(2) .bar rect { fill: color-mix(in oklab, var(--ink) 52%, transparent); transition-delay: 90ms; }
+  & li:nth-child(3) .bar rect { transition-delay: 180ms; }
+  & .own .bar rect { fill: var(--accent); }
+  & .how { margin-top: var(--s-6); display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); font-size: var(--t-small); color: var(--muted); }
+  & .how a { color: var(--ink); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; text-decoration-color: var(--line-strong); }
+  & .how a:hover { text-decoration-color: currentColor; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.m-live [data-pattern="sec-comparison-benchmark-bars"] .cards.m-rv:not(.is-in) .bar rect { scale: 0 1; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-comparison-benchmark-bars"] .cards { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
+  [data-pattern="sec-comparison-benchmark-bars"] .card { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-comparison-benchmark-bars"] .card { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); padding: var(--s-5); }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-comparison-benchmark-bars" class="brand-sw ground-base">
+<div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">Measured, not promised</h2>
+      <p data-reveal="up">Three tests from the Ferro 3 release, run on the same machine as the last version and with no cache at all.</p>
+    </div>
+    <div class="cards" data-reveal="stagger">
+      <article class="card">
+        <div><h3>Time to first byte</h3><p>Milliseconds, lower is better</p></div>
+        <ul class="runs" data-chart="bars">
+          <li class="own"><span class="n">Ferro 3</span><span class="v">18 ms</span><svg class="bar" width="100%" height="18" aria-hidden="true"><rect y="1" width="10%" height="16" rx="8"/></svg></li>
+          <li><span class="n">Ferro 2</span><span class="v">46 ms</span><svg class="bar" width="100%" height="18" aria-hidden="true"><rect y="1" width="26%" height="16" rx="8"/></svg></li>
+          <li><span class="n">No cache</span><span class="v">178 ms</span><svg class="bar" width="100%" height="18" aria-hidden="true"><rect y="1" width="100%" height="16" rx="8"/></svg></li>
+        </ul>
+      </article>
+      <article class="card">
+        <div><h3>Requests a second</h3><p>Thousands, higher is better</p></div>
+        <ul class="runs" data-chart="bars">
+          <li class="own"><span class="n">Ferro 3</span><span class="v">212k</span><svg class="bar" width="100%" height="18" aria-hidden="true"><rect y="1" width="100%" height="16" rx="8"/></svg></li>
+          <li><span class="n">Ferro 2</span><span class="v">131k</span><svg class="bar" width="100%" height="18" aria-hidden="true"><rect y="1" width="62%" height="16" rx="8"/></svg></li>
+          <li><span class="n">No cache</span><span class="v">9k</span><svg class="bar" width="100%" height="18" aria-hidden="true"><rect y="1" width="4%" height="16" rx="8"/></svg></li>
+        </ul>
+      </article>
+      <article class="card">
+        <div><h3>Memory at 10,000 users</h3><p>Megabytes, lower is better</p></div>
+        <ul class="runs" data-chart="bars">
+          <li class="own"><span class="n">Ferro 3</span><span class="v">310 MB</span><svg class="bar" width="100%" height="18" aria-hidden="true"><rect y="1" width="48%" height="16" rx="8"/></svg></li>
+          <li><span class="n">Ferro 2</span><span class="v">640 MB</span><svg class="bar" width="100%" height="18" aria-hidden="true"><rect y="1" width="100%" height="16" rx="8"/></svg></li>
+          <li><span class="n">No cache</span><span class="v">120 MB</span><svg class="bar" width="100%" height="18" aria-hidden="true"><rect y="1" width="19%" height="16" rx="8"/></svg></li>
+        </ul>
+      </article>
+    </div>
+    <p class="how" data-reveal="up"><span>One 8-core server, 50 GB of mixed pages, the median of five runs.</span><a href="#method">Run the tests yourself</a></p>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
