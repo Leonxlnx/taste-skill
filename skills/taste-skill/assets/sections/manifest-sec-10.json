@@ -252,5 +252,28 @@
    "hover:neighbour"
   ],
   "summary": "Three guests' notes in one row, tops level: the chosen one in the middle on six columns as a surface card with its photograph flush at the top and the sentence in the display face; its two neighbours on three columns each, a dimmed photograph and small muted type. Choosing a neighbour brings it to the middle."
+ },
+ {
+  "id": "sec-integrations-opening-rows-beside-sticky-view",
+  "file": "assets/sections/sec-integrations-opening-rows-beside-sticky-view.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "integrations",
+  "needs": {
+   "partners": "3-5 names with a mark, a word for what each syncs, two lines and a link",
+   "view": "per partner: three synced items with a count each and the last sync",
+   "words": "a heading"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger",
+   "reveal:up",
+   "click:details (one open at a time; the screen shows the open partner and fades up 6px)",
+   "scroll:sticky screen"
+  ],
+  "summary": "At the left four partners as rows that open one at a time; at the right from column eight the product's own connection screen in a thin frame, which stays in view and shows the open partner: a connected dot, three synced items with counts and the last sync."
  }
 ]

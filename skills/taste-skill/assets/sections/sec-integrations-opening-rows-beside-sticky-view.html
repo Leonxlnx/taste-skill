@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-integrations-opening-rows-beside-sticky-view</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-integrations-opening-rows-beside-sticky-view: a heading, then at the left on six columns four partners as rows that open one at a
+   time (a plain one-colour mark, the name, what it syncs; open: two lines and a link), and at the right from column
+   eight the product's own connection screen in a thin frame, which stays in view and shows the open partner: its
+   name, a green "connected" dot, three synced items with their counts and the last sync. The rows are native details
+   with one name, so they work with no script; the screen follows with :has. On a phone the screen comes first, then
+   the rows. For a product whose few connections each do something a reader can see. */
+[data-pattern="sec-integrations-opening-rows-beside-sticky-view"] {
+  & .wrap.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s-5); grid-template-rows: auto 1fr; align-items: start; }
+  & h2 { grid-column: 1 / span 8; grid-row: 1; max-width: 15ch; margin: 0; }
+  & .rows { grid-column: 1 / span 6; grid-row: 2; display: grid; gap: var(--s-2); margin-top: var(--head-gap); }
+  & details { border-radius: var(--r-md); transition: background-color var(--m-in, .2s) var(--ease-out, ease-out); }
+  & details[open] { background: var(--surface); }
+  & summary { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; column-gap: var(--s-4); align-items: center; min-height: 64px; padding: 0 var(--s-5); cursor: pointer; list-style: none; border-radius: var(--r-md); }
+  & summary::-webkit-details-marker { display: none; }
+  & summary svg { width: 24px; height: 24px; fill: currentColor; }
+  & summary b { font-size: var(--t-lead); font-weight: 500; }
+  & summary span { color: var(--muted); font-size: var(--t-small); }
+  & details > div { display: grid; gap: var(--s-4); justify-items: start; padding: 0 var(--s-5) var(--s-5) calc(var(--s-5) + 24px + var(--s-4)); }
+  & details p { color: var(--muted); max-width: 40ch; }
+  & .view { grid-column: 8 / -1; grid-row: 2; position: sticky; top: var(--s-9); margin-top: var(--head-gap); border-radius: var(--r-lg); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); padding: var(--s-5); font-size: var(--t-small); font-variant-numeric: tabular-nums; }
+  & .pane { display: none; gap: var(--s-1); }
+  &:has(details:nth-of-type(1)[open]) .pane:nth-of-type(1), &:has(details:nth-of-type(2)[open]) .pane:nth-of-type(2), &:has(details:nth-of-type(3)[open]) .pane:nth-of-type(3), &:has(details:nth-of-type(4)[open]) .pane:nth-of-type(4) { display: grid; }
+  &:not(:has(details[open])) .pane:nth-of-type(1) { display: grid; }
+  & .pane header { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); margin-bottom: var(--s-4); padding-inline: var(--s-2); }
+  & .pane header b { font-size: var(--t-body); font-weight: 600; }
+  & .pane header span { display: inline-flex; align-items: center; gap: var(--s-2); color: var(--muted); }
+  & .pane header span::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ok, #2f9e5b); }
+  & .pane ul { display: grid; gap: var(--s-1); margin: 0; padding: 0; list-style: none; }
+  & .pane li { display: flex; justify-content: space-between; gap: var(--s-4); align-items: center; min-height: 48px; padding: 0 var(--s-4); border-radius: var(--r-sm); background: var(--bg); }
+  & .pane li span { color: var(--muted); }
+  & .pane footer { margin-top: var(--s-4); padding-inline: var(--s-2); color: var(--muted); font-size: var(--t-label); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-motion] [data-pattern="sec-integrations-opening-rows-beside-sticky-view"] .pane { animation: sec-integrations-opening-rows-beside-sticky-view-in .35s var(--ease-out, cubic-bezier(.2, .7, .2, 1)) both; }
+}
+@keyframes sec-integrations-opening-rows-beside-sticky-view-in { from { opacity: 0; transform: translateY(6px); } }
+@media (max-width: 1023px) {
+  [data-pattern="sec-integrations-opening-rows-beside-sticky-view"] .wrap.grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  [data-pattern="sec-integrations-opening-rows-beside-sticky-view"] h2, [data-pattern="sec-integrations-opening-rows-beside-sticky-view"] .rows, [data-pattern="sec-integrations-opening-rows-beside-sticky-view"] .view { grid-column: 1; grid-row: auto; }
+  [data-pattern="sec-integrations-opening-rows-beside-sticky-view"] .view { grid-row: 2; position: static; }
+  [data-pattern="sec-integrations-opening-rows-beside-sticky-view"] .rows { grid-row: 3; margin-top: var(--s-6); }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-integrations-opening-rows-beside-sticky-view"] summary { padding: 0 var(--s-4); grid-template-columns: 24px minmax(0, 1fr); }
+  [data-pattern="sec-integrations-opening-rows-beside-sticky-view"] summary span { grid-column: 2; }
+  [data-pattern="sec-integrations-opening-rows-beside-sticky-view"] summary { padding-block: var(--s-3); }
+  [data-pattern="sec-integrations-opening-rows-beside-sticky-view"] details > div { padding: 0 var(--s-4) var(--s-4) calc(var(--s-4) + 24px + var(--s-4)); }
+  [data-pattern="sec-integrations-opening-rows-beside-sticky-view"] .view { padding: var(--s-4) var(--s-3); }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="connections" data-pattern="sec-integrations-opening-rows-beside-sticky-view" class="brand-sw ground-base">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="s10-disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></symbol>
+    <symbol id="s10-ring" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 6a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"/></symbol>
+    <symbol id="s10-square" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/></symbol>
+    <symbol id="s10-tri" viewBox="0 0 24 24"><path d="M12 3 22 21H2Z"/></symbol>
+    <symbol id="s10-half" viewBox="0 0 24 24"><path d="M2 14a10 10 0 0 1 20 0Z"/><rect x="2" y="17" width="20" height="3" rx="1.5"/></symbol>
+    <symbol id="s10-bars" viewBox="0 0 24 24"><rect x="3" y="12" width="5" height="9" rx="1.5"/><rect x="9.5" y="7" width="5" height="14" rx="1.5"/><rect x="16" y="3" width="5" height="18" rx="1.5"/></symbol>
+    <symbol id="s10-diamond" viewBox="0 0 24 24"><path d="M12 2 22 12 12 22 2 12Z"/></symbol>
+    <symbol id="s10-quarter" viewBox="0 0 24 24"><path d="M3 21V3a18 18 0 0 1 18 18Z"/></symbol>
+    <symbol id="s10-pair" viewBox="0 0 24 24"><circle cx="8" cy="12" r="6"/><circle cx="17" cy="12" r="5"/></symbol>
+    <symbol id="s10-cross" viewBox="0 0 24 24"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7Z"/></symbol>
+    <symbol id="s10-arch" viewBox="0 0 24 24"><path d="M3 21v-9a9 9 0 0 1 18 0v9h-6v-9a3 3 0 0 0-6 0v9Z"/></symbol>
+    <symbol id="s10-steps" viewBox="0 0 24 24"><path d="M2 21v-6h6V9h6V3h8v18Z"/></symbol>
+  </svg>
+  <div class="wrap grid">
+    <h2 data-reveal="lines">Four connections that do real work</h2>
+    <div class="rows" data-reveal="stagger">
+      <details name="sec-integrations-opening-rows-beside-sticky-view" open><summary><svg aria-hidden="true"><use href="#s10-ring"/></svg><b>Norden Bank</b><span>Statements</span></summary><div><p>Every account's lines arrive four times a day and match themselves to open invoices.</p><a class="link" href="#connections">Connect Norden Bank</a></div></details>
+      <details name="sec-integrations-opening-rows-beside-sticky-view"><summary><svg aria-hidden="true"><use href="#s10-bars"/></svg><b>Payloop</b><span>Payroll</span></summary><div><p>Each payroll run lands as one journal, split by cost centre.</p><a class="link" href="#connections">Connect Payloop</a></div></details>
+      <details name="sec-integrations-opening-rows-beside-sticky-view"><summary><svg aria-hidden="true"><use href="#s10-quarter"/></svg><b>Harbor</b><span>Invoices</span></summary><div><p>Invoices raised in Harbor post to receivables the same minute.</p><a class="link" href="#connections">Connect Harbor</a></div></details>
+      <details name="sec-integrations-opening-rows-beside-sticky-view"><summary><svg aria-hidden="true"><use href="#s10-diamond"/></svg><b>Sheetfold</b><span>Reports</span></summary><div><p>Live balances in your own workbooks. No exports to refresh.</p><a class="link" href="#connections">Connect Sheetfold</a></div></details>
+    </div>
+    <div class="view" data-ui data-reveal="up" aria-hidden="true">
+      <div class="pane"><header><b>Norden Bank</b><span>Connected</span></header><ul><li>Current account ··42<span>1,284 lines</span></li><li>Savings ··07<span>96 lines</span></li><li>Card ··31<span>412 lines</span></li></ul><footer>Last sync today, 09:14</footer></div>
+      <div class="pane"><header><b>Payloop</b><span>Connected</span></header><ul><li>November run<span>214 payslips</span></li><li>October run<span>211 payslips</span></li><li>Cost centres<span>18 mapped</span></li></ul><footer>Last sync 28 Nov, 17:02</footer></div>
+      <div class="pane"><header><b>Harbor</b><span>Connected</span></header><ul><li>Invoices sent<span>1,906</span></li><li>Credit notes<span>41</span></li><li>Customers<span>328 matched</span></li></ul><footer>Last sync today, 09:31</footer></div>
+      <div class="pane"><header><b>Sheetfold</b><span>Connected</span></header><ul><li>Board pack<span>12 ranges</span></li><li>Cash forecast<span>4 ranges</span></li><li>Budget 2027<span>9 ranges</span></li></ul><footer>Last read today, 08:55</footer></div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
