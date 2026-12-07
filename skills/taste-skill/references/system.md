@@ -166,7 +166,7 @@ One recipe for every form (booking, enquiry, call request, newsletter); `starter
 - **Where it sends:** `data-endpoint` holds the address of the client's form service when the
   brief gives one; system.js posts to it. Without one the form's `action` is a `mailto:` on
   `.example` (`hello@brand.example`, `copy.md`): a stand-in, listed in the report as the address
-  the client must supply. Keep a message field and its submit group on separate full rows with `.field--full`. Keep the main action’s wording on submit. Put one visible `.terms` sentence under it explaining that the visitor’s email opens with the request filled in.
+  the client must supply. Keep a message field and its submit group on separate full rows with `.field--full`. Keep the main action’s wording on submit and let it say that an email opens (“Email the booking”, “Book a table by email”, “Write to the studio”); no helper sentence under it.
 - **Size:** fields 48px with labels at 14px and 16px text (on the phone too, so the browser never
   enlarges the page), tap targets 44px, six fields at most, one column under 640.
 - **Labels you can see:** every field has a `<label for>` above it, in words that say what goes in

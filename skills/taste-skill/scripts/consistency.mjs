@@ -4182,7 +4182,8 @@ function pageProbe() {
   // forms
   for (const f of document.querySelectorAll('form')) {
     if (drawn(f) || !shown(f)) continue;
-    const info = { explainsDraft: [...f.querySelectorAll('p,.terms,small')].some(n => shown(n) && /\bopens? (?:your |an? )?(?:email|mail)\b/i.test(n.innerText)), sel: sel(f), doc: doc(f), action: (f.getAttribute('action') || '').trim(), endpoint: (f.dataset.endpoint || '').trim(), status: !!f.querySelector('[role=status], [aria-live], output, [data-form-status]'), fields: [], disabled: false, paste: [], thanks: '' };
+    // (the submit's own label says it: "Email the booking", "Write to the studio"; an older build's note under it)
+    const info = { explainsDraft: [...f.querySelectorAll('button:not([type]),button[type=submit],input[type=submit]')].some(b => /\b(?:e-?mail|mail|write)\b/i.test(b.innerText || b.value || b.getAttribute('aria-label') || '')) || [...f.querySelectorAll('p,.terms,small')].some(n => shown(n) && /\bopens? (?:your |an? )?(?:email|mail)\b/i.test(n.innerText)), sel: sel(f), doc: doc(f), action: (f.getAttribute('action') || '').trim(), endpoint: (f.dataset.endpoint || '').trim(), status: !!f.querySelector('[role=status], [aria-live], output, [data-form-status]'), fields: [], disabled: false, paste: [], thanks: '' };
     const sub = f.querySelector('button:not([type=button]):not([type=reset]), input[type=submit]');
     info.disabled = !!(sub && (sub.disabled || sub.getAttribute('aria-disabled') === 'true'));
     for (const el of f.querySelectorAll('input, select, textarea')) {
@@ -7716,7 +7717,9 @@ function lib(itemContext) {
       const controls = [target,...scope.querySelectorAll('a[href],button,input[type=submit]')].filter(el => el.matches('a[href],button,input[type=submit]') && shown(el));
       const notes = [...scope.querySelectorAll('p,small,span,output,.terms')].filter(el => !el.closest('a,button') && shown(el) && parseFloat(CS(el).fontSize)>=15 &&
         /\b(?:preview|unavailable|coming soon|not yet available|sample|opens? .{0,12}(?:mail|email)|(?:mail|email|message) draft)\b/i.test(full(el)));
-      previewEvidence[id] = notes.some(note => {
+      // a mailto form's button that says it ("Email the booking", "Write to the studio") is the handoff itself (fix-27)
+      const saysMail = controls.some(c => c.closest('form[action^="mailto:" i]') && /\b(?:e-?mail|mail|write)\b/i.test(full(c) || c.value || c.getAttribute('aria-label') || ''));
+      previewEvidence[id] = saysMail || notes.some(note => {
         if (!controls.length) return true;
         const n = note.getBoundingClientRect();
         return controls.some(control => {
@@ -7807,15 +7810,12 @@ function lib(itemContext) {
       if (!/^mailto:/i.test(form.getAttribute('action') || '') || form.dataset.endpoint || !shown(form)) continue;
       const submit = form.querySelector('button:not([type]),button[type=submit],input[type=submit]');
       if (!submit) continue;
-      const button = submit.getBoundingClientRect();
-      const notes = [...form.querySelectorAll('.terms,p,small,span')].filter(note =>
-        !note.closest('button') && shown(note) && /\bopens? (?:your |an? )?(?:email|mail)\b/i.test(full(note)));
-      // Nested inline formatting belongs to the containing sentence.
-      const blocks = notes.filter(note => !notes.some(outer => outer !== note && outer.contains(note)));
-      const note = blocks[0], r = note?.getBoundingClientRect();
-      const handoff = blocks.length === 1 && !/[.!?]\s+\S/.test(full(note)) && parseFloat(CS(note).fontSize) >= 15 &&
-        r.top >= button.bottom-2 && r.top-button.bottom <= 24 && Math.max(0,r.left-button.right,button.left-r.right) <= 24;
-      if (!handoff) flagOffer('preview-handoff',submit,'Explain that the email draft opens in one body-size sentence under the action.');
+      // the button says what happens ("Email the booking", "Write to the studio"): no helper line under a mailto form
+      // (fix-27; an older build's "Opens your email with ... filled in." note in the form still counts)
+      if (/\b(?:e-?mail|mail|write)\b/i.test(full(submit) || submit.value || submit.getAttribute('aria-label') || '')) continue;
+      const says = [...form.querySelectorAll('.terms,p,small,span,legend')].some(note =>
+        !note.closest('button') && shown(note) && /\bopens? (?:your |an? )?(?:email|mail)\b|\bemail draft\b/i.test(full(note)));
+      if (!says) flagOffer('preview-handoff',submit,'A form that opens an email draft: say it in the button ("Email the booking", "Write to the studio"), with no helper line under it.');
     }
     const notices = [...document.querySelectorAll('.service-notice')].filter(el => shown(el));
     for (const el of notices) {
