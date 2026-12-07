@@ -341,7 +341,9 @@ for (const page of ['software', 'tech', 'gaming', 'product', 'service', 'place']
     const n = {}; let t = 0, N = 0;
     for (let i = 0; i < 360; i++) {
       const o = dealScene(sc, { page, temper: page === 'gaming' ? 'lively' : 'quiet', seed: 'spread-' + page + i, has: HAS[page][i % HAS[page].length], carry: CARRY[i % CARRY.length] });
-      if (!o.scene) continue; N++; n[o.scene.id] = (n[o.scene.id] || 0) + 1; if (typeOnly(o.scene)) t++;
+      // (a type scene dealt on the page's own claim where nothing fits the material, motion-fix item 5, had no other
+      // scene to crowd out: it is the kit section's place, not the pool's share)
+      if (!o.scene || o.words) continue; N++; n[o.scene.id] = (n[o.scene.id] || 0) + 1; if (typeOnly(o.scene)) t++;
     }
     const [topId, topN] = Object.entries(n).sort((a, b) => b[1] - a[1])[0];
     rows.push(`${page} type ${(t / N).toFixed(2)} top ${topId} ${(topN / N).toFixed(2)}`);

@@ -1,8 +1,8 @@
 {
  "note": "The small building blocks the skill ships, one line each, for an own idea (idea-check.mjs, library.mjs blocks). Written by scripts/blocks-index.mjs from the files themselves; never edit by hand, run it again after a section, attribute, part or example is added.",
- "count": 324,
+ "count": 351,
  "types": {
-  "section": 99,
+  "section": 126,
   "recipe": 42,
   "scene": 40,
   "moment": 18,
@@ -2853,6 +2853,750 @@
    "form": "case-list",
    "needs": [
     "photos"
+   ]
+  },
+  {
+   "id": "sec-testimonial-big-rating-beside-review-rows",
+   "type": "section",
+   "does": "The rating as one very large figure with five stars, the count and its source in the left columns, staying in view.",
+   "keywords": [
+    "sticky",
+    "scrub",
+    "testimonial",
+    "rating",
+    "review",
+    "row",
+    "figure",
+    "star",
+    "source",
+    "left",
+    "column",
+    "staying"
+   ],
+   "where": "assets/sections/sec-testimonial-big-rating-beside-review-rows.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "testimonial",
+   "needs": []
+  },
+  {
+   "id": "sec-testimonial-large-quote-over-two-small",
+   "type": "section",
+   "does": "On a dark ground one client's sentence at display size across nine columns with the opening mark hanging and the client's mark over it.",
+   "keywords": [
+    "compare",
+    "type",
+    "testimonial",
+    "quote",
+    "dark",
+    "ground",
+    "client",
+    "sentence",
+    "display",
+    "size",
+    "across",
+    "column"
+   ],
+   "where": "assets/sections/sec-testimonial-large-quote-over-two-small.html",
+   "fits": [
+    "service"
+   ],
+   "form": "testimonial",
+   "needs": [
+    "logos"
+   ]
+  },
+  {
+   "id": "sec-testimonial-masonry-review-wall",
+   "type": "section",
+   "does": "A heading with a link to every review, then nine reviews in three masonry columns of quiet filled cards of very different lengths, each over a round initial, the name and the role.",
+   "keywords": [
+    "testimonial",
+    "masonry",
+    "review",
+    "wall",
+    "heading",
+    "link",
+    "column",
+    "quiet",
+    "filled",
+    "different"
+   ],
+   "where": "assets/sections/sec-testimonial-masonry-review-wall.html",
+   "fits": [
+    "software",
+    "tech",
+    "product"
+   ],
+   "form": "testimonial",
+   "needs": []
+  },
+  {
+   "id": "sec-testimonial-one-dark-card-among-light",
+   "type": "section",
+   "does": "Four quote cards in two rows of seven and five columns, then five and seven.",
+   "keywords": [
+    "testimonial",
+    "dark",
+    "light",
+    "quote",
+    "row",
+    "column",
+    "best",
+    "known",
+    "customer",
+    "larger"
+   ],
+   "where": "assets/sections/sec-testimonial-one-dark-card-among-light.html",
+   "fits": [
+    "software",
+    "service"
+   ],
+   "form": "testimonial",
+   "needs": [
+    "logos"
+   ]
+  },
+  {
+   "id": "sec-testimonial-photo-cards-quote-inside-rail",
+   "type": "section",
+   "does": "A rail of tall photograph cards that starts on the wrap's left line and runs off the right edge, the next card always cut.",
+   "keywords": [
+    "scrub",
+    "horizontal",
+    "photo",
+    "testimonial",
+    "quote",
+    "inside",
+    "rail",
+    "tall",
+    "photograph",
+    "start",
+    "wrap",
+    "left",
+    "line"
+   ],
+   "where": "assets/sections/sec-testimonial-photo-cards-quote-inside-rail.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "testimonial",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-testimonial-press-quote-mastheads-as-tabs",
+   "type": "section",
+   "does": "One press sentence at display size, centred, over a row of five publication mastheads that are the tabs: the quoted one in full ink with a short bar under it, the rest stepped back.",
+   "keywords": [
+    "toggle",
+    "type",
+    "testimonial",
+    "press",
+    "quote",
+    "masthead",
+    "tab",
+    "sentence",
+    "display",
+    "size",
+    "centred",
+    "publication"
+   ],
+   "where": "assets/sections/sec-testimonial-press-quote-mastheads-as-tabs.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "testimonial",
+   "needs": [
+    "logos"
+   ]
+  },
+  {
+   "id": "sec-testimonial-quote-with-its-product-card",
+   "type": "section",
+   "does": "One customer's sentence at display size across eight columns, a thin arrow from the name to a small card of the very product it is about, with its photograph, price and one buy...",
+   "keywords": [
+    "mask",
+    "type",
+    "photo",
+    "price",
+    "testimonial",
+    "quote",
+    "product",
+    "customer",
+    "sentence",
+    "display",
+    "size",
+    "across",
+    "column",
+    "thin"
+   ],
+   "where": "assets/sections/sec-testimonial-quote-with-its-product-card.html",
+   "fits": [
+    "product"
+   ],
+   "form": "testimonial",
+   "needs": []
+  },
+  {
+   "id": "sec-testimonial-staggered-photo-and-quote-tiles",
+   "type": "section",
+   "does": "Four columns of two tiles, the second and fourth starting lower so the row steps.",
+   "keywords": [
+    "horizontal",
+    "photo",
+    "testimonial",
+    "staggered",
+    "quote",
+    "tile",
+    "column",
+    "second",
+    "fourth",
+    "starting",
+    "lower",
+    "step"
+   ],
+   "where": "assets/sections/sec-testimonial-staggered-photo-and-quote-tiles.html",
+   "fits": [
+    "product",
+    "place"
+   ],
+   "form": "testimonial",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-testimonial-tall-photo-beside-paged-quote",
+   "type": "section",
+   "does": "A large quote in the left six columns, the name under it and three client tabs stacked at its foot (the client and the project in one line, a 2px bar hanging beside the chosen...",
+   "keywords": [
+    "mask",
+    "stack",
+    "toggle",
+    "photo",
+    "testimonial",
+    "tall",
+    "paged",
+    "quote",
+    "left",
+    "column",
+    "name",
+    "client",
+    "tab",
+    "stacked"
+   ],
+   "where": "assets/sections/sec-testimonial-tall-photo-beside-paged-quote.html",
+   "fits": [
+    "service"
+   ],
+   "form": "testimonial",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-figures-colour-panel-beside-type-poster",
+   "type": "section",
+   "does": "The section on the brand ground: the heading at the top of the left five columns and three counted figures with their labels at its foot.",
+   "keywords": [
+    "count",
+    "photo",
+    "figure",
+    "panel",
+    "poster",
+    "brand",
+    "ground",
+    "heading",
+    "left",
+    "column",
+    "counted",
+    "label"
+   ],
+   "where": "assets/sections/sec-figures-colour-panel-beside-type-poster.html",
+   "fits": [
+    "service"
+   ],
+   "form": "figures",
+   "needs": [
+    "figures"
+   ]
+  },
+  {
+   "id": "sec-figures-crowned-by-meaning-glyphs",
+   "type": "section",
+   "does": "On the dark ground a heading, then three figures across the twelve columns, each crowned by a large thin line glyph from the kit's icon set that says which way it points (down...",
+   "keywords": [
+    "letters",
+    "figure",
+    "crowned",
+    "meaning",
+    "glyph",
+    "dark",
+    "ground",
+    "heading",
+    "across",
+    "twelve",
+    "column"
+   ],
+   "where": "assets/sections/sec-figures-crowned-by-meaning-glyphs.html",
+   "fits": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "form": "figures",
+   "needs": [
+    "figures"
+   ]
+  },
+  {
+   "id": "sec-figures-heading-left-figures-as-rising-bars",
+   "type": "section",
+   "does": "The heading and one line at the top of the left five columns.",
+   "keywords": [
+    "scrub",
+    "scale",
+    "chart",
+    "figure",
+    "heading",
+    "left",
+    "rising",
+    "bar",
+    "line",
+    "column",
+    "right",
+    "filled",
+    "rise"
+   ],
+   "where": "assets/sections/sec-figures-heading-left-figures-as-rising-bars.html",
+   "fits": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "form": "figures",
+   "needs": [
+    "figures"
+   ]
+  },
+  {
+   "id": "sec-figures-in-about-split-with-photo",
+   "type": "section",
+   "does": "An about block that carries its figures: a two-line heading in the left six columns and a short paragraph in the right five.",
+   "keywords": [
+    "mask",
+    "photo",
+    "figure",
+    "split",
+    "block",
+    "carry",
+    "line",
+    "heading",
+    "left",
+    "column",
+    "short",
+    "paragraph"
+   ],
+   "where": "assets/sections/sec-figures-in-about-split-with-photo.html",
+   "fits": [
+    "service"
+   ],
+   "form": "figures",
+   "needs": [
+    "photos",
+    "figures"
+   ]
+  },
+  {
+   "id": "sec-figures-inside-one-sentence",
+   "type": "section",
+   "does": "One sentence at display size across the wrap with the figures standing inside it: the words in the secondary ink, each figure and its unit in full ink, so the eye lands on...",
+   "keywords": [
+    "scrub",
+    "words",
+    "type",
+    "figure",
+    "inside",
+    "sentence",
+    "display",
+    "size",
+    "across",
+    "wrap",
+    "standing",
+    "word",
+    "secondary"
+   ],
+   "where": "assets/sections/sec-figures-inside-one-sentence.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "figures",
+   "needs": []
+  },
+  {
+   "id": "sec-figures-label-rows-one-figure-column",
+   "type": "section",
+   "does": "The heading and a line in the left five columns.",
+   "keywords": [
+    "figure",
+    "label",
+    "row",
+    "column",
+    "heading",
+    "line",
+    "left",
+    "right",
+    "plain",
+    "display"
+   ],
+   "where": "assets/sections/sec-figures-label-rows-one-figure-column.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "figures",
+   "needs": []
+  },
+  {
+   "id": "sec-figures-percentages-beside-what-they-rest-on",
+   "type": "section",
+   "does": "A heading, then a split: three percentages one under another on the left, each with its label beside it on the baseline.",
+   "keywords": [
+    "figure",
+    "percentage",
+    "rest",
+    "heading",
+    "split",
+    "left",
+    "label",
+    "baseline",
+    "right",
+    "column"
+   ],
+   "where": "assets/sections/sec-figures-percentages-beside-what-they-rest-on.html",
+   "fits": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "form": "figures",
+   "needs": [
+    "figures"
+   ]
+  },
+  {
+   "id": "sec-figures-two-metric-cards-with-chart",
+   "type": "section",
+   "does": "A heading and a line, then two metric cards side by side built as the product's own UI: a label, one headline number with its change beside it, a single-series line chart in...",
+   "keywords": [
+    "count",
+    "horizontal",
+    "compare",
+    "chart",
+    "ui",
+    "figure",
+    "metric",
+    "heading",
+    "line",
+    "product",
+    "label",
+    "headline",
+    "number",
+    "change",
+    "single"
+   ],
+   "where": "assets/sections/sec-figures-two-metric-cards-with-chart.html",
+   "fits": [
+    "software",
+    "tech"
+   ],
+   "form": "figures",
+   "needs": []
+  },
+  {
+   "id": "sec-logos-award-counts-as-display-lines",
+   "type": "section",
+   "does": "The studio's awards as four lines of display type, one award a line: the count in the first two columns, the award's name beside it at the same size, the years at the right...",
+   "keywords": [
+    "count",
+    "hover",
+    "photo",
+    "logo",
+    "award",
+    "display",
+    "line",
+    "studio",
+    "column",
+    "name",
+    "size",
+    "year",
+    "right"
+   ],
+   "where": "assets/sections/sec-logos-award-counts-as-display-lines.html",
+   "fits": [
+    "service"
+   ],
+   "form": "logos",
+   "needs": []
+  },
+  {
+   "id": "sec-logos-award-seals-two-line-labels",
+   "type": "section",
+   "does": "The heading and one line, then four awards as four seals across the twelve columns: each a full ring in a thin ink line holding the kit's award glyph, the award's name in the...",
+   "keywords": [
+    "letters",
+    "photo",
+    "logo",
+    "award",
+    "seal",
+    "line",
+    "label",
+    "heading",
+    "across",
+    "twelve",
+    "column",
+    "full"
+   ],
+   "where": "assets/sections/sec-logos-award-seals-two-line-labels.html",
+   "fits": [
+    "gaming",
+    "product",
+    "service"
+   ],
+   "form": "logos",
+   "needs": []
+  },
+  {
+   "id": "sec-logos-customer-photo-cards-logo-and-result",
+   "type": "section",
+   "does": "A heading, then four tall photograph cards on three columns each: each the customer's own place, its name in its lettering in white and, over a dark fade, the one result they...",
+   "keywords": [
+    "photo",
+    "logo",
+    "customer",
+    "result",
+    "heading",
+    "tall",
+    "photograph",
+    "column",
+    "place",
+    "name",
+    "lettering"
+   ],
+   "where": "assets/sections/sec-logos-customer-photo-cards-logo-and-result.html",
+   "fits": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "form": "logos",
+   "needs": []
+  },
+  {
+   "id": "sec-logos-dark-label-tile-beside-logo-panel",
+   "type": "section",
+   "does": "The heading on the wrap's line, then a row of two panels the same height: on five columns a dark tile that labels the names (how many customers as one figure, one line on who...",
+   "keywords": [
+    "logo",
+    "dark",
+    "label",
+    "tile",
+    "panel",
+    "heading",
+    "wrap",
+    "line",
+    "height",
+    "column"
+   ],
+   "where": "assets/sections/sec-logos-dark-label-tile-beside-logo-panel.html",
+   "fits": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "form": "logos",
+   "needs": [
+    "logos"
+   ]
+  },
+  {
+   "id": "sec-logos-on-the-foot-of-a-photo",
+   "type": "section",
+   "does": "No band of its own: the section's ground is one dark, calm photograph of the work running edge to edge, the heading at the wrap's upper left and, along the foot over a dark...",
+   "keywords": [
+    "scrub",
+    "parallax",
+    "photo",
+    "logo",
+    "foot",
+    "band",
+    "ground",
+    "dark",
+    "calm",
+    "photograph",
+    "work",
+    "running",
+    "edge"
+   ],
+   "where": "assets/sections/sec-logos-on-the-foot-of-a-photo.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "logos",
+   "needs": [
+    "photos",
+    "logos"
+   ]
+  },
+  {
+   "id": "sec-logos-one-partner-wordmark-grows",
+   "type": "section",
+   "does": "One partner alone on the dark ground: its wordmark from one wrap edge to the other, growing from .6 to full size as the section crosses the screen, and under it, centred, one...",
+   "keywords": [
+    "scrub",
+    "scale",
+    "type",
+    "ui",
+    "logo",
+    "partner",
+    "wordmark",
+    "grow",
+    "alone",
+    "dark",
+    "ground",
+    "wrap",
+    "edge",
+    "growing"
+   ],
+   "where": "assets/sections/sec-logos-one-partner-wordmark-grows.html",
+   "fits": [
+    "gaming",
+    "product",
+    "place"
+   ],
+   "form": "logos",
+   "needs": []
+  },
+  {
+   "id": "sec-logos-partner-rows-logo-line-link",
+   "type": "section",
+   "does": "The heading and one line on the left five columns, held in view.",
+   "keywords": [
+    "sticky",
+    "scrub",
+    "logo",
+    "partner",
+    "row",
+    "line",
+    "link",
+    "heading",
+    "left",
+    "column",
+    "held",
+    "view"
+   ],
+   "where": "assets/sections/sec-logos-partner-rows-logo-line-link.html",
+   "fits": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "form": "logos",
+   "needs": []
+  },
+  {
+   "id": "sec-logos-press-cards-photo-masthead-headline",
+   "type": "section",
+   "does": "On the dark ground, four paper cards in a row, each topped by the square photograph its article ran, then centred under it the publication's masthead, the headline as printed...",
+   "keywords": [
+    "photo",
+    "logo",
+    "press",
+    "masthead",
+    "headline",
+    "dark",
+    "ground",
+    "paper",
+    "topped",
+    "square",
+    "photograph"
+   ],
+   "where": "assets/sections/sec-logos-press-cards-photo-masthead-headline.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "logos",
+   "needs": [
+    "photos",
+    "logos"
+   ]
+  },
+  {
+   "id": "sec-logos-press-names-each-with-one-line",
+   "type": "section",
+   "does": "Eight quiet tiles, four across: in each the publication's masthead at the top and, at the foot, one line it printed and the month, the lines on one shared foot.",
+   "keywords": [
+    "photo",
+    "logo",
+    "press",
+    "name",
+    "line",
+    "quiet",
+    "tile",
+    "across",
+    "publication",
+    "masthead",
+    "foot"
+   ],
+   "where": "assets/sections/sec-logos-press-names-each-with-one-line.html",
+   "fits": [
+    "software",
+    "product",
+    "place"
+   ],
+   "form": "logos",
+   "needs": [
+    "logos"
+   ]
+  },
+  {
+   "id": "sec-logos-rating-over-interlocking-rows",
+   "type": "section",
+   "does": "Centred: one line with five stars, the score and where it comes from, and under it eleven customer logos on quiet tiles laid in brick bond, six over five, each of the second...",
+   "keywords": [
+    "logo",
+    "rating",
+    "interlocking",
+    "row",
+    "centred",
+    "line",
+    "star",
+    "score",
+    "come",
+    "eleven"
+   ],
+   "where": "assets/sections/sec-logos-rating-over-interlocking-rows.html",
+   "fits": [
+    "software",
+    "tech",
+    "product"
+   ],
+   "form": "logos",
+   "needs": [
+    "logos"
    ]
   },
   {
