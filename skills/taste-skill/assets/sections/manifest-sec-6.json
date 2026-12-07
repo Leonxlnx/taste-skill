@@ -230,5 +230,24 @@
    "reveal:up"
   ],
   "summary": "A thin band between two sections: one rounded bar that names the certificates in a row and ends in a deep cell with the link for security teams."
+ },
+ {
+  "id": "sec-security-deep-card-three-seals",
+  "file": "assets/sections/sec-security-deep-card-three-seals.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "security",
+  "needs": {
+   "certificates": "3 with a name and a year",
+   "words": "a heading, one paragraph, a link, one line on the auditor"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up"
+  ],
+  "summary": "Heading, paragraph and link at the left; at the right one deep card with three large line seals side by side and a line on the auditor at its foot."
  }
 ]
