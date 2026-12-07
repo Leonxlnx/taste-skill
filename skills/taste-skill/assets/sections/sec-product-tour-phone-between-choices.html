@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-product-tour-phone-between-choices</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-product-tour-phone-between-choices: an app toured on one phone screen. A centred h2; under it three columns:
+   two choices in columns 1 to 4 (set to the right, toward the phone), one phone screen in columns 5 to 8 (a thin
+   frame, the screen's own radius, no bezel), two choices in columns 9 to 12 (set to the left). Each choice is a title
+   and one line; it is a system.js tab (a click, the arrows, Home, End) and the screen changes with it (a 180ms fade).
+   The open choice is in full ink, the others muted, and nothing joins a choice to the phone: no lines, no cards. No
+   script: the first screen, every choice readable. On a phone the screen comes first, at about 316px, and the four choices
+   follow in two rows of two. */
+[data-pattern="sec-product-tour-phone-between-choices"] {
+  & h2 { max-width: 18ch; margin: 0 auto var(--head-gap); text-align: center; text-wrap: balance; }
+  & .layout { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; }
+  & .choices { display: contents; }
+  & .side { grid-row: 1; display: grid; gap: var(--s-9); }
+  & .side.l { grid-column: 1 / span 4; justify-items: end; text-align: right; }
+  & .side.r { grid-column: 9 / -1; justify-items: start; text-align: left; }
+  & [role="tab"] { display: grid; gap: var(--s-2); max-width: 30ch; min-height: 44px; padding: 0; border: 0; background: none; color: var(--muted); font: inherit; text-align: inherit; cursor: pointer; transition: color var(--m-state) var(--m-ease); }
+  & [role="tab"] b { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(24px, 2.2vw, 30px); line-height: 1.15; color: color-mix(in oklab, var(--ink) 58%, var(--bg)); transition: color var(--m-state) var(--m-ease); }
+  & [role="tab"]:hover b, & [role="tab"][aria-selected="true"] b { color: var(--ink); }
+  & [role="tab"][aria-selected="true"] { color: var(--ink); }
+  & [role="tab"]:focus-visible { outline: 2px solid var(--action); outline-offset: 8px; border-radius: 6px; }
+  & .phone { grid-column: 5 / span 4; grid-row: 1; justify-self: center; width: min(100%, 360px); padding: 8px; border-radius: 52px; background: var(--ink); }
+  & .ui { position: relative; display: grid; aspect-ratio: 9 / 16.8; border-radius: 44px; background: var(--bg); overflow: clip; font-family: var(--font-text); font-size: 14px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+  & .ui .scr { display: grid; align-content: start; gap: var(--s-3); padding: 52px var(--s-4) var(--s-4); }
+  & .ui .scr > b { font-size: 24px; font-weight: 600; line-height: 1.15; }
+  & .ui .dim { color: var(--muted); font-size: 13px; }
+  & .ui .days { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+  & .ui .days span { display: grid; place-items: center; min-height: 52px; border-radius: 12px; background: var(--surface); font-size: 13px; line-height: 1.2; text-align: center; }
+  & .ui .days .on { background: var(--ink); color: var(--bg); }
+  & .ui .slot { display: flex; justify-content: space-between; align-items: center; min-height: 48px; padding: 0 var(--s-4); border-radius: 12px; background: var(--surface); }
+  & .ui .slot.on { background: var(--accent); color: var(--accent-ink); }
+  & .ui .slot.on .dim { color: inherit; }
+  & .ui .route { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: var(--s-3); min-height: 52px; }
+  & .ui .route .g { display: grid; place-items: center; height: 36px; border-radius: 10px; background: var(--surface); font-weight: 600; }
+  & .ui .route .sent { color: var(--accent); }
+  & .ui .class { display: grid; gap: var(--s-2); padding: var(--s-4); border-radius: 16px; background: var(--surface); }
+  & .ui .class b { font-size: 17px; font-weight: 600; }
+  & .ui .join { display: grid; place-items: center; min-height: 44px; margin-top: var(--s-2); border-radius: 12px; background: var(--accent); color: var(--accent-ink); }
+  & .ui .code { display: grid; justify-items: center; gap: var(--s-2); padding: var(--s-6) var(--s-4); border-radius: 16px; background: var(--surface); text-align: center; }
+  & .ui .book { display: grid; place-items: center; min-height: 48px; margin-top: var(--s-2); border-radius: 12px; background: var(--ink); color: var(--bg); }
+  & .ui .nav { position: absolute; inset: auto 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: var(--s-3) var(--s-3) var(--s-5); background: var(--surface); color: color-mix(in oklab, var(--ink) 45%, var(--surface)); }
+  & .ui .nav svg { justify-self: center; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  &:has(#cx-t1[aria-selected="true"]) .nav svg:nth-child(1), &:has(#cx-t2[aria-selected="true"]) .nav svg:nth-child(2), &:has(#cx-t3[aria-selected="true"]) .nav svg:nth-child(3), &:has(#cx-t4[aria-selected="true"]) .nav svg:nth-child(4) { color: var(--ink); }
+  & .ui .code b { font-size: 44px; font-weight: 500; letter-spacing: .12em; line-height: 1; }
+}
+@media (min-width: 900px) and (max-width: 1199px) {
+  [data-pattern="sec-product-tour-phone-between-choices"] {
+    & .side.l { grid-column: 1 / span 3; }
+    & .side.r { grid-column: 10 / -1; }
+    & .phone { grid-column: 4 / span 6; width: 340px; }
+  }
+}
+@media (max-width: 899px) {
+  [data-pattern="sec-product-tour-phone-between-choices"] {
+    & .layout { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-6) var(--s-4); }
+    & .phone { margin-bottom: var(--s-3); }
+    & .phone { grid-column: 1 / -1; grid-row: 1; width: min(100%, 316px); }
+    & .side { display: contents; }
+    & [role="tab"] { justify-self: start; text-align: left; align-self: start; }
+    & [role="tab"] b { font-size: 22px; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-product-tour-phone-between-choices" class="brand-place ground-base" data-align="centre">
+<div class="wrap">
+    <h2 data-reveal="lines">The wall, your routes, in your pocket</h2>
+    <div class="layout">
+      <div class="phone" data-ui data-reveal="up">
+        <div class="ui m-tab-stack">
+          <div class="scr" id="cx-p1" role="tabpanel" aria-labelledby="cx-t1">
+            <b>Book a slot</b>
+            <div class="days" aria-hidden="true"><span>Mon<br>14</span><span class="on">Tue<br>15</span><span>Wed<br>16</span><span>Thu<br>17</span><span>Fri<br>18</span></div>
+            <p class="slot"><span>16:00</span><span class="dim">Full</span></p>
+            <p class="slot on"><span>18:00</span><span class="dim">6 places</span></p>
+            <p class="slot"><span>20:00</span><span class="dim">14 places</span></p>
+            <p class="slot"><span>21:30</span><span class="dim">20 places</span></p>
+            <p class="book">Book Tue 18:00</p>
+            <p class="dim">Free to cancel until 16:00</p>
+          </div>
+          <div class="scr" id="cx-p2" role="tabpanel" aria-labelledby="cx-t2" hidden>
+            <b>This week</b>
+            <p class="dim">5 sends, best 6c+</p>
+            <p class="route"><span class="g">6c+</span><span>Blue arete<br><span class="dim">North wall</span></span><span class="sent">Sent</span></p>
+            <p class="route"><span class="g">6b</span><span>Long reach<br><span class="dim">Cave</span></span><span class="sent">Sent</span></p>
+            <p class="route"><span class="g">7a</span><span>Orange roof<br><span class="dim">Cave</span></span><span class="dim">3 tries</span></p>
+          </div>
+          <div class="scr" id="cx-p3" role="tabpanel" aria-labelledby="cx-t3" hidden>
+            <b>Classes</b>
+            <div class="class"><b>Intro to lead</b><span class="dim">Thu 17 Dec, 18:30, with Noor</span><span>4 places left</span><span class="join">Join, &euro;18</span></div>
+            <div class="class"><b>Kids bouldering</b><span class="dim">Sat 19 Dec, 10:00</span><span>Full, waiting list</span></div>
+          </div>
+          <div class="scr" id="cx-p4" role="tabpanel" aria-labelledby="cx-t4" hidden>
+            <b>Check in</b>
+            <div class="code"><span class="dim">Say this at the desk</span><b>4819</b><span class="dim">Ten visits, 7 left</span></div>
+            <p class="dim">Valid until 31 Jan</p>
+          </div>
+          <div class="nav" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><svg viewBox="0 0 24 24"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><svg viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/></svg></div>
+        </div>
+      </div>
+      <div class="choices" role="tablist" aria-label="What the Crux app does">
+        <div class="side l" data-reveal="stagger">
+          <button type="button" role="tab" id="cx-t1" aria-selected="true" aria-controls="cx-p1"><b>Book a slot</b><span>Any hour on the wall, 7:00 to 23:00.</span></button>
+          <button type="button" role="tab" id="cx-t2" aria-selected="false" aria-controls="cx-p2"><b>Log your routes</b><span>Every send, by grade and by wall.</span></button>
+        </div>
+        <div class="side r" data-reveal="stagger">
+          <button type="button" role="tab" id="cx-t3" aria-selected="false" aria-controls="cx-p3"><b>Join a class</b><span>Lead, kids and technique, in two taps.</span></button>
+          <button type="button" role="tab" id="cx-t4" aria-selected="false" aria-controls="cx-p4"><b>Walk straight in</b><span>Your pass is a code at the desk.</span></button>
+        </div>
+      </div>
+    </div>
+</div>
+</section>
+</main>
+<script type="module" src="../system.js"></script>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

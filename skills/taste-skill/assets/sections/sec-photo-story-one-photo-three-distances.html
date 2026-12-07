@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-photo-story-one-photo-three-distances</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-photo-story-one-photo-three-distances: one photograph read at three distances, the way the road in sees it.
+   The h2 and one line over a frame across the wrap. With motion on a desktop the frame holds in the middle of the
+   screen for about two screens of scroll while the photograph closes in on one point (the house) in two moves, 1 to
+   1.45 to 2 times, with a hold before, between and after; at each hold a large distance and a short line stand in
+   the frame's upper left over a dark fade, and they change half way through each move (the scroll sets every frame,
+   so it stops where the reader stops and never pops). Still state (reduced motion, no script, under 900px): the
+   three distances as three frames, each its own crop of the same photograph with its distance on it, in a row on a
+   desktop and one under another on a phone. Needs one large calm photograph with a clear point to close in on;
+   once a page, it is the page's one moment. */
+[data-pattern="sec-photo-story-one-photo-three-distances"] {
+  --ox: 43%; --oy: 72%;
+  & .head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; margin-bottom: var(--head-gap); }
+  & h2 { grid-column: 1 / span 6; text-wrap: balance; }
+  & .head p { grid-column: 8 / -1; color: var(--muted); font-size: var(--t-lead); }
+  & .shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+  & .shot { position: relative; aspect-ratio: 4 / 5; border-radius: var(--r-md); overflow: clip; background: var(--surface); }
+  & .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--ox) var(--oy); transform-origin: var(--ox) var(--oy); scale: var(--z, 1); }
+  & .shot::after { content: ""; position: absolute; inset: 0; background: linear-gradient(174deg, rgb(0 0 0 / .7), rgb(0 0 0 / .5) 30%, rgb(0 0 0 / 0) 58%); pointer-events: none; }
+  & .shot:nth-child(2) { --z: 1.45; }
+  & .shot:nth-child(3) { --z: 2; }
+  & .read { position: absolute; z-index: 1; left: var(--s-6); top: var(--s-6); right: var(--s-6); color: #fff; }
+  & .read b { display: block; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: var(--t-h2); line-height: 1; }
+  & .read span { display: block; margin-top: var(--s-3); max-width: 24ch; font-size: var(--t-lead); }
+}
+@media (min-width: 900px) {
+  html.m-live [data-pattern="sec-photo-story-one-photo-three-distances"] {
+    & .run { height: 280vh; }
+    & .shots { position: sticky; top: calc((100vh - min(78vh, 720px)) / 2); grid-template-columns: minmax(0, 1fr); }
+    & .shot { grid-area: 1 / 1; aspect-ratio: auto; height: min(78vh, 720px); background: none; }
+    & .shot:nth-child(n+2) img, & .shot:nth-child(n+2)::after { display: none; }
+    & .shot:first-child img { scale: calc(1 + .45 * clamp(0, (var(--m-p) - .12) / .26, 1) + .55 * clamp(0, (var(--m-p) - .6) / .26, 1)); will-change: scale; }
+    & .shot:nth-child(1) .read { opacity: clamp(0, (.27 - var(--m-p)) * 20, 1); }
+    & .shot:nth-child(2) .read { opacity: min(clamp(0, (var(--m-p) - .27) * 20, 1), clamp(0, (.73 - var(--m-p)) * 20, 1)); }
+    & .shot:nth-child(3) .read { opacity: clamp(0, (var(--m-p) - .73) * 20, 1); }
+  }
+}
+@media (max-width: 899px) {
+  [data-pattern="sec-photo-story-one-photo-three-distances"] {
+    & .head { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-4); }
+    & :is(h2, .head p) { grid-column: 1; }
+    & .shots { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
+    & .shot { aspect-ratio: 5 / 4; }
+    & .read { left: var(--s-5); top: var(--s-5); }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-photo-story-one-photo-three-distances" class="brand-place ground-base">
+<div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">From the pass road to our door</h2>
+      <p data-reveal="up">Haus Alpkopf sits in the last village of the valley.</p>
+    </div>
+    <div class="run" data-scroll="scrub" data-range="contain">
+      <div class="shots" data-reveal="up">
+        <div class="shot"><img src="../photos/img/m50678590-2400.webp" alt="A green valley under a dark peak, a village and a white church at its foot" width="2400" height="1600"><p class="read"><b>12 km</b><span>The valley from the pass road</span></p></div>
+        <div class="shot"><img src="../photos/img/m50678590-2400.webp" alt="" width="2400" height="1600"><p class="read"><b>2 km</b><span>Hirschegg, 340 people</span></p></div>
+        <div class="shot"><img src="../photos/img/m50678590-2400.webp" alt="" width="2400" height="1600"><p class="read"><b>300 m</b><span>Our door, beside the church</span></p></div>
+      </div>
+    </div>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

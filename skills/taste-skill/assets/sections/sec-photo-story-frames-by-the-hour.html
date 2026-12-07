@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-photo-story-frames-by-the-hour</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-photo-story-frames-by-the-hour: a morning told in four photographs, one at a time, like a roll of film read on
+   a light box. One large square frame in columns 1 to 7; in columns 9 to 12 the h2 at the top, then the open frame's
+   hour set large with one sentence, and at the foot the four frames as small square thumbnails in a row. The
+   thumbnails are system.js tabs (a click, the arrows, Home, End): the large photograph and the hour change together
+   with a 180ms fade, the open thumbnail at full strength with a ring, the others dimmed. No script: the first frame
+   and its hour, every thumbnail in view. On a phone the h2 comes first, then the frame at 4:5, the hour and its
+   sentence, and the thumbnails in one row of four under them. */
+[data-pattern="sec-photo-story-frames-by-the-hour"] {
+  & .box { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto 1fr auto; column-gap: var(--gutter); }
+  & h2 { grid-column: 9 / -1; grid-row: 1; text-wrap: balance; }
+  & .big { grid-column: 1 / span 7; grid-row: 1 / span 3; align-self: start; aspect-ratio: 1; border-radius: var(--r-md); overflow: clip; background: var(--surface); }
+  & .big > div { min-height: 0; }
+  & .big img { width: 100%; height: 100%; object-fit: cover; }
+  & .hours { grid-column: 9 / -1; grid-row: 2; align-self: end; margin-bottom: var(--s-8); }
+  & .hour b { display: block; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: var(--t-h2); line-height: 1; font-variant-numeric: tabular-nums; }
+  & .hour p { margin-top: var(--s-4); max-width: 26ch; color: var(--muted); font-size: var(--t-lead); }
+  & .thumbs { grid-column: 9 / -1; grid-row: 3; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-3); }
+  & .thumbs [role="tab"] { aspect-ratio: 1; min-height: 44px; padding: 0; border: 0; border-radius: var(--r-sm); background: var(--surface); overflow: clip; cursor: pointer; opacity: .7; transition: opacity var(--m-state) var(--m-ease), box-shadow var(--m-state) var(--m-ease); }
+  & .thumbs [role="tab"]:hover { opacity: .85; }
+  & .thumbs [role="tab"][aria-selected="true"] { opacity: 1; box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--ink); }
+  & .thumbs [role="tab"]:focus-visible { outline: 2px solid var(--action); outline-offset: 6px; }
+  & .thumbs img { display: block; width: 100%; height: 100%; object-fit: cover; }
+}
+@media (max-width: 899px) {
+  [data-pattern="sec-photo-story-frames-by-the-hour"] {
+    & .box { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 0; }
+    & :is(h2, .big, .hours, .thumbs) { grid-column: 1; grid-row: auto; }
+    & h2 { margin-bottom: var(--head-gap); }
+    & .big { aspect-ratio: 4 / 5; }
+    & .hours { margin: var(--s-6) 0 var(--s-6); }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-photo-story-frames-by-the-hour" class="brand-studio ground-base">
+<div class="wrap">
+  <div class="box">
+    <h2 data-reveal="lines">Before the shop opens</h2>
+    <div class="big m-tab-stack" data-reveal="clip">
+      <div id="fl-f1" role="tabpanel" aria-labelledby="fl-t1"><img src="../photos/img/m61808808-1800.webp" alt="Buckets of red and white carnations at a flower stall" width="1800" height="1200"></div>
+      <div id="fl-f2" role="tabpanel" aria-labelledby="fl-t2" hidden><img src="../photos/img/m61777781-1800.webp" alt="Scissors and twine on brown paper beside cut stems" width="1800" height="1200" loading="lazy"></div>
+      <div id="fl-f3" role="tabpanel" aria-labelledby="fl-t3" hidden><img src="../photos/img/m61777844-1800.webp" alt="A bouquet of peach roses wrapped in paper on a white cloth" width="1200" height="1800" loading="lazy"></div>
+      <div id="fl-f4" role="tabpanel" aria-labelledby="fl-t4" hidden><img src="../photos/img/m61778311-1800.webp" alt="Hands holding a paper-wrapped bouquet of peach roses" width="1200" height="1800" loading="lazy"></div>
+    </div>
+    <div class="hours m-tab-stack" data-reveal="up">
+      <div class="hour" id="fl-h1" role="tabpanel" aria-labelledby="fl-t1"><b>05:40</b><p>The market, before the restaurants buy it all.</p></div>
+      <div class="hour" id="fl-h2" role="tabpanel" aria-labelledby="fl-t2" hidden><b>07:15</b><p>Every stem cut again, under water.</p></div>
+      <div class="hour" id="fl-h3" role="tabpanel" aria-labelledby="fl-t3" hidden><b>09:00</b><p>Wrapped in paper we fold ourselves.</p></div>
+      <div class="hour" id="fl-h4" role="tabpanel" aria-labelledby="fl-t4" hidden><b>10:30</b><p>The first order leaves by bike.</p></div>
+    </div>
+    <div class="thumbs" role="tablist" aria-label="Hours of the morning" data-reveal="stagger">
+      <button type="button" role="tab" id="fl-t1" aria-selected="true" aria-controls="fl-f1 fl-h1" aria-label="05:40, the market"><img src="../photos/img/m61808808-1200.webp" alt="" width="1200" height="800"></button>
+      <button type="button" role="tab" id="fl-t2" aria-selected="false" aria-controls="fl-f2 fl-h2" aria-label="07:15, cutting"><img src="../photos/img/m61777781-1200.webp" alt="" width="1200" height="800"></button>
+      <button type="button" role="tab" id="fl-t3" aria-selected="false" aria-controls="fl-f3 fl-h3" aria-label="09:00, wrapping"><img src="../photos/img/m61777844-1200.webp" alt="" width="800" height="1200"></button>
+      <button type="button" role="tab" id="fl-t4" aria-selected="false" aria-controls="fl-f4 fl-h4" aria-label="10:30, out the door"><img src="../photos/img/m61778311-1200.webp" alt="" width="800" height="1200"></button>
+    </div>
+  </div>
+</div>
+</section>
+</main>
+<script type="module" src="../system.js"></script>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-photo-story-word-and-photo-lines</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-photo-story-word-and-photo-lines: three words and six photographs set as three full lines. Each line runs from
+   the wrap's left line to its right line at one height: a word in the display face about 270px high at 1440 and two
+   photographs cut to the same height that take the rest of the line; the words stand on the left line, one under
+   another, so they read down as one sentence and the photographs start where each word ends. The three words are the heading: the h2 holds them, read out once as one sentence by its hidden text; under the
+   lines one short paragraph and a text link in columns 7 to 12. The words rise by line, the photographs are drawn
+   open from the left one after another. Needs three short words without descenders (no g, j, p, q, y) and two
+   photographs for each, crops that hold at about 2:1. On a phone each word stands on its own line at about 96px and
+   its two photographs follow as a pair 120px high. */
+[data-pattern="sec-photo-story-word-and-photo-lines"] {
+  --row: clamp(120px, 14.5vw, 210px);
+  & h2 { font-size: calc(var(--row) * 1.28); line-height: 1; }
+  & .lines { display: grid; gap: var(--s-5); }
+  & .line { display: flex; align-items: flex-end; gap: var(--s-5); height: var(--row); }
+  & .w { flex: none; display: block; line-height: .76; letter-spacing: var(--display-tracking); }
+  & .pic { flex: 1 1 0; min-width: 0; height: 100%; border-radius: var(--r-md); overflow: clip; }
+  & .pic img { width: 100%; height: 100%; object-fit: cover; }
+  & .end { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); margin-top: var(--head-gap); }
+  & .end > div { grid-column: 7 / -1; }
+  & .end p { color: var(--muted); font-size: var(--t-lead); max-width: 40ch; }
+  & .end a { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; margin-top: var(--s-3); color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; transition: text-underline-offset var(--m-state) var(--m-ease); }
+  & .end a:hover { text-underline-offset: 3px; }
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-photo-story-word-and-photo-lines"] {
+    --row: 120px;
+    & h2 { font-size: 96px; }
+    & .lines { gap: var(--s-4); }
+    & .line { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); height: auto; gap: var(--s-3); }
+    & .w { grid-column: 1 / -1; line-height: .9; }
+    & .pic { height: var(--row); }
+    & .end > div { grid-column: 1 / -1; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-photo-story-word-and-photo-lines" class="brand-product ground-inverse">
+<div class="wrap">
+    <h2><span class="sr-only">Flour, wood and fire</span><span class="lines" aria-hidden="true">
+      <span class="line"><span class="w" data-reveal="up">Flour</span><span class="pic" data-reveal="clip"><img src="../photos/img/m61667266-1200.webp" alt="" width="800" height="1200"></span><span class="pic" data-reveal="clip"><img src="../photos/img/m126382736-1200.webp" alt="" width="1200" height="800"></span></span>
+      <span class="line"><span class="w" data-reveal="up">Wood</span><span class="pic" data-reveal="clip"><img src="../photos/img/m61726441-1200.webp" alt="" width="1200" height="800"></span><span class="pic" data-reveal="clip"><img src="../photos/img/m62188362-1200.webp" alt="" width="1200" height="800"></span></span>
+      <span class="line"><span class="w" data-reveal="up">Fire</span><span class="pic" data-reveal="clip"><img src="../photos/img/m62096179-1200.webp" alt="" width="1200" height="800"></span><span class="pic" data-reveal="clip"><img src="../photos/img/m61660665-1200.webp" alt="" width="1200" height="800"></span></span>
+    </span></h2>
+    <div class="end">
+      <div>
+        <p data-reveal="up">Dough rested for two days, beech split in our yard, an oven at 480&deg;. Ninety seconds, then it is yours.</p>
+        <a href="#menu" data-reveal="up">See tonight&rsquo;s menu</a>
+      </div>
+    </div>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

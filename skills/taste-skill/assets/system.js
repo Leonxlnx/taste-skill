@@ -5,7 +5,7 @@
 
   - nav: hover menus are CSS; this adds the phone sheet, the accordion, Escape and aria-expanded, and
     closes the sheet after a tap on any link in it.
-  - tabs: [role=tablist] with [role=tab][aria-controls] and [role=tabpanel]. aria-controls may name
+  - tabs: [role=tablist] with [role=tab][aria-controls] and [role=tabpanel] (a click, the arrows, Home, End). aria-controls may name
     several ids (the tab's text and its screen in a frame); they are shown and hidden together.
   - text highlight: none. <p data-hl> (older markup) stays plain ink from the first frame; nothing
     changes colour on load (MO-62).
@@ -164,9 +164,10 @@ function tabs() {
       t.addEventListener('click', () => select(t));
       t.addEventListener('keydown', e => {
         const d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
-        if (!d) return;
+        const to = e.key === 'Home' ? tabs[0] : e.key === 'End' ? tabs[tabs.length - 1] : d ? tabs[(i + d + tabs.length) % tabs.length] : null;
+        if (!to) return;
         e.preventDefault();
-        select(tabs[(i + d + tabs.length) % tabs.length], true);
+        select(to, true);
       });
     });
     select(tabs.find(t => t.getAttribute('aria-selected') === 'true') || tabs[0]);
