@@ -157,5 +157,32 @@
       "hover:press"
     ],
     "summary": "One customer's sentence at display size across eight columns, a thin arrow from the name to a small card of the very product it is about, with its photograph, price and one buy button; on a phone the card becomes a row under the quote."
+  },
+  {
+    "id": "sec-testimonial-staggered-photo-and-quote-tiles",
+    "file": "assets/sections/sec-testimonial-staggered-photo-and-quote-tiles.html",
+    "kinds": [
+      "place",
+      "product"
+    ],
+    "form": "testimonial",
+    "needs": {
+      "photos": 4,
+      "quotes": "3, 8-18 words",
+      "rating": "the real average, count and source",
+      "demoPhotos": [
+        "assets/photos/img/m61714241-1200.webp",
+        "assets/layout/img/photo-c8.jpg",
+        "assets/photos/img/m61713347-1200.webp",
+        "assets/photos/img/m61717699-1200.webp"
+      ]
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:stagger",
+      "reveal:count",
+      "hover:zoom"
+    ],
+    "summary": "Four columns of two tiles, the second and fourth starting lower so the row steps; photographs and quote tiles take turns, one quote tile in ink and one tile carrying the rating as a large figure on the accent. A snapping sideways track on a phone."
   }
 ]
