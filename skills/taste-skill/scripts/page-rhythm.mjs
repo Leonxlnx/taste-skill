@@ -13,12 +13,12 @@ const routes = {
     a: 'hero wide-product-view logo-wall feature-grid split comparison single-quote pricing closing-action',
     b: 'hero logo-wall steps wide-product-view single-quote feature-grid pricing faq closing-action',
     c: 'hero feature-grid split figures wide-product-view integration-grid single-quote pricing closing-action',
-    d: 'hero editorial-statement steps wide-product-view comparison logo-wall pricing faq closing-action',
+    d: 'hero editorial-statement steps wide-product-view comparison security pricing faq closing-action',
   },
   tech: {
     a: 'hero evidence wide-product-view code-panel feature-grid integration-grid comparison pricing closing-action',
     b: 'hero feature-grid code-panel evidence wide-product-view integration-grid single-quote pricing closing-action',
-    c: 'hero editorial-statement steps code-panel wide-product-view comparison figures pricing closing-action',
+    c: 'hero editorial-statement steps code-panel wide-product-view comparison security pricing closing-action',
   },
   product: {
     a: 'hero figures wide-product-view annotated-plate steps comparison case-studies inventory closing-action',
@@ -32,14 +32,14 @@ const routes = {
   },
   service: {
     a: 'hero case-studies wide-product-view steps team closing-action',
-    b: 'hero editorial-statement steps case-studies single-quote closing-action',
+    b: 'hero about steps case-studies single-quote closing-action',
     c: 'hero steps case-studies team faq closing-action',
     d: 'hero team photo-gallery steps pricing closing-action',
   },
   place: {
     a: 'hero product-shelf photo-gallery split event-list visit-hours closing-action',
     b: 'hero visit-hours photo-gallery product-shelf single-quote faq closing-action',
-    c: 'hero editorial-statement product-shelf event-list photo-gallery visit-hours closing-action',
+    c: 'hero about product-shelf event-list photo-gallery visit-hours closing-action',
     d: 'hero photo-gallery menu split visit-hours faq closing-action',
   },
 };

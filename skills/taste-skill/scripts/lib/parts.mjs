@@ -30,7 +30,8 @@ export function partsDeck(skill = SKILL_DIR) {
     out.push({ ...e, kinds: [...new Set(kinds)], needs: e.needs && typeof e.needs === 'object' ? e.needs : {}, weight: Number.isFinite(e.weight) && e.weight > 0 ? e.weight : 1,
       match: typeof e.match === 'string' && e.match.trim() ? e.match : '[data-part="' + e.id + '"]', starter: e.file === 'assets/starter.html' });
   };
-  for (const f of partsFiles(skill)) { const j = readJson(f); for (const e of Array.isArray(j?.parts) ? j.parts : []) add(e, path.basename(f)); }
+  // (a fragment is { "parts": [...] } or the bare array, as a section builder's manifest-*.json may be)
+  for (const f of partsFiles(skill)) { const j = readJson(f); for (const e of Array.isArray(j) ? j : Array.isArray(j?.parts) ? j.parts : []) add(e, path.basename(f)); }
   for (const m of kitManifest(skill)) if (m.form === 'close-cta' && !m.id.startsWith('hero-')) {
     const photos = Number(m.needs?.photos) || 0;
     add({ id: m.id, part: 'close', file: m.file || 'assets/sections/' + m.id + '.html', kinds: m.kinds, needs: photos ? { pictures: photos } : {}, motion: m.motion || [], summary: m.summary || '', match: '[data-pattern="' + m.id + '"]', kit: true }, 'sections manifest');

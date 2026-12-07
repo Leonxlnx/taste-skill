@@ -744,6 +744,55 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
   fs.rmSync(rd, { recursive: true, force: true });
   ok(`a repeated client: the plan names the earlier hero, signature and big moment and deals away from them, histories gone or not (heroes ${heroes.join(', ')}; big moments ${bigs.join(', ')}); the earlier signature in copy.md asks for a new one; a kept deal names none`);
 }
+// the section builders' fragments (assets/sections/manifest-sec-<n>.json, assets/parts/parts-sec-<n>.json) are read and
+// their forms dealt where the page's type fits: one fixture kit section per form a builder adds, each dealt on a row of
+// its form on a page of its kind, never on a kind it does not list; a parts fragment as { parts } or a bare array joins
+// the nav, footer and close decks
+{
+  const { partsDeck } = await import(pathToFileURL(path.join(root, 'scripts/lib/parts.mjs')).href);
+  const bd = fs.mkdtempSync(path.join(temp, 'builders-'));
+  fs.mkdirSync(path.join(bd, 'assets/sections'), { recursive: true }); fs.mkdirSync(path.join(bd, 'assets/parts'), { recursive: true });
+  fs.copyFileSync(path.join(root, 'assets/sections/manifest.json'), path.join(bd, 'assets/sections/manifest.json'));
+  fs.copyFileSync(path.join(root, 'assets/parts/manifest.json'), path.join(bd, 'assets/parts/manifest.json'));
+  // form: [kind, row family, row shows, needs]
+  const FORMS = {
+    'feature-list': ['software', 'features', 'what the app does', {}], 'product-view': ['software', 'wide-product-view', 'the board', { ui: 1 }],
+    'product-tour': ['software', 'steps', 'set up in three steps in the app', { ui: 1 }], 'photo-story': ['place', 'story', 'the room at night', { photos: 1 }],
+    contact: ['service', 'contact', 'write to us', {}], integrations: ['software', 'integrations', 'works with your tools', {}], security: ['software', 'security', 'security and privacy', {}],
+    careers: ['software', 'careers', 'open roles', {}], events: ['place', 'events', 'the classes this season', {}], gallery: ['place', 'gallery', 'photos of the rooms', { photos: 3 }],
+    about: ['service', 'about', 'about the studio', {}], team: ['service', 'team', 'the team', { photos: 3 }], 'menu-offer': ['place', 'menu', 'the menu', {}],
+    booking: ['place', 'booking', 'book a table', {}], 'visit-map': ['place', 'visit', 'find us: the address and hours', {}], bento: ['software', 'bento', 'what the app does', {}],
+    pricing: ['software', 'pricing', 'three plans', { plans: 3 }], comparison: ['software', 'comparison', 'us versus the spreadsheet', {}],
+    testimonial: ['service', 'testimonial', 'what clients say', {}], logos: ['software', 'logos', 'customers\' logos', { logos: 6 }],
+  };
+  const frag = Object.entries(FORMS).map(([form, [kind, , , needs]]) => ({ id: 'sec-fixture-' + form, file: 'assets/sections/sec-fixture-' + form + '.html', form, kinds: [kind], needs, motion: [], summary: 'a fixture ' + form }));
+  fs.writeFileSync(path.join(bd, 'assets/sections/manifest-sec-9.json'), JSON.stringify(frag));
+  const kitB = kitManifestAll(bd);
+  for (const e of frag) assert.ok(kitB.some((m) => m.id === e.id), e.id + ' of manifest-sec-9.json was not read');
+  const content = { ui: true, pictures: true, logos: true, figures: true, plans: 3 };
+  const counts = {};
+  for (const [form, [kind, family, shows]] of Object.entries(FORMS)) {
+    let n = 0, elsewhere = 0;
+    const other = kind === 'place' ? 'software' : 'place';
+    for (let i = 0; i < 60; i++) {
+      const rows = [{ id: 'r', text: shows, family, shows }];
+      if (dealLibrary({ kind, rows, content, rand: rng('builders-' + form + '-' + i), manifest: kitB }).sections[0]?.id === 'sec-fixture-' + form) n++;
+      if (dealLibrary({ kind: other, rows, content, rand: rng('builders-x-' + form + '-' + i), manifest: kitB }).sections[0]?.id === 'sec-fixture-' + form) elsewhere++;
+    }
+    assert.ok(n >= 1, 'the builders\' ' + form + ' section was never dealt in 60 deals on its own row and kind');
+    assert.equal(elsewhere, 0, 'the builders\' ' + form + ' section was dealt on a ' + other + ' page');
+    counts[form] = n;
+  }
+  // the parts fragments: { parts } and a bare array
+  const part = (id, p) => ({ id, part: p, file: 'assets/parts/' + id + '.html', kinds: ['software', 'service'], needs: {}, motion: [], summary: 'a fixture ' + p });
+  fs.writeFileSync(path.join(bd, 'assets/parts/parts-sec-9.json'), JSON.stringify({ parts: [part('nav-fixture-rail', 'nav'), part('footer-fixture-index', 'footer')] }));
+  fs.writeFileSync(path.join(bd, 'assets/parts/parts-sec-10.json'), JSON.stringify([part('close-fixture-line', 'close')]));
+  const deck = partsDeck(bd);
+  for (const id of ['nav-fixture-rail', 'footer-fixture-index', 'close-fixture-line']) assert.ok(deck.some((e) => e.id === id), id + ' of a parts fragment was not read');
+  fs.rmSync(bd, { recursive: true, force: true });
+  // every form a builder adds stands in an order of some kind, or is reached from a section plan's family
+  ok(`the builders' fragments: ${Object.keys(FORMS).length} forms each dealt on its own row and kind (${Object.entries(counts).map(([f, n]) => f + ' ' + n).join(', ')} of 60), never on another kind; parts fragments as { parts } or a bare array join the decks`);
+}
 // one more section keeps the deal (r11 Pebble: re-running the plan with one more section dealt everything again); another
 // input still deals a new one
 {
