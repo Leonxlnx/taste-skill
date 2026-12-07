@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-action="ink" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-team-duotone-photos-tags-inside</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-team-duotone-photos-tags-inside: three people, one tint. The h2 at columns 1-6 and one line at columns 7-12;
+   then three tall photographs (4:5) of each person's hands at work, all drawn in one duotone (grey mixed with the
+   brand colour), so three different photographs read as one set. The name and the trade sit inside each photograph
+   at the lower left on a solid tag. Pointing at a photograph (or reaching it with the keyboard) lifts the tint to
+   the photograph's own colours. The one button stands under the line, beside the heading. On a phone the photographs stand one under the
+   other at 5:4, each with its tag. */
+[data-pattern="sec-team-duotone-photos-tags-inside"] {
+  & .top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; margin-bottom: var(--head-gap); }
+  & .top h2 { grid-column: 1 / span 6; margin: 0; }
+  & .side { grid-column: 7 / span 6; margin: 0; padding-top: 6px; display: grid; gap: var(--s-4); justify-items: start; }
+  & .side p { margin: 0; color: var(--muted); max-width: 36ch; }
+  & .trio { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+  & .trio li { position: relative; aspect-ratio: 4 / 5; overflow: clip; border-radius: var(--r-sm); background: var(--surface); }
+  & .trio img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.08); transition: filter 600ms var(--m-soft-ease); }
+  & .trio li::after { content: ""; position: absolute; inset: 0; background: var(--accent); mix-blend-mode: color; opacity: .9; transition: opacity 600ms var(--m-soft-ease); pointer-events: none; }
+  & .trio li:is(:hover, :focus-within) img { filter: none; }
+  & .trio li:is(:hover, :focus-within)::after { opacity: 0; }
+  & .tag { position: absolute; z-index: 1; left: var(--s-4); bottom: var(--s-4); margin: 0; display: grid; gap: 2px; padding: var(--s-3) var(--s-4); border-radius: var(--r-sm); background: var(--bg); color: var(--ink); }
+  & .tag b { font-weight: 500; }
+  & .tag span { color: var(--muted); font-size: var(--t-small); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="sec-team-duotone-photos-tags-inside"] :is(.trio img, .trio li::after) { transition: none; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-team-duotone-photos-tags-inside"] .trio { gap: var(--s-4); }
+  [data-pattern="sec-team-duotone-photos-tags-inside"] .tag { left: var(--s-3); bottom: var(--s-3); padding: var(--s-2) var(--s-3); }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-team-duotone-photos-tags-inside"] {
+    & .top { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-4); }
+    & .top h2, & .side { grid-column: 1; }
+    & .trio { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
+    & .trio li { aspect-ratio: 5 / 4; }
+    & .tag { left: var(--s-4); bottom: var(--s-4); padding: var(--s-3) var(--s-4); }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="bakers" data-pattern="sec-team-duotone-photos-tags-inside" class="brand-place ground-base">
+<div class="wrap">
+  <div class="top">
+    <h2 data-reveal="lines">Three bakers work the night</h2>
+    <div class="side" data-reveal="up">
+      <p>The ovens light at two, and the door opens at seven with everything still warm.</p>
+      <a class="btn btn--secondary" href="#bakers">See what they bake</a>
+    </div>
+  </div>
+  <ul class="trio" role="list" data-reveal="stagger">
+    <li><img src="../photos/img/m61664694-1200.webp" alt="A baker's hands holding a round loaf in a linen cloth" loading="lazy"><p class="tag"><b>Ines Carvalho</b><span>Sourdough</span></p></li>
+    <li><img src="../photos/img/m61662406-1200.webp" alt="Hands holding two sugared loaves on paper" loading="lazy"><p class="tag"><b>Tomas Lind</b><span>Sweet doughs</span></p></li>
+    <li><img src="../photos/img/m61666549-1200.webp" alt="Hands laying biscuits on a baking tray" loading="lazy"><p class="tag"><b>Maya Okoro</b><span>Biscuits and tarts</span></p></li>
+  </ul>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

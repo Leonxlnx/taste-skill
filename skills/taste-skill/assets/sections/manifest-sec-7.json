@@ -507,5 +507,33 @@
    "hover:caption"
   ],
   "summary": "A wordless wall of eight photographs on the dark ground under a centred h2: three equal columns, seven 16:10 tiles and in the third column one tall tile as high as two rows; a tile's name and date rise in over a dark fade on hover or focus (always shown on touch); on a phone two columns of squares, then the tall tile at 4:5 and one wide tile."
+ },
+ {
+  "id": "sec-team-duotone-photos-tags-inside",
+  "file": "assets/sections/sec-team-duotone-photos-tags-inside.html",
+  "kinds": [
+   "place",
+   "product",
+   "service",
+   "studio"
+  ],
+  "form": "team",
+  "needs": {
+   "people": "3 people: a name and a trade of 1-3 words each",
+   "photos": "3 photographs with clear light and dark (4:5), one per person: their hands at their work, or a portrait where the brief brings one",
+   "line": "one sentence of 12-18 words and one button",
+   "demoPhotos": [
+    "assets/photos/img/m61664694-1200.webp",
+    "assets/photos/img/m61662406-1200.webp",
+    "assets/photos/img/m61666549-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "hover:colour"
+  ],
+  "summary": "Three people in one tint: the h2 at the left with one line and a button at the right, then three tall photographs drawn in one duotone of the brand colour so they read as a set, each with the name and trade on a solid tag inside its lower left; hover or focus lifts the tint to full colour; on a phone the photographs stand one under the other at 5:4."
  }
 ]
