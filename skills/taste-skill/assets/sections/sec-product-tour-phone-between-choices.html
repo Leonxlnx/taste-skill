@@ -14,7 +14,7 @@
    frame, the screen's own radius, no bezel), two choices in columns 9 to 12 (set to the left). Each choice is a title
    and one line; it is a system.js tab (a click, the arrows, Home, End) and the screen changes with it (a 180ms fade).
    The open choice is in full ink, the others muted, and nothing joins a choice to the phone: no lines, no cards. No
-   script: the first screen, every choice readable. On a phone the screen comes first, at 280px, and the four choices
+   script: the first screen, every choice readable. On a phone the screen comes first, at about 316px, and the four choices
    follow in two rows of two. */
 [data-pattern="sec-product-tour-phone-between-choices"] {
   & h2 { max-width: 18ch; margin: 0 auto var(--head-gap); text-align: center; text-wrap: balance; }
@@ -52,11 +52,18 @@
   &:has(#cx-t1[aria-selected="true"]) .nav svg:nth-child(1), &:has(#cx-t2[aria-selected="true"]) .nav svg:nth-child(2), &:has(#cx-t3[aria-selected="true"]) .nav svg:nth-child(3), &:has(#cx-t4[aria-selected="true"]) .nav svg:nth-child(4) { color: var(--ink); }
   & .ui .code b { font-size: 44px; font-weight: 500; letter-spacing: .12em; line-height: 1; }
 }
+@media (min-width: 900px) and (max-width: 1199px) {
+  [data-pattern="sec-product-tour-phone-between-choices"] {
+    & .side.l { grid-column: 1 / span 3; }
+    & .side.r { grid-column: 10 / -1; }
+    & .phone { grid-column: 4 / span 6; width: 340px; }
+  }
+}
 @media (max-width: 899px) {
   [data-pattern="sec-product-tour-phone-between-choices"] {
     & .layout { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-6) var(--s-4); }
     & .phone { margin-bottom: var(--s-3); }
-    & .phone { grid-column: 1 / -1; grid-row: 1; width: 280px; }
+    & .phone { grid-column: 1 / -1; grid-row: 1; width: min(100%, 316px); }
     & .side { display: contents; }
     & [role="tab"] { justify-self: start; text-align: left; align-self: start; }
     & [role="tab"] b { font-size: 22px; }
