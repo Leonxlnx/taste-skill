@@ -364,5 +364,39 @@
    "hover:fill"
   ],
   "summary": "One project at a time, a screen high: a photograph in the kit's near frame (32px of dark ground round it), its name in the display face and a place line at the lower left, round arrows at the middle of the side lines and a counter at the lower right; arrows, arrow keys and a swipe cross-fade to the next project, nothing advances by itself; with no script the first project shows."
+ },
+ {
+  "id": "sec-team-same-backdrop-grid-one-object",
+  "file": "assets/sections/sec-team-same-backdrop-grid-one-object.html",
+  "kinds": [
+   "place",
+   "studio",
+   "product"
+  ],
+  "form": "team",
+  "needs": {
+   "people": "6-8, a name, their part of the work and the object that stands for them",
+   "photos": "one square photograph per person of their chosen object, all shot on the same plain backdrop, and one of the shop's own tool or material (the odd cell); 3 by 3",
+   "heading": "3-5 words",
+   "line": "one sentence of 6-12 words saying what the objects are",
+   "demoPhotos": [
+    "assets/photos/img/m61806738-1200.webp",
+    "assets/photos/img/m58812107-1200.webp",
+    "assets/photos/img/m61819083-1200.webp",
+    "assets/photos/img/m61815918-1200.webp",
+    "assets/photos/img/m61810283-1200.webp",
+    "assets/photos/img/m61808496-1200.webp",
+    "assets/photos/img/m58793564-1200.webp",
+    "assets/photos/img/m61806570-1200.webp",
+    "assets/photos/img/m61777781-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger",
+   "hover:zoom",
+   "hover:link"
+  ],
+  "summary": "The crew as a wall of still lifes on one backdrop: each person is the object they chose (a stem each, for a florist), the last cell the shop's own scissors; the heading, one line and a key of names in the wall's order sit beside the 3 by 3 wall, and pointing at a name lights its picture and fades the rest."
  }
 ]
