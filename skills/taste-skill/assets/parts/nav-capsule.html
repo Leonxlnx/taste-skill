@@ -13,7 +13,7 @@
    52px tall, 16px from the top. Its panel is a card of the same width 8px under it. The hero starts at the top edge. */
 :root:has([data-part="nav-capsule"]) { --nav: 0px; }
 [data-part="nav-capsule"] {
-  position: fixed; top: var(--s-4); left: 50%; z-index: 50; translate: -50% 0; width: min(600px, 100% - 2 * var(--s-4)); color: var(--ink);
+  position: fixed; top: var(--s-4); left: 50%; z-index: 50; height: auto; background: none; translate: -50% 0; width: min(600px, 100% - 2 * var(--s-4)); color: var(--ink);
   & .cap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 52px; padding: 0 var(--s-1); border-radius: 26px; background: var(--bg); }
   & .skip-link { left: var(--s-4); }
   & .menu-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none; padding: 0; border: 1px solid var(--line-strong); border-radius: var(--r-btn); background: transparent; color: inherit; cursor: pointer; }
@@ -55,11 +55,11 @@
 </style>
 </head>
 <body class="brand-product ground-base">
-<header data-part="nav-capsule" class="ground-inverse">
+<header class="nav ground-inverse" data-part="nav-capsule">
   <a class="skip-link" href="#top">Skip to content</a>
   <div class="cap">
     <button class="menu-btn" type="button" data-menu-button aria-expanded="false" aria-controls="cap-panel" aria-label="Menu" data-close-label="Close menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5.5h14"/><path d="M2 12.5h14"/></svg></button>
-    <a class="cap__name" href="#top">Ironside</a>
+    <a class="cap__name nav__logo" href="#top">Ironside</a>
     <a class="cap__bag" href="#bag" aria-label="Bag, 2 items">Bag <span aria-hidden="true">2</span></a>
   </div>
   <div class="cap__panel" id="cap-panel" data-menu-panel>
