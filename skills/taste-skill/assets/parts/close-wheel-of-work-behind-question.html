@@ -45,7 +45,7 @@
 @media (max-width: 639px) {
   /* the phone: no ring. Two photographs above the words and two under them, in two columns; nothing turns */
   [data-part="close-wheel-of-work-behind-question"] {
-    & .stage { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s-3); row-gap: var(--s-7); min-height: 0; place-items: stretch; }
+    & .stage { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s-5); row-gap: var(--s-7);   /* 24px between the two photographs (12 read as cramped) */ min-height: 0; place-items: stretch; }
     & .ring { display: contents; }
     & .ring li { position: static; translate: none; width: auto; display: none; }
     & .ring li:nth-child(10) { display: block; grid-area: 1 / 1; }

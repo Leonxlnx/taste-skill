@@ -128,7 +128,8 @@ const PLAY = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><p
 for (const root of document.querySelectorAll('[data-part="close-text-left-quote-stack-right"]')) {
   const said = root.querySelector('.said'), deck = said.querySelector('.deck'), cards = [...deck.children];
   const pause = said.querySelector('.pause'), PAUSE = pause.innerHTML, dots = [...said.querySelectorAll('[data-go]')];
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // (a still capture never turns the deck either, as motion.js's shot(): the gate read a card mid-fade over the front one)
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches || (/HeadlessChrome/.test(navigator.userAgent) && document.documentElement.dataset.motion !== 'live');
   let front = 0, timer = 0, stopped = still, held = false;
   const show = (i) => {
     front = (i + cards.length) % cards.length;

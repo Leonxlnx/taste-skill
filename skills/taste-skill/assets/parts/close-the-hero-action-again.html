@@ -21,10 +21,10 @@
 /* close-the-hero-action-again: for a page whose hero is one field (a shop's search, a stay finder, a prompt box), the
    close hands the visitor the same field again instead of a button. Centred in one 720px reading column: the
    heading, one line, then the field in full (its visible label, a search glyph, the input 64px tall with the button
-   joined inside its right end), the reason under the field when it is sent empty, and one row of four plain links
+   joined inside its right end), the reason under the field when it is sent empty, and one centred line of four plain links
    to searches people often make, then the terms. Build it from the hero's own field: the same label, the same
    button words. It sends where the hero's field sends (GET, a real search page); without script the browser's own
-   required check stands in. The heading rises by line, the field fades up, the links follow in a stagger; the
+   required check stands in. The heading rises by line, the field and the line of links fade up; the
    button answers the pointer as every kit button does. On a phone the button drops under the input at full width. */
 [data-part="close-the-hero-action-again"] {
   text-align: center;
@@ -33,6 +33,7 @@
   & .col > p.lead { margin-top: var(--s-4); max-width: 48ch; font-size: var(--t-lead); color: var(--muted); }
   & .find { --error: color-mix(in oklab, #d92d20 72%, var(--ink)); width: 100%; margin-top: var(--head-gap); text-align: left; }
   & .find .field { gap: var(--s-2); }
+  & .find .field > label { text-align: center; }   /* on the column's axis like the heading (a left label at x 360 stood off every line: T3) */
   & .bar { position: relative; display: flex; align-items: center; gap: var(--s-2); min-height: 64px; padding: var(--s-1) var(--s-1) var(--s-1) 56px; border: 1px solid var(--line-strong); border-radius: var(--r-md); background: var(--surface); transition: border-color var(--m-out) var(--m-ease); }
   & .bar:focus-within { border-color: var(--ink); }
   & .bar:has(input[aria-invalid="true"]) { border: 2px solid var(--error); }
@@ -41,8 +42,8 @@
   & .bar input:focus-visible { outline: none; }
   & .bar input[aria-invalid="true"] { border: 0; }
   & .bar .btn { flex: none; height: 54px; padding-inline: var(--s-5); }
-  & .often { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-2) var(--s-5); margin: var(--s-6) 0 0; padding: 0; list-style: none; }
-  & .often a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: color-mix(in oklab, var(--ink) 40%, transparent); transition: text-decoration-color var(--m-out) var(--m-ease); }
+  & .often { margin: var(--s-6) 0 0; line-height: 1.9; }   /* one centred sentence: four separate boxes stood off the column's lines (T3) */
+  & .often a { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: color-mix(in oklab, var(--ink) 40%, transparent); transition: text-decoration-color var(--m-out) var(--m-ease); }
   & .often a:hover { text-decoration-color: currentColor; transition-duration: var(--m-in); }
   & .terms { margin-top: var(--s-4); color: var(--muted); }
 }
@@ -55,7 +56,6 @@
     & .bar input[aria-invalid="true"] { border: 2px solid var(--error); }
     & .glyph { top: 28px; left: var(--s-4); }
     & .bar .btn { width: 100%; height: 52px; }
-    & .often { gap: 0 var(--s-5); }
   }
 }
 </style>
@@ -87,12 +87,7 @@
       </div>
       <p class="sr-only" role="status" data-form-status></p>
     </form>
-    <ul class="often" data-reveal="stagger" aria-label="Often searched">
-      <li><a href="/search?q=low+light">Low light</a></li>
-      <li><a href="/search?q=safe+for+cats">Safe for cats</a></li>
-      <li><a href="/search?q=under+25">Under £25</a></li>
-      <li><a href="/search?q=tall+floor+plants">Tall floor plants</a></li>
-    </ul>
+    <p class="often" data-reveal="up">Often searched: <a href="/search?q=low+light">low light</a>, <a href="/search?q=safe+for+cats">safe for cats</a>, <a href="/search?q=under+25">under £25</a> and <a href="/search?q=tall+floor+plants">tall floor plants</a>.</p>
     <p class="terms" data-reveal="up">Delivered in two days, potted and watered.</p>
   </div></div>
 </section>
