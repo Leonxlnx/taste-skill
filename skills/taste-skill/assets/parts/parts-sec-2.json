@@ -195,6 +195,27 @@
     "hover:line"
    ],
    "summary": "For a page whose hero is one field: the close hands the visitor the same field again instead of a button. In one centred reading column the heading, one line, the field in full (visible label, search glyph, a 64px input with the button joined inside its end, the reason under it when sent empty), a row of four links to common searches and the terms. On a phone the button drops under the input."
+  },
+  {
+   "id": "close-stacked-words-logos-beside",
+   "part": "close",
+   "file": "assets/parts/close-stacked-words-logos-beside.html",
+   "kinds": [
+    "software",
+    "tech"
+   ],
+   "needs": {
+    "headline": "two short lines, a sentence about the tools it joins",
+    "marks": "4 one-colour marks of the tools it connects (real partners from the brief)",
+    "line": "one line naming those tools",
+    "action": 1,
+    "terms": "one line"
+   },
+   "motion": [
+    "reveal:up",
+    "hover:press"
+   ],
+   "summary": "For software whose worth is the tools it joins: the heading in two very large centred lines in the muted ink, the round marks of four connected tools at the two ends of each line (one-colour marks on surface discs), then one line naming the tools, the button and its terms. On a phone the marks stand in one row over a plain heading."
   }
  ]
 }
