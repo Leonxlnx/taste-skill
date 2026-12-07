@@ -455,5 +455,29 @@
       "hover:zoom"
     ],
     "summary": "A heading, then four tall photograph cards on three columns each: each the customer's own place, its name in its lettering in white and, over a dark fade, the one result they got and who says so; the second and fourth cards turn over (result at the top, name at the foot) so the row reads in a zigzag. Proof as four places a visitor can picture, in place of a grey logo row."
+  },
+  {
+    "id": "sec-logos-dark-label-tile-beside-logo-panel",
+    "file": "assets/sections/sec-logos-dark-label-tile-beside-logo-panel.html",
+    "kinds": [
+      "software",
+      "tech",
+      "service"
+    ],
+    "form": "logos",
+    "needs": {
+      "count": "how many customers, a real figure",
+      "line": "one sentence on who they are",
+      "logos": "6 customers' marks (lettered names in the demo)",
+      "link": 1,
+      "heading": "up to 4 words"
+    },
+    "motion": [
+      "reveal:count",
+      "reveal:lines",
+      "reveal:stagger",
+      "hover:dim"
+    ],
+    "summary": "The heading on the wrap's line, then a row of two panels the same height: on five columns a dark tile that labels the names (how many customers as one figure, one line on who they are, a link at its foot), on seven a quiet panel of six customer names in their own lettering, three across. The tile is the caption, so nothing floats over the logos."
   }
 ]
