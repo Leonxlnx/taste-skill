@@ -133,5 +133,23 @@
    "state:the sample swaps with the chosen call"
   ],
   "summary": "A heading over a list of API calls at the left (tabs, arrow keys); one code window at the right shows the chosen call and its answer, with a copy button."
+ },
+ {
+  "id": "sec-integrations-developer-panel",
+  "file": "assets/sections/sec-integrations-developer-panel.html",
+  "kinds": [
+   "software",
+   "tech"
+  ],
+  "form": "integrations",
+  "needs": {
+   "code": "one short sample",
+   "words": "a question-and-answer heading, a link"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up"
+  ],
+  "summary": "A deep band: a centred question-and-answer heading, one line and a link, and a wide code card rising from the band's lower edge, cut by it."
  }
 ]

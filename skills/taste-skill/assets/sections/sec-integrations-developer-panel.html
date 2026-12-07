@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-integrations-developer-panel</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-integrations-developer-panel: the developer band. The section itself is the deep ground: a centred question and
+   its answer as the heading, one line and a link; a wide code card stands on the section's lower edge and is cut by
+   it, so the sample reads as the start of something longer. The card rises 40px into place as the band arrives.
+   One accent: the verb. */
+[data-pattern="sec-integrations-developer-panel"] { overflow: clip;
+  & .panel { display: grid; justify-items: center; text-align: center; }
+  & h2 { max-width: 16ch; }
+  & h2 span { display: block; color: var(--muted); }
+  & .panel > p { margin-top: var(--s-5); color: var(--muted); font-size: var(--t-lead); max-width: 40ch; }
+  & .panel > .link { margin-top: var(--s-5); }
+  & .code { width: min(100%, 960px); margin-top: var(--s-8); margin-bottom: calc(var(--padb) * -1); padding: var(--s-6) var(--s-7) var(--s-8); border-radius: var(--r-lg) var(--r-lg) 0 0; background: var(--surface); text-align: left; box-shadow: inset 0 1px 0 var(--line-strong), inset 1px 0 0 var(--line), inset -1px 0 0 var(--line); }
+  & .code pre { margin: 0; font-family: var(--font-mono); font-size: var(--t-small); line-height: 1.7; color: color-mix(in oklab, var(--ink) 80%, var(--surface)); white-space: pre-wrap; overflow-wrap: anywhere; }
+  & .code pre :is(i, b) { font-style: normal; font-weight: 400; }
+  & .code pre i { color: var(--accent); font-weight: 600; }
+  & .code pre b { color: var(--ink); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.m-live [data-pattern="sec-integrations-developer-panel"] .panel.m-rv .code { transition: translate 900ms var(--m-out-ease) 200ms; }
+  html.m-live [data-pattern="sec-integrations-developer-panel"] .panel.m-rv:not(.is-in) .code { translate: 0 40px; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-integrations-developer-panel"] .code { margin-top: var(--s-7); padding: var(--s-5) var(--s-4) var(--s-7); }
+  [data-pattern="sec-integrations-developer-panel"] .code pre { font-size: var(--t-label); }
+  [data-pattern="sec-integrations-developer-panel"] h2 { font-size: 26px; }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="developers" data-pattern="sec-integrations-developer-panel" data-align="centre" class="brand-sw ground-inverse">
+  <div class="wrap">
+    <div class="panel" data-reveal="up">
+      <h2><span>Need the ledger itself?</span> There is an API for that.</h2>
+      <p>Every journal, balance and lock in the product is one documented call. Test keys in a minute, no sales call.</p>
+      <a class="link" href="#developers">Read the API reference</a>
+      <div class="code" aria-label="A sample call">
+<pre><i>GET</i> /v1/periods/2026-11
+
+{
+  <b>"status"</b>: "closed",
+  <b>"closed_at"</b>: "2026-12-03",
+  <b>"days_to_close"</b>: 3,
+  <b>"journals"</b>: 1284,
+  <b>"reconciled"</b>: "100%"</pre>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
