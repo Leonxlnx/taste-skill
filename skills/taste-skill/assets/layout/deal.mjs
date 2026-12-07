@@ -26,6 +26,8 @@
          [--action booking|order|trial|visit|contact|link]     contact: the page's action is an enquiry form (a hero that
                                                needs form holds it); add --booking stay|table|class for a dated place reservation:
                                                the booking bar's place is dealt too (--book-place <id> prints that one)
+         [--last-section form]                 the page ends on its own form (or a dealt close-form): no hero that
+                                               holds a form beside it (one form a page)
          [--hero <id>]                         print that one instead of dealing it
          [--history .taste-skill/layout-history.json] [--json]
          [--stats 1000]                        the shares over that many pages: each in a new folder (no history,
@@ -62,7 +64,9 @@ if (!gaming && has.delete('setting')) has.add('photo');   // only a game has a s
 const weightKey = gaming ? 'gaming' : type;    // the types weights to read
 // an enquiry page's form is material too: a hero that needs form (the quote form beside the words) holds the page's one
 // action, so it is dealt only when that action is an enquiry
-if (opt('action') === 'contact') has.add('form');
+// (a page that ends on its own form, --last-section form or a dealt close-form, holds its one form there: no form hero
+// beside it, r13 Kessler)
+if (opt('action') === 'contact' && opt('last-section') !== 'form') has.add('form');
 // what the copy notes hold (start.mjs --carry): a priced list, true figures, a few exact words, several photographs, real
 // steps. A hero that carries one of them (heroes.json carry) is dealt only when the notes hold it; without --carry none is
 const carry = new Set(typeof opt('carry') === 'string' ? String(opt('carry')).split(',').map(s => s.trim()).filter(Boolean) : []);

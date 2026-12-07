@@ -10,6 +10,8 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { runCheck } from './run-check.mjs';
+// the machine's recent deals (assets/layout/recent.mjs, on by default) stay out of this test's draws unless it names a file
+process.env.TASTE_SKILL_RECENT ||= 'off';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SKILL = path.join(ROOT, 'skills', 'taste-skill');
@@ -473,6 +475,92 @@ if (want('gradient-top')) {
   }
   assert.ok(seen > 0, 'no hero show gradient in 24 deals');
   ok('a show gradient behind a headline across takes the top zone (53%), in the tool and in the plan');
+}
+
+// r13 Seamline (fix-23 item E): the contrast check read the close heading while it sat under the fixed nav (the nav's
+// white under white words, 1.0:1). Text under a bar that stays on screen (a fixed nav, a riding bar) is read where it
+// is clear of it; words all under the bar wait for a stop where they are clear. A white heading whose top runs under
+// the white fixed nav (dark picture behind it; 1.0:1 before) is not told; a white heading on a white picture in the open still FAILs
+if (want('contrast-bar') && browser) {
+  const svg = (fill) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900"><rect width="1600" height="900" fill="${fill}"/><circle cx="400" cy="300" r="120" fill="${fill === '#ffffff' ? '#fafafa' : '#262626'}"/></svg>`);
+  const html = `<!doctype html><html lang="en" data-type="software"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Barline: rota software for clinics</title>
+<link rel="stylesheet" href="assets/system.css"><style>:root{--font-display:system-ui,sans-serif;--font-text:system-ui,sans-serif}
+header.nav{position:fixed;inset:0 0 auto 0;height:72px;background:#ffffff;color:#111111;z-index:20;display:flex;align-items:center;padding-inline:80px}
+.pic{position:relative;min-height:900px;color:#ffffff}.pic > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.pic .wrap{position:relative;z-index:1}main,#under,#under .wrap{margin-top:0!important;padding-top:0!important}#under h2{margin:0;padding-top:52px;font-size:40px;line-height:48px}#open{margin-top:400px}#open h2{padding-top:300px;font-size:40px}</style></head>
+<body><header class="nav"><a href="#under">Barline</a></header><main>
+<section class="pic" id="under"><img src="${svg('#161616')}" alt="A dark ward corridor at night"><div class="wrap"><h2>Rotas that fill themselves</h2></div></section>
+<section class="pic" id="open"><img src="${svg('#ffffff')}" alt="A white wall"><div class="wrap"><h2>Lost in the white</h2></div></section>
+</main></body></html>`;
+  const f = await consistency('contrast-bar', html);
+  const c = f.filter((x) => x.check === 'contrast');
+  assert.ok(!c.some((x) => /Rotas that fill/.test(x.text || '')), 'the heading under the fixed nav was read against the nav: ' + JSON.stringify(c));
+  assert.ok(c.some((x) => /Lost in the white/.test(x.text || '') && x.sev === 'FAIL'), 'a white heading on a white picture in the open is no longer told: ' + JSON.stringify(c));
+  ok('contrast reads text where no fixed bar covers it: a heading under the fixed nav is not read against the nav; white on a white picture in the open still FAILs');
+}
+
+// r13 Halde (fix-23 item G): a shop whose brief gives no prices marked seven assumed prices and got seven WARNs. A price
+// the brief does not give is the client's to fill (data-price="to-fill", the currency and an en dash): the gate lists
+// them in one WARN for the report and reads no invented, assumed or withheld price into them
+if (want('price-to-fill') && browser) {
+  const items = ['Dinner plate', 'Side plate', 'Pasta bowl', 'Cereal bowl', 'Cup', 'Mug', 'Serving dish'];
+  const html = `<!doctype html><html lang="en" data-type="product"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Halde: stoneware from Lisbon</title>
+<link rel="stylesheet" href="assets/system.css"><style>:root{--font-display:system-ui,sans-serif;--font-text:system-ui,sans-serif}.goods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;list-style:none;padding:0}</style></head>
+<body><main><section class="section" id="collection"><div class="wrap"><h2>Plates, bowls and cups in four glazes</h2>
+<ul class="goods">${items.map((n) => `<li><h3>${n}</h3><p class="price"><span data-price="to-fill">€ –</span></p><a class="btn btn--primary" href="#order">Order the ${n.toLowerCase()}</a></li>`).join('')}</ul></div></section>
+<section class="section" id="order"><div class="wrap"><h2>Order by the piece</h2><p>Tell us the pieces and the glaze; we reply with the total and the shipping.</p></div></section></main></body></html>`;
+  const f = await consistency('price-to-fill', html);
+  const fill = f.filter((x) => x.check === 'price-to-fill');
+  assert.equal(fill.length, 1, 'the to-fill prices are not told once: ' + JSON.stringify(fill));
+  assert.match(fill[0].msg, /^7 prices are the client's to fill/, fill[0].msg);
+  assert.ok(!f.some((x) => ['assumed', 'copy-withheld', 'placeholder'].includes(x.check)), 'a to-fill price was read as assumed, withheld or a placeholder: ' + JSON.stringify(f.filter((x) => ['assumed', 'copy-withheld', 'placeholder'].includes(x.check))));
+  const file = path.join(TMP, 'price-to-fill.html');
+  const cl = node([path.join(SKILL, 'scripts/copy-lint.mjs'), file, '--json']);
+  const lint = (() => { try { return JSON.parse(cl.stdout.slice(cl.stdout.indexOf('{'))); } catch { return null; } })();
+  const hits = JSON.stringify(lint || cl.stdout);
+  assert.ok(!/assumed-terms|copy-withheld|copy-em-dash/.test(hits), 'copy-lint reads the to-fill prices as invented, withheld or dashes: ' + hits.slice(0, 400));
+  ok('seven prices the client fills (data-price="to-fill") are one price-to-fill WARN for the report, no assumed, withheld or placeholder finding, nothing in copy-lint');
+}
+
+// r13 Halde (fix-23, notes 9 and 14): perf FAILed twelve clones of one lazy poster that a scene cut into cells, and
+// photos.md told builders to drop lazy loading where perf FAILs it. One rule: every picture below the fold is lazy; a
+// kit scene's own stage pictures and a second copy of one file are not counted
+if (want('perf-copies') && browser) {
+  const photos = fs.readdirSync(path.join(SKILL, 'assets/photos/img')).filter((f) => /\.webp$/.test(f)).slice(0, 6);
+  const img = (f, extra = '') => `<img src="assets/photos/img/${f}" width="400" height="300" alt="A stand-in photograph"${extra}>`;
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Perf copies</title></head>
+<body><main><section style="height:1400px"><h1>Copies of one file</h1></section>
+<section>${img(photos[0], ' loading="lazy"')}${Array.from({ length: 12 }, () => img(photos[0])).join('')}</section>
+<section data-big-scene="scatter-and-lock">${img(photos[1])}</section>
+<section>${img(photos[2])}${img(photos[3])}</section></main></body></html>`;
+  fs.writeFileSync(path.join(TMP, 'perf-copies.html'), html);
+  const out = path.join(TMP, 'perf-copies.json');
+  const r = node([path.join(SKILL, 'scripts/perf.mjs'), path.join(TMP, 'perf-copies.html'), '--w', '1440', '--runs', '1', '--json', out, '--profile', profile]);
+  assert.ok(fs.existsSync(out), 'perf.mjs wrote no result: ' + (r.stderr || r.stdout).slice(-400));
+  const res = JSON.parse(fs.readFileSync(out, 'utf8'));
+  const rows = JSON.stringify(res);
+  const m = rows.match(/below-fold images not lazy","value":(\d+)/) || rows.match(/"below-fold images not lazy"[^}]*?"value":\s*(\d+)/);
+  assert.ok(m, 'no below-fold row in ' + rows.slice(0, 600));
+  assert.equal(Number(m[1]), 2, 'twelve copies of a lazy poster or a scene stage picture were counted: ' + m[0]);
+  ok('perf counts two plain below-fold pictures as not lazy, never the twelve copies of a lazy poster or a kit scene\'s stage picture');
+}
+
+// r13 Osteria Lume (fix-23 note 16): the kit's booking bar that rides under the nav (main > .book-ride, the dealt book
+// place "ride") FAILed one-section and container-edges as a block of main that is no section; it is a bar, like the
+// action bar. Any other div in main still FAILs
+if (want('book-ride') && browser) {
+  const page = (ride) => `<!doctype html><html lang="en" data-type="place"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Osteria Lume: dinner in Trastevere</title>
+<link rel="stylesheet" href="assets/system.css"><link rel="stylesheet" href="assets/layout/layout.css"><style>:root{--font-display:system-ui,sans-serif;--font-text:system-ui,sans-serif}</style></head>
+<body><main><section class="hero" id="top"><div class="wrap"><div class="hero-text"><h1>Dinner in Trastevere, six nights a week</h1><p class="t-lead">Twelve tables, a wood oven and the menu of the day.</p></div></div></section>
+${ride}
+<section class="section" id="menu"><div class="wrap"><h2>The menu of the day</h2><p>Three courses from the market, written each morning.</p></div></section></main></body></html>`;
+  const bar = `<div class="book-ride"><form class="hero-book" action="#book"><label class="field">Day <input type="date" name="day"></label><label class="field">Guests <select name="guests"><option>2</option><option>4</option></select></label><button class="btn btn--primary" type="submit">Book a table</button></form><a class="hero-book-link btn btn--primary" href="#book">Book a table</a></div>`;
+  const told = (f) => f.filter((x) => ['one-section', 'container-edges'].includes(x.check) && /book-ride|div/.test((x.sel || '') + ' ' + (x.msg || '')));
+  const ok1 = told(await consistency('book-ride', page(bar)));
+  assert.deepEqual(ok1.map((x) => x.check + ' ' + x.msg), [], 'the kit\'s ride bar was read as a block of main: ' + JSON.stringify(ok1));
+  const bad = told(await consistency('book-ride-div', page('<div class="promo"><p>Open on Sundays in December.</p></div>')));
+  assert.ok(bad.some((x) => x.check === 'one-section'), 'another div in main no longer FAILs one-section: ' + JSON.stringify(bad));
+  ok('the kit\'s ride bar (main > .book-ride with its form) is a bar, not a block of main; another div in main still FAILs one-section');
 }
 
 if (browser) {

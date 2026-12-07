@@ -34,7 +34,12 @@
   & details[open] > summary::after { rotate: 45deg; }
   & summary:hover { color: var(--ink); }
   & details p { padding: 0 var(--s-8) var(--s-5) 0; color: var(--ink); max-width: 60ch; }
-  & details::details-content { transition: content-visibility var(--m-state) allow-discrete, height var(--m-state) var(--m-ease); }
+  & details::details-content { transition: content-visibility var(--m-state) allow-discrete, block-size var(--m-state) var(--m-ease); }
+}
+/* the answer folds open on block-size, the native disclosure's own box (never height on the rows) */
+@media (prefers-reduced-motion: no-preference) {
+  [data-pattern="sec-faq-grouped-with-side-index"] details::details-content { interpolate-size: allow-keywords; block-size: 0; overflow: clip; }
+  [data-pattern="sec-faq-grouped-with-side-index"] details[open]::details-content { block-size: auto; }
 }
 @media (max-width: 1023px) {
   [data-pattern="sec-faq-grouped-with-side-index"] {

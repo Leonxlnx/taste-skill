@@ -9,19 +9,20 @@
 <link rel="stylesheet" href="../motion/motion.css">
 <link rel="stylesheet" href="../sections/sections.css">
 <style data-part>
-/* footer-capsule: a band 96px above and below one box. The box is 920px at most, 1px outline in the strong line,
+/* footer-capsule: a band 96px above and below one box. The box runs the .wrap's width (its edges on the page's lines), 1px outline in the strong line,
    radius 40px, two rows parted by 24px of air (no rule between them). */
 [data-part="footer-capsule"] {
   padding-block: 96px; background: var(--bg); color: var(--ink);
-  & .cp { max-width: 920px; margin-inline: auto; padding: 28px 40px 20px; border: 1px solid var(--line-strong); border-radius: 40px; display: grid; gap: var(--s-4); }
+  & .cp { padding: 28px 40px 20px; border: 1px solid var(--line-strong); border-radius: 40px; display: grid; gap: var(--s-4); }
   & .cp__top { display: flex; align-items: center; gap: var(--s-6); }
   & .cp__name { display: inline-flex; align-items: center; min-height: 44px; font: var(--display-weight) 26px/1 var(--font-display); font-stretch: 72%; text-transform: uppercase; letter-spacing: .01em; margin-right: auto; }
   & .cp__social { display: flex; gap: var(--s-5); font-size: 15px; font-weight: 500; }
   & .cp a:not(.cp__pill) { display: inline-flex; align-items: center; min-height: 44px; }
   & .cp a:not(.cp__pill, .cp__name):is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .25em; }
-  & .cp__pill { display: inline-flex; align-items: center; gap: var(--s-3); height: 44px; padding: 0 20px; border: 1px solid var(--ink); border-radius: 999px; font-size: 15px; font-weight: 600; white-space: nowrap; transition: background var(--m-state) var(--m-ease), color var(--m-state) var(--m-ease); }
+  /* the action is a text link with its arrow, not a third button look beside the page's two (r13 Querfeld) */
+  & .cp__pill { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; font-size: 15px; font-weight: 500; white-space: nowrap; text-decoration: underline; text-underline-offset: .25em; text-decoration-color: var(--line-strong); transition: text-decoration-color var(--m-state) var(--m-ease); }
   & .cp__pill .arw { width: 16px; height: 16px; transition: transform var(--m-state) var(--m-ease); }
-  & .cp__pill:is(:hover, :focus-visible) { background: var(--ink); color: var(--bg); }
+  & .cp__pill:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
   & .cp__pill:is(:hover, :focus-visible) .arw { transform: translateX(3px); }
   & .cp__low { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s-6); font-size: var(--t-small); color: var(--muted); }
   & .cp__low p { margin-left: auto; }
@@ -33,7 +34,7 @@
     & .cp__top { flex-wrap: wrap; gap: var(--s-2) var(--s-5); }
     & .cp__name { flex-basis: 100%; }
     & .cp__social { flex-basis: 100%; }
-    & .cp__pill { margin-top: var(--s-3); width: 100%; justify-content: space-between; height: 52px; }
+    & .cp__pill { margin-top: var(--s-3); }
     & .cp__low { gap: 0 var(--s-5); }
     & .cp__low p { flex-basis: 100%; margin: var(--s-2) 0 0; }
   }

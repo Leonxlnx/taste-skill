@@ -88,6 +88,10 @@ import { fileURLToPath } from 'node:url';
 import { startChrome, findBrowser, CPU_GL } from './lib/browser.mjs';
 import { createStaticServer, listenLocal } from './lib/serve.mjs';
 import { writeFile, ensureDir } from './lib/files.mjs';
+// the machine's recent deals (recent.mjs), read when the kit has it: a copy of this file alone (the gate reads its moment
+// lists) deals as before
+let recentIds = () => [];
+try { ({ recentIds } = await import('../assets/layout/recent.mjs')); } catch { /* no recent deals */ }
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIR = path.join(ROOT, 'assets', 'moments');
@@ -543,7 +547,10 @@ function pageArg(a, cmd) {
 // the scene deal, shared by `scene` and `pick --scene deal`; it appends the scene to the history
 const wantsMotion = a => a.motion === 'ask' || ['lively','loud'].includes(a.temper);
 function sceneFor(a, page, tone, hist, accepts) {
-  const out = dealScene(readScenes(), { page, tone, temper:a.temper || 'quiet', accepts, seed: seedArg(a), history: (hist.scenes || []).map(s => s.id), exclude: list(a.exclude) || [], has: hasFor(page, a.has),
+  const out = dealScene(readScenes(), { page, tone, temper:a.temper || 'quiet', accepts, seed: seedArg(a),
+    // the big moments other builds on this machine were dealt lately (recent.mjs) first, then this folder's: a scene of a
+    // build planned a minute before in another folder waits behind the fresh ones (r13: one scene on two of four pages)
+    history: [...recentIds('bigs'), ...(hist.scenes || []).map(s => s.id)], exclude: list(a.exclude) || [], has: hasFor(page, a.has),
     carry: carryFor(page, a.carry), keepClose: !!a['keep-close'] || a.action === 'booking' || a.action === 'order', keepHero: !!a['keep-hero'] || a.action === 'booking',
     room: BUDGET - (list(a.effects) || []).length - (+a.contexts || 0) });
   out.notes.forEach(n => console.error(n));
