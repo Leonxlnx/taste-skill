@@ -398,5 +398,34 @@
    "hover:link"
   ],
   "summary": "The crew as a wall of still lifes on one backdrop: each person is the object they chose (a stem each, for a florist), the last cell the shop's own scissors; the heading, one line and a key of names in the wall's order sit beside the 3 by 3 wall, and pointing at a name lights its picture and fades the rest."
+ },
+ {
+  "id": "sec-about-sticky-photo-with-name-meaning",
+  "file": "assets/sections/sec-about-sticky-photo-with-name-meaning.html",
+  "kinds": [
+   "place",
+   "product",
+   "service"
+  ],
+  "form": "about",
+  "needs": {
+   "name": "a business name that is a real word, with its language and a true one-line meaning (10-16 words)",
+   "photos": "1 tall photograph of the place (5:6) and 1 wide detail for a capsule crop (16:5)",
+   "heading": "3-5 words",
+   "statement": "one sentence of 12-18 words with the place name in italic",
+   "line": "one sentence of 8-14 words and one link",
+   "demoPhotos": [
+    "assets/photos/img/m197751618-1800.webp",
+    "assets/photos/img/m62188362-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:scale",
+   "scroll:sticky",
+   "hover:line"
+  ],
+  "summary": "The about told through the name: a tall photograph holds beside the story and carries the name as a dictionary entry at its lower left (the word large, its language, one line of meaning); the heading sits at the top of the left columns and the statement with the place in italic, one line with a link and a capsule-shaped photograph stand on the photograph's bottom line."
  }
 ]
