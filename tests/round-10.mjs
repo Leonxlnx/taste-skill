@@ -281,9 +281,12 @@ if (want('weights')) {
   assert.equal(heavy('.plan__price { font: var(--display-weight, 500) 44px/1 var(--font-display); }'), 0);
   const styles = (f) => { const t = fs.readFileSync(f, 'utf8'); return f.endsWith('.css') ? t : [...t.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n'); };
   const files = [path.join(SKILL, 'assets/ui/cards.css'), ...['sections', 'own'].flatMap((d) => fs.readdirSync(path.join(SKILL, 'assets', d)).filter((f) => f.endsWith('.html')).map((f) => path.join(SKILL, 'assets', d, f)))];
-  // a product window's own UI (.ui, a panel's title, a file chip, an app's side bar) and stand-in wordmarks (.n1 to .n3)
-  // keep the weights of the product and the logo they draw
-  const page = (css) => css.replace(/[^{}]*(?:\.ui\b|\.panel h4|\.file\b|\.n\d\b|\.app__side)[^{}]*\{[^}]*\}/g, '');
+  // a product window's own UI (.ui, a panel's title, a file chip, an app's side bar) and stand-in wordmarks keep the
+  // weights of the product and the logo they draw. A stand-in wordmark is a numbered class, as kit-sections.mjs reads
+  // it (WORDMARK): the marquee's .n1 to .n3, a logo wall's .w2, a client's masthead .m5 (each one firm's name as its logo)
+  const page = (css) => css.replace(/[^{}]*(?:\.ui\b|\.panel h4|\.file\b|\.[nwm]\d\b|\.app__side)[^{}]*\{[^}]*\}/g, '');
+  assert.equal(heavy(page('& .w2 { font-weight: 800; } & .m1 { font-weight: 600; }')), 0, 'a numbered stand-in wordmark keeps its weight');
+  assert.equal(heavy(page('& .who b { font-weight: 600; }')), 1, 'a name on a quote card does not');
   const bad = files.filter((f) => heavy(page(styles(f)))).map((f) => path.relative(SKILL, f));
   assert.deepEqual(bad, [], 'kit CSS with text at 600 or more');
   ok('the kit\'s cards, sections and own sections set text at 400 or 500 (a scan that finds a 600)');
