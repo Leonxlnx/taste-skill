@@ -201,7 +201,7 @@ node <skill>/scripts/photos.mjs credits --out . --write     # the footer line an
   width. `--big id` adds the largest file to a full-bleed band only when it is within the 250 KB cap; `--lqip` puts the
   picture's 24px colours behind it.
 - A photograph in a menu, a tab panel or a sideways row keeps `loading="lazy"` like every picture below the fold (it loads as its panel opens or the row comes near; `width` and `height` hold its place). Only a kit scene's own stage pictures load eagerly (the scene's script needs them), and perf counts a copy of one file once. Set `object-position` to keep the subject in the phone crop.
-- **Show the complete photograph.** A dealt hero fade may include its picture, and one dealt section fade may include its whole composition. Keep individual photos free of masks, zoom, blur and travel. Shoot 1440,
+- **Show the complete photograph.** Keep individual photos free of blur and of masks or zooms of your own: the kit's dealt entrance and picture reveal (a clip, a settle from 1.06 to 1.08, a 40px rise; `motion.md`) and a dealt scroll move or scene that holds it are the only moves a photograph takes. Shoot 1440,
   1024, 768 and 390 and look for any empty frame (a grey, blank or half-loaded frame counts): an empty ground is a fault.
 - Keep decorative halftone, dither, duotone, grain, glitch and canvas effects on non-photo grounds. Use a corrective grade only to bring a mismatched photo set to a common light and warmth.
 - Keep the linked picture still and change its border or title underline (`motion.md`). Apply the corners from the PLAN.
