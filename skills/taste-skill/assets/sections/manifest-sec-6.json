@@ -269,5 +269,23 @@
    "reveal:up"
   ],
   "summary": "A centred heading over two halves parted by one vertical rule: three large measured figures at the left, four seals with standard and date at the right."
+ },
+ {
+  "id": "sec-security-pillars-with-quote",
+  "file": "assets/sections/sec-security-pillars-with-quote.html",
+  "kinds": [
+   "software",
+   "tech"
+  ],
+  "form": "security",
+  "needs": {
+   "pillars": "3, each with a name, one figure, one paragraph and a customer's sentence with name and role",
+   "words": "a heading"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger"
+  ],
+  "summary": "A heading, then three rows on the page grid: the pillar with its one figure, a paragraph, and a customer's sentence with name and role on a quiet card."
  }
 ]
