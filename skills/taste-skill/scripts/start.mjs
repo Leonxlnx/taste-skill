@@ -1124,7 +1124,7 @@ if (cmd === 'deal') {
     palette.accent = color.hex(opt('accent'));
   }
   const variant = keep ? keep.heroVariant || null : dealtHero.variant;
-  const peek = keep ? !!keep.heroPeek : dealtHero.peek;
+  let peek = keep ? !!keep.heroPeek : dealtHero.peek;
   const ownFormClose = opt('last-section') === 'form';
   // a section plan maps its last row to the close (its subject, its recipe): the big moment is then never a closing
   // scene, which would take that close's place (every page is dealt a scene now, so this met every mapped page)
@@ -1374,6 +1374,10 @@ if (cmd === 'deal') {
   const windowHero = !!hero.window && assets.has('ui') && !/\b(?:phone|mobile|ios|android|iphone)\b/i.test(briefWords);
   if (split && windowHero && headline === 'split') headline = 'across';
   if (keep?.headline) headline = keep.headline;
+  // the window across below the headline is the 880 x 480 one only as a peek: under a two-line headline, its lead and
+  // buttons, a window that ends at the fold stands about 390px tall at 1440x900 (r13 Driftwatch: 387px), so it runs past
+  // the first screen (hero--peek: 560 to 760px tall, 420px or more in the first screen)
+  if (!keep && split && windowHero && headline === 'across') peek = true;
   // a show gradient behind a hero whose headline runs across above the window: the words take the field's top, not its
   // left (r8: the left text zone fought the headline across and the window's 420 px)
   if (gradient?.tier === 'show' && gradient.slot === 'hero' && headline === 'across') gradient.zone = 'top';

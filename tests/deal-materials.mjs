@@ -534,3 +534,19 @@ for (const page of ['software', 'tech', 'gaming', 'product', 'service', 'place']
   }
   console.log('ok - one booking place a page: 20 table bookings never took a nav with its own booking form (' + [...new Set(navs.booking)].join(', ') + ')');
 }
+// the split hero's product window across below the headline is dealt as a peek (fix-23 note 22, r13 Driftwatch: under
+// the headline, its lead and buttons it stood 387px tall at 1440x900, short of the 880 x 480 the plan asks for)
+{
+  const project = fs.mkdtempSync(path.join(dir, 'split-peek-'));
+  let across = 0;
+  for (let i = 0; i < 16; i++) {
+    const out = execFileSync(process.execPath, [path.join(root, 'scripts/start.mjs'), 'plan', '--page', 'software', '--has', 'ui', '--hero', 'split', '--sections', '6', '--seed', 'split-peek-' + i, '--redeal', '--no-record'], { cwd: project, encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, TASTE_SKILL_RECENT: 'off' } });
+    const p = JSON.parse(fs.readFileSync(path.join(project, '.taste-skill/plan.json'), 'utf8'));
+    if (p.headline !== 'across') continue;
+    across++;
+    assert.equal(p.heroPeek, true, 'seed ' + i + ': a split hero with its window across below the headline was dealt without the peek');
+    assert.match(out, /class hero--peek/, 'seed ' + i + ': the PLAN does not print the peek');
+  }
+  assert(across >= 4, 'too few split deals with the headline across: ' + across);
+  console.log('ok - a split hero whose window runs across below the headline is dealt as a peek (' + across + ' of 16), so the window can stand 480px tall');
+}
