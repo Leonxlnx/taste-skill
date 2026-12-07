@@ -1,0 +1,47 @@
+{
+ "note": "Credits for the kit photographs the sec-9 sections show that credits.json lacks; folded into credits.json with the manifests.",
+ "photos": [
+  {
+   "file": "../photos/img/m62217851-1800.webp",
+   "by": "Alexandr Podvalny",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m62217851-1200.webp",
+   "by": "Alexandr Podvalny",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m71418747-1800.webp",
+   "by": "Tommy Rau",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61638395-1800.webp",
+   "by": "Raphael Schaller",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m62229696-1800.webp",
+   "by": "Dawid Zawiła",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61491388-1200.webp",
+   "by": "Iva Balk",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "../photos/img/m61491388-1800.webp",
+   "by": "Iva Balk",
+   "licence": "CC0 1.0",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}

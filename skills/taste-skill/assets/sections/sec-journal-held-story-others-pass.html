@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" data-action="ink" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-journal-held-story-others-pass</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-journal-held-story-others-pass: the journal ranks its notes. The chosen story holds in the left half (columns
+   1-6, sticky under the bar) under the section's heading: a 3:2 photograph, the date, its title in the display face, one line and a link. Four
+   smaller notes pass it in columns 8-12 (the first level with the heading), each a 3:2 photograph, the date, a title and one line, 96px apart, with one
+   wide button to the whole journal at the foot of the column. Heading and held story fit in about 780px, so it never runs
+   under the screen's foot while it holds. On a phone the held story leads at full width and the four follow as rows:
+   a 4:3 photograph on the first five of the twelve columns, the title and date beside it. Each title's link covers its whole note. */
+[data-pattern="sec-journal-held-story-others-pass"] {
+  & .held-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  & .held { grid-column: 1 / span 6; position: sticky; top: calc(var(--nav) + var(--s-6)); }
+  & .story { display: grid; gap: var(--s-4); }
+  & .passing { grid-column: 8 / span 5; display: grid; gap: var(--s-9); }
+  & .pic { margin: 0; aspect-ratio: 3 / 2; overflow: clip; border-radius: var(--r-sm); background: var(--surface); }
+  & .pic img { width: 100%; height: 100%; object-fit: cover; }
+  & .held h2 { margin-bottom: var(--head-gap); }
+  & .held .pic { margin-bottom: var(--s-3); }
+  & article { position: relative; }
+  & article h3 a::after { content: ""; position: absolute; inset: 0; }
+  & time { color: var(--muted); font-size: var(--t-label); font-weight: 500; }
+  & .held h3 { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(28px, 2.4vw + 6px, 40px); line-height: 1.12; max-width: 18ch; }
+  & .held p { color: var(--muted); font-size: var(--t-lead); max-width: 38ch; }
+  & .held .link { margin-top: var(--s-2); justify-self: start; position: relative; z-index: 1; }
+  & .passing article { display: grid; gap: var(--s-3); }
+  & .passing .pic { margin-bottom: var(--s-2); }
+  & .passing h3 { font-family: var(--font-text); font-size: var(--t-h3); font-weight: 500; line-height: 1.3; letter-spacing: 0; }
+  & .passing p { color: var(--muted); max-width: 40ch; }
+  & :is(.held, .passing article) h3 a { color: inherit; text-decoration: none; }
+  & :is(.held, .passing article) h3 a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  & .passing .btn { width: 100%; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-journal-held-story-others-pass"] .held { grid-column: 1 / span 7; }
+  [data-pattern="sec-journal-held-story-others-pass"] .passing { grid-column: 9 / span 4; gap: var(--s-8); }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-journal-held-story-others-pass"] {
+    & .held-grid { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-8); }
+    & :is(.held, .passing) { grid-column: 1; position: static; }
+    & .held p { font-size: var(--t-body); }
+    & .passing { gap: var(--s-6); }
+    & .passing article { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-1); align-items: start; align-content: start; }
+    & .passing .pic { grid-column: 1 / span 5; grid-row: 1 / span 3; aspect-ratio: 4 / 3; margin: 0; }
+    & .passing :is(time, h3) { grid-column: 6 / -1; }
+    & .passing h3 { font-size: var(--t-body); }
+    & .passing article p { display: none; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-journal-held-story-others-pass" class="brand-place ground-base">
+<div class="wrap">
+  <div class="held-grid">
+    <div class="held">
+      <h2 data-reveal="lines">Notes from the valley</h2>
+      <article class="story">
+      <figure class="pic m-zoom" data-reveal="clip"><img src="../photos/img/m62217851-1800.webp" srcset="../photos/img/m62217851-1200.webp 1200w, ../photos/img/m62217851-1800.webp 1800w" sizes="(max-width: 639px) 100vw, 48vw" alt="The village among snowy firs at dusk, lights on in the windows" loading="lazy"></figure>
+      <time datetime="2026-12-02" data-reveal="up">2 December</time>
+      <h3 data-reveal="up"><a href="#pass-closes">The week the pass closes</a></h3>
+      <p data-reveal="up">The road shuts, the buses stop, and the valley is ours until spring. How we spend it.</p>
+      <a class="link" href="#pass-closes" data-reveal="up">Read the note</a>
+      </article>
+    </div>
+    <div class="passing" data-reveal="stagger">
+      <article>
+        <figure class="pic m-zoom"><img src="../photos/img/m71418747-1200.webp" srcset="../photos/img/m71418747-1200.webp 1200w, ../photos/img/m71418747-1800.webp 1800w" sizes="(max-width: 639px) 40vw, 36vw" alt="Golden larches on a mountainside under a blue sky" loading="lazy"></figure>
+        <time datetime="2026-10-28">28 October</time>
+        <h3><a href="#larches">Why the larches turn last</a></h3>
+        <p>They are the only conifer here that drops its needles.</p>
+      </article>
+      <article>
+        <figure class="pic m-zoom"><img src="../photos/img/m61638395-1200.webp" srcset="../photos/img/m61638395-1200.webp 1200w, ../photos/img/m61638395-1800.webp 1800w" sizes="(max-width: 639px) 40vw, 36vw" alt="The dining room with tall windows facing snowy mountains" loading="lazy"></figure>
+        <time datetime="2026-11-09">9 November</time>
+        <h3><a href="#winter-kitchen">Six dishes from the winter kitchen</a></h3>
+        <p>Barley, smoked trout and the cheese from the hut above.</p>
+      </article>
+      <article>
+        <figure class="pic m-zoom"><img src="../photos/img/m62229696-1200.webp" srcset="../photos/img/m62229696-1200.webp 1200w, ../photos/img/m62229696-1800.webp 1800w" sizes="(max-width: 639px) 40vw, 36vw" alt="A wooden hut on a meadow of crocuses under dark cloud" loading="lazy"></figure>
+        <time datetime="2026-05-21">21 May</time>
+        <h3><a href="#summer-huts">The walk up to the summer huts</a></h3>
+        <p>Three hours, one stream to cross, crocuses all the way.</p>
+      </article>
+      <article>
+        <figure class="pic m-zoom"><img src="../photos/img/m61491388-1200.webp" srcset="../photos/img/m61491388-1200.webp 1200w, ../photos/img/m61491388-1800.webp 1800w" sizes="(max-width: 639px) 40vw, 36vw" alt="An old shingled hut with flower boxes on a green slope" loading="lazy"></figure>
+        <time datetime="2026-04-14">14 April</time>
+        <h3><a href="#old-hut">Repainting the old hut</a></h3>
+        <p>Two coats, one dry week, and the flower boxes back up.</p>
+      </article>
+      <a class="btn btn--secondary" href="#journal">All notes</a>
+    </div>
+  </div>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

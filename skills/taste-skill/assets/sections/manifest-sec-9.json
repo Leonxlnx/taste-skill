@@ -1,0 +1,33 @@
+[
+ {
+  "id": "sec-journal-held-story-others-pass",
+  "file": "assets/sections/sec-journal-held-story-others-pass.html",
+  "kinds": [
+   "place",
+   "studio",
+   "service"
+  ],
+  "form": "journal",
+  "needs": {
+   "photos": "5, 3:2",
+   "stories": "1 chosen story (title, one line, date) and 4 smaller ones (title, one line, date)",
+   "lead": "none",
+   "demoPhotos": [
+    "assets/photos/img/m62217851-1800.webp",
+    "assets/photos/img/m71418747-1200.webp",
+    "assets/photos/img/m61638395-1200.webp",
+    "assets/photos/img/m62229696-1200.webp",
+    "assets/photos/img/m61491388-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:clip",
+   "reveal:up",
+   "reveal:stagger",
+   "hover:zoom",
+   "scroll:sticky"
+  ],
+  "summary": "The journal ranks its notes: the heading and one chosen story (a 3:2 photograph, date, display title, one line, a link) hold in the left half while four smaller notes pass in columns 8-12, with one wide button to the whole journal at their foot; on a phone the chosen story leads and the four follow as thumbnail rows."
+ }
+]
