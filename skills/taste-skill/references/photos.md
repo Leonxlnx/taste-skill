@@ -25,7 +25,7 @@ Show what it does and what it is made of: its UI or output built in HTML, its di
 
 **A shop whose brief gives no photographs of its goods** (a potter's plates, a roaster's bags; a shop with a door and a product page alike) never stands in for them
 with generated textures, noise, glaze swatches, gradients or drawn squares: a grid of those reads as placeholder
-swatches, not products (round 13: a stoneware shop showed four glaze-noise squares for its plates). Do one of these:
+swatches, not products. Do one of these:
 
 1. **Photographs of the same kind of goods as marked stand-ins**: plain stoneware plates for a potter, from the library
    where it holds them or a live search (`photos.mjs search "stoneware plate" --out .`), unbranded, each
