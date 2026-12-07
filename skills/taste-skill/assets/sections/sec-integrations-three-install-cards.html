@@ -103,7 +103,9 @@ if (sec && navigator.clipboard) for (const b of sec.querySelectorAll('.cmd butto
   b.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(b.previousElementSibling.textContent); } catch { return; }
     b.textContent = 'Copied'; sec.querySelector('[role="status"]').textContent = 'Copied';
-    setTimeout(() => { b.textContent = 'Copy'; sec.querySelector('[role="status"]').textContent = ''; }, 2000);
+    // "Copied" stays until the pointer or the focus leaves the button: the visitor's own move turns it back, never a timer
+    const back = () => { b.textContent = 'Copy'; sec.querySelector('[role="status"]').textContent = ''; };
+    b.addEventListener('pointerleave', back, { once: true }); b.addEventListener('blur', back, { once: true });
   });
 }
 </script>
