@@ -333,5 +333,26 @@
    "hover:press"
   ],
   "summary": "A first-visit sign-up that reads as one line of a register: on a tint, the heading and one line beside it, then five labelled fields in one row across the wrap (the last a yes or no pair), the terms and the button under it. For a trial or a first class, never a newsletter."
+ },
+ {
+  "id": "sec-contact-form-beside-mark-panel",
+  "file": "assets/sections/sec-contact-form-beside-mark-panel.html",
+  "kinds": [
+   "product",
+   "studio"
+  ],
+  "form": "contact",
+  "needs": {
+   "headline": true,
+   "form": "first name, email, up to three letters to tick",
+   "mark": "the brand's mark"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "scroll:scrub",
+   "hover:press"
+  ],
+  "summary": "A publisher's letters chosen one by one: one block from line to line in two grounds, the dark form panel (name, email, three letters to tick) beside a panel in the brand colour that holds only the brand's mark, which turns a quarter as the block passes. No picture."
  }
 ]
