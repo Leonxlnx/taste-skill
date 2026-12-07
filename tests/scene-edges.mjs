@@ -31,6 +31,9 @@ const SCENES = {
   // grow over 0.15 from 0.03 on, its lit scale turns by 0.95
   'closing-line-in-a-field-of-words': { start: 'still', end: 'still' },
   'instrument-dial-stage': { start: 'still', end: 'still' },
+  // motion-fix item 9: the dot falls a sixth of the screen at most over 0.11 of the hold from 0.03 (it fell from above
+  // the stage in 0.05: 146px in one 20px step), each word rises over 0.07, the line under it is in by 0.97
+  'dot-becomes-the-full-stop': { start: 'still', end: 'still' },
 };
 if (process.argv.includes('--all')) {
   const idx = JSON.parse(fs.readFileSync(path.join(SKILL, 'assets/scenes/index.json'), 'utf8'));
