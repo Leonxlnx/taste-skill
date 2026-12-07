@@ -642,6 +642,73 @@
    "aligns": [
     "centre"
    ]
+  },
+  {
+   "id": "centred-scatter",
+   "name": "Centred words in a field of small pictures",
+   "from": "Shops, food makers, studios, games and events that set a large centred headline in the middle of the screen and scatter ten to twenty small pictures of the things on offer over the whole field round it, a clear zone left for the words",
+   "demo": "hero-centred-scatter.html",
+   "job": "The h1 (96px, two lines) sits in the middle of the screen with one line and one pill; fourteen small photographs of the things on offer, in three sizes at three depths, are scattered over the whole hero round a clear ellipse about 800 x 420 that keeps the words free. Nothing is turned. The tiles come in one by one and drift a few pixels with the pointer.",
+   "types": {
+    "place": 2,
+    "product": 1,
+    "gaming": 1,
+    "service": 1,
+    "software": 1
+   },
+   "needs": [
+    "photo"
+   ],
+   "avoid": [],
+   "h1": {
+    "token": "--hb-h1-scatter",
+    "size": [
+     96,
+     42
+    ],
+    "leading": 1,
+    "lines": [
+     2,
+     2
+    ],
+    "maxChars": 26
+   },
+   "grid": {
+    "words": "centred in the one .hero-text, the middle of the screen: h1 96px on two lines at most 8em wide (tracking -.03em), one line of 20px at most 30em, one pill",
+    "field": "a ul.hb-scatter (aria-hidden) laid over the whole hero (position: absolute; inset: 0), fourteen tiles placed by hand: --x, --y in % of the hero, --w, --h in px at 1440 (72, 100 or 130 on the long side), --z the depth 1-3; a clear ellipse of about 840 x 430 round the words; the kit radius",
+    "below": "1024 to 1279: tiles at .8 and the two beside the lead dropped; a portrait tablet and a phone: eight tiles on their own places (--px, --py, --pw, --ph; 1.5 times the size on a tablet), four over the words and four under them"
+   },
+   "at1440": {
+    "hero": "900px tall.",
+    "h1": "96px on 2 lines. Box 768 x 192px at x 336, y 294.",
+    "lead": "20px on 2 lines under it.",
+    "action": "one 44px button at about y 602.",
+    "field": "fourteen tiles from y 100 to 845, the nearest 130px."
+   },
+   "at390": {
+    "hero": "844px tall.",
+    "h1": "42px on 2 lines. Box 336 x 84px at y 318.",
+    "action": "one full-width button.",
+    "field": "four tiles from y 78 to 302 and four from y 606 to 822."
+   },
+   "moment": "the tiles come in (opacity and scale .92 to 1, 900ms ease-out, 0-170ms apart) and drift with the pointer by depth, 8px at most for the nearest; reduced motion and no script show them in place",
+   "moments": [],
+   "grounds": [],
+   "effects": [],
+   "mistakes": [
+    "a tile behind or touching the words: keep the ellipse round the h1, lead and pill clear at every width",
+    "all tiles one size: three sizes, the big ones read as near",
+    "tilted tiles: a quiet page keeps them straight (the gate's tilt rule)",
+    "stock icons or drawings instead of the real things on offer",
+    "more than about twenty tiles, or tiles cut off at the screen edge in a heap: a field, not noise"
+   ],
+   "scales": [
+    "large",
+    "display"
+   ],
+   "aligns": [
+    "centre"
+   ]
   }
  ]
 }

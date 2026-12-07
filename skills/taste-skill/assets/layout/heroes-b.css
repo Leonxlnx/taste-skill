@@ -15,6 +15,7 @@
   --hb-h1-diptych: calc(var(--ly-scale) * clamp(32px, 2.095vw + 23.83px, 54px));       /* 54 / 32, capped by its label, floored over the h2: diptych */
   --hb-h1-form: calc(var(--ly-scale) * clamp(40px, 3.048vw + 28.11px, 72px));         /* 72 / 40, capped by its column: split-form */
   --hb-h1-arc: calc(var(--ly-scale) * clamp(34px, 2.095vw + 25.83px, 56px));          /* 56 / 34: centred-tile-arc */
+  --hb-h1-scatter: calc(var(--ly-scale) * clamp(42px, 5.143vw + 21.94px, 96px));      /* 96 / 42: centred-scatter */
 }
 
 /* The quiet-page rule in layout.css (:root:not([data-temper=lively|loud]) .hero h1) sets every hero headline to
@@ -389,4 +390,43 @@ main > .hero--centred-tile-arc { height: var(--vh100, 100svh); min-height: 640px
   .hb-arc-words { padding-top: var(--s-6); }
   .hero--centred-tile-arc .btn-row { flex-direction: column; align-items: stretch; width: 100%; }
   .hb-arc { --W: 190; --gap: 10; --R: 900; --P: 640; min-height: calc(var(--W) * 1.4px + var(--s-5)); }
+}
+
+/* ------------------------------------------------------------ centred-scatter
+   The words in the middle of the screen (h1 96px on two lines, at most 8em wide, one line, one pill) and fourteen
+   small photographs of the things on offer scattered over the whole field round a clear ellipse of about 800 x 420
+   at 1440. Three sizes (72, 100, 130px on the long side) at three depths; nothing is turned (a quiet page keeps things
+   straight). Each tile's place is written on it (--x, --y in % of the hero; --w, --h in px at 1440, scaled by --u);
+   a phone keeps eight (--px, --py, --pw, --ph) in the top and bottom thirds, a portrait tablet the same eight at 1.5
+   times the size; 1024 to 1279 drops the two beside the lead ([data-wide]). The field is aria-hidden, lives in the one .hero-text and covers the hero (position: absolute).
+   heroes-b.js brings the tiles in (opacity and scale .92 to 1, 900ms ease-out, 0-170ms apart as written in --d)
+   and lets them drift with the pointer by depth (8px x --z at most, eased); a page with the starter's m-enter class
+   holds them hidden until then. Reduced motion, no script and the screenshot browser show them in place. */
+main > .hero--centred-scatter { position: relative; height: var(--vh100, 100svh); min-height: 640px; padding: var(--nav) 0 0; overflow: clip; }
+.hero--centred-scatter > .wrap { height: 100%; }
+.hb-scatter-hero { height: 100%; display: flex; flex-direction: column; justify-content: center; }
+.hb-scatter-words { position: relative; z-index: 1; display: flex; flex-direction: column; padding-bottom: var(--s-6); }
+:root .hero.hero--centred-scatter h1 { font-size: var(--hb-h1-scatter); line-height: 1; width: auto; max-width: 8em; margin-inline: auto; letter-spacing: -0.03em; text-wrap: balance; }
+.hero--centred-scatter .hero__lead { margin-top: var(--s-5); max-width: 30em; }
+.hero--centred-scatter .btn-row { margin-top: var(--s-6); }
+.hb-scatter { --u: 1; position: absolute; inset: 0; z-index: 0; margin: 0; padding: 0; list-style: none; pointer-events: none; }
+.hb-scatter > li { position: absolute; left: var(--x); top: var(--y); width: calc(var(--w) * var(--u) * 1px); height: calc(var(--h) * var(--u) * 1px);
+  border-radius: var(--r-md); overflow: hidden; background: var(--surface);
+  translate: calc(var(--mx, 0) * var(--z) * 8px) calc(var(--my, 0) * var(--z) * 6px); }
+.hb-scatter > li > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--ly-pos, 50% 50%); }
+@media (prefers-reduced-motion: no-preference) {
+  html.m-enter:not(.m-enter-done, [data-motion="off"]) .hb-scatter:not([data-hb-scatter]) > li { opacity: 0; }
+  .hb-scatter[data-hb-scatter="in"] > li { animation: hb-pop 900ms cubic-bezier(.2, .7, .2, 1) var(--d, 0ms) both; }
+}
+@keyframes hb-pop { from { opacity: 0; scale: .92; } to { opacity: 1; scale: 1; } }
+@media (max-width: 1279px) { .hb-scatter { --u: .8; } .hb-scatter > li[data-wide] { display: none; } }   /* the two beside the lead would touch it */
+@media (max-width: 1023px) {
+  .hb-scatter { --pu: 1.5; }
+  .hb-scatter > li { left: var(--px); top: var(--py); width: calc(var(--pw) * var(--pu) * 1px); height: calc(var(--ph) * var(--pu) * 1px); }
+  .hb-scatter > li:not([data-phone]) { display: none; }
+}
+@media (max-width: 639px) {
+  .hb-scatter { --pu: 1; }
+  .hb-scatter > li { border-radius: var(--r-sm); }
+  .hb-scatter-words { padding-bottom: 0; }
 }

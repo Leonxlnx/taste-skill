@@ -8,6 +8,9 @@
                                 [data-hb-fill] buttons put their words in the field named by the attribute
     [data-hb-arc]               centred-tile-arc: the tiles start stacked on the centre one and open outwards once
                                 (--hb-spread 0 to 1, a CSS transition: 1000ms ease-out, 60ms apart from the centre)
+    [data-hb-scatter-field]     centred-scatter: the tiles come in (data-hb-scatter="in": the CSS animation, 900ms
+                                ease-out, each after its own --d) and drift with the pointer by depth (--mx, --my
+                                eased towards the pointer's place over the hero, -1 to 1); otherwise "still"
     [data-hb-note="#id"]        split-form: a select whose options carry data-note writes the chosen option's note
                                 into #id (what follows the choice), the new line fading in over 600ms
 */
@@ -76,9 +79,29 @@ function arc(row) {
   requestAnimationFrame(() => requestAnimationFrame(() => { row.dataset.hbArc = 'open'; }));
 }
 
+function scatter(field) {
+  if (reduced() || shot()) { field.dataset.hbScatter = 'still'; return; }
+  field.dataset.hbScatter = 'in';
+  const hero = field.closest('.hero') || field.parentElement;
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
+  const tick = () => {
+    x += (tx - x) * .08; y += (ty - y) * .08;
+    field.style.setProperty('--mx', x.toFixed(3)); field.style.setProperty('--my', y.toFixed(3));
+    raf = Math.abs(tx - x) + Math.abs(ty - y) > .002 ? requestAnimationFrame(tick) : 0;
+  };
+  const go = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  hero.addEventListener('pointermove', e => {
+    const r = hero.getBoundingClientRect();
+    tx = ((e.clientX - r.left) / r.width - .5) * 2; ty = ((e.clientY - r.top) / r.height - .5) * 2; go();
+  });
+  hero.addEventListener('pointerleave', () => { tx = 0; ty = 0; go(); });
+}
+
 function init() {
   fill();
   document.querySelectorAll('select[data-hb-note]').forEach(note);
+  document.querySelectorAll('[data-hb-scatter-field]').forEach(scatter);
   if (reduced() || shot()) return;
   document.querySelectorAll('[data-hb-turn]').forEach(turn);
   document.querySelectorAll('[data-hb-type]').forEach(type);

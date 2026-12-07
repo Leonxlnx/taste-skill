@@ -1,0 +1,107 @@
+<!doctype html>
+<!-- layout v4 demo: hero-centred-scatter (heroes-b.json "centred-scatter"). type: place (a flower shop). fonts: gabarito. pictures: fourteen small library photographs of the flowers, scattered round a clear middle. -->
+<html lang="en" data-type="place" data-radius="soft" data-buttons="pill">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="site-kind" content="place">
+<title>Fenna Flowers, Gloucester Road, Bristol: bouquets cut this morning</title>
+<meta name="description" content="A flower shop on Gloucester Road. Bouquets and plants from the morning market, delivered across Bristol the same day.">
+<script>document.documentElement.classList.add('m-enter');addEventListener('DOMContentLoaded',()=>setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700),{once:true})</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..700&family=Figtree:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../ui/cards.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="layout.css">
+<link rel="stylesheet" href="heroes-b.css">
+<style>
+:root {
+  --p-bg: #fdfdfd; --p-surface: #ebe0d9; --p-ink: #2c2325; --p-muted: #444444;
+  --p-accent: #cc0a2b; --p-accent-ink: #ffffff; --p-action: #cc0a2b; --p-action-ink: #ffffff;
+  --p-inv-bg: #2c2325; --p-inv-surface: #383032; --p-inv-ink: #fdfdfd; --p-inv-muted: #c9c9c9;
+  --p-inv-accent: #fdfdfd; --p-inv-accent-ink: #111111; --p-inv-action: #fdfdfd; --p-inv-action-ink: #111111;
+  --font-display: "Gabarito", system-ui, sans-serif;
+  --font-text: "Figtree", system-ui, sans-serif;
+  --display-weight: 400; --display-tracking: -0.02em;
+}
+.rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="nav__logo" href="#top">Fenna Flowers</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#today">Bouquets</a></div>
+      <div class="nav__item"><a class="nav__link" href="#today">Plants</a></div>
+      <div class="nav__item"><a class="nav__link" href="#today">Weddings</a></div>
+      <div class="nav__item"><a class="nav__link" href="#visit">The shop</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="#today">Basket (0)</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--centred-scatter" data-enter="rise" aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text hb-scatter-hero">
+      <div class="hb-scatter-words hb-centre" data-enter-copy>
+        <h1 id="hero-h">Flowers, cut this morning</h1>
+        <p class="hero__lead">Bouquets from the market on Gloucester Road, delivered across Bristol the same day.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#today">Choose a bouquet</a></div>
+      </div>
+      <ul class="hb-scatter" data-hb-scatter-field aria-hidden="true">
+        <li style="--x:6.67%; --y:16.67%; --w:128; --h:160; --z:3; --d:0ms; --px:5.13%; --py:10.90%; --pw:96; --ph:120; --ly-pos:50% 40%" data-phone><img src="img/photo-m61805384-300.webp" alt="" width="300" height="200" decoding="async"></li>
+        <li style="--x:25.00%; --y:13.33%; --w:72; --h:72; --z:1; --d:90ms; --ly-pos:30% 50%"><img src="img/photo-m58812107-300.webp" alt="" width="300" height="200" decoding="async"></li>
+        <li style="--x:38.89%; --y:11.11%; --w:96; --h:120; --z:2; --d:40ms; --px:38.46%; --py:9.24%; --pw:70; --ph:88; --ly-pos:55% 50%" data-phone><img src="img/photo-m61810283-300.webp" alt="" width="300" height="200" decoding="async"></li>
+        <li style="--x:61.11%; --y:14.44%; --w:80; --h:80; --z:1; --d:130ms; --ly-pos:40% 50%"><img src="img/photo-m61808496-300.webp" alt="" width="300" height="200" decoding="async"></li>
+        <li style="--x:72.22%; --y:11.56%; --w:110; --h:110; --z:2; --d:60ms; --px:37.44%; --py:23.22%; --pw:64; --ph:64; --ly-pos:30% 50%" data-phone><img src="img/photo-m61808808-300.webp" alt="" width="300" height="200" decoding="async"></li>
+        <li style="--x:85.42%; --y:16.67%; --w:128; --h:160; --z:3; --d:20ms; --px:69.23%; --py:12.80%; --pw:100; --ph:125; --ly-pos:68% 50%" data-phone><img src="img/photo-m61805416-300.webp" alt="" width="300" height="200" decoding="async"></li>
+        <li style="--x:10.42%; --y:46.67%; --w:104; --h:130; --z:2; --d:110ms; --ly-pos:55% 50%" data-wide><img src="img/photo-m61806629-300.webp" alt="" width="300" height="200" decoding="async"></li>
+        <li style="--x:82.64%; --y:48.89%; --w:100; --h:100; --z:2; --d:150ms; --ly-pos:50% 45%" data-wide><img src="img/photo-m61805714-300.webp" alt="" width="300" height="200" decoding="async"></li>
+        <li style="--x:90.97%; --y:65.56%; --w:76; --h:76; --z:1; --d:70ms; --ly-pos:55% 50%"><img src="img/photo-m61806738-300.webp" alt="" width="300" height="200" decoding="async"></li>
+        <li style="--x:15.97%; --y:77.78%; --w:130; --h:130; --z:3; --d:50ms; --px:6.15%; --py:73.70%; --pw:100; --ph:100; --ly-pos:50% 35%" data-phone><img src="img/photo-m61362458-300.webp" alt="" width="300" height="200" decoding="async"></li>
+        <li style="--x:38.89%; --y:81.11%; --w:80; --h:100; --z:1; --d:170ms; --ly-pos:50% 50%"><img src="img/photo-m61809166-300.webp" alt="" width="300" height="200" decoding="async"></li>
+        <li style="--x:55.56%; --y:77.78%; --w:110; --h:138; --z:2; --d:30ms; --px:40.51%; --py:77.25%; --pw:80; --ph:100; --ly-pos:50% 55%" data-phone><img src="img/photo-m61777844-300.webp" alt="" width="300" height="200" decoding="async"></li>
+        <li style="--x:73.61%; --y:76.67%; --w:124; --h:155; --z:3; --d:100ms; --px:68.21%; --py:71.80%; --pw:98; --ph:122; --ly-pos:55% 55%" data-phone><img src="img/photo-m61807491-300.webp" alt="" width="300" height="200" decoding="async"></li>
+        <li style="--x:90.28%; --y:85.56%; --w:72; --h:72; --z:1; --d:140ms; --px:54.87%; --py:90.76%; --pw:56; --ph:56; --ly-pos:50% 30%" data-phone><img src="img/photo-m61710013-300.webp" alt="" width="300" height="200" decoding="async"></li>
+      </ul>
+    </div></div>
+  </section>
+
+  <section class="section" id="today" aria-labelledby="today-h">
+    <div class="wrap grid">
+      <div class="span-6">
+        <div class="section-head"><h2 id="today-h">Three sizes, one market</h2>
+          <p>Order by two and we bring it the same afternoon, wrapped in paper with a card in your words.</p>
+          <div class="btn-row"><a class="btn btn--primary" href="#today">Choose a bouquet</a></div></div>
+      </div>
+      <div class="span-5 start-8">
+        <ul class="rows">
+          <li><span class="rows__name">Small<small>A handful of the day's stems</small></span><span class="rows__value">£30</span></li>
+          <li><span class="rows__name">Market<small>Our usual, about thirty stems</small></span><span class="rows__value">£48</span></li>
+          <li><span class="rows__name">Abundant<small>For a table or a hallway</small></span><span class="rows__value">£75</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer" id="visit" aria-label="Footer"><div class="wrap">
+  <div class="closing__links">
+    <div class="grid">
+      <div class="span-6 stack-5"><a class="nav__logo" href="#top">Fenna Flowers</a><p>Gloucester Road, Bristol. Tuesday to Saturday, nine to six.</p></div>
+      <div class="span-3 start-8 footer__col"><h3>Shop</h3><ul><li><a href="#today">Bouquets</a></li><li><a href="#today">Plants</a></li><li><a href="#today">Weddings</a></li></ul></div>
+      <div class="span-2 footer__col"><h3>Help</h3><ul><li><a href="#today">Delivery</a></li><li><a href="#today">Care for your flowers</a></li><li><a href="mailto:shop@fenna.example">Email us</a></li></ul></div>
+    </div>
+    <div class="footer__legal"><span>&copy; 2026 Fenna Flowers</span><details class="credits"><summary>Photographs: fourteen CC0 frames via Wikimedia Commons</summary><p>Roman Kraft (two), Alisa Anton (three), Annie Spratt, Brooke Lark, Rodion Kutsaev, Sarah Dorweiler (two), Helena Hertz, Lizzie, rawpixel.com and Math; all CC0, via Wikimedia Commons.</p></details></div>
+  </div>
+</div></footer>
+<script type="module" src="../system.js"></script>
+<script type="module" src="../motion/motion.js"></script>
+<script type="module" src="layout.js"></script>
+<script type="module" src="heroes-b.js"></script>
+</body>
+</html>
