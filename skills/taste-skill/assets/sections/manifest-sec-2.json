@@ -354,5 +354,24 @@
    "hover:press"
   ],
   "summary": "A publisher's letters chosen one by one: one block from line to line in two grounds, the dark form panel (name, email, three letters to tick) beside a panel in the brand colour that holds only the brand's mark, which turns a quarter as the block passes. No picture."
+ },
+ {
+  "id": "sec-contact-one-row-letter-strip",
+  "file": "assets/sections/sec-contact-one-row-letter-strip.html",
+  "kinds": [
+   "place",
+   "product",
+   "studio"
+  ],
+  "form": "contact",
+  "needs": {
+   "form": "first name, email",
+   "line": "what arrives and how often"
+  },
+  "motion": [
+   "reveal:up",
+   "hover:press"
+  ],
+  "summary": "A letter sign-up that is one line of the page: a thin tinted strip with the sentence on what arrives, two quiet underline fields and the button on one baseline. For a place or a magazine that does not want a sign-up block."
  }
 ]
