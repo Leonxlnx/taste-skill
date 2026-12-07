@@ -10,7 +10,8 @@
 <link rel="stylesheet" href="sections.css">
 <style data-section>
 /* sec-product-view-spotlight-dimmed-ui: the whole product, one part lit. A centred h2 and one line, a segmented choice of
-   three parts, then one wide panel on the surface fill (columns 2 to 11) holding the full app window: folders, the list,
+   three parts, then one wide panel on the surface fill (the wrap from line to line, marked data-ui as a drawn screen)
+   holding the full app window: folders, the list,
    the open conversation and the customer. Every part but the chosen one sits under a veil of the panel's own tone at
    55%, so the eye goes to one place; a line under the panel says what that part does. The choice is three radio
    buttons (arrow keys, a click; CSS :has, no script); the veil moves in 300ms. On a phone only the chosen part shows,
@@ -24,7 +25,7 @@
   & .seg input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
   & .seg label:has(input:checked) { background: var(--bg); color: var(--ink); }
   & .seg label:has(input:focus-visible) { outline: 2px solid var(--action); outline-offset: 2px; }
-  & .spot { width: calc((100% + var(--gutter)) * 10 / 12 - var(--gutter)); margin-inline: auto; padding: var(--s-8); border-radius: var(--r-lg); background: var(--surface); }
+  & .spot { padding: var(--s-8); border-radius: var(--r-lg); background: var(--surface); }
   & .app { display: grid; grid-template-columns: 168px 1.05fr 1.5fr 1fr; min-height: 460px; border-radius: var(--r-md); background: var(--bg); box-shadow: 0 1px 2px rgb(0 0 0 / .06), 0 20px 48px -28px rgb(0 0 0 / .28); overflow: clip; font-size: 13px; line-height: 1.4; font-variant-numeric: tabular-nums; }
   & .part { position: relative; display: grid; align-content: start; gap: var(--s-2); padding: var(--s-5) var(--s-4); }
   & .part + .part { box-shadow: -1px 0 0 var(--line); }
@@ -65,7 +66,7 @@
 </head>
 <body>
 <main>
-<section data-pattern="sec-product-view-spotlight-dimmed-ui" class="brand-sw ground-base">
+<section data-pattern="sec-product-view-spotlight-dimmed-ui" data-align="centre" class="brand-sw ground-base">
 <div class="wrap">
     <div class="head">
       <h2 data-reveal="lines">Every answer starts with context</h2>
@@ -76,7 +77,7 @@
       <label><input type="radio" name="sp" id="sp-2" checked>The reply</label>
       <label><input type="radio" name="sp" id="sp-3">The customer</label>
     </div>
-    <figure class="spot" data-reveal="scale">
+    <figure class="spot" data-ui data-reveal="scale">
       <div class="app" role="img" aria-label="The Quayside inbox: folders, a list of four conversations, a refund request open, and the customer's details">
         <div class="part p-folders"><h3>Quayside</h3><p class="folder on"><span>Inbox</span><span>24</span></p><p class="folder"><span>Mine</span><span class="dim">6</span></p><p class="folder"><span>Waiting</span><span class="dim">3</span></p><p class="folder"><span>Done</span></p></div>
         <div class="part p-list"><h3>Inbox</h3>
