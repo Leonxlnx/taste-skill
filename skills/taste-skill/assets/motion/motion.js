@@ -871,7 +871,13 @@ function marquee(part) {
 function turn(part) {
   if (!live()) return;
   part.classList.add('m-turn-on');
-  new IntersectionObserver(es => es.forEach(e => part.classList.toggle('is-turned', e.isIntersecting || e.boundingClientRect.top < 0)), { rootMargin: '0px 0px -45% 0px' }).observe(part);
+  // the colours take their 900ms only once the section has its first state (m-turn-ready): arming it to the page's
+  // ground at load started a transition on every element inside it (motion-audit-2: 45 to 113 at load)
+  let first = true;
+  new IntersectionObserver(es => {
+    es.forEach(e => part.classList.toggle('is-turned', e.isIntersecting || e.boundingClientRect.top < 0));
+    if (first) { first = false; requestAnimationFrame(() => requestAnimationFrame(() => part.classList.add('m-turn-ready'))); }
+  }, { rootMargin: '0px 0px -45% 0px' }).observe(part);
 }
 
 // a statement whose words light up in reading order as it rises: each word gets --i, the block --n (motion.css)
