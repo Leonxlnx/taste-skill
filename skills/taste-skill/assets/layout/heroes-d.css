@@ -270,7 +270,7 @@ main:has(> .hero--cell-grid) > :not(.hero) h2 { font-size: min(var(--t-h2), calc
    row's picture stands at the top). Under 1024 the picture of the first row stands above the list, full width,
    taking what the screen leaves; the rows shrink to 28px names, 56px tall on a phone. */
 main > section.hero.hero--list-hero { display: flex; flex-direction: column; height: auto; min-height: var(--vh100, 100svh); max-height: none; --hd-top: var(--s-7);
-  --lh-row: min(clamp(56px, 3.048vw + 44.11px, 88px), calc((var(--vh100, 100svh) - 330px) / 6)); }
+  --lh-row: min(clamp(56px, 3.048vw + 44.11px, 88px), calc((var(--vh100, 100svh) - 362px) / 6)); }   /* 362: the header, a two-line h1 with its lead, the gaps and the foot */
 .hero--list-hero > .wrap { flex: 1 1 auto; height: auto; display: flex; flex-direction: column; }
 .hero--list-hero .lh-body { flex: 1 1 auto; height: auto; display: flex; flex-direction: column; }
 .lh-top { align-items: start; }
