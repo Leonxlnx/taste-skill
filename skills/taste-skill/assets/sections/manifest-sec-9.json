@@ -242,5 +242,29 @@
    "reveal:scale"
   ],
   "summary": "One product alone on the dark ground: a centred heading, one sentence and one button with its price and terms, then the product's photograph shot on black, as wide as the columns and 2:1, its sides, top and foot fading into the section's own dark through a mask (no frame, no glow); on a phone the photograph runs the full width as a 4:5 crop on the object."
+ },
+ {
+  "id": "sec-journal-single-item-photo-and-sentence",
+  "file": "assets/sections/sec-journal-single-item-photo-and-sentence.html",
+  "kinds": [
+   "place",
+   "studio",
+   "service"
+  ],
+  "form": "journal",
+  "needs": {
+   "photos": "1, 21:9, at least 1800px wide",
+   "stories": "1: one sentence of at most 16 words that says the news whole, its link, the date",
+   "lead": "none",
+   "demoPhotos": [
+    "assets/photos/img/m61638395-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:clip",
+   "reveal:lines",
+   "reveal:up"
+  ],
+  "summary": "The journal shows one item and nothing else: one 21:9 photograph across the columns and under it one sentence in the display face at 40 to 48px that ends in its link, the date small at the right of its first line; the heading is for screen readers only; on a phone a 4:5 crop, the sentence at 28px and the date under it."
  }
 ]
