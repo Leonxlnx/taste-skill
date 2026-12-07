@@ -42,10 +42,10 @@
     "below": "everything stays centred; a phone stacks the button over the link and the facts one under another; a tall tablet ends the hero at 56vw + 360px so the next heading rises into view"
    },
    "at1440": {
-    "hero": "900px tall. Content edges at x 80 and 1360.",
-    "h1": "112px on 2 lines. Box 1075 × 224px at x 182, y 261.",
-    "lead": "20px on 1 line. Box 604 × 30px at x 418, y 517.",
-    "button": "107 × 44px at x 569, y 579; the facts row on y 780-900."
+    "hero": "855px tall (95% of the screen at most, so the gate's empty-area stays under half). Content edges at x 80 and 1360.",
+    "h1": "112px on 2 lines. Box 1075 x 224px at x 182, y 239.",
+    "lead": "20px on 1 line at y 495.",
+    "button": "107 x 44px at y 557; the facts row on y 735-855."
    },
    "at390": {
     "hero": "844px tall. Content edges at x 24 and 366.",
