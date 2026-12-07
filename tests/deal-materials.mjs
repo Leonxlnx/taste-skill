@@ -76,7 +76,8 @@ assert.equal(pick().picks.length, 0);
 assert.deepEqual(pick('--carry','words,photos,steps','--scene','deal').picks, []);
 // every page is dealt its big moment, a quiet one too (2.5.4 motion-1; r10: 8 of 10 pages were quiet and got no scene):
 // a quiet software page takes a scene of intensity quiet or lively without WebGL, never a bold one; a page whose
-// material no scene fits takes none here (start.mjs plan then deals a pinned kit section)
+// material no scene fits takes a type scene on its own claim at most (motion-fix item 5), and start.mjs plan deals a
+// pinned kit section only where not even that fits
 {
   const meta = id => scenes.find(s => s.id === id);
   for (let i = 0; i < 12; i++) {
@@ -85,7 +86,8 @@ assert.deepEqual(pick('--carry','words,photos,steps','--scene','deal').picks, []
     assert.ok(['quiet','lively'].includes(meta(q.scene).intensity) && !meta(q.scene).webgl, 'a quiet software page was dealt the bold or WebGL scene ' + q.scene);
     assert.deepEqual(q.picks, [], 'a quiet page takes no moment beside its scene');
   }
-  assert.equal(pick('--carry','','--has','','--scene','deal').scene, null, 'a page with no material takes no scene');
+  const bare = pick('--carry','','--has','','--scene','deal');
+  assert.ok(bare.scene === null || (bare.sceneWords && !(meta(bare.scene).needs?.list || []).some(n => !/^(?:pictures:0|names:\d+)$/.test(n))), 'a page with no material took a scene that needs material: ' + bare.scene);
 }
 assert(pick('--motion','ask','--carry','photos,steps').picks.every(p => !['word-highlight','picture-develops','closing-lift'].includes(p.id)));
 const withMaterial = (...flags) => pick('--temper','lively','--carry', 'words,photos,steps', ...flags);
