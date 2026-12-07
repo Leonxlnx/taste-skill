@@ -133,5 +133,27 @@
    "click:details (one open at a time)"
   ],
   "summary": "On six columns the heading, a surface card with the product's five facts and three short questions that open in place; from column eight one upright photograph of the product that stays in view while the left column passes."
+ },
+ {
+  "id": "sec-integrations-category-cards-mark-strips",
+  "file": "assets/sections/sec-integrations-category-cards-mark-strips.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "integrations",
+  "needs": {
+   "groups": "6 kinds of tool, a count each",
+   "partners": "4 marks per kind",
+   "words": "a heading, one line with the total, one line on how long connecting takes, a button"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger",
+   "reveal:up",
+   "hover:link"
+  ],
+  "summary": "Six cards in three columns, one per kind of tool: a strip of four partner marks on square tiles in the page's ground, the kind and its count as a link. Under the cards one line on how long the first connection takes, with the button."
  }
 ]
