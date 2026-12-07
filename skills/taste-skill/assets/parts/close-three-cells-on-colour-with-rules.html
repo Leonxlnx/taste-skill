@@ -24,25 +24,29 @@
    Columns 6 to 9: one line icon for the promise, one line on why now and one fact. Columns 10 to 12: the button and its terms. All three sit on one
    foot line, the heading's last line level with the button. The heading rises by line, the other cells follow in a
    stagger. Under 1280 the heading takes the full width over the other two cells and one rule; on a phone the cells
-   stack and the rules turn level. */
+   stack and the rules turn level. The upright rules stand in the middle of the gutter before columns 6 and 10 (a
+   ::before of the cell), so every cell's words start on their own column line. */
 [data-part="close-three-cells-on-colour-with-rules"] {
   & .cells { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: stretch; padding-bottom: var(--s-2); }
   & .cell { display: flex; flex-direction: column; justify-content: flex-end; gap: var(--s-4); min-width: 0; }
-  & .claim { grid-column: 1 / span 5; padding-right: var(--s-6); }
+  & .claim { grid-column: 1 / span 5; }
   & .claim h2 { max-width: 16ch; }
-  & .why { grid-column: 6 / span 4; padding-inline: var(--s-6); border-left: 1px solid var(--line-strong); padding-top: var(--s-8); }
+  & :is(.why, .act) { position: relative; padding-top: var(--s-8); }
+  & :is(.why, .act)::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--gutter) / -2); border-left: 1px solid var(--line-strong); }
+  & .why { grid-column: 6 / span 4; padding-right: var(--s-4); }
   & .why .glyph { width: 32px; height: 32px; margin-bottom: auto; }
   & .why p { font-size: var(--t-lead); max-width: 30ch; text-wrap: pretty; }
   & .why .fact { display: grid; gap: var(--s-1); }
   & .why .fact b { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(28px, 1.2vw + 18px, 36px); line-height: 1.1; letter-spacing: -.012em; }
   & .why .fact span { color: var(--muted); font-size: var(--t-small); }
-  & .act { grid-column: 10 / -1; padding-left: var(--s-6); border-left: 1px solid var(--line-strong); align-items: flex-start; padding-top: var(--s-8); }
+  & .act { grid-column: 10 / -1; align-items: flex-start; }
   & .act .terms { margin: 0; color: var(--muted); max-width: 26ch; }
 }
 @media (max-width: 1279px) {
   [data-part="close-three-cells-on-colour-with-rules"] {
-    & .claim { grid-column: 1 / -1; padding-right: 0; margin-bottom: var(--s-7); }
-    & .why { grid-column: 1 / span 7; padding-left: 0; border-left: 0; padding-top: 0; }
+    & .claim { grid-column: 1 / -1; margin-bottom: var(--s-7); }
+    & .why { grid-column: 1 / span 7; padding-top: 0; }
+    & .why::before { display: none; }
     & .act { grid-column: 8 / -1; padding-top: 0; }
   }
 }
@@ -50,6 +54,7 @@
   [data-part="close-three-cells-on-colour-with-rules"] {
     & .cells { row-gap: var(--s-6); }
     & :is(.claim, .why, .act) { grid-column: 1 / -1; padding: 0; border: 0; margin: 0; }
+    & :is(.why, .act)::before { display: none; }
     & .why, .act { border-top: 1px solid var(--line-strong); padding-top: var(--s-6); margin-top: 0; }
     & .act { flex-direction: column; align-items: stretch; }
     & .act .btn { width: 100%; }
