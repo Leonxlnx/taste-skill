@@ -637,7 +637,19 @@ for (const page of ['software', 'tech', 'gaming', 'product', 'service', 'place']
   for (let i = 0; i < 10; i++) { const p = deal('sig-row-' + i); if (p.big?.kind === 'scene') rowsBefore[p.big.row] = (rowsBefore[p.big.row] || 0) + 1; }
   const top = Object.entries(rowsBefore).sort((a, b) => b[1] - a[1])[0]?.[0] || '#week';
   fs.writeFileSync(path.join(project, '.taste-skill/copy.md'), 'Signature: ' + top + ' | the one thing a visitor remembers on this row | built by hand\n');
-  for (let i = 0; i < 10; i++) { const p = deal('sig-row-' + i); if (p.big?.kind === 'scene') { rowsAfter[p.big.row] = (rowsAfter[p.big.row] || 0) + 1; assert.notEqual(p.big.row, top, 'seed ' + i + ': the scene was dealt to the signature row ' + top); } }
+  // (fix-31, r14 Haus am Deich: a library pattern was dealt onto the signature row) no pattern on the signature row nor on
+  // the row the plan names for the turn
+  let patterns = 0;
+  for (let i = 0; i < 10; i++) {
+    const p = deal('sig-row-' + i);
+    if (p.big?.kind === 'scene') { rowsAfter[p.big.row] = (rowsAfter[p.big.row] || 0) + 1; assert.notEqual(p.big.row, top, 'seed ' + i + ': the scene was dealt to the signature row ' + top); }
+    for (const s of p.patterns?.sections || []) {
+      patterns++;
+      assert.notEqual(s.row.split(/\s/)[0], top, 'seed ' + i + ': the pattern ' + s.id + ' was dealt to the signature row ' + top);
+      if (p.turn?.row) assert.notEqual(s.row, p.turn.row, 'seed ' + i + ': the pattern ' + s.id + ' was dealt to the turn row ' + p.turn.row);
+    }
+  }
+  assert(patterns >= 5, 'too few patterns dealt to check the signature row: ' + patterns);
   console.log('ok - the scene keeps off the signature row: without a Signature line the scenes stood on ' + JSON.stringify(rowsBefore) + '; with "Signature: ' + top + '" on ' + JSON.stringify(rowsAfter));
 }
 // one form a page (fix-23 note 24, r13 Kessler: --action contact dealt the split-form hero while --last-section form

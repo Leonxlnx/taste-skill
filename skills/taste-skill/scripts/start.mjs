@@ -1363,7 +1363,12 @@ if (cmd === 'deal') {
       sceneAfter = { row: nextRow, ground: 'ground-inverse' };
     }
   }
-  const library = keep?.patterns || dealLibrary({ kind: page, rows: sceneAt ? contentRows.filter(r => r.id !== sceneAt) : contentRows, content: libContent, temper, rand: rng(seed + ':library'), recent: (h.patterns || []).slice(-24), last: [...(Array.isArray(h.patternsLast) ? h.patternsLast : []), ...(earlier?.big && earlier.bigKind !== 'scene' ? [earlier.big] : []), ...recentIds('patterns')], manifest: kitSections, secondGround, scene: !!motion.scene, order: contentRows.map(r => r.id), sceneRow: sceneAt });
+  // no library pattern on the row the plan names for the turn (story-motion's big moment, built by the builder there when
+  // no scene holds it) nor on the builder's signature row: those rows are the builder's own (fix-31; r14 Haus am Deich: a
+  // pattern dealt onto the signature row). The scene's row was already kept off
+  const ownRows = new Set([sceneAt, turn.row].filter(Boolean));
+  const patternRows = contentRows.filter(r => !ownRows.has(r.id) && !(signatureRow && r.id.split(/\s/)[0] === signatureRow));
+  const library = keep?.patterns || dealLibrary({ kind: page, rows: patternRows, content: libContent, temper, rand: rng(seed + ':library'), recent: (h.patterns || []).slice(-24), last: [...(Array.isArray(h.patternsLast) ? h.patternsLast : []), ...(earlier?.big && earlier.bigKind !== 'scene' ? [earlier.big] : []), ...recentIds('patterns')], manifest: kitSections, secondGround, scene: !!motion.scene, order: contentRows.map(r => r.id), sceneRow: sceneAt });
   // the page's one big moment (SKILL.md rule 5, the peak): the dealt scene, else a kit section that holds its stage
   // (manifest "big"), on the row that suits it. Every page gets one, whatever its temper (r10: 0 scenes on 10 pages)
   let big = keep ? keep.big || null : null;
