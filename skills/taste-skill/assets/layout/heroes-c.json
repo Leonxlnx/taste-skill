@@ -856,7 +856,7 @@
    "from": "races, festivals, games and studios whose short name stands turned a quarter in a coloured column on one edge while one picture fills the screen, with a small offer box in the opposite lower corner",
    "demo": "hero-side-spine.html",
    "face": "character",
-   "job": "One picture fills the screen from under the header to the fold, edge to edge. On the container's left line hangs a spine: a two-column panel in the accent colour, from the header to 24px above the fold, holding the name turned a quarter and running bottom to top (the h1, data-lettering, capitals in a bold condensed face) and one short note at its top. A small solid box stands in the lower right on the last four columns, its foot level with the spine's, and says what this is in three parts: one line at 24 to 34px, one line of facts, the button. --hc-n is the name's character count: the name's line box fills the spine's width and the name never runs longer than the spine is tall. On a phone the offer box and the spine, now a band with the name upright across the width, stack at the foot of the picture.",
+   "job": "One picture fills the screen from under the header to the fold, edge to edge. On the container's left line hangs a spine: a two-column panel in the accent colour, from the header to 24px above the fold, holding the name turned a quarter and running bottom to top (the h1, data-lettering, capitals in a bold condensed face). A small solid box stands in the lower right on the last four columns, its foot level with the spine's, and says what this is in three parts: one line at 24 to 34px, one line of facts, the button. --hc-n is the name's character count: the name's line box fills the spine's width and the name never runs longer than the spine is tall. On a phone the offer box and the spine, now a band with the name upright across the width, stack at the foot of the picture.",
    "types": {
     "gaming": 3,
     "place": 2,
@@ -902,7 +902,7 @@
     "hero": "844px tall. Content edges at x 24 and 366.",
     "picture": "390 × 788px from y 56; about 400px of it stand clear above the box.",
     "offer box": "342px wide, over the band.",
-    "h1": "78px capitals upright on 1 line in a 342px band at the foot, the note above it."
+    "h1": "78px capitals upright on 1 line in a 342px band at the foot."
    },
    "moment": "none",
    "moments": [],

@@ -12,7 +12,7 @@ Rebuild the three galleries and the section library links from the repository ro
 | [States](states.html) | One object held through three to five states (a return, an order, an incident). | Keep one record’s id and fields in every card; change the steps, times and the field that moves. |
 | [Chapter stage](chapter-stage.html) | Stages of a physical change. | Replace the three accounts and drawings, keeping the subject at the same scale and angle. |
 | [Chapter links](chapter-links.html) | A guide with a retained reference sheet. | Change chapter anchors, sketches and instructions together with the printable chart. |
-| [Margin track](margin-track.html) | A run of chapters on one product, use first and machine last. | Change the stops, chapter heads, drawings and facts together; keep one stop per chapter. |
+| [Margin track](margin-track.html) | A run of chapters on one product, use first and machine last. | Change the stops, the chapters' h2s, drawings and facts together; keep one stop per chapter. |
 | [Day bar](day-bar.html) | Recurring hours on the same clock for a week. | Change the open and close labels and their hour columns, starting at grid line 1 for 08:00. |
 
 ## Prices, plans and orders

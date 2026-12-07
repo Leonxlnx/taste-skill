@@ -45,6 +45,7 @@ for (const [label, body, words] of [
   ['small line over an h2', sec('<p class="t-label">Why we built it</p><h2>Month-end takes a week</h2>'), 'Why we built it'],
   ['tracked span over the h1', '<section class="hero"><div class="hero-copy"><span style="letter-spacing:.2em;font-size:12px">No. 6</span><h1>Kammlauf</h1></div></section>', 'No. 6'],
   ['wrapped line, told once', sec('<div class="head"><p>The inbox</p></div><h2>One queue, drafted before you open it</h2>'), 'The inbox'],
+  ['announcement pill link over the h1', '<section class="hero"><div class="hero__c"><a class="pill" href="#news"><span>Relay 2 is here</span><span class="muted">Read the launch post</span></a><h1>Relay answers your inbox</h1></div></section>', 'Relay 2 is here Read the launch post'],
 ]) {
   const r = lint(body);
   assert.deepEqual(r.warn, [words], label + ': ' + JSON.stringify(r));

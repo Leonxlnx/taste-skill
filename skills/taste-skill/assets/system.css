@@ -314,11 +314,10 @@ footer.closing > :is(img, video, canvas, picture).layer {
 main > :is(section, .section):not(:where(.own, [data-own])) > picture.layer > img { width: 100%; height: 100%; object-fit: cover; }
 
 /* the statement: a main claim in its own section.section--thin (a moment's host or plain type),
-   set large, the label just above it: a section as tall as the words and the air round them. 12 to 20
+   set large, with no label above it: a section as tall as the words and the air round them. 12 to 20
    words: add .statement--short (larger still). Two statements never follow each other. A line under it
    (a .t-lead) stays the lead's size: only the sentence is set large, never the paragraph after it.
      <section class="section section--thin statement" id=".."><div class="wrap">
-       <p class="t-label">The house</p>
        <p class="statement__text">We are a family of four with six rooms and a shed of bikes.</p>
      </div></section> */
 main > section.statement > .wrap:not(.grid) { gap: var(--s-5); }

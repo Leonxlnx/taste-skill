@@ -998,15 +998,19 @@ function lintRead(R, isHtml) {
       add('FAIL','copy-eyebrows',[words || node.name],'a label above a heading','drop it; if the page truly needs the words (a chapter a reader navigates), put them in the heading’s own line and type');
     }
     // copy-heading-label (WARN): any other short line (six words at most, no full stop) set directly above an h1 or h2,
-    // outside a figure, nav, footer, form or link: small or tracked, it reads as a kicker all the same
+    // outside a figure, nav, footer, form or link: small or tracked, it reads as a kicker all the same. An announcement
+    // pill or badge (a link or not, up to twelve words) over the h1 or an h2 is told the same way
     const NOT_TEXT = /^(?:a|button|img|svg|picture|video|canvas|iframe|nav|ul|ol|dl|form|input|select|textarea|label|figure|figcaption|table|blockquote|h[1-6])$/;
+    const BADGE = /^(?:pill|badge|announce\w*|news)$|[-_](?:pill|badge|announce\w*)$/;
     const candidate = (n) => {
       const next = page.nodes[n.end];
-      if (!next || !/^h[12]$/.test(next.name) || n.inHeading || n.inLabel || labelled(n)) return false;
-      if (!/^(?:p|span|div|small|strong|b|em|i|time|mark)$/.test(n.name)) return false;
-      if (page.nodes.slice(n.start,n.end).some(x => NOT_TEXT.test(x.name))) return false;
+      const badge = (n.get('class') || '').split(/\s+/).some(c => BADGE.test(c));
+      if (!next || !/^h[12]$/.test(next.name) || n.inHeading || (n.inLabel && !(badge && n.name === 'a')) || labelled(n)) return false;
+      if (!/^(?:p|span|div|small|strong|b|em|i|time|mark)$/.test(n.name) && !(badge && n.name === 'a')) return false;
+      if (page.nodes.slice(n.start + 1,n.end).some(x => NOT_TEXT.test(x.name) && !(badge && x.name === 'svg'))) return false;
       if (page.nodes.slice(0,n.start).some(x => x.end > n.start && /^(?:figure|figcaption|nav|footer|form|button|a|label|dialog)$/.test(x.name))) return false;
       const words = page.nodes.slice(n.start,n.end).map(x => x.text).join(' ').replace(/\s+/g,' ').trim();
+      if (badge) return /[\p{L}\p{N}]/u.test(words) && words.split(' ').length <= 12;
       return /[\p{L}\p{N}]/u.test(words) && words.split(' ').length <= 6 && words.length <= 48 && !/[.!?…]$/.test(words);
     };
     for (const node of page.nodes) {

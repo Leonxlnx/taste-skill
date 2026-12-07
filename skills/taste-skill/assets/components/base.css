@@ -31,10 +31,6 @@
   border-radius: var(--r-lg);
   box-shadow: inset 0 1px 0 var(--cx-hi);
 }
-.cx-eyebrow {
-  display: inline-flex; align-items: center; gap: 8px;
-  font: 500 var(--t-label)/1.4 var(--font-text); color: var(--muted); letter-spacing: .01em;
-}
 .cx-title { font: 500 var(--t-card)/1.3 var(--font-text); letter-spacing: -.01em; color: var(--ink); margin: 0; }
 .cx-text { font-size: var(--t-small); line-height: 1.55; color: var(--muted); margin: 0; text-wrap: pretty; }
 .cx-num { font-variant-numeric: tabular-nums; }
