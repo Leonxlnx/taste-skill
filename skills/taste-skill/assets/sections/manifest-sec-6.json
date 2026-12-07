@@ -114,5 +114,24 @@
    "reveal:stagger"
   ],
   "summary": "Directory cards (mark, name, maker, two lines, a notify chip on the ones not ready); the last cell is a quiet request-yours card."
+ },
+ {
+  "id": "sec-integrations-api-list-beside-code",
+  "file": "assets/sections/sec-integrations-api-list-beside-code.html",
+  "kinds": [
+   "software",
+   "tech"
+  ],
+  "form": "integrations",
+  "needs": {
+   "calls": "3-5 API calls with a name, one line and a real sample each",
+   "words": "a heading"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "state:the sample swaps with the chosen call"
+  ],
+  "summary": "A heading over a list of API calls at the left (tabs, arrow keys); one code window at the right shows the chosen call and its answer, with a copy button."
  }
 ]
