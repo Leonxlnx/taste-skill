@@ -332,5 +332,36 @@
    "enter:the photograph settles from 104% to 100%"
   ],
   "summary": "One photograph of the workplace, edge to edge and a screen tall; one line on the pale top of the frame (careers, and the count of open roles in the quiet ink) and one link."
+ },
+ {
+  "id": "sec-careers-photo-tiles-caption-bar",
+  "file": "assets/sections/sec-careers-photo-tiles-caption-bar.html",
+  "kinds": [
+   "place",
+   "hospitality",
+   "shop",
+   "studio"
+  ],
+  "form": "careers",
+  "needs": {
+   "photos": "2 photographs of the work, 4:3",
+   "words": "a heading for screen readers; per tile one line (h3), its hours, one button",
+   "demoPhotos": [
+    {
+     "id": "m61664694",
+     "by": "Kate Remmer",
+     "alt": "Baker's hands holding a round loaf in a linen cloth"
+    },
+    {
+     "id": "m62289413",
+     "by": "Rhett Noonan",
+     "alt": "Buns and loaves behind the glass of a bakery counter"
+    }
+   ]
+  },
+  "motion": [
+   "reveal:stagger"
+  ],
+  "summary": "Two photographs of the work side by side; across the foot of each a bar on the page's ground with one line, its condition and an outlined button."
  }
 ]
