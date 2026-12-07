@@ -216,6 +216,31 @@
     "hover:press"
    ],
    "summary": "For software whose worth is the tools it joins: the heading in two very large centred lines in the muted ink, the round marks of four connected tools at the two ends of each line (one-colour marks on surface discs), then one line naming the tools, the button and its terms. On a phone the marks stand in one row over a plain heading."
+  },
+  {
+   "id": "close-text-left-quote-stack-right",
+   "part": "close",
+   "file": "assets/parts/close-text-left-quote-stack-right.html",
+   "kinds": [
+    "software",
+    "service",
+    "tech"
+   ],
+   "needs": {
+    "headline": true,
+    "line": "one paragraph",
+    "action": 1,
+    "terms": "one line",
+    "quotes": "3 short customer quotes (25 words at most) with name, role, firm and the firm's one-colour mark",
+    "names": "one line of customer names"
+   },
+   "motion": [
+    "reveal:lines",
+    "reveal:up",
+    "loop:cycle-7s-pausable",
+    "hover:press"
+   ],
+   "summary": "For a B2B product whose customers make the last argument: the heading, a paragraph, the button and its terms on the left; on the right a short stack of quote cards, the front one whole and the next two as edges under it, turning every 7 s (held on hover and focus, a pause button and three numbered buttons, never by itself under reduced motion), then the customer names in one quiet line. Without script the quotes stand as a list."
   }
  ]
 }
