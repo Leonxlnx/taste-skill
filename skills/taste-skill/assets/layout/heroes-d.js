@@ -88,3 +88,22 @@
     }
   }
 })();
+
+/*
+  picture-wall: hovering or focusing a tile writes its name (data-name) in the line under the h1; the line's own
+  words come back when the pointer or the focus leaves the wall.
+*/
+(() => {
+  for (const hero of document.querySelectorAll('.hero--picture-wall')) {
+    const line = hero.querySelector('.pw-line'), tiles = [...hero.querySelectorAll('.pw-tile[data-name]')];
+    if (!line || !tiles.length) continue;
+    const rest = line.dataset.rest || line.textContent;
+    const say = t => { line.textContent = t; };
+    for (const t of tiles) {
+      t.addEventListener('pointerenter', () => say(t.dataset.name));
+      t.addEventListener('focus', () => say(t.dataset.name));
+      t.addEventListener('pointerleave', () => say(rest));
+      t.addEventListener('blur', () => say(rest));
+    }
+  }
+})();

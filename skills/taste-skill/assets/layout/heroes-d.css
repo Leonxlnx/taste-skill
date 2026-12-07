@@ -17,6 +17,7 @@
   --hd-h1-list: clamp(24px, .762vw + 21.03px, 32px);       /* 32 / 24: list-hero, the line that says what the list is */
   --hd-h1-badge: clamp(24px, .571vw + 21.77px, 30px);      /* 30 / 24: badge-on-field, the one line under the badge */
   --hd-h1-slide: clamp(34px, 2.476vw + 24.34px, 60px);     /* 60 / 34: slider-stage, each slide's headline on its picture */
+  --hd-h1-wall: clamp(28px, 1.333vw + 22.8px, 42px);       /* 42 / 28: picture-wall, one line in the wall's gap */
 }
 /* a hero that sets its own top: under the header by --hd-top, the bottom by --hpadb */
 main > section.hero:is(.hero--menu-board, .hero--chooser, .hero--map-ground, .hero--cell-grid, .hero--list-hero,
@@ -418,3 +419,57 @@ main > section.hero.hero--slider-stage > img.sl-pic { position: absolute; z-inde
   .sl-pick b { font-size: var(--t-small); }
 }
 main:has(> .hero--slider-stage) > :not(.hero) h2 { font-size: min(var(--t-h2), calc(var(--hd-h1-slide) * .86)); }
+
+/* ---------------------------------------------------------------- picture-wall
+   Thirty to forty small square pictures tile the first screen in the container (10 columns at 1440, 8 at 1024, 6 on
+   a tablet, 3 on a phone; 8px apart, 6 on a phone), a few cells left empty on purpose (.pw-blank, wide screens
+   only, placed by hand so they scatter), and the words stand in a gap two rows tall in the middle of the wall (columns 2-9 at 1440): the h1 on one
+   line (42px), one line of place and hours and one button, centred. Each tile is a link to its stall or work; hovering
+   or focusing one lifts it (scale 1.06, 300ms ease-out) and writes its name in the line under the h1 (heroes-d.js;
+   the line returns when the pointer leaves). Two tall tiles flank the words (one row height across). A phone shows
+   nine tiles in three columns, two of them two by two: two rows, the words, three rows. */
+main > section.hero.hero--picture-wall { min-height: var(--vh100, 100svh); height: auto; max-height: none; display: flex; flex-direction: column;
+  --hd-top: var(--s-5); padding-bottom: var(--s-5); --pw-gap: var(--s-2); --pw-cols: 10; --pw-rows: 6; }
+.hero--picture-wall > .wrap { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; container-type: inline-size; }
+.pw { --pw-t: min(calc((100cqw - (var(--pw-cols) - 1) * var(--pw-gap)) / var(--pw-cols)),
+  calc((var(--vh100, 100svh) - var(--nav) - var(--hd-top) - var(--s-5) - (var(--pw-rows) - 1) * var(--pw-gap)) / var(--pw-rows)));
+  display: grid; grid-template-columns: repeat(var(--pw-cols), var(--pw-t)); grid-auto-rows: var(--pw-t); gap: var(--pw-gap);
+  justify-content: center; grid-auto-flow: row dense; }
+.pw-say { grid-column: 2 / span 8; grid-row: 3 / span 2; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+:root .hero.hero--picture-wall h1 { font-size: var(--hd-h1-wall); line-height: 1.08; text-wrap: balance; max-width: 24em; }
+.hero--picture-wall .pw-line { margin: var(--s-3) auto 0; max-width: none; font-size: var(--t-lead); color: var(--muted); min-height: 1.5em; }
+.hero--picture-wall .btn-row { margin-top: var(--s-5); justify-content: center; }
+.pw-tile { position: relative; display: block; overflow: hidden; border-radius: var(--r-sm); background: var(--surface);
+  transition: transform 300ms var(--ease); }
+.pw-tile img { width: 100%; height: 100%; object-fit: cover; }
+.pw-tile:hover, .pw-tile:focus-visible { transform: scale(1.06); z-index: 1; }
+.pw-tile:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .pw-tile { transition: none; } }
+/* the empty cells, placed by hand so they scatter (the tiles fill every other cell in order) */
+.pw-blank:nth-of-type(1) { grid-area: 1 / 3; } .pw-blank:nth-of-type(2) { grid-area: 1 / 8; } .pw-blank:nth-of-type(3) { grid-area: 2 / 5; }
+.pw-blank:nth-of-type(4) { grid-area: 2 / 10; } .pw-blank:nth-of-type(5) { grid-area: 5 / 2; } .pw-blank:nth-of-type(6) { grid-area: 5 / 7; }
+/* two tall tiles flank the words, so the row reads as one height (row-lines) */
+.pw-tile--tall { grid-row: 3 / span 2; } .pw-tile--l { grid-column: 1; } .pw-tile--r { grid-column: -2; }
+@media (max-width: 1279px) { .pw-blank { display: none; } }
+@media (min-width: 1024px) and (max-width: 1279px) {
+  main > section.hero.hero--picture-wall { --pw-cols: 8; }
+  .pw-say { grid-column: 2 / span 6; }
+  .pw-tile:nth-of-type(n + 35) { display: none; }
+}
+@media (max-width: 1023px) {
+  main > section.hero.hero--picture-wall { --pw-cols: 6; --pw-rows: 8; }
+  .pw-say { grid-column: 1 / -1; grid-row: 4 / span 2; }
+  .pw-tile--tall { grid-row: auto; grid-column: auto; }
+}
+@media (max-width: 639px) {
+  main > section.hero.hero--picture-wall { --pw-cols: 3; --pw-rows: 5; --pw-gap: 6px; --hd-top: var(--s-2); padding-bottom: var(--s-2); }
+  .pw { --pw-t: calc((100cqw - 2 * var(--pw-gap)) / 3); grid-template-rows: var(--pw-t) var(--pw-t) auto; }
+  .pw-say { grid-row: 3; padding-block: var(--s-4); }
+  .hero--picture-wall .btn-row { margin-top: var(--s-4); }
+  /* a phone: one large tile over two rows at the top left, one at the bottom right, nine tiles in all */
+  .pw-tile:nth-of-type(1) { grid-column: 1 / span 2; grid-row: 1 / span 2; }
+  .pw-tile:nth-of-type(5) { grid-column: 2 / span 2; grid-row: 4 / span 2; }
+  .pw-tile:nth-of-type(n + 10) { display: none; }
+  .hero--picture-wall .pw-line { font-size: var(--t-body); margin-top: var(--s-2); }
+}
+main:has(> .hero--picture-wall) > :not(.hero) h2 { font-size: min(var(--t-h2), calc(var(--hd-h1-wall) * .86)); }

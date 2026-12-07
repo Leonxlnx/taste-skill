@@ -479,6 +479,74 @@
    "aligns": [
     "left"
    ]
+  },
+  {
+   "id": "picture-wall",
+   "name": "A wall of small pictures with the words in a gap",
+   "from": "Markets, studios, shops and festivals whose first screen is a wall of many small square pictures, a few cells left empty, with the name and one line set in a gap left open in the middle of the wall",
+   "demo": "hero-picture-wall.html",
+   "job": "Show the range at once: thirty or more small pictures of real things (stalls, works, products) tile the screen, each a link, and the words stand in a gap in the middle. Hovering a picture writes its name in the line under the h1, so the wall reads as an index, not as decoration.",
+   "types": {
+    "place": 3,
+    "product": 2,
+    "service": 2,
+    "gaming": 1
+   },
+   "needs": [
+    "photo"
+   ],
+   "carry": [
+    "photos",
+    "list"
+   ],
+   "h1": {
+    "token": "--hd-h1-wall",
+    "size": [
+     42,
+     28
+    ],
+    "leading": 1.08,
+    "lines": [
+     1,
+     2
+    ],
+    "maxChars": 46
+   },
+   "grid": {
+    "wall": "the container, 10 square columns at 1440 (121px, 8px apart; 8 at 1024, 6 on a tablet, 3 on a phone), 6 rows from 24px under the header: 34 tiles, six cells left empty by hand (scattered, never two touching), every tile a link with one picture (cover), radius --r-sm",
+    "gap": "rows 3-4, columns 2-9 (2-7 at 1024; the full width on a tablet; row 3 on a phone): the h1 on one line, one line of place and hours at 20px (it shows the hovered tile's name), one button, all centred",
+    "tall": "two tiles over rows 3-4 at columns 1 and 10 flank the gap, so the middle row reads as one height",
+    "below": "a tablet: 6 columns, 8 rows, the gap across rows 4-5. A phone: 3 columns, one large tile (2 x 2) at the top left and one at the bottom right, nine tiles in all: two rows, the words, three rows"
+   },
+   "at1440": {
+    "hero": "900px tall. Content edges at x 80 and 1360.",
+    "h1": "42px on 1 line. Box 1008 × 45px at x 216, y 408.",
+    "lead": "20px. Box 387 wide, 1 line.",
+    "wall": "1280 × 765px at x 80, y 104: tiles 121px square, 8px apart; the gap 1022 × 250 at x 209, y 361."
+   },
+   "at390": {
+    "hero": "844px tall. Content edges at x 24 and 366.",
+    "h1": "28px on 2 lines. Box 342 × 60px at x 24, y 316.",
+    "lead": "16px. Box 310 wide, 1 line.",
+    "wall": "342 × 764px at x 24, y 68: tiles 110px (the large ones 226px); the words row 342 × 184 at y 300."
+   },
+   "moment": "hovering or focusing a tile lifts it (scale 1.06, 300ms ease-out) and writes its name in the line under the h1; the line's own words come back when the pointer leaves. Nothing moves at rest; no entrance beyond the dealt one. Reduced motion: no lift, the name still changes. No script: the line keeps its words.",
+   "moments": [],
+   "grounds": [],
+   "effects": [],
+   "mistakes": [
+    "fewer than twenty pictures, or pictures that are not the client's own finished things",
+    "tiles of different shapes and crops at desktop (one square format; the phone's two large tiles are the only exception)",
+    "the words lost among the tiles: keep the gap two rows tall and clear",
+    "more than six empty cells, or empty cells in a line",
+    "a scrim or a card behind the words: they stand in the gap on the page ground"
+   ],
+   "scales": [
+    "quiet"
+   ],
+   "aligns": [
+    "centre"
+   ]
   }
  ]
 }
