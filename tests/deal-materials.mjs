@@ -12,6 +12,7 @@ import { color } from '../skills/taste-skill/assets/effects/fx.js';
 import { dealScene, readScenes } from '../skills/taste-skill/scripts/moments.mjs';
 
 import { dealContent } from '../skills/taste-skill/scripts/content-deal.mjs';
+import { loadHeroes } from '../skills/taste-skill/scripts/lib/hero-sig.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../skills/taste-skill');
 const temp = process.env.TASTE_SKILL_TMP || os.tmpdir();
@@ -111,16 +112,37 @@ assert.deepEqual(JSON.parse(cli('scripts/effects.mjs', 'pick', '--page', 'produc
     for (const id of ids) assert.ok(Math.abs(got[id] - 100 / ids.length) <= 12, label + ': ' + id + ' took ' + got[id] + '% where ' + Math.round(100 / ids.length) + '% is even: ' + JSON.stringify(got));
   };
   const stats = (...flags) => cli('assets/layout/deal.mjs', ...flags, '--stats', '800');
-  for (const kind of ['tech', 'product']) even(kind + ' with a cut-out', shares(stats('--type', 'product', '--kind', kind, '--has', 'object'), 'heroes'), ['split', 'product']);
+  // the heroes that fit, computed here from heroes.json and its fragments (fold-heroes): a type weight above 0, every
+  // need met by the material, nothing avoided, every carry held, the triptych only with three subjects
+  const { heroes: all } = loadHeroes(path.join(root, 'assets/layout'));
+  const fitIds = (key, has, carry = []) => {
+    const h = new Set([...has, 'ground']);
+    return all.filter(x => (x.types[key] || 0) > 0 && x.needs.every(n => n.split('|').some(k => h.has(k))) && !(x.avoid || []).some(k => h.has(k))
+      && (x.carry || []).every(c => carry.includes(c)) && x.id !== 'triptych').map(x => x.id);
+  };
+  const fitting = out => (out.match(/^fitting heroes: \d+ \((.*)\)$/m) || [, ''])[1].split(', ').filter(Boolean).sort();
+  const evenOver = (label, out, ids) => {
+    assert.deepEqual(fitting(out), [...ids].sort(), label + ': the dealer fitting heroes differ from heroes.json and its fragments');
+    even(label, shares(out, 'heroes'), ids);
+  };
+  for (const kind of ['tech', 'product']) evenOver(kind + ' with a cut-out', stats('--type', 'product', '--kind', kind, '--has', 'object'), fitIds('product', ['object']));
   for (const temper of ['quiet', 'lively']) {
-    even('software with its UI (' + temper + ')', shares(stats('--type', 'software', '--kind', 'software', '--has', 'ui', '--temper', temper), 'heroes'), ['split', 'collage', 'centred']);
-    even('a service with photographs and a film (' + temper + ')', shares(stats('--type', 'service', '--kind', 'service', '--has', 'photo,film', '--temper', temper), 'heroes'), ['split', 'photo', 'film']);
-    even('a lively game with its setting (' + temper + ')', shares(stats('--type', 'software', '--kind', 'gaming', '--has', 'setting', '--illustrate', '--temper', temper), 'heroes'), ['split', 'photo']);
-    even('the place forms (' + temper + ')', shares(stats('--type', 'place', '--kind', 'place', '--has', 'photo', '--temper', temper), 'place forms'), ['band', 'bleed', 'split', 'name', 'foot']);
+    evenOver('software with its UI (' + temper + ')', stats('--type', 'software', '--kind', 'software', '--has', 'ui', '--temper', temper), fitIds('software', ['ui']));
+    evenOver('a service with photographs and a film (' + temper + ')', stats('--type', 'service', '--kind', 'service', '--has', 'photo,film', '--temper', temper), fitIds('service', ['photo', 'film']));
+    // a game's setting is stills of its world: the templates that need a photograph take it
+    evenOver('a lively game with its setting (' + temper + ')', stats('--type', 'software', '--kind', 'gaming', '--has', 'setting', '--illustrate', '--temper', temper), fitIds('gaming', ['setting', 'photo']));
+    // a place deals the place hero among every template that takes a place; its five forms are even when it is dealt
+    evenOver('a place with photographs and a priced list (' + temper + ')', stats('--type', 'place', '--kind', 'place', '--has', 'photo', '--carry', 'list,photos', '--temper', temper), fitIds('place', ['photo'], ['list', 'photos']));
+    even('the place forms (' + temper + ')', shares(stats('--type', 'place', '--kind', 'place', '--has', 'photo', '--hero', 'place', '--temper', temper), 'place forms'), ['band', 'bleed', 'split', 'name', 'foot']);
   }
-  // in one folder in a row each deal stays away from the last 6: three heroes take turns
-  const row = stats('--type', 'software', '--kind', 'software', '--has', 'ui').match(/^heroes, in a row \(away from the last 6\): (.*)$/m)[1];
-  assert.match(row, /^\w+ 33%, \w+ 33%, \w+ 33%$/, 'in a row: ' + row);
+  // a hero that carries a list is dealt only when the copy notes hold one
+  assert.ok(!fitting(stats('--type', 'place', '--has', 'photo')).includes('menu-board'), 'menu-board dealt without --carry list');
+  assert.ok(fitting(stats('--type', 'place', '--has', 'photo', '--carry', 'list')).includes('menu-board'), 'menu-board not dealt with --carry list');
+  // in one folder in a row each deal stays away from the last 6: the fitting heroes take turns
+  const rowOut = stats('--type', 'software', '--kind', 'software', '--has', 'ui');
+  const row = rowOut.match(/^heroes, in a row \(away from the last 6\): (.*)$/m)[1];
+  const k = fitting(rowOut).length;
+  for (const m of row.matchAll(/(\S+) (\d+)%/g)) assert.ok(Math.abs(Number(m[2]) - 100 / k) <= 2, 'in a row: ' + row);
   console.log('ok - the even deal: every fitting hero and place form takes a near-even share in a new folder, and takes turns in a row');
   // the axes (deal-1 item 3): the headline scale and the alignment are dealt per page within what the template takes
   // (heroes.json scales, aligns), evenly; a template with one alignment keeps it
@@ -181,7 +203,8 @@ assert.equal(fixture({}).demo.source,'Start a timer → tag the client → send 
 assert.equal(fixture({assets:new Set()}).demo,null);
 for (const page of ['place','service','product']) assert.equal(fixture({page}).gradient,null);
 assert.equal(fixture({page:'tech',hardware:true,assets:new Set(['object'])}).gradient.tier,'quiet');
-const hardwareEffect = planned('tech','--has','ground').effect;
+// (on the split: a template that brings its own colour field, such as wordmark-poster, takes no effect behind it)
+const hardwareEffect = planned('tech','--has','ground','--hero','split').effect;
 const catalogue = JSON.parse(fs.readFileSync(path.join(root,'assets/effects/index.json'),'utf8')).effects;
 assert(catalogue.find(e => e.id === hardwareEffect)?.kinds.includes('tech'));
 for (const id of ['caustics','painterly-landscape','dot-terrain','ridgeline','contour-lines','line-engraving']) {
@@ -281,10 +304,11 @@ for (const page of ['software', 'tech', 'gaming', 'product', 'service', 'place']
   const runIn = (script, folder, args, recent = shared) => execFileSync(process.execPath,[path.join(root,script),...args],{
     cwd:folder, encoding:'utf8', windowsHide:true, stdio:['ignore','pipe','pipe'], env:{...process.env,TASTE_SKILL_RECENT:recent},
   });
-  const weights = JSON.parse(fs.readFileSync(path.join(root,'assets/layout/heroes.json'),'utf8')).heroes;
+  const weights = loadHeroes(path.join(root,'assets/layout')).heroes;
   const materials = new Set(['ui','photo','film','ground','art']);
   const eligible = weights.filter(h => h.id !== 'place' && h.id !== 'triptych' && h.types.software > 0
-    && h.needs.every(n => n.split('|').some(k => materials.has(k))) && !(h.avoid || []).some(k => materials.has(k)));
+    && h.needs.every(n => n.split('|').some(k => materials.has(k))) && !(h.avoid || []).some(k => materials.has(k))
+    && (h.carry || []).every(c => c === 'list'));
   for (let i=0;i<14;i++) {
     const project = fs.mkdtempSync(path.join(dir,'project-'));
     const before = fs.existsSync(shared) ? JSON.parse(fs.readFileSync(shared,'utf8')) : {};

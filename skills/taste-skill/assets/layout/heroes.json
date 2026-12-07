@@ -790,7 +790,8 @@
    "types": {
     "service": 3,
     "software": 2,
-    "gaming": 0
+    "gaming": 0,
+    "place": 1
    },
    "needs": [
     "ground"

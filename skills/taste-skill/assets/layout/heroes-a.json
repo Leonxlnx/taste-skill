@@ -165,8 +165,10 @@
     "product": 1
    },
    "needs": [
-    "photo|film",
-    "facts"
+    "photo|film"
+   ],
+   "carry": [
+    "figures"
    ],
    "avoid": [],
    "h1": {

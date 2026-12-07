@@ -1023,7 +1023,7 @@ if (cmd === 'deal') {
     palette.accent = color.hex(opt('accent'));
   }
   const dealtHero = run(path.join(skill, 'assets/layout/deal.mjs'), [
-    '--type', pageType, '--kind', page, '--has', has, '--temper', temper,
+    '--type', pageType, '--kind', page, '--has', has, '--carry', [...carry].join(','), '--temper', temper,
     '--subjects', String(opt('subjects', 1)), ...(opt('no-recent') ? ['--no-recent'] : []),
     // a hero the brief prescribes is planned as given, so deal-drift holds the page to it (#223)
     // a kept deal names its hero and form: printed again, never dealt or recorded again
@@ -1083,7 +1083,10 @@ if (cmd === 'deal') {
   const sceneClose = motion.sceneFits.includes('close');
   const effectRequest = opt('effect') === 'ask' || /\b(?:add|use|want|include|with|show)\s+(?:an? |a subtle |a quiet )?(?:shader|background effect|canvas background)\b/i.test(briefWords);
   const { dealContent } = await import('./content-deal.mjs');
-  const occupiedHero = variant === 'wide' || hero.window && assets.has('ui') || ['photo','film','place','collage','triptych'].includes(hero.id) || ['split','product'].includes(hero.id) && assets.has('photo');
+  // (a template from a group fragment, heroes-<g>.json, is built whole with its own ground, picture or type: a dealt
+  // gradient or effect goes behind it only when its entry lists a tech ground, as a type-led one on a plain ground does)
+  const ownHero = !!heroFiles.css && !(hero.grounds || []).some(g => g && g.only === 'tech');
+  const occupiedHero = variant === 'wide' || hero.window && assets.has('ui') || ['photo','film','place','collage','triptych'].includes(hero.id) || ['split','product'].includes(hero.id) && (assets.has('photo') || page === 'gaming' && assets.has('setting')) || ownHero;
   // heroTaken: a product window, a full-bleed photograph or a drawn world fills the hero, so a show gradient there would
   // glow behind the product view (mockup-glow) or vanish under the picture; it goes to the closing band (r11 Lumen, Moss)
   let { parts, gradient, demo, tools } = dealContent({ page, hardware: trade === 'hardware' || ['hardware','device'].includes(pageArg),
@@ -1255,7 +1258,8 @@ if (cmd === 'deal') {
   // the closest finished pair in assets/craft/pairs for each visual the plan names (references/craft.md): the builder
   // opens it before drawing and sets its own crops beside it in the polish rounds
   const dark = !!(palette.bg && color.isDark(palette.bg));
-  const heroPairRaw = page === 'gaming' ? (assets.has('art') ? null : 'game-hero')
+  // (a template from a group fragment is its own finished pair: its demo)
+  const heroPairRaw = heroFiles.css ? null : page === 'gaming' ? (assets.has('art') ? null : 'game-hero')
     : physical ? (assets.has('photo') ? 'callout' : 'camera')
     : hero.window || variant === 'wide' || (['software', 'tech'].includes(page) && assets.has('ui')) ? (dark ? 'dark-hero' : 'product-window')
     : ['statement', 'word', 'centred', 'editorial'].includes(hero.id) && !picture ? 'type-hero'
