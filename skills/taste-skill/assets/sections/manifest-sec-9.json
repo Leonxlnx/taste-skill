@@ -351,5 +351,33 @@
    "hover:zoom"
   ],
   "summary": "The journal as a tight mosaic: two rows of 400px-high photograph cards 12px apart, 7 and 5 columns then three equal ones, each with its date and its title in the display face at the lower left on a dark fade rising from the card's foot; the whole card is the link; on a phone the cards stack 280px high."
+ },
+ {
+  "id": "sec-shop-colour-panel-with-divided-cells",
+  "file": "assets/sections/sec-shop-colour-panel-with-divided-cells.html",
+  "kinds": [
+   "product",
+   "place"
+  ],
+  "form": "shop",
+  "needs": {
+   "photos": "4, each a product shot on plain white (set with multiply on the band; --pos on the figure centres the object)",
+   "goods": "4: a name and a price",
+   "ground": "the section's own: a 20% tint of the accent",
+   "lead": "none",
+   "demoPhotos": [
+    "assets/photos/img/m61806738-1200.webp",
+    "assets/photos/img/m58812107-1200.webp",
+    "assets/photos/img/m61819083-1200.webp",
+    "assets/photos/img/m61805714-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "hover:zoom"
+  ],
+  "summary": "The whole section is a band in a tint of the brand colour: the heading and the shop link on top, then four product cells in one row parted only by thin vertical lines; each product is a photograph shot on white set with multiply, so its ground takes the band's colour and the object sits directly on it, the name and price under; on a phone two by two with a line between columns and rows."
  }
 ]
