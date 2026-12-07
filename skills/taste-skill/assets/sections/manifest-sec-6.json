@@ -677,5 +677,38 @@
    "reveal:up"
   ],
   "summary": "One dark photograph of the room edge to edge; at its lower left a question and its answer as the heading, one paragraph and the one action set large in the display face (the line to write to)."
+ },
+ {
+  "id": "sec-events-narrow-title-two-photos",
+  "file": "assets/sections/sec-events-narrow-title-two-photos.html",
+  "kinds": [
+   "place",
+   "hospitality",
+   "shop",
+   "studio"
+  ],
+  "form": "events",
+  "needs": {
+   "photos": "2 photographs, one per happening, that hold an upright crop",
+   "words": "a heading, one line; per happening a name, a date line, a button",
+   "demoPhotos": [
+    {
+     "id": "m61660299",
+     "by": "Kim Cruickshanks",
+     "alt": "Dark sourdough loaves on a table with flowers behind"
+    },
+    {
+     "id": "m64480682",
+     "by": "Lum3n.com",
+     "alt": "Cinnamon buns piled on a plate on a wooden table"
+    }
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "hover:the photograph grows 2%"
+  ],
+  "summary": "The title in two lines in a narrow left column with one line under it; beside it two upright photographs, each with the happening's name, its date and an outlined button."
  }
 ]
