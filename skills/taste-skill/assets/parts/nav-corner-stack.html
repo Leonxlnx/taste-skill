@@ -10,10 +10,12 @@
 <link rel="stylesheet" href="../sections/sections.css">
 <style data-part>
 /* nav-corner-stack: no bar and nothing fixed. On the page's .wrap, 32px from the top: a column of links at the left
-   (15px, rows 28px apart), the wordmark in the display face at the right. It scrolls away with the first screen. */
+   (15px, rows 28px apart) at the right, the wordmark in the display face at the left, on the page's left line (the
+   .nav__logo stands on it, as the gate's layout check asks of every nav but the split one). It scrolls away with the
+   first screen. */
 :root:has([data-part="nav-corner-stack"]) { --nav: 0px; }
 [data-part="nav-corner-stack"] {
-  position: absolute; inset: 0 0 auto 0; z-index: 50; padding-top: var(--s-6); color: var(--ink);
+  position: absolute; inset: 0 0 auto 0; z-index: 50; height: auto; padding-top: var(--s-6); background: none; color: var(--ink);
   & .cs { position: relative; display: flex; justify-content: space-between; align-items: start; }
   /* a column on purpose: each link is its own row (a span that lays nothing out), not one row that wrapped */
   & .cs__links { display: grid; }
@@ -21,7 +23,7 @@
   & .cs__links a { display: flex; align-items: center; height: 28px; font-size: 15px; font-weight: 500; transition: transform var(--m-state) var(--m-ease); }
   & .cs__links a:hover { transform: translateX(6px); }
   & .cs__links a[aria-current] { text-decoration: underline; text-underline-offset: .25em; }
-  & .cs__name { display: inline-flex; align-items: center; min-height: 44px; font: var(--display-weight) 44px/1 var(--font-display); letter-spacing: var(--display-tracking); }
+  & .cs__name { order: -1; display: inline-flex; align-items: center; min-height: 44px; font: var(--display-weight) 44px/1 var(--font-display); letter-spacing: var(--display-tracking); }
   & .cs__menu { display: none; }
 }
 @media (max-width: 1023px) {
@@ -56,7 +58,7 @@
 </style>
 </head>
 <body class="brand-studio ground-base">
-<header data-part="nav-corner-stack" data-menu-until="1024">
+<header class="nav" data-part="nav-corner-stack" data-menu-until="1024">
   <div class="wrap cs">
     <a class="skip-link" href="#top">Skip to content</a>
     <nav class="cs__links" id="cs-links" aria-label="Main" data-menu-panel>
@@ -67,7 +69,7 @@
       <span><a href="#jobs">Jobs</a></span>
       <span><a href="#contact">Contact</a></span>
     </nav>
-    <a class="cs__name" href="#top">Field Office</a>
+    <a class="cs__name nav__logo" href="#top">Field Office</a>
     <button class="cs__menu" type="button" data-menu-button aria-expanded="false" aria-controls="cs-links" aria-label="Menu" data-close-label="Close menu">Menu</button>
   </div>
 </header>

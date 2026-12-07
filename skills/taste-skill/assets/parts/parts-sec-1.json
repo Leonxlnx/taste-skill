@@ -439,7 +439,7 @@
     "hover:indent",
     "menu:full-sheet"
    ],
-   "summary": "No bar: the links stand one under another as a small column at the top left, the wordmark large in the opposite corner, both on the page ground and both scrolling away with the first screen. On a phone the wordmark and the word Menu, which opens a full sheet of large links."
+   "summary": "No bar: the wordmark large at the top left, on the page's left line, the links one under another as a small column in the opposite corner, both on the page ground and both scrolling away with the first screen. On a phone the wordmark and the word Menu, which opens a full sheet of large links."
   },
   {
    "id": "nav-corners",
