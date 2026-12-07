@@ -264,5 +264,30 @@
       "hover:line"
     ],
     "summary": "A booking taken by telephone: on the dark ground the heading at the left and two quiet lines at the right, then three branches side by side, each its name, the telephone number at display size as one tap-to-call link and the street and hours under it. No form and no bar. At 390 each branch is a full-width row on a quiet fill."
+  },
+  {
+    "id": "sec-booking-gift-card-as-object",
+    "file": "assets/sections/sec-booking-gift-card-as-object.html",
+    "kinds": [
+      "place",
+      "service",
+      "product"
+    ],
+    "form": "booking",
+    "needs": {
+      "photos": 0,
+      "form": "amount (3 radio pills), email",
+      "gift": "what the card is good for, in three steps",
+      "headline": true
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:up",
+      "reveal:scale",
+      "state:choose",
+      "hover:lift",
+      "hover:press"
+    ],
+    "summary": "A gift bought in the section, the gift shown as the thing itself: at the left the heading, one line and a real form of three amounts as radio pills, the email the card goes to and the button; at the right the gift card as a printed paper slip built in HTML, with the house name, what it is good for in display type (it follows the chosen amount without script), two lines to write names on and its number. At 390 it stands between the heading and the form."
   }
 ]
