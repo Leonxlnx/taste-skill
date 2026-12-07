@@ -112,15 +112,15 @@
    },
    "grid": {
     "markup": "section.hero.hero--split-halves.colour-half.ground-brand > .edge-photo (the photograph) + .wrap > .hero-text.edge-copy (the words): the kit's colour-half, which the gate's edge-picture and edge-words rules read",
-    "photo": "x 0-720 from under the bar to the fold (.edge-photo, top: the nav), object-fit cover (set --ly-pos so the subject survives the square)",
+    "photo": "x 0-720 from under the bar to the hero's foot (.edge-photo, top: the nav), object-fit cover (set --ly-pos so the subject survives the square); on a desktop the hero is 95% of the screen, so the half picture ends over the content line 24px above the fold (the gate's SR-1 T4 FAILs a half picture on the fold)",
     "field": "the section's ground: oklch(from the accent, lightness .45 at most) with white ink, so any dealt accent holds 7:1; the words on columns 8-12 (x 841), centred in the height",
     "h1": "min(84px, 16.5cqi of the words' column): 84 at 1440, 57 at 1024, two lines",
     "actions": "two kit buttons: the primary white with the field's colour as its words, the secondary outlined white (overriding system.css's brand-ground pair, whose inverse action may be the accent itself); then the address and hours in 14px",
     "below": "under 1024 the halves stack: the photograph first (40% of a tablet's screen, 32% of a phone's), then the field, the hero as tall as that"
    },
    "at1440": {
-    "hero": "900px tall: the photograph 720 x 828 at x 0, y 72; the field the right half.",
-    "h1": "84px on 2 lines. Box 519 x 165px at x 841, y 242.",
+    "hero": "855px tall (95% of the screen): the photograph 720 x 783 at x 0, y 72; the field the right half; the next section's ground under both.",
+    "h1": "84px on 2 lines. Box 519 x 165px at x 841, y 220.",
     "lead": "20px on 3 lines, 385 wide.",
     "actions": "two 44px buttons 48px under the lead; the address and hours 64px under them."
    },

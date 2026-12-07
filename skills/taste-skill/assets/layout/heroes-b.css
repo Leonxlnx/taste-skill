@@ -69,8 +69,9 @@ main > .hero--centred-statement { height: clamp(calc(var(--vh100, 100svh) * .72 
    (columns 8-12). The field is the brand colour deepened to oklch lightness .45 at most so the white words keep 7:1
    whatever accent is dealt; the buttons on it are white and outlined white. The h1 is capped at 16.5cqi of its
    column so it keeps two lines at 1024. Below 1024 the halves stack: the photograph first (40% of a tablet's
-   screen, 32% of a phone's), then the field, the hero as tall as that. */
-main > .hero--split-halves { height: var(--vh100, 100svh); min-height: 600px; padding: var(--nav) 0 0;
+   screen, 32% of a phone's), then the field, the hero as tall as that. On a desktop the hero is 95% of the screen, the
+   next section's ground under it. */
+main > .hero--split-halves { height: calc(var(--vh100, 100svh) * .95); min-height: 600px; padding: var(--nav) 0 0;   /* 95% of the screen: a half picture that is not full bleed ends over the hero content line, 24px above the fold (SR-1 T4) */
   --bg: oklch(from var(--p-accent) min(l, .45) c h); --ink: #ffffff; --accent: #ffffff; --action: #ffffff; --action-ink: oklch(from var(--p-accent) min(l, .45) c h); }
 main > .hero--split-halves > .edge-photo { top: var(--nav); height: auto; bottom: 0; overflow: hidden; }
 .hb-halves__pic img { width: 100%; height: 100%; object-fit: cover; object-position: var(--ly-pos, 50% 50%); }
