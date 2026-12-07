@@ -44,6 +44,28 @@
    "summary": "The whole footer is one outlined capsule, about 920px wide, centred on the dark ground with nothing else around it. Its first row holds the name, the channels as words and one outlined pill with an arrow; its second row, set smaller, the few links and the legal line. On a phone the capsule becomes a rounded card with the same two parts stacked."
   },
   {
+   "id": "footer-colour-centre",
+   "part": "footer",
+   "file": "assets/parts/footer-colour-centre.html",
+   "kinds": [
+    "product",
+    "place",
+    "software"
+   ],
+   "needs": {
+    "name": "the name, one or two words",
+    "line": "one sentence of at most 10 words",
+    "links": "6 to 8, in two groups of three or four",
+    "legal": "the legal line and one or two legal links"
+   },
+   "motion": [
+    "reveal:lines",
+    "reveal:stagger",
+    "hover:underline"
+   ],
+   "summary": "The footer takes the brand ground from edge to edge: the brand colour on a lively page, the dark field on a quiet one. The name stands large in its middle with one sentence under it, centred; a short column of links sits at each side on the content edges, level with the name. The legal line closes it as one small row. On a phone the name comes first and the two columns sit side by side under it."
+  },
+  {
    "id": "footer-numbered-index",
    "part": "footer",
    "file": "assets/parts/footer-numbered-index.html",
