@@ -635,7 +635,7 @@ if (['plan', 'deal'].includes(cmd)) {
   if (action !== undefined && !['booking', 'order', 'trial', 'visit', 'contact', 'link'].includes(action)) { console.error('start: --action needs booking, order, trial, visit, contact or link'); process.exit(2); }
   if (actionArg === undefined && action === 'link') console.log('start: the armed primary "' + inferredPrimary + '" is a link (store, download, install or sign-up): dealt as --action link, no form.');
   if (opt('hero') !== undefined) {
-    const heroIds = JSON.parse(fs.readFileSync(path.join(here, '..', 'assets', 'layout', 'heroes.json'), 'utf8')).heroes.map((h) => h.id);
+    const heroIds = (await import('./lib/hero-sig.mjs')).loadHeroes(path.join(here, '..', 'assets', 'layout')).heroes.map((h) => h.id);
     if (!heroIds.includes(opt('hero'))) { console.error('start: --hero needs one of ' + heroIds.join(', ')); process.exit(2); }
   }
 }
@@ -1034,11 +1034,12 @@ if (cmd === 'deal') {
     '--subjects', String(opt('subjects', 1)), ...(opt('no-recent') ? ['--no-recent'] : []),
     // a hero the brief prescribes is planned as given, so deal-drift holds the page to it (#223)
     // a kept deal names its hero and form: printed again, never dealt or recorded again
-    ...(keep ? ['--hero', keep.hero, ...(keep.heroForm ? ['--form', keep.heroForm] : []), '--no-record'] : typeof opt('hero') === 'string' ? ['--hero', opt('hero')] : []),
+    ...(keep ? ['--hero', keep.hero, ...(keep.heroForm ? ['--form', keep.heroForm] : []), ...(keep.heroScale ? ['--scale', keep.heroScale] : []), ...(keep.heroAlign ? ['--align', keep.heroAlign] : []), ...(keep.heroBook ? ['--book-place', keep.bookPlace || 'foot'] : []), '--no-record'] : typeof opt('hero') === 'string' ? ['--hero', opt('hero')] : []),
     ...(opt('view') === 'wide' ? ['--view','wide'] : []), ...(page === 'gaming' && !assets.has('art') ? ['--illustrate'] : []), '--history', path.join(dir, 'layout-history.json'),
     ...(action ? ['--action', action] : []), ...(bookingSubject ? ['--booking', bookingSubject] : []), ...(opt('no-record') && !keep ? ['--no-record'] : []),
   ]);
-  const { hero, form, book, peekLine, bookLine } = dealtHero;
+  // the headline scale and alignment deal.mjs dealt within the template's (deal-1 item 3): printed, recorded, measured
+  const { hero, form, book, bookPlace, peekLine, bookLine, scale: heroScale, align: heroAlign, scaleLine, alignLine } = dealtHero;
   const variant = keep ? keep.heroVariant || null : dealtHero.variant;
   const peek = keep ? !!keep.heroPeek : dealtHero.peek;
   const ownFormClose = opt('last-section') === 'form';
@@ -1152,7 +1153,7 @@ if (cmd === 'deal') {
   const ideaDeck = lib('ideas.json');
   const ideas = keep ? (keep.ideas || []).map(id => ideaDeck.find(s => s.id === id)).filter(Boolean) : dealIdeas(h, carry);
   h.stories = frameHistory.stories;
-  // the reference library (references/library.md): 4 to 6 section patterns on the section rows, 2 hero blueprints and
+  // the reference library (references/library.md): 4 to 6 section patterns on the section rows (no hero: one is dealt) and
   // 3 to 4 motion moves, seeded and kept off this folder's recent ones; a kept deal keeps them
   const kitSections = (await import('./lib/kit-manifest.mjs')).kitManifest(skill);
   // a chapters or two-part-promise page changes ground only where a chapter or half begins (the dealt pattern stays in the history)
@@ -1308,7 +1309,7 @@ if (cmd === 'deal') {
     rhythm,
     actionColour, footerWordmark, headline, ...(requestedMascot ? {mascot: placements} : {}), ...(shows ? {shows} : {}),
     version: '2.5.4', kind: page, pageType, trade: trade || null, temper, temperWhy, sections, palette: artPalette ? "art" : palette.id, type: type.id,
-    hero: hero.id, ...(variant ? {heroVariant:variant} : {}), ...(form ? { heroForm: form } : {}), heroPeek: peek, heroBook: book, entrance: entrance.id, reveals, nav: layout.nav, footer: layout.footer,
+    hero: hero.id, ...(variant ? {heroVariant:variant} : {}), ...(form ? { heroForm: form } : {}), heroScale, ...(heroAlign ? { heroAlign } : {}), heroPeek: peek, heroBook: book, ...(book && bookPlace ? { bookPlace } : {}), entrance: entrance.id, reveals, nav: layout.nav, footer: layout.footer,
     close, buttons: layout.buttons, mark: layout.mark, grounds: layout.grounds, density: layout.density,
     align: gradient?.slot === 'close' && layout.align !== 'left' ? 'centred heads on proof, left on the closing band' : layout.align, pictures: layout.pictures, compositions: comps, own: sections < 6 ? 1 : 2,
     ideas: ideas.map(s => s.id), sub: Object.keys(sub), moments: motion.picks.map(m => m.id), rides: motion.rides, thirds: motion.thirds || {}, big,
@@ -1342,7 +1343,8 @@ if (cmd === 'deal') {
   console.log(pad + 'thread: ' + story.thread);
   console.log(pad + 'not this: ' + story.fake);
   console.log(pad + 'Take it, or another shape from ' + ref + '/library/stories.json when the brief fits it better (the table in references/story.md): deal again with --story <id> to match the story in your notes (the story only: every other dealt part is kept), and say why on plan line 3. Write the ## Story block in the copy notes first.');
-  if (['software','tech'].includes(page) && assets.has('ui') && !variant) line('view','For one wide timeline, schedule or board, deal again with --view wide.');
+  // (no invitation to --view wide: the model took it on 7 of 28 pages and it forced the headline above the window; the
+  // flag still shapes the centred hero's window when the deal gives that hero)
   // the signature move is written before the deal (SKILL.md step 3): the plan reads it back, or says it is missing
   // (r8: the order of steps let a builder write it after the deal, while the plan said "before the build")
   const signatureLine = (() => { try { return (fs.readFileSync(path.join(dir, 'copy.md'), 'utf8').match(/^Signature:[ \t]*(#[^|\r\n]+\|[^\r\n]{10,})$/m) || [])[1] || ''; } catch { return ''; } })();
@@ -1354,7 +1356,10 @@ if (cmd === 'deal') {
   if (variant==='wide') line('hero',hero.id+' with data-view="wide" and class hero--peek: copy the frame from '+ref+'/assets/layout/wide-view.html and show the project’s working view. Keep labels beside their values on phones.' + heroPairLine);
   else if (variant==='world') line('hero',hero.id+' with data-view="world": copy the hero from '+ref+'/assets/expressive/demo.html. Use the supplied or illustrated world edge to edge with the game name as lettering on a plate. Under 1024px the drawing stands as a band above the words (layout.css), so a tablet and a phone show a slice of it: name the subject\'s place with data-focus="x y" on the svg (fractions of the drawing; layout.js keeps that point in view at every width) and look at the 390 shot, or draw a phone composition of its own.' + heroPairLine);
   else line('hero', hero.id + (form ? ' data-form="' + form + '"' : '') + ': copy the hero section of ' + ref + '/assets/layout/' + hero.demo + (form === 'foot' ? ' · Use a photograph with a calm lower left at both crops. Fall back to bleed when it has none.' : '') + (['split','collage'].includes(hero.id) && page === 'software' && headline === 'across' ? ' · For a work-led window add data-work-window.' : '') + (peek ? ' · ' + peekLine : '') + (sceneHero ? '. Use the dealt scene for the hero visual and entrance.' : '') + heroPairLine);
-  if (book) console.log('  ' + bookLine);
+  line('hero size', scaleLine);
+  if (alignLine) line('hero align', alignLine);
+  // where the booking bar stands, dealt per page (deal.mjs BOOK_PLACES); the gate's book-match holds the page to it
+  if (book) line('booking', comps.form === 'close-form' ? bookLine : String(bookLine).replace('the full form at the close', 'the full form in its ' + comps.form + ' section (the dealt form composition)'));
   if (action === 'trial') line('destination','Use a link button to the app. With no address use https://app.brand.example/signup and data-needs="sign-up address". List it first under Client must supply.');
   if (action === 'link') line('destination','Use a link button to the store, download or app page. With no address use a reserved URL such as https://store.brand.example/ and data-needs="store address". List it first under Client must supply. No form.');
   if (page === 'service') line('work', 'Use supplied project titles or caption the kinds of work. List every stand-in with its section first under Client must supply. Give process steps their deliverables and only durations from the brief.');
@@ -1403,7 +1408,7 @@ if (cmd === 'deal') {
   if (!techPage || assets.has('photo')) line('photos', "show the subject itself with client pictures, a built view or a matching photograph (references/photos.md)");
   line('reveals', reveals === 'rise' ? 'rise · every content section reveals as it enters: data-reveal="lines" on its h2 (the lines rise from a mask), "stagger" on a list or grid and "up" on a block (the content follows 60 to 90ms apart), "clip" or "scale" on a picture frame (the kit sections in assets/sections carry them); 600 to 900ms on cubic-bezier(.16,1,.3,1), travel 16 to 32px, never a bounce. With reduced motion everything sits in place; with no script everything is visible (references/motion.md)'
     : reveals === 'fade' ? 'fade · mark one section content block data-reveal="fade".' : 'none');
-  // the library deal: section patterns on their rows, hero alternatives and motion moves, each with its blueprint
+  // the library deal: section patterns on their rows and motion moves, each with its blueprint
   line('library', 'dealt from the studied sites (references/library.md). Build each pattern on its row with data-pattern="<id>" on the <section>: take its structure and numbers, never a site\'s words. To swap one, write "Pattern: <dealt id> -> <other id> | <why>" in .taste-skill/copy.md and build that one: another library pattern (node ' + ref + '/scripts/library.mjs search finds one) or a finished kit section of a form the row takes (' + ref + '/assets/sections/manifest.json); a dealt pattern neither built nor swapped FAILs pattern-missing at the gate.');
   const formName = f => String(f || '').replace(/-/g, ' ');
   const kitEntry = id => kitSections.find(m => m && m.id === id);
@@ -1419,7 +1424,8 @@ if (cmd === 'deal') {
     ? 'heading centred: this pattern\'s own alignment wins inside its section. Set data-align="centre" on its <section> beside data-pattern and .section-head--center on its heading block; the align line holds everywhere else.'
     : plan.align !== 'left' ? 'heading on the left: this pattern\'s own alignment wins inside its section, whatever the align line says.' : '';
   library.sections.forEach((s, i) => { line('pattern ' + (i + 1), s.id + ' on ' + s.row + ': ' + s.why); if (alignNote(s)) console.log(pad + alignNote(s)); blue(s.id, s.kit); });
-  library.heroes.forEach((x, i) => { console.log('  hero option ' + (i + 1) + '  ' + x.id + ' (' + formName(x.form) + '): an alternative to the dealt hero when the content suits it better (then data-pattern="' + x.id + '" on the hero)'); blue(x.id, x.kit); });
+  // one hero to build, the dealt one: no alternative hero is printed beside it (deal-1 item 2: the builder took its
+  // favourite whenever one was offered). A kept plan from before keeps its options in plan.json, unprinted.
   const groundName = g => ({ 'ground-surface': 'tint', 'ground-inverse': 'dark', 'ground-brand': 'brand' })[g] || g;
   const turnTo = [...new Set(plan.grounds?.bySection || [])].filter(g => g !== 'page').map(groundName);
   library.motion.forEach((m, i) => { line('move ' + (i + 1), m.id + ' (' + m.kind + ') on ' + m.on + (m.kind === 'colour-turn' ? ': it turns that section to the dealt ' + (turnTo.join(' or ') || 'second') + ' ground (put that ground there), never a colour of its own' : ''));

@@ -53,7 +53,7 @@ Keep the kind and frame in the working plan. Only the section rows go into `sect
 | Projects, rooms or goods with facts | Case rows or an index with a fact line per item |
 | Two states | Toggle or divider |
 | Hours or a schedule | Print identical days together. Use a day bar only for differences |
-| A dated stay, table or class | Booking bar on the hero, full form at the close |
+| A dated stay, table or class | Booking bar where the PLAN's booking line puts it (dealt per page), full form at the close |
 | Goods sold here | Configurator or order pad within the first three sections |
 | Photographs with words | A composition from `sections-library.md` |
 
@@ -64,7 +64,7 @@ Keep the kind and frame in the working plan. Only the section rows go into `sect
 - **One idea per section,** one h2, one action at most besides the main one (a pair only in the
   hero, or where a product needs "compare" beside "buy"). A long section holds one list, table or
   form, or one idea in two groups, never two ideas.
-- **Main action.** Use the same words in the nav, hero, phone bar and wherever the visitor completes it. For orders put the controls early. For dated stays, tables and classes dock the booking bar on the hero and keep the full form at the close.
+- **Main action.** Use the same words in the nav, hero, phone bar and wherever the visitor completes it. For orders put the controls early. For dated stays, tables and classes put the booking bar where the PLAN's booking line says and keep the full form at the close.
 - **Merge short blocks.** Put a quote, logo row or short FAQ with the section it belongs to. A text moment rides on an existing h2 or the close. Only the page's main claim may stand alone, once, in a thin statement section; on a story with a turn, the turn may be that one statement instead.
 - **Repeats:** a card layout (2x2, bento, three cards, split card, open tiles) at most twice a page;
   neighbours never share a layout (on a `chapters` page the chapters may share one scaffold when each
@@ -165,7 +165,7 @@ In `street-large`, use the supplied street as the visit heading. With only a dis
 - **Hero:** the place hero in its dealt form (`layout-v4.md` section 3). What, where and one fact: an
   h1 with the place's own voice, never the brief's category ("Bread out of the oven before the
   street wakes up", not "Bakery in Leith"; the kind and the street go in the sub-line), 48 characters at most; sub-line "Sourdough, rye and cardamom buns from 7:30,
-  Tuesday to Sunday." (80 at most). For a stay, table or class, the hero's booking button belongs to `.hero-book` (`layout-v4.md`).
+  Tuesday to Sunday." (80 at most). For a stay, table or class, the booking button belongs to the `.hero-book` bar in its dealt place (`layout-v4.md`).
 - **Visit** (`data-place="visit"`, `id="visit"`) near the top:
   put the address, routes and opening hours where visitors can find them. Give directions to a supplied street, an area link for a district, and a call link only for a supplied phone. Print matching opening hours together. Use a day bar only when days differ. `[data-open-now]` requires supplied hours. Mark assumed hours `data-assumed` and leave them as text.
 - **Map** only when the brief gives the street: `fx-map` baked still (`effects-creative.md`) in the

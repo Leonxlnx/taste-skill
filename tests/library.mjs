@@ -139,8 +139,8 @@ for (const kind of ['place', 'software', 'service', 'product', 'tech', 'gaming']
       if (!content.ui) assert.ok(!['product-view', 'product-tour'].includes(p.form), kind + ': a UI form with no UI');
       seen.add(s.id);
     }
-    assert.equal(d.heroes.length, 2, kind + ' heroes');
-    for (const x of d.heroes) assert.ok(byId.get(x.id)?.deal && (GL_OK.includes(kind) || !byId.get(x.id).webgl), kind + ': hero ' + x.id);
+    // no hero beside the dealt one (deal-1 item 2): an alternative handed the choice back to the builder
+    assert.equal(d.heroes.length, 0, kind + ': the library dealt hero alternatives ' + JSON.stringify(d.heroes));
     const moves = d.motion.map(m => byId.get(m.id));
     assert.ok(d.motion.length >= 3 && d.motion.length <= 4, kind + ' dealt ' + d.motion.length + ' moves');
     assert.equal(moves[0].kind, 'text-split-reveal', kind + ': the first move is no text split reveal');
@@ -200,11 +200,12 @@ fs.writeFileSync(path.join(dir, '.taste-skill/sections.txt'), ['Hero | family sp
 const plan = spawnSync(process.execPath, [path.join(root, 'scripts/start.mjs'), 'plan', '--page', 'place', '--trade', 'bakery', '--carry', 'photos,list', '--seed', 'lib-plan', '--no-recent'], { cwd: dir, encoding: 'utf8', windowsHide: true, timeout: 60000 });
 assert.equal(plan.status, 0, plan.stderr);
 const p = JSON.parse(fs.readFileSync(path.join(dir, '.taste-skill/plan.json'), 'utf8'));
-assert.ok(p.patterns && p.patterns.sections.length >= 3 && p.patterns.heroes.length === 2 && p.patterns.motion.length >= 3, 'plan.json patterns: ' + JSON.stringify(p.patterns));
+assert.ok(p.patterns && p.patterns.sections.length >= 3 && p.patterns.heroes.length === 0 && p.patterns.motion.length >= 3, 'plan.json patterns: ' + JSON.stringify(p.patterns));
 assert.ok(p.patterns.sections.every(s => ['Bakes', 'Room', 'Baker', 'Week', 'Visit'].includes(s.row)), 'a pattern off the content rows: ' + JSON.stringify(p.patterns.sections));
 const out = plan.stdout.slice(plan.stdout.indexOf('==== PLAN'));
 for (const s of p.patterns.sections) assert.ok(out.includes(s.id + ' on ' + s.row + ': '), 'the PLAN does not print ' + s.id);
 assert.ok(/^ {15}recipe: .*two lines at most/m.test(out), 'the PLAN prints no recipe lines');
+assert.ok(!/^  hero option /m.test(out), 'the PLAN prints a hero alternative beside the dealt hero');
 assert.equal(p.reveals, 'rise'); assert.notEqual(p.entrance, 'still');
 assert.ok(!/^  moment +none/m.test(out) && !/^  reveals +none/m.test(out), 'a quiet page still deals moment none or reveals none');
 ok('start.mjs plan prints each dealt pattern with its blueprint and stores it in plan.json; a quiet page enters and reveals');

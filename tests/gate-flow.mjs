@@ -75,7 +75,10 @@ fs.writeFileSync(path.join(SKILL, 'scripts', 'consistency.mjs'), STUB +
   "if (s.consistency === 'pair') for (const sel of ['picture.hero__bg','picture.hero__bg > img']) f.push({check:'container-edges',sev:'FAIL',sel,msg:'split photo',fix:'check the slot'});\n" +
   "console.log(JSON.stringify({ widths: [{ width: 1440, findings: f, frame:s.frame, previewEvidence:s.previewEvidence }, { width: 390, findings: [] }] }));\n");
 fs.writeFileSync(path.join(SKILL, 'scripts', 'copy-lint.mjs'), "console.log(JSON.stringify({ files: [{ findings: [] }] }));\n");
-fs.writeFileSync(path.join(SKILL, 'assets', 'layout', 'check.mjs'), "console.log('[]');\n");
+// the layout check prints what the test sets (section 16: a report whose 1440 hero carries its signature), else none
+fs.writeFileSync(path.join(SKILL, 'assets', 'layout', 'check.mjs'), STUB + "console.log(JSON.stringify(s.layout || []));\n");
+// hero-match reads the dealt hero's signature from heroes.json (section 16)
+fs.copyFileSync(path.join(SCRIPTS, '..', 'assets', 'layout', 'heroes.json'), path.join(SKILL, 'assets', 'layout', 'heroes.json'));
 
 const PAGE = (h2, alt, extra = '') => `<!doctype html><html lang="en"><head><meta name="page-type" content="product"><title>Test</title></head><body><main>
 <section id="hero"><h1>A test page</h1></section>
@@ -650,6 +653,38 @@ for (const whole of [false, true]) {
   gate(hd, ['--start', 'index.html']);
   const h = gate(hd, [], { hook: 'claude' });
   check(h.code === 0 && !/gate: \[\d+ s\]/.test(h.out), '  a hook run prints no progress line: its stdout is its JSON alone', h.out);
+}
+
+// ---------------------------------------------------------------- 16. hero-match: the built hero against the dealt one
+// the plan dealt the full-bleed photograph; the layout check's 1440 report says what the page built (deal-1 item 4)
+{
+  const dir = project('none', 'Frame sizes', 'Frame');
+  fs.writeFileSync(path.join(dir, '.taste-skill', 'plan.json'), JSON.stringify({ version: '2.5.4', hero: 'photo', heroScale: 'quiet', heroAlign: 'left', moments: [], scene: null }));
+  const built = sig => fs.writeFileSync(path.join(dir, 'stub.json'), JSON.stringify({ consistency: 'ok', layout: [{ size: '1440x900', hero: { sig }, findings: [] }] }));
+  built({ text: 'left', align: 'left', media: 'right', bleed: false, h1: 'quiet', height: 'screen', px: 64 });
+  gate(dir, ['--start', 'index.html']);
+  let r = gate(dir, []);
+  const hm = ((state(dir).found || {}).fails || []).find(f => f.check === 'hero-match');
+  check(/^GATE: FAIL 1 /.test(r.last) && hm && /plan dealt photo/.test(hm.msg) && /, so build the dealt composition: the words over the picture, the picture behind them/.test(hm.msg), `a split built where the plan dealt the full-bleed photograph FAILs hero-match (${r.last})`, r.out);
+  built({ text: 'over', align: 'left', media: 'behind', bleed: true, h1: 'quiet', height: 'screen', px: 64 }); touch(dir, 1);
+  r = gate(dir, []);
+  check(r.last === 'GATE: PASS', `  the photograph built as dealt passes (${r.last})`, r.out);
+}
+
+// ---------------------------------------------------------------- 17. book-match: the booking bar where the deal put it
+// the plan dealt the bar to the nav's panel; the layout check's 1440 hero says where the page's bar stands (deal-1 item 6)
+{
+  const dir = project('none', 'Frame sizes', 'Frame');
+  fs.writeFileSync(path.join(dir, '.taste-skill', 'plan.json'), JSON.stringify({ version: '2.5.4', hero: 'photo', heroScale: 'quiet', heroAlign: 'left', heroBook: true, bookPlace: 'nav', moments: [], scene: null }));
+  const built = book => fs.writeFileSync(path.join(dir, 'stub.json'), JSON.stringify({ consistency: 'ok', layout: [{ size: '1440x900', hero: { sig: { text: 'over', align: 'left', media: 'behind', bleed: true, h1: 'quiet', height: 'screen', px: 64, book } }, findings: [] }] }));
+  built(['foot']);
+  gate(dir, ['--start', 'index.html']);
+  let r = gate(dir, []);
+  const bm = ((state(dir).found || {}).fails || []).find(f => f.check === 'book-match');
+  check(/^GATE: FAIL 1 /.test(r.last) && bm && /^The booking bar at 1440 stands on the hero's foot.* and the plan dealt it in the nav's panel.*, so move it there\.$/.test(bm.msg), `a bar on the hero's foot where the plan dealt the nav's panel FAILs book-match (${r.last})`, r.out);
+  built(['nav']); touch(dir, 1);
+  r = gate(dir, []);
+  check(r.last === 'GATE: PASS', `  the bar in the nav's panel, as dealt, passes (${r.last})`, r.out);
 }
 
 try { fs.rmSync(TMP, { recursive: true, force: true }); } catch { /* a profile still held: left in the temp folder */ }

@@ -10631,7 +10631,7 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
         bg:style.getPropertyValue('--p-bg').trim(), ink:style.getPropertyValue('--p-ink').trim(), accent:style.getPropertyValue('--p-accent').trim(),
         display:style.getPropertyValue('--font-display').trim().split(',')[0].replace(/["']/g,''),
         text:style.getPropertyValue('--font-text').trim().split(',')[0].replace(/["']/g,''),
-        heroPeek:hero?.classList.contains('hero--peek') || false, heroBook:!!window.lyRules.booking(hero),
+        heroPeek:hero?.classList.contains('hero--peek') || false, heroBook:!!window.lyRules.booking(hero) || window.lyRules.bookPlace(hero).length > 0,
         hero:[...(hero?.classList || [])].find(c=>c.startsWith('hero--') && c!=='hero--peek')?.slice(6), entrance:hero?.getAttribute('data-enter') || 'still', buttons:root.dataset.buttons, density:root.dataset.density || 'regular',
         nav:partNav || (nav && !nav.querySelector('.nav__menu') && nav.querySelector('a[href]:not(.nav__logo)') ? 'direct' : nav ? 'nav-' + (['split','centre'].find(v=>nav.classList.contains('nav--'+v)) || (nav.querySelector('.nav__menu .menu-col,.menu-col,.menu__col,.menu-column') || nav.querySelectorAll('.menu-card').length < 3 ? 'mega' : 'cards')) : null),
         footer:partFooter || (footer ? 'footer-' + (closing?.classList.contains('footer--statement') ? 'statement' : ['visit','dark','statement','columns'].find(v=>footer.classList.contains('footer--'+v)) || (footer.querySelector('.links-visit,.visit-links,.footer__address') ? 'visit' : 'columns')) : null),

@@ -123,6 +123,31 @@ window.lyRules = (() => {
       [...hero.querySelectorAll('a[href]')].find(a => a.getAttribute('href') === form.getAttribute('action') && visible(a));
     return visible(form) || visible(link) || visible(band?.querySelector('summary')) ? form : null;
   }
+  // where the page's booking bar stands (deal.mjs BOOK_PLACES; the gate's book-match holds it to the dealt place):
+  // foot (in the hero, below its words), words (in the hero's words column), nav (in the header: the nav's button opens
+  // it), ride (outside the hero, on a sticky or fixed bar), section (in the first block after the hero). Every place a
+  // working bar (form.hero-book with two fields and a submit) stands in, in page order; a bar elsewhere (the close's
+  // full form is no .hero-book) is not counted. On a phone the hero's bar may sit in its band after the hero: still foot.
+  function bookPlace(hero) {
+    const bars = [...document.querySelectorAll('.hero-book:is(form,[role="form"])')].filter(f =>
+      f.querySelectorAll('input:not([type=hidden]),select').length >= 2 && f.querySelector('button:not([type]),button[type=submit],input[type=submit]'));
+    let after = hero?.nextElementSibling;
+    while (after && after.matches('details.booking-band, script, template, style')) after = after.nextElementSibling;
+    const places = [];
+    for (const f of bars) {
+      let place = null;
+      if (f.closest('header, .nav, body > nav')) place = 'nav';
+      else if (hero && (hero.contains(f) || f.closest('details.booking-band') === hero.nextElementSibling)) place = f.closest('.hero__text, .hero-text') ? 'words' : 'foot';
+      else {
+        let rides = false;
+        for (let e = f; e && e !== document.body && !e.matches('main'); e = e.parentElement) if (/sticky|fixed/.test(getComputedStyle(e).position)) { rides = true; break; }
+        if (rides) place = 'ride';
+        else if (after && after.contains(f)) place = 'section';
+      }
+      if (place && !places.includes(place)) places.push(place);
+    }
+    return places;
+  }
   function holdsStage(section) {
     if (section.matches('.mo-cl__under') && section.parentElement?.matches('[data-moment="closing-lift"].is-live') &&
         section.previousElementSibling?.matches('.mo-cl__sheet') && getComputedStyle(section).position === 'sticky') return true;
@@ -386,7 +411,98 @@ window.lyRules = (() => {
     }
     return out;
   }
-  return {faqAnswers,choiceStatus,isPeek,peek,peekNeed,peekFrame,picks,edgePicture,edgeWords,itemRail,mirrored,booking,colour,air,holdsStage,stickyStage,fullPicture,emptyRun,blankRun,explaining,fact,page,still,counters,changedCounters};
+  // The hero's composition on the first screen, as plain words (heroes.json sig; sig.mjs writes the kit demos' at
+  // 1440x900 and the gate's hero-match holds the built hero to the dealt one's):
+  //   text    where the words stand: left, centre or right of the page, or over the picture
+  //   align   how the h1's lines align: left, centre or right
+  //   media   the largest picture or window on the first screen (5% of it or more): none, right or left of the words,
+  //           below or above them, or behind them (the words over it)
+  //   bleed   true when that picture runs edge to edge (a band above or below, or a full-bleed photograph behind)
+  //   h1      the headline's size band at 1440: quiet under 80px, large to 118px, display from 119px
+  //   height  short (under 90% of the screen), screen, or tall (past the fold: a peek window)
+  //   scene   true when a scene holds the hero (its composition is the scene's)
+  // An effect ground ([data-fx]) is a ground, never the picture; a CSS gradient is no picture either.
+  function heroSig(hero) {
+    if (!hero) return null;
+    const vw = innerWidth, vh = innerHeight, sy = scrollY;
+    const h1 = hero.querySelector('h1');
+    if (!h1) return null;
+    const doc = r => ({ l: r.left, r: r.right, t: r.top + sy, b: r.bottom + sy });
+    const area = q => Math.max(0, q.r - q.l) * Math.max(0, q.b - q.t);
+    const cut = (a, b) => ({ l: Math.max(a.l, b.l), r: Math.min(a.r, b.r), t: Math.max(a.t, b.t), b: Math.min(a.b, b.b) });
+    const join = list => list.reduce((u, q) => u ? { l: Math.min(u.l, q.l), r: Math.max(u.r, q.r), t: Math.min(u.t, q.t), b: Math.max(u.b, q.b) } : q, null);
+    const seen = e => { if (!e || !e.getClientRects().length) return false; const c = getComputedStyle(e); return c.visibility !== 'hidden' && c.display !== 'none'; };
+    // the h1 as its lines of ink (a wide h1 box with short left-aligned lines is still left)
+    const lines = [];
+    const tw = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT);
+    for (let n = tw.nextNode(); n; n = tw.nextNode()) {
+      if (!n.textContent.trim() || n.parentElement.closest('.ly-word > .is-next, .ly-word > .is-out, .sr-only')) continue;
+      const rg = document.createRange(); rg.selectNodeContents(n);
+      for (const q of rg.getClientRects()) {
+        if (q.width < 2) continue;
+        const l = lines.find(x => Math.abs(x.top - q.top) < q.height * .5);
+        if (l) { l.left = Math.min(l.left, q.left); l.right = Math.max(l.right, q.right); } else lines.push({ top: q.top, left: q.left, right: q.right, bottom: q.bottom });
+      }
+    }
+    const H = lines.length ? join(lines.map(l => ({ l: l.left, r: l.right, t: l.top + sy, b: l.bottom + sy }))) : doc(h1.getBoundingClientRect());
+    const hr = doc(hero.getBoundingClientRect());
+    const screen = { l: 0, r: vw, t: Math.max(0, hr.t), b: Math.min(hr.b, sy + vh, hr.t + vh) };
+    // the words: the h1, its lead and its first action
+    const lead = hero.querySelector('.hero__lead') || [...hero.querySelectorAll('p')].find(p => seen(p) && p.textContent.trim().length > 20 && (h1.compareDocumentPosition(p) & Node.DOCUMENT_POSITION_FOLLOWING));
+    const action = [...hero.querySelectorAll('.btn, a.button, button[type="submit"]')].find(b => seen(b) && !b.closest('.hero-book, nav'));
+    // the picture: the largest picture, window or photograph frame on the first screen
+    const PIC = 'img, picture, video, canvas, svg, iframe, [data-ui], [data-product], [role="img"], .app-frame, .hero__window, .hero__media, .hero__art, .hero__stage, .ly-collage, .hero__bg, figure, .frame, .device, .ly-piece';
+    const pics = [hero, ...hero.querySelectorAll('*')].filter(e => {
+      if (e.closest('[data-fx], [data-fx-mounted], .hero-book, .btn, nav') || e === h1 || h1.contains(e)) return false;
+      if (e !== hero && e.matches(PIC)) return true;
+      // a dealt show gradient or a ground painted as a background image is the hero's ground, never its picture
+      if (e.matches('.ts-gradient, [data-gradient], [data-ground], [class*="ground-"], [class*="bg-"]:not(.bg-photo)')) return false;
+      const bg = getComputedStyle(e).backgroundImage;
+      return /url\(/.test(bg || '');
+    }).filter(seen);
+    let media = null, best = 0;
+    for (const e of pics) {
+      const q = cut(cut(doc(e.getBoundingClientRect()), hr), screen), a = area(q);
+      // a picture that holds the words (a film frame with its words on it) still counts; the hero itself only by its own photograph
+      if (a > best) { best = a; media = { el: e, q, full: doc(e.getBoundingClientRect()) }; }
+    }
+    if (best < vw * vh * .05) media = null;
+    const T = join([H, ...[lead, action].filter(seen).filter(e => !media || !media.el.contains(e) || media.el.contains(h1)).map(e => doc(e.getBoundingClientRect()))]);
+    const ta = getComputedStyle(h1).textAlign;
+    const centres = lines.map(l => (l.left + l.right) / 2);
+    const lineCentred = lines.length > 1 && Math.max(...centres) - Math.min(...centres) < 8 && Math.max(...lines.map(l => l.left)) - Math.min(...lines.map(l => l.left)) > 12;
+    const align = ta === 'center' || lineCentred ? 'centre' : ta === 'right' || ta === 'end' ? 'right' : 'left';
+    const wrap = hero.querySelector('.wrap, .container');
+    const wrapW = wrap ? wrap.getBoundingClientRect().width : Math.min(vw - 160, 1280);
+    const hC = (H.l + H.r) / 2;
+    let text = Math.abs(hC - vw / 2) < vw * .04 && (H.r - H.l < wrapW * .92 || align === 'centre') ? 'centre' : align === 'right' && hC > vw / 2 ? 'right' : hC <= vw / 2 + vw * .04 ? 'left' : 'right';
+    let place = 'none';
+    if (media) {
+      const M = media.q;
+      const over = area(cut(H, M)) / Math.max(1, area(H));
+      if (over > .5) { place = 'behind'; text = 'over'; }
+      else if (M.l >= T.r - 16) place = 'right';
+      else if (M.r <= T.l + 16) place = 'left';
+      else if (M.t >= T.b - 16) place = 'below';
+      else if (M.b <= T.t + 16) place = 'above';
+      else {
+        const dx = (M.l + M.r) / 2 - (T.l + T.r) / 2, dy = (M.t + M.b) / 2 - (T.t + T.b) / 2;
+        place = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'below' : 'above');
+      }
+    }
+    const size = parseFloat(getComputedStyle(h1).fontSize);
+    const ratio = (hr.b - hr.t) / vh;
+    return {
+      text, align, media: place, bleed: !!media && media.full.r - media.full.l >= vw * .97,
+      h1: size < 80 ? 'quiet' : size < 119 ? 'large' : 'display',
+      height: ratio < .9 ? 'short' : ratio <= 1.06 ? 'screen' : 'tall',
+      ...(hero.matches('[data-big-scene]') || hero.querySelector('[data-big-scene]') ? { scene: true } : {}),
+      // where the booking bar stands (bookPlace), for the gate's book-match; absent with no bar
+      ...(() => { const b = bookPlace(hero); return b.length ? { book: b } : {}; })(),
+      px: Math.round(size),
+    };
+  }
+  return {faqAnswers,choiceStatus,isPeek,peek,peekNeed,peekFrame,picks,edgePicture,edgeWords,itemRail,mirrored,booking,bookPlace,colour,air,holdsStage,stickyStage,fullPicture,emptyRun,blankRun,explaining,fact,page,still,counters,changedCounters,heroSig};
 })();
 
 window.lyCheck = function lyCheck(opts = {}) {
@@ -660,6 +776,8 @@ window.lyCheck = function lyCheck(opts = {}) {
       lead: lead && { size: parseFloat(getComputedStyle(lead).fontSize), lineHeight: parseFloat(getComputedStyle(lead).lineHeight), lines: lineCount(lead), ...box(lead) },
       buttons: btns.length ? { n: btns.length, h: Math.round(btns[0].getBoundingClientRect().height), first: box(btns[0]) } : null,
       visual: box(hs.querySelector('.hero__media, .hero__art, .hero__stage, .ly-collage, .hero__window') || hs.querySelector('.hero__bg, .ly-pic')),
+      // its composition (heroes.json sig; the gate's hero-match compares it at 1440x900 with the dealt hero's)
+      sig: window.lyRules.heroSig(hs),
     };
   }
   return {

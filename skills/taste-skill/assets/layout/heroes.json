@@ -3,9 +3,9 @@
  "twoLineChars": 45,
  "twoLineCharsAbout": "A headline of up to this many characters stands on at most two lines at 1440 (layout-v4.md, Quiet sizes): check.mjs holds every hero to it, and each hero set at the quiet h1 size (--ly-h1: split, product, film, centred) takes it as its maxChars. A hero set larger (photo, editorial, word, triptych) caps lower; place, collage and statement allow more on three lines.",
  "fields": {
-  "types": "Eligible page types and weights. A game uses the gaming weights. A place with pictures takes the place hero. A product without a picture takes split with its own built view.",
+  "types": "The page types the hero suits: a weight above 0 says it suits that type (a game reads the gaming weights), 0 or none that it does not. deal.mjs deals every hero that suits the type and whose needs --has meets at one weight, away from the last 6 deals: a weight is never a preference. A place with a photograph takes the place hero in one of its five forms, without one the statement hero.",
   "needs": "Material the hero uses. A vertical bar means either. photo is a photograph of the subject, art its artwork, ui its screen, film actual footage, object a cut-out or render, setting a game world to illustrate, and ground a flat field.",
-  "h1": "The CSS token, quiet desktop and phone sizes, leading, line limits and the longest headline tested.",
+  "h1": "The CSS token, quiet desktop and phone sizes, leading, line limits and the longest headline tested at the quiet size (maxChars). maxCharsAt: the longest headline on two lines at a larger scale where it is not maxChars divided by the size step (1.5 large, 2.2 display).",
   "grid": "where each block stands on the 12 columns at 1440 (from 1024 up); below 1024 everything stacks in the order given",
   "at1440": "Measured on the desktop demo at 1440×900. Positions are relative to the page origin.",
   "at390": "Measured on the phone demo at 390×844. Positions are relative to the page origin.",
@@ -14,7 +14,10 @@
   "grounds": "assets/backgrounds/index.json ids the hero may stand on, as { id, only?, dark? }: only \"tech\" for software, AI and gaming briefs only; dark true for a dark page only",
   "effects": "assets/effects ids the hero's visual may carry, as { id, as? }: every effect is for tech, software, AI and gaming briefs only, never a place or a local business; 'as' says where it goes when that is not the visual itself",
   "mistakes": "what makes it fail the house's look",
-  "avoid": "the material that rules it out: with it in --has the hero is never dealt (word and statement are for briefs without a strong photograph or a film; with one, it leads)"
+  "avoid": "the material that rules it out: with it in --has the hero is never dealt (word and statement are for briefs without a strong photograph or a film; with one, it leads)",
+  "scales": "The headline scales the template takes (quiet, large, display; missing: quiet only). deal.mjs deals one per page, evenly and away from the last page's, and the hero carries it as data-hero-scale (layout.css): quiet is the token's size, large about 1.5x (96px at 1440, 44px at 390), display about 2.2x (140px, 52px).",
+  "aligns": "The alignments the template takes (left, centre, right), its demo's first; missing: its own fixed alignment, never dealt. Where it takes two, deal.mjs deals one and the hero carries data-hero-align.",
+  "sig": "Its composition at 1440x900, measured on its demo by sig.mjs (layout-check.js lyRules.heroSig): text (left, centre, right, or over the picture), align (the h1 lines), media (none; right, left, below or above the words; behind them), bleed (the picture edge to edge: a band, or a full-bleed photograph behind), h1 (quiet, large, display), height (short, screen, tall). sigForms: the same for each of its forms (the place forms, an across or side-by-side headline, a second alignment). The gate's hero-match FAILs a built hero whose text, media, dealt scale or dealt alignment differs."
  },
  "heroes": [
   {
@@ -42,6 +45,13 @@
     ],
     "maxChars": 48
    },
+   "scales": [
+    "quiet",
+    "large"
+   ],
+   "aligns": [
+    "left"
+   ],
    "grid": {
     "photo": "band: full bleed under the header, filling the height left by the text, with room to crop the subject in the middle; the text is on the ground below",
     "h1": "columns 1-8 on the 1280px wrap, --hgap 40 under the photograph",
@@ -75,7 +85,57 @@
     "a stock photograph standing in for the client's own place",
     "a picture corner that differs from the plan",
     "two buttons, or a pill button"
-   ]
+   ],
+   "sig": {
+    "text": "left",
+    "align": "left",
+    "media": "above",
+    "bleed": true,
+    "h1": "quiet",
+    "height": "screen"
+   },
+   "sigForms": {
+    "band": {
+     "text": "left",
+     "align": "left",
+     "media": "above",
+     "bleed": true,
+     "h1": "quiet",
+     "height": "screen"
+    },
+    "bleed": {
+     "text": "over",
+     "align": "left",
+     "media": "behind",
+     "bleed": true,
+     "h1": "quiet",
+     "height": "screen"
+    },
+    "split": {
+     "text": "left",
+     "align": "left",
+     "media": "right",
+     "bleed": false,
+     "h1": "quiet",
+     "height": "screen"
+    },
+    "name": {
+     "text": "left",
+     "align": "left",
+     "media": "above",
+     "bleed": true,
+     "h1": "quiet",
+     "height": "screen"
+    },
+    "foot": {
+     "text": "over",
+     "align": "left",
+     "media": "behind",
+     "bleed": true,
+     "h1": "quiet",
+     "height": "screen"
+    }
+   }
   },
   {
    "id": "split",
@@ -105,6 +165,13 @@
     ],
     "maxChars": 45
    },
+   "scales": [
+    "quiet",
+    "large"
+   ],
+   "aligns": [
+    "left"
+   ],
    "grid": {
     "text": "Seven columns for the headline, lead and action.",
     "visual": "Five columns for the subject, or full width below an across headline."
@@ -142,7 +209,33 @@
     "the float card covering the subject",
     "a second float card"
    ],
-   "window": true
+   "window": true,
+   "sig": {
+    "text": "left",
+    "align": "left",
+    "media": "right",
+    "bleed": false,
+    "h1": "quiet",
+    "height": "screen"
+   },
+   "sigForms": {
+    "across": {
+     "text": "left",
+     "align": "left",
+     "media": "below",
+     "bleed": false,
+     "h1": "quiet",
+     "height": "screen"
+    },
+    "beside": {
+     "text": "left",
+     "align": "left",
+     "media": "right",
+     "bleed": false,
+     "h1": "quiet",
+     "height": "screen"
+    }
+   }
   },
   {
    "id": "photo",
@@ -169,8 +262,18 @@
      2,
      3
     ],
-    "maxChars": 32
+    "maxChars": 32,
+    "maxCharsAt": {
+     "large": 22
+    }
    },
+   "scales": [
+    "quiet",
+    "large"
+   ],
+   "aligns": [
+    "left"
+   ],
    "grid": {
     "text": "Place the reading panel on the calm part of the photograph. Allow a headline box at least 54% of the wrap on a quiet desktop."
    },
@@ -201,7 +304,15 @@
     "a scrim, gradient or veil over the photograph",
     "words straight on a busy or pale part of the photograph",
     "this hero on a place (a place has hero-place)"
-   ]
+   ],
+   "sig": {
+    "text": "over",
+    "align": "left",
+    "media": "behind",
+    "bleed": true,
+    "h1": "large",
+    "height": "screen"
+   }
   },
   {
    "id": "product",
@@ -230,6 +341,13 @@
     ],
     "maxChars": 45
    },
+   "scales": [
+    "quiet",
+    "large"
+   ],
+   "aligns": [
+    "left"
+   ],
    "grid": {
     "head": "Set the proposition and its action above the product across the content width.",
     "stage": "a render or cut-out: span-12 (1280), 32 under the head, down to 24 above the fold, no box; its frame reaches 7% past the stage's top and bottom so the product fills the stage's height. A photograph: the full screen width, down to the fold, square corners"
@@ -280,7 +398,15 @@
     "a second object",
     "a game's stage holding an abstract effect, a pattern or a toy object instead of its world",
     "a game hero that never names the game"
-   ]
+   ],
+   "sig": {
+    "text": "left",
+    "align": "left",
+    "media": "below",
+    "bleed": true,
+    "h1": "large",
+    "height": "screen"
+   }
   },
   {
    "id": "editorial",
@@ -309,6 +435,12 @@
     ],
     "maxChars": 34
    },
+   "scales": [
+    "quiet"
+   ],
+   "aligns": [
+    "left"
+   ],
    "grid": {
     "h1": "Use the full wrap. Put one or two pictures of the actual work inside the line; their size follows the headline and viewport."
    },
@@ -344,7 +476,15 @@
     "the headline centred",
     "a slogan instead of what the company does",
     "a frame under the type (then it is another hero)"
-   ]
+   ],
+   "sig": {
+    "text": "left",
+    "align": "left",
+    "media": "below",
+    "bleed": false,
+    "h1": "display",
+    "height": "screen"
+   }
   },
   {
    "id": "collage",
@@ -371,6 +511,14 @@
     ],
     "maxChars": 48
    },
+   "scales": [
+    "quiet",
+    "large",
+    "display"
+   ],
+   "aligns": [
+    "left"
+   ],
    "grid": {
     "text": "Seven columns for the headline, lead and action.",
     "visual": "Five columns for the subject, or full width below an across headline."
@@ -413,7 +561,33 @@
     "UI text under 12px",
     "a status chip cut by the frame's edge"
    ],
-   "window": true
+   "window": true,
+   "sig": {
+    "text": "left",
+    "align": "left",
+    "media": "below",
+    "bleed": false,
+    "h1": "quiet",
+    "height": "screen"
+   },
+   "sigForms": {
+    "across": {
+     "text": "left",
+     "align": "left",
+     "media": "below",
+     "bleed": false,
+     "h1": "quiet",
+     "height": "screen"
+    },
+    "beside": {
+     "text": "left",
+     "align": "left",
+     "media": "right",
+     "bleed": false,
+     "h1": "quiet",
+     "height": "screen"
+    }
+   }
   },
   {
    "id": "word",
@@ -440,8 +614,21 @@
      2,
      3
     ],
-    "maxChars": 28
+    "maxChars": 28,
+    "maxCharsAt": {
+     "large": 28,
+     "display": 20
+    }
    },
+   "scales": [
+    "quiet",
+    "large",
+    "display"
+   ],
+   "aligns": [
+    "left",
+    "centre"
+   ],
    "grid": {},
    "at1440": {
     "hero": "648px tall. Content edges at x 80 and 1360.",
@@ -495,7 +682,25 @@
     "film",
     "ui",
     "object"
-   ]
+   ],
+   "sig": {
+    "text": "left",
+    "align": "left",
+    "media": "none",
+    "bleed": false,
+    "h1": "display",
+    "height": "short"
+   },
+   "sigForms": {
+    "align-centre": {
+     "text": "centre",
+     "align": "centre",
+     "media": "none",
+     "bleed": false,
+     "h1": "display",
+     "height": "screen"
+    }
+   }
   },
   {
    "id": "film",
@@ -525,6 +730,13 @@
     ],
     "maxChars": 45
    },
+   "scales": [
+    "quiet",
+    "large"
+   ],
+   "aligns": [
+    "left"
+   ],
    "grid": {
     "frame": "span-12 (1280) from 16 under the nav to 16 above the fold",
     "words": "Give the title at least 54% of the wrap within the reading panel. Keep the play action clear of the words.",
@@ -559,7 +771,15 @@
     "a poster that is a stock picture",
     "the frame narrower than the container",
     "a scrim or gradient over the film to carry white words"
-   ]
+   ],
+   "sig": {
+    "text": "over",
+    "align": "left",
+    "media": "behind",
+    "bleed": false,
+    "h1": "quiet",
+    "height": "screen"
+   }
   },
   {
    "id": "statement",
@@ -586,8 +806,19 @@
      2,
      3
     ],
-    "maxChars": 54
+    "maxChars": 54,
+    "maxCharsAt": {
+     "display": 24
+    }
    },
+   "scales": [
+    "quiet",
+    "large",
+    "display"
+   ],
+   "aligns": [
+    "left"
+   ],
    "grid": {
     "text": "Set the headline across the wrap from its left edge, with a shorter measure for the lead."
    },
@@ -666,7 +897,15 @@
     "film",
     "ui",
     "object"
-   ]
+   ],
+   "sig": {
+    "text": "left",
+    "align": "left",
+    "media": "none",
+    "bleed": false,
+    "h1": "quiet",
+    "height": "short"
+   }
   },
   {
    "id": "triptych",
@@ -691,8 +930,18 @@
      2,
      2
     ],
-    "maxChars": 34
+    "maxChars": 34,
+    "maxCharsAt": {
+     "large": 22
+    }
    },
+   "scales": [
+    "quiet",
+    "large"
+   ],
+   "aligns": [
+    "left"
+   ],
    "grid": {
     "text": "Seven columns for the headline, lead and action.",
     "visual": "Five columns for the subject, or full width below an across headline."
@@ -728,7 +977,33 @@
     "the button a different style from the page's primary",
     "a piece over another piece's text",
     "the pause disc on empty ground or over text"
-   ]
+   ],
+   "sig": {
+    "text": "left",
+    "align": "left",
+    "media": "right",
+    "bleed": false,
+    "h1": "quiet",
+    "height": "screen"
+   },
+   "sigForms": {
+    "across": {
+     "text": "left",
+     "align": "left",
+     "media": "below",
+     "bleed": false,
+     "h1": "quiet",
+     "height": "screen"
+    },
+    "beside": {
+     "text": "left",
+     "align": "left",
+     "media": "right",
+     "bleed": false,
+     "h1": "quiet",
+     "height": "screen"
+    }
+   }
   },
   {
    "id": "centred",
@@ -753,8 +1028,19 @@
      2,
      3
     ],
-    "maxChars": 45
+    "maxChars": 45,
+    "maxCharsAt": {
+     "large": 20
+    }
    },
+   "scales": [
+    "quiet",
+    "large"
+   ],
+   "aligns": [
+    "centre",
+    "left"
+   ],
    "grid": {
     "text": "Centre the copy in 80% of the content width.",
     "frame": "Span the wrap, with the product window in normal flow."
@@ -790,7 +1076,25 @@
     "a fade over the example",
     "hiding the result on a phone"
    ],
-   "window": true
+   "window": true,
+   "sig": {
+    "text": "centre",
+    "align": "centre",
+    "media": "below",
+    "bleed": false,
+    "h1": "quiet",
+    "height": "tall"
+   },
+   "sigForms": {
+    "align-left": {
+     "text": "left",
+     "align": "left",
+     "media": "below",
+     "bleed": false,
+     "h1": "quiet",
+     "height": "tall"
+    }
+   }
   }
  ]
 }

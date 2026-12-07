@@ -86,7 +86,15 @@ for (const kind of kindsToRun) {
     const p = load(planFile);
     const printed = result.stdout.slice(result.stdout.indexOf('==== PLAN'));
     assert(printed.startsWith('==== PLAN'));
-    assert.deepEqual(Object.keys(p).sort(), [...keys, ...(p.hero === 'place' ? ['heroForm'] : []), ...((p.temper !== 'quiet' && kind==='gaming') || (kind==='software' && p.hero==='centred' && assets.includes('ui')) ? ['heroVariant'] : [])].sort());
+    // the headline scale and alignment are dealt per page within the template's (deal-1 item 3); no wide view is dealt
+    // on its own (audit-1: it forced the headline above the window), only a lively game's world on its photo hero
+    assert.deepEqual(Object.keys(p).sort(), [...keys, 'heroScale', ...(p.heroAlign ? ['heroAlign'] : []), ...(p.heroBook ? ['bookPlace'] : []), ...(p.hero === 'place' ? ['heroForm'] : []), ...((p.temper !== 'quiet' && kind==='gaming' && p.hero==='photo') ? ['heroVariant'] : [])].sort());
+    {
+      const entry = JSON.parse(fs.readFileSync(path.join(root, 'assets/layout/heroes.json'), 'utf8')).heroes.find(h => h.id === p.hero);
+      assert((entry.scales || ['quiet']).includes(p.heroScale), kind + '/' + i + ': scale ' + p.heroScale + ' is not one ' + p.hero + ' takes');
+      if (p.heroAlign) assert(entry.aligns.includes(p.heroAlign), kind + '/' + i + ': alignment ' + p.heroAlign + ' is not one ' + p.hero + ' takes');
+      assert(new RegExp('^  hero size    ' + p.heroScale + ' \\(data-hero-scale="' + p.heroScale + '"', 'm').test(printed), kind + '/' + i + ': no hero size line');
+    }
     if (p.hero === 'place') assert.ok(['band','bleed','split','name','foot'].includes(p.heroForm));
     assert.equal(p.version, '2.5.4');
     // the plan names the finished pair of each visual (assets/craft/pairs) and asks for the signature move
@@ -141,9 +149,10 @@ for (const kind of kindsToRun) {
     assert.equal(p.reveals, 'rise');
     assert(!/^  moment +none/m.test(printed) && !/^  reveals +none/m.test(printed));
     assert(p.patterns.sections.length <= 6 && p.patterns.sections.every(s => s.form && s.row), kind + '/' + i + ' patterns ' + JSON.stringify(p.patterns.sections));
-    // two hero options, one where the material allows no second (a quiet page with no photograph or UI: the only other
-    // type hero turns its words, lively and loud pages only; fix-16a item 7)
-    assert(p.patterns.heroes.length === 2 || (p.patterns.heroes.length === 1 && p.temper === "quiet"), kind + "/" + i + " heroes " + p.patterns.heroes.length);
+    // one hero to build, the dealt one: no library hero is offered beside it as an alternative (deal-1 item 2: the builder
+    // took its favourite whenever one was offered)
+    assert.equal(p.patterns.heroes.length, 0, kind + '/' + i + ': hero alternatives dealt ' + JSON.stringify(p.patterns.heroes));
+    assert(!/^  hero option /m.test(printed) && (printed.match(/^  hero  +/gm) || []).length === 1, kind + '/' + i + ': the PLAN prints more than one hero to build');
     assert(p.patterns.motion.length >= 3 && p.patterns.motion.length <= 4, kind + "/" + i + " moves " + JSON.stringify(p.patterns.motion) + " big " + JSON.stringify(p.big) + " rows " + p.rhythm.sequence);
     assert.equal(p.patterns.motion[0].kind, 'text-split-reveal');
     for (const s of p.patterns.sections) assert(printed.includes(s.id + ' on ' + s.row + ': '), 'the PLAN does not print ' + s.id);
@@ -224,11 +233,15 @@ for (const kind of kindsToRun) {
     }
     if (quiet) assert.equal(p.effect, null);
     if (p.hero === 'film') assert(assets.includes('film'));
-    if (['product', 'tech'].includes(kind) && !assets.includes('photo') && !assets.includes('art')) assert.notEqual(p.hero, 'product');
+    // the product stage takes a photograph, the client's art or a cut-out or drawing of the object (deal.mjs deals it evenly
+    // where the material meets it: deal-1 item 1)
+    if (p.hero === 'product') assert(['photo', 'art', 'object'].some(a => assets.includes(a)), kind + '/' + i + ': the product hero with no picture of the product');
     assert.equal(p.heroBook, kind === 'place' && action === 'booking' && !!booking);
     // a booking is no longer always close-form (2.5.4 deal-2): its form is dealt among the form compositions, and the close
     // is close-form exactly when the form is
     if (p.heroBook) { assert(p.compositions.form, kind + '/' + i + ': a booking page with no form composition'); assert.equal(p.close === 'close-form', p.compositions.form === 'close-form', kind + '/' + i + ': close ' + p.close + ' beside the form ' + p.compositions.form); }
+    // the booking bar's place is dealt with it (deal-1 item 6)
+    if (p.heroBook) assert(['foot', 'words', 'section', 'nav', 'ride'].includes(p.bookPlace), kind + '/' + i + ': a booking page with no dealt bar place');
     if (action === 'trial' || action === 'visit') {
       assert.notEqual(p.close, 'close-form');
       assert(!('form' in p.compositions));
