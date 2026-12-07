@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-contact-giant-word-over-form</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-contact-giant-word-over-form: a maker's enquiry under one word as wide as the page. The heading is a single word
+   (or two short ones) in the display face, sized so it runs from the wrap's left line to its right one (a small script
+   fits it; without script a vw size holds it on one line). Under it, after the heading gap and no rule, on columns
+   1 to 4 two short lines on what to send and when the reply comes, and on 6 to 12 the form in
+   two columns: name and email, what it is for and the budget (two selects), the message, then the button and its
+   terms. Use it where the page around it is quiet; the word must be the subject, never a slogan. The word rises as
+   one line, the form after it. On a phone the word still spans the width, the lines and the form stack. */
+[data-pattern="sec-contact-giant-word-over-form"] {
+  & .word { display: block; margin: 0; font-size: clamp(52px, 15.4vw, 222px); line-height: .9; letter-spacing: -.03em; white-space: nowrap; max-width: none; padding-bottom: .06em; }
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: start; margin-top: var(--head-gap); }
+  & .say { grid-column: 1 / span 4; display: grid; gap: var(--s-4); }
+  & .say p { color: var(--muted); max-width: 28ch; }
+  & .say p:first-child { color: var(--ink); font-size: var(--t-lead); }
+  & .ask { grid-column: 6 / -1; min-width: 0; }
+  & .form { gap: var(--s-5) var(--gutter); border: 0; background: none; padding: 0; }
+  & .form .field textarea { min-height: 128px; }
+  & .send { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); margin-top: var(--s-2); }
+  & .send .terms { margin: 0; color: var(--muted); }
+  & .btn[aria-busy="true"] { opacity: .72; cursor: progress; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-contact-giant-word-over-form"] {
+    & .cols { row-gap: var(--s-7); }
+    & .say { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; column-gap: var(--gutter); }
+    & .ask { grid-column: 1 / -1; }
+  }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-contact-giant-word-over-form"] {
+    & .say { grid-template-columns: 1fr; }
+    & .send .btn { width: 100%; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-contact-giant-word-over-form" class="brand-studio ground-base">
+  <div class="wrap">
+    <h2 class="word" data-reveal="lines" data-fit>Commissions</h2>
+    <div class="cols">
+      <div class="say" data-reveal="up">
+        <p>A table, a bench, a whole kitchen. Tell us the room it is for.</p>
+        <p>We reply within a week with a first sketch and a price range. Most pieces take ten to fourteen weeks.</p>
+      </div>
+      <div class="ask" data-reveal="up"><form class="form" action="mailto:workshop@hollin.example" method="post" enctype="text/plain" data-endpoint="" data-sent="Your note is with the workshop. A first sketch comes within a week." novalidate>
+        <div class="field"><label for="gw-name">Name</label>
+          <input id="gw-name" name="name" type="text" autocomplete="name" required aria-describedby="gw-name-err">
+          <p class="field__error" id="gw-name-err" hidden>Write your name.</p></div>
+        <div class="field"><label for="gw-email">Email</label>
+          <input id="gw-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="gw-email-err">
+          <p class="field__error" id="gw-email-err" hidden>Write an email address with an @, like name@example.com.</p></div>
+        <div class="field"><label for="gw-kind">What it is for</label>
+          <select id="gw-kind" name="kind"><option>A table</option><option>Seating</option><option>Storage</option><option>A whole room</option></select></div>
+        <div class="field"><label for="gw-budget">Budget</label>
+          <select id="gw-budget" name="budget"><option>Under £3,000</option><option>£3,000 to £8,000</option><option>£8,000 to £20,000</option><option>More than £20,000</option></select></div>
+        <div class="field field--full"><label for="gw-msg">The room, the size, the wood you like</label>
+          <textarea id="gw-msg" name="message" rows="4"></textarea></div>
+        <div class="send"><button class="btn btn--primary" type="submit">Send to the workshop</button><p class="terms">Opens your email with the note filled in.</p></div>
+        <p class="form__status" role="status" data-form-status></p>
+      </form></div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+<script type="module">import { forms } from '../motion/parts/form-states/forms.js'; forms();</script>
+<script type="module">
+// fit the word to the wrap: measure it at 100px once the face has loaded, then set the size that fills the line
+for (const word of document.querySelectorAll('[data-pattern="sec-contact-giant-word-over-form"] [data-fit]')) {
+  let last = 0;
+  const fit = (force) => {
+    const room = word.parentElement.clientWidth;
+    if (room === last && force !== true) return;
+    last = room;
+    word.style.fontSize = '100px';
+    const r = document.createRange(); r.selectNodeContents(word);
+    const w = r.getBoundingClientRect().width;
+    word.style.fontSize = w ? Math.min(room * 100 / w, 320) + 'px' : '';
+  };
+  document.fonts.ready.then(() => fit(true));
+  new ResizeObserver(fit).observe(word.parentElement);
+}
+</script>
+</body>
+</html>

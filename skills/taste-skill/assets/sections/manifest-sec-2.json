@@ -373,5 +373,26 @@
    "hover:press"
   ],
   "summary": "A letter sign-up that is one line of the page: a thin tinted strip with the sentence on what arrives, two quiet underline fields and the button on one baseline. For a place or a magazine that does not want a sign-up block."
+ },
+ {
+  "id": "sec-contact-giant-word-over-form",
+  "file": "assets/sections/sec-contact-giant-word-over-form.html",
+  "kinds": [
+   "studio",
+   "service",
+   "product"
+  ],
+  "form": "contact",
+  "needs": {
+   "headline": "one word (or two short ones) that names what is asked for, the subject, never a slogan",
+   "form": "name, email, what it is for and a budget (two selects), a message",
+   "line": "two short lines on what to send and when the reply comes"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "hover:press"
+  ],
+  "summary": "A maker's enquiry under one word as wide as the page: the word in the display face fitted from the wrap's left line to its right one, then the two lines on what to send on the left and a two-column form on the right (name and email, what it is for and the budget, the message, the button and its terms). For a quiet page where the word is the subject."
  }
 ]
