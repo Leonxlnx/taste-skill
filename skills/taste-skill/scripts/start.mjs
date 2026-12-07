@@ -1032,7 +1032,7 @@ if (cmd === 'deal') {
     ...(action ? ['--action', action] : []), ...(bookingSubject ? ['--booking', bookingSubject] : []), ...(opt('no-record') && !keep ? ['--no-record'] : []),
   ]);
   // the headline scale and alignment deal.mjs dealt within the template's (deal-1 item 3): printed, recorded, measured
-  const { hero, form, book, bookPlace, peekLine, bookLine, scale: heroScale, align: heroAlign, scaleLine, alignLine } = dealtHero;
+  const { hero, form, book, bookPlace, peekLine, bookLine, scale: heroScale, align: heroAlign, scaleLine, alignLine, files: heroFiles = {} } = dealtHero;
   const variant = keep ? keep.heroVariant || null : dealtHero.variant;
   const peek = keep ? !!keep.heroPeek : dealtHero.peek;
   const ownFormClose = opt('last-section') === 'form';
@@ -1338,9 +1338,15 @@ if (cmd === 'deal') {
   if (artPalette) line('palette','art, type ' + type.id + ': take the grounds, ink and action colour from the artwork (the game world you draw, or the client’s). Run node '+ref+'/scripts/start.mjs brand --page '+page+' --type '+type.id+' --temper '+temper+' --bg "<art ground>" --surface "<second ground>" --ink "<reading ink>" --accent "<action colour>"');
   else line('palette', palette.id + ', type ' + type.id + ': node ' + ref + '/scripts/start.mjs css --page ' + page + ' --palette ' + palette.id + ' --type ' + type.id + ' --radius ' + (placePage ? 'sharp' : 'soft') + (expressive ? ' --temper ' + temper : '') + ' --action-colour ' + actionColour + ' --history ' + histFile.split(path.sep).join('/'));
   const heroPairLine = heroPair ? ' · pair ' + heroPair + ' for its visual' : '';
+  // the template's own stylesheet comes with the palette command's links; its script, the dealt scale and alignment and
+  // what the copy must carry for it are named here (a template from a group fragment: heroes-<g>.css and .js)
+  const heroAttrs = ' with data-hero-scale="' + heroScale + '"' + (heroAlign && (hero.aligns || []).length > 1 ? ' and data-hero-align="' + heroAlign + '"' : '');
+  const CARRY_WORDS = { list: 'a list of real named items (with their prices where it sells them)', figures: 'true figures', words: 'a few exact words of the client’s own', photos: 'several of the client’s own photographs', steps: 'real steps in order' };
+  const heroCarry = (hero.carry || []).length ? ' · It carries ' + hero.carry.map(c => CARRY_WORDS[c] || c).join(' and ') + ' from the copy notes; without them ask for them or deal again.' : '';
+  const heroFileLine = heroFiles.css || heroFiles.js ? ' · Its own files: ' + [heroFiles.css ? heroFiles.css + ' (the palette command links it after layout.css)' : '', heroFiles.js ? '<script type="module" src="' + heroFiles.js + '"></script> after layout.js' : ''].filter(Boolean).join(', ') + '.' : '';
   if (variant==='wide') line('hero',hero.id+' with data-view="wide" and class hero--peek: copy the frame from '+ref+'/assets/layout/wide-view.html and show the project’s working view. Keep labels beside their values on phones.' + heroPairLine);
   else if (variant==='world') line('hero',hero.id+' with data-view="world": copy the hero from '+ref+'/assets/expressive/demo.html. Use the supplied or illustrated world edge to edge with the game name as lettering on a plate. Under 1024px the drawing stands as a band above the words (layout.css), so a tablet and a phone show a slice of it: name the subject\'s place with data-focus="x y" on the svg (fractions of the drawing; layout.js keeps that point in view at every width) and look at the 390 shot, or draw a phone composition of its own.' + heroPairLine);
-  else line('hero', hero.id + (form ? ' data-form="' + form + '"' : '') + ': copy the hero section of ' + ref + '/assets/layout/' + hero.demo + (form === 'foot' ? ' · Use a photograph with a calm lower left at both crops. Fall back to bleed when it has none.' : '') + (['split','collage'].includes(hero.id) && page === 'software' && headline === 'across' ? ' · For a work-led window add data-work-window.' : '') + (peek ? ' · ' + peekLine : '') + (sceneHero ? '. Use the dealt scene for the hero visual and entrance.' : '') + heroPairLine);
+  else line('hero', hero.id + (form ? ' data-form="' + form + '"' : '') + ': copy the hero section of ' + ref + '/assets/layout/' + hero.demo + heroAttrs + heroFileLine + heroCarry + (form === 'foot' ? ' · Use a photograph with a calm lower left at both crops. Fall back to bleed when it has none.' : '') + (['split','collage'].includes(hero.id) && page === 'software' && headline === 'across' ? ' · For a work-led window add data-work-window.' : '') + (peek ? ' · ' + peekLine : '') + (sceneHero ? '. Use the dealt scene for the hero visual and entrance.' : '') + heroPairLine);
   line('hero size', scaleLine);
   if (alignLine) line('hero align', alignLine);
   // where the booking bar stands, dealt per page (deal.mjs BOOK_PLACES); the gate's book-match holds the page to it
@@ -1495,6 +1501,14 @@ if (cmd === 'deal') {
         field.place = field.slot === 'close' ? 'closing band' : field.placement === 'ground' ? 'dark hero ground' : 'hero panel';
         writeHistory(planFile,dealt,2);
         console.log('<!-- Show field: '+field.place+', left reading zone, '+field.hues.join(', ')+' -->');
+      }
+      // the dealt hero's own stylesheet (a template from a group fragment, assets/layout/heroes-<g>.css), first after
+      // layout.css: the template's sizes and layout travel with the page, its script is named on the plan's hero line
+      if (typeof dealt.hero === 'string') {
+        const { loadHeroes, heroGroupFiles } = await import('./lib/hero-sig.mjs');
+        const dirL = path.join(here, '..', 'assets', 'layout');
+        const css = heroGroupFiles(loadHeroes(dirL).heroes.find(x => x.id === dealt.hero), dirL).css;
+        if (css) materials.push(css);
       }
       for (const {id} of dealt.parts || []) {
         if (['nav-highlight','menu-sheet','form-states'].includes(id) || !/^[a-z]+(?:-[a-z]+)*$/.test(id)) continue;

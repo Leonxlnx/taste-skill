@@ -18,6 +18,14 @@ export function loadHeroes(dir) {
   for (const { file, data } of files) for (const h of data.heroes || []) { Object.defineProperty(h, 'file', { value: file, enumerable: false }); heroes.push(h); }
   return { main, files, heroes };
 }
+// a hero's own group files beside the kit, from the fragment it came from (heroes-<g>.json: heroes-<g>.css and
+// heroes-<g>.js in assets/layout): the palette command links the stylesheet after layout.css and the plan names the
+// script, so a real build carries the template's rules and moves, never only its markup. A hero of heroes.json has none.
+export function heroGroupFiles(hero, dir) {
+  const g = /^heroes-([a-z0-9]+)\.json$/.exec((hero && hero.file) || '');
+  const file = ext => g && fs.existsSync(path.join(dir, 'heroes-' + g[1] + '.' + ext)) ? 'assets/layout/heroes-' + g[1] + '.' + ext : null;
+  return { css: file('css'), js: file('js') };
+}
 // a hero's id from its section's classes: the first hero--<id> that is no modifier (ids may be hyphenated)
 export const MODIFIERS = new Set(['peek']);
 export const heroIdOf = className => (String(className || '').match(/\bhero--[a-z0-9-]+/g) || []).map(c => c.slice(6)).find(id => !MODIFIERS.has(id)) || '';

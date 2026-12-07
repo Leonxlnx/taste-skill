@@ -41,7 +41,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf('--' + k); return i < 0 ? d : (args[i + 1] !== undefined && !args[i + 1].startsWith('--') ? args[i + 1] : true); };
 // heroes.json and every fragment beside it (heroes-<group>.json) until it is folded in (lib/hero-sig.mjs)
-import { loadHeroes, scalesOf, alignsOf, maxCharsAt } from '../../scripts/lib/hero-sig.mjs';
+import { loadHeroes, scalesOf, alignsOf, maxCharsAt, heroGroupFiles } from '../../scripts/lib/hero-sig.mjs';
 const { heroes } = loadHeroes(here);
 const TYPES = ['software', 'product', 'place', 'service'];
 let type = opt('type');
@@ -214,12 +214,16 @@ if (histFile && !opt('hero') && !opt('no-record')) {
   writeFile(histFile, JSON.stringify(hist, null, 1) + '\n');
 }
 
+// the template's own stylesheet and script (a group fragment's heroes-<g>.css and .js): linked by the palette command and
+// named on the plan's hero line
+const files = heroGroupFiles(hero, here);
 if (opt('json')) {
-  console.log(JSON.stringify({ type, kind: gaming ? 'gaming' : undefined, has: [...has], hero, variant, peek, book, bookPlace: bookPlace ? bookPlace.id : undefined, peekLine, bookLine, form: placeForm ? placeForm.id : undefined, scale, align, maxChars, scaleLine, alignLine }, null, 1));
+  console.log(JSON.stringify({ type, kind: gaming ? 'gaming' : undefined, has: [...has], hero, files, variant, peek, book, bookPlace: bookPlace ? bookPlace.id : undefined, peekLine, bookLine, form: placeForm ? placeForm.id : undefined, scale, align, maxChars, scaleLine, alignLine }, null, 1));
 } else {
   const s = h => (typeof h === 'object' ? Object.entries(h).map(([k, v]) => `    ${k}: ${v}`).join('\n') : h);
   const axis = hero.id === 'word' || hero.id === 'editorial' ? ' This hero needs a face with a wght or wdth axis.' : '';
-  console.log(`hero: ${hero.id} (${hero.name})  demo: <skill>/assets/layout/${hero.demo}${placeForm ? `\n  form: ${placeForm.id}: ${placeForm.how}` : ''}
+  console.log(`hero: ${hero.id} (${hero.name})  demo: <skill>/assets/layout/${hero.demo}${files.css || files.js ? `
+  files: ${[files.css, files.js].filter(Boolean).map(f => '<skill>/' + f).join(', ')} (link the stylesheet after layout.css, load the script after layout.js)` : ''}${placeForm ? `\n  form: ${placeForm.id}: ${placeForm.how}` : ''}
   ${hero.job}${peek ? '\n  ' + peekLine : ''}${book ? '\n  booking: ' + bookLine : ''}
   h1: ${hero.h1.token} ${hero.h1.size.join(' / ')}px, leading ${hero.h1.leading}, at most ${hero.h1.lines.join(' / ')} lines, ${maxChars} characters
   scale: ${scaleLine}${alignLine ? '\n  align: ' + alignLine : ''}
