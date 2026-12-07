@@ -108,7 +108,6 @@
     "headline": true,
     "line": "why now, one sentence",
     "fact": "one figure",
-    "icon": "one line icon for the promise",
     "action": 1,
     "terms": "one line"
    },
@@ -117,7 +116,7 @@
     "reveal:up",
     "hover:press"
    ],
-   "summary": "The close as one sentence in three parts on a band of the brand ground: the heading; a line icon, a line and one figure; the button and its terms, parted by two upright rules that run the band's height and standing on one foot line. Under 1280 the heading spans over the other two; on a phone the cells stack and the rules turn level."
+   "summary": "The close as the page's strongest band, one sentence in three parts on the brand ground: the heading across the wrap a step over the section headings; under it, on one foot line, a lead line on why now with one figure set large, and the page's button with its terms. Air parts the cells, no rules; on a phone they stack."
   },
   {
    "id": "close-panel-with-install-line",
