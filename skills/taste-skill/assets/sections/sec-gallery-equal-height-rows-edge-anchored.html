@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" data-action="ink" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-gallery-equal-height-rows-edge-anchored</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-gallery-equal-height-rows-edge-anchored: a centred heading and one line, then nine pieces in rows of three
+   where every photograph is the same height (280px at 1440) and as wide as its own ratio (2:3 to 16:10), so no two
+   neighbours match. In each row the first piece hugs the wrap's left line, the second sits on the page's centre axis
+   and the third hugs the right line; the paper between them stays open. Under each photograph, 16px down, its name and
+   one grey line with the wood and the price. Rows 96px apart. Under the pointer the other pieces fade to 55% and the
+   picture grows 4% in its frame. On a phone the rows are justified instead: each piece grows by its own ratio, so the
+   two or three in a row share one height and fill the width, and the row heights differ. The wall is a list:
+   its pieces are as wide as their pictures, so only the first and last of a row stand on the lines. */
+[data-pattern="sec-gallery-equal-height-rows-edge-anchored"] {
+  --h: 280px;
+  & .head { display: grid; justify-items: center; gap: var(--s-4); text-align: center; margin-bottom: var(--head-gap); }
+  & .head p { color: var(--muted); font-size: var(--t-lead); max-width: 40ch; text-wrap: balance; }
+  & .wall { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-9); }
+  & .wall { list-style: none; margin: 0; padding: 0; }
+  & .piece { width: calc(var(--h) * var(--r)); max-width: 100%; transition: opacity 300ms var(--m-ease); }
+  & .piece a { display: grid; align-content: start; gap: var(--s-4); text-decoration: none; color: inherit; }
+  & .piece:nth-child(3n + 1) { justify-self: start; }
+  & .piece:nth-child(3n + 2) { justify-self: center; }
+  & .piece:nth-child(3n) { justify-self: end; }
+  & .piece figure { height: var(--h); overflow: clip; background: var(--surface); }
+  & .piece img { width: 100%; height: 100%; object-fit: cover; }
+  & .cap { display: grid; gap: 2px; }
+  & .cap h3 { font: 500 var(--t-body)/1.3 var(--font-text); letter-spacing: 0; }
+  & .cap span { color: var(--muted); font-size: var(--t-small); text-wrap: balance; }
+  & .wall:has(.piece:is(:hover, :focus-within)) .piece:not(:hover, :focus-within) { opacity: .55; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-gallery-equal-height-rows-edge-anchored"] { --h: 220px; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-gallery-equal-height-rows-edge-anchored"] .head { justify-items: start; text-align: left; }
+  [data-pattern="sec-gallery-equal-height-rows-edge-anchored"] .wall { display: flex; flex-wrap: wrap; column-gap: var(--s-4); row-gap: var(--s-7); }
+  [data-pattern="sec-gallery-equal-height-rows-edge-anchored"] .piece { width: auto; flex: var(--r) 1 calc(var(--r) * 120px); }
+  [data-pattern="sec-gallery-equal-height-rows-edge-anchored"] .piece figure { height: auto; aspect-ratio: var(--r); }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-gallery-equal-height-rows-edge-anchored" class="brand-product ground-base" data-align="centre">
+<div class="wrap">
+  <div class="head">
+    <h2 data-reveal="lines">Made to order in Bergen</h2>
+    <p data-reveal="up">Nine pieces in oak, ash and steel, each built when you order it.</p>
+  </div>
+  <ul class="wall" role="list" data-reveal="stagger">
+    <li class="piece" style="--r: .8"><a class="m-zoom" id="lund" href="#lund"><figure><img src="../photos/img/m61845609-1200.webp" alt="A black and white moulded chair in a bright room" loading="lazy"></figure><div class="cap"><h3>Lund side chair</h3><span>Ash and steel, €420</span></div></a></li>
+    <li class="piece" style="--r: 1.5"><a class="m-zoom" id="rund" href="#rund"><figure><img src="../photos/img/m61845603-1200.webp" alt="A round white table and two moulded chairs in sunlight on a wooden floor" loading="lazy"></figure><div class="cap"><h3>Rund table</h3><span>Oak, 110 cm, €1,450</span></div></a></li>
+    <li class="piece" style="--r: .667"><a class="m-zoom" id="bow" href="#bow"><figure><img src="../photos/img/m61715593-1200.webp" alt="A bentwood chair at a round wooden table with a cup in a pale room" loading="lazy"></figure><div class="cap"><h3>Bow chair</h3><span>Steamed beech, €380</span></div></a></li>
+    <li class="piece" style="--r: 1.333"><a class="m-zoom" id="nook" href="#nook"><figure><img src="../photos/img/m61717891-1200.webp" alt="A leather armchair and a sofa by a floor-to-ceiling window over the city" loading="lazy"></figure><div class="cap"><h3>Nook lounge chair</h3><span>Oak and leather, €1,620</span></div></a></li>
+    <li class="piece" style="--r: .667"><a class="m-zoom" id="halv" href="#halv"><figure><img src="../photos/img/m61804803-1200.webp" alt="A wall lamp over a small round side table against a white wall" loading="lazy"></figure><div class="cap"><h3>Halv side table</h3><span>Oak, 40 cm, €340</span></div></a></li>
+    <li class="piece" style="--r: 1"><a class="m-zoom" id="rest" href="#rest"><figure><img src="../photos/img/m61806395-1200.webp" alt="A grey armchair beside a small round table with books and a vase" loading="lazy"></figure><div class="cap"><h3>Rest armchair</h3><span>Oak and wool, €1,240</span></div></a></li>
+    <li class="piece" style="--r: 1.5"><a class="m-zoom" id="skriv" href="#skriv"><figure><img src="../photos/img/m61802737-1200.webp" alt="A pale desk with a black wall lamp and cards on a leaning ladder" loading="lazy"></figure><div class="cap"><h3>Skriv desk</h3><span>Ash, 120 cm, €980</span></div></a></li>
+    <li class="piece" style="--r: 1"><a class="m-zoom" id="lese" href="#lese"><figure><img src="../photos/img/m61879446-1200.webp" alt="A reading corner with a bentwood armchair, a side table and a lamp" loading="lazy"></figure><div class="cap"><h3>Lese armchair</h3><span>Beech and linen, €1,180</span></div></a></li>
+    <li class="piece" style="--r: 1.6"><a class="m-zoom" id="lang" href="#lang"><figure><img src="../photos/img/m61754292-1200.webp" alt="A wooden dining table by a curtained window under a small chandelier" loading="lazy"></figure><div class="cap"><h3>Lang dining table</h3><span>Oak, 220 cm, €2,900</span></div></a></li>
+  </ul>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

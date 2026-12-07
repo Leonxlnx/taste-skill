@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-action="ink" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-about-lead-in-ink-rest-in-grey</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-about-lead-in-ink-rest-in-grey: the about as one paragraph and three photographs on the dark ground. The
+   paragraph is set large (about 34px) on columns 1-6; its first sentence stands in the ink and the rest in grey, so
+   the eye takes the claim first and the detail second without a heading above it (the h2 is there for the outline,
+   hidden from sight). 56px under it a strip of three equal 3:2 photographs on the wrap lines: a detail, the object,
+   the room. On a phone the first photograph runs wide and the other two stand side by side as squares. */
+[data-pattern="sec-about-lead-in-ink-rest-in-grey"] {
+  & .say { margin: 0 0 var(--head-gap); max-width: 19em; font-size: clamp(24px, 2.4vw, 34px); line-height: 1.3; letter-spacing: -0.01em; color: var(--muted); text-wrap: pretty; }
+  & .say b { font-weight: inherit; color: var(--ink); }
+  & .strip { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+  & .strip li { position: relative; aspect-ratio: 3 / 2; overflow: clip; border-radius: var(--r-sm); background: var(--surface); }
+  & .strip img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-about-lead-in-ink-rest-in-grey"] {
+    & .say { margin-bottom: var(--s-7); }
+    & .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); }
+    & .strip li { aspect-ratio: 1; }
+    & .strip li:first-child { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="bench" data-pattern="sec-about-lead-in-ink-rest-in-grey" class="brand-product ground-inverse" aria-labelledby="bench-h">
+<div class="wrap">
+  <h2 id="bench-h" class="sr-only">About the workshop</h2>
+  <p class="say" data-reveal="lines"><b>We cut and stitch every bag at one bench.</b> The leather is tanned an hour north, and repairs are free for life.</p>
+  <ul class="strip" role="list" data-reveal="stagger">
+    <li><img src="../photos/img/m58811588-1200.webp" alt="Leather, a pair of dividers and small tools on a worn wooden bench" loading="lazy"></li>
+    <li><img src="../photos/img/m61845933-1200.webp" alt="A leather holdall on a wooden floor beside a white chair" loading="lazy"></li>
+    <li><img src="../photos/img/m61684081-1200.webp" alt="An old wooden bench with tools on the wall behind" loading="lazy"></li>
+  </ul>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

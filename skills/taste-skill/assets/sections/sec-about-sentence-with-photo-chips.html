@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-action="ink" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-about-sentence-with-photo-chips</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-about-sentence-with-photo-chips: the story told in one large centred passage with three small photographs set
+   inline between its words, each right after the thing it shows (the oven, the loaf, the buns), one line high (.96em)
+   and 1.6em wide, rounded like the kit's small radius. A short centred h2 over it, the passage in the display face at
+   44px in a column of about 20em (three lines at 1440, 21 words: the line under a heading stays a lead of 22 words at
+   most), one secondary button under it. With motion the passage rises and then the chips grow in from .6 and fade
+   up one after another, 120ms apart, ease-out, no overshoot; under reduced motion or without script they are simply
+   there. On a phone the passage is 28px and the chips stay inline. The chips carry alt text, so the passage reads
+   the same to a screen reader. */
+[data-pattern="sec-about-sentence-with-photo-chips"] {
+  & .wrap { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  & h2 { max-width: 22ch; margin-inline: auto; text-align: center; }
+  & .story { margin: var(--head-gap) auto 0; max-width: 20em; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking);
+             font-size: clamp(28px, 3.05vw, 44px); line-height: 1.28; text-wrap: balance; }
+  & .chip { display: inline-block; width: 1.6em; height: .96em; margin-inline: .08em; vertical-align: -.14em; border-radius: var(--r-sm); overflow: clip; background: var(--surface); }
+  & .chip img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  & .btn { margin-top: var(--s-7); align-self: center; width: auto; }
+}
+html.m-live [data-pattern="sec-about-sentence-with-photo-chips"] {
+  & .story .chip { transition: opacity 500ms var(--m-out-ease), scale 700ms var(--m-out-ease); transition-delay: calc(420ms + var(--k, 0) * 120ms); }
+  & .story.m-rv:not(.is-in) .chip { opacity: 0; scale: .6; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-about-sentence-with-photo-chips"] .story { line-height: 1.32; text-wrap: pretty; }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="story" data-pattern="sec-about-sentence-with-photo-chips" class="brand-place ground-base" data-align="centre">
+<div class="wrap">
+  <h2 data-reveal="lines">A bakery on Sankt Hans Gade</h2>
+  <p class="story" data-reveal="up">We lit our wood oven <span class="chip"><img src="../photos/img/m62311875-1200.webp" alt="the oven, burning" loading="lazy"></span> in 2014. Every loaf <span class="chip" style="--k: 1"><img src="../photos/img/m61664694-1200.webp" alt="a baker's hands holding a round loaf" loading="lazy"></span> is still shaped by hand, and the buns <span class="chip" style="--k: 2"><img src="../photos/img/m64480682-1200.webp" alt="cinnamon buns piled on a plate" loading="lazy"></span> are gone by noon.</p>
+  <a class="btn btn--secondary" href="#story">Read how we bake</a>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

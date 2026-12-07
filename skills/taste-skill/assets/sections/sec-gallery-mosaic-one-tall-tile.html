@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" data-action="ink" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-gallery-mosaic-one-tall-tile</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-gallery-mosaic-one-tall-tile: a mosaic of evenings on the dark ground. A centred h2; then on top, three equal
+   columns: four 16:10 photographs two by two, in the third column one tall photograph as high as both rows, and
+   under them three 16:10 photographs across. No words on the wall until the pointer or the focus reaches a tile: then its photograph
+   grows a little inside the frame and the evening's name and date rise in at the lower left over a dark fade. Where
+   there is no hover (a touch screen) the names stand on the tiles all the time. The wall is three
+   lists, one per column, so each column reads top to bottom. On a phone the first two columns stand side by side
+   in squares, then the tall one at 4:5 and the last tile across both columns. */
+[data-pattern="sec-gallery-mosaic-one-tall-tile"] {
+  & h2 { text-align: center; margin: 0 auto var(--head-gap); max-width: 16ch; }
+  & .mosaic { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); margin-top: 0; }
+  & .mosaic > ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--gutter); }
+  & .mosaic li { position: relative; aspect-ratio: 16 / 10; }
+  & .mosaic li.tall { aspect-ratio: auto; flex: 1; }
+  & .tile { position: absolute; inset: 0; display: block; overflow: clip; border-radius: var(--r-sm); background: var(--surface); color: #fff; }
+  & .tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale 900ms var(--m-out-ease); }
+  & .tile::after { content: ""; position: absolute; inset: 25% 0 0; background: linear-gradient(transparent, rgb(10 8 6 / .8) 50%, rgb(10 8 6 / .95)); opacity: 0; transition: opacity 400ms var(--m-soft-ease); pointer-events: none; }
+  & .t { position: absolute; z-index: 1; left: var(--s-5); right: var(--s-5); bottom: var(--s-5); display: grid; gap: 2px; opacity: 0; translate: 0 8px; transition: opacity 400ms var(--m-soft-ease), translate 500ms var(--m-out-ease); }
+  & .t b { font-weight: 500; }
+  & .t span { color: rgb(255 255 255 / .86); font-size: var(--t-small); }
+  & .tile:is(:hover, :focus-visible) img { scale: 1.04; }
+  & .tile:is(:hover, :focus-visible)::after, & .tile:is(:hover, :focus-visible) .t { opacity: 1; translate: none; }
+  & .tile:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+}
+@media (hover: none) {
+  [data-pattern="sec-gallery-mosaic-one-tall-tile"] .t { opacity: 1; translate: none; }
+  [data-pattern="sec-gallery-mosaic-one-tall-tile"] .tile::after { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="sec-gallery-mosaic-one-tall-tile"] :is(.tile img, .t) { transition: opacity 200ms linear; scale: none !important; translate: none !important; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-gallery-mosaic-one-tall-tile"] {
+    & .mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    & .mosaic, & .mosaic > ul { gap: var(--s-3); }
+    & .mosaic li { aspect-ratio: 1; }
+    & .mosaic > ul:last-child { grid-column: 1 / -1; }
+    & .mosaic li.tall { flex: none; aspect-ratio: 4 / 5; }
+    & .mosaic > ul:last-child > li:last-child { aspect-ratio: 2 / 1; }
+    & .t { left: var(--s-3); right: var(--s-3); bottom: var(--s-3); }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="evenings" data-pattern="sec-gallery-mosaic-one-tall-tile" data-align="centre" class="brand-place ground-inverse">
+<div class="wrap">
+  <h2 data-reveal="lines">Evenings we have hosted</h2>
+  <div class="mosaic" data-reveal="stagger">
+    <ul role="list">
+      <li><a class="tile" href="#evenings"><img src="../photos/img/m61732695-1200.webp" alt="Glasses of white wine on a table in low evening light" loading="lazy"><span class="t"><b>Loire whites, a tasting</b><span>February</span></span></a></li>
+      <li><a class="tile" href="#evenings"><img src="../photos/img/m61666973-1200.webp" alt="A plate of oysters and lemon on a bar counter" loading="lazy"><span class="t"><b>Oyster Thursdays</b><span>October to March</span></span></a></li>
+      <li><a class="tile" href="#evenings"><img src="../photos/img/m61666260-1200.webp" alt="Blue cheese, figs and walnuts on a dark board" loading="lazy"><span class="t"><b>Cheese and sherry</b><span>December</span></span></a></li>
+    </ul>
+    <ul role="list">
+      <li><a class="tile" href="#evenings"><img src="../photos/img/m61902966-1200.webp" alt="Small plates and a glass of dark beer on a wooden table at night" loading="lazy"><span class="t"><b>Small plates and stout</b><span>March</span></span></a></li>
+      <li><a class="tile" href="#evenings"><img src="../photos/img/m61661577-1200.webp" alt="A plate of fish and greens set down at a candlelit table" loading="lazy"><span class="t"><b>Supper club: the Baltic</b><span>November</span></span></a></li>
+      <li><a class="tile" href="#evenings"><img src="../photos/img/m70094141-1200.webp" alt="A tray of white wine glasses carried through the bar" loading="lazy"><span class="t"><b>The harvest party</b><span>September</span></span></a></li>
+    </ul>
+    <ul role="list">
+      <li class="tall"><a class="tile" href="#evenings"><img src="../photos/img/m61853786-1800.webp" srcset="../photos/img/m61853786-1200.webp 1200w, ../photos/img/m61853786-1800.webp 1800w" sizes="(max-width: 639px) 140vw, 60vw" style="object-position: 38% 50%" alt="A cocktail on a wooden bar with string lights behind" loading="lazy"><span class="t"><b>Vermouth hour</b><span>Fridays from six</span></span></a></li>
+      <li><a class="tile" href="#evenings"><img src="../photos/img/m62049760-1200.webp" alt="A glass of red wine on a terrace table at dusk with lights behind" loading="lazy"><span class="t"><b>Late summer reds</b><span>August</span></span></a></li>
+    </ul>
+  </div>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
