@@ -591,5 +591,33 @@
    "hover:the photograph grows 2%"
   ],
   "summary": "A heading and a link, then six 16:9 photographs in two rows of three, each with a small status plate in its corner (on now, coming); the name, dates and room under each."
+ },
+ {
+  "id": "sec-events-featured-date-inset-column",
+  "file": "assets/sections/sec-events-featured-date-inset-column.html",
+  "kinds": [
+   "place",
+   "culture",
+   "hospitality",
+   "service"
+  ],
+  "form": "events",
+  "needs": {
+   "photo": "one wide photograph",
+   "words": "a two-line title, a date line, a button",
+   "demoPhotos": [
+    {
+     "id": "m61911937",
+     "by": "Nils Stahl",
+     "alt": "Long dinner table of glasses and candles in a restaurant"
+    }
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:clip"
+  ],
+  "summary": "One event as a poster: the title, the date line and an outlined button in a column inset from both sides, one 21:9 photograph across the grid under it."
  }
 ]
