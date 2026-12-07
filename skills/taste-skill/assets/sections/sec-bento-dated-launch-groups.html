@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-bento-dated-launch-groups</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-bento-dated-launch-groups: what shipped, as small bentos grouped by date. The heading and one line; then
+   one group per release on the page's twelve columns: the date and how many changes on columns 1 to 4, sticking
+   under the page bar while its group scrolls past, and the group's cards on 5 to 12: one release is a wide card
+   (its words on four columns, the product on the other four, on the page's lines) over a pair of 5 and 3 columns,
+   the next a tall card beside two stacked ones, so no two groups are built alike.
+   Each card is a title, one line and a small whole piece of the product showing the change, with a link to its
+   note. Groups are parted by space alone. Cards rise in turn within each group. On a phone each date sits above
+   its group and the cards stack. Fits software that ships often and wants its changes read, not just listed. */
+[data-pattern="sec-bento-dated-launch-groups"] {
+  & .head { display: grid; gap: var(--s-4); }
+  & h2 { max-width: 16ch; }
+  & .head p { font-size: var(--t-lead); line-height: 1.5; color: var(--muted); max-width: 40ch; }
+  & .groups { margin-top: var(--head-gap); display: grid; gap: var(--s-9); }
+  & .group { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); }
+  & .date { grid-column: 1 / span 4; }
+  & .date > div { position: sticky; top: calc(var(--nav, 0px) + var(--s-5)); display: grid; gap: var(--s-1); }
+  & .date time { font-size: 20px; line-height: 1.3; font-weight: 500; }
+  & .date span { color: var(--muted); }
+  & .tiles { grid-column: 5 / span 8; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: var(--gutter); }
+  & .stack { grid-column: span 4; display: grid; gap: var(--gutter); min-width: 0; }
+  & .pair { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: var(--gutter); }
+  & .rel { min-width: 0; display: flex; flex-direction: column; align-items: start; padding: var(--s-6); border-radius: var(--r-lg); background: var(--surface); }
+  & .wide { grid-column: 1 / -1; display: grid; grid-template-columns: calc((100% + 2 * var(--s-6) - 7 * var(--gutter)) / 8 * 4 + 3 * var(--gutter) - var(--s-6)) minmax(0, 1fr); column-gap: var(--gutter); align-items: start; }
+  & .wide .w { align-self: stretch; display: flex; flex-direction: column; align-items: start; }
+  & .wide .ui { margin: 0; align-self: stretch; }
+  & .p5 { grid-column: span 5; } & .p3 { grid-column: span 3; } & .p4 { grid-column: span 4; }
+  & .tall .ui { gap: var(--s-4); }
+  & h3 { font-size: 20px; line-height: 1.25; font-weight: 500; }
+  & .rel p, & .w p { margin-top: var(--s-2); color: var(--muted); max-width: 30ch; }
+  & .more { margin-top: auto; padding-top: calc(var(--s-5) + 10px); padding-bottom: 10px; margin-bottom: -10px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; text-decoration-color: color-mix(in oklab, currentColor 40%, transparent); }
+  & .more:hover { text-decoration-color: currentColor; }
+  & .more:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  & .ui { align-self: stretch; margin-top: var(--s-5); padding: var(--s-4); border-radius: var(--r-md); background: var(--bg); font-size: var(--t-small); line-height: 1.35; font-variant-numeric: tabular-nums; display: grid; gap: var(--s-3); align-content: start; }
+  & .dim { color: var(--muted); }
+  & .bank { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: var(--s-3); align-items: center; }
+  & .bank i { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--surface); font-style: normal; font-weight: 500; font-size: 12px; }
+  & .bank .on { color: var(--accent); font-weight: 500; }
+  & .rule { display: grid; grid-template-columns: auto auto 1fr; justify-items: start; align-items: center; gap: var(--s-3) var(--s-2); }
+  & .rule span { padding: 4px 10px; border-radius: 999px; background: var(--surface); }
+  & .rule svg { width: 16px; height: 16px; color: var(--muted); }
+  & .rule b { padding: 4px 10px; border-radius: 999px; background: color-mix(in oklab, var(--accent) 14%, transparent); font-weight: 500; }
+  & .note { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--s-3); align-items: start; }
+  & .note i { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-style: normal; font-weight: 500; font-size: 12px; }
+  & .note b { display: block; font-weight: 500; }
+  & .prog { display: grid; gap: 6px; }
+  & .prog .bar { height: 6px; border-radius: 3px; background: color-mix(in oklab, var(--ink) 10%, transparent); overflow: clip; }
+  & .prog .bar i { display: block; width: 66%; height: 100%; border-radius: inherit; background: var(--accent); }
+  & .speed { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--s-3); align-items: center; }
+  & .speed .bar { height: 6px; border-radius: 3px; background: color-mix(in oklab, var(--ink) 14%, transparent); }
+  & .speed .bar.new { width: 25%; background: var(--accent); }
+  & .file { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: var(--s-3); align-items: center; }
+  & .file svg { width: 24px; height: 24px; }
+  & .file b { display: block; font-weight: 500; }
+  & .pill { justify-self: start; padding: 6px 12px; border-radius: 999px; background: var(--ink); color: var(--bg); font-weight: 500; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-bento-dated-launch-groups"] .date { grid-column: 1 / -1; }
+  [data-pattern="sec-bento-dated-launch-groups"] .date > div { position: static; grid-template-columns: auto 1fr; align-items: baseline; gap: var(--s-3); }
+  [data-pattern="sec-bento-dated-launch-groups"] .tiles { grid-column: 1 / -1; }
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-bento-dated-launch-groups"] .groups { gap: var(--s-8); }
+  [data-pattern="sec-bento-dated-launch-groups"] .group, [data-pattern="sec-bento-dated-launch-groups"] .tiles, [data-pattern="sec-bento-dated-launch-groups"] .wide { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
+  [data-pattern="sec-bento-dated-launch-groups"] :is(.date, .tiles, .wide, .p5, .p4, .p3, .stack, .wide .w, .wide .ui) { grid-column: 1; }
+  [data-pattern="sec-bento-dated-launch-groups"] :is(.stack, .pair) { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
+  [data-pattern="sec-bento-dated-launch-groups"] .wide .ui { margin: var(--s-5) 0 0; }
+  [data-pattern="sec-bento-dated-launch-groups"] .rel { padding: var(--s-5); }
+  [data-pattern="sec-bento-dated-launch-groups"] .wide { row-gap: 0; }
+  [data-pattern="sec-bento-dated-launch-groups"] .wide { display: flex; flex-direction: column; align-items: start; }
+  [data-pattern="sec-bento-dated-launch-groups"] .wide .w { display: contents; }
+  [data-pattern="sec-bento-dated-launch-groups"] .wide .ui { order: 1; margin-top: var(--s-5); }
+  [data-pattern="sec-bento-dated-launch-groups"] .wide .more { order: 2; }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-bento-dated-launch-groups" class="brand-sw ground-base">
+<div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">What shipped this month</h2>
+      <p data-reveal="up">Every change to Ledgerline, grouped by the day it reached your account.</p>
+    </div>
+    <div class="groups">
+      <div class="group">
+        <div class="date"><div><time datetime="2026-12-02">Tuesday 2 December</time><span>Three changes</span></div></div>
+        <div class="tiles" data-reveal="stagger">
+          <article class="rel wide">
+            <div class="w"><h3>Bank feeds from 40 more banks</h3><p>Smaller banks and building societies, synced every morning at six.</p><a class="more" href="#banks">Read the note</a></div>
+            <div class="ui" data-ui aria-label="Three newly connected banks">
+              <div class="bank"><i>NB</i><span>Northbank Business</span><span class="on">Synced 06:02</span></div>
+              <div class="bank"><i>FS</i><span>Fjord Savings</span><span class="on">Synced 06:04</span></div>
+              <div class="bank"><i>TC</i><span>Tallis &amp; Co</span><span class="dim">Connecting</span></div>
+            </div>
+          </article>
+          <div class="pair">
+          <article class="rel p5">
+            <h3>Rules by amount range</h3><p>Match a supplier only when the total fits.</p>
+            <div class="ui rule" data-ui aria-label="A rule: amounts between 40 and 60 euros go to office supplies"><span>€40 to €60</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg><b>Office supplies</b><span>Over €500</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg><b>Ask Maria first</b></div>
+            <a class="more" href="#rules">Read the note</a>
+          </article>
+          <article class="rel p3">
+            <h3>Comments on every line</h3><p>Ask about a figure where it sits.</p>
+            <div class="ui note" data-ui aria-label="A comment on a ledger line"><i>MK</i><span><b>Receipt is in the drive</b><span class="dim">On line 214, 09:40</span></span><i>JS</i><span><b>Matched, thank you</b><span class="dim">09:52</span></span></div>
+            <a class="more" href="#comments">Read the note</a>
+          </article>
+          </div>
+        </div>
+      </div>
+      <div class="group">
+        <div class="date"><div><time datetime="2026-11-18">Tuesday 18 November</time><span>Three changes</span></div></div>
+        <div class="tiles" data-reveal="stagger">
+          <article class="rel tall p4">
+            <h3>One pack for your auditor</h3><p>Every reconciliation, receipt and comment for a month, in one shared folder.</p>
+            <div class="ui" data-ui aria-label="The November close pack, shared with the auditor">
+              <div class="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span><b>Reconciliations</b><span class="dim">38 files</span></span><span class="dim">2 MB</span></div>
+              <div class="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span><b>Receipts</b><span class="dim">171 files</span></span><span class="dim">11 MB</span></div>
+              <div class="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span><b>Comments</b><span class="dim">3 files</span></span><span class="dim">1 MB</span></div>
+              <span class="dim">Shared with Hale &amp; Ward, read only until 31 January</span>
+              <span class="pill share">Share the pack</span>
+            </div>
+            <a class="more" href="#audit">Read the note</a>
+          </article>
+          <div class="stack">
+          <article class="rel">
+            <h3>Close checklist templates</h3><p>Start each month from last month's list.</p>
+            <div class="ui prog" data-ui aria-label="November close, 8 of 12 tasks done"><span>November close</span><span class="bar"><i></i></span><span class="dim">8 of 12 tasks done</span></div>
+            <a class="more" href="#checklists">Read the note</a>
+          </article>
+          <article class="rel">
+            <h3>A month view four times faster</h3><p>Large ledgers open in well under a second.</p>
+            <div class="ui" data-ui aria-label="Month view load time, 2.4 seconds before, 0.6 seconds now">
+              <div class="speed"><span class="dim">Before</span><span class="bar"></span><span>2.4 s</span></div>
+              <div class="speed"><span class="dim">Now</span><span class="bar new"></span><span>0.6 s</span></div>
+            </div>
+            <a class="more" href="#speed">Read the note</a>
+          </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
