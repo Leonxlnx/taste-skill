@@ -338,7 +338,7 @@
    "name": "Wordmark across the top",
    "from": "studios, shops and practices whose name runs the full width at the top of the page in place of a logo, 120 to 270px tall, with the pictures starting directly under it",
    "demo": "hero-wordmark-top.html",
-   "job": "The name is the first thing and spans the container at the top, letter by letter from the left line to the right line. Directly under it: one wide picture on columns 1 to 8, and in columns 9 to 12 the sentence that says what the business is, one link and a small second picture with its caption on the foot line. The name is the h1 (data-lettering, one span per letter, aria-label with the name); --hc-n is its character count. The header carries a mark and links, never the name a second time.",
+   "job": "The name is the first thing: under the bar it runs at the top of the container, letter by letter from the left line to the right line (a face whose letters would stand more than a third of their size apart stands from the left line instead). Directly under it a split: in columns 1 to 4 the sentence that says what the business is, the page's primary button and a small second picture on the foot line (no caption); in columns 5 to 12 one wide picture. The name is the h1 (data-lettering, one span per letter, data-enter-whole, aria-label with the name); heroes-c.js measures it in the page's face. The header carries a mark, links and the action, never the name a second time.",
    "types": {
     "service": 3,
     "product": 2,
@@ -353,10 +353,10 @@
     "ui"
    ],
    "h1": {
-    "token": "fitted: container / (--hc-n × --hc-em), at most 300px and 30svh; the name, data-lettering",
+    "token": "fitted: container x .96 / (--hc-n x --hc-em), at most 280px and 34svh over the face's glyph height (--hc-ca), 160px on a lively or loud page; line-height normal, so the letters' glyph boxes stand under the bar; the name, data-lettering",
     "size": [
-     267,
-     71
+     182,
+     76
     ],
     "leading": 0.9,
     "lines": [
@@ -369,22 +369,22 @@
     }
    },
    "grid": {
-    "h1": "columns 1 to 12, one line, the letters spread from line to line",
-    "picture": "columns 1 to 8, from under the name to the foot",
-    "sentence and link": "columns 9 to 12, level with the picture's top",
-    "second picture": "columns 9 to 12, standing on the foot line with a caption"
+    "h1": "columns 1 to 12, one line under the bar; the letters spread from line to line while their gaps stay under a third of the size (heroes-c.js data-spread), else they stand from the left line",
+    "sentence and button": "columns 1 to 4, level with the picture's top",
+    "second picture": "columns 1 to 4, on the foot line, no caption (desktop from 1280)",
+    "picture": "columns 5 to 12, from under the name to the foot"
    },
    "at1440": {
     "hero": "900px tall. Content edges at x 80 and 1360.",
-    "h1": "267px on 1 line. Box 1280 × 240px at x 80, y 84.",
-    "picture": "845 × 512px at x 80, y 356.",
-    "lead": "23px on 3 lines, 377px wide, at x 949."
+    "h1": "182px on 1 line (Besley; 255px in a narrower face), glyph box 1280 x 305px at x 80, y 80.",
+    "picture": "845 x 467px at x 515, y 401.",
+    "lead": "23px on 3 lines, 376px wide, at x 80; one 44px primary button under it."
    },
    "at390": {
     "hero": "844px tall. Content edges at x 24 and 366.",
-    "h1": "71px on 1 line. Box 342 × 64px at x 24, y 68.",
-    "lead": "20px on 3 lines, then the link.",
-    "picture": "342 × 499px at x 24, y 321, to the foot."
+    "h1": "76px on 1 line, glyph box 342 x 127px at x 24, y 64.",
+    "lead": "18px on 3 lines, then the full-width button.",
+    "picture": "342 x 453px at x 24, y 367, to the foot."
    },
    "moment": "none",
    "moments": [],
@@ -401,17 +401,21 @@
     "a name over 9 characters: the letters get too small to be the first thing",
     "a wordmark so tall the picture starts below the middle of the screen",
     "nothing but the name on the first screen: the sentence beside the picture says what the business is",
-    "a neutral text face: the name needs a face with character"
+    "a neutral text face: the name needs a face with character",
+    "a caption under the second picture: no caption under any picture",
+    "the hero without its own button: the primary stands under the sentence",
+    "the first letter pulled left of the line for its side bearing: the gate measures the letters' boxes on the container line",
+    "a line-height under the face's own: the letters' glyph boxes then reach under the bar",
+    "the wide picture first and the words right of it: a split starts with its words on the left"
    ],
    "sig": {
     "text": "left",
     "align": "left",
-    "media": "below",
+    "media": "right",
     "bleed": false,
     "h1": "display",
     "height": "screen"
-   },
-   "held": "out of the deal: on a page its lettered name starts under the header and off the left line, the hero has no button, and its side picture carries a caption (cta, hero-screen, container-edges, visual-caption, split-pair); dealt again once rebuilt"
+   }
   },
   {
    "id": "masthead",

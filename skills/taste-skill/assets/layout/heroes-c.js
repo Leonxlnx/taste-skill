@@ -52,6 +52,25 @@ function fit(hero) {
     el.style.setProperty('--hc-em', (em / n).toFixed(4));
     if (hero.matches('.hero--wordmark-poster') && word) el.style.setProperty('--hc-np', String(+(emWord / (em / n)).toFixed(2)));
   }
+  // the lettered name across the top spreads its letters from line to line only while the gaps stay under a third
+  // of its size: a narrow face held by the height cap stands from the left line instead of in wide-spaced capitals
+  // the lettered name's glyph box (ascent and descent, which the gate reads) as a share of its size: the name's
+  // height cap divides by it, so a face with tall metrics keeps the picture above the middle of the screen
+  if (hero.matches('.hero--wordmark-top')) {
+    const p2 = document.createElement('span');
+    p2.setAttribute('aria-hidden', 'true');
+    p2.style.cssText = 'position:absolute;visibility:hidden;white-space:pre;left:0;top:0;pointer-events:none;line-height:normal;';
+    p2.style.fontFamily = cs.fontFamily; p2.style.fontSize = '100px'; p2.style.fontWeight = cs.fontWeight; p2.style.fontStretch = cs.fontStretch;
+    p2.textContent = longest; document.body.append(p2);
+    const rg = document.createRange(); rg.selectNodeContents(p2);
+    const ca = rg.getBoundingClientRect().height / 100;
+    p2.remove();
+    if (ca > .5 && ca < 3) hero.style.setProperty('--hc-ca', ca.toFixed(3));
+  }
+  if (hero.matches('.hero--wordmark-top') && n > 1) {
+    const set = parseFloat(getComputedStyle(h1).fontSize) || size, gap = (h1.clientWidth - em * set) / (n - 1);
+    hero.dataset.spread = gap <= set * .33 ? 'on' : 'off';
+  }
 }
 function fitAll() { document.querySelectorAll(FITTED).forEach(fit); }
 fitAll();

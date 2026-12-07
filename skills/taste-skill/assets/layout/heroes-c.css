@@ -186,48 +186,54 @@ main > .hero--wordmark-poster > .wrap > .hero-text { flex: 1 1 auto; }
 }
 
 /* ---------------------------------------------------------------- wordmark-top
-   The name runs the whole width at the top of the page as the first thing, in place of a logo; the pictures
-   start directly under it: one wide picture on columns 1 to 8, and in the last four columns the sentence that
-   says what the business is, one link, and a small second picture with its caption standing on the foot line.
-   The name is the h1, marked data-lettering; --hc-n is its character count. The header carries a mark and
-   links, never the name again.
+   The name runs the whole width at the top of the page, under the bar, as the first thing; the pictures start
+   directly under it. Under the name a split: on columns 1 to 4 the sentence that says what the business is, the
+   page's primary button and a small second picture standing on the foot line (no caption); on columns 5 to 12 one
+   wide picture. The name is the h1, marked data-lettering, one span per letter, its box on the container's lines
+   (no side-bearing pull: the gate measures the letters' boxes); --hc-n is its character count. The header carries
+   a mark, links and the action, never the name again. On a lively or loud page the name stops at 160px (the
+   expressive h1 limit); a name whose letters would stand more than a third of its size apart (a narrow face at the
+   height cap) stands from the left line instead of spreading (heroes-c.js data-spread).
    <section class="hero hero--wordmark-top" style="--hc-n: 6"><div class="wrap"><div class="hero-text hero__in">
-   <h1 data-lettering>Solvik</h1><div class="hero__band"><figure class="hero__media"><img ..></figure>
-   <div class="hero__side"><p class="hero__lead">..</p><a class="btn btn--secondary">..</a>
-   <figure class="hero__card"><img ..><figcaption>..</figcaption></figure></div></div></div></div></section> */
-main > .hero--wordmark-top { min-height: var(--vh100, 100svh); display: flex; flex-direction: column; padding-top: calc(var(--nav) + var(--s-3)); padding-bottom: var(--s-6); }
+   <h1 data-lettering data-enter-whole aria-label="Solvik"><span>S</span>..</h1><div class="hero__band">
+   <div class="hero__side"><p class="hero__lead">..</p><a class="btn btn--primary">..</a><figure class="hero__card"><img ..></figure></div>
+   <figure class="hero__media"><img ..></figure></div></div></div></section> */
+main > .hero--wordmark-top { min-height: var(--vh100, 100svh); display: flex; flex-direction: column; padding-top: calc(var(--nav) + var(--s-2)); padding-bottom: var(--s-6); }
 main > .hero--wordmark-top > .wrap { flex: 1 1 auto; display: flex; flex-direction: column; }
 main > .hero--wordmark-top > .wrap > .hero-text { flex: 1 1 auto; }
 .hero--wordmark-top {
   --hc-w: min(100vw - 2 * var(--gut), var(--container));
-  --hc-size: clamp(56px, calc(var(--hc-w) / (var(--hc-n, 7) * var(--hc-em, .6))), min(300px, 30svh));
+  --hc-max: min(280px, 34svh / var(--hc-ca, 1.3));   /* the name's glyph box at most 34% of the screen: heroes-c.js writes --hc-ca, the face's ascent and descent in em */
+  --hc-size: clamp(56px, calc(var(--hc-w) * .96 / (var(--hc-n, 7) * var(--hc-em, .6))), var(--hc-max));   /* .96: the letters set one by one run a little wider than the probe */
 }
+html:is([data-temper="lively"], [data-temper="loud"]) .hero--wordmark-top { --hc-max: 160px; }
 :root:root .hero.hero.hero--wordmark-top h1 {
-  font-size: var(--hc-size); line-height: .9; letter-spacing: 0; max-width: none; white-space: nowrap; text-wrap: nowrap;
-  text-box: trim-both cap alphabetic; margin: 0; display: flex; justify-content: space-between;
+  /* line-height normal: each letter's box is its glyph box, so the whole name stands under the bar (the gate reads the glyph boxes) */
+  font-size: var(--hc-size); line-height: normal; letter-spacing: 0; max-width: none; white-space: nowrap; text-wrap: nowrap;
+  margin: 0; display: flex; justify-content: space-between;
 }
+/* heroes-c.js: data-spread="off" when the gaps would pass a third of the size (a narrow face at the height cap) */
+:root .hero.hero.hero--wordmark-top[data-spread="off"] h1 { justify-content: flex-start; gap: .04em; }
 .hero--wordmark-top[data-caps] h1 { text-transform: uppercase; }
-.hero--wordmark-top h1 > span:first-child { margin-left: -.05em; }   /* the first letter's side bearing, taken back onto the left line */
-.hero--wordmark-top .hero__band { flex: 1 1 auto; min-height: 0; margin-top: var(--s-6); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
-.hero--wordmark-top .hero__media { grid-column: 1 / span 8; margin: 0; min-height: 0; height: 100%; border-radius: var(--r-md); }
-.hero--wordmark-top .hero__side { grid-column: 9 / -1; display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-5); min-height: 0; }
-:root:root .hero--wordmark-top .hero__lead { font-size: clamp(20px, 1.6vw, 24px); line-height: 1.35; color: var(--ink); max-width: 26ch; }
-.hero--wordmark-top .hero__card { margin: auto 0 0; width: 100%; display: grid; gap: var(--s-3); }
+.hero--wordmark-top .hero__band { flex: 1 1 auto; min-height: 0; margin-top: var(--s-4); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: stretch; }
+.hero--wordmark-top .hero__side { grid-column: 1 / span 4; grid-row: 1; display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-6); min-height: 0; }
+.hero--wordmark-top .hero__media { grid-column: 5 / -1; grid-row: 1; margin: 0; min-height: 0; height: 100%; border-radius: var(--r-md); }
+:root:root .hero--wordmark-top .hero__lead { font-size: clamp(18px, 1.6vw, 23px); line-height: 1.4; color: var(--ink); max-width: 26ch; }
+.hero--wordmark-top .hero__card { margin: auto 0 0; width: 100%; }
 .hero--wordmark-top .hero__side > .btn { flex: none; }
-.hero--wordmark-top .hero__card > img { display: block; width: 100%; height: clamp(140px, 28svh, 300px); object-fit: cover; object-position: var(--ly-pos, 50% 50%); border-radius: var(--r-md); }
-.hero--wordmark-top .hero__card > figcaption { font-size: var(--t-small); color: var(--muted); display: flex; justify-content: space-between; gap: var(--s-4); }
+.hero--wordmark-top .hero__card > img { display: block; width: 100%; height: clamp(120px, 22svh, 240px); object-fit: cover; object-position: var(--ly-pos, 50% 50%); border-radius: var(--r-md); }
+@media (max-width: 1279px) { .hero--wordmark-top .hero__card { display: none; } }
 @media (max-width: 1023px) {
-  /* a tall screen: the sentence and the link in one row under the name, then the wide picture to the foot; the second picture rests */
+  /* a tall screen: the sentence and the button in one row under the name, then the wide picture to the foot; the second picture rests */
   .hero--wordmark-top .hero__band { display: flex; flex-direction: column; gap: var(--s-6); }
-  .hero--wordmark-top .hero__side { order: -1; flex-direction: row; align-items: end; justify-content: space-between; gap: var(--gutter); }
+  .hero--wordmark-top .hero__side { flex-direction: row; align-items: end; justify-content: space-between; gap: var(--gutter); }
   .hero--wordmark-top .hero__lead { max-width: 30ch; }
-  .hero--wordmark-top .hero__card { display: none; }
   .hero--wordmark-top .hero__media { flex: 1 1 320px; height: auto; min-height: 320px; }
 }
 @media (max-width: 639px) {
-  main > .hero--wordmark-top { padding-top: calc(var(--nav) + var(--s-3)); padding-bottom: var(--s-5); }
-  .hero--wordmark-top .hero__band { margin-top: var(--s-5); gap: var(--s-5); }
-  .hero--wordmark-top .hero__side { flex-direction: column; align-items: flex-start; gap: var(--s-4); }
+  main > .hero--wordmark-top { padding-top: calc(var(--nav) + var(--s-2)); padding-bottom: var(--s-5); }
+  .hero--wordmark-top .hero__band { margin-top: var(--s-4); gap: var(--s-5); }
+  .hero--wordmark-top .hero__side { flex-direction: column; align-items: stretch; gap: var(--s-4); }
   .hero--wordmark-top .hero__media { flex: 1 1 260px; min-height: 260px; }
 }
 
