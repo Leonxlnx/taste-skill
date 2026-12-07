@@ -272,6 +272,11 @@ const ART_STYLE_NAMED = /\b(?:pixel|line|ascii|vector|voxel|low[- ]?poly|flat|di
 const ART_NOUN = String.raw`(?:art(?:work)?s?|illustrations?|drawings?|paintings?|sprites?|comics?|sketch(?:es|book)?|renders?)`;
 const ART_SUPPLIED = new RegExp(String.raw`\b(?:key|box|cover)[- ]art\b|\bsprite[- ]?sheets?\b|\b(?:suppl(?:y|ies|ied)|provid(?:e|es|ed)|attach(?:ed|es)?|includ(?:e|es|ed)|sends?|sent|deliver(?:s|ed)?|shar(?:e|es|ed)|hands? over|handed over|we have|they have|has|have|their|its own|our|own|existing|client'?s?|commissioned)\b[^.;]{0,40}\b${ART_NOUN}\b|\b${ART_NOUN}\b[^.;]{0,30}\b(?:supplied|provided|attached|included|in hand|from the client|by the client|we have|they have|files?)\b`, 'i');
 const artSupplied = words => ART_SUPPLIED.test(String(words || '').replace(ART_STYLE_NAMED, ' '));
+// the brief names photographs of the client's own, in hand (our photos, photographs supplied, the shoot we have, each
+// piece photographed): wanting pictures ("customers should see the pieces") is no photograph
+const PHOTO_NOUN = String.raw`(?:photo(?:graph)?s|photography|pictures|images|imagery|photo[- ]?shoots?|lookbook)`;
+const PHOTO_SUPPLIED = new RegExp(String.raw`\b(?:suppl(?:y|ies|ied)|provid(?:e|es|ed)|attach(?:ed|es)?|includ(?:e|es|ed)|sends?|sent|deliver(?:s|ed)?|shar(?:e|es|ed)|hands? over|handed over|we have|we've got|they have|their|its own|our|own|existing|client'?s?|commissioned)\b[^.;]{0,40}\b${PHOTO_NOUN}\b|\b${PHOTO_NOUN}\b[^.;]{0,30}\b(?:supplied|provided|attached|included|in hand|from the client|by the client|we have|they have|files?)\b|\b(?:are|were|is|was|been|each|all|every)\b[^.;]{0,30}\bphotographed\b`, 'i');
+const photosSupplied = words => PHOTO_SUPPLIED.test(String(words || ''));
 const briefWords = typeof opt('brief') === 'string' ? opt('brief') : '';
 
 // The pairs of assets/craft/pairs a section's subject (its "shows" words) and family point to, at most two: the first
@@ -1026,6 +1031,20 @@ if (cmd === 'deal') {
     artNote = 'left out: --has art is the client\'s own artwork in hand, and the brief names none' + (briefWords ? '' : ' (no --brief)') + '. Art means files the client supplied, never a style the brief names (pixel art, line art: the look you draw in). What you draw is yours, finished to its pair; to plan on supplied art, say in --brief that the client supplies it.';
   } else if (assets.has('art')) artNote = 'the client\'s own artwork, named in the brief as supplied files: the palette and the hero are taken from it.';
   const carry = carryFor(page, opt('carry'));
+  // photographs in hand: a place or a service may plan on stand-ins from the photo library (it honestly shows a kind of
+  // room, dish or job); a product, a device or software shows its own goods, which no stand-in can. There photo,
+  // pictures:<n>, archive and --carry photos (a product's default) count only when the brief names the client's own
+  // photographs, so no hero or scene that needs one is dealt without them (r13 Halde: every hero asked for the client's
+  // own photos, re-dealt twice; r13 Seamline: a scene asked for a 3200px photograph the build did not have)
+  let photoNote = '';
+  if (['product', 'tech', 'software'].includes(page) && !photosSupplied(briefWords)) {
+    const dropped = [...assets].filter(a => a === 'photo' || a === 'archive' || /^(?:pictures|photos):[1-9]\d*$/.test(a));
+    const carried = carry.has('photos') && typeof opt('carry') === 'string';
+    for (const a of dropped) assets.delete(a);
+    carry.delete('photos');
+    if (dropped.length) has = [...assets].join(',');
+    if (dropped.length || carried) photoNote = 'left out: ' + [...dropped.map(a => '--has ' + a), ...(carried ? ['--carry photos'] : [])].join(', ') + '. A ' + page + ' page shows its own ' + (page === 'software' ? 'product' : 'goods') + ', which no stand-in photograph can, and the brief names no photographs of the client\'s own' + (briefWords ? '' : ' (no --brief)') + ': this deal gives heroes, scenes and sections that need none. Show the thing as you can make it (its UI, a drawing or a built view, type); to plan on photographs, say in --brief that the client supplies them.';
+  }
   const run = (file, args) => {
     const result = runNode(file, [...args, '--json'], { encoding: 'utf8' });
     if (result.stderr) process.stderr.write(result.stderr);
@@ -1505,7 +1524,8 @@ if (cmd === 'deal') {
   console.log('  Take a seed as a prompt for your own section where the content has that shape, or compose something else (references/compose.md).');
   for (const s of ideas) line('ideas', s.id + ': ' + s.line);
   for (const [name, why] of Object.entries(sub)) line('sub', name + ': ' + why + '. ' + ref + '/subskills/' + name + '/SKILL.md');
-  if (!techPage || assets.has('photo')) line('photos', "show the subject itself with client pictures, a built view or a matching photograph (references/photos.md)");
+  if (photoNote) line('photos', photoNote);
+  else if (!techPage || assets.has('photo')) line('photos', "show the subject itself with client pictures, a built view or a matching photograph (references/photos.md)");
   line('reveals', reveals === 'rise' ? 'rise · every content section reveals as it enters: ' + (headingReveal ? 'data-reveal="heading" on its h2 (it arrives as the headings line says)' : 'data-reveal="lines" on its h2 (the lines rise from a mask)') + ', "stagger" on a list or grid and "up" on a block (the content follows 60 to 90ms apart), "clip" or "scale" on a picture frame (the kit sections in assets/sections carry them); 600 to 900ms on the page\'s curve, travel 16px, what arrives together at most 240ms apart, never a bounce; no reveal inside a block that itself reveals, none on an element that carries a data-scroll. With reduced motion everything sits in place; with no script everything is visible (references/motion.md)'
     : reveals === 'fade' ? 'fade · mark one section content block data-reveal="fade".' : 'none');
   // the library deal: section patterns on their rows and motion moves, each with its blueprint

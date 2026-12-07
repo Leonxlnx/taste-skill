@@ -181,7 +181,8 @@ assert.throws(() => planned('software','--has','ui','--hero','nonsense'), error 
 assert.throws(() => cli('assets/layout/deal.mjs','--type','software','--hero','nonsense','--json'), error => error.status === 2 && /unknown --hero nonsense/.test(error.stderr));
 // the photograph hero (one of two a game with a setting is dealt since deal-1's even deal) owns its first screen
 assert.equal(planned('gaming','--has','setting','--hero','photo').effect,null);
-const richPlan = planned('software','--has','ui,views:2,steps,logos:6,questions,periods:2,pictures:2,compare,code,film','--seed','5');
+// (pictures:2 on a software page are the client's own photographs, named in the brief: fix-23)
+const richPlan = planned('software','--has','ui,views:2,steps,logos:6,questions,periods:2,pictures:2,compare,code,film','--seed','5','--brief','We supply our own photographs of the team at work.');
 const sparsePlan = planned('place','--has','views:1,logos:5,periods:1,pictures:1');
 for (const id of ['feature-tabs','step-rail','logo-row','accordion','price-toggle','snap-gallery','compare','copy-button','video-inview']) {
   assert(richPlan.parts.some(part => part.id === id && fs.existsSync(path.join(root,part.path))),id);
@@ -424,4 +425,44 @@ for (const page of ['software', 'tech', 'gaming', 'product', 'service', 'place']
   assert.equal(types.find((x) => x.id === JSON.parse(fs.readFileSync(path.join(sub, '.taste-skill', 'plan.json'), 'utf8')).type).place, 'soft', 'a cafe with a split hero keeps its soft sans');
   assert.doesNotMatch(out, /faces with character only/);
   console.log('ok - ' + runs.length + ' type-led hero deals take a face with character, never a plain sans or a playful face (' + seen.join(', ') + '); a split hero keeps the trade\'s group');
+}
+// photographs in hand (fix-23, r13 Halde and Seamline): a product, tech or software page plans on photographs only when
+// the brief names the client's own; stand-ins count on a place or service page. Without them no hero, scene or carry
+// that needs a photograph is dealt, the PLAN says what it left out, and the deal stays varied
+{
+  const heroes = loadHeroes(path.join(root, 'assets/layout')).heroes;
+  const sc = readScenes();
+  const PHOTO = ['photo', 'film', 'setting'];
+  const heroNeedsPhoto = id => { const h = heroes.find(x => x.id === id); return !!h && (h.needs.some(n => n.split('|').every(k => PHOTO.includes(k))) || (h.carry || []).includes('photos')); };
+  const sceneNeedsPhoto = id => { const m = sc.find(x => x.id === id) || {}; const nd = m.needs || {}; return (nd.list || []).some(n => /^pictures:[1-9]/.test(n)) || !!nd.photo && !/^optional/i.test(String(nd.photo)); };
+  const halde = 'Website for Halde, handmade stoneware from our studio in Lisbon. Plates, bowls and cups thrown on the wheel and glazed in four colours. Customers should see the pieces and the glazes up close, buy from the collection, and restaurants should be able to ask for a quote.';
+  const plan = (seed, page, has, carry, brief) => {
+    const project = fs.mkdtempSync(path.join(dir, 'photos-'));
+    const out = execFileSync(process.execPath, [path.join(root, 'scripts/start.mjs'), 'plan', '--page', page, '--has', has, ...(carry ? ['--carry', carry] : []), '--sections', '6', '--seed', seed, '--no-recent', ...(brief ? ['--brief', brief] : [])], { cwd: project, encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, TASTE_SKILL_RECENT: 'off' } });
+    return { out, p: JSON.parse(fs.readFileSync(path.join(project, '.taste-skill/plan.json'), 'utf8')) };
+  };
+  const seen = { hero: new Set(), scene: new Set() };
+  for (let i = 0; i < 12; i++) {
+    const [page, has, carry] = [['product', 'photo,pictures:3,steps,form', 'list,photos,steps'], ['product', 'ground', ''], ['tech', 'object,photo', 'photos'], ['software', 'ui,photo', 'steps']][i % 4];
+    const { out, p } = plan('no-photo-' + i, page, has, carry, page === 'product' ? halde : 'Scheduling software for physiotherapy practices.');
+    assert(!heroNeedsPhoto(p.hero), page + '/' + i + ': the hero ' + p.hero + ' needs photographs the brief does not name');
+    if (p.scene) assert(!sceneNeedsPhoto(p.scene), page + '/' + i + ': the scene ' + p.scene + ' needs a photograph the brief does not name');
+    if (/photo/.test(has) || /photos/.test(carry) || page === 'product') {
+      if (/photo|photos/.test(has + ',' + carry)) assert.match(out, /^  photos +left out: .*(--has photo|--carry photos)/m, page + '/' + i + ': the PLAN does not say the photographs were left out');
+    }
+    if (page === 'product') { seen.hero.add(p.hero); if (p.scene) seen.scene.add(p.scene); }
+  }
+  assert(seen.hero.size >= 2 && seen.scene.size >= 2, 'the no-photo product deal is not varied: heroes ' + [...seen.hero] + ', scenes ' + [...seen.scene]);
+  // the client's own photographs named in the brief: photo heroes and scenes stay in the pool
+  const own = halde + ' We supply our own photographs of every piece and glaze.';
+  let photoHeroes = 0;
+  for (let i = 0; i < 8; i++) {
+    const { out, p } = plan('own-photo-' + i, 'product', 'photo,pictures:3', 'list,photos,steps', own);
+    assert(!/left out: .*--has photo/.test(out), 'the brief names the client\'s photographs and the plan left them out');
+    if (heroNeedsPhoto(p.hero)) photoHeroes++;
+  }
+  assert(photoHeroes >= 1, 'with the client\'s own photographs only ' + photoHeroes + ' of 8 product heroes use one');
+  // a place's stand-ins count without a brief that names photographs
+  for (let i = 0; i < 2; i++) { const { out } = plan('place-photo-' + i, 'place', 'photo', '', 'A small bakery on Henderson Street.'); assert(!/^  photos +left out/m.test(out), 'a place page lost its stand-in photographs'); }
+  console.log('ok - photographs in hand: no-photo product, tech and software deals give no photo hero or scene and say what was left out (product heroes ' + [...seen.hero].join(', ') + '; scenes ' + [...seen.scene].join(', ') + '); the client\'s own named in the brief keep them (' + photoHeroes + ' of 8 photo heroes); a place keeps its stand-ins');
 }
