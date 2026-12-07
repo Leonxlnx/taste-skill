@@ -206,5 +206,25 @@
    "click:speaker (radio inputs; sentence and photograph cross-fade)"
   ],
   "summary": "One client's sentence at heading size over a wide photograph of that client's finished job, and along the photograph's foot three speakers side by side, each a thin progress line, a name and the job. The line fills in seven seconds and the next speaker takes over."
+ },
+ {
+  "id": "sec-testimonial-one-voice-beside-three-facts",
+  "file": "assets/sections/sec-testimonial-one-voice-beside-three-facts.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "testimonial",
+  "needs": {
+   "quote": "1 sentence of about 15 words, a name and a role, the customer's name and mark",
+   "facts": "3 measured figures with what each counts",
+   "words": "a heading, a link to the story"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up"
+  ],
+  "summary": "On the surface ground one customer, nothing boxed: mark and name, the sentence in the display face on seven columns with who said it and a link to the story, and at the right three measured figures stacked, each over what it counts."
  }
 ]
