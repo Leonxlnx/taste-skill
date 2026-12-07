@@ -997,10 +997,31 @@ function lintRead(R, isHtml) {
       const words = children.map(n => n.text).join(' ').replace(/\s+/g,' ').trim();
       add('FAIL','copy-eyebrows',[words || node.name],'a label above a heading','drop it; if the page truly needs the words (a chapter a reader navigates), put them in the heading’s own line and type');
     }
+    // copy-heading-label (WARN): any other short line (six words at most, no full stop) set directly above an h1 or h2,
+    // outside a figure, nav, footer, form or link: small or tracked, it reads as a kicker all the same
+    const NOT_TEXT = /^(?:a|button|img|svg|picture|video|canvas|iframe|nav|ul|ol|dl|form|input|select|textarea|label|figure|figcaption|table|blockquote|h[1-6])$/;
+    const candidate = (n) => {
+      const next = page.nodes[n.end];
+      if (!next || !/^h[12]$/.test(next.name) || n.inHeading || n.inLabel || labelled(n)) return false;
+      if (!/^(?:p|span|div|small|strong|b|em|i|time|mark)$/.test(n.name)) return false;
+      if (page.nodes.slice(n.start,n.end).some(x => NOT_TEXT.test(x.name))) return false;
+      if (page.nodes.slice(0,n.start).some(x => x.end > n.start && /^(?:figure|figcaption|nav|footer|form|button|a|label|dialog)$/.test(x.name))) return false;
+      const words = page.nodes.slice(n.start,n.end).map(x => x.text).join(' ').replace(/\s+/g,' ').trim();
+      return /[\p{L}\p{N}]/u.test(words) && words.split(' ').length <= 6 && words.length <= 48 && !/[.!?…]$/.test(words);
+    };
+    for (const node of page.nodes) {
+      if (!candidate(node)) continue;
+      if (page.nodes.slice(0,node.start).some(x => x.end === node.end && (candidate(x) || labelled(x)))) continue;
+      const words = page.nodes.slice(node.start,node.end).map(x => x.text).join(' ').replace(/\s+/g,' ').trim();
+      add('WARN','copy-heading-label',[words],'a short line directly above a heading reads as a label','drop it, or move the words into the heading’s own line and type; never small caps or a tracked tiny line');
+    }
     function labelled(n) {
       const classes = (n.get('class') || '').split(/\s+/);
       if (classes.some(c => EYEBROW.test(c) || c === 'chapter-head') || n.get('data-world-tag') !== null || n.get('data-sticker') !== null) return true;
       const words = page.nodes.slice(n.start,n.end).map(x => x.text).join(' ').replace(/\s+/g,' ').trim();
+      // capitals drawn into an icon (a file type on a document glyph, a chip's logo) are the icon's, not a label
+      const stop = page.nodes[n.end]?.at ?? R.raw.length;
+      if (page.nodes.slice(0,n.start + 1).some(x => x.end === n.end && /<(?:svg|img|picture)\b/i.test(R.raw.slice(x.at,stop)))) return false;
       return /^(?=.*[A-Z])[A-Z\d\s-]{2,36}$/.test(words);
     }
   }
