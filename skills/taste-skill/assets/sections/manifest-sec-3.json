@@ -403,5 +403,31 @@
    "reveal:up"
   ],
   "summary": "One dark card on columns 2 to 11 holds the whole plan: the heading, two lines and a text link on its left, and on its right three numbered circles on one vertical line, each with a title, its week at the right and one sentence."
+ },
+ {
+  "id": "sec-steps-staggered-craft-photos",
+  "file": "assets/sections/sec-steps-staggered-craft-photos.html",
+  "kinds": [
+   "product",
+   "place",
+   "studio"
+  ],
+  "form": "steps",
+  "needs": {
+   "lead": "10-14 words",
+   "steps": "3 steps, a time or day of one or two words and one sentence each",
+   "photos": "3 upright photographs of the work at each step, one light",
+   "demoPhotos": [
+    "assets/photos/img/m126382736-1200.webp",
+    "assets/photos/img/m61666549-1200.webp",
+    "assets/photos/img/m61660046-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger",
+   "reveal:up"
+  ],
+  "summary": "The heading left and one line right; under them three upright photographs of the work, each starting at a different height, and under each a time and one sentence, so the process reads as three moments instead of three numbered columns."
  }
 ]
