@@ -17,6 +17,8 @@
    into view; outside the hours it rests hollow at a foot. Without script or with reduced motion the dot stands at
    the top of the arc and the hours read from the markup. The arc is the only line in the section. */
 [data-pattern="sec-visit-map-hours-arc-dot-at-now"] {
+  /* (the arc's feet stand on the container's lines; the dot's day runs between the two points of the arc half a dot
+     inside them, so the dot at either end stays within the lines) */
   & .dial { position: relative; height: clamp(300px, 30vw, 420px); }
   & .arc { position: absolute; inset: 0; border: 1.5px solid color-mix(in oklab, var(--ink) 55%, var(--bg)); border-bottom: 0; border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
   & .dot { position: absolute; left: 50%; top: 0; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 999px; background: var(--accent); box-shadow: 0 0 0 6px var(--bg); }
@@ -56,7 +58,7 @@
 </head>
 <body>
 <main>
-<section data-pattern="sec-visit-map-hours-arc-dot-at-now" class="brand-place ground-base">
+<section data-pattern="sec-visit-map-hours-arc-dot-at-now" data-align="centre" class="brand-place ground-base">
   <div class="wrap">
     <div class="dial" data-reveal="up">
       <span class="arc" aria-hidden="true"></span>
@@ -85,7 +87,14 @@
 const root = document.querySelector('[data-pattern="sec-visit-map-hours-arc-dot-at-now"]');
 const dl = root.querySelector('dl.hours[data-tz]'), dot = root.querySelector('.dot'), big = root.querySelector('.big'), stage = root.querySelector('.dial');
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const put = (f) => { const a = Math.PI * f; dot.style.left = 50 * (1 - Math.cos(a)) + '%'; dot.style.top = 100 * (1 - Math.sin(a)) + '%'; };
+/* the day runs from the point of the arc where the dot's edge meets the left line to the same point on the right */
+let last = 0.5;
+const put = (f) => {
+  last = f; const r = dot.offsetWidth / 2, w = stage.clientWidth / 2;
+  const a0 = w > r ? Math.acos(1 - r / w) : 0, a = a0 + (Math.PI - 2 * a0) * f;
+  dot.style.left = 50 * (1 - Math.cos(a)) + '%'; dot.style.top = 100 * (1 - Math.sin(a)) + '%';
+};
+addEventListener('resize', () => put(last));
 function read() {
   const dd = dl.querySelector('dd.is-today'); if (!dd) return null;
   const m = dd.textContent.match(/(\d{1,2})[:.](\d{2})\s*[–-]\s*(\d{1,2})[:.](\d{2})/); if (!m) return null;
