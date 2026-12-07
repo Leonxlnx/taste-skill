@@ -198,5 +198,33 @@
    "scroll:parallax"
   ],
   "summary": "The owner's short signed letter in a narrow measure on the left, three short paragraphs and the name in the display italic, beside one tall photograph that drifts slower than the page."
+ },
+ {
+  "id": "sec-about-sticky-colour-panel-beside-list",
+  "file": "assets/sections/sec-about-sticky-colour-panel-beside-list.html",
+  "kinds": [
+   "service",
+   "place",
+   "studio"
+  ],
+  "form": "about",
+  "needs": {
+   "photos": "1 wide crop of the place",
+   "heading": "3-5 words",
+   "line": "one sentence of 12-20 words",
+   "list": "10-16 rows of the offer (courses, editions, rooms), a name and two short facts each",
+   "demoPhotos": [
+    "assets/photos/img/m61684273-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:scale",
+   "reveal:stagger",
+   "scroll:sticky",
+   "hover:fill"
+  ],
+  "summary": "A panel in a deep shade of the brand colour holds still (position: sticky) with the heading, one line and a wide photograph while a long, dense list of the year's courses scrolls beside it, rows set apart by space."
  }
 ]
