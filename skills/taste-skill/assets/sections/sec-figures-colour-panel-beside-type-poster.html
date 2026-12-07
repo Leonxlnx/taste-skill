@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-figures-colour-panel-beside-type-poster</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-figures-colour-panel-beside-type-poster: the section on the brand ground (.ground-brand, the accent). Left five columns:
+   the heading at the top and three figures at the foot, one under another, each a figure at the h2 size with its label
+   beside it. Right six columns: a paper sheet that stands on the colour like a poster and lists what the firm builds
+   as six names in the display face at three sizes, set tight, each on its own line, one of them in the accent. No
+   pictures: the poster is the visual. The poster's lines arrive in turn, the figures count up once. Under 900px the
+   poster goes under the figures. For a school, a studio or a practice with a list of programmes or kinds of work. */
+[data-pattern="sec-figures-colour-panel-beside-type-poster"] {
+  & .lay { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-8); align-items: stretch; }
+  & .side { grid-column: 1 / span 5; display: grid; align-content: space-between; gap: var(--s-8); }
+  & h2 { max-width: 12ch; color: inherit; }
+  & dl { margin: 0; display: grid; gap: var(--s-5); }
+  & dl > div { display: grid; grid-template-columns: 5.2ch minmax(0, 1fr); column-gap: var(--s-5); align-items: baseline; font-size: var(--t-h2); }
+  & dd { order: -1; margin: 0; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: 1em; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  & dt { font-size: var(--t-lead); line-height: 1.4; color: var(--muted); max-width: 22ch; }
+  & .poster { grid-column: 7 / -1; list-style: none; margin: 0; padding: var(--s-7); border-radius: var(--r-md); background: var(--p-bg); color: var(--p-ink); display: grid; align-content: space-between; gap: var(--s-2); min-height: 520px;
+    font-family: var(--font-display); font-weight: 600; letter-spacing: -.04em; line-height: .96; }
+  & .poster li { font-size: clamp(34px, 3.6vw, 52px); }
+  & .poster .xl { font-size: clamp(52px, 6.2vw, 92px); letter-spacing: -.05em; }
+  & .poster .sm { font-size: clamp(22px, 2vw, 28px); letter-spacing: -.02em; font-weight: 500; }
+  & .poster .on { color: var(--p-accent); }
+}
+@media (max-width: 1023px) { [data-pattern="sec-figures-colour-panel-beside-type-poster"] { & .poster { padding: var(--s-6); min-height: 440px; } & dl > div { column-gap: var(--s-4); } } }
+@media (max-width: 899px) {
+  [data-pattern="sec-figures-colour-panel-beside-type-poster"] { & .lay { row-gap: var(--s-7); } & .side, & .poster { grid-column: 1 / -1; } & .side { gap: var(--s-7); } & .poster { min-height: 0; gap: var(--s-3); padding: var(--s-5); } & dt { font-size: var(--t-body); } }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-figures-colour-panel-beside-type-poster" class="brand-service ground-brand">
+  <div class="wrap"><div class="lay">
+    <div class="side">
+      <h2 data-reveal="lines">What we have built since 1998</h2>
+      <dl data-reveal="stagger">
+        <div><dt>homes handed over</dt><dd data-reveal="count">2,140</dd></div>
+        <div><dt>schools, from two rooms to forty</dt><dd data-reveal="count">31</dd></div>
+        <div><dt>libraries and town halls</dt><dd data-reveal="count">9</dd></div>
+      </dl>
+    </div>
+    <ul class="poster" data-reveal="stagger" aria-label="Kinds of building">
+      <li class="xl">Schools</li>
+      <li>Housing</li>
+      <li class="sm">Kindergartens</li>
+      <li class="xl on">Libraries</li>
+      <li>Sports halls</li>
+      <li class="sm">Town halls</li>
+    </ul>
+  </div></div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
