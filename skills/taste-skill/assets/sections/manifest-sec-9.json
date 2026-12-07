@@ -403,5 +403,32 @@
    "hover:zoom"
   ],
   "summary": "The shop's way in by category: three equal upright tiles (3:4), each a photograph with the category's name in the display face at its lower left on a dark fade and linking to the category; under each tile two plain links side by side to its two shelves; no visible heading, the three names are the words; on a phone the tiles stack as 4:3 crops with their links."
+ },
+ {
+  "id": "sec-shop-three-goods-and-a-service-card",
+  "file": "assets/sections/sec-shop-three-goods-and-a-service-card.html",
+  "kinds": [
+   "product",
+   "place"
+  ],
+  "form": "shop",
+  "needs": {
+   "photos": "3, 4:5",
+   "goods": "3: a name, a price, one line",
+   "service": "one promise of at most 6 words, one line, one link (collection, delivery, a subscription)",
+   "lead": "none",
+   "demoPhotos": [
+    "assets/photos/img/m61666260-1200.webp",
+    "assets/photos/img/m62054126-1200.webp",
+    "assets/photos/img/m62052193-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "hover:zoom"
+  ],
+  "summary": "A row of four equal cards where the fourth is not a product: three paper cards each hold one good (4:5 photograph, name with price, one line), and the fourth, in a deepened brand colour, sells the shop's service in the same frame, its promise in the display face at the card's foot with one line and one link; on a phone two by two, the service card last."
  }
 ]
