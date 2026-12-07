@@ -16,9 +16,9 @@
   position: relative; isolation: isolate; display: grid; align-content: end; min-height: 640px; padding-block: 200px var(--s-5);
   --bg: var(--p-inv-bg); --ink: var(--p-inv-ink); --muted: color-mix(in oklab, var(--p-inv-ink) 82%, transparent); --line-strong: color-mix(in oklab, var(--p-inv-ink) 44%, transparent); --action: var(--p-inv-ink); --action-ink: var(--p-inv-bg);
   background: var(--bg); color: var(--ink);
-  & > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
-  &::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, color-mix(in oklab, var(--p-inv-bg) 90%, transparent), color-mix(in oklab, var(--p-inv-bg) 62%, transparent) 38%, transparent 76%); }
-  & .pg { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; }
+  & > img { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+  &::after { content: ""; position: absolute; inset: 0; z-index: 0; background: linear-gradient(to top, color-mix(in oklab, var(--p-inv-bg) 90%, transparent), color-mix(in oklab, var(--p-inv-bg) 62%, transparent) 38%, transparent 76%); }
+  & .pg { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; }
   & .pg__place { grid-column: 1 / span 6; }
   & .pg__name { display: inline-block; font: var(--display-weight) clamp(48px, 5.6vw, 80px)/1 var(--font-display); letter-spacing: var(--display-tracking); }
   & .pg__where { margin-top: var(--s-5); font-style: normal; font-size: 15px; line-height: 1.6; }
