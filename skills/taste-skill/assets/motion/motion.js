@@ -487,9 +487,12 @@ reducedQ.addEventListener('change', contentMotion);
    One runtime for the contract's moves: the hero stagger, reveals as content arrives, the scroll-driven parts and
    hover. Every hidden or moved state is armed under html.m-live, which this script sets only when motion runs
    (no reduced motion, not a still shot, not data-motion="off"); without it every part sits in its finished place. */
-const OUT = 'cubic-bezier(.16, 1, .3, 1)';
+// the page's curve: <html data-curve="out | soft | ease"> sets --m-out-ease (motion.css), read once when the page motion starts
+let OUT = 'cubic-bezier(.16, 1, .3, 1)';
 const SOFT = 'cubic-bezier(.22, 1, .36, 1)';
-const SHOW = 800, STAGGER = 75, TRAVEL = 24;
+// travel 16px (the studied reveals: 17px at the median); what arrives together is at most BATCH ms apart in all, so
+// nothing waits invisible on a screen the visitor already reads
+const SHOW = 800, STAGGER = 75, TRAVEL = 16, BATCH = 240;
 const live = () => html.classList.contains('m-live');
 const desk = matchMedia('(min-width: 1024px)');
 
@@ -707,7 +710,7 @@ function play(el, delay) {
   if (kind === 'blur') { el.animate([{ opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)' }], { duration: 700, delay, easing: SOFT, fill: 'backwards' }); return delay + STAGGER; }
   if (kind === 'fade') { el.animate(RISE(14), { duration: 700, delay, easing: SOFT, fill: 'backwards' }); return delay + STAGGER; }
   if (kind === 'lines') return riseLines(el, delay).end + 120;
-  if (kind === 'stagger') { [...el.children].forEach((c, i) => rise(c, delay + i * STAGGER)); return delay + el.children.length * STAGGER; }
+  if (kind === 'stagger') { [...el.children].forEach((c, i) => rise(c, delay + Math.min(i * STAGGER, BATCH))); return delay + el.children.length * STAGGER; }
   if (kind === 'scale') {
     const pic = el.querySelector('img, video, picture') || el;
     el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay, easing: SOFT, fill: 'backwards' });
@@ -716,12 +719,13 @@ function play(el, delay) {
   }
   if (kind === 'clip') {
     // a cover in the ground's colour draws up off the picture (transform only) while the picture settles from 1.1
-    const pic = el.querySelector('img, video, picture');
+    // (no settle on a frame the scroll already moves: one move on one element)
+    const pic = el.hasAttribute('data-scroll') ? null : el.querySelector('img, video, picture');
     el.animate([{ transform: 'scaleY(1)' }, { transform: 'scaleY(0)' }], { pseudoElement: '::after', duration: 900, delay, easing: OUT, fill: 'backwards' });
     pic?.animate([{ scale: 1.1 }, { scale: 1 }], { duration: 1200, delay, easing: OUT, fill: 'backwards' });
     return delay + STAGGER;
   }
-  if (kind === 'count') { el.__mCountRun?.run(delay); rise(el, delay); return delay + STAGGER; }
+  if (kind === 'count') { el.__mCountRun?.run(delay); if (!el.hasAttribute('data-scroll')) rise(el, delay); return delay + STAGGER; }
   rise(el, delay);
   return delay + STAGGER;
 }
@@ -738,12 +742,16 @@ function reveals2() {
     let delay = 0;
     entries.filter(e => e.isIntersecting).map(e => e.target)
       .sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1))
-      .forEach(el => { revealIO.unobserve(el); armed.delete(el); delay = play(el, delay); });
+      .forEach(el => { revealIO.unobserve(el); armed.delete(el); delay = Math.min(play(el, delay), BATCH); });
   }, { rootMargin: '0px 0px -10% 0px' });
   for (const el of els) {
     el.__mRv = 1;
     // the page's headings stand (data-heading-reveal="none"): only the content under them moves
     if (kindOf(el) === 'none') { el.classList.add('is-in'); continue; }
+    // one move on one element: a block the scroll already moves takes no rise or scale on top (a clip cover and a
+    // count stay), and nothing reveals inside a block that itself rises or staggers (the travel would add up)
+    const outer = el.parentElement?.closest('[data-reveal="up"], [data-reveal="stagger"]');
+    if ((el.hasAttribute('data-scroll') && !['clip', 'count'].includes(kindOf(el))) || (outer && !outer.closest('.hero'))) { el.classList.add('is-in'); continue; }
     // already on the first screen when the script runs: it stays as the visitor first saw it
     if (el.getBoundingClientRect().top < innerHeight * .9) { el.classList.add('is-in'); continue; }
     if (el.dataset.reveal === 'count') el.__mCountRun = armCount(el);
@@ -939,6 +947,7 @@ function pageMotion() {
   const on = !reduced() && !shot() && html.dataset.motion !== 'off';
   html.classList.toggle('m-live', on);
   html.classList.toggle('m-sdt', on && nativeScroll);
+  OUT = getComputedStyle(html).getPropertyValue('--m-out-ease').trim() || OUT;
   const hero = document.querySelector('.hero[data-enter]');
   if (hero && !hero.classList.contains('is-entered')) {
     hero.classList.add('is-entered');

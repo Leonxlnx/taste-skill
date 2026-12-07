@@ -256,8 +256,11 @@ html:not([data-motion="off"]) .field__error[hidden] { opacity: 0; }
 :root {
   --m-out-ease: cubic-bezier(.16, 1, .3, 1);
   --m-soft-ease: cubic-bezier(.22, 1, .36, 1);
-  --m-show: 800ms; --m-stagger: 75ms; --m-travel: 24px;
+  --m-show: 800ms; --m-stagger: 75ms; --m-travel: 16px;
 }
+/* the page's curve, dealt by the plan: every reveal, the hero entrance and the picture settles run on it */
+html[data-curve="soft"] { --m-out-ease: cubic-bezier(.22, 1, .36, 1); }
+html[data-curve="ease"] { --m-out-ease: cubic-bezier(.25, .1, .25, 1); }
 
 /* the hero entrance (data-enter, one of the dealt deck): held before its first frame by the starter's m-enter mark and
    released by motion.js (.is-entered). An entrance that moves the whole hero holds every child of it, so no booking

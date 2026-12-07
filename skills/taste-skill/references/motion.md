@@ -9,7 +9,7 @@ Every page moves, quiet pages too, and every page has one big moment. Of 93 prof
 - **Hover** on buttons, cards, links and pictures.
 - **Further scroll moves are optional.** The plan offers two or three for its rows; build one where it suits the content, at a range a visitor sees (about 80px of travel or .15 of scale; a picture that scales from .93 does not count): a pinned picture sequence, a horizontal pan, a sticky stack, parallax, a grow, a display line scrub, a split headline gap, a colour wipe or a counter. The big moment comes first and is done fully. Shader and WebGL stay on tech and gaming pages.
 
-Reveal timing (the studied sites' median: 800ms, 14px, 78ms apart; the hero entrance 950ms, the middle half 525 to 1950ms): the hero entrance is over within a second; a reveal takes 600 to 900ms on `cubic-bezier(.16,1,.3,1)` (`--m-out-ease`) or `(.22,1,.36,1)` (`--m-soft-ease`), stagger 60 to 90ms, travel 16 to 32px. Never a bounce. Transform, clip and opacity only. This timing is for reveals. A dealt move keeps the range of its attribute, and the big moment its own.
+Reveal timing (the studied sites' median: 800ms, 14px, 78ms apart; the hero entrance 950ms, the middle half 525 to 1950ms): the hero entrance is over within a second; a reveal takes 600 to 900ms on the page's curve, stagger 60 to 90ms, travel 16px, and what arrives on a screen together is at most 240ms apart in all, so nothing waits invisible. The curve is dealt once a page (the plan's `curve` line, `<html data-curve="out | soft | ease">`: `cubic-bezier(.16,1,.3,1)`, `(.22,1,.36,1)` or the plain `(.25,.1,.25,1)`) and the kit sets `--m-out-ease` from it. One move on one element: no `data-reveal` inside a block that itself carries `up` or `stagger` (the travel adds up), and none on an element with a `data-scroll`. Never a bounce. Transform, clip and opacity only. This timing is for reveals. A dealt move keeps the range of its attribute, and the big moment its own.
 
 ## The peak: one big moment a page
 
@@ -41,7 +41,7 @@ Load `assets/motion/motion.css` after the component styles and `motion.js` as a 
 | `data-reveal="words"` | a heading or statement | Its words arrive one after the other, each fading up a third of its height. |
 | `data-reveal="chars"` | one short display line (60 characters at most) | Its letters arrive one after the other. |
 | `data-reveal="blur"` | a heading or statement | It sharpens into place from an 8px blur over 700ms; nothing travels. |
-| `data-reveal="up"` | one block | It rises 24px as it fades in, 800ms. |
+| `data-reveal="up"` | one block | It rises 16px as it fades in, 800ms. |
 | `data-reveal="stagger"` | a list, grid or row | Its children rise one after another, 75ms apart. |
 | `data-reveal="scale"` | a picture frame | The frame fades in while the picture settles from 1.12 inside it. |
 | `data-reveal="clip"` | a picture frame | A cover in the ground's colour draws up off the picture. |

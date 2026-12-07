@@ -85,5 +85,20 @@ export function motionDrift(machine, page) {
     const masks = (String(page).match(/<h[2-6]\b[^>]*\bdata-reveal="lines"/g) || []).length;
     if (machine.headingReveal !== 'lines' && masks > 1) out.push({ field: 'heading reveal', expected: 'data-reveal="heading" on the section headings', actual: 'data-reveal="lines" on ' + masks + ' headings' });
   }
+  if (machine.curve && (htmlAttr(page, 'data-curve') || 'out') !== machine.curve) out.push({ field: 'curve', expected: 'data-curve="' + machine.curve + '" on <html>', actual: htmlAttr(page, 'data-curve') ? 'data-curve="' + htmlAttr(page, 'data-curve') + '"' : 'no data-curve' });
   return out;
+}
+
+// ---------------------------------------------------------------- the curve
+// One curve a page for its reveals, entrance and picture settles (<html data-curve>). Every built page ran on
+// cubic-bezier(.16,1,.3,1); the studied sites spread over plain ease, (.22,1,.36,1), ease-out and expo curves.
+export const CURVES = [
+  { id: 'out', value: 'cubic-bezier(.16,1,.3,1)', sees: 'a fast start and a long soft landing' },
+  { id: 'soft', value: 'cubic-bezier(.22,1,.36,1)', sees: 'a softer start, a calm landing' },
+  { id: 'ease', value: 'cubic-bezier(.25,.1,.25,1)', sees: 'the plain ease: even, unhurried' },
+];
+export const dealCurve = ({ rand, recent = [] }) => draw(CURVES.filter(c => c.id !== recent.at(-1)), rand).id;
+export function curveLine(id) {
+  const c = CURVES.find(c => c.id === id) || CURVES[0];
+  return 'data-curve="' + c.id + '" on <html>, as dealt: every reveal, the entrance and the picture settles of this page run on ' + c.value + ' (' + c.sees + '); the kit sets it, write no other curve on a reveal';
 }

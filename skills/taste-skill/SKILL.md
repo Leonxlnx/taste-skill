@@ -54,8 +54,8 @@ These ten win over everything else in this skill.
    - **The floor, everywhere:** the hero enters as the plan dealt it (`data-enter`, one of a deck: it stands, fades,
      rises, sets its words, opens its picture; over within a second); every content section reveals on scroll (the headings the one way the plan dealt, the content
      staggers, pictures open by clip or scale); buttons, cards, links and pictures answer hover
-     with motion. Reveals take 600 to 900ms on `cubic-bezier(.16,1,.3,1)`, stagger 60 to 90ms,
-     travel 16 to 32px, never a bounce; the hero entrance is over within a second. (Of
+     with motion. Reveals take 600 to 900ms on the page's dealt curve (`data-curve`), stagger 60 to 90ms,
+     travel 16px, never a bounce, one move on one element; the hero entrance is over within a second. (Of
      93 studied sites: reveals 800ms, 14px and 78ms apart at the median, the hero entrance 950ms.)
    - **The peak, once:** one big moment a page, quiet pages too: a held or scrubbed stage that
      changes at least half the screen over 1 to 3 screens of scroll, built from the dealt scene

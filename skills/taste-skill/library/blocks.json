@@ -6768,7 +6768,7 @@
   {
    "id": "attr:data-reveal=up",
    "type": "attribute",
-   "does": "It rises 24px as it fades in, 800ms.",
+   "does": "It rises 16px as it fades in, 800ms.",
    "keywords": [
     "reveal",
     "block",
