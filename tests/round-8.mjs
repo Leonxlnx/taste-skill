@@ -545,6 +545,24 @@ if (want('perf-copies') && browser) {
   ok('perf counts two plain below-fold pictures as not lazy, never the twelve copies of a lazy poster or a kit scene\'s stage picture');
 }
 
+// r13 Osteria Lume (fix-23 note 16): the kit's booking bar that rides under the nav (main > .book-ride, the dealt book
+// place "ride") FAILed one-section and container-edges as a block of main that is no section; it is a bar, like the
+// action bar. Any other div in main still FAILs
+if (want('book-ride') && browser) {
+  const page = (ride) => `<!doctype html><html lang="en" data-type="place"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Osteria Lume: dinner in Trastevere</title>
+<link rel="stylesheet" href="assets/system.css"><link rel="stylesheet" href="assets/layout/layout.css"><style>:root{--font-display:system-ui,sans-serif;--font-text:system-ui,sans-serif}</style></head>
+<body><main><section class="hero" id="top"><div class="wrap"><div class="hero-text"><h1>Dinner in Trastevere, six nights a week</h1><p class="t-lead">Twelve tables, a wood oven and the menu of the day.</p></div></div></section>
+${ride}
+<section class="section" id="menu"><div class="wrap"><h2>The menu of the day</h2><p>Three courses from the market, written each morning.</p></div></section></main></body></html>`;
+  const bar = `<div class="book-ride"><form class="hero-book" action="#book"><label class="field">Day <input type="date" name="day"></label><label class="field">Guests <select name="guests"><option>2</option><option>4</option></select></label><button class="btn btn--primary" type="submit">Book a table</button></form><a class="hero-book-link btn btn--primary" href="#book">Book a table</a></div>`;
+  const told = (f) => f.filter((x) => ['one-section', 'container-edges'].includes(x.check) && /book-ride|div/.test((x.sel || '') + ' ' + (x.msg || '')));
+  const ok1 = told(await consistency('book-ride', page(bar)));
+  assert.deepEqual(ok1.map((x) => x.check + ' ' + x.msg), [], 'the kit\'s ride bar was read as a block of main: ' + JSON.stringify(ok1));
+  const bad = told(await consistency('book-ride-div', page('<div class="promo"><p>Open on Sundays in December.</p></div>')));
+  assert.ok(bad.some((x) => x.check === 'one-section'), 'another div in main no longer FAILs one-section: ' + JSON.stringify(bad));
+  ok('the kit\'s ride bar (main > .book-ride with its form) is a bar, not a block of main; another div in main still FAILs one-section');
+}
+
 if (browser) {
   // the kit link first, alone (a non-recursive rmdir removes a junction, never what it points at), then the scratch
   try { fs.rmdirSync(path.join(TMP, 'assets')); } catch { try { fs.unlinkSync(path.join(TMP, 'assets')); } catch { /* gone */ } }

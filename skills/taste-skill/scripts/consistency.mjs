@@ -2178,7 +2178,10 @@ function measure(opt) {
   // ---- sections: the children of <main> (or of the body, one wrapper unwrapped), then the footers
   const main = document.querySelector('main');
   const okChild = (e) => !SKIPTAG.test(TU(e)) && visible(e) && e.getBoundingClientRect().height > 0;
-  const notChrome = (e) => e !== header && e !== actionbar && !(header && e.contains(header) && e.children.length < 2) && cs(e).position !== 'fixed' && !srOnly(e);
+  // (the kit's booking bar that rides under the nav, main > .book-ride: a bar like the action bar, no section: layout.css,
+  // the dealt book place ride; r13 Osteria Lume)
+  const rideBar = (e) => e.matches('main > .book-ride') && e.querySelector('.hero-book, .hero-book-link');
+  const notChrome = (e) => e !== header && e !== actionbar && !rideBar(e) && !(header && e.contains(header) && e.children.length < 2) && cs(e).position !== 'fixed' && !srOnly(e);
   const liftWrapper = el => el.matches('[data-moment="closing-lift"]') && el.children.length === 2 &&
     el.firstElementChild.matches('section.mo-cl__sheet') && el.lastElementChild.matches('section.mo-cl__under');
   let list;
@@ -2740,7 +2743,7 @@ function measure(opt) {
         footer.querySelector('.ts-gradient,.closing__cta h2,[data-family="closing-action"],form');
       if (closing) dOff.push(off(closing, null, 'Move the closing action and its ground to the last section of main. Keep the name, links and legal line in the footer.'));
     }
-    if (main) for (const c of main.children) if (okChild(c) && !liftWrapper(c) && TU(c) !== 'SECTION') dOff.push(off(c, null, `a <${c.tagName.toLowerCase()}> sits directly in <main>: every part of <main> is a <section>`));
+    if (main) for (const c of main.children) if (okChild(c) && !liftWrapper(c) && !rideBar(c) && TU(c) !== 'SECTION') dOff.push(off(c, null, `a <${c.tagName.toLowerCase()}> sits directly in <main>: every part of <main> is a <section>`));
     const effBg = (el) => { for (let e = el; e; e = e.parentElement) { const c = cs(e).backgroundColor; if (alpha(c) > 0.01) return c; } return 'rgb(255, 255, 255)'; };
     for (const s of S) {
       if (s.el.matches('section[data-own]')) continue;
