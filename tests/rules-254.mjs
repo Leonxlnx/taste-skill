@@ -466,13 +466,15 @@ if (!variant || variant === 'motion') {
     const hover = bad ? 'button:hover svg { translate: 12px; rotate: 8deg; }' : 'button:hover { background: #ddd; }';
     const players = bad ? '<div data-part="demo-loop">Timer</div><div data-part="logo-row">Stockists</div><div data-part="feature-tabs">Views</div>' :
       '<div data-part="demo-loop">Timer</div><div data-part="feature-tabs" data-playback="manual">Views</div><div style="height:105vh"></div><div data-part="logo-row">Stockists</div>';
+    // fix-29: the kit's dealt picture reveal (motion.js, a 40px rise on data-reveal="up") is the contract, never reveal-heavy
+    const picture = '<div data-reveal="up" style="width:640px;height:400px"><img alt="" style="display:block;width:100%;height:100%" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22640%22 height=%22400%22%3E%3Crect width=%22640%22 height=%22400%22 fill=%22%23c96%22/%3E%3C/svg%3E"></div>';
     const frames = bad ? '<h2><span>Frames</span> <span>cut</span> <span>and</span> <span>glazed</span> <span>here</span> <span>in</span> <span>the</span> <span>shop</span></h2>' : '<h2>Frame and glass</h2>';
     fs.writeFileSync(file, `<!doctype html><html lang="en" class="m-enter" data-ready="1" data-temper="${loud?'loud':'quiet'}">
       <style>body{margin:0}section{min-height:100vh}button{padding:16px}button svg{width:12px;height:12px}
       ${hover} .hero p{display:inline-block} h2 span{display:inline-block}</style>
       <main><section class="hero" data-enter="${loud?'set-type':bad?'still':'rise'}"><div class="hero__copy" style="min-height:60vh"><h1>Frames</h1><p>Blue</p><p>Red</p>
       <button>Choose a frame <svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="3"/></svg></button></div></section>
-      <section id="later" ${loud?'data-moment="lines-rise"':''}>${frames}<p>Local glass.</p>${players}</section></main>
+      <section id="later" ${loud?'data-moment="lines-rise"':''}>${frames}<p>Local glass.</p>${players}${!bad&&!loud?picture:''}</section></main>
       ${!bad&&!loud?'<script type="module" src="assets/motion/motion.js"></script>':''}<script>const animate=el=>el.animate(${bad?"[{opacity:0,filter:'blur(8px)',transform:'translateY(48px) scale(.9)'},{opacity:1,filter:'none',transform:'none'}]":"[{opacity:0,transform:'translateY(32px) scale(.9)'},{opacity:1,transform:'none'}]"},350);
       ${bad||loud?"document.querySelectorAll('.hero h1,.hero p').forEach(animate);":''}
       ${bad||loud?"addEventListener('scroll',()=>document.querySelectorAll('#later h2 span,#later h2').forEach(animate),{once:true});":''}

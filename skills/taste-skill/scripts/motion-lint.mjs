@@ -203,8 +203,8 @@ function lintCss(src, where, base, F, ctx) {
       const permitted = /\[data-(?:enter\s*=\s*["']?(?:set-type|line-blocks)|moment\s*=\s*["']?lines-rise)\b/.test(sel);
       if (permitted && (ctx.loud || /\[data-temper\s*=\s*["']?loud\b/.test(sel))) continue;
       if (/:hover|:active|:focus|aria-expanded|data-ui|data-m-loop/.test(sel)) continue;
-      // 2.5.4 (the motion contract): a reveal raises the heading by line, staggers the content 16-32px and opens a
-      // picture by clip or scale; the hero enters the same way. A heading cut into words or letters, a travel over
+      // 2.5.4 (the motion contract): a reveal brings the heading in as dealt, staggers the content 16px and a picture
+      // 40px (motion.js); the hero enters as dealt. A heading cut into words or letters, a travel over
       // 32px or a blur is still told
       const blur = ds.some(([k,v]) => k === 'filter' && /blur\(/i.test(v));
       const travel = ds.some(([k,v]) => /^(translate|transform)$/.test(k) && [...v.matchAll(/(-?[\d.]+)px/g)].some(m => Math.abs(Number(m[1])) > 32));
@@ -304,7 +304,7 @@ function lintJs(src, where, base, F, ctx) {
 // ---------------------------------------------------------------- one file
 const RULES = {
   'reveal-heavy': ['WARN', 'a scroll reveal moves too far, splits a heading or changes a photograph', 'keep the content whole and use opacity'],
-  'entrance-heavy': ['WARN', 'a hero entrance scales, filters or clips its content', 'use still, a fade or one small rise of the copy'],
+  'entrance-heavy': ['WARN', 'a hero entrance scales, filters or clips its content', 'let the dealt data-enter on the hero move it (motion.js); an entrance of your own is one small rise of the copy'],
   'hover-shift': ['WARN', 'a hover moves the control or its icon', 'change the background, border or underline'],
   'motion-timed-text': ['FAIL', 'a timer changes the text without a pause control', 'use a button to advance, or provide a working pause button'],
   'motion-rotate-paragraph': ['FAIL', 'a rotating word is inside a paragraph', 'keep the paragraph still and use this effect only in an h1 or h2'],

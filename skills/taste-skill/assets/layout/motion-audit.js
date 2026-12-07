@@ -19,7 +19,8 @@
   }
   function sample(animation) {
     const effect = animation.effect, el = effect?.target;
-    if (animation.id === 'kit-hero-entrance') return;
+    // the kit's dealt hero entrance and picture reveal (motion.js) move a picture or window 40 to 72px by design
+    if (animation.id === 'kit-hero-entrance' || animation.id === 'kit-picture-reveal') return;
     if (!(el instanceof Element) || seen.has(animation) || effect.getTiming().iterations === Infinity) return;
     seen.add(animation);
     // The renderer swaps its fallback for the first completed WebGL frame.
@@ -82,16 +83,17 @@
     if (!scrolled && !scrollY) {
       if (performance.now() - loadedAt > 3000) return;
       entrance.set(el, [Math.max(0,rect.left),Math.min(innerWidth,rect.right),Math.max(0,rect.top),Math.min(innerHeight,rect.bottom)]);
-      // 2.5.4 (the motion contract): the hero staggers in (the headline by line, the lead, the action, the picture by
-      // clip or scale); a blur or a travel over 32px is still told
-      if (blur || distance > 32) warn('entrance-heavy', el, blur ? 'A blur changes on load.' : 'The entrance travels '+Math.round(distance)+'px (16-32 is the contract).');
+      // 2.5.4 (the motion contract): the hero enters as dealt (motion.js, skipped above); an entrance of the page's own
+      // that blurs or travels over 32px is still told
+      if (blur || distance > 32) warn('entrance-heavy', el, blur ? 'A blur changes on load.' : 'The entrance travels '+Math.round(distance)+'px (the copy rises 16 to 28px; only the dealt data-enter moves a picture or window further).');
     } else {
       const section = el.closest('section, footer') || el.closest('main > *, article');
       if (!section) return;
       const group = sections.get(section) || new Set();
       group.add(el); sections.set(section, group);
-      // 2.5.4 (the motion contract): every section reveals, its heading by line, its content in a stagger, its pictures
-      // by clip or scale; a heading cut into words or letters (over 6 parts), a travel over 32px or a blur is still told
+      // 2.5.4 (the motion contract): every section reveals, its heading as dealt, its content in a stagger, its pictures
+      // by the dealt picture reveal (skipped above); a heading cut into words or letters (over 6 parts), a travel over 32px
+      // or a blur is still told
       // 2.5.4 motion-1 (the peak of rule 5): inside the page's big moment or another dealt set piece (a scene, a moment,
       // a dealt pattern or kit section, a [data-scroll] part) display type may come in by word or letter and travel its
       // own range, and a scene's parts keep the scene's ranges; the 32px and six-part rules are for reveals
@@ -100,7 +102,7 @@
       if (el.closest('[data-big-scene]') || display) return;
       const heading = el.parentElement?.closest('h1,h2,h3,h4,h5,h6');
       if (heading) { const n = (fragments.get(heading) || 0) + 1; fragments.set(heading, n); if (n === 7) warn('reveal-heavy', heading, 'A heading reveals in more than 6 parts (words or letters): reveal it by line. (Display type inside the dealt big moment, a scene, a moment or a kit section may split further.)'); }
-      if (distance > 32 || blur) warn('reveal-heavy', el, distance > 32 ? 'Scroll travel is '+Math.round(distance)+'px (16-32 is the contract for a reveal; the big moment, a scene or a kit section keeps its own range).' : 'A blur changes on scroll.');
+      if (distance > 32 || blur) warn('reveal-heavy', el, distance > 32 ? 'Scroll travel is '+Math.round(distance)+'px (a reveal moves text 16px and a picture 40px through the dealt picture reveal, data-reveal="up" or "stagger"; the big moment, a scene or a kit section keeps its own range).' : 'A blur changes on scroll.');
     }
   }
   for (const type of ['animationstart','transitionrun']) document.addEventListener(type, e => {

@@ -562,7 +562,8 @@ const rise = (el, delay) => el.animate([{ opacity: 0, translate: `0 ${TRAVEL}px`
 const HERO_ENTRANCES = ['fade', 'rise', 'words', 'stagger', 'settle', 'aperture', 'unveil', 'product-at-work', 'set-type', 'line-blocks'];
 const FADE = [{ opacity: 0 }, { opacity: 1 }];
 const RISE = px => [{ opacity: 0, translate: `0 ${px}px` }, { opacity: 1, translate: '0 0' }];
-const heroAnim = (el, frames, o) => el.animate(frames, { easing: OUT, fill: 'backwards', ...o });
+// the id tells the motion audit this is the kit's dealt entrance, which may move a picture or window past a reveal's 16px
+const heroAnim = (el, frames, o) => el.animate(frames, { id: 'kit-hero-entrance', easing: OUT, fill: 'backwards', ...o });
 // HERO_RISE: the headline's travel in the entrance (a reveal keeps 16px); the blocks after it rise 20px
 const HERO_RISE = 28, BLOCK_RISE = 20;
 const painted = el => {
@@ -761,15 +762,15 @@ function isPicture(el) {
 function revealPicture(el, delay) {
   const how = PICTURE_REVEALS.includes(html.dataset.pictureReveal) ? html.dataset.pictureReveal : 'rise';
   if (how === 'clip' && getComputedStyle(el).clipPath === 'none') {
-    el.animate([{ clipPath: 'inset(100% -40px -40px -40px)' }, { clipPath: 'inset(-40px -40px -40px -40px)' }], { duration: 1000, delay, easing: OUT, fill: 'backwards' });
+    el.animate([{ clipPath: 'inset(100% -40px -40px -40px)' }, { clipPath: 'inset(-40px -40px -40px -40px)' }], { id: 'kit-picture-reveal', duration: 1000, delay, easing: OUT, fill: 'backwards' });
     const pic = el.matches('img, video') ? null : el.querySelector('img, video');
     const crops = pic && pic.parentElement && getComputedStyle(pic.parentElement).overflowX !== 'visible';
-    if (crops) pic.animate(settleFrames(pic, 1.06), { duration: 1200, delay, easing: OUT, fill: 'backwards' });
+    if (crops) pic.animate(settleFrames(pic, 1.06), { id: 'kit-picture-reveal', duration: 1200, delay, easing: OUT, fill: 'backwards' });
     return;
   }
   const [x = '0px', y = '0px'] = own(el, 'translate').split(' ').filter(Boolean), b = parseFloat(own(el, 'scale')) || 1;
   el.animate([{ opacity: 0, translate: `${x} calc(${y} + 40px)`, scale: String(b * .97) }, { opacity: 1, translate: `${x} ${y}`, scale: String(b) }],
-    { duration: 1000, delay, easing: OUT, fill: 'backwards' });
+    { id: 'kit-picture-reveal', duration: 1000, delay, easing: OUT, fill: 'backwards' });
 }
 const riseOrPicture = (el, delay) => (isPicture(el) ? revealPicture(el, delay) : rise(el, delay));
 function play(el, delay) {
