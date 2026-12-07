@@ -124,5 +124,29 @@
       "own:rules-draw"
     ],
     "summary": "A price list of two prices as one row between two rules, the only lines in the section: the heading, two lines and the button at the left, the two prices at display size in the right half, each with its unit and one line under it; the rules draw in from the left as the row arrives."
+  },
+  {
+    "id": "sec-menu-offer-tall-photo-short-price-list",
+    "file": "assets/sections/sec-menu-offer-tall-photo-short-price-list.html",
+    "kinds": [
+      "place",
+      "product"
+    ],
+    "form": "menu-offer",
+    "needs": {
+      "photos": 1,
+      "list": "4 to 6 items, each a name, a few words and a price",
+      "headline": true,
+      "demoPhotos": [
+        "assets/photos/img/m61874604-1200.webp"
+      ]
+    },
+    "motion": [
+      "reveal:clip",
+      "reveal:lines",
+      "reveal:up",
+      "reveal:stagger"
+    ],
+    "summary": "The short menu of a counter: one tall photograph on the left five columns, and centred on its height at the right the heading, two lines on where it comes from, then four to six rows of a name in the display face with a few small words beside it and the price at the right edge in the accent, parted by air only, and a link to the whole menu."
   }
 ]
