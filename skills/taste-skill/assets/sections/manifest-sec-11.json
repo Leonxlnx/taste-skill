@@ -193,5 +193,33 @@
    "reveal:up"
   ],
   "summary": "Three words and six photographs set as three full lines from edge to edge: each line a word in the display face about 270px high on the left line and two photographs cut to the same height that take the rest of it, so the words read down as one sentence; under them one short paragraph and a text link in columns 7 to 12."
+ },
+ {
+  "id": "sec-photo-story-growing-frames-by-year",
+  "file": "assets/sections/sec-photo-story-growing-frames-by-year.html",
+  "kinds": [
+   "place",
+   "service",
+   "product"
+  ],
+  "form": "photo-story",
+  "needs": {
+   "lead": "8-12 words",
+   "list": "4 moments of the business's history: a year (or Today) and one line of 3-6 words each",
+   "photos": "4 photographs, one per moment, the last the widest view",
+   "demoPhotos": [
+    "assets/photos/img/m61911141-1200.webp",
+    "assets/photos/img/m61782491-1200.webp",
+    "assets/photos/img/m61806201-1800.webp",
+    "assets/photos/img/m61699422-1800.webp"
+   ]
+  },
+  "motion": [
+   "reveal:clip",
+   "reveal:lines",
+   "reveal:stagger",
+   "reveal:up"
+  ],
+  "summary": "A history told as four photographs that grow with it: on one foot line across the wrap, each photograph larger than the one before (from two columns and about 240px high to four columns and 510px), so the row reads as time and as growth without a line or an arrow; under each its year in the display face and one short line."
  }
 ]
