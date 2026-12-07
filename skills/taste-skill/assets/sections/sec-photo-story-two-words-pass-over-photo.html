@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-photo-story-two-words-pass-over-photo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-photo-story-two-words-pass-over-photo: one photograph, two words and a few lines. A full-bleed photograph
+   nearly a screen tall under a flat dark wash. The h2 is two words set very large in white: the first at the upper
+   left edge of the wrap, the second at the lower right edge. Between them, in the middle of the picture, a narrow
+   column with one sentence and a text link. As the section crosses the screen the two words slide toward and past
+   each other from their edges by about a seventh of the width, tied to the scroll, so they never pop and stop where the scroll stops.
+   Without motion they stand still at their edges. On a phone the same order top to bottom at 72px, the words
+   moving half as far. A dark, calm photograph only. */
+main > section[data-pattern="sec-photo-story-two-words-pass-over-photo"] { padding-block: 0; overflow: clip; }
+[data-pattern="sec-photo-story-two-words-pass-over-photo"] {
+  & .bed { --m-p: .5; position: relative; display: grid; min-height: min(92svh, 900px); color: #fff; }
+  & .bed > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  & .bed::after { content: ""; position: absolute; inset: 0; background: rgb(10 12 12 / .46); }
+  & .over { position: relative; z-index: 1; display: grid; grid-template-rows: auto 1fr auto; padding-block: var(--s-10); }
+  & h2 { display: contents; color: #fff; }
+  & h2 span { display: block; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(72px, 14vw, 208px); line-height: .84; color: #fff; will-change: translate; }
+  & h2 span:first-child { grid-row: 1; justify-self: start; }
+  & h2 span:last-child { grid-row: 3; justify-self: end; }
+  & .mid { grid-row: 2; align-self: center; justify-self: center; width: min(100%, 30ch); padding-block: var(--s-8); }
+  & .mid p { font-size: var(--t-lead); color: rgb(255 255 255 / .92); }
+  & .mid a { display: inline-flex; align-items: center; min-height: 44px; margin-top: var(--s-3); color: #fff; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  & .mid a:hover { text-decoration-thickness: 2px; }
+  & .mid a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+}
+html.m-live [data-pattern="sec-photo-story-two-words-pass-over-photo"] h2 span:first-child { translate: calc(var(--m-p) * 14vw) 0; }
+html.m-live [data-pattern="sec-photo-story-two-words-pass-over-photo"] h2 span:last-child { translate: calc(var(--m-p) * -14vw) 0; }
+@media (max-width: 899px) {
+  [data-pattern="sec-photo-story-two-words-pass-over-photo"] .bed { min-height: 640px; }
+  [data-pattern="sec-photo-story-two-words-pass-over-photo"] .over { padding-block: var(--s-9); }
+  [data-pattern="sec-photo-story-two-words-pass-over-photo"] .mid { justify-self: start; }
+  html.m-live [data-pattern="sec-photo-story-two-words-pass-over-photo"] h2 span:first-child { translate: calc(var(--m-p) * 8vw) 0; }
+  html.m-live [data-pattern="sec-photo-story-two-words-pass-over-photo"] h2 span:last-child { translate: calc(var(--m-p) * -8vw) 0; }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-photo-story-two-words-pass-over-photo" class="brand-place ground-base">
+  <div class="bed" data-scroll="scrub">
+    <img src="../photos/img/m111881197-2400.webp" alt="View down a valley to a grey fjord in the Westfjords, Iceland" loading="lazy">
+    <div class="wrap over">
+      <h2><span>Far</span> <span>north</span></h2>
+      <div class="mid" data-reveal="up">
+        <p>Eight days along the Westfjords by small ship. Twelve guests, one guide and no fixed route.</p>
+        <a href="#voyage">See the voyage</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

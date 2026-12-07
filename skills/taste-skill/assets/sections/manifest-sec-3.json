@@ -654,5 +654,29 @@
    "scroll:parallax"
   ],
   "summary": "Two chapters, each opened by one word at up to 240px with a short paragraph and a text link at its foot on the other side; under them an upright and a wide photograph at different heights that drift at their own speeds. The second chapter mirrors the first."
+ },
+ {
+  "id": "sec-photo-story-two-words-pass-over-photo",
+  "file": "assets/sections/sec-photo-story-two-words-pass-over-photo.html",
+  "kinds": [
+   "place",
+   "service",
+   "product"
+  ],
+  "form": "photo-story",
+  "needs": {
+   "heading": "two short words, 3-6 letters each",
+   "lead": "one or two sentences, about 18 words, and one text link",
+   "photos": "1 wide, dark, calm photograph",
+   "demoPhotos": [
+    "assets/photos/img/m111881197-2400.webp"
+   ]
+  },
+  "motion": [
+   "hover:line",
+   "reveal:up",
+   "scroll:scrub"
+  ],
+  "summary": "One full-bleed photograph nearly a screen tall under a flat dark wash; the heading is two very large white words, one at the upper left edge and one at the lower right, that slide toward each other as the section crosses the screen, with a narrow column of one sentence and a link between them."
  }
 ]
