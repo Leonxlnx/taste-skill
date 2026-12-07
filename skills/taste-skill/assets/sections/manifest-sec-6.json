@@ -151,5 +151,25 @@
    "reveal:up"
   ],
   "summary": "A deep band: a centred question-and-answer heading, one line and a link, and a wide code card rising from the band's lower edge, cut by it."
+ },
+ {
+  "id": "sec-security-certificate-rows",
+  "file": "assets/sections/sec-security-certificate-rows.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "security",
+  "needs": {
+   "certificates": "3-5 with a name, one line and a document each",
+   "words": "a heading, one paragraph, a button"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger"
+  ],
+  "summary": "The claim at the left; at the right the certificates as filled rows: a round seal with a line icon, the standard, what it covers, and the document to ask for at the far right."
  }
 ]
