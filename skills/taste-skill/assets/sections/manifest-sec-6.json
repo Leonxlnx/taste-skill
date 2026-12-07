@@ -538,5 +538,58 @@
    "hover:name underline"
   ],
   "summary": "Heading and a calendar link over one rule; rows of three columns: the event with a grey note beside it, the city, the date at the right."
+ },
+ {
+  "id": "sec-events-photo-grid-status-tags",
+  "file": "assets/sections/sec-events-photo-grid-status-tags.html",
+  "kinds": [
+   "place",
+   "culture",
+   "hospitality"
+  ],
+  "form": "events",
+  "needs": {
+   "events": "6 with a photograph, a status, a name, dates and a room",
+   "words": "a heading, a link",
+   "demoPhotos": [
+    {
+     "id": "m61755721",
+     "by": "Michael Browning",
+     "alt": "Long restaurant table set with glasses and napkins in the evening"
+    },
+    {
+     "id": "m61666973",
+     "by": "Sweet Ice Cream Photography",
+     "alt": "Plate of oysters and lemon set on a bar counter"
+    },
+    {
+     "id": "m45733870",
+     "by": "Sergey Nemo",
+     "alt": "Oak wine barrels stacked in a cellar"
+    },
+    {
+     "id": "m61853786",
+     "by": "wu yi",
+     "alt": "Cocktail on a wooden bar with string lights behind"
+    },
+    {
+     "id": "m61666260",
+     "by": "Jez Timms",
+     "alt": "Blue cheese, figs and walnuts on a dark board"
+    },
+    {
+     "id": "m61661577",
+     "by": "Jay Wennington",
+     "alt": "Plate of fish and greens set down at a candlelit table"
+    }
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "hover:the photograph grows 2%"
+  ],
+  "summary": "A heading and a link, then six 16:9 photographs in two rows of three, each with a small status plate in its corner (on now, coming); the name, dates and room under each."
  }
 ]
