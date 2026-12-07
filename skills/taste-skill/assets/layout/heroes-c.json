@@ -937,7 +937,7 @@
    "name": "Short centred hero, the first project rising into the fold",
    "from": "studios, agencies, game makers and event sites whose hero is only words and ends at about half the screen, while the first project, reel or window rises into the lower half as one wide panel cut by the fold",
    "demo": "hero-short-rise.html",
-   "job": "The hero is words only and short: a centred headline of two lines in the upper half and one line under it. The first project rises into the lower half: one row on the container lines (the project's name at the left, what was done from column 5, the hero's one button ending on the right line), then its picture across the container, running on past the fold. The picture's top band already shows the subject. The section carries hero--peek beside its id class, so the picture keeps its own height.",
+   "job": "The hero is words only and short: a centred headline of two lines in the upper half and one line under it. One button under the line, centred: it opens the first project, never the nav's own action (two of one action in one screen). The first project rises into the lower half: its picture across the container, running on past the fold, with no row of its own over it. The picture's top band already shows the subject. The section carries hero--peek beside its id class, so the picture keeps its own height.",
    "types": {
     "service": 3,
     "software": 2,
@@ -968,21 +968,21 @@
    "grid": {
     "h1": "centred on the container, two lines",
     "lead": "one centred line under it, at most 56 characters wide",
-    "row": "name on columns 1 to 4, what was done on 5 to 9, the button on 10 to 12 ending on the right line",
-    "picture": "columns 1 to 12, 16px under the row, its top at about half the screen; its height is the screen less 260px, between 480 and 760px"
+    "button": "centred under the lead, the hero's one action, named for the first project (never the nav's action)",
+    "picture": "columns 1 to 12, 40 to 72px under the button, its top at about half the screen; its height is the screen less 260px, between 480 and 760px"
    },
    "at1440": {
     "hero": "1236px tall. Content edges at x 80 and 1360.",
     "h1": "81px on 2 lines, centred, from y 135.",
     "lead": "20px on 1 line, 646px wide, centred.",
-    "row": "24px name, 16px line and a 44px button on one row from y 408.",
+    "button": "one 44px button, centred, from y 300.",
     "picture": "1280 × 640px at x 80, y 468: 432px of it above the fold."
    },
    "at390": {
     "hero": "972px tall. Content edges at x 24 and 366.",
     "h1": "36px on 2 lines, centred, from y 120.",
     "lead": "18px on 2 lines.",
-    "row": "centred: the name, the line under it, then the full-width button.",
+    "button": "centred, at its own width.",
     "picture": "342 × 464px at x 24, y 428: 416px above the fold."
    },
    "moment": "none",
@@ -998,9 +998,9 @@
    "mistakes": [
     "a picture whose top band is dark, blurred or empty: crop so the subject is in the first 300px",
     "a second headline of the hero's size over the picture: the project's name is 24px",
-    "a second button under the lead: the one button stands in the project row",
+    "a second button beside the first, or the nav's action again: the one button opens the first project",
     "a hero so short that the picture starts in the top third: the page then has no opening",
-    "a caption on or under the picture: the row above it names the project",
+    "a caption on or under the picture, or a bar of name, price and button over it: the picture is the project",
     "a product window under a centred headline is the centred hero; this one shows a project, a reel or a picture with its own row"
    ],
    "sig": {
