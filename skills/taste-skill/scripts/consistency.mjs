@@ -530,7 +530,7 @@ function extractShaders(text, fileKind, scanned) {
   const found = [];
   const consider = (src, off, sc) => { const ls = lineStarts(src); for (const s of (sc || scanJs(src)).strings) if (looksGlsl(s.text)) found.push({ line: lineOfPos(ls, s.pos) + off, text: s.text }); };
   if (fileKind !== 'html') { consider(text, 0, scanned); return found; }
-  for (const m of text.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+  for (const m of text.matchAll(/<script(?=[\t\n\f\r />])([^>]*)>([\s\S]*?)<\/script(?=[\t\n\f\r />])(?:[^>"']|"[^"]*"|'[^']*')*>/gi)) {
     if (/\bsrc\s*=/.test(m[1])) continue;
     const off = text.slice(0, m.index + m[0].indexOf('>') + 1).split('\n').length - 1;
     if (/x-shader|glsl/i.test(m[1])) found.push({ line: off + 1, text: m[2] }); else consider(m[2], off);
@@ -586,8 +586,8 @@ async function staticScan(pageUrl, fetched) {
     for (const m of html.matchAll(/<link\b[^>]*\bhref\s*=\s*["']([^"']+)["'][^>]*>/gi)) if (/rel\s*=\s*["'](?:stylesheet|modulepreload|preload)/i.test(m[0]) && !/as\s*=\s*["'](?:font|image)/i.test(m[0])) add(m[1], from);
     // a same-origin page the page embeds is read like the page (its shaders and effect code are on screen too)
     for (const m of html.matchAll(/<iframe\b[^>]*\bsrc\s*=\s*["']([^"']+)["']/gi)) add(m[1], from, false, 'html');
-    for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) if (!/\bsrc\s*=/.test(m[1])) followJs(scanJs(m[2]), from);
-    for (const m of html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)) for (const im of m[1].matchAll(/@import\s+(?:url\()?["']?([^"')\s;]+)/g)) add(im[1], from);
+    for (const m of html.matchAll(/<script(?=[\t\n\f\r />])([^>]*)>([\s\S]*?)<\/script(?=[\t\n\f\r />])(?:[^>"']|"[^"]*"|'[^']*')*>/gi)) if (!/\bsrc\s*=/.test(m[1])) followJs(scanJs(m[2]), from);
+    for (const m of html.matchAll(/<style(?=[\t\n\f\r />])[^>]*>([\s\S]*?)<\/style(?=[\t\n\f\r />])(?:[^>"']|"[^"]*"|'[^']*')*>/gi)) for (const im of m[1].matchAll(/@import\s+(?:url\()?["']?([^"')\s;]+)/g)) add(im[1], from);
   };
   // HTML comments are blanked (same length, same lines): a commented-out script is not on the page
   const html = (await get(pageUrl)).replace(/<!--[\s\S]*?-->/g, blank);
@@ -4856,6 +4856,22 @@ class Tab {
     const r = await this.send('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true }, ms);
     if (r.exceptionDetails) throw new Error('page: ' + String(r.exceptionDetails.exception?.description || r.exceptionDetails.text).slice(0, 500));
     return r.result?.value;
+  }
+  async call(fn, ...args) {
+    const { result: { objectId } } = await this.send('Runtime.evaluate', { expression: 'globalThis' });
+    try {
+      const r = await this.send('Runtime.callFunctionOn', {
+        objectId,
+        functionDeclaration: fn.toString(),
+        arguments: args.map(value => ({ value })),
+        awaitPromise: true,
+        returnByValue: true,
+      });
+      if (r.exceptionDetails) throw new Error('page: ' + r.exceptionDetails.text);
+      return r.result.value;
+    } finally {
+      await this.send('Runtime.releaseObject', { objectId }).catch(() => {});
+    }
   }
   async shot(q = 85) { const { data } = await this.send('Page.captureScreenshot', { format: 'jpeg', quality: q }, 45000); return data; }
   async close() { try { await this.cdp.send('Target.closeTarget', { targetId: this.targetId }, undefined, 5000); } catch {} }
@@ -9695,7 +9711,7 @@ const GL_BUILTIN = /^gl_(Position|PointSize|FragCoord|FrontFacing|FragColor|Frag
 const isGLSL = (s) => /\bvoid\s+main\s*\(/.test(s) || ((s.match(/\b(vec[234]|mat[234]|float|uniform|varying|gl_FragColor|gl_Position|sampler2D|texture2D|smoothstep|fract|mix|clamp)\b/g) || []).length >= 4 && /;/.test(s) && /\b(vec[234]|float)\b/.test(s));
 function glslIn(js) {
   const out = [];
-  for (const m of js.matchAll(/`((?:\\[\s\S]|\$\{(?:[^{}]|\{[^{}]*\})*\}|[^`\\])*)`/g)) { const s = m[1].replace(/\$\{(?:[^{}]|\{[^{}]*\})*\}/g, (x) => ' '.repeat(x.length)); if (s.length > 40 && isGLSL(s)) out.push(s); }
+  for (const m of js.matchAll(/`((?:\\[\s\S]|\$\{(?:[^{}]|\{[^{}]*\})*\}|\$(?!\{)|[^$`\\])*)`/g)) { const s = m[1].replace(/\$\{(?:[^{}]|\{[^{}]*\})*\}/g, (x) => ' '.repeat(x.length)); if (s.length > 40 && isGLSL(s)) out.push(s); }
   for (const m of js.matchAll(/(["'])((?:\\.|(?!\1)[^\\\n])*)\1/g)) { if (m[2].length < 60) continue; const s = m[2].replace(/\\n/g, '\n'); if (isGLSL(s)) out.push(s); }
   // a shader written as short lines in an array joined with '\n', or strings added with +: the run of literals is read
   // as one source (a shader compiled only on a click is never seen by the runtime lint)
@@ -9712,7 +9728,7 @@ function lintGLSL(src) {
   // legal in the body, and the "#define NAME" itself is not read (its replacement text is)
   const macros = new Set([...src.matchAll(/^[ \t]*#[ \t]*define[ \t]+([A-Za-z_]\w*)/gm)].map((m) => m[1]));
   const code = src.replace(/\/\*[\s\S]*?\*\//g, blank).replace(/\/\/[^\n]*/g, blank).replace(/^[ \t]*#[ \t]*(version|extension|pragma|line|if|ifdef|ifndef|else|elif|endif|error|undef)\b[^\n]*/gm, blank).replace(/^[ \t]*#[ \t]*define[ \t]+[A-Za-z_]\w*(?:\([^)\n]*\))?/gm, blank);
-  const toks = [...code.matchAll(/[A-Za-z_]\w*|[^\sA-Za-z_\w]/g)];
+  const toks = [...code.matchAll(/[A-Za-z_]\w*|[^\s\w]/g)];
   const hits = [], es3 = /^[ \t]*#[ \t]*version[ \t]+3\d\d[ \t]+es\b/m.test(src);
   toks.forEach((m, i) => {
     const t = m[0];
@@ -9860,7 +9876,15 @@ async function slowPass(cdp, helper) {
     const weigh = async (list, how) => {
       await sleep(2500);
       for (const f of list) {
-        const kb = (await tab.eval(`(() => { const i = document.images[${f.idx}]; const e = performance.getEntriesByName(${JSON.stringify(f.url)})[0]; return { kb: e ? Math.round((e.encodedBodySize || e.transferSize || 0) / 1024) : 0, done: !!(i && i.complete && i.naturalWidth), nw: i ? i.naturalWidth : 0 }; })()`).catch(() => null)) || { kb: 0, done: false, nw: 0 };
+        const kb = (await tab.call(function (idx, url) {
+          const image = document.images[idx];
+          const entry = performance.getEntriesByName(url)[0];
+          return {
+            kb: entry ? Math.round((entry.encodedBodySize || entry.transferSize || 0) / 1024) : 0,
+            done: !!(image && image.complete && image.naturalWidth),
+            nw: image ? image.naturalWidth : 0,
+          };
+        }, f.idx, f.url).catch(() => null)) || { kb: 0, done: false, nw: 0 };
         f.sev = kb.kb > 400 || !kb.done || kb.nw > 4 * f.rects[0].width ? 'FAIL' : 'WARN';
         f.msg = `on a phone over a slow mobile line (1.6 Mbit/s) the frame of ${f.text} is still empty 1 s after ${how}${kb.kb ? `: the file is ${kb.kb} KB${kb.nw ? `, ${kb.nw}px wide for a ${f.rects[0].width}px frame` : ''}` : ''}${kb.done ? '' : ', and 3.5 s later it has not arrived'}`;
         f.fix = 'serve the photograph at the size it is drawn (srcset and sizes: an 800px file for the phone), load it before it is reached (no loading=lazy on the next screen), or give the frame a blurred still of it';
@@ -9875,7 +9899,10 @@ async function slowPass(cdp, helper) {
     const targets = (await tab.eval(`(() => { const out = []; for (const a of document.querySelectorAll('header a[href^="#"], nav a[href^="#"], [role="navigation"] a[href^="#"]')) { const id = decodeURIComponent(a.getAttribute('href').slice(1)); if (!id || out.some((o) => o.id === id)) continue; const t = document.getElementById(id); if (!t) continue; const pics = [...t.querySelectorAll('img')].filter((i) => { const r = i.getBoundingClientRect(); return r.width >= 120 && r.height >= 80; }); if (!pics.length) continue; out.push({ id, label: (a.textContent || '').trim().replace(/\\s+/g, ' ').slice(0, 30), top: t.getBoundingClientRect().top + scrollY }); } return out.sort((p, q) => q.top - p.top).slice(0, 3); })()`).catch(() => [])) || [];
     for (const t of targets) {
       await tab.goto(url, 90000);
-      await tab.eval(`window.__ccslow = { seen: new Map() }; (() => { const t = document.getElementById(${JSON.stringify(t.id)}); if (t) t.scrollIntoView({ block: 'start', behavior: 'instant' }); return 1; })()`).catch(() => {});
+      await tab.call(function (id) {
+        window.__ccslow = { seen: new Map() };
+        document.getElementById(id)?.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }, t.id).catch(() => {});
       await tab.eval(probe).catch(() => []);
       await sleep(1000);
       let late = ((await tab.eval(probe).catch(() => [])) || []).filter((o) => !F.some((f) => f.text === o.src));

@@ -406,8 +406,24 @@ async function cmdShoot(a) {
             scrollTo(0, Math.max(0, Math.round(y)));
           })()`);
           if (spec.pointer) {
-            const sel = spec.pointer.target ? JSON.stringify(spec.pointer.target) : 'null';
-            const box = await ev(`(() => { const el = document.querySelector('[data-moment]'); const t = (${sel} && el.querySelector(${sel})) || el; const r = t.getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; })()`);
+            const { result: { objectId } } = await S('Runtime.evaluate', { expression: 'globalThis' });
+            let box;
+            try {
+              const { result } = await S('Runtime.callFunctionOn', {
+                objectId,
+                functionDeclaration: function (selector) {
+                  const el = document.querySelector('[data-moment]');
+                  const target = (selector && el.querySelector(selector)) || el;
+                  const rect = target.getBoundingClientRect();
+                  return [rect.left, rect.top, rect.width, rect.height];
+                }.toString(),
+                arguments: [{ value: spec.pointer.target || null }],
+                returnByValue: true,
+              });
+              box = result.value;
+            } finally {
+              await S('Runtime.releaseObject', { objectId }).catch(() => {});
+            }
             if (!Array.isArray(box)) { console.log(`${m.id}-${W}-${st}: no box for the pointer`); continue; }
             const [x0, y0, w, h] = box;
             const from = spec.pointer.from || [0.3, 0.5], to = spec.pointer.to || from, n = spec.pointer.moves || 1;
@@ -481,7 +497,8 @@ export function auditPage(html) {
   const stack = [];
   const tag = /<(\/?)([a-zA-Z][\w-]*)((?:[^>"']|"[^"]*"|'[^']*')*)>/g;
   let m;
-  const body = html.replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, x => x.slice(0, x.indexOf('>') + 1) + '</' + x.match(/^<(\w+)/)[1] + '>');
+  const body = html.replace(/<!--[\s\S]*?--!?>/g, ' ')
+    .replace(/(<(script|style)(?=[\t\n\f\r />])[^>]*>)[\s\S]*?(<\/\2(?=[\t\n\f\r />])(?:[^>"']|"[^"]*"|'[^']*')*>)/gi, '$1 $3');
   while ((m = tag.exec(body))) {
     const [, close, name, attrs] = m, n = name.toLowerCase();
     if (close) {

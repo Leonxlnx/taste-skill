@@ -105,9 +105,27 @@
     const el = document.createElement("article");
     el.className = "spec";
     el.style.cssText = "--sd: \"" + p.display.family + "\", " + (serif ? "Georgia, serif" : "system-ui, sans-serif") + "; --sx: \"" + p.text.family + "\", system-ui, sans-serif; --sw: " + w + "; --st: " + tr + "em; --st-xl: " + trXl + "em; --ss: " + stretch + "; " + (p.display.axes && !place ? "--sa: " + p.display.axes + ";" : "") + " --sc: " + scale;
-    const tags = [...kindsOf(p), ...(p.place ? ["place: " + p.place] : []), ...p.moods].map(t => "<span>" + t + "</span>").join("");
-    el.innerHTML = "<div class='spec__meta'><b>" + p.display.family + (p.text.family !== p.display.family ? " + " + p.text.family : "") + "</b><span>" + p.id + ", " + p.class + ", shown as " + kind + ": display " + w + (stretch !== "100%" ? ", width " + stretch : "") + (place ? "" : ", " + pc(trXl) + " at hero size, scale " + scale) + (p.display.letters && !place ? ", axis " + p.display.letters : ", static") + "</span><div class='tags'>" + tags + "</div><span>" + p.suits + "</span></div>" +
-      "<div class='spec__show'><h2>" + h + "</h2><p class='lead'>" + line + "</p><h3>" + h2 + " <span class='muted'>" + run + "</span></h3><p>" + line + "</p></div>";
+    el.innerHTML = "<div class='spec__meta'><b></b><span></span><div class='tags'></div><span></span></div>" +
+      "<div class='spec__show'><h2></h2><p class='lead'></p><h3><span class='muted'></span></h3><p></p></div>";
+    const [names, details, tags, suits] = el.querySelector('.spec__meta').children;
+    names.textContent = p.display.family + (p.text.family !== p.display.family ? " + " + p.text.family : "");
+    details.textContent = p.id + ", " + p.class + ", shown as " + kind + ": display " + w +
+      (stretch !== "100%" ? ", width " + stretch : "") +
+      (place ? "" : ", " + pc(trXl) + " at hero size, scale " + scale) +
+      (p.display.letters && !place ? ", axis " + p.display.letters : ", static");
+    for (const tag of [...kindsOf(p), ...(p.place ? ["place: " + p.place] : []), ...p.moods]) {
+      const span = document.createElement('span');
+      span.textContent = tag;
+      tags.append(span);
+    }
+    suits.textContent = p.suits;
+
+    const [heading, lead, subheading, sample] = el.querySelector('.spec__show').children;
+    heading.textContent = h;
+    lead.textContent = line;
+    subheading.firstElementChild.textContent = run;
+    subheading.prepend(h2 + ' ');
+    sample.textContent = line;
     list.append(el);
   }
   await document.fonts.ready;

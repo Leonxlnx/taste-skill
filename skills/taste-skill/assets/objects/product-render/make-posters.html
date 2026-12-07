@@ -126,7 +126,7 @@
     const L = +(q.get('px') || make.px || 1100), SIZE = 0.8;
     const colors = spec.colors?.length ? spec.colors : [{ id: 'page', accent: make.accent || '#1a4be0' }];
     const offs = new Set([].concat(make.off || []));
-    const manifest = (window.__manifest = { id: spec.id, made: new Date().toISOString(), px: L, grounds, colors: colors.map(c => c.id), variants: {} });
+    const manifest = (window.__manifest = { id: spec.id, made: new Date().toISOString(), px: L, grounds, colors: colors.map(c => c.id), variants: Object.create(null) });
     for (const item of list) {
       for (const off of offs.has(item) && spec.click === 'light' ? [false, true] : [false]) {
         const [view, scene] = item.split('+');
@@ -145,7 +145,7 @@
           W = Math.round(W); H = Math.round(H);
         }
         const ppu = SIZE * Math.min(W / (2 * ex[0]), H / (2 * ex[1]));
-        const entry = (manifest.variants[key] = { view: resolveView(spec, view).name, scene: scene || null, off, grounds: [], stills: {} });
+        const entry = (manifest.variants[key] = { view: resolveView(spec, view).name, scene: scene || null, off, grounds: [], stills: Object.create(null) });
         for (const g of grounds) {
           const t0 = performance.now();
           const pal = { ...GROUNDS[g], accent: RENDER_REF };
@@ -221,7 +221,7 @@
           const mw = (b[2] + 1 - b[0]) / (2 * ex[0] * ppu), mh = (b[3] + 1 - b[1]) / (2 * ex[1] * ppu);
           report.push({ key, ground: g, frame: [W, H], measuredVsPredicted: [+mw.toFixed(3), +mh.toFixed(3)], centrePx: [Math.round((b[0] + b[2] + 1) / 2 - W / 2), Math.round((b[1] + b[3] + 1) / 2 - H / 2)], ms: Math.round(performance.now() - t0) });
           const shadowHex = isDarkPaper(GROUNDS[g]) ? mixColor(GROUNDS[g].bg, '#000000', 0.7) : mixColor(GROUNDS[g].bg, GROUNDS[g].ink, 0.5);
-          entry.stills[g] = {};
+          entry.stills[g] = Object.create(null);
           for (const c of colors) {
             const img = relight(P, C, c.accent || RENDER_REF, shadowHex, [X, Y, cw, ch]);
             const file = `stills/${name}-${key}-${c.id}${g === 'dark' ? '-dark' : ''}.webp`, half = file.replace(/\.webp$/, '-half.webp');
