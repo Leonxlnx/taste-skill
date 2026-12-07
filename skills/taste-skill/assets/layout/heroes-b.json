@@ -576,6 +576,72 @@
    "aligns": [
     "left"
    ]
+  },
+  {
+   "id": "centred-tile-arc",
+   "name": "Centred words over a curved wall of tiles",
+   "from": "Learning tools, banks, AI tools, schools and shops that centre a short headline and a pill or two over a row of five to nine small pictures of equal standing, set as a fan or a curved wall the screen edges cut",
+   "demo": "hero-centred-tile-arc.html",
+   "job": "A centred h1 on two lines, one line and two pills at the top; under them nine photographs of one family (lessons, uses, products, voices) as a curved wall seen from inside: equal steps on one circle, the ends widening and growing towards the visitor and cut by the screen edges. Nothing is rotated: each tile is placed flat where its edges would project (see grid). No words on the tiles.",
+   "types": {
+    "software": 2,
+    "service": 2,
+    "gaming": 1,
+    "product": 0,
+    "place": 0
+   },
+   "needs": [
+    "photo"
+   ],
+   "avoid": [],
+   "h1": {
+    "token": "--hb-h1-arc",
+    "size": [
+     56,
+     34
+    ],
+    "leading": 1.06,
+    "lines": [
+     2,
+     3
+    ],
+    "maxChars": 50
+   },
+   "grid": {
+    "words": "centred in the .hero-text: the h1 top 64px under the bar (60px at 1440, kept 4px over the page's h2, 15em wide), one line 24px under it, two pills 32px under that",
+    "wall": "a ul.hb-arc inside the same .hero-text, aria-hidden, running the full screen width (margin: 0 calc(50% - 50vw)) and filling the rest of the hero; nine li tiles 3:4, --W 200 (unitless px), --gap 14, on a circle of --R 1700 seen from --P 1000: tile i spans the angles i x step +/- half a tile (step = (W + gap) / R), each edge at x = R sin(a) x s and of height H x s with s = P / (P - R (1 - cos a)); with clip-path shape() each tile is the trapezoid of its two edges with 16px rounded corners",
+    "sizes": "--W 200 at 1280 up, 172 at 1024, 264 on a portrait tablet, 190 on a phone (R 1700, 1400, 1500, 900; P 1000, 900, 900, 640)",
+    "below": "from 1023 down the hero is as tall as the words and the wall (at least 72% of the screen); a phone keeps the full screen, the pills stacked full width, three tiles showing with the centre one whole"
+   },
+   "at1440": {
+    "hero": "900px tall.",
+    "h1": "60px on 2 lines. Box 900 x 127px at x 270, y 136.",
+    "actions": "two 44px pills at y 349.",
+    "wall": "tiles from about y 495 to 800: five whole, the outer two cut by the screen edges, 200px wide in the middle to about 230 at the ends."
+   },
+   "at390": {
+    "hero": "844px tall.",
+    "h1": "36px on 3 lines. Box 342 x 114px at x 24, y 88.",
+    "actions": "two full-width pills from y 297.",
+    "wall": "the centre tile 190 x 253 whole at about y 475, one tile cut at each edge."
+   },
+   "moment": "the tiles open once from the centre tile (heroes-b.js data-hb-arc: 1000ms ease-out, 60ms apart); reduced motion, no script and a screenshot show the open wall",
+   "moments": [],
+   "grounds": [],
+   "effects": [],
+   "mistakes": [
+    "words, prices or buttons on the tiles: they become floating chip cards",
+    "fewer than five tiles: it reads as three cards",
+    "random tilts or sizes: every tile sits on one circle at the same step; nothing is rotated (a quiet page keeps things straight, the gate's tilt rule)",
+    "pictures of different families (a photo beside a drawing beside a screenshot): one kind, one light",
+    "on a product page: the gate asks for one product picture at 60% of the container, which a wall of small tiles never is (types product 0)"
+   ],
+   "scales": [
+    "quiet"
+   ],
+   "aligns": [
+    "centre"
+   ]
   }
  ]
 }

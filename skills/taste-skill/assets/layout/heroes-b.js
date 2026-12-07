@@ -6,6 +6,8 @@
     [data-hb-type="a|b|c"]      prompt-centre: the field's placeholder types each example (55ms a letter), holds 2.2s,
                                 clears and types the next; it stops for good once the visitor focuses or types.
                                 [data-hb-fill] buttons put their words in the field named by the attribute
+    [data-hb-arc]               centred-tile-arc: the tiles start stacked on the centre one and open outwards once
+                                (--hb-spread 0 to 1, a CSS transition: 1000ms ease-out, 60ms apart from the centre)
     [data-hb-note="#id"]        split-form: a select whose options carry data-note writes the chosen option's note
                                 into #id (what follows the choice), the new line fading in over 600ms
 */
@@ -68,11 +70,18 @@ function note(select) {
   });
 }
 
+function arc(row) {
+  row.dataset.hbArc = 'closed';
+  row.getBoundingClientRect();
+  requestAnimationFrame(() => requestAnimationFrame(() => { row.dataset.hbArc = 'open'; }));
+}
+
 function init() {
   fill();
   document.querySelectorAll('select[data-hb-note]').forEach(note);
   if (reduced() || shot()) return;
   document.querySelectorAll('[data-hb-turn]').forEach(turn);
   document.querySelectorAll('[data-hb-type]').forEach(type);
+  document.querySelectorAll('[data-hb-arc]').forEach(arc);
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

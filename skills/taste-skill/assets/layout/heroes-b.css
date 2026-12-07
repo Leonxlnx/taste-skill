@@ -14,6 +14,7 @@
   --hb-h1-flank: calc(var(--ly-scale) * clamp(36px, 1.524vw + 30.06px, 52px));         /* 52 / 36: object-flank */
   --hb-h1-diptych: calc(var(--ly-scale) * clamp(32px, 2.095vw + 23.83px, 54px));       /* 54 / 32, capped by its label, floored over the h2: diptych */
   --hb-h1-form: calc(var(--ly-scale) * clamp(40px, 3.048vw + 28.11px, 72px));         /* 72 / 40, capped by its column: split-form */
+  --hb-h1-arc: calc(var(--ly-scale) * clamp(34px, 2.095vw + 25.83px, 56px));          /* 56 / 34: centred-tile-arc */
 }
 
 /* The quiet-page rule in layout.css (:root:not([data-temper=lively|loud]) .hero h1) sets every hero headline to
@@ -327,4 +328,65 @@ main > .hero--split-form { height: var(--vh100, 100svh); min-height: 680px; padd
   .hb-form__panel .form { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-3); }
   .hb-form__proof { order: 2; display: grid; gap: var(--s-2); font-size: var(--t-small); }
   .hb-form__proof svg { width: 18px; height: 18px; }
+}
+
+/* ------------------------------------------------------------ centred-tile-arc
+   A centred h1 (56px, two lines), one line and two pills at the top; under them nine photographs of one family (3:4,
+   200px wide at 1440, no words on them) as a curved wall seen from inside, the screen edges cutting its ends. Nothing
+   is rotated (the gate's tilt rule keeps a quiet page straight): each tile is placed flat where its two edges would
+   project from a circle whose axis stands near the visitor (edge angle = i x step +/- half a tile, x = R sin(a) x s,
+   height = H x s, s = P / (P - R (1 - cos a))), so the tiles widen and grow towards the ends; where clip-path shape()
+   is supported each tile is cut to the trapezoid of its two edge heights with rounded corners (else a rounded box).
+   Equal steps on one circle, never random tilts. The row is aria-hidden (the words say the offer), lives in the one
+   .hero-text and runs the full width out of the .wrap (negative margins), the hero clipping it. heroes-b.js opens it
+   once: --hb-spread goes 0 to 1, the tiles leaving the centre one 60ms apart, 1000ms ease-out; with no script, under
+   reduced motion or in a screenshot browser it stands open. */
+@property --hb-spread { syntax: '<number>'; inherits: true; initial-value: 1; }
+main > .hero--centred-tile-arc { height: var(--vh100, 100svh); min-height: 640px; padding: var(--nav) 0 0; overflow: clip; }
+.hero--centred-tile-arc > .wrap { height: 100%; }
+.hb-arc-hero { height: 100%; display: flex; flex-direction: column; }
+.hb-arc-words { flex: none; display: flex; flex-direction: column; padding-top: clamp(var(--s-6), 7.5vh, var(--s-8)); }
+:root .hero.hero--centred-tile-arc h1 { font-size: max(calc(var(--t-h2) + 4px), var(--hb-h1-arc)); line-height: 1.06; width: auto; max-width: 15em; margin-inline: auto; text-wrap: balance; }
+.hero--centred-tile-arc .hero__lead { margin-top: var(--s-5); max-width: 36em; }
+.hero--centred-tile-arc .btn-row { margin-top: var(--s-6); gap: var(--s-3); }
+.hb-arc { --W: 200; --gap: 14; --R: 1700; --P: 1000; --hb-spread: 1;
+  flex: 1 1 auto; position: relative; min-height: calc(var(--W) * 1.65px); margin: 0 calc(50% - 50vw); padding: 0; list-style: none; }
+.hb-arc > li {
+  --H: calc(var(--W) * 4 / 3);
+  --st: calc((var(--W) + var(--gap)) / var(--R) * 1rad);
+  --a: calc(var(--W) / 2 / var(--R) * 1rad);
+  --fl: calc(var(--i) * var(--st) * var(--hb-spread) - var(--a));
+  --fr: calc(var(--i) * var(--st) * var(--hb-spread) + var(--a));
+  --sl: calc(var(--P) / (var(--P) - var(--R) * (1 - cos(var(--fl)))));
+  --sr: calc(var(--P) / (var(--P) - var(--R) * (1 - cos(var(--fr)))));
+  --m: max(var(--sl), var(--sr));
+  position: absolute; z-index: calc(10 - var(--k)); top: 50%;
+  left: calc(50% + var(--R) * sin(var(--fl)) * var(--sl) * 1px);
+  width: calc((var(--R) * sin(var(--fr)) * var(--sr) - var(--R) * sin(var(--fl)) * var(--sl)) * 1px);
+  height: calc(var(--H) * var(--m) * 1px); margin-top: calc(var(--H) * var(--m) * -.5px);
+  border-radius: var(--r-lg); overflow: hidden;
+  transition: --hb-spread 1000ms cubic-bezier(.2, .7, .2, 1) calc(var(--k) * 60ms), opacity 500ms cubic-bezier(.2, .7, .2, 1) calc(var(--k) * 60ms); }
+.hb-arc > li > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--ly-pos, 50% 50%); }
+@supports (clip-path: shape(from 0 0, line to 10px 0, line to 0 10px, close)) {
+  .hb-arc > li { --c: 16px; --yl: calc((1 - var(--sl) / var(--m)) * 50%); --yr: calc((1 - var(--sr) / var(--m)) * 50%); border-radius: 0;
+    clip-path: shape(from 0 calc(var(--yl) + var(--c)), line to 0 calc(100% - var(--yl) - var(--c)), curve to var(--c) calc(100% - var(--yl)) with 0 calc(100% - var(--yl)),
+      line to calc(100% - var(--c)) calc(100% - var(--yr)), curve to 100% calc(100% - var(--yr) - var(--c)) with 100% calc(100% - var(--yr)),
+      line to 100% calc(var(--yr) + var(--c)), curve to calc(100% - var(--c)) var(--yr) with 100% var(--yr),
+      line to var(--c) var(--yl), curve to 0 calc(var(--yl) + var(--c)) with 0 var(--yl), close); }
+}
+.hb-arc[data-hb-arc="closed"] { --hb-spread: 0; }
+.hb-arc[data-hb-arc="closed"] > li { transition: none; }
+.hb-arc[data-hb-arc="closed"] > li:not([style*="--k:0"]) { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .hb-arc > li { transition: none; } }
+@media (max-width: 1279px) { .hb-arc { --W: 172; --gap: 12; --R: 1400; --P: 900; } }
+@media (max-width: 1023px) {
+  main > .hero--centred-tile-arc { height: auto; min-height: calc(var(--vh100, 100svh) * .72 + 2px); }   /* a tall tablet: the wall under the words, the next heading rises into the fold */
+  .hb-arc-words { padding-top: var(--s-9); }
+  .hb-arc { --W: 264; --gap: 14; --R: 1500; --P: 900; min-height: calc(var(--W) * 1.5px + var(--s-7)); }
+}
+@media (max-width: 639px) {
+  main > .hero--centred-tile-arc { height: var(--vh100, 100svh); min-height: 600px; }
+  .hb-arc-words { padding-top: var(--s-6); }
+  .hero--centred-tile-arc .btn-row { flex-direction: column; align-items: stretch; width: 100%; }
+  .hb-arc { --W: 190; --gap: 10; --R: 900; --P: 640; min-height: calc(var(--W) * 1.4px + var(--s-5)); }
 }
