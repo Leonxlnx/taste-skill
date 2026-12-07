@@ -201,7 +201,11 @@ if (hero.id === 'place') {
 const scale = dealAxis(scalesOf(hero), opt('scale'), (hist.heroScales || []).slice(-1));
 const align = alignsOf(hero) ? dealAxis(alignsOf(hero), opt('align'), (hist.heroAligns || []).slice(-1)) : null;
 const maxChars = maxCharsAt(hero, scale);
-const scaleLine = scale + ' (data-hero-scale="' + scale + '" on the hero)' + ': ' + SCALES[scale] + '; at most ' + maxChars + ' characters, so it stays on two lines';
+// a group template whose size is its layout (fitted type, a small index headline) keeps its own size at its one scale:
+// the line names that size, not the kit's
+const KIT_PX = { quiet: [64, 36], large: [96, 44], display: [140, 52] };
+const ownSize = hero.file !== 'heroes.json' && scalesOf(hero).length === 1 && Array.isArray(hero.h1?.size) && Math.abs(hero.h1.size[0] - KIT_PX[scale][0]) > 8;
+const scaleLine = scale + ' (data-hero-scale="' + scale + '" on the hero)' + ': ' + (ownSize ? "the template's own size, about " + hero.h1.size[0] + 'px at 1440 and ' + hero.h1.size[1] + 'px at 390' + (/^fitted/.test(String(hero.h1.token)) ? ', fitted to the headline by its script' : '') + ', set by its stylesheet' : SCALES[scale]) + '; at most ' + maxChars + ' characters, so it stays on two lines';
 const alignLine = !align ? null : align + (alignsOf(hero).length > 1 ? ' (data-hero-align="' + ALIGN_ATTR[align] + '" on the hero; the template takes ' + alignsOf(hero).join(' or ') + ')' : " (the template's only alignment)");
 
 const window = !!hero.window && has.has('ui') && tech;
