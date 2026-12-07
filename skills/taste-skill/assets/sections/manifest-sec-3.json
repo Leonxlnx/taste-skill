@@ -291,5 +291,27 @@
    "reveal:up"
   ],
   "summary": "The words left with their key phrases in full ink; right a page drawn only as pale blocks on the surface fill, and on it one real part of the product in full detail, pinned to the block it belongs to."
+ },
+ {
+  "id": "sec-product-view-code-beside-result",
+  "file": "assets/sections/sec-product-view-code-beside-result.html",
+  "kinds": [
+   "software",
+   "tech"
+  ],
+  "form": "product-view",
+  "needs": {
+   "lead": "10-14 words",
+   "code": "one example of 5-9 short lines in three stages, the new lines marked",
+   "ui": "what each stage renders, as real UI",
+   "list": "3 stage names of one or two words"
+  },
+  "motion": [
+   "click:tabs",
+   "reveal:lines",
+   "reveal:up",
+   "state:crossfade"
+  ],
+  "summary": "One panel in two halves: the code on the dark half, what it renders on the light half; three tabs grow the same example from one line to the finished thing, the new lines lit and the result growing with them."
  }
 ]
