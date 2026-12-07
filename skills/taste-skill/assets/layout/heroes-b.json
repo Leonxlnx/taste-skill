@@ -472,13 +472,13 @@
     "maxChars": 40
    },
    "grid": {
-    "pictures": "two halves edge to edge under the bar, 720 x 828 each at 1440, no gap and no container (the kit edge photos: .colour-half > .edge-photo); each cropped (object-position) so its title stands on a dark, calm part",
+    "pictures": "two halves edge to edge under the bar, 720 x 828 each at 1440, no gap and no container (the kit edge photos: .colour-half > .edge-photo); each cropped (object-position) so its title stands on a dark, calm part; the hero is 95% of the screen, so the half pictures end over the hero content line 24px above the fold (the gate's SR-1 T4 FAILs a half picture on the fold)",
     "titles": "the left picture's title is the h1, the right one a p at the same size, both at most 9.6em wide (two lines), 64px under the bar on lines of the page grid: x 80 (the container line) and x 841 (column 8), in one 12-column grid inside .wrap",
     "actions": "one small white pill (36px) under each title, 24px down; nothing else in the hero",
     "below": "from 767 down the pictures stack inside the screen, 55% and 45% of the height under the bar, each title at its top; at 768 to 1023 they stay side by side as two tall halves"
    },
    "at1440": {
-    "hero": "900px tall: two pictures of 720 x 828 at x 0 and x 720, y 72.",
+    "hero": "855px tall (95% of the screen): two pictures of 720 x 783 at x 0 and x 720, y 72; the next section's ground under them.",
     "h1": "60px on 2 lines (54 x the pairing's 1.12, kept 4px over the h2). Box 576 x 125px at x 80, y 136.",
     "second": "the right title the same size at x 841, y 136.",
     "actions": "a 36px white pill under each title at y 285."

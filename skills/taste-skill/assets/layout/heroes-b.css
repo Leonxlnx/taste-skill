@@ -262,14 +262,14 @@ main > .hero--object-flank { height: clamp(calc(var(--vh100, 100svh) * .72 + 2px
    one is the same size. The pictures are the kit's edge photos (.colour-half > .edge-photo: one half each). No scrim: each title stands on a dark, calm part of its picture (the crop is chosen for
    it). From 768 down the pictures stack inside the screen, 55% and 45% of it under the bar, each title at its top (both
    phone crops keep the lamps clear of the titles). */
-main > .hero--diptych { position: relative; height: var(--vh100, 100svh); min-height: 600px; padding: var(--nav) 0 0; overflow: clip; background: #1b2530; }
+main > .hero--diptych { position: relative; height: calc(var(--vh100, 100svh) * .95); min-height: 600px; padding: var(--nav) 0 0; overflow: clip; background: #1b2530; }
 .hero--diptych > .hb-dip__pic { position: absolute; z-index: 0; top: var(--nav); bottom: 0; width: 50%; height: auto; overflow: hidden; }
 /* system.css places every .colour-half picture with .colour-half:nth-child(odd of .colour-half) > .edge-photo (0,4,0) */
 main > .hero.hero--diptych > .hb-dip__pic.edge-photo:nth-of-type(1) { inset-inline: 0 auto; }
 main > .hero.hero--diptych > .hb-dip__pic.edge-photo:nth-of-type(2) { inset-inline: auto 0; }
 .hero--diptych > .hb-dip__pic > img { width: 100%; height: 100%; object-fit: cover; object-position: var(--ly-pos, 50% 50%);
   transition: scale 1200ms var(--m-out-ease, cubic-bezier(.16, 1, .3, 1)); }
-.hero--diptych > .wrap { position: relative; z-index: 1; height: 100%; }
+.hero--diptych > .wrap { position: relative; z-index: 1; height: 100%; }   /* the hero is 95% of the screen: half pictures that are not full bleed end over the hero content line, 24px above the fold (SR-1 T4) */
 .hero--diptych > .wrap { container-type: inline-size; --hb-dip-cap: 4.55cqi; }
 .hb-dip__labels { height: 100%; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start;
   padding-top: var(--s-8); --ink: #ffffff; --muted: #ffffff; color: #fff; }
