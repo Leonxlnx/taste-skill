@@ -36,7 +36,7 @@ main > .hero--giant-left-type { min-height: var(--vh100, 100svh); }
   .hero--giant-left-type .hero__foot > .btn-row { grid-column: 8 / -1; }
 }
 @media (max-width: 639px) {
-  main > .hero--giant-left-type { min-height: calc(var(--vh100, 100svh) * .72); }
+  :root main > .hero.hero.hero--giant-left-type { min-height: calc(var(--vh100, 100svh) * .72); }   /* above layout.css's full screen for a type-only hero at display */
   .hero--giant-left-type .hero__in { justify-content: flex-start; gap: var(--s-6); }
   :root:root .hero.hero.hero--giant-left-type h1 { line-height: .96; letter-spacing: -.03em; }
   .hero--giant-left-type .hero__foot { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-5); }
@@ -327,7 +327,7 @@ main > .hero--number-led { min-height: var(--vh100, 100svh); }
   .hero--number-led .hero__bars { margin-top: var(--s-4); }
 }
 @media (max-width: 639px) {
-  main > .hero--number-led { min-height: 0; height: auto; }
+  :root main > .hero.hero.hero--number-led { min-height: 0; height: auto; }   /* above layout.css's full screen for a type-only hero at display */
   .hero--number-led { --hc-size: clamp(120px, calc(var(--hc-w) * .78 / (var(--hc-n, 3.5) * var(--hc-em, .5))), 180px); }
   .hero--number-led .hero__in { justify-content: flex-start; gap: var(--s-6); }
   .hero--number-led .hero__foot { gap: var(--s-5); justify-items: stretch; }
@@ -345,8 +345,9 @@ main > .hero--number-led { min-height: var(--vh100, 100svh); }
 main > .hero--headline-photo-strip { min-height: var(--vh100, 100svh); display: flex; flex-direction: column; padding-top: calc(var(--nav) + var(--s-6)); padding-bottom: var(--s-6); }
 main > .hero--headline-photo-strip > .wrap { flex: 1 1 auto; display: flex; flex-direction: column; }
 main > .hero--headline-photo-strip > .wrap > .hero-text { flex: 1 1 auto; }
-/* the headline at the size the form was studied at; a page with data-hero-scale takes the kit's size instead */
-:root:root:not([data-hero-scale]) .hero--headline-photo-strip h1 { font-size: clamp(38px, calc(38px + (100vw - 390px) * 46 / 1050), 84px); }
+/* the headline at the size the form was studied at (84px at 1440: large) when the scale is large or none is dealt; the
+   kit's 96px large rule would wrap it to three lines at 1024. Quiet takes the kit's size. */
+:root:root .hero.hero.hero--headline-photo-strip:is(:not([data-hero-scale]), [data-hero-scale="large"]) h1 { font-size: clamp(38px, calc(38px + (100vw - 390px) * 46 / 1050), 84px); }
 :root:root .hero--headline-photo-strip h1 { line-height: 1; max-width: none; margin: 0; }
 .hero--headline-photo-strip .hero__top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; }
 .hero--headline-photo-strip .hero__top > h1 { grid-column: 1 / span 9; }

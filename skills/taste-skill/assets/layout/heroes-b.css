@@ -106,7 +106,7 @@ main > .hero--split-halves > .wrap { height: 100%; }
    One object centred in the upper half (an app icon, a mark, a drawing or a render, 208px here: 14% of the width,
    with air round it), the h1 centred under it at 72px on two lines, one line, two buttons and a short note.
    The object is the motion (heroes-b.js data-hb-turn: the icon's day turns once). A phone keeps the order. */
-main > .hero--object-then-words { height: clamp(calc(var(--vh100, 100svh) * .72 + 2px), calc(56vw + 360px), var(--vh100, 100svh)); min-height: 640px; padding: var(--nav) 0 0; }
+:root main > .hero.hero.hero--object-then-words { height: clamp(calc(var(--vh100, 100svh) * .72 + 2px), calc(56vw + 360px), var(--vh100, 100svh)); min-height: 640px; padding: var(--nav) 0 0; }
 .hero--object-then-words > .wrap { height: 100%; }
 .hero--object-then-words .hero__in { height: 100%; justify-content: center; align-items: center; text-align: center; padding-bottom: var(--s-8); }
 .hb-object { flex: none; margin-bottom: var(--s-7); }
@@ -122,7 +122,7 @@ main > .hero--object-then-words { height: clamp(calc(var(--vh100, 100svh) * .72 
 .hb-icon__num { position: relative; display: grid; place-items: center; width: 100%; overflow: hidden; }
 .hb-icon__num > span { grid-area: 1 / 1; font: 500 112px/1 var(--font-display); letter-spacing: -0.05em; font-variant-numeric: tabular-nums; translate: -2% -6%; }
 @media (max-width: 639px) {
-  main > .hero--object-then-words { height: auto; min-height: var(--vh100, 100svh); }
+  :root main > .hero.hero.hero--object-then-words { height: auto; min-height: var(--vh100, 100svh); }
   .hero--object-then-words .hero__in { min-height: calc(var(--vh100, 100svh) - var(--nav)); padding: var(--s-7) 0 var(--s-7); }
   .hb-object { margin-bottom: var(--s-6); }
   .hb-icon { width: 168px; }
