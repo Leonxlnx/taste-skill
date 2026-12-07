@@ -627,5 +627,32 @@
    "scroll:sticky"
   ],
   "summary": "The heading and a short list of chapter names stay in the left columns while three chapters pass on the right: each a title and a short paragraph side by side, then one large photograph at 3:2 with nothing on it or under it."
+ },
+ {
+  "id": "sec-photo-story-giant-word-offset-photos",
+  "file": "assets/sections/sec-photo-story-giant-word-offset-photos.html",
+  "kinds": [
+   "place",
+   "product",
+   "studio"
+  ],
+  "form": "photo-story",
+  "needs": {
+   "chapters": "2 chapters: one word of 4-6 letters, one sentence and one text link",
+   "photos": "per chapter one upright and one wide photograph",
+   "demoPhotos": [
+    "assets/photos/img/m87201230-1800.webp",
+    "assets/photos/img/m61759627-1800.webp",
+    "assets/photos/img/m61649168-1800.webp",
+    "assets/photos/img/m61716739-1800.webp"
+   ]
+  },
+  "motion": [
+   "hover:line",
+   "reveal:lines",
+   "reveal:up",
+   "scroll:parallax"
+  ],
+  "summary": "Two chapters, each opened by one word at up to 240px with a short paragraph and a text link at its foot on the other side; under them an upright and a wide photograph at different heights that drift at their own speeds. The second chapter mirrors the first."
  }
 ]
