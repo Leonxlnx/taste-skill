@@ -270,6 +270,29 @@
    "summary": "The offer returns at the end of the page: the three or four services stand as a list at 32px in the middle columns, each with an arrow at the end of its row that slides on hover. The small site links form a narrow column at the left edge and the contact a block at the right edge, both in small text and level with the first service. The legal line closes it. On a phone the services come first."
   },
   {
+   "id": "footer-stepped-edge",
+   "part": "footer",
+   "file": "assets/parts/footer-stepped-edge.html",
+   "kinds": [
+    "gaming",
+    "software",
+    "product",
+    "service"
+   ],
+   "needs": {
+    "name": "the name, one or two words",
+    "line": "one sentence of at most 10 words",
+    "links": "6 to 8 in two groups, no column headings",
+    "legal": "the legal line",
+    "before": "the section before it sits on the page ground with nothing in its last 24px"
+   },
+   "motion": [
+    "reveal:stagger",
+    "hover:underline"
+   ],
+   "summary": "The footer does not begin with a straight line: its top edge is a stair of six equal steps that climbs from left to right across the whole width, cut out of the footer's own ground so the page shows above it. Below the stair it is plain: the name large at the left with one sentence, two short link columns at the right, the legal line at the foot. On a phone the stair has four lower steps and the links stand in two columns under the name."
+  },
+  {
    "id": "footer-vertical-name",
    "part": "footer",
    "file": "assets/parts/footer-vertical-name.html",
