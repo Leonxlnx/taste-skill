@@ -82,6 +82,28 @@
    "summary": "A narrow dark capsule, 600px wide, floating 16px under the top edge and centred: the menu button at its left, the wordmark in its middle, the bag with its count at its right. Nothing else. The menu opens as a card of the same width directly under it, with the shop's routes in two columns."
   },
   {
+   "id": "nav-colour-bands",
+   "part": "nav",
+   "file": "assets/parts/nav-colour-bands.html",
+   "kinds": [
+    "place",
+    "service",
+    "product",
+    "gaming"
+   ],
+   "needs": {
+    "links": "4 to 5 short words",
+    "action": 1,
+    "palette": "an accent that reads in five tints"
+   },
+   "motion": [
+    "hover:band-widens",
+    "hover:arrow",
+    "menu:bands-fill-the-screen"
+   ],
+   "summary": "The bar is a strip of colour bands across the full width: the name, then one band per destination in five tints of the accent, then the action as a dark block with an arrow flush to the right edge. The band under the pointer widens. On a phone the menu opens the bands as five full-width rows that fill the screen."
+  },
+  {
    "id": "nav-corner-stack",
    "part": "nav",
    "file": "assets/parts/nav-corner-stack.html",
