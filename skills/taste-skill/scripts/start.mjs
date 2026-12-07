@@ -1175,7 +1175,14 @@ if (cmd === 'deal') {
     if (at >= 0 && at + 1 < sections) {
       const by = expressive ? layout.grounds.bySection.slice() : Array(sections).fill('page');
       by[at] = 'page'; by[at + 1] = 'ground-inverse';
-      layout.grounds = { ...layout.grounds, pattern: expressive ? layout.grounds.pattern : 'band', bySection: by };
+      // a chapters page keeps its grounds changing three times at most (the story's runs): when the scene's turn breaks
+      // them, the page runs on its own ground through the scene and on the inverse after it, the closing ground last
+      // (2.5.4 deal-2: a dealt order put the scene inside the first chapter run, five changes on a gaming page)
+      if (expressive && layout.grounds.pattern === 'chapters' && by.slice(1).filter((g, i) => g !== by[i]).length > 3) {
+        const lastGround = by[sections - 1];
+        for (let i = 0; i < sections; i++) by[i] = i <= at ? 'page' : i < sections - 1 ? 'ground-inverse' : lastGround;
+      }
+      layout.grounds ={ ...layout.grounds, pattern: expressive ? layout.grounds.pattern : 'band', bySection: by };
       const own = FOOTER_GROUND[layout.footer];
       if (!expressive && own && own !== 'ground-inverse') {
         const alt = PART_DECK.filter(e => e.part === 'footer' && e.kinds.includes(page) && (!FOOTER_GROUND[e.id] || FOOTER_GROUND[e.id] === 'ground-inverse')).map(e => e.id);
