@@ -438,6 +438,15 @@ for (const whole of [false, true]) {
   touch(dir,4); gate(dir,[]);
   const named=state(dir).found.fails.filter(x=>x.check==='deal-drift');
   check(named.length && named.every(x=>x.msg.includes('.taste-skill/plan.json (the deal of 2026-12-04 10:05, seed 598f515d8d1f818d)') && /seed 598f515d8d1f818d/.test(x.fix)),'deal-drift names the plan.json deal (time and seed) it compares against',JSON.stringify(named.slice(0,2)));
+  // r13 Querfeld (fix-23 note 10): an expressive button family is dealt as "name its source, else take solid", so a
+  // page that took solid keeps to the deal; another look is still drift
+  fs.writeFileSync(path.join(dot,'plan.json'),JSON.stringify({...plan,buttons:'ribbon'}));
+  fs.writeFileSync(path.join(dir,'stub.json'),JSON.stringify({frame}));
+  touch(dir,5); gate(dir,[]);
+  check(!state(dir).found.fails.some(f=>f.check==='deal-drift' && f.where.startsWith('buttons ')),'ribbon dealt, solid built (the plan\'s "else take solid"): no deal-drift',JSON.stringify(state(dir).found.fails));
+  fs.writeFileSync(path.join(dir,'stub.json'),JSON.stringify({frame:{...frame,buttons:'outline'}}));
+  touch(dir,6); gate(dir,[]);
+  check(state(dir).found.fails.some(f=>f.check==='deal-drift' && f.where.startsWith('buttons ')),'ribbon dealt, outline built: still a deal-drift',JSON.stringify(state(dir).found.fails));
 }
 // Use the real copy checker with the stand-in browser. The gate must print
 // all four states, preserve them between runs and check a newly supplied file.
