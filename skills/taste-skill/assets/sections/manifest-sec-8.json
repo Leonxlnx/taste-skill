@@ -105,5 +105,24 @@
       "hover:fill"
     ],
     "summary": "Services with fixed fees read across: the heading with the action at its right, then one tall row per service with a small number, the name at display size, two lines on what you get in the right half and the fee at the right edge; no rules, the row under the pointer takes a quiet fill."
+  },
+  {
+    "id": "sec-menu-offer-one-row-two-prices",
+    "file": "assets/sections/sec-menu-offer-one-row-two-prices.html",
+    "kinds": [
+      "service",
+      "place"
+    ],
+    "form": "menu-offer",
+    "needs": {
+      "list": "exactly 2 prices, each with its unit and one line",
+      "headline": true
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:up",
+      "own:rules-draw"
+    ],
+    "summary": "A price list of two prices as one row between two rules, the only lines in the section: the heading, two lines and the button at the left, the two prices at display size in the right half, each with its unit and one line under it; the rules draw in from the left as the row arrives."
   }
 ]
