@@ -107,6 +107,26 @@
    "summary": "The site's few destinations are the footer: six links set at display size, numbered 1 to 6, one per row in the right half; the name, one line and where to find it sit small in the left third. On hover a row moves 12px in and its arrow appears. The legal line and the social links close it as one quiet row."
   },
   {
+   "id": "footer-one-row",
+   "part": "footer",
+   "file": "assets/parts/footer-one-row.html",
+   "kinds": [
+    "software",
+    "product",
+    "gaming",
+    "service"
+   ],
+   "needs": {
+    "links": "3 to 5, one word each",
+    "legal": "the legal line",
+    "name": "the name as text or a small mark"
+   },
+   "motion": [
+    "hover:underline"
+   ],
+   "summary": "The whole footer is one row 72px tall on the page's own ground, with nothing above it: the name at the left edge, the few links in the middle of the page, the legal line at the right edge, all in small text on one baseline. No band, no columns, no second row. On a phone it becomes three short centred lines."
+  },
+  {
    "id": "footer-outline-name",
    "part": "footer",
    "file": "assets/parts/footer-outline-name.html",
