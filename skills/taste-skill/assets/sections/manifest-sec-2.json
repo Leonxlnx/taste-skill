@@ -417,5 +417,31 @@
    "hover:press"
   ],
   "summary": "Contact for a page with no room for a form: a short band with the heading on the left and one line, the button and the reply time on the right; the button opens the form in a drawer from the right over the dimmed page (a modal dialog: focus inside, Escape and the dim close it, focus returns), the send button pinned to its foot; a sheet from the bottom on a phone; without script the form shows under the band."
+ },
+ {
+  "id": "sec-contact-two-step-form-beside-photo",
+  "file": "assets/sections/sec-contact-two-step-form-beside-photo.html",
+  "kinds": [
+   "place",
+   "service"
+  ],
+  "form": "contact",
+  "needs": {
+   "photos": 1,
+   "headline": true,
+   "form": "step 1: which branch (2 to 4, each with one fact) and a time; step 2: name, email, a yes or no",
+   "price": "one line",
+   "demoPhotos": [
+    "assets/photos/img/m167711167a-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:clip",
+   "click:steps",
+   "hover:press"
+  ],
+  "summary": "A first visit asked for in two short steps beside the place: a light panel on the left with the form (step 1: the branch as rows to pick and the time; step 2: name, email, climbed before), a step line over each, Continue and Back; on the right the photograph of the room with the heading on it over a soft fade. Without script both steps show as one form. For a gym, a club, a school with several branches."
  }
 ]
