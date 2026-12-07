@@ -13,8 +13,9 @@
    wrap on the surface fill, 600px tall. Its left half holds the h2, one line and the two store buttons (plain
    buttons, no badges). Its right half holds two phone screens with a thin 1px frame and no bezel: the first stands
    higher and behind, the second lower and in front, both cut by the panel's foot. The screens are real UI with few
-   words: a short list with prices, and the order's confirmation with one accent. The panel rises, then the phones
-   one after the other. On a phone the words come first and one screen alone follows, cut by the panel's foot. */
+   words: a short list with prices, and the order's confirmation with one accent. The panel stands; the heading
+   arrives the page's way, the line and the buttons rise, then the phones one after the other (one level of reveal;
+   the lone phone under 1100 is centred by its margins, never a translate the rise would overwrite). On a phone the words come first and one screen alone follows, cut by the panel's foot. */
 [data-pattern="sec-product-view-two-phones-tinted-panel"] {
   & .panel { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); height: 600px; padding-inline: var(--s-9); border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
   & .text { grid-column: 1 / span 5; align-self: center; }
@@ -42,7 +43,7 @@
 @media (max-width: 1099px) {
   [data-pattern="sec-product-view-two-phones-tinted-panel"] .panel { padding-inline: var(--s-7); }
   [data-pattern="sec-product-view-two-phones-tinted-panel"] .phone:nth-child(1) { display: none; }
-  [data-pattern="sec-product-view-two-phones-tinted-panel"] .phone:nth-child(2) { top: 72px; right: auto; left: 50%; translate: -50% 0; }
+  [data-pattern="sec-product-view-two-phones-tinted-panel"] .phone:nth-child(2) { top: 72px; left: 0; right: 0; margin-inline: auto; }
 }
 @media (max-width: 767px) {
   [data-pattern="sec-product-view-two-phones-tinted-panel"] {
@@ -58,13 +59,13 @@
 <main>
 <section data-pattern="sec-product-view-two-phones-tinted-panel" class="brand-product ground-base">
 <div class="wrap">
-    <div class="panel" data-reveal="up">
+    <div class="panel">
       <div class="text">
-        <h2>Your loaf, set aside by seven</h2>
-        <p>Order tonight in the Kvart app and collect on your way to work.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="#ios">Get it for iPhone</a><a class="btn btn--secondary" href="#android">For Android</a></div>
+        <h2 data-reveal="heading">Your loaf, set aside by seven</h2>
+        <p data-reveal="up">Order tonight in the Kvart app and collect on your way to work.</p>
+        <div class="btn-row" data-reveal="up"><a class="btn btn--primary" href="#ios">Get it for iPhone</a><a class="btn btn--secondary" href="#android">For Android</a></div>
       </div>
-      <div class="phones">
+      <div class="phones" data-reveal="stagger">
         <div class="phone" role="img" aria-label="The Kvart app: tomorrow's bread, four loaves with prices, the rye chosen">
           <p class="ptitle">Tomorrow</p><p class="psub">Baked from 04:00</p>
           <div class="loaves">

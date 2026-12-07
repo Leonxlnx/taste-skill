@@ -18,14 +18,13 @@
    4:3 picture between the tags and the facts. */
 [data-pattern="sec-visit-map-drawn-streets-beside-facts"] {
   & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-6) var(--gutter); align-items: center; }
-  & .map { grid-column: 1 / span 7; grid-row: 1 / span 2; position: relative; margin: 0; aspect-ratio: 9 / 7; overflow: hidden; border-radius: var(--r-lg); background: color-mix(in oklab, var(--ink) 5%, var(--bg)); color: color-mix(in oklab, var(--ink) 46%, var(--bg)); }
+  & .map { grid-column: 1 / span 7; grid-row: 1 / span 2; position: relative; container-type: size; margin: 0; aspect-ratio: 9 / 7; overflow: hidden; border-radius: var(--r-lg); background: color-mix(in oklab, var(--ink) 5%, var(--bg)); color: color-mix(in oklab, var(--ink) 46%, var(--bg)); }
   & .map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
   & .map path { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1.2s var(--m-ease); }
   & .map .wide { stroke-width: 5; }
   & .map .water { stroke-width: 34; opacity: .32; stroke-linecap: butt; }
-  /* the pin is a layer the map's size, moved by translate (its own size is the map's, so --x and --y are the map's
-     percentages): it travels without a layout property animating; the map clips the layer's far side */
-  & .pin { position: absolute; inset: 0; margin: -9px 0 0 -9px; display: flex; align-items: flex-start; gap: var(--s-2); translate: var(--x, 38%) var(--y, 44%); color: var(--ink); font-weight: 500; white-space: nowrap; pointer-events: none;
+  /* the pin stands at the map's top left and is carried to its place by translate (cqw and cqh of the map), never left/top */
+  & .pin { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: var(--s-2); translate: calc(var(--x, 38cqw) - 9px) calc(var(--y, 44cqh) - 50%); color: var(--ink); font-weight: 500; white-space: nowrap;
     transition: translate var(--m-in, 600ms) var(--m-ease); }
   & .pin::before { content: ""; width: 18px; height: 18px; border-radius: 999px; background: var(--accent); box-shadow: 0 0 0 5px color-mix(in oklab, var(--ink) 5%, var(--bg)); }
   & .pin span { padding: 4px 10px; border-radius: var(--r-sm); background: var(--ink); color: var(--bg); font-size: var(--t-small); }
@@ -47,8 +46,8 @@
   & .place dd { margin: 0; }
 }
 [data-pattern="sec-visit-map-drawn-streets-beside-facts"]:has(input[value="old-town"]:checked) { & .place.p1 { display: grid; } }
-[data-pattern="sec-visit-map-drawn-streets-beside-facts"]:has(input[value="riverside"]:checked) { --x: 66%; --y: 71%; & .place.p2 { display: grid; } & .pin span { display: none; } & .pin span:nth-of-type(2) { display: block; } }
-[data-pattern="sec-visit-map-drawn-streets-beside-facts"]:has(input[value="station"]:checked) { --x: 74%; --y: 22%; & .place.p3 { display: grid; } & .pin span { display: none; } & .pin span:nth-of-type(3) { display: block; } }
+[data-pattern="sec-visit-map-drawn-streets-beside-facts"]:has(input[value="riverside"]:checked) { --x: 66cqw; --y: 71cqh; & .place.p2 { display: grid; } & .pin span { display: none; } & .pin span:nth-of-type(2) { display: block; } }
+[data-pattern="sec-visit-map-drawn-streets-beside-facts"]:has(input[value="station"]:checked) { --x: 74cqw; --y: 22cqh; & .place.p3 { display: grid; } & .pin span { display: none; } & .pin span:nth-of-type(3) { display: block; } }
 html.m-live [data-pattern="sec-visit-map-drawn-streets-beside-facts"] .map.m-rv:not(.is-in) path { stroke-dashoffset: 1; }
 @media (prefers-reduced-motion: reduce) { [data-pattern="sec-visit-map-drawn-streets-beside-facts"] { & .map path, & .pin { transition: none; } } }
 @media (max-width: 1199px) {

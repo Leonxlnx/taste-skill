@@ -24,11 +24,10 @@
   & .ni__nav { grid-column: 7 / -1; }
   /* each link in its own div: one link a row is the layout, not a row that wrapped */
   & .ni__list { counter-reset: ni; display: grid; }
-  & .ni__list a { counter-increment: ni; display: grid; grid-template-columns: 56px 1fr auto; align-items: baseline; min-height: 76px; padding-block: var(--s-2); font: var(--display-weight) clamp(40px, 3.6vw, 52px)/1.1 var(--font-display); letter-spacing: var(--display-tracking); }
-  & .ni__list a > span { transition: transform var(--m-state) var(--m-ease); }
+  & .ni__list a { counter-increment: ni; display: grid; grid-template-columns: 56px 1fr auto; align-items: baseline; min-height: 76px; padding-block: var(--s-2); font: var(--display-weight) clamp(40px, 3.6vw, 52px)/1.1 var(--font-display); letter-spacing: var(--display-tracking); transition: translate var(--m-state) var(--m-ease); }
   & .ni__list a::before { content: counter(ni); font: 500 var(--t-small)/1 var(--font-text); letter-spacing: 0; color: var(--muted); font-variant-numeric: tabular-nums; }
   & .ni__list .arw { width: 28px; height: 28px; align-self: center; opacity: 0; transform: translateX(-8px); transition: opacity var(--m-state) var(--m-ease), transform var(--m-state) var(--m-ease); }
-  & .ni__list a:is(:hover, :focus-visible) > span { transform: translateX(12px); }
+  & .ni__list a:is(:hover, :focus-visible) { translate: 12px 0; }
   & .ni__list a:is(:hover, :focus-visible) .arw { opacity: 1; transform: none; }
   & .ni__legal { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-6); margin-top: 96px; font-size: var(--t-small); color: var(--muted); }
   & .ni__legal p { margin-right: auto; }
@@ -52,7 +51,7 @@
     & .ni__legal p { flex-basis: 100%; margin-bottom: var(--s-2); }
   }
 }
-@media (prefers-reduced-motion: reduce) { [data-part="footer-numbered-index"] .ni__list a > span, [data-part="footer-numbered-index"] .ni__list .arw { transition: none; } }
+@media (prefers-reduced-motion: reduce) { [data-part="footer-numbered-index"] .ni__list a, [data-part="footer-numbered-index"] .ni__list .arw { transition: none; } }
 </style>
 <style data-demo>
 /* the stand-in page around the part: not part of it */

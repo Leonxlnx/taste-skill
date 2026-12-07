@@ -9,20 +9,21 @@
 <link rel="stylesheet" href="../motion/motion.css">
 <link rel="stylesheet" href="../sections/sections.css">
 <style data-part>
-/* footer-capsule: a band 96px above and below one box. The box runs the wrap from line to line (the page's edges),
-   1px outline in the strong line, radius 40px, two rows parted by 24px of air (no rule between them). Its one action
-   is the page's own secondary button (.btn .btn--secondary), in the look data-buttons gives every button. */
+/* footer-capsule: a band 96px above and below one box. The box runs the .wrap's width (its edges on the page's lines), 1px outline in the strong line,
+   radius 40px, two rows parted by 24px of air (no rule between them). */
 [data-part="footer-capsule"] {
   padding-block: 96px; background: var(--bg); color: var(--ink);
   & .cp { padding: 28px 40px 20px; border: 1px solid var(--line-strong); border-radius: 40px; display: grid; gap: var(--s-4); }
   & .cp__top { display: flex; align-items: center; gap: var(--s-6); }
   & .cp__name { display: inline-flex; align-items: center; min-height: 44px; font: var(--display-weight) 26px/1 var(--font-display); font-stretch: 72%; text-transform: uppercase; letter-spacing: .01em; margin-right: auto; }
   & .cp__social { display: flex; gap: var(--s-5); font-size: 15px; font-weight: 500; }
-  & .cp a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; }
-  & .cp a:not(.btn, .cp__name):is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .25em; }
-  & .cp__act { gap: var(--s-3); }
-  & .cp__act .arw { width: 16px; height: 16px; transition: transform var(--m-state) var(--m-ease); }
-  & .cp__act:is(:hover, :focus-visible) .arw { transform: translateX(3px); }
+  & .cp a:not(.cp__pill) { display: inline-flex; align-items: center; min-height: 44px; }
+  & .cp a:not(.cp__pill, .cp__name):is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .25em; }
+  /* the action is a text link with its arrow, not a third button look beside the page's two (r13 Querfeld) */
+  & .cp__pill { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; font-size: 15px; font-weight: 500; white-space: nowrap; text-decoration: underline; text-underline-offset: .25em; text-decoration-color: var(--line-strong); transition: text-decoration-color var(--m-state) var(--m-ease); }
+  & .cp__pill .arw { width: 16px; height: 16px; transition: transform var(--m-state) var(--m-ease); }
+  & .cp__pill:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+  & .cp__pill:is(:hover, :focus-visible) .arw { transform: translateX(3px); }
   & .cp__low { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s-6); font-size: var(--t-small); color: var(--muted); }
   & .cp__low p { margin-left: auto; }
 }
@@ -33,12 +34,12 @@
     & .cp__top { flex-wrap: wrap; gap: var(--s-2) var(--s-5); }
     & .cp__name { flex-basis: 100%; }
     & .cp__social { flex-basis: 100%; }
-    & .cp__act { margin-top: var(--s-3); width: 100%; justify-content: space-between; }
+    & .cp__pill { margin-top: var(--s-3); }
     & .cp__low { gap: 0 var(--s-5); }
     & .cp__low p { flex-basis: 100%; margin: var(--s-2) 0 0; }
   }
 }
-@media (prefers-reduced-motion: reduce) { [data-part="footer-capsule"] .cp__act .arw { transition: none; } }
+@media (prefers-reduced-motion: reduce) { [data-part="footer-capsule"] .cp__pill, [data-part="footer-capsule"] .cp__pill .arw { transition: none; } }
 </style>
 <style data-demo>
 /* the stand-in page around the part: not part of it */
@@ -58,7 +59,7 @@
       <div class="cp__top">
         <a class="cp__name" href="#top">Low Orbit</a>
         <div class="cp__social"><span><a href="#discord">Discord</a></span><span><a href="#youtube">YouTube</a></span><span><a href="#twitch">Twitch</a></span></div>
-        <a class="cp__act btn btn--secondary" href="#notes">Patch notes<svg class="arw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+        <a class="cp__pill" href="#notes">Patch notes<svg class="arw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
       </div>
       <div class="cp__low">
         <a href="#support">Support</a>

@@ -112,14 +112,15 @@ for (const root of document.querySelectorAll('[data-part="close-panel-with-insta
   const status = root.querySelector('[data-copy-status]');
   for (const b of root.querySelectorAll('button[data-copy]')) {
     const label = b.querySelector('span'), word = label.textContent;
+    // "Copied" stays until the pointer or the focus leaves the button: no timer changes the words
+    const reset = () => { if (!('done' in b.dataset)) return; delete b.dataset.done; label.textContent = word; };
     b.hidden = false;
     b.addEventListener('click', async () => {
       try { await navigator.clipboard.writeText(b.dataset.copy); } catch { status.textContent = 'Select the command and copy it.'; return; }
       b.dataset.done = ''; label.textContent = 'Copied'; status.textContent = 'Copied: ' + b.dataset.copy;
-      // "Copied" stays until the pointer or the focus leaves the button: the visitor's own move turns it back, never a timer
-      const back = () => { delete b.dataset.done; label.textContent = word; status.textContent = ''; };
-      b.addEventListener('pointerleave', back, { once: true }); b.addEventListener('blur', back, { once: true });
     });
+    b.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') reset(); });
+    b.addEventListener('blur', reset);
   }
 }
 </script>

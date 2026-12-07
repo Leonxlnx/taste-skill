@@ -13,8 +13,10 @@
    bar (its name at the left, the starting fee at the right) and a panel under it: two lines on what it is, three
    things it includes, a link. With the script, only the service whose share of the stack holds the middle of the
    screen is open, as a dark card; the others are quiet grey bars. One is always open and every panel has the same
-   height, so the stack never changes its height and nothing below it moves. Without the script, and under reduced
-   motion, every panel is open: the finished section. */
+   height, so the stack never changes its height and nothing below it moves. The layout switches at once and the
+   script carries the eye (never an animated height or grid track): the bars that changed place slide to it by
+   translate, the opened card is drawn down from under its bar by a clip-path, its words fade up. Without the
+   script, and under reduced motion, every panel is open: the finished section. */
 [data-pattern="sec-menu-offer-rows-open-as-they-pass"] {
   & .head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-5) var(--gutter); align-items: end; margin-bottom: var(--head-gap); }
   & .head h2 { grid-column: 1 / span 7; }
@@ -24,7 +26,6 @@
   & .bar { display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); min-height: 80px; padding: 0 32px; }
   & .bar h3 { font: var(--display-weight) 28px/1.15 var(--font-display); letter-spacing: var(--display-tracking); }
   & .bar span { font-variant-numeric: tabular-nums; white-space: nowrap; }
-  & .more { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 420ms var(--m-out-ease, cubic-bezier(.2, .7, .2, 1)); }
   & .more > div { overflow: hidden; min-height: 0; }
   & .in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; box-sizing: border-box; height: 208px; padding: 24px 32px 40px; }
   & .txt { grid-column: 1 / span 5; display: grid; gap: var(--s-5); justify-items: start; }
@@ -34,8 +35,7 @@
   & .inc li { display: grid; grid-template-columns: 20px 1fr; gap: var(--s-3); align-items: baseline; }
   & .inc li::before { content: ""; width: 6px; height: 6px; border-radius: 999px; background: currentColor; translate: 0 -3px; }
   & .stack[data-live] .svc:not(.is-open) { background: color-mix(in oklab, var(--ink) 8%, var(--bg)); color: var(--ink); }
-  & .stack[data-live] .svc:not(.is-open) .more { grid-template-rows: 0fr; }
-  & .stack[data-live] .svc:not(.is-open) .more > div { visibility: hidden; transition: visibility 0s 420ms; }
+  & .stack[data-live] .svc:not(.is-open) .more { display: none; }
 }
 @media (max-width: 1023px) {
   [data-pattern="sec-menu-offer-rows-open-as-they-pass"] {
@@ -84,16 +84,29 @@
 </main>
 <script type="module" src="../motion/motion.js"></script>
 <script type="module">
-// the service whose share of the stack holds the middle of the screen is open; the stack keeps one height
+// the service whose share of the stack holds the middle of the screen is open; the stack keeps one height.
+// The rows switch at once; what moved is played back from where it stood (translate), the opened card is drawn down
+// from under its bar (clip-path) and its words fade up, so no height or grid track ever animates
 for (const stack of document.querySelectorAll('[data-pattern="sec-menu-offer-rows-open-as-they-pass"] .stack')) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) continue;
-  const rows = [...stack.children]; let at = 0, queued = false;
+  const rows = [...stack.children]; let at = 0, queued = false, playing = [];
+  const ease = getComputedStyle(stack).getPropertyValue('--m-out-ease').trim() || 'cubic-bezier(.2, .7, .2, 1)';
   stack.dataset.live = '';
+  const open = (i) => {
+    const before = rows.map((row) => row.getBoundingClientRect().top);
+    playing.forEach((a) => a.cancel()); playing = [];
+    rows[at].classList.remove('is-open'); rows[i].classList.add('is-open'); at = i;
+    const o = { duration: 420, easing: ease };
+    rows.forEach((row, k) => { const dy = before[k] - row.getBoundingClientRect().top; if (Math.abs(dy) > .5) playing.push(row.animate([{ translate: `0 ${dy}px` }, { translate: '0 0' }], o)); });
+    const row = rows[i], h = row.querySelector('.more').offsetHeight, round = getComputedStyle(row).borderTopLeftRadius;
+    playing.push(row.animate([{ clipPath: `inset(0 0 ${h}px 0 round ${round})` }, { clipPath: `inset(0 0 0 0 round ${round})` }], o));
+    playing.push(row.querySelector('.in').animate([{ opacity: 0, translate: '0 12px' }, { opacity: 1, translate: '0 0' }], { duration: 420, delay: 120, easing: ease, fill: 'backwards' }));
+  };
   const read = () => {
     queued = false;
     const r = stack.getBoundingClientRect();
     const i = Math.max(0, Math.min(rows.length - 1, Math.floor((innerHeight / 2 - r.top) / r.height * rows.length)));
-    if (i !== at) { rows[at].classList.remove('is-open'); rows[i].classList.add('is-open'); at = i; }
+    if (i !== at) open(i);
   };
   addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(read); } }, { passive: true });
   addEventListener('resize', read); read();

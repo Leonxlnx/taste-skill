@@ -11,19 +11,13 @@
 <style data-part>
 /* nav-edge-tab: the bar (name left, links right, no button) is clear over the first photograph: white words on a
    soft shade. data-scrolled (the hero has passed) gives it the page ground; data-hidden slides it away while the page
-   moves down (its words slide up and fade, its ground goes; the header itself never moves, so the tab it holds stays
-   fixed). The action is a tab, 44px wide, upright, fixed to the right edge at mid height, inside the header.nav (a
-   page's fixed parts live in the header, main, footer or action bar). */
+   moves down. The action is a tab, 44px wide, upright, fixed to the right edge at mid height. */
 [data-part="nav-edge-tab"] {
-  position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--nav); background: transparent; color: var(--p-inv-ink); transition: background-color var(--m-state) var(--m-ease), color var(--m-state) var(--m-ease);
+  position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--nav); color: var(--p-inv-ink); transition: transform var(--m-sheet) var(--m-ease), background-color var(--m-state) var(--m-ease), color var(--m-state) var(--m-ease);
   &::before { content: ""; position: absolute; inset: 0 0 -64px 0; z-index: -1; background: linear-gradient(to bottom, color-mix(in oklab, var(--p-inv-bg) 55%, transparent), transparent); pointer-events: none; transition: opacity var(--m-state) var(--m-ease); }
   &[data-scrolled], &[data-menu-open] { background: var(--bg); color: var(--ink); }
   &[data-scrolled]::before, &[data-menu-open]::before { opacity: 0; }
-  &[data-hidden] { background: transparent; pointer-events: none; }
-  &[data-hidden]::before { opacity: 0; }
-  &[data-hidden] .et { transform: translateY(-100%); opacity: 0; }
-  &[data-hidden] [data-part="nav-edge-tab-tab"] { pointer-events: auto; }
-  & .et { transition: transform var(--m-sheet) var(--m-ease), opacity var(--m-state) var(--m-ease); }
+  &[data-hidden] { transform: translateY(-100%); }
   & .et { position: relative; height: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--s-6); }
   & .et__name { display: inline-flex; align-items: center; min-height: 44px; font: var(--display-weight) 26px/1 var(--font-display); letter-spacing: var(--display-tracking); }
   & .et__links { display: flex; gap: var(--s-6); }
@@ -35,8 +29,10 @@
 /* the tab: outside the bar, so it stays when the bar leaves */
 [data-part="nav-edge-tab-tab"] {
   position: fixed; right: 0; top: 50%; z-index: 49; translate: 0 -50%; display: grid; place-items: center; width: 44px; padding: var(--s-5) 0; writing-mode: vertical-rl;
-  background: var(--action); color: var(--action-ink); border-radius: var(--r-btn) 0 0 var(--r-btn); font: 500 15px/1 var(--font-text); white-space: nowrap; transition: background-color var(--m-state) var(--m-ease);
-  &:hover { background: color-mix(in oklab, var(--action) 86%, var(--bg)); }
+  isolation: isolate; color: var(--action-ink); font: 500 15px/1 var(--font-text); white-space: nowrap;
+  /* the tab's ground grows 6px to the left on hover: a scale from the right edge, never a width (the text stays put) */
+  &::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--action); border-radius: var(--r-btn) 0 0 var(--r-btn); transform-origin: right; transition: scale var(--m-state) var(--m-ease); }
+  &:hover::before { scale: 1.14 1; }
 }
 @media (max-width: 1023px) {
   [data-part="nav-edge-tab"] {
@@ -54,7 +50,7 @@
 }
 @media (max-width: 639px) {
   body:has([data-part="nav-edge-tab-tab"]) { padding-bottom: 68px; }
-  [data-part="nav-edge-tab-tab"] { inset: auto var(--s-2) var(--s-2) var(--s-2); translate: none; width: auto; height: 52px; padding: 0; writing-mode: horizontal-tb; border-radius: var(--r-btn); font-size: 16px; z-index: 51; }
+  [data-part="nav-edge-tab-tab"] { inset: auto var(--s-2) var(--s-2) var(--s-2); translate: none; width: auto; height: 52px; padding: 0; writing-mode: horizontal-tb; border-radius: var(--r-btn); font-size: 16px; z-index: 51; &:hover { width: auto; } }
 }
 @media (scripting: none) and (max-width: 1023px) { [data-part="nav-edge-tab"] .menu-btn { display: none; } }
 </style>
@@ -75,10 +71,10 @@
 </style>
 </head>
 <body class="brand-place ground-base">
-<header class="nav" data-part="nav-edge-tab" data-solid-after="#hero" data-hide-on-scroll data-menu-until="1024">
+<header data-part="nav-edge-tab" data-solid-after="#hero" data-hide-on-scroll data-menu-until="1024">
   <div class="wrap et">
     <a class="skip-link" href="#top">Skip to content</a>
-    <a class="et__name nav__logo" href="#top">Vika Sauna</a>
+    <a class="et__name" href="#top">Vika Sauna</a>
     <nav class="et__links" id="et-links" aria-label="Main" data-menu-panel>
       <a href="#saunas">Saunas</a>
       <a href="#lake">The lake</a>
@@ -87,8 +83,8 @@
     </nav>
     <button class="menu-btn" type="button" data-menu-button aria-expanded="false" aria-controls="et-links" aria-label="Menu" data-close-label="Close menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5.5h14"/><path d="M2 12.5h14"/></svg></button>
   </div>
-  <a data-part="nav-edge-tab-tab" href="#book">Book a session</a>
 </header>
+<a data-part="nav-edge-tab-tab" href="#book">Book a session</a>
 <main id="top">
   <section class="demo-hero demo-hero--photo ground-inverse" id="hero"><img src="../photos/img/m62126290-2400.webp" alt="Timber-lined room with low sofas facing a wall of windows on a lake" fetchpriority="high"><div class="wrap"><h1>Three wood-fired saunas on the lake</h1><p>Open all year, with a jetty straight into the water.</p></div></section>
   <section class="demo-next" id="saunas"><div class="wrap"><h2>Heated from six every morning</h2><p>Two saunas for twelve and a small one for four, booked by the hour.</p></div></section>

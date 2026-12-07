@@ -20,7 +20,7 @@ Reading the numbers:
 | Requests | above 60 | above 110 |
 | Font families / files / bytes | above 2 / 4 / 160 KiB | above 3 / 6 / 320 KiB |
 | `<img>` without width and height (or CSS aspect-ratio) | 1 to 3 | 4 or more |
-| `<img>` below the fold and not lazy | 1 to 3 | 4 or more |
+| `<img>` below the fold and not lazy (a kit scene's stage pictures and a second copy of one file are not counted) | 1 to 3 | 4 or more |
 | Oversized images, `<img>`, CSS background and SVG (natural over 2.2x the shown width) | 1 to 3 | 4 or more |
 | Photos as CSS or SVG background below the fold (cannot be lazy) | 1 to 3 | 4 or more |
 | WebGL contexts live (load, bottom, peak) | | above 4 (hard cap) |

@@ -26,8 +26,8 @@ export function partsDeck(skill = SKILL_DIR) {
     if (!e || typeof e.id !== 'string' || seen.has(e.id)) return;
     const kinds = (Array.isArray(e.kinds) ? e.kinds : []).map(kindOf).filter(k => KINDS.has(k));
     if (!PARTS.includes(e.part) || typeof e.file !== 'string' || !kinds.length) { skipped.push(e.id + ' (' + from + ')'); return; }
-    // held: kept in its file with the reason (the field "held"), never dealt, as a held hero (layout/deal.mjs)
-    if (e.held) { seen.add(e.id); return; }
+    // a part its entry marks held, with the reason, stays out of the deal until it passes the gate as dealt (as a hero)
+    if (typeof e.held === 'string' && e.held) { seen.add(e.id); (skipped.held ||= []).push(e.id); return; }
     seen.add(e.id);
     out.push({ ...e, kinds: [...new Set(kinds)], needs: e.needs && typeof e.needs === 'object' ? e.needs : {}, weight: Number.isFinite(e.weight) && e.weight > 0 ? e.weight : 1,
       match: typeof e.match === 'string' && e.match.trim() ? e.match : '[data-part="' + e.id + '"]', starter: e.file === 'assets/starter.html' });
@@ -61,12 +61,13 @@ export function partFits(e, page) {
 }
 // one entry of the list, weighted, away from the recent ids (the last half of the list's length, three at most) while
 // another is left; rand: a seeded generator
-export function dealPart(list, { rand = Math.random, recent = [] } = {}) {
+// shared: the parts other builds on this machine were dealt lately (recent.mjs): they wait behind fresh ones too
+export function dealPart(list, { rand = Math.random, recent = [], shared = [] } = {}) {
   if (!list.length) return null;
   const n = Math.min(3, Math.max(1, Math.floor(list.length / 2)));
   const last = recent.slice(-n);
-  const fresh = list.filter(e => !last.includes(e.id));
-  const pool = fresh.length ? fresh : list;
+  const own = list.filter(e => !last.includes(e.id)), fresh = own.filter(e => !shared.includes(e.id));
+  const pool = fresh.length ? fresh : own.length ? own : list;
   let t = rand() * pool.reduce((s, e) => s + e.weight, 0);
   for (const e of pool) if ((t -= e.weight) < 0) return e;
   return pool[pool.length - 1];

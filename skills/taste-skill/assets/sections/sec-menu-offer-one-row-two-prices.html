@@ -11,8 +11,9 @@
 <style data-section>
 /* sec-menu-offer-one-row-two-prices: a price list of two prices needs no table. One row between two rules, the only lines in
    the section: the heading and the button at the left on columns 1 to 5, the two prices at display size on columns 7 to 9
-   and 10 to 12, each with its unit and one line under it. The rules draw in from the left as the row arrives. At 390
-   the heading stands above and the prices keep one row. */
+   and 10 to 12, each with its unit and one line under it. The heading arrives the page's way, the line, the button
+   and the prices rise in turn (the row itself stands: one level of reveal), and the rules draw in from the left as
+   they arrive. At 390 the heading stands above and the prices keep one row. */
 [data-pattern="sec-menu-offer-one-row-two-prices"] {
   & .row { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-7, 40px) var(--gutter); align-items: stretch; padding-block: 72px; }
   & .row::before, & .row::after { content: ""; position: absolute; left: 0; right: 0; height: 1px; background: var(--line-strong); transform-origin: left; transition: scale 900ms var(--m-out-ease, ease-out); }
@@ -25,8 +26,8 @@
   & .amount .unit { font-weight: 500; margin-top: var(--s-2); }
   & .amount .inc { color: var(--muted); max-width: 24ch; }
 }
-html.m-live [data-pattern="sec-menu-offer-one-row-two-prices"] .row.m-rv:not(.is-in)::before,
-html.m-live [data-pattern="sec-menu-offer-one-row-two-prices"] .row.m-rv:not(.is-in)::after { scale: 0 1; }
+html.m-live [data-pattern="sec-menu-offer-one-row-two-prices"] .row:has(.m-rv:not(.is-in))::before,
+html.m-live [data-pattern="sec-menu-offer-one-row-two-prices"] .row:has(.m-rv:not(.is-in))::after { scale: 0 1; }
 @media (max-width: 1023px) {
   [data-pattern="sec-menu-offer-one-row-two-prices"] {
     & .what { grid-column: 1 / -1; }
@@ -45,14 +46,14 @@ html.m-live [data-pattern="sec-menu-offer-one-row-two-prices"] .row.m-rv:not(.is
 <main>
 <section data-pattern="sec-menu-offer-one-row-two-prices" class="brand-studio ground-base">
   <div class="wrap">
-    <div class="row" data-reveal="up">
+    <div class="row">
       <div class="what">
-        <h2>Two prices, nothing else</h2>
-        <p>Reformer classes of 55 minutes, six people at most. Mats, socks and tea are here.</p>
-        <a class="btn btn--primary" href="#classes">Book a class</a>
+        <h2 data-reveal="heading">Two prices, nothing else</h2>
+        <p data-reveal="up">Reformer classes of 55 minutes, six people at most. Mats, socks and tea are here.</p>
+        <a class="btn btn--primary" href="#classes" data-reveal="up">Book a class</a>
       </div>
-      <p class="amount"><b>€28</b><span class="unit">Single class</span><span class="inc">Book up to an hour before it starts.</span></p>
-      <p class="amount"><b>€19</b><span class="unit">Per class, card of ten</span><span class="inc">Valid for six months, shared if you like.</span></p>
+      <p class="amount" data-reveal="up"><b>€28</b><span class="unit">Single class</span><span class="inc">Book up to an hour before it starts.</span></p>
+      <p class="amount" data-reveal="up"><b>€19</b><span class="unit">Per class, card of ten</span><span class="inc">Valid for six months, shared if you like.</span></p>
     </div>
   </div>
 </section>

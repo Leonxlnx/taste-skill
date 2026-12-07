@@ -96,17 +96,18 @@
   </div>
 </section>
 <script type="module">
-// the copy buttons show only where copying works; the button says so for two seconds
+// the copy buttons show only where copying works; "Copied" stays until the pointer or the focus leaves the button:
+// no timer changes the words
 const sec = document.querySelector('[data-pattern="sec-integrations-three-install-cards"]');
 if (sec && navigator.clipboard) for (const b of sec.querySelectorAll('.cmd button')) {
+  const reset = () => { if (!('done' in b.dataset)) return; delete b.dataset.done; b.textContent = 'Copy'; };
   b.hidden = false;
   b.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(b.previousElementSibling.textContent); } catch { return; }
-    b.textContent = 'Copied'; sec.querySelector('[role="status"]').textContent = 'Copied';
-    // "Copied" stays until the pointer or the focus leaves the button: the visitor's own move turns it back, never a timer
-    const back = () => { b.textContent = 'Copy'; sec.querySelector('[role="status"]').textContent = ''; };
-    b.addEventListener('pointerleave', back, { once: true }); b.addEventListener('blur', back, { once: true });
+    b.dataset.done = ''; b.textContent = 'Copied'; sec.querySelector('[role="status"]').textContent = 'Copied: ' + b.previousElementSibling.textContent;
   });
+  b.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') reset(); });
+  b.addEventListener('blur', reset);
 }
 </script>
 </main>
