@@ -21,7 +21,7 @@
   & .tile-dark { grid-column: 1 / span 5; display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-8); min-height: 360px; padding: var(--s-7); border-radius: var(--r-lg); background: var(--ink); color: var(--bg); }
   & .tile-dark p.count { margin: 0; color: inherit; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: calc(var(--t-h2) * .9); line-height: 1; font-variant-numeric: tabular-nums; }
   & .tile-dark p:not(.count) { margin-top: var(--s-4); font-size: var(--t-lead); line-height: 1.45; color: color-mix(in oklab, var(--bg) 76%, var(--ink)); max-width: 26ch; }
-  & .tile-dark .link { color: inherit; align-self: flex-start; }
+  & .tile-dark .m-line { color: inherit; align-self: flex-start; }
   & .panel { grid-column: 6 / -1; display: grid; align-content: center; padding: var(--s-5); border-radius: var(--r-lg); background: var(--surface); }
   & .names { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; margin: 0; padding: 0; }
   & .names li { display: grid; place-items: center; min-height: 148px; font-size: 28px; line-height: 1; white-space: nowrap; color: color-mix(in oklab, var(--ink) 76%, var(--surface)); transition: color var(--m-out) var(--m-ease); }
@@ -48,7 +48,7 @@
     <div class="pair" data-reveal="stagger">
       <div class="tile-dark">
         <div><p class="count" data-reveal="count">1,400</p><p>finance teams close their books on Ledgerline, from one-person shops to groups of nine companies.</p></div>
-        <a class="link m-line" href="#customers">Read their stories</a>
+        <a class="m-line" href="#customers">Read their stories</a>
       </div>
       <div class="panel"><ul class="names" aria-label="Customers">
         <li class="w1">Morrow &amp; Co</li><li class="w2">Nordvik</li><li class="w3">Lumen Dairy</li>

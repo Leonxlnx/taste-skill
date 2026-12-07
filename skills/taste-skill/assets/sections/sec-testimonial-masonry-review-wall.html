@@ -30,7 +30,7 @@
   [data-pattern="sec-testimonial-masonry-review-wall"] {
     & .wall { grid-template-columns: minmax(0, 1fr); gap: var(--s-3); } & .col { gap: var(--s-3); } & .col figure { padding: var(--s-5); }
     & .col:nth-child(2) figure:nth-child(n+3) { display: none; }
-    & .section-head--split .link { display: none; } & .more { display: inline-block; margin-top: var(--s-6); }
+    & .section-head--split .m-line { display: none; } & .more { display: inline-block; justify-self: start; align-self: start; margin-top: var(--s-6); }
   }
 }
 </style>
@@ -41,7 +41,7 @@
   <div class="wrap">
     <div class="section-head section-head--split">
       <h2 data-reveal="lines">Why finance teams stay</h2>
-      <a class="link m-line" href="#reviews" data-reveal="up">Read all 212 reviews</a>
+      <a class="m-line" href="#reviews" data-reveal="up">Read all 212 reviews</a>
     </div>
     <div class="wall" data-reveal="stagger">
       <div class="col masonry-col">
@@ -60,7 +60,7 @@
         <figure data-hover="lift"><blockquote>It replaced a checklist, a shared drive and a standing meeting.</blockquote><figcaption><i role="img" aria-hidden="true">EW</i><b>Ella Whitford</b><span>CFO, Morrow &amp; Co</span></figcaption></figure>
       </div>
     </div>
-    <a class="link more" href="#reviews">Read all 212 reviews</a>
+    <a class="m-line more" href="#reviews">Read all 212 reviews</a>
   </div>
 </section>
 </main>
