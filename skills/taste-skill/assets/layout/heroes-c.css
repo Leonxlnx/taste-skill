@@ -104,49 +104,59 @@ main > .hero--giant-left-type { min-height: var(--vh100, 100svh); }
 
 /* ---------------------------------------------------------------- wordmark-poster
    The first screen is a poster: the name in huge lettering across one flat colour (ground-brand on the section
-   and on the header), a second line split left and right that says what it is and where, a small note with one
-   link at the lower left and one small picture card in the lower right corner. The name is the h1, marked
-   data-lettering; --hc-n is its character count, --hc-np the characters of its longest word (a phone stacks
-   the words). A face drawn for capitals sets the name in them.
+   and on the header), a second line split left and right that says what it is and where, a small note with the
+   page's primary button at the lower left and one small picture card in the lower right corner. The name is the
+   h1, marked data-lettering, under the bar and on the container's lines: line-height normal, so each word's box
+   is its glyph box (what the gate reads), and no side-bearing pull. --hc-n is its character count, --hc-np the
+   characters of its longest word (a phone stacks the words); heroes-c.js measures both and the face's glyph height
+   (--hc-ca), which divides the height cap. A face drawn for capitals sets the name in them. On a lively or loud
+   page the name stops at 160px (the gate's expressive h1 limit) and stands from the left line.
    <section class="hero hero--wordmark-poster ground-brand" style="--hc-n: 10; --hc-np: 5"><div class="wrap"><div class="hero-text hero__in">
    <h1 data-lettering><span>Forno</span> <span>Lupo</span></h1><p class="hero__lead"><span>what</span> <span>where</span></p>
-   <div class="hero__foot"><div><p>note</p><a class="btn btn--secondary">..</a></div><figure class="hero__card"><img ..></figure></div></div></div></section> */
-main > .hero--wordmark-poster { min-height: var(--vh100, 100svh); display: flex; flex-direction: column; padding-top: calc(var(--nav) + var(--s-5)); padding-bottom: var(--s-7); }
+   <div class="hero__foot"><div><p>note</p><a class="btn btn--primary">..</a></div><figure class="hero__card"><img ..></figure></div></div></div></section> */
+main > .hero--wordmark-poster { min-height: var(--vh100, 100svh); display: flex; flex-direction: column; padding-top: calc(var(--nav) + var(--s-2)); padding-bottom: var(--s-7); }
 main > .hero--wordmark-poster > .wrap { flex: 1 1 auto; display: flex; flex-direction: column; }
 main > .hero--wordmark-poster > .wrap > .hero-text { flex: 1 1 auto; }
 .hero--wordmark-poster {
   --hc-w: min(100vw - 2 * var(--gut), var(--container));
-  --hc-size: clamp(64px, calc(var(--hc-w) / (var(--hc-n, 10) * var(--hc-em, .44))), min(480px, 46svh));
+  --hc-max: min(480px, 44svh / var(--hc-ca, 1.4));   /* the name's glyph box at most 44% of the screen */
+  --hc-size: clamp(64px, calc(var(--hc-w) * .97 / (var(--hc-n, 10) * var(--hc-em, .44))), var(--hc-max));
 }
 :root:root .hero.hero.hero--wordmark-poster h1 {
-  font-size: var(--hc-size); line-height: .86; letter-spacing: 0; max-width: none; white-space: nowrap; text-wrap: nowrap;
-  text-box: trim-both cap alphabetic; margin: 0;
+  font-size: var(--hc-size); line-height: normal; letter-spacing: 0; max-width: none; white-space: nowrap; text-wrap: nowrap; margin: 0;
 }
-.hero--wordmark-poster h1 > span { display: inline-block; transform: translateX(-.035em); }   /* the first letter's side bearing, taken back onto the left line */
 .hero--wordmark-poster .hero__lead {
-  display: flex; justify-content: space-between; gap: var(--s-5); max-width: none; margin-top: calc(var(--hc-size) * .12);
-  font: var(--display-weight, 400) calc(var(--hc-size) * .25)/1 var(--font-display); letter-spacing: 0; color: var(--ink); text-box: trim-both cap alphabetic;
+  display: flex; justify-content: space-between; gap: var(--s-5); max-width: none; margin-top: 0;
+  font: var(--display-weight, 400) calc(var(--hc-size) * .25)/normal var(--font-display); letter-spacing: 0; color: var(--ink);
 }
 .hero--wordmark-poster :is(h1, .hero__lead)[data-caps], .hero--wordmark-poster[data-caps] :is(h1, .hero__lead) { text-transform: uppercase; }
-.hero--wordmark-poster .hero__foot { margin-top: auto; padding-top: var(--s-7); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; }
+.hero--wordmark-poster .hero__foot { margin-top: auto; padding-top: var(--s-6); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; }
 .hero--wordmark-poster .hero__foot > div { grid-column: 1 / span 5; display: grid; gap: var(--s-4); justify-items: start; max-width: 36ch; }
 .hero--wordmark-poster .hero__foot p { font-size: var(--t-lead); line-height: 1.45; }
 .hero--wordmark-poster .hero__card { grid-column: 10 / -1; margin: 0; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--r-md); }
 .hero--wordmark-poster .hero__card > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--ly-pos, 50% 50%); }
+/* a lively or loud page: the name stops at 160px (the gate's expressive h1 limit) and stands from the left line */
+html:is([data-temper="lively"], [data-temper="loud"]) .hero--wordmark-poster { --hc-max: min(160px, 44svh / var(--hc-ca, 1.4)); }
+html:is([data-temper="lively"], [data-temper="loud"]) .hero--wordmark-poster .hero__lead { font-size: max(28px, calc(var(--hc-size) * .3)); }
+/* stacked words (a tall screen) close up by part of the face's extra glyph height; the second word's box stays below the first one's middle */
+.hero--wordmark-poster h1 > span + span { margin-top: calc((1 - var(--hc-ca, 1.4)) * .6em); }
 @media (max-width: 1023px) and (orientation: portrait) {
   /* a tall screen stacks the words of the name, each line still the whole width */
-  .hero--wordmark-poster { --hc-size: clamp(64px, calc(var(--hc-w) / (var(--hc-np, 6) * var(--hc-em, .44))), 30svh); }
+  .hero--wordmark-poster { --hc-size: clamp(56px, calc(var(--hc-w) * .97 / (var(--hc-np, 6) * var(--hc-em, .44))), min(30svh, 34svh / (2 * var(--hc-ca, 1.4)))); }
+  html:is([data-temper="lively"], [data-temper="loud"]) .hero--wordmark-poster { --hc-size: clamp(56px, calc(var(--hc-w) * .97 / (var(--hc-np, 6) * var(--hc-em, .44))), min(160px, 34svh / (2 * var(--hc-ca, 1.4)))); }
   .hero--wordmark-poster h1 > span { display: block; }
-  .hero--wordmark-poster h1 > span + span { margin-top: .1em; }
-  .hero--wordmark-poster .hero__lead { flex-direction: column; gap: .3em; font-size: calc(var(--hc-size) * .2); margin-top: var(--s-6); }
+  .hero--wordmark-poster h1 { white-space: normal; }
+  .hero--wordmark-poster .hero__lead { flex-direction: column; gap: .3em; font-size: max(22px, calc(var(--hc-size) * .22)); margin-top: var(--s-5); }
   .hero--wordmark-poster .hero__foot > div { grid-column: 1 / span 6; }
   .hero--wordmark-poster .hero__card { grid-column: 8 / -1; }
 }
 @media (max-width: 639px) {
-  main > .hero--wordmark-poster { padding-top: calc(var(--nav) + var(--s-4)); padding-bottom: var(--s-5); }
-  .hero--wordmark-poster .hero__lead { flex-direction: column; gap: .35em; font-size: clamp(22px, 7.4vw, 32px); margin-top: var(--s-5); }
-  .hero--wordmark-poster .hero__foot { display: flex; flex-direction: column; align-items: stretch; gap: var(--s-5); padding-top: var(--s-5); }
-  .hero--wordmark-poster .hero__card { width: 100%; aspect-ratio: auto; flex: 1 1 140px; min-height: 140px; order: -1; }
+  main > .hero--wordmark-poster { padding-top: calc(var(--nav) + var(--s-2)); padding-bottom: var(--s-5); }
+  .hero--wordmark-poster .hero__lead { flex-direction: column; gap: .25em; font-size: clamp(20px, 6.4vw, 28px); margin-top: var(--s-4); }
+  .hero--wordmark-poster .hero__foot { display: flex; flex-direction: column; align-items: stretch; gap: var(--s-5); padding-top: var(--s-6); margin-top: 0; flex: 1 1 auto; }   /* the card takes the rest of the screen */
+  .hero--wordmark-poster .hero__foot > div { max-width: none; }
+  .hero--wordmark-poster .hero__foot p { font-size: var(--t-body); }
+  .hero--wordmark-poster .hero__card { width: 100%; aspect-ratio: auto; flex: 1 1 120px; min-height: 120px; }
 }
 
 /* ---------------------------------------------------------------- type-over-panel

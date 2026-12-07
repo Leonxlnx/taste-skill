@@ -56,7 +56,7 @@ function fit(hero) {
   // of its size: a narrow face held by the height cap stands from the left line instead of in wide-spaced capitals
   // the lettered name's glyph box (ascent and descent, which the gate reads) as a share of its size: the name's
   // height cap divides by it, so a face with tall metrics keeps the picture above the middle of the screen
-  if (hero.matches('.hero--wordmark-top')) {
+  if (hero.matches('.hero--wordmark-top, .hero--wordmark-poster')) {
     const p2 = document.createElement('span');
     p2.setAttribute('aria-hidden', 'true');
     p2.style.cssText = 'position:absolute;visibility:hidden;white-space:pre;left:0;top:0;pointer-events:none;line-height:normal;';
