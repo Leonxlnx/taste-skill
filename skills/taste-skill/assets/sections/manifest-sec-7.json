@@ -636,5 +636,33 @@
    "reveal:stagger"
   ],
   "summary": "Photographs only under a centred h2: one wide 21:9 lead on the wrap lines, then two rows of four squares with no captions and no links, two of the eight cut as round windows (one per row, in different columns); on a phone the lead is 4:3 and the squares stand two a row."
+ },
+ {
+  "id": "sec-about-statement-over-three-figures",
+  "file": "assets/sections/sec-about-statement-over-three-figures.html",
+  "kinds": [
+   "service",
+   "place",
+   "studio",
+   "product"
+  ],
+  "form": "about",
+  "needs": {
+   "line": "one sentence of 10-14 words and one link, beside the h2",
+   "figures": "3 counted figures (plain numbers, no years or prices), each with a note of 3-7 words that says what was counted",
+   "photos": "1 wide photograph of the place (21:9 crop)",
+   "demoPhotos": [
+    "assets/photos/img/m152759009-1800.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "reveal:count",
+   "reveal:clip",
+   "hover:line"
+  ],
+  "summary": "The about in one line and three counted facts: the h2 at the left with one sentence and a link at the right, then three light figures at the heading's size on columns 1, 5 and 9, each with a short note, counting up once, then one wide 21:9 photograph of the place on the wrap lines; on a phone each figure stands beside its note and the photograph is 4:3."
  }
 ]
