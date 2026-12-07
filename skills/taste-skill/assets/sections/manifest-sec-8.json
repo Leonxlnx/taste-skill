@@ -66,5 +66,24 @@
       "hover:colour"
     ],
     "summary": "A price table that leaves the left to the heading: a two-line heading in the large display size at the top left, one upright photograph at the lower middle, and at the right a short paragraph, three words that choose the group and that group's four rows of service and price; the button stands alone at the lower left."
+  },
+  {
+    "id": "sec-menu-offer-notched-ticket-cards",
+    "file": "assets/sections/sec-menu-offer-notched-ticket-cards.html",
+    "kinds": [
+      "place",
+      "service"
+    ],
+    "form": "menu-offer",
+    "needs": {
+      "list": "3 or 4 standing offers, each with a day, a two-word name, one line, a price and the hours",
+      "headline": true
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:up",
+      "reveal:stagger"
+    ],
+    "summary": "The week's standing offers as four dark tickets with a half-round notch cut into both sides where the stub tears off: the weekday and one small icon, the offer set large, one line of small print, then under the dashed tear line the price and the hours; on a phone each ticket lies on its side."
   }
 ]
