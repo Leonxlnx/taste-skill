@@ -284,14 +284,14 @@ world within the limits of `expressive.md`, each naming its source.
    where is the page empty or cramped? Fix that first; then the gate (`gate.md`). A gate run takes 2 to 4 minutes (9.5 at most): run it in the
    foreground with your shell's longest timeout (Claude Code's Bash tool: `timeout: 600000`) and wait
    for its `GATE:` line; a run moved to the background is read to that line, never started twice. Fix what it lists and run it again until its last line is `GATE: PASS`
-   or `GATE: OPEN`, three rounds at most (in Claude Code it also runs when you finish). Between
-   rounds use `consistency.mjs index.html --quick --widths 1440,390` for the part you changed, not the full
-   run. Before the last round take the close look (below), run `node <skill>/scripts/perf.mjs index.html --profile <dir>` and
+   or `GATE: OPEN`, three gate rounds at most (in Claude Code it also runs when you finish). Between
+   gate rounds use `consistency.mjs index.html --quick --widths 1440,390` for the part you changed, not the full
+   run. Before the last gate round take the close look (below), run `node <skill>/scripts/perf.mjs index.html --profile <dir>` and
    shoot 1024 and 768 once.
 
    `GATE: SETUP`: arm what a browser can open (step 1) and run it again. `GATE: ERROR`: fix what
-   it names (a round, like a FAIL). `GATE: OFF`: after any edit to a closed page run the gate
-   again (one round; report its verdict; at `GATE: OPEN` stop fixing); never re-arm a closed build with `--start`. When the user tells you to stop or ship as
+   it names (a gate round, like a FAIL). `GATE: OFF`: after any edit to a closed page run the gate
+   again (one gate round; report its verdict; at `GATE: OPEN` stop fixing); never re-arm a closed build with `--start`. When the user tells you to stop or ship as
    it is, `gate.mjs --done "<what they said>"`. Never edit the kit's files or hide anything from
    the checker. A FAIL you judge false is waived in `.taste-skill/waivers.json` with its reason
    (`gate.md`), never fixed by gaming the check.
@@ -300,13 +300,13 @@ world within the limits of `expressive.md`, each naming its source.
    the polish step, not a round)`. Run `inspect.mjs index.html --round --profile <dir>`. Open
    `.taste-skill/inspect/visuals-1440.jpg`, `visuals-390.jpg` and `sections-1440.jpg`, then each
    crop it names (`d01.png` …) at full size with its hints in `inspect.md`, beside the finished half of its pair. Answer the finish questions under each visual
-   (`craft-checklist.json`). Under **Changed** of that round in `.taste-skill/polish.md`, write
+   (`craft-checklist.json`). Under **Changed** of that close-look round in `.taste-skill/polish.md`, write
    one line per visual you change: its id and what reads cheaper, in numbers (tones, shadows,
    share of the frame, rows, line weights), the signature section first. Change the page, run
    `inspect.mjs --round` again, look at the new crops, run `consistency.mjs index.html --quick --widths 1440,390`
-   on what you changed and fix its FAILs, then the gate: a polish change that breaks a check costs the last round. It wants two rounds at
-   least and a change listed before the last; a larger edit after the last round asks for one
-   more. The polish step is never a round and cannot be waived.
+   on what you changed and fix its FAILs, then the gate: a polish change that breaks a check uses one of the gate's rounds. Close-look rounds
+   (`inspect.mjs --round`): two at least, a change listed under Changed before the last; a larger edit
+   after the last asks for one more. The polish step is never a gate round and cannot be waived.
 
 7. **Report** the `GATE:` line, waivers with reasons, open FAILs, kind, deal, the signature move, own sections, the polish rounds with their Changed lines and each ask’s location and gate state. Start “Client must supply” with missing addresses and each stand-in picture and its section. Include assumed facts, the form’s `.example` address and unverified items.
 
