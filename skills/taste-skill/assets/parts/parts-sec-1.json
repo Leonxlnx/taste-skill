@@ -227,6 +227,26 @@
     "menu:sheet"
    ],
    "summary": "The navigation as a fixed column at the left edge on a quiet fill: the logo on top, two groups of links with small one-colour icons, sign-in and the action at the foot. The page's content starts right of it. Under 1024 it becomes a top bar whose menu button opens the same column as a sheet."
+  },
+  {
+   "id": "nav-tall-header",
+   "part": "nav",
+   "file": "assets/parts/nav-tall-header.html",
+   "kinds": [
+    "place",
+    "product"
+   ],
+   "needs": {
+    "links": "4 to 6",
+    "mark": "the house's mark or its initial",
+    "hero": "starts under a 208px header"
+   },
+   "motion": [
+    "scroll:slim-bar-returns-on-the-way-up",
+    "hover:underline",
+    "menu:sheet"
+   ],
+   "summary": "A tall, centred header that belongs to the page: the round mark, the name under it, and one centred row of links, 208px in all, scrolling away with the first screen. Further down, a slim bar with the name, the same links and the action slides in whenever the visitor scrolls back up."
   }
  ]
 }
