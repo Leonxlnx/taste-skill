@@ -16,7 +16,8 @@
 //              390 or 1440, at any of the scroll positions walked (every half screen); the bar must be what paints at
 //              two sample points or more; a sticky card of a stack lying on another is not told),
 //              phone-cut (FAIL: at 390, a line of text that runs past the screen's right or left edge and shows cut
-//              there; a sideways scroller, a marquee, a product window and fixed bars are not read)
+//              there; a sideways scroller of cards, chips or pictures, a marquee, a product window and fixed bars are not read, and a
+//              scroller of plain steps or tabs is a row that must reflow)
 // The h1 at two lines on a phone is heading-lines (rule-checks.mjs). --no-pictures2 and --no-phone2 skip a block.
 import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 
@@ -156,7 +157,8 @@ export function ppLib() {
       if (goods.length < 3 || goods.length < items.length * 0.75) continue;
       let tex = 0, pics = 0; const like = [];
       for (const it of goods) {
-        const text = it.querySelector('h3, h4, h5, strong, [class*="name"], [class*="title"]');
+        // its name: a heading first (a glaze's name chip on the picture is no name of the piece)
+        const text = it.querySelector('h3, h4, h5') || it.querySelector('strong, [class*="name"], [class*="title"]');
         // the item's picture: its largest box of 100x100 or more that holds neither its name nor its price
         let best = null, area = 0;
         for (const e of it.querySelectorAll('*')) {
@@ -259,6 +261,19 @@ export function ppPhoneLib() {
     }
     return out;
   }
+  // the item of a scroller that holds a node: a card or chip (a fill, an outline on every side or a shadow) or a picture;
+  // a row of plain steps or tabs (seamline's stepper at 390: four steps in a hidden scroller, "Offered" cut) is none
+  function cardRow(sc, node) {
+    let item = node; while (item && item.parentElement !== sc) item = item.parentElement;
+    if (!item) return true;
+    for (const e of [item, ...item.querySelectorAll('*')]) {
+      if (e.matches('img, picture, video, canvas') || (e.matches('svg') && e.getBoundingClientRect().width >= 40)) return true;
+      const c = CS(e);
+      if (!/rgba\(0, 0, 0, 0\)|transparent/.test(c.backgroundColor) || c.backgroundImage !== 'none' || c.boxShadow !== 'none') { const r = e.getBoundingClientRect(); if (r.width >= 48 && r.height >= 28) return true; }
+      if (['Top', 'Right', 'Bottom', 'Left'].every((k) => parseFloat(c['border' + k + 'Width']) > 0 && c['border' + k + 'Style'] !== 'none')) return true;
+    }
+    return false;
+  }
   // a line of text that runs past the screen's edge and shows cut there (the part inside the screen and its clipping boxes)
   function cutLines() {
     const vw = document.documentElement.clientWidth || innerWidth, out = [], told = new Set();
@@ -276,7 +291,10 @@ export function ppPhoneLib() {
       for (let a = p; a && a !== document.documentElement; a = a.parentElement) {
         if (loops.has(a) || /marquee|ticker|carousel|slider/i.test(a.className && a.className.baseVal === undefined ? a.className : '')) { skip = true; break; }
         const c = CS(a);
-        if (/auto|scroll/.test(c.overflowX)) { skip = true; break; }
+        // a sideways scroller of cards or pictures (a carousel with the next one peeking) keeps them past the edge on
+        // purpose; a scroller of plain text items (a stepper's steps, a row of facts) is a row that does not reflow
+        if (/auto|scroll/.test(c.overflowX) && a.scrollWidth > a.clientWidth + 2) { if (cardRow(a, p)) { skip = true; break; } }
+        else if (/auto|scroll/.test(c.overflowX)) { skip = true; break; }
         if (a !== document.body && (c.overflowX !== 'visible' || c.clipPath !== 'none')) { const q = a.getBoundingClientRect(); clip = { left: Math.max(clip.left, q.left), right: Math.min(clip.right, q.right) }; }
       }
       if (skip) continue;
@@ -287,7 +305,7 @@ export function ppPhoneLib() {
         // cut at the screen's edge: the clip it shows within reaches that edge
         if ((side === 'right' && clip.right < vw - 2) || (side === 'left' && clip.left > 2)) continue;
         const host = p.closest('li, p, h1, h2, h3, h4, h5, h6, a, button, span, div, td, dd, dt, figcaption, label') || p;
-        const block = host.closest('main > section > *, main > * > * ') || host;
+        const block = (host.parentElement && host.parentElement.closest('ol, ul, dl, table, [role="tablist"]')) || host.parentElement || host;   // one finding a row
         if (told.has(block)) break;
         told.add(block);
         out.push({ sel: sel(host), text: n.data.trim().replace(/\s+/g, ' ').slice(0, 40), side, by, top: Math.round(q.top + scrollY), sec: (host.closest('main > section, main > *') || {}).id || '' });
