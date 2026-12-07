@@ -144,6 +144,36 @@ try {
     assert.equal(b2.kind, 'software');
   });
 
+  check('start.mjs deal from a nested folder keeps a query-bearing marker page intact', () => {
+    const gate = path.join(SKILL, 'scripts', 'gate.mjs');
+    const start = path.join(SKILL, 'scripts', 'start.mjs');
+    const parentDir = path.join(tmp, 'nested-parent');
+    const siteDir = path.join(parentDir, 'site');
+    fs.mkdirSync(siteDir, { recursive: true });
+    fs.writeFileSync(path.join(siteDir, 'app.html'), html);
+    fs.writeFileSync(path.join(siteDir, 'v1#draft.html'), html);
+
+    const markerPath = path.join(parentDir, '.taste-skill', 'build.json');
+    for (const target of ['site/app.html?demo#app', 'site/v1#draft.html?demo#app']) {
+      const arm = spawnSync(process.execPath, [gate, '--start', target, '--new'], { cwd: parentDir, encoding: 'utf8' });
+      assert.equal(arm.status, 0, arm.stdout + arm.stderr);
+      assert.equal(JSON.parse(fs.readFileSync(markerPath, 'utf8')).page, target);
+
+      const deal = spawnSync(process.execPath, [start, 'deal', '--page', 'software', '--trade', 'saas', '--no-recent'], { cwd: siteDir, encoding: 'utf8' });
+      assert.equal(deal.status, 0, deal.stdout + deal.stderr);
+      const after = JSON.parse(fs.readFileSync(markerPath, 'utf8'));
+      assert.equal(after.page, target, `start.mjs deal overwrote ${target} with ${after.page}`);
+      assert.ok(!fs.existsSync(path.join(siteDir, '.taste-skill', 'build.json')), 'nested folder should join parent build');
+    }
+
+    // A genuinely missing query-bearing target is still treated as stale and updated to the nested folder.
+    const armMissing = spawnSync(process.execPath, [gate, '--start', 'site/missing.html?demo#app', '--new'], { cwd: parentDir, encoding: 'utf8' });
+    assert.equal(armMissing.status, 0, armMissing.stdout + armMissing.stderr);
+    const dealMissing = spawnSync(process.execPath, [start, 'deal', '--page', 'software', '--trade', 'saas', '--no-recent'], { cwd: siteDir, encoding: 'utf8' });
+    assert.equal(dealMissing.status, 0, dealMissing.stdout + dealMissing.stderr);
+    assert.equal(JSON.parse(fs.readFileSync(markerPath, 'utf8')).page, 'site');
+  });
+
   if (BROWSER) {
     const prof = path.join(tmp, 'profile');
     const appUrl = pathToFileURL(appFile).href + '?demo#app';
