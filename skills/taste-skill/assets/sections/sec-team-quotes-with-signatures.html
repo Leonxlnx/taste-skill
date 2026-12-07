@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-action="ink" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-team-quotes-with-signatures</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-team-quotes-with-signatures: the founders in their own words, each signed. Three columns of four: a photograph
+   of the person's hands at their part of the work (4:5, no faces), one sentence of theirs in the display face at
+   24px, then their name in the display italic at 30px as a signature and the part they do in grey. The columns are
+   one height; the signatures sit at the foot of each, on one line across the row. On a phone each person is a row:
+   a square photograph of 112px on the left, the sentence and the signature beside it. */
+[data-pattern="sec-team-quotes-with-signatures"] {
+  & .head { margin-bottom: var(--head-gap); }
+  & .head h2 { max-width: 16ch; }
+  & .founders { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); }
+  & .founders > li { display: grid; grid-template-rows: auto 1fr auto; row-gap: var(--s-5); }
+  & figure { margin: 0; aspect-ratio: 4 / 5; overflow: clip; border-radius: var(--r-sm); background: var(--surface); }
+  & figure img { width: 100%; height: 100%; object-fit: cover; }
+  & blockquote { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(20px, 1.7vw, 24px); line-height: 1.3; max-width: 22ch; text-wrap: pretty; }
+  & .sign { display: grid; gap: 2px; }
+  & .sign b { font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: 30px; line-height: 1.1; letter-spacing: -.01em; }
+  & .sign span { color: var(--muted); font-size: var(--t-small); }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-team-quotes-with-signatures"] {
+    & .founders { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-7); }
+    & .founders > li { grid-template-columns: 112px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: var(--s-4); row-gap: var(--s-4); align-items: start; }
+    & figure { grid-row: 1 / span 2; aspect-ratio: 1; }
+    & blockquote { font-size: 19px; }
+    & .sign b { font-size: 26px; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-team-quotes-with-signatures" class="brand-product ground-base">
+<div class="wrap">
+  <div class="head">
+    <h2 data-reveal="lines">Three of us roast it</h2>
+  </div>
+  <ul class="founders" role="list" data-reveal="stagger">
+    <li>
+      <figure><img src="../photos/img/m61713130-1200.webp" alt="Two hands holding a heap of roasted coffee beans" loading="lazy"></figure>
+      <blockquote><p>I roast every batch by ear: the first crack tells you more than the clock.</p></blockquote>
+      <p class="sign"><b>Hedda Lie</b><span>Roasting</span></p>
+    </li>
+    <li>
+      <figure><img src="../photos/img/m61874604-1200.webp" alt="Hands pouring filter coffee at a wooden bar" loading="lazy"></figure>
+      <blockquote><p>We taste every roast as filter before it goes on sale.</p></blockquote>
+      <p class="sign"><b>Amir Saleh</b><span>Tasting and the bar</span></p>
+    </li>
+    <li>
+      <figure><img src="../photos/img/m99398570-1200.webp" alt="A hand at the portafilter as espresso pours into a white cup" loading="lazy"></figure>
+      <blockquote><p>I buy from six farms and visit each one every second year.</p></blockquote>
+      <p class="sign"><b>Johanne Berg</b><span>Buying</span></p>
+    </li>
+  </ul>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

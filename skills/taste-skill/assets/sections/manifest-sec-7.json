@@ -280,5 +280,31 @@
    "reveal:scale"
   ],
   "summary": "A small crew without portraits: the heading and a line on the page, then one rounded frame whose dark left panel holds a line in the display face and the people as a two-column list of name and trade, sharing its edge with a photograph of the workshop on the right."
+ },
+ {
+  "id": "sec-team-quotes-with-signatures",
+  "file": "assets/sections/sec-team-quotes-with-signatures.html",
+  "kinds": [
+   "product",
+   "place",
+   "service",
+   "studio"
+  ],
+  "form": "team",
+  "needs": {
+   "people": "3, a name, their part of the work and one sentence of their own (10-15 words) each",
+   "photos": "3, each of that person's hands at their part of the work (4:5); no faces needed",
+   "heading": "3-6 words",
+   "demoPhotos": [
+    "assets/photos/img/m61713130-1200.webp",
+    "assets/photos/img/m61874604-1200.webp",
+    "assets/photos/img/m99398570-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger"
+  ],
+  "summary": "Three founders in their own words: each a photograph of their hands at their part of the work, one sentence of theirs in the display face, and their name in the display italic as a signature over their role; on a phone, a row each with a square photograph beside the words."
  }
 ]
