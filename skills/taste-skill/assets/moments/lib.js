@@ -25,7 +25,12 @@
                        visible page. Nothing waits for ever. Returns { destroy }.
   split(el, unit)      wraps the words ('words') or letters ('chars') of el in spans
                        (.mo-w, .mo-c, each with an inner .mo-i that moves) and keeps the text readable:
-                       the host gets aria-label, the spans aria-hidden. Returns the inner spans.
+                       the spans get aria-hidden and the host its text through label(). Returns the
+                       inner spans.
+  label(el, text)      gives screen readers the text a moment hid in aria-hidden pieces: an aria-label
+                       on a heading, a visually hidden span (.sr-only .mo-sr, system.css) anywhere else,
+                       because ARIA forbids a name on a <p> (paragraph) or a <span> or <div> (generic)
+                       and screen readers skip one there.
   lines(words)         groups word spans into lines by their offsetTop; returns an array of arrays.
   fontsReady(ms)       resolves when the fonts are loaded, or after ms.
   clamp, lerp, ease    the maths.
@@ -97,8 +102,20 @@ export function once(el, fn, { threshold = 0.35, margin = '0px', rescue = 3000 }
   return { destroy() { done = true; clearTimeout(timer); clearTimeout(starve); io.disconnect(); } };
 }
 
+export function label(el, text) {
+  if (el.matches('h1, h2, h3, h4, h5, h6, [role="heading"]')) {
+    if (!el.getAttribute('aria-label')) el.setAttribute('aria-label', text);
+    return;
+  }
+  const s = document.createElement('span');
+  s.className = 'sr-only mo-sr';
+  s.textContent = text;
+  el.prepend(s);
+}
+
 export function split(el, unit = 'words') {
-  if (!el.getAttribute('aria-label')) el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
+  el.querySelector(':scope > .mo-sr')?.remove();   // split again (a remount): the words are already wrapped, label() adds it back
+  const text = el.textContent.replace(/\s+/g, ' ').trim();
   const inners = [];
   const wrap = (text, cls) => {
     const s = document.createElement('span');
@@ -134,6 +151,7 @@ export function split(el, unit = 'words') {
   };
   walk(el);
   el.querySelectorAll('.mo-w').forEach(w => w.setAttribute('aria-hidden', 'true'));
+  label(el, text);
   return inners;
 }
 
