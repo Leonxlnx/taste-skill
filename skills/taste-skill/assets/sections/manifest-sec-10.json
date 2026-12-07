@@ -19,5 +19,33 @@
    "hover:link"
   ],
   "summary": "A count heading, then one row per job: the job as a large word in the display face, four partners with a one-colour mark on the same columns down the section, and a quiet link with the job's count at the right. Nothing boxed, no rules."
+ },
+ {
+  "id": "sec-security-tabs-photo-spec-table",
+  "file": "assets/sections/sec-security-tabs-photo-spec-table.html",
+  "kinds": [
+   "place",
+   "hospitality",
+   "health",
+   "food"
+  ],
+  "form": "security",
+  "needs": {
+   "photos": 3,
+   "rooms": "3 rooms or stages, a short name each",
+   "rows": "4 checks per room (what, and the figure or routine), one line of who signs it off",
+   "demoPhotos": [
+    "assets/photos/img/m197751618-1200.webp",
+    "assets/photos/img/m149899110-1200.webp",
+    "assets/photos/img/m61759627-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "click:tabs (radio inputs, the panel fades up 8px)",
+   "hover:tab"
+  ],
+  "summary": "Three equal tabs across the page and one panel under them: what is checked in that room as a table of four rows with who signs it off, beside a photograph of the room on six columns. The tabs are radio inputs and work with no script."
  }
 ]
