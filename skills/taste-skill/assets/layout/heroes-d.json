@@ -72,7 +72,7 @@
    "name": "One question answered by three to six choices",
    "from": "Service, health and school sites that open on one question (what do you need, who are you) and answer it with equal buttons, each leading to its own path",
    "demo": "hero-chooser.html",
-   "job": "Put one question the visitor can answer at once, centred, and give three to six real paths through the business as equal choices (an icon in the accent and two or three words each): the choices are the action, no other button. A short trust line under them, then one photograph of the place or the work as a band to the foot of the screen.",
+   "job": "Put one question the visitor can answer at once, centred, and give three to six real paths through the business as equal choices (an icon in the accent and two or three words each), set as one radio group with one button under it that takes the choice on. A short trust line under them, then one photograph of the place or the work as a band to the foot of the screen.",
    "types": {
     "service": 3,
     "place": 2,
@@ -99,10 +99,10 @@
    },
    "grid": {
     "text": "centred on the page axis: the question (max 22ch), the lead on one line, 24px under the headline when there is one",
-    "choices": "a 3 x 2 grid 940px wide, 12px gaps, each choice 64px tall on the surface colour: a 20px line icon in the accent, the words, a chevron; hover and focus fill it with the action colour; 48px under the lead",
+    "choices": "a radio group (role radiogroup in a form) across the container: a 3 x 2 grid, 12px gaps, each choice 64px tall on the surface colour with a 20px line icon in the accent and the words; the chosen one filled with the action colour; 48px under the lead; one button under it (See free times), 24px down",
     "trust": "one line at 14px, 24px under the choices",
     "media": "a band of one photograph across the container (1280px at 1440) from 48px under the trust line to the foot of the hero, at least 160px",
-    "below": "a tablet takes two columns of choices and a taller band; a phone sets the words left and stacks the choices as full-width 52px rows, with a short band under them"
+    "below": "a tablet takes two columns of choices across the container and a taller band; a phone sets the words left and stacks the choices as full-width 52px rows, the button full width, with a short band under them"
    },
    "at1440": {
     "hero": "900px tall. Content edges at x 80 and 1360.",
@@ -116,7 +116,7 @@
     "lead": "18px. Box 342 wide, 2 lines.",
     "media": "342 × 120px at x 24, y 700."
    },
-   "moment": "none beyond hover: the choice under the pointer fills with the action colour and its chevron moves 4px",
+   "moment": "none beyond the choice: a tile fills with the action colour when chosen, tints on hover",
    "moments": [],
    "grounds": [
     {
@@ -129,8 +129,8 @@
     "choices that all lead to the same contact form",
     "seven or more choices, or choices of unequal size",
     "a question the visitor cannot answer yet",
-    "a second button beside the choices",
-    "icons in several colours or filled tiles: one line set in the accent"
+    "the choices as six buttons or links: the gate holds a hero to two actions, so they are one radio group with one button",
+    "icons in several colours or filled tiles at rest: one line set in the accent"
    ],
    "scales": [
     "quiet"

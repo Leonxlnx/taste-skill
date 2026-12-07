@@ -84,31 +84,41 @@ main > section.hero.hero--chooser { height: var(--vh100, 100svh); display: flex;
 .hero--chooser .hero-text { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; align-items: center; text-align: center; }
 :root .hero.hero--chooser h1 { font-size: var(--hd-h1-ask); line-height: 1.04; max-width: 22ch; text-wrap: balance; }
 .hero--chooser .hero__lead { margin-top: var(--s-4); max-width: 46ch; text-align: center; }
-.ch-picks { list-style: none; margin: var(--s-7) 0 0; padding: 0; width: min(100%, 940px);
+.ch-form { width: 100%; display: flex; flex-direction: column; align-items: center; }
+.ch-picks { min-width: 0; border: 0; margin: var(--s-7) 0 0; padding: 0; width: 100%;
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); }
-.ch-pick { display: flex; align-items: center; gap: var(--s-3); height: 64px; padding: 0 var(--s-5); border-radius: var(--r-md);
+.ch-pick { position: relative; display: flex; align-items: center; gap: var(--s-3); height: 64px; padding: 0 var(--s-5); border-radius: var(--r-md);
   background: var(--surface); color: var(--ink); font-size: var(--t-body); font-weight: 500; text-align: left;
   transition: background-color var(--m-state) var(--ease), color var(--m-state) var(--ease); }
 .ch-pick svg { width: 20px; height: 20px; flex: none; color: var(--accent); transition: color var(--m-state) var(--ease); }
-.ch-pick .ch-go { margin-left: auto; width: 16px; height: 16px; color: var(--muted); transition: transform var(--m-state) var(--ease), color var(--m-state) var(--ease); }
-.ch-pick:hover, .ch-pick:focus-visible, .ch-pick[aria-current="true"] { background: var(--action); color: var(--action-ink); }
-.ch-pick:hover svg, .ch-pick:focus-visible svg, .ch-pick[aria-current="true"] svg { color: currentColor; }
-.ch-pick:hover .ch-go, .ch-pick:focus-visible .ch-go { transform: translateX(4px); color: currentColor; }
+.ch-pick label { cursor: pointer; }
+.ch-pick label::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.ch-pick input { appearance: none; position: relative; z-index: 1; flex: none; display: grid; place-items: center; width: 18px; height: 18px; margin: 0 0 0 auto; border: 1.5px solid currentColor; border-radius: 50%; color: inherit; cursor: pointer; }
+.ch-pick input::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; scale: 0; transition: scale var(--m-state) var(--ease); }
+.ch-pick input:checked::before { scale: 1; }
+.ch-pick input:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.ch-pick:hover { background: color-mix(in oklab, var(--action) 12%, var(--surface)); }
+.ch-pick:has(input:checked) { background: var(--action); color: var(--action-ink); }
+.ch-pick:has(input:checked) svg { color: currentColor; }
+.ch-send { margin: var(--s-5) 0 0; }
 .hero--chooser .ch-trust { margin-top: var(--s-5); font-size: var(--t-small); color: var(--muted); }
 .hero--chooser .hero__media { align-self: stretch; flex: 1 1 0; min-height: 160px; margin-top: var(--s-7); }
 @media (max-width: 1023px) {
   main > section.hero.hero--chooser { --hd-top: var(--s-7); }
-  .ch-picks { grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(100%, 640px); }
+  .ch-picks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 1023px) and (orientation: landscape) { .ch-picks { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; } }
 @media (max-width: 639px) {
   main > section.hero.hero--chooser { --hd-top: var(--s-6); height: auto; min-height: var(--vh100, 100svh); max-height: none; }
   .hero--chooser .hero-text { align-items: stretch; text-align: left; }
   .hero--chooser .hero__lead { text-align: left; }
-  .ch-picks { grid-template-columns: 1fr; gap: var(--s-2); margin-top: var(--s-6); }
-  .ch-pick { height: 52px; padding: 0 var(--s-4); }
+  .ch-picks { grid-template-columns: 1fr; gap: 6px; margin-top: var(--s-5); }
+  .ch-form { align-items: stretch; }
+  .ch-send .btn { width: 100%; }
+  .ch-pick { height: 48px; padding: 0 var(--s-4); }
+  .ch-send { margin-top: var(--s-4); }
   .hero--chooser .ch-trust { margin-top: var(--s-4); }
-  .hero--chooser .hero__media { min-height: 120px; margin-top: var(--s-5); }
+  .hero--chooser .hero__media { min-height: 96px; margin-top: var(--s-5); }
 }
 main:has(> .hero--chooser) > :not(.hero) h2 { font-size: min(var(--t-h2), calc(var(--hd-h1-ask) * .84)); }
 
