@@ -197,5 +197,27 @@
    "hover:press"
   ],
   "summary": "Help as three tall photographs in one strip from line to line, each a way in (service, test ride, support): its name runs up the left edge in the display face, its question, one line and a button sit at the foot. A hovered or focused panel widens by a quarter."
+ },
+ {
+  "id": "sec-faq-ask-line-only",
+  "file": "assets/sections/sec-faq-ask-line-only.html",
+  "kinds": [
+   "software",
+   "gaming",
+   "tech",
+   "product"
+  ],
+  "form": "faq",
+  "needs": {
+   "headline": true,
+   "help": "where the answers live (a help centre, a guide) and who reads the rest",
+   "action": 1
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "hover:line"
+  ],
+  "summary": "No invented questions: the heading on the left, and on the right, set to its last line, one sentence on where the answers are and who reads the rest, then one link. As short as its heading; for a product whose help lives in a help centre or with a person."
  }
 ]
