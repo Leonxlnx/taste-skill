@@ -247,6 +247,27 @@
     "menu:sheet"
    ],
    "summary": "A tall, centred header that belongs to the page: the round mark, the name under it, and one centred row of links, 208px in all, scrolling away with the first screen. Further down, a slim bar with the name, the same links and the action slides in whenever the visitor scrolls back up."
+  },
+  {
+   "id": "nav-two-rows",
+   "part": "nav",
+   "file": "assets/parts/nav-two-rows.html",
+   "kinds": [
+    "service",
+    "place",
+    "product"
+   ],
+   "needs": {
+    "links": "4 to 6",
+    "utility": "a phone number and two or three facts or secondary links",
+    "action": 1
+   },
+   "motion": [
+    "scroll:utility-row-leaves",
+    "hover:underline",
+    "menu:sheet"
+   ],
+   "summary": "Two rows. A thin utility row on the surface fill carries what a caller needs first: the areas served and the hours at the left, the phone number at the right. Under it the main row with the name, the links and the action. The utility row scrolls away with the page; the main row stays. On a phone the utility facts move into the menu sheet and the phone number stays in the bar."
   }
  ]
 }
