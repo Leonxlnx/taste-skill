@@ -1,0 +1,24 @@
+{
+ "parts": [
+  {
+   "id": "close-single-button",
+   "part": "close",
+   "file": "assets/parts/close-single-button.html",
+   "kinds": [
+    "place",
+    "service"
+   ],
+   "needs": {
+    "action": 1,
+    "terms": "one line: when, and how far ahead",
+    "headline": "read out, not shown"
+   },
+   "motion": [
+    "reveal:up",
+    "hover:press",
+    "hover:arrow"
+   ],
+   "summary": "For a name that needs no pitch (a restaurant, a club, a house with a waiting list): one button and nothing else, six columns wide and 96px tall with its words in the display face and the drawn arrow, centred on the page's own ground, and one line of terms under it. The heading is there for screen readers and the outline only. On a phone the button takes the full width at 72px."
+  }
+ ]
+}
