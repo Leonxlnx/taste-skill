@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-action="ink" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-shop-colour-squares-between-products</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-shop-colour-squares-between-products: the new goods as one block of twelve squares that touch, two rows of six
+   on the columns. The squares alternate: a product photograph, then a square of flat colour that carries that
+   product's name and price at its lower left; six colours of the palette in turn (accent, inverse, two tints, a deep
+   mix, the surface), so the block reads as a checker of pictures and colour. A photograph and its colour square are
+   one link; the photograph grows a little under the pointer. On a phone a square is half the columns and the six
+   pairs stack. */
+[data-pattern="sec-shop-colour-squares-between-products"] {
+  --tile: calc(100cqw / 6);
+  & .head { display: flex; justify-content: space-between; align-items: end; gap: var(--s-6); }
+  & .strip { margin-top: var(--head-gap); container-type: inline-size; border-radius: var(--r-lg); overflow: clip; }
+  & .strip ul { display: flex; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; }
+  & .pair { display: flex; color: inherit; text-decoration: none; }
+  & .pair:focus-visible { outline: 3px solid var(--p-ink); outline-offset: -3px; }
+  & figure.pic { position: relative; flex: none; width: var(--tile); height: var(--tile); margin: 0; overflow: clip; border-radius: 0; background: var(--surface); }
+  & .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--m-soft-ease); }
+  & .pair:hover .pic img { transform: scale(1.04); }
+  & .sq { flex: none; width: var(--tile); height: var(--tile); display: flex; flex-direction: column; justify-content: flex-end; gap: var(--s-1); padding: var(--s-4) var(--s-4) var(--s-5); background: var(--bg); color: var(--ink); }
+  & .sq b { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(20px, 1.1vw + 8px, 24px); line-height: 1.1; }
+  & .sq span { font-weight: 500; }
+  & .c-accent { --bg: var(--p-accent); --ink: var(--p-accent-ink); }
+  & .c-tint { --bg: color-mix(in oklab, var(--p-accent) 24%, var(--p-bg)); --ink: var(--p-ink); }
+  & .c-soft { --bg: color-mix(in oklab, var(--p-accent) 58%, var(--p-bg)); --ink: var(--p-ink); }
+  & .c-deep { --bg: color-mix(in oklab, var(--p-accent) 45%, var(--p-inv-bg)); --ink: var(--p-inv-ink); }
+}
+@media (prefers-reduced-motion: reduce) { [data-pattern="sec-shop-colour-squares-between-products"] .pic img { transition: none; } }
+@media (max-width: 639px) {
+  [data-pattern="sec-shop-colour-squares-between-products"] {
+    --tile: calc(100cqw / 2);
+    & .head { flex-direction: column; align-items: start; gap: var(--s-4); }
+    & .sq { padding: var(--s-4); }
+    & .sq b { font-size: 22px; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-shop-colour-squares-between-products" class="brand-product ground-base">
+<div class="wrap">
+  <div class="head">
+    <h2 data-reveal="lines">New on the shelves</h2>
+    <a class="link" href="#shop" data-reveal="up">The whole shop</a>
+  </div>
+  <div class="strip" data-reveal="clip">
+  <ul>
+      <li><a class="pair" href="#vases">
+        <figure class="pic"><img src="../photos/img/m62084632-1200.webp" srcset="../photos/img/m62084632-1200.webp 1200w, ../photos/img/m62084632-1800.webp 1800w" sizes="(max-width: 639px) 260px, 380px" alt="Rows of green and blue ceramic vases on a shelf" loading="lazy"></figure>
+        <span class="sq c-accent"><b>Stoneware vases</b><span>from €38</span></span>
+      </a></li>
+      <li><a class="pair" href="#linen">
+        <figure class="pic"><img src="../photos/img/m61820493-1200.webp" srcset="../photos/img/m61820493-1200.webp 1200w, ../photos/img/m61820493-1800.webp 1800w" sizes="(max-width: 639px) 260px, 380px" alt="Eucalyptus leaves on loose cream linen" loading="lazy"></figure>
+        <span class="sq ground-inverse"><b>Washed linen</b><span>€24 a metre</span></span>
+      </a></li>
+      <li><a class="pair" href="#rugs">
+        <figure class="pic"><img src="../photos/img/m62278645-1200.webp" srcset="../photos/img/m62278645-1200.webp 1200w, ../photos/img/m62278645-1800.webp 1800w" sizes="(max-width: 639px) 260px, 380px" alt="A close view of a patterned woven rug" loading="lazy"></figure>
+        <span class="sq c-tint"><b>Flat-woven rugs</b><span>from €210</span></span>
+      </a></li>
+      <li><a class="pair" href="#yarn">
+        <figure class="pic"><img src="../photos/img/m62097789-1200.webp" srcset="../photos/img/m62097789-1200.webp 1200w, ../photos/img/m62097789-1800.webp 1800w" sizes="(max-width: 639px) 260px, 380px" alt="An orange ball of yarn on striped bed linen" loading="lazy"></figure>
+        <span class="sq c-deep"><b>Lambswool yarn</b><span>€9 a ball</span></span>
+      </a></li>
+      <li><a class="pair" href="#cushions">
+        <figure class="pic"><img src="../photos/img/m62280241-1200.webp" srcset="../photos/img/m62280241-1200.webp 1200w, ../photos/img/m62280241-1800.webp 1800w" sizes="(max-width: 639px) 260px, 380px" alt="Linen cushions on a dark leather sofa" loading="lazy"></figure>
+        <span class="sq ground-surface"><b>Linen cushions</b><span>€46</span></span>
+      </a></li>
+      <li><a class="pair" href="#thread">
+        <figure class="pic"><img src="../photos/img/m61847014-1200.webp" srcset="../photos/img/m61847014-1200.webp 1200w, ../photos/img/m61847014-1800.webp 1800w" sizes="(max-width: 639px) 260px, 380px" alt="Wooden spools of coloured thread heaped together" loading="lazy"></figure>
+        <span class="sq c-soft"><b>Cotton thread</b><span>€4 a spool</span></span>
+      </a></li>
+  </ul>
+  </div>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

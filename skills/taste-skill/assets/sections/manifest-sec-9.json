@@ -266,5 +266,34 @@
    "reveal:up"
   ],
   "summary": "The journal shows one item and nothing else: one 21:9 photograph across the columns and under it one sentence in the display face at 40 to 48px that ends in its link, the date small at the right of its first line; the heading is for screen readers only; on a phone a 4:5 crop, the sentence at 28px and the date under it."
+ },
+ {
+  "id": "sec-shop-colour-squares-between-products",
+  "file": "assets/sections/sec-shop-colour-squares-between-products.html",
+  "kinds": [
+   "product",
+   "studio"
+  ],
+  "form": "shop",
+  "needs": {
+   "photos": "6, 1:1",
+   "goods": "6: a name of at most 3 words and a price",
+   "lead": "none",
+   "demoPhotos": [
+    "assets/photos/img/m62084632-1200.webp",
+    "assets/photos/img/m61820493-1200.webp",
+    "assets/photos/img/m62278645-1200.webp",
+    "assets/photos/img/m62097789-1200.webp",
+    "assets/photos/img/m62280241-1200.webp",
+    "assets/photos/img/m61847014-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:clip",
+   "hover:zoom"
+  ],
+  "summary": "The new goods as one block of twelve squares that touch, two rows of six on the columns: a product photograph, then a square of flat colour carrying that product's name and price at its lower left, six colours of the palette in turn; a photograph and its square are one link; on a phone a square is half the columns and the six pairs stack."
  }
 ]
