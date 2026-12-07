@@ -185,6 +185,28 @@
     "menu:sheet"
    ],
    "summary": "A quiet bar with no button, clear over the hero photograph and solid once the hero has passed; it leaves on the way down and returns on the way up. The booking action lives outside the bar as an upright tab fixed to the right screen edge at mid height, always in reach. On a phone the tab is a bar across the foot."
+  },
+  {
+   "id": "nav-pills-row",
+   "part": "nav",
+   "file": "assets/parts/nav-pills-row.html",
+   "kinds": [
+    "place",
+    "product",
+    "gaming",
+    "service"
+   ],
+   "needs": {
+    "links": "3 to 5",
+    "action": 1,
+    "note": "at most six pills in all"
+   },
+   "motion": [
+    "scroll:ground-slides-in",
+    "hover:pill-fills",
+    "menu:sheet"
+   ],
+   "summary": "No bar: the name stands alone at the left and every destination is its own outlined pill in a centred row, the page you are on filled, the action a pill in the accent at the right. Once the page moves, a ground slides in behind the row so the pills stay readable over what passes. On a phone one Menu pill opens the others as a stack of large pills on a sheet."
   }
  ]
 }
