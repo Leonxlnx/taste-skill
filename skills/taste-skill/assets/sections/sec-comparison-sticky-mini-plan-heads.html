@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-comparison-sticky-mini-plan-heads</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-comparison-sticky-mini-plan-heads: a long plan table whose heads stay in view. The heading and one line; then
+   the table on the page's twelve columns: row labels on columns 1 to 3, three plans on 4 to 6, 7 to 9 and 10 to 12.
+   The plan heads are small cards on the inverse ground (radius 12, 64px tall: the name and the price), and the row
+   holding them (a direct child of the table, so it can stick the table's whole height) sticks under the page's bar while the 17 rows scroll past, so a value is never far from its plan.
+   Groups open with their name; rows are parted by space, no rules. Each plan's button closes its column. On a
+   phone the three columns stay, narrow, and the heads shrink to the name over the price. Fits software or a service
+   with three plans and a long list of differences. */
+[data-pattern="sec-comparison-sticky-mini-plan-heads"] {
+  & .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  & .head { display: grid; gap: var(--s-4); }
+  & h2 { max-width: 16ch; }
+  & .head p { font-size: var(--t-lead); line-height: 1.5; color: var(--muted); max-width: 40ch; }
+  & .tbl { margin-top: var(--head-gap); }
+  & [role="row"] { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+  & [role="rowheader"], & .lab { grid-column: 1 / span 3; }
+  & .c1 { grid-column: 4 / span 3; }
+  & .c2 { grid-column: 7 / span 3; }
+  & .c3 { grid-column: 10 / span 3; }
+  & .top { position: sticky; top: var(--nav, 0px); z-index: 2; padding-block: var(--s-3) var(--s-2); background: var(--bg); }
+  & .top [role="columnheader"] { display: flex; flex-direction: column; justify-content: center; min-height: 64px; padding: var(--s-3) var(--s-4); border-radius: var(--r-md); background: var(--surface); color: var(--ink); text-align: left; }
+  & .top .c2 { background: var(--p-inv-bg); color: var(--p-inv-ink); }
+  & .top b { font-weight: 500; }
+  & .top [role="columnheader"] > span { font-size: var(--t-small); color: var(--muted); }
+  & .top .c2 > span { color: var(--p-inv-muted); }
+  & .grp { padding: var(--s-7) 0 var(--s-2); }
+  & .grp [role="rowheader"] { grid-column: 1 / -1; font-size: 20px; font-weight: 500; }
+  & .r { padding-block: 12px; align-items: center; }
+  & .r [role="rowheader"] { color: var(--muted); }
+  & .r [role="cell"] { padding-inline: var(--s-4); }
+  & .y { display: inline-grid; color: var(--ink); vertical-align: middle; margin-left: -5px; }
+  & .y svg { display: block; }
+  & .n { color: var(--muted); }
+  & .foot { margin-top: var(--s-6); }
+  & .foot [role="cell"] { padding-inline: var(--s-4); }
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-comparison-sticky-mini-plan-heads"] [role="row"] { grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr)); column-gap: var(--s-2); }
+  [data-pattern="sec-comparison-sticky-mini-plan-heads"] :is([role="rowheader"], .lab) { grid-column: 1; }
+  [data-pattern="sec-comparison-sticky-mini-plan-heads"] .c1 { grid-column: 2; }
+  [data-pattern="sec-comparison-sticky-mini-plan-heads"] .c2 { grid-column: 3; }
+  [data-pattern="sec-comparison-sticky-mini-plan-heads"] .c3 { grid-column: 4; }
+  [data-pattern="sec-comparison-sticky-mini-plan-heads"] .top [role="columnheader"] { min-height: 56px; padding: var(--s-2); font-size: var(--t-small); }
+  [data-pattern="sec-comparison-sticky-mini-plan-heads"] .top [role="columnheader"] > span { font-size: 12px; }
+  [data-pattern="sec-comparison-sticky-mini-plan-heads"] .r { font-size: var(--t-small); }
+  [data-pattern="sec-comparison-sticky-mini-plan-heads"] .r [role="cell"], [data-pattern="sec-comparison-sticky-mini-plan-heads"] .foot [role="cell"] { padding-inline: var(--s-2); }
+  [data-pattern="sec-comparison-sticky-mini-plan-heads"] .foot { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-3); }
+  [data-pattern="sec-comparison-sticky-mini-plan-heads"] .foot :is(.lab, .c1, .c2, .c3) { grid-column: 1; padding: 0; }
+  [data-pattern="sec-comparison-sticky-mini-plan-heads"] .foot .lab { display: none; }
+  [data-pattern="sec-comparison-sticky-mini-plan-heads"] .foot .btn { width: 100%; }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-comparison-sticky-mini-plan-heads" class="brand-service ground-base">
+<div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">Plans for every size of practice</h2>
+      <p data-reveal="up">All three take bookings and payments. The difference is how many of you share them.</p>
+    </div>
+    <div class="tbl" role="table" aria-label="What each Hollis plan includes" data-reveal="up">
+        <div role="row" class="top"><span role="cell" class="lab"><span class="sr">Plan</span></span><span role="columnheader" class="c1"><b>Solo</b><span>€29 a month</span></span><span role="columnheader" class="c2"><b>Practice</b><span>€79 a month</span></span><span role="columnheader" class="c3"><b>Group</b><span>€190 a month</span></span></div>
+        <div role="row" class="grp"><span role="rowheader">Bookings</span></div>
+        <div role="row" class="r"><span role="rowheader">Online booking page</span><span role="cell" class="c1"><span class="y"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></span><span role="cell" class="c2"><span class="y"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></span><span role="cell" class="c3"><span class="y"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></span></div>
+        <div role="row" class="r"><span role="rowheader">Calendars</span><span role="cell" class="c1">1</span><span role="cell" class="c2">5</span><span role="cell" class="c3">Unlimited</span></div>
+        <div role="row" class="r"><span role="rowheader">Text reminders a month</span><span role="cell" class="c1">100</span><span role="cell" class="c2">1,000</span><span role="cell" class="c3">Unlimited</span></div>
+        <div role="row" class="r"><span role="rowheader">Waiting list</span><span role="cell" class="c1"><span class="n" aria-label="Not included">–</span></span><span role="cell" class="c2"><span class="y"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></span><span role="cell" class="c3"><span class="y"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></span></div>
+        <div role="row" class="r"><span role="rowheader">Deposits at booking</span><span role="cell" class="c1"><span class="y"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></span><span role="cell" class="c2"><span class="y"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></span><span role="cell" class="c3"><span class="y"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></span></div>
+        <div role="row" class="grp"><span role="rowheader">Records</span></div>
+        <div role="row" class="r"><span role="rowheader">Notes for each patient</span><span role="cell" class="c1"><span class="y"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></span><span role="cell" class="c2"><span class="y"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></span><span role="cell" class="c3"><span class="y"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></span></div>
+        <div role="row" class="r"><span role="rowheader">Forms before the visit</span><span role="cell" class="c1"><span class="n" aria-label="Not included">–</span></span><span role="cell" class="c2"><span class="y"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></span><span role="cell" class="c3"><span class="y"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></span></div>
+        <div role="row" class="r"><span role="rowheader">Notes shared between staff</span><span role="cell" class="c1"><span class="n" aria-label="Not included">–</span></span><span role="cell" class="c2"><span class="y"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></span><span role="cell" class="c3"><span class="y"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></span></div>
+        <div role="row" class="r"><span role="rowheader">Treatment plans</span><span role="cell" class="c1"><span class="n" aria-label="Not included">–</span></span><span role="cell" class="c2"><span class="y"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></span><span role="cell" class="c3"><span class="y"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></span></div>
+        <div role="row" class="grp"><span role="rowheader">Payments</span></div>
+        <div role="row" class="r"><span role="rowheader">Card payments</span><span role="cell" class="c1"><span class="y"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></span><span role="cell" class="c2"><span class="y"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></span><span role="cell" class="c3"><span class="y"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></span></div>
+        <div role="row" class="r"><span role="rowheader">Invoices</span><span role="cell" class="c1"><span class="y"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></span><span role="cell" class="c2"><span class="y"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></span><span role="cell" class="c3"><span class="y"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></span></div>
+        <div role="row" class="r"><span role="rowheader">Insurance claims</span><span role="cell" class="c1"><span class="n" aria-label="Not included">–</span></span><span role="cell" class="c2"><span class="n" aria-label="Not included">–</span></span><span role="cell" class="c3"><span class="y"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></span></div>
+        <div role="row" class="r"><span role="rowheader">Reports</span><span role="cell" class="c1">Monthly</span><span role="cell" class="c2">Weekly</span><span role="cell" class="c3">Live, with exports</span></div>
+        <div role="row" class="grp"><span role="rowheader">Account</span></div>
+        <div role="row" class="r"><span role="rowheader">Help</span><span role="cell" class="c1">Email</span><span role="cell" class="c2">Email and chat</span><span role="cell" class="c3">A named person</span></div>
+        <div role="row" class="r"><span role="rowheader">Single sign-on</span><span role="cell" class="c1"><span class="n" aria-label="Not included">–</span></span><span role="cell" class="c2"><span class="n" aria-label="Not included">–</span></span><span role="cell" class="c3"><span class="y"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></span></div>
+        <div role="row" class="foot"><span role="cell" class="lab"></span><span role="cell" class="c1"><a class="btn btn--secondary" href="#solo">Choose Solo</a></span><span role="cell" class="c2"><a class="btn btn--primary" href="#practice">Choose Practice</a></span><span role="cell" class="c3"><a class="btn btn--secondary" href="#group">Choose Group</a></span></div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
