@@ -65,7 +65,15 @@
    ],
    "aligns": [
     "left"
-   ]
+   ],
+   "sig": {
+    "text": "left",
+    "align": "left",
+    "media": "right",
+    "bleed": false,
+    "h1": "quiet",
+    "height": "screen"
+   }
   },
   {
    "id": "chooser",
@@ -137,7 +145,15 @@
    ],
    "aligns": [
     "centre"
-   ]
+   ],
+   "sig": {
+    "text": "centre",
+    "align": "centre",
+    "media": "below",
+    "bleed": false,
+    "h1": "quiet",
+    "height": "screen"
+   }
   },
   {
    "id": "map-ground",
@@ -200,7 +216,15 @@
    ],
    "aligns": [
     "left"
-   ]
+   ],
+   "sig": {
+    "text": "left",
+    "align": "left",
+    "media": "right",
+    "bleed": false,
+    "h1": "quiet",
+    "height": "screen"
+   }
   },
   {
    "id": "cell-grid",
@@ -270,7 +294,15 @@
    ],
    "aligns": [
     "left"
-   ]
+   ],
+   "sig": {
+    "text": "left",
+    "align": "left",
+    "media": "right",
+    "bleed": false,
+    "h1": "quiet",
+    "height": "screen"
+   }
   },
   {
    "id": "list-hero",
@@ -338,7 +370,15 @@
    ],
    "aligns": [
     "left"
-   ]
+   ],
+   "sig": {
+    "text": "left",
+    "align": "left",
+    "media": "below",
+    "bleed": false,
+    "h1": "quiet",
+    "height": "screen"
+   }
   },
   {
    "id": "badge-on-field",
@@ -406,7 +446,15 @@
    ],
    "aligns": [
     "centre"
-   ]
+   ],
+   "sig": {
+    "text": "centre",
+    "align": "centre",
+    "media": "above",
+    "bleed": false,
+    "h1": "quiet",
+    "height": "screen"
+   }
   },
   {
    "id": "slider-stage",
@@ -421,7 +469,7 @@
     "service": 1
    },
    "needs": [
-    "photo"
+    "photo|setting"
    ],
    "carry": [
     "list",
@@ -475,7 +523,15 @@
    ],
    "aligns": [
     "left"
-   ]
+   ],
+   "sig": {
+    "text": "over",
+    "align": "left",
+    "media": "behind",
+    "bleed": true,
+    "h1": "quiet",
+    "height": "screen"
+   }
   },
   {
    "id": "picture-wall",
@@ -490,7 +546,7 @@
     "gaming": 1
    },
    "needs": [
-    "photo"
+    "photo|setting"
    ],
    "carry": [
     "photos",
@@ -543,7 +599,15 @@
    ],
    "aligns": [
     "centre"
-   ]
+   ],
+   "sig": {
+    "text": "centre",
+    "align": "centre",
+    "media": "none",
+    "bleed": false,
+    "h1": "quiet",
+    "height": "screen"
+   }
   },
   {
    "id": "plain-document",
@@ -608,7 +672,15 @@
    ],
    "aligns": [
     "left"
-   ]
+   ],
+   "sig": {
+    "text": "left",
+    "align": "left",
+    "media": "none",
+    "bleed": false,
+    "h1": "quiet",
+    "height": "screen"
+   }
   }
  ]
 }

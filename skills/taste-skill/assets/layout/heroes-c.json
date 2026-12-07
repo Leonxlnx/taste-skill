@@ -83,7 +83,15 @@
     "a neutral face at this size (it reads as a default): take a pairing with character",
     "a photograph behind the letters",
     "the lead and the button floating in the middle instead of standing on the foot line"
-   ]
+   ],
+   "sig": {
+    "text": "left",
+    "align": "left",
+    "media": "none",
+    "bleed": false,
+    "h1": "display",
+    "height": "screen"
+   }
   },
   {
    "id": "stepped-type",
@@ -153,7 +161,15 @@
     "more than two lines, or a headline that does not break into two phrases",
     "a lead longer than three short lines in the notch",
     "the picture starting on the left line instead of the step"
-   ]
+   ],
+   "sig": {
+    "text": "left",
+    "align": "left",
+    "media": "below",
+    "bleed": false,
+    "h1": "display",
+    "height": "screen"
+   }
   },
   {
    "id": "wordmark-poster",
@@ -226,7 +242,15 @@
     "no word about what the place sells: the second line says it",
     "the name again as a logo in the header",
     "a photograph behind the name"
-   ]
+   ],
+   "sig": {
+    "text": "left",
+    "align": "left",
+    "media": "right",
+    "bleed": false,
+    "h1": "display",
+    "height": "screen"
+   }
   },
   {
    "id": "type-over-panel",
@@ -242,7 +266,7 @@
     "gaming": 1
    },
    "needs": [
-    "photo|art"
+    "photo|art|setting"
    ],
    "avoid": [
     "ui"
@@ -296,7 +320,15 @@
     "type and picture in similar tones: the letters hold on both grounds in one colour",
     "a scrim or a box behind the letters",
     "three lines"
-   ]
+   ],
+   "sig": {
+    "text": "left",
+    "align": "left",
+    "media": "right",
+    "bleed": false,
+    "h1": "display",
+    "height": "screen"
+   }
   },
   {
    "id": "wordmark-top",
@@ -367,7 +399,15 @@
     "a wordmark so tall the picture starts below the middle of the screen",
     "nothing but the name on the first screen: the sentence beside the picture says what the business is",
     "a neutral text face: the name needs a face with character"
-   ]
+   ],
+   "sig": {
+    "text": "left",
+    "align": "left",
+    "media": "below",
+    "bleed": false,
+    "h1": "display",
+    "height": "screen"
+   }
   },
   {
    "id": "masthead",
@@ -383,7 +423,7 @@
     "software": 0
    },
    "needs": [
-    "photo|art"
+    "photo|art|setting"
    ],
    "avoid": [
     "ui"
@@ -442,7 +482,15 @@
     "the band taller than 40% of the screen",
     "the lead picture cropped to a sliver",
     "rules anywhere but around the nav row"
-   ]
+   ],
+   "sig": {
+    "text": "centre",
+    "align": "centre",
+    "media": "left",
+    "bleed": false,
+    "h1": "display",
+    "height": "screen"
+   }
   },
   {
    "id": "number-led",
@@ -526,7 +574,15 @@
     "a figure over five characters",
     "bars without values, or more than six",
     "a count-up that loops or runs longer than 1.5 s"
-   ]
+   ],
+   "sig": {
+    "text": "left",
+    "align": "left",
+    "media": "none",
+    "bleed": false,
+    "h1": "display",
+    "height": "screen"
+   }
   },
   {
    "id": "headline-photo-strip",
@@ -600,7 +656,15 @@
     "a caption on every photograph",
     "fewer than three photographs (that is a split), or more than five",
     "the strip as a slider on a phone: it stands two by two"
-   ]
+   ],
+   "sig": {
+    "text": "left",
+    "align": "left",
+    "media": "left",
+    "bleed": false,
+    "h1": "large",
+    "height": "screen"
+   }
   },
   {
    "id": "marquee-name",
@@ -673,7 +737,15 @@
     "a photograph with a busy ground as the subject: cut it out, or match its ground to the field",
     "letters crossing a face",
     "no still state: the name rests on the left line"
-   ]
+   ],
+   "sig": {
+    "text": "over",
+    "align": "left",
+    "media": "behind",
+    "bleed": false,
+    "h1": "display",
+    "height": "screen"
+   }
   },
   {
    "id": "title-page",
@@ -750,7 +822,15 @@
     "a business that has to explain itself in a paragraph",
     "capitals in a monospace face for the rows",
     "numerals that mean nothing next to rows that are not in that order on the page"
-   ]
+   ],
+   "sig": {
+    "text": "centre",
+    "align": "centre",
+    "media": "none",
+    "bleed": false,
+    "h1": "display",
+    "height": "screen"
+   }
   },
   {
    "id": "side-spine",
@@ -766,7 +846,7 @@
     "product": 1
    },
    "needs": [
-    "photo|art|film"
+    "photo|art|film|setting"
    ],
    "avoid": [
     "ui"
@@ -823,7 +903,15 @@
     "a headline on the picture as well",
     "the spine in a grey or the page's own colour: it is the one colour field",
     "a picture whose subject stands behind the spine or the box"
-   ]
+   ],
+   "sig": {
+    "text": "over",
+    "align": "left",
+    "media": "behind",
+    "bleed": true,
+    "h1": "display",
+    "height": "screen"
+   }
   }
  ]
 }

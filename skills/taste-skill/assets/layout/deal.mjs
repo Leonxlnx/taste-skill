@@ -59,8 +59,6 @@ const gaming = type === 'software' && (opt('kind') === 'gaming' || opt('type') =
 const has = new Set(given ? given.concat('ground') : (gaming ? ['ground'] : (HAS[type] || [])));
 // A game can supply its actual playable window with --has ui.
 if (!gaming && has.delete('setting')) has.add('photo');   // only a game has a setting: on any other page it is a photograph
-// a game's setting is stills of its world: a template that needs a photograph takes them (moments.mjs hasFor reads it so)
-if (gaming && has.has('setting')) has.add('photo');
 const weightKey = gaming ? 'gaming' : type;    // the types weights to read
 // an enquiry page's form is material too: a hero that needs form (the quote form beside the words) holds the page's one
 // action, so it is dealt only when that action is an enquiry

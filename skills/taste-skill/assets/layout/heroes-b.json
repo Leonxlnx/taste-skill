@@ -81,7 +81,15 @@
    ],
    "aligns": [
     "centre"
-   ]
+   ],
+   "sig": {
+    "text": "centre",
+    "align": "centre",
+    "media": "none",
+    "bleed": false,
+    "h1": "large",
+    "height": "screen"
+   }
   },
   {
    "id": "split-halves",
@@ -153,7 +161,15 @@
    ],
    "aligns": [
     "left"
-   ]
+   ],
+   "sig": {
+    "text": "right",
+    "align": "left",
+    "media": "left",
+    "bleed": false,
+    "h1": "large",
+    "height": "screen"
+   }
   },
   {
    "id": "object-then-words",
@@ -233,7 +249,15 @@
    ],
    "aligns": [
     "centre"
-   ]
+   ],
+   "sig": {
+    "text": "centre",
+    "align": "centre",
+    "media": "none",
+    "bleed": false,
+    "h1": "quiet",
+    "height": "screen"
+   }
   },
   {
    "id": "prompt-centre",
@@ -314,7 +338,15 @@
    ],
    "aligns": [
     "centre"
-   ]
+   ],
+   "sig": {
+    "text": "over",
+    "align": "centre",
+    "media": "behind",
+    "bleed": true,
+    "h1": "quiet",
+    "height": "screen"
+   }
   },
   {
    "id": "object-stage",
@@ -379,7 +411,15 @@
    ],
    "aligns": [
     "centre"
-   ]
+   ],
+   "sig": {
+    "text": "centre",
+    "align": "centre",
+    "media": "below",
+    "bleed": false,
+    "h1": "quiet",
+    "height": "screen"
+   }
   },
   {
    "id": "object-flank",
@@ -444,7 +484,15 @@
    ],
    "aligns": [
     "left"
-   ]
+   ],
+   "sig": {
+    "text": "left",
+    "align": "left",
+    "media": "below",
+    "bleed": false,
+    "h1": "quiet",
+    "height": "screen"
+   }
   },
   {
    "id": "diptych",
@@ -509,7 +557,15 @@
    ],
    "aligns": [
     "left"
-   ]
+   ],
+   "sig": {
+    "text": "over",
+    "align": "left",
+    "media": "behind",
+    "bleed": false,
+    "h1": "quiet",
+    "height": "screen"
+   }
   },
   {
    "id": "split-form",
@@ -582,7 +638,15 @@
    ],
    "aligns": [
     "left"
-   ]
+   ],
+   "sig": {
+    "text": "left",
+    "align": "left",
+    "media": "none",
+    "bleed": false,
+    "h1": "quiet",
+    "height": "screen"
+   }
   },
   {
    "id": "centred-tile-arc",
@@ -648,7 +712,15 @@
    ],
    "aligns": [
     "centre"
-   ]
+   ],
+   "sig": {
+    "text": "centre",
+    "align": "centre",
+    "media": "below",
+    "bleed": false,
+    "h1": "quiet",
+    "height": "screen"
+   }
   },
   {
    "id": "centred-scatter",
@@ -719,7 +791,15 @@
    ],
    "aligns": [
     "centre"
-   ]
+   ],
+   "sig": {
+    "text": "centre",
+    "align": "centre",
+    "media": "none",
+    "bleed": false,
+    "h1": "large",
+    "height": "screen"
+   }
   },
   {
    "id": "giant-word-behind",
@@ -790,7 +870,15 @@
    ],
    "aligns": [
     "centre"
-   ]
+   ],
+   "sig": {
+    "text": "over",
+    "align": "left",
+    "media": "behind",
+    "bleed": false,
+    "h1": "display",
+    "height": "screen"
+   }
   },
   {
    "id": "door-row",
@@ -853,7 +941,15 @@
    ],
    "aligns": [
     "left"
-   ]
+   ],
+   "sig": {
+    "text": "left",
+    "align": "left",
+    "media": "below",
+    "bleed": false,
+    "h1": "quiet",
+    "height": "screen"
+   }
   }
  ]
 }

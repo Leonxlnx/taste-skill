@@ -1086,7 +1086,7 @@ if (cmd === 'deal') {
   // (a template from a group fragment, heroes-<g>.json, is built whole with its own ground, picture or type: a dealt
   // gradient or effect goes behind it only when its entry lists a tech ground, as a type-led one on a plain ground does)
   const ownHero = !!heroFiles.css && !(hero.grounds || []).some(g => g && g.only === 'tech');
-  const occupiedHero = variant === 'wide' || hero.window && assets.has('ui') || ['photo','film','place','collage','triptych'].includes(hero.id) || ['split','product'].includes(hero.id) && (assets.has('photo') || page === 'gaming' && assets.has('setting')) || ownHero;
+  const occupiedHero = variant === 'wide' || hero.window && assets.has('ui') || ['photo','film','place','collage','triptych'].includes(hero.id) || ['split','product'].includes(hero.id) && assets.has('photo') || ownHero;
   // heroTaken: a product window, a full-bleed photograph or a drawn world fills the hero, so a show gradient there would
   // glow behind the product view (mockup-glow) or vanish under the picture; it goes to the closing band (r11 Lumen, Moss)
   let { parts, gradient, demo, tools } = dealContent({ page, hardware: trade === 'hardware' || ['hardware','device'].includes(pageArg),

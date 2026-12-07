@@ -129,8 +129,7 @@ assert.deepEqual(JSON.parse(cli('scripts/effects.mjs', 'pick', '--page', 'produc
   for (const temper of ['quiet', 'lively']) {
     evenOver('software with its UI (' + temper + ')', stats('--type', 'software', '--kind', 'software', '--has', 'ui', '--temper', temper), fitIds('software', ['ui']));
     evenOver('a service with photographs and a film (' + temper + ')', stats('--type', 'service', '--kind', 'service', '--has', 'photo,film', '--temper', temper), fitIds('service', ['photo', 'film']));
-    // a game's setting is stills of its world: the templates that need a photograph take it
-    evenOver('a lively game with its setting (' + temper + ')', stats('--type', 'software', '--kind', 'gaming', '--has', 'setting', '--illustrate', '--temper', temper), fitIds('gaming', ['setting', 'photo']));
+    evenOver('a lively game with its setting (' + temper + ')', stats('--type', 'software', '--kind', 'gaming', '--has', 'setting', '--illustrate', '--temper', temper), fitIds('gaming', ['setting']));
     // a place deals the place hero among every template that takes a place; its five forms are even when it is dealt
     evenOver('a place with photographs and a priced list (' + temper + ')', stats('--type', 'place', '--kind', 'place', '--has', 'photo', '--carry', 'list,photos', '--temper', temper), fitIds('place', ['photo'], ['list', 'photos']));
     even('the place forms (' + temper + ')', shares(stats('--type', 'place', '--kind', 'place', '--has', 'photo', '--hero', 'place', '--temper', temper), 'place forms'), ['band', 'bleed', 'split', 'name', 'foot']);
@@ -162,7 +161,9 @@ const planned = (kind,...args) => {
   cli('scripts/start.mjs','plan','--page',kind,'--temper','quiet','--effect','ask','--seed','effect-fit','--no-recent',...args);
   return JSON.parse(fs.readFileSync(path.join(dir,'.taste-skill','plan.json'),'utf8'));
 };
-assert.equal(planned('software','--has','ui','--view','wide').effect,null);
+// (a type-led template that lists a tech ground may take one: fold-heroes)
+{ const wide = planned('software','--has','ui','--view','wide'), entry = loadHeroes(path.join(root,'assets/layout')).heroes.find(h => h.id === wide.hero);
+  if (entry.window || !(entry.grounds || []).some(g => g.only === 'tech')) assert.equal(wide.effect,null,wide.hero + ' took an effect'); }
 // A hero the brief prescribes is planned as given (#223), every time, so deal-drift holds the page to it; an unknown id stops.
 for (let i = 0; i < 3; i++) assert.equal(planned('software','--has','ui','--hero','statement').hero,'statement','start.mjs plan --hero statement');
 assert.equal(planned('place','--hero','photo').hero,'photo');
@@ -328,10 +329,13 @@ for (const page of ['software', 'tech', 'gaming', 'product', 'service', 'place']
   const state=fs.readFileSync(shared,'utf8');
   const crowded = path.join(dir,'constrained-recent.json');
   const local = path.join(dir,'constrained-project.json');
-  const firstFresh = eligible[0].id;
-  fs.writeFileSync(crowded,JSON.stringify({heroes:eligible.slice(1).map(h=>h.id)}));
+  // a pool small enough for the shared file (6 heroes) to hold all but one: a device page with its UI
+  const small = runIn('assets/layout/deal.mjs',dir,['--type','product','--kind','tech','--has','ui','--stats','50']).match(/^fitting heroes: \d+ \((.*)\)$/m)[1].split(', ');
+  assert.ok(small.length >= 2 && small.length <= 7, 'the small pool: ' + small.join(', '));
+  const firstFresh = small[0];
+  fs.writeFileSync(crowded,JSON.stringify({heroes:small.slice(1)}));
   fs.writeFileSync(local,JSON.stringify({heroes:[firstFresh]}));
-  const result = JSON.parse(runIn('assets/layout/deal.mjs',dir,['--type','software','--has','ui,photo,film,ground,art','--history',local,'--json'],crowded));
+  const result = JSON.parse(runIn('assets/layout/deal.mjs',dir,['--type','product','--kind','tech','--has','ui','--history',local,'--json'],crowded));
   assert.equal(result.hero.id,firstFresh,'project recency cannot consume the last machine-fresh candidate');
   const distribution=(subjects)=> runIn('assets/layout/deal.mjs',dir,['--type','software','--has','ui,photo','--subjects',String(subjects),'--stats','600']);
   assert(!distribution(1).includes('triptych'));

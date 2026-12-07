@@ -74,7 +74,15 @@
     "a white card or a scrim under the words",
     "two buttons",
     "a pale sky behind white header words: set data-header=\"bar\""
-   ]
+   ],
+   "sig": {
+    "text": "over",
+    "align": "left",
+    "media": "behind",
+    "bleed": true,
+    "h1": "display",
+    "height": "screen"
+   }
   },
   {
    "id": "bleed-centre",
@@ -151,7 +159,15 @@
     "a lead of two lines",
     "a picture with no subject: a stock landscape under a slogan",
     "two buttons side by side outside software"
-   ]
+   ],
+   "sig": {
+    "text": "over",
+    "align": "centre",
+    "media": "behind",
+    "bleed": true,
+    "h1": "large",
+    "height": "screen"
+   }
   },
   {
    "id": "facts-rail",
@@ -225,7 +241,15 @@
     "boxes, chips or rules round the facts",
     "a lead as well: the rail says it",
     "the same facts again in the next section"
-   ]
+   ],
+   "sig": {
+    "text": "over",
+    "align": "left",
+    "media": "behind",
+    "bleed": true,
+    "h1": "large",
+    "height": "screen"
+   }
   },
   {
    "id": "shaped-window",
@@ -240,7 +264,7 @@
     "gaming": 1
    },
    "needs": [
-    "photo|art"
+    "photo|art|setting"
    ],
    "avoid": [],
    "h1": {
@@ -300,7 +324,15 @@
     "a shape that crops the face or the product: the subject sits in the middle with room at the edges",
     "a wide scene in a narrow arch",
     "the headline over the picture"
-   ]
+   ],
+   "sig": {
+    "text": "left",
+    "align": "left",
+    "media": "right",
+    "bleed": false,
+    "h1": "display",
+    "height": "screen"
+   }
   },
   {
    "id": "inset-frame",
@@ -373,7 +405,15 @@
     "a white card on top of the framed picture",
     "the words over the subject: move them to the plain part (data-calm)",
     "left-aligned words inside the frame: they leave the page's left line"
-   ]
+   ],
+   "sig": {
+    "text": "over",
+    "align": "centre",
+    "media": "behind",
+    "bleed": false,
+    "h1": "quiet",
+    "height": "screen"
+   }
   }
  ]
 }
