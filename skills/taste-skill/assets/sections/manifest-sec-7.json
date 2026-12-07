@@ -793,5 +793,33 @@
    "reveal:stagger"
   ],
   "summary": "A centred two-line h2 with one sentence and a button over one row of three unlike crops at one height on the wrap lines: the room wide on columns 1-6, a detail as a narrow upright sliver on columns 7-8, a tall crop on columns 9-12; on a phone the wide photograph runs across and the sliver and the tall crop stand side by side under it."
+ },
+ {
+  "id": "sec-team-one-shape-photo-grid",
+  "file": "assets/sections/sec-team-one-shape-photo-grid.html",
+  "kinds": [
+   "place",
+   "product",
+   "service"
+  ],
+  "form": "team",
+  "needs": {
+   "people": "8 people (or 4, or 12): a name and a trade of 1-2 words each",
+   "photos": "one photograph per person that stands a 3:2 crop with round ends: what they make or sell, or a portrait where the brief brings them",
+   "line": "one sentence of 8-12 words beside the h2",
+   "demoPhotos": [
+    "assets/photos/img/m45733773-1200.webp",
+    "assets/photos/img/m99398571-1200.webp",
+    "assets/photos/img/m61808808-1200.webp",
+    "assets/photos/img/m62054126-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "hover:scale"
+  ],
+  "summary": "Eight people in one shape: the h2 at the left with one line at the right, then four columns by two rows, each person a photograph cut to the same long shape with fully round ends (3:2), the name in the display face and the trade under it on the shape's left line, rows 56px apart; on a phone two columns."
  }
 ]

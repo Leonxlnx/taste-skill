@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-action="ink" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-team-one-shape-photo-grid</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-team-one-shape-photo-grid: eight people, one shape. The h2 at columns 1-5 and one line at columns 7-12; then
+   four columns by two rows: each person is a photograph of what they sell or make, cut to the same long rounded
+   shape (a 3:2 box with fully round ends), with the name in the display face and their trade under it, set left
+   on the shape's left line. The one shape makes eight unlike photographs a family; it is the only shape of its kind
+   on the page. Rows stand 56px apart. On a phone two columns. */
+[data-pattern="sec-team-one-shape-photo-grid"] {
+  & .top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; margin-bottom: var(--head-gap); }
+  & .top h2 { grid-column: 1 / span 5; margin: 0; }
+  & .side { grid-column: 7 / span 6; margin: 0; padding-top: 6px; }
+  & .side p { margin: 0; color: var(--muted); max-width: 36ch; }
+  & .crew { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-7); }
+  & .crew li { display: grid; gap: 2px; align-content: start; }
+  & .shape { position: relative; display: block; aspect-ratio: 3 / 2; margin-bottom: var(--s-4); overflow: clip; border-radius: 999px; }
+  & .shape img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale 900ms var(--m-out-ease); }
+  & .crew li:hover img { scale: 1.04; }
+  & .crew b { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(20px, 1.7vw, 24px); line-height: 1.2; }
+  & .stall { color: var(--muted); font-size: var(--t-small); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="sec-team-one-shape-photo-grid"] .crew li:hover img { scale: none; }
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-team-one-shape-photo-grid"] {
+    & .top { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-4); }
+    & .top h2, & .side { grid-column: 1; padding-top: 0; }
+    & .crew { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-4); row-gap: var(--s-6); }
+    & .shape { margin-bottom: var(--s-3); }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="stalls" data-pattern="sec-team-one-shape-photo-grid" class="brand-place ground-base">
+<div class="wrap">
+  <div class="top">
+    <h2 data-reveal="lines">Eight stalls, eight families</h2>
+    <div class="side" data-reveal="up"><p>Everyone here sells what they make or grow themselves.</p></div>
+  </div>
+  <ul class="crew" role="list" data-reveal="stagger">
+    <li><span class="shape"><img src="../photos/img/m45733773-1200.webp" alt="Crusty loaves heaped on a checked cloth at a market" loading="lazy"></span><b>Hendrik Maes</b><span class="stall">Bread</span></li>
+    <li><span class="shape"><img src="../photos/img/m99398571-1200.webp" alt="Espresso running from a double spout into two brown cups" loading="lazy"></span><b>Aisha Rahman</b><span class="stall">Coffee</span></li>
+    <li><span class="shape"><img src="../photos/img/m61808808-1200.webp" alt="Buckets of red and white carnations at a flower stall" loading="lazy"></span><b>Lies de Wit</b><span class="stall">Flowers</span></li>
+    <li><span class="shape"><img src="../photos/img/m62054126-1200.webp" alt="Two wheels of cheese on a stone shelf" loading="lazy"></span><b>Marco Bianchi</b><span class="stall">Cheese</span></li>
+    <li><span class="shape"><img src="../photos/img/m61665868-1200.webp" alt="Opened oysters on coarse salt with pink pepper" loading="lazy"></span><b>Yann Le Gall</b><span class="stall">Oysters</span></li>
+    <li><span class="shape"><img src="../photos/img/m62052193-1200.webp" alt="Black olives in a wooden bowl with a wooden scoop" loading="lazy"></span><b>Eleni Kosta</b><span class="stall">Olives</span></li>
+    <li><span class="shape"><img src="../photos/img/m62047006-1200.webp" alt="Brown and blue eggs on a crumpled linen cloth" loading="lazy"></span><b>Ruth Adeyemi</b><span class="stall">Eggs</span></li>
+    <li><span class="shape"><img src="../photos/img/m62125591-1200.webp" alt="A bowl of pasta on a wooden table with a glass behind" loading="lazy"></span><b>Paolo Conti</b><span class="stall">Fresh pasta</span></li>
+  </ul>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
