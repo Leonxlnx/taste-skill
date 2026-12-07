@@ -69,5 +69,24 @@
    "hover:button"
   ],
   "summary": "Three equal cards, one per way in: a line glyph, the name, one line and a field with the one command to run and a working copy button. Under them one quiet row of what it runs on and a link to the library."
+ },
+ {
+  "id": "sec-security-access-table-view",
+  "file": "assets/sections/sec-security-access-table-view.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "security",
+  "needs": {
+   "roles": "4-6 roles against 4 areas (edit, view or none), one time-limited",
+   "words": "a heading, one line, the last logged change"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up"
+  ],
+  "summary": "The product's own access screen across the page in a thin frame: five roles against four areas, a filled dot for edit, a ring for view, a dash for none, one time-limited role selected, the key and the last logged change at the foot."
  }
 ]
