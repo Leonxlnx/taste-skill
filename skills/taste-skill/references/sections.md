@@ -155,7 +155,7 @@ For photographs with words, see `sections-library.md`, Compositions. A pair can 
 In `street-large`, use the supplied street as the visit heading. With only a district, put it in the lead or fact line under one heading. Link the address where the visitor can find it. Align headings, rows, controls and picture edges to the wrap.
 
 - Link a room to its booking or a product to its order when that is the next task. Use a colour change or title underline for hover (`motion.md`).
-- **Main action.** Use the same words where the visitor books or orders. On a visit page, link the address to directions. The phone bar waits until the hero action scrolls away.
+- **Main action.** Use the same words where the visitor books or orders. On a visit page, link the address to directions. The phone bar waits until the hero action scrolls away and shows on the way up.
 - **List text at 16px:** menu rows, descriptions, room facts and hours at 16/24 at least (the muted
   colour, never a smaller size, marks a description); 13px only for a group label.
 - **Credits:** the one footer line that links the credits list (`photos.md`, Credits), never one
@@ -194,7 +194,8 @@ In `street-large`, use the supplied street as the visit heading. With only a dis
 - **Phone bar** (`nav.actionbar`, required): the order or booking as one full-width button; without
   either, Get directions (primary; "See the area" when the brief gives no street) and Call (secondary, only with a
   phone the brief gives). system.js keeps it off the phone's first screen until the hero's button has scrolled away,
-  and away from any screen that already shows one of its actions (`system.md`, Nav; `copy.md` rule 5).
+  away from any screen that already shows one of its actions (`system.md`, Nav; `copy.md` rule 5), and out of the way
+  while the visitor scrolls down: it comes back on the way up and at the page's end, so it never lies over the text.
 - **Notice line** (a florist's delivery cut-off, changed or holiday hours): one still 14px line with
   a number above the h1 (`layout-v4.md`), repeated where the fact belongs; never rotating.
 - **Splits** as dealt (7/5, 5/7, 6/6, mirrored once a page at most), top-aligned, the picture down to

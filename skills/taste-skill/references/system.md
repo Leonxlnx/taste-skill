@@ -107,7 +107,9 @@ The centred proof and close deal uses `.section-head--center` on the heading or 
   the nav's button moves into the sheet (system.css). system.js shows the bar only once the hero's
   main button has scrolled off the top, and hides it again while that button, or a link or button
   that does what one of the bar's does (the same address or the same words, such as the close's
-  booking button or the footer's directions), or the form it links to, is on the screen. The nav and hero may repeat their action. Keep a third copy off the same screen [action-repeat]. Hidden, it is off the screen and inert, so nothing in it takes the focus;
+  booking button or the footer's directions), or the form it links to, is on the screen, and while
+  the visitor scrolls down (it comes back on the way up and at the page's end): it never rides over
+  the text being read (the gate's bar-covers). The nav and hero may repeat their action. Keep a third copy off the same screen [action-repeat]. Hidden, it is off the screen and inert, so nothing in it takes the focus;
   it never hides while the focus is in it. The hero does not pad for it then. Without script the
   bar is simply always at the foot, over the page as it scrolls by; the hero and the footer pad for
   it, so it covers neither the first screen's button nor the page's end. Write it as the starter does, a child of `body` after the footer, and add no script of your own.
