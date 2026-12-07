@@ -1,0 +1,25 @@
+[
+ {
+  "id": "sec-product-tour-chapter-track-under-window",
+  "file": "assets/sections/sec-product-tour-chapter-track-under-window.html",
+  "kinds": [
+   "software",
+   "service",
+   "tech"
+  ],
+  "form": "product-tour",
+  "needs": {
+   "lead": "10-14 words",
+   "ui": "one app window with three or four states, one per chapter",
+   "list": "3-4 chapters: a name of one or two words and a note of 3-6 words each, with a length in seconds that sets the segment's width"
+  },
+  "motion": [
+   "click:tabs",
+   "reveal:lines",
+   "reveal:up",
+   "state:crossfade",
+   "loop:autoplay-pausable"
+  ],
+  "summary": "A tour played like a film with chapters: the h2 and one line over one app window across the wrap, and under it the window's chapter track, one segment per chapter as wide as the chapter is long, each a thin bar with its name and a short note. The open segment fills and the tour moves on; a pause button sits in the window's corner."
+ }
+]
