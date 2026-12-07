@@ -88,7 +88,10 @@ import { fileURLToPath } from 'node:url';
 import { startChrome, findBrowser, CPU_GL } from './lib/browser.mjs';
 import { createStaticServer, listenLocal } from './lib/serve.mjs';
 import { writeFile, ensureDir } from './lib/files.mjs';
-import { recentIds } from '../assets/layout/recent.mjs';
+// the machine's recent deals (recent.mjs), read when the kit has it: a copy of this file alone (the gate reads its moment
+// lists) deals as before
+let recentIds = () => [];
+try { ({ recentIds } = await import('../assets/layout/recent.mjs')); } catch { /* no recent deals */ }
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIR = path.join(ROOT, 'assets', 'moments');
