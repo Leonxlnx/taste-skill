@@ -9,14 +9,14 @@
 <link rel="stylesheet" href="../motion/motion.css">
 <link rel="stylesheet" href="../sections/sections.css">
 <style data-part>
-/* footer-address-large: a 12-column band at least 560px tall. Invitation columns 1 to 4 at the top; the address from
-   column 5 to the right edge, 104px lower, sized in vw so 18 characters fit their columns at every width; the foot
+/* footer-address-large: a 12-column band at least 560px tall. Invitation columns 1 to 5 at the top; the address from
+   column 6 (the split line) to the right edge, 104px lower, sized in vw so 18 characters fit their columns at every width; the foot
    row is pushed to the bottom by the band's own height. No rules. */
 [data-part="footer-address-large"] {
   padding-block: 112px var(--s-6); background: var(--bg); color: var(--ink);
   & .al { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); min-height: 480px; grid-template-rows: auto 1fr auto; }
-  & .al__say { grid-column: 1 / span 4; font: 500 28px/1.25 var(--font-display); letter-spacing: var(--display-tracking); max-width: 24ch; text-wrap: balance; }
-  & .al__to { grid-column: 5 / -1; grid-row: 1 / span 2; margin-top: 104px; align-self: start; }
+  & .al__say { grid-column: 1 / span 5; font: 500 28px/1.25 var(--font-display); letter-spacing: var(--display-tracking); max-width: 24ch; text-wrap: balance; }
+  & .al__to { grid-column: 6 / -1; grid-row: 1 / span 2; margin-top: 104px; align-self: start; }
   & .al__mail { display: inline-flex; align-items: center; min-height: 44px; padding-bottom: .12em; font: var(--display-weight) clamp(32px, 6.4vw, 92px)/1.1 var(--font-display); letter-spacing: var(--display-tracking); white-space: nowrap; background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size var(--m-sheet) var(--m-ease); }
   & .al__mail:is(:hover, :focus-visible) { background-size: 100% 2px; }
   & .al__note { margin-top: var(--s-5); color: var(--muted); max-width: 36ch; }
