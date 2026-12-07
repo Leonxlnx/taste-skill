@@ -117,11 +117,18 @@ assert.deepEqual(JSON.parse(cli('scripts/effects.mjs', 'pick', '--page', 'produc
     assert.ok(line, 'deal.mjs --stats prints no "' + what + ', a new folder each" line:\n' + out);
     return Object.fromEntries(line.split(', ').map(x => { const m = /^(\S+) (\d+)%$/.exec(x); return [m[1], Number(m[2])]; }));
   };
-  const even = (label, got, ids) => {
+  // (fix-27: the four forms the owner saw on nearly every page, an "often" hero entry and the place hero's bleed form,
+  // take a fifth of a share; every other one an even share of the rest)
+  const OFTEN = 0.2;
+  const even = (label, got, ids, often = []) => {
     assert.deepEqual(Object.keys(got).sort(), [...ids].sort(), label + ': dealt ' + JSON.stringify(got));
-    for (const id of ids) assert.ok(Math.abs(got[id] - 100 / ids.length) <= 12, label + ': ' + id + ' took ' + got[id] + '% where ' + Math.round(100 / ids.length) + '% is even: ' + JSON.stringify(got));
+    const total = ids.reduce((a, id) => a + (often.includes(id) ? OFTEN : 1), 0);
+    for (const id of ids) {
+      const want = 100 * (often.includes(id) ? OFTEN : 1) / total;
+      assert.ok(Math.abs(got[id] - want) <= 12, label + ': ' + id + ' took ' + got[id] + '% where ' + Math.round(want) + '% is its share: ' + JSON.stringify(got));
+    }
   };
-  const stats = (...flags) => cli('assets/layout/deal.mjs', ...flags, '--stats', '800');
+  const stats = (...flags) => cli('assets/layout/deal.mjs', ...flags, '--stats', '1500');
   // the heroes that fit, computed here from heroes.json and its fragments (fold-heroes): a type weight above 0, every
   // need met by the material, nothing avoided, every carry held, the triptych only with three subjects
   const { heroes: all } = loadHeroes(path.join(root, 'assets/layout'));
@@ -131,10 +138,12 @@ assert.deepEqual(JSON.parse(cli('scripts/effects.mjs', 'pick', '--page', 'produc
       && (x.carry || []).every(c => carry.includes(c)) && x.id !== 'triptych').map(x => x.id);
   };
   const fitting = out => (out.match(/^fitting heroes: \d+ \((.*)\)$/m) || [, ''])[1].split(', ').filter(Boolean).sort();
+  const oftenIds = all.filter(x => x.often).map(x => x.id);
   const evenOver = (label, out, ids) => {
     assert.deepEqual(fitting(out), [...ids].sort(), label + ': the dealer fitting heroes differ from heroes.json and its fragments');
-    even(label, shares(out, 'heroes'), ids);
+    even(label, shares(out, 'heroes'), ids, oftenIds);
   };
+  assert.deepEqual([...oftenIds].sort(), ['centred', 'photo', 'product', 'short-rise', 'split'], 'the often heroes: ' + oftenIds.join(', '));
   for (const kind of ['tech', 'product']) evenOver(kind + ' with a cut-out', stats('--type', 'product', '--kind', kind, '--has', 'object'), fitIds('product', ['object']));
   for (const temper of ['quiet', 'lively']) {
     evenOver('software with its UI (' + temper + ')', stats('--type', 'software', '--kind', 'software', '--has', 'ui', '--temper', temper), fitIds('software', ['ui']));
@@ -142,7 +151,7 @@ assert.deepEqual(JSON.parse(cli('scripts/effects.mjs', 'pick', '--page', 'produc
     evenOver('a lively game with its setting (' + temper + ')', stats('--type', 'software', '--kind', 'gaming', '--has', 'setting', '--illustrate', '--temper', temper), fitIds('gaming', ['setting']));
     // a place deals the place hero among every template that takes a place; its five forms are even when it is dealt
     evenOver('a place with photographs and a priced list (' + temper + ')', stats('--type', 'place', '--kind', 'place', '--has', 'photo', '--carry', 'list,photos', '--temper', temper), fitIds('place', ['photo'], ['list', 'photos']));
-    even('the place forms (' + temper + ')', shares(stats('--type', 'place', '--kind', 'place', '--has', 'photo', '--hero', 'place', '--temper', temper), 'place forms'), ['band', 'bleed', 'split', 'name', 'foot']);
+    even('the place forms (' + temper + ')', shares(stats('--type', 'place', '--kind', 'place', '--has', 'photo', '--hero', 'place', '--temper', temper), 'place forms'), ['band', 'bleed', 'split', 'name', 'foot'], ['bleed']);
   }
   // a hero that carries a list is dealt only when the copy notes hold one
   assert.ok(!fitting(stats('--type', 'place', '--has', 'photo')).includes('menu-board'), 'menu-board dealt without --carry list');
@@ -151,8 +160,12 @@ assert.deepEqual(JSON.parse(cli('scripts/effects.mjs', 'pick', '--page', 'produc
   const rowOut = stats('--type', 'software', '--kind', 'software', '--has', 'ui');
   const row = rowOut.match(/^heroes, in a row \(away from the last 6\): (.*)$/m)[1];
   const k = fitting(rowOut).length;
-  for (const m of row.matchAll(/(\S+) (\d+)%/g)) assert.ok(Math.abs(Number(m[2]) - 100 / k) <= 2, 'in a row: ' + row);
-  console.log('ok - the even deal: every fitting hero and place form takes a near-even share in a new folder, and takes turns in a row');
+  const inRow = [...row.matchAll(/(\S+) (\d+)%/g)].map(m => [m[1], Number(m[2])]);
+  assert.equal(inRow.length, k, 'in a row, every fitting hero takes a turn: ' + row);
+  const plain = inRow.filter(([id]) => !oftenIds.includes(id)).map(([, v]) => v), often = inRow.filter(([id]) => oftenIds.includes(id)).map(([, v]) => v);
+  for (const v of plain) assert.ok(Math.abs(v - plain.reduce((a, x) => a + x, 0) / plain.length) <= 2, 'in a row: ' + row);
+  for (const v of often) assert.ok(v < Math.min(...plain), 'in a row, an often hero as often as another: ' + row);
+  console.log('ok - the even deal: every fitting hero and place form takes its share in a new folder (the often ones a fifth), and takes turns in a row');
   // the axes (deal-1 item 3): the headline scale and the alignment are dealt per page within what the template takes
   // (heroes.json scales, aligns), evenly; a template with one alignment keeps it
   even('the centred hero\'s scales', shares(stats('--type', 'software', '--kind', 'software', '--has', 'ui', '--hero', 'centred'), 'scales'), ['quiet', 'large']);

@@ -935,6 +935,7 @@
   {
    "id": "short-rise",
    "name": "Short centred hero, the first project rising into the fold",
+   "often": "one of the four forms on nearly every page (a headline above a full-width boxed picture or window): dealt at a fifth of a share, and kept out while another often hero is recent",
    "from": "studios, agencies, game makers and event sites whose hero is only words and ends at about half the screen, while the first project, reel or window rises into the lower half as one wide panel cut by the fold",
    "demo": "hero-short-rise.html",
    "job": "The hero is words only and short: a centred headline of two lines in the upper half and one line under it. One button under the line, centred: it opens the first project, never the nav's own action (two of one action in one screen). The first project rises into the lower half: its picture across the container, running on past the fold, with no row of its own over it. The picture's top band already shows the subject. The section carries hero--peek beside its id class, so the picture keeps its own height.",

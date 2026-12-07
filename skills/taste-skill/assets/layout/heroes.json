@@ -140,6 +140,7 @@
   {
    "id": "split",
    "name": "Split, the picture on the right",
+   "often": "one of the four forms on nearly every page (a small left headline beside a boxed picture): dealt at a fifth of a share, and kept out while another often hero is recent",
    "from": "Stripe, Linear customer pages, Aesop, Cowboy, most hotel and clinic sites",
    "demo": "hero-split.html",
    "job": "Show the subject in one clear view beside a single copy stack. Check the crop of the specific item at phone width.",
@@ -240,6 +241,7 @@
   {
    "id": "photo",
    "name": "Full-bleed photograph, the words on its calm side",
+   "often": "one of the four forms on nearly every page (a full-bleed photograph with the words on a card or its calm side): dealt at a fifth of a share, and kept out while another often hero is recent",
    "from": "Aman, Ace Hotel, Le Labo, Cowboy, x.ai's film section",
    "demo": "hero-photo.html",
    "job": "One wide picture of the subject, with the words on its calm side. A game shows its world in the client's art style or builds the picture with subskills/illustrate/SKILL.md.",
@@ -317,6 +319,7 @@
   {
    "id": "product",
    "name": "Product stage with one object",
+   "often": "one of the four forms on nearly every page (a left head row above a full-width stage): dealt at a fifth of a share, and kept out while another often hero is recent",
    "from": "Figma's hero row, Apple product pages, Cowboy, Teenage Engineering",
    "demo": "hero-product.html",
    "job": "The product itself under one head row. The headline stands on the left, the lead and buttons on the right. A cut-out or drawing spans the wrap, or the client's product photograph fills the stage. A game shows its own world or key art.",
@@ -1009,6 +1012,7 @@
   {
    "id": "centred",
    "name": "Centred headline over one window (x.ai's hero)",
+   "often": "one of the four forms on nearly every page (a headline above a full-width product window): dealt at a fifth of a share, and kept out while another often hero is recent",
    "from": "x.ai ('Meet Grok Bot'), Cursor, Raycast, Vercel",
    "demo": "hero-centred.html",
    "job": "A centred headline, lead and actions above one complete product window. Keep the example and its result in reading order on both widths.",

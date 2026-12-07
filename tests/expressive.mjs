@@ -9,6 +9,7 @@ import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { runCheck } from './run-check.mjs';
+import { loadHeroes } from '../skills/taste-skill/scripts/lib/hero-sig.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SKILL = path.join(ROOT, 'skills', 'taste-skill');
@@ -62,10 +63,17 @@ for (const [kind, extra] of [['place', ['--trade', 'cafe']], ['service', []], ['
   }
 }
 ok('a quiet kind is never dealt an expressive face or button family');
+const heroEntries = loadHeroes(path.join(ROOT, 'skills/taste-skill/assets/layout')).heroes;
 for (let i = 0; i < 8; i++) {
   const { out, p } = plan(['--page', 'gaming', '--sections', '5', '--has', 'art', '--brief', 'a cosy pixel art fishing game'], 'pixel-' + i);
   assert.equal(p.temper, 'loud');
-  assert.equal(p.heroVariant,'world');
+  // the game's own art is the product, so it opens on it (fix-27): a template whose picture the art fills, the photo
+  // hero as the world drawn edge to edge. Since deal-1's even deal the world is one art-led opening among several, no
+  // longer the only one (the old 8-of-8 world assertion went stale there)
+  const entry = heroEntries.find(h => h.id === p.hero);
+  assert.ok(entry && entry.needs.some(n => n.split('|').some(k => k === 'art' || k === 'setting')), 'a game with its art in hand opens on a type-led hero: ' + p.hero);
+  if (p.hero === 'photo') assert.equal(p.heroVariant, 'world');
+  else assert.equal(p.heroVariant, undefined);
   assert.equal(p.palette,'art');
   assert.match(out,/start\.mjs brand .*--accent/);
   assert.ok(expressiveIds.has(p.type), 'a pixel game is dealt an expressive face first: ' + p.type);

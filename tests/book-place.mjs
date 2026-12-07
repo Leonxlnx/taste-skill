@@ -31,9 +31,11 @@ const shares = line => Object.fromEntries([...(stats.stdout.match(new RegExp('^'
 const fresh = shares('booking bar places, a new folder each'), row = shares('booking bar places, in a row \\(away from the last page\'s\\)');
 assert.deepEqual(Object.keys(fresh).sort(), [...PLACES].sort(), 'every place is dealt: ' + stats.stdout);
 // even within what fits: words needs a words column with room (not the bleed panel or the foot's corner), so it takes
-// about 3/5 of a share; the four others share the rest evenly
-for (const p of PLACES) assert.ok(fresh[p] >= (p === 'words' ? 8 : 15) && fresh[p] <= 30, p + ' at ' + fresh[p] + '%: ' + stats.stdout);
-for (const p of PLACES) assert.ok(row[p] >= 8 && row[p] <= 30, p + ' in a row at ' + row[p] + '%');
+// about 3/5 of a share; a bar under the hero (foot, section: one of the four forms on nearly every page, fix-27) takes a
+// fifth of a share; nav and ride share the rest evenly
+const UNDER = ['foot', 'section'];
+for (const p of PLACES) assert.ok(UNDER.includes(p) ? fresh[p] >= 2 && fresh[p] <= 12 : fresh[p] >= (p === 'words' ? 10 : 25) && fresh[p] <= 42, p + ' at ' + fresh[p] + '%: ' + stats.stdout);
+for (const p of PLACES) assert.ok(UNDER.includes(p) ? row[p] >= 2 && row[p] <= 15 : row[p] >= 10 && row[p] <= 42, p + ' in a row at ' + row[p] + '%');
 // in a row in one folder (its layout history), never the last page's place
 const hist = path.join(temp, 'layout-history.json'), seen = [];
 for (let i = 0; i < 10; i++) {
@@ -59,7 +61,7 @@ const otherPlaces = Object.keys(Object.fromEntries([...(other.stdout.match(/^boo
 assert.deepEqual(otherPlaces.sort(), ['nav', 'ride', 'section'], 'a template other than the place hero takes the bar outside its hero: ' + otherPlaces.join(', '));
 // the words column holds the fields only where it has room: never with the bleed panel or the foot's calm corner
 for (const form of ['bleed', 'foot']) for (let i = 0; i < 25; i++) assert.notEqual(JSON.parse(node([deal, ...booking, '--hero', 'place', '--form', form, '--json']).stdout).bookPlace, 'words', form + ' takes no words place');
-ok(`the deal: every place about even (a new folder each: ${PLACES.map(p => p + ' ' + fresh[p] + '%').join(', ')}), never the last page's in a row (${seen.join(', ')}), a kept one as given, words only beside room`);
+ok(`the deal: every place about even, a bar under the hero a fifth (a new folder each: ${PLACES.map(p => p + ' ' + fresh[p] + '%').join(', ')}), never the last page's in a row (${seen.join(', ')}), a kept one as given, words only beside room`);
 
 // the plan prints it, records it, and a second plan run with the same inputs keeps it
 const proj = path.join(temp, 'proj');

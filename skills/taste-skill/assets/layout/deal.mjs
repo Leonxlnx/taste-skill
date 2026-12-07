@@ -4,7 +4,10 @@
   (references/layout-v4.md). "Models aren't random": whatever is left to the builder comes out as its favourite, so
   the deal is even. Every hero that fits is in the pool at the same weight: its type weight above 0 (a yes or no,
   never a preference), its needs met by --has and nothing it avoids in --has; the last 6 heroes dealt (this folder's
-  --history and the shared recent file, recent.mjs) sit out while others are left. Only material narrows the pool:
+  --history and the shared recent file, recent.mjs) sit out while others are left. The four forms the owner saw on
+  nearly every page (an entry marked "often" in heroes.json, the place hero's bleed form, a booking bar under the
+  hero) are dealt at a fifth of a share, and once one of the often heroes is among the recent ones the others sit out
+  with it while anything else fits; --hero still prints any of them when the brief asks for it. Only material narrows the pool:
   three separate subjects for the triptych (--subjects 3), a wide view (--view wide) is the centred hero's, and a
   place takes hero-place among the other templates that take a place, its form one of five dealt here at even weight
   (band, bleed, split, name, foot: layout.css 0b), away from the last two places' forms (--form <id> prints that one).
@@ -116,6 +119,18 @@ function fitting() {
   return heroes.filter(h => !h.held && (h.types[weightKey] || 0) > 0 && needsMet(h) && (h.id !== 'triptych' || separateSubjects));
 }
 const even = () => 1;
+// The four forms the owner found on nearly every page (RULES.md of the 7 Dec run, the round 13 review): a small left
+// headline beside a boxed picture (split), a headline above a full-width window or picture (centred, product,
+// short-rise), a full-bleed photograph with the words on a card or its calm side (photo; the place hero's bleed form)
+// and a booking bar under the hero (the foot and section places below). Each stays possible, at a fifth of an even
+// share: a brief that truly asks for one names it (--hero, --form, --book-place). A hero entry marks it with "often"
+// (the reason); the place form and the bar places carry often here.
+const OFTEN = 0.2;
+const weighed = x => x.often ? OFTEN : 1;
+const OFTEN_IDS = heroes.filter(h => h.often).map(h => h.id);
+// once one of the often heroes is among the recent ones, the others sit out with it while anything else fits: two
+// pages a week apart never open on a headline over a window and then a headline beside a boxed picture
+const withFamily = recent => recent.some(id => OFTEN_IDS.includes(id)) ? [...recent, ...OFTEN_IDS.filter(id => !recent.includes(id))] : recent;
 function dealOnce(recentHeroes, projectHeroes = []) {
   let hero = opt('hero') && opt('hero') !== true ? heroes.find(h => h.id === opt('hero')) : null;
   // a hero asked for by name is that hero or an error, never a dealt one in its place
@@ -125,8 +140,10 @@ function dealOnce(recentHeroes, projectHeroes = []) {
     if (!ok.length) { console.error(`deal: no hero for ${gaming ? 'a game' : type} with ${[...has].join(', ')}`); process.exit(1); }
     // the shared recent ones (recent.mjs) sit out first, then this folder's: the folder's history never takes the last
     // hero the shared file leaves fresh
-    const fresh = ok.filter(h => !recentHeroes.includes(h.id));
-    hero = draw(fresh.length ? fresh : ok, even, fresh.length ? projectHeroes : recentHeroes);
+    const family = withFamily([...recentHeroes, ...projectHeroes]);
+    const apart = ok.filter(h => !recentHeroes.includes(h.id) && !family.includes(h.id));
+    const fresh = apart.length ? apart : ok.filter(h => !recentHeroes.includes(h.id));
+    hero = draw(fresh.length ? fresh : ok, weighed, fresh.length ? projectHeroes : recentHeroes);
   }
   return hero;
 }
@@ -134,11 +151,11 @@ function dealOnce(recentHeroes, projectHeroes = []) {
 const PLACE_FORMS = [
   { id: 'foot', how: 'the photograph needs a calm lower left for the heading, one line and action. Fall back to bleed when the crop has none. data-form="foot"' },
   { id: 'band', how: 'the photograph under the header down to the words; the words end on the fold. data-form="band"' },
-  { id: 'bleed', how: 'the photograph over the whole first screen; the h1, the line and the button on a solid panel of the page ground in its lower left corner (data-corner="end" when the calm side is right). data-form="bleed"' },
+  { id: 'bleed', often: true, how: 'the photograph over the whole first screen; the h1, the line and the button on a solid panel of the page ground in its lower left corner (data-corner="end" when the calm side is right). data-form="bleed"' },
   { id: 'split', how: 'the words on seven columns (title, lead and action together at the top), the photograph on five down to the fold. data-form="split"' },
   { id: 'name', how: 'band, with the name or the street set large across the .wrap first in .hero__text: <p class="hero__name">Henderson Street</p>. It is the page\'s one type moment (the address|name moment is then this). data-form="name"' },
 ];
-const dealForm = recent => draw(PLACE_FORMS, even, recent);
+const dealForm = recent => draw(PLACE_FORMS, weighed, recent);
 // Where a dated booking's bar stands. audit-1 found it on the hero's foot on 6 of 6 place booking pages, because the
 // skill always put it there. Real booking sites use several places (lab study of 250 sites: heroes and booking
 // sections), so the place is dealt evenly per page, away from the last page's, like the hero. Each is the same
@@ -146,16 +163,16 @@ const dealForm = recent => draw(PLACE_FORMS, even, recent);
 // book-match holds the page to the dealt place. "words" needs a words column with room for two fields: not the bleed
 // panel or the foot's calm corner, which hold the heading, one line and the action only.
 const BOOK_PLACES = [
-  { id: 'foot', how: "a one-row bar docked on the hero's foot: form.hero-book in the hero's .wrap right after .hero-text (the foot comment in assets/layout/hero-place.html)" },
+  { id: 'foot', often: true, how: "a one-row bar docked on the hero's foot: form.hero-book in the hero's .wrap right after .hero-text (the foot comment in assets/layout/hero-place.html)" },
   { id: 'words', how: "the day, time and party fields in the hero's words column, in place of its button row: form.hero-book inside .hero__text, under the lead (the words comment in hero-place.html)", fits: form => !['bleed', 'foot'].includes(form) },
-  { id: 'section', how: 'a short booking band right after the hero: main > section.book-after with an h2 of a few words and the one-row form.hero-book, before the first content section (the section comment in hero-place.html)' },
+  { id: 'section', often: true, how: 'a short booking band right after the hero: main > section.book-after with an h2 of a few words and the one-row form.hero-book, before the first content section (the section comment in hero-place.html)' },
   { id: 'nav', how: "the nav's main button opens the booking panel: details.nav-book in .nav__actions, its summary the button (the booking words), the form.hero-book its panel; the hero keeps one plain button to the full form (the nav comment in hero-place.html)" },
   { id: 'ride', how: 'a compact bar that rides under the nav once the visitor scrolls past the hero: div.book-ride right after the hero holding the form.hero-book; on phones it shows its link instead (the ride comment in hero-place.html)' },
 ];
 // foot and words stand inside the place hero's own words block (.hero__text); any other template on a booking page takes
 // the bar outside its hero: the band after it, the nav's panel or the bar that rides under the nav
 const IN_HERO = ['foot', 'words'];
-const dealBookPlace = (form, recent, heroId = 'place') => draw(BOOK_PLACES.filter(p => (!p.fits || p.fits(form)) && (heroId === 'place' || !IN_HERO.includes(p.id))), even, recent);
+const dealBookPlace = (form, recent, heroId = 'place') => draw(BOOK_PLACES.filter(p => (!p.fits || p.fits(form)) && (heroId === 'place' || !IN_HERO.includes(p.id))), weighed, recent);
 // The headline scale and the alignment, dealt per page within what the template takes (heroes.json scales and aligns;
 // lib/hero-sig.mjs), evenly and away from the last page's, independently of the hero: the builder never picks its
 // favourite size. The hero carries them as data-hero-scale and data-hero-align (layout.css); --scale and --align print the given one (a kept deal).
@@ -181,6 +198,7 @@ if (opt('stats')) {
   const fit = fitting();
   console.log(`${n} pages of ${gaming ? 'a game' : 'type ' + type} with ${[...has].join(', ')}${carry.size ? ' carrying ' + [...carry].join(', ') : ''}:
 fitting heroes: ${fit.length} (${fit.map(h => h.id).join(', ')})
+dealt at ${OFTEN} of a share (often): ${fit.filter(h => h.often).map(h => h.id).join(', ') || 'none'}; place form bleed; booking bar places foot, section
 heroes, a new folder each (no history): ${show(F)}
 heroes, in a row (away from the last 6): ${show(R)}${Object.keys(FF).length ? `
 place forms, a new folder each (of the ${F.place || 0} place heroes): ${show(FF, F.place)}
