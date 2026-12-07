@@ -336,7 +336,7 @@ for (const page of ['software', 'tech', 'gaming', 'product', 'service', 'place']
         assert.equal(previous.lastIndexOf(id), Math.min(...eligible.map(h => previous.lastIndexOf(h.id))));
       } else assert(!previous.includes(id), key+' repeated an avoidable recent ID');
     }
-    assert.deepEqual(Object.keys(after).sort(),['bigs','heroes','palettes','patterns','types']);
+    assert.deepEqual(Object.keys(after).sort(),['bigs','closes','footers','heroes','navs','palettes','patterns','types']);
   }
   const state=fs.readFileSync(shared,'utf8');
   const crowded = path.join(dir,'constrained-recent.json');
@@ -487,10 +487,11 @@ for (const page of ['software', 'tech', 'gaming', 'product', 'service', 'place']
     const a = plan('recent-a'), b = plan('recent-b');
     assert(fs.existsSync(file), 'a plan with no setting wrote no ' + file);
     const state = JSON.parse(fs.readFileSync(file, 'utf8'));
-    for (const k of ['palettes', 'types', 'heroes', 'bigs', 'patterns']) assert(Array.isArray(state[k]) && state[k].length, 'the recent file holds no ' + k);
+    for (const k of ['palettes', 'types', 'heroes', 'bigs', 'patterns', 'navs', 'footers', 'closes']) assert(Array.isArray(state[k]) && state[k].length, 'the recent file holds no ' + k);
     assert(!JSON.stringify(state).includes('recent-default-'), 'the recent file holds a project path');
     assert.notEqual(a.hero, b.hero, 'two plans a moment apart took one hero: ' + a.hero);
     assert.notEqual(a.big?.id, b.big?.id, 'two plans a moment apart took one big moment: ' + a.big?.id);
+    for (const k of ['close', 'footer', 'nav']) assert.notEqual(a[k], b[k], 'two plans a moment apart took one ' + k + ': ' + a[k]);
     const before = fs.readFileSync(file, 'utf8');
     plan('recent-c', '--no-recent');
     assert.equal(fs.readFileSync(file, 'utf8'), before, '--no-recent wrote the recent file');

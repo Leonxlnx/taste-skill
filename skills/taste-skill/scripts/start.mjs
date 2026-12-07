@@ -814,7 +814,7 @@ function dealLayout(h) {
   const out = {};
   // the nav, the footer and the close: one entry of the deck that fits the page, evenly, away from this folder's last ones
   for (const key of ['nav', 'footer', 'close']) {
-    const e = dealPart(deckOf(key), { rand: layoutRand, recent: L[`${k}:${key}`] || [] });
+    const e = dealPart(deckOf(key), { rand: layoutRand, recent: L[`${k}:${key}`] || [], shared: recentIds(key + 's') });
     out[key] = e ? e.id : key === 'close' ? 'close-type' : null;
     L[`${k}:${key}`] = [...(L[`${k}:${key}`] || []), out[key]].slice(-8);
   }
@@ -1451,6 +1451,9 @@ if (cmd === 'deal') {
     const alt = dealPart(PART_DECK.filter(e => e.part === 'close' && !e.composition && e.kinds.includes(page) && (!e.tempers || e.tempers.includes(temper)) && !darkClose(e.id) && pictured(e.id) === want && (want || !Object.keys(e.needs || {}).length)), { rand: rng(seed + ':close-dark'), recent: frameHistory.layout?.[page + ':close'] || [] });
     if (alt) { close = alt.id; closeWhy = `${was} stands on its own band of colour above the dark footer of a quiet page: one dark block a page`; const cl = h.layout?.[page + ':close']; if (Array.isArray(cl) && cl.length) cl[cl.length - 1] = close; }
   }
+  // the nav, footer and close as finally dealt go into the machine's recent deals (recent.mjs): the next build in another
+  // folder is dealt others while others fit (look-r13: one close, one footer on two pages of a round)
+  if (!keep && !opt('no-record')) recordIds({ navs: layout.nav, footers: layout.footer, closes: close });
   // the signature move as copy.md holds it at this deal: recorded, so a later plan in this folder can name it (item 7)
   const signatureLine = (() => { try { return (fs.readFileSync(path.join(dir, 'copy.md'), 'utf8').match(/^Signature:[ \t]*(#[^|\r\n]+\|[^\r\n]{10,})$/m) || [])[1] || ''; } catch { return ''; } })();
   const signatureOwn = signatureLine && !/<[^>]+>/.test(signatureLine) ? signatureLine.trim() : '';

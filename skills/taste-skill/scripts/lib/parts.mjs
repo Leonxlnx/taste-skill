@@ -61,12 +61,13 @@ export function partFits(e, page) {
 }
 // one entry of the list, weighted, away from the recent ids (the last half of the list's length, three at most) while
 // another is left; rand: a seeded generator
-export function dealPart(list, { rand = Math.random, recent = [] } = {}) {
+// shared: the parts other builds on this machine were dealt lately (recent.mjs): they wait behind fresh ones too
+export function dealPart(list, { rand = Math.random, recent = [], shared = [] } = {}) {
   if (!list.length) return null;
   const n = Math.min(3, Math.max(1, Math.floor(list.length / 2)));
   const last = recent.slice(-n);
-  const fresh = list.filter(e => !last.includes(e.id));
-  const pool = fresh.length ? fresh : list;
+  const own = list.filter(e => !last.includes(e.id)), fresh = own.filter(e => !shared.includes(e.id));
+  const pool = fresh.length ? fresh : own.length ? own : list;
   let t = rand() * pool.reduce((s, e) => s + e.weight, 0);
   for (const e of pool) if ((t -= e.weight) < 0) return e;
   return pool[pool.length - 1];

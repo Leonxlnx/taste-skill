@@ -1,6 +1,6 @@
 // The recent deals shared between projects on this machine, so two sites built one after the other (or a minute apart,
 // in two folders) do not start from the same deal: palettes, type pairings, hero templates, booking-bar places, the big
-// moment (a scene or a kit section) and the library's section patterns. The deal keeps the recent ones behind fresh
+// moment (a scene or a kit section), the library's section patterns and the nav, footer and close parts. The deal keeps the recent ones behind fresh
 // ones while others fit. On by default, in one small file in the skill's own state folder,
 // <skill>/.taste-skill/recent.json: ids only, never a project's name, path or words. TASTE_SKILL_RECENT=<file> or
 // --recent <file> names another file (--recent wins); --no-recent or TASTE_SKILL_RECENT=off turns it off (a script this
@@ -30,7 +30,7 @@ const current = () => recentPath();
 if (argv.includes('--no-recent')) process.env.TASTE_SKILL_RECENT = 'off';
 // how many of each the deal keeps behind fresh ones: a page deals one palette, pairing, hero, big moment and booking
 // place, and up to six section patterns
-const limits = { palettes: 12, types: 6, heroes: 6, bookPlaces: 2, bigs: 6, patterns: 18 };
+const limits = { palettes: 12, types: 6, heroes: 6, bookPlaces: 2, bigs: 6, patterns: 18, navs: 6, footers: 6, closes: 6 };
 
 function read(file = current()) {
   if (file) try { return JSON.parse(fs.readFileSync(file, 'utf8')) || {}; } catch { /* first deal */ }
