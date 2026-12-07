@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-product-tour-two-halves-ask-and-read</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-product-tour-two-halves-ask-and-read: a product with two sides, shown as two halves. A centred h2; under it
+   two tall panels of equal size, six columns each: the left on the surface fill, the right on the inverse ground.
+   Each panel opens with a title in the display face and one sentence, and holds one product view that starts under
+   the words and is cut by the panel's foot, so the two views read as one screen continued: on the left what you
+   make, on the right what comes back. One accent, used once per panel. The panels rise one after the other. On a
+   phone the panels stack, each a little shorter. */
+[data-pattern="sec-product-tour-two-halves-ask-and-read"] {
+  & h2 { max-width: 16ch; margin: 0 auto var(--head-gap); text-align: center; text-wrap: balance; }
+  & .halves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); }
+  & .half { display: grid; grid-template-rows: auto 1fr; row-gap: var(--s-8); height: 620px; padding: var(--s-8) var(--s-8) 0; border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+  & .half.dark { background: var(--p-inv-bg); color: var(--p-inv-ink); }
+  & h3 { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(28px, 2.5vw, 36px); line-height: 1.1; color: inherit; }
+  & .half > div:first-child > p { margin-top: var(--s-3); max-width: 34ch; color: var(--muted); font-size: var(--t-lead); }
+  & .dark > div:first-child > p { color: var(--p-inv-muted); }
+  & .ui { display: grid; align-content: start; gap: var(--s-3); padding: var(--s-5) var(--s-5) 0; border-radius: var(--r-md) var(--r-md) 0 0; background: var(--bg); color: var(--ink); font-size: 14px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+  & .dark .ui { background: var(--p-inv-surface); color: var(--p-inv-ink); }
+  & .ttl { display: flex; justify-content: space-between; padding-bottom: var(--s-2); font-weight: 600; }
+  & .ttl span { font-weight: 400; opacity: .7; }
+  & .ask { display: grid; gap: var(--s-3); padding: var(--s-4); border-radius: var(--r-sm); box-shadow: inset 0 0 0 1px var(--line); }
+  & .ask.on { box-shadow: inset 0 0 0 2px var(--accent); }
+  & .ask b { font-weight: 500; }
+  & .opts { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  & .opts span { padding: 6px 12px; border-radius: 99px; background: var(--surface); }
+  & .bar-row { display: grid; grid-template-columns: 104px minmax(0, 1fr) 40px; white-space: nowrap; align-items: center; gap: var(--s-4); min-height: 40px; }
+  & .bar-row i { display: block; height: 10px; width: var(--v); border-radius: 5px; background: color-mix(in oklab, var(--p-inv-ink) 34%, transparent); }
+  & .bar-row.top i { background: var(--p-inv-accent); }
+  & .bar-row > :last-child { text-align: right; }
+  & .big { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 56px; line-height: 1; letter-spacing: var(--display-tracking); }
+  & .big + p { margin: var(--s-1) 0 var(--s-4); opacity: .7; }
+}
+@media (max-width: 899px) {
+  [data-pattern="sec-product-tour-two-halves-ask-and-read"] {
+    & .halves { grid-template-columns: minmax(0, 1fr); }
+    & .half { height: 520px; padding: var(--s-6) var(--s-5) 0; row-gap: var(--s-6); }
+    & .ui { padding: var(--s-4) var(--s-4) 0; }
+    & .bar-row { grid-template-columns: 88px minmax(0, 1fr) 36px; gap: var(--s-3); }
+    & .ttl span { display: none; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-product-tour-two-halves-ask-and-read" class="brand-sw ground-base">
+<div class="wrap">
+    <h2 data-reveal="lines">Ask on Monday, know by Friday</h2>
+    <div class="halves" data-reveal="stagger">
+      <div class="half">
+        <div><h3>Ask</h3><p>Write three questions, pick who gets them and send. No survey course needed.</p></div>
+        <div class="ui" role="img" aria-label="A survey being written: how was the delivery, with three answers to choose from">
+          <p class="ttl">Delivery check-in<span>3 questions</span></p>
+          <div class="ask on"><b>How was the delivery?</b><p class="opts"><span>On time</span><span>Late</span><span>Never came</span></p></div>
+          <div class="ask"><b>Was anything damaged?</b><p class="opts"><span>Yes</span><span>No</span></p></div>
+          <div class="ask"><b>Anything we should know?</b><p class="opts"><span>Free text</span></p></div>
+        </div>
+      </div>
+      <div class="half dark">
+        <div><h3>Read</h3><p>Answers arrive sorted, with the one thing to fix at the top of the page.</p></div>
+        <div class="ui" role="img" aria-label="Results: 412 answers, 81 percent on time, 14 percent late, 5 percent never came">
+          <p class="ttl">Delivery check-in<span>Closed Friday</span></p>
+          <p class="big">412</p><p>answers from 600 customers</p>
+          <p class="bar-row top"><span>On time</span><i style="--v:81%"></i><span>81%</span></p>
+          <p class="bar-row"><span>Late</span><i style="--v:14%"></i><span>14%</span></p>
+          <p class="bar-row"><span>Never came</span><i style="--v:5%"></i><span>5%</span></p>
+        </div>
+      </div>
+    </div>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

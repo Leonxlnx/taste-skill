@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-feature-list-full-height-photo-quad</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-feature-list-full-height-photo-quad: four photographs as the features. Under the h2 and one line a 2x2 of tall
+   photographs fills the 12 columns, 24px apart (tiles 4:5, about 628 x 785 at 1440, never taller than the screen).
+   Each tile holds its name large in white, one line and a light pill in a corner (lower left on the first and last, upper left on the two
+   between), over a flat dark scrim on that half so the type holds on any frame. The photographs must be dark or calm where the words sit. The tiles
+   rise in order and each picture grows 4% under the pointer. On a phone the tiles stack at the full width. */
+[data-pattern="sec-feature-list-full-height-photo-quad"] {
+  & .head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; }
+  & h2 { grid-column: 1 / span 6; }
+  & .head p { grid-column: 9 / -1; color: var(--muted); }
+  & .quad { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); margin-top: var(--head-gap); list-style: none; padding: 0; }
+  & .qt { position: relative; aspect-ratio: 4 / 5; max-height: calc(var(--vh100, 100svh) - 8px); overflow: clip; border-radius: var(--r-md); color: #fff; }
+  & .qt img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  & .qt::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(12 10 8 / .88) 0%, rgb(12 10 8 / .7) 34%, rgb(12 10 8 / 0) 72%); pointer-events: none; }
+  & .words { position: absolute; z-index: 1; left: var(--s-7); bottom: var(--s-7); display: grid; justify-items: start; gap: var(--s-4); max-width: 24ch; }
+  & .words.at-head { bottom: auto; top: var(--s-7); }
+  & .qt:has(.at-head)::after { background: linear-gradient(180deg, rgb(12 10 8 / .88) 0%, rgb(12 10 8 / .7) 34%, rgb(12 10 8 / 0) 72%); }
+  & h3 { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: calc(var(--t-h2) * .8); line-height: 1; color: #fff; }
+  & .words p { color: rgb(255 255 255 / .92); }
+  & .pill { display: inline-flex; align-items: center; min-height: 40px; margin-top: var(--s-2); padding: 0 var(--s-5); border-radius: 999px; background: #fff; color: #1f1c18; font-size: 15px; font-weight: 500; text-decoration: none;
+    transition: background-color var(--m-out) var(--m-ease), translate var(--m-out) var(--m-ease); }
+  & .pill:hover { background: rgb(255 255 255 / .92); translate: 0 -2px; }
+  & .pill:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+}
+@media (max-width: 899px) {
+  [data-pattern="sec-feature-list-full-height-photo-quad"] {
+    & .head { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-4); }
+    & :is(h2, .head p) { grid-column: 1; }
+    & .quad { grid-template-columns: minmax(0, 1fr); }
+    & .qt { max-height: none; }
+    & .words { left: var(--s-5); bottom: var(--s-6); }
+    & .words.at-head { top: var(--s-6); }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-feature-list-full-height-photo-quad" class="brand-place ground-base">
+<div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">What a night here includes</h2>
+      <p data-reveal="up">Twelve rooms above the fjord, and the rest of the house is yours.</p>
+    </div>
+    <ul class="quad" data-reveal="stagger">
+      <li class="qt m-zoom"><img src="../photos/img/m61716739-1200.webp" alt="Timber-lined cabin room with armchairs facing tall windows on the woods" loading="lazy">
+        <div class="words at-foot"><h3>Rooms</h3><p>Pine walls, deep chairs, the forest at the window.</p><a class="pill" href="#rooms">See the rooms</a></div></li>
+      <li class="qt m-zoom"><img src="../photos/img/m61501320-1200.webp" alt="Dark log sauna with slatted benches and light from a small window" loading="lazy">
+        <div class="words at-head"><h3>Sauna</h3><p>Wood-fired from four, the lake forty steps away.</p><a class="pill" href="#sauna">Sauna hours</a></div></li>
+      <li class="qt m-zoom"><img src="../photos/img/m61638395-1200.webp" alt="Lodge dining room with tall windows facing snowy mountains" loading="lazy">
+        <div class="words at-head"><h3>Dinner</h3><p>Four courses at seven, one table by the bay window.</p><a class="pill" href="#dinner">Tonight&rsquo;s menu</a></div></li>
+      <li class="qt m-zoom"><img src="../photos/img/m62125128-1200.webp" alt="Breakfast tray of fruit and eggs beside an open book" loading="lazy">
+        <div class="words at-foot"><h3>Breakfast</h3><p>Brought to your room until eleven.</p><a class="pill" href="#breakfast">What we serve</a></div></li>
+    </ul>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

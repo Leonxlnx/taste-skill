@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-product-view-code-beside-result</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-product-view-code-beside-result: the code and what it draws, side by side, for a library or an API. The h2 in
+   columns 1 to 7 with one line beside it; a row of three plain tabs names how far the example has grown; under it one
+   panel across the 12 columns in two halves: the source on the dark half (the file name, the lines new in this step
+   in full ink, the rest quieter) and its rendered result on the light half, a small real component at its true size,
+   centred. Choosing a tab swaps both halves at once (system.js tabs, a 180ms fade); the same example grows from one
+   line to a whole page, never three unrelated snippets. On a phone the source sits over the result and scrolls
+   sideways inside its pane. */
+[data-pattern="sec-product-view-code-beside-result"] {
+  & .head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; margin-bottom: var(--s-8); }
+  & h2 { grid-column: 1 / span 7; }
+  & .head p { grid-column: 9 / -1; color: var(--muted); max-width: 32ch; }
+  & .grow { display: flex; gap: var(--s-6); margin: 0 0 var(--s-5); padding: 0; list-style: none; }
+  & .grow [role="tab"] { position: relative; min-height: 44px; padding: 0; border: 0; background: none; color: var(--muted); font: inherit; font-weight: 500; cursor: pointer; transition: color var(--m-state) var(--m-ease); }
+  & .grow [role="tab"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 2px; background: var(--ink); scale: 0 1; transform-origin: 0 50%; transition: scale var(--m-out) var(--m-out-ease); }
+  & .grow [role="tab"]:hover, & .grow [aria-selected="true"] { color: var(--ink); }
+  & .grow [aria-selected="true"]::after { scale: 1 1; }
+  & .pair { display: grid; border-radius: var(--r-lg); overflow: clip; background: var(--surface); }
+  & .view { grid-area: 1 / 1; display: grid; grid-template-columns: 1fr 1fr; min-height: 440px; }
+  & .src { display: grid; grid-template-rows: auto 1fr; gap: var(--s-5); min-width: 0; padding: var(--s-6) var(--s-7); background: var(--p-inv-bg); color: var(--p-inv-ink); }
+  & .src header { display: flex; justify-content: space-between; gap: var(--s-4); font-size: var(--t-small); color: var(--p-inv-muted); }
+  & pre { margin: 0; align-self: center; overflow-x: auto; font-size: 14px; line-height: 1.75; color: var(--p-inv-muted); }
+  & pre b { font-weight: 400; color: var(--p-inv-ink); }
+  & .out { display: grid; place-items: center; min-width: 0; padding: var(--s-7); }
+  & .comp { display: grid; gap: var(--s-2); width: min(100%, 360px); font-size: 14px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+  & .hit { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-4); padding: var(--s-4) var(--s-5); border-radius: var(--r-md); background: var(--bg); }
+  & .hit b { font-weight: 600; }
+  & .hit span { grid-column: 1; color: var(--muted); font-size: 13px; }
+  & .hit em { grid-area: 1 / 2 / span 2; align-self: center; font-style: normal; font-weight: 500; }
+  & .hit mark { background: color-mix(in oklab, var(--accent) 18%, transparent); color: inherit; border-radius: 2px; }
+  & .field { display: flex; align-items: center; gap: var(--s-3); min-height: 48px; margin-bottom: var(--s-2); padding: 0 var(--s-4); border-radius: var(--r-md); background: var(--bg); box-shadow: inset 0 0 0 2px var(--accent); }
+  & .field svg { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--muted); stroke-width: 1.75; stroke-linecap: round; }
+  & .field i { width: 1px; height: 18px; margin-left: -8px; background: var(--ink); }
+}
+@media (max-width: 899px) {
+  [data-pattern="sec-product-view-code-beside-result"] {
+    & .head { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-4); margin-bottom: var(--s-7); }
+    & :is(h2, .head p) { grid-column: 1; }
+    & .view { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    & .src { padding: var(--s-5); min-height: 280px; }
+    & pre { font-size: 13px; }
+    & .out { padding: var(--s-6) var(--s-5) var(--s-7); }
+  }
+}
+@media (max-width: 479px) {
+  [data-pattern="sec-product-view-code-beside-result"] .grow { gap: var(--s-5); }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-product-view-code-beside-result" class="brand-sw ground-base">
+<div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">From one line to a search page</h2>
+      <p data-reveal="up">Fathom is a search library for React. One example, grown twice.</p>
+    </div>
+    <div data-reveal="up">
+      <ul class="grow" role="tablist" aria-label="How far the example has grown">
+        <li><button type="button" role="tab" id="cb-t1" aria-selected="false" aria-controls="cb-p1">One result</button></li>
+        <li><button type="button" role="tab" id="cb-t2" aria-selected="false" aria-controls="cb-p2">A list</button></li>
+        <li><button type="button" role="tab" id="cb-t3" aria-selected="true" aria-controls="cb-p3">Searchable</button></li>
+      </ul>
+      <div class="pair m-tab-stack">
+        <div class="view" id="cb-p1" role="tabpanel" aria-labelledby="cb-t1" hidden>
+          <div class="src"><header><span>App.tsx</span><span>5 lines</span></header><pre><code><b>import { Result } from "fathom"</b>
+
+export default function App() {
+  <b>return &lt;Result id="kettle-one" /&gt;</b>
+}</code></pre></div>
+          <div class="out"><div class="comp" role="img" aria-label="One product row: Kettle One, 89 euros">
+            <p class="hit"><b>Kettle One</b><span>1.2 litres, brushed steel</span><em>&euro;89</em></p></div></div>
+        </div>
+        <div class="view" id="cb-p2" role="tabpanel" aria-labelledby="cb-t2" hidden>
+          <div class="src"><header><span>App.tsx</span><span>5 lines</span></header><pre><code>import { <b>Results</b> } from "fathom"
+
+export default function App() {
+  return <b>&lt;Results index="products" limit={3} /&gt;</b>
+}</code></pre></div>
+          <div class="out"><div class="comp" role="img" aria-label="Three product rows with their prices">
+            <p class="hit"><b>Kettle One</b><span>1.2 litres, brushed steel</span><em>&euro;89</em></p>
+            <p class="hit"><b>Kettle Two</b><span>1.7 litres, matt black</span><em>&euro;109</em></p>
+            <p class="hit"><b>Pour-over set</b><span>Dripper, carafe, 40 filters</span><em>&euro;54</em></p></div></div>
+        </div>
+        <div class="view" id="cb-p3" role="tabpanel" aria-labelledby="cb-t3">
+          <div class="src"><header><span>App.tsx</span><span>9 lines</span></header><pre><code>import { <b>Search</b>, Results } from "fathom"
+
+export default function App() {
+  return (
+    <b>&lt;Search index="products"&gt;</b>
+      &lt;Results limit={3} /&gt;
+    <b>&lt;/Search&gt;</b>
+  )
+}</code></pre></div>
+          <div class="out"><div class="comp" role="img" aria-label="A search field holding the letters ket, and two matching products">
+            <p class="field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>ket<i></i></p>
+            <p class="hit"><b><mark>Ket</mark>tle One</b><span>1.2 litres, brushed steel</span><em>&euro;89</em></p>
+            <p class="hit"><b><mark>Ket</mark>tle Two</b><span>1.7 litres, matt black</span><em>&euro;109</em></p></div></div>
+        </div>
+      </div>
+    </div>
+</div>
+</section>
+</main>
+<script type="module" src="../system.js"></script>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

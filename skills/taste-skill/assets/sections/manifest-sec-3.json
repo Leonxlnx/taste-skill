@@ -1,0 +1,786 @@
+[
+ {
+  "id": "sec-feature-list-reason-lines-large",
+  "file": "assets/sections/sec-feature-list-reason-lines-large.html",
+  "kinds": [
+   "studio",
+   "service",
+   "place"
+  ],
+  "form": "feature-list",
+  "needs": {
+   "list": "3-4 reasons, one full sentence of 10-16 words each",
+   "lead": "8-12 words"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger",
+   "reveal:up"
+  ],
+  "summary": "The heading in the left columns, three or four reasons right as large sentences in the display face, a hanging dash before each, space between them and nothing else."
+ },
+ {
+  "id": "sec-feature-list-definition-entry",
+  "file": "assets/sections/sec-feature-list-definition-entry.html",
+  "kinds": [
+   "software",
+   "tech",
+   "product"
+  ],
+  "form": "feature-list",
+  "needs": {
+   "name": "a coined or unusual product name",
+   "list": "2 numbered senses of one sentence each",
+   "lead": "2 short paragraphs",
+   "ui": "one small product output, such as a signed report"
+  },
+  "motion": [
+   "reveal:clip",
+   "reveal:lines",
+   "reveal:stagger",
+   "reveal:up"
+  ],
+  "summary": "The product defined like a dictionary entry: the name large, its pronunciation and word class, two numbered senses and two short paragraphs, beside one product output on a quiet panel."
+ },
+ {
+  "id": "sec-feature-list-equal-tiles-ui-rising",
+  "file": "assets/sections/sec-feature-list-equal-tiles-ui-rising.html",
+  "kinds": [
+   "software",
+   "service",
+   "tech"
+  ],
+  "form": "feature-list",
+  "needs": {
+   "list": "4 features, a title and one line each",
+   "lead": "8-14 words",
+   "ui": "one small product fragment per feature"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger",
+   "reveal:up"
+  ],
+  "summary": "Four equal tall tiles in a row, the title and one line at the top, a small piece of the product rising from the foot and cut by the tile's edge; a snap row on a phone."
+ },
+ {
+  "id": "sec-feature-list-full-height-photo-quad",
+  "file": "assets/sections/sec-feature-list-full-height-photo-quad.html",
+  "kinds": [
+   "place",
+   "service",
+   "product"
+  ],
+  "form": "feature-list",
+  "needs": {
+   "list": "4 features, one word, one line and a link each",
+   "lead": "8-14 words",
+   "photos": 4,
+   "demoPhotos": [
+    "assets/photos/img/m61716739-1200.webp",
+    "assets/photos/img/m61501320-1200.webp",
+    "assets/photos/img/m61638395-1200.webp",
+    "assets/photos/img/m62125128-1200.webp"
+   ]
+  },
+  "motion": [
+   "hover:zoom",
+   "reveal:lines",
+   "reveal:stagger",
+   "reveal:up"
+  ],
+  "summary": "Four tall photograph tiles two by two, each feature's word large in the display face with one line and a pill on the photograph, at the foot or the head in turn over a dark scrim."
+ },
+ {
+  "id": "sec-feature-list-sticky-heading-photo-cards",
+  "file": "assets/sections/sec-feature-list-sticky-heading-photo-cards.html",
+  "kinds": [
+   "service",
+   "place",
+   "studio"
+  ],
+  "form": "feature-list",
+  "needs": {
+   "list": "4 features, a title and one line each",
+   "lead": "14-22 words",
+   "action": 1,
+   "photos": 4,
+   "demoPhotos": [
+    "assets/photos/img/m150002607a-1200.webp",
+    "assets/photos/img/m86098294-1200.webp",
+    "assets/photos/img/m133494813-1200.webp",
+    "assets/photos/img/m50483573-1200.webp"
+   ]
+  },
+  "motion": [
+   "hover:zoom",
+   "reveal:lines",
+   "reveal:stagger",
+   "reveal:up",
+   "scroll:sticky"
+  ],
+  "summary": "The heading, a lead and one button stay in the left columns while four cards on the surface fill pass on the right, each a small square photograph beside its title and line, the picture left and right in turn."
+ },
+ {
+  "id": "sec-feature-list-sticky-index-split-tiles",
+  "file": "assets/sections/sec-feature-list-sticky-index-split-tiles.html",
+  "kinds": [
+   "software",
+   "tech",
+   "gaming"
+  ],
+  "form": "feature-list",
+  "needs": {
+   "list": "3-4 tools, a name, one line and a command or short fact each",
+   "ui": "one small bar chart of the tool's own figures per tool"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger",
+   "scroll:steps",
+   "scroll:sticky"
+  ],
+  "summary": "A short index of the tool names stays left while split tiles pass on the right, each half a flat field with the name and one line, half the dark product side with a small bar chart; the tile at the middle of the screen takes the brand colour and its name in the index turns full ink."
+ },
+ {
+  "id": "sec-feature-list-tabs-progress-swap-frame",
+  "file": "assets/sections/sec-feature-list-tabs-progress-swap-frame.html",
+  "kinds": [
+   "software",
+   "tech"
+  ],
+  "form": "feature-list",
+  "needs": {
+   "list": "4 features, one word and one line each",
+   "ui": "one product screen per feature in one frame"
+  },
+  "motion": [
+   "click:swap",
+   "loop:tour",
+   "reveal:lines",
+   "reveal:scale",
+   "reveal:stagger"
+  ],
+  "summary": "Four features as a tab list under the heading, the open one with its line and a thin line that fills over six seconds, beside one framed product view that swaps to the open feature's screen; it moves on by itself and holds on hover, focus, off screen and after pause."
+ },
+ {
+  "id": "sec-feature-list-demo-cards-off-edge",
+  "file": "assets/sections/sec-feature-list-demo-cards-off-edge.html",
+  "kinds": [
+   "software",
+   "tech"
+  ],
+  "form": "feature-list",
+  "needs": {
+   "list": "4-6 features, a title and one line each",
+   "lead": "8-12 words",
+   "ui": "one small working control per feature (a switch, a segmented choice, a tick list)"
+  },
+  "motion": [
+   "click:state",
+   "drag:row",
+   "reveal:lines",
+   "reveal:stagger",
+   "reveal:up"
+  ],
+  "summary": "The heading with two arrow buttons, then a row of cards that runs off the right edge; each card holds one small working piece of the product (a switch, a limit, a currency, a tick list, a day) with the feature's title and line under it."
+ },
+ {
+  "id": "sec-steps-time-word-row",
+  "file": "assets/sections/sec-steps-time-word-row.html",
+  "kinds": [
+   "product",
+   "service",
+   "place"
+  ],
+  "form": "steps",
+  "needs": {
+   "steps": "3 steps named by a time word (Today, Tonight, Tomorrow), one line each",
+   "lead": "10-16 words",
+   "ui": "one small record per step (an order, a batch, a delivery)"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger",
+   "reveal:up"
+  ],
+  "summary": "Three columns named by when they happen in the display face, each over a small record on the surface fill and one line; no numbers, no arrows."
+ },
+ {
+  "id": "sec-steps-sticky-rolling-numeral",
+  "file": "assets/sections/sec-steps-sticky-rolling-numeral.html",
+  "kinds": [
+   "service",
+   "place",
+   "studio"
+  ],
+  "form": "steps",
+  "needs": {
+   "steps": "3 steps, a title, two lines and one fact each"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger",
+   "scroll:steps",
+   "scroll:sticky"
+  ],
+  "summary": "Three steps run down the left columns while one giant numeral stays in the middle of the screen on the right and rolls to each step's number as it passes; without motion and on a phone each step carries its own numeral."
+ },
+ {
+  "id": "sec-product-view-window-cut-by-edge",
+  "file": "assets/sections/sec-product-view-window-cut-by-edge.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "product-view",
+  "needs": {
+   "lead": "10-14 words",
+   "ui": "one wide product window and one small panel over its lower left corner",
+   "quote": "one line of at most 8 words with a name and role",
+   "action": "one button"
+  },
+  "motion": [
+   "hover:press",
+   "reveal:lines",
+   "reveal:up"
+  ],
+  "summary": "The words and one short customer line in the left columns; the product window starts on column 6 and runs off the right edge of the screen, cut by it, with one small panel laid over its lower left corner."
+ },
+ {
+  "id": "sec-product-view-spotlight-dimmed-ui",
+  "file": "assets/sections/sec-product-view-spotlight-dimmed-ui.html",
+  "kinds": [
+   "software",
+   "tech"
+  ],
+  "form": "product-view",
+  "needs": {
+   "lead": "10-14 words",
+   "ui": "one app window of three or four parts",
+   "list": "3 parts to light, a name of two words and one sentence each"
+  },
+  "motion": [
+   "click:switch",
+   "reveal:lines",
+   "reveal:scale",
+   "reveal:up",
+   "state:swap"
+  ],
+  "summary": "A centred heading, a three-way switch and one app window on a quiet panel in which only the chosen part is lit while the rest is dimmed; one sentence under the window says what that part does."
+ },
+ {
+  "id": "sec-product-view-skeleton-one-real-part",
+  "file": "assets/sections/sec-product-view-skeleton-one-real-part.html",
+  "kinds": [
+   "software",
+   "tech",
+   "studio"
+  ],
+  "form": "product-view",
+  "needs": {
+   "lead": "about 25 words with two phrases in full ink",
+   "ui": "one real product part of a few lines, set on an outline of the screen around it",
+   "action": "one button"
+  },
+  "motion": [
+   "hover:press",
+   "reveal:clip",
+   "reveal:lines",
+   "reveal:up"
+  ],
+  "summary": "The words left with their key phrases in full ink; right a page drawn only as pale blocks on the surface fill, and on it one real part of the product in full detail, pinned to the block it belongs to."
+ },
+ {
+  "id": "sec-product-view-code-beside-result",
+  "file": "assets/sections/sec-product-view-code-beside-result.html",
+  "kinds": [
+   "software",
+   "tech"
+  ],
+  "form": "product-view",
+  "needs": {
+   "lead": "10-14 words",
+   "code": "one example of 5-9 short lines in three stages, the new lines marked",
+   "ui": "what each stage renders, as real UI",
+   "list": "3 stage names of one or two words"
+  },
+  "motion": [
+   "click:tabs",
+   "reveal:lines",
+   "reveal:up",
+   "state:crossfade"
+  ],
+  "summary": "One panel in two halves: the code on the dark half, what it renders on the light half; three tabs grow the same example from one line to the finished thing, the new lines lit and the result growing with them."
+ },
+ {
+  "id": "sec-product-view-layered-windows-backdrop",
+  "file": "assets/sections/sec-product-view-layered-windows-backdrop.html",
+  "kinds": [
+   "software",
+   "service",
+   "tech"
+  ],
+  "form": "product-view",
+  "needs": {
+   "lead": "10-14 words",
+   "ui": "one app window with a table or list and one small second window of the same product, such as a dialog",
+   "action": "one or two buttons"
+  },
+  "motion": [
+   "hover:press",
+   "reveal:lines",
+   "reveal:up"
+  ],
+  "summary": "A centred heading, one line and two buttons over an app window on columns 2 to 11; a small second window of the same product lies over its lower right corner, and a flat field of short dashes in a tint of the accent stands behind the lower half across the full width."
+ },
+ {
+  "id": "sec-product-tour-demo-panel-tabs-notes",
+  "file": "assets/sections/sec-product-tour-demo-panel-tabs-notes.html",
+  "kinds": [
+   "software",
+   "tech",
+   "gaming"
+  ],
+  "form": "product-tour",
+  "needs": {
+   "lead": "10-14 words",
+   "ui": "one product window with three states, one per tab",
+   "list": "3 notes, a title of 3-4 words and one sentence each, one per tab"
+  },
+  "motion": [
+   "click:tabs",
+   "reveal:lines",
+   "reveal:scale",
+   "reveal:stagger",
+   "reveal:up",
+   "state:crossfade"
+  ],
+  "summary": "A centred heading over one wide panel that holds a three-way switch and the product window, cut by the panel's foot; under the panel three short notes in a row, the one that belongs to the open tab in full ink."
+ },
+ {
+  "id": "sec-steps-stepper-over-api-panel",
+  "file": "assets/sections/sec-steps-stepper-over-api-panel.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "steps",
+  "needs": {
+   "lead": "12-16 words",
+   "steps": "4 steps, a name of 1-3 words and a note of 3-4 words each",
+   "code": "per step one request of 3-5 lines and its response of 3-5 lines"
+  },
+  "motion": [
+   "click:tabs",
+   "reveal:lines",
+   "reveal:up",
+   "state:crossfade"
+  ],
+  "summary": "A centred heading over a four-stop line whose stops are tabs; under it one dark panel in two halves shows the request of the chosen step and the response it returns."
+ },
+ {
+  "id": "sec-steps-timeline-in-card",
+  "file": "assets/sections/sec-steps-timeline-in-card.html",
+  "kinds": [
+   "software",
+   "service",
+   "tech"
+  ],
+  "form": "steps",
+  "needs": {
+   "lead": "12-16 words",
+   "steps": "3 steps, a title of 3-5 words, a time of two words and one sentence each",
+   "action": "one text link"
+  },
+  "motion": [
+   "hover:line",
+   "reveal:grow",
+   "reveal:lines",
+   "reveal:stagger",
+   "reveal:up"
+  ],
+  "summary": "One dark card on columns 2 to 11 holds the whole plan: the heading, two lines and a text link on its left, and on its right three numbered circles on one vertical line, each with a title, its week at the right and one sentence."
+ },
+ {
+  "id": "sec-steps-staggered-craft-photos",
+  "file": "assets/sections/sec-steps-staggered-craft-photos.html",
+  "kinds": [
+   "product",
+   "place",
+   "studio"
+  ],
+  "form": "steps",
+  "needs": {
+   "lead": "10-14 words",
+   "steps": "3 steps, a time or day of one or two words and one sentence each",
+   "photos": "3 upright photographs of the work at each step, one light",
+   "demoPhotos": [
+    "assets/photos/img/m126382736-1200.webp",
+    "assets/photos/img/m61666549-1200.webp",
+    "assets/photos/img/m61660046-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger",
+   "reveal:up"
+  ],
+  "summary": "The heading left and one line right; under them three upright photographs of the work, each starting at a different height, and under each a time and one sentence, so the process reads as three moments instead of three numbered columns."
+ },
+ {
+  "id": "sec-steps-pinned-photo-wipe",
+  "file": "assets/sections/sec-steps-pinned-photo-wipe.html",
+  "kinds": [
+   "place",
+   "service",
+   "product"
+  ],
+  "form": "steps",
+  "needs": {
+   "lead": "12-16 words",
+   "steps": "3 steps, a title of 3-5 words, one sentence and one line of facts each",
+   "photos": "3 strong wide photographs with calm ground or sky at the lower left",
+   "demoPhotos": [
+    "assets/photos/img/m61782104-1800.webp",
+    "assets/photos/img/m62197902-1800.webp",
+    "assets/photos/img/m62222857-1800.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "scroll:scrub",
+   "scroll:sticky"
+  ],
+  "summary": "The heading and one line, then a stage held for one screen a step: each step is one photograph edge to edge with its title, one sentence and one line of facts in white at the lower left, and each photograph wipes up over the last as the page scrolls."
+ },
+ {
+  "id": "sec-steps-pinned-rail-photo-words",
+  "file": "assets/sections/sec-steps-pinned-rail-photo-words.html",
+  "kinds": [
+   "service",
+   "studio",
+   "place"
+  ],
+  "form": "steps",
+  "needs": {
+   "steps": "4 steps, a title of 3-6 words, one sentence and one short fact each",
+   "photos": "4 photographs at 4:3, one per step",
+   "demoPhotos": [
+    "assets/photos/img/m61754292-1200.webp",
+    "assets/photos/img/m61739578-1200.webp",
+    "assets/photos/img/m61681532-1200.webp",
+    "assets/photos/img/m58833482-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "scroll:steps",
+   "scroll:sticky",
+   "state:crossfade"
+  ],
+  "summary": "A centred heading over a held stage in three parts: a thin rail of four numbers at the left edge, one photograph on an offset tinted block in the middle, and the step's title, one sentence and one fact beside it; the photograph and the words change as each step passes and the rail marks where you are."
+ },
+ {
+  "id": "sec-photo-story-fixed-photo-card-over",
+  "file": "assets/sections/sec-photo-story-fixed-photo-card-over.html",
+  "kinds": [
+   "product",
+   "place",
+   "studio"
+  ],
+  "form": "photo-story",
+  "needs": {
+   "photos": "1 strong wide photograph, dark or calm at the upper left",
+   "card": "a title of 3-5 words, two lines and one button",
+   "demoPhotos": [
+    "assets/photos/img/m130857602-1800.webp"
+   ]
+  },
+  "motion": [
+   "hover:press",
+   "reveal:lines",
+   "reveal:up",
+   "scroll:sticky"
+  ],
+  "summary": "One full-bleed photograph holds still for about a screen and a half while the words pass over it: first a very large two-line headline in white at the upper left, then a light card in columns 8 to 12 with a title, two lines and one button; then the photograph leaves with the section."
+ },
+ {
+  "id": "sec-photo-story-statement-then-wide-square",
+  "file": "assets/sections/sec-photo-story-statement-then-wide-square.html",
+  "kinds": [
+   "studio",
+   "place",
+   "service"
+  ],
+  "form": "photo-story",
+  "needs": {
+   "chapters": "2-3 chapters: a statement of 6-8 words, one text link and a project's name, place and year",
+   "photos": "one large calm photograph per chapter, wide or square",
+   "demoPhotos": [
+    "assets/photos/img/m62122014-2400.webp",
+    "assets/photos/img/m61682773-2400.webp"
+   ]
+  },
+  "motion": [
+   "hover:line",
+   "reveal:clip",
+   "reveal:lines",
+   "reveal:up",
+   "scroll:parallax"
+  ],
+  "summary": "Statement, picture, statement, picture: each chapter is one statement at about 40px in the right half with a text link and the project's name and year beside it, the left half left empty, then one photograph across all twelve columns, nearly a screen tall, with nothing on it."
+ },
+ {
+  "id": "sec-steps-brand-field-numerals-right",
+  "file": "assets/sections/sec-steps-brand-field-numerals-right.html",
+  "kinds": [
+   "service",
+   "place",
+   "product"
+  ],
+  "form": "steps",
+  "needs": {
+   "lead": "12-16 words",
+   "steps": "3 steps, a title of 4-5 words, one sentence and one short fact each",
+   "action": "one button"
+  },
+  "motion": [
+   "hover:press",
+   "reveal:lines",
+   "reveal:stagger",
+   "reveal:up",
+   "scroll:sticky"
+  ],
+  "summary": "The whole section on the brand ground: the heading, one line and one button in the left columns, staying in view on a desktop, and three steps on the right, each a numeral at about 96px beside its title, one sentence and one fact, with space between them and nothing else."
+ },
+ {
+  "id": "sec-product-tour-numbered-stops-on-window",
+  "file": "assets/sections/sec-product-tour-numbered-stops-on-window.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "product-tour",
+  "needs": {
+   "ui": "one app window with three parts worth pointing at",
+   "list": "3 stops, a title of 4-5 words and one sentence each"
+  },
+  "motion": [
+   "hover:index",
+   "reveal:lines",
+   "reveal:stagger",
+   "reveal:up"
+  ],
+  "summary": "A tour of one screen by three numbered stops: the heading and an ordered list of three stops in the left columns, one app window on the right carrying the same three numbered discs on the parts they describe; pointing at a stop lights its disc on the window."
+ },
+ {
+  "id": "sec-product-tour-folder-tabs-tinted-panel",
+  "file": "assets/sections/sec-product-tour-folder-tabs-tinted-panel.html",
+  "kinds": [
+   "software",
+   "product",
+   "service"
+  ],
+  "form": "product-tour",
+  "needs": {
+   "lead": "12-16 words",
+   "list": "3 parts: a tab name of one word, a title of 3-5 words, one or two sentences and one fact",
+   "ui": "one small product view per part, four or five rows"
+  },
+  "motion": [
+   "click:switch",
+   "reveal:lines",
+   "reveal:up",
+   "state:crossfade"
+  ],
+  "summary": "Three folder tabs sit on the top edge of one tinted panel; the open tab takes the panel's fill and joins it. The panel holds a title, a sentence and one fact on its left and a small product view for that tab on its right."
+ },
+ {
+  "id": "sec-photo-story-sticky-chapter-index",
+  "file": "assets/sections/sec-photo-story-sticky-chapter-index.html",
+  "kinds": [
+   "place",
+   "product",
+   "studio"
+  ],
+  "form": "photo-story",
+  "needs": {
+   "chapters": "3 chapters: a title of two words and one or two short sentences",
+   "photos": "3 wide photographs, one per chapter",
+   "demoPhotos": [
+    "assets/photos/img/m62280658-1800.webp",
+    "assets/photos/img/m61716997-1800.webp",
+    "assets/photos/img/m61714241-1800.webp"
+   ]
+  },
+  "motion": [
+   "hover:shift",
+   "reveal:clip",
+   "reveal:lines",
+   "reveal:up",
+   "scroll:sticky"
+  ],
+  "summary": "The heading and a short list of chapter names stay in the left columns while three chapters pass on the right: each a title and a short paragraph side by side, then one large photograph at 3:2 with nothing on it or under it."
+ },
+ {
+  "id": "sec-photo-story-giant-word-offset-photos",
+  "file": "assets/sections/sec-photo-story-giant-word-offset-photos.html",
+  "kinds": [
+   "place",
+   "product",
+   "studio"
+  ],
+  "form": "photo-story",
+  "needs": {
+   "chapters": "2 chapters: one word of 4-6 letters, one sentence and one text link",
+   "photos": "per chapter one upright and one wide photograph",
+   "demoPhotos": [
+    "assets/photos/img/m87201230-1800.webp",
+    "assets/photos/img/m61759627-1800.webp",
+    "assets/photos/img/m61649168-1800.webp",
+    "assets/photos/img/m61716739-1800.webp"
+   ]
+  },
+  "motion": [
+   "hover:line",
+   "reveal:lines",
+   "reveal:up",
+   "scroll:parallax"
+  ],
+  "summary": "Two chapters, each opened by one word at up to 240px with a short paragraph and a text link at its foot on the other side; under them an upright and a wide photograph at different heights that drift at their own speeds. The second chapter mirrors the first."
+ },
+ {
+  "id": "sec-photo-story-two-words-pass-over-photo",
+  "file": "assets/sections/sec-photo-story-two-words-pass-over-photo.html",
+  "kinds": [
+   "place",
+   "service",
+   "product"
+  ],
+  "form": "photo-story",
+  "needs": {
+   "heading": "two short words, 3-6 letters each",
+   "lead": "one or two sentences, about 18 words, and one text link",
+   "photos": "1 wide, dark, calm photograph",
+   "demoPhotos": [
+    "assets/photos/img/m111881197-2400.webp"
+   ]
+  },
+  "motion": [
+   "hover:line",
+   "reveal:up",
+   "scroll:scrub"
+  ],
+  "summary": "One full-bleed photograph nearly a screen tall under a flat dark wash; the heading is two very large white words, one at the upper left edge and one at the lower right, that slide toward each other as the section crosses the screen, with a narrow column of one sentence and a link between them."
+ },
+ {
+  "id": "sec-product-tour-overview-map-and-detail",
+  "file": "assets/sections/sec-product-tour-overview-map-and-detail.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "product-tour",
+  "needs": {
+   "list": "3 parts of the screen: a name of one or two words and one sentence each",
+   "ui": "each part alone as real UI, four or five rows"
+  },
+  "motion": [
+   "click:switch",
+   "reveal:lines",
+   "reveal:up",
+   "state:crossfade"
+  ],
+  "summary": "The whole screen small and one part of it large: the heading, a small outline of the app in which the chosen part is filled with the accent, and three choices in the left columns; that part alone at full size as real UI on a quiet panel on the right."
+ },
+ {
+  "id": "sec-product-tour-two-halves-ask-and-read",
+  "file": "assets/sections/sec-product-tour-two-halves-ask-and-read.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "product-tour",
+  "needs": {
+   "list": "2 sides of the product: a title of one word and one sentence each",
+   "ui": "one product view per side, the second showing what the first produces"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger"
+  ],
+  "summary": "A centred heading over two tall panels of equal size, one on the quiet fill and one on the inverse ground; each opens with a one-word title and a sentence and holds one product view cut by the panel's foot: what you make on the left, what comes back on the right."
+ },
+ {
+  "id": "sec-product-view-one-component-poster-size",
+  "file": "assets/sections/sec-product-view-one-component-poster-size.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "product-view",
+  "needs": {
+   "lead": "8-12 words",
+   "ui": "one component of the product, a typed line and three answers",
+   "action": "one button and its terms"
+  },
+  "motion": [
+   "hover:press",
+   "reveal:lines",
+   "reveal:scale",
+   "reveal:up"
+  ],
+  "summary": "On the brand ground: a centred heading and one line, then a single component of the product at about twice its real size on columns 3 to 10, with no window, sidebar or second screen around it, and one button with its terms underneath."
+ },
+ {
+  "id": "sec-product-view-before-after-split-window",
+  "file": "assets/sections/sec-product-view-before-after-split-window.html",
+  "kinds": [
+   "software",
+   "product",
+   "service"
+  ],
+  "form": "product-view",
+  "needs": {
+   "lead": "12-16 words",
+   "ui": "the same five items twice: as the old tool (a spreadsheet) and as the product's list, one item marked"
+  },
+  "motion": [
+   "reveal:clip",
+   "reveal:lines",
+   "reveal:up"
+  ],
+  "summary": "One wide frame split down the middle by a 2px line: on the left the work as it looks today, a small grey spreadsheet with a broken formula; on the right the same five items in the product as a clean list at reading size, one of them marked in the accent."
+ },
+ {
+  "id": "sec-product-view-two-phones-tinted-panel",
+  "file": "assets/sections/sec-product-view-two-phones-tinted-panel.html",
+  "kinds": [
+   "product",
+   "place",
+   "software"
+  ],
+  "form": "product-view",
+  "needs": {
+   "lead": "10-14 words",
+   "ui": "two phone screens of the app, few words each: a short list and a confirmation",
+   "action": "two buttons, one per store"
+  },
+  "motion": [
+   "hover:press",
+   "reveal:lines",
+   "reveal:stagger",
+   "reveal:up"
+  ],
+  "summary": "One tinted panel across the wrap: the heading, one line and two store buttons on its left; on its right two phone screens in a thin 1px frame without a bezel, one higher and behind, one lower and in front, both cut by the panel's foot."
+ }
+]

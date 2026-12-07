@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-product-view-spotlight-dimmed-ui</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-product-view-spotlight-dimmed-ui: the whole product, one part lit. A centred h2 and one line, a segmented choice of
+   three parts, then one wide panel on the surface fill (columns 2 to 11) holding the full app window: folders, the list,
+   the open conversation and the customer. Every part but the chosen one sits under a veil of the panel's own tone at
+   55%, so the eye goes to one place; a line under the panel says what that part does. The choice is three radio
+   buttons (arrow keys, a click; CSS :has, no script); the veil moves in 300ms. On a phone only the chosen part shows,
+   at the full width of the panel. */
+[data-pattern="sec-product-view-spotlight-dimmed-ui"] {
+  & .head { max-width: 680px; margin: 0 auto; text-align: center; }
+  & .head p { margin-top: var(--s-5); color: var(--muted); font-size: var(--t-lead); }
+  & .seg { display: flex; justify-content: center; width: max-content; max-width: 100%; margin: var(--s-7) auto var(--s-6); padding: 4px; border-radius: 999px; background: var(--surface); }
+  & .seg label { position: relative; display: grid; place-items: center; min-height: 44px; padding: 0 var(--s-5); border-radius: 999px; cursor: pointer; color: var(--muted); font-weight: 500; font-size: 15px; transition: background-color var(--m-state) var(--m-ease), color var(--m-state) var(--m-ease); }
+  & .seg label:hover { color: var(--ink); }
+  & .seg input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+  & .seg label:has(input:checked) { background: var(--bg); color: var(--ink); }
+  & .seg label:has(input:focus-visible) { outline: 2px solid var(--action); outline-offset: 2px; }
+  & .spot { width: calc((100% + var(--gutter)) * 10 / 12 - var(--gutter)); margin-inline: auto; padding: var(--s-8); border-radius: var(--r-lg); background: var(--surface); }
+  & .app { display: grid; grid-template-columns: 168px 1.05fr 1.5fr 1fr; min-height: 460px; border-radius: var(--r-md); background: var(--bg); box-shadow: 0 1px 2px rgb(0 0 0 / .06), 0 20px 48px -28px rgb(0 0 0 / .28); overflow: clip; font-size: 13px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+  & .part { position: relative; display: grid; align-content: start; gap: var(--s-2); padding: var(--s-5) var(--s-4); }
+  & .part + .part { box-shadow: -1px 0 0 var(--line); }
+  & .part::after { content: ""; position: absolute; inset: 0; background: color-mix(in oklab, var(--surface) 55%, transparent); transition: opacity 300ms var(--m-soft-ease); pointer-events: none; }
+  & .part h3 { margin-bottom: var(--s-2); font-size: 13px; font-weight: 600; }
+  & .dim { color: var(--muted); }
+  & .folder { display: flex; justify-content: space-between; padding: 6px 8px; border-radius: var(--r-sm); }
+  & .folder.on { background: var(--surface); font-weight: 500; }
+  & .conv { display: grid; gap: 2px; padding: var(--s-3); border-radius: var(--r-sm); }
+  & .conv.on { background: color-mix(in oklab, var(--accent) 9%, var(--bg)); }
+  & .conv p:first-child { display: flex; justify-content: space-between; font-weight: 500; }
+  & .msg { padding: var(--s-3) var(--s-4); border-radius: var(--r-md); background: var(--surface); max-width: 92%; }
+  & .reply { display: grid; gap: var(--s-3); margin-top: var(--s-4); padding: var(--s-3) var(--s-4); border-radius: var(--r-md); box-shadow: inset 0 0 0 1px var(--line-strong); }
+  & .send { justify-self: end; padding: 6px 14px; border-radius: var(--r-sm); background: var(--accent); color: var(--accent-ink); font-weight: 500; }
+  & .fact { display: flex; justify-content: space-between; gap: var(--s-3); padding: 4px 0; }
+  & .say { margin-top: var(--s-6); text-align: center; color: var(--muted); }
+  & .say span { display: none; }
+  &:has(#sp-1:checked) .p-list::after, &:has(#sp-2:checked) .p-thread::after, &:has(#sp-3:checked) .p-who::after { opacity: 0; }
+  &:has(#sp-1:checked) .say .s1, &:has(#sp-2:checked) .say .s2, &:has(#sp-3:checked) .say .s3 { display: inline; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-product-view-spotlight-dimmed-ui"] .spot { width: 100%; padding: var(--s-5); }
+  [data-pattern="sec-product-view-spotlight-dimmed-ui"] .app { grid-template-columns: 1fr 1.4fr 1fr; }
+  [data-pattern="sec-product-view-spotlight-dimmed-ui"] .p-folders { display: none; }
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-product-view-spotlight-dimmed-ui"] {
+    & .spot { padding: var(--s-4); }
+    & .app { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    & .part { display: none; padding: var(--s-5); }
+    & .part::after { display: none; }
+    &:has(#sp-1:checked) .p-list, &:has(#sp-2:checked) .p-thread, &:has(#sp-3:checked) .p-who { display: grid; }
+    & .part + .part { box-shadow: none; }
+    & .seg label { padding: 0 var(--s-4); }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-product-view-spotlight-dimmed-ui" class="brand-sw ground-base">
+<div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">Every answer starts with context</h2>
+      <p data-reveal="up">Quayside is a shared inbox for support teams. Pick a part to see it lit.</p>
+    </div>
+    <div class="seg" role="radiogroup" aria-label="Part of the app" data-reveal="up">
+      <label><input type="radio" name="sp" id="sp-1">The queue</label>
+      <label><input type="radio" name="sp" id="sp-2" checked>The reply</label>
+      <label><input type="radio" name="sp" id="sp-3">The customer</label>
+    </div>
+    <figure class="spot" data-reveal="scale">
+      <div class="app" role="img" aria-label="The Quayside inbox: folders, a list of four conversations, a refund request open, and the customer's details">
+        <div class="part p-folders"><h3>Quayside</h3><p class="folder on"><span>Inbox</span><span>24</span></p><p class="folder"><span>Mine</span><span class="dim">6</span></p><p class="folder"><span>Waiting</span><span class="dim">3</span></p><p class="folder"><span>Done</span></p></div>
+        <div class="part p-list"><h3>Inbox</h3>
+          <div class="conv on"><p><span>Anna Weber</span><span class="dim">2 min</span></p><p class="dim">Refund for order 5521</p></div>
+          <div class="conv"><p><span>Tom Ito</span><span class="dim">14 min</span></p><p class="dim">Cannot log in</p></div>
+          <div class="conv"><p><span>Priya Nair</span><span class="dim">1 h</span></p><p class="dim">Change of address</p></div>
+          <div class="conv"><p><span>Lukas Brandt</span><span class="dim">3 h</span></p><p class="dim">A copy of my invoice</p></div></div>
+        <div class="part p-thread"><h3>Refund for order 5521</h3>
+          <p class="msg">The kettle came with a cracked lid. Could I get a new lid instead of a refund?</p>
+          <div class="reply"><p>Of course. A new lid ships today, no need to send the old one back.</p><span class="send">Send</span></div></div>
+        <div class="part p-who"><h3>Anna Weber</h3><p class="fact"><span class="dim">Customer since</span><span>2022</span></p><p class="fact"><span class="dim">Orders</span><span>7</span></p><p class="fact"><span class="dim">Last order</span><span>Kettle One</span></p><p class="fact"><span class="dim">Spent</span><span>&euro;412.40</span></p></div>
+      </div>
+    </figure>
+    <p class="say" aria-live="polite"><span class="s1">The queue sorts itself by who has waited longest.</span><span class="s2">Replies are drafted from your past answers; you edit and send.</span><span class="s3">Orders and history sit beside the thread, never in another tab.</span></p>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
