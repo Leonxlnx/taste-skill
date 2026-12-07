@@ -804,7 +804,11 @@ function dealLayout(h) {
   const hasStreet = !!suppliedStreet(briefWords) || typeof namedStreet === 'string' && briefWords.toLowerCase().includes(namedStreet.toLowerCase()) &&
     (/\p{L}/u.test(namedStreet) && /\d/.test(namedStreet) || /^(?:rue|via|calle|rua|avenida|quai|chemin|piazza)\s+\S/i.test(namedStreet));
   const partPage = { kind: k, temper, pictures, carry: carry === undefined ? undefined : new Set(String(carry).split(',').map(x => x.trim())), action, logo: materials.includes('logo'), street: hasStreet };
-  const deckOf = part => PART_DECK.filter(e => e.part === part && !e.composition && partFits(e, partPage));
+  // one booking place a page: a dated booking takes its bar where deal.mjs deals it (foot, words, section, nav, ride),
+  // so a nav that carries its own booking form is not dealt beside it (r13 Osteria Lume: the nav's fields and a riding bar)
+  const dealtBar = action === 'booking' && k === 'place' && ['stay', 'table', 'class'].includes(String(opt('booking')));
+  const formNav = e => e.part === 'nav' && /\b(?:arrival|departure|guests|dates?|time|party)\b/i.test(String(e.needs?.form || ''));
+  const deckOf = part => PART_DECK.filter(e => e.part === part && !e.composition && partFits(e, partPage) && !(dealtBar && formNav(e)));
   const acceptsClose = id => { const e = PART_DECK.find(x => x.id === id); return !!e && partFits(e, partPage); };
   const get = key => LISTS[key][k] || LISTS[key]['*'];
   const out = {};

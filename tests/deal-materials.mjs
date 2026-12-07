@@ -517,3 +517,20 @@ for (const page of ['software', 'tech', 'gaming', 'product', 'service', 'place']
   }
   console.log('ok - a gradient band is never dealt beside a close with its own band of colour (those closes dealt with the gradient on the hero or none: ' + (Object.entries(seen).map(([k, n]) => k + ' ' + n).join(', ') || 'none in 30') + ')');
 }
+// one booking place a page (fix-23, r13 Osteria Lume: the nav's own booking fields and a riding bar on one page): a
+// dated place booking never takes a nav that carries its own booking form; a place with no dated booking still may
+{
+  const { partsDeck } = await import('../skills/taste-skill/scripts/lib/parts.mjs');
+  const formNavs = partsDeck().filter((e) => e.part === 'nav' && /\b(?:arrival|departure|guests|dates?|time|party)\b/i.test(String(e.needs?.form || ''))).map((e) => e.id);
+  assert(formNavs.includes('nav-booking-bar'), 'the booking nav is not read as one: ' + formNavs.join(', '));
+  const project = fs.mkdtempSync(path.join(dir, 'one-booking-'));
+  const navs = { booking: [], visit: [] };
+  for (let i = 0; i < 40; i++) {
+    const action = i % 2 ? 'visit' : 'booking';
+    execFileSync(process.execPath, [path.join(root, 'scripts/start.mjs'), 'plan', '--page', 'place', '--trade', 'restaurant', '--has', 'photo', '--action', action, ...(action === 'booking' ? ['--booking', 'table'] : []), '--sections', '6', '--seed', 'one-booking-' + i, '--redeal', '--no-record'], { cwd: project, encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, TASTE_SKILL_RECENT: 'off' } });
+    const p = JSON.parse(fs.readFileSync(path.join(project, '.taste-skill/plan.json'), 'utf8'));
+    navs[action].push(p.nav);
+    if (action === 'booking') assert(!formNavs.includes(p.nav), 'seed ' + i + ': a dated booking (bar at ' + p.bookPlace + ') was dealt the booking nav ' + p.nav);
+  }
+  console.log('ok - one booking place a page: 20 table bookings never took a nav with its own booking form (' + [...new Set(navs.booking)].join(', ') + ')');
+}
