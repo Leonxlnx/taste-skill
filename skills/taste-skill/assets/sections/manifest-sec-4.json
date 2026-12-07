@@ -429,5 +429,31 @@
       "hover:line"
     ],
     "summary": "The heading and one line, then four awards as four seals across the twelve columns: each a full ring in a thin ink line holding the kit's award glyph, the award's name in the display face and who gave it and when. No laurels, medal pictures or logo boxes: one ring repeated so the eye counts four; two by two on a phone."
+  },
+  {
+    "id": "sec-logos-customer-photo-cards-logo-and-result",
+    "file": "assets/sections/sec-logos-customer-photo-cards-logo-and-result.html",
+    "kinds": [
+      "software",
+      "service",
+      "tech"
+    ],
+    "form": "logos",
+    "needs": {
+      "customers": "4, each a photograph of the customer's own place, its name or logo, one result of four to seven words and who says it",
+      "heading": "up to 6 words",
+      "demoPhotos": [
+        "assets/photos/img/m61684273-1200.webp",
+        "assets/photos/img/m62280658-1200.webp",
+        "assets/photos/img/m61709164-1200.webp",
+        "assets/photos/img/m115202838-1200.webp"
+      ]
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:stagger",
+      "hover:zoom"
+    ],
+    "summary": "A heading, then four tall photograph cards on three columns each: each the customer's own place, its name in its lettering in white and, over a dark fade, the one result they got and who says so; the second and fourth cards turn over (result at the top, name at the foot) so the row reads in a zigzag. Proof as four places a visitor can picture, in place of a grey logo row."
   }
 ]
