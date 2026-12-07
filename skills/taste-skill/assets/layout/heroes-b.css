@@ -103,27 +103,32 @@ main > .hero--split-halves > .wrap { height: 100%; }
 }
 
 /* ------------------------------------------------------------ object-then-words
-   One object centred in the upper half (an app icon, a mark, a drawing or a render, 208px here: 14% of the width,
-   with air round it), the h1 centred under it at 72px on two lines, one line, two buttons and a short note.
-   The object is the motion (heroes-b.js data-hb-turn: the icon's day turns once). A phone keeps the order. */
-main > .hero--object-then-words { height: clamp(calc(var(--vh100, 100svh) * .72 + 2px), calc(56vw + 360px), var(--vh100, 100svh)); min-height: 640px; padding: var(--nav) 0 0; }
-.hero--object-then-words > .wrap { height: 100%; }
-.hero--object-then-words .hero__in { height: 100%; justify-content: center; align-items: center; text-align: center; padding-bottom: var(--s-8); }
-.hb-object { flex: none; margin-bottom: var(--s-7); }
-:root .hero.hero--object-then-words h1 { font-size: var(--hb-h1-object); line-height: 1.04; width: auto; max-width: 13em; margin-inline: auto; letter-spacing: -0.03em; }
+   One object centred in the upper half (an app icon, a mark, a drawing or a render, 192px here, with air round it),
+   the h1 centred under it at 72px (one line at 1440 when it fits, two at most), one line, two buttons and a short
+   note. The object is the motion (heroes-b.js data-hb-turn: the icon's day turns once). A phone keeps the order.
+   The air above and under the stack is the section's padding (13% and 20% of the screen: the gate's empty-area counts
+   padding as air up to a quarter screen a side), and the hero is as tall as that: about 89% of a 900px screen, the next
+   section's ground under it. Air inside the content box would be counted: the object's rows are narrow, and a run of
+   narrow rows a quarter screen tall (the object plus a gap above it) FAILs. */
+main > .hero--object-then-words { height: auto; padding: calc(var(--nav) + var(--vh100, 100svh) * .13) 0 calc(var(--vh100, 100svh) * .2); }
+.hero--object-then-words .hero__in { justify-content: center; align-items: center; text-align: center; }
+.hb-object { flex: none; margin-bottom: var(--s-6); }
+:root .hero.hero--object-then-words h1 { font-size: var(--hb-h1-object); line-height: 1.04; width: auto; max-width: 16em; margin-inline: auto; letter-spacing: -0.03em; }
 .hero--object-then-words .hero__lead { margin: var(--s-5) auto 0; max-width: 36em; }
 .hero--object-then-words .btn-row { justify-content: center; margin-top: var(--s-6); }
 .hb-note { margin-top: var(--s-4); font-size: var(--t-small); color: var(--muted); }
+/* a portrait tablet ends the hero sooner, so the next section's heading stands whole on the first screen */
+@media (min-width: 640px) and (max-aspect-ratio: 4/5) { main > .hero--object-then-words { padding-bottom: calc(var(--vh100, 100svh) * .1); } }
 /* the app icon: a squircle-ish tile with the day and the date, its only colour the accent */
-.hb-icon { position: relative; width: 208px; aspect-ratio: 1; border-radius: 22.5%; display: grid; grid-template-rows: auto 1fr; justify-items: center; overflow: hidden;
+.hb-icon { position: relative; width: 192px; aspect-ratio: 1; border-radius: 22.5%; display: grid; grid-template-rows: auto 1fr; justify-items: center; overflow: hidden;
   background: linear-gradient(180deg, #ffffff, #f3f4f4); color: var(--p-ink);
   box-shadow: inset 0 0 0 1px rgb(0 0 0 / .06), 0 1px 2px rgb(0 0 0 / .06), 0 22px 40px -22px rgb(20 30 35 / .45); }
-.hb-icon__day { margin-top: 15%; font: 600 26px/1 var(--font-text); letter-spacing: -0.01em; color: var(--accent); }
+.hb-icon__day { margin-top: 15%; font: 600 24px/1 var(--font-text); letter-spacing: -0.01em; color: var(--accent); }
 .hb-icon__num { position: relative; display: grid; place-items: center; width: 100%; overflow: hidden; }
-.hb-icon__num > span { grid-area: 1 / 1; font: 500 112px/1 var(--font-display); letter-spacing: -0.05em; font-variant-numeric: tabular-nums; translate: -2% -6%; }
+.hb-icon__num > span { grid-area: 1 / 1; font: 500 104px/1 var(--font-display); letter-spacing: -0.05em; font-variant-numeric: tabular-nums; translate: -2% -6%; }
 @media (max-width: 639px) {
-  main > .hero--object-then-words { height: auto; min-height: var(--vh100, 100svh); }
-  .hero--object-then-words .hero__in { min-height: calc(var(--vh100, 100svh) - var(--nav)); padding: var(--s-7) 0 var(--s-7); }
+  main > .hero--object-then-words { height: auto; min-height: var(--vh100, 100svh); max-height: none; padding: var(--nav) 0 0; }   /* past a 320 phone the hero grows, never runs into the next section */
+  :root .hero--object-then-words > .wrap > .hero__in { min-height: calc(var(--vh100, 100svh) - var(--nav)); padding: var(--s-7) 0 var(--s-7); }   /* centred in the screen: over system.css's .hero-text min-height 0 */
   .hb-object { margin-bottom: var(--s-6); }
   .hb-icon { width: 168px; }
   .hb-icon__day { font-size: 21px; }

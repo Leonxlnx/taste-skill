@@ -154,7 +154,7 @@
    "name": "Object on top, words under it",
    "from": "App, devtool, studio and service sites that stand one object in the upper middle (an app icon, a mascot, a drawing, a turning render, a terminal) and centre the headline and buttons under it",
    "demo": "hero-object-then-words.html",
-   "job": "One object that is the offer (the app's icon, the product's mark, the studio's drawing) stands centred in the upper half with air round it; the h1 at 72px on two lines, one line, two buttons and a short note follow centred under it. The object carries the hero's motion; the words never compete with it.",
+   "job": "One object that is the offer (the app's icon, the product's mark, the studio's drawing) stands centred in the upper half with air round it; the h1 at 72px (one line when it fits, two at most), one line, two buttons and a short note follow centred under it. The object carries the hero's motion; the words never compete with it.",
    "types": {
     "software": 3,
     "service": 2,
@@ -177,21 +177,21 @@
      2,
      3
     ],
-    "maxChars": 34
+    "maxChars": 40
    },
    "grid": {
-    "object": "centred, 200-520px wide (the icon 208px), its top about 150px under the bar, 48px above the h1",
-    "h1": "centred, at most 13em (936px at 1440)",
+    "object": "centred, 192px for an app icon (a drawing or render up to 520px wide only when it covers half the container: the gate counts a quarter screen of narrow rows as empty), its top at the section's padding, 32px above the h1",
+    "h1": "centred, at most 16em (one line at 1440 for the demo's 30 characters)",
     "lead": "one line at 1440 (at most 36em), centred, 24px under the h1",
     "actions": "two pills centred 32px under the lead; a 14px note under them (the price or the terms)",
-    "below": "a phone keeps the order: the object at 168px, the h1 at 40px, the buttons full width; a tall tablet ends the hero at 56vw + 360px"
+    "below": "the air above and under the stack is the section's padding (13% and 20% of the screen; 10% under it on a portrait tablet so the next heading stands whole on the first screen), never air inside the content box; a phone keeps the order: the object at 168px, the h1 at 40px, the buttons full width, centred in the screen"
    },
    "at1440": {
-    "hero": "900px tall. Content edges at x 80 and 1360.",
-    "object": "208 × 208px centred, top at y 152.",
-    "h1": "72px on 2 lines. Box 936 × 150px at x 252, y 423.",
-    "lead": "20px on 1 line. Box 720 × 30px at x 360, y 597.",
-    "buttons": "two 44px pills from x 551, y 659; the note at y 719."
+    "hero": "836px tall (the next section's ground under it). Content edges at x 80 and 1360.",
+    "object": "192 × 192px centred, top at y 189.",
+    "h1": "72px on 1 line. Box 993 × 75px at x 224, y 413.",
+    "lead": "20px on 1 line, 720px wide, centred, 24px under the h1.",
+    "buttons": "two 44px pills centred at y 574; the note at y 634."
    },
    "at390": {
     "hero": "844px tall. Content edges at x 24 and 366.",
