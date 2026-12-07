@@ -218,10 +218,10 @@
     "left"
    ],
    "sig": {
-    "text": "left",
+    "text": "over",
     "align": "left",
-    "media": "right",
-    "bleed": false,
+    "media": "behind",
+    "bleed": true,
     "h1": "quiet",
     "height": "screen"
    }
@@ -749,7 +749,15 @@
    ],
    "aligns": [
     "left"
-   ]
+   ],
+   "sig": {
+    "text": "left",
+    "align": "left",
+    "media": "above",
+    "bleed": false,
+    "h1": "quiet",
+    "height": "screen"
+   }
   },
   {
    "id": "live-demo",
@@ -815,7 +823,15 @@
    ],
    "aligns": [
     "left"
-   ]
+   ],
+   "sig": {
+    "text": "over",
+    "align": "left",
+    "media": "behind",
+    "bleed": true,
+    "h1": "quiet",
+    "height": "screen"
+   }
   },
   {
    "id": "index-first",
@@ -878,7 +894,15 @@
    ],
    "aligns": [
     "left"
-   ]
+   ],
+   "sig": {
+    "text": "left",
+    "align": "left",
+    "media": "below",
+    "bleed": false,
+    "h1": "quiet",
+    "height": "screen"
+   }
   },
   {
    "id": "horizontal-reel",
@@ -945,7 +969,15 @@
    ],
    "aligns": [
     "left"
-   ]
+   ],
+   "sig": {
+    "text": "left",
+    "align": "left",
+    "media": "right",
+    "bleed": false,
+    "h1": "quiet",
+    "height": "screen"
+   }
   }
  ]
 }

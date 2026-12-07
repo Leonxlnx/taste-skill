@@ -943,8 +943,7 @@
     ],
     "maxChars": 34,
     "maxCharsAt": {
-     "quiet": 40,
-     "large": 34
+     "quiet": 40
     }
    },
    "grid": {
@@ -972,7 +971,6 @@
    "grounds": [],
    "effects": [],
    "scales": [
-    "large",
     "quiet"
    ],
    "aligns": [
@@ -985,7 +983,15 @@
     "a hero so short that the picture starts in the top third: the page then has no opening",
     "a caption on or under the picture: the row above it names the project",
     "a product window under a centred headline is the centred hero; this one shows a project, a reel or a picture with its own row"
-   ]
+   ],
+   "sig": {
+    "text": "centre",
+    "align": "centre",
+    "media": "below",
+    "bleed": false,
+    "h1": "quiet",
+    "height": "tall"
+   }
   }
  ]
 }

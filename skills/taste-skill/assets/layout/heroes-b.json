@@ -339,10 +339,10 @@
     "centre"
    ],
    "sig": {
-    "text": "over",
+    "text": "centre",
     "align": "centre",
-    "media": "behind",
-    "bleed": true,
+    "media": "none",
+    "bleed": false,
     "h1": "quiet",
     "height": "screen"
    }
@@ -486,9 +486,9 @@
     "left"
    ],
    "sig": {
-    "text": "left",
+    "text": "over",
     "align": "left",
-    "media": "below",
+    "media": "behind",
     "bleed": false,
     "h1": "quiet",
     "height": "screen"

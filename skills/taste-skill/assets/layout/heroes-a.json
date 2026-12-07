@@ -485,7 +485,15 @@
     "an offer that is out of season",
     "more than two half banners",
     "words over the product in the wide banner"
-   ]
+   ],
+   "sig": {
+    "text": "over",
+    "align": "left",
+    "media": "behind",
+    "bleed": false,
+    "h1": "quiet",
+    "height": "screen"
+   }
   },
   {
    "id": "caption-bar",
@@ -554,7 +562,15 @@
     "a lead or small print in the strip",
     "a box, a rule or a shadow round the strip",
     "words on the picture as well"
-   ]
+   ],
+   "sig": {
+    "text": "left",
+    "align": "left",
+    "media": "above",
+    "bleed": true,
+    "h1": "quiet",
+    "height": "screen"
+   }
   },
   {
    "id": "wordmark-foot",
@@ -622,7 +638,15 @@
     "the name over a face or over the brightest part of the picture",
     "statement and name at the same weight and size",
     "the name repeated large in the header"
-   ]
+   ],
+   "sig": {
+    "text": "over",
+    "align": "left",
+    "media": "behind",
+    "bleed": true,
+    "h1": "quiet",
+    "height": "screen"
+   }
   },
   {
    "id": "bleed-left-stack",
@@ -696,7 +720,15 @@
     "a picture with no subject: the right half is empty",
     "this hero for every brief with a photograph: the deal offers the others first",
     "a second button"
-   ]
+   ],
+   "sig": {
+    "text": "over",
+    "align": "left",
+    "media": "behind",
+    "bleed": true,
+    "h1": "quiet",
+    "height": "screen"
+   }
   },
   {
    "id": "bleed-doors",
@@ -772,7 +804,15 @@
     "a door of two or three words: the row breaks",
     "a second button",
     "a picture with one clear subject: the words cover it"
-   ]
+   ],
+   "sig": {
+    "text": "over",
+    "align": "centre",
+    "media": "behind",
+    "bleed": true,
+    "h1": "large",
+    "height": "screen"
+   }
   }
  ]
 }
