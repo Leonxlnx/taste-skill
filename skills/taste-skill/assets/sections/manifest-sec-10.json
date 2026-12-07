@@ -155,5 +155,30 @@
    "hover:link"
   ],
   "summary": "Six cards in three columns, one per kind of tool: a strip of four partner marks on square tiles in the page's ground, the kind and its count as a link. Under the cards one line on how long the first connection takes, with the button."
+ },
+ {
+  "id": "sec-security-numbered-points-on-photo",
+  "file": "assets/sections/sec-security-numbered-points-on-photo.html",
+  "kinds": [
+   "health",
+   "service",
+   "place",
+   "product"
+  ],
+  "form": "security",
+  "needs": {
+   "photos": "1, shown whole at 3:2, with four things in it that can be pointed at",
+   "points": "4, a name and one line each, and where each sits on the photograph (x and y in percent)",
+   "demoPhotos": [
+    "assets/photos/img/m62051209-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger",
+   "reveal:up",
+   "hover:point (its number on the photograph turns to the accent)"
+  ],
+  "summary": "The heading, then four numbered points on five columns beside one photograph of the room on six, shown whole, with the same four numbers set on the things they name. Pointing at a point turns its number on the photograph to the accent."
  }
 ]
