@@ -18,7 +18,7 @@
 [data-pattern="sec-integrations-opening-rows-beside-sticky-view"] {
   & .wrap.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s-5); grid-template-rows: auto 1fr; align-items: start; }
   & h2 { grid-column: 1 / span 8; grid-row: 1; max-width: 15ch; margin: 0; }
-  & .rows { grid-column: 1 / span 6; grid-row: 2; display: grid; gap: var(--s-2); margin-top: var(--head-gap); }
+  & .partners { grid-column: 1 / span 6; grid-row: 2; display: grid; gap: var(--s-2); margin-top: var(--head-gap); }
   & details { border-radius: var(--r-md); transition: background-color var(--m-in, .2s) var(--ease-out, ease-out); }
   & details[open] { background: var(--surface); }
   & summary { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; column-gap: var(--s-4); align-items: center; min-height: 64px; padding: 0 var(--s-5); cursor: pointer; list-style: none; border-radius: var(--r-md); }
@@ -47,9 +47,9 @@
 @keyframes sec-integrations-opening-rows-beside-sticky-view-in { from { opacity: 0; transform: translateY(6px); } }
 @media (max-width: 1023px) {
   [data-pattern="sec-integrations-opening-rows-beside-sticky-view"] .wrap.grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
-  [data-pattern="sec-integrations-opening-rows-beside-sticky-view"] h2, [data-pattern="sec-integrations-opening-rows-beside-sticky-view"] .rows, [data-pattern="sec-integrations-opening-rows-beside-sticky-view"] .view { grid-column: 1; grid-row: auto; }
+  [data-pattern="sec-integrations-opening-rows-beside-sticky-view"] h2, [data-pattern="sec-integrations-opening-rows-beside-sticky-view"] .partners, [data-pattern="sec-integrations-opening-rows-beside-sticky-view"] .view { grid-column: 1; grid-row: auto; }
   [data-pattern="sec-integrations-opening-rows-beside-sticky-view"] .view { grid-row: 2; position: static; }
-  [data-pattern="sec-integrations-opening-rows-beside-sticky-view"] .rows { grid-row: 3; margin-top: var(--s-6); }
+  [data-pattern="sec-integrations-opening-rows-beside-sticky-view"] .partners { grid-row: 3; margin-top: var(--s-6); }
 }
 @media (max-width: 639px) {
   [data-pattern="sec-integrations-opening-rows-beside-sticky-view"] summary { padding: 0 var(--s-4); grid-template-columns: 24px minmax(0, 1fr); }
@@ -79,7 +79,7 @@
   </svg>
   <div class="wrap grid">
     <h2 data-reveal="lines">Four connections that do real work</h2>
-    <div class="rows" data-reveal="stagger">
+    <div class="partners" data-reveal="stagger">
       <details name="sec-integrations-opening-rows-beside-sticky-view" open><summary><svg aria-hidden="true"><use href="#s10-ring"/></svg><b>Norden Bank</b><span>Statements</span></summary><div><p>Every account's lines arrive four times a day and match themselves to open invoices.</p><a class="link" href="#connections">Connect Norden Bank</a></div></details>
       <details name="sec-integrations-opening-rows-beside-sticky-view"><summary><svg aria-hidden="true"><use href="#s10-bars"/></svg><b>Payloop</b><span>Payroll</span></summary><div><p>Each payroll run lands as one journal, split by cost centre.</p><a class="link" href="#connections">Connect Payloop</a></div></details>
       <details name="sec-integrations-opening-rows-beside-sticky-view"><summary><svg aria-hidden="true"><use href="#s10-quarter"/></svg><b>Harbor</b><span>Invoices</span></summary><div><p>Invoices raised in Harbor post to receivables the same minute.</p><a class="link" href="#connections">Connect Harbor</a></div></details>

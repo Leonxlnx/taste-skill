@@ -18,9 +18,9 @@
 [data-pattern="sec-security-photo-tile-beside-seal-tile"] {
   & h2 { max-width: 14ch; margin-bottom: var(--head-gap); }
   & .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-5); row-gap: var(--s-5); grid-template-rows: auto auto; }
-  & .tile { display: grid; grid-template-rows: subgrid; grid-row: 1 / span 2; }
-  & .tile:first-child { grid-column: 2; }
-  & .tile:last-child { grid-column: 1; }
+  & .duo { display: grid; row-gap: var(--s-4); grid-template-rows: subgrid; grid-row: 1 / span 2; }
+  & .duo:first-child { grid-column: 2; }
+  & .duo:last-child { grid-column: 1; }
   & figure { margin: 0; border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 3 / 2; }
   & img { width: 100%; height: 100%; object-fit: cover; display: block; }
   & .words { display: grid; gap: var(--s-3); align-content: start; }
@@ -34,9 +34,9 @@
 }
 @media (max-width: 899px) {
   [data-pattern="sec-security-photo-tile-beside-seal-tile"] .tiles { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
-  [data-pattern="sec-security-photo-tile-beside-seal-tile"] .tile { grid-template-rows: none; grid-row: auto; row-gap: var(--s-5); }
-  [data-pattern="sec-security-photo-tile-beside-seal-tile"] .tile:first-child, [data-pattern="sec-security-photo-tile-beside-seal-tile"] .tile:last-child { grid-column: 1; }
-  [data-pattern="sec-security-photo-tile-beside-seal-tile"] .tile + .tile { margin-top: var(--s-6); }
+  [data-pattern="sec-security-photo-tile-beside-seal-tile"] .duo { grid-template-rows: none; grid-row: auto; row-gap: var(--s-5); }
+  [data-pattern="sec-security-photo-tile-beside-seal-tile"] .duo:first-child, [data-pattern="sec-security-photo-tile-beside-seal-tile"] .duo:last-child { grid-column: 1; }
+  [data-pattern="sec-security-photo-tile-beside-seal-tile"] .duo + .duo { margin-top: var(--s-6); }
   [data-pattern="sec-security-photo-tile-beside-seal-tile"] .seals { aspect-ratio: auto; padding: var(--s-6) var(--s-4); align-items: start; }
 }
 @media (max-width: 639px) {
@@ -52,14 +52,14 @@
   <div class="wrap">
     <h2 data-reveal="lines">Baked the careful way</h2>
     <div class="tiles" data-reveal="stagger">
-      <div class="tile">
+      <div class="duo">
         <figure><img src="../photos/img/m61664694-1200.webp" alt="A baker's hands holding a round loaf in a linen cloth" width="1200" height="800" loading="lazy"></figure>
         <div class="words">
           <h3>Three things in every loaf</h3>
           <p>Flour from two mills we visit, water and salt. The full list hangs by the till.</p>
         </div>
       </div>
-      <div class="tile">
+      <div class="duo">
         <ul class="seals">
           <li><b>5/5</b><span>Food hygiene<small>City, 2026</small></span></li>
           <li><b>Bio</b><span>Organic flour<small>Since 2019</small></span></li>

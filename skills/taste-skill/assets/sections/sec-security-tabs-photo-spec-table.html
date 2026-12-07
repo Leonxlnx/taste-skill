@@ -16,13 +16,13 @@
    photograph. For a place whose safety is a set of routines per room: a bath house, a pool, a clinic, a kitchen. */
 [data-pattern="sec-security-tabs-photo-spec-table"] {
   & h2 { max-width: 15ch; margin-bottom: var(--head-gap); }
-  & .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); margin-bottom: var(--s-5); border: 0; padding: 0; min-width: 0; }
-  & .tabs label { position: relative; display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 var(--s-4); border-radius: var(--r-md); background: var(--surface); color: var(--ink); font-weight: 500; cursor: pointer; text-align: center; transition: background-color var(--m-in, .2s) var(--ease-out, ease-out), color var(--m-in, .2s) var(--ease-out, ease-out); }
-  & .tabs label:hover { background: color-mix(in oklab, var(--ink) 10%, var(--surface)); }
-  & .tabs label:has(:checked) { background: var(--ink); color: var(--bg); }
-  & .tabs input { appearance: none; -webkit-appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border: 0; border-radius: inherit; background: transparent; cursor: pointer; }
-  & .tabs input:focus-visible { outline: 2px solid var(--ink); outline-offset: -5px; }
-  & .tabs input:checked:focus-visible { outline-color: var(--bg); }
+  & .picks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); margin-bottom: var(--s-5); border: 0; padding: 0; min-width: 0; }
+  & .picks label { position: relative; display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 var(--s-4); border-radius: var(--r-md); background: var(--surface); color: var(--ink); font-weight: 500; cursor: pointer; text-align: center; transition: background-color var(--m-in, .2s) var(--ease-out, ease-out), color var(--m-in, .2s) var(--ease-out, ease-out); }
+  & .picks label:hover { background: color-mix(in oklab, var(--ink) 10%, var(--surface)); }
+  & .picks label:has(:checked) { background: var(--ink); color: var(--bg); }
+  & .picks input { appearance: none; -webkit-appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border: 0; border-radius: inherit; background: transparent; cursor: pointer; }
+  & .picks input:focus-visible { outline: 2px solid var(--ink); outline-offset: -5px; }
+  & .picks input:checked:focus-visible { outline-color: var(--bg); }
   & .room { display: none; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s-5); align-items: stretch; }
   &:has(#sec-security-tabs-photo-spec-table-a:checked) .room[data-room="a"], &:has(#sec-security-tabs-photo-spec-table-b:checked) .room[data-room="b"], &:has(#sec-security-tabs-photo-spec-table-c:checked) .room[data-room="c"] { display: grid; }
   & .room figure { grid-column: 7 / -1; grid-row: 1; margin: 0; border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 4 / 3; }
@@ -43,8 +43,8 @@
   [data-pattern="sec-security-tabs-photo-spec-table"] .sheet { grid-column: 1 / -1; grid-row: 2; }
 }
 @media (max-width: 639px) {
-  [data-pattern="sec-security-tabs-photo-spec-table"] .tabs { gap: var(--s-2); }
-  [data-pattern="sec-security-tabs-photo-spec-table"] .tabs label { min-height: 48px; padding: 0 var(--s-2); font-size: var(--t-small); }
+  [data-pattern="sec-security-tabs-photo-spec-table"] .picks { gap: var(--s-2); }
+  [data-pattern="sec-security-tabs-photo-spec-table"] .picks label { min-height: 48px; padding: 0 var(--s-2); font-size: var(--t-small); }
   [data-pattern="sec-security-tabs-photo-spec-table"] .room figure { aspect-ratio: 4 / 3; }
   [data-pattern="sec-security-tabs-photo-spec-table"] dl { gap: var(--s-5); }
   [data-pattern="sec-security-tabs-photo-spec-table"] dl > div { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-1); }
@@ -57,7 +57,7 @@
 <section id="checks" data-pattern="sec-security-tabs-photo-spec-table" class="brand-place ground-base">
   <div class="wrap">
     <h2 data-reveal="lines">What we check before you sit down</h2>
-    <fieldset class="tabs" data-reveal="up">
+    <fieldset class="picks" data-reveal="up">
       <legend class="sr-only">Room</legend>
       <label><input type="radio" name="sec-security-tabs-photo-spec-table-room" id="sec-security-tabs-photo-spec-table-a" checked>Hot room</label>
       <label><input type="radio" name="sec-security-tabs-photo-spec-table-room" id="sec-security-tabs-photo-spec-table-b">Stove</label>
