@@ -187,6 +187,26 @@
    "summary": "On the dark ground, centred: the name small, then every place the house has as one run of large light type, parted by dots and wrapping over two or three centred lines; each name is a link, and one not yet open carries a small word after it. Hovering one name dims the others. A row of links and the legal line sit under it."
   },
   {
+   "id": "footer-right-block",
+   "part": "footer",
+   "file": "assets/parts/footer-right-block.html",
+   "kinds": [
+    "place",
+    "service"
+   ],
+   "needs": {
+    "places": "2 to 4 shops or rooms, each with where it is and what it is in two short lines",
+    "hours": "one sentence with the hours they share",
+    "links": "3 to 5",
+    "legal": "the legal line"
+   },
+   "motion": [
+    "reveal:stagger",
+    "hover:underline"
+   ],
+   "summary": "A plain band on the surface tone whose left half stays empty but for the name at the top and the legal line at the foot. Everything else is one block that starts right of the middle: the shops as a list, each under a short ink stroke with where it is in two lines, then one sentence with the hours they share and the few links in a row. 160px of air stands above the block. On a phone the block takes the full width under the name."
+  },
+  {
    "id": "footer-services-list",
    "part": "footer",
    "file": "assets/parts/footer-services-list.html",

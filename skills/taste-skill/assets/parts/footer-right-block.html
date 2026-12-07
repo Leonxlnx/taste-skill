@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion data-type="place">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>footer-right-block</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="../sections/sections.css">
+<style data-part>
+/* footer-right-block: a 12-column band. The name sits at column 1 on the top line, the legal line at column 1 on the
+   last line; the block runs from column 7 to 12 and starts 160px under the band's top. Each place opens with a
+   stroke 24px long and 2px thick in the ink: a mark, not a divider. */
+[data-part="footer-right-block"] {
+  padding-block: 64px var(--s-6); background: var(--bg); color: var(--ink);
+  & .rb { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); grid-template-rows: auto 1fr auto; }
+  & .rb__name { grid-column: 1 / span 5; grid-row: 1; justify-self: start; display: inline-flex; align-items: center; min-height: 44px; font: var(--display-weight) 28px/1 var(--font-display); letter-spacing: var(--display-tracking); }
+  & .rb__block { grid-column: 7 / -1; grid-row: 1 / span 3; margin-top: 160px; }
+  & .rb__places { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-7, 40px); }
+  & .rb__place::before { content: ""; display: block; width: 24px; height: 2px; background: var(--ink); margin-bottom: var(--s-4); }
+  & .rb__place h3 { font: 600 16px/1.3 var(--font-text); letter-spacing: 0; }
+  & .rb__place p { margin-top: var(--s-2); font-size: 15px; line-height: 1.55; color: var(--muted); }
+  & .rb__hours { margin-top: 40px; font-size: 15px; }
+  & .rb__links { display: flex; flex-wrap: wrap; gap: 0 var(--s-6); margin-top: var(--s-4); font-size: 15px; font-weight: 500; }
+  & .rb__links a { display: inline-flex; align-items: center; min-height: 44px; }
+  & .rb__links a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .25em; }
+  & .rb__legal { grid-column: 1 / span 5; grid-row: 3; align-self: end; min-height: 44px; display: flex; align-items: center; font-size: var(--t-small); color: var(--muted); }
+}
+@media (max-width: 1023px) {
+  [data-part="footer-right-block"] {
+    & .rb { grid-template-rows: none; }
+    & .rb__name, & .rb__legal { grid-column: 1 / -1; grid-row: auto; }
+    & .rb__block { grid-column: 4 / -1; grid-row: auto; margin-top: 96px; }
+    & .rb__legal { margin-top: 56px; }
+  }
+}
+@media (max-width: 639px) {
+  [data-part="footer-right-block"] {
+    padding-top: 48px;
+    & .rb__block { grid-column: 1 / -1; margin-top: 56px; }
+    & .rb__places { grid-template-columns: 1fr; row-gap: var(--s-6); }
+    & .rb__links { gap: 0 var(--s-5); }
+    & .rb__legal { margin-top: 40px; }
+  }
+}
+</style>
+<style data-demo>
+/* the stand-in page around the part: not part of it */
+.demo-last { padding-block: var(--padt); background: var(--bg); color: var(--ink); }
+.demo-last h2 { max-width: 18ch; }
+.demo-last p { margin-top: var(--s-5); max-width: 56ch; color: var(--muted); }
+
+</style>
+</head>
+<body class="brand-place ground-base">
+<main id="top">
+  <section class="demo-last"><div class="wrap"><h2>Baked through the night, gone by two</h2><p>Sourdough, rye and buns from four in the morning, in three shops.</p></div></section>
+</main>
+<footer data-part="footer-right-block" class="ground-surface">
+  <div class="wrap rb">
+    <a class="rb__name" href="#top">Kornhus</a>
+    <div class="rb__block">
+      <div class="rb__places" data-reveal="stagger">
+        <div class="rb__place"><h3>Old town</h3><p>By the fish market<br>Counter and café</p></div>
+        <div class="rb__place"><h3>Harbour</h3><p>In the ferry hall<br>Counter only</p></div>
+        <div class="rb__place"><h3>Bakery</h3><p>On the mill yard<br>Bread from the oven door</p></div>
+      </div>
+      <p class="rb__hours">All three are open every day from 7 to 14.</p>
+      <nav class="rb__links" aria-label="Site">
+        <a href="#bread">Bread</a>
+        <a href="#orders">Orders</a>
+        <a href="#work">Work with us</a>
+        <a href="#instagram">Instagram</a>
+        <a href="#privacy">Privacy</a>
+      </nav>
+    </div>
+    <p class="rb__legal">© 2026 Kornhus Bakeri AS</p>
+  </div>
+</footer>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
