@@ -287,5 +287,22 @@
    "reveal:stagger"
   ],
   "summary": "A heading, then three rows on the page grid: the pillar with its one figure, a paragraph, and a customer's sentence with name and role on a quiet card."
+ },
+ {
+  "id": "sec-security-promise-strip",
+  "file": "assets/sections/sec-security-promise-strip.html",
+  "kinds": [
+   "shop",
+   "product",
+   "place"
+  ],
+  "form": "security",
+  "needs": {
+   "promises": "3-4, each two lines (the promise, its condition)"
+  },
+  "motion": [
+   "reveal:stagger"
+  ],
+  "summary": "A thin surface band: four promises side by side (delivery, returns, repair, payment), each a line icon beside two lines; the heading is for screen readers only."
  }
 ]
