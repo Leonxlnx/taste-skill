@@ -340,3 +340,30 @@ main > .hero--wordmark-foot { padding: var(--nav) 0 var(--s-5); }
   main > .hero--wordmark-foot { padding-bottom: calc(var(--s-5) + var(--bar, 0px)); }
   .hero--wordmark-foot .hero__text { margin-bottom: var(--s-6); gap: var(--s-4); }
 }
+
+/* ---------------------------------------------------------------- hero--bleed-left-stack
+   The picture fills the screen; headline, one or two lines of lead and one button stand as a
+   left-aligned stack on columns 1 to 6, at mid height, on the picture's plain side. The subject has
+   the other half to itself. On a phone the stack moves to the foot of the portrait crop.
+   <section class="hero hero--bleed-left-stack" data-enter="fade"><img class="hero__bg" ..>
+     <div class="wrap"><div class="hero-text"><div class="hero__text" data-enter-copy>
+       <h1>..</h1><p class="hero__lead">..</p><div class="btn-row"><a class="btn btn--primary">..</a></div>
+     </div></div></div></section> */
+main > .hero--bleed-left-stack { padding: var(--nav) 0 var(--s-8); }
+.hero--bleed-left-stack > .wrap > .hero-text { display: flex; flex-direction: column; justify-content: center; height: 100%; }
+.hero--bleed-left-stack .hero__text { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-5); width: min(100%, max(600px, calc((100% - 11 * var(--gutter)) / 12 * 6 + 5 * var(--gutter)))); }
+.hero--bleed-left-stack .hero__text > * { margin: 0; }
+:root:root .hero.hero--bleed-left-stack h1 { font-size: var(--lya-h1, var(--ly-h1-xl)); line-height: 1.02; max-width: none; width: auto; text-wrap: balance; }
+:root:root .hero.hero--bleed-left-stack p.hero__lead { font-size: var(--t-lead); line-height: 1.45; max-width: 40ch; color: #fff; text-wrap: pretty; }
+.hero--bleed-left-stack .btn-row { margin-top: var(--s-3); }
+@media (max-width: 899px) {
+  .hero--bleed-left-stack .hero__text { width: min(100%, 560px); }
+}
+@media (max-width: 639px) {
+  /* the stack on the foot of the portrait crop, the button as wide as the column */
+  main > .hero--bleed-left-stack { padding: var(--nav) 0 calc(var(--s-6) + var(--bar, 0px)); }
+  .hero--bleed-left-stack > .wrap > .hero-text { justify-content: flex-end; }
+  .hero--bleed-left-stack .hero__text { gap: var(--s-4); align-items: stretch; }
+  .hero--bleed-left-stack .btn-row { margin-top: var(--s-2); }
+  .hero--bleed-left-stack .hero__text .btn { width: 100%; height: 52px; }
+}
