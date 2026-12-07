@@ -87,5 +87,32 @@
    "hover:shift"
   ],
   "summary": "A firm with no pictures posts its notes as three flat colour cards in one row, one wide and two narrow (3 : 1 : 1), each on its own ground (the inverse, the surface, a tint of the accent): the date, the title, the line only in the wide card, a read mark at the foot; the card under the pointer widens; on a phone the three stack with their lines."
+ },
+ {
+  "id": "sec-journal-headline-on-a-colour-strip",
+  "file": "assets/sections/sec-journal-headline-on-a-colour-strip.html",
+  "kinds": [
+   "product",
+   "place",
+   "studio"
+  ],
+  "form": "journal",
+  "needs": {
+   "photos": "3, 4:3",
+   "stories": "3 notes: a headline of at most 6 words and the reading time",
+   "lead": "none",
+   "demoPhotos": [
+    "assets/photos/img/m61664694-1200.webp",
+    "assets/photos/img/m126382736-1200.webp",
+    "assets/photos/img/m61660046-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:clip",
+   "reveal:up",
+   "hover:zoom"
+  ],
+  "summary": "Three columns that touch in one rounded block: in each the headline stands at the foot of a strip of flat colour (accent, inverse, surface) with the reading time at its top, and the photograph sits straight under the strip with no gap; one link to the journal under; on a phone the three stack, strip over a 3:2 crop."
  }
 ]
