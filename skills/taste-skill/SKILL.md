@@ -90,7 +90,7 @@ These ten win over everything else in this skill.
     160; 80 at 390), heading block to content 56px (40), heading to lead 20 to 24px, card gap and
     padding 24px or more.
 
-Build the product screen a user would see (`mockups.md`; `craft.md`, Product views): about 45 words on a phone screen and 110 in a window, icons in one colour, the page's serious UI face, a thin frame or none, nothing stuck around the device, no glow [mockup-words, device-satellites, device-bezel, mockup-glow]. Put one small “Example” inside the window; sample names and figures stay in that picture, real prices and terms outside it. At 1440 give the hero window at least 880 × 480px and a section view seven columns by 360px; a phone as the view at least 300 × 600px, its screen filled. Reflow the phone view at 13px or larger.
+Build the product screen a user would see (`mockups.md`; `craft.md`, Product views): about 45 words on a phone screen and 110 in a window, icons in one colour, the page's serious UI face, a thin frame or none, nothing stuck around the device, no glow [mockup-words, device-satellites, device-bezel, mockup-glow]. Put one small “Example” in the page’s first window only, once a page (on every window it becomes a repeated grey tag); sample names and figures stay in that picture, real prices and terms outside it. At 1440 give the hero window at least 880 × 480px and a section view seven columns by 360px; a phone as the view at least 300 × 600px, its screen filled. Reflow the phone view at 13px or larger.
 
 ## 1. The kind of business
 
