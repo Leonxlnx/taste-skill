@@ -411,5 +411,29 @@
       "hover:arrow-turns"
     ],
     "summary": "The visit as a sign-off: one short invitation set almost as wide as the 12 columns in one line, a round arrow button at its end that leads to the directions; under it one row of the street, the week's hours, how to get a table, and one small photograph of the room at the right edge. At 390 the line keeps the screen's width, the button becomes a full-width bar with its words and the photograph closes the section."
+  },
+  {
+    "id": "sec-visit-map-hours-sentence-beside-review",
+    "file": "assets/sections/sec-visit-map-hours-sentence-beside-review.html",
+    "kinds": [
+      "place",
+      "service"
+    ],
+    "form": "visit-map",
+    "needs": {
+      "photos": 0,
+      "hours": "said in one sentence of at most 8 words",
+      "extra": "one row: the hour worth coming for",
+      "quote": "one guest's sentence and who said it",
+      "address": "one street and one line",
+      "headline": "the hours sentence",
+      "action": 1
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:up",
+      "hover:press"
+    ],
+    "summary": "The hours as a sentence: the heading is the opening hours said in one sentence at the display size on columns 1 to 8, under it one extra line (the hour worth coming for), then the street and the directions button; on columns 9 to 12 one guest's words as a tall dark card, the quote at the top and who said it at the foot. No week table, no map, no picture."
   }
 ]
