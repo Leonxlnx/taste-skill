@@ -587,5 +587,30 @@
    "own:tabs cross-fade the photograph (700ms, on click or arrow keys, never by itself)"
   ],
   "summary": "One wide photograph with the people as its tabs: the h2 on the left line, a 2:1 frame on the wrap lines, and under it three tabs across the width, each a 2px top line, the name in the display face, the person's part of the place and one sentence; choosing a tab cross-fades the frame to that person's photograph; on a phone the frame is 4:3 and the tabs stand one under the other."
+ },
+ {
+  "id": "sec-about-lead-in-ink-rest-in-grey",
+  "file": "assets/sections/sec-about-lead-in-ink-rest-in-grey.html",
+  "kinds": [
+   "product",
+   "studio",
+   "place",
+   "service"
+  ],
+  "form": "about",
+  "needs": {
+   "paragraph": "one paragraph of at most 22 words: a first sentence of 7-9 words that is the claim, then one sentence of detail",
+   "photos": "3 photographs (3:2) of one series: a detail, the object, the room",
+   "demoPhotos": [
+    "assets/photos/img/m58811588-1200.webp",
+    "assets/photos/img/m61845933-1200.webp",
+    "assets/photos/img/m61684081-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger"
+  ],
+  "summary": "The about as one large paragraph over three photographs on the dark ground: no visible heading, the paragraph at about 34px on columns 1-6 with its first sentence in the ink and the rest in grey, then a strip of three equal 3:2 photographs on the wrap lines; a short band; on a phone the first photograph runs wide and two squares follow side by side."
  }
 ]
