@@ -34,7 +34,8 @@
   & details[open] > summary::after { rotate: 45deg; }
   & summary:hover { color: var(--ink); }
   & details p { padding: 0 var(--s-8) var(--s-5) 0; color: var(--ink); max-width: 60ch; }
-  & details::details-content { transition: content-visibility var(--m-state) allow-discrete, height var(--m-state) var(--m-ease); }
+  & details::details-content { interpolate-size: allow-keywords; block-size: 0; overflow: clip; transition: block-size var(--m-state) var(--m-ease), content-visibility var(--m-state) allow-discrete; }
+  & details[open]::details-content { block-size: auto; }
 }
 @media (max-width: 1023px) {
   [data-pattern="sec-faq-grouped-with-side-index"] {
