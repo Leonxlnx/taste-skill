@@ -365,5 +365,27 @@
       "hover:press"
     ],
     "summary": "A street map drawn in the section beside the facts: on the dark ground thin one-colour lines of streets, a park outline and the river fill the left seven columns, one accent pin with the place's name on it; at the right the heading, the places as radio tags and, for the chosen one, the street, the hours and the directions button. Choosing a tag moves the pin and swaps the facts without script; the streets draw in once."
+  },
+  {
+    "id": "sec-visit-map-minutes-figure-beside-ways",
+    "file": "assets/sections/sec-visit-map-minutes-figure-beside-ways.html",
+    "kinds": [
+      "place",
+      "service",
+      "studio"
+    ],
+    "form": "visit-map",
+    "needs": {
+      "photos": 0,
+      "distances": "2 to 4: the nearest one is the heading, the others are rows of a way, from where and the minutes",
+      "address": "one street and one line on how to find the door",
+      "headline": "the nearest distance, its minutes as the figure",
+      "action": "1 or 2"
+    },
+    "motion": [
+      "reveal:up",
+      "hover:press"
+    ],
+    "summary": "How far the place is, as one number: the heading is the nearest distance, its minutes as one very large light figure on the left seven columns with the words saying how and from where under it; at the right the street, the other ways as three quiet rows (one icon, the way, the minutes at the edge) and two actions. No map and no picture; at 390 the figure stands first."
   }
 ]
