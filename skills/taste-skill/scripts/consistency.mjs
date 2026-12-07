@@ -6710,9 +6710,7 @@ function lib(itemContext) {
   function phoneLook(stop) {
     fresh();
     const vw = vwNow(), vh = innerHeight;
-    // the title-page and masthead heroes hold the page's navigation in the first screen (heroes-c.css)
-    const heroNavEl = stop === 0 ? document.querySelector('main > .hero:is(.hero--title-page, .hero--masthead) :is(nav, .hero__nav, .hero__contents)') : null;
-    const out = { heroNav: !!(heroNavEl && heroNavEl.querySelectorAll('a[href]').length >= 3), stop, scrollY: Math.round(scrollY), vw, vh, findings: [], errors: [] };
+    const out = { stop, scrollY: Math.round(scrollY), vw, vh, findings: [], errors: [] };
     const view = [];
     for (const el of document.body.querySelectorAll('*')) {
       if (SKIP.has(el.tagName) || isSvgPart(el)) continue;
@@ -6731,7 +6729,9 @@ function lib(itemContext) {
   function measure(stop) {
     fresh();
     const vw = vwNow(), vh = innerHeight;
-    const out = { stop, scrollY: Math.round(scrollY), vw, vh, maxScroll: Math.max(0, Math.round(document.scrollingElement.scrollHeight - vh)), docWidth: document.documentElement.scrollWidth, findings: [], grid: [], buttons: [], contrast: [], sections: [], pairs: [], nav: null, navSig: null, grounds: [], photos: [], credits: [], fakes: [], centred: [], ink: [], body: [], visuals: [], errors: [] };
+    // the title-page and masthead heroes hold the page's navigation in the first screen (heroes-c.css)
+    const heroNavEl = stop === 0 ? document.querySelector('main > .hero:is(.hero--title-page, .hero--masthead) :is(nav, .hero__nav, .hero__contents)') : null;
+    const out = { heroNav: !!(heroNavEl && heroNavEl.querySelectorAll('a[href]').length >= 3), stop, scrollY: Math.round(scrollY), vw, vh, maxScroll: Math.max(0, Math.round(document.scrollingElement.scrollHeight - vh)), docWidth: document.documentElement.scrollWidth, findings: [], grid: [], buttons: [], contrast: [], sections: [], pairs: [], nav: null, navSig: null, grounds: [], photos: [], credits: [], fakes: [], centred: [], ink: [], body: [], visuals: [], errors: [] };
     let view = [];
     for (const el of document.body.querySelectorAll('*')) {
       if (SKIP.has(el.tagName) || isSvgPart(el)) continue;
