@@ -427,5 +427,35 @@
    "hover:line"
   ],
   "summary": "The about told through the name: a tall photograph holds beside the story and carries the name as a dictionary entry at its lower left (the word large, its language, one line of meaning); the heading sits at the top of the left columns and the statement with the place in italic, one line with a link and a capsule-shaped photograph stand on the photograph's bottom line."
+ },
+ {
+  "id": "sec-team-address-subhead-small-photos",
+  "file": "assets/sections/sec-team-address-subhead-small-photos.html",
+  "kinds": [
+   "service",
+   "place"
+  ],
+  "form": "team",
+  "needs": {
+   "people": "4, a name, what they do (2-3 words) and a link that books with that person",
+   "photos": "4, each person's hands at their work (3:4), one look",
+   "address": "the street address and a few words on where it is",
+   "heading": "3-5 words",
+   "line": "one sentence of 8-14 words",
+   "demoPhotos": [
+    "assets/photos/img/m116671231-1200.webp",
+    "assets/photos/img/m116533686-1200.webp",
+    "assets/photos/img/m116671235-1200.webp",
+    "assets/photos/img/m116533190-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "hover:zoom",
+   "hover:line"
+  ],
+  "summary": "The people and the door they work behind: the heading beside one line, the street address set large as the subhead, then four people on columns 1, 4, 7 and 10, each a small 3:4 photograph of their hands at work with the name, what they do and a link that books with that person beside it; two a row on a phone."
  }
 ]
