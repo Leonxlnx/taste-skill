@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-comparison-own-column-band</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-comparison-own-column-band: the house against the usual way, with the house's column as one solid bar. The
+   heading and one line on columns 1 to 4, their top on the first line of text inside the bar; beside them, from column 5, a table on eight columns: the row labels on
+   three, the house's column on the next three as one bar in the accent (radius 16, top to bottom, no breaks between rows) with its values and
+   marks in the accent's ink, and the usual way on the last two, plain. No rules: rows are 56px apart by space alone.
+   The bar ends in the one button (its cell carries the bar's colour, so its ring reads against it, and opens
+   last). Under the table one line says what the usual way is. Under 1180px the heading stands over the table. The bar is an aria-hidden
+   layer on the same grid behind the rows; it grows down from its top as the table comes in (clip-path, 900ms,
+   ease-out; with no script or reduced motion it stands). On a phone the three columns stay, narrower: the label
+   wraps, the values are short, and the button leaves the bar to sit full width under it. Fits a clinic, a school, a service or software set against one named usual way. */
+[data-pattern="sec-comparison-own-column-band"] {
+  --cols: repeat(8, minmax(0, 1fr));
+  & .split { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  & .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  & .head { grid-column: 1 / span 4; display: grid; gap: var(--s-4); padding-top: var(--s-6); }
+  & h2 { max-width: 12ch; }
+  & .head p { font-size: var(--t-lead); line-height: 1.5; color: var(--muted); max-width: 30ch; }
+  & .side { grid-column: 5 / -1; }
+  & .tbl { position: relative; }
+  & .bar { position: absolute; inset: 0; display: grid; grid-template-columns: var(--cols); column-gap: var(--gutter); pointer-events: none; }
+  & .bar::before { content: ""; grid-column: 4 / span 3; border-radius: var(--r-lg); background: var(--accent); transition: clip-path 900ms var(--m-out-ease, cubic-bezier(.16, 1, .3, 1)); }
+  & [role="row"] { position: relative; display: grid; grid-template-columns: var(--cols); column-gap: var(--gutter); align-items: stretch; }
+  & [role="row"] > * { display: flex; align-items: center; min-height: 56px; padding-block: var(--s-3); }
+  & :is([role="rowheader"], .lab) { grid-column: 1 / span 3; font-weight: 400; }
+  & .own { grid-column: 4 / span 3; padding-inline: var(--s-6); color: var(--accent-ink); font-weight: 500; }
+  & .usual { grid-column: 7 / span 2; padding-inline: var(--s-5); color: var(--muted); }
+  & .top > * { align-items: end; padding-block: var(--s-6) var(--s-5); }
+  & .top .own { flex-direction: column; align-items: start; justify-content: end; gap: var(--s-1); }
+  & .top .own b { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(26px, 2.4vw, 32px); line-height: 1.1; }
+  & .top .own span { font-weight: 400; opacity: .85; }
+  & .top .usual { color: var(--ink); font-weight: 500; }
+  & .mk { display: inline-grid; }
+  & .no { color: var(--muted); }
+  & .foot > * { padding-block: var(--s-5) var(--s-6); }
+  & .foot .own { background: var(--accent); border-radius: 0 0 var(--r-lg) var(--r-lg); transition: clip-path 360ms var(--m-out-ease, cubic-bezier(.16, 1, .3, 1)) 700ms; }
+  & .foot .own .btn { width: 100%; background: var(--accent-ink); color: var(--accent); border-color: transparent; }
+  & .foot .own .btn:hover { background: color-mix(in oklab, var(--accent-ink) 88%, var(--accent)); }
+  & .foot .own .btn:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
+  & .note { margin-top: var(--s-5); font-size: var(--t-small); color: var(--muted); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.m-live [data-pattern="sec-comparison-own-column-band"] .tbl.m-rv:not(.is-in) .bar::before { clip-path: inset(0 0 100% 0 round var(--r-lg)); }
+  html.m-live [data-pattern="sec-comparison-own-column-band"] .tbl.m-rv:not(.is-in) .foot .own { clip-path: inset(0 0 100% 0); }
+}
+@media (max-width: 1179px) {
+  [data-pattern="sec-comparison-own-column-band"] :is(.head, .side) { grid-column: 1 / -1; }
+  [data-pattern="sec-comparison-own-column-band"] .side { margin-top: var(--head-gap); }
+  [data-pattern="sec-comparison-own-column-band"] .head { padding-top: 0; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-comparison-own-column-band"] { --cols: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); }
+  [data-pattern="sec-comparison-own-column-band"] :is([role="rowheader"], .lab) { grid-column: 1; font-size: var(--t-small); }
+  [data-pattern="sec-comparison-own-column-band"] .bar::before, [data-pattern="sec-comparison-own-column-band"] .own { grid-column: 2; }
+  [data-pattern="sec-comparison-own-column-band"] .usual { grid-column: 3; }
+  [data-pattern="sec-comparison-own-column-band"] :is(.own, .usual) { padding-inline: var(--s-3); font-size: var(--t-small); }
+  [data-pattern="sec-comparison-own-column-band"] .top .own b { font-size: 20px; }
+  [data-pattern="sec-comparison-own-column-band"] .foot { grid-template-columns: minmax(0, 1fr); }
+  [data-pattern="sec-comparison-own-column-band"] .foot > :not(.own) { display: none; }
+  [data-pattern="sec-comparison-own-column-band"] .foot .own { grid-column: 1; min-height: 0; padding: var(--s-5) 0 0; background: none; }
+  [data-pattern="sec-comparison-own-column-band"] .foot .own .btn { min-height: 44px; }
+  [data-pattern="sec-comparison-own-column-band"] .bar::before { margin-bottom: calc(var(--s-5) + 44px); }
+  [data-pattern="sec-comparison-own-column-band"] .foot .own .btn { background: var(--action); color: var(--action-ink); }
+  [data-pattern="sec-comparison-own-column-band"] .foot .own .btn:focus-visible { outline-color: var(--action); }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-comparison-own-column-band" class="brand-service ground-base">
+<div class="wrap">
+    <div class="split">
+    <div class="head">
+      <h2 data-reveal="lines">A morning, not ten minutes</h2>
+      <p data-reveal="up">What a visit to Linde Clinic covers, beside the standard check your GP offers.</p>
+    </div>
+    <div class="side">
+    <div class="tbl" role="table" aria-label="Linde Clinic health check against a standard GP check" data-reveal="up">
+      <div class="bar" aria-hidden="true"></div>
+      <div role="rowgroup">
+        <div role="row" class="top"><span role="cell" class="lab"><span class="sr">What is covered</span></span><span role="columnheader" class="own"><b>Linde check</b><span>€390, once a year</span></span><span role="columnheader" class="usual">A standard check</span></div>
+      </div>
+      <div role="rowgroup">
+        <div role="row"><span role="rowheader">Blood markers tested</span><span role="cell" class="own">94</span><span role="cell" class="usual">12</span></div>
+        <div role="row"><span role="rowheader">Time with a doctor</span><span role="cell" class="own">45 minutes</span><span role="cell" class="usual">10 minutes</span></div>
+        <div role="row"><span role="rowheader">Results explained</span><span role="cell" class="own">In person</span><span role="cell" class="usual">By letter</span></div>
+        <div role="row"><span role="rowheader">Heart trace and lung test</span><span role="cell" class="own"><span class="mk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></span><span role="cell" class="usual"><span class="no" aria-label="Not included">–</span></span></div>
+        <div role="row"><span role="rowheader">Body composition scan</span><span role="cell" class="own"><span class="mk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></span><span role="cell" class="usual"><span class="no" aria-label="Not included">–</span></span></div>
+        <div role="row"><span role="rowheader">A written plan you keep</span><span role="cell" class="own"><span class="mk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></span><span role="cell" class="usual"><span class="no" aria-label="Not included">–</span></span></div>
+        <div role="row"><span role="rowheader">Re-test after six months</span><span role="cell" class="own"><span class="mk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></span><span role="cell" class="usual"><span class="no" aria-label="Not included">–</span></span></div>
+        <div role="row"><span role="rowheader">Cost to you</span><span role="cell" class="own">€390</span><span role="cell" class="usual">Free, at 40 to 74</span></div>
+        <div role="row" class="foot"><span role="cell" class="lab"></span><span role="cell" class="own"><a class="btn btn--primary" href="#book">Book a morning</a></span><span role="cell" class="usual"></span></div>
+      </div>
+    </div>
+    <p class="note" data-reveal="up">A standard check: the free check most GP practices offer every five years between 40 and 74.</p>
+    </div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

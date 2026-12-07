@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-action="ink" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-comparison-spec-cards-side-by-side</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-comparison-spec-cards-side-by-side: two rooms (or two models) side by side, read across one shared set of
+   rows. The heading and one line; then a table on the page's twelve columns: the row labels on columns 1 and 2, the
+   first room on 3 to 7, the second on 8 to 12. Its head is each room's photograph (4:3, the page's picture corners),
+   its name in the display face and one line; then six rows of plain facts, parted by space alone, so a value is
+   read against the one beside it; then each room's button. On a phone the two
+   photographs stay side by side at 4:5, each label moves above its pair of values, and the two values sit in two
+   columns. The photographs open by clip, the rows rise in turn. Fits a hotel's rooms, two models of a product, two
+   editions of a course, two cabins: things bought one or the other, never both. */
+[data-pattern="sec-comparison-spec-cards-side-by-side"] {
+  & .head { display: grid; gap: var(--s-4); }
+  & h2 { max-width: 16ch; }
+  & .head p { font-size: var(--t-lead); line-height: 1.5; color: var(--muted); max-width: 40ch; }
+  & .tbl { margin-top: var(--head-gap); }
+  & [role="row"] { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+  & [role="rowheader"], & .lab { grid-column: 1 / span 2; }
+  & .a { grid-column: 3 / span 5; }
+  & .b { grid-column: 8 / span 5; }
+  & .top { margin-bottom: var(--s-6); }
+  & .top [role="columnheader"] { display: grid; gap: var(--s-2); align-content: start; font-weight: 400; text-align: left; }
+  & figure { margin: 0 0 var(--s-4); aspect-ratio: 4 / 3; overflow: clip; border-radius: var(--picture-radius, 0px); }
+  & figure img { width: 100%; height: 100%; object-fit: cover; }
+  & .nm { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(26px, 2.4vw, 34px); line-height: 1.1; }
+  & .sub { color: var(--muted); }
+  & .r { padding-block: 14px; }
+  & .r [role="rowheader"] { color: var(--muted); }
+  & .r:last-of-type :is(.a, .b) { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 28px; line-height: 1.1; font-variant-numeric: lining-nums; }
+  & .foot { margin-top: var(--s-6); }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-comparison-spec-cards-side-by-side"] [role="row"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [data-pattern="sec-comparison-spec-cards-side-by-side"] :is([role="rowheader"], .lab) { grid-column: 1 / -1; }
+  [data-pattern="sec-comparison-spec-cards-side-by-side"] .lab { display: none; }
+  [data-pattern="sec-comparison-spec-cards-side-by-side"] .a { grid-column: 1; }
+  [data-pattern="sec-comparison-spec-cards-side-by-side"] .b { grid-column: 2; }
+  [data-pattern="sec-comparison-spec-cards-side-by-side"] .r { row-gap: var(--s-1); padding-block: 12px; }
+  [data-pattern="sec-comparison-spec-cards-side-by-side"] .r [role="rowheader"] { font-size: var(--t-small); }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-comparison-spec-cards-side-by-side"] figure { aspect-ratio: 4 / 5; }
+  [data-pattern="sec-comparison-spec-cards-side-by-side"] .nm { font-size: 22px; }
+  [data-pattern="sec-comparison-spec-cards-side-by-side"] .sub { font-size: var(--t-small); }
+  [data-pattern="sec-comparison-spec-cards-side-by-side"] .r { font-size: var(--t-small); }
+  [data-pattern="sec-comparison-spec-cards-side-by-side"] .r:last-of-type :is(.a, .b) { font-size: 22px; }
+  [data-pattern="sec-comparison-spec-cards-side-by-side"] .foot .btn { width: 100%; padding-inline: var(--s-2); }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-comparison-spec-cards-side-by-side" class="brand-place ground-base">
+<div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">Two rooms, side by side</h2>
+      <p data-reveal="up">Every room at Fjellhus is one of these two. The suites are on the top floor.</p>
+    </div>
+    <div class="tbl" role="table" aria-label="The two room types at Fjellhus">
+      <div role="rowgroup">
+        <div role="row" class="top" data-reveal="stagger"><span role="cell" class="lab"></span>
+          <div role="columnheader" class="a"><figure data-reveal="clip"><img src="../photos/img/m62122014-1200.webp" srcset="../photos/img/m62122014-1200.webp 1200w, ../photos/img/m62122014-1800.webp 1800w" sizes="(min-width: 1024px) 45vw, 80vw" alt="A bright room with a white bed, a floor lamp and long curtains" loading="lazy"></figure><span class="nm">Fjord room</span><span class="sub">Eight of them, on the first and second floor.</span></div>
+          <div role="columnheader" class="b"><figure data-reveal="clip"><img src="../photos/img/m61716739-1200.webp" srcset="../photos/img/m61716739-1200.webp 1200w, ../photos/img/m61716739-1800.webp 1800w" sizes="(min-width: 1024px) 45vw, 80vw" alt="A timber-lined room with two armchairs facing tall windows on the woods" loading="lazy"></figure><span class="nm">Loft suite</span><span class="sub">Four of them, under the roof.</span></div>
+        </div>
+      </div>
+      <div role="rowgroup" data-reveal="stagger">
+        <div role="row" class="r"><span role="rowheader">Size</span><span role="cell" class="a">22 m²</span><span role="cell" class="b">38 m²</span></div>
+        <div role="row" class="r"><span role="rowheader">Sleeps</span><span role="cell" class="a">Two</span><span role="cell" class="b">Two, and a child on the daybed</span></div>
+        <div role="row" class="r"><span role="rowheader">Looks out on</span><span role="cell" class="a">The fjord</span><span role="cell" class="b">The birch wood and the fjord</span></div>
+        <div role="row" class="r"><span role="rowheader">Bathroom</span><span role="cell" class="a">Walk-in shower</span><span role="cell" class="b">Bath, shower and a small sauna</span></div>
+        <div role="row" class="r"><span role="rowheader">Breakfast</span><span role="cell" class="a">In the dining room</span><span role="cell" class="b">In the dining room or brought up</span></div>
+        <div role="row" class="r"><span role="rowheader">A night, from</span><span role="cell" class="a">€210</span><span role="cell" class="b">€340</span></div>
+      </div>
+      <div role="rowgroup">
+        <div role="row" class="foot" data-reveal="up"><span role="cell" class="lab"></span><span role="cell" class="a"><a class="btn btn--secondary" href="#fjord">Book a fjord room</a></span><span role="cell" class="b"><a class="btn btn--primary" href="#loft">Book a loft suite</a></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

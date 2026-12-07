@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-action="ink" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-pricing-two-prices-one-row</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-pricing-two-prices-one-row: a place with one or two prices says them once, quietly, under its picture. The
+   heading and one line under it on the left, a wide photograph of the room across the wrap (21:9, the page's picture
+   corners), then one row on the twelve columns: on the first four the word for what is sold and the button, on
+   columns 5 to 8 and 9 to 12 one price each in the display face with what it buys under it. Nothing boxed, no
+   rules: the row hangs off the picture's foot by 32px. The photograph opens by clip, the row staggers in. On a
+   phone: heading, the photograph at 4:3, the two prices side by side, then the button. Fits a sauna, a pool, a
+   class, a museum, a ferry: one or two prices, a price line. */
+[data-pattern="sec-pricing-two-prices-one-row"] {
+  & .head { display: grid; gap: var(--s-4); }
+  & .head h2 { max-width: 12ch; }
+  & .head p { font-size: var(--t-lead); line-height: 1.5; color: var(--muted); max-width: 34ch; }
+  & figure { position: relative; margin: var(--head-gap) 0 0; aspect-ratio: 21 / 9; overflow: clip; border-radius: var(--picture-radius, 0px); }
+  & figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 78%; }
+  & .line { margin-top: var(--s-6); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-5); }
+  & .what { grid-column: 1 / span 4; display: grid; gap: var(--s-4); justify-items: start; align-content: start; }
+  & .what h3 { font-size: var(--t-h3); }
+  & .p { grid-column: span 4; display: grid; gap: var(--s-2); align-content: start; margin: 0; }
+  & .p b { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(36px, 3.4vw, 48px); line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
+  & .p span { color: var(--muted); max-width: 26ch; }
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-pricing-two-prices-one-row"] figure { aspect-ratio: 4 / 3; }
+  [data-pattern="sec-pricing-two-prices-one-row"] .line { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [data-pattern="sec-pricing-two-prices-one-row"] .what { display: contents; }
+  [data-pattern="sec-pricing-two-prices-one-row"] .what h3 { grid-column: 1 / -1; }
+  [data-pattern="sec-pricing-two-prices-one-row"] .p { grid-column: span 1; }
+  [data-pattern="sec-pricing-two-prices-one-row"] .what .btn { grid-column: 1 / -1; order: 1; width: 100%; }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-pricing-two-prices-one-row" class="brand-place ground-base">
+<div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">The sauna on the jetty</h2>
+      <p data-reveal="up">Wood-fired from seven each morning. Towels and the lake come with it.</p>
+    </div>
+    <figure data-reveal="clip"><img src="../photos/img/m197751618-1200.webp" srcset="../photos/img/m197751618-1200.webp 1200w, ../photos/img/m197751618-1800.webp 1800w" sizes="(min-width: 1440px) 1280px, calc(100vw - 48px)" alt="A pale wooden sauna with tiered benches and a steel bucket" loading="lazy"></figure>
+    <div class="line" data-reveal="stagger">
+      <div class="what"><h3>Sauna, two hours</h3><a class="btn btn--primary" href="#book">Book a bench</a></div>
+      <p class="p"><b>€24</b><span>One visit, any day</span></p>
+      <p class="p"><b>€190</b><span>Ten visits, for you or anyone you bring</span></p>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
