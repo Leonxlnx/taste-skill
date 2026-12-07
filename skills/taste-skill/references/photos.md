@@ -169,7 +169,7 @@ node <skill>/scripts/photos.mjs credits --out . --write     # the footer line an
   Every other picture is `loading="lazy"` and `decoding="async"`, `width` and `height` set, `sizes` set to the shown
   width. `--big id` adds the largest file to a full-bleed band only when it is within the 250 KB cap; `--lqip` puts the
   picture's 24px colours behind it.
-- A photograph in a menu or tab panel drops `loading="lazy"`. Set `object-position` to keep the subject in the phone crop.
+- A photograph in a menu or tab panel, or in a row that scrolls sideways, keeps `loading="lazy"` like every picture under the first screen (one rule with `perf.mjs`, which FAILs an eager one there): system.js fetches every lazy picture once the page has loaded, so a panel opened or a row swiped later never shows an empty frame. Copies of one file (a scene's cells of its picture) count once. Set `object-position` to keep the subject in the phone crop.
 - **Show the complete photograph.** A dealt hero fade may include its picture, and one dealt section fade may include its whole composition. Keep individual photos free of masks, zoom, blur and travel. Shoot 1440,
   1024, 768 and 390 and look for any empty frame (a grey, blank or half-loaded frame counts): an empty ground is a fault.
 - Keep decorative halftone, dither, duotone, grain, glitch and canvas effects on non-photo grounds. Use a corrective grade only to bring a mismatched photo set to a common light and warmth.

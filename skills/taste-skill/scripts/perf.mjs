@@ -29,6 +29,7 @@
   Exit code 1 when any check FAILs, 2 when the run timed out (partial results are printed).
 */
 import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
+import { notLazyBelow } from './lib/perf-lazy.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
@@ -261,7 +262,7 @@ function analyse(m, W, timed, glRun, load) {
   const tags = imgs.filter(i => i.kind === 'img');
   const noWH = tags.filter(i => !i.hasWH && !i.sized);
   add('images without width+height', noWH.length, count(noWH.length), nm(noWH));
-  const notLazy = tags.filter(i => i.top > m.vh * 1.1 && !i.lazy);
+  const notLazy = notLazyBelow(tags, m.vh);   // lib/perf-lazy.mjs: a file counts once, at its first <img>
   const swapped = tags.filter(i => i.lazySwapped);
   add('below-fold images not lazy', notLazy.length, count(notLazy.length), nm(notLazy) || (swapped.length ? `${swapped.length} marked lazy in the page source, set eager by system.js once the page has loaded` : ''));
   const heroLazy = tags.filter(i => i.top < m.vh * 0.8 && i.lazy && i.w > 200);
