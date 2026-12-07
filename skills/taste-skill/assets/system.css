@@ -1264,6 +1264,10 @@ footer.closing { border-top: 1px solid var(--line); }
 footer.closing > .wrap { display: grid; grid-auto-rows: auto; row-gap: var(--s-10); }
 .closing__cta { min-width: 0; display: flex; flex-direction: column; gap: var(--s-6); }
 .closing__cta > .section-head--split, .closing__cta > .section-head { margin-bottom: 0; }
+/* the photograph stands the heading gap under the head row (32px read cramped at 1440), and on a phone the button
+   wraps 32px under the heading block (24 read cramped at 390) */
+.closing__cta.close--photo { gap: var(--head-gap); }
+.closing__cta > .section-head--split { row-gap: var(--s-6); }
 /* any button straight in the close keeps its own width (the column would stretch it across the .wrap) */
 .closing__cta > .btn { align-self: flex-start; justify-self: start; flex-shrink: 0; }
 .closing__cta h2 { max-width: 20ch; }
