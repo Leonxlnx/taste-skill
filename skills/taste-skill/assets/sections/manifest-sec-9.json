@@ -63,5 +63,29 @@
    "hover:shift"
   ],
   "summary": "The journal sorted by topic: each row a topic's name in the display face with a chevron in the first of four equal cells, then three stories (16:9 photograph, headline, author and minutes); rows parted by space; on a phone the topic sits over a touch rail of its three stories."
+ },
+ {
+  "id": "sec-journal-flat-colour-cards-without-pictures",
+  "file": "assets/sections/sec-journal-flat-colour-cards-without-pictures.html",
+  "kinds": [
+   "service",
+   "studio",
+   "product"
+  ],
+  "form": "journal",
+  "needs": {
+   "photos": "none",
+   "stories": "3 notes: a date, a title of at most 8 words, one line of at most 20 words",
+   "lead": "none",
+   "demoPhotos": []
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "hover:widen (the card under the pointer or focus widens to three shares while the wide one narrows, flex-grow 450ms ease-out; its line fades in)",
+   "hover:shift"
+  ],
+  "summary": "A firm with no pictures posts its notes as three flat colour cards in one row, one wide and two narrow (3 : 1 : 1), each on its own ground (the inverse, the surface, a tint of the accent): the date, the title, the line only in the wide card, a read mark at the foot; the card under the pointer widens; on a phone the three stack with their lines."
  }
 ]
