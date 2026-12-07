@@ -21,5 +21,27 @@
    "loop:autoplay-pausable"
   ],
   "summary": "A tour played like a film with chapters: the h2 and one line over one app window across the wrap, and under it the window's chapter track, one segment per chapter as wide as the chapter is long, each a thin bar with its name and a short note. The open segment fills and the tour moves on; a pause button sits in the window's corner."
+ },
+ {
+  "id": "sec-product-tour-window-sidebar-as-tabs",
+  "file": "assets/sections/sec-product-tour-window-sidebar-as-tabs.html",
+  "kinds": [
+   "software",
+   "service",
+   "place"
+  ],
+  "form": "product-tour",
+  "needs": {
+   "ui": "one app window whose side bar has 3-4 parts, each with its own main pane (a list, a grid, a record)",
+   "list": "3-4 notes, the part's name and one line of 5-8 words each"
+  },
+  "motion": [
+   "click:tabs",
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "state:crossfade"
+  ],
+  "summary": "The product tours itself: one app window on columns 1 to 9 whose own side bar is the control, its items real tabs that change the main pane; columns 10 to 12 list every part as a short note, the open one in full ink. On a phone the side bar becomes a row of icon tabs on the window's top edge."
  }
 ]

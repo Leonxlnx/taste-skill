@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-product-tour-window-sidebar-as-tabs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-product-tour-window-sidebar-as-tabs: the product tours itself. The h2 in columns 1 to 7; under it one app window
+   on columns 1 to 9 whose own side bar is the control: its four items are system.js tabs (a click, the arrows, Home,
+   End), and the window's main pane changes with them (a 180ms fade). Columns 10 to 12 list the four parts as plain
+   notes, a title and one line each, the open part's in full ink and the others muted, so every note can be read at
+   once and the eye finds the one the window shows. No script: the first part and every note. On a phone the side bar
+   turns into a row of four icon tabs on the window's top edge and the notes follow the window. */
+[data-pattern="sec-product-tour-window-sidebar-as-tabs"] {
+  & h2 { max-width: 16ch; margin-bottom: var(--head-gap); text-wrap: balance; }
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  & .ui { grid-column: 1 / span 9; display: grid; grid-template-columns: 216px minmax(0, 1fr); min-height: 420px; border-radius: var(--r-md); background: var(--bg); box-shadow: 0 0 0 1px var(--line), 0 24px 48px -32px rgb(0 0 0 / .22); overflow: clip; font-size: 13px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+  & .ui .side { display: grid; align-content: start; gap: 2px; padding: var(--s-5) var(--s-3); background: var(--surface); }
+  & .ui .inn { display: grid; gap: 2px; padding: 0 var(--s-3) var(--s-5); }
+  & .ui .inn b { font-size: 14px; font-weight: 600; }
+  & .ui .inn span { color: var(--muted); }
+  & .ui [role="tab"] { display: flex; align-items: center; gap: var(--s-3); width: 100%; min-height: 40px; padding: 0 var(--s-3); border: 0; border-radius: 8px; background: none; color: var(--muted); font: inherit; font-size: 14px; text-align: left; cursor: pointer; transition: background-color var(--m-state) var(--m-ease), color var(--m-state) var(--m-ease); }
+  & .ui [role="tab"]:hover { background: color-mix(in oklab, var(--ink) 6%, var(--surface)); color: var(--ink); }
+  & .ui [role="tab"][aria-selected="true"] { background: var(--bg); color: var(--ink); font-weight: 600; }
+  & .ui [role="tab"]:focus-visible { outline: 2px solid var(--action); outline-offset: -2px; }
+  & .ui [role="tab"] svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  & .ui .main { padding: var(--s-6); }
+  & .ui .pane { display: grid; align-content: start; gap: var(--s-2); }
+  & .ui .top { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: var(--s-3); }
+  & .ui .top b { font-size: 18px; font-weight: 600; }
+  & .ui .dim { color: var(--muted); }
+  & .ui .row { display: grid; grid-template-columns: minmax(0, 1.5fr) 64px minmax(0, 1fr) auto; align-items: center; gap: var(--s-4); min-height: 52px; padding: 0 var(--s-4); border-radius: var(--r-sm); background: var(--surface); }
+  & .ui .row.warn { background: color-mix(in oklab, var(--accent) 12%, var(--bg)); }
+  & .ui .tag { padding: 3px 10px; border-radius: 99px; background: var(--bg); }
+  & .ui .warn .tag { background: var(--accent); color: var(--accent-ink); }
+  & .ui .rooms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2); }
+  & .ui .room { display: grid; gap: var(--s-1); padding: var(--s-4); border-radius: var(--r-sm); background: var(--surface); }
+  & .ui .room b { font-size: 16px; font-weight: 600; }
+  & .ui .room.todo { background: color-mix(in oklab, var(--accent) 12%, var(--bg)); }
+  & .ui .room.todo span { color: var(--accent); }
+  & .ui .guest { display: grid; gap: var(--s-4); max-width: 420px; padding: var(--s-5); border-radius: var(--r-sm); background: var(--surface); }
+  & .ui .guest dl { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--s-2) var(--s-4); margin: 0; }
+  & .ui .guest dt { color: var(--muted); }
+  & .ui .guest dd { margin: 0; }
+  & .notes { grid-column: 10 / -1; display: grid; gap: var(--s-7); margin: 0; padding: var(--s-6) 0 0; list-style: none; }
+  & .notes h3 { font-size: var(--t-card); font-weight: 500; color: var(--muted); transition: color var(--m-state) var(--m-ease); }
+  & .notes p { margin-top: var(--s-2); color: var(--muted); }
+  &:has(#kr-t1[aria-selected="true"]) .notes li:nth-child(1) h3, &:has(#kr-t2[aria-selected="true"]) .notes li:nth-child(2) h3, &:has(#kr-t3[aria-selected="true"]) .notes li:nth-child(3) h3, &:has(#kr-t4[aria-selected="true"]) .notes li:nth-child(4) h3 { color: var(--ink); }
+}
+@media (max-width: 1099px) {
+  [data-pattern="sec-product-tour-window-sidebar-as-tabs"] {
+    & .ui { grid-column: 1 / -1; }
+    & .notes { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); padding-top: var(--s-7); }
+  }
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-product-tour-window-sidebar-as-tabs"] {
+    & .ui { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    & .ui .side { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: var(--s-2); }
+    & .ui .inn { display: none; }
+    & .ui [role="tab"] { justify-content: center; min-height: 44px; padding: 0; }
+    & .ui [role="tab"] span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    & .ui .main { padding: var(--s-4); }
+    & .ui .row { grid-template-columns: minmax(0, 1fr) auto; }
+    & .ui .row .opt { display: none; }
+    & .ui .rooms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    & .ui .room:nth-child(n+7) { display: none; }
+    & .notes { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-6); }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-product-tour-window-sidebar-as-tabs" class="brand-service ground-base">
+<div class="wrap">
+    <h2 data-reveal="lines">The whole front desk in one window</h2>
+    <div class="cols">
+      <div class="ui" data-reveal="up">
+        <div class="side">
+          <p class="inn"><b>Hus Lind</b><span>9 rooms, Visby</span></p>
+          <div role="tablist" aria-label="Parts of Keyring" aria-orientation="vertical" style="display:contents">
+            <button type="button" role="tab" id="kr-t1" aria-selected="true" aria-controls="kr-p1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Tonight</span></button>
+            <button type="button" role="tab" id="kr-t2" aria-selected="false" aria-controls="kr-p2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/></svg><span>Rooms</span></button>
+            <button type="button" role="tab" id="kr-t3" aria-selected="false" aria-controls="kr-p3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Guests</span></button>
+            <button type="button" role="tab" id="kr-t4" aria-selected="false" aria-controls="kr-p4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8M12 17.5v-11"/></svg><span>Invoices</span></button>
+          </div>
+        </div>
+        <div class="main m-tab-stack">
+          <div class="pane" id="kr-p1" role="tabpanel" aria-labelledby="kr-t1">
+            <p class="top"><b>Tonight</b><span class="dim">Fri 11 Dec</span></p>
+            <p class="row"><span>Maren Holt</span><span class="opt">Room 2</span><span class="opt dim">2 nights</span><span class="tag">Arrived 15:20</span></p>
+            <p class="row"><span>Jonas and Ida Berg</span><span class="opt">Room 5</span><span class="opt dim">3 nights</span><span class="tag">Due 17:00</span></p>
+            <p class="row warn"><span>Paul Okafor</span><span class="opt">Room 8</span><span class="opt dim">1 night</span><span class="tag">Late, 22:40</span></p>
+            <p class="row"><span>Sofie Lund</span><span class="opt">Room 9</span><span class="opt dim">4 nights</span><span class="tag">Due 18:30</span></p>
+          </div>
+          <div class="pane" id="kr-p2" role="tabpanel" aria-labelledby="kr-t2" hidden>
+            <p class="top"><b>Rooms</b><span class="dim">7 of 9 taken</span></p>
+            <div class="rooms">
+              <p class="room"><b>1</b><span class="dim">Taken</span></p><p class="room"><b>2</b><span class="dim">Taken</span></p><p class="room todo"><b>3</b><span>To clean</span></p>
+              <p class="room"><b>4</b><span class="dim">Free</span></p><p class="room"><b>5</b><span class="dim">Taken</span></p><p class="room"><b>6</b><span class="dim">Taken</span></p>
+              <p class="room"><b>7</b><span class="dim">Taken</span></p><p class="room"><b>8</b><span class="dim">Taken</span></p><p class="room"><b>9</b><span class="dim">Taken</span></p>
+            </div>
+          </div>
+          <div class="pane" id="kr-p3" role="tabpanel" aria-labelledby="kr-t3" hidden>
+            <p class="top"><b>Paul Okafor</b><span class="dim">4th stay</span></p>
+            <div class="guest">
+              <dl><dt>Room</dt><dd>8, ground floor</dd><dt>Arrives</dt><dd>22:40, key in the box</dd><dt>Asks</dt><dd>No feathers, early breakfast</dd><dt>Last time</dt><dd>March, 3 nights</dd></dl>
+            </div>
+          </div>
+          <div class="pane" id="kr-p4" role="tabpanel" aria-labelledby="kr-t4" hidden>
+            <p class="top"><b>Invoices</b><span class="dim">December</span></p>
+            <p class="row"><span>Maren Holt</span><span class="opt">#1184</span><span class="opt dim">Card</span><span class="tag">&euro;296.00</span></p>
+            <p class="row"><span>Jonas and Ida Berg</span><span class="opt">#1185</span><span class="opt dim">Card</span><span class="tag">&euro;534.50</span></p>
+            <p class="row warn"><span>Ahmed Saleh</span><span class="opt">#1179</span><span class="opt dim">Transfer</span><span class="tag">Unpaid, &euro;412.00</span></p>
+          </div>
+        </div>
+      </div>
+      <ul class="notes" data-reveal="stagger">
+        <li><h3>Tonight</h3><p>Who comes, when, and who is late.</p></li>
+        <li><h3>Rooms</h3><p>Taken, free or waiting to be cleaned.</p></li>
+        <li><h3>Guests</h3><p>What each guest asked for last time.</p></li>
+        <li><h3>Invoices</h3><p>Paid, sent, and the ones still open.</p></li>
+      </ul>
+    </div>
+</div>
+</section>
+</main>
+<script type="module" src="../system.js"></script>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
