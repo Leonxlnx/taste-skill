@@ -145,7 +145,7 @@ main > .hero--object-then-words { height: auto; padding: calc(var(--nav) + var(-
    fold (the archetype's results row). */
 main > .hero--prompt-centre { --hb-pt: calc(var(--vh100, 100svh) * .24); --hb-pb: calc(var(--vh100, 100svh) * .24);
   display: flex; flex-direction: column; justify-content: center; height: auto; min-height: var(--vh100, 100svh); max-height: none; padding: var(--hb-pt) 0 var(--hb-pb);
-  background: linear-gradient(180deg, var(--bg) 0%, #121a2b 38%, #17283f 78%, #1d3550 100%); }
+  background: linear-gradient(180deg, var(--bg) 0%, color-mix(in oklab, var(--bg) 88%, var(--accent)) 38%, color-mix(in oklab, var(--bg) 80%, var(--accent)) 78%, color-mix(in oklab, var(--bg) 72%, var(--accent)) 100%); }   /* the page's own ground deepening toward its accent: palette tokens only, never a stock navy (fix-27) */
 .hb-prompt { display: flex; flex-direction: column; align-items: center; text-align: center; }
 :root .hero.hero--prompt-centre h1 { font-size: var(--hb-h1-prompt); line-height: 1.04; width: auto; max-width: 14em; margin-inline: auto; letter-spacing: -0.03em; }
 .hero--prompt-centre .hero__lead { margin: var(--s-4) auto 0; max-width: 40em; }

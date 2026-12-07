@@ -313,7 +313,7 @@ world within the limits of `expressive.md`, each naming its source.
 
 ## Toolbox
 
-A tool generates a small material in the page palette. Run `node <skill>/tools/<tool>.mjs --preset <name> --from index.html --out assets/<name>.css` and apply the exported class (`tools/lab.html` compares presets). At most three tools on a quiet page besides shadow. Generate a dealt show gradient in its named slot and keep the left text zone clear.
+A tool generates a small material in the page palette. Run `node <skill>/tools/<tool>.mjs --preset <name> --from index.html --out assets/<name>.css` and apply the exported class (`tools/lab.html` compares presets). At most three tools on a quiet page besides shadow. Generate a dealt show gradient in its named slot and keep the left text zone clear. A gradient takes its colours from the palette tokens, never a stock blue-violet, and never takes the place of a close's photographs.
 
 ## 3. What to read
 

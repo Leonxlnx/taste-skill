@@ -1265,6 +1265,9 @@ if (cmd === 'deal') {
     if (alt) { close = alt.id; closeWhy = `${was} turns its band to a colour and the closing band carries the dealt gradient: one ground a band`; }
     else { if (gradient.moving) effect = null; gradient = null; }
   }
+  // a gradient never takes the place of a close's photographs: a close with a picture slot keeps its pictures on the
+  // page's ground and the closing gradient goes (fix-27, look-r13 K)
+  if (!keep && gradient?.slot === 'close' && close && pictured(close)) { if (gradient.moving) effect = null; gradient = null; }
   const comps = layout.compositions;
   if (!keep && (closeTaken || order) && comps.form === 'close-form') {
     comps.form = assets.has('photo') ? 'form-photo' : 'form-band';

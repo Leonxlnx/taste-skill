@@ -75,3 +75,5 @@ never animated, never over UI, text or photographs. Recipes, all still:
   footer frame) is 1px repeated sibling rules at 12-15% ink, never between sections.
 
 A dealt show gradient replaces the ground in its named hero, panel or close. It is dealt to the hero only when nothing fills the hero: a hero with the product window, a full-bleed photograph or a game's world takes it on the closing band instead (behind a product view it is the glow `mockups.md` bans). Keep other section grounds plain. Follow the command and text zone on the plan.
+
+A gradient's colours are the page's own: every stop is a palette token (`--bg`, `--surface`, `--accent`, `--p-inv-bg` and the rest) or a `color-mix()` of two of them, never a stock blue-violet, navy or neon written as a hex. `tools/gradient.mjs --from index.html` reads them from the page; a hand-written hero, panel or band gradient mixes the same tokens. A gradient never takes the place of a close's photographs: a close with pictures keeps them on the page's ground (the plan drops the closing gradient then).
