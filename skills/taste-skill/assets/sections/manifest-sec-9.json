@@ -430,5 +430,35 @@
    "hover:zoom"
   ],
   "summary": "A row of four equal cards where the fourth is not a product: three paper cards each hold one good (4:5 photograph, name with price, one line), and the fourth, in a deepened brand colour, sells the shop's service in the same frame, its promise in the display face at the card's foot with one line and one link; on a phone two by two, the service card last."
+ },
+ {
+  "id": "sec-journal-two-column-list-small-thumbs",
+  "file": "assets/sections/sec-journal-two-column-list-small-thumbs.html",
+  "kinds": [
+   "product",
+   "service",
+   "place"
+  ],
+  "form": "journal",
+  "needs": {
+   "photos": "6, 1:1 at 120px",
+   "stories": "6 notes: a title of at most 7 words and a date",
+   "lead": "none",
+   "demoPhotos": [
+    "assets/photos/img/m58799075-1200.webp",
+    "assets/photos/img/m61713130-1200.webp",
+    "assets/photos/img/m61716997-1200.webp",
+    "assets/photos/img/m61713885-1200.webp",
+    "assets/photos/img/m99398571-1200.webp",
+    "assets/photos/img/m62122968-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "hover:zoom"
+  ],
+  "summary": "Many notes in little room: a large heading with the archive link at its right, then six notes as a list in two columns, each a 120px square thumbnail with the title at 20px and the date beside it; 40px between rows, no cards, no rules; on a phone one column with 88px thumbnails."
  }
 ]
