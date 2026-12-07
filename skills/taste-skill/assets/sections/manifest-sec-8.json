@@ -435,5 +435,30 @@
       "hover:press"
     ],
     "summary": "The hours as a sentence: the heading is the opening hours said in one sentence at the display size on columns 1 to 8, under it one extra line (the hour worth coming for), then the street and the directions button; on columns 9 to 12 one guest's words as a tall dark card, the quote at the top and who said it at the foot. No week table, no map, no picture."
+  },
+  {
+    "id": "sec-visit-map-facts-over-wide-drawn-map",
+    "file": "assets/sections/sec-visit-map-facts-over-wide-drawn-map.html",
+    "kinds": [
+      "place",
+      "product",
+      "service"
+    ],
+    "form": "visit-map",
+    "needs": {
+      "photos": 0,
+      "map": "a neighbourhood map drawn in the section in tints of the ink (roads as light bands), never a tile",
+      "marks": "the place and 1 to 3 others (car parks, a stop), each a name and the minutes on foot",
+      "hours": "3 rows",
+      "headline": true,
+      "action": "1 or 2"
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:up",
+      "reveal:clip",
+      "hover:press"
+    ],
+    "summary": "The facts, then the whole neighbourhood: the heading and two actions at the left, the street and a three-row hours table at the right; under both one map across the 12 columns, drawn in tints of the ink on the page's own ground with roads as light bands, the river and the park a shade darker, carrying its own marks: the place as an accent dot with its name and the car parks as round P badges with the minutes on foot. At 390 the map stands upright, cut to its middle."
   }
 ]
