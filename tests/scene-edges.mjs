@@ -5,6 +5,7 @@
 // to catch up at each (what a reader sees who stops the wheel there).
 //   match: the frames 40px before and 40px after that end show the same picture (a hand-off still holds the last
 //          frame while the next section rises): at most 48 of 160 cells change.
+//   hold:  the stage is held for that many screens at most (a quarter screen of slack for the walk's step).
 //   still: nothing pops there (references/scenes.md, the pin edges): no element on screen changes its opacity by .5
 //          or more, or moves or resizes by more than three steps (60px), inside one 20px step.
 // --all walks every live scene's demo (the scene gallery check; about a minute and a half a scene).
@@ -34,10 +35,15 @@ const SCENES = {
   // motion-fix item 9: the dot falls a sixth of the screen at most over 0.11 of the hold from 0.03 (it fell from above
   // the stage in 0.05: 146px in one 20px step), each word rises over 0.07, the line under it is in by 0.97
   'dot-becomes-the-full-stop': { start: 'still', end: 'still' },
+  // motion-fix item 10: the one scene holds three screens at most (lens 4.95 and depth-card 3.25 before); a route or a
+  // walk through rooms takes what its stops need
+  'lens-over-thumbnail-stream': { hold: 3 },
+  'depth-card-flythrough': { hold: 3 },
 };
+const WALKS = ['route-journey', 'room-walk-track'];
 if (process.argv.includes('--all')) {
   const idx = JSON.parse(fs.readFileSync(path.join(SKILL, 'assets/scenes/index.json'), 'utf8'));
-  for (const s of idx.scenes || idx) if (s && s.id && !s.retired && (s.weight ?? 1) > 0 && !SCENES[s.id]) SCENES[s.id] = { start: 'still', end: 'still' };
+  for (const s of idx.scenes || idx) if (s && s.id && !s.retired && (s.weight ?? 1) > 0 && !SCENES[s.id]) SCENES[s.id] = { start: 'still', end: 'still', ...(WALKS.includes(s.id) ? {} : { hold: 3 }) };
 }
 
 // every element of the scene and the section after it: its tag, top, height and cumulative opacity (0 when hidden)
@@ -71,6 +77,8 @@ try {
     const found = await ev('window.__stage.find(110)', 300000);
     const st = found.stages[0];
     assert.ok(st, id + ': no held stage found');
+    if (rule.hold && st.screens > rule.hold + 0.25) faults.push(`${id}: held for ${st.screens} screens (${rule.hold} at most)`);
+    if (rule.hold) console.log(`${id}: held for ${st.screens} screens`);
     for (const [name, y] of [['start', st.y0], ['end', st.y1]]) {
       if (!rule[name]) continue;
       const shots = [], samples = [];
