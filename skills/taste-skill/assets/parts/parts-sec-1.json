@@ -524,7 +524,7 @@
     "hover:pill-fills",
     "menu:sheet"
    ],
-   "summary": "No bar: the name stands alone at the left and every destination is its own outlined pill in a centred row, the page you are on filled, the action a pill in the accent at the right. Once the page moves, a ground slides in behind the row so the pills stay readable over what passes. On a phone one Menu pill opens the others as a stack of large pills on a sheet."
+   "summary": "No bar: the name stands alone at the left and every destination is its own outlined pill in a centred row, the page you are on filled, the action the page's own primary button at the right, in the look every button takes. Once the page moves, a ground slides in behind the row so the pills stay readable over what passes. On a phone one Menu pill opens the others as a stack of large pills on a sheet."
   },
   {
    "id": "nav-sidebar-left",

@@ -20,14 +20,14 @@
   & .pr__pills { display: flex; gap: var(--s-2); }
   & .pr__pills a, & .pr__menu { display: inline-flex; align-items: center; height: 40px; padding: 0 var(--s-4); border: 1px solid color-mix(in oklab, var(--ink) 45%, transparent); border-radius: 20px; background: transparent; color: inherit; font: 500 15px/1 var(--font-text); white-space: nowrap; cursor: pointer; transition: background-color var(--m-out) var(--m-ease), color var(--m-out) var(--m-ease), border-color var(--m-out) var(--m-ease); }
   & .pr__pills a:hover, & .pr__pills a[aria-current], & .pr__menu[aria-expanded="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); transition-duration: var(--m-in); }
-  & .pr__act { justify-self: end; height: 40px; border-radius: 20px; background: var(--accent); color: var(--accent-ink); }
+  & .pr__act { justify-self: end; height: 40px; }
   & .pr__menu { display: none; }
 }
 @media (max-width: 1023px) {
   [data-part="nav-pills-row"] {
     & .pr { grid-template-columns: 1fr auto auto; gap: var(--s-2); }
     & .pr__menu { display: inline-flex; height: 44px; border-radius: 22px; }
-    & .pr__act { height: 44px; border-radius: 22px; }
+    & .pr__act { height: 44px; }
     /* the menu: a sheet on the page ground under the row, the pills large, one under another, each as wide as its word */
     & .pr__pills { position: fixed; inset: var(--nav) 0 0 0; flex-direction: column; align-items: start; gap: var(--s-3); padding: var(--s-5) var(--gut); background: var(--bg); }
     & .pr__pills:not([data-open]) { display: none; }
@@ -35,6 +35,14 @@
   }
 }
 @media (max-width: 639px) { [data-part="nav-pills-row"] .pr__name { font-size: 24px; } }
+/* a 320 phone: the name, Menu and the action share 288px, so the action may take two lines */
+@media (max-width: 479px) {
+  [data-part="nav-pills-row"] {
+    & .pr__name { font-size: 20px; }
+    & :is(.pr__menu, .pr__act) { padding-inline: var(--s-3); }
+    & .pr__act { min-width: 0; white-space: normal; text-align: center; line-height: 1.1; }
+  }
+}
 @media (scripting: none) and (max-width: 1023px) { [data-part="nav-pills-row"] .pr__menu { display: none; } }
 </style>
 <style data-demo>
