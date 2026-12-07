@@ -442,6 +442,75 @@
     "more than two half banners",
     "words over the product in the wide banner"
    ]
+  },
+  {
+   "id": "caption-bar",
+   "name": "Picture with a caption strip on the fold",
+   "from": "Studios, hotels and makers whose film or photograph fills the screen with nothing on it while one strip on its bottom edge holds a single line and the action, like the strip under a film",
+   "demo": "hero-caption-bar.html",
+   "job": "The picture fills the screen with nothing on it. One strip on the fold, on the page ground, holds the headline on one line (two under 1100px) on the left line and one button on the right line.",
+   "types": {
+    "place": 2,
+    "service": 3,
+    "product": 2,
+    "gaming": 1
+   },
+   "needs": [
+    "photo|film|art"
+   ],
+   "avoid": [],
+   "h1": {
+    "token": "--ly-h1",
+    "size": [
+     64,
+     36
+    ],
+    "leading": 1.04,
+    "lines": [
+     1,
+     2
+    ],
+    "maxChars": 30,
+    "maxCharsAt": {
+     "quiet": 30
+    }
+   },
+   "scales": [
+    "quiet"
+   ],
+   "aligns": [
+    "left"
+   ],
+   "grid": {
+    "picture": "full bleed from the top edge to the strip",
+    "strip": "136px tall on the fold (168 under 1100px), on the page ground, no box and no rule: the h1 on the left line, centred on the height of the strip, one filled button on the right line",
+    "below": "on a phone the picture runs from the header to the strip (184px): two lines of headline and a full-width button"
+   },
+   "at1440": {
+    "hero": "900px tall. Content edges at x 80 and 1360.",
+    "h1": "64px on 1 line. Box 940 × 67px at x 80, y 799.",
+    "picture": "1440 × 764px at x 0, y 0."
+   },
+   "at390": {
+    "hero": "844px tall. Content edges at x 24 and 366.",
+    "h1": "36px on 2 lines. Box 342 × 75px at x 24, y 669.",
+    "picture": "390 × 580px at x 0, y 56."
+   },
+   "moment": "none: the photograph is the hero; the header is clear over the picture from 640px up and becomes the opaque bar when the hero has scrolled away (heroes-a.js; data-header=\"bar\" keeps the bar)",
+   "moments": [],
+   "grounds": [
+    {
+     "id": "photo"
+    }
+   ],
+   "effects": [],
+   "mistakes": [
+    "a weak line: it is the only text on the screen",
+    "a headline of two lines at 1440: the strip becomes a block",
+    "a lead or small print in the strip",
+    "a box, a rule or a shadow round the strip",
+    "words on the picture as well"
+   ]
   }
  ]
 }

@@ -273,3 +273,41 @@ main > .hero--banner-stack { padding: calc(var(--nav) + var(--s-4)) 0 var(--s-5)
   .hero__banners { grid-template-rows: auto 120px 120px; }
   .hero--banner-stack .hero__media { grid-template-rows: 200px auto; }
 }
+
+/* ---------------------------------------------------------------- hero--caption-bar
+   The picture fills the screen with nothing on it; one strip on the fold, on the page ground, holds
+   the headline on one line (two under 1100px) and the action at its right end, like the strip under
+   a film. On a phone the headline and a full-width button stand under the picture.
+   <section class="hero hero--caption-bar" data-enter="fade"><img class="hero__bg" ..>
+     <div class="wrap"><div class="hero-text"><div class="hero__bar" data-enter-copy>
+       <h1>..</h1><a class="btn btn--primary">..</a></div></div></div></section>
+   data-field="inverse" sets the strip in the dark ground. */
+main > .hero--caption-bar {
+  --bg: var(--p-bg); --ink: var(--p-ink); --muted: var(--p-muted); --heading-ink: var(--p-ink); --action: var(--p-action); --action-ink: var(--p-action-ink);
+  --accent: var(--p-accent); --line: color-mix(in oklab, var(--p-ink) 11%, transparent); --line-strong: color-mix(in oklab, var(--p-ink) 26%, transparent);
+  --strip: 136px; padding: 0; background: var(--p-bg); color: var(--p-ink);
+}
+main > .hero--caption-bar[data-field="inverse"] {
+  --bg: var(--p-inv-bg); --ink: var(--p-inv-ink); --muted: var(--p-inv-ink); --heading-ink: var(--p-inv-ink); --action: var(--p-inv-action); --action-ink: var(--p-inv-action-ink);
+  --accent: var(--p-inv-accent); background: var(--p-inv-bg); color: var(--p-inv-ink);
+}
+:root:root main > .hero.hero--caption-bar { display: flex; flex-direction: column; justify-content: flex-end; }
+.hero--caption-bar > .hero__bg { bottom: var(--strip); height: calc(100% - var(--strip)); }
+:root:root main > .hero.hero--caption-bar > .wrap { flex: none; height: var(--strip); }
+.hero--caption-bar > .wrap > .hero-text { height: 100%; }
+.hero__bar { height: 100%; display: flex; align-items: center; justify-content: space-between; column-gap: var(--s-7); }
+.hero__bar > * { margin: 0; }
+.hero__bar > .btn { flex: none; }
+:root:root .hero.hero--caption-bar h1 { font-size: var(--lya-h1, var(--ly-h1)); line-height: 1.04; max-width: none; width: auto; text-wrap: balance; color: var(--heading-ink); }
+@media (max-width: 1099px) {
+  /* two lines of headline */
+  main > .hero--caption-bar { --strip: 168px; }
+  .hero__bar { column-gap: var(--s-6); }
+}
+@media (max-width: 639px) {
+  /* the picture takes the room the words leave: two lines and a full-width button under it */
+  :root:root main > .hero.hero--caption-bar { --strip: 184px; padding: 0 0 calc(var(--s-5) + var(--bar, 0px)); }
+  .hero--caption-bar > .hero__bg { height: calc(100% - var(--nav) - var(--strip) - var(--s-5) - var(--bar, 0px)); bottom: auto; }
+  .hero__bar { flex-direction: column; align-items: stretch; justify-content: flex-end; row-gap: var(--s-5); }
+  .hero__bar > .btn { width: 100%; height: 52px; }
+}
