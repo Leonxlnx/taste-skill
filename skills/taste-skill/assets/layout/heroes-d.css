@@ -16,6 +16,7 @@
   --hd-h1-cell: clamp(34px, 1.524vw + 28.06px, 50px);      /* 50 / 34: cell-grid, two lines in the headline cell */
   --hd-h1-list: clamp(24px, .762vw + 21.03px, 32px);       /* 32 / 24: list-hero, the line that says what the list is */
   --hd-h1-badge: clamp(24px, .571vw + 21.77px, 30px);      /* 30 / 24: badge-on-field, the one line under the badge */
+  --hd-h1-slide: clamp(34px, 2.476vw + 24.34px, 60px);     /* 60 / 34: slider-stage, each slide's headline on its picture */
 }
 /* a hero that sets its own top: under the header by --hd-top, the bottom by --hpadb */
 main > section.hero:is(.hero--menu-board, .hero--chooser, .hero--map-ground, .hero--cell-grid, .hero--list-hero,
@@ -355,3 +356,65 @@ main > section.hero.hero--badge-on-field { height: var(--vh100, 100svh); --hd-to
   .hero--badge-on-field .bf-act .btn { min-width: 200px; }
 }
 main:has(> .hero--badge-on-field) > :not(.hero) h2 { font-size: min(var(--t-h2), calc(var(--hd-h1-badge) * .86)); }
+
+/* ---------------------------------------------------------------- slider-stage
+   A stage of two to five slides, edge to edge from 8px under the header to the switcher: each slide one photograph
+   (a layer of the section: img.layer.sl-pic, full width) and its own headline, one line and one button standing on
+   the photograph's calm left side, on the container's left line (columns 1-5). Every slide's subject stands right of
+   the middle (a picture may be mirrored with --sl-flip: -1 when nothing in it reads; --sl-view, an object-view-box
+   inset, crops it so the subject moves right; browsers without object-view-box show the whole picture),
+   dark words on a light wall: nothing is laid over the photograph. Under the stage, in the container, the switcher:
+   one button per slide (a small picture, the name, the price), the chosen one marked by a 2px rule in the accent. A
+   button, the arrow keys or a swipe slides the pictures one screen width (700ms ease-out, the translate property)
+   and the words fade across (heroes-d.js); only the slide in view (and the one leaving) is displayed, so without the
+   script the first slide stands alone. Nothing advances by itself unless the section
+   sets data-sl-auto (ms, 6000 at least; never on kind other or a place, never under reduced motion). Under 1024 the
+   picture takes the top of the screen and the words stand under it; a phone shows the switcher as three names. */
+main > section.hero.hero--slider-stage { height: var(--vh100, 100svh); --hd-top: var(--s-2); padding-bottom: var(--s-5); overflow: hidden;
+  --sl-picks-h: 66px; --sl-top: calc(var(--nav) + var(--hd-top)); }
+main > section.hero.hero--slider-stage > img.sl-pic { position: absolute; z-index: 0; inset: var(--sl-top) auto auto 0; width: 100%; max-width: none;
+  height: calc(100% - var(--sl-top) - var(--s-5) - var(--sl-picks-h) - var(--s-4)); object-fit: cover; object-position: var(--ly-pos, 50% 50%);
+  object-view-box: var(--sl-view, none); background: var(--surface); transform: scaleX(var(--sl-flip, 1)); }
+.hero--slider-stage > .sl-pic:not(.is-on, .is-out), .sl-words:not(.is-on, .is-out) { display: none; }
+.hero--slider-stage > .wrap { position: relative; z-index: 1; height: 100%; }
+.hero--slider-stage .sl { height: 100%; display: flex; flex-direction: column; gap: var(--s-4); }
+.sl-says { flex: 1 1 auto; min-height: 0; display: grid; align-items: center; }
+.sl-words { grid-area: 1 / 1; max-width: min(calc((100% - 11 * var(--gutter)) / 12 * 5 + 4 * var(--gutter)), 540px); color: var(--p-ink); }
+:root .hero.hero--slider-stage :is(h1, .sl-title) { font: 500 var(--hd-h1-slide)/1.02 var(--font-display); letter-spacing: var(--display-tracking); max-width: 11em; text-wrap: balance; color: var(--p-ink); }
+.hero--slider-stage .hero__lead { margin-top: var(--s-4); max-width: 40ch; color: var(--p-ink); }
+.hero--slider-stage .btn-row { margin-top: var(--s-6); }
+.sl-picks { flex: none; height: var(--sl-picks-h); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+.sl-pick { position: relative; display: flex; align-items: center; gap: var(--s-4); min-width: 0; padding: var(--s-3) 0 0; border: 0; background: none;
+  color: var(--muted); text-align: left; font: inherit; cursor: pointer; transition: color var(--m-state) var(--ease); }
+.sl-pick::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: var(--line-strong); transition: background-color var(--m-state) var(--ease); }
+.sl-pick[aria-current="true"] { color: var(--ink); }
+.sl-pick[aria-current="true"]::before { background: var(--accent); }
+.sl-pick:hover { color: var(--ink); }
+.sl-pick:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: var(--r-sm); }
+.sl-pick img { flex: none; width: 72px; height: 54px; object-fit: cover; border-radius: var(--r-sm); transform: scaleX(var(--sl-flip, 1)); }
+.sl-pick span { display: grid; min-width: 0; }
+.sl-pick b { font-weight: 500; font-size: var(--t-body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sl-pick small { font-size: var(--t-small); font-variant-numeric: tabular-nums; }
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .sl-words { max-width: calc((100% - 11 * var(--gutter)) / 12 * 6 + 5 * var(--gutter)); }
+  :root .hero.hero--slider-stage :is(h1, .sl-title) { font-size: min(var(--hd-h1-slide), 3.7vw); }
+}
+@media (max-width: 1023px) {
+  main > section.hero.hero--slider-stage { --sl-pic-h: max(220px, calc(var(--vh100, 100svh) - var(--nav) - 380px)); }
+  main > section.hero.hero--slider-stage > img.sl-pic { height: var(--sl-pic-h); object-position: var(--ly-pos-phone, var(--ly-pos, 50% 50%)); object-view-box: none; }
+  .sl-says { align-items: start; padding-top: calc(var(--sl-pic-h) + var(--s-6)); }
+  .sl-words { max-width: none; color: var(--ink); }
+  :root .hero.hero--slider-stage :is(h1, .sl-title) { color: var(--ink); max-width: 16em; }
+  .hero--slider-stage .hero__lead { color: var(--muted); }
+  .hero--slider-stage .btn-row { margin-top: var(--s-5); }
+}
+@media (max-width: 639px) {
+  main > section.hero.hero--slider-stage { padding-bottom: var(--s-3); --hd-top: 0px; --sl-picks-h: 44px; --sl-pic-h: max(200px, calc(var(--vh100, 100svh) - var(--nav) - 360px)); }
+  .sl-says { padding-top: calc(var(--sl-pic-h) + var(--s-5)); }
+  .hero--slider-stage .hero__lead { margin-top: var(--s-3); }
+  .hero--slider-stage .btn-row .btn { width: 100%; }
+  .sl-picks { gap: var(--s-3); }
+  .sl-pick img, .sl-pick small { display: none; }
+  .sl-pick b { font-size: var(--t-small); }
+}
+main:has(> .hero--slider-stage) > :not(.hero) h2 { font-size: min(var(--t-h2), calc(var(--hd-h1-slide) * .86)); }

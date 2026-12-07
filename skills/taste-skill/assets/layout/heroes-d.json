@@ -409,6 +409,76 @@
    "aligns": [
     "centre"
    ]
+  },
+  {
+   "id": "slider-stage",
+   "name": "A stage of slides with a switcher",
+   "from": "Shops, game publishers, venues and makers whose first screen is a stage of two to five slides, each a full picture with its own short headline and button, switched by a row of small pictures under it",
+   "demo": "hero-slider-stage.html",
+   "job": "Give two to five equal things the whole first screen in turn (this week's products, three titles, three rooms): each slide a photograph edge to edge with its own headline, one line and one button on the picture's calm side, and a switcher under the stage that names all of them, so the ones not in view are still read.",
+   "types": {
+    "place": 3,
+    "gaming": 2,
+    "product": 1,
+    "service": 1
+   },
+   "needs": [
+    "photo"
+   ],
+   "carry": [
+    "list",
+    "photos"
+   ],
+   "h1": {
+    "token": "--hd-h1-slide",
+    "size": [
+     60,
+     34
+    ],
+    "leading": 1.02,
+    "lines": [
+     2,
+     2
+    ],
+    "maxChars": 36
+   },
+   "grid": {
+    "stage": "edge to edge from 8px under the header to 16px above the switcher: one photograph per slide, each a layer of the section (img.layer.sl-pic), the subject right of the middle in every slide (mirrored with --sl-flip: -1 when nothing in it reads; --sl-view, an object-view-box inset, crops it further right)",
+    "words": "columns 1-5 (1-6 at 1024-1279), on the container's left line, centred in the stage's height: the slide's headline (the first slide's is the h1, the others a p.sl-title in the same face and size), one line, one button; dark words on the picture's calm light side, nothing laid over the picture",
+    "switcher": "under the stage across the container, 66px: one button per slide (a 72 x 54 picture, the name, the price), the chosen one in the ink with a 2px rule in the accent over it, the others muted under a grey rule",
+    "below": "under 1024 the picture takes the top of the screen (the screen less 380px, 220px at least) and the words stand under it in the container; a phone keeps the switcher as three names"
+   },
+   "at1440": {
+    "hero": "900px tall. Content edges at x 80 and 1360.",
+    "h1": "60px on 2 lines. Box 519 × 122px at x 80, y 300.",
+    "lead": "20px. Box 440 wide, 2 lines.",
+    "picture": "1440 × 714px at x 0, y 80 (each slide a layer). Switcher 1280 × 66px at x 80, y 810."
+   },
+   "at390": {
+    "hero": "844px tall. Content edges at x 24 and 366.",
+    "h1": "34px on 2 lines. Box 342 × 69px at x 24, y 508.",
+    "lead": "18px. Box 342 wide, 2 lines.",
+    "picture": "390 × 428px at x 0, y 56. Switcher 342 × 44px at x 24, y 788."
+   },
+   "moment": "a switcher button, the arrow keys on it or a swipe slides the pictures one screen width (700ms ease-out, the translate property) and fades the words across (out 250ms, in 500ms after 300ms); only the slide in view is displayed. Nothing advances by itself unless the section sets data-sl-auto (6000ms at least, paused while pointed at or focused; never on kind other or a place). Reduced motion: the slides change without sliding. No script: the first slide stands alone and the switcher shows the rest.",
+   "moments": [],
+   "grounds": [],
+   "effects": [],
+   "mistakes": [
+    "a carousel to avoid choosing: two to five things that are truly equal, each named in the switcher",
+    "words placed differently on each slide, or on a busy part of a picture: choose pictures whose subject stands in the same zone, with a calm side for the words",
+    "a scrim, a gradient or a white card behind the words",
+    "auto-advance faster than six seconds, or at all on a place or a quiet page",
+    "dots alone as the switcher: name each slide",
+    "a cut-out on white for a product page: the product-shown rule asks the product to fill 60% of the stage, so use a scene photograph with a calm side"
+   ],
+   "scales": [
+    "quiet",
+    "large"
+   ],
+   "aligns": [
+    "left"
+   ]
   }
  ]
 }

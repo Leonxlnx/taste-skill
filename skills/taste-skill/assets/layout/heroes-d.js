@@ -30,3 +30,61 @@
     place();
   }
 })();
+
+/*
+  slider-stage: the switcher's buttons (and the arrow keys on them, and a swipe on the stage) slide the pictures one
+  screen width (the translate property, so each picture's own transform stays) and fade the words across, and mark
+  the chosen button (aria-current; not role=tab, which system.js would treat as a tab set and hide the other slides).
+  Only the slide in view, and the one leaving while it leaves, is displayed. data-sl-auto="7000" on the
+  section advances by itself, paused while pointed at or focused; never under reduced motion.
+*/
+(() => {
+  for (const hero of document.querySelectorAll('.hero--slider-stage')) {
+    const sl = hero.querySelector('.sl'), pics = [...hero.querySelectorAll(':scope > .sl-pic')];
+    const says = [...hero.querySelectorAll('.sl-words')], tabs = [...hero.querySelectorAll('.sl-pick')];
+    if (!sl || pics.length < 2 || pics.length !== says.length) continue;
+    let on = Math.max(0, pics.findIndex(p => p.classList.contains('is-on')));
+    const ease = getComputedStyle(hero).getPropertyValue('--ease').trim() || 'cubic-bezier(.2, .7, .2, 1)';
+    const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const swap = (list, from, to, run) => {
+      list[to].classList.add('is-on');
+      list[from].classList.remove('is-on');
+      if (still()) return;
+      list[from].classList.add('is-out');
+      const a = run(list[from], list[to]);
+      a.oncancel = () => list[from].classList.remove('is-out');
+      a.onfinish = () => { list[from].classList.remove('is-out'); a.cancel(); };
+    };
+    const go = (i, focus) => {
+      const n = (i + pics.length) % pics.length;
+      if (n === on) { if (focus) tabs[on]?.focus(); return; }
+      const dir = n > on ? 1 : -1;
+      swap(pics, on, n, (out, inn) => {
+        inn.animate([{ translate: `${dir * 100}% 0` }, { translate: '0 0' }], { duration: 700, easing: ease });
+        return out.animate([{ translate: '0 0' }, { translate: `${-dir * 100}% 0` }], { duration: 700, easing: ease, fill: 'forwards' });
+      });
+      swap(says, on, n, (out, inn) => {
+        inn.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: 300, easing: ease, fill: 'backwards' });
+        return out.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, easing: ease, fill: 'forwards' });
+      });
+      says.forEach((w, k) => { w.inert = k !== n; });
+      tabs.forEach((t, k) => { if (k === n) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current'); });
+      on = n;
+      if (focus) tabs[on]?.focus();
+    };
+    tabs.forEach((t, k) => {
+      t.addEventListener('click', () => go(k));
+      t.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); go(on + (e.key === 'ArrowRight' ? 1 : -1), true); } });
+    });
+    let x0 = null;
+    hero.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' && !e.target.closest('a, button')) x0 = e.clientX; });
+    hero.addEventListener('pointerup', e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) go(on + (dx < 0 ? 1 : -1)); });
+    if (hero.dataset.slAuto && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const ms = Math.max(6000, +hero.dataset.slAuto || 0);
+      let held = false;
+      hero.addEventListener('pointerenter', () => { held = true; }); hero.addEventListener('pointerleave', () => { held = false; });
+      hero.addEventListener('focusin', () => { held = true; }); hero.addEventListener('focusout', () => { held = false; });
+      setInterval(() => { if (!held && !document.hidden) go(on + 1); }, ms);
+    }
+  }
+})();
