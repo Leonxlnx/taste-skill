@@ -132,10 +132,18 @@ assert.deepEqual(JSON.parse(cli('scripts/effects.mjs', 'pick', '--page', 'produc
   // the heroes that fit, computed here from heroes.json and its fragments (fold-heroes): a type weight above 0, every
   // need met by the material, nothing avoided, every carry held, the triptych only with three subjects
   const { heroes: all } = loadHeroes(path.join(root, 'assets/layout'));
-  const fitIds = (key, has, carry = []) => {
+  // (fix-31: a physical product's page, kind product, is never dealt a hero that shows no picture; a hero of many
+  // photographs only with that many in hand, a bare photo counting four)
+  const PICTURE = ['photo', 'ui', 'film', 'object', 'art', 'setting'];
+  const MANY = { 'picture-wall': 12, 'centred-scatter': 10, 'index-first': 6, 'centred-tile-arc': 5, 'horizontal-reel': 5,
+    'slider-stage': 4, 'list-hero': 4, 'news-front': 4, 'headline-photo-strip': 3, 'banner-stack': 3, triptych: 3, diptych: 2, 'split-halves': 2 };
+  const fitIds = (key, has, carry = [], { kind } = {}) => {
     const h = new Set([...has, 'ground']);
+    const inHand = h.has('photo') ? 4 : 0;
     return all.filter(x => !x.held && (x.types[key] || 0) > 0 && x.needs.every(n => n.split('|').some(k => h.has(k))) && !(x.avoid || []).some(k => h.has(k))
-      && (x.carry || []).every(c => carry.includes(c)) && x.id !== 'triptych').map(x => x.id);
+      && (x.carry || []).every(c => carry.includes(c)) && x.id !== 'triptych'
+      && (kind !== 'product' || x.needs.some(n => n.split('|').some(k => PICTURE.includes(k))))
+      && (!(MANY[x.id] > 1) || inHand >= MANY[x.id] || x.needs.every(n => n.split('|').some(k => k !== 'photo' && h.has(k) && PICTURE.includes(k))))).map(x => x.id);
   };
   const fitting = out => (out.match(/^fitting heroes: \d+ \((.*)\)$/m) || [, ''])[1].split(', ').filter(Boolean).sort();
   const oftenIds = all.filter(x => x.often).map(x => x.id);
@@ -144,7 +152,22 @@ assert.deepEqual(JSON.parse(cli('scripts/effects.mjs', 'pick', '--page', 'produc
     even(label, shares(out, 'heroes'), ids, oftenIds);
   };
   assert.deepEqual([...oftenIds].sort(), ['centred', 'photo', 'product', 'short-rise', 'split'], 'the often heroes: ' + oftenIds.join(', '));
-  for (const kind of ['tech', 'product']) evenOver(kind + ' with a cut-out', stats('--type', 'product', '--kind', kind, '--has', 'object'), fitIds('product', ['object']));
+  for (const kind of ['tech', 'product']) evenOver(kind + ' with a cut-out', stats('--type', 'product', '--kind', kind, '--has', 'object'), fitIds('product', ['object'], [], { kind }));
+  // a shop with nothing in hand never opens on type alone (r14 Halde: product-shown FAILed the dealt headline-only hero)
+  {
+    const typeOnly = all.filter(x => !x.needs.some(n => n.split('|').some(k => PICTURE.includes(k)))).map(x => x.id);
+    const bare = fitting(stats('--type', 'product', '--kind', 'product', '--has', 'ground'));
+    assert.ok(bare.length && bare.every(id => !typeOnly.includes(id)), 'a product page with no picture was dealt a type-only hero: ' + bare.join(', '));
+    assert.ok(fitting(stats('--type', 'product', '--kind', 'tech', '--has', 'ground')).some(id => typeOnly.includes(id)), 'a tech page keeps its type-led heroes');
+  }
+  // the pictures in hand (r14 Kalkwand: fourteen pictures needed, six stand-ins in hand): a bare photo counts four, pictures:N its N
+  {
+    const four = fitting(stats('--type', 'place', '--kind', 'place', '--has', 'photo'));
+    const twelve = fitting(stats('--type', 'place', '--kind', 'place', '--has', 'photo,pictures:12'));
+    const six = fitting(stats('--type', 'service', '--kind', 'service', '--has', 'pictures:6'));
+    assert.ok(!four.includes('centred-scatter') && twelve.includes('centred-scatter'), 'the scatter of ten pictures: ' + four.join(', ') + ' / ' + twelve.join(', '));
+    assert.ok(six.includes('centred-tile-arc') && !six.includes('centred-scatter') && six.includes('photo'), 'six pictures: ' + six.join(', '));
+  }
   for (const temper of ['quiet', 'lively']) {
     evenOver('software with its UI (' + temper + ')', stats('--type', 'software', '--kind', 'software', '--has', 'ui', '--temper', temper), fitIds('software', ['ui']));
     evenOver('a service with photographs and a film (' + temper + ')', stats('--type', 'service', '--kind', 'service', '--has', 'photo,film', '--temper', temper), fitIds('service', ['photo', 'film']));
@@ -472,7 +495,10 @@ for (const page of ['software', 'tech', 'gaming', 'product', 'service', 'place']
   for (let i = 0; i < 12; i++) {
     const [page, has, carry] = [['product', 'photo,pictures:3,steps,form', 'list,photos,steps'], ['product', 'ground', ''], ['tech', 'object,photo', 'photos'], ['software', 'ui,photo', 'steps']][i % 4];
     const { out, p } = plan('no-photo-' + i, page, has, carry, page === 'product' ? halde : 'Scheduling software for physiotherapy practices.');
-    assert(!heroNeedsPhoto(p.hero), page + '/' + i + ': the hero ' + p.hero + ' needs photographs the brief does not name');
+    // (fix-31: a shop's hero shows the product, product-shown: there its marked stand-ins stay in the hero deal, and the
+    // hero is never one of type alone)
+    if (page === 'product') assert(heroes.find(x => x.id === p.hero).needs.some(n => n.split('|').some(k => ['photo', 'ui', 'film', 'object', 'art', 'setting'].includes(k))), page + '/' + i + ': the hero ' + p.hero + ' shows no product');
+    else assert(!heroNeedsPhoto(p.hero), page + '/' + i + ': the hero ' + p.hero + ' needs photographs the brief does not name');
     if (p.scene) assert(!sceneNeedsPhoto(p.scene), page + '/' + i + ': the scene ' + p.scene + ' needs a photograph the brief does not name');
     if (/photo/.test(has) || /photos/.test(carry) || page === 'product') {
       if (/photo|photos/.test(has + ',' + carry)) assert.match(out, /^  photos +left out: .*(--has photo|--carry photos)/m, page + '/' + i + ': the PLAN does not say the photographs were left out');

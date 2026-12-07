@@ -1045,13 +1045,18 @@ if (cmd === 'deal') {
   // photographs, so no hero or scene that needs one is dealt without them (r13 Halde: every hero asked for the client's
   // own photos, re-dealt twice; r13 Seamline: a scene asked for a 3200px photograph the build did not have)
   let photoNote = '';
+  // (a physical product's hero shows the product, the gate's product-shown: its marked stand-ins of the same kind of
+  // goods stay in the hero deal only, so a shop is never dealt a hero of type alone; fix-31, r14 Halde)
+  let heroStandIns = [];
   if (['product', 'tech', 'software'].includes(page) && !photosSupplied(briefWords)) {
     const dropped = [...assets].filter(a => a === 'photo' || a === 'archive' || /^(?:pictures|photos):[1-9]\d*$/.test(a));
     const carried = carry.has('photos') && typeof opt('carry') === 'string';
     for (const a of dropped) assets.delete(a);
     carry.delete('photos');
     if (dropped.length) has = [...assets].join(',');
-    if (dropped.length || carried) photoNote = 'left out: ' + [...dropped.map(a => '--has ' + a), ...(carried ? ['--carry photos'] : [])].join(', ') + '. A ' + page + ' page shows its own ' + (page === 'software' ? 'product' : 'goods') + ', which no stand-in photograph can, and the brief names no photographs of the client\'s own' + (briefWords ? '' : ' (no --brief)') + ': this deal gives heroes, scenes and sections that need none. Show the thing as you can make it (its UI or a built view, type; stand-in photographs of the same kind of goods may carry sections, never the hero: references/photos.md); to plan on photographs, say in --brief that the client supplies them.';
+    if (page === 'product') heroStandIns = dropped.filter(a => a !== 'archive');
+    if (dropped.length || carried) photoNote = 'left out: ' + [...dropped.map(a => '--has ' + a), ...(carried ? ['--carry photos'] : [])].join(', ') + '. A ' + page + ' page shows its own ' + (page === 'software' ? 'product' : 'goods') + ', which no stand-in photograph can, and the brief names no photographs of the client\'s own' + (briefWords ? '' : ' (no --brief)') + ': this deal gives scenes and sections that need none. Show the thing as you can make it (its UI or a built view, type; stand-in photographs of the same kind of goods may carry sections: references/photos.md); to plan on photographs, say in --brief that the client supplies them.'
+      + (heroStandIns.length ? ' The hero still shows the product (product-shown): it was dealt with the stand-ins, one marked stand-in photograph of the same kind of goods (data-source="stand-in", listed under Client must supply).' : '');
   }
   const run = (file, args) => {
     const result = runNode(file, [...args, '--json'], { encoding: 'utf8' });
@@ -1110,8 +1115,20 @@ if (cmd === 'deal') {
   }
   // the hero is dealt before the type: a hero whose name or headline is the picture asks for a face with character
   // (its entry's "face": "character"), which the type deal then keeps to
+  // a photograph hero needs a photograph to open on: on a place or service page whose brief names none of the client's
+  // own and that counts none in hand (--has pictures:N), the library must hold a lead for the trade (photos.mjs pick
+  // --draft-lead); without one the hero is dealt from the heroes that need no photograph (fix-31; r14 Osteria: a photo
+  // hero dealt, no hero photograph from the library). Fetched stand-ins count once passed as --has pictures:N
+  let heroHas = heroStandIns.length ? [has, ...heroStandIns].filter(Boolean).join(',') : has, leadNote = '';
+  if (['place', 'service'].includes(page) && assets.has('photo') && !photosSupplied(briefWords) && ![...assets].some(a => /^(?:pictures|photos):[1-9]\d*$/.test(a)) && typeof opt('hero') !== 'string' && !keep) {
+    const { leadsFor } = await import('./photos.mjs');
+    if (leadsFor(typeof opt('trade') === 'string' ? opt('trade') : '') === 0) {
+      heroHas = [...assets].filter(a => a !== 'photo').join(',') || 'ground';
+      leadNote = 'the photo library holds no frame that may open a ' + opt('trade') + ' page, and the brief names no photographs of the client\'s own: the hero was dealt from those that need no photograph. Once a hero photograph is in hand (the client\'s, or a stand-in found with photos.mjs search and fetched), plan again with --redeal --has photo,pictures:<n> to deal the photograph heroes.';
+    }
+  }
   const dealtHero = run(path.join(skill, 'assets/layout/deal.mjs'), [
-    '--type', pageType, '--kind', page, '--has', has, '--carry', [...carry].join(','), '--temper', temper,
+    '--type', pageType, '--kind', page, '--has', heroHas, '--carry', [...carry].join(','), '--temper', temper,
     '--subjects', String(opt('subjects', 1)), ...(opt('no-recent') ? ['--no-recent'] : []),
     // a hero the brief prescribes is planned as given, so deal-drift holds the page to it (#223)
     // a kept deal names its hero and form: printed again, never dealt or recorded again
@@ -1614,6 +1631,7 @@ if (cmd === 'deal') {
   for (const s of ideas) line('ideas', s.id + ': ' + s.line);
   for (const [name, why] of Object.entries(sub)) line('sub', name + ': ' + why + '. ' + ref + '/subskills/' + name + '/SKILL.md');
   if (photoNote) line('photos', photoNote);
+  if (leadNote) line('hero photo', leadNote);
   else if (!techPage || assets.has('photo')) line('photos', "show the subject itself with client pictures, a built view or a matching photograph (references/photos.md)");
   line('reveals', reveals === 'rise' ? 'rise · every content section reveals as it enters: ' + (headingReveal ? 'data-reveal="heading" on its h2 (it arrives as the headings line says)' : 'data-reveal="lines" on its h2 (the lines rise from a mask)') + ', "stagger" on a list or grid and "up" on a block (the content follows 60 to 90ms apart), "up" or "stagger" on a picture or product window too (it takes the reveal size line); 600 to 900ms on the page\'s curve (a picture\'s larger reveal 1000ms), travel 16px for text, what arrives together at most 240ms apart, never a bounce; no reveal inside a block that itself reveals, none on an element that carries a data-scroll. With reduced motion everything sits in place; with no script everything is visible (references/motion.md)'
     : reveals === 'fade' ? 'fade · mark one section content block data-reveal="fade".' : 'none');

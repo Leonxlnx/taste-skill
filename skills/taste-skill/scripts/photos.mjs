@@ -870,6 +870,17 @@ async function searchCmd() {
 const dealable = (p, T) => !p.cliche && !p.weak && p.quality >= 7 && p.people !== 'figure' && (!T.only || T.only.includes(p.subject));
 // what --draft-lead may open a page with (a landscape frame of the trade's lead subjects, not another business's room)
 const leadable = (p, T) => dealable(p, T) && p.lead && T.lead.includes(p.subject) && p.orientation === 'landscape' && !p.moodOnly;
+// how many library frames may lead a draft of this trade (pick's lead: rated 8 or more, never soft, wide, of the trade's
+// lead subjects): 0 for a word the library holds no trade for (a restaurant, a potter), null for no word. start.mjs deals
+// a photograph hero to a page without the client's own photographs only when one is there (fix-31; r14 Osteria: a photo
+// hero dealt, and the library had no hero photograph to give it)
+export function leadsFor(word) {
+  if (!word || typeof word !== 'string') return null;
+  const trade = lib.trades[word] ? word : PIZZA.test(word) ? 'pizza' : NONE.test(word) ? null : (ALIAS.find(([re]) => re.test(word)) || [])[1];
+  const T = trade && lib.trades[trade];
+  if (!T) return 0;
+  return lib.photos.filter((p) => p.trades.includes(trade) && leadable(p, T) && !p.soft && p.quality >= LEAD_MIN).length;
+}
 const LAND_SUBJECTS = new Set(['landscape', 'road', 'street', 'sky']);
 function listPlaces() {
   const n = new Map();

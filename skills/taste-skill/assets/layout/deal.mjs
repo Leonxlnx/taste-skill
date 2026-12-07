@@ -124,9 +124,29 @@ const drawnWorld = worldView && !has.has('art');
 // fits; a type-led opening (a giant word, a number, a row of doors) would leave the game's art below the fold (fix-27;
 // tests/expressive.mjs). The photo hero among them draws the world edge to edge (the world variant).
 const artLed = h => h.needs.some(n => n.split('|').some(k => k === 'art' || k === 'setting'));
+// A physical product's page (kind product: the gate's product-shown and hero-object) never opens on type alone: a hero
+// that shows no picture (its needs are only a ground, a form or a route, or nothing) is not dealt to it, and the split,
+// the stage or a picture hero shows the product as a photograph, a cut-out or a built view (fix-31; r14 Halde: a
+// headline-only hero dealt to a shop, then FAILed by product-shown)
+const PICTURE = ['photo', 'ui', 'film', 'object', 'art', 'setting'];
+const showsPicture = h => h.needs.some(n => n.split('|').some(k => PICTURE.includes(k)));
+const productShown = type === 'product' && !gaming && opt('kind') !== 'tech';
+// Pictures in hand (fix-31): --has pictures:N is the page's count of usable photographs (fetched or dealt); a bare photo
+// counts as four (references/scenes.md: the stand-ins a place or service fetches). A hero built from many photographs is
+// dealt only when that many are in hand (r14 Kalkwand: a hero of fourteen pictures dealt with six stand-ins)
+const counted = [...has].map(k => /^(?:pictures|photos):(\d+)$/.exec(k)).filter(Boolean).map(m => Number(m[1]));
+if (counted.some(n => n > 0)) has.add('photo');
+const inHand = counted.length ? Math.max(...counted) : has.has('photo') ? 4 : 0;
+// the fewest different photographs each many-picture template holds without repeating one (its entry's own words)
+const PICTURES = { 'picture-wall': 12, 'centred-scatter': 10, 'index-first': 6, 'centred-tile-arc': 5, 'horizontal-reel': 5,
+  'slider-stage': 4, 'list-hero': 4, 'news-front': 4, 'headline-photo-strip': 3, 'banner-stack': 3, triptych: 3, diptych: 2, 'split-halves': 2 };
+// (a need met by other material, a game's drawn setting or a UI, takes no photographs)
+const enoughPictures = h => !(PICTURES[h.id] > 1) || inHand >= PICTURES[h.id]
+  || h.needs.every(n => n.split('|').some(k => k !== 'photo' && has.has(k) && PICTURE.includes(k)));
 function fitting() {
   // (a template its entry marks held, with the reason, stays out of the deal until it passes the gate on a page)
-  const all = heroes.filter(h => !h.held && (h.types[weightKey] || 0) > 0 && needsMet(h) && (h.id !== 'triptych' || separateSubjects));
+  const all = heroes.filter(h => !h.held && (h.types[weightKey] || 0) > 0 && needsMet(h) && (h.id !== 'triptych' || separateSubjects)
+    && (!productShown || showsPicture(h)) && enoughPictures(h));
   const led = gaming && (has.has('art') || drawnWorld) ? all.filter(artLed) : [];
   return led.length ? led : all;
 }
