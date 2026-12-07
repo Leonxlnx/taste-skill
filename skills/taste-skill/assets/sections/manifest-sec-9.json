@@ -295,5 +295,32 @@
    "hover:zoom"
   ],
   "summary": "The new goods as one block of twelve squares that touch, two rows of six on the columns: a product photograph, then a square of flat colour carrying that product's name and price at its lower left, six colours of the palette in turn; a photograph and its square are one link; on a phone a square is half the columns and the six pairs stack."
+ },
+ {
+  "id": "sec-shop-row-at-own-proportions",
+  "file": "assets/sections/sec-shop-row-at-own-proportions.html",
+  "kinds": [
+   "product",
+   "studio"
+  ],
+  "form": "shop",
+  "needs": {
+   "photos": "4 or 5 works at their own ratios, upright and wide mixed, none cropped (each li carries its ratio as --r)",
+   "goods": "per work a title, its size and its price",
+   "lead": "none",
+   "demoPhotos": [
+    "assets/photos/img/m61756891-1200.webp",
+    "assets/photos/img/m61881972-1200.webp",
+    "assets/photos/img/m43752960-1200.webp",
+    "assets/photos/img/m33718655-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "hover:zoom"
+  ],
+  "summary": "Works for sale hung in one justified row, each at its own proportion and none cropped: every picture has the same height and the width its ratio gives it, an upright print narrow beside a wide one; under each the title, then size and price; the link to all works at the heading's right; on a phone the works stack at full width, each at its own ratio."
  }
 ]
