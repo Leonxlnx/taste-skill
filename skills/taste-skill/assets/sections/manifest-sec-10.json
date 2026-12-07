@@ -299,5 +299,24 @@
    "reveal:stagger"
   ],
   "summary": "Two tiles of one size side by side, each with a short claim and one line under it: a surface panel holding three seals set in type (a ring with the grade, word or year, the body that gave it) and a photograph of the work."
+ },
+ {
+  "id": "sec-testimonial-open-columns-led-by-client-mark",
+  "file": "assets/sections/sec-testimonial-open-columns-led-by-client-mark.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "testimonial",
+  "needs": {
+   "quotes": "3 sentences of 10-16 words, each with the customer's name and mark, a person and a role",
+   "words": "a heading"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger"
+  ],
+  "summary": "Three customers' sentences side by side with no cards and no rules: each column opens with the customer's plain mark and name, then the sentence at lead size, then who said it, level across the row."
  }
 ]
