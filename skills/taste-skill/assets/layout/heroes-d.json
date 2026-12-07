@@ -612,6 +612,69 @@
    "aligns": [
     "left"
    ]
+  },
+  {
+   "id": "index-first",
+   "name": "The work first, under one line",
+   "from": "Design, architecture and furniture studios, and shops of made things, whose first screen is the grid of work itself under a small header: one line says what they make, then three pictures in one shared ratio with small two-line captions, and the grid simply continues",
+   "demo": "hero-index-first.html",
+   "job": "Let the work introduce the studio: no headline beyond one line that says what it makes, then the newest three pieces at a size worth looking at, each a link with its name, kind and year. For a studio whose pictures are its best argument.",
+   "types": {
+    "service": 3,
+    "product": 2,
+    "place": 1
+   },
+   "needs": [
+    "photo"
+   ],
+   "carry": [
+    "photos",
+    "list"
+   ],
+   "h1": {
+    "token": "--hd-h1-index",
+    "size": [
+     26,
+     22
+    ],
+    "leading": 1.25,
+    "lines": [
+     1,
+     2
+    ],
+    "maxChars": 60
+   },
+   "grid": {
+    "head": "a 12-column row 32px under the header: the h1 on columns 1-9 (one line at 1440), one button flush right on columns 10-12",
+    "work": "three pictures across the container (columns 1-4, 5-8, 9-12) in one shared ratio set by the screen: the row stretches to the fold (never taller than 1:1.8, never under 240px; 411 x 643 at 1440), each a link with a two-line caption at 14px under it (the name in 500, the kind and year muted)",
+    "below": "a tall tablet shows two rows of three in the hero; a phone shows the first piece at full width down to the fold, the rest continue in the next section's single column. The next section is the grid continuing, then one button"
+   },
+   "at1440": {
+    "hero": "900px tall. Content edges at x 80 and 1360.",
+    "h1": "26px on 1 line. Box 780 × 33px at x 80, y 110.",
+    "work": "Three pictures 411 × 643px from x 80, y 180, 24px apart; captions 14px on two lines under them; the row ends 24px above the fold."
+   },
+   "at390": {
+    "hero": "844px tall. Content edges at x 24 and 366.",
+    "h1": "22px on 2 lines. Box 342 × 55px at x 24, y 80.",
+    "work": "One picture 342 × 547px at x 24, y 219; its caption under it, 24px above the fold."
+   },
+   "moment": "none: the captions underline on hover and focus",
+   "moments": [],
+   "grounds": [],
+   "effects": [],
+   "mistakes": [
+    "for a business nobody knows yet without the one line saying what it makes",
+    "pictures in different ratios, or crops that cut the piece",
+    "captions over 14px, a paragraph per piece, or a card around each: then it is a card grid, not an index",
+    "a second headline over the grid"
+   ],
+   "scales": [
+    "quiet"
+   ],
+   "aligns": [
+    "left"
+   ]
   }
  ]
 }

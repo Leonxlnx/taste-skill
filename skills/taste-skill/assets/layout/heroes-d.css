@@ -19,6 +19,7 @@
   --hd-h1-slide: clamp(34px, 2.476vw + 24.34px, 60px);     /* 60 / 34: slider-stage, each slide's headline on its picture */
   --hd-h1-wall: clamp(28px, 1.333vw + 22.8px, 42px);       /* 42 / 28: picture-wall, one line in the wall's gap */
   --hd-h1-doc: clamp(26px, .571vw + 23.77px, 32px);        /* 32 / 26: plain-document, the document's first line */
+  --hd-h1-index: clamp(22px, .381vw + 20.51px, 26px);      /* 26 / 22: index-first, the one line over the work */
 }
 /* a hero that sets its own top: under the header by --hd-top, the bottom by --hpadb */
 main > section.hero:is(.hero--menu-board, .hero--chooser, .hero--map-ground, .hero--cell-grid, .hero--list-hero,
@@ -529,3 +530,47 @@ main > section.hero.hero--plain-document { min-height: var(--vh100, 100svh); hei
   .pd-toc a[aria-current="true"]::before { top: 12px; bottom: 12px; left: -10px; }
 }
 main:has(> .hero--plain-document) > :not(.hero) h2 { font-size: min(var(--t-h2), calc(var(--hd-h1-doc) * .86)); }
+
+/* ---------------------------------------------------------------- index-first
+   Under the header the work begins at once: one line that says what the studio makes (the h1, 26px, the only
+   headline, columns 1-9) with one button at the right of columns 10-12, then the grid of work, three pictures across
+   the container in one shared ratio, each a link with a two-line caption at 14px (the name, the kind and year). The
+   pictures take what the screen leaves (never taller than 1:1.8, never under 240px), so the row ends on the fold.
+   The grid simply continues in the next section. A tall tablet shows two rows of three; a phone shows the first
+   picture at full width and the rest in the next section's single column. No motion: the captions underline on hover. */
+main > section.hero.hero--index-first { display: flex; flex-direction: column; min-height: var(--vh100, 100svh); height: auto; max-height: none; --hd-top: var(--s-6); padding-bottom: var(--s-5); }
+.hero--index-first > .wrap { container-type: inline-size; flex: 1 0 auto; display: flex; flex-direction: column; }
+.hero--index-first .ix { flex: 1 0 auto; display: flex; flex-direction: column; }
+.ix-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; }
+:root .hero.hero--index-first h1 { grid-column: 1 / span 9; font-size: var(--hd-h1-index); line-height: 1.25; font-weight: 400; max-width: 30em; text-wrap: balance; }
+.ix-act { grid-column: 10 / span 3; text-align: right; }
+.ix-grid { list-style: none; margin: var(--s-6) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-7) var(--gutter); }
+.ix-work { display: block; color: var(--ink); text-decoration: none; }
+.ix-pic { position: relative; display: block; aspect-ratio: 2 / 3; overflow: hidden; background: var(--surface); }
+.ix-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ix-cap { display: grid; margin-top: var(--s-3); font-size: var(--t-small); line-height: 1.45; }
+.ix-cap b { font-weight: 500; }
+.ix-cap span { color: var(--muted); }
+.ix-work:hover .ix-cap b, .ix-work:focus-visible .ix-cap b { text-decoration: underline; text-underline-offset: 3px; }
+.ix-work:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+/* in the hero the rows stretch to the foot and each picture fills its cell */
+.hero--index-first .ix-grid { flex: 1 0 auto; align-content: stretch; }
+.hero--index-first .ix-grid > li { display: flex; }
+.hero--index-first .ix-work { flex: 1; display: flex; flex-direction: column; }
+.hero--index-first .ix-pic { aspect-ratio: auto; flex: 1 0 240px; max-height: calc((100cqw - 2 * var(--gutter)) / 3 * 1.8); }
+/* one row on a desktop and a short tablet; a tall tablet keeps two */
+@media (min-width: 1024px), (max-height: 900px) { .hero--index-first .ix-grid > li:nth-child(n + 4) { display: none; } }
+@media (max-width: 1023px) { .ix-grid { gap: var(--s-6) var(--gutter); } }
+@media (max-width: 639px) {
+  main > section.hero.hero--index-first { --hd-top: var(--s-5); }
+  .ix-head { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-4); }
+  .ix-act { text-align: left; }
+  .ix-grid { grid-template-columns: minmax(0, 1fr); margin-top: var(--s-5); }
+  .hero--index-first .ix-grid > li:nth-child(n + 2) { display: none; }
+  .hero--index-first .ix-pic { flex-basis: 280px; max-height: calc(100cqw * 1.6); }
+}
+.ix-more-h { font-size: var(--hd-h1-index); font-weight: 400; }
+#more .ix-grid { margin-top: var(--head-gap, var(--s-8)); }
+#more .ix-all { margin-top: var(--s-8); }
+@media (max-width: 639px) { #more .ix-grid { grid-template-columns: minmax(0, 1fr); } }
+main:has(> .hero--index-first) > :not(.hero) h2 { font-size: min(var(--t-h2), calc(var(--hd-h1-index) * .86)); }
