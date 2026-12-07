@@ -45,3 +45,23 @@ const rule = sel => { const i = css.indexOf(sel + ' {'); assert.ok(i >= 0, 'no r
   assert.match(fn, /cycles:\s*1\b/, 'the steps loop forever');
   console.log('ok - a hero demo\'s steps play once, the last step only, and never empty their box');
 }
+
+// motion-fix item 11: motion-lint FAILs a data-reveal and a data-scroll on one element (a count or a clip cover beside
+// a scroll move passes: they move nothing), and a data-reveal inside a block that rises or staggers (a section's own
+// reveal may hold its heading's; a count inside passes)
+{
+  const { execFileSync } = await import('node:child_process');
+  const os = await import('node:os');
+  const dir = fs.mkdtempSync(path.join(process.env.TASTE_SKILL_TMP || os.tmpdir(), 'motion-css-'));
+  const page = (body) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>t</title><style>@media (prefers-reduced-motion: reduce){*{animation:none}}</style></head><body><main>${body}</main></body></html>`;
+  const lint = (body) => { const f = path.join(dir, 'p' + Math.random().toString(36).slice(2) + '.html'); fs.writeFileSync(f, page(body)); let out; try { out = execFileSync(process.execPath, [path.join(SKILL, 'scripts/motion-lint.mjs'), f, '--json'], { encoding: 'utf8' }); } catch (e) { out = e.stdout; } return JSON.parse(out).files[0].findings.map((x) => x.id); };
+  assert.ok(lint('<section><figure data-reveal="scale" data-scroll="parallax"><img alt="" src="a.jpg"></figure></section>').includes('motion-two-moves'));
+  assert.ok(lint('<section><ul data-reveal="stagger" data-scroll="scrub"><li>a</li></ul></section>').includes('motion-two-moves'));
+  assert.ok(!lint('<section><figure data-reveal="clip" data-scroll="parallax"><img alt="" src="a.jpg"></figure><p data-reveal="count" data-scroll="scrub">40</p></section>').includes('motion-two-moves'));
+  assert.ok(lint('<section><div data-reveal="up"><ul><li><p data-reveal="up">a</p></li></ul></div></section>').includes('motion-nested-reveal'));
+  assert.ok(lint('<section><div data-reveal="stagger"><figure data-reveal="scale"><img alt="" src="a.jpg"></figure></div></section>').includes('motion-nested-reveal'));
+  const fine = lint('<section data-reveal="up"><h2 data-reveal="heading">a</h2><div data-reveal="stagger"><div><span data-reveal="count">4</span></div></div></section><div data-reveal="up"><p>a</p></div><p data-reveal="up">b</p>');
+  assert.ok(!fine.includes('motion-nested-reveal') && !fine.includes('motion-two-moves'), fine.join(', '));
+  fs.rmSync(dir, { recursive: true, force: true });
+  console.log('ok - motion-lint: one move on one element, no reveal inside a block that rises or staggers');
+}

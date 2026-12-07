@@ -12,7 +12,8 @@
 
   Levels:
     FAIL  fix it: transition: all, an entrance that starts slow (ease-in), scale(0), a layout property that animates,
-          an animated page with no reduced-motion rule, a data-enter variant the kit does not have. The gate blocks on these.
+          an animated page with no reduced-motion rule, a data-enter variant the kit does not have, a data-reveal and a
+          data-scroll on one element, a data-reveal inside a block that reveals. The gate blocks on these.
     WARN  fix it, or keep it on purpose and say why in the report: a hover slower than 400ms, linear on a UI step, a
           curve that overshoots, an endless animation with no pause button, a staggered list.
     INFO  look at it.
@@ -313,6 +314,8 @@ const RULES = {
   'motion-layout': ['FAIL', 'a layout property animates (width, height, top, left, margin, padding): every frame reflows the page and the neighbours jump', 'move it with transform (translate, scale) or a clip-path, and fade with opacity'],
   'motion-no-reduced': ['FAIL', 'the page animates on its own but has no prefers-reduced-motion rule', 'add @media (prefers-reduced-motion: reduce) { ... } that shows the finished frame: animation: none, transition-property: opacity, color'],
   'motion-enter-variant': ['FAIL', 'a hero data-enter value the kit does not have, ', 'use the entrance the plan dealt, one of assets/motion/meta.json (still, fade, rise, words, settle, aperture, product-at-work, stagger; set-type and line-blocks on loud pages)'],
+  'motion-two-moves': ['FAIL', 'one element carries a data-reveal and a data-scroll: two moves on one thing (it rises while it drifts or zooms)', 'keep one: the data-scroll on the picture, the reveal on its frame or caption, never both on one element'],
+  'motion-nested-reveal': ['FAIL', 'a data-reveal inside a block that itself reveals: the travels add up and the inner part waits on the outer', 'reveal the block or its parts, not both: drop the inner data-reveal, or move the outer one to the parts (data-reveal="stagger" on their parent)'],
   'motion-scroll-library': ['FAIL', 'a smooth-scroll library takes the scroll from the visitor', 'delete it: the page scrolls natively; a moment holds its section with position: sticky'],
   'motion-ease-in-ui': ['WARN', 'a UI transition that starts slow (ease-in): the control seems to hesitate', 'var(--m-ease): a fast start and a soft landing'],
   'motion-slow-ui': ['WARN', 'a hover, focus or press transition over 400ms: the control answers late', '130ms in and 150ms out; menus use 180ms'],
@@ -366,6 +369,25 @@ function lint(file) {
       const target = tag[2].match(/\bdata-(?:m-count|count-to|counter-end|target|count|counter)\s*=\s*["']?([-+\d.,]+)/i)?.[1];
       if (first && /^[-+]?0+[,.0]*$/.test(first) && !(target && Number(target) === 0))
         F('motion-counter-still', where + ':' + lineAt(markup, tag.index), clip(tag[0] + body));
+    }
+    // one move on one element (motion-audit-2: 18 elements on 13 pages carried a data-scroll and a data-reveal, a picture
+    // drifting and zooming at once), and no reveal inside a block that itself rises or staggers (its travel adds up: a panel
+    // rising while its rows rise inside it; motion.js leaves such a part standing); a section's own reveal may hold its heading's
+    {
+      const VOID = /^(area|base|br|col|embed|hr|img|input|link|meta|source|track|wbr)$/;
+      const stack = [];
+      for (const m of markup.matchAll(/<(\/)?([a-z][\w-]*)\b([^>]*)>/gi)) {
+        const name = m[2].toLowerCase(), attrs = m[3] || '';
+        if (m[1]) { const i = stack.map((x) => x.name).lastIndexOf(name); if (i >= 0) stack.length = i; continue; }
+        // (a count and a clip cover move nothing: the kit keeps them beside a scroll move and inside a reveal, without the
+        // rise or the settle, so they pass)
+        const rvv = (attrs.match(/\sdata-reveal(?:\s*=\s*["']?([\w-]*))?/i) || [])[1] || '';
+        const rv = /\sdata-reveal\b/i.test(attrs), sc = /\sdata-scroll\b/i.test(attrs);
+        const at = where + ':' + lineAt(markup, m.index);
+        if (rv && sc && !/^(count|clip)$/i.test(rvv)) F('motion-two-moves', at, clip(m[0]));
+        else if (rv && !/^count$/i.test(rvv) && stack.some((x) => x.rv && /^(up|stagger)?$/i.test(x.rvv) && x.name !== 'section')) F('motion-nested-reveal', at, clip(m[0]));
+        if (!VOID.test(name) && !/\/\s*$/.test(attrs)) stack.push({ name, rv, rvv });
+      }
     }
     if (/<button\b[^>]*(?:data-[\w-]*pause|aria-label=["']Pause\b)|<button\b[^>]*>\s*Pause\b/i.test(markup)) ctx.paused = true;
     // Retired names are supported as still fallbacks. Unknown values remain a typo check.

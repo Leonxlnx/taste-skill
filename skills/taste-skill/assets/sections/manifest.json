@@ -75,7 +75,6 @@
   },
   "motion": [
    "reveal:heading",
-   "reveal:stagger",
    "reveal:up",
    "scroll:scrub"
   ],
@@ -666,7 +665,6 @@
   "motion": [
    "reveal:heading",
    "reveal:up",
-   "reveal:stagger",
    "hover:press"
   ],
   "summary": "A demo booking built as the scheduler itself: the call's facts beside one frame holding a month with the free days filled, a column of times, then name and email, all one real form."
@@ -709,7 +707,6 @@
   "motion": [
    "reveal:heading",
    "reveal:up",
-   "reveal:stagger",
    "hover:press"
   ],
   "summary": "A visit request in a bordered card with its own question as title, two fields and a strip of five weekdays to tap, beside a short heading, two lines and a link."
@@ -1217,7 +1214,8 @@
    "product"
   ],
   "form": "visit-map",
-  "needs": {"locations": 2, 
+  "needs": {
+   "locations": 2,
    "list": "2 to 4 locations with street, hours and contact",
    "headline": true
   },
@@ -1296,7 +1294,8 @@
    "service"
   ],
   "form": "visit-map",
-  "needs": {"locations": 2, 
+  "needs": {
+   "locations": 2,
    "list": "2 to 4 shops with street, hours and phone",
    "headline": true
   },
@@ -1315,7 +1314,8 @@
    "product"
   ],
   "form": "visit-map",
-  "needs": {"locations": 2, 
+  "needs": {
+   "locations": 2,
    "photos": 2,
    "list": "2 places with area, street and hours",
    "headline": true,
@@ -1326,7 +1326,6 @@
   },
   "motion": [
    "reveal:heading",
-   "reveal:clip",
    "scroll:parallax",
    "reveal:stagger",
    "hover:zoom",
@@ -1625,7 +1624,6 @@
   "motion": [
    "reveal:count",
    "reveal:heading",
-   "reveal:stagger",
    "reveal:up"
   ],
   "summary": "A sheet of cells cut by dashed rules on the page ground: a wide cell of three lists over two cells, one with a large counted figure and one with a small table from the product."
@@ -1779,7 +1777,6 @@
    "hover:line",
    "reveal:clip",
    "reveal:heading",
-   "reveal:stagger",
    "scroll:parallax",
    "scroll:scrub"
   ],
@@ -1876,7 +1873,6 @@
   "motion": [
    "reveal:count",
    "reveal:heading",
-   "reveal:stagger",
    "scroll:scrub"
   ],
   "summary": "A row of four figure cards marked only by L-shaped ticks at their corners, a short note at the top and the figure at the foot; the row arrives fanned out to the right and closes into its columns as the section crosses the screen, and on a phone it scrolls sideways."
@@ -2086,7 +2082,6 @@
   "motion": [
    "hover:row",
    "reveal:heading",
-   "reveal:stagger",
    "reveal:up"
   ],
   "summary": "The heading, one line and a button on the left; on the right half one paper card holding a two-column comparison, the usual thing against ours, with space between rows and the price as the last row in the display face."
@@ -2208,7 +2203,6 @@
    "click:option",
    "hover:zoom",
    "reveal:heading",
-   "reveal:scale",
    "reveal:stagger"
   ],
   "summary": "Two large tinted cards, one product each: a sentence at the upper left, the name and weight at the upper right, the photograph in the middle, three working size options at the lower left and the price with its button at the lower right."
