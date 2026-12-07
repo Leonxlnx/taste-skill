@@ -578,5 +578,27 @@
    "reveal:up"
   ],
   "summary": "A tour of one screen by three numbered stops: the heading and an ordered list of three stops in the left columns, one app window on the right carrying the same three numbered discs on the parts they describe; pointing at a stop lights its disc on the window."
+ },
+ {
+  "id": "sec-product-tour-folder-tabs-tinted-panel",
+  "file": "assets/sections/sec-product-tour-folder-tabs-tinted-panel.html",
+  "kinds": [
+   "software",
+   "product",
+   "service"
+  ],
+  "form": "product-tour",
+  "needs": {
+   "lead": "12-16 words",
+   "list": "3 parts: a tab name of one word, a title of 3-5 words, one or two sentences and one fact",
+   "ui": "one small product view per part, four or five rows"
+  },
+  "motion": [
+   "click:switch",
+   "reveal:lines",
+   "reveal:up",
+   "state:crossfade"
+  ],
+  "summary": "Three folder tabs sit on the top edge of one tinted panel; the open tab takes the panel's fill and joins it. The panel holds a title, a sentence and one fact on its left and a small product view for that tab on its right."
  }
 ]
