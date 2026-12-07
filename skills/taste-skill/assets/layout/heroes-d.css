@@ -18,6 +18,7 @@
   --hd-h1-badge: clamp(24px, .571vw + 21.77px, 30px);      /* 30 / 24: badge-on-field, the one line under the badge */
   --hd-h1-slide: clamp(34px, 2.476vw + 24.34px, 60px);     /* 60 / 34: slider-stage, each slide's headline on its picture */
   --hd-h1-wall: clamp(28px, 1.333vw + 22.8px, 42px);       /* 42 / 28: picture-wall, one line in the wall's gap */
+  --hd-h1-doc: clamp(26px, .571vw + 23.77px, 32px);        /* 32 / 26: plain-document, the document's first line */
 }
 /* a hero that sets its own top: under the header by --hd-top, the bottom by --hpadb */
 main > section.hero:is(.hero--menu-board, .hero--chooser, .hero--map-ground, .hero--cell-grid, .hero--list-hero,
@@ -473,3 +474,58 @@ main > section.hero.hero--picture-wall { min-height: var(--vh100, 100svh); heigh
   .hero--picture-wall .pw-line { font-size: var(--t-body); margin-top: var(--s-2); }
 }
 main:has(> .hero--picture-wall) > :not(.hero) h2 { font-size: min(var(--t-h2), calc(var(--hd-h1-wall) * .86)); }
+
+/* ---------------------------------------------------------------- plain-document
+   The page opens as a plain document: no picture. One column on columns 1-6 (628px at 1440) from 64px under the
+   header (the header on the accent ground is the name band): the h1 at 32px, one sentence at 20px with inline links
+   (the house keeps a hero to about 32 words, so the studied 40-90 word paragraph and its list move to the next
+   section), two buttons, then the first part of the document (a bold line and a code block, or the first lines of
+   an article; no h2 in the hero). On columns 8-12, one track apart, the page's contents as a short list with the part in view
+   marked by a 2px accent rule. Type stays between 14 and 32px; the code is the only mono.
+   Under 1024 the contents list follows the document in two columns where the screen is tall enough, else it is left
+   out (the menu holds the same links); a phone shows its first four in two columns of 44px rows. The space over the
+   h1 grows with the screen's height (12%, 64 to 128px), so a tall screen does not end on an empty band. */
+main > section.hero.hero--plain-document { min-height: var(--vh100, 100svh); height: auto; max-height: none; padding-bottom: var(--s-8);
+  --hd-top: clamp(var(--s-8), calc(var(--vh100, 100svh) * .12), 128px); }
+.hero--plain-document .pd { align-items: start; }
+.pd-doc { grid-column: 1 / span 6; }
+:root .hero.hero--plain-document h1 { font-size: var(--hd-h1-doc); line-height: 1.2; max-width: 22em; text-wrap: balance; }
+.hero--plain-document .pd-intro { margin-top: var(--s-5); max-width: 60ch; font-size: var(--t-lead); line-height: 1.6; color: var(--ink); }
+.pd-doc a:not(.btn) { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.pd-doc a:not(.btn):hover { text-decoration-thickness: 2px; }
+.hero--plain-document .btn-row { margin-top: var(--s-6); }
+.hero--plain-document .pd-h { margin-top: var(--s-8); font-size: var(--t-h3); font-weight: 600; }
+.pd-code { margin: var(--s-3) 0 0; padding: var(--s-5) var(--s-6); border-radius: var(--r-md); background: var(--surface);
+  font: 15px/1.7 var(--font-mono); overflow-x: auto; }
+.pd-code .c { color: var(--muted); }
+.pd-toc { grid-column: 8 / span 5; padding-top: .35em; }
+.pd-toc__name { font-size: var(--t-small); font-weight: 500; color: var(--muted); }
+.pd-toc ol { list-style: none; margin: var(--s-3) 0 0; padding: 0; }
+.pd-toc a { position: relative; display: block; padding: var(--s-2) 0; font-size: var(--t-body); color: var(--muted); }
+.pd-toc a:hover { color: var(--ink); }
+.pd-toc a[aria-current="true"] { color: var(--ink); }
+.pd-toc a[aria-current="true"]::before { content: ""; position: absolute; left: calc(-1 * var(--s-4)); top: var(--s-2); bottom: var(--s-2); width: 2px; border-radius: 1px; background: var(--accent); }
+@media (min-width: 1024px) and (max-width: 1279px) { .pd-doc { grid-column: 1 / span 7; } .pd-toc { grid-column: 9 / span 4; } }
+/* a short screen (a small laptop) moves everything up */
+@media (min-width: 640px) and (max-height: 860px) {
+  main > section.hero.hero--plain-document { --hd-top: var(--s-7); padding-bottom: var(--s-6); }
+  .hero--plain-document .pd-h { margin-top: var(--s-7); }
+}
+@media (max-width: 1023px) {
+  .pd-doc, .pd-toc { grid-column: 1 / -1; }
+  .pd-toc { margin-top: var(--s-7); padding-top: 0; }
+}
+@media (max-width: 1023px) { .pd-toc ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); grid-auto-flow: column; grid-template-rows: repeat(3, auto); } }
+@media (min-width: 640px) and (max-width: 1023px) and (max-height: 900px) { .pd-toc { display: none; } }
+@media (max-width: 639px) {
+  main > section.hero.hero--plain-document { --hd-top: var(--s-6); padding-bottom: var(--s-6); }
+  .hero--plain-document .pd-intro { font-size: var(--t-body); }
+  .hero--plain-document .pd-h { margin-top: var(--s-7); }
+  .pd-code { padding: var(--s-4); font-size: 14px; }
+  .pd-toc { margin-top: var(--s-5); }
+  .pd-toc ol { grid-template-rows: repeat(2, auto); }
+  .pd-toc li:nth-child(n + 5) { display: none; }
+  .pd-toc a { display: flex; align-items: center; min-height: 44px; padding-block: 0; font-size: var(--t-small); }
+  .pd-toc a[aria-current="true"]::before { top: 12px; bottom: 12px; left: -10px; }
+}
+main:has(> .hero--plain-document) > :not(.hero) h2 { font-size: min(var(--t-h2), calc(var(--hd-h1-doc) * .86)); }

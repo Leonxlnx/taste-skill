@@ -547,6 +547,71 @@
    "aligns": [
     "centre"
    ]
+  },
+  {
+   "id": "plain-document",
+   "name": "The page opens as a plain document",
+   "from": "Developer tools, open-source projects, writers and small studios whose first screen is a plain text document under a coloured name band: a one-line title, one sentence with inline links, two small buttons and the first part of the document, with the page's contents beside it",
+   "demo": "hero-plain-document.html",
+   "job": "Speak to readers who already know the product: no picture and no claim, the title says what it is, one sentence with inline links says what it does, two buttons, then the document starts at once (an install block, the first lines of an article). The contents list beside it shows how much there is to read.",
+   "types": {
+    "software": 3,
+    "service": 1
+   },
+   "needs": [],
+   "avoid": [
+    "photo"
+   ],
+   "carry": [
+    "words",
+    "steps"
+   ],
+   "h1": {
+    "token": "--hd-h1-doc",
+    "size": [
+     32,
+     26
+    ],
+    "leading": 1.2,
+    "lines": [
+     2,
+     2
+    ],
+    "maxChars": 56
+   },
+   "grid": {
+    "band": "the header on the accent ground (.ground-brand) is the name band, 72px",
+    "document": "columns 1-6 (628px; 1-7 at 1024-1279), from 12% of the screen's height under the band (64-128px): the h1 at 32px, one sentence at 20px with inline links in the accent, two buttons, then a bold line and the first part of the document (a code block of three to six lines, or the first paragraph of an article) 64px down",
+    "contents": "columns 8-12, one track apart, level with the h1: a small name and the page's parts as a list of links, the part in view marked by a 2px accent rule to its left",
+    "below": "a tablet sets the contents in two columns under the document (left out on a short tablet); a phone keeps its first four in two columns of 44px rows"
+   },
+   "at1440": {
+    "hero": "900px tall. Content edges at x 80 and 1360.",
+    "h1": "32px on 2 lines. Box 628 × 77px at x 80, y 180.",
+    "lead": "20px. Box 628 wide, 2 lines."
+   },
+   "at390": {
+    "hero": "844px tall. Content edges at x 24 and 366.",
+    "h1": "26px on 2 lines. Box 342 × 62px at x 24, y 88.",
+    "lead": "16px. Box 342 wide, 3 lines."
+   },
+   "moment": "none: a document does not move; links and buttons have their states only",
+   "moments": [],
+   "grounds": [],
+   "effects": [],
+   "mistakes": [
+    "a wall of text: the hero keeps to about 32 words; the studied 40-90 word paragraph and its lettered list belong to the next section",
+    "a mono face for everything: the code block is the only mono",
+    "used for a business that needs pictures (a place, a product): this is for readers who know the product",
+    "an h2 in the hero: the first part's title is a bold line, the next section opens with the h2",
+    "the contents list on its own line off the grid: it starts on column 8, its marker hangs left of the words"
+   ],
+   "scales": [
+    "quiet"
+   ],
+   "aligns": [
+    "left"
+   ]
   }
  ]
 }
