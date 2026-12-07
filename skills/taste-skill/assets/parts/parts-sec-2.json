@@ -170,6 +170,31 @@
     "hover:press"
    ],
    "summary": "A place closes on its three reasons to come: the heading, the terms and the one button on four columns, level with three photograph links on the other eight (the rooms, the table, the sauna), each with its name and one fact. The photographs share one warm light. On a phone the links become rows with a small square photograph."
+  },
+  {
+   "id": "close-the-hero-action-again",
+   "part": "close",
+   "file": "assets/parts/close-the-hero-action-again.html",
+   "kinds": [
+    "product",
+    "place",
+    "software"
+   ],
+   "needs": {
+    "hero": "a hero whose action is one field (a search, a stay finder, a prompt box): the close repeats that field with its label and button words",
+    "headline": true,
+    "line": "one line",
+    "links": "4 searches people often make",
+    "terms": "one line"
+   },
+   "motion": [
+    "reveal:lines",
+    "reveal:up",
+    "reveal:stagger",
+    "hover:press",
+    "hover:line"
+   ],
+   "summary": "For a page whose hero is one field: the close hands the visitor the same field again instead of a button. In one centred reading column the heading, one line, the field in full (visible label, search glyph, a 64px input with the button joined inside its end, the reason under it when sent empty), a row of four links to common searches and the terms. On a phone the button drops under the input."
   }
  ]
 }
