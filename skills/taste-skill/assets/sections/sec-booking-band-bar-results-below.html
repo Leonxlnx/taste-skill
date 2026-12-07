@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-booking-band-bar-results-below</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-booking-band-bar-results-below: the search and its answer in one section, made to stand right under a hero. A short dark
+   band across the whole width holds a one-line heading with the terms at its right and one joined bar on the 12
+   columns: arrival, nights and guests as cells of one light bar, each with its label inside, the button as the last
+   cell. The first results start directly under the band on the page's ground: one row per room with a small
+   photograph, what it is, who it sleeps and the price a night, on a quiet fill. Errors and the sent line stand under
+   the bar. At 390 the bar is a stack of three cells and a full-width button, the rows are cards with the photograph
+   beside the name. This section is the page's booking bar: never beside another one. */
+main > section[data-pattern="sec-booking-band-bar-results-below"] { padding-block: 0; }
+[data-pattern="sec-booking-band-bar-results-below"] {
+  & .band { background: var(--p-inv-bg); color: var(--p-inv-ink); padding-block: 72px 80px; }
+  & .top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-4) var(--gutter); align-items: end; margin-bottom: var(--s-7, 40px); }
+  & h2 { grid-column: 1 / span 7; color: inherit; margin: 0; }
+  & .top .terms { grid-column: 9 / -1; margin: 0; color: var(--p-inv-muted); }
+  & .form { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-3); max-width: none; width: 100%; padding: 0; border: 0; background: none; --error: #ffb4a8; }
+  & .bar { display: grid; grid-template-columns: 1.3fr 1fr 1fr auto; background: var(--p-bg); color: var(--p-ink); border-radius: var(--r-md); padding: 8px; }
+  & .field { position: relative; gap: 0; padding: 8px 20px 4px; }
+  & .field + .field::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 1px; background: color-mix(in oklab, var(--p-ink) 16%, transparent); }
+  & .field label { color: var(--p-muted); }
+  & .field :is(input, select) { height: 44px; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--p-ink); font-size: var(--t-lead); font-weight: 500; }
+  & .field :is(input, select)[aria-invalid="true"] { border: 0; box-shadow: 0 2px 0 #b3261e; }
+  & .field :is(input, select):focus-visible { outline: 2px solid var(--p-ink); outline-offset: 4px; }
+  & .bar .btn { align-self: stretch; height: auto; min-height: 60px; padding-inline: 40px; background: var(--p-ink); color: var(--p-bg); }
+  & .under { display: grid; gap: var(--s-2); }
+  & .under:not(:has(> :not([hidden], :empty))) { display: none; }
+  & .form__status { color: var(--p-inv-ink); font-size: var(--t-body); }
+  & .results { padding-block: 56px var(--padb, 128px); }
+  & .results h3 { font: 500 var(--t-lead)/1.3 var(--font-text); letter-spacing: 0; margin-bottom: var(--s-5); }
+  & .rooms { display: grid; gap: var(--s-2); }
+  & .rooms li { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; padding: 12px 24px 12px 12px; border-radius: var(--r-md); background: color-mix(in oklab, var(--ink) 5%, var(--bg)); }
+  & .ph { grid-column: 1 / span 2; aspect-ratio: 3 / 2; border-radius: var(--r-sm); object-fit: cover; width: 100%; height: auto; }
+  & .nm { grid-column: 3 / span 3; font: var(--display-weight) 26px/1.15 var(--font-display); letter-spacing: var(--display-tracking); }
+  & .dc { grid-column: 6 / span 3; color: var(--muted); }
+  & .pr { grid-column: 9 / span 2; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  & .pr b { font-size: var(--t-lead); font-weight: 500; }
+  & .rooms .btn { grid-column: 11 / -1; justify-self: end; min-height: 44px; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-booking-band-bar-results-below"] {
+    & h2, & .top .terms { grid-column: 1 / -1; }
+    & .bar .btn { padding-inline: 20px; }
+    & .ph { grid-column: 1 / span 3; grid-row: 1 / span 2; }
+    & .nm { grid-column: 4 / span 5; align-self: end; } & .pr { grid-column: 9 / -1; align-self: end; }
+    & .dc { grid-column: 4 / span 5; grid-row: 2; align-self: start; margin-top: var(--s-2); } & .rooms .btn { grid-column: 9 / -1; grid-row: 2; align-self: start; margin-top: var(--s-2); }
+  }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-booking-band-bar-results-below"] {
+    & .band { padding-block: 56px 64px; }
+    & .top { margin-bottom: var(--s-6); }
+    & .bar { grid-template-columns: 1fr 1fr; }
+    & .bar .field:first-child { grid-column: 1 / -1; }
+    & .field + .field::before { left: 12px; right: 12px; top: 0; bottom: auto; width: auto; height: 1px; }
+    & .bar .field:nth-child(3)::after { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 1px; background: color-mix(in oklab, var(--p-ink) 16%, transparent); }
+    & .bar .btn { grid-column: 1 / -1; min-height: 52px; margin-top: 8px; }
+    & .rooms { gap: var(--s-3); }
+    & .rooms li { grid-template-columns: 104px minmax(0, 1fr); column-gap: var(--s-4); padding: 12px; align-items: start; }
+    & .ph { grid-column: 1; grid-row: 1 / span 2; aspect-ratio: 1; }
+    & .nm { font-size: 22px; grid-column: 2; grid-row: 1; align-self: end; }
+    & .pr { grid-column: 2; grid-row: 2; text-align: left; align-self: start; margin-top: var(--s-2); }
+    & .dc { grid-column: 1 / -1; grid-row: 3; margin-top: var(--s-4); }
+    & .rooms .btn { grid-column: 1 / -1; grid-row: 4; justify-self: stretch; margin-top: var(--s-4); }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-booking-band-bar-results-below" class="brand-place ground-base">
+  <div class="band">
+    <div class="wrap">
+      <div class="top">
+        <h2 data-reveal="lines">Find your nights at Fjellhus</h2>
+        <p class="terms" data-reveal="up">Breakfast and the sauna are in every price. Free to cancel until three days before.</p>
+      </div>
+      <form class="form" action="mailto:rooms@fjellhus.example" method="post" enctype="text/plain" data-endpoint="" data-sent="Your request is in. We hold the room and confirm by email within the hour." novalidate data-reveal="up">
+        <div class="bar">
+          <div class="field"><label for="bbr-date">Arrive</label>
+            <input id="bbr-date" name="arrive" type="date" min="2026-12-08" value="2026-12-11" required aria-describedby="bbr-date-err"></div>
+          <div class="field"><label for="bbr-nights">Nights</label>
+            <select id="bbr-nights" name="nights"><option>1 night</option><option selected>2 nights</option><option>3 nights</option><option>4 nights</option><option>A week</option></select></div>
+          <div class="field"><label for="bbr-guests">Guests</label>
+            <select id="bbr-guests" name="guests"><option>1 guest</option><option selected>2 guests</option><option>3 guests</option><option>4 guests</option></select></div>
+          <button class="btn btn--primary" type="submit">See rooms</button>
+        </div>
+        <div class="under">
+          <p class="field__error" id="bbr-date-err" hidden>Choose the day you arrive.</p>
+          <p class="form__status" role="status" data-form-status></p>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div class="results">
+    <div class="wrap">
+      <h3 data-reveal="up">Free from Friday 11 December, two nights</h3>
+      <ul class="rooms" data-reveal="stagger">
+        <li><img class="ph" src="../photos/img/m61806201-1200.webp" alt="Bed with a wooden headboard and tulips on the bedside table" loading="lazy"><span class="nm">Fjord room</span><span class="dc">Two guests. A bath by the window, facing the water.</span><span class="pr"><b>2,450</b> a night</span><a class="btn btn--secondary btn--sm" href="#fjord-room">Choose<span class="sr-only"> the Fjord room</span></a></li>
+        <li><img class="ph" src="../photos/img/m61879398-1200.webp" alt="White pillows against a dark blue wall and a brass lamp" loading="lazy"><span class="nm">Orchard room</span><span class="dc">Two guests. Ground floor, a door to the apple trees.</span><span class="pr"><b>1,950</b> a night</span><a class="btn btn--secondary btn--sm" href="#orchard-room">Choose<span class="sr-only"> the Orchard room</span></a></li>
+        <li><img class="ph" src="../photos/img/m61716739-1200.webp" alt="Timber-lined room with armchairs facing tall windows on the woods" loading="lazy"><span class="nm">The loft</span><span class="dc">Up to four. Two rooms under the roof, a stove.</span><span class="pr"><b>3,400</b> a night</span><a class="btn btn--secondary btn--sm" href="#loft">Choose<span class="sr-only"> the loft</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+<script type="module">import { forms } from '../motion/parts/form-states/forms.js'; forms();</script>
+</body>
+</html>

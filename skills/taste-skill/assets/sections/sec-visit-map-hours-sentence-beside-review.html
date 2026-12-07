@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-visit-map-hours-sentence-beside-review</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-visit-map-hours-sentence-beside-review: the hours as a sentence. Columns 1 to 7: the heading is the opening hours said in one sentence at the
+   display size, two lines at most; under it one extra line (the hour that is worth coming for,
+   with one icon in the accent), then the street and the directions button on one line. Columns 9 to 12: one guest's words as a
+   tall dark card, the quote in the display face at the top, who said it at the foot. No week table, no map. At
+   390 the sentence, the extra row, the street and the button stand first; the card follows at its own height. */
+[data-pattern="sec-visit-map-hours-sentence-beside-review"] {
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-8) var(--gutter); align-items: stretch; }
+  & .say { grid-column: 1 / span 8; display: grid; gap: var(--s-7); align-content: space-between; justify-items: start; }
+  & h2 { margin: 0; font-size: clamp(36px, 6.2vw, 100px); line-height: 0.98; }
+  & .extra { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); font-size: var(--t-lead); }
+  & .extra svg { width: 24px; height: 24px; color: var(--accent); }
+  & .extra b { font-weight: 500; }
+  & .extra span { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  & .foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-5) var(--s-8); }
+  & address { font-style: normal; display: grid; gap: var(--s-1); }
+  & address b { font-size: var(--t-lead); font-weight: 500; }
+  & address span { color: var(--muted); }
+  & .said { grid-column: 9 / -1; margin: 0; display: grid; align-content: space-between; gap: 56px; padding: 32px; border-radius: var(--r-lg); background: var(--ink); color: var(--bg); }
+  & blockquote { margin: 0; font: var(--display-weight) clamp(26px, 2.5vw, 38px)/1.14 var(--font-display); letter-spacing: var(--display-tracking); text-wrap: balance; }
+  & figcaption { display: grid; gap: 2px; }
+  & figcaption b { font-weight: 500; }
+  & figcaption span { color: color-mix(in oklab, var(--bg) 68%, var(--ink)); }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-visit-map-hours-sentence-beside-review"] {
+    & .cols { row-gap: 56px; }
+    & .say, & .said { grid-column: 1 / -1; }
+    & .said { gap: 40px; }
+  }
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-visit-map-hours-sentence-beside-review"] {
+    & .cols { row-gap: 48px; }
+    & .say, & .said { grid-column: 1 / -1; }
+    & .say { gap: var(--s-6); }
+    & h2 { font-size: 40px; }
+    & .extra { font-size: var(--t-body); }
+    & .extra span { flex-basis: 100%; padding-left: 40px; }
+    & .foot .btn { width: 100%; }
+    & .said { padding: 24px; }
+    & .foot { display: grid; justify-self: stretch; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-visit-map-hours-sentence-beside-review" class="brand-place ground-base">
+  <div class="wrap"><div class="cols">
+    <div class="say">
+      <h2 data-reveal="lines">Open noon till late, Tuesday to Sunday</h2>
+      <p class="extra" data-reveal="up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><b>Oysters at half price at the counter</b><span>16:00 to 18:00</span></p>
+      <div class="foot" data-reveal="up">
+        <address><b>Fisketorget, the east quay</b><span>Under the blue awning, beside the ferry steps</span></address>
+        <a class="btn btn--primary" href="#directions">Get directions</a>
+      </div>
+    </div>
+    <figure class="said" data-reveal="up">
+      <blockquote>“We came in for one glass at four and left when they stacked the chairs.”</blockquote>
+      <figcaption><b>Ingrid, at the counter</b><span>most Fridays since 2019</span></figcaption>
+    </figure>
+  </div></div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

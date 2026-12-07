@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-menu-offer-one-row-two-prices</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-menu-offer-one-row-two-prices: a price list of two prices needs no table. One row between two rules, the only lines in
+   the section: the heading and the button at the left on columns 1 to 5, the two prices at display size on columns 7 to 9
+   and 10 to 12, each with its unit and one line under it. The rules draw in from the left as the row arrives. At 390
+   the heading stands above and the prices keep one row. */
+[data-pattern="sec-menu-offer-one-row-two-prices"] {
+  & .row { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-7, 40px) var(--gutter); align-items: stretch; padding-block: 72px; }
+  & .row::before, & .row::after { content: ""; position: absolute; left: 0; right: 0; height: 1px; background: var(--line-strong); transform-origin: left; transition: scale 900ms var(--m-out-ease, ease-out); }
+  & .row::before { top: 0; } & .row::after { bottom: 0; transition-delay: 150ms; }
+  & .what { grid-column: 1 / span 5; display: grid; gap: var(--s-5); justify-items: start; align-content: start; }
+  & .what p { color: var(--muted); font-size: var(--t-lead); max-width: 30ch; }
+  & .amount { grid-column: span 3; margin: 0; display: grid; gap: var(--s-2); align-content: start; }
+  & .amount:first-of-type { grid-column: 7 / span 3; }
+  & .amount b { font: var(--display-weight) clamp(56px, 4.4vw + 32px, 104px)/.95 var(--font-display); letter-spacing: var(--display-tracking); font-variant-numeric: tabular-nums; }
+  & .amount .unit { font-weight: 500; margin-top: var(--s-2); }
+  & .amount .inc { color: var(--muted); max-width: 24ch; }
+}
+html.m-live [data-pattern="sec-menu-offer-one-row-two-prices"] .row.m-rv:not(.is-in)::before,
+html.m-live [data-pattern="sec-menu-offer-one-row-two-prices"] .row.m-rv:not(.is-in)::after { scale: 0 1; }
+@media (max-width: 1023px) {
+  [data-pattern="sec-menu-offer-one-row-two-prices"] {
+    & .what { grid-column: 1 / -1; }
+    & .amount:nth-of-type(n) { grid-column: span 6; }
+  }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-menu-offer-one-row-two-prices"] {
+    & .row { padding-block: 40px; }
+    & .amount b { font-size: 52px; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-menu-offer-one-row-two-prices" class="brand-studio ground-base">
+  <div class="wrap">
+    <div class="row" data-reveal="up">
+      <div class="what">
+        <h2 data-reveal="lines">Two prices, nothing else</h2>
+        <p>Reformer classes of 55 minutes, six people at most. Mats, socks and tea are here.</p>
+        <a class="btn btn--primary" href="#classes">Book a class</a>
+      </div>
+      <p class="amount"><b>€28</b><span class="unit">Single class</span><span class="inc">Book up to an hour before it starts.</span></p>
+      <p class="amount"><b>€19</b><span class="unit">Per class, card of ten</span><span class="inc">Valid for six months, shared if you like.</span></p>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

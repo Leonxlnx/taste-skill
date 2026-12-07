@@ -1,0 +1,511 @@
+[
+  {
+    "id": "sec-menu-offer-category-blocks-condensed-list",
+    "file": "assets/sections/sec-menu-offer-category-blocks-condensed-list.html",
+    "kinds": [
+      "place",
+      "product"
+    ],
+    "form": "menu-offer",
+    "needs": {
+      "list": "a menu of 12 to 30 items in 3 to 5 groups, each with one line of what is in it and a price",
+      "headline": true
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:up",
+      "state:swap",
+      "hover:colour"
+    ],
+    "summary": "A long menu read one group at a time: the group words stacked as blocks at the left, the chosen one a solid block in the ink, and beside them that group's dishes as large condensed greyed names with one small line and the price at the far edge; no rules, no pictures."
+  },
+  {
+    "id": "sec-menu-offer-folding-cards-over-photo",
+    "file": "assets/sections/sec-menu-offer-folding-cards-over-photo.html",
+    "kinds": [
+      "place"
+    ],
+    "form": "menu-offer",
+    "needs": {
+      "photos": 1,
+      "list": "2 to 4 menus of 3 or 4 courses each, with when each is served and its price",
+      "headline": true,
+      "demoPhotos": [
+        "assets/photos/img/m61755721-2400.webp"
+      ]
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:stagger",
+      "reveal:up",
+      "state:open"
+    ],
+    "summary": "The menus of one kitchen as folded paper cards lying on a full-bleed photograph of the room: each closed card is one line with the menu's name and its hours, the open one shows the courses centred inside a double thin frame like a printed card, the price last; one card open at a time."
+  },
+  {
+    "id": "sec-menu-offer-heading-left-table-right-photo-between",
+    "file": "assets/sections/sec-menu-offer-heading-left-table-right-photo-between.html",
+    "kinds": [
+      "service",
+      "place"
+    ],
+    "form": "menu-offer",
+    "needs": {
+      "photos": 1,
+      "list": "2 or 3 groups of 4 services each, with one small line and a price",
+      "headline": true,
+      "demoPhotos": [
+        "assets/photos/img/m116671235-1200.webp"
+      ]
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:up",
+      "reveal:clip",
+      "state:swap",
+      "hover:colour"
+    ],
+    "summary": "A price table that leaves the left to the heading: a two-line heading in the large display size at the top left, one upright photograph at the lower middle, and at the right a short paragraph, three words that choose the group and that group's four rows of service and price; the button stands alone at the lower left."
+  },
+  {
+    "id": "sec-menu-offer-notched-ticket-cards",
+    "file": "assets/sections/sec-menu-offer-notched-ticket-cards.html",
+    "kinds": [
+      "place",
+      "service"
+    ],
+    "form": "menu-offer",
+    "needs": {
+      "list": "3 or 4 standing offers, each with a day, a two-word name, one line, a price and the hours",
+      "headline": true
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:up",
+      "reveal:stagger"
+    ],
+    "summary": "The week's standing offers as four dark tickets with a half-round notch cut into both sides where the stub tears off: the weekday and one small icon, the offer set large, one line of small print, then under the dashed tear line the price and the hours; on a phone each ticket lies on its side."
+  },
+  {
+    "id": "sec-menu-offer-numbered-rows-fixed-fees",
+    "file": "assets/sections/sec-menu-offer-numbered-rows-fixed-fees.html",
+    "kinds": [
+      "service",
+      "studio"
+    ],
+    "form": "menu-offer",
+    "needs": {
+      "list": "4 to 6 services, each with a name, two lines on what you get and a fixed fee",
+      "headline": true
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:up",
+      "reveal:stagger",
+      "hover:fill"
+    ],
+    "summary": "Services with fixed fees read across: the heading with the action at its right, then one tall row per service with a small number, the name at display size, two lines on what you get in the right half and the fee at the right edge; no rules, the row under the pointer takes a quiet fill."
+  },
+  {
+    "id": "sec-menu-offer-one-row-two-prices",
+    "file": "assets/sections/sec-menu-offer-one-row-two-prices.html",
+    "kinds": [
+      "service",
+      "place"
+    ],
+    "form": "menu-offer",
+    "needs": {
+      "list": "exactly 2 prices, each with its unit and one line",
+      "headline": true
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:up",
+      "own:rules-draw"
+    ],
+    "summary": "A price list of two prices as one row between two rules, the only lines in the section: the heading, two lines and the button at the left, the two prices at display size in the right half, each with its unit and one line under it; the rules draw in from the left as the row arrives."
+  },
+  {
+    "id": "sec-menu-offer-tall-photo-short-price-list",
+    "file": "assets/sections/sec-menu-offer-tall-photo-short-price-list.html",
+    "kinds": [
+      "place",
+      "product"
+    ],
+    "form": "menu-offer",
+    "needs": {
+      "photos": 1,
+      "list": "4 to 6 items, each a name, a few words and a price",
+      "headline": true,
+      "demoPhotos": [
+        "assets/photos/img/m61874604-1200.webp"
+      ]
+    },
+    "motion": [
+      "reveal:clip",
+      "reveal:lines",
+      "reveal:up",
+      "reveal:stagger"
+    ],
+    "summary": "The short menu of a counter: one tall photograph on the left five columns, and centred on its height at the right the heading, two lines on where it comes from, then four to six rows of a name in the display face with a few small words beside it and the price at the right edge in the accent, parted by air only, and a link to the whole menu."
+  },
+  {
+    "id": "sec-menu-offer-rows-open-as-they-pass",
+    "file": "assets/sections/sec-menu-offer-rows-open-as-they-pass.html",
+    "kinds": [
+      "studio",
+      "service"
+    ],
+    "form": "menu-offer",
+    "needs": {
+      "list": "4 to 6 services, each a name, a starting fee, two lines, three things it includes and a link",
+      "headline": true
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:up",
+      "scroll:rows-open-in-turn"
+    ],
+    "summary": "Services as a stack of quiet grey bars, each a name and its starting fee; the one that holds the middle of the screen opens into a dark card with two lines, three things it includes and a link, and closes again as the next one opens, so the stack keeps one height; without the script every row is open."
+  },
+  {
+    "id": "sec-booking-band-bar-results-below",
+    "file": "assets/sections/sec-booking-band-bar-results-below.html",
+    "kinds": [
+      "place"
+    ],
+    "form": "booking",
+    "needs": {
+      "photos": 3,
+      "form": "date, nights, guests",
+      "list": "3 or 4 rooms or tables, each a small photograph, a name, one line and a price",
+      "headline": true,
+      "bookingBar": "this section is the page's booking bar (the band after the hero); never on a page whose hero, nav or riding bar already holds one",
+      "demoPhotos": [
+        "assets/photos/img/m61806201-1200.webp",
+        "assets/photos/img/m61879398-1200.webp",
+        "assets/photos/img/m61716739-1200.webp"
+      ]
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:up",
+      "reveal:stagger",
+      "hover:press"
+    ],
+    "summary": "The search and its answer in one section, made to stand right under a hero: a short dark band with a one-line heading, the terms beside it and one joined light bar across the 12 columns (arrival, nights, guests, the button as its last cell), and directly under the band the first free rooms as rows on a quiet fill, each with a small photograph, its name, one line, the price a night and a small button."
+  },
+  {
+    "id": "sec-booking-pass-radio-lists",
+    "file": "assets/sections/sec-booking-pass-radio-lists.html",
+    "kinds": [
+      "place",
+      "service",
+      "product"
+    ],
+    "form": "booking",
+    "needs": {
+      "form": "pass (radio), email; two forms",
+      "list": "two groups of 3 passes, each a name, one small line and a price",
+      "headline": true
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:up",
+      "reveal:stagger",
+      "state:choose",
+      "hover:press"
+    ],
+    "summary": "Tickets bought from two lists: the heading with a link at its right, then two panels on a quiet fill side by side, each its own form with a title, three passes as radio rows (name and one small line left, price right in tabular figures, the chosen row on the page's ground with a strong edge), the email the ticket goes to, one full-width button and the tax note."
+  },
+  {
+    "id": "sec-booking-enquiry-choice-cards-oval-photo",
+    "file": "assets/sections/sec-booking-enquiry-choice-cards-oval-photo.html",
+    "kinds": [
+      "place",
+      "service",
+      "studio"
+    ],
+    "form": "booking",
+    "needs": {
+      "photos": 1,
+      "form": "kind (4 radio cards), date, guests, place, email",
+      "headline": true,
+      "demoPhotos": [
+        "assets/photos/img/m61778311-1200.webp"
+      ]
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:up",
+      "reveal:scale",
+      "state:choose",
+      "hover:press"
+    ],
+    "summary": "An enquiry that starts with a choice, not a name field: on the left seven columns the heading, two lines and the form, whose first question is a two by two of radio cards (a name and one line each, the chosen one in the ink), then date, guests, place and email in two columns and the button; at the right one photograph in an upright oval, no caption."
+  },
+  {
+    "id": "sec-booking-branch-phones-on-dark",
+    "file": "assets/sections/sec-booking-branch-phones-on-dark.html",
+    "kinds": [
+      "place",
+      "service"
+    ],
+    "form": "booking",
+    "needs": {
+      "photos": 0,
+      "branches": "2 to 4, each a name, a telephone number and one line",
+      "headline": true
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:up",
+      "reveal:stagger",
+      "hover:line"
+    ],
+    "summary": "A booking taken by telephone: on the dark ground the heading at the left and two quiet lines at the right, then three branches side by side, each its name, the telephone number at display size as one tap-to-call link and the street and hours under it. No form and no bar. At 390 each branch is a full-width row on a quiet fill."
+  },
+  {
+    "id": "sec-booking-gift-card-as-object",
+    "file": "assets/sections/sec-booking-gift-card-as-object.html",
+    "kinds": [
+      "place",
+      "service",
+      "product"
+    ],
+    "form": "booking",
+    "needs": {
+      "photos": 0,
+      "form": "amount (3 radio pills), email",
+      "gift": "what the card is good for, in three steps",
+      "headline": true
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:up",
+      "reveal:scale",
+      "state:choose",
+      "hover:lift",
+      "hover:press"
+    ],
+    "summary": "A gift bought in the section, the gift shown as the thing itself: at the left the heading, one line and a real form of three amounts as radio pills, the email the card goes to and the button; at the right the gift card as a printed paper slip built in HTML, with the house name, what it is good for in display type (it follows the chosen amount without script), two lines to write names on and its number. At 390 it stands between the heading and the form."
+  },
+  {
+    "id": "sec-booking-room-rows-tick-and-ask",
+    "file": "assets/sections/sec-booking-room-rows-tick-and-ask.html",
+    "kinds": [
+      "place",
+      "service"
+    ],
+    "form": "booking",
+    "needs": {
+      "photos": 4,
+      "form": "rooms (checkboxes), email",
+      "items": "3 to 6 rooms or venues, each a photograph, a name, two facts and two lines",
+      "headline": true,
+      "demoPhotos": [
+        "assets/photos/img/m61755721-1200.webp",
+        "assets/photos/img/m61911937-1200.webp",
+        "assets/photos/img/m61850868-1200.webp",
+        "assets/photos/img/m95139212-1200.webp"
+      ]
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:stagger",
+      "reveal:up",
+      "state:choose",
+      "hover:press"
+    ],
+    "summary": "An enquiry for several rooms at once: the heading, then one row per room on the 12 columns, each row one label with a tick box, a 3:2 photograph, the name at display size with how many it seats and its price, and two lines; every row lies on a quiet fill, a ticked one on a stronger one. The foot row of the same form counts the ticked rooms without script and holds the email field and the button. At 390 a row is a small square photograph beside the name with the tick box at the right."
+  },
+  {
+    "id": "sec-visit-map-hours-arc-dot-at-now",
+    "file": "assets/sections/sec-visit-map-hours-arc-dot-at-now.html",
+    "kinds": [
+      "place",
+      "service"
+    ],
+    "form": "visit-map",
+    "needs": {
+      "photos": 0,
+      "hours": "the week, with the venue's time zone",
+      "address": "street and district",
+      "headline": true,
+      "action": 1
+    },
+    "motion": [
+      "reveal:up",
+      "state:open-now",
+      "own:dot-travels-the-arc"
+    ],
+    "summary": "The opening hours as a day: one thin arc across the 12 columns from the opening time at its left foot to the closing time at its right, a solid accent dot on it where the day is now by the venue's clock; inside the arc the heading, today's hours in large light type and the live open-now line; under it the street, the week in two rows and the directions button. The dot travels to its place once; outside the hours it rests hollow at a foot."
+  },
+  {
+    "id": "sec-visit-map-drawn-streets-beside-facts",
+    "file": "assets/sections/sec-visit-map-drawn-streets-beside-facts.html",
+    "kinds": [
+      "place",
+      "product",
+      "service"
+    ],
+    "form": "visit-map",
+    "needs": {
+      "photos": 0,
+      "map": "a street map drawn in the section as one-colour SVG lines, never a tile",
+      "places": "1 to 4, each a street, a district and the hours",
+      "headline": true,
+      "action": 1
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:up",
+      "own:streets-draw-in",
+      "state:choose",
+      "hover:press"
+    ],
+    "summary": "A street map drawn in the section beside the facts: on the dark ground thin one-colour lines of streets, a park outline and the river fill the left seven columns, one accent pin with the place's name on it; at the right the heading, the places as radio tags and, for the chosen one, the street, the hours and the directions button. Choosing a tag moves the pin and swaps the facts without script; the streets draw in once."
+  },
+  {
+    "id": "sec-visit-map-minutes-figure-beside-ways",
+    "file": "assets/sections/sec-visit-map-minutes-figure-beside-ways.html",
+    "kinds": [
+      "place",
+      "service",
+      "studio"
+    ],
+    "form": "visit-map",
+    "needs": {
+      "photos": 0,
+      "distances": "2 to 4: the nearest one is the heading, the others are rows of a way, from where and the minutes",
+      "address": "one street and one line on how to find the door",
+      "headline": "the nearest distance, its minutes as the figure",
+      "action": "1 or 2"
+    },
+    "motion": [
+      "reveal:up",
+      "hover:press"
+    ],
+    "summary": "How far the place is, as one number: the heading is the nearest distance, its minutes as one very large light figure on the left seven columns with the words saying how and from where under it; at the right the street, the other ways as three quiet rows (one icon, the way, the minutes at the edge) and two actions. No map and no picture; at 390 the figure stands first."
+  },
+  {
+    "id": "sec-visit-map-giant-sign-off-over-facts-row",
+    "file": "assets/sections/sec-visit-map-giant-sign-off-over-facts-row.html",
+    "kinds": [
+      "place",
+      "service",
+      "studio"
+    ],
+    "form": "visit-map",
+    "needs": {
+      "photos": 1,
+      "invitation": "two or three short words, 12 letters or so, that fit one line",
+      "facts": "3: the street, the hours, how to book",
+      "headline": true,
+      "action": 1
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:scale",
+      "reveal:stagger",
+      "hover:arrow-turns"
+    ],
+    "summary": "The visit as a sign-off: one short invitation set almost as wide as the 12 columns in one line, a round arrow button at its end that leads to the directions; under it one row of the street, the week's hours, how to get a table, and one small photograph of the room at the right edge. At 390 the line keeps the screen's width, the button becomes a full-width bar with its words and the photograph closes the section."
+  },
+  {
+    "id": "sec-visit-map-hours-sentence-beside-review",
+    "file": "assets/sections/sec-visit-map-hours-sentence-beside-review.html",
+    "kinds": [
+      "place",
+      "service"
+    ],
+    "form": "visit-map",
+    "needs": {
+      "photos": 0,
+      "hours": "said in one sentence of at most 8 words",
+      "extra": "one row: the hour worth coming for",
+      "quote": "one guest's sentence and who said it",
+      "address": "one street and one line",
+      "headline": "the hours sentence",
+      "action": 1
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:up",
+      "hover:press"
+    ],
+    "summary": "The hours as a sentence: the heading is the opening hours said in one sentence at the display size on columns 1 to 8, under it one extra line (the hour worth coming for), then the street and the directions button; on columns 9 to 12 one guest's words as a tall dark card, the quote at the top and who said it at the foot. No week table, no map, no picture."
+  },
+  {
+    "id": "sec-visit-map-facts-over-wide-drawn-map",
+    "file": "assets/sections/sec-visit-map-facts-over-wide-drawn-map.html",
+    "kinds": [
+      "place",
+      "product",
+      "service"
+    ],
+    "form": "visit-map",
+    "needs": {
+      "photos": 0,
+      "map": "a neighbourhood map drawn in the section in tints of the ink (roads as light bands), never a tile",
+      "marks": "the place and 1 to 3 others (car parks, a stop), each a name and the minutes on foot",
+      "hours": "3 rows",
+      "headline": true,
+      "action": "1 or 2"
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:up",
+      "reveal:clip",
+      "hover:press"
+    ],
+    "summary": "The facts, then the whole neighbourhood: the heading and two actions at the left, the street and a three-row hours table at the right; under both one map across the 12 columns, drawn in tints of the ink on the page's own ground with roads as light bands, the river and the park a shade darker, carrying its own marks: the place as an accent dot with its name and the car parks as round P badges with the minutes on foot. At 390 the map stands upright, cut to its middle."
+  },
+  {
+    "id": "sec-visit-map-three-tall-rooms-facts-on-hover",
+    "file": "assets/sections/sec-visit-map-three-tall-rooms-facts-on-hover.html",
+    "kinds": [
+      "place",
+      "service"
+    ],
+    "form": "visit-map",
+    "needs": {
+      "photos": 3,
+      "photoKind": "one interior per branch, calm enough to carry white type",
+      "places": "3, each a name, where it is and the hours",
+      "headline": true,
+      "action": "each room is the link to its directions"
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:up",
+      "hover:facts-rise-under-name",
+      "hover:photo-grows"
+    ],
+    "summary": "Three branches as three rooms: a heading row, then three equal tall photographs across the 12 columns with no gap, one rounded block, each one link with the branch name centred on it; the street and hours of a room stand under its name once the pointer or focus is on it. On touch, under reduced motion and below 1024 every room shows its facts; at 390 the rooms stack as three 4:3 photographs."
+  },
+  {
+    "id": "sec-visit-map-uneven-photo-tiles",
+    "file": "assets/sections/sec-visit-map-uneven-photo-tiles.html",
+    "kinds": [
+      "product",
+      "place",
+      "service"
+    ],
+    "form": "visit-map",
+    "needs": {
+      "photos": 4,
+      "photoKind": "one per place: two that hold an upright crop, one wide lead, one more",
+      "places": "4, each a name and one line of where and until when",
+      "headline": true,
+      "action": 1
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:stagger",
+      "hover:photo-grows",
+      "hover:press"
+    ],
+    "summary": "Four places as photographs of two sizes on an uneven grid: two small upright tiles and one large one in a first row of one height, then a single tile alone under the large one with two lines and the one action at its left; under every photograph the place's name and one small line of where and until when. Each tile is a link. At 390 the large tile leads, two small ones follow side by side, then the last with the note and the action beside it."
+  }
+]

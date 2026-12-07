@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-visit-map-giant-sign-off-over-facts-row</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-visit-map-giant-sign-off-over-facts-row: the visit as a sign-off. One short invitation is set almost as wide as the 12 columns, in one line, with a
+   round arrow button at its end that leads to the directions. Under it one row on the same columns: the street,
+   the week's hours, how to get a table, and one small photograph of the room at the right edge. The
+   words rise by lines; the arrow turns a little under the pointer. At 390 the invitation stays one line at the
+   screen's width, the button sits under it at the left with its words, the facts follow as one list and the
+   photograph closes the section at 3:2. */
+[data-pattern="sec-visit-map-giant-sign-off-over-facts-row"] {
+  & .line { display: flex; align-items: center; justify-content: space-between; gap: var(--gutter); margin-bottom: 72px; }
+  & h2 { margin: 0; font-size: clamp(48px, 15.2vw, 240px); line-height: 0.9; white-space: nowrap; }
+  & .go { flex: none; display: grid; place-items: center; width: clamp(64px, 7.4vw, 112px); aspect-ratio: 1; border-radius: 999px; background: var(--ink); color: var(--bg); text-decoration: none;
+    transition: background-color var(--m-state) var(--m-ease), color var(--m-state) var(--m-ease); }
+  & .go svg { width: 36%; height: 36%; transition: rotate var(--m-state) var(--m-ease); }
+  & .go:hover svg, & .go:focus-visible svg { rotate: -45deg; }
+  & .go:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+  & .go span { display: none; }
+  & .facts { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-6) var(--gutter); align-items: start; }
+  & .fact { grid-column: span 3; display: grid; gap: var(--s-2); align-content: start; }
+  & .fact b { font-weight: 500; }
+  & .fact :is(p, address, dl) { margin: 0; font-style: normal; color: var(--muted); }
+  & .fact dl { display: grid; grid-template-columns: auto 1fr; gap: 2px var(--s-5); font-variant-numeric: tabular-nums; }
+  & .fact dd { margin: 0; }
+  & .fact a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  & .room { grid-column: 10 / -1; margin: 0; aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--r-md); }
+  & .room img { width: 100%; height: 100%; object-fit: cover; }
+}
+@media (prefers-reduced-motion: reduce) { [data-pattern="sec-visit-map-giant-sign-off-over-facts-row"] .go svg { transition: none; } }
+@media (max-width: 1023px) {
+  [data-pattern="sec-visit-map-giant-sign-off-over-facts-row"] {
+    & .line { margin-bottom: 56px; }
+    & .fact { grid-column: span 4; }
+    & .room { grid-column: 1 / span 6; }
+  }
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-visit-map-giant-sign-off-over-facts-row"] {
+    & .line { display: grid; justify-content: stretch; gap: var(--s-6); margin-bottom: 48px; }
+    & h2 { font-size: 13.2vw; }
+    & .fact a { display: inline-flex; align-items: center; min-height: 44px; }
+    & .go { display: flex; align-items: center; justify-content: space-between; width: 100%; aspect-ratio: auto; min-height: 56px; padding: 0 24px; font-weight: 500; }
+    & .go span { display: block; }
+    & .go svg { width: 22px; height: 22px; }
+    & .fact, & .room { grid-column: 1 / -1; }
+    & .facts { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-visit-map-giant-sign-off-over-facts-row" class="brand-place ground-surface">
+  <div class="wrap">
+    <div class="line">
+      <h2 data-reveal="lines">Come by soon</h2>
+      <a class="go" href="#directions" aria-label="Get directions" data-reveal="scale"><span aria-hidden="true">Get directions</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7l7 7l-7 7"/></svg></a>
+    </div>
+    <div class="facts" data-reveal="stagger">
+      <div class="fact"><b>Where</b><address>Skippergata, on the harbour side<br>the yellow house with the long windows</address></div>
+      <div class="fact"><b>When</b><dl><dt>Tuesday to Saturday</dt><dd>17:00–23:00</dd><dt>Sunday</dt><dd>12:00–17:00</dd></dl></div>
+      <div class="fact"><b>Tables</b><p><a href="#book">Book a table</a><br>or walk in before seven</p></div>
+      <figure class="room"><img src="../photos/img/m61850868-1200.webp" alt="Restaurant tables laid with white napkins and small vases" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
