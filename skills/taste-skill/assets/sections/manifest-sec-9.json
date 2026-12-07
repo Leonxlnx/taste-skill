@@ -114,5 +114,32 @@
    "hover:zoom"
   ],
   "summary": "Three columns that touch in one rounded block: in each the headline stands at the foot of a strip of flat colour (accent, inverse, surface) with the reading time at its top, and the photograph sits straight under the strip with no gap; one link to the journal under; on a phone the three stack, strip over a 3:2 crop."
+ },
+ {
+  "id": "sec-journal-giant-heading-behind-the-cards",
+  "file": "assets/sections/sec-journal-giant-heading-behind-the-cards.html",
+  "kinds": [
+   "place",
+   "studio",
+   "product"
+  ],
+  "form": "journal",
+  "needs": {
+   "photos": "3, 4:3",
+   "heading": "one word of 5 to 8 letters",
+   "stories": "3 notes (date, title of at most 8 words) and 3 or 4 topic links",
+   "lead": "none",
+   "demoPhotos": [
+    "assets/photos/img/m197751618-1200.webp",
+    "assets/photos/img/m60548536-1200.webp",
+    "assets/photos/img/m61759627-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:up",
+   "reveal:stagger",
+   "hover:zoom"
+  ],
+  "summary": "The heading is one word about a quarter of the screen's width in size, and three paper cards (4:3 photograph, date, title) stand on its foot, covering the lower sixth of its letters; the topics follow as plain links under the cards; on a phone the word spans the columns and the cards stack on it."
  }
 ]

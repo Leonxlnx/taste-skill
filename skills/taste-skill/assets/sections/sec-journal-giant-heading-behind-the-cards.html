@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-action="ink" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-journal-giant-heading-behind-the-cards</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-journal-giant-heading-behind-the-cards: the heading is one word set as wide as the columns allow (about a
+   quarter of the screen's width in size), and the three article cards stand on its foot, covering the lower sixth of its letters: the word
+   reads as the ground the journal stands on. Each card is a paper card: a 4:3 photograph, the date, a title. The
+   topics follow as plain links at the left under the cards. On a phone the word is as wide as the screen's columns
+   and the first card covers its foot; the three cards stack. */
+[data-pattern="sec-journal-giant-heading-behind-the-cards"] {
+  overflow-x: clip;
+  & h2 { font-size: clamp(104px, 25.5vw, 400px); line-height: .82; letter-spacing: -.04em; margin: 0 0 -0.13em; max-width: none; white-space: nowrap; }
+  & .cards { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); list-style: none; margin: 0; padding: 0; }
+  & article { position: relative; height: 100%; display: flex; flex-direction: column; background: var(--surface); border-radius: var(--r-lg); overflow: clip; }
+  & .pic { margin: 0; aspect-ratio: 4 / 3; overflow: clip; border-radius: 0; }
+  & .pic img { width: 100%; height: 100%; object-fit: cover; }
+  & .body { display: grid; gap: var(--s-3); padding: var(--s-5) var(--s-5) var(--s-6); }
+  & time { font-size: var(--t-label); font-weight: 500; color: var(--muted); }
+  & h3 { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(22px, 1vw + 12px, 28px); line-height: 1.2; max-width: 18ch; text-wrap: balance; }
+  & h3 a { color: inherit; text-decoration: none; }
+  & h3 a::after { content: ""; position: absolute; inset: 0; }
+  & article:hover h3 a, & h3 a:focus-visible { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+  & .topics { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-6); list-style: none; margin: var(--s-7) 0 0; padding: 0; }
+  & .topics a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 500; text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--ink) 30%, transparent); text-underline-offset: 5px; text-decoration-thickness: 1px; transition: text-decoration-color var(--m-in) var(--m-ease); }
+  & .topics a:hover { text-decoration-color: currentColor; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-journal-giant-heading-behind-the-cards"] {
+    & h2 { font-size: 30.5vw; margin-bottom: -0.1em; }
+    & .cards { grid-template-columns: 1fr; gap: var(--card-gap); }
+    & .topics { margin-top: var(--s-6); gap: 0 var(--s-5); }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-journal-giant-heading-behind-the-cards" class="brand-place ground-base">
+<div class="wrap">
+  <h2 data-reveal="up">Journal</h2>
+  <ul class="cards" data-reveal="stagger">
+    <li><article>
+      <figure class="pic m-zoom"><img src="../photos/img/m197751618-1200.webp" srcset="../photos/img/m197751618-1200.webp 1200w, ../photos/img/m197751618-1800.webp 1800w" sizes="(max-width: 639px) 100vw, 30vw" alt="A pale wooden sauna with tiered benches and a steel bucket" loading="lazy"></figure>
+      <div class="body">
+        <time datetime="2026-12-02">2 December 2026</time>
+        <h3><a href="#new-benches">New aspen benches in the upper sauna</a></h3>
+      </div>
+    </article></li>
+    <li><article>
+      <figure class="pic m-zoom"><img src="../photos/img/m60548536-1200.webp" srcset="../photos/img/m60548536-1200.webp 1200w, ../photos/img/m60548536-1800.webp 1800w" sizes="(max-width: 639px) 100vw, 30vw" alt="A sauna bench beside a stove filled with stones" loading="lazy"></figure>
+      <div class="body">
+        <time datetime="2026-11-19">19 November 2026</time>
+        <h3><a href="#stove">How we fire the stove each morning</a></h3>
+      </div>
+    </article></li>
+    <li><article>
+      <figure class="pic m-zoom"><img src="../photos/img/m61759627-1200.webp" srcset="../photos/img/m61759627-1200.webp 1200w, ../photos/img/m61759627-1800.webp 1800w" sizes="(max-width: 639px) 100vw, 30vw" alt="A wooden bucket, brushes and a scoop on a slatted bench" loading="lazy"></figure>
+      <div class="body">
+        <time datetime="2026-11-05">5 November 2026</time>
+        <h3><a href="#birch">Birch whisks, and how to use one</a></h3>
+      </div>
+    </article></li>
+  </ul>
+  <ul class="topics" data-reveal="up">
+    <li><a href="#house">The house</a></li>
+    <li><a href="#rituals">Rituals</a></li>
+    <li><a href="#winter">Winter hours</a></li>
+    <li><a href="#all">All 31 notes</a></li>
+  </ul>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
