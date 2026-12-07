@@ -8,6 +8,8 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { kitManifest as kitManifestAll } from '../skills/taste-skill/scripts/lib/kit-manifest.mjs';   // manifest.json and its manifest-*.json fragments
+// the machine's recent deals (assets/layout/recent.mjs, on by default) stay out of this test's draws unless it names a file
+process.env.TASTE_SKILL_RECENT ||= 'off';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../skills/taste-skill');
 const lib = f => path.join(root, 'library', f);

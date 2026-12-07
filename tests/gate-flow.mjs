@@ -32,6 +32,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+// the machine's recent deals (assets/layout/recent.mjs, on by default) stay out of this test's draws unless it names a file
+process.env.TASTE_SKILL_RECENT ||= 'off';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SCRIPTS = path.join(ROOT, 'skills', 'taste-skill', 'scripts');

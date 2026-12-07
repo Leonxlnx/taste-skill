@@ -20,9 +20,10 @@
       Trades: cafe, bakery, restaurant, hotel, wellness, studio, workshop, wedding, retail, law, clinic,
       agency, saas, devtool, fintech, ai, game, hardware, consumer-product (a brief's word works too:
       guesthouse, yoga studio, bike shop, florist, dentist, developer tool).
-      The folder's own history (--history) keeps two pages of one project apart. To keep pages of different projects
-      apart too, name one shared file with TASTE_SKILL_RECENT=<file> or --recent <file> (off by default: nothing is
-      written outside the project unless you ask).
+      The folder's own history (--history) keeps two pages of one project apart. Pages of different projects on this
+      machine are kept apart by the recent deals (assets/layout/recent.mjs): ids only (palette, pairing, hero, big
+      moment, section patterns, photographs) in the skill's own <skill>/.taste-skill/recent.json; --recent <file> or
+      TASTE_SKILL_RECENT=<file> names another file, --no-recent or TASTE_SKILL_RECENT=off turns it off.
   node scripts/start.mjs css --page <kind> --palette <id> --type <id> [--radius sharp|soft|round]
                              [--no-mono|--mono] [--force] [--history <file>]
       prints the Google Fonts link, the six stylesheet links in their order, and the :root block (palette,
@@ -1286,14 +1287,14 @@ if (cmd === 'deal') {
       sceneAfter = { row: nextRow, ground: 'ground-inverse' };
     }
   }
-  const library = keep?.patterns || dealLibrary({ kind: page, rows: sceneAt ? contentRows.filter(r => r.id !== sceneAt) : contentRows, content: libContent, temper, rand: rng(seed + ':library'), recent: (h.patterns || []).slice(-24), last: [...(Array.isArray(h.patternsLast) ? h.patternsLast : []), ...(earlier?.big && earlier.bigKind !== 'scene' ? [earlier.big] : [])], manifest: kitSections, secondGround, scene: !!motion.scene, order: contentRows.map(r => r.id), sceneRow: sceneAt });
+  const library = keep?.patterns || dealLibrary({ kind: page, rows: sceneAt ? contentRows.filter(r => r.id !== sceneAt) : contentRows, content: libContent, temper, rand: rng(seed + ':library'), recent: (h.patterns || []).slice(-24), last: [...(Array.isArray(h.patternsLast) ? h.patternsLast : []), ...(earlier?.big && earlier.bigKind !== 'scene' ? [earlier.big] : []), ...recentIds('patterns')], manifest: kitSections, secondGround, scene: !!motion.scene, order: contentRows.map(r => r.id), sceneRow: sceneAt });
   // the page's one big moment (SKILL.md rule 5, the peak): the dealt scene, else a kit section that holds its stage
   // (manifest "big"), on the row that suits it. Every page gets one, whatever its temper (r10: 0 scenes on 10 pages)
   let big = keep ? keep.big || null : null;
   if (!keep) {
     if (motion.scene) big = { kind: 'scene', id: motion.scene, ...(sceneAt ? { row: sceneAt } : {}), ...(sceneAfter ? { after: sceneAfter } : {}), third: motion.sceneThird || 'middle', hold: Math.min(3, motion.sceneHold || 1), ...(motion.fetch ? { fetch: motion.fetch } : {}), ...(motion.sceneWords ? { words: 'claim' } : {}) };
     else {
-      const k = dealBig({ kind: page, rows: contentRows, content: libContent, sections: library.sections, manifest: kitSections, rand: rng(seed + ':big'), recent: (h.patterns || []).slice(-24), pinned: library.pinned || [], exclude: earlier?.big && earlier.bigKind !== 'scene' ? [earlier.big] : [] });
+      const k = dealBig({ kind: page, rows: contentRows, content: libContent, sections: library.sections, manifest: kitSections, rand: rng(seed + ':big'), recent: [...recentIds('bigs'), ...(h.patterns || []).slice(-24)], pinned: library.pinned || [], exclude: earlier?.big && earlier.bigKind !== 'scene' ? [earlier.big] : [] });
       if (k) {
         if (!k.already) {
           const at = library.sections.findIndex(s => s.row === k.row);
@@ -1317,6 +1318,9 @@ if (cmd === 'deal') {
   if (!keep) h.patterns = [...(h.patterns || []), ...library.sections.map(s => s.id), ...library.heroes.map(x => x.id)].slice(-40);
   // the last plan's section patterns: the next plan in this folder deals none of them again while another fits (library.mjs)
   if (!keep) h.patternsLast = library.sections.map(s => s.id);
+  // the big moment and the section patterns go into the machine's recent deals now (recent.mjs, at plan time under its
+  // lock), so a build planned in another folder a minute later is dealt others (r13: one scene on two of four pages)
+  if (!keep && !opt('no-record')) recordIds({ bigs: big?.id, patterns: library.sections.map(s => s.id) });
   const sub = {};
   if (page === 'gaming' && !assets.has('art')) sub.illustrate = "draw the game's own world";
   if (['product', 'tech'].includes(page) && !assets.has('photo')) sub.illustrate = 'show the product itself in a built picture';

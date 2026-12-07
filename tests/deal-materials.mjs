@@ -336,7 +336,7 @@ for (const page of ['software', 'tech', 'gaming', 'product', 'service', 'place']
         assert.equal(previous.lastIndexOf(id), Math.min(...eligible.map(h => previous.lastIndexOf(h.id))));
       } else assert(!previous.includes(id), key+' repeated an avoidable recent ID');
     }
-    assert.deepEqual(Object.keys(after).sort(),['heroes','palettes','types']);
+    assert.deepEqual(Object.keys(after).sort(),['bigs','heroes','palettes','patterns','types']);
   }
   const state=fs.readFileSync(shared,'utf8');
   const crowded = path.join(dir,'constrained-recent.json');
@@ -465,4 +465,37 @@ for (const page of ['software', 'tech', 'gaming', 'product', 'service', 'place']
   // a place's stand-ins count without a brief that names photographs
   for (let i = 0; i < 2; i++) { const { out } = plan('place-photo-' + i, 'place', 'photo', '', 'A small bakery on Henderson Street.'); assert(!/^  photos +left out/m.test(out), 'a place page lost its stand-in photographs'); }
   console.log('ok - photographs in hand: no-photo product, tech and software deals give no photo hero or scene and say what was left out (product heroes ' + [...seen.hero].join(', ') + '; scenes ' + [...seen.scene].join(', ') + '); the client\'s own named in the brief keep them (' + photoHeroes + ' of 8 photo heroes); a place keeps its stand-ins');
+}
+// the machine's recent deals are on by default (fix-23 item H; r13: two of four pages took one hero, two took one
+// scene): two plans in two fresh folders with no setting see each other through <skill>/.taste-skill/recent.json and
+// are dealt another hero and another big moment; --no-recent writes nothing; the resolver names the skill's own file
+{
+  const { recentPath, DEFAULT_RECENT } = await import('../skills/taste-skill/assets/layout/recent.mjs');
+  assert.equal(recentPath([], {}), path.resolve(root, '.taste-skill/recent.json'), 'the default recent file is not the skill\'s own');
+  assert.equal(path.resolve(DEFAULT_RECENT), path.resolve(root, '.taste-skill/recent.json'));
+  assert.equal(recentPath(['--no-recent'], {}), null); assert.equal(recentPath([], { TASTE_SKILL_RECENT: 'off' }), null);
+  assert.equal(recentPath(['--recent', 'x.json'], { TASTE_SKILL_RECENT: 'y.json' }), path.resolve('x.json'), '--recent does not win');
+  const file = DEFAULT_RECENT, saved = fs.existsSync(file) ? fs.readFileSync(file) : null;
+  const env = { ...process.env }; delete env.TASTE_SKILL_RECENT;
+  const plan = (seed, ...extra) => {
+    const project = fs.mkdtempSync(path.join(dir, 'recent-default-'));
+    execFileSync(process.execPath, [path.join(root, 'scripts/start.mjs'), 'plan', '--page', 'software', '--has', 'ui', '--carry', 'steps', '--sections', '7', '--seed', seed, ...extra], { cwd: project, encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'], env });
+    return JSON.parse(fs.readFileSync(path.join(project, '.taste-skill/plan.json'), 'utf8'));
+  };
+  try {
+    fs.rmSync(file, { force: true });
+    const a = plan('recent-a'), b = plan('recent-b');
+    assert(fs.existsSync(file), 'a plan with no setting wrote no ' + file);
+    const state = JSON.parse(fs.readFileSync(file, 'utf8'));
+    for (const k of ['palettes', 'types', 'heroes', 'bigs', 'patterns']) assert(Array.isArray(state[k]) && state[k].length, 'the recent file holds no ' + k);
+    assert(!JSON.stringify(state).includes('recent-default-'), 'the recent file holds a project path');
+    assert.notEqual(a.hero, b.hero, 'two plans a moment apart took one hero: ' + a.hero);
+    assert.notEqual(a.big?.id, b.big?.id, 'two plans a moment apart took one big moment: ' + a.big?.id);
+    const before = fs.readFileSync(file, 'utf8');
+    plan('recent-c', '--no-recent');
+    assert.equal(fs.readFileSync(file, 'utf8'), before, '--no-recent wrote the recent file');
+    console.log('ok - recent deals on by default in the skill\'s own .taste-skill/recent.json: two fresh folders took ' + a.hero + ' / ' + b.hero + ' and ' + a.big?.id + ' / ' + b.big?.id + '; --no-recent writes nothing; ids only');
+  } finally {
+    if (saved) fs.writeFileSync(file, saved); else fs.rmSync(file, { force: true });
+  }
 }
