@@ -164,6 +164,23 @@ export function auditSection(id, html) {
   fs.rmSync(dir, { recursive: true, force: true });
   ok(names.length + ' kit sections and ' + parts.length + ' parts copied into a page pass motion-lint with no FAIL; the menu dot written from scale 0 FAILs motion-scale-zero');
 }
+// ---------------------------------------------------------------- a kit section's own heading alignment (no browser)
+// r13 Seamline (note 2): the plan said "heading on the left" for a kit section whose own style centres its heading, so
+// the builder's data-align="centre" FAILed pattern-align. A kit section whose style centres its h2 or its head block
+// says so on its <section> (data-align="centre"), and the plan deals it centred
+{
+  const { patternAlign } = await import('../skills/taste-skill/scripts/lib/pattern-check.mjs');
+  const off = [];
+  for (const m of kitManifestAll()) {
+    if (!m.id.startsWith('sec-')) continue;
+    let src = ''; try { src = fs.readFileSync(path.join(SKILL, m.file || ('assets/sections/' + m.id + '.html')), 'utf8'); } catch { continue; }
+    const style = (src.match(/<style data-section>([\s\S]*?)<\/style>/) || ['', ''])[1];
+    const centres = [...style.matchAll(/([^{};]+)\{([^{}]*)\}/g)].some((r) => /text-align:\s*center/.test(r[2]) && /(^|[\s.&>])(h2|\.head\b|\.section-head|[\w-]*head[\w-]*|\.wrap\b|__title|__heading)/.test(r[1]) && !/h3|h4|figcaption|button|\.btn|li\b|small|label|td|th\b|@media/.test(r[1]));
+    if (centres && patternAlign(m.id) !== 'centre') off.push(m.id);
+  }
+  assert.deepEqual(off, [], 'kit sections that centre their heading and are dealt with the page\'s alignment: ' + off.join(', '));
+  ok('a kit section whose style centres its heading carries data-align="centre" and is dealt centred (the r13 stepper)');
+}
 // ---------------------------------------------------------------- numbered cards and the kit's h3 (no browser)
 // r12 Pebble: three cards numbered 1, 2, 3 read as a stat strip (copy-stat-strip; only 01, 02 were step numbers), and
 // the 52px h3 of two kit sections stood over a lively page's 48px h2. A run of plain numbers counting up from 1 is step
