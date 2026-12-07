@@ -12,15 +12,21 @@
 /* nav-dock-bottom: the navigation docked at the foot of the screen. A pill on the inverse ground, 56px tall, 16px from
    the bottom edge and centred: the round initial, the links, the action. At the top only the name and one quiet
    word, which scroll away with the page (data-over="dark" on the header sets them light over a photograph); --nav is
-   0 and the page ends with room for the dock. */
+   0 and the page ends with room for the dock. The header is header.nav (it scrolls away: position absolute) and the
+   name at the top is its .nav__logo, where the gate reads the mark: a dealt mark goes there (the dock's round badge
+   repeats it). The dock stands on a frosted strip across the screen's foot (one band the width of the screen, so no
+   line of text half shows beside the pill as the page scrolls under it), and a kit hero pads its foot for it (--bar),
+   so its last line is never under the dock on the first screen. */
 :root:has([data-part="nav-dock-bottom"]) { --nav: 0px; }
+:root:has([data-part="nav-dock-bottom"]) body main > :is(.hero, .section--hero)[class] { --bar: 88px; }
 body:has([data-part="nav-dock-bottom"]) { padding-bottom: 88px; }
 [data-part="nav-dock-bottom"] {
+  position: absolute; inset: 0 0 auto 0; height: auto; background: none;
   & .dock__top { position: absolute; inset: 0 0 auto 0; z-index: 2; height: 72px; display: flex; align-items: center; justify-content: space-between; color: var(--p-ink); }
   &[data-over="dark"] .dock__top { color: var(--p-inv-ink); }
   & .dock__word { display: inline-flex; align-items: center; min-height: 44px; font: 500 24px/1 var(--font-display); letter-spacing: -.01em; }
   & .dock__aside { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; }
-  & .dock__fix { position: fixed; inset: auto 0 var(--s-4) 0; z-index: 50; display: grid; justify-items: center; pointer-events: none; }
+  & .dock__fix { position: fixed; inset: auto 0 0 0; z-index: 50; display: grid; justify-items: center; padding: var(--s-3) var(--gut) var(--s-4); background: color-mix(in oklab, var(--bg) 62%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); pointer-events: none; }
   & .dock__fix > * { pointer-events: auto; }
   & .dock { display: flex; align-items: center; gap: var(--s-1); height: 56px; padding: 6px; border-radius: 999px; background: var(--bg); color: var(--ink); }
   & .dock__logo { display: inline-flex; margin-right: var(--s-2); border-radius: 50%; }
@@ -41,7 +47,7 @@ body:has([data-part="nav-dock-bottom"]) { padding-bottom: 88px; }
 @media (max-width: 1023px) {
   [data-part="nav-dock-bottom"] {
     & .dock__top { height: 60px; }
-    & .dock__fix { inset-inline: var(--s-2); inset-block-end: var(--s-2); justify-items: stretch; }
+    & .dock__fix { padding-block: var(--s-2); justify-items: stretch; }
     & .dock { position: relative; z-index: 1; }
     & .dock__logo { margin-right: auto; }
     & .dock__links { display: none; }
@@ -71,14 +77,17 @@ body:has([data-part="nav-dock-bottom"]) { padding-bottom: 88px; }
 .demo-next h2 { max-width: 18ch; }
 .demo-next p { margin-top: var(--s-5); max-width: 56ch; color: var(--muted); }
 @media (max-width: 639px) { .demo-hero { padding-block: 120px 48px; } }
+/* the stand-in hero pads its foot for the dock as a kit hero does (--bar) */
+.demo-hero { padding-bottom: calc(96px + 88px); }
+@media (max-width: 639px) { .demo-hero { padding-bottom: calc(48px + 88px); } }
 
 </style>
 </head>
 <body class="brand-product ground-base">
-<header data-part="nav-dock-bottom" data-menu-from="below" data-menu-until="1024">
+<header class="nav" data-part="nav-dock-bottom" data-menu-from="below" data-menu-until="1024">
   <div class="wrap dock__top" data-nav>
     <a class="skip-link" href="#top">Skip to content</a>
-    <a class="dock__word" href="#top">Halde</a>
+    <a class="dock__word nav__logo" href="#top">Halde</a>
     <a class="dock__aside" href="#visit">Visit the bar</a>
   </div>
   <div class="dock__fix">
