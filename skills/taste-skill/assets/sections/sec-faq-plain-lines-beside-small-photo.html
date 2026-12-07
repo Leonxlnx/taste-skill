@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-faq-plain-lines-beside-small-photo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-faq-plain-lines-beside-small-photo: a small place's questions as plain lines of type. Columns 1 to 4: the
+   heading and, under it, one small photograph of the room (4:3, three columns wide). Columns 6 to 12: a lead line,
+   then five questions set in the display face with no box, rule or icon; a line underlines on hover, shows a plus on
+   keyboard focus, and opens its answer under it while the other questions step back to the quiet ink. Under both, a
+   help strip across the wrap after one rule: the hours and an address to write to on the left, the button at the right edge. On a phone: heading, photo, lines, strip. */
+[data-pattern="sec-faq-plain-lines-beside-small-photo"] {
+  interpolate-size: allow-keywords;
+  & :is(h2 + *, h2 + p + *) { margin-top: 0; }
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: start; }
+  & .side { grid-column: 1 / span 4; display: grid; gap: var(--s-7); }
+  & .side h2 { max-width: 10ch; }
+  & .side figure { margin: 0; width: calc((100% - 3 * var(--gutter)) * .75 + 2 * var(--gutter)); aspect-ratio: 4 / 3; border-radius: var(--r-md); overflow: hidden; }
+  & .side img { width: 100%; height: 100%; object-fit: cover; }
+  & .main { grid-column: 6 / -1; padding-top: var(--s-3); }
+  & .main > p { font-size: var(--t-lead); color: var(--muted); margin-bottom: var(--s-6); }
+  & .lines { display: grid; gap: var(--s-2); }
+  & summary { list-style: none; display: inline-flex; align-items: baseline; gap: var(--s-3); min-height: 44px; padding: 6px 0; font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(24px, 1.4vw + 16px, 36px); line-height: 1.2; letter-spacing: -.01em; cursor: pointer; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 6px; text-decoration-thickness: 1px; transition: color var(--m-state) var(--m-ease), text-decoration-color var(--m-state) var(--m-ease); }
+  & summary::-webkit-details-marker { display: none; }
+  & summary:hover { text-decoration-color: currentColor; }
+  & summary:focus-visible::after { content: "+"; font-family: var(--font-text); }
+  & .lines:has(details[open]) details:not([open]) summary { color: var(--muted); }
+  & details::details-content { block-size: 0; overflow: clip; transition: block-size var(--m-state) var(--m-ease), content-visibility var(--m-state) allow-discrete; }
+  & details[open]::details-content { block-size: auto; }
+  & details p { max-width: 46ch; padding: var(--s-2) 0 var(--s-5); font-size: var(--t-lead); }
+  & .strip { grid-column: 1 / -1; margin-top: var(--s-8); padding-top: var(--s-6); border-top: 1px solid var(--line-strong); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); }
+  & .strip > p { grid-column: span 3; display: flex; flex-direction: column; justify-content: center; gap: var(--s-1); }
+  & .strip > p span { color: var(--muted); font-size: var(--t-small); }
+  & .strip > p a { justify-self: start; align-self: start; }
+  & .strip .cta { grid-column: 10 / -1; display: flex; justify-content: end; align-items: center; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-faq-plain-lines-beside-small-photo"] {
+    & .side { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; align-items: end; gap: var(--gutter); }
+    & .side figure { width: 100%; }
+    & .main { grid-column: 1 / -1; padding-top: var(--s-6); }
+    & .strip > p { grid-column: span 4; }
+    & .strip .cta { grid-column: 9 / -1; }
+  }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-faq-plain-lines-beside-small-photo"] {
+    & .side { grid-template-columns: 1fr; gap: var(--s-6); }
+    & .side figure { width: 100%; aspect-ratio: 3 / 2; }
+    & .strip { grid-template-columns: 1fr; row-gap: var(--s-4); }
+    & .strip > p { grid-column: 1 / -1; }
+    & .strip > p a { display: inline-block; padding: 12px 0 8px; margin-top: -10px; background-position: 0 calc(100% - 5px); }
+    & .strip > p a::after { bottom: 5px; }
+    & .strip .cta { grid-column: 1 / -1; }
+    & .strip .cta .btn { width: 100%; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="sec-faq-plain-lines-beside-small-photo"] :is(details::details-content, summary) { transition: none; }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-faq-plain-lines-beside-small-photo" class="brand-product ground-base">
+  <div class="wrap"><div class="cols">
+    <div class="side">
+      <h2 data-reveal="lines">Before you come by</h2>
+      <figure data-reveal="clip"><img src="../photos/img/m61717699-1200.webp" alt="The window bar with a stool and a small plant in the green-framed bar" loading="lazy"></figure>
+    </div>
+    <div class="main">
+      <p data-reveal="up">The five things the bar hears most.</p>
+      <div class="lines" data-list data-reveal="stagger">
+        <details data-faq-item open><summary>Can I bring my laptop?</summary><p>Before eleven and after three, gladly. The long table stays free of screens at lunch.</p></details>
+        <details data-faq-item><summary>Is there oat milk?</summary><p>Oat at no extra cost. Almond and soy for 40 cents.</p></details>
+        <details data-faq-item><summary>Can I take beans home?</summary><p>Every coffee on the board comes in 250 g bags, ground for your brewer if you ask.</p></details>
+        <details data-faq-item><summary>Are dogs welcome?</summary><p>Yes. The water bowl is by the door and there is a hook for the lead.</p></details>
+        <details data-faq-item><summary>Can we book a tasting?</summary><p>For four to ten people on Sunday mornings in the roastery, €25 each with a bag to take home.</p></details>
+      </div>
+    </div>
+    <div class="strip" data-reveal="up">
+      <p><span>Open</span>Daily, 7:30 to 18:00</p>
+      <p><span>Write</span><a class="m-line" href="mailto:bar@halde.example">Mail the bar</a></p>
+      <div class="cta"><a class="btn btn--secondary" href="#visit">Find the bar</a></div>
+    </div>
+  </div></div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

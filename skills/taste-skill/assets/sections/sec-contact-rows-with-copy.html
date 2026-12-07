@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-contact-rows-with-copy</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-contact-rows-with-copy: a studio's ways in, set as type, each one ready to take away. The heading and the reply
+   line on columns 1 to 4; beside them on 5 to 12 one row per address, apart by space: what it is for on 5 and 6, the
+   address in the display face on 7 to 10 (a mailto: or tel: link), and on 11 and 12 a copy button that copies it, says "Copied" in
+   place for 1.5 s and tells a screen reader. A row's address underlines under the pointer. The copy buttons appear only
+   where the browser can copy; without script the rows are plain links. Under 1024 the heading stands over the rows; on
+   a phone the label sits over the address and the button keeps its row's right edge. */
+[data-pattern="sec-contact-rows-with-copy"] {
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: start; }
+  & .head { grid-column: 1 / span 4; display: grid; gap: var(--s-5); align-content: start; }
+  & .head > * { margin: 0; }
+  & h2 { max-width: 12ch; }
+  & .rows { grid-column: 5 / -1; display: grid; gap: var(--s-2); margin: calc(-1 * var(--s-5)) 0 0; }
+  & .row { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: var(--gutter); align-items: center; min-height: 88px; padding-block: var(--s-3); }
+  & a.val { text-decoration: underline 1px; text-decoration-color: transparent; text-underline-offset: .18em; transition: text-decoration-color var(--m-out) var(--m-ease); }
+  & .row:hover a.val { text-decoration-color: currentColor; }
+  & .row dt { grid-column: 1 / span 2; color: var(--muted); }
+  & .row dd { margin: 0; display: contents; }
+  & .val { grid-column: 3 / span 4; justify-self: start; font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(24px, 1vw + 18px, 34px); line-height: 1.2; letter-spacing: -.012em; overflow-wrap: anywhere; }
+  & .copy { grid-column: 7 / -1; justify-self: end; display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; min-width: 112px; justify-content: center; padding: 0 var(--s-4); border: 1px solid var(--line-strong); border-radius: var(--r-btn); background: none; color: var(--ink); font: 500 var(--t-small)/1 var(--font-text); cursor: pointer; transition: border-color var(--m-out) var(--m-ease), background-color var(--m-out) var(--m-ease); }
+  & .copy:hover { border-color: var(--ink); }
+  & .copy svg { width: 16px; height: 16px; }
+  & .copy[data-done] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  & .note { color: var(--muted); max-width: 28ch; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-contact-rows-with-copy"] {
+    & .head { grid-column: 1 / -1; margin-bottom: var(--head-gap); }
+    & .rows { grid-column: 1 / -1; margin-top: 0; }
+    & .row { grid-template-columns: repeat(12, minmax(0, 1fr)); row-gap: var(--s-1); }
+    & .row dt { grid-column: 1 / -1; }
+    & .val { grid-column: 1 / span 9; }
+    & .copy { grid-column: 10 / -1; }
+  }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-contact-rows-with-copy"] {
+    & .row { padding-block: var(--s-3); grid-template-columns: 1fr auto; column-gap: var(--s-3); }
+    & .row dt { grid-column: 1 / -1; }
+    & .val { grid-column: 1; font-size: 22px; padding-block: 9px; }
+    & .copy { grid-column: 2; min-width: 44px; padding: 0 var(--s-3); }
+    & .copy span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="sec-contact-rows-with-copy"] :is(a.val, .copy) { transition: none; }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-contact-rows-with-copy" class="brand-studio ground-base">
+  <div class="wrap">
+    <div class="cols">
+    <div class="head">
+      <h2 data-reveal="lines">Write, call or come by</h2>
+      <p class="note" data-reveal="up">We answer new work within two working days. <span class="sr-only" role="status" data-copy-status></span></p>
+    </div>
+    <dl class="rows" data-reveal="stagger">
+      <div class="row"><dt>New work</dt><dd><a class="val" href="mailto:work@fieldoffice.example">work@fieldoffice.example</a><button class="copy" type="button" data-copy="work@fieldoffice.example" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5A1.5 1.5 0 0 0 9 1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span>Copy</span></button></dd></div>
+      <div class="row"><dt>Press and talks</dt><dd><a class="val" href="mailto:press@fieldoffice.example">press@fieldoffice.example</a><button class="copy" type="button" data-copy="press@fieldoffice.example" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5A1.5 1.5 0 0 0 9 1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span>Copy</span></button></dd></div>
+      <div class="row"><dt>Phone</dt><dd><a class="val" href="tel:+442079460187">020 7946 0187</a><button class="copy" type="button" data-copy="020 7946 0187" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5A1.5 1.5 0 0 0 9 1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span>Copy</span></button></dd></div>
+      <div class="row"><dt>Studio</dt><dd><span class="val">Columbia Road, London</span><button class="copy" type="button" data-copy="Field Office, Columbia Road, London" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5A1.5 1.5 0 0 0 9 1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg><span>Copy</span></button></dd></div>
+    </dl>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+<script type="module">
+for (const root of document.querySelectorAll('[data-pattern="sec-contact-rows-with-copy"]')) {
+  if (!navigator.clipboard) continue;
+  const status = root.querySelector('[data-copy-status]');
+  for (const b of root.querySelectorAll('button[data-copy]')) {
+    const label = b.querySelector('span'), word = label.textContent;
+    let timer;
+    b.hidden = false;
+    b.setAttribute('aria-label', `${word} ${b.closest('.row').querySelector('dt').textContent.toLowerCase()}`);
+    b.addEventListener('click', async () => {
+      clearTimeout(timer);
+      try { await navigator.clipboard.writeText(b.dataset.copy); } catch { status.textContent = 'Select the text and copy it.'; return; }
+      b.dataset.done = ''; label.textContent = 'Copied'; status.textContent = `Copied: ${b.dataset.copy}`;
+      timer = setTimeout(() => { delete b.dataset.done; label.textContent = word; status.textContent = ''; }, 1500);
+    });
+  }
+}
+</script>
+</body>
+</html>

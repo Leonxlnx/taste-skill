@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-contact-field-over-full-bleed-photo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-contact-field-over-full-bleed-photo: a maker's letter sign-up set in its own workshop. One photograph with a
+   calm middle fills the section edge to edge as its layer, held under an even dark veil (the words stay at 4.5:1 or
+   more over every part of it) and drifting slower than the page. In the middle, on columns 4 to 9: the heading, one
+   line on what arrives and how often, one email field joined to its button, one line of terms. The photograph moves
+   96px against the page as it passes (scroll-linked; at rest and without script it sits centred). */
+[data-pattern="sec-contact-field-over-full-bleed-photo"] {
+  overflow: clip;
+  & > .layer { inset: -48px 0 !important; height: calc(100% + 96px) !important; translate: 0 calc((var(--m-p, .5) - .5) * 96px); }
+  &::after { content: ""; position: absolute; inset: 0; z-index: 0; background: rgb(18 14 10 / .66); pointer-events: none; }
+  & > .wrap { justify-content: center; }
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); }
+  & .in { grid-column: 4 / span 6; display: grid; justify-items: center; text-align: center; gap: var(--s-4); }
+  & .in h2 { max-width: 14ch; }
+  & .in > p { font-size: var(--t-lead); max-width: 38ch; }
+  & .form { display: block; width: 100%; max-width: 520px; margin-top: var(--s-5); border: 0; background: none; padding: 0; text-align: left; }
+  & .field label { color: var(--ink); }
+  & .row { display: flex; gap: var(--s-2); }
+  & .row input { flex: 1; min-width: 0; height: 52px; background: rgb(255 255 255 / .94); color: #1d1a16; border: 1px solid transparent; border-radius: var(--r-btn); padding: 0 var(--s-4); }
+  & .row input:focus { outline: 2px solid var(--ink); outline-offset: 2px; }
+  & .row input[aria-invalid="true"] { border: 2px solid #f0a57f; }
+  & .row .btn { height: 52px; flex: none; }
+  & .field__error { color: #ffd2bf; }
+  & .field__error::before { background: #ffd2bf; color: #1d1a16; }
+  & .terms { margin-top: var(--s-3); font-size: var(--t-small); color: var(--ink); text-align: center; }
+  & .form__status { text-align: center; }
+  & .btn[aria-busy="true"] { opacity: .72; cursor: progress; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-contact-field-over-full-bleed-photo"] .in { grid-column: 2 / span 10; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-contact-field-over-full-bleed-photo"] {
+    & .in { grid-column: 1 / -1; }
+    & .row { flex-direction: column; }
+    & .row .btn { width: 100%; height: 48px; }
+    & .row input { flex: none; height: 48px; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-contact-field-over-full-bleed-photo" data-align="centre" class="brand-product ground-inverse" data-scroll="scrub">
+  <img class="layer" src="../photos/img/m130857602-2400.webp" alt="" aria-hidden="true" loading="lazy" style="--pos: 50% 55%">
+  <div class="wrap"><div class="cols"><div class="in">
+    <h2 data-reveal="lines">Letters from the forge</h2>
+    <p data-reveal="up">When a batch of knives is ready to order, and twice a year how the work is going.</p>
+    <form class="form" data-reveal="up" action="mailto:forge@ironside.example" method="post" enctype="text/plain" data-endpoint="" data-sent="You are on the list. The next batch letter comes before the knives do." novalidate>
+      <div class="field"><label for="fl-email">Email</label>
+        <div class="row">
+          <input id="fl-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="fl-email-err">
+          <button class="btn btn--primary" type="submit">Send me the letters</button>
+        </div>
+        <p class="field__error" id="fl-email-err" hidden>Write an email address with an @, like name@example.com.</p></div>
+      <p class="terms">Opens your email with the request filled in. About six letters a year.</p>
+      <p class="form__status" role="status" data-form-status></p>
+    </form>
+  </div></div></div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+<script type="module">import { forms } from '../motion/parts/form-states/forms.js'; forms();</script>
+</body>
+</html>

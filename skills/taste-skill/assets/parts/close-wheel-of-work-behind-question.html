@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>close-wheel-of-work-behind-question</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="../sections/sections.css">
+<style>
+/* the demo only: a plain section before the close, standing in for the page's last content section */
+.demo-before .wrap.grid { align-items: center; row-gap: var(--s-7); }
+.demo-before .demo-text { grid-column: 1 / span 5; }
+.demo-before .demo-text p { margin-top: var(--s-4); max-width: 40ch; color: var(--muted); font-size: var(--t-lead); }
+.demo-before figure { grid-column: 7 / -1; margin: 0; aspect-ratio: 3 / 2; border-radius: var(--r-lg); overflow: hidden; }
+.demo-before figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 1023px) { .demo-before :is(.demo-text, figure) { grid-column: 1 / -1; } }
+</style>
+<style data-part>
+/* close-wheel-of-work-behind-question: a studio closes inside a ring of its own finished work. In the middle of the
+   wrap, centred: the question (two lines), one line and the one button. Around it, ten photographs of finished rooms
+   (4:3, all upright, one light) stand on an ellipse that reaches the wrap's left and right lines and leaves the words
+   a clear middle. As the close passes the screen the ring turns 36 degrees, one place (scroll-linked, linear, the
+   photographs staying upright); at rest, under reduced motion and without script it stands still with a photograph at
+   the top. The photographs are decoration, hidden from screen readers. On a phone the ring gives way to two
+   photographs above the words and two under them, still. Use it only with ten real project photographs. */
+[data-part="close-wheel-of-work-behind-question"] {
+  --m-p: .5;
+  --w: clamp(120px, 13.5vw, 196px);
+  --h: calc(var(--w) * .75);
+  --rx: calc(50cqw - var(--w) / 2);
+  --ry: clamp(280px, 22vw + 30px, 352px);
+  --turn: calc((var(--m-p) - .5) * 36deg);
+  overflow: clip;
+  & .stage { position: relative; container-type: inline-size; display: grid; place-items: center; min-height: calc(2 * var(--ry) + var(--h)); }
+  & .ring { position: absolute; left: 50%; top: 50%; width: 0; height: 0; margin: 0; padding: 0; list-style: none; }
+  & .ring li { --t: calc(var(--a) + var(--turn)); position: absolute; left: calc(var(--w) / -2); top: calc(var(--h) / -2); width: var(--w); aspect-ratio: 4 / 3; border-radius: var(--r-sm); overflow: hidden; translate: calc(sin(var(--t)) * var(--rx)) calc(cos(var(--t)) * var(--ry) * -1); }
+  & .ring img { width: 100%; height: 100%; object-fit: cover; }
+  & .ask { position: relative; z-index: 1; display: grid; justify-items: center; gap: var(--s-5); text-align: center; max-width: 36ch; }
+  & .ask h2 { max-width: 12ch; }
+  & .ask p { font-size: var(--t-lead); color: var(--muted); text-wrap: balance; }
+  & .ask .btn { margin-top: var(--s-4); }
+}
+@media (max-width: 639px) {
+  /* the phone: no ring. Two photographs above the words and two under them, in two columns; nothing turns */
+  [data-part="close-wheel-of-work-behind-question"] {
+    & .stage { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s-3); row-gap: var(--s-7); min-height: 0; place-items: stretch; }
+    & .ring { display: contents; }
+    & .ring li { position: static; translate: none; width: auto; display: none; }
+    & .ring li:nth-child(10) { display: block; grid-area: 1 / 1; }
+    & .ring li:nth-child(2) { display: block; grid-area: 1 / 2; }
+    & .ring li:nth-child(5) { display: block; grid-area: 3 / 1; }
+    & .ring li:nth-child(7) { display: block; grid-area: 3 / 2; }
+    & .ask { grid-area: 2 / 1 / 3 / -1; justify-self: center; max-width: 100%; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section class="demo-before brand-studio ground-surface">
+  <div class="wrap grid">
+    <div class="demo-text">
+      <h2 data-reveal="lines">Rooms that stay lived in</h2>
+      <p data-reveal="up">Forty homes in twelve years, most of them for the second time: the same families, a new room each time.</p>
+    </div>
+    <figure data-reveal="clip"><img src="../photos/img/m61754292-1200.webp" alt="A wooden dining table by a curtained window under a small chandelier" width="1200" height="800" loading="lazy"></figure>
+  </div>
+</section>
+<section data-part="close-wheel-of-work-behind-question" class="brand-studio ground-base" data-scroll="scrub">
+  <div class="wrap">
+    <div class="stage">
+      <ul class="ring" aria-hidden="true">
+        <li style="--a: 0deg"><img src="../photos/img/m62125506-1200.webp" alt="" loading="lazy"></li>
+        <li style="--a: 36deg"><img src="../photos/img/m61681665-1200.webp" alt="" loading="lazy"></li>
+        <li style="--a: 72deg"><img src="../photos/img/m58833482-1200.webp" alt="" loading="lazy"></li>
+        <li style="--a: 108deg"><img src="../photos/img/m61682828-1200.webp" alt="" loading="lazy"></li>
+        <li style="--a: 144deg"><img src="../photos/img/m62050585-1200.webp" alt="" loading="lazy"></li>
+        <li style="--a: 180deg"><img src="../photos/img/m61717891-1200.webp" alt="" loading="lazy"></li>
+        <li style="--a: 216deg"><img src="../photos/img/m61879446-1200.webp" alt="" loading="lazy"></li>
+        <li style="--a: 252deg"><img src="../photos/img/m61853899-1200.webp" alt="" loading="lazy"></li>
+        <li style="--a: 288deg"><img src="../photos/img/m62122886-1200.webp" alt="" loading="lazy"></li>
+        <li style="--a: 324deg"><img src="../photos/img/m61782491-1200.webp" alt="" loading="lazy"></li>
+      </ul>
+      <div class="ask">
+        <h2 data-reveal="lines">Have a room in mind?</h2>
+        <p data-reveal="up">Tell us about the house and the room. We come to see it within a week, free inside the city.</p>
+        <a class="btn btn--primary" href="#visit" data-reveal="up">Book a first visit</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

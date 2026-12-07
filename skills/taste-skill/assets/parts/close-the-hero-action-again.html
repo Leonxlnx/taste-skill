@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>close-the-hero-action-again</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="../sections/sections.css">
+<style>
+/* the demo only: a plain section before the close, standing in for the page's last content section */
+.demo-before .wrap.grid { align-items: center; row-gap: var(--s-7); }
+.demo-before .demo-text { grid-column: 1 / span 5; }
+.demo-before .demo-text p { margin-top: var(--s-4); max-width: 40ch; color: var(--muted); font-size: var(--t-lead); }
+.demo-before figure { grid-column: 7 / -1; margin: 0; aspect-ratio: 3 / 2; border-radius: var(--r-lg); overflow: hidden; }
+.demo-before figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 1023px) { .demo-before :is(.demo-text, figure) { grid-column: 1 / -1; } }
+</style>
+<style data-part>
+/* close-the-hero-action-again: for a page whose hero is one field (a shop's search, a stay finder, a prompt box), the
+   close hands the visitor the same field again instead of a button. Centred in one 720px reading column: the
+   heading, one line, then the field in full (its visible label, a search glyph, the input 64px tall with the button
+   joined inside its right end), the reason under the field when it is sent empty, and one row of four plain links
+   to searches people often make, then the terms. Build it from the hero's own field: the same label, the same
+   button words. It sends where the hero's field sends (GET, a real search page); without script the browser's own
+   required check stands in. The heading rises by line, the field fades up, the links follow in a stagger; the
+   button answers the pointer as every kit button does. On a phone the button drops under the input at full width. */
+[data-part="close-the-hero-action-again"] {
+  text-align: center;
+  & .col { width: min(100%, 720px); margin-inline: auto; display: grid; justify-items: center; }
+  & .col > p.lead { margin-top: var(--s-4); max-width: 48ch; font-size: var(--t-lead); color: var(--muted); }
+  & .find { --error: color-mix(in oklab, #d92d20 72%, var(--ink)); width: 100%; margin-top: var(--head-gap); text-align: left; }
+  & .find .field { gap: var(--s-2); }
+  & .bar { position: relative; display: flex; align-items: center; gap: var(--s-2); min-height: 64px; padding: var(--s-1) var(--s-1) var(--s-1) 56px; border: 1px solid var(--line-strong); border-radius: var(--r-md); background: var(--surface); transition: border-color var(--m-out) var(--m-ease); }
+  & .bar:focus-within { border-color: var(--ink); }
+  & .bar:has(input[aria-invalid="true"]) { border: 2px solid var(--error); }
+  & .glyph { position: absolute; left: var(--s-4); top: 50%; translate: 0 -50%; width: 24px; height: 24px; color: var(--muted); pointer-events: none; }
+  & .bar input { flex: 1 1 auto; min-width: 0; height: 54px; padding: 0; border: 0; border-radius: 0; background: none; font-size: max(16px, var(--t-lead)); }
+  & .bar input:focus-visible { outline: none; }
+  & .bar input[aria-invalid="true"] { border: 0; }
+  & .bar .btn { flex: none; height: 54px; padding-inline: var(--s-5); }
+  & .often { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-2) var(--s-5); margin: var(--s-6) 0 0; padding: 0; list-style: none; }
+  & .often a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: color-mix(in oklab, var(--ink) 40%, transparent); transition: text-decoration-color var(--m-out) var(--m-ease); }
+  & .often a:hover { text-decoration-color: currentColor; transition-duration: var(--m-in); }
+  & .terms { margin-top: var(--s-4); color: var(--muted); }
+}
+@media (max-width: 639px) {
+  [data-part="close-the-hero-action-again"] {
+    & .bar { flex-wrap: wrap; padding: 0; border: 0; background: none; gap: var(--s-3); }
+    & .bar:has(input[aria-invalid="true"]) { border: 0; }
+    & .bar input { flex-basis: 100%; height: 56px; padding: 0 var(--s-4) 0 52px; border: 1px solid var(--line-strong); border-radius: var(--r-md); background: var(--surface); }
+    & .bar input:focus-visible { border-color: var(--ink); }
+    & .bar input[aria-invalid="true"] { border: 2px solid var(--error); }
+    & .glyph { top: 28px; left: var(--s-4); }
+    & .bar .btn { width: 100%; height: 52px; }
+    & .often { gap: 0 var(--s-5); }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section class="demo-before brand-product ground-base">
+  <div class="wrap grid">
+    <div class="demo-text">
+      <h2 data-reveal="lines">Every plant leaves with its care card</h2>
+      <p data-reveal="up">Light, water and repotting on one card, written for the plant in the pot, not for its species.</p>
+    </div>
+    <figure data-reveal="clip"><img src="../photos/img/m61806738-1200.webp" alt="A single monstera leaf in a clear glass vase on white" width="1200" height="800" loading="lazy"></figure>
+  </div>
+</section>
+<section data-part="close-the-hero-action-again" data-align="centre" class="brand-product ground-surface">
+  <div class="wrap"><div class="col">
+    <h2 data-reveal="lines">Find the plant for your corner</h2>
+    <p class="lead" data-reveal="up">Search 600 plants by name, or by the room and its light.</p>
+    <form class="find" role="search" action="/search" method="get" novalidate data-reveal="up">
+      <div class="field">
+        <label for="close-q">Plant name, or a room and its light</label>
+        <div class="bar">
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+          <input id="close-q" name="q" type="search" autocomplete="off" required placeholder="Fern, or a north-facing bedroom" aria-describedby="close-q-error">
+          <button class="btn btn--primary" type="submit">Search plants</button>
+        </div>
+        <p class="field__error" id="close-q-error" hidden>Type a plant's name, or a room such as a dark hallway.</p>
+      </div>
+      <p class="sr-only" role="status" data-form-status></p>
+    </form>
+    <ul class="often" data-reveal="stagger" aria-label="Often searched">
+      <li><a href="/search?q=low+light">Low light</a></li>
+      <li><a href="/search?q=safe+for+cats">Safe for cats</a></li>
+      <li><a href="/search?q=under+25">Under £25</a></li>
+      <li><a href="/search?q=tall+floor+plants">Tall floor plants</a></li>
+    </ul>
+    <p class="terms" data-reveal="up">Delivered in two days, potted and watered.</p>
+  </div></div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+<script type="module">
+for (const form of document.querySelectorAll('[data-part="close-the-hero-action-again"] form.find')) {
+  const input = form.querySelector('input'), error = form.querySelector('.field__error'), status = form.querySelector('[data-form-status]');
+  form.addEventListener('submit', (e) => {
+    if (input.value.trim()) { input.removeAttribute('aria-invalid'); error.hidden = true; status.textContent = 'Searching'; return; }
+    e.preventDefault();
+    input.setAttribute('aria-invalid', 'true'); error.hidden = false; status.textContent = 'One field needs a word: ' + error.textContent; input.focus();
+  });
+}
+</script>
+</body>
+</html>
