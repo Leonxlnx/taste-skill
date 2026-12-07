@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-logos-press-cards-photo-masthead-headline</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-logos-press-cards-photo-masthead-headline: on the dark ground, a heading, then four press cards on three columns each, 24px apart.
+   Each card is a paper card on the dark: the photograph the article ran, square, at its top, then centred under it the
+   publication's masthead in its own lettering, the article's headline and the month at the foot, the four feet on one
+   line. The whole card is the link to the article; the picture grows a little under the pointer. Cards arrive in turn.
+   Two across under 1024px (pictures at 4:3); on a phone the first article stays a card and the other three become
+   rows, a narrow picture beside masthead and headline, so all four read without a sideways row.
+   Headlines as printed, 5 to 10 words; the client's press logos go where the lettered mastheads are. */
+[data-pattern="sec-logos-press-cards-photo-masthead-headline"] {
+  overflow-x: clip;
+  & .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); list-style: none; margin-inline: 0; margin-bottom: 0; padding: 0; }
+  & .cards a { display: flex; flex-direction: column; height: 100%; text-decoration: none; border-radius: var(--r-lg); background: var(--p-bg); color: var(--p-ink); overflow: clip; }
+  & .cards figure { margin: 0; aspect-ratio: 1; position: relative; overflow: clip; }
+  & .cards img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  & .body { flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--s-4); padding: var(--s-6) var(--s-5) var(--s-5); text-align: center; }
+  & .name { font-size: 30px; line-height: 1; min-height: 36px; display: flex; align-items: center; white-space: nowrap; }
+  & .body h3 { font-family: var(--font-text); font-size: 17px; line-height: 1.35; font-weight: 500; letter-spacing: 0; color: inherit; text-wrap: balance; max-width: 22ch; }
+  & .body small { margin-top: auto; padding-top: var(--s-3); font-size: var(--t-small); color: var(--p-muted); }
+  & .w1 { font-family: "Fraunces", serif; font-weight: 600; letter-spacing: -.02em; }
+  & .w2 { font-family: "Archivo", sans-serif; font-weight: 800; font-stretch: 70%; text-transform: uppercase; letter-spacing: .01em; }
+  & .w3 { font-family: "Instrument Serif", serif; font-style: italic; font-size: 1.3em; }
+  & .w6 { font-family: "Geist", sans-serif; font-weight: 500; letter-spacing: -.05em; }
+}
+@media (max-width: 1099px) { [data-pattern="sec-logos-press-cards-photo-masthead-headline"] { & .name { font-size: 25px; } } }
+@media (max-width: 1023px) { [data-pattern="sec-logos-press-cards-photo-masthead-headline"] { & .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } & .cards figure { aspect-ratio: 4 / 3; } & .name { font-size: 30px; } } }
+@media (max-width: 639px) {
+  [data-pattern="sec-logos-press-cards-photo-masthead-headline"] {
+    & .cards { grid-template-columns: minmax(0, 1fr); gap: var(--s-3); }
+    & .cards figure { aspect-ratio: 4 / 3; }
+    & .cards li:not(:first-child) a { flex-direction: row; }
+    & .cards li:not(:first-child) figure { flex: none; width: 116px; aspect-ratio: auto; min-height: 132px; }
+    & .cards li:not(:first-child) .body { align-items: flex-start; text-align: left; gap: var(--s-2); padding: var(--s-4); }
+    & .cards li:not(:first-child) .name { font-size: 22px; min-height: 28px; }
+    & .cards li:not(:first-child) h3 { font-size: 15px; }
+    & .cards li:not(:first-child) small { padding-top: var(--s-2); }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-logos-press-cards-photo-masthead-headline" class="brand-place ground-inverse">
+  <div class="wrap">
+    <h2 data-reveal="lines">Fjellhus in the press</h2>
+    <ul class="cards" data-reveal="stagger">
+      <li><a class="m-zoom" href="/press/nordkant"><figure><img src="../photos/img/m62126290-1200.webp" alt="A timber-lined living room with low sofas facing a wall of windows" loading="lazy"></figure><div class="body"><span class="name w1">Nordkant</span><h3>Twelve rooms and a fjord that does the rest</h3><small>March 2026</small></div></a></li>
+      <li><a class="m-zoom" href="/press/atlas-weekly"><figure><img src="../photos/img/m62125128-1200.webp" alt="A breakfast tray of fruit and eggs beside an open book" loading="lazy"></figure><div class="body"><span class="name w2">Atlas Weekly</span><h3>The quietest hotel breakfast in the north</h3><small>January 2026</small></div></a></li>
+      <li><a class="m-zoom" href="/press/the-slow-road"><figure><img src="../photos/img/m61501320-1200.webp" alt="A dark log sauna with slatted benches and light from a small window" loading="lazy"></figure><div class="body"><span class="name w3">The Slow Road</span><h3>A sauna at the water’s edge, lit by one window</h3><small>November 2025</small></div></a></li>
+      <li><a class="m-zoom" href="/press/meridian"><figure><img src="../photos/img/m61911937-1200.webp" alt="A long dinner table of glasses and candles" loading="lazy"></figure><div class="body"><span class="name w6">meridian</span><h3>Where dinner is one table for twenty-four</h3><small>October 2025</small></div></a></li>
+    </ul>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

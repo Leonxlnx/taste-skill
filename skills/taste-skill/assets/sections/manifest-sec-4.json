@@ -547,5 +547,26 @@
       "scroll:sticky"
     ],
     "summary": "The heading and one line on the left five columns, held in view; on the right six, three partner rows with space between and no cards or rules: the partner's logo in a fixed first column, one sentence on what the two firms do together, and a small link under it. Fewer names, each one explained, for software whose partners are part of the product."
+  },
+  {
+    "id": "sec-logos-press-cards-photo-masthead-headline",
+    "file": "assets/sections/sec-logos-press-cards-photo-masthead-headline.html",
+    "kinds": [
+      "place",
+      "service"
+    ],
+    "form": "logos",
+    "needs": {
+      "press": "3-4 real articles, each with its publication, headline as printed and month",
+      "photos": "the picture each article ran, or the client's own photograph of the same subject",
+      "logos": "the publications' mastheads (lettered names in the demo)",
+      "heading": "up to 5 words"
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:stagger",
+      "hover:zoom"
+    ],
+    "summary": "On the dark ground, four paper cards in a row, each topped by the square photograph its article ran, then centred under it the publication's masthead, the headline as printed and the month on one shared foot line; the whole card links to the article. On a phone the first stays a card and the other three become rows beside a narrow picture. Press that shows what was written, not a strip of grey mastheads."
   }
 ]
