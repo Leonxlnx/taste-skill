@@ -602,7 +602,7 @@ const LISTS = {
     product: 'contrast|contrast|islands|blocks|calm', service: 'calm|calm|blocks|contrast|islands', place: 'calm|calm|islands|contrast|blocks' },
 };
 // an expressive page deals one of the world's button families (assets/expressive/expressive.css), one a page
-const EXPRESSIVE_BUTTONS = 'push|bevel|ribbon|offset';
+const EXPRESSIVE_BUTTONS = 'push|bevel|offset';   // (ribbon out: look-r13, and its deal-drift, note 10)
 // section compositions (system.css, compositions; sections-library.md, Compositions), a pool per section type
 const COMPS = {
   offer: 'list-tall|split-7-5|split-5-7|offset-pair',            // a menu, prices, services, repairs
