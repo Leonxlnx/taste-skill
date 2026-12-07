@@ -1,6 +1,26 @@
 {
  "parts": [
   {
+   "id": "footer-numbered-index",
+   "part": "footer",
+   "file": "assets/parts/footer-numbered-index.html",
+   "kinds": [
+    "product",
+    "service",
+    "software"
+   ],
+   "needs": {
+    "links": "5 to 6 destinations of one or two words",
+    "contact": "the town, the hours and one contact link",
+    "legal": "the legal line and two or three legal links"
+   },
+   "motion": [
+    "reveal:stagger",
+    "hover:row-indents-arrow-appears"
+   ],
+   "summary": "The site's few destinations are the footer: six links set at display size, numbered 1 to 6, one per row in the right half; the name, one line and where to find it sit small in the left third. On hover a row moves 12px in and its arrow appears. The legal line and the social links close it as one quiet row."
+  },
+  {
    "id": "nav-action-block",
    "part": "nav",
    "file": "assets/parts/nav-action-block.html",
