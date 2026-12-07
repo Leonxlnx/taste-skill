@@ -568,5 +568,26 @@
       "hover:zoom"
     ],
     "summary": "On the dark ground, four paper cards in a row, each topped by the square photograph its article ran, then centred under it the publication's masthead, the headline as printed and the month on one shared foot line; the whole card links to the article. On a phone the first stays a card and the other three become rows beside a narrow picture. Press that shows what was written, not a strip of grey mastheads."
+  },
+  {
+    "id": "sec-logos-press-names-each-with-one-line",
+    "file": "assets/sections/sec-logos-press-names-each-with-one-line.html",
+    "kinds": [
+      "product",
+      "place",
+      "software"
+    ],
+    "form": "logos",
+    "needs": {
+      "press": "6-8 real articles, each with one line it printed (8-14 words, as printed) and the month",
+      "logos": "the publications' mastheads (lettered names in the demo)",
+      "heading": "up to 5 words"
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:stagger",
+      "hover:fill"
+    ],
+    "summary": "Eight quiet tiles, four across: in each the publication's masthead at the top and, at the foot, one line it printed and the month, the lines on one shared foot; the whole tile links to the article. No pictures: eight letterings are the visual and each line says what was written. On a phone the first four tiles, masthead and month on one line over the quote. A press strip that says something."
   }
 ]
