@@ -26,7 +26,7 @@
 .rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); }
 .drive { position: relative; overflow: hidden; border-radius: var(--r-lg); background: var(--surface); height: 100%; min-height: 380px; }
 .drive img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-@media (max-width: 1023px) { .drive { margin-top: var(--s-7); } }
+@media (max-width: 1023px) { .drive { margin-top: var(--s-7); height: 380px; } }   /* a fixed height: 100% of a stretched one-column item plus the margin ran into the padding (cramped) */
 </style>
 </head>
 <body>
@@ -63,7 +63,7 @@
   <section class="section" id="build" aria-labelledby="build-h">
     <div class="wrap grid">
       <div class="span-5">
-        <div class="section-head"><h2 id="build-h">Seven gears inside the hub. <span class="muted">Nothing to clean, nothing to slip.</span></h2></div>
+        <div class="section-head"><h2 id="build-h">Seven gears inside the hub</h2></div>
         <ul class="rows">
           <li><span class="rows__name">Frame<small>Steel, brazed in Utrecht</small></span><span class="rows__value">16.8 kg</span></li>
           <li><span class="rows__name">Gears<small>Seven, sealed in the rear hub</small></span><span class="rows__value">7</span></li>
@@ -82,7 +82,7 @@
     <div class="grid">
       <div class="span-6 stack-5"><a class="nav__logo" href="#top">Halden</a></div>
       <div class="span-3 start-7 footer__col"><h4>Bikes</h4><ul><li><a href="#build">City 7</a></li><li><a href="#build">Cargo</a></li><li><a href="#build">Accessories</a></li></ul></div>
-      <div class="span-3 footer__col"><h4>Workshop</h4><ul><li>Oudegracht 212, Utrecht</li><li><a href="#build">Book a service</a></li></ul></div>
+      <div class="span-3 footer__col"><h4>Workshop</h4><ul><li>On the Oudegracht, Utrecht</li><li><a href="#build">Book a service</a></li></ul></div>
     </div>
     <div class="footer__legal"><span>&copy; 2026 Halden Fietsen B.V.</span></div>
   </div>

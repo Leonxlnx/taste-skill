@@ -33,9 +33,9 @@
 .week__day { position: relative; border-radius: 8px; background: #f4f5f5; }
 .week__day > b { position: absolute; top: 8px; left: 8px; font-weight: 500; color: #5d6669; }
 .week__day.is-today > b { color: var(--accent); }
-.week__ev { position: absolute; left: 6px; right: 6px; top: var(--t); height: var(--h); border-radius: 6px; padding: 6px 7px; background: color-mix(in oklab, var(--accent) 14%, #fff); color: #0d4d55; font-size: 12px; line-height: 1.25; overflow: hidden; }
-.week__ev--task { background: #fff; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .1); color: #1d2427; }
-.week__ev--trip { background: var(--accent); color: #fff; }
+.week__ev { position: absolute; left: 6px; right: 6px; top: var(--t); height: var(--h); padding: 2px 0 0 8px; border-left: 3px solid var(--accent); color: #0d4d55; font-size: 12px; font-style: normal; line-height: 1.25; overflow: hidden; }
+.week__ev--task { border-left-style: dotted; color: #1d2427; }
+.week__ev--trip { border-left-color: #1d2427; color: #1d2427; font-weight: 500; }
 @media (max-width: 1023px) { .week { margin-top: var(--s-7); } }
 @media (max-width: 639px) { .week__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } .week__day:nth-child(n+4) { display: none; } }
 </style>
@@ -67,7 +67,7 @@
       </div>
       <div class="hero__text" data-enter-copy>
         <h1 id="hero-h">Plan the week in one calm view</h1>
-        <p class="hero__lead">Meetings, tasks and travel on one timeline, on Mac, iPad and iPhone.</p>
+        <p class="hero__lead">A calendar for meetings, tasks and travel, on Mac, iPad and iPhone.</p>
         <div class="btn-row"><a class="btn btn--primary" href="#week">Download for Mac</a><a class="btn btn--secondary" href="#week">Get it for iPhone</a></div>
         <p class="hb-note">Free for 14 days, then $4 a month</p>
       </div>
@@ -77,7 +77,7 @@
   <section class="section" id="week" aria-labelledby="week-h">
     <div class="wrap grid grid--middle">
       <div class="span-5">
-        <div class="section-head"><h2 id="week-h">Tasks sit beside the meetings. <span class="muted">So the day shows what is left.</span></h2></div>
+        <div class="section-head"><h2 id="week-h">Tasks beside the meetings</h2></div>
         <ul class="rows">
           <li><span class="rows__name">Drag a task into the day<small>It takes the time it needs</small></span><span class="rows__value">Tasks</span></li>
           <li><span class="rows__name">Flights from your email<small>Times in the zone you land in</small></span><span class="rows__value">Travel</span></li>

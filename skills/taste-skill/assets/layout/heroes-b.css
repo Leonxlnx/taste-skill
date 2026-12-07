@@ -69,8 +69,9 @@ main > .hero--centred-statement { height: clamp(calc(var(--vh100, 100svh) * .72 
    (columns 8-12). The field is the brand colour deepened to oklch lightness .45 at most so the white words keep 7:1
    whatever accent is dealt; the buttons on it are white and outlined white. The h1 is capped at 16.5cqi of its
    column so it keeps two lines at 1024. Below 1024 the halves stack: the photograph first (40% of a tablet's
-   screen, 32% of a phone's), then the field, the hero as tall as that. */
-main > .hero--split-halves { height: var(--vh100, 100svh); min-height: 600px; padding: var(--nav) 0 0;
+   screen, 32% of a phone's), then the field, the hero as tall as that. On a desktop the hero is 95% of the screen, the
+   next section's ground under it. */
+main > .hero--split-halves { height: calc(var(--vh100, 100svh) * .95); min-height: 600px; padding: var(--nav) 0 0;   /* 95% of the screen: a half picture that is not full bleed ends over the hero content line, 24px above the fold (SR-1 T4) */
   --bg: oklch(from var(--p-accent) min(l, .45) c h); --ink: #ffffff; --accent: #ffffff; --action: #ffffff; --action-ink: oklch(from var(--p-accent) min(l, .45) c h); }
 main > .hero--split-halves > .edge-photo { top: var(--nav); height: auto; bottom: 0; overflow: hidden; }
 .hb-halves__pic img { width: 100%; height: 100%; object-fit: cover; object-position: var(--ly-pos, 50% 50%); }
@@ -103,27 +104,32 @@ main > .hero--split-halves > .wrap { height: 100%; }
 }
 
 /* ------------------------------------------------------------ object-then-words
-   One object centred in the upper half (an app icon, a mark, a drawing or a render, 208px here: 14% of the width,
-   with air round it), the h1 centred under it at 72px on two lines, one line, two buttons and a short note.
-   The object is the motion (heroes-b.js data-hb-turn: the icon's day turns once). A phone keeps the order. */
-:root main > .hero.hero.hero--object-then-words { height: clamp(calc(var(--vh100, 100svh) * .72 + 2px), calc(56vw + 360px), var(--vh100, 100svh)); min-height: 640px; padding: var(--nav) 0 0; }
-.hero--object-then-words > .wrap { height: 100%; }
-.hero--object-then-words .hero__in { height: 100%; justify-content: center; align-items: center; text-align: center; padding-bottom: var(--s-8); }
-.hb-object { flex: none; margin-bottom: var(--s-7); }
-:root .hero.hero--object-then-words h1 { font-size: var(--hb-h1-object); line-height: 1.04; width: auto; max-width: 13em; margin-inline: auto; letter-spacing: -0.03em; }
+   One object centred in the upper half (an app icon, a mark, a drawing or a render, 192px here, with air round it),
+   the h1 centred under it at 72px (one line at 1440 when it fits, two at most), one line, two buttons and a short
+   note. The object is the motion (heroes-b.js data-hb-turn: the icon's day turns once). A phone keeps the order.
+   The air above and under the stack is the section's padding (13% and 20% of the screen: the gate's empty-area counts
+   padding as air up to a quarter screen a side), and the hero is as tall as that: about 89% of a 900px screen, the next
+   section's ground under it. Air inside the content box would be counted: the object's rows are narrow, and a run of
+   narrow rows a quarter screen tall (the object plus a gap above it) FAILs. */
+main > .hero--object-then-words { height: auto; padding: calc(var(--nav) + var(--vh100, 100svh) * .13) 0 calc(var(--vh100, 100svh) * .2); }
+.hero--object-then-words .hero__in { justify-content: center; align-items: center; text-align: center; }
+.hb-object { flex: none; margin-bottom: var(--s-6); }
+:root .hero.hero--object-then-words h1 { font-size: var(--hb-h1-object); line-height: 1.04; width: auto; max-width: 16em; margin-inline: auto; letter-spacing: -0.03em; }
 .hero--object-then-words .hero__lead { margin: var(--s-5) auto 0; max-width: 36em; }
 .hero--object-then-words .btn-row { justify-content: center; margin-top: var(--s-6); }
 .hb-note { margin-top: var(--s-4); font-size: var(--t-small); color: var(--muted); }
+/* a portrait tablet ends the hero sooner, so the next section's heading stands whole on the first screen */
+@media (min-width: 640px) and (max-aspect-ratio: 4/5) { main > .hero--object-then-words { padding-bottom: calc(var(--vh100, 100svh) * .1); } }
 /* the app icon: a squircle-ish tile with the day and the date, its only colour the accent */
-.hb-icon { position: relative; width: 208px; aspect-ratio: 1; border-radius: 22.5%; display: grid; grid-template-rows: auto 1fr; justify-items: center; overflow: hidden;
+.hb-icon { position: relative; width: 192px; aspect-ratio: 1; border-radius: 22.5%; display: grid; grid-template-rows: auto 1fr; justify-items: center; overflow: hidden;
   background: linear-gradient(180deg, #ffffff, #f3f4f4); color: var(--p-ink);
   box-shadow: inset 0 0 0 1px rgb(0 0 0 / .06), 0 1px 2px rgb(0 0 0 / .06), 0 22px 40px -22px rgb(20 30 35 / .45); }
-.hb-icon__day { margin-top: 15%; font: 600 26px/1 var(--font-text); letter-spacing: -0.01em; color: var(--accent); }
+.hb-icon__day { margin-top: 15%; font: 600 24px/1 var(--font-text); letter-spacing: -0.01em; color: var(--accent); }
 .hb-icon__num { position: relative; display: grid; place-items: center; width: 100%; overflow: hidden; }
-.hb-icon__num > span { grid-area: 1 / 1; font: 500 112px/1 var(--font-display); letter-spacing: -0.05em; font-variant-numeric: tabular-nums; translate: -2% -6%; }
+.hb-icon__num > span { grid-area: 1 / 1; font: 500 104px/1 var(--font-display); letter-spacing: -0.05em; font-variant-numeric: tabular-nums; translate: -2% -6%; }
 @media (max-width: 639px) {
-  :root main > .hero.hero.hero--object-then-words { height: auto; min-height: var(--vh100, 100svh); }
-  .hero--object-then-words .hero__in { min-height: calc(var(--vh100, 100svh) - var(--nav)); padding: var(--s-7) 0 var(--s-7); }
+  main > .hero--object-then-words { height: auto; min-height: var(--vh100, 100svh); max-height: none; padding: var(--nav) 0 0; }   /* past a 320 phone the hero grows, never runs into the next section */
+  :root .hero--object-then-words > .wrap > .hero__in { min-height: calc(var(--vh100, 100svh) - var(--nav)); padding: var(--s-7) 0 var(--s-7); }   /* centred in the screen: over system.css's .hero-text min-height 0 */
   .hb-object { margin-bottom: var(--s-6); }
   .hb-icon { width: 168px; }
   .hb-icon__day { font-size: 21px; }
@@ -134,74 +140,81 @@ main > .hero--split-halves > .wrap { height: 100%; }
 
 /* ------------------------------------------------------------ prompt-centre
    The product's own input is the action: a centred h1 (68px, one or two lines), one line, then the field itself
-   (760px wide, a send button at its right end, the data source it reads at its left) and four example chips under
-   it, on a ground panel inset 8px from the screen's edges (an SVG layer, radius 24). The placeholder types the
-   examples one after another (heroes-b.js data-hb-type, about 55ms a letter); a chip fills the field. */
-main > .hero--prompt-centre { height: clamp(calc(var(--vh100, 100svh) * .72 + 2px), calc(56vw + 360px), var(--vh100, 100svh)); min-height: 640px; padding: var(--nav) 0 var(--near); }
-.hb-ground { position: absolute; z-index: -1; inset: var(--nav) var(--near) var(--near); width: calc(100% - 2 * var(--near)); height: calc(100% - var(--nav) - var(--near));
-  border-radius: 24px; display: block; }
-.hero--prompt-centre > .wrap { height: 100%; }
-.hero--prompt-centre .hero__in { height: 100%; }
-.hb-prompt { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding-bottom: var(--s-6); }
-/* the answers it gave, cut by the panel's foot: four tiles of one family, no words to read beyond a title */
-.hb-strip { flex: none; height: 128px; overflow: hidden; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); margin: 0; }
-.hb-strip > figure { margin: 0; height: 168px; padding: 14px 16px; border-radius: 16px 16px 0 0; background: color-mix(in oklab, var(--surface) 80%, var(--ink) 6%);
-  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 9%, transparent); display: grid; grid-template-rows: auto 1fr; gap: 10px; }
-.hb-strip figcaption { font-size: var(--t-small); color: var(--muted); }
-.hb-strip svg { width: 100%; height: 100%; display: block; }
+   (half the container wide at 1200 up, the container below: the textarea is the box, named by the data source it
+   reads at its left foot, an Ask button at its right foot) and four example chips under it, on a full-bleed gradient
+   ground (the section's own background: a layer must span the screen, an inset panel FAILs the gate's container
+   edges). A row of the databases it reads stands on the hero's foot. The placeholder types the examples one after
+   another (heroes-b.js data-hb-type, about 55ms a letter); a chip fills the field.
+   The air above and under the words is the section's padding (24% of the screen a side, 20% under on a short screen:
+   the gate's empty-area counts padding as air up to a quarter screen), the foot row in the bottom padding; the hero
+   fills a landscape screen and is three quarters of a portrait one, where the next section's answers rise into the
+   fold (the archetype's results row). */
+main > .hero--prompt-centre { --hb-pt: calc(var(--vh100, 100svh) * .24); --hb-pb: calc(var(--vh100, 100svh) * .24);
+  display: flex; flex-direction: column; justify-content: center; height: auto; min-height: var(--vh100, 100svh); max-height: none; padding: var(--hb-pt) 0 var(--hb-pb);
+  background: linear-gradient(180deg, var(--bg) 0%, #121a2b 38%, #17283f 78%, #1d3550 100%); }
+.hb-prompt { display: flex; flex-direction: column; align-items: center; text-align: center; }
 :root .hero.hero--prompt-centre h1 { font-size: var(--hb-h1-prompt); line-height: 1.04; width: auto; max-width: 14em; margin-inline: auto; letter-spacing: -0.03em; }
 .hero--prompt-centre .hero__lead { margin: var(--s-4) auto 0; max-width: 40em; }
-.hb-ask { width: min(100%, 760px); margin-top: var(--s-7); display: grid; gap: var(--s-4); text-align: left; }
-.hb-ask__field { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; gap: var(--s-3) var(--s-3); padding: 18px 18px 14px 22px;
-  border-radius: 20px; background: color-mix(in oklab, var(--surface) 86%, var(--ink)); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 14%, transparent);
-  transition: box-shadow var(--dur) var(--ease); }
-.hb-ask__field:focus-within { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 70%, transparent); }
-.hb-ask__field textarea { grid-column: 1 / -1; min-height: 56px; resize: none; border: 0; outline: 0; padding: 0; background: none; color: var(--ink);
-  font: 400 19px/1.45 var(--font-text); }
+.hb-ask { width: 50%; margin-top: var(--s-7); display: grid; gap: var(--s-4); text-align: left; }   /* half the container: a wider box must reach both container lines (SR-6 T6) */
+.hb-ask__field { position: relative; }
+.hb-ask__field textarea { display: block; width: 100%; min-height: 136px; resize: none; border: 0; outline: 0; margin: 0; padding: 20px 22px 68px; border-radius: 20px;
+  background: color-mix(in oklab, var(--surface) 86%, var(--ink)); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 14%, transparent); color: var(--ink);
+  font: 400 19px/1.45 var(--font-text); transition: box-shadow var(--dur) var(--ease); }
+.hb-ask__field textarea:focus { box-shadow: inset 0 0 0 2px var(--action); }   /* the kit's ring strength, drawn inside the box */
 .hb-ask__field textarea::placeholder { color: color-mix(in oklab, var(--ink) 55%, transparent); }
-.hb-ask__src { align-self: center; display: inline-flex; align-items: center; gap: var(--s-2); font-size: var(--t-small); color: var(--muted); }
-.hb-ask__src svg { width: 16px; height: 16px; }
-.hb-ask__go { width: 40px; height: 40px; border-radius: 50%; border: 0; display: grid; place-items: center; background: var(--action); color: var(--action-ink); cursor: pointer;
-  transition: background-color var(--dur) var(--ease); }
+.hb-ask__bar { position: absolute; left: 22px; right: 14px; bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); pointer-events: none; }
+.hb-ask__bar > * { pointer-events: auto; }
+.hb-ask__src { display: inline-flex; align-items: center; gap: var(--s-2); font-size: var(--t-small); color: var(--muted); }
+.hb-ask__src svg { width: 16px; height: 16px; flex: none; }
+.hb-ask__go { height: 40px; padding: 0 14px 0 18px; border-radius: 999px; border: 0; display: inline-flex; align-items: center; gap: 6px; background: var(--action); color: var(--action-ink);
+  font: 500 var(--t-small)/1 var(--font-text); cursor: pointer; transition: background-color var(--dur) var(--ease); }
 .hb-ask__go:hover { background: color-mix(in oklab, var(--action) 84%, var(--bg)); }
-.hb-ask__go svg { width: 18px; height: 18px; transition: translate var(--dur) var(--ease); }
+.hb-ask__go svg { width: 16px; height: 16px; transition: translate var(--dur) var(--ease); }
 .hb-ask__go:hover svg { translate: 0 -2px; }
-.hb-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
+.hb-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-2); }
 .hb-chips button { height: 34px; padding: 0 14px; border-radius: 999px; border: 0; background: color-mix(in oklab, var(--ink) 8%, transparent); color: var(--ink);
   font: 500 var(--t-small)/1 var(--font-text); cursor: pointer; transition: background-color var(--dur) var(--ease); }
 .hb-chips button:hover { background: color-mix(in oklab, var(--ink) 15%, transparent); }
-@media (max-width: 1023px) { .hb-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); } .hb-strip > figure:nth-child(4) { display: none; } }
+/* the databases it reads, on the hero's foot (in the bottom padding: the .wrap fills the padded box and is the row's
+   containing block), names in the ink, no logos; one centred line as wide as its words (a centred line wider than half
+   the container FAILs SR-6 T4) */
+main > .hero--prompt-centre > .wrap { flex: 1 1 auto; justify-content: center; }
+.hero--prompt-centre .hero__in { position: static; }
+.hb-works { position: absolute; left: 50%; bottom: calc(var(--s-6) - var(--hb-pb)); translate: -50% 0; width: max-content; max-width: 100%; margin: 0; text-align: center;
+  font-size: var(--t-small); color: var(--muted); }
+.hb-works b { font-weight: 500; color: var(--ink); margin-left: var(--s-5); }
+@media (max-width: 1199px) { .hb-ask { width: 100%; } }
+@media (max-height: 800px) { main > .hero--prompt-centre { --hb-pb: calc(var(--vh100, 100svh) * .2); } }
+@media (min-width: 640px) and (max-aspect-ratio: 4/5) { main > .hero--prompt-centre { --hb-pt: calc(var(--vh100, 100svh) * .2); --hb-pb: calc(var(--vh100, 100svh) * .2); min-height: calc(var(--vh100, 100svh) * .75); } }
 @media (max-width: 639px) {
-  main > .hero--prompt-centre { height: auto; min-height: var(--vh100, 100svh); }
-  .hb-ground { border-radius: 18px; }
-  .hero--prompt-centre .hero__in { min-height: calc(var(--vh100, 100svh) - var(--nav) - var(--near)); }
-  .hb-prompt { padding: var(--s-7) 0 var(--s-5); }
-  .hb-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); height: 96px; }
-  .hb-strip > figure:nth-child(n+3) { display: none; }
+  main > .hero--prompt-centre { --hb-pb: calc(var(--vh100, 100svh) * .2); }
   .hb-ask { margin-top: var(--s-6); }
-  .hb-ask__field { padding: 16px 14px 12px 16px; border-radius: 16px; }
-  .hb-ask__field textarea { font-size: 17px; min-height: 76px; }
-  .hb-chips li:nth-child(n+4) { display: none; }
+  .hb-ask__field textarea { font-size: 17px; min-height: 150px; padding: 16px 16px 64px; border-radius: 16px; }
+  .hb-ask__bar { left: 16px; right: 12px; bottom: 12px; }
+  .hb-chips button:nth-child(n+4), .hb-works b:nth-of-type(n+4) { display: none; }
+  .hb-works { bottom: calc(var(--s-5) - var(--hb-pb)); }
+  .hb-works b { margin-left: var(--s-4); }
 }
 
 /* ------------------------------------------------------------ object-stage
    The product's name and one line centred at the top, two pills, and the product itself large beneath on the
-   page's ground (a cut-out or a render with its floor shadow, never boxed): 1000px wide at 1440 (69%), its base on
-   the fold. A phone gives it the width (92%) under the words. */
-main > .hero--object-stage { height: clamp(calc(var(--vh100, 100svh) * .72 + 2px), calc(56vw + 360px), var(--vh100, 100svh)); min-height: 640px; padding: calc(var(--nav) + var(--s-8)) 0 0; overflow: hidden; }
+   page's ground (a cut-out or a render with its floor shadow, never boxed): the picture's box spans the container
+   (a wide picture reaches both container lines, SR-6 T6) and holds the render whole (object-fit: contain, its base on
+   the box's foot), about 950px drawn at 1440; the box ends 24px over the fold (SR-1 T4: a picture that is not full
+   bleed ends on the hero's content line). A phone gives it the width under the words. */
+main > .hero--object-stage { height: clamp(calc(var(--vh100, 100svh) * .72 + 2px), calc(56vw + 360px), var(--vh100, 100svh)); min-height: 640px; padding: calc(var(--nav) + var(--s-8)) 0 var(--s-6); overflow: hidden; }
 .hero--object-stage > .wrap { height: 100%; }
 .hero--object-stage .hero__in { height: 100%; align-items: center; text-align: center; }
 :root .hero.hero--object-stage h1 { font-size: var(--hb-h1-stage); line-height: 1.04; width: auto; max-width: 16em; margin-inline: auto; letter-spacing: -0.025em; }
 .hero--object-stage .hero__lead { margin: var(--s-4) auto 0; max-width: 40em; }
 .hero--object-stage .btn-row { justify-content: center; margin-top: var(--s-5); }
-.hb-stage { position: relative; flex: 1 1 auto; min-height: 0; width: min(100%, 1000px); margin-top: var(--s-6); }
-.hb-stage > img { position: absolute; left: 50%; bottom: -2%; translate: -50% 0; width: 100%; height: auto; max-height: 100%; object-fit: contain; object-position: 50% 100%; }
-@media (max-width: 1023px) { .hb-stage { width: 100%; } }
+.hb-stage { position: relative; flex: 1 1 auto; min-height: 0; width: 100%; margin-top: var(--s-6); }
+.hb-stage > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
 @media (max-width: 639px) {
   main > .hero--object-stage { height: auto; min-height: var(--vh100, 100svh); padding-top: calc(var(--nav) + var(--s-7)); }
-  .hero--object-stage .hero__in { min-height: calc(var(--vh100, 100svh) - var(--nav) - var(--s-7)); }
+  .hero--object-stage .hero__in { min-height: calc(var(--vh100, 100svh) - var(--nav) - var(--s-7) - var(--s-6)); }
   .hb-stage { min-height: 220px; margin-top: var(--s-5); }
-  .hb-stage > img { top: 50%; bottom: auto; translate: -50% -50%; }
+  .hb-stage > img { object-position: 50% 50%; }
 }
 
 /* ------------------------------------------------------------ object-flank
@@ -211,8 +224,11 @@ main > .hero--object-stage { height: clamp(calc(var(--vh100, 100svh) * .72 + 2px
    the price and pill on one row. */
 main > .hero--object-flank { height: clamp(calc(var(--vh100, 100svh) * .72 + 2px), calc(56vw + 360px), var(--vh100, 100svh)); min-height: 600px; padding: var(--nav) 0 0; overflow: hidden; }
 .hero--object-flank > .wrap { height: 100%; }
+.hero--object-flank .hero__in { height: 100%; }
+/* the h1 is small by design (52px): every h2 on the page stays under it (the gate's heading-scale), 85% of it */
+:root:has(main > .hero--object-flank) { --t-h2: min(clamp(28px, calc(32px + (100vw - 390px) * 24 / 1050), 56px), calc(var(--hb-h1-flank) * .85)); }
 .hb-flank { position: relative; height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
-.hb-flank__obj { position: absolute; z-index: -1; left: 50%; top: 4%; bottom: 3%; translate: -50% 0; width: min(62vw, 1000px); }
+.hb-flank__obj { position: absolute; z-index: -1; inset: 4% 0 3%; }   /* the picture box spans the container (SR-6 T6); the render is drawn by its height, about 57% of the width */
 .hb-flank__obj img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
 .hb-flank__name { align-self: center; }
 :root .hero.hero--object-flank h1 { font-size: var(--hb-h1-flank); line-height: 1.06; width: auto; max-width: 8.5em; letter-spacing: -0.02em; font-weight: 500; }
@@ -222,14 +238,14 @@ main > .hero--object-flank { height: clamp(calc(var(--vh100, 100svh) * .72 + 2px
 .hb-flank__price small { font-size: var(--t-small); font-weight: 400; color: var(--muted); }
 .hero--object-flank .btn { height: var(--btn-h-sm); padding-inline: var(--s-4); font-size: var(--t-small); }
 @media (max-width: 1023px) {
-  .hb-flank__obj { width: 76vw; top: 10%; bottom: 14%; }
+  .hb-flank__obj { top: 10%; bottom: 14%; }
   .hb-flank { align-items: end; padding-bottom: var(--s-7); }
   .hb-flank__name { align-self: end; }
 }
 @media (max-width: 639px) {
   main > .hero--object-flank { height: auto; min-height: var(--vh100, 100svh); }
   .hb-flank { min-height: calc(var(--vh100, 100svh) - var(--nav)); grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(260px, 1fr) auto auto; align-items: end; row-gap: var(--s-5); padding-bottom: var(--s-6); }
-  .hb-flank__obj { position: relative; z-index: 0; left: auto; top: auto; bottom: auto; translate: none; width: 100%; height: 100%; grid-row: 1; }
+  .hb-flank__obj { position: relative; z-index: 0; inset: auto; width: 100%; height: 100%; grid-row: 1; }
   .hb-flank__obj img { position: absolute; inset: 0; object-position: 50% 62%; }
   :root .hero.hero--object-flank h1 { max-width: none; }
   .hb-flank__buy { justify-self: stretch; justify-content: space-between; }
@@ -246,14 +262,14 @@ main > .hero--object-flank { height: clamp(calc(var(--vh100, 100svh) * .72 + 2px
    one is the same size. The pictures are the kit's edge photos (.colour-half > .edge-photo: one half each). No scrim: each title stands on a dark, calm part of its picture (the crop is chosen for
    it). From 768 down the pictures stack inside the screen, 55% and 45% of it under the bar, each title at its top (both
    phone crops keep the lamps clear of the titles). */
-main > .hero--diptych { position: relative; height: var(--vh100, 100svh); min-height: 600px; padding: var(--nav) 0 0; overflow: clip; background: #1b2530; }
+main > .hero--diptych { position: relative; height: calc(var(--vh100, 100svh) * .95); min-height: 600px; padding: var(--nav) 0 0; overflow: clip; background: #1b2530; }
 .hero--diptych > .hb-dip__pic { position: absolute; z-index: 0; top: var(--nav); bottom: 0; width: 50%; height: auto; overflow: hidden; }
 /* system.css places every .colour-half picture with .colour-half:nth-child(odd of .colour-half) > .edge-photo (0,4,0) */
 main > .hero.hero--diptych > .hb-dip__pic.edge-photo:nth-of-type(1) { inset-inline: 0 auto; }
 main > .hero.hero--diptych > .hb-dip__pic.edge-photo:nth-of-type(2) { inset-inline: auto 0; }
 .hero--diptych > .hb-dip__pic > img { width: 100%; height: 100%; object-fit: cover; object-position: var(--ly-pos, 50% 50%);
   transition: scale 1200ms var(--m-out-ease, cubic-bezier(.16, 1, .3, 1)); }
-.hero--diptych > .wrap { position: relative; z-index: 1; height: 100%; }
+.hero--diptych > .wrap { position: relative; z-index: 1; height: 100%; }   /* the hero is 95% of the screen: half pictures that are not full bleed end over the hero content line, 24px above the fold (SR-1 T4) */
 .hero--diptych > .wrap { container-type: inline-size; --hb-dip-cap: 4.55cqi; }
 .hb-dip__labels { height: 100%; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start;
   padding-top: var(--s-8); --ink: #ffffff; --muted: #ffffff; color: #fff; }

@@ -126,15 +126,15 @@
    },
    "grid": {
     "markup": "section.hero.hero--split-halves.colour-half.ground-brand > .edge-photo (the photograph) + .wrap > .hero-text.edge-copy (the words): the kit's colour-half, which the gate's edge-picture and edge-words rules read",
-    "photo": "x 0-720 from under the bar to the fold (.edge-photo, top: the nav), object-fit cover (set --ly-pos so the subject survives the square)",
+    "photo": "x 0-720 from under the bar to the hero's foot (.edge-photo, top: the nav), object-fit cover (set --ly-pos so the subject survives the square); on a desktop the hero is 95% of the screen, so the half picture ends over the content line 24px above the fold (the gate's SR-1 T4 FAILs a half picture on the fold)",
     "field": "the section's ground: oklch(from the accent, lightness .45 at most) with white ink, so any dealt accent holds 7:1; the words on columns 8-12 (x 841), centred in the height",
     "h1": "min(84px, 16.5cqi of the words' column): 84 at 1440, 57 at 1024, two lines",
     "actions": "two kit buttons: the primary white with the field's colour as its words, the secondary outlined white (overriding system.css's brand-ground pair, whose inverse action may be the accent itself); then the address and hours in 14px",
     "below": "under 1024 the halves stack: the photograph first (40% of a tablet's screen, 32% of a phone's), then the field, the hero as tall as that"
    },
    "at1440": {
-    "hero": "900px tall: the photograph 720 x 828 at x 0, y 72; the field the right half.",
-    "h1": "84px on 2 lines. Box 519 x 165px at x 841, y 242.",
+    "hero": "855px tall (95% of the screen): the photograph 720 x 783 at x 0, y 72; the field the right half; the next section's ground under both.",
+    "h1": "84px on 2 lines. Box 519 x 165px at x 841, y 220.",
     "lead": "20px on 3 lines, 385 wide.",
     "actions": "two 44px buttons 48px under the lead; the address and hours 64px under them."
    },
@@ -176,7 +176,7 @@
    "name": "Object on top, words under it",
    "from": "App, devtool, studio and service sites that stand one object in the upper middle (an app icon, a mascot, a drawing, a turning render, a terminal) and centre the headline and buttons under it",
    "demo": "hero-object-then-words.html",
-   "job": "One object that is the offer (the app's icon, the product's mark, the studio's drawing) stands centred in the upper half with air round it; the h1 at 72px on two lines, one line, two buttons and a short note follow centred under it. The object carries the hero's motion; the words never compete with it.",
+   "job": "One object that is the offer (the app's icon, the product's mark, the studio's drawing) stands centred in the upper half with air round it; the h1 at 72px (one line when it fits, two at most), one line, two buttons and a short note follow centred under it. The object carries the hero's motion; the words never compete with it.",
    "types": {
     "software": 3,
     "service": 2,
@@ -199,21 +199,21 @@
      2,
      3
     ],
-    "maxChars": 34
+    "maxChars": 40
    },
    "grid": {
-    "object": "centred, 200-520px wide (the icon 208px), its top about 150px under the bar, 48px above the h1",
-    "h1": "centred, at most 13em (936px at 1440)",
+    "object": "centred, 192px for an app icon (a drawing or render up to 520px wide only when it covers half the container: the gate counts a quarter screen of narrow rows as empty), its top at the section's padding, 32px above the h1",
+    "h1": "centred, at most 16em (one line at 1440 for the demo's 30 characters)",
     "lead": "one line at 1440 (at most 36em), centred, 24px under the h1",
     "actions": "two pills centred 32px under the lead; a 14px note under them (the price or the terms)",
-    "below": "a phone keeps the order: the object at 168px, the h1 at 40px, the buttons full width; a tall tablet ends the hero at 56vw + 360px"
+    "below": "the air above and under the stack is the section's padding (13% and 20% of the screen; 10% under it on a portrait tablet so the next heading stands whole on the first screen), never air inside the content box; a phone keeps the order: the object at 168px, the h1 at 40px, the buttons full width, centred in the screen"
    },
    "at1440": {
-    "hero": "900px tall. Content edges at x 80 and 1360.",
-    "object": "208 × 208px centred, top at y 152.",
-    "h1": "72px on 2 lines. Box 936 × 150px at x 252, y 423.",
-    "lead": "20px on 1 line. Box 720 × 30px at x 360, y 597.",
-    "buttons": "two 44px pills from x 551, y 659; the note at y 719."
+    "hero": "836px tall (the next section's ground under it). Content edges at x 80 and 1360.",
+    "object": "192 × 192px centred, top at y 189.",
+    "h1": "72px on 1 line. Box 993 × 75px at x 224, y 413.",
+    "lead": "20px on 1 line, 720px wide, centred, 24px under the h1.",
+    "buttons": "two 44px pills centred at y 574; the note at y 634."
    },
    "at390": {
     "hero": "844px tall. Content edges at x 24 and 366.",
@@ -244,8 +244,7 @@
     "a third button"
    ],
    "scales": [
-    "quiet",
-    "large"
+    "quiet"
    ],
    "aligns": [
     "centre"
@@ -264,7 +263,7 @@
    "name": "Centred prompt field",
    "from": "AI tools whose product starts from a typed request: a centred headline over the product's own input field, example chips under it, on a gradient or film ground; results cut by the fold",
    "demo": "hero-prompt-centre.html",
-   "job": "The product's own input is the hero's action: a centred h1 (68px, one or two lines), one line, then a real field 760px wide (what it reads at its left end, a send button at its right) with four example chips under it, on a ground panel inset 8px from the screen's edges. A strip of four answers it gave stands on the panel's foot, cut by it. Only for a product that really starts from a typed request.",
+   "job": "The product's own input is the hero's action: a centred h1 (68px, one or two lines), one line, then a real field half the container wide (the textarea is the box, named by the data source it reads at its left foot, an Ask button at its right foot) with four example chips under it, on a full-bleed gradient ground; a row of the databases it reads on the hero's foot. Only for a product that really starts from a typed request.",
    "types": {
     "software": 3,
     "gaming": 0,
@@ -292,24 +291,24 @@
     "maxChars": 40
    },
    "grid": {
-    "ground": "an SVG gradient panel (a layer, svg.hb-ground) inset 8px from the left, right and bottom edges, from under the bar, radius 24; a dark page, tech only",
+    "ground": "a full-bleed gradient as the section's own background (from the page's ground under the bar to a deep blue at the foot); a dark page, tech only. An inset panel as a layer FAILs the gate's container edges (a layer spans the screen)",
     "h1": "centred, at most 14em",
-    "field": "a form (role search) 760px wide, 48px under the lead: a textarea at 19px, the source it reads (an icon and 14px words) at its left foot, a 40px round send button at its right foot; radius 20",
-    "chips": "four example buttons centred 16px under the field; a click puts its words in the field (heroes-b.js data-hb-fill)",
-    "strip": "four answer tiles across the container on the panel's foot, 128px of them in view (cut by the panel), each a title and a small chart",
-    "below": "a tablet shows three tiles, a phone two and three chips; the field goes full width; a tall tablet ends the hero at 56vw + 360px"
+    "field": "a form (role search) half the container wide at 1200 up (a wider box must reach both container lines), the container below, 48px under the lead: a 136px textarea at 19px that is the box (radius 20, a 2px ring in the action colour on focus), named by aria-labelledby with the source line at its left foot (an icon and 14px words), an Ask button (a 40px pill with an arrow) at its right foot",
+    "chips": "four example buttons (one holds a number: the first screen needs a fact) centred 16px under the field, plain buttons in a group, no list; a click puts its words in the field (heroes-b.js data-hb-fill)",
+    "foot": "one centred line of the databases it reads ('Works with' and five names in the ink), in the section's bottom padding 32px over the hero's foot, as wide as its words",
+    "below": "the air is the section's padding: 24% of the screen above (with the bar) and under, 20% under on a screen under 800px tall; a landscape screen is filled, a portrait tablet ends the hero at 75% so the next section's heading and its answers rise into the fold; a phone shows three chips and three names"
    },
    "at1440": {
-    "hero": "900px tall: the panel 1424 × 820 at x 8, y 72.",
-    "h1": "68px on 1 line. Box 746 × 71px at x 347, y 225.",
-    "lead": "20px on 1 line. Box 594 × 30px at x 423, y 311.",
-    "field": "760 × 140px at x 340, y 389; the chips at y 545; the strip 1280 × 128 at x 80, y 764."
+    "hero": "900px tall, the gradient full bleed.",
+    "h1": "68px on 1 line. Box 746 × 71px at x 347, y 271.",
+    "lead": "20px on 1 line. Box 594 × 30px, centred.",
+    "field": "640 × 142px at x 400, y 437; the chips at y 596; the database row at y 848."
    },
    "at390": {
     "hero": "844px tall. Content edges at x 24 and 366.",
-    "h1": "38px on 2 lines. Box 342 × 79px at x 24, y 195.",
-    "lead": "18px on 2 lines. Box 342 × 54px at x 24, y 291.",
-    "field": "342px wide, the chips in two rows, two tiles on the panel's foot."
+    "h1": "38px on 2 lines. Box 342 × 79px at x 24, y 227.",
+    "lead": "18px on 2 lines, 342px wide.",
+    "field": "342px wide, three chips in two rows, three database names on the foot."
    },
    "moment": "the field's placeholder types the examples one after another (heroes-b.js data-hb-type: about 55ms a letter, a 2.2s hold, a quick clear) and stops for good on focus or input; the headline is still; reduced motion, no script and a screenshot show the first example as a plain placeholder",
    "moments": [],
@@ -331,7 +330,7 @@
     "a fake field that does nothing: the form posts or opens the product",
     "chips, headline, lead and a badge all stacked above the field",
     "a glow behind the field",
-    "readable paragraphs in the answer tiles: one title and a chart each"
+    "answer cards inside the hero cut by its frame, or captions under its drawings: the answers belong to the next section, rising into the fold"
    ],
    "scales": [
     "quiet"
@@ -353,7 +352,7 @@
    "name": "Object stage under centred words",
    "from": "Hardware, product and device makers that centre the product's name, one line and two pills at the top and stand the product large beneath on a seamless ground, its base on the fold",
    "demo": "hero-object-stage.html",
-   "job": "The product's name as the h1 (60px, one line) with one line and two pills centred at the top, then the product itself large beneath on the page's ground: a cut-out or a render with its floor shadow, never boxed, about 70% of the width, its base on the fold.",
+   "job": "The product's name as the h1 (60px, one line) with one line and two pills centred at the top, then the product itself large beneath on the page's ground: a cut-out or a render with its floor shadow, never boxed, about two thirds of the width, its base 24px over the fold.",
    "types": {
     "product": 3,
     "gaming": 1,
@@ -380,14 +379,14 @@
    },
    "grid": {
     "words": "centred, the h1 at most 16em, the lead at most 40em (one or two lines), two pills 24px under it",
-    "object": "centred, at most 1000px wide (69% at 1440), from 32px under the pills to the fold; the image anchored at its foot so the base and shadow sit on the fold",
+    "object": "a picture box across the container (a wide picture reaches both container lines) from 32px under the pills to 24px over the fold (a picture that is not full bleed ends on the hero's content line); the render held whole in it (object-fit: contain, anchored at its foot), about 950px drawn at 1440",
     "below": "a phone keeps the order (name, line, pills, object at the wrap's width, centred in the space left); a tall tablet ends the hero at 56vw + 360px"
    },
    "at1440": {
     "hero": "900px tall. Content edges at x 80 and 1360.",
     "h1": "58px on 1 line (60 × the pairing's 0.96). Box 800 × 60px at x 320, y 136.",
     "lead": "20px on 2 lines. Box 800 × 60px at x 320, y 212.",
-    "object": "1000 × 564px centred, from y 372 to the fold."
+    "object": "box 1280 × 502px from y 374 to 876; the bike drawn about 844px wide (66% of the container), its base and shadow on the box's foot."
    },
    "at390": {
     "hero": "844px tall. Content edges at x 24 and 366.",
@@ -452,14 +451,14 @@
     "maxChars": 20
    },
    "grid": {
-    "object": "centred, behind the words, from 4% to 97% of the hero's height under the bar, at most 62vw (1000px) wide, contained and anchored at its foot",
+    "object": "behind the words in a picture box across the container (a wide picture reaches both container lines), from 4% to 97% of the hero's height under the bar; the render contained in it and anchored at its foot, so it is drawn by its height (about 57% of the width at 1440)",
     "name": "on the left line at mid height, at most 8.5em: the name on line one, the kind of thing in --muted on line two",
     "buy": "on the right line, the same mid line: the price (16px, its material or finish in 14px under it) and one 36px pill",
-    "below": "a tablet sets the name and the buy row on the hero's foot; a phone puts the object on top (the space left, at least 260px), the name under it and the price and pill on one row"
+    "below": "a tablet sets the name and the buy row on the hero's foot; a phone puts the object on top (the space left, at least 260px), the name under it and the price and pill on one row. The h1 is small, so every h2 on the page is 85% of it at most (heroes-b.css sets --t-h2 on a page with this hero: the gate FAILs an h2 as large as the h1)"
    },
    "at1440": {
     "hero": "900px tall. Content edges at x 80 and 1360.",
-    "object": "about 815 × 760px centred from y 105.",
+    "object": "box 1280 × 770px from y 105, the lamp drawn about 866px wide in its middle.",
     "h1": "47px on 2 lines (52 × the pairing's 0.9). Box 398 × 99px at x 80, y 436.",
     "buy": "the pill 102 × 36px ending at x 1360, y 468; the price left of it."
    },
@@ -477,7 +476,8 @@
     "a long name that wraps and breaks the line: two to four words",
     "name and price too small to read as a headline for an unknown brand",
     "a busy lifestyle photograph instead of a studio shot or render",
-    "words over the object's busiest part: the name and price stand where the object leaves air"
+    "words over the object's busiest part: the name and price stand where the object leaves air",
+    "section headings at the kit's 56px under a 47px name: keep every h2 under the h1"
    ],
    "scales": [
     "quiet"
@@ -525,13 +525,13 @@
     "maxChars": 40
    },
    "grid": {
-    "pictures": "two halves edge to edge under the bar, 720 x 828 each at 1440, no gap and no container (the kit edge photos: .colour-half > .edge-photo); each cropped (object-position) so its title stands on a dark, calm part",
+    "pictures": "two halves edge to edge under the bar, 720 x 828 each at 1440, no gap and no container (the kit edge photos: .colour-half > .edge-photo); each cropped (object-position) so its title stands on a dark, calm part; the hero is 95% of the screen, so the half pictures end over the hero content line 24px above the fold (the gate's SR-1 T4 FAILs a half picture on the fold)",
     "titles": "the left picture's title is the h1, the right one a p at the same size, both at most 9.6em wide (two lines), 64px under the bar on lines of the page grid: x 80 (the container line) and x 841 (column 8), in one 12-column grid inside .wrap",
     "actions": "one small white pill (36px) under each title, 24px down; nothing else in the hero",
     "below": "from 767 down the pictures stack inside the screen, 55% and 45% of the height under the bar, each title at its top; at 768 to 1023 they stay side by side as two tall halves"
    },
    "at1440": {
-    "hero": "900px tall: two pictures of 720 x 828 at x 0 and x 720, y 72.",
+    "hero": "855px tall (95% of the screen): two pictures of 720 x 783 at x 0 and x 720, y 72; the next section's ground under them.",
     "h1": "60px on 2 lines (54 x the pairing's 1.12, kept 4px over the h2). Box 576 x 125px at x 80, y 136.",
     "second": "the right title the same size at x 841, y 136.",
     "actions": "a 36px white pill under each title at y 285."
