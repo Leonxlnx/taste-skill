@@ -366,5 +366,27 @@
       "reveal:stagger"
     ],
     "summary": "A heading, then a split: three percentages one under another on the left, each with its label beside it on the baseline; on the right five columns a quiet filled panel saying what the numbers rest on, five short lines each with a tick from the kit's icon set, and the source under them. The panel is the point."
+  },
+  {
+    "id": "sec-figures-two-metric-cards-with-chart",
+    "file": "assets/sections/sec-figures-two-metric-cards-with-chart.html",
+    "kinds": [
+      "software",
+      "tech"
+    ],
+    "form": "figures",
+    "needs": {
+      "metrics": "2 real product metrics, each with its value now, its change and 6-9 monthly points for the chart",
+      "rows": "3 small name-and-value rows per card",
+      "heading": "up to 6 words",
+      "line": "what the figures are and the period"
+    },
+    "motion": [
+      "reveal:count",
+      "reveal:lines",
+      "reveal:stagger",
+      "reveal:up"
+    ],
+    "summary": "A heading and a line, then two metric cards side by side built as the product's own UI: a label, one headline number with its change beside it, a single-series line chart in the accent over a soft fill with four month labels, and three small name-and-value rows. One hue, one face, tabular numerals, no shadow; the charts draw left to right as the cards arrive."
   }
 ]
