@@ -1,0 +1,110 @@
+<!doctype html>
+<!-- layout demo: hero-bleed-foot-left (heroes-a.json "bleed-foot-left"). The picture owns the screen; the claim on the bottom-left edge at 132px, the lead and the button on columns 9-12 on its last baseline. type: place. fonts: newsreader. -->
+<html lang="en" data-type="place" data-radius="sharp" data-ground="paper" data-buttons="block">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Selvik Guesthouse: nine rooms on a fjord in the Westfjords</title>
+<meta name="description" content="A farm guesthouse at the end of road 635 in the Westfjords. Nine rooms, breakfast and a hot pot by the shore. Open 1 May to 30 September.">
+<meta name="site-kind" content="other"><meta name="page-type" content="place"><meta name="page-kind" content="place">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..600&family=Hanken+Grotesk:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../ui/cards.css">
+<link rel="stylesheet" href="layout.css">
+<link rel="stylesheet" href="heroes-a.css">
+<style>
+:root {
+  --p-bg: #f2f1ec; --p-surface: #e6e4dc; --p-ink: #1a1d1c; --p-muted: #414544;
+  --p-accent: #3d5a4c; --p-accent-ink: #ffffff; --p-action: #1a1d1c; --p-action-ink: #f2f1ec;
+  --p-inv-bg: #1a1d1c; --p-inv-surface: color-mix(in oklab, #1a1d1c 88%, white); --p-inv-ink: #f2f1ec; --p-inv-muted: #b9bcbe;
+  --p-inv-accent: #a9cdb9; --p-inv-accent-ink: #1a1d1c; --p-inv-action: #f2f1ec; --p-inv-action-ink: #1a1d1c;--font-display: "Newsreader", Georgia, serif; --font-text: "Hanken Grotesk", system-ui, sans-serif; --display-weight: 400; --display-tracking: -0.015em; --display-tracking-xl: -0.025em;
+}
+.rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="nav__logo" href="#top">Selvik</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#rooms">Rooms</a></div>
+      <div class="nav__item"><a class="nav__link" href="#rooms">Dinner</a></div>
+      <div class="nav__item"><a class="nav__link" href="#rooms">The fjord</a></div>
+      <div class="nav__item"><a class="nav__link" href="#visit">Getting here</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#book">Check dates</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero hero--bleed-foot-left" data-header="bar" data-enter="fade" aria-labelledby="hero-h">
+    <img class="hero__bg" src="../photos/img/m111881197-2400.webp" alt="The view down the valley to the grey fjord, rust and moss slopes either side, cloud lifting off the far plateau" style="--ly-pos: 50% 30%; --ly-pos-phone: 62% 50%" fetchpriority="high" data-source="stand-in" data-subject="fjord valley">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__text" data-enter-copy>
+        <h1 id="hero-h">Nine rooms on the fjord</h1>
+        <div class="hero__foot">
+          <p class="hero__lead">A farm guesthouse at the end of road 635 in the Westfjords. Open 1 May to 30 September.</p>
+          <div class="btn-row"><a class="btn btn--primary" href="#book">Check dates</a></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+<section class="section" id="rooms" aria-labelledby="rooms-h">
+    <div class="wrap grid grid--top">
+      <div class="span-6">
+        <div class="section-head">
+          <h2 id="rooms-h">Nine rooms in the old farmhouse</h2>
+          <p>Breakfast and the hot pot by the shore are in the price.</p>
+        </div>
+        <ul class="rows">
+          <li><span class="rows__name">Double room, fjord side<small>16 m², shared bath across the hall</small></span><span class="rows__value">ISK 24,900</span></li>
+          <li><span class="rows__name">Double room with bath<small>21 m², own shower, a desk at the window</small></span><span class="rows__value">ISK 31,500</span></li>
+          <li><span class="rows__name">Family room<small>Four beds under the roof</small></span><span class="rows__value">ISK 38,000</span></li>
+          <li><span class="rows__name">Dinner at the long table<small>Lamb or the day's catch, at 19:00</small></span><span class="rows__value">ISK 7,900</span></li>
+        </ul>
+      </div>
+      <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: .8"><img src="../photos/img/m62197902-1200.webp" alt="A trail through mossy hills with snow on the far ridge" loading="lazy" data-source="stand-in" data-subject="trail"></figure>
+    </div>
+  </section>
+<section class="section closing" data-family="closing-action" id="book" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head"><h2 id="close-h">Stay this summer</h2></div>
+      <a class="btn btn--primary btn--xl" href="mailto:stay@selvik.example">Check dates</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer footer--visit" id="visit" aria-label="Footer"><div class="wrap">
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-4">
+          <address class="footer__address">Road 635, Selvik, Westfjords</address>
+          <p><a class="link" href="https://www.openstreetmap.org/search?query=Road%20635%2C%20Selvik%2C%20Westfjords">Get directions</a></p>
+        </div>
+        <div class="span-6 start-7 stack-4">
+          <h4>Reception</h4>
+          <dl class="hours" data-tz="Atlantic/Reykjavik"><dt data-days="mon-sun">Every day, May to September</dt><dd>8:00 to 22:00</dd></dl>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Selvik Guesthouse</span>
+        <details class="credits"><summary>Photographs by Barry Marsh and Gemma Evans (public domain)</summary><p>Fjord valley by Barry Marsh (Public Domain Mark); trail by Gemma Evans (CC0); both via Wikimedia Commons.</p></details>
+      </div>
+    </div>
+  </div>
+</footer>
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--secondary" href="https://www.openstreetmap.org/search?query=Road%20635%2C%20Selvik%2C%20Westfjords">Directions</a>
+  <a class="btn btn--primary" href="mailto:stay@selvik.example">Check dates</a>
+</nav>
+<script type="module" src="../system.js"></script>
+<script type="module" src="layout.js"></script>
+<script type="module" src="heroes-a.js"></script>
+</body>
+</html>

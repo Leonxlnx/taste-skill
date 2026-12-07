@@ -1,0 +1,377 @@
+{
+ "about": "The full-bleed and frame heroes (heroes-a.css, heroes-a.js): same fields as heroes.json, plus scales (the headline scales the hero takes through data-hero-scale: quiet, large, display; the first is the demo's own) and aligns (data-hero-align). h1.maxChars is the budget at the demo's scale; h1.maxCharsAt gives it per scale. Every one of them puts white words straight on the photograph: the frame needs a dark, plain part where they stand (the gate's contrast check reads the pixels under them), and --ly-exposure (1 to .7) on the picture lowers a frame that is a touch too bright; never a card, a scrim or a gradient.",
+ "heroes": [
+  {
+   "id": "bleed-foot-left",
+   "name": "Full-bleed picture, the claim on its bottom edge",
+   "from": "Hotels, baths, restaurants and architects whose first screen is one photograph with a poster line set large on its lower-left edge and a short text under or beside it",
+   "demo": "hero-bleed-foot-left.html",
+   "job": "The picture owns the whole screen. The claim sits on the bottom-left edge at 132px on two lines (columns 1-8); the lead and one button stand on columns 9-12 with their foot on the last baseline of the claim, so the foot is filled from line to line and the upper two thirds belong to the picture. No card, no scrim.",
+   "types": {
+    "place": 3,
+    "service": 2,
+    "product": 1
+   },
+   "needs": [
+    "photo|film"
+   ],
+   "avoid": [],
+   "h1": {
+    "token": "--lya-display",
+    "size": [
+     132,
+     46
+    ],
+    "leading": 0.96,
+    "lines": [
+     2,
+     2
+    ],
+    "maxChars": 24,
+    "maxCharsAt": {
+     "display": 24,
+     "large": 32,
+     "quiet": 44
+    }
+   },
+   "scales": [
+    "display",
+    "large",
+    "quiet"
+   ],
+   "aligns": [
+    "left"
+   ],
+   "grid": {
+    "picture": "full bleed from the top edge to the fold",
+    "h1": "columns 1-8 from the left line, its last baseline 64 above the fold",
+    "foot": "columns 9-12: the lead (three lines, 32ch at most) and 24 under it one filled button whose foot stands on the last baseline of the h1; under 1024 the lead and the button go under the h1 on the left line",
+    "below": "on a phone the picture starts under the opaque header in a portrait crop (--ly-pos-phone); h1, lead and a full-width button stack on its foot"
+   },
+   "at1440": {
+    "hero": "900px tall. Content edges at x 80 and 1360.",
+    "h1": "132px on 2 lines. Box 845 × 215px at x 80, y 621.",
+    "lead": "20px on 3 lines, 358px wide.",
+    "picture": "1440 × 900px at x 0, y 0."
+   },
+   "at390": {
+    "hero": "844px tall. Content edges at x 24 and 366.",
+    "h1": "46px on 2 lines. Box 342 × 75px at x 24, y 559.",
+    "lead": "18px on 3 lines, 342px wide.",
+    "picture": "390 × 788px at x 0, y 56."
+   },
+   "moment": "none: the photograph is the hero; the header is clear over the picture from 640px up and becomes the opaque bar when the hero has scrolled away (heroes-a.js; data-header=\"bar\" keeps the bar)",
+   "moments": [],
+   "grounds": [
+    {
+     "id": "photo"
+    }
+   ],
+   "effects": [],
+   "mistakes": [
+    "a busy or pale lower half behind the claim: the subject belongs in the upper half or at the right",
+    "a claim of three lines at this size",
+    "a white card or a scrim under the words",
+    "two buttons",
+    "a pale sky behind white header words: set data-header=\"bar\""
+   ]
+  },
+  {
+   "id": "bleed-centre",
+   "name": "Full-bleed picture, one centred line",
+   "from": "Hotels, outdoor brands, studios and coffee bars whose first screen is one picture with a centred headline of one or two lines and a single button",
+   "demo": "hero-bleed-centre.html",
+   "job": "One centred headline of two lines at 96px stands in the plain part of the picture (data-calm top, centre or bottom), with one line of lead and one button under it. Nothing else.",
+   "types": {
+    "place": 3,
+    "product": 2,
+    "service": 2,
+    "software": 1,
+    "gaming": 2
+   },
+   "needs": [
+    "photo|film|art|setting"
+   ],
+   "avoid": [],
+   "h1": {
+    "token": "--lya-large",
+    "size": [
+     96,
+     40
+    ],
+    "leading": 1,
+    "lines": [
+     2,
+     3
+    ],
+    "maxChars": 30,
+    "maxCharsAt": {
+     "large": 30,
+     "display": 22,
+     "quiet": 44
+    }
+   },
+   "scales": [
+    "large",
+    "display",
+    "quiet"
+   ],
+   "aligns": [
+    "centre"
+   ],
+   "grid": {
+    "picture": "full bleed from the top edge to the fold",
+    "words": "one centred column up to 1000px: h1, 24 under it one line of lead (60ch at most), 32 under that one button",
+    "place": "data-calm=\"top\": the column starts 48 under the header and the subject fills the lower half; \"centre\": the optical centre; \"bottom\": the column ends 96 above the fold",
+    "below": "the same on a phone, the picture in a portrait crop under the opaque header"
+   },
+   "at1440": {
+    "hero": "900px tall. Content edges at x 80 and 1360.",
+    "h1": "96px on 2 lines. Box 1000 × 192px at x 220, y 120.",
+    "lead": "20px on 1 line, 538px wide.",
+    "picture": "1440 × 900px at x 0, y 0."
+   },
+   "at390": {
+    "hero": "844px tall. Content edges at x 24 and 366.",
+    "h1": "40px on 2 lines. Box 342 × 80px at x 24, y 120.",
+    "lead": "18px on 2 lines, 342px wide.",
+    "picture": "390 × 788px at x 0, y 56."
+   },
+   "moment": "none: the photograph is the hero; the header is clear over the picture from 640px up and becomes the opaque bar when the hero has scrolled away (heroes-a.js; data-header=\"bar\" keeps the bar)",
+   "moments": [],
+   "grounds": [
+    {
+     "id": "photo"
+    }
+   ],
+   "effects": [],
+   "mistakes": [
+    "centred words over a face, the product or a bright ridge",
+    "a headline of three centred lines",
+    "a lead of two lines",
+    "a picture with no subject: a stock landscape under a slogan",
+    "two buttons side by side outside software"
+   ]
+  },
+  {
+   "id": "facts-rail",
+   "name": "Picture with a rail of facts on its foot",
+   "from": "Baths, clinics, restaurants and venues that close the first screen with one row of three to six short facts under the picture: hours, a price from, a count, a temperature",
+   "demo": "hero-facts-rail.html",
+   "job": "The headline at 96px and one button stand on the foot of the picture. Under the picture, on the page ground, one row of three or four true facts closes the screen: a figure in the display face with a small label under it, no boxes and no rules.",
+   "types": {
+    "place": 3,
+    "service": 2,
+    "product": 1
+   },
+   "needs": [
+    "photo|film",
+    "facts"
+   ],
+   "avoid": [],
+   "h1": {
+    "token": "--lya-large",
+    "size": [
+     96,
+     40
+    ],
+    "leading": 1,
+    "lines": [
+     2,
+     3
+    ],
+    "maxChars": 30,
+    "maxCharsAt": {
+     "large": 30,
+     "quiet": 44
+    }
+   },
+   "scales": [
+    "large",
+    "quiet"
+   ],
+   "aligns": [
+    "left"
+   ],
+   "grid": {
+    "picture": "full bleed from the top edge to 120 above the fold",
+    "words": "the h1 (10em wide at most) and one button on the left line, ending 48 above the picture's foot",
+    "rail": "the last 120px of the screen, on the page ground and the container lines: three or four equal cells, each a figure at 30px in the display face over a 14px label",
+    "below": "on a phone the rail is two rows of two under the picture (168px)"
+   },
+   "at1440": {
+    "hero": "900px tall. Content edges at x 80 and 1360.",
+    "h1": "96px on 2 lines. Box 960 × 192px at x 80, y 460.",
+    "picture": "1440 × 780px at x 0, y 0."
+   },
+   "at390": {
+    "hero": "844px tall. Content edges at x 24 and 366.",
+    "h1": "40px on 2 lines. Box 342 × 80px at x 24, y 496.",
+    "picture": "390 × 620px at x 0, y 56."
+   },
+   "moment": "none: the photograph is the hero; the header is clear over the picture from 640px up and becomes the opaque bar when the hero has scrolled away (heroes-a.js; data-header=\"bar\" keeps the bar)",
+   "moments": [],
+   "grounds": [
+    {
+     "id": "photo"
+    }
+   ],
+   "effects": [],
+   "mistakes": [
+    "invented figures: every fact comes from the brief",
+    "more than four cells, or a cell of more than four words",
+    "boxes, chips or rules round the facts",
+    "a lead as well: the rail says it",
+    "the same facts again in the next section"
+   ]
+  },
+  {
+   "id": "shaped-window",
+   "name": "Picture in a shaped window",
+   "from": "Florists, bridal studios, barbers and venues that show their one photograph through an arch, an oval or a circle beside a large headline on a plain ground",
+   "demo": "hero-shaped-window.html",
+   "job": "One bold shape instead of a rectangle: the photograph shows through an arch (or an oval, a circle: data-shape) as tall as the hero on columns 8-12, and the headline at 112px stands beside it on the plain page ground with the lead and one button.",
+   "types": {
+    "place": 3,
+    "service": 2,
+    "product": 1,
+    "gaming": 1
+   },
+   "needs": [
+    "photo|art"
+   ],
+   "avoid": [],
+   "h1": {
+    "token": "--lya-xl",
+    "size": [
+     112,
+     44
+    ],
+    "leading": 0.98,
+    "lines": [
+     2,
+     3
+    ],
+    "maxChars": 26,
+    "maxCharsAt": {
+     "display": 26,
+     "large": 30,
+     "quiet": 44
+    }
+   },
+   "scales": [
+    "display",
+    "large",
+    "quiet"
+   ],
+   "aligns": [
+    "left"
+   ],
+   "grid": {
+    "words": "columns 1-7, centred against the shape: h1, 24 under it the lead (40ch), 36 under that one button",
+    "shape": "columns 8-12 (519px at 1440), from 48 under the header to 48 above the fold; the arch's top is a half circle",
+    "below": "on a phone the words come first and the shape stands under them at 78% of the width, taking the height that is left"
+   },
+   "at1440": {
+    "hero": "900px tall. Content edges at x 80 and 1360.",
+    "h1": "112px on 2 lines. Box 737 × 220px at x 80, y 292.",
+    "lead": "20px on 2 lines, 513px wide.",
+    "picture": "519 × 732px at x 841, y 120."
+   },
+   "at390": {
+    "hero": "844px tall. Content edges at x 24 and 366.",
+    "h1": "44px on 2 lines. Box 342 × 86px at x 24, y 80.",
+    "lead": "18px on 3 lines, 342px wide.",
+    "picture": "267 × 453px at x 62, y 367."
+   },
+   "moment": "none",
+   "moments": [],
+   "grounds": [
+    {
+     "id": "paper"
+    }
+   ],
+   "effects": [],
+   "mistakes": [
+    "more than one shape, or outline drawings added round it",
+    "a blob with no geometric logic",
+    "a shape that crops the face or the product: the subject sits in the middle with room at the edges",
+    "a wide scene in a narrow arch",
+    "the headline over the picture"
+   ]
+  },
+  {
+   "id": "inset-frame",
+   "name": "Inset picture frame with the words inside",
+   "from": "Cafes, gyms, clinics and shops whose picture stops short of the screen edges under a solid header, as a rounded frame with the page ground around it, and whose headline and button stand inside the frame",
+   "demo": "hero-inset-frame.html",
+   "job": "The picture is one rounded frame on the container lines, from the opaque header to 24px above the fold, so the page ground shows around it. The headline, one or two lines of lead and one button stand centred inside the frame in its plain part: the top, the middle or the foot (data-calm).",
+   "types": {
+    "place": 2,
+    "service": 3,
+    "product": 2,
+    "software": 1
+   },
+   "needs": [
+    "photo|film"
+   ],
+   "avoid": [],
+   "h1": {
+    "token": "--ly-h1-xl",
+    "size": [
+     80,
+     44
+    ],
+    "leading": 1.02,
+    "lines": [
+     2,
+     3
+    ],
+    "maxChars": 36,
+    "maxCharsAt": {
+     "quiet": 36,
+     "large": 30
+    }
+   },
+   "scales": [
+    "quiet",
+    "large"
+   ],
+   "aligns": [
+    "centre"
+   ],
+   "grid": {
+    "frame": "the container lines (x 80 to 1360 at 1440), from under the header to 24 above the fold; the kit's large radius",
+    "words": "centred on the frame's axis, 96 from its top (or centred, or 64 from its foot): h1 up to 14em wide, lead up to 44ch, one button",
+    "below": "on a phone the frame keeps the container lines (24) and fills the screen under the header; the words inside at 20 from its edges"
+   },
+   "at1440": {
+    "hero": "900px tall. Content edges at x 80 and 1360.",
+    "h1": "80px on 2 lines. Box 1120 × 163px at x 160, y 168.",
+    "lead": "20px on 1 line, 423px wide.",
+    "picture": "1280 × 804px at x 80, y 72."
+   },
+   "at390": {
+    "hero": "844px tall. Content edges at x 24 and 366.",
+    "h1": "44px on 3 lines. Box 302 × 135px at x 44, y 104.",
+    "lead": "18px on 2 lines, 302px wide.",
+    "picture": "397 × 896px at x -3, y -68."
+   },
+   "moment": "none: the photograph is the hero and the header stays the opaque bar",
+   "moments": [],
+   "grounds": [
+    {
+     "id": "photo"
+    }
+   ],
+   "effects": [],
+   "mistakes": [
+    "the frame a few px off the container lines: it reads as a mistake",
+    "a radius over 36px with a thick ground border: a device bezel",
+    "a white card on top of the framed picture",
+    "the words over the subject: move them to the plain part (data-calm)",
+    "left-aligned words inside the frame: they leave the page's left line"
+   ]
+  }
+ ]
+}
