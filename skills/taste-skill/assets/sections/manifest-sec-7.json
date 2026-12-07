@@ -334,5 +334,35 @@
    "reveal:stagger"
   ],
   "summary": "Then and now with the pictures between: the founding year and one sentence hang from the top line at the left, a two-by-two block of square photographs sits on the centre columns, and today's line with a link stands on the bottom line at the right, set right, so the eye runs corner to corner; on a phone then, photographs, now."
+ },
+ {
+  "id": "sec-gallery-full-screen-slideshow-counter",
+  "file": "assets/sections/sec-gallery-full-screen-slideshow-counter.html",
+  "kinds": [
+   "studio",
+   "place",
+   "service"
+  ],
+  "form": "gallery",
+  "needs": {
+   "photos": "5-8 landscape photographs of finished work or the place, one look, 2400px wide where it can be",
+   "projects": "a name of 3-6 words (two lines at most) and one line of place and year each",
+   "heading": "one hidden h2 naming the set (2-4 words)",
+   "demoPhotos": [
+    "assets/photos/img/m62122886-1800.webp",
+    "assets/photos/img/m62125506-1800.webp",
+    "assets/photos/img/m58833482-1800.webp",
+    "assets/photos/img/m62050585-1800.webp",
+    "assets/photos/img/m62122014-1800.webp",
+    "assets/photos/img/m61682828-1800.webp"
+   ]
+  },
+  "motion": [
+   "reveal:scale",
+   "click:crossfade",
+   "swipe",
+   "hover:fill"
+  ],
+  "summary": "One project at a time, a screen high: a photograph in the kit's near frame (32px of dark ground round it), its name in the display face and a place line at the lower left, round arrows at the middle of the side lines and a counter at the lower right; arrows, arrow keys and a swipe cross-fade to the next project, nothing advances by itself; with no script the first project shows."
  }
 ]
