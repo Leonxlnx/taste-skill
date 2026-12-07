@@ -534,5 +534,28 @@
    "scroll:parallax"
   ],
   "summary": "Statement, picture, statement, picture: each chapter is one statement at about 40px in the right half with a text link and the project's name and year beside it, the left half left empty, then one photograph across all twelve columns, nearly a screen tall, with nothing on it."
+ },
+ {
+  "id": "sec-steps-brand-field-numerals-right",
+  "file": "assets/sections/sec-steps-brand-field-numerals-right.html",
+  "kinds": [
+   "service",
+   "place",
+   "product"
+  ],
+  "form": "steps",
+  "needs": {
+   "lead": "12-16 words",
+   "steps": "3 steps, a title of 4-5 words, one sentence and one short fact each",
+   "action": "one button"
+  },
+  "motion": [
+   "hover:press",
+   "reveal:lines",
+   "reveal:stagger",
+   "reveal:up",
+   "scroll:sticky"
+  ],
+  "summary": "The whole section on the brand ground: the heading, one line and one button in the left columns, staying in view on a desktop, and three steps on the right, each a numeral at about 96px beside its title, one sentence and one fact, with space between them and nothing else."
  }
 ]
