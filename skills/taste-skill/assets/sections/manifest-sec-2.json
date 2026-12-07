@@ -288,5 +288,30 @@
    "hover:press"
   ],
   "summary": "A short request drawn as one filled-in slip: the heading, one line and the form as a single bordered box whose cells are parted by dashed lines, the button its last cell; beside it one photograph of the room as tall as the column."
+ },
+ {
+  "id": "sec-contact-field-over-full-bleed-photo",
+  "file": "assets/sections/sec-contact-field-over-full-bleed-photo.html",
+  "kinds": [
+   "product",
+   "place",
+   "studio"
+  ],
+  "form": "contact",
+  "needs": {
+   "photos": 1,
+   "headline": true,
+   "form": "email",
+   "demoPhotos": [
+    "assets/photos/img/m130857602-2400.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "scroll:scrub",
+   "hover:press"
+  ],
+  "summary": "A maker's letter sign-up set in its own workshop: one photograph with a calm middle fills the section under an even dark veil and drifts slower than the page; in the middle the heading, one line, one email field joined to its button and one line of terms."
  }
 ]
