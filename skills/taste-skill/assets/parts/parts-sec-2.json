@@ -118,6 +118,28 @@
     "hover:press"
    ],
    "summary": "The close as one sentence in three parts on a band of the brand ground: the heading; a line icon, a line and one figure; the button and its terms, parted by two upright rules that run the band's height and standing on one foot line. Under 1280 the heading spans over the other two; on a phone the cells stack and the rules turn level."
+  },
+  {
+   "id": "close-panel-with-install-line",
+   "part": "close",
+   "file": "assets/parts/close-panel-with-install-line.html",
+   "kinds": [
+    "software",
+    "tech"
+   ],
+   "needs": {
+    "headline": true,
+    "command": "one install command",
+    "link": "the docs",
+    "terms": "price or licence, one line"
+   },
+   "motion": [
+    "reveal:lines",
+    "reveal:up",
+    "click:copy",
+    "hover:line"
+   ],
+   "summary": "For a developer tool whose first step is one command: the close on the brand ground, the heading and one line beside the command itself in a matte well with a copy button (Copied in place, told to a screen reader), a link to the docs and the licence under it. The command is the action; no other button."
   }
  ]
 }

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>close-panel-with-install-line</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="../sections/sections.css">
+<style>
+/* the demo only: a plain section before the close, standing in for the page's last content section (a migration
+   file in the product's own type) */
+.demo-before .wrap.grid { align-items: center; row-gap: var(--s-7); }
+.demo-before .demo-text { grid-column: 1 / span 5; }
+.demo-before .demo-text p { margin-top: var(--s-4); max-width: 40ch; color: var(--muted); font-size: var(--t-lead); }
+.demo-before figure { grid-column: 7 / -1; margin: 0; }
+.demo-before pre { margin: 0; padding: var(--s-6); border-radius: var(--r-lg); background: var(--surface); font: 400 15px/1.7 var(--font-mono); overflow-x: auto; }
+.demo-before pre .q { color: var(--muted); }
+@media (max-width: 1023px) { .demo-before :is(.demo-text, figure) { grid-column: 1 / -1; } }
+@media (max-width: 639px) { .demo-before pre { padding: var(--s-5); font-size: 13px; } }
+</style>
+<style data-part>
+/* close-panel-with-install-line: for a developer tool whose first step is one command. The close on the brand ground
+   (the accent on a lively page, the palette's dark field on a quiet one): the heading and one line on columns 1 to 6,
+   and on 7 to 12, level with the heading's top, the command itself in a matte well (the code face, the prompt sign quiet) with a copy button that
+   says "Copied" in place for 1.5 s and tells a screen reader; under the well one link to the docs and the terms. The
+   command is the action: no other button. The copy button appears only where the browser can copy; without script
+   the command stays selectable. The heading rises by line, the line and the command after it. On a phone the well takes the full width and
+   a long command scrolls inside it, never the page. */
+[data-part="close-panel-with-install-line"] {
+  & .panel { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: start; }
+  & .say { grid-column: 1 / span 6; display: grid; gap: var(--s-4); }
+  & .say h2 { max-width: 12ch; }
+  & .say p { font-size: var(--t-lead); max-width: 34ch; }
+  & .run { grid-column: 7 / -1; display: grid; gap: var(--s-4); min-width: 0; }
+  & .well { display: flex; align-items: center; gap: var(--s-3); min-height: 64px; padding: var(--s-2) var(--s-2) var(--s-2) var(--s-5); background: var(--ui-matte); color: var(--ink); border-radius: var(--r-md); min-width: 0; }
+  & .well pre { flex: 1 1 auto; min-width: 0; margin: 0; }
+  & .well code { display: block; min-width: 0; overflow-x: auto; white-space: nowrap; font: 400 16px/1.6 var(--font-mono); scrollbar-width: none; user-select: all; }
+  & .well code::-webkit-scrollbar { display: none; }
+  & .well .sign { color: color-mix(in oklab, var(--ink) 55%, var(--ui-matte)); user-select: none; margin-right: .6em; }
+  & .copy { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2); min-height: 44px; min-width: 104px; padding: 0 var(--s-4); border: 1px solid color-mix(in oklab, var(--ink) 30%, transparent); border-radius: var(--r-btn); background: none; color: var(--ink); font: 500 15px/1 var(--font-text); cursor: pointer; transition: border-color var(--m-out) var(--m-ease), background-color var(--m-out) var(--m-ease); }
+  & .copy:hover { border-color: var(--ink); }
+  & .copy svg { width: 16px; height: 16px; }
+  & .copy[data-done] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  & .copy:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  & .below { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-6); }
+  & .below .terms { margin: 0; }
+}
+@media (max-width: 1023px) {
+  [data-part="close-panel-with-install-line"] {
+    & .panel { row-gap: var(--s-7); }
+    & :is(.say, .run) { grid-column: 1 / -1; }
+  }
+}
+@media (max-width: 639px) {
+  [data-part="close-panel-with-install-line"] {
+    & .well { padding-left: var(--s-4); }
+    & .copy { min-width: 44px; padding: 0 var(--s-3); }
+    & .copy span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    & .below { flex-direction: column; align-items: flex-start; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-part="close-panel-with-install-line"] .copy { transition: none; }
+}
+</style>
+</head>
+<body>
+<main>
+<section class="demo-before brand-sw ground-base">
+  <div class="wrap grid">
+    <div class="demo-text">
+      <h2 data-reveal="lines">Migrations you can review</h2>
+      <p data-reveal="up">Each change is a plain file with its own undo, checked against a copy of production before it ships.</p>
+    </div>
+    <figure data-reveal="up"><pre aria-label="A migration file"><code><span class="q">-- 0042_add_invoice_due_date</span>
+alter table invoices
+  add column due_date date;
+
+<span class="q">-- undo</span>
+alter table invoices
+  drop column due_date;</code></pre></figure>
+  </div>
+</section>
+<section data-part="close-panel-with-install-line" class="brand-sw ground-brand">
+  <div class="wrap">
+    <div class="panel">
+      <div class="say">
+        <h2 data-reveal="lines">Run your first migration today</h2>
+        <p data-reveal="up">One command installs Tidewater on macOS, Linux or Windows. It reads the schema you already have.</p>
+      </div>
+      <div class="run" data-reveal="up">
+        <div class="well">
+          <pre><code><span class="sign" aria-hidden="true">$</span>npm install -g tidewater</code></pre>
+          <button class="copy" type="button" data-copy="npm install -g tidewater" aria-label="Copy the install command" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5v-2a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3.5V9A1.5 1.5 0 0 0 4 10.5h1.5"/></svg><span>Copy</span></button>
+        </div>
+        <div class="below">
+          <a class="link" href="#docs">Read the quick start</a>
+          <p class="terms">Free for one database, open source under MIT.</p>
+        </div>
+        <p class="sr-only" role="status" data-copy-status></p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+<script type="module">
+for (const root of document.querySelectorAll('[data-part="close-panel-with-install-line"]')) {
+  if (!navigator.clipboard) continue;
+  const status = root.querySelector('[data-copy-status]');
+  for (const b of root.querySelectorAll('button[data-copy]')) {
+    const label = b.querySelector('span'), word = label.textContent;
+    let timer;
+    b.hidden = false;
+    b.addEventListener('click', async () => {
+      clearTimeout(timer);
+      try { await navigator.clipboard.writeText(b.dataset.copy); } catch { status.textContent = 'Select the command and copy it.'; return; }
+      b.dataset.done = ''; label.textContent = 'Copied'; status.textContent = 'Copied: ' + b.dataset.copy;
+      timer = setTimeout(() => { delete b.dataset.done; label.textContent = word; status.textContent = ''; }, 1500);
+    });
+  }
+}
+</script>
+</body>
+</html>
