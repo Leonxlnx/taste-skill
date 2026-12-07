@@ -234,6 +234,7 @@ export function ppPhoneLib() {
       if (!stack.length || !bar.contains(stack[0])) continue;
       for (const e of stack) {
         if (bar.contains(e) || e.contains(bar)) continue;
+        if (e.closest('.skip-link, [class*="skip"], .sr-only, .visually-hidden, [aria-hidden="true"]')) continue;
         const p = pinnedUp(e); if (p) break;   // a sticky card of a stack, another bar: not told here
         const win = e.closest(MOCK);
         if (win && !win.contains(bar)) { hits++; what = what || { kind: 'window', sel: sel(win), text: '' }; break; }
@@ -242,9 +243,12 @@ export function ppPhoneLib() {
     }
     return hits >= 2 ? { ...what, hits } : null;
   }
-  // the page's top bar: the first bar standing in the top 15% of the screen, as wide as half the screen or more
+  // the page's top bar: the highest bar standing in the top 15% of the screen (a full band, a capsule or a centred dock
+  // at the top); a second bar riding under it is not the page's own
   function topBar(list) {
-    return list.find((b) => { const r = b.getBoundingClientRect(); return r.top < innerHeight * 0.15 && r.top > -r.height && r.width >= innerWidth * 0.5; }) || null;
+    const tops = list.map((b) => [b, b.getBoundingClientRect()]).filter(([, r]) => r.top < innerHeight * 0.15 && r.bottom > 0 && r.width >= 120);
+    tops.sort((a, b) => a[1].top - b[1].top || b[1].width - a[1].width);
+    return tops.length ? tops[0][0] : null;
   }
   function coverAt() {
     const list = bars(), top = topBar(list), out = [];
