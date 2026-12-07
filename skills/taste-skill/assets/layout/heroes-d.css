@@ -21,6 +21,7 @@
   --hd-h1-doc: clamp(26px, .571vw + 23.77px, 32px);        /* 32 / 26: plain-document, the document's first line */
   --hd-h1-index: clamp(22px, .381vw + 20.51px, 26px);      /* 26 / 22: index-first, the one line over the work */
   --hd-h1-news: clamp(24px, 1.524vw + 18.06px, 40px);      /* 40 / 24: news-front, the lead story's headline */
+  --hd-h1-demo: clamp(22px, .381vw + 20.51px, 26px);       /* 26 / 22: live-demo, the corner note over the product */
 }
 /* a hero that sets its own top: under the header by --hd-top, the bottom by --hpadb */
 main > section.hero:is(.hero--menu-board, .hero--chooser, .hero--map-ground, .hero--cell-grid, .hero--list-hero,
@@ -659,3 +660,66 @@ main > section.hero.hero--news-front { min-height: var(--vh100, 100svh); height:
 @media (max-width: 639px) { .nf-row { grid-template-columns: minmax(0, 1fr); } }
 main:has(> .hero--news-front) > :not(.hero) h2 { font-size: min(var(--t-h2), calc(var(--hd-h1-news) * .86)); }
 
+/* ---------------------------------------------------------------- live-demo
+   The product itself is the first screen: a working whiteboard fills the screen under the header, edge to edge (an
+   SVG layer of the section with a dot grid, a board already drawn on: a cafe floor plan with a note in the accent).
+   In the top-left corner on the container's line, one note: the h1 (26px, two lines), one line, one button, on a patch
+   of the page ground that clears the dots. At the foot, centred, the product's own toolbar (select, pen, rectangle,
+   ellipse, arrow, eraser, two colours, undo); the board works at once (heroes-d.js), with the mouse, a pen, a finger
+   or the keys V P R O A E and Ctrl+Z. Without scripts, the drawn board and the note. A phone keeps the note on top,
+   the board under it at 0.66 (the plan runs off the right edge, as a canvas does) and four tools; the select tool
+   scrolls the page there, so a finger never gets stuck in the board. */
+main > section.hero.hero--live-demo { position: relative; display: flex; flex-direction: column; height: var(--vh100, 100svh); min-height: 600px; max-height: none; overflow: hidden; --hd-top: 0px; padding: var(--nav) 0 0; isolation: isolate; }
+main > section.hero.hero--live-demo > .ld-board { position: absolute; inset: var(--nav) 0 0 0; z-index: 0; display: block; width: 100%; height: calc(100% - var(--nav)); max-width: none;
+  background-image: radial-gradient(circle, color-mix(in oklab, var(--ink) 20%, transparent) 1.1px, transparent 1.7px); background-size: 24px 24px; background-position: 12px 12px;
+  touch-action: none; user-select: none; -webkit-user-select: none; cursor: default; }
+.ld-board.is-pen, .ld-board.is-rect, .ld-board.is-ellipse, .ld-board.is-arrow { cursor: crosshair; }
+.ld-board.is-erase { cursor: cell; }
+.ld-board .ld-obj, .ld-board .ld-u { cursor: inherit; }
+.ld-board.is-select .ld-obj, .ld-board.is-select .ld-u { cursor: move; }
+.ld-s, .ld-u { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.ld-thin { stroke-width: 1.5; }
+.ld-win { fill: var(--bg); }
+.ld-dash { stroke-dasharray: 8 7; }
+.ld-label { fill: var(--muted); stroke: none; font: 500 19px/1 var(--font-text); }
+.ld-mark .ld-s, .ld-u.is-accent { stroke: var(--accent); stroke-width: 3; }
+.ld-mark .ld-label { fill: var(--accent); font-size: 21px; }
+.ld-head { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.ld-head--ink { stroke: var(--ink); }
+.ld-head--accent { stroke: var(--accent); }
+.ld-u.is-ink { stroke: var(--ink); }
+.ld-board .ld-obj, .ld-board .ld-u { pointer-events: visiblePainted; }
+.ld-board .ld-obj .ld-s { pointer-events: stroke; }
+.ld-board .ld-obj .ld-label { pointer-events: all; }
+.ld-ui { position: relative; z-index: 1; flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; padding-top: var(--s-6); padding-bottom: var(--s-6); pointer-events: none; }
+.ld-ui > * { pointer-events: auto; }
+.ld-note { width: min(100%, 340px); background: var(--bg); box-shadow: 0 0 0 20px var(--bg); border-radius: 2px; }
+:root .hero.hero--live-demo h1 { margin: 0; font-size: var(--hd-h1-demo); line-height: 1.2; font-weight: 500; max-width: none; text-wrap: balance; }
+.ld-note .hero__lead { margin: var(--s-3) 0 0; font-size: var(--t-body); line-height: 1.5; color: var(--muted); max-width: none; }
+.ld-note .btn-row { margin-top: var(--s-5); }
+.ld-tools { align-self: center; display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 14px; background: var(--surface); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 10%, transparent); }
+.ld-tool, .ld-swatch { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 10px; background: transparent; color: var(--ink); cursor: pointer; transition: background-color .16s ease-out, color .16s ease-out; }
+.ld-tool svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ld-tool:hover, .ld-swatch:hover { background: color-mix(in oklab, var(--ink) 9%, transparent); }
+.ld-tool[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.ld-tool:focus-visible, .ld-swatch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ld-swatch span { width: 18px; height: 18px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 2px var(--surface), 0 0 0 2px transparent; transition: box-shadow .16s ease-out; }
+.ld-swatch[data-colour="accent"] span { background: var(--accent); }
+.ld-swatch[aria-pressed="true"] span { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--ink); }
+.ld-sep { width: 1px; height: 24px; margin: 0 4px; background: color-mix(in oklab, var(--ink) 14%, transparent); }
+@media (max-width: 639px) {
+  main > section.hero.hero--live-demo { min-height: 560px; }
+  .ld-ui { padding-top: var(--s-5); padding-bottom: var(--s-5); }
+  .ld-note { width: 100%; box-shadow: 0 0 0 16px var(--bg); }
+  .ld-tools [data-tool="ellipse"], .ld-tools [data-tool="arrow"] { display: none; }
+  .ld-tools { gap: 0; }
+  .ld-sep { margin: 0 3px; }
+  .ld-board.is-select { touch-action: pan-y; }
+}
+.ld-facts { list-style: none; margin: var(--head-gap, var(--s-8)) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6) var(--gutter); }
+.ld-facts li { display: grid; gap: var(--s-2); }
+.ld-facts b { font-weight: 500; font-size: var(--t-card); }
+.ld-facts span { color: var(--muted); }
+#team .ld-more { margin-top: var(--s-8); }
+@media (max-width: 639px) { .ld-facts { grid-template-columns: minmax(0, 1fr); } }
+main:has(> .hero--live-demo) > :not(.hero) h2 { font-size: min(var(--t-h2), calc(var(--hd-h1-demo) * .86)); }

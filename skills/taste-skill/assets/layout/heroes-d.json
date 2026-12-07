@@ -683,6 +683,72 @@
    ]
   },
   {
+   "id": "live-demo",
+   "name": "The product itself, working, as the first screen",
+   "from": "Whiteboards, editors, design and AI tools, games and interactive studios whose first screen is the working product: a canvas or an app that can be used at once, with one small note in a corner saying what it is and one link",
+   "demo": "hero-live-demo.html",
+   "job": "Let the visitor use the product before reading about it: the real thing fills the screen in a good starting state (never an empty canvas), with its own toolbar, and one corner note says what it is, with one button. For a product that runs in the browser without an account.",
+   "types": {
+    "software": 3,
+    "gaming": 2,
+    "service": 1
+   },
+   "needs": [
+    "ui"
+   ],
+   "carry": [
+    "words"
+   ],
+   "h1": {
+    "token": "--hd-h1-demo",
+    "size": [
+     26,
+     22
+    ],
+    "leading": 1.2,
+    "lines": [
+     2,
+     2
+    ],
+    "maxChars": 44
+   },
+   "grid": {
+    "product": "the working product edge to edge from under the header to the foot of the screen: an SVG layer of the section (a dot grid, a board already drawn on), its viewBox following its pixel size; the drawing is fitted right of the note on a desktop, under it on a tablet, at 0.66 from the left line on a phone (it runs off the right edge, as a canvas does)",
+    "note": "top-left on the container's line, 340px wide: the h1 (26px, two lines), one line at 16px, one button, on a patch of the page ground that clears the dots (no card, no shadow)",
+    "tools": "the product's own toolbar centred at the foot: 44px tools (select, pen, rectangle, ellipse, arrow, eraser), two colours, undo; the chosen tool filled with the accent; four tools on a phone",
+    "below": "the next section says what it costs and what a team gets, in three short facts and one button"
+   },
+   "at1440": {
+    "hero": "900px tall. Content edges at x 80 and 1360.",
+    "h1": "26px on 2 lines. Box 340 × 62px at x 80, y 104.",
+    "lead": "16px. Box 340 wide, 1 line.",
+    "product": "The board 1440 × 828px from y 72 (edge to edge); the plan 829 × 596px at x 512, y 146; the toolbar 442 × 52px centred at y 816."
+   },
+   "at390": {
+    "hero": "844px tall. Content edges at x 24 and 366.",
+    "h1": "22px on 2 lines. Box 342 × 53px at x 24, y 80.",
+    "lead": "16px. Box 342 wide, 1 line.",
+    "product": "The board 390 × 788px from y 56; the plan at 0.66 from x 24, y 331 (it runs off the right edge); the toolbar 330 × 52px centred at y 768, four tools."
+   },
+   "moment": "the product itself: whatever the visitor does (draw, drag, erase, undo; keys V P R O A E and Ctrl+Z). Nothing moves by itself; without scripts the drawn board and the note",
+   "moments": [],
+   "grounds": [],
+   "effects": [],
+   "mistakes": [
+    "an empty canvas with no hint what to do: open on a real board, half drawn",
+    "a demo that asks for an account before it works",
+    "a heavy load before anything shows: the first state is markup, the script only adds the tools",
+    "a pointer trap on a phone: the default tool must let a finger scroll past the hero",
+    "a card, a glow or a frame round the product: it is the screen, edge to edge"
+   ],
+   "scales": [
+    "quiet"
+   ],
+   "aligns": [
+    "left"
+   ]
+  },
+  {
    "id": "index-first",
    "name": "The work first, under one line",
    "from": "Design, architecture and furniture studios, and shops of made things, whose first screen is the grid of work itself under a small header: one line says what they make, then three pictures in one shared ratio with small two-line captions, and the grid simply continues",
