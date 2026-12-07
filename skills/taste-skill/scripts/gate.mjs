@@ -57,6 +57,8 @@
   footer's credits link opens, that line names every source, and no author is a Commons category.
   photo-product (WARN): a heading names a product of the fact sheet (copy.md Products, else What it is) and its
   section's photographs (alt, data-subject) show none of it.
+  big-beat, big-many (WARN, lib/story-motion.mjs): the plan's big moment names no beat of the story; the page holds more
+  than one big moment (two scenes, a scene and a big kit section).
   One check that throws (a fault in the gate, as a Products line with a bracket once broke a regular expression and
   with it the whole run) never ends the run: it is a WARN, gate-check, naming the check, and the run goes on to a
   verdict. The static, browser, copy and motion checks carry the verdict, so a throw there is also "not checked".
@@ -1396,6 +1398,8 @@ else if (state.fp === FP && state.found && Array.isArray(state.found.crashed) &&
     const mo = await step('motion-lint', '', () => safely('motion', () => motionChecks(P, kind, html, rendered), none, true));
     let renderedHtml = ''; if (!HAS_COPY.test(html) || fs.existsSync(path.join(dot,'plan.json'))) try { renderedHtml = fs.readFileSync(rendered, 'utf8'); } catch { /* none */ }
     const dd = await safely('deal-drift', () => dealDrift(renderedHtml || html, dot, kind, html ? relPage : null, b.frame, html), { fails: [], warns: [] });
+    // the motion against the story (story-motion.mjs): big-beat, the big moment names no story beat; big-many, more than one
+    dd.warns.push(...await safely('story-motion', async () => (await import('./lib/story-motion.mjs')).storyMotionChecks(html || renderedHtml, dot), []));
     // the hero as dealt: its composition at 1440 against the dealt hero's signature (lib/hero-sig.mjs)
     const hm = await safely('hero-match', () => heroMatchChecks(dot, b.heroSig), []);
     // the booking bar where the deal put it (lib/hero-sig.mjs bookMatch)

@@ -25,12 +25,47 @@ A float leads to a clue, or a delayed call changes three teams’ times. Map eve
    is about. It comes back in a heading, a picture or a UI state, never in an extra sentence. A picture that comes back shows its subject in a new state.
 5. **Name the turn and the bookend:** where something changes, and what the close brings back from
    the hero with the fact the page earned. Both are notes for you; on the page each is a heading or
-   a picture, not a paragraph.
+   a picture, not a paragraph. Write the turn as `Turn: #<id> | <kind> | <what changes>` (The turn, below):
+   the page's big moment shows it.
 
 copy-lint FAILs notes without the block, an unknown shape, an empty thread or an unmapped required beat [copy-story]. The
 checker WARNs a page that drifts from the planned order [spine-drift], three bare labels in a row
 [label-run], a thread that never comes back [thread-lost], a close that answers nothing in the hero
 [close-unanswered] and grounds that stripe a chaptered page [stripe-grounds].
+
+## The turn
+
+The turn is the section where the client's offer changes something: a cancelled slot filled from the waitlist, a letter
+carried round the islands, clay becoming a glazed bowl. The page's one big moment is that turn, shown with the client's
+own content, and it is the signature: nothing on the page moves only to be seen, so the variety comes from the stories,
+not from the effects.
+
+| Kind | The turn shows | Scenes made for it |
+|---|---|---|
+| `change` | one thing before and after | `product-plays-its-story`, `film-shrinks-into-the-window`, `scrubbed-transformation-sequence`, `raster-cut` |
+| `steps` | a process in order | `window-steps-through-states`, `one-figure-reforms`, `fixed-hero-object` |
+| `journey` | a passage through places or a day | `route-journey`, `through-the-openings`, `depth-card-flythrough`, `room-walk-track` |
+| `compare` | two or more side by side, or old against new | `instrument-dial-stage` (`twin-image-scanner` besides) |
+| `scale` | a detail and the whole | `powers-of-ten-pullback`, `window-names-its-parts`, `twin-image-scanner`, `descend-through-weather` |
+| `range` | many items, one opened | `thumbnail-becomes-the-stage`, `sheets-tip-in-and-away`, `window-relay-with-stamps`, `scroll-turned-drum` |
+| `claim` | a statement in words | `dot-becomes-the-full-stop`, `light-flood` |
+
+Each shape names its own turn and kinds (`library/stories.json`, `turn`): the turn of `problem-turn`, the next step of
+`work-path` and the consequence of a `letter` show a change; the hinge of `two-part-promise`, the difference of a
+`sequel` and the pick of `question-first` a comparison; the stage of `day-with-it` a journey; the machine of
+`chapters` a scale; the example of `catalogue-argued` a range; the mechanism of `claim-proofs` and the tools of
+`reader-rise` steps.
+
+`start.mjs plan` reads the notes' Shape and Turn lines (written before the deal), prints a `turn` line, deals the big
+moment by the turn's kind (a scene made for that kind before one that shows it besides; recency only chooses among
+equals) and stands it on the turn's row. Where no scene or kit section shows that kind with the brief's material, the
+big moment is your own: the turn built as a held stage of about two screens, the client's own object in its states.
+Write the Signature line on the turn's section; a signature elsewhere stays small.
+
+Every other motion says what it shows: the plan prints `shows: <beat>` on the entrance, each move and the big moment.
+A move that shows nothing of its row's beat is left out. The thread may be the one object that moves: the slot, the
+letter, the bowl, in the hero, at the turn and in the close. The gate WARNs a big moment that names no beat [big-beat]
+and a page with two big moments [big-many].
 
 ## The brief has: the shape
 

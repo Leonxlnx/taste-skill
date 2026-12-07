@@ -34,7 +34,7 @@ const headings = ['letters-assemble', 'word-highlight', 'word-rotate', 'lines-ri
 for (const id of ['edge-split','colour-half','intro-rail','shopfronts','name-foot','story-line','menu-tabs','pantry-tiles','archive-prints','record-handoff','setup-by-environment','test-record','release-documents']) {
   assert.equal(seeds.filter(seed => seed.id === id).length, 1, 'missing or duplicate idea: ' + id);
 }
-const keys = 'deal rhythm parts demo gradient tools seed actionColour footerWordmark headline version kind pageType trade temper temperWhy sections palette type hero heroPeek heroBook entrance motionDeal headingReveal pictureReveal curve hover reveals nav footer close buttons mark grounds density align pictures compositions own ideas sub moments rides thirds big scene effect story pairs patterns'.split(' ');
+const keys = 'deal rhythm parts demo gradient tools seed actionColour footerWordmark headline version kind pageType trade temper temperWhy sections palette type hero heroPeek heroBook entrance motionDeal headingReveal pictureReveal curve hover reveals nav footer close buttons mark grounds density align pictures compositions own ideas sub moments rides thirds big scene effect story turn pairs patterns'.split(' ');
 const varied = 'palette type hero entrance nav footer close buttons mark grounds density align pictures compositions ideas sub moments scene effect'.split(' ');
 const ENTRANCES = ['still', 'fade', 'rise', 'words', 'settle', 'aperture', 'unveil', 'product-at-work', 'stagger', 'set-type', 'line-blocks'];
 const entrances = {}, headingReveals = {}, curves = {}, hovers = {}, pictureReveals = {};
@@ -118,14 +118,19 @@ for (const kind of kindsToRun) {
     if (p.temper === 'quiet') assert.equal(p.moments.length, 0, kind + '/' + i + ' moment count');
     else if (!p.scene) assert.equal(p.moments.length, Number(eligible.length > 0), kind + '/' + i + ' moment count');
     else { assert(p.moments.length <= 1, kind + '/' + i + ': two moments beside a scene'); for (const id of p.moments) assert(p.thirds[id] && p.thirds[id] !== p.big.third, kind + '/' + i + ': ' + id + ' in the third of the scene'); }
-    // every page is dealt one big moment, whatever its temper (2.5.4 motion-1): its scene, else a kit section that holds its stage
-    assert(p.big && ['scene', 'kit'].includes(p.big.kind), kind + '/' + i + ': no big moment dealt');
+    // every page is dealt one big moment, whatever its temper (2.5.4 motion-1): its scene, else a kit section that holds its
+    // stage, else (story-motion) the story's turn as the builder's own held stage when nothing shows the turn's kind; each
+    // names a beat of the page's story
+    assert(p.big && ['scene', 'kit', 'own'].includes(p.big.kind), kind + '/' + i + ': no big moment dealt');
+    assert(stories.find(st => st.id === p.story).beats.some(b => b.id === p.big.beat), kind + '/' + i + ': the big moment names no beat of ' + p.story + ': ' + JSON.stringify(p.big));
     if (p.scene) assert.deepEqual([p.big.kind, p.big.id], ['scene', p.scene]);
+    else if (p.big.kind === 'own') assert.equal(p.big.beat, p.turn.beat, kind + '/' + i + ': the own big moment is not the turn');
     else {
       assert(kitSections.find(m => m.id === p.big.id)?.big, kind + '/' + i + ': ' + p.big.id + ' is no big kit section');
       assert(p.patterns.sections.some(s => s.id === p.big.id && s.row === p.big.row && s.kit), kind + '/' + i + ': the big kit section is not among the dealt patterns');
     }
-    assert(new RegExp('^  big moment   the (scene|kit section) ' + p.big.id, 'm').test(printed), kind + '/' + i + ': no big moment line');
+    assert(new RegExp('^  big moment   ' + (p.big.kind === 'own' ? 'your own, on ' : 'the (scene|kit section) ' + p.big.id), 'm').test(printed), kind + '/' + i + ': no big moment line');
+    assert(new RegExp('^  big moment   .* · shows: ' + p.big.beat + '\\b', 'm').test(printed), kind + '/' + i + ': the big moment line does not say what it shows');
     // it stands in the middle: never the first content row of a longer page, never the close; a scene's row takes no
     // pattern and no move, and no big kit section stands beside a scene (r11 Moss, Fika, Kanto)
     const content = p.rhythm.sequence.map((f, j) => ({ id: 'section ' + (j + 1) + ' (' + f + ')', f })).filter((r, j) => j > 0 && r.f !== 'closing-action');
@@ -349,7 +354,9 @@ if (!opt('kind') || opt('kind') === 'gaming') {
 // a page with nothing in --has or --carry (motion-audit-2: product and tech, 102 of 340 default deals) is dealt a scene,
 // a type scene on the page's own claim where nothing else fits; the two kit sections only when no scene fits at all
 if (kindsToRun.includes('product') || kindsToRun.includes('tech')) {
-  const bigs = { scene: 0, kit: 0, none: 0 }, ids = {};
+  // (story-motion: the scene follows the story's turn; where none shows it the turn is the builder's own held stage, so
+  // the spread is counted over scenes and own turns, each own one by its story and beat)
+  const bigs = { scene: 0, kit: 0, own: 0, none: 0 }, ids = {};
   for (const kind of ['product', 'tech']) for (let i = 0; i < 8; i++) {
     const dir = path.join(run, 'bare-' + kind + '-' + i);
     fs.mkdirSync(dir, { recursive: true });
@@ -357,10 +364,11 @@ if (kindsToRun.includes('product') || kindsToRun.includes('tech')) {
     assert.equal(r.status, 0, 'bare ' + kind + '/' + i + ': ' + (r.error || r.stderr));
     const p = load(path.join(dir, '.taste-skill/plan.json'));
     bigs[p.big?.kind || 'none']++;
-    if (p.big?.kind === 'scene') ids[p.big.id] = (ids[p.big.id] || 0) + 1;
+    const key = p.big?.kind === 'scene' ? p.big.id : p.big?.kind === 'own' ? 'own ' + p.story + '/' + p.big.beat : null;
+    if (key) ids[key] = (ids[key] || 0) + 1;
   }
   assert(bigs.kit <= 2 && bigs.none === 0, 'bare product and tech deals still fall back to the kit sections: ' + JSON.stringify(bigs));
-  assert(Object.keys(ids).length >= 3, 'bare deals spread over fewer than three scenes: ' + JSON.stringify(ids));
+  assert(Object.keys(ids).length >= 3, 'bare deals spread over fewer than three big moments: ' + JSON.stringify(ids));
   console.log('ok - a page with no --has or --carry is dealt a scene (' + JSON.stringify(bigs) + '): ' + Object.entries(ids).map(([k, n]) => k + ' ' + n).join(', '));
 }
 {

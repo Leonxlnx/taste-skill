@@ -375,7 +375,8 @@ const ROLE_FORMS = { showcase: ['product-view', 'product-tour', 'showcase', 'gal
 // forms its roles name and that is not bound to one kind of content (prices, questions, a form), else the first free
 // one, else the middle one; null when its notes keep it off every row (start.mjs plan then deals another scene).
 // start.mjs plan deals that row no pattern and no move: the scene is that section.
-export function sceneRow({ rows, content = {}, roles = [], avoid = [] }) {
+// prefer: the story's turn row (start.mjs plan): the scene stands there whenever it may (references/story.md, The turn)
+export function sceneRow({ rows, content = {}, roles = [], avoid = [], prefer = null }) {
   if (!rows?.length) return null;
   const want = new Set(roles.flatMap(x => ROLE_FORMS[x] || []));
   // the row's id, family and subject (never "at work": a maker at work is no portfolio)
@@ -383,6 +384,8 @@ export function sceneRow({ rows, content = {}, roles = [], avoid = [] }) {
   const off = avoid.length ? new RegExp('\\b(?:' + avoid.map(w => String(w).toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+')).join('|') + ')\\b') : null;
   const order = bigOrder(rows).filter(r => !off || !off.test(words(r)));
   if (!order.length) return null;
+  const turnRow = prefer ? order.find(r => String(r.id).split(/\s/)[0] === prefer) : null;
+  if (turnRow) return turnRow.id;
   const forms = r => rowForms(r, content);
   const free = r => { const f = forms(r); return !f.length || !f.every(x => BOUND_FORMS.has(x)); };
   return (order.find(r => free(r) && forms(r).some(f => want.has(f))) || order.find(free) || order[0]).id;
@@ -395,11 +398,18 @@ export function sceneRow({ rows, content = {}, roles = [], avoid = [] }) {
 // pinned: the rows that hold a pinned stage of the deal (dealLibrary's pinned); the big section stands on none beside
 // them, the row it takes excepted (its pattern gives way)
 // exclude: the big sections that sit out while another fits (the folder's earlier plan's: start.mjs, deal-2 item 7)
-export function dealBig({ kind, rows, content, sections = [], manifest = [], rand, recent = [], pinned = [], exclude = [] }) {
+// kinds: the kinds of change the page's turn shows (start.mjs plan, references/story.md): only a kit section that shows one
+// of them is dealt (KIT_SHOWS), the turn's own kind first; prefer: the turn's row, taken when the section may stand there
+export const KIT_SHOWS = { 'sec-pinned-giant-word-sequence': ['claim'], 'sec-pinned-stacking-sheets-safe-area-frames': ['range', 'steps'],
+  'sec-split-title-closing-on-growing-media': ['scale', 'claim'], 'sec-pinned-three-step-media-panel-and-word-roller': ['steps', 'change'] };
+export function dealBig({ kind, rows, content, sections = [], manifest = [], rand, recent = [], pinned = [], exclude = [], kinds = [], prefer = null }) {
   const L = loadLibrary();
   const kitForm = m => m.form || KIT_FORMS[m.id] || L.byId.get(m.id)?.form || null;
-  const kits = (Array.isArray(manifest) ? manifest : []).filter(m => m && m.id && m.big && kitFits(m, kind, content));
-  const made = k => ({ id: k.id, hold: k.hold || 2 });
+  const rank = m => { if (!kinds.length) return 0; const i = kinds.findIndex(k => (m.shows || KIT_SHOWS[m.id] || []).includes(k)); return i < 0 ? Infinity : i; };
+  const fitting = (Array.isArray(manifest) ? manifest : []).filter(m => m && m.id && m.big && kitFits(m, kind, content) && rank(m) < Infinity);
+  const bestRank = Math.min(...fitting.map(rank));
+  const kits = fitting.filter(m => rank(m) === bestRank);
+  const made = k => ({ id: k.id, hold: k.hold || 2, ...(kinds.length ? { turnShows: kinds[rank(k)] } : {}) });
   const has = sections.find(s => kits.some(m => m.id === s.id));
   if (has) return { ...made(kits.find(m => m.id === has.id)), row: has.row, already: true };
   if (!kits.length || !rows.length) return null;
@@ -408,6 +418,8 @@ export function dealBig({ kind, rows, content, sections = [], manifest = [], ran
   // the rows where a big moment may stand, the middle of the page first (bigPlace), never beside another pinned stage
   const ids = rows.map(r => r.id), pins = new Set(pinned);
   const order = bigOrder(rows).filter(r => !besideIn(ids, new Set([...pins].filter(x => x !== r.id)), r.id));
+  // the turn's row first
+  if (prefer) order.sort((a, b) => (String(b.id).split(/\s/)[0] === prefer) - (String(a.id).split(/\s/)[0] === prefer));
   const free = order.filter(r => { const f = forms.get(r); return !f.length || !f.every(x => BOUND_FORMS.has(x)); });
   const pool = [];
   for (const m of kits) {

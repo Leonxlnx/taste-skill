@@ -9,6 +9,7 @@
                                   [--has photo,ui,film,product,figures,archive,route]
                                   [--sections N] [--carry words,list,photos,steps,figures] [--count 1|2] [--seed S] [--effects a,b] [--contexts n]
                                   [--exclude a,b] [--kind text,scroll] [--fits hero,section] [--photo|--no-photo] [--json]
+                                  [--turn change,steps]  the kinds of change the page's turn shows, its own first (story.md)
     node scripts/moments.mjs scene --page <kind> --history .taste-skill/history.json [--tone t] [--has ...] [--seed S] [--json]
                                   deal the page's one scene by fit (every page whose material a scene fits gets one)
     node scripts/moments.mjs check <page.html> [--page tech] [--scene <id>] [--effects a,b] [--contexts n]
@@ -44,6 +45,11 @@
   phone in a lighter version (meta.phoneRuns true, and `export const phone = true` in its moment.js), and
   the deal makes sure at least one of the page's moments does. A pointer-only moment is left out of the deal. None may sit in a card (check reports it). meta.text gives the counts the
   checker measures on the built page (words or lines of its heading, items of its row); pick prints them.
+
+  --turn ranks the scenes by what the page's turn shows before anything else (change, steps, journey, compare, scale,
+  range, claim: SCENE_SHOWS below, or a meta's own `shows`): only the best rank is dealt from, the history and the weights
+  choose inside it, and a scene that shows none of the kinds is not dealt. A scene that shows nothing is spectacle and
+  is held (scenes.md, Held). The scene line and the JSON (sceneShows) name the kind it shows.
 
   scene reads every assets/scenes/<id>/meta.json at run time (a scene without tones is read by its
   `types`; on tech, software and gaming its `types` still name which of the three it suits), leaves
@@ -389,9 +395,47 @@ export function readScenes() {
 export const sceneMaterial = s => (s.needs?.list || []).filter(n => !/^(?:pictures:0|names:\d+)$/.test(String(n)));
 export const typeOnly = s => sceneMaterial(s).length === 0;
 export const TYPE_SHARE = 0.2, ONE_SHARE = 0.3;
+// what a scene can tell (references/story.md, The turn): the kind of change between its first and its last frame, in the
+// client's own content. change: one thing before and after; steps: a process in order; journey: a passage through places
+// or a day; compare: two or more side by side, or old against new; scale: a detail and the whole; range: many items, one
+// opened; claim: a statement in words; bookend: the close bringing the hero back. A scene's meta.json `shows` overrides
+// this table. A scene that shows nothing (an empty list) is spectacle: its content ends as it began, or the effect is its
+// subject (look-r13: tiles that fly apart and lock, a list re-set to broken justification); it is held, dealt only by name
+export const TURN_KINDS = ['change', 'steps', 'journey', 'compare', 'scale', 'range', 'claim'];
+export const SCENE_SHOWS = {
+  'closing-cut-under-the-rise': ['bookend'], 'closing-line-in-a-field-of-words': ['bookend'], 'closing-object-turns': ['bookend'],
+  'page-lifts-off-closing-picture': ['bookend'], 'object-lowered-onto-the-last-line': ['bookend'], 'arrive-and-settle-track': ['bookend'],
+  'depth-card-flythrough': ['journey', 'range'], 'descend-through-weather': ['scale', 'journey'], 'dot-becomes-the-full-stop': ['claim'],
+  'film-shrinks-into-the-window': ['change', 'scale'], 'fixed-hero-object': ['steps', 'scale'], 'instrument-dial-stage': ['compare', 'range'],
+  'lens-over-thumbnail-stream': ['range'], 'light-flood': ['claim', 'journey'], 'one-figure-reforms': ['steps', 'change'],
+  'orbit-to-formation': ['range'], 'panels-reproportion-on-arrival': ['range'], 'powers-of-ten-pullback': ['scale'],
+  'product-plays-its-story': ['change', 'steps'], 'raster-cut': ['change'], 'room-walk-track': ['journey', 'range'],
+  'route-journey': ['journey'], 'scroll-turned-drum': ['range'], 'scrubbed-transformation-sequence': ['change', 'steps'],
+  'seam-pocket-gathers-the-words': ['range'], 'shaped-window-over-fixed-world': ['scale', 'journey'], 'sheets-tip-in-and-away': ['range', 'steps'],
+  'speed-bent-row': ['range'], 'through-the-openings': ['journey'], 'thumbnail-becomes-the-stage': ['range', 'scale'],
+  'twin-image-scanner': ['scale', 'compare', 'change'], 'window-names-its-parts': ['scale'], 'window-relay-with-stamps': ['range', 'steps'],
+  'window-steps-through-states': ['steps', 'change'],
+  // held: spectacle (by name in the brief only)
+  'scatter-and-lock': [], 'type-flip-relayout': [], 'letter-bar-floods-the-ground': [], 'fly-into-the-shape': [],
+  'shaped-edge-ground-change': [], 'peel-tear-and-drag': [],
+};
+export const showsOf = s => (Array.isArray(s?.shows) ? s.shows : SCENE_SHOWS[s?.id] || []);
+// a scene's rank for a turn: the place of its first kind in the turn's list (0 is the turn's own kind), Infinity when it
+// shows none of them; with no turn every story scene ranks 0
+export const turnRank = (s, kinds = []) => {
+  const shows = showsOf(s);
+  if (!kinds.length) return shows.length ? 0 : Infinity;
+  const i = kinds.findIndex(k => shows.includes(k));
+  // a close that brings the hero back is story too, after every kind of the turn (a page with no section plan only:
+  // a mapped close is the builder's)
+  // (a scene made for that kind, its first, comes before one that shows it besides: half a rank)
+  return i >= 0 ? i + (shows[0] === kinds[i] ? 0 : 0.5) : shows.includes('bookend') ? kinds.length : Infinity;
+};
 const sceneWeight = s => (s.weight ?? 1) * (typeOnly(s) ? 1 : 1 + 0.5 * sceneMaterial(s).length);
 // Choose among eligible scenes, cycling the eligible pool before repeating.
-export function dealScene(scenes, { page, tone, temper, seed, history = [], chance = 1, exclude = [], has, carry, keepClose = false, keepHero = false, room = BUDGET, accepts = () => true } = {}) {
+// turn: the kinds of change the page's turn shows, its own kind first (start.mjs plan: the story's turn, copy.md's Turn
+// line); the best rank decides, the cycle and the weights only choose inside it, and a scene that shows none is not dealt
+export function dealScene(scenes, { page, tone, temper, seed, history = [], chance = 1, exclude = [], has, carry, keepClose = false, keepHero = false, room = BUDGET, accepts = () => true, turn = [] } = {}) {
   seed = seed != null ? String(seed) : crypto.randomBytes(4).toString('hex');
   const rand = rng(seed + ':scene');
   const notes = [];
@@ -407,7 +451,7 @@ export function dealScene(scenes, { page, tone, temper, seed, history = [], chan
   const wild = ['lively', 'loud'].includes(temper) || ['tech', 'gaming'].includes(page);
   // a scene is dealt as the page's big moment: one that changes too little of the screen (meta big: false, measured by
   // tests/motion-big.mjs --scenes) is left to a brief that names it
-  const fit = scenes.filter(s => !s.retired && s.big !== false && (s.weight ?? 1) > 0 && !exclude.includes(s.id) && (strong(s) ? wild && fitsKind(s, page, { tone }) : fitsKind(s, page, { tone, temper })) && madeFor(s) && !(page === 'gaming' && heroOnly(s)));
+  const fit = scenes.filter(s => !s.retired && s.big !== false && (s.weight ?? 1) > 0 && !exclude.includes(s.id) && turnRank(s, turn) < Infinity && (strong(s) ? wild && fitsKind(s, page, { tone }) : fitsKind(s, page, { tone, temper })) && madeFor(s) && !(page === 'gaming' && heroOnly(s)));
   // only what the page can fill (meta.needs.list against --has): never a picture archive on a page without one
   carry = carryFor(page, carry);
   const admits = s => (s.webgl || 0) <= room
@@ -423,7 +467,11 @@ export function dealScene(scenes, { page, tone, temper, seed, history = [], chan
     words = pool.length > 0;
     if (words) notes.push('scene: nothing fits the material; a type scene takes the page\'s own main claim as its words');
   }
-  if (!pool.length) return { seed, scene: null, notes: [`scene: none fits a ${page} page${tone ? ` in the ${tone} tone` : ''} with ${[...has].join(', ') || 'nothing'}`] };
+  if (!pool.length) return { seed, scene: null, notes: [`scene: none fits a ${page} page${tone ? ` in the ${tone} tone` : ''} with ${[...has].join(', ') || 'nothing'}${turn.length ? ` and shows a ${turn.join(' or ')}` : ''}`] };
+  // the turn first: only the scenes of the best rank stay (recency and weight choose among them, never across ranks)
+  const best = Math.min(...pool.map(s => turnRank(s, turn)));
+  pool = pool.filter(s => turnRank(s, turn) === best);
+  const shown = turn.length ? (turn[Math.floor(best)] || 'bookend') : null;
   const eligible = new Set(pool.map(s => s.id));
   const fresh = new Set(eligible);
   let last;
@@ -448,7 +496,7 @@ export function dealScene(scenes, { page, tone, temper, seed, history = [], chan
   const total = cands.reduce((t, s) => t + w.get(s), 0);
   let r = rand() * total, chosen = cands[cands.length - 1];
   for (const s of cands) { r -= w.get(s); if (r <= 0) { chosen = s; break; } }
-  return { seed, scene: chosen, notes, ...(words ? { words } : {}) };
+  return { seed, scene: chosen, notes, ...(words ? { words } : {}), ...(shown ? { shows: shown } : {}) };
 }
 export function deal(moments, { count = 1, seed, history = [], exclude = [], kinds, fits, photo = false, page, tone, temper, used: spent = 0, has, carry } = {}) {
   seed = seed != null ? String(seed) : crypto.randomBytes(4).toString('hex');
@@ -552,7 +600,7 @@ function sceneFor(a, page, tone, hist, accepts) {
     // build planned a minute before in another folder waits behind the fresh ones (r13: one scene on two of four pages)
     history: [...recentIds('bigs'), ...(hist.scenes || []).map(s => s.id)], exclude: list(a.exclude) || [], has: hasFor(page, a.has),
     carry: carryFor(page, a.carry), keepClose: !!a['keep-close'] || a.action === 'booking' || a.action === 'order', keepHero: !!a['keep-hero'] || a.action === 'booking',
-    room: BUDGET - (list(a.effects) || []).length - (+a.contexts || 0) });
+    room: BUDGET - (list(a.effects) || []).length - (+a.contexts || 0), turn: (list(a.turn) || []).filter(k => TURN_KINDS.includes(k)) });
   out.notes.forEach(n => console.error(n));
   if (out.scene) hist.scenes = [...(hist.scenes || []), { id: out.scene.id, at: new Date().toISOString(), seed: out.seed }].slice(-200);
   return out;
@@ -637,10 +685,10 @@ function cmdPick(a) {
     else rides[m.id] = i > 0 && !sceneMeta?.fits?.includes('close') && !out.picks.some(p => p.fits.length === 1 && p.fits[0] === 'closing') && rideRoll() < 0.5 ? 'close' : 'h2';
   }
   const gl = ctx.n + out.picks.reduce((t, p) => t + (p.webgl || 0), 0);
-  if (a.json) console.log(JSON.stringify({ seed: out.seed, page, tone: tone || null, rides, thirds, sceneThird, fetch, sceneHold: sceneMeta?.hold ?? null, sceneFits: sceneMeta?.fits || [], scene: dealtScene ? (dealtScene.scene ? dealtScene.scene.id : null) : scene, ...(dealtScene?.words ? { sceneWords: true } : {}), contexts: { page: ctx.n, moments: gl - ctx.n, budget: BUDGET }, picks: out.picks.map((p, i) => ({ id: p.id, kind: p.kind, fits: p.fits, intensity: p.intensity, early: i === 0 && p.intensity !== 'quiet' && p.fits.some(f => f !== 'closing'), trigger: p.trigger, webgl: p.webgl, phone: p.phone, phoneRuns: !!p.phoneRuns, pointerOnly: !!p.pointerOnly, needs: p.needs, text: p.text || null })) }));
+  if (a.json) console.log(JSON.stringify({ seed: out.seed, page, tone: tone || null, rides, thirds, sceneThird, fetch, sceneHold: sceneMeta?.hold ?? null, sceneFits: sceneMeta?.fits || [], scene: dealtScene ? (dealtScene.scene ? dealtScene.scene.id : null) : scene, ...(dealtScene?.words ? { sceneWords: true } : {}), ...(dealtScene?.shows ? { sceneShows: dealtScene.shows } : {}), contexts: { page: ctx.n, moments: gl - ctx.n, budget: BUDGET }, picks: out.picks.map((p, i) => ({ id: p.id, kind: p.kind, fits: p.fits, intensity: p.intensity, early: i === 0 && p.intensity !== 'quiet' && p.fits.some(f => f !== 'closing'), trigger: p.trigger, webgl: p.webgl, phone: p.phone, phoneRuns: !!p.phoneRuns, pointerOnly: !!p.pointerOnly, needs: p.needs, text: p.text || null })) }));
   else {
     console.log(`seed ${out.seed} · page ${page}${tone ? ' · tone ' + tone : ''} · live WebGL contexts ${gl} of ${BUDGET}`);
-    if (dealtScene) console.log(sceneLine(dealtScene.scene));
+    if (dealtScene) console.log(sceneLine(dealtScene.scene) + (dealtScene.shows ? `\n   shows the turn's ${dealtScene.shows}` : ''));
     if (!out.picks.length) { console.log('moment none'); return; }
     out.picks.forEach((p, i) => console.log(`${i + 1}. ${p.id.padEnd(20)} ${p.kind} · ${p.fits.join('/')} · ${p.intensity}${i === 0 && p.intensity !== 'quiet' && p.fits.some(f => f !== 'closing') ? ' · place it in the first three screens' : ''}${p.fits.length === 1 && p.fits[0] === 'closing' ? ' · the close: the footer keeps its links row only' : ''}${p.webgl ? ' · one WebGL context' : ''}${p.needs?.photo ? ' · needs a photograph' : ''}${p.phoneRuns ? ' · runs on a phone' : ''}${p.pointerOnly ? ' · the extra: it answers a mouse only' : ''}\n   ${p.look}${rides[p.id] ? '\n   ' + rideLine(rides[p.id]) + textRule(p.text) : p.needs?.words ? '\n   the copy: ' + p.needs.words.replace('the closing section of its own', 'the close') + textRule(p.text) : ''}`));
     console.log("Give each moment a different content section. Write its id, section and purpose in the plan and use the indicated copy count.");

@@ -55,15 +55,14 @@ These ten win over everything else in this skill.
      opens or is uncovered, a product window slides up into place, and the words rise, word by word or by line; 900 to 1200ms); every content section reveals on scroll (the headings the one way the plan dealt, the content
      staggers, pictures take the dealt picture reveal); buttons, cards and links answer hover
      in colour and fill (cards lift only where the plan deals `data-hovers="lift"`; a button never lifts). Reveals take 600 to 900ms (a picture's larger reveal 1000ms) on the page's dealt curve (`data-curve`), stagger 60 to 90ms,
-     travel 16px for text while pictures and product windows take the page's larger reveal (the plan's `reveal size` line, `data-picture-reveal`: a 40px rise or a clip), never a bounce, one move on one element; the hero entrance takes 900 to 1200ms. (Of
-     93 studied sites: reveals 800ms, 14px and 78ms apart at the median, the hero entrance 950ms.)
+     travel 16px for text while pictures and product windows take the page's larger reveal (the plan's `reveal size` line, `data-picture-reveal`: a 40px rise or a clip), never a bounce, one move on one element; the hero entrance takes 900 to 1200ms.
    - **The peak, once:** one big moment a page, quiet pages too: a held or scrubbed stage that
      changes at least half the screen over 1 to 3 screens of scroll, built from the dealt scene
-     or kit section (the plan's `big moment` line) and finished to the bar of the studied sites.
+     or kit section (the plan's `big moment` line), showing the story's turn with the client's own
+     content (`story.md`, The turn), and finished to the bar of the studied sites.
      The small ranges above are for reveals, never for it: keep its pin, its sizes and its range.
-     Do this one fully before anything else moves with the scroll: 52 of 93 studied sites have a
-     big animation, only 28 a second scroll moment. Further dealt moves are optional; build one
-     only where it suits its row, with its kit attribute at that attribute's range.
+     Do this one fully before anything else moves with the scroll. Further dealt moves are optional; build one
+     only where it shows its row's beat (the plan's `shows:`), with its kit attribute at that attribute's range.
    Reduced motion: everything in place; no script: everything visible. Shaders and WebGL: tech and
    gaming pages only.
 6. **Show the thing itself, in one picture language a page.** A photographic page: photographs,
@@ -162,7 +161,7 @@ world within the limits of `expressive.md`, each naming its source.
    questions; the voice card (`copy-voice.md`, `copy-registers.md`, `copy-moves.md`); `Asks:` with
    one line per request, `- <ask> -> #<id> : <outcome>`. Use `play` for media, `go` for a destination,
    `send` for a form, `file` for a download or `show` for on-page content. Before the draft, the `## Story`
-   block (`story.md`): a shape from its table, the thread that comes back in three sections, the turn,
+   block (`story.md`): a shape from its table, the thread that comes back in three sections, the turn (`Turn: #<id> | <kind> | <what changes>`),
    the bookend, and the spine, every heading with its `beat: <id> | section: #id` and the word joining it to the one before (so,
    but, then; never *also*). Write the draft one line per
    part (`H1:`, `Lead:`, `H2:`, `Button:`). Lint it: `node <skill>/scripts/copy-lint.mjs
@@ -190,7 +189,7 @@ world within the limits of `expressive.md`, each naming its source.
    that pair before you draw.
 
    **The signature move,** before the deal: the one thing a visitor will remember from this page,
-   from the brief and your own idea, never from a list. Write one line in `.taste-skill/copy.md`:
+   from the brief and your own idea, never from a list: the story's turn in motion, on its section. Write one line in `.taste-skill/copy.md`:
    `Signature: #<section id> | <what they remember> | <how: the craft moves and tools it takes>`.
    Mark its section `data-signature` and `data-own`. It may bend the dealt frame (its own layout,
    ground, scale or motion, `motion.md`) and is finished to the bar of its pair before
@@ -237,7 +236,7 @@ world within the limits of `expressive.md`, each naming its source.
      mark, a chart, photo direction). Read the ones printed and use each where its condition holds: `subskills/<name>/SKILL.md`.
    - **Parts.** Pass actual content with `--has ui,views:2,steps,logos:6,questions,plans:3,periods:2,pictures:3,compare,command,film,form`. Mount the matching parts from the plan. Script the single dealt demo in its named window. Other product windows run no scripted loop of their own; they take the page's entrance, reveals and scroll moves like every section.
    - **Patterns from the library.** The plan deals up to 6 section patterns from 312 studied sites (`references/library.md`), each on a row of your section plan whose form it fits (a kit section from `assets/sections` first); a row with no fitting form gets none. The hero is the one the plan dealt, never a library alternative. Build each on its row with `data-pattern="<id>"` on the `<section>`, to its printed recipe: its structure and proportions in the kit's tokens, your own content. To swap one, write `Pattern: <dealt> -> <other id> | <why>` in `.taste-skill/copy.md` and build that one: another library pattern, or a kit section from `assets/sections/manifest.json` of a form its row takes; the gate FAILs `pattern-missing` otherwise. Search the library with `node <skill>/scripts/library.mjs search --family sections --kind <kind> --needs pictures --q "<words>"`, then `show <id>`, `site <name>` or `norms --kind <kind>`.
-   - **Motion.** Every page moves, quiet ones too: the hero entrance the plan dealt (the `entrance` line: `data-enter` with the dealt value, never another), a reveal in every content section (`data-reveal="heading"` on the h2, which arrives the way the plan's `headings` line set on `<html data-heading-reveal>`; `stagger` or `up` on the content and on pictures, which motion.js gives the dealt `data-picture-reveal`). The plan also offers two or three optional scroll moves for the rows it names, each with a `build` line that names its kit attribute (a dealt move keeps that attribute's range; only reveals take the two reveal sizes): build one where it suits, as one done fully beats three done small. Every plan also deals **one big moment** (the `big moment` line): a scene from `assets/scenes` that fits the page's material, or a kit section that holds its stage where none fits. It stands on the row its line names, in the middle of the page (never the first section after the hero of a longer page, never the close); build it first, before the other sections after the hero; the gate's `motion-big` measures it with motion on (a stage held for a screen of scroll or more while 40% of the viewport changes inside it). A lively or loud page, or `--motion ask` when the brief asks for animation, scroll effects or “wow”, also takes one moment in another third of the page. Follow the named gradient or effect slot (`--effect ask` for a requested moving field); shader and WebGL stay on tech and gaming pages.
+   - **Motion.** Every page moves, quiet ones too: the hero entrance the plan dealt (the `entrance` line: `data-enter` with the dealt value, never another), a reveal in every content section (`data-reveal="heading"` on the h2, which arrives the way the plan's `headings` line set on `<html data-heading-reveal>`; `stagger` or `up` on the content and on pictures, which motion.js gives the dealt `data-picture-reveal`). The plan also offers two or three optional scroll moves for the rows it names, each with a `build` line that names its kit attribute (a dealt move keeps that attribute's range; only reveals take the two reveal sizes): build one where it suits, as one done fully beats three done small. Every plan also deals **one big moment** (the `big moment` line): the story's turn (the `turn` line), a scene chosen by what the turn shows, else a kit section, else your own held stage. It stands on the turn's row (never the first section after the hero of a longer page, never the close); build it first, before the other sections after the hero; the gate's `motion-big` measures it with motion on (a stage held for a screen of scroll or more while 40% of the viewport changes inside it). A lively or loud page, or `--motion ask` when the brief asks for animation, scroll effects or “wow”, also takes one moment in another third of the page. Follow the named gradient or effect slot (`--effect ask` for a requested moving field); shader and WebGL stay on tech and gaming pages.
 
 5. **Build.** Copy the kit into the page once at the start from the installed skill folder, never from a working copy of the skill repository. Copy `assets/starter.html` to `index.html`. In it set `<html lang data-type data-radius data-buttons data-density
    data-pictures data-motion>`, the metas, the head block (`system.md`, Head) and the nav class. Link directly unless several related destinations share a panel; copy only the
