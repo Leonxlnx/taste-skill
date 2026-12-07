@@ -402,5 +402,26 @@
    "reveal:stagger"
   ],
   "summary": "A deep section: a two-tone heading, then groups by department; each role's row ends in one link per city it is open in instead of an apply button."
+ },
+ {
+  "id": "sec-careers-role-grid-without-lines",
+  "file": "assets/sections/sec-careers-role-grid-without-lines.html",
+  "kinds": [
+   "place",
+   "service",
+   "studio",
+   "software"
+  ],
+  "form": "careers",
+  "needs": {
+   "roles": "6-12 with a department, a title and a place",
+   "words": "a heading, one line, an address to write to"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger"
+  ],
+  "summary": "A centred heading and one line, then the roles as a loose three-column grid without boxes or rules: department, the title in the display face, the place."
  }
 ]
