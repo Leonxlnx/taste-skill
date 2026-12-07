@@ -354,7 +354,9 @@ if (!opt('kind') || opt('kind') === 'gaming') {
 // a page with nothing in --has or --carry (motion-audit-2: product and tech, 102 of 340 default deals) is dealt a scene,
 // a type scene on the page's own claim where nothing else fits; the two kit sections only when no scene fits at all
 if (kindsToRun.includes('product') || kindsToRun.includes('tech')) {
-  const bigs = { scene: 0, kit: 0, none: 0 }, ids = {};
+  // (story-motion: the scene follows the story's turn; where none shows it the turn is the builder's own held stage, so
+  // the spread is counted over scenes and own turns, each own one by its story and beat)
+  const bigs = { scene: 0, kit: 0, own: 0, none: 0 }, ids = {};
   for (const kind of ['product', 'tech']) for (let i = 0; i < 8; i++) {
     const dir = path.join(run, 'bare-' + kind + '-' + i);
     fs.mkdirSync(dir, { recursive: true });
@@ -362,10 +364,11 @@ if (kindsToRun.includes('product') || kindsToRun.includes('tech')) {
     assert.equal(r.status, 0, 'bare ' + kind + '/' + i + ': ' + (r.error || r.stderr));
     const p = load(path.join(dir, '.taste-skill/plan.json'));
     bigs[p.big?.kind || 'none']++;
-    if (p.big?.kind === 'scene') ids[p.big.id] = (ids[p.big.id] || 0) + 1;
+    const key = p.big?.kind === 'scene' ? p.big.id : p.big?.kind === 'own' ? 'own ' + p.story + '/' + p.big.beat : null;
+    if (key) ids[key] = (ids[key] || 0) + 1;
   }
   assert(bigs.kit <= 2 && bigs.none === 0, 'bare product and tech deals still fall back to the kit sections: ' + JSON.stringify(bigs));
-  assert(Object.keys(ids).length >= 3, 'bare deals spread over fewer than three scenes: ' + JSON.stringify(ids));
+  assert(Object.keys(ids).length >= 3, 'bare deals spread over fewer than three big moments: ' + JSON.stringify(ids));
   console.log('ok - a page with no --has or --carry is dealt a scene (' + JSON.stringify(bigs) + '): ' + Object.entries(ids).map(([k, n]) => k + ' ' + n).join(', '));
 }
 {
