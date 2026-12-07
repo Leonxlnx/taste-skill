@@ -184,5 +184,33 @@
       "hover:zoom"
     ],
     "summary": "Four columns of two tiles, the second and fourth starting lower so the row steps; photographs and quote tiles take turns, one quote tile in ink and one tile carrying the rating as a large figure on the accent. A snapping sideways track on a phone."
+  },
+  {
+    "id": "sec-testimonial-tall-photo-beside-paged-quote",
+    "file": "assets/sections/sec-testimonial-tall-photo-beside-paged-quote.html",
+    "kinds": [
+      "studio",
+      "service"
+    ],
+    "form": "testimonial",
+    "needs": {
+      "quotes": "3, 14-24 words",
+      "names": "name and role",
+      "photos": "one of each client's finished project",
+      "demoPhotos": [
+        "assets/layout/img/photo-887.jpg",
+        "assets/layout/img/photo-954.jpg",
+        "assets/layout/img/photo-1081.jpg"
+      ],
+      "projects": "each client's project in four or five words"
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:up",
+      "reveal:clip",
+      "click:tabs",
+      "state:crossfade"
+    ],
+    "summary": "A large quote in the left six columns, the name under it and three client tabs stacked at its foot (the client and the project in one line, a 2px bar hanging beside the chosen one), beside a tall photograph of that client's finished project; a tab cross-fades the quote and the photograph together. No script."
   }
 ]
