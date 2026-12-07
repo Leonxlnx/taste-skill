@@ -22,6 +22,7 @@
   --hd-h1-index: clamp(22px, .381vw + 20.51px, 26px);      /* 26 / 22: index-first, the one line over the work */
   --hd-h1-news: clamp(24px, 1.524vw + 18.06px, 40px);      /* 40 / 24: news-front, the lead story's headline */
   --hd-h1-demo: clamp(22px, .381vw + 20.51px, 26px);       /* 26 / 22: live-demo, the corner note over the product */
+  --hd-h1-reel: clamp(34px, 3.619vw + 19.89px, 72px);      /* 72 / 34: horizontal-reel, the first card's sentence */
 }
 /* a hero that sets its own top: under the header by --hd-top, the bottom by --hpadb */
 main > section.hero:is(.hero--menu-board, .hero--chooser, .hero--map-ground, .hero--cell-grid, .hero--list-hero,
@@ -723,3 +724,78 @@ main > section.hero.hero--live-demo > .ld-board { position: absolute; inset: var
 #team .ld-more { margin-top: var(--s-8); }
 @media (max-width: 639px) { .ld-facts { grid-template-columns: minmax(0, 1fr); } }
 main:has(> .hero--live-demo) > :not(.hero) h2 { font-size: min(var(--t-h2), calc(var(--hd-h1-demo) * .86)); }
+
+/* ---------------------------------------------------------------- horizontal-reel
+   A reel that moves sideways. The words stay on columns 1-6: the h1 (72px, two lines), one line and one button, centred
+   in the height. From the split line (column 7) to the screen's right edge runs the reel: five cards, each one round
+   picture; the first card fills the column and the next card's picture already shows 112px at the right edge (only
+   pictures peek, never a cut name). Under both, on the container: "1 / 5", a thin progress line on columns 2-3, the
+   card in view's name (24px, the display face) and one line from column 7, under its picture, and two round arrows
+   on 11-12. The reel scrolls by touch and the trackpad with snap; heroes-d.js adds the
+   arrows, the arrow keys and the wheel (while the page sits at its top, a vertical wheel steps the reel one card; at
+   the last card the page scrolls on). The cards' pictures and names slide in 32px from the right once (1s, ease-out;
+   none under reduced motion). A tablet and a phone set the words on top and the reel under them from the container's
+   left line to the right edge; a phone shows 40px of the next card. The reel carries the kit's pan words
+   (data-scroll="pan" in a data-pattern section) so the gate reads it as the kit's sideways row; it holds no
+   [data-pan-stage], so motion.js leaves it to heroes-d.js. */
+main > section.hero.hero--horizontal-reel { container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; row-gap: var(--s-5);
+  height: var(--vh100, 100svh); min-height: 600px; max-height: none; overflow: hidden; --hd-top: var(--s-5); padding-bottom: var(--s-5);
+  --rl-m: calc((100cqw - min(100cqw - 2 * var(--gut), var(--container))) / 2);
+  --rl-col: calc((100cqw - 2 * var(--rl-m) - 11 * var(--gutter)) / 12);
+  --rl-x: calc(var(--rl-m) + 6 * var(--rl-col) + 6 * var(--gutter));
+  --rl-peek: 112px; --rl-gap: 24px; }
+.rl-track { grid-area: 1 / 1; z-index: 0; margin-left: var(--rl-x); min-height: 0; display: flex; gap: var(--rl-gap); overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; padding: 0 calc(var(--rl-peek) + var(--rl-gap)) 0 0; scrollbar-width: none; }
+.rl-track::-webkit-scrollbar { display: none; }
+.rl-track:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.rl-card { flex: none; width: calc(100cqw - var(--rl-x) - var(--rl-peek) - var(--rl-gap)); scroll-snap-align: start; container-type: size; display: flex; flex-direction: column; justify-content: center; }
+.rl-pic { display: block; flex: none; width: min(100cqw, 100cqh); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--surface); }
+.rl-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+main > section.hero.hero--horizontal-reel > .rl-wrap { grid-area: 1 / 1 / 3 / 2; display: grid; grid-template-rows: subgrid; row-gap: var(--s-5); pointer-events: none; }
+.rl-wrap > * { pointer-events: auto; }
+.rl-words { grid-row: 1; align-self: center; width: calc(6 * var(--rl-col) + 5 * var(--gutter)); }
+:root .hero.hero--horizontal-reel h1 { margin: 0; font-size: var(--hd-h1-reel); line-height: 1.04; font-weight: 400; max-width: none; text-wrap: balance; }
+.rl-words .hero__lead { margin: var(--s-5) 0 0; font-size: var(--t-lead); line-height: 1.45; color: var(--muted); max-width: 30ch; }
+.rl-words .btn-row { margin-top: var(--s-6); }
+.rl-bar { grid-row: 2; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; min-height: 56px; }
+.rl-cap { grid-column: 7 / span 4; grid-row: 1; margin: 0; display: grid; transition: opacity .2s ease-out; }
+.rl-cap.is-out { opacity: 0; }
+.rl-cap__name { font-family: var(--font-display); font-size: 24px; line-height: 1.2; letter-spacing: -0.01em; }
+.rl-cap__meta { font-size: var(--t-small); line-height: 1.4; color: var(--muted); }
+.rl-count { grid-column: 1 / span 1; grid-row: 1; margin: 0; font-size: var(--t-small); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rl-line { grid-column: 2 / span 2; grid-row: 1; position: relative; height: 2px; background: color-mix(in oklab, var(--ink) 16%, transparent); }
+.rl-line > span { position: absolute; inset: 0 auto 0 0; width: calc(var(--rl-p, .2) * 100%); background: var(--ink); transition: width .5s cubic-bezier(.2, .7, .2, 1); }
+.rl-arrows { grid-column: 11 / span 2; grid-row: 1; display: none; justify-content: flex-end; gap: var(--s-2); margin: 0; }
+.hero--horizontal-reel[data-rl-on] .rl-arrows { display: flex; }
+.rl-go { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--surface); color: var(--ink); cursor: pointer; transition: background-color .18s ease-out, opacity .18s ease-out; }
+.rl-go:hover { background: color-mix(in oklab, var(--ink) 14%, var(--surface)); }
+.rl-go:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.rl-go[aria-disabled="true"] { opacity: .4; cursor: default; }
+.rl-go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: no-preference) { .rl-card > * { animation: rl-in 1s cubic-bezier(.16, 1, .3, 1) both; } .rl-card:nth-child(n + 2) > * { animation-delay: 120ms; } }
+@keyframes rl-in { from { translate: 32px 0; opacity: 0; } }
+@media (min-width: 1024px) and (max-width: 1279px) { main > section.hero.hero--horizontal-reel { --rl-peek: 80px; } :root .hero.hero--horizontal-reel h1 { font-size: 4.4vw; } .rl-cap__name { font-size: 20px; } }
+/* a tablet and a phone: the words on top, the reel under them from the container's left line, the bar at the foot */
+@media (max-width: 1023px) {
+  main > section.hero.hero--horizontal-reel { grid-template-rows: auto minmax(0, 1fr) auto; --rl-x: var(--rl-m); --rl-peek: 72px; }
+  .rl-track { grid-area: 2 / 1; }
+  main > section.hero.hero--horizontal-reel > .rl-wrap { grid-area: 1 / 1 / 4 / 2; }
+  .rl-words { width: auto; align-self: start; }
+  .rl-bar { grid-row: 3; row-gap: var(--s-4); }
+  .rl-cap { grid-column: 1 / -1; grid-row: 1; }
+  .rl-count, .rl-line, .rl-arrows { grid-row: 2; }
+}
+@media (max-width: 639px) {
+  main > section.hero.hero--horizontal-reel { --hd-top: var(--s-4); padding-bottom: var(--s-4); --rl-peek: 40px; --rl-gap: 12px; }
+  .rl-cap__name { font-size: 20px; }
+  .rl-count { grid-column: 1 / span 2; }
+  .rl-line { grid-column: 3 / span 4; }
+  .rl-arrows { grid-column: 9 / span 4; }
+}
+.rl-studio { align-items: center; }
+.rl-studio__p { max-width: 40ch; margin-top: var(--s-5); font-size: var(--t-lead); color: var(--muted); }
+#studio .rl-more { margin-top: var(--s-7); }
+.rl-studio__pic { margin: 0; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--r-md); }
+.rl-studio__pic img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 1023px) { .rl-studio__pic { margin-top: var(--s-7); } }
+main:has(> .hero--horizontal-reel) > :not(.hero) h2 { font-size: min(var(--t-h2), calc(var(--hd-h1-reel) * .7)); }

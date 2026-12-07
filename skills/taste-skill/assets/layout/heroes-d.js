@@ -5,7 +5,7 @@
   list-hero: hover or focus on a row moves the picture beside that row (columns 7-10, 700ms ease-out) and shows that
   row's picture (a 400ms cross-fade); the row's name takes the accent and steps in. The last row in use stays marked
   when the pointer leaves. Under 1024 the picture stands above the list and only changes.
-  Further parts below: slider-stage, picture-wall, live-demo (a working whiteboard).
+  Further parts below: slider-stage, picture-wall, live-demo (a working whiteboard), horizontal-reel.
 */
 (() => {
   for (const hero of document.querySelectorAll('.hero--list-hero')) {
@@ -252,5 +252,63 @@
     fit();
     addEventListener('resize', fit);
     if (document.fonts) document.fonts.ready.then(fit);
+  }
+})();
+
+/*
+  horizontal-reel: the reel (columns 7-12 out to the right edge; under the words below 1024) scrolls by touch and the
+  trackpad with snap on its own; this adds the two arrows, the arrow keys on the focused reel, the counter, the
+  progress line and the caption (the card in view's name and line, from its data-name and data-meta, swapped in a
+  200ms fade), and the wheel: while the page sits at its top, a
+  vertical wheel over the reel steps it one card (smooth, or at once under reduced motion), and at either end the page
+  scrolls as usual. The arrows show only once this runs.
+*/
+(() => {
+  for (const hero of document.querySelectorAll('.hero--horizontal-reel')) {
+    const track = hero.querySelector('.rl-track'), cards = track ? [...track.querySelectorAll('.rl-card')] : [];
+    const now = hero.querySelector('.rl-now'), gos = [...hero.querySelectorAll('.rl-go')];
+    const cap = hero.querySelector('.rl-cap'), capName = cap && cap.querySelector('.rl-cap__name'), capMeta = cap && cap.querySelector('.rl-cap__meta');
+    let shown = 0, swap = 0;
+    if (!track || cards.length < 2) continue;
+    const n = cards.length, calm = matchMedia('(prefers-reduced-motion: reduce)');
+    const step = () => cards[1].offsetLeft - cards[0].offsetLeft;
+    const at = () => Math.max(0, Math.min(n - 1, Math.round(track.scrollLeft / step())));
+    const show = () => {
+      const i = at();
+      if (now) now.textContent = String(i + 1);
+      if (cap && i !== shown) {
+        shown = i;
+        clearTimeout(swap);
+        cap.classList.add('is-out');
+        swap = setTimeout(() => { capName.textContent = cards[i].dataset.name || ''; capMeta.textContent = cards[i].dataset.meta || ''; cap.classList.remove('is-out'); }, calm.matches ? 0 : 200);
+      }
+      hero.style.setProperty('--rl-p', String((i + 1) / n));
+      for (const g of gos) g.setAttribute('aria-disabled', String((+g.dataset.go < 0 && i === 0) || (+g.dataset.go > 0 && i === n - 1)));
+    };
+    const go = (d) => {
+      const i = Math.max(0, Math.min(n - 1, at() + d));
+      track.scrollTo({ left: i * step(), behavior: calm.matches ? 'auto' : 'smooth' });
+    };
+    let frame = 0;
+    track.addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(() => { frame = 0; show(); }); }, { passive: true });
+    for (const g of gos) g.addEventListener('click', () => go(+g.dataset.go));
+    track.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); go(e.key === 'ArrowRight' ? 1 : -1); }
+    });
+    let held = 0;
+    track.addEventListener('wheel', (e) => {
+      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX) || e.ctrlKey) return;
+      if (Math.abs(hero.getBoundingClientRect().top) > 4) return;
+      const d = Math.sign(e.deltaY), i = at();
+      if ((d > 0 && i >= n - 1) || (d < 0 && i <= 0)) return;
+      e.preventDefault();
+      const t = performance.now();
+      if (t < held) return;
+      held = t + 650;
+      go(d);
+    }, { passive: false });
+    hero.setAttribute('data-rl-on', '');
+    track.scrollLeft = 0;
+    show();
   }
 })();

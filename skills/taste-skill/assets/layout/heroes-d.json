@@ -810,6 +810,73 @@
    "aligns": [
     "left"
    ]
+  },
+  {
+   "id": "horizontal-reel",
+   "name": "First card of a sideways reel",
+   "from": "Design and architecture studios, photographers and festivals whose site moves sideways: the first screen is a sentence and the first card of a reel of projects in one shared shape, the next card already showing at the right edge, a counter and a thin progress line at the foot",
+   "demo": "hero-horizontal-reel.html",
+   "job": "Show a studio's few best projects one at a time, as a sequence the visitor moves through sideways: the first card says who the studio is, every later card is one project with one strong picture in a shared shape.",
+   "types": {
+    "service": 3,
+    "place": 1,
+    "product": 1
+   },
+   "needs": [
+    "photo"
+   ],
+   "carry": [
+    "photos",
+    "list"
+   ],
+   "h1": {
+    "token": "--hd-h1-reel",
+    "size": [
+     72,
+     34
+    ],
+    "leading": 1.04,
+    "lines": [
+     2,
+     2
+    ],
+    "maxChars": 34
+   },
+   "grid": {
+    "words": "columns 1-6, centred in the height: the h1 (72px, two lines), one line, one button; they stay while the reel moves",
+    "reel": "from the split line (column 7) to the screen's right edge, a scroll-snapped row of five cards, each one round picture (572px at 1440, at most the reel's height); the next card's picture shows 112px at the right edge, never a cut name. The row is a direct child of the section with data-scroll=\"pan\" (the kit's sideways row, so the gate reads it as one) and data-edge-free",
+    "bar": "under both, on the container: the counter (1 / 5, 14px, tabular) on column 1, a 2px progress line on columns 2-3, the card in view's name (24px, the display face) and one line from column 7 under its picture, and two 44px round arrows on columns 11-12 (shown once the script runs)",
+    "below": "1024-1279: an 80px peek and a 4.4vw sentence. A tablet and a phone set the words on top and the reel under them from the container's left line to the right edge, the caption over the controls; a phone shows 40px of the next card"
+   },
+   "at1440": {
+    "hero": "900px tall. Content edges at x 80 and 1360.",
+    "h1": "72px on 2 lines. Box 628 × 150px at x 80, y 292.",
+    "lead": "20px. Box 385 wide, 2 lines.",
+    "reel": "From x 732 to the right edge; the first circle 572px at x 732, y 128; the next card from x 1328 (112px in view); the bar at y 820."
+   },
+   "at390": {
+    "hero": "844px tall. Content edges at x 24 and 366.",
+    "h1": "34px on 2 lines. Box 342 × 71px at x 24, y 72.",
+    "lead": "18px. Box 342 wide, 2 lines.",
+    "reel": "From x 24 to the right edge under the words; the first circle 314px at y 349; the next card from x 350 (40px in view); the caption and the controls at the foot."
+   },
+   "moment": "sideways: touch and the trackpad scroll the reel with snap; the arrows, the arrow keys on the focused reel and, while the page sits at its top, a vertical wheel step it one card (smooth; at once under reduced motion); at either end the page scrolls on. The counter, the line and the caption follow. The pictures slide in 32px from the right once (1s, ease-out; none under reduced motion)",
+   "moments": [],
+   "grounds": [],
+   "effects": [],
+   "mistakes": [
+    "more than eight cards, or a wheel that holds the page anywhere but at its top",
+    "cards of different shapes: one picture per card, one shared shape",
+    "a name cut by the screen's edge in the peek: names go in the caption under the reel",
+    "a reel with nothing but pictures: the words say what the studio does",
+    "an auto-advancing reel"
+   ],
+   "scales": [
+    "display"
+   ],
+   "aligns": [
+    "left"
+   ]
   }
  ]
 }
