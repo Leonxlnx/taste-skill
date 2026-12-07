@@ -570,3 +570,17 @@ for (const page of ['software', 'tech', 'gaming', 'product', 'service', 'place']
   assert(darkFooters >= 3, 'too few quiet deals with a dark footer: ' + darkFooters);
   console.log('ok - one dark block on a quiet page: ' + darkFooters + ' of 40 quiet tech deals with a dark footer, none with a close on its own dark or coloured band');
 }
+// the builder's signature row is theirs (fix-23 note 25, r13 Kessler: the scene was dealt to the row copy.md's
+// Signature names, and the signature had to move): with a Signature line, the scene stands on another row
+{
+  const project = fs.mkdtempSync(path.join(dir, 'sig-row-'));
+  fs.mkdirSync(path.join(project, '.taste-skill'), { recursive: true });
+  fs.writeFileSync(path.join(project, '.taste-skill/sections.txt'), ['#hero | shows the week window | family hero', '#patients | shows the booking page on a phone | family split', '#waitlist | shows one day column in four states | family steps', '#week | shows the week per therapist and room in one window | family wide-product-view', '#data | shows what is kept about patients | family security', '#price | shows one price per therapist | family pricing', '#close | shows nothing | family closing-action'].join('\n'));
+  const deal = (seed) => { execFileSync(process.execPath, [path.join(root, 'scripts/start.mjs'), 'plan', '--page', 'software', '--has', 'ui', '--carry', 'steps', '--seed', seed, '--redeal', '--no-record'], { cwd: project, encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, TASTE_SKILL_RECENT: 'off' } }); return JSON.parse(fs.readFileSync(path.join(project, '.taste-skill/plan.json'), 'utf8')); };
+  const rowsBefore = {}, rowsAfter = {};
+  for (let i = 0; i < 10; i++) { const p = deal('sig-row-' + i); if (p.big?.kind === 'scene') rowsBefore[p.big.row] = (rowsBefore[p.big.row] || 0) + 1; }
+  const top = Object.entries(rowsBefore).sort((a, b) => b[1] - a[1])[0]?.[0] || '#week';
+  fs.writeFileSync(path.join(project, '.taste-skill/copy.md'), 'Signature: ' + top + ' | the one thing a visitor remembers on this row | built by hand\n');
+  for (let i = 0; i < 10; i++) { const p = deal('sig-row-' + i); if (p.big?.kind === 'scene') { rowsAfter[p.big.row] = (rowsAfter[p.big.row] || 0) + 1; assert.notEqual(p.big.row, top, 'seed ' + i + ': the scene was dealt to the signature row ' + top); } }
+  console.log('ok - the scene keeps off the signature row: without a Signature line the scenes stood on ' + JSON.stringify(rowsBefore) + '; with "Signature: ' + top + '" on ' + JSON.stringify(rowsAfter));
+}

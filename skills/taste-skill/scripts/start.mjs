@@ -1164,8 +1164,12 @@ if (cmd === 'deal') {
   // longer page nor the close, never a row its own notes keep it off (meta avoidRows: "not on the work"). A scene that
   // finds no row on this page is dealt again without it (r11 Kanto: the relay, whose notes say not on the work, was dealt
   // to #work)
+  // the builder's signature row (copy.md's Signature line, written before the deal) is theirs: the scene stands on
+  // another row (r13 Kessler: the scene was dealt to the signature's row and the signature had to move)
+  const signatureRow = (() => { try { return ((fs.readFileSync(path.join(dir, 'copy.md'), 'utf8').match(/^Signature:[ \t]*(#[\w-]+)/m) || [])[1] || '').trim(); } catch { return ''; } })();
+  const sceneRows = signatureRow ? contentRows.filter(r => r.id.split(/\s/)[0] !== signatureRow) : contentRows;
   const sceneRowOf = (mo, meta) => mo.sceneFits.includes('hero') || mo.sceneFits.includes('close') ? undefined
-    : sceneRow({ rows: contentRows, content: libContent, roles: meta.roles || [], avoid: meta.avoidRows || [] });
+    : sceneRow({ rows: sceneRows, content: libContent, roles: meta.roles || [], avoid: meta.avoidRows || [] });
   // (the earlier plan's scene sits out: item 7)
   const earlierScene = earlier?.bigKind === 'scene' && earlier.big ? [earlier.big] : [];
   let motion = keep ? keptMotion(keep) : dealMotion(earlierScene);
