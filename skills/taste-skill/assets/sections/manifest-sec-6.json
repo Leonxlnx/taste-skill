@@ -774,5 +774,26 @@
    "hover:the photograph grows 2%"
   ],
   "summary": "The heading and a link, then four upright photographs of hands at the job in one row; under each the role as its title and the hours."
+ },
+ {
+  "id": "sec-careers-line-over-object-ticker",
+  "file": "assets/sections/sec-careers-line-over-object-ticker.html",
+  "kinds": [
+   "place",
+   "hospitality",
+   "shop",
+   "studio"
+  ],
+  "form": "careers",
+  "needs": {
+   "drawings": "7 line drawings of the trade's objects in one tone (inline SVG)",
+   "words": "a heading, one line on who is wanted, a button with the count"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "scroll:marquee (28px a second, stops under the pointer, wraps without motion)"
+  ],
+  "summary": "A centred heading, one line and a button; under them one row of line drawings of the trade's objects in a quiet tone that drifts sideways, cut by both screen edges."
  }
 ]
