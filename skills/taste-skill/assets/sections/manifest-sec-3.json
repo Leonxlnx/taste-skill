@@ -699,5 +699,24 @@
    "state:crossfade"
   ],
   "summary": "The whole screen small and one part of it large: the heading, a small outline of the app in which the chosen part is filled with the accent, and three choices in the left columns; that part alone at full size as real UI on a quiet panel on the right."
+ },
+ {
+  "id": "sec-product-tour-two-halves-ask-and-read",
+  "file": "assets/sections/sec-product-tour-two-halves-ask-and-read.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "product-tour",
+  "needs": {
+   "list": "2 sides of the product: a title of one word and one sentence each",
+   "ui": "one product view per side, the second showing what the first produces"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger"
+  ],
+  "summary": "A centred heading over two tall panels of equal size, one on the quiet fill and one on the inverse ground; each opens with a one-word title and a sentence and holds one product view cut by the panel's foot: what you make on the left, what comes back on the right."
  }
 ]
