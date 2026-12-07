@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-photo-story-one-view-three-windows</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-photo-story-one-view-three-windows: one wide photograph cut into three tall panels, like the view through three
+   windows of one room. The h2 and one line above; the panels on columns 1 to 4, 5 to 8 and 9 to 12, the gutters
+   between them cut out of the one picture, so the eye joins it across the gaps. With motion on, the outer panels and
+   the middle one slide against each other as the section comes up the screen (up to 80px apart), stand in line
+   while it is in the middle of the screen and part again as it leaves; the scroll sets every frame, so it stops
+   where the reader stops. Reduced motion and no script: the three panels in line. Needs one wide, calm photograph
+   whose interest runs across it (a range, a coast, a street); on a phone the three panels stay side by side, 4:13
+   each, and move 32px. Once a page. */
+[data-pattern="sec-photo-story-one-view-three-windows"] {
+  --shift: 190px;
+  & .head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; margin-bottom: var(--head-gap); }
+  & h2 { grid-column: 1 / span 6; text-wrap: balance; }
+  & .head p { grid-column: 8 / -1; color: var(--muted); font-size: var(--t-lead); }
+  & .panes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); }
+  & .pane { --i: 0; --dir: -1; aspect-ratio: 4 / 5.6; border-radius: var(--r-md); overflow: clip; background: var(--surface); }
+  & .pane:nth-child(2) { --i: 1; --dir: 1; }
+  & .pane:nth-child(3) { --i: 2; }
+  & .pane img { display: block; width: calc(300% + 2 * var(--gutter)); max-width: none; height: 100%; margin-left: calc(-1 * var(--i) * (100% + var(--gutter))); object-fit: cover; }
+}
+html.m-live [data-pattern="sec-photo-story-one-view-three-windows"] .pane {
+  translate: 0 calc(var(--dir) * var(--shift) * (max(0, .42 - var(--m-p)) - max(0, var(--m-p) - .58)));
+  will-change: translate;
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-photo-story-one-view-three-windows"] {
+    --shift: 76px;
+    & .head { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-4); }
+    & :is(h2, .head p) { grid-column: 1; }
+    & .panes { column-gap: var(--s-3); }
+    & .pane { aspect-ratio: 4 / 13; border-radius: var(--r-sm); }
+    & .pane img { width: calc(300% + 2 * var(--s-3)); margin-left: calc(-1 * var(--i) * (100% + var(--s-3))); }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-photo-story-one-view-three-windows" class="brand-studio ground-base">
+<div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">Three windows, one valley</h2>
+      <p data-reveal="up">From the hall at Alpe Sura: the pasture, the huts and the long ridge.</p>
+    </div>
+    <div class="panes" data-scroll="scrub" data-reveal="up">
+      <div class="pane"><img src="../photos/img/m61895696-2400.webp" alt="A snowy alpine pasture with a few huts below a long range of peaks" width="2400" height="1600"></div>
+      <div class="pane" aria-hidden="true"><img src="../photos/img/m61895696-2400.webp" alt="" width="2400" height="1600"></div>
+      <div class="pane" aria-hidden="true"><img src="../photos/img/m61895696-2400.webp" alt="" width="2400" height="1600"></div>
+    </div>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

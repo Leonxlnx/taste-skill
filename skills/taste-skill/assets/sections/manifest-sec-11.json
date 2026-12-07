@@ -221,5 +221,28 @@
    "reveal:up"
   ],
   "summary": "A history told as four photographs that grow with it: on one foot line across the wrap, each photograph larger than the one before (from two columns and about 240px high to four columns and 510px), so the row reads as time and as growth without a line or an arrow; under each its year in the display face and one short line."
+ },
+ {
+  "id": "sec-photo-story-one-view-three-windows",
+  "file": "assets/sections/sec-photo-story-one-view-three-windows.html",
+  "kinds": [
+   "place",
+   "studio",
+   "service"
+  ],
+  "form": "photo-story",
+  "needs": {
+   "lead": "10-14 words",
+   "photos": "1 wide calm photograph (2400px) whose interest runs across its width: a range, a coast, a street",
+   "demoPhotos": [
+    "assets/photos/img/m61895696-2400.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "scroll:scrub"
+  ],
+  "summary": "One wide photograph cut into three tall panels across the wrap, like the view through three windows of one room, the gutters cut out of the one picture; with motion on the outer panels and the middle one slide against each other as the section arrives, stand in line while it is in the middle of the screen and part again as it leaves. Still: the three in line."
  }
 ]
