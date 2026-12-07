@@ -65,5 +65,28 @@
    "state:crossfade"
   ],
   "summary": "The tabs are the type: a plain h2 and one line, then the product's three parts as three display words of about 150px set across the wrap from edge to edge, the open one in full ink and the others at half; under them one wide app window shows the open part."
+ },
+ {
+  "id": "sec-product-tour-keys-as-tabs",
+  "file": "assets/sections/sec-product-tour-keys-as-tabs.html",
+  "kinds": [
+   "software",
+   "tech"
+  ],
+  "form": "product-tour",
+  "needs": {
+   "lead": "10-14 words",
+   "list": "3-4 keys of a keyboard-first product: one letter and a one-word name each",
+   "ui": "one app window: a list on the left and, on the right, what each key does to the open item"
+  },
+  "motion": [
+   "click:tabs",
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "state:crossfade",
+   "hover:press"
+  ],
+  "summary": "A keyboard-first product toured by its keys: the h2 and one line on the left, four key caps with a word under each on the heading's foot line at the right; the caps are tabs, and once one has the focus the letters work too. Under them one app window whose right pane shows what the chosen key does."
  }
 ]

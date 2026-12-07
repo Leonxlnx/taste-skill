@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-product-tour-keys-as-tabs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-product-tour-keys-as-tabs: a keyboard-first product toured by its keys. The h2 and one line in columns 1 to 6;
+   in columns 9 to 12, on the heading's foot line, four key caps with a one-word name under each. The caps are system.js
+   tabs (a click, the arrows, Home, End), and once a cap has the focus the letters on the caps work too, so the reader
+   learns the product's keys by pressing them. Under the heading one app window across the wrap: a list of
+   conversations on the left and, on the right, what the chosen key does to the open one (a reply, done, a teammate, the
+   command bar), swapped with a 180ms fade; a pressed cap sinks 2px. No script: the first key and its view. On a phone
+   the caps share one row under the heading and the window shows only its right pane. */
+[data-pattern="sec-product-tour-keys-as-tabs"] {
+  & .head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; margin-bottom: var(--head-gap); }
+  & .say { grid-column: 1 / span 6; }
+  & h2 { text-wrap: balance; }
+  & .say p { margin-top: var(--s-5); color: var(--muted); font-size: var(--t-lead); }
+  & .keys { grid-column: 9 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-4); }
+  & .keys [role="tab"] { display: grid; justify-items: center; gap: var(--s-3); min-height: 44px; padding: 0; border: 0; background: none; color: var(--muted); font: inherit; font-size: var(--t-small); cursor: pointer; transition: color var(--m-state) var(--m-ease); }
+  & .cap { display: grid; place-items: center; width: 100%; aspect-ratio: 1; border-radius: 14px; background: var(--bg); box-shadow: inset 0 -3px 0 color-mix(in oklab, var(--ink) 14%, var(--bg)), 0 0 0 1px color-mix(in oklab, var(--ink) 12%, transparent); color: var(--ink); font-size: 28px; line-height: 1; transition: translate var(--m-press) var(--m-ease), box-shadow var(--m-press) var(--m-ease), background-color var(--m-state) var(--m-ease); }
+  & .keys [role="tab"]:hover { color: var(--ink); }
+  & .keys [role="tab"]:hover .cap { background: color-mix(in oklab, var(--ink) 4%, var(--bg)); }
+  & .keys [role="tab"]:active .cap { translate: 0 2px; box-shadow: inset 0 -1px 0 color-mix(in oklab, var(--ink) 14%, var(--bg)), 0 0 0 1px color-mix(in oklab, var(--ink) 12%, transparent); }
+  & .keys [role="tab"][aria-selected="true"] { color: var(--ink); }
+  & .keys [role="tab"][aria-selected="true"] .cap { background: var(--ink); color: var(--bg); box-shadow: inset 0 -3px 0 color-mix(in oklab, var(--bg) 22%, var(--ink)); }
+  & .keys [role="tab"]:focus-visible { outline: 2px solid var(--action); outline-offset: 6px; border-radius: 16px; }
+  & .ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-height: 420px; border-radius: var(--r-md); background: var(--bg); box-shadow: 0 0 0 1px color-mix(in oklab, var(--ink) 10%, transparent); overflow: clip; font-size: 13px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+  & .ui .list { display: grid; align-content: start; gap: 2px; padding: var(--s-3); box-shadow: 1px 0 0 color-mix(in oklab, var(--ink) 8%, transparent); }
+  & .ui .conv { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--s-3); padding: var(--s-3) var(--s-4); border-radius: var(--r-sm); }
+  & .ui .conv b { font-weight: 600; }
+  & .ui .conv span { color: var(--muted); }
+  & .ui .conv .s { grid-column: 1 / -1; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  & .ui .conv.on { background: var(--surface); }
+  & .ui .conv.on .s { color: var(--ink); }
+  & .ui .panes { position: relative; padding: var(--s-6); }
+  & .ui .pane { display: grid; align-content: start; gap: var(--s-4); }
+  & .ui .msg { display: grid; gap: var(--s-2); max-width: 480px; }
+  & .ui .msg b { font-size: 16px; font-weight: 600; }
+  & .ui .dim { color: var(--muted); }
+  & .ui .reply { display: grid; gap: var(--s-3); max-width: 480px; padding: var(--s-4); border-radius: var(--r-sm); background: var(--surface); }
+  & .ui .reply .act { display: flex; justify-content: space-between; align-items: center; }
+  & .ui .btn-ui { display: inline-grid; place-items: center; min-height: 32px; padding: 0 var(--s-4); border-radius: 8px; background: var(--accent); color: var(--accent-ink); }
+  & .ui .toast { justify-self: start; display: flex; gap: var(--s-5); padding: var(--s-3) var(--s-4); border-radius: var(--r-sm); background: var(--ink); color: var(--bg); box-shadow: 0 12px 24px -12px rgb(0 0 0 / .35); }
+  & .ui .toast span { color: color-mix(in oklab, var(--bg) 70%, var(--ink)); }
+  & .ui .menu { justify-self: start; display: grid; gap: 2px; min-width: 240px; padding: var(--s-2); border-radius: var(--r-sm); background: var(--bg); box-shadow: 0 0 0 1px color-mix(in oklab, var(--ink) 10%, transparent), 0 12px 24px -12px rgb(0 0 0 / .25); }
+  & .ui .menu p { display: flex; justify-content: space-between; padding: var(--s-2) var(--s-3); border-radius: 6px; }
+  & .ui .menu p.on { background: color-mix(in oklab, var(--accent) 12%, var(--bg)); }
+  & .ui .bar-k { display: grid; gap: 2px; max-width: 520px; padding: var(--s-2); border-radius: var(--r-sm); background: var(--bg); box-shadow: 0 0 0 1px color-mix(in oklab, var(--ink) 10%, transparent), 0 16px 32px -16px rgb(0 0 0 / .3); }
+  & .ui .bar-k .in { padding: var(--s-3); font-size: 15px; box-shadow: 0 1px 0 color-mix(in oklab, var(--ink) 8%, transparent); }
+  & .ui .bar-k .in i { display: inline-block; width: 2px; height: 1.1em; margin-left: 1px; vertical-align: -3px; background: var(--accent); }
+  & .ui .bar-k p:not(.in) { display: flex; justify-content: space-between; padding: var(--s-2) var(--s-3); border-radius: 6px; }
+  & .ui .bar-k p.on { background: var(--surface); }
+}
+@media (max-width: 899px) {
+  [data-pattern="sec-product-tour-keys-as-tabs"] {
+    & .head { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-7); }
+    & :is(.say, .keys) { grid-column: 1; }
+    & .keys { gap: var(--s-3); }
+    & .cap { font-size: 24px; }
+    & .ui { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    & .ui .list { display: none; }
+    & .ui .panes { padding: var(--s-4); }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-product-tour-keys-as-tabs" class="brand-sw ground-surface">
+<div class="wrap">
+    <div class="head">
+      <div class="say">
+        <h2 data-reveal="lines">Clear the queue without the mouse</h2>
+        <p data-reveal="up">Every move in Desk is one key. Pick a key, then press the others.</p>
+      </div>
+      <div class="keys" role="tablist" aria-label="Keys of Desk" data-reveal="stagger">
+        <button type="button" role="tab" id="dk-t1" aria-selected="true" aria-controls="dk-p1" data-key="r" aria-keyshortcuts="R"><span class="cap" aria-hidden="true">R</span>Reply</button>
+        <button type="button" role="tab" id="dk-t2" aria-selected="false" aria-controls="dk-p2" data-key="e" aria-keyshortcuts="E"><span class="cap" aria-hidden="true">E</span>Done</button>
+        <button type="button" role="tab" id="dk-t3" aria-selected="false" aria-controls="dk-p3" data-key="a" aria-keyshortcuts="A"><span class="cap" aria-hidden="true">A</span>Assign</button>
+        <button type="button" role="tab" id="dk-t4" aria-selected="false" aria-controls="dk-p4" data-key="k" aria-keyshortcuts="K"><span class="cap" aria-hidden="true">K</span>Anything</button>
+      </div>
+    </div>
+    <div class="ui" data-ui data-reveal="up">
+      <div class="list" aria-hidden="true">
+        <p class="conv on"><b>Lea Fischer</b><span>09:41</span><span class="s">Order 4468 came without the lid</span></p>
+        <p class="conv"><b>Marco Ruiz</b><span>09:30</span><span class="s">Can I change the delivery day?</span></p>
+        <p class="conv"><b>Hanna Berg</b><span>09:12</span><span class="s">Invoice for the office order</span></p>
+        <p class="conv"><b>Sam Osei</b><span>08:57</span><span class="s">Gift card not arriving</span></p>
+        <p class="conv"><b>Ruth Adler</b><span>08:40</span><span class="s">Thank you, the grinder works</span></p>
+      </div>
+      <div class="panes m-tab-stack">
+        <div class="pane" id="dk-p1" role="tabpanel" aria-labelledby="dk-t1">
+          <div role="img" aria-label="R opens a reply to Lea under her message, the answer half written" class="pane">
+            <div class="msg"><b>Order 4468 came without the lid</b><span class="dim">The jar is fine, but there was no lid in the box. Can you send one?</span></div>
+            <div class="reply"><span>Sorry, Lea. A new lid goes out today, no need to send anything back.</span><p class="act"><span class="dim">Saved reply: missing part</span><span class="btn-ui">Send</span></p></div>
+          </div>
+        </div>
+        <div class="pane" id="dk-p2" role="tabpanel" aria-labelledby="dk-t2" hidden>
+          <div role="img" aria-label="E marks Lea's question done and opens the next one, with an undo note" class="pane">
+            <div class="msg"><b>Can I change the delivery day?</b><span class="dim">Marco, 09:30. Next in the queue, 11 left.</span></div>
+            <p class="toast">Lea Fischer moved to done<span>Undo</span></p>
+          </div>
+        </div>
+        <div class="pane" id="dk-p3" role="tabpanel" aria-labelledby="dk-t3" hidden>
+          <div role="img" aria-label="A opens the team list; Jonas, who handles orders, is chosen" class="pane">
+            <div class="msg"><b>Order 4468 came without the lid</b><span class="dim">Assign to</span></div>
+            <div class="menu"><p class="on">Jonas<span class="dim">Orders</span></p><p>Mira<span class="dim">Billing</span></p><p>Tobi<span class="dim">Returns</span></p></div>
+          </div>
+        </div>
+        <div class="pane" id="dk-p4" role="tabpanel" aria-labelledby="dk-t4" hidden>
+          <div role="img" aria-label="K opens the command bar; typing refund shows three matches" class="pane">
+            <div class="bar-k"><p class="in">refund<i></i></p><p class="on">Refund order 4468<span class="dim">&euro;24.90</span></p><p>Saved reply: refund on its way<span class="dim">Reply</span></p><p>Tag as refund<span class="dim">Tag</span></p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+</div>
+</section>
+</main>
+<script type="module" src="../system.js"></script>
+<script type="module" src="../motion/motion.js"></script>
+<script type="module">
+// once a key cap has the focus, the letters on the caps choose them too
+const list = document.querySelector('[data-pattern="sec-product-tour-keys-as-tabs"] [role="tablist"]');
+list.addEventListener('keydown', (e) => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  const tab = list.querySelector(`[data-key="${e.key.toLowerCase()}"]`);
+  if (!tab) return;
+  e.preventDefault();
+  tab.click();
+  tab.focus();
+});
+</script>
+</body>
+</html>
