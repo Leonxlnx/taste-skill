@@ -141,5 +141,32 @@
    "hover:zoom"
   ],
   "summary": "The heading is one word about a quarter of the screen's width in size, and three paper cards (4:3 photograph, date, title) stand on its foot, covering the lower sixth of its letters; the topics follow as plain links under the cards; on a phone the word spans the columns and the cards stack on it."
+ },
+ {
+  "id": "sec-shop-three-objects-three-lights",
+  "file": "assets/sections/sec-shop-three-objects-three-lights.html",
+  "kinds": [
+   "product",
+   "place",
+   "studio"
+  ],
+  "form": "shop",
+  "needs": {
+   "photos": "3, 4:5, each in a different light on a different ground",
+   "goods": "3: a name, a price, one line of at most 8 words",
+   "lead": "none",
+   "demoPhotos": [
+    "assets/photos/img/m61806629-1200.webp",
+    "assets/photos/img/m61805384-1200.webp",
+    "assets/photos/img/m61710013-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:clip",
+   "hover:zoom"
+  ],
+  "summary": "Three goods as three equal upright photographs that touch each other across the columns, each shot in its own light on its own ground; under each the name with its price on one line and one line of what it is; on a phone the three stack as squares with their words under."
  }
 ]
