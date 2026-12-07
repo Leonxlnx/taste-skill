@@ -18,11 +18,11 @@
   & .on__links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--s-6); font-size: 16px; font-weight: 500; }
   & .on__links a, & .on__legal a { display: inline-flex; align-items: center; min-height: 44px; }
   & :is(.on__links, .on__legal) a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .25em; }
-  & .on__word { position: relative; display: block; margin-top: 72px; }
+  & .on__word { position: relative; display: grid; margin-top: 72px; }
   & .on__word svg { display: block; width: 100%; height: auto; overflow: visible; }
   & .on__word text { font: 500 200px/1 var(--font-display); fill: var(--bg); stroke: var(--accent); stroke-width: 3px; vector-effect: non-scaling-stroke; paint-order: stroke fill; transition: fill var(--m-sheet) var(--m-ease); }
   & .on__word:is(:hover, :focus-visible) text { fill: var(--accent); }
-  & .on__plaque { position: absolute; left: 50%; bottom: 0; transform: translate(-50%, 50%); padding: 10px 20px; border-radius: var(--r-sm); background: var(--accent); color: var(--p-inv-accent-ink); font: 500 15px/1.2 var(--font-text); white-space: nowrap; }
+  & .on__plaque { position: absolute; left: 50%; bottom: 0; transform: translate(-50%, 50%); padding: 10px 20px; border-radius: var(--r-sm); background: var(--accent); color: var(--p-inv-accent-ink); font: 500 16px/1.2 var(--font-text); white-space: nowrap; }
   & .on__legal { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s-6); margin-top: 72px; font-size: var(--t-small); color: var(--muted); }
   & .on__legal p:first-child { margin-right: auto; }
 }
