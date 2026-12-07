@@ -444,5 +444,38 @@
    "hover:title underline and arrow"
   ],
   "summary": "A centred heading over a rule-free table of roles (title, team, place, arrow) running line to line on the 12 columns; the last row fades into the ground and a button names the full count."
+ },
+ {
+  "id": "sec-careers-two-places-hiring",
+  "file": "assets/sections/sec-careers-two-places-hiring.html",
+  "kinds": [
+   "studio",
+   "service",
+   "place"
+  ],
+  "form": "careers",
+  "needs": {
+   "photos": "2 photographs, one per office",
+   "words": "a heading, one paragraph; per place a city, a count, two lines, a link",
+   "demoPhotos": [
+    {
+     "id": "m61682208",
+     "by": "Breather",
+     "alt": "Meeting table under tall factory windows"
+    },
+    {
+     "id": "m61682773",
+     "by": "Breather",
+     "alt": "White meeting room with dark chairs and a herringbone floor"
+    }
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "hover:the photograph grows 2%"
+  ],
+  "summary": "On a surface ground: the heading over the left picture and one paragraph over the right one, then two photographs side by side, one per office, each with the city, the open roles there, two lines and a link."
  }
 ]
