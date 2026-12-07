@@ -486,6 +486,12 @@ h1.ly-locked { white-space: nowrap; text-wrap: nowrap; }
   .hero--film .ly-play { order: -1; justify-self: start; gap: var(--s-3); font-size: var(--t-body); }
   .ly-play__label small { display: none; }
 }
+/* 1024 to 1279: the play control beside the box left the headline 356px; the box takes the frame's width, the
+   control above it, as on a tablet */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  :root .hero--film .hero__over { grid-template-columns: 1fr; }
+  :root .hero--film .ly-play { order: -1; justify-self: start; }
+}
 @media (max-width: 639px) {
   .hero__over { padding: var(--s-3); }
   .hero__over > :first-child { padding: var(--s-5); }
