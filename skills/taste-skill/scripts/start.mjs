@@ -1637,7 +1637,8 @@ if (cmd === 'deal') {
   // favourite whenever one was offered). A kept plan from before keeps its options in plan.json, unprinted.
   const groundName = g => ({ 'ground-surface': 'tint', 'ground-inverse': 'dark', 'ground-brand': 'brand' })[g] || g;
   const turnTo = [...new Set(plan.grounds?.bySection || [])].filter(g => g !== 'page').map(groundName);
-  const beatOn = on => { const b = rowBeat(String(on).split(/\s/)[0]); return b ? ' · shows: ' + b + ' (build it only where it shows that beat\'s object changing; else leave it out)' : ''; };
+  const beatOn = on => { const b = rowBeat(String(on).split(/\s/)[0]); return b ? ' · shows: ' + b + ' (build it only where it shows that beat\'s object changing; else leave it out)'
+    : /^every\b/.test(String(on)) ? ' · shows: every heading, in the page\'s one heading grammar (no beat of its own)' : ' · shows: the beat of the row you build it on; on none, leave it out'; };
   library.motion.forEach((m, i) => { line('move ' + (i + 1), m.id + ' (' + m.kind + ') on ' + m.on + beatOn(m.on) + (m.kind === 'colour-turn' ? ': it turns that section to the dealt ' + (turnTo.join(' or ') || 'second') + ' ground (put that ground there), never a colour of its own' : ''));
     // the kit attribute that builds this kind of move at a visible range (references/motion.md, Moves as code)
     if (MOVE_ATTRS[m.kind]) console.log(pad + 'build: ' + MOVE_ATTRS[m.kind]);
