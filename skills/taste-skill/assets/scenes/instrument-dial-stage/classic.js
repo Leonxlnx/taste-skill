@@ -490,20 +490,26 @@
     root.__idlTilt = true;
     const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
     let tx = 0; let ty = 0; let x = 0; let y = 0; let last = '';
-    window.addEventListener('pointermove', (e) => { tx = e.clientX / window.innerWidth - 0.5; ty = e.clientY / window.innerHeight - 0.5; }, { passive: true });
-    const els = D.its.map((i) => i.box).filter(Boolean);
-    gsap.ticker.add(() => {
+    // the lean runs on the ticker only while the pointer or the page moves and until it has settled: a listener left on
+    // the ticker kept GSAP's frame loop running at rest, 60 times a second, on the whole page (motion-audit-2 S7)
+    let ticking = false;
+    const step = () => {
       const on = live.tilt && !live.phone && fine.matches && root.classList.contains('is-live') && live.st && live.st.isActive;
       const gx = on ? tx : 0; const gy = on ? ty : 0;
       x += (gx - x) * 0.12; y += (gy - y) * 0.12;
-      if (!on && Math.abs(x) < 0.002 && Math.abs(y) < 0.002) {
-        x = 0; y = 0;
-        if (last) { last = ''; for (const e of els) e.style.transform = ''; }
-        return;
+      if (Math.abs(gx - x) < 0.002 && Math.abs(gy - y) < 0.002) {
+        x = gx; y = gy;
+        if (!on) { x = 0; y = 0; if (last) { last = ''; for (const e of els) e.style.transform = ''; } }
+        gsap.ticker.remove(step); ticking = false;
+        if (!on) return;
       }
       const t = `perspective(1200px) rotateX(${(-y * 10).toFixed(2)}deg) rotateY(${(x * 16).toFixed(2)}deg)`;
       if (t !== last) { last = t; for (const e of els) e.style.transform = t; }
-    });
+    };
+    const wake = () => { if (!ticking) { ticking = true; gsap.ticker.add(step); } };
+    window.addEventListener('pointermove', (e) => { tx = e.clientX / window.innerWidth - 0.5; ty = e.clientY / window.innerHeight - 0.5; wake(); }, { passive: true });
+    window.addEventListener('scroll', wake, { passive: true });
+    const els = D.its.map((i) => i.box).filter(Boolean);
   }
 
   window.Scenes = window.Scenes || {};
