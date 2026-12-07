@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-action="ink" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-shop-three-objects-three-lights</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-shop-three-objects-three-lights: three goods as three equal upright photographs that touch each other across the
+   columns, each shot in its own light on its own ground (a grey wall, a green cloth, a white shutter): the difference
+   between the three pictures is the layout. Under each, on the page ground, the name with its price on one line and
+   one line of what it is. Each third is one link; its photograph grows a little under the pointer. On a phone the
+   three stack as squares, the words of each straight under it. */
+[data-pattern="sec-shop-three-objects-three-lights"] {
+  & .head { display: flex; justify-content: space-between; align-items: end; gap: var(--s-6); }
+  & .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; margin: var(--head-gap) 0 0; padding: 0; }
+  & li:first-child .pic { border-radius: var(--r-lg) 0 0 var(--r-lg); }
+  & li:last-child .pic { border-radius: 0 var(--r-lg) var(--r-lg) 0; }
+  & article { position: relative; }
+  & .pic { margin: 0; aspect-ratio: 4 / 5; overflow: clip; border-radius: 0; background: var(--surface); }
+  & .pic img { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--m-soft-ease); }
+  & .pic--right img { object-position: 100% 50%; }
+  & article:hover .pic img { transform: scale(1.03); }
+  & .words { display: grid; gap: var(--s-1); padding: var(--s-5) var(--s-6) 0 0; }
+  & li:last-child .words { padding-right: 0; }
+  & .name { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-4); }
+  & h3 { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(24px, 1vw + 14px, 30px); line-height: 1.15; }
+  & h3 a { color: inherit; text-decoration: none; }
+  & h3 a::after { content: ""; position: absolute; inset: 0; }
+  & article:hover h3 a, & h3 a:focus-visible { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+  & .price { font-weight: 500; font-variant-numeric: tabular-nums; }
+  & .what { color: var(--muted); max-width: 34ch; }
+}
+@media (prefers-reduced-motion: reduce) { [data-pattern="sec-shop-three-objects-three-lights"] .pic img { transition: none; } }
+@media (max-width: 639px) {
+  [data-pattern="sec-shop-three-objects-three-lights"] {
+    & .head { flex-direction: column; align-items: start; gap: var(--s-4); }
+    & .trio { grid-template-columns: 1fr; row-gap: var(--s-7); }
+    & .pic { aspect-ratio: 1; }
+    & .pic, & li:first-child .pic, & li:last-child .pic { border-radius: var(--r-lg); }
+    & .words { padding: var(--s-4) 0 0; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-shop-three-objects-three-lights" class="brand-place ground-base">
+<div class="wrap">
+  <div class="head">
+    <h2 data-reveal="lines">Three bunches this week</h2>
+    <a class="link" href="#flowers" data-reveal="up">All flowers</a>
+  </div>
+  <ul class="trio" data-reveal="clip">
+  <li><article>
+    <figure class="pic"><img src="../photos/img/m61806629-1200.webp" srcset="../photos/img/m61806629-1200.webp 1200w, ../photos/img/m61806629-1800.webp 1800w" sizes="(max-width: 639px) 150vw, 56vw" alt="Purple stocks in a white enamel jug against a grey wall" loading="lazy"></figure>
+    <div class="words">
+      <div class="name"><h3><a href="#stocks">Stocks</a></h3><span class="price">€28</span></div>
+      <p class="what">Twelve scented stems, cut on Monday.</p>
+    </div>
+  </article></li>
+  <li><article>
+    <figure class="pic"><img src="../photos/img/m61805384-1200.webp" srcset="../photos/img/m61805384-1200.webp 1200w, ../photos/img/m61805384-1800.webp 1800w" sizes="(max-width: 639px) 150vw, 56vw" alt="Pink and white peonies in a vase on a green checked cloth" loading="lazy"></figure>
+    <div class="words">
+      <div class="name"><h3><a href="#peonies">Peonies</a></h3><span class="price">€42</span></div>
+      <p class="what">Seven heads, half open, from Aalsmeer.</p>
+    </div>
+  </article></li>
+  <li><article>
+    <figure class="pic pic--right"><img src="../photos/img/m61710013-1200.webp" srcset="../photos/img/m61710013-1200.webp 1200w, ../photos/img/m61710013-1800.webp 1800w" sizes="(max-width: 639px) 150vw, 56vw" alt="A bright mixed bouquet in a tall glass vase against a white shutter" loading="lazy"></figure>
+    <div class="words">
+      <div class="name"><h3><a href="#field-bunch">The field bunch</a></h3><span class="price">€35</span></div>
+      <p class="what">Whatever the grower sent us this week.</p>
+    </div>
+  </article></li>
+</ul>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

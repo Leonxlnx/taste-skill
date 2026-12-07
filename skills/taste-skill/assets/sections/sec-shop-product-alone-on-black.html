@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-action="ink" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-shop-product-alone-on-black</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-shop-product-alone-on-black: one product, alone, on the dark ground. Centred over it: the heading, one sentence
+   and one button with its price; under them the product's photograph, shot on black, as wide as the columns and
+   2:1, its sides and foot fading into the section's own dark (a mask, no glow, no frame), so the object seems to
+   stand on the page. Nothing else in the section. On a phone the words stay centred and the photograph runs the full
+   width as a 4:5 crop. */
+[data-pattern="sec-shop-product-alone-on-black"] {
+  & .wrap { text-align: center; }
+  & h2 { max-width: 16ch; margin-inline: auto; text-wrap: balance; }
+  & .say { max-width: 44ch; margin: var(--s-4) auto 0; color: var(--muted); font-size: var(--t-lead, 18px); }
+  & .buy { margin-top: var(--s-6); display: grid; justify-items: center; gap: var(--s-3); }
+  & .terms { color: var(--muted); }
+  & .pic { margin: var(--head-gap) auto 0; width: 100%; aspect-ratio: 2 / 1; overflow: clip; border-radius: 0; background: none;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent), linear-gradient(to bottom, transparent, #000 14%, #000 70%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent), linear-gradient(to bottom, transparent, #000 14%, #000 70%, transparent);
+    -webkit-mask-composite: source-in; mask-composite: intersect; }
+  & .pic img { width: 100%; height: 100%; object-fit: cover; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-shop-product-alone-on-black"] {
+    & .pic img { object-position: 76% 50%; }
+    & .pic { width: auto; margin: var(--s-6) calc(-1 * var(--gut)) 0; aspect-ratio: 4 / 5; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 72%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 72%, transparent); }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-shop-product-alone-on-black" class="brand-product ground-inverse">
+<div class="wrap">
+  <h2 data-reveal="lines">The glass carafe is back</h2>
+  <p class="say" data-reveal="up">Blown in one piece, with an oak collar you can hold while it is hot. Makes six cups.</p>
+  <div class="buy" data-reveal="up">
+    <a class="btn btn--primary" href="#carafe">Buy the carafe, €64</a>
+    <span class="terms">Ships in two days, free returns for 30</span>
+  </div>
+  <figure class="pic" data-reveal="scale"><img src="../photos/img/m61715499-1200.webp" srcset="../photos/img/m61715499-1200.webp 1200w, ../photos/img/m61715499-1800.webp 1800w" sizes="(max-width: 639px) 180vw, 90vw" alt="A glass carafe with a wooden collar on a dark counter" loading="lazy"></figure>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
