@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="site-kind" content="software">
   <meta name="description" content="A shared press schedule for the print room and bindery.">
+<!-- the entrance guard, as in the starter: the dealt entrance (data-enter) starts from an empty hero -->
+<script>(d=>{d.classList.add('m-enter');const done=()=>d.classList.add('m-enter-done'),t=setTimeout(done,1200);addEventListener('DOMContentLoaded',()=>{clearTimeout(t);setTimeout(done,100)},{once:true})})(document.documentElement)</script>
   <title>Run Sheet: the print room schedule</title>
   <link rel="stylesheet" href="../system.css">
   <link rel="stylesheet" href="layout.css">
@@ -34,7 +36,7 @@
   <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
 </div></header>
 <main id="top" tabindex="-1">
-  <section class="hero hero--split hero--peek" data-work-window aria-labelledby="hero-h">
+  <section class="hero hero--split hero--peek" data-work-window aria-labelledby="hero-h" data-enter="rise">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text">
         <h1 id="hero-h">One sheet for the print room</h1>
@@ -92,6 +94,7 @@
   </div>
 </div></footer>
 <script type="module" src="../system.js"></script>
+<script type="module" src="../motion/motion.js"></script>
 <script type="module" src="layout.js"></script>
 </body>
 </html>

@@ -27,9 +27,10 @@
     keyboard focus or a tap; on a phone the photograph sits under the row on show. A place's or a
     service's one moment (references/sections.md).
   - phone action bar: body > nav.actionbar shows (data-bar="shown") once the hero's main button has
-    scrolled off the top, and hides (data-bar="hidden", inert) while that button, or a link or button
-    that does what one of the bar's does (the same address, or the same words), is on the screen;
-    never while the focus is in it (references/system.md, Nav).
+    scrolled off the top, on the way up or at the page's end: it steps aside while the visitor scrolls
+    down, so it never lies over the text being read (the gate's bar-covers). It hides (data-bar="hidden",
+    inert) while that button, or a link or button that does what one of the bar's does (the same
+    address, or the same words), is on the screen; never while the focus is in it (references/system.md, Nav).
   - visuals (assets/effects/fx.js and assets/ui/ui.js are loaded only when the page has any):
     * mounts every [data-fx] ground; only a ground inside the hero (.hero) moves, and not when its frame
       holds an object or a scene ([data-print], [data-scene], assets/objects). Every other one is
@@ -332,7 +333,9 @@ function peek() {
 /* ------------------------------------------------------------------ phone action bar
    The bar repeats the page's main actions at a phone's foot, so it waits until the hero's main button has
    scrolled off the top, and steps away while a link or button on the screen does what one of its own does (the
-   same address, or the same words): one screen never shows one action twice. Hidden it is inert (nothing in it
+   same address, or the same words): one screen never shows one action twice. It also steps away while the
+   visitor scrolls down and comes back on the way up or at the page's end (whose footer pads for it), so it never
+   lies over the running text being read (2.5.4 fix-28: the gate's bar-covers). Hidden it is inert (nothing in it
    takes the focus or is read), and it never hides while the focus is in it. Without script it is always there,
    and every section pads for it (system.css, --bar). */
 function actionbar() {
@@ -363,8 +366,12 @@ function actionbar() {
   const lead = hero ? hero.querySelector('.btn--primary') || hero.querySelector('.btn') || hero : null;
   let past = !lead; // no hero: only the twins on the screen decide
   const onScreen = new Set();
+  // the way the visitor scrolls: down hides the bar (it would ride over the text being read), up or the page's end
+  // brings it back
+  let last = scrollY, down = false, raf = 0;
+  const end = () => innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
   const update = () => {
-    const show = past && !onScreen.size;
+    const show = past && !onScreen.size && (!down || end());
     if (!show && bar.contains(document.activeElement)) return;
     set(show);
   };
@@ -380,6 +387,16 @@ function actionbar() {
     }, { rootMargin: '0px 0px -64px 0px' });
     twins.forEach(t => io.observe(t));
   }
+  addEventListener('scroll', () => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      const y = scrollY;
+      if (y > last + 2) down = true; else if (y < last - 2) down = false;
+      last = y;
+      update();
+    });
+  }, { passive: true });
   bar.addEventListener('focusout', () => setTimeout(update));
   update();
 }
