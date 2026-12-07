@@ -313,5 +313,26 @@
    "state:crossfade"
   ],
   "summary": "One panel in two halves: the code on the dark half, what it renders on the light half; three tabs grow the same example from one line to the finished thing, the new lines lit and the result growing with them."
+ },
+ {
+  "id": "sec-product-view-layered-windows-backdrop",
+  "file": "assets/sections/sec-product-view-layered-windows-backdrop.html",
+  "kinds": [
+   "software",
+   "service",
+   "tech"
+  ],
+  "form": "product-view",
+  "needs": {
+   "lead": "10-14 words",
+   "ui": "one app window with a table or list and one small second window of the same product, such as a dialog",
+   "action": "one or two buttons"
+  },
+  "motion": [
+   "hover:press",
+   "reveal:lines",
+   "reveal:up"
+  ],
+  "summary": "A centred heading, one line and two buttons over an app window on columns 2 to 11; a small second window of the same product lies over its lower right corner, and a flat field of short dashes in a tint of the accent stands behind the lower half across the full width."
  }
 ]
