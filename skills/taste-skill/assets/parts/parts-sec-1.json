@@ -194,6 +194,7 @@
   },
   {
    "id": "footer-place-run",
+   "held": "fix-24: its run of place names is centred 1120px wide and its legal line centred off the column lines, which the gate FAILs as dealt (container-edges T4: centred text over 640px; T3 at x 385 and 543). Held until it is set on the left line or narrowed.",
    "part": "footer",
    "file": "assets/parts/footer-place-run.html",
    "kinds": [
