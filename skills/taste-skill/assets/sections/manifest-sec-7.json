@@ -768,5 +768,30 @@
    "own:a strip of three photographs drifts upward inside its window with the scroll (CSS scroll-driven, linear; still without support, with reduced motion or motion off)"
   ],
   "summary": "A short dark band that names the crew: columns 1-6 hold the h2, one sentence with everyone's first name and one button, centred against a tall window on columns 8-12 in which a strip of three photographs drifts upward as the band crosses the screen; about 650px tall, a bridge to a people or careers page; on a phone one 4:3 photograph under the text."
+ },
+ {
+  "id": "sec-about-centred-heading-three-crops",
+  "file": "assets/sections/sec-about-centred-heading-three-crops.html",
+  "kinds": [
+   "place",
+   "product",
+   "studio"
+  ],
+  "form": "about",
+  "needs": {
+   "line": "one sentence of 12-16 words and one button, centred under the h2",
+   "photos": "3 photographs of one series and light: the room (wide, about 5:4), a detail that stands a narrow upright sliver (2:5) and one that stands a tall crop (5:6)",
+   "demoPhotos": [
+    "assets/photos/img/m61911937-1800.webp",
+    "assets/photos/img/m45733870-1200.webp",
+    "assets/photos/img/m61843796-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger"
+  ],
+  "summary": "A centred two-line h2 with one sentence and a button over one row of three unlike crops at one height on the wrap lines: the room wide on columns 1-6, a detail as a narrow upright sliver on columns 7-8, a tall crop on columns 9-12; on a phone the wide photograph runs across and the sliver and the tall crop stand side by side under it."
  }
 ]
