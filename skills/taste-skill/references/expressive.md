@@ -62,10 +62,13 @@ Without a trailer, the strongest hero picture can be a small scene from the game
 ## Picking the type
 
 A lively or loud deal gives two expressive pairings and one plain one as the exit; brief words such as pixel, arcade,
-cosy, drink or horror bring the matching face forward. Pixel faces (Pixelify Sans, Silkscreen, Press Start 2P, VT323, Jacquard 12) print `--display-grid`, and sizes
-snap to it; capital faces (Anton, Big Shoulders Display, Saira, Bungee, Silkscreen) print `--display-case`. Rounded,
-slab, hand and blackletter faces and Courier Prime as a document voice complete the set. Paragraphs stay in the text
-face at 400.
+cosy or sci-fi bring the matching face forward. Pixel faces (Pixelify Sans, Silkscreen, Press Start 2P, VT323) are
+dealt to games only; they print `--display-grid`, and sizes snap to it; capital faces (Saira, Silkscreen) print
+`--display-case`. Unbounded, Fredoka, Baloo and Shantell complete the dealt set. The poster, slab, signage,
+blackletter, chunky, hand-lettered and typewriter faces (Alfa Slab, Zilla Slab at 700, Anton, Big Shoulders, Bungee,
+Grenze, Pirata, Jacquard, Lilita, Gaegu, Courier Prime) read heavy or dated beside a calm page: they stay in
+`library/type.json` marked retired, printed when a builder names one, never dealt. Paragraphs stay in the text face
+at 400.
 
 ## The kit parts
 
@@ -81,7 +84,7 @@ on hover or focus); `field-document` (typed fields, one stamp); `ornament-frame`
 palette; a pixel edge (the game's tiles), the fish as collectibles, the keeper's line in a dialogue box, one sticker
 for the release month, push buttons (the menu buttons press). Scanlines only if the game has a CRT mode.
 
-**A loud canned drink.** Anton or Big Shoulders in capitals, Work Sans or Hanken Grotesk below; the can's colours as
+**A loud canned drink.** Unbounded at its heavy weight, Onest below; the can's colours as
 up to four grounds, grain from its print, two stickers from the label, a ribbon or push button. Jokes stay off the
 price and the order form.
 

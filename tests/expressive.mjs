@@ -117,8 +117,9 @@ const css = (type, page = 'gaming') => cli(['css', '--page', page, '--palette', 
 const px = css('pixelify');
 assert.match(px, /--display-weight: 600;/); assert.match(px, /--display-grid: 8px;/); assert.match(px, /--display-class: pixel;/);
 assert.match(px, /"Pixelify Sans", ui-monospace, monospace/); assert.match(px, /assets\/expressive\/expressive\.css/); assert.match(px, /Pixelify\+Sans:wght@400;600/);
-const an = css('anton', 'product');
-assert.match(an, /--display-case: uppercase;/); assert.match(an, /--display-tracking: 0\.02em;/); assert.match(an, /--display-class: condensed;/);
+// (a capital face still dealt: Saira on a game; Anton is retired since fix-27)
+const an = css('saira', 'gaming');
+assert.match(an, /--display-case: uppercase;/); assert.match(an, /--display-tracking: 0\.03em;/); assert.match(an, /--display-class: condensed;/);
 const quiet = cli(['css', '--page', 'software', '--palette', 'white-link-blue', '--type', 'geist', '--history', path.join(TMP, 'h.json')]);
 assert.ok(!/expressive|--display-class|--display-case/.test(quiet), 'a quiet pairing prints nothing expressive');
 ok('an expressive css block carries its weight, grid, capitals, class and the kit link; a quiet one none');

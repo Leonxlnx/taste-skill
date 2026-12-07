@@ -520,7 +520,9 @@ function dealTypes(h, { axis = false, character = false } = {}) {
   // a type-led hero: the kind's faces with character, else (software has none) those of the other kinds the page's
   // temper allows; on a place page that is its serif group
   if (character) {
-    const own = pool.filter(hasCharacter);
+    // (on a lively or loud page its expressive faces are its character: a pixel game's masthead in its pixel face;
+    // fix-27 retired the poster and slab faces that stood here before)
+    const own = pool.filter(t => hasCharacter(t) || (expressive && isExpressiveType(t)));
     pool = own.length ? own : allTypes.filter(t => hasCharacter(t) && fits(t) && Object.values(t.kinds || {}).some(n => n > 0));
   }
   const recent = recentIds('types');

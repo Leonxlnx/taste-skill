@@ -1610,9 +1610,7 @@
    "loud"
   ],
   "kinds": {
-   "gaming": 3,
-   "software": 1,
-   "product": 1
+   "gaming": 3
   },
   "moods": [
    "retro",
@@ -1750,9 +1748,7 @@
    "loud"
   ],
   "kinds": {
-   "gaming": 2,
-   "software": 1,
-   "tech": 1
+   "gaming": 2
   },
   "moods": [
    "terminal",
@@ -1793,10 +1789,8 @@
   "tempers": [
    "loud"
   ],
-  "kinds": {
-   "gaming": 2,
-   "product": 2
-  },
+  "retired": "signage capitals, a novelty face (fix-27): kept for a builder who names it, never dealt",
+  "kinds": {},
   "moods": [
    "loud",
    "signage"
@@ -1980,10 +1974,8 @@
    "lively",
    "loud"
   ],
-  "kinds": {
-   "gaming": 3,
-   "product": 2
-  },
+  "retired": "a chunky cartoon face that reads heavy (fix-27): kept for a builder who names it, never dealt",
+  "kinds": {},
   "moods": [
    "chunky",
    "playful"
@@ -2065,10 +2057,8 @@
   "tempers": [
    "lively"
   ],
-  "kinds": {
-   "gaming": 2,
-   "product": 2
-  },
+  "retired": "a slab-serif poster at 700: heavy and dated beside a calm page (fix-27): kept for a builder who names it, never dealt",
+  "kinds": {},
   "moods": [
    "warm",
    "sturdy"
@@ -2109,11 +2099,8 @@
   "tempers": [
    "loud"
   ],
-  "kinds": {
-   "gaming": 2,
-   "product": 3,
-   "tech": 1
-  },
+  "retired": "condensed capitals at 800: a poster face that reads heavy beside a calm page (fix-27): kept for a builder who names it, never dealt",
+  "kinds": {},
   "moods": [
    "industrial",
    "loud",
@@ -2159,10 +2146,8 @@
   "tempers": [
    "loud"
   ],
-  "kinds": {
-   "gaming": 2,
-   "product": 3
-  },
+  "retired": "condensed capitals poster: heavy beside a calm page (fix-27): kept for a builder who names it, never dealt",
+  "kinds": {},
   "moods": [
    "poster",
    "loud"
@@ -2305,10 +2290,8 @@
   "tempers": [
    "lively"
   ],
-  "kinds": {
-   "gaming": 2,
-   "product": 1
-  },
+  "retired": "a hand-lettered novelty face (fix-27): kept for a builder who names it, never dealt",
+  "kinds": {},
   "moods": [
    "soft",
    "handmade"
@@ -2351,10 +2334,8 @@
   "tempers": [
    "loud"
   ],
-  "kinds": {
-   "gaming": 2,
-   "product": 2
-  },
+  "retired": "blackletter, a novelty face (fix-27): kept for a builder who names it, never dealt",
+  "kinds": {},
   "moods": [
    "dark",
    "craft"
@@ -2399,10 +2380,8 @@
    "lively",
    "loud"
   ],
-  "kinds": {
-   "gaming": 2,
-   "product": 1
-  },
+  "retired": "blackletter, a novelty face (fix-27): kept for a builder who names it, never dealt",
+  "kinds": {},
   "moods": [
    "adventurous",
    "old"
@@ -2441,9 +2420,8 @@
   "tempers": [
    "loud"
   ],
-  "kinds": {
-   "gaming": 2
-  },
+  "retired": "pixel blackletter, a novelty face (fix-27): kept for a builder who names it, never dealt",
+  "kinds": {},
   "moods": [
    "dark",
    "retro"
@@ -2484,10 +2462,8 @@
    "lively",
    "loud"
   ],
-  "kinds": {
-   "gaming": 2,
-   "product": 1
-  },
+  "retired": "a typewriter voice that reads dated (fix-27): kept for a builder who names it, never dealt",
+  "kinds": {},
   "moods": [
    "dry",
    "document"
