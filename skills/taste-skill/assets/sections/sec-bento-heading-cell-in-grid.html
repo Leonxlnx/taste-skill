@@ -49,10 +49,10 @@
   & .tags span { padding: 4px 10px; border-radius: 999px; background: color-mix(in oklab, var(--accent) 14%, transparent); color: var(--ink); }
   & .wk { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--s-3); align-items: end; height: 168px; }
   & .wk div { display: grid; grid-template-rows: auto 1fr auto; justify-items: center; gap: 6px; height: 100%; }
-  & .wk .n { color: var(--muted); }
+  & .wk .nm { color: var(--muted); }
   & .wk .col { align-self: end; width: 100%; height: var(--h); border-radius: 6px 6px 2px 2px; background: color-mix(in oklab, var(--ink) 14%, transparent); transform-origin: bottom; transition: scale 900ms var(--ease-out, cubic-bezier(.2, .7, .2, 1)) 200ms; }
   & .wk .now .col { background: var(--accent); }
-  & .wk .now .n, & .wk .now .day { color: var(--ink); font-weight: 500; }
+  & .wk .now .nm, & .wk .now .day { color: var(--ink); font-weight: 500; }
   & .fr { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--s-3); }
   & .fr i { width: 8px; height: 8px; border-radius: 50%; background: color-mix(in oklab, var(--ink) 30%, transparent); }
   & .fr.warn i { background: var(--accent); }
@@ -119,13 +119,13 @@
         <div class="w"><h3>Covers you can plan for</h3><p>Last year, this week's bookings and the forecast, in one bar a day.</p></div>
         <div class="ui" data-ui aria-label="Covers forecast for the week, Friday the busiest at 148">
           <div class="wk" aria-hidden="true">
-            <div><span class="n">62</span><span class="col" style="--h: 38%"></span><span class="day">Mon</span></div>
-            <div><span class="n">71</span><span class="col" style="--h: 44%"></span><span class="day">Tue</span></div>
-            <div><span class="n">88</span><span class="col" style="--h: 56%"></span><span class="day">Wed</span></div>
-            <div><span class="n">104</span><span class="col" style="--h: 66%"></span><span class="day">Thu</span></div>
-            <div class="now"><span class="n">148</span><span class="col" style="--h: 96%"></span><span class="day">Fri</span></div>
-            <div><span class="n">139</span><span class="col" style="--h: 90%"></span><span class="day">Sat</span></div>
-            <div><span class="n">96</span><span class="col" style="--h: 60%"></span><span class="day">Sun</span></div>
+            <div><span class="nm">62</span><span class="col" style="--h: 38%"></span><span class="day">Mon</span></div>
+            <div><span class="nm">71</span><span class="col" style="--h: 44%"></span><span class="day">Tue</span></div>
+            <div><span class="nm">88</span><span class="col" style="--h: 56%"></span><span class="day">Wed</span></div>
+            <div><span class="nm">104</span><span class="col" style="--h: 66%"></span><span class="day">Thu</span></div>
+            <div class="now"><span class="nm">148</span><span class="col" style="--h: 96%"></span><span class="day">Fri</span></div>
+            <div><span class="nm">139</span><span class="col" style="--h: 90%"></span><span class="day">Sat</span></div>
+            <div><span class="nm">96</span><span class="col" style="--h: 60%"></span><span class="day">Sun</span></div>
           </div>
         </div>
       </div>

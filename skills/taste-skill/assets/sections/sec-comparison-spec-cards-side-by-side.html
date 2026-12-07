@@ -31,7 +31,7 @@
   & figure { margin: 0 0 var(--s-4); aspect-ratio: 4 / 3; overflow: clip; border-radius: var(--picture-radius, 0px); }
   & figure img { width: 100%; height: 100%; object-fit: cover; }
   & .nm { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(26px, 2.4vw, 34px); line-height: 1.1; }
-  & .ln { color: var(--muted); }
+  & .sub { color: var(--muted); }
   & .r { padding-block: 14px; }
   & .r [role="rowheader"] { color: var(--muted); }
   & .r:last-of-type :is(.a, .b) { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 28px; line-height: 1.1; font-variant-numeric: lining-nums; }
@@ -49,7 +49,7 @@
 @media (max-width: 639px) {
   [data-pattern="sec-comparison-spec-cards-side-by-side"] figure { aspect-ratio: 4 / 5; }
   [data-pattern="sec-comparison-spec-cards-side-by-side"] .nm { font-size: 22px; }
-  [data-pattern="sec-comparison-spec-cards-side-by-side"] .ln { font-size: var(--t-small); }
+  [data-pattern="sec-comparison-spec-cards-side-by-side"] .sub { font-size: var(--t-small); }
   [data-pattern="sec-comparison-spec-cards-side-by-side"] .r { font-size: var(--t-small); }
   [data-pattern="sec-comparison-spec-cards-side-by-side"] .r:last-of-type :is(.a, .b) { font-size: 22px; }
   [data-pattern="sec-comparison-spec-cards-side-by-side"] .foot .btn { width: 100%; padding-inline: var(--s-2); }
@@ -67,8 +67,8 @@
     <div class="tbl" role="table" aria-label="The two room types at Fjellhus">
       <div role="rowgroup">
         <div role="row" class="top" data-reveal="stagger"><span role="cell" class="lab"></span>
-          <div role="columnheader" class="a"><figure data-reveal="clip"><img src="../photos/img/m62122014-1200.webp" srcset="../photos/img/m62122014-1200.webp 1200w, ../photos/img/m62122014-1800.webp 1800w" sizes="(min-width: 1024px) 45vw, 80vw" alt="A bright room with a white bed, a floor lamp and long curtains" loading="lazy"></figure><span class="nm">Fjord room</span><span class="ln">Eight of them, on the first and second floor.</span></div>
-          <div role="columnheader" class="b"><figure data-reveal="clip"><img src="../photos/img/m61716739-1200.webp" srcset="../photos/img/m61716739-1200.webp 1200w, ../photos/img/m61716739-1800.webp 1800w" sizes="(min-width: 1024px) 45vw, 80vw" alt="A timber-lined room with two armchairs facing tall windows on the woods" loading="lazy"></figure><span class="nm">Loft suite</span><span class="ln">Four of them, under the roof.</span></div>
+          <div role="columnheader" class="a"><figure data-reveal="clip"><img src="../photos/img/m62122014-1200.webp" srcset="../photos/img/m62122014-1200.webp 1200w, ../photos/img/m62122014-1800.webp 1800w" sizes="(min-width: 1024px) 45vw, 80vw" alt="A bright room with a white bed, a floor lamp and long curtains" loading="lazy"></figure><span class="nm">Fjord room</span><span class="sub">Eight of them, on the first and second floor.</span></div>
+          <div role="columnheader" class="b"><figure data-reveal="clip"><img src="../photos/img/m61716739-1200.webp" srcset="../photos/img/m61716739-1200.webp 1200w, ../photos/img/m61716739-1800.webp 1800w" sizes="(min-width: 1024px) 45vw, 80vw" alt="A timber-lined room with two armchairs facing tall windows on the woods" loading="lazy"></figure><span class="nm">Loft suite</span><span class="sub">Four of them, under the roof.</span></div>
         </div>
       </div>
       <div role="rowgroup" data-reveal="stagger">

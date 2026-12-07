@@ -30,7 +30,7 @@
   & .more { margin-top: auto; padding-block: 10px; margin-bottom: -10px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
   & .more:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
   & .lead .ui { grid-column: 7 / span 6; margin: 0; }
-  & .a { grid-column: 1 / span 3; } & .b { grid-column: 4 / span 5; } & .c { grid-column: 9 / span 4; }
+  & .a { grid-column: 1 / span 3; } & .b { grid-column: 4 / span 5; } & .tc { grid-column: 9 / span 4; }
   & h4 { font-size: 20px; line-height: 1.25; font-weight: 500; }
   & .cell:not(.lead) > p { margin-top: var(--s-2); color: var(--muted); max-width: 30ch; }
   & .ui { margin-top: var(--s-6); padding: var(--s-4); border-radius: var(--r-md); background: var(--bg); font-size: var(--t-small); line-height: 1.35; font-variant-numeric: tabular-nums; display: grid; gap: var(--s-3); align-content: start; }
@@ -46,8 +46,8 @@
   & .job.now { box-shadow: inset 2px 0 0 var(--accent); }
   & .job.now .st { color: var(--accent); font-weight: 500; display: inline-flex; align-items: center; gap: 6px; }
   & .job.now .st i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
-  & .ln { display: flex; justify-content: space-between; gap: var(--s-3); }
-  & .ln.tot { padding-top: var(--s-2); font-weight: 500; }
+  & .li { display: flex; justify-content: space-between; gap: var(--s-3); }
+  & .li.tot { padding-top: var(--s-2); font-weight: 500; }
   & .pill { justify-self: start; padding: 6px 12px; border-radius: 999px; background: var(--ink); color: var(--bg); font-weight: 500; }
   & .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2); }
   & .steps span { display: grid; gap: 6px; }
@@ -63,12 +63,12 @@
   [data-pattern="sec-bento-wide-lead-over-row"] .lead .w { grid-column: 1 / span 6; }
   [data-pattern="sec-bento-wide-lead-over-row"] .lead .ui { grid-column: 7 / span 6; }
   [data-pattern="sec-bento-wide-lead-over-row"] .a { grid-column: 1 / span 6; } [data-pattern="sec-bento-wide-lead-over-row"] .b { grid-column: 7 / span 6; }
-  [data-pattern="sec-bento-wide-lead-over-row"] .c { grid-column: 1 / -1; }
-  [data-pattern="sec-bento-wide-lead-over-row"] .c .ui { max-width: 420px; }
+  [data-pattern="sec-bento-wide-lead-over-row"] .tc { grid-column: 1 / -1; }
+  [data-pattern="sec-bento-wide-lead-over-row"] .tc .ui { max-width: 420px; }
 }
 @media (max-width: 767px) {
   [data-pattern="sec-bento-wide-lead-over-row"] .board { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
-  [data-pattern="sec-bento-wide-lead-over-row"] :is(.lead, .a, .b, .c) { grid-column: 1; }
+  [data-pattern="sec-bento-wide-lead-over-row"] :is(.lead, .a, .b, .tc) { grid-column: 1; }
   [data-pattern="sec-bento-wide-lead-over-row"] .cell { --pad: var(--s-5); }
   [data-pattern="sec-bento-wide-lead-over-row"] .lead { grid-template-columns: minmax(0, 1fr); padding: var(--pad); }
   [data-pattern="sec-bento-wide-lead-over-row"] :is(.lead .w, .lead .ui) { grid-column: 1; }
@@ -101,9 +101,9 @@
       <article class="cell a">
         <h4>Quotes from the doorstep</h4><p>Priced from your own rates.</p>
         <div class="ui" data-ui aria-label="A quote of 184 euros">
-          <div class="ln"><span>Labour, 2 h</span><span>€120</span></div>
-          <div class="ln"><span>Parts</span><span>€64</span></div>
-          <div class="ln tot"><span>Total</span><span>€184</span></div>
+          <div class="li"><span>Labour, 2 h</span><span>€120</span></div>
+          <div class="li"><span>Parts</span><span>€64</span></div>
+          <div class="li tot"><span>Total</span><span>€184</span></div>
           <span class="pill">Send quote</span>
         </div>
       </article>
@@ -114,7 +114,7 @@
           <div class="steps"><span>Quoted</span><span>Done</span><span><b>Paid, 14:32</b></span></div>
         </div>
       </article>
-      <article class="cell c">
+      <article class="cell tc">
         <h4>Customers know you are coming</h4><p>One text when you set off.</p>
         <div class="ui" data-ui aria-label="The text a customer receives">
           <span class="msg">Dan from Kerr Plumbing is 15 minutes away.</span>

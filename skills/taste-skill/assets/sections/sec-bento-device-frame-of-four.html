@@ -37,11 +37,11 @@
   & .right { grid-column: 7 / span 6; display: grid; grid-template-rows: auto 1fr; gap: var(--gutter); min-width: 0; }
   & .duo { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--gutter); }
   & .side { grid-column: span 4; display: grid; gap: 2px; align-content: start; background: var(--bg); }
-  & .side .ln { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: var(--s-3); align-items: center; padding: 10px var(--s-3); border-radius: 10px; }
-  & .side .ln svg { width: 18px; height: 18px; color: var(--muted); }
-  & .side .ln span:last-child { color: var(--muted); }
-  & .side .ln.on { background: color-mix(in oklab, var(--accent) 12%, transparent); font-weight: 500; }
-  & .side .ln.on svg, & .side .ln.on span:last-child { color: var(--accent); }
+  & .side .li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: var(--s-3); align-items: center; padding: 10px var(--s-3); border-radius: 10px; }
+  & .side .li svg { width: 18px; height: 18px; color: var(--muted); }
+  & .side .li span:last-child { color: var(--muted); }
+  & .side .li.on { background: color-mix(in oklab, var(--accent) 12%, transparent); font-weight: 500; }
+  & .side .li.on svg, & .side .li.on span:last-child { color: var(--accent); }
   & .watch { grid-column: span 2; display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-4); border-radius: 32px; background: var(--p-accent); color: var(--p-accent-ink); }
   & .watch b { display: block; font-size: 20px; line-height: 1.15; font-weight: 500; }
   & .watch .pill { align-self: start; padding: 6px 12px; border-radius: 999px; background: var(--p-accent-ink); color: var(--p-accent); font-weight: 500; }
@@ -62,8 +62,8 @@
   [data-pattern="sec-bento-device-frame-of-four"] .t { padding: var(--s-4); }
   [data-pattern="sec-bento-device-frame-of-four"] .duo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   [data-pattern="sec-bento-device-frame-of-four"] :is(.side, .watch) { grid-column: span 1; }
-  [data-pattern="sec-bento-device-frame-of-four"] .side .ln { grid-template-columns: minmax(0, 1fr) auto; padding: 8px; }
-  [data-pattern="sec-bento-device-frame-of-four"] .side .ln svg { display: none; }
+  [data-pattern="sec-bento-device-frame-of-four"] .side .li { grid-template-columns: minmax(0, 1fr) auto; padding: 8px; }
+  [data-pattern="sec-bento-device-frame-of-four"] .side .li svg { display: none; }
   [data-pattern="sec-bento-device-frame-of-four"] .week { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   [data-pattern="sec-bento-device-frame-of-four"] .day:nth-child(n+4) { display: none; }
 }
@@ -86,10 +86,10 @@
       <div class="right">
         <div class="duo">
           <div class="t side" data-ui aria-label="The laptop sidebar with four lists">
-            <div class="ln on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><span>Today</span><span>4</span></div>
-            <div class="ln"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4m8-4v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg><span>Upcoming</span><span>9</span></div>
-            <div class="ln"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Shared with Ana</span><span>3</span></div>
-            <div class="ln"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8v13H3V8M1 3h22v5H1zm9 9h4"/></svg><span>Someday</span><span>12</span></div>
+            <div class="li on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><span>Today</span><span>4</span></div>
+            <div class="li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4m8-4v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg><span>Upcoming</span><span>9</span></div>
+            <div class="li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Shared with Ana</span><span>3</span></div>
+            <div class="li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8v13H3V8M1 3h22v5H1zm9 9h4"/></svg><span>Someday</span><span>12</span></div>
           </div>
           <div class="t watch" data-ui aria-label="A watch showing the next reminder"><span><b>10:00</b>Dentist</span><span class="pill">Done</span></div>
         </div>

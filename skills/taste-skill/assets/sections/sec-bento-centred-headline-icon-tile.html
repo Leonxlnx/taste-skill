@@ -32,10 +32,10 @@
   & .txt svg { width: 28px; height: 28px; flex: none; }
   & h3 { margin-top: auto; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(24px, 2vw, 28px); line-height: 1.15; }
   & .txt p { margin-top: var(--s-2); color: var(--muted); max-width: 28ch; }
-  & .a { grid-column: 1 / span 5; } & .b { grid-column: 6 / span 3; } & .c { grid-column: 9 / span 4; }
+  & .a { grid-column: 1 / span 5; } & .b { grid-column: 6 / span 3; } & .tc { grid-column: 9 / span 4; }
   & .d { grid-column: 1 / span 3; background: var(--p-inv-bg); color: var(--p-inv-ink); --muted: var(--p-inv-muted); }
   & .e { grid-column: 4 / span 5; }
-  & .f { grid-column: 9 / span 4; background: var(--p-accent); color: var(--p-accent-ink); --muted: var(--p-accent-ink); }
+  & .tf { grid-column: 9 / span 4; background: var(--p-accent); color: var(--p-accent-ink); --muted: var(--p-accent-ink); }
   & .more { margin-top: var(--s-4); padding-block: 10px; margin-bottom: -10px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
   & .more:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 }
@@ -47,21 +47,21 @@
   [data-pattern="sec-bento-centred-headline-icon-tile"] .mix { grid-auto-rows: 260px; }
   [data-pattern="sec-bento-centred-headline-icon-tile"] .txt { padding: var(--s-5); }
   [data-pattern="sec-bento-centred-headline-icon-tile"] .a { grid-column: 1 / span 6; } [data-pattern="sec-bento-centred-headline-icon-tile"] .b { grid-column: 7 / span 6; }
-  [data-pattern="sec-bento-centred-headline-icon-tile"] .c { grid-column: 1 / span 6; } [data-pattern="sec-bento-centred-headline-icon-tile"] .d { grid-column: 7 / span 6; }
-  [data-pattern="sec-bento-centred-headline-icon-tile"] .e { grid-column: 1 / span 6; } [data-pattern="sec-bento-centred-headline-icon-tile"] .f { grid-column: 7 / span 6; }
-  [data-pattern="sec-bento-centred-headline-icon-tile"] .c { order: 1; } [data-pattern="sec-bento-centred-headline-icon-tile"] .d { order: 0; }
+  [data-pattern="sec-bento-centred-headline-icon-tile"] .tc { grid-column: 1 / span 6; } [data-pattern="sec-bento-centred-headline-icon-tile"] .d { grid-column: 7 / span 6; }
+  [data-pattern="sec-bento-centred-headline-icon-tile"] .e { grid-column: 1 / span 6; } [data-pattern="sec-bento-centred-headline-icon-tile"] .tf { grid-column: 7 / span 6; }
+  [data-pattern="sec-bento-centred-headline-icon-tile"] .tc { order: 1; } [data-pattern="sec-bento-centred-headline-icon-tile"] .d { order: 0; }
 }
 @media (max-width: 639px) {
   [data-pattern="sec-bento-centred-headline-icon-tile"] .mix { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; gap: var(--s-3); }
   [data-pattern="sec-bento-centred-headline-icon-tile"] :is(.a, .e) { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
-  [data-pattern="sec-bento-centred-headline-icon-tile"] :is(.b, .c, .d, .f) { grid-column: auto; min-height: 220px; }
+  [data-pattern="sec-bento-centred-headline-icon-tile"] :is(.b, .tc, .d, .tf) { grid-column: auto; min-height: 220px; }
   [data-pattern="sec-bento-centred-headline-icon-tile"] .txt { padding: var(--s-4); }
   [data-pattern="sec-bento-centred-headline-icon-tile"] .txt svg { width: 24px; height: 24px; }
   [data-pattern="sec-bento-centred-headline-icon-tile"] h3 { font-size: 20px; }
   [data-pattern="sec-bento-centred-headline-icon-tile"] .txt p { font-size: var(--t-small); line-height: 1.45; }
   [data-pattern="sec-bento-centred-headline-icon-tile"] .a { order: 0; } [data-pattern="sec-bento-centred-headline-icon-tile"] .b { order: 1; }
-  [data-pattern="sec-bento-centred-headline-icon-tile"] .c { order: 2; } [data-pattern="sec-bento-centred-headline-icon-tile"] .e { order: 3; }
-  [data-pattern="sec-bento-centred-headline-icon-tile"] .d { order: 4; } [data-pattern="sec-bento-centred-headline-icon-tile"] .f { order: 5; }
+  [data-pattern="sec-bento-centred-headline-icon-tile"] .tc { order: 2; } [data-pattern="sec-bento-centred-headline-icon-tile"] .e { order: 3; }
+  [data-pattern="sec-bento-centred-headline-icon-tile"] .d { order: 4; } [data-pattern="sec-bento-centred-headline-icon-tile"] .tf { order: 5; }
 }
 </style>
 </head>
@@ -76,10 +76,10 @@
     <div class="mix" data-reveal="stagger">
       <div class="tile ph a m-zoom"><img src="../photos/img/m61809166-1200.webp" srcset="../photos/img/m61809166-1200.webp 1200w, ../photos/img/m61809166-1800.webp 1800w" sizes="(max-width: 639px) 100vw, 40vw" alt="White tulips laid on brown paper on a wooden bench" loading="lazy"></div>
       <div class="tile txt b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4a4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3M4 9a5 5 0 0 1 8 4a5 5 0 0 1-8-4m1 12h14"/></svg><h3>What the growers cut</h3><p>Tulips now, peonies in May, dahlias in August.</p></div>
-      <div class="tile ph c m-zoom"><img src="../photos/img/m61807491-1200.webp" srcset="../photos/img/m61807491-1200.webp 1200w, ../photos/img/m61807491-1800.webp 1800w" sizes="(max-width: 639px) 50vw, 32vw" alt="Hands holding a bunch of pink and white tulips" loading="lazy"></div>
+      <div class="tile ph tc m-zoom"><img src="../photos/img/m61807491-1200.webp" srcset="../photos/img/m61807491-1200.webp 1200w, ../photos/img/m61807491-1800.webp 1800w" sizes="(max-width: 639px) 50vw, 32vw" alt="Hands holding a bunch of pink and white tulips" loading="lazy"></div>
       <div class="tile txt d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4m8-4v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg><h3>Skip any Friday</h3><p>Tell us by Wednesday noon.</p></div>
       <div class="tile ph e m-zoom"><img src="../photos/img/m61810454-1200.webp" srcset="../photos/img/m61810454-1200.webp 1200w, ../photos/img/m61810454-1800.webp 1800w" sizes="(max-width: 639px) 100vw, 40vw" alt="Chrysanthemums and dahlias in buckets at a flower market" loading="lazy"></div>
-      <div class="tile txt f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2m10 0H9m10 0h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg><h3>From €28 a week, delivered</h3><a class="more" href="#subscribe">Start on a Friday</a></div>
+      <div class="tile txt tf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2m10 0H9m10 0h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg><h3>From €28 a week, delivered</h3><a class="more" href="#subscribe">Start on a Friday</a></div>
     </div>
   </div>
 </section>
