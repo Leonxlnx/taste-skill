@@ -729,5 +729,50 @@
    "reveal:up"
   ],
   "summary": "The section is itself a thin band on a surface ground, with three cells on the page grid: we are hiring in the display face, two short lines on the roles, an outlined button; the heading is for screen readers only."
+ },
+ {
+  "id": "sec-careers-roles-as-work-photos",
+  "file": "assets/sections/sec-careers-roles-as-work-photos.html",
+  "kinds": [
+   "place",
+   "hospitality",
+   "shop",
+   "studio",
+   "service"
+  ],
+  "form": "careers",
+  "needs": {
+   "photos": "4 photographs of hands at the work, one per role, that hold an upright crop",
+   "words": "a heading, a link; per role a title and an hours line",
+   "demoPhotos": [
+    {
+     "id": "m61664694",
+     "by": "Kate Remmer",
+     "alt": "Baker's hands holding a round loaf in a linen cloth"
+    },
+    {
+     "id": "m61666549",
+     "by": "Kari Shea",
+     "alt": "Hands laying biscuits on a baking tray"
+    },
+    {
+     "id": "m62057549",
+     "by": "Kawin Harasai",
+     "alt": "Hand holding a wooden tray with a croissant"
+    },
+    {
+     "id": "m61713885",
+     "by": "Tim Wright",
+     "alt": "Hands pouring steamed milk into a paper cup"
+    }
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "hover:the photograph grows 2%"
+  ],
+  "summary": "The heading and a link, then four upright photographs of hands at the job in one row; under each the role as its title and the hours."
  }
 ]
