@@ -499,6 +499,29 @@ header.nav{position:fixed;inset:0 0 auto 0;height:72px;background:#ffffff;color:
   ok('contrast reads text where no fixed bar covers it: a heading under the fixed nav is not read against the nav; white on a white picture in the open still FAILs');
 }
 
+// r13 Halde (fix-23 item G): a shop whose brief gives no prices marked seven assumed prices and got seven WARNs. A price
+// the brief does not give is the client's to fill (data-price="to-fill", the currency and an en dash): the gate lists
+// them in one WARN for the report and reads no invented, assumed or withheld price into them
+if (want('price-to-fill') && browser) {
+  const items = ['Dinner plate', 'Side plate', 'Pasta bowl', 'Cereal bowl', 'Cup', 'Mug', 'Serving dish'];
+  const html = `<!doctype html><html lang="en" data-type="product"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Halde: stoneware from Lisbon</title>
+<link rel="stylesheet" href="assets/system.css"><style>:root{--font-display:system-ui,sans-serif;--font-text:system-ui,sans-serif}.goods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;list-style:none;padding:0}</style></head>
+<body><main><section class="section" id="collection"><div class="wrap"><h2>Plates, bowls and cups in four glazes</h2>
+<ul class="goods">${items.map((n) => `<li><h3>${n}</h3><p class="price"><span data-price="to-fill">€ –</span></p><a class="btn btn--primary" href="#order">Order the ${n.toLowerCase()}</a></li>`).join('')}</ul></div></section>
+<section class="section" id="order"><div class="wrap"><h2>Order by the piece</h2><p>Tell us the pieces and the glaze; we reply with the total and the shipping.</p></div></section></main></body></html>`;
+  const f = await consistency('price-to-fill', html);
+  const fill = f.filter((x) => x.check === 'price-to-fill');
+  assert.equal(fill.length, 1, 'the to-fill prices are not told once: ' + JSON.stringify(fill));
+  assert.match(fill[0].msg, /^7 prices are the client's to fill/, fill[0].msg);
+  assert.ok(!f.some((x) => ['assumed', 'copy-withheld', 'placeholder'].includes(x.check)), 'a to-fill price was read as assumed, withheld or a placeholder: ' + JSON.stringify(f.filter((x) => ['assumed', 'copy-withheld', 'placeholder'].includes(x.check))));
+  const file = path.join(TMP, 'price-to-fill.html');
+  const cl = node([path.join(SKILL, 'scripts/copy-lint.mjs'), file, '--json']);
+  const lint = (() => { try { return JSON.parse(cl.stdout.slice(cl.stdout.indexOf('{'))); } catch { return null; } })();
+  const hits = JSON.stringify(lint || cl.stdout);
+  assert.ok(!/assumed-terms|copy-withheld|copy-em-dash/.test(hits), 'copy-lint reads the to-fill prices as invented, withheld or dashes: ' + hits.slice(0, 400));
+  ok('seven prices the client fills (data-price="to-fill") are one price-to-fill WARN for the report, no assumed, withheld or placeholder finding, nothing in copy-lint');
+}
+
 if (browser) {
   // the kit link first, alone (a non-recursive rmdir removes a junction, never what it points at), then the scratch
   try { fs.rmdirSync(path.join(TMP, 'assets')); } catch { try { fs.unlinkSync(path.join(TMP, 'assets')); } catch { /* gone */ } }

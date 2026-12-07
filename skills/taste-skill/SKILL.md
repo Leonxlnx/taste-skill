@@ -168,7 +168,7 @@ world within the limits of `expressive.md`, each naming its source.
    something new. Nothing is invented but a coined brand name and the plain facts the page needs
    that the brief leaves out (hours, menu items, a district), each marked `data-assumed`
    and listed in the report. Record a supplied brand in `names.json` if copy-lint flags its name (`copy.md`). Never reviews, quotes, customers, awards, named people or result
-   figures. An assumed fact never contradicts the brief.
+   figures. An assumed fact never contradicts the brief. Prices come only from the brief: one it does not give is the client's to fill, `<span data-price="to-fill">€ –</span>`, listed under “Client must supply” (`copy.md`, Prices).
 
    Sign-up, free plan, app, download, store purchase or booking through a named service: a link button; without its address, a reserved URL such as `https://app.brand.example/signup` with `data-needs="sign-up address"`, the address listed first under “Client must supply”. Enquiries, slot bookings, pre-orders, demo requests and newsletters: short forms, the action label repeated on submit; without a receiving address, an email draft and one sentence below the button (“Opens your email with the order filled in.”).
 

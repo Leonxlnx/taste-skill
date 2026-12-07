@@ -3927,6 +3927,7 @@ const checks = [
   { id: 'map-link', sev: 'FAIL', what: 'a directions link or map search with no street in it, or a search for a whole town' },
   { id: 'open-now', sev: 'FAIL', what: 'an open-now line read from hours marked data-assumed (FAIL), or from hours nothing marks as given (WARN)' },
   { id: 'assumed', sev: 'WARN', what: 'the prices, hours, dates and places marked data-assumed: listed for the report' },
+  { id: 'price-to-fill', sev: 'WARN', what: 'the prices the brief does not give, shown as the client’s to fill (data-price="to-fill"): listed once for the report' },
   { id: 'run-on', sev: 'FAIL', what: 'a heading whose second sentence (its grey run-on) follows the first with no full stop' },
   { id: 'form-fields', sev: 'FAIL', what: 'paste blocked in a field (FAIL); a field without its type, autocomplete or inputmode, a submit disabled at rest, no status line (WARN)' },
   { id: 'form-send', sev: 'FAIL', what: 'a thank-you line ready with nothing to send the form to (FAIL); a mailto: stand-in on .example (WARN)' },
@@ -3949,6 +3950,7 @@ const fixes = {
   'map-link': 'with a street from the brief, "Get directions" to its search; a district only: "See the area"; a town only: no map link',
   'open-now': 'take the hours from the brief; assumed hours carry data-assumed and no open-now line (copy.md)',
   'assumed': 'list each assumed fact in the report for the client to confirm, or take it from the brief',
+  'price-to-fill': 'list each price under Client must supply in the report; the client writes it in (never an invented figure, never "on request")',
   'run-on': 'end the heading\'s first sentence with a full stop before its grey second one ("Rooms and prices. Breakfast included.")',
   'form-fields': 'give each field its type, autocomplete and inputmode, never block paste or disable the button before a submit, and add the status line (references/system.md, Forms)',
   'form-send': 'send the form to the client\'s address (data-endpoint) and show the confirmation only after it answers; list a mailto stand-in in the report',
@@ -3962,6 +3964,7 @@ const summary = [
   '             FAIL; no description WARN), share-meta (og:*, twitter:card, icon, theme-color, WARN)',
   '  claims     action-repeat (one action 3+ times on a screen FAIL), map-link (no street, or a',
   '             whole town, FAIL), open-now (from data-assumed hours FAIL), assumed (each data-assumed fact listed, WARN),',
+  '             price-to-fill (the prices the client fills, data-price="to-fill", listed once, WARN),',
   '             run-on (a heading\'s grey sentence with no stop before it, FAIL)',
   '  forms      form-fields (paste blocked FAIL; type, autocomplete, inputmode, a pre-disabled button, no status line WARN),',
   '             form-send (a thank-you with nothing to send to FAIL; a mailto: on .example, the stand-in, WARN)',
@@ -4042,7 +4045,7 @@ const LIB = String.raw`
 // the page-wide reads, once at the first width
 function pageProbe() {
   /* LIB */
-  const out = { names: [], alts: [], labels: [], heads: [], tabidx: [], rings: [], lang: null, meta: {}, maps: [], openNow: [], assumed: [], runOn: [], forms: [] };
+  const out = { names: [], alts: [], labels: [], heads: [], tabidx: [], rings: [], lang: null, meta: {}, maps: [], openNow: [], assumed: [], toFill: [], runOn: [], forms: [] };
   // a11y-name
   const CTL = 'a[href], button, [role=button], [role=link], [role=tab], [role=switch], [role=checkbox], [role=radio], [role=menuitem], [role=option], summary, [tabindex]:not([tabindex^="-"])';
   for (const el of document.querySelectorAll(CTL)) {
@@ -4148,6 +4151,9 @@ function pageProbe() {
     if ((sample || record) && !el.closest('.terms,address,.hours') && !el.querySelector('form')) continue;
     out.assumed.push({ sel: sel(el), text: (squash(el.dataset.assumed) || squash(el.innerText || el.textContent) || caption || el.getAttribute('content') || sel(el)).slice(0,60), doc: el.getClientRects().length ? doc(el) : null });
   }
+  // prices the brief does not give, shown as the client's to fill (data-price="to-fill": the currency and a dash in the
+  // price's place; references/copy.md, Prices): listed once for the report, never read as an invented or a withheld price
+  for (const el of document.querySelectorAll('[data-price="to-fill"]')) if (!el.parentElement?.closest('[data-price="to-fill"]')) out.toFill.push({ sel: sel(el), text: squash(el.closest('li, tr, article, .card, [class*=item], [class*=row]')?.innerText || el.innerText || '').slice(0, 40), doc: el.getClientRects().length ? doc(el) : null });
   // run-on: a heading whose later part (a span in another colour or .muted) starts a new sentence with no stop before it
   for (const h of document.querySelectorAll('h1, h2, h3')) {
     if (drawn(h) || !shown(h)) continue;
@@ -4384,6 +4390,7 @@ async function run(ctx) {
       else if (!P.anyAssumed && P.hours) F.push(put({ check: 'open-now', sev: 'WARN', id: 0, sel: o.sel, text: o.text, msg: `"${o.text}" is read from the hours on the page: they must be the brief's; hours you assumed carry data-assumed and drop this line` }, o.doc));
     }
     if (P.assumed.length) F.push(put({ check: 'assumed', sev: 'WARN', id: 0, sel: P.assumed[0].sel, text: P.assumed[0].text, msg: `${P.assumed.length} fact${P.assumed.length > 1 ? 's' : ''} marked as assumed, for the report: ${P.assumed.slice(0, 10).map((a) => '"' + a.text + '"').join(', ')}${P.assumed.length > 10 ? ' and more' : ''}` }, P.assumed[0].doc));
+    if (P.toFill?.length) F.push(put({ check: 'price-to-fill', sev: 'WARN', id: 0, sel: P.toFill[0].sel, text: P.toFill[0].text, msg: `${P.toFill.length} price${P.toFill.length > 1 ? 's are' : ' is'} the client's to fill (data-price="to-fill"), for the report's Client must supply: ${P.toFill.slice(0, 8).map((a) => '"' + a.text + '"').join(', ')}${P.toFill.length > 8 ? ' and more' : ''}` }, P.toFill[0].doc));
     // run-on
     for (const x of P.runOn.slice(0, 4)) F.push(put({ check: 'run-on', sev: 'FAIL', id: 0, sel: x.sel, text: x.text, msg: `"${x.at}": the heading runs its first sentence into the grey second one with no stop` }, x.doc));
     // forms
