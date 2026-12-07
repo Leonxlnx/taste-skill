@@ -1,0 +1,530 @@
+/*
+  taste-skill heroes-b.css - the split, centred and object heroes of group b (heroes-b.json): link it after
+  layout.css. Each hero is <section class="hero hero--<id> ..">; everything below is scoped to that class.
+  Sizes are straight lines from 390 to 1440 like layout.css's (times the pairing's --ly-scale), measured from
+  the studied first screens (lab: hero-study, 6 Dec). Words on a picture get no scrim here: each hero puts
+  them on a flat ground or a calm part of the picture.
+*/
+:root {
+  --hb-h1-statement: calc(var(--ly-scale) * clamp(44px, 6.476vw + 18.74px, 112px));   /* 112 / 44: centred-statement */
+  --hb-h1-halves: calc(var(--ly-scale) * 84px);                                         /* 84, capped by its column: split-halves */
+  --hb-h1-object: calc(var(--ly-scale) * clamp(40px, 3.048vw + 28.11px, 72px));        /* 72 / 40: object-then-words */
+  --hb-h1-prompt: calc(var(--ly-scale) * clamp(38px, 2.857vw + 26.86px, 68px));        /* 68 / 38: prompt-centre */
+  --hb-h1-stage: calc(var(--ly-scale) * clamp(36px, 2.286vw + 27.09px, 60px));         /* 60 / 36: object-stage */
+  --hb-h1-flank: calc(var(--ly-scale) * clamp(36px, 1.524vw + 30.06px, 52px));         /* 52 / 36: object-flank */
+  --hb-h1-diptych: calc(var(--ly-scale) * clamp(32px, 2.095vw + 23.83px, 54px));       /* 54 / 32, capped by its label, floored over the h2: diptych */
+  --hb-h1-form: calc(var(--ly-scale) * clamp(40px, 3.048vw + 28.11px, 72px));         /* 72 / 40, capped by its column: split-form */
+  --hb-h1-arc: calc(var(--ly-scale) * clamp(34px, 2.095vw + 25.83px, 56px));          /* 56 / 34: centred-tile-arc */
+  --hb-h1-scatter: calc(var(--ly-scale) * clamp(42px, 5.143vw + 21.94px, 96px));      /* 96 / 42: centred-scatter */
+  --hb-h1-giant: clamp(150px, 36vw, 560px);                                            /* 520 at 1440, 140 on a phone: giant-word-behind (the word fills the width; no pairing scale) */
+  --hb-h1-doors: calc(var(--ly-scale) * clamp(40px, 2.667vw + 29.6px, 68px));         /* 68 / 40: door-row */
+}
+
+/* The quiet-page rule in layout.css (:root:not([data-temper=lively|loud]) .hero h1) sets every hero headline to
+   --ly-h1 (64px at most). The large heroes here are large on a quiet page too, so their h1 rules carry the same
+   weight (:root .hero.hero--<id> h1) and come later. */
+
+/* the parts the group shares */
+.hb-centre { align-items: center; text-align: center; }
+.hb-centre > .hero__lead { margin-inline: auto; }
+.hb-centre > .btn-row { justify-content: center; }
+.hb-link { display: inline-flex; align-items: center; gap: var(--s-2); height: var(--btn-h); font-weight: 500; text-decoration: underline;
+  text-decoration-thickness: 1px; text-underline-offset: 5px; text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+  transition: text-decoration-color var(--dur) var(--ease); }
+.hb-link:hover { text-decoration-color: currentColor; }
+.hb-link svg { width: 16px; height: 16px; transition: translate var(--dur) var(--ease); }
+.hb-link:hover svg { translate: 3px 0; }
+
+/* ------------------------------------------------------------ centred-statement
+   Only words on a plain ground: the headline at 112px on two lines in the optical centre (its middle 47% down
+   the screen), one line under it, one button and a text link; a row of three short facts on the bottom 120px,
+   in the flow under the words. A phone keeps it centred at 44px on up to three lines. */
+main > .hero--centred-statement { height: clamp(calc(var(--vh100, 100svh) * .72 + 2px), calc(56vw + 360px), calc(var(--vh100, 100svh) * .95)); min-height: 560px; padding: var(--nav) 0 0; }   /* a tall tablet: the next heading rises into the fold; at most 95% of the screen, so the gate's empty-area stays under half */
+.hero--centred-statement > .wrap { height: 100%; }
+.hero--centred-statement .hero__in { height: 100%; }
+.hb-stmt { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; padding-top: var(--s-6); }
+:root .hero.hero--centred-statement h1 { font-size: var(--hb-h1-statement); line-height: 1; width: auto; max-width: 9.6em; margin-inline: auto; font-weight: 500; letter-spacing: -0.03em; }
+.hero--centred-statement .hero__lead { margin-top: var(--s-6); max-width: 44em; }
+.hero--centred-statement .btn-row { margin-top: var(--s-6); gap: var(--s-5); }
+.hb-facts { flex: none; height: 120px; display: flex; align-items: center; justify-content: center; gap: var(--s-8);
+  margin: 0; padding: 0; list-style: none; font-size: var(--t-small); color: var(--muted); }
+.hb-facts li { display: inline-flex; align-items: center; gap: var(--s-2); }
+.hb-facts svg { width: 16px; height: 16px; color: var(--accent); flex: none; }
+@media (max-width: 1023px) { .hb-facts { gap: var(--s-6); } }
+@media (max-width: 639px) {
+  main > .hero--centred-statement { height: auto; min-height: var(--vh100, 100svh); }
+  .hero--centred-statement .hero__in { min-height: calc(var(--vh100, 100svh) - var(--nav)); }
+  .hb-stmt { padding-top: var(--s-7); }
+  :root .hero.hero--centred-statement h1 { letter-spacing: -0.025em; line-height: 1.02; }
+  .hero--centred-statement .hero__lead { margin-top: var(--s-5); }
+  .hero--centred-statement .btn-row { flex-direction: column; align-items: center; gap: var(--s-2); margin-top: var(--s-5); }
+  .hb-facts { flex-direction: column; justify-content: center; gap: var(--s-2); height: 136px; padding-bottom: var(--s-5); }
+}
+
+/* ------------------------------------------------------------ split-halves
+   Two halves edge to edge under the bar, no gutter: the photograph x 0-720 and a flat field of the brand colour
+   x 720-1440 holding the words, left on column 8 (x 841) and centred in the height: h1 84px on two lines, a line,
+   two buttons, and the address and hours at the foot of the words. Built on the kit's colour-half composition so
+   the gate reads it: section.colour-half.ground-brand > .edge-photo (the left half) and .wrap > .hero-text.edge-copy
+   (columns 8-12). The field is the brand colour deepened to oklch lightness .45 at most so the white words keep 7:1
+   whatever accent is dealt; the buttons on it are white and outlined white. The h1 is capped at 16.5cqi of its
+   column so it keeps two lines at 1024. Below 1024 the halves stack: the photograph first (40% of a tablet's
+   screen, 32% of a phone's), then the field, the hero as tall as that. */
+main > .hero--split-halves { height: var(--vh100, 100svh); min-height: 600px; padding: var(--nav) 0 0;
+  --bg: oklch(from var(--p-accent) min(l, .45) c h); --ink: #ffffff; --accent: #ffffff; --action: #ffffff; --action-ink: oklch(from var(--p-accent) min(l, .45) c h); }
+main > .hero--split-halves > .edge-photo { top: var(--nav); height: auto; bottom: 0; overflow: hidden; }
+.hb-halves__pic img { width: 100%; height: 100%; object-fit: cover; object-position: var(--ly-pos, 50% 50%); }
+main > .hero--split-halves > .wrap { height: 100%; }
+.hero--split-halves .hb-halves__in { container-type: inline-size; height: 100%; min-height: 0; padding-block: var(--s-7); justify-content: center; gap: 0; }
+:root .hero.hero--split-halves h1 { font-size: min(var(--hb-h1-halves), 16.5cqi); line-height: .98; width: auto; max-width: 9em; color: inherit; letter-spacing: -0.025em; text-wrap: balance; }
+.hero--split-halves .hero__lead { max-width: 30ch; margin-top: var(--s-6); }
+.hero--split-halves .btn-row { margin-top: var(--s-7); }
+.hb-halves__hours { margin-top: var(--s-8) !important; font-size: var(--t-small); line-height: 1.6; color: var(--ink); }
+/* the buttons on the field: white and outlined white (system.css gives a brand ground the inverse action, which may
+   be the accent itself and vanish on its own colour) */
+:root .hero.hero--split-halves .btn.btn--primary { background: #ffffff; color: oklch(from var(--p-accent) min(l, .45) c h); border-color: transparent; }
+:root .hero.hero--split-halves .btn.btn--primary:hover { background: color-mix(in oklab, #ffffff 88%, var(--p-accent)); }
+:root .hero.hero--split-halves .btn.btn--secondary { background: transparent; color: #ffffff; border: 1px solid rgb(255 255 255 / .72); }
+:root .hero.hero--split-halves .btn.btn--secondary:hover { background: rgb(255 255 255 / .12); }
+@media (max-width: 1023px) {   /* a portrait tablet and a phone: the photograph on top, the field under it */
+  main > .hero--split-halves { height: auto; min-height: var(--vh100, 100svh); max-height: none; display: flex; flex-direction: column; }
+  main > .hero--split-halves > .edge-photo { position: relative; inset: auto; top: auto; flex: none; width: 100%; height: 40svh; aspect-ratio: auto; }
+  main > .hero--split-halves > .wrap { flex: 1 1 auto; height: auto; display: flex; }
+  .hero--split-halves .hb-halves__in { width: 100%; margin: 0; padding-block: var(--s-8); }
+  :root .hero.hero--split-halves h1 { font-size: min(var(--hb-h1-halves), 13cqi); }
+}
+@media (max-width: 639px) {
+  main > .hero--split-halves > .edge-photo { height: 32svh; }
+  .hero--split-halves .hb-halves__in { padding-block: var(--s-6); }
+  :root .hero.hero--split-halves h1 { font-size: min(var(--hb-h1-halves), 16.5cqi); }
+  .hero--split-halves .hero__lead { margin-top: var(--s-4); }
+  .hero--split-halves .btn-row { margin-top: var(--s-5); }
+  .hb-halves__hours { margin-top: var(--s-5) !important; }
+}
+
+/* ------------------------------------------------------------ object-then-words
+   One object centred in the upper half (an app icon, a mark, a drawing or a render, 208px here: 14% of the width,
+   with air round it), the h1 centred under it at 72px on two lines, one line, two buttons and a short note.
+   The object is the motion (heroes-b.js data-hb-turn: the icon's day turns once). A phone keeps the order. */
+main > .hero--object-then-words { height: clamp(calc(var(--vh100, 100svh) * .72 + 2px), calc(56vw + 360px), var(--vh100, 100svh)); min-height: 640px; padding: var(--nav) 0 0; }
+.hero--object-then-words > .wrap { height: 100%; }
+.hero--object-then-words .hero__in { height: 100%; justify-content: center; align-items: center; text-align: center; padding-bottom: var(--s-8); }
+.hb-object { flex: none; margin-bottom: var(--s-7); }
+:root .hero.hero--object-then-words h1 { font-size: var(--hb-h1-object); line-height: 1.04; width: auto; max-width: 13em; margin-inline: auto; letter-spacing: -0.03em; }
+.hero--object-then-words .hero__lead { margin: var(--s-5) auto 0; max-width: 36em; }
+.hero--object-then-words .btn-row { justify-content: center; margin-top: var(--s-6); }
+.hb-note { margin-top: var(--s-4); font-size: var(--t-small); color: var(--muted); }
+/* the app icon: a squircle-ish tile with the day and the date, its only colour the accent */
+.hb-icon { position: relative; width: 208px; aspect-ratio: 1; border-radius: 22.5%; display: grid; grid-template-rows: auto 1fr; justify-items: center; overflow: hidden;
+  background: linear-gradient(180deg, #ffffff, #f3f4f4); color: var(--p-ink);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / .06), 0 1px 2px rgb(0 0 0 / .06), 0 22px 40px -22px rgb(20 30 35 / .45); }
+.hb-icon__day { margin-top: 15%; font: 600 26px/1 var(--font-text); letter-spacing: -0.01em; color: var(--accent); }
+.hb-icon__num { position: relative; display: grid; place-items: center; width: 100%; overflow: hidden; }
+.hb-icon__num > span { grid-area: 1 / 1; font: 500 112px/1 var(--font-display); letter-spacing: -0.05em; font-variant-numeric: tabular-nums; translate: -2% -6%; }
+@media (max-width: 639px) {
+  main > .hero--object-then-words { height: auto; min-height: var(--vh100, 100svh); }
+  .hero--object-then-words .hero__in { min-height: calc(var(--vh100, 100svh) - var(--nav)); padding: var(--s-7) 0 var(--s-7); }
+  .hb-object { margin-bottom: var(--s-6); }
+  .hb-icon { width: 168px; }
+  .hb-icon__day { font-size: 21px; }
+  .hb-icon__num > span { font-size: 90px; }
+  .hero--object-then-words .btn-row { flex-direction: column; align-self: stretch; }
+  .hero--object-then-words .btn-row .btn { width: 100%; }
+}
+
+/* ------------------------------------------------------------ prompt-centre
+   The product's own input is the action: a centred h1 (68px, one or two lines), one line, then the field itself
+   (760px wide, a send button at its right end, the data source it reads at its left) and four example chips under
+   it, on a ground panel inset 8px from the screen's edges (an SVG layer, radius 24). The placeholder types the
+   examples one after another (heroes-b.js data-hb-type, about 55ms a letter); a chip fills the field. */
+main > .hero--prompt-centre { height: clamp(calc(var(--vh100, 100svh) * .72 + 2px), calc(56vw + 360px), var(--vh100, 100svh)); min-height: 640px; padding: var(--nav) 0 var(--near); }
+.hb-ground { position: absolute; z-index: -1; inset: var(--nav) var(--near) var(--near); width: calc(100% - 2 * var(--near)); height: calc(100% - var(--nav) - var(--near));
+  border-radius: 24px; display: block; }
+.hero--prompt-centre > .wrap { height: 100%; }
+.hero--prompt-centre .hero__in { height: 100%; }
+.hb-prompt { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding-bottom: var(--s-6); }
+/* the answers it gave, cut by the panel's foot: four tiles of one family, no words to read beyond a title */
+.hb-strip { flex: none; height: 128px; overflow: hidden; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); margin: 0; }
+.hb-strip > figure { margin: 0; height: 168px; padding: 14px 16px; border-radius: 16px 16px 0 0; background: color-mix(in oklab, var(--surface) 80%, var(--ink) 6%);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 9%, transparent); display: grid; grid-template-rows: auto 1fr; gap: 10px; }
+.hb-strip figcaption { font-size: var(--t-small); color: var(--muted); }
+.hb-strip svg { width: 100%; height: 100%; display: block; }
+:root .hero.hero--prompt-centre h1 { font-size: var(--hb-h1-prompt); line-height: 1.04; width: auto; max-width: 14em; margin-inline: auto; letter-spacing: -0.03em; }
+.hero--prompt-centre .hero__lead { margin: var(--s-4) auto 0; max-width: 40em; }
+.hb-ask { width: min(100%, 760px); margin-top: var(--s-7); display: grid; gap: var(--s-4); text-align: left; }
+.hb-ask__field { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; gap: var(--s-3) var(--s-3); padding: 18px 18px 14px 22px;
+  border-radius: 20px; background: color-mix(in oklab, var(--surface) 86%, var(--ink)); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 14%, transparent);
+  transition: box-shadow var(--dur) var(--ease); }
+.hb-ask__field:focus-within { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 70%, transparent); }
+.hb-ask__field textarea { grid-column: 1 / -1; min-height: 56px; resize: none; border: 0; outline: 0; padding: 0; background: none; color: var(--ink);
+  font: 400 19px/1.45 var(--font-text); }
+.hb-ask__field textarea::placeholder { color: color-mix(in oklab, var(--ink) 55%, transparent); }
+.hb-ask__src { align-self: center; display: inline-flex; align-items: center; gap: var(--s-2); font-size: var(--t-small); color: var(--muted); }
+.hb-ask__src svg { width: 16px; height: 16px; }
+.hb-ask__go { width: 40px; height: 40px; border-radius: 50%; border: 0; display: grid; place-items: center; background: var(--action); color: var(--action-ink); cursor: pointer;
+  transition: background-color var(--dur) var(--ease); }
+.hb-ask__go:hover { background: color-mix(in oklab, var(--action) 84%, var(--bg)); }
+.hb-ask__go svg { width: 18px; height: 18px; transition: translate var(--dur) var(--ease); }
+.hb-ask__go:hover svg { translate: 0 -2px; }
+.hb-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
+.hb-chips button { height: 34px; padding: 0 14px; border-radius: 999px; border: 0; background: color-mix(in oklab, var(--ink) 8%, transparent); color: var(--ink);
+  font: 500 var(--t-small)/1 var(--font-text); cursor: pointer; transition: background-color var(--dur) var(--ease); }
+.hb-chips button:hover { background: color-mix(in oklab, var(--ink) 15%, transparent); }
+@media (max-width: 1023px) { .hb-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); } .hb-strip > figure:nth-child(4) { display: none; } }
+@media (max-width: 639px) {
+  main > .hero--prompt-centre { height: auto; min-height: var(--vh100, 100svh); }
+  .hb-ground { border-radius: 18px; }
+  .hero--prompt-centre .hero__in { min-height: calc(var(--vh100, 100svh) - var(--nav) - var(--near)); }
+  .hb-prompt { padding: var(--s-7) 0 var(--s-5); }
+  .hb-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); height: 96px; }
+  .hb-strip > figure:nth-child(n+3) { display: none; }
+  .hb-ask { margin-top: var(--s-6); }
+  .hb-ask__field { padding: 16px 14px 12px 16px; border-radius: 16px; }
+  .hb-ask__field textarea { font-size: 17px; min-height: 76px; }
+  .hb-chips li:nth-child(n+4) { display: none; }
+}
+
+/* ------------------------------------------------------------ object-stage
+   The product's name and one line centred at the top, two pills, and the product itself large beneath on the
+   page's ground (a cut-out or a render with its floor shadow, never boxed): 1000px wide at 1440 (69%), its base on
+   the fold. A phone gives it the width (92%) under the words. */
+main > .hero--object-stage { height: clamp(calc(var(--vh100, 100svh) * .72 + 2px), calc(56vw + 360px), var(--vh100, 100svh)); min-height: 640px; padding: calc(var(--nav) + var(--s-8)) 0 0; overflow: hidden; }
+.hero--object-stage > .wrap { height: 100%; }
+.hero--object-stage .hero__in { height: 100%; align-items: center; text-align: center; }
+:root .hero.hero--object-stage h1 { font-size: var(--hb-h1-stage); line-height: 1.04; width: auto; max-width: 16em; margin-inline: auto; letter-spacing: -0.025em; }
+.hero--object-stage .hero__lead { margin: var(--s-4) auto 0; max-width: 40em; }
+.hero--object-stage .btn-row { justify-content: center; margin-top: var(--s-5); }
+.hb-stage { position: relative; flex: 1 1 auto; min-height: 0; width: min(100%, 1000px); margin-top: var(--s-6); }
+.hb-stage > img { position: absolute; left: 50%; bottom: -2%; translate: -50% 0; width: 100%; height: auto; max-height: 100%; object-fit: contain; object-position: 50% 100%; }
+@media (max-width: 1023px) { .hb-stage { width: 100%; } }
+@media (max-width: 639px) {
+  main > .hero--object-stage { height: auto; min-height: var(--vh100, 100svh); padding-top: calc(var(--nav) + var(--s-7)); }
+  .hero--object-stage .hero__in { min-height: calc(var(--vh100, 100svh) - var(--nav) - var(--s-7)); }
+  .hb-stage { min-height: 220px; margin-top: var(--s-5); }
+  .hb-stage > img { top: 50%; bottom: auto; translate: -50% -50%; }
+}
+
+/* ------------------------------------------------------------ object-flank
+   The product stands full height in the middle (a cut-out or render, 85% of the screen under the bar, about 57%
+   of the width); its name sits at its left and the price with one small pill at its right, both on one line at
+   mid height. Nothing above or below. A phone puts the object on top (58% of the screen), the name under it and
+   the price and pill on one row. */
+main > .hero--object-flank { height: clamp(calc(var(--vh100, 100svh) * .72 + 2px), calc(56vw + 360px), var(--vh100, 100svh)); min-height: 600px; padding: var(--nav) 0 0; overflow: hidden; }
+.hero--object-flank > .wrap { height: 100%; }
+.hb-flank { position: relative; height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.hb-flank__obj { position: absolute; z-index: -1; left: 50%; top: 4%; bottom: 3%; translate: -50% 0; width: min(62vw, 1000px); }
+.hb-flank__obj img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+.hb-flank__name { align-self: center; }
+:root .hero.hero--object-flank h1 { font-size: var(--hb-h1-flank); line-height: 1.06; width: auto; max-width: 8.5em; letter-spacing: -0.02em; font-weight: 500; }
+.hb-flank__name h1 .muted { display: block; color: var(--muted); font-weight: 400; }
+.hb-flank__buy { display: flex; align-items: center; gap: var(--s-4); justify-self: end; }
+.hb-flank__price { display: grid; text-align: right; font-size: var(--t-body); font-weight: 500; font-variant-numeric: tabular-nums; }
+.hb-flank__price small { font-size: var(--t-small); font-weight: 400; color: var(--muted); }
+.hero--object-flank .btn { height: var(--btn-h-sm); padding-inline: var(--s-4); font-size: var(--t-small); }
+@media (max-width: 1023px) {
+  .hb-flank__obj { width: 76vw; top: 10%; bottom: 14%; }
+  .hb-flank { align-items: end; padding-bottom: var(--s-7); }
+  .hb-flank__name { align-self: end; }
+}
+@media (max-width: 639px) {
+  main > .hero--object-flank { height: auto; min-height: var(--vh100, 100svh); }
+  .hb-flank { min-height: calc(var(--vh100, 100svh) - var(--nav)); grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(260px, 1fr) auto auto; align-items: end; row-gap: var(--s-5); padding-bottom: var(--s-6); }
+  .hb-flank__obj { position: relative; z-index: 0; left: auto; top: auto; bottom: auto; translate: none; width: 100%; height: 100%; grid-row: 1; }
+  .hb-flank__obj img { position: absolute; inset: 0; object-position: 50% 62%; }
+  :root .hero.hero--object-flank h1 { max-width: none; }
+  .hb-flank__buy { justify-self: stretch; justify-content: space-between; }
+  .hb-flank__price { text-align: left; }
+}
+
+/* ------------------------------------------------------------ diptych
+   Two photographs edge to edge under the bar like an open spread (720 x 828 each at 1440, no gap), one close and
+   one wide; each is a door: a short title at its top and one small white pill. The titles stand on lines of the
+   page grid, as the gate's container-edges and split-pair ask: the left one on the container's left line (x 80), the
+   right one on column 8 (x 841), so the words sit in the one .wrap > .hero-text as a 12-column grid (columns 1-6 and
+   8-12). The left title is the h1 (54px, two lines of at most 9.6em, capped at 4.55cqi of the container so it keeps
+   two lines at 1024, and at 1280 up and on a phone kept 4px over the page's h2, which heading-scale asks); the right
+   one is the same size. The pictures are the kit's edge photos (.colour-half > .edge-photo: one half each). No scrim: each title stands on a dark, calm part of its picture (the crop is chosen for
+   it). From 768 down the pictures stack inside the screen, 55% and 45% of it under the bar, each title at its top (both
+   phone crops keep the lamps clear of the titles). */
+main > .hero--diptych { position: relative; height: var(--vh100, 100svh); min-height: 600px; padding: var(--nav) 0 0; overflow: clip; background: #1b2530; }
+.hero--diptych > .hb-dip__pic { position: absolute; z-index: 0; top: var(--nav); bottom: 0; width: 50%; height: auto; overflow: hidden; }
+/* system.css places every .colour-half picture with .colour-half:nth-child(odd of .colour-half) > .edge-photo (0,4,0) */
+main > .hero.hero--diptych > .hb-dip__pic.edge-photo:nth-of-type(1) { inset-inline: 0 auto; }
+main > .hero.hero--diptych > .hb-dip__pic.edge-photo:nth-of-type(2) { inset-inline: auto 0; }
+.hero--diptych > .hb-dip__pic > img { width: 100%; height: 100%; object-fit: cover; object-position: var(--ly-pos, 50% 50%);
+  transition: scale 1200ms var(--m-out-ease, cubic-bezier(.16, 1, .3, 1)); }
+.hero--diptych > .wrap { position: relative; z-index: 1; height: 100%; }
+.hero--diptych > .wrap { container-type: inline-size; --hb-dip-cap: 4.55cqi; }
+.hb-dip__labels { height: 100%; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start;
+  padding-top: var(--s-8); --ink: #ffffff; --muted: #ffffff; color: #fff; }
+.hb-dip__label { grid-column: 1 / span 6; display: grid; justify-items: start; gap: var(--s-5); }
+.hb-dip__label + .hb-dip__label { grid-column: 8 / span 5; }
+:root .hero.hero--diptych h1, .hb-dip__title { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight, 400); font-size: min(var(--hb-h1-diptych), var(--hb-dip-cap));
+  line-height: 1.04; letter-spacing: var(--display-tracking); width: auto; max-width: 9.6em; color: inherit; text-wrap: balance; }
+@media (min-width: 1280px), (max-width: 639px) {
+  :root .hero.hero--diptych h1, .hb-dip__title { font-size: max(calc(var(--t-h2) + 4px), min(var(--hb-h1-diptych), var(--hb-dip-cap))); }
+}
+.hb-dip__go { position: static; display: inline-flex; align-items: center; margin: 0; height: var(--btn-h-sm); padding: 0 var(--s-4); border-radius: 999px; background: #fff; color: #16202a;
+  font-size: var(--t-small); font-weight: 500; transition: background-color var(--dur) var(--ease); }
+.hb-dip__go:hover { background: color-mix(in oklab, #fff 86%, #16202a); }
+.hb-dip__go:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.hero--diptych:has(.hb-dip__label:nth-child(1) .hb-dip__go:hover) > .hb-dip__pic:nth-of-type(1) > img,
+.hero--diptych:has(.hb-dip__label:nth-child(2) .hb-dip__go:hover) > .hb-dip__pic:nth-of-type(2) > img { scale: 1.025; }
+@media (prefers-reduced-motion: reduce) { .hero--diptych > .hb-dip__pic > img { transition: none; scale: none !important; } }
+@media (max-width: 767px) {
+  .hero--diptych > .hb-dip__pic { position: absolute; width: 100%; aspect-ratio: auto; left: 0; right: 0; }
+  .hero--diptych > .hb-dip__pic:nth-of-type(1) { bottom: auto; height: calc((100% - var(--nav)) * .55); }
+  .hero--diptych > .hb-dip__pic:nth-of-type(2) { top: calc(var(--nav) + (100% - var(--nav)) * .55); bottom: 0; }
+  .hero--diptych > .hb-dip__pic > img { object-position: var(--ly-pos-phone, var(--ly-pos, 50% 50%)); }
+  .hero--diptych > .wrap { --hb-dip-cap: 10.4cqi; }
+  .hb-dip__labels { grid-template-columns: 1fr; grid-template-rows: 55fr 45fr; padding-top: 0; }
+  .hb-dip__label, .hb-dip__label + .hb-dip__label { grid-column: 1; align-self: start; padding-top: var(--s-6); gap: var(--s-4); }
+}
+
+/* ------------------------------------------------------------ split-form
+   The right column is the form itself: a white panel one step off the grey ground (radius 16, no border, no shadow,
+   no picture behind it) on columns 8-12, 40px of padding, its own short title, three fields of 48px with labels above
+   (one select, drawn with its own chevron), a full-width button and one line under it that answers the select
+   (heroes-b.js data-hb-note). The left column (1-6) holds the h1 (72px on two lines, capped at 11.5cqi of the
+   column), one line, and three proof
+   points with one-colour icons standing on the panel's foot: the panel's top is level with the h1's, its foot with
+   the last proof point, so neither column leaves a blank. At 1024 to 1279 the panel takes columns 7-12; from 1023
+   down the words come first, then the panel across the container, then the proof points in a row, the hero as tall
+   as that (the next heading rises into a tall screen). A phone fills the screen: the words, the panel (postcode and
+   phone still side by side), and the proof points as a list on the hero's foot. */
+main > .hero--split-form { height: var(--vh100, 100svh); min-height: 680px; padding: var(--nav) 0 0; background: var(--surface); }
+.hero--split-form > .wrap { height: 100%; }
+.hb-form { height: 100%; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: minmax(var(--s-6), 1fr) auto auto minmax(var(--s-6), 1.25fr);
+  grid-template-areas: ". . . . . . . . . . . ." "c c c c c c . p p p p p" "f f f f f f . p p p p p" ". . . . . . . . . . . ."; column-gap: var(--gutter); }
+.hb-form__copy { grid-area: c; container-type: inline-size; align-self: start; --bg: var(--surface); }   /* the quiet lead colour is read from --bg: here the grey ground */
+:root .hero.hero--split-form h1 { font-size: min(var(--hb-h1-form), 11.5cqi); line-height: 1.04; width: auto; max-width: 10.5em; text-wrap: balance; }
+.hero--split-form .hero__lead { margin-top: var(--s-5); max-width: 30em; }
+.hb-form__proof { grid-area: f; align-self: end; display: grid; gap: var(--s-4); margin: var(--s-7) 0 0; padding: 0; list-style: none; font-weight: 500; }
+.hb-form__proof li { display: flex; align-items: center; gap: var(--s-3); }
+.hb-form__proof svg { flex: none; width: 22px; height: 22px; color: var(--accent); }
+.hb-form__panel { grid-area: p; align-self: start; padding: 40px; border-radius: var(--r-lg); background: var(--bg); --btn-h: 48px; }
+.hb-form__title { margin: 0 0 var(--s-5); font: var(--display-weight) 28px/1.2 var(--font-display); letter-spacing: -0.01em; color: var(--ink); }
+.hb-form__panel .form { row-gap: var(--s-4); }
+.hb-form__panel .btn-row { margin-top: var(--s-2); }
+.hb-form__panel .btn-row .btn { width: 100%; }
+.hb-form__panel .field:has(> select) { position: relative; }
+.hb-form__panel .field:has(> select)::after { content: ""; position: absolute; right: 16px; bottom: calc((var(--btn-h) - 16px) / 2); width: 16px; height: 16px; pointer-events: none;
+  background: var(--ink); -webkit-mask: var(--hb-chevron) center / contain no-repeat; mask: var(--hb-chevron) center / contain no-repeat;
+  --hb-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.hb-form__panel select { appearance: none; -webkit-appearance: none; padding-right: 44px; cursor: pointer; }
+.hb-form__note { margin: 0; font-size: var(--t-small); color: var(--muted); }
+.hb-form__panel .form__status:empty { display: none; }
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .hb-form { grid-template-areas: ". . . . . . . . . . . ." "c c c c c c p p p p p p" "f f f f f f p p p p p p" ". . . . . . . . . . . ."; }
+  .hb-form__panel { padding: 32px; }
+}
+@media (max-width: 1023px) {
+  main > .hero--split-form { height: auto; min-height: calc(var(--vh100, 100svh) * .72 + 2px); }   /* as tall as its words and form: the next heading rises into a tall screen */
+  .hb-form { height: auto; grid-template-rows: auto; grid-template-areas: "c c c c c c c c c c c c" "p p p p p p p p p p p p" "f f f f f f f f f f f f";
+    padding-block: var(--s-7); row-gap: var(--s-6); }
+  :root .hero.hero--split-form h1 { font-size: min(var(--hb-h1-form), 8cqi); }
+  .hb-form__proof { margin: 0; display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-6); }
+}
+@media (max-width: 639px) {
+  main > .hero--split-form { min-height: var(--vh100, 100svh); max-height: none; }   /* a 320 phone: the form runs on past the screen, never into the next section */
+  .hero--split-form > .wrap > .hb-form { min-height: calc(var(--vh100, 100svh) - var(--nav)); }   /* over layout.css's .hero > .wrap > .hero-text { min-height: 0 } */
+  .hb-form { display: flex; flex-direction: column; gap: var(--s-5); padding-block: var(--s-5); }
+  .hb-form > * { align-self: stretch; }
+  .hb-form__panel { order: 1; margin-block: auto; }   /* the free height splits above and below the panel */
+  :root .hero.hero--split-form h1 { font-size: min(var(--hb-h1-form), 11.5cqi); }
+  .hero--split-form .hero__lead { margin-top: var(--s-3); }
+  .hb-form__panel { padding: 20px; }
+  .hb-form__title { font-size: 22px; margin-bottom: var(--s-4); }
+  .hb-form__panel .form { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-3); }
+  .hb-form__proof { order: 2; display: grid; gap: var(--s-2); font-size: var(--t-small); }
+  .hb-form__proof svg { width: 18px; height: 18px; }
+}
+
+/* ------------------------------------------------------------ centred-tile-arc
+   A centred h1 (56px, two lines), one line and two pills at the top; under them nine photographs of one family (3:4,
+   200px wide at 1440, no words on them) as a curved wall seen from inside, the screen edges cutting its ends. Nothing
+   is rotated (the gate's tilt rule keeps a quiet page straight): each tile is placed flat where its two edges would
+   project from a circle whose axis stands near the visitor (edge angle = i x step +/- half a tile, x = R sin(a) x s,
+   height = H x s, s = P / (P - R (1 - cos a))), so the tiles widen and grow towards the ends; where clip-path shape()
+   is supported each tile is cut to the trapezoid of its two edge heights with rounded corners (else a rounded box).
+   Equal steps on one circle, never random tilts. The row is aria-hidden (the words say the offer), lives in the one
+   .hero-text and runs the full width out of the .wrap (negative margins), the hero clipping it. heroes-b.js opens it
+   once: --hb-spread goes 0 to 1, the tiles leaving the centre one 60ms apart, 1000ms ease-out; with no script, under
+   reduced motion or in a screenshot browser it stands open. */
+@property --hb-spread { syntax: '<number>'; inherits: true; initial-value: 1; }
+main > .hero--centred-tile-arc { height: var(--vh100, 100svh); min-height: 640px; padding: var(--nav) 0 0; overflow: clip; }
+.hero--centred-tile-arc > .wrap { height: 100%; }
+.hb-arc-hero { height: 100%; display: flex; flex-direction: column; }
+.hb-arc-words { flex: none; display: flex; flex-direction: column; padding-top: clamp(var(--s-6), 7.5vh, var(--s-8)); }
+:root .hero.hero--centred-tile-arc h1 { font-size: max(calc(var(--t-h2) + 4px), var(--hb-h1-arc)); line-height: 1.06; width: auto; max-width: 15em; margin-inline: auto; text-wrap: balance; }
+.hero--centred-tile-arc .hero__lead { margin-top: var(--s-5); max-width: 36em; }
+.hero--centred-tile-arc .btn-row { margin-top: var(--s-6); gap: var(--s-3); }
+.hb-arc { --W: 200; --gap: 14; --R: 1700; --P: 1000; --hb-spread: 1;
+  flex: 1 1 auto; position: relative; min-height: calc(var(--W) * 1.65px); margin: 0 calc(50% - 50vw); padding: 0; list-style: none; }
+.hb-arc > li {
+  --H: calc(var(--W) * 4 / 3);
+  --st: calc((var(--W) + var(--gap)) / var(--R) * 1rad);
+  --a: calc(var(--W) / 2 / var(--R) * 1rad);
+  --fl: calc(var(--i) * var(--st) * var(--hb-spread) - var(--a));
+  --fr: calc(var(--i) * var(--st) * var(--hb-spread) + var(--a));
+  --sl: calc(var(--P) / (var(--P) - var(--R) * (1 - cos(var(--fl)))));
+  --sr: calc(var(--P) / (var(--P) - var(--R) * (1 - cos(var(--fr)))));
+  --m: max(var(--sl), var(--sr));
+  position: absolute; z-index: calc(10 - var(--k)); top: 50%;
+  left: calc(50% + var(--R) * sin(var(--fl)) * var(--sl) * 1px);
+  width: calc((var(--R) * sin(var(--fr)) * var(--sr) - var(--R) * sin(var(--fl)) * var(--sl)) * 1px);
+  height: calc(var(--H) * var(--m) * 1px); margin-top: calc(var(--H) * var(--m) * -.5px);
+  border-radius: var(--r-lg); overflow: hidden;
+  transition: --hb-spread 1000ms cubic-bezier(.2, .7, .2, 1) calc(var(--k) * 60ms), opacity 500ms cubic-bezier(.2, .7, .2, 1) calc(var(--k) * 60ms); }
+.hb-arc > li > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--ly-pos, 50% 50%); }
+@supports (clip-path: shape(from 0 0, line to 10px 0, line to 0 10px, close)) {
+  .hb-arc > li { --c: 16px; --yl: calc((1 - var(--sl) / var(--m)) * 50%); --yr: calc((1 - var(--sr) / var(--m)) * 50%); border-radius: 0;
+    clip-path: shape(from 0 calc(var(--yl) + var(--c)), line to 0 calc(100% - var(--yl) - var(--c)), curve to var(--c) calc(100% - var(--yl)) with 0 calc(100% - var(--yl)),
+      line to calc(100% - var(--c)) calc(100% - var(--yr)), curve to 100% calc(100% - var(--yr) - var(--c)) with 100% calc(100% - var(--yr)),
+      line to 100% calc(var(--yr) + var(--c)), curve to calc(100% - var(--c)) var(--yr) with 100% var(--yr),
+      line to var(--c) var(--yl), curve to 0 calc(var(--yl) + var(--c)) with 0 var(--yl), close); }
+}
+.hb-arc[data-hb-arc="closed"] { --hb-spread: 0; }
+.hb-arc[data-hb-arc="closed"] > li { transition: none; }
+.hb-arc[data-hb-arc="closed"] > li:not([style*="--k:0"]) { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .hb-arc > li { transition: none; } }
+@media (max-width: 1279px) { .hb-arc { --W: 172; --gap: 12; --R: 1400; --P: 900; } }
+@media (max-width: 1023px) {
+  main > .hero--centred-tile-arc { height: auto; min-height: calc(var(--vh100, 100svh) * .72 + 2px); }   /* a tall tablet: the wall under the words, the next heading rises into the fold */
+  .hb-arc-words { padding-top: var(--s-9); }
+  .hb-arc { --W: 264; --gap: 14; --R: 1500; --P: 900; min-height: calc(var(--W) * 1.5px + var(--s-7)); }
+}
+@media (max-width: 639px) {
+  main > .hero--centred-tile-arc { height: var(--vh100, 100svh); min-height: 600px; }
+  .hb-arc-words { padding-top: var(--s-6); }
+  .hero--centred-tile-arc .btn-row { flex-direction: column; align-items: stretch; width: 100%; }
+  .hb-arc { --W: 190; --gap: 10; --R: 900; --P: 640; min-height: calc(var(--W) * 1.4px + var(--s-5)); }
+}
+
+/* ------------------------------------------------------------ centred-scatter
+   The words in the middle of the screen (h1 96px on two lines, at most 8em wide, one line, one pill) and fourteen
+   small photographs of the things on offer scattered over the whole field round a clear ellipse of about 800 x 420
+   at 1440. Three sizes (72, 100, 130px on the long side) at three depths; nothing is turned (a quiet page keeps things
+   straight). Each tile's place is written on it (--x, --y in % of the hero; --w, --h in px at 1440, scaled by --u);
+   a phone keeps eight (--px, --py, --pw, --ph) in the top and bottom thirds, a portrait tablet the same eight at 1.5
+   times the size; 1024 to 1279 drops the two beside the lead ([data-wide]). The field is aria-hidden, lives in the one .hero-text and covers the hero (position: absolute).
+   heroes-b.js brings the tiles in (opacity and scale .92 to 1, 900ms ease-out, 0-170ms apart as written in --d)
+   and lets them drift with the pointer by depth (8px x --z at most, eased); a page with the starter's m-enter class
+   holds them hidden until then. Reduced motion, no script and the screenshot browser show them in place. */
+main > .hero--centred-scatter { position: relative; height: var(--vh100, 100svh); min-height: 640px; padding: var(--nav) 0 0; overflow: clip; }
+.hero--centred-scatter > .wrap { height: 100%; }
+.hb-scatter-hero { height: 100%; display: flex; flex-direction: column; justify-content: center; }
+.hb-scatter-words { position: relative; z-index: 1; display: flex; flex-direction: column; padding-bottom: var(--s-6); }
+:root .hero.hero--centred-scatter h1 { font-size: var(--hb-h1-scatter); line-height: 1; width: auto; max-width: 8em; margin-inline: auto; letter-spacing: -0.03em; text-wrap: balance; }
+.hero--centred-scatter .hero__lead { margin-top: var(--s-5); max-width: 30em; }
+.hero--centred-scatter .btn-row { margin-top: var(--s-6); }
+.hb-scatter { --u: 1; position: absolute; inset: 0; z-index: 0; margin: 0; padding: 0; list-style: none; pointer-events: none; }
+.hb-scatter > li { position: absolute; left: var(--x); top: var(--y); width: calc(var(--w) * var(--u) * 1px); height: calc(var(--h) * var(--u) * 1px);
+  border-radius: var(--r-md); overflow: hidden; background: var(--surface);
+  translate: calc(var(--mx, 0) * var(--z) * 8px) calc(var(--my, 0) * var(--z) * 6px); }
+.hb-scatter > li > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--ly-pos, 50% 50%); }
+@media (prefers-reduced-motion: no-preference) {
+  html.m-enter:not(.m-enter-done, [data-motion="off"]) .hb-scatter:not([data-hb-scatter]) > li { opacity: 0; }
+  .hb-scatter[data-hb-scatter="in"] > li { animation: hb-pop 900ms cubic-bezier(.2, .7, .2, 1) var(--d, 0ms) both; }
+}
+@keyframes hb-pop { from { opacity: 0; scale: .92; } to { opacity: 1; scale: 1; } }
+@media (max-width: 1279px) { .hb-scatter { --u: .8; } .hb-scatter > li[data-wide] { display: none; } }   /* the two beside the lead would touch it */
+@media (max-width: 1023px) {
+  .hb-scatter { --pu: 1.5; }
+  .hb-scatter > li { left: var(--px); top: var(--py); width: calc(var(--pw) * var(--pu) * 1px); height: calc(var(--ph) * var(--pu) * 1px); }
+  .hb-scatter > li:not([data-phone]) { display: none; }
+}
+@media (max-width: 639px) {
+  .hb-scatter { --pu: 1; }
+  .hb-scatter > li { border-radius: var(--r-sm); }
+  .hb-scatter-words { padding-bottom: 0; }
+}
+
+/* ------------------------------------------------------------ giant-word-behind
+   The product's short name is the h1, as wide as the container (min(560px, 100cqi / the word's width in em: 2.64
+   for four letters of the wide face); heroes-b.js data-hb-fit sets it exactly for any word), letters about 350px
+   tall, a little under the middle. The product stands in front of it, its base on the hero's foot, the letters
+   showing through its gaps and on both sides. The picture's box is the container's full width over the stage and
+   the foot (the gate's T6 asks a wide picture to reach both container lines); the render sits in it with
+   object-fit: contain, at its foot and 68% across, its base clear of the lead (one line, under the base), its drawn width
+   about 62% of the container (product-shown asks 60). A small lead in the lower left corner, the price and one
+   button in the lower right (the price on column 9, the button on the right line). The word is ink on the page's
+   ground, the object a transparent render with its floor shadow (never boxed). From 1023 down the picture's box
+   covers the stage only; a phone keeps the word across the width (about 130px) with the object over its lower half
+   at the full width, the lead and the buy row under it. */
+main > .hero--giant-word-behind { height: var(--vh100, 100svh); min-height: 640px; padding: var(--nav) 0 0; overflow: clip; }
+.hero--giant-word-behind > .wrap { height: 100%; }
+.hb-giant { container-type: inline-size; height: 100%; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr) auto; column-gap: var(--gutter);
+  grid-template-areas: "s s s s s s s s s s s s" "l l l l l l . . b b b b"; padding-bottom: var(--s-5); }
+:root .hero.hero--giant-word-behind h1.hb-giant__word { grid-area: s; z-index: 0; align-self: center; justify-self: center; margin: 0 0 4% 0;
+  font-size: min(var(--hb-h1-giant), calc(100cqi / var(--hb-giant-em, 2.64))); line-height: .8; font-weight: 500; font-stretch: 125%; letter-spacing: -0.04em; width: auto; max-width: none;
+  white-space: nowrap; color: var(--ink); }
+.hb-giant__obj { grid-column: 1 / -1; grid-row: 1 / 3; z-index: 1; position: relative; min-height: 0; pointer-events: none; }
+.hb-giant__obj > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 68% 100%; }
+.hero--giant-word-behind .hb-giant__lead { grid-area: l; z-index: 2; align-self: end; margin: 0; max-width: 24em; font-size: var(--t-body); color: var(--ink); }
+.hb-giant__buy { grid-area: b; z-index: 2; align-self: end; display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); }   /* the price on column 9, the button on the right line */
+.hb-giant__price { margin: 0; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 1023px) {
+  main > .hero--giant-word-behind { height: calc(var(--vh100, 100svh) * .8); }   /* a tall tablet: no empty top, the next heading rises */
+  .hb-giant { grid-template-areas: "s s s s s s s s s s s s" "l l l l l l . b b b b b"; }
+  .hb-giant__obj { grid-row: 1; }
+  .hb-giant__obj > img { object-position: 50% 100%; }
+}
+@media (max-width: 639px) { main > .hero--giant-word-behind { height: var(--vh100, 100svh); } }
+@media (max-width: 639px) {
+  .hb-giant { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto auto; grid-template-areas: "s" "l" "b"; row-gap: var(--s-4); padding-bottom: var(--s-5); }
+  :root .hero.hero--giant-word-behind h1.hb-giant__word { margin-bottom: 12%; }
+  .hb-giant__obj { grid-row: 1; }
+  .hb-giant__buy { justify-content: space-between; }
+}
+
+/* ------------------------------------------------------------ door-row
+   A head row and a row of doors on the hero's foot. The head: the h1 on columns 1-7 (68px, two lines), and beside it
+   on columns 8-12, standing on the h1's last line, one line and two buttons. The foot: four doors across the
+   container, one per part of the offer, each a link: a small photograph (4:3, the kit radius), a 17px title with an
+   arrow that moves 4px on hover, and one 15px line in grey. No borders, no boxes, no shadow; the row is a [data-list]
+   (its words are not running text). Under 1280 the head stacks (the h1 across, the line and buttons under it on one
+   row); a portrait tablet keeps two doors a row; a phone makes them a list of 72px rows (the picture 72 x 56 at the
+   left), the head stacked over it. */
+main > .hero--door-row { height: var(--vh100, 100svh); min-height: 700px; padding: var(--nav) 0 0; }
+.hero--door-row > .wrap { height: 100%; }
+.hb-doors { height: 100%; display: flex; flex-direction: column; justify-content: space-between; padding-block: clamp(var(--s-7), 19vh, 192px) var(--s-6); gap: var(--s-8); }
+.hb-doors__head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; }
+:root .hero.hero--door-row h1 { grid-column: 1 / span 7; font-size: var(--hb-h1-doors); line-height: 1.04; width: auto; max-width: 11.5em; text-wrap: balance; }
+.hb-doors__side { grid-column: 8 / span 5; display: grid; gap: var(--s-5); padding-bottom: .35em; }
+.hero--door-row .hero__lead { margin: 0; max-width: 28em; }
+.hero--door-row .btn-row { margin: 0; }
+.hb-doors__row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); margin: 0; padding: 0; list-style: none; }
+.hb-door { display: grid; gap: var(--s-3); color: var(--ink); text-decoration: none; }
+.hb-door > img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: var(--ly-pos, 50% 50%); border-radius: var(--r-md); }
+.hb-door__text { display: grid; gap: 2px; }
+.hb-door__title { display: inline-flex; align-items: center; gap: var(--s-2); font-size: 17px; font-weight: 600; line-height: 1.35; }
+.hb-door__title svg { width: 16px; height: 16px; flex: none; transition: translate var(--dur) var(--ease); }
+.hb-door:hover .hb-door__title svg, .hb-door:focus-visible .hb-door__title svg { translate: 4px 0; }
+.hb-door:hover .hb-door__title { text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+.hb-door__line { font-size: 15px; line-height: 1.45; color: var(--muted); }
+@media (max-width: 1279px) {   /* the head stacks: the h1 across the container, the line and buttons under it */
+  .hb-doors { gap: var(--s-6); padding-top: var(--s-7); }
+  .hb-doors__head { row-gap: var(--s-5); }
+  :root .hero.hero--door-row h1, .hb-doors__side { grid-column: 1 / -1; }
+  :root .hero.hero--door-row h1 { max-width: 14em; }
+  .hb-doors__side { padding-bottom: 0; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; }
+  .hb-doors__side > .hero__lead { grid-column: 1 / span 6; }
+  .hb-doors__side > .btn-row { grid-column: 8 / span 5; }   /* the buttons on column 8, the page's split line */
+}
+@media (max-width: 1023px) {
+  main > .hero--door-row { height: auto; min-height: var(--vh100, 100svh); max-height: none; }   /* a 320 phone: the doors run on, never into the next section */
+  .hb-doors { min-height: calc(var(--vh100, 100svh) - var(--nav)); }
+  .hb-doors__side { grid-template-columns: 1fr; }
+  .hb-doors__side > :is(.hero__lead, .btn-row) { grid-column: 1; }
+  .hb-doors__row { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-6); }
+}
+@media (max-width: 639px) {
+  .hb-doors { padding-block: var(--s-6) var(--s-5); gap: var(--s-6); }
+  .hero--door-row .btn-row { flex-direction: column; align-items: stretch; }
+  .hb-doors__row { grid-template-columns: 1fr; gap: 0; }
+  .hb-door { grid-template-columns: 72px minmax(0, 1fr); align-items: center; column-gap: var(--s-4); min-height: 72px; padding-block: var(--s-2); }
+  .hb-door > img { width: 72px; height: 56px; aspect-ratio: auto; border-radius: var(--r-sm); }
+  .hb-door__title { font-size: 16px; }
+  .hb-door__line { font-size: 14px; }
+}
