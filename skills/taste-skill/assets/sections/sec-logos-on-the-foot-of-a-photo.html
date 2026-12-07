@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-logos-on-the-foot-of-a-photo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-logos-on-the-foot-of-a-photo: no band of its own: the section's ground is one photograph of the work, running edge
+   to edge of the screen, dark enough to carry white words. The heading stands at the wrap's upper left, and along the
+   foot, on a dark fade, five customer names in white lettering at 86% sit in one row from one wrap edge to the other.
+   The proof is on the picture, so the page loses a grey logo strip. The picture moves a little more slowly than the
+   page (data-scroll="parallax"); the heading rises by line and the names arrive in turn. On a phone the section is
+   about 4:5 and the names wrap to two rows. A dark, calm photograph; real logos in white where the lettered names are. */
+[data-pattern="sec-logos-on-the-foot-of-a-photo"] {
+  position: relative; isolation: isolate; overflow: clip;
+  & .pic { position: absolute; inset: 0; z-index: -2; }
+  & .pic img { position: absolute; inset: -48px 0; width: 100%; height: calc(100% + 96px); object-fit: cover; }
+  &::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgb(14 11 9 / .66), rgb(14 11 9 / .3) 38%, rgb(14 11 9 / .42) 60%, rgb(14 11 9 / .86)); }
+  & .wrap { min-height: clamp(380px, 32vw, 460px); display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-8); color: #fff; }
+  & h2 { color: inherit; max-width: 14ch; }
+  & .names { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s-4) var(--s-6); list-style: none; margin: 0; padding: 0; }
+  & .names li { font-size: 26px; line-height: 1; white-space: nowrap; color: rgb(255 255 255 / .86); }
+  & .w1 { font-family: "Fraunces", serif; font-weight: 600; letter-spacing: -.02em; }
+  & .w2 { font-family: "Archivo", sans-serif; font-weight: 800; font-stretch: 70%; text-transform: uppercase; letter-spacing: .02em; }
+  & .w3 { font-family: "Instrument Serif", serif; font-style: italic; font-size: 1.18em; }
+  & .w4 { font-family: "Inter Tight", sans-serif; font-weight: 600; letter-spacing: -.04em; }
+  & .w5 { font-family: "Figtree", sans-serif; font-weight: 400; letter-spacing: .16em; text-transform: uppercase; font-size: .74em; }
+}
+@media (max-width: 1023px) { [data-pattern="sec-logos-on-the-foot-of-a-photo"] { & .names li { font-size: 21px; } } }
+@media (max-width: 639px) {
+  [data-pattern="sec-logos-on-the-foot-of-a-photo"] { & .wrap { min-height: 420px; } & .names { justify-content: flex-start; gap: var(--s-4) var(--s-5); } & .names li { font-size: 20px; } }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-logos-on-the-foot-of-a-photo" class="brand-product ground-inverse">
+  <div class="pic" data-scroll="parallax"><img src="../photos/img/m58793387-1200.webp" alt="A hammer, pliers, a hatchet, a chisel and work gloves laid out on dark boards"></div>
+  <div class="wrap">
+    <h2 data-reveal="lines">Forged for forty working kitchens</h2>
+    <ul class="names" data-reveal="stagger" aria-label="Restaurants that cook with Ironside">
+      <li class="w1">Brygge</li><li class="w2">Nordvik</li><li class="w3">Alder &amp; Salt</li><li class="w4">Kyst</li><li class="w5">Meridian</li>
+    </ul>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

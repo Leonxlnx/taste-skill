@@ -479,5 +479,29 @@
       "hover:dim"
     ],
     "summary": "The heading on the wrap's line, then a row of two panels the same height: on five columns a dark tile that labels the names (how many customers as one figure, one line on who they are, a link at its foot), on seven a quiet panel of six customer names in their own lettering, three across. The tile is the caption, so nothing floats over the logos."
+  },
+  {
+    "id": "sec-logos-on-the-foot-of-a-photo",
+    "file": "assets/sections/sec-logos-on-the-foot-of-a-photo.html",
+    "kinds": [
+      "product",
+      "studio",
+      "place"
+    ],
+    "form": "logos",
+    "needs": {
+      "photos": 1,
+      "logos": "4-6 customers' marks in white (lettered names in the demo)",
+      "heading": "up to 6 words",
+      "demoPhotos": [
+        "assets/photos/img/m58793387-1200.webp"
+      ]
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:stagger",
+      "scroll:parallax"
+    ],
+    "summary": "No band of its own: the section's ground is one dark, calm photograph of the work running edge to edge, the heading at the wrap's upper left and, along the foot over a dark fade, five customer names in white lettering in one row from wrap edge to wrap edge. The proof sits on the picture, so the page loses a grey logo strip."
   }
 ]
