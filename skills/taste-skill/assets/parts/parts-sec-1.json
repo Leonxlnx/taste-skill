@@ -23,6 +23,7 @@
   },
   {
    "id": "footer-capsule",
+   "held": "r13 art-director review (look-r13.md): a hairline capsule around the footer is decoration with no meaning. One plain, well-spaced row is better.",
    "part": "footer",
    "file": "assets/parts/footer-capsule.html",
    "kinds": [
@@ -110,6 +111,7 @@
   },
   {
    "id": "footer-numbered-index",
+   "held": "r13 art-director review (look-r13.md): a second full-screen menu of six huge links with numbers that mean nothing; its size competes with the close. One plain, well-spaced row is better.",
    "part": "footer",
    "file": "assets/parts/footer-numbered-index.html",
    "kinds": [
@@ -230,6 +232,7 @@
   },
   {
    "id": "footer-right-block",
+   "held": "r13 art-director review (look-r13.md): a grey band with three tiny columns opened by dash rules and a wide empty area. One plain, well-spaced row is better.",
    "part": "footer",
    "file": "assets/parts/footer-right-block.html",
    "kinds": [
@@ -271,6 +274,7 @@
   },
   {
    "id": "footer-stepped-edge",
+   "held": "r13 art-director review (look-r13.md): a top edge climbing in five steps is decoration with no meaning, out of key with a calm page. One plain, well-spaced row is better.",
    "part": "footer",
    "file": "assets/parts/footer-stepped-edge.html",
    "kinds": [
@@ -294,6 +298,7 @@
   },
   {
    "id": "footer-vertical-name",
+   "held": "r13 art-director review (look-r13.md): the name turned upright at the left, one link column and a wide empty half; it reads unfinished at 1440. One plain, well-spaced row is better.",
    "part": "footer",
    "file": "assets/parts/footer-vertical-name.html",
    "kinds": [

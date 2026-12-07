@@ -13,7 +13,8 @@
     "weight": "optional. Its share against the others, 1 when absent: two forms of one bar shape take 0.5 each, so a shape is not dealt twice as often.",
     "template": "optional. The <template data-part> in its file that holds it.",
     "recipe": "optional. Where its recipe stands in the references.",
-    "composition": "optional. form: dealt only as the page's booking or order form composition (start.mjs, compositions), never drawn as the close."
+    "composition": "optional. form: dealt only as the page's booking or order form composition (start.mjs, compositions), never drawn as the close.",
+    "held": "optional. A reason the part is kept in its file but never dealt (lib/parts.mjs leaves it out of the deck), as a held hero."
   },
   "parts": [
     { "id": "nav-mega", "part": "nav", "file": "assets/starter.html", "kinds": ["software", "gaming", "tech", "product", "service"], "weight": 0.5,

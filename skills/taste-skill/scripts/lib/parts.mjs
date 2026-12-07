@@ -26,6 +26,8 @@ export function partsDeck(skill = SKILL_DIR) {
     if (!e || typeof e.id !== 'string' || seen.has(e.id)) return;
     const kinds = (Array.isArray(e.kinds) ? e.kinds : []).map(kindOf).filter(k => KINDS.has(k));
     if (!PARTS.includes(e.part) || typeof e.file !== 'string' || !kinds.length) { skipped.push(e.id + ' (' + from + ')'); return; }
+    // held: kept in its file with the reason (the field "held"), never dealt, as a held hero (layout/deal.mjs)
+    if (e.held) { seen.add(e.id); return; }
     seen.add(e.id);
     out.push({ ...e, kinds: [...new Set(kinds)], needs: e.needs && typeof e.needs === 'object' ? e.needs : {}, weight: Number.isFinite(e.weight) && e.weight > 0 ? e.weight : 1,
       match: typeof e.match === 'string' && e.match.trim() ? e.match : '[data-part="' + e.id + '"]', starter: e.file === 'assets/starter.html' });
