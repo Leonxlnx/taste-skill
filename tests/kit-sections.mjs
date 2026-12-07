@@ -34,6 +34,9 @@ const ONLY = process.argv.includes('--only') ? process.argv[process.argv.indexOf
 const LOGO_ROWS = new Set(['sec-centred-line-over-logo-marquee']);
 // (a builder's section letters each stand-in logo by a numbered class, as the marquee does: .n3, .w2, .m5. Such a rule
 // styles one firm's name as its wordmark, wherever the logos stand: a logo wall, a client's mark on a quote card)
+// code is set in the code face: a rule on a pre, code, kbd or samp element, or on the box of a drawn terminal or code
+// window (.term, .terminal, .code, .cmd). The ban is the monospace label.
+const CODE_FACE = /(?:^|[\s>+~])(?:[\w-]*\.(?:term|terminal|code|cmd)|pre|code|kbd|samp)(?:[.:\[][^\s,{}]*)?$/;
 const WORDMARK = /^(?:&\s*)?(?:[\w.\-\[\]="]+\s+)*\.[nwm]\d\b[^,{}]*$/;
 export function auditSection(id, html) {
   const css = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map((x) => x[1]).join('\n').replace(/\/\*[\s\S]*?\*\//g, '');
@@ -53,7 +56,7 @@ export function auditSection(id, html) {
     const [, sel, decl] = r;
     if (/:root\s*:is\(\s*\[data-temper/.test(sel) || LOGO_ROWS.has(id) || WORDMARK.test(sel.trim())) continue;
     if (/text-transform\s*:\s*uppercase/i.test(decl)) hits.push(`capitals on "${sel.trim()}"`);
-    if (/font(?:-family)?\s*:[^;]*(?:--font-mono|monospace)/i.test(decl)) hits.push(`a monospace face on "${sel.trim()}"`);
+    if (/font(?:-family)?\s*:[^;]*(?:--font-mono|monospace)/i.test(decl) && !sel.split(',').every((x) => CODE_FACE.test(x.trim()))) hits.push(`a monospace face on "${sel.trim()}"`);
     for (const g of decl.matchAll(/box-shadow\s*:\s*([^;]*)/gi)) {
       const blur = Math.max(0, ...[...g[1].matchAll(/-?[\d.]+(?:px)?\s+-?[\d.]+(?:px)?\s+([\d.]+)px/g)].map((x) => +x[1]));
       if (blur >= 24 && /accent|--brand|#(?!0{3,6}\b)[0-9a-f]{3,6}\b|rgba?\(\s*(?!0\s*[, ]\s*0\s*[, ]\s*0|20 21 25)/i.test(g[1])) hits.push(`a coloured glow on "${sel.trim()}": ${g[1].trim().slice(0, 60)}`);

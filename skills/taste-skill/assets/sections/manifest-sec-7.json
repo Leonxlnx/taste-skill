@@ -409,7 +409,7 @@
   ],
   "form": "about",
   "needs": {
-   "name": "a business name that is a real word, with its language and a true one-line meaning (10-16 words)",
+   "name": "a business name that is a real word, with its language and its true meaning in one sentence (10 to 16 words)",
    "photos": "1 tall photograph of the place (5:6) and 1 wide detail for a capsule crop (16:5)",
    "heading": "3-5 words",
    "statement": "one sentence of 12-18 words with the place name in italic",

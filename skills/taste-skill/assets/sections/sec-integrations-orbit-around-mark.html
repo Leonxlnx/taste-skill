@@ -21,7 +21,7 @@
   & .copy { grid-column: 1 / span 5; display: grid; gap: var(--s-5); justify-items: start; }
   & h2 { max-width: 11ch; }
   & .copy p { color: var(--muted); font-size: var(--t-lead); max-width: 34ch; }
-  & .stage { grid-column: 7 / -1; position: relative; aspect-ratio: 1; --r1: 29%; --r2: 43%; --disc: 72px; }
+  & .orbit-box { grid-column: 7 / -1; position: relative; aspect-ratio: 1; --r1: 29%; --r2: 43%; --disc: 72px; }
   & .orbit { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
   & .orbit::before, & .orbit::after { content: ""; position: absolute; left: 50%; top: 50%; translate: -50% -50%; border-radius: 50%; border: 1px solid var(--line-strong); }
   & .orbit::before { width: calc(var(--r1) * 2); height: calc(var(--r1) * 2); }
@@ -40,18 +40,18 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   html.m-live [data-pattern="sec-integrations-orbit-around-mark"] { & .orbit li { animation: sec-int-orbit 160s linear infinite; } & .up { animation: sec-int-orbit-back 160s linear infinite; } }
-  html.m-live [data-pattern="sec-integrations-orbit-around-mark"] .stage:is(:hover, :focus-within, [data-paused]) :is(.orbit li, .up) { animation-play-state: paused; }
+  html.m-live [data-pattern="sec-integrations-orbit-around-mark"] .orbit-box:is(:hover, :focus-within, [data-paused]) :is(.orbit li, .up) { animation-play-state: paused; }
 }
 @keyframes sec-int-orbit { to { rotate: calc(var(--a) + 360deg); } }
 @keyframes sec-int-orbit-back { to { rotate: calc(var(--a) * -1 - 360deg); } }
 @media (max-width: 1023px) {
   [data-pattern="sec-integrations-orbit-around-mark"] .cols { grid-template-columns: minmax(0, 1fr); row-gap: var(--head-gap); }
-  [data-pattern="sec-integrations-orbit-around-mark"] :is(.copy, .stage) { grid-column: 1; }
-  [data-pattern="sec-integrations-orbit-around-mark"] .stage { width: min(100%, 560px); margin-inline: auto; }
+  [data-pattern="sec-integrations-orbit-around-mark"] :is(.copy, .orbit-box) { grid-column: 1; }
+  [data-pattern="sec-integrations-orbit-around-mark"] .orbit-box { width: min(100%, 560px); margin-inline: auto; }
   [data-pattern="sec-integrations-orbit-around-mark"] h2 { max-width: 14ch; }
 }
 @media (max-width: 639px) {
-  [data-pattern="sec-integrations-orbit-around-mark"] .stage { --disc: 52px; margin-bottom: var(--s-2); }
+  [data-pattern="sec-integrations-orbit-around-mark"] .orbit-box { --disc: 52px; margin-bottom: var(--s-2); }
   [data-pattern="sec-integrations-orbit-around-mark"] .sat span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   [data-pattern="sec-integrations-orbit-around-mark"] .more { display: block; text-align: center; max-width: 34ch; margin-inline: auto; }
   [data-pattern="sec-integrations-orbit-around-mark"] .hub { width: 32%; }
@@ -77,7 +77,7 @@
       <p data-reveal="up">Ledgerline reads your bank feeds, payroll and billing every night, so the close starts with the numbers in place.</p>
       <a class="link" href="#integrations" data-reveal="up">See all 64 connections</a>
     </div>
-    <div class="stage" data-product data-reveal="up" data-orbit>
+    <div class="orbit-box" data-product data-reveal="up" data-orbit>
       <ul class="orbit" aria-label="Eight of the tools Ledgerline connects to">
         <li style="--a: 0deg; --k: .29"><div class="arm"><div class="up"><div class="sat"><i><svg><use href="#sio-ring"/></svg></i><span>Norden Bank</span></div></div></div></li>
         <li style="--a: 144deg; --k: .29"><div class="arm"><div class="up"><div class="sat"><i><svg><use href="#sio-bars"/></svg></i><span>Tallyworks</span></div></div></div></li>

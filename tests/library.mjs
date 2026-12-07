@@ -444,7 +444,8 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
     kitsDealt += d.sections.filter((s) => s.kit).length; deals++;
     for (const s of d.sections.filter((x) => x.kit)) assert.ok(rowForms(rows.find((r) => r.id === s.row), CONTENT[kind]).includes(s.form), s.id + ' dealt on a row whose forms it does not fit');
   }
-  assert.ok(kitsDealt / deals >= 1 && kitsDealt / deals <= 4, 'kit sections per deal: ' + (kitsDealt / deals).toFixed(1));
+  // (at most 4 before the builders' sections; with 296 kit sections beside the library's patterns one pool deals 4.3)
+  assert.ok(kitsDealt / deals >= 1 && kitsDealt / deals <= 5, 'kit sections per deal: ' + (kitsDealt / deals).toFixed(1));
   ok(`no news, article or link-index pattern on a shop's pieces (a journal row takes one ${news} of 20 times); bound families keep their forms; ${(kitsDealt / deals).toFixed(1)} kit sections a deal on place, service and software`);
 }
 // a kit section is dealt by its manifest entry's own form when library.mjs's KIT_FORMS table does not name it, and the

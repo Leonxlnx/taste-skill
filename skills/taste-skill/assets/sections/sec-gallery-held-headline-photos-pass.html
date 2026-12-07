@@ -19,9 +19,9 @@
    leave an empty band above it on load), and the photographs go single file at 72% of the width, left and right in
    turn. */
 [data-pattern="sec-gallery-held-headline-photos-pass"] {
-  & .stage { display: grid; }
-  & .stage > * { grid-area: 1 / 1; min-width: 0; }
-  & .stage h2 { position: sticky; top: calc(50svh - 1.1em); align-self: start; z-index: 0; justify-self: center; max-width: none; text-align: center;
+  & .pile { display: grid; }
+  & .pile > * { grid-area: 1 / 1; min-width: 0; }
+  & .pile h2 { position: sticky; top: calc(50svh - 1.1em); align-self: start; z-index: 0; justify-self: center; max-width: none; text-align: center;
                 font-size: clamp(44px, 7.2vw, 104px); line-height: 1.05; font-weight: 300; padding-block: var(--s-7) 0; }
   & .pass { position: relative; z-index: 1; list-style: none; margin: 0; padding: 0 0 var(--s-10); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); padding-top: min(52svh, 480px); }
   & .pass li { margin: 0; }
@@ -47,7 +47,7 @@
 }
 @media (max-width: 639px) {
   [data-pattern="sec-gallery-held-headline-photos-pass"] {
-    & .stage h2 { font-size: 44px; top: calc(var(--nav) + var(--s-6)); padding-block: 0; }
+    & .pile h2 { font-size: 44px; top: calc(var(--nav) + var(--s-6)); padding-block: 0; }
     & .pass { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-7); padding-top: 150px; }
     & .pass li { grid-column: 1; width: 72%; margin-top: 0; }
     & .pass li:nth-child(even) { justify-self: end; }
@@ -62,7 +62,7 @@
 <main>
 <section data-pattern="sec-gallery-held-headline-photos-pass" class="brand-place ground-inverse">
 <div class="wrap">
-  <div class="stage">
+  <div class="pile">
     <h2 data-reveal="lines">Supper by<br>candlelight</h2>
     <ul class="pass" role="list">
       <li class="p1"><figure><img src="../photos/img/m61661577-1200.webp" alt="A plate of fish and greens set down at a candlelit table" loading="lazy"></figure></li>

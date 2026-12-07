@@ -1,8 +1,8 @@
 {
  "note": "The small building blocks the skill ships, one line each, for an own idea (idea-check.mjs, library.mjs blocks). Written by scripts/blocks-index.mjs from the files themselves; never edit by hand, run it again after a section, attribute, part or example is added.",
- "count": 455,
+ "count": 521,
  "types": {
-  "section": 230,
+  "section": 296,
   "recipe": 42,
   "scene": 40,
   "moment": 18,
@@ -5886,6 +5886,1822 @@
    ],
    "form": "comparison",
    "needs": []
+  },
+  {
+   "id": "sec-integrations-orbit-around-mark",
+   "type": "section",
+   "does": "The heading at the left.",
+   "keywords": [
+    "hover",
+    "integration",
+    "orbit",
+    "mark",
+    "heading",
+    "left",
+    "right",
+    "product",
+    "name",
+    "disc",
+    "partner"
+   ],
+   "where": "assets/sections/sec-integrations-orbit-around-mark.html",
+   "fits": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "form": "integrations",
+   "needs": []
+  },
+  {
+   "id": "sec-integrations-sparse-ghost-grid",
+   "type": "section",
+   "does": "The band is a grid of faint rounded squares.",
+   "keywords": [
+    "grid",
+    "integration",
+    "sparse",
+    "ghost",
+    "band",
+    "faint",
+    "rounded",
+    "square",
+    "fourteen",
+    "scattered",
+    "hold"
+   ],
+   "where": "assets/sections/sec-integrations-sparse-ghost-grid.html",
+   "fits": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "form": "integrations",
+   "needs": []
+  },
+  {
+   "id": "sec-integrations-name-cloud",
+   "type": "section",
+   "does": "Text at the left; at the right a loose cloud of format and standard names in the display face, a few on a filled chip.",
+   "keywords": [
+    "toggle",
+    "integration",
+    "name",
+    "cloud",
+    "text",
+    "left",
+    "right",
+    "loose",
+    "format",
+    "standard",
+    "display"
+   ],
+   "where": "assets/sections/sec-integrations-name-cloud.html",
+   "fits": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "form": "integrations",
+   "needs": []
+  },
+  {
+   "id": "sec-integrations-vertical-chip-columns",
+   "type": "section",
+   "does": "A short heading and a button at the left.",
+   "keywords": [
+    "hover",
+    "toggle",
+    "integration",
+    "vertical",
+    "chip",
+    "column",
+    "short",
+    "heading",
+    "button",
+    "left",
+    "right",
+    "name"
+   ],
+   "where": "assets/sections/sec-integrations-vertical-chip-columns.html",
+   "fits": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "form": "integrations",
+   "needs": []
+  },
+  {
+   "id": "sec-integrations-few-big-tiles",
+   "type": "section",
+   "does": "One row of four cells: a short heading, one line and a link in the first.",
+   "keywords": [
+    "grid",
+    "integration",
+    "tile",
+    "cell",
+    "short",
+    "heading",
+    "line",
+    "link",
+    "tall",
+    "partner",
+    "mark"
+   ],
+   "where": "assets/sections/sec-integrations-few-big-tiles.html",
+   "fits": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "form": "integrations",
+   "needs": []
+  },
+  {
+   "id": "sec-integrations-directory-cards-request-card",
+   "type": "section",
+   "does": "Directory cards (mark, name, maker, two lines, a notify chip on the ones not ready).",
+   "keywords": [
+    "toggle",
+    "grid",
+    "integration",
+    "directory",
+    "request",
+    "mark",
+    "name",
+    "maker",
+    "line",
+    "notify",
+    "chip",
+    "ready"
+   ],
+   "where": "assets/sections/sec-integrations-directory-cards-request-card.html",
+   "fits": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "form": "integrations",
+   "needs": []
+  },
+  {
+   "id": "sec-integrations-api-list-beside-code",
+   "type": "section",
+   "does": "A heading over a list of API calls at the left (tabs, arrow keys).",
+   "keywords": [
+    "toggle",
+    "ui",
+    "integration",
+    "list",
+    "code",
+    "heading",
+    "call",
+    "left",
+    "tab",
+    "arrow",
+    "key",
+    "window"
+   ],
+   "where": "assets/sections/sec-integrations-api-list-beside-code.html",
+   "fits": [
+    "software",
+    "tech"
+   ],
+   "form": "integrations",
+   "needs": []
+  },
+  {
+   "id": "sec-integrations-developer-panel",
+   "type": "section",
+   "does": "A deep band: a centred question-and-answer heading, one line and a link, and a wide code card rising from the band's lower edge, cut by it.",
+   "keywords": [
+    "integration",
+    "developer",
+    "panel",
+    "deep",
+    "band",
+    "centred",
+    "question",
+    "answer",
+    "heading",
+    "line"
+   ],
+   "where": "assets/sections/sec-integrations-developer-panel.html",
+   "fits": [
+    "software",
+    "tech"
+   ],
+   "form": "integrations",
+   "needs": []
+  },
+  {
+   "id": "sec-security-certificate-rows",
+   "type": "section",
+   "does": "The claim at the left.",
+   "keywords": [
+    "security",
+    "certificate",
+    "row",
+    "claim",
+    "left",
+    "right",
+    "filled",
+    "round",
+    "seal",
+    "line"
+   ],
+   "where": "assets/sections/sec-security-certificate-rows.html",
+   "fits": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "form": "security",
+   "needs": []
+  },
+  {
+   "id": "sec-security-terminal-prompt",
+   "type": "section",
+   "does": "A deep section: a centred heading, one terminal in which the product asks before it acts, three short columns of controls under it.",
+   "keywords": [
+    "security",
+    "terminal",
+    "prompt",
+    "deep",
+    "centred",
+    "heading",
+    "product",
+    "ask",
+    "act",
+    "short"
+   ],
+   "where": "assets/sections/sec-security-terminal-prompt.html",
+   "fits": [
+    "software",
+    "tech"
+   ],
+   "form": "security",
+   "needs": []
+  },
+  {
+   "id": "sec-security-certificate-columns",
+   "type": "section",
+   "does": "A deep section: the heading and a link in one row, then four columns parted by vertical rules, each an outlined ring with a line icon, the standard and one line.",
+   "keywords": [
+    "security",
+    "certificate",
+    "column",
+    "deep",
+    "heading",
+    "link",
+    "parted",
+    "vertical",
+    "rule",
+    "outlined"
+   ],
+   "where": "assets/sections/sec-security-certificate-columns.html",
+   "fits": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "form": "security",
+   "needs": []
+  },
+  {
+   "id": "sec-security-thin-band",
+   "type": "section",
+   "does": "A thin band between two sections: one rounded bar that names the certificates in a row and ends in a deep cell with the link for security teams.",
+   "keywords": [
+    "grid",
+    "security",
+    "thin",
+    "band",
+    "rounded",
+    "name",
+    "certificate",
+    "end",
+    "deep",
+    "cell",
+    "link"
+   ],
+   "where": "assets/sections/sec-security-thin-band.html",
+   "fits": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "form": "security",
+   "needs": []
+  },
+  {
+   "id": "sec-security-deep-card-three-seals",
+   "type": "section",
+   "does": "Heading, paragraph and link at the left.",
+   "keywords": [
+    "compare",
+    "security",
+    "deep",
+    "seal",
+    "heading",
+    "paragraph",
+    "link",
+    "left",
+    "right",
+    "line",
+    "auditor"
+   ],
+   "where": "assets/sections/sec-security-deep-card-three-seals.html",
+   "fits": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "form": "security",
+   "needs": []
+  },
+  {
+   "id": "sec-security-figures-badges-split",
+   "type": "section",
+   "does": "A centred heading over two halves parted by one vertical rule: three large measured figures at the left, four seals with standard and date at the right.",
+   "keywords": [
+    "security",
+    "figure",
+    "badge",
+    "split",
+    "centred",
+    "heading",
+    "halve",
+    "parted",
+    "vertical",
+    "rule"
+   ],
+   "where": "assets/sections/sec-security-figures-badges-split.html",
+   "fits": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "form": "security",
+   "needs": [
+    "figures"
+   ]
+  },
+  {
+   "id": "sec-security-pillars-with-quote",
+   "type": "section",
+   "does": "A heading, then three rows on the page grid: the pillar with its one figure, a paragraph, and a customer's sentence with name and role on a quiet card.",
+   "keywords": [
+    "grid",
+    "security",
+    "pillar",
+    "quote",
+    "heading",
+    "row",
+    "figure",
+    "paragraph",
+    "customer",
+    "sentence",
+    "name"
+   ],
+   "where": "assets/sections/sec-security-pillars-with-quote.html",
+   "fits": [
+    "software",
+    "tech"
+   ],
+   "form": "security",
+   "needs": []
+  },
+  {
+   "id": "sec-security-promise-strip",
+   "type": "section",
+   "does": "A thin surface band: four promises side by side (delivery, returns, repair, payment), each a line icon beside two lines.",
+   "keywords": [
+    "compare",
+    "ui",
+    "security",
+    "promise",
+    "strip",
+    "thin",
+    "surface",
+    "band",
+    "delivery",
+    "return",
+    "repair",
+    "payment"
+   ],
+   "where": "assets/sections/sec-security-promise-strip.html",
+   "fits": [
+    "product",
+    "place"
+   ],
+   "form": "security",
+   "needs": []
+  },
+  {
+   "id": "sec-careers-full-photo-one-line",
+   "type": "section",
+   "does": "One photograph of the workplace, edge to edge and a screen tall.",
+   "keywords": [
+    "photo",
+    "ui",
+    "career",
+    "full",
+    "line",
+    "photograph",
+    "workplace",
+    "edge",
+    "screen",
+    "tall",
+    "pale",
+    "frame"
+   ],
+   "where": "assets/sections/sec-careers-full-photo-one-line.html",
+   "fits": [
+    "software",
+    "service",
+    "place"
+   ],
+   "form": "careers",
+   "needs": []
+  },
+  {
+   "id": "sec-careers-photo-tiles-caption-bar",
+   "type": "section",
+   "does": "Two photographs of the work side by side.",
+   "keywords": [
+    "compare",
+    "photo",
+    "career",
+    "tile",
+    "caption",
+    "photograph",
+    "work",
+    "across",
+    "foot",
+    "ground",
+    "line",
+    "condition"
+   ],
+   "where": "assets/sections/sec-careers-photo-tiles-caption-bar.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "careers",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-careers-pill-filter-counted-groups",
+   "type": "section",
+   "does": "A heading beside department pills with counts.",
+   "keywords": [
+    "pin",
+    "count",
+    "grid",
+    "career",
+    "pill",
+    "filter",
+    "counted",
+    "group",
+    "heading",
+    "department",
+    "role",
+    "across",
+    "title"
+   ],
+   "where": "assets/sections/sec-careers-pill-filter-counted-groups.html",
+   "fits": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "form": "careers",
+   "needs": []
+  },
+  {
+   "id": "sec-careers-region-links-per-role",
+   "type": "section",
+   "does": "A deep section: a two-tone heading, then groups by department.",
+   "keywords": [
+    "career",
+    "region",
+    "link",
+    "role",
+    "deep",
+    "tone",
+    "heading",
+    "group",
+    "department",
+    "end"
+   ],
+   "where": "assets/sections/sec-careers-region-links-per-role.html",
+   "fits": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "form": "careers",
+   "needs": []
+  },
+  {
+   "id": "sec-careers-role-grid-without-lines",
+   "type": "section",
+   "does": "A centred heading and one line, then the roles as a loose three-column grid without boxes or rules: department, the title in the display face, the place.",
+   "keywords": [
+    "grid",
+    "career",
+    "role",
+    "line",
+    "centred",
+    "heading",
+    "loose",
+    "column",
+    "box",
+    "rule",
+    "department"
+   ],
+   "where": "assets/sections/sec-careers-role-grid-without-lines.html",
+   "fits": [
+    "software",
+    "service",
+    "place"
+   ],
+   "form": "careers",
+   "needs": []
+  },
+  {
+   "id": "sec-careers-role-table-that-fades",
+   "type": "section",
+   "does": "A centred heading over a rule-free table of roles (title, team, place, arrow) running line to line on the 12 columns.",
+   "keywords": [
+    "career",
+    "role",
+    "table",
+    "fade",
+    "centred",
+    "heading",
+    "rule",
+    "free",
+    "title",
+    "team"
+   ],
+   "where": "assets/sections/sec-careers-role-table-that-fades.html",
+   "fits": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "form": "careers",
+   "needs": []
+  },
+  {
+   "id": "sec-careers-two-places-hiring",
+   "type": "section",
+   "does": "On a surface ground: the heading over the left picture and one paragraph over the right one, then two photographs side by side, one per office, each with the city, the open...",
+   "keywords": [
+    "scale",
+    "compare",
+    "photo",
+    "career",
+    "place",
+    "hiring",
+    "surface",
+    "ground",
+    "heading",
+    "left",
+    "picture",
+    "paragraph",
+    "right"
+   ],
+   "where": "assets/sections/sec-careers-two-places-hiring.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "careers",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-events-numbered-name-table",
+   "type": "section",
+   "does": "The heading, dates and ticket button at the left, held in view.",
+   "keywords": [
+    "event",
+    "numbered",
+    "name",
+    "table",
+    "heading",
+    "date",
+    "ticket",
+    "button",
+    "left",
+    "held"
+   ],
+   "where": "assets/sections/sec-events-numbered-name-table.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "events",
+   "needs": []
+  },
+  {
+   "id": "sec-events-names-as-a-paragraph",
+   "type": "section",
+   "does": "A heading and a link, then the speakers' names set as one running paragraph in a light display weight, parted by thin upright bars, ending in and many more.",
+   "keywords": [
+    "event",
+    "name",
+    "paragraph",
+    "heading",
+    "link",
+    "speaker",
+    "running",
+    "light",
+    "display",
+    "weight"
+   ],
+   "where": "assets/sections/sec-events-names-as-a-paragraph.html",
+   "fits": [
+    "software",
+    "service",
+    "place"
+   ],
+   "form": "events",
+   "needs": []
+  },
+  {
+   "id": "sec-events-three-column-table",
+   "type": "section",
+   "does": "Heading and a calendar link over one rule.",
+   "keywords": [
+    "timeline",
+    "event",
+    "column",
+    "table",
+    "heading",
+    "calendar",
+    "link",
+    "rule",
+    "row",
+    "grey",
+    "note"
+   ],
+   "where": "assets/sections/sec-events-three-column-table.html",
+   "fits": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "form": "events",
+   "needs": []
+  },
+  {
+   "id": "sec-events-photo-grid-status-tags",
+   "type": "section",
+   "does": "A heading and a link, then six 16:9 photographs in two rows of three, each with a small status plate in its corner (on now, coming).",
+   "keywords": [
+    "scale",
+    "grid",
+    "photo",
+    "event",
+    "status",
+    "tag",
+    "heading",
+    "link",
+    "photograph",
+    "row",
+    "plate",
+    "corner",
+    "coming"
+   ],
+   "where": "assets/sections/sec-events-photo-grid-status-tags.html",
+   "fits": [
+    "place"
+   ],
+   "form": "events",
+   "needs": []
+  },
+  {
+   "id": "sec-events-featured-date-inset-column",
+   "type": "section",
+   "does": "One event as a poster: the title, the date line and an outlined button in a column inset from both sides, one 21:9 photograph across the grid under it.",
+   "keywords": [
+    "mask",
+    "grid",
+    "photo",
+    "event",
+    "featured",
+    "date",
+    "inset",
+    "column",
+    "poster",
+    "title",
+    "line",
+    "outlined",
+    "button"
+   ],
+   "where": "assets/sections/sec-events-featured-date-inset-column.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "events",
+   "needs": []
+  },
+  {
+   "id": "sec-events-dated-entries-date-in-margin",
+   "type": "section",
+   "does": "Entries one under the other: the date large in the left margin, held beside its entry.",
+   "keywords": [
+    "photo",
+    "event",
+    "dated",
+    "entry",
+    "date",
+    "margin",
+    "left",
+    "held",
+    "wide",
+    "photograph",
+    "title"
+   ],
+   "where": "assets/sections/sec-events-dated-entries-date-in-margin.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "events",
+   "needs": []
+  },
+  {
+   "id": "sec-events-photo-question-and-email",
+   "type": "section",
+   "does": "One dark photograph of the room edge to edge.",
+   "keywords": [
+    "type",
+    "photo",
+    "event",
+    "question",
+    "email",
+    "dark",
+    "photograph",
+    "room",
+    "edge",
+    "lower",
+    "left",
+    "answer"
+   ],
+   "where": "assets/sections/sec-events-photo-question-and-email.html",
+   "fits": [
+    "place"
+   ],
+   "form": "events",
+   "needs": []
+  },
+  {
+   "id": "sec-events-narrow-title-two-photos",
+   "type": "section",
+   "does": "The title in two lines in a narrow left column with one line under it.",
+   "keywords": [
+    "scale",
+    "photo",
+    "event",
+    "narrow",
+    "title",
+    "line",
+    "left",
+    "column",
+    "upright",
+    "photograph",
+    "happening",
+    "name"
+   ],
+   "where": "assets/sections/sec-events-narrow-title-two-photos.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "events",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-careers-one-line-strip",
+   "type": "section",
+   "does": "The section is itself a thin band on a surface ground, with three cells on the page grid: we are hiring in the display face, two short lines on the roles, an outlined button.",
+   "keywords": [
+    "grid",
+    "ui",
+    "career",
+    "line",
+    "strip",
+    "thin",
+    "band",
+    "surface",
+    "ground",
+    "cell",
+    "hiring",
+    "display"
+   ],
+   "where": "assets/sections/sec-careers-one-line-strip.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "careers",
+   "needs": []
+  },
+  {
+   "id": "sec-careers-roles-as-work-photos",
+   "type": "section",
+   "does": "The heading and a link, then four upright photographs of hands at the job in one row.",
+   "keywords": [
+    "scale",
+    "photo",
+    "career",
+    "role",
+    "work",
+    "heading",
+    "link",
+    "upright",
+    "photograph",
+    "hand",
+    "title",
+    "hour"
+   ],
+   "where": "assets/sections/sec-careers-roles-as-work-photos.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "careers",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-careers-line-over-object-ticker",
+   "type": "section",
+   "does": "A centred heading, one line and a button.",
+   "keywords": [
+    "scrub",
+    "horizontal",
+    "marquee",
+    "hover",
+    "ui",
+    "career",
+    "line",
+    "object",
+    "ticker",
+    "centred",
+    "heading",
+    "button",
+    "drawing",
+    "trade",
+    "quiet"
+   ],
+   "where": "assets/sections/sec-careers-line-over-object-ticker.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "careers",
+   "needs": []
+  },
+  {
+   "id": "sec-events-release-beside-notes",
+   "type": "section",
+   "does": "On a surface ground: the headline of what changed, the version and date, a button and the upgrade command at the left.",
+   "keywords": [
+    "event",
+    "release",
+    "note",
+    "surface",
+    "ground",
+    "headline",
+    "changed",
+    "version",
+    "date",
+    "button"
+   ],
+   "where": "assets/sections/sec-events-release-beside-notes.html",
+   "fits": [
+    "software",
+    "tech"
+   ],
+   "form": "events",
+   "needs": []
+  },
+  {
+   "id": "sec-events-filter-beside-rows",
+   "type": "section",
+   "does": "The heading and an upright list of kinds with counts at the left, held in view.",
+   "keywords": [
+    "scale",
+    "photo",
+    "event",
+    "filter",
+    "row",
+    "heading",
+    "upright",
+    "list",
+    "left",
+    "held",
+    "view",
+    "right"
+   ],
+   "where": "assets/sections/sec-events-filter-beside-rows.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "events",
+   "needs": []
+  },
+  {
+   "id": "sec-gallery-index-table-expanding-rows",
+   "type": "section",
+   "does": "The work as a four-column table with no thumbnails: project, kind, place and year on the 12-column grid, rows set apart by space and one rule under the head.",
+   "keywords": [
+    "grid",
+    "photo",
+    "gallery",
+    "index",
+    "table",
+    "expanding",
+    "row",
+    "work",
+    "column",
+    "thumbnail",
+    "project",
+    "place"
+   ],
+   "where": "assets/sections/sec-gallery-index-table-expanding-rows.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "gallery",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-gallery-equal-height-rows-edge-anchored",
+   "type": "section",
+   "does": "A centred heading over rows of three pieces where every photograph is one height and as wide as its own ratio: the first piece on the left line, the second on the centre axis...",
+   "keywords": [
+    "photo",
+    "gallery",
+    "equal",
+    "height",
+    "row",
+    "edge",
+    "anchored",
+    "centred",
+    "heading",
+    "piece",
+    "photograph"
+   ],
+   "where": "assets/sections/sec-gallery-equal-height-rows-edge-anchored.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "gallery",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-gallery-sticky-half-cards-verb-phrase",
+   "type": "section",
+   "does": "Cases as full-width cards that stick and stack, each a photograph in the left half and, on the right, the client, a large phrase that finishes the heading's unfinished...",
+   "keywords": [
+    "sticky",
+    "scrub",
+    "stack",
+    "photo",
+    "gallery",
+    "half",
+    "verb",
+    "phrase",
+    "case",
+    "full",
+    "width",
+    "stick",
+    "photograph",
+    "left"
+   ],
+   "where": "assets/sections/sec-gallery-sticky-half-cards-verb-phrase.html",
+   "fits": [
+    "service"
+   ],
+   "form": "gallery",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-gallery-loose-grid-empty-cells-fact-tiles",
+   "type": "section",
+   "does": "Projects at two sizes on a loose grid with cells left empty: per row one large project that moves from left to right to right of centre, and small projects or a flat accent...",
+   "keywords": [
+    "horizontal",
+    "grid",
+    "gallery",
+    "loose",
+    "empty",
+    "cell",
+    "fact",
+    "tile",
+    "project",
+    "size",
+    "left",
+    "move"
+   ],
+   "where": "assets/sections/sec-gallery-loose-grid-empty-cells-fact-tiles.html",
+   "fits": [
+    "product",
+    "service"
+   ],
+   "form": "gallery",
+   "needs": [
+    "photos",
+    "figures"
+   ]
+  },
+  {
+   "id": "sec-gallery-held-headline-photos-pass",
+   "type": "section",
+   "does": "A giant two-line headline held in the middle of the screen (position: sticky, no script) while six photographs of mixed sizes scroll up past it and over it from both sides...",
+   "keywords": [
+    "sticky",
+    "scrub",
+    "photo",
+    "ui",
+    "gallery",
+    "held",
+    "headline",
+    "pass",
+    "giant",
+    "line",
+    "middle",
+    "screen",
+    "position",
+    "script"
+   ],
+   "where": "assets/sections/sec-gallery-held-headline-photos-pass.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "gallery",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-about-sentence-with-photo-chips",
+   "type": "section",
+   "does": "The story as one large centred passage with three small photographs set inline between its words, each right after the thing it shows, one line high.",
+   "keywords": [
+    "toggle",
+    "photo",
+    "sentence",
+    "chip",
+    "story",
+    "centred",
+    "passage",
+    "photograph",
+    "inline",
+    "word",
+    "right",
+    "thing"
+   ],
+   "where": "assets/sections/sec-about-sentence-with-photo-chips.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "about",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-about-letter-beside-tall-photo",
+   "type": "section",
+   "does": "The owner's short signed letter in a narrow measure on the left, three short paragraphs and the name in the display italic, beside one tall photograph that drifts slower than...",
+   "keywords": [
+    "scrub",
+    "letters",
+    "parallax",
+    "photo",
+    "letter",
+    "tall",
+    "owner",
+    "short",
+    "signed",
+    "narrow",
+    "measure",
+    "left",
+    "paragraph",
+    "name"
+   ],
+   "where": "assets/sections/sec-about-letter-beside-tall-photo.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "about",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-about-sticky-colour-panel-beside-list",
+   "type": "section",
+   "does": "A panel in a deep shade of the brand colour holds still (position: sticky) with the heading, one line and a wide photograph while a long, dense list of the year's courses...",
+   "keywords": [
+    "pin",
+    "sticky",
+    "scrub",
+    "photo",
+    "panel",
+    "list",
+    "deep",
+    "shade",
+    "brand",
+    "hold",
+    "still",
+    "position",
+    "heading",
+    "line"
+   ],
+   "where": "assets/sections/sec-about-sticky-colour-panel-beside-list.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "about",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-team-line-with-drifting-name-tags",
+   "type": "section",
+   "does": "The whole crew as a credits roll without portraits: four rows of five names in the display face with the role under each, drifting sideways with the scroll in opposite...",
+   "keywords": [
+    "scrub",
+    "mask",
+    "horizontal",
+    "photo",
+    "team",
+    "line",
+    "drifting",
+    "name",
+    "tag",
+    "crew",
+    "credit",
+    "roll",
+    "portrait",
+    "row"
+   ],
+   "where": "assets/sections/sec-team-line-with-drifting-name-tags.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "team",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-team-photo-with-joined-dark-panel",
+   "type": "section",
+   "does": "A small crew without portraits: the heading and a line on the page, then one rounded frame whose dark left panel holds a line in the display face and the people as a two-column...",
+   "keywords": [
+    "photo",
+    "team",
+    "joined",
+    "dark",
+    "panel",
+    "crew",
+    "portrait",
+    "heading",
+    "line",
+    "rounded",
+    "frame"
+   ],
+   "where": "assets/sections/sec-team-photo-with-joined-dark-panel.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "team",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-team-quotes-with-signatures",
+   "type": "section",
+   "does": "Three founders in their own words: each a photograph of their hands at their part of the work, one sentence of theirs in the display face, and their name in the display italic...",
+   "keywords": [
+    "photo",
+    "team",
+    "quote",
+    "signature",
+    "founder",
+    "word",
+    "photograph",
+    "hand",
+    "work",
+    "sentence",
+    "their"
+   ],
+   "where": "assets/sections/sec-team-quotes-with-signatures.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "team",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-about-text-photos-text-triptych",
+   "type": "section",
+   "does": "Then and now with the pictures between: the founding year and one sentence hang from the top line at the left, a two-by-two block of square photographs sits on the centre...",
+   "keywords": [
+    "photo",
+    "text",
+    "triptych",
+    "picture",
+    "founding",
+    "year",
+    "sentence",
+    "hang",
+    "line",
+    "left",
+    "block"
+   ],
+   "where": "assets/sections/sec-about-text-photos-text-triptych.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "about",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-gallery-full-screen-slideshow-counter",
+   "type": "section",
+   "does": "One project at a time, a screen high: a photograph in the kit's near frame (32px of dark ground round it), its name in the display face and a place line at the lower left...",
+   "keywords": [
+    "photo",
+    "ui",
+    "gallery",
+    "full",
+    "screen",
+    "slideshow",
+    "counter",
+    "project",
+    "time",
+    "high",
+    "photograph",
+    "frame"
+   ],
+   "where": "assets/sections/sec-gallery-full-screen-slideshow-counter.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "gallery",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-team-same-backdrop-grid-one-object",
+   "type": "section",
+   "does": "The crew as a wall of still lifes on one backdrop: each person is the object they chose (a stem each, for a florist), the last cell the shop's own scissors.",
+   "keywords": [
+    "grid",
+    "photo",
+    "team",
+    "backdrop",
+    "object",
+    "crew",
+    "wall",
+    "still",
+    "life",
+    "person",
+    "chose",
+    "stem"
+   ],
+   "where": "assets/sections/sec-team-same-backdrop-grid-one-object.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "team",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-about-sticky-photo-with-name-meaning",
+   "type": "section",
+   "does": "The about told through the name: a tall photograph holds beside the story and carries the name as a dictionary entry at its lower left (the word large, its language, one line...",
+   "keywords": [
+    "sticky",
+    "scrub",
+    "photo",
+    "name",
+    "meaning",
+    "told",
+    "tall",
+    "photograph",
+    "hold",
+    "story",
+    "carry",
+    "dictionary",
+    "entry"
+   ],
+   "where": "assets/sections/sec-about-sticky-photo-with-name-meaning.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "about",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-team-address-subhead-small-photos",
+   "type": "section",
+   "does": "The people and the door they work behind: the heading beside one line, the street address set large as the subhead, then four people on columns 1, 4, 7 and 10, each a small 3:4...",
+   "keywords": [
+    "type",
+    "photo",
+    "team",
+    "address",
+    "subhead",
+    "people",
+    "door",
+    "work",
+    "behind",
+    "heading",
+    "line",
+    "street"
+   ],
+   "where": "assets/sections/sec-team-address-subhead-small-photos.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "team",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-about-claim-overlapping-photo-panel",
+   "type": "section",
+   "does": "One claim laid over the top of one photograph on the dark ground: a centred two-line h2 at about 88px whose second line runs over the darkened top of a wrap-wide 2:1 photograph...",
+   "keywords": [
+    "scrub",
+    "parallax",
+    "photo",
+    "claim",
+    "overlapping",
+    "panel",
+    "laid",
+    "photograph",
+    "dark",
+    "ground",
+    "centred",
+    "line",
+    "whose"
+   ],
+   "where": "assets/sections/sec-about-claim-overlapping-photo-panel.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "about",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-gallery-mosaic-one-tall-tile",
+   "type": "section",
+   "does": "A wordless wall of eight photographs on the dark ground under a centred h2: three equal columns, seven 16:10 tiles and in the third column one tall tile as high as two rows.",
+   "keywords": [
+    "reveal",
+    "hover",
+    "grid",
+    "photo",
+    "gallery",
+    "mosaic",
+    "tall",
+    "tile",
+    "wordless",
+    "wall",
+    "photograph",
+    "dark",
+    "ground",
+    "centred"
+   ],
+   "where": "assets/sections/sec-gallery-mosaic-one-tall-tile.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "gallery",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-team-duotone-photos-tags-inside",
+   "type": "section",
+   "does": "Three people in one tint: the h2 at the left with one line and a button at the right, then three tall photographs drawn in one duotone of the brand colour so they read as a...",
+   "keywords": [
+    "hover",
+    "photo",
+    "team",
+    "duotone",
+    "tag",
+    "inside",
+    "people",
+    "tint",
+    "left",
+    "line",
+    "button",
+    "right"
+   ],
+   "where": "assets/sections/sec-team-duotone-photos-tags-inside.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "team",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-team-two-founder-bios-under-photo",
+   "type": "section",
+   "does": "A firm of two told in words: a centred two-line h2, one wide 21:9 photograph of the work on the wrap lines, and under it two bios on columns 1 and 7, each a 72px square...",
+   "keywords": [
+    "mask",
+    "photo",
+    "team",
+    "founder",
+    "bio",
+    "firm",
+    "told",
+    "word",
+    "centred",
+    "line",
+    "wide",
+    "photograph"
+   ],
+   "where": "assets/sections/sec-team-two-founder-bios-under-photo.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "team",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-team-wide-photo-person-tabs",
+   "type": "section",
+   "does": "One wide photograph with the people as its tabs: the h2 on the left line, a 2:1 frame on the wrap lines, and under it three tabs across the width, each a 2px top line, the name...",
+   "keywords": [
+    "mask",
+    "toggle",
+    "photo",
+    "team",
+    "wide",
+    "person",
+    "tab",
+    "photograph",
+    "people",
+    "left",
+    "line",
+    "frame",
+    "wrap"
+   ],
+   "where": "assets/sections/sec-team-wide-photo-person-tabs.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "team",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-about-lead-in-ink-rest-in-grey",
+   "type": "section",
+   "does": "The about as one large paragraph over three photographs on the dark ground: no visible heading, the paragraph at about 34px on columns 1-6 with its first sentence in the ink...",
+   "keywords": [
+    "compare",
+    "photo",
+    "lead",
+    "rest",
+    "grey",
+    "paragraph",
+    "photograph",
+    "dark",
+    "ground",
+    "visible",
+    "heading",
+    "column"
+   ],
+   "where": "assets/sections/sec-about-lead-in-ink-rest-in-grey.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "about",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-gallery-lead-photo-squares-round-windows",
+   "type": "section",
+   "does": "Photographs only under a centred h2: one wide 21:9 lead on the wrap lines, then two rows of four squares with no captions and no links, two of the eight cut as round windows...",
+   "keywords": [
+    "mask",
+    "photo",
+    "ui",
+    "gallery",
+    "lead",
+    "square",
+    "round",
+    "window",
+    "photograph",
+    "centred",
+    "wide",
+    "wrap",
+    "line"
+   ],
+   "where": "assets/sections/sec-gallery-lead-photo-squares-round-windows.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "gallery",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-about-statement-over-three-figures",
+   "type": "section",
+   "does": "The about in one line and three counted facts: the h2 at the left with one sentence and a link at the right, then three light figures at the heading's size on columns 1, 5 and...",
+   "keywords": [
+    "mask",
+    "count",
+    "photo",
+    "statement",
+    "figure",
+    "line",
+    "counted",
+    "fact",
+    "left",
+    "sentence",
+    "link",
+    "right",
+    "light"
+   ],
+   "where": "assets/sections/sec-about-statement-over-three-figures.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "about",
+   "needs": [
+    "photos",
+    "figures"
+   ]
+  },
+  {
+   "id": "sec-about-arched-photo-pair-beside-text",
+   "type": "section",
+   "does": "Text beside two arched photographs that overlap: columns 1-5 hold the h2, one sentence and a button, centred against the pictures.",
+   "keywords": [
+    "compare",
+    "photo",
+    "arched",
+    "pair",
+    "text",
+    "photograph",
+    "overlap",
+    "column",
+    "hold",
+    "sentence",
+    "button",
+    "centred"
+   ],
+   "where": "assets/sections/sec-about-arched-photo-pair-beside-text.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "about",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-gallery-sticky-heading-tall-photos-right",
+   "type": "section",
+   "does": "The heading waits while the work passes: columns 1-5 hold the h2, one line and a link and stay put (CSS sticky) for the whole run.",
+   "keywords": [
+    "pin",
+    "sticky",
+    "photo",
+    "ui",
+    "gallery",
+    "heading",
+    "tall",
+    "right",
+    "wait",
+    "work",
+    "pass",
+    "column",
+    "hold",
+    "line"
+   ],
+   "where": "assets/sections/sec-gallery-sticky-heading-tall-photos-right.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "gallery",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-gallery-offset-pairs-one-cross",
+   "type": "section",
+   "does": "Four pieces in two uneven pairs under a left h2: a large piece (7 columns) beside a small one (5), then the sides swapped, every photograph one height, with one thin rule in...",
+   "keywords": [
+    "stack",
+    "photo",
+    "gallery",
+    "offset",
+    "pair",
+    "cross",
+    "piece",
+    "uneven",
+    "left",
+    "column",
+    "side",
+    "swapped"
+   ],
+   "where": "assets/sections/sec-gallery-offset-pairs-one-cross.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "gallery",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-team-short-band-drifting-photo-strip",
+   "type": "section",
+   "does": "A short dark band that names the crew: columns 1-6 hold the h2, one sentence with everyone's first name and one button, centred against a tall window on columns 8-12 in which a...",
+   "keywords": [
+    "scrub",
+    "mask",
+    "photo",
+    "ui",
+    "team",
+    "short",
+    "band",
+    "drifting",
+    "strip",
+    "dark",
+    "name",
+    "crew",
+    "column",
+    "hold"
+   ],
+   "where": "assets/sections/sec-team-short-band-drifting-photo-strip.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "team",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-about-centred-heading-three-crops",
+   "type": "section",
+   "does": "A centred two-line h2 with one sentence and a button over one row of three unlike crops at one height on the wrap lines: the room wide on columns 1-6, a detail as a narrow...",
+   "keywords": [
+    "compare",
+    "photo",
+    "centred",
+    "heading",
+    "crop",
+    "line",
+    "sentence",
+    "button",
+    "unlike",
+    "height",
+    "wrap",
+    "room"
+   ],
+   "where": "assets/sections/sec-about-centred-heading-three-crops.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "about",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-team-one-shape-photo-grid",
+   "type": "section",
+   "does": "Eight people in one shape: the h2 at the left with one line at the right, then four columns by two rows, each person a photograph cut to the same long shape with fully round...",
+   "keywords": [
+    "grid",
+    "photo",
+    "team",
+    "shape",
+    "people",
+    "left",
+    "line",
+    "right",
+    "column",
+    "row",
+    "person",
+    "photograph"
+   ],
+   "where": "assets/sections/sec-team-one-shape-photo-grid.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "team",
+   "needs": [
+    "photos"
+   ]
   },
   {
    "id": "sec-menu-offer-category-blocks-condensed-list",
