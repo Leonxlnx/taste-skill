@@ -384,3 +384,44 @@ for (const page of ['software', 'tech', 'gaming', 'product', 'service', 'place']
   assert(words.filter((x) => !typeOnly(x)).length >= 0.7 * words.length, 'a place page with photographs and --carry words got mostly type scenes: ' + words.map((x) => x.id).join(', '));
   console.log('ok - the big moment spreads: ' + rows.join('; '));
 }
+// fix-22: a hero whose name or headline is the picture (its entry's "face": "character": the wordmarks, the masthead,
+// the giant type, the title page, the spine) is dealt a display face with character (a serif, a slab, a wide or a
+// condensed face), never a plain grotesque or a neutral sans and never a playful face; a place takes one of its serifs
+// whatever its trade's group (a cafe's is the soft sans, a shop's the plain one); a face from another kind's list
+// (software has none of character) reaches css with --force
+{
+  const types = JSON.parse(fs.readFileSync(path.join(root, 'library/type.json'), 'utf8'));
+  const PLAIN = ['neo-grotesk', 'geometric', 'grotesk-soft', 'soft', 'rounded'];
+  const led = loadHeroes(path.join(root, 'assets/layout')).heroes.filter((h) => h.face === 'character');
+  for (const id of ['wordmark-poster', 'wordmark-top', 'wordmark-foot', 'masthead']) assert(led.some((h) => h.id === id), id + ' asks for a face with character');
+  const runs = [];
+  for (const h of led) for (const [kind, w] of Object.entries(h.types || {})) if (w > 0) runs.push([h.id, kind, []]);
+  for (const trade of ['cafe', 'retail', 'studio']) for (const id of ['wordmark-poster', 'wordmark-top', 'masthead']) runs.push([id, 'place', ['--trade', trade]]);
+  runs.push(['wordmark-poster', 'product', ['--temper', 'loud']], ['side-spine', 'gaming', ['--temper', 'loud']]);
+  const seen = [];
+  for (const [id, kind, extra] of runs) {
+    const sub = fs.mkdtempSync(path.join(dir, 'face-'));
+    fs.mkdirSync(path.join(sub, '.taste-skill'));
+    const out = execFileSync(process.execPath, [path.join(root, 'scripts/start.mjs'), 'plan', '--page', kind, '--has', 'photo', '--hero', id, '--no-recent', ...extra], {
+      cwd: sub, encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, TASTE_SKILL_RECENT: 'off' } });
+    const plan = JSON.parse(fs.readFileSync(path.join(sub, '.taste-skill', 'plan.json'), 'utf8'));
+    const t = types.find((x) => x.id === plan.type);
+    const at = `${id} on a ${plan.temper} ${kind} page${extra.length ? ' (' + extra.join(' ') + ')' : ''}: ${t.id} (${t.class})`;
+    assert.equal(plan.hero, id);
+    assert(!PLAIN.includes(t.class), at + ' is a plain grotesque or a neutral sans');
+    assert(!(t.moods || []).includes('playful'), at + ' is a playful face');
+    if (kind === 'place') assert.equal(t.place, 'serif', at + ': a place takes one of its serifs');
+    assert(out.includes('(the ' + id + ' hero sets the name or the headline as its picture: faces with character only'), at + ': the TYPE line says why');
+    const css = out.match(/^  palette .*$/m)[0];
+    assert.equal(/ --force /.test(css), !(kind === 'place' ? t.place : (t.kinds || {})[kind] > 0), at + ': ' + css);
+    seen.push(id + '/' + kind + ' ' + t.id);
+  }
+  // the same pages with a hero that is no type-led one keep the trade's group (a cafe its soft sans first)
+  const sub = fs.mkdtempSync(path.join(dir, 'face-'));
+  fs.mkdirSync(path.join(sub, '.taste-skill'));
+  const out = execFileSync(process.execPath, [path.join(root, 'scripts/start.mjs'), 'plan', '--page', 'place', '--trade', 'cafe', '--has', 'photo', '--hero', 'split', '--no-recent'], {
+    cwd: sub, encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, TASTE_SKILL_RECENT: 'off' } });
+  assert.equal(types.find((x) => x.id === JSON.parse(fs.readFileSync(path.join(sub, '.taste-skill', 'plan.json'), 'utf8')).type).place, 'soft', 'a cafe with a split hero keeps its soft sans');
+  assert.doesNotMatch(out, /faces with character only/);
+  console.log('ok - ' + runs.length + ' type-led hero deals take a face with character, never a plain sans or a playful face (' + seen.join(', ') + '); a split hero keeps the trade\'s group');
+}

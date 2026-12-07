@@ -157,7 +157,11 @@ On a phone, a product or hardware split with offer facts keeps its lead, action 
 - **Dealt, never picked:** `start.mjs deal --page <kind>` deals three Google pairings for the
   kind; take the first (the next only when the first clashes with the client's own logo or
   photographs, or the page’s headline exceeds its line limit), then `start.mjs css --page <kind>`. A `word` or
-  `editorial` hero needs a face with a weight or width axis: deal with `--axis`. Every pairing a
+  `editorial` hero needs a face with a weight or width axis: deal with `--axis`. A hero whose entry says
+  `"face": "character"` (the wordmarks, `masthead`, `giant-left-type`, `giant-word-behind`, `title-page`,
+  `side-spine`) sets the name or headline as its picture: `start.mjs plan` deals it a serif, a slab, a wide or a
+  condensed face (a place: one of its serifs), never a plain grotesque, a neutral sans or a playful face; `deal
+  --character` does the same by hand. Every pairing a
   kind can be dealt, with its exact Google Fonts link: `start.mjs types --page <kind>`.
   `library/type.json` is the one source of every face, weight, tracking and `--ly-scale`: keep the
   `:root` block as start.mjs prints it. (`assets/layout/fonts.html` reads type.json and shows every
