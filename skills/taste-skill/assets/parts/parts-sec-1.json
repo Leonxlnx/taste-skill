@@ -1,6 +1,28 @@
 {
  "parts": [
   {
+   "id": "footer-capsule",
+   "part": "footer",
+   "file": "assets/parts/footer-capsule.html",
+   "kinds": [
+    "gaming",
+    "software",
+    "product"
+   ],
+   "needs": {
+    "links": "3 to 5, short",
+    "socials": "2 to 4 named channels",
+    "action": "one link of two or three words",
+    "legal": "the legal line"
+   },
+   "motion": [
+    "reveal:scale",
+    "hover:fill",
+    "hover:arrow"
+   ],
+   "summary": "The whole footer is one outlined capsule, about 920px wide, centred on the dark ground with nothing else around it. Its first row holds the name, the channels as words and one outlined pill with an arrow; its second row, set smaller, the few links and the legal line. On a phone the capsule becomes a rounded card with the same two parts stacked."
+  },
+  {
    "id": "footer-numbered-index",
    "part": "footer",
    "file": "assets/parts/footer-numbered-index.html",
