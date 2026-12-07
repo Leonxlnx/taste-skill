@@ -207,6 +207,26 @@
     "menu:sheet"
    ],
    "summary": "No bar: the name stands alone at the left and every destination is its own outlined pill in a centred row, the page you are on filled, the action a pill in the accent at the right. Once the page moves, a ground slides in behind the row so the pills stay readable over what passes. On a phone one Menu pill opens the others as a stack of large pills on a sheet."
+  },
+  {
+   "id": "nav-sidebar-left",
+   "part": "nav",
+   "file": "assets/parts/nav-sidebar-left.html",
+   "kinds": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "needs": {
+    "links": "6 to 10 in two groups",
+    "action": 1,
+    "layout": "the page's grid starts right of the 248px column"
+   },
+   "motion": [
+    "hover:fill",
+    "menu:sheet"
+   ],
+   "summary": "The navigation as a fixed column at the left edge on a quiet fill: the logo on top, two groups of links with small one-colour icons, sign-in and the action at the foot. The page's content starts right of it. Under 1024 it becomes a top bar whose menu button opens the same column as a sheet."
   }
  ]
 }
