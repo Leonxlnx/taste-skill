@@ -34,7 +34,7 @@
   &:has(details:nth-of-type(1)[open]) .pane:nth-of-type(1), &:has(details:nth-of-type(2)[open]) .pane:nth-of-type(2), &:has(details:nth-of-type(3)[open]) .pane:nth-of-type(3), &:has(details:nth-of-type(4)[open]) .pane:nth-of-type(4) { display: grid; }
   &:not(:has(details[open])) .pane:nth-of-type(1) { display: grid; }
   & .pane header { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); margin-bottom: var(--s-4); padding-inline: var(--s-2); }
-  & .pane header b { font-size: var(--t-body); font-weight: 600; }
+  & .pane header b { font-size: var(--t-body); font-weight: 500; }
   & .pane header span { display: inline-flex; align-items: center; gap: var(--s-2); color: var(--muted); }
   & .pane header span::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ok, #2f9e5b); }
   & .pane ul { display: grid; gap: var(--s-1); margin: 0; padding: 0; list-style: none; }

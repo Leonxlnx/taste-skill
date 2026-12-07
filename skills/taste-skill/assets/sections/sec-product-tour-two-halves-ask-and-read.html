@@ -25,8 +25,8 @@
   & .dark > div:first-child > p { color: var(--p-inv-muted); }
   & .ui { display: grid; align-content: start; gap: var(--s-3); padding: var(--s-5) var(--s-5) 0; border-radius: var(--r-md) var(--r-md) 0 0; background: var(--bg); color: var(--ink); font-size: 14px; line-height: 1.4; font-variant-numeric: tabular-nums; }
   & .dark .ui { background: var(--p-inv-surface); color: var(--p-inv-ink); }
-  & .ttl { display: flex; justify-content: space-between; padding-bottom: var(--s-2); font-weight: 600; }
-  & .ttl span { font-weight: 400; opacity: .7; }
+  & .ui .ttl { display: flex; justify-content: space-between; padding-bottom: var(--s-2); font-weight: 600; }
+  & .ui .ttl span { font-weight: 400; opacity: .7; }
   & .ask { display: grid; gap: var(--s-3); padding: var(--s-4); border-radius: var(--r-sm); box-shadow: inset 0 0 0 1px var(--line); }
   & .ask.on { box-shadow: inset 0 0 0 2px var(--accent); }
   & .ask b { font-weight: 500; }
@@ -45,7 +45,7 @@
     & .half { height: 520px; padding: var(--s-6) var(--s-5) 0; row-gap: var(--s-6); }
     & .ui { padding: var(--s-4) var(--s-4) 0; }
     & .bar-row { grid-template-columns: 88px minmax(0, 1fr) 36px; gap: var(--s-3); }
-    & .ttl span { display: none; }
+    & .ui .ttl span { display: none; }
   }
 }
 </style>

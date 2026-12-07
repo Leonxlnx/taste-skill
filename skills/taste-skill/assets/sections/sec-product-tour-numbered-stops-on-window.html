@@ -22,13 +22,13 @@
   & h2 { text-wrap: balance; }
   & .stops { display: grid; gap: var(--s-2); margin: var(--head-gap) 0 0; padding: 0; list-style: none; }
   & .stops li { display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: var(--s-4); padding-block: var(--s-4); border-radius: var(--r-sm); outline-offset: 4px; }
-  & .dot { font-style: normal; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--bg); font-size: 13px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; transition: background-color var(--m-state) var(--m-ease), color var(--m-state) var(--m-ease), opacity var(--m-state) var(--m-ease); }
-  & h3 { font-size: var(--t-card); font-weight: 600; line-height: 28px; }
+  & .dot { font-style: normal; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--bg); font-size: 13px; font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; transition: background-color var(--m-state) var(--m-ease), color var(--m-state) var(--m-ease), opacity var(--m-state) var(--m-ease); }
+  & h3 { font-size: var(--t-card); font-weight: 500; line-height: 28px; }
   & .stops p { grid-column: 2; margin-top: var(--s-1); max-width: 30ch; color: var(--muted); }
   & .view { grid-column: 6 / -1; position: relative; }
   & .app { border-radius: var(--r-md); background: var(--bg); box-shadow: 0 0 0 1px var(--line), 0 24px 56px -32px rgb(0 0 0 / .3); overflow: clip; font-size: 13px; line-height: 1.4; font-variant-numeric: tabular-nums; }
   & .bar { display: flex; justify-content: space-between; align-items: center; padding: var(--s-4) var(--s-5); box-shadow: 0 1px 0 var(--line); }
-  & .bar b { font-weight: 600; }
+  & .bar b { font-weight: 500; }
   & .bar span { color: var(--muted); }
   & .week { display: grid; grid-template-columns: 120px repeat(5, minmax(0, 1fr)); gap: var(--s-2); padding: var(--s-5); }
   & .week > * { min-height: 44px; display: flex; align-items: center; }
@@ -38,7 +38,7 @@
   & .sh.open { background: var(--accent); color: var(--accent-ink); font-weight: 500; }
   & .sh.swap { background: none; box-shadow: inset 0 0 0 1px var(--line-strong); }
   & .sum { display: flex; justify-content: space-between; padding: var(--s-4) var(--s-5); background: var(--surface); }
-  & .sum b { font-weight: 600; }
+  & .sum b { font-weight: 500; }
   & :is(.sh, .sum b) { position: relative; }
   & .view .dot { position: absolute; z-index: 1; top: -10px; right: -10px; box-shadow: 0 0 0 3px var(--bg); }
   & .view .d3 { top: 50%; right: calc(100% + var(--s-3)); translate: 0 -50%; box-shadow: 0 0 0 3px var(--surface); }

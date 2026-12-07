@@ -25,7 +25,7 @@ main > section[data-pattern="sec-product-view-layered-windows-backdrop"] { posit
     mask-image: repeating-linear-gradient(0deg, #000 0 5px, transparent 5px 8px), linear-gradient(to top, #000 10%, rgb(0 0 0 / .35) 55%, transparent 92%); mask-composite: intersect; -webkit-mask-composite: source-in; }
   & .app { position: relative; z-index: 1; width: calc((100% + var(--gutter)) * 10 / 12 - var(--gutter)); margin-inline: auto; border-radius: var(--r-md); background: var(--bg); box-shadow: 0 0 0 1px var(--line), 0 24px 56px -32px rgb(0 0 0 / .32); overflow: clip; font-size: 13px; line-height: 1.4; font-variant-numeric: tabular-nums; }
   & .top { display: flex; justify-content: space-between; align-items: center; padding: var(--s-3) var(--s-5); box-shadow: 0 1px 0 var(--line); }
-  & .top b { font-weight: 600; }
+  & .top b { font-weight: 500; }
   & .top span { color: var(--muted); }
   & .body { display: grid; grid-template-columns: 180px minmax(0, 1fr); }
   & .folders { display: grid; align-content: start; gap: 2px; padding: var(--s-4) var(--s-3); box-shadow: 1px 0 0 var(--line); }
@@ -36,13 +36,13 @@ main > section[data-pattern="sec-product-view-layered-windows-backdrop"] { posit
   & td { padding: 11px var(--s-4); white-space: nowrap; }
   & tr.on td { background: color-mix(in oklab, var(--accent) 8%, var(--bg)); }
   & .co { display: flex; align-items: center; gap: var(--s-3); font-weight: 500; }
-  & .co i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: var(--surface); font-style: normal; font-size: 11px; font-weight: 600; }
+  & .co i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: var(--surface); font-style: normal; font-size: 11px; font-weight: 500; }
   & .stage-tag { padding: 2px 8px; border-radius: 99px; background: var(--surface); }
   & .stage-tag.won { background: color-mix(in oklab, var(--accent) 16%, var(--bg)); }
   & .dim { color: var(--muted); }
   & .small { position: absolute; z-index: 2; right: calc((100% + var(--gutter)) / 12 - 48px); bottom: -48px; width: 300px; display: grid; gap: var(--s-4); padding: var(--s-5); border-radius: var(--r-md); background: var(--bg);
     box-shadow: 0 0 0 1px var(--line), 0 24px 48px -24px rgb(0 0 0 / .36); font-size: 13px; }
-  & .small b { font-size: 14px; font-weight: 600; }
+  & .small b { font-size: 14px; font-weight: 500; }
   & .in { display: grid; gap: 4px; }
   & .in span { color: var(--muted); font-size: 12px; }
   & .in p { padding: 8px 10px; border-radius: var(--r-sm); box-shadow: inset 0 0 0 1px var(--line-strong); }

@@ -25,7 +25,7 @@
   & .parts { display: grid; gap: var(--s-2); margin-top: var(--s-6); }
   & .parts label { position: relative; display: grid; gap: 2px; padding: var(--s-3) 0; cursor: pointer; color: var(--muted); transition: color var(--m-state) var(--m-ease); }
   & .parts label b { font-size: var(--t-card); font-weight: 500; transition: color var(--m-state) var(--m-ease); }
-  & .parts label:has(input:checked) b { font-weight: 600; }
+  & .parts label:has(input:checked) b { font-weight: 500; }
   & .parts label:has(input:checked) span { color: var(--ink); }
   & .parts label:is(:hover, :has(input:checked)) b { color: var(--ink); }
   & .parts input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
@@ -33,7 +33,7 @@
   & .large { grid-column: 6 / -1; display: grid; padding: var(--s-8); border-radius: var(--r-lg); background: var(--surface); }
   & .view { grid-area: 1 / 1; align-self: center; display: grid; gap: var(--s-2); padding: var(--s-5); border-radius: var(--r-md); background: var(--bg); font-size: 14px; line-height: 1.4; font-variant-numeric: tabular-nums; visibility: hidden; opacity: 0; transition: opacity var(--m-out) var(--m-out-ease), visibility 0s linear var(--m-out); }
   &:has(#om-1:checked) .view:nth-child(1), &:has(#om-2:checked) .view:nth-child(2), &:has(#om-3:checked) .view:nth-child(3) { visibility: visible; opacity: 1; transition-delay: 0s; }
-  & .ttl { display: flex; justify-content: space-between; padding: 0 var(--s-3) var(--s-3); font-weight: 600; }
+  & .ttl { display: flex; justify-content: space-between; padding: 0 var(--s-3) var(--s-3); font-weight: 500; }
   & .ttl span { font-weight: 400; color: var(--muted); }
   & .item { display: grid; grid-template-columns: minmax(0, 1fr) 120px 72px; align-items: center; gap: var(--s-4); min-height: 48px; padding: 0 var(--s-3); border-radius: var(--r-sm); }
   & .item.on { background: var(--surface); }
