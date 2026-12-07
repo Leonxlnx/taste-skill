@@ -180,6 +180,28 @@ const NAMED_SUBJECTS = [
   [/\blink index\b/, /\b(?:links?|pages|guides?|resources|docs|destinations|categories|collections|ranges?|places|routes)\b/],
 ];
 const subjectOk = (id, about) => { const name = id.replace(/-/g, ' '); return NAMED_SUBJECTS.every(([named, row]) => !named.test(name) || row.test(about)); };
+// the number of plans a price row sells (2.5.4 deal-2: a three-plan table was dealt to a shop with one price). The row's
+// own words first ("one price", "two plans", "3 tiers"), else the page's --has plans:<n>; null when neither says.
+// A pricing kit section or pattern names its count in needs.plans (a number, or words that start with one: "3 rows per
+// group"); the classes are one price (a price line, a buy box, a price board), two, and three or more
+const NUMBER_WORDS = { one: 1, single: 1, a: 1, two: 2, three: 3, four: 4, five: 5, six: 6 };
+export function rowPlans(row, content = {}) {
+  const words = (String(row.shows || '') + ' ' + String(row.text || '')).toLowerCase();
+  const m = words.match(/\b(\d|one|single|two|three|four|five|six)\s+(?:prices?|plans?|tiers?|editions?|packages?)\b(?!\s+list)/) || words.match(/\b(a)\s+(?:single\s+)?price\b(?!s|\s+list)/);
+  if (m) return Number(m[1]) || NUMBER_WORDS[m[1]] || null;
+  const n = Number(content.plans);
+  return n > 0 ? n : null;
+}
+export const planClass = n => !(Number(n) > 0) ? null : Number(n) >= 3 ? 3 : Number(n);
+export function plansOf(x) {
+  const v = x?.needs?.plans ?? x?.fits?.needs?.plans;
+  if (typeof v === 'number') return v > 0 ? v : null;
+  const lead = String(v ?? '').match(/^\s*(\d+)/);
+  return lead ? Number(lead[1]) : null;
+}
+// a price row with a known count takes only the sections of its class; a pricing section that names no count is dealt
+// only where the count is unknown
+const plansOk = (x, form, plans) => { if (!plans) return true; const own = plansOf(x); if (own === null) return form !== 'pricing'; return planClass(own) === planClass(plans); };
 const PHOTOISH = /photo|video|film|footage|portrait|picture|image/i;
 // (a name that says "without images" or "no images" asks for none)
 const materialOk = (p, content) => !PHOTOISH.test((p.id + ' ' + p.name).replace(/\b(?:without|no)[ -]images?\b/gi, '')) || content.pictures;
@@ -231,6 +253,7 @@ export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recen
     const forms = rowForms(row, content);
     if (!forms.length) continue;
     const about = (String(row.family || '') + ' ' + String(row.shows || '') + ' ' + String(row.text || '')).toLowerCase().replace(/-/g, ' ');
+    const plans = forms.includes('pricing') ? rowPlans(row, content) : null;
     let dealt = null;
     // the kit's finished sections and the library's curated patterns compete at one weight within a form (2.5.4 deal-2: the
     // kit came first, so a form with one kit section got it on every page: 77% of the dealt patterns were kit sections,
@@ -245,11 +268,11 @@ export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recen
       const before = pool.length;
       // a kit section that holds its stage (manifest big) is the page's peak: never the first row after the hero of a
       // longer page (bigPlace below), never beside a scene or a second one
-      const fit = kits.filter(m => !m.id.startsWith('hero-') && kitForm(m) === f && !taken.has(m.id) && subjectOk(m.id, about) && (!pinnedSteps(m, f) || stepsRow(row, content)) && !(m.big && (scene || ri === 0 && rows.length >= 3 || sections.some(s => kits.find(k => k.id === s.id)?.big))) && !(kitPinsAll(m) && besidePin(row.id)));
+      const fit = kits.filter(m => !m.id.startsWith('hero-') && kitForm(m) === f && !taken.has(m.id) && subjectOk(m.id, about) && plansOk(m, f, plans) && (!pinnedSteps(m, f) || stepsRow(row, content)) && !(m.big && (scene || ri === 0 && rows.length >= 3 || sections.some(s => kits.find(k => k.id === s.id)?.big))) && !(kitPinsAll(m) && besidePin(row.id)));
       for (const m of fit) pool.push([{ m, f }, away(m.id, found ? 0.5 : 1)]);
       // (a library pattern that is a kit section which holds its stage comes only as that kit section, with its rules)
       for (const p of L.patterns.sections) {
-        if (!p.deal || taken.has(p.id) || p.form !== f || fit.some(m => m.id === p.id) || kitById.get(p.id)?.big || !materialOk(p, content) || (temper === 'quiet' && livelyOnly(p)) || !subjectOk(p.id, about) || (pins(p) && besidePin(row.id))) continue;
+        if (!p.deal || taken.has(p.id) || p.form !== f || !plansOk(p, f, plans) || fit.some(m => m.id === p.id) || kitById.get(p.id)?.big || !materialOk(p, content) || (temper === 'quiet' && livelyOnly(p)) || !subjectOk(p.id, about) || (pins(p) && besidePin(row.id))) continue;
         const aff = affinity(p, kind); if (!aff) continue;
         pool.push([{ p, f }, away(p.id, aff * (found ? 0.5 : 1))]);
       }

@@ -48,6 +48,7 @@ Keep the kind and frame in the working plan. Only the section rows go into `sect
 | The product's timeline, diff, board or map | Build that view large in HTML or SVG |
 | Several uses of one product | One frame with tabs or a switcher |
 | Plans priced by quantity | Print supported prices. A meter requires several supplied rates and `--carry figures` |
+| One price, two plans, three or more | Pass `--has plans:<n>`: the deal gives a price row only sections of that count (a pricing kit section names it in `needs.plans`). One price is a price line beside the action, a buy box beside the product or a price board, never a plan table |
 | A price argument or two costs | Comparison bars or an itemised receipt |
 | A range or spec | Scale with reference points, or spec rows in type beside the product's photograph |
 | Projects, rooms or goods with facts | Case rows or an index with a fact line per item |

@@ -659,6 +659,57 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
   fs.rmSync(pd, { recursive: true, force: true });
   ok(`rhythms: ${orders} orders over ${Object.keys(RHYTHMS).length} kinds (3 or 4 each), the wide product view second in ${wideSecond}; each dealt, never twice running; six software pages in one folder ran ${seen.join(', ')}; a section plan keeps its order`);
 }
+// deal-2 item 4: a price row takes only the pricing sections of the plans the brief gives (--has plans:<n>, or the row's
+// own words): one price never gets a plan table, two plans a pair, three or more a table of three or more; a pricing kit
+// section of a builder's fragment that names one price joins the one-price row; with no count every pricing section fits
+{
+  const lib4 = await import(pathToFileURL(path.join(root, 'scripts/library.mjs')).href);
+  const kitAll = kitManifestAll(root);
+  const pricing = kitAll.filter((m) => m.form === 'pricing');
+  assert.ok(pricing.length >= 3, 'fewer than three pricing kit sections');
+  for (const m of pricing) assert.ok(lib4.plansOf(m), m.id + ': a pricing kit section names no plan count in needs.plans');
+  assert.deepEqual([lib4.rowPlans({ shows: 'one price and what it buys' }), lib4.rowPlans({ shows: 'three plans side by side' }), lib4.rowPlans({ shows: 'a price list of services' }), lib4.rowPlans({ shows: 'the plans' }, { plans: 2 }), lib4.rowPlans({ shows: 'the plans' })], [1, 2 + 1, null, 2, null]);
+  const row = (shows) => [{ id: 'price', text: 'pricing', family: 'pricing', shows }];
+  const priceDeal = (kind, plans, i, manifest = kitAll, shows = 'the plans') => dealLibrary({ kind, rows: row(shows), content: { ui: true, pictures: true, logos: true, plans }, rand: rng('plans-' + kind + '-' + plans + '-' + i), manifest }).sections.find((s) => s.row === 'price')?.id || null;
+  const classOf = (id) => lib4.planClass(lib4.plansOf(kitAll.find((m) => m.id === id) || {}));
+  const seen = {};
+  for (const kind of ['software', 'service']) for (const plans of [null, 1, 2, 3, 4]) {
+    const got = new Set();
+    for (let i = 0; i < 40; i++) {
+      const id = priceDeal(kind, plans, i);
+      if (plans) assert.ok(id === null || classOf(id) === lib4.planClass(plans), kind + ' with ' + plans + ' plans was dealt ' + id + ' (' + lib4.plansOf(kitAll.find((m) => m.id === id) || {}) + ' plans)');
+      if (id) got.add(id);
+    }
+    seen[kind + ':' + (plans || 'any')] = [...got];
+  }
+  assert.equal(seen['software:1'].length, 0, 'one price was dealt a plan table: ' + seen['software:1']);
+  assert.ok(seen['software:2'].length >= 2 && seen['software:3'].length >= 2, 'two or three plans dealt too few sections ' + JSON.stringify(seen));
+  assert.ok(seen['software:any'].length > seen['software:3'].length, 'with no count every pricing section fits');
+  // the row's own words win over the page's count
+  for (let i = 0; i < 20; i++) assert.equal(priceDeal('software', 3, i, kitAll, 'one price and what it buys'), null, 'a row saying one price was dealt a plan table');
+  // a builder's one-price section (needs.plans 1) is dealt to the one-price row, never to a three-plan row
+  const oneKit = { id: 'sec-pricing-fixture-price-line', form: 'pricing', file: 'assets/sections/x.html', kinds: ['software'], needs: { plans: 1 }, motion: [], summary: 'one price beside the action' };
+  const withOne = [...kitAll, oneKit];
+  assert.ok([...Array(20).keys()].every((i) => priceDeal('software', 1, i, withOne) === oneKit.id), 'the one-price section is not dealt to the one-price row');
+  assert.ok([...Array(40).keys()].every((i) => priceDeal('software', 3, i, withOne) !== oneKit.id), 'the one-price section was dealt to three plans');
+  // a pricing section that names no count is dealt only where the count is unknown
+  const noCount = { ...oneKit, id: 'sec-pricing-fixture-no-count', needs: {} };
+  assert.ok([...Array(40).keys()].every((i) => priceDeal('software', 3, i, [...kitAll, noCount]) !== noCount.id), 'a pricing section with no count was dealt to three plans');
+  // the plan: --has plans:1 prints the one-price line and deals no plan table; plans:2 deals a pair
+  const pd = fs.mkdtempSync(path.join(temp, 'plans-'));
+  fs.mkdirSync(path.join(pd, '.taste-skill'), { recursive: true });
+  const rowsTxt = ['#hero | shows the app window | family hero', '#view | shows the board | family wide-product-view', '#price | shows the plans | family pricing', '#faq | shows questions | family faq', '#close | shows nothing | family closing-action'].join('\n');
+  fs.writeFileSync(path.join(pd, 'sections.txt'), rowsTxt);
+  const planWith = (n, seed) => { const r = spawnSync(process.execPath, [path.join(root, 'scripts/start.mjs'), 'plan', '--seed', seed, '--no-recent', '--redeal', '--page', 'software', '--trade', 'saas', '--has', 'ui,plans:' + n, '--section-plan', path.join(pd, 'sections.txt')], { cwd: pd, encoding: 'utf8', windowsHide: true, timeout: 60000 }); assert.equal(r.status, 0, r.stderr); return { out: r.stdout, p: JSON.parse(fs.readFileSync(path.join(pd, '.taste-skill/plan.json'), 'utf8')) }; };
+  const one = planWith(1, 'plans-one');
+  assert.match(one.out, /^  plans +one price: set it as a price line/m, 'the PLAN does not print the one-price line');
+  assert.ok(!(one.p.patterns?.sections || []).some((s) => s.form === 'pricing' && classOf(s.id) !== 1), 'plans:1 was dealt a plan table: ' + JSON.stringify(one.p.patterns?.sections));
+  const two = planWith(2, 'plans-two');
+  assert.match(two.out, /^  plans +two plans side by side/m);
+  assert.ok((two.p.patterns?.sections || []).filter((s) => s.form === 'pricing').every((s) => classOf(s.id) === 2), 'plans:2 was dealt ' + JSON.stringify(two.p.patterns?.sections));
+  fs.rmSync(pd, { recursive: true, force: true });
+  ok(`pricing by plan count: ${pricing.length} pricing kit sections each name their count; one price ${seen['software:1'].length} plan tables (a one-price section of a fragment always), two plans ${seen['software:2'].join(', ')}, three ${seen['software:3'].join(', ')}, no count ${seen['software:any'].length} sections; the row's words win; the PLAN prints the line of the count`);
+}
 // one more section keeps the deal (r11 Pebble: re-running the plan with one more section dealt everything again); another
 // input still deals a new one
 {

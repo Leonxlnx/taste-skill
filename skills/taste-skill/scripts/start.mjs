@@ -1069,7 +1069,9 @@ if (cmd === 'deal') {
     : rhythm.sequence.map((f, i) => ({ id: 'section ' + (i + 1) + ' (' + f + ')', text: f.replace(/-/g, ' '), family: f, shows: '' })).filter((r, i) => i > 0 && r.family !== 'closing-action');
   const libContent = { pictures: ['photo', 'archive', 'setting', 'product', 'film', 'art'].some(a => assets.has(a)) || [...assets].some(a => /^(?:pictures|photos):\d+$/.test(a)) || carry.has('photos') || page === 'gaming',
     ui: assets.has('ui'), logos: [...assets].some(a => /^logos(?::\d+)?$/.test(a)),
-    steps: carry.has('steps'), list: carry.has('list'), figures: carry.has('figures'), words: carry.has('words'), locations: locationCount(briefWords, assets) };
+    steps: carry.has('steps'), list: carry.has('list'), figures: carry.has('figures'), words: carry.has('words'), locations: locationCount(briefWords, assets),
+    // the plans the brief sells (--has plans:<n>): a price row takes the pricing sections of that count (library.mjs rowPlans)
+    plans: Math.max(0, ...[...assets].map(a => /^plans:(\d+)$/.exec(a)?.[1] || 0).map(Number)) || null };
   const { dealLibrary, dealBig, sceneRow, patternLines, MOVE_ATTRS, PIN_MOVES } = await import('./library.mjs');
   const sceneMetaOf = id => { try { return JSON.parse(fs.readFileSync(path.join(skill, 'assets/scenes', id, 'meta.json'), 'utf8')); } catch { return {}; } };
   const dealMotion = exclude => run(path.join(here, 'moments.mjs'), ['pick', ...common, '--temper', temper, ...(opt('motion') === 'ask' ? ['--motion','ask'] : []), '--scene', 'deal', '--has', has,
@@ -1331,7 +1333,11 @@ if (cmd === 'deal') {
   line('widths', rhythm.rules + (physical ? ' Set data-physical on html. Draw the object with illustrate or use the picture ladder. Give it five of twelve columns or more and 420px height. At 1440px start copy within 200px below navigation when the hero is shorter than the viewport.' : ''));
   if (rows.length) line('mapped', rhythm.mapped.map(({subject,family,width}) => subject + ' (' + family + ', ' + width + ')').join(' → '));
 
-  if (!physical && (rhythm.families.includes('pricing') || rhythm.sequence.includes('pricing'))) line('plans','Give each plan its supplied inclusions, price and action in a full column or card.');
+  // the price row by the number of plans the brief gives (2.5.4 deal-2): one price is never a plan table
+  if (!physical && (rhythm.families.includes('pricing') || rhythm.sequence.includes('pricing'))) line('plans', libContent.plans === 1 ? 'one price: set it as a price line beside the action, a buy box beside the product or a price board with its terms; never a plan table of one column.'
+    : libContent.plans === 2 ? 'two plans side by side, each with its supplied inclusions, price and action.'
+    : libContent.plans ? libContent.plans + ' plans: give each its supplied inclusions, price and action in a full column or card.'
+    : 'Give each plan its supplied inclusions, price and action in a full column or card. Pass --has plans:<n> with the number of plans the brief gives, so the dealt price section fits it (one price takes a price line, a buy box or a price board).');
   line('views',(physical ? views.join(', ') : views.map(f=>'assets/ui/'+f).join(', ')+'; tools/device.mjs for the frame, tools/chart.mjs for a chart') + ' · pair ' + viewPairs.join(', ') + '.');
   line('temper', temper + ': ' + temperWhy + (expressive
     ? '. Set data-temper="' + temper + '" on <html> and enable the expressive.css line in starter.html. Every expressive move names its source in the game or brand on the plan comment ("torn edge: the game\'s menus are paper"); no source, no move. Permissions, limits and the never list: ' + ref + '/references/expressive.md'
