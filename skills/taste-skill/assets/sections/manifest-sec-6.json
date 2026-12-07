@@ -383,5 +383,24 @@
    "state:a pill shows one department's group"
   ],
   "summary": "A heading beside department pills with counts; under it the roles in counted groups, each role a row across the grid (title, place with a pin, hours); a pill shows one group."
+ },
+ {
+  "id": "sec-careers-region-links-per-role",
+  "file": "assets/sections/sec-careers-region-links-per-role.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "careers",
+  "needs": {
+   "roles": "5-10 in groups, each open in 1-3 places",
+   "words": "a two-part heading"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger"
+  ],
+  "summary": "A deep section: a two-tone heading, then groups by department; each role's row ends in one link per city it is open in instead of an apply button."
  }
 ]
