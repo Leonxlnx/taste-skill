@@ -508,5 +508,31 @@
    "scroll:sticky"
   ],
   "summary": "One full-bleed photograph holds still for about a screen and a half while the words pass over it: first a very large two-line headline in white at the upper left, then a light card in columns 8 to 12 with a title, two lines and one button; then the photograph leaves with the section."
+ },
+ {
+  "id": "sec-photo-story-statement-then-wide-square",
+  "file": "assets/sections/sec-photo-story-statement-then-wide-square.html",
+  "kinds": [
+   "studio",
+   "place",
+   "service"
+  ],
+  "form": "photo-story",
+  "needs": {
+   "chapters": "2-3 chapters: a statement of 6-8 words, one text link and a project's name, place and year",
+   "photos": "one large calm photograph per chapter, wide or square",
+   "demoPhotos": [
+    "assets/photos/img/m62122014-2400.webp",
+    "assets/photos/img/m61682773-2400.webp"
+   ]
+  },
+  "motion": [
+   "hover:line",
+   "reveal:clip",
+   "reveal:lines",
+   "reveal:up",
+   "scroll:parallax"
+  ],
+  "summary": "Statement, picture, statement, picture: each chapter is one statement at about 40px in the right half with a text link and the project's name and year beside it, the left half left empty, then one photograph across all twelve columns, nearly a screen tall, with nothing on it."
  }
 ]
