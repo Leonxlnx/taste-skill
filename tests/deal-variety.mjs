@@ -8,6 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { loadHeroes } from '../skills/taste-skill/scripts/lib/hero-sig.mjs';
 import { kitManifest as kitManifestAll } from '../skills/taste-skill/scripts/lib/kit-manifest.mjs';   // manifest.json and its manifest-*.json fragments
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../skills/taste-skill');
@@ -92,7 +93,7 @@ for (const kind of kindsToRun) {
     // on its own (audit-1: it forced the headline above the window), only a lively game's world on its photo hero
     assert.deepEqual(Object.keys(p).sort(), [...keys, 'heroScale', ...(p.heroAlign ? ['heroAlign'] : []), ...(p.heroBook ? ['bookPlace'] : []), ...(p.hero === 'place' ? ['heroForm'] : []), ...((p.temper !== 'quiet' && kind==='gaming' && p.hero==='photo') ? ['heroVariant'] : [])].sort());
     {
-      const entry = JSON.parse(fs.readFileSync(path.join(root, 'assets/layout/heroes.json'), 'utf8')).heroes.find(h => h.id === p.hero);
+      const entry = loadHeroes(path.join(root, 'assets/layout')).heroes.find(h => h.id === p.hero);
       assert((entry.scales || ['quiet']).includes(p.heroScale), kind + '/' + i + ': scale ' + p.heroScale + ' is not one ' + p.hero + ' takes');
       if (p.heroAlign) assert(entry.aligns.includes(p.heroAlign), kind + '/' + i + ': alignment ' + p.heroAlign + ' is not one ' + p.hero + ' takes');
       assert(new RegExp('^  hero size    ' + p.heroScale + ' \\(data-hero-scale="' + p.heroScale + '"', 'm').test(printed), kind + '/' + i + ': no hero size line');

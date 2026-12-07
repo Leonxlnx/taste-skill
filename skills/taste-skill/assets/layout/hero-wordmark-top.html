@@ -1,0 +1,110 @@
+<!doctype html>
+<!-- layout v4 demo: hero-wordmark-top (heroes-c.json "wordmark-top"). type: service. fonts: besley.  -->
+<html lang="en" data-type="service" data-radius="sharp" data-buttons="solid">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="site-kind" content="other">
+<title>Solvik: interior architects in Bergen</title>
+<meta name="description" content="Interior architects in Bergen. Timber rooms for cabins, houses and small hotels along the west coast of Norway.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Besley:wght@400..700&family=Albert+Sans:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../ui/cards.css">
+<link rel="stylesheet" href="layout.css">
+<link rel="stylesheet" href="heroes-c.css">
+<style>
+:root {
+  --p-bg: #f4f1ea; --p-surface: #e8e3d8; --p-ink: #1c1a16; --p-muted: #4c4840; --p-accent: #7a4a25; --p-accent-ink: #ffffff; --p-action: #1c1a16; --p-action-ink: #f4f1ea; --p-inv-bg: #1c1a16; --p-inv-surface: #27241f; --p-inv-ink: #f4f1ea; --p-inv-muted: #b3ada0; --p-inv-accent: #dba777; --p-inv-accent-ink: #1c1a16; --p-inv-action: #f4f1ea; --p-inv-action-ink: #1c1a16;
+  --font-display: "Besley", Georgia, serif; --font-text: "Albert Sans", system-ui, sans-serif;
+  --display-weight: 500; --display-tracking: -0.012em; --display-tracking-xl: -.012em; --ly-scale: 1;
+}
+.rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); }
+.rows .rows__value { font-variant-numeric: tabular-nums; }
+.quote-card { display: grid; gap: var(--s-5); align-content: center; padding: var(--s-7); border-radius: var(--r-lg); background: var(--surface); margin: 0; align-self: stretch; }
+.quote-card blockquote { font: var(--display-weight) var(--t-h3)/1.3 var(--font-display); letter-spacing: -0.012em; font-size: clamp(20px, 1.6vw, 26px); }
+.quote-card figcaption { font-size: var(--t-small); color: var(--muted); }
+@media (max-width: 1023px) { .quote-card { margin-top: var(--s-7); padding: var(--s-6); } }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="nav__logo" href="#top" aria-label="Solvik"><span class="mark" data-mark="ring" aria-hidden="true"></span></a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#rooms">Rooms</a></div>
+      <div class="nav__item"><a class="nav__link" href="#rooms">Practice</a></div>
+      <div class="nav__item"><a class="nav__link" href="#rooms">Journal</a></div>
+      <div class="nav__item"><a class="nav__link" href="#close">Contact</a></div>
+    </nav>
+    <div class="nav__actions">
+      
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero hero--wordmark-top" data-caps style="--hc-n: 6; --hc-em: .8" data-enter="still" aria-labelledby="hero-h" data-hero-scale="display">
+    <div class="wrap"><div class="hero-text hero__in">
+      <h1 id="hero-h" data-lettering aria-label="Solvik"><span>S</span><span>o</span><span>l</span><span>v</span><span>i</span><span>k</span></h1>
+      <div class="hero__band">
+        <figure class="hero__media"><img src="../photos/img/m62126290-2400.webp" alt="Timber-lined living room with low sofas facing a wall of windows on a lake" data-source="library-m62126290" data-subject="room" fetchpriority="high"></figure>
+        <div class="hero__side">
+          <p class="hero__lead">Interior architects in Bergen. Timber rooms for cabins, houses and small hotels on the west coast.</p>
+          <a class="btn btn--secondary" href="#rooms">See the rooms</a>
+          <figure class="hero__card"><img src="../photos/img/m61782491-1200.webp" alt="Timber roof beams and copper pendant lamps over a stone wall" data-source="library-m61782491" data-subject="detail"><figcaption><span>Boathouse, Os</span><span>2026</span></figcaption></figure>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+<section class="section ground-surface" id="rooms" aria-labelledby="rooms-h">
+    <div class="wrap grid">
+      <div class="span-6">
+        <div class="section-head">
+          <h2 id="rooms-h">Recent rooms</h2>
+          <p class="lead">Drawn, detailed and followed on site until the last lamp hangs.</p>
+        </div>
+        <ul class="rows">
+          <li><span class="rows__name">Lake house, Voss<small>Living room and kitchen in pine</small></span><span class="rows__value">2026</span></li>
+          <li><span class="rows__name">Boathouse, Os<small>One room under old beams</small></span><span class="rows__value">2026</span></li>
+          <li><span class="rows__name">Hotel Fjordgløtt<small>Fourteen rooms and a breakfast hall</small></span><span class="rows__value">2025</span></li>
+          <li><span class="rows__name">Cabin, Kvamskogen<small>Reading room facing the woods</small></span><span class="rows__value">2024</span></li>
+        </ul>
+      </div>
+      <figure class="quote-card span-5 start-8">
+        <blockquote>“They drew the window seat three times until the lake sat right in it. We read there every evening.”</blockquote>
+        <figcaption>Ingrid Aasen, Voss</figcaption>
+      </figure>
+    </div>
+  </section>
+<section class="section closing" data-family="closing-action" id="close" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head"><h2 id="close-h">Tell us about your room</h2></div>
+      <a class="btn btn--primary btn--xl" href="#top">Write to the studio</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer" aria-label="Footer"><div class="wrap">
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-5">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>Solvik</a>
+        </div>
+        <div class="span-3 start-7 footer__col"><h4>Studio</h4><ul><li>Skostredet 9, Bergen</li><li><a href="#close">Contact</a></li></ul></div>
+        <div class="span-3 footer__col"><h4>Solvik</h4><ul><li><a href="#rooms">Rooms</a></li><li><a href="#rooms">Practice</a></li><li><a href="#rooms">Journal</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Solvik Interiørarkitekter AS</span>
+        <details class="credits"><summary>Photographs: Wikimedia Commons</summary><p>Timber living room and roof beams (CC0), via Wikimedia Commons.</p></details>
+      </div>
+    </div>
+  </div>
+</footer>
+<script type="module" src="../system.js"></script>
+<script type="module" src="layout.js"></script>
+</body>
+</html>

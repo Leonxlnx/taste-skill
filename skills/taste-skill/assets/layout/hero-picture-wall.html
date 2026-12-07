@@ -1,0 +1,137 @@
+<!doctype html>
+<!-- layout v4 demo: hero-picture-wall (heroes-d.json "picture-wall"). type: place (a Saturday market). fonts: newsreader. palette: cobalt-on-sand. -->
+<html lang="en" data-type="place" data-radius="soft" data-buttons="solid">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="site-kind" content="other">
+<title>Wharf Market: forty stalls by the canal in Sheffield, every Saturday</title>
+<meta name="description" content="A Saturday market of forty stalls at Kelham Wharf, Sheffield: bread, cheese, coffee, flowers, pizza and wine, 9:00 to 15:00.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..600&family=Hanken+Grotesk:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../ui/cards.css">
+<link rel="stylesheet" href="layout.css">
+<link rel="stylesheet" href="heroes-d.css">
+<style>
+:root {
+  --p-bg: #ffffff; --p-surface: #ebebeb; --p-ink: #343840; --p-muted: #4c4c4c;
+  --p-accent: #062b8a; --p-accent-ink: #ffffff; --p-action: #062b8a; --p-action-ink: #ffffff;
+  --p-inv-bg: #343840; --p-inv-surface: #40444c; --p-inv-ink: #ffffff; --p-inv-muted: #e4e4e4;
+  --p-inv-accent: #ffffff; --p-inv-accent-ink: #111111; --p-inv-action: #ffffff; --p-inv-action-ink: #111111;
+  --font-display: "Newsreader", Georgia, serif; --font-text: "Hanken Grotesk", system-ui, sans-serif;
+  --display-weight: 400; --display-tracking: -0.018em;
+}
+.stalls__photo { position: relative; overflow: hidden; border-radius: var(--r-lg); aspect-ratio: 4 / 3; background: var(--surface); }
+.stalls__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 1023px) { .stalls__photo { margin-top: var(--s-7); } }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="nav__logo" href="#top">Wharf Market</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#stalls" aria-current="page">Stalls</a></div>
+      <div class="nav__item"><a class="nav__link" href="#stalls">Visit</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="#stalls">Trade with us</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--picture-wall" data-enter="still" aria-labelledby="hero-h" data-hero-scale="quiet">
+    <div class="wrap"><div class="hero-text pw" data-edge-free>
+      <div class="pw-say">
+        <h1 id="hero-h">Forty stalls by the canal, every Saturday</h1>
+        <p class="hero__lead pw-line" data-rest="Kelham Wharf, Sheffield, from 9:00 to 15:00">Kelham Wharf, Sheffield, from 9:00 to 15:00</p>
+        <p class="btn-row"><a class="btn btn--primary" href="#stalls">Plan your visit</a></p>
+      </div>
+        <a class="pw-tile" href="#stalls" data-name="Fold Bakehouse, cinnamon buns"><img src="../photos/img/m64480682-1200.webp" alt="Cinnamon buns piled on a plate on a wooden table" loading="eager" data-source="library-m64480682" data-subject="cinnamon buns"></a>
+        <a class="pw-tile pw-tile--tall pw-tile--l" href="#stalls" data-name="Lowfield Coffee, flat whites"><img src="../photos/img/m61713885-1200.webp" alt="Hands pouring steamed milk into a paper cup" loading="eager" data-source="library-m61713885" data-subject="flat whites"></a>
+        <a class="pw-tile" href="#stalls" data-name="Ivy and Lark, carnations"><img src="../photos/img/m61808808-1200.webp" alt="Buckets of red and white carnations at a flower stall" loading="eager" data-source="library-m61808808" data-subject="carnations"></a>
+        <a class="pw-tile" href="#stalls" data-name="Ember Pizza, wood-fired pizza"><img src="../photos/img/m61660665-1200.webp" alt="Pizza with rocket, olives and peppers on a wooden peel" loading="eager" data-source="library-m61660665" data-subject="wood-fired pizza"></a>
+        <a class="pw-tile" href="#stalls" data-name="Dale Cheese, cheese wheels"><img src="../photos/img/m62054126-1200.webp" alt="Two wheels of cheese on a stone shelf" loading="eager" data-source="library-m62054126" data-subject="cheese wheels"></a>
+        <span class="pw-blank" aria-hidden="true"></span>
+        <a class="pw-tile" href="#stalls" data-name="Hollin Farm, squash and roots"><img src="../photos/img/m61771912-1200.webp" alt="Three butternut squash on a grey linen cloth" loading="eager" data-source="library-m61771912" data-subject="squash and roots"></a>
+        <a class="pw-tile" href="#stalls" data-name="Fold Bakehouse, loaves"><img src="../photos/img/m61662406-1200.webp" alt="Hands holding two sugared loaves on paper" loading="eager" data-source="library-m61662406" data-subject="loaves"></a>
+        <a class="pw-tile" href="#stalls" data-name="Shore Oysters, oysters"><img src="../photos/img/m61665868-1200.webp" alt="Opened oysters on coarse salt with pink pepper" loading="eager" data-source="library-m61665868" data-subject="oysters"></a>
+        <a class="pw-tile" href="#stalls" data-name="Ivy and Lark, market flowers"><img src="../photos/img/m61810454-1200.webp" alt="Chrysanthemums and dahlias in buckets at a flower market" loading="eager" data-source="library-m61810454" data-subject="market flowers"></a>
+        <a class="pw-tile" href="#stalls" data-name="Hollin Farm, eggs"><img src="../photos/img/m62047006-1200.webp" alt="Brown and blue eggs on a crumpled linen cloth" loading="eager" data-source="library-m62047006" data-subject="eggs"></a>
+        <span class="pw-blank" aria-hidden="true"></span>
+        <a class="pw-tile" href="#stalls" data-name="Nata Stand, custard tarts"><img src="../photos/img/m106905779-1200.webp" alt="Custard tarts cooling on a wire rack" loading="eager" data-source="library-m106905779" data-subject="custard tarts"></a>
+        <a class="pw-tile" href="#stalls" data-name="Lowfield Coffee, pour over"><img src="../photos/img/m61874604-1200.webp" alt="Hands pouring filter coffee at a wooden bar" loading="eager" data-source="library-m61874604" data-subject="pour over"></a>
+        <a class="pw-tile" href="#stalls" data-name="Oliva, olives"><img src="../photos/img/m62052193-1200.webp" alt="Black olives in a wooden bowl with a wooden scoop" loading="lazy" data-source="library-m62052193" data-subject="olives"></a>
+        <a class="pw-tile" href="#stalls" data-name="Rye House, rye"><img src="../photos/img/m61664789-1200.webp" alt="Halved rye loaves on a floured board from above" loading="lazy" data-source="library-m61664789" data-subject="rye"></a>
+        <span class="pw-blank" aria-hidden="true"></span>
+        <a class="pw-tile" href="#stalls" data-name="Ivy and Lark, peonies"><img src="../photos/img/m61805384-1200.webp" alt="Pink and white peonies in a vase on a green checked cloth" loading="lazy" data-source="library-m61805384" data-subject="peonies"></a>
+        <a class="pw-tile" href="#stalls" data-name="Dale Cheese, cheese boards"><img src="../photos/img/m61666260-1200.webp" alt="Blue cheese, figs and walnuts on a dark board" loading="lazy" data-source="library-m61666260" data-subject="cheese boards"></a>
+        <a class="pw-tile" href="#stalls" data-name="Ember Pizza, the oven"><img src="../photos/img/m62311875-1200.webp" alt="Wood-fired oven with a fire burning inside, the cook working behind it" loading="lazy" data-source="library-m62311875" data-subject="the oven"></a>
+        <a class="pw-tile" href="#stalls" data-name="Rye House, croissants"><img src="../photos/img/m61660046-1200.webp" alt="Croissants on a baking tray just out of the oven" loading="lazy" data-source="library-m61660046" data-subject="croissants"></a>
+        <a class="pw-tile" href="#stalls" data-name="Lowfield Coffee, beans by the bag"><img src="../photos/img/m61713130-1200.webp" alt="Two hands holding a heap of roasted coffee beans" loading="lazy" data-source="library-m61713130" data-subject="beans by the bag"></a>
+        <a class="pw-tile pw-tile--tall pw-tile--r" href="#stalls" data-name="Kelham Brew, dark beer"><img src="../photos/img/m61876136-1200.webp" alt="Dark beer in a tulip glass on a barrel-top table" loading="lazy" data-source="library-m61876136" data-subject="dark beer"></a>
+        <span class="pw-blank" aria-hidden="true"></span>
+        <a class="pw-tile" href="#stalls" data-name="Fold Bakehouse, market loaves"><img src="../photos/img/m45733773-1200.webp" alt="Crusty loaves heaped on a checked cloth at a market" loading="lazy" data-source="library-m45733773" data-subject="market loaves"></a>
+        <a class="pw-tile" href="#stalls" data-name="Ivy and Lark, tulips"><img src="../photos/img/m61809166-1200.webp" alt="White tulips laid on brown paper on a wooden bench" loading="lazy" data-source="library-m61809166" data-subject="tulips"></a>
+        <a class="pw-tile" href="#stalls" data-name="Pasta Rossi, fresh pasta"><img src="../photos/img/m62125591-1200.webp" alt="Bowl of pasta on a wooden table with a glass behind" loading="lazy" data-source="library-m62125591" data-subject="fresh pasta"></a>
+        <a class="pw-tile" href="#stalls" data-name="Nata Stand, biscuits"><img src="../photos/img/m61666549-1200.webp" alt="Hands laying biscuits on a baking tray" loading="lazy" data-source="library-m61666549" data-subject="biscuits"></a>
+        <span class="pw-blank" aria-hidden="true"></span>
+        <a class="pw-tile" href="#stalls" data-name="Lowfield Coffee, espresso"><img src="../photos/img/m99398571-1200.webp" alt="Espresso running from a double spout into two brown cups" loading="lazy" data-source="library-m99398571" data-subject="espresso"></a>
+        <a class="pw-tile" href="#stalls" data-name="Hollin Farm, roast vegetables"><img src="../photos/img/m61667822-1200.webp" alt="Plate of roast vegetables beside folded napkin and cutlery on dark wood" loading="lazy" data-source="library-m61667822" data-subject="roast vegetables"></a>
+        <a class="pw-tile" href="#stalls" data-name="Ivy and Lark, roses"><img src="../photos/img/m61777844-1200.webp" alt="Wrapped bouquet of peach roses on a white cloth" loading="lazy" data-source="library-m61777844" data-subject="roses"></a>
+        <a class="pw-tile" href="#stalls" data-name="Rye House, pains au chocolat"><img src="../photos/img/m61663184-1200.webp" alt="Rows of pains au chocolat on bakery trays" loading="lazy" data-source="library-m61663184" data-subject="pains au chocolat"></a>
+        <span class="pw-blank" aria-hidden="true"></span>
+        <a class="pw-tile" href="#stalls" data-name="Cellar Door, wine by the glass"><img src="../photos/img/m62049760-1200.webp" alt="Glass of red wine on a terrace table at dusk with lights behind" loading="lazy" data-source="library-m62049760" data-subject="wine by the glass"></a>
+        <a class="pw-tile" href="#stalls" data-name="Rye House, sourdough"><img src="../photos/img/m61660299-1200.webp" alt="Dark sourdough loaves on a table with flowers behind" loading="lazy" data-source="library-m61660299" data-subject="sourdough"></a>
+        <a class="pw-tile" href="#stalls" data-name="Lowfield Coffee, cortado"><img src="../photos/img/m61714055-1200.webp" alt="Cortado glass on a wooden tray in soft light" loading="lazy" data-source="library-m61714055" data-subject="cortado"></a>
+        <a class="pw-tile" href="#stalls" data-name="Ivy and Lark, hydrangeas"><img src="../photos/img/m61805416-1200.webp" alt="Pink hydrangea in a glass vase on a wooden table with a checked cloth" loading="lazy" data-source="library-m61805416" data-subject="hydrangeas"></a>
+        <a class="pw-tile" href="#stalls" data-name="Pasta Rossi, dough"><img src="../photos/img/m61667266-1200.webp" alt="Hand crumbling dough over a glass bowl on a dark table" loading="lazy" data-source="library-m61667266" data-subject="dough"></a>
+        <a class="pw-tile" href="#stalls" data-name="Ivy and Lark, roses by the tub"><img src="../photos/img/m61362458-1200.webp" alt="Pink roses in a white tub on a wooden floor" loading="lazy" data-source="library-m61362458" data-subject="roses by the tub"></a>
+        <a class="pw-tile" href="#stalls" data-name="Cellar Door, small plates"><img src="../photos/img/m61664191-1200.webp" alt="Two small plates and a glass of white wine on a wooden table" loading="lazy" data-source="library-m61664191" data-subject="small plates"></a>
+        <a class="pw-tile" href="#stalls" data-name="Fold Bakehouse, pastry classes"><img src="../photos/img/m126382736-1200.webp" alt="Cubes of butter on a heap of flour on a worktop" loading="lazy" data-source="library-m126382736" data-subject="pastry classes"></a>
+    </div></div>
+  </section>
+
+  <section class="section" id="stalls" aria-labelledby="stalls-h">
+    <div class="wrap grid grid--middle">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="stalls-h">Come hungry, bring a bag</h2>
+          <p class="lead">Bakers, growers, roasters and cooks from within forty miles. Most stalls take cards; a few still like cash.</p>
+        </div>
+        <dl class="hours">
+          <dt>Every Saturday</dt><dd>9:00 to 15:00</dd>
+          <dt>Parking</dt><dd>Green Lane, free after 10:00</dd>
+          <dt>Tram</dt><dd>Shalesmoor, five minutes</dd>
+        </dl>
+      </div>
+      <div class="span-6 start-7">
+        <div class="stalls__photo"><img src="../photos/img/m62289413-1200.webp" alt="Buns and loaves behind the glass of a bakery counter" loading="lazy" data-source="library-m62289413" data-subject="bakery counter"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer" aria-label="Footer"><div class="wrap">
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-5">
+          <a class="nav__logo" href="#top">Wharf Market</a>
+        </div>
+        <div class="span-3 start-7 footer__col"><h4>Market</h4><ul><li><a href="#stalls">Stalls</a></li><li><a href="#stalls">Trade with us</a></li></ul></div>
+        <div class="span-3 footer__col"><h4>Find us</h4><ul><li>Kelham Wharf</li><li>Sheffield</li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Wharf Market</span>
+        <details class="credits"><summary>Photographs: 31 photographers, via Wikimedia Commons</summary><p>Lum3n.com, Tim Wright, Alisa Anton, David Nuescheler, Alexander Maasch, Gemma Evans, Roman Kraft, Paula Borowska, Erol Ahmed, Rachael Gorjestani, Jason Goh, Nathan Dumlao, Clem Onojeghuo, Toa Heftiba, Jez Timms, Cathal Mac an Bheatha, Olia Gozha, Alice Donovan Rouse, Edar, Izzy Boscawen, Kari Shea, Chevanon Photography, Adam Jaime, Lizzie, Mink Mingle, Serge Esteve, Kim Cruickshanks, Gaelle Marcel, Stefan Johnson, markusspiske and Rhett Noonan (all CC0), via Wikimedia Commons.</p></details>
+      </div>
+    </div>
+  </div>
+</footer>
+<script type="module" src="../system.js"></script>
+<script type="module" src="layout.js"></script>
+<script src="heroes-d.js" defer></script>
+</body>
+</html>

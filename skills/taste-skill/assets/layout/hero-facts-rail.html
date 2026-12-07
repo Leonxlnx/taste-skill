@@ -1,0 +1,113 @@
+<!doctype html>
+<!-- layout demo: hero-facts-rail (heroes-a.json "facts-rail"). The headline and one button on the foot of the picture; under the picture one row of four facts on the page ground. type: place. fonts: bricolage. -->
+<html lang="en" data-type="place" data-radius="sharp" data-ground="paper" data-buttons="block">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kaari Sauna: a public sauna on the harbour in Helsinki</title>
+<meta name="description" content="A public sauna on the harbour in Helsinki: a smoke sauna, a wood sauna and steps into the sea. Open daily, from €16.">
+<meta name="site-kind" content="other"><meta name="page-type" content="place"><meta name="page-kind" content="place">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..600&family=Figtree:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../ui/cards.css">
+<link rel="stylesheet" href="layout.css">
+<link rel="stylesheet" href="heroes-a.css">
+<style>
+:root {
+  --p-bg: #f1efe9; --p-surface: #e4e0d6; --p-ink: #1b1a18; --p-muted: #44423e;
+  --p-accent: #9a4a2a; --p-accent-ink: #ffffff; --p-action: #1b1a18; --p-action-ink: #f1efe9;
+  --p-inv-bg: #1b1a18; --p-inv-surface: color-mix(in oklab, #1b1a18 88%, white); --p-inv-ink: #f1efe9; --p-inv-muted: #b9bcbe;
+  --p-inv-accent: #e9a37f; --p-inv-accent-ink: #1b1a18; --p-inv-action: #f1efe9; --p-inv-action-ink: #1b1a18;--font-display: "Bricolage Grotesque", system-ui, sans-serif; --font-text: "Figtree", system-ui, sans-serif; --display-weight: 400; --display-tracking: -0.02em; --display-tracking-xl: -0.035em;
+}
+.rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="nav__logo" href="#top">Kaari Sauna</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#sauna">Saunas</a></div>
+      <div class="nav__item"><a class="nav__link" href="#sauna">Prices</a></div>
+      <div class="nav__item"><a class="nav__link" href="#sauna">Restaurant</a></div>
+      <div class="nav__item"><a class="nav__link" href="#visit">Visit</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#book">Book a visit</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero hero--facts-rail" data-enter="fade" aria-labelledby="hero-h" data-hero-scale="large">
+    <img class="hero__bg" src="../photos/img/m149899110-1800.webp" alt="Sauna stones glowing red inside the stove" style="--ly-pos: 50% 46%; --ly-pos-phone: 50% 50%" fetchpriority="high" data-source="stand-in" data-subject="sauna stove">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__text" data-enter-copy>
+        <h1 id="hero-h">A public sauna on the harbour</h1>
+        <div class="btn-row"><a class="btn btn--primary" href="#book">Book a visit</a></div>
+      </div>
+      <dl class="hero__rail">
+        <div><dt>Open today</dt><dd>7:00 to 22:00</dd></div>
+        <div><dt>Saunas, one of them smoke</dt><dd>Three</dd></div>
+        <div><dt>The sea this week</dt><dd>8 °C</dd></div>
+        <div><dt>Two hours, with a towel</dt><dd>From €16</dd></div>
+      </dl>
+    </div></div>
+  </section>
+
+<section class="section" id="sauna" aria-labelledby="sauna-h">
+    <div class="wrap grid grid--top">
+      <div class="span-6">
+        <div class="section-head">
+          <h2 id="sauna-h">Three saunas and the sea</h2>
+          <p>A towel, a locker and tea are in the price.</p>
+        </div>
+        <ul class="rows">
+          <li><span class="rows__name">Two hours, any day<small>Smoke sauna, wood sauna and the steps into the sea</small></span><span class="rows__value">€24</span></li>
+          <li><span class="rows__name">Morning ticket<small>In before ten on a weekday</small></span><span class="rows__value">€16</span></li>
+          <li><span class="rows__name">Ten visits<small>Valid for a year, shared with friends</small></span><span class="rows__value">€190</span></li>
+          <li><span class="rows__name">The small sauna, private<small>Up to eight people, by the hour</small></span><span class="rows__value">€120</span></li>
+        </ul>
+      </div>
+      <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: .8"><img src="../photos/img/m169646709-1200.webp" alt="A wooden headrest on a folded linen towel on a sauna bench" loading="lazy" data-source="stand-in" data-subject="sauna bench"></figure>
+    </div>
+  </section>
+<section class="section closing" data-family="closing-action" id="book" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head"><h2 id="close-h">Book two hours</h2></div>
+      <a class="btn btn--primary btn--xl" href="mailto:hello@kaari.example">Book a visit</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer footer--visit" id="visit" aria-label="Footer"><div class="wrap">
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-4">
+          <address class="footer__address">Laivakatu, Helsinki</address>
+          <p><a class="link" href="https://www.openstreetmap.org/search?query=Laivakatu%2C%20Helsinki">Get directions</a></p>
+        </div>
+        <div class="span-6 start-7 stack-4">
+          <h4>Opening hours</h4>
+          <dl class="hours" data-tz="Europe/Helsinki"><dt data-days="mon-fri">Monday to Friday</dt><dd>7:00 to 22:00</dd><dt data-days="sat,sun">Saturday and Sunday</dt><dd>9:00 to 23:00</dd></dl>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Kaari Sauna</span>
+        <details class="credits"><summary>Photographs by Omegaosiris and MKFI (CC0, public domain)</summary><p>Sauna stove by Omegaosiris (CC0); sauna bench by MKFI (Public Domain Mark); both via Wikimedia Commons.</p></details>
+      </div>
+    </div>
+  </div>
+</footer>
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--secondary" href="https://www.openstreetmap.org/search?query=Laivakatu%2C%20Helsinki">Directions</a>
+  <a class="btn btn--primary" href="mailto:hello@kaari.example">Book a visit</a>
+</nav>
+<script type="module" src="../system.js"></script>
+<script type="module" src="layout.js"></script>
+<script type="module" src="heroes-a.js"></script>
+</body>
+</html>

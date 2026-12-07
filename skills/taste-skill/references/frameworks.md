@@ -35,7 +35,7 @@ has rendered and hydrated the page, from the root layout, as module scripts in t
 ```jsx
 'use client'; // Next.js App Router; a Vite React app needs no directive
 import { useEffect } from 'react';
-const KIT = ['/assets/system.js', '/assets/motion/motion.js', '/assets/layout/layout.js'];
+const KIT = ['/assets/system.js', '/assets/motion/motion.js', '/assets/layout/layout.js'];   // then the hero's own script when the PLAN names one (/assets/layout/heroes-<g>.js)
 export default function Kit() {
   useEffect(() => {
     for (const src of KIT) {

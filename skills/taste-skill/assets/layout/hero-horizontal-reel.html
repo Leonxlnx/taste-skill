@@ -1,0 +1,112 @@
+<!doctype html>
+<!-- layout v4 demo: hero-horizontal-reel (heroes-d.json "horizontal-reel"). type: service (a landscape studio). fonts: literata. palette: olive-on-bone (the third dealt for a studio: the earth tones answer the meadows and timber in the photographs). -->
+<html lang="en" data-type="service" data-radius="soft" data-buttons="solid">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="site-kind" content="other">
+<title>Atelier Arve: paths and huts for the high Alps</title>
+<meta name="description" content="Atelier Arve is a landscape studio in Chamonix: mountain paths, boardwalks, bridges and huts, built with the valleys they stand in.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400..700&family=Figtree:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../ui/cards.css">
+<link rel="stylesheet" href="layout.css">
+<link rel="stylesheet" href="heroes-d.css">
+<style>
+:root {
+  --p-bg: #fdfdfd; --p-surface: #e9e9e9; --p-ink: #3d4038; --p-muted: #4b4b4b;
+  --p-accent: #3e5004; --p-accent-ink: #ffffff; --p-action: #3e5004; --p-action-ink: #ffffff;
+  --p-inv-bg: #38450f; --p-inv-surface: #445121; --p-inv-ink: #fdfdfd; --p-inv-muted: #f2f2f2;
+  --p-inv-accent: #fdfdfd; --p-inv-accent-ink: #111111; --p-inv-action: #fdfdfd; --p-inv-action-ink: #111111;
+  --font-display: "Literata", Georgia, serif; --font-text: "Figtree", system-ui, sans-serif;
+  --display-weight: 400; --display-tracking: -0.02em; --display-tracking-xl: -0.02em;
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="nav__logo" href="#top">Atelier Arve</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#top" aria-current="page">Projects</a></div>
+      <div class="nav__item"><a class="nav__link" href="#studio">Studio</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="#contact">Contact</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--horizontal-reel" data-pattern="horizontal-reel" data-enter="still" aria-labelledby="hero-h" data-hero-scale="quiet">
+    <div class="rl-track" data-scroll="pan" data-edge-free tabindex="0" role="region" aria-label="Five projects, one card at a time">
+      <article class="rl-card" aria-label="1 of 5: The boardwalk at Les Mottets" data-name="The boardwalk at Les Mottets" data-meta="A path across the plain, 2025">
+        <span class="rl-pic"><img src="../photos/img/m62070952-1200.webp" srcset="../photos/img/m62070952-1200.webp 1200w, ../photos/img/m62070952-1800.webp 1800w" sizes="(min-width: 1024px) 62vw, 125vw" alt="A timber boardwalk crossing a dry plain toward snowy mountains" fetchpriority="high" loading="eager" data-source="library-m62070952" data-subject="the boardwalk"></span>
+      </article>
+      <article class="rl-card" aria-label="2 of 5: Hut above Argentière" data-name="Hut above Argentière" data-meta="Shelter for twelve, larch and stone, 2025">
+        <span class="rl-pic"><img src="../photos/img/m62229696-1200.webp" alt="A timber hut on an alpine meadow of crocuses under a dark sky" loading="eager" data-source="library-m62229696" data-subject="hut above Argentiere"></span>
+      </article>
+      <article class="rl-card" aria-label="3 of 5: A path over the moss" data-name="A path over the moss" data-meta="Nine kilometres, Val Ferret, 2024">
+        <span class="rl-pic"><img src="../photos/img/m62197902-1200.webp" alt="A path through mossy hills with snow on the far ridge" loading="lazy" data-source="library-m62197902" data-subject="moss path"></span>
+      </article>
+      <article class="rl-card" aria-label="4 of 5: The larch walk" data-name="The larch walk" data-meta="Steps and a viewing deck, Champex, 2023">
+        <span class="rl-pic"><img src="../photos/img/m71418747-1200.webp" alt="Golden larches on a mountainside under a blue sky" loading="lazy" data-source="library-m71418747" data-subject="larch walk"></span>
+      </article>
+      <article class="rl-card" aria-label="5 of 5: A new roof for a hay barn" data-name="A new roof for a hay barn" data-meta="Hand-split shingles, Vallorcine, 2023">
+        <span class="rl-pic"><img src="../photos/img/m61491388-1200.webp" alt="An old shingled hut with flower boxes on a green slope" loading="lazy" data-source="library-m61491388" data-subject="hay barn"></span>
+      </article>
+    </div>
+    <div class="wrap rl-wrap">
+      <div class="hero-text rl-words">
+        <h1 id="hero-h">Paths and huts for the high Alps</h1>
+        <p class="hero__lead">A landscape studio in Chamonix. Five recent projects, left to right.</p>
+        <p class="btn-row"><a class="btn btn--primary" href="#contact">Start a project</a></p>
+      </div>
+      <div class="rl-bar">
+        <p class="rl-count" aria-live="polite"><span class="rl-now">1</span> / 5</p>
+        <span class="rl-line" aria-hidden="true"><span></span></span>
+        <p class="rl-cap" aria-hidden="true"><span class="rl-cap__name">The boardwalk at Les Mottets</span><span class="rl-cap__meta">A path across the plain, 2025</span></p>
+        <p class="rl-arrows">
+          <button type="button" class="rl-go" data-go="-1" aria-label="Previous project"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4.5 6.5 10l5.5 5.5"/></svg></button>
+          <button type="button" class="rl-go" data-go="1" aria-label="Next project"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4.5l5.5 5.5L8 15.5"/></svg></button>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="studio" aria-labelledby="studio-h">
+    <div class="wrap">
+      <div class="grid rl-studio">
+        <div class="span-6">
+          <h2 id="studio-h">Six of us, working above 1,500 metres</h2>
+          <p class="rl-studio__p">Landscape architects and a carpenter. We draw, cost and raise paths, bridges and huts for communes and alpine clubs.</p>
+          <p class="btn-row rl-more" id="contact"><a class="btn btn--primary" href="#contact">Write to the studio</a></p>
+        </div>
+        <figure class="span-5 start-8 rl-studio__pic"><img src="../photos/img/m61681532-1200.webp" alt="Hands marking a larch board on the workshop floor" loading="lazy" data-source="library-m61681532" data-subject="marking a board"></figure>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer" aria-label="Footer"><div class="wrap">
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-5">
+          <a class="nav__logo" href="#top">Atelier Arve</a>
+        </div>
+        <div class="span-3 start-7 footer__col"><h4>Studio</h4><ul><li>Chamonix-Mont-Blanc</li><li>Visits by appointment</li></ul></div>
+        <div class="span-3 footer__col"><h4>Work</h4><ul><li><a href="#top">Projects</a></li><li><a href="#studio">Studio</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Atelier Arve</span>
+        <details class="credits"><summary>Photographs: Kimson Doan, Dawid Zawiła and others, via Wikimedia Commons</summary><p>Kimson Doan, Dawid Zawiła, Gemma Evans, Tommy Rau, Iva Balk and Igor Ovsyannykov (all CC0), via Wikimedia Commons.</p></details>
+      </div>
+    </div>
+  </div>
+</footer>
+<script type="module" src="../system.js"></script>
+<script type="module" src="layout.js"></script>
+<script src="heroes-d.js" defer></script>
+</body>
+</html>

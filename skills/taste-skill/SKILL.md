@@ -237,8 +237,9 @@ world within the limits of `expressive.md`, each naming its source.
 
 5. **Build.** Copy the kit into the page once at the start from the installed skill folder, never from a working copy of the skill repository. Copy `assets/starter.html` to `index.html`. In it set `<html lang data-type data-radius data-buttons data-density
    data-pictures data-motion>`, the metas, the head block (`system.md`, Head) and the nav class. Link directly unless several related destinations share a panel; copy only the
-   `<section class="hero …" data-enter>` of the dealt `assets/layout/hero-<id>.html` and make
-   every word and picture the client's; move the dealt close and footer out of their
+   `<section class="hero …" data-enter>` of the dealt `assets/layout/hero-<id>.html`, with the
+   attributes and files the PLAN's hero line names (a group template's stylesheet comes with the
+   palette command's links, its script after `layout.js`), and make every word and picture the client's; move the dealt close and footer out of their
    `<template>`s and delete the rest. Content sections are `main > section` with one `.wrap`, h2 first. The close (a final form or booking panel counts) and its ground are the last section of main; the footer follows with the name, links and legal line. Count hero and close.
    Read `references/craft.md` once before the first visual. A visual is not finished when it shows
    the idea; it is finished when its close-up passes the finish checklist there. Build the

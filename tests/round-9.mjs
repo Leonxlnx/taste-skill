@@ -180,7 +180,7 @@ if (want('help')) {
   const lint = spawnSync(process.execPath, [path.join(SKILL, 'scripts/copy-lint.mjs'), page, '--json'], { cwd, encoding: 'utf8', windowsHide: true, timeout: 60000 });
   assert.ok([0, 1].includes(lint.status) && Array.isArray(JSON.parse(lint.stdout).files), 'copy-lint without --help lints: ' + lint.stderr);
   const deal = spawnSync(process.execPath, [path.join(SKILL, 'assets/layout/deal.mjs'), '--type', 'place', '--json', '--no-recent'], { cwd, encoding: 'utf8', windowsHide: true, timeout: 60000 });
-  assert.equal(JSON.parse(deal.stdout).hero.id, 'place', 'deal.mjs without --help deals');
+  assert.ok(JSON.parse(deal.stdout).hero.types.place > 0, 'deal.mjs without --help deals');
   ok('without --help the scripts run as before (copy-lint lints, deal.mjs deals)');
 }
 

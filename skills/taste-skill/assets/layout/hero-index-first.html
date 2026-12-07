@@ -1,0 +1,93 @@
+<!doctype html>
+<!-- layout v4 demo: hero-index-first (heroes-d.json "index-first"). type: service (a design studio). fonts: albert. palette: putty-black-teal. -->
+<html lang="en" data-type="service" data-radius="sharp" data-buttons="solid">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="site-kind" content="other">
+<title>Holm Vey: lamps, chairs and rooms from a studio in Copenhagen</title>
+<meta name="description" content="Holm Vey is a design studio in Copenhagen. Lamps and chairs made in small runs, and rooms for houses, cabins and libraries.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../ui/cards.css">
+<link rel="stylesheet" href="layout.css">
+<link rel="stylesheet" href="heroes-d.css">
+<style>
+:root {
+  --p-bg: #fcfcfc; --p-surface: #e8e8e8; --p-ink: #0a0a0a; --p-muted: #4a4a4a;
+  --p-accent: #08809f; --p-accent-ink: #000000; --p-action: #08809f; --p-action-ink: #000000;
+  --p-inv-bg: #0a0a0a; --p-inv-surface: #171717; --p-inv-ink: #fcfcfc; --p-inv-muted: #aeaeae;
+  --p-inv-accent: #08809f; --p-inv-accent-ink: #000000; --p-inv-action: #08809f; --p-inv-action-ink: #000000;
+  --font-display: "Albert Sans", system-ui, sans-serif; --font-text: "Albert Sans", system-ui, sans-serif;
+  --display-weight: 400; --display-tracking: -0.02em; --display-tracking-xl: -0.02em;
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="nav__logo" href="#top">Holm Vey</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#top" aria-current="page">Work</a></div>
+      <div class="nav__item"><a class="nav__link" href="#more">Lighting</a></div>
+      <div class="nav__item"><a class="nav__link" href="#more">Furniture</a></div>
+      <div class="nav__item"><a class="nav__link" href="#more">Rooms</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="#studio">Studio</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--index-first" data-enter="still" aria-labelledby="hero-h" data-hero-scale="quiet">
+    <div class="wrap"><div class="hero-text ix">
+      <div class="ix-head">
+        <h1 id="hero-h">Lamps, chairs and rooms from a studio in Copenhagen</h1>
+        <p class="ix-act"><a class="btn btn--primary" href="#studio">Visit the studio</a></p>
+      </div>
+      <ul class="ix-grid" aria-label="Recent work">
+        <li><a class="ix-work" href="#more"><span class="ix-pic"><img src="../photos/img/m61804803-1200.webp" alt="Wall lamp over a small round side table against a white wall" fetchpriority="high" loading="eager" data-source="library-m61804803" data-subject="wall lamp 02"></span><span class="ix-cap"><b>Wall lamp 02</b><span>Lighting, 2025</span></span></a></li>
+        <li><a class="ix-work" href="#more"><span class="ix-pic"><img src="../photos/img/m61715593-1200.webp" alt="Bentwood chair at a round wooden table with a cup in a pale room" loading="eager" data-source="library-m61715593" data-subject="bentwood chair"></span><span class="ix-cap"><b>Bentwood chair</b><span>Furniture, 2024</span></span></a></li>
+        <li><a class="ix-work" href="#more"><span class="ix-pic"><img src="../photos/img/m61716739-1200.webp" alt="Timber-lined cabin room with armchairs facing tall windows on the woods" loading="eager" data-source="library-m61716739" data-subject="cabin at tisvilde"></span><span class="ix-cap"><b>Cabin at Tisvilde</b><span>Rooms, 2024</span></span></a></li>
+        <li><a class="ix-work" href="#more"><span class="ix-pic"><img src="../photos/img/m62118191-1200.webp" alt="Black floor lamp against a sage green wall" style="object-position: 72% 50%" loading="lazy" data-source="library-m62118191" data-subject="floor lamp 01"></span><span class="ix-cap"><b>Floor lamp 01</b><span>Lighting, 2023</span></span></a></li>
+        <li><a class="ix-work" href="#more"><span class="ix-pic"><img src="../photos/img/m61845609-1200.webp" alt="Black and white moulded chair in a bright room" loading="lazy" data-source="library-m61845609" data-subject="shell chair"></span><span class="ix-cap"><b>Shell chair</b><span>Furniture, 2023</span></span></a></li>
+        <li><a class="ix-work" href="#more"><span class="ix-pic"><img src="../photos/img/m61879446-1200.webp" alt="Reading corner with a bentwood armchair, a side table and a lamp" loading="lazy" data-source="library-m61879446" data-subject="reading room, frederiksberg"></span><span class="ix-cap"><b>Reading room, Frederiksberg</b><span>Rooms, 2022</span></span></a></li>
+      </ul>
+    </div></div>
+  </section>
+
+  <section class="section" id="more" aria-labelledby="more-h">
+    <div class="wrap">
+      <h2 id="more-h" class="ix-more-h">Earlier work</h2>
+      <ul class="ix-grid ix-grid--more">
+        <li><a class="ix-work" href="#more"><span class="ix-pic"><img src="../photos/img/m61845505-1200.webp" alt="Patterned mid-century armchair beside a floor lamp in a white room" fetchpriority="high" loading="eager" data-source="library-m61845505" data-subject="lounge chair"></span><span class="ix-cap"><b>Lounge chair</b><span>Furniture, 2022</span></span></a></li>
+        <li><a class="ix-work" href="#more"><span class="ix-pic"><img src="../photos/img/m61802737-1200.webp" alt="Pale desk with a black wall lamp and cards on a leaning ladder" loading="eager" data-source="library-m61802737" data-subject="desk lamp 03"></span><span class="ix-cap"><b>Desk lamp 03</b><span>Lighting, 2021</span></span></a></li>
+        <li><a class="ix-work" href="#more"><span class="ix-pic"><img src="../photos/img/m62122886-1200.webp" alt="Two yellow armchairs and a round table before a tall window" loading="eager" data-source="library-m62122886" data-subject="window room, aarhus"></span><span class="ix-cap"><b>Window room, Aarhus</b><span>Rooms, 2021</span></span></a></li>
+      </ul>
+      <p class="btn-row ix-all"><a class="btn btn--secondary" href="#top">See all 64 pieces</a></p>
+    </div>
+  </section>
+</main>
+<footer class="footer" aria-label="Footer" id="studio"><div class="wrap">
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-5">
+          <a class="nav__logo" href="#top">Holm Vey</a>
+        </div>
+        <div class="span-3 start-7 footer__col"><h4>Studio</h4><ul><li>Strandgade, Copenhagen</li><li>Visits by appointment</li></ul></div>
+        <div class="span-3 footer__col"><h4>Work</h4><ul><li><a href="#more">Lighting</a></li><li><a href="#more">Furniture</a></li><li><a href="#more">Rooms</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Holm Vey</span>
+        <details class="credits"><summary>Photographs: Atilla Taskiran, Ryan Riggins and others, via Wikimedia Commons</summary><p>Atilla Taskiran, Ryan Riggins, Drew Coffman, David van Dijk, Andrew Jasso, Kari Shea, Tim Wright, Breather and Michael Browning (all CC0), via Wikimedia Commons.</p></details>
+      </div>
+    </div>
+  </div>
+</footer>
+<script type="module" src="../system.js"></script>
+<script type="module" src="layout.js"></script>
+</body>
+</html>

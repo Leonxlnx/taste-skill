@@ -24,7 +24,8 @@ const PLACES = ['foot', 'words', 'section', 'nav', 'ride'];
 // ---------------------------------------------------------------- the deal
 const deal = path.join(root, 'assets/layout/deal.mjs');
 const booking = ['--type', 'place', '--kind', 'place', '--has', 'photo', '--action', 'booking', '--booking', 'table'];
-const stats = node([deal, ...booking, '--stats', '1500']);
+// the place hero's own five places (fold-heroes: a place deals the place hero among every template that takes a place)
+const stats = node([deal, ...booking, '--hero', 'place', '--stats', '1500']);
 assert.equal(stats.status, 0, stats.stderr);
 const shares = line => Object.fromEntries([...(stats.stdout.match(new RegExp('^' + line + ': (.*)$', 'm')) || [, ''])[1].matchAll(/(\w+) (\d+)%/g)].map(m => [m[1], +m[2]]));
 const fresh = shares('booking bar places, a new folder each'), row = shares('booking bar places, in a row \\(away from the last page\'s\\)');
@@ -51,8 +52,13 @@ const kept = JSON.parse(node([deal, ...booking, '--book-place', 'nav', '--json']
 assert.equal(kept.bookPlace, 'nav');
 const none = JSON.parse(node([deal, '--type', 'place', '--kind', 'place', '--has', 'photo', '--json']).stdout);
 assert.equal(none.book, false); assert.equal(none.bookPlace, undefined);
+// any other template on a booking page takes the bar outside its hero: the band after it, the nav's panel or the ride
+const other = node([deal, ...booking, '--hero', 'diptych', '--stats', '600']);
+assert.equal(other.status, 0, other.stderr);
+const otherPlaces = Object.keys(Object.fromEntries([...(other.stdout.match(/^booking bar places, a new folder each: (.*)$/m) || [, ''])[1].matchAll(/(\w+) (\d+)%/g)].map(m => [m[1], +m[2]])));
+assert.deepEqual(otherPlaces.sort(), ['nav', 'ride', 'section'], 'a template other than the place hero takes the bar outside its hero: ' + otherPlaces.join(', '));
 // the words column holds the fields only where it has room: never with the bleed panel or the foot's calm corner
-for (const form of ['bleed', 'foot']) for (let i = 0; i < 25; i++) assert.notEqual(JSON.parse(node([deal, ...booking, '--form', form, '--json']).stdout).bookPlace, 'words', form + ' takes no words place');
+for (const form of ['bleed', 'foot']) for (let i = 0; i < 25; i++) assert.notEqual(JSON.parse(node([deal, ...booking, '--hero', 'place', '--form', form, '--json']).stdout).bookPlace, 'words', form + ' takes no words place');
 ok(`the deal: every place about even (a new folder each: ${PLACES.map(p => p + ' ' + fresh[p] + '%').join(', ')}), never the last page's in a row (${seen.join(', ')}), a kept one as given, words only beside room`);
 
 // the plan prints it, records it, and a second plan run with the same inputs keeps it

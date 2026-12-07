@@ -5414,6 +5414,8 @@ function lib(itemContext) {
   function checkHeadingLines(view, first, out, vw) {
     for (const [el, r] of view) {
       if (!el.matches('h1, h2, h3') || !first(seen.hlines, el, r) || inDrawn(el) || inFixed(el)) continue;
+      // the stepped hero (assets/layout/heroes-c.css) sets its second line on the split line on purpose: a dealt template
+      if (el.matches('h1') && el.closest('main > .hero--stepped-type')) continue;
       // a picture set in the line (the editorial hero's pills, .ly-pic) is part of the line it starts
       const pics = [...el.querySelectorAll('img, picture, svg, video, .ly-pic')].filter((m) => !(m.parentElement && m.parentElement.closest('svg, picture, .ly-pic'))).map((m) => m.getBoundingClientRect()).filter((q) => q.width >= 4 && q.height >= 4);
       const rs = deepLines(el, true).sort((a, b) => a.top - b.top), ls = [];
@@ -6737,7 +6739,9 @@ function lib(itemContext) {
   function measure(stop) {
     fresh();
     const vw = vwNow(), vh = innerHeight;
-    const out = { stop, scrollY: Math.round(scrollY), vw, vh, maxScroll: Math.max(0, Math.round(document.scrollingElement.scrollHeight - vh)), docWidth: document.documentElement.scrollWidth, findings: [], grid: [], buttons: [], contrast: [], sections: [], pairs: [], nav: null, navSig: null, grounds: [], photos: [], credits: [], fakes: [], centred: [], ink: [], body: [], visuals: [], errors: [] };
+    // the title-page and masthead heroes hold the page's navigation in the first screen (heroes-c.css)
+    const heroNavEl = stop === 0 ? document.querySelector('main > .hero:is(.hero--title-page, .hero--masthead) :is(nav, .hero__nav, .hero__contents)') : null;
+    const out = { heroNav: !!(heroNavEl && heroNavEl.querySelectorAll('a[href]').length >= 3), stop, scrollY: Math.round(scrollY), vw, vh, maxScroll: Math.max(0, Math.round(document.scrollingElement.scrollHeight - vh)), docWidth: document.documentElement.scrollWidth, findings: [], grid: [], buttons: [], contrast: [], sections: [], pairs: [], nav: null, navSig: null, grounds: [], photos: [], credits: [], fakes: [], centred: [], ink: [], body: [], visuals: [], errors: [] };
     let view = [];
     for (const el of document.body.querySelectorAll('*')) {
       if (SKIP.has(el.tagName) || isSvgPart(el)) continue;
@@ -8018,6 +8022,7 @@ function lib(itemContext) {
       // a sticky stack of sheets (the kit's data-scroll="stack", assets/sections) is one card drawn again on purpose
       if (p.closest('section[data-own]') || p.matches('[data-pattern] [data-scroll="stack"]')) continue;
       if (p.children.length < 3 || inFixed(p) || p.closest(FRAG) || inChrome(p, 'footer')) continue;
+      if (p.matches('main > .hero--headline-photo-strip .hero__strip')) continue;   // the dealt template's picture strip
       const kids = [...p.children].filter((k) => !SKIP.has(k.tagName) && visible(k));
       const cards = kids.filter((k) => { const q = k.getBoundingClientRect(); return q.width >= 140 && q.height >= 90 && q.width < vw * 0.9 && (k.matches(FRAG + ', [data-fx]') || k.querySelector(FRAG + ', [data-fx], img, video, canvas')) && (surface(k) || k.matches('[data-fx], .card, .panel, .tile, .frame') || k.querySelector('[data-fx], .panel, .frame')); });
       if (cards.length < 3 || cards.length < kids.length - 2 || seenG.has(p)) continue;
@@ -10605,7 +10610,7 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
   const fxObs = []; // every effect ground seen, with how flat it read
   const btnSeen = new Set(); // buttons already read against their ground (button-contrast)
   let frame = null, restingProbe = null, previewEvidence = {};
-  let vw = width, vh = height, docWidth = width, stops = 0, held = [], PG = null, copy = null, secCount = 0;
+  let vw = width, vh = height, docWidth = width, stops = 0, held = [], PG = null, copy = null, secCount = 0, heroNav = false;
   let tm0 = Date.now(); const TM = (n) => { if (process.env.CC_TIMING) { console.error(`  [${width}] ${n}: ${((Date.now() - tm0) / 1000).toFixed(1)} s`); } tm0 = Date.now(); };
   const safe = async (name, fn) => { try { return await fn(); } catch (e) { lose(errors, name, e); return null; } };
   // a box in page coordinates, put on the measured screen that shows the most of it
@@ -10784,6 +10789,7 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
       const m = await tab.eval(`window.__cc.measure(${k})`, 120000);
       vw = m.vw; vh = m.vh; docWidth = Math.max(docWidth, m.docWidth); stopY[k] = m.scrollY; stops = k + 1;
       if (k === 0) secCount = m.sections.length;
+      if (k === 0) heroNav = !!m.heroNav;
       shots[k] = await tab.shot();
       if (keepStops) writeFile(join(outDir, `${width}-stop-${String(k).padStart(2, '0')}.jpg`), Buffer.from(shots[k], 'base64'));
       takePage(errors, m.errors, `stop ${k}: `);
@@ -11261,7 +11267,7 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
         if (lopsidedNav(dl, dr)) { const inL = Math.abs(dl) > Math.abs(dr); const o = inL ? n0.items.find((x) => x.rect.left === L0) : n0.items.find((x) => x.rect.left + x.rect.width === R0);
           F.push({ check: 'nav', sev: 'WARN', id: o.id, sel: o.sel, text: o.text, stop: 0, rects: n0.items.map((x) => x.rect), msg: `the nav is lopsided: its ${inL ? 'first item starts' : 'last item ends'} ${Math.round(Math.abs(inL ? dl : dr))}px ${(inL ? dl : dr) > 0 ? 'inside' : 'outside'} the content's edge (${inL ? cl : cr}px), while its ${inL ? 'last ends' : 'first starts'} on the other edge`, fix: 'start the nav\'s first item and end its last on the content\'s two edges' }); }
       } }
-    if (!navs.some((n) => n.stop === 0) && secCount >= 3) F.push({ check: 'nav', sev: 'FAIL', id: 0, sel: '(the first screen)', text: '', stop: 0, rects: [], msg: 'no nav bar across the top of the first screen (a header with the brand, the section links and the main action)' });
+    if (!navs.some((n) => n.stop === 0) && secCount >= 3 && !heroNav) F.push({ check: 'nav', sev: 'FAIL', id: 0, sel: '(the first screen)', text: '', stop: 0, rects: [], msg: 'no nav bar across the top of the first screen (a header with the brand, the section links and the main action)' });
     // nav-family: one type family and size in the nav's links; one form on every screen
     {
       const sig0 = navSigs.find(Boolean);

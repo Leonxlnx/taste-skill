@@ -1,0 +1,99 @@
+<!doctype html>
+<!-- layout v4 demo: hero-masthead (heroes-c.json "masthead"). type: place. fonts: zilla-heavy.  -->
+<html lang="en" data-type="place" data-radius="sharp" data-buttons="solid">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="site-kind" content="other">
+<title>Val Arda: the valley paper, winter 2026/27</title>
+<meta name="description" content="Snow, lifts, rooms and what is on in Val Arda, a ski valley of four villages. The valley paper comes out every morning at seven.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Rethink+Sans:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../ui/cards.css">
+<link rel="stylesheet" href="layout.css">
+<link rel="stylesheet" href="heroes-c.css">
+<style>
+:root {
+  --p-bg: #f6f3ec; --p-surface: #eae5d9; --p-ink: #14202b; --p-muted: #44505a; --p-accent: #b3261e; --p-accent-ink: #ffffff; --p-action: #14202b; --p-action-ink: #f6f3ec; --p-inv-bg: #14202b; --p-inv-surface: #1f2c38; --p-inv-ink: #f6f3ec; --p-inv-muted: #aeb7bf; --p-inv-accent: #ff9c8f; --p-inv-accent-ink: #14202b; --p-inv-action: #f6f3ec; --p-inv-action-ink: #14202b;
+  --font-display: "Zilla Slab", Georgia, serif; --font-text: "Rethink Sans", system-ui, sans-serif;
+  --display-weight: 700; --display-tracking: -0.01em; --display-tracking-xl: -.01em; --ly-scale: 1;
+}
+.rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); }
+.rows .rows__value { font-variant-numeric: tabular-nums; }
+.quote-card { display: grid; gap: var(--s-5); align-content: center; padding: var(--s-7); border-radius: var(--r-lg); background: var(--surface); margin: 0; align-self: stretch; }
+.quote-card blockquote { font: var(--display-weight) var(--t-h3)/1.3 var(--font-display); letter-spacing: -0.012em; font-size: clamp(20px, 1.6vw, 26px); }
+.quote-card figcaption { font-size: var(--t-small); color: var(--muted); }
+@media (max-width: 1023px) { .quote-card { margin-top: var(--s-7); padding: var(--s-6); } }
+</style>
+</head>
+<body>
+
+
+<main id="top">
+<section class="hero hero--masthead" style="--hc-n: 8; --hc-em: .5" data-enter="still" aria-labelledby="hero-h" data-hero-scale="display">
+    <div class="wrap"><div class="hero-text hero__in">
+      <div class="hero__mast">
+        <p class="hero__note">Monday 7 December<br>Winter paper no. 12</p>
+        <h1 id="hero-h" data-lettering>Val Arda</h1>
+        <p class="hero__note">142 cm at the top<br>14 of 16 lifts open</p>
+      </div>
+      <nav class="hero__nav" aria-label="Main"><a href="#today">Snow</a><a href="#today">Lifts</a><a href="#today">Stay</a><a href="#today">Eat</a><a href="#today">What's on</a></nav>
+      <figure class="hero__media"><img src="../photos/img/m61895670-2400.webp" alt="Wide snowy valley with a village and ski runs below white peaks" data-source="library-m61895670" data-subject="landscape" style="--ly-pos: 50% 62%" fetchpriority="high"></figure>
+      <div class="hero__foot">
+        <p class="hero__story">Fresh snow down to the village overnight</p>
+        <p class="hero__lead">Twenty centimetres fell before six. The Corva run opens at nine, groomed top to bottom.</p>
+        <a class="btn btn--secondary" href="#today">Read today's report</a>
+      </div>
+    </div></div>
+  </section>
+
+<section class="section ground-surface" id="today" aria-labelledby="today-h">
+    <div class="wrap grid">
+      <div class="span-6">
+        <div class="section-head">
+          <h2 id="today-h">Today in the valley</h2>
+          <p class="lead">Measured at seven, checked again at noon.</p>
+        </div>
+        <ul class="rows">
+          <li><span class="rows__name">Corva<small>Top station, 2,410 m</small></span><span class="rows__value">142 cm</span></li>
+          <li><span class="rows__name">Pian Alto<small>Middle station, 1,860 m</small></span><span class="rows__value">96 cm</span></li>
+          <li><span class="rows__name">Arda village<small>Valley floor, 1,240 m</small></span><span class="rows__value">38 cm</span></li>
+          <li><span class="rows__name">Night run<small>Fridays, lit until ten</small></span><span class="rows__value">Open</span></li>
+        </ul>
+      </div>
+      <figure class="quote-card span-5 start-8">
+        <blockquote>“We read the paper at breakfast and were on the first chair by a quarter to nine.”</blockquote>
+        <figcaption>Marta Lindqvist, guest since 2019</figcaption>
+      </figure>
+    </div>
+  </section>
+<section class="section closing" data-family="closing-action" id="close" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head"><h2 id="close-h">Plan a week in the valley</h2></div>
+      <a class="btn btn--primary btn--xl" href="#top">Find a room</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer" aria-label="Footer"><div class="wrap">
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-5">
+          <a class="nav__logo" href="#top">Val Arda</a>
+        </div>
+        <div class="span-3 start-7 footer__col"><h4>Valley</h4><ul><li><a href="#today">Snow report</a></li><li><a href="#today">Lifts and runs</a></li><li><a href="#today">Rooms</a></li></ul></div>
+        <div class="span-3 footer__col"><h4>Paper</h4><ul><li>Out every morning at seven</li><li><a href="#close">By email</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Consorzio Val Arda</span>
+        <details class="credits"><summary>Photograph: Wikimedia Commons</summary><p>Snowy valley with a village (CC0), via Wikimedia Commons.</p></details>
+      </div>
+    </div>
+  </div>
+</footer>
+<script type="module" src="../system.js"></script>
+<script type="module" src="layout.js"></script>
+</body>
+</html>

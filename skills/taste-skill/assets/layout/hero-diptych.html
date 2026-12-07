@@ -1,0 +1,92 @@
+<!doctype html>
+<!-- layout v4 demo: hero-diptych (heroes-b.json "diptych"). type: place (a mountain lodge). fonts: instrument-serif. photos: two library frames, one close (a bed) and one wide (the dining room), stand-ins for the client's own. -->
+<html lang="en" data-type="place" data-radius="soft" data-buttons="pill">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="site-kind" content="other">
+<title>Haus Arven, Pontresina: twelve rooms and a dining room at 1,900 metres</title>
+<meta name="description" content="A small mountain lodge above Pontresina. Twelve rooms, half board, and dinner at seven facing the glacier.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Instrument+Sans:wdth,wght@75..100,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../ui/cards.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="layout.css">
+<link rel="stylesheet" href="heroes-b.css">
+<style>
+:root {
+  --p-bg: #f7f7f4; --p-surface: #e9eae6; --p-ink: #16202a; --p-muted: #47505a;
+  --p-accent: #1f3a4f; --p-accent-ink: #ffffff; --p-action: #16202a; --p-action-ink: #ffffff;
+  --p-inv-bg: #16202a; --p-inv-surface: #222d38; --p-inv-ink: #f7f7f4; --p-inv-muted: #b8bec4;
+  --p-inv-accent: #a9c2d6; --p-inv-accent-ink: #16202a; --p-inv-action: #f7f7f4; --p-inv-action-ink: #16202a;
+  --font-display: "Instrument Serif", Georgia, serif; --font-text: "Instrument Sans", system-ui, sans-serif;
+  --display-weight: 400; --display-tracking: -0.012em; --display-tracking-xl: -0.016em; --ly-scale: 1.12;
+}
+.rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="nav__logo" href="#top">Haus Arven</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#stay">Rooms</a></div>
+      <div class="nav__item"><a class="nav__link" href="#stay">Dining</a></div>
+      <div class="nav__item"><a class="nav__link" href="#stay">Winter</a></div>
+      <div class="nav__item"><a class="nav__link" href="#visit">Getting here</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="#stay">DE / EN</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--diptych colour-half" data-enter="fade" aria-labelledby="hero-h" data-hero-scale="quiet">
+    <div class="edge-photo hb-dip__pic" data-enter-media><img src="img/photo-m61879398-1800.webp" srcset="img/photo-m61879398-1200.webp 1200w, img/photo-m61879398-1800.webp 1800w" sizes="(max-width: 767px) 180vw, (max-width: 1023px) 205vw, 87vw" width="1800" height="1200" alt="A made bed with white pillows against a dark blue wall" style="--ly-pos: 88% 50%; --ly-pos-phone: 100% 50%" fetchpriority="high" decoding="async" data-source="library-057" data-subject="room"></div>
+    <div class="edge-photo hb-dip__pic" data-enter-media><img src="img/photo-m61638395-1800.webp" srcset="img/photo-m61638395-1200.webp 1200w, img/photo-m61638395-1800.webp 1800w" sizes="(max-width: 767px) 180vw, (max-width: 1023px) 205vw, 87vw" width="1800" height="1190" alt="The dining room's long tables under a lantern, the window full of snowy peaks" style="--ly-pos: 0% 50%" decoding="async" data-source="library-057" data-subject="dining room"></div>
+    <div class="wrap"><div class="hero-text hb-dip__labels" data-enter-copy>
+      <div class="hb-dip__label hero__text">
+        <h1 id="hero-h">Twelve quiet rooms at 1,900 metres</h1>
+        <a class="hb-dip__go" href="#stay">Book a room</a>
+      </div>
+      <div class="hb-dip__label">
+        <p class="hb-dip__title">Dinner at seven, facing the glacier</p>
+        <a class="hb-dip__go" href="#stay">See the menu</a>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="stay" aria-labelledby="stay-h">
+    <div class="wrap grid">
+      <div class="span-6">
+        <div class="section-head"><h2 id="stay-h">Half board in every room</h2>
+          <p>Breakfast from half past seven, one dinner menu at seven, and a cold supper for late arrivals. Open in winter and summer.</p></div>
+      </div>
+      <div class="span-5 start-8">
+        <ul class="rows">
+          <li><span class="rows__name">Single room<small>Facing the valley</small></span><span class="rows__value">CHF 180</span></li>
+          <li><span class="rows__name">Double room<small>Facing the glacier, with a bath</small></span><span class="rows__value">CHF 290</span></li>
+          <li><span class="rows__name">Corner room<small>Two windows and a stove</small></span><span class="rows__value">CHF 340</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer" id="visit" aria-label="Footer"><div class="wrap">
+  <div class="closing__links">
+    <div class="grid">
+      <div class="span-6 stack-5"><a class="nav__logo" href="#top">Haus Arven</a></div>
+      <div class="span-3 start-7 footer__col"><h4>Getting here</h4><ul><li>Twenty minutes on foot from Pontresina station</li><li>Luggage brought up by the house</li></ul></div>
+      <div class="span-3 footer__col"><h4>Stay</h4><ul><li><a href="#stay">Rooms and prices</a></li><li><a href="#stay">Dinner for guests from outside</a></li></ul></div>
+    </div>
+    <div class="footer__legal"><span>&copy; 2026 Haus Arven</span><details class="credits"><summary>Photographs: Rhema Kallianpur and Raphael Schaller, via Wikimedia Commons (CC0)</summary><p>A bed against a blue wall by Rhema Kallianpur; a lodge dining room by Raphael Schaller; both CC0, via Wikimedia Commons.</p></details></div>
+  </div>
+</div></footer>
+<script type="module" src="../system.js"></script>
+<script type="module" src="../motion/motion.js"></script>
+<script type="module" src="layout.js"></script>
+</body>
+</html>

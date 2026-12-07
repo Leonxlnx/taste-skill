@@ -1,0 +1,104 @@
+<!doctype html>
+<!-- layout v4 demo: hero-centred-tile-arc (heroes-b.json "centred-tile-arc"). type: service (a roastery's coffee school). fonts: besley. tiles: nine kit photographs, one a class, from the green bean to the cup, as a curved wall under the words. -->
+<html lang="en" data-type="service" data-radius="soft" data-buttons="pill">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="site-kind" content="service">
+<title>Halden Coffee School, Leeds: barista and brewing classes at the roastery</title>
+<meta name="description" content="Nine short classes at our roastery in Holbeck, from the green bean to latte art. Six people a class, Saturdays and weekday evenings.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Besley:wght@400..700&family=Albert+Sans:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../ui/cards.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="layout.css">
+<link rel="stylesheet" href="heroes-b.css">
+<style>
+:root {
+  --p-bg: #ffffff; --p-surface: #ebebeb; --p-ink: #0e0e0e; --p-muted: #4c4c4c;
+  --p-accent: #067553; --p-accent-ink: #ffffff; --p-action: #067553; --p-action-ink: #ffffff;
+  --p-inv-bg: #1b1b1c; --p-inv-surface: #282829; --p-inv-ink: #ffffff; --p-inv-muted: #bdbdbd;
+  --p-inv-accent: #067553; --p-inv-accent-ink: #ffffff; --p-inv-action: #067553; --p-inv-action-ink: #ffffff;
+  --font-display: "Besley", Georgia, serif;
+  --font-text: "Albert Sans", system-ui, sans-serif;
+  --display-weight: 400; --display-tracking: -0.02em; --display-tracking-xl: -0.02em;
+}
+.rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="nav__logo" href="#top">Halden Coffee</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#plans">Classes</a></div>
+      <div class="nav__item"><a class="nav__link" href="#plans">Dates</a></div>
+      <div class="nav__item"><a class="nav__link" href="#plans">Gift vouchers</a></div>
+      <div class="nav__item"><a class="nav__link" href="#plans">The roastery</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="#plans">Sign in</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--centred-tile-arc" data-enter="rise" aria-labelledby="hero-h" data-hero-scale="quiet">
+    <div class="wrap"><div class="hero-text hb-arc-hero">
+      <div class="hb-arc-words hb-centre" data-enter-copy>
+        <h1 id="hero-h">Coffee classes at the roastery, from bean to&nbsp;cup</h1>
+        <p class="hero__lead">Nine short classes in Holbeck, six people at a time.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="#plans">Book a class</a>
+          <a class="btn btn--secondary" href="#plans">See the dates</a>
+        </div>
+      </div>
+      <ul class="hb-arc" data-hb-arc aria-hidden="true">
+        <li style="--i:-4; --k:4"><img src="img/photo-m62054123.jpg" alt="" width="1280" height="854" loading="lazy" decoding="async" style="--ly-pos: 30% 50%"></li>
+        <li style="--i:-3; --k:3"><img src="img/photo-m61712989.jpg" alt="" width="1920" height="1280" decoding="async" style="--ly-pos: 45% 50%"></li>
+        <li style="--i:-2; --k:2"><img src="img/photo-m61713103.jpg" alt="" width="1280" height="853" decoding="async" style="--ly-pos: 62% 50%"></li>
+        <li style="--i:-1; --k:1"><img src="img/photo-c96.jpg" alt="" width="1920" height="1278" decoding="async" style="--ly-pos: 52% 50%"></li>
+        <li style="--i:0; --k:0"><img src="img/photo-c8.jpg" alt="" width="1920" height="1277" decoding="async" style="--ly-pos: 42% 50%"></li>
+        <li style="--i:1; --k:1"><img src="img/photo-m61713028.jpg" alt="" width="1280" height="853" decoding="async" style="--ly-pos: 28% 50%"></li>
+        <li style="--i:2; --k:2"><img src="img/photo-c7.jpg" alt="" width="1920" height="1080" decoding="async" style="--ly-pos: 38% 50%"></li>
+        <li style="--i:3; --k:3"><img src="img/photo-c140.jpg" alt="" width="1280" height="854" decoding="async" style="--ly-pos: 78% 50%"></li>
+        <li style="--i:4; --k:4"><img src="img/photo-c166.jpg" alt="" width="1280" height="1920" loading="lazy" decoding="async" style="--ly-pos: 50% 60%"></li>
+      </ul>
+    </div></div>
+  </section>
+
+  <section class="section" id="plans" aria-labelledby="plans-h">
+    <div class="wrap grid">
+      <div class="span-6">
+        <div class="section-head"><h2 id="plans-h">Two hours, six people</h2>
+          <p>Every class ends with a bag of the coffee you worked with. Saturdays, and Tuesday and Thursday evenings.</p>
+          <div class="btn-row"><a class="btn btn--primary" href="#plans">Book a class</a></div></div>
+      </div>
+      <div class="span-5 start-8">
+        <ul class="rows">
+          <li><span class="rows__name">Espresso at home<small>Grind, dose, time and taste</small></span><span class="rows__value">£65</span></li>
+          <li><span class="rows__name">Milk and latte art<small>Steam, pour, and the three shapes</small></span><span class="rows__value">£65</span></li>
+          <li><span class="rows__name">Roasting day<small>From green bean to the cooling tray</small></span><span class="rows__value">£120</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer" aria-label="Footer"><div class="wrap">
+  <div class="closing__links">
+    <div class="grid">
+      <div class="span-6 stack-5"><a class="nav__logo" href="#top">Halden Coffee</a><p>Roastery and school, Holbeck, Leeds.</p></div>
+      <div class="span-3 start-8 footer__col"><h3>School</h3><ul><li><a href="#plans">Classes</a></li><li><a href="#plans">Dates</a></li><li><a href="#plans">Gift vouchers</a></li></ul></div>
+      <div class="span-2 footer__col"><h3>Help</h3><ul><li><a href="#plans">Getting here</a></li><li><a href="#plans">Your bookings</a></li><li><a href="mailto:school@halden.example">Email us</a></li></ul></div>
+    </div>
+    <div class="footer__legal"><span>&copy; 2026 Halden Coffee Ltd</span><details class="credits"><summary>Photographs: nine CC0 frames via Wikimedia Commons</summary><p>Joshua Newton, Alex Jones, Thomas Martinsen, Kim Sanso (two), Blake Richard Verdoorn, Drew Coffman, Chevanon Photography and Katerina Pavlickova; all CC0, via Wikimedia Commons.</p></details></div>
+  </div>
+</div></footer>
+<script type="module" src="../system.js"></script>
+<script type="module" src="../motion/motion.js"></script>
+<script type="module" src="layout.js"></script>
+<script type="module" src="heroes-b.js"></script>
+</body>
+</html>
