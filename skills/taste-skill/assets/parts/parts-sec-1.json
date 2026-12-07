@@ -66,6 +66,27 @@
    "summary": "The footer takes the brand ground from edge to edge: the brand colour on a lively page, the dark field on a quiet one. The name stands large in its middle with one sentence under it, centred; a short column of links sits at each side on the content edges, level with the name. The legal line closes it as one small row. On a phone the name comes first and the two columns sit side by side under it."
   },
   {
+   "id": "footer-ground-blocks",
+   "part": "footer",
+   "file": "assets/parts/footer-ground-blocks.html",
+   "kinds": [
+    "gaming",
+    "service",
+    "product"
+   ],
+   "needs": {
+    "name": "one short name",
+    "about": "two sentences on what and when",
+    "links": "6 to 8",
+    "legal": "the legal line"
+   },
+   "motion": [
+    "reveal:clip",
+    "hover:underline"
+   ],
+   "summary": "Three blocks side by side fill the footer from edge to edge, each on its own ground with no gap between them: the name very large on the accent, a short text on what and when on the surface tone, and the links in two columns on the base ground with the legal line at its foot. The blocks share one height and their texts start on one line. On a phone the three stack in the same order."
+  },
+  {
    "id": "footer-numbered-index",
    "part": "footer",
    "file": "assets/parts/footer-numbered-index.html",
