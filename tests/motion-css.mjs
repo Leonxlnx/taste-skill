@@ -65,3 +65,21 @@ const rule = sel => { const i = css.indexOf(sel + ' {'); assert.ok(i >= 0, 'no r
   fs.rmSync(dir, { recursive: true, force: true });
   console.log('ok - motion-lint: one move on one element, no reveal inside a block that rises or staggers');
 }
+
+// fix-24: motion-lint lets a <details>'s ::details-content ease its block-size in any scope (a kit section's
+// [data-pattern] list, a details of its own class), as motion.css does for .faq--fold; any other height still FAILs
+{
+  const { spawnSync } = await import('node:child_process');
+  const os = await import('node:os');
+  const dir = fs.mkdtempSync(path.join(process.env.TASTE_SKILL_TMP || os.tmpdir(), 'motion-css-'));
+  const page = (css) => `<!doctype html><html lang="en"><head><style>${css}
+@media (prefers-reduced-motion: reduce) { * { transition: none; } }</style></head><body><main><section><details><summary>Q</summary><p>A</p></details></section></main></body></html>`;
+  const lint = (name, css) => { const f = path.join(dir, name); fs.writeFileSync(f, page(css)); const r = spawnSync(process.execPath, [path.join(SKILL, 'scripts/motion-lint.mjs'), f, '--json'], { encoding: 'utf8' }); return JSON.parse(r.stdout).files.flatMap((x) => x.findings).map((x) => x.id); };
+  try {
+    assert.ok(!lint('a.html', '[data-pattern="sec-faq-x"] { & details::details-content { block-size: 0; overflow: clip; transition: block-size 300ms ease-out, content-visibility 300ms allow-discrete; } }').includes('motion-layout'), 'a kit section details disclosure FAILs motion-layout');
+    assert.ok(!lint('b.html', '.fold::details-content { block-size: 0; transition: block-size 380ms ease-out; }').includes('motion-layout'), 'a classed details disclosure FAILs motion-layout');
+    assert.ok(lint('c.html', '.panel { transition: height 300ms ease-out; }').includes('motion-layout'), 'a height transition no longer FAILs motion-layout');
+    assert.ok(lint('d.html', '.box::details-content { transition: height 300ms ease-out; }').includes('motion-layout'), 'a height (not block-size) on details-content passes');
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+  console.log('ok - a details disclosure eases its block-size in any scope; other heights still FAIL motion-layout');
+}

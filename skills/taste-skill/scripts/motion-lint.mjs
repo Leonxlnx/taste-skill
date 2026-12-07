@@ -147,8 +147,10 @@ function lintCss(src, where, base, F, ctx) {
         for (const it of items) {
           const p = (it.first || (k === 'transition' && it.dur != null ? 'all' : '')).toLowerCase();
           if (p === 'all') hit('motion-transition-all', r, show);
-          // Native details disclosure is a user-operated height change in the motion floor.
-          const disclosure = p === 'block-size' && r.sel.includes('details::details-content') && /\.faq--fold|\[data-own\]/.test(r.sel);
+          // Native details disclosure is a user-operated height change in the motion floor: the block-size of a
+          // <details>'s ::details-content, in any scope (motion.css's .faq--fold and [data-own], a kit section's own
+          // [data-pattern] list, a details with a class of its own: one platform disclosure, the same move)
+          const disclosure = p === 'block-size' && /::details-content/.test(r.sel);
           if (LAYOUT.test(p) && !disclosure) hit('motion-layout', r, show);
           if (k !== 'transition') continue;
           const c = curve(it.ease);
