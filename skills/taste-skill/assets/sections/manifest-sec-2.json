@@ -443,5 +443,31 @@
    "hover:press"
   ],
   "summary": "A first visit asked for in two short steps beside the place: a light panel on the left with the form (step 1: the branch as rows to pick and the time; step 2: name, email, climbed before), a step line over each, Continue and Back; on the right the photograph of the room with the heading on it over a soft fade. Without script both steps show as one form. For a gym, a club, a school with several branches."
+ },
+ {
+  "id": "sec-contact-label-value-rows-beside-photo",
+  "file": "assets/sections/sec-contact-label-value-rows-beside-photo.html",
+  "kinds": [
+   "place",
+   "service"
+  ],
+  "form": "contact",
+  "needs": {
+   "photos": 1,
+   "headline": true,
+   "rows": "4: where (the street and district, a landmark), call (the brief's number, a tel: link), hours (3 lines at most), getting here (one sentence)",
+   "action": "one booking button",
+   "demoPhotos": [
+    "assets/photos/img/m152759009-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger",
+   "reveal:clip",
+   "hover:line",
+   "hover:press"
+  ],
+  "summary": "How most places answer how to reach them: no form, four rows of a quiet label and its answer (where, call, hours, getting here) parted by space alone, the heading over them and one booking button under them, beside an upright photograph of the room whose top is level with the heading. The street and district only, unless the brief gives the door; the number dials. On a phone the photograph comes first at 4:3 and each label stands over its answer."
  }
 ]

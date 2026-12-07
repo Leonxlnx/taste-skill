@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-contact-label-value-rows-beside-photo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-contact-label-value-rows-beside-photo: how most places really answer "how do I reach you": no form, four rows of
+   a label and its answer beside a photograph of the place. Columns 1 to 6: the heading, then the rows (where, call,
+   hours, getting here), each a quiet label on two columns and the answer in a larger size on four, parted by space
+   alone, never a rule; the street and the district only (no house number or postcode unless the brief gives them),
+   the number dials; one button to book closes the column.
+   Columns 8 to 12: one upright photograph of the room, top level with the heading. The heading rises by line, the
+   rows follow in a stagger, the photograph opens from its foot. On a phone the photograph comes first at 4:3, then
+   the heading and the rows, each label over its answer. Fits a salon, a clinic, a workshop, a small shop. */
+[data-pattern="sec-contact-label-value-rows-beside-photo"] {
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-7); align-items: start; }
+  & .info { grid-column: 1 / span 6; min-width: 0; }
+  & .info h2 { max-width: 14ch; }
+  & .rows { display: grid; gap: var(--s-6); margin: var(--head-gap) 0 0; }
+  & .row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--gutter); align-items: baseline; }
+  & .row dt { grid-column: 1 / span 2; color: var(--muted); }
+  & .row dd { grid-column: 3 / -1; margin: 0; font-size: var(--t-lead); line-height: 1.45; }
+  & .row dd small { display: block; margin-top: var(--s-1); font-size: var(--t-body); color: var(--muted); }
+  & .row dd a { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: color-mix(in oklab, var(--ink) 40%, transparent); transition: text-decoration-color var(--m-out) var(--m-ease); }
+  & .row dd a:hover { text-decoration-color: currentColor; transition-duration: var(--m-in); }
+  & .hours { display: grid; grid-template-columns: max-content 1fr; gap: 0 var(--s-5); margin: 0; padding: 0; list-style: none; }
+  & .hours li { display: contents; }
+  & .book { margin-top: var(--s-7); }
+  & .ph { grid-column: 8 / -1; margin: 0; aspect-ratio: 4 / 5; border-radius: var(--r-lg); overflow: hidden; }
+  & .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-contact-label-value-rows-beside-photo"] {
+    & .info { grid-column: 1 / span 7; }
+    & .ph { grid-column: 9 / -1; aspect-ratio: 3 / 4; }
+    & .row dt { grid-column: 1 / -1; }
+    & .row dd { grid-column: 1 / -1; margin-top: var(--s-1); }
+  }
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-contact-label-value-rows-beside-photo"] {
+    & .ph { grid-column: 1 / -1; grid-row: 1; aspect-ratio: 4 / 3; }
+    & .info { grid-column: 1 / -1; }
+    & .rows { gap: var(--s-5); }
+    & .book { width: 100%; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-contact-label-value-rows-beside-photo" class="brand-place ground-base">
+  <div class="wrap">
+    <div class="cols">
+      <div class="info">
+        <h2 data-reveal="lines">Find us on Bernard Street</h2>
+        <dl class="rows" data-reveal="stagger">
+          <div class="row"><dt>Where</dt><dd>Bernard Street, Leith<small>Two doors up from The Shore, the green door</small></dd></div>
+          <div class="row"><dt>Call</dt><dd><a href="tel:+441314960142">0131 496 0142</a><small>Answered while we are open</small></dd></div>
+          <div class="row"><dt>Hours</dt><dd><ul class="hours"><li><span>Tue to Fri</span><span>9:00 to 19:00</span></li><li><span>Saturday</span><span>9:00 to 17:00</span></li><li><span>Sun, Mon</span><span>Closed</span></li></ul></dd></div>
+          <div class="row"><dt>Getting here</dt><dd>Bus 16 or 22 to Bernard Street, then a minute on foot.<small>Parking on The Shore after 18:00.</small></dd></div>
+        </dl>
+        <a class="btn btn--primary book" href="#book" data-reveal="up">Book an appointment</a>
+      </div>
+      <figure class="ph" data-reveal="clip"><img src="../photos/img/m152759009-1200.webp" alt="The salon in daylight, leather chairs and mirrors along a wooden floor" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
