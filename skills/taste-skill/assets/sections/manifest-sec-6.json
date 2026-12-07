@@ -363,5 +363,25 @@
    "reveal:stagger"
   ],
   "summary": "Two photographs of the work side by side; across the foot of each a bar on the page's ground with one line, its condition and an outlined button."
+ },
+ {
+  "id": "sec-careers-pill-filter-counted-groups",
+  "file": "assets/sections/sec-careers-pill-filter-counted-groups.html",
+  "kinds": [
+   "service",
+   "software",
+   "tech"
+  ],
+  "form": "careers",
+  "needs": {
+   "roles": "8-20 in 2-5 departments, each with a title, a place and hours",
+   "words": "a heading"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "state:a pill shows one department's group"
+  ],
+  "summary": "A heading beside department pills with counts; under it the roles in counted groups, each role a row across the grid (title, place with a pin, hours); a pill shows one group."
  }
 ]
