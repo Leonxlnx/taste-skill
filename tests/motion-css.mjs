@@ -34,3 +34,14 @@ const rule = sel => { const i = css.indexOf(sel + ' {'); assert.ok(i >= 0, 'no r
   assert.match(js, /classList\.add\('m-turn-ready'\)/, 'motion.js never marks the turn ready');
   console.log('ok - data-wipe="up" draws a rising edge; the colour turn eases only after its first state');
 }
+
+// motion-fix item 16: a hero demo's steps (layout.js, [data-ly-steps]) play once when they come on screen and only
+// their last step arrives; they never empty the box (it emptied and refilled itself every few seconds, forever)
+{
+  const js = fs.readFileSync(path.join(SKILL, 'assets/layout/layout.js'), 'utf8');
+  const fn = js.slice(js.indexOf('function steps(box)'), js.indexOf('/* ----', js.indexOf('function steps(box)')));
+  assert.ok(fn.length > 100, 'no steps() in layout.js');
+  assert.doesNotMatch(fn, /set\(0\)/, 'the steps empty their box again');
+  assert.match(fn, /cycles:\s*1\b/, 'the steps loop forever');
+  console.log('ok - a hero demo\'s steps play once, the last step only, and never empty their box');
+}
