@@ -334,5 +334,29 @@
    "reveal:up"
   ],
   "summary": "A centred heading, one line and two buttons over an app window on columns 2 to 11; a small second window of the same product lies over its lower right corner, and a flat field of short dashes in a tint of the accent stands behind the lower half across the full width."
+ },
+ {
+  "id": "sec-product-tour-demo-panel-tabs-notes",
+  "file": "assets/sections/sec-product-tour-demo-panel-tabs-notes.html",
+  "kinds": [
+   "software",
+   "tech",
+   "gaming"
+  ],
+  "form": "product-tour",
+  "needs": {
+   "lead": "10-14 words",
+   "ui": "one product window with three states, one per tab",
+   "list": "3 notes, a title of 3-4 words and one sentence each, one per tab"
+  },
+  "motion": [
+   "click:tabs",
+   "reveal:lines",
+   "reveal:scale",
+   "reveal:stagger",
+   "reveal:up",
+   "state:crossfade"
+  ],
+  "summary": "A centred heading over one wide panel that holds a three-way switch and the product window, cut by the panel's foot; under the panel three short notes in a row, the one that belongs to the open tab in full ink."
  }
 ]

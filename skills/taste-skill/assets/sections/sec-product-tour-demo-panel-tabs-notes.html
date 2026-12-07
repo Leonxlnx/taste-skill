@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-product-tour-demo-panel-tabs-notes</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-product-tour-demo-panel-tabs-notes: one feature shown at full width. A centred h2 and one line; then one panel the
+   width of the container (about 16:9, the surface fill) with a segmented tab row centred in its top and, under it, the
+   product's editor window: the preview of a recording and its timeline, one accent for what the open tab does. Under the
+   panel three short notes in a row, one per tab, the open tab's note in full ink. The tabs are system.js tabs (a click,
+   the arrow keys); the window and the notes swap with a 180ms fade. On a phone the tabs scroll sideways, the window
+   keeps its proportions and the notes stack. Used once a page: repeated for every feature it turns monotonous. */
+[data-pattern="sec-product-tour-demo-panel-tabs-notes"] {
+  & .head { max-width: 720px; margin: 0 auto var(--head-gap); text-align: center; }
+  & .head p { margin-top: var(--s-5); color: var(--muted); font-size: var(--t-lead); }
+  & .board { display: grid; justify-items: center; gap: var(--s-7); padding: var(--s-6) var(--s-9) 0; border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+  & .segtabs { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--bg); }
+  & .segtabs [role="tab"] { min-height: 40px; padding: 0 var(--s-5); border: 0; border-radius: 999px; background: none; color: var(--muted); font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; transition: background-color var(--m-state) var(--m-ease), color var(--m-state) var(--m-ease); }
+  & .segtabs [role="tab"]:hover { color: var(--ink); }
+  & .segtabs [role="tab"][aria-selected="true"] { background: var(--surface); color: var(--ink); }
+  & .views { width: 100%; max-width: 1000px; }
+  & .editor { grid-area: 1 / 1; display: grid; grid-template-rows: auto 1fr auto; border-radius: var(--r-md) var(--r-md) 0 0; background: var(--bg); box-shadow: 0 0 0 1px var(--line); overflow: clip; font-size: 13px; font-variant-numeric: tabular-nums; }
+  & .bar { display: flex; justify-content: space-between; align-items: center; padding: var(--s-3) var(--s-5); box-shadow: 0 1px 0 var(--line); color: var(--muted); }
+  & .bar b { color: var(--ink); font-weight: 600; }
+  & .preview { position: relative; margin: var(--s-5) var(--s-5) 0; aspect-ratio: 16 / 7.4; border-radius: var(--r-sm); background: color-mix(in oklab, var(--ink) 6%, var(--bg)); overflow: clip; }
+  & .shot { position: absolute; inset: 10% 14%; display: grid; grid-template-columns: 22% 1fr; gap: 4%; padding: 3%; border-radius: 6px; background: var(--surface); }
+  & .shot i { display: block; border-radius: 3px; background: color-mix(in oklab, var(--ink) 12%, var(--surface)); }
+  & .shot .rows { display: grid; gap: 10%; align-content: start; }
+  & .shot .rows i { height: 10px; }
+  & .shot .main { display: grid; grid-template-rows: 18% 1fr; gap: 8%; }
+  & .zoombox { position: absolute; left: 46%; top: 24%; width: 30%; height: 40%; border-radius: 6px; box-shadow: 0 0 0 2px var(--accent); }
+  & .zoombox span { position: absolute; left: 0; top: -28px; padding: 2px 8px; border-radius: 4px; background: var(--accent); color: var(--accent-ink); font-weight: 600; font-size: 12px; }
+  & .path { position: absolute; inset: 0; width: 100%; height: 100%; }
+  & .path path { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; }
+  & .path circle { fill: var(--accent); }
+  & .cap { position: absolute; left: 50%; bottom: 8%; translate: -50% 0; padding: 6px 14px; border-radius: 6px; background: rgb(0 0 0 / .78); color: #fff; font-size: 14px; white-space: nowrap; }
+  & .time { display: grid; gap: var(--s-2); padding: var(--s-4) var(--s-5) var(--s-5); }
+  & .lane { position: relative; height: 28px; border-radius: 6px; background: color-mix(in oklab, var(--ink) 6%, var(--bg)); }
+  & .lane i { position: absolute; top: 4px; bottom: 4px; left: var(--a); width: var(--w); border-radius: 4px; background: color-mix(in oklab, var(--ink) 18%, var(--bg)); }
+  & .lane i.on { background: var(--accent); }
+  & .lane .head-line { position: absolute; top: -4px; bottom: -4px; left: 38%; width: 2px; background: var(--ink); }
+  & .notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); margin: var(--s-8) 0 0; padding: 0; list-style: none; }
+  & .notes h3 { font-size: var(--t-card); font-weight: 500; color: var(--muted); transition: color var(--m-state) var(--m-ease); }
+  & .notes p { margin-top: var(--s-2); color: var(--muted); max-width: 34ch; }
+  &:has(#rl-t1[aria-selected="true"]) .notes li:nth-child(1) h3, &:has(#rl-t2[aria-selected="true"]) .notes li:nth-child(2) h3, &:has(#rl-t3[aria-selected="true"]) .notes li:nth-child(3) h3 { color: var(--ink); }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-product-tour-demo-panel-tabs-notes"] .board { padding: var(--s-5) var(--s-5) 0; }
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-product-tour-demo-panel-tabs-notes"] {
+    & .board { padding: var(--s-4) var(--s-4) 0; gap: var(--s-5); }
+    & .segtabs { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+    & .segtabs [role="tab"] { flex: none; padding: 0 var(--s-4); }
+    & .preview { margin: var(--s-3) var(--s-3) 0; aspect-ratio: 4 / 3; }
+    & .shot { inset: 8%; }
+    & .bar span { display: none; }
+    & .time { padding: var(--s-3); }
+    & .notes { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); margin-top: var(--s-7); }
+    & .cap { font-size: 12px; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-product-tour-demo-panel-tabs-notes" class="brand-game ground-base">
+<div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">Record once, edit nothing</h2>
+      <p data-reveal="up">Reel turns a plain screen recording into a clear one while you watch.</p>
+    </div>
+    <div class="board" data-reveal="scale">
+      <div class="segtabs" role="tablist" aria-label="What Reel does">
+        <button type="button" role="tab" id="rl-t1" aria-selected="true" aria-controls="rl-p1">Zoom</button>
+        <button type="button" role="tab" id="rl-t2" aria-selected="false" aria-controls="rl-p2">Cursor</button>
+        <button type="button" role="tab" id="rl-t3" aria-selected="false" aria-controls="rl-p3">Captions</button>
+      </div>
+      <div class="views m-tab-stack">
+        <div class="editor" id="rl-p1" role="tabpanel" aria-labelledby="rl-t1">
+          <p class="bar"><b>Invoice walkthrough</b><span>00:42 of 02:10</span></p>
+          <div class="preview" role="img" aria-label="The recording with a zoom frame around the button that was clicked"><div class="shot" aria-hidden="true"><div class="rows"><i></i><i></i><i></i><i></i><i></i></div><div class="main"><i></i><i></i></div></div><div class="zoombox"><span>Zoom 2&times;</span></div></div>
+          <div class="time"><div class="lane"><i style="--a:4%;--w:22%"></i><i class="on" style="--a:30%;--w:16%"></i><i style="--a:62%;--w:12%"></i><span class="head-line"></span></div><div class="lane"><i style="--a:0%;--w:100%"></i></div></div>
+        </div>
+        <div class="editor" id="rl-p2" role="tabpanel" aria-labelledby="rl-t2" hidden>
+          <p class="bar"><b>Invoice walkthrough</b><span>01:05 of 02:10</span></p>
+          <div class="preview" role="img" aria-label="The cursor's path smoothed into one calm curve"><div class="shot" aria-hidden="true"><div class="rows"><i></i><i></i><i></i><i></i><i></i></div><div class="main"><i></i><i></i></div></div>
+            <svg class="path" viewBox="0 0 100 46" preserveAspectRatio="none" aria-hidden="true"><path d="M22 34 C 34 30, 44 14, 62 16 S 78 24, 80 20" vector-effect="non-scaling-stroke"/></svg></div>
+          <div class="time"><div class="lane"><i class="on" style="--a:0%;--w:100%"></i><span class="head-line" style="left:50%"></span></div><div class="lane"><i style="--a:0%;--w:100%"></i></div></div>
+        </div>
+        <div class="editor" id="rl-p3" role="tabpanel" aria-labelledby="rl-t3" hidden>
+          <p class="bar"><b>Invoice walkthrough</b><span>01:31 of 02:10</span></p>
+          <div class="preview" role="img" aria-label="A caption under the recording: and this is where the invoice goes"><div class="shot" aria-hidden="true"><div class="rows"><i></i><i></i><i></i><i></i><i></i></div><div class="main"><i></i><i></i></div></div><p class="cap">and this is where the invoice goes</p></div>
+          <div class="time"><div class="lane"><i style="--a:2%;--w:14%"></i><i style="--a:20%;--w:18%"></i><i class="on" style="--a:42%;--w:22%"></i><i style="--a:68%;--w:20%"></i><span class="head-line" style="left:70%"></span></div><div class="lane"><i style="--a:0%;--w:100%"></i></div></div>
+        </div>
+      </div>
+    </div>
+    <ul class="notes" data-reveal="stagger">
+      <li><h3>Zooms follow your clicks</h3><p>Every click gets a gentle zoom; drag its edge to change it.</p></li>
+      <li><h3>The cursor glides</h3><p>Shaky mouse paths become one calm line.</p></li>
+      <li><h3>Captions as you speak</h3><p>Written while you record, in 31 languages.</p></li>
+    </ul>
+</div>
+</section>
+</main>
+<script type="module" src="../system.js"></script>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
