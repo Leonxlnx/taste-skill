@@ -12,6 +12,15 @@
       9
     ],
     "thread": "one figure from the brief, first stated, then sourced, then shown at work",
+    "turn": {
+      "beat": "mechanism",
+      "shows": [
+        "steps",
+        "scale",
+        "claim"
+      ],
+      "what": "how the claim works, on the reader's own case"
+    },
     "beats": [
       {
         "id": "claim",
@@ -60,6 +69,14 @@
       8
     ],
     "thread": "one object shown before and after: a receipt, a night's count, an inbox",
+    "turn": {
+      "beat": "turn",
+      "shows": [
+        "change",
+        "compare"
+      ],
+      "what": "the same object before and after"
+    },
     "beats": [
       {
         "id": "pain",
@@ -107,6 +124,14 @@
       9
     ],
     "thread": "one task or record carried from the first step to the result",
+    "turn": {
+      "beat": "next-step",
+      "shows": [
+        "change",
+        "steps"
+      ],
+      "what": "the step where the product does the work, its object changing state"
+    },
     "beats": [
       {
         "id": "central-view",
@@ -155,6 +180,15 @@
       12
     ],
     "thread": "the chapter names, listed in the hero and in a progress nav from five chapters",
+    "turn": {
+      "beat": "machine",
+      "shows": [
+        "scale",
+        "compare",
+        "steps"
+      ],
+      "what": "inside the object: the part behind what the chapters showed"
+    },
     "beats": [
       {
         "id": "contents",
@@ -204,6 +238,15 @@
       8
     ],
     "thread": "the hours of the day or the stages of the stay, with real times from the brief",
+    "turn": {
+      "beat": "stage",
+      "shows": [
+        "journey",
+        "steps",
+        "change"
+      ],
+      "what": "the day or the visit passing, one stop after another"
+    },
     "beats": [
       {
         "id": "arrival",
@@ -243,6 +286,14 @@
       9
     ],
     "thread": "the two halves named in the hero and nowhere mixed",
+    "turn": {
+      "beat": "hinge",
+      "shows": [
+        "compare",
+        "change"
+      ],
+      "what": "the one thing both halves share, shown for each"
+    },
     "beats": [
       {
         "id": "promise",
@@ -292,6 +343,14 @@
       7
     ],
     "thread": "one person's voice, from the greeting to the signature",
+    "turn": {
+      "beat": "consequence",
+      "shows": [
+        "change",
+        "compare"
+      ],
+      "what": "what the news changes, before and after"
+    },
     "beats": [
       {
         "id": "news",
@@ -335,6 +394,14 @@
       9
     ],
     "thread": "the predecessor, named, and the one number that changed most",
+    "turn": {
+      "beat": "difference",
+      "shows": [
+        "compare",
+        "change"
+      ],
+      "what": "the old against the new, with the number that differs"
+    },
     "beats": [
       {
         "id": "object",
@@ -388,6 +455,14 @@
       8
     ],
     "thread": "the order of the range: by size, by date, by the buyer's next step",
+    "turn": {
+      "beat": "example",
+      "shows": [
+        "range",
+        "scale"
+      ],
+      "what": "one item opened out of the range"
+    },
     "beats": [
       {
         "id": "range",
@@ -430,6 +505,14 @@
       8
     ],
     "thread": "the reader's pick, kept visible as the page answers it",
+    "turn": {
+      "beat": "pick",
+      "shows": [
+        "compare",
+        "change"
+      ],
+      "what": "the reader's pick answered in the same view"
+    },
     "beats": [
       {
         "id": "question",
@@ -476,6 +559,15 @@
       9
     ],
     "thread": "the reader, addressed as you, at growing sizes",
+    "turn": {
+      "beat": "tools",
+      "shows": [
+        "steps",
+        "scale",
+        "change"
+      ],
+      "what": "the reader's work growing with the tools"
+    },
     "beats": [
       {
         "id": "reader",
