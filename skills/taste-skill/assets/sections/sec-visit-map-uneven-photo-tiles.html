@@ -26,9 +26,9 @@
   & .tile p { margin: 0; display: grid; gap: 2px; color: var(--muted); }
   & .tile b { font-size: var(--t-lead); font-weight: 500; color: var(--ink); }
   & .a { grid-column: 1 / span 3; } & .b { grid-column: 4 / span 3; }
-  & .c { grid-column: 7 / -1; align-self: stretch; grid-template-rows: minmax(0, 1fr) auto; }
-  & .c figure { position: relative; aspect-ratio: auto; min-height: 0; }
-  & .c img { position: absolute; inset: 0; }
+  & .third { grid-column: 7 / -1; align-self: stretch; grid-template-rows: minmax(0, 1fr) auto; }
+  & .third figure { position: relative; aspect-ratio: auto; min-height: 0; }
+  & .third img { position: absolute; inset: 0; }
   & .d { grid-column: 7 / span 3; grid-row: 2; }
   & .d figure { aspect-ratio: 4 / 3; }
   & .note { grid-column: 1 / span 5; grid-row: 2; align-self: end; display: grid; gap: var(--s-6); justify-items: start; }
@@ -45,8 +45,8 @@
   [data-pattern="sec-visit-map-uneven-photo-tiles"] {
     & h2 { margin-bottom: 40px; }
     & .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px var(--gutter); }
-    & .c { grid-column: 1 / -1; grid-row: 1; }
-    & .c figure { aspect-ratio: 4 / 3; }
+    & .third { grid-column: 1 / -1; grid-row: 1; }
+    & .third figure { aspect-ratio: 4 / 3; }
     & .a { grid-column: 1; grid-row: 2; } & .b { grid-column: 2; grid-row: 2; }
     & .d { grid-column: 1; grid-row: 3; }
     & .d figure { aspect-ratio: 3 / 4; }
@@ -67,7 +67,7 @@
     <div class="grid" data-reveal="stagger">
       <a class="tile a" href="#sagene"><figure><img src="../photos/img/m61714348-1200.webp" alt="Cappuccino on a dark café table by the window" loading="lazy"></figure><p><b>Sagene</b><span>On the old square</span><span>Open until 18:00</span></p></a>
       <a class="tile b" href="#frogner"><figure><img src="../photos/img/m61717126-1200.webp" alt="A window seat with a sheepskin, cushions, books and a tray" loading="lazy"></figure><p><b>Frogner</b><span>By the park gate</span><span>Open until 17:00</span></p></a>
-      <a class="tile c" href="#roastery"><figure><img src="../photos/img/m61709164-1200.webp" alt="Bright café corner with a grey banquette, small tables and iced drinks" loading="lazy"></figure><p><b>The roastery, Vulkan</b><span>Where the beans are roasted, with the most seats</span><span>Open until 19:00</span></p></a>
+      <a class="tile third" href="#roastery"><figure><img src="../photos/img/m61709164-1200.webp" alt="Bright café corner with a grey banquette, small tables and iced drinks" loading="lazy"></figure><p><b>The roastery, Vulkan</b><span>Where the beans are roasted, with the most seats</span><span>Open until 19:00</span></p></a>
       <a class="tile d" href="#station"><figure><img src="../photos/img/m61874604-1200.webp" alt="Hands pouring filter coffee at a wooden bar" loading="lazy"></figure><p><b>Central station</b><span>In the north hall</span><span>Open until 21:00</span></p></a>
       <div class="note"><p>Every bar opens at seven on weekdays and at nine on weekends.</p><a class="btn btn--primary" href="#hours">See all hours</a></div>
     </div>

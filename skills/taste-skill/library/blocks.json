@@ -1,8 +1,8 @@
 {
  "note": "The small building blocks the skill ships, one line each, for an own idea (idea-check.mjs, library.mjs blocks). Written by scripts/blocks-index.mjs from the files themselves; never edit by hand, run it again after a section, attribute, part or example is added.",
- "count": 351,
+ "count": 455,
  "types": {
-  "section": 126,
+  "section": 230,
   "recipe": 42,
   "scene": 40,
   "moment": 18,
@@ -2856,6 +2856,1545 @@
    ]
   },
   {
+   "id": "sec-faq-vertical-tabs-photo-answer",
+   "type": "section",
+   "does": "A first visit one step at a time: a centred heading, then a vertical list of tabs in the display face beside the open tab's panel, a tinted answer card with two facts beside...",
+   "keywords": [
+    "steps",
+    "toggle",
+    "photo",
+    "vertical",
+    "tab",
+    "answer",
+    "visit",
+    "step",
+    "time",
+    "centred",
+    "heading",
+    "list",
+    "display"
+   ],
+   "where": "assets/sections/sec-faq-vertical-tabs-photo-answer.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "faq",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-faq-two-columns-on-tint",
+   "type": "section",
+   "does": "Six short questions on the section's tint: the heading on the left with one link at the right at its foot, then two independent columns of light rounded rows with a chevron...",
+   "keywords": [
+    "column",
+    "tint",
+    "short",
+    "question",
+    "heading",
+    "left",
+    "link",
+    "right",
+    "foot",
+    "independent"
+   ],
+   "where": "assets/sections/sec-faq-two-columns-on-tint.html",
+   "fits": [
+    "software",
+    "service"
+   ],
+   "form": "faq",
+   "needs": []
+  },
+  {
+   "id": "sec-faq-pill-bars-on-dark",
+   "type": "section",
+   "does": "The quick questions of a busy place as a stack of light rounded bars on the dark ground, in one centred reading column under a centred heading.",
+   "keywords": [
+    "stack",
+    "pill",
+    "bar",
+    "dark",
+    "quick",
+    "question",
+    "busy",
+    "place",
+    "light",
+    "rounded",
+    "ground"
+   ],
+   "where": "assets/sections/sec-faq-pill-bars-on-dark.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "faq",
+   "needs": []
+  },
+  {
+   "id": "sec-faq-fold-column-on-brand-band",
+   "type": "section",
+   "does": "The questions as a band of the brand's own colour: one centred column of eight holds the heading and the questions in the display face, apart by space alone.",
+   "keywords": [
+    "steps",
+    "fold",
+    "column",
+    "brand",
+    "band",
+    "question",
+    "centred",
+    "hold",
+    "heading",
+    "display",
+    "face"
+   ],
+   "where": "assets/sections/sec-faq-fold-column-on-brand-band.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "faq",
+   "needs": []
+  },
+  {
+   "id": "sec-faq-numbered-rows-beside-icon-box",
+   "type": "section",
+   "does": "Questions in the order a new customer meets them on a dark ground: one line icon in a thin box, the heading, two lines and a link on the left.",
+   "keywords": [
+    "numbered",
+    "row",
+    "icon",
+    "question",
+    "order",
+    "customer",
+    "meet",
+    "dark",
+    "ground",
+    "line"
+   ],
+   "where": "assets/sections/sec-faq-numbered-rows-beside-icon-box.html",
+   "fits": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "form": "faq",
+   "needs": []
+  },
+  {
+   "id": "sec-faq-open-label-bars-beside-photo",
+   "type": "section",
+   "does": "A shop's six answers all open: two columns of three, each question on a light label bar with its short answer under it.",
+   "keywords": [
+    "mask",
+    "toggle",
+    "photo",
+    "open",
+    "label",
+    "bar",
+    "shop",
+    "answer",
+    "column",
+    "question",
+    "light",
+    "short",
+    "phone"
+   ],
+   "where": "assets/sections/sec-faq-open-label-bars-beside-photo.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "faq",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-faq-plain-lines-beside-small-photo",
+   "type": "section",
+   "does": "A small place's questions as plain lines of large display type with no box, rule or icon, beside the heading and one small photograph of the room.",
+   "keywords": [
+    "mask",
+    "photo",
+    "plain",
+    "line",
+    "place",
+    "question",
+    "display",
+    "rule",
+    "icon",
+    "heading",
+    "photograph",
+    "room"
+   ],
+   "where": "assets/sections/sec-faq-plain-lines-beside-small-photo.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "faq",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-faq-tall-photo-routes",
+   "type": "section",
+   "does": "Help as three tall photographs in one strip from line to line, each a way in (service, test ride, support): its name runs up the left edge in the display face, its question...",
+   "keywords": [
+    "photo",
+    "tall",
+    "route",
+    "help",
+    "photograph",
+    "strip",
+    "line",
+    "service",
+    "test",
+    "ride",
+    "support"
+   ],
+   "where": "assets/sections/sec-faq-tall-photo-routes.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "faq",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-faq-ask-line-only",
+   "type": "section",
+   "does": "No invented questions: the heading on the left, and on the right, set to its last line, one sentence on where the answers are and who reads the rest, then one link.",
+   "keywords": [
+    "line",
+    "invented",
+    "question",
+    "heading",
+    "left",
+    "right",
+    "sentence",
+    "answer",
+    "read",
+    "rest"
+   ],
+   "where": "assets/sections/sec-faq-ask-line-only.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product"
+   ],
+   "form": "faq",
+   "needs": []
+  },
+  {
+   "id": "sec-contact-phone-number-as-content",
+   "type": "section",
+   "does": "For a service where one call settles most things: no form, the phone number itself set in the display face a step larger than the heading as one tel: link, a live line that...",
+   "keywords": [
+    "form",
+    "contact",
+    "phone",
+    "number",
+    "content",
+    "service",
+    "call",
+    "settle",
+    "thing",
+    "display",
+    "face"
+   ],
+   "where": "assets/sections/sec-contact-phone-number-as-content.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "contact",
+   "needs": []
+  },
+  {
+   "id": "sec-contact-rows-with-copy",
+   "type": "section",
+   "does": "A studio's ways in set as type: the heading and the reply time on the left, beside them one row per address, what it is for, the address in the display face and a copy button...",
+   "keywords": [
+    "hover",
+    "ui",
+    "contact",
+    "row",
+    "copy",
+    "studio",
+    "way",
+    "heading",
+    "reply",
+    "time",
+    "left",
+    "address"
+   ],
+   "where": "assets/sections/sec-contact-rows-with-copy.html",
+   "fits": [
+    "software",
+    "service"
+   ],
+   "form": "contact",
+   "needs": []
+  },
+  {
+   "id": "sec-contact-boxed-form-dashed-cells",
+   "type": "section",
+   "does": "A short request drawn as one filled-in slip: the heading, one line and the form as a single bordered box whose cells are parted by dashed lines, the button its last cell.",
+   "keywords": [
+    "mask",
+    "form",
+    "grid",
+    "photo",
+    "contact",
+    "boxed",
+    "dashed",
+    "cell",
+    "short",
+    "request",
+    "drawn",
+    "filled",
+    "slip",
+    "heading"
+   ],
+   "where": "assets/sections/sec-contact-boxed-form-dashed-cells.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "contact",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-contact-field-over-full-bleed-photo",
+   "type": "section",
+   "does": "A maker's letter sign-up set in its own workshop: one photograph with a calm middle fills the section under an even dark veil and drifts slower than the page.",
+   "keywords": [
+    "scrub",
+    "letters",
+    "parallax",
+    "form",
+    "photo",
+    "contact",
+    "field",
+    "full",
+    "bleed",
+    "maker",
+    "letter",
+    "sign",
+    "workshop",
+    "photograph",
+    "calm"
+   ],
+   "where": "assets/sections/sec-contact-field-over-full-bleed-photo.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "contact",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-contact-five-fields-in-one-row",
+   "type": "section",
+   "does": "A first-visit sign-up that reads as one line of a register: on a tint, the heading and one line beside it, then five labelled fields in one row across the wrap (the last a yes...",
+   "keywords": [
+    "form",
+    "contact",
+    "field",
+    "visit",
+    "sign",
+    "read",
+    "line",
+    "register",
+    "tint",
+    "heading",
+    "labelled"
+   ],
+   "where": "assets/sections/sec-contact-five-fields-in-one-row.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "contact",
+   "needs": []
+  },
+  {
+   "id": "sec-contact-form-beside-mark-panel",
+   "type": "section",
+   "does": "A publisher's letters chosen one by one: one block from line to line in two grounds, the dark form panel (name, email, three letters to tick) beside a panel in the brand colour...",
+   "keywords": [
+    "scrub",
+    "letters",
+    "form",
+    "photo",
+    "contact",
+    "mark",
+    "panel",
+    "publisher",
+    "letter",
+    "chosen",
+    "block",
+    "line",
+    "ground",
+    "dark"
+   ],
+   "where": "assets/sections/sec-contact-form-beside-mark-panel.html",
+   "fits": [
+    "product",
+    "service"
+   ],
+   "form": "contact",
+   "needs": []
+  },
+  {
+   "id": "sec-contact-one-row-letter-strip",
+   "type": "section",
+   "does": "A letter sign-up that is one line of the page: a thin tinted strip with the sentence on what arrives, two quiet underline fields and the button on one baseline.",
+   "keywords": [
+    "letters",
+    "form",
+    "contact",
+    "letter",
+    "strip",
+    "sign",
+    "line",
+    "thin",
+    "tinted",
+    "sentence",
+    "arrive",
+    "quiet"
+   ],
+   "where": "assets/sections/sec-contact-one-row-letter-strip.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "contact",
+   "needs": []
+  },
+  {
+   "id": "sec-contact-giant-word-over-form",
+   "type": "section",
+   "does": "A maker's enquiry under one word as wide as the page: the word in the display face fitted from the wrap's left line to its right one, then the two lines on what to send on the...",
+   "keywords": [
+    "form",
+    "type",
+    "contact",
+    "giant",
+    "word",
+    "maker",
+    "enquiry",
+    "wide",
+    "display",
+    "face",
+    "fitted",
+    "wrap"
+   ],
+   "where": "assets/sections/sec-contact-giant-word-over-form.html",
+   "fits": [
+    "product",
+    "service"
+   ],
+   "form": "contact",
+   "needs": []
+  },
+  {
+   "id": "sec-contact-side-drawer-form",
+   "type": "section",
+   "does": "Contact for a page with no room for a form: a short band with the heading on the left and one line, the button and the reply time on the right.",
+   "keywords": [
+    "pin",
+    "form",
+    "contact",
+    "drawer",
+    "room",
+    "short",
+    "band",
+    "heading",
+    "left",
+    "line",
+    "button",
+    "reply"
+   ],
+   "where": "assets/sections/sec-contact-side-drawer-form.html",
+   "fits": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "form": "contact",
+   "needs": []
+  },
+  {
+   "id": "sec-contact-two-step-form-beside-photo",
+   "type": "section",
+   "does": "A first visit asked for in two short steps beside the place: a light panel on the left with the form (step 1: the branch as rows to pick and the time.",
+   "keywords": [
+    "steps",
+    "mask",
+    "form",
+    "photo",
+    "contact",
+    "step",
+    "visit",
+    "asked",
+    "short",
+    "place",
+    "light",
+    "panel",
+    "left",
+    "branch"
+   ],
+   "where": "assets/sections/sec-contact-two-step-form-beside-photo.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "contact",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-contact-label-value-rows-beside-photo",
+   "type": "section",
+   "does": "How most places answer how to reach them: no form, four rows of a quiet label and its answer (where, call, hours, getting here) parted by space alone, the heading over them and...",
+   "keywords": [
+    "mask",
+    "form",
+    "photo",
+    "contact",
+    "label",
+    "value",
+    "row",
+    "place",
+    "answer",
+    "reach",
+    "quiet",
+    "call",
+    "hour"
+   ],
+   "where": "assets/sections/sec-contact-label-value-rows-beside-photo.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "contact",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-feature-list-reason-lines-large",
+   "type": "section",
+   "does": "The heading in the left columns, three or four reasons right as large sentences in the display face, a hanging dash before each, space between them and nothing else.",
+   "keywords": [
+    "feature",
+    "list",
+    "reason",
+    "line",
+    "heading",
+    "left",
+    "column",
+    "right",
+    "sentence",
+    "display"
+   ],
+   "where": "assets/sections/sec-feature-list-reason-lines-large.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "feature-list",
+   "needs": []
+  },
+  {
+   "id": "sec-feature-list-definition-entry",
+   "type": "section",
+   "does": "The product defined like a dictionary entry: the name large, its pronunciation and word class, two numbered senses and two short paragraphs, beside one product output on a...",
+   "keywords": [
+    "mask",
+    "feature",
+    "list",
+    "definition",
+    "entry",
+    "product",
+    "defined",
+    "dictionary",
+    "name",
+    "pronunciation",
+    "word"
+   ],
+   "where": "assets/sections/sec-feature-list-definition-entry.html",
+   "fits": [
+    "software",
+    "tech",
+    "product"
+   ],
+   "form": "feature-list",
+   "needs": [
+    "ui"
+   ]
+  },
+  {
+   "id": "sec-feature-list-equal-tiles-ui-rising",
+   "type": "section",
+   "does": "Four equal tall tiles in a row, the title and one line at the top, a small piece of the product rising from the foot and cut by the tile's edge.",
+   "keywords": [
+    "ui",
+    "feature",
+    "list",
+    "equal",
+    "tile",
+    "rising",
+    "tall",
+    "title",
+    "line",
+    "piece",
+    "product"
+   ],
+   "where": "assets/sections/sec-feature-list-equal-tiles-ui-rising.html",
+   "fits": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "form": "feature-list",
+   "needs": [
+    "ui"
+   ]
+  },
+  {
+   "id": "sec-feature-list-full-height-photo-quad",
+   "type": "section",
+   "does": "Four tall photograph tiles two by two, each feature's word large in the display face with one line and a pill on the photograph, at the foot or the head in turn over a dark scrim.",
+   "keywords": [
+    "photo",
+    "feature",
+    "list",
+    "full",
+    "height",
+    "quad",
+    "tall",
+    "photograph",
+    "tile",
+    "word",
+    "display"
+   ],
+   "where": "assets/sections/sec-feature-list-full-height-photo-quad.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "feature-list",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-feature-list-sticky-heading-photo-cards",
+   "type": "section",
+   "does": "The heading, a lead and one button stay in the left columns while four cards on the surface fill pass on the right, each a small square photograph beside its title and line...",
+   "keywords": [
+    "sticky",
+    "scrub",
+    "photo",
+    "feature",
+    "list",
+    "heading",
+    "lead",
+    "button",
+    "stay",
+    "left",
+    "column",
+    "surface",
+    "fill"
+   ],
+   "where": "assets/sections/sec-feature-list-sticky-heading-photo-cards.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "feature-list",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-feature-list-sticky-index-split-tiles",
+   "type": "section",
+   "does": "A short index of the tool names stays left while split tiles pass on the right, each half a flat field with the name and one line, half the dark product side with a small bar chart.",
+   "keywords": [
+    "sticky",
+    "scrub",
+    "form",
+    "chart",
+    "ui",
+    "feature",
+    "list",
+    "index",
+    "split",
+    "tile",
+    "short",
+    "tool",
+    "name",
+    "stay",
+    "left"
+   ],
+   "where": "assets/sections/sec-feature-list-sticky-index-split-tiles.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech"
+   ],
+   "form": "feature-list",
+   "needs": [
+    "ui"
+   ]
+  },
+  {
+   "id": "sec-feature-list-tabs-progress-swap-frame",
+   "type": "section",
+   "does": "Four features as a tab list under the heading, the open one with its line and a thin line that fills over six seconds, beside one framed product view that swaps to the open...",
+   "keywords": [
+    "hover",
+    "toggle",
+    "ui",
+    "feature",
+    "list",
+    "tab",
+    "progress",
+    "swap",
+    "frame",
+    "heading",
+    "open",
+    "line",
+    "thin"
+   ],
+   "where": "assets/sections/sec-feature-list-tabs-progress-swap-frame.html",
+   "fits": [
+    "software",
+    "tech"
+   ],
+   "form": "feature-list",
+   "needs": [
+    "ui"
+   ]
+  },
+  {
+   "id": "sec-feature-list-demo-cards-off-edge",
+   "type": "section",
+   "does": "The heading with two arrow buttons, then a row of cards that runs off the right edge.",
+   "keywords": [
+    "toggle",
+    "feature",
+    "list",
+    "demo",
+    "edge",
+    "heading",
+    "arrow",
+    "button",
+    "run",
+    "right",
+    "hold"
+   ],
+   "where": "assets/sections/sec-feature-list-demo-cards-off-edge.html",
+   "fits": [
+    "software",
+    "tech"
+   ],
+   "form": "feature-list",
+   "needs": [
+    "ui"
+   ]
+  },
+  {
+   "id": "sec-steps-time-word-row",
+   "type": "section",
+   "does": "Three columns named by when they happen in the display face, each over a small record on the surface fill and one line.",
+   "keywords": [
+    "step",
+    "time",
+    "word",
+    "column",
+    "named",
+    "happen",
+    "display",
+    "face",
+    "record",
+    "surface"
+   ],
+   "where": "assets/sections/sec-steps-time-word-row.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "steps",
+   "needs": [
+    "ui"
+   ]
+  },
+  {
+   "id": "sec-steps-sticky-rolling-numeral",
+   "type": "section",
+   "does": "Three steps run down the left columns while one giant numeral stays in the middle of the screen on the right and rolls to each step's number as it passes.",
+   "keywords": [
+    "sticky",
+    "scrub",
+    "steps",
+    "count",
+    "type",
+    "ui",
+    "step",
+    "rolling",
+    "numeral",
+    "left",
+    "column",
+    "giant",
+    "stay",
+    "middle",
+    "screen",
+    "right"
+   ],
+   "where": "assets/sections/sec-steps-sticky-rolling-numeral.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "steps",
+   "needs": []
+  },
+  {
+   "id": "sec-product-view-window-cut-by-edge",
+   "type": "section",
+   "does": "The words and one short customer line in the left columns.",
+   "keywords": [
+    "ui",
+    "product",
+    "view",
+    "window",
+    "edge",
+    "word",
+    "short",
+    "customer",
+    "line",
+    "left",
+    "column"
+   ],
+   "where": "assets/sections/sec-product-view-window-cut-by-edge.html",
+   "fits": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "form": "product-view",
+   "needs": [
+    "ui"
+   ]
+  },
+  {
+   "id": "sec-product-view-spotlight-dimmed-ui",
+   "type": "section",
+   "does": "A centred heading, a three-way switch and one app window on a quiet panel in which only the chosen part is lit while the rest is dimmed.",
+   "keywords": [
+    "scale",
+    "toggle",
+    "ui",
+    "product",
+    "view",
+    "spotlight",
+    "dimmed",
+    "centred",
+    "heading",
+    "switch",
+    "window",
+    "quiet",
+    "panel"
+   ],
+   "where": "assets/sections/sec-product-view-spotlight-dimmed-ui.html",
+   "fits": [
+    "software",
+    "tech"
+   ],
+   "form": "product-view",
+   "needs": [
+    "ui"
+   ]
+  },
+  {
+   "id": "sec-product-view-skeleton-one-real-part",
+   "type": "section",
+   "does": "The words left with their key phrases in full ink.",
+   "keywords": [
+    "pin",
+    "mask",
+    "ui",
+    "product",
+    "view",
+    "skeleton",
+    "word",
+    "left",
+    "phrase",
+    "full",
+    "right",
+    "drawn",
+    "pale"
+   ],
+   "where": "assets/sections/sec-product-view-skeleton-one-real-part.html",
+   "fits": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "form": "product-view",
+   "needs": [
+    "ui"
+   ]
+  },
+  {
+   "id": "sec-product-view-code-beside-result",
+   "type": "section",
+   "does": "One panel in two halves: the code on the dark half, what it renders on the light half.",
+   "keywords": [
+    "scale",
+    "toggle",
+    "ui",
+    "product",
+    "view",
+    "code",
+    "result",
+    "panel",
+    "halve",
+    "dark",
+    "half",
+    "render",
+    "light"
+   ],
+   "where": "assets/sections/sec-product-view-code-beside-result.html",
+   "fits": [
+    "software",
+    "tech"
+   ],
+   "form": "product-view",
+   "needs": [
+    "ui"
+   ]
+  },
+  {
+   "id": "sec-product-view-layered-windows-backdrop",
+   "type": "section",
+   "does": "A centred heading, one line and two buttons over an app window on columns 2 to 11.",
+   "keywords": [
+    "form",
+    "ui",
+    "product",
+    "view",
+    "layered",
+    "window",
+    "backdrop",
+    "centred",
+    "heading",
+    "line",
+    "button",
+    "column"
+   ],
+   "where": "assets/sections/sec-product-view-layered-windows-backdrop.html",
+   "fits": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "form": "product-view",
+   "needs": [
+    "ui"
+   ]
+  },
+  {
+   "id": "sec-product-tour-demo-panel-tabs-notes",
+   "type": "section",
+   "does": "A centred heading over one wide panel that holds a three-way switch and the product window, cut by the panel's foot.",
+   "keywords": [
+    "toggle",
+    "ui",
+    "product",
+    "tour",
+    "demo",
+    "panel",
+    "tab",
+    "note",
+    "centred",
+    "heading",
+    "wide",
+    "hold"
+   ],
+   "where": "assets/sections/sec-product-tour-demo-panel-tabs-notes.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech"
+   ],
+   "form": "product-tour",
+   "needs": [
+    "ui"
+   ]
+  },
+  {
+   "id": "sec-steps-stepper-over-api-panel",
+   "type": "section",
+   "does": "A centred heading over a four-stop line whose stops are tabs.",
+   "keywords": [
+    "toggle",
+    "stepper",
+    "step",
+    "panel",
+    "centred",
+    "heading",
+    "stop",
+    "line",
+    "whose",
+    "tab",
+    "dark",
+    "halve"
+   ],
+   "where": "assets/sections/sec-steps-stepper-over-api-panel.html",
+   "fits": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "form": "steps",
+   "needs": []
+  },
+  {
+   "id": "sec-steps-timeline-in-card",
+   "type": "section",
+   "does": "One dark card on columns 2 to 11 holds the whole plan: the heading, two lines and a text link on its left, and on its right three numbered circles on one vertical line, each...",
+   "keywords": [
+    "scale",
+    "timeline",
+    "step",
+    "dark",
+    "column",
+    "hold",
+    "plan",
+    "heading",
+    "line",
+    "text",
+    "link",
+    "left"
+   ],
+   "where": "assets/sections/sec-steps-timeline-in-card.html",
+   "fits": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "form": "steps",
+   "needs": []
+  },
+  {
+   "id": "sec-steps-staggered-craft-photos",
+   "type": "section",
+   "does": "The heading left and one line right.",
+   "keywords": [
+    "photo",
+    "step",
+    "staggered",
+    "craft",
+    "heading",
+    "left",
+    "line",
+    "right",
+    "upright",
+    "photograph",
+    "work"
+   ],
+   "where": "assets/sections/sec-steps-staggered-craft-photos.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "steps",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-steps-pinned-photo-wipe",
+   "type": "section",
+   "does": "The heading and one line, then a stage held for one screen a step: each step is one photograph edge to edge with its title, one sentence and one line of facts in white at the...",
+   "keywords": [
+    "pin",
+    "sticky",
+    "scrub",
+    "steps",
+    "mask",
+    "photo",
+    "ui",
+    "step",
+    "pinned",
+    "wipe",
+    "heading",
+    "line",
+    "stage",
+    "held",
+    "screen",
+    "photograph",
+    "edge"
+   ],
+   "where": "assets/sections/sec-steps-pinned-photo-wipe.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "steps",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-steps-pinned-rail-photo-words",
+   "type": "section",
+   "does": "A centred heading over a held stage in three parts: a thin rail of four numbers at the left edge, one photograph on an offset tinted block in the middle, and the step's title...",
+   "keywords": [
+    "pin",
+    "sticky",
+    "scrub",
+    "steps",
+    "photo",
+    "step",
+    "pinned",
+    "rail",
+    "word",
+    "centred",
+    "heading",
+    "held",
+    "stage",
+    "thin",
+    "number"
+   ],
+   "where": "assets/sections/sec-steps-pinned-rail-photo-words.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "steps",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-photo-story-fixed-photo-card-over",
+   "type": "section",
+   "does": "One full-bleed photograph holds still for about a screen and a half while the words pass over it: first a very large two-line headline in white at the upper left, then a light...",
+   "keywords": [
+    "pin",
+    "sticky",
+    "scrub",
+    "photo",
+    "ui",
+    "story",
+    "fixed",
+    "full",
+    "bleed",
+    "photograph",
+    "hold",
+    "still",
+    "screen",
+    "half",
+    "word"
+   ],
+   "where": "assets/sections/sec-photo-story-fixed-photo-card-over.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "photo-story",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-photo-story-statement-then-wide-square",
+   "type": "section",
+   "does": "Statement, picture, statement, picture: each chapter is one statement at about 40px in the right half with a text link and the project's name and year beside it, the left half...",
+   "keywords": [
+    "scrub",
+    "steps",
+    "mask",
+    "parallax",
+    "photo",
+    "ui",
+    "story",
+    "statement",
+    "wide",
+    "square",
+    "picture",
+    "chapter",
+    "right",
+    "half",
+    "text",
+    "link"
+   ],
+   "where": "assets/sections/sec-photo-story-statement-then-wide-square.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "photo-story",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-steps-brand-field-numerals-right",
+   "type": "section",
+   "does": "The whole section on the brand ground: the heading, one line and one button in the left columns, staying in view on a desktop, and three steps on the right, each a numeral at...",
+   "keywords": [
+    "sticky",
+    "scrub",
+    "steps",
+    "count",
+    "form",
+    "step",
+    "brand",
+    "field",
+    "numeral",
+    "right",
+    "ground",
+    "heading",
+    "line",
+    "button",
+    "left"
+   ],
+   "where": "assets/sections/sec-steps-brand-field-numerals-right.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "steps",
+   "needs": []
+  },
+  {
+   "id": "sec-product-tour-numbered-stops-on-window",
+   "type": "section",
+   "does": "A tour of one screen by three numbered stops: the heading and an ordered list of three stops in the left columns, one app window on the right carrying the same three numbered...",
+   "keywords": [
+    "ui",
+    "product",
+    "tour",
+    "numbered",
+    "stop",
+    "window",
+    "screen",
+    "heading",
+    "ordered",
+    "list",
+    "left"
+   ],
+   "where": "assets/sections/sec-product-tour-numbered-stops-on-window.html",
+   "fits": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "form": "product-tour",
+   "needs": [
+    "ui"
+   ]
+  },
+  {
+   "id": "sec-product-tour-folder-tabs-tinted-panel",
+   "type": "section",
+   "does": "Three folder tabs sit on the top edge of one tinted panel.",
+   "keywords": [
+    "toggle",
+    "ui",
+    "product",
+    "tour",
+    "folder",
+    "tab",
+    "tinted",
+    "panel",
+    "edge",
+    "open",
+    "fill",
+    "join"
+   ],
+   "where": "assets/sections/sec-product-tour-folder-tabs-tinted-panel.html",
+   "fits": [
+    "software",
+    "product",
+    "service"
+   ],
+   "form": "product-tour",
+   "needs": [
+    "ui"
+   ]
+  },
+  {
+   "id": "sec-photo-story-sticky-chapter-index",
+   "type": "section",
+   "does": "The heading and a short list of chapter names stay in the left columns while three chapters pass on the right: each a title and a short paragraph side by side, then one large...",
+   "keywords": [
+    "sticky",
+    "scrub",
+    "steps",
+    "mask",
+    "compare",
+    "photo",
+    "story",
+    "chapter",
+    "index",
+    "heading",
+    "short",
+    "list",
+    "name",
+    "stay",
+    "left",
+    "column"
+   ],
+   "where": "assets/sections/sec-photo-story-sticky-chapter-index.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "photo-story",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-photo-story-giant-word-offset-photos",
+   "type": "section",
+   "does": "Two chapters, each opened by one word at up to 240px with a short paragraph and a text link at its foot on the other side.",
+   "keywords": [
+    "scrub",
+    "steps",
+    "parallax",
+    "type",
+    "photo",
+    "story",
+    "giant",
+    "word",
+    "offset",
+    "chapter",
+    "opened",
+    "short",
+    "paragraph",
+    "text",
+    "link"
+   ],
+   "where": "assets/sections/sec-photo-story-giant-word-offset-photos.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "photo-story",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-photo-story-two-words-pass-over-photo",
+   "type": "section",
+   "does": "One full-bleed photograph nearly a screen tall under a flat dark wash.",
+   "keywords": [
+    "scrub",
+    "photo",
+    "ui",
+    "story",
+    "word",
+    "pass",
+    "full",
+    "bleed",
+    "photograph",
+    "nearly",
+    "screen",
+    "tall",
+    "flat"
+   ],
+   "where": "assets/sections/sec-photo-story-two-words-pass-over-photo.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "photo-story",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-product-tour-overview-map-and-detail",
+   "type": "section",
+   "does": "The whole screen small and one part of it large: the heading, a small outline of the app in which the chosen part is filled with the accent, and three choices in the left columns.",
+   "keywords": [
+    "map",
+    "toggle",
+    "ui",
+    "product",
+    "tour",
+    "overview",
+    "detail",
+    "screen",
+    "heading",
+    "outline",
+    "chosen",
+    "filled",
+    "accent"
+   ],
+   "where": "assets/sections/sec-product-tour-overview-map-and-detail.html",
+   "fits": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "form": "product-tour",
+   "needs": [
+    "ui"
+   ]
+  },
+  {
+   "id": "sec-product-tour-two-halves-ask-and-read",
+   "type": "section",
+   "does": "A centred heading over two tall panels of equal size, one on the quiet fill and one on the inverse ground.",
+   "keywords": [
+    "ui",
+    "product",
+    "tour",
+    "halve",
+    "read",
+    "centred",
+    "heading",
+    "tall",
+    "panel",
+    "equal",
+    "size"
+   ],
+   "where": "assets/sections/sec-product-tour-two-halves-ask-and-read.html",
+   "fits": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "form": "product-tour",
+   "needs": [
+    "ui"
+   ]
+  },
+  {
+   "id": "sec-product-view-one-component-poster-size",
+   "type": "section",
+   "does": "On the brand ground: a centred heading and one line, then a single component of the product at about twice its real size on columns 3 to 10, with no window, sidebar or second...",
+   "keywords": [
+    "scale",
+    "ui",
+    "product",
+    "view",
+    "component",
+    "poster",
+    "size",
+    "brand",
+    "ground",
+    "centred",
+    "heading",
+    "line"
+   ],
+   "where": "assets/sections/sec-product-view-one-component-poster-size.html",
+   "fits": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "form": "product-view",
+   "needs": [
+    "ui"
+   ]
+  },
+  {
+   "id": "sec-product-view-before-after-split-window",
+   "type": "section",
+   "does": "One wide frame split down the middle by a 2px line: on the left the work as it looks today, a small grey spreadsheet with a broken formula.",
+   "keywords": [
+    "mask",
+    "ui",
+    "product",
+    "view",
+    "split",
+    "window",
+    "wide",
+    "frame",
+    "middle",
+    "line",
+    "left",
+    "work"
+   ],
+   "where": "assets/sections/sec-product-view-before-after-split-window.html",
+   "fits": [
+    "software",
+    "product",
+    "service"
+   ],
+   "form": "product-view",
+   "needs": [
+    "ui"
+   ]
+  },
+  {
+   "id": "sec-product-view-two-phones-tinted-panel",
+   "type": "section",
+   "does": "One tinted panel across the wrap: the heading, one line and two store buttons on its left.",
+   "keywords": [
+    "ui",
+    "product",
+    "view",
+    "phone",
+    "tinted",
+    "panel",
+    "across",
+    "wrap",
+    "heading",
+    "line",
+    "store"
+   ],
+   "where": "assets/sections/sec-product-view-two-phones-tinted-panel.html",
+   "fits": [
+    "software",
+    "product",
+    "place"
+   ],
+   "form": "product-view",
+   "needs": [
+    "ui"
+   ]
+  },
+  {
    "id": "sec-testimonial-big-rating-beside-review-rows",
    "type": "section",
    "does": "The rating as one very large figure with five stars, the count and its source in the left columns, staying in view.",
@@ -3597,6 +5136,1368 @@
    "form": "logos",
    "needs": [
     "logos"
+   ]
+  },
+  {
+   "id": "sec-pricing-range-dominant",
+   "type": "section",
+   "does": "One service quoted as a range and set as the picture: the range in the display face at twice the h2 on seven columns, three real jobs from across it in three columns under it...",
+   "keywords": [
+    "photo",
+    "price",
+    "pricing",
+    "range",
+    "dominant",
+    "service",
+    "quoted",
+    "picture",
+    "display",
+    "face",
+    "twice",
+    "column"
+   ],
+   "where": "assets/sections/sec-pricing-range-dominant.html",
+   "fits": [
+    "service"
+   ],
+   "form": "pricing",
+   "needs": []
+  },
+  {
+   "id": "sec-pricing-plan-picker-card",
+   "type": "section",
+   "does": "One metered price worked out in front of the visitor: heading, line and what every account gets on six columns.",
+   "keywords": [
+    "price",
+    "pricing",
+    "plan",
+    "picker",
+    "metered",
+    "worked",
+    "front",
+    "visitor",
+    "heading",
+    "line",
+    "account"
+   ],
+   "where": "assets/sections/sec-pricing-plan-picker-card.html",
+   "fits": [
+    "service"
+   ],
+   "form": "pricing",
+   "needs": []
+  },
+  {
+   "id": "sec-pricing-two-prices-one-row",
+   "type": "section",
+   "does": "A place says its one or two prices once, quietly, under its picture: heading and one line, a 21:9 photograph across the wrap, then one row on the twelve columns: what is sold...",
+   "keywords": [
+    "mask",
+    "photo",
+    "price",
+    "pricing",
+    "place",
+    "say",
+    "quietly",
+    "picture",
+    "heading",
+    "line",
+    "photograph",
+    "across",
+    "wrap"
+   ],
+   "where": "assets/sections/sec-pricing-two-prices-one-row.html",
+   "fits": [
+    "place"
+   ],
+   "form": "pricing",
+   "needs": []
+  },
+  {
+   "id": "sec-pricing-one-plan-card",
+   "type": "section",
+   "does": "One membership in one card across the wrap: on the first five of its own twelve columns the plan, the price at 112px in the display face, the yearly figure, a full-width button...",
+   "keywords": [
+    "price",
+    "pricing",
+    "plan",
+    "membership",
+    "across",
+    "wrap",
+    "twelve",
+    "column",
+    "display",
+    "face",
+    "yearly"
+   ],
+   "where": "assets/sections/sec-pricing-one-plan-card.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "pricing",
+   "needs": []
+  },
+  {
+   "id": "sec-pricing-photo-plan-cards",
+   "type": "section",
+   "does": "Three subscriptions you can see: heading on seven columns and one line beside it, then three surface cards on a subgrid, each opening with a flush 4:3 photograph of what...",
+   "keywords": [
+    "scale",
+    "photo",
+    "price",
+    "pricing",
+    "plan",
+    "subscription",
+    "heading",
+    "column",
+    "line",
+    "surface",
+    "subgrid",
+    "opening",
+    "flush"
+   ],
+   "where": "assets/sections/sec-pricing-photo-plan-cards.html",
+   "fits": [
+    "place"
+   ],
+   "form": "pricing",
+   "needs": []
+  },
+  {
+   "id": "sec-pricing-expandable-plan-rows",
+   "type": "section",
+   "does": "Plans as a short index of filled rows across the wrap, each one line until opened: the name in the display face, who it is for, the price and a round plus on the page columns.",
+   "keywords": [
+    "price",
+    "pricing",
+    "expandable",
+    "plan",
+    "row",
+    "short",
+    "index",
+    "filled",
+    "across",
+    "wrap",
+    "line"
+   ],
+   "where": "assets/sections/sec-pricing-expandable-plan-rows.html",
+   "fits": [
+    "service"
+   ],
+   "form": "pricing",
+   "needs": []
+  },
+  {
+   "id": "sec-pricing-grouped-tiers",
+   "type": "section",
+   "does": "Five plans in two named groups, each group its own shape: three upright cards for people (the recommended one on the inverse ground, prices and buttons aligned by subgrid)...",
+   "keywords": [
+    "horizontal",
+    "price",
+    "pricing",
+    "grouped",
+    "tier",
+    "plan",
+    "named",
+    "group",
+    "shape",
+    "upright",
+    "people",
+    "recommended"
+   ],
+   "where": "assets/sections/sec-pricing-grouped-tiers.html",
+   "fits": [
+    "place"
+   ],
+   "form": "pricing",
+   "needs": []
+  },
+  {
+   "id": "sec-pricing-rendered-membership-cards",
+   "type": "section",
+   "does": "Two plans shown as the cards a member carries: the first plan on columns 1 to 3, the two cards drawn in HTML (a ten-visit card with its punches, a member card with a name and...",
+   "keywords": [
+    "price",
+    "pricing",
+    "rendered",
+    "membership",
+    "plan",
+    "member",
+    "carry",
+    "column",
+    "drawn",
+    "html",
+    "visit"
+   ],
+   "where": "assets/sections/sec-pricing-rendered-membership-cards.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "pricing",
+   "needs": []
+  },
+  {
+   "id": "sec-pricing-toggle-inside-card",
+   "type": "section",
+   "does": "Three plans where only the paid one has billing periods, so the monthly and yearly switch lives inside that card: narrow free and custom cards on three columns each, the paid...",
+   "keywords": [
+    "toggle",
+    "price",
+    "pricing",
+    "inside",
+    "plan",
+    "paid",
+    "billing",
+    "period",
+    "monthly",
+    "yearly",
+    "switch",
+    "live"
+   ],
+   "where": "assets/sections/sec-pricing-toggle-inside-card.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "pricing",
+   "needs": []
+  },
+  {
+   "id": "sec-comparison-own-column-band",
+   "type": "section",
+   "does": "The house against one named usual way, its column one solid bar in the accent from top to bottom: heading and line on four columns, the table on eight beside them (labels on...",
+   "keywords": [
+    "mask",
+    "scale",
+    "compare",
+    "comparison",
+    "column",
+    "band",
+    "house",
+    "named",
+    "usual",
+    "solid",
+    "accent",
+    "bottom",
+    "heading"
+   ],
+   "where": "assets/sections/sec-comparison-own-column-band.html",
+   "fits": [
+    "service"
+   ],
+   "form": "comparison",
+   "needs": []
+  },
+  {
+   "id": "sec-comparison-benchmark-bars",
+   "type": "section",
+   "does": "A comparison told by measurement: three surface cards, one test each, its name and which way is better, then three rows of a name, a figure and an SVG bar as long as the figure...",
+   "keywords": [
+    "scale",
+    "compare",
+    "comparison",
+    "benchmark",
+    "bar",
+    "told",
+    "measurement",
+    "surface",
+    "test",
+    "name",
+    "better",
+    "row"
+   ],
+   "where": "assets/sections/sec-comparison-benchmark-bars.html",
+   "fits": [
+    "tech"
+   ],
+   "form": "comparison",
+   "needs": []
+  },
+  {
+   "id": "sec-comparison-column-rules-dark",
+   "type": "section",
+   "does": "Four plans compared on the dark ground and held apart by vertical lines only: row labels on the first third, the plan heads in the display face at 28px with price and button...",
+   "keywords": [
+    "compare",
+    "toggle",
+    "price",
+    "comparison",
+    "column",
+    "rule",
+    "dark",
+    "plan",
+    "compared",
+    "ground",
+    "held",
+    "apart",
+    "vertical"
+   ],
+   "where": "assets/sections/sec-comparison-column-rules-dark.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "comparison",
+   "needs": []
+  },
+  {
+   "id": "sec-comparison-checklist-beside-mess",
+   "type": "section",
+   "does": "The product beside the thing it replaces: on six columns the heading, four gains (a bold claim and its consequence after a short accent stroke, no rules) and one link.",
+   "keywords": [
+    "draw",
+    "compare",
+    "grid",
+    "comparison",
+    "checklist",
+    "mess",
+    "product",
+    "thing",
+    "replace",
+    "column",
+    "heading",
+    "gain",
+    "bold"
+   ],
+   "where": "assets/sections/sec-comparison-checklist-beside-mess.html",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "comparison",
+   "needs": []
+  },
+  {
+   "id": "sec-comparison-collapsed-table-show-all",
+   "type": "section",
+   "does": "Three ways to do the job on a table that opens on five rows: heading, line and the key to the round marks on four columns.",
+   "keywords": [
+    "compare",
+    "reveal",
+    "comparison",
+    "collapsed",
+    "table",
+    "way",
+    "open",
+    "row",
+    "heading",
+    "line",
+    "round",
+    "mark"
+   ],
+   "where": "assets/sections/sec-comparison-collapsed-table-show-all.html",
+   "fits": [
+    "service"
+   ],
+   "form": "comparison",
+   "needs": []
+  },
+  {
+   "id": "sec-comparison-spec-cards-side-by-side",
+   "type": "section",
+   "does": "Two rooms or models read across one shared set of rows: labels on columns 1 and 2, each option on five columns headed by its photograph, its name in the display face and one...",
+   "keywords": [
+    "mask",
+    "compare",
+    "photo",
+    "price",
+    "comparison",
+    "spec",
+    "room",
+    "model",
+    "read",
+    "across",
+    "shared",
+    "row",
+    "label",
+    "column"
+   ],
+   "where": "assets/sections/sec-comparison-spec-cards-side-by-side.html",
+   "fits": [
+    "product",
+    "place"
+   ],
+   "form": "comparison",
+   "needs": []
+  },
+  {
+   "id": "sec-comparison-sticky-mini-plan-heads",
+   "type": "section",
+   "does": "A long plan table whose heads stay in view: heading and one line, then labels on three columns and three plans on three each.",
+   "keywords": [
+    "sticky",
+    "compare",
+    "stack",
+    "price",
+    "comparison",
+    "mini",
+    "plan",
+    "head",
+    "long",
+    "table",
+    "whose",
+    "stay",
+    "view",
+    "heading"
+   ],
+   "where": "assets/sections/sec-comparison-sticky-mini-plan-heads.html",
+   "fits": [
+    "service"
+   ],
+   "form": "comparison",
+   "needs": []
+  },
+  {
+   "id": "sec-bento-heading-cell-in-grid",
+   "type": "section",
+   "does": "The heading is a cell of its own bento: the h2, one line and a link at the foot of a dark cell on five columns, two cells stacked on three, a tall cell on four, then a 7 and 5 row.",
+   "keywords": [
+    "stack",
+    "grid",
+    "bento",
+    "heading",
+    "cell",
+    "line",
+    "link",
+    "foot",
+    "dark",
+    "column",
+    "stacked",
+    "tall"
+   ],
+   "where": "assets/sections/sec-bento-heading-cell-in-grid.html",
+   "fits": [
+    "software"
+   ],
+   "form": "bento",
+   "needs": [
+    "ui"
+   ]
+  },
+  {
+   "id": "sec-bento-colour-poster-mosaic",
+   "type": "section",
+   "does": "A wall of flat-colour posters and photographs, the page's one loud moment: a tall poster in the brand colour (one sentence at poster size, the hours and the button at its foot)...",
+   "keywords": [
+    "grid",
+    "photo",
+    "bento",
+    "poster",
+    "mosaic",
+    "wall",
+    "flat",
+    "photograph",
+    "loud",
+    "moment",
+    "tall",
+    "brand"
+   ],
+   "where": "assets/sections/sec-bento-colour-poster-mosaic.html",
+   "fits": [
+    "place"
+   ],
+   "form": "bento",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-bento-hover-widens",
+   "type": "section",
+   "does": "Four cards in two rows, eight and four columns set diagonally, each its words on the left and a photograph filling the rest.",
+   "keywords": [
+    "hover",
+    "photo",
+    "bento",
+    "widen",
+    "row",
+    "column",
+    "diagonally",
+    "word",
+    "left",
+    "photograph",
+    "filling",
+    "rest"
+   ],
+   "where": "assets/sections/sec-bento-hover-widens.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "bento",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-bento-centred-heading-season-tabs",
+   "type": "section",
+   "does": "A centred heading and line over a segmented control of three seasons.",
+   "keywords": [
+    "compare",
+    "toggle",
+    "photo",
+    "bento",
+    "centred",
+    "heading",
+    "season",
+    "tab",
+    "line",
+    "segmented",
+    "control",
+    "twelve",
+    "column"
+   ],
+   "where": "assets/sections/sec-bento-centred-heading-season-tabs.html",
+   "fits": [
+    "place"
+   ],
+   "form": "bento",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-bento-centred-headline-icon-tile",
+   "type": "section",
+   "does": "A centred one-line headline with a small square in the brand colour holding one icon set between its words, over a bento of photographs and text tiles mixed in two rows of 5...",
+   "keywords": [
+    "scale",
+    "photo",
+    "price",
+    "bento",
+    "centred",
+    "headline",
+    "icon",
+    "tile",
+    "line",
+    "square",
+    "brand",
+    "holding",
+    "word"
+   ],
+   "where": "assets/sections/sec-bento-centred-headline-icon-tile.html",
+   "fits": [
+    "place"
+   ],
+   "form": "bento",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-bento-photo-and-stat-tiles",
+   "type": "section",
+   "does": "A place told by a photograph and its numbers in one 520px row: a large photograph on six columns, a tall brand-colour tile built around one figure (figure, what it counts, one...",
+   "keywords": [
+    "photo",
+    "bento",
+    "stat",
+    "tile",
+    "place",
+    "told",
+    "photograph",
+    "number",
+    "column",
+    "tall",
+    "brand"
+   ],
+   "where": "assets/sections/sec-bento-photo-and-stat-tiles.html",
+   "fits": [
+    "place"
+   ],
+   "form": "bento",
+   "needs": [
+    "photos",
+    "figures"
+   ]
+  },
+  {
+   "id": "sec-bento-wide-lead-over-row",
+   "type": "section",
+   "does": "One wide dark card across the wrap for the main job (title, line and link on five columns, a whole product view on six), then a row of three uneven surface cards on 3, 5 and 4...",
+   "keywords": [
+    "ui",
+    "bento",
+    "wide",
+    "lead",
+    "dark",
+    "across",
+    "wrap",
+    "main",
+    "title",
+    "line",
+    "link"
+   ],
+   "where": "assets/sections/sec-bento-wide-lead-over-row.html",
+   "fits": [
+    "software"
+   ],
+   "form": "bento",
+   "needs": [
+    "ui"
+   ]
+  },
+  {
+   "id": "sec-bento-dated-launch-groups",
+   "type": "section",
+   "does": "What shipped, as small bentos grouped by date: the date and the count of changes on four columns, sticking while its group scrolls past, and the group's cards on eight.",
+   "keywords": [
+    "sticky",
+    "stack",
+    "bento",
+    "dated",
+    "launch",
+    "group",
+    "shipped",
+    "grouped",
+    "date",
+    "change",
+    "column",
+    "sticking"
+   ],
+   "where": "assets/sections/sec-bento-dated-launch-groups.html",
+   "fits": [
+    "software"
+   ],
+   "form": "bento",
+   "needs": [
+    "ui"
+   ]
+  },
+  {
+   "id": "sec-bento-media-left-facts-right",
+   "type": "section",
+   "does": "One product: a tall card on the left with its photograph above a quiet foot (model, price, buy button, second link), and on the right the heading and line, a dark card built...",
+   "keywords": [
+    "compare",
+    "photo",
+    "price",
+    "bento",
+    "media",
+    "left",
+    "fact",
+    "right",
+    "product",
+    "tall",
+    "photograph",
+    "quiet",
+    "foot"
+   ],
+   "where": "assets/sections/sec-bento-media-left-facts-right.html",
+   "fits": [
+    "product",
+    "place"
+   ],
+   "form": "bento",
+   "needs": [
+    "photos",
+    "figures"
+   ]
+  },
+  {
+   "id": "sec-bento-phone-screens",
+   "type": "section",
+   "does": "A phone app told by its own screens: heading, line and one button on four columns.",
+   "keywords": [
+    "ui",
+    "bento",
+    "phone",
+    "screen",
+    "told",
+    "heading",
+    "line",
+    "button",
+    "column",
+    "tall",
+    "shaped"
+   ],
+   "where": "assets/sections/sec-bento-phone-screens.html",
+   "fits": [
+    "software"
+   ],
+   "form": "bento",
+   "needs": [
+    "ui"
+   ]
+  },
+  {
+   "id": "sec-bento-device-frame-of-four",
+   "type": "section",
+   "does": "One product on four screens held in one rounded surface frame: the phone lock screen (dark, the time and two reminders) on the left half, the laptop sidebar beside the watch...",
+   "keywords": [
+    "ui",
+    "bento",
+    "device",
+    "frame",
+    "product",
+    "screen",
+    "held",
+    "rounded",
+    "surface",
+    "phone",
+    "lock"
+   ],
+   "where": "assets/sections/sec-bento-device-frame-of-four.html",
+   "fits": [
+    "software"
+   ],
+   "form": "bento",
+   "needs": [
+    "ui"
+   ]
+  },
+  {
+   "id": "sec-comparison-coloured-plan-columns",
+   "type": "section",
+   "does": "A plan table in one dark rounded card where each plan keeps its own tone (quiet grey, light accent, full ink): names, prices in the display face and buttons in the head, and...",
+   "keywords": [
+    "sticky",
+    "compare",
+    "price",
+    "comparison",
+    "coloured",
+    "plan",
+    "column",
+    "table",
+    "dark",
+    "rounded",
+    "tone",
+    "quiet",
+    "grey"
+   ],
+   "where": "assets/sections/sec-comparison-coloured-plan-columns.html",
+   "fits": [
+    "software"
+   ],
+   "form": "comparison",
+   "needs": []
+  },
+  {
+   "id": "sec-menu-offer-category-blocks-condensed-list",
+   "type": "section",
+   "does": "A long menu read one group at a time: the group words stacked as blocks at the left, the chosen one a solid block in the ink, and beside them that group's dishes as large...",
+   "keywords": [
+    "stack",
+    "photo",
+    "price",
+    "menu",
+    "offer",
+    "category",
+    "block",
+    "condensed",
+    "list",
+    "long",
+    "read",
+    "group",
+    "time"
+   ],
+   "where": "assets/sections/sec-menu-offer-category-blocks-condensed-list.html",
+   "fits": [
+    "product",
+    "place"
+   ],
+   "form": "menu-offer",
+   "needs": []
+  },
+  {
+   "id": "sec-menu-offer-folding-cards-over-photo",
+   "type": "section",
+   "does": "The menus of one kitchen as folded paper cards lying on a full-bleed photograph of the room: each closed card is one line with the menu's name and its hours, the open one shows...",
+   "keywords": [
+    "photo",
+    "price",
+    "menu",
+    "offer",
+    "folding",
+    "menus",
+    "kitchen",
+    "folded",
+    "paper",
+    "lying",
+    "full",
+    "bleed"
+   ],
+   "where": "assets/sections/sec-menu-offer-folding-cards-over-photo.html",
+   "fits": [
+    "place"
+   ],
+   "form": "menu-offer",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-menu-offer-heading-left-table-right-photo-between",
+   "type": "section",
+   "does": "A price table that leaves the left to the heading: a two-line heading in the large display size at the top left, one upright photograph at the lower middle, and at the right a...",
+   "keywords": [
+    "mask",
+    "type",
+    "photo",
+    "price",
+    "menu",
+    "offer",
+    "heading",
+    "left",
+    "table",
+    "right",
+    "leave",
+    "line",
+    "display",
+    "size"
+   ],
+   "where": "assets/sections/sec-menu-offer-heading-left-table-right-photo-between.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "menu-offer",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-menu-offer-notched-ticket-cards",
+   "type": "section",
+   "does": "The week's standing offers as four dark tickets with a half-round notch cut into both sides where the stub tears off: the weekday and one small icon, the offer set large, one...",
+   "keywords": [
+    "type",
+    "price",
+    "menu",
+    "offer",
+    "notched",
+    "ticket",
+    "week",
+    "standing",
+    "dark",
+    "half",
+    "round",
+    "notch"
+   ],
+   "where": "assets/sections/sec-menu-offer-notched-ticket-cards.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "menu-offer",
+   "needs": []
+  },
+  {
+   "id": "sec-menu-offer-numbered-rows-fixed-fees",
+   "type": "section",
+   "does": "Services with fixed fees read across: the heading with the action at its right, then one tall row per service with a small number, the name at display size, two lines on what...",
+   "keywords": [
+    "hover",
+    "type",
+    "price",
+    "menu",
+    "offer",
+    "numbered",
+    "row",
+    "fixed",
+    "fee",
+    "service",
+    "read",
+    "across",
+    "heading"
+   ],
+   "where": "assets/sections/sec-menu-offer-numbered-rows-fixed-fees.html",
+   "fits": [
+    "service"
+   ],
+   "form": "menu-offer",
+   "needs": []
+  },
+  {
+   "id": "sec-menu-offer-one-row-two-prices",
+   "type": "section",
+   "does": "A price list of two prices as one row between two rules, the only lines in the section: the heading, two lines and the button at the left, the two prices at display size in the...",
+   "keywords": [
+    "draw",
+    "type",
+    "price",
+    "menu",
+    "offer",
+    "list",
+    "rule",
+    "line",
+    "heading",
+    "button",
+    "left",
+    "display",
+    "size"
+   ],
+   "where": "assets/sections/sec-menu-offer-one-row-two-prices.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "menu-offer",
+   "needs": []
+  },
+  {
+   "id": "sec-menu-offer-tall-photo-short-price-list",
+   "type": "section",
+   "does": "The short menu of a counter: one tall photograph on the left five columns, and centred on its height at the right the heading, two lines on where it comes from, then four to...",
+   "keywords": [
+    "mask",
+    "photo",
+    "price",
+    "menu",
+    "offer",
+    "tall",
+    "short",
+    "list",
+    "counter",
+    "photograph",
+    "left",
+    "column",
+    "centred"
+   ],
+   "where": "assets/sections/sec-menu-offer-tall-photo-short-price-list.html",
+   "fits": [
+    "product",
+    "place"
+   ],
+   "form": "menu-offer",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-menu-offer-rows-open-as-they-pass",
+   "type": "section",
+   "does": "Services as a stack of quiet grey bars, each a name and its starting fee.",
+   "keywords": [
+    "scrub",
+    "stack",
+    "ui",
+    "price",
+    "menu",
+    "offer",
+    "row",
+    "open",
+    "pass",
+    "service",
+    "quiet",
+    "grey",
+    "bar",
+    "name"
+   ],
+   "where": "assets/sections/sec-menu-offer-rows-open-as-they-pass.html",
+   "fits": [
+    "service"
+   ],
+   "form": "menu-offer",
+   "needs": []
+  },
+  {
+   "id": "sec-booking-band-bar-results-below",
+   "type": "section",
+   "does": "The search and its answer in one section, made to stand right under a hero: a short dark band with a one-line heading, the terms beside it and one joined light bar across the...",
+   "keywords": [
+    "form",
+    "grid",
+    "photo",
+    "price",
+    "booking",
+    "band",
+    "result",
+    "search",
+    "answer",
+    "stand",
+    "right",
+    "hero",
+    "short",
+    "dark"
+   ],
+   "where": "assets/sections/sec-booking-band-bar-results-below.html",
+   "fits": [
+    "place"
+   ],
+   "form": "booking",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-booking-pass-radio-lists",
+   "type": "section",
+   "does": "Tickets bought from two lists: the heading with a link at its right, then two panels on a quiet fill side by side, each its own form with a title, three passes as radio rows...",
+   "keywords": [
+    "compare",
+    "form",
+    "price",
+    "booking",
+    "pass",
+    "radio",
+    "list",
+    "ticket",
+    "bought",
+    "heading",
+    "link",
+    "right",
+    "panel"
+   ],
+   "where": "assets/sections/sec-booking-pass-radio-lists.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "booking",
+   "needs": []
+  },
+  {
+   "id": "sec-booking-enquiry-choice-cards-oval-photo",
+   "type": "section",
+   "does": "An enquiry that starts with a choice, not a name field: on the left seven columns the heading, two lines and the form, whose first question is a two by two of radio cards (a...",
+   "keywords": [
+    "form",
+    "photo",
+    "booking",
+    "enquiry",
+    "choice",
+    "oval",
+    "start",
+    "name",
+    "field",
+    "left",
+    "column",
+    "heading"
+   ],
+   "where": "assets/sections/sec-booking-enquiry-choice-cards-oval-photo.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "booking",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-booking-branch-phones-on-dark",
+   "type": "section",
+   "does": "A booking taken by telephone: on the dark ground the heading at the left and two quiet lines at the right, then three branches side by side, each its name, the telephone number...",
+   "keywords": [
+    "compare",
+    "form",
+    "type",
+    "booking",
+    "branch",
+    "phone",
+    "dark",
+    "telephone",
+    "ground",
+    "heading",
+    "left",
+    "quiet",
+    "line"
+   ],
+   "where": "assets/sections/sec-booking-branch-phones-on-dark.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "booking",
+   "needs": []
+  },
+  {
+   "id": "sec-booking-gift-card-as-object",
+   "type": "section",
+   "does": "A gift bought in the section, the gift shown as the thing itself: at the left the heading, one line and a real form of three amounts as radio pills, the email the card goes to...",
+   "keywords": [
+    "form",
+    "booking",
+    "gift",
+    "object",
+    "bought",
+    "thing",
+    "left",
+    "heading",
+    "line",
+    "amount",
+    "radio"
+   ],
+   "where": "assets/sections/sec-booking-gift-card-as-object.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "booking",
+   "needs": []
+  },
+  {
+   "id": "sec-booking-room-rows-tick-and-ask",
+   "type": "section",
+   "does": "An enquiry for several rooms at once: the heading, then one row per room on the 12 columns, each row one label with a tick box, a 3:2 photograph, the name at display size with...",
+   "keywords": [
+    "form",
+    "type",
+    "photo",
+    "price",
+    "booking",
+    "room",
+    "row",
+    "tick",
+    "enquiry",
+    "several",
+    "heading",
+    "column",
+    "label",
+    "photograph"
+   ],
+   "where": "assets/sections/sec-booking-room-rows-tick-and-ask.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "booking",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-visit-map-hours-arc-dot-at-now",
+   "type": "section",
+   "does": "The opening hours as a day: one thin arc across the 12 columns from the opening time at its left foot to the closing time at its right, a solid accent dot on it where the day...",
+   "keywords": [
+    "map",
+    "timeline",
+    "visit",
+    "hour",
+    "opening",
+    "thin",
+    "across",
+    "column",
+    "time",
+    "left",
+    "foot",
+    "closing"
+   ],
+   "where": "assets/sections/sec-visit-map-hours-arc-dot-at-now.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "visit-map",
+   "needs": []
+  },
+  {
+   "id": "sec-visit-map-drawn-streets-beside-facts",
+   "type": "section",
+   "does": "A street map drawn in the section beside the facts: on the dark ground thin one-colour lines of streets, a park outline and the river fill the left seven columns, one accent...",
+   "keywords": [
+    "pin",
+    "draw",
+    "map",
+    "visit",
+    "drawn",
+    "street",
+    "fact",
+    "dark",
+    "ground",
+    "thin",
+    "line",
+    "park",
+    "outline"
+   ],
+   "where": "assets/sections/sec-visit-map-drawn-streets-beside-facts.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "visit-map",
+   "needs": []
+  },
+  {
+   "id": "sec-visit-map-minutes-figure-beside-ways",
+   "type": "section",
+   "does": "How far the place is, as one number: the heading is the nearest distance, its minutes as one very large light figure on the left seven columns with the words saying how and...",
+   "keywords": [
+    "map",
+    "photo",
+    "visit",
+    "minute",
+    "figure",
+    "way",
+    "place",
+    "number",
+    "heading",
+    "nearest",
+    "distance",
+    "light"
+   ],
+   "where": "assets/sections/sec-visit-map-minutes-figure-beside-ways.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "visit-map",
+   "needs": []
+  },
+  {
+   "id": "sec-visit-map-giant-sign-off-over-facts-row",
+   "type": "section",
+   "does": "The visit as a sign-off: one short invitation set almost as wide as the 12 columns in one line, a round arrow button at its end that leads to the directions.",
+   "keywords": [
+    "map",
+    "photo",
+    "ui",
+    "visit",
+    "giant",
+    "sign",
+    "fact",
+    "short",
+    "invitation",
+    "almost",
+    "wide",
+    "column",
+    "line"
+   ],
+   "where": "assets/sections/sec-visit-map-giant-sign-off-over-facts-row.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "visit-map",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-visit-map-hours-sentence-beside-review",
+   "type": "section",
+   "does": "The hours as a sentence: the heading is the opening hours said in one sentence at the display size on columns 1 to 8, under it one extra line (the hour worth coming for), then...",
+   "keywords": [
+    "map",
+    "type",
+    "photo",
+    "visit",
+    "hour",
+    "sentence",
+    "review",
+    "heading",
+    "opening",
+    "said",
+    "display",
+    "size",
+    "column"
+   ],
+   "where": "assets/sections/sec-visit-map-hours-sentence-beside-review.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "visit-map",
+   "needs": []
+  },
+  {
+   "id": "sec-visit-map-facts-over-wide-drawn-map",
+   "type": "section",
+   "does": "The facts, then the whole neighbourhood: the heading and two actions at the left, the street and a three-row hours table at the right.",
+   "keywords": [
+    "mask",
+    "map",
+    "visit",
+    "fact",
+    "wide",
+    "drawn",
+    "neighbourhood",
+    "heading",
+    "action",
+    "left",
+    "street",
+    "hour"
+   ],
+   "where": "assets/sections/sec-visit-map-facts-over-wide-drawn-map.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "visit-map",
+   "needs": []
+  },
+  {
+   "id": "sec-visit-map-three-tall-rooms-facts-on-hover",
+   "type": "section",
+   "does": "Three branches as three rooms: a heading row, then three equal tall photographs across the 12 columns with no gap, one rounded block, each one link with the branch name centred...",
+   "keywords": [
+    "scale",
+    "map",
+    "stack",
+    "hover",
+    "photo",
+    "visit",
+    "tall",
+    "room",
+    "fact",
+    "branch",
+    "heading",
+    "equal",
+    "photograph",
+    "across",
+    "column"
+   ],
+   "where": "assets/sections/sec-visit-map-three-tall-rooms-facts-on-hover.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "visit-map",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-visit-map-uneven-photo-tiles",
+   "type": "section",
+   "does": "Four places as photographs of two sizes on an uneven grid: two small upright tiles and one large one in a first row of one height, then a single tile alone under the large one...",
+   "keywords": [
+    "scale",
+    "map",
+    "compare",
+    "grid",
+    "photo",
+    "visit",
+    "uneven",
+    "tile",
+    "place",
+    "photograph",
+    "size",
+    "upright",
+    "height",
+    "single",
+    "alone"
+   ],
+   "where": "assets/sections/sec-visit-map-uneven-photo-tiles.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "visit-map",
+   "needs": [
+    "photos"
    ]
   },
   {

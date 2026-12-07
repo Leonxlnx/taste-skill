@@ -28,8 +28,8 @@
   & summary { list-style: none; display: grid; grid-template-columns: 32px 1fr 16px; align-items: center; gap: var(--s-4); min-height: 64px; padding: var(--s-3) var(--s-5); font-weight: 500; cursor: pointer; border-radius: inherit; transition: background-color var(--m-out) var(--m-ease); }
   & summary::-webkit-details-marker { display: none; }
   & summary:hover { background: color-mix(in oklab, var(--surface) 92%, var(--ink)); }
-  & summary .n { color: var(--muted); font-variant-numeric: tabular-nums; transition: color var(--m-state) var(--m-ease); }
-  & details[open] summary .n { color: var(--accent); }
+  & summary .num { color: var(--muted); font-variant-numeric: tabular-nums; transition: color var(--m-state) var(--m-ease); }
+  & details[open] summary .num { color: var(--accent); }
   & summary::after { content: ""; width: 14px; height: 14px; background: linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat, linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat; transition: rotate var(--m-state) var(--m-ease); }
   & details[open] > summary::after { rotate: 45deg; }
   & summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
@@ -51,7 +51,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  [data-pattern="sec-faq-numbered-rows-beside-icon-box"] :is(details::details-content, summary::after, summary .n) { transition: none; }
+  [data-pattern="sec-faq-numbered-rows-beside-icon-box"] :is(details::details-content, summary::after, summary .num) { transition: none; }
 }
 </style>
 </head>
@@ -66,11 +66,11 @@
       <a class="link" href="#ask" data-reveal="up">Ask the setup team</a>
     </div>
     <div class="rows" data-list data-reveal="stagger">
-      <details data-faq-item open><summary><span class="n">1</span>How long does setup take?</summary><p>Most teams connect their bank and ledger in an afternoon. The first close runs in the same week.</p></details>
-      <details data-faq-item><summary><span class="n">2</span>Which ledgers can we connect?</summary><p>Xero, NetSuite, Sage Intacct and QuickBooks today, each in both directions.</p></details>
-      <details data-faq-item><summary><span class="n">3</span>Who can see what?</summary><p>Roles per entity: preparer, reviewer, controller. Your auditors get a read-only seat at no cost.</p></details>
-      <details data-faq-item><summary><span class="n">4</span>What happens at month end?</summary><p>Ledgerline lists what is still open and who holds it, then locks the period once the last check is signed.</p></details>
-      <details data-faq-item><summary><span class="n">5</span>Can we leave with our data?</summary><p>Yes. Everything exports as CSV and PDF, and we delete our copy 30 days after you go.</p></details>
+      <details data-faq-item open><summary><span class="num">1</span>How long does setup take?</summary><p>Most teams connect their bank and ledger in an afternoon. The first close runs in the same week.</p></details>
+      <details data-faq-item><summary><span class="num">2</span>Which ledgers can we connect?</summary><p>Xero, NetSuite, Sage Intacct and QuickBooks today, each in both directions.</p></details>
+      <details data-faq-item><summary><span class="num">3</span>Who can see what?</summary><p>Roles per entity: preparer, reviewer, controller. Your auditors get a read-only seat at no cost.</p></details>
+      <details data-faq-item><summary><span class="num">4</span>What happens at month end?</summary><p>Ledgerline lists what is still open and who holds it, then locks the period once the last check is signed.</p></details>
+      <details data-faq-item><summary><span class="num">5</span>Can we leave with our data?</summary><p>Yes. Everything exports as CSV and PDF, and we delete our copy 30 days after you go.</p></details>
     </div>
   </div></div>
 </section>

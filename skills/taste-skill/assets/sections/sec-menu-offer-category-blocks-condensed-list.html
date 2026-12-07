@@ -21,7 +21,7 @@
   & .groups { grid-column: 1 / span 3; display: grid; border: 0; margin: 0; padding: 0; min-width: 0; position: sticky; top: calc(var(--nav-h, 72px) + 24px); }
   & .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   & .grp { position: relative; display: flex; align-items: center; min-height: 64px; padding: 0 var(--s-5); cursor: pointer;
-    font: 700 24px/1 var(--font-display); font-stretch: 72%; text-transform: uppercase; letter-spacing: .01em;
+    font: 700 24px/1 var(--font-display); font-stretch: 72%; letter-spacing: .01em;
     transition: background-color var(--m-state) var(--m-ease), color var(--m-state) var(--m-ease); }
   & .grp:hover { background: color-mix(in oklab, var(--ink) 8%, transparent); }
   & .grp:has(:checked) { background: var(--ink); color: var(--bg); }
@@ -36,7 +36,7 @@
   & .list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: var(--s-5); min-height: 76px; padding: 10px 0; align-content: center;
     color: color-mix(in oklab, var(--ink) 58%, var(--bg)); transition: color var(--m-state) var(--m-ease); }
   & .list li:hover { color: var(--ink); }
-  & .nm { font: 700 30px/1.05 var(--font-display); font-stretch: 72%; text-transform: uppercase; letter-spacing: .005em; }
+  & .nm { font: 700 30px/1.05 var(--font-display); font-stretch: 72%; letter-spacing: .005em; }
   & .pr { font: 600 24px/1 var(--font-display); font-stretch: 72%; font-variant-numeric: tabular-nums; }
   & .on { grid-column: 1; font-size: var(--t-small); line-height: 1.4; color: var(--muted); margin-top: 4px; }
   & .foot { grid-column: 6 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-5); margin-top: var(--s-7, 40px); }
@@ -61,6 +61,7 @@
     & .foot .btn { width: 100%; }
   }
 }
+:root:is([data-temper="lively"], [data-temper="loud"]) [data-pattern="sec-menu-offer-category-blocks-condensed-list"] :is(.grp, .nm) { text-transform: uppercase; }
 </style>
 </head>
 <body>

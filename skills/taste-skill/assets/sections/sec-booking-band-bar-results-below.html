@@ -18,7 +18,8 @@
    beside the name. This section is the page's booking bar: never beside another one. */
 main > section[data-pattern="sec-booking-band-bar-results-below"] { padding-block: 0; }
 [data-pattern="sec-booking-band-bar-results-below"] {
-  & .band { background: var(--p-inv-bg); color: var(--p-inv-ink); padding-block: 72px 80px; }
+  /* (one .wrap holds the band and the results; the band's ground runs to the screen's edges by its spread shadow) */
+  & .band { background: var(--p-inv-bg); color: var(--p-inv-ink); padding-block: 72px 80px; box-shadow: 0 0 0 100vmax var(--p-inv-bg); clip-path: inset(0 -100vmax); }
   & .top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-4) var(--gutter); align-items: end; margin-bottom: var(--s-7, 40px); }
   & h2 { grid-column: 1 / span 7; color: inherit; margin: 0; }
   & .top .terms { grid-column: 9 / -1; margin: 0; color: var(--p-inv-muted); }
@@ -77,8 +78,8 @@ main > section[data-pattern="sec-booking-band-bar-results-below"] { padding-bloc
 <body>
 <main>
 <section data-pattern="sec-booking-band-bar-results-below" class="brand-place ground-base">
+  <div class="wrap">
   <div class="band">
-    <div class="wrap">
       <div class="top">
         <h2 data-reveal="lines">Find your nights at Fjellhus</h2>
         <p class="terms" data-reveal="up">Breakfast and the sauna are in every price. Free to cancel until three days before.</p>
@@ -98,10 +99,8 @@ main > section[data-pattern="sec-booking-band-bar-results-below"] { padding-bloc
           <p class="form__status" role="status" data-form-status></p>
         </div>
       </form>
-    </div>
   </div>
   <div class="results">
-    <div class="wrap">
       <h3 data-reveal="up">Free from Friday 11 December, two nights</h3>
       <ul class="rooms" data-reveal="stagger">
         <li><img class="ph" src="../photos/img/m61806201-1200.webp" alt="Bed with a wooden headboard and tulips on the bedside table" loading="lazy"><span class="nm">Fjord room</span><span class="dc">Two guests. A bath by the window, facing the water.</span><span class="pr"><b>2,450</b> a night</span><a class="btn btn--secondary btn--sm" href="#fjord-room">Choose<span class="sr-only"> the Fjord room</span></a></li>

@@ -2225,7 +2225,7 @@ function measure(opt) {
   const KIT_ROW = '[data-pattern] :is([data-scroll="pan"], [data-scroll="marquee"])';
   // the <section> of a dealt pattern whose own heading is centred (lib/pattern-check.mjs patternAlign: data-align="centre"
   // beside data-pattern); its centred heading is no stray among left ones (T3, T4, heading-align)
-  const OWN_CENTRE = 'section[data-pattern]:is([data-align="centre" i], [data-align="center" i])';
+  const OWN_CENTRE = 'section:is([data-pattern], [data-part]):is([data-align="centre" i], [data-align="center" i])';
   // a kit section's full-bleed row beside its one .wrap: the pan (which holds the wrap) or a running marquee of names
   const kitRow = (inflow, wraps) => inflow.some((k) => k.matches('[data-pattern] > :is([data-scroll="pan"], [data-scroll="marquee"])')) && inflow.every((k) => k.classList.contains('wrap') || k.matches('[data-pattern] > :is([data-scroll="pan"], [data-scroll="marquee"])')) && wraps.length + inflow.filter((k) => k.matches(KIT_PAN) && k.querySelector('.wrap')).length === 1;
   const sceneSec = (s) => window.lyRules.holdsStage(s.el);

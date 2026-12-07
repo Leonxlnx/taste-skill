@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { kitManifest, SKILL_DIR } from './kit-manifest.mjs';
+import { partsDeck } from './parts.mjs';
 
 // the library ids, read from library/patterns.json (an id merged into another counts too); no library beside the
 // script: every swap is taken at its word
@@ -60,12 +61,32 @@ function kitCentred() {
 export const patternAlign = id => CENTRED_HEAD.test(String(id || '')) || CENTRED_KIT.has(id) || kitCentred().has(id) ? 'centre' : 'left';
 
 const strip = s => String(s || '').replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style|template)\b[\s\S]*?<\/\1>/gi, '');
+// A part of the deck (assets/parts: a close, a nav, a footer) whose own demo centres it: its element carries
+// data-part="<id>" and data-align="centre" in the kit's file, and so does the copy on a page. The deal's own check
+// (deal-drift) says whether that part was the one dealt.
+let centredParts = null;
+function partCentred() {
+  if (centredParts) return centredParts;
+  centredParts = new Set();
+  try {
+    for (const e of partsDeck()) {
+      if (e.starter || e.kit) continue;
+      try {
+        const html = strip(fs.readFileSync(path.join(SKILL_DIR, e.file), 'utf8'));
+        const open = html.match(new RegExp('<[a-z][\\w-]*\\b[^>]*\\sdata-part="' + e.id + '"[^>]*>', 'i'));
+        if (open && /\sdata-align\s*=\s*["']?cent(?:re|er)\b/i.test(open[0])) centredParts.add(e.id);
+      } catch { /* no file */ }
+    }
+  } catch { /* no deck */ }
+  return centredParts;
+}
 // each element that says data-align="centre" (or "center"), with the data-pattern it carries
 function aligned(html) {
   const out = [];
   for (const m of html.matchAll(/<([a-z][\w-]*)\b(?:[^>"']|"[^"]*"|'[^']*')*?\sdata-align\s*=\s*["']?cent(?:re|er)["']?(?:[^>"']|"[^"]*"|'[^']*')*>/gi)) {
     const p = m[0].match(/\sdata-pattern\s*=\s*["']?([a-z0-9:_-]+)/i);
-    out.push({ tag: m[1].toLowerCase(), pattern: p ? p[1] : null });
+    const part = m[0].match(/\sdata-part\s*=\s*["']?([a-z0-9:_-]+)/i);
+    out.push({ tag: m[1].toLowerCase(), pattern: p ? p[1] : null, part: part ? part[1] : null });
   }
   return out;
 }
@@ -135,6 +156,7 @@ export function patternChecks(html, dot) {
   for (const [from, sw] of swap) if (dealt.some(s => s.id === from) && patternAlign(sw.to) === 'centre') centred.add(sw.to);
   for (const a of aligned(strip(html))) {
     if (a.pattern && centred.has(a.pattern)) continue;
+    if (a.part && partCentred().has(a.part)) continue;
     out.push({ check: 'pattern-align', where: a.pattern ? `data-pattern="${a.pattern}" data-align="centre"` : `<${a.tag} data-align="centre">`,
       msg: a.pattern ? `data-align="centre" sits on the section of ${a.pattern}, which the plan did not deal with a centred heading` : `data-align="centre" sits on a <${a.tag}> that carries no dealt pattern`,
       fix: `take data-align="centre" off it and keep its heading on the page's alignment (the PLAN's align line); only a pattern whose pattern line says "heading centred" carries it, on its <section> beside data-pattern` });

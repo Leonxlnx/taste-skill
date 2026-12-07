@@ -312,8 +312,9 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
     for (const [k, v] of Object.entries(entry.needs || {})) {
       const m = typeof v === 'string' && v.match(/(\d+)\s*-\s*(\d+)\s+words/);
       // (a builder's fragment names its text by what it is: quoted speech may run as long as the kit's quote, one
-      // sentence or line of running text as long as a lead; everything else is a heading or a label, 8 at most)
-      const cap = /^(quotes?|reviews?|press)$/.test(k) ? 40 : /^(leads?|sentences?|lines?)$/.test(k) ? 22 : 8;
+      // sentence or line of running text as long as a lead, under its key or where the entry says "sentence" or "paragraph";
+      // everything else is a heading or a label, 8 at most)
+      const cap = /^(quotes?|reviews?|press)$/.test(k) ? 40 : /^(leads?|sentences?|lines?)$/.test(k) || /\b(?:sentence|paragraph)s?\b/i.test(v) ? 22 : 8;
       if (m && +m[2] > cap) out.push(`needs.${k} asks for ${m[1]} to ${m[2]} words`);
     }
     if (id === 'sec-pinned-centred-statement-char-reveal') {
@@ -528,7 +529,8 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
   const multi = kitManifest.filter((m) => m.needs?.locations > 1).map((m) => m.id);
   assert.ok(multi.includes('sec-visit-map-storefront-photo-pair') && multi.includes('sec-visit-map-city-names-stack'), 'no kit section asks for several locations: ' + multi);
   let one = 0, two = 0;
-  for (let i = 0; i < 30; i++) {
+  // (120 seeds: with the builders' visit sections the row's pool holds 13 kit sections, three of them for several shops)
+  for (let i = 0; i < 120; i++) {
     if (multi.includes(dealLibrary({ kind: 'place', rows: visit, content: { pictures: true }, rand: rng('shops-' + i), manifest: kitManifest }).sections[0]?.id)) one++;
     if (multi.includes(dealLibrary({ kind: 'place', rows: visit, content: { pictures: true, locations: 2 }, rand: rng('shops-' + i), manifest: kitManifest }).sections[0]?.id)) two++;
   }

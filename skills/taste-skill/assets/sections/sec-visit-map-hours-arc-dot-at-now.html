@@ -17,7 +17,7 @@
    into view; outside the hours it rests hollow at a foot. Without script or with reduced motion the dot stands at
    the top of the arc and the hours read from the markup. The arc is the only line in the section. */
 [data-pattern="sec-visit-map-hours-arc-dot-at-now"] {
-  & .stage { position: relative; height: clamp(300px, 30vw, 420px); }
+  & .dial { position: relative; height: clamp(300px, 30vw, 420px); }
   & .arc { position: absolute; inset: 0; border: 1.5px solid color-mix(in oklab, var(--ink) 55%, var(--bg)); border-bottom: 0; border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
   & .dot { position: absolute; left: 50%; top: 0; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 999px; background: var(--accent); box-shadow: 0 0 0 6px var(--bg); }
   & .dot.is-rest { background: var(--bg); box-shadow: inset 0 0 0 2px var(--ink), 0 0 0 6px var(--bg); }
@@ -42,7 +42,7 @@
 }
 @media (max-width: 767px) {
   [data-pattern="sec-visit-map-hours-arc-dot-at-now"] {
-    & .stage { height: 230px; }
+    & .dial { height: 230px; }
     & .in { gap: var(--s-2); }
     & h2 { font-size: 20px; gap: var(--s-2); }
     & .big { font-size: 46px; }
@@ -58,7 +58,7 @@
 <main>
 <section data-pattern="sec-visit-map-hours-arc-dot-at-now" class="brand-place ground-base">
   <div class="wrap">
-    <div class="stage" data-reveal="up">
+    <div class="dial" data-reveal="up">
       <span class="arc" aria-hidden="true"></span>
       <span class="dot" aria-hidden="true"></span>
       <div class="in">
@@ -83,7 +83,7 @@
 <script type="module">
 /* places the dot on the arc from the venue's clock; today's row is the one system.js marks .is-today */
 const root = document.querySelector('[data-pattern="sec-visit-map-hours-arc-dot-at-now"]');
-const dl = root.querySelector('dl.hours[data-tz]'), dot = root.querySelector('.dot'), big = root.querySelector('.big'), stage = root.querySelector('.stage');
+const dl = root.querySelector('dl.hours[data-tz]'), dot = root.querySelector('.dot'), big = root.querySelector('.big'), stage = root.querySelector('.dial');
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const put = (f) => { const a = Math.PI * f; dot.style.left = 50 * (1 - Math.cos(a)) + '%'; dot.style.top = 100 * (1 - Math.sin(a)) + '%'; };
 function read() {
