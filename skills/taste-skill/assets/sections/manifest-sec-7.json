@@ -612,5 +612,29 @@
    "reveal:stagger"
   ],
   "summary": "The about as one large paragraph over three photographs on the dark ground: no visible heading, the paragraph at about 34px on columns 1-6 with its first sentence in the ink and the rest in grey, then a strip of three equal 3:2 photographs on the wrap lines; a short band; on a phone the first photograph runs wide and two squares follow side by side."
+ },
+ {
+  "id": "sec-gallery-lead-photo-squares-round-windows",
+  "file": "assets/sections/sec-gallery-lead-photo-squares-round-windows.html",
+  "kinds": [
+   "place",
+   "product",
+   "studio"
+  ],
+  "form": "gallery",
+  "needs": {
+   "photos": "9 photographs of one subject and warmth: 1 wide lead (21:9 crop) and 8 that stand a square crop, 2 of them with a round subject in the middle (a loaf, a plate) for the round windows",
+   "demoPhotos": [
+    "assets/photos/img/m62280658-1800.webp",
+    "assets/photos/img/m61664165-1200.webp",
+    "assets/photos/img/m64480682-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:clip",
+   "reveal:stagger"
+  ],
+  "summary": "Photographs only under a centred h2: one wide 21:9 lead on the wrap lines, then two rows of four squares with no captions and no links, two of the eight cut as round windows (one per row, in different columns); on a phone the lead is 4:3 and the squares stand two a row."
  }
 ]
