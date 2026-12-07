@@ -115,5 +115,35 @@
    "hover:line"
   ],
   "summary": "Projects at two sizes on a loose grid with cells left empty: per row one large project that moves from left to right to right of centre, and small projects or a flat accent square carrying one figure beside it at another height."
+ },
+ {
+  "id": "sec-gallery-held-headline-photos-pass",
+  "file": "assets/sections/sec-gallery-held-headline-photos-pass.html",
+  "kinds": [
+   "place",
+   "product",
+   "studio"
+  ],
+  "form": "gallery",
+  "needs": {
+   "photos": "7: 6 of mixed shape in one light (one place, one evening) and 1 wide",
+   "heading": "2 short lines, 2-4 words in all",
+   "line": "one fact line of 6-10 words",
+   "link": 1,
+   "ground": "dark",
+   "demoPhotos": [
+    "assets/photos/img/m61661577-1200.webp",
+    "assets/photos/img/m61911937-1200.webp",
+    "assets/photos/img/m61666973-1200.webp",
+    "assets/photos/img/m61755721-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:scale",
+   "scroll:sticky",
+   "hover:line"
+  ],
+  "summary": "A giant two-line headline held in the middle of the screen (position: sticky, no script) while six photographs of mixed sizes scroll up past it and over it from both sides, then one wide photograph with a fact line and a link closes the section."
  }
 ]

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-action="ink" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-gallery-held-headline-photos-pass</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-gallery-held-headline-photos-pass: a giant two-line headline, centred, held in the middle of the screen (CSS
+   position: sticky, no script) while six photographs of mixed sizes scroll up past it and over it, placed in turn at
+   columns 1-4, 8-12, 6-9, 9-12, 1-5 and 7-10 so they cross the type from both sides. The headline and the photographs
+   share one grid cell: the headline sticks inside it and is let go when the last photograph has passed; then one
+   wide photograph across the wrap closes the section with one line and a link beside it. Dark ground, light serif.
+   The photographs pass at the page's own speed: nothing is animated, so nothing differs under reduced motion or
+   without script. On a phone the headline is 44px and held near the top of the screen (held in the middle it would
+   leave an empty band above it on load), and the photographs go single file at 72% of the width, left and right in
+   turn. */
+[data-pattern="sec-gallery-held-headline-photos-pass"] {
+  & .stage { display: grid; }
+  & .stage > * { grid-area: 1 / 1; min-width: 0; }
+  & .stage h2 { position: sticky; top: calc(50svh - 1.1em); align-self: start; z-index: 0; justify-self: center; max-width: none; text-align: center;
+                font-size: clamp(44px, 7.2vw, 104px); line-height: 1.05; font-weight: 300; padding-block: var(--s-7) 0; }
+  & .pass { position: relative; z-index: 1; list-style: none; margin: 0; padding: 0 0 var(--s-10); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); padding-top: min(52svh, 480px); }
+  & .pass li { margin: 0; }
+  & .pass figure { margin: 0; overflow: clip; background: var(--surface); }
+  & .pass img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  & .p1 { grid-column: 1 / span 4; }
+  & .p1 figure { aspect-ratio: 4 / 5; }
+  & .p2 { grid-column: 8 / span 5; margin-top: -180px; }
+  & .p2 figure { aspect-ratio: 3 / 2; }
+  & .p3 { grid-column: 6 / span 4; margin-top: var(--s-9); }
+  & .p3 figure { aspect-ratio: 1; }
+  & .p4 { grid-column: 9 / span 4; margin-top: -120px; }
+  & .p4 figure { aspect-ratio: 4 / 5; }
+  & .p5 { grid-column: 1 / span 5; margin-top: var(--s-8); }
+  & .p5 figure { aspect-ratio: 3 / 2; }
+  & .p6 { grid-column: 7 / span 4; margin-top: -40px; }
+  & .p6 figure { aspect-ratio: 4 / 5; }
+  & .last figure { margin: 0; aspect-ratio: 21 / 9; overflow: clip; background: var(--surface); }
+  & .last img { width: 100%; height: 100%; object-fit: cover; }
+  & .last .foot { display: flex; justify-content: space-between; align-items: center; gap: var(--s-6); margin-top: var(--s-5); }
+  & .last p { color: var(--muted); font-size: var(--t-lead); }
+  & .last a { display: inline-flex; align-items: center; min-height: 44px; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-gallery-held-headline-photos-pass"] {
+    & .stage h2 { font-size: 44px; top: calc(var(--nav) + var(--s-6)); padding-block: 0; }
+    & .pass { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-7); padding-top: 150px; }
+    & .pass li { grid-column: 1; width: 72%; margin-top: 0; }
+    & .pass li:nth-child(even) { justify-self: end; }
+    & .pass li figure { aspect-ratio: 4 / 5; }
+    & .last figure { aspect-ratio: 4 / 3; }
+    & .last .foot { flex-direction: column; align-items: start; gap: var(--s-2); }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-gallery-held-headline-photos-pass" class="brand-place ground-inverse">
+<div class="wrap">
+  <div class="stage">
+    <h2 data-reveal="lines">Supper by<br>candlelight</h2>
+    <ul class="pass" role="list">
+      <li class="p1"><figure><img src="../photos/img/m61661577-1200.webp" alt="A plate of fish and greens set down at a candlelit table" loading="lazy"></figure></li>
+      <li class="p2"><figure><img src="../photos/img/m61911937-1200.webp" alt="A long dinner table of glasses and candles" loading="lazy"></figure></li>
+      <li class="p3"><figure><img src="../photos/img/m61666973-1200.webp" alt="A plate of oysters and lemon on the bar counter" loading="lazy"></figure></li>
+      <li class="p4"><figure><img src="../photos/img/m61732695-1200.webp" alt="Glasses of white wine on a table in low evening light" loading="lazy"></figure></li>
+      <li class="p5"><figure><img src="../photos/img/m61667822-1200.webp" alt="A plate of roast vegetables beside a folded napkin on dark wood" loading="lazy"></figure></li>
+      <li class="p6"><figure><img src="../photos/img/m61666260-1200.webp" alt="Blue cheese, figs and walnuts on a dark board" loading="lazy"></figure></li>
+    </ul>
+  </div>
+  <div class="last" id="book">
+    <figure data-reveal="scale"><img src="../photos/img/m61755721-1800.webp" srcset="../photos/img/m61755721-1200.webp 1200w, ../photos/img/m61755721-1800.webp 1800w" sizes="(max-width: 639px) 100vw, 90vw" alt="A long restaurant table set with glasses and napkins in the evening" loading="lazy"></figure>
+    <div class="foot">
+      <p>Seven courses, Tuesday to Saturday from 18:00.</p>
+      <a class="m-line" href="#book">Book a table</a>
+    </div>
+  </div>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
