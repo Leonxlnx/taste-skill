@@ -718,5 +718,27 @@
    "reveal:stagger"
   ],
   "summary": "A centred heading over two tall panels of equal size, one on the quiet fill and one on the inverse ground; each opens with a one-word title and a sentence and holds one product view cut by the panel's foot: what you make on the left, what comes back on the right."
+ },
+ {
+  "id": "sec-product-view-one-component-poster-size",
+  "file": "assets/sections/sec-product-view-one-component-poster-size.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "product-view",
+  "needs": {
+   "lead": "8-12 words",
+   "ui": "one component of the product, a typed line and three answers",
+   "action": "one button and its terms"
+  },
+  "motion": [
+   "hover:press",
+   "reveal:lines",
+   "reveal:scale",
+   "reveal:up"
+  ],
+  "summary": "On the brand ground: a centred heading and one line, then a single component of the product at about twice its real size on columns 3 to 10, with no window, sidebar or second screen around it, and one button with its terms underneath."
  }
 ]

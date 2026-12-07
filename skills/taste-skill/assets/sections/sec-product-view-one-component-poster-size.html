@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-product-view-one-component-poster-size</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-product-view-one-component-poster-size: one part of the product, shown as large as a poster. The section
+   stands on the brand ground. A centred h2 and one line; under them a single component of the product at about
+   twice its real size on columns 3 to 10: a command bar with a typed line at 28px and three answers at 20px, the
+   first one chosen. No window around it, no sidebar, no second screen: the one thing the product is for. A button
+   and its terms under it. The component rises last and a little larger than it settles. On a phone it takes the
+   full width at 20px and 16px. */
+[data-pattern="sec-product-view-one-component-poster-size"] {
+  & .head { max-width: 680px; margin: 0 auto var(--head-gap); text-align: center; }
+  & h2 { text-wrap: balance; }
+  & .head p { margin-top: var(--s-5); color: var(--muted); font-size: var(--t-lead); text-wrap: balance; }
+  & .cmd { width: calc((100% + var(--gutter)) * 8 / 12 - var(--gutter)); margin-inline: auto; border-radius: var(--r-lg); background: var(--p-bg, #fff); color: var(--p-ink, #111); box-shadow: 0 32px 64px -40px rgb(0 0 0 / .5); overflow: clip; font-variant-numeric: tabular-nums; }
+  & .typed { display: flex; align-items: center; gap: var(--s-4); min-height: 88px; padding: 0 var(--s-7); font-size: 28px; line-height: 1.2; box-shadow: 0 1px 0 rgb(0 0 0 / .1); }
+  & .typed svg { flex: none; width: 28px; height: 28px; opacity: .5; }
+  & .typed i { width: 2px; height: 32px; margin-left: -8px; background: currentColor; }
+  & .answers { display: grid; gap: var(--s-1); padding: var(--s-4); }
+  & .answer { display: flex; justify-content: space-between; align-items: center; gap: var(--s-5); min-height: 68px; padding: 0 var(--s-5); border-radius: var(--r-md); font-size: 20px; line-height: 1.3; }
+  & .answer.on { background: rgb(0 0 0 / .06); }
+  & .answer span:last-child { flex: none; font-size: 16px; opacity: .6; }
+  & .answer.on span:last-child { padding: 4px 10px; border-radius: var(--r-sm); background: var(--p-ink, #111); color: var(--p-bg, #fff); opacity: 1; font-weight: 500; }
+  & .after { display: grid; justify-items: center; gap: var(--s-4); margin-top: var(--head-gap); }
+  & .after p { font-size: var(--t-small); color: var(--muted); }
+}
+html.m-live [data-pattern="sec-product-view-one-component-poster-size"] .typed i { animation: opc-blink 1.2s steps(1) infinite; }
+@keyframes opc-blink { 50% { opacity: 0; } }
+@media (max-width: 899px) {
+  [data-pattern="sec-product-view-one-component-poster-size"] {
+    & .cmd { width: 100%; }
+    & .typed { min-height: 64px; padding: 0 var(--s-5); gap: var(--s-3); font-size: 20px; }
+    & .typed svg { width: 20px; height: 20px; }
+    & .typed i { height: 24px; margin-left: -6px; }
+    & .answers { padding: var(--s-2); }
+    & .answer { min-height: 56px; padding: 0 var(--s-3); font-size: 16px; gap: var(--s-3); }
+    & .answer span:last-child { font-size: 14px; }
+    & .after .btn { width: 100%; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-product-view-one-component-poster-size" class="brand-service ground-brand">
+<div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">Pay a supplier by typing a line</h2>
+      <p data-reveal="up">Keel reads the invoice, finds the account and asks you once.</p>
+    </div>
+    <div data-reveal="scale">
+      <div class="cmd" role="img" aria-label="The Keel command bar: pay Hofmann 1,240 is typed, and the first of three answers, pay Hofmann Dairy 1,240 euros today, is chosen">
+        <p class="typed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>pay hofmann 1,240<i aria-hidden="true"></i></p>
+        <div class="answers">
+          <p class="answer on"><span>Pay Hofmann Dairy &euro;1,240 today</span><span>Enter</span></p>
+          <p class="answer"><span>Schedule it for the due date</span><span>15 May</span></p>
+          <p class="answer"><span>Split it in two payments</span><span>2 &times; &euro;620</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="after" data-reveal="up">
+      <a class="btn btn--primary" href="#start">Open an account</a>
+      <p>Free for the first 20 payments a month</p>
+    </div>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
