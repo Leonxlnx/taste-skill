@@ -664,5 +664,29 @@
    "hover:line"
   ],
   "summary": "The about in one line and three counted facts: the h2 at the left with one sentence and a link at the right, then three light figures at the heading's size on columns 1, 5 and 9, each with a short note, counting up once, then one wide 21:9 photograph of the place on the wrap lines; on a phone each figure stands beside its note and the photograph is 4:3."
+ },
+ {
+  "id": "sec-about-arched-photo-pair-beside-text",
+  "file": "assets/sections/sec-about-arched-photo-pair-beside-text.html",
+  "kinds": [
+   "place",
+   "product",
+   "service"
+  ],
+  "form": "about",
+  "needs": {
+   "line": "one sentence of 12-18 words and one button",
+   "photos": "2 tall photographs (3:4) in one light with the subject low in the frame, since the arch cuts the upper corners",
+   "demoPhotos": [
+    "assets/photos/img/m61715593-1200.webp",
+    "assets/photos/img/m61716055-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger"
+  ],
+  "summary": "Text beside two arched photographs that overlap: columns 1-5 hold the h2, one sentence and a button, centred against the pictures; columns 7-12 hold two tall round-arched photographs on one bottom line, a smaller one at the left lapping a third over a larger one at the right, parted by a ring of the ground colour; on a phone the two arches stand side by side under the text."
  }
 ]
