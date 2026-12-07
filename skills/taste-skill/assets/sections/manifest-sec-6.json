@@ -619,5 +619,38 @@
    "reveal:clip"
   ],
   "summary": "One event as a poster: the title, the date line and an outlined button in a column inset from both sides, one 21:9 photograph across the grid under it."
+ },
+ {
+  "id": "sec-events-dated-entries-date-in-margin",
+  "file": "assets/sections/sec-events-dated-entries-date-in-margin.html",
+  "kinds": [
+   "place",
+   "studio",
+   "culture",
+   "service"
+  ],
+  "form": "events",
+  "needs": {
+   "events": "2-4 with a date, a wide photograph, a title, a paragraph and hours",
+   "words": "a heading",
+   "demoPhotos": [
+    {
+     "id": "m61684273",
+     "by": "manu schwendener",
+     "alt": "Timber workshop with benches and bent wooden hoops hanging"
+    },
+    {
+     "id": "m61681532",
+     "by": "Igor Ovsyannykov",
+     "alt": "Hands marking a board on the workshop floor"
+    }
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "sticky:each date stays beside its entry from 900"
+  ],
+  "summary": "Entries one under the other: the date large in the left margin, held beside its entry; a wide photograph, the title, a paragraph, the hours and a link at the right."
  }
 ]
