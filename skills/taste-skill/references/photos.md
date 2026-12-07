@@ -23,6 +23,24 @@ For a project case, show the client’s photograph when supplied. Otherwise use 
 
 Show what it does and what it is made of: its UI or output built in HTML, its dimensions and specs as type, a material or workshop photograph. Without the client's photographs, a stand-in photograph of the right kind of product, unbranded (linen bedding for a linen shop), listed under “Client must supply”. A drawing of the product belongs to a drawn page only (an illustrated brand; `craft.md`, Drawn objects), never in a photograph's place. For variants, tie each swatch to its matching picture and price. Use a supplied render or the product-render helper when the brief asks for 3D (`effects-objects.md`). Cropping the badge off someone else's product does not make it the client's. For the shot list, ask for the product whole, its use and the parts named in the copy.
 
+**A shop whose brief gives no photographs of its goods** (a potter's plates, a roaster's bags) never stands in for them
+with generated textures, noise, glaze swatches, gradients or drawn squares: a grid of those reads as placeholder
+swatches, not products (round 13: a stoneware shop showed four glaze-noise squares for its plates). Do one of these:
+
+1. **Photographs of the same kind of goods as marked stand-ins**: plain stoneware plates for a potter, from the library
+   (`photos.mjs pick --trade shop`) or a live search (`photos.mjs search "stoneware plate" --out .`), unbranded, each
+   looked at full size, `data-source="stand-in"` on the image, credited in the one footer line, and each listed under
+   "Client must supply" with the photograph of the client's own piece to shoot in its place.
+2. **The product's real shape drawn**, only on a page whose picture language is drawings (`craft.md`, Drawn objects),
+   never on a page of photographs.
+3. **No picture**: the goods as type (name, size, price, glaze in words) in a list, beside one photograph of the
+   workshop or the material.
+
+A glaze or colour choice is a small chip next to the photograph of the piece, never the piece's picture. On a page of
+photographs the gate WARNs a product grid pictured by gradients, svg textures, noise or a canvas [product-texture], and
+FAILs a drawing in lines (seat circles, leader lines, a dot grid) beside the photographs [line-diagram]: one picture
+language a page.
+
 ## Live search (stand-ins for what the library lacks)
 
 `photos.mjs search` asks Wikimedia Commons for photographs (JPEG, 1600 px wide or more; CC0 or public domain, never

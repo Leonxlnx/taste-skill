@@ -72,7 +72,10 @@ These ten win over everything else in this skill.
    client's photographs: the product's UI, type-led sections, or a stand-in photograph of the right
    subject (a landscape, a material, hands at work); never a drawn object as a stand-in, another
    maker's product, repeated pictures or icon tiles. The hero and the close take a photograph rated 8 or more,
-   never a soft one; no subject more than twice a page; one colour grade (`photos.md`, Pick and fetch).
+   never a soft one; no subject more than twice a page; one colour grade (`photos.md`, Pick and fetch). A shop
+   without photographs of its goods shows stand-in photographs of the same kind of goods (credited, listed),
+   never textures, noise or drawn squares in their place; no line diagram (seat circles, leader lines) beside
+   photographs [product-texture, line-diagram].
 7. **Logos in their own colours, every other icon in one.** A known product's real logo keeps its
    colours (integrations, platforms: `icons.mjs`, never a drawn look-alike; `data-logo` on it). Feature,
    list and product-view icons are one colour, from one set, at one stroke width; never a tile per
