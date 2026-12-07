@@ -2,7 +2,7 @@
 
 The layout spec for every page (house rules 3, 4 and 6). `system.css` implements the tokens, the
 section box, the grid and the hero frame; `assets/layout/` holds the heroes (`layout.css`,
-`layout.js`, `heroes.json`, `hero-<id>.html`), the hero dealer (`deal.mjs`) and the check
+`layout.js`, `heroes.json` and the group files `heroes-<g>.json`, `.css`, `.js`, `hero-<id>.html`), the hero dealer (`deal.mjs`) and the check
 (`layout-check.js`, `check.mjs`). Link `layout.css` after `system.css`, `ui/cards.css`,
 `motion/motion.css` and (tech) `backgrounds/backgrounds.css`; load `layout.js` after `system.js`
 (`starter.html` does both). Tokens, buttons and the nav: `system.md`.
@@ -67,15 +67,20 @@ On a place page, or a product or service page with four or more photographs, put
 - **Pictures in the hero are the work:** the client's product, place or work, never a colour field
   or a mood.
 
-### The eleven heroes
+### The heroes
 
-Deal the hero from the page kind and the available material:
+The plan deals the hero; build the one it deals. `heroes.json` holds the eleven kit heroes below;
+`heroes-a.json` to `heroes-d.json` hold about forty more templates in four groups (full-bleed and
+framed pictures; split, centred and object; type-led; index and special: a priced board, a list, a
+map, a wall of pictures, a document). The plan deals among all of them:
 
 ```bash
-node <skill>/assets/layout/deal.mjs --type software|product|place|service [--kind gaming|tech] --has photo,ui,film,object,setting --history .taste-skill/layout-history.json
+node <skill>/assets/layout/deal.mjs --type software|product|place|service [--kind gaming|tech] --has photo,ui,film,object,setting --carry list,figures --history .taste-skill/layout-history.json
 ```
 
-Use the page type from the PLAN. Gaming uses software with `--kind gaming`, hardware uses product with `--kind tech`. Pass assets the client actually supplied. The deal is even: every hero the page type takes and the material meets is dealt at one weight, away from the last six deals, because a choice left to the builder comes out as its favourite every time. A film hero needs a film. A product with only a built view gets the split; with a cut-out or render (`--has object`), a photograph or art, the product stage too. Without game art, fill the dealt hero with the built world. For a place, use the dealt form below (the five forms are dealt evenly).
+Use the page type from the PLAN. Gaming uses software with `--kind gaming`, hardware uses product with `--kind tech`. Pass assets the client actually supplied. The deal is even: every hero the page type takes and the material meets is dealt at one weight, away from the last six deals, because a choice left to the builder comes out as its favourite every time. A hero's `needs` are material (`--has`; `form` on an enquiry page), its `avoid` what it never stands with, and its `carry` what the copy notes must hold (`--carry`: a priced list, true figures, a few exact words, several photographs, real steps). A film hero needs a film. Without game art, fill the dealt hero with the built world. A place takes the place hero, in the dealt form below, as one of every template that takes a place.
+
+A group template brings its own stylesheet and script (`heroes-<g>.css`, `heroes-<g>.js`): the palette command links the stylesheet after `layout.css`, and the PLAN's hero line names the script to load after `layout.js`. Its numbers, grid and phone form are in its entry, printed by the deal.
 
 It prints the hero (its demo, numbers, and the moment, ground and effect ids that fit the kind; on
 other only the hero itself counts). Copy only its `<section class="hero …">` from
@@ -97,7 +102,7 @@ dealt only without a strong photograph.
 | `triptych` | Three separate subjects in the exhibit, one action beneath the lead | Copy and button before the exhibit | Pause inside moving media |
 | `centred` | centred 84px h1, lead and main action above one complete product window on a wrap-wide matte | the window less its list column | the window's story (tech) |
 
-Keep one h1 within the hero's `maxChars` (`heroes.json`). The plan deals the headline scale, and the alignment where the template takes two (`heroes.json` scales and aligns): set `data-hero-scale` (quiet 64px, large 96px, display 140px at 1440) and `data-hero-align` on the hero as the PLAN's hero size and hero align lines print, and keep the h1 within the characters that scale allows, so it stays on two lines. Protect the action and the subject at the phone crop. Follow `photos.md` for type over pictures and `copy.md` for fact lines.
+Keep one h1 within the hero's `maxChars` (its entry). A template whose size is its layout (fitted giant type, a small index headline) keeps its own size and lists only the scale that size falls in; fitted type measures its own lines (`heroes-c.js`). The plan deals the headline scale, and the alignment where the template takes two (`heroes.json` scales and aligns): set `data-hero-scale` (quiet 64px, large 96px, display 140px at 1440) and `data-hero-align` on the hero as the PLAN's hero size and hero align lines print, and keep the h1 within the characters that scale allows, so it stays on two lines. Protect the action and the subject at the phone crop. Follow `photos.md` for type over pictures and `copy.md` for fact lines.
 
 ### The place hero
 
