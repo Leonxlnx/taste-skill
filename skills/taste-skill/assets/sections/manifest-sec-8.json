@@ -167,5 +167,32 @@
       "scroll:rows-open-in-turn"
     ],
     "summary": "Services as a stack of quiet grey bars, each a name and its starting fee; the one that holds the middle of the screen opens into a dark card with two lines, three things it includes and a link, and closes again as the next one opens, so the stack keeps one height; without the script every row is open."
+  },
+  {
+    "id": "sec-booking-band-bar-results-below",
+    "file": "assets/sections/sec-booking-band-bar-results-below.html",
+    "kinds": [
+      "place"
+    ],
+    "form": "booking",
+    "needs": {
+      "photos": 3,
+      "form": "date, nights, guests",
+      "list": "3 or 4 rooms or tables, each a small photograph, a name, one line and a price",
+      "headline": true,
+      "bookingBar": "this section is the page's booking bar (the band after the hero); never on a page whose hero, nav or riding bar already holds one",
+      "demoPhotos": [
+        "assets/photos/img/m61806201-1200.webp",
+        "assets/photos/img/m61879398-1200.webp",
+        "assets/photos/img/m61716739-1200.webp"
+      ]
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:up",
+      "reveal:stagger",
+      "hover:press"
+    ],
+    "summary": "The search and its answer in one section, made to stand right under a hero: a short dark band with a one-line heading, the terms beside it and one joined light bar across the 12 columns (arrival, nights, guests, the button as its last cell), and directly under the band the first free rooms as rows on a quiet fill, each with a small photograph, its name, one line, the price a night and a small button."
   }
 ]
