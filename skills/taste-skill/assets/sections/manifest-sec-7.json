@@ -252,5 +252,33 @@
    "scroll:line"
   ],
   "summary": "The whole crew as a credits roll without portraits: four rows of five names in the display face with the role under each, drifting sideways with the scroll in opposite directions, under a centred heading and over one wide photograph of the place at work."
+ },
+ {
+  "id": "sec-team-photo-with-joined-dark-panel",
+  "file": "assets/sections/sec-team-photo-with-joined-dark-panel.html",
+  "kinds": [
+   "studio",
+   "product",
+   "service",
+   "place"
+  ],
+  "form": "team",
+  "needs": {
+   "people": "4-8, a name and a trade of one to three words each; no portraits",
+   "photos": "1 of the place or the work, landscape",
+   "heading": "4-6 words with the count",
+   "lead": "one sentence of 10-16 words",
+   "line": "one fact line of 6-10 words for the panel (where, since when)",
+   "demoPhotos": [
+    "assets/photos/img/m61684081-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "reveal:scale"
+  ],
+  "summary": "A small crew without portraits: the heading and a line on the page, then one rounded frame whose dark left panel holds a line in the display face and the people as a two-column list of name and trade, sharing its edge with a photograph of the workshop on the right."
  }
 ]
