@@ -247,5 +247,27 @@
    "reveal:up"
   ],
   "summary": "The words and one short customer line in the left columns; the product window starts on column 6 and runs off the right edge of the screen, cut by it, with one small panel laid over its lower left corner."
+ },
+ {
+  "id": "sec-product-view-spotlight-dimmed-ui",
+  "file": "assets/sections/sec-product-view-spotlight-dimmed-ui.html",
+  "kinds": [
+   "software",
+   "tech"
+  ],
+  "form": "product-view",
+  "needs": {
+   "lead": "10-14 words",
+   "ui": "one app window of three or four parts",
+   "list": "3 parts to light, a name of two words and one sentence each"
+  },
+  "motion": [
+   "click:switch",
+   "reveal:lines",
+   "reveal:scale",
+   "reveal:up",
+   "state:swap"
+  ],
+  "summary": "A centred heading, a three-way switch and one app window on a quiet panel in which only the chosen part is lit while the rest is dimmed; one sentence under the window says what that part does."
  }
 ]
