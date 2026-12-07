@@ -31,12 +31,14 @@ for (const t of types.filter((x) => x.temper === 'expressive')) {
 }
 ok('twenty expressive faces with class, own weight, text face, suits and avoid');
 
-// A chapter named in the navigation and a game-world object are distinct from a plain kicker.
+// No label above a heading at any temper (SKILL.md, Never): a world tag on a loud game and a chapter head under a
+// chapter bar FAIL like a plain kicker; a chapter named in its h2 passes.
 const sticker = '<p data-world-tag data-sticker="tag">Dock pass</p><h2>Board the boat</h2>';
-const chapter = '<nav class="chapter-nav"><a href="#harbour">PIER</a></nav><section id="harbour"><p class="chapter-head">PIER</p><h2>Board the boat</h2></section>';
+const chapter = '<nav class="chapter-nav"><a href="#harbour">Pier</a></nav><section id="harbour"><p class="chapter-head">Pier</p><h2>Board the boat</h2></section>';
+const named = '<nav class="chapter-nav"><a href="#harbour">Pier</a></nav><section id="harbour"><h2>The pier: board the boat</h2></section>';
 for (const [temper,inside,expected] of [
-  ['loud',sticker,0], ['quiet',sticker,1], ['lively',sticker,1], ['loud',sticker+sticker,1],
-  ['loud','<p>DOCK PASS</p><h2>Board the boat</h2>',1], ['quiet',chapter,0]
+  ['loud',sticker,1], ['quiet',sticker,1], ['lively',sticker,1], ['loud',sticker+sticker,2],
+  ['loud','<p>DOCK PASS</p><h2>Board the boat</h2>',1], ['quiet',chapter,1], ['loud',chapter,1], ['quiet',named,0]
 ]) {
   const f = path.join(TMP,'tag-case.html');
   fs.writeFileSync(f,'<html data-temper="'+temper+'"><body><section>'+inside+'</section></body></html>');
@@ -44,7 +46,7 @@ for (const [temper,inside,expected] of [
   const findings = JSON.parse(result.stdout).files[0].findings.filter(f=>f.id==='copy-eyebrows' && f.sev==='FAIL');
   assert.equal(findings.length,expected,temper+' '+inside);
 }
-ok('one drawn heading tag on loud pages, with the chapter-navigation exception preserved');
+ok('no label above a heading: world tags and chapter heads FAIL at every temper, a chapter named in its h2 passes');
 
 // ---------------------------------------------------------------- the temper and the deal
 const plan = (args, seed) => {

@@ -137,7 +137,7 @@ assert.equal(readStory(GOOD).spine.length, 5);
   fs.writeFileSync(file,subjects.map(v=>'shows  '+v).join('\n'));
   assert.match(rejected().stderr,/More than a quarter/);
 }
-const sec = (h2, text = '', extra = {}) => ({ id: h2.toLowerCase().replace(/\W+/g, '-'), sel: 'section#' + h2.slice(0, 6), h2, text: h2 + ' ' + text, ground: 'page', chapter: '', chapterHead: '', ...extra });
+const sec = (h2, text = '', extra = {}) => ({ id: h2.toLowerCase().replace(/\W+/g, '-'), sel: 'section#' + h2.slice(0, 6), h2, text: h2 + ' ' + text, ground: 'page', chapter: '', ...extra });
 const hero = { ...sec('', 'Plan the studio\'s week on one grid. Mara Lind, week 14, 32 hours'), hero: true, h2: '' };
 const page = (sections, more = {}) => ({ h1: 'Plan the studio\'s week on one grid', lead: 'Drag people onto projects; a clash shows at once.', heroText: hero.text, sections: [hero, ...sections], close: { sel: 'footer h2', h2: 'Your week on one grid, free for three', lead: '', text: 'Your week on one grid, free for three' }, navs: [], ...more });
 const ids = (P, o) => storyFindings(P, o).map((x) => x.check + ':' + x.sev);

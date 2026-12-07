@@ -986,30 +986,22 @@ function lintRead(R, isHtml) {
   const nf = isHtml ? findNotes(R.file) : R.file;
   const page = isHtml ? pageTargets(R.raw,R.file) : staticPageForNotes(R.file);
   if (page && isHtml) {
-    const temper = attrOf((R.raw.match(/<html\b([^>]*)>/i) || [])[1] || '', 'data-temper');
-    const counts = new Map();
-    const chapterNames = new Set();
-    for (const nav of page.nodes.filter(n => /(?:^|\s)(?:chapter-nav|contents-row)(?:\s|$)/.test(n.get('class') || ''))) {
-      for (const link of page.nodes.slice(nav.start,nav.end).filter(n => n.name==='a')) chapterNames.add(headKey(link.labelText));
-    }
+    // a label above a heading (SKILL.md, Never): a kicker class, a sticker or tag, a chapter-head, or a short line in
+    // capitals directly above an h1 to h6. No exception: a chapter is named by its h2, a game's world by its art.
     for (const node of page.nodes) {
-      const tagged = node.get('data-world-tag') !== null;
       const next = page.nodes[node.end];
-      const before = next && /^h[1-6]$/.test(next.name);
-      if (!tagged && !before) continue;
-      if (!tagged && page.nodes.slice(0,node.start).some(n => n.end>node.start && n.get('data-world-tag')!==null)) continue;
+      if (!next || !/^h[1-6]$/.test(next.name) || node.inHeading) continue;
       const children = page.nodes.slice(node.start,node.end);
-      if (!tagged && children.slice(1).some(n => n.get('data-world-tag')!==null || n.get('class')?.split(/\s+/).includes('chapter-head'))) continue;
-      const words = children.map(n => n.text).join(' ').trim();
-      const classes = (node.get('class') || '').split(/\s+/);
-      if (classes.includes('chapter-head') && chapterNames.has(headKey(words))) continue;
-      const named = classes.some(c => EYEBROW.test(c));
-      if (!tagged && !(before && (named || node.get('data-sticker')!==null || /^(?=.*[A-Z])[A-Z\d\s-]{2,36}$/.test(words)))) continue;
-      const section = page.nodes.slice(0,node.start).findLast(n => n.name==='section' && n.end>node.start);
-      const count = (counts.get(section) || 0)+1;
-      counts.set(section,count);
-      if (temper!=='loud' || !tagged || !before || !section || count>1 || node.get('data-sticker')===null || words.split(/\s+/).length>6)
-        add('FAIL','copy-eyebrows',[words],'A heading label needs one short world tag on a loud section.','Use data-world-tag on the game’s drawn sticker in its display face, or remove the label.');
+      if (children.slice(1).some(n => n.end === node.end && n.start > node.start && labelled(n))) continue;
+      if (!labelled(node)) continue;
+      const words = children.map(n => n.text).join(' ').replace(/\s+/g,' ').trim();
+      add('FAIL','copy-eyebrows',[words || node.name],'a label above a heading','drop it; if the page truly needs the words (a chapter a reader navigates), put them in the heading’s own line and type');
+    }
+    function labelled(n) {
+      const classes = (n.get('class') || '').split(/\s+/);
+      if (classes.some(c => EYEBROW.test(c) || c === 'chapter-head') || n.get('data-world-tag') !== null || n.get('data-sticker') !== null) return true;
+      const words = page.nodes.slice(n.start,n.end).map(x => x.text).join(' ').replace(/\s+/g,' ').trim();
+      return /^(?=.*[A-Z])[A-Z\d\s-]{2,36}$/.test(words);
     }
   }
   let brief = '', dealtShape = '';

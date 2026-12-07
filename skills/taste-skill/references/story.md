@@ -80,7 +80,7 @@ a label on it. The order rules stay (visit on screen two, order within three sec
 
 ## Kit parts (`system.md`, Story parts)
 
-- `chapter-nav` with `chapter-head`: the chapter bar, pinned from the first chapter to the last, the one page-level exception to "nothing sticky outside its section". A `chapter-head` names a chapter above its h2 only where a `chapter-nav` or `contents-row` lists the same names.
+- `chapter-nav`: the chapter bar, pinned from the first chapter to the last, the one page-level exception to "nothing sticky outside its section". Its links say the chapters' names as their h2s say them; a section may carry `data-chapter="Name"` when the h2 says more.
 - `contents-row`: up to five chapter links under the hero's lead.
 - `end-notes`: numbered marks and their notes above the footer, each with a way back.
 - `.record`: one look for one named record in every built UI.

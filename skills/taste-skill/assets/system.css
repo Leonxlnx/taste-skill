@@ -1646,10 +1646,6 @@ html.has-chapter-bar main section[id] { scroll-margin-top: calc(var(--nav) + var
   .chapter-nav.is-folding.is-open ol { display: flex; padding-bottom: var(--s-2); }
 }
 @media (prefers-reduced-motion: no-preference) { .chapter-nav__bar { transition: transform var(--m-state) var(--ease), visibility var(--m-state); } }
-/* chapter-head: the chapter's number and name above its h2, in the text face at body size; only where a chapter-nav or a
-   contents-row lists the same names (never uppercase, never mono, never on a section that is no chapter) */
-.chapter-head { display: flex; gap: var(--s-2); align-items: baseline; margin: 0 0 var(--s-3); font: 500 var(--t-body)/1.4 var(--font-text); color: var(--ink); }
-.chapter-head span { color: var(--muted); font-variant-numeric: tabular-nums; }
 /* contents-row: up to five chapter links under the hero's lead, in page order */
 .contents-row { margin-top: var(--s-5); }
 .contents-row p { margin: 0; text-align: inherit; }
