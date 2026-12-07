@@ -387,5 +387,29 @@
       "hover:press"
     ],
     "summary": "How far the place is, as one number: the heading is the nearest distance, its minutes as one very large light figure on the left seven columns with the words saying how and from where under it; at the right the street, the other ways as three quiet rows (one icon, the way, the minutes at the edge) and two actions. No map and no picture; at 390 the figure stands first."
+  },
+  {
+    "id": "sec-visit-map-giant-sign-off-over-facts-row",
+    "file": "assets/sections/sec-visit-map-giant-sign-off-over-facts-row.html",
+    "kinds": [
+      "place",
+      "service",
+      "studio"
+    ],
+    "form": "visit-map",
+    "needs": {
+      "photos": 1,
+      "invitation": "two or three short words, 12 letters or so, that fit one line",
+      "facts": "3: the street, the hours, how to book",
+      "headline": true,
+      "action": 1
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:scale",
+      "reveal:stagger",
+      "hover:arrow-turns"
+    ],
+    "summary": "The visit as a sign-off: one short invitation set almost as wide as the 12 columns in one line, a round arrow button at its end that leads to the directions; under it one row of the street, the week's hours, how to get a table, and one small photograph of the room at the right edge. At 390 the line keeps the screen's width, the button becomes a full-width bar with its words and the photograph closes the section."
   }
 ]
