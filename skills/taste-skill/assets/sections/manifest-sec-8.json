@@ -85,5 +85,25 @@
       "reveal:stagger"
     ],
     "summary": "The week's standing offers as four dark tickets with a half-round notch cut into both sides where the stub tears off: the weekday and one small icon, the offer set large, one line of small print, then under the dashed tear line the price and the hours; on a phone each ticket lies on its side."
+  },
+  {
+    "id": "sec-menu-offer-numbered-rows-fixed-fees",
+    "file": "assets/sections/sec-menu-offer-numbered-rows-fixed-fees.html",
+    "kinds": [
+      "service",
+      "studio"
+    ],
+    "form": "menu-offer",
+    "needs": {
+      "list": "4 to 6 services, each with a name, two lines on what you get and a fixed fee",
+      "headline": true
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:up",
+      "reveal:stagger",
+      "hover:fill"
+    ],
+    "summary": "Services with fixed fees read across: the heading with the action at its right, then one tall row per service with a small number, the name at display size, two lines on what you get in the right half and the fee at the right edge; no rules, the row under the pointer takes a quiet fill."
   }
 ]

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-menu-offer-numbered-rows-fixed-fees</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-menu-offer-numbered-rows-fixed-fees: services with fixed fees, read across. A heading row (the heading left, the action right),
+   then one tall row per service on the 12 columns: a small number, the name at display size on columns 2 to 6, two
+   lines on what you get on columns 7 to 10, the fee at the right edge. No rules: the rows are 104px apart and the row
+   under the pointer takes a quiet fill. At 390 a row is the number and the fee on one line, the name, then the text. */
+[data-pattern="sec-menu-offer-numbered-rows-fixed-fees"] {
+  & .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s-5) var(--gutter); margin-bottom: var(--head-gap); }
+  & .list { display: grid; }
+  & .list li { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: baseline; padding: 30px 0; margin-inline: -24px; padding-inline: 24px; border-radius: var(--r-md);
+    transition: background-color var(--m-state) var(--m-ease); }
+  & .list li:hover { background: color-mix(in oklab, var(--ink) 5%, transparent); }
+  & .no { grid-column: 1; color: var(--muted); font-variant-numeric: tabular-nums; }
+  & .nm { grid-column: 2 / span 5; font: var(--display-weight) clamp(28px, 1vw + 20px, 36px)/1.1 var(--font-display); letter-spacing: var(--display-tracking); }
+  & .dc { grid-column: 7 / span 4; color: var(--muted); max-width: 42ch; }
+  & .fee { grid-column: 11 / -1; text-align: right; font-size: var(--t-lead); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  & .note { margin-top: var(--s-7, 40px); color: var(--muted); }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-menu-offer-numbered-rows-fixed-fees"] {
+    & .list li { grid-template-columns: auto minmax(0, 1fr) auto; row-gap: var(--s-2); margin-inline: 0; padding: 24px 0; }
+    & .list li:hover { background: none; }
+    & .no { grid-column: 1; grid-row: 1; } & .fee { grid-column: 3; grid-row: 1; }
+    & .nm { grid-column: 1 / -1; grid-row: 2; }
+    & .dc { grid-column: 1 / -1; grid-row: 3; }
+  }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-menu-offer-numbered-rows-fixed-fees"] { & .head .btn { width: 100%; } }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-menu-offer-numbered-rows-fixed-fees" class="brand-service ground-base">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">What we do, at a fixed fee</h2>
+      <a class="btn btn--primary" href="#call" data-reveal="up">Ask for an offer</a>
+    </div>
+    <ol class="list" data-reveal="stagger">
+      <li><span class="no">01</span><span class="nm">Site visit and advice</span><span class="dc">One hour on your plot or in your house, and our notes in writing a week later.</span><span class="fee">kr 4,500</span></li>
+      <li><span class="no">02</span><span class="nm">Feasibility study</span><span class="dc">What the plan allows, three ways to build it and a first cost for each.</span><span class="fee">kr 38,000</span></li>
+      <li><span class="no">03</span><span class="nm">Sketch project</span><span class="dc">Plans, sections and a model you can walk through, ready to show the bank.</span><span class="fee">kr 95,000</span></li>
+      <li><span class="no">04</span><span class="nm">Building application</span><span class="dc">Drawings, neighbour notices and the dialogue with the municipality until it is approved.</span><span class="fee">kr 62,000</span></li>
+      <li><span class="no">05</span><span class="nm">Site follow-up</span><span class="dc">A visit every second week while it is built, with a written report each time.</span><span class="fee">kr 6,800 a visit</span></li>
+    </ol>
+    <p class="note" data-reveal="up">Fees for a single house, before VAT. Larger work is priced by the hour after the study.</p>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
