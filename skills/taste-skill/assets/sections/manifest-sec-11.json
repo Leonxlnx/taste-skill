@@ -88,5 +88,27 @@
    "hover:press"
   ],
   "summary": "A keyboard-first product toured by its keys: the h2 and one line on the left, four key caps with a word under each on the heading's foot line at the right; the caps are tabs, and once one has the focus the letters work too. Under them one app window whose right pane shows what the chosen key does."
+ },
+ {
+  "id": "sec-product-tour-phone-between-choices",
+  "file": "assets/sections/sec-product-tour-phone-between-choices.html",
+  "kinds": [
+   "product",
+   "place",
+   "service"
+  ],
+  "form": "product-tour",
+  "needs": {
+   "list": "4 things the app does: a title of 2-3 words and one line of 5-8 words each",
+   "ui": "one phone screen per choice, with the app's own tab bar"
+  },
+  "motion": [
+   "click:tabs",
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "state:crossfade"
+  ],
+  "summary": "An app toured on one phone: a centred h2, then two choices in columns 1 to 4 set toward the phone, one phone screen with a thin frame in columns 5 to 8, and two choices in columns 9 to 12; each choice is a tab that changes the screen, and nothing joins a choice to the phone. On a phone the screen comes first and the choices follow two by two."
  }
 ]
