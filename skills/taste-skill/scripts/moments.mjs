@@ -406,9 +406,19 @@ export function dealScene(scenes, { page, tone, temper, seed, history = [], chan
   const fit = scenes.filter(s => !s.retired && s.big !== false && (s.weight ?? 1) > 0 && !exclude.includes(s.id) && (strong(s) ? wild && fitsKind(s, page, { tone }) : fitsKind(s, page, { tone, temper })) && madeFor(s) && !(page === 'gaming' && heroOnly(s)));
   // only what the page can fill (meta.needs.list against --has): never a picture archive on a page without one
   carry = carryFor(page, carry);
-  const pool = fit.filter(s => !needsMet(s, has, carry).length && (s.webgl || 0) <= room
+  const admits = s => (s.webgl || 0) <= room
     && !(keepClose && s.needs?.excludes?.includes('purchase'))
-    && !(keepClose && s.fits?.includes('close')) && !(keepHero && heroOnly(s)) && accepts(s));
+    && !(keepClose && s.fits?.includes('close')) && !(keepHero && heroOnly(s)) && accepts(s);
+  let pool = fit.filter(s => !needsMet(s, has, carry).length && admits(s));
+  // nothing fits the material: a type scene whose one missing need is the words comes before the kit section start.mjs
+  // falls back to (motion-audit-2: 102 of 340 default deals got one of the same two kit sections, while the type scenes,
+  // which need no more than the giant word kit does, never came up); the page's own main claim gives it its words
+  let words = false;
+  if (!pool.length) {
+    pool = fit.filter(s => typeOnly(s) && needsMet(s, has, carry).every(n => n === 'words') && admits(s));
+    words = pool.length > 0;
+    if (words) notes.push('scene: nothing fits the material; a type scene takes the page\'s own main claim as its words');
+  }
   if (!pool.length) return { seed, scene: null, notes: [`scene: none fits a ${page} page${tone ? ` in the ${tone} tone` : ''} with ${[...has].join(', ') || 'nothing'}`] };
   const eligible = new Set(pool.map(s => s.id));
   const fresh = new Set(eligible);
@@ -434,7 +444,7 @@ export function dealScene(scenes, { page, tone, temper, seed, history = [], chan
   const total = cands.reduce((t, s) => t + w.get(s), 0);
   let r = rand() * total, chosen = cands[cands.length - 1];
   for (const s of cands) { r -= w.get(s); if (r <= 0) { chosen = s; break; } }
-  return { seed, scene: chosen, notes };
+  return { seed, scene: chosen, notes, ...(words ? { words } : {}) };
 }
 export function deal(moments, { count = 1, seed, history = [], exclude = [], kinds, fits, photo = false, page, tone, temper, used: spent = 0, has, carry } = {}) {
   seed = seed != null ? String(seed) : crypto.randomBytes(4).toString('hex');
@@ -620,7 +630,7 @@ function cmdPick(a) {
     else rides[m.id] = i > 0 && !sceneMeta?.fits?.includes('close') && !out.picks.some(p => p.fits.length === 1 && p.fits[0] === 'closing') && rideRoll() < 0.5 ? 'close' : 'h2';
   }
   const gl = ctx.n + out.picks.reduce((t, p) => t + (p.webgl || 0), 0);
-  if (a.json) console.log(JSON.stringify({ seed: out.seed, page, tone: tone || null, rides, thirds, sceneThird, fetch, sceneHold: sceneMeta?.hold ?? null, sceneFits: sceneMeta?.fits || [], scene: dealtScene ? (dealtScene.scene ? dealtScene.scene.id : null) : scene, contexts: { page: ctx.n, moments: gl - ctx.n, budget: BUDGET }, picks: out.picks.map((p, i) => ({ id: p.id, kind: p.kind, fits: p.fits, intensity: p.intensity, early: i === 0 && p.intensity !== 'quiet' && p.fits.some(f => f !== 'closing'), trigger: p.trigger, webgl: p.webgl, phone: p.phone, phoneRuns: !!p.phoneRuns, pointerOnly: !!p.pointerOnly, needs: p.needs, text: p.text || null })) }));
+  if (a.json) console.log(JSON.stringify({ seed: out.seed, page, tone: tone || null, rides, thirds, sceneThird, fetch, sceneHold: sceneMeta?.hold ?? null, sceneFits: sceneMeta?.fits || [], scene: dealtScene ? (dealtScene.scene ? dealtScene.scene.id : null) : scene, ...(dealtScene?.words ? { sceneWords: true } : {}), contexts: { page: ctx.n, moments: gl - ctx.n, budget: BUDGET }, picks: out.picks.map((p, i) => ({ id: p.id, kind: p.kind, fits: p.fits, intensity: p.intensity, early: i === 0 && p.intensity !== 'quiet' && p.fits.some(f => f !== 'closing'), trigger: p.trigger, webgl: p.webgl, phone: p.phone, phoneRuns: !!p.phoneRuns, pointerOnly: !!p.pointerOnly, needs: p.needs, text: p.text || null })) }));
   else {
     console.log(`seed ${out.seed} · page ${page}${tone ? ' · tone ' + tone : ''} · live WebGL contexts ${gl} of ${BUDGET}`);
     if (dealtScene) console.log(sceneLine(dealtScene.scene));

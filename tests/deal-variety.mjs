@@ -241,7 +241,12 @@ for (const kind of kindsToRun) {
     assert(!p.moments.length || p.moments.some(id => moments.find(m => m.id === id).phoneRuns));
     if (p.scene) {
       const s = load(path.join(root, 'assets/scenes', p.scene, 'meta.json'));
-      checkNeeds(s, carry, assets);
+      // a type scene dealt where nothing fits the material carries the page's own claim as its words (motion-fix item 5)
+      if (p.big?.words) {
+        assert(!(s.needs?.list || []).some(n => !/^(?:pictures:0|names:\d+)$/.test(n)), kind + '/' + i + ': ' + p.scene + ' took the claim as its words but needs material');
+        checkNeeds(s, [...carry, 'words'], assets);
+        assert(/carries the page's own main claim/.test(printed), kind + '/' + i + ': the scene line does not say the claim is its words');
+      } else checkNeeds(s, carry, assets);
       if (quiet) assert.equal(s.webgl || 0, 0);
       // a bold or WebGL scene only on a lively or loud page, or on tech and gaming
       if (p.temper === 'quiet' && !['tech', 'gaming'].includes(kind)) assert(s.intensity !== 'bold' && !s.webgl, kind + '/' + i + ': a quiet page was dealt the bold scene ' + p.scene);
@@ -331,6 +336,23 @@ if (!opt('kind') || opt('kind') === 'gaming') {
     }
   }
   console.log('ok - a link action (named or read from the armed primary) is never dealt a form; a form action keeps it');
+}
+// a page with nothing in --has or --carry (motion-audit-2: product and tech, 102 of 340 default deals) is dealt a scene,
+// a type scene on the page's own claim where nothing else fits; the two kit sections only when no scene fits at all
+if (kindsToRun.includes('product') || kindsToRun.includes('tech')) {
+  const bigs = { scene: 0, kit: 0, none: 0 }, ids = {};
+  for (const kind of ['product', 'tech']) for (let i = 0; i < 8; i++) {
+    const dir = path.join(run, 'bare-' + kind + '-' + i);
+    fs.mkdirSync(dir, { recursive: true });
+    const r = spawnSync(process.execPath, [path.join(root, 'scripts/start.mjs'), 'plan', '--page', kind, '--sections', String(6 + i % 3), '--seed', 'bare-' + kind + '-' + i], { cwd: dir, encoding: 'utf8', windowsHide: true, timeout: 60000 });
+    assert.equal(r.status, 0, 'bare ' + kind + '/' + i + ': ' + (r.error || r.stderr));
+    const p = load(path.join(dir, '.taste-skill/plan.json'));
+    bigs[p.big?.kind || 'none']++;
+    if (p.big?.kind === 'scene') ids[p.big.id] = (ids[p.big.id] || 0) + 1;
+  }
+  assert(bigs.kit <= 2 && bigs.none === 0, 'bare product and tech deals still fall back to the kit sections: ' + JSON.stringify(bigs));
+  assert(Object.keys(ids).length >= 3, 'bare deals spread over fewer than three scenes: ' + JSON.stringify(ids));
+  console.log('ok - a page with no --has or --carry is dealt a scene (' + JSON.stringify(bigs) + '): ' + Object.entries(ids).map(([k, n]) => k + ' ' + n).join(', '));
 }
 {
   const total = Object.values(entrances).reduce((a, b) => a + b, 0), top = Math.max(...Object.values(entrances));

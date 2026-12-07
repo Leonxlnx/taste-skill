@@ -870,7 +870,7 @@ function keptMotion(kept) {
   const picks = (kept.moments || []).map((id, i) => { const m = deck.find(x => x.id === id) || { fits: [] };
     return { id, fits: m.fits || [], early: i === 0 && m.intensity !== 'quiet' && (m.fits || []).some(f => f !== 'closing'), text: m.text || null, phoneRuns: !!m.phoneRuns }; });
   const scene = kept.scene ? read('assets/scenes/' + kept.scene + '/meta.json') : null;
-  return { picks, rides: kept.rides || {}, scene: kept.scene || null, sceneFits: scene?.fits || [], thirds: kept.thirds || {}, sceneThird: kept.big?.third || null, fetch: kept.big?.fetch || 0, sceneHold: scene?.hold ?? null };
+  return { picks, rides: kept.rides || {}, scene: kept.scene || null, sceneFits: scene?.fits || [], thirds: kept.thirds || {}, sceneThird: kept.big?.third || null, fetch: kept.big?.fetch || 0, sceneHold: scene?.hold ?? null, ...(kept.big?.words ? { sceneWords: true } : {}) };
 }
 function dealFrame(h, artPalette = false) {
   let palette;
@@ -1186,7 +1186,7 @@ if (cmd === 'deal') {
   // (manifest "big"), on the row that suits it. Every page gets one, whatever its temper (r10: 0 scenes on 10 pages)
   let big = keep ? keep.big || null : null;
   if (!keep) {
-    if (motion.scene) big = { kind: 'scene', id: motion.scene, ...(sceneAt ? { row: sceneAt } : {}), ...(sceneAfter ? { after: sceneAfter } : {}), third: motion.sceneThird || 'middle', hold: Math.min(3, motion.sceneHold || 1), ...(motion.fetch ? { fetch: motion.fetch } : {}) };
+    if (motion.scene) big = { kind: 'scene', id: motion.scene, ...(sceneAt ? { row: sceneAt } : {}), ...(sceneAfter ? { after: sceneAfter } : {}), third: motion.sceneThird || 'middle', hold: Math.min(3, motion.sceneHold || 1), ...(motion.fetch ? { fetch: motion.fetch } : {}), ...(motion.sceneWords ? { words: 'claim' } : {}) };
     else {
       const k = dealBig({ kind: page, rows: contentRows, content: libContent, sections: library.sections, manifest: kitSections, rand: rng(seed + ':big'), recent: (h.patterns || []).slice(-24), pinned: library.pinned || [] });
       if (k) {
@@ -1428,6 +1428,7 @@ if (cmd === 'deal') {
   const rowShows = id => { const r = contentRows.find(x => x.id === id); return r?.shows ? ' (' + r.shows.split(' ').slice(0, 8).join(' ') + ')' : ''; };
   line('scene', motion.scene ? motion.scene + ' ' + (sceneHero ? 'as the hero' : sceneClose ? 'at the close' : sceneOn ? 'on ' + sceneOn + rowShows(sceneOn) + ', that section itself (no pattern or move is dealt there)' : 'in the matching content section') + ': ' + ref + '/assets/scenes/' + motion.scene + '/demo.html. Link scenes.css and ' + motion.scene + '/scene.css and load scenes.js.'
     + (big?.fetch ? ' Fetch ' + big.fetch + ' photographs for this scene (photos.mjs): the page\'s --has photo was counted as stand-ins.' : '')
+    + (big?.words ? ' Nothing in --has or --carry fits a picture or list scene, so this type scene carries the page\'s own main claim: its words are that claim, 3 to 6 words, never filler.' : '')
     + (big?.after ? ' The section after it, ' + big.after.row + ', stands on the inverse ground (' + (palette.bg && color.isDark(palette.bg) ? 'light on this dark page' : 'dark on this light page') + ', --p-inv-bg): the scene\'s column becomes that ground, so keep it there whatever the grounds line suggests.' : '') : 'none fits this page\'s material');
   // the peak of rule 5: one big moment a page, named here so nobody has to find it among the lines above
   line('big moment', !big ? 'none dealt: build one yourself, a held or scrubbed stage that changes at least half the screen over 1 to 3 screens of scroll (references/motion.md, The peak); the gate\'s motion-big measures it'
