@@ -354,7 +354,8 @@
     "menu:dropdown",
     "hover:underline"
    ],
-   "summary": "At the top of the page a plain row with no ground: the name, the links, the action as a pill at the right. After the first 100px the name and the links fade out and only the pill stays fixed at the top right, with a round menu button beside it that brings the links back as a small dropdown. On a phone the name stays too and the row takes the page ground once the page has moved, so nothing floats over the text."
+   "summary": "At the top of the page a plain row with no ground: the name, the links, the action as a pill at the right. After the first 100px the name and the links fade out and only the pill stays fixed at the top right, with a round menu button beside it that brings the links back as a small dropdown. On a phone the name stays too and the row takes the page ground once the page has moved, so nothing floats over the text.",
+   "held": "its pill and round menu button stay fixed in a corner over the page's text once the row fades, which the gate FAILs (nav-covers: a fixed piece over part of a line); dealt again when it keeps a band or scrolls away (r13 Querfeld)"
   },
   {
    "id": "nav-booking-bar",

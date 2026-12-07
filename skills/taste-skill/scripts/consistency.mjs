@@ -2147,7 +2147,8 @@ function measure(opt) {
   const allEls = [...body.querySelectorAll('*')].filter((e) => !SKIPTAG.test(TU(e)));
 
   // ---- header, action bar, navH, barH
-  let header = document.querySelector('header.nav');
+  // (a dealt kit nav part, header[data-part="nav-..."], is the page's header as copied: assets/parts, r13 Halde, Querfeld)
+  let header = document.querySelector('header.nav, header[data-part^="nav-"]');
   if (!header || !visible(header)) {
     header = null;
     for (const e of document.querySelectorAll('header, [role=banner]')) {
@@ -2813,7 +2814,7 @@ function measure(opt) {
     for (const c of body.children) {
       if (SKIPTAG.test(TU(c)) || !visible(c)) continue;
       const r = c.getBoundingClientRect(); if (r.width * r.height === 0) continue;
-      if (!c.matches('header.nav, main, footer, nav.actionbar') && !(c.matches('header') && c.querySelector('h1') && !document.querySelector('main .hero'))) sOff.push(off(c, null, `One <${c.tagName.toLowerCase()}> sits outside the four allowed page containers, so move it into the header, main, footer or action bar.`));
+      if (!c.matches('header.nav, header[data-part^="nav-"], main, footer, nav.actionbar') && !(c.matches('header') && c.querySelector('h1') && !document.querySelector('main .hero'))) sOff.push(off(c, null, `One <${c.tagName.toLowerCase()}> sits outside the four allowed page containers, so move it into the header, main, footer or action bar.`));
     }
     for (const s of S) {
       // (an expressive page's crossing art is no layer of the section: references/expressive.md)
@@ -10658,12 +10659,14 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
     if (first) frame = await tab.eval(`(() => {
       const root = document.documentElement, style = getComputedStyle(root);
       const hero = document.querySelector('main .hero, [role=main] .hero');
-      const nav = document.querySelector(':is(header,nav,[role=banner],[role=navigation]).nav, :is(header,[role=banner]) .nav');
+      const nav = document.querySelector(':is(header,nav,[role=banner],[role=navigation]).nav, :is(header,[role=banner]) .nav, header[data-part^="nav-"]');
       const end = document.querySelector('footer,[role=contentinfo]');
       const footer = end?.matches('.footer,[class*="footer--"]') ? end : end?.querySelector('.footer,[class*="footer--"]') || end;
       const closing = document.querySelector('main > section:last-of-type');
       const close = closing?.matches('[class*="close--"]') ? closing : closing?.querySelector('[class*="close--"],.close__form');
-      const mark = nav?.querySelector('.nav__logo');
+      // the name in the nav: .nav__logo, or in a kit nav part (header[data-part], its own name class) the link that holds
+      // the dealt mark, else its first link (r13 Halde, Querfeld: a part's mark read as none)
+      const mark = nav?.querySelector('.nav__logo') || (nav?.matches('[data-part]') ? nav.querySelector('[data-mark]')?.closest('a') || nav.querySelector('a[href]:not(.skip-link)') : null);
       const variant = (el,prefix) => [...(el?.classList || [])].find(c => c.startsWith(prefix))?.slice(prefix.length);
       // a part of the deck that is no class of the kit's first forms (assets/parts, a kit close-cta section): its own mark
       // (data-part="<id>", a kit section's data-pattern) on the nav or footer anywhere, on the last section of main for a close
