@@ -148,5 +148,24 @@
       "reveal:stagger"
     ],
     "summary": "The short menu of a counter: one tall photograph on the left five columns, and centred on its height at the right the heading, two lines on where it comes from, then four to six rows of a name in the display face with a few small words beside it and the price at the right edge in the accent, parted by air only, and a link to the whole menu."
+  },
+  {
+    "id": "sec-menu-offer-rows-open-as-they-pass",
+    "file": "assets/sections/sec-menu-offer-rows-open-as-they-pass.html",
+    "kinds": [
+      "studio",
+      "service"
+    ],
+    "form": "menu-offer",
+    "needs": {
+      "list": "4 to 6 services, each a name, a starting fee, two lines, three things it includes and a link",
+      "headline": true
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:up",
+      "scroll:rows-open-in-turn"
+    ],
+    "summary": "Services as a stack of quiet grey bars, each a name and its starting fee; the one that holds the middle of the screen opens into a dark card with two lines, three things it includes and a link, and closes again as the next one opens, so the stack keeps one height; without the script every row is open."
   }
 ]
