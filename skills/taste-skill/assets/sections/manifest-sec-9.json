@@ -196,5 +196,28 @@
    "hover:zoom"
   ],
   "summary": "The shop by category: each category a band in its own flat colour (accent, inverse) carrying only its name and the link to all of it, with a row of three paper cards (square photograph, name and price, one line) that starts in the band and hangs 140px past its lower edge onto the page; on a phone the cards are three short rows and the last hangs off."
+ },
+ {
+  "id": "sec-journal-date-in-the-margin",
+  "file": "assets/sections/sec-journal-date-in-the-margin.html",
+  "kinds": [
+   "product",
+   "service",
+   "studio"
+  ],
+  "form": "journal",
+  "needs": {
+   "photos": "none",
+   "stories": "4 to 6 entries: a date, a title of at most 8 words, one or two lines, a topic word",
+   "lead": "none",
+   "demoPhotos": []
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "scroll:sticky"
+  ],
+  "summary": "A text journal: the heading and the archive link hold in columns 1-4 while the entries run in columns 6-12, each with its date small and muted in a 120px margin at its left, then the title, one or two lines and the topic as a plain word; 64px between entries, no rules; on a phone each date sits over its title."
  }
 ]
