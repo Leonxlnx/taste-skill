@@ -248,57 +248,45 @@ html:is([data-temper="lively"], [data-temper="loud"]) .hero--wordmark-top { --hc
 }
 
 /* ---------------------------------------------------------------- masthead
-   The page opens like a publication. A name band stands in place of the header: the name centred, two short
-   notes at its left and right ends (the date or issue, a fact of today), one rule, a row of plain nav words,
-   a second rule; then the lead picture across the container and, under it, the lead story in one row: its
-   headline, one sentence and a link. No header bar above it: the nav row is the navigation. The name is the
-   h1 (data-lettering); --hc-n is its character count.
+   The page opens like a publication, under the page's own bar (the mark, the links, the action). The name stands
+   centred at 110 to 180px as the nameplate; under it one dateline between two rules, one centred line of text:
+   the date and two facts of today (a phone keeps the date and the first fact). The hero holds 32 words at most. Then the lead picture across the container and one row that closes the screen: the
+   lead story's headline and one sentence on the left line, the page's primary button on the right line. The name
+   is the h1 (data-lettering, data-enter-whole) at line-height normal, so its glyph box stands under the bar; --hc-n
+   is its character count, heroes-c.js measures it and the face's glyph height (--hc-ca).
    <section class="hero hero--masthead" style="--hc-n: 8"><div class="wrap"><div class="hero-text hero__in">
-   <div class="hero__mast"><p class="hero__note">..<br>..</p><h1 data-lettering>Val Arda</h1><p class="hero__note">..<br>..</p></div>
-   <nav class="hero__nav" aria-label="Main"><a href>..</a> x 4 to 6</nav><figure class="hero__media"><img ..></figure>
-   <div class="hero__foot"><p class="hero__story">..</p><p class="hero__lead">..</p><a class="btn btn--secondary">..</a></div></div></div></section> */
-main > .hero--masthead { min-height: var(--vh100, 100svh); display: flex; flex-direction: column; padding-top: var(--s-6); padding-bottom: var(--s-6); }
+   <h1 data-lettering data-enter-whole>Val Arda</h1><p class="hero__dateline"><span>..</span> <span>..</span> <span>..</span></p>
+   <figure class="hero__media"><img ..></figure>
+   <div class="hero__foot"><div class="hero__story-col"><p class="hero__story">..</p><p class="hero__lead">..</p></div><a class="btn btn--primary">..</a></div></div></div></section> */
+main > .hero--masthead { min-height: var(--vh100, 100svh); display: flex; flex-direction: column; padding-top: calc(var(--nav) + var(--s-2)); padding-bottom: var(--s-6); }
 main > .hero--masthead > .wrap { flex: 1 1 auto; display: flex; flex-direction: column; }
 main > .hero--masthead > .wrap > .hero-text { flex: 1 1 auto; }
 .hero--masthead {
   --hc-w: min(100vw - 2 * var(--gut), var(--container));
-  --hc-size: clamp(56px, calc(var(--hc-w) * .6 / (var(--hc-n, 8) * var(--hc-em, .5))), min(180px, 18svh));
+  --hc-size: clamp(56px, calc(var(--hc-w) * .6 / (var(--hc-n, 8) * var(--hc-em, .5))), min(180px, 22svh / var(--hc-ca, 1.3)));
 }
-.hero--masthead .hero__mast { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; column-gap: var(--gutter); }
-.hero--masthead .hero__mast > h1 { grid-column: 3 / span 8; }
-.hero--masthead .hero__note:first-child { grid-column: 1 / span 2; }
-.hero--masthead .hero__note:last-child { grid-column: 11 / -1; }   /* the right note starts on column 11, set left like the first */
-:root:root .hero.hero.hero--masthead h1 { font-size: var(--hc-size); line-height: .9; letter-spacing: -.01em; max-width: none; width: auto; white-space: nowrap; text-wrap: nowrap; text-align: center; text-box: trim-both cap alphabetic; margin: 0; }
-.hero--masthead .hero__note { font-size: var(--t-small); line-height: 1.45; color: var(--ink); margin: 0; }
-.hero--masthead .hero__nav { margin-top: var(--s-5); display: flex; justify-content: center; gap: var(--s-7); padding: var(--s-3) 0; border-block: 1px solid var(--ink); }
-.hero--masthead .hero__nav > a { font-size: var(--t-small); font-weight: 500; color: var(--ink); text-decoration: none; padding: var(--s-2) 0; }
-.hero--masthead .hero__nav > a:hover { text-decoration: underline; text-underline-offset: .3em; }
+:root:root .hero.hero.hero--masthead h1 { font-size: var(--hc-size); line-height: normal; letter-spacing: -.01em; max-width: none; width: 100%; white-space: nowrap; text-wrap: nowrap; text-align: center; margin: 0; }
+/* one centred line of text (the gate reads it as the centred hero's own line), its items kept apart by a margin */
+.hero--masthead .hero__dateline { margin: var(--s-3) 0 0; padding: var(--s-3) 0; border-block: 1px solid var(--ink); font-size: var(--t-small); line-height: 1.45; color: var(--ink); text-align: center; max-width: none; }
+.hero--masthead .hero__dateline > span { white-space: nowrap; }
+.hero--masthead .hero__dateline > span + span { margin-inline-start: var(--s-7); }
 .hero--masthead .hero__media { flex: 1 1 240px; min-height: 240px; margin: var(--s-5) 0 0; border-radius: 0; }
-.hero--masthead .hero__foot { margin-top: var(--s-5); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; }
-.hero--masthead .hero__story { grid-column: 1 / span 5; margin: 0; font: var(--display-weight, 600) clamp(24px, 2.3vw, 34px)/1.1 var(--font-display); letter-spacing: -.01em; color: var(--ink); text-wrap: balance; }
-.hero--masthead .hero__foot > .hero__lead { grid-column: 6 / span 4; font-size: var(--t-body); line-height: 1.5; margin: 0; }
-.hero--masthead .hero__foot > .btn { grid-column: 10 / -1; justify-self: end; }
-@media (max-width: 1279px) {
-  /* narrower screens: the two notes go under the name, side by side */
-  .hero--masthead .hero__mast { row-gap: var(--s-4); }
-  .hero--masthead .hero__mast > h1 { grid-column: 1 / -1; grid-row: 1; }
-  .hero--masthead .hero__note:first-child { grid-column: 1 / span 6; }
-  .hero--masthead .hero__note:last-child { grid-column: 7 / -1; }
-}
+.hero--masthead .hero__foot { margin-top: var(--s-5); display: flex; align-items: center; justify-content: space-between; gap: var(--gutter); }
+.hero--masthead .hero__story-col { display: grid; gap: var(--s-2); max-width: 60ch; }
+.hero--masthead .hero__story { margin: 0; font: var(--display-weight, 400) clamp(22px, 2vw, 30px)/1.15 var(--font-display); letter-spacing: -.01em; color: var(--ink); text-wrap: balance; }
+.hero--masthead .hero__story-col > .hero__lead { font-size: var(--t-body); line-height: 1.5; margin: 0; }
+.hero--masthead .hero__foot > .btn { flex: none; }
 @media (max-width: 1023px) {
-  .hero--masthead .hero__story { grid-column: 1 / span 7; }
-  .hero--masthead .hero__foot > .hero__lead { display: none; }
-  .hero--masthead .hero__foot > .btn { grid-column: 8 / -1; }
+  .hero--masthead .hero__story-col > .hero__lead { display: none; }
 }
 @media (max-width: 639px) {
-  /* a phone: the name keeps the width, the two notes go under it side by side, the nav words spread across */
-  main > .hero--masthead { padding-top: var(--s-5); padding-bottom: var(--s-5); }
-  .hero--masthead { --hc-size: clamp(48px, calc(var(--hc-w) / (var(--hc-n, 8) * var(--hc-em, .5))), 110px); }
-  .hero--masthead .hero__nav { justify-content: space-between; gap: var(--s-3); margin-top: var(--s-4); padding: var(--s-1) 0; }
-  .hero--masthead .hero__nav > a { padding: var(--s-3) 0; }
+  /* a phone: the name keeps the width, the dateline wraps under it, the story and a full-width button close the screen */
+  main > .hero--masthead { padding-top: calc(var(--nav) + var(--s-2)); padding-bottom: var(--s-5); }
+  .hero--masthead { --hc-size: clamp(44px, calc(var(--hc-w) * .96 / (var(--hc-n, 8) * var(--hc-em, .5))), min(110px, 18svh / var(--hc-ca, 1.3))); }
+  .hero--masthead .hero__dateline > span + span { margin-inline-start: var(--s-5); }
+  .hero--masthead .hero__dateline > span:nth-child(n+3) { display: none; }   /* the date and the first fact of today */
   .hero--masthead .hero__media { margin-top: var(--s-4); }
-  .hero--masthead .hero__foot { display: flex; flex-direction: column; align-items: stretch; gap: var(--s-4); margin-top: var(--s-4); }
-  .hero--masthead .hero__foot > .hero__lead { display: block; }
+  .hero--masthead .hero__foot { flex-direction: column; align-items: stretch; gap: var(--s-4); margin-top: var(--s-4); }
 }
 
 /* ---------------------------------------------------------------- number-led
