@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-booking-room-rows-tick-and-ask</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-booking-room-rows-tick-and-ask: an enquiry for several things at once. The heading, then one row per room on the 12 columns,
+   each row one label: a tick box in column 1, a 3:2 photograph on columns 2 to 4, the name at display size with
+   how many it seats and what it costs on columns 5 to 7, two lines on columns 8 to 12. Every row lies on a quiet fill,
+   a ticked one on a stronger one. The foot row belongs to the same form: how many rooms are ticked (a CSS counter, no script), the email
+   field and the button. Rows are parted by space, never by rules. At 390 a row is a small square photograph beside
+   the name and facts with the tick box at the right, the lines under it. */
+[data-pattern="sec-booking-room-rows-tick-and-ask"] {
+  & h2 { margin-bottom: var(--head-gap, 56px); }
+  & .form { display: block; max-width: none; width: 100%; border: 0; background: none; padding: 0; counter-reset: rooms; }
+  & .rooms { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-2); margin: 0 0 var(--s-7, 40px); padding: 0; width: 100%; max-width: none; }
+  & .rooms li { max-width: none; margin: 0; }
+  & .row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; box-sizing: border-box; width: 100%; padding: 16px; background: color-mix(in oklab, var(--ink) 4%, var(--bg)); border-radius: var(--r-lg); cursor: pointer;
+    transition: background-color var(--m-state) var(--m-ease); }
+  & .row:hover { background: color-mix(in oklab, var(--ink) 7%, var(--bg)); }
+  & .row:has(:checked) { background: color-mix(in oklab, var(--ink) 12%, var(--bg)); }
+  & .row input { grid-column: 1; justify-self: start; width: 24px; height: 24px; margin: 10px; accent-color: var(--ink); cursor: pointer; }
+  & .row input:checked { counter-increment: rooms; }
+  & .row img { grid-column: 2 / span 3; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--r-md); }
+  & .facts { grid-column: 5 / span 3; display: grid; gap: var(--s-2); }
+  & .facts b { font: var(--display-weight) 32px/1.1 var(--font-display); letter-spacing: var(--display-tracking); }
+  & .facts span { font-variant-numeric: tabular-nums; }
+  & .more { grid-column: 8 / -1; color: var(--muted); max-width: 46ch; }
+  & .foot { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-4) var(--gutter); align-items: end; }
+  & .chosen { grid-column: 1 / span 4; margin: 0 0 10px; font-size: var(--t-lead); }
+  & .chosen::after { content: counter(rooms); font-weight: 500; font-variant-numeric: tabular-nums; }
+  & .foot .field { grid-column: 6 / span 4; }
+  & .foot .btn { grid-column: 10 / -1; width: 100%; }
+  & .terms { grid-column: 6 / -1; margin: 0; color: var(--muted); font-size: var(--t-body); }
+  & .form__status { grid-column: 6 / -1; }
+  & .form__status:empty { display: none; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-booking-room-rows-tick-and-ask"] {
+    & .row { align-items: start; row-gap: var(--s-3); }
+    & .row img { grid-column: 2 / span 4; grid-row: 1 / span 2; }
+    & .facts { grid-column: 6 / -1; }
+    & .facts b { font-size: 28px; }
+    & .more { grid-column: 6 / -1; }
+    & .chosen { grid-column: 1 / -1; margin: 0; }
+    & .foot .field { grid-column: 1 / span 7; }
+    & .foot .btn { grid-column: 8 / -1; }
+    & .terms, & .form__status { grid-column: 1 / -1; }
+  }
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-booking-room-rows-tick-and-ask"] {
+    & h2 { margin-bottom: var(--s-7, 40px); }
+    & .row { grid-template-columns: 96px minmax(0, 1fr) 44px; column-gap: var(--s-4); padding: 12px; border-radius: var(--r-md); }
+    & .row img { grid-column: 1; grid-row: 1; aspect-ratio: 1; border-radius: var(--r-sm); }
+    & .facts { grid-column: 2; grid-row: 1; align-self: center; gap: 2px; }
+    & .facts b { font-size: 22px; }
+    & .row input { grid-column: 3; grid-row: 1; justify-self: end; align-self: center; }
+    & .more { grid-column: 1 / -1; grid-row: 2; }
+    & .foot .field, & .foot .btn { grid-column: 1 / -1; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-booking-room-rows-tick-and-ask" class="brand-place ground-base">
+  <div class="wrap">
+    <h2 data-reveal="lines">Four rooms for a private evening</h2>
+    <form class="form" action="mailto:rooms@kvarteret.example" method="post" enctype="text/plain" data-endpoint="" data-sent="Thank you. We answer with free dates for those rooms by tomorrow noon." novalidate>
+      <ul class="rooms" role="list" data-reveal="stagger">
+        <li><label class="row"><input type="checkbox" name="room" value="long-table" checked aria-label="The long table"><img src="../photos/img/m61755721-1200.webp" alt="Long restaurant table set with glasses and napkins in the evening" loading="lazy"><span class="facts"><b>The long table</b><span>12 to 24 seated</span><span>from €900</span></span><span class="more">One table under the lamps, behind a sliding door. The kitchen sends five courses down its length.</span></label></li>
+        <li><label class="row"><input type="checkbox" name="room" value="cellar" aria-label="The cellar"><img src="../photos/img/m61911937-1200.webp" alt="Long dinner table of glasses and candles in a restaurant" loading="lazy"><span class="facts"><b>The cellar</b><span>8 to 14 seated</span><span>from €600</span></span><span class="more">Candles, brick and the wine racks along one wall. No daylight, no clock, its own stair.</span></label></li>
+        <li><label class="row"><input type="checkbox" name="room" value="garden-room" checked aria-label="The garden room"><img src="../photos/img/m61850868-1200.webp" alt="Restaurant tables laid with white napkins and small vases" loading="lazy"><span class="facts"><b>The garden room</b><span>20 to 40 seated</span><span>from €1,400</span></span><span class="more">Small tables that push together, doors onto the yard in summer, room for a short speech.</span></label></li>
+        <li><label class="row"><input type="checkbox" name="room" value="lodge" aria-label="The brick hall"><img src="../photos/img/m95139212-1200.webp" alt="Room with a brick wall, a long table and stools under bare bulbs" loading="lazy"><span class="facts"><b>The brick hall</b><span>40 to 90 seated</span><span>from €2,800</span></span><span class="more">The whole first floor under bare bulbs, with a bar of its own and space for a band.</span></label></li>
+      </ul>
+      <div class="foot" data-reveal="up">
+        <p class="chosen">Rooms ticked: </p>
+        <div class="field"><label for="rrt-email">Your email</label>
+          <input id="rrt-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="rrt-email-err">
+          <p class="field__error" id="rrt-email-err" hidden>Write an email address with an @, like name@example.com.</p></div>
+        <button class="btn btn--primary" type="submit">Ask about these rooms</button>
+        <p class="terms">Opens your email with the rooms filled in.</p>
+        <p class="form__status" role="status" data-form-status></p>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+<script type="module">import { forms } from '../motion/parts/form-states/forms.js'; forms();</script>
+</body>
+</html>

@@ -289,5 +289,34 @@
       "hover:press"
     ],
     "summary": "A gift bought in the section, the gift shown as the thing itself: at the left the heading, one line and a real form of three amounts as radio pills, the email the card goes to and the button; at the right the gift card as a printed paper slip built in HTML, with the house name, what it is good for in display type (it follows the chosen amount without script), two lines to write names on and its number. At 390 it stands between the heading and the form."
+  },
+  {
+    "id": "sec-booking-room-rows-tick-and-ask",
+    "file": "assets/sections/sec-booking-room-rows-tick-and-ask.html",
+    "kinds": [
+      "place",
+      "service"
+    ],
+    "form": "booking",
+    "needs": {
+      "photos": 4,
+      "form": "rooms (checkboxes), email",
+      "items": "3 to 6 rooms or venues, each a photograph, a name, two facts and two lines",
+      "headline": true,
+      "demoPhotos": [
+        "assets/photos/img/m61755721-1200.webp",
+        "assets/photos/img/m61911937-1200.webp",
+        "assets/photos/img/m61850868-1200.webp",
+        "assets/photos/img/m95139212-1200.webp"
+      ]
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:stagger",
+      "reveal:up",
+      "state:choose",
+      "hover:press"
+    ],
+    "summary": "An enquiry for several rooms at once: the heading, then one row per room on the 12 columns, each row one label with a tick box, a 3:2 photograph, the name at display size with how many it seats and its price, and two lines; every row lies on a quiet fill, a ticked one on a stronger one. The foot row of the same form counts the ticked rooms without script and holds the email field and the button. At 390 a row is a small square photograph beside the name with the tick box at the right."
   }
 ]
