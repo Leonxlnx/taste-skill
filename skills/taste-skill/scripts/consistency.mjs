@@ -9744,7 +9744,7 @@ const FIX = {
   'copy-buttons': 'label buttons with a verb and what the visitor gets ("Book a room", "Start free trial")',
   'copy-actions': 'few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close',
   placeholder: 'write the real words: take the name or figure from the brief, or remove the claim; no bracketed placeholder ships',
-  'sample-label': 'label example data once on its working object and use the brief for public claims',
+  'sample-label': 'label example data once a page, one small "Example" in the first working window, and use the brief for public claims',
   caption: 'no line under a picture: never how it was made, what it shows, what is missing or what will follow (credits: one footer line)',
   'effect-repeat': 'one effect id in two sections at most: deal another effect for the rest',
   'card-layout': 'a card layout at most twice on a page: build the other sections another way',

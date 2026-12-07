@@ -210,7 +210,7 @@ line is a line with no fact; a hero form is a choice with its fact beside it.)
 
 ## What may be assumed
 
-Label a working object once on the object itself, for example “Example incident” or “Sample week”. Calculate public totals from confirmed prices and limits. Write invented dated entries as plain notes and identify them as examples in the report.
+Label example data once a page: one small “Example” in the page's first working window, never on each object. Calculate public totals from confirmed prices and limits. Write invented dated entries as plain notes and identify them as examples in the report.
 
 - Mark assumed opening hours, menu items or a district with `data-assumed` and list them in the notes and report. Quote the supplied rate with its unit and any “from”. Use only supplied rates in totals. Print durations only when the brief gives them. Leave delivery and response times, rollout durations and discounts for the enquiry.
 - **Prices come only from the brief** (and the fact sheet's sums of its rates); a price is never assumed. A shop, menu or price list whose brief gives none still shows every item with its name, its price's place and its button: the price is the client's to fill, the currency and an en dash, `<span data-price="to-fill">€ –</span>`, each listed under “Client must supply”. That is neither an invented figure nor a withheld one; the gate lists them once (price-to-fill) and reads no price into them.
