@@ -191,7 +191,10 @@ world within the limits of `expressive.md`, each naming its source.
    `Signature: #<section id> | <what they remember> | <how: the craft moves and tools it takes>`.
    Mark its section `data-signature` and `data-own`. It may bend the dealt frame (its own layout,
    ground, scale or motion, `motion.md`) and is finished to the bar of its pair before
-   anything else is polished [signature-notes, signature-unmarked].
+   anything else is polished [signature-notes, signature-unmarked]. When it moves, the move is
+   big: at 1440 what moves covers at least a third of the screen's area or height (a card
+   travelling across the whole window, a picture opening to the width), never a 120px card
+   moving inside a 1280px window, which nobody sees.
 
    **Your idea first, then the library.** Before the deal, write the page as you would build it, in
    your own words, in `.taste-skill/idea.md`: `Kind:`, `Idea:` the concept in one sentence, and
