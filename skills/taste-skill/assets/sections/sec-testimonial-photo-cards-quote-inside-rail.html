@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-testimonial-photo-cards-quote-inside-rail</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-testimonial-photo-cards-quote-inside-rail: a heading with two arrows on its right, then a row of tall photograph cards, 20px apart,
+   that starts on the wrap's left line and runs off the right edge of the screen, so the next card is always cut. Each
+   card is one guest's stay: the room's photograph filling it at 3:4, a dark fade over its lower half, the guest's short
+   sentence in white at the lower left and the name under it; where the calm part of a picture is its top (a ceiling,
+   a dark wall), the sentence and its fade sit at the top instead (class at-top), so the cards are not copies of one. On a desktop with motion the row is pinned and the page
+   scroll carries it sideways (the kit's data-scroll="pan"); elsewhere it scrolls by touch and snaps, and the arrows
+   step a card. The cards arrive in turn and the picture grows a little under the pointer (.m-zoom). Sentences of 8 to
+   14 words, on a calm part of the picture. */
+main > section[data-pattern="sec-testimonial-photo-cards-quote-inside-rail"] { padding-block: 0; }
+[data-pattern="sec-testimonial-photo-cards-quote-inside-rail"] {
+  --card-w: clamp(280px, 28vw, 400px);
+  & [data-pan-stage] { padding-block: var(--padt) var(--padb); }
+  & .m-pan-on { --card-w: clamp(280px, 24vw, 352px); }
+  & .m-pan-on [data-pan-stage] { padding-block: 48px; }
+  & .wrap { position: relative; z-index: 1; }
+  & .head { display: flex; justify-content: space-between; align-items: end; gap: var(--s-6); margin-bottom: var(--head-gap); }
+  & .arrows { display: flex; gap: var(--s-3); }
+  & .arrows button { width: 56px; height: 56px; border-radius: 999px; border: 1px solid var(--line-strong); background: none; color: var(--ink); cursor: pointer; display: grid; place-items: center; transition: background-color 300ms var(--m-soft-ease); }
+  & .arrows button:hover { background: color-mix(in oklab, var(--ink) 6%, var(--bg)); }
+  & .arrows svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  & [data-pan-track] { gap: 20px; padding-inline: max(var(--gut), (100vw - var(--container)) / 2); scroll-padding-inline: max(var(--gut), (100vw - var(--container)) / 2); }
+  & .stay { position: relative; width: var(--card-w); aspect-ratio: 3 / 4; border-radius: var(--r-md); overflow: clip; display: flex; align-items: flex-end; color: #fff; }
+  & .stay img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  & .stay::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgb(16 13 10 / .62) 48%, rgb(16 13 10 / .88)); }
+  & .stay:has(.at-top) { align-items: flex-start; }
+  & .stay:has(.at-top)::after { inset: 0 0 40%; background: linear-gradient(rgb(16 13 10 / .88), rgb(16 13 10 / .62) 52%, transparent); }
+  & blockquote { position: relative; z-index: 1; margin: 0; padding: var(--s-6); }
+  & blockquote p { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(22px, 1.9vw, 26px); line-height: 1.18; text-wrap: balance; }
+  & blockquote footer { margin-top: var(--s-4); font-size: var(--t-small); color: rgb(255 255 255 / .86); }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-testimonial-photo-cards-quote-inside-rail"] { --card-w: 76vw; & .arrows { display: none; } & blockquote { padding: var(--s-5); } }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-testimonial-photo-cards-quote-inside-rail" class="brand-place ground-base">
+  <div data-scroll="pan">
+    <div data-pan-stage>
+      <div class="wrap"><div class="head">
+        <h2 data-reveal="lines">What guests remember</h2>
+        <div class="arrows"><button type="button" data-pan-prev aria-label="Previous stay"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3 5 9l6 6"/></svg></button><button type="button" data-pan-next aria-label="Next stay"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m7 3 6 6-6 6"/></svg></button></div>
+      </div></div>
+      <ul data-pan-track data-reveal="stagger">
+        <li class="stay m-zoom"><img src="../photos/img/m62126290-1200.webp" alt="A timber-lined living room with low sofas facing a wall of windows"><blockquote class="at-top"><p>We watched the weather cross the fjord for a whole afternoon.</p><footer>Anna and Tom, February</footer></blockquote></li>
+        <li class="stay m-zoom"><img src="../photos/img/m61638395-1200.webp" alt="A lodge dining room with tall windows facing snowy mountains"><blockquote><p>Dinner for twelve strangers. We left with four addresses.</p><footer>Sofie Lind, May</footer></blockquote></li>
+        <li class="stay m-zoom"><img src="../photos/img/m61501320-1200.webp" alt="A dark log sauna with slatted benches and light from a small window"><blockquote class="at-top"><p>From the sauna straight into the sea, twice before breakfast.</p><footer>Marcus Ek, June</footer></blockquote></li>
+        <li class="stay m-zoom"><img src="../photos/img/m61717126-1200.webp" alt="A window seat with a sheepskin, cushions, books and a tray"><blockquote><p>I finished the book I had carried around for a year.</p><footer>Helene Brandt, October</footer></blockquote></li>
+        <li class="stay m-zoom"><img src="../photos/img/m62125128-1200.webp" alt="A breakfast tray of fruit and eggs beside an open book"><blockquote><p>Breakfast came to the room, with yesterday’s paper and no hurry.</p><footer>Jon Aasen, December</footer></blockquote></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

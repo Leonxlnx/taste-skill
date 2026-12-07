@@ -85,5 +85,34 @@
       "hover:lift"
     ],
     "summary": "Four quote cards in two rows of seven and five columns, then five and seven; the best-known customer's card is the dark ink with a larger quote, and in every quote the result is set in full ink so four results read before four quotes."
+  },
+  {
+    "id": "sec-testimonial-photo-cards-quote-inside-rail",
+    "file": "assets/sections/sec-testimonial-photo-cards-quote-inside-rail.html",
+    "kinds": [
+      "place",
+      "service"
+    ],
+    "form": "testimonial",
+    "needs": {
+      "photos": "4-6, one per stay or project",
+      "quotes": "8-14 words each, on a calm part of the picture",
+      "names": "name and month",
+      "demoPhotos": [
+        "assets/photos/img/m62126290-1200.webp",
+        "assets/photos/img/m61638395-1200.webp",
+        "assets/photos/img/m61501320-1200.webp",
+        "assets/photos/img/m61717126-1200.webp",
+        "assets/photos/img/m62125128-1200.webp"
+      ]
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:stagger",
+      "scroll:pan",
+      "click:step",
+      "hover:zoom"
+    ],
+    "summary": "A rail of tall photograph cards that starts on the wrap's left line and runs off the right edge, the next card always cut; each card is one guest's stay with a short sentence in white over a dark fade, at the foot or, where the picture is calm at the top, at the top. On a desktop with motion the page scroll pans it sideways (data-scroll=pan); elsewhere it scrolls by touch and snaps, two arrows step a card."
   }
 ]
