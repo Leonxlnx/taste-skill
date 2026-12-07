@@ -1,0 +1,116 @@
+<!doctype html>
+<!-- layout v4 demo: hero-live-demo (heroes-d.json "live-demo"). type: software (a whiteboard). fonts: instrument. palette: soot-pale-lime. -->
+<html lang="en" data-type="software" data-radius="soft" data-buttons="pill">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="site-kind" content="other">
+<title>Linden: a whiteboard your team opens in a tab</title>
+<meta name="description" content="Linden is a whiteboard for small teams: draw, plan and sketch together in the browser, with no account needed to try it.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../ui/cards.css">
+<link rel="stylesheet" href="layout.css">
+<link rel="stylesheet" href="heroes-d.css">
+<style>
+:root {
+  --p-bg: #0f0f0f; --p-surface: #1a1a1a; --p-ink: #ffffff; --p-muted: #aeaeae;
+  --p-accent: #dafa9c; --p-accent-ink: #000000; --p-action: #dafa9c; --p-action-ink: #000000;
+  --p-inv-bg: #ffffff; --p-inv-surface: #ececec; --p-inv-ink: #0f0f0f; --p-inv-muted: #484848;
+  --p-inv-accent: #0f0f0f; --p-inv-accent-ink: #ffffff; --p-inv-action: #0f0f0f; --p-inv-action-ink: #ffffff;
+  --font-display: "Instrument Sans", system-ui, sans-serif; --font-text: "Instrument Sans", system-ui, sans-serif;
+  --display-weight: 500; --display-tracking: -0.02em; --display-tracking-xl: -0.02em; --display-stretch: 96%;
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="nav__logo" href="#top">Linden</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#team">Teams</a></div>
+      <div class="nav__item"><a class="nav__link" href="#team">Templates</a></div>
+      <div class="nav__item"><a class="nav__link" href="#team">Pricing</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="#team">Sign in</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--live-demo" data-enter="still" aria-labelledby="hero-h">
+    <svg class="layer ld-board" data-ui role="img" aria-label="A shared board: a cafe floor plan with a counter, a kitchen and four tables, and a note in green asking to move the counter under the window" viewBox="0 0 1440 828" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <marker id="ld-head-ink" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path class="ld-head ld-head--ink" d="M1 1.5 10 6 1 10.5"/></marker>
+        <marker id="ld-head-accent" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path class="ld-head ld-head--accent" d="M1 1.5 10 6 1 10.5"/></marker>
+      </defs>
+      <g class="ld-plan" transform="translate(500 64) scale(1.08)">
+        <g class="ld-obj"><path class="ld-s" d="M350 560H20V90h740v470H430"/><path class="ld-s ld-thin" d="M350 560v-80a80 80 0 0 1 80 80"/><rect class="ld-s ld-thin ld-win" x="120" y="84" width="200" height="12"/><rect class="ld-s ld-thin ld-win" x="440" y="84" width="200" height="12"/><text class="ld-label" x="470" y="540">Door</text></g>
+        <g class="ld-obj"><rect class="ld-s" x="60" y="130" width="250" height="64" rx="4"/><text class="ld-label" x="185" y="168" text-anchor="middle">Counter</text></g>
+        <g class="ld-obj"><rect class="ld-s ld-dash" x="560" y="140" width="170" height="190" rx="4"/><text class="ld-label" x="645" y="241" text-anchor="middle">Kitchen</text></g>
+        <g class="ld-obj"><circle class="ld-s" cx="120" cy="350" r="28"/></g>
+        <g class="ld-obj"><circle class="ld-s" cx="230" cy="350" r="28"/></g>
+        <g class="ld-obj"><circle class="ld-s" cx="120" cy="460" r="28"/></g>
+        <g class="ld-obj"><circle class="ld-s" cx="230" cy="460" r="28"/></g>
+        <g class="ld-obj"><rect class="ld-s" x="390" y="380" width="120" height="64" rx="32"/></g>
+        <g class="ld-obj ld-mark"><path class="ld-s" d="M42 163c-6-38 52-60 140-62 92-2 160 18 158 54-2 40-78 62-170 60-80-2-126-20-128-52z"/><path class="ld-s" marker-end="url(#ld-head-accent)" d="M340 132c40-34 84-52 146-50"/><text class="ld-label" x="44" y="48">Counter under the window?</text></g>
+      </g>
+      <g class="ld-user"></g>
+    </svg>
+    <div class="wrap ld-ui">
+      <div class="hero-text ld-note">
+        <h1 id="hero-h">A whiteboard your team opens in a tab</h1>
+        <p class="hero__lead">This board is live. Pick the pen and draw.</p>
+        <p class="btn-row"><a class="btn btn--primary" href="#team">Start a board</a></p>
+      </div>
+      <div class="ld-tools" role="toolbar" aria-label="Drawing tools">
+        <button type="button" class="ld-tool" data-tool="select" aria-label="Select and move (V)" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l10 6.5-4.6 1.1L13 16l-2 1-2.6-5.4L5 15z"/></svg></button>
+        <button type="button" class="ld-tool" data-tool="pen" aria-label="Pen (P)" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 16.5l1-4L13 4l3 3-8.5 8.5zM11 6l3 3"/></svg></button>
+        <button type="button" class="ld-tool" data-tool="rect" aria-label="Rectangle (R)" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3.5" y="5" width="13" height="10" rx="1.5"/></svg></button>
+        <button type="button" class="ld-tool" data-tool="ellipse" aria-label="Ellipse (O)" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><ellipse cx="10" cy="10" rx="7" ry="5.5"/></svg></button>
+        <button type="button" class="ld-tool" data-tool="arrow" aria-label="Arrow (A)" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16L16 4M8.5 4H16v7.5"/></svg></button>
+        <button type="button" class="ld-tool" data-tool="erase" aria-label="Eraser (E)" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 16.5h8M4.5 12.5l7-7.5 4.5 4.5-6.5 7H7z"/></svg></button>
+        <span class="ld-sep" aria-hidden="true"></span>
+        <button type="button" class="ld-swatch" data-colour="ink" aria-label="White" aria-pressed="false"><span></span></button>
+        <button type="button" class="ld-swatch" data-colour="accent" aria-label="Green" aria-pressed="true"><span></span></button>
+        <span class="ld-sep" aria-hidden="true"></span>
+        <button type="button" class="ld-tool" data-act="undo" aria-label="Undo (Ctrl+Z)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 5L4 8.5 7.5 12M4.5 8.5H12a4 4 0 0 1 0 8H9"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="team" aria-labelledby="team-h">
+    <div class="wrap">
+      <h2 id="team-h">Free for three boards, with everyone on them</h2>
+      <ul class="ld-facts" data-list>
+        <li><b>Ten people on one board</b><span>Everyone draws at once and sees who is where.</span></li>
+        <li><b>No account to look</b><span>Send a link; guests can view and comment.</span></li>
+        <li><b>Out as PDF or PNG</b><span>Export a board or one frame of it.</span></li>
+      </ul>
+      <p class="btn-row ld-more"><a class="btn btn--primary" href="#top">Start a board</a></p>
+    </div>
+  </section>
+</main>
+<footer class="footer" aria-label="Footer"><div class="wrap">
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-5">
+          <a class="nav__logo" href="#top">Linden</a>
+        </div>
+        <div class="span-3 start-7 footer__col"><h4>Product</h4><ul><li><a href="#team">Teams</a></li><li><a href="#team">Templates</a></li><li><a href="#team">Pricing</a></li></ul></div>
+        <div class="span-3 footer__col"><h4>Company</h4><ul><li><a href="#team">About</a></li><li><a href="#team">Privacy</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Linden</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<script type="module" src="../system.js"></script>
+<script type="module" src="layout.js"></script>
+<script src="heroes-d.js" defer></script>
+</body>
+</html>

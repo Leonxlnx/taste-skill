@@ -1,0 +1,101 @@
+<!doctype html>
+<!-- layout v4 demo: hero-news-front (heroes-d.json "news-front"). type: service (a craft school). fonts: zilla. palette: paper-grey-brass. -->
+<html lang="en" data-type="service" data-radius="sharp" data-buttons="solid">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="site-kind" content="other">
+<title>Lechtal Craft School: news, courses and open days</title>
+<meta name="description" content="Lechtal Craft School teaches wood, metal, leather, cloth and books in the Lech valley, Tyrol: year courses, weekend courses and open days.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;500;600&family=Rethink+Sans:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../ui/cards.css">
+<link rel="stylesheet" href="layout.css">
+<link rel="stylesheet" href="heroes-d.css">
+<style>
+:root {
+  --p-bg: #ffffff; --p-surface: #ebebeb; --p-ink: #181715; --p-muted: #4c4c4c;
+  --p-accent: #cfc00a; --p-accent-ink: #000000; --p-action: #181715; --p-action-ink: #ffffff;
+  --p-inv-bg: #181715; --p-inv-surface: #252422; --p-inv-ink: #ffffff; --p-inv-muted: #b9b9b9;
+  --p-inv-accent: #cfc00a; --p-inv-accent-ink: #000000; --p-inv-action: #cfc00a; --p-inv-action-ink: #000000;
+  --font-display: "Zilla Slab", Georgia, serif; --font-text: "Rethink Sans", system-ui, sans-serif;
+  --display-weight: 400; --display-tracking: -0.018em; --display-tracking-xl: -0.02em;
+}
+</style>
+</head>
+<body>
+<header class="nav nav--split">
+  <div class="wrap nav__bar">
+    <a class="nav__logo" href="#top">Lechtal Craft School</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#top" aria-current="page">News</a></div>
+      <div class="nav__item"><a class="nav__link" href="#news">Year courses</a></div>
+      <div class="nav__item"><a class="nav__link" href="#news">Short courses</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="#visit">Visit</a>
+      <a class="btn btn--primary btn--sm" href="#forge">Apply</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--news-front" data-enter="still" aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text nf">
+      <article class="nf-lead" id="forge">
+        <a class="nf-lead-pic" href="#forge" tabindex="-1" aria-hidden="true"><img src="../photos/img/m130857602-1200.webp" srcset="../photos/img/m130857602-1200.webp 1200w, ../photos/img/m130857602-1800.webp 1800w" sizes="(min-width: 1024px) 44vw, 100vw" alt="An anvil wrapped in a chain on an oak block in the school's forge, hammers and tongs on the wall behind" fetchpriority="high" loading="eager" data-source="library-m130857602" data-subject="the forge"></a>
+        <h1 id="hero-h">The forge reopens for a year course in August</h1>
+        <p class="hero__lead nf-dek">Twelve places. Applications close on 31 January.</p>
+        <div class="nf-go"><a class="btn btn--primary" href="#forge">Read the story</a><time datetime="2026-12-04">4 December</time></div>
+      </article>
+      <ul class="nf-more" data-list aria-label="More stories">
+        <li><a class="nf-story" href="#news"><span class="nf-pic"><img src="../photos/img/m162973523-1200.webp" alt="A bookbinder's hands setting gold leaf on the raised bands of a blue leather spine with a hot finishing tool" loading="eager" data-source="library-m162973523" data-subject="gilding a spine" style="object-position: 50% 62%"></span><span class="nf-st">Gold on leather: a finishing weekend with Jakob Moser</span><time datetime="2026-12-02">2 December</time></a></li>
+        <li><a class="nf-story" href="#news"><span class="nf-pic"><img src="../photos/img/m61684273-1200.webp" alt="The old sawmill's timber hall with band-saw blades hung from the beams over a long bench" loading="eager" data-source="library-m61684273" data-subject="the old sawmill"></span><span class="nf-st">This year's work goes on show in the old sawmill</span><time datetime="2026-11-25">25 November</time></a></li>
+      </ul>
+      <aside class="nf-latest" aria-label="Latest news">
+        <p class="nf-about">Wood, metal, leather, cloth and books, taught in the Lech valley.</p>
+        <ul class="nf-list" data-list>
+          <li><a href="#news"><span class="nf-t">Open day on 17 January, with every workshop at work</span><time datetime="2026-12-01">1 December</time></a></li>
+          <li><a href="#news"><span class="nf-t">Two bursaries for next year's course in wood</span><time datetime="2026-11-27">27 November</time></a></li>
+          <li><a href="#news"><span class="nf-t">Leather bags over four weekends: a new short course</span><time datetime="2026-11-20">20 November</time></a></li>
+          <li><a href="#news"><span class="nf-t">The school bus from Reutte runs again from 7 December</span><time datetime="2026-11-12">12 November</time></a></li>
+          <li><a href="#news"><span class="nf-t">Notes from a term of steam bending</span><time datetime="2026-11-05">5 November</time></a></li>
+        </ul>
+      </aside>
+    </div></div>
+  </section>
+
+  <section class="section" id="news" aria-labelledby="news-h">
+    <div class="wrap">
+      <h2 id="news-h">Earlier this autumn</h2>
+      <ul class="nf-row" data-list>
+        <li><a class="nf-story" href="#news"><span class="nf-pic"><img src="../photos/img/m61681452-1200.webp" alt="A hand plane resting on a board among curled shavings" loading="lazy" data-source="library-m61681452" data-subject="hand plane"></span><span class="nf-st">What a first week in the joinery looks like</span><time datetime="2026-10-29">29 October</time></a></li>
+        <li><a class="nf-story" href="#news"><span class="nf-pic"><img src="../photos/img/m58811588-1200.webp" alt="Leather, a pair of dividers and small tools on a worn bench" loading="lazy" data-source="library-m58811588" data-subject="leather bench"></span><span class="nf-st">The leather room moves into the old dairy</span><time datetime="2026-10-21">21 October</time></a></li>
+        <li><a class="nf-story" href="#news"><span class="nf-pic"><img src="../photos/img/m61846416-1200.webp" alt="An embroidery hoop on patterned cloth" loading="lazy" data-source="library-m61846416" data-subject="embroidery hoop"></span><span class="nf-st">Ten years of the summer school in cloth</span><time datetime="2026-10-14">14 October</time></a></li>
+      </ul>
+      <p class="btn-row nf-all"><a class="btn btn--secondary" href="#news">All news</a></p>
+    </div>
+  </section>
+</main>
+<footer class="footer" aria-label="Footer" id="visit"><div class="wrap">
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-5">
+          <a class="nav__logo" href="#top">Lechtal Craft School</a>
+        </div>
+        <div class="span-3 start-7 footer__col"><h4>Visit</h4><ul><li>Sägewerkweg, Elbigenalp, Tyrol</li><li>Office open on weekdays</li></ul></div>
+        <div class="span-3 footer__col"><h4>Courses</h4><ul><li><a href="#news">Year courses</a></li><li><a href="#news">Short courses</a></li><li><a href="#news">Open days</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Lechtal Craft School</span>
+        <details class="credits"><summary>Photographs: Kleseus, Cornettesax and others, via Wikimedia Commons</summary><p>Kleseus, Cornettesax, manu schwendener, fireskystudios.com, Jeff Sheldon and Annie Spratt (all CC0), via Wikimedia Commons.</p></details>
+      </div>
+    </div>
+  </div>
+</footer>
+<script type="module" src="../system.js"></script>
+<script type="module" src="layout.js"></script>
+</body>
+</html>

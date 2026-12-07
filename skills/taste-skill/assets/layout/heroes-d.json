@@ -80,7 +80,7 @@
    "name": "One question answered by three to six choices",
    "from": "Service, health and school sites that open on one question (what do you need, who are you) and answer it with equal buttons, each leading to its own path",
    "demo": "hero-chooser.html",
-   "job": "Put one question the visitor can answer at once, centred, and give three to six real paths through the business as equal choices (an icon in the accent and two or three words each): the choices are the action, no other button. A short trust line under them, then one photograph of the place or the work as a band to the foot of the screen.",
+   "job": "Put one question the visitor can answer at once, centred, and give three to six real paths through the business as equal choices (an icon in the accent and two or three words each), set as one radio group with one button under it that takes the choice on. A short trust line under them, then one photograph of the place or the work as a band to the foot of the screen.",
    "types": {
     "service": 3,
     "place": 2,
@@ -107,10 +107,10 @@
    },
    "grid": {
     "text": "centred on the page axis: the question (max 22ch), the lead on one line, 24px under the headline when there is one",
-    "choices": "a 3 x 2 grid 940px wide, 12px gaps, each choice 64px tall on the surface colour: a 20px line icon in the accent, the words, a chevron; hover and focus fill it with the action colour; 48px under the lead",
+    "choices": "a radio group (role radiogroup in a form) across the container: a 3 x 2 grid, 12px gaps, each choice 64px tall on the surface colour with a 20px line icon in the accent and the words; the chosen one filled with the action colour; 48px under the lead; one button under it (See free times), 24px down",
     "trust": "one line at 14px, 24px under the choices",
     "media": "a band of one photograph across the container (1280px at 1440) from 48px under the trust line to the foot of the hero, at least 160px",
-    "below": "a tablet takes two columns of choices and a taller band; a phone sets the words left and stacks the choices as full-width 52px rows, with a short band under them"
+    "below": "a tablet takes two columns of choices across the container and a taller band; a phone sets the words left and stacks the choices as full-width 52px rows, the button full width, with a short band under them"
    },
    "at1440": {
     "hero": "900px tall. Content edges at x 80 and 1360.",
@@ -124,7 +124,7 @@
     "lead": "18px. Box 342 wide, 2 lines.",
     "media": "342 × 120px at x 24, y 700."
    },
-   "moment": "none beyond hover: the choice under the pointer fills with the action colour and its chevron moves 4px",
+   "moment": "none beyond the choice: a tile fills with the action colour when chosen, tints on hover",
    "moments": [],
    "grounds": [
     {
@@ -137,8 +137,8 @@
     "choices that all lead to the same contact form",
     "seven or more choices, or choices of unequal size",
     "a question the visitor cannot answer yet",
-    "a second button beside the choices",
-    "icons in several colours or filled tiles: one line set in the accent"
+    "the choices as six buttons or links: the gate holds a hero to two actions, so they are one radio group with one button",
+    "icons in several colours or filled tiles at rest: one line set in the accent"
    ],
    "scales": [
     "quiet"
@@ -681,6 +681,271 @@
     "h1": "quiet",
     "height": "screen"
    }
+  },
+  {
+   "id": "news-front",
+   "name": "Front page: the newest story leads",
+   "from": "Game studios, schools, magazines, festivals and developer blogs whose first screen is their newest news set like a front page: one lead story with a large picture and a two-line headline, a column of the latest titles as text, and two or three smaller stories with pictures",
+   "demo": "hero-news-front.html",
+   "job": "Show that the business is alive and what it is doing now: the newest story leads with its picture and headline, the latest titles and two smaller stories stand beside it, and one line says what the business is. For a client that publishes something new every few weeks.",
+   "types": {
+    "gaming": 3,
+    "service": 2,
+    "software": 2,
+    "place": 1
+   },
+   "needs": [
+    "photo"
+   ],
+   "carry": [
+    "list",
+    "photos",
+    "words"
+   ],
+   "h1": {
+    "token": "--hd-h1-news",
+    "size": [
+     40,
+     24
+    ],
+    "leading": 1.1,
+    "lines": [
+     2,
+     2
+    ],
+    "maxChars": 48
+   },
+   "grid": {
+    "lead": "columns 1-6: the lead picture (4:3, held so the story ends above the fold: 628 x 471 at 1440), the h1 24px under it on the container's left line (40px, two lines, weight 500), one line at the lead size, one button and the date",
+    "more": "columns 7-9: two stories, each a 3:2 picture (302 x 201) over its title (20px, the display face) and date",
+    "latest": "columns 10-12: one line in the display face on what the business is (22px), then four or five titles as text links (18px) with their dates (14px, muted); the three columns are one row of equal height",
+    "below": "1024-1279: the lead on columns 1-7, the line, three titles and the two stories as rows (picture left) on columns 8-12. A tablet sets the lead across the container (16:9) and the titles and the stories as rows in two columns under it. A phone keeps the lead (3:2, full width), the line and two titles; the stories open the next section, which is more stories"
+   },
+   "at1440": {
+    "hero": "900px tall. Content edges at x 80 and 1360.",
+    "h1": "40px on 2 lines. Box 628 × 88px at x 80, y 599.",
+    "lead": "20px. Box 504 wide, 1 line.",
+    "picture": "628 × 471px at x 80, y 104; the stories column from x 732, the titles column from x 1058."
+   },
+   "at390": {
+    "hero": "844px tall. Content edges at x 24 and 366.",
+    "h1": "24px on 2 lines. Box 342 × 53px at x 24, y 332.",
+    "lead": "18px. Box 342 wide, 2 lines.",
+    "picture": "342 × 228px at x 24, y 80; the line and two titles from y 567."
+   },
+   "moment": "none: titles underline in the accent on hover and focus",
+   "moments": [],
+   "grounds": [],
+   "effects": [],
+   "mistakes": [
+    "a front page whose newest story is months old: use it only for a client who publishes every few weeks",
+    "no lead: five equal cards in a row",
+    "a business with nothing to report",
+    "more than one line about the business, or a headline over the front: the lead story is the headline",
+    "rules and boxes round every story: space and type set the columns"
+   ],
+   "scales": [
+    "quiet"
+   ],
+   "aligns": [
+    "left"
+   ]
+  },
+  {
+   "id": "live-demo",
+   "name": "The product itself, working, as the first screen",
+   "from": "Whiteboards, editors, design and AI tools, games and interactive studios whose first screen is the working product: a canvas or an app that can be used at once, with one small note in a corner saying what it is and one link",
+   "demo": "hero-live-demo.html",
+   "job": "Let the visitor use the product before reading about it: the real thing fills the screen in a good starting state (never an empty canvas), with its own toolbar, and one corner note says what it is, with one button. For a product that runs in the browser without an account.",
+   "types": {
+    "software": 3,
+    "gaming": 2,
+    "service": 1
+   },
+   "needs": [
+    "ui"
+   ],
+   "carry": [
+    "words"
+   ],
+   "h1": {
+    "token": "--hd-h1-demo",
+    "size": [
+     26,
+     22
+    ],
+    "leading": 1.2,
+    "lines": [
+     2,
+     2
+    ],
+    "maxChars": 44
+   },
+   "grid": {
+    "product": "the working product edge to edge from under the header to the foot of the screen: an SVG layer of the section (a dot grid, a board already drawn on), its viewBox following its pixel size; the drawing is fitted right of the note on a desktop, under it on a tablet, at 0.66 from the left line on a phone (it runs off the right edge, as a canvas does)",
+    "note": "top-left on the container's line, 340px wide: the h1 (26px, two lines), one line at 16px, one button, on a patch of the page ground that clears the dots (no card, no shadow)",
+    "tools": "the product's own toolbar centred at the foot: 44px tools (select, pen, rectangle, ellipse, arrow, eraser), two colours, undo; the chosen tool filled with the accent; four tools on a phone",
+    "below": "the next section says what it costs and what a team gets, in three short facts and one button"
+   },
+   "at1440": {
+    "hero": "900px tall. Content edges at x 80 and 1360.",
+    "h1": "26px on 2 lines. Box 340 × 62px at x 80, y 104.",
+    "lead": "16px. Box 340 wide, 1 line.",
+    "product": "The board 1440 × 828px from y 72 (edge to edge); the plan 829 × 596px at x 512, y 146; the toolbar 442 × 52px centred at y 816."
+   },
+   "at390": {
+    "hero": "844px tall. Content edges at x 24 and 366.",
+    "h1": "22px on 2 lines. Box 342 × 53px at x 24, y 80.",
+    "lead": "16px. Box 342 wide, 1 line.",
+    "product": "The board 390 × 788px from y 56; the plan at 0.66 from x 24, y 331 (it runs off the right edge); the toolbar 330 × 52px centred at y 768, four tools."
+   },
+   "moment": "the product itself: whatever the visitor does (draw, drag, erase, undo; keys V P R O A E and Ctrl+Z). Nothing moves by itself; without scripts the drawn board and the note",
+   "moments": [],
+   "grounds": [],
+   "effects": [],
+   "mistakes": [
+    "an empty canvas with no hint what to do: open on a real board, half drawn",
+    "a demo that asks for an account before it works",
+    "a heavy load before anything shows: the first state is markup, the script only adds the tools",
+    "a pointer trap on a phone: the default tool must let a finger scroll past the hero",
+    "a card, a glow or a frame round the product: it is the screen, edge to edge"
+   ],
+   "scales": [
+    "quiet"
+   ],
+   "aligns": [
+    "left"
+   ]
+  },
+  {
+   "id": "index-first",
+   "name": "The work first, under one line",
+   "from": "Design, architecture and furniture studios, and shops of made things, whose first screen is the grid of work itself under a small header: one line says what they make, then three pictures in one shared ratio with small two-line captions, and the grid simply continues",
+   "demo": "hero-index-first.html",
+   "job": "Let the work introduce the studio: no headline beyond one line that says what it makes, then the newest three pieces at a size worth looking at, each a link with its name, kind and year. For a studio whose pictures are its best argument.",
+   "types": {
+    "service": 3,
+    "product": 2,
+    "place": 1
+   },
+   "needs": [
+    "photo"
+   ],
+   "carry": [
+    "photos",
+    "list"
+   ],
+   "h1": {
+    "token": "--hd-h1-index",
+    "size": [
+     26,
+     22
+    ],
+    "leading": 1.25,
+    "lines": [
+     1,
+     2
+    ],
+    "maxChars": 60
+   },
+   "grid": {
+    "head": "a 12-column row 32px under the header: the h1 on columns 1-9 (one line at 1440), one button flush right on columns 10-12",
+    "work": "three pictures across the container (columns 1-4, 5-8, 9-12) in one shared ratio set by the screen: the row stretches to the fold (never taller than 1:1.8, never under 240px; 411 x 643 at 1440), each a link with a two-line caption at 14px under it (the name in 500, the kind and year muted)",
+    "below": "a tall tablet shows two rows of three in the hero; a phone shows the first piece at full width down to the fold, the rest continue in the next section's single column. The next section is the grid continuing, then one button"
+   },
+   "at1440": {
+    "hero": "900px tall. Content edges at x 80 and 1360.",
+    "h1": "26px on 1 line. Box 780 × 33px at x 80, y 110.",
+    "work": "Three pictures 411 × 643px from x 80, y 180, 24px apart; captions 14px on two lines under them; the row ends 24px above the fold."
+   },
+   "at390": {
+    "hero": "844px tall. Content edges at x 24 and 366.",
+    "h1": "22px on 2 lines. Box 342 × 55px at x 24, y 80.",
+    "work": "One picture 342 × 547px at x 24, y 219; its caption under it, 24px above the fold."
+   },
+   "moment": "none: the captions underline on hover and focus",
+   "moments": [],
+   "grounds": [],
+   "effects": [],
+   "mistakes": [
+    "for a business nobody knows yet without the one line saying what it makes",
+    "pictures in different ratios, or crops that cut the piece",
+    "captions over 14px, a paragraph per piece, or a card around each: then it is a card grid, not an index",
+    "a second headline over the grid"
+   ],
+   "scales": [
+    "quiet"
+   ],
+   "aligns": [
+    "left"
+   ]
+  },
+  {
+   "id": "horizontal-reel",
+   "name": "First card of a sideways reel",
+   "from": "Design and architecture studios, photographers and festivals whose site moves sideways: the first screen is a sentence and the first card of a reel of projects in one shared shape, the next card already showing at the right edge, a counter and a thin progress line at the foot",
+   "demo": "hero-horizontal-reel.html",
+   "job": "Show a studio's few best projects one at a time, as a sequence the visitor moves through sideways: the first card says who the studio is, every later card is one project with one strong picture in a shared shape.",
+   "types": {
+    "service": 3,
+    "place": 1,
+    "product": 1
+   },
+   "needs": [
+    "photo"
+   ],
+   "carry": [
+    "photos",
+    "list"
+   ],
+   "h1": {
+    "token": "--hd-h1-reel",
+    "size": [
+     72,
+     34
+    ],
+    "leading": 1.04,
+    "lines": [
+     2,
+     2
+    ],
+    "maxChars": 34
+   },
+   "grid": {
+    "words": "columns 1-6, centred in the height: the h1 (72px, two lines), one line, one button; they stay while the reel moves",
+    "reel": "from the split line (column 7) to the screen's right edge, a scroll-snapped row of five cards, each one round picture (572px at 1440, at most the reel's height); the next card's picture shows 112px at the right edge, never a cut name. The row is a direct child of the section with data-scroll=\"pan\" (the kit's sideways row, so the gate reads it as one) and data-edge-free",
+    "bar": "under both, on the container: the counter (1 / 5, 14px, tabular) on column 1, a 2px progress line on columns 2-3, the card in view's name (24px, the display face) and one line from column 7 under its picture, and two 44px round arrows on columns 11-12 (shown once the script runs)",
+    "below": "1024-1279: an 80px peek and a 4.4vw sentence. A tablet and a phone set the words on top and the reel under them from the container's left line to the right edge, the caption over the controls; a phone shows 40px of the next card"
+   },
+   "at1440": {
+    "hero": "900px tall. Content edges at x 80 and 1360.",
+    "h1": "72px on 2 lines. Box 628 × 150px at x 80, y 292.",
+    "lead": "20px. Box 385 wide, 2 lines.",
+    "reel": "From x 732 to the right edge; the first circle 572px at x 732, y 128; the next card from x 1328 (112px in view); the bar at y 820."
+   },
+   "at390": {
+    "hero": "844px tall. Content edges at x 24 and 366.",
+    "h1": "34px on 2 lines. Box 342 × 71px at x 24, y 72.",
+    "lead": "18px. Box 342 wide, 2 lines.",
+    "reel": "From x 24 to the right edge under the words; the first circle 314px at y 349; the next card from x 350 (40px in view); the caption and the controls at the foot."
+   },
+   "moment": "sideways: touch and the trackpad scroll the reel with snap; the arrows, the arrow keys on the focused reel and, while the page sits at its top, a vertical wheel step it one card (smooth; at once under reduced motion); at either end the page scrolls on. The counter, the line and the caption follow. The pictures slide in 32px from the right once (1s, ease-out; none under reduced motion)",
+   "moments": [],
+   "grounds": [],
+   "effects": [],
+   "mistakes": [
+    "more than eight cards, or a wheel that holds the page anywhere but at its top",
+    "cards of different shapes: one picture per card, one shared shape",
+    "a name cut by the screen's edge in the peek: names go in the caption under the reel",
+    "a reel with nothing but pictures: the words say what the studio does",
+    "an auto-advancing reel"
+   ],
+   "scales": [
+    "display"
+   ],
+   "aligns": [
+    "left"
+   ]
   }
  ]
 }
