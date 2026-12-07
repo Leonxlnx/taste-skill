@@ -194,5 +194,28 @@
       "hover:press"
     ],
     "summary": "The search and its answer in one section, made to stand right under a hero: a short dark band with a one-line heading, the terms beside it and one joined light bar across the 12 columns (arrival, nights, guests, the button as its last cell), and directly under the band the first free rooms as rows on a quiet fill, each with a small photograph, its name, one line, the price a night and a small button."
+  },
+  {
+    "id": "sec-booking-pass-radio-lists",
+    "file": "assets/sections/sec-booking-pass-radio-lists.html",
+    "kinds": [
+      "place",
+      "service",
+      "product"
+    ],
+    "form": "booking",
+    "needs": {
+      "form": "pass (radio), email; two forms",
+      "list": "two groups of 3 passes, each a name, one small line and a price",
+      "headline": true
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:up",
+      "reveal:stagger",
+      "state:choose",
+      "hover:press"
+    ],
+    "summary": "Tickets bought from two lists: the heading with a link at its right, then two panels on a quiet fill side by side, each its own form with a title, three passes as radio rows (name and one small line left, price right in tabular figures, the chosen row on the page's ground with a strong edge), the email the ticket goes to, one full-width button and the tax note."
   }
 ]
