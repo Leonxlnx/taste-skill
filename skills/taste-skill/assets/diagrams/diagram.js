@@ -189,9 +189,60 @@ function monoMark(body) {
   return body.replace(COLOUR_RE, (all, prop, eq, hex) => {
     const c = rgbOf(hex);
     const paper = c && Math.min(...c) >= 235;
-    if (paper && prop.toLowerCase() === 'fill' && eq.includes('=')) return `style="fill:var(--dg-node)" data-p${eq}${hex}`;
+    if (paper && prop.toLowerCase() === 'fill' && eq.includes('=')) return `data-dg-cutout="true" fill${eq}${hex}`;
     return `${prop}${eq}${paper ? hex : 'currentColor'}`;
   });
+}
+const iconElements = new Set((
+  'svg g defs path rect circle ellipse line polyline polygon title desc text tspan ' +
+  'clipPath mask linearGradient radialGradient stop use pattern symbol filter feGaussianBlur ' +
+  'feFlood feBlend feMerge feMergeNode feOffset feColorMatrix'
+).split(' '));
+const iconAttrs = new Set((
+  'viewBox preserveAspectRatio width height x y x1 y1 x2 y2 cx cy r rx ry fx fy fr dx dy points d ' +
+  'id fill fill-rule fill-opacity stroke stroke-width stroke-linecap stroke-linejoin stroke-dasharray ' +
+  'stroke-dashoffset stroke-miterlimit stroke-opacity opacity transform vector-effect clip-rule clip-path ' +
+  'clipPathUnits mask mask-type maskUnits maskContentUnits filter filterUnits primitiveUnits ' +
+  'gradientTransform gradientUnits spreadMethod patternUnits patternContentUnits patternTransform ' +
+  'stop-color stop-opacity offset result in in2 stdDeviation mode values type flood-color flood-opacity ' +
+  'color-interpolation-filters font-size font-weight text-anchor dominant-baseline'
+).split(' '));
+const iconStyles = ['fill', 'stroke', 'stroke-width', 'stop-color', 'stop-opacity', 'mask-type', 'mix-blend-mode'];
+const paintAttrs = new Set(['fill', 'stroke', 'clip-path', 'mask', 'filter']);
+const linkElements = new Set(['use', 'linearGradient', 'radialGradient', 'pattern']);
+const localRef = /^#[-\w:.]+$/;
+const localPaint = /^url\(\s*(['"]?)#[-\w:.]+\1\s*\)$/i;
+const simplePaint = /^(?:[-\w.%#,+ ]+|(?:rgba?|hsla?)\([-\d.% ,]+\))$/i;
+const safePaint = value => localPaint.test(value) || simplePaint.test(value);
+
+function iconSvg(text) {
+  const root = new DOMParser().parseFromString(text, 'image/svg+xml').documentElement;
+  if (root.localName !== 'svg' || root.namespaceURI !== NS) return null;
+  function copy(node) {
+    if (node.namespaceURI !== NS || !iconElements.has(node.localName)) return null;
+    const out = document.createElementNS(NS, node.localName);
+    for (const { name, value } of node.attributes) {
+      if (linkElements.has(node.localName) && (name === 'href' || name === 'xlink:href') && localRef.test(value)) {
+        out.setAttribute('href', value);
+      } else if (iconAttrs.has(name) && (!paintAttrs.has(name) || safePaint(value))) {
+        out.setAttribute(name, value);
+      }
+    }
+    for (const name of iconStyles) {
+      const value = node.style.getPropertyValue(name);
+      if (safePaint(value)) out.style.setProperty(name, value);
+    }
+    if (node.hasAttribute('data-dg-cutout')) out.style.fill = 'var(--dg-node)';
+    for (const child of node.childNodes) {
+      if (child.nodeType === 3) out.append(child.textContent);
+      else if (child.nodeType === 1) {
+        const safe = copy(child);
+        if (safe) out.append(safe);
+      }
+    }
+    return out;
+  }
+  return copy(root);
 }
 // what is known of an icon before it is drawn (a wordmark needs a wide slot): base|spec -> { wide }
 const iconMeta = new Map();
@@ -212,8 +263,7 @@ function putIcon(span, spec, color, fallbackText, base, onWide) {
     }
     // the file's own <svg>, cleaned, its ids made unique on the page
     const id = 'dgi' + (++uid);
-    let t = d.svg.replace(/<\?xml[\s\S]*?\?>|<!--[\s\S]*?-->|<title>[\s\S]*?<\/title>|<script[\s\S]*?<\/script>/gi, '')
-      .replace(/\son[a-z]+="[^"]*"/gi, '')
+    let t = d.svg
       .replace(/\sid="([^"]+)"/g, ` id="$1-${id}"`)
       .replace(/url\(#([^)]+)\)/g, `url(#$1-${id})`)
       .replace(/href="#([^"]+)"/g, `href="#$1-${id}"`);
@@ -226,9 +276,9 @@ function putIcon(span, spec, color, fallbackText, base, onWide) {
     } else if (tag === 'ink' || !tag) t = inkify(t);
     // an explicit color on the node tints a one-colour mark (the root's fill), never a full-colour one
     if (color && /<svg\b[^>]*\sfill="#/i.test(t) && /^#[0-9a-f]{3,6}$/i.test(color.trim())) t = t.replace(/(<svg\b[^>]*\sfill=")#[0-9a-f]{3,8}"/i, `$1${color.trim()}"`);
-    span.innerHTML = t;
-    const svg = span.querySelector('svg');
+    const svg = iconSvg(t);
     if (!svg) return letter(span, fallbackText);
+    span.replaceChildren(svg);
     const w = svg.getAttribute('width'), hh = svg.getAttribute('height');
     if (!svg.hasAttribute('viewBox') && w && hh) svg.setAttribute('viewBox', `0 0 ${parseFloat(w)} ${parseFloat(hh)}`);
     svg.removeAttribute('width'); svg.removeAttribute('height'); svg.removeAttribute('class');

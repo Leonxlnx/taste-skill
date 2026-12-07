@@ -106,7 +106,8 @@ const logoIndex = async () => (memo.logos ||= JSON.parse(await fetchCached(logoL
 const logoNames = async () => (memo.logoNames ||= (await logoIndex()).flatMap(b => b.files.map(f => ({ key: f.replace(/\.svg$/, ''), brand: b }))));
 /* a raw logo SVG reduced to what the pipeline works with: its inner markup and its drawing box */
 function rawLogo(text) {
-  const t = text.replace(/<\?xml[\s\S]*?\?>|<!DOCTYPE[^>]*>|<!--[\s\S]*?-->|<metadata[\s\S]*?<\/metadata>|<title>[\s\S]*?<\/title>|<desc>[\s\S]*?<\/desc>/gi, '').trim();
+  // Keep the remaining XML tokens separated when skipping descriptive nodes.
+  const t = text.replace(/<\?xml[\s\S]*?\?>|<!DOCTYPE[^>]*>|<!--[\s\S]*?-->|<(metadata|title|desc)(?=[\t\n\r />])[^>]*>[\s\S]*?<\/\1[\t\n\r ]*>/gi, ' ').trim();
   const root = t.match(/<svg\b([^>]*)>/i);
   if (!root) throw new Error('not an svg');
   const num = k => { const m = root[1].match(new RegExp('\\s' + k + '="\\s*([-\\d.]+)')); return m ? +m[1] : null; };

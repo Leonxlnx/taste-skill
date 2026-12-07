@@ -652,7 +652,16 @@
     $('#dock-meta').textContent = `${famName(m.family)} · seed ${hero.seed}`;
     $('#dock-code').textContent = `<div data-fx="${m.id}" data-fx-seed="${hero.seed}"></div>`;
     const P = FXP[kind];
-    $('#dock-pal').innerHTML = ['bg', 'surface', 'ink', 'accent'].map(k => `<i style="background:${P[k]}" title="${k}"></i>`).join('') + `<span style="margin-left:4px">${upper(kind)}</span>`;
+    const swatches = ['bg', 'surface', 'ink', 'accent'].map(k => {
+      const swatch = document.createElement('i');
+      swatch.style.background = P[k];
+      swatch.title = k;
+      return swatch;
+    });
+    const label = document.createElement('span');
+    label.style.marginLeft = '4px';
+    label.textContent = upper(kind);
+    $('#dock-pal').replaceChildren(...swatches, label);
     const api = hero.api && !hero.api.baked ? hero.api : null;
     const schema = api?.effect?.params || {};
     const keys = Object.keys(schema).filter(k => !/^(calm|seed)/i.test(k) && isRange(schema[k])).slice(0, 4);
