@@ -19,6 +19,26 @@
     "hover:arrow"
    ],
    "summary": "For a name that needs no pitch (a restaurant, a club, a house with a waiting list): one button and nothing else, six columns wide and 96px tall with its words in the display face and the drawn arrow, centred on the page's own ground, and one line of terms under it. The heading is there for screen readers and the outline only. On a phone the button takes the full width at 72px."
+  },
+  {
+   "id": "close-two-links-joined-by-or",
+   "part": "close",
+   "file": "assets/parts/close-two-links-joined-by-or.html",
+   "kinds": [
+    "place",
+    "product"
+   ],
+   "needs": {
+    "actions": "2 equal ways in, the main one first",
+    "mark": "the brand's mark",
+    "terms": "one line"
+   },
+   "motion": [
+    "reveal:lines",
+    "reveal:up",
+    "hover:line"
+   ],
+   "summary": "The quietest close: the brand's mark, small, then one centred line at the heading's size made of two underlined links joined by the word or (one line at 1440), and one line of terms, all in one reading column. No button, no picture."
   }
  ]
 }
