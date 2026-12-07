@@ -192,6 +192,13 @@ export function auditSection(id, html) {
   assert.match(css, /html\[data-sc-held\] main > \.book-ride \{ opacity: 0;[^}]*pointer-events: none;/, 'scenes.css does not move the riding bar aside');
   ok('a held scene marks <html data-sc-held> and the riding booking bar steps aside (no bar over the scene\'s words)');
 }
+// r13 Kessler (note 26): the type-flip scene set capitals on a quiet page. scenes.css keeps every scene's words in the
+// page's own case unless the page is lively or loud; seven scenes still write capitals for those pages
+{
+  const css = fs.readFileSync(path.join(SKILL, 'assets/scenes/scenes.css'), 'utf8');
+  assert.match(css, /html:not\(\[data-temper="lively"\], \[data-temper="loud"\]\) \[data-big-scene\] \* \{ text-transform: none !important; \}/, 'scenes.css lets a scene set capitals on a quiet page');
+  ok('a scene sets no capitals on a quiet page (scenes.css): its words keep the page\'s case');
+}
 // r13 Osteria Lume (note 18): the visit sign-off's giant h2 (up to 240px) FAILed heading-scale against the h1. A kit
 // section whose h2 is its giant display line (a size that can pass 160px) says so, data-heading="giant" on its section,
 // and the gate sets that line at its own size
