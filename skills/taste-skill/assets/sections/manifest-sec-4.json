@@ -407,5 +407,27 @@
       "hover:dim"
     ],
     "summary": "The studio's awards as four lines of display type, one award a line: the count in the first two columns, the award's name beside it at the same size, the years at the right edge in small text on the baseline. No logos, laurels or rules: the counts are the proof and the type is the picture; a line stays in full ink under the pointer while the others step back."
+  },
+  {
+    "id": "sec-logos-award-seals-two-line-labels",
+    "file": "assets/sections/sec-logos-award-seals-two-line-labels.html",
+    "kinds": [
+      "gaming",
+      "product",
+      "studio"
+    ],
+    "form": "logos",
+    "needs": {
+      "awards": "3-4, each the award's name as the jury named it (at most four words), who gave it and the year",
+      "heading": "up to 5 words",
+      "line": "one line"
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:stagger",
+      "reveal:up",
+      "hover:line"
+    ],
+    "summary": "The heading and one line, then four awards as four seals across the twelve columns: each a full ring in a thin ink line holding the kit's award glyph, the award's name in the display face and who gave it and when. No laurels, medal pictures or logo boxes: one ring repeated so the eye counts four; two by two on a phone."
   }
 ]
