@@ -85,6 +85,26 @@
    "summary": "On the dark ground a row of links, then the name drawn across the whole content width as outlines in the accent, one hairline thick, with the ground inside the letters. A small filled plaque hangs under the middle of the word and says what the house is. Hovering the name fills the letters. The hours and the legal line sit at the two ends of the last row."
   },
   {
+   "id": "footer-photo-ground",
+   "part": "footer",
+   "file": "assets/parts/footer-photo-ground.html",
+   "kinds": [
+    "place"
+   ],
+   "needs": {
+    "photo": "one calm landscape photograph of the place, sky or water in the upper half",
+    "contact": "where it is in one line and one email address",
+    "season": "two short lines on when it is open or how to get there",
+    "links": "4 to 6",
+    "legal": "the legal line"
+   },
+   "motion": [
+    "reveal:up",
+    "hover:underline"
+   ],
+   "summary": "The place itself is the footer's ground: one landscape photograph, full width and about 600px tall, darkened from the foot upward. The name stands large at the lower left with where it is and its email under it in text size; two lines on the season and one link sit at the lower right on the same fade; the links and the legal line run along the very foot. On a phone the photograph is a 4:5 portrait and everything stacks on the fade."
+  },
+  {
    "id": "footer-place-run",
    "part": "footer",
    "file": "assets/parts/footer-place-run.html",
