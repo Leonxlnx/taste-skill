@@ -107,5 +107,31 @@
    "reveal:up"
   ],
   "summary": "One readable flow across the page: four partners the product reads from at the left, their thin lines meeting in the product's name on an ink tile, one line fanning out to the four it writes to at the right. On a phone: in, the tile as a bar, out."
+ },
+ {
+  "id": "sec-security-spec-card-beside-sticky-photo",
+  "file": "assets/sections/sec-security-spec-card-beside-sticky-photo.html",
+  "kinds": [
+   "shop",
+   "product",
+   "food"
+  ],
+  "form": "security",
+  "needs": {
+   "photos": 1,
+   "facts": "5 facts about the product, label and value",
+   "questions": "3 short questions with a two-line answer",
+   "demoPhotos": [
+    "assets/photos/img/m61713130-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:clip",
+   "scroll:sticky photograph",
+   "click:details (one open at a time)"
+  ],
+  "summary": "On six columns the heading, a surface card with the product's five facts and three short questions that open in place; from column eight one upright photograph of the product that stays in view while the left column passes."
  }
 ]
