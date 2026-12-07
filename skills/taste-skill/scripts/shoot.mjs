@@ -55,7 +55,7 @@ import os from 'node:os';
 import zlib from 'node:zlib';
 import { spawn, execFileSync } from 'node:child_process';
 import http from 'node:http';
-import { fileURLToPath } from 'node:url';
+import { resolveLocalTarget, localTargetUrl } from './lib/local-target.mjs';
 
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf('--' + k); return i < 0 ? d : (args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : true); };
@@ -86,8 +86,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const MIME = { '.html': 'text/html; charset=utf-8', '.htm': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.avif': 'image/avif', '.gif': 'image/gif', '.ico': 'image/x-icon', '.woff': 'font/woff', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.otf': 'font/otf', '.mp4': 'video/mp4', '.webm': 'video/webm', '.txt': 'text/plain; charset=utf-8', '.glsl': 'text/plain; charset=utf-8', '.frag': 'text/plain; charset=utf-8', '.vert': 'text/plain; charset=utf-8' };
 let url = String(target), server = null;
 if (!/^https?:\/\//i.test(url)) {
-  // a file: URL keeps its leading slash on Linux and macOS (file:///home/x is /home/x)
-  let file = path.resolve(/^file:/i.test(url) ? fileURLToPath(url) : url);
+  let file, suffix;
+  try { ({ file, suffix } = resolveLocalTarget(url)); } catch (e) { console.error('shoot: ' + e.message); process.exit(1); }
   if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
   if (!fs.existsSync(file)) { console.error('shoot: no such file: ' + file); process.exit(1); }
   // served from high enough that the page's ../ references resolve
@@ -109,7 +109,7 @@ if (!/^https?:\/\//i.test(url)) {
     const next = () => { if (p > to) return rej(new Error(`no free port in ${from}-${to}`)); server.once('error', () => { p++; next(); }); server.listen(p, '127.0.0.1', () => { server.removeAllListeners('error'); res(p); }); };
     next();
   }).catch((e) => { console.error('shoot: ' + e.message); process.exit(1); });
-  url = `http://127.0.0.1:${port}/${path.relative(root, file).split(path.sep).map(encodeURIComponent).join('/')}`;
+  url = localTargetUrl(port, root, file, suffix);
 }
 
 function findChrome() {

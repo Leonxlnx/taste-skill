@@ -32,6 +32,7 @@ import http from 'node:http';
 import zlib from 'node:zlib';
 import os from 'node:os';
 import { spawn, execFileSync } from 'node:child_process';
+import { resolveLocalTarget, localTargetUrl } from './lib/local-target.mjs';
 
 const args = process.argv.slice(2);
 const pos = [], widths = [];
@@ -359,13 +360,14 @@ function report(partial) {
 
 /* ---------------------------------------------------------------- run */
 let url = target, srvObj = null;
-if (!/^https?:/.test(target)) {
-  const abs = path.resolve(target);
+if (!/^https?:\/\//i.test(target)) {
+  let abs, suffix;
+  try { ({ file: abs, suffix } = resolveLocalTarget(target)); } catch (e) { die(e.message); }
   if (!fs.existsSync(abs)) die('not found: ' + abs);
   const isDir = fs.statSync(abs).isDirectory(), dir = rootArg || (isDir ? abs : path.dirname(abs)), rel = path.relative(dir, abs);
   if (rel.split(path.sep)[0] === '..' || path.isAbsolute(rel)) { console.error(`perf: the page is not inside --root ${dir}: ${abs}`); process.exit(2); }
   srvObj = await serve(dir);
-  url = `http://127.0.0.1:${srvObj.port}/` + rel.split(path.sep).map(encodeURIComponent).join('/') + (isDir && rel ? '/' : '');
+  url = localTargetUrl(srvObj.port, dir, abs, suffix, { dirSlash: isDir && !!rel });
 }
 // a profile stays in the OS temp folder or the project: a relative --profile that leads out of this folder (or the folder
 // itself) goes to .taste-skill/chrome-<name>

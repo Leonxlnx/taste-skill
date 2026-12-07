@@ -52,6 +52,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { color } from '../assets/effects/fx.js';
+import { resolveLocalTarget } from './lib/local-target.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const lib = f => JSON.parse(fs.readFileSync(path.join(here, '..', 'library', f), 'utf8'));
@@ -224,9 +225,13 @@ if (cmd === 'deal') {
     if (m && typeof m === 'object' && typeof m.start === 'string') {
       let changed = false;
       if (!m.kind && page) { m.kind = page; changed = true; }
+      const pageExists = p => {
+        if (typeof p !== 'string' || !p) return false;
+        try { return fs.existsSync(resolveLocalTarget(p, home).file); } catch { return fs.existsSync(path.resolve(home, p)); }
+      };
       // a build joined from below whose page is not there yet names this folder as its page (gate.mjs reads a folder as
       // its index.html), so the gate finds a page two folders down too
-      if (home !== here && !m.url && !(typeof m.page === 'string' && m.page && fs.existsSync(path.resolve(home, m.page)))) { m.page = path.relative(home, here).split(path.sep).join('/'); changed = true; }
+      if (home !== here && !m.url && !pageExists(m.page)) { m.page = path.relative(home, here).split(path.sep).join('/'); changed = true; }
       if (changed) fs.writeFileSync(marker, JSON.stringify(m, null, 1) + '\n');
     } else if (home === here) {
       fs.mkdirSync(dot, { recursive: true });
