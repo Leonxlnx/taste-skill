@@ -941,7 +941,7 @@
     "an auto-advancing reel"
    ],
    "scales": [
-    "display"
+    "quiet"
    ],
    "aligns": [
     "left"

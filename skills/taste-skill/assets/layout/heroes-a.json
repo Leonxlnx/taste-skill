@@ -426,8 +426,10 @@
     "place": 1
    },
    "needs": [
-    "photo",
-    "offers"
+    "photo"
+   ],
+   "carry": [
+    "list"
    ],
    "avoid": [],
    "h1": {
@@ -708,8 +710,10 @@
     "product": 1
    },
    "needs": [
-    "photo|art",
-    "two to four clear parts of the business"
+    "photo|art"
+   ],
+   "carry": [
+    "list"
    ],
    "avoid": [],
    "h1": {
