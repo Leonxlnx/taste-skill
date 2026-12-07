@@ -325,6 +325,7 @@ import { areaInSource, suppliedStreet } from './place-address.mjs';
 import { storyProbe, storyFindings, findBeside } from './story-check.mjs';
 import { rulesMod, motionRuleMod } from './rule-checks.mjs';
 import { finishMod } from './finish-checks.mjs';
+import { frameMatches } from './lib/parts.mjs';
 
 const motionAudit = readFileSync(new URL('../assets/layout/motion-audit.js', import.meta.url), 'utf8');
 const layoutRules = readFileSync(new URL('../assets/layout/layout-check.js', import.meta.url), 'utf8');
@@ -10621,15 +10622,20 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
       const close = closing?.matches('[class*="close--"]') ? closing : closing?.querySelector('[class*="close--"],.close__form');
       const mark = nav?.querySelector('.nav__logo');
       const variant = (el,prefix) => [...(el?.classList || [])].find(c => c.startsWith(prefix))?.slice(prefix.length);
+      // a part of the deck that is no class of the kit's first forms (assets/parts, a kit close-cta section): its own mark
+      // (data-part="<id>", a kit section's data-pattern) on the nav or footer anywhere, on the last section of main for a close
+      const DECK = ${JSON.stringify(frameMatches())};
+      const deckPart = (part, scope) => { for (const e of DECK.filter(x => x.part === part)) { try { const hit = scope ? (scope.matches(e.match) || scope.querySelector(e.match)) : document.querySelector(e.match); if (hit) return e.id; } catch (err) {} } return null; };
+      const partNav = deckPart('nav'), partFooter = deckPart('footer'), partClose = closing ? deckPart('close', closing) : null;
       return {
         bg:style.getPropertyValue('--p-bg').trim(), ink:style.getPropertyValue('--p-ink').trim(), accent:style.getPropertyValue('--p-accent').trim(),
         display:style.getPropertyValue('--font-display').trim().split(',')[0].replace(/["']/g,''),
         text:style.getPropertyValue('--font-text').trim().split(',')[0].replace(/["']/g,''),
         heroPeek:hero?.classList.contains('hero--peek') || false, heroBook:!!window.lyRules.booking(hero) || window.lyRules.bookPlace(hero).length > 0,
         hero:[...(hero?.classList || [])].find(c=>c.startsWith('hero--') && c!=='hero--peek')?.slice(6), entrance:hero?.getAttribute('data-enter') || 'still', buttons:root.dataset.buttons, density:root.dataset.density || 'regular',
-        nav:nav && !nav.querySelector('.nav__menu') && nav.querySelector('a[href]:not(.nav__logo)') ? 'direct' : nav ? 'nav-' + (['split','centre'].find(v=>nav.classList.contains('nav--'+v)) || (nav.querySelector('.nav__menu .menu-col,.menu-col,.menu__col,.menu-column') || nav.querySelectorAll('.menu-card').length < 3 ? 'mega' : 'cards')) : null,
-        footer:footer ? 'footer-' + (closing?.classList.contains('footer--statement') ? 'statement' : ['visit','dark','statement','columns'].find(v=>footer.classList.contains('footer--'+v)) || (footer.querySelector('.links-visit,.visit-links,.footer__address') ? 'visit' : 'columns')) : null,
-        close:close ? 'close-' + (variant(close,'close--') || 'form') : closing?.querySelector('.closing__cta') ? 'close-type' : null,
+        nav:partNav || (nav && !nav.querySelector('.nav__menu') && nav.querySelector('a[href]:not(.nav__logo)') ? 'direct' : nav ? 'nav-' + (['split','centre'].find(v=>nav.classList.contains('nav--'+v)) || (nav.querySelector('.nav__menu .menu-col,.menu-col,.menu__col,.menu-column') || nav.querySelectorAll('.menu-card').length < 3 ? 'mega' : 'cards')) : null),
+        footer:partFooter || (footer ? 'footer-' + (closing?.classList.contains('footer--statement') ? 'statement' : ['visit','dark','statement','columns'].find(v=>footer.classList.contains('footer--'+v)) || (footer.querySelector('.links-visit,.visit-links,.footer__address') ? 'visit' : 'columns')) : null),
+        close:partClose || (close ? 'close-' + (variant(close,'close--') || 'form') : closing?.querySelector('.closing__cta') ? 'close-type' : null),
         mark:mark?.querySelector('[data-mark]')?.dataset.mark || (mark?.querySelector('img,svg') ? 'client-logo' : mark ? 'wordmark' : null)
       };
     })()`);
@@ -11858,7 +11864,7 @@ try {
     for (const M of MODULES) {
       if (M.phase !== 'pass' || modOff(M) || !(r.screens > 0)) continue;
       const ph = w.h || HEIGHTS[w.w] || (w.w < 700 ? 844 : 900), mob = w.w < 700;
-      const pctx = { cdp, helper, url, width: w.w, height: ph, mobile: mob, first: i === 0, quick, type: TYPE, typeFlag: TYPE_FLAG, kind: KIND, flags: MOD_FLAGS.get(M.id), outDir, sleep, errors: r.errors, safe: (name, fn) => safe2(r.errors, name, fn), waitReady,
+      const pctx = { cdp, helper, url, pageFile: PAGE_FILE, width: w.w, height: ph, mobile: mob, first: i === 0, quick, type: TYPE, typeFlag: TYPE_FLAG, kind: KIND, flags: MOD_FLAGS.get(M.id), outDir, sleep, errors: r.errors, safe: (name, fn) => safe2(r.errors, name, fn), waitReady,
         notChecked: (ids, why) => { report.notChecked = [...(report.notChecked || []), ...ids.map((c) => `${c} (${why})`)]; },
         openTab: (o = {}) => Tab.open(cdp, { width: w.w, height: ph, mobile: mob, ...o }), loadLib: (tab) => tab.eval(browserLib), crop: (shot, f, name) => cropTo(helper, shot, f, w.w, ph, name), log: (...a) => { if (process.env.CC_TIMING) console.error(`  [${w.w}] ${M.id}:`, ...a); } };
       if (M.when ? !M.when(pctx) : i !== 0) continue;

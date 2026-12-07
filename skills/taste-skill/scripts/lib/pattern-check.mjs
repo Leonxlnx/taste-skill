@@ -8,6 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { kitManifest } from './kit-manifest.mjs';
 
 // the library ids, read from library/patterns.json (an id merged into another counts too); no library beside the
 // script: every swap is taken at its word
@@ -20,18 +21,15 @@ function libraryIds() {
   } catch { ids = false; }
   return ids;
 }
-// the kit's finished sections (assets/sections/manifest.json, no hero), each with its manifest form (every kit section
+// the kit's finished sections (assets/sections/manifest.json and its manifest-*.json fragments, lib/kit-manifest.mjs; no
+// hero), each with its manifest form (every kit section
 // that is no library pattern carries one; a library pattern is a swap target by its id, with no form check). No import
 // of library.mjs: a copy of the gate without it still runs (tests/gate-flow.mjs)
 let kits = null;
 export function kitSectionForms() {
   if (kits) return kits;
   kits = new Map();
-  try {
-    const m = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'assets', 'sections', 'manifest.json'), 'utf8'));
-    for (const e of Array.isArray(m) ? m : m.sections || []) if (e && e.id && !e.id.startsWith('hero-'))
-      kits.set(e.id, (typeof e.form === 'string' && e.form.trim()) || null);
-  } catch { /* no manifest: no kit swaps */ }
+  for (const e of kitManifest()) if (!e.id.startsWith('hero-')) kits.set(e.id, (typeof e.form === 'string' && e.form.trim()) || null);
   return kits;
 }
 
@@ -72,7 +70,8 @@ function patterned(html) {
   }
   return out;
 }
-function swaps(dot) {
+// the swaps the copy notes carry: dealt id -> { to, why } (also read by finish-checks.mjs, swap-to-split)
+export function readSwaps(dot) {
   let t = '';
   try { t = fs.readFileSync(path.join(dot, 'copy.md'), 'utf8').replace(/<!--[\s\S]*?-->/g, ''); } catch { return new Map(); }
   const out = new Map();
@@ -94,7 +93,7 @@ export function patternChecks(html, dot) {
   const dealt = plan?.patterns?.sections;
   if (!Array.isArray(dealt) || !dealt.length) return [];
   const built = patterned(strip(html));
-  const swap = swaps(dot);
+  const swap = readSwaps(dot);
   const kit = kitSectionForms();
   const known = id => { const all = libraryIds(); return all === false || all.has(id) || kit.has(id); };
   // a kit section that is no library pattern fits a swap when its form is one its row takes (plan.json keeps the row's

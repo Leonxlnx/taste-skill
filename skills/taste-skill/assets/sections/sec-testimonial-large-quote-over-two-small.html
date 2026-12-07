@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-testimonial-large-quote-over-two-small</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-testimonial-large-quote-over-two-small: on the dark ground one client's sentence at display size across the left nine columns,
+   the opening mark hanging in the margin and the client's mark over it. 64px lower a split: on the left the speaker's
+   name, in the right seven columns two shorter quotes side by side at the lead size, each led by its client's mark
+   and closed by its name. No cards and no rules: three sizes of type, from the large sentence at top left to the pair
+   at the lower right, carry it. The large quote rises by line, the pair in turn. Under 1024px the pair takes the full
+   width; under 760px it stands one quote under the other. Each mark here is the client's name set in its own
+   lettering (role=img); the client's real logo goes there, quiet on the dark ground. */
+[data-pattern="sec-testimonial-large-quote-over-two-small"] {
+  & .lay { display: grid; gap: var(--s-8); }
+  & blockquote { margin: 0; }
+  & .lead { max-width: calc(9 / 12 * 100%); }
+  & .lead p { position: relative; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(32px, 4.6vw, 68px); line-height: 1.06; text-wrap: balance; }
+  & .lead p::before { content: "\201C"; position: absolute; right: 100%; margin-right: .06em; }
+  & .foot { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-7); align-items: start; }
+  & .by { grid-column: 1 / span 4; color: var(--muted); }
+  & .quotes { grid-column: 6 / -1; }
+  & .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); list-style: none; margin: 0; padding: 0; }
+  & .pair footer { margin-top: var(--s-5); color: var(--muted); font-size: var(--t-small); }
+  & .client { display: block; width: max-content; margin-bottom: var(--s-5); padding-block: 2px; line-height: 1.1; color: color-mix(in oklab, var(--ink) 74%, var(--bg)); }
+  & .lead .client { margin-bottom: var(--s-6); }
+  & .k1 { font-family: "Archivo", sans-serif; font-weight: 800; font-stretch: 112%; font-size: 24px; letter-spacing: -.01em; }
+  & .k2 { font-family: "Fraunces", serif; font-weight: 500; font-size: 24px; letter-spacing: -.02em; }
+  & .k3 { font-family: "Instrument Serif", serif; font-style: italic; font-size: 27px; }
+  & .pair p { font-size: var(--t-lead); line-height: 1.45; max-width: 30ch; text-wrap: pretty; }
+}
+@media (max-width: 1023px) { [data-pattern="sec-testimonial-large-quote-over-two-small"] { & .lead { max-width: none; } & .by, & .quotes { grid-column: 1 / -1; } } }
+@media (max-width: 759px) {
+  [data-pattern="sec-testimonial-large-quote-over-two-small"] { & .lay { gap: var(--s-6); } & .lead p::before { position: static; margin-right: .04em; } & .pair { grid-template-columns: minmax(0, 1fr); gap: var(--s-7); } }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-testimonial-large-quote-over-two-small" class="brand-studio ground-inverse">
+  <div class="wrap"><div class="lay">
+    <h2 class="sr-only">What clients say</h2>
+    <blockquote class="lead" aria-describedby="lq-by">
+      <span class="client k1" role="img" aria-label="Kystferja" data-reveal="up">Kystferja</span>
+      <p data-reveal="lines">They gave the ferry a face people wave at.</p>
+    </blockquote>
+    <div class="foot">
+      <p class="by" id="lq-by" data-reveal="up">Sara Holt, head of brand, Kystferja</p>
+      <div class="quotes"><ul class="pair" data-reveal="stagger">
+        <li><blockquote><span class="client k2" role="img" aria-label="Tessera">Tessera</span><p>We came for a logo and left with a way of deciding things.</p><footer>Mikkel Ruud, founder, Tessera</footer></blockquote></li>
+        <li><blockquote><span class="client k3" role="img" aria-label="Aker Library">Aker Library</span><p>Every sign in the building is where your hand expects it to be.</p><footer>Anja Stein, director, Aker Library</footer></blockquote></li>
+      </ul></div>
+    </div>
+  </div></div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

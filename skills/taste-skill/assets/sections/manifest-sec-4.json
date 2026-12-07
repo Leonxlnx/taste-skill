@@ -1,0 +1,613 @@
+[
+  {
+    "id": "sec-testimonial-big-rating-beside-review-rows",
+    "file": "assets/sections/sec-testimonial-big-rating-beside-review-rows.html",
+    "kinds": [
+      "place",
+      "service",
+      "product"
+    ],
+    "form": "testimonial",
+    "needs": {
+      "rating": "the real average, its count and the platform it comes from",
+      "reviews": "3-5, 8-20 words each, name and month",
+      "link": 1
+    },
+    "motion": [
+      "reveal:count",
+      "reveal:stagger",
+      "reveal:up",
+      "scroll:sticky",
+      "hover:line"
+    ],
+    "summary": "The rating as one very large figure with five stars, the count and its source in the left columns, staying in view; in the right seven columns four short reviews as open rows in the display face, no boxes and no rules."
+  },
+  {
+    "id": "sec-testimonial-large-quote-over-two-small",
+    "file": "assets/sections/sec-testimonial-large-quote-over-two-small.html",
+    "kinds": [
+      "studio",
+      "service"
+    ],
+    "form": "testimonial",
+    "needs": {
+      "quotes": "one of 6-14 words and two of 10-18",
+      "names": "name, role, client",
+      "logos": "the three clients' marks"
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:stagger",
+      "reveal:up"
+    ],
+    "summary": "On a dark ground one client's sentence at display size across nine columns with the opening mark hanging and the client's mark over it; under it a split: the speaker's name on the left, two shorter quotes side by side in the right seven columns, each led by its client's mark. Three sizes of type from top left to lower right, no cards."
+  },
+  {
+    "id": "sec-testimonial-masonry-review-wall",
+    "file": "assets/sections/sec-testimonial-masonry-review-wall.html",
+    "kinds": [
+      "software",
+      "tech",
+      "product"
+    ],
+    "form": "testimonial",
+    "needs": {
+      "reviews": "6-12 of very different lengths, one line to five",
+      "names": "name, role, company",
+      "link": 1
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:stagger",
+      "reveal:up",
+      "hover:lift",
+      "hover:line"
+    ],
+    "summary": "A heading with a link to every review, then nine reviews in three masonry columns of quiet filled cards of very different lengths, each over a round initial, the name and the role; the lengths make it read as real."
+  },
+  {
+    "id": "sec-testimonial-one-dark-card-among-light",
+    "file": "assets/sections/sec-testimonial-one-dark-card-among-light.html",
+    "kinds": [
+      "software",
+      "service",
+      "studio"
+    ],
+    "form": "testimonial",
+    "needs": {
+      "quotes": "4, 12-24 words, each with one measured result",
+      "names": "person and role",
+      "logos": "four customers' marks"
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:stagger",
+      "hover:lift"
+    ],
+    "summary": "Four quote cards in two rows of seven and five columns, then five and seven; the best-known customer's card is the dark ink with a larger quote, and in every quote the result is set in full ink so four results read before four quotes."
+  },
+  {
+    "id": "sec-testimonial-photo-cards-quote-inside-rail",
+    "file": "assets/sections/sec-testimonial-photo-cards-quote-inside-rail.html",
+    "kinds": [
+      "place",
+      "service"
+    ],
+    "form": "testimonial",
+    "needs": {
+      "photos": "4-6, one per stay or project",
+      "quotes": "8-14 words each, on a calm part of the picture",
+      "names": "name and month",
+      "demoPhotos": [
+        "assets/photos/img/m62126290-1200.webp",
+        "assets/photos/img/m61638395-1200.webp",
+        "assets/photos/img/m61501320-1200.webp",
+        "assets/photos/img/m61717126-1200.webp",
+        "assets/photos/img/m62125128-1200.webp"
+      ]
+    },
+    "motion": [
+      "hover:zoom",
+      "reveal:lines",
+      "reveal:stagger",
+      "scroll:pan"
+    ],
+    "summary": "A rail of tall photograph cards that starts on the wrap's left line and runs off the right edge, the next card always cut; each card is one guest's stay with a short sentence in white over a dark fade, at the foot or, where the picture is calm at the top, at the top. On a desktop with motion the page scroll pans it sideways (data-scroll=pan); elsewhere it scrolls by touch and snaps, two arrows step a card."
+  },
+  {
+    "id": "sec-testimonial-press-quote-mastheads-as-tabs",
+    "file": "assets/sections/sec-testimonial-press-quote-mastheads-as-tabs.html",
+    "kinds": [
+      "place",
+      "product",
+      "studio"
+    ],
+    "form": "testimonial",
+    "needs": {
+      "press": "3-5 publications, each with one sentence it printed and the issue",
+      "logos": "the publications' mastheads"
+    },
+    "motion": [
+      "reveal:up",
+      "reveal:stagger",
+      "click:tabs",
+      "state:crossfade"
+    ],
+    "summary": "One press sentence at display size, centred, over a row of five publication mastheads that are the tabs: the quoted one in full ink with a short bar under it, the rest stepped back; choosing one cross-fades the sentence in place. No script."
+  },
+  {
+    "id": "sec-testimonial-quote-with-its-product-card",
+    "file": "assets/sections/sec-testimonial-quote-with-its-product-card.html",
+    "kinds": [
+      "product"
+    ],
+    "form": "testimonial",
+    "needs": {
+      "quote": "one sentence of 10-20 words that names a thing on sale",
+      "name": true,
+      "product": "photo, name, one line, price, one button",
+      "demoPhotos": [
+        "assets/photos/img/m61713130-1200.webp"
+      ]
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:up",
+      "reveal:clip",
+      "hover:press"
+    ],
+    "summary": "One customer's sentence at display size across eight columns, a thin arrow from the name to a small card of the very product it is about, with its photograph, price and one buy button; on a phone the card becomes a row under the quote."
+  },
+  {
+    "id": "sec-testimonial-staggered-photo-and-quote-tiles",
+    "file": "assets/sections/sec-testimonial-staggered-photo-and-quote-tiles.html",
+    "kinds": [
+      "place",
+      "product"
+    ],
+    "form": "testimonial",
+    "needs": {
+      "photos": 4,
+      "quotes": "3, 8-18 words",
+      "rating": "the real average, count and source",
+      "demoPhotos": [
+        "assets/photos/img/m61714241-1200.webp",
+        "assets/layout/img/photo-c8.jpg",
+        "assets/photos/img/m61713347-1200.webp",
+        "assets/photos/img/m61717699-1200.webp"
+      ]
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:stagger",
+      "reveal:count",
+      "hover:zoom"
+    ],
+    "summary": "Four columns of two tiles, the second and fourth starting lower so the row steps; photographs and quote tiles take turns, one quote tile in ink and one tile carrying the rating as a large figure on the accent. A snapping sideways track on a phone."
+  },
+  {
+    "id": "sec-testimonial-tall-photo-beside-paged-quote",
+    "file": "assets/sections/sec-testimonial-tall-photo-beside-paged-quote.html",
+    "kinds": [
+      "studio",
+      "service"
+    ],
+    "form": "testimonial",
+    "needs": {
+      "quotes": "3, 14-24 words",
+      "names": "name and role",
+      "photos": "one of each client's finished project",
+      "demoPhotos": [
+        "assets/layout/img/photo-887.jpg",
+        "assets/layout/img/photo-954.jpg",
+        "assets/layout/img/photo-1081.jpg"
+      ],
+      "projects": "each client's project in four or five words"
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:up",
+      "reveal:clip",
+      "click:tabs",
+      "state:crossfade"
+    ],
+    "summary": "A large quote in the left six columns, the name under it and three client tabs stacked at its foot (the client and the project in one line, a 2px bar hanging beside the chosen one), beside a tall photograph of that client's finished project; a tab cross-fades the quote and the photograph together. No script."
+  },
+  {
+    "id": "sec-figures-colour-panel-beside-type-poster",
+    "file": "assets/sections/sec-figures-colour-panel-beside-type-poster.html",
+    "kinds": [
+      "studio",
+      "service"
+    ],
+    "form": "figures",
+    "needs": {
+      "figures": "3, each with a label of two to six words",
+      "poster": "5-7 names of what the firm makes or teaches, one or two words each",
+      "heading": "up to 6 words"
+    },
+    "motion": [
+      "reveal:count",
+      "reveal:lines",
+      "reveal:stagger"
+    ],
+    "summary": "The section on the brand ground: the heading at the top of the left five columns and three counted figures with their labels at its foot; in the right six a paper sheet like a poster listing what the firm builds as six names in the display face at three sizes, one in the accent. No pictures: the poster is the visual."
+  },
+  {
+    "id": "sec-figures-crowned-by-meaning-glyphs",
+    "file": "assets/sections/sec-figures-crowned-by-meaning-glyphs.html",
+    "kinds": [
+      "service",
+      "studio",
+      "software",
+      "tech"
+    ],
+    "form": "figures",
+    "needs": {
+      "figures": "3, each with a direction: a fall that is good, a rise, a promise kept",
+      "labels": "one line each, 5-9 words",
+      "heading": "up to 6 words"
+    },
+    "motion": [
+      "reveal:count",
+      "reveal:lines",
+      "reveal:stagger"
+    ],
+    "summary": "On the dark ground a heading, then three figures across the twelve columns, each crowned by a large thin line glyph from the kit's icon set that says which way it points (down for a saving, up for a gain, a tick for a promise kept); the figure just under the h2 size and one line of label under it."
+  },
+  {
+    "id": "sec-figures-heading-left-figures-as-rising-bars",
+    "file": "assets/sections/sec-figures-heading-left-figures-as-rising-bars.html",
+    "kinds": [
+      "software",
+      "tech",
+      "service"
+    ],
+    "form": "figures",
+    "needs": {
+      "figures": "one measure in 3 years (or quarters), real values; the bar heights are set from them (--v, the largest = 1)",
+      "heading": "up to 6 words",
+      "line": "one line on how it was counted"
+    },
+    "motion": [
+      "reveal:count",
+      "reveal:lines",
+      "reveal:up",
+      "scroll:scrub"
+    ],
+    "summary": "The heading and one line at the top of the left five columns; in the right six three filled bars that rise like a chart, one measure in three years, each bar's height true to its figure, the figure inside at its top and the year at its foot, the last bar in the ink. The bars grow from the baseline as the section arrives; on a phone they lie down as three rows."
+  },
+  {
+    "id": "sec-figures-in-about-split-with-photo",
+    "file": "assets/sections/sec-figures-in-about-split-with-photo.html",
+    "kinds": [
+      "studio",
+      "service"
+    ],
+    "form": "figures",
+    "needs": {
+      "figures": "4, modest and true, a label of two to six words each",
+      "heading": "up to 7 words",
+      "lead": "2 sentences on who works there",
+      "photos": 1,
+      "demoPhotos": [
+        "assets/photos/img/m61684729-1200.webp"
+      ]
+    },
+    "motion": [
+      "reveal:clip",
+      "reveal:count",
+      "reveal:lines",
+      "reveal:stagger",
+      "reveal:up"
+    ],
+    "summary": "An about block that carries its figures: a two-line heading in the left six columns and a short paragraph in the right five; under them four figures two by two on the left and a 4:3 photograph of the office on the right. For a small firm whose numbers are modest and true."
+  },
+  {
+    "id": "sec-figures-inside-one-sentence",
+    "file": "assets/sections/sec-figures-inside-one-sentence.html",
+    "kinds": [
+      "product",
+      "place",
+      "service"
+    ],
+    "form": "figures",
+    "needs": {
+      "sentence": "one of 12-20 words holding 2-4 figures with their units",
+      "source": "where the figures come from, one line",
+      "link": 1
+    },
+    "motion": [
+      "reveal:up",
+      "scroll:words"
+    ],
+    "summary": "One sentence at display size across the wrap with the figures standing inside it: the words in the secondary ink, each figure and its unit in full ink, so the eye lands on three numbers and the sentence joins them; one line naming the source and a link under it. The sentence lights up word by word as it rises. No boxes, no row of stats."
+  },
+  {
+    "id": "sec-figures-label-rows-one-figure-column",
+    "file": "assets/sections/sec-figures-label-rows-one-figure-column.html",
+    "kinds": [
+      "place",
+      "studio",
+      "service"
+    ],
+    "form": "figures",
+    "needs": {
+      "rows": "5, a plain label of two to five words and one figure each (a unit where it needs one)",
+      "heading": "up to 6 words",
+      "line": "one or two short sentences"
+    },
+    "motion": [
+      "reveal:count",
+      "reveal:lines",
+      "reveal:stagger",
+      "reveal:up"
+    ],
+    "summary": "The heading and a line in the left five columns; in the right six five rows, each a plain label and one large figure in the display face whose left edge sits on one column line at half the block's width, so the figures read down like a ledger. No rules and no boxes: space between rows and the shared edge do the work."
+  },
+  {
+    "id": "sec-figures-percentages-beside-what-they-rest-on",
+    "file": "assets/sections/sec-figures-percentages-beside-what-they-rest-on.html",
+    "kinds": [
+      "software",
+      "tech",
+      "service"
+    ],
+    "form": "figures",
+    "needs": {
+      "figures": "3 percentages with a one-line label each",
+      "evidence": "5 short lines on how they were measured, the period and who checked",
+      "source": "one line on where the method is published",
+      "heading": "up to 6 words"
+    },
+    "motion": [
+      "reveal:count",
+      "reveal:lines",
+      "reveal:stagger"
+    ],
+    "summary": "A heading, then a split: three percentages one under another on the left, each with its label beside it on the baseline; on the right five columns a quiet filled panel saying what the numbers rest on, five short lines each with a tick from the kit's icon set, and the source under them. The panel is the point."
+  },
+  {
+    "id": "sec-figures-two-metric-cards-with-chart",
+    "file": "assets/sections/sec-figures-two-metric-cards-with-chart.html",
+    "kinds": [
+      "software",
+      "tech"
+    ],
+    "form": "figures",
+    "needs": {
+      "metrics": "2 real product metrics, each with its value now, its change and 6-9 monthly points for the chart",
+      "rows": "3 small name-and-value rows per card",
+      "heading": "up to 6 words",
+      "line": "what the figures are and the period"
+    },
+    "motion": [
+      "reveal:count",
+      "reveal:lines",
+      "reveal:stagger",
+      "reveal:up"
+    ],
+    "summary": "A heading and a line, then two metric cards side by side built as the product's own UI: a label, one headline number with its change beside it, a single-series line chart in the accent over a soft fill with four month labels, and three small name-and-value rows. One hue, one face, tabular numerals, no shadow; the charts draw left to right as the cards arrive."
+  },
+  {
+    "id": "sec-logos-award-counts-as-display-lines",
+    "file": "assets/sections/sec-logos-award-counts-as-display-lines.html",
+    "kinds": [
+      "studio",
+      "service"
+    ],
+    "form": "logos",
+    "needs": {
+      "awards": "3-5 awards, each won more than once: the count, the award's name and the years",
+      "heading": "a hidden h2 names the list"
+    },
+    "motion": [
+      "reveal:count",
+      "reveal:stagger",
+      "hover:dim"
+    ],
+    "summary": "The studio's awards as four lines of display type, one award a line: the count in the first two columns, the award's name beside it at the same size, the years at the right edge in small text on the baseline. No logos, laurels or rules: the counts are the proof and the type is the picture; a line stays in full ink under the pointer while the others step back."
+  },
+  {
+    "id": "sec-logos-award-seals-two-line-labels",
+    "file": "assets/sections/sec-logos-award-seals-two-line-labels.html",
+    "kinds": [
+      "gaming",
+      "product",
+      "studio"
+    ],
+    "form": "logos",
+    "needs": {
+      "awards": "3-4, each the award's name as the jury named it (at most four words), who gave it and the year",
+      "heading": "up to 5 words",
+      "line": "one line"
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:stagger",
+      "reveal:up",
+      "hover:line"
+    ],
+    "summary": "The heading and one line, then four awards as four seals across the twelve columns: each a full ring in a thin ink line holding the kit's award glyph, the award's name in the display face and who gave it and when. No laurels, medal pictures or logo boxes: one ring repeated so the eye counts four; two by two on a phone."
+  },
+  {
+    "id": "sec-logos-customer-photo-cards-logo-and-result",
+    "file": "assets/sections/sec-logos-customer-photo-cards-logo-and-result.html",
+    "kinds": [
+      "software",
+      "service",
+      "tech"
+    ],
+    "form": "logos",
+    "needs": {
+      "customers": "4, each a photograph of the customer's own place, its name or logo, one result of four to seven words and who says it",
+      "heading": "up to 6 words",
+      "demoPhotos": [
+        "assets/photos/img/m61684273-1200.webp",
+        "assets/photos/img/m62280658-1200.webp",
+        "assets/photos/img/m61709164-1200.webp",
+        "assets/photos/img/m115202838-1200.webp"
+      ]
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:stagger",
+      "hover:zoom"
+    ],
+    "summary": "A heading, then four tall photograph cards on three columns each: each the customer's own place, its name in its lettering in white and, over a dark fade, the one result they got and who says so; the second and fourth cards turn over (result at the top, name at the foot) so the row reads in a zigzag. Proof as four places a visitor can picture, in place of a grey logo row."
+  },
+  {
+    "id": "sec-logos-dark-label-tile-beside-logo-panel",
+    "file": "assets/sections/sec-logos-dark-label-tile-beside-logo-panel.html",
+    "kinds": [
+      "software",
+      "tech",
+      "service"
+    ],
+    "form": "logos",
+    "needs": {
+      "count": "how many customers, a real figure",
+      "line": "one sentence on who they are",
+      "logos": "6 customers' marks (lettered names in the demo)",
+      "link": 1,
+      "heading": "up to 4 words"
+    },
+    "motion": [
+      "reveal:count",
+      "reveal:lines",
+      "reveal:stagger",
+      "hover:dim"
+    ],
+    "summary": "The heading on the wrap's line, then a row of two panels the same height: on five columns a dark tile that labels the names (how many customers as one figure, one line on who they are, a link at its foot), on seven a quiet panel of six customer names in their own lettering, three across. The tile is the caption, so nothing floats over the logos."
+  },
+  {
+    "id": "sec-logos-on-the-foot-of-a-photo",
+    "file": "assets/sections/sec-logos-on-the-foot-of-a-photo.html",
+    "kinds": [
+      "product",
+      "studio",
+      "place"
+    ],
+    "form": "logos",
+    "needs": {
+      "photos": 1,
+      "logos": "4-6 customers' marks in white (lettered names in the demo)",
+      "heading": "up to 6 words",
+      "demoPhotos": [
+        "assets/photos/img/m58793387-1200.webp"
+      ]
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:stagger",
+      "scroll:parallax"
+    ],
+    "summary": "No band of its own: the section's ground is one dark, calm photograph of the work running edge to edge, the heading at the wrap's upper left and, along the foot over a dark fade, five customer names in white lettering in one row from wrap edge to wrap edge. The proof sits on the picture, so the page loses a grey logo strip."
+  },
+  {
+    "id": "sec-logos-one-partner-wordmark-grows",
+    "file": "assets/sections/sec-logos-one-partner-wordmark-grows.html",
+    "kinds": [
+      "gaming",
+      "place",
+      "product"
+    ],
+    "form": "logos",
+    "needs": {
+      "partner": "one headline partner's wordmark as an SVG or image file",
+      "sentence": "one of 10-18 words on what the partnership is",
+      "link": 1
+    },
+    "motion": [
+      "reveal:up",
+      "scroll:scrub"
+    ],
+    "summary": "One partner alone on the dark ground: its wordmark from one wrap edge to the other, growing from .6 to full size as the section crosses the screen, and under it, centred, one sentence saying what the partnership is and a link. A single name given this much room says more than a row of twenty."
+  },
+  {
+    "id": "sec-logos-partner-rows-logo-line-link",
+    "file": "assets/sections/sec-logos-partner-rows-logo-line-link.html",
+    "kinds": [
+      "software",
+      "tech",
+      "service"
+    ],
+    "form": "logos",
+    "needs": {
+      "partners": "2-4 real partners, each with its logo file (a drawn mark and lettered name in the demo)",
+      "sentence": "one per partner, 10-16 words on what the two firms do together, never filler",
+      "link": "one per partner, to its partnership page",
+      "heading": "up to 5 words"
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:up",
+      "reveal:stagger",
+      "hover:line",
+      "scroll:sticky"
+    ],
+    "summary": "The heading and one line on the left five columns, held in view; on the right six, three partner rows with space between and no cards or rules: the partner's logo in a fixed first column, one sentence on what the two firms do together, and a small link under it. Fewer names, each one explained, for software whose partners are part of the product."
+  },
+  {
+    "id": "sec-logos-press-cards-photo-masthead-headline",
+    "file": "assets/sections/sec-logos-press-cards-photo-masthead-headline.html",
+    "kinds": [
+      "place",
+      "service"
+    ],
+    "form": "logos",
+    "needs": {
+      "press": "3-4 real articles, each with its publication, headline as printed and month",
+      "photos": "the picture each article ran, or the client's own photograph of the same subject",
+      "logos": "the publications' mastheads (lettered names in the demo)",
+      "heading": "up to 5 words"
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:stagger",
+      "hover:zoom"
+    ],
+    "summary": "On the dark ground, four paper cards in a row, each topped by the square photograph its article ran, then centred under it the publication's masthead, the headline as printed and the month on one shared foot line; the whole card links to the article. On a phone the first stays a card and the other three become rows beside a narrow picture. Press that shows what was written, not a strip of grey mastheads."
+  },
+  {
+    "id": "sec-logos-press-names-each-with-one-line",
+    "file": "assets/sections/sec-logos-press-names-each-with-one-line.html",
+    "kinds": [
+      "product",
+      "place",
+      "software"
+    ],
+    "form": "logos",
+    "needs": {
+      "press": "6-8 real articles, each with one line it printed (8-14 words, as printed) and the month",
+      "logos": "the publications' mastheads (lettered names in the demo)",
+      "heading": "up to 5 words"
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:stagger",
+      "hover:fill"
+    ],
+    "summary": "Eight quiet tiles, four across: in each the publication's masthead at the top and, at the foot, one line it printed and the month, the lines on one shared foot; the whole tile links to the article. No pictures: eight letterings are the visual and each line says what was written. On a phone the first four tiles, masthead and month on one line over the quote. A press strip that says something."
+  },
+  {
+    "id": "sec-logos-rating-over-interlocking-rows",
+    "file": "assets/sections/sec-logos-rating-over-interlocking-rows.html",
+    "kinds": [
+      "software",
+      "tech",
+      "product"
+    ],
+    "form": "logos",
+    "needs": {
+      "rating": "a real score, review count and the site it comes from",
+      "logos": "11 customers' logo files (a drawn mark and lettered name in the demo)"
+    },
+    "motion": [
+      "reveal:up",
+      "reveal:stagger",
+      "hover:dim"
+    ],
+    "summary": "Centred: one line with five stars, the score and where it comes from, and under it eleven customer logos on quiet tiles laid in brick bond, six over five, each of the second row under a seam of the first, half bricks closing the second row at both edges. Four over three on a tablet; two, one, two, one, two on a phone. The rating names its source, and the wall makes a row of logos read as built rather than poured."
+  }
+]

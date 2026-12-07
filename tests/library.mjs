@@ -7,6 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { kitManifest as kitManifestAll } from '../skills/taste-skill/scripts/lib/kit-manifest.mjs';   // manifest.json and its manifest-*.json fragments
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../skills/taste-skill');
 const lib = f => path.join(root, 'library', f);
@@ -165,9 +166,28 @@ for (let i = 0; i < 10; i++) {
   const d = dealLibrary({ kind: 'place', content: { pictures: true }, rand: rng('place-kit-' + i), manifest: kitManifest, rows: ROWS.place.map((t, j) => ({ id: 'r' + j, text: t, family: t.split(' |')[0], shows: t.split('shows ')[1] })) });
   assert.ok(!d.sections.some(s => s.id === 'sec-pinned-giant-word-sequence'), 'a gaming kit section on a place page');
   for (const s of d.sections) { const p = byId.get(s.id); assert.ok(s.kit || (p.deal && !p.webgl), 'place: ' + s.id); }
-  if (i === 0) assert.ok(d.sections.some(s => s.kit), 'a fitting kit section was not dealt first');
 }
-ok('rows are matched by form (UI and photo forms only with that material, no fit no pattern), kit sections first, no WebGL, cursor or art piece off tech and gaming');
+ok('rows are matched by form (UI and photo forms only with that material, no fit no pattern), no WebGL, cursor or art piece off tech and gaming');
+// deal-2 item 1: no kit-first. A kit section and the library's patterns of one form compete at one weight (the kit came
+// first, so a form with one kit section got it on every page); one the folder's last plan dealt is never dealt again
+// while another fits, and one of its recent pages at a quarter
+{
+  const kitAll = kitManifestAll();
+  const marquee = 'sec-centred-line-over-logo-marquee';
+  const logoRow = [{ id: '#logos', family: 'logo-wall', shows: 'six customer logos', text: 'six customer logos' }];
+  const dealt = (extra, i) => dealLibrary({ kind: 'software', rows: logoRow, content: { ui: true, logos: true }, rand: rng('kit-first-' + i), manifest: kitAll, ...extra }).sections[0]?.id;
+  const others = new Set(); let kit = 0, kitLast = 0, kitRecent = 0;
+  for (let i = 0; i < 200; i++) {
+    const a = dealt({}, i); if (a === marquee) kit++; else others.add(a);
+    if (dealt({ last: [marquee] }, i) === marquee) kitLast++;
+    if (dealt({ recent: [marquee] }, i) === marquee) kitRecent++;
+  }
+  assert.ok(others.size >= 3, 'the logos row saw only ' + others.size + ' library patterns beside the kit section');
+  assert.ok(kit > 0 && kit < 200 * 2 / (others.size + 1), `the kit section ${marquee} took ${kit} of 200 logo rows beside ${others.size} library patterns: it still comes first`);
+  assert.equal(kitLast, 0, 'the kit section the last plan dealt was dealt again');
+  assert.ok(kitRecent < kit, 'a recent kit section kept its full weight');
+  ok(`no kit-first: the logos kit section takes ${kit} of 200 logo rows beside ${others.size} library patterns (${kitRecent} when recent, 0 when the last plan had it)`);
+}
 
 // the plan prints and records them
 const temp = process.env.TASTE_SKILL_TMP || os.tmpdir();
@@ -302,7 +322,7 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
     }
     return out;
   };
-  const manifest = JSON.parse(fs.readFileSync(path.join(root, 'assets/sections/manifest.json'), 'utf8'));
+  const manifest = kitManifestAll();
   let centredKits = 0;
   for (const m of manifest) {
     const issues = kitIssues(m.id, fs.readFileSync(path.join(root, m.file), 'utf8'), m);
@@ -397,7 +417,7 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
 }
 // weak fits (r10 Ostra: three news article cards on a shop's pieces) and kit sections (r10: 3 of 10 builders started from
 // one): a pattern whose name gives it a subject only on a row about it, a family bound to one content keeps its forms, an
-// annotated plate is a picture, and a kit section of any of a row's forms wins
+// annotated plate is a picture, and kit sections of a row's forms are dealt among the patterns
 {
   const pieces = { id: '#pieces', family: 'inventory', shows: 'sheets, pillowcases and throws with prices', text: 'sheets, pillowcases and throws with prices' };
   const journal = { id: '#journal', family: 'event-list', shows: 'the latest news and articles from the studio', text: 'the latest news and articles from the studio' };
@@ -412,7 +432,7 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
   assert.deepEqual(rowForms({ family: 'faq', shows: 'questions about the work and the rooms' }, { pictures: true }), ['faq']);
   assert.ok(!rowForms({ family: 'annotated-plate', shows: 'the camera with its parts named' }, { ui: true, pictures: true }).includes('product-view'), 'an annotated plate is no product UI view');
   assert.ok(rowForms({ family: 'split', shows: 'the studio at work' }, { pictures: true }).includes('photo-story'), 'a split row still takes the forms of its words');
-  const manifest = JSON.parse(fs.readFileSync(path.join(root, 'assets/sections/manifest.json'), 'utf8'));
+  const manifest = kitManifestAll();
   const kitList = Array.isArray(manifest) ? manifest : manifest.sections;
   let kitsDealt = 0, deals = 0;
   for (const kind of ['place', 'service', 'software']) for (let i = 0; i < 10; i++) {
@@ -421,7 +441,7 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
     kitsDealt += d.sections.filter((s) => s.kit).length; deals++;
     for (const s of d.sections.filter((x) => x.kit)) assert.ok(rowForms(rows.find((r) => r.id === s.row), CONTENT[kind]).includes(s.form), s.id + ' dealt on a row whose forms it does not fit');
   }
-  assert.ok(kitsDealt / deals >= 2, 'kit sections per deal: ' + (kitsDealt / deals).toFixed(1));
+  assert.ok(kitsDealt / deals >= 1 && kitsDealt / deals <= 4, 'kit sections per deal: ' + (kitsDealt / deals).toFixed(1));
   ok(`no news, article or link-index pattern on a shop's pieces (a journal row takes one ${news} of 20 times); bound families keep their forms; ${(kitsDealt / deals).toFixed(1)} kit sections a deal on place, service and software`);
 }
 // a kit section is dealt by its manifest entry's own form when library.mjs's KIT_FORMS table does not name it, and the
@@ -429,7 +449,8 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
 {
   const faqRow = { id: '#questions', family: 'faq', shows: 'questions before the stay' };
   const priceRow = { id: '#prices', family: 'pricing', shows: 'the three room rates' };
-  const deal = (manifest, row) => dealLibrary({ kind: 'place', rows: [row], content: { pictures: true }, rand: rng('kit-form-' + row.id), manifest }).sections.find((s) => s.row === row.id);
+  // (the kit competes with the library at one weight: the entry is looked for over 40 seeds, the first deal that has it)
+  const deal = (manifest, row) => { let first = null; for (let i = 0; i < 40; i++) { const s = dealLibrary({ kind: 'place', rows: [row], content: { pictures: true }, rand: rng('kit-form-' + row.id + i), manifest }).sections.find((x) => x.row === row.id); first ||= s; if (s && manifest.some((m) => m.id === s.id)) return s; } return first; };
   const own = { id: 'sec-test-own-form-only', file: 'assets/sections/sec-test-own-form-only.html', kinds: ['place'], form: 'faq', needs: {}, motion: [], summary: 'A test entry.' };
   let s = deal([own], faqRow);
   assert.equal(s?.id, own.id, 'a manifest entry outside KIT_FORMS was not dealt by its own form: ' + JSON.stringify(s));
@@ -444,18 +465,43 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
   assert.equal(deal([named], faqRow)?.id, named.id, 'a KIT_FORMS section lost its table form to the manifest');
   assert.notEqual(deal([named], priceRow)?.id, named.id, 'a KIT_FORMS section was dealt by the manifest form over its table form');
   // and every kit section in the manifest has a form the deal can read
-  const kitManifest = JSON.parse(fs.readFileSync(path.join(root, 'assets/sections/manifest.json'), 'utf8'));
+  const kitManifest = kitManifestAll();
   const { ROW_FORMS } = await import(pathToFileURL(path.join(root, 'scripts/library.mjs')).href);
   const known = new Set([...Object.values(JSON.parse(fs.readFileSync(lib('patterns.json'), 'utf8')).families).flat().map((p) => p.form).filter(Boolean), ...ROW_FORMS]);
   for (const m of kitManifest.filter((x) => x.form)) assert.ok(known.has(m.form), m.id + ': its manifest form "' + m.form + '" is no form of the library or of a section row');
   ok('a kit section outside KIT_FORMS is dealt by its own manifest form, one in the table keeps the table\'s form, one with neither is never dealt; every manifest form is a library form');
+}
+// the section builders' fragments (assets/sections/manifest-<builder>.json, the same entry shape) are read as if folded into
+// manifest.json, manifest.json winning on an id; the study's section types are forms of their own, dealt on their rows
+{
+  const tmp = fs.mkdtempSync(path.join(process.env.TASTE_SKILL_TMP || os.tmpdir(), 'fragments-'));
+  fs.mkdirSync(path.join(tmp, 'assets/sections'), { recursive: true });
+  const entry = (id, form, kinds = ['service']) => ({ id, file: 'assets/sections/' + id + '.html', kinds, form, needs: {}, motion: [], summary: 'A test entry.' });
+  fs.writeFileSync(path.join(tmp, 'assets/sections/manifest.json'), JSON.stringify([entry('sec-test-a', 'faq')]));
+  fs.writeFileSync(path.join(tmp, 'assets/sections/manifest-s9.json'), JSON.stringify([{ ...entry('sec-test-a', 'pricing') }, entry('sec-careers-test-open-roles', 'careers')]));
+  fs.writeFileSync(path.join(tmp, 'assets/sections/manifest-broken.json'), '{ not json');
+  const folded = kitManifestAll(tmp);
+  assert.deepEqual(folded.map((m) => m.id + ':' + m.form), ['sec-test-a:faq', 'sec-careers-test-open-roles:careers'], 'the fragments were not folded in: ' + JSON.stringify(folded));
+  fs.rmSync(tmp, { recursive: true, force: true });
+  const { ROW_FORMS: forms } = await import(pathToFileURL(path.join(root, 'scripts/library.mjs')).href);
+  for (const f of ['testimonial', 'integrations', 'security', 'contact', 'about', 'journal', 'careers', 'events', 'showcase']) assert.ok(forms.has(f), 'no row takes the form ' + f);
+  const R = (family, shows) => ({ id: '#' + family, family, shows, text: shows });
+  const want = [[R('careers', 'the open roles'), 'careers'], [R('contact', 'write to the studio'), 'contact'], [R('about', 'who we are'), 'about'], [R('journal', 'the latest notes'), 'journal'],
+    [R('event-list', 'the classes this week'), 'events'], [R('security', 'how the data is kept'), 'security'], [R('integration-grid', 'the tools it works with'), 'integrations'],
+    [R('single-quote', 'a client quote'), 'testimonial'], [R('wide-product-view', 'the board in detail'), 'showcase'], [R('split', 'our story since 1998'), 'about']];
+  for (const [row, f] of want) assert.ok(rowForms(row, { ui: true, pictures: true }).includes(f), row.family + ' row does not take ' + f + ': ' + rowForms(row, { ui: true, pictures: true }));
+  const careersKit = [entry('sec-careers-test-open-roles', 'careers')];
+  let got = 0;
+  for (let i = 0; i < 20; i++) if (dealLibrary({ kind: 'service', rows: [R('careers', 'the open roles')], content: { pictures: true }, rand: rng('careers-' + i), manifest: careersKit }).sections[0]?.id === 'sec-careers-test-open-roles') got++;
+  assert.ok(got > 0, 'a careers kit section was never dealt on a careers row');
+  ok(`the builders' manifest-*.json fragments fold into manifest.json (manifest.json wins on an id, a broken fragment adds nothing); the study's types are forms (careers kit section on ${got} of 20 careers rows)`);
 }
 // where the big moment stands (r11 Moss, Fika, Kanto): in the middle of the page, never the first row after the hero of a
 // longer page nor the close, never a row its scene's notes exclude; the scene's row takes no pattern and no move; a big
 // kit section is never dealt beside a scene; a section of several shops only for a client with several
 {
   const { sceneRow, dealBig } = await import(pathToUrl(path.join(root, 'scripts/library.mjs')));
-  const kitManifest = JSON.parse(fs.readFileSync(path.join(root, 'assets/sections/manifest.json'), 'utf8'));
+  const kitManifest = kitManifestAll();
   const relay = JSON.parse(fs.readFileSync(path.join(root, 'assets/scenes/window-relay-with-stamps/meta.json'), 'utf8'));
   const R = (id, family, shows) => ({ id, family, shows, text: shows });
   const rows = [R('#day', 'visit-hours', 'the four chairs day board'), R('#work', 'photo-gallery', 'a cut, a fade, a shave and the chairs'), R('#shop', 'editorial-statement', 'the room with its chairs'), R('#prices', 'pricing', 'the cut and the shave')];
@@ -518,6 +564,235 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
   fs.rmSync(shop, { recursive: true, force: true });
   ok(`the big moment stands in the middle (never right after the hero of a longer page, never the close, never a row its scene's notes exclude: the relay stays off #work), its row takes no pattern or move, no big kit section beside a scene; several-shop sections only for several shops (${two} of 30 with two); an own-form close takes no close-cta pattern`);
 }
+// deal-2 item 3: the nav, the footer and the close are decks (assets/parts/manifest.json, every parts-<builder>.json beside it,
+// the kit's close-cta sections), dealt evenly from the plan's seed and away from the folder's last ones; an order is no
+// longer always close-type, a booking no longer always close-form; the PLAN prints each with its demo
+{
+  const { partsDeck, partFits, dealPart } = await import(pathToFileURL(path.join(root, 'scripts/lib/parts.mjs')).href);
+  const tmp = fs.mkdtempSync(path.join(temp, 'parts-'));
+  fs.mkdirSync(path.join(tmp, 'assets/parts'), { recursive: true }); fs.mkdirSync(path.join(tmp, 'assets/sections'), { recursive: true });
+  const P = (id, part, extra = {}) => ({ id, part, file: 'assets/parts/' + id + '.html', kinds: ['software'], summary: 'A test part.', ...extra });
+  fs.writeFileSync(path.join(tmp, 'assets/parts/manifest.json'), JSON.stringify({ fields: {}, parts: [P('nav-test-bar', 'nav')] }));
+  fs.writeFileSync(path.join(tmp, 'assets/parts/parts-s9.json'), JSON.stringify({ parts: [P('nav-test-bar', 'footer'), P('nav-test-rail', 'nav', { kinds: ['studio'] }), P('footer-test-no-kinds', 'footer', { kinds: [] }), P('close-test-wide', 'close', { needs: { photos: 3 } })] }));
+  fs.writeFileSync(path.join(tmp, 'assets/sections/manifest.json'), JSON.stringify([{ id: 'sec-close-cta-test', file: 'assets/sections/sec-close-cta-test.html', kinds: ['software'], form: 'close-cta', needs: { photos: 1 }, motion: [], summary: 'A test close.' }]));
+  const d = partsDeck(tmp);
+  assert.deepEqual(d.map((e) => e.part + ':' + e.id), ['nav:nav-test-bar', 'nav:nav-test-rail', 'close:close-test-wide', 'close:sec-close-cta-test'], 'the deck: ' + JSON.stringify(d.map((e) => e.part + ':' + e.id)));
+  assert.deepEqual(d.skipped, ['footer-test-no-kinds (parts-s9.json)']);
+  assert.equal(d.find((e) => e.id === 'nav-test-rail').kinds[0], 'service', 'studio is the service kind');
+  assert.equal(d.find((e) => e.id === 'sec-close-cta-test').match, '[data-pattern="sec-close-cta-test"]');
+  const page = { kind: 'software', temper: 'quiet', pictures: 1 };
+  assert.ok(!partFits(d.find((e) => e.id === 'close-test-wide'), page) && partFits(d.find((e) => e.id === 'sec-close-cta-test'), page), 'a close that needs three photographs fits a page with one');
+  fs.rmSync(tmp, { recursive: true, force: true });
+  // evenly, away from the last ones: every nav of the software deck dealt, never the same twice running
+  const navs = partsDeck().filter((e) => e.part === 'nav' && partFits(e, page));
+  const counts = {}; let recent = [], twice = 0;
+  for (let i = 0; i < 300; i++) { const e = dealPart(navs, { rand: rng('nav-' + i), recent }); counts[e.id] = (counts[e.id] || 0) + 1; if (recent[recent.length - 1] === e.id) twice++; recent = [...recent, e.id].slice(-8); }
+  assert.equal(Object.keys(counts).length, navs.length, 'a nav of the deck never dealt: ' + JSON.stringify(counts));
+  assert.equal(twice, 0, 'the same nav twice in a row');
+  // the plan: an order page and a place booking over six seeds each
+  const pd = fs.mkdtempSync(path.join(temp, 'frame-'));
+  const plan = (seed, ...extra) => { const r = spawnSync(process.execPath, [path.join(root, 'scripts/start.mjs'), 'plan', '--seed', seed, '--no-recent', '--no-record', '--redeal', ...extra], { cwd: pd, encoding: 'utf8', windowsHide: true, timeout: 60000 }); assert.equal(r.status, 0, r.stderr); return { out: r.stdout, p: JSON.parse(fs.readFileSync(path.join(pd, '.taste-skill/plan.json'), 'utf8')) }; };
+  const orders = new Set(), bookings = new Set();
+  for (let i = 0; i < 6; i++) {
+    const o = plan('order-' + i, '--page', 'product', '--trade', 'consumer-product', '--has', 'photo', '--action', 'order');
+    orders.add(o.p.close);
+    for (const key of ['nav', 'footer', 'close']) assert.match(o.out, new RegExp('^  ' + key + ' +' + o.p[key] + '[: ].*· demo <skill>/assets/', 'm'), 'the PLAN prints no demo for the ' + key + ' ' + o.p[key]);
+    const b = plan('book-' + i, '--page', 'place', '--trade', 'cafe', '--has', 'photo', '--action', 'booking', '--booking', 'table');
+    bookings.add(b.p.compositions.form + '/' + b.p.close);
+  }
+  assert.ok(orders.size >= 2 && !(orders.size === 1 && orders.has('close-type')), 'an order page is always dealt ' + [...orders]);
+  assert.ok([...bookings].some((x) => !x.startsWith('close-form')), 'a booking is always dealt close-form: ' + [...bookings]);
+  const again = plan('order-0', '--page', 'product', '--trade', 'consumer-product', '--has', 'photo', '--action', 'order');
+  const first = plan('order-0', '--page', 'product', '--trade', 'consumer-product', '--has', 'photo', '--action', 'order');
+  assert.deepEqual([again.p.nav, again.p.footer, again.p.close], [first.p.nav, first.p.footer, first.p.close], 'one seed dealt two frames');
+  fs.rmSync(pd, { recursive: true, force: true });
+  ok(`the nav, footer and close decks: fragments read, ${navs.length} navs dealt evenly (${Object.values(counts).join(', ')} of 300), never twice running; order closes ${[...orders].join(', ')}; booking forms ${[...bookings].join(', ')}; the PLAN prints each demo; one seed, one frame`);
+}
+// deal-2 item 2: each kind has three or four orders of sections (page-rhythm.mjs), one dealt from the plan's seed and
+// kept off the folder's last ones; every order opens with the hero and ends on the close, the wide product view stands
+// second in one order of a kind at most, every family names a form the deal knows, and layouts.md lists the same orders
+{
+  const { RHYTHMS, pickRhythm } = await import(pathToFileURL(path.join(root, 'scripts/page-rhythm.mjs')).href);
+  const { rowForms } = await import(pathToFileURL(path.join(root, 'scripts/library.mjs')).href);
+  const layouts = fs.readFileSync(path.join(root, 'references/layouts.md'), 'utf8');
+  let orders = 0, wideSecond = 0;
+  for (const [kind, set] of Object.entries(RHYTHMS)) {
+    const ids = Object.keys(set);
+    assert.ok(ids.length >= 3 && ids.length <= 4, kind + ' has ' + ids.length + ' orders (3 or 4)');
+    assert.equal(new Set(Object.values(set).map((o) => o.join(' '))).size, ids.length, kind + ': two orders are the same');
+    assert.equal(new Set(Object.values(set).map((o) => o.length)).size, 1, kind + ': its orders differ in length');
+    assert.ok(Object.values(set).filter((o) => o[1] === 'wide-product-view').length <= 1, kind + ': the wide product view second in more than one order');
+    for (const [id, o] of Object.entries(set)) {
+      orders++; if (o[1] === 'wide-product-view') wideSecond++;
+      assert.equal(o[0], 'hero', id); assert.equal(o[o.length - 1], 'closing-action', id);
+      assert.equal(new Set(o).size, o.length, id + ' repeats a family');
+      for (const f of o.slice(1, -1)) if (f !== 'split') assert.ok(rowForms({ family: f, text: f.replace(/-/g, ' ') }, { ui: true, pictures: true }).length, id + ': the family ' + f + ' names no form');
+      if (kind !== 'product') assert.ok(layouts.includes(o.join(' → ')), 'layouts.md does not list ' + id);
+    }
+    // dealt: every order comes up, never the same twice running
+    const counts = {}; let recent = [], twice = 0;
+    for (let i = 0; i < 200; i++) { const id = pickRhythm(kind, { rand: rng(kind + '-rhythm-' + i), recent }); counts[id] = (counts[id] || 0) + 1; if (recent[recent.length - 1] === id) twice++; recent = [...recent, id].slice(-8); }
+    assert.equal(Object.keys(counts).length, ids.length, kind + ': an order never dealt ' + JSON.stringify(counts));
+    assert.equal(twice, 0, kind + ': the same order twice in a row');
+    assert.ok(Math.max(...Object.values(counts)) <= 200 * 0.5, kind + ': one order takes more than half ' + JSON.stringify(counts));
+  }
+  assert.ok(wideSecond <= 2, 'the wide product view stands second in ' + wideSecond + ' of ' + orders + ' orders');
+  // the plan: one folder with its history, six software pages; the order is printed, kept in plan.json and moves on
+  const pd = fs.mkdtempSync(path.join(temp, 'rhythm-'));
+  const plan = (seed, ...extra) => { const r = spawnSync(process.execPath, [path.join(root, 'scripts/start.mjs'), 'plan', '--seed', seed, '--no-recent', '--redeal', '--page', 'software', '--trade', 'saas', '--has', 'ui', ...extra], { cwd: pd, encoding: 'utf8', windowsHide: true, timeout: 60000 }); assert.equal(r.status, 0, r.stderr); return { out: r.stdout, p: JSON.parse(fs.readFileSync(path.join(pd, '.taste-skill/plan.json'), 'utf8')) }; };
+  const seen = [];
+  for (let i = 0; i < 6; i++) {
+    const { out, p } = plan('rhythm-' + i);
+    assert.ok(RHYTHMS.software[p.rhythm.id], 'plan.json keeps no rhythm id: ' + JSON.stringify(p.rhythm.id));
+    assert.deepEqual(p.rhythm.sequence, RHYTHMS.software[p.rhythm.id]);
+    assert.match(out, new RegExp('^  rhythm +' + p.rhythm.id + ' \\(one of the kind.s 4 orders, dealt\\)', 'm'), 'the PLAN does not name the dealt order');
+    assert.notEqual(p.rhythm.id, seen[seen.length - 1], 'the same order on two pages running: ' + seen.join(', '));
+    seen.push(p.rhythm.id);
+  }
+  assert.ok(new Set(seen).size >= 3, 'six pages in one folder saw ' + [...new Set(seen)].join(', '));
+  // a section plan written from the dealt order keeps it
+  const last = seen[seen.length - 1];
+  fs.writeFileSync(path.join(pd, 'sections.txt'), RHYTHMS.software[last].map((f, i) => '#s' + i + ' | shows ' + (i === 0 || i === 8 ? 'the app window' : 'the ' + f.replace(/-/g, ' ')) + ' | family ' + f).join('\n'));
+  const r = spawnSync(process.execPath, [path.join(root, 'scripts/start.mjs'), 'plan', '--seed', 'rhythm-rows', '--no-recent', '--page', 'software', '--trade', 'saas', '--has', 'ui', '--section-plan', path.join(pd, 'sections.txt')], { cwd: pd, encoding: 'utf8', windowsHide: true, timeout: 60000 });
+  assert.equal(r.status, 0, r.stderr);
+  assert.equal(JSON.parse(fs.readFileSync(path.join(pd, '.taste-skill/plan.json'), 'utf8')).rhythm.id, last, 'a section plan written from the dealt order was dealt another order');
+  fs.rmSync(pd, { recursive: true, force: true });
+  ok(`rhythms: ${orders} orders over ${Object.keys(RHYTHMS).length} kinds (3 or 4 each), the wide product view second in ${wideSecond}; each dealt, never twice running; six software pages in one folder ran ${seen.join(', ')}; a section plan keeps its order`);
+}
+// deal-2 item 4: a price row takes only the pricing sections of the plans the brief gives (--has plans:<n>, or the row's
+// own words): one price never gets a plan table, two plans a pair, three or more a table of three or more; a pricing kit
+// section of a builder's fragment that names one price joins the one-price row; with no count every pricing section fits
+{
+  const lib4 = await import(pathToFileURL(path.join(root, 'scripts/library.mjs')).href);
+  const kitAll = kitManifestAll(root);
+  const pricing = kitAll.filter((m) => m.form === 'pricing');
+  assert.ok(pricing.length >= 3, 'fewer than three pricing kit sections');
+  for (const m of pricing) assert.ok(lib4.plansOf(m), m.id + ': a pricing kit section names no plan count in needs.plans');
+  assert.deepEqual([lib4.rowPlans({ shows: 'one price and what it buys' }), lib4.rowPlans({ shows: 'three plans side by side' }), lib4.rowPlans({ shows: 'a price list of services' }), lib4.rowPlans({ shows: 'the plans' }, { plans: 2 }), lib4.rowPlans({ shows: 'the plans' })], [1, 2 + 1, null, 2, null]);
+  const row = (shows) => [{ id: 'price', text: 'pricing', family: 'pricing', shows }];
+  const priceDeal = (kind, plans, i, manifest = kitAll, shows = 'the plans') => dealLibrary({ kind, rows: row(shows), content: { ui: true, pictures: true, logos: true, plans }, rand: rng('plans-' + kind + '-' + plans + '-' + i), manifest }).sections.find((s) => s.row === 'price')?.id || null;
+  const classOf = (id) => lib4.planClass(lib4.plansOf(kitAll.find((m) => m.id === id) || {}));
+  const seen = {};
+  for (const kind of ['software', 'service']) for (const plans of [null, 1, 2, 3, 4]) {
+    const got = new Set();
+    for (let i = 0; i < 40; i++) {
+      const id = priceDeal(kind, plans, i);
+      if (plans) assert.ok(id === null || classOf(id) === lib4.planClass(plans), kind + ' with ' + plans + ' plans was dealt ' + id + ' (' + lib4.plansOf(kitAll.find((m) => m.id === id) || {}) + ' plans)');
+      if (id) got.add(id);
+    }
+    seen[kind + ':' + (plans || 'any')] = [...got];
+  }
+  assert.equal(seen['software:1'].length, 0, 'one price was dealt a plan table: ' + seen['software:1']);
+  assert.ok(seen['software:2'].length >= 2 && seen['software:3'].length >= 2, 'two or three plans dealt too few sections ' + JSON.stringify(seen));
+  assert.ok(seen['software:any'].length > seen['software:3'].length, 'with no count every pricing section fits');
+  // the row's own words win over the page's count
+  for (let i = 0; i < 20; i++) assert.equal(priceDeal('software', 3, i, kitAll, 'one price and what it buys'), null, 'a row saying one price was dealt a plan table');
+  // a builder's one-price section (needs.plans 1) is dealt to the one-price row, never to a three-plan row
+  const oneKit = { id: 'sec-pricing-fixture-price-line', form: 'pricing', file: 'assets/sections/x.html', kinds: ['software'], needs: { plans: 1 }, motion: [], summary: 'one price beside the action' };
+  const withOne = [...kitAll, oneKit];
+  assert.ok([...Array(20).keys()].every((i) => priceDeal('software', 1, i, withOne) === oneKit.id), 'the one-price section is not dealt to the one-price row');
+  assert.ok([...Array(40).keys()].every((i) => priceDeal('software', 3, i, withOne) !== oneKit.id), 'the one-price section was dealt to three plans');
+  // a pricing section that names no count is dealt only where the count is unknown
+  const noCount = { ...oneKit, id: 'sec-pricing-fixture-no-count', needs: {} };
+  assert.ok([...Array(40).keys()].every((i) => priceDeal('software', 3, i, [...kitAll, noCount]) !== noCount.id), 'a pricing section with no count was dealt to three plans');
+  // the plan: --has plans:1 prints the one-price line and deals no plan table; plans:2 deals a pair
+  const pd = fs.mkdtempSync(path.join(temp, 'plans-'));
+  fs.mkdirSync(path.join(pd, '.taste-skill'), { recursive: true });
+  const rowsTxt = ['#hero | shows the app window | family hero', '#view | shows the board | family wide-product-view', '#price | shows the plans | family pricing', '#faq | shows questions | family faq', '#close | shows nothing | family closing-action'].join('\n');
+  fs.writeFileSync(path.join(pd, 'sections.txt'), rowsTxt);
+  const planWith = (n, seed) => { const r = spawnSync(process.execPath, [path.join(root, 'scripts/start.mjs'), 'plan', '--seed', seed, '--no-recent', '--redeal', '--page', 'software', '--trade', 'saas', '--has', 'ui,plans:' + n, '--section-plan', path.join(pd, 'sections.txt')], { cwd: pd, encoding: 'utf8', windowsHide: true, timeout: 60000 }); assert.equal(r.status, 0, r.stderr); return { out: r.stdout, p: JSON.parse(fs.readFileSync(path.join(pd, '.taste-skill/plan.json'), 'utf8')) }; };
+  const one = planWith(1, 'plans-one');
+  assert.match(one.out, /^  plans +one price: set it as a price line/m, 'the PLAN does not print the one-price line');
+  assert.ok(!(one.p.patterns?.sections || []).some((s) => s.form === 'pricing' && classOf(s.id) !== 1), 'plans:1 was dealt a plan table: ' + JSON.stringify(one.p.patterns?.sections));
+  const two = planWith(2, 'plans-two');
+  assert.match(two.out, /^  plans +two plans side by side/m);
+  assert.ok((two.p.patterns?.sections || []).filter((s) => s.form === 'pricing').every((s) => classOf(s.id) === 2), 'plans:2 was dealt ' + JSON.stringify(two.p.patterns?.sections));
+  fs.rmSync(pd, { recursive: true, force: true });
+  ok(`pricing by plan count: ${pricing.length} pricing kit sections each name their count; one price ${seen['software:1'].length} plan tables (a one-price section of a fragment always), two plans ${seen['software:2'].join(', ')}, three ${seen['software:3'].join(', ')}, no count ${seen['software:any'].length} sections; the row's words win; the PLAN prints the line of the count`);
+}
+// deal-2 item 7: a repeated client. A plan replacing an earlier plan in the same folder prints the earlier hero,
+// signature and big moment (plan.json records the signature copy.md held), and deals away from them, also when the
+// folder's histories are gone; copy.md still holding the earlier signature is asked for a new one; a kept deal prints none
+{
+  const rd = fs.mkdtempSync(path.join(temp, 'repeat-'));
+  const planR = (seed, ...extra) => { const r = spawnSync(process.execPath, [path.join(root, 'scripts/start.mjs'), 'plan', '--seed', seed, '--no-recent', '--page', 'software', '--trade', 'saas', '--has', 'ui', ...extra], { cwd: rd, encoding: 'utf8', windowsHide: true, timeout: 90000 }); assert.equal(r.status, 0, r.stderr); return { out: r.stdout, p: JSON.parse(fs.readFileSync(path.join(rd, '.taste-skill/plan.json'), 'utf8')) }; };
+  const first = planR('repeat-0');
+  assert.ok(!/^  earlier /m.test(first.out), 'a first plan in a fresh folder names an earlier one');
+  const sig = '#view | the board fills the screen as the week runs past';
+  fs.writeFileSync(path.join(rd, '.taste-skill/copy.md'), 'Signature: ' + sig + '\n');
+  const kept = planR('repeat-0');
+  assert.ok(!/^  earlier /m.test(kept.out), 'a kept deal names an earlier plan');
+  assert.equal(kept.p.signature, sig, 'plan.json does not record the signature copy.md holds');
+  let prev = kept.p; const heroes = [prev.hero], bigs = [prev.big?.id];
+  for (let i = 1; i <= 4; i++) {
+    // from the second repeat on, the folder's histories are gone: only plan.json remembers
+    if (i > 1) for (const f of ['history.json', 'layout-history.json']) fs.rmSync(path.join(rd, '.taste-skill', f), { force: true });
+    const { out, p } = planR('repeat-' + i, '--redeal');
+    const line = out.match(/^  earlier +(.*)$/m)?.[1] || '';
+    assert.ok(line.includes('hero ' + prev.hero), 'the earlier line does not name the earlier hero ' + prev.hero + ': ' + line);
+    assert.ok(line.includes('big moment ' + (prev.big?.id || 'none')), 'the earlier line does not name the earlier big moment: ' + line);
+    assert.ok(line.includes('"' + sig), 'the earlier line does not name the earlier signature: ' + line);
+    assert.notEqual(p.hero, prev.hero, 'repeat ' + i + ': the earlier hero ' + prev.hero + ' dealt again');
+    assert.notEqual(p.big?.id, prev.big?.id, 'repeat ' + i + ': the earlier big moment ' + prev.big?.id + ' dealt again');
+    assert.match(out, /^  signature +copy\.md still holds the earlier plan's signature/m, 'repeat ' + i + ': the plan does not ask for a new signature');
+    heroes.push(p.hero); bigs.push(p.big?.id); prev = p;
+  }
+  // a new signature in copy.md is taken as this page's
+  fs.writeFileSync(path.join(rd, '.taste-skill/copy.md'), 'Signature: #price | one price set large beside the button that buys it\n');
+  const fresh = planR('repeat-5', '--redeal');
+  assert.match(fresh.out, /^  signature +from \.taste-skill\/copy\.md: #price/m);
+  fs.rmSync(rd, { recursive: true, force: true });
+  ok(`a repeated client: the plan names the earlier hero, signature and big moment and deals away from them, histories gone or not (heroes ${heroes.join(', ')}; big moments ${bigs.join(', ')}); the earlier signature in copy.md asks for a new one; a kept deal names none`);
+}
+// the section builders' fragments (assets/sections/manifest-sec-<n>.json, assets/parts/parts-sec-<n>.json) are read and
+// their forms dealt where the page's type fits: one fixture kit section per form a builder adds, each dealt on a row of
+// its form on a page of its kind, never on a kind it does not list; a parts fragment as { parts } or a bare array joins
+// the nav, footer and close decks
+{
+  const { partsDeck } = await import(pathToFileURL(path.join(root, 'scripts/lib/parts.mjs')).href);
+  const bd = fs.mkdtempSync(path.join(temp, 'builders-'));
+  fs.mkdirSync(path.join(bd, 'assets/sections'), { recursive: true }); fs.mkdirSync(path.join(bd, 'assets/parts'), { recursive: true });
+  fs.copyFileSync(path.join(root, 'assets/sections/manifest.json'), path.join(bd, 'assets/sections/manifest.json'));
+  fs.copyFileSync(path.join(root, 'assets/parts/manifest.json'), path.join(bd, 'assets/parts/manifest.json'));
+  // form: [kind, row family, row shows, needs]
+  const FORMS = {
+    'feature-list': ['software', 'features', 'what the app does', {}], 'product-view': ['software', 'wide-product-view', 'the board', { ui: 1 }],
+    'product-tour': ['software', 'steps', 'set up in three steps in the app', { ui: 1 }], 'photo-story': ['place', 'story', 'the room at night', { photos: 1 }],
+    contact: ['service', 'contact', 'write to us', {}], integrations: ['software', 'integrations', 'works with your tools', {}], security: ['software', 'security', 'security and privacy', {}],
+    careers: ['software', 'careers', 'open roles', {}], events: ['place', 'events', 'the classes this season', {}], gallery: ['place', 'gallery', 'photos of the rooms', { photos: 3 }],
+    about: ['service', 'about', 'about the studio', {}], team: ['service', 'team', 'the team', { photos: 3 }], 'menu-offer': ['place', 'menu', 'the menu', {}],
+    booking: ['place', 'booking', 'book a table', {}], 'visit-map': ['place', 'visit', 'find us: the address and hours', {}], bento: ['software', 'bento', 'what the app does', {}],
+    pricing: ['software', 'pricing', 'three plans', { plans: 3 }], comparison: ['software', 'comparison', 'us versus the spreadsheet', {}],
+    testimonial: ['service', 'testimonial', 'what clients say', {}], logos: ['software', 'logos', 'customers\' logos', { logos: 6 }],
+  };
+  const frag = Object.entries(FORMS).map(([form, [kind, , , needs]]) => ({ id: 'sec-fixture-' + form, file: 'assets/sections/sec-fixture-' + form + '.html', form, kinds: [kind], needs, motion: [], summary: 'a fixture ' + form }));
+  fs.writeFileSync(path.join(bd, 'assets/sections/manifest-sec-9.json'), JSON.stringify(frag));
+  const kitB = kitManifestAll(bd);
+  for (const e of frag) assert.ok(kitB.some((m) => m.id === e.id), e.id + ' of manifest-sec-9.json was not read');
+  const content = { ui: true, pictures: true, logos: true, figures: true, plans: 3 };
+  const counts = {};
+  for (const [form, [kind, family, shows]] of Object.entries(FORMS)) {
+    let n = 0, elsewhere = 0;
+    const other = kind === 'place' ? 'software' : 'place';
+    for (let i = 0; i < 60; i++) {
+      const rows = [{ id: 'r', text: shows, family, shows }];
+      if (dealLibrary({ kind, rows, content, rand: rng('builders-' + form + '-' + i), manifest: kitB }).sections[0]?.id === 'sec-fixture-' + form) n++;
+      if (dealLibrary({ kind: other, rows, content, rand: rng('builders-x-' + form + '-' + i), manifest: kitB }).sections[0]?.id === 'sec-fixture-' + form) elsewhere++;
+    }
+    assert.ok(n >= 1, 'the builders\' ' + form + ' section was never dealt in 60 deals on its own row and kind');
+    assert.equal(elsewhere, 0, 'the builders\' ' + form + ' section was dealt on a ' + other + ' page');
+    counts[form] = n;
+  }
+  // the parts fragments: { parts } and a bare array
+  const part = (id, p) => ({ id, part: p, file: 'assets/parts/' + id + '.html', kinds: ['software', 'service'], needs: {}, motion: [], summary: 'a fixture ' + p });
+  fs.writeFileSync(path.join(bd, 'assets/parts/parts-sec-9.json'), JSON.stringify({ parts: [part('nav-fixture-rail', 'nav'), part('footer-fixture-index', 'footer')] }));
+  fs.writeFileSync(path.join(bd, 'assets/parts/parts-sec-10.json'), JSON.stringify([part('close-fixture-line', 'close')]));
+  const deck = partsDeck(bd);
+  for (const id of ['nav-fixture-rail', 'footer-fixture-index', 'close-fixture-line']) assert.ok(deck.some((e) => e.id === id), id + ' of a parts fragment was not read');
+  fs.rmSync(bd, { recursive: true, force: true });
+  // every form a builder adds stands in an order of some kind, or is reached from a section plan's family
+  ok(`the builders' fragments: ${Object.keys(FORMS).length} forms each dealt on its own row and kind (${Object.entries(counts).map(([f, n]) => f + ' ' + n).join(', ')} of 60), never on another kind; parts fragments as { parts } or a bare array join the decks`);
+}
 // one more section keeps the deal (r11 Pebble: re-running the plan with one more section dealt everything again); another
 // input still deals a new one
 {
@@ -537,7 +812,7 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
 // a pinned steps section only on a row that has steps (r11 Pebble: one streak grid was dealt the sticky product tour and
 // its three short facts became tabs)
 {
-  const man = JSON.parse(fs.readFileSync(path.join(root, 'assets/sections/manifest.json'), 'utf8'));
+  const man = kitManifestAll();
   const single = { id: '#streaks', family: 'wide-product-view', shows: 'the streak grid', text: 'four weeks of pebble rows per habit, one habit selected with its detail' };
   const steps = { id: '#call', family: 'wide-product-view', shows: 'the call clock', text: 'one call in four minutes: each step a moment of the call' };
   const tour = 'sec-sticky-notched-media-beside-text-steps';
@@ -615,7 +890,7 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
 // scene's row no kit section, pattern or move that pins; without the scene there, the same row takes one
 {
   const { kitPins, patternPins, PIN_MOVES } = await import('../skills/taste-skill/scripts/library.mjs');
-  const man = JSON.parse(fs.readFileSync(path.join(root, 'assets/sections/manifest.json'), 'utf8'));
+  const man = kitManifestAll();
   const pats = new Map(Object.values(JSON.parse(fs.readFileSync(path.join(root, 'library/patterns.json'), 'utf8')).families).flat().map((x) => [x.id, x]));
   const rows = [{ id: '#intro', family: 'statement', shows: 'one sentence about the tool', text: 'what it is' },
     { id: '#how', family: 'steps', shows: 'the four steps of a set-up', text: 'set up in four steps, one after the other' },

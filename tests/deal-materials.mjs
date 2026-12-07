@@ -156,7 +156,8 @@ for (let i = 0; i < 3; i++) assert.equal(planned('software','--has','ui','--hero
 assert.equal(planned('place','--hero','photo').hero,'photo');
 assert.throws(() => planned('software','--has','ui','--hero','nonsense'), error => error.status === 2 && /--hero needs one of .*statement/.test(error.stderr));
 assert.throws(() => cli('assets/layout/deal.mjs','--type','software','--hero','nonsense','--json'), error => error.status === 2 && /unknown --hero nonsense/.test(error.stderr));
-assert.equal(planned('gaming','--has','setting').effect,null);
+// the photograph hero (one of two a game with a setting is dealt since deal-1's even deal) owns its first screen
+assert.equal(planned('gaming','--has','setting','--hero','photo').effect,null);
 const richPlan = planned('software','--has','ui,views:2,steps,logos:6,questions,periods:2,pictures:2,compare,code,film','--seed','5');
 const sparsePlan = planned('place','--has','views:1,logos:5,periods:1,pictures:1');
 for (const id of ['feature-tabs','step-rail','logo-row','accordion','price-toggle','snap-gallery','compare','copy-button','video-inview']) {

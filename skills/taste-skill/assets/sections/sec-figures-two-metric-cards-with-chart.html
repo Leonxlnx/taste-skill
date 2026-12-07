@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-figures-two-metric-cards-with-chart</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-figures-two-metric-cards-with-chart: a heading and a line, then two metric cards side by side on six columns each, built
+   as the product's own UI: a label, one headline number just under the h2 size with its change beside it, a single-series line chart
+   in the accent over a soft fill with four month labels, and three small rows under it (a name and a value, spaced,
+   no rules). One hue, one face, tabular numerals, a thin ring and no shadow. The charts draw from left to right as
+   the cards arrive (a clip that opens, 1.2s, ease-out; still and complete without motion), the headline numbers count
+   up once. One column under 760px. Real figures from the product, each chart with its headline number above it. */
+[data-pattern="sec-figures-two-metric-cards-with-chart"] {
+  & .head p { color: var(--muted); }
+  & .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); list-style: none; margin-inline: 0; margin-bottom: 0; padding: 0; }
+  & .cards > li { display: grid; gap: var(--s-5); padding: var(--s-6); border-radius: var(--r-lg); background: var(--surface); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 7%, transparent); font-family: var(--font-text); }
+  & .lbl { font-size: var(--t-small); font-weight: 500; color: var(--muted); }
+  & .top { display: flex; align-items: baseline; gap: var(--s-4); margin-top: calc(-1 * var(--s-3)); }
+  & .num { font-size: calc(var(--t-h2) * .9); line-height: 1; font-weight: 500; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+  & .num small { font-size: .45em; letter-spacing: 0; margin-left: .12em; font-weight: 400; color: var(--muted); }
+  & .chg { font-size: var(--t-small); color: var(--muted); font-variant-numeric: tabular-nums; }
+  & .chart { display: block; width: 100%; height: auto; aspect-ratio: 560 / 168; overflow: visible; color: var(--accent); }
+  & .chart .ln { fill: none; stroke: currentColor; stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+  & .chart .ar { fill: currentColor; opacity: .1; }
+  & .chart .dot { fill: currentColor; }
+  & .months { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-top: calc(-1 * var(--s-3)); }
+  & dl { margin: var(--s-2) 0 0; display: grid; gap: var(--s-3); font-size: var(--t-small); }
+  & dl > div { display: flex; justify-content: space-between; gap: var(--s-4); }
+  & dt { color: var(--muted); }
+  & dd { margin: 0; font-weight: 500; font-variant-numeric: tabular-nums; }
+}
+html.m-live [data-pattern="sec-figures-two-metric-cards-with-chart"] .cards > li .chart { clip-path: inset(-8px 100% -8px -8px); transition: clip-path 1200ms var(--m-out-ease) 250ms; }
+html.m-live [data-pattern="sec-figures-two-metric-cards-with-chart"] .cards.is-in > li .chart { clip-path: inset(-8px -8px -8px -8px); }
+@media (max-width: 759px) {
+  [data-pattern="sec-figures-two-metric-cards-with-chart"] { & .cards { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); } & .cards > li { padding: var(--s-5); } }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-figures-two-metric-cards-with-chart" class="brand-sw ground-base">
+  <div class="wrap">
+    <div class="section-head head">
+      <h2 data-reveal="lines">The close, measured every month</h2>
+      <p data-reveal="up">Medians across all 1,400 customers, January to September 2026.</p>
+    </div>
+    <ul class="cards" data-reveal="stagger">
+      <li>
+        <div class="lbl">Days to close</div>
+        <div class="top"><div class="num"><span data-reveal="count">4.2</span><small>days</small></div><div class="chg">from 9.6 in January</div></div>
+        <svg class="chart" viewBox="0 0 560 168" preserveAspectRatio="none" role="img" aria-label="Days to close fell from 9.6 in January to 4.2 in September">
+          <path class="ar" d="M0 18 70 34 140 52 210 60 280 88 350 104 420 118 490 132 560 140V168H0Z"/>
+          <path class="ln" d="M0 18 70 34 140 52 210 60 280 88 350 104 420 118 490 132 560 140"/>
+        </svg>
+        <div class="months" aria-hidden="true"><span>Jan</span><span>Mar</span><span>Jun</span><span>Sep</span></div>
+        <dl>
+          <div><dt>Fastest team</dt><dd>1.5 days</dd></div>
+          <div><dt>Entities per close</dt><dd>3.4</dd></div>
+          <div><dt>Reopened after sign-off</dt><dd>0.8%</dd></div>
+        </dl>
+      </li>
+      <li>
+        <div class="lbl">Lines matched without a person</div>
+        <div class="top"><div class="num"><span data-reveal="count">94</span><small>%</small></div><div class="chg">from 71% in January</div></div>
+        <svg class="chart" viewBox="0 0 560 168" preserveAspectRatio="none" role="img" aria-label="Automatic matching rose from 71 percent in January to 94 percent in September">
+          <path class="ar" d="M0 138 70 126 140 120 210 96 280 84 350 62 420 48 490 36 560 26V168H0Z"/>
+          <path class="ln" d="M0 138 70 126 140 120 210 96 280 84 350 62 420 48 490 36 560 26"/>
+        </svg>
+        <div class="months" aria-hidden="true"><span>Jan</span><span>Mar</span><span>Jun</span><span>Sep</span></div>
+        <dl>
+          <div><dt>Bank lines a month</dt><dd>18.2 million</dd></div>
+          <div><dt>Banks with direct feeds</dt><dd>38</dd></div>
+          <div><dt>Feeds in by</dt><dd>06:00</dd></div>
+        </dl>
+      </li>
+    </ul>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

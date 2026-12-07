@@ -894,7 +894,8 @@ async function dealDrift(html, dot, kind, page, frame, source) {
   if (k) {
     const lastOf = key => (Array.isArray(L[`${k}:${key}`]) ? L[`${k}:${key}`].slice(-1)[0] : null);
     const close = lastOf('close');
-    if (close && !new RegExp(`\\bclose--${reEsc(close.replace(/^close-/, ''))}\\b`).test(live) && !(close === 'close-form' && COMP_MARK['close-form'][0].test(live))) {
+    // (a close of the deck that is no starter class, assets/parts or a kit close-cta section, carries its id as data-part or data-pattern)
+    if (close && !new RegExp(`\\bclose--${reEsc(close.replace(/^close-/, ''))}\\b`).test(live) && !new RegExp(`\\sdata-(?:part|pattern)\\s*=\\s*["']?${reEsc(close)}(?![\\w-])`).test(live) && !(close === 'close-form' && COMP_MARK['close-form'][0].test(live))) {
       const builtClose = (live.match(/\bclose--(\w+)/) || [])[1];
       warns.push({ check: 'deal-drift', where: `close ${builtClose ? 'close-' + builtClose : 'none'}`, msg: `the deal dealt the close ${close}; the page builds ${builtClose ? 'close-' + builtClose : 'no dealt close'}${builtClose === 'form' ? ' (close-form only when the last section is the booking form)' : ''}`, fix: close === 'close-type' ? 'the closing section\'s default <div class="closing__cta close--type"> of <skill>/assets/starter.html' : `the <template data-part="${close}"> of <skill>/assets/starter.html in the last section of main` });
     }

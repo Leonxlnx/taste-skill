@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-figures-crowned-by-meaning-glyphs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-figures-crowned-by-meaning-glyphs: on the dark ground a heading, then three very large figures across the twelve columns,
+   each crowned by one line glyph that says which way the figure points (down for a saving, up for a gain, a tick for a
+   promise kept), drawn in the ink colour at 96px in a thin line from the kit's one icon set (ui, Lucide). Under each
+   glyph the figure just under the h2 size in the display face (a figure never outgrows the headings), counted up once, and one
+   line of label; the columns arrive in turn and each glyph draws
+   in after its figure. Under 760px the three stand one under another, glyph and figure on one line. Three figures
+   with a direction; a figure without one belongs in another figures section. */
+[data-pattern="sec-figures-crowned-by-meaning-glyphs"] {
+  & .figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); list-style: none; margin-inline: 0; margin-bottom: 0; padding: 0; }
+  & .figs li { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-5); }
+  & .figs svg { width: 96px; height: 96px; margin-top: -8px; }
+  & .fig { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: calc(var(--t-h2) * .9); line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  & .fig small { font-size: .5em; letter-spacing: 0; margin-left: .06em; }
+  & .figs p { color: var(--muted); font-size: var(--t-lead); line-height: 1.45; max-width: 22ch; }
+}
+@media (max-width: 759px) {
+  [data-pattern="sec-figures-crowned-by-meaning-glyphs"] {
+    & .figs { grid-template-columns: minmax(0, 1fr); gap: var(--s-7); }
+    & .figs li { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: var(--s-4); row-gap: var(--s-3); align-items: center; }
+    & .figs svg { width: 40px; height: 40px; margin: 0; }
+    & .figs p { grid-column: 2; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-figures-crowned-by-meaning-glyphs" class="brand-service ground-inverse">
+  <div class="wrap">
+    <h2 data-reveal="lines">Measured after people move in</h2>
+    <ul class="figs" data-reveal="stagger">
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17 13.5 8.5l-5 5L2 7"/><path d="M16 17h6v-6"/></svg>
+        <div class="fig"><span data-reveal="count">38</span><small>%</small></div>
+        <p>less energy than the building code allows.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 7 13.5 15.5l-5-5L2 17"/><path d="M16 7h6v6"/></svg>
+        <div class="fig"><span data-reveal="count">2.1</span><small>×</small></div>
+        <p>the daylight of the homes they replaced.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        <div class="fig"><span data-reveal="count">31</span></div>
+        <p>schools handed over on the agreed day.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-logos-award-counts-as-display-lines</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-logos-award-counts-as-display-lines: the studio's awards as four lines of display type, one award a line: the count as a
+   numeral in the first two columns, the award's name beside it at the same size, and the years it was won at the
+   right edge in small text on the line's baseline. No logos, laurels or rules: the counts are the proof and the type
+   is the picture. Lines rise one after another (data-reveal="stagger") and the counts count up once; a line steps to
+   full ink under the pointer while the others step back. On a phone the years go under the name. Three to five
+   awards, counted honestly; an award won once belongs in a sentence, not here. */
+[data-pattern="sec-logos-award-counts-as-display-lines"] {
+  & .lines { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-5); }
+  & .lines li { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: baseline; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(34px, 6vw, 88px); line-height: 1; transition: color var(--m-state) var(--m-ease); }
+  & .lines:hover li:not(:hover) { color: color-mix(in oklab, var(--ink) 46%, var(--bg)); }
+  & .n { grid-column: 1 / span 2; font-variant-numeric: tabular-nums; }
+  & .what { grid-column: 3 / span 8; white-space: nowrap; }
+  & .when { grid-column: 11 / -1; justify-self: end; font-family: var(--font-text); font-weight: 400; letter-spacing: 0; font-size: var(--t-small); line-height: 1.4; color: var(--muted); white-space: nowrap; }
+}
+@media (max-width: 759px) {
+  [data-pattern="sec-logos-award-counts-as-display-lines"] { & .lines { gap: var(--s-5); } & .lines li { grid-template-columns: 2.2ch minmax(0, 1fr); column-gap: var(--s-3); } & .n, & .what { grid-column: auto; } & .what { white-space: normal; } & .when { grid-column: 2; justify-self: start; margin-top: var(--s-2); } }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-logos-award-counts-as-display-lines" class="brand-studio ground-base">
+  <div class="wrap">
+    <h2 class="sr-only">Awards</h2>
+    <ol class="lines" data-reveal="stagger">
+      <li><span class="n" data-reveal="count">14</span><span class="what">Red Dot awards</span><span class="when">2016 to 2025</span></li>
+      <li><span class="n" data-reveal="count">9</span><span class="what">D&amp;AD pencils</span><span class="when">2018 to 2025</span></li>
+      <li><span class="n" data-reveal="count">6</span><span class="what">Type Directors Club</span><span class="when">2019 to 2024</span></li>
+      <li><span class="n" data-reveal="count">3</span><span class="what">Visuelt gold</span><span class="when">2021, 2023, 2025</span></li>
+    </ol>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
