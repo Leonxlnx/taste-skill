@@ -169,7 +169,8 @@
     "bleed": false,
     "h1": "display",
     "height": "screen"
-   }
+   },
+   "held": "out of the deal: at display its picture, wider than half the container, starts on the step (column 6) and reaches only the right line (container-edges SR-6); its stepped headline itself is accepted; dealt again once the picture is rebuilt"
   },
   {
    "id": "wordmark-poster",
@@ -250,7 +251,8 @@
     "bleed": false,
     "h1": "display",
     "height": "screen"
-   }
+   },
+   "held": "out of the deal: on a page its name runs under the header and off the left line, and at 291px it passes the 160px an expressive page allows (hero-screen, container-edges, display-type); dealt again once rebuilt"
   },
   {
    "id": "type-over-panel",
@@ -259,7 +261,7 @@
    "demo": "hero-type-over-panel.html",
    "job": "Type and picture overlap on purpose. One picture panel stands on columns 7 to 12; two headline lines, set left, run from the left line across the panel's left edge by a quarter to a third of its width. The lead and the buttons stand at the foot of the left columns. Set --hc-n on the section to the characters of the longer line and break the lines with one <br>. The picture has a calm, even area where the letters cross.",
    "types": {
-    "product": 3,
+    "product": 0,
     "service": 2,
     "place": 2,
     "software": 0,
@@ -407,7 +409,8 @@
     "bleed": false,
     "h1": "display",
     "height": "screen"
-   }
+   },
+   "held": "out of the deal: on a page its lettered name starts under the header and off the left line, the hero has no button, and its side picture carries a caption (cta, hero-screen, container-edges, visual-caption, split-pair); dealt again once rebuilt"
   },
   {
    "id": "masthead",

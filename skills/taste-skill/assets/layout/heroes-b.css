@@ -236,7 +236,7 @@ main > .hero--object-flank { height: clamp(calc(var(--vh100, 100svh) * .72 + 2px
 .hb-flank__buy { display: flex; align-items: center; gap: var(--s-4); justify-self: end; }
 .hb-flank__price { display: grid; text-align: right; font-size: var(--t-body); font-weight: 500; font-variant-numeric: tabular-nums; }
 .hb-flank__price small { font-size: var(--t-small); font-weight: 400; color: var(--muted); }
-.hero--object-flank .btn { height: var(--btn-h-sm); padding-inline: var(--s-4); font-size: var(--t-small); }
+.hero--object-flank .btn { padding-inline: var(--s-5); }   /* the kit button height: one button height a page (button-styles) */
 @media (max-width: 1023px) {
   .hb-flank__obj { top: 10%; bottom: 14%; }
   .hb-flank { align-items: end; padding-bottom: var(--s-7); }
