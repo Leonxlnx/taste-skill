@@ -801,6 +801,80 @@
     "the name repeated large in the header beside it",
     "a mark with fills, gradients or a second colour: one stroke colour"
    ]
+  },
+  {
+   "id": "keyart-lockup",
+   "name": "Key art with the title lockup",
+   "from": "Game and film sites whose first screen is the key art with the title logo large on it, a release line under the logo and a row of platforms near the foot",
+   "demo": "hero-keyart-lockup.html",
+   "job": "The key art fills the screen. The title stands on its upper, plainer part as a lockup: a small spaced line over one huge word at 165px (the h1), the release line under it. One button and one line of platforms named in type stand on the foot of the art.",
+   "types": {
+    "gaming": 3,
+    "product": 1
+   },
+   "needs": [
+    "art|film|setting",
+    "a title and a release date"
+   ],
+   "avoid": [],
+   "h1": {
+    "token": "--lya-display",
+    "size": [
+     165,
+     58
+    ],
+    "leading": 0.9,
+    "lines": [
+     2,
+     2
+    ],
+    "maxChars": 16,
+    "maxCharsAt": {
+     "display": 16,
+     "large": 20
+    }
+   },
+   "scales": [
+    "display",
+    "large"
+   ],
+   "aligns": [
+    "centre"
+   ],
+   "grid": {
+    "art": "full bleed from the top edge to the fold: the client key art, or a drawing in the game style as an inline svg that slices to the screen; its upper half plainer and darker than the rest",
+    "lockup": "centred, 32 under the header: a small line (a fifth of the size, .32em apart) over one word of 4 to 8 letters; 24 under it the release line (48ch at most)",
+    "foot": "centred, 48 above the fold: one button, 24 under it one line of platforms in the small text size",
+    "below": "the same on a phone: the word at 58px, the button as wide as the column"
+   },
+   "at1440": {
+    "hero": "900px tall. Content edges at x 80 and 1360.",
+    "h1": "165px on 1 line. Box 422 × 249px at x 509, y 104.",
+    "lead": "20px on 1 line, 577px wide.",
+    "picture": "1440 × 900px at x 0, y 0."
+   },
+   "at390": {
+    "hero": "844px tall. Content edges at x 24 and 366.",
+    "h1": "58px on 1 line. Box 156 × 88px at x 117, y 104.",
+    "lead": "18px on 2 lines, 342px wide.",
+    "picture": "390 × 788px at x 0, y 56."
+   },
+   "moment": "none: the art is the hero; the header is clear over the picture from 640px up and becomes the opaque bar when the hero has scrolled away (heroes-a.js; data-header=\"bar\" keeps the bar)",
+   "moments": [],
+   "grounds": [
+    {
+     "id": "photo"
+    }
+   ],
+   "effects": [],
+   "mistakes": [
+    "a pitch paragraph on top of the art",
+    "store badges of different heights: name the platforms in type",
+    "the lockup over the main figure of the art",
+    "a big word of more than eight letters at this size",
+    "an abstract effect or a pattern instead of the game world",
+    "two or three buttons in a row"
+   ]
   }
  ]
 }
