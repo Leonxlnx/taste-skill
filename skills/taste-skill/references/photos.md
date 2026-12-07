@@ -28,7 +28,7 @@ with generated textures, noise, glaze swatches, gradients or drawn squares: a gr
 swatches, not products (round 13: a stoneware shop showed four glaze-noise squares for its plates). Do one of these:
 
 1. **Photographs of the same kind of goods as marked stand-ins**: plain stoneware plates for a potter, from the library
-   (`photos.mjs pick --trade shop`) or a live search (`photos.mjs search "stoneware plate" --out .`), unbranded, each
+   where it holds them or a live search (`photos.mjs search "stoneware plate" --out .`), unbranded, each
    looked at full size, `data-source="stand-in"` on the image, credited in the one footer line, and each listed under
    "Client must supply" with the photograph of the client's own piece to shoot in its place.
 2. **The product's real shape drawn**, only on a page whose picture language is drawings (`craft.md`, Drawn objects),

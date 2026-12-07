@@ -296,6 +296,11 @@
 //              with more than 12 labels or 3 under 12px), mockup-words (a phone screen over 70 words, a window over
 //              150), hero-empty-column (a split hero's text column more than 160px blank beside its picture, 200 a
 //              side when centred), each FAIL; --no-finish
+//   added in 2.5.4 (round 13's pictures and phone, in tabs of their own at 1440 and 390: scripts/picture-phone-checks.mjs)
+//   pictures2  line-diagram (on a page of photographs an svg drawn in strokes or a CSS group of outlined circles or dots
+//              FAIL, leader lines WARN), product-texture (a product grid pictured by textures, WARN); --no-pictures2
+//   phone2     bar-covers (a fixed or sticky bar other than the top bar over text or a product window at 390 or 1440, at
+//              any position walked), phone-cut (at 390 a line of text cut at the screen's edge), each FAIL; --no-phone2
 // Then the first screen at 1280, 1152, 1024, 896 and 768 for cut text, spills, overflow and nav faults (--no-sweep
 // skips it). Chrome runs headless on the CPU (--disable-gpu --use-angle=swiftshader), one Chrome at a time, and never
 // lets a page hold more than 4 live WebGL contexts: past 4 it frees the oldest one far off screen, or refuses the new

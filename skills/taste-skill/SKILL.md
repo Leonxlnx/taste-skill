@@ -359,6 +359,8 @@ For your eyes first, then the gate (its check ids in brackets):
   words in an empty band; no content cut or hidden to fit [section-height, empty-area,
   still-wrong].
 - **Air and grounds:** one ground is sufficient; 128px between sections at 1440; headings in two lines at most [section-air, empty-band].
+- **A designed phone layout:** the h1 in two lines at 390 too; steps and rows reflow, never cut at the edge; one bar
+  at the top, no dock, bottom bar or floating pill over the words [heading-lines, phone-cut, bar-covers].
 - **Equal text edges,** with the page inside the viewport [container-edges, right-edge,
   spill, off-viewport].
 - **Photo-led pages** take a picture to a screen edge after the hero and keep runs of boxed picture sections to two [boxed-run].
