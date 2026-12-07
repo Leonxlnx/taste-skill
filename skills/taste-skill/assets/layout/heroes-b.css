@@ -64,31 +64,25 @@
 /* ------------------------------------------------------------ split-halves
    Two halves edge to edge under the bar, no gutter: the photograph x 0-720 and a flat field of the brand colour
    x 720-1440 holding the words, left on column 8 (x 841) and centred in the height: h1 84px on two lines, a line,
-   two buttons, and the address and hours at the foot of the words. Built on the kit's colour-half composition so
-   the gate reads it: section.colour-half.ground-brand > .edge-photo (the left half) and .wrap > .hero-text.edge-copy
-   (columns 8-12). The field is the brand colour deepened to oklch lightness .45 at most so the white words keep 7:1
-   whatever accent is dealt; the buttons on it are white and outlined white. The h1 is capped at 16.5cqi of its
-   column so it keeps two lines at 1024. Below 1024 the halves stack: the photograph first (40% of a tablet's
-   screen, 32% of a phone's), then the field, the hero as tall as that. On a desktop the hero is 95% of the screen, the
-   next section's ground under it. */
-main > .hero--split-halves { height: calc(var(--vh100, 100svh) * .95); min-height: 600px; padding: var(--nav) 0 0;   /* 95% of the screen: a half picture that is not full bleed ends over the hero content line, 24px above the fold (SR-1 T4) */
-  --bg: oklch(from var(--p-accent) min(l, .45) c h); --ink: #ffffff; --accent: #ffffff; --action: #ffffff; --action-ink: oklch(from var(--p-accent) min(l, .45) c h); }
+   the page's own button pair, and the address and hours at the foot of the words. Built on the kit's colour-half
+   composition so the gate reads it: section.colour-half > .edge-photo (the left half) and .wrap > .hero-text.edge-copy
+   (columns 8-12). The field is the accent mixed into the page's ground (14%): the page's ink, muted words and its
+   own two buttons stand on it as they do on the page, light or dark, so the hero brings no button look of its own.
+   The h1 is capped at 16.5cqi of its column so it keeps two lines at 1024. Below 1024 the halves stack: the
+   photograph first (40% of a tablet's screen, 32% of a phone's), then the field, the hero as tall as that. On a
+   desktop the hero is 95% of the screen, so the half photograph ends over the hero's content line, 24px above the fold. */
+:root main > .hero.hero.hero--split-halves { height: calc(var(--vh100, 100svh) * .95); min-height: 600px; padding: var(--nav) 0 0;   /* (0,4,1): above layout.css's full screen for a large hero without a .hero__media; the half picture must end 24px over the fold (SR-1 T4) */
+  --hb-field: color-mix(in oklab, var(--p-accent) 14%, var(--p-bg)); background: var(--hb-field); }
 main > .hero--split-halves > .edge-photo { top: var(--nav); height: auto; bottom: 0; overflow: hidden; }
 .hb-halves__pic img { width: 100%; height: 100%; object-fit: cover; object-position: var(--ly-pos, 50% 50%); }
 main > .hero--split-halves > .wrap { height: 100%; }
 .hero--split-halves .hb-halves__in { container-type: inline-size; height: 100%; min-height: 0; padding-block: var(--s-7); justify-content: center; gap: 0; }
-:root:root .hero.hero.hero--split-halves h1 { font-size: min(var(--hb-h1-halves), 16.5cqi); line-height: .98; width: auto; max-width: 9em; color: inherit; letter-spacing: -0.025em; text-wrap: balance; }
+:root:root .hero.hero.hero--split-halves h1 { font-size: min(var(--hb-h1-halves), 16.5cqi); line-height: .98; width: auto; max-width: 9em; letter-spacing: -0.025em; text-wrap: balance; }
 .hero--split-halves .hero__lead { max-width: 30ch; margin-top: var(--s-6); }
 .hero--split-halves .btn-row { margin-top: var(--s-7); }
 .hb-halves__hours { margin-top: var(--s-8) !important; font-size: var(--t-small); line-height: 1.6; color: var(--ink); }
-/* the buttons on the field: white and outlined white (system.css gives a brand ground the inverse action, which may
-   be the accent itself and vanish on its own colour) */
-:root .hero.hero--split-halves .btn.btn--primary { background: #ffffff; color: oklch(from var(--p-accent) min(l, .45) c h); border-color: transparent; }
-:root .hero.hero--split-halves .btn.btn--primary:hover { background: color-mix(in oklab, #ffffff 88%, var(--p-accent)); }
-:root .hero.hero--split-halves .btn.btn--secondary { background: transparent; color: #ffffff; border: 1px solid rgb(255 255 255 / .72); }
-:root .hero.hero--split-halves .btn.btn--secondary:hover { background: rgb(255 255 255 / .12); }
 @media (max-width: 1023px) {   /* a portrait tablet and a phone: the photograph on top, the field under it */
-  main > .hero--split-halves { height: auto; min-height: var(--vh100, 100svh); max-height: none; display: flex; flex-direction: column; }
+  :root main > .hero.hero.hero--split-halves { height: auto; min-height: var(--vh100, 100svh); max-height: none; display: flex; flex-direction: column; }
   main > .hero--split-halves > .edge-photo { position: relative; inset: auto; top: auto; flex: none; width: 100%; height: 40svh; aspect-ratio: auto; }
   main > .hero--split-halves > .wrap { flex: 1 1 auto; height: auto; display: flex; }
   .hero--split-halves .hb-halves__in { width: 100%; margin: 0; padding-block: var(--s-8); }

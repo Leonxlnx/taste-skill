@@ -96,7 +96,7 @@
    "name": "Two full halves, edge to edge",
    "from": "Shops, bakeries, roasters, studios and events that cut the first screen into two halves: one photograph, one flat field of the brand colour holding the words; no gutter",
    "demo": "hero-split-halves.html",
-   "job": "The screen under the bar is two halves that each run to their own edge: the client's photograph (it must work square or 4:5) and a flat field of the brand colour (deepened so white words keep 7:1) with the h1 at 84px on two lines, one line, two buttons (white, and outlined white) and the address and hours, left on column 8 and centred in the height. The cut is a hard line on the centre. Built on the kit's colour-half composition so the gate reads the halves.",
+   "job": "The screen under the bar is two halves that each run to their own edge: the client's photograph (it must work square or 4:5) and a flat field of the brand colour (the accent mixed 14% into the page's ground, so the page's own ink and buttons stand on it, light or dark) with the h1 at 84px on two lines, one line, the page's own button pair and the address and hours, left on column 8 and centred in the height. The cut is a hard line on the centre. Built on the kit's colour-half composition so the gate reads the halves; the hero is 95% of a desktop screen so the half photograph ends over the hero's content line.",
    "types": {
     "place": 2,
     "product": 2,
@@ -125,18 +125,18 @@
     }
    },
    "grid": {
-    "markup": "section.hero.hero--split-halves.colour-half.ground-brand > .edge-photo (the photograph) + .wrap > .hero-text.edge-copy (the words): the kit's colour-half, which the gate's edge-picture and edge-words rules read",
+    "markup": "section.hero.hero--split-halves.colour-half > .edge-photo (the photograph) + .wrap > .hero-text.edge-copy (the words): the kit's colour-half, which the gate's edge-picture and edge-words rules read",
     "photo": "x 0-720 from under the bar to the hero's foot (.edge-photo, top: the nav), object-fit cover (set --ly-pos so the subject survives the square); on a desktop the hero is 95% of the screen, so the half picture ends over the content line 24px above the fold (the gate's SR-1 T4 FAILs a half picture on the fold)",
-    "field": "the section's ground: oklch(from the accent, lightness .45 at most) with white ink, so any dealt accent holds 7:1; the words on columns 8-12 (x 841), centred in the height",
+    "field": "the section's own ground: color-mix(in oklab, the accent 14%, the page's ground), no ground class (a ground-brand or ground-inverse field turns the buttons into a second look); the words on columns 8-12 (x 841), centred in the height",
     "h1": "min(84px, 16.5cqi of the words' column): 84 at 1440, 57 at 1024, two lines",
-    "actions": "two kit buttons: the primary white with the field's colour as its words, the secondary outlined white (overriding system.css's brand-ground pair, whose inverse action may be the accent itself); then the address and hours in 14px",
+    "actions": "the page's own pair (.btn--primary and .btn--secondary, untouched), then the address and hours in 14px",
     "below": "under 1024 the halves stack: the photograph first (40% of a tablet's screen, 32% of a phone's), then the field, the hero as tall as that"
    },
    "at1440": {
     "hero": "855px tall (95% of the screen): the photograph 720 x 783 at x 0, y 72; the field the right half; the next section's ground under both.",
     "h1": "84px on 2 lines. Box 519 x 165px at x 841, y 220.",
     "lead": "20px on 3 lines, 385 wide.",
-    "actions": "two 44px buttons 48px under the lead; the address and hours 64px under them."
+    "actions": "two 44px buttons (the page's pair) 48px under the lead; the address and hours 64px under them."
    },
    "at390": {
     "hero": "844px tall: the photograph 390 x 270 under the bar, the field below it.",
@@ -153,8 +153,9 @@
     "both halves pictures with words on one: that is the diptych",
     "a cut that is not on the centre (or a clean 40/60)",
     "a photograph whose subject is lost in a square crop",
-    "the field in a pale colour the words cannot stand on: the template deepens the accent to lightness .45",
-    "the photograph and the words in a grid of their own outside the .wrap: the gate then reads neither the halves nor the words' line"
+    "the photograph and the words in a grid of their own outside the .wrap: the gate then reads neither the halves nor the words' line",
+    "the field as ground-brand or ground-inverse with white or inverted buttons: on a page they are a second and third button look",
+    "a field in the full accent with the accent as the button: the button vanishes; the field is a tint"
    ],
    "scales": [
     "large"
@@ -169,8 +170,7 @@
     "bleed": false,
     "h1": "large",
     "height": "screen"
-   },
-   "held": "out of the deal: on a page its field's white buttons make a second and third button style beside the page's own (button-styles), and its half photograph still ends on the fold below the hero's content line (hero-screen SR-1); dealt again once rebuilt"
+   }
   },
   {
    "id": "object-then-words",
