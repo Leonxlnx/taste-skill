@@ -522,6 +522,29 @@ if (want('price-to-fill') && browser) {
   ok('seven prices the client fills (data-price="to-fill") are one price-to-fill WARN for the report, no assumed, withheld or placeholder finding, nothing in copy-lint');
 }
 
+// r13 Halde (fix-23, notes 9 and 14): perf FAILed twelve clones of one lazy poster that a scene cut into cells, and
+// photos.md told builders to drop lazy loading where perf FAILs it. One rule: every picture below the fold is lazy; a
+// kit scene's own stage pictures and a second copy of one file are not counted
+if (want('perf-copies') && browser) {
+  const photos = fs.readdirSync(path.join(SKILL, 'assets/photos/img')).filter((f) => /\.webp$/.test(f)).slice(0, 6);
+  const img = (f, extra = '') => `<img src="assets/photos/img/${f}" width="400" height="300" alt="A stand-in photograph"${extra}>`;
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Perf copies</title></head>
+<body><main><section style="height:1400px"><h1>Copies of one file</h1></section>
+<section>${img(photos[0], ' loading="lazy"')}${Array.from({ length: 12 }, () => img(photos[0])).join('')}</section>
+<section data-big-scene="scatter-and-lock">${img(photos[1])}</section>
+<section>${img(photos[2])}${img(photos[3])}</section></main></body></html>`;
+  fs.writeFileSync(path.join(TMP, 'perf-copies.html'), html);
+  const out = path.join(TMP, 'perf-copies.json');
+  const r = node([path.join(SKILL, 'scripts/perf.mjs'), path.join(TMP, 'perf-copies.html'), '--w', '1440', '--runs', '1', '--json', out, '--profile', profile]);
+  assert.ok(fs.existsSync(out), 'perf.mjs wrote no result: ' + (r.stderr || r.stdout).slice(-400));
+  const res = JSON.parse(fs.readFileSync(out, 'utf8'));
+  const rows = JSON.stringify(res);
+  const m = rows.match(/below-fold images not lazy","value":(\d+)/) || rows.match(/"below-fold images not lazy"[^}]*?"value":\s*(\d+)/);
+  assert.ok(m, 'no below-fold row in ' + rows.slice(0, 600));
+  assert.equal(Number(m[1]), 2, 'twelve copies of a lazy poster or a scene stage picture were counted: ' + m[0]);
+  ok('perf counts two plain below-fold pictures as not lazy, never the twelve copies of a lazy poster or a kit scene\'s stage picture');
+}
+
 if (browser) {
   // the kit link first, alone (a non-recursive rmdir removes a junction, never what it points at), then the scratch
   try { fs.rmdirSync(path.join(TMP, 'assets')); } catch { try { fs.unlinkSync(path.join(TMP, 'assets')); } catch { /* gone */ } }

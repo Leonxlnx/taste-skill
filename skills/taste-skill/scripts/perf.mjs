@@ -261,7 +261,16 @@ function analyse(m, W, timed, glRun, load) {
   const tags = imgs.filter(i => i.kind === 'img');
   const noWH = tags.filter(i => !i.hasWH && !i.sized);
   add('images without width+height', noWH.length, count(noWH.length), nm(noWH));
-  const notLazy = tags.filter(i => i.top > m.vh * 1.1 && !i.lazy);
+  // one rule with references/photos.md: every picture below the fold is lazy, but a kit scene's own stage pictures (its
+  // script cuts, grows or samples them: assets/scenes, "never lazy-loaded") and a copy of a file another picture on the
+  // page already loads (a scene's cells cloned from its poster: one request) are no fault (r13 Halde: twelve clones of
+  // one lazy poster FAILed)
+  const lazySrc = new Set(tags.filter(i => i.lazy).map(i => i.src)), counted = new Set();
+  const notLazy = tags.filter(i => {
+    if (!(i.top > m.vh * 1.1) || i.lazy || i.scene || lazySrc.has(i.src)) return false;
+    if (counted.has(i.src)) return false;
+    counted.add(i.src); return true;
+  });
   const swapped = tags.filter(i => i.lazySwapped);
   add('below-fold images not lazy', notLazy.length, count(notLazy.length), nm(notLazy) || (swapped.length ? `${swapped.length} marked lazy in the page source, set eager by system.js once the page has loaded` : ''));
   const heroLazy = tags.filter(i => i.top < m.vh * 0.8 && i.lazy && i.w > 200);
