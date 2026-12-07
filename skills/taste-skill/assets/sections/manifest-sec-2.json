@@ -241,5 +241,27 @@
    "hover:line"
   ],
   "summary": "For a service where one call settles most things: no form, the phone number itself set in the display face a step larger than the heading as one tel: link, a live line that says whether the lines are open now, who answers, and beside it, level with the heading, the week's hours and a link to write instead."
+ },
+ {
+  "id": "sec-contact-rows-with-copy",
+  "file": "assets/sections/sec-contact-rows-with-copy.html",
+  "kinds": [
+   "studio",
+   "service",
+   "software"
+  ],
+  "form": "contact",
+  "needs": {
+   "headline": true,
+   "contact": "3 to 5 ways in (addresses, a phone, the street), each with what it is for"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger",
+   "reveal:up",
+   "hover:line",
+   "click:copy"
+  ],
+  "summary": "A studio's ways in set as type: the heading and the reply time on the left, beside them one row per address, what it is for, the address in the display face and a copy button that says Copied in place and tells a screen reader. Rows apart by space; the address underlines under the pointer."
  }
 ]
