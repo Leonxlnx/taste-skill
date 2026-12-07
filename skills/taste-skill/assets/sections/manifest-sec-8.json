@@ -217,5 +217,31 @@
       "hover:press"
     ],
     "summary": "Tickets bought from two lists: the heading with a link at its right, then two panels on a quiet fill side by side, each its own form with a title, three passes as radio rows (name and one small line left, price right in tabular figures, the chosen row on the page's ground with a strong edge), the email the ticket goes to, one full-width button and the tax note."
+  },
+  {
+    "id": "sec-booking-enquiry-choice-cards-oval-photo",
+    "file": "assets/sections/sec-booking-enquiry-choice-cards-oval-photo.html",
+    "kinds": [
+      "place",
+      "service",
+      "studio"
+    ],
+    "form": "booking",
+    "needs": {
+      "photos": 1,
+      "form": "kind (4 radio cards), date, guests, place, email",
+      "headline": true,
+      "demoPhotos": [
+        "assets/photos/img/m61778311-1200.webp"
+      ]
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:up",
+      "reveal:scale",
+      "state:choose",
+      "hover:press"
+    ],
+    "summary": "An enquiry that starts with a choice, not a name field: on the left seven columns the heading, two lines and the form, whose first question is a two by two of radio cards (a name and one line each, the chosen one in the ink), then date, guests, place and email in two columns and the button; at the right one photograph in an upright oval, no caption."
   }
 ]

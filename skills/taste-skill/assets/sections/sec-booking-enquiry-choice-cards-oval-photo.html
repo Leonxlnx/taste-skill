@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-booking-enquiry-choice-cards-oval-photo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-booking-enquiry-choice-cards-oval-photo: an enquiry that starts with a choice, not with a name field. Columns 1 to 7: the
+   heading, two lines, then the form: the first question as a two by two of radio cards (a name and one line each;
+   the chosen card takes the ink), then the date, the place, the number of guests and the email in two columns, and
+   the button. Columns 9 to 12: one photograph in an upright oval, standing beside the top of the form.
+   One picture, no frame, no caption. At 390 the oval is small and sits beside the heading's first lines. */
+[data-pattern="sec-booking-enquiry-choice-cards-oval-photo"] {
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: start; }
+  & .main { grid-column: 1 / span 7; display: grid; gap: var(--s-5); }
+  & .main > p { color: var(--muted); font-size: var(--t-lead); max-width: 44ch; }
+  & .aside { grid-column: 9 / -1; display: grid; gap: var(--s-6); justify-items: center; text-align: center; position: sticky; top: calc(var(--nav-h, 72px) + 24px); }
+  & .oval { margin: 0; width: 100%; aspect-ratio: 3 / 4; border-radius: 50%; overflow: hidden; }
+  & .oval img { width: 100%; height: 100%; object-fit: cover; }
+  & .aside p { color: var(--muted); max-width: 28ch; }
+  & .form { margin-top: var(--s-6); gap: var(--s-5) var(--gutter); border: 0; background: none; padding: 0; }
+  & fieldset { grid-column: 1 / -1; border: 0; margin: 0 0 var(--s-3); padding: 0; min-width: 0; }
+  & legend { padding: 0; margin-bottom: var(--s-3); font-size: var(--t-small); font-weight: 500; }
+  & .kinds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3) var(--gutter); }
+  & .kind { position: relative; display: grid; gap: 2px; align-content: center; min-height: 84px; padding: 16px 20px; border-radius: var(--r-md); cursor: pointer; background: color-mix(in oklab, var(--ink) 6%, var(--bg));
+    transition: background-color var(--m-state) var(--m-ease), color var(--m-state) var(--m-ease), scale var(--m-press) var(--m-ease); }
+  & .kind:hover { background: color-mix(in oklab, var(--ink) 11%, var(--bg)); }
+  & .kind:active { scale: .985; }
+  & .kind b { font: var(--display-weight) 22px/1.2 var(--font-display); letter-spacing: var(--display-tracking); }
+  & .kind span { font-size: var(--t-small); color: var(--muted); }
+  & .kind:has(:checked) { background: var(--ink); color: var(--bg); }
+  & .kind:has(:checked) span { color: color-mix(in oklab, var(--bg) 78%, var(--ink)); }
+  & .kind input { appearance: none; -webkit-appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border: 0; border-radius: inherit; background: transparent; cursor: pointer; }
+  & .kind input:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; box-shadow: inset 0 0 0 3px var(--bg), inset 0 0 0 5px var(--ink); }
+  & .terms { color: var(--muted); }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-booking-enquiry-choice-cards-oval-photo"] {
+    & .main { grid-column: 1 / span 8; }
+    & .aside { grid-column: 9 / -1; gap: var(--s-4); }
+  }
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-booking-enquiry-choice-cards-oval-photo"] {
+    & .cols { grid-template-columns: minmax(0, 1fr) 96px; column-gap: var(--s-4); }
+    & .main { display: contents; }
+    & .main h2 { grid-column: 1; grid-row: 1; align-self: center; }
+    & .aside { grid-column: 2; grid-row: 1; position: static; }
+    & .aside p { display: none; }
+    & .main > p, & .form { grid-column: 1 / -1; }
+    & .form { margin-top: var(--s-3); }
+    & .kinds { gap: var(--s-2); }
+    & .kind { padding: 12px 14px; min-height: 76px; }
+    & .kind b { font-size: 19px; }
+    & .btn-row .btn { width: 100%; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-booking-enquiry-choice-cards-oval-photo" class="brand-place ground-base">
+  <div class="wrap"><div class="cols">
+    <div class="main">
+      <h2 data-reveal="lines">Ask about flowers for your day</h2>
+      <p data-reveal="up">Tell us the day and the place. You get three ideas and a price within two working days.</p>
+      <form class="form" action="mailto:flowers@stilk.example" method="post" enctype="text/plain" data-endpoint="" data-sent="Thank you. Your enquiry is in, and Maren writes back within two working days." novalidate data-reveal="up">
+        <fieldset>
+          <legend>What are you planning?</legend>
+          <div class="kinds">
+            <label class="kind"><input type="radio" name="kind" value="wedding" checked><b>A wedding</b><span>bouquet, tables and the room</span></label>
+            <label class="kind"><input type="radio" name="kind" value="dinner"><b>A dinner</b><span>one long table or several</span></label>
+            <label class="kind"><input type="radio" name="kind" value="farewell"><b>A farewell</b><span>wreaths and the ceremony</span></label>
+            <label class="kind"><input type="radio" name="kind" value="weekly"><b>Every week</b><span>flowers for a shop or office</span></label>
+          </div>
+        </fieldset>
+        <div class="field"><label for="ecc-date">Date</label>
+          <input id="ecc-date" name="date" type="date" min="2026-12-14" required aria-describedby="ecc-date-err">
+          <p class="field__error" id="ecc-date-err" hidden>Choose the day, or the first day for weekly flowers.</p></div>
+        <div class="field"><label for="ecc-guests">Guests</label>
+          <select id="ecc-guests" name="guests"><option>Up to 20</option><option selected>20 to 60</option><option>60 to 120</option><option>More than 120</option></select></div>
+        <div class="field"><label for="ecc-place">Place</label>
+          <input id="ecc-place" name="place" type="text" autocomplete="off" required aria-describedby="ecc-place-err">
+          <p class="field__error" id="ecc-place-err" hidden>Write the venue or the town.</p></div>
+        <div class="field"><label for="ecc-email">Email</label>
+          <input id="ecc-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="ecc-email-err">
+          <p class="field__error" id="ecc-email-err" hidden>Write an email address with an @, like name@example.com.</p></div>
+        <div class="btn-row"><button class="btn btn--primary" type="submit">Send the enquiry</button></div>
+        <p class="terms">Opens your email with the enquiry filled in.</p>
+        <p class="form__status" role="status" data-form-status></p>
+      </form>
+    </div>
+    <div class="aside">
+      <figure class="oval" data-reveal="scale"><img src="../photos/img/m61778311-1200.webp" alt="Hands holding a paper-wrapped bouquet of peach roses" loading="lazy"></figure>
+    </div>
+  </div></div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+<script type="module">import { forms } from '../motion/parts/form-states/forms.js'; forms();</script>
+</body>
+</html>
