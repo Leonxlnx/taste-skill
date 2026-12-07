@@ -388,5 +388,24 @@
       "reveal:up"
     ],
     "summary": "A heading and a line, then two metric cards side by side built as the product's own UI: a label, one headline number with its change beside it, a single-series line chart in the accent over a soft fill with four month labels, and three small name-and-value rows. One hue, one face, tabular numerals, no shadow; the charts draw left to right as the cards arrive."
+  },
+  {
+    "id": "sec-logos-award-counts-as-display-lines",
+    "file": "assets/sections/sec-logos-award-counts-as-display-lines.html",
+    "kinds": [
+      "studio",
+      "service"
+    ],
+    "form": "logos",
+    "needs": {
+      "awards": "3-5 awards, each won more than once: the count, the award's name and the years",
+      "heading": "a hidden h2 names the list"
+    },
+    "motion": [
+      "reveal:count",
+      "reveal:stagger",
+      "hover:dim"
+    ],
+    "summary": "The studio's awards as four lines of display type, one award a line: the count in the first two columns, the award's name beside it at the same size, the years at the right edge in small text on the baseline. No logos, laurels or rules: the counts are the proof and the type is the picture; a line stays in full ink under the pointer while the others step back."
   }
 ]
