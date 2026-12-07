@@ -3,9 +3,9 @@
    Markup, options and the progress map are in type-flip-relayout.js.
 
    By default (no script, a failed CDN, reduced motion, the phone, a portrait tablet) the section is an ordinary section
-   showing the finished composition: the heading, the list set as a justified slab (every item flush on
-   both edges, the last one flush right) and the paragraph at statement size in columns 6-12. That is the
-   scene's 50% frame without the hold, and it needs no script: the items justify with text-align-last.
+   showing the finished composition: the heading, the list set flush right as a slab (every item keeps its
+   word gaps) and the paragraph at statement size in columns 6-12. That is the scene's 50% frame without the
+   hold, and it needs no script.
    The script only fits the type (--rl-fs) and, when it has to, narrows the measure (--rl-fit-cols).
 
    Under .is-live the stage is held and absolutely laid out. The live words stay in the ragged setting
@@ -83,22 +83,18 @@
   position: relative;      /* the script paints earlier lines above later ones (z-index): at a 0.9em pitch */
   margin: 0;               /* each line's text box reaches into the line above, though the capitals never touch */
   padding: 0;
-  /* before the script splits the words, the item justifies itself */
-  text-align: justify;
-  text-align-last: justify;
-}
-[data-big-scene="type-flip-relayout"] .rl-line:last-child {
+  /* before the script splits the words, the item sets itself flush right (2.5.4 fix-25: the justified slab's
+     opening gaps read as broken justification in every mid frame; a line now moves as one piece) */
   text-align: right;
   text-align-last: right;
 }
 [data-big-scene="type-flip-relayout"] .rl-line + .rl-line { margin-top: -0.1em; }
 [data-big-scene="type-flip-relayout"] .rl-words {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 0.26em;
   white-space: nowrap;
 }
-[data-big-scene="type-flip-relayout"] .rl-line:last-child .rl-words { justify-content: flex-end; }
 [data-big-scene="type-flip-relayout"] .rl-word {
   display: inline-block;
   line-height: 1;
@@ -141,9 +137,9 @@ html.sc-js [data-big-scene="type-flip-relayout"].is-live > .scene-stage { paddin
 [data-big-scene="type-flip-relayout"].is-live .rl-words,
 [data-big-scene="type-flip-relayout"].is-live .rl-line:last-child .rl-words { justify-content: flex-start; }
 
-/* the three settings, applied only to the hidden copy */
-[data-big-scene="type-flip-relayout"].is-live .rl-block.is-justified .rl-words { justify-content: space-between; }
-[data-big-scene="type-flip-relayout"].is-live .rl-block.is-justified .rl-line:last-child .rl-words { justify-content: flex-end; }
+/* the three settings, applied only to the hidden copy: ragged (flush left), the slab (.is-justified, kept as the
+   name: every line flush right, its word gaps as set) and the index */
+[data-big-scene="type-flip-relayout"].is-live .rl-block.is-justified .rl-words { justify-content: flex-end; }
 [data-big-scene="type-flip-relayout"].is-live .rl-block.is-index {
   top: var(--top);
   right: auto;

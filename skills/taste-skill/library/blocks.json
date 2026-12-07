@@ -11966,10 +11966,9 @@
   {
    "id": "scene:type-flip-relayout",
    "type": "scene",
-   "does": "A short list in giant capitals on a held, picture-free stage is re-set three times by the scroll: its ragged lines spread into a justified slab and the short last item slides...",
+   "does": "A short list in giant capitals on a held, picture-free stage is re-set three times by the scroll: its ragged lines flip one after the other, each as one piece, from flush left...",
    "keywords": [
     "scrub",
-    "letters",
     "lines",
     "photo",
     "flip",
