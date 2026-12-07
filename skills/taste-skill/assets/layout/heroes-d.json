@@ -233,7 +233,7 @@
     "maxChars": 36
    },
    "grid": {
-    "frame": "from 8px under the header to 24px above the fold, 8px from the screen edges and between cells, radius --r-md; 12 columns of the screen less 8px a side, gutter 8",
+    "frame": "from 8px under the header to 24px above the fold, 8px from the screen edges and between cells, radius --r-md; 12 columns of the screen less 8px a side, gutter 8. Built as the kit's near frame: section > .wrap > .hero-text.near-stack > .frame--near.cg-grid holding the cells, so the section keeps one .wrap on the container's lines and the gate reads the cells as that frame's parts",
     "side": "columns 1-5: one group of three cells (two rows at 1.25 : 1), so the word column reads as filled beside the photograph",
     "head": "the upper row of the group, on the inverse ground: the h1, a one-line lead and two buttons at the foot of the cell, the words on the container's left line (x 80 at 1440)",
     "fact": "lower left, on the accent: one figure at 128px (64 on a phone) at the top, a short line and a 48px round arrow link at the foot",
