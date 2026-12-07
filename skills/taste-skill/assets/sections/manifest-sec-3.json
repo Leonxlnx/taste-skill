@@ -456,5 +456,33 @@
    "scroll:sticky"
   ],
   "summary": "The heading and one line, then a stage held for one screen a step: each step is one photograph edge to edge with its title, one sentence and one line of facts in white at the lower left, and each photograph wipes up over the last as the page scrolls."
+ },
+ {
+  "id": "sec-steps-pinned-rail-photo-words",
+  "file": "assets/sections/sec-steps-pinned-rail-photo-words.html",
+  "kinds": [
+   "service",
+   "studio",
+   "place"
+  ],
+  "form": "steps",
+  "needs": {
+   "steps": "4 steps, a title of 3-6 words, one sentence and one short fact each",
+   "photos": "4 photographs at 4:3, one per step",
+   "demoPhotos": [
+    "assets/photos/img/m61754292-1200.webp",
+    "assets/photos/img/m61739578-1200.webp",
+    "assets/photos/img/m61681532-1200.webp",
+    "assets/photos/img/m58833482-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "scroll:steps",
+   "scroll:sticky",
+   "state:crossfade"
+  ],
+  "summary": "A centred heading over a held stage in three parts: a thin rail of four numbers at the left edge, one photograph on an offset tinted block in the middle, and the step's title, one sentence and one fact beside it; the photograph and the words change as each step passes and the rail marks where you are."
  }
 ]
