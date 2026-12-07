@@ -9,14 +9,14 @@
 <link rel="stylesheet" href="../motion/motion.css">
 <link rel="stylesheet" href="../sections/sections.css">
 <style data-part>
-/* nav-colour-bands: a fixed strip, 56px tall, edge to edge (not on the .wrap: the bands are the bar). The name sits
-   on the left line of the grid; five bands share the rest, each a tint of the accent; the action is a block on the
-   inverse ground, flush to the top and the right edge. */
+/* nav-colour-bands: a fixed strip, 56px tall, edge to edge on its tint. The name starts on the page's left line;
+   five bands share the rest, each a tint of the accent; the action is a block on the inverse ground, flush to the
+   top, ending on the page's right line (the bar's boxes stand between the wrap lines, as the gate asks). */
 :root:has([data-part="nav-colour-bands"]) { --nav: 56px; }
 [data-part="nav-colour-bands"] {
   position: fixed; inset: 0 0 auto 0; z-index: 50; height: 56px; display: flex; background: color-mix(in oklab, var(--p-accent) 8%, var(--p-bg)); color: var(--p-ink);
   & .skip-link { left: var(--gut); }
-  & .cb__name { display: flex; align-items: center; flex: none; padding-inline: max(var(--gut), (100vw - var(--container)) / 2) var(--s-7); font: 500 20px/1 var(--font-display); letter-spacing: -.02em; white-space: nowrap; }
+  & .cb__name { display: flex; align-items: center; flex: none; margin-left: max(var(--gut), (100vw - var(--container)) / 2); padding-inline: 0 var(--s-7); font: 500 20px/1 var(--font-display); letter-spacing: -.02em; white-space: nowrap; }
   & .cb__bands { flex: 1; display: flex; min-width: 0; }
   /* the colour is the band's (a span), the link inside it is plain words: five links, not five buttons */
   & .cb__bands span { flex: 1 1 0; display: flex; min-width: 0; color: var(--p-ink); transition: flex-grow var(--m-sheet) var(--m-ease); }
@@ -28,7 +28,7 @@
   & .cb__bands span:nth-child(5) { background: color-mix(in oklab, var(--p-accent) 14%, var(--p-bg)); }
   & .cb__bands span:is(:hover, :focus-within) { flex-grow: 1.5; }
   & .cb__bands a:focus-visible { outline-offset: -4px; outline-color: currentColor; }
-  & .cb__act { flex: none; display: flex; align-items: center; gap: var(--s-4); padding-inline: var(--s-5); background: var(--p-inv-bg); color: var(--p-inv-ink); font-size: 15px; font-weight: 500; white-space: nowrap; }
+  & .cb__act { flex: none; margin-right: max(var(--gut), (100vw - var(--container)) / 2); display: flex; align-items: center; gap: var(--s-4); padding-inline: var(--s-5); background: var(--p-inv-bg); color: var(--p-inv-ink); font-size: 15px; font-weight: 500; white-space: nowrap; }
   & .cb__act svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--m-state) var(--m-ease); }
   & .cb__act:hover svg { transform: translate(3px, -3px); }
   & .cb__act:focus-visible { outline: 2px solid var(--p-inv-ink); outline-offset: -8px; box-shadow: inset 0 0 0 4px var(--p-accent); }
@@ -36,7 +36,9 @@
 }
 @media (max-width: 1023px) {
   [data-part="nav-colour-bands"] {
-    & .cb__name { margin-right: auto; padding-inline: var(--gut) var(--s-3); }
+    & .cb__name { margin: 0 auto 0 var(--gut); padding-inline: 0 var(--s-3); }
+    & .cb__act { margin-right: 0; }
+    & .cb__menu { margin-right: var(--gut); }
     & .cb__menu { display: grid; place-items: center; width: 56px; height: 56px; flex: none; padding: 0; border: 0; border-radius: 0; background: var(--p-accent); color: var(--p-accent-ink); cursor: pointer; }
     & .cb__menu svg { width: 18px; height: 18px; overflow: visible; }
     & .cb__menu path { stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; transform-origin: 9px 9px; transition: transform var(--m-state) var(--m-ease); }
