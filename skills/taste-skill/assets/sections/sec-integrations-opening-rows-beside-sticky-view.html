@@ -19,7 +19,8 @@
   & .wrap.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s-5); grid-template-rows: auto 1fr; align-items: start; }
   & h2 { grid-column: 1 / span 8; grid-row: 1; max-width: 15ch; margin: 0; }
   & .partners { grid-column: 1 / span 6; grid-row: 2; display: grid; gap: var(--s-2); margin-top: var(--head-gap); }
-  & details { border-radius: var(--r-md); transition: background-color var(--m-in, .2s) var(--ease-out, ease-out); }
+  /* (every row is a quiet tile, the open one in the full surface: the names stand inside their tiles, off the left line) */
+  & details { border-radius: var(--r-md); background: color-mix(in oklab, var(--surface) 45%, transparent); transition: background-color var(--m-in, .2s) var(--ease-out, ease-out); }
   & details[open] { background: var(--surface); }
   & summary { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; column-gap: var(--s-4); align-items: center; min-height: 64px; padding: 0 var(--s-5); cursor: pointer; list-style: none; border-radius: var(--r-md); }
   & summary::-webkit-details-marker { display: none; }
