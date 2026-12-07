@@ -1429,6 +1429,17 @@ if (cmd === 'deal') {
   // the lit ground of a tech page (data-ground on <html>): dealt from the seed and kept in plan.json with the grounds, so a
   // second print and a --story run name the same one (r10 Moss, Harborline: it changed on every print)
   if (techPage && layout.grounds) layout.grounds.lit = layout.grounds.lit || ['sand', 'sky', 'sage'][Math.floor(rng(seed + ':lit')() * 3)];
+  // a quiet page shows one dark block at most: a close on its own band of colour above a dark footer is two (r13
+  // Driftwatch: the three-cell close on the brand ground over footer-dark); the close is dealt again among those that
+  // keep the page's ground (read after the footer is final: a scene may deal it again)
+  const footerTag = (() => { const e = PART_DECK.find(x => x.id === layout.footer); if (!e?.file) return ''; try { return (fs.readFileSync(path.join(skill, e.file), 'utf8').match(new RegExp('<[a-z]+[^>]*data-part="' + e.id + '"[^>]*>')) || [''])[0]; } catch { return ''; } })();
+  const darkFooter = layout.footer === 'footer-dark' || /\bground-inverse\b/.test(footerTag);
+  const darkClose = id => turnsColour(id) || (() => { const e = PART_DECK.find(x => x.id === id); if (!e?.file) return false; try { return /ground-inverse/.test((fs.readFileSync(path.join(skill, e.file), 'utf8').match(new RegExp('<[a-z]+[^>]*data-(?:part|pattern)="' + id + '"[^>]*>')) || [''])[0]); } catch { return false; } })();
+  if (!keep && temper === 'quiet' && darkFooter && close && darkClose(close)) {
+    const was = close, want = pictured(close);
+    const alt = dealPart(PART_DECK.filter(e => e.part === 'close' && !e.composition && e.kinds.includes(page) && (!e.tempers || e.tempers.includes(temper)) && !darkClose(e.id) && pictured(e.id) === want && (want || !Object.keys(e.needs || {}).length)), { rand: rng(seed + ':close-dark'), recent: frameHistory.layout?.[page + ':close'] || [] });
+    if (alt) { close = alt.id; closeWhy = `${was} stands on its own band of colour above the dark footer of a quiet page: one dark block a page`; const cl = h.layout?.[page + ':close']; if (Array.isArray(cl) && cl.length) cl[cl.length - 1] = close; }
+  }
   // the signature move as copy.md holds it at this deal: recorded, so a later plan in this folder can name it (item 7)
   const signatureLine = (() => { try { return (fs.readFileSync(path.join(dir, 'copy.md'), 'utf8').match(/^Signature:[ \t]*(#[^|\r\n]+\|[^\r\n]{10,})$/m) || [])[1] || ''; } catch { return ''; } })();
   const signatureOwn = signatureLine && !/<[^>]+>/.test(signatureLine) ? signatureLine.trim() : '';

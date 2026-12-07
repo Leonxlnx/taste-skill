@@ -550,3 +550,23 @@ for (const page of ['software', 'tech', 'gaming', 'product', 'service', 'place']
   assert(across >= 4, 'too few split deals with the headline across: ' + across);
   console.log('ok - a split hero whose window runs across below the headline is dealt as a peek (' + across + ' of 16), so the window can stand 480px tall');
 }
+// a quiet page shows one dark block at most (fix-23 note 20, r13 Driftwatch: a close on its own band of colour over
+// footer-dark): over 40 quiet tech deals no dark footer stands under a close on the brand or dark ground or one that
+// turns its band
+{
+  const { partsDeck } = await import('../skills/taste-skill/scripts/lib/parts.mjs');
+  const deck = partsDeck();
+  const tagOf = (id) => { const e = deck.find((x) => x.id === id); if (!e?.file) return ''; return (fs.readFileSync(path.join(root, e.file), 'utf8').match(new RegExp('<[a-z]+[^>]*data-(?:part|pattern)="' + id + '"[^>]*>')) || [''])[0]; };
+  const darkClose = (id) => /data-scroll=["']?turn\b|\bground-brand\b|\bground-inverse\b/.test(tagOf(id));
+  const project = fs.mkdtempSync(path.join(dir, 'one-dark-'));
+  let darkFooters = 0;
+  for (let i = 0; i < 40; i++) {
+    execFileSync(process.execPath, [path.join(root, 'scripts/start.mjs'), 'plan', '--page', 'tech', '--has', 'ui', '--sections', '7', '--seed', 'dk' + i, '--redeal', '--no-record'], { cwd: project, encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, TASTE_SKILL_RECENT: 'off' } });
+    const p = JSON.parse(fs.readFileSync(path.join(project, '.taste-skill/plan.json'), 'utf8'));
+    if (p.temper !== 'quiet' || !(p.footer === 'footer-dark' || /\bground-inverse\b/.test(tagOf(p.footer)))) continue;
+    darkFooters++;
+    assert(!darkClose(p.close), 'seed dk' + i + ': a quiet page with a dark footer was dealt the dark or coloured close ' + p.close);
+  }
+  assert(darkFooters >= 3, 'too few quiet deals with a dark footer: ' + darkFooters);
+  console.log('ok - one dark block on a quiet page: ' + darkFooters + ' of 40 quiet tech deals with a dark footer, none with a close on its own dark or coloured band');
+}
