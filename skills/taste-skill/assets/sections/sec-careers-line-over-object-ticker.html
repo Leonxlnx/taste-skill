@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-careers-line-over-object-ticker</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-careers-line-over-object-ticker: a centred invitation over the shop's own things. The heading in two lines, one line on who is wanted and
+   one button, all centred; under them a single row of line drawings of the objects of the trade (a cup, a bean, a
+   dripper, a loaf, a stool), in one quiet tone, that drifts sideways without end, cut by both screen edges, and stops
+   under the pointer (the kit's data-scroll="marquee"). The drawings are decoration: hidden from screen readers.
+   Without motion the row stands still on the page grid, line to line. One picture language: no photograph in this section. */
+[data-pattern="sec-careers-line-over-object-ticker"] {
+  & .head { display: grid; justify-items: center; text-align: center; gap: var(--s-5); }
+  & h2 { max-width: 16ch; }
+  & .head p { color: var(--muted); font-size: var(--t-lead); max-width: 40ch; }
+  & .head .btn { margin-top: var(--s-3); }
+  & .things { margin-top: var(--s-9); --m-gap: 96px; color: color-mix(in oklab, var(--ink) 55%, var(--bg)); }
+  & .things ul { margin: 0; padding: 0; list-style: none; row-gap: var(--s-6); }
+  & .things svg { display: block; width: 96px; height: 96px; }
+  & .things:not(.m-marquee-on) ul { width: min(100% - 2 * var(--gut), var(--container)); margin-inline: auto; justify-content: space-between; }
+  & .things:not(.m-marquee-on) li { padding-inline: 0; }
+}
+@media (max-width: 1099px) { [data-pattern="sec-careers-line-over-object-ticker"] .things svg { width: 72px; height: 72px; } }
+@media (max-width: 639px) {
+  [data-pattern="sec-careers-line-over-object-ticker"] .things:not(.m-marquee-on) ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  [data-pattern="sec-careers-line-over-object-ticker"] .head { justify-items: start; text-align: left; }
+  [data-pattern="sec-careers-line-over-object-ticker"] .head .btn { width: 100%; justify-content: center; }
+  [data-pattern="sec-careers-line-over-object-ticker"] .things { margin-top: var(--s-8); --m-gap: 56px; }
+  [data-pattern="sec-careers-line-over-object-ticker"] .things svg { width: 64px; height: 64px; }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="join-us" data-pattern="sec-careers-line-over-object-ticker" data-align="centre" class="brand-sw ground-base">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="clt-cup" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.250" stroke-linecap="round" stroke-linejoin="round"><path d="M10 18h22v8a11 11 0 0 1-22 0z"/><path d="M32 20h3a4 4 0 0 1 0 8h-3.500"/><path d="M6 40h30"/><path d="M17 8c-2 2 2 3 0 6M24 8c-2 2 2 3 0 6"/></symbol>
+    <symbol id="clt-togo" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.250" stroke-linecap="round" stroke-linejoin="round"><path d="M14 16h20l-2.500 26h-15z"/><path d="M12 16h24v-4H12z"/><path d="M15 10h18l-1-4H16z"/><path d="M15.500 26h17"/></symbol>
+    <symbol id="clt-bean" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.250" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="24" cy="24" rx="11" ry="16" transform="rotate(30 24 24)"/><path d="M31 11c-8 5-4 11-8 14s-5 8-7 12"/></symbol>
+    <symbol id="clt-dripper" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.250" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8h24l-8 14h-8z"/><path d="M36 11h4v5h-6"/><path d="M19 22h10v4l5 14H14l5-14z"/><path d="M16.500 34h15"/></symbol>
+    <symbol id="clt-bag" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.250" stroke-linecap="round" stroke-linejoin="round"><path d="M13 14h22v28H13z"/><path d="M13 14l3-7h16l3 7"/><path d="M19 26h10v8H19z"/></symbol>
+    <symbol id="clt-stool" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.250" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12h24v5H12z"/><path d="M15 17l-4 25M33 17l4 25M13 31h22"/></symbol>
+    <symbol id="clt-loaf" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.250" stroke-linecap="round" stroke-linejoin="round"><path d="M6 30c0-9 8-15 18-15s18 6 18 15v4H6z"/><path d="M16 20l3 6M23 18l3 6M30 19l3 6"/></symbol>
+  </svg>
+  <div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">Come and work behind the bar</h2>
+      <p data-reveal="up">We want people who have pulled shots for two years and still want to get better at it.</p>
+      <a class="btn btn--primary" href="#join-us" data-reveal="up">See 3 open positions</a>
+    </div>
+  </div>
+  <div class="things" data-scroll="marquee" data-speed="28" aria-hidden="true">
+    <ul data-marquee-track><li><svg aria-hidden="true"><use href="#clt-cup"/></svg></li><li><svg aria-hidden="true"><use href="#clt-togo"/></svg></li><li><svg aria-hidden="true"><use href="#clt-bean"/></svg></li><li><svg aria-hidden="true"><use href="#clt-dripper"/></svg></li><li><svg aria-hidden="true"><use href="#clt-bag"/></svg></li><li><svg aria-hidden="true"><use href="#clt-stool"/></svg></li><li><svg aria-hidden="true"><use href="#clt-loaf"/></svg></li></ul>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

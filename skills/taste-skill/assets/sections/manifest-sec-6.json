@@ -1,0 +1,872 @@
+[
+ {
+  "id": "sec-integrations-orbit-around-mark",
+  "file": "assets/sections/sec-integrations-orbit-around-mark.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "integrations",
+  "needs": {
+   "partners": "6-8 names with a mark each",
+   "words": "a heading, one line, a link"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "loop:orbit (160s, pauses on hover, focus and its button)"
+  ],
+  "summary": "The heading at the left; at the right the product's name on an ink disc with eight partners on two thin orbits that turn slowly as one piece."
+ },
+ {
+  "id": "sec-integrations-sparse-ghost-grid",
+  "file": "assets/sections/sec-integrations-sparse-ghost-grid.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "integrations",
+  "needs": {
+   "partners": "9-14 names with a mark each",
+   "words": "a heading, one line with the count, a button"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up"
+  ],
+  "summary": "The band is a grid of faint rounded squares; fourteen of them, scattered, hold a partner; the heading and a button stand in the empty middle."
+ },
+ {
+  "id": "sec-integrations-name-cloud",
+  "file": "assets/sections/sec-integrations-name-cloud.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "integrations",
+  "needs": {
+   "names": "16-24 formats, standards or APIs",
+   "words": "a heading, one line, a link"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger"
+  ],
+  "summary": "Text at the left; at the right a loose cloud of format and standard names in the display face, a few on a filled chip."
+ },
+ {
+  "id": "sec-integrations-vertical-chip-columns",
+  "file": "assets/sections/sec-integrations-vertical-chip-columns.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "integrations",
+  "needs": {
+   "partners": "14-20 names with a mark and a country or kind each",
+   "words": "a short heading, one line with figures, a button"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "loop:two columns drift up and down (pauses on hover, focus and its button)"
+  ],
+  "summary": "A short heading and a button at the left; at the right two columns of name chips drifting in opposite directions and fading at top and bottom."
+ },
+ {
+  "id": "sec-integrations-few-big-tiles",
+  "file": "assets/sections/sec-integrations-few-big-tiles.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "integrations",
+  "needs": {
+   "partners": "3-4 names with a mark each",
+   "words": "a heading, one line, a link"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger"
+  ],
+  "summary": "One row of four cells: a short heading, one line and a link in the first; three tall tiles after it, each one partner mark drawn large over its name and what moves between the two products."
+ },
+ {
+  "id": "sec-integrations-directory-cards-request-card",
+  "file": "assets/sections/sec-integrations-directory-cards-request-card.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "integrations",
+  "needs": {
+   "partners": "5-8 with a name, a maker and two lines each",
+   "words": "a heading; the last cell asks for a request"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger"
+  ],
+  "summary": "Directory cards (mark, name, maker, two lines, a notify chip on the ones not ready); the last cell is a quiet request-yours card."
+ },
+ {
+  "id": "sec-integrations-api-list-beside-code",
+  "file": "assets/sections/sec-integrations-api-list-beside-code.html",
+  "kinds": [
+   "software",
+   "tech"
+  ],
+  "form": "integrations",
+  "needs": {
+   "calls": "3-5 API calls with a name, one line and a real sample each",
+   "words": "a heading"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "state:the sample swaps with the chosen call"
+  ],
+  "summary": "A heading over a list of API calls at the left (tabs, arrow keys); one code window at the right shows the chosen call and its answer, with a copy button."
+ },
+ {
+  "id": "sec-integrations-developer-panel",
+  "file": "assets/sections/sec-integrations-developer-panel.html",
+  "kinds": [
+   "software",
+   "tech"
+  ],
+  "form": "integrations",
+  "needs": {
+   "code": "one short sample",
+   "words": "a question-and-answer heading, a link"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up"
+  ],
+  "summary": "A deep band: a centred question-and-answer heading, one line and a link, and a wide code card rising from the band's lower edge, cut by it."
+ },
+ {
+  "id": "sec-security-certificate-rows",
+  "file": "assets/sections/sec-security-certificate-rows.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "security",
+  "needs": {
+   "certificates": "3-5 with a name, one line and a document each",
+   "words": "a heading, one paragraph, a button"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger"
+  ],
+  "summary": "The claim at the left; at the right the certificates as filled rows: a round seal with a line icon, the standard, what it covers, and the document to ask for at the far right."
+ },
+ {
+  "id": "sec-security-terminal-prompt",
+  "file": "assets/sections/sec-security-terminal-prompt.html",
+  "kinds": [
+   "software",
+   "tech"
+  ],
+  "form": "security",
+  "needs": {
+   "prompt": "one real permission prompt of the product, three answers",
+   "words": "a heading, one line, three controls with a line each"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "enter:the terminal's lines arrive 80ms apart, once"
+  ],
+  "summary": "A deep section: a centred heading, one terminal in which the product asks before it acts, three short columns of controls under it."
+ },
+ {
+  "id": "sec-security-certificate-columns",
+  "file": "assets/sections/sec-security-certificate-columns.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service",
+   "health"
+  ],
+  "form": "security",
+  "needs": {
+   "certificates": "4 with a name and one line",
+   "words": "a heading, a link"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger"
+  ],
+  "summary": "A deep section: the heading and a link in one row, then four columns parted by vertical rules, each an outlined ring with a line icon, the standard and one line."
+ },
+ {
+  "id": "sec-security-thin-band",
+  "file": "assets/sections/sec-security-thin-band.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "security",
+  "needs": {
+   "certificates": "3-5 names, one promise",
+   "words": "one link"
+  },
+  "motion": [
+   "reveal:up"
+  ],
+  "summary": "A thin band between two sections: one rounded bar that names the certificates in a row and ends in a deep cell with the link for security teams."
+ },
+ {
+  "id": "sec-security-deep-card-three-seals",
+  "file": "assets/sections/sec-security-deep-card-three-seals.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "security",
+  "needs": {
+   "certificates": "3 with a name and a year",
+   "words": "a heading, one paragraph, a link, one line on the auditor"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up"
+  ],
+  "summary": "Heading, paragraph and link at the left; at the right one deep card with three large line seals side by side and a line on the auditor at its foot."
+ },
+ {
+  "id": "sec-security-figures-badges-split",
+  "file": "assets/sections/sec-security-figures-badges-split.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "security",
+  "needs": {
+   "figures": "3 measured numbers with a line each",
+   "certificates": "4 with a name and a date",
+   "words": "a heading, a link"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up"
+  ],
+  "summary": "A centred heading over two halves parted by one vertical rule: three large measured figures at the left, four seals with standard and date at the right."
+ },
+ {
+  "id": "sec-security-pillars-with-quote",
+  "file": "assets/sections/sec-security-pillars-with-quote.html",
+  "kinds": [
+   "software",
+   "tech"
+  ],
+  "form": "security",
+  "needs": {
+   "pillars": "3, each with a name, one figure, one paragraph and a customer's sentence with name and role",
+   "words": "a heading"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger"
+  ],
+  "summary": "A heading, then three rows on the page grid: the pillar with its one figure, a paragraph, and a customer's sentence with name and role on a quiet card."
+ },
+ {
+  "id": "sec-security-promise-strip",
+  "file": "assets/sections/sec-security-promise-strip.html",
+  "kinds": [
+   "shop",
+   "product",
+   "place"
+  ],
+  "form": "security",
+  "needs": {
+   "promises": "3-4, each two lines (the promise, its condition)"
+  },
+  "motion": [
+   "reveal:stagger"
+  ],
+  "summary": "A thin surface band: four promises side by side (delivery, returns, repair, payment), each a line icon beside two lines; the heading is for screen readers only."
+ },
+ {
+  "id": "sec-careers-full-photo-one-line",
+  "file": "assets/sections/sec-careers-full-photo-one-line.html",
+  "kinds": [
+   "studio",
+   "service",
+   "place",
+   "software"
+  ],
+  "form": "careers",
+  "needs": {
+   "photo": "one wide photograph of a bright workplace with a calm upper third",
+   "words": "the word careers, the count of open roles, one link",
+   "demoPhotos": [
+    {
+     "id": "m61684729",
+     "by": "Breather",
+     "alt": "Long tables and black chairs in a bright loft office"
+    }
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "enter:the photograph settles from 104% to 100%"
+  ],
+  "summary": "One photograph of the workplace, edge to edge and a screen tall; one line on the pale top of the frame (careers, and the count of open roles in the quiet ink) and one link."
+ },
+ {
+  "id": "sec-careers-photo-tiles-caption-bar",
+  "file": "assets/sections/sec-careers-photo-tiles-caption-bar.html",
+  "kinds": [
+   "place",
+   "hospitality",
+   "shop",
+   "studio"
+  ],
+  "form": "careers",
+  "needs": {
+   "photos": "2 photographs of the work, 4:3",
+   "words": "a heading for screen readers; per tile one line (h3), its hours, one button",
+   "demoPhotos": [
+    {
+     "id": "m61664694",
+     "by": "Kate Remmer",
+     "alt": "Baker's hands holding a round loaf in a linen cloth"
+    },
+    {
+     "id": "m62289413",
+     "by": "Rhett Noonan",
+     "alt": "Buns and loaves behind the glass of a bakery counter"
+    }
+   ]
+  },
+  "motion": [
+   "reveal:stagger"
+  ],
+  "summary": "Two photographs of the work side by side; across the foot of each a bar on the page's ground with one line, its condition and an outlined button."
+ },
+ {
+  "id": "sec-careers-pill-filter-counted-groups",
+  "file": "assets/sections/sec-careers-pill-filter-counted-groups.html",
+  "kinds": [
+   "service",
+   "software",
+   "tech"
+  ],
+  "form": "careers",
+  "needs": {
+   "roles": "8-20 in 2-5 departments, each with a title, a place and hours",
+   "words": "a heading"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "state:a pill shows one department's group"
+  ],
+  "summary": "A heading beside department pills with counts; under it the roles in counted groups, each role a row across the grid (title, place with a pin, hours); a pill shows one group."
+ },
+ {
+  "id": "sec-careers-region-links-per-role",
+  "file": "assets/sections/sec-careers-region-links-per-role.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "careers",
+  "needs": {
+   "roles": "5-10 in groups, each open in 1-3 places",
+   "words": "a two-part heading"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger"
+  ],
+  "summary": "A deep section: a two-tone heading, then groups by department; each role's row ends in one link per city it is open in instead of an apply button."
+ },
+ {
+  "id": "sec-careers-role-grid-without-lines",
+  "file": "assets/sections/sec-careers-role-grid-without-lines.html",
+  "kinds": [
+   "place",
+   "service",
+   "studio",
+   "software"
+  ],
+  "form": "careers",
+  "needs": {
+   "roles": "6-12 with a department, a title and a place",
+   "words": "a heading, one line, an address to write to"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger"
+  ],
+  "summary": "A centred heading and one line, then the roles as a loose three-column grid without boxes or rules: department, the title in the display face, the place."
+ },
+ {
+  "id": "sec-careers-role-table-that-fades",
+  "file": "assets/sections/sec-careers-role-table-that-fades.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "careers",
+  "needs": {
+   "roles": "5-7 with a title, a team and a place",
+   "words": "a heading, the count of all roles"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger",
+   "reveal:up",
+   "hover:title underline and arrow"
+  ],
+  "summary": "A centred heading over a rule-free table of roles (title, team, place, arrow) running line to line on the 12 columns; the last row fades into the ground and a button names the full count."
+ },
+ {
+  "id": "sec-careers-two-places-hiring",
+  "file": "assets/sections/sec-careers-two-places-hiring.html",
+  "kinds": [
+   "studio",
+   "service",
+   "place"
+  ],
+  "form": "careers",
+  "needs": {
+   "photos": "2 photographs, one per office",
+   "words": "a heading, one paragraph; per place a city, a count, two lines, a link",
+   "demoPhotos": [
+    {
+     "id": "m61682208",
+     "by": "Breather",
+     "alt": "Meeting table under tall factory windows"
+    },
+    {
+     "id": "m61682773",
+     "by": "Breather",
+     "alt": "White meeting room with dark chairs and a herringbone floor"
+    }
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "hover:the photograph grows 2%"
+  ],
+  "summary": "On a surface ground: the heading over the left picture and one paragraph over the right one, then two photographs side by side, one per office, each with the city, the open roles there, two lines and a link."
+ },
+ {
+  "id": "sec-events-numbered-name-table",
+  "file": "assets/sections/sec-events-numbered-name-table.html",
+  "kinds": [
+   "place",
+   "culture",
+   "service"
+  ],
+  "form": "events",
+  "needs": {
+   "names": "16-30 with a country or a line each",
+   "words": "a heading, one line with dates and place, a button"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "sticky:the words stay beside the list from 1024"
+  ],
+  "summary": "The heading, dates and ticket button at the left, held in view; at the right the whole line-up as a dense two-column register: index in brackets, name, country code."
+ },
+ {
+  "id": "sec-events-names-as-a-paragraph",
+  "file": "assets/sections/sec-events-names-as-a-paragraph.html",
+  "kinds": [
+   "culture",
+   "service",
+   "software",
+   "place"
+  ],
+  "form": "events",
+  "needs": {
+   "names": "12-24 names",
+   "words": "a heading, a link"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up"
+  ],
+  "summary": "A heading and a link, then the speakers' names set as one running paragraph in a light display weight, parted by thin upright bars, ending in and many more."
+ },
+ {
+  "id": "sec-events-three-column-table",
+  "file": "assets/sections/sec-events-three-column-table.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "events",
+  "needs": {
+   "events": "4-7 with a name, a note, a city and a date",
+   "words": "a heading, a calendar link"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "hover:name underline"
+  ],
+  "summary": "Heading and a calendar link over one rule; rows of three columns: the event with a grey note beside it, the city, the date at the right."
+ },
+ {
+  "id": "sec-events-photo-grid-status-tags",
+  "file": "assets/sections/sec-events-photo-grid-status-tags.html",
+  "kinds": [
+   "place",
+   "culture",
+   "hospitality"
+  ],
+  "form": "events",
+  "needs": {
+   "events": "6 with a photograph, a status, a name, dates and a room",
+   "words": "a heading, a link",
+   "demoPhotos": [
+    {
+     "id": "m61755721",
+     "by": "Michael Browning",
+     "alt": "Long restaurant table set with glasses and napkins in the evening"
+    },
+    {
+     "id": "m61666973",
+     "by": "Sweet Ice Cream Photography",
+     "alt": "Plate of oysters and lemon set on a bar counter"
+    },
+    {
+     "id": "m45733870",
+     "by": "Sergey Nemo",
+     "alt": "Oak wine barrels stacked in a cellar"
+    },
+    {
+     "id": "m61853786",
+     "by": "wu yi",
+     "alt": "Cocktail on a wooden bar with string lights behind"
+    },
+    {
+     "id": "m61666260",
+     "by": "Jez Timms",
+     "alt": "Blue cheese, figs and walnuts on a dark board"
+    },
+    {
+     "id": "m61661577",
+     "by": "Jay Wennington",
+     "alt": "Plate of fish and greens set down at a candlelit table"
+    }
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "hover:the photograph grows 2%"
+  ],
+  "summary": "A heading and a link, then six 16:9 photographs in two rows of three, each with a small status plate in its corner (on now, coming); the name, dates and room under each."
+ },
+ {
+  "id": "sec-events-featured-date-inset-column",
+  "file": "assets/sections/sec-events-featured-date-inset-column.html",
+  "kinds": [
+   "place",
+   "culture",
+   "hospitality",
+   "service"
+  ],
+  "form": "events",
+  "needs": {
+   "photo": "one wide photograph",
+   "words": "a two-line title, a date line, a button",
+   "demoPhotos": [
+    {
+     "id": "m61911937",
+     "by": "Nils Stahl",
+     "alt": "Long dinner table of glasses and candles in a restaurant"
+    }
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:clip"
+  ],
+  "summary": "One event as a poster: the title, the date line and an outlined button in a column inset from both sides, one 21:9 photograph across the grid under it."
+ },
+ {
+  "id": "sec-events-dated-entries-date-in-margin",
+  "file": "assets/sections/sec-events-dated-entries-date-in-margin.html",
+  "kinds": [
+   "place",
+   "studio",
+   "culture",
+   "service"
+  ],
+  "form": "events",
+  "needs": {
+   "events": "2-4 with a date, a wide photograph, a title, a paragraph and hours",
+   "words": "a heading",
+   "demoPhotos": [
+    {
+     "id": "m61684273",
+     "by": "manu schwendener",
+     "alt": "Timber workshop with benches and bent wooden hoops hanging"
+    },
+    {
+     "id": "m61681532",
+     "by": "Igor Ovsyannykov",
+     "alt": "Hands marking a board on the workshop floor"
+    }
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "sticky:each date stays beside its entry from 900"
+  ],
+  "summary": "Entries one under the other: the date large in the left margin, held beside its entry; a wide photograph, the title, a paragraph, the hours and a link at the right."
+ },
+ {
+  "id": "sec-events-photo-question-and-email",
+  "file": "assets/sections/sec-events-photo-question-and-email.html",
+  "kinds": [
+   "place",
+   "hospitality"
+  ],
+  "form": "events",
+  "needs": {
+   "photo": "one dark, wide photograph of the room, calm at the left",
+   "words": "a question and its answer as the heading, one paragraph, one line to write to",
+   "demoPhotos": [
+    {
+     "id": "m61638395",
+     "by": "Raphael Schaller",
+     "alt": "Lodge dining room with tall windows facing snowy mountains"
+    }
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up"
+  ],
+  "summary": "One dark photograph of the room edge to edge; at its lower left a question and its answer as the heading, one paragraph and the one action set large in the display face (the line to write to)."
+ },
+ {
+  "id": "sec-events-narrow-title-two-photos",
+  "file": "assets/sections/sec-events-narrow-title-two-photos.html",
+  "kinds": [
+   "place",
+   "hospitality",
+   "shop",
+   "studio"
+  ],
+  "form": "events",
+  "needs": {
+   "photos": "2 photographs, one per happening, that hold an upright crop",
+   "words": "a heading, one line; per happening a name, a date line, a button",
+   "demoPhotos": [
+    {
+     "id": "m61660299",
+     "by": "Kim Cruickshanks",
+     "alt": "Dark sourdough loaves on a table with flowers behind"
+    },
+    {
+     "id": "m64480682",
+     "by": "Lum3n.com",
+     "alt": "Cinnamon buns piled on a plate on a wooden table"
+    }
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "hover:the photograph grows 2%"
+  ],
+  "summary": "The title in two lines in a narrow left column with one line under it; beside it two upright photographs, each with the happening's name, its date and an outlined button."
+ },
+ {
+  "id": "sec-careers-one-line-strip",
+  "file": "assets/sections/sec-careers-one-line-strip.html",
+  "kinds": [
+   "place",
+   "service",
+   "studio",
+   "shop",
+   "hospitality"
+  ],
+  "form": "careers",
+  "needs": {
+   "words": "the words we are hiring, the roles in one line, a place and start line, one button"
+  },
+  "motion": [
+   "reveal:up"
+  ],
+  "summary": "The section is itself a thin band on a surface ground, with three cells on the page grid: we are hiring in the display face, two short lines on the roles, an outlined button; the heading is for screen readers only."
+ },
+ {
+  "id": "sec-careers-roles-as-work-photos",
+  "file": "assets/sections/sec-careers-roles-as-work-photos.html",
+  "kinds": [
+   "place",
+   "hospitality",
+   "shop",
+   "studio",
+   "service"
+  ],
+  "form": "careers",
+  "needs": {
+   "photos": "4 photographs of hands at the work, one per role, that hold an upright crop",
+   "words": "a heading, a link; per role a title and an hours line",
+   "demoPhotos": [
+    {
+     "id": "m61664694",
+     "by": "Kate Remmer",
+     "alt": "Baker's hands holding a round loaf in a linen cloth"
+    },
+    {
+     "id": "m61666549",
+     "by": "Kari Shea",
+     "alt": "Hands laying biscuits on a baking tray"
+    },
+    {
+     "id": "m62057549",
+     "by": "Kawin Harasai",
+     "alt": "Hand holding a wooden tray with a croissant"
+    },
+    {
+     "id": "m61713885",
+     "by": "Tim Wright",
+     "alt": "Hands pouring steamed milk into a paper cup"
+    }
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "hover:the photograph grows 2%"
+  ],
+  "summary": "The heading and a link, then four upright photographs of hands at the job in one row; under each the role as its title and the hours."
+ },
+ {
+  "id": "sec-careers-line-over-object-ticker",
+  "file": "assets/sections/sec-careers-line-over-object-ticker.html",
+  "kinds": [
+   "place",
+   "hospitality",
+   "shop",
+   "studio"
+  ],
+  "form": "careers",
+  "needs": {
+   "drawings": "7 line drawings of the trade's objects in one tone (inline SVG)",
+   "words": "a heading, one line on who is wanted, a button with the count"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "scroll:marquee (28px a second, stops under the pointer, wraps without motion)"
+  ],
+  "summary": "A centred heading, one line and a button; under them one row of line drawings of the trade's objects in a quiet tone that drifts sideways, cut by both screen edges."
+ },
+ {
+  "id": "sec-events-release-beside-notes",
+  "file": "assets/sections/sec-events-release-beside-notes.html",
+  "kinds": [
+   "software",
+   "tech"
+  ],
+  "form": "events",
+  "needs": {
+   "words": "a headline of what changed, a version and date line, a button, the upgrade command; 2-3 notes, each a one-word kind and one line"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger"
+  ],
+  "summary": "On a surface ground: the headline of what changed, the version and date, a button and the upgrade command at the left; three short notes (a kind and one line each) at the right."
+ },
+ {
+  "id": "sec-events-filter-beside-rows",
+  "file": "assets/sections/sec-events-filter-beside-rows.html",
+  "kinds": [
+   "place",
+   "studio",
+   "service",
+   "shop"
+  ],
+  "form": "events",
+  "needs": {
+   "events": "5-9, each with a kind, a small photograph, a title, one line and a date, place and length",
+   "kinds": "2-4 kinds with counts",
+   "words": "a heading with the count",
+   "demoPhotos": [
+    {
+     "id": "m58901462",
+     "by": "Annie Spratt",
+     "alt": "Old black sewing machine on a wooden table"
+    },
+    {
+     "id": "m61681452",
+     "by": "fireskystudios.com",
+     "alt": "Hand plane resting on a board among curled wood shavings"
+    },
+    {
+     "id": "m61846416",
+     "by": "Annie Spratt",
+     "alt": "Embroidery hoop on patterned fabric"
+    },
+    {
+     "id": "m58811588",
+     "by": "Jeff Sheldon",
+     "alt": "Leather, a pair of dividers and small tools on a worn wooden bench"
+    },
+    {
+     "id": "m61683431",
+     "by": "Roman Kraft",
+     "alt": "Hands cutting along a steel rule with a knife"
+    },
+    {
+     "id": "m61847014",
+     "by": "Terri Bleeker",
+     "alt": "Wooden spools of coloured thread heaped together"
+    }
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "hover:the photograph grows 3%",
+   "state:a kind shows its rows and hides the rest"
+  ],
+  "summary": "The heading and an upright list of kinds with counts at the left, held in view; at the right the events as rows: a small photograph, the title, one line, and the date, place and length."
+ }
+]

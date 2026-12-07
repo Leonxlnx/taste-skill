@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-events-photo-question-and-email</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-events-photo-question-and-email: the private-events section of a house with a room to give away. One dark
+   photograph of the room fills the section edge to edge, about 760px tall; at its lower left, on the grid edge and
+   over a shade that rises from the foot, a question and its answer as the heading in two lines, one short paragraph,
+   and the one action set large in the display face: the line to write to the events desk (a mailto link in a real
+   build, shown as the address itself). Nothing at the right: the room is the picture, shifted right so the windows stand clear of the words. Under 900px the words stand
+   under a 16:9 crop (4:3 on a phone) on the deep ground. */
+[data-pattern="sec-events-photo-question-and-email"] { position: relative; --padt: var(--s-10); --padb: var(--s-9); min-height: 760px; display: grid; align-items: end; overflow: clip; isolation: isolate;
+  & figure { position: absolute; inset: 0; margin: 0; z-index: -1; }
+  & figure img { width: 100%; padding-left: 22%; box-sizing: border-box; height: 100%; object-fit: cover; object-position: 50% 40%; }
+  & figure::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, color-mix(in oklab, var(--bg) 90%, transparent), color-mix(in oklab, var(--bg) 35%, transparent) 30%, transparent 55%), linear-gradient(90deg, var(--bg) 22%, color-mix(in oklab, var(--bg) 78%, transparent) 34%, transparent 60%); }
+  & .wrap { gap: var(--s-5); align-items: flex-start; }
+  & h2 { max-width: 16ch; }
+  & h2 span { display: block; color: var(--muted); }
+  & p { max-width: 36ch; font-size: var(--t-lead); }
+  & .mail { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(22px, 2.6vw, 38px); letter-spacing: var(--display-tracking); color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; text-decoration-color: color-mix(in oklab, var(--ink) 40%, transparent); transition: text-decoration-color var(--m-state) var(--m-ease); overflow-wrap: anywhere; }
+  & .mail:hover { text-decoration-color: currentColor; }
+  & .mail:focus-visible { outline: 2px solid var(--action); outline-offset: 4px; border-radius: var(--r-sm); }
+}
+@media (max-width: 899px) {
+  [data-pattern="sec-events-photo-question-and-email"] { min-height: 0; display: block; --padt: 0px; --padb: var(--s-8); }
+  [data-pattern="sec-events-photo-question-and-email"] figure { position: relative; aspect-ratio: 16 / 9; z-index: 0; }
+  [data-pattern="sec-events-photo-question-and-email"] figure img { padding-left: 0; }
+  [data-pattern="sec-events-photo-question-and-email"] figure::after { display: none; }
+  [data-pattern="sec-events-photo-question-and-email"] .wrap { padding-top: var(--s-7); }
+}
+@media (max-width: 639px) { [data-pattern="sec-events-photo-question-and-email"] figure { aspect-ratio: 4 / 3; } }
+</style>
+</head>
+<body>
+<main>
+<section id="private-events" data-pattern="sec-events-photo-question-and-email" class="brand-sw ground-inverse">
+  <figure><img src="../photos/img/m61638395-2400.webp" srcset="../photos/img/m61638395-1200.webp 1200w, ../photos/img/m61638395-2400.webp 2400w" sizes="100vw" alt="Lodge dining room with tall windows facing snowy mountains" loading="lazy"></figure>
+  <div class="wrap">
+    <h2 data-reveal="lines"><span>Planning a gathering?</span> The room is yours.</h2>
+    <p data-reveal="up">Up to 40 guests at three long tables, one menu for the room, any evening but Monday.</p>
+    <a class="mail" href="#private-events" data-reveal="up">Write to the events desk</a>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-events-names-as-a-paragraph</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-events-names-as-a-paragraph: the speakers are not a grid of portraits but one paragraph. A heading and a link in
+   the first row; then twenty-eight names set as running text in the display face at about 30px in a light weight, parted
+   by thin upright bars, ending in the words and many more. The paragraph spans the grid; a name never breaks in two and keeps its bar.
+   On a phone the names are 20px and the link moves under the paragraph. */
+[data-pattern="sec-events-names-as-a-paragraph"] {
+  & .head { display: flex; justify-content: space-between; align-items: end; gap: var(--s-6); margin-bottom: var(--head-gap); }
+  & h2 { max-width: 14ch; }
+  & .names { margin: 0; padding: 0; list-style: none; font-family: var(--font-display); font-weight: 300; font-size: clamp(20px, 2.15vw, 31px); line-height: 1.6; letter-spacing: var(--display-tracking); }
+  & .names li { display: inline; margin-right: .55em; }
+  & .names li span { white-space: nowrap; }
+  & .names li:not(:last-child) span::after { content: ""; display: inline-block; width: 1px; height: .9em; margin: 0 0 -.08em .55em; background: var(--line-strong); }
+  & .names .more { color: var(--muted); }
+  & .foot { display: none; margin-top: var(--s-6); }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-events-names-as-a-paragraph"] .head .link { display: none; }
+  [data-pattern="sec-events-names-as-a-paragraph"] .foot { display: block; }
+  [data-pattern="sec-events-names-as-a-paragraph"] .names { line-height: 1.7; }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="speakers" data-pattern="sec-events-names-as-a-paragraph" class="brand-sw ground-base">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">40 voices on the craft of type</h2>
+      <a class="link" href="#speakers" data-reveal="up">See the full programme</a>
+    </div>
+    <ul class="names" data-reveal="up">
+      <li><span>Ana Ribeiro</span></li>
+      <li><span>Jonas Lindqvist</span></li>
+      <li><span>Priya Raman</span></li>
+      <li><span>Tobias Keller</span></li>
+      <li><span>Mei Sato</span></li>
+      <li><span>Lucia Ferrante</span></li>
+      <li><span>Samuel Okoro</span></li>
+      <li><span>Hanne Dahl</span></li>
+      <li><span>Rafael Monteiro</span></li>
+      <li><span>Clara Voss</span></li>
+      <li><span>Idris Bello</span></li>
+      <li><span>Sofie Maes</span></li>
+      <li><span>Daniel Arce</span></li>
+      <li><span>Nora Lehtinen</span></li>
+      <li><span>Yusuf Demir</span></li>
+      <li><span>Elena Petrova</span></li>
+      <li><span>Marc Aubert</span></li>
+      <li><span>Grace Whitlow</span></li>
+      <li><span>Oskar Brandt</span></li>
+      <li><span>Amira Haddad</span></li>
+      <li><span>Luca Moretti</span></li>
+      <li><span>Ingrid Solberg</span></li>
+      <li><span>Kenji Mori</span></li>
+      <li><span>Beatriz Lobo</span></li>
+      <li><span>Henrik Aalto</span></li>
+      <li><span>Zofia Nowak</span></li>
+      <li><span>Emeka Obi</span></li>
+      <li><span>Maren Voigt</span></li>
+      <li class="more"><span>and many more</span></li>
+    </ul>
+    <p class="foot"><a class="link" href="#speakers">See the full programme</a></p>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

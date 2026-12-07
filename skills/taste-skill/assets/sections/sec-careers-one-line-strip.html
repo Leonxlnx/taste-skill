@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-careers-one-line-strip</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-careers-one-line-strip: hiring said in one strip, for a page that has no room for a careers section (it sits under the team or
+   before the footer). The section is itself a thin band on a surface ground, with three cells on the page grid: the words we are hiring at the left in the
+   display face, two short lines in the middle (which roles, where, from when), and one outlined button at the
+   right. The heading is for screen readers only; the band keeps the thin spacing. Under 900px the cells stand one
+   under the other and the button fills the bar's foot. */
+[data-pattern="sec-careers-one-line-strip"] { --padt: var(--thin-side); --padb: var(--thin-side);
+  & h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  & .bar { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; min-height: 64px; }
+  & .bar p { margin: 0; }
+  & .say { grid-column: span 4; font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--t-h3); letter-spacing: var(--display-tracking); line-height: 1.15; }
+  & .what { grid-column: span 5; color: var(--muted); }
+  & .what b { display: block; color: var(--ink); font-weight: 500; }
+  & .btn { grid-column: span 3; justify-self: end; }
+}
+@media (max-width: 899px) {
+  [data-pattern="sec-careers-one-line-strip"] .bar { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-4); }
+  [data-pattern="sec-careers-one-line-strip"] .say, [data-pattern="sec-careers-one-line-strip"] .what, [data-pattern="sec-careers-one-line-strip"] .btn { grid-column: 1; }
+  [data-pattern="sec-careers-one-line-strip"] .btn { justify-self: stretch; justify-content: center; margin-top: var(--s-2); }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="join" data-pattern="sec-careers-one-line-strip" class="brand-sw ground-surface">
+  <div class="wrap">
+    <h2>Work with us</h2>
+    <div class="bar" data-reveal="up">
+      <p class="say">We are hiring</p>
+      <p class="what"><b>Two barbers and a front-desk host</b>Full time at the Leith shop, from September.</p>
+      <a class="btn btn--secondary" href="#join">See the three roles</a>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

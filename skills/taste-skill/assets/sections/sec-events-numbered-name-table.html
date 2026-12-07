@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-events-numbered-name-table</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-events-numbered-name-table: a festival's whole line-up as a dense register. The left four columns hold the
+   heading, the dates and place and the ticket button, and stay in view while the list passes (sticky from 1024); the
+   right seven hold 24 names in two columns: an index in brackets in the quiet ink, the name, the country code in its own
+   narrow column. Rows are 40px with no rules (the study's rule under every row is left out: the kit keeps lines for meaning);
+   the index and the tabular codes hold the columns. One column on a phone. */
+[data-pattern="sec-events-numbered-name-table"] {
+  & .split { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  & .copy { grid-column: 1 / span 4; display: grid; gap: var(--s-5); justify-items: start; }
+  & h2 { max-width: 10ch; }
+  & .copy p { color: var(--muted); font-size: var(--t-lead); }
+  & .acts { grid-column: 6 / -1; columns: 2; column-gap: var(--gutter); margin: calc(-1 * var(--s-2)) 0 0; padding: 0; list-style: none; }
+  & .acts li { display: grid; grid-template-columns: 44px minmax(0, 1fr) 28px; align-items: baseline; column-gap: var(--s-2); min-height: 40px; padding-block: var(--s-2); break-inside: avoid; font-variant-numeric: tabular-nums; }
+  & .acts b { font-weight: 500; font-size: var(--t-card); }
+  & .no, & .cc { color: var(--muted); font-size: var(--t-small); }
+}
+@media (min-width: 1024px) { [data-pattern="sec-events-numbered-name-table"] .copy { position: sticky; top: var(--s-9); } }
+@media (max-width: 1023px) {
+  [data-pattern="sec-events-numbered-name-table"] .copy { grid-column: 1 / -1; margin-bottom: var(--head-gap); }
+  [data-pattern="sec-events-numbered-name-table"] h2 { max-width: none; }
+  [data-pattern="sec-events-numbered-name-table"] .acts { grid-column: 1 / -1; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-events-numbered-name-table"] .acts { columns: 1; }
+  [data-pattern="sec-events-numbered-name-table"] .acts li { grid-template-columns: 40px minmax(0, 1fr) 28px; }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="line-up" data-pattern="sec-events-numbered-name-table" class="brand-sw ground-base">
+  <div class="wrap"><div class="split">
+    <div class="copy">
+      <h2 data-reveal="lines">24 acts, three nights</h2>
+      <p data-reveal="up">12 to 14 June, the old shipyard, Porto.</p>
+      <a class="btn btn--primary" href="#line-up" data-reveal="up">Get a weekend pass</a>
+    </div>
+    <ol class="acts" data-reveal="up">
+      <li><span class="no">(01)</span><b>Marta Oliveira Trio</b><span class="cc">PT</span></li>
+      <li><span class="no">(02)</span><b>Low Tide Choir</b><span class="cc">UK</span></li>
+      <li><span class="no">(03)</span><b>Sefa Amani</b><span class="cc">KE</span></li>
+      <li><span class="no">(04)</span><b>Hollow Pines</b><span class="cc">SE</span></li>
+      <li><span class="no">(05)</span><b>Ines Quartet</b><span class="cc">ES</span></li>
+      <li><span class="no">(06)</span><b>The Night Ferry</b><span class="cc">NO</span></li>
+      <li><span class="no">(07)</span><b>Petra Novak</b><span class="cc">CZ</span></li>
+      <li><span class="no">(08)</span><b>Glass Orchard</b><span class="cc">IE</span></li>
+      <li><span class="no">(09)</span><b>Tomas Brandt</b><span class="cc">DE</span></li>
+      <li><span class="no">(10)</span><b>Saltmarsh</b><span class="cc">NL</span></li>
+      <li><span class="no">(11)</span><b>Amara Diallo</b><span class="cc">SN</span></li>
+      <li><span class="no">(12)</span><b>Field Hours</b><span class="cc">UK</span></li>
+      <li><span class="no">(13)</span><b>Yuki Tanabe</b><span class="cc">JP</span></li>
+      <li><span class="no">(14)</span><b>Los Vecinos</b><span class="cc">MX</span></li>
+      <li><span class="no">(15)</span><b>Elin Sand</b><span class="cc">DK</span></li>
+      <li><span class="no">(16)</span><b>Brass Weather</b><span class="cc">BE</span></li>
+      <li><span class="no">(17)</span><b>Noor El Amin</b><span class="cc">EG</span></li>
+      <li><span class="no">(18)</span><b>Paper Lanterns</b><span class="cc">FR</span></li>
+      <li><span class="no">(19)</span><b>Kalle Virta</b><span class="cc">FI</span></li>
+      <li><span class="no">(20)</span><b>Rua Nova</b><span class="cc">BR</span></li>
+      <li><span class="no">(21)</span><b>Odile Marchand</b><span class="cc">FR</span></li>
+      <li><span class="no">(22)</span><b>Slow Harbour</b><span class="cc">IS</span></li>
+      <li><span class="no">(23)</span><b>Dario Conti</b><span class="cc">IT</span></li>
+      <li><span class="no">(24)</span><b>Wren and the Weir</b><span class="cc">UK</span></li>
+    </ol>
+  </div></div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
