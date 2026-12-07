@@ -463,3 +463,51 @@ main > .hero--title-page { min-height: var(--vh100, 100svh); }
   .hero--title-page .hero__imprint > p { grid-column: auto; }
   .hero--title-page .hero__imprint > .btn { grid-column: 1 / -1; grid-row: 2; width: 100%; justify-self: stretch; }
 }
+
+/* ---------------------------------------------------------------- side-spine
+   One picture fills the screen from under the header to the fold, edge to edge. On the container's left line
+   hangs a spine: a two-column panel in the accent colour from the header to 24px above the fold, with the
+   name turned a quarter and running bottom to top (the h1) and one short note at its top. A small solid offer
+   box stands in the lower right on the last four columns, its foot on the spine's foot: one line that says what
+   this is, one fact line, the button. On a phone the offer box and the spine (a band with the name upright
+   across the width) stack at the foot of the picture.
+   <section class="hero hero--side-spine" style="--hc-n: 8"><img class="hero__bg" ..>
+   <div class="wrap"><div class="hero-text hero__in">
+   <div class="hero__spine"><p class="hero__note">..</p><h1 data-lettering>Name</h1></div>
+   <div class="hero__offer"><p class="hero__story">..</p><p class="hero__lead">..</p><a class="btn btn--primary">..</a></div></div></div></section> */
+main > .hero--side-spine { height: var(--vh100, 100svh); min-height: 600px; overflow: clip; }
+:root:root main > .hero--side-spine { padding-block: var(--nav) var(--s-5); }
+.hero--side-spine {
+  --hc-w: min(100vw - 2 * var(--gut), var(--container)); --hc-spine: calc((var(--hc-w) + var(--gutter)) / 6 - var(--gutter));
+  /* the name's line box fills the spine's width (--hc-box: the face's ascent plus descent in em, 1.2 for most), so its
+     first glyph box starts on the left line; it never runs longer than the spine is tall */
+  --hc-size: min(var(--hc-spine) / var(--hc-box, 1.2), (max(var(--vh100, 100svh), 600px) - var(--nav) - 120px) / (var(--hc-n, 8) * var(--hc-em, .5)));
+}
+.hero--side-spine > .hero__bg { position: absolute; z-index: 0; left: 0; top: var(--nav); width: 100%; max-width: none; height: calc(100% - var(--nav)); object-fit: cover; object-position: var(--ly-pos, 50% 50%); }
+.hero--side-spine > .wrap { position: relative; z-index: 1; height: 100%; }
+main > .hero--side-spine > .wrap > .hero__in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); column-gap: var(--gutter); height: 100%; max-width: none; padding: 0; margin: 0; }
+.hero--side-spine .hero__spine { grid-column: 1 / span 2; grid-row: 1; min-height: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); background: var(--accent); color: var(--accent-ink); border-radius: 0 0 var(--r-md) var(--r-md); overflow: clip; }
+.hero--side-spine .hero__spine > * { grid-area: 1 / 1; }
+.hero--side-spine .hero__note { align-self: start; position: relative; margin: var(--s-4) 0 0; text-align: center; white-space: nowrap; font-size: var(--t-small); font-weight: 600; line-height: 1.2; color: inherit; }
+:root:root .hero--side-spine h1 { writing-mode: vertical-rl; rotate: 180deg; align-self: end; justify-self: start; position: relative; font-size: var(--hc-size); line-height: var(--hc-spine); letter-spacing: 0; text-transform: uppercase; white-space: nowrap; text-wrap: nowrap; width: auto; max-width: none; margin: 0 0 var(--s-4); color: inherit; }
+.hero--side-spine .hero__offer { grid-column: 9 / -1; grid-row: 1; align-self: end; display: grid; gap: var(--s-3); justify-items: start; padding: var(--s-5); background: var(--ink); color: var(--bg); border-radius: var(--r-md); }
+.hero--side-spine .hero__story { margin: 0; font: var(--display-weight, 600) clamp(24px, 2.3vw, 34px)/1.05 var(--font-display); color: inherit; }
+:root:root .hero--side-spine .hero__offer > .hero__lead { margin: 0; font-size: var(--t-small); line-height: 1.45; color: inherit; max-width: 34ch; }
+.hero--side-spine .hero__offer > .btn { margin-top: var(--s-3); background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+@media (max-width: 900px) {
+  /* narrower screens: the spine takes three columns, so the name keeps its weight */
+  .hero--side-spine { --hc-spine: calc((var(--hc-w) + var(--gutter)) / 4 - var(--gutter)); }
+  .hero--side-spine .hero__spine { grid-column: 1 / span 3; }
+  .hero--side-spine .hero__offer { grid-column: 7 / -1; padding: var(--s-4); }
+}
+@media (max-width: 639px) {
+  /* a phone: the offer box and the spine, now a band with the name upright, stack at the foot of the picture */
+  :root:root main > .hero--side-spine { padding-block: var(--nav) var(--s-4); }
+  .hero--side-spine { --hc-size: calc((var(--hc-w) - 2 * var(--s-4)) / (var(--hc-n, 8) * var(--hc-em, .5))); }
+  .hero--side-spine > .hero__bg { object-position: var(--ly-pos-phone, var(--ly-pos, 50% 50%)); }
+  main > .hero--side-spine > .wrap > .hero__in { display: flex; flex-direction: column-reverse; justify-content: flex-start; }
+  .hero--side-spine .hero__offer { border-radius: var(--r-md) var(--r-md) 0 0; align-self: stretch; }
+  .hero--side-spine .hero__spine { flex: none; grid-template: auto / minmax(0, 1fr); padding: var(--s-3) var(--s-4); border-radius: 0 0 var(--r-md) var(--r-md); }
+  .hero--side-spine .hero__note { text-align: left; margin: 0; }
+  :root:root .hero--side-spine h1 { writing-mode: horizontal-tb; rotate: none; line-height: .9; margin: 26px 0 0; }
+}
