@@ -270,8 +270,11 @@ document.addEventListener('click', e => {
   sw.setAttribute('aria-checked', String(sw.getAttribute('aria-checked') !== 'true'));
 });
 
-/* The hero's media: the picture, window or stage an entrance treats as one part. */
-const ENTER_MEDIA = '[data-enter-media], .hero__bg, .hero__media, .hero__stage, .hero__art, .hero__window, .hero-visual, .ly-collage';
+/* The hero's media: the picture, window or stage an entrance treats as one part (the layout heroes' own names after
+   the kit's: news-front's lead picture, editorial's study photograph, index-first's grid, live-demo's board). The
+   heroes that move their own picture on load (centred-scatter, tile-arc, horizontal-reel, map-ground, number-led)
+   name none, so the entrance moves their words and leaves the picture to its own motion. */
+const ENTER_MEDIA = '[data-enter-media], .hero__bg, .hero__media, .hero__stage, .hero__art, .hero__window, .hero-visual, .ly-collage, .nf-lead-pic, .study-photo, .ix-grid, .ld-board';
 const ease = () => getComputedStyle(html).getPropertyValue('--m-ease').trim() || 'cubic-bezier(.4, 0, .2, 1)';
 const time = name => parseFloat(getComputedStyle(html).getPropertyValue(name)) || 0;
 
@@ -540,23 +543,28 @@ function riseLines(el, delay = 0) {
 const rise = (el, delay) => el.animate([{ opacity: 0, translate: `0 ${TRAVEL}px` }, { opacity: 1, translate: '0 0' }], { duration: SHOW, delay, easing: OUT, fill: 'backwards' });
 
 /* ---------------------------------------------------------------- the hero entrance (references/motion.md)
-   <section class="hero" data-enter="...">, one of a dealt deck. Every one is over within a second, starts with the
-   picture (the largest thing on the screen never comes last) and takes every visible part of the hero along: a
-   booking bar, a form, a second column, a background layer.
-     still            nothing moves: the first frame is the finished hero
-     fade             every part fades in together, 500ms
-     rise             the picture fades; the headline and each block after it rise 16px, 60ms apart
-     settle           the type stands; the picture fades in as it settles from 1.06
-     aperture         the type stands; the picture opens from a window in its middle
-     words            the headline's words come one by one; the rest fades in under them
-     stagger          the headline's lines rise from masks, then the blocks after it
-     product-at-work  the window is there at once and its [data-enter-step] parts land one after another
-     set-type, line-blocks   the two loud ones */
-const HERO_TYPE_STANDS = ['settle', 'aperture'];
-const HERO_ENTRANCES = ['fade', 'rise', 'words', 'stagger', 'product-at-work', 'set-type', 'line-blocks', ...HERO_TYPE_STANDS];
+   <section class="hero" data-enter="...">, one of a dealt deck. Every dealt one moves the picture or window and the
+   words, starts with the picture (the largest thing on the screen never comes last), takes every visible part of the
+   hero along (a booking bar, a form, a second column, a background layer) and is over in 900 to 1200ms, on the
+   page's curve, without a bounce. The picture's move (mediaIn): a photograph settles from 1.07 as it fades in, a
+   product window slides up 72px into place, aperture opens it from a window in its middle, unveil uncovers it from
+   its lower edge. (2.5.4 fix-25: four of six r13 heroes were a 0.5s fade and one stood still)
+     rise             the picture moves; the headline and each block after it rise, 60ms apart
+     words            the picture moves; the headline arrives word by word; the lead and actions follow
+     stagger          the picture moves; the headline's lines rise from masks, then the blocks after it
+     settle           the picture settles from 1.08 over 1200ms, the largest move; the words rise under it
+     aperture         the picture opens from a rounded window in its middle; the words rise
+     unveil           the picture is uncovered from its lower edge up; the headline rises line by line
+     product-at-work  the window slides up into place and its [data-enter-step] parts land one after another
+     set-type, line-blocks   the two loud ones
+     fade, still      kept for older pages and a template's own entrance, never dealt: fade moves every part
+                      together, 600ms, the picture settling from 1.04; still moves nothing */
+const HERO_ENTRANCES = ['fade', 'rise', 'words', 'stagger', 'settle', 'aperture', 'unveil', 'product-at-work', 'set-type', 'line-blocks'];
 const FADE = [{ opacity: 0 }, { opacity: 1 }];
 const RISE = px => [{ opacity: 0, translate: `0 ${px}px` }, { opacity: 1, translate: '0 0' }];
 const heroAnim = (el, frames, o) => el.animate(frames, { easing: OUT, fill: 'backwards', ...o });
+// HERO_RISE: the headline's travel in the entrance (a reveal keeps 16px); the blocks after it rise 20px
+const HERO_RISE = 28, BLOCK_RISE = 20;
 const painted = el => {
   const c = getComputedStyle(el);
   return c.backgroundImage !== 'none' || c.boxShadow !== 'none' || c.backdropFilter && c.backdropFilter !== 'none' ||
@@ -585,7 +593,50 @@ function heroParts(hero, h1) {
   const r = media?.getBoundingClientRect(), t = h1.getBoundingClientRect();
   // the type stands on the picture: a full-bleed photograph under the headline
   const under = !!r && r.left < t.right && r.right > t.left && r.top < t.bottom && r.bottom > t.top;
-  return { media, blocks, boxes, under, pic: media?.querySelector('img, video, picture, [data-ui]') || null };
+  const pic = media?.querySelector('img, video') || null;
+  // a product window: the hero's window, a drawn screen, or a frame that is mostly a drawn screen
+  const ui = media?.querySelector('[data-ui], .hero__window');
+  const win = !!media && (media.matches('.hero__window, [data-ui], [data-window]') || !!ui && area(ui) >= area(media) / 2);
+  return { media, blocks, boxes, under, pic, win };
+}
+// a move from where the template already set the part: its own scale or translate is the end of the move, so nothing
+// jumps when the entrance lets go (heroes-a's inset frame crops its phone photograph with scale)
+const own = (el, prop) => { const v = getComputedStyle(el)[prop]; return v && v !== 'none' ? v : ''; };
+const settleFrames = (el, from) => { const b = parseFloat(own(el, 'scale')) || 1; return [{ scale: String(b * from) }, { scale: String(b) }]; };
+const slideFrames = (el, px) => {
+  const [x = '0px', y = '0px'] = own(el, 'translate').split(' ').filter(Boolean);
+  return [{ opacity: 0, translate: `${x} calc(${y} + ${px}px)` }, { opacity: 1, translate: `${x} ${y}` }];
+};
+// a hero part rises from its own place: prompt-centre's bar, centred with translate: -50%, jumped sideways at the end
+// the picture's move, the first thing of every dealt entrance. how: settle | open (aperture) | unveil. A product window
+// slides up into place instead of a settle; a frame that keeps a shape of its own (an arch, a mask) is never clipped,
+// it settles; the clips end past the frame's edges, so a shadow is never cut and nothing appears at the end
+function mediaIn({ media, pic, win, under }, how = 'settle', from = 1.07) {
+  if (!media) return 0;
+  const c = getComputedStyle(media);
+  const shaped = c.clipPath !== 'none' || c.maskImage && c.maskImage !== 'none' || c.webkitMaskImage && c.webkitMaskImage !== 'none';
+  const inner = pic && pic !== media && !(win && !under) ? pic : null;
+  if (how === 'open' && !shaped) {
+    heroAnim(media, [{ clipPath: 'inset(16% 20% round 20px)' }, { clipPath: 'inset(-48px round 0px)' }], { duration: 1000 });
+    heroAnim(inner || media, settleFrames(inner || media, 1.08), { duration: 1100 });
+    return 1100;
+  }
+  if (how === 'unveil' && !shaped) {
+    heroAnim(media, [{ clipPath: 'inset(100% -48px -48px -48px)' }, { clipPath: 'inset(-48px -48px -48px -48px)' }], { duration: 1000 });
+    if (!win) heroAnim(inner || media, settleFrames(inner || media, 1.08), { duration: 1200 });
+    return 1200;
+  }
+  // a window slides up into place; one that lies under the headline (a full-bleed board) settles like a photograph
+  if (win && !under) { heroAnim(media, slideFrames(media, 72), { duration: 1100 }); return 1100; }
+  heroAnim(media, FADE, { duration: 600, easing: SOFT });
+  heroAnim(inner || media, settleFrames(inner || media, from), { duration: how === 'settle' && from > 1.07 ? 1200 : 1100 });
+  return 1100;
+}
+// the headline's lines rise one after the other, 90ms apart, each fading up half its height (no mask: unveil)
+function lineRise(h1, split, delay) {
+  const anims = [];
+  split.lines.forEach((words, i) => words.forEach(w => anims.push(heroAnim(w, [{ opacity: 0, translate: '0 .5em' }, { opacity: 1, translate: '0 0' }], { duration: 750, delay: delay + Math.min(i, 3) * 90 }))));
+  return { anims, end: delay + Math.min(split.lines.length, 3) * 90 + 60 };
 }
 // an h1 another script reworks (layout.js: a live word, letters, a picture in the line) moves whole
 const wholeH1 = h1 => h1.matches('[data-ly-letters], [data-enter-whole]') || !!h1.querySelector('.ly-word, .ly-pic, .ly-mark, svg, img');
@@ -594,46 +645,37 @@ function enterHero(hero) {
   if (!h1 || !HERO_ENTRANCES.includes(variant)) return;
   if (['set-type', 'line-blocks'].includes(variant) && html.dataset.temper !== 'loud') return;
   const P = heroParts(hero, h1);
-  const { media, pic, blocks } = P;
-  // the picture first, at 0ms: it fades in 500ms while it settles from 1.04 over 900ms
-  const picture = (from = 1.04) => {
-    if (!media) return;
-    heroAnim(media, FADE, { duration: 500, easing: SOFT });
-    (pic || media).animate([{ scale: from }, { scale: 1 }], { duration: 900, easing: OUT, fill: 'backwards' });
-  };
-  // the blocks after the headline, 60ms apart; the last one starts 380ms in at the latest, so all is over by a second
-  const follow = (start, px = TRAVEL) => blocks.forEach((b, i) => heroAnim(b, RISE(px), { duration: 600, delay: Math.min(start + i * 60, 380) }));
-  if (HERO_TYPE_STANDS.includes(variant)) {
-    if (!media) return;
-    if (variant === 'aperture' && !P.under) {
-      // from a window in its middle out past its edges (the end lies outside the box, so a shadow is not cut)
-      heroAnim(media, [{ clipPath: 'inset(16% 20% round 20px)' }, { clipPath: 'inset(-48px round 0px)' }], { duration: 900 });
-      (pic || media).animate([{ scale: 1.08 }, { scale: 1 }], { duration: 900, easing: OUT, fill: 'backwards' });
-    } else picture(1.06);
-    return;
-  }
+  const { blocks } = P;
+  // the blocks after the headline, 60ms apart; the last one starts 380ms in at the latest, so all is over by 1.1s
+  const follow = (start, px = BLOCK_RISE) => blocks.forEach((b, i) => heroAnim(b, slideFrames(b, px), { duration: 700, delay: Math.min(start + i * 60, 380) }));
   P.boxes.forEach(b => heroAnim(b, FADE, { duration: 400, easing: SOFT }));
-  if (variant === 'fade') { [h1, ...blocks, media].forEach(el => el && heroAnim(el, FADE, { duration: 500, easing: SOFT })); return; }
-  if (variant === 'rise') { picture(1); heroAnim(h1, RISE(TRAVEL), { duration: 600 }); follow(60); return; }
-  if (variant === 'product-at-work') {
-    // the window stands at once; its marked parts (two to four) land one after another: the product is live
-    if (media) heroAnim(media, FADE, { duration: 400, easing: SOFT });
-    heroAnim(h1, RISE(TRAVEL), { duration: 600 });
-    follow(60);
-    const steps = [...hero.querySelectorAll('[data-enter-step]')].slice(0, 6);
-    steps.forEach((s, i) => heroAnim(s, RISE(8), { duration: 420, delay: 260 + i * Math.min(150, 480 / Math.max(1, steps.length - 1)) }));
+  if (variant === 'fade') {
+    [h1, ...blocks].forEach(el => heroAnim(el, FADE, { duration: 600, easing: SOFT }));
+    mediaIn(P, 'settle', 1.04);
     return;
   }
-  picture();
-  const split = wholeH1(h1) ? null : splitLines(h1, variant === 'words');
-  if (!split) { heroAnim(h1, RISE(TRAVEL), { duration: 600 }); follow(60); return; }
-  const anims = [];
+  // the picture moves first, at 0ms; a headline on the picture waits until the picture is mostly there
+  const media = mediaIn(P, variant === 'aperture' ? 'open' : variant === 'unveil' ? 'unveil' : 'settle', variant === 'settle' ? 1.08 : 1.07);
+  const after = media && (P.under || variant === 'settle') ? 160 : 0;
+  if (['rise', 'settle', 'aperture'].includes(variant) || wholeH1(h1)) { heroAnim(h1, slideFrames(h1, HERO_RISE), { duration: 900, delay: after }); follow(after + 80); return; }
+  if (variant === 'product-at-work') {
+    // the window slides into place; its marked parts (two to four) land one after another once it stands: the product is live
+    heroAnim(h1, slideFrames(h1, HERO_RISE), { duration: 900 });
+    follow(80);
+    const steps = [...hero.querySelectorAll('[data-enter-step]')].slice(0, 6);
+    steps.forEach((s, i) => heroAnim(s, slideFrames(s, 10), { duration: 400, delay: 440 + i * Math.min(110, 330 / Math.max(1, steps.length - 1)) }));
+    return;
+  }
+  const split = splitLines(h1, variant === 'words' || variant === 'unveil');
+  if (!split) { heroAnim(h1, slideFrames(h1, HERO_RISE), { duration: 900, delay: after }); follow(after + 80); return; }
+  let anims = [];
   let end = 0;
-  if (variant === 'words') {
-    // one word after the other, each fading up a third of its height; the whole headline is in within 450ms + 500ms
+  if (variant === 'unveil') ({ anims, end } = lineRise(h1, split, P.under ? 200 : 100));
+  else if (variant === 'words') {
+    // one word after the other, each fading up a third of its height; the whole headline is in within 450ms + 600ms
     const all = split.lines.flat(), step = Math.min(45, 450 / Math.max(1, all.length - 1));
-    all.forEach((w, i) => anims.push(heroAnim(w, [{ opacity: 0, translate: '0 .35em' }, { opacity: 1, translate: '0 0' }], { duration: 500, delay: i * step })));
-    end = 160;
+    all.forEach((w, i) => anims.push(heroAnim(w, [{ opacity: 0, translate: '0 .35em' }, { opacity: 1, translate: '0 0' }], { duration: 600, delay: after + i * step })));
+    end = after + 160;
   } else if (variant === 'line-blocks') {
     for (const [i, words] of split.lines.entries()) {
       const first = words[0].parentElement.getBoundingClientRect(), last = words.at(-1).parentElement.getBoundingClientRect(), box = h1.getBoundingClientRect();
@@ -646,11 +688,11 @@ function enterHero(hero) {
     }
     end = 300 + Math.min(split.lines.length - 1, 3) * 20;
   } else {
-    // stagger and set-type: the lines rise from their masks, 80ms apart, 700ms each (three lines are in by 860ms)
+    // stagger and set-type: the lines rise from their masks, 80ms apart, 800ms each (three lines are in by 1.04s)
     const loud = variant === 'set-type';
     split.lines.forEach((words, i) => words.forEach(w => anims.push(w.animate([{ translate: '0 105%' }, { translate: '0 0' }],
-      { duration: loud ? 300 : 700, delay: Math.min(i, 3) * (loud ? 20 : 80), easing: loud ? ease() : OUT, fill: 'backwards' }))));
-    end = loud ? 300 + Math.min(split.lines.length - 1, 3) * 20 : Math.min(split.lines.length, 3) * 80 + 40;
+      { duration: loud ? 300 : 800, delay: after + Math.min(i, 3) * (loud ? 20 : 80), easing: loud ? ease() : OUT, fill: 'backwards' }))));
+    end = after + (loud ? 300 + Math.min(split.lines.length - 1, 3) * 20 : Math.min(split.lines.length, 3) * 80 + 40);
   }
   Promise.allSettled(anims.map(a => a.finished)).then(() => split.restore());
   follow(end);
@@ -703,6 +745,33 @@ function riseWords(el, delay, chars) {
 }
 let revealIO = null;
 const armed = new Set();
+// two sizes of reveal a page (2.5.4 fix-25: r13's six pages revealed everything with one 16px fade-up): text keeps its
+// small rise, and a picture or a product window takes the page's larger one, dealt by the plan as
+// <html data-picture-reveal="rise | clip">: rise, 40px as it settles from .97 and fades in; clip, uncovered from its
+// lower edge up (past its edges, so a shadow is never cut), the photograph inside settling from 1.06 where its frame
+// crops it. A picture is an img, video, canvas or drawn screen ([data-ui]), or a block one of them fills (55% of it)
+const PICTURE_REVEALS = ['rise', 'clip'];
+const area = el => { const r = el.getBoundingClientRect(); return r.width * r.height; };
+function isPicture(el) {
+  if (el.matches('img, video, picture, canvas, [data-ui]')) return true;
+  const a = area(el);
+  if (!a || el.getBoundingClientRect().height < 140) return false;
+  return [...el.querySelectorAll('img, video, canvas, [data-ui]')].some(p => area(p) >= a * .55);
+}
+function revealPicture(el, delay) {
+  const how = PICTURE_REVEALS.includes(html.dataset.pictureReveal) ? html.dataset.pictureReveal : 'rise';
+  if (how === 'clip' && getComputedStyle(el).clipPath === 'none') {
+    el.animate([{ clipPath: 'inset(100% -40px -40px -40px)' }, { clipPath: 'inset(-40px -40px -40px -40px)' }], { duration: 1000, delay, easing: OUT, fill: 'backwards' });
+    const pic = el.matches('img, video') ? null : el.querySelector('img, video');
+    const crops = pic && pic.parentElement && getComputedStyle(pic.parentElement).overflowX !== 'visible';
+    if (crops) pic.animate(settleFrames(pic, 1.06), { duration: 1200, delay, easing: OUT, fill: 'backwards' });
+    return;
+  }
+  const [x = '0px', y = '0px'] = own(el, 'translate').split(' ').filter(Boolean), b = parseFloat(own(el, 'scale')) || 1;
+  el.animate([{ opacity: 0, translate: `${x} calc(${y} + 40px)`, scale: String(b * .97) }, { opacity: 1, translate: `${x} ${y}`, scale: String(b) }],
+    { duration: 1000, delay, easing: OUT, fill: 'backwards' });
+}
+const riseOrPicture = (el, delay) => (isPicture(el) ? revealPicture(el, delay) : rise(el, delay));
 function play(el, delay) {
   const kind = kindOf(el);
   el.classList.add('is-in');
@@ -710,7 +779,7 @@ function play(el, delay) {
   if (kind === 'blur') { el.animate([{ opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)' }], { duration: 700, delay, easing: SOFT, fill: 'backwards' }); return delay + STAGGER; }
   if (kind === 'fade') { el.animate(RISE(14), { duration: 700, delay, easing: SOFT, fill: 'backwards' }); return delay + STAGGER; }
   if (kind === 'lines') return riseLines(el, delay).end + 120;
-  if (kind === 'stagger') { [...el.children].forEach((c, i) => rise(c, delay + Math.min(i * STAGGER, BATCH))); return delay + el.children.length * STAGGER; }
+  if (kind === 'stagger') { [...el.children].forEach((c, i) => riseOrPicture(c, delay + Math.min(i * STAGGER, BATCH))); return delay + el.children.length * STAGGER; }
   if (kind === 'scale') {
     const pic = el.querySelector('img, video, picture') || el;
     el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay, easing: SOFT, fill: 'backwards' });
@@ -726,7 +795,7 @@ function play(el, delay) {
     return delay + STAGGER;
   }
   if (kind === 'count') { el.__mCountRun?.run(delay); if (!el.hasAttribute('data-scroll')) rise(el, delay); return delay + STAGGER; }
-  rise(el, delay);
+  riseOrPicture(el, delay);
   return delay + STAGGER;
 }
 function revealAll() {

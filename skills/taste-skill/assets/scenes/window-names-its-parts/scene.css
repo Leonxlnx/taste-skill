@@ -3,7 +3,7 @@
    By default (no script, reduced motion, a failed CDN, a phone set to 'rest') this is the finished composition: the
    product's window flat, every part in place, beside the heading and the complete list of names, in normal flow on
    the page's ground. Under .is-live the stage is held: the window steps back and tips in 3D while its parts lift
-   apart, a band in the accent crosses it behind every part's words, each part it reaches turns to the accent for a
+   apart on soft shadows, a reading point crosses it, each part it reaches takes a tint of the accent for a
    beat while its name drops into the list, and the parts settle flat again.
 
    Three layouts:
@@ -150,6 +150,8 @@ html.sc-js [data-big-scene="window-names-its-parts"].is-live > .scene-stage { pa
 [data-big-scene="window-names-its-parts"].is-live .wn-part {
   will-change: transform;
   transition: background-color 0.3s ease;
+  /* a lifted part stands on a soft shadow in the page's ink, grown with its lift (--wn-up 0-1, from the script) */
+  box-shadow: 0 calc(var(--wn-up, 0) * 14px) calc(var(--wn-up, 0) * 36px) color-mix(in srgb, var(--wn-ink) 16%, transparent);
 }
 /* the band: one variable on the window (--wn-band-l, its left edge, and --wn-band-w), drawn by each part as its own
    stretch, behind its words. A part the band has reached takes the accent for a beat (a fill, never an outline). */
@@ -172,7 +174,10 @@ html.sc-js [data-big-scene="window-names-its-parts"].is-live > .scene-stage { pa
    between the parts never show it. */
 [data-big-scene="window-names-its-parts"].is-live .wn-window.is-band .wn-part:not(.is-cut)::before { opacity: 1; transition-duration: 0.16s; }
 [data-big-scene="window-names-its-parts"].is-live .wn-part.wn-frame::before { display: none; }
-[data-big-scene="window-names-its-parts"].is-live .wn-part.is-lit { background-color: var(--wn-accent); transition-duration: 0.16s; }
+/* 2.5.4 fix-25: the band is no longer drawn (its flat stripes on each part read as seams); the part it names takes a
+   light tint of the accent, its words staying in the ink */
+[data-big-scene="window-names-its-parts"].is-live .wn-part::before { display: none; }
+[data-big-scene="window-names-its-parts"].is-live .wn-part.is-lit { background-color: color-mix(in srgb, var(--wn-accent) 22%, var(--wn-fill)); transition-duration: 0.2s; }
 /* the names wait above their own slots and drop into them (a timed clock the band starts and reverses) */
 [data-big-scene="window-names-its-parts"].is-live .wn-slot { overflow: clip; }
 [data-big-scene="window-names-its-parts"].is-live .wn-name {
