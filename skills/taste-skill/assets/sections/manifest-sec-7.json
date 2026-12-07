@@ -715,5 +715,31 @@
    "own:the heading block holds by CSS sticky while the photographs scroll"
   ],
   "summary": "The heading waits while the work passes: columns 1-5 hold the h2, one line and a link and stay put (CSS sticky) for the whole run; columns 7-12 hold three tall 5:6 photographs one under the other, 64px apart, each with its name at the left and one fact at the right under it; about three screens tall; on a phone a normal heading over full-width squares."
+ },
+ {
+  "id": "sec-gallery-offset-pairs-one-cross",
+  "file": "assets/sections/sec-gallery-offset-pairs-one-cross.html",
+  "kinds": [
+   "service",
+   "studio",
+   "place"
+  ],
+  "form": "gallery",
+  "needs": {
+   "items": "4 pieces: a place or client of 1-2 words, a name of 2-4 words and one fact",
+   "photos": "4 wide photographs of one series (2 shown about 7:4, 2 about 5:4)",
+   "demoPhotos": [
+    "assets/photos/img/m108358720-2400.webp",
+    "assets/photos/img/m62104435-1200.webp",
+    "assets/photos/img/m61649168-1200.webp",
+    "assets/photos/img/m62070952-1800.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger",
+   "hover:scale"
+  ],
+  "summary": "Four pieces in two uneven pairs under a left h2: a large piece (7 columns) beside a small one (5), then the sides swapped, every photograph one height, with one thin rule in each pair's seam and one between the rows (a stepped cross, the section's only rules); under each photograph the place, the name in the display face and one fact; on a phone the pieces stack and only the rule between the pairs stays."
  }
 ]
