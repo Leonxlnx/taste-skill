@@ -678,5 +678,26 @@
    "scroll:scrub"
   ],
   "summary": "One full-bleed photograph nearly a screen tall under a flat dark wash; the heading is two very large white words, one at the upper left edge and one at the lower right, that slide toward each other as the section crosses the screen, with a narrow column of one sentence and a link between them."
+ },
+ {
+  "id": "sec-product-tour-overview-map-and-detail",
+  "file": "assets/sections/sec-product-tour-overview-map-and-detail.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "product-tour",
+  "needs": {
+   "list": "3 parts of the screen: a name of one or two words and one sentence each",
+   "ui": "each part alone as real UI, four or five rows"
+  },
+  "motion": [
+   "click:switch",
+   "reveal:lines",
+   "reveal:up",
+   "state:crossfade"
+  ],
+  "summary": "The whole screen small and one part of it large: the heading, a small outline of the app in which the chosen part is filled with the accent, and three choices in the left columns; that part alone at full size as real UI on a quiet panel on the right."
  }
 ]
