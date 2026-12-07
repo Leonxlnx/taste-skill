@@ -162,5 +162,27 @@
    "reveal:stagger"
   ],
   "summary": "Four features as a tab list under the heading, the open one with its line and a thin line that fills over six seconds, beside one framed product view that swaps to the open feature's screen; it moves on by itself and holds on hover, focus, off screen and after pause."
+ },
+ {
+  "id": "sec-feature-list-demo-cards-off-edge",
+  "file": "assets/sections/sec-feature-list-demo-cards-off-edge.html",
+  "kinds": [
+   "software",
+   "tech"
+  ],
+  "form": "feature-list",
+  "needs": {
+   "list": "4-6 features, a title and one line each",
+   "lead": "8-12 words",
+   "ui": "one small working control per feature (a switch, a segmented choice, a tick list)"
+  },
+  "motion": [
+   "click:state",
+   "drag:row",
+   "reveal:lines",
+   "reveal:stagger",
+   "reveal:up"
+  ],
+  "summary": "The heading with two arrow buttons, then a row of cards that runs off the right edge; each card holds one small working piece of the product (a switch, a limit, a currency, a tick list, a day) with the feature's title and line under it."
  }
 ]
