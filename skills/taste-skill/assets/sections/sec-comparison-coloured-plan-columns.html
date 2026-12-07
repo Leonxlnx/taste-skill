@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-comparison-coloured-plan-columns</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-comparison-coloured-plan-columns: a plan table in one dark rounded card where every plan keeps its own tone,
+   so the head never needs to stick. The heading and one line on the page ground; then the card across the wrap:
+   the head row holds each plan's name in its tone (the free plan in the quiet grey, the middle one in the light
+   accent, the top one in the full ink), its price in the display face and its button (the middle plan's filled in
+   its tone, the other two outlined: two button styles at most); the card's sides are padding inside the first and
+   last columns, so the columns stay on the page's lines; every group
+   opens with its name (body size, bold) and the three plan names again, small, in their tones, so a reader deep in the table still
+   knows which column is which; marks take the column's tone, values stay in the ink; rows are parted by space, no
+   rules. On a phone the three columns stay narrow, the head keeps names and prices, and the buttons move under the
+   table, full width. Fits software or a service with three plans and fifteen or so differences. */
+[data-pattern="sec-comparison-coloured-plan-columns"] {
+  & .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  & .head { display: grid; gap: var(--s-4); }
+  & h2 { max-width: 16ch; }
+  & .head p { font-size: var(--t-lead); line-height: 1.5; color: var(--muted); max-width: 40ch; }
+  & .board { margin-top: var(--head-gap); padding: var(--s-8) 0 var(--s-7); border-radius: calc(var(--r-lg) + 8px); background: var(--p-inv-bg); color: var(--p-inv-ink); --muted: var(--p-inv-muted); --t1: var(--p-inv-muted); --t2: var(--p-inv-accent); --t3: var(--p-inv-ink); }
+  & [role="row"] { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+  & [role="rowheader"], & .lab { grid-column: 1 / span 3; padding-left: var(--s-7); }
+  & .p3 { padding-right: var(--s-7); }
+  & .p1 { grid-column: 4 / span 3; } & .p2 { grid-column: 7 / span 3; } & .p3 { grid-column: 10 / span 3; }
+  & .top [role="columnheader"] { display: flex; flex-direction: column; align-items: start; gap: var(--s-2); text-align: left; font-weight: 400; }
+  & .top .nm { font-weight: 500; font-size: 20px; }
+  & .p1 .nm, & .grp .p1, & .r .p1 .y { color: var(--t1); }
+  & .p2 .nm, & .grp .p2, & .r .p2 .y { color: var(--t2); }
+  & .p3 .nm, & .grp .p3, & .r .p3 .y { color: var(--t3); }
+  & .pr { color: var(--muted); }
+  & .amt { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: 44px; line-height: 1; color: var(--p-inv-ink); font-variant-numeric: lining-nums; }
+  & .top .btn { margin-top: var(--s-4); }
+  & .btn--accent { background: var(--p-inv-accent); color: var(--p-inv-accent-ink); }
+  & .btn--accent:hover { background: color-mix(in oklab, var(--p-inv-accent) 86%, var(--p-inv-bg)); }
+  & .btn--light { background: var(--p-inv-ink); color: var(--p-inv-bg); }
+  & .btn--light:hover { background: color-mix(in oklab, var(--p-inv-ink) 86%, var(--p-inv-bg)); }
+  & .btn--secondary { background: none; color: var(--p-inv-ink); border-color: color-mix(in oklab, var(--p-inv-ink) 40%, transparent); }
+  & .btn:focus-visible { outline: 2px solid var(--p-inv-ink); outline-offset: 3px; }
+  & .grp { padding: var(--s-8) 0 var(--s-3); align-items: stretch; }
+  & .grp [role="rowheader"] { font-weight: 600; }
+  & .grp [role="columnheader"] { display: flex; align-items: flex-end; padding-bottom: 2px; font-size: var(--t-small); font-weight: 500; text-align: left; }
+  & .r { padding-block: 11px; align-items: center; }
+  & .r [role="rowheader"] { color: var(--muted); }
+  & .y { display: inline-grid; vertical-align: middle; margin-left: -4px; }
+  & .y svg { display: block; }
+  & .no { color: var(--muted); }
+  & .foot { display: none; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-comparison-coloured-plan-columns"] .board { padding: var(--s-7) 0 var(--s-6); }
+  [data-pattern="sec-comparison-coloured-plan-columns"] :is([role="rowheader"], .lab) { padding-left: var(--s-5); }
+  [data-pattern="sec-comparison-coloured-plan-columns"] .p3 { padding-right: var(--s-5); }
+  [data-pattern="sec-comparison-coloured-plan-columns"] .amt { font-size: 36px; }
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-comparison-coloured-plan-columns"] [role="row"] { grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr)); column-gap: var(--s-2); }
+  [data-pattern="sec-comparison-coloured-plan-columns"] :is([role="rowheader"], .lab) { grid-column: 1; }
+  [data-pattern="sec-comparison-coloured-plan-columns"] .p1 { grid-column: 2; } [data-pattern="sec-comparison-coloured-plan-columns"] .p2 { grid-column: 3; } [data-pattern="sec-comparison-coloured-plan-columns"] .p3 { grid-column: 4; }
+  [data-pattern="sec-comparison-coloured-plan-columns"] .board { padding: var(--s-6) 0 var(--s-5); }
+  [data-pattern="sec-comparison-coloured-plan-columns"] :is([role="rowheader"], .lab) { padding-left: var(--s-4); }
+  [data-pattern="sec-comparison-coloured-plan-columns"] .p3 { padding-right: var(--s-4); }
+  [data-pattern="sec-comparison-coloured-plan-columns"] .top .btn { display: none; }
+  [data-pattern="sec-comparison-coloured-plan-columns"] .top .nm { font-size: var(--t-body); }
+  [data-pattern="sec-comparison-coloured-plan-columns"] .amt { font-size: 28px; }
+  [data-pattern="sec-comparison-coloured-plan-columns"] .pr { display: grid; font-size: var(--t-small); }
+  [data-pattern="sec-comparison-coloured-plan-columns"] .grp { padding-top: var(--s-6); }
+  [data-pattern="sec-comparison-coloured-plan-columns"] [role="rowheader"] { overflow-wrap: anywhere; hyphens: auto; }
+  [data-pattern="sec-comparison-coloured-plan-columns"] .grp [role="columnheader"] { font-size: 12px; }
+  [data-pattern="sec-comparison-coloured-plan-columns"] .r { font-size: var(--t-small); }
+  [data-pattern="sec-comparison-coloured-plan-columns"] .foot { display: grid; gap: var(--s-3); margin-top: var(--s-6); padding-inline: var(--s-4); }
+  [data-pattern="sec-comparison-coloured-plan-columns"] .foot .btn { width: 100%; }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-comparison-coloured-plan-columns" class="brand-sw ground-base">
+<div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">Plans that grow with the show</h2>
+      <p data-reveal="up">Start free with one show. Pay when listeners start paying you.</p>
+    </div>
+    <div class="board" data-reveal="up">
+      <div class="tbl" role="table" aria-label="What each podcast hosting plan includes">
+        <div role="row" class="top"><span role="cell" class="lab"><span class="sr">Plan</span></span><div role="columnheader" class="p1"><b class="nm">Hobby</b><span class="pr"><span class="amt">€0</span> for one show</span><a class="btn btn--secondary" href="#hobby">Start free</a></div><div role="columnheader" class="p2"><b class="nm">Show</b><span class="pr"><span class="amt">€19</span> a month</span><a class="btn btn--accent" href="#show">Try Show</a></div><div role="columnheader" class="p3"><b class="nm">Network</b><span class="pr"><span class="amt">€89</span> a month</span><a class="btn btn--secondary" href="#network">Talk to us</a></div></div>
+        <div role="row" class="grp"><span role="rowheader">Publishing</span><span role="columnheader" class="p1" aria-hidden="true">Hobby</span><span role="columnheader" class="p2" aria-hidden="true">Show</span><span role="columnheader" class="p3" aria-hidden="true">Network</span></div>
+        <div role="row" class="r"><span role="rowheader">Episodes a month</span><span role="cell" class="p1">4</span><span role="cell" class="p2">Unlimited</span><span role="cell" class="p3">Unlimited</span></div>
+        <div role="row" class="r"><span role="rowheader">Shows</span><span role="cell" class="p1">1</span><span role="cell" class="p2">3</span><span role="cell" class="p3">20</span></div>
+        <div role="row" class="r"><span role="rowheader">Scheduled releases</span><span role="cell" class="p1"><span class="y"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></span><span role="cell" class="p2"><span class="y"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></span><span role="cell" class="p3"><span class="y"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></span></div>
+        <div role="row" class="r"><span role="rowheader">Private feeds</span><span role="cell" class="p1"><span class="no" aria-label="Not included">–</span></span><span role="cell" class="p2"><span class="y"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></span><span role="cell" class="p3"><span class="y"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></span></div>
+        <div role="row" class="grp"><span role="rowheader">Listeners</span><span role="columnheader" class="p1" aria-hidden="true">Hobby</span><span role="columnheader" class="p2" aria-hidden="true">Show</span><span role="columnheader" class="p3" aria-hidden="true">Network</span></div>
+        <div role="row" class="r"><span role="rowheader">Downloads a month</span><span role="cell" class="p1">10,000</span><span role="cell" class="p2">250,000</span><span role="cell" class="p3">Unlimited</span></div>
+        <div role="row" class="r"><span role="rowheader">Stats kept for</span><span role="cell" class="p1">30 days</span><span role="cell" class="p2">A year</span><span role="cell" class="p3">Always</span></div>
+        <div role="row" class="r"><span role="rowheader">Embeddable player</span><span role="cell" class="p1"><span class="y"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></span><span role="cell" class="p2"><span class="y"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></span><span role="cell" class="p3"><span class="y"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></span></div>
+        <div role="row" class="grp"><span role="rowheader">Money</span><span role="columnheader" class="p1" aria-hidden="true">Hobby</span><span role="columnheader" class="p2" aria-hidden="true">Show</span><span role="columnheader" class="p3" aria-hidden="true">Network</span></div>
+        <div role="row" class="r"><span role="rowheader">Listener support</span><span role="cell" class="p1"><span class="no" aria-label="Not included">–</span></span><span role="cell" class="p2"><span class="y"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></span><span role="cell" class="p3"><span class="y"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></span></div>
+        <div role="row" class="r"><span role="rowheader">Ad marketplace</span><span role="cell" class="p1"><span class="no" aria-label="Not included">–</span></span><span role="cell" class="p2"><span class="no" aria-label="Not included">–</span></span><span role="cell" class="p3"><span class="y"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></span></div>
+        <div role="row" class="r"><span role="rowheader">Payouts</span><span role="cell" class="p1"><span class="no" aria-label="Not included">–</span></span><span role="cell" class="p2">Monthly</span><span role="cell" class="p3">Weekly</span></div>
+        <div role="row" class="grp"><span role="rowheader">Team</span><span role="columnheader" class="p1" aria-hidden="true">Hobby</span><span role="columnheader" class="p2" aria-hidden="true">Show</span><span role="columnheader" class="p3" aria-hidden="true">Network</span></div>
+        <div role="row" class="r"><span role="rowheader">Seats</span><span role="cell" class="p1">1</span><span role="cell" class="p2">3</span><span role="cell" class="p3">15</span></div>
+        <div role="row" class="r"><span role="rowheader">Roles and approvals</span><span role="cell" class="p1"><span class="no" aria-label="Not included">–</span></span><span role="cell" class="p2"><span class="no" aria-label="Not included">–</span></span><span role="cell" class="p3"><span class="y"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></span></div>
+      </div>
+      <div class="foot"><a class="btn btn--secondary" href="#hobby">Start free</a><a class="btn btn--accent" href="#show">Try Show</a><a class="btn btn--secondary" href="#network">Talk to us</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

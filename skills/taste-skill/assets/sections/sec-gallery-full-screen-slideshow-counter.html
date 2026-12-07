@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en" data-action="ink" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-gallery-full-screen-slideshow-counter</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-gallery-full-screen-slideshow-counter: one project at a time, a screen high. The dark ground is a 32px frame
+   round one rounded window (the kit's near frame: .near-stack > .frame--near, --near 32px); in it the projects lie
+   stacked, one photograph each, and one shows at a time. Each carries its name in the display face (two lines at
+   most) and one line of place and year at the lower left on the page's left line, over a dark fade on the lower part
+   of the photograph. Two round arrows sit at the middle of the left and right lines and a counter (1 / 6) at the
+   lower right. The small script cross-fades to the next or previous project (900ms, the name rising 12px after it),
+   by the arrows, the arrow keys or a swipe; an arrow goes at either end; nothing advances by itself. Reduced motion
+   swaps at once; with no script the first project shows, without arrows. On a phone the frame is 12px, the name
+   28px, and the counter and arrows sit in one row under the caption. */
+main > section[data-pattern="sec-gallery-full-screen-slideshow-counter"] { --near: var(--s-6); padding-block: var(--near); }
+[data-pattern="sec-gallery-full-screen-slideshow-counter"] {
+  --in: calc(max(var(--gut), (100cqw - var(--container)) / 2) - var(--near));
+  & .near-stack { margin-top: 0; }
+  & .show { display: block; padding: 0; height: min(calc(var(--vh100, 100svh) - 2 * var(--near)), 860px); min-height: 520px; border-radius: var(--r-lg); background: var(--surface); touch-action: pan-y; }
+  & .slides { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
+  & .slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 900ms var(--m-soft-ease), visibility 0s linear 900ms; }
+  & .slide.is-on { opacity: 1; visibility: visible; transition: opacity 900ms var(--m-soft-ease), visibility 0s; z-index: 1; }
+  & .slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  & .slide::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgb(12 10 8 / .46) 50%, rgb(12 10 8 / .76)); pointer-events: none; }
+  & .cap { position: absolute; z-index: 1; left: var(--in); right: var(--in); bottom: var(--s-8); display: grid; justify-items: start; gap: var(--s-4); }
+  & .slide .cap { translate: 0 12px; opacity: 0; transition: translate 700ms var(--m-out-ease) 250ms, opacity 700ms var(--m-soft-ease) 250ms; }
+  & .slide.is-on .cap { translate: none; opacity: 1; }
+  & .cap h3 { max-width: 16ch; color: #fff; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: 48px; line-height: 1.05; }
+  & .cap p { margin: 0; color: rgb(255 255 255 / .86); }
+  & .ctl { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+  & .ctl[hidden] { display: none; }
+  & .arrow { position: absolute; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: rgb(255 255 255 / .9); color: #16130f; cursor: pointer; pointer-events: auto; transition: background-color 200ms var(--m-ease), opacity 300ms var(--m-ease), visibility 0s; }
+  & .arrow:hover { background: #fff; }
+  & .arrow:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  & .arrow:disabled { opacity: 0; visibility: hidden; transition: opacity 300ms var(--m-ease), visibility 0s linear 300ms; }
+  & .prev { left: var(--in); }
+  & .next { right: var(--in); }
+  & .count { position: absolute; right: var(--in); bottom: var(--s-8); margin: 0; color: rgb(255 255 255 / .86); font-variant-numeric: tabular-nums; pointer-events: auto; }
+  & .count b { color: #fff; font-weight: 500; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="sec-gallery-full-screen-slideshow-counter"] :is(.slide, .slide .cap, .arrow) { transition: none; }
+}
+@media (max-width: 639px) {
+  main > section[data-pattern="sec-gallery-full-screen-slideshow-counter"] { --near: var(--s-3); }
+  [data-pattern="sec-gallery-full-screen-slideshow-counter"] {
+    & .show { height: calc(var(--vh100, 100svh) * .8); min-height: 480px; }
+    & .slide::after { inset: 30% 0 0; }
+    & .cap { bottom: 100px; gap: var(--s-3); }
+    & .cap h3 { font-size: 28px; line-height: 1.1; }
+    & .arrow { top: auto; bottom: var(--s-6); translate: none; width: 44px; height: 44px; }
+    & .prev { left: auto; right: calc(var(--in) + 44px + var(--s-3)); }
+    & .count { left: var(--in); right: auto; bottom: calc(var(--s-6) + 11px); }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="rooms" data-pattern="sec-gallery-full-screen-slideshow-counter" class="brand-studio ground-inverse" aria-roledescription="carousel" aria-labelledby="rooms-h">
+  <div class="wrap">
+    <h2 id="rooms-h" class="sr-only">Rooms we finished</h2>
+    <div class="near-stack">
+      <figure class="frame--near show" data-reveal="scale">
+        <ul class="slides" id="rooms-slides" role="list" aria-live="polite">
+          <li class="slide is-on" role="group" aria-roledescription="slide" aria-label="1 of 6">
+            <img src="../photos/img/m62122886-1800.webp" srcset="../photos/img/m62122886-1200.webp 1200w, ../photos/img/m62122886-1800.webp 1800w, ../photos/img/m62122886-2400.webp 2400w" sizes="(max-width: 639px) 1000px, 100vw" alt="Two yellow armchairs and a round table before a tall window">
+            <div class="cap"><h3>A reading corner for two</h3><p>Antwerp, 2024</p></div>
+          </li>
+          <li class="slide" role="group" aria-roledescription="slide" aria-label="2 of 6" aria-hidden="true">
+            <img src="../photos/img/m62125506-1800.webp" srcset="../photos/img/m62125506-1200.webp 1200w, ../photos/img/m62125506-1800.webp 1800w, ../photos/img/m62125506-2400.webp 2400w" sizes="(max-width: 639px) 1000px, 100vw" alt="A bright living room with a blue sofa, a herringbone floor and tall windows" loading="lazy">
+            <div class="cap"><h3>A canal flat on two floors</h3><p>Utrecht, 2025</p></div>
+          </li>
+          <li class="slide" role="group" aria-roledescription="slide" aria-label="3 of 6" aria-hidden="true">
+            <img src="../photos/img/m58833482-1800.webp" srcset="../photos/img/m58833482-1200.webp 1200w, ../photos/img/m58833482-1800.webp 1800w, ../photos/img/m58833482-2400.webp 2400w" sizes="(max-width: 639px) 1000px, 100vw" alt="A long white living room with two grey sofas, a meeting table and factory windows" loading="lazy">
+            <div class="cap"><h3>An office in the old print works</h3><p>Leipzig, 2025</p></div>
+          </li>
+          <li class="slide" role="group" aria-roledescription="slide" aria-label="4 of 6" aria-hidden="true">
+            <img src="../photos/img/m62050585-1800.webp" srcset="../photos/img/m62050585-1200.webp 1200w, ../photos/img/m62050585-1800.webp 1800w, ../photos/img/m62050585-2400.webp 2400w" sizes="(max-width: 639px) 1000px, 100vw" alt="A white kitchen with black pendant lamps and two stools at the counter" loading="lazy">
+            <div class="cap"><h3>A kitchen for a family of five</h3><p>Ghent, 2024</p></div>
+          </li>
+          <li class="slide" role="group" aria-roledescription="slide" aria-label="5 of 6" aria-hidden="true">
+            <img src="../photos/img/m62122014-1800.webp" srcset="../photos/img/m62122014-1200.webp 1200w, ../photos/img/m62122014-1800.webp 1800w, ../photos/img/m62122014-2400.webp 2400w" sizes="(max-width: 639px) 1000px, 100vw" alt="A bright bedroom with a white bed, a floor lamp and long curtains" loading="lazy">
+            <div class="cap"><h3>Guest rooms in a farmhouse</h3><p>Groningen, 2024</p></div>
+          </li>
+          <li class="slide" role="group" aria-roledescription="slide" aria-label="6 of 6" aria-hidden="true">
+            <img src="../photos/img/m61682828-1800.webp" srcset="../photos/img/m61682828-1200.webp 1200w, ../photos/img/m61682828-1800.webp 1800w" sizes="(max-width: 639px) 1000px, 100vw" alt="A white dining corner with a round table, black chairs and wall shelves" loading="lazy">
+            <div class="cap"><h3>A dining corner in white oak</h3><p>Rotterdam, 2023</p></div>
+          </li>
+        </ul>
+        <div class="ctl" hidden>
+          <button class="arrow prev" type="button" aria-label="Previous room" aria-controls="rooms-slides"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+          <button class="arrow next" type="button" aria-label="Next room" aria-controls="rooms-slides"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+          <p class="count"><b>1</b> / 6</p>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+<script type="module" data-section>
+// sec-gallery-full-screen-slideshow-counter: one project shows at a time; the arrows, the arrow keys and a sideways
+// swipe cross-fade to the next or the previous one and the counter follows. Nothing advances by itself.
+for (const s of document.querySelectorAll('[data-pattern="sec-gallery-full-screen-slideshow-counter"]')) {
+  const show = s.querySelector('.show'), slides = [...s.querySelectorAll('.slide')], n = slides.length;
+  const ctl = s.querySelector('.ctl'), prev = s.querySelector('.prev'), next = s.querySelector('.next'), out = s.querySelector('.count b');
+  let i = Math.max(0, slides.findIndex((el) => el.classList.contains('is-on')));
+  const sync = () => { out.textContent = i + 1; prev.disabled = i === 0; next.disabled = i === n - 1; };
+  const go = (to) => {
+    to = Math.max(0, Math.min(n - 1, to));
+    if (to === i) return;
+    // an arrow that goes at an end hands the focus to the other one
+    const hand = document.activeElement === next && to === n - 1 ? prev : document.activeElement === prev && to === 0 ? next : null;
+    slides[i].classList.remove('is-on'); slides[i].setAttribute('aria-hidden', 'true');
+    i = to;
+    slides[i].classList.add('is-on'); slides[i].removeAttribute('aria-hidden');
+    sync(); hand?.focus();
+  };
+  prev.addEventListener('click', () => go(i - 1));
+  next.addEventListener('click', () => go(i + 1));
+  show.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') go(i - 1); else if (e.key === 'ArrowRight') go(i + 1); });
+  let x0 = null;
+  show.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') x0 = e.clientX; });
+  show.addEventListener('pointerup', (e) => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1)); });
+  show.addEventListener('pointercancel', () => { x0 = null; });
+  ctl.hidden = false; sync();
+}
+</script>
+</body>
+</html>

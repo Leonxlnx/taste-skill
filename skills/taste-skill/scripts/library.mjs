@@ -429,7 +429,7 @@ export function dealBig({ kind, rows, content, sections = [], manifest = [], ran
 // the kit attribute that builds each kind of dealt move at a range a visitor sees (references/motion.md, Moves as code;
 // assets/motion/motion.js and motion.css). The PLAN prints the line under the move.
 export const MOVE_ATTRS = {
-  'text-split-reveal': 'data-reveal="lines" on every heading (the floor). One display line a page may scrub instead: data-scroll="line" on a block of two or three [data-line] rows at display size, which slide past each other by 14vw as the page scrolls',
+  'text-split-reveal': 'data-reveal="heading" on every section heading: the kit reveals them the one way the plan\'s headings line dealt. For this studied move itself, one statement or display heading on its row may carry its own attribute: data-reveal="words" (words one by one), "chars" (letters one by one, a short line), "blur" (it sharpens into place) or data-scroll="words" (the words fill with ink as the page scrolls). One display line a page may scrub instead: data-scroll="line" on a block of two or three [data-line] rows at display size, which slide past each other by 14vw as the page scrolls',
   'scroll-scrub': 'data-scroll="gap" on a display heading of two [data-gap] halves that part by 30vw over the picture between them, or data-scroll="line" on display rows that slide past each other by 14vw; a small part follows with data-scroll="scrub" (48px)',
   'pin-sequence': 'data-scroll="sequence" (a pinned screen, its [data-seq] pictures wipe in one after the other, a screen of scroll each) or data-scroll="steps" (a sticky [data-stage] beside the [data-step] texts)',
   'horizontal-pan': 'data-scroll="pan" ([data-pan-stage] pinned for the width of [data-pan-track])',

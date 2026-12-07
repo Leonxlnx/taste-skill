@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nav-sidebar-left</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="../sections/sections.css">
+<style data-part>
+/* nav-sidebar-left: a fixed column, 248px wide and as tall as the screen, on the surface fill (no rule beside it).
+   The page moves right by its width, so --nav is 0 at 1024 and up. */
+@media (min-width: 1024px) {
+  :root:has([data-part="nav-sidebar-left"]) { --nav: 0px; }
+  body:has([data-part="nav-sidebar-left"]) { padding-left: 248px; }
+}
+[data-part="nav-sidebar-left"] {
+  position: fixed; inset: 0 auto 0 0; z-index: 50; width: 248px; display: flex; flex-direction: column; padding: var(--s-5) var(--s-4); background: var(--surface); color: var(--ink);
+  & .skip-link { top: var(--s-7); left: var(--s-4); }
+  & .side__top { display: flex; align-items: center; justify-content: space-between; padding: 0 var(--s-2) var(--s-6); }
+  & .menu-btn { display: none; }
+  & .side__col { flex: 1; display: flex; flex-direction: column; gap: var(--s-6); min-height: 0; overflow-y: auto; }
+  & .side__col ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+  & .side__col li a { display: flex; align-items: center; gap: var(--s-3); height: 40px; padding: 0 var(--s-2); border-radius: var(--r-sm); font-size: 15px; font-weight: 500; transition: background-color var(--m-out) var(--m-ease); }
+  & .side__col li a:hover { background: color-mix(in oklab, var(--ink) 7%, transparent); transition-duration: var(--m-in); }
+  & .side__col li a[aria-current] { background: var(--bg); }
+  & .side__col svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; color: var(--muted); }
+  & .side__col li a[aria-current] svg { color: var(--accent); }
+  & .side__foot { margin-top: auto; display: grid; gap: var(--s-2); }
+  & .side__foot .btn { width: 100%; }
+  & .side__in { display: flex; align-items: center; justify-content: center; height: var(--btn-h); font-size: 15px; font-weight: 500; }
+  & .side__in:hover { text-decoration: underline; text-underline-offset: .2em; }
+}
+@media (max-width: 1023px) {
+  [data-part="nav-sidebar-left"] {
+    inset: 0 0 auto 0; width: auto; height: var(--nav); padding: 0; background: var(--bg);
+    & .skip-link { top: 50%; left: var(--gut); }
+    & .side__top { height: 100%; width: min(100% - 2 * var(--gut), var(--container)); margin-inline: auto; padding: 0; }
+    & .menu-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none; padding: 0; border: 1px solid var(--line-strong); border-radius: var(--r-btn); background: transparent; color: inherit; cursor: pointer; }
+  & .menu-btn svg { width: 18px; height: 18px; overflow: visible; }
+  & .menu-btn path { stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; transform-origin: 9px 9px; transition: transform var(--m-state) var(--m-ease); }
+  & .menu-btn[aria-expanded="true"] path:first-child { transform: translateY(3.5px) rotate(45deg); }
+  & .menu-btn[aria-expanded="true"] path:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+    & .side__col { position: fixed; inset: var(--nav) 0 0 0; padding: var(--s-5) var(--gut) var(--s-6); background: var(--surface); }
+    & .side__col:not([data-open]) { display: none; }
+    & .side__col li a { height: 48px; font-size: 17px; }
+  }
+}
+@media (scripting: none) and (max-width: 1023px) { [data-part="nav-sidebar-left"] .menu-btn { display: none; } }
+</style>
+<style data-demo>
+/* the stand-in page around the part: not part of it */
+.demo-hero { position: relative; isolation: isolate; min-height: 100vh; display: grid; align-content: end; padding-block: 200px 96px; background: var(--bg); color: var(--ink); }
+.demo-hero h1 { max-width: 20ch; }
+.demo-hero p { margin-top: var(--s-5); max-width: 44ch; font-size: var(--t-lead); color: var(--muted); }
+.demo-hero .btn { margin-top: var(--s-6); width: fit-content; }
+.demo-hero > img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
+.demo-hero--photo::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, color-mix(in oklab, var(--p-inv-bg) 72%, transparent), color-mix(in oklab, var(--p-inv-bg) 8%, transparent) 60%); }
+.demo-hero--photo p { color: var(--ink); }
+.demo-next { padding-block: var(--padt); background: var(--bg); color: var(--ink); }
+.demo-next h2 { max-width: 18ch; }
+.demo-next p { margin-top: var(--s-5); max-width: 56ch; color: var(--muted); }
+@media (max-width: 639px) { .demo-hero { padding-block: 120px 48px; } }
+
+</style>
+</head>
+<body class="brand-sw ground-base">
+<header data-part="nav-sidebar-left" data-menu-until="1024">
+  <a class="skip-link" href="#top">Skip to content</a>
+  <div class="side__top">
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>Ledgerline</a>
+    <button class="menu-btn" type="button" data-menu-button aria-expanded="false" aria-controls="side-col" aria-label="Menu" data-close-label="Close menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5.5h14"/><path d="M2 12.5h14"/></svg></button>
+  </div>
+  <div class="side__col" id="side-col" data-menu-panel>
+    <nav aria-label="Product">
+      <ul>
+        <li><a href="#top" aria-current="page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7l6-5 6 5v7H2z"/></svg>Overview</a></li>
+        <li><a href="#checklist"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4l1.5 1.5L7 3M3 10l1.5 1.5L7 9M10 4.5h4M10 10.500h4"/></svg>Close checklist</a></li>
+        <li><a href="#reconcile"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h10l-3-3M14 11H4l3 3"/></svg>Reconciliation</a></li>
+        <li><a href="#reports"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 14V8M8 14V2M13 14v-4"/></svg>Reporting</a></li>
+        <li><a href="#connect"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="4" cy="8" r="2"/><circle cx="12" cy="4" r="2"/><circle cx="12" cy="12" r="2"/><path d="M6 7l4-2M6 9l4 2"/></svg>Integrations</a></li>
+        <li><a href="#pricing"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h6l6 6-6 6-6-6z"/><circle cx="5.500" cy="5.500" r=".5"/></svg>Pricing</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Resources">
+      <ul>
+        <li><a href="#docs"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h7l3 3v9H3zM10 2v3h3"/></svg>Docs</a></li>
+        <li><a href="#changes"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 4.500V8l2.500 1.500"/></svg>Changelog</a></li>
+        <li><a href="#security"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l5 2v4c0 3-2 5-5 6-3-1-5-3-5-6V4z"/></svg>Security</a></li>
+      </ul>
+    </nav>
+    <div class="side__foot">
+      <a class="side__in" href="#signin">Sign in</a>
+      <a class="btn btn--primary" href="#demo">Book a demo</a>
+    </div>
+  </div>
+</header>
+<main id="top">
+  <section class="demo-hero"><div class="wrap"><h1>Close the month in four days</h1><p>One checklist for the whole finance team, with every reconciliation tied to its source.</p><a class="btn btn--primary" href="#demo">Book a demo</a></div></section>
+  <section class="demo-next ground-surface" id="checklist"><div class="wrap"><h2>Every task has an owner and a date</h2><p>The checklist rolls forward each month with last month's notes attached.</p></div></section>
+  <section class="demo-next" id="reconcile"><div class="wrap"><h2>Balances matched to the bank feed</h2><p>Differences over your threshold are flagged before review.</p></div></section>
+</main>
+<script data-part>
+/* the part's behaviour. The menu button opens its panel: aria-expanded, the focus kept inside, Escape and a tap on a
+   link close it, the page behind does not scroll. The scroll states are attributes on the header: data-scrolled once
+   the page has moved (or, with data-solid-after="#id", once that section has passed under the bar), data-hidden while
+   scrolling down on a header that carries data-hide-on-scroll. */
+(() => {
+  const root = document.querySelector('[data-part="nav-sidebar-left"]');
+  if (!root) return;
+  const btn = root.querySelector('[data-menu-button]'), panel = root.querySelector('[data-menu-panel]');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let open = false;
+  const setOpen = (on, focusBack = true) => {
+    if (!btn || !panel || on === open) return;
+    open = on;
+    btn.setAttribute('aria-expanded', String(on));
+    btn.setAttribute('aria-label', on ? btn.dataset.closeLabel || 'Close menu' : btn.dataset.openLabel || 'Menu');
+    root.toggleAttribute('data-menu-open', on);
+    document.documentElement.style.overflow = on ? 'hidden' : '';
+    const frames = [{ opacity: 0, transform: `translateY(${root.dataset.menuFrom === 'below' ? 12 : -12}px)` }, { opacity: 1, transform: 'none' }];
+    if (on) {
+      panel.setAttribute('data-open', '');
+      if (!still.matches) panel.animate(frames, { duration: 180, easing: 'cubic-bezier(.4,0,.2,1)' });
+      panel.querySelector('a[href], button, input')?.focus({ preventScroll: true });
+    } else {
+      const done = () => { if (!open) panel.removeAttribute('data-open'); };
+      if (still.matches) done(); else panel.animate(frames, { duration: 150, easing: 'cubic-bezier(.4,0,.2,1)', direction: 'reverse' }).finished.then(done, done);
+      if (focusBack) btn.focus({ preventScroll: true });
+    }
+  };
+  if (btn && panel) {
+    btn.dataset.openLabel = btn.getAttribute('aria-label') || 'Menu';
+    btn.addEventListener('click', () => setOpen(!open));
+    panel.addEventListener('click', e => { if (e.target.closest('a[href]')) setOpen(false, false); });
+    document.addEventListener('keydown', e => {
+      if (!open) return;
+      if (e.key === 'Escape') { e.preventDefault(); setOpen(false); return; }
+      if (e.key !== 'Tab') return;
+      const stops = [btn, ...panel.querySelectorAll('a[href], button:not([disabled]), input, select')].filter(el => el.offsetWidth);
+      const first = stops[0], last = stops.at(-1);
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+    const wide = root.dataset.menuUntil ? matchMedia(`(min-width: ${root.dataset.menuUntil}px)`) : null;
+    wide?.addEventListener('change', e => { if (e.matches) setOpen(false, false); });
+  }
+  const after = root.dataset.solidAfter ? document.querySelector(root.dataset.solidAfter) : null;
+  let last = scrollY, queued = false;
+  const read = () => {
+    queued = false;
+    const y = scrollY;
+    root.toggleAttribute('data-scrolled', after ? after.getBoundingClientRect().bottom <= root.offsetHeight : y > (Number(root.dataset.scrolledAt) || 8));
+    if (root.hasAttribute('data-hide-on-scroll')) {
+      if (y < 160 || y < last - 4 || open || root.contains(document.activeElement)) root.removeAttribute('data-hidden');
+      else if (y > last + 4) root.setAttribute('data-hidden', '');
+    }
+    last = y;
+  };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(read); } }, { passive: true });
+  addEventListener('resize', read);
+  read();
+})();
+</script>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

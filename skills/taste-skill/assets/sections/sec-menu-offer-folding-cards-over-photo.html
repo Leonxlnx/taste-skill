@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-menu-offer-folding-cards-over-photo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-menu-offer-folding-cards-over-photo: the menus of one kitchen as folded cards lying on a full-bleed photograph of the room.
+   The photograph fills the section edge to edge under a scrim that is darkest at the left. On columns 1 to 5 the
+   heading and a stack of paper cards, one per menu (details elements sharing a name, so one is open at a time): a closed
+   card is one line with the menu's name and when it is served; the open one shows the courses centred inside a double
+   thin frame, as a printed card would, the price last. The stage keeps its height, so opening a card moves nothing else. */
+[data-pattern="sec-menu-offer-folding-cards-over-photo"] {
+  position: relative; overflow: clip; color: var(--p-inv-ink);
+  & .bg { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; }
+  &::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgb(0 0 0 / .62), rgb(0 0 0 / .28) 55%, rgb(0 0 0 / .12)); }
+  & .wrap { position: relative; z-index: 2; min-height: 760px; }
+  & .lay { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-content: start; }
+  & h2 { color: inherit; }
+  & .folds { grid-column: 1 / span 5; display: grid; gap: var(--s-2); }
+  & .fold { background: var(--p-bg); color: var(--p-ink); border-radius: var(--r-sm); interpolate-size: allow-keywords; }
+  & .fold summary { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-4); min-height: 60px; padding: 16px 24px; cursor: pointer; list-style: none; }
+  & .fold summary::-webkit-details-marker { display: none; }
+  & .fold summary b { font: var(--display-weight) 24px/1.2 var(--font-display); letter-spacing: var(--display-tracking); }
+  & .fold summary span { font-size: var(--t-small); color: var(--p-muted); white-space: nowrap; }
+  & .fold summary:focus-visible { outline: 2px solid var(--p-ink); outline-offset: -4px; }
+  & .fold::details-content { block-size: 0; overflow: clip; transition: block-size 380ms var(--m-out-ease, ease-out), content-visibility 380ms allow-discrete; }
+  & .fold[open]::details-content { block-size: auto; }
+  & .sheet { margin: 0 12px 12px; padding: 28px 24px 30px; text-align: center; border: 1px solid color-mix(in oklab, var(--p-ink) 55%, transparent); outline: 1px solid color-mix(in oklab, var(--p-ink) 55%, transparent); outline-offset: -5px; }
+  & .sheet ol { display: grid; gap: var(--s-3); }
+  & .sheet li { font: var(--display-weight) 20px/1.3 var(--font-display); text-wrap: balance; }
+  & .sheet .cost { margin-top: var(--s-5); font-size: var(--t-small); color: var(--p-muted); font-variant-numeric: tabular-nums; }
+  & .sheet .cost b { color: var(--p-ink); font-weight: 500; }
+  & .act { grid-column: 1 / span 5; margin-top: var(--s-6); }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-menu-offer-folding-cards-over-photo"] {
+    & .folds, & .act { grid-column: 1 / span 8; }
+  }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-menu-offer-folding-cards-over-photo"] {
+    & .wrap { min-height: 700px; }
+    &::before { background: rgb(0 0 0 / .5); }
+    & .folds, & .act { grid-column: 1 / -1; }
+    & .fold summary { padding: 14px 16px; }
+    & .sheet { margin: 0 8px 8px; padding: 24px 14px; }
+    & .sheet li { font-size: 18px; }
+    & .act .btn { width: 100%; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-menu-offer-folding-cards-over-photo" class="brand-place ground-inverse">
+  <img class="bg" src="../photos/img/m61755721-2400.webp" srcset="../photos/img/m61755721-1200.webp 1200w, ../photos/img/m61755721-2400.webp 2400w" sizes="(max-width: 639px) 360vw, 100vw" alt="The long table set with glasses and napkins in the evening" loading="lazy">
+  <div class="wrap">
+    <h2 data-reveal="lines">One kitchen, four menus</h2>
+    <div class="lay">
+    <div class="folds" data-reveal="stagger">
+      <details class="fold" name="fco" open>
+        <summary><b>Dinner</b><span>Wednesday to Sunday from six</span></summary>
+        <div class="sheet"><ol><li>Cured halibut, sour cream, dill</li><li>Barley, chanterelles, brown butter</li><li>Lamb from Aurland, cabbage, juniper</li><li>Brown cheese ice cream, cloudberries</li></ol><p class="cost"><b>Four courses 895</b>, with wines 1,490</p></div>
+      </details>
+      <details class="fold" name="fco">
+        <summary><b>Sunday lunch</b><span>Sundays at one</span></summary>
+        <div class="sheet"><ol><li>Fish soup with mussels and chives</li><li>Roast pork, apples, potatoes from the farm</li><li>Rice cream with red berry sauce</li></ol><p class="cost"><b>Three courses 545</b>, children half</p></div>
+      </details>
+      <details class="fold" name="fco">
+        <summary><b>Bar</b><span>Every day from four</span></summary>
+        <div class="sheet"><ol><li>Oysters from Hardanger, each 48</li><li>Cured meats and flatbread 185</li><li>Three cheeses, honey, crispbread 165</li><li>Glass of the week's wine 135</li></ol><p class="cost">Served by the fire until eleven</p></div>
+      </details>
+      <details class="fold" name="fco">
+        <summary><b>Breakfast</b><span>Seven to ten</span></summary>
+        <div class="sheet"><ol><li>Bread from our oven, butter, jams</li><li>Eggs from the neighbour, any way</li><li>Smoked trout, cheeses, porridge</li></ol><p class="cost"><b>Included for guests</b>, 245 for others</p></div>
+      </details>
+    </div>
+    <p class="act" data-reveal="up"><a class="btn btn--primary" href="#table">Book a table</a></p>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

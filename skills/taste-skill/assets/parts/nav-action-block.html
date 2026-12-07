@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion data-type="place">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nav-action-block</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="../sections/sections.css">
+<style data-part>
+/* nav-action-block: a fixed bar, 72px tall. The name and the links sit on the page's left line; the action is a
+   block on the accent that runs to the right screen edge at the full bar height, so the bar is not on the .wrap. Clear over the hero, the page ground after it (data-scrolled). */
+[data-part="nav-action-block"] {
+  position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--nav); display: flex; align-items: stretch; padding-left: max(var(--gut), (100% - var(--container)) / 2); color: var(--p-inv-ink); transition: background-color var(--m-state) var(--m-ease), color var(--m-state) var(--m-ease);
+  &::before { content: ""; position: absolute; inset: 0 0 -56px 0; z-index: -1; background: linear-gradient(to bottom, color-mix(in oklab, var(--p-inv-bg) 55%, transparent), transparent); pointer-events: none; transition: opacity var(--m-state) var(--m-ease); }
+  &[data-scrolled], &[data-menu-open] { background: var(--bg); color: var(--ink); }
+  &[data-scrolled]::before, &[data-menu-open]::before { opacity: 0; }
+  & .skip-link { left: var(--gut); }
+  & .ab__name { display: flex; align-items: center; margin-right: var(--s-8); font: var(--display-weight) 24px/1 var(--font-display); letter-spacing: var(--display-tracking); white-space: nowrap; }
+  & .ab__links { display: flex; gap: var(--s-6); margin-right: auto; }
+  & .ab__links a { position: relative; display: inline-flex; align-items: center; font-size: 15px; font-weight: 500; white-space: nowrap; }
+  & .ab__links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 22px; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform var(--m-state) var(--m-ease); }
+  & .ab__links a:is(:hover, :focus-visible)::after { transform: scaleX(1); }
+  & .ab__act { display: flex; align-items: center; justify-content: space-between; gap: var(--s-6); min-width: 216px; padding-inline: var(--s-5); background: var(--p-accent); color: var(--p-accent-ink); font-size: 16px; font-weight: 500; white-space: nowrap; }
+  & .ab__act svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--m-state) var(--m-ease); }
+  & .ab__act:hover svg { transform: translateX(4px); }
+  & .ab__act:focus-visible { outline: 2px solid var(--p-accent-ink); outline-offset: -8px; box-shadow: inset 0 0 0 4px var(--p-ink); }
+  & .ab__menu { display: none; }
+}
+@media (max-width: 1023px) {
+  [data-part="nav-action-block"] {
+    padding-left: var(--gut);
+    & .ab__name { margin-right: auto; }
+    & .ab__act { min-width: 0; gap: var(--s-3); padding-inline: var(--s-4); font-size: 15px; }
+    & .ab__menu { display: grid; place-items: center; width: var(--nav); flex: none; padding: 0; border: 0; border-radius: 0; background: transparent; color: inherit; cursor: pointer; order: 2; }
+    & .ab__menu svg { width: 18px; height: 18px; overflow: visible; }
+    & .ab__menu path { stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; transform-origin: 9px 9px; transition: transform var(--m-state) var(--m-ease); }
+    & .ab__menu[aria-expanded="true"] path:first-child { transform: translateY(3.500px) rotate(45deg); }
+    & .ab__menu[aria-expanded="true"] path:last-child { transform: translateY(-3.500px) rotate(-45deg); }
+    & .ab__menu:focus-visible { outline-offset: -4px; }
+    & .ab__act { order: 3; }
+    & .ab__links { position: fixed; inset: var(--nav) 0 0 0; flex-direction: column; gap: 0; margin: 0; padding: var(--s-6) var(--gut); background: var(--bg); color: var(--ink); }
+    & .ab__links:not([data-open]) { display: none; }
+    & .ab__links a { height: 64px; font: var(--display-weight) 36px/1 var(--font-display); letter-spacing: var(--display-tracking); }
+    & .ab__links a::after { display: none; }
+  }
+}
+@media (max-width: 639px) { [data-part="nav-action-block"] .ab__act svg { display: none; } [data-part="nav-action-block"] .ab__name { font-size: 20px; } }
+@media (scripting: none) and (max-width: 1023px) { [data-part="nav-action-block"] .ab__menu { display: none; } }
+</style>
+<style data-demo>
+/* the stand-in page around the part: not part of it */
+.demo-hero { position: relative; isolation: isolate; min-height: 100vh; display: grid; align-content: end; padding-block: 200px 96px; background: var(--bg); color: var(--ink); }
+.demo-hero h1 { max-width: 20ch; }
+.demo-hero p { margin-top: var(--s-5); max-width: 44ch; font-size: var(--t-lead); color: var(--muted); }
+.demo-hero .btn { margin-top: var(--s-6); width: fit-content; }
+.demo-hero > img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
+.demo-hero--photo::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, color-mix(in oklab, var(--p-inv-bg) 72%, transparent), color-mix(in oklab, var(--p-inv-bg) 8%, transparent) 60%); }
+.demo-hero--photo p { color: var(--ink); }
+.demo-next { padding-block: var(--padt); background: var(--bg); color: var(--ink); }
+.demo-next h2 { max-width: 18ch; }
+.demo-next p { margin-top: var(--s-5); max-width: 56ch; color: var(--muted); }
+@media (max-width: 639px) { .demo-hero { padding-block: 120px 48px; } }
+
+</style>
+</head>
+<body class="brand-place ground-base">
+<header data-part="nav-action-block" data-solid-after="#hero" data-menu-until="1024">
+  <a class="skip-link" href="#top">Skip to content</a>
+  <a class="ab__name" href="#top">Tind Cabins</a>
+  <nav class="ab__links" id="ab-links" aria-label="Main" data-menu-panel>
+    <a href="#cabins">Cabins</a>
+    <a href="#valley">The valley</a>
+    <a href="#winter">Winter</a>
+    <a href="#here">Getting here</a>
+  </nav>
+  <button class="ab__menu" type="button" data-menu-button aria-expanded="false" aria-controls="ab-links" aria-label="Menu" data-close-label="Close menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5.500h14"/><path d="M2 12.500h14"/></svg></button>
+  <a class="ab__act" href="#find">Find a cabin<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a>
+</header>
+<main id="top">
+  <section class="demo-hero demo-hero--photo ground-inverse" id="hero"><img src="../photos/img/m74176853-2400.webp" alt="Alpine meadow with a lone chalet and blue ranges behind" fetchpriority="high"><div class="wrap"><h1>Nine cabins above the tree line</h1><p>Each sleeps four to eight, with a stove, a sauna and no neighbours.</p></div></section>
+  <section class="demo-next" id="cabins"><div class="wrap"><h2>Built from the valley's own larch</h2><p>Nine cabins between 1,400 and 1,900 metres, reached on foot or by ski.</p></div></section>
+  <section class="demo-next ground-surface" id="winter"><div class="wrap"><h2>Open from December to April</h2><p>We bring your bags up by sledge and light the stove before you arrive.</p></div></section>
+</main>
+<script data-part>
+/* the part's behaviour. The menu button opens its panel: aria-expanded, the focus kept inside, Escape and a tap on a
+   link close it, the page behind does not scroll. The scroll states are attributes on the header: data-scrolled once
+   the page has moved (or, with data-solid-after="#id", once that section has passed under the bar), data-hidden while
+   scrolling down on a header that carries data-hide-on-scroll. */
+(() => {
+  const root = document.querySelector('[data-part="nav-action-block"]');
+  if (!root) return;
+  const btn = root.querySelector('[data-menu-button]'), panel = root.querySelector('[data-menu-panel]');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let open = false;
+  const setOpen = (on, focusBack = true) => {
+    if (!btn || !panel || on === open) return;
+    open = on;
+    btn.setAttribute('aria-expanded', String(on));
+    btn.setAttribute('aria-label', on ? btn.dataset.closeLabel || 'Close menu' : btn.dataset.openLabel || 'Menu');
+    root.toggleAttribute('data-menu-open', on);
+    document.documentElement.style.overflow = on ? 'hidden' : '';
+    const frames = [{ opacity: 0, transform: `translateY(${root.dataset.menuFrom === 'below' ? 12 : -12}px)` }, { opacity: 1, transform: 'none' }];
+    if (on) {
+      panel.setAttribute('data-open', '');
+      if (!still.matches) panel.animate(frames, { duration: 180, easing: 'cubic-bezier(.4,0,.2,1)' });
+      panel.querySelector('a[href], button, input')?.focus({ preventScroll: true });
+    } else {
+      const done = () => { if (!open) panel.removeAttribute('data-open'); };
+      if (still.matches) done(); else panel.animate(frames, { duration: 150, easing: 'cubic-bezier(.4,0,.2,1)', direction: 'reverse' }).finished.then(done, done);
+      if (focusBack) btn.focus({ preventScroll: true });
+    }
+  };
+  if (btn && panel) {
+    btn.dataset.openLabel = btn.getAttribute('aria-label') || 'Menu';
+    btn.addEventListener('click', () => setOpen(!open));
+    panel.addEventListener('click', e => { if (e.target.closest('a[href]')) setOpen(false, false); });
+    document.addEventListener('keydown', e => {
+      if (!open) return;
+      if (e.key === 'Escape') { e.preventDefault(); setOpen(false); return; }
+      if (e.key !== 'Tab') return;
+      const stops = [btn, ...panel.querySelectorAll('a[href], button:not([disabled]), input, select')].filter(el => el.offsetWidth);
+      const first = stops[0], last = stops.at(-1);
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+    const wide = root.dataset.menuUntil ? matchMedia(`(min-width: ${root.dataset.menuUntil}px)`) : null;
+    wide?.addEventListener('change', e => { if (e.matches) setOpen(false, false); });
+  }
+  const after = root.dataset.solidAfter ? document.querySelector(root.dataset.solidAfter) : null;
+  let last = scrollY, queued = false;
+  const read = () => {
+    queued = false;
+    const y = scrollY;
+    root.toggleAttribute('data-scrolled', after ? after.getBoundingClientRect().bottom <= root.offsetHeight : y > (Number(root.dataset.scrolledAt) || 8));
+    if (root.hasAttribute('data-hide-on-scroll')) {
+      if (y < 160 || y < last - 4 || open || root.contains(document.activeElement)) root.removeAttribute('data-hidden');
+      else if (y > last + 4) root.setAttribute('data-hidden', '');
+    }
+    last = y;
+  };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(read); } }, { passive: true });
+  addEventListener('resize', read);
+  read();
+})();
+</script>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

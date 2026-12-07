@@ -1,12 +1,12 @@
 {
   "name": "motion",
   "title": "Motion: the entrance deck, section reveals and micro-interactions",
-  "shows": "Buttons and links answer in colour. The hero can stand, fade or rise as one copy block. A single section can fade once.",
+  "shows": "Buttons and links answer in colour. The hero enters by one of a dealt deck: it stands, fades, rises, arrives word by word, by line, picture first, or with the product at work. Sections reveal as they arrive.",
   "files": {
     "motion.css": "link after system.css and ui/cards.css; rules apply under <html data-motion>",
     "motion.js": "type=module, after system.js; starts by itself; export { init, refresh }",
     "demo.html": "the tech side on one software page: tabs, counts, card stories, switches; ?theme=dark, ?live",
-    "deck.html": "Entrance choices on a bakery page. Use ?enter=fade or ?enter=rise, and ?temper=loud for the loud deck."
+    "deck.html": "Entrance choices on a bakery page. Use ?enter=<id> (fade, rise, words, settle, aperture, stagger) and ?temper=loud for the loud deck."
   },
   "requires": [
     "assets/system.css",
@@ -33,7 +33,7 @@
       "id": "still",
       "name": "Already there",
       "markup": "data-enter=\"still\"",
-      "sees": "The first frame shows the finished hero.",
+      "sees": "Nothing moves: the first frame is the finished hero.",
       "ms": 0,
       "needs": [],
       "tones": [
@@ -52,8 +52,8 @@
       "id": "fade",
       "name": "Fade together",
       "markup": "data-enter=\"fade\"",
-      "sees": "The copy and picture fade together.",
-      "ms": 300,
+      "sees": "Every part of the hero fades in together over 500ms.",
+      "ms": 500,
       "needs": [],
       "tones": [
         "warm",
@@ -63,14 +63,15 @@
         "playful"
       ],
       "intensity": "quiet",
-      "webgl": 0
+      "webgl": 0,
+      "weight": 2.4
     },
     {
       "id": "rise",
       "name": "Copy rise",
       "markup": "data-enter=\"rise\"",
-      "sees": "The copy rises 10px and fades as one block. The picture only fades.",
-      "ms": 350,
+      "sees": "The picture fades in at once; the headline and each block after it rise 16px, 60ms apart.",
+      "ms": 980,
       "needs": [],
       "tones": [
         "warm",
@@ -80,7 +81,102 @@
         "playful"
       ],
       "intensity": "quiet",
-      "webgl": 0
+      "webgl": 0,
+      "weight": 1.6
+    },
+    {
+      "id": "words",
+      "name": "Words one by one",
+      "markup": "data-enter=\"words\"",
+      "sees": "The picture fades in at once; the headline arrives word by word, each fading up a third of its height; the lead and actions follow.",
+      "ms": 950,
+      "needs": [],
+      "tones": [
+        "warm",
+        "editorial",
+        "product",
+        "tech",
+        "playful"
+      ],
+      "intensity": "quiet",
+      "webgl": 0,
+      "weight": 1.8
+    },
+    {
+      "id": "settle",
+      "name": "Picture settles",
+      "markup": "data-enter=\"settle\"",
+      "sees": "The type stands from the first frame; the picture fades in as it settles from 1.06.",
+      "ms": 900,
+      "needs": [
+        "picture beside the type"
+      ],
+      "tones": [
+        "warm",
+        "editorial",
+        "product",
+        "tech",
+        "playful"
+      ],
+      "intensity": "quiet",
+      "webgl": 0,
+      "weight": 1.2
+    },
+    {
+      "id": "aperture",
+      "name": "Aperture",
+      "markup": "data-enter=\"aperture\"",
+      "sees": "The type stands from the first frame; the picture opens from a rounded window in its middle out to its edges while it settles from 1.08.",
+      "ms": 900,
+      "needs": [
+        "picture beside the type"
+      ],
+      "tones": [
+        "warm",
+        "editorial",
+        "product",
+        "tech",
+        "playful"
+      ],
+      "intensity": "lively",
+      "webgl": 0,
+      "weight": 0.8
+    },
+    {
+      "id": "product-at-work",
+      "name": "Product at work",
+      "markup": "data-enter=\"product-at-work\"",
+      "sees": "The window is there at once and the headline rises; then the marked parts of the window land one after another: the product shows it is live.",
+      "build": "Mark two to four parts inside the hero window with data-enter-step (a row that lands, a figure, the selected item), in the order they should arrive.",
+      "ms": 1150,
+      "needs": [
+        "window or UI fragment in the hero"
+      ],
+      "tones": [
+        "tech",
+        "product"
+      ],
+      "intensity": "lively",
+      "webgl": 0,
+      "weight": 1.4
+    },
+    {
+      "id": "stagger",
+      "name": "Line masks",
+      "markup": "data-enter=\"stagger\"",
+      "sees": "The picture fades in at once; the headline lines rise from masks, 80ms apart, then the lead and the actions.",
+      "ms": 980,
+      "needs": [],
+      "tones": [
+        "warm",
+        "editorial",
+        "product",
+        "tech",
+        "playful"
+      ],
+      "intensity": "quiet",
+      "webgl": 0,
+      "weight": 0.4
     },
     {
       "id": "set-type",
@@ -97,6 +193,28 @@
         "playful"
       ],
       "intensity": "lively",
+      "webgl": 0,
+      "tempers": [
+        "loud"
+      ]
+    },
+    {
+      "id": "line-blocks",
+      "name": "Line blocks",
+      "markup": "data-enter=\"line-blocks\" (--m-block on the hero sets the colour; the accent by default)",
+      "sees": "each line of the h1 starts under a block of one palette colour as long as its words; the blocks slide off toward the line ends",
+      "ms": 360,
+      "needs": [],
+      "tones": [
+        "tech",
+        "playful"
+      ],
+      "kinds": [
+        "tech",
+        "gaming"
+      ],
+      "weight": 0.15,
+      "intensity": "bold",
       "webgl": 0,
       "tempers": [
         "loud"
@@ -140,49 +258,6 @@
       "retired": "Legacy markup stands still."
     },
     {
-      "id": "aperture",
-      "name": "Aperture",
-      "markup": "data-enter=\"aperture\" (style=\"--m-window: 30% 32%\" centres the window on the subject)",
-      "sees": "the type stands; the picture opens from a window in its middle out past its edges, from a detail to the whole",
-      "ms": 1300,
-      "needs": [
-        "picture at least half the hero"
-      ],
-      "tones": [
-        "warm",
-        "editorial",
-        "product",
-        "tech",
-        "playful"
-      ],
-      "weight": 0,
-      "retired": "Legacy markup stands still.",
-      "intensity": "lively",
-      "webgl": 0
-    },
-    {
-      "id": "line-blocks",
-      "name": "Line blocks",
-      "markup": "data-enter=\"line-blocks\" (--m-block on the hero sets the colour; the accent by default)",
-      "sees": "each line of the h1 starts under a block of one palette colour as long as its words; the blocks slide off toward the line ends",
-      "ms": 360,
-      "needs": [],
-      "tones": [
-        "tech",
-        "playful"
-      ],
-      "kinds": [
-        "tech",
-        "gaming"
-      ],
-      "weight": 0.15,
-      "intensity": "bold",
-      "webgl": 0,
-      "tempers": [
-        "loud"
-      ]
-    },
-    {
       "id": "doors",
       "name": "Doors",
       "markup": "data-enter=\"doors\" (--m-door: the cover's colour, --m-door-at: where it parts)",
@@ -200,24 +275,6 @@
       "retired": "Legacy markup stands still.",
       "intensity": "bold",
       "webgl": 0
-    },
-    {
-      "id": "product-at-work",
-      "name": "Product at work",
-      "markup": "data-enter=\"product-at-work\" and data-enter-step on two to four parts inside the hero's window (a row that lands, a figure, a selected item)",
-      "sees": "the h1 rises while the window's marked parts appear one after another: the product shows it is live",
-      "ms": 1320,
-      "needs": [
-        "window or UI fragment in the hero"
-      ],
-      "tones": [
-        "tech",
-        "product"
-      ],
-      "intensity": "lively",
-      "webgl": 0,
-      "weight": 0,
-      "retired": "Legacy markup stands still."
     }
   ],
   "reveals": {

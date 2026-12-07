@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-photo-story-statement-then-wide-square</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-photo-story-statement-then-wide-square: a studio's work told as statement, picture, statement, picture. Each
+   chapter is one statement of two or three lines at about 40px in the right half (columns 7 to 12) with one text link
+   under it, the left half left empty on purpose, then one photograph across all 12 columns, as tall as it is wide up
+   to nine tenths of the screen, the project's name and year standing beside the link, never under the picture. Two or
+   three chapters, 128px apart; the h2 is the first statement. Nothing sits on the photographs. The statements rise
+   line by line, each photograph is drawn open from its top edge and drifts a little slower than the page. On a
+   phone the statement spans the width and the photograph is a true square. */
+[data-pattern="sec-photo-story-statement-then-wide-square"] {
+  & .chapter { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--head-gap); }
+  & .chapter + .chapter { margin-top: var(--s-10); }
+  & .say { grid-column: 7 / -1; }
+  & .say :is(h2, h3) { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(28px, 2.8vw, 40px); line-height: 1.15; max-width: 22ch; text-wrap: balance; }
+  & .more { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--s-6); margin-top: var(--s-5); }
+  & .more span { color: var(--muted); font-size: var(--t-small); }
+  & .say a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  & .say a:hover { text-decoration-thickness: 2px; }
+  & .shot { grid-column: 1 / -1; }
+  & .square { aspect-ratio: 1 / 1; max-height: 90svh; width: 100%; overflow: clip; border-radius: var(--r-md); }
+}
+@media (max-width: 899px) {
+  [data-pattern="sec-photo-story-statement-then-wide-square"] {
+    & .chapter { row-gap: var(--s-7); }
+    & .chapter + .chapter { margin-top: var(--s-9); }
+    & .say { grid-column: 1 / -1; }
+    & .square { max-height: none; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-photo-story-statement-then-wide-square" class="brand-place ground-base">
+<div class="wrap">
+    <div class="chapter">
+      <div class="say">
+        <h2 data-reveal="lines">We rebuild old flats around their light</h2>
+        <p class="more" data-reveal="up"><a href="#homes">See the homes</a><span>Rua da Gl&oacute;ria, Lisbon, 2025</span></p>
+      </div>
+      <div class="shot">
+        <div data-reveal="clip"><div class="square" data-scroll="parallax"><img src="../photos/img/m62122014-2400.webp" alt="Bright bedroom with a white bed, a floor lamp and long curtains" loading="lazy"></div></div>
+      </div>
+    </div>
+    <div class="chapter">
+      <div class="say">
+        <h3 data-reveal="lines">And offices where a meeting needs no slides</h3>
+        <p class="more" data-reveal="up"><a href="#offices">See the offices</a><span>Cais 14, Porto, 2024</span></p>
+      </div>
+      <div class="shot">
+        <div data-reveal="clip"><div class="square" data-scroll="parallax"><img src="../photos/img/m61682773-2400.webp" alt="White meeting room with dark chairs and a herringbone floor" loading="lazy"></div></div>
+      </div>
+    </div>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

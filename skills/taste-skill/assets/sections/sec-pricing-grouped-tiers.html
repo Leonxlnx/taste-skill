@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-pricing-grouped-tiers</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-pricing-grouped-tiers: five plans in two groups, each group with its own shape. The heading, then the first
+   group's name (an h3) and three upright cards on four columns each, the recommended one on the inverse ground;
+   64px lower the second group's name and two wide cards on six columns each, laid sideways (name, line, price
+   and button on the left half of the card, its points on the right), so the team plans read as a different kind of
+   thing and not as plans four and five. Cards on the surface fill, radius 16, 32px in; buttons and prices align
+   across a row (subgrid). Cards rise in turn. On a phone every card stacks; the wide ones turn upright. Fits
+   software sold to people and to teams, a gym with personal and company passes, a co-working space. */
+[data-pattern="sec-pricing-grouped-tiers"] {
+  & h2 { max-width: 16ch; }
+  & .grp + .grp { margin-top: var(--s-8); }
+  & .grp > h3 { margin-bottom: var(--s-5); font-size: var(--t-h3); }
+  & .row { display: grid; gap: var(--s-5); }
+  & .row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); }
+  & .row--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  & .plan { padding: var(--s-6); border-radius: var(--r-lg); background: var(--surface); }
+  & .row--3 .plan { grid-row: span 5; display: grid; grid-template-rows: subgrid; row-gap: 0; }
+  & .plan h4 { font-size: var(--t-card); }
+  & .plan .for { margin-top: var(--s-1); color: var(--muted); }
+  & .price { display: flex; align-items: baseline; gap: var(--s-2); margin-top: var(--s-6); }
+  & .price b { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: 44px; line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
+  & .price span { color: var(--muted); font-size: var(--t-small); }
+  & .plan .btn { margin-top: var(--s-5); width: 100%; }
+  & .pts { display: grid; gap: var(--s-2); align-content: start; margin-top: var(--s-6); }
+  & .pts li { display: flex; gap: var(--s-3); }
+  & .pts li::before { content: ""; flex: none; width: 6px; height: 6px; margin-top: calc(.775em - 3px); border-radius: 50%; background: var(--accent); }
+  & .plan--on { background: var(--p-inv-bg); color: var(--p-inv-ink); --ink: var(--p-inv-ink); --muted: var(--p-inv-muted); --accent: var(--p-inv-accent); --action: var(--p-inv-accent); --action-ink: var(--p-inv-accent-ink); --bg: var(--p-inv-bg); }
+  & .plan--on .btn--primary:focus-visible { outline-color: var(--p-inv-ink); }
+  & .row--2 .plan { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-6); }
+  & .row--2 .plan .pts { margin-top: 0; }
+  & .row--2 .side { display: flex; flex-direction: column; }
+  & .row--2 .side .price { margin-top: auto; padding-top: var(--s-6); }
+}
+@media (max-width: 1099px) {
+  [data-pattern="sec-pricing-grouped-tiers"] .row--2 { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 899px) {
+  [data-pattern="sec-pricing-grouped-tiers"] .row--3 { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: var(--s-4); }
+  [data-pattern="sec-pricing-grouped-tiers"] .row--3 .plan { grid-row: auto; grid-template-rows: none; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-pricing-grouped-tiers"] .plan { padding: var(--s-5); }
+  [data-pattern="sec-pricing-grouped-tiers"] .row--2 { gap: var(--s-4); }
+  [data-pattern="sec-pricing-grouped-tiers"] .row--2 .plan { grid-template-columns: minmax(0, 1fr); }
+  [data-pattern="sec-pricing-grouped-tiers"] .row--2 .plan .pts { margin-top: var(--s-6); order: 1; }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-pricing-grouped-tiers" class="brand-sw ground-base">
+<div class="wrap">
+    <h2 data-reveal="lines">For you, or for your team</h2>
+    <div class="grp">
+      <h3>On your own</h3>
+      <div class="row row--3" data-reveal="stagger">
+        <article class="plan"><h4>Free</h4><p class="for">Notes from up to three calls a week.</p><p class="price"><b>€0</b></p><a class="btn btn--secondary" href="#free">Start free</a><ul class="pts"><li>Transcripts in 30 languages</li><li>Summaries after each call</li><li>Seven days of history</li></ul></article>
+        <article class="plan plan--on"><h4>Plus</h4><p class="for">For anyone who lives in calls.</p><p class="price"><b>€9</b><span>a month</span></p><a class="btn btn--primary" href="#plus">Try Plus for 14 days</a><ul class="pts"><li>Unlimited calls</li><li>Search across every call</li><li>Send notes to your calendar</li><li>History kept for good</li></ul></article>
+        <article class="plan"><h4>Pro</h4><p class="for">For sales calls and interviews.</p><p class="price"><b>€19</b><span>a month</span></p><a class="btn btn--secondary" href="#pro">Try Pro for 14 days</a><ul class="pts"><li>Everything in Plus</li><li>Speaker names on every line</li><li>Your own summary templates</li><li>Exports to your CRM</li></ul></article>
+      </div>
+    </div>
+    <div class="grp">
+      <h3>With a team</h3>
+      <div class="row row--2" data-reveal="stagger">
+        <article class="plan"><div class="side"><h4>Team</h4><p class="for">Shared notes for up to 50 people.</p><p class="price"><b>€14</b><span>a person a month</span></p><a class="btn btn--secondary" href="#team">Start a team</a></div><ul class="pts"><li>Everything in Pro</li><li>Shared folders by client</li><li>One bill for everyone</li><li>Admin and roles</li></ul></article>
+        <article class="plan"><div class="side"><h4>Company</h4><p class="for">For 50 people or more, with your own rules.</p><p class="price"><b>€26</b><span>a person a month</span></p><a class="btn btn--secondary" href="#company">Talk to us</a></div><ul class="pts"><li>Everything in Team</li><li>Single sign-on</li><li>Data kept in the EU</li><li>Retention you set</li></ul></article>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>close-text-left-quote-stack-right</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="../sections/sections.css">
+<style>
+/* the demo only: a plain section before the close, standing in for the page's last content section */
+.demo-before .wrap.grid { align-items: center; row-gap: var(--s-7); }
+.demo-before .demo-text { grid-column: 1 / span 5; }
+.demo-before .demo-text p { margin-top: var(--s-4); max-width: 40ch; color: var(--muted); font-size: var(--t-lead); }
+.demo-before figure { grid-column: 7 / -1; margin: 0; aspect-ratio: 3 / 2; border-radius: var(--r-lg); overflow: hidden; }
+.demo-before figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 1023px) { .demo-before :is(.demo-text, figure) { grid-column: 1 / -1; } }
+</style>
+<style data-part>
+/* close-text-left-quote-stack-right: for a service or B2B product whose customers make the last argument. Columns 1
+   to 5: the heading, one paragraph, the button and its terms. Columns 7 to 12: a short stack of customer quotes, the
+   front card whole and two edges under it for the cards behind, each card the customer's mark, the quote
+   (25 words at most) and who said it; under the stack a pause button and three numbered buttons, then the customer
+   names in one quiet line. The front card gives way to the next every 7 s (it fades and drops 12px behind; the next
+   rises from .97); the pointer or focus on the stack holds it, the pause button stops it, and under reduced motion
+   it never turns by itself. Without script the three quotes stand as a list. The heading rises by line, the rest
+   fades up. On a phone the stack follows the button at full width. */
+[data-part="close-text-left-quote-stack-right"] {
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-8); align-items: start; }
+  & .ask { grid-column: 1 / span 5; display: grid; justify-items: start; }
+  & .ask p.lead { margin-top: var(--s-4); max-width: 38ch; font-size: var(--t-lead); color: var(--muted); }
+  & .ask .btn { margin-top: var(--s-7); }
+  & .ask .terms { margin-top: var(--s-3); color: var(--muted); }
+  & .said { grid-column: 7 / -1; min-width: 0; }
+  & .deck { position: relative; display: grid; gap: var(--s-4); margin: 0; padding: 0; list-style: none; }
+  & .card { display: grid; gap: var(--s-5); align-content: start; padding: var(--s-7); border-radius: var(--r-lg); background: var(--surface); }
+  & .card svg { width: 32px; height: 32px; color: var(--ink); }
+  & .card blockquote { margin: 0; font: var(--display-weight) clamp(22px, .8vw + 16px, 28px)/1.3 var(--font-display); letter-spacing: var(--display-tracking); text-wrap: pretty; }
+  & .card figcaption { color: var(--muted); }
+  & .card figcaption b { display: block; color: var(--ink); font-weight: 500; }
+  & .card figure { margin: 0; display: grid; gap: var(--s-5); }
+  & .ctl { display: none; align-items: center; gap: var(--s-2); margin-top: var(--s-6); }
+  & .ctl button { display: inline-grid; place-items: center; min-width: 44px; height: 44px; padding: 0 var(--s-3); border: 1px solid transparent; border-radius: var(--r-btn); background: none; color: var(--muted); font: 500 15px/1 var(--font-text); cursor: pointer; transition: color var(--m-out) var(--m-ease), background-color var(--m-out) var(--m-ease); }
+  & .ctl button:hover { color: var(--ink); background: var(--surface); transition-duration: var(--m-in); }
+  & .ctl button[aria-current="true"] { color: var(--ink); background: var(--surface); }
+  & .ctl .pause svg { width: 16px; height: 16px; }
+  & .ctl .pause { margin-right: var(--s-3); border-color: var(--line-strong); color: var(--ink); }
+  & .names { margin-top: var(--s-6); color: var(--muted); }
+  /* the deck, once the script runs: the cards share one cell and only the front one shows; the two edges under it
+     are the deck's own two pseudo-elements, 12px apiece, so nothing but the front card holds words */
+  & .deck.is-deck { display: grid; gap: 0; padding-bottom: 24px; }
+  & .deck.is-deck::before, & .deck.is-deck::after { content: ""; position: absolute; bottom: 0; height: 48px; border-radius: 0 0 var(--r-lg) var(--r-lg); }
+  & .deck.is-deck::before { left: 4%; right: 4%; bottom: 12px; z-index: 1; background: color-mix(in oklab, var(--surface) 70%, var(--bg)); }
+  & .deck.is-deck::after { left: 8%; right: 8%; z-index: 0; background: color-mix(in oklab, var(--surface) 40%, var(--bg)); }
+  & .is-deck > .card { position: relative; z-index: 2; grid-area: 1 / 1; transition: opacity 600ms var(--m-ease), translate 600ms var(--m-ease), scale 600ms var(--m-ease), visibility 0s linear 0s; }
+  & .is-deck > .card:not([data-pos="0"]) { opacity: 0; visibility: hidden; translate: 0 12px; scale: .97; transition: opacity 600ms var(--m-ease), translate 600ms var(--m-ease), scale 600ms var(--m-ease), visibility 0s linear 600ms; }
+  & .said:has(.is-deck) .ctl { display: flex; }
+}
+@media (max-width: 1279px) {
+  [data-part="close-text-left-quote-stack-right"] {
+    & .ask { grid-column: 1 / span 6; padding-right: var(--s-5); }
+    & .said { grid-column: 7 / -1; }
+  }
+}
+@media (max-width: 1023px) {
+  [data-part="close-text-left-quote-stack-right"] {
+    & :is(.ask, .said) { grid-column: 1 / -1; padding-right: 0; }
+  }
+}
+@media (max-width: 639px) {
+  [data-part="close-text-left-quote-stack-right"] {
+    & .card { padding: var(--s-6) var(--s-5); }
+    & .ask .btn { width: 100%; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-part="close-text-left-quote-stack-right"] .is-deck > .card { transition: none; }
+}
+</style>
+</head>
+<body>
+<main>
+<section class="demo-before brand-sw ground-base">
+  <div class="wrap grid">
+    <div class="demo-text">
+      <h2 data-reveal="lines">One pack for the partners</h2>
+      <p data-reveal="up">The month-end pack builds itself from the ledger: accounts, notes and the questions still open.</p>
+    </div>
+    <figure data-reveal="clip"><img src="../photos/img/m61684729-1200.webp" alt="Long tables and black chairs in a bright loft office" width="1200" height="800" loading="lazy"></figure>
+  </div>
+</section>
+<section data-part="close-text-left-quote-stack-right" class="brand-sw ground-surface">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="tqs-a" viewBox="0 0 32 32"><path fill="currentColor" d="M4 26 16 5l12 21z"/></symbol>
+    <symbol id="tqs-b" viewBox="0 0 32 32"><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="5"/></symbol>
+    <symbol id="tqs-c" viewBox="0 0 32 32"><rect x="5" y="5" width="9" height="22" rx="2" fill="currentColor"/><rect x="18" y="12" width="9" height="15" rx="2" fill="currentColor"/></symbol>
+  </svg>
+  <div class="wrap">
+    <div class="cols">
+      <div class="ask">
+        <h2 data-reveal="lines">Close the month in three days</h2>
+        <p class="lead" data-reveal="up">Bank feeds, matching and the month-end pack in one place, set up in an afternoon with your own data.</p>
+        <a class="btn btn--primary" href="#trial" data-reveal="up">Start a free trial</a>
+        <p class="terms" data-reveal="up">30 days with your own data, no card.</p>
+      </div>
+      <div class="said" data-reveal="up" role="region" aria-roledescription="carousel" aria-label="What firms say about Ledgerline">
+        <ul class="deck">
+          <li class="card" role="group" aria-roledescription="quote" aria-label="1 of 3"><figure><svg aria-hidden="true"><use href="#tqs-a"/></svg><blockquote>We closed March on the third working day. Last year it was the twelfth, and nobody stayed late.</blockquote><figcaption><b>Mara Lind</b>Finance lead, Harbor &amp; Co</figcaption></figure></li>
+          <li class="card" role="group" aria-roledescription="quote" aria-label="2 of 3"><figure><svg aria-hidden="true"><use href="#tqs-b"/></svg><blockquote>The partners read the pack on their phones before the meeting. The meeting got shorter.</blockquote><figcaption><b>Jonas Feld</b>Practice manager, Fenwick Dental</figcaption></figure></li>
+          <li class="card" role="group" aria-roledescription="quote" aria-label="3 of 3"><figure><svg aria-hidden="true"><use href="#tqs-c"/></svg><blockquote>Four bakeries, one ledger, and the bank lines match before I have finished my coffee.</blockquote><figcaption><b>Ana Ruiz</b>Owner, North Pier Bakery</figcaption></figure></li>
+        </ul>
+        <div class="ctl">
+          <button class="pause" type="button" aria-label="Pause the quotes" data-pause><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3.5" y="3" width="3" height="10" rx="1"/><rect x="9.5" y="3" width="3" height="10" rx="1"/></svg></button>
+          <button type="button" data-go="0" aria-label="Quote 1">1</button>
+          <button type="button" data-go="1" aria-label="Quote 2">2</button>
+          <button type="button" data-go="2" aria-label="Quote 3">3</button>
+        </div>
+        <p class="names">Used by 2,400 firms, among them Harbor &amp; Co, Fenwick Dental, North Pier Bakery and Ostrom Legal.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+<script type="module">
+const PLAY = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.5 3v10l8.5-5z"/></svg>';
+for (const root of document.querySelectorAll('[data-part="close-text-left-quote-stack-right"]')) {
+  const said = root.querySelector('.said'), deck = said.querySelector('.deck'), cards = [...deck.children];
+  const pause = said.querySelector('.pause'), PAUSE = pause.innerHTML, dots = [...said.querySelectorAll('[data-go]')];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let front = 0, timer = 0, stopped = still, held = false;
+  const show = (i) => {
+    front = (i + cards.length) % cards.length;
+    cards.forEach((c, k) => {
+      const pos = (k - front + cards.length) % cards.length;
+      c.dataset.pos = pos; c.inert = pos !== 0; c.setAttribute('aria-hidden', pos !== 0 ? 'true' : 'false');
+    });
+    dots.forEach((d, k) => d.setAttribute('aria-current', k === front ? 'true' : 'false'));
+  };
+  const tick = () => { clearTimeout(timer); if (!stopped && !held) timer = setTimeout(() => { show(front + 1); tick(); }, 7000); };
+  const setStopped = (v) => { stopped = v; pause.innerHTML = v ? PLAY : PAUSE; pause.setAttribute('aria-label', v ? 'Play the quotes' : 'Pause the quotes'); tick(); };
+  deck.classList.add('is-deck');
+  show(0); setStopped(stopped);
+  pause.addEventListener('click', () => setStopped(!stopped));
+  dots.forEach((d) => d.addEventListener('click', () => { show(+d.dataset.go); deck.setAttribute('aria-live', 'polite'); tick(); }));
+  said.addEventListener('pointerenter', () => { held = true; tick(); });
+  said.addEventListener('pointerleave', () => { held = false; tick(); });
+  said.addEventListener('focusin', () => { held = true; tick(); });
+  said.addEventListener('focusout', (e) => { if (!said.contains(e.relatedTarget)) { held = false; tick(); } });
+}
+</script>
+</body>
+</html>

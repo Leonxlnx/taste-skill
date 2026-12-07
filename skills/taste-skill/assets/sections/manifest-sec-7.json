@@ -1,0 +1,825 @@
+[
+ {
+  "id": "sec-gallery-index-table-expanding-rows",
+  "file": "assets/sections/sec-gallery-index-table-expanding-rows.html",
+  "kinds": [
+   "studio",
+   "service",
+   "place"
+  ],
+  "form": "gallery",
+  "needs": {
+   "photos": "2 per project, 3:2",
+   "projects": "10-20, a name, a kind, a place, a year and one sentence each",
+   "lead": "8-14 words",
+   "demoPhotos": [
+    "assets/photos/img/m62125506-1200.webp",
+    "assets/photos/img/m61715382-1200.webp",
+    "assets/photos/img/m61682773-1200.webp",
+    "assets/photos/img/m61681904-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "hover:line",
+   "state:fold"
+  ],
+  "summary": "The work as a four-column table with no thumbnails: project, kind, place and year on the 12-column grid, rows set apart by space and one rule under the head; a row opens (one at a time, no script) to a sentence and two photographs on the same grid, the newest open at rest."
+ },
+ {
+  "id": "sec-gallery-equal-height-rows-edge-anchored",
+  "file": "assets/sections/sec-gallery-equal-height-rows-edge-anchored.html",
+  "kinds": [
+   "product",
+   "studio",
+   "place"
+  ],
+  "form": "gallery",
+  "needs": {
+   "photos": "6-12, any ratio from 2:3 to 16:10",
+   "items": "6-12, a name and one short line each (material, size, price)",
+   "lead": "8-14 words",
+   "demoPhotos": [
+    "assets/photos/img/m61845609-1200.webp",
+    "assets/photos/img/m61845603-1200.webp",
+    "assets/photos/img/m61715593-1200.webp",
+    "assets/photos/img/m61717891-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "hover:zoom",
+   "hover:dim"
+  ],
+  "summary": "A centred heading over rows of three pieces where every photograph is one height and as wide as its own ratio: the first piece on the left line, the second on the centre axis, the third on the right line, open paper between; on a phone the rows are justified, two or three pieces sharing one height across the width."
+ },
+ {
+  "id": "sec-gallery-sticky-half-cards-verb-phrase",
+  "file": "assets/sections/sec-gallery-sticky-half-cards-verb-phrase.html",
+  "kinds": [
+   "service",
+   "studio"
+  ],
+  "form": "gallery",
+  "needs": {
+   "photos": "3-5, one per case, landscape",
+   "cases": "3-5, a client and year, a phrase of 4-8 words that finishes the heading, one result line each",
+   "heading": "an unfinished sentence of 3-5 words ending in an ellipsis",
+   "lead": "8-12 words",
+   "link": 1,
+   "demoPhotos": [
+    "assets/photos/img/m62118092-1200.webp",
+    "assets/photos/img/m62282733-1200.webp",
+    "assets/photos/img/m53345212-1200.webp",
+    "assets/photos/img/m62282673-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "scroll:stack",
+   "hover:line"
+  ],
+  "summary": "Cases as full-width cards that stick and stack, each a photograph in the left half and, on the right, the client, a large phrase that finishes the heading's unfinished sentence, and one result line."
+ },
+ {
+  "id": "sec-gallery-loose-grid-empty-cells-fact-tiles",
+  "file": "assets/sections/sec-gallery-loose-grid-empty-cells-fact-tiles.html",
+  "kinds": [
+   "studio",
+   "service",
+   "product"
+  ],
+  "form": "gallery",
+  "needs": {
+   "photos": "6: 3 landscape (3:2) and 3 that crop to 4:5",
+   "projects": "6, a name each, the 3 large ones one short line too",
+   "figures": "2 plain counts, a line of 4-7 words each",
+   "link": 1,
+   "demoPhotos": [
+    "assets/photos/img/m62084632-1200.webp",
+    "assets/photos/img/m61847014-1200.webp",
+    "assets/photos/img/m58811588-1200.webp",
+    "assets/photos/img/m61681452-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger",
+   "reveal:count",
+   "hover:zoom",
+   "hover:line"
+  ],
+  "summary": "Projects at two sizes on a loose grid with cells left empty: per row one large project that moves from left to right to right of centre, and small projects or a flat accent square carrying one figure beside it at another height."
+ },
+ {
+  "id": "sec-gallery-held-headline-photos-pass",
+  "file": "assets/sections/sec-gallery-held-headline-photos-pass.html",
+  "kinds": [
+   "place",
+   "product",
+   "studio"
+  ],
+  "form": "gallery",
+  "needs": {
+   "photos": "7: 6 of mixed shape in one light (one place, one evening) and 1 wide",
+   "heading": "2 short lines, 2-4 words in all",
+   "line": "one fact line of 6-10 words",
+   "link": 1,
+   "ground": "dark",
+   "demoPhotos": [
+    "assets/photos/img/m61661577-1200.webp",
+    "assets/photos/img/m61911937-1200.webp",
+    "assets/photos/img/m61666973-1200.webp",
+    "assets/photos/img/m61755721-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:scale",
+   "scroll:sticky",
+   "hover:line"
+  ],
+  "summary": "A giant two-line headline held in the middle of the screen (position: sticky, no script) while six photographs of mixed sizes scroll up past it and over it from both sides, then one wide photograph with a fact line and a link closes the section."
+ },
+ {
+  "id": "sec-about-sentence-with-photo-chips",
+  "file": "assets/sections/sec-about-sentence-with-photo-chips.html",
+  "kinds": [
+   "place",
+   "product",
+   "service"
+  ],
+  "form": "about",
+  "needs": {
+   "photos": "3 tight crops, each of a thing the passage names (a dish, a tool, a door)",
+   "heading": "4-6 words, the place or the trade",
+   "passage": "one or two sentences, 22 words at most, the three nouns with a picture each",
+   "button": 1,
+   "demoPhotos": [
+    "assets/photos/img/m62311875-1200.webp",
+    "assets/photos/img/m61664694-1200.webp",
+    "assets/photos/img/m64480682-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:scale",
+   "hover:press"
+  ],
+  "summary": "The story as one large centred passage with three small photographs set inline between its words, each right after the thing it shows, one line high; a short heading over it and one secondary button under."
+ },
+ {
+  "id": "sec-about-letter-beside-tall-photo",
+  "file": "assets/sections/sec-about-letter-beside-tall-photo.html",
+  "kinds": [
+   "place",
+   "product",
+   "service"
+  ],
+  "form": "about",
+  "needs": {
+   "photos": "1 tall (4:5) of the place or the work",
+   "heading": "3-5 words",
+   "letter": "3 short paragraphs, about 45 words in all, in the owner's voice",
+   "person": "the owner's name and role (a real person)",
+   "demoPhotos": [
+    "assets/photos/img/m61716739-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "scroll:parallax"
+  ],
+  "summary": "The owner's short signed letter in a narrow measure on the left, three short paragraphs and the name in the display italic, beside one tall photograph that drifts slower than the page."
+ },
+ {
+  "id": "sec-about-sticky-colour-panel-beside-list",
+  "file": "assets/sections/sec-about-sticky-colour-panel-beside-list.html",
+  "kinds": [
+   "service",
+   "place",
+   "studio"
+  ],
+  "form": "about",
+  "needs": {
+   "photos": "1 wide crop of the place",
+   "heading": "3-5 words",
+   "line": "one sentence of 12-20 words",
+   "list": "10-16 rows of the offer (courses, editions, rooms), a name and two short facts each",
+   "demoPhotos": [
+    "assets/photos/img/m61684273-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:scale",
+   "reveal:stagger",
+   "scroll:sticky",
+   "hover:fill"
+  ],
+  "summary": "A panel in a deep shade of the brand colour holds still (position: sticky) with the heading, one line and a wide photograph while a long, dense list of the year's courses scrolls beside it, rows set apart by space."
+ },
+ {
+  "id": "sec-team-line-with-drifting-name-tags",
+  "file": "assets/sections/sec-team-line-with-drifting-name-tags.html",
+  "kinds": [
+   "place",
+   "product",
+   "service"
+  ],
+  "form": "team",
+  "needs": {
+   "people": "15-25 (20 fill the four rows), a name and a role of one or two words each; no portraits",
+   "photos": "1 wide of the place at work",
+   "heading": "3-5 words with the count",
+   "line": "one sentence of 10-16 words",
+   "demoPhotos": [
+    "assets/photos/img/m62311875-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:clip",
+   "scroll:line"
+  ],
+  "summary": "The whole crew as a credits roll without portraits: four rows of five names in the display face with the role under each, drifting sideways with the scroll in opposite directions, under a centred heading and over one wide photograph of the place at work."
+ },
+ {
+  "id": "sec-team-photo-with-joined-dark-panel",
+  "file": "assets/sections/sec-team-photo-with-joined-dark-panel.html",
+  "kinds": [
+   "studio",
+   "product",
+   "service",
+   "place"
+  ],
+  "form": "team",
+  "needs": {
+   "people": "4-8, a name and a trade of one to three words each; no portraits",
+   "photos": "1 of the place or the work, landscape",
+   "heading": "4-6 words with the count",
+   "lead": "one sentence of 10-16 words",
+   "line": "one fact line of 6-10 words for the panel (where, since when)",
+   "demoPhotos": [
+    "assets/photos/img/m61684081-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "reveal:scale"
+  ],
+  "summary": "A small crew without portraits: the heading and a line on the page, then one rounded frame whose dark left panel holds a line in the display face and the people as a two-column list of name and trade, sharing its edge with a photograph of the workshop on the right."
+ },
+ {
+  "id": "sec-team-quotes-with-signatures",
+  "file": "assets/sections/sec-team-quotes-with-signatures.html",
+  "kinds": [
+   "product",
+   "place",
+   "service",
+   "studio"
+  ],
+  "form": "team",
+  "needs": {
+   "people": "3, a name, their part of the work and one sentence of their own (10-15 words) each",
+   "photos": "3, each of that person's hands at their part of the work (4:5); no faces needed",
+   "heading": "3-6 words",
+   "demoPhotos": [
+    "assets/photos/img/m61713130-1200.webp",
+    "assets/photos/img/m61874604-1200.webp",
+    "assets/photos/img/m99398570-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger"
+  ],
+  "summary": "Three founders in their own words: each a photograph of their hands at their part of the work, one sentence of theirs in the display face, and their name in the display italic as a signature over their role; on a phone, a row each with a square photograph beside the words."
+ },
+ {
+  "id": "sec-about-text-photos-text-triptych",
+  "file": "assets/sections/sec-about-text-photos-text-triptych.html",
+  "kinds": [
+   "place",
+   "service",
+   "studio"
+  ],
+  "form": "about",
+  "needs": {
+   "photos": "4 squares of the place then and now (one look: warm, natural light)",
+   "heading": "3-5 words",
+   "then": "a short heading with the year and one sentence of 12-16 words",
+   "now": "a short heading and one sentence of 12-16 words, and one link",
+   "demoPhotos": [
+    "assets/photos/img/m61491388-1200.webp",
+    "assets/photos/img/m61726441-1200.webp",
+    "assets/photos/img/m61638395-1200.webp",
+    "assets/photos/img/m62126290-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger"
+  ],
+  "summary": "Then and now with the pictures between: the founding year and one sentence hang from the top line at the left, a two-by-two block of square photographs sits on the centre columns, and today's line with a link stands on the bottom line at the right, set right, so the eye runs corner to corner; on a phone then, photographs, now."
+ },
+ {
+  "id": "sec-gallery-full-screen-slideshow-counter",
+  "file": "assets/sections/sec-gallery-full-screen-slideshow-counter.html",
+  "kinds": [
+   "studio",
+   "place",
+   "service"
+  ],
+  "form": "gallery",
+  "needs": {
+   "photos": "5-8 landscape photographs of finished work or the place, one look, 2400px wide where it can be",
+   "projects": "a name of 3-6 words (two lines at most) and one line of place and year each",
+   "heading": "one hidden h2 naming the set (2-4 words)",
+   "demoPhotos": [
+    "assets/photos/img/m62122886-1800.webp",
+    "assets/photos/img/m62125506-1800.webp",
+    "assets/photos/img/m58833482-1800.webp",
+    "assets/photos/img/m62050585-1800.webp",
+    "assets/photos/img/m62122014-1800.webp",
+    "assets/photos/img/m61682828-1800.webp"
+   ]
+  },
+  "motion": [
+   "reveal:scale",
+   "click:crossfade",
+   "swipe",
+   "hover:fill"
+  ],
+  "summary": "One project at a time, a screen high: a photograph in the kit's near frame (32px of dark ground round it), its name in the display face and a place line at the lower left, round arrows at the middle of the side lines and a counter at the lower right; arrows, arrow keys and a swipe cross-fade to the next project, nothing advances by itself; with no script the first project shows."
+ },
+ {
+  "id": "sec-team-same-backdrop-grid-one-object",
+  "file": "assets/sections/sec-team-same-backdrop-grid-one-object.html",
+  "kinds": [
+   "place",
+   "studio",
+   "product"
+  ],
+  "form": "team",
+  "needs": {
+   "people": "6-8, a name, their part of the work and the object that stands for them",
+   "photos": "one square photograph per person of their chosen object, all shot on the same plain backdrop, and one of the shop's own tool or material (the odd cell); 3 by 3",
+   "heading": "3-5 words",
+   "line": "one sentence of 6-12 words saying what the objects are",
+   "demoPhotos": [
+    "assets/photos/img/m61806738-1200.webp",
+    "assets/photos/img/m58812107-1200.webp",
+    "assets/photos/img/m61819083-1200.webp",
+    "assets/photos/img/m61815918-1200.webp",
+    "assets/photos/img/m61810283-1200.webp",
+    "assets/photos/img/m61808496-1200.webp",
+    "assets/photos/img/m58793564-1200.webp",
+    "assets/photos/img/m61806570-1200.webp",
+    "assets/photos/img/m61777781-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger",
+   "hover:zoom",
+   "hover:link"
+  ],
+  "summary": "The crew as a wall of still lifes on one backdrop: each person is the object they chose (a stem each, for a florist), the last cell the shop's own scissors; the heading, one line and a key of names in the wall's order sit beside the 3 by 3 wall, and pointing at a name lights its picture and fades the rest."
+ },
+ {
+  "id": "sec-about-sticky-photo-with-name-meaning",
+  "file": "assets/sections/sec-about-sticky-photo-with-name-meaning.html",
+  "kinds": [
+   "place",
+   "product",
+   "service"
+  ],
+  "form": "about",
+  "needs": {
+   "name": "a business name that is a real word, with its language and its true meaning in one sentence (10 to 16 words)",
+   "photos": "1 tall photograph of the place (5:6) and 1 wide detail for a capsule crop (16:5)",
+   "heading": "3-5 words",
+   "statement": "one sentence of 12-18 words with the place name in italic",
+   "line": "one sentence of 8-14 words and one link",
+   "demoPhotos": [
+    "assets/photos/img/m197751618-1800.webp",
+    "assets/photos/img/m62188362-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:scale",
+   "scroll:sticky",
+   "hover:line"
+  ],
+  "summary": "The about told through the name: a tall photograph holds beside the story and carries the name as a dictionary entry at its lower left (the word large, its language, one line of meaning); the heading sits at the top of the left columns and the statement with the place in italic, one line with a link and a capsule-shaped photograph stand on the photograph's bottom line."
+ },
+ {
+  "id": "sec-team-address-subhead-small-photos",
+  "file": "assets/sections/sec-team-address-subhead-small-photos.html",
+  "kinds": [
+   "service",
+   "place"
+  ],
+  "form": "team",
+  "needs": {
+   "people": "4, a name, what they do (2-3 words) and a link that books with that person",
+   "photos": "4, each person's hands at their work (3:4), one look",
+   "address": "the street address and a few words on where it is",
+   "heading": "3-5 words",
+   "line": "one sentence of 8-14 words",
+   "demoPhotos": [
+    "assets/photos/img/m116671231-1200.webp",
+    "assets/photos/img/m116533686-1200.webp",
+    "assets/photos/img/m116671235-1200.webp",
+    "assets/photos/img/m116533190-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "hover:zoom",
+   "hover:line"
+  ],
+  "summary": "The people and the door they work behind: the heading beside one line, the street address set large as the subhead, then four people on columns 1, 4, 7 and 10, each a small 3:4 photograph of their hands at work with the name, what they do and a link that books with that person beside it; two a row on a phone."
+ },
+ {
+  "id": "sec-about-claim-overlapping-photo-panel",
+  "file": "assets/sections/sec-about-claim-overlapping-photo-panel.html",
+  "kinds": [
+   "place",
+   "studio",
+   "product"
+  ],
+  "form": "about",
+  "needs": {
+   "claim": "one claim of 5-8 words that holds the whole about (two lines at about 88px)",
+   "photos": "1 wide photograph (2:1) whose top third is calm or dark enough for type",
+   "line": "one sentence of 10-16 words and one link",
+   "demoPhotos": [
+    "assets/photos/img/m62311875-1800.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "scroll:parallax",
+   "hover:line"
+  ],
+  "summary": "One claim laid over the top of one photograph on the dark ground: a centred two-line h2 at about 88px whose second line runs over the darkened top of a wrap-wide 2:1 photograph that drifts inside its frame; under it one sentence on the left line and a link on the right line; on a phone the claim sits above a 4:5 photograph."
+ },
+ {
+  "id": "sec-gallery-mosaic-one-tall-tile",
+  "file": "assets/sections/sec-gallery-mosaic-one-tall-tile.html",
+  "kinds": [
+   "place",
+   "studio",
+   "service"
+  ],
+  "form": "gallery",
+  "needs": {
+   "photos": "8 photographs in one light: 7 wide (16:10) and 1 that stands a tall crop",
+   "items": "8 names of 2-4 words, each with a date or place line",
+   "demoPhotos": [
+    "assets/photos/img/m61853786-1800.webp",
+    "assets/photos/img/m61732695-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger",
+   "hover:scale",
+   "hover:caption"
+  ],
+  "summary": "A wordless wall of eight photographs on the dark ground under a centred h2: three equal columns, seven 16:10 tiles and in the third column one tall tile as high as two rows; a tile's name and date rise in over a dark fade on hover or focus (always shown on touch); on a phone two columns of squares, then the tall tile at 4:5 and one wide tile."
+ },
+ {
+  "id": "sec-team-duotone-photos-tags-inside",
+  "file": "assets/sections/sec-team-duotone-photos-tags-inside.html",
+  "kinds": [
+   "place",
+   "product",
+   "service",
+   "studio"
+  ],
+  "form": "team",
+  "needs": {
+   "people": "3 people: a name and a trade of 1-3 words each",
+   "photos": "3 photographs with clear light and dark (4:5), one per person: their hands at their work, or a portrait where the brief brings one",
+   "line": "one sentence of 12-18 words and one button",
+   "demoPhotos": [
+    "assets/photos/img/m61664694-1200.webp",
+    "assets/photos/img/m61662406-1200.webp",
+    "assets/photos/img/m61666549-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "hover:colour"
+  ],
+  "summary": "Three people in one tint: the h2 at the left with one line and a button at the right, then three tall photographs drawn in one duotone of the brand colour so they read as a set, each with the name and trade on a solid tag inside its lower left; hover or focus lifts the tint to full colour; on a phone the photographs stand one under the other at 5:4."
+ },
+ {
+  "id": "sec-team-two-founder-bios-under-photo",
+  "file": "assets/sections/sec-team-two-founder-bios-under-photo.html",
+  "kinds": [
+   "product",
+   "studio",
+   "service",
+   "place"
+  ],
+  "form": "team",
+  "needs": {
+   "people": "2 people: a name, a trade of 2-3 words and a bio of two short sentences (about 12 words) that says what the person does and did",
+   "photos": "1 wide photograph of the work (21:9) and 2 small square details, one per person",
+   "demoPhotos": [
+    "assets/photos/img/m61736420-1800.webp",
+    "assets/photos/img/m61735297-1200.webp",
+    "assets/photos/img/m61734816-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:clip",
+   "reveal:stagger"
+  ],
+  "summary": "A firm of two told in words: a centred two-line h2, one wide 21:9 photograph of the work on the wrap lines, and under it two bios on columns 1 and 7, each a 72px square photograph beside the name in the display face and the trade, then two short sentences; no cards, no rules; on a phone the photograph is 4:3 and the bios stand one under the other."
+ },
+ {
+  "id": "sec-team-wide-photo-person-tabs",
+  "file": "assets/sections/sec-team-wide-photo-person-tabs.html",
+  "kinds": [
+   "place",
+   "service",
+   "studio"
+  ],
+  "form": "team",
+  "needs": {
+   "people": "3 people: a name, their part of the place in one word and one sentence of 8-10 words on what they do there",
+   "photos": "3 wide photographs (2:1 crop), one per person: their corner of the place or their work, in one light",
+   "demoPhotos": [
+    "assets/photos/img/m62311875-1800.webp",
+    "assets/photos/img/m62125506-1800.webp",
+    "assets/photos/img/m61809166-1800.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:clip",
+   "reveal:stagger",
+   "own:tabs cross-fade the photograph (700ms, on click or arrow keys, never by itself)"
+  ],
+  "summary": "One wide photograph with the people as its tabs: the h2 on the left line, a 2:1 frame on the wrap lines, and under it three tabs across the width, each a 2px top line, the name in the display face, the person's part of the place and one sentence; choosing a tab cross-fades the frame to that person's photograph; on a phone the frame is 4:3 and the tabs stand one under the other."
+ },
+ {
+  "id": "sec-about-lead-in-ink-rest-in-grey",
+  "file": "assets/sections/sec-about-lead-in-ink-rest-in-grey.html",
+  "kinds": [
+   "product",
+   "studio",
+   "place",
+   "service"
+  ],
+  "form": "about",
+  "needs": {
+   "paragraph": "one paragraph of at most 22 words: a first sentence of 7-9 words that is the claim, then one sentence of detail",
+   "photos": "3 photographs (3:2) of one series: a detail, the object, the room",
+   "demoPhotos": [
+    "assets/photos/img/m58811588-1200.webp",
+    "assets/photos/img/m61845933-1200.webp",
+    "assets/photos/img/m61684081-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger"
+  ],
+  "summary": "The about as one large paragraph over three photographs on the dark ground: no visible heading, the paragraph at about 34px on columns 1-6 with its first sentence in the ink and the rest in grey, then a strip of three equal 3:2 photographs on the wrap lines; a short band; on a phone the first photograph runs wide and two squares follow side by side."
+ },
+ {
+  "id": "sec-gallery-lead-photo-squares-round-windows",
+  "file": "assets/sections/sec-gallery-lead-photo-squares-round-windows.html",
+  "kinds": [
+   "place",
+   "product",
+   "studio"
+  ],
+  "form": "gallery",
+  "needs": {
+   "photos": "9 photographs of one subject and warmth: 1 wide lead (21:9 crop) and 8 that stand a square crop, 2 of them with a round subject in the middle (a loaf, a plate) for the round windows",
+   "demoPhotos": [
+    "assets/photos/img/m62280658-1800.webp",
+    "assets/photos/img/m61664165-1200.webp",
+    "assets/photos/img/m64480682-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:clip",
+   "reveal:stagger"
+  ],
+  "summary": "Photographs only under a centred h2: one wide 21:9 lead on the wrap lines, then two rows of four squares with no captions and no links, two of the eight cut as round windows (one per row, in different columns); on a phone the lead is 4:3 and the squares stand two a row."
+ },
+ {
+  "id": "sec-about-statement-over-three-figures",
+  "file": "assets/sections/sec-about-statement-over-three-figures.html",
+  "kinds": [
+   "service",
+   "place",
+   "studio",
+   "product"
+  ],
+  "form": "about",
+  "needs": {
+   "line": "one sentence of 10-14 words and one link, beside the h2",
+   "figures": "3 counted figures (plain numbers, no years or prices), each with a note of 3-7 words that says what was counted",
+   "photos": "1 wide photograph of the place (21:9 crop)",
+   "demoPhotos": [
+    "assets/photos/img/m152759009-1800.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "reveal:count",
+   "reveal:clip",
+   "hover:line"
+  ],
+  "summary": "The about in one line and three counted facts: the h2 at the left with one sentence and a link at the right, then three light figures at the heading's size on columns 1, 5 and 9, each with a short note, counting up once, then one wide 21:9 photograph of the place on the wrap lines; on a phone each figure stands beside its note and the photograph is 4:3."
+ },
+ {
+  "id": "sec-about-arched-photo-pair-beside-text",
+  "file": "assets/sections/sec-about-arched-photo-pair-beside-text.html",
+  "kinds": [
+   "place",
+   "product",
+   "service"
+  ],
+  "form": "about",
+  "needs": {
+   "line": "one sentence of 12-18 words and one button",
+   "photos": "2 tall photographs (3:4) in one light with the subject low in the frame, since the arch cuts the upper corners",
+   "demoPhotos": [
+    "assets/photos/img/m61715593-1200.webp",
+    "assets/photos/img/m61716055-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger"
+  ],
+  "summary": "Text beside two arched photographs that overlap: columns 1-5 hold the h2, one sentence and a button, centred against the pictures; columns 7-12 hold two tall round-arched photographs on one bottom line, a smaller one at the left lapping a third over a larger one at the right, parted by a ring of the ground colour; on a phone the two arches stand side by side under the text."
+ },
+ {
+  "id": "sec-gallery-sticky-heading-tall-photos-right",
+  "file": "assets/sections/sec-gallery-sticky-heading-tall-photos-right.html",
+  "kinds": [
+   "studio",
+   "place",
+   "service"
+  ],
+  "form": "gallery",
+  "needs": {
+   "line": "one sentence of 8-12 words and one link, under the h2",
+   "items": "3 or 4 projects: a name of 1-3 words and one fact (place, size)",
+   "photos": "3 or 4 strong photographs that stand a tall 5:6 crop",
+   "demoPhotos": [
+    "assets/photos/img/m58833482-1800.webp",
+    "assets/photos/img/m62050585-1800.webp",
+    "assets/photos/img/m61804909-1800.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "hover:line",
+   "own:the heading block holds by CSS sticky while the photographs scroll"
+  ],
+  "summary": "The heading waits while the work passes: columns 1-5 hold the h2, one line and a link and stay put (CSS sticky) for the whole run; columns 7-12 hold three tall 5:6 photographs one under the other, 64px apart, each with its name at the left and one fact at the right under it; about three screens tall; on a phone a normal heading over full-width squares."
+ },
+ {
+  "id": "sec-gallery-offset-pairs-one-cross",
+  "file": "assets/sections/sec-gallery-offset-pairs-one-cross.html",
+  "kinds": [
+   "service",
+   "studio",
+   "place"
+  ],
+  "form": "gallery",
+  "needs": {
+   "items": "4 pieces: a place or client of 1-2 words, a name of 2-4 words and one fact",
+   "photos": "4 wide photographs of one series (2 shown about 7:4, 2 about 5:4)",
+   "demoPhotos": [
+    "assets/photos/img/m108358720-2400.webp",
+    "assets/photos/img/m62104435-1200.webp",
+    "assets/photos/img/m61649168-1200.webp",
+    "assets/photos/img/m62070952-1800.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger",
+   "hover:scale"
+  ],
+  "summary": "Four pieces in two uneven pairs under a left h2: a large piece (7 columns) beside a small one (5), then the sides swapped, every photograph one height, with one thin rule in each pair's seam and one between the rows (a stepped cross, the section's only rules); under each photograph the place, the name in the display face and one fact; on a phone the pieces stack and only the rule between the pairs stays."
+ },
+ {
+  "id": "sec-team-short-band-drifting-photo-strip",
+  "file": "assets/sections/sec-team-short-band-drifting-photo-strip.html",
+  "kinds": [
+   "service",
+   "studio",
+   "product",
+   "place"
+  ],
+  "form": "team",
+  "needs": {
+   "line": "one sentence of 12-18 words that names everyone, and one button to the people's page",
+   "photos": "3 photographs (4:3) of the room's work in one light",
+   "demoPhotos": [
+    "assets/photos/img/m58901462-1200.webp",
+    "assets/photos/img/m61847014-1200.webp",
+    "assets/photos/img/m61846416-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:clip",
+   "own:a strip of three photographs drifts upward inside its window with the scroll (CSS scroll-driven, linear; still without support, with reduced motion or motion off)"
+  ],
+  "summary": "A short dark band that names the crew: columns 1-6 hold the h2, one sentence with everyone's first name and one button, centred against a tall window on columns 8-12 in which a strip of three photographs drifts upward as the band crosses the screen; about 650px tall, a bridge to a people or careers page; on a phone one 4:3 photograph under the text."
+ },
+ {
+  "id": "sec-about-centred-heading-three-crops",
+  "file": "assets/sections/sec-about-centred-heading-three-crops.html",
+  "kinds": [
+   "place",
+   "product",
+   "studio"
+  ],
+  "form": "about",
+  "needs": {
+   "line": "one sentence of 12-16 words and one button, centred under the h2",
+   "photos": "3 photographs of one series and light: the room (wide, about 5:4), a detail that stands a narrow upright sliver (2:5) and one that stands a tall crop (5:6)",
+   "demoPhotos": [
+    "assets/photos/img/m61911937-1800.webp",
+    "assets/photos/img/m45733870-1200.webp",
+    "assets/photos/img/m61843796-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger"
+  ],
+  "summary": "A centred two-line h2 with one sentence and a button over one row of three unlike crops at one height on the wrap lines: the room wide on columns 1-6, a detail as a narrow upright sliver on columns 7-8, a tall crop on columns 9-12; on a phone the wide photograph runs across and the sliver and the tall crop stand side by side under it."
+ },
+ {
+  "id": "sec-team-one-shape-photo-grid",
+  "file": "assets/sections/sec-team-one-shape-photo-grid.html",
+  "kinds": [
+   "place",
+   "product",
+   "service"
+  ],
+  "form": "team",
+  "needs": {
+   "people": "8 people (or 4, or 12): a name and a trade of 1-2 words each",
+   "photos": "one photograph per person that stands a 3:2 crop with round ends: what they make or sell, or a portrait where the brief brings them",
+   "line": "one sentence of 8-12 words beside the h2",
+   "demoPhotos": [
+    "assets/photos/img/m45733773-1200.webp",
+    "assets/photos/img/m99398571-1200.webp",
+    "assets/photos/img/m61808808-1200.webp",
+    "assets/photos/img/m62054126-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "hover:scale"
+  ],
+  "summary": "Eight people in one shape: the h2 at the left with one line at the right, then four columns by two rows, each person a photograph cut to the same long shape with fully round ends (3:2), the name in the display face and the trade under it on the shape's left line, rows 56px apart; on a phone two columns."
+ }
+]

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-action="ink" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-gallery-loose-grid-empty-cells-fact-tiles</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-gallery-loose-grid-empty-cells-fact-tiles: the work on a loose grid with cells left empty on purpose. Three rows
+   on the kit's 12 columns, each with one large project (six columns, 3:2, its name at 28px and one grey line) and one
+   or two two-column pieces: a small project (4:5, its name at 14px) or a flat square in the accent that carries one
+   figure (a short line at the top, the figure at 48px at the foot, counting up once). The large project moves from the
+   left (row 1) to the right (row 2) to right of centre (row 3, columns 6-11), so the empty cells never line up; the
+   small pieces start 96 or 128px under the large one's top, or sit at the foot of the row. Two figures only: a third
+   square would make three text-only cards. Rows 64px apart. On a phone: two columns, the large projects across both,
+   a small project beside a figure or another project, and the last figure as a band across both at the end. */
+[data-pattern="sec-gallery-loose-grid-empty-cells-fact-tiles"] {
+  & .head { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; margin-bottom: var(--head-gap); }
+  & .head h2 { grid-column: 1 / span 4; }
+  & .head a { grid-column: 6; justify-self: end; display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
+  & .loose { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-8); align-items: start; }
+  & .loose > li { min-width: 0; }
+  & .work a { display: grid; gap: var(--s-4); color: inherit; text-decoration: none; }
+  & .work figure { margin: 0; overflow: clip; background: var(--surface); }
+  & .work img { width: 100%; height: 100%; object-fit: cover; }
+  & .big figure { aspect-ratio: 3 / 2; }
+  & .small figure { aspect-ratio: 4 / 5; }
+  & .big h3 { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: 28px; line-height: 1.15; }
+  & .big .cap { display: grid; gap: var(--s-1); }
+  & .big .cap span { color: var(--muted); }
+  & .small .name { font-size: var(--t-small); font-weight: 500; line-height: 1.4; }
+  & .fact { aspect-ratio: 1; display: flex; flex-direction: column; justify-content: space-between; padding: var(--s-5); background: var(--accent); color: var(--accent-ink); }
+  & .fact p { font-size: var(--t-small); font-weight: 500; line-height: 1.4; max-width: 16ch; }
+  & .fact strong { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 48px; line-height: 1; letter-spacing: var(--display-tracking); font-variant-numeric: tabular-nums; }
+  /* the plan on the kit's 12 columns: row 1 large left, row 2 large right, row 3 large right of centre */
+  & .l1 { grid-column: 1 / span 6; grid-row: 1; }
+  & .s1 { grid-column: 9 / span 2; grid-row: 1; margin-top: var(--s-9); }
+  & .f1 { grid-column: 11 / span 2; grid-row: 1; margin-top: var(--s-9); }
+  & .s2 { grid-column: 1 / span 2; grid-row: 2; margin-top: var(--s-10); }
+  & .f2 { grid-column: 3 / span 2; grid-row: 2; margin-top: var(--s-10); }
+  & .l2 { grid-column: 7 / span 6; grid-row: 2; }
+  & .s3 { grid-column: 1 / span 2; grid-row: 3; align-self: end; }
+  & .l3 { grid-column: 6 / span 6; grid-row: 3; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-gallery-loose-grid-empty-cells-fact-tiles"] {
+    & .big h3 { font-size: 24px; }
+    & .fact { padding: var(--s-4); }
+    & .fact strong { font-size: 36px; }
+  }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-gallery-loose-grid-empty-cells-fact-tiles"] {
+    & .head { grid-template-columns: minmax(0, 1fr); }
+    & .head :is(h2, a) { grid-column: 1; justify-self: start; }
+    & .head a { margin-top: var(--s-3); }
+    & .loose { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-3); row-gap: var(--s-7); }
+    & .loose > li { grid-row: auto; margin-top: 0; align-self: start; }
+    & .big { grid-column: 1 / -1; }
+    & :is(.s1, .s2) { grid-column: 1; }
+    & :is(.f1, .s3) { grid-column: 2; }
+    & .fact { padding: var(--s-4); }
+    & .fact strong { font-size: 28px; }
+    & .l1 { order: 0; } & .s1 { order: 1; } & .f1 { order: 2; } & .l2 { order: 3; }
+    & .s2 { order: 4; } & .s3 { order: 5; } & .l3 { order: 6; }
+    & .f2 { order: 7; grid-column: 1 / -1; aspect-ratio: auto; flex-direction: row; align-items: end; gap: var(--s-5); }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-gallery-loose-grid-empty-cells-fact-tiles" class="brand-product ground-base">
+<div class="wrap">
+  <div class="head">
+    <h2 data-reveal="lines">Brands for people who make things</h2>
+    <a class="m-line" href="#work">See all 60 projects</a>
+  </div>
+  <ul class="loose" id="work" role="list" data-reveal="stagger">
+    <li class="l1 big work"><a class="m-zoom" id="kiln" href="#kiln"><figure><img src="../photos/img/m62084632-1200.webp" alt="Rows of green and blue ceramic vases on a shelf" loading="lazy"></figure><div class="cap"><h3>Kiln and Co</h3><span>A name, a mark and a shop for a pottery</span></div></a></li>
+    <li class="s1 small work"><a class="m-zoom" id="spool" href="#spool"><figure><img src="../photos/img/m61847014-1200.webp" alt="Wooden spools of coloured thread heaped together" loading="lazy"></figure><p class="name">Spool yarn shop</p></a></li>
+    <li class="f1 fact"><p>Years of work for small makers</p><strong data-reveal="count">14</strong></li>
+    <li class="s2 small work"><a class="m-zoom" id="rail" href="#rail"><figure><img src="../photos/img/m87456548-1200.webp" alt="T-shirts on wooden hangers along a rail" loading="lazy"></figure><p class="name">Rail clothing</p></a></li>
+    <li class="f2 fact"><p>Brands, most of them under ten people</p><strong data-reveal="count">60</strong></li>
+    <li class="l2 big work"><a class="m-zoom" id="hide" href="#hide"><figure><img src="../photos/img/m58811588-1200.webp" alt="Leather, a pair of dividers and small tools on a worn wooden bench" loading="lazy"></figure><div class="cap"><h3>Hide and Bench</h3><span>Packaging and labels for a leather workshop</span></div></a></li>
+    <li class="s3 small work"><a class="m-zoom" id="stitch" href="#stitch"><figure><img src="../photos/img/m58901462-1200.webp" alt="An old black sewing machine on a wooden table" loading="lazy"></figure><p class="name">Stitch repair shop</p></a></li>
+    <li class="l3 big work"><a class="m-zoom" id="hovel" href="#hovel"><figure><img src="../photos/img/m61681452-1200.webp" alt="A hand plane resting on a board among curled wood shavings" loading="lazy"></figure><div class="cap"><h3>Høvel joinery</h3><span>A site and a price list for solid wood kitchens</span></div></a></li>
+  </ul>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

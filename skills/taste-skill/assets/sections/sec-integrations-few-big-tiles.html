@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-integrations-few-big-tiles</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-integrations-few-big-tiles: for a product with three connections that matter and no wish to list sixty. One row
+   of four cells on the page grid: the first holds a short heading, one line and a link; the other three are tall
+   tiles, each one partner's mark drawn large in the ink over its name, and at the tile's foot what moves between the
+   two products. From 640 to 1099 the words stand over the three tiles; on a phone each tile is a row: the mark at the
+   left, the words beside it. */
+[data-pattern="sec-integrations-few-big-tiles"] {
+  & .row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
+  & .copy { display: grid; align-content: start; gap: var(--s-5); justify-items: start; padding-right: var(--s-4); }
+  & h2 { max-width: 9ch; }
+  & .copy p { color: var(--muted); font-size: var(--t-lead); max-width: 24ch; }
+  & .tile { display: grid; grid-template-rows: 1fr auto; gap: var(--s-6); min-height: 420px; padding: var(--s-5); border-radius: var(--r-lg); background: linear-gradient(var(--surface), var(--surface)); }
+  & .pm { align-self: center; justify-self: center; display: grid; justify-items: center; gap: var(--s-5); }
+  & .pm svg { width: 120px; height: 120px; fill: var(--ink); }
+  & .pm b { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--t-h3); letter-spacing: -.02em; }
+  & .tile p { color: var(--muted); font-size: var(--t-small); line-height: 1.45; }
+  & .tile p b { display: block; color: var(--ink); font-weight: 500; font-size: var(--t-body); margin-bottom: var(--s-1); }
+}
+@media (max-width: 1099px) {
+  [data-pattern="sec-integrations-few-big-tiles"] .row { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: var(--head-gap); }
+  [data-pattern="sec-integrations-few-big-tiles"] .copy { grid-column: 1 / -1; padding-right: 0; }
+  [data-pattern="sec-integrations-few-big-tiles"] h2 { max-width: none; }
+  [data-pattern="sec-integrations-few-big-tiles"] .tile { min-height: 340px; }
+  [data-pattern="sec-integrations-few-big-tiles"] .pm svg { width: 88px; height: 88px; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-integrations-few-big-tiles"] .row { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-3); }
+  [data-pattern="sec-integrations-few-big-tiles"] .copy { margin-bottom: var(--s-6); }
+  [data-pattern="sec-integrations-few-big-tiles"] .tile { min-height: 0; grid-template-rows: none; grid-template-columns: 64px minmax(0, 1fr); align-items: center; column-gap: var(--s-5); row-gap: var(--s-1); padding: var(--s-5); }
+  [data-pattern="sec-integrations-few-big-tiles"] .pm { display: contents; }
+  [data-pattern="sec-integrations-few-big-tiles"] .pm svg { width: 64px; height: 64px; grid-row: 1 / span 2; }
+  [data-pattern="sec-integrations-few-big-tiles"] .pm b { align-self: end; }
+  [data-pattern="sec-integrations-few-big-tiles"] .tile p { grid-column: 2; align-self: start; }
+  [data-pattern="sec-integrations-few-big-tiles"] .tile p b { display: none; }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="partners" data-pattern="sec-integrations-few-big-tiles" class="brand-sw ground-base">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="sft-disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></symbol>
+    <symbol id="sft-ring" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 6a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"/></symbol>
+    <symbol id="sft-square" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/></symbol>
+    <symbol id="sft-tri" viewBox="0 0 24 24"><path d="M12 3 22 21H2Z"/></symbol>
+    <symbol id="sft-half" viewBox="0 0 24 24"><path d="M2 14a10 10 0 0 1 20 0Z"/><rect x="2" y="17" width="20" height="3" rx="1.5"/></symbol>
+    <symbol id="sft-bars" viewBox="0 0 24 24"><rect x="3" y="12" width="5" height="9" rx="1.5"/><rect x="9.5" y="7" width="5" height="14" rx="1.5"/><rect x="16" y="3" width="5" height="18" rx="1.5"/></symbol>
+    <symbol id="sft-diamond" viewBox="0 0 24 24"><path d="M12 2 22 12 12 22 2 12Z"/></symbol>
+    <symbol id="sft-quarter" viewBox="0 0 24 24"><path d="M3 21V3a18 18 0 0 1 18 18Z"/></symbol>
+  </svg>
+  <div class="wrap"><div class="row" data-reveal="stagger">
+    <div class="copy">
+      <h2 data-reveal="lines">Our core three</h2>
+      <p>Your bank, payroll and billing, each wired in deep.</p>
+      <a class="link" href="#partners">Browse all 64 connections</a>
+    </div>
+    <article class="tile"><div class="pm"><svg aria-hidden="true"><use href="#sft-ring"/></svg><b>Norden Bank</b></div><p><b>Bank feeds</b>Statements for every account, every four hours.</p></article>
+    <article class="tile"><div class="pm"><svg aria-hidden="true"><use href="#sft-bars"/></svg><b>Payloop</b></div><p><b>Payroll</b>Each run posts as one journal, split by team.</p></article>
+    <article class="tile"><div class="pm"><svg aria-hidden="true"><use href="#sft-quarter"/></svg><b>Harbor</b></div><p><b>Billing</b>Invoices reach receivables the minute they are sent.</p></article>
+  </div></div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

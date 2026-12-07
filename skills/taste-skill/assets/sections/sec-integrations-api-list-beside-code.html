@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-integrations-api-list-beside-code</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-integrations-api-list-beside-code: the heading on columns 1 to 5 over a list of four calls, each a button (a
+   name and one line; the chosen one in full ink on a quiet fill); on columns 7 to 12 one code window on the inverse
+   ground that shows the chosen call: the verb in the accent, keys in the ink, values quieter, the answer's status last.
+   Arrow keys move through the list (a tablist). The copy button copies the sample. On a phone the list is a row of
+   four name pills over the window. */
+[data-pattern="sec-integrations-api-list-beside-code"] {
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  & .side { grid-column: 1 / span 5; display: grid; gap: var(--head-gap); }
+  & h2 { max-width: 12ch; }
+  & .calls { display: grid; gap: var(--s-1); margin-inline: calc(var(--s-5) * -1); }
+  & .calls button { display: grid; gap: 2px; text-align: left; padding: var(--s-4) var(--s-5); border: 0; border-radius: var(--r-md); background: none; color: var(--muted); font: inherit; cursor: pointer; transition: background-color var(--m-state) var(--m-ease), color var(--m-state) var(--m-ease); }
+  & .calls button b { font-size: var(--t-h3); font-weight: 500; color: inherit; }
+  & .calls button span { font-size: var(--t-small); display: none; }
+  & .calls button:hover { color: var(--ink); }
+  & .calls button[aria-selected="true"] { background: var(--surface); color: var(--ink); }
+  & .calls button[aria-selected="true"] span { display: block; color: var(--muted); }
+  & .calls button:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+  & .window { grid-column: 7 / -1; position: relative; border-radius: var(--r-lg); min-height: 440px; padding: var(--s-6); }
+  & .window pre { margin: 0; font-family: var(--font-mono); font-size: var(--t-small); line-height: 1.7; color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2; }
+  & .window pre[hidden] { display: none; }
+  & .window pre :is(i, b, s, u) { font-style: normal; font-weight: 400; text-decoration: none; }
+  & .window pre i { color: var(--accent); font-weight: 600; }
+  & .window pre b { color: var(--ink); }
+  & .window pre u { color: var(--ink); }
+  & .copy { position: absolute; top: var(--s-4); right: var(--s-4); min-height: 36px; padding: 0 var(--s-4); border-radius: var(--r-sm); border: 1px solid var(--line-strong); background: none; color: var(--ink); font: 500 var(--t-label)/1 var(--font-text); cursor: pointer; }
+  & .copy::after { content: ""; position: absolute; inset: -4px; }
+  & .copy:hover { background: color-mix(in oklab, var(--ink) 10%, transparent); }
+  & .copy:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.m-live [data-pattern="sec-integrations-api-list-beside-code"] .window pre:not([hidden]) { animation: sec-int-code-in 320ms var(--m-out-ease) backwards; }
+}
+@keyframes sec-int-code-in { from { opacity: 0; translate: 0 8px; } }
+@media (max-width: 1023px) {
+  [data-pattern="sec-integrations-api-list-beside-code"] .cols { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-5); }
+  [data-pattern="sec-integrations-api-list-beside-code"] :is(.side, .window) { grid-column: 1; }
+  [data-pattern="sec-integrations-api-list-beside-code"] .side { gap: var(--s-6); }
+  [data-pattern="sec-integrations-api-list-beside-code"] h2 { max-width: none; }
+  [data-pattern="sec-integrations-api-list-beside-code"] .calls { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-inline: 0; }
+  [data-pattern="sec-integrations-api-list-beside-code"] .calls button { padding: 0 var(--s-4); min-height: 44px; align-content: center; border-radius: 44px; background: var(--surface); }
+  [data-pattern="sec-integrations-api-list-beside-code"] .calls button b { font-size: var(--t-small); }
+  [data-pattern="sec-integrations-api-list-beside-code"] .calls button[aria-selected="true"] { background: var(--ink); color: var(--bg); }
+  [data-pattern="sec-integrations-api-list-beside-code"] .calls button[aria-selected="true"] span { display: none; }
+  [data-pattern="sec-integrations-api-list-beside-code"] .window { min-height: 0; padding: var(--s-8) var(--s-5) var(--s-5); }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-integrations-api-list-beside-code"] .window { margin-inline: calc(var(--gut) * -1 + var(--s-2)); padding-inline: var(--s-4); }
+  [data-pattern="sec-integrations-api-list-beside-code"] .window pre { font-size: var(--t-label); }
+}
+/* from 640 up the list stands on the heading's left edge: the chosen call is the one in the ink with its line shown */
+@media (min-width: 640px) {
+  [data-pattern="sec-integrations-api-list-beside-code"] .calls { margin-inline: 0; gap: var(--s-2); }
+  [data-pattern="sec-integrations-api-list-beside-code"] .calls button { padding-inline: 0; }
+  [data-pattern="sec-integrations-api-list-beside-code"] .calls button[aria-selected="true"] { background: none; }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="api" data-pattern="sec-integrations-api-list-beside-code" class="brand-sw ground-base">
+  <div class="wrap"><div class="cols">
+    <div class="side">
+      <h2 data-reveal="lines">Four calls run a close</h2>
+      <div class="calls" role="tablist" aria-label="API calls" data-reveal="up">
+        <button type="button" role="tab" id="sec-integrations-api-list-beside-code-t0" aria-controls="sec-integrations-api-list-beside-code-p0" aria-selected="true"><b>Post a journal</b><span>One call per entry, balanced or it is refused.</span></button>
+        <button type="button" role="tab" id="sec-integrations-api-list-beside-code-t1" aria-controls="sec-integrations-api-list-beside-code-p1" aria-selected="false" tabindex="-1"><b>Read a balance</b><span>Any account, any date, to the cent.</span></button>
+        <button type="button" role="tab" id="sec-integrations-api-list-beside-code-t2" aria-controls="sec-integrations-api-list-beside-code-p2" aria-selected="false" tabindex="-1"><b>Lock a period</b><span>After the lock nothing moves without a reopening.</span></button>
+        <button type="button" role="tab" id="sec-integrations-api-list-beside-code-t3" aria-controls="sec-integrations-api-list-beside-code-p3" aria-selected="false" tabindex="-1"><b>Hear the close</b><span>A webhook the minute the books are shut.</span></button>
+      </div>
+    </div>
+    <div class="window ground-inverse" data-reveal="up">
+      <button class="copy" type="button">Copy</button>
+<pre role="tabpanel" id="sec-integrations-api-list-beside-code-p0" aria-labelledby="sec-integrations-api-list-beside-code-t0" tabindex="0"><i>POST</i> /v1/journals
+
+{
+  <b>"period"</b>: <s>"2026-11"</s>,
+  <b>"memo"</b>: <s>"Accrued rent, Lisbon office"</s>,
+  <b>"lines"</b>: [
+    { <b>"account"</b>: <s>"6100"</s>, <b>"debit"</b>: 4280.00 },
+    { <b>"account"</b>: <s>"2150"</s>, <b>"credit"</b>: 4280.00 }
+  ]
+}
+
+<u>201 Created   journal jr_8Q2f41</u></pre>
+<pre role="tabpanel" id="sec-integrations-api-list-beside-code-p1" aria-labelledby="sec-integrations-api-list-beside-code-t1" tabindex="0" hidden><i>GET</i> /v1/accounts/2150/balance?at=2026-11-30
+
+<u>200 OK</u>
+{
+  <b>"account"</b>: <s>"2150"</s>,
+  <b>"name"</b>: <s>"Accrued liabilities"</s>,
+  <b>"balance"</b>: -18412.67,
+  <b>"currency"</b>: <s>"EUR"</s>,
+  <b>"as_of"</b>: <s>"2026-11-30"</s>
+}</pre>
+<pre role="tabpanel" id="sec-integrations-api-list-beside-code-p2" aria-labelledby="sec-integrations-api-list-beside-code-t2" tabindex="0" hidden><i>POST</i> /v1/periods/2026-11/lock
+
+{
+  <b>"approved_by"</b>: <s>"m.oyelaran"</s>,
+  <b>"checklist"</b>: <s>"complete"</s>
+}
+
+<u>200 OK   locked at 2026-12-03T16:42:09Z</u></pre>
+<pre role="tabpanel" id="sec-integrations-api-list-beside-code-p3" aria-labelledby="sec-integrations-api-list-beside-code-t3" tabindex="0" hidden><i>POST</i> https://your-app.example/hooks/ledgerline
+
+{
+  <b>"event"</b>: <s>"period.closed"</s>,
+  <b>"period"</b>: <s>"2026-11"</s>,
+  <b>"days_to_close"</b>: 3,
+  <b>"open_items"</b>: 0
+}
+
+<u>Signed with your endpoint secret</u></pre>
+    </div>
+  </div></div>
+</section>
+</main>
+<script>
+/* the list is a tablist: a click or an arrow key shows that call's sample; Copy copies it */
+for (const sec of document.querySelectorAll('[data-pattern="sec-integrations-api-list-beside-code"]')) {
+  const tabs = [...sec.querySelectorAll('[role="tab"]')], panels = [...sec.querySelectorAll('[role="tabpanel"]')], copy = sec.querySelector('.copy');
+  const show = (i, focus) => { tabs.forEach((t, k) => { t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1; panels[k].hidden = k !== i; }); if (focus) tabs[i].focus(); };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(i));
+    t.addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); show((i + d + tabs.length) % tabs.length, true); } else if (e.key === 'Home') { e.preventDefault(); show(0, true); } else if (e.key === 'End') { e.preventDefault(); show(tabs.length - 1, true); } });
+  });
+  copy.addEventListener('click', async () => { try { await navigator.clipboard.writeText(panels.find(p => !p.hidden).textContent); copy.textContent = 'Copied'; } catch { copy.textContent = 'Select to copy'; } setTimeout(() => { copy.textContent = 'Copy'; }, 1600); });
+}
+</script>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

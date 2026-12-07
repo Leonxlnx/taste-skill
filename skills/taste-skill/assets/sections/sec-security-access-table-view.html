@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-security-access-table-view</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-security-access-table-view: a heading and one line, then the product's own access screen across the page in a thin
+   frame: a small title bar, a table of five roles against four areas where a filled dot is "can edit", a ring is "can
+   view" and a short dash is "no access", one row selected (a time-limited role with its end date), and a foot with
+   the key and the last logged change. The section shows the control instead of naming a certificate. On a phone the
+   same table keeps its four columns at 52px. For software whose buyers ask who can see what. */
+[data-pattern="sec-security-access-table-view"] {
+  & .head { display: grid; gap: var(--s-5); margin-bottom: var(--head-gap); }
+  & .head p { color: var(--muted); font-size: var(--t-lead); max-width: 36ch; }
+  & h2 { max-width: 14ch; }
+  & .view { border-radius: var(--r-lg); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); padding: var(--s-5) var(--s-6) var(--s-5); font-size: var(--t-small); font-variant-numeric: tabular-nums; }
+  & .bar { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-4); margin-bottom: var(--s-5); }
+  & .bar b { font-size: var(--t-body); font-weight: 600; }
+  & .bar span, & .foot { color: var(--muted); }
+  & table { width: 100%; border-collapse: separate; border-spacing: 0 var(--s-1); table-layout: fixed; }
+  & th, & td { padding: 0 var(--s-4); height: 52px; text-align: left; vertical-align: middle; font-weight: 400; }
+  & thead th { height: 36px; color: var(--muted); font-size: var(--t-label); }
+  & tbody th { font-weight: 500; color: var(--ink); width: 32%; }
+  & tbody th small { display: block; font-size: var(--t-label); font-weight: 400; color: var(--muted); }
+  & tbody tr > :first-child { border-radius: var(--r-sm) 0 0 var(--r-sm); }
+  & tbody tr > :last-child { border-radius: 0 var(--r-sm) var(--r-sm) 0; }
+  & tbody tr { background: var(--bg); }
+  & tbody tr.picked > * { background: color-mix(in oklab, var(--accent) 12%, var(--bg)); }
+  & .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: middle; }
+  & .dot.edit { background: var(--ink); }
+  & .dot.see { box-shadow: inset 0 0 0 2px var(--ink); }
+  & .dot.none { width: 12px; height: 2px; border-radius: 1px; background: var(--line-strong); }
+  & .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-3) var(--s-6); margin-top: var(--s-5); font-size: var(--t-label); }
+  & .key { display: flex; gap: var(--s-5); margin: 0; padding: 0; list-style: none; }
+  & .key li { display: flex; align-items: center; gap: var(--s-2); }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-security-access-table-view"] .view { padding: var(--s-4) var(--s-3); }
+  [data-pattern="sec-security-access-table-view"] .bar, [data-pattern="sec-security-access-table-view"] .foot { padding-inline: var(--s-2); }
+  [data-pattern="sec-security-access-table-view"] th, [data-pattern="sec-security-access-table-view"] td { padding: 0 var(--s-2); }
+  [data-pattern="sec-security-access-table-view"] thead th { font-size: 11px; }
+  [data-pattern="sec-security-access-table-view"] tbody th { width: auto; }
+  [data-pattern="sec-security-access-table-view"] thead th:not(:first-child) { width: 52px; }
+  [data-pattern="sec-security-access-table-view"] .foot { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="access" data-pattern="sec-security-access-table-view" class="brand-sw ground-base">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">Everyone sees only their part</h2>
+      <p data-reveal="up">Set access once per role. Every change is logged and kept.</p>
+    </div>
+    <div class="view" data-ui data-reveal="up">
+      <div class="bar"><b>Access</b><span>5 roles, 23 people</span></div>
+      <table>
+        <thead><tr><th scope="col">Role</th><th scope="col">Ledger</th><th scope="col">Payroll</th><th scope="col">Bank</th><th scope="col">Exports</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Owner</th><td><span class="dot edit"></span><span class="sr-only">Can edit</span></td><td><span class="dot edit"></span><span class="sr-only">Can edit</span></td><td><span class="dot edit"></span><span class="sr-only">Can edit</span></td><td><span class="dot edit"></span><span class="sr-only">Can edit</span></td></tr>
+          <tr><th scope="row">Controller</th><td><span class="dot edit"></span><span class="sr-only">Can edit</span></td><td><span class="dot see"></span><span class="sr-only">Can view</span></td><td><span class="dot edit"></span><span class="sr-only">Can edit</span></td><td><span class="dot edit"></span><span class="sr-only">Can edit</span></td></tr>
+          <tr><th scope="row">Bookkeeper</th><td><span class="dot edit"></span><span class="sr-only">Can edit</span></td><td><span class="dot none"></span><span class="sr-only">No access</span></td><td><span class="dot see"></span><span class="sr-only">Can view</span></td><td><span class="dot none"></span><span class="sr-only">No access</span></td></tr>
+          <tr><th scope="row">Payroll lead</th><td><span class="dot none"></span><span class="sr-only">No access</span></td><td><span class="dot edit"></span><span class="sr-only">Can edit</span></td><td><span class="dot none"></span><span class="sr-only">No access</span></td><td><span class="dot see"></span><span class="sr-only">Can view</span></td></tr>
+          <tr class="picked"><th scope="row">Auditor<small>Until 31 March</small></th><td><span class="dot see"></span><span class="sr-only">Can view</span></td><td><span class="dot see"></span><span class="sr-only">Can view</span></td><td><span class="dot see"></span><span class="sr-only">Can view</span></td><td><span class="dot none"></span><span class="sr-only">No access</span></td></tr>
+        </tbody>
+      </table>
+      <div class="foot">
+        <ul class="key" aria-hidden="true"><li><span class="dot edit"></span>Edit</li><li><span class="dot see"></span>View</li><li><span class="dot none"></span>None</li></ul>
+        <span>Last change 3 Dec, 09:14, by Mara Lindqvist</span>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

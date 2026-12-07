@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion data-type="place">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>footer-outline-name</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="../sections/sections.css">
+<style data-part>
+/* footer-outline-name: the word is one SVG text stretched to the box with textLength, so it meets both content
+   edges at every width without measuring; the stroke keeps its thickness (non-scaling; the letters are filled with the ground over the inner half of a doubled stroke, which hides the
+   overlaps inside a variable font's glyphs). The plaque is a small filled
+   label centred under the word, overlapping its baseline by half its height; on a phone it sits under the word. */
+[data-part="footer-outline-name"] {
+  padding-block: 88px var(--s-6); background: var(--bg); color: var(--ink);
+  & .on__links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--s-6); font-size: 16px; font-weight: 500; }
+  & .on__links a, & .on__legal a { display: inline-flex; align-items: center; min-height: 44px; }
+  & :is(.on__links, .on__legal) a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .25em; }
+  & .on__word { position: relative; display: block; margin-top: 72px; }
+  & .on__word svg { display: block; width: 100%; height: auto; overflow: visible; }
+  & .on__word text { font: 500 200px/1 var(--font-display); fill: var(--bg); stroke: var(--accent); stroke-width: 3px; vector-effect: non-scaling-stroke; paint-order: stroke fill; transition: fill var(--m-sheet) var(--m-ease); }
+  & .on__word:is(:hover, :focus-visible) text { fill: var(--accent); }
+  & .on__plaque { position: absolute; left: 50%; bottom: 0; transform: translate(-50%, 50%); padding: 10px 20px; border-radius: var(--r-sm); background: var(--accent); color: var(--p-inv-accent-ink); font: 500 15px/1.2 var(--font-text); white-space: nowrap; }
+  & .on__legal { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s-6); margin-top: 72px; font-size: var(--t-small); color: var(--muted); }
+  & .on__legal p:first-child { margin-right: auto; }
+}
+@media (max-width: 639px) {
+  [data-part="footer-outline-name"] {
+    padding-top: 56px;
+    & .on__links { display: grid; grid-template-columns: 1fr 1fr; }
+    & .on__word { margin-top: 48px; }
+    & .on__word { display: grid; justify-items: center; gap: var(--s-4); }
+    & .on__word text { stroke-width: 2.4px; }
+    & .on__plaque { position: static; transform: none; font-size: 14px; padding: 8px 14px; }
+    & .on__legal { margin-top: 56px; gap: 0 var(--s-5); }
+    & .on__legal p { flex-basis: 100%; min-height: 28px; }
+  }
+}
+@media (prefers-reduced-motion: reduce) { [data-part="footer-outline-name"] .on__word text { transition: none; } }
+</style>
+<style data-demo>
+/* the stand-in page around the part: not part of it */
+.demo-last { padding-block: var(--padt); background: var(--bg); color: var(--ink); }
+.demo-last h2 { max-width: 18ch; }
+.demo-last p { margin-top: var(--s-5); max-width: 56ch; color: var(--muted); }
+
+</style>
+</head>
+<body class="brand-place ground-base">
+<main id="top">
+  <section class="demo-last"><div class="wrap"><h2>A table by the fire, any night</h2><p>The grill is lit at five. Walk in, or book for six and more.</p></div></section>
+</main>
+<footer data-part="footer-outline-name" class="ground-inverse">
+  <div class="wrap">
+    <div class="on__links" data-reveal="up">
+      <a href="#menu">Menu</a>
+      <a href="#wine">Wine</a>
+      <a href="#rooms">Private room</a>
+      <a href="#vouchers">Vouchers</a>
+      <a href="#book">Book a table</a>
+      <a href="#instagram">Instagram</a>
+    </div>
+    <a class="on__word" href="#top" aria-label="Ember, back to the top" data-reveal="up">
+      <svg viewBox="0 0 1000 176" aria-hidden="true"><text x="2" y="160" textLength="996" lengthAdjust="spacingAndGlyphs">EMBER</text></svg>
+      <span class="on__plaque">Grill and bar, since 1987</span>
+    </a>
+    <div class="on__legal">
+      <p>Tuesday to Saturday, from 17. Kitchen closes at 22.</p>
+      <p>© 2026 Ember Grill AS</p>
+      <a href="#privacy">Privacy</a>
+    </div>
+  </div>
+</footer>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

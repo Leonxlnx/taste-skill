@@ -2,9 +2,10 @@
 //
 // A page never loads this file itself: assets/scenes/classic/classic.js loads it once, after GSAP and
 // ScrollTrigger (and SplitText, Lenis when a scene asks), when the loader mounts a classic scene. It is
-// the 2.4 stage, kept as it was, with three changes for the 2.5 loader: the held height is written as
+// the 2.4 stage, kept as it was, with four changes for the 2.5 loader: the held height is written as
 // --sc-hold too (scenes.css sizes .sc.is-live from it), Stage.init() is not used (the loader mounts each
-// [data-big-scene] itself), and nothing here looks for [data-scene], which the print objects own.
+// [data-big-scene] itself), nothing here looks for [data-scene], which the print objects own, and
+// ScrollTrigger's idle requestAnimationFrame loop is parked while no scene is within two screens.
 //
 //   Stage.smooth()                         weighted wheel scrolling (Lenis), off for touch and reduced motion
 //   Stage.scene(root, { hold, scrub, build, phone, rest })
@@ -19,6 +20,26 @@
   const live = !!(window.gsap && window.ScrollTrigger);
   if (live) gsap.registerPlugin(ScrollTrigger);
   if (live && window.SplitText) gsap.registerPlugin(SplitText);
+
+  // ScrollTrigger keeps an empty requestAnimationFrame loop alive for as long as it is enabled (_rafBugFix, a repaint
+  // aid for Firefox): 60 callbacks a second on a page at rest, forever (motion-audit-2 R8, S7). The loop is parked while
+  // no scene is within two screens and picked up again when one comes near; the scroll updates run as before.
+  if (live && 'IntersectionObserver' in window && !window.__scRafPark) {
+    window.__scRafPark = 1;
+    const raf = window.requestAnimationFrame.bind(window);
+    let near = false, parked = null;
+    window.requestAnimationFrame = function (cb) {
+      if (!near && typeof cb === 'function' && cb.name === '_rafBugFix') { parked = cb; return 0; }
+      return raf(cb);
+    };
+    const seen = new Map();
+    const io = new IntersectionObserver((es) => {
+      for (const e of es) seen.set(e.target, e.isIntersecting);
+      near = [...seen.values()].some(Boolean);
+      if (near && parked) { const cb = parked; parked = null; raf(cb); }
+    }, { rootMargin: '200% 0px' });
+    document.querySelectorAll('[data-big-scene], .sc.scene').forEach((el) => io.observe(el));
+  }
 
   const Stage = {
     live,

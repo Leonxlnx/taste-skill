@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-careers-region-links-per-role</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-careers-region-links-per-role: a deep section for a company that hires each role in several places. A two-tone
+   heading (the first phrase in the ink, the rest in the quiet ink) on the left eight columns; then groups, each under
+   its department in the quiet ink. A role is one row: the title at the left, and at the right not one apply button
+   but one link per place it is open in. Rows are parted by space; groups by 56px. On a phone the places stand under
+   the title in three fixed columns, so they line up from role to role. */
+[data-pattern="sec-careers-region-links-per-role"] {
+  & h2 { max-width: 18ch; margin-bottom: var(--head-gap); }
+  & h2 span { color: var(--muted); }
+  & .group { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+  & .group + .group { margin-top: var(--head-gap); }
+  & .group h3 { grid-column: 1 / span 3; color: var(--muted); font-size: var(--t-body); font-weight: 400; padding-top: 6px; }
+  & .group ul { grid-column: 4 / -1; display: grid; gap: var(--s-5); margin: 0; padding: 0; list-style: none; }
+  & .group li { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-3) var(--s-6); }
+  & .group b { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(20px, 1.9vw, 26px); line-height: 1.2; letter-spacing: var(--display-tracking); }
+  & .where { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); }
+  & .where a { display: inline-flex; align-items: center; min-height: 32px; color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; text-decoration-color: var(--line-strong); transition: text-decoration-color var(--m-state) var(--m-ease); }
+  & .where a:hover { text-decoration-color: currentColor; }
+  & .where a:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; border-radius: var(--r-sm); }
+}
+@media (max-width: 899px) {
+  [data-pattern="sec-careers-region-links-per-role"] .group { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-4); }
+  [data-pattern="sec-careers-region-links-per-role"] .group h3, [data-pattern="sec-careers-region-links-per-role"] .group ul { grid-column: 1; }
+  [data-pattern="sec-careers-region-links-per-role"] .group h3 { padding-top: 0; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-careers-region-links-per-role"] .group li { display: grid; justify-content: start; gap: var(--s-1); }
+  [data-pattern="sec-careers-region-links-per-role"] .where { display: grid; grid-template-columns: repeat(3, minmax(0, 6em)); column-gap: var(--s-3); }
+  [data-pattern="sec-careers-region-links-per-role"] .where a { min-height: 44px; justify-self: start; }
+  [data-pattern="sec-careers-region-links-per-role"] .group ul { gap: var(--s-4); }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="open-roles" data-pattern="sec-careers-region-links-per-role" class="brand-sw ground-inverse">
+  <div class="wrap">
+    <h2 data-reveal="lines">Seven roles are open. <span>Pick your city.</span></h2>
+    <div data-reveal="stagger">
+      <div class="group">
+        <h3>Engineering</h3>
+        <ul>
+          <li><b>Senior backend engineer</b><span class="where"><a href="#open-roles" aria-label="Senior backend engineer, Berlin">Berlin</a><a href="#open-roles" aria-label="Senior backend engineer, Lisbon">Lisbon</a><a href="#open-roles" aria-label="Senior backend engineer, Remote EU">Remote EU</a></span></li>
+          <li><b>Infrastructure engineer</b><span class="where"><a href="#open-roles" aria-label="Infrastructure engineer, Berlin">Berlin</a><a href="#open-roles" aria-label="Infrastructure engineer, Remote EU">Remote EU</a></span></li>
+          <li><b>Mobile engineer, iOS</b><span class="where"><a href="#open-roles" aria-label="Mobile engineer, iOS, Lisbon">Lisbon</a></span></li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>Design</h3>
+        <ul>
+          <li><b>Product designer</b><span class="where"><a href="#open-roles" aria-label="Product designer, Berlin">Berlin</a><a href="#open-roles" aria-label="Product designer, Lisbon">Lisbon</a></span></li>
+          <li><b>Brand designer</b><span class="where"><a href="#open-roles" aria-label="Brand designer, Berlin">Berlin</a></span></li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>Customers</h3>
+        <ul>
+          <li><b>Solutions engineer</b><span class="where"><a href="#open-roles" aria-label="Solutions engineer, London">London</a><a href="#open-roles" aria-label="Solutions engineer, New York">New York</a></span></li>
+          <li><b>Support lead</b><span class="where"><a href="#open-roles" aria-label="Support lead, Lisbon">Lisbon</a><a href="#open-roles" aria-label="Support lead, Remote EU">Remote EU</a></span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

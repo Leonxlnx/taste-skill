@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-feature-list-sticky-heading-photo-cards</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-feature-list-sticky-heading-photo-cards: what a service does differently, told beside a heading that stays.
+   Columns 1 to 5: the h2, two lines and one button, sticky under the nav while the cards pass. Columns 7 to 12: four
+   cards on the surface fill, 24px apart, each a square photograph (144px) beside its title and two lines; one picture
+   per card, all from the same place. The cards rise one after another; a card's picture grows 4% under the pointer.
+   On a phone nothing sticks: the heading, then the cards with the photograph above the words at 3:2. */
+[data-pattern="sec-feature-list-sticky-heading-photo-cards"] {
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  & .text { grid-column: 1 / span 5; position: sticky; top: calc(var(--nav) + var(--s-8)); }
+  & .text p { margin-top: var(--s-5); max-width: 34ch; color: var(--muted); font-size: var(--t-lead); }
+  & .text .btn-row { margin-top: var(--s-7); }
+  & .cards { grid-column: 7 / -1; display: grid; gap: var(--gutter); margin: 0; padding: 0; list-style: none; }
+  & .pcard { display: grid; grid-template-columns: 144px minmax(0, 1fr); gap: var(--s-6); align-items: center; padding: var(--s-5); border-radius: var(--r-lg); background: var(--surface); }
+  & .pcard figure { position: relative; aspect-ratio: 1; margin: 0; border-radius: var(--r-md); overflow: clip; }
+  & .pcard img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  & .pcard h3 { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(22px, 1.8vw, 26px); line-height: 1.15; }
+  & .pcard p { margin-top: var(--s-2); color: var(--muted); max-width: 36ch; }
+  & .pcard:has(.at-right) { grid-template-columns: minmax(0, 1fr) 144px; }
+  & .pcard .at-right { order: 2; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-feature-list-sticky-heading-photo-cards"] .text { grid-column: 1 / span 5; }
+  [data-pattern="sec-feature-list-sticky-heading-photo-cards"] .cards { grid-column: 6 / -1; }
+  [data-pattern="sec-feature-list-sticky-heading-photo-cards"] .pcard { grid-template-columns: 112px minmax(0, 1fr); gap: var(--s-5); }
+  [data-pattern="sec-feature-list-sticky-heading-photo-cards"] .pcard:has(.at-right) { grid-template-columns: minmax(0, 1fr) 112px; }
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-feature-list-sticky-heading-photo-cards"] .cols { grid-template-columns: minmax(0, 1fr); row-gap: var(--head-gap); }
+  [data-pattern="sec-feature-list-sticky-heading-photo-cards"] :is(.text, .cards) { grid-column: 1; position: static; }
+  [data-pattern="sec-feature-list-sticky-heading-photo-cards"] .cards { gap: var(--s-4); }
+  [data-pattern="sec-feature-list-sticky-heading-photo-cards"] .pcard:has(.at-right) { grid-template-columns: minmax(0, 1fr); }
+  [data-pattern="sec-feature-list-sticky-heading-photo-cards"] .pcard .at-right { order: 0; }
+  [data-pattern="sec-feature-list-sticky-heading-photo-cards"] .pcard { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); padding: var(--s-4) var(--s-4) var(--s-5); }
+  [data-pattern="sec-feature-list-sticky-heading-photo-cards"] .pcard figure { aspect-ratio: 3 / 2; }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-feature-list-sticky-heading-photo-cards" class="brand-place ground-base">
+<div class="wrap"><div class="cols">
+    <div class="text">
+      <h2 data-reveal="lines">Physio that takes its time</h2>
+      <p data-reveal="up">Kestrel is a clinic of six physiotherapists in one old print works, with a gym beside the treatment rooms.</p>
+      <div class="btn-row" data-reveal="up"><a class="btn btn--primary" href="#book">Book a first visit</a></div>
+    </div>
+    <ul class="cards" data-reveal="stagger">
+      <li class="pcard"><figure class="m-zoom at-left"><img src="../photos/img/m150002607a-1200.webp" alt="Treatment room with a padded couch, a steel trolley and a basin" loading="lazy"></figure>
+        <div><h3>Seen within three days</h3><p>We keep a morning free each day for new patients.</p></div></li>
+      <li class="pcard"><figure class="m-zoom at-right"><img src="../photos/img/m86098294-1200.webp" alt="A physiotherapist's hands on a patient's lower back" loading="lazy"></figure>
+        <div><h3>Forty minutes, every visit</h3><p>Long enough to treat you and to explain what we found.</p></div></li>
+      <li class="pcard"><figure class="m-zoom at-left"><img src="../photos/img/m133494813-1200.webp" alt="Training hall with yellow and blue mats and wall bars" loading="lazy"></figure>
+        <div><h3>A gym next door</h3><p>Exercises start on the mats, with your physio beside you.</p></div></li>
+      <li class="pcard"><figure class="m-zoom at-right"><img src="../photos/img/m50483573-1200.webp" alt="Medicine balls of seven and nine kilos on a rack" loading="lazy"></figure>
+        <div><h3>A plan for home</h3><p>Four exercises at most, filmed on your phone before you leave.</p></div></li>
+    </ul>
+  </div></div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

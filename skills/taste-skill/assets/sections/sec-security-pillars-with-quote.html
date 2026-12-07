@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-security-pillars-with-quote</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-security-pillars-with-quote: the three things an infrastructure buyer asks about, each answered twice: by the
+   company and by a customer. A heading on the left eight columns; then three rows on the page grid, 48px apart: the
+   pillar's name with its one figure in the display face (columns 1 to 4), one paragraph (5 to 8), and a customer's
+   sentence with name and role on a quiet card (9 to 12). Only the quotes sit on a fill, so the right column reads
+   as the customers' voice beside the company's. No rules, no icons. On a phone a row is figure, paragraph, card. */
+[data-pattern="sec-security-pillars-with-quote"] {
+  & h2 { max-width: 16ch; margin-bottom: var(--head-gap); }
+  & .rows { display: grid; gap: var(--s-7); margin: 0; padding: 0; list-style: none; }
+  & .rows li { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: stretch; }
+  & .what { grid-column: 1 / span 4; display: grid; align-content: start; gap: var(--s-2); padding-top: var(--s-6); }
+  & .what h3 { font-size: var(--t-body); font-weight: 400; color: var(--muted); }
+  & .what b { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(32px, 3vw, 44px); line-height: 1.05; letter-spacing: -.02em; }
+  & .how { grid-column: 5 / span 4; max-width: 34ch; padding-top: calc(var(--s-6) + var(--s-1)); color: var(--muted); }
+  & figure { grid-column: 9 / -1; margin: 0; display: grid; align-content: space-between; gap: var(--s-5); padding: var(--s-6); border-radius: var(--r-lg); background: var(--surface); }
+  & blockquote { margin: 0; font-size: var(--t-lead); line-height: 1.35; }
+  & figcaption { color: var(--muted); font-size: var(--t-small); }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-security-pillars-with-quote"] .what { grid-column: 1 / span 5; }
+  [data-pattern="sec-security-pillars-with-quote"] .how { grid-column: 6 / -1; max-width: none; }
+  [data-pattern="sec-security-pillars-with-quote"] figure { grid-column: 6 / -1; margin-top: var(--s-5); }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-security-pillars-with-quote"] .rows { gap: var(--s-8); }
+  [data-pattern="sec-security-pillars-with-quote"] .rows li { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-4); }
+  [data-pattern="sec-security-pillars-with-quote"] .what, [data-pattern="sec-security-pillars-with-quote"] .how, [data-pattern="sec-security-pillars-with-quote"] figure { grid-column: 1; padding-top: 0; }
+  [data-pattern="sec-security-pillars-with-quote"] figure { margin-top: var(--s-2); padding: var(--s-5); }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="why-trust" data-pattern="sec-security-pillars-with-quote" class="brand-sw ground-base">
+  <div class="wrap">
+    <h2 data-reveal="lines">Three questions every buyer asks</h2>
+    <ul class="rows" data-reveal="stagger">
+      <li><div class="what"><h3>Uptime</h3><b>99.99%</b></div><p class="how">Two regions run every workload at once, so a lost data centre is a non-event.</p><figure><blockquote>&ldquo;We stopped planning launches around maintenance windows.&rdquo;</blockquote><figcaption>Ilse Brandt, platform lead at Kestrel Freight</figcaption></figure></li>
+      <li><div class="what"><h3>Security</h3><b>SOC 2 Type II</b></div><p class="how">Keys never leave your account, and every query is logged against a person.</p><figure><blockquote>&ldquo;The audit took our team two days, not two months.&rdquo;</blockquote><figcaption>Omar Haddad, CISO at Fennel Health</figcaption></figure></li>
+      <li><div class="what"><h3>Cost</h3><b>31% lower</b></div><p class="how">You pay for rows read, not for machines left idle overnight.</p><figure><blockquote>&ldquo;The bill finally follows our traffic.&rdquo;</blockquote><figcaption>Tess Aldous, CTO at Harbor</figcaption></figure></li>
+    </ul>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

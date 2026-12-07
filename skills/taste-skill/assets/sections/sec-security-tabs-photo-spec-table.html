@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-security-tabs-photo-spec-table</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-security-tabs-photo-spec-table: a heading, then three equal tabs across the page and under them one panel: what is checked
+   in the room as a short table of four rows (what, and the figure
+   or the routine), with one line of who signs it off, and beside it a photograph of the room on six columns. The tabs are radio inputs, so the panel changes with no script
+   and by keyboard; the new panel fades up 8px. On a phone the tabs stay in one row and the table sits under the
+   photograph. For a place whose safety is a set of routines per room: a bath house, a pool, a clinic, a kitchen. */
+[data-pattern="sec-security-tabs-photo-spec-table"] {
+  & h2 { max-width: 15ch; margin-bottom: var(--head-gap); }
+  & .picks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); margin-bottom: var(--s-5); border: 0; padding: 0; min-width: 0; }
+  & .picks label { position: relative; display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 var(--s-4); border-radius: var(--r-md); background: var(--surface); color: var(--ink); font-weight: 500; cursor: pointer; text-align: center; transition: background-color var(--m-in, .2s) var(--ease-out, ease-out), color var(--m-in, .2s) var(--ease-out, ease-out); }
+  & .picks label:hover { background: color-mix(in oklab, var(--ink) 10%, var(--surface)); }
+  & .picks label:has(:checked) { background: var(--ink); color: var(--bg); }
+  & .picks input { appearance: none; -webkit-appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border: 0; border-radius: inherit; background: transparent; cursor: pointer; }
+  & .picks input:focus-visible { outline: 2px solid var(--ink); outline-offset: -5px; }
+  & .picks input:checked:focus-visible { outline-color: var(--bg); }
+  & .room { display: none; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s-5); align-items: stretch; }
+  &:has(#sec-security-tabs-photo-spec-table-a:checked) .room[data-room="a"], &:has(#sec-security-tabs-photo-spec-table-b:checked) .room[data-room="b"], &:has(#sec-security-tabs-photo-spec-table-c:checked) .room[data-room="c"] { display: grid; }
+  & .room figure { grid-column: 7 / -1; grid-row: 1; margin: 0; border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 4 / 3; }
+  & .room img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  & .sheet { grid-column: 1 / span 5; grid-row: 1; display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-6); }
+  & dl { display: grid; gap: var(--s-6); margin: 0; }
+  & dl > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: var(--s-5); align-items: baseline; }
+  & dt { color: var(--muted); }
+  & dd { margin: 0; font-size: var(--t-lead); }
+  & .signed { color: var(--muted); font-size: var(--t-small); max-width: 44ch; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-motion] [data-pattern="sec-security-tabs-photo-spec-table"] .room { animation: sec-security-tabs-photo-spec-table-in .4s var(--ease-out, cubic-bezier(.2, .7, .2, 1)) both; }
+}
+@keyframes sec-security-tabs-photo-spec-table-in { from { opacity: 0; transform: translateY(8px); } }
+@media (max-width: 1023px) {
+  [data-pattern="sec-security-tabs-photo-spec-table"] .room figure { grid-column: 1 / -1; grid-row: 1; aspect-ratio: 16 / 9; margin-bottom: var(--s-6); }
+  [data-pattern="sec-security-tabs-photo-spec-table"] .sheet { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-security-tabs-photo-spec-table"] .picks { gap: var(--s-2); }
+  [data-pattern="sec-security-tabs-photo-spec-table"] .picks label { min-height: 48px; padding: 0 var(--s-2); font-size: var(--t-small); }
+  [data-pattern="sec-security-tabs-photo-spec-table"] .room figure { aspect-ratio: 4 / 3; }
+  [data-pattern="sec-security-tabs-photo-spec-table"] dl { gap: var(--s-5); }
+  [data-pattern="sec-security-tabs-photo-spec-table"] dl > div { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-1); }
+  [data-pattern="sec-security-tabs-photo-spec-table"] dd { font-size: var(--t-body); }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="checks" data-pattern="sec-security-tabs-photo-spec-table" class="brand-place ground-base">
+  <div class="wrap">
+    <h2 data-reveal="lines">What we check before you sit down</h2>
+    <fieldset class="picks" data-reveal="up">
+      <legend class="sr-only">Room</legend>
+      <label><input type="radio" name="sec-security-tabs-photo-spec-table-room" id="sec-security-tabs-photo-spec-table-a" checked>Hot room</label>
+      <label><input type="radio" name="sec-security-tabs-photo-spec-table-room" id="sec-security-tabs-photo-spec-table-b">Stove</label>
+      <label><input type="radio" name="sec-security-tabs-photo-spec-table-room" id="sec-security-tabs-photo-spec-table-c">Wash room</label>
+    </fieldset>
+    <div data-reveal="up">
+      <div class="room" data-room="a">
+        <figure><img src="../photos/img/m197751618-1200.webp" alt="A pale wooden sauna with tiered benches and a steel bucket" width="1200" height="900" loading="lazy"></figure>
+        <div class="sheet">
+          <dl>
+            <div><dt>Heat</dt><dd>85 °C at head height</dd></div>
+            <div><dt>Air</dt><dd>Changed six times an hour</dd></div>
+            <div><dt>Benches</dt><dd>Scrubbed after every session</dd></div>
+            <div><dt>Seats</dt><dd>Twelve, never more</dd></div>
+          </dl>
+          <p class="signed">Read and logged each morning by the keeper on duty.</p>
+        </div>
+      </div>
+      <div class="room" data-room="b">
+        <figure><img src="../photos/img/m149899110-1200.webp" alt="Sauna stones glowing red inside the stove" width="1200" height="900" loading="lazy"></figure>
+        <div class="sheet">
+          <dl>
+            <div><dt>Fuel</dt><dd>Birch, dried two years</dd></div>
+            <div><dt>Stones</dt><dd>Restacked every spring</dd></div>
+            <div><dt>Guard</dt><dd>A rail on three sides</dd></div>
+            <div><dt>Chimney</dt><dd>Swept twice a year</dd></div>
+          </dl>
+          <p class="signed">Last swept and signed off on 14 October.</p>
+        </div>
+      </div>
+      <div class="room" data-room="c">
+        <figure><img src="../photos/img/m61759627-1200.webp" alt="A wooden bucket, brushes and a scoop on a slatted bench in a bath house" width="1200" height="900" loading="lazy"></figure>
+        <div class="sheet">
+          <dl>
+            <div><dt>Water</dt><dd>Tested monthly by the city lab</dd></div>
+            <div><dt>Towels</dt><dd>Washed at 60 °C</dd></div>
+            <div><dt>Floor</dt><dd>Non-slip tiles, rinsed hourly</dd></div>
+            <div><dt>Brushes</dt><dd>Boiled after each use</dd></div>
+          </dl>
+          <p class="signed">The lab's latest report hangs by the door.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

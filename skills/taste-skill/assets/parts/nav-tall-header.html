@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion data-type="place">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nav-tall-header</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="../sections/sections.css">
+<style data-part>
+/* nav-tall-header: two states of one header. In place (not fixed): 208px tall, everything centred: a 56px round
+   mark, the name in the display face, a row of links. Once it has scrolled away (data-scrolled) the
+   header is a fixed 64px bar: name left, links centre, action right; it shows while the page moves up and hides
+   while it moves down. */
+:root:has([data-part="nav-tall-header"]) { --nav: 208px; }
+[data-part="nav-tall-header"] {
+  position: absolute; inset: 0 0 auto 0; z-index: 50; height: 208px; background: var(--bg); color: var(--ink);
+  & .th { position: relative; height: 100%; display: grid; justify-items: center; align-content: center; gap: var(--s-4); }
+  & .th__logo { display: grid; justify-items: center; gap: var(--s-3); }
+  & .th__mark { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; border: 1px solid currentColor; font: var(--display-weight) 28px/1 var(--font-display); font-style: italic; }
+  & .th__mark::before { content: attr(data-letter); }
+  & .th__name { display: inline-flex; align-items: center; min-height: 44px; font: var(--display-weight) 24px/1 var(--font-display); letter-spacing: .01em; }
+  & .th__links { display: flex; gap: var(--s-7); }
+  & .th__links a { position: relative; display: inline-flex; align-items: center; height: 44px; font-size: 16px; }
+  & .th__links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 9px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform var(--m-state) var(--m-ease); }
+  & .th__links a:is(:hover, :focus-visible)::after { transform: scaleX(1); }
+  & .th__act, & .menu-btn { display: none; }
+}
+@media (min-width: 1024px) {
+  [data-part="nav-tall-header"][data-scrolled] {
+    position: fixed; height: 64px; transition: transform var(--m-sheet) var(--m-ease);
+    &[data-hidden] { transform: translateY(-100%); }
+    & .th { display: flex; align-items: center; justify-content: space-between; gap: var(--s-6); }
+    & .th__mark { display: none; }
+    & .th__links { gap: var(--s-6); }
+    & .th__links a { font-size: 15px; font-weight: 500; }
+    & .th__act { display: inline-flex; }
+  }
+  @media (prefers-reduced-motion: no-preference) { [data-part="nav-tall-header"][data-scrolled] { animation: th-in var(--m-sheet) var(--m-ease); } @keyframes th-in { from { transform: translateY(-100%); } } }
+}
+@media (max-width: 1023px) {
+  :root:has([data-part="nav-tall-header"]) { --nav: 72px; }
+  [data-part="nav-tall-header"] {
+    position: fixed; height: 72px; transition: transform var(--m-sheet) var(--m-ease);
+    &[data-hidden] { transform: translateY(-100%); }
+    & .th { display: flex; align-items: center; justify-content: space-between; }
+    & .th__logo { grid-auto-flow: column; align-items: center; }
+    & .th__mark { width: 40px; height: 40px; font-size: 20px; }
+    & .menu-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none; padding: 0; border: 1px solid var(--line-strong); border-radius: var(--r-btn); background: transparent; color: inherit; cursor: pointer; }
+  & .menu-btn svg { width: 18px; height: 18px; overflow: visible; }
+  & .menu-btn path { stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; transform-origin: 9px 9px; transition: transform var(--m-state) var(--m-ease); }
+  & .menu-btn[aria-expanded="true"] path:first-child { transform: translateY(3.5px) rotate(45deg); }
+  & .menu-btn[aria-expanded="true"] path:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+    & .th__links { position: fixed; inset: 72px 0 0 0; flex-direction: column; align-items: center; justify-content: center; gap: var(--s-2); padding: var(--s-6) var(--gut) var(--s-9); background: var(--bg); }
+    & .th__links:not([data-open]) { display: none; }
+    & .th__links a { height: 60px; font: var(--display-weight) 34px/1 var(--font-display); letter-spacing: var(--display-tracking); }
+    & .th__links a::after { display: none; }
+  }
+}
+@media (scripting: none) and (max-width: 1023px) { [data-part="nav-tall-header"] .menu-btn { display: none; } }
+</style>
+<style data-demo>
+/* the stand-in page around the part: not part of it */
+.demo-hero { position: relative; isolation: isolate; min-height: 100vh; display: grid; align-content: end; padding-block: 200px 96px; background: var(--bg); color: var(--ink); }
+.demo-hero h1 { max-width: 20ch; }
+.demo-hero p { margin-top: var(--s-5); max-width: 44ch; font-size: var(--t-lead); color: var(--muted); }
+.demo-hero .btn { margin-top: var(--s-6); width: fit-content; }
+.demo-hero > img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
+.demo-hero--photo::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, color-mix(in oklab, var(--p-inv-bg) 72%, transparent), color-mix(in oklab, var(--p-inv-bg) 8%, transparent) 60%); }
+.demo-hero--photo p { color: var(--ink); }
+.demo-next { padding-block: var(--padt); background: var(--bg); color: var(--ink); }
+.demo-next h2 { max-width: 18ch; }
+.demo-next p { margin-top: var(--s-5); max-width: 56ch; color: var(--muted); }
+@media (max-width: 639px) { .demo-hero { padding-block: 120px 48px; } }
+.demo-hero { min-height: 0; padding-block: 208px 0; }
+.demo-hero figure { margin: 0; height: min(620px, 70vh); overflow: clip; }
+.demo-hero figure img { width: 100%; height: 100%; object-fit: cover; }
+.demo-hero h1 { margin: var(--s-8) auto 0; text-align: center; }
+@media (max-width: 1023px) { .demo-hero { padding-block: 72px 0; } .demo-hero figure { height: 60vh; } }
+</style>
+</head>
+<body class="brand-place ground-base">
+<header data-part="nav-tall-header" data-scrolled-at="208" data-hide-on-scroll data-menu-until="1024">
+  <div class="wrap th">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="th__logo" href="#top" aria-label="Osteria Lume, home"><span class="th__mark" data-letter="L" aria-hidden="true"></span><span class="th__name">Osteria Lume</span></a>
+    <nav class="th__links" id="th-links" aria-label="Main" data-menu-panel>
+      <a href="#menu">Menu</a>
+      <a href="#cellar">Cellar</a>
+      <a href="#rooms">Private rooms</a>
+      <a href="#story">Our story</a>
+      <a href="#find">Find us</a>
+    </nav>
+    <a class="btn btn--primary th__act" href="#reserve">Reserve</a>
+    <button class="menu-btn" type="button" data-menu-button aria-expanded="false" aria-controls="th-links" aria-label="Menu" data-close-label="Close menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5.5h14"/><path d="M2 12.5h14"/></svg></button>
+  </div>
+</header>
+<main id="top">
+  <section class="demo-hero"><div class="wrap"><figure><img src="../photos/img/m61755721-2400.webp" alt="Long restaurant table set with glasses and napkins in the evening" fetchpriority="high"></figure><h1>Dinner at one long table since 1962</h1></div></section>
+  <section class="demo-next" id="menu"><div class="wrap"><h2>Five courses, written each morning</h2><p>Pasta rolled at noon, fish from the lake, one dessert.</p></div></section>
+  <section class="demo-next ground-surface" id="cellar"><div class="wrap"><h2>Four hundred bottles under the kitchen</h2><p>Mostly Piedmont, with a shelf for our neighbours' wines.</p></div></section>
+  <section class="demo-next" id="find"><div class="wrap"><h2>Behind the church in Orta</h2><p>Via Olina, Orta San Giulio. Dinner from 19, closed on Mondays.</p></div></section>
+</main>
+<script data-part>
+/* the part's behaviour. The menu button opens its panel: aria-expanded, the focus kept inside, Escape and a tap on a
+   link close it, the page behind does not scroll. The scroll states are attributes on the header: data-scrolled once
+   the page has moved (or, with data-solid-after="#id", once that section has passed under the bar), data-hidden while
+   scrolling down on a header that carries data-hide-on-scroll. */
+(() => {
+  const root = document.querySelector('[data-part="nav-tall-header"]');
+  if (!root) return;
+  const btn = root.querySelector('[data-menu-button]'), panel = root.querySelector('[data-menu-panel]');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let open = false;
+  const setOpen = (on, focusBack = true) => {
+    if (!btn || !panel || on === open) return;
+    open = on;
+    btn.setAttribute('aria-expanded', String(on));
+    btn.setAttribute('aria-label', on ? btn.dataset.closeLabel || 'Close menu' : btn.dataset.openLabel || 'Menu');
+    root.toggleAttribute('data-menu-open', on);
+    document.documentElement.style.overflow = on ? 'hidden' : '';
+    const frames = [{ opacity: 0, transform: `translateY(${root.dataset.menuFrom === 'below' ? 12 : -12}px)` }, { opacity: 1, transform: 'none' }];
+    if (on) {
+      panel.setAttribute('data-open', '');
+      if (!still.matches) panel.animate(frames, { duration: 180, easing: 'cubic-bezier(.4,0,.2,1)' });
+      panel.querySelector('a[href], button, input')?.focus({ preventScroll: true });
+    } else {
+      const done = () => { if (!open) panel.removeAttribute('data-open'); };
+      if (still.matches) done(); else panel.animate(frames, { duration: 150, easing: 'cubic-bezier(.4,0,.2,1)', direction: 'reverse' }).finished.then(done, done);
+      if (focusBack) btn.focus({ preventScroll: true });
+    }
+  };
+  if (btn && panel) {
+    btn.dataset.openLabel = btn.getAttribute('aria-label') || 'Menu';
+    btn.addEventListener('click', () => setOpen(!open));
+    panel.addEventListener('click', e => { if (e.target.closest('a[href]')) setOpen(false, false); });
+    document.addEventListener('keydown', e => {
+      if (!open) return;
+      if (e.key === 'Escape') { e.preventDefault(); setOpen(false); return; }
+      if (e.key !== 'Tab') return;
+      const stops = [btn, ...panel.querySelectorAll('a[href], button:not([disabled]), input, select')].filter(el => el.offsetWidth);
+      const first = stops[0], last = stops.at(-1);
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+    const wide = root.dataset.menuUntil ? matchMedia(`(min-width: ${root.dataset.menuUntil}px)`) : null;
+    wide?.addEventListener('change', e => { if (e.matches) setOpen(false, false); });
+  }
+  const after = root.dataset.solidAfter ? document.querySelector(root.dataset.solidAfter) : null;
+  let last = scrollY, queued = false;
+  const read = () => {
+    queued = false;
+    const y = scrollY;
+    root.toggleAttribute('data-scrolled', after ? after.getBoundingClientRect().bottom <= root.offsetHeight : y > (Number(root.dataset.scrolledAt) || 8));
+    if (root.hasAttribute('data-hide-on-scroll')) {
+      if (y < 160 || y < last - 4 || open || root.contains(document.activeElement)) root.removeAttribute('data-hidden');
+      else if (y > last + 4) root.setAttribute('data-hidden', '');
+    }
+    last = y;
+  };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(read); } }, { passive: true });
+  addEventListener('resize', read);
+  read();
+})();
+</script>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

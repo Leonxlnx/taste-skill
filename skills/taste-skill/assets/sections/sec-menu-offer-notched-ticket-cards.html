@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-menu-offer-notched-ticket-cards</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-menu-offer-notched-ticket-cards: the week's standing offers as four tickets. Each ticket is one dark slip with a half-round
+   notch cut into both sides where the stub tears off (a mask, so the section's ground shows through): the weekday, the
+   offer set large, one line of small print, then under the dashed tear line the stub with the price and the hours.
+   Four in a row at 1440, two by two at 768; at 390 each ticket lies on its side, the stub at the right. */
+[data-pattern="sec-menu-offer-notched-ticket-cards"] {
+  & .head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-5) var(--gutter); align-items: end; margin-bottom: var(--head-gap); }
+  & .head h2 { grid-column: 1 / span 7; }
+  & .head p { grid-column: 9 / -1; color: var(--muted); font-size: var(--t-lead); }
+  & .tickets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
+  & .ticket { --stub: 88px; --notch: 12px; display: grid; grid-template-rows: 1fr var(--stub); background: var(--ink); color: var(--bg); border-radius: var(--r-md);
+    -webkit-mask: radial-gradient(circle var(--notch) at 0 calc(100% - var(--stub)), #0000 calc(var(--notch) - .5px), #000 var(--notch)) left / 51% 100% no-repeat,
+                  radial-gradient(circle var(--notch) at 100% calc(100% - var(--stub)), #0000 calc(var(--notch) - .5px), #000 var(--notch)) right / 51% 100% no-repeat;
+            mask: radial-gradient(circle var(--notch) at 0 calc(100% - var(--stub)), #0000 calc(var(--notch) - .5px), #000 var(--notch)) left / 51% 100% no-repeat,
+                  radial-gradient(circle var(--notch) at 100% calc(100% - var(--stub)), #0000 calc(var(--notch) - .5px), #000 var(--notch)) right / 51% 100% no-repeat; }
+  & .body { display: grid; align-content: space-between; gap: var(--s-8); padding: 28px 28px 32px; }
+  & .day { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); font-size: var(--t-body); font-weight: 500; }
+  & .day .ic { width: 24px; height: 24px; flex: none; }
+  & .ticket h3 { font: var(--display-weight) 32px/1.05 var(--font-display); letter-spacing: var(--display-tracking); white-space: nowrap; }
+  & .small { margin-top: var(--s-3); font-size: var(--t-small); line-height: 1.45; color: color-mix(in oklab, var(--bg) 76%, var(--ink)); max-width: 26ch; }
+  & .stub { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); margin-inline: calc(var(--notch) + 8px); padding-inline: calc(20px - var(--notch));
+    border-top: 2px dashed color-mix(in oklab, var(--bg) 38%, var(--ink)); font-variant-numeric: tabular-nums; }
+  & .stub b { font: var(--display-weight) 28px/1 var(--font-display); letter-spacing: var(--display-tracking); }
+  & .stub span { font-size: var(--t-small); color: color-mix(in oklab, var(--bg) 76%, var(--ink)); text-align: right; white-space: nowrap; }
+  & .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-5); margin-top: var(--s-8); }
+  & .foot p { color: var(--muted); }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-menu-offer-notched-ticket-cards"] {
+    & .head h2, & .head p { grid-column: 1 / -1; }
+    & .tickets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-menu-offer-notched-ticket-cards"] {
+    & .tickets { grid-template-columns: 1fr; gap: var(--s-4); }
+    & .ticket { --stub: 124px; grid-template-rows: none; grid-template-columns: 1fr var(--stub); min-height: 0;
+      -webkit-mask: radial-gradient(circle var(--notch) at calc(100% - var(--stub)) 0, #0000 calc(var(--notch) - .5px), #000 var(--notch)) top / 100% 51% no-repeat,
+                    radial-gradient(circle var(--notch) at calc(100% - var(--stub)) 100%, #0000 calc(var(--notch) - .5px), #000 var(--notch)) bottom / 100% 51% no-repeat;
+              mask: radial-gradient(circle var(--notch) at calc(100% - var(--stub)) 0, #0000 calc(var(--notch) - .5px), #000 var(--notch)) top / 100% 51% no-repeat,
+                    radial-gradient(circle var(--notch) at calc(100% - var(--stub)) 100%, #0000 calc(var(--notch) - .5px), #000 var(--notch)) bottom / 100% 51% no-repeat; }
+    & .body { gap: var(--s-4); padding: 20px 16px 22px 20px; }
+    & .ticket h3 { font-size: 26px; white-space: normal; }
+    & .small { max-width: none; }
+    & .stub { flex-direction: column; justify-content: center; align-items: center; gap: var(--s-2); margin: calc(var(--notch) + 8px) 0; padding: 0 8px; border-top: 0; border-left: 2px dashed color-mix(in oklab, var(--bg) 38%, var(--ink)); }
+    & .stub span { text-align: center; }
+    & .foot .btn { width: 100%; }
+  }
+}
+@media (max-width: 359px) {
+  [data-pattern="sec-menu-offer-notched-ticket-cards"] { & .ticket { --stub: 92px; } & .stub span { white-space: normal; } & .body { padding-left: 16px; } }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-menu-offer-notched-ticket-cards" class="brand-place ground-surface">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">Every week at the bath house</h2>
+      <p data-reveal="up">Four standing offers. No code, no card: come on the day and say which one.</p>
+    </div>
+    <ul class="tickets" data-reveal="stagger">
+      <li class="ticket"><div class="body"><p class="day">Monday<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v8m-7.07.93l1.41 1.41M2 18h2m16 0h2m-2.93-7.07l-1.41 1.41M22 22H2M8 6l4-4l4 4m0 12a4 4 0 0 0-8 0"/></svg></p><div><h3>Morning swim</h3><p class="small">Sauna, sea ladder and coffee before work.</p></div></div><p class="stub"><b>150</b><span>7:00 to 9:00</span></p></li>
+      <li class="ticket"><div class="body"><p class="day">Wednesday<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 3.128a4 4 0 0 1 0 7.744M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg></p><div><h3>Two for one</h3><p class="small">Bring someone who has never been.</p></div></div><p class="stub"><b>290</b><span>all day</span></p></li>
+      <li class="ticket"><div class="body"><p class="day">Friday<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></p><div><h3>Late sauna</h3><p class="small">Three rounds with the sauna master, tea after.</p></div></div><p class="stub"><b>390</b><span>20:00 to 23:30</span></p></li>
+      <li class="ticket"><div class="body"><p class="day">Sunday<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/><circle cx="12" cy="12" r="4"/></svg></p><div><h3>Family hours</h3><p class="small">Children under twelve come free with an adult.</p></div></div><p class="stub"><b>290</b><span>10:00 to 14:00</span></p></li>
+    </ul>
+    <div class="foot" data-reveal="up"><p>Prices in kroner, per person, towel included.</p><a class="btn btn--primary" href="#book">Book a time</a></div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

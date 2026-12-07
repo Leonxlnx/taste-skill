@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-visit-map-hours-arc-dot-at-now</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-visit-map-hours-arc-dot-at-now: the opening hours as a day. One thin arc (a CSS border, no drawing) spans the 12 columns from the opening time at
+   its left foot to the closing time at its right foot; a solid dot in the accent stands on the arc where the day
+   is now, read from the venue's clock (data-tz), never the visitor's. Inside the arc, centred: the heading, today's
+   hours in large light type and the live open-now line. Under the feet: the street, the week in two rows and the
+   directions button, on the same edges. The dot travels from the left foot to its place once, when the arc comes
+   into view; outside the hours it rests hollow at a foot. Without script or with reduced motion the dot stands at
+   the top of the arc and the hours read from the markup. The arc is the only line in the section. */
+[data-pattern="sec-visit-map-hours-arc-dot-at-now"] {
+  & .dial { position: relative; height: clamp(300px, 30vw, 420px); }
+  & .arc { position: absolute; inset: 0; border: 1.5px solid color-mix(in oklab, var(--ink) 55%, var(--bg)); border-bottom: 0; border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
+  & .dot { position: absolute; left: 50%; top: 0; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 999px; background: var(--accent); box-shadow: 0 0 0 6px var(--bg); }
+  & .dot.is-rest { background: var(--bg); box-shadow: inset 0 0 0 2px var(--ink), 0 0 0 6px var(--bg); }
+  & .in { position: absolute; inset: auto 0 0; display: grid; justify-items: center; gap: var(--s-4); text-align: center; }
+  & h2 { margin: 0; display: grid; justify-items: center; gap: var(--s-4); font-size: clamp(28px, 2.6vw, 40px); }
+  & .big { font: 300 clamp(64px, 8.4vw, 128px)/0.95 var(--font-display); letter-spacing: var(--display-tracking); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  & .now { font-size: var(--t-lead); color: var(--muted); min-height: 1.5em; }
+  & .feet { display: flex; justify-content: space-between; margin-top: var(--s-4); color: var(--muted); }
+  & .facts { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-6) var(--gutter); align-items: start; margin-top: 72px; }
+  & address { grid-column: 1 / span 4; font-style: normal; display: grid; gap: var(--s-2); }
+  & address b { font-size: var(--t-lead); font-weight: 500; }
+  & address span { color: var(--muted); }
+  & .hours { grid-column: 5 / span 4; }
+  & .facts .btn { grid-column: 10 / -1; justify-self: end; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-visit-map-hours-arc-dot-at-now"] {
+    & address { grid-column: 1 / span 6; }
+    & .hours { grid-column: 7 / -1; }
+    & .facts .btn { grid-column: 1 / -1; justify-self: start; }
+  }
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-visit-map-hours-arc-dot-at-now"] {
+    & .dial { height: 230px; }
+    & .in { gap: var(--s-2); }
+    & h2 { font-size: 20px; gap: var(--s-2); }
+    & .big { font-size: 46px; }
+    & .now { font-size: var(--t-body); }
+    & .facts { margin-top: 48px; }
+    & address, & .hours { grid-column: 1 / -1; }
+    & .facts .btn { width: 100%; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-visit-map-hours-arc-dot-at-now" class="brand-place ground-base">
+  <div class="wrap">
+    <div class="dial" data-reveal="up">
+      <span class="arc" aria-hidden="true"></span>
+      <span class="dot" aria-hidden="true"></span>
+      <div class="in">
+        <h2>Today at the bathhouse <span class="big">7:00 to 22:00</span></h2>
+        <p class="now" data-open-now>Open every day of the year</p>
+      </div>
+    </div>
+    <p class="feet" aria-hidden="true"><span>opens</span><span>closes</span></p>
+    <div class="facts" data-reveal="up">
+      <address><b>Strandkaien, Vågen harbour</b><span>Five minutes on foot from the fish market</span></address>
+      <dl class="hours" data-tz="Europe/Oslo">
+        <dt data-days="mon-sat">Monday to Saturday</dt><dd>7:00–22:00</dd>
+        <dt data-days="sun">Sunday</dt><dd>8:00–20:00</dd>
+      </dl>
+      <a class="btn btn--primary" href="#directions">Get directions</a>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+<script type="module" src="../system.js"></script>
+<script type="module">
+/* places the dot on the arc from the venue's clock; today's row is the one system.js marks .is-today */
+const root = document.querySelector('[data-pattern="sec-visit-map-hours-arc-dot-at-now"]');
+const dl = root.querySelector('dl.hours[data-tz]'), dot = root.querySelector('.dot'), big = root.querySelector('.big'), stage = root.querySelector('.dial');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const put = (f) => { const a = Math.PI * f; dot.style.left = 50 * (1 - Math.cos(a)) + '%'; dot.style.top = 100 * (1 - Math.sin(a)) + '%'; };
+function read() {
+  const dd = dl.querySelector('dd.is-today'); if (!dd) return null;
+  const m = dd.textContent.match(/(\d{1,2})[:.](\d{2})\s*[–-]\s*(\d{1,2})[:.](\d{2})/); if (!m) return null;
+  const parts = new Intl.DateTimeFormat('en-GB', { timeZone: dl.dataset.tz, hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+  const now = +parts.find((p) => p.type === 'hour').value * 60 + +parts.find((p) => p.type === 'minute').value;
+  const open = +m[1] * 60 + +m[2], close = +m[3] * 60 + +m[4];
+  return { text: `${m[1]}:${m[2]} to ${m[3]}:${m[4]}`, f: Math.min(1, Math.max(0, (now - open) / (close - open))), rest: now < open || now >= close };
+}
+function start(tries) {
+  const d = read();
+  if (!d) { if (tries > 0) requestAnimationFrame(() => start(tries - 1)); return; }
+  big.textContent = d.text; dot.classList.toggle('is-rest', d.rest);
+  if (still || !('IntersectionObserver' in window)) { put(d.f); return; }
+  put(0);
+  new IntersectionObserver((es, io) => {
+    if (!es.some((e) => e.isIntersecting)) return; io.disconnect();
+    const t0 = performance.now(), dur = 1100;
+    const step = (t) => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); put(d.f * e); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }, { threshold: 0.4 }).observe(stage);
+}
+start(30);
+</script>
+</body>
+</html>

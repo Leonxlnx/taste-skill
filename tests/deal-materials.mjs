@@ -77,7 +77,8 @@ assert.equal(pick().picks.length, 0);
 assert.deepEqual(pick('--carry','words,photos,steps','--scene','deal').picks, []);
 // every page is dealt its big moment, a quiet one too (2.5.4 motion-1; r10: 8 of 10 pages were quiet and got no scene):
 // a quiet software page takes a scene of intensity quiet or lively without WebGL, never a bold one; a page whose
-// material no scene fits takes none here (start.mjs plan then deals a pinned kit section)
+// material no scene fits takes a type scene on its own claim at most (motion-fix item 5), and start.mjs plan deals a
+// pinned kit section only where not even that fits
 {
   const meta = id => scenes.find(s => s.id === id);
   for (let i = 0; i < 12; i++) {
@@ -86,7 +87,8 @@ assert.deepEqual(pick('--carry','words,photos,steps','--scene','deal').picks, []
     assert.ok(['quiet','lively'].includes(meta(q.scene).intensity) && !meta(q.scene).webgl, 'a quiet software page was dealt the bold or WebGL scene ' + q.scene);
     assert.deepEqual(q.picks, [], 'a quiet page takes no moment beside its scene');
   }
-  assert.equal(pick('--carry','','--has','','--scene','deal').scene, null, 'a page with no material takes no scene');
+  const bare = pick('--carry','','--has','','--scene','deal');
+  assert.ok(bare.scene === null || (bare.sceneWords && !(meta(bare.scene).needs?.list || []).some(n => !/^(?:pictures:0|names:\d+)$/.test(n))), 'a page with no material took a scene that needs material: ' + bare.scene);
 }
 assert(pick('--motion','ask','--carry','photos,steps').picks.every(p => !['word-highlight','picture-develops','closing-lift'].includes(p.id)));
 const withMaterial = (...flags) => pick('--temper','lively','--carry', 'words,photos,steps', ...flags);
@@ -96,6 +98,14 @@ assert.equal(withMaterial('--long').picks.length, 1);
 assert.equal(withMaterial('--count', '3').picks.length, 2);
 assert.equal(withMaterial('--count', '1', '--sections', '9').picks.length, 1);
 assert(withMaterial('--contexts', '4').picks.every(p => !p.webgl));
+// the window parallax is the kit's data-scroll="parallax" again, dealt as a move on half the pages: as a moment it weighs
+// .3 (motion-audit-2: 30 of 40 dealt moments were window-parallax), so the other moments of a lively photo page come up
+{
+  const seen = {};
+  for (const page of ['place', 'service', 'product']) for (let i = 0; i < 12; i++) for (const p of JSON.parse(cli('scripts/moments.mjs', 'pick', '--page', page, '--temper', 'lively', '--carry', 'photos', '--json', '--seed', 'wp-' + page + '-' + i)).picks) seen[p.id] = (seen[p.id] || 0) + 1;
+  const total = Object.values(seen).reduce((a, b) => a + b, 0);
+  assert((seen['window-parallax'] || 0) / total <= 0.25 && Object.keys(seen).length >= 3, 'the window parallax still leads the moments of a lively photo page: ' + JSON.stringify(seen));
+}
 assert.deepEqual(JSON.parse(cli('scripts/effects.mjs', 'pick', '--page', 'product', '--tech-subject', '--palette', 'light', '--slots', 'hero', '--json')).picks, []);
 // the even deal (deal-1 item 1): "models aren't random", so whatever the deal leaves to taste comes out as the favourite.
 // In a new folder (no history, as every test page is built) each hero that fits the page takes a near-even share: no
@@ -359,7 +369,9 @@ for (const page of ['software', 'tech', 'gaming', 'product', 'service', 'place']
     const n = {}; let t = 0, N = 0;
     for (let i = 0; i < 360; i++) {
       const o = dealScene(sc, { page, temper: page === 'gaming' ? 'lively' : 'quiet', seed: 'spread-' + page + i, has: HAS[page][i % HAS[page].length], carry: CARRY[i % CARRY.length] });
-      if (!o.scene) continue; N++; n[o.scene.id] = (n[o.scene.id] || 0) + 1; if (typeOnly(o.scene)) t++;
+      // (a type scene dealt on the page's own claim where nothing fits the material, motion-fix item 5, had no other
+      // scene to crowd out: it is the kit section's place, not the pool's share)
+      if (!o.scene || o.words) continue; N++; n[o.scene.id] = (n[o.scene.id] || 0) + 1; if (typeOnly(o.scene)) t++;
     }
     const [topId, topN] = Object.entries(n).sort((a, b) => b[1] - a[1])[0];
     rows.push(`${page} type ${(t / N).toFixed(2)} top ${topId} ${(topN / N).toFixed(2)}`);

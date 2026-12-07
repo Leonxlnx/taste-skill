@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-action="ink" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-team-wide-photo-person-tabs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-team-wide-photo-person-tabs: one wide photograph and the people as its tabs. The h2 on the left line; a wide
+   frame (2:1) on the wrap lines; under it three tabs across the full width, one per person: a 2px line on top (ink
+   for the chosen person, quiet for the others), the name in the display face, the part of the house they keep and
+   one sentence. Choosing a tab (click, or the arrow keys) cross-fades the frame to that person's corner of the
+   place; the other two tabs go quiet. Nothing advances by itself. Every sentence is always readable, so with no
+   script the section is the first photograph over three short texts. On a phone the frame is 4:3 and the tabs stand
+   one under the other. */
+[data-pattern="sec-team-wide-photo-person-tabs"] {
+  & h2 { margin: 0 0 var(--head-gap); max-width: 14ch; }
+  & .view { position: relative; margin: 0; aspect-ratio: 2 / 1; overflow: clip; border-radius: var(--r-sm); background: var(--surface); }
+  & .view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; scale: 1.03; transition: opacity 700ms var(--m-soft-ease), scale 1100ms var(--m-out-ease); }
+  & .view img.is-on { opacity: 1; scale: 1; }
+  & .people { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); margin-top: var(--s-5); }
+  & .people button { all: unset; box-sizing: border-box; cursor: pointer; display: grid; gap: var(--s-1); align-content: start; padding-top: var(--s-4); border-top: 2px solid var(--line); color: var(--muted); transition: color 300ms var(--m-soft-ease), border-color 300ms var(--m-soft-ease); }
+  & .people button:hover { border-top-color: var(--line-strong); }
+  & .people button[aria-selected="true"] { border-top-color: var(--ink); color: var(--ink); }
+  & .people button:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+  & .people b { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(24px, 2vw, 28px); line-height: 1.15; color: var(--ink); }
+  & .people i { font-style: normal; font-size: var(--t-small); }
+  & .people span { margin-top: var(--s-2); max-width: 30ch; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="sec-team-wide-photo-person-tabs"] .view img { transition: none; scale: none; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-team-wide-photo-person-tabs"] {
+    & .view { aspect-ratio: 4 / 3; }
+    & .people { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); }
+    & .people span { max-width: none; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="house" data-pattern="sec-team-wide-photo-person-tabs" class="brand-place ground-base">
+<div class="wrap">
+  <h2 data-reveal="lines">Three people keep the house</h2>
+  <figure class="view" id="house-view" role="tabpanel" aria-labelledby="house-t1" data-reveal="clip">
+    <img class="is-on" src="../photos/img/m62311875-1800.webp" srcset="../photos/img/m62311875-1200.webp 1200w, ../photos/img/m62311875-1800.webp 1800w" sizes="(max-width: 639px) 140vw, 90vw" alt="A wood-fired oven with a fire burning inside and the cook working behind it">
+    <img src="../photos/img/m62125506-1800.webp" srcset="../photos/img/m62125506-1200.webp 1200w, ../photos/img/m62125506-1800.webp 1800w" sizes="(max-width: 639px) 140vw, 90vw" alt="A bright living room with a blue sofa, a herringbone floor and tall windows" loading="lazy">
+    <img src="../photos/img/m61809166-1800.webp" srcset="../photos/img/m61809166-1200.webp 1200w, ../photos/img/m61809166-1800.webp 1800w" sizes="(max-width: 639px) 140vw, 90vw" alt="White tulips laid on brown paper on a wooden bench" loading="lazy">
+  </figure>
+  <div class="people" role="tablist" aria-label="The people of the house" data-reveal="stagger">
+    <button type="button" role="tab" id="house-t1" aria-controls="house-view" aria-selected="true"><b>Marta Ruiz</b><i>Kitchen</i><span>Lights the oven at six and bakes the breakfast bread.</span></button>
+    <button type="button" role="tab" id="house-t2" aria-controls="house-view" aria-selected="false" tabindex="-1"><b>Olu Bello</b><i>Rooms</i><span>Knows which of the nine rooms gets the morning sun.</span></button>
+    <button type="button" role="tab" id="house-t3" aria-controls="house-view" aria-selected="false" tabindex="-1"><b>Anneke Smit</b><i>Garden</i><span>Cuts the flowers for every table on Fridays.</span></button>
+  </div>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+<script>
+/* the tabs of sec-team-wide-photo-person-tabs: a click or an arrow key picks a person and shows their photograph */
+for (const sec of document.querySelectorAll('[data-pattern="sec-team-wide-photo-person-tabs"]')) {
+  const tabs = [...sec.querySelectorAll('[role="tab"]')], imgs = [...sec.querySelectorAll('.view img')], view = sec.querySelector('.view');
+  const pick = (i, focus) => {
+    tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i ? 'true' : 'false'); t.tabIndex = k === i ? 0 : -1; });
+    imgs.forEach((m, k) => m.classList.toggle('is-on', k === i));
+    view.setAttribute('aria-labelledby', tabs[i].id);
+    if (focus) tabs[i].focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => pick(i));
+    t.addEventListener('keydown', (e) => {
+      const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (d) { e.preventDefault(); pick((i + d + tabs.length) % tabs.length, true); }
+      else if (e.key === 'Home') { e.preventDefault(); pick(0, true); }
+      else if (e.key === 'End') { e.preventDefault(); pick(tabs.length - 1, true); }
+    });
+  });
+}
+</script>
+</body>
+</html>

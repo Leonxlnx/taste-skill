@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>close-creed-card</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="../sections/sections.css">
+<style>
+/* the demo only: a plain section before the close, standing in for the page's last content section */
+.demo-before .wrap.grid { align-items: center; row-gap: var(--s-7); }
+.demo-before .demo-text { grid-column: 1 / span 5; }
+.demo-before .demo-text p { margin-top: var(--s-4); max-width: 40ch; color: var(--muted); font-size: var(--t-lead); }
+.demo-before figure { grid-column: 7 / -1; margin: 0; aspect-ratio: 3 / 2; border-radius: var(--r-lg); overflow: hidden; }
+.demo-before figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 1023px) { .demo-before :is(.demo-text, figure) { grid-column: 1 / -1; } }
+</style>
+<style data-part>
+/* close-creed-card: a maker or studio closes on what it holds to. One card in the brand colour, centred and no wider
+   than a reading column (640px), the maker's mark stamped at its head and six short lines that each begin
+   with the same verb, set in the display face a step under the heading size; the last line is the action itself, a
+   link. One line of terms under the card. The heading is read out, not shown: the lines are the close. The lines
+   arrive one after another; the last line's underline thickens under the pointer. On a phone the card takes the full
+   width and the lines a smaller size. */
+[data-part="close-creed-card"] {
+  & .reading-column { width: min(100%, 640px); margin-inline: auto; display: grid; gap: var(--s-5); }
+  & .card { margin: 0; background: var(--p-accent); color: var(--p-accent-ink); border-radius: var(--r-lg); padding: var(--s-8) var(--s-8) var(--s-7); }
+  & .stamp { display: block; width: 40px; height: 40px; margin-bottom: var(--s-6); color: currentColor; }
+  & ol { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-1); }
+  & li { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(28px, 1.2vw + 20px, 38px); line-height: 1.15; letter-spacing: var(--display-tracking); }
+  & li a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .14em; transition: text-decoration-thickness var(--m-out) var(--m-ease); }
+  & li a:hover { text-decoration-thickness: 2px; transition-duration: var(--m-in); }
+  & li a:focus-visible { outline-color: var(--p-accent-ink); }
+  & .terms { margin: 0; color: var(--muted); text-align: center; }
+}
+@media (max-width: 639px) {
+  [data-part="close-creed-card"] {
+    & .card { padding: var(--s-7) var(--s-5) var(--s-6); }
+    & .stamp { width: 32px; height: 32px; margin-bottom: var(--s-5); }
+    & li { font-size: 26px; }
+    & li a { display: inline-flex; align-items: center; min-height: 44px; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section class="demo-before brand-product ground-surface">
+  <div class="wrap grid">
+    <div class="demo-text">
+      <h2 data-reveal="lines">Forged, ground and oiled in one room</h2>
+      <p data-reveal="up">Two smiths, one anvil and a grinding wheel older than both of them. Every knife leaves with its maker's mark.</p>
+    </div>
+    <figure data-reveal="clip"><img src="../photos/img/m130857602-1200.webp" alt="A heavy anvil on an oak block in a brick-floored forge, hammers and tongs racked behind" width="1200" height="800" loading="lazy"></figure>
+  </div>
+</section>
+<section data-part="close-creed-card" class="brand-product ground-base">
+  <div class="wrap">
+    <div class="reading-column">
+      <h2 class="sr-only">How the forge makes a knife</h2>
+      <div class="card">
+        <svg class="stamp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" role="img" aria-label="The Ashby Forge mark"><circle cx="12" cy="12" r="10.5"/><path d="M7 16.5 12 6l5 10.5M9 12.5h6"/></svg>
+        <ol data-reveal="stagger">
+          <li>Make it from one bar of steel.</li>
+          <li>Make it heavy enough to trust.</li>
+          <li>Make it sharp, then sharper.</li>
+          <li>Make it to be sharpened again.</li>
+          <li>Make it once, and for good.</li>
+          <li><a href="#order">Make yours with us.</a></li>
+        </ol>
+      </div>
+      <p class="terms" data-reveal="up">Knives from £240, forged to order in six weeks.</p>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

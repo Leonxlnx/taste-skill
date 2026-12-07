@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion data-type="place">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nav-edge-tab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="../sections/sections.css">
+<style data-part>
+/* nav-edge-tab: the bar (name left, links right, no button) is clear over the first photograph: white words on a
+   soft shade. data-scrolled (the hero has passed) gives it the page ground; data-hidden slides it away while the page
+   moves down. The action is a tab, 44px wide, upright, fixed to the right edge at mid height. */
+[data-part="nav-edge-tab"] {
+  position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--nav); color: var(--p-inv-ink); transition: transform var(--m-sheet) var(--m-ease), background-color var(--m-state) var(--m-ease), color var(--m-state) var(--m-ease);
+  &::before { content: ""; position: absolute; inset: 0 0 -64px 0; z-index: -1; background: linear-gradient(to bottom, color-mix(in oklab, var(--p-inv-bg) 55%, transparent), transparent); pointer-events: none; transition: opacity var(--m-state) var(--m-ease); }
+  &[data-scrolled], &[data-menu-open] { background: var(--bg); color: var(--ink); }
+  &[data-scrolled]::before, &[data-menu-open]::before { opacity: 0; }
+  &[data-hidden] { transform: translateY(-100%); }
+  & .et { position: relative; height: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--s-6); }
+  & .et__name { display: inline-flex; align-items: center; min-height: 44px; font: var(--display-weight) 26px/1 var(--font-display); letter-spacing: var(--display-tracking); }
+  & .et__links { display: flex; gap: var(--s-6); }
+  & .et__links a { position: relative; display: inline-flex; align-items: center; height: 44px; font-size: 15px; font-weight: 500; }
+  & .et__links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 10px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform var(--m-state) var(--m-ease); }
+  & .et__links a:is(:hover, :focus-visible)::after { transform: scaleX(1); }
+  & .menu-btn { display: none; }
+}
+/* the tab: outside the bar, so it stays when the bar leaves */
+[data-part="nav-edge-tab-tab"] {
+  position: fixed; right: 0; top: 50%; z-index: 49; translate: 0 -50%; display: grid; place-items: center; width: 44px; padding: var(--s-5) 0; writing-mode: vertical-rl;
+  background: var(--action); color: var(--action-ink); border-radius: var(--r-btn) 0 0 var(--r-btn); font: 500 15px/1 var(--font-text); white-space: nowrap; transition: width var(--m-state) var(--m-ease);
+  &:hover { width: 50px; }
+}
+@media (max-width: 1023px) {
+  [data-part="nav-edge-tab"] {
+    & .menu-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none; padding: 0; border: 1px solid var(--line-strong); border-radius: var(--r-btn); background: transparent; color: inherit; cursor: pointer; }
+  & .menu-btn svg { width: 18px; height: 18px; overflow: visible; }
+  & .menu-btn path { stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; transform-origin: 9px 9px; transition: transform var(--m-state) var(--m-ease); }
+  & .menu-btn[aria-expanded="true"] path:first-child { transform: translateY(3.5px) rotate(45deg); }
+  & .menu-btn[aria-expanded="true"] path:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+    & .menu-btn { border-color: color-mix(in oklab, currentColor 40%, transparent); }
+    & .et__links { position: fixed; inset: var(--nav) 0 0 0; flex-direction: column; gap: 0; padding: var(--s-5) var(--gut) 120px; background: var(--bg); color: var(--ink); }
+    & .et__links:not([data-open]) { display: none; }
+    & .et__links a { height: 64px; font: var(--display-weight) 32px/1 var(--font-display); letter-spacing: var(--display-tracking); }
+    & .et__links a::after { display: none; }
+  }
+}
+@media (max-width: 639px) {
+  body:has([data-part="nav-edge-tab-tab"]) { padding-bottom: 68px; }
+  [data-part="nav-edge-tab-tab"] { inset: auto var(--s-2) var(--s-2) var(--s-2); translate: none; width: auto; height: 52px; padding: 0; writing-mode: horizontal-tb; border-radius: var(--r-btn); font-size: 16px; z-index: 51; &:hover { width: auto; } }
+}
+@media (scripting: none) and (max-width: 1023px) { [data-part="nav-edge-tab"] .menu-btn { display: none; } }
+</style>
+<style data-demo>
+/* the stand-in page around the part: not part of it */
+.demo-hero { position: relative; isolation: isolate; min-height: 100vh; display: grid; align-content: end; padding-block: 200px 96px; background: var(--bg); color: var(--ink); }
+.demo-hero h1 { max-width: 20ch; }
+.demo-hero p { margin-top: var(--s-5); max-width: 44ch; font-size: var(--t-lead); color: var(--muted); }
+.demo-hero .btn { margin-top: var(--s-6); width: fit-content; }
+.demo-hero > img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
+.demo-hero--photo::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, color-mix(in oklab, var(--p-inv-bg) 72%, transparent), color-mix(in oklab, var(--p-inv-bg) 8%, transparent) 60%); }
+.demo-hero--photo p { color: var(--ink); }
+.demo-next { padding-block: var(--padt); background: var(--bg); color: var(--ink); }
+.demo-next h2 { max-width: 18ch; }
+.demo-next p { margin-top: var(--s-5); max-width: 56ch; color: var(--muted); }
+@media (max-width: 639px) { .demo-hero { padding-block: 120px 48px; } }
+
+</style>
+</head>
+<body class="brand-place ground-base">
+<header data-part="nav-edge-tab" data-solid-after="#hero" data-hide-on-scroll data-menu-until="1024">
+  <div class="wrap et">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="et__name" href="#top">Vika Sauna</a>
+    <nav class="et__links" id="et-links" aria-label="Main" data-menu-panel>
+      <a href="#saunas">Saunas</a>
+      <a href="#lake">The lake</a>
+      <a href="#prices">Prices</a>
+      <a href="#find">Find us</a>
+    </nav>
+    <button class="menu-btn" type="button" data-menu-button aria-expanded="false" aria-controls="et-links" aria-label="Menu" data-close-label="Close menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5.5h14"/><path d="M2 12.5h14"/></svg></button>
+  </div>
+</header>
+<a data-part="nav-edge-tab-tab" href="#book">Book a session</a>
+<main id="top">
+  <section class="demo-hero demo-hero--photo ground-inverse" id="hero"><img src="../photos/img/m62126290-2400.webp" alt="Timber-lined room with low sofas facing a wall of windows on a lake" fetchpriority="high"><div class="wrap"><h1>Three wood-fired saunas on the lake</h1><p>Open all year, with a jetty straight into the water.</p></div></section>
+  <section class="demo-next" id="saunas"><div class="wrap"><h2>Heated from six every morning</h2><p>Two saunas for twelve and a small one for four, booked by the hour.</p></div></section>
+  <section class="demo-next ground-surface" id="prices"><div class="wrap"><h2>One hour from 190 kroner</h2><p>Towels and a locker are included. Under 12s come free with an adult.</p></div></section>
+  <section class="demo-next" id="find"><div class="wrap"><h2>Twenty minutes from Bergen</h2><p>Vikavegen, Osøyro. Bus 12 stops at the gate.</p></div></section>
+</main>
+<script data-part>
+/* the part's behaviour. The menu button opens its panel: aria-expanded, the focus kept inside, Escape and a tap on a
+   link close it, the page behind does not scroll. The scroll states are attributes on the header: data-scrolled once
+   the page has moved (or, with data-solid-after="#id", once that section has passed under the bar), data-hidden while
+   scrolling down on a header that carries data-hide-on-scroll. */
+(() => {
+  const root = document.querySelector('[data-part="nav-edge-tab"]');
+  if (!root) return;
+  const btn = root.querySelector('[data-menu-button]'), panel = root.querySelector('[data-menu-panel]');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let open = false;
+  const setOpen = (on, focusBack = true) => {
+    if (!btn || !panel || on === open) return;
+    open = on;
+    btn.setAttribute('aria-expanded', String(on));
+    btn.setAttribute('aria-label', on ? btn.dataset.closeLabel || 'Close menu' : btn.dataset.openLabel || 'Menu');
+    root.toggleAttribute('data-menu-open', on);
+    document.documentElement.style.overflow = on ? 'hidden' : '';
+    const frames = [{ opacity: 0, transform: `translateY(${root.dataset.menuFrom === 'below' ? 12 : -12}px)` }, { opacity: 1, transform: 'none' }];
+    if (on) {
+      panel.setAttribute('data-open', '');
+      if (!still.matches) panel.animate(frames, { duration: 180, easing: 'cubic-bezier(.4,0,.2,1)' });
+      panel.querySelector('a[href], button, input')?.focus({ preventScroll: true });
+    } else {
+      const done = () => { if (!open) panel.removeAttribute('data-open'); };
+      if (still.matches) done(); else panel.animate(frames, { duration: 150, easing: 'cubic-bezier(.4,0,.2,1)', direction: 'reverse' }).finished.then(done, done);
+      if (focusBack) btn.focus({ preventScroll: true });
+    }
+  };
+  if (btn && panel) {
+    btn.dataset.openLabel = btn.getAttribute('aria-label') || 'Menu';
+    btn.addEventListener('click', () => setOpen(!open));
+    panel.addEventListener('click', e => { if (e.target.closest('a[href]')) setOpen(false, false); });
+    document.addEventListener('keydown', e => {
+      if (!open) return;
+      if (e.key === 'Escape') { e.preventDefault(); setOpen(false); return; }
+      if (e.key !== 'Tab') return;
+      const stops = [btn, ...panel.querySelectorAll('a[href], button:not([disabled]), input, select')].filter(el => el.offsetWidth);
+      const first = stops[0], last = stops.at(-1);
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+    const wide = root.dataset.menuUntil ? matchMedia(`(min-width: ${root.dataset.menuUntil}px)`) : null;
+    wide?.addEventListener('change', e => { if (e.matches) setOpen(false, false); });
+  }
+  const after = root.dataset.solidAfter ? document.querySelector(root.dataset.solidAfter) : null;
+  let last = scrollY, queued = false;
+  const read = () => {
+    queued = false;
+    const y = scrollY;
+    root.toggleAttribute('data-scrolled', after ? after.getBoundingClientRect().bottom <= root.offsetHeight : y > (Number(root.dataset.scrolledAt) || 8));
+    if (root.hasAttribute('data-hide-on-scroll')) {
+      if (y < 160 || y < last - 4 || open || root.contains(document.activeElement)) root.removeAttribute('data-hidden');
+      else if (y > last + 4) root.setAttribute('data-hidden', '');
+    }
+    last = y;
+  };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(read); } }, { passive: true });
+  addEventListener('resize', read);
+  read();
+})();
+</script>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

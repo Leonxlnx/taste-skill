@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-integrations-orbit-around-mark</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-integrations-orbit-around-mark: the heading, one line and a link on columns 1 to 5; on columns 7 to 12 a square
+   stage: the product's own name on an ink disc in the middle, two thin orbit lines around it, and eight partners on
+   them, each a plain one-colour mark on a disc with its name under it. The whole constellation turns once in 160s as
+   one piece (every partner stays upright and none passes another); it stops under the pointer, on focus, with the
+   pause button and for reduced motion. On a phone the stage is the full width, the discs are smaller and the names
+   move into one line under it. */
+[data-pattern="sec-integrations-orbit-around-mark"] {
+  overflow-x: clip;   /* a turning box counts its corners as overflow */
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  & .copy { grid-column: 1 / span 5; display: grid; gap: var(--s-5); justify-items: start; }
+  & h2 { max-width: 11ch; }
+  & .copy p { color: var(--muted); font-size: var(--t-lead); max-width: 34ch; }
+  & .orbit-box { grid-column: 7 / -1; position: relative; aspect-ratio: 1; --r1: 29%; --r2: 43%; --disc: 72px; }
+  & .orbit { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
+  & .orbit::before, & .orbit::after { content: ""; position: absolute; left: 50%; top: 50%; translate: -50% -50%; border-radius: 50%; border: 1px solid var(--line-strong); }
+  & .orbit::before { width: calc(var(--r1) * 2); height: calc(var(--r1) * 2); }
+  & .orbit::after { width: calc(var(--r2) * 2); height: calc(var(--r2) * 2); }
+  /* a partner: placed by its angle and its ring; the inner .sat turns the other way so it stays upright */
+  & .orbit li { position: absolute; left: 50%; top: 50%; width: 0; height: 0; z-index: 1; rotate: var(--a); }
+  & .arm { position: absolute; left: 0; top: 0; width: 0; height: 0; translate: 0 calc(var(--stage-w, 628px) * var(--k) * -1); }
+  & .up { position: absolute; left: 0; top: 0; width: 0; height: 0; rotate: calc(var(--a) * -1); }
+  & .sat { position: absolute; left: 0; top: 0; translate: -50% calc(var(--disc) / -2); display: grid; justify-items: center; gap: var(--s-2); width: max-content; }
+  & .sat i { display: grid; place-items: center; width: var(--disc); height: var(--disc); border-radius: 50%; background: var(--surface); color: var(--ink); }
+  & .sat svg { width: 40%; height: 40%; fill: currentColor; }
+  & .sat span { font-size: var(--t-small); font-weight: 500; line-height: 1.2; white-space: nowrap; padding: 2px var(--s-2); border-radius: var(--r-sm); background: var(--bg); }
+  & .hub { position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 2; display: grid; place-items: center; width: 28%; aspect-ratio: 1; border-radius: 50%; background: var(--ink); color: var(--bg); font-family: var(--font-display); font-weight: 600; font-size: clamp(16px, 1.6vw, 24px); letter-spacing: -.03em; }
+  & .more { display: none; color: var(--muted); }
+  & .loop-pause { right: 0; bottom: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.m-live [data-pattern="sec-integrations-orbit-around-mark"] { & .orbit li { animation: sec-int-orbit 160s linear infinite; } & .up { animation: sec-int-orbit-back 160s linear infinite; } }
+  html.m-live [data-pattern="sec-integrations-orbit-around-mark"] .orbit-box:is(:hover, :focus-within, [data-paused]) :is(.orbit li, .up) { animation-play-state: paused; }
+}
+@keyframes sec-int-orbit { to { rotate: calc(var(--a) + 360deg); } }
+@keyframes sec-int-orbit-back { to { rotate: calc(var(--a) * -1 - 360deg); } }
+@media (max-width: 1023px) {
+  [data-pattern="sec-integrations-orbit-around-mark"] .cols { grid-template-columns: minmax(0, 1fr); row-gap: var(--head-gap); }
+  [data-pattern="sec-integrations-orbit-around-mark"] :is(.copy, .orbit-box) { grid-column: 1; }
+  [data-pattern="sec-integrations-orbit-around-mark"] .orbit-box { width: min(100%, 560px); margin-inline: auto; }
+  [data-pattern="sec-integrations-orbit-around-mark"] h2 { max-width: 14ch; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-integrations-orbit-around-mark"] .orbit-box { --disc: 52px; margin-bottom: var(--s-2); }
+  [data-pattern="sec-integrations-orbit-around-mark"] .sat span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  [data-pattern="sec-integrations-orbit-around-mark"] .more { display: block; text-align: center; max-width: 34ch; margin-inline: auto; }
+  [data-pattern="sec-integrations-orbit-around-mark"] .hub { width: 32%; }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="integrations" data-pattern="sec-integrations-orbit-around-mark" class="brand-sw ground-base">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="sio-disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></symbol>
+    <symbol id="sio-ring" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 6a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"/></symbol>
+    <symbol id="sio-square" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/></symbol>
+    <symbol id="sio-tri" viewBox="0 0 24 24"><path d="M12 3 22 21H2Z"/></symbol>
+    <symbol id="sio-half" viewBox="0 0 24 24"><path d="M2 14a10 10 0 0 1 20 0Z"/><rect x="2" y="17" width="20" height="3" rx="1.5"/></symbol>
+    <symbol id="sio-bars" viewBox="0 0 24 24"><rect x="3" y="12" width="5" height="9" rx="1.5"/><rect x="9.5" y="7" width="5" height="14" rx="1.5"/><rect x="16" y="3" width="5" height="18" rx="1.5"/></symbol>
+    <symbol id="sio-diamond" viewBox="0 0 24 24"><path d="M12 2 22 12 12 22 2 12Z"/></symbol>
+    <symbol id="sio-quarter" viewBox="0 0 24 24"><path d="M3 21V3a18 18 0 0 1 18 18Z"/></symbol>
+  </svg>
+  <div class="wrap"><div class="cols">
+    <div class="copy">
+      <h2 data-reveal="lines">Connected to your stack</h2>
+      <p data-reveal="up">Ledgerline reads your bank feeds, payroll and billing every night, so the close starts with the numbers in place.</p>
+      <a class="link" href="#integrations" data-reveal="up">See all 64 connections</a>
+    </div>
+    <div class="orbit-box" data-product data-reveal="up" data-orbit>
+      <ul class="orbit" aria-label="Eight of the tools Ledgerline connects to">
+        <li style="--a: 0deg; --k: .29"><div class="arm"><div class="up"><div class="sat"><i><svg><use href="#sio-ring"/></svg></i><span>Norden Bank</span></div></div></div></li>
+        <li style="--a: 144deg; --k: .29"><div class="arm"><div class="up"><div class="sat"><i><svg><use href="#sio-bars"/></svg></i><span>Tallyworks</span></div></div></div></li>
+        <li style="--a: 216deg; --k: .29"><div class="arm"><div class="up"><div class="sat"><i><svg><use href="#sio-diamond"/></svg></i><span>Payloop</span></div></div></div></li>
+        <li style="--a: 36deg; --k: .43"><div class="arm"><div class="up"><div class="sat"><i><svg><use href="#sio-half"/></svg></i><span>Harbor CRM</span></div></div></div></li>
+        <li style="--a: 108deg; --k: .43"><div class="arm"><div class="up"><div class="sat"><i><svg><use href="#sio-square"/></svg></i><span>Sheetfold</span></div></div></div></li>
+        <li style="--a: 180deg; --k: .43"><div class="arm"><div class="up"><div class="sat"><i><svg><use href="#sio-tri"/></svg></i><span>Kestrel Pay</span></div></div></div></li>
+        <li style="--a: 252deg; --k: .43"><div class="arm"><div class="up"><div class="sat"><i><svg><use href="#sio-quarter"/></svg></i><span>Fennel HR</span></div></div></div></li>
+        <li style="--a: 324deg; --k: .43"><div class="arm"><div class="up"><div class="sat"><i><svg><use href="#sio-disc"/></svg></i><span>Clearfile</span></div></div></div></li>
+      </ul>
+      <div class="hub" aria-hidden="true">Ledgerline</div>
+      <button class="loop-pause" type="button" aria-label="Pause the orbit" aria-pressed="false"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2h3v10H3zM8 2h3v10H8z"/></svg></button>
+    </div>
+    <p class="more">Norden Bank, Tallyworks, Payloop, Harbor CRM, Sheetfold, Kestrel Pay and 58 more.</p>
+  </div></div>
+</section>
+</main>
+<script>
+/* the orbit's radius follows the stage's width, and its pause button stops it */
+for (const stage of document.querySelectorAll('[data-pattern="sec-integrations-orbit-around-mark"] [data-orbit]')) {
+  const size = () => stage.style.setProperty('--stage-w', stage.clientWidth + 'px');
+  size(); new ResizeObserver(size).observe(stage);
+  const btn = stage.querySelector('.loop-pause');
+  btn.addEventListener('click', () => { const on = stage.toggleAttribute('data-paused'); btn.setAttribute('aria-pressed', String(on)); btn.setAttribute('aria-label', on ? 'Play the orbit' : 'Pause the orbit'); });
+}
+</script>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

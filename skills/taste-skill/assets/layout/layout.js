@@ -12,9 +12,11 @@
     line ends, then no wrapping), measured again on resize; a wider letter never re-breaks a line.
   - .ly-collage with two to four .ly-collage__set (hero--triptych): the sets crossfade every 2.8 s;
     nothing moves inside a set.
-  - [data-ly-steps] on a box (a chat, a list, a status): it shows the finished picture first, holds
-    it 1.8 s (data-ly-hold), then its [data-step] children arrive one by one 0.7 s apart
-    (data-ly-steps="900" sets the step time) and it holds again; the pointer entering restarts it.
+  - [data-ly-steps] on a box (a chat, a list, a status): it shows the finished picture; once, when it
+    comes on screen, its last [data-step] steps back and arrives again (0.38 s, then the step time:
+    data-ly-steps="900"), and it rests on the finished picture. The pointer entering plays it again.
+    (It used to empty the whole box every few seconds and refill it, forever, so a reader lost what
+    they were reading.)
   - .ly-pic in an h1 (hero--editorial): a photograph set in the headline as a pill, whole on the first
     frame (layout.css), so nothing here; letters() leaves it whole.
   - .ly-spot (hero--product): the disc opens its spec card on a tap or Enter; hover and focus open it
@@ -174,11 +176,14 @@ function steps(box) {
   const done = () => set(items.length);
   done();
   if (reduced() || phone() || other()) return;
+  // once on arrival: the box stays whole, only its last step arrives (motion-audit-2: emptying and refilling the box
+  // forever took away what the reader was reading)
   ui.loop(box, async api => {
+    set(items.length - 1);
+    await api.wait(Math.min(every, 900));
+    set(items.length);
     await api.wait(hold);
-    set(0);
-    for (let n = 1; n <= items.length; n++) { await api.wait(n === 1 ? 380 : every); set(n); }
-  }, { still: done, rest: 1200 });
+  }, { still: done, rest: 400, cycles: 1 });
 }
 
 /* ---------------------------------------------------------------- hotspots */

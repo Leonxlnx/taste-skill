@@ -209,8 +209,9 @@
       const c = phone ? num(opts.phoneInAir, 2, 2, 3) : num(opts.inAir, 3, 2, 4);
       const S = 1 / (N + 0.88 * c - 0.55);
       // stop mode: an approach, a rest and an exit a card, the exit over the next card's approach
-      if (stop) return { c: 2, S, F: 2 * S, hold: num(opts.hold, clamp(N * (stop + STEP) + 0.3, 1.5, 6), 1.5, 6) };
-      return { c, S, F: c * S, hold: num(opts.hold, clamp(0.36 / S, 1.5, 6), 1.5, 6) };
+      // three screens at most, the one scene's house rule (references/scenes.md); seven cards held 3.25
+      if (stop) return { c: 2, S, F: 2 * S, hold: num(opts.hold, clamp(N * (stop + STEP) + 0.3, 1.5, 3), 1.5, 3) };
+      return { c, S, F: c * S, hold: num(opts.hold, clamp(0.36 / S, 1.5, 3), 1.5, 3) };
     };
     const desk = clockOf(false), mob = clockOf(true);
     const runOpt = video || !still ? 0 : num(opts.run, 0.45, 0, 0.7);

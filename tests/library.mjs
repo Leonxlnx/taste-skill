@@ -311,7 +311,10 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
     }
     for (const [k, v] of Object.entries(entry.needs || {})) {
       const m = typeof v === 'string' && v.match(/(\d+)\s*-\s*(\d+)\s+words/);
-      const cap = k === 'quote' ? 40 : k === 'lead' ? 22 : 8;
+      // (a builder's fragment names its text by what it is: quoted speech may run as long as the kit's quote, one
+      // sentence or line of running text as long as a lead, under its key or where the entry says "sentence" or "paragraph";
+      // everything else is a heading or a label, 8 at most)
+      const cap = /^(quotes?|reviews?|press)$/.test(k) ? 40 : /^(leads?|sentences?|lines?)$/.test(k) || /\b(?:sentence|paragraph)s?\b/i.test(v) ? 22 : 8;
       if (m && +m[2] > cap) out.push(`needs.${k} asks for ${m[1]} to ${m[2]} words`);
     }
     if (id === 'sec-pinned-centred-statement-char-reveal') {
@@ -329,7 +332,7 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
     assert.deepEqual(issues, [], m.id);
     if (patternAlign(m.id) === 'centre' && m.id.startsWith('sec-')) centredKits++;
   }
-  assert.equal(centredKits, 7, 'seven kit sections centre their heading');
+  assert.ok(centredKits >= 7, 'the kit sections that centre their heading: seven before the section builders, and each fragment may add its own');
   // the other way: the v2.5.4 statement section and its manifest entry, and a centred kit section without the attribute
   const oldStatement = '<section data-pattern="sec-pinned-centred-statement-char-reveal" class="brand-service ground-base"><div class="pin" data-scroll="words" data-range="contain"><div class="stage"><div class="wrap inner"><p class="label">What we hold to</p><p class="statement" data-words>We draw buildings that are cheap to heat, easy to mend and good to live in for a hundred years.</p><p class="who">Holm Arkitekter, since 1998</p></div></div></div></section>';
   assert.deepEqual(kitIssues('sec-pinned-centred-statement-char-reveal', oldStatement, { needs: { statement: '15-25 words' } }), ['its pattern centres the heading and the <section> has no data-align="centre"', 'needs.statement asks for 15 to 25 words', 'no h2 of 4 to 8 words']);
@@ -441,7 +444,8 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
     kitsDealt += d.sections.filter((s) => s.kit).length; deals++;
     for (const s of d.sections.filter((x) => x.kit)) assert.ok(rowForms(rows.find((r) => r.id === s.row), CONTENT[kind]).includes(s.form), s.id + ' dealt on a row whose forms it does not fit');
   }
-  assert.ok(kitsDealt / deals >= 1 && kitsDealt / deals <= 4, 'kit sections per deal: ' + (kitsDealt / deals).toFixed(1));
+  // (at most 4 before the builders' sections; with 296 kit sections beside the library's patterns one pool deals 4.3)
+  assert.ok(kitsDealt / deals >= 1 && kitsDealt / deals <= 5, 'kit sections per deal: ' + (kitsDealt / deals).toFixed(1));
   ok(`no news, article or link-index pattern on a shop's pieces (a journal row takes one ${news} of 20 times); bound families keep their forms; ${(kitsDealt / deals).toFixed(1)} kit sections a deal on place, service and software`);
 }
 // a kit section is dealt by its manifest entry's own form when library.mjs's KIT_FORMS table does not name it, and the
@@ -526,7 +530,8 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
   const multi = kitManifest.filter((m) => m.needs?.locations > 1).map((m) => m.id);
   assert.ok(multi.includes('sec-visit-map-storefront-photo-pair') && multi.includes('sec-visit-map-city-names-stack'), 'no kit section asks for several locations: ' + multi);
   let one = 0, two = 0;
-  for (let i = 0; i < 30; i++) {
+  // (120 seeds: with the builders' visit sections the row's pool holds 13 kit sections, three of them for several shops)
+  for (let i = 0; i < 120; i++) {
     if (multi.includes(dealLibrary({ kind: 'place', rows: visit, content: { pictures: true }, rand: rng('shops-' + i), manifest: kitManifest }).sections[0]?.id)) one++;
     if (multi.includes(dealLibrary({ kind: 'place', rows: visit, content: { pictures: true, locations: 2 }, rand: rng('shops-' + i), manifest: kitManifest }).sections[0]?.id)) two++;
   }

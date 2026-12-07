@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" data-action="ink" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-about-sticky-photo-with-name-meaning</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-about-sticky-photo-with-name-meaning: the about told through the name. Columns 7-12: one tall photograph (5:6)
+   that holds still while the page scrolls (position: sticky) and carries the name as a dictionary entry at its lower
+   left over a dark fade: the word large in the display face, its language and kind, and one line of what it means.
+   Columns 1-5: the h2 at the top; at the foot, on the photograph's bottom line, one statement in the display face
+   with the place in italic, one short paragraph with the booking link, and a wide capsule-shaped photograph. On a phone:
+   the heading, the photograph with the entry, the statement, the paragraph, the capsule. */
+[data-pattern="sec-about-sticky-photo-with-name-meaning"] {
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: stretch; }
+  & .story { grid-column: 1 / span 5; display: flex; flex-direction: column; }
+  & .story h2 { max-width: 12ch; }
+  & .rest { margin-top: auto; padding-top: var(--s-8); display: grid; gap: var(--s-6); }
+  & .said { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(22px, 1.9vw, 28px); line-height: 1.25; max-width: 24ch; text-wrap: pretty; }
+  & .said em { font-style: italic; }
+  & .capsule { margin: 0; width: 100%; aspect-ratio: 16 / 5; overflow: clip; border-radius: 999px; background: var(--surface); }
+  & .capsule img { width: 100%; height: 100%; object-fit: cover; }
+  & .rest > p:not(.said) { margin: 0; color: var(--muted); max-width: 40ch; }
+  & .rest a { color: var(--ink); font-weight: 500; }
+  & .name { grid-column: 7 / -1; align-self: start; position: sticky; top: var(--s-9); margin: 0; aspect-ratio: 5 / 6; overflow: clip; border-radius: var(--r-lg); background: var(--surface); color: #fff; }
+  & .name img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  & .name::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgb(14 10 8 / .5) 45%, rgb(14 10 8 / .82)); pointer-events: none; }
+  & .entry { position: absolute; z-index: 1; left: var(--s-7); right: var(--s-7); bottom: var(--s-7); display: grid; gap: var(--s-2); }
+  & .entry b { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: 64px; line-height: 1; }
+  & .entry i { font-style: italic; color: rgb(255 255 255 / .8); }
+  & .entry span { margin-top: var(--s-2); max-width: 34ch; color: rgb(255 255 255 / .9); }
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-about-sticky-photo-with-name-meaning"] {
+    & .cols { grid-template-columns: minmax(0, 1fr); }
+    & .story { display: contents; }
+    & .story h2 { order: 1; }
+    & .name { order: 2; grid-column: 1; position: relative; top: auto; margin-top: var(--head-gap); aspect-ratio: 4 / 5; }
+    & .rest { order: 3; margin-top: var(--s-7); padding-top: 0; }
+    & .entry { left: var(--s-5); right: var(--s-5); bottom: var(--s-5); }
+    & .entry b { font-size: 48px; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="bastu" data-pattern="sec-about-sticky-photo-with-name-meaning" class="brand-place ground-base">
+<div class="wrap">
+  <div class="cols">
+    <div class="story">
+      <h2 data-reveal="lines">Named for the timber sauna</h2>
+      <div class="rest" data-reveal="up">
+        <p class="said">Three saunas on the jetty at <em>Hjo</em>, fired with birch from the farm across the road.</p>
+        <p>Book a bench for ninety minutes; robes and the lake are included. <a class="m-line" href="#bastu">Book a bench</a></p>
+        <figure class="capsule"><img src="../photos/img/m62188362-1200.webp" alt="Split birch logs stacked beside a stone hearth" loading="lazy"></figure>
+      </div>
+    </div>
+    <div class="name" data-reveal="scale">
+      <img src="../photos/img/m197751618-1800.webp" srcset="../photos/img/m197751618-1200.webp 1200w, ../photos/img/m197751618-1800.webp 1800w" sizes="(max-width: 767px) 120vw, 60vw" alt="A pale wooden sauna with tiered benches and a steel bucket" loading="lazy">
+      <div class="entry"><b lang="sv">bastu</b><i>Swedish, noun</i><span>A sauna; most often a small timber hut by a lake, heated with wood.</span></div>
+    </div>
+  </div>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-pricing-range-dominant</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-pricing-range-dominant: one price for one service, quoted as a range and set as the section's picture. The
+   heading and one line on the left half; under them, on seven columns, the range in the display face at twice
+   the h2 with its unit under it, and three real jobs from across the range in three columns (the fee at 28px over
+   its job), so the range reads as a scale and not as a shrug. On the right five columns: what the
+   fee covers as five plain lines, the one button and the term that goes with it. The range rises, the jobs and the
+   lines stagger in. On a phone: heading, range, jobs, then what it covers and the button. Fits one quoted fee
+   (an architect, a surveyor, a lawyer per matter, a renovation): one price, a price board. */
+[data-pattern="sec-pricing-range-dominant"] {
+  & .head { max-width: 34rem; display: grid; gap: var(--s-2); }
+  & .head p { font-size: var(--t-lead); line-height: 1.5; color: var(--muted); max-width: 34ch; }
+  & .board { margin-top: var(--head-gap); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-7); align-items: start; }
+  & .fee { grid-column: 1 / span 7; display: grid; gap: var(--s-6); }
+  & .range { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--s-4); row-gap: var(--s-4); }
+  & .range b { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: -.04em; font-size: clamp(44px, calc(52px + (100vw - 390px) * 60 / 1050), 112px); line-height: .9; font-variant-numeric: lining-nums tabular-nums; }
+  & .range span { color: var(--muted); }
+  & .jobs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); margin: 0; }
+  & .jobs div { display: flex; flex-direction: column; gap: var(--s-2); }
+  & .jobs dt { color: var(--muted); max-width: 18ch; }
+  & .jobs dd { order: -1; margin: 0; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: 28px; line-height: 1.1; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+  & .cover { grid-column: 9 / -1; display: grid; gap: var(--s-5); align-content: start; }
+  & .cover h3 { font-size: var(--t-h3); }
+  & .cover ul { display: grid; gap: var(--s-3); }
+  & .cover li { display: flex; gap: var(--s-3); }
+  & .cover li::before { content: ""; flex: none; width: 6px; height: 6px; margin-top: calc(.775em - 3px); border-radius: 50%; background: var(--accent); }
+  & .cover .btn { justify-self: start; margin-top: var(--s-3); }
+  & .cover .terms { margin: 0; color: var(--muted); }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-pricing-range-dominant"] .fee { grid-column: 1 / -1; }
+  [data-pattern="sec-pricing-range-dominant"] .cover { grid-column: 1 / span 8; padding-top: 0; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-pricing-range-dominant"] .board { row-gap: var(--s-7); }
+  [data-pattern="sec-pricing-range-dominant"] .cover { grid-column: 1 / -1; }
+  [data-pattern="sec-pricing-range-dominant"] .jobs { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
+  [data-pattern="sec-pricing-range-dominant"] .jobs div { flex-direction: row; align-items: baseline; gap: var(--s-4); }
+  [data-pattern="sec-pricing-range-dominant"] .jobs dd { flex: none; width: 5.2em; font-size: 22px; }
+  [data-pattern="sec-pricing-range-dominant"] .cover .btn { justify-self: stretch; }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-pricing-range-dominant" class="brand-service ground-base">
+<div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">One fee, agreed before we draw</h2>
+      <p data-reveal="up">Plans for a house extension, from first sketch to the approved permit.</p>
+    </div>
+    <div class="board">
+      <div class="fee">
+        <p class="range" data-reveal="up"><b>€4,800–9,600</b><span>per extension, plus VAT</span></p>
+        <dl class="jobs" data-reveal="stagger">
+          <div><dt>A kitchen at the back, 18 m²</dt><dd>€4,800</dd></div>
+          <div><dt>A loft room with a dormer window</dt><dd>€6,900</dd></div>
+          <div><dt>Two storeys on the side of a terrace</dt><dd>€9,600</dd></div>
+        </dl>
+      </div>
+      <div class="cover">
+        <h3>What the fee covers</h3>
+        <ul data-reveal="stagger">
+          <li>A measured survey of the house</li>
+          <li>Three first designs, one taken further</li>
+          <li>The engineer’s calculations</li>
+          <li>Drawings for the permit</li>
+          <li>Talks with the council until it is approved</li>
+        </ul>
+        <a class="btn btn--primary" href="#visit">Book a house visit</a>
+        <p class="terms">We fix the fee after one visit, free within 40 km.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

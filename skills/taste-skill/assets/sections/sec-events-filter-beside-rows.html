@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-events-filter-beside-rows</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-events-filter-beside-rows: a programme long enough to need a filter. At the left (columns 1 to 4) the heading and, under it, the
+   kinds of event as a short upright list of buttons with their counts (aria-pressed; one shows its kind and hides
+   the rest; without script every row shows); the column stays in view while the rows pass (sticky from 900). At the
+   right (columns 5 to 12) the events as rows: a small 4:3 photograph, the title, one line, and the date, place and
+   length in the quiet ink. Rows are parted by space, not rules; the whole row is the link. On a phone the kinds stand
+   in a row that wraps and the photograph is a small square beside the words. */
+[data-pattern="sec-events-filter-beside-rows"] {
+  & .split { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  & .side { grid-column: 1 / span 4; display: grid; gap: var(--s-7); justify-items: start; }
+  & h2 { max-width: 10ch; }
+  & .kinds { display: grid; gap: var(--s-1); justify-items: start; }
+  & .kinds button { display: inline-flex; align-items: baseline; gap: var(--s-2); min-height: 44px; padding: 0; border: 0; background: none; color: var(--muted); font: inherit; font-size: var(--t-lead); cursor: pointer; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: .25em; transition: color var(--m-state) var(--m-ease), text-decoration-color var(--m-state) var(--m-ease); }
+  & .kinds button span { font-size: var(--t-small); }
+  & .kinds button:hover { color: var(--ink); }
+  & .kinds button[aria-pressed="true"] { color: var(--ink); text-decoration-color: currentColor; }
+  & .kinds button:focus-visible { outline: 2px solid var(--action); outline-offset: 4px; border-radius: var(--r-sm); }
+  & .list { grid-column: 5 / -1; display: grid; gap: var(--s-7); margin: 0; padding: 0; list-style: none; }
+  & .list li[hidden] { display: none; }
+  & .list a { display: grid; grid-template-columns: 200px minmax(0, 1fr); column-gap: var(--gutter); align-items: center; color: inherit; text-decoration: none; }
+  & figure { position: relative; margin: 0; aspect-ratio: 4 / 3; border-radius: var(--r-md); overflow: clip; }
+  & figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale 700ms var(--m-out-ease, ease-out); }
+  & .list a:hover img { scale: 1.03; }
+  & .txt { display: grid; gap: var(--s-1); }
+  & .txt b { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--t-h3); letter-spacing: var(--display-tracking); line-height: 1.2; }
+  & .txt span { color: var(--muted); }
+  & .txt .meta { margin-top: var(--s-2); font-size: var(--t-small); font-variant-numeric: tabular-nums; }
+  & .list a:focus-visible { outline: 2px solid var(--action); outline-offset: 6px; border-radius: var(--r-md); }
+}
+@media (min-width: 900px) { [data-pattern="sec-events-filter-beside-rows"] .side { position: sticky; top: var(--s-9); } }
+@media (max-width: 899px) {
+  [data-pattern="sec-events-filter-beside-rows"] .side { grid-column: 1 / -1; gap: var(--s-5); margin-bottom: var(--s-7); }
+  [data-pattern="sec-events-filter-beside-rows"] h2 { max-width: none; }
+  [data-pattern="sec-events-filter-beside-rows"] .kinds { display: flex; gap: var(--s-5); }
+  [data-pattern="sec-events-filter-beside-rows"] .list { grid-column: 1 / -1; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-events-filter-beside-rows"] .side { justify-items: stretch; }
+  [data-pattern="sec-events-filter-beside-rows"] .kinds { flex-wrap: wrap; gap: 0 var(--s-5); }
+  [data-pattern="sec-events-filter-beside-rows"] .kinds button { font-size: var(--t-body, 16px); }
+  [data-pattern="sec-events-filter-beside-rows"] .list { gap: var(--s-6); }
+  [data-pattern="sec-events-filter-beside-rows"] .list a { grid-template-columns: 96px minmax(0, 1fr); column-gap: var(--s-4); align-items: start; }
+  [data-pattern="sec-events-filter-beside-rows"] figure { aspect-ratio: 1; }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="classes" data-pattern="sec-events-filter-beside-rows" class="brand-sw ground-base">
+  <div class="wrap"><div class="split">
+    <div class="side">
+      <h2 data-reveal="lines">Six classes this spring</h2>
+      <div class="kinds" role="group" aria-label="Show classes by craft" data-reveal="up">
+        <button type="button" aria-pressed="true" data-show="all">All classes <span>6</span></button>
+        <button type="button" aria-pressed="false" data-show="textiles">Textiles <span>3</span></button>
+        <button type="button" aria-pressed="false" data-show="wood">Wood <span>2</span></button>
+        <button type="button" aria-pressed="false" data-show="leather">Leather <span>1</span></button>
+      </div>
+    </div>
+    <ul class="list" data-reveal="up" aria-live="polite">
+        <li data-kind="textiles"><a href="#classes"><figure><img src="../photos/img/m58901462-1200.webp" srcset="../photos/img/m58901462-1200.webp 1200w, ../photos/img/m58901462-1800.webp 1800w" sizes="(max-width: 639px) 40vw, 30vw" alt="Old black sewing machine on a wooden table" loading="lazy"></figure><span class="txt"><b>Know your sewing machine</b><span>Threading, tension and a straight seam on your own machine.</span><span class="meta">14 March &middot; Bench room &middot; 3 hours</span></span></a></li>
+        <li data-kind="wood"><a href="#classes"><figure><img src="../photos/img/m61681452-1200.webp" srcset="../photos/img/m61681452-1200.webp 1200w, ../photos/img/m61681452-1800.webp 1800w" sizes="(max-width: 639px) 40vw, 30vw" alt="Hand plane resting on a board among curled wood shavings" loading="lazy"></figure><span class="txt"><b>Planing a board flat</b><span>Sharpen, set and use a hand plane on oak.</span><span class="meta">21 March &middot; Wood shop &middot; 1 day</span></span></a></li>
+        <li data-kind="textiles"><a href="#classes"><figure><img src="../photos/img/m61846416-1200.webp" srcset="../photos/img/m61846416-1200.webp 1200w, ../photos/img/m61846416-1800.webp 1800w" sizes="(max-width: 639px) 40vw, 30vw" alt="Embroidery hoop on patterned fabric" loading="lazy"></figure><span class="txt"><b>Embroidery, five stitches</b><span>A sampler to take home, hoop and thread provided.</span><span class="meta">4 April &middot; Bench room &middot; 2 hours</span></span></a></li>
+        <li data-kind="leather"><a href="#classes"><figure><img src="../photos/img/m58811588-1200.webp" srcset="../photos/img/m58811588-1200.webp 1200w, ../photos/img/m58811588-1800.webp 1800w" sizes="(max-width: 639px) 40vw, 30vw" alt="Leather, a pair of dividers and small tools on a worn wooden bench" loading="lazy"></figure><span class="txt"><b>A card wallet in an afternoon</b><span>Cut, mark and saddle-stitch vegetable-tanned leather.</span><span class="meta">11 April &middot; Bench room &middot; 4 hours</span></span></a></li>
+        <li data-kind="wood"><a href="#classes"><figure><img src="../photos/img/m61683431-1200.webp" srcset="../photos/img/m61683431-1200.webp 1200w, ../photos/img/m61683431-1800.webp 1800w" sizes="(max-width: 639px) 40vw, 30vw" alt="Hands cutting along a steel rule with a knife" loading="lazy"></figure><span class="txt"><b>Marking out a dovetail</b><span>Knife lines, a gauge and your first joint by hand.</span><span class="meta">25 April &middot; Wood shop &middot; 1 day</span></span></a></li>
+        <li data-kind="textiles"><a href="#classes"><figure><img src="../photos/img/m61847014-1200.webp" srcset="../photos/img/m61847014-1200.webp 1200w, ../photos/img/m61847014-1800.webp 1800w" sizes="(max-width: 639px) 40vw, 30vw" alt="Wooden spools of coloured thread heaped together" loading="lazy"></figure><span class="txt"><b>Mending evening</b><span>Bring three things with holes and leave with none.</span><span class="meta">6 May &middot; Bench room &middot; 2 hours</span></span></a></li>
+    </ul>
+  </div></div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+<script>
+(() => {
+  const sec = document.querySelector('[data-pattern="sec-events-filter-beside-rows"]');
+  const btns = [...sec.querySelectorAll('.kinds button')], rows = [...sec.querySelectorAll('.list li')];
+  btns.forEach(b => b.addEventListener('click', () => {
+    btns.forEach(q => q.setAttribute('aria-pressed', String(q === b)));
+    rows.forEach(r => { r.hidden = b.dataset.show !== 'all' && r.dataset.kind !== b.dataset.show; });
+  }));
+})();
+</script>
+</body>
+</html>

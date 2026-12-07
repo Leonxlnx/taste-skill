@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-product-view-layered-windows-backdrop</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-product-view-layered-windows-backdrop: one product window over a quiet field. A centred h2, one line and two
+   buttons; under them one app window across columns 2 to 11 (a table of records, one selected row, one accent) and,
+   over its lower right corner by 48px, a small second window of the same product (the dialog that adds a field).
+   Behind the lower half of the window, from its waist down to the section's foot and across the whole width, a field
+   of short vertical dashes in a tint of the accent that thins out upward: flat, no glow, quieter than the UI. The
+   field rises 48px as the window arrives. On a phone the main window shows alone, cropped at the right, over the field. */
+main > section[data-pattern="sec-product-view-layered-windows-backdrop"] { position: relative; overflow: clip; }
+[data-pattern="sec-product-view-layered-windows-backdrop"] {
+  & .head { max-width: 680px; margin: 0 auto; text-align: center; }
+  & .head p { margin-top: var(--s-5); color: var(--muted); font-size: var(--t-lead); }
+  & .head .btn-row { justify-content: center; margin-top: var(--s-7); }
+  & .scene { position: relative; margin-top: var(--head-gap); }
+  & .backdrop { position: absolute; z-index: 0; left: 50%; width: 100vw; translate: -50% 0; top: 46%; bottom: calc(-1 * var(--padb)); background: repeating-linear-gradient(90deg, color-mix(in oklab, var(--accent) 46%, var(--bg)) 0 3px, transparent 3px 9px);
+    mask-image: repeating-linear-gradient(0deg, #000 0 5px, transparent 5px 8px), linear-gradient(to top, #000 10%, rgb(0 0 0 / .35) 55%, transparent 92%); mask-composite: intersect; -webkit-mask-composite: source-in; }
+  & .app { position: relative; z-index: 1; width: calc((100% + var(--gutter)) * 10 / 12 - var(--gutter)); margin-inline: auto; border-radius: var(--r-md); background: var(--bg); box-shadow: 0 0 0 1px var(--line), 0 24px 56px -32px rgb(0 0 0 / .32); overflow: clip; font-size: 13px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+  & .top { display: flex; justify-content: space-between; align-items: center; padding: var(--s-3) var(--s-5); box-shadow: 0 1px 0 var(--line); }
+  & .top b { font-weight: 600; }
+  & .top span { color: var(--muted); }
+  & .body { display: grid; grid-template-columns: 180px minmax(0, 1fr); }
+  & .folders { display: grid; align-content: start; gap: 2px; padding: var(--s-4) var(--s-3); box-shadow: 1px 0 0 var(--line); }
+  & .folders p { padding: 6px 10px; border-radius: var(--r-sm); color: var(--muted); }
+  & .folders p.on { background: var(--surface); color: var(--ink); font-weight: 500; }
+  & table { width: 100%; border-collapse: collapse; }
+  & th { padding: var(--s-3) var(--s-4); text-align: left; font-weight: 500; color: var(--muted); box-shadow: inset 0 -1px 0 var(--line); white-space: nowrap; }
+  & td { padding: 11px var(--s-4); white-space: nowrap; }
+  & tr.on td { background: color-mix(in oklab, var(--accent) 8%, var(--bg)); }
+  & .co { display: flex; align-items: center; gap: var(--s-3); font-weight: 500; }
+  & .co i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: var(--surface); font-style: normal; font-size: 11px; font-weight: 600; }
+  & .stage-tag { padding: 2px 8px; border-radius: 99px; background: var(--surface); }
+  & .stage-tag.won { background: color-mix(in oklab, var(--accent) 16%, var(--bg)); }
+  & .dim { color: var(--muted); }
+  & .small { position: absolute; z-index: 2; right: calc((100% + var(--gutter)) / 12 - 48px); bottom: -48px; width: 300px; display: grid; gap: var(--s-4); padding: var(--s-5); border-radius: var(--r-md); background: var(--bg);
+    box-shadow: 0 0 0 1px var(--line), 0 24px 48px -24px rgb(0 0 0 / .36); font-size: 13px; }
+  & .small b { font-size: 14px; font-weight: 600; }
+  & .in { display: grid; gap: 4px; }
+  & .in span { color: var(--muted); font-size: 12px; }
+  & .in p { padding: 8px 10px; border-radius: var(--r-sm); box-shadow: inset 0 0 0 1px var(--line-strong); }
+  & .acts { display: flex; justify-content: flex-end; gap: var(--s-2); }
+  & .acts span { padding: 6px 12px; border-radius: var(--r-sm); }
+  & .acts .go { background: var(--accent); color: var(--accent-ink); font-weight: 500; }
+}
+html.m-live [data-pattern="sec-product-view-layered-windows-backdrop"] .backdrop { translate: -50% 48px; opacity: 0; transition: translate 1200ms var(--m-out-ease), opacity 900ms var(--m-soft-ease); }
+html.m-live [data-pattern="sec-product-view-layered-windows-backdrop"] .scene:has(.app.is-in) .backdrop { translate: -50% 0; opacity: 1; }
+@media (max-width: 1023px) {
+  [data-pattern="sec-product-view-layered-windows-backdrop"] .app { width: 100%; }
+  [data-pattern="sec-product-view-layered-windows-backdrop"] .small { right: var(--s-5); }
+  [data-pattern="sec-product-view-layered-windows-backdrop"] .body { grid-template-columns: 140px minmax(0, 1fr); }
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-product-view-layered-windows-backdrop"] {
+    & .app { width: 640px; }
+    & .small { display: none; }
+    & .folders { display: none; }
+    & .body { grid-template-columns: minmax(0, 1fr); }
+    & .head .btn-row { flex-direction: column; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-product-view-layered-windows-backdrop" class="brand-service ground-base">
+<div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">A CRM shaped like your sales</h2>
+      <p data-reveal="up">Holdfast starts empty. Add the fields and stages your team really uses.</p>
+      <div class="btn-row" data-reveal="up"><a class="btn btn--primary" href="#start">Start for free</a><a class="btn btn--secondary" href="#talk">Talk to us</a></div>
+    </div>
+    <div class="scene">
+      <div class="backdrop" aria-hidden="true"></div>
+      <div class="app" data-reveal="up" role="img" aria-label="Holdfast: a table of six companies with their owner, stage and yearly value; Riverline is selected">
+        <p class="top"><b>Companies</b><span>6 of 214</span></p>
+        <div class="body">
+          <div class="folders"><p>People</p><p class="on">Companies</p><p>Deals</p><p>Tasks</p><p>Notes</p></div>
+          <table><thead><tr><th>Name</th><th>Owner</th><th>Stage</th><th>Yearly value</th><th>Last contact</th></tr></thead>
+            <tbody>
+              <tr><td><span class="co"><i>N</i>Norrland Foods</span></td><td>Ana L.</td><td><span class="stage-tag won">Won</span></td><td>&euro;48,000</td><td class="dim">2 days</td></tr>
+              <tr class="on"><td><span class="co"><i>R</i>Riverline Health</span></td><td>Jonas B.</td><td><span class="stage-tag">Proposal</span></td><td>&euro;31,200</td><td class="dim">Today</td></tr>
+              <tr><td><span class="co"><i>H</i>Halvorsen AS</span></td><td>Mira K.</td><td><span class="stage-tag">Trial</span></td><td>&euro;12,600</td><td class="dim">5 days</td></tr>
+              <tr><td><span class="co"><i>K</i>Kestrel Physio</span></td><td>Ana L.</td><td><span class="stage-tag won">Won</span></td><td>&euro;6,900</td><td class="dim">3 weeks</td></tr>
+              <tr><td><span class="co"><i>F</i>Fjellhus</span></td><td>Jonas B.</td><td><span class="stage-tag">First call</span></td><td>&euro;4,800</td><td class="dim">Yesterday</td></tr>
+              <tr><td><span class="co"><i>T</i>Tidewell</span></td><td>Mira K.</td><td><span class="stage-tag">Trial</span></td><td>&euro;9,400</td><td class="dim">1 week</td></tr>
+            </tbody></table>
+        </div>
+      </div>
+      <div class="small" data-reveal="up" aria-hidden="true">
+        <b>New field</b>
+        <div class="in"><span>Name</span><p>Renewal date</p></div>
+        <div class="in"><span>Type</span><p>Date</p></div>
+        <p class="acts"><span class="dim">Cancel</span><span class="go">Add field</span></p>
+      </div>
+    </div>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

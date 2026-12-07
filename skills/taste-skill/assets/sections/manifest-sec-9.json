@@ -1,0 +1,492 @@
+[
+ {
+  "id": "sec-journal-held-story-others-pass",
+  "file": "assets/sections/sec-journal-held-story-others-pass.html",
+  "kinds": [
+   "place",
+   "studio",
+   "service"
+  ],
+  "form": "journal",
+  "needs": {
+   "photos": "5, 3:2",
+   "stories": "1 chosen story (title, one line, date) and 4 smaller ones (title, one line, date)",
+   "lead": "none",
+   "demoPhotos": [
+    "assets/photos/img/m62217851-1800.webp",
+    "assets/photos/img/m71418747-1200.webp",
+    "assets/photos/img/m61638395-1200.webp",
+    "assets/photos/img/m62229696-1200.webp",
+    "assets/photos/img/m61491388-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:clip",
+   "reveal:up",
+   "reveal:stagger",
+   "hover:zoom",
+   "scroll:sticky"
+  ],
+  "summary": "The journal ranks its notes: the heading and one chosen story (a 3:2 photograph, date, display title, one line, a link) hold in the left half while four smaller notes pass in columns 8-12, with one wide button to the whole journal at their foot; on a phone the chosen story leads and the four follow as thumbnail rows."
+ },
+ {
+  "id": "sec-journal-topic-rows",
+  "file": "assets/sections/sec-journal-topic-rows.html",
+  "kinds": [
+   "product",
+   "service",
+   "studio"
+  ],
+  "form": "journal",
+  "needs": {
+   "photos": "9, 16:9 (three a topic)",
+   "topics": "3 topics, each with 3 stories: a headline, the author and the reading time",
+   "lead": "none",
+   "demoPhotos": [
+    "assets/photos/img/m61681665-1200.webp",
+    "assets/photos/img/m61682828-1200.webp",
+    "assets/photos/img/m61879446-1200.webp",
+    "assets/photos/img/m62050585-1200.webp",
+    "assets/photos/img/m61754292-1200.webp",
+    "assets/photos/img/m61803613-1200.webp",
+    "assets/photos/img/m61845505-1200.webp",
+    "assets/photos/img/m62118191-1200.webp",
+    "assets/photos/img/m61802737-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "hover:zoom",
+   "hover:shift"
+  ],
+  "summary": "The journal sorted by topic: each row a topic's name in the display face with a chevron in the first of four equal cells, then three stories (16:9 photograph, headline, author and minutes); rows parted by space; on a phone the topic sits over a touch rail of its three stories."
+ },
+ {
+  "id": "sec-journal-flat-colour-cards-without-pictures",
+  "file": "assets/sections/sec-journal-flat-colour-cards-without-pictures.html",
+  "kinds": [
+   "service",
+   "studio",
+   "product"
+  ],
+  "form": "journal",
+  "needs": {
+   "photos": "none",
+   "stories": "3 notes: a date, a title of at most 8 words, one line of at most 20 words",
+   "lead": "none",
+   "demoPhotos": []
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "hover:widen (the card under the pointer or focus widens to three shares while the wide one narrows, flex-grow 450ms ease-out; its line fades in)",
+   "hover:shift"
+  ],
+  "summary": "A firm with no pictures posts its notes as three flat colour cards in one row, one wide and two narrow (3 : 1 : 1), each on its own ground (the inverse, the surface, a tint of the accent): the date, the title, the line only in the wide card, a read mark at the foot; the card under the pointer widens; on a phone the three stack with their lines."
+ },
+ {
+  "id": "sec-journal-headline-on-a-colour-strip",
+  "file": "assets/sections/sec-journal-headline-on-a-colour-strip.html",
+  "kinds": [
+   "product",
+   "place",
+   "studio"
+  ],
+  "form": "journal",
+  "needs": {
+   "photos": "3, 4:3",
+   "stories": "3 notes: a headline of at most 6 words and the reading time",
+   "lead": "none",
+   "demoPhotos": [
+    "assets/photos/img/m61664694-1200.webp",
+    "assets/photos/img/m126382736-1200.webp",
+    "assets/photos/img/m61660046-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:clip",
+   "reveal:up",
+   "hover:zoom"
+  ],
+  "summary": "Three columns that touch in one rounded block: in each the headline stands at the foot of a strip of flat colour (accent, inverse, surface) with the reading time at its top, and the photograph sits straight under the strip with no gap; one link to the journal under; on a phone the three stack, strip over a 3:2 crop."
+ },
+ {
+  "id": "sec-journal-giant-heading-behind-the-cards",
+  "file": "assets/sections/sec-journal-giant-heading-behind-the-cards.html",
+  "kinds": [
+   "place",
+   "studio",
+   "product"
+  ],
+  "form": "journal",
+  "needs": {
+   "photos": "3, 4:3",
+   "heading": "one word of 5 to 8 letters",
+   "stories": "3 notes (date, title of at most 8 words) and 3 or 4 topic links",
+   "lead": "none",
+   "demoPhotos": [
+    "assets/photos/img/m197751618-1200.webp",
+    "assets/photos/img/m60548536-1200.webp",
+    "assets/photos/img/m61759627-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:up",
+   "reveal:stagger",
+   "hover:zoom"
+  ],
+  "summary": "The heading is one word about a quarter of the screen's width in size, and three paper cards (4:3 photograph, date, title) stand on its foot, covering the lower sixth of its letters; the topics follow as plain links under the cards; on a phone the word spans the columns and the cards stack on it."
+ },
+ {
+  "id": "sec-shop-three-objects-three-lights",
+  "file": "assets/sections/sec-shop-three-objects-three-lights.html",
+  "kinds": [
+   "product",
+   "place",
+   "studio"
+  ],
+  "form": "shop",
+  "needs": {
+   "photos": "3, 4:5, each in a different light on a different ground",
+   "goods": "3: a name, a price, one line of at most 8 words",
+   "lead": "none",
+   "demoPhotos": [
+    "assets/photos/img/m61806629-1200.webp",
+    "assets/photos/img/m61805384-1200.webp",
+    "assets/photos/img/m61710013-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:clip",
+   "hover:zoom"
+  ],
+  "summary": "Three goods as three equal upright photographs that touch each other across the columns, each shot in its own light on its own ground; under each the name with its price on one line and one line of what it is; on a phone the three stack as squares with their words under."
+ },
+ {
+  "id": "sec-shop-category-bands-cards-hang-off-the-edge",
+  "file": "assets/sections/sec-shop-category-bands-cards-hang-off-the-edge.html",
+  "kinds": [
+   "product",
+   "place"
+  ],
+  "form": "shop",
+  "needs": {
+   "photos": "6, 1:1 (three a category)",
+   "categories": "2 or 3, each a name, a link with its count and 3 goods (name, price, one line)",
+   "lead": "none",
+   "demoPhotos": [
+    "assets/photos/img/m61664165-1200.webp",
+    "assets/photos/img/m61664789-1200.webp",
+    "assets/photos/img/m61660584-1200.webp",
+    "assets/photos/img/m64480682-1200.webp",
+    "assets/photos/img/m61663184-1200.webp",
+    "assets/photos/img/m106905779-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "hover:zoom"
+  ],
+  "summary": "The shop by category: each category a band in its own flat colour (accent, inverse) carrying only its name and the link to all of it, with a row of three paper cards (square photograph, name and price, one line) that starts in the band and hangs 140px past its lower edge onto the page; on a phone the cards are three short rows and the last hangs off."
+ },
+ {
+  "id": "sec-journal-date-in-the-margin",
+  "file": "assets/sections/sec-journal-date-in-the-margin.html",
+  "kinds": [
+   "product",
+   "service",
+   "studio"
+  ],
+  "form": "journal",
+  "needs": {
+   "photos": "none",
+   "stories": "4 to 6 entries: a date, a title of at most 8 words, one or two lines, a topic word",
+   "lead": "none",
+   "demoPhotos": []
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "scroll:sticky"
+  ],
+  "summary": "A text journal: the heading and the archive link hold in columns 1-4 while the entries run in columns 6-12, each with its date small and muted in a 120px margin at its left, then the title, one or two lines and the topic as a plain word; 64px between entries, no rules; on a phone each date sits over its title."
+ },
+ {
+  "id": "sec-shop-product-alone-on-black",
+  "file": "assets/sections/sec-shop-product-alone-on-black.html",
+  "kinds": [
+   "product"
+  ],
+  "form": "shop",
+  "needs": {
+   "photos": "1, 2:1, the product shot on black or in a dark room",
+   "goods": "1: a heading of at most 6 words, one sentence, a price, the terms",
+   "ground": "inverse",
+   "lead": "none",
+   "demoPhotos": [
+    "assets/photos/img/m61715499-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:scale"
+  ],
+  "summary": "One product alone on the dark ground: a centred heading, one sentence and one button with its price and terms, then the product's photograph shot on black, as wide as the columns and 2:1, its sides, top and foot fading into the section's own dark through a mask (no frame, no glow); on a phone the photograph runs the full width as a 4:5 crop on the object."
+ },
+ {
+  "id": "sec-journal-single-item-photo-and-sentence",
+  "file": "assets/sections/sec-journal-single-item-photo-and-sentence.html",
+  "kinds": [
+   "place",
+   "studio",
+   "service"
+  ],
+  "form": "journal",
+  "needs": {
+   "photos": "1, 21:9, at least 1800px wide",
+   "stories": "1: one sentence of at most 16 words that says the news whole, its link, the date",
+   "lead": "none",
+   "demoPhotos": [
+    "assets/photos/img/m61638395-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:clip",
+   "reveal:lines",
+   "reveal:up"
+  ],
+  "summary": "The journal shows one item and nothing else: one 21:9 photograph across the columns and under it one sentence in the display face at 40 to 48px that ends in its link, the date small at the right of its first line; the heading is for screen readers only; on a phone a 4:5 crop, the sentence at 28px and the date under it."
+ },
+ {
+  "id": "sec-shop-colour-squares-between-products",
+  "file": "assets/sections/sec-shop-colour-squares-between-products.html",
+  "kinds": [
+   "product",
+   "studio"
+  ],
+  "form": "shop",
+  "needs": {
+   "photos": "6, 1:1",
+   "goods": "6: a name of at most 3 words and a price",
+   "lead": "none",
+   "demoPhotos": [
+    "assets/photos/img/m62084632-1200.webp",
+    "assets/photos/img/m61820493-1200.webp",
+    "assets/photos/img/m62278645-1200.webp",
+    "assets/photos/img/m62097789-1200.webp",
+    "assets/photos/img/m62280241-1200.webp",
+    "assets/photos/img/m61847014-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:clip",
+   "hover:zoom"
+  ],
+  "summary": "The new goods as one block of twelve squares that touch, two rows of six on the columns: a product photograph, then a square of flat colour carrying that product's name and price at its lower left, six colours of the palette in turn; a photograph and its square are one link; on a phone a square is half the columns and the six pairs stack."
+ },
+ {
+  "id": "sec-shop-row-at-own-proportions",
+  "file": "assets/sections/sec-shop-row-at-own-proportions.html",
+  "kinds": [
+   "product",
+   "studio"
+  ],
+  "form": "shop",
+  "needs": {
+   "photos": "4 or 5 works at their own ratios, upright and wide mixed, none cropped (each li carries its ratio as --r)",
+   "goods": "per work a title, its size and its price",
+   "lead": "none",
+   "demoPhotos": [
+    "assets/photos/img/m61756891-1200.webp",
+    "assets/photos/img/m61881972-1200.webp",
+    "assets/photos/img/m43752960-1200.webp",
+    "assets/photos/img/m33718655-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "hover:zoom"
+  ],
+  "summary": "Works for sale hung in one justified row, each at its own proportion and none cropped: every picture has the same height and the width its ratio gives it, an upright print narrow beside a wide one; under each the title, then size and price; the link to all works at the heading's right; on a phone the works stack at full width, each at its own ratio."
+ },
+ {
+  "id": "sec-journal-mosaic-title-on-picture",
+  "file": "assets/sections/sec-journal-mosaic-title-on-picture.html",
+  "kinds": [
+   "place",
+   "product",
+   "studio"
+  ],
+  "form": "journal",
+  "needs": {
+   "photos": "5, dark and quiet in their lower half, cropped 400px high (about 16:9 and 1:1)",
+   "stories": "5 notes: a date and a title of at most 7 words",
+   "lead": "none",
+   "demoPhotos": [
+    "assets/photos/img/m61843796-1200.webp",
+    "assets/photos/img/m61853786-1200.webp",
+    "assets/photos/img/m61902966-1200.webp",
+    "assets/photos/img/m61732695-1200.webp",
+    "assets/photos/img/m62052193-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "hover:zoom"
+  ],
+  "summary": "The journal as a tight mosaic: two rows of 400px-high photograph cards 12px apart, 7 and 5 columns then three equal ones, each with its date and its title in the display face at the lower left on a dark fade rising from the card's foot; the whole card is the link; on a phone the cards stack 280px high."
+ },
+ {
+  "id": "sec-shop-colour-panel-with-divided-cells",
+  "file": "assets/sections/sec-shop-colour-panel-with-divided-cells.html",
+  "kinds": [
+   "product",
+   "place"
+  ],
+  "form": "shop",
+  "needs": {
+   "photos": "4, each a product shot on plain white (set with multiply on the band; --pos on the figure centres the object)",
+   "goods": "4: a name and a price",
+   "ground": "the section's own: a 20% tint of the accent",
+   "lead": "none",
+   "demoPhotos": [
+    "assets/photos/img/m61806738-1200.webp",
+    "assets/photos/img/m58812107-1200.webp",
+    "assets/photos/img/m61819083-1200.webp",
+    "assets/photos/img/m61805714-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "hover:zoom"
+  ],
+  "summary": "The whole section is a band in a tint of the brand colour: the heading and the shop link on top, then four product cells in one row parted only by thin vertical lines; each product is a photograph shot on white set with multiply, so its ground takes the band's colour and the object sits directly on it, the name and price under; on a phone two by two with a line between columns and rows."
+ },
+ {
+  "id": "sec-shop-portrait-category-tiles",
+  "file": "assets/sections/sec-shop-portrait-category-tiles.html",
+  "kinds": [
+   "product",
+   "studio"
+  ],
+  "form": "shop",
+  "needs": {
+   "photos": "3, 3:4, quiet in their lower third",
+   "categories": "3: a name of one word and two links (what is new, all with the count)",
+   "lead": "none",
+   "demoPhotos": [
+    "assets/photos/img/m61714376-1200.webp",
+    "assets/photos/img/m61845603-1200.webp",
+    "assets/photos/img/m61804803-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:stagger",
+   "hover:zoom"
+  ],
+  "summary": "The shop's way in by category: three equal upright tiles (3:4), each a photograph with the category's name in the display face at its lower left on a dark fade and linking to the category; under each tile two plain links side by side to its two shelves; no visible heading, the three names are the words; on a phone the tiles stack as 4:3 crops with their links."
+ },
+ {
+  "id": "sec-shop-three-goods-and-a-service-card",
+  "file": "assets/sections/sec-shop-three-goods-and-a-service-card.html",
+  "kinds": [
+   "product",
+   "place"
+  ],
+  "form": "shop",
+  "needs": {
+   "photos": "3, 4:5",
+   "goods": "3: a name, a price, one line",
+   "service": "one promise of at most 6 words, one line, one link (collection, delivery, a subscription)",
+   "lead": "none",
+   "demoPhotos": [
+    "assets/photos/img/m61666260-1200.webp",
+    "assets/photos/img/m62054126-1200.webp",
+    "assets/photos/img/m62052193-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "hover:zoom"
+  ],
+  "summary": "A row of four equal cards where the fourth is not a product: three paper cards each hold one good (4:5 photograph, name with price, one line), and the fourth, in a deepened brand colour, sells the shop's service in the same frame, its promise in the display face at the card's foot with one line and one link; on a phone two by two, the service card last."
+ },
+ {
+  "id": "sec-journal-two-column-list-small-thumbs",
+  "file": "assets/sections/sec-journal-two-column-list-small-thumbs.html",
+  "kinds": [
+   "product",
+   "service",
+   "place"
+  ],
+  "form": "journal",
+  "needs": {
+   "photos": "6, 1:1 at 120px",
+   "stories": "6 notes: a title of at most 7 words and a date",
+   "lead": "none",
+   "demoPhotos": [
+    "assets/photos/img/m58799075-1200.webp",
+    "assets/photos/img/m61713130-1200.webp",
+    "assets/photos/img/m61716997-1200.webp",
+    "assets/photos/img/m61713885-1200.webp",
+    "assets/photos/img/m99398571-1200.webp",
+    "assets/photos/img/m62122968-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "hover:zoom"
+  ],
+  "summary": "Many notes in little room: a large heading with the archive link at its right, then six notes as a list in two columns, each a 120px square thumbnail with the title at 20px and the date beside it; 40px between rows, no cards, no rules; on a phone one column with 88px thumbnails."
+ },
+ {
+  "id": "sec-shop-one-wide-banner-and-three-tiles",
+  "file": "assets/sections/sec-shop-one-wide-banner-and-three-tiles.html",
+  "kinds": [
+   "product",
+   "studio"
+  ],
+  "form": "shop",
+  "needs": {
+   "photos": "1 at 21:9 (at least 1800px wide) and 3 at 4:3",
+   "goods": "the newest: a name, one sentence, a price; three older: a name and a price",
+   "lead": "none",
+   "demoPhotos": [
+    "assets/photos/img/m61681452-1200.webp",
+    "assets/photos/img/m58793387-1200.webp",
+    "assets/photos/img/m58811588-1200.webp",
+    "assets/photos/img/m130857602-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:clip",
+   "reveal:up",
+   "reveal:stagger",
+   "hover:zoom"
+  ],
+  "summary": "The newest thing first: one 21:9 photograph across the columns with one line of words under it (the name in the display face at the left, one sentence in the middle, the button with its price at the right), then 64px lower three equal tiles for the three before it (4:3 photograph, name with price); on a phone a 4:3 banner with its words stacked and the three as short rows with a square thumbnail."
+ }
+]

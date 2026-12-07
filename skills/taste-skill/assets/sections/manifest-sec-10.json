@@ -1,0 +1,322 @@
+[
+ {
+  "id": "sec-integrations-category-words-mark-rows",
+  "file": "assets/sections/sec-integrations-category-words-mark-rows.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "integrations",
+  "needs": {
+   "groups": "4-6 jobs, a count each",
+   "partners": "4 names with a mark per job",
+   "words": "a heading with the total, one line"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger",
+   "hover:link"
+  ],
+  "summary": "A count heading, then one row per job: the job as a large word in the display face, four partners with a one-colour mark on the same columns down the section, and a quiet link with the job's count at the right. Nothing boxed, no rules."
+ },
+ {
+  "id": "sec-security-tabs-photo-spec-table",
+  "file": "assets/sections/sec-security-tabs-photo-spec-table.html",
+  "kinds": [
+   "place",
+   "hospitality",
+   "health",
+   "food"
+  ],
+  "form": "security",
+  "needs": {
+   "photos": 3,
+   "rooms": "3 rooms or stages, a short name each",
+   "rows": "4 checks per room (what, and the figure or routine), one line of who signs it off",
+   "demoPhotos": [
+    "assets/photos/img/m197751618-1200.webp",
+    "assets/photos/img/m149899110-1200.webp",
+    "assets/photos/img/m61759627-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "click:tabs (radio inputs, the panel fades up 8px)",
+   "hover:tab"
+  ],
+  "summary": "Three equal tabs across the page and one panel under them: what is checked in that room as a table of four rows with who signs it off, beside a photograph of the room on six columns. The tabs are radio inputs and work with no script."
+ },
+ {
+  "id": "sec-integrations-three-install-cards",
+  "file": "assets/sections/sec-integrations-three-install-cards.html",
+  "kinds": [
+   "software",
+   "tech"
+  ],
+  "form": "integrations",
+  "needs": {
+   "ways": "3 ways in, each a name, one line and one command",
+   "partners": "4 names with a mark (what it runs on)",
+   "words": "a heading, one line, a link"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger",
+   "reveal:up",
+   "click:copy (the button says Copied for two seconds)",
+   "hover:button"
+  ],
+  "summary": "Three equal cards, one per way in: a line glyph, the name, one line and a field with the one command to run and a working copy button. Under them one quiet row of what it runs on and a link to the library."
+ },
+ {
+  "id": "sec-security-access-table-view",
+  "file": "assets/sections/sec-security-access-table-view.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "security",
+  "needs": {
+   "roles": "4-6 roles against 4 areas (edit, view or none), one time-limited",
+   "words": "a heading, one line, the last logged change"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up"
+  ],
+  "summary": "The product's own access screen across the page in a thin frame: five roles against four areas, a filled dot for edit, a ring for view, a dash for none, one time-limited role selected, the key and the last logged change at the foot."
+ },
+ {
+  "id": "sec-integrations-in-and-out-through-hub",
+  "file": "assets/sections/sec-integrations-in-and-out-through-hub.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "integrations",
+  "needs": {
+   "partners": "4 the product reads from and 4 it writes to, a mark, a name and two words each",
+   "words": "a heading, one line, the product's name"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up"
+  ],
+  "summary": "One readable flow across the page: four partners the product reads from at the left, their thin lines meeting in the product's name on an ink tile, one line fanning out to the four it writes to at the right. On a phone: in, the tile as a bar, out."
+ },
+ {
+  "id": "sec-security-spec-card-beside-sticky-photo",
+  "file": "assets/sections/sec-security-spec-card-beside-sticky-photo.html",
+  "kinds": [
+   "shop",
+   "product",
+   "food"
+  ],
+  "form": "security",
+  "needs": {
+   "photos": 1,
+   "facts": "5 facts about the product, label and value",
+   "questions": "3 short questions with a two-line answer",
+   "demoPhotos": [
+    "assets/photos/img/m61713130-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:clip",
+   "scroll:sticky photograph",
+   "click:details (one open at a time)"
+  ],
+  "summary": "On six columns the heading, a surface card with the product's five facts and three short questions that open in place; from column eight one upright photograph of the product that stays in view while the left column passes."
+ },
+ {
+  "id": "sec-integrations-category-cards-mark-strips",
+  "file": "assets/sections/sec-integrations-category-cards-mark-strips.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "integrations",
+  "needs": {
+   "groups": "6 kinds of tool, a count each",
+   "partners": "4 marks per kind",
+   "words": "a heading, one line with the total, one line on how long connecting takes, a button"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger",
+   "reveal:up",
+   "hover:link"
+  ],
+  "summary": "Six cards in three columns, one per kind of tool: a strip of four partner marks on square tiles in the page's ground, the kind and its count as a link. Under the cards one line on how long the first connection takes, with the button."
+ },
+ {
+  "id": "sec-security-numbered-points-on-photo",
+  "file": "assets/sections/sec-security-numbered-points-on-photo.html",
+  "kinds": [
+   "health",
+   "service",
+   "place",
+   "product"
+  ],
+  "form": "security",
+  "needs": {
+   "photos": "1, shown whole at 3:2, with four things in it that can be pointed at",
+   "points": "4, a name and one line each, and where each sits on the photograph (x and y in percent)",
+   "demoPhotos": [
+    "assets/photos/img/m62051209-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger",
+   "reveal:up",
+   "hover:point (its number on the photograph turns to the accent)"
+  ],
+  "summary": "The heading, then four numbered points on five columns beside one photograph of the room on six, shown whole, with the same four numbers set on the things they name. Pointing at a point turns its number on the photograph to the accent."
+ },
+ {
+  "id": "sec-testimonial-wide-photo-speaker-tabs-at-foot",
+  "file": "assets/sections/sec-testimonial-wide-photo-speaker-tabs-at-foot.html",
+  "kinds": [
+   "studio",
+   "service",
+   "place"
+  ],
+  "form": "testimonial",
+  "needs": {
+   "photos": 3,
+   "quotes": "3, one sentence each (12 words at most), a name and the job",
+   "demoPhotos": [
+    "assets/photos/img/m62125506-1200.webp",
+    "assets/photos/img/m62050585-1200.webp",
+    "assets/photos/img/m61682828-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:up",
+   "reveal:clip",
+   "loop:turn (the chosen speaker's line fills in 7s, then the next; pauses on hover and focus, ends on a choice, off with reduced motion)",
+   "click:speaker (radio inputs; sentence and photograph cross-fade)"
+  ],
+  "summary": "One client's sentence at heading size over a wide photograph of that client's finished job, and along the photograph's foot three speakers side by side, each a thin progress line, a name and the job. The line fills in seven seconds and the next speaker takes over."
+ },
+ {
+  "id": "sec-testimonial-one-voice-beside-three-facts",
+  "file": "assets/sections/sec-testimonial-one-voice-beside-three-facts.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "testimonial",
+  "needs": {
+   "quote": "1 sentence of about 15 words, a name and a role, the customer's name and mark",
+   "facts": "3 measured figures with what each counts",
+   "words": "a heading, a link to the story"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up"
+  ],
+  "summary": "On the surface ground one customer, nothing boxed: mark and name, the sentence in the display face on seven columns with who said it and a link to the story, and at the right three measured figures stacked, each over what it counts."
+ },
+ {
+  "id": "sec-testimonial-centre-card-sharp-neighbours-quiet",
+  "file": "assets/sections/sec-testimonial-centre-card-sharp-neighbours-quiet.html",
+  "kinds": [
+   "place",
+   "hospitality",
+   "service"
+  ],
+  "form": "testimonial",
+  "needs": {
+   "photos": 3,
+   "quotes": "3 short notes (12-20 words), a name and one line of where or when each",
+   "demoPhotos": [
+    "assets/photos/img/m62126290-1200.webp",
+    "assets/photos/img/m61717467-1200.webp",
+    "assets/photos/img/m61717126-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "click:note (radio inputs; the chosen note moves to the middle and fades up 8px)",
+   "hover:neighbour"
+  ],
+  "summary": "Three guests' notes in one row, tops level: the chosen one in the middle on six columns as a surface card with its photograph flush at the top and the sentence in the display face; its two neighbours on three columns each, a dimmed photograph and small muted type. Choosing a neighbour brings it to the middle."
+ },
+ {
+  "id": "sec-integrations-opening-rows-beside-sticky-view",
+  "file": "assets/sections/sec-integrations-opening-rows-beside-sticky-view.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "integrations",
+  "needs": {
+   "partners": "3-5 names with a mark, a word for what each syncs, two lines and a link",
+   "view": "per partner: three synced items with a count each and the last sync",
+   "words": "a heading"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger",
+   "reveal:up",
+   "click:details (one open at a time; the screen shows the open partner and fades up 6px)",
+   "scroll:sticky screen"
+  ],
+  "summary": "At the left four partners as rows that open one at a time; at the right from column eight the product's own connection screen in a thin frame, which stays in view and shows the open partner: a connected dot, three synced items with counts and the last sync."
+ },
+ {
+  "id": "sec-security-photo-tile-beside-seal-tile",
+  "file": "assets/sections/sec-security-photo-tile-beside-seal-tile.html",
+  "kinds": [
+   "place",
+   "food",
+   "hospitality",
+   "health"
+  ],
+  "form": "security",
+  "needs": {
+   "photos": 1,
+   "seals": "3, each a short mark (a grade, a word, a year), the body that gave it and two words",
+   "words": "a heading and two claims with one line each",
+   "demoPhotos": [
+    "assets/photos/img/m61664694-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger"
+  ],
+  "summary": "Two tiles of one size side by side, each with a short claim and one line under it: a surface panel holding three seals set in type (a ring with the grade, word or year, the body that gave it) and a photograph of the work."
+ },
+ {
+  "id": "sec-testimonial-open-columns-led-by-client-mark",
+  "file": "assets/sections/sec-testimonial-open-columns-led-by-client-mark.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "testimonial",
+  "needs": {
+   "quotes": "3 sentences of 10-16 words, each with the customer's name and mark, a person and a role",
+   "words": "a heading"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger"
+  ],
+  "summary": "Three customers' sentences side by side with no cards and no rules: each column opens with the customer's plain mark and name, then the sentence at lead size, then who said it, level across the row."
+ }
+]

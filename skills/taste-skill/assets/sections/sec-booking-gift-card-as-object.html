@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-booking-gift-card-as-object</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-booking-gift-card-as-object: a gift bought in the section, with the gift shown as the thing itself. Columns 1 to 5: the
+   heading, one line, then a real form: three amounts as radio pills, the email the card goes to, the button and the
+   terms. Columns 7 to 12: the gift card as a printed paper slip built in HTML: the house
+   name, what the card is good for in display type (it changes with the chosen amount, no script), two lines to
+   write a name on, and a foot row with the number and how long it holds.It lifts a little under the pointer. One
+   object, no photograph beside it. At 390 the slip stands between the heading and the form. */
+[data-pattern="sec-booking-gift-card-as-object"] {
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-7, 40px) var(--gutter); align-items: start; }
+  & .say { grid-column: 1 / span 5; display: grid; gap: var(--s-5); }
+  & .say p { color: var(--muted); font-size: var(--t-lead); max-width: 36ch; }
+  & .form { grid-column: 1 / span 5; grid-row: 2; grid-template-columns: 1fr; gap: var(--s-5); border: 0; background: none; padding: 0; }
+  & fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  & legend { padding: 0; margin-bottom: var(--s-3); font-size: var(--t-small); font-weight: 500; }
+  & .amounts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2); }
+  & .amount { position: relative; display: grid; gap: 2px; padding: 14px 16px; border-radius: var(--r-md); cursor: pointer; background: color-mix(in oklab, var(--ink) 6%, var(--bg));
+    transition: background-color var(--m-state) var(--m-ease), color var(--m-state) var(--m-ease), scale var(--m-press) var(--m-ease); }
+  & .amount:hover { background: color-mix(in oklab, var(--ink) 11%, var(--bg)); }
+  & .amount:active { scale: .985; }
+  & .amount b { font-size: var(--t-lead); font-weight: 500; font-variant-numeric: tabular-nums; }
+  & .amount span { font-size: var(--t-small); color: var(--muted); }
+  & .amount:has(:checked) { background: var(--ink); color: var(--bg); }
+  & .amount:has(:checked) span { color: color-mix(in oklab, var(--bg) 78%, var(--ink)); }
+  & .amount input { appearance: none; -webkit-appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border: 0; border-radius: inherit; background: transparent; cursor: pointer; }
+  & .amount input:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; box-shadow: inset 0 0 0 3px var(--bg), inset 0 0 0 5px var(--ink); }
+  & .terms { color: var(--muted); margin: 0; font-size: var(--t-body); }
+  & .form__status:empty { display: none; }
+  & .holder { grid-column: 7 / -1; grid-row: 1 / span 2; align-self: center; padding: 32px 24px; }
+  & .slip { display: grid; grid-template-rows: auto 1fr auto auto; gap: var(--s-6); aspect-ratio: 3 / 2; padding: 36px 40px 28px; border-radius: 6px;
+    background: var(--p-surface); color: var(--p-ink); box-shadow: 0 1px 0 color-mix(in oklab, var(--p-ink) 14%, transparent), 0 28px 48px -28px color-mix(in oklab, var(--p-ink) 40%, transparent);
+    transition: translate var(--m-state) var(--m-ease); }
+  & .holder:hover .slip { translate: 0 -4px; }
+  & .house { display: flex; justify-content: space-between; gap: var(--s-4); font-size: var(--t-small); }
+  & .house b { font: var(--display-weight) 20px/1 var(--font-display); letter-spacing: var(--display-tracking); }
+  & .good { align-self: center; font: var(--display-weight) clamp(34px, 3.6vw, 56px)/1.02 var(--font-display); letter-spacing: var(--display-tracking); }
+  & .good span { display: none; }
+  & .write { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); font-size: var(--t-small); color: var(--p-muted); }
+  & .write span { padding-bottom: 22px; border-bottom: 1px solid color-mix(in oklab, var(--p-ink) 45%, transparent); }
+  & .foot { display: flex; justify-content: space-between; gap: var(--s-4); font-size: var(--t-small); color: var(--p-muted); font-variant-numeric: tabular-nums; }
+}
+[data-pattern="sec-booking-gift-card-as-object"]:has(input[value="one"]:checked) .good .g-one,
+[data-pattern="sec-booking-gift-card-as-object"]:has(input[value="two"]:checked) .good .g-two,
+[data-pattern="sec-booking-gift-card-as-object"]:has(input[value="season"]:checked) .good .g-season { display: block; }
+@media (prefers-reduced-motion: reduce) { [data-pattern="sec-booking-gift-card-as-object"] .slip { transition: none; } }
+@media (max-width: 1023px) {
+  [data-pattern="sec-booking-gift-card-as-object"] {
+    & .say, & .form { grid-column: 1 / span 6; }
+    & .holder { grid-column: 7 / -1; padding: 16px 0 16px 8px; }
+    & .slip { padding: 24px 24px 20px; gap: var(--s-4); }
+    & .amounts { grid-template-columns: 1fr; }
+  }
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-booking-gift-card-as-object"] {
+    & .cols { row-gap: var(--s-6); }
+    & .say, & .form, & .holder { grid-column: 1 / -1; grid-row: auto; }
+    & .holder { padding: 0; }
+    & .slip { padding: 24px 24px 20px; gap: var(--s-4); }
+    & .good { font-size: 34px; }
+    & .amounts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    & .amount { padding: 12px; }
+    & .btn-row .btn { width: 100%; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-booking-gift-card-as-object" class="brand-place ground-base">
+  <div class="wrap"><div class="cols">
+    <div class="say">
+      <h2 data-reveal="lines">Give an evening of heat</h2>
+      <p data-reveal="up">A gift card for the sauna and the sea ladder. It arrives by email, ready to print.</p>
+    </div>
+    <div class="holder" data-reveal="scale">
+      <div class="slip" role="img" aria-label="The gift card: a paper slip from Nordkaia Badehus with what it is good for, a line for each name and its number">
+        <p class="house"><b>Nordkaia Badehus</b><span>Gift card</span></p>
+        <p class="good"><span class="g-one">One evening of heat</span><span class="g-two">Two evenings of heat</span><span class="g-season">A whole winter of heat</span></p>
+        <p class="write"><span>For</span><span>From</span></p>
+        <p class="foot"><span>No. 0412</span><span>Good for one year</span></p>
+      </div>
+    </div>
+    <form class="form" action="mailto:gift@nordkaia.example" method="post" enctype="text/plain" data-endpoint="" data-sent="Thank you. The gift card is on its way to that inbox." novalidate data-reveal="up">
+      <fieldset>
+        <legend>What the card is good for</legend>
+        <div class="amounts">
+          <label class="amount"><input type="radio" name="card" value="one"><b>€32</b><span>one evening</span></label>
+          <label class="amount"><input type="radio" name="card" value="two" checked><b>€58</b><span>two evenings</span></label>
+          <label class="amount"><input type="radio" name="card" value="season"><b>€390</b><span>all winter</span></label>
+        </div>
+      </fieldset>
+      <div class="field field--full"><label for="gco-email">Email the card goes to</label>
+        <input id="gco-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="gco-email-err">
+        <p class="field__error" id="gco-email-err" hidden>Write an email address with an @, like name@example.com.</p></div>
+      <div class="btn-row"><button class="btn btn--primary" type="submit">Buy the gift card</button></div>
+      <p class="terms">Opens your email with the order filled in.</p>
+      <p class="form__status" role="status" data-form-status></p>
+    </form>
+  </div></div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+<script type="module">import { forms } from '../motion/parts/form-states/forms.js'; forms();</script>
+</body>
+</html>

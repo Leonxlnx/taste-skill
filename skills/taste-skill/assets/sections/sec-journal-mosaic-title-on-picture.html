@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-action="ink" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-journal-mosaic-title-on-picture</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-journal-mosaic-title-on-picture: the journal as a tight mosaic of pictures with their titles on them. Two rows
+   of tall cards with 12px between them: a wide and a narrower one (7 and 5 columns), then three equal ones; each
+   card is a photograph 400px high with the date and the title in the display face at its lower left, on a dark fade
+   that rises from the card's foot (the photograph's own shadow, deepened). The whole card is the link; the
+   photograph grows a little under the pointer. Dark, quiet photographs carry the words best. On a phone the cards
+   stack, 280px high. */
+[data-pattern="sec-journal-mosaic-title-on-picture"] {
+  & .head { display: flex; justify-content: space-between; align-items: end; gap: var(--s-6); }
+  & .mosaic { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-3); list-style: none; margin: var(--head-gap) 0 0; padding: 0; }
+  & .mosaic > li { grid-column: span 4; }
+  & .mosaic > li:nth-child(1) { grid-column: span 7; }
+  & .mosaic > li:nth-child(2) { grid-column: span 5; }
+  & article { position: relative; height: 400px; display: flex; flex-direction: column; justify-content: flex-end; gap: var(--s-2); padding: var(--s-5); border-radius: var(--r-md); overflow: clip; background: var(--bg); color: var(--ink); }
+  & .pic { position: absolute; inset: 0; margin: 0; border-radius: 0; }
+  & .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 700ms var(--m-soft-ease); }
+  & article:hover .pic img { transform: scale(1.04); }
+  & .pic::after { content: ""; position: absolute; inset: 30% 0 0; background: linear-gradient(to top, color-mix(in oklab, var(--bg) 96%, transparent), color-mix(in oklab, var(--bg) 72%, transparent) 42%, transparent); }
+  & time, & h3 { position: relative; }
+  & time { font-size: var(--t-small); font-weight: 500; }
+  & h3 { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(24px, 1vw + 14px, 30px); line-height: 1.15; max-width: 18ch; text-wrap: balance; }
+  & h3 a { color: inherit; text-decoration: none; }
+  & h3 a::after { content: ""; position: absolute; inset: -400px -40px -40px; }
+  & article:hover h3 a, & h3 a:focus-visible { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+}
+@media (prefers-reduced-motion: reduce) { [data-pattern="sec-journal-mosaic-title-on-picture"] .pic img { transition: none; } }
+@media (max-width: 1023px) {
+  [data-pattern="sec-journal-mosaic-title-on-picture"] .mosaic > li, [data-pattern="sec-journal-mosaic-title-on-picture"] .mosaic > li:nth-child(1), [data-pattern="sec-journal-mosaic-title-on-picture"] .mosaic > li:nth-child(2) { grid-column: span 6; }
+  [data-pattern="sec-journal-mosaic-title-on-picture"] .mosaic > li:nth-child(1) { grid-column: 1 / -1; }
+  [data-pattern="sec-journal-mosaic-title-on-picture"] article { height: 340px; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-journal-mosaic-title-on-picture"] {
+    & .head { flex-direction: column; align-items: start; gap: var(--s-4); }
+    & .mosaic > li, & .mosaic > li:nth-child(1), & .mosaic > li:nth-child(2) { grid-column: 1 / -1; }
+    & article { height: 280px; padding: var(--s-4); }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-journal-mosaic-title-on-picture" class="brand-place ground-base">
+<div class="wrap">
+  <div class="head">
+    <h2 data-reveal="lines">Notes from the cellar</h2>
+    <a class="link" href="#notes" data-reveal="up">All 27 notes</a>
+  </div>
+  <ul class="mosaic" data-reveal="stagger">
+    <li><article class="ground-inverse">
+      <figure class="pic"><img src="../photos/img/m61843796-1200.webp" srcset="../photos/img/m61843796-1200.webp 1200w, ../photos/img/m61843796-1800.webp 1800w" sizes="(max-width: 639px) 130vw, 52vw" alt="Empty wine and water glasses on a white tablecloth in a dark room" loading="lazy"></figure>
+      <time datetime="2026-12-01">1 December</time>
+      <h3><a href="#glasses">Which glass for which wine, honestly</a></h3>
+    </article></li>
+    <li><article class="ground-inverse">
+      <figure class="pic"><img src="../photos/img/m61853786-1200.webp" srcset="../photos/img/m61853786-1200.webp 1200w, ../photos/img/m61853786-1800.webp 1800w" sizes="(max-width: 639px) 130vw, 42vw" alt="A cocktail on a wooden bar with string lights behind" loading="lazy"></figure>
+      <time datetime="2026-11-20">20 November</time>
+      <h3><a href="#bar">Three winter drinks at the bar</a></h3>
+    </article></li>
+    <li><article class="ground-inverse">
+      <figure class="pic"><img src="../photos/img/m61902966-1200.webp" srcset="../photos/img/m61902966-1200.webp 1200w, ../photos/img/m61902966-1800.webp 1800w" sizes="(max-width: 639px) 130vw, 42vw" alt="Small plates and a glass of dark beer on a wooden table at night" loading="lazy"></figure>
+      <time datetime="2026-11-08">8 November</time>
+      <h3><a href="#plates">The small plates are back</a></h3>
+    </article></li>
+    <li><article class="ground-inverse">
+      <figure class="pic"><img src="../photos/img/m61732695-1200.webp" srcset="../photos/img/m61732695-1200.webp 1200w, ../photos/img/m61732695-1800.webp 1800w" sizes="(max-width: 639px) 130vw, 42vw" alt="Glasses of white wine on a table in low evening light" loading="lazy"></figure>
+      <time datetime="2026-10-27">27 October</time>
+      <h3><a href="#white">Six whites from the Jura</a></h3>
+    </article></li>
+    <li><article class="ground-inverse">
+      <figure class="pic"><img src="../photos/img/m62052193-1200.webp" srcset="../photos/img/m62052193-1200.webp 1200w, ../photos/img/m62052193-1800.webp 1800w" sizes="(max-width: 639px) 130vw, 42vw" alt="Black olives in a wooden bowl with a wooden scoop" loading="lazy"></figure>
+      <time datetime="2026-10-14">14 October</time>
+      <h3><a href="#olives">Where our olives come from</a></h3>
+    </article></li>
+  </ul>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

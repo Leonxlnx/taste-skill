@@ -4,12 +4,12 @@ Every page moves, quiet pages too, and every page has one big moment. Of 93 prof
 
 ## The floor: every section
 
-- **Hero entrance.** A stagger: the headline by line, then the lead, the actions and the picture. Write `data-enter="stagger"` on the `.hero`.
-- **A reveal in every content section.** Heading lines rise from a mask, the content staggers, pictures reveal by clip or scale.
-- **Hover** on buttons, cards, links and pictures.
+- **Hero entrance.** Dealt from a deck, never chosen: the plan's `entrance` line names one `data-enter` value and the page carries exactly that one (the gate's deal-drift checks it). Of 236 studied heroes 45 have no entrance at all, 59 fade or rise plainly, 39 set their words or letters, 11 open or settle the picture, and 4 raise the headline from line masks, so the line masks are dealt rarely. Every entrance starts with the picture, takes every visible part of the hero along and is over within a second.
+- **A reveal in every content section.** The content staggers, pictures reveal by clip or scale, and the headings arrive one way a page: the plan's `headings` line deals it (a fade-up of 14px, word by word, a blur that sharpens, line masks, or headings that stand while the content moves), you write it once as `<html data-heading-reveal="…">` and `data-reveal="heading"` on every section heading. Line masks on every heading were on 88% of the built pages and are on 14% of the studied sites; they are dealt to about one page in nine.
+- **Hover** on buttons, cards and links, in colour and fill: a button changes its fill, a linked card its border and heading, a text link draws its line, an arrow moves. Of 236 studied sites 135 answer in colour or fill and 24 lift anything, so nothing lifts unless the plan's `hover layer` line deals `<html data-hovers="lift">` (linked cards rise 4px, about one page in five). A button never lifts. A picture grows in its frame only where the picture is the link.
 - **Further scroll moves are optional.** The plan offers two or three for its rows; build one where it suits the content, at a range a visitor sees (about 80px of travel or .15 of scale; a picture that scales from .93 does not count): a pinned picture sequence, a horizontal pan, a sticky stack, parallax, a grow, a display line scrub, a split headline gap, a colour wipe or a counter. The big moment comes first and is done fully. Shader and WebGL stay on tech and gaming pages.
 
-Reveal timing (the studied sites' median: 800ms, 14px, 78ms apart; the hero entrance 950ms, the middle half 525 to 1950ms): the hero entrance as a whole may run to about 1.2s; a reveal takes 600 to 900ms on `cubic-bezier(.16,1,.3,1)` (`--m-out-ease`) or `(.22,1,.36,1)` (`--m-soft-ease`), stagger 60 to 90ms, travel 16 to 32px. Never a bounce. Transform, clip and opacity only. This timing is for reveals. A dealt move keeps the range of its attribute, and the big moment its own.
+Reveal timing (the studied sites' median: 800ms, 14px, 78ms apart; the hero entrance 950ms, the middle half 525 to 1950ms): the hero entrance is over within a second; a reveal takes 600 to 900ms on the page's curve, stagger 60 to 90ms, travel 16px, and what arrives on a screen together is at most 240ms apart in all, so nothing waits invisible. The curve is dealt once a page (the plan's `curve` line, `<html data-curve="out | soft | ease">`: `cubic-bezier(.16,1,.3,1)`, `(.22,1,.36,1)` or the plain `(.25,.1,.25,1)`) and the kit sets `--m-out-ease` from it. One move on one element: no `data-reveal` inside a block that itself carries `up` or `stagger` (the travel adds up), and none on an element with a `data-scroll`. Never a bounce. Transform, clip and opacity only. This timing is for reveals. A dealt move keeps the range of its attribute, and the big moment its own.
 
 ## The peak: one big moment a page
 
@@ -28,9 +28,20 @@ Load `assets/motion/motion.css` after the component styles and `motion.js` as a 
 
 | Attribute | On | What happens |
 |---|---|---|
-| `data-enter="stagger"` | the `.hero` | Headline lines rise one after another, then each block after the h1 in its column (lead, actions), then the picture (`[data-enter-media]`) fades in as it settles from 1.08. |
-| `data-reveal="lines"` | an h2 or a statement | Its lines rise from a mask, 90ms apart. |
-| `data-reveal="up"` | one block | It rises 24px as it fades in, 800ms. |
+| `data-enter="still"` | the `.hero` | No entrance: the first frame is the finished hero. |
+| `data-enter="fade"` | the `.hero` | Every part of the hero fades in together, 500ms. |
+| `data-enter="rise"` | the `.hero` | The picture fades in at once; the headline and each block after it rise 16px, 60ms apart. |
+| `data-enter="words"` | the `.hero` | The picture fades in at once; the headline arrives word by word; the lead and actions follow. |
+| `data-enter="settle"` | the `.hero`, picture beside the type | The type stands; the picture (`[data-enter-media]`) fades in as it settles from 1.06. |
+| `data-enter="aperture"` | the `.hero`, picture beside the type | The type stands; the picture opens from a rounded window in its middle. |
+| `data-enter="product-at-work"` | a `.hero` with a product window | The window is there at once, the headline rises, and two to four parts marked `data-enter-step` inside the window land one after another. |
+| `data-enter="stagger"` | the `.hero` | The picture fades in at once; the headline lines rise from masks, 80ms apart, then each block after the h1 (lead, actions, a booking bar, a form). |
+| `data-reveal="heading"` | every section heading | It arrives the way the page says once: `<html data-heading-reveal="fade">` (fades up 14px, the default), `"words"`, `"blur"`, `"lines"` or `"none"` (the heading stands; the content moves). The plan deals the value. |
+| `data-reveal="lines"` | a statement, or a heading on a page dealt line masks | Its lines rise from a mask, 90ms apart. |
+| `data-reveal="words"` | a heading or statement | Its words arrive one after the other, each fading up a third of its height. |
+| `data-reveal="chars"` | one short display line (60 characters at most) | Its letters arrive one after the other. |
+| `data-reveal="blur"` | a heading or statement | It sharpens into place from an 8px blur over 700ms; nothing travels. |
+| `data-reveal="up"` | one block | It rises 16px as it fades in, 800ms. |
 | `data-reveal="stagger"` | a list, grid or row | Its children rise one after another, 75ms apart. |
 | `data-reveal="scale"` | a picture frame | The frame fades in while the picture settles from 1.12 inside it. |
 | `data-reveal="clip"` | a picture frame | A cover in the ground's colour draws up off the picture. |
@@ -44,15 +55,15 @@ Load `assets/motion/motion.css` after the component styles and `motion.js` as a 
 | `data-scroll="line"` | a block of two or three `[data-line]` rows at display size | The rows slide past each other, `--travel` (14vw) over one pass of the screen. |
 | `data-scroll="gap"` | a display heading: `[data-gap]`, one picture frame, `[data-gap]` | The two halves start together over the small picture and part by `--gap` (30vw) while it grows from .4. |
 | `data-scroll="open"` | a full-width picture frame | It opens from an inset, rounded window (18% and 22% in) to the full bleed; the picture settles from 1.2. |
-| `data-scroll="wipe"` | a section on its own ground | The section opens over the page as a circle growing from its top edge (`data-wipe="side"`: an edge crossing from the left). |
+| `data-scroll="wipe"` | a section on its own ground | The section opens over the page as a circle growing from its top edge (`data-wipe="side"`: an edge crossing from the left, `data-wipe="up"`: a straight edge rising from its foot). |
 | `data-scroll="sequence"` | a block holding `[data-seq-stage]` with two to six `[data-seq]` frames | The stage is pinned and each frame wipes up over the last, one screen of scroll a frame. |
 | `data-scroll="scrub"` | any block | It gets `--m-p` from 0 to 1 as it crosses the screen; write the transform in your CSS. `data-range` picks `cover` (default), `enter`, `exit` or `contain`. |
 | `data-scroll="words"` | a statement (or its `[data-words]` child) | Its words light up in reading order as it rises, from 20% to full. |
 | `data-scroll="marquee"` | a block holding `[data-marquee-track]` | The row drifts sideways (`data-speed`, 48px a second) and stops under the pointer. |
 | `data-scroll="turn"` | a section on its own ground | It arrives on the page ground (`--turn-bg`, `--turn-ink`) and turns to its own as it reaches the upper half. |
-| `.m-zoom` | a picture frame | The picture grows to 1.045 inside its frame on hover of the frame or its link. |
+| `.m-zoom` | a picture frame | The picture grows to 1.045 inside its frame on hover of its link (the frame is an `a`, sits in one, or under a `[data-hover]` parent). A picture that links nowhere stays still. |
 | `.m-line` | a text link | A line draws under it on hover. |
-| `data-hover="lift"` | a card that is no link | It lifts 4px on hover, as a linked `.card` does. Buttons lift 2px. |
+| `data-hover="lift"` | a card that is no link | It lifts 4px on hover. Linked cards lift only on a page dealt `<html data-hovers="lift">`; buttons never lift. |
 
 How it holds:
 
@@ -66,7 +77,7 @@ The library's most used moves, each as one attribute at a range a visitor sees. 
 
 | Dealt move (library kind) | Attribute | Range | Phone | Reduced motion, no script, a still |
 |---|---|---|---|---|
-| text split reveal | `data-reveal="lines"` on every heading | lines rise from a mask, 90ms apart | the same | the heading in place |
+| text split reveal | `data-reveal="heading"` on every section heading; `words`, `chars`, `blur` or `data-scroll="words"` on one statement | the page's dealt heading reveal | the same | the heading in place |
 | display line scrub (text split, scroll scrub) | `data-scroll="line"` with `[data-line]` rows | 14vw of travel a row, opposite ways | the same | the rows in place, unmoved |
 | split headline gap (scroll scrub) | `data-scroll="gap"` with two `[data-gap]` and one frame | the halves part by 30vw, the picture grows from .4 | word, picture, word, one under the other, still | word, picture, word in a row |
 | media scale | `data-scroll="grow" data-from="deep"` | scale .4 to 1 | the same | full size |

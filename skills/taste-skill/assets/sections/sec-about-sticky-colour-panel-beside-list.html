@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-action="ink" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-about-sticky-colour-panel-beside-list</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-about-sticky-colour-panel-beside-list: a panel in a deep shade of the brand colour (the accent mixed a third toward the ink, so its white text reads at
+   7:1) holds still while a long, dense list scrolls
+   beside it. The panel at columns 1-6 (CSS position: sticky, no script) carries the h2, one line and a wide crop of
+   a photograph at its foot; the list at columns 7-12 is the year's fourteen courses, each a row of name, teacher and
+   length at 16px, 48px tall, set apart by space alone, with a quiet fill under the pointer (drawn
+   12px past the row on both sides, so the words stay on the column line). One grey line over the
+   list says what it is. The list is longer than the panel, so the panel holds for about one screen of scroll. On a
+   phone the panel comes first and does not stick; the rows put the teacher and length under the name. */
+[data-pattern="sec-about-sticky-colour-panel-beside-list"] {
+  & .split { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  & .panel-c { grid-column: 1 / span 6; position: sticky; top: calc(var(--nav) + var(--s-5)); display: grid; gap: var(--s-5); padding: var(--s-7) var(--s-7) var(--s-5); border-radius: var(--r-lg); background: color-mix(in oklab, var(--accent) 66%, var(--ink)); color: var(--accent-ink); }
+  & .panel-c h2 { color: inherit; max-width: 12ch; }
+  & .panel-c p { font-size: var(--t-lead); max-width: 30ch; color: inherit; }
+  & .panel-c figure { margin: var(--s-5) 0 0; aspect-ratio: 16 / 7; overflow: clip; border-radius: var(--r-md); background: color-mix(in oklab, var(--accent-ink) 12%, var(--accent)); }
+  & .panel-c img { width: 100%; height: 100%; object-fit: cover; }
+  & .list { grid-column: 7 / span 6; }
+  & .list > p { color: var(--muted); padding-bottom: var(--s-4); }
+  & .list ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-1); }
+  & .list li { display: grid; grid-template-columns: minmax(0, 1fr) 9.5em 5.5em; column-gap: var(--s-5); align-items: center; min-height: 48px; position: relative; isolation: isolate; }
+  & .list li::before { content: ""; position: absolute; inset: 0 calc(-1 * var(--s-3)); z-index: -1; border-radius: var(--r-sm); transition: background-color var(--m-out) var(--m-ease); }
+  & .list li:hover::before { background: var(--surface); transition-duration: var(--m-in); }
+  & .list li span { color: var(--muted); }
+  & .list li span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-about-sticky-colour-panel-beside-list"] {
+    & .panel-c { padding: var(--s-6) var(--s-6) var(--s-5); }
+    & .list li { grid-template-columns: minmax(0, 1fr) auto; row-gap: 2px; padding-block: var(--s-2); }
+    & .list li span:nth-child(2) { grid-row: 2; }
+    & .list li span:last-child { grid-row: 1 / span 2; grid-column: 2; }
+  }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-about-sticky-colour-panel-beside-list"] {
+    & .split { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-7); }
+    & :is(.panel-c, .list) { grid-column: 1; }
+    & .panel-c { position: static; padding: var(--s-5); }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-about-sticky-colour-panel-beside-list" class="brand-product ground-base">
+<div class="wrap">
+  <div class="split">
+    <div class="panel-c">
+      <h2 data-reveal="lines">A school for the hands</h2>
+      <p data-reveal="up">On the island of Tysnes since 1962: week-long courses, shared meals, a bed in the old farmhouse.</p>
+      <figure data-reveal="scale"><img src="../photos/img/m61684273-1200.webp" alt="A timber workshop with benches and bent wooden hoops hanging from the beams" loading="lazy"></figure>
+    </div>
+    <div class="list">
+      <p>Fourteen courses from March to October 2027</p>
+      <ul data-list data-reveal="stagger">
+        <li><strong>Green wood chairs</strong><span>Olav Nes</span><span>2 weeks</span></li>
+        <li><strong>Bookbinding by hand</strong><span>Siri Holm</span><span>1 week</span></li>
+        <li><strong>Knife making</strong><span>Per Lunde</span><span>1 week</span></li>
+        <li><strong>Weaving on a floor loom</strong><span>Kari Dahl</span><span>3 weeks</span></li>
+        <li><strong>Timber framing</strong><span>Olav Nes</span><span>2 weeks</span></li>
+        <li><strong>Natural dyes</strong><span>Anne Brekke</span><span>1 week</span></li>
+        <li><strong>Carving for beginners</strong><span>Jon Vik</span><span>1 week</span></li>
+        <li><strong>Blacksmithing</strong><span>Per Lunde</span><span>2 weeks</span></li>
+        <li><strong>Basket making</strong><span>Kari Dahl</span><span>1 week</span></li>
+        <li><strong>Boat building</strong><span>Erik Sund</span><span>6 weeks</span></li>
+        <li><strong>Leather work</strong><span>Siri Holm</span><span>1 week</span></li>
+        <li><strong>Drawing from life</strong><span>Anne Brekke</span><span>2 weeks</span></li>
+        <li><strong>Spoon carving</strong><span>Jon Vik</span><span>2 days</span></li>
+        <li><strong>Dry stone walls</strong><span>Erik Sund</span><span>1 week</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

@@ -1,0 +1,606 @@
+{
+ "parts": [
+  {
+   "id": "footer-address-large",
+   "part": "footer",
+   "file": "assets/parts/footer-address-large.html",
+   "kinds": [
+    "service",
+    "product"
+   ],
+   "needs": {
+    "address": "one email address of at most 18 characters",
+    "invitation": "one sentence of at most 12 words",
+    "links": "3 to 5",
+    "legal": "the legal line"
+   },
+   "motion": [
+    "reveal:lines",
+    "reveal:up",
+    "hover:underline-draws"
+   ],
+   "summary": "A tall, mostly empty band. A two-line invitation in text size sits at the upper left; the email address stands at display size in the right half, a hundred pixels lower, and is the footer's one action: its underline draws from the left on hover. The few links and the legal line share one small row at the very foot. On a phone the address stays on one line at 30px under the invitation."
+  },
+  {
+   "id": "footer-capsule",
+   "part": "footer",
+   "file": "assets/parts/footer-capsule.html",
+   "kinds": [
+    "gaming",
+    "software",
+    "product"
+   ],
+   "needs": {
+    "links": "3 to 5, short",
+    "socials": "2 to 4 named channels",
+    "action": "one link of two or three words",
+    "legal": "the legal line"
+   },
+   "motion": [
+    "reveal:scale",
+    "hover:fill",
+    "hover:arrow"
+   ],
+   "summary": "The whole footer is one outlined capsule, about 920px wide, centred on the dark ground with nothing else around it. Its first row holds the name, the channels as words and one outlined pill with an arrow; its second row, set smaller, the few links and the legal line. On a phone the capsule becomes a rounded card with the same two parts stacked."
+  },
+  {
+   "id": "footer-colour-centre",
+   "part": "footer",
+   "file": "assets/parts/footer-colour-centre.html",
+   "kinds": [
+    "product",
+    "place",
+    "software"
+   ],
+   "needs": {
+    "name": "the name, one or two words",
+    "line": "one sentence of at most 10 words",
+    "links": "6 to 8, in two groups of three or four",
+    "legal": "the legal line and one or two legal links"
+   },
+   "motion": [
+    "reveal:lines",
+    "reveal:stagger",
+    "hover:underline"
+   ],
+   "summary": "The footer takes the brand ground from edge to edge: the brand colour on a lively page, the dark field on a quiet one. The name stands large in its middle with one sentence under it, centred; a short column of links sits at each side on the content edges, level with the name. The legal line closes it as one small row. On a phone the name comes first and the two columns sit side by side under it."
+  },
+  {
+   "id": "footer-ghost-name",
+   "part": "footer",
+   "file": "assets/parts/footer-ghost-name.html",
+   "kinds": [
+    "software",
+    "service",
+    "gaming"
+   ],
+   "needs": {
+    "name": "one word of 5 to 10 letters, already shown in the nav",
+    "line": "one sentence of at most 10 words",
+    "links": "6 to 8 in two groups",
+    "legal": "the legal line"
+   },
+   "motion": [
+    "reveal:stagger",
+    "hover:name-brightens",
+    "hover:underline"
+   ],
+   "summary": "A dark footer with one sentence at the left and two short link columns at the right. Under the legal row the name runs across the whole content width in heavy letters only a few percent lighter than the ground, and the page edge cuts off its lowest sixth. It is felt more than read; it brightens a little when the pointer crosses it. On a phone the name keeps the full width under the stacked links."
+  },
+  {
+   "id": "footer-ground-blocks",
+   "part": "footer",
+   "file": "assets/parts/footer-ground-blocks.html",
+   "kinds": [
+    "gaming",
+    "service",
+    "product"
+   ],
+   "needs": {
+    "name": "one short name",
+    "about": "two sentences on what and when",
+    "links": "6 to 8",
+    "legal": "the legal line"
+   },
+   "motion": [
+    "reveal:clip",
+    "hover:underline"
+   ],
+   "summary": "Three blocks side by side fill the footer from edge to edge, each on its own ground with no gap between them: the name very large on the accent, a short text on what and when on the surface tone, and the links in two columns on the base ground with the legal line at its foot. The blocks share one height and their texts start on one line. On a phone the three stack in the same order."
+  },
+  {
+   "id": "footer-numbered-index",
+   "part": "footer",
+   "file": "assets/parts/footer-numbered-index.html",
+   "kinds": [
+    "product",
+    "service",
+    "software"
+   ],
+   "needs": {
+    "links": "5 to 6 destinations of one or two words",
+    "contact": "the town, the hours and one contact link",
+    "legal": "the legal line and two or three legal links"
+   },
+   "motion": [
+    "reveal:stagger",
+    "hover:row-indents-arrow-appears"
+   ],
+   "summary": "The site's few destinations are the footer: six links set at display size, numbered 1 to 6, one per row in the right half; the name, one line and where to find it sit small in the left third. On hover a row moves 12px in and its arrow appears. The legal line and the social links close it as one quiet row."
+  },
+  {
+   "id": "footer-one-row",
+   "part": "footer",
+   "file": "assets/parts/footer-one-row.html",
+   "kinds": [
+    "software",
+    "product",
+    "gaming",
+    "service"
+   ],
+   "needs": {
+    "links": "3 to 5, one word each",
+    "legal": "the legal line",
+    "name": "the name as text or a small mark"
+   },
+   "motion": [
+    "hover:underline"
+   ],
+   "summary": "The whole footer is one row 72px tall on the page's own ground, with nothing above it: the name at the left edge, the few links in the middle of the page, the legal line at the right edge, all in small text on one baseline. No band, no columns, no second row. On a phone it becomes three short centred lines."
+  },
+  {
+   "id": "footer-outline-name",
+   "part": "footer",
+   "file": "assets/parts/footer-outline-name.html",
+   "kinds": [
+    "place",
+    "product"
+   ],
+   "needs": {
+    "name": "one short word, 4 to 8 letters",
+    "plaque": "three or four words: what the house is and since when",
+    "links": "5 to 6",
+    "legal": "the legal line"
+   },
+   "motion": [
+    "reveal:up",
+    "hover:name-fills",
+    "hover:underline"
+   ],
+   "summary": "On the dark ground a row of links, then the name drawn across the whole content width as outlines in the accent, one hairline thick, with the ground inside the letters. A small filled plaque hangs under the middle of the word and says what the house is. Hovering the name fills the letters. The hours and the legal line sit at the two ends of the last row."
+  },
+  {
+   "id": "footer-photo-ground",
+   "part": "footer",
+   "file": "assets/parts/footer-photo-ground.html",
+   "kinds": [
+    "place"
+   ],
+   "needs": {
+    "photo": "one calm landscape photograph of the place, sky or water in the upper half",
+    "contact": "where it is in one line and one email address",
+    "season": "two short lines on when it is open or how to get there",
+    "links": "4 to 6",
+    "legal": "the legal line"
+   },
+   "motion": [
+    "reveal:up",
+    "hover:underline"
+   ],
+   "summary": "The place itself is the footer's ground: one landscape photograph, full width and about 600px tall, darkened from the foot upward. The name stands large at the lower left with where it is and its email under it in text size; two lines on the season and one link sit at the lower right on the same fade; the links and the legal line run along the very foot. On a phone the photograph is a 4:5 portrait and everything stacks on the fade."
+  },
+  {
+   "id": "footer-place-run",
+   "part": "footer",
+   "file": "assets/parts/footer-place-run.html",
+   "kinds": [
+    "place",
+    "service"
+   ],
+   "needs": {
+    "places": "6 to 12 towns, branches or venues, one or two words each",
+    "links": "4 to 6",
+    "legal": "the legal line"
+   },
+   "motion": [
+    "reveal:lines",
+    "hover:others-dim"
+   ],
+   "summary": "On the dark ground, centred: the name small, then every place the house has as one run of large light type, parted by dots and wrapping over two or three centred lines; each name is a link, and one not yet open carries a small word after it. Hovering one name dims the others. A row of links and the legal line sit under it."
+  },
+  {
+   "id": "footer-place-thumbs",
+   "part": "footer",
+   "file": "assets/parts/footer-place-thumbs.html",
+   "kinds": [
+    "place"
+   ],
+   "needs": {
+    "places": "5 to 8 houses, each with one landscape photograph in one picture language and a name of one or two words",
+    "links": "4 to 6",
+    "legal": "the legal line",
+    "pictures": "small files: each is shown about 200px wide"
+   },
+   "motion": [
+    "reveal:stagger",
+    "hover:picture-grows",
+    "hover:underline"
+   ],
+   "summary": "The footer opens with every house of the group as a small photograph with its name under it: six frames in one row across the content width on the dark ground, each a link. Under them the group's name stands at the left with the links in a row at the right, and the legal line closes it. On hover a picture grows a little inside its frame. On a phone the frames form two columns."
+  },
+  {
+   "id": "footer-right-block",
+   "part": "footer",
+   "file": "assets/parts/footer-right-block.html",
+   "kinds": [
+    "place",
+    "service"
+   ],
+   "needs": {
+    "places": "2 to 4 shops or rooms, each with where it is and what it is in two short lines",
+    "hours": "one sentence with the hours they share",
+    "links": "3 to 5",
+    "legal": "the legal line"
+   },
+   "motion": [
+    "reveal:stagger",
+    "hover:underline"
+   ],
+   "summary": "A plain band on the surface tone whose left half stays empty but for the name at the top and the legal line at the foot. Everything else is one block that starts right of the middle: the shops as a list, each under a short ink stroke with where it is in two lines, then one sentence with the hours they share and the few links in a row. 160px of air stands above the block. On a phone the block takes the full width under the name."
+  },
+  {
+   "id": "footer-services-list",
+   "part": "footer",
+   "file": "assets/parts/footer-services-list.html",
+   "kinds": [
+    "service",
+    "place"
+   ],
+   "needs": {
+    "services": "3 or 4 services of one to three words",
+    "links": "4 to 6 small links",
+    "contact": "one email address and where the office is in one line",
+    "legal": "the legal line"
+   },
+   "motion": [
+    "reveal:stagger",
+    "hover:arrow-slides",
+    "hover:underline"
+   ],
+   "summary": "The offer returns at the end of the page: the three or four services stand as a list at 32px in the middle columns, each with an arrow at the end of its row that slides on hover. The small site links form a narrow column at the left edge and the contact a block at the right edge, both in small text and level with the first service. The legal line closes it. On a phone the services come first."
+  },
+  {
+   "id": "footer-stepped-edge",
+   "part": "footer",
+   "file": "assets/parts/footer-stepped-edge.html",
+   "kinds": [
+    "gaming",
+    "software",
+    "product",
+    "service"
+   ],
+   "needs": {
+    "name": "the name, one or two words",
+    "line": "one sentence of at most 10 words",
+    "links": "6 to 8 in two groups, no column headings",
+    "legal": "the legal line",
+    "before": "the section before it sits on the page ground with nothing in its last 24px"
+   },
+   "motion": [
+    "reveal:stagger",
+    "hover:underline"
+   ],
+   "summary": "The footer does not begin with a straight line: its top edge is a stair of six equal steps that climbs from left to right across the whole width, cut out of the footer's own ground so the page shows above it. Below the stair it is plain: the name large at the left with one sentence, two short link columns at the right, the legal line at the foot. On a phone the stair has four lower steps and the links stand in two columns under the name."
+  },
+  {
+   "id": "footer-vertical-name",
+   "part": "footer",
+   "file": "assets/parts/footer-vertical-name.html",
+   "kinds": [
+    "place",
+    "product",
+    "service"
+   ],
+   "needs": {
+    "name": "one or two words, up to about 14 letters",
+    "links": "two or three groups of 3 to 5 links",
+    "legal": "the legal line and two legal links"
+   },
+   "motion": [
+    "reveal:clip",
+    "reveal:stagger",
+    "hover:underline"
+   ],
+   "summary": "The name stands on its side: set in the display face, turned 90 degrees, it runs the whole height of the footer along the left edge and reads from the bottom up. To its right, from the middle of the page, three groups of links, and under them the hours and the legal line. On a phone the name keeps its place at the left at half the size and the groups stack beside it."
+  },
+  {
+   "id": "nav-action-block",
+   "part": "nav",
+   "file": "assets/parts/nav-action-block.html",
+   "kinds": [
+    "place",
+    "service",
+    "product",
+    "gaming"
+   ],
+   "needs": {
+    "links": "4 to 5",
+    "action": "two or three words",
+    "hero": "a photograph or a dark ground the bar lies over"
+   },
+   "motion": [
+    "scroll:solid-after-hero",
+    "hover:arrow",
+    "menu:sheet"
+   ],
+   "summary": "A plain bar whose action is not a button but a block: as tall as the bar, flush to the top and to the right screen edge, in the accent with an arrow. The bar is clear over the hero and takes the page ground once the hero has passed; the block keeps its colour in both states. On a phone the block is the bar's right third."
+  },
+  {
+   "id": "nav-action-stays",
+   "part": "nav",
+   "file": "assets/parts/nav-action-stays.html",
+   "kinds": [
+    "place",
+    "service",
+    "software",
+    "product"
+   ],
+   "needs": {
+    "links": "3 to 5",
+    "action": "the page's one action"
+   },
+   "motion": [
+    "scroll:links-fade",
+    "menu:dropdown",
+    "hover:underline"
+   ],
+   "summary": "At the top of the page a plain row with no ground: the name, the links, the action as a pill at the right. After the first 100px the name and the links fade out and only the pill stays fixed at the top right, with a round menu button beside it that brings the links back as a small dropdown. On a phone the name stays too and the row takes the page ground once the page has moved, so nothing floats over the text."
+  },
+  {
+   "id": "nav-booking-bar",
+   "part": "nav",
+   "file": "assets/parts/nav-booking-bar.html",
+   "kinds": [
+    "place"
+   ],
+   "needs": {
+    "links": "3 to 4",
+    "form": "arrival, departure and guests, sent to the booking page",
+    "action": "Book"
+   },
+   "motion": [
+    "hover:fill",
+    "menu:sheet",
+    "form:error-under-bar"
+   ],
+   "summary": "The booking fields are the bar: the name at the left, then arrival, departure and guests as three quiet cells in one filled group with the Book button closing it, and three plain links at the right. A wrong date range is named in a line under the group. On a phone the bar keeps the name and Book, which opens a sheet with the same fields stacked above the links."
+  },
+  {
+   "id": "nav-capsule",
+   "part": "nav",
+   "file": "assets/parts/nav-capsule.html",
+   "kinds": [
+    "product",
+    "place"
+   ],
+   "needs": {
+    "links": "6 to 8 behind the menu",
+    "wordmark": "short",
+    "hero": "a home page that carries the shop's main routes itself"
+   },
+   "motion": [
+    "menu:capsule-opens-down",
+    "hover:fill"
+   ],
+   "summary": "A narrow dark capsule, 600px wide, floating 16px under the top edge and centred: the menu button at its left, the wordmark in its middle, the bag with its count at its right. Nothing else. The menu opens as a card of the same width directly under it, with the shop's routes in two columns."
+  },
+  {
+   "id": "nav-colour-bands",
+   "part": "nav",
+   "file": "assets/parts/nav-colour-bands.html",
+   "kinds": [
+    "place",
+    "service",
+    "product",
+    "gaming"
+   ],
+   "needs": {
+    "links": "4 to 5 short words",
+    "action": 1,
+    "palette": "an accent that reads in five tints"
+   },
+   "motion": [
+    "hover:band-widens",
+    "hover:arrow",
+    "menu:bands-fill-the-screen"
+   ],
+   "summary": "The bar is a strip of colour bands across the full width: the name, then one band per destination in five tints of the accent, then the action as a dark block with an arrow flush to the right edge. The band under the pointer widens. On a phone the menu opens the bands as five full-width rows that fill the screen."
+  },
+  {
+   "id": "nav-corner-stack",
+   "part": "nav",
+   "file": "assets/parts/nav-corner-stack.html",
+   "kinds": [
+    "service",
+    "product",
+    "place"
+   ],
+   "needs": {
+    "links": "5 to 6",
+    "wordmark": true,
+    "hero": "its words start below the link column or right of it"
+   },
+   "motion": [
+    "hover:indent",
+    "menu:full-sheet"
+   ],
+   "summary": "No bar: the links stand one under another as a small column at the top left, the wordmark large in the opposite corner, both on the page ground and both scrolling away with the first screen. On a phone the wordmark and the word Menu, which opens a full sheet of large links."
+  },
+  {
+   "id": "nav-corners",
+   "part": "nav",
+   "file": "assets/parts/nav-corners.html",
+   "kinds": [
+    "service",
+    "place",
+    "product"
+   ],
+   "needs": {
+    "links": "4 to 6 behind the word Menu",
+    "hero": "a full-bleed photograph or a plain ground; no bar is drawn"
+   },
+   "motion": [
+    "scroll:ink-follows-section",
+    "menu:full-overlay",
+    "hover:underline"
+   ],
+   "summary": "No bar and no ground: the name fixed in the top left corner, the words Menu and Contact fixed in the top right, both taking the ink of the section under them, light over a photograph or a dark ground and dark over a light one. Menu opens a full dark overlay with the destinations at display size."
+  },
+  {
+   "id": "nav-dock-bottom",
+   "part": "nav",
+   "file": "assets/parts/nav-dock-bottom.html",
+   "kinds": [
+    "product",
+    "place",
+    "service"
+   ],
+   "needs": {
+    "links": "3 to 4",
+    "action": 1,
+    "sections": "an id per link, so the dock can mark where the page is"
+   },
+   "motion": [
+    "enter:rise",
+    "scroll:current-link",
+    "hover:fill",
+    "menu:sheet-from-below"
+   ],
+   "summary": "No bar at the top, only the name in the left corner and one quiet word in the right, both scrolling away with the page: the navigation is a dark pill docked at the bottom centre of the screen, with the round initial, three or four links, and the one action; the link of the section on view carries a short line. On a phone the dock spans the width and its menu opens upward as a rounded sheet."
+  },
+  {
+   "id": "nav-edge-tab",
+   "part": "nav",
+   "file": "assets/parts/nav-edge-tab.html",
+   "kinds": [
+    "place",
+    "service"
+   ],
+   "needs": {
+    "links": "3 to 5",
+    "action": "one short booking action",
+    "hero": "a photograph the bar lies over"
+   },
+   "motion": [
+    "scroll:solid-after-hero",
+    "scroll:hide-on-scroll",
+    "hover:tab-slides-out",
+    "menu:sheet"
+   ],
+   "summary": "A quiet bar with no button, clear over the hero photograph and solid once the hero has passed; it leaves on the way down and returns on the way up. The booking action lives outside the bar as an upright tab fixed to the right screen edge at mid height, always in reach. On a phone the tab is a bar across the foot."
+  },
+  {
+   "id": "nav-pills-row",
+   "part": "nav",
+   "file": "assets/parts/nav-pills-row.html",
+   "kinds": [
+    "place",
+    "product",
+    "gaming",
+    "service"
+   ],
+   "needs": {
+    "links": "3 to 5",
+    "action": 1,
+    "note": "at most six pills in all"
+   },
+   "motion": [
+    "scroll:ground-slides-in",
+    "hover:pill-fills",
+    "menu:sheet"
+   ],
+   "summary": "No bar: the name stands alone at the left and every destination is its own outlined pill in a centred row, the page you are on filled, the action a pill in the accent at the right. Once the page moves, a ground slides in behind the row so the pills stay readable over what passes. On a phone one Menu pill opens the others as a stack of large pills on a sheet."
+  },
+  {
+   "id": "nav-sidebar-left",
+   "part": "nav",
+   "file": "assets/parts/nav-sidebar-left.html",
+   "kinds": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "needs": {
+    "links": "6 to 10 in two groups",
+    "action": 1,
+    "layout": "the page's grid starts right of the 248px column"
+   },
+   "motion": [
+    "hover:fill",
+    "menu:sheet"
+   ],
+   "summary": "The navigation as a fixed column at the left edge on a quiet fill: the logo on top, two groups of links with small one-colour icons, sign-in and the action at the foot. The page's content starts right of it. Under 1024 it becomes a top bar whose menu button opens the same column as a sheet."
+  },
+  {
+   "id": "nav-tall-header",
+   "part": "nav",
+   "file": "assets/parts/nav-tall-header.html",
+   "kinds": [
+    "place",
+    "product"
+   ],
+   "needs": {
+    "links": "4 to 6",
+    "mark": "the house's mark or its initial",
+    "hero": "starts under a 208px header"
+   },
+   "motion": [
+    "scroll:slim-bar-returns-on-the-way-up",
+    "hover:underline",
+    "menu:sheet"
+   ],
+   "summary": "A tall, centred header that belongs to the page: the round mark, the name under it, and one centred row of links, 208px in all, scrolling away with the first screen. Further down, a slim bar with the name, the same links and the action slides in whenever the visitor scrolls back up."
+  },
+  {
+   "id": "nav-two-rows",
+   "part": "nav",
+   "file": "assets/parts/nav-two-rows.html",
+   "kinds": [
+    "service",
+    "place",
+    "product"
+   ],
+   "needs": {
+    "links": "4 to 6",
+    "utility": "a phone number and two or three facts or secondary links",
+    "action": 1
+   },
+   "motion": [
+    "scroll:utility-row-leaves",
+    "hover:underline",
+    "menu:sheet"
+   ],
+   "summary": "Two rows. A thin utility row on the surface fill carries what a caller needs first: the areas served and the hours at the left, the phone number at the right. Under it the main row with the name, the links and the action. The utility row scrolls away with the page; the main row stays. On a phone the utility facts move into the menu sheet and the phone number stays in the bar."
+  },
+  {
+   "id": "nav-words-collapse",
+   "part": "nav",
+   "file": "assets/parts/nav-words-collapse.html",
+   "kinds": [
+    "place",
+    "service"
+   ],
+   "needs": {
+    "links": "4 to 5 short words",
+    "action": 1,
+    "fact": "today's hours"
+   },
+   "motion": [
+    "scroll:collapse-scrub",
+    "hover:underline",
+    "menu:sheet"
+   ],
+   "summary": "A tall header: the name, today's hours and the ticket button on one line, and under it the destinations as five large words across the width. Over the first 96px of scroll the words shrink and rise into the line above, so the header ends as one slim bar; scrolling back opens it again."
+  }
+ ]
+}

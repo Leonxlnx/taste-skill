@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-product-tour-overview-map-and-detail</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-product-tour-overview-map-and-detail: the whole screen small, one part of it large. Columns 1 to 4 hold the h2,
+   a small outline of the app's screen (pale blocks, no words) in which the chosen part is filled with the accent,
+   and under it three choices (the chosen one in full ink), each a name and one sentence. Columns 6 to 12 hold that part alone at full size as
+   real UI on the surface fill: a list of projects, a week of tasks or the activity log. Choosing a part moves the
+   fill on the outline and swaps the large view. Radios and CSS, so it works without script. On a phone the heading,
+   the outline and the choices come first and the large view follows at the full width. */
+[data-pattern="sec-product-tour-overview-map-and-detail"] {
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: stretch; }
+  & .text { grid-column: 1 / span 4; }
+  & h2 { text-wrap: balance; }
+  & .plan { display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 6px; width: 200px; aspect-ratio: 16 / 10; margin-top: var(--s-8); padding: 8px; border-radius: var(--r-sm); background: var(--surface); }
+  & .plan i { border-radius: 3px; background: color-mix(in oklab, var(--ink) 12%, var(--surface)); transition: background-color var(--m-state) var(--m-ease); }
+  &:has(#om-1:checked) .plan i:nth-child(1), &:has(#om-2:checked) .plan i:nth-child(2), &:has(#om-3:checked) .plan i:nth-child(3) { background: var(--accent); }
+  & .parts { display: grid; gap: var(--s-2); margin-top: var(--s-6); }
+  & .parts label { position: relative; display: grid; gap: 2px; padding: var(--s-3) 0; cursor: pointer; color: var(--muted); transition: color var(--m-state) var(--m-ease); }
+  & .parts label b { font-size: var(--t-card); font-weight: 500; transition: color var(--m-state) var(--m-ease); }
+  & .parts label:has(input:checked) b { font-weight: 600; }
+  & .parts label:has(input:checked) span { color: var(--ink); }
+  & .parts label:is(:hover, :has(input:checked)) b { color: var(--ink); }
+  & .parts input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+  & .parts label:has(input:focus-visible) { outline: 2px solid var(--action); outline-offset: 2px; border-radius: var(--r-sm); }
+  & .large { grid-column: 6 / -1; display: grid; padding: var(--s-8); border-radius: var(--r-lg); background: var(--surface); }
+  & .view { grid-area: 1 / 1; align-self: center; display: grid; gap: var(--s-2); padding: var(--s-5); border-radius: var(--r-md); background: var(--bg); font-size: 14px; line-height: 1.4; font-variant-numeric: tabular-nums; visibility: hidden; opacity: 0; transition: opacity var(--m-out) var(--m-out-ease), visibility 0s linear var(--m-out); }
+  &:has(#om-1:checked) .view:nth-child(1), &:has(#om-2:checked) .view:nth-child(2), &:has(#om-3:checked) .view:nth-child(3) { visibility: visible; opacity: 1; transition-delay: 0s; }
+  & .ttl { display: flex; justify-content: space-between; padding: 0 var(--s-3) var(--s-3); font-weight: 600; }
+  & .ttl span { font-weight: 400; color: var(--muted); }
+  & .item { display: grid; grid-template-columns: minmax(0, 1fr) 120px 72px; align-items: center; gap: var(--s-4); min-height: 48px; padding: 0 var(--s-3); border-radius: var(--r-sm); }
+  & .item.on { background: var(--surface); }
+  & .item > :last-child { text-align: right; color: var(--muted); }
+  & .meter { height: 6px; border-radius: 3px; background: var(--surface); overflow: hidden; }
+  & .item.on .meter { background: color-mix(in oklab, var(--ink) 12%, var(--surface)); }
+  & .meter i { display: block; width: var(--v); height: 100%; border-radius: 3px; background: var(--ink); }
+  & .who { color: var(--muted); }
+  & .tick { display: inline-block; width: 16px; height: 16px; margin-right: var(--s-3); vertical-align: -3px; border-radius: 4px; box-shadow: inset 0 0 0 1.5px var(--line-strong); }
+  & .tick.done { background: var(--accent); box-shadow: none; }
+  & .done-text { color: var(--muted); }
+  & .item > :first-child { display: flex; align-items: center; min-width: 0; }
+  & .tick { flex: none; }
+}
+@media (max-width: 1099px) {
+  [data-pattern="sec-product-tour-overview-map-and-detail"] {
+    & .cols { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-7); }
+    & :is(.text, .large) { grid-column: 1; }
+    & .plan { margin-top: var(--s-6); }
+  }
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-product-tour-overview-map-and-detail"] {
+    & .large { padding: var(--s-4); }
+    & .view { padding: var(--s-4) var(--s-3); align-self: start; }
+    & .item { grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-3); padding: 0 var(--s-2); }
+    & .item > :nth-child(2):not(.meter) { display: none; }
+    & .item .meter { display: none; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-product-tour-overview-map-and-detail" class="brand-sw ground-base">
+<div class="wrap"><div class="cols">
+    <div class="text">
+      <h2 data-reveal="lines">Three parts, nothing hidden</h2>
+      <div data-reveal="up">
+        <div class="plan" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="parts" role="radiogroup" aria-label="Part of the screen">
+          <label><input type="radio" name="om" id="om-1"><b>Projects</b><span>Every job and how far along it is.</span></label>
+          <label><input type="radio" name="om" id="om-2" checked><b>This week</b><span>What is due, and who has it.</span></label>
+          <label><input type="radio" name="om" id="om-3"><b>Activity</b><span>Who changed what, newest first.</span></label>
+        </div>
+      </div>
+    </div>
+    <div class="large" data-reveal="up">
+      <div class="view" role="img" aria-label="Projects: four jobs with their progress">
+        <p class="ttl">Projects<span>4 open</span></p>
+        <p class="item on"><span>Harbour office fit-out</span><span class="meter" style="--v:72%"><i></i></span><span>72%</span></p>
+        <p class="item"><span>Lindgren house</span><span class="meter" style="--v:40%"><i></i></span><span>40%</span></p>
+        <p class="item"><span>School gym roof</span><span class="meter" style="--v:15%"><i></i></span><span>15%</span></p>
+        <p class="item"><span>Mill Lane flats</span><span class="meter" style="--v:90%"><i></i></span><span>90%</span></p>
+      </div>
+      <div class="view" role="img" aria-label="This week: four tasks, two done, with the person who has each">
+        <p class="ttl">This week<span>2 of 4 done</span></p>
+        <p class="item"><span class="done-text"><i class="tick done"></i>Order the glass partitions</span><span class="who">Sara</span><span>Mon</span></p>
+        <p class="item"><span class="done-text"><i class="tick done"></i>Sign off the lighting plan</span><span class="who">Jonas</span><span>Tue</span></p>
+        <p class="item on"><span><i class="tick"></i>Electrician on site</span><span class="who">Amir</span><span>Thu</span></p>
+        <p class="item"><span><i class="tick"></i>Send the weekly report</span><span class="who">Sara</span><span>Fri</span></p>
+      </div>
+      <div class="view" role="img" aria-label="Activity: the three latest changes">
+        <p class="ttl">Activity<span>Today</span></p>
+        <p class="item on"><span>Amir moved the electrician to Thursday</span><span></span><span>09:12</span></p>
+        <p class="item"><span>Sara added two photos of the floor</span><span></span><span>08:40</span></p>
+        <p class="item"><span>Jonas signed off the lighting plan</span><span></span><span>Tue</span></p>
+      </div>
+    </div>
+  </div></div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

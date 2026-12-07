@@ -71,7 +71,7 @@
 //
 // ── Timing (desktop 1440x900, hold 1, life 0.26, on 6, land 0.86) ──────────────────────────────────
 // A new word starts every life/on (0.043 of the hold). It appears at 0.4 of its largest size (never under
-// 24px of type), fades in over the first 12% of its life while it grows past half its size, stays in full
+// 24px of type), fades in over the first 24% of its life while it grows past half its size, stays in full
 // ink to 68%, and fades out over the rest while it grows to its largest size, whole on screen. Its growth
 // is quick out of the point and slows toward the rim, so no word is small for more than a beat.
 //   0%      the line and the button at the lower left; five words in flight (the stream started before
@@ -106,7 +106,9 @@
   const M0 = 0.4;         // a word's size when it appears, as a share of its largest
   const MIN_PX = 24;      // and never under this many px of type
   const END_PX = 28;      // a word whose largest size would be under this skips its turn
-  const IN = 0.12, OUT = 0.68;      // a word fades in over the first 12% of its life, out from 68%
+  // a word fades in over the first 24% of its life (0.06 of the hold: over 12% a word passed .64 of its opacity in one
+  // 20px step of the wheel, motion-audit-2 S3), out from 68%
+  const IN = 0.24, OUT = 0.68;
   const LAST = 0.62;      // the last wave flies faster (down to this share of a life) so it ends at 100%
   const H0 = 0.3, H_LIFE = 0.22;    // the heading's first size, and the share of the hold it flies for
   const ease = (u) => 1 - Math.pow(1 - u, 2.6);   // quick out of the point, slow toward the rim

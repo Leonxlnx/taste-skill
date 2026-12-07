@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-contact-side-drawer-form</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-contact-side-drawer-form: contact for a page with no room for a form. On the page only a short band: the
+   heading on columns 1 to 6, and on 8 to 12 one line, the button and the reply time. The button opens the form in a
+   drawer from the right (a modal dialog, 560px, the page dimmed behind it): its title and a close button at the top,
+   four fields, the send button pinned to the drawer's foot. It slides in by its width in 320ms, ease-out, and out in
+   200ms; focus goes to the first field, stays inside the drawer, and returns to the button on close; Escape and a
+   click on the dim close it. After sending, the drawer shows the sent line. Without script there is no drawer: the
+   same form shows under the band as a plain form. On a phone the drawer is a sheet from the bottom. */
+[data-pattern="sec-contact-side-drawer-form"] {
+  & .band { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: start; }
+  & .band h2 { grid-column: 1 / span 6; }
+  & .band .act { grid-column: 8 / -1; display: grid; gap: var(--s-5); justify-items: start; margin-top: 0; }
+  & .band .act > p:first-child { font-size: var(--t-lead); max-width: 34ch; }
+  & .band .act .terms { margin: 0; color: var(--muted); }
+  & [data-open] { display: none; }
+  &[data-drawer] [data-open] { display: inline-flex; }
+  & .inline { margin-top: var(--head-gap); max-width: 640px; }
+  &[data-drawer] .inline { display: none; }
+  & .form { border: 0; background: none; padding: 0; }
+  & .form .field textarea { min-height: 136px; }
+  & .btn[aria-busy="true"] { opacity: .72; cursor: progress; }
+}
+[data-pattern="sec-contact-side-drawer-form"] .drawer { position: fixed; inset: 0 0 0 auto; width: min(560px, 100vw); max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; border-radius: var(--r-lg) 0 0 var(--r-lg); background: var(--bg); color: var(--ink); overflow: hidden; }
+[data-pattern="sec-contact-side-drawer-form"] .drawer[open] { display: flex; flex-direction: column; }
+[data-pattern="sec-contact-side-drawer-form"] .drawer::backdrop { background: rgb(10 10 12 / .42); }
+[data-pattern="sec-contact-side-drawer-form"] .drawer .top { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); padding: var(--s-5) var(--s-5) var(--s-5) var(--s-7); }
+[data-pattern="sec-contact-side-drawer-form"] .drawer .top h3 { font-size: var(--t-lead); font-weight: 500; }
+[data-pattern="sec-contact-side-drawer-form"] .drawer .shut { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: var(--r-btn); background: none; color: var(--ink); cursor: pointer; }
+[data-pattern="sec-contact-side-drawer-form"] .drawer .shut:hover { background: var(--surface); }
+[data-pattern="sec-contact-side-drawer-form"] .drawer .shut svg { width: 20px; height: 20px; }
+[data-pattern="sec-contact-side-drawer-form"] .drawer .body { flex: 1; overflow-y: auto; padding: 0 var(--s-7) var(--s-6); overscroll-behavior: contain; }
+[data-pattern="sec-contact-side-drawer-form"] .drawer .body > p { color: var(--muted); margin-bottom: var(--s-6); max-width: 40ch; }
+[data-pattern="sec-contact-side-drawer-form"] .drawer .form { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(4, auto) 1fr; gap: var(--s-5); border: 0; background: none; padding: 0; min-height: 100%; }
+[data-pattern="sec-contact-side-drawer-form"] .drawer .foot { position: sticky; bottom: 0; align-self: end; margin: 0 calc(-1 * var(--s-7)) calc(-1 * var(--s-6)); padding: var(--s-5) var(--s-7) var(--s-6); background: var(--bg); display: grid; gap: var(--s-2); }
+[data-pattern="sec-contact-side-drawer-form"] .drawer .foot .btn { width: 100%; }
+[data-pattern="sec-contact-side-drawer-form"] .drawer .foot .terms { margin: 0; color: var(--muted); }
+@media (max-width: 1023px) {
+  [data-pattern="sec-contact-side-drawer-form"] .band { row-gap: var(--s-6); }
+  [data-pattern="sec-contact-side-drawer-form"] :is(.band h2, .band .act) { grid-column: 1 / -1; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-contact-side-drawer-form"] .band .act .btn { width: 100%; }
+  [data-pattern="sec-contact-side-drawer-form"] .band .act { justify-items: stretch; }
+  [data-pattern="sec-contact-side-drawer-form"] .drawer { inset: auto 0 0 0; width: 100vw; height: 92dvh; border-radius: var(--r-lg) var(--r-lg) 0 0; }
+  [data-pattern="sec-contact-side-drawer-form"] .drawer .top { padding: var(--s-4) var(--s-3) var(--s-4) var(--s-5); }
+  [data-pattern="sec-contact-side-drawer-form"] .drawer .body { padding: 0 var(--s-5) var(--s-5); }
+  [data-pattern="sec-contact-side-drawer-form"] .drawer .foot { margin: 0 calc(-1 * var(--s-5)) calc(-1 * var(--s-5)); padding: var(--s-4) var(--s-5) var(--s-5); }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-contact-side-drawer-form" class="brand-sw ground-surface">
+  <div class="wrap">
+    <div class="band">
+      <h2 data-reveal="lines">Moving payroll before April?</h2>
+      <div class="act" data-reveal="up">
+        <p>Tell us how many people you pay and from which system. A payroll specialist writes back with a plan for the switch.</p>
+        <button class="btn btn--primary" type="button" data-open aria-haspopup="dialog" aria-expanded="false" aria-controls="sd-drawer">Get an answer</button>
+        <p class="terms">A reply within one working day.</p>
+      </div>
+    </div>
+    <div class="inline" data-drawer-content>
+      <h3 class="sr-only" id="sd-title">Write to a payroll specialist</h3>
+      <form class="form" action="mailto:switch@paystream.example" method="post" enctype="text/plain" data-endpoint="" data-sent="Your note is with our payroll team. A specialist replies within one working day." novalidate>
+        <div class="field"><label for="sd-name">Name</label>
+          <input id="sd-name" name="name" type="text" autocomplete="name" required aria-describedby="sd-name-err">
+          <p class="field__error" id="sd-name-err" hidden>Write your name.</p></div>
+        <div class="field"><label for="sd-email">Work email</label>
+          <input id="sd-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="sd-email-err">
+          <p class="field__error" id="sd-email-err" hidden>Write an email address with an @, like name@company.com.</p></div>
+        <div class="field"><label for="sd-size">People on payroll</label>
+          <select id="sd-size" name="people"><option>1 to 25</option><option>26 to 100</option><option>101 to 500</option><option>More than 500</option></select></div>
+        <div class="field field--full"><label for="sd-msg">Which system you use today</label>
+          <textarea id="sd-msg" name="message" rows="4"></textarea></div>
+        <div class="foot"><button class="btn btn--primary" type="submit">Send to payroll</button><p class="terms">Opens your email with the note filled in.</p>
+          <p class="form__status" role="status" data-form-status></p></div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+<script type="module">import { forms } from '../motion/parts/form-states/forms.js'; forms();</script>
+<script type="module">
+for (const root of document.querySelectorAll('[data-pattern="sec-contact-side-drawer-form"]')) {
+  const open = root.querySelector('[data-open]'), content = root.querySelector('[data-drawer-content]');
+  const dialog = document.createElement('dialog');
+  dialog.className = 'drawer ground-base'; dialog.id = open.getAttribute('aria-controls');
+  dialog.setAttribute('aria-labelledby', 'sd-title');
+  const title = content.querySelector('h3'); title.classList.remove('sr-only');
+  const top = document.createElement('div'); top.className = 'top';
+  const shut = document.createElement('button'); shut.type = 'button'; shut.className = 'shut'; shut.setAttribute('aria-label', 'Close');
+  shut.innerHTML = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg>';
+  top.append(title, shut);
+  const body = document.createElement('div'); body.className = 'body';
+  const lead = document.createElement('p'); lead.textContent = 'Four lines are enough. We read every note ourselves.';
+  body.append(lead, content.querySelector('form'));
+  dialog.append(top, body);
+  root.append(dialog);
+  root.setAttribute('data-drawer', '');
+  const phone = matchMedia('(max-width: 639px)'), still = matchMedia('(prefers-reduced-motion: reduce)');
+  const slide = (closing) => dialog.animate(
+    [{ transform: phone.matches ? 'translateY(100%)' : 'translateX(100%)' }, { transform: 'none' }],
+    { duration: still.matches ? 0 : closing ? 200 : 320, direction: closing ? 'reverse' : 'normal', easing: closing ? 'cubic-bezier(.4,0,1,1)' : 'cubic-bezier(.16,1,.3,1)', fill: 'both' });
+  let busy = false;
+  open.addEventListener('click', () => {
+    dialog.showModal(); open.setAttribute('aria-expanded', 'true');
+    slide(false); dialog.querySelector('input')?.focus();
+  });
+  const close = async () => {
+    if (busy || !dialog.open) return;
+    busy = true; await slide(true).finished; dialog.close(); busy = false;
+    open.setAttribute('aria-expanded', 'false'); open.focus();
+  };
+  shut.addEventListener('click', close);
+  dialog.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
+  dialog.addEventListener('click', (e) => { if (e.target === dialog) { const r = dialog.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) close(); } });
+  dialog.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab') return;
+    const c = [...dialog.querySelectorAll('button:not([disabled]), a[href], input, select, textarea')].filter((x) => x.offsetParent !== null);
+    const first = c[0], last = c.at(-1);
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+}
+</script>
+</body>
+</html>

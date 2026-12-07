@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-menu-offer-rows-open-as-they-pass</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-menu-offer-rows-open-as-they-pass: services as a stack of bars that open one at a time with the scroll. Each service is a
+   bar (its name at the left, the starting fee at the right) and a panel under it: two lines on what it is, three
+   things it includes, a link. With the script, only the service whose share of the stack holds the middle of the
+   screen is open, as a dark card; the others are quiet grey bars. One is always open and every panel has the same
+   height, so the stack never changes its height and nothing below it moves. Without the script, and under reduced
+   motion, every panel is open: the finished section. */
+[data-pattern="sec-menu-offer-rows-open-as-they-pass"] {
+  & .head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-5) var(--gutter); align-items: end; margin-bottom: var(--head-gap); }
+  & .head h2 { grid-column: 1 / span 7; }
+  & .head p { grid-column: 9 / -1; color: var(--muted); font-size: var(--t-lead); }
+  & .stack { display: grid; gap: var(--s-2); }
+  & .svc { border-radius: var(--r-md); background: var(--ink); color: var(--bg); transition: background-color 420ms var(--m-ease), color 420ms var(--m-ease); }
+  & .bar { display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); min-height: 80px; padding: 0 32px; }
+  & .bar h3 { font: var(--display-weight) 28px/1.15 var(--font-display); letter-spacing: var(--display-tracking); }
+  & .bar span { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  & .more { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 420ms var(--m-out-ease, cubic-bezier(.2, .7, .2, 1)); }
+  & .more > div { overflow: hidden; min-height: 0; }
+  & .in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; box-sizing: border-box; height: 208px; padding: 24px 32px 40px; }
+  & .txt { grid-column: 1 / span 5; display: grid; gap: var(--s-5); justify-items: start; }
+  & .txt p { font-size: var(--t-lead); max-width: 38ch; color: color-mix(in oklab, var(--bg) 82%, var(--ink)); }
+  & .txt .link { color: inherit; }
+  & .inc { grid-column: 7 / -1; display: grid; gap: var(--s-3); color: color-mix(in oklab, var(--bg) 82%, var(--ink)); }
+  & .inc li { display: grid; grid-template-columns: 20px 1fr; gap: var(--s-3); align-items: baseline; }
+  & .inc li::before { content: ""; width: 6px; height: 6px; border-radius: 999px; background: currentColor; translate: 0 -3px; }
+  & .stack[data-live] .svc:not(.is-open) { background: color-mix(in oklab, var(--ink) 8%, var(--bg)); color: var(--ink); }
+  & .stack[data-live] .svc:not(.is-open) .more { grid-template-rows: 0fr; }
+  & .stack[data-live] .svc:not(.is-open) .more > div { visibility: hidden; transition: visibility 0s 420ms; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-menu-offer-rows-open-as-they-pass"] {
+    & .head h2, & .head p { grid-column: 1 / -1; }
+    & .txt { grid-column: 1 / span 7; } & .inc { grid-column: 9 / -1; }
+  }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-menu-offer-rows-open-as-they-pass"] {
+    & .bar { min-height: 64px; padding: 0 20px; }
+    & .bar h3 { font-size: 22px; }
+    & .in { grid-template-columns: 1fr; row-gap: var(--s-5); height: 292px; padding: 12px 20px 28px; align-content: start; }
+    & .txt, & .inc { grid-column: 1 / -1; }
+    & .txt { gap: var(--s-4); } & .txt p { font-size: var(--t-body); }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-menu-offer-rows-open-as-they-pass" class="brand-studio ground-base">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">Five things we are hired for</h2>
+      <p data-reveal="up">Each starts with a fixed first phase, so you know the cost before the work begins.</p>
+    </div>
+    <ul class="stack" data-reveal="up">
+      <li class="svc is-open"><div class="bar"><h3>Identity</h3><span>from €14,000</span></div><div class="more"><div><div class="in">
+        <div class="txt"><p>A name, a mark and the rules for using them, tested on the things you print and post.</p><a class="link" href="#identity">See identity work</a></div>
+        <ul class="inc"><li>Naming and wordmark</li><li>Type, colour and a guide of 20 pages</li><li>Templates for print and screen</li></ul></div></div></div></li>
+      <li class="svc"><div class="bar"><h3>Buildings</h3><span>from €9,500</span></div><div class="more"><div><div class="in">
+        <div class="txt"><p>Small public buildings and houses, from the first sketch to the day the keys change hands.</p><a class="link" href="#buildings">See buildings</a></div>
+        <ul class="inc"><li>Feasibility study and sketch project</li><li>Planning application</li><li>Site visits until handover</li></ul></div></div></div></li>
+      <li class="svc"><div class="bar"><h3>Interiors</h3><span>from €6,000</span></div><div class="more"><div><div class="in">
+        <div class="txt"><p>Shops, cafes and offices fitted out with a joiner we have worked with for ten years.</p><a class="link" href="#interiors">See interiors</a></div>
+        <ul class="inc"><li>Plan, materials and lighting</li><li>Furniture drawn for the room</li><li>One contact through the build</li></ul></div></div></div></li>
+      <li class="svc"><div class="bar"><h3>Wayfinding</h3><span>from €4,800</span></div><div class="more"><div><div class="in">
+        <div class="txt"><p>Signs people can follow without stopping, for schools, clinics and car parks.</p><a class="link" href="#wayfinding">See wayfinding</a></div>
+        <ul class="inc"><li>Routes walked and mapped on site</li><li>Sign family and pictograms</li><li>Production drawings for the maker</li></ul></div></div></div></li>
+      <li class="svc"><div class="bar"><h3>Websites</h3><span>from €8,000</span></div><div class="more"><div><div class="in">
+        <div class="txt"><p>Sites of five to fifty pages, written, designed and built by the same four people.</p><a class="link" href="#websites">See websites</a></div>
+        <ul class="inc"><li>Structure and copy</li><li>Design and build</li><li>A year of care after launch</li></ul></div></div></div></li>
+    </ul>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+<script type="module">
+// the service whose share of the stack holds the middle of the screen is open; the stack keeps one height
+for (const stack of document.querySelectorAll('[data-pattern="sec-menu-offer-rows-open-as-they-pass"] .stack')) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) continue;
+  const rows = [...stack.children]; let at = 0, queued = false;
+  stack.dataset.live = '';
+  const read = () => {
+    queued = false;
+    const r = stack.getBoundingClientRect();
+    const i = Math.max(0, Math.min(rows.length - 1, Math.floor((innerHeight / 2 - r.top) / r.height * rows.length)));
+    if (i !== at) { rows[at].classList.remove('is-open'); rows[i].classList.add('is-open'); at = i; }
+  };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(read); } }, { passive: true });
+  addEventListener('resize', read); read();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-product-tour-numbered-stops-on-window</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-product-tour-numbered-stops-on-window: a tour of one screen by three numbered stops. Columns 1 to 4 hold the h2
+   and an ordered list of three stops, each a numbered disc, a title and one sentence. Columns 6 to 12 hold one app
+   window (a week of shifts: names down the side, days across, shifts as quiet blocks, one open shift in the accent)
+   and on it the same three numbered discs, each set on the part its stop describes. Pointing at or focusing a stop
+   fills its disc on the window in the accent and dims the other two, so the list and the screen read as one. No
+   arrows, no leader lines, no notes on the window. On a phone the window comes first, cut by the right edge of the
+   screen at its own size, and the stops follow as a list. */
+[data-pattern="sec-product-tour-numbered-stops-on-window"] {
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  & .text { grid-column: 1 / span 4; }
+  & h2 { text-wrap: balance; }
+  & .stops { display: grid; gap: var(--s-2); margin: var(--head-gap) 0 0; padding: 0; list-style: none; }
+  & .stops li { display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: var(--s-4); padding-block: var(--s-4); border-radius: var(--r-sm); outline-offset: 4px; }
+  & .dot { font-style: normal; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--bg); font-size: 13px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; transition: background-color var(--m-state) var(--m-ease), color var(--m-state) var(--m-ease), opacity var(--m-state) var(--m-ease); }
+  & h3 { font-size: var(--t-card); font-weight: 600; line-height: 28px; }
+  & .stops p { grid-column: 2; margin-top: var(--s-1); max-width: 30ch; color: var(--muted); }
+  & .view { grid-column: 6 / -1; position: relative; }
+  & .app { border-radius: var(--r-md); background: var(--bg); box-shadow: 0 0 0 1px var(--line), 0 24px 56px -32px rgb(0 0 0 / .3); overflow: clip; font-size: 13px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+  & .bar { display: flex; justify-content: space-between; align-items: center; padding: var(--s-4) var(--s-5); box-shadow: 0 1px 0 var(--line); }
+  & .bar b { font-weight: 600; }
+  & .bar span { color: var(--muted); }
+  & .week { display: grid; grid-template-columns: 120px repeat(5, minmax(0, 1fr)); gap: var(--s-2); padding: var(--s-5); }
+  & .week > * { min-height: 44px; display: flex; align-items: center; }
+  & .day { min-height: 0; padding-bottom: var(--s-2); color: var(--muted); }
+  & .who { font-weight: 500; }
+  & .sh { padding: 0 var(--s-3); border-radius: var(--r-sm); background: var(--surface); white-space: nowrap; }
+  & .sh.open { background: var(--accent); color: var(--accent-ink); font-weight: 500; }
+  & .sh.swap { background: none; box-shadow: inset 0 0 0 1px var(--line-strong); }
+  & .sum { display: flex; justify-content: space-between; padding: var(--s-4) var(--s-5); background: var(--surface); }
+  & .sum b { font-weight: 600; }
+  & :is(.sh, .sum b) { position: relative; }
+  & .view .dot { position: absolute; z-index: 1; top: -10px; right: -10px; box-shadow: 0 0 0 3px var(--bg); }
+  & .view .d3 { top: 50%; right: calc(100% + var(--s-3)); translate: 0 -50%; box-shadow: 0 0 0 3px var(--surface); }
+  &:has(.stops li:nth-child(1):is(:hover, :focus-visible)) .view .dot:not(.d1),
+  &:has(.stops li:nth-child(2):is(:hover, :focus-visible)) .view .dot:not(.d2),
+  &:has(.stops li:nth-child(3):is(:hover, :focus-visible)) .view .dot:not(.d3) { opacity: .25; }
+  &:has(.stops li:nth-child(1):is(:hover, :focus-visible)) :is(.view .d1, .stops li:nth-child(1) .dot),
+  &:has(.stops li:nth-child(2):is(:hover, :focus-visible)) :is(.view .d2, .stops li:nth-child(2) .dot),
+  &:has(.stops li:nth-child(3):is(:hover, :focus-visible)) :is(.view .d3, .stops li:nth-child(3) .dot) { background: var(--accent); color: var(--accent-ink); }
+}
+@media (max-width: 1099px) {
+  [data-pattern="sec-product-tour-numbered-stops-on-window"] .cols { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-8); }
+  [data-pattern="sec-product-tour-numbered-stops-on-window"] :is(.text, .view) { grid-column: 1; }
+  [data-pattern="sec-product-tour-numbered-stops-on-window"] .text { display: contents; }
+  [data-pattern="sec-product-tour-numbered-stops-on-window"] h2 { order: 1; }
+  [data-pattern="sec-product-tour-numbered-stops-on-window"] .view { order: 2; }
+  [data-pattern="sec-product-tour-numbered-stops-on-window"] .stops { order: 3; margin: 0; }
+}
+@media (max-width: 767px) {
+  main > section[data-pattern="sec-product-tour-numbered-stops-on-window"] { overflow: clip; }
+  [data-pattern="sec-product-tour-numbered-stops-on-window"] .view { width: 520px; }
+  [data-pattern="sec-product-tour-numbered-stops-on-window"] .week { grid-template-columns: 96px repeat(5, minmax(0, 1fr)); padding: var(--s-4); }
+  [data-pattern="sec-product-tour-numbered-stops-on-window"] .sum { justify-content: flex-start; gap: var(--s-9); }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-product-tour-numbered-stops-on-window" class="brand-sw ground-base">
+<div class="wrap"><div class="cols">
+    <div class="text">
+      <h2 data-reveal="lines">The week&rsquo;s rota on one screen</h2>
+      <ol class="stops" data-reveal="stagger">
+        <li tabindex="0"><span class="dot" aria-hidden="true">1</span><h3>Open shifts stand out</h3><p>Anyone qualified can take one from their phone.</p></li>
+        <li tabindex="0"><span class="dot" aria-hidden="true">2</span><h3>Swaps wait for a yes</h3><p>Two nurses agree, the ward lead approves with one tap.</p></li>
+        <li tabindex="0"><span class="dot" aria-hidden="true">3</span><h3>Hours add up as you plan</h3><p>The total is checked against each contract before you publish.</p></li>
+      </ol>
+    </div>
+    <div class="view" data-reveal="up">
+      <div class="app" role="img" aria-label="Wardline: the rota for ward 4 from Monday to Friday, four nurses, one open shift on Wednesday and one swap waiting on Tuesday">
+        <p class="bar"><b>Ward 4</b><span>12 to 16 May</span></p>
+        <div class="week">
+          <span></span><span class="day">Mon</span><span class="day">Tue</span><span class="day">Wed</span><span class="day">Thu</span><span class="day">Fri</span>
+          <span class="who">A. Okafor</span><span class="sh">Early</span><span class="sh">Early</span><span class="sh open">Open<i class="dot d1" aria-hidden="true">1</i></span><span></span><span class="sh">Late</span>
+          <span class="who">L. Brandt</span><span class="sh">Late</span><span></span><span class="sh">Late</span><span class="sh">Late</span><span class="sh">Early</span>
+          <span class="who">P. Nair</span><span></span><span class="sh swap">Swap<i class="dot d2" aria-hidden="true">2</i></span><span class="sh">Night</span><span class="sh">Night</span><span></span>
+          <span class="who">T. Ito</span><span class="sh">Early</span><span class="sh">Late</span><span></span><span class="sh">Early</span><span class="sh">Early</span>
+        </div>
+        <p class="sum"><span>Planned this week</span><b>152 of 160 hours<i class="dot d3" aria-hidden="true">3</i></b></p>
+      </div>
+    </div>
+  </div></div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

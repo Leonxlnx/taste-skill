@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-booking-pass-radio-lists</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-booking-pass-radio-lists: tickets bought from two lists. The heading and a link to what a pass includes on one
+   line; under it two panels on a quiet fill, columns 1 to 6 and 7 to 12, each its own form: a title, the passes as
+   radio rows (the name and one small line at the left, the price right-aligned in tabular figures), the email the
+   ticket goes to, one button and the tax note. The chosen row takes the page's ground and a strong edge. At 390 the
+   panels stack. */
+[data-pattern="sec-booking-pass-radio-lists"] {
+  & .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s-4) var(--gutter); margin-bottom: var(--head-gap); }
+  & .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); align-items: start; }
+  & .form { grid-template-columns: 1fr; gap: var(--s-5); padding: 40px; border: 0; border-radius: var(--r-lg); background: color-mix(in oklab, var(--ink) 5%, var(--bg)); }
+  & .form h3 { font: var(--display-weight) 32px/1.1 var(--font-display); letter-spacing: var(--display-tracking); }
+  & fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: var(--s-2); }
+  & .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  & .pass { position: relative; display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; column-gap: var(--s-4); min-height: 64px; padding: 10px 20px; border-radius: var(--r-md); cursor: pointer;
+    box-shadow: inset 0 0 0 1px transparent; transition: background-color var(--m-state) var(--m-ease), box-shadow var(--m-state) var(--m-ease); }
+  & .pass:hover { background: color-mix(in oklab, var(--bg) 60%, transparent); }
+  & .pass:has(:checked) { background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--ink); }
+  & .pass input { appearance: none; -webkit-appearance: none; width: 20px; height: 20px; margin: 0; border: 1.5px solid var(--ink); border-radius: 999px; background: transparent; cursor: pointer; }
+  & .pass input:checked { background: radial-gradient(circle, var(--ink) 0 5px, transparent 5.5px); }
+  & .pass input::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+  & .pass input:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  & .pass .nm { display: grid; font-weight: 500; font-size: var(--t-lead); line-height: 1.3; }
+  & .pass .nm small { font-size: var(--t-small); font-weight: 400; color: var(--muted); }
+  & .pass .pr { font-size: var(--t-lead); font-variant-numeric: tabular-nums; }
+  & .btn-row .btn { width: 100%; }
+  & .terms { color: var(--muted); margin: 0; }
+  & .form__status:empty { display: none; }
+  & .head h2 { margin: 0; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-booking-pass-radio-lists"] { & .cols { grid-template-columns: 1fr; } }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-booking-pass-radio-lists"] {
+    & .form { padding: 28px 16px; }
+    & .form h3 { font-size: 26px; padding-inline: 8px; }
+    & .pass { padding: 10px 12px; column-gap: var(--s-3); }
+    & .field, & .terms { padding-inline: 8px; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-booking-pass-radio-lists" class="brand-studio ground-base">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">Passes for the film week</h2>
+      <a class="link" href="#programme" data-reveal="up">See the programme</a>
+    </div>
+    <div class="cols" data-reveal="stagger">
+      <form class="form" action="mailto:tickets@filmweek.example" method="post" enctype="text/plain" data-endpoint="" data-sent="Your pass is held for 30 minutes. The payment link is in your inbox." novalidate>
+        <h3>The whole week</h3>
+        <fieldset>
+          <legend class="vh">Week pass</legend>
+          <label class="pass"><input type="radio" name="pass" value="week" checked><span class="nm">Week pass<small>all 42 screenings, 12 to 18 April</small></span><span class="pr">€120</span></label>
+          <label class="pass"><input type="radio" name="pass" value="week-talks"><span class="nm">Week pass with talks<small>and the six director talks</small></span><span class="pr">€165</span></label>
+          <label class="pass"><input type="radio" name="pass" value="week-student"><span class="nm">Student week pass<small>with a valid student card</small></span><span class="pr">€70</span></label>
+        </fieldset>
+        <div class="field field--full"><label for="prl-email-a">Email for the ticket</label>
+          <input id="prl-email-a" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="prl-email-a-err">
+          <p class="field__error" id="prl-email-a-err" hidden>Write an email address with an @, like name@example.com.</p></div>
+        <div class="btn-row"><button class="btn btn--primary" type="submit">Buy a week pass</button></div>
+        <p class="terms">Prices include VAT and fees.</p>
+        <p class="form__status" role="status" data-form-status></p>
+      </form>
+      <form class="form" action="mailto:tickets@filmweek.example" method="post" enctype="text/plain" data-endpoint="" data-sent="Your pass is held for 30 minutes. The payment link is in your inbox." novalidate>
+        <h3>One day or one film</h3>
+        <fieldset>
+          <legend class="vh">Day pass or single ticket</legend>
+          <label class="pass"><input type="radio" name="pass" value="day" checked><span class="nm">Day pass<small>every screening on one day</small></span><span class="pr">€32</span></label>
+          <label class="pass"><input type="radio" name="pass" value="weekend"><span class="nm">Weekend pass<small>Saturday and Sunday</small></span><span class="pr">€55</span></label>
+          <label class="pass"><input type="radio" name="pass" value="single"><span class="nm">Single film<small>choose the seat at the door</small></span><span class="pr">€11</span></label>
+        </fieldset>
+        <div class="field field--full"><label for="prl-email-b">Email for the ticket</label>
+          <input id="prl-email-b" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="prl-email-b-err">
+          <p class="field__error" id="prl-email-b-err" hidden>Write an email address with an @, like name@example.com.</p></div>
+        <div class="btn-row"><button class="btn btn--primary" type="submit">Buy this ticket</button></div>
+        <p class="terms">Prices include VAT and fees.</p>
+        <p class="form__status" role="status" data-form-status></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+<script type="module">import { forms } from '../motion/parts/form-states/forms.js'; forms();</script>
+</body>
+</html>

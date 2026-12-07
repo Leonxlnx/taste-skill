@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nav-words-collapse</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="../sections/sections.css">
+<style data-part>
+/* nav-words-collapse: a fixed header that is 168px tall at the top of the page (a 72px line and a 96px row of large
+   words) and 72px once the page has moved 96px. --k runs from 0 to 1 with that scroll (the script sets it) and every
+   size reads it, so the change follows the finger and runs back the same way. */
+:root:has([data-part="nav-words-collapse"]) { --nav: 168px; }
+[data-part="nav-words-collapse"] {
+  --k: 0; --big: clamp(34px, 3.2vw, 46px);
+  position: fixed; inset: 0 0 auto 0; z-index: 50; height: calc(168px - 96px * var(--k)); background: var(--bg); color: var(--ink);
+  & .wc { position: relative; height: 100%; }
+  & .wc__line { display: flex; align-items: center; gap: var(--s-5); height: 72px; }
+  & .wc__hours { margin-left: auto; font-size: 15px; color: var(--muted); opacity: calc(1 - var(--k) * 2.500); white-space: nowrap; }
+  &[data-collapsed] .wc__hours { display: none; }
+  &[data-collapsed] .wc__line .btn { margin-left: auto; }
+  & .wc__line .btn { height: var(--btn-h); padding-inline: 20px; font-size: 15px; }
+  & .menu-btn { display: none; }
+  & .wc__words { position: absolute; top: calc(72px - 72px * var(--k)); left: calc(240px * var(--k)); right: calc(200px * var(--k)); height: calc(96px - 24px * var(--k)); display: flex; align-items: center; justify-content: space-between; }
+  & .wc__words a { position: relative; font: var(--display-weight) calc(var(--big) - (var(--big) - 16px) * var(--k))/1.1 var(--font-display); letter-spacing: calc(var(--display-tracking) * (1 - var(--k))); white-space: nowrap; }
+  & .wc__words a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -.12em; height: max(2px, .06em); background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform var(--m-state) var(--m-ease); }
+  & .wc__words a:is(:hover, :focus-visible)::after { transform: scaleX(1); }
+}
+@media (min-width: 1024px) {
+  /* no script: the header keeps its tall form and scrolls away with the page */
+  @media (scripting: none) { [data-part="nav-words-collapse"] { position: absolute; } }
+}
+@media (max-width: 1023px) {
+  :root:has([data-part="nav-words-collapse"]) { --nav: 64px; }
+  [data-part="nav-words-collapse"] {
+    height: 64px;
+    & .wc__line { height: 64px; gap: var(--s-3); }
+    & .wc__hours { display: none; }
+    & .wc__line .btn { margin-left: auto; }
+    & .menu-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none; padding: 0; border: 1px solid var(--line-strong); border-radius: var(--r-btn); background: transparent; color: inherit; cursor: pointer; }
+  & .menu-btn svg { width: 18px; height: 18px; overflow: visible; }
+  & .menu-btn path { stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; transform-origin: 9px 9px; transition: transform var(--m-state) var(--m-ease); }
+  & .menu-btn[aria-expanded="true"] path:first-child { transform: translateY(3.5px) rotate(45deg); }
+  & .menu-btn[aria-expanded="true"] path:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+    & .wc__words { position: fixed; inset: 64px 0 0 0; height: auto; flex-direction: column; align-items: start; justify-content: start; gap: var(--s-2); padding: var(--s-6) var(--gut); background: var(--bg); }
+    & .wc__words:not([data-open]) { display: none; }
+    & .wc__words a { font-size: 40px; line-height: 1.2; letter-spacing: var(--display-tracking); }
+    & .wc__words p { margin-top: auto; color: var(--muted); }
+  }
+}
+@media (min-width: 1024px) { [data-part="nav-words-collapse"] .wc__words p { display: none; } }
+@media (max-width: 639px) { :root:has([data-part="nav-words-collapse"]) { --nav: 56px; } [data-part="nav-words-collapse"] { height: 56px; & .wc__line { height: 56px; } & .wc__words { inset-block-start: 56px; } & .wc__line .btn { padding-inline: var(--s-4); } } }
+@media (scripting: none) and (max-width: 1023px) { [data-part="nav-words-collapse"] .menu-btn { display: none; } }
+</style>
+<style data-demo>
+/* the stand-in page around the part: not part of it */
+.demo-hero { position: relative; isolation: isolate; min-height: 100vh; display: grid; align-content: end; padding-block: 200px 96px; background: var(--bg); color: var(--ink); }
+.demo-hero h1 { max-width: 20ch; }
+.demo-hero p { margin-top: var(--s-5); max-width: 44ch; font-size: var(--t-lead); color: var(--muted); }
+.demo-hero .btn { margin-top: var(--s-6); width: fit-content; }
+.demo-hero > img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
+.demo-hero--photo::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, color-mix(in oklab, var(--p-inv-bg) 72%, transparent), color-mix(in oklab, var(--p-inv-bg) 8%, transparent) 60%); }
+.demo-hero--photo p { color: var(--ink); }
+.demo-next { padding-block: var(--padt); background: var(--bg); color: var(--ink); }
+.demo-next h2 { max-width: 18ch; }
+.demo-next p { margin-top: var(--s-5); max-width: 56ch; color: var(--muted); }
+@media (max-width: 639px) { .demo-hero { padding-block: 120px 48px; } }
+.demo-hero { align-content: center; }
+</style>
+</head>
+<body class="brand-service ground-base">
+<header data-part="nav-words-collapse" data-menu-until="1024">
+  <div class="wrap wc">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <div class="wc__line">
+      <a class="nav__logo" href="#top">Havn Museum</a>
+      <p class="wc__hours">Open today, 10 to 18</p>
+      <a class="btn btn--primary" href="#tickets">Tickets</a>
+      <button class="menu-btn" type="button" data-menu-button aria-expanded="false" aria-controls="wc-words" aria-label="Menu" data-close-label="Close menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5.5h14"/><path d="M2 12.5h14"/></svg></button>
+    </div>
+    <nav class="wc__words" id="wc-words" aria-label="Main" data-menu-panel>
+      <a href="#exhibitions">Exhibitions</a>
+      <a href="#collection">Collection</a>
+      <a href="#visit">Visit</a>
+      <a href="#learn">Learn</a>
+      <a href="#support">Support</a>
+      <p>Open today, 10 to 18. The old pier, Aarhus.</p>
+    </nav>
+  </div>
+</header>
+<main id="top">
+  <section class="demo-hero ground-surface"><div class="wrap"><h1>Two centuries of ships, drawn and built</h1><p>The harbour's model collection, back on show after four years of restoration.</p><a class="btn btn--primary" href="#tickets">Plan your visit</a></div></section>
+  <section class="demo-next" id="exhibitions"><div class="wrap"><h2>Three exhibitions this winter</h2><p>Shipwrights' drawings, the lightship archive and a room of working models.</p></div></section>
+  <section class="demo-next ground-surface" id="visit"><div class="wrap"><h2>Ten minutes from the station</h2><p>Open Tuesday to Sunday. Under 18s visit free.</p></div></section>
+</main>
+<script data-part>
+/* the part's behaviour. The menu button opens its panel: aria-expanded, the focus kept inside, Escape and a tap on a
+   link close it, the page behind does not scroll. The scroll states are attributes on the header: data-scrolled once
+   the page has moved (or, with data-solid-after="#id", once that section has passed under the bar), data-hidden while
+   scrolling down on a header that carries data-hide-on-scroll. */
+(() => {
+  const root = document.querySelector('[data-part="nav-words-collapse"]');
+  if (!root) return;
+  const btn = root.querySelector('[data-menu-button]'), panel = root.querySelector('[data-menu-panel]');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let open = false;
+  const setOpen = (on, focusBack = true) => {
+    if (!btn || !panel || on === open) return;
+    open = on;
+    btn.setAttribute('aria-expanded', String(on));
+    btn.setAttribute('aria-label', on ? btn.dataset.closeLabel || 'Close menu' : btn.dataset.openLabel || 'Menu');
+    root.toggleAttribute('data-menu-open', on);
+    document.documentElement.style.overflow = on ? 'hidden' : '';
+    const frames = [{ opacity: 0, transform: `translateY(${root.dataset.menuFrom === 'below' ? 12 : -12}px)` }, { opacity: 1, transform: 'none' }];
+    if (on) {
+      panel.setAttribute('data-open', '');
+      if (!still.matches) panel.animate(frames, { duration: 180, easing: 'cubic-bezier(.4,0,.2,1)' });
+      panel.querySelector('a[href], button, input')?.focus({ preventScroll: true });
+    } else {
+      const done = () => { if (!open) panel.removeAttribute('data-open'); };
+      if (still.matches) done(); else panel.animate(frames, { duration: 150, easing: 'cubic-bezier(.4,0,.2,1)', direction: 'reverse' }).finished.then(done, done);
+      if (focusBack) btn.focus({ preventScroll: true });
+    }
+  };
+  if (btn && panel) {
+    btn.dataset.openLabel = btn.getAttribute('aria-label') || 'Menu';
+    btn.addEventListener('click', () => setOpen(!open));
+    panel.addEventListener('click', e => { if (e.target.closest('a[href]')) setOpen(false, false); });
+    document.addEventListener('keydown', e => {
+      if (!open) return;
+      if (e.key === 'Escape') { e.preventDefault(); setOpen(false); return; }
+      if (e.key !== 'Tab') return;
+      const stops = [btn, ...panel.querySelectorAll('a[href], button:not([disabled]), input, select')].filter(el => el.offsetWidth);
+      const first = stops[0], last = stops.at(-1);
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+    const wide = root.dataset.menuUntil ? matchMedia(`(min-width: ${root.dataset.menuUntil}px)`) : null;
+    wide?.addEventListener('change', e => { if (e.matches) setOpen(false, false); });
+  }
+  const after = root.dataset.solidAfter ? document.querySelector(root.dataset.solidAfter) : null;
+  let last = scrollY, queued = false;
+  const read = () => {
+    queued = false;
+    const y = scrollY;
+    root.toggleAttribute('data-scrolled', after ? after.getBoundingClientRect().bottom <= root.offsetHeight : y > (Number(root.dataset.scrolledAt) || 8));
+    if (root.hasAttribute('data-hide-on-scroll')) {
+      if (y < 160 || y < last - 4 || open || root.contains(document.activeElement)) root.removeAttribute('data-hidden');
+      else if (y > last + 4) root.setAttribute('data-hidden', '');
+    }
+    last = y;
+  };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(read); } }, { passive: true });
+  addEventListener('resize', read);
+  read();
+})();
+/* --k: 0 at the top of the page, 1 after 96px of scroll */
+(() => {
+  const root = document.querySelector('[data-part="nav-words-collapse"]');
+  const set = () => { const k = Math.min(1, Math.max(0, scrollY / 96)); root.style.setProperty('--k', k.toFixed(3)); root.toggleAttribute('data-collapsed', k >= .4); };
+  addEventListener('scroll', set, { passive: true }); set();
+})();
+</script>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

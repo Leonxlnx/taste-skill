@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" data-action="ink" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-journal-flat-colour-cards-without-pictures</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-journal-flat-colour-cards-without-pictures: a firm with no pictures to show posts its notes as three flat colour
+   cards in one row, one card wide and two narrow (3 : 1 : 1), each on its own ground of the palette (the inverse,
+   the surface, a tint of the accent). Every card is one link: the date at its top, the title at the card size, the line under
+   it only while the card is wide (display none in a narrow one, so nothing hidden stays in the reading order), and a read mark at its foot. Pointing at or tabbing to a narrow card widens it while
+   the wide one narrows (flex-grow, 450ms, ease-out); without a pointer the first stays wide. On a phone the three
+   stack at full width, each with its line. */
+[data-pattern="sec-journal-flat-colour-cards-without-pictures"] {
+  & .head { display: flex; justify-content: space-between; align-items: end; gap: var(--s-6); margin-bottom: var(--head-gap); }
+  & .head .link { flex: none; }
+  & .cards { display: flex; gap: var(--gutter); list-style: none; margin: 0; padding: 0; }
+  & .cards > li { flex: 1 1 0; min-width: 0; display: flex; transition: flex-grow 450ms var(--m-soft-ease); }
+  & .cards > li:first-child { flex-grow: 3; }
+  & .cards:has(> li:is(:hover, :focus-within)) > li { flex-grow: 1; }
+  & .cards > li:is(:hover, :focus-within) { flex-grow: 3; }
+  & .card-note { flex: 1; min-width: 0; min-height: 360px; display: flex; flex-direction: column; gap: var(--s-4); padding: var(--s-6); border-radius: var(--r-lg); text-decoration: none; }
+  & time { font-size: var(--t-label); font-weight: 500; color: var(--muted); }
+  & h3 { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(22px, 1vw + 12px, 28px); line-height: 1.2; max-width: 22ch; }
+  & .line { max-width: 40ch; color: var(--muted); display: none; }
+  & .cards > li:first-child .line, & .cards > li:is(:hover, :focus-within) .line { display: block; animation: note-line 300ms 200ms var(--m-soft-ease) both; }
+  & .cards:has(> li:is(:hover, :focus-within)) > li:not(:hover, :focus-within) .line { display: none; }
+  & .read { margin-top: auto; display: inline-flex; align-items: center; gap: var(--s-2); font-size: var(--t-small); font-weight: 500; }
+  & .read svg { width: 20px; height: 20px; flex: none; transition: transform var(--m-in) var(--m-ease); }
+  & li:is(:hover, :focus-within) .read svg { transform: translateX(4px); }
+  & .card-note:focus-visible { outline: 2px solid var(--p-ink); outline-offset: 3px; }
+  & .ground-inverse time { color: color-mix(in oklab, var(--ink) 78%, var(--bg)); }
+  & .tint { --bg: color-mix(in oklab, var(--p-accent) 22%, var(--p-bg)); background: var(--bg); }
+}
+@keyframes note-line { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="sec-journal-flat-colour-cards-without-pictures"] :is(li, .read svg) { transition: none !important; }
+  [data-pattern="sec-journal-flat-colour-cards-without-pictures"] .line { animation: none !important; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-journal-flat-colour-cards-without-pictures"] .card-note { min-height: 320px; padding: var(--s-5); }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-journal-flat-colour-cards-without-pictures"] {
+    & .head { flex-direction: column; align-items: start; gap: var(--s-4); }
+    & .cards { flex-direction: column; gap: var(--card-gap); }
+    & .cards > li, & .cards > li:first-child, & .cards > li:is(:hover, :focus-within) { flex: none; }
+    & .card-note { min-height: 0; gap: var(--s-3); }
+    & .cards .line, & .cards:has(> li:is(:hover, :focus-within)) > li:not(:hover, :focus-within) .line { display: block; animation: none; }
+    & .read { margin-top: var(--s-3); }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-journal-flat-colour-cards-without-pictures" class="brand-service ground-base">
+<div class="wrap">
+  <div class="head">
+    <h2 data-reveal="lines">What changed for employers</h2>
+    <a class="link" href="#notes" data-reveal="up">All notes</a>
+  </div>
+  <ul class="cards" data-reveal="stagger">
+    <li><a class="card-note ground-inverse" href="#four-day-week">
+      <time datetime="2026-11-28">28 November 2026</time>
+      <h3>Four-day weeks: what the contract must say</h3>
+      <p class="line">Most trials leave out holiday pay and overtime. The four clauses we add, in plain words.</p>
+      <span class="read">Read<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a></li>
+    <li><a class="card-note ground-surface" href="#notice-periods">
+      <time datetime="2026-11-14">14 November 2026</time>
+      <h3>Notice periods under the new act</h3>
+      <p class="line">From April, one week more for every two years served. Who it covers and what to change now.</p>
+      <span class="read">Read<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a></li>
+    <li><a class="card-note ground-base tint" href="#back-to-office">
+      <time datetime="2026-11-03">3 November 2026</time>
+      <h3>Can staff refuse the office?</h3>
+      <p class="line">It depends on the contract, the commute and what you said in 2021. Three cases we settled.</p>
+      <span class="read">Read<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a></li>
+  </ul>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

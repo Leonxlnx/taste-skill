@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>close-stacked-words-logos-beside</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="../sections/sections.css">
+<style>
+/* the demo only: a plain section before the close, standing in for the page's last content section */
+.demo-before .wrap.grid { align-items: center; row-gap: var(--s-7); }
+.demo-before .demo-text { grid-column: 1 / span 5; }
+.demo-before .demo-text p { margin-top: var(--s-4); max-width: 40ch; color: var(--muted); font-size: var(--t-lead); }
+.demo-before figure { grid-column: 7 / -1; margin: 0; aspect-ratio: 3 / 2; border-radius: var(--r-lg); overflow: hidden; }
+.demo-before figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 1023px) { .demo-before :is(.demo-text, figure) { grid-column: 1 / -1; } }
+</style>
+<style data-part>
+/* close-stacked-words-logos-beside: for software whose worth is the tools it joins. Centred: the heading in two
+   very large lines in the muted ink, and beside each line, at its two ends, the round marks of the tools it talks
+   to (64px discs of the surface colour, each mark in the ink, one drawing language), so the words and the marks read
+   as one picture. Under it one line that names the tools, the one button and its terms. The marks are decoration
+   (their names are in the line); with a brief, they are the real partners' one-colour marks. The heading rises,
+   the marks with it; the button answers the pointer. On a phone the four marks stand in one row over a plain
+   heading. */
+[data-part="close-stacked-words-logos-beside"] {
+  text-align: center;
+  & .col { display: grid; justify-items: center; }
+  & h2 { display: grid; justify-items: center; gap: .08em; font-size: clamp(44px, 5.2vw + 8px, 96px); line-height: 1.02; color: var(--muted); }
+  & .ln { display: inline-flex; align-items: center; gap: .32em; white-space: nowrap; }
+  & .mk { flex: none; display: grid; place-items: center; width: .82em; height: .82em; border-radius: 50%; background: var(--surface); color: var(--ink); }
+  & .mk svg { width: 46%; height: 46%; }
+  & .row-marks { display: none; }
+  & .lead { margin-top: var(--s-5); max-width: 46ch; font-size: var(--t-lead); color: var(--muted); }
+  & .btn { margin-top: var(--head-gap); }
+  & .terms { margin-top: var(--s-4); color: var(--muted); }
+}
+@media (max-width: 639px) {
+  [data-part="close-stacked-words-logos-beside"] {
+    & .row-marks { display: flex; gap: var(--s-3); margin-bottom: var(--s-6); }
+    & .row-marks .mk { width: 56px; height: 56px; }
+    & h2 .mk { display: none; }
+    & h2 { font-size: clamp(30px, 9.4vw, 38px); }
+    & .ln { white-space: normal; }
+    & .btn { width: 100%; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section class="demo-before brand-sw ground-base">
+  <div class="wrap grid">
+    <div class="demo-text">
+      <h2 data-reveal="lines">Booked while you cut</h2>
+      <p data-reveal="up">Clients pick a chair and a time from your page; the diary fills itself and the gaps close up.</p>
+    </div>
+    <figure data-reveal="clip"><img src="../photos/img/m116533686-1200.webp" alt="Scissors cutting a section of dark hair held between two fingers" width="1200" height="800" loading="lazy"></figure>
+  </div>
+</section>
+<section data-part="close-stacked-words-logos-beside" data-align="centre" class="brand-sw ground-surface">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="swl-cal" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5 21.5 12 12 21.5 2.5 12z"/></symbol>
+    <symbol id="swl-pay" viewBox="0 0 24 24"><circle cx="9" cy="12" r="6" fill="currentColor"/><circle cx="15" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="swl-meet" viewBox="0 0 24 24"><path fill="currentColor" d="M4 20V4a16 16 0 0 1 16 16z"/></symbol>
+    <symbol id="swl-text" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="2" fill="currentColor"/><rect x="3" y="10" width="12" height="4" rx="2" fill="currentColor"/><rect x="3" y="16" width="7" height="4" rx="2" fill="currentColor"/></symbol>
+  </svg>
+  <div class="wrap"><div class="col">
+    <div class="row-marks" aria-hidden="true">
+      <span class="mk"><svg><use href="#swl-cal"/></svg></span><span class="mk"><svg><use href="#swl-pay"/></svg></span><span class="mk"><svg><use href="#swl-meet"/></svg></span><span class="mk"><svg><use href="#swl-text"/></svg></span>
+    </div>
+    <h2 data-reveal="up">
+      <span class="ln"><span class="mk" aria-hidden="true"><svg><use href="#swl-cal"/></svg></span>It talks to<span class="mk" aria-hidden="true"><svg><use href="#swl-pay"/></svg></span></span>
+      <span class="ln"><span class="mk" aria-hidden="true"><svg><use href="#swl-meet"/></svg></span>the tools you use<span class="mk" aria-hidden="true"><svg><use href="#swl-text"/></svg></span></span>
+    </h2>
+    <p class="lead" data-reveal="up">Northcal, Payloop, Meetly and Textline hear of every booking the moment a client makes it.</p>
+    <a class="btn btn--primary" href="#start" data-reveal="up">Start free</a>
+    <p class="terms" data-reveal="up">One chair free; more from £9 a month.</p>
+  </div></div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

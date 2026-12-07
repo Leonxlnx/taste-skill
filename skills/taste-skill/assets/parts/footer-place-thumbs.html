@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion data-type="place">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>footer-place-thumbs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="../sections/sections.css">
+<style data-part>
+/* footer-place-thumbs: six equal 3:2 frames on the 12-column grid (two columns each), the name 12px under each in
+   text size. The second row: the group's name columns 1 to 4, the links from column 6 to the right edge, on one
+   baseline 72px under the frames. Pictures load lazily. */
+[data-part="footer-place-thumbs"] {
+  padding-block: 88px var(--s-5); background: var(--bg); color: var(--ink);
+  & .pt__row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s-7, 40px) var(--gutter); }
+  & .pt__house { display: grid; gap: var(--s-3); font-size: 15px; font-weight: 500; }
+  & .pt__frame { display: block; aspect-ratio: 3 / 2; overflow: clip; border-radius: var(--r-sm); background: var(--surface); }
+  & .pt__frame img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform var(--m-sheet) var(--m-ease); }
+  & .pt__house:is(:hover, :focus-visible) img { transform: scale(1.05); }
+  & .pt__house:is(:hover, :focus-visible) span:last-child { text-decoration: underline; text-underline-offset: .25em; }
+  & .pt__base { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; margin-top: 72px; }
+  & .pt__name { grid-column: 1 / span 4; justify-self: start; font: var(--display-weight) 32px/1 var(--font-display); letter-spacing: var(--display-tracking); }
+  & .pt__links { grid-column: 6 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--s-5); font-size: 15px; font-weight: 500; }
+  & .pt__links a, & .pt__name { display: inline-flex; align-items: center; min-height: 44px; }
+  & .pt__links a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .25em; }
+  & .pt__legal { margin-top: 56px; font-size: var(--t-small); color: var(--muted); }
+}
+@media (max-width: 1023px) {
+  [data-part="footer-place-thumbs"] {
+    & .pt__row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    & .pt__name { grid-column: 1 / -1; }
+    & .pt__links { grid-column: 1 / -1; margin-top: var(--s-4); justify-content: flex-start; gap: 0 var(--s-6); }
+  }
+}
+@media (max-width: 639px) {
+  [data-part="footer-place-thumbs"] {
+    padding-top: 56px;
+    & .pt__row { grid-template-columns: 1fr 1fr; gap: var(--s-5) var(--s-4); }
+    & .pt__base { margin-top: 56px; }
+    & .pt__links { gap: 0 var(--s-5); }
+    & .pt__legal { margin-top: 40px; }
+  }
+}
+@media (prefers-reduced-motion: reduce) { [data-part="footer-place-thumbs"] .pt__frame img { transition: none; } }
+</style>
+<style data-demo>
+/* the stand-in page around the part: not part of it */
+.demo-last { padding-block: var(--padt); background: var(--bg); color: var(--ink); }
+.demo-last h2 { max-width: 18ch; }
+.demo-last p { margin-top: var(--s-5); max-width: 56ch; color: var(--muted); }
+
+</style>
+</head>
+<body class="brand-place ground-base">
+<main id="top">
+  <section class="demo-last"><div class="wrap"><h2>Six huts, one key</h2><p>Members sleep in any of them. The wood is stacked and the stove is laid.</p></div></section>
+</main>
+<footer data-part="footer-place-thumbs" class="ground-inverse">
+  <div class="wrap">
+    <nav class="pt__row" aria-label="The huts" data-reveal="stagger">
+      <a class="pt__house" href="#krokus"><span class="pt__frame"><img src="../photos/img/m62229696-1200.webp" alt="A wooden hut on an alpine meadow of crocuses under dark cloud" loading="lazy"></span><span>Krokusbu</span></a>
+      <a class="pt__house" href="#gamle"><span class="pt__frame"><img src="../photos/img/m61911141-1200.webp" alt="An old wooden hut in a green meadow with snowy peaks behind" loading="lazy"></span><span>Gamlestova</span></a>
+      <a class="pt__house" href="#gull"><span class="pt__frame"><img src="../photos/img/m61782104-1200.webp" alt="A wooden hut on a golden alpine meadow below grey peaks" loading="lazy"></span><span>Gullbu</span></a>
+      <a class="pt__house" href="#seter"><span class="pt__frame"><img src="../photos/img/m74176853-1200.webp" alt="An alpine meadow with a lone chalet and blue ranges behind" loading="lazy"></span><span>Setra</span></a>
+      <a class="pt__house" href="#rygg"><span class="pt__frame"><img src="../photos/img/m61721939-1200.webp" alt="A wooded ridge with a lodge below snowy peaks" loading="lazy"></span><span>Ryggen</span></a>
+      <a class="pt__house" href="#vinter"><span class="pt__frame"><img src="../photos/img/m61908700-1200.webp" alt="A snowy alpine valley with a few wooden huts below the peaks" loading="lazy"></span><span>Vinterdalen</span></a>
+    </nav>
+    <div class="pt__base">
+      <a class="pt__name" href="#top">Fjellhus</a>
+      <nav class="pt__links" aria-label="Site">
+        <a href="#membership">Membership</a>
+        <a href="#routes">Routes</a>
+        <a href="#rules">Hut rules</a>
+        <a href="#weather">Weather</a>
+        <a href="#contact">Contact</a>
+        <a href="#privacy">Privacy</a>
+      </nav>
+    </div>
+    <p class="pt__legal">© 2026 Fjellhus Turlag</p>
+  </div>
+</footer>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

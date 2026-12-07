@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-contact-one-row-letter-strip</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-contact-one-row-letter-strip: a letter sign-up that is one line of the page and nothing more, for a place or a
+   magazine that does not want a sign-up block. A thin section (compact air) on a tint: one row across the wrap, the
+   sentence that says what arrives and how often on columns 1 to 4 (the section's h2 is read out, not shown), the name
+   and the email as quiet underline fields with their labels above on 5 to 9, the button on 10 to 12, all on one
+   baseline. Use it alone, never beside a large sign-up on the same page. On a phone: the sentence, then the two
+   fields, then the full-width button. */
+[data-pattern="sec-contact-one-row-letter-strip"] {
+  & .wrap > .form { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-4) var(--gutter); align-items: end; border: 0; background: none; padding: 0; }
+  & .say { grid-column: 1 / span 4; align-self: center; font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(20px, .5vw + 17px, 24px); line-height: 1.3; letter-spacing: -.01em; max-width: 26ch; margin: 0; }
+  & .field { grid-column: span 2; color: var(--muted); }
+  & .field--wide { grid-column: span 3; }
+  & .form .field input { height: 48px; border: 0; border-bottom: 1px solid color-mix(in oklab, var(--ink) 40%, transparent); border-radius: 0; background: none; padding: 0; color: var(--ink); font-size: var(--t-body); transition: border-color var(--m-out) var(--m-ease); }
+  & .form .field input:focus { border-bottom-color: var(--ink); outline: none; box-shadow: 0 1px 0 var(--ink); }
+  & .form .field input[aria-invalid="true"] { border: 0; border-bottom: 2px solid var(--error); }
+  & .form .btn-row { grid-column: 10 / -1; justify-content: end; }
+  & .form .btn-row .btn { width: 100%; }
+  & .tail { grid-column: 5 / -1; display: flex; flex-wrap: wrap; gap: 0 var(--s-5); }
+  & .tail .terms { margin: 0; color: var(--muted); font-size: var(--t-small); }
+  & .form__status:empty { display: none; }
+  & .btn[aria-busy="true"] { opacity: .72; cursor: progress; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-contact-one-row-letter-strip"] {
+    & .say { grid-column: 1 / -1; max-width: 40ch; margin-bottom: var(--s-3); }
+    & .field { grid-column: span 4; }
+    & .field--wide { grid-column: span 5; }
+    & .form .btn-row { grid-column: 10 / -1; }
+    & .tail { grid-column: 1 / -1; }
+  }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-contact-one-row-letter-strip"] {
+    & .wrap > .form { grid-template-columns: 1fr; }
+    & :is(.field, .field--wide, .form .btn-row, .tail) { grid-column: 1 / -1; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-contact-one-row-letter-strip" class="brand-place ground-surface section--compact">
+  <div class="wrap">
+    <h2 class="sr-only">Letters from the kitchen</h2>
+    <form class="form" data-reveal="up" action="mailto:kitchen@fjellhus.example" method="post" enctype="text/plain" data-endpoint="" data-sent="You are on the list. The winter letter comes in December." novalidate>
+      <p class="say">Four letters a year from the kitchen: the menu, the garden, one recipe.</p>
+      <div class="field"><label for="ls-name">First name</label>
+        <input id="ls-name" name="name" type="text" autocomplete="given-name"></div>
+      <div class="field field--wide"><label for="ls-email">Email</label>
+        <input id="ls-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="ls-email-err">
+        <p class="field__error" id="ls-email-err" hidden>Write an email address with an @.</p></div>
+      <div class="btn-row"><button class="btn btn--primary" type="submit">Send me the letters</button></div>
+      <div class="tail"><p class="terms">Opens your email with the request filled in. Leave with one reply.</p><p class="form__status" role="status" data-form-status></p></div>
+    </form>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+<script type="module">import { forms } from '../motion/parts/form-states/forms.js'; forms();</script>
+</body>
+</html>

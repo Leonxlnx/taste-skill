@@ -19,12 +19,12 @@
   & .lines { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-5); }
   & .lines li { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: baseline; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(34px, 6vw, 88px); line-height: 1; transition: color var(--m-state) var(--m-ease); }
   & .lines:hover li:not(:hover) { color: color-mix(in oklab, var(--ink) 46%, var(--bg)); }
-  & .n { grid-column: 1 / span 2; font-variant-numeric: tabular-nums; }
+  & .num { grid-column: 1 / span 2; font-variant-numeric: tabular-nums; }
   & .what { grid-column: 3 / span 8; white-space: nowrap; }
   & .when { grid-column: 11 / -1; justify-self: end; font-family: var(--font-text); font-weight: 400; letter-spacing: 0; font-size: var(--t-small); line-height: 1.4; color: var(--muted); white-space: nowrap; }
 }
 @media (max-width: 759px) {
-  [data-pattern="sec-logos-award-counts-as-display-lines"] { & .lines { gap: var(--s-5); } & .lines li { grid-template-columns: 2.2ch minmax(0, 1fr); column-gap: var(--s-3); } & .n, & .what { grid-column: auto; } & .what { white-space: normal; } & .when { grid-column: 2; justify-self: start; margin-top: var(--s-2); } }
+  [data-pattern="sec-logos-award-counts-as-display-lines"] { & .lines { gap: var(--s-5); } & .lines li { grid-template-columns: 2.2ch minmax(0, 1fr); column-gap: var(--s-3); } & .num, & .what { grid-column: auto; } & .what { white-space: normal; } & .when { grid-column: 2; justify-self: start; margin-top: var(--s-2); } }
 }
 </style>
 </head>
@@ -34,10 +34,10 @@
   <div class="wrap">
     <h2 class="sr-only">Awards</h2>
     <ol class="lines" data-reveal="stagger">
-      <li><span class="n" data-reveal="count">14</span><span class="what">Red Dot awards</span><span class="when">2016 to 2025</span></li>
-      <li><span class="n" data-reveal="count">9</span><span class="what">D&amp;AD pencils</span><span class="when">2018 to 2025</span></li>
-      <li><span class="n" data-reveal="count">6</span><span class="what">Type Directors Club</span><span class="when">2019 to 2024</span></li>
-      <li><span class="n" data-reveal="count">3</span><span class="what">Visuelt gold</span><span class="when">2021, 2023, 2025</span></li>
+      <li><span class="num" data-reveal="count">14</span><span class="what">Red Dot awards</span><span class="when">2016 to 2025</span></li>
+      <li><span class="num" data-reveal="count">9</span><span class="what">D&amp;AD pencils</span><span class="when">2018 to 2025</span></li>
+      <li><span class="num" data-reveal="count">6</span><span class="what">Type Directors Club</span><span class="when">2019 to 2024</span></li>
+      <li><span class="num" data-reveal="count">3</span><span class="what">Visuelt gold</span><span class="when">2021, 2023, 2025</span></li>
     </ol>
   </div>
 </section>

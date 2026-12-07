@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-contact-form-beside-mark-panel</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-contact-form-beside-mark-panel: a publisher's letters, chosen one by one. One block from line to line, split in
+   two grounds: on columns 1 to 7 the dark form panel (the heading, name and email side by side, up to three letters to
+   tick, the button and its terms), on 8 to 12 a panel in the brand colour holding only the brand's mark, large, which
+   turns a quarter as the block passes the screen (scroll-linked; at rest it stands upright). No picture. On a phone
+   the colour panel becomes a short band above the form with the mark smaller. */
+[data-pattern="sec-contact-form-beside-mark-panel"] {
+  & .block { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0; border-radius: var(--r-lg); overflow: hidden; }
+  & .side { grid-column: 1 / span 7; padding: var(--s-8) var(--s-8) var(--s-7); }
+  & .side h2 { max-width: 12ch; margin-bottom: var(--s-6); }
+  & .form { gap: var(--s-5); border: 0; background: none; padding: 0; }
+  & .form .field :is(input) { background: color-mix(in oklab, var(--bg) 88%, var(--ink)); border: 1px solid transparent; color: var(--ink); }
+  & .form .field input:focus { border-color: var(--ink); outline: none; }
+  & .form .field input[aria-invalid="true"] { border: 2px solid var(--error); }
+  & fieldset { grid-column: 1 / -1; margin: var(--s-2) 0 0; padding: 0; border: 0; display: grid; gap: var(--s-3); }
+  & legend { padding: 0; margin-bottom: var(--s-3); font-size: var(--t-small); font-weight: 500; }
+  & .tick { display: flex; align-items: center; gap: var(--s-3); min-height: 44px; cursor: pointer; }
+  & .tick input { width: 20px; height: 20px; margin: 0; accent-color: var(--p-accent); flex: none; }
+  & .tick span { color: var(--muted); }
+  & .tick b { font-weight: 500; color: var(--ink); }
+  & .form .btn-row { margin-top: var(--s-3); }
+  & .terms { color: var(--muted); font-size: var(--t-small); }
+  & .mark-panel { grid-column: 8 / -1; display: grid; place-items: center; background: var(--p-accent); min-height: 100%; }
+  & .mark-panel .mark { width: min(380px, 76%); height: auto; aspect-ratio: 1; color: var(--p-accent-ink); rotate: calc((1 - var(--m-p, 1)) * -90deg); }
+  & .btn[aria-busy="true"] { opacity: .72; cursor: progress; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-contact-form-beside-mark-panel"] {
+    & .side { grid-column: 1 / span 8; padding: var(--s-7) var(--s-6); }
+    & .mark-panel { grid-column: 9 / -1; }
+  }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-contact-form-beside-mark-panel"] {
+    & .block { grid-template-columns: 1fr; }
+    & .mark-panel { grid-column: 1; grid-row: 1; min-height: 140px; }
+    & .mark-panel .mark { width: 88px; }
+    & .side { grid-column: 1; padding: var(--s-6) var(--s-4); }
+    & .form .btn-row .btn { width: 100%; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-contact-form-beside-mark-panel" class="brand-product ground-base">
+  <div class="wrap">
+    <div class="block" data-scroll="scrub">
+      <div class="side ground-inverse">
+        <h2 data-reveal="lines">Pick the letters you want</h2>
+        <form class="form" data-reveal="up" action="mailto:letters@kiln.example" method="post" enctype="text/plain" data-endpoint="" data-sent="You are on the list. Your first letter comes on Friday." novalidate>
+          <div class="field"><label for="mp-name">First name</label>
+            <input id="mp-name" name="name" type="text" autocomplete="given-name"></div>
+          <div class="field"><label for="mp-email">Email</label>
+            <input id="mp-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="mp-email-err">
+            <p class="field__error" id="mp-email-err" hidden>Write an email address with an @.</p></div>
+          <fieldset>
+            <legend>Which letters</legend>
+            <label class="tick"><input type="checkbox" name="letters" value="friday" checked> <span><b>The Friday edit</b>, five things made well</span></label>
+            <label class="tick"><input type="checkbox" name="letters" value="issue"> <span><b>New issue</b>, four times a year</span></label>
+            <label class="tick"><input type="checkbox" name="letters" value="studio"> <span><b>Open studios</b>, when one is near you</span></label>
+          </fieldset>
+          <div class="btn-row"><button class="btn btn--primary" type="submit">Send me the letters</button></div>
+          <p class="terms">Opens your email with the request filled in. Leave any letter with one reply.</p>
+          <p class="form__status" role="status" data-form-status></p>
+        </form>
+      </div>
+      <div class="mark-panel" aria-hidden="true"><svg class="mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="6.6" r="5"/><circle cx="17.4" cy="12" r="5"/><circle cx="12" cy="17.4" r="5"/><circle cx="6.6" cy="12" r="5"/><circle cx="12" cy="12" r="4"/></svg></div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+<script type="module">import { forms } from '../motion/parts/form-states/forms.js'; forms();</script>
+</body>
+</html>
