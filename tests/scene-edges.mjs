@@ -1,10 +1,15 @@
 #!/usr/bin/env node
-// node tests/scene-edges.mjs [--scene <id>] (Node 22, headless Chrome): the scenes' pin edges, sampled the way
+// node tests/scene-edges.mjs [--scene <id>] [--all] (Node 22, headless Chrome): the scenes' pin edges, sampled the way
 // motion-audit-2 did. Each scene demo is opened at 1440 x 900 with motion on, its held stage found
-// (lib/motion-stage.mjs), and both ends of the hold walked from -80 to +80px in 20px steps.
+// (lib/motion-stage.mjs), and both ends of the hold walked from -80 to +80px in 20px steps, the scrub given 650ms
+// to catch up at each (what a reader sees who stops the wheel there).
 //   match: the frames 40px before and 40px after that end show the same picture (a hand-off still holds the last
 //          frame while the next section rises): at most 48 of 160 cells change.
+//   still: nothing pops there (references/scenes.md, the pin edges): no element on screen changes its opacity by .5
+//          or more, or moves or resizes by more than three steps (60px), inside one 20px step.
+// --all walks every live scene's demo (the scene gallery check; about a minute and a half a scene).
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -22,8 +27,24 @@ const SCENES = {
   // motion-fix item 7: the still after the section takes the poster's rules and values (it was a small picture in the
   // top-left corner on no ground the moment the stage released)
   'scatter-and-lock': { end: 'match' },
+  // motion-fix item 8: the field's words fade in over 0.06 of the hold, not 0.03; the dial's name, picture and scale
+  // grow over 0.15 from 0.03 on, its lit scale turns by 0.95
+  'closing-line-in-a-field-of-words': { start: 'still', end: 'still' },
+  'instrument-dial-stage': { start: 'still', end: 'still' },
 };
+if (process.argv.includes('--all')) {
+  const idx = JSON.parse(fs.readFileSync(path.join(SKILL, 'assets/scenes/index.json'), 'utf8'));
+  for (const s of idx.scenes || idx) if (s && s.id && !s.retired && (s.weight ?? 1) > 0 && !SCENES[s.id]) SCENES[s.id] = { start: 'still', end: 'still' };
+}
 
+// every element of the scene and the section after it: its tag, top, height and cumulative opacity (0 when hidden)
+function sample() {
+  const roots = [...document.querySelectorAll('[data-big-scene]')];
+  const els = [], seen = new Set();
+  for (const r of [...roots, ...roots.map(x => x.nextElementSibling).filter(Boolean)]) for (const e of [r, ...r.querySelectorAll('*')]) if (!seen.has(e) && els.length < 900) { seen.add(e); els.push(e); }
+  const op = e => { let o = 1; for (let n = e; n && n.nodeType === 1; n = n.parentElement) { const cs = getComputedStyle(n); if (cs.visibility === 'hidden' || cs.display === 'none') return 0; o *= +cs.opacity; } return +o.toFixed(2); };
+  return { y: scrollY, els: els.map(e => { const b = e.getBoundingClientRect(); return [e.localName + (e.classList[0] ? '.' + e.classList[0] : ''), Math.round(b.top), Math.round(b.height), op(e)]; }) };
+}
 const b = startChrome({ base: process.env.TASTE_SKILL_CHROME_PROFILE || undefined, args: [...CPU_GL, `--window-size=${W},${H}`, '--hide-scrollbars'] });
 const ver = await b.ready;
 const ua = String(ver.userAgent || '').replace(/HeadlessChrome/g, 'Chrome');
@@ -49,15 +70,30 @@ try {
     assert.ok(st, id + ': no held stage found');
     for (const [name, y] of [['start', st.y0], ['end', st.y1]]) {
       if (!rule[name]) continue;
-      const shots = [];
-      for (const d of [-40, 40]) {
+      const shots = [], samples = [];
+      for (let d = -80; d <= 80; d += STEP) {
+        if (rule[name] === 'match' && Math.abs(d) !== 40) continue;
         const at = await ev(`window.__stage.jump(${y + d}, ${WAIT})`);
-        const r = await send('Page.captureScreenshot', { format: 'png', clip: { x: 0, y: at, width: W, height: H, scale: 0.125 } });
-        shots.push(decodePng(Buffer.from(r.data, 'base64')));
+        if (Math.abs(d) === 40) { const r = await send('Page.captureScreenshot', { format: 'png', clip: { x: 0, y: at, width: W, height: H, scale: 0.125 } }); shots.push(decodePng(Buffer.from(r.data, 'base64'))); }
+        if (rule[name] === 'still') samples.push(await ev(`(${sample.toString()})()`));
       }
       const cells = changedCells(shots[0], shots[1]).size;
       if (rule[name] === 'match' && cells > 48) faults.push(`${id}: ${cells} of 160 cells change between 40px before and 40px after the hold's ${name} (a hand-off must hold the frame)`);
-      console.log(`${id} ${name} (${st.screens} screens): ${cells} of 160 cells change across 80px`);
+      const pops = [];
+      for (let k = 1; k < samples.length; k++) {
+        const A = samples[k - 1], B = samples[k], dy = B.y - A.y;
+        for (let j = 0; j < Math.min(A.els.length, B.els.length); j++) {
+          const [pn, pt, ph, po] = A.els[j], [qn, qt, qh, qo] = B.els[j];
+          if (pn !== qn || (ph < 4 && qh < 4) || Math.max(po, qo) <= 0.05 || qt > H || qt + qh < 0) continue;
+          const move = Math.min(Math.abs(qt - pt), Math.abs(qt - pt + dy));
+          // (a part far taller than the screen, a clipped circle of a dial, shows only a sliver: its box's height says
+          // nothing about what moves on screen, its top does)
+          const resized = Math.max(ph, qh) < 1.5 * H && Math.abs(qh - ph) > 3 * STEP;
+          if (Math.abs(qo - po) >= 0.5 || move > 3 * STEP || resized) pops.push(`${qn} at ${name} ${(k - 1) * STEP - 80}->${k * STEP - 80}px (opacity ${po} -> ${qo}, moved ${move}px, height ${ph} -> ${qh})`);
+        }
+      }
+      if (pops.length) faults.push(`${id}: ${pops.length} pops at the hold's ${name}: ${pops.slice(0, 3).join('; ')}`);
+      console.log(`${id} ${name} (${st.screens} screens): ${cells} of 160 cells change across 80px` + (rule[name] === 'still' ? `, ${pops.length} pops` : ''));
     }
     await b.call('Target.closeTarget', { targetId }).catch(() => {});
   }

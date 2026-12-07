@@ -63,6 +63,8 @@ Film the live range at 1440 and 390. Keep one plain section between set pieces. 
 
 A stretch with less than 12% of the viewport different from the ground may last at most 0.15 screen; a type-only scene is exempt while its words are on screen. An empty panel in a second colour still counts as empty. The page's one scene holds 1 to 3 screens of scroll in all, the hold its `meta.json` gives: one screen for a scene of one gesture (a pull-back, a flood, a single zoom), 1.5 to 3 for a scene of steps or chapters, at most one screen per chapter with its own picture or per 25 words; a route or a walk through rooms takes what its stops need. Set its `hold` option within the range the meta gives, and never stretch a one-gesture scene to fill more screens: a held stage that has stopped changing reads as a stuck page. Reveal anything to read or buy within a quarter screen and 300 ms. Use the client’s picture where a picture carries the effect. Its crop and the material in the brief must meet the part’s needs.
 
+The pin edges: nothing changes in the first and last 3% of a hold, and every fade or growth spans at least 0.06 of it (60 to 120px of wheel at one to two screens), so nothing pops as the stage takes hold or lets go. A hand-off still under a released stage shows the stage's last frame, at its size. `tests/scene-edges.mjs` walks both ends of a scene's demo in 20px steps (`--all` for every scene).
+
 Animate transforms, clips or opacity. Keep per-frame custom properties off elements with more than 20 descendants. Never animate top, height, width or a mask image in a set piece. Without script and under reduced motion, show the complete content in ordinary flow.
 
 Use `hinged-sheets` or `wordmark-under-strain` only when the brief requests it by name.
