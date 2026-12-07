@@ -187,6 +187,27 @@
    "summary": "On the dark ground, centred: the name small, then every place the house has as one run of large light type, parted by dots and wrapping over two or three centred lines; each name is a link, and one not yet open carries a small word after it. Hovering one name dims the others. A row of links and the legal line sit under it."
   },
   {
+   "id": "footer-services-list",
+   "part": "footer",
+   "file": "assets/parts/footer-services-list.html",
+   "kinds": [
+    "service",
+    "place"
+   ],
+   "needs": {
+    "services": "3 or 4 services of one to three words",
+    "links": "4 to 6 small links",
+    "contact": "one email address and where the office is in one line",
+    "legal": "the legal line"
+   },
+   "motion": [
+    "reveal:stagger",
+    "hover:arrow-slides",
+    "hover:underline"
+   ],
+   "summary": "The offer returns at the end of the page: the three or four services stand as a list at 32px in the middle columns, each with an arrow at the end of its row that slides on hover. The small site links form a narrow column at the left edge and the contact a block at the right edge, both in small text and level with the first service. The legal line closes it. On a phone the services come first."
+  },
+  {
    "id": "footer-vertical-name",
    "part": "footer",
    "file": "assets/parts/footer-vertical-name.html",
