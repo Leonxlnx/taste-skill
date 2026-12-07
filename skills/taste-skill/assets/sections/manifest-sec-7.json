@@ -741,5 +741,32 @@
    "hover:scale"
   ],
   "summary": "Four pieces in two uneven pairs under a left h2: a large piece (7 columns) beside a small one (5), then the sides swapped, every photograph one height, with one thin rule in each pair's seam and one between the rows (a stepped cross, the section's only rules); under each photograph the place, the name in the display face and one fact; on a phone the pieces stack and only the rule between the pairs stays."
+ },
+ {
+  "id": "sec-team-short-band-drifting-photo-strip",
+  "file": "assets/sections/sec-team-short-band-drifting-photo-strip.html",
+  "kinds": [
+   "service",
+   "studio",
+   "product",
+   "place"
+  ],
+  "form": "team",
+  "needs": {
+   "line": "one sentence of 12-18 words that names everyone, and one button to the people's page",
+   "photos": "3 photographs (4:3) of the room's work in one light",
+   "demoPhotos": [
+    "assets/photos/img/m58901462-1200.webp",
+    "assets/photos/img/m61847014-1200.webp",
+    "assets/photos/img/m61846416-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:clip",
+   "own:a strip of three photographs drifts upward inside its window with the scroll (CSS scroll-driven, linear; still without support, with reduced motion or motion off)"
+  ],
+  "summary": "A short dark band that names the crew: columns 1-6 hold the h2, one sentence with everyone's first name and one button, centred against a tall window on columns 8-12 in which a strip of three photographs drifts upward as the band crosses the screen; about 650px tall, a bridge to a people or careers page; on a phone one 4:3 photograph under the text."
  }
 ]
