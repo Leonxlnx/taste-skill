@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en" data-action="ink" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-pricing-toggle-inside-card</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-pricing-toggle-inside-card: three plans where only one has billing periods, so the switch lives inside that
+   one card and nowhere else. Three cards on the surface fill (radius 16, 32px in) on 3, 6 and 3 columns: the free
+   plan and the custom plan narrow at the sides, the paid plan twice as wide in the middle, split in two: on its left
+   the name, a two-way switch (monthly, yearly), the price that follows it and the button; on its right what it
+   holds. Each narrow card: name, line, price, points, a button at the foot. The switch is two radio buttons, so it
+   works by keyboard and without script; the figure picked rolls up into the price's line from below (transform only;
+   the other figure is display none, so nothing waits on a script).
+   On a phone: the paid card first, then the two others. Fits software or a service with one paid plan between a
+   free tier and a custom one. */
+[data-pattern="sec-pricing-toggle-inside-card"] {
+  & h2 { max-width: 15ch; }
+  & .plans { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: stretch; }
+  & .plan { display: flex; flex-direction: column; padding: var(--s-6); border-radius: var(--r-lg); background: var(--surface); }
+  & .plan--s { grid-column: span 3; }
+  & .plan--w { grid-column: span 6; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-6); background: var(--ink); color: var(--bg); --muted: color-mix(in oklab, var(--bg) 72%, var(--ink)); --line-strong: color-mix(in oklab, var(--bg) 30%, transparent); }
+  & h3 { font-family: var(--font-text); font-weight: 500; font-size: var(--t-card); line-height: 1.3; letter-spacing: 0; }
+  & .for { margin-top: var(--s-1); color: var(--muted); }
+  & .price { display: flex; align-items: baseline; gap: var(--s-2); margin-top: var(--s-6); }
+  & .price b { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: 52px; line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
+  & .price > span { color: var(--muted); font-size: var(--t-small); }
+  & .pts { display: grid; gap: var(--s-2); margin-top: var(--s-5); }
+  & .pts li { display: flex; gap: var(--s-3); }
+  & .pts li::before { content: ""; flex: none; width: 6px; height: 6px; margin-top: calc(.775em - 3px); background: currentColor; }
+  & .plan--s .btn { margin-top: auto; width: 100%; }
+  & .plan--s .pts { margin-bottom: var(--s-6); }
+  & .buy { display: flex; flex-direction: column; }
+  & .per { display: inline-grid; grid-template-columns: 1fr 1fr; gap: 2px; margin: var(--s-5) 0 0; padding: 3px; border: 0; border-radius: 999px; background: color-mix(in oklab, var(--bg) 14%, transparent); align-self: start; }
+  & .per legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  & .per label { position: relative; display: grid; place-items: center; min-height: 40px; padding: 0 var(--s-4); border-radius: 999px; font-size: var(--t-small); font-weight: 500; cursor: pointer; transition: background-color var(--m-state) var(--m-ease), color var(--m-state) var(--m-ease); }
+  & .per input { position: absolute; inset: 0; margin: 0; appearance: none; background: none; border: 0; border-radius: inherit; cursor: pointer; }
+  & .per input:focus-visible { outline: 2px solid var(--bg); outline-offset: -4px; }
+  & .per label:has(input:checked) input:focus-visible { outline-color: var(--ink); }
+  & .per label:has(input:checked) { background: var(--bg); color: var(--ink); }
+  & .roll { display: inline-grid; overflow: hidden; height: 1em; }
+  & .roll > span { grid-area: 1 / 1; }
+  & .roll > span + span, &:has(#tg-y:checked) .roll > span:first-child { display: none; }
+  &:has(#tg-y:checked) .roll > span + span { display: block; }
+  & .bill { margin-top: var(--s-2); color: var(--muted); font-size: var(--t-small); }
+  & .bill .y, &:has(#tg-y:checked) .bill .m { display: none; }
+  &:has(#tg-y:checked) .bill .y { display: inline; }
+  & .buy .btn { margin-top: auto; width: 100%; }
+  & .plan--w .btn--primary { background: var(--bg); color: var(--ink); }
+  & .plan--w .btn--primary:hover { background: color-mix(in oklab, var(--bg) 88%, var(--ink)); }
+  & .plan--w .btn--primary:focus-visible { outline: 2px solid var(--bg); outline-offset: 3px; }
+  & .plan--w .pts { margin-top: 0; padding-top: var(--s-1); }
+  & .plan--w .holds h4 { font-size: var(--t-small); font-weight: 500; color: var(--muted); margin-bottom: var(--s-3); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.m-live [data-pattern="sec-pricing-toggle-inside-card"] .roll > span { animation: tg-roll 420ms var(--m-out-ease, cubic-bezier(.16, 1, .3, 1)) both; }
+}
+@keyframes tg-roll { from { translate: 0 100%; } }
+@media (max-width: 1099px) {
+  [data-pattern="sec-pricing-toggle-inside-card"] .plans { row-gap: var(--s-5); }
+  [data-pattern="sec-pricing-toggle-inside-card"] .plan--w { grid-column: 1 / -1; grid-row: 1; }
+  [data-pattern="sec-pricing-toggle-inside-card"] .plan--s { grid-column: span 6; }
+  [data-pattern="sec-pricing-toggle-inside-card"] .buy .btn { margin-top: var(--s-6); }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-pricing-toggle-inside-card"] .plans { row-gap: var(--s-4); }
+  [data-pattern="sec-pricing-toggle-inside-card"] .plan { padding: var(--s-5); }
+  [data-pattern="sec-pricing-toggle-inside-card"] .plan--s { grid-column: 1 / -1; }
+  [data-pattern="sec-pricing-toggle-inside-card"] .plan--w { grid-template-columns: minmax(0, 1fr); }
+  [data-pattern="sec-pricing-toggle-inside-card"] .plan--w .holds { margin-top: var(--s-6); }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-pricing-toggle-inside-card" class="brand-studio ground-base">
+<div class="wrap">
+    <h2 data-reveal="lines">Free to start, one plan to grow</h2>
+    <div class="plans" data-reveal="stagger">
+      <article class="plan plan--s">
+        <h3>Free</h3><p class="for">For one person and a few boards.</p>
+        <p class="price"><b>€0</b></p>
+        <ul class="pts"><li>Three boards</li><li>Share by link</li><li>Images up to 20 MB</li></ul>
+        <a class="btn btn--secondary" href="#free">Start free</a>
+      </article>
+      <article class="plan plan--w">
+        <div class="buy">
+          <h3>Pro</h3><p class="for">For designers who pin all day.</p>
+          <fieldset class="per"><legend>Billing</legend>
+            <label><input type="radio" name="tg-per" id="tg-m" checked>Monthly</label>
+            <label><input type="radio" name="tg-per" id="tg-y">Yearly</label>
+          </fieldset>
+          <p class="price"><b class="roll"><span>€12</span><span>€10</span></b><span>a month</span></p>
+          <p class="bill"><span class="m">Billed monthly.</span><span class="y">€120 billed once a year.</span></p>
+          <a class="btn btn--primary" href="#pro">Try Pro for 14 days</a>
+        </div>
+        <div class="holds">
+          <h4>Everything in Free, and</h4>
+          <ul class="pts"><li>Unlimited boards</li><li>Video and PDF pins</li><li>Comments from clients</li><li>Your own domain for shared boards</li><li>Version history</li></ul>
+        </div>
+      </article>
+      <article class="plan plan--s">
+        <h3>Studio</h3><p class="for">For teams of ten or more.</p>
+        <p class="price"><b>€15</b><span>a person a month</span></p>
+        <ul class="pts"><li>Single sign-on</li><li>Shared libraries</li><li>An invoice a year</li></ul>
+        <a class="btn btn--secondary" href="#studio">Talk to us</a>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
