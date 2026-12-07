@@ -133,7 +133,7 @@ main > section.hero.hero--map-ground { height: var(--vh100, 100svh); overflow: h
 .hero--map-ground .hero-text { height: 100%; align-items: center; }
 .mg-dots, .mg-map::before { --mg-dot: color-mix(in oklab, var(--ink) 34%, transparent);
   background-image: radial-gradient(circle at 50% 50%, var(--mg-dot) 0 1.5px, transparent 2px); background-size: 10px 10px; }
-.hero--map-ground > .mg-dots { position: absolute; inset: var(--nav) 0 0 0; z-index: -1; pointer-events: none;
+.hero--map-ground > .mg-dots { position: absolute; inset: var(--nav) 0 0 0; z-index: 0; display: block; width: 100%; height: calc(100% - var(--nav)); max-width: none; pointer-events: none;
   -webkit-mask-image: linear-gradient(90deg, transparent 36%, #000 58%); mask-image: linear-gradient(90deg, transparent 36%, #000 58%); }
 .hero--map-ground .hero__text { grid-column: 1 / span 5; }
 :root .hero.hero--map-ground h1 { font-size: var(--hd-h1-map); line-height: 1.04; text-wrap: balance; }
