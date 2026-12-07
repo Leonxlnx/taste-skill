@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-testimonial-one-dark-card-among-light</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-testimonial-one-dark-card-among-light: a heading, then four quote cards on the twelve columns, 24px apart, in two rows of
+   seven and five, five and seven. The first card, from the best-known customer, is the dark ink with a larger quote;
+   the others are quiet fills. In every quote the words are set in the secondary ink and one phrase, the result, in
+   full ink at 500: the eye reads four results before it reads four quotes (contrast, never a colour). Each card has
+   the customer's name in its own lettering at the top and the person at the foot. Cards arrive in turn and lift
+   under the pointer. One column under 760px, the dark card first. */
+[data-pattern="sec-testimonial-one-dark-card-among-light"] {
+  & .cards { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); list-style: none; margin-inline: 0; margin-bottom: 0; padding: 0; }
+  & .cards li { grid-column: span 5; display: flex; flex-direction: column; gap: var(--s-7); min-height: 288px; padding: var(--s-7) var(--s-7) var(--s-6); border-radius: var(--r-lg); background: var(--surface); --soft: var(--muted); }
+  & .cards li:nth-child(4n + 1), & .cards li:nth-child(4n) { grid-column: span 7; }
+  & .cards li:first-child { background: var(--ink); color: var(--bg); --soft: color-mix(in oklab, var(--bg) 68%, var(--ink)); }
+  & .who { font-size: 22px; line-height: 1; white-space: nowrap; }
+  & blockquote { margin: 0 0 auto; font-size: 22px; line-height: 1.36; letter-spacing: -.005em; color: var(--soft); text-wrap: pretty; max-width: 30ch; }
+  & .cards li:first-child blockquote { font-size: clamp(24px, 2.3vw, 32px); line-height: 1.26; max-width: 26ch; }
+  & blockquote b { font-weight: 500; color: var(--ink); }
+  & .cards li:first-child blockquote b { color: var(--bg); }
+  & footer { font-size: var(--t-small); color: var(--soft); }
+  & .m1 { font-family: "Fraunces", serif; font-weight: 600; letter-spacing: -.02em; }
+  & .m2 { font-family: "Archivo", sans-serif; font-weight: 800; font-stretch: 70%; text-transform: uppercase; letter-spacing: .02em; }
+  & .m3 { font-family: "Instrument Serif", serif; font-style: italic; font-size: 27px; }
+  & .m4 { font-family: var(--font-display); font-weight: 600; letter-spacing: -.04em; }
+}
+@media (max-width: 759px) {
+  [data-pattern="sec-testimonial-one-dark-card-among-light"] { & .cards { gap: var(--s-3); } & .cards li, & .cards li:nth-child(n) { grid-column: 1 / -1; min-height: 0; padding: var(--s-5); gap: var(--s-6); } & blockquote { font-size: 19px; } }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-testimonial-one-dark-card-among-light" class="brand-sw ground-base">
+  <div class="wrap">
+    <h2 data-reveal="lines">Four closes, in their words</h2>
+    <ul class="cards" data-reveal="stagger">
+      <li data-hover="lift"><div class="who m1">Morrow &amp; Co</div><blockquote>Nine entities, four currencies, and we <b>signed off on day three</b>. Nobody stayed late.</blockquote><footer>Ella Whitford, CFO</footer></li>
+      <li data-hover="lift"><div class="who m2">Nordvik</div><blockquote>The matching is done before I sit down. I only see <b>the forty lines that need a person</b>.</blockquote><footer>Jens Holm, accountant</footer></li>
+      <li data-hover="lift"><div class="who m3">Lumen Dairy</div><blockquote>Our auditors had <b>no follow-up questions</b> this year. Not one.</blockquote><footer>Daniel Okafor, CFO</footer></li>
+      <li data-hover="lift"><div class="who m4">Kestrel Print</div><blockquote>March took us <b>four days instead of eleven</b>, and the checklist was the same one.</blockquote><footer>Ruth Nyberg, controller</footer></li>
+    </ul>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

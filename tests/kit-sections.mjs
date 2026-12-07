@@ -21,6 +21,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runCheck } from './run-check.mjs';
+import { kitManifest as kitManifestAll } from '../skills/taste-skill/scripts/lib/kit-manifest.mjs';   // manifest.json and its manifest-*.json fragments
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SKILL = path.join(ROOT, 'skills', 'taste-skill');
@@ -63,7 +64,7 @@ export function auditSection(id, html) {
   return hits;
 }
 {
-  const manifest = JSON.parse(fs.readFileSync(path.join(SKILL, 'assets/sections/manifest.json'), 'utf8'));
+  const manifest = kitManifestAll();
   const found = manifest.map((m) => [m.id, auditSection(m.id, fs.readFileSync(path.join(SKILL, m.file), 'utf8'))]).filter(([, h]) => h.length);
   assert.deepEqual(found, [], 'kit sections against the skill\'s bans:\n' + found.map(([id, h]) => id + ': ' + h.join('; ')).join('\n'));
   // the other way: each ban is seen
@@ -87,7 +88,7 @@ export function auditSection(id, html) {
 // part: the card stage, panel and plan (ui/cards.css) and the fragments' one-letter token classes
 {
   const TAKEN = ['stage', 'n', 'c', 'f', 'k', 's', 'ln'];
-  const manifest = JSON.parse(fs.readFileSync(path.join(SKILL, 'assets/sections/manifest.json'), 'utf8'));
+  const manifest = kitManifestAll();
   const hits = [];
   for (const m of manifest) {
     const css = ((fs.readFileSync(path.join(SKILL, m.file), 'utf8').match(/<style data-section>([\s\S]*?)<\/style>/) || [, ''])[1]).replace(/\/\*[\s\S]*?\*\//g, '');

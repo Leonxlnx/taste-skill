@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-figures-heading-left-figures-as-rising-bars</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-figures-heading-left-figures-as-rising-bars: the heading and one line at the top of the left five columns;
+   in the right six columns three figures as three filled bars that rise like a chart, the same quantity in three
+   years, each bar's height true to its figure. The figure stands at the top inside its bar at the h2 size, the year
+   at the foot; the last bar is the dark ink, the others quiet fills; the tallest bar's top meets the heading's top line. The
+   chart is one picture to a reader (role="img" and a label that reads all three figures and years). The bars grow from the baseline as the section
+   arrives (data-scroll="scrub", range enter) and the figures count up once. Under 1100px the chart goes under the heading; under 760px the bars lie down: three
+   rows whose widths are true to the figures. Use it for one measure over time, never for three unrelated numbers. */
+[data-pattern="sec-figures-heading-left-figures-as-rising-bars"] {
+  & .lay { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: start; }
+  & .head { grid-column: 1 / span 5; }
+  & .head p { margin-top: var(--s-4); color: var(--muted); font-size: var(--t-lead); line-height: 1.5; max-width: 28ch; }
+  & .bars { grid-column: 7 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); align-items: end; height: 520px; }
+  & .bar { height: calc(var(--v) * 100%); min-height: 132px; display: flex; flex-direction: column; justify-content: space-between; padding: var(--s-5) var(--s-5) var(--s-5); border-radius: var(--r-md); background: var(--surface);
+    transform-origin: 50% 100%; scale: 1 calc(.35 + .65 * var(--m-p, 1)); }
+  & .bar > * { scale: 1 calc(1 / (.35 + .65 * var(--m-p, 1))); transform-origin: 50% 100%; }
+  & .bar:last-child { background: var(--ink); color: var(--bg); }
+  & .fig { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: var(--t-h2); line-height: 1; font-variant-numeric: tabular-nums; transform-origin: 50% 0 !important; }
+  & .yr { font-size: var(--t-small); color: var(--muted); }
+  & .bar:last-child .yr { color: color-mix(in oklab, var(--bg) 74%, var(--ink)); }
+}
+@media (max-width: 1099px) { [data-pattern="sec-figures-heading-left-figures-as-rising-bars"] { & .lay { row-gap: var(--head-gap); } & .head, & .bars { grid-column: 1 / -1; } & .bars { height: 420px; } & .head p { max-width: 44ch; } } }
+@media (max-width: 759px) {
+  [data-pattern="sec-figures-heading-left-figures-as-rising-bars"] {
+    & .bars { grid-template-columns: minmax(0, 1fr); height: auto; gap: var(--s-3); }
+    & .bar { height: auto; min-height: 0; width: max(calc(var(--v) * 100%), 168px); flex-direction: row; align-items: baseline; padding: var(--s-5); scale: none; }
+    & .bar > * { scale: none; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-figures-heading-left-figures-as-rising-bars" class="brand-sw ground-base">
+  <div class="wrap"><div class="lay">
+    <div class="head">
+      <h2 data-reveal="lines">Teams closing in under five days</h2>
+      <p data-reveal="up">Counted on the last day of each year, across every customer.</p>
+    </div>
+    <div class="bars" role="img" aria-label="Teams closing in under five days: 280 in 2024, 740 in 2025, 1,400 in 2026" data-scroll="scrub" data-range="enter">
+      <div class="bar" style="--v:.2"><div class="fig" data-reveal="count">280</div><div class="yr">2024</div></div>
+      <div class="bar" style="--v:.53"><div class="fig" data-reveal="count">740</div><div class="yr">2025</div></div>
+      <div class="bar" style="--v:1"><div class="fig" data-reveal="count">1,400</div><div class="yr">2026</div></div>
+    </div>
+  </div></div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

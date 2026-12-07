@@ -54,7 +54,8 @@ const needOk = (p, n) => { const v = p.fits?.needs?.[n]; return typeof v === 'nu
 // Only the curated patterns are dealt (deal: true in patterns.json: seen on two sites or more, one of them a company
 // site, never a loader, a gate, a never-scrolling or art piece; WebGL ones on tech and gaming pages only), each by its
 // form. A section row asks for forms from its family and its subject; a photo form needs photographs, a UI form the
-// product's UI. The kit's finished sections (assets/sections/manifest.json) of a fitting form come first.
+// product's UI. The kit's finished sections (assets/sections/manifest.json and its manifest-*.json fragments) of a fitting
+// form compete with the patterns at one weight.
 const AFFINITY = {
   software: { software: 1, tech: 0.8, product: 0.45, studio: 0.4, editorial: 0.35, gaming: 0.3, service: 0.35, place: 0.2 },
   gaming: { gaming: 1, software: 0.6, tech: 0.6, studio: 0.5, editorial: 0.45, product: 0.35 },
@@ -80,16 +81,22 @@ export const KIT_FORMS = {
   'sec-tile-pair-caption-inside': 'photo-story', 'sec-wheel-panned-artwork-row-on-flat-ground': 'horizontal-gallery', 'sec-wordless-full-bleed-parallax-photo': 'photo-story',
 };
 // a row's family (page-rhythm.mjs and the section plan's own words) to the forms that build it, the best first
+// (2.5.4 deal-2: the section study's types join as forms of their own, so the kit sections built for them are dealt on
+// their rows: integrations, security, contact, about, journal, careers, events, showcase; a form with no kit section or
+// pattern yet adds nothing to a row's deal)
 const FAMILY_FORMS = {
-  'wide-product-view': ['product-view', 'product-tour'], 'code-panel': ['product-view'], 'logo-wall': ['logos'], logos: ['logos'], 'integration-grid': ['logos', 'feature-list'],
+  'wide-product-view': ['product-view', 'product-tour', 'showcase'], 'code-panel': ['product-view'], 'logo-wall': ['logos'], logos: ['logos'], 'integration-grid': ['integrations', 'logos', 'feature-list'],
+  integrations: ['integrations', 'logos'], security: ['security'], trust: ['security'], compliance: ['security'], showcase: ['showcase', 'product-view', 'photo-story'],
+  about: ['about', 'statement', 'photo-story'], journal: ['journal', 'index-list'], news: ['journal', 'index-list'], blog: ['journal', 'index-list'],
+  careers: ['careers', 'index-list'], jobs: ['careers', 'index-list'],
   'feature-grid': ['bento', 'feature-list'], features: ['feature-list', 'bento'], bento: ['bento'], comparison: ['comparison'], 'single-quote': ['testimonial'], quote: ['testimonial'], testimonial: ['testimonial'], testimonials: ['testimonial'],
   pricing: ['pricing'], 'price-and-delivery': ['pricing'], plans: ['pricing'], evidence: ['figures'], figures: ['figures'], stats: ['figures'],
-  'annotated-plate': ['photo-story'], 'object-in-use': ['photo-story'], specifications: ['comparison', 'index-list'], 'box-contents': ['feature-list'], compatibility: ['index-list', 'logos'],
+  'annotated-plate': ['photo-story', 'showcase'], 'object-in-use': ['photo-story', 'showcase'], specifications: ['comparison', 'index-list'], 'box-contents': ['feature-list'], compatibility: ['index-list', 'logos'],
   steps: ['steps', 'product-tour'], timeline: ['steps'], process: ['steps'], 'case-studies': ['case-list', 'horizontal-gallery'], work: ['case-list', 'gallery'], projects: ['case-list', 'gallery'],
   inventory: ['product-grid', 'index-list'], 'product-shelf': ['product-grid', 'menu-offer', 'horizontal-gallery'], shop: ['product-grid'], products: ['product-grid'],
   'editorial-statement': ['statement'], statement: ['statement'], story: ['photo-story', 'statement'], 'photo-gallery': ['gallery', 'horizontal-gallery'], gallery: ['gallery', 'horizontal-gallery'],
-  team: ['team'], 'event-list': ['index-list'], events: ['index-list'], list: ['index-list'], 'visit-hours': ['visit-map'], visit: ['visit-map'], map: ['visit-map'],
-  menu: ['menu-offer'], offer: ['menu-offer', 'feature-list'], services: ['index-list', 'feature-list'], faq: ['faq'], booking: ['booking'], form: ['booking'], contact: ['booking'],
+  team: ['team'], 'event-list': ['events', 'index-list'], events: ['events', 'index-list'], list: ['index-list'], 'visit-hours': ['visit-map'], visit: ['visit-map'], map: ['visit-map'],
+  menu: ['menu-offer'], offer: ['menu-offer', 'feature-list'], services: ['index-list', 'feature-list'], faq: ['faq'], booking: ['booking'], form: ['booking'], contact: ['contact', 'booking'],
   'closing-action': ['close-cta'], close: ['close-cta'], cta: ['close-cta'],
 };
 // the subject's words to forms: they decide a generic row (split, own, timeline of a product) and add to the others
@@ -103,10 +110,13 @@ const SUBJECT_FORMS = [
   [/\bui\b|window|dashboard|\bview\b|screen|\bapp\b|editor|inbox|record|crm|interface|console|board|call view|transcript/, ['product-view', 'product-tour']],
   [/photo|room|interior|portrait|landscape|shop ?front|workshop|studio|garden|counter|baker|maker|at work|in use|place/, ['photo-story', 'gallery']],
   [/\bprojects?\b|case stud|\bwork\b|portfolio/, ['case-list', 'gallery']], [/\bproducts?\b|range|collection|linen|goods|\bshop\b|catalogue|\bbox\b|cushions?|throws?|sheets?|pillowcases?|\bpieces\b|\bitems\b|editions?|\bprints\b/, ['product-grid', 'horizontal-gallery']],
-  [/statement|belief|promise|manifesto|\bwhy\b/, ['statement']], [/features?|capabilit|benefits/, ['feature-list', 'bento']],
+  [/statement|belief|promise|manifesto|\bwhy\b/, ['statement']],
+  [/integrat|connects? (?:to|with)|works with|plug-?ins?|\bapi\b/, ['integrations']], [/security|privacy|complian|encrypt|soc ?2|gdpr|\baudit/, ['security']],
+  [/contact|get in touch|write to us|enquir|newsletter/, ['contact']], [/\babout (?:us|the (?:studio|company|team|house|firm|practice))\b|our story|who we are|history of|founded/, ['about']], [/showcase|deep[- ]dive|in detail|up close|close-?up/, ['showcase']], [/features?|capabilit|benefits/, ['feature-list', 'bento']],
+  [/\bnews\b|journal|\bblog\b|articles|\bposts?\b/, ['journal']], [/careers?|\bjobs?\b|hiring|open roles|vacanc/, ['careers']], [/\bevents?\b|classes|courses|workshops|programme|schedule/, ['events']],
   [/\bnews\b|journal|events?|classes|courses|\blist\b|releases/, ['index-list']], [/trailer|\bfilm\b|video/, ['photo-story']], [/world|levels?|characters?|maps? of|art\b/, ['gallery', 'horizontal-gallery', 'photo-story']],
 ];
-const BOUND_FORMS = new Set(['pricing', 'faq', 'booking', 'logos', 'testimonial', 'figures', 'comparison', 'close-cta', 'visit-map', 'team', 'menu-offer']);
+const BOUND_FORMS = new Set(['pricing', 'faq', 'booking', 'logos', 'testimonial', 'figures', 'comparison', 'close-cta', 'visit-map', 'team', 'menu-offer', 'security', 'contact', 'careers']);
 // every form a section row can ask for (its family, its subject, a bound family): a kit section's manifest form is one
 export const ROW_FORMS = new Set([...Object.values(FAMILY_FORMS).flat(), ...SUBJECT_FORMS.flatMap(([, f]) => f), ...BOUND_FORMS]);
 export function rowForms(row, content = {}) {
@@ -132,7 +142,7 @@ const besideIn = (order, pinned, id) => { const i = order.indexOf(id); return i 
 const MOVE_BY_FORM = {
   'product-tour': ['pin-sequence'], steps: ['pin-sequence'], 'horizontal-gallery': ['horizontal-pan'], gallery: ['parallax', 'media-scale'], 'case-list': ['media-scale', 'horizontal-pan'],
   logos: ['marquee'], figures: ['counter'], 'photo-story': ['parallax', 'media-scale'], 'product-view': ['scroll-scrub', 'media-scale'], statement: ['colour-turn', 'scroll-scrub'],
-  'product-grid': ['parallax'], 'menu-offer': ['parallax'], 'visit-map': ['parallax'], 'close-cta': ['colour-turn', 'media-scale'], bento: ['media-scale'], team: ['parallax'],
+  'product-grid': ['parallax'], 'menu-offer': ['parallax'], showcase: ['media-scale', 'parallax'], about: ['parallax'], 'visit-map': ['parallax'], 'close-cta': ['colour-turn', 'media-scale'], bento: ['media-scale'], team: ['parallax'],
 };
 const short = (s, n = 18) => { const w = String(s || '').split(/\s+/); return w.length > n ? w.slice(0, n).join(' ') + '...' : w.join(' '); };
 const kindOk = (p, kind) => p.webgl ? GL_KINDS.has(kind) : true;
@@ -170,6 +180,28 @@ const NAMED_SUBJECTS = [
   [/\blink index\b/, /\b(?:links?|pages|guides?|resources|docs|destinations|categories|collections|ranges?|places|routes)\b/],
 ];
 const subjectOk = (id, about) => { const name = id.replace(/-/g, ' '); return NAMED_SUBJECTS.every(([named, row]) => !named.test(name) || row.test(about)); };
+// the number of plans a price row sells (2.5.4 deal-2: a three-plan table was dealt to a shop with one price). The row's
+// own words first ("one price", "two plans", "3 tiers"), else the page's --has plans:<n>; null when neither says.
+// A pricing kit section or pattern names its count in needs.plans (a number, or words that start with one: "3 rows per
+// group"); the classes are one price (a price line, a buy box, a price board), two, and three or more
+const NUMBER_WORDS = { one: 1, single: 1, a: 1, two: 2, three: 3, four: 4, five: 5, six: 6 };
+export function rowPlans(row, content = {}) {
+  const words = (String(row.shows || '') + ' ' + String(row.text || '')).toLowerCase();
+  const m = words.match(/\b(\d|one|single|two|three|four|five|six)\s+(?:prices?|plans?|tiers?|editions?|packages?)\b(?!\s+list)/) || words.match(/\b(a)\s+(?:single\s+)?price\b(?!s|\s+list)/);
+  if (m) return Number(m[1]) || NUMBER_WORDS[m[1]] || null;
+  const n = Number(content.plans);
+  return n > 0 ? n : null;
+}
+export const planClass = n => !(Number(n) > 0) ? null : Number(n) >= 3 ? 3 : Number(n);
+export function plansOf(x) {
+  const v = x?.needs?.plans ?? x?.fits?.needs?.plans;
+  if (typeof v === 'number') return v > 0 ? v : null;
+  const lead = String(v ?? '').match(/^\s*(\d+)/);
+  return lead ? Number(lead[1]) : null;
+}
+// a price row with a known count takes only the sections of its class; a pricing section that names no count is dealt
+// only where the count is unknown
+const plansOk = (x, form, plans) => { if (!plans) return true; const own = plansOf(x); if (own === null) return form !== 'pricing'; return planClass(own) === planClass(plans); };
 const PHOTOISH = /photo|video|film|footage|portrait|picture|image/i;
 // (a name that says "without images" or "no images" asks for none)
 const materialOk = (p, content) => !PHOTOISH.test((p.id + ' ' + p.name).replace(/\b(?:without|no)[ -]images?\b/gi, '')) || content.pictures;
@@ -186,7 +218,9 @@ const neverMove = p => /bounce|elastic|back\.out|overshoot/i.test((p.blueprint?.
   || (p.trigger === 'time' && ['text-split-reveal', 'counter'].includes(p.kind));
 
 // rows: [{ id, text, family, shows }] after the hero; content: { pictures, ui, logos, steps, list, figures, words } of the
-// page; rand: a seeded generator; recent: ids dealt to this folder lately; manifest: assets/sections/manifest.json
+// page; rand: a seeded generator; recent: ids dealt to this folder lately; last: the ids the folder's last plan dealt
+// (history.json patternsLast), none of them dealt again while another fits; manifest: the kit's sections
+// (lib/kit-manifest.mjs: manifest.json and every manifest-*.json beside it)
 // secondGround: the page's sections stand on two grounds; a colour turn turns a section to that second ground, so a page
 // on one ground is dealt none (r10 Studio Vale: one ground and a colour turn that needed a second)
 // a kit section that pins a stage beside steps (manifest motion scroll:steps on a steps or product-tour section) needs a row
@@ -198,13 +232,13 @@ const stepsRow = (row, content) => !!content.steps || /\b(?:steps?|stages?|how i
 // beside it; without one, one such section at most (r11 Kanto: a scene and the pinned giant-word sequence on one page)
 // order: every content row id of the page in its order (the scene's row too); sceneRow: the row the scene stands on.
 // Returns pinned: the rows that hold a pinned stage of the deal (a kit section, a pattern or a move)
-export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recent = [], manifest = [], secondGround = true, scene = false, order = null, sceneRow = null }) {
+export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recent = [], last = [], manifest = [], secondGround = true, scene = false, order = null, sceneRow = null, exclude = [] }) {
   const L = loadLibrary();
   const draw = (list, k) => { const top = list.filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, k); let t = rand() * top.reduce((n, x) => n + x[1], 0); for (const x of top) if ((t -= x[1]) <= 0) return x[0]; return top[top.length - 1]?.[0] || null; };
   // a kit section's form: the table's for the first sections, else the manifest entry's own, else its library pattern's
   const kitForm = m => KIT_FORMS[m.id] || (typeof m.form === 'string' && m.form.trim()) || L.byId.get(m.id)?.form || null;
   const kits = (Array.isArray(manifest) ? manifest : []).filter(m => m && m.id && kitFits(m, kind, content));
-  const taken = new Set();
+  const taken = new Set(exclude);
   const sections = [];
   const rowOrder = Array.isArray(order) && order.length ? order : rows.map(r => r.id);
   const pinned = new Set(sceneRow ? [sceneRow] : []);
@@ -212,37 +246,42 @@ export function dealLibrary({ kind, rows, content, temper = 'quiet', rand, recen
   // a library pattern that is also a kit section pins when either says so
   const kitById = new Map((Array.isArray(manifest) ? manifest : []).filter(m => m && m.id).map(m => [m.id, m]));
   const pins = p => patternPins(p) || kitPins(kitById.get(p.id));
+  // a kit section pins when its manifest or its library twin says so (the gate and tests/deal-variety.mjs read both)
+  const kitPinsAll = m => kitPins(m) || patternPins(L.byId.get(m.id));
   for (const [ri, row] of rows.entries()) {
     if (sections.length >= 6) break;
     const forms = rowForms(row, content);
     if (!forms.length) continue;
     const about = (String(row.family || '') + ' ' + String(row.shows || '') + ' ' + String(row.text || '')).toLowerCase().replace(/-/g, ' ');
+    const plans = forms.includes('pricing') ? rowPlans(row, content) : null;
     let dealt = null;
-    // a finished kit section of any of the row's forms wins, the best form first (r10: 3 of 10 builders started from one)
+    // the kit's finished sections and the library's curated patterns compete at one weight within a form (2.5.4 deal-2: the
+    // kit came first, so a form with one kit section got it on every page: 77% of the dealt patterns were kit sections,
+    // a place saw 9 distinct patterns over 40 pages). The row's first two forms that have a candidate, the second at half
+    // weight; a kit section or pattern of this folder's recent pages at a quarter, one of the last plan's at none while
+    // another fits (never the same section twice in a row); on the page, never one twice (taken)
+    const pool = [];
+    let found = 0;
+    const away = (id, w) => w * (recent.includes(id) ? 0.25 : 1);
     for (const f of forms) {
+      if (found >= 2) break;
+      const before = pool.length;
       // a kit section that holds its stage (manifest big) is the page's peak: never the first row after the hero of a
-      // longer page (bigPlace below)
-      const fit = kits.filter(m => !m.id.startsWith('hero-') && kitForm(m) === f && !taken.has(m.id) && subjectOk(m.id, about) && (!pinnedSteps(m, f) || stepsRow(row, content)) && !(m.big && (scene || ri === 0 && rows.length >= 3 || sections.some(s => kits.find(k => k.id === s.id)?.big))) && !(kitPins(m) && besidePin(row.id)));
-      if (fit.length) { const m = draw(fit.map(x => [x, recent.includes(x.id) ? 0.3 : 1]), fit.length); dealt = { id: m.id, form: f, kit: m.file || ('assets/sections/' + m.id + '.html'), pins: kitPins(m), why: 'a finished kit section for ' + formName(f) + (m.summary ? ': ' + short(m.summary, 14) : '') }; break; }
-    }
-    // else a library pattern of the row's first two forms that have one, the second at half weight, so a row is not
-    // always the same form; a pattern whose name gives it a subject only on a row about that subject
-    if (!dealt) {
-      const pool = [];
-      let found = 0;
-      for (const f of forms) {
-        if (found >= 2) break;
-        const before = pool.length;
-        for (const p of L.patterns.sections) {
-          if (!p.deal || taken.has(p.id) || p.form !== f || !materialOk(p, content) || (temper === 'quiet' && livelyOnly(p)) || !subjectOk(p.id, about) || (pins(p) && besidePin(row.id))) continue;
-          const aff = affinity(p, kind); if (!aff) continue;
-          pool.push([p, aff * (1 + Math.log2(1 + (p.sites || 1)) / 3) * (recent.includes(p.id) ? 0.25 : 1) * (found ? 0.5 : 1)]);
-        }
-        if (pool.length > before) found++;
+      // longer page (bigPlace below), never beside a scene or a second one
+      const fit = kits.filter(m => !m.id.startsWith('hero-') && kitForm(m) === f && !taken.has(m.id) && subjectOk(m.id, about) && plansOk(m, f, plans) && (!pinnedSteps(m, f) || stepsRow(row, content)) && !(m.big && (scene || ri === 0 && rows.length >= 3 || sections.some(s => kits.find(k => k.id === s.id)?.big))) && !(kitPinsAll(m) && besidePin(row.id)));
+      for (const m of fit) pool.push([{ m, f }, away(m.id, found ? 0.5 : 1)]);
+      // (a library pattern that is a kit section which holds its stage comes only as that kit section, with its rules)
+      for (const p of L.patterns.sections) {
+        if (!p.deal || taken.has(p.id) || p.form !== f || !plansOk(p, f, plans) || fit.some(m => m.id === p.id) || kitById.get(p.id)?.big || !materialOk(p, content) || (temper === 'quiet' && livelyOnly(p)) || !subjectOk(p.id, about) || (pins(p) && besidePin(row.id))) continue;
+        const aff = affinity(p, kind); if (!aff) continue;
+        pool.push([{ p, f }, away(p.id, aff * (found ? 0.5 : 1))]);
       }
-      const p = draw(pool, 8);
-      if (p) dealt = { id: p.id, form: p.form, kit: null, pins: pins(p), why: formName(p.form) + ' for ' + (row.shows ? '"' + short(row.shows, 10) + '"' : 'this row') + ' (seen on ' + p.sites + ' sites, ' + p.companySites + ' of them companies)' };
+      if (pool.length > before) found++;
     }
+    const fresh = pool.map(([x, w]) => [x, last.includes((x.m || x.p).id) ? 0 : w]);
+    const pick = draw(fresh.some(([, w]) => w > 0) ? fresh : pool, pool.length);
+    if (pick?.m) { const m = pick.m; dealt = { id: m.id, form: pick.f, kit: m.file || ('assets/sections/' + m.id + '.html'), pins: kitPinsAll(m), why: 'a finished kit section for ' + formName(pick.f) + (m.summary ? ': ' + short(m.summary, 14) : '') }; }
+    else if (pick?.p) { const p = pick.p; dealt = { id: p.id, form: p.form, kit: null, pins: pins(p), why: formName(p.form) + ' for ' + (row.shows ? '"' + short(row.shows, 10) + '"' : 'this row') + ' (seen on ' + p.sites + ' sites, ' + p.companySites + ' of them companies)' }; }
     if (!dealt) continue;
     taken.add(dealt.id);
     if (dealt.pins) pinned.add(row.id);
@@ -328,9 +367,9 @@ function bigOrder(rows) {
   return (open.length ? open : rows.map((r, i) => ({ r, i }))).sort((a, b) => bigPlace(a.i, n) - bigPlace(b.i, n)).map(x => x.r);
 }
 // a scene's roles (its meta.json) to the forms of the rows it suits
-const ROLE_FORMS = { showcase: ['product-view', 'product-tour', 'gallery', 'photo-story', 'product-grid', 'case-list'], gallery: ['gallery', 'horizontal-gallery', 'product-grid', 'photo-story'],
+const ROLE_FORMS = { showcase: ['product-view', 'product-tour', 'showcase', 'gallery', 'photo-story', 'product-grid', 'case-list'], gallery: ['gallery', 'horizontal-gallery', 'product-grid', 'photo-story'],
   work: ['case-list', 'gallery', 'horizontal-gallery'], list: ['index-list', 'product-grid', 'menu-offer', 'feature-list'], features: ['feature-list', 'bento', 'product-view', 'product-tour'],
-  'how-it-works': ['steps', 'product-tour'], about: ['statement', 'photo-story'], intro: ['statement', 'photo-story'], stats: ['figures'], proof: ['figures', 'testimonial'], testimonial: ['testimonial'] };
+  'how-it-works': ['steps', 'product-tour'], about: ['about', 'statement', 'photo-story'], intro: ['statement', 'photo-story'], stats: ['figures'], proof: ['figures', 'testimonial'], testimonial: ['testimonial'] };
 // the content row a dealt scene stands on: of the rows a big moment may take (bigOrder) and its own notes allow (meta
 // avoidRows: words of a row it never stands on, "work" for a scene that is not the work's showcase), the first whose
 // forms its roles name and that is not bound to one kind of content (prices, questions, a form), else the first free
@@ -355,7 +394,8 @@ export function sceneRow({ rows, content = {}, roles = [], avoid = [] }) {
 // row that is not bound to one kind of content (prices, questions, a form), in place of that row's pattern.
 // pinned: the rows that hold a pinned stage of the deal (dealLibrary's pinned); the big section stands on none beside
 // them, the row it takes excepted (its pattern gives way)
-export function dealBig({ kind, rows, content, sections = [], manifest = [], rand, recent = [], pinned = [] }) {
+// exclude: the big sections that sit out while another fits (the folder's earlier plan's: start.mjs, deal-2 item 7)
+export function dealBig({ kind, rows, content, sections = [], manifest = [], rand, recent = [], pinned = [], exclude = [] }) {
   const L = loadLibrary();
   const kitForm = m => m.form || KIT_FORMS[m.id] || L.byId.get(m.id)?.form || null;
   const kits = (Array.isArray(manifest) ? manifest : []).filter(m => m && m.id && m.big && kitFits(m, kind, content));
@@ -378,6 +418,7 @@ export function dealBig({ kind, rows, content, sections = [], manifest = [], ran
     if (row) pool.push([{ m, row, f }, (own ? 2 : 1) * (recent.includes(m.id) ? 0.3 : 1)]);
   }
   if (!pool.length) return null;
+  if (exclude.length && pool.some(([x]) => !exclude.includes(x.m.id))) pool.splice(0, pool.length, ...pool.filter(([x]) => !exclude.includes(x.m.id)));
   let t = rand() * pool.reduce((n, x) => n + x[1], 0), pick = pool[pool.length - 1][0];
   for (const x of pool) if ((t -= x[1]) <= 0) { pick = x[0]; break; }
   const { m, row, f } = pick;

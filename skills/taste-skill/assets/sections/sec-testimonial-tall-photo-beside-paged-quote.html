@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-testimonial-tall-photo-beside-paged-quote</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-testimonial-tall-photo-beside-paged-quote: a large quote in the left six columns (a split keeps its words on the left) and a tall
+   photograph of the client's finished project in the right five. The quote stands at the top, the name and role under it, and at the foot three tabs stacked, one per
+   client: its name and the project in one short line, a 2px bar hanging in the margin beside the chosen one. The tabs are a radio group (no script): choosing one cross-fades the quote and the
+   photograph. Every quote shares one grid cell and the pictures one frame, so nothing jumps. The picture is drawn open
+   (data-reveal="clip"), the quote rises by line. Under 900px the quote and the tabs come first and the picture
+   follows at 4:3 under them. Three clients; each quote 14 to 24 words. */
+[data-pattern="sec-testimonial-tall-photo-beside-paged-quote"] {
+  & .lay { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); }
+  & figure { grid-column: 8 / -1; grid-row: 1; margin: 0; aspect-ratio: 4 / 5; border-radius: var(--r-md); overflow: clip; position: relative; }
+  & figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 600ms var(--m-ease); }
+  & .side { grid-column: 1 / span 6; grid-row: 1; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: var(--s-8); margin: 0; }
+  & .quotes { display: grid; align-content: start; }
+  & blockquote { grid-area: 1 / 1; margin: 0; opacity: 0; visibility: hidden; transition: opacity 300ms var(--m-ease), visibility 0s 300ms; }
+  & blockquote p { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(28px, 3.5vw, 50px); line-height: 1.1; text-wrap: balance; }
+  & blockquote footer { margin-top: var(--s-6); color: var(--muted); }
+  & blockquote footer b { display: block; font-weight: 500; color: var(--ink); }
+  & .lay:has(label:nth-of-type(1) input:checked) :is(blockquote:nth-child(1), img:nth-child(1)),
+  & .lay:has(label:nth-of-type(2) input:checked) :is(blockquote:nth-child(2), img:nth-child(2)),
+  & .lay:has(label:nth-of-type(3) input:checked) :is(blockquote:nth-child(3), img:nth-child(3)) { opacity: 1; visibility: visible; transition: opacity 600ms var(--m-ease) 100ms, visibility 0s; }
+  & fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: var(--s-2); }
+  & label { position: relative; display: grid; align-content: center; min-height: 56px; cursor: pointer; color: var(--muted); font-size: var(--t-small); transition: color var(--m-state) var(--m-ease); }
+  & label b { font-size: var(--t-body); font-weight: 500; }
+  & label::before, & label::after { content: ""; position: absolute; left: calc(-1 * var(--s-5)); top: 6px; bottom: 6px; width: 2px; background: color-mix(in oklab, var(--ink) 14%, transparent); }
+  & label::after { background: var(--ink); scale: 1 0; transform-origin: top; transition: scale 500ms var(--m-out-ease); }
+  & label:has(input:checked)::after { scale: 1 1; }
+  & label:not(:has(input:checked)) b { color: var(--muted); }
+  & label:hover, & label:has(input:checked) { color: var(--ink); }
+  & input:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+  & input { appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 2px; background: none; box-shadow: none; cursor: pointer; }
+}
+
+@media (max-width: 899px) {
+  [data-pattern="sec-testimonial-tall-photo-beside-paged-quote"] {
+    & .lay { row-gap: var(--s-6); }
+    & figure, & .side { grid-column: 1 / -1; grid-row: auto; }
+    & figure { aspect-ratio: 4 / 3; }
+    & .side { gap: var(--s-7); }
+    & label::before, & label::after { left: calc(-1 * var(--s-3)); }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-testimonial-tall-photo-beside-paged-quote" class="brand-service ground-surface">
+  <div class="wrap"><div class="lay">
+    <h2 class="sr-only">What clients say</h2>
+    <div class="side">
+      <div class="quotes">
+        <blockquote><p data-reveal="lines">Forty flats on a plot we were told would take thirty, and every one of them gets morning sun.</p><footer data-reveal="up"><b>Jonas Berg</b>Director, Havn Housing</footer></blockquote>
+        <blockquote><p>They asked what the children needed before what we wanted. The school works because of it.</p><footer><b>Kari Lund</b>Head teacher, Lind School</footer></blockquote>
+        <blockquote><p>The library opened on the day they promised, at the price they promised. That is rarer than it should be.</p><footer><b>Ingrid Moe</b>Head of culture, Aker council</footer></blockquote>
+      </div>
+      <fieldset data-reveal="up"><legend class="sr-only">Choose a client</legend>
+        <label><input type="radio" name="client-holm" checked><b>Havn Housing</b>Forty flats, Bergen</label>
+        <label><input type="radio" name="client-holm"><b>Lind School</b>A primary school for 300</label>
+        <label><input type="radio" name="client-holm"><b>Aker Library</b>The town library, Aker</label>
+      </fieldset>
+    </div>
+    <figure data-reveal="clip">
+      <img src="../layout/img/photo-887.jpg" alt="A white apartment block with rows of balconies" loading="lazy">
+      <img src="../layout/img/photo-954.jpg" alt="A narrow opening in a white wall with a white staircase behind it" loading="lazy">
+      <img src="../layout/img/photo-1081.jpg" alt="The stepped white corner of a new building against a pale sky" loading="lazy">
+    </figure>
+  </div></div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

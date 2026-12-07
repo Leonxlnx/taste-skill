@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-figures-in-about-split-with-photo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-figures-in-about-split-with-photo: an about block that carries its figures. Top row: a two-line heading in the left six
+   columns and a short paragraph in the right five. 64px lower: four figures in a two-by-two in the left six columns and a photograph
+   of the office in the right five (4:3), each a figure just under the h2 size over one line of label, the rows
+   48px apart. The photograph is drawn open (data-reveal="clip"), the
+   figures count up once and arrive in turn. Under 900px: heading, paragraph, photograph, then the figures two by two.
+   For a small firm whose numbers are modest and true. */
+[data-pattern="sec-figures-in-about-split-with-photo"] {
+  & .lay { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-8); align-items: start; }
+  & h2 { grid-column: 1 / span 6; }
+  & .lead { grid-column: 8 / -1; color: var(--muted); font-size: var(--t-lead); line-height: 1.5; padding-bottom: var(--s-2); }
+  & figure { grid-column: 8 / -1; grid-row: 2; margin: 0; aspect-ratio: 4 / 3; border-radius: var(--r-md); overflow: clip; position: relative; }
+  & figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  & dl { grid-column: 1 / span 6; grid-row: 2; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-7) var(--gutter); }
+  & dl > div { display: grid; gap: var(--s-3); align-content: start; }
+  & dd { order: -1; margin: 0; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: calc(var(--t-h2) * .9); line-height: 1; font-variant-numeric: tabular-nums; }
+  & dt { color: var(--muted); max-width: 20ch; }
+}
+@media (max-width: 899px) {
+  [data-pattern="sec-figures-in-about-split-with-photo"] { & .lay { row-gap: var(--s-6); } & h2, & .lead, & figure, & dl { grid-column: 1 / -1; grid-row: auto; } & dl { margin-top: var(--s-3); gap: var(--s-6) var(--s-4); } & .lead { max-width: 52ch; } }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-figures-in-about-split-with-photo" class="brand-service ground-base">
+  <div class="wrap"><div class="lay">
+    <h2 data-reveal="lines">Thirty-four people, one long room</h2>
+    <p class="lead" data-reveal="up">We are architects, engineers and two model makers in an old sail loft in Bergen. Every project has one partner from first sketch to handover.</p>
+    <figure data-reveal="clip"><img src="../photos/img/m61684729-1200.webp" alt="Long tables and black chairs in a bright loft office" loading="lazy"></figure>
+    <dl data-reveal="stagger">
+      <div><dt>Years of practice</dt><dd data-reveal="count">28</dd></div>
+      <div><dt>Homes handed over</dt><dd data-reveal="count">2,140</dd></div>
+      <div><dt>Schools, from two rooms to forty</dt><dd data-reveal="count">31</dd></div>
+      <div><dt>Partners who still draw</dt><dd data-reveal="count">5</dd></div>
+    </dl>
+  </div></div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

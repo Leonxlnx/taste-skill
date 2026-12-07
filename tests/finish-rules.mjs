@@ -31,7 +31,7 @@ async function finish(name, html) {
   assert.ok(!(rep.notChecked || []).some((x) => IDS.test(String(x).split(' ')[0])), name + ': not checked ' + JSON.stringify(rep.notChecked));
   const f = rep.widths.flatMap((w) => w.findings).filter((x) => IDS.test(x.check));
   fs.writeFileSync(file + '.json', JSON.stringify(f, null, 1));
-  return f;
+  return Object.assign(f, { all: rep.widths.flatMap((w) => w.findings), frame: rep.widths.find((w) => w.frame)?.frame || null });
 }
 const of = (f, check) => f.filter((x) => x.check === check);
 const show = (f) => JSON.stringify(f.map((x) => `${x.check} ${x.sel}: ${x.msg}`), null, 1);
@@ -117,5 +117,50 @@ assert.match(D[0].msg, /16 labels/, D[0].msg);
 assert.match(of(fail, 'hero-empty-column')[0]?.msg || '', /blank under its last line/, 'the top-aligned hero: ' + show(fail));
 assert.match(of(fail, 'mockup-words')[0]?.msg || '', /product window .* holds \d{3} words \(150 at most/, 'a window of 200 words: ' + show(fail));
 ok('a page that rules three lists and its header, tints three icons three hues, glows its window and fills it with 200 words, sticks two cards on a thick phone, sets a 16-label scale and top-aligns its hero FAILs each of the eight');
+
+// ---------------------------------------------------------------- deal-2 items 5, 6 (and 3): the model's favourite capped
+// words-beside-picture: the sections after the hero that set words on one side and one picture on the other, measured at
+// 1440 (dealt, swapped or own): two WARN, three FAIL. swap-to-split: a swap from a layout of another family (read from
+// .taste-skill/copy.md and plan.json beside the page) to a section that measures as one FAILs; a swap within the family
+// does not. The frame reads a kit close-cta section dealt as the close by its data-pattern (assets/parts deck).
+{
+  const PIC = 'assets/layout/img/photo-1068.jpg';
+  const split = (id, pattern, h, flip) => `<section id="${id}"${pattern ? ` data-pattern="${pattern}"` : ''}><div class="wrap two">${flip ? `<img src="${PIC}" alt="The crate on the scale">` : ''}<div><h2>${h}</h2><p>Hang it on the cart and read the weight on your phone while you pick.</p></div>${flip ? '' : `<img src="${PIC}" alt="The crate on the scale">`}</div></section>`;
+  const wide = (id, pattern) => `<section id="${id}"${pattern ? ` data-pattern="${pattern}"` : ''}><div class="wrap"><h2>One field, every crate</h2><p>The season's weights, row by row, as the pickers bring them in.</p><img class="full" src="${PIC}" alt="The north field"></div></section>`;
+  const grid = (id, pattern) => `<section id="${id}"${pattern ? ` data-pattern="${pattern}"` : ''}><div class="wrap"><h2>Three hooks</h2><div class="three">${[1, 2, 3].map((i) => `<figure><img src="${PIC}" alt="Hook ${i}"><figcaption>Hook ${i}, ${i * 10} mm</figcaption></figure>`).join('')}</div></div></section>`;
+  const fav = (body) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Larch: a field scale</title><style>
+*{box-sizing:border-box}body{margin:0;font:17px/1.5 Arial,sans-serif;color:#1d1d1b;background:#fbfaf7}.wrap{max-width:1200px;margin:0 auto;padding:0 48px}
+main>section{padding:128px 0}h1{font-size:64px;line-height:1.05;margin:0}h2{font-size:44px;line-height:1.1;margin:0 0 24px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}.two img{display:block;width:100%;height:420px;object-fit:cover;border-radius:12px}
+.full{display:block;width:100%;height:480px;object-fit:cover;margin-top:48px;border-radius:12px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.three img{display:block;width:100%;height:280px;object-fit:cover}
+figure{margin:0}</style></head><body><header><a href="#">Larch</a></header><main>
+<section class="hero" id="hero"><div class="wrap two"><div><h1>A field scale that weighs the crate</h1><p>Read the weight from your phone.</p></div><img src="${PIC}" alt="The scale on a cart"></div></section>
+${body}
+<section id="close" data-pattern="sec-close-cta-photo-grows-from-inset"><div class="wrap"><h2>Order a scale</h2><p>Ships in a week.</p></div></section>
+</main></body></html>`;
+  const dot = path.join(TMP, '.taste-skill');
+  fs.mkdirSync(dot, { recursive: true });
+  // the deal dealt a pinned statement on #story and a dark form card on #order; the notes swap the statement for the colour
+  // panel (text left, media right: the favourite) and the form card for a split of its own family
+  fs.writeFileSync(path.join(dot, 'plan.json'), JSON.stringify({ version: '2.5.4', patterns: { sections: [{ id: 'sec-pinned-centred-statement-char-reveal', row: '#story', form: 'statement' }, { id: 'sec-copy-left-dark-form-card-right', row: '#order', form: 'booking' }, { id: 'sec-gallery-staggered-two-columns', row: '#hooks', form: 'gallery' }] } }));
+  fs.writeFileSync(path.join(dot, 'copy.md'), 'Pattern: sec-pinned-centred-statement-char-reveal -> sec-colour-panel-text-left-media-right | the story has a photograph\nPattern: sec-copy-left-dark-form-card-right -> sec-booking-waitlist-beside-photo-grid | the waitlist suits it\nPattern: sec-gallery-staggered-two-columns -> sec-gallery-giant-count-dense-grid | more hooks\n');
+  const three = await finish('favourite-3', fav(split('story', 'sec-colour-panel-text-left-media-right', 'Grown on the north slope') + split('order', 'sec-booking-waitlist-beside-photo-grid', 'Join the spring list', true) + wide('field') + split('own', null, 'Weighed at the gate') + grid('hooks', 'sec-gallery-giant-count-dense-grid')));
+  const W = three.all.filter((f) => f.check === 'words-beside-picture'), S = three.all.filter((f) => f.check === 'swap-to-split');
+  assert.equal(W.length, 1, 'three splits: ' + show(three.all.filter((f) => /beside|swap/.test(f.check))));
+  assert.equal(W[0].sev, 'FAIL', 'three splits FAIL: ' + show(W));
+  assert.match(W[0].msg, /^3 sections set words on one side and one picture/, W[0].msg);
+  assert.ok(!/#hero|#field|#hooks/.test(W[0].msg), 'the hero, a picture under its words or a grid of three counted: ' + W[0].msg);
+  assert.equal(S.length, 1, 'one swap to the favourite from another family: ' + show(S));
+  assert.match(S[0].msg, /sec-pinned-centred-statement-char-reveal .*for sec-colour-panel-text-left-media-right/, S[0].msg);
+  assert.equal(three.frame?.close, 'sec-close-cta-photo-grows-from-inset', 'the frame did not read the kit close-cta section dealt as the close: ' + JSON.stringify(three.frame));
+  const two = await finish('favourite-2', fav(split('story', null, 'Grown on the north slope') + wide('field') + split('order', null, 'Join the spring list', true) + grid('hooks', 'sec-gallery-giant-count-dense-grid')));
+  const W2 = two.all.filter((f) => f.check === 'words-beside-picture');
+  assert.equal(W2.length, 1, 'two splits: ' + show(two.all.filter((f) => /beside|swap/.test(f.check))));
+  assert.equal(W2[0].sev, 'WARN', 'two splits WARN: ' + show(W2));
+  assert.ok(!two.all.some((f) => f.check === 'swap-to-split'), 'a swap whose section is no split, or a swap within the family, FAILed: ' + show(two.all.filter((f) => f.check === 'swap-to-split')));
+  assert.ok(!pass.all.some((f) => /^(words-beside-picture|swap-to-split)$/.test(f.check)), 'the page with one section of words beside a phone: ' + show(pass.all.filter((f) => /beside|swap/.test(f.check))));
+  fs.rmSync(dot, { recursive: true, force: true });
+  ok('words-beside-picture: three sections of words beside one picture FAIL (a dealt, a swapped and an own one), two WARN, a picture under its words or a grid of three is none; swap-to-split FAILs a swap from a statement to the favourite, never one within the family; the frame reads a kit close-cta close by its data-pattern');
+}
 
 fs.rmSync(TMP, { recursive: true, force: true });
