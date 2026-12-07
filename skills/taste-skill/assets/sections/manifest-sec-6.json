@@ -191,5 +191,26 @@
    "enter:the terminal's lines arrive 80ms apart, once"
   ],
   "summary": "A deep section: a centred heading, one terminal in which the product asks before it acts, three short columns of controls under it."
+ },
+ {
+  "id": "sec-security-certificate-columns",
+  "file": "assets/sections/sec-security-certificate-columns.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service",
+   "health"
+  ],
+  "form": "security",
+  "needs": {
+   "certificates": "4 with a name and one line",
+   "words": "a heading, a link"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger"
+  ],
+  "summary": "A deep section: the heading and a link in one row, then four columns parted by vertical rules, each an outlined ring with a line icon, the standard and one line."
  }
 ]
