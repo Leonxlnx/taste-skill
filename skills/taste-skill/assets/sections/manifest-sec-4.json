@@ -523,5 +523,29 @@
       "scroll:scrub"
     ],
     "summary": "One partner alone on the dark ground: its wordmark from one wrap edge to the other, growing from .6 to full size as the section crosses the screen, and under it, centred, one sentence saying what the partnership is and a link. A single name given this much room says more than a row of twenty."
+  },
+  {
+    "id": "sec-logos-partner-rows-logo-line-link",
+    "file": "assets/sections/sec-logos-partner-rows-logo-line-link.html",
+    "kinds": [
+      "software",
+      "tech",
+      "service"
+    ],
+    "form": "logos",
+    "needs": {
+      "partners": "2-4 real partners, each with its logo file (a drawn mark and lettered name in the demo)",
+      "sentence": "one per partner, 10-16 words on what the two firms do together, never filler",
+      "link": "one per partner, to its partnership page",
+      "heading": "up to 5 words"
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:up",
+      "reveal:stagger",
+      "hover:line",
+      "scroll:sticky"
+    ],
+    "summary": "The heading and one line on the left five columns, held in view; on the right six, three partner rows with space between and no cards or rules: the partner's logo in a fixed first column, one sentence on what the two firms do together, and a small link under it. Fewer names, each one explained, for software whose partners are part of the product."
   }
 ]
