@@ -340,6 +340,75 @@
    "aligns": [
     "left"
    ]
+  },
+  {
+   "id": "badge-on-field",
+   "name": "A drawn badge on a flat field",
+   "from": "Restaurant, bar, maker and studio sites whose first screen is one drawn emblem alone in the middle of a flat colour, with the place or one line under it and little else",
+   "demo": "hero-badge-on-field.html",
+   "job": "Let the business's own mark carry the first screen: one emblem drawn for it (a ring, a small scene of the place, the name on a ribbon), centred on the brand colour edge to edge, then one line that says what and where, the hours and one small button. It reads as a sign over a door, not as a page of offers.",
+   "types": {
+    "place": 3,
+    "service": 2,
+    "gaming": 1,
+    "product": 1
+   },
+   "needs": [
+    "art"
+   ],
+   "carry": [
+    "words"
+   ],
+   "h1": {
+    "token": "--hd-h1-badge",
+    "size": [
+     30,
+     24
+    ],
+    "leading": 1.15,
+    "lines": [
+     2,
+     2
+    ],
+    "maxChars": 56
+   },
+   "grid": {
+    "field": "the hero and the header on the accent ground (.ground-brand), edge to edge, one screen; fine rays from the ring's centre (0.3 degrees of line every 3 degrees at 9% of the ink) fading out by 70% of the radius, stopped by the ring's own disc",
+    "badge": "centred, an SVG lockup 3:2 drawn for the business: a ring (3px and 1px lines) holding a small line scene of the place, a ribbon across the ring's lower half with the name knocked out (all caps, straight, never on a curve), one line under it and a small ornament; 49% of the container wide at 1440 (627 x 418, the ring 418px), the full container on a tablet and a phone, never taller than the screen allows",
+    "words": "under the badge, centred, 48px down: the h1 on one line (two on a phone), the hours and the place at 16px, one small button",
+    "below": "the badge's top at (screen - header - badge - 200px) / 2 so the group stands in the middle; nothing else on the screen"
+   },
+   "at1440": {
+    "hero": "900px tall. Content edges at x 80 and 1360.",
+    "h1": "30px on 1 line. Box 662 × 35px at x 389, y 643.",
+    "lead": "16px. Box 662 wide, 1 line.",
+    "badge": "627 × 418px at x 406, y 177. The ring 418px across, its centre at y 386."
+   },
+   "at390": {
+    "hero": "844px tall. Content edges at x 24 and 366.",
+    "h1": "24px on 2 lines. Box 342 × 55px at x 24, y 481.",
+    "lead": "14px. Box 269 wide, 2 lines.",
+    "badge": "342 × 228px at x 24, y 221. The ring 228px across; the ribbon runs the container."
+   },
+   "moment": "the ring draws once (1.2s, ease-out, the inner line 120ms later) and the scene and the lettering fade in from 500ms (CSS only); nothing loops. Reduced motion and no script show the badge drawn.",
+   "moments": [],
+   "grounds": [],
+   "effects": [],
+   "mistakes": [
+    "a wordmark in a system font for the badge, or a generated emblem with no small detail",
+    "the name set on a curve (textPath): set it straight on a ribbon or a band",
+    "a first screen that hides what the place is and where: the h1 and the hours line say it",
+    "rays or a pattern at more than 10%, or a pattern behind the words that the words must fight",
+    "a second picture, cards or a row of offers on the field",
+    "a badge narrower than half the container with nothing beside it (the screen reads empty): the ribbon carries it out to half"
+   ],
+   "scales": [
+    "quiet",
+    "large"
+   ],
+   "aligns": [
+    "centre"
+   ]
   }
  ]
 }

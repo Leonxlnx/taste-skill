@@ -15,6 +15,7 @@
   --hd-h1-map: clamp(36px, 1.905vw + 28.57px, 56px);       /* 56 / 36: map-ground, two lines beside the map */
   --hd-h1-cell: clamp(34px, 1.524vw + 28.06px, 50px);      /* 50 / 34: cell-grid, two lines in the headline cell */
   --hd-h1-list: clamp(24px, .762vw + 21.03px, 32px);       /* 32 / 24: list-hero, the line that says what the list is */
+  --hd-h1-badge: clamp(24px, .571vw + 21.77px, 30px);      /* 30 / 24: badge-on-field, the one line under the badge */
 }
 /* a hero that sets its own top: under the header by --hd-top, the bottom by --hpadb */
 main > section.hero:is(.hero--menu-board, .hero--chooser, .hero--map-ground, .hero--cell-grid, .hero--list-hero,
@@ -304,3 +305,53 @@ main > section.hero.hero--list-hero { display: flex; flex-direction: column; hei
 }
 @media (prefers-reduced-motion: reduce) { .lh-pic, .lh-pic img, .lh-name { transition: none; } }
 main:has(> .hero--list-hero) > :not(.hero) h2 { font-size: min(var(--t-h2), calc(var(--hd-h1-list) * .86)); }
+
+/* ---------------------------------------------------------------- badge-on-field
+   A drawn badge alone in the middle of one flat field: the hero (and the header with it) on the accent ground
+   (.ground-brand), edge to edge, with fine drawn rays from the badge's centre at 10% that fade out toward the edges. The
+   badge (an SVG drawn for the business: a ring, a small scene of the place, its name knocked out of a ribbon across
+   the ring and one line under it, all lettering straight: never on a curve) is
+   centred, 49% of the container wide at 1440 (627px; the ring 418px), the full container on a tablet and a phone,
+   never taller than the screen allows; under it one centred line (the h1,
+   30px), a line of hours and place, and one small button. The rings draw once and the lettering fades in after
+   (1.2s, CSS only); reduced motion shows the badge drawn. A phone shows the ring at two thirds of the width, the ribbon across it. */
+main > section.hero.hero--badge-on-field { height: var(--vh100, 100svh); --hd-top: 0px; padding-bottom: 0; overflow: hidden; isolation: isolate;
+  --bf-w: min(calc((100vw - 2 * var(--gut)) * .49), calc((var(--vh100, 100svh) - var(--nav) - 300px) * 1.5)); --bf-b: calc(var(--bf-w) / 1.5);
+  --bf-t: max(var(--s-5), calc((var(--vh100, 100svh) - var(--nav) - var(--bf-b) - 200px) / 2));
+  --bf-c: calc(var(--nav) + var(--bf-t) + var(--bf-b) / 2); }
+/* the field's rays: from the ring's centre, 1 in 10 degrees of fine line at 9%, fading out toward the edges */
+.hero--badge-on-field::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: repeating-conic-gradient(from 0deg at 50% var(--bf-c), color-mix(in oklab, var(--ink) 9%, transparent) 0 .3deg, transparent .3deg 3deg);
+  -webkit-mask-image: radial-gradient(circle at 50% var(--bf-c), #000 12%, transparent 70%); mask-image: radial-gradient(circle at 50% var(--bf-c), #000 12%, transparent 70%); }
+.hero--badge-on-field > .wrap { height: 100%; }
+.hero--badge-on-field .bf-stack { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center;
+  padding-top: var(--bf-t); }
+.hero--badge-on-field .bf-badge { position: relative; flex: none; width: var(--bf-w); height: var(--bf-b); margin: 0; overflow: visible; border-radius: 0; background: none; color: var(--ink); }
+.bf-badge .bf-mark { display: block; width: 100%; height: 100%; overflow: visible; }
+.bf-badge .bf-disc { fill: var(--bg); }
+.bf-badge text { font-family: var(--font-display); font-variation-settings: var(--display-axes, normal); text-transform: uppercase; fill: currentColor; }
+.bf-badge .bf-ribbon { fill: currentColor; }
+.bf-badge .bf-tail { fill: var(--bg); stroke: currentColor; stroke-width: 2.5; stroke-linejoin: round; }
+.bf-badge .bf-name { font-size: 34px; font-weight: 600; letter-spacing: .06em; fill: var(--bg); }
+.bf-badge .bf-sub { font-size: 16px; font-weight: 500; letter-spacing: .24em; }
+.bf-rings circle { stroke-dasharray: 1; stroke-dashoffset: 0; animation: bf-draw 1200ms var(--ease) both; transform: rotate(-90deg); transform-origin: 240px 240px; }
+.bf-rings circle:nth-child(2) { animation-delay: 120ms; }
+.bf-words, .bf-scene { animation: bf-in 900ms var(--ease) 500ms both; }
+@keyframes bf-draw { from { stroke-dashoffset: 1; } }
+@keyframes bf-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .bf-rings circle, .bf-words, .bf-scene { animation: none; } }
+.hero--badge-on-field .bf-say { margin-top: var(--s-7); max-width: 736px; }
+:root .hero.hero--badge-on-field h1 { font-size: var(--hd-h1-badge); line-height: 1.15; text-wrap: balance; }
+.hero--badge-on-field .hero__lead { margin: var(--s-3) auto 0; font-size: var(--t-body); max-width: none; color: color-mix(in oklab, var(--ink) 82%, var(--bg)); }
+.hero--badge-on-field .bf-act { margin-top: var(--s-6); }
+@media (max-width: 1023px) {
+  main > section.hero.hero--badge-on-field { --bf-w: min(calc(100vw - 2 * var(--gut)), calc((var(--vh100, 100svh) - var(--nav) - 320px) * 1.5)); }
+}
+@media (max-width: 639px) {
+  main > section.hero.hero--badge-on-field { --bf-w: min(calc(100vw - 2 * var(--gut)), calc((var(--vh100, 100svh) - var(--nav) - 330px) * 1.5));
+    --bf-t: max(var(--s-6), calc((var(--vh100, 100svh) - var(--nav) - var(--bf-b) - 230px) / 2)); }
+  .hero--badge-on-field .bf-say { margin-top: var(--s-6); }
+  .hero--badge-on-field .hero__lead { font-size: var(--t-small); max-width: 30ch; }
+  .hero--badge-on-field .bf-act .btn { min-width: 200px; }
+}
+main:has(> .hero--badge-on-field) > :not(.hero) h2 { font-size: min(var(--t-h2), calc(var(--hd-h1-badge) * .86)); }
