@@ -184,5 +184,26 @@
    "reveal:up"
   ],
   "summary": "The heading with two arrow buttons, then a row of cards that runs off the right edge; each card holds one small working piece of the product (a switch, a limit, a currency, a tick list, a day) with the feature's title and line under it."
+ },
+ {
+  "id": "sec-steps-time-word-row",
+  "file": "assets/sections/sec-steps-time-word-row.html",
+  "kinds": [
+   "product",
+   "service",
+   "place"
+  ],
+  "form": "steps",
+  "needs": {
+   "steps": "3 steps named by a time word (Today, Tonight, Tomorrow), one line each",
+   "lead": "10-16 words",
+   "ui": "one small record per step (an order, a batch, a delivery)"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger",
+   "reveal:up"
+  ],
+  "summary": "Three columns named by when they happen in the display face, each over a small record on the surface fill and one line; no numbers, no arrows."
  }
 ]
