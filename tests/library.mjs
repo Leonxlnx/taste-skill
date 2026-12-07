@@ -311,7 +311,9 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
     }
     for (const [k, v] of Object.entries(entry.needs || {})) {
       const m = typeof v === 'string' && v.match(/(\d+)\s*-\s*(\d+)\s+words/);
-      const cap = k === 'quote' ? 40 : k === 'lead' ? 22 : 8;
+      // (a builder's fragment names its text by what it is: quoted speech may run as long as the kit's quote, one
+      // sentence or line of running text as long as a lead; everything else is a heading or a label, 8 at most)
+      const cap = /^(quotes?|reviews?|press)$/.test(k) ? 40 : /^(leads?|sentences?|lines?)$/.test(k) ? 22 : 8;
       if (m && +m[2] > cap) out.push(`needs.${k} asks for ${m[1]} to ${m[2]} words`);
     }
     if (id === 'sec-pinned-centred-statement-char-reveal') {
@@ -329,7 +331,7 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
     assert.deepEqual(issues, [], m.id);
     if (patternAlign(m.id) === 'centre' && m.id.startsWith('sec-')) centredKits++;
   }
-  assert.equal(centredKits, 7, 'seven kit sections centre their heading');
+  assert.ok(centredKits >= 7, 'the kit sections that centre their heading: seven before the section builders, and each fragment may add its own');
   // the other way: the v2.5.4 statement section and its manifest entry, and a centred kit section without the attribute
   const oldStatement = '<section data-pattern="sec-pinned-centred-statement-char-reveal" class="brand-service ground-base"><div class="pin" data-scroll="words" data-range="contain"><div class="stage"><div class="wrap inner"><p class="label">What we hold to</p><p class="statement" data-words>We draw buildings that are cheap to heat, easy to mend and good to live in for a hundred years.</p><p class="who">Holm Arkitekter, since 1998</p></div></div></div></section>';
   assert.deepEqual(kitIssues('sec-pinned-centred-statement-char-reveal', oldStatement, { needs: { statement: '15-25 words' } }), ['its pattern centres the heading and the <section> has no data-align="centre"', 'needs.statement asks for 15 to 25 words', 'no h2 of 4 to 8 words']);

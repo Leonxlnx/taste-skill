@@ -8,7 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { kitManifest } from './kit-manifest.mjs';
+import { kitManifest, SKILL_DIR } from './kit-manifest.mjs';
 
 // the library ids, read from library/patterns.json (an id merged into another counts too); no library beside the
 // script: every swap is taken at its word
@@ -40,7 +40,24 @@ export function kitSectionForms() {
 // attribute is the pattern's, never a way around the page's alignment.
 const CENTRED_HEAD = /\bcent(?:red|ered|re)-(?:header|heading|headline|title|line|statement|display|giant|word|row)\b/;
 const CENTRED_KIT = new Set(['sec-pinned-giant-word-sequence']);
-export const patternAlign = id => CENTRED_HEAD.test(String(id || '')) || CENTRED_KIT.has(id) ? 'centre' : 'left';
+// A finished kit section says it itself: its file's <section data-pattern="<id>"> carries data-align="centre" (the section
+// builders name their sections by what they show, not by where the heading sits). Read once from the kit's files; a kit
+// without its files adds nothing and the name decides.
+let centredFiles = null;
+function kitCentred() {
+  if (centredFiles) return centredFiles;
+  centredFiles = new Set();
+  for (const e of kitManifest()) {
+    if (!e || typeof e.id !== 'string' || !e.id.startsWith('sec-')) continue;
+    try {
+      const html = strip(fs.readFileSync(path.join(SKILL_DIR, e.file || ('assets/sections/' + e.id + '.html')), 'utf8'));
+      const open = html.match(new RegExp('<section\\b[^>]*\\sdata-pattern="' + e.id + '"[^>]*>', 'i'));
+      if (open && /\sdata-align\s*=\s*["']?cent(?:re|er)\b/i.test(open[0])) centredFiles.add(e.id);
+    } catch { /* no file: the name decides */ }
+  }
+  return centredFiles;
+}
+export const patternAlign = id => CENTRED_HEAD.test(String(id || '')) || CENTRED_KIT.has(id) || kitCentred().has(id) ? 'centre' : 'left';
 
 const strip = s => String(s || '').replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style|template)\b[\s\S]*?<\/\1>/gi, '');
 // each element that says data-align="centre" (or "center"), with the data-pattern it carries
