@@ -11,6 +11,8 @@
     [data-hb-scatter-field]     centred-scatter: the tiles come in (data-hb-scatter="in": the CSS animation, 900ms
                                 ease-out, each after its own --d) and drift with the pointer by depth (--mx, --my
                                 eased towards the pointer's place over the hero, -1 to 1); otherwise "still"
+    [data-hb-fit="560"]         giant-word-behind: the word's size is set so it spans its box exactly, at most the
+                                attribute's px; again when the fonts load and on resize
     [data-hb-note="#id"]        split-form: a select whose options carry data-note writes the chosen option's note
                                 into #id (what follows the choice), the new line fading in over 600ms
 */
@@ -98,9 +100,24 @@ function scatter(field) {
   hero.addEventListener('pointerleave', () => { tx = 0; ty = 0; go(); });
 }
 
+function fit(word) {
+  const box = word.parentElement;
+  const max = parseFloat(word.dataset.hbFit) || 560;
+  const run = () => {
+    word.style.fontSize = '100px';
+    const w = word.scrollWidth, cs = getComputedStyle(box);
+    const room = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    word.style.fontSize = w > 0 && room > 0 ? Math.min(max, 100 * room / w).toFixed(2) + 'px' : '';
+  };
+  run();
+  if (document.fonts) document.fonts.ready.then(run);
+  let t = 0; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(run, 100); });
+}
+
 function init() {
   fill();
   document.querySelectorAll('select[data-hb-note]').forEach(note);
+  document.querySelectorAll('[data-hb-fit]').forEach(fit);
   document.querySelectorAll('[data-hb-scatter-field]').forEach(scatter);
   if (reduced() || shot()) return;
   document.querySelectorAll('[data-hb-turn]').forEach(turn);

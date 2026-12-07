@@ -709,6 +709,74 @@
    "aligns": [
     "centre"
    ]
+  },
+  {
+   "id": "giant-word-behind",
+   "name": "The product's name as large as the screen, the product in front",
+   "from": "Hardware, vehicles, devices, games and events that set one short product or model name across the whole screen and stand the product in front of it, covering part of the letters, with a small line and one action in the lower corners",
+   "demo": "hero-giant-word-behind.html",
+   "job": "The product's short name (one to six letters) is the h1, as wide as the container, a little under the middle; the product stands in front of it (its drawn width about 62% of the container), its base on the hero's foot, the letters showing through its gaps and on both sides. One small line says what it is (lower left, one line); the price and one button sit in the lower right.",
+   "types": {
+    "product": 3,
+    "gaming": 2,
+    "software": 1,
+    "service": 0,
+    "place": 0
+   },
+   "needs": [
+    "object"
+   ],
+   "avoid": [],
+   "h1": {
+    "token": "--hb-h1-giant",
+    "size": [
+     520,
+     140
+    ],
+    "leading": 0.8,
+    "lines": [
+     1,
+     1
+    ],
+    "maxChars": 6
+   },
+   "grid": {
+    "word": "the h1, one line, white-space nowrap, weight 500 at the face's widest (font-stretch 125%), tracking -.04em, leading .8: size min(560px, 100cqi / the word's width in em), and heroes-b.js data-hb-fit=\"560\" sets it to the container's width exactly for any word; centred in the stage, 4% above its middle",
+    "object": "a box over the stage and the foot, the container's full width (the gate's T6 asks a wide picture to reach both lines), the render inside with object-fit: contain at its foot and 68% across, in front of the word (z-index 1), never boxed or on a panel",
+    "foot": "a 12-column row: the lead on columns 1-6 (one line, 16px, ink), the price on column 9 and the button on the right line",
+    "below": "from 1023 down the object box covers the stage only; a portrait tablet is 80% of the screen tall; a phone keeps the word across the width (about 130px) with the object over its lower half at the full width, the lead and the buy row stacked under it"
+   },
+   "at1440": {
+    "hero": "900px tall.",
+    "h1": "485px on 1 line. Box 1280 x 388px at x 80, y 232.",
+    "object": "the arm about 800px wide, from about y 75 to its base at y 830, over the r and the v.",
+    "lead": "16px, 1 line at y 852.",
+    "actions": "the price at x 949 and one 44px button at x 1205, y 832."
+   },
+   "at390": {
+    "hero": "844px tall.",
+    "h1": "130px on 1 line. Box 342 x 104px at y 304.",
+    "object": "the arm the full width, over the word's lower half, its base at about y 690.",
+    "lead": "2 lines at y 712.",
+    "actions": "the price and a 44px button on one row at y 776."
+   },
+   "moment": "the dealt entrance (rise: the word first, then the product rising in front of it); the product may turn where the render runs live; the letters stay",
+   "moments": [],
+   "grounds": [],
+   "effects": [],
+   "mistakes": [
+    "a long word or a slogan: one name of six letters at most",
+    "the product hiding the word: the outer letters stay whole and the middle ones show beside or through the product",
+    "a product in a box or on a panel: a cut-out or render on the page's ground, with its floor shadow",
+    "the line or the price under the product's base: they stay in the lower corners, clear of it",
+    "on a product page the drawn product under 60% of the container (the gate's product-shown), or a centred picture narrower than the container (T6): give the picture the full-width box and contain the render in it"
+   ],
+   "scales": [
+    "display"
+   ],
+   "aligns": [
+    "centre"
+   ]
   }
  ]
 }
