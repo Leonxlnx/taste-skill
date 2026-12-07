@@ -36,7 +36,7 @@
   },
   "motion": [
    "reveal:clip",
-   "reveal:lines",
+   "reveal:heading",
    "reveal:up",
    "scroll:parallax"
   ],
@@ -55,7 +55,7 @@
    "action": 1
   },
   "motion": [
-   "reveal:lines",
+   "reveal:heading",
    "reveal:stagger"
   ],
   "summary": "The close on a black band: a two-line display headline rising by line and an outlined pill that fills under the pointer."
@@ -74,7 +74,7 @@
    ]
   },
   "motion": [
-   "reveal:lines",
+   "reveal:heading",
    "reveal:stagger",
    "reveal:up",
    "scroll:scrub"
@@ -137,7 +137,7 @@
   },
   "motion": [
    "hover:line",
-   "reveal:lines",
+   "reveal:heading",
    "reveal:stagger",
    "reveal:up"
   ],
@@ -159,7 +159,7 @@
    ]
   },
   "motion": [
-   "reveal:lines",
+   "reveal:heading",
    "reveal:stagger",
    "scroll:grow",
    "scroll:parallax"
@@ -184,7 +184,7 @@
   },
   "motion": [
    "reveal:clip",
-   "reveal:lines",
+   "reveal:heading",
    "reveal:stagger",
    "reveal:up",
    "scroll:parallax"
@@ -204,7 +204,7 @@
    "words": "one display line of 4-8 words, the h2"
   },
   "motion": [
-   "reveal:lines",
+   "reveal:heading",
    "reveal:up",
    "scroll:turn"
   ],
@@ -228,7 +228,7 @@
   },
   "motion": [
    "hover:zoom",
-   "reveal:lines",
+   "reveal:heading",
    "reveal:stagger",
    "scroll:parallax"
   ],
@@ -277,7 +277,7 @@
    ]
   },
   "motion": [
-   "reveal:lines",
+   "reveal:heading",
    "reveal:up",
    "scroll:parallax",
    "scroll:steps"
@@ -296,7 +296,7 @@
    "items": "names with counts"
   },
   "motion": [
-   "reveal:lines",
+   "reveal:heading",
    "reveal:stagger",
    "reveal:up"
   ],
@@ -324,7 +324,7 @@
   },
   "motion": [
    "hover:zoom",
-   "reveal:lines",
+   "reveal:heading",
    "reveal:stagger",
    "reveal:up",
    "scroll:pan",
@@ -374,7 +374,7 @@
    "lead": "22 words at most; it carries the word reveal"
   },
   "motion": [
-   "reveal:lines",
+   "reveal:heading",
    "scroll:words"
   ],
   "summary": "A short centred heading on its own screen; the screen holds while the lead under it lights up word by word."
@@ -397,7 +397,7 @@
    "words": "3-6 single words with one line each"
   },
   "motion": [
-   "reveal:lines",
+   "reveal:heading",
    "reveal:up",
    "scroll:steps"
   ],
@@ -425,7 +425,7 @@
   },
   "motion": [
    "hover:zoom",
-   "reveal:lines",
+   "reveal:heading",
    "reveal:up",
    "scroll:parallax",
    "scroll:stack"
@@ -452,7 +452,7 @@
    ]
   },
   "motion": [
-   "reveal:lines",
+   "reveal:heading",
    "scroll:parallax",
    "scroll:steps"
   ],
@@ -521,7 +521,7 @@
   },
   "motion": [
    "reveal:count",
-   "reveal:lines",
+   "reveal:heading",
    "reveal:stagger"
   ],
   "summary": "A colour ground holding a mixed bento of very large figures that count up once, one tall card with a chart."
@@ -538,7 +538,7 @@
    "ui": "one view per step"
   },
   "motion": [
-   "reveal:lines",
+   "reveal:heading",
    "scroll:steps"
   ],
   "summary": "A product tour: short steps scroll on the left while one sticky product window on the right changes to each step's view."
@@ -562,7 +562,7 @@
   },
   "motion": [
    "hover:zoom",
-   "reveal:lines",
+   "reveal:heading",
    "reveal:scale",
    "scroll:parallax"
   ],
@@ -581,7 +581,7 @@
    "ui": "the product's own stats per card"
   },
   "motion": [
-   "reveal:lines",
+   "reveal:heading",
    "reveal:stagger",
    "reveal:up",
    "scroll:pan"
@@ -623,7 +623,7 @@
    "headline": true
   },
   "motion": [
-   "reveal:lines",
+   "reveal:heading",
    "reveal:up",
    "hover:press"
   ],
@@ -644,7 +644,7 @@
    "headline": true
   },
   "motion": [
-   "reveal:lines",
+   "reveal:heading",
    "reveal:up",
    "hover:press"
   ],
@@ -664,7 +664,7 @@
    "headline": true
   },
   "motion": [
-   "reveal:lines",
+   "reveal:heading",
    "reveal:up",
    "reveal:stagger",
    "hover:press"
@@ -685,7 +685,7 @@
    "contact": "four named addresses, street and district, phone"
   },
   "motion": [
-   "reveal:lines",
+   "reveal:heading",
    "reveal:stagger",
    "reveal:up",
    "hover:line",
@@ -707,7 +707,7 @@
    "headline": true
   },
   "motion": [
-   "reveal:lines",
+   "reveal:heading",
    "reveal:up",
    "reveal:stagger",
    "hover:press"
@@ -728,7 +728,7 @@
    "facts": "length, size, price"
   },
   "motion": [
-   "reveal:lines",
+   "reveal:heading",
    "reveal:stagger",
    "reveal:up",
    "hover:press"
@@ -749,7 +749,7 @@
    "headline": true
   },
   "motion": [
-   "reveal:lines",
+   "reveal:heading",
    "reveal:up",
    "hover:press"
   ],
@@ -772,7 +772,7 @@
    ]
   },
   "motion": [
-   "reveal:lines",
+   "reveal:heading",
    "reveal:up",
    "scroll:parallax",
    "hover:press"
@@ -793,7 +793,7 @@
    "contact": "street, phone, email"
   },
   "motion": [
-   "reveal:lines",
+   "reveal:heading",
    "reveal:up",
    "reveal:stagger",
    "hover:line",
@@ -819,7 +819,7 @@
    ]
   },
   "motion": [
-   "reveal:lines",
+   "reveal:heading",
    "reveal:up",
    "reveal:clip",
    "reveal:scale",
@@ -843,7 +843,7 @@
    "headline": true
   },
   "motion": [
-   "reveal:lines",
+   "reveal:heading",
    "reveal:stagger",
    "hover:press"
   ],
@@ -863,7 +863,7 @@
    "headline": true
   },
   "motion": [
-   "reveal:lines",
+   "reveal:heading",
    "reveal:up",
    "reveal:stagger",
    "hover:lift",
@@ -893,7 +893,7 @@
    ]
   },
   "motion": [
-   "reveal:lines",
+   "reveal:heading",
    "reveal:up",
    "reveal:stagger",
    "scroll:scrub",
@@ -916,7 +916,7 @@
    "form": "email"
   },
   "motion": [
-   "reveal:lines",
+   "reveal:heading",
    "reveal:up",
    "reveal:stagger",
    "hover:press"
@@ -942,7 +942,7 @@
    ]
   },
   "motion": [
-   "reveal:lines",
+   "reveal:heading",
    "reveal:count",
    "reveal:up",
    "reveal:clip",
@@ -972,7 +972,7 @@
    ]
   },
   "motion": [
-   "reveal:lines",
+   "reveal:heading",
    "reveal:up",
    "reveal:stagger",
    "scroll:turn",
@@ -997,7 +997,7 @@
    ]
   },
   "motion": [
-   "reveal:lines",
+   "reveal:heading",
    "reveal:up",
    "reveal:clip",
    "scroll:parallax",
@@ -1019,7 +1019,7 @@
   },
   "motion": [
    "reveal:scale",
-   "reveal:lines",
+   "reveal:heading",
    "reveal:stagger",
    "hover:press"
   ],
@@ -1044,7 +1044,7 @@
    ]
   },
   "motion": [
-   "reveal:lines",
+   "reveal:heading",
    "reveal:up",
    "scroll:scrub",
    "hover:press"
@@ -1068,7 +1068,7 @@
    ]
   },
   "motion": [
-   "reveal:lines",
+   "reveal:heading",
    "reveal:up",
    "scroll:grow",
    "hover:press"
@@ -1090,7 +1090,7 @@
    "headline": true
   },
   "motion": [
-   "reveal:lines",
+   "reveal:heading",
    "reveal:stagger"
   ],
   "summary": "Questions with every answer open in three columns, no toggles and no lines: the question in full ink, the answer under it, wide air between the rows."
@@ -1110,7 +1110,7 @@
    "action": 1
   },
   "motion": [
-   "reveal:lines",
+   "reveal:heading",
    "reveal:stagger",
    "hover:press"
   ],
@@ -1131,7 +1131,7 @@
    "headline": true
   },
   "motion": [
-   "reveal:lines",
+   "reveal:heading",
    "reveal:stagger",
    "reveal:up",
    "hover:line"
@@ -1152,7 +1152,7 @@
    "headline": true
   },
   "motion": [
-   "reveal:lines",
+   "reveal:heading",
    "reveal:stagger",
    "reveal:up",
    "hover:line",
@@ -1174,7 +1174,7 @@
    "headline": true
   },
   "motion": [
-   "reveal:lines",
+   "reveal:heading",
    "reveal:up"
   ],
   "summary": "Few questions with longer answers, all open: each row sets the question large on the left and its answer as a paragraph on the right, rows apart by air, each rising as it comes into view."
@@ -1200,7 +1200,7 @@
    ]
   },
   "motion": [
-   "reveal:lines",
+   "reveal:heading",
    "reveal:stagger",
    "reveal:clip",
    "state:fold",
@@ -1222,7 +1222,7 @@
    "headline": true
   },
   "motion": [
-   "reveal:lines",
+   "reveal:heading",
    "reveal:stagger",
    "reveal:up",
    "hover:shift",
@@ -1254,7 +1254,7 @@
    ]
   },
   "motion": [
-   "reveal:lines",
+   "reveal:heading",
    "reveal:up",
    "reveal:clip",
    "reveal:stagger",
@@ -1280,7 +1280,7 @@
    "action": 1
   },
   "motion": [
-   "reveal:lines",
+   "reveal:heading",
    "reveal:up",
    "reveal:stagger",
    "state:open-now"
@@ -1301,7 +1301,7 @@
    "headline": true
   },
   "motion": [
-   "reveal:lines",
+   "reveal:heading",
    "reveal:stagger",
    "hover:line"
   ],
@@ -1325,7 +1325,7 @@
    ]
   },
   "motion": [
-   "reveal:lines",
+   "reveal:heading",
    "reveal:clip",
    "scroll:parallax",
    "reveal:stagger",
@@ -1347,7 +1347,7 @@
    "headline": true
   },
   "motion": [
-   "reveal:lines",
+   "reveal:heading",
    "reveal:stagger",
    "reveal:up",
    "hover:line"
@@ -1379,7 +1379,7 @@
    ]
   },
   "motion": [
-   "reveal:lines",
+   "reveal:heading",
    "reveal:stagger",
    "state:swap",
    "hover:zoom",
@@ -1401,7 +1401,7 @@
    "action": 1
   },
   "motion": [
-   "reveal:lines",
+   "reveal:heading",
    "reveal:up",
    "reveal:stagger",
    "hover:press"
@@ -1428,7 +1428,7 @@
    ]
   },
   "motion": [
-   "reveal:lines",
+   "reveal:heading",
    "reveal:up",
    "reveal:clip",
    "scroll:parallax",
@@ -1449,7 +1449,7 @@
    "headline": true
   },
   "motion": [
-   "reveal:lines",
+   "reveal:heading",
    "reveal:stagger",
    "state:swap",
    "hover:press"
@@ -1471,7 +1471,7 @@
   },
   "motion": [
    "hover:turn",
-   "reveal:lines",
+   "reveal:heading",
    "reveal:stagger"
   ],
   "summary": "Three open columns, each led by a 96px line emblem drawn in one stroke that turns a quarter under the pointer, then a title, one line and a link."
@@ -1490,7 +1490,7 @@
   },
   "motion": [
    "hover:fill",
-   "reveal:lines",
+   "reveal:heading",
    "reveal:stagger"
   ],
   "summary": "Four tall columns parted by full-height vertical rules: a name and a giant numeral at the top, a two-line title and a link at the foot; under the pointer a bar draws across the top of the column and the numeral takes the accent."
@@ -1509,7 +1509,7 @@
   },
   "motion": [
    "hover:lift",
-   "reveal:lines",
+   "reveal:heading",
    "reveal:stagger"
   ],
   "summary": "Three columns on a dark ground, each a title and one line over a short exchange: the question as a bubble on the right, the answer under it as a card of four real rows."
@@ -1531,7 +1531,7 @@
   "motion": [
    "hover:lift",
    "reveal:count",
-   "reveal:lines",
+   "reveal:heading",
    "reveal:stagger"
   ],
   "summary": "One tall dark card with a large counted figure over its own chart, beside four quiet cards in a two-by-two grid that each carry one icon in the ink colour, a title and one line."
@@ -1550,7 +1550,7 @@
   },
   "motion": [
    "hover:fill",
-   "reveal:lines",
+   "reveal:heading",
    "reveal:stagger",
    "reveal:up"
   ],
@@ -1577,7 +1577,7 @@
   "motion": [
    "hover:zoom",
    "reveal:clip",
-   "reveal:lines",
+   "reveal:heading",
    "reveal:up",
    "scroll:parallax"
   ],
@@ -1603,7 +1603,7 @@
   "motion": [
    "hover:zoom",
    "hover:lift",
-   "reveal:lines",
+   "reveal:heading",
    "reveal:stagger"
   ],
   "summary": "Four cards in two rows, 5 and 7 columns then 7 and 5: a card in the brand colour and a dark one sit diagonally, the two wide cards hold their words beside a photograph that fills the rest of the card."
@@ -1624,7 +1624,7 @@
   },
   "motion": [
    "reveal:count",
-   "reveal:lines",
+   "reveal:heading",
    "reveal:stagger",
    "reveal:up"
   ],
@@ -1644,7 +1644,7 @@
    "ui": "one product view per feature"
   },
   "motion": [
-   "reveal:lines",
+   "reveal:heading",
    "reveal:stagger",
    "scroll:pan"
   ],
@@ -1664,7 +1664,7 @@
   },
   "motion": [
    "hover:lift",
-   "reveal:lines",
+   "reveal:heading",
    "reveal:stagger"
   ],
   "summary": "Six cards on four columns, two of them two columns wide and one dark: an icon and title, one line, and a piece of the real product cut by the card's foot, its top or its side, so no two neighbours are built alike."
@@ -1685,7 +1685,7 @@
    "action": 1
   },
   "motion": [
-   "reveal:lines",
+   "reveal:heading",
    "reveal:up",
    "scroll:scrub",
    "scroll:sticky"
@@ -1706,7 +1706,7 @@
   },
   "motion": [
    "reveal:grow",
-   "reveal:lines",
+   "reveal:heading",
    "reveal:stagger",
    "reveal:up"
   ],
@@ -1727,7 +1727,7 @@
   },
   "motion": [
    "hover:lift",
-   "reveal:lines",
+   "reveal:heading",
    "reveal:stagger"
   ],
   "summary": "Three tall cards on a dark ground, each opened by a large grey number and one white verb, with a fragment of the product for that step in the middle and one line at the foot."
@@ -1753,7 +1753,7 @@
   },
   "motion": [
    "hover:zoom",
-   "reveal:lines",
+   "reveal:heading",
    "reveal:stagger"
   ],
   "summary": "Four equal columns, each a square photograph with a small numbered dot at its upper left over a title and one line; the pictures rise in order and grow under the pointer."
@@ -1778,7 +1778,7 @@
   "motion": [
    "hover:line",
    "reveal:clip",
-   "reveal:lines",
+   "reveal:heading",
    "reveal:stagger",
    "scroll:parallax",
    "scroll:scrub"
@@ -1806,7 +1806,7 @@
   },
   "motion": [
    "click:swap",
-   "reveal:lines",
+   "reveal:heading",
    "reveal:scale",
    "reveal:stagger"
   ],
@@ -1828,7 +1828,7 @@
   },
   "motion": [
    "reveal:flap",
-   "reveal:lines",
+   "reveal:heading",
    "reveal:up"
   ],
   "summary": "Four figures as a split-flap board on a dark ground: a label on the left of each row and five tiles on the right, blanks before a short figure, every digit flipping up through the numbers to its value as the board arrives."
@@ -1853,7 +1853,7 @@
   "motion": [
    "reveal:clip",
    "reveal:count",
-   "reveal:lines",
+   "reveal:heading",
    "reveal:stagger",
    "reveal:up",
    "scroll:grow"
@@ -1875,7 +1875,7 @@
   },
   "motion": [
    "reveal:count",
-   "reveal:lines",
+   "reveal:heading",
    "reveal:stagger",
    "scroll:scrub"
   ],
@@ -1899,7 +1899,7 @@
   "motion": [
    "hover:line",
    "reveal:count",
-   "reveal:lines",
+   "reveal:heading",
    "reveal:up",
    "scroll:scrub"
   ],
@@ -1921,7 +1921,7 @@
   },
   "motion": [
    "hover:button",
-   "reveal:lines",
+   "reveal:heading",
    "reveal:stagger",
    "reveal:up"
   ],
@@ -1944,7 +1944,7 @@
   },
   "motion": [
    "hover:button",
-   "reveal:lines",
+   "reveal:heading",
    "reveal:stagger",
    "reveal:up"
   ],
@@ -1968,7 +1968,7 @@
   },
   "motion": [
    "hover:lift",
-   "reveal:lines",
+   "reveal:heading",
    "reveal:scale",
    "reveal:stagger",
    "reveal:up"
@@ -1996,7 +1996,7 @@
    "click:tabs",
    "hover:button",
    "reveal:clip",
-   "reveal:lines",
+   "reveal:heading",
    "reveal:up"
   ],
   "summary": "The heading, one line and a photograph of a room on the left half; on the right half three folder tabs over one tinted panel. The open tab joins the panel and its offers show as rows: a name and one line, then the price in the display face and a button, parted by space; rows rise in turn when a tab opens."
@@ -2019,7 +2019,7 @@
   "motion": [
    "click:switch",
    "hover:lift",
-   "reveal:lines",
+   "reveal:heading",
    "reveal:stagger",
    "reveal:up"
   ],
@@ -2041,7 +2041,7 @@
   },
   "motion": [
    "hover:lift",
-   "reveal:lines",
+   "reveal:heading",
    "reveal:stagger",
    "reveal:up"
   ],
@@ -2064,7 +2064,7 @@
   "motion": [
    "click:pick",
    "hover:row",
-   "reveal:lines",
+   "reveal:heading",
    "reveal:up"
   ],
   "summary": "A comparison whose row labels sit on the page ground while the three plan columns share one card with faintly banded rows and no lines; on a phone a three-way switch shows one plan's column at a time."
@@ -2085,7 +2085,7 @@
   },
   "motion": [
    "hover:row",
-   "reveal:lines",
+   "reveal:heading",
    "reveal:stagger",
    "reveal:up"
   ],
@@ -2119,7 +2119,7 @@
    "hover:add",
    "hover:zoom",
    "reveal:clip",
-   "reveal:lines",
+   "reveal:heading",
    "reveal:stagger",
    "scroll:parallax"
   ],
@@ -2151,7 +2151,7 @@
   "motion": [
    "hover:fill",
    "hover:zoom",
-   "reveal:lines",
+   "reveal:heading",
    "reveal:stagger",
    "reveal:up"
   ],
@@ -2181,7 +2181,7 @@
   "motion": [
    "hover:add",
    "hover:zoom",
-   "reveal:lines",
+   "reveal:heading",
    "reveal:scale",
    "reveal:stagger"
   ],
@@ -2207,7 +2207,7 @@
   "motion": [
    "click:option",
    "hover:zoom",
-   "reveal:lines",
+   "reveal:heading",
    "reveal:scale",
    "reveal:stagger"
   ],
@@ -2238,7 +2238,7 @@
   "motion": [
    "hover:zoom",
    "reveal:clip",
-   "reveal:lines",
+   "reveal:heading",
    "reveal:up",
    "scroll:scrub"
   ],
@@ -2275,7 +2275,7 @@
   },
   "motion": [
    "hover:dim",
-   "reveal:lines",
+   "reveal:heading",
    "reveal:stagger",
    "reveal:up"
   ],
@@ -2304,7 +2304,7 @@
   },
   "motion": [
    "hover:expand",
-   "reveal:lines",
+   "reveal:heading",
    "reveal:stagger",
    "reveal:up"
   ],
@@ -2337,7 +2337,7 @@
   "motion": [
    "click:filter",
    "hover:zoom",
-   "reveal:lines",
+   "reveal:heading",
    "reveal:stagger",
    "scroll:sticky"
   ],

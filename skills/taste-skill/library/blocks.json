@@ -1,13 +1,13 @@
 {
  "note": "The small building blocks the skill ships, one line each, for an own idea (idea-check.mjs, library.mjs blocks). Written by scripts/blocks-index.mjs from the files themselves; never edit by hand, run it again after a section, attribute, part or example is added.",
- "count": 320,
+ "count": 324,
  "types": {
   "section": 99,
   "recipe": 42,
   "scene": 40,
   "moment": 18,
   "part": 16,
-  "attribute": 35,
+  "attribute": 39,
   "own": 54,
   "tool": 16
  },
@@ -114,7 +114,7 @@
     "product",
     "drift",
     "depth",
-    "line",
+    "heading",
     "stagger",
     "scroll"
    ],
@@ -293,7 +293,7 @@
     "ground",
     "turn",
     "brand",
-    "scroll"
+    "heading"
    ],
    "where": "assets/sections/sec-flat-screen-centred-display-line.html",
    "fits": [
@@ -384,7 +384,7 @@
     "screen",
     "dark",
     "photograph",
-    "step"
+    "heading"
    ],
    "where": "assets/sections/sec-greying-line-list-beside-sticky-picture-card.html",
    "fits": [
@@ -678,7 +678,7 @@
     "holding",
     "figure",
     "tall",
-    "line"
+    "heading"
    ],
    "where": "assets/sections/sec-stats-mixed-size-bento-big-numbers.html",
    "fits": [
@@ -1389,6 +1389,7 @@
     "full",
     "wide",
     "row",
+    "heading",
     "stagger"
    ],
    "where": "assets/sections/sec-faq-open-three-columns.html",
@@ -6641,6 +6642,33 @@
    ]
   },
   {
+   "id": "attr:data-reveal=heading",
+   "type": "attribute",
+   "does": "It arrives the way the page says once: <html data-heading-reveal=\"fade\"> (fades up 14px, the default), \"words\", \"blur\", \"lines\" or \"none\" (the heading stands.",
+   "keywords": [
+    "reveal",
+    "heading",
+    "arrive",
+    "say",
+    "html",
+    "data",
+    "fade",
+    "default",
+    "word",
+    "blur",
+    "line"
+   ],
+   "where": "data-reveal=\"heading\" on every section heading",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
    "id": "attr:data-reveal=lines",
    "type": "attribute",
    "does": "Its lines rise from a mask, 90ms apart.",
@@ -6649,10 +6677,85 @@
     "lines",
     "line",
     "statement",
+    "heading",
+    "dealt",
     "rise",
     "apart"
    ],
-   "where": "data-reveal=\"lines\" on an h2 or a statement",
+   "where": "data-reveal=\"lines\" on a statement, or a heading on a page dealt line masks",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:data-reveal=words",
+   "type": "attribute",
+   "does": "Its words arrive one after the other, each fading up a third of its height.",
+   "keywords": [
+    "words",
+    "word",
+    "light",
+    "heading",
+    "statement",
+    "arrive",
+    "fading",
+    "third",
+    "height"
+   ],
+   "where": "data-reveal=\"words\" on a heading or statement",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:data-reveal=chars",
+   "type": "attribute",
+   "does": "Its letters arrive one after the other.",
+   "keywords": [
+    "letters",
+    "type",
+    "char",
+    "short",
+    "display",
+    "line",
+    "character",
+    "letter",
+    "arrive"
+   ],
+   "where": "data-reveal=\"chars\" on one short display line (60 characters at most)",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:data-reveal=blur",
+   "type": "attribute",
+   "does": "It sharpens into place from an 8px blur over 700ms.",
+   "keywords": [
+    "blur",
+    "heading",
+    "statement",
+    "sharpen",
+    "place",
+    "nothing",
+    "travel"
+   ],
+   "where": "data-reveal=\"blur\" on a heading or statement",
    "fits": [
     "software",
     "gaming",

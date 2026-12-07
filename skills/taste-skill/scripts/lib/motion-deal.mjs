@@ -53,3 +53,37 @@ export function entranceDrift(machine, built) {
   }
   return true;
 }
+
+// ---------------------------------------------------------------- the heading reveal
+// One way a page's section headings arrive, set once on <html data-heading-reveal="..."> and read by motion.js for
+// every data-reveal="heading". Of 236 studied sites 32 raise heading lines from masks (14%), and 88% of the built
+// pages' h2s did, so the masks are one of five and the rarest.
+export const HEADING_REVEALS = [
+  { id: 'fade', weight: 1.3, sees: 'each heading fades up 14px as one block, 700ms' },
+  { id: 'words', weight: 1.1, sees: 'each heading arrives word by word, every word fading up a third of its height' },
+  { id: 'blur', weight: 0.8, sees: 'each heading sharpens into place from an 8px blur over 700ms; nothing travels' },
+  { id: 'none', weight: 0.8, sees: 'the headings stand as the section arrives and only the content under them moves' },
+  { id: 'lines', weight: 0.5, sees: 'the lines of each heading rise from masks, 90ms apart' },
+];
+/** the page's heading reveal: by weight, never the one of this project's last plan */
+export function dealHeadingReveal({ rand, recent = [] }) {
+  const pool = HEADING_REVEALS.filter(r => r.id !== recent.at(-1));
+  return draw(pool, rand).id;
+}
+export function headingLine(id) {
+  const r = HEADING_REVEALS.find(r => r.id === id) || HEADING_REVEALS[0];
+  return 'data-heading-reveal="' + r.id + '" on <html>, as dealt: ' + r.sees + '. Write data-reveal="heading" on every section heading (the kit sections carry it) and the kit moves them this way; ' +
+    (r.id === 'lines' ? 'no other heading reveal on this page' : 'never data-reveal="lines" on a section heading of this page') + ' (references/motion.md, The floor)';
+}
+const htmlAttr = (page, name) => ((String(page).match(/<html\b[^>]*>/i) || [''])[0].match(new RegExp('\\b' + name + '="([^"]*)"')) || [])[1] || '';
+/** what the page shows against the dealt motion beyond the entrance: [{ field, expected, actual }] */
+export function motionDrift(machine, page) {
+  const out = [];
+  if (machine.headingReveal) {
+    const built = htmlAttr(page, 'data-heading-reveal');
+    if (built !== machine.headingReveal) out.push({ field: 'heading reveal', expected: 'data-heading-reveal="' + machine.headingReveal + '" on <html>', actual: built ? 'data-heading-reveal="' + built + '"' : 'no data-heading-reveal' });
+    const masks = (String(page).match(/<h[2-6]\b[^>]*\bdata-reveal="lines"/g) || []).length;
+    if (machine.headingReveal !== 'lines' && masks > 1) out.push({ field: 'heading reveal', expected: 'data-reveal="heading" on the section headings', actual: 'data-reveal="lines" on ' + masks + ' headings' });
+  }
+  return out;
+}

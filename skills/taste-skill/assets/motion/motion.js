@@ -653,7 +653,8 @@ function enterHero(hero) {
   follow(end);
 }
 
-/* reveals: data-reveal="lines" (a heading), "up" (one block), "stagger" (its children), "clip" or "scale" (a picture
+/* reveals: data-reveal="heading" (a section heading, the way the page's data-heading-reveal says), "lines", "words",
+   "chars" or "blur" (a heading or statement), "up" (one block), "stagger" (its children), "clip" or "scale" (a picture
    frame), "count" (a number). Armed only below the fold; what arrives together goes in reading order, 75ms apart */
 function armCount(el) {
   const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
@@ -678,11 +679,33 @@ function armCount(el) {
     requestAnimationFrame(step);
   }, show() { span.textContent = p.raw; } };
 }
+// a section heading says data-reveal="heading" and the page decides once how its headings arrive:
+// <html data-heading-reveal="lines | words | blur | fade | none">, dealt by the plan. A copied kit section no longer
+// decides the look; a page without the attribute gets the plain fade-up
+const HEADING_REVEALS = ['lines', 'words', 'blur', 'fade', 'none'];
+const kindOf = el => el.dataset.reveal !== 'heading' ? el.dataset.reveal : HEADING_REVEALS.includes(html.dataset.headingReveal) ? html.dataset.headingReveal : 'fade';
+// words (or letters) arrive one after the other, each fading up a third of its height; all are on their way within 400ms
+function riseWords(el, delay, chars) {
+  const split = splitLines(el, true);
+  if (!split) { rise(el, delay); return; }
+  let parts = split.lines.flat();
+  if (chars && el.textContent.length <= 60) parts = parts.flatMap(w => {
+    const cs = [...w.textContent].map(c => { const s = document.createElement('span'); s.className = 'm-c'; s.textContent = c; return s; });
+    w.replaceChildren(...cs);
+    return cs;
+  });
+  const step = Math.min(chars ? 22 : 45, 400 / Math.max(1, parts.length - 1));
+  const anims = parts.map((p, i) => p.animate([{ opacity: 0, translate: '0 .35em' }, { opacity: 1, translate: '0 0' }], { duration: 600, delay: delay + i * step, easing: OUT, fill: 'backwards' }));
+  Promise.allSettled(anims.map(a => a.finished)).then(() => split.restore());
+}
 let revealIO = null;
 const armed = new Set();
 function play(el, delay) {
-  const kind = el.dataset.reveal;
+  const kind = kindOf(el);
   el.classList.add('is-in');
+  if (kind === 'words' || kind === 'chars') { riseWords(el, delay, kind === 'chars'); return delay + 160; }
+  if (kind === 'blur') { el.animate([{ opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)' }], { duration: 700, delay, easing: SOFT, fill: 'backwards' }); return delay + STAGGER; }
+  if (kind === 'fade') { el.animate(RISE(14), { duration: 700, delay, easing: SOFT, fill: 'backwards' }); return delay + STAGGER; }
   if (kind === 'lines') return riseLines(el, delay).end + 120;
   if (kind === 'stagger') { [...el.children].forEach((c, i) => rise(c, delay + i * STAGGER)); return delay + el.children.length * STAGGER; }
   if (kind === 'scale') {
@@ -719,6 +742,8 @@ function reveals2() {
   }, { rootMargin: '0px 0px -10% 0px' });
   for (const el of els) {
     el.__mRv = 1;
+    // the page's headings stand (data-heading-reveal="none"): only the content under them moves
+    if (kindOf(el) === 'none') { el.classList.add('is-in'); continue; }
     // already on the first screen when the script runs: it stays as the visitor first saw it
     if (el.getBoundingClientRect().top < innerHeight * .9) { el.classList.add('is-in'); continue; }
     if (el.dataset.reveal === 'count') el.__mCountRun = armCount(el);

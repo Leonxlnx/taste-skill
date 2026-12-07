@@ -5,7 +5,7 @@ Every page moves, quiet pages too, and every page has one big moment. Of 93 prof
 ## The floor: every section
 
 - **Hero entrance.** Dealt from a deck, never chosen: the plan's `entrance` line names one `data-enter` value and the page carries exactly that one (the gate's deal-drift checks it). Of 236 studied heroes 45 have no entrance at all, 59 fade or rise plainly, 39 set their words or letters, 11 open or settle the picture, and 4 raise the headline from line masks, so the line masks are dealt rarely. Every entrance starts with the picture, takes every visible part of the hero along and is over within a second.
-- **A reveal in every content section.** Heading lines rise from a mask, the content staggers, pictures reveal by clip or scale.
+- **A reveal in every content section.** The content staggers, pictures reveal by clip or scale, and the headings arrive one way a page: the plan's `headings` line deals it (a fade-up of 14px, word by word, a blur that sharpens, line masks, or headings that stand while the content moves), you write it once as `<html data-heading-reveal="…">` and `data-reveal="heading"` on every section heading. Line masks on every heading were on 88% of the built pages and are on 14% of the studied sites; they are dealt to about one page in nine.
 - **Hover** on buttons, cards, links and pictures.
 - **Further scroll moves are optional.** The plan offers two or three for its rows; build one where it suits the content, at a range a visitor sees (about 80px of travel or .15 of scale; a picture that scales from .93 does not count): a pinned picture sequence, a horizontal pan, a sticky stack, parallax, a grow, a display line scrub, a split headline gap, a colour wipe or a counter. The big moment comes first and is done fully. Shader and WebGL stay on tech and gaming pages.
 
@@ -36,7 +36,11 @@ Load `assets/motion/motion.css` after the component styles and `motion.js` as a 
 | `data-enter="aperture"` | the `.hero`, picture beside the type | The type stands; the picture opens from a rounded window in its middle. |
 | `data-enter="product-at-work"` | a `.hero` with a product window | The window is there at once, the headline rises, and two to four parts marked `data-enter-step` inside the window land one after another. |
 | `data-enter="stagger"` | the `.hero` | The picture fades in at once; the headline lines rise from masks, 80ms apart, then each block after the h1 (lead, actions, a booking bar, a form). |
-| `data-reveal="lines"` | an h2 or a statement | Its lines rise from a mask, 90ms apart. |
+| `data-reveal="heading"` | every section heading | It arrives the way the page says once: `<html data-heading-reveal="fade">` (fades up 14px, the default), `"words"`, `"blur"`, `"lines"` or `"none"` (the heading stands; the content moves). The plan deals the value. |
+| `data-reveal="lines"` | a statement, or a heading on a page dealt line masks | Its lines rise from a mask, 90ms apart. |
+| `data-reveal="words"` | a heading or statement | Its words arrive one after the other, each fading up a third of its height. |
+| `data-reveal="chars"` | one short display line (60 characters at most) | Its letters arrive one after the other. |
+| `data-reveal="blur"` | a heading or statement | It sharpens into place from an 8px blur over 700ms; nothing travels. |
 | `data-reveal="up"` | one block | It rises 24px as it fades in, 800ms. |
 | `data-reveal="stagger"` | a list, grid or row | Its children rise one after another, 75ms apart. |
 | `data-reveal="scale"` | a picture frame | The frame fades in while the picture settles from 1.12 inside it. |
@@ -73,7 +77,7 @@ The library's most used moves, each as one attribute at a range a visitor sees. 
 
 | Dealt move (library kind) | Attribute | Range | Phone | Reduced motion, no script, a still |
 |---|---|---|---|---|
-| text split reveal | `data-reveal="lines"` on every heading | lines rise from a mask, 90ms apart | the same | the heading in place |
+| text split reveal | `data-reveal="heading"` on every section heading; `words`, `chars`, `blur` or `data-scroll="words"` on one statement | the page's dealt heading reveal | the same | the heading in place |
 | display line scrub (text split, scroll scrub) | `data-scroll="line"` with `[data-line]` rows | 14vw of travel a row, opposite ways | the same | the rows in place, unmoved |
 | split headline gap (scroll scrub) | `data-scroll="gap"` with two `[data-gap]` and one frame | the halves part by 30vw, the picture grows from .4 | word, picture, word, one under the other, still | word, picture, word in a row |
 | media scale | `data-scroll="grow" data-from="deep"` | scale .4 to 1 | the same | full size |

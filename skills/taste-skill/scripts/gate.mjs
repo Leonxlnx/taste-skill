@@ -781,6 +781,8 @@ async function dealDrift(html, dot, kind, page, frame, source) {
         if (key === 'entrance') { if (motionDeal.entranceDrift(machine, frame.entrance)) record(key, machine.entrance, frame.entrance || 'still'); continue; }
         if (machine[key] && machine[key] !== frame[key]) record(key,machine[key],frame[key]);
       }
+      // the heading reveal (and below it the curve and the hover) is dealt once a page and set on <html>
+      for (const d of motionDeal.motionDrift(machine, html)) record(d.field, d.expected, d.actual);
       if (machine.heroVariant && !heroOption && !has('data-view',machine.heroVariant)) record('hero variant',machine.heroVariant);
       for (const [part,label] of [['heroPeek','hero--peek'],['heroBook','hero-book']]) {
         if (machine[part] !== true || frame[part] || (part === 'heroPeek' && heroOption)) continue;
