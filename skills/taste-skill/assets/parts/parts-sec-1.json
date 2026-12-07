@@ -66,6 +66,28 @@
    "summary": "The footer takes the brand ground from edge to edge: the brand colour on a lively page, the dark field on a quiet one. The name stands large in its middle with one sentence under it, centred; a short column of links sits at each side on the content edges, level with the name. The legal line closes it as one small row. On a phone the name comes first and the two columns sit side by side under it."
   },
   {
+   "id": "footer-ghost-name",
+   "part": "footer",
+   "file": "assets/parts/footer-ghost-name.html",
+   "kinds": [
+    "software",
+    "service",
+    "gaming"
+   ],
+   "needs": {
+    "name": "one word of 5 to 10 letters, already shown in the nav",
+    "line": "one sentence of at most 10 words",
+    "links": "6 to 8 in two groups",
+    "legal": "the legal line"
+   },
+   "motion": [
+    "reveal:stagger",
+    "hover:name-brightens",
+    "hover:underline"
+   ],
+   "summary": "A dark footer with one sentence at the left and two short link columns at the right. Under the legal row the name runs across the whole content width in heavy letters only a few percent lighter than the ground, and the page edge cuts off its lowest sixth. It is felt more than read; it brightens a little when the pointer crosses it. On a phone the name keeps the full width under the stacked links."
+  },
+  {
    "id": "footer-ground-blocks",
    "part": "footer",
    "file": "assets/parts/footer-ground-blocks.html",
