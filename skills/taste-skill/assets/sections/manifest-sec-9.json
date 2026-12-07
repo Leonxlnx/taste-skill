@@ -379,5 +379,29 @@
    "hover:zoom"
   ],
   "summary": "The whole section is a band in a tint of the brand colour: the heading and the shop link on top, then four product cells in one row parted only by thin vertical lines; each product is a photograph shot on white set with multiply, so its ground takes the band's colour and the object sits directly on it, the name and price under; on a phone two by two with a line between columns and rows."
+ },
+ {
+  "id": "sec-shop-portrait-category-tiles",
+  "file": "assets/sections/sec-shop-portrait-category-tiles.html",
+  "kinds": [
+   "product",
+   "studio"
+  ],
+  "form": "shop",
+  "needs": {
+   "photos": "3, 3:4, quiet in their lower third",
+   "categories": "3: a name of one word and two links (what is new, all with the count)",
+   "lead": "none",
+   "demoPhotos": [
+    "assets/photos/img/m61714376-1200.webp",
+    "assets/photos/img/m61845603-1200.webp",
+    "assets/photos/img/m61804803-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:stagger",
+   "hover:zoom"
+  ],
+  "summary": "The shop's way in by category: three equal upright tiles (3:4), each a photograph with the category's name in the display face at its lower left on a dark fade and linking to the category; under each tile two plain links side by side to its two shelves; no visible heading, the three names are the words; on a phone the tiles stack as 4:3 crops with their links."
  }
 ]
