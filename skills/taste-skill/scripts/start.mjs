@@ -1374,7 +1374,7 @@ if (cmd === 'deal') {
       }
       // no scene and no kit section shows this turn: the builder builds the turn itself as the held stage, on its row
       // (a scene that cannot carry the client's content is not dealt)
-      else if (turn.row) big = { kind: 'own', row: turn.row, hold: 2, beat: turn.beat, shows: turn.kinds[0] || '' };
+      else if (turn.beat) big = { kind: 'own', row: turn.row || null, hold: 2, beat: turn.beat, shows: turn.kinds[0] || '' };
     }
   }
   if (!keep) h.patterns = [...(h.patterns || []), ...library.sections.map(s => s.id), ...library.heroes.map(x => x.id)].slice(-40);
@@ -1647,7 +1647,7 @@ if (cmd === 'deal') {
   motion.picks.forEach((m, i) => {
     const place = motion.rides[m.id] ? rideLine(motion.rides[m.id]) : m.fits.includes('closing') ? 'at the close' : 'in a content section';
     const third = motion.scene && motion.thirds?.[m.id] ? ', in the ' + motion.thirds[m.id] + ' third of the page (the scene holds the ' + (motion.sceneThird || 'middle') + ' third; one plain section between them)' : '';
-    line('moment ' + (i + 1), m.id + ' ' + place + (i === 0 && m.early && !third ? ', within the first three screens' : '') + third + ': ' + momentSource(m.id) + ', link assets/moments/' + m.id + '/moment.css' + textRule(m.text) + (m.id === 'word-highlight' ? '. It lights a lead or statement paragraph (.mo-wh__text on a <p> under a short h2), never the h2: an h2 holds 8 words at most' : '') + (m.id === 'photo-chapters' ? '. Phone photographs flow with their captions' : m.phoneRuns ? '. Runs on a phone' : '') + ' (references/moments.md)');
+    line('moment ' + (i + 1), m.id + ' ' + place + (i === 0 && m.early && !third ? ', within the first three screens' : '') + third + ': ' + momentSource(m.id) + ', link assets/moments/' + m.id + '/moment.css' + textRule(m.text) + (m.id === 'word-highlight' ? '. It lights a lead or statement paragraph (.mo-wh__text on a <p> under a short h2), never the h2: an h2 holds 8 words at most' : '') + (m.id === 'photo-chapters' ? '. Phone photographs flow with their captions' : m.phoneRuns ? '. Runs on a phone' : '') + ' (references/moments.md)' + ' · shows: ' + (motion.rides[m.id] === 'close' || m.fits.includes('closing') ? 'close (the bookend: what the close brings back from the hero)' : 'the beat of the section it stands in, a thread or a fact of that beat, never an effect alone'));
   });
   const sceneOn = big?.kind === 'scene' && big.row ? big.row : null;
   const rowShows = id => { const r = contentRows.find(x => x.id === id); return r?.shows ? ' (' + r.shows.split(' ').slice(0, 8).join(' ') + ')' : ''; };
@@ -1658,7 +1658,7 @@ if (cmd === 'deal') {
   // the peak of rule 5: one big moment a page, named here so nobody has to find it among the lines above
   const bigShows = big?.beat ? ' · shows: ' + big.beat + (big.shows ? ' (a ' + big.shows + ')' : '') + (turn.row && big.row && big.row !== turn.row ? '; the turn is ' + turn.row + ', where this stage may not stand: show the turn\'s object here, one step on' : '') : '';
   line('big moment', (!big ? 'none dealt: build one yourself, a held or scrubbed stage that changes at least half the screen over 1 to 3 screens of scroll (references/motion.md, The peak); the gate\'s motion-big measures it'
-    : big.kind === 'own' ? 'your own, on ' + big.row + ': no scene or kit section shows a ' + (turn.kinds.join(' or ') || 'change') + ' with this material, so build the turn yourself as a held or scrubbed stage of about 2 screens that changes at least half the screen, the client\'s own object in its states (references/motion.md, The peak); it is the signature. The gate\'s motion-big measures it'
+    : big.kind === 'own' ? 'your own, on ' + (big.row || 'the section of the ' + big.beat + ' beat') + ': no scene or kit section shows a ' + (turn.kinds.join(' or ') || 'change') + ' with this material, so build the turn yourself as a held or scrubbed stage of about 2 screens that changes at least half the screen, the client\'s own object in its states (references/motion.md, The peak); it is the signature. The gate\'s motion-big measures it'
     : big.kind === 'scene' ? 'the scene ' + big.id + (big.row ? ' on ' + big.row : '') + ', in the ' + big.third + ' third of the page, held for ' + big.hold + ' screen' + (big.hold === 1 ? '' : 's') + ' of scroll (the one scene of a page may hold up to 3: its hold option, where its meta.json lists one). It is the page\'s peak: it changes at least half the screen while it is held. It stands where this line says; build it first, before the other sections after the hero, and finish it to the bar of the studied sites; the gate\'s motion-big measures it with motion on (references/motion.md, The peak; references/scenes.md)'
     : 'the kit section ' + big.id + ' on ' + big.row + ': it holds its stage for about ' + big.hold + ' screens of scroll while at least half the screen changes. It stands on that row; build it first, before the other sections after the hero. Keep its pin, its sizes and its range as the file has them (never cut down to a reveal); the gate\'s motion-big measures it with motion on (references/motion.md, The peak)') + bigShows);
   line('parts', 'Copy matching static markup and its local stylesheet and script (references/interactions.md).');
