@@ -263,5 +263,30 @@
    "click:copy"
   ],
   "summary": "A studio's ways in set as type: the heading and the reply time on the left, beside them one row per address, what it is for, the address in the display face and a copy button that says Copied in place and tells a screen reader. Rows apart by space; the address underlines under the pointer."
+ },
+ {
+  "id": "sec-contact-boxed-form-dashed-cells",
+  "file": "assets/sections/sec-contact-boxed-form-dashed-cells.html",
+  "kinds": [
+   "place",
+   "service"
+  ],
+  "form": "contact",
+  "needs": {
+   "photos": 1,
+   "headline": true,
+   "form": "name, email, group size, day",
+   "price": "one line",
+   "demoPhotos": [
+    "assets/photos/img/m197751618-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:clip",
+   "hover:press"
+  ],
+  "summary": "A short request drawn as one filled-in slip: the heading, one line and the form as a single bordered box whose cells are parted by dashed lines, the button its last cell; beside it one photograph of the room as tall as the column."
  }
 ]

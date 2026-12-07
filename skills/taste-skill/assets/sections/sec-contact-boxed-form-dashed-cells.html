@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-contact-boxed-form-dashed-cells</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-contact-boxed-form-dashed-cells: a short request drawn as one filled-in slip. Columns 1 to 5: the heading, one
+   line, then the form as a single bordered box whose cells (name, email, group, day) are parted by dashed lines, each
+   label inside its cell above what is typed; the button is the box's last cell, full width. The dashes stay inside
+   this box: nowhere else on the page. Columns 7 to 12: one photograph of the room, as tall as the column. The box
+   rises after the heading, the photograph opens by a clip. On a phone the words and the box come first, the
+   photograph after at 4:3. */
+[data-pattern="sec-contact-boxed-form-dashed-cells"] {
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: stretch; }
+  & .side { grid-column: 1 / span 5; display: grid; align-content: start; gap: var(--s-4); }
+  & .side h2 { max-width: 12ch; }
+  & .side > p { color: var(--muted); font-size: var(--t-lead); max-width: 34ch; }
+  & .form { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: var(--s-6); padding: 0; background: var(--bg); border: 1px solid var(--line-strong); border-radius: var(--r-lg); overflow: hidden; }
+  & .cell { display: grid; gap: 2px; padding: var(--s-3) var(--s-4) var(--s-1); border-bottom: 1px dashed color-mix(in oklab, var(--ink) 32%, transparent); font-size: var(--t-small); font-weight: 500; transition: background-color var(--m-out) var(--m-ease); }
+  & .cell:focus-within { background: color-mix(in oklab, var(--bg) 94%, var(--ink)); }
+  & .cell + .cell:nth-child(even) { border-left: 1px dashed color-mix(in oklab, var(--ink) 32%, transparent); }
+  & .cell label { color: var(--muted); }
+  & .form .cell :is(input, select) { height: 44px; border: 0; border-radius: 0; background: none; padding: 0; font: 400 var(--t-body)/1.4 var(--font-text); color: var(--ink); width: 100%; }
+  & .form .cell :is(input, select):focus { outline: none; }
+  & .form .cell :is(input, select):focus-visible { box-shadow: inset 0 -2px 0 var(--ink); }
+  & .form .cell :is(input, select)[aria-invalid="true"] { border: 0; box-shadow: inset 0 -2px 0 var(--error); }
+  & .cell .field__error { padding-bottom: var(--s-2); }
+  & .form .btn { grid-column: 1 / -1; width: 100%; height: 56px; border-radius: 0; }
+  & .form .form__status:not(:empty) { padding: var(--s-3) var(--s-4); }
+  & .after { margin-top: var(--s-3); color: var(--muted); }
+  & .ph { grid-column: 7 / -1; margin: 0; min-height: 520px; border-radius: var(--r-md); overflow: hidden; }
+  & .ph img { width: 100%; height: 100%; object-fit: cover; }
+  & .btn[aria-busy="true"] { opacity: .72; cursor: progress; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-contact-boxed-form-dashed-cells"] {
+    & .side { grid-column: 1 / span 7; }
+    & .ph { grid-column: 8 / -1; min-height: 0; }
+  }
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-contact-boxed-form-dashed-cells"] {
+    & .cols { grid-template-columns: 1fr; row-gap: var(--s-7); }
+    & :is(.side, .ph) { grid-column: 1 / -1; }
+    & .ph { aspect-ratio: 4 / 3; }
+  }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-contact-boxed-form-dashed-cells"] {
+    & .form { grid-template-columns: 1fr; }
+    & .cell + .cell:nth-child(even) { border-left: 0; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-contact-boxed-form-dashed-cells" class="brand-place ground-surface">
+  <div class="wrap"><div class="cols">
+    <div class="side">
+      <h2 data-reveal="lines">Take the sauna for your group</h2>
+      <p data-reveal="up">Two hours, up to ten people, the cold plunge and tea included. We confirm by the next morning.</p>
+      <div data-reveal="up">
+        <form class="form" action="mailto:sauna@fjellhus.example" method="post" enctype="text/plain" data-endpoint="" data-sent="Your sauna request is in. We confirm by the next morning." novalidate>
+          <div class="cell"><label for="bd-name">Name</label><input id="bd-name" name="name" type="text" autocomplete="name" required aria-describedby="bd-name-err"><p class="field__error" id="bd-name-err" hidden>Write your name.</p></div>
+          <div class="cell"><label for="bd-email">Email</label><input id="bd-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="bd-email-err"><p class="field__error" id="bd-email-err" hidden>Write an email with an @.</p></div>
+          <div class="cell"><label for="bd-size">People</label><select id="bd-size" name="people"><option>2 to 4</option><option>5 to 7</option><option>8 to 10</option></select></div>
+          <div class="cell"><label for="bd-day">Day</label><select id="bd-day" name="day"><option>A weekday evening</option><option>Saturday</option><option>Sunday</option></select></div>
+          <button class="btn btn--primary" type="submit">Request the sauna</button>
+          <p class="form__status" role="status" data-form-status></p>
+        </form>
+        <p class="after terms">Opens your email with the request filled in. NOK 2,400 for the room.</p>
+      </div>
+    </div>
+    <figure class="ph" data-reveal="clip"><img src="../photos/img/m197751618-1200.webp" alt="A pale wooden sauna with tiered benches and a steel bucket" loading="lazy"></figure>
+  </div></div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+<script type="module">
+import { forms } from '../motion/parts/form-states/forms.js'; forms();
+</script>
+</body>
+</html>
