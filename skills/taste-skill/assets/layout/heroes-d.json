@@ -257,7 +257,7 @@
     "maxChars": 36
    },
    "grid": {
-    "frame": "from 8px under the header to 24px above the fold, 8px from the screen edges and between cells, radius --r-md; 12 columns of the screen less 8px a side, gutter 8",
+    "frame": "from 8px under the header to 24px above the fold, 8px from the screen edges and between cells, radius --r-md; 12 columns of the screen less 8px a side, gutter 8. Built as the kit's near frame: section > .wrap > .hero-text.near-stack > .frame--near.cg-grid holding the cells, so the section keeps one .wrap on the container's lines and the gate reads the cells as that frame's parts",
     "side": "columns 1-5: one group of three cells (two rows at 1.25 : 1), so the word column reads as filled beside the photograph",
     "head": "the upper row of the group, on the inverse ground: the h1, a one-line lead and two buttons at the foot of the cell, the words on the container's left line (x 80 at 1440)",
     "fact": "lower left, on the accent: one figure at 128px (64 on a phone) at the top, a short line and a 48px round arrow link at the foot",
@@ -337,7 +337,7 @@
    },
    "grid": {
     "top": "columns 1-6: the h1 (one line at 1440, two at 1024 and on a phone) and a one-line lead at 16px; columns 7-12: one button, flush right, its top level with the h1",
-    "list": "four to eight rows across the container under 64px of air, the list centred in what the screen leaves: each row a link of 88px (75 at 1024, 56 on a phone; never more than (screen height - 330px) / 6), the name in the display face at 64px (28 on a phone) on columns 1-6 on one line, the place and the year at 16px on columns 11-12, one hairline between rows",
+    "list": "four to eight rows across the container under 64px of air, the list centred in what the screen leaves: each row a link of 88px (67 at 1024x768, 56 on a phone; never more than (screen height - 362px) / 6, which leaves room for a two-line h1), the name in the display face at 64px (28 on a phone) on columns 1-6 on one line, the place and the year at 16px on columns 11-12, one hairline between rows",
     "picture": "columns 7-10 (6-9 at 1024-1279), 3:2, radius --r-sm, over the hairlines: beside the row in use, kept inside the list; all pictures share the format",
     "below": "under 1024: the h1, the lead and the button, then the first row's picture full width taking what the screen leaves (160px at least), then the rows (the name on columns 1-8, the place and year right; a phone drops the place)"
    },

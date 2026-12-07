@@ -189,10 +189,16 @@ main:has(> .hero--map-ground) > :not(.hero) h2 { font-size: min(var(--t-h2), cal
    thing named under its own picture (this week's item, an event, a date). The words start on the container's left
    line. Cells differ in colour, never in style: no shadow, no border, one radius. The three word cells sit in one group
    (.cg-side) so the column reads as filled beside the photograph. An upright tablet and a phone stack the headline
-   cell, a shorter photograph, and the two small cells side by side. */
-main > section.hero.hero--cell-grid { height: var(--vh100, 100svh); --hd-top: var(--s-2); padding-bottom: var(--s-5); --cg-gap: var(--s-2); }
-.cg-grid { --gutter: var(--cg-gap); height: 100%; display: grid; gap: var(--cg-gap); padding-inline: var(--cg-gap);
+   cell, a shorter photograph, and the two small cells side by side.
+   The grid is the kit's near frame (system.css: .wrap > .near-stack > .frame--near, --near from the screen's edges),
+   so the section keeps one .wrap on the container's lines and the gate reads the cells as that frame's parts. */
+main > section.hero.hero--cell-grid { height: var(--vh100, 100svh); --hd-top: var(--s-2); padding-bottom: var(--s-5); --cg-gap: var(--s-2); --near: var(--cg-gap); }
+main > section.hero.hero--cell-grid > .wrap { height: 100%; display: flex; flex-direction: column; }
+.hero--cell-grid .cg-stack { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 0; }
+.cg-stack > .cg-grid.frame--near { padding: 0; min-height: 0; border-radius: 0; overflow: visible; isolation: auto; color: inherit; align-items: stretch; justify-items: stretch; }
+.cg-grid { --gutter: var(--cg-gap); height: 100%; display: grid; gap: var(--cg-gap);
   grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); }
+.cg-grid > .cg-side { justify-items: stretch; gap: var(--cg-gap); }
 .cg-side { grid-column: 1 / span 5; }
 .cg-pic { grid-column: 6 / span 7; }
 .cg-side { display: grid; gap: var(--cg-gap); min-height: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: minmax(0, 1.25fr) minmax(0, 1fr); }
@@ -226,8 +232,9 @@ main > section.hero.hero--cell-grid { height: var(--vh100, 100svh); --hd-top: va
 }
 @media (max-width: 1023px) and (orientation: portrait) {
   main > section.hero.hero--cell-grid { height: auto; min-height: var(--vh100, 100svh); max-height: none; display: flex; flex-direction: column; }
-  .cg-grid { flex: 1 1 auto; height: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto minmax(220px, 1fr) auto; }
-  .cg-side { display: contents; }
+  main > section.hero.hero--cell-grid > .wrap { flex: 1 1 auto; height: auto; }
+  .cg-stack > .cg-grid.frame--near { height: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto minmax(220px, 1fr) auto; }
+  .cg-grid > .cg-side { display: contents; }
   .cg-head { grid-column: 1 / -1; grid-row: 1; padding: var(--s-8) var(--s-7) var(--s-7) calc(var(--gut) - var(--cg-gap)); }
   .cg-pic { grid-column: 1 / -1; grid-row: 2; }
   .cg-fact { grid-column: 1; grid-row: 3; }
@@ -237,7 +244,7 @@ main > section.hero.hero--cell-grid { height: var(--vh100, 100svh); --hd-top: va
 }
 @media (max-width: 639px) {
   main > section.hero.hero--cell-grid { --cg-gap: 6px; padding-bottom: var(--cg-gap); }
-  .cg-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(150px, 1fr) auto auto; }
+  .cg-stack > .cg-grid.frame--near { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(150px, 1fr) auto auto; }
   .cg-head { padding: var(--s-6) var(--s-5) var(--s-6) calc(var(--gut) - var(--cg-gap)); }
   .hero--cell-grid .cg-head .btn-row { margin-top: var(--s-5); }
   .cg-fact { grid-column: 1; grid-row: 3; grid-template-rows: none; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--s-4);
@@ -263,7 +270,7 @@ main:has(> .hero--cell-grid) > :not(.hero) h2 { font-size: min(var(--t-h2), calc
    row's picture stands at the top). Under 1024 the picture of the first row stands above the list, full width,
    taking what the screen leaves; the rows shrink to 28px names, 56px tall on a phone. */
 main > section.hero.hero--list-hero { display: flex; flex-direction: column; height: auto; min-height: var(--vh100, 100svh); max-height: none; --hd-top: var(--s-7);
-  --lh-row: min(clamp(56px, 3.048vw + 44.11px, 88px), calc((var(--vh100, 100svh) - 360px) / 6)); }
+  --lh-row: min(clamp(56px, 3.048vw + 44.11px, 88px), calc((var(--vh100, 100svh) - 362px) / 6)); }   /* 362: the header, a two-line h1 with its lead, the gaps and the foot */
 .hero--list-hero > .wrap { flex: 1 1 auto; height: auto; display: flex; flex-direction: column; }
 .hero--list-hero .lh-body { flex: 1 1 auto; height: auto; display: flex; flex-direction: column; }
 .lh-top { align-items: start; }
