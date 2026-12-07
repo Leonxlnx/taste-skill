@@ -625,6 +625,23 @@ for (const page of ['software', 'tech', 'gaming', 'product', 'service', 'place']
   }
   assert(darkFooters >= 3, 'too few quiet deals with a dark footer: ' + darkFooters);
   console.log('ok - one dark block on a quiet page: ' + darkFooters + ' of 40 quiet tech deals with a dark footer, none with a close on its own dark or coloured band');
+  // (fix-31, r14 Halde: the dealt close and steps section each brought another ground) a quiet page keeps to three flat
+  // grounds: the page's grounds, the footer's, the close's own and each kit pattern's own (unless the plan puts it on the
+  // page ground) come to three at most
+  const groundOf = (id) => { const t = tagOf(id); if (/data-scroll=["']?turn\b|\bground-brand\b/.test(t)) return 'ground-brand'; const m = t.match(/\bground-(inverse|surface|lit)\b/); return m ? 'ground-' + m[1] : null; };
+  const FOOT = { 'footer-dark': 'ground-inverse', 'footer-statement': 'ground-lit' };
+  let quiet = 0, moved = 0;
+  for (const [page, has] of [['product', 'photo'], ['place', 'photo'], ['service', 'photo']]) for (let i = 0; i < 10; i++) {
+    execFileSync(process.execPath, [path.join(root, 'scripts/start.mjs'), 'plan', '--page', page, '--has', has, '--temper', 'quiet', '--sections', '7', '--seed', 'gr' + page + i, '--redeal', '--no-record'], { cwd: project, encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, TASTE_SKILL_RECENT: 'off' } });
+    const p = JSON.parse(fs.readFileSync(path.join(project, '.taste-skill/plan.json'), 'utf8'));
+    if (p.temper !== 'quiet') continue;
+    quiet++;
+    const g = new Set(['page', ...(p.grounds?.bySection || []).filter((x) => x && x !== 'page'), ...(FOOT[p.footer] ? [FOOT[p.footer]] : []), ...(groundOf(p.close) ? [groundOf(p.close)] : [])]);
+    for (const s of p.patterns?.sections || []) { if (s.onPage) { moved++; continue; } if (s.kit && groundOf(s.id)) g.add(groundOf(s.id)); }
+    assert(g.size <= 3, page + ' gr' + i + ': a quiet page with ' + g.size + ' grounds: ' + [...g].join(', ') + ' (close ' + p.close + ', patterns ' + (p.patterns?.sections || []).map((s) => s.id).join(', ') + ')');
+  }
+  assert(quiet >= 20, 'too few quiet deals: ' + quiet);
+  console.log('ok - a quiet page keeps to three grounds: ' + quiet + ' quiet place, product and service deals, ' + moved + ' kit patterns put on the page ground');
 }
 // the builder's signature row is theirs (fix-23 note 25, r13 Kessler: the scene was dealt to the row copy.md's
 // Signature names, and the signature had to move): with a Signature line, the scene stands on another row

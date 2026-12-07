@@ -1509,6 +1509,34 @@ if (cmd === 'deal') {
     const alt = dealPart(PART_DECK.filter(e => e.part === 'close' && !e.composition && e.kinds.includes(page) && (!e.tempers || e.tempers.includes(temper)) && !darkClose(e.id) && pictured(e.id) === want && (want || !Object.keys(e.needs || {}).length)), { rand: rng(seed + ':close-dark'), recent: frameHistory.layout?.[page + ':close'] || [] });
     if (alt) { close = alt.id; closeWhy = `${was} stands on its own band of colour above the dark footer of a quiet page: one dark block a page`; const cl = h.layout?.[page + ':close']; if (Array.isArray(cl) && cl.length) cl[cl.length - 1] = close; }
   }
+  // a quiet page keeps to three flat grounds (the gate's grounds check: the page, one tint, one dark): a dealt close or kit
+  // section that brings a ground of its own the page does not already use is the fourth. The close is dealt again among
+  // those that keep to the page's grounds; a kit section dealt as a pattern is built on the page ground (fix-31; r14
+  // Halde: the colour-turning close and the steps section each brought another ground)
+  const ownGround = id => {
+    const e = PART_DECK.find(x => x.id === id) || kitSections.find(m => m && m.id === id);
+    if (!e?.file) return null;
+    try {
+      const tag = (fs.readFileSync(path.join(skill, e.file), 'utf8').match(new RegExp('<[a-z]+[^>]*data-(?:part|pattern)="' + id + '"[^>]*>')) || [''])[0];
+      if (/data-scroll=["']?turn\b|\bground-brand\b/.test(tag)) return 'ground-brand';
+      const m = tag.match(/\bground-(inverse|surface|lit)\b/);
+      return m ? 'ground-' + m[1] : null;
+    } catch { return null; }
+  };
+  if (!keep && temper === 'quiet' && !expressive) {
+    const used = new Set(['page', ...(layout.grounds?.bySection || []).filter(g => g && g !== 'page'), ...(FOOTER_GROUND[layout.footer] ? [FOOTER_GROUND[layout.footer]] : [])]);
+    const fourth = g => g && !used.has(g) && used.size >= 3;
+    if (close && fourth(ownGround(close))) {
+      const was = close, want = pictured(close);
+      const alt = dealPart(PART_DECK.filter(e => e.part === 'close' && !e.composition && e.kinds.includes(page) && (!e.tempers || e.tempers.includes(temper)) && !fourth(ownGround(e.id)) && pictured(e.id) === want && (want || !Object.keys(e.needs || {}).length) && !(darkFooter && darkClose(e.id))), { rand: rng(seed + ':close-grounds'), recent: frameHistory.layout?.[page + ':close'] || [] });
+      if (alt) { close = alt.id; closeWhy = `${was} brings a ground of its own, a fourth on a quiet page that already shows ${[...used].join(', ')}`; const cl = h.layout?.[page + ':close']; if (Array.isArray(cl) && cl.length) cl[cl.length - 1] = close; }
+    }
+    if (close && ownGround(close)) used.add(ownGround(close));
+    for (const s of library.sections) {
+      const g = s.kit ? ownGround(s.id) : null;
+      if (fourth(g)) s.onPage = g; else if (g) used.add(g);
+    }
+  }
   // the nav, footer and close as finally dealt go into the machine's recent deals (recent.mjs): the next build in another
   // folder is dealt others while others fit (look-r13: one close, one footer on two pages of a round)
   if (!keep && !opt('no-record')) recordIds({ navs: layout.nav, footers: layout.footer, closes: close });
@@ -1655,7 +1683,9 @@ if (cmd === 'deal') {
   const alignNote = s => (s.align || patternAlign(s.id)) === 'centre'
     ? 'heading centred: this pattern\'s own alignment wins inside its section. Set data-align="centre" on its <section> beside data-pattern and .section-head--center on its heading block; the align line holds everywhere else.'
     : plan.align !== 'left' ? 'heading on the left: this pattern\'s own alignment wins inside its section, whatever the align line says.' : '';
-  library.sections.forEach((s, i) => { line('pattern ' + (i + 1), s.id + ' on ' + s.row + ': ' + s.why); if (alignNote(s)) console.log(pad + alignNote(s)); blue(s.id, s.kit); });
+  library.sections.forEach((s, i) => { line('pattern ' + (i + 1), s.id + ' on ' + s.row + ': ' + s.why); if (alignNote(s)) console.log(pad + alignNote(s));
+    if (s.onPage) console.log(pad + 'ground: build it on the page ground, without its own ' + s.onPage + ' class: that would be a fourth flat ground on this quiet page (the page, one tint and one dark at most).');
+    blue(s.id, s.kit); });
   // one hero to build, the dealt one: no alternative hero is printed beside it (deal-1 item 2: the builder took its
   // favourite whenever one was offered). A kept plan from before keeps its options in plan.json, unprinted.
   const groundName = g => ({ 'ground-surface': 'tint', 'ground-inverse': 'dark', 'ground-brand': 'brand' })[g] || g;
