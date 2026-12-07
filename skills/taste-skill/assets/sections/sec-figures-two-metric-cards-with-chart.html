@@ -25,7 +25,7 @@
   & .num small { font-size: .45em; letter-spacing: 0; margin-left: .12em; font-weight: 400; color: var(--muted); }
   & .chg { font-size: var(--t-small); color: var(--muted); font-variant-numeric: tabular-nums; }
   & .chart { display: block; width: 100%; height: auto; aspect-ratio: 560 / 168; overflow: visible; color: var(--accent); }
-  & .chart .ln { fill: none; stroke: currentColor; stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+  & .chart .curve { fill: none; stroke: currentColor; stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
   & .chart .ar { fill: currentColor; opacity: .1; }
   & .chart .dot { fill: currentColor; }
   & .months { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-top: calc(-1 * var(--s-3)); }
@@ -55,7 +55,7 @@ html.m-live [data-pattern="sec-figures-two-metric-cards-with-chart"] .cards.is-i
         <div class="top"><div class="num"><span data-reveal="count">4.2</span><small>days</small></div><div class="chg">from 9.6 in January</div></div>
         <svg class="chart" viewBox="0 0 560 168" preserveAspectRatio="none" role="img" aria-label="Days to close fell from 9.6 in January to 4.2 in September">
           <path class="ar" d="M0 18 70 34 140 52 210 60 280 88 350 104 420 118 490 132 560 140V168H0Z"/>
-          <path class="ln" d="M0 18 70 34 140 52 210 60 280 88 350 104 420 118 490 132 560 140"/>
+          <path class="curve" d="M0 18 70 34 140 52 210 60 280 88 350 104 420 118 490 132 560 140"/>
         </svg>
         <div class="months" aria-hidden="true"><span>Jan</span><span>Mar</span><span>Jun</span><span>Sep</span></div>
         <dl>
@@ -69,7 +69,7 @@ html.m-live [data-pattern="sec-figures-two-metric-cards-with-chart"] .cards.is-i
         <div class="top"><div class="num"><span data-reveal="count">94</span><small>%</small></div><div class="chg">from 71% in January</div></div>
         <svg class="chart" viewBox="0 0 560 168" preserveAspectRatio="none" role="img" aria-label="Automatic matching rose from 71 percent in January to 94 percent in September">
           <path class="ar" d="M0 138 70 126 140 120 210 96 280 84 350 62 420 48 490 36 560 26V168H0Z"/>
-          <path class="ln" d="M0 138 70 126 140 120 210 96 280 84 350 62 420 48 490 36 560 26"/>
+          <path class="curve" d="M0 138 70 126 140 120 210 96 280 84 350 62 420 48 490 36 560 26"/>
         </svg>
         <div class="months" aria-hidden="true"><span>Jan</span><span>Mar</span><span>Jun</span><span>Sep</span></div>
         <dl>

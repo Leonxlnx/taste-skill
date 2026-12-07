@@ -32,6 +32,9 @@ const ONLY = process.argv.includes('--only') ? process.argv[process.argv.indexOf
 // capitals or a monospace face on a small label are banned (SKILL.md, Never); a rule set only on a lively or loud page
 // (:root[data-temper]) is that temper's, and stand-in wordmarks in a logo row are logos, which keep their own look
 const LOGO_ROWS = new Set(['sec-centred-line-over-logo-marquee']);
+// (a builder's section letters each stand-in logo by a numbered class, as the marquee does: .n3, .w2, .m5. Such a rule
+// styles one firm's name as its wordmark, wherever the logos stand: a logo wall, a client's mark on a quote card)
+const WORDMARK = /^(?:&\s*)?(?:[\w.\-\[\]="]+\s+)*\.[nwm]\d\b[^,{}]*$/;
 export function auditSection(id, html) {
   const css = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map((x) => x[1]).join('\n').replace(/\/\*[\s\S]*?\*\//g, '');
   const body = (html.match(/<body[^>]*>([\s\S]*)<\/body>/i) || [, html])[1].replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<!--[\s\S]*?-->/g, '');
@@ -48,7 +51,7 @@ export function auditSection(id, html) {
   if (CHECK.test(body) || /li::(?:before|marker)\s*\{[^}]*content\s*:\s*["'][✓✔☑]/i.test(css)) hits.push('a check-icon list');
   for (const r of css.matchAll(/([^{}]*)\{([^{}]*)\}/g)) {
     const [, sel, decl] = r;
-    if (/:root\s*:is\(\s*\[data-temper/.test(sel) || LOGO_ROWS.has(id)) continue;
+    if (/:root\s*:is\(\s*\[data-temper/.test(sel) || LOGO_ROWS.has(id) || WORDMARK.test(sel.trim())) continue;
     if (/text-transform\s*:\s*uppercase/i.test(decl)) hits.push(`capitals on "${sel.trim()}"`);
     if (/font(?:-family)?\s*:[^;]*(?:--font-mono|monospace)/i.test(decl)) hits.push(`a monospace face on "${sel.trim()}"`);
     for (const g of decl.matchAll(/box-shadow\s*:\s*([^;]*)/gi)) {
