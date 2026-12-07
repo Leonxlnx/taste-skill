@@ -53,8 +53,8 @@ These ten win over everything else in this skill.
    `assets/sections/`, `assets/scenes/`).
    - **The floor, everywhere:** the hero enters as the plan dealt it (`data-enter`, one of a deck: it stands, fades,
      rises, sets its words, opens its picture; over within a second); every content section reveals on scroll (the headings the one way the plan dealt, the content
-     staggers, pictures open by clip or scale); buttons, cards, links and pictures answer hover
-     with motion. Reveals take 600 to 900ms on the page's dealt curve (`data-curve`), stagger 60 to 90ms,
+     staggers, pictures open by clip or scale); buttons, cards and links answer hover
+     in colour and fill (cards lift only where the plan deals `data-hovers="lift"`; a button never lifts). Reveals take 600 to 900ms on the page's dealt curve (`data-curve`), stagger 60 to 90ms,
      travel 16px, never a bounce, one move on one element; the hero entrance is over within a second. (Of
      93 studied sites: reveals 800ms, 14px and 78ms apart at the median, the hero entrance 950ms.)
    - **The peak, once:** one big moment a page, quiet pages too: a held or scrubbed stage that

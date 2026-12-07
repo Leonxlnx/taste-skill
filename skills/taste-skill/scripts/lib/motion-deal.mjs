@@ -85,6 +85,7 @@ export function motionDrift(machine, page) {
     const masks = (String(page).match(/<h[2-6]\b[^>]*\bdata-reveal="lines"/g) || []).length;
     if (machine.headingReveal !== 'lines' && masks > 1) out.push({ field: 'heading reveal', expected: 'data-reveal="heading" on the section headings', actual: 'data-reveal="lines" on ' + masks + ' headings' });
   }
+  if (machine.hover && (htmlAttr(page, 'data-hovers') || 'colour') !== machine.hover) out.push({ field: 'hover', expected: machine.hover === 'lift' ? 'data-hovers="lift" on <html>' : 'no data-hovers on <html> (colour and fill only)', actual: 'data-hovers="' + htmlAttr(page, 'data-hovers') + '"' });
   if (machine.curve && (htmlAttr(page, 'data-curve') || 'out') !== machine.curve) out.push({ field: 'curve', expected: 'data-curve="' + machine.curve + '" on <html>', actual: htmlAttr(page, 'data-curve') ? 'data-curve="' + htmlAttr(page, 'data-curve') + '"' : 'no data-curve' });
   return out;
 }
@@ -102,3 +103,14 @@ export function curveLine(id) {
   const c = CURVES.find(c => c.id === id) || CURVES[0];
   return 'data-curve="' + c.id + '" on <html>, as dealt: every reveal, the entrance and the picture settles of this page run on ' + c.value + ' (' + c.sees + '); the kit sets it, write no other curve on a reveal';
 }
+
+// ---------------------------------------------------------------- the hover
+// Every built page lifted its buttons 2px and its cards 4px; of 236 studied sites 24 lift anything (10%), 135 answer
+// in colour or fill, 68 move an arrow, 36 draw a line. So colour is the house answer and the card lift is dealt to
+// about one page in five (<html data-hovers="lift">); a button never lifts.
+export const HOVERS = [
+  { id: 'colour', weight: 4, line: 'colour and fill only: a button changes its fill, a linked card its border and heading, a text link draws its line (.m-line), a button arrow (.m-arrow) moves. Nothing lifts, nothing scales; a picture grows (.m-zoom, to 1.045) only where the picture itself is the link' },
+  { id: 'lift', weight: 1, line: 'data-hovers="lift" on <html>: linked cards rise 4px on hover (the kit moves them); buttons answer in colour and fill and never lift; a text link draws its line; a picture grows (.m-zoom) only where it is the link' },
+];
+export const dealHover = ({ rand, recent = [] }) => draw(HOVERS.filter(x => x.id !== 'lift' || !recent.slice(-3).includes('lift')), rand).id;
+export const hoverLine = id => (HOVERS.find(x => x.id === id) || HOVERS[0]).line + '; press .98 (references/motion.md, Hover)';

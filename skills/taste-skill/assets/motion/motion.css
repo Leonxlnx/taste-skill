@@ -422,14 +422,16 @@ html.m-live [data-scroll="turn"].m-turn-on:not(.is-turned) {
   --line: color-mix(in oklab, var(--turn-ink, var(--p-ink)) 11%, transparent);
 }
 
-/* hover: buttons lift 2px, linked cards 4px, a text link draws its line, a picture grows inside its frame */
+/* hover, dealt once a page (<html data-hovers="colour | lift">). Everywhere a button answers in colour and fill, a
+   linked card in its border and heading, a text link draws its line (the rules at the top and system.css). Only a
+   page dealt "lift" raises its linked cards 4px; a button never lifts. A picture grows inside its frame only where it
+   is the link (inside an a, or under a [data-hover] parent). */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   html:root:not([data-motion="off"]) :is(.btn, a.card, [data-hover="lift"]) { transition-property: scale, color, background-color, border-color, box-shadow, translate; }
-  html:root:not([data-motion="off"]) .btn:hover { translate: 0 -2px; transition-duration: var(--m-press), var(--m-in), var(--m-in), var(--m-in), var(--m-in), 300ms; transition-timing-function: var(--m-out-ease); }
-  html:root:not([data-motion="off"]) :is(a.card, [data-hover="lift"]) { transition-duration: var(--m-press), var(--m-out), var(--m-out), var(--m-out), var(--m-out), 500ms; transition-timing-function: var(--m-out-ease); }
-  html:root:not([data-motion="off"]) :is(a.card, [data-hover="lift"]):hover { translate: 0 -4px; }
+  html:root:not([data-motion="off"]) :is(html[data-hovers="lift"] a.card, [data-hover="lift"]) { transition-duration: var(--m-press), var(--m-out), var(--m-out), var(--m-out), var(--m-out), 500ms; transition-timing-function: var(--m-out-ease); }
+  html:root:not([data-motion="off"]) :is(html[data-hovers="lift"] a.card, [data-hover="lift"]):hover { translate: 0 -4px; }
   html:not([data-motion="off"]) :is(.m-zoom, [data-hover] .m-zoom) :is(img, video) { transition: scale 900ms var(--m-out-ease); }
-  html:not([data-motion="off"]) :is(.m-zoom:hover, a:hover .m-zoom, [data-hover]:hover .m-zoom) :is(img, video) { scale: 1.045; }
+  html:not([data-motion="off"]) :is(a.m-zoom:hover, a:hover .m-zoom, [data-hover]:hover .m-zoom) :is(img, video) { scale: 1.045; }
 }
 .m-zoom { overflow: clip; }
 .m-line { background: linear-gradient(color-mix(in oklab, currentColor 35%, transparent), color-mix(in oklab, currentColor 35%, transparent)) 0 100% / 100% 1px no-repeat; padding-bottom: 3px; position: relative; }

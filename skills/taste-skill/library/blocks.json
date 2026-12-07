@@ -7295,7 +7295,7 @@
   {
    "id": "attr:class-m-zoom",
    "type": "attribute",
-   "does": "The picture grows to 1.045 inside its frame on hover of the frame or its link.",
+   "does": "The picture grows to 1.045 inside its frame on hover of its link (the frame is an a, sits in one, or under a [data-hover] parent).",
    "keywords": [
     "scale",
     "hover",
@@ -7305,7 +7305,11 @@
     "frame",
     "grow",
     "inside",
-    "link"
+    "link",
+    "sit",
+    "data",
+    "parent",
+    "nowhere"
    ],
    "where": ".m-zoom on a picture frame",
    "fits": [
@@ -7341,12 +7345,15 @@
   {
    "id": "attr:data-hover=lift",
    "type": "attribute",
-   "does": "It lifts 4px on hover, as a linked .card does.",
+   "does": "It lifts 4px on hover.",
    "keywords": [
     "hover",
     "lift",
     "link",
     "linked",
+    "dealt",
+    "html",
+    "data",
     "button"
    ],
    "where": "data-hover=\"lift\" on a card that is no link",

@@ -1106,7 +1106,7 @@ if (cmd === 'deal') {
     : /photograph/i.test(need) ? assets.has('photo') : /picture/i.test(need) ? picture : true;
   // the entrance is dealt from the deck by weight (lib/motion-deal.mjs): the studied heroes stand, fade, rise, set
   // their words or open their picture, and only 2 in 100 raise the headline from line masks
-  const { dealEntrance, entranceLine, besideType, MOTION_DEAL, dealHeadingReveal, headingLine, dealCurve, curveLine } = await import('./lib/motion-deal.mjs');
+  const { dealEntrance, entranceLine, besideType, MOTION_DEAL, dealHeadingReveal, headingLine, dealCurve, curveLine, dealHover, hoverLine } = await import('./lib/motion-deal.mjs');
   const entrance = (keep && deck.find(e => e.id === keep.entrance)) || dealEntrance({ deck, sceneHero, recent: h.entrances || [], rand: rng(seed + ':entrance'),
     fits: e => (!e.tempers || e.tempers.includes(temper)) && fitsKind(e, page, { tone }), meets });
   // every content section reveals as it enters, quiet pages too (the moves dealt from the library below)
@@ -1117,6 +1117,8 @@ if (cmd === 'deal') {
   if (!keep) h.headingReveals = [...(h.headingReveals || []), headingReveal].slice(-8);
   const curve = keep ? keep.curve : dealCurve({ rand: rng(seed + ':curve'), recent: h.curves || [] });
   if (!keep) h.curves = [...(h.curves || []), curve].slice(-8);
+  const hover = keep ? keep.hover : dealHover({ rand: rng(seed + ':hover'), recent: h.hovers || [] });
+  if (!keep) h.hovers = [...(h.hovers || []), hover].slice(-8);
 
   const closeMoment = motion.picks.find(p => p.fits.length === 1 && p.fits[0] === 'closing');
   const closeTaken = ownFormClose ? 'the final form section' : sceneClose ? motion.scene : closeMoment?.id;
@@ -1298,7 +1300,7 @@ if (cmd === 'deal') {
     rhythm,
     actionColour, footerWordmark, headline, ...(requestedMascot ? {mascot: placements} : {}), ...(shows ? {shows} : {}),
     version: '2.5.4', kind: page, pageType, trade: trade || null, temper, temperWhy, sections, palette: artPalette ? "art" : palette.id, type: type.id,
-    hero: hero.id, ...(variant ? {heroVariant:variant} : {}), ...(form ? { heroForm: form } : {}), heroPeek: peek, heroBook: book, entrance: entrance.id, motionDeal: keep ? keep.motionDeal : MOTION_DEAL, ...(headingReveal ? { headingReveal } : {}), ...(curve ? { curve } : {}), reveals, nav: layout.nav, footer: layout.footer,
+    hero: hero.id, ...(variant ? {heroVariant:variant} : {}), ...(form ? { heroForm: form } : {}), heroPeek: peek, heroBook: book, entrance: entrance.id, motionDeal: keep ? keep.motionDeal : MOTION_DEAL, ...(headingReveal ? { headingReveal } : {}), ...(curve ? { curve } : {}), ...(hover ? { hover } : {}), reveals, nav: layout.nav, footer: layout.footer,
     close, buttons: layout.buttons, mark: layout.mark, grounds: layout.grounds, density: layout.density,
     align: gradient?.slot === 'close' && layout.align !== 'left' ? 'centred heads on proof, left on the closing band' : layout.align, pictures: layout.pictures, compositions: comps, own: sections < 6 ? 1 : 2,
     ideas: ideas.map(s => s.id), sub: Object.keys(sub), moments: motion.picks.map(m => m.id), rides: motion.rides, thirds: motion.thirds || {}, big,
@@ -1443,7 +1445,7 @@ if (cmd === 'deal') {
   line('effect', effect || 'none this page');
   line('tools', tools + '. Use only what the section needs.');
 
-  line('hover layer', 'Hover motion on every button, linked card, link and picture: a button lifts 2px, a card 4px, a picture grows to 1.045 in its frame, a link draws its line; press .98 (references/motion.md, Hover)');
+  line('hover layer', hover ? hoverLine(hover) : 'Hover motion on every button, linked card, link and picture: a button lifts 2px, a card 4px, a picture grows to 1.045 in its frame, a link draws its line; press .98 (references/motion.md, Hover)');
   if (motion.picks.length) line('re-deal', 'to replace one moment, write "<id> (re-dealt for <the old id>)" on the plan comment\'s moments line.');
   line('then', 'record this plan in the comment at the top of <body>, build in index.html from starter.html, then run node ' + ref + '/scripts/gate.mjs index.html');
 } else if (cmd === 'types') {
