@@ -9,31 +9,33 @@
 <link rel="stylesheet" href="../motion/motion.css">
 <link rel="stylesheet" href="../sections/sections.css">
 <style data-part>
-/* nav-action-block: a fixed bar, 72px tall. The name and the links sit on the page's left line; the action is a
-   block on the accent that runs to the right screen edge at the full bar height, so the bar is not on the .wrap. Clear over the hero, the page ground after it (data-scrolled). */
+/* nav-action-block: a fixed bar, 72px tall, on the page's wrap lines (header.nav, the name is the .nav__logo the gate
+   reads the mark from). The name and the links sit on the left line; the action is the page's own primary button
+   (.btn .btn--primary: its radius, fill and height come from data-buttons, so it is one look with the page's other
+   copies of it) drawn as a wide block, 216px, its words on the left and the arrow on the right, its right edge on the
+   page's right line. Clear over the hero, the page ground after it (data-scrolled). */
 [data-part="nav-action-block"] {
-  position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--nav); display: flex; align-items: stretch; padding-left: max(var(--gut), (100% - var(--container)) / 2); color: var(--p-inv-ink); transition: background-color var(--m-state) var(--m-ease), color var(--m-state) var(--m-ease);
+  position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--nav); display: flex; align-items: center; padding-inline: max(var(--gut), (100% - var(--container)) / 2); background: transparent; color: var(--p-inv-ink); transition: background-color var(--m-state) var(--m-ease), color var(--m-state) var(--m-ease);
   &::before { content: ""; position: absolute; inset: 0 0 -56px 0; z-index: -1; background: linear-gradient(to bottom, color-mix(in oklab, var(--p-inv-bg) 55%, transparent), transparent); pointer-events: none; transition: opacity var(--m-state) var(--m-ease); }
   &[data-scrolled], &[data-menu-open] { background: var(--bg); color: var(--ink); }
   &[data-scrolled]::before, &[data-menu-open]::before { opacity: 0; }
   & .skip-link { left: var(--gut); }
-  & .ab__name { display: flex; align-items: center; margin-right: var(--s-8); font: var(--display-weight) 24px/1 var(--font-display); letter-spacing: var(--display-tracking); white-space: nowrap; }
-  & .ab__links { display: flex; gap: var(--s-6); margin-right: auto; }
+  & .ab__name { display: flex; align-items: center; align-self: stretch; margin-right: var(--s-8); font: var(--display-weight) 24px/1 var(--font-display); letter-spacing: var(--display-tracking); white-space: nowrap; }
+  & .ab__links { display: flex; align-self: stretch; gap: var(--s-6); margin-right: auto; }
   & .ab__links a { position: relative; display: inline-flex; align-items: center; font-size: 15px; font-weight: 500; white-space: nowrap; }
   & .ab__links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 22px; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform var(--m-state) var(--m-ease); }
   & .ab__links a:is(:hover, :focus-visible)::after { transform: scaleX(1); }
-  & .ab__act { display: flex; align-items: center; justify-content: space-between; gap: var(--s-6); min-width: 216px; padding-inline: var(--s-5); background: var(--p-accent); color: var(--p-accent-ink); font-size: 16px; font-weight: 500; white-space: nowrap; }
+  & .ab__act { justify-content: space-between; gap: var(--s-6); min-width: 216px; }
   & .ab__act svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--m-state) var(--m-ease); }
   & .ab__act:hover svg { transform: translateX(4px); }
-  & .ab__act:focus-visible { outline: 2px solid var(--p-accent-ink); outline-offset: -8px; box-shadow: inset 0 0 0 4px var(--p-ink); }
   & .ab__menu { display: none; }
 }
 @media (max-width: 1023px) {
   [data-part="nav-action-block"] {
-    padding-left: var(--gut);
+    padding-inline: var(--gut);
     & .ab__name { margin-right: auto; }
-    & .ab__act { min-width: 0; gap: var(--s-3); padding-inline: var(--s-4); font-size: 15px; }
-    & .ab__menu { display: grid; place-items: center; width: var(--nav); flex: none; padding: 0; border: 0; border-radius: 0; background: transparent; color: inherit; cursor: pointer; order: 2; }
+    & .ab__act { min-width: 0; gap: var(--s-3); padding-inline: var(--s-4); }
+    & .ab__menu { display: grid; place-items: center; width: 44px; height: 44px; flex: none; margin-right: var(--s-2); padding: 0; border: 0; border-radius: var(--r-btn); background: transparent; color: inherit; cursor: pointer; order: 2; }
     & .ab__menu svg { width: 18px; height: 18px; overflow: visible; }
     & .ab__menu path { stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; transform-origin: 9px 9px; transition: transform var(--m-state) var(--m-ease); }
     & .ab__menu[aria-expanded="true"] path:first-child { transform: translateY(3.500px) rotate(45deg); }
@@ -66,9 +68,9 @@
 </style>
 </head>
 <body class="brand-place ground-base">
-<header data-part="nav-action-block" data-solid-after="#hero" data-menu-until="1024">
+<header class="nav" data-part="nav-action-block" data-solid-after="#hero" data-menu-until="1024">
   <a class="skip-link" href="#top">Skip to content</a>
-  <a class="ab__name" href="#top">Tind Cabins</a>
+  <a class="ab__name nav__logo" href="#top">Tind Cabins</a>
   <nav class="ab__links" id="ab-links" aria-label="Main" data-menu-panel>
     <a href="#cabins">Cabins</a>
     <a href="#valley">The valley</a>
@@ -76,7 +78,7 @@
     <a href="#here">Getting here</a>
   </nav>
   <button class="ab__menu" type="button" data-menu-button aria-expanded="false" aria-controls="ab-links" aria-label="Menu" data-close-label="Close menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5.500h14"/><path d="M2 12.500h14"/></svg></button>
-  <a class="ab__act" href="#find">Find a cabin<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a>
+  <a class="ab__act btn btn--primary" href="#find">Find a cabin<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a>
 </header>
 <main id="top">
   <section class="demo-hero demo-hero--photo ground-inverse" id="hero"><img src="../photos/img/m74176853-2400.webp" alt="Alpine meadow with a lone chalet and blue ranges behind" fetchpriority="high"><div class="wrap"><h1>Nine cabins above the tree line</h1><p>Each sleeps four to eight, with a stove, a sauna and no neighbours.</p></div></section>

@@ -333,7 +333,7 @@
     "hover:arrow",
     "menu:sheet"
    ],
-   "summary": "A plain bar whose action is not a button but a block: as tall as the bar, flush to the top and to the right screen edge, in the accent with an arrow. The bar is clear over the hero and takes the page ground once the hero has passed; the block keeps its colour in both states. On a phone the block is the bar's right third."
+   "summary": "A plain bar on the page's wrap lines whose action is the page's own primary button drawn as a wide block: 216px, its words on the left and an arrow on the right, its right edge on the page's right line, one look with the page's other buttons. The bar is clear over the hero and takes the page ground once the hero has passed; the block keeps its colour in both states. On a phone it is the name, the menu button and the block."
   },
   {
    "id": "nav-action-stays",
