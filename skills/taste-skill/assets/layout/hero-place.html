@@ -37,6 +37,13 @@
     </nav>
     <div class="nav__actions">
       <a class="btn btn--primary" href="#contact">Order a cake</a>
+      <!-- Booking place nav (the PLAN's booking line): the nav's main button opens the bar as a panel under the nav, in
+           place of the button above. The hero keeps one plain button to the full form.
+      <details class="nav-book">
+        <summary class="btn btn--primary">Request a table</summary>
+        [the form.hero-book of the foot comment in the hero]
+      </details>
+      -->
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
@@ -51,9 +58,14 @@
         <h1 id="hero-h">Sourdough, buns and coffee in Leith</h1>
         <p class="hero__lead">A bakery and coffee bar on Henderson Street, open today from 7:30 to 16:00.</p>
         <div class="btn-row"><a class="btn btn--primary" href="#counter">See today's bake</a></div>
+        <!-- Booking place words: the same form in place of the .btn-row above, under the lead (data-form split, band
+             or name; the statement hero). Its link, right after it, takes its place on phones.
+        [the form.hero-book and the .hero-book-link of the foot comment in the hero]
+        -->
       </div>
     </div>
-    <!-- For table bookings, place this form after .hero-text and use it as the hero's main action.
+    <!-- Booking place foot (the PLAN's booking line; the others: words below, nav in the header, section and ride after
+         this hero). For table bookings, place this form after .hero-text and use it as the hero's main action.
          Give the full form at the close id="booking" and matching field names. Replace the sample price.
     <form class="hero-book" method="get" action="#booking" aria-label="Choose a table">
       <label class="field">Day<input type="date" name="date" required></label>
@@ -71,6 +83,21 @@
     </nav>
     -->
   </section>
+  <!-- Booking place section: a short band right after the hero, its h2 beside the same one-row form.
+  <section class="section book-after" aria-labelledby="book-h">
+    <div class="wrap">
+      <h2 id="book-h">Book a table</h2>
+      [the form.hero-book of the foot comment in the hero]
+    </div>
+  </section>
+  -->
+  <!-- Booking place ride: a compact bar right after the hero that rides under the nav for the rest of the page; on
+       phones its link.
+  <div class="book-ride">
+    [the form.hero-book of the foot comment in the hero]
+    <a class="btn btn--primary hero-book-link" href="#booking">Request a table</a>
+  </div>
+  -->
 
   <section class="section" id="counter" aria-labelledby="counter-h">
     <div class="wrap grid grid--top">

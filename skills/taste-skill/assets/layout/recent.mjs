@@ -14,7 +14,7 @@ const setting = named || process.env.TASTE_SKILL_RECENT || null;
 const file = !setting || setting === 'off' || argv.includes('--no-recent') ? null : path.resolve(setting);
 // a script this one starts (start.mjs plan runs photos.mjs) keeps the same file
 if (file && named) process.env.TASTE_SKILL_RECENT = file;
-const limits = { palettes: 12, types: 6, heroes: 6 };
+const limits = { palettes: 12, types: 6, heroes: 6, bookPlaces: 2 };
 
 function read() {
   if (file) try { return JSON.parse(fs.readFileSync(file, 'utf8')) || {}; } catch { /* first deal */ }

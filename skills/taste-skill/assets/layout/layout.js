@@ -229,14 +229,16 @@ function film(btn) {
   });
 }
 
-// A local booking bar hands the chosen fields to the full form at the close.
+// A local booking bar hands the chosen fields to the full form at the close, wherever its dealt place puts it (the
+// hero's foot or words column, a band after the hero, the nav's panel, the bar that rides under the nav).
 // An action pointing at a booking service keeps its native GET or POST.
 function bookingBar(bar) {
   const action = bar.getAttribute('action');
   const target = action?.startsWith('#') ? document.getElementById(action.slice(1)) : null;
   const form = target?.matches('form') ? target : target?.querySelector('form');
   const hero = bar.closest('.hero');
-  if (!hero) return;
+  // outside the hero (a band, the nav's panel, the riding bar) only the hand-over: its own CSS shows its link on phones
+  if (!hero) { if (form) handOver(bar, form, action); return; }
   const label = bar.querySelector('button[type="submit"],input[type="submit"],button:not([type])');
   const labelText = label?.textContent.trim() || label?.value || bar.getAttribute('aria-label') || 'Book';
   if (!form) {
@@ -267,6 +269,9 @@ function bookingBar(bar) {
     bar.after(link);
   }
   bar.dataset.phoneLink = '';
+  handOver(bar, form, action);
+}
+function handOver(bar, form, action) {
   bar.addEventListener('submit', event => {
     event.preventDefault();
     for (const [name, value] of new FormData(bar)) {
@@ -277,6 +282,7 @@ function bookingBar(bar) {
       control?.dispatchEvent(new Event('input', { bubbles: true }));
       control?.dispatchEvent(new Event('change', { bubbles: true }));
     }
+    bar.closest('details.nav-book')?.removeAttribute('open');   // the nav's panel closes on the way to the form
     location.hash = action;
     const next = Array.from(form.elements).find(field => field.willValidate && !field.validity.valid);
     (next || form.querySelector('[type="submit"]'))?.focus();

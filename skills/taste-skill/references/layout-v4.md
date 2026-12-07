@@ -43,7 +43,7 @@ On a place page, or a product or service page with four or more photographs, put
 ## 3. The hero
 
 - **The first screen.** Content-led heroes occupy 72–100svh. Large pictures and product windows fill the available screen. Keep the next heading or action whole if it appears at load.
-- **Content.** The h1, lead and at most two buttons (one main action on a place). Use the client's subject for the picture. For a place taking dated reservations for stays, tables or classes, dock `.hero-book` at the foot of the hero's wrap. Include dates or day, guests, room or time, the “from” price and the main button. Carry the choices to the full closing form.
+- **Content.** The h1, lead and at most two buttons (one main action on a place). Use the client's subject for the picture. For a place taking dated reservations for stays, tables or classes, the plan deals where the `.hero-book` bar stands: on the hero's foot (`foot`), in its words column (`words`), in a short band after the hero (`section`), in a panel the nav's main button opens (`nav`), or on a compact bar that rides under the nav (`ride`). `hero-place.html` shows each in a comment, and the gate's `book-match` holds the page to the dealt one. Include dates or day, guests, room or time, the “from” price and the main button. Carry the choices to the full closing form.
 - **Heading and terms.** Stack the headline, lead, action and one supplied offer line. Check the heading at 390. A still, dismissible `.service-notice` may sit above the nav links for one service fact, change or deadline from the brief. Use the starter’s optional notice with its source. Leave it out for marketing copy.
 - **Product window.** Under a centred headline the complete product window always uses `.hero--peek`. On a split dealt with `.hero--peek` (software, gaming or tech), the hero's own window may continue below the fold. The window fills at least 44% of the first screen's height, never under 300px (396px at 1440×900, 338px at 1024×768; 300px on a phone), or all of a shorter window, and its full height is at most 760px. On a short laptop the kit gives the centred hero less air above the headline so a two-line headline fits. Keep the next section below it. For an ordinary hero keep the picture whole or use the deliberate bleed below.
 - In a work-led software hero the actual window fills 85–100% of the wrap, with at most 40px of stage on either side. Aim for its top at y350–480 at 1440×900 when the copy allows. Use data-work-window on a split or collage to put the view under its heading.
@@ -75,7 +75,7 @@ Deal the hero from the page kind and the available material:
 node <skill>/assets/layout/deal.mjs --type software|product|place|service [--kind gaming|tech] --has photo,ui,film,object,setting --history .taste-skill/layout-history.json
 ```
 
-Use the page type from the PLAN. Gaming uses software with `--kind gaming`, hardware uses product with `--kind tech`. Pass assets the client actually supplied. A film hero needs a film. Without a product photo, art or film, hardware gets a split for its built view. An edge-to-edge product stage needs the product photograph or a drawing that shows it. Without game art, fill the dealt hero with the built world. For a place, use the dealt form below.
+Use the page type from the PLAN. Gaming uses software with `--kind gaming`, hardware uses product with `--kind tech`. Pass assets the client actually supplied. The deal is even: every hero the page type takes and the material meets is dealt at one weight, away from the last six deals, because a choice left to the builder comes out as its favourite every time. A film hero needs a film. A product with only a built view gets the split; with a cut-out or render (`--has object`), a photograph or art, the product stage too. Without game art, fill the dealt hero with the built world. For a place, use the dealt form below (the five forms are dealt evenly).
 
 It prints the hero (its demo, numbers, and the moment, ground and effect ids that fit the kind; on
 other only the hero itself counts). Copy only its `<section class="hero …">` from
@@ -97,7 +97,7 @@ dealt only without a strong photograph.
 | `triptych` | Three separate subjects in the exhibit, one action beneath the lead | Copy and button before the exhibit | Pause inside moving media |
 | `centred` | centred 84px h1, lead and main action above one complete product window on a wrap-wide matte | the window less its list column | the window's story (tech) |
 
-Keep one h1 within the hero's `maxChars` (`heroes.json`). Protect the action and the subject at the phone crop. Follow `photos.md` for type over pictures and `copy.md` for fact lines.
+Keep one h1 within the hero's `maxChars` (`heroes.json`). The plan deals the headline scale, and the alignment where the template takes two (`heroes.json` scales and aligns): set `data-hero-scale` (quiet 64px, large 96px, display 140px at 1440) and `data-hero-align` on the hero as the PLAN's hero size and hero align lines print, and keep the h1 within the characters that scale allows, so it stays on two lines. Protect the action and the subject at the phone crop. Follow `photos.md` for type over pictures and `copy.md` for fact lines.
 
 ### The place hero
 
