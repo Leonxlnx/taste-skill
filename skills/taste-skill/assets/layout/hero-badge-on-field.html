@@ -1,0 +1,140 @@
+<!doctype html>
+<!-- layout v4 demo: hero-badge-on-field (heroes-d.json "badge-on-field"). type: place. fonts: fraunces. palette: moss-sand (the field is its accent). -->
+<html lang="en" data-type="place" data-radius="soft" data-buttons="solid">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="site-kind" content="other">
+<title>Brockhill Oast: cider pressed and poured in an oast house near Faversham</title>
+<meta name="description" content="A cider house in a Kentish oast near Faversham: cider from our own orchard, a small kitchen, open Thursday to Sunday.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..600,0..100,0..1&family=Figtree:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../ui/cards.css">
+<link rel="stylesheet" href="layout.css">
+<link rel="stylesheet" href="heroes-d.css">
+<style>
+:root {
+  --p-bg: #f5f2ee; --p-surface: #e1deda; --p-ink: #2a2a26; --p-muted: #454545;
+  --p-accent: #4f6238; --p-accent-ink: #f5f2ee; --p-action: #4f6238; --p-action-ink: #ffffff;
+  --p-inv-bg: #2a2a26; --p-inv-surface: #363632; --p-inv-ink: #f5f2ee; --p-inv-muted: #cfcfcf;
+  --p-inv-accent: #f5f2ee; --p-inv-accent-ink: #111111; --p-inv-action: #f5f2ee; --p-inv-action-ink: #111111;
+  --font-display: "Fraunces", Georgia, serif; --font-text: "Figtree", system-ui, sans-serif;
+  --display-weight: 400; --display-tracking: -0.02em; --display-axes: 'SOFT' 30, 'WONK' 0;
+}
+.visit__photo { position: relative; overflow: hidden; border-radius: var(--r-lg); aspect-ratio: 4 / 3; background: var(--surface); }
+.visit__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 1023px) { .visit__photo { margin-top: var(--s-7); } }
+</style>
+</head>
+<body>
+<header class="nav nav--centre ground-brand">
+  <div class="wrap nav__bar">
+    <a class="nav__logo" href="#top">Brockhill</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#visit">Cider</a></div>
+      <div class="nav__item"><a class="nav__link" href="#visit">Kitchen</a></div>
+      <div class="nav__item"><a class="nav__link" href="#visit">Orchard</a></div>
+      <div class="nav__item"><a class="nav__link" href="#visit">Visit</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="#visit">Shop</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--badge-on-field ground-brand" data-enter="still" aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text bf-stack">
+      <figure class="bf-badge hero__art" role="img" aria-label="The Brockhill Oast badge: an oast house, its barn and an apple tree in a ring, over a ribbon lettered Brockhill Oast, cider makers, Kent">
+        <svg class="bf-mark" viewBox="-120 0 720 480" aria-hidden="true">
+          <circle class="bf-disc" cx="240" cy="240" r="229"/>
+          <g class="bf-rings" fill="none" stroke="currentColor">
+            <circle cx="240" cy="240" r="229" stroke-width="3" pathLength="1"/>
+            <circle cx="240" cy="240" r="219" stroke-width="1" pathLength="1"/>
+          </g>
+          <g class="bf-scene" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 -58)">
+            <!-- the hill and the ground -->
+            <path d="M104 300 C 150 284 190 282 240 286 C 290 290 336 282 376 300" stroke-width="1.5"/>
+            <path d="M120 318 H 360"/>
+            <!-- the kiln: a short round base, its tall tiled cone and the white cowl -->
+            <path d="M202 318 V 256 M 254 318 V 256"/>
+            <path d="M196 256 H 260"/>
+            <path d="M199 256 L 220 170 H 236 L 257 256"/>
+            <path d="M210 228 H 246 M 215 204 H 241 M 219 186 H 237" stroke-width="1"/>
+            <path d="M220 170 V 152 C 220 142 228 136 238 138 C 244 140 246 146 246 152 V 170"/>
+            <path d="M246 150 H 262" stroke-width="1.5"/>
+            <path d="M220 318 V 296 A 8 8 0 0 1 236 296 V 318"/>
+            <!-- the barn beside it, weatherboarded -->
+            <path d="M254 270 L 288 244 L 322 270 M 258 267 V 318 M 318 267 V 318"/>
+            <path d="M258 282 H 318 M 258 294 H 318 M 258 306 H 318" stroke-width="1"/>
+            <path d="M280 318 V 290 H 298 V 318 Z" fill="var(--bg)"/>
+            <!-- the apple tree -->
+            <path d="M164 318 V 284 M 164 298 L 154 290 M 164 292 L 174 284"/>
+            <path d="M164 286 C 138 288 132 262 146 250 C 146 234 166 226 176 238 C 192 236 198 258 188 270 C 190 284 176 290 164 286 Z"/>
+            <circle cx="152" cy="262" r="3.2" fill="currentColor" stroke="none"/>
+            <circle cx="172" cy="254" r="3.2" fill="currentColor" stroke="none"/>
+            <circle cx="180" cy="274" r="3.2" fill="currentColor" stroke="none"/>
+            <!-- two birds over the cowl -->
+            <path d="M292 150 q 6 -6 12 0 q 6 -6 12 0 M 318 172 q 4 -4 8 0 q 4 -4 8 0" stroke-width="1.5"/>
+          </g>
+          <g class="bf-words">
+            <path class="bf-tail" d="M-4 300 H -112 L -92 332 L -112 364 H -4 Z M 484 300 H 592 L 572 332 L 592 364 H 484 Z"/>
+            <path class="bf-ribbon" d="M-24 282 H 504 V 346 H -24 Z"/>
+            <path class="bf-ribbon" d="M-24 346 L -4 364 V 346 Z M 504 346 L 484 364 V 346 Z"/>
+            <text class="bf-name" x="240" y="327" text-anchor="middle">Brockhill Oast</text>
+            <text class="bf-sub" x="240" y="390" text-anchor="middle">Cider makers · Kent</text>
+            <path class="bf-orn" d="M196 424 H 226 M 254 424 H 284" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path class="bf-orn" d="M240 417 L 247 424 L 240 431 L 233 424 Z" fill="currentColor"/>
+          </g>
+        </svg>
+      </figure>
+      <div class="bf-say">
+        <h1 id="hero-h">Cider pressed and poured in a Kentish oast house</h1>
+        <p class="hero__lead">Thursday to Sunday from 12:00, Brockhill Lane near Faversham</p>
+        <p class="bf-act"><a class="btn btn--primary" href="#visit">Book a table</a></p>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="visit" aria-labelledby="visit-h">
+    <div class="wrap grid grid--middle">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="visit-h">Pressed in October, poured all year</h2>
+          <p class="lead">Six ciders from our own orchard rest in oak through the winter. The kitchen cooks what the farm next door grows.</p>
+        </div>
+        <dl class="hours">
+          <dt>Thursday and Friday</dt><dd>12:00 to 21:00</dd>
+          <dt>Saturday</dt><dd>12:00 to 22:00</dd>
+          <dt>Sunday</dt><dd>12:00 to 17:00</dd>
+          <dt>Monday to Wednesday</dt><dd>Closed</dd>
+        </dl>
+      </div>
+      <div class="span-6 start-7">
+        <div class="visit__photo"><img src="../photos/img/m45733870-1200.webp" alt="Oak barrels stacked in a cellar" loading="lazy" data-source="library-m45733870" data-subject="barrels"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer" aria-label="Footer"><div class="wrap">
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-5">
+          <a class="nav__logo" href="#top">Brockhill</a>
+        </div>
+        <div class="span-3 start-7 footer__col"><h4>Cider house</h4><ul><li><a href="#visit">Cider</a></li><li><a href="#visit">Visit</a></li></ul></div>
+        <div class="span-3 footer__col"><h4>Find us</h4><ul><li>Brockhill Lane</li><li>Near Faversham, Kent</li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Brockhill Oast</span>
+        <details class="credits"><summary>Photograph: Sergey Nemo, via Wikimedia Commons</summary><p>Barrels in a cellar by Sergey Nemo (CC0), via Wikimedia Commons.</p></details>
+      </div>
+    </div>
+  </div>
+</footer>
+<script type="module" src="../system.js"></script>
+<script type="module" src="layout.js"></script>
+</body>
+</html>
