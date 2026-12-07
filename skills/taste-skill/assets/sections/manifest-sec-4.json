@@ -107,11 +107,10 @@
       ]
     },
     "motion": [
+      "hover:zoom",
       "reveal:lines",
       "reveal:stagger",
-      "scroll:pan",
-      "click:step",
-      "hover:zoom"
+      "scroll:pan"
     ],
     "summary": "A rail of tall photograph cards that starts on the wrap's left line and runs off the right edge, the next card always cut; each card is one guest's stay with a short sentence in white over a dark fade, at the foot or, where the picture is calm at the top, at the top. On a desktop with motion the page scroll pans it sideways (data-scroll=pan); elsewhere it scrolls by touch and snaps, two arrows step a card."
   }
