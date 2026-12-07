@@ -1,0 +1,114 @@
+<!doctype html>
+<!-- layout v4 demo: hero-split-form (heroes-b.json "split-form"). type: service (a heating engineer). fonts: red-hat. form: the quote request itself, on a white panel one step off the grey ground. -->
+<html lang="en" data-type="service" data-radius="soft" data-buttons="solid">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="site-kind" content="service">
+<title>Brannock Heating, Bristol: new boilers at a fixed price</title>
+<meta name="description" content="New boilers, repairs and yearly services in Bristol and Bath. A fixed price the same day, most homes without a visit.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400..700&family=Red+Hat+Text:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../ui/cards.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="layout.css">
+<link rel="stylesheet" href="heroes-b.css">
+<style>
+:root {
+  --p-bg: #ffffff; --p-surface: #ebebeb; --p-ink: #343840; --p-muted: #4c4c4c;
+  --p-accent: #062b8a; --p-accent-ink: #ffffff; --p-action: #062b8a; --p-action-ink: #ffffff;
+  --p-inv-bg: #343840; --p-inv-surface: #40444c; --p-inv-ink: #ffffff; --p-inv-muted: #e4e4e4;
+  --p-inv-accent: #ffffff; --p-inv-accent-ink: #111111; --p-inv-action: #ffffff; --p-inv-action-ink: #111111;
+  --font-display: "Red Hat Display", system-ui, sans-serif;
+  --font-text: "Red Hat Text", system-ui, sans-serif;
+  --display-weight: 400; --display-tracking: -0.02em; --display-tracking-xl: -0.02em;
+}
+.rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); }
+</style>
+</head>
+<body>
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="nav__logo" href="#top">Brannock Heating</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#prices">New boilers</a></div>
+      <div class="nav__item"><a class="nav__link" href="#prices">Repairs</a></div>
+      <div class="nav__item"><a class="nav__link" href="#prices">Servicing</a></div>
+      <div class="nav__item"><a class="nav__link" href="#prices">Prices</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="tel:+441174960718">0117 496 0718</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--split-form" data-enter="rise" aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text hb-form">
+      <div class="hb-form__copy hero__text" data-enter-copy>
+        <h1 id="hero-h">A new boiler, fitted in two days</h1>
+        <p class="hero__lead">A fixed price by phone today, most homes without a visit.</p>
+      </div>
+      <ul class="hb-form__proof" aria-label="In short">
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 4 5v4.6c0 3.7 2.5 6.6 6 7.9 3.5-1.3 6-4.2 6-7.9V5l-6-2.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m7.3 10 1.9 1.9 3.6-3.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Gas Safe registered</li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4" width="14" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 8h14M7 2.5V5M13 2.5V5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Ten-year warranty</li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7.5 12.5c.6.8 1.5 1.2 2.6 1.2 1.4 0 2.4-.7 2.4-1.8 0-2.5-4.8-1.4-4.8-3.9 0-1 .9-1.7 2.3-1.7 1 0 1.8.4 2.3 1M10 5.2v1.1M10 13.7v1.1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Pay once it runs</li>
+      </ul>
+      <div class="hb-form__panel" data-enter-media>
+        <p class="hb-form__title" id="quote-h">Get a fixed price</p>
+        <form class="form" action="mailto:quotes@brannock.example" method="post" enctype="text/plain" data-endpoint="" data-sent="Your request is in. We call you with the price today, or by ten tomorrow." aria-labelledby="quote-h" novalidate>
+          <div class="field field--full"><label for="q-need">What do you need?</label>
+            <select id="q-need" name="need" data-hb-note="#q-note">
+              <option value="new" data-note="Usually fitted in two days." selected>A new boiler</option>
+              <option value="repair" data-note="Mostly fixed on the first visit.">A repair</option>
+              <option value="service" data-note="About an hour, booked within the week.">A yearly service</option>
+            </select></div>
+          <div class="field"><label for="q-post">Postcode</label>
+            <input id="q-post" name="postcode" type="text" autocomplete="postal-code" required aria-describedby="q-post-err">
+            <p class="field__error" id="q-post-err" hidden>Write the postcode of the home.</p></div>
+          <div class="field"><label for="q-tel">Phone</label>
+            <input id="q-tel" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="q-tel-err">
+            <p class="field__error" id="q-tel-err" hidden>Write a number we can call.</p></div>
+          <div class="btn-row"><button class="btn btn--primary" type="submit">Get my fixed price</button></div>
+          <p class="hb-form__note" id="q-note" aria-live="polite">Usually fitted in two days.</p>
+          <p class="form__status" role="status" data-form-status></p>
+        </form>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="prices" aria-labelledby="prices-h">
+    <div class="wrap grid">
+      <div class="span-6">
+        <div class="section-head"><h2 id="prices-h">Prices before we start</h2>
+          <p>Every price includes the parts, the fitting, taking the old boiler away and the paperwork for your insurer.</p>
+          <div class="btn-row"><a class="btn btn--primary" href="#top">Get my fixed price</a></div></div>
+      </div>
+      <div class="span-5 start-8">
+        <ul class="rows">
+          <li><span class="rows__name">Combi boiler<small>Swapped like for like</small></span><span class="rows__value">from £2,150</span></li>
+          <li><span class="rows__name">System boiler<small>With a new hot-water cylinder</small></span><span class="rows__value">from £3,400</span></li>
+          <li><span class="rows__name">Yearly service<small>With the safety record</small></span><span class="rows__value">£95</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer" id="visit" aria-label="Footer"><div class="wrap">
+  <div class="closing__links">
+    <div class="grid">
+      <div class="span-6 stack-5"><a class="nav__logo" href="#top">Brannock Heating</a><p>Bristol and Bath. Monday to Saturday, eight to six.</p></div>
+      <div class="span-3 start-8 footer__col"><h3>Work</h3><ul><li><a href="#prices">New boilers</a></li><li><a href="#prices">Repairs</a></li><li><a href="#prices">Servicing</a></li></ul></div>
+      <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="tel:+441174960718">0117 496 0718</a></li><li><a href="mailto:quotes@brannock.example">Email us</a></li><li><a href="#top">Get a price</a></li></ul></div>
+    </div>
+    <div class="footer__legal"><span>&copy; 2026 Brannock Heating Ltd</span><span>Gas Safe 512 044</span></div>
+  </div>
+</div></footer>
+<script type="module" src="../system.js"></script>
+<script type="module" src="../motion/motion.js"></script>
+<script type="module" src="layout.js"></script>
+<script type="module" src="heroes-b.js"></script>
+</body>
+</html>

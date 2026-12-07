@@ -502,6 +502,80 @@
    "aligns": [
     "left"
    ]
+  },
+  {
+   "id": "split-form",
+   "name": "Words left, the real form right",
+   "from": "Trades, clinics, advisers, schools and software sign-ups that put the enquiry, booking or sign-up form itself in the first screen beside a short headline, so the visitor can ask without leaving it",
+   "demo": "hero-split-form.html",
+   "job": "The right column is the form: a white panel one step off the grey ground on columns 8-12 with its own short title, three fields with labels above (one select), one full-width button and a line that answers the select. The left column holds the h1 (72px on two lines), one line and three proof points with one-colour icons, its top level with the panel's top and its last proof point on the panel's foot. The form's button is the hero's only button.",
+   "types": {
+    "service": 3,
+    "software": 2,
+    "place": 1,
+    "product": 0,
+    "gaming": 0
+   },
+   "needs": [
+    "form"
+   ],
+   "avoid": [
+    "photo",
+    "film"
+   ],
+   "h1": {
+    "token": "--hb-h1-form",
+    "size": [
+     72,
+     40
+    ],
+    "leading": 1.04,
+    "lines": [
+     2,
+     2
+    ],
+    "maxChars": 32
+   },
+   "grid": {
+    "columns": "one 12-column grid inside .wrap: the words on columns 1-6, the panel on 8-12 (7-12 at 1024 to 1279); rows 1fr / auto / auto / 1.25fr, so the pair sits a little above the middle",
+    "words": "the h1 at 72px on two lines (at most 11.5cqi of its column, 10.5em wide), one line of 20px under it, 24px down; three proof points (22px one-colour icon, 16px words, 16px apart) standing on the panel's foot",
+    "panel": "a white panel one step off the grey hero ground, radius 16, 40px padding, no border, no shadow; a 28px title, a select drawn with its own chevron, postcode and phone side by side, 48px fields with labels above, a full-width 48px button, and one small line that answers the select",
+    "below": "from 1023 down: the words, the panel across the container, the proof points in a row; the hero as tall as that (the next heading rises into a tall screen). A phone fills the screen: the panel in the middle of the free height, the proof points as a list on the hero's foot; past a 320 phone the hero grows instead of running into the next section"
+   },
+   "at1440": {
+    "hero": "900px tall on the grey ground.",
+    "h1": "72px on 2 lines. Box 628 x 150px at x 80, y 254.",
+    "lead": "20px on 1 line at y 428.",
+    "panel": "519px wide at x 841 from y 254 (level with the h1) to about y 672, the last proof point ending level with it.",
+    "actions": "the form's button only: 439 x 48 at y 547."
+   },
+   "at390": {
+    "hero": "844px tall.",
+    "h1": "39px on 2 lines. Box 342 x 82px at x 24, y 80.",
+    "lead": "18px on 2 lines at y 174.",
+    "panel": "342px wide, about y 308 to 658, the button at y 557.",
+    "proof": "three lines on the hero's foot, from about y 740."
+   },
+   "moment": "the dealt entrance (rise: the words, then the panel); the line under the button answers the select as it changes (heroes-b.js data-hb-note, a 600ms fade); no other motion",
+   "moments": [],
+   "grounds": [
+    "surface"
+   ],
+   "effects": [],
+   "mistakes": [
+    "more than five fields, or a name, email and phone where one way to call back is enough",
+    "a second button or a link row beside the form: the form's button is the only action",
+    "a fake form: every field has a label, a name, a type and an error line; the button sends",
+    "a photograph or gradient behind the fields: the panel is plain, one step off the ground",
+    "proof points floating under a short left column: they stand on the panel's foot so neither column leaves a blank"
+   ],
+   "scales": [
+    "quiet",
+    "large"
+   ],
+   "aligns": [
+    "left"
+   ]
   }
  ]
 }

@@ -13,6 +13,7 @@
   --hb-h1-stage: calc(var(--ly-scale) * clamp(36px, 2.286vw + 27.09px, 60px));         /* 60 / 36: object-stage */
   --hb-h1-flank: calc(var(--ly-scale) * clamp(36px, 1.524vw + 30.06px, 52px));         /* 52 / 36: object-flank */
   --hb-h1-diptych: calc(var(--ly-scale) * clamp(32px, 2.095vw + 23.83px, 54px));       /* 54 / 32, capped by its label, floored over the h2: diptych */
+  --hb-h1-form: calc(var(--ly-scale) * clamp(40px, 3.048vw + 28.11px, 72px));         /* 72 / 40, capped by its column: split-form */
 }
 
 /* The quiet-page rule in layout.css (:root:not([data-temper=lively|loud]) .hero h1) sets every hero headline to
@@ -267,4 +268,63 @@ main > .hero.hero--diptych > .hb-dip__pic.edge-photo:nth-of-type(2) { inset-inli
   .hero--diptych > .wrap { --hb-dip-cap: 10.4cqi; }
   .hb-dip__labels { grid-template-columns: 1fr; grid-template-rows: 55fr 45fr; padding-top: 0; }
   .hb-dip__label, .hb-dip__label + .hb-dip__label { grid-column: 1; align-self: start; padding-top: var(--s-6); gap: var(--s-4); }
+}
+
+/* ------------------------------------------------------------ split-form
+   The right column is the form itself: a white panel one step off the grey ground (radius 16, no border, no shadow,
+   no picture behind it) on columns 8-12, 40px of padding, its own short title, three fields of 48px with labels above
+   (one select, drawn with its own chevron), a full-width button and one line under it that answers the select
+   (heroes-b.js data-hb-note). The left column (1-6) holds the h1 (72px on two lines, capped at 11.5cqi of the
+   column), one line, and three proof
+   points with one-colour icons standing on the panel's foot: the panel's top is level with the h1's, its foot with
+   the last proof point, so neither column leaves a blank. At 1024 to 1279 the panel takes columns 7-12; from 1023
+   down the words come first, then the panel across the container, then the proof points in a row, the hero as tall
+   as that (the next heading rises into a tall screen). A phone fills the screen: the words, the panel (postcode and
+   phone still side by side), and the proof points as a list on the hero's foot. */
+main > .hero--split-form { height: var(--vh100, 100svh); min-height: 680px; padding: var(--nav) 0 0; background: var(--surface); }
+.hero--split-form > .wrap { height: 100%; }
+.hb-form { height: 100%; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: minmax(var(--s-6), 1fr) auto auto minmax(var(--s-6), 1.25fr);
+  grid-template-areas: ". . . . . . . . . . . ." "c c c c c c . p p p p p" "f f f f f f . p p p p p" ". . . . . . . . . . . ."; column-gap: var(--gutter); }
+.hb-form__copy { grid-area: c; container-type: inline-size; align-self: start; --bg: var(--surface); }   /* the quiet lead colour is read from --bg: here the grey ground */
+:root .hero.hero--split-form h1 { font-size: min(var(--hb-h1-form), 11.5cqi); line-height: 1.04; width: auto; max-width: 10.5em; text-wrap: balance; }
+.hero--split-form .hero__lead { margin-top: var(--s-5); max-width: 30em; }
+.hb-form__proof { grid-area: f; align-self: end; display: grid; gap: var(--s-4); margin: var(--s-7) 0 0; padding: 0; list-style: none; font-weight: 500; }
+.hb-form__proof li { display: flex; align-items: center; gap: var(--s-3); }
+.hb-form__proof svg { flex: none; width: 22px; height: 22px; color: var(--accent); }
+.hb-form__panel { grid-area: p; align-self: start; padding: 40px; border-radius: var(--r-lg); background: var(--bg); --btn-h: 48px; }
+.hb-form__title { margin: 0 0 var(--s-5); font: var(--display-weight) 28px/1.2 var(--font-display); letter-spacing: -0.01em; color: var(--ink); }
+.hb-form__panel .form { row-gap: var(--s-4); }
+.hb-form__panel .btn-row { margin-top: var(--s-2); }
+.hb-form__panel .btn-row .btn { width: 100%; }
+.hb-form__panel .field:has(> select) { position: relative; }
+.hb-form__panel .field:has(> select)::after { content: ""; position: absolute; right: 16px; bottom: calc((var(--btn-h) - 16px) / 2); width: 16px; height: 16px; pointer-events: none;
+  background: var(--ink); -webkit-mask: var(--hb-chevron) center / contain no-repeat; mask: var(--hb-chevron) center / contain no-repeat;
+  --hb-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.hb-form__panel select { appearance: none; -webkit-appearance: none; padding-right: 44px; cursor: pointer; }
+.hb-form__note { margin: 0; font-size: var(--t-small); color: var(--muted); }
+.hb-form__panel .form__status:empty { display: none; }
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .hb-form { grid-template-areas: ". . . . . . . . . . . ." "c c c c c c p p p p p p" "f f f f f f p p p p p p" ". . . . . . . . . . . ."; }
+  .hb-form__panel { padding: 32px; }
+}
+@media (max-width: 1023px) {
+  main > .hero--split-form { height: auto; min-height: calc(var(--vh100, 100svh) * .72 + 2px); }   /* as tall as its words and form: the next heading rises into a tall screen */
+  .hb-form { height: auto; grid-template-rows: auto; grid-template-areas: "c c c c c c c c c c c c" "p p p p p p p p p p p p" "f f f f f f f f f f f f";
+    padding-block: var(--s-7); row-gap: var(--s-6); }
+  :root .hero.hero--split-form h1 { font-size: min(var(--hb-h1-form), 8cqi); }
+  .hb-form__proof { margin: 0; display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-6); }
+}
+@media (max-width: 639px) {
+  main > .hero--split-form { min-height: var(--vh100, 100svh); max-height: none; }   /* a 320 phone: the form runs on past the screen, never into the next section */
+  .hero--split-form > .wrap > .hb-form { min-height: calc(var(--vh100, 100svh) - var(--nav)); }   /* over layout.css's .hero > .wrap > .hero-text { min-height: 0 } */
+  .hb-form { display: flex; flex-direction: column; gap: var(--s-5); padding-block: var(--s-5); }
+  .hb-form > * { align-self: stretch; }
+  .hb-form__panel { order: 1; margin-block: auto; }   /* the free height splits above and below the panel */
+  :root .hero.hero--split-form h1 { font-size: min(var(--hb-h1-form), 11.5cqi); }
+  .hero--split-form .hero__lead { margin-top: var(--s-3); }
+  .hb-form__panel { padding: 20px; }
+  .hb-form__title { font-size: 22px; margin-bottom: var(--s-4); }
+  .hb-form__panel .form { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-3); }
+  .hb-form__proof { order: 2; display: grid; gap: var(--s-2); font-size: var(--t-small); }
+  .hb-form__proof svg { width: 18px; height: 18px; }
 }

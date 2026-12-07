@@ -6,6 +6,8 @@
     [data-hb-type="a|b|c"]      prompt-centre: the field's placeholder types each example (55ms a letter), holds 2.2s,
                                 clears and types the next; it stops for good once the visitor focuses or types.
                                 [data-hb-fill] buttons put their words in the field named by the attribute
+    [data-hb-note="#id"]        split-form: a select whose options carry data-note writes the chosen option's note
+                                into #id (what follows the choice), the new line fading in over 600ms
 */
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const shot = () => /HeadlessChrome/.test(navigator.userAgent) || new URLSearchParams(location.search).has('shot');
@@ -55,8 +57,20 @@ function fill() {
   });
 }
 
+function note(select) {
+  const out = document.querySelector(select.dataset.hbNote);
+  if (!out) return;
+  select.addEventListener('change', () => {
+    const text = select.selectedOptions[0]?.dataset.note;
+    if (!text || text === out.textContent) return;
+    out.textContent = text;
+    if (!reduced() && out.animate) out.animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 600, easing: EASE });
+  });
+}
+
 function init() {
   fill();
+  document.querySelectorAll('select[data-hb-note]').forEach(note);
   if (reduced() || shot()) return;
   document.querySelectorAll('[data-hb-turn]').forEach(turn);
   document.querySelectorAll('[data-hb-type]').forEach(type);
