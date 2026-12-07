@@ -4,7 +4,7 @@
   and the :root block. library/type.json is the one source of every face, weight, tracking and size.
 
   node scripts/start.mjs deal --page <kind> --trade <trade> [--history .taste-skill/history.json] [--dark|--light] [--axis]
-                               [--types-only] [--no-recent]
+                               [--character] [--types-only] [--no-recent]
       three palettes and three type pairings for that kind of page, at random, away from the recent ones,
       weighted by how well each face suits the kind (the Figma and x.ai faces first on tech and software).
       --page is required (--trade alone names it: a cafe is a place, a law firm a service). --trade deals
@@ -13,7 +13,10 @@
       Take the first palette and the first pairing; the next only when the first clashes with the client's
       own logo or photographs, said on plan line 2 with the one sentence on why the palette fits the trade.
       A place is dealt one serif, one plain sans and one soft sans, the trade's group first. Add --axis when
-      the hero is a word or editorial one: it keeps only faces with a weight or width axis.
+      the hero is a word or editorial one: it keeps only faces with a weight or width axis. Add --character when
+      the hero's entry says "face": "character" (the wordmarks, the masthead, giant-left-type, giant-word-behind,
+      title-page, side-spine): it keeps only faces with character, a serif, a slab, a wide or a condensed face, never a
+      plain grotesque or a playful face (a place: its serifs). plan does this itself for the hero it deals.
       Trades: cafe, bakery, restaurant, hotel, wellness, studio, workshop, wedding, retail, law, clinic,
       agency, saas, devtool, fintech, ai, game, hardware, consumer-product (a brief's word works too:
       guesthouse, yoga studio, bike shop, florist, dentist, developer tool).
@@ -70,7 +73,7 @@
 import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import fs from 'node:fs';
 import { dealRhythm } from './page-rhythm.mjs';
-import { partsDeck, partFits, dealPart } from './lib/parts.mjs';
+import { partsDeck, partFits, dealPart, closeHasPicture } from './lib/parts.mjs';
 import { mascotRequest } from './heading-copy.mjs';
 import { suppliedStreet } from './place-address.mjs';
 import path from 'node:path';
@@ -499,9 +502,21 @@ function wpick(items, wf) {
 // a face whose cues (pixel, arcade, cosy ...) are in the brief's words comes up first on an expressive page
 const cueWeight = t => (t.cues || []).some(c => new RegExp('\\b' + c, 'i').test(briefWords)) ? 30 : 1;
 const temperWeight = t => !t.tempers || t.tempers.includes(temper) ? 1 : 0.2;
-function dealTypes(h, { axis = false } = {}) {
+// a face with character for a hero whose name or headline is the picture (its entry's "face": "character": the
+// wordmarks, the masthead, the giant type, the title page): a serif or a slab, a wide or a condensed face. Never a plain
+// grotesque or a neutral sans (a poster-sized name in one reads as a default), never a playful face (serious type)
+const CHARACTER_CLASSES = ['serif', 'slab', 'wide', 'condensed'];
+const hasCharacter = t => CHARACTER_CLASSES.includes(t.class) && !(t.moods || []).includes('playful');
+function dealTypes(h, { axis = false, character = false } = {}) {
   // a quiet page never sees an expressive face; a lively or loud one is dealt two of them and one plain pairing as the exit
-  let pool = allTypes.filter(t => suits(t, page) && (!axis || t.display.letters || isExpressiveType(t)) && (expressive || !isExpressiveType(t)));
+  const fits = t => (!axis || t.display.letters || isExpressiveType(t)) && (expressive || !isExpressiveType(t));
+  let pool = allTypes.filter(t => suits(t, page) && fits(t));
+  // a type-led hero: the kind's faces with character, else (software has none) those of the other kinds the page's
+  // temper allows; on a place page that is its serif group
+  if (character) {
+    const own = pool.filter(hasCharacter);
+    pool = own.length ? own : allTypes.filter(t => hasCharacter(t) && fits(t) && Object.values(t.kinds || {}).some(n => n > 0));
+  }
   const recent = recentIds('types');
   const fresh = pool.filter(t => !recent.includes(t.id));
   if (fresh.length >= 3) pool = fresh;
@@ -516,6 +531,15 @@ function dealTypes(h, { axis = false } = {}) {
   };
   if (placePage) {
     const seen = [...(h.types || []).slice(-6), ...dealt];
+    // a type-led hero: three of the serif group (the pool holds no other)
+    if (character) {
+      for (let gp = pool.slice(), i = 0; i < 3 && gp.length; i++) {
+        const gf = gp.filter(t => !seen.includes(t.id));
+        const pick = wpick(gf.length ? gf : gp, () => 1);
+        out.push(pick); gp = gp.filter(t => t.id !== pick.id);
+      }
+      return choices();
+    }
     // the trade's group first (sections.md section 4, Look): a serif for a bakery or a guesthouse, a plain sans
     // for a shop, a workshop or a studio, a soft sans for a cafe; so the first pairing is the one to take
     const first = PLACE_GROUP[trade];
@@ -874,9 +898,12 @@ function keptMotion(kept) {
   const scene = kept.scene ? read('assets/scenes/' + kept.scene + '/meta.json') : null;
   return { picks, rides: kept.rides || {}, scene: kept.scene || null, sceneFits: scene?.fits || [], thirds: kept.thirds || {}, sceneThird: kept.big?.third || null, fetch: kept.big?.fetch || 0, sceneHold: scene?.hold ?? null, ...(kept.big?.words ? { sceneWords: true } : {}) };
 }
-function dealFrame(h, artPalette = false) {
+// heroFace: the dealt hero's id when its entry asks for a face with character ("face": "character"); deal --character
+// asks the same of the deal command
+function dealFrame(h, artPalette = false, heroFace = null) {
   let palette;
-  const tys = dealTypes(h, { axis: !!opt('axis') });
+  const character = heroFace || (opt('character') ? 'type-led' : null);
+  const tys = dealTypes(h, { axis: !!opt('axis'), character: !!character });
   if (artPalette) palette = {id:'art'};
   else if (!opt('types-only')) {
     // a loud page may take a flat poster palette (flat-loud): four flat grounds at most, the expressive limit
@@ -923,7 +950,8 @@ function dealFrame(h, artPalette = false) {
   }
   console.log(expressive && !placePage
     ? `TYPE for ${page}, ${temper} (take the first; all Google Fonts; two expressive faces and one plain pairing as the exit; the display face at its own weight, capitals only in a face drawn for them, on h1 and h2; reading text stays in the text face at 400; references/expressive.md):`
-    : `TYPE for ${page}${placePage && PLACE_GROUP[trade] ? ` (${TRADE_NAME[trade]}: ${GROUPS[PLACE_GROUP[trade]]} first)` : ''} (take the first; all Google Fonts; headlines ${techPage ? '400 or 500' : '400'}, text 400, 500 for buttons and labels; sentence case, sizes come from system.css):`);
+    : `TYPE for ${page}${placePage && character ? ` (the ${character} hero: a serif)` : placePage && PLACE_GROUP[trade] ? ` (${TRADE_NAME[trade]}: ${GROUPS[PLACE_GROUP[trade]]} first)` : ''} (take the first; all Google Fonts; headlines ${techPage ? '400 or 500' : '400'}, text 400, 500 for buttons and labels; sentence case, sizes come from system.css):`);
+  if (character) console.log(`  (the ${character} hero sets the name or the headline as its picture: faces with character only, a serif, a slab, a wide or a condensed face; never a plain grotesque, a neutral sans or a playful face)`);
   for (const t of tys) console.log(describe(t, false));
   if (!tys.length) console.log('  (no pairing matches; drop --axis)');
   const layout = dealLayout(h);
@@ -1036,17 +1064,6 @@ if (cmd === 'deal') {
   if (rhythm.families.some((f,i,a) => f === 'split' && a[i-1] === f && a[i-2] === f)) throw new Error('Three consecutive splits. Choose another family for one subject.');
   const artPalette = expressive && (assets.has('art') || page === 'gaming');
   if (!keep) layoutRand = rng(seed + ':layout');
-  const { palette, type, layout } = keep ? keptFrame(keep) : dealFrame(frameHistory, artPalette);
-  // a kept deal over a section file of another length: the kept grounds, the close's ground kept last
-  if (keep && layout.grounds?.bySection?.length !== sections) {
-    const was = layout.grounds?.bySection || ['page'];
-    layout.grounds = { pattern: layout.grounds?.pattern || 'one', bySection: Array.from({ length: sections }, (_, i) => i === sections - 1 ? was[was.length - 1] : (i < was.length - 1 ? was[i] : 'page')) };
-  }
-  if (!palette || !type) throw new Error('no palette or pairing fits the requested flags');
-  if (artPalette && opt('bg') && opt('accent')) {
-    palette.bg = color.hex(opt('bg'));
-    palette.accent = color.hex(opt('accent'));
-  }
   // the earlier plan's hero (and a place's form) sit out of this deal: written into the folder's layout history when it
   // no longer holds them among the ones deal.mjs keeps off (the last 6 heroes, the last 2 place forms)
   if (earlier?.hero && typeof opt('hero') !== 'string' && !opt('no-record')) {
@@ -1058,6 +1075,8 @@ if (cmd === 'deal') {
     if (earlier.heroForm && !pf.slice(-2).includes(earlier.heroForm)) { lh.placeForms = [...pf, earlier.heroForm].slice(-12); add = true; }
     if (add) writeHistory(lf, lh, 1);
   }
+  // the hero is dealt before the type: a hero whose name or headline is the picture asks for a face with character
+  // (its entry's "face": "character"), which the type deal then keeps to
   const dealtHero = run(path.join(skill, 'assets/layout/deal.mjs'), [
     '--type', pageType, '--kind', page, '--has', has, '--carry', [...carry].join(','), '--temper', temper,
     '--subjects', String(opt('subjects', 1)), ...(opt('no-recent') ? ['--no-recent'] : []),
@@ -1069,6 +1088,17 @@ if (cmd === 'deal') {
   ]);
   // the headline scale and alignment deal.mjs dealt within the template's (deal-1 item 3): printed, recorded, measured
   const { hero, form, book, bookPlace, peekLine, bookLine, scale: heroScale, align: heroAlign, scaleLine, alignLine, files: heroFiles = {} } = dealtHero;
+  const { palette, type, layout } = keep ? keptFrame(keep) : dealFrame(frameHistory, artPalette, hero.face === 'character' ? hero.id : null);
+  // a kept deal over a section file of another length: the kept grounds, the close's ground kept last
+  if (keep && layout.grounds?.bySection?.length !== sections) {
+    const was = layout.grounds?.bySection || ['page'];
+    layout.grounds = { pattern: layout.grounds?.pattern || 'one', bySection: Array.from({ length: sections }, (_, i) => i === sections - 1 ? was[was.length - 1] : (i < was.length - 1 ? was[i] : 'page')) };
+  }
+  if (!palette || !type) throw new Error('no palette or pairing fits the requested flags');
+  if (artPalette && opt('bg') && opt('accent')) {
+    palette.bg = color.hex(opt('bg'));
+    palette.accent = color.hex(opt('accent'));
+  }
   const variant = keep ? keep.heroVariant || null : dealtHero.variant;
   const peek = keep ? !!keep.heroPeek : dealtHero.peek;
   const ownFormClose = opt('last-section') === 'form';
@@ -1178,7 +1208,7 @@ if (cmd === 'deal') {
   const closeShows = closeRow >= 0 && !/^nothing\.?$/i.test(shows[closeRow]);
   let closeWhy = '';
   // a close with a picture slot: the starter's split and photo closes and any deck entry that needs photographs
-  const pictured = id => ['close-split', 'close-photo'].includes(id) || Number(PART_DECK.find(e => e.id === id)?.needs?.pictures ?? PART_DECK.find(e => e.id === id)?.needs?.photos) > 0;
+  const pictured = id => closeHasPicture(id, PART_DECK);
   if (!keep && closeRow >= 0 && close !== 'close-form') {
     const fitsHere = e => e.part === 'close' && !e.composition && e.kinds.includes(page) && (!e.tempers || e.tempers.includes(temper));
     const swapTo = want => dealPart(PART_DECK.filter(e => fitsHere(e) && pictured(e.id) === want && (want || !Object.keys(e.needs || {}).length)), { rand: rng(seed + ':close-row'), recent: frameHistory.layout?.[page + ':close'] || [] });
@@ -1329,10 +1359,11 @@ if (cmd === 'deal') {
     : null;
   const viewPairsRaw = physical ? ['camera', 'callout'] : page === 'gaming' ? ['game-hero']
     : ['product-window', ...(/\b(app|phone|mobile|ios|android)\b/i.test(briefWords) || page === 'software' && trade === 'app' ? ['phone-app'] : [])];
-  // the close row's pairs: only a drawing guide for the picture in a close that has one, never a layout of its own
-  // (pricing, quote, proof, features, a split section): the close's recipe is the layout
+  // the close row's pairs: only a drawing guide for the picture in a close that has one (the starter's split and photo
+  // closes and a kit close with a photograph alike), never a layout of its own (pricing, quote, proof, features, a split
+  // section): the close's recipe is the layout
   const LAYOUT_PAIRS = ['pricing', 'quote', 'proof-row', 'feature-grid', 'icons', 'section', 'type-hero', 'data-picture'];
-  const sectionPairsRaw = shows ? shows.map((subject, i) => i === closeRow ? (closeShows && ['close-split', 'close-photo'].includes(close) ? drawPairs(subject, assets, LAYOUT_PAIRS) : []) : pairsFor(subject, rhythm.families[i], assets)) : null;
+  const sectionPairsRaw = shows ? shows.map((subject, i) => i === closeRow ? (closeShows && pictured(close) ? drawPairs(subject, assets, LAYOUT_PAIRS) : []) : pairsFor(subject, rhythm.families[i], assets)) : null;
   // one picture language a page: a drawn pair only on a drawn page (gaming, a mascot, supplied art or an illustrated
   // brand); a photographic page takes its photograph twin or none, and keeps the product window, the device in HTML,
   // the chart, the type-led and the layout pairs
@@ -1412,8 +1443,10 @@ if (cmd === 'deal') {
   if (earlier?.otherPage && earlier.signature && signatureOwn && signatureOwn === earlier.signature) line('signature', 'copy.md still holds the earlier plan\'s signature ("' + signatureOwn.slice(0, 100) + '"): write a new Signature line for this page, on another section and another move, before the build.');
   else line('signature', (signatureLine && !/<[^>]+>/.test(signatureLine) ? 'from .taste-skill/copy.md: ' + signatureLine.trim().slice(0, 140) + '. Build that section first.' : 'not written yet: SKILL.md step 3 asks for it before the deal. Write it now, before any section is built, as one line in .taste-skill/copy.md: Signature: #<section id> | <the one thing a visitor will remember, from the brief and your own idea, not from a list> | <how: the craft moves and tools it takes>.') + ' Mark that section data-signature. It may bend this frame (its own layout, ground, scale, or motion within references/motion.md) and is finished to the bar of its pair before anything else is polished.');
   line('copy first', '.taste-skill/copy.md from references/copy.md. Lint it with node ' + ref + '/scripts/copy-lint.mjs .taste-skill/copy.md');
-  if (artPalette) line('palette','art, type ' + type.id + ': take the grounds, ink and action colour from the artwork (the game world you draw, or the client’s). Run node '+ref+'/scripts/start.mjs brand --page '+page+' --type '+type.id+' --temper '+temper+' --bg "<art ground>" --surface "<second ground>" --ink "<reading ink>" --accent "<action colour>"');
-  else line('palette', palette.id + ', type ' + type.id + ': node ' + ref + '/scripts/start.mjs css --page ' + page + ' --palette ' + palette.id + ' --type ' + type.id + ' --radius ' + (placePage ? 'sharp' : 'soft') + (expressive ? ' --temper ' + temper : '') + ' --action-colour ' + actionColour + ' --history ' + histFile.split(path.sep).join('/'));
+  // a face of another kind's list (a type-led hero on a kind with no face of character) is given to css with --force
+  const typeForce = suits(type, page) ? '' : ' --force';
+  if (artPalette) line('palette','art, type ' + type.id + ': take the grounds, ink and action colour from the artwork (the game world you draw, or the client’s). Run node '+ref+'/scripts/start.mjs brand --page '+page+' --type '+type.id+typeForce+' --temper '+temper+' --bg "<art ground>" --surface "<second ground>" --ink "<reading ink>" --accent "<action colour>"');
+  else line('palette', palette.id + ', type ' + type.id + ': node ' + ref + '/scripts/start.mjs css --page ' + page + ' --palette ' + palette.id + ' --type ' + type.id + typeForce + ' --radius ' + (placePage ? 'sharp' : 'soft') + (expressive ? ' --temper ' + temper : '') + ' --action-colour ' + actionColour + ' --history ' + histFile.split(path.sep).join('/'));
   const heroPairLine = heroPair ? ' · pair ' + heroPair + ' for its visual' : '';
   // the template's own stylesheet comes with the palette command's links; its script, the dealt scale and alignment and
   // what the copy must carry for it are named here (a template from a group fragment: heroes-<g>.css and .js)

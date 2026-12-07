@@ -1,13 +1,13 @@
 {
  "note": "The small building blocks the skill ships, one line each, for an own idea (idea-check.mjs, library.mjs blocks). Written by scripts/blocks-index.mjs from the files themselves; never edit by hand, run it again after a section, attribute, part or example is added.",
- "count": 562,
+ "count": 563,
  "types": {
   "section": 337,
   "recipe": 42,
   "scene": 40,
   "moment": 18,
   "part": 16,
-  "attribute": 39,
+  "attribute": 40,
   "own": 54,
   "tool": 16
  },
@@ -13265,6 +13265,36 @@
     "lead"
    ],
    "where": "data-enter=\"stagger\" on the .hero",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:data-enter-whole",
+   "type": "attribute",
+   "does": "The headline enters as one piece whatever entrance is dealt: words, stagger and a loud page's set-type and line-blocks never split it into words or lines.",
+   "keywords": [
+    "letters",
+    "reveal",
+    "type",
+    "photo",
+    "data",
+    "enter",
+    "hero",
+    "headline",
+    "piece",
+    "whatever",
+    "entrance",
+    "dealt",
+    "word",
+    "stagger"
+   ],
+   "where": "data-enter-whole on the hero's h1",
    "fits": [
     "software",
     "gaming",

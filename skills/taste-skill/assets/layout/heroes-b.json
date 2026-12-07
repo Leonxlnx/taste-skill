@@ -807,6 +807,7 @@
    "name": "The product's name as large as the screen, the product in front",
    "from": "Hardware, vehicles, devices, games and events that set one short product or model name across the whole screen and stand the product in front of it, covering part of the letters, with a small line and one action in the lower corners",
    "demo": "hero-giant-word-behind.html",
+   "face": "character",
    "job": "The product's short name (one to six letters) is the h1, as wide as the container, a little under the middle; the product stands in front of it (its drawn width about 62% of the container), its base on the hero's foot, the letters showing through its gaps and on both sides. One small line says what it is (lower left, one line); the price and one button sit in the lower right.",
    "types": {
     "product": 3,

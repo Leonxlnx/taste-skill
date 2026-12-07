@@ -575,6 +575,7 @@
    "name": "The name across the bottom edge of the picture",
    "from": "Barbers, spas, restaurants and expedition companies whose name is set as wide as the screen along the bottom edge of a full-bleed picture, with a short statement above it",
    "demo": "hero-wordmark-foot.html",
+   "face": "character",
    "job": "The name runs from the left line to the right line along the bottom edge, 200 to 300px tall, fitted by heroes-a.js. A two-line statement (the h1) and one button stand above it at the left, or under the header where the picture is plain there (data-calm=\"top\").",
    "types": {
     "place": 3,

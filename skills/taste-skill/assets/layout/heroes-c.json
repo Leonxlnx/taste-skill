@@ -6,6 +6,7 @@
    "name": "Giant left headline that fills the width",
    "from": "developer tools, studios and event pages whose headline is the picture: two lines of 110 to 230px type set left across the container, the lead and one button in a small row at the foot",
    "demo": "hero-giant-left-type.html",
+   "face": "character",
    "job": "The headline is the picture. Two lines of very large type, set left, run nearly the whole container; the lead and the buttons share one small row at the foot. Set --hc-n on the h1 to the number of characters in its longer line and break the lines with one <br>: the size is fitted to the container from that count.",
    "types": {
     "software": 3,
@@ -178,6 +179,7 @@
    "name": "Poster: name on a colour field",
    "from": "bars, bakeries, schools and festivals whose first screen is a poster: the name in 270 to 480px lettering across one flat colour, a second line that says what and where, and almost nothing else",
    "demo": "hero-wordmark-poster.html",
+   "face": "character",
    "job": "The whole first screen is a poster. The name, in huge lettering, spans the container on one flat colour (ground-brand on the section and the header), under the bar and on the container's lines. A second line split left and right says what it is and where. A short note with the page's primary button stands at the lower left, one small picture card in the lower right corner. The header carries a mark, links and the action, never the name a second time. A tall screen stacks the words of the name. On a lively or loud page the name stops at 160px.",
    "types": {
     "place": 3,
@@ -340,6 +342,7 @@
    "name": "Wordmark across the top",
    "from": "studios, shops and practices whose name runs the full width at the top of the page in place of a logo, 120 to 270px tall, with the pictures starting directly under it",
    "demo": "hero-wordmark-top.html",
+   "face": "character",
    "job": "The name is the first thing: under the bar it runs at the top of the container, letter by letter from the left line to the right line (a face whose letters would stand more than a third of their size apart stands from the left line instead). Directly under it a split: in columns 1 to 4 the sentence that says what the business is, the page's primary button and a small second picture on the foot line (no caption); in columns 5 to 12 one wide picture. The name is the h1 (data-lettering, one span per letter, data-enter-whole, aria-label with the name); heroes-c.js measures it in the page's face. The header carries a mark, links and the action, never the name a second time.",
    "types": {
     "service": 3,
@@ -424,6 +427,7 @@
    "name": "Masthead",
    "from": "valleys, festivals, museums, schools and makers with something new to say each day or season: the name as a nameplate, a dateline between two rules, then the lead picture and the lead story",
    "demo": "hero-masthead.html",
+   "face": "character",
    "job": "The page opens like a publication, under the page's own bar (mark, links, action). The name stands centred as the nameplate at 110 to 180px; under it one dateline between two rules, a single centred line: the date and two facts of today. Under it the lead picture runs across the container, and one row closes the screen: the lead story's headline and one sentence on the left line, the page's primary button on the right line. The lead names what the place is. The name is the h1 (data-lettering, data-enter-whole) at line-height normal; heroes-c.js measures it. 32 words at most in the hero.",
    "types": {
     "place": 3,
@@ -765,6 +769,7 @@
    "name": "Title page with a contents list",
    "from": "festivals, schools, studios and small houses that set their first screen like the title page of a book: the name centred, one line under it, a short contents list with numerals, and small notes in the corners",
    "demo": "hero-title-page.html",
+   "face": "character",
    "job": "The first screen is a title page on one colour. A small note stands in each top corner in place of a header (when, where). The name is centred on two lines at 96 to 136px, the second line in the face's italic; one line under it says what this is. Then a contents list of five to seven rows on columns 3 to 10: a word at the left, a dotted leader, a numeral at the right. The rows are the page's navigation and each links to its section. An imprint row closes the screen: a note at each end, the one button in the middle. No picture, no header bar, no logo.",
    "types": {
     "place": 2,
@@ -850,6 +855,7 @@
    "name": "Vertical spine on one edge",
    "from": "races, festivals, games and studios whose short name stands turned a quarter in a coloured column on one edge while one picture fills the screen, with a small offer box in the opposite lower corner",
    "demo": "hero-side-spine.html",
+   "face": "character",
    "job": "One picture fills the screen from under the header to the fold, edge to edge. On the container's left line hangs a spine: a two-column panel in the accent colour, from the header to 24px above the fold, holding the name turned a quarter and running bottom to top (the h1, data-lettering, capitals in a bold condensed face) and one short note at its top. A small solid box stands in the lower right on the last four columns, its foot level with the spine's, and says what this is in three parts: one line at 24 to 34px, one line of facts, the button. --hc-n is the name's character count: the name's line box fills the spine's width and the name never runs longer than the spine is tall. On a phone the offer box and the spine, now a band with the name upright across the width, stack at the foot of the picture.",
    "types": {
     "gaming": 3,
