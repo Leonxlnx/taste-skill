@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" data-action="ink" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-about-text-photos-text-triptych</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-about-text-photos-text-triptych: then and now, with the pictures between them. The h2 over the left half; under
+   it three parts on one row, each the row's full height: "then" at columns 1-3 hangs from the top line (an h3 with the
+   year and one short paragraph), a two-by-two block of square photographs sits at columns 5-8 (8px apart, so they read
+   as one block), and "now" at columns 10-12 stands on the bottom line, set right, so the eye runs from the top left to
+   the bottom right. On the dark green ground. The photographs come in one after another. On a phone: then, the
+   photographs two by two, now, all set left. */
+[data-pattern="sec-about-text-photos-text-triptych"] {
+  & .head { margin-bottom: var(--head-gap); }
+  & .head h2 { max-width: 14ch; }
+  & .tri { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: stretch; }
+  & .part { display: flex; flex-direction: column; gap: var(--s-4); }
+  & .then { grid-column: 1 / span 3; }
+  & .now { grid-column: 10 / span 3; justify-content: flex-end; align-items: flex-end; text-align: right; }
+  & .part h3 { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: 28px; line-height: 1.15; }
+  & .part p { color: var(--muted); max-width: 30ch; }
+  & .part a { display: inline-flex; align-items: center; min-height: 44px; }
+  & .pics { grid-column: 5 / span 4; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2); }
+  & .pics figure { margin: 0; aspect-ratio: 1; overflow: clip; border-radius: var(--r-sm); background: var(--surface); }
+  & .pics img { width: 100%; height: 100%; object-fit: cover; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-about-text-photos-text-triptych"] {
+    & .then { grid-column: 1 / span 6; }
+    & .pics { grid-column: 7 / span 6; grid-row: 1 / span 2; }
+    & .now { grid-column: 1 / span 6; grid-row: 2; align-items: flex-start; text-align: left; }
+  }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-about-text-photos-text-triptych"] {
+    & .tri { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-7); }
+    & :is(.then, .pics, .now) { grid-column: 1; grid-row: auto; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="lodge" data-pattern="sec-about-text-photos-text-triptych" class="brand-service ground-inverse">
+<div class="wrap">
+  <div class="head">
+    <h2 data-reveal="lines">Still kept by one family</h2>
+  </div>
+  <div class="tri">
+    <div class="part then" data-reveal="up">
+      <h3>The hut in 1908</h3>
+      <p>Four farmers built a hut for walkers on the old post road: eight beds, one stove.</p>
+    </div>
+    <ul class="pics" role="list" data-reveal="stagger">
+      <li><figure><img src="../photos/img/m61491388-1200.webp" alt="An old shingled hut with flower boxes on a green slope" loading="lazy"></figure></li>
+      <li><figure><img src="../photos/img/m61726441-1200.webp" alt="Split firewood stacked in a neat wall" loading="lazy"></figure></li>
+      <li><figure><img src="../photos/img/m61638395-1200.webp" alt="A lodge dining room with tall windows facing snowy mountains" loading="lazy"></figure></li>
+      <li><figure><img src="../photos/img/m62126290-1200.webp" alt="A timber-lined living room with low sofas facing windows on a lake" loading="lazy"></figure></li>
+    </ul>
+    <div class="part now" data-reveal="up">
+      <h3>The lodge today</h3>
+      <p>Thirty rooms, a dining room facing the glacier, and the same family at the stove.</p>
+      <a class="m-line" href="#lodge">Read the lodge's story</a>
+    </div>
+  </div>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

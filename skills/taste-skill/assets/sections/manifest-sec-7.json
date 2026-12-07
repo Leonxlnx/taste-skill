@@ -306,5 +306,33 @@
    "reveal:stagger"
   ],
   "summary": "Three founders in their own words: each a photograph of their hands at their part of the work, one sentence of theirs in the display face, and their name in the display italic as a signature over their role; on a phone, a row each with a square photograph beside the words."
+ },
+ {
+  "id": "sec-about-text-photos-text-triptych",
+  "file": "assets/sections/sec-about-text-photos-text-triptych.html",
+  "kinds": [
+   "place",
+   "service",
+   "studio"
+  ],
+  "form": "about",
+  "needs": {
+   "photos": "4 squares of the place then and now (one look: warm, natural light)",
+   "heading": "3-5 words",
+   "then": "a short heading with the year and one sentence of 12-16 words",
+   "now": "a short heading and one sentence of 12-16 words, and one link",
+   "demoPhotos": [
+    "assets/photos/img/m61491388-1200.webp",
+    "assets/photos/img/m61726441-1200.webp",
+    "assets/photos/img/m61638395-1200.webp",
+    "assets/photos/img/m62126290-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger"
+  ],
+  "summary": "Then and now with the pictures between: the founding year and one sentence hang from the top line at the left, a two-by-two block of square photographs sits on the centre columns, and today's line with a link stands on the bottom line at the right, set right, so the eye runs corner to corner; on a phone then, photographs, now."
  }
 ]
