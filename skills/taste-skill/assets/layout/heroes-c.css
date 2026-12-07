@@ -511,3 +511,35 @@ main > .hero--side-spine > .wrap > .hero__in { display: grid; grid-template-colu
   .hero--side-spine .hero__note { text-align: left; margin: 0; }
   :root:root .hero--side-spine h1 { writing-mode: horizontal-tb; rotate: none; line-height: .9; margin: 26px 0 0; }
 }
+
+/* ---------------------------------------------------------------- short-rise
+   A short hero of words only: the headline centred in the upper half with one line under it. The first
+   project rises into the lower half: one row on the container lines (its name, what was done, the hero's
+   one button), then its picture across the container, running on past the fold.
+   <section class="hero hero--short-rise hero--peek"><div class="wrap"><div class="hero-text hero__in">
+     <div class="hero__c"><h1>…</h1><p class="hero__lead">…</p></div>
+     <div class="hero__row"><strong>…</strong><span>…</span><div class="btn-row"><a class="btn btn--primary">…</a></div></div>
+     <figure class="hero__media hero__rise"><img></figure>
+   </div></div></section> */
+main > .hero--short-rise { padding-top: calc(var(--nav) + clamp(40px, 7svh, 72px)); padding-bottom: var(--s-8); }
+.hero--short-rise .hero__in { display: flex; flex-direction: column; align-items: stretch; }
+.hero--short-rise .hero__c { display: grid; justify-items: center; text-align: center; gap: var(--s-5); }
+:root:root:not([data-hero-scale]) .hero--short-rise h1 { font-size: clamp(36px, calc(36px + (100vw - 390px) * 45 / 1050), 81px); }
+:root:root .hero--short-rise h1 { line-height: 1.04; max-width: none; margin: 0; }
+.hero--short-rise .hero__c > .hero__lead { margin: 0; max-width: 56ch; }
+.hero--short-rise .hero__row { margin-top: clamp(40px, 7svh, 72px); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; }
+.hero--short-rise .hero__row > strong { grid-column: 1 / span 4; font: var(--display-weight) var(--t-h3)/1.2 var(--font-display); letter-spacing: -.015em; }
+.hero--short-rise .hero__row > span { grid-column: 5 / span 5; color: var(--muted); }
+.hero--short-rise .hero__row > .btn-row { grid-column: 10 / -1; justify-content: flex-end; margin: 0; }
+:root:root .hero--short-rise .hero__rise { margin: var(--s-4) 0 0; height: min(760px, max(480px, calc(var(--vh100, 100svh) - 260px))); }
+@media (min-width: 640px) and (min-height: 1000px) {
+  main > .hero--short-rise { padding-top: calc(var(--nav) + 140px); }
+}
+@media (max-width: 639px) {
+  main > .hero--short-rise { padding-top: calc(var(--nav) + var(--s-8)); padding-bottom: var(--s-7); }
+  .hero--short-rise .hero__c { gap: var(--s-4); }
+  .hero--short-rise .hero__row { margin-top: var(--s-7); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; }
+  .hero--short-rise .hero__row > span { font-size: var(--t-small); }
+  .hero--short-rise .hero__row > .btn-row { justify-content: center; margin-top: var(--s-3); }
+  :root:root .hero--short-rise .hero__rise { border-radius: var(--r-md); height: max(420px, calc(var(--vh100, 100svh) - 380px)); }
+}
