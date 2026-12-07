@@ -173,5 +173,30 @@
    "hover:press"
   ],
   "summary": "The story as one large centred passage with three small photographs set inline between its words, each right after the thing it shows, one line high; a short heading over it and one secondary button under."
+ },
+ {
+  "id": "sec-about-letter-beside-tall-photo",
+  "file": "assets/sections/sec-about-letter-beside-tall-photo.html",
+  "kinds": [
+   "place",
+   "product",
+   "service"
+  ],
+  "form": "about",
+  "needs": {
+   "photos": "1 tall (4:5) of the place or the work",
+   "heading": "3-5 words",
+   "letter": "3 short paragraphs, about 45 words in all, in the owner's voice",
+   "person": "the owner's name and role (a real person)",
+   "demoPhotos": [
+    "assets/photos/img/m61716739-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "scroll:parallax"
+  ],
+  "summary": "The owner's short signed letter in a narrow measure on the left, three short paragraphs and the name in the display italic, beside one tall photograph that drifts slower than the page."
  }
 ]
