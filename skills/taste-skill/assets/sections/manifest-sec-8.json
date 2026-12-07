@@ -460,5 +460,28 @@
       "hover:press"
     ],
     "summary": "The facts, then the whole neighbourhood: the heading and two actions at the left, the street and a three-row hours table at the right; under both one map across the 12 columns, drawn in tints of the ink on the page's own ground with roads as light bands, the river and the park a shade darker, carrying its own marks: the place as an accent dot with its name and the car parks as round P badges with the minutes on foot. At 390 the map stands upright, cut to its middle."
+  },
+  {
+    "id": "sec-visit-map-three-tall-rooms-facts-on-hover",
+    "file": "assets/sections/sec-visit-map-three-tall-rooms-facts-on-hover.html",
+    "kinds": [
+      "place",
+      "service"
+    ],
+    "form": "visit-map",
+    "needs": {
+      "photos": 3,
+      "photoKind": "one interior per branch, calm enough to carry white type",
+      "places": "3, each a name, where it is and the hours",
+      "headline": true,
+      "action": "each room is the link to its directions"
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:up",
+      "hover:facts-rise-under-name",
+      "hover:photo-grows"
+    ],
+    "summary": "Three branches as three rooms: a heading row, then three equal tall photographs across the 12 columns with no gap, one rounded block, each one link with the branch name centred on it; the street and hours of a room stand under its name once the pointer or focus is on it. On touch, under reduced motion and below 1024 every room shows its facts; at 390 the rooms stack as three 4:3 photographs."
   }
 ]
