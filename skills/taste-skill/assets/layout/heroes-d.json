@@ -549,6 +549,75 @@
    ]
   },
   {
+   "id": "news-front",
+   "name": "Front page: the newest story leads",
+   "from": "Game studios, schools, magazines, festivals and developer blogs whose first screen is their newest news set like a front page: one lead story with a large picture and a two-line headline, a column of the latest titles as text, and two or three smaller stories with pictures",
+   "demo": "hero-news-front.html",
+   "job": "Show that the business is alive and what it is doing now: the newest story leads with its picture and headline, the latest titles and two smaller stories stand beside it, and one line says what the business is. For a client that publishes something new every few weeks.",
+   "types": {
+    "gaming": 3,
+    "service": 2,
+    "software": 2,
+    "place": 1
+   },
+   "needs": [
+    "photo"
+   ],
+   "carry": [
+    "list",
+    "photos",
+    "words"
+   ],
+   "h1": {
+    "token": "--hd-h1-news",
+    "size": [
+     40,
+     24
+    ],
+    "leading": 1.1,
+    "lines": [
+     2,
+     2
+    ],
+    "maxChars": 48
+   },
+   "grid": {
+    "lead": "columns 1-6: the lead picture (4:3, held so the story ends above the fold: 628 x 471 at 1440), the h1 24px under it on the container's left line (40px, two lines, weight 500), one line at the lead size, one button and the date",
+    "more": "columns 7-9: two stories, each a 3:2 picture (302 x 201) over its title (20px, the display face) and date",
+    "latest": "columns 10-12: one line in the display face on what the business is (22px), then four or five titles as text links (18px) with their dates (14px, muted); the three columns are one row of equal height",
+    "below": "1024-1279: the lead on columns 1-7, the line, three titles and the two stories as rows (picture left) on columns 8-12. A tablet sets the lead across the container (16:9) and the titles and the stories as rows in two columns under it. A phone keeps the lead (3:2, full width), the line and two titles; the stories open the next section, which is more stories"
+   },
+   "at1440": {
+    "hero": "900px tall. Content edges at x 80 and 1360.",
+    "h1": "40px on 2 lines. Box 628 × 88px at x 80, y 599.",
+    "lead": "20px. Box 504 wide, 1 line.",
+    "picture": "628 × 471px at x 80, y 104; the stories column from x 732, the titles column from x 1058."
+   },
+   "at390": {
+    "hero": "844px tall. Content edges at x 24 and 366.",
+    "h1": "24px on 2 lines. Box 342 × 53px at x 24, y 332.",
+    "lead": "18px. Box 342 wide, 2 lines.",
+    "picture": "342 × 228px at x 24, y 80; the line and two titles from y 567."
+   },
+   "moment": "none: titles underline in the accent on hover and focus",
+   "moments": [],
+   "grounds": [],
+   "effects": [],
+   "mistakes": [
+    "a front page whose newest story is months old: use it only for a client who publishes every few weeks",
+    "no lead: five equal cards in a row",
+    "a business with nothing to report",
+    "more than one line about the business, or a headline over the front: the lead story is the headline",
+    "rules and boxes round every story: space and type set the columns"
+   ],
+   "scales": [
+    "quiet"
+   ],
+   "aligns": [
+    "left"
+   ]
+  },
+  {
    "id": "plain-document",
    "name": "The page opens as a plain document",
    "from": "Developer tools, open-source projects, writers and small studios whose first screen is a plain text document under a coloured name band: a one-line title, one sentence with inline links, two small buttons and the first part of the document, with the page's contents beside it",
