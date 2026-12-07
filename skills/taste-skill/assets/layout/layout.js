@@ -295,6 +295,25 @@ function handOver(bar, form, action) {
 }
 
 // the world hero's focus: a viewBox with the hero's own shape, round the drawing's subject, inside the drawing
+// the booking bar that rides under the nav (main > .book-ride, deal.mjs "ride") steps aside while the visitor reads on:
+// scrolling down it slides up behind the nav, scrolling back up toward the action it returns; right after the hero it
+// stands in its place. A bar riding over running text is what the gate's bar-covers fails (r13 osteria at 1440).
+function ride(bar) {
+  const hero = bar.previousElementSibling;
+  if (!hero) return;
+  let last = scrollY, raf = 0;
+  const update = () => {
+    raf = 0;
+    const cs = getComputedStyle(bar), y = scrollY;
+    const stuck = cs.position === 'sticky' && hero.getBoundingClientRect().bottom <= (parseFloat(cs.top) || 0) + 1;
+    if (!stuck) bar.removeAttribute('data-ride');
+    else if (y > last + 2) bar.dataset.ride = 'away';
+    else if (y < last - 2) bar.dataset.ride = 'back';
+    last = y;
+  };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+  update();
+}
 function worldFocus(svg) {
   const [fx, fy] = (svg.getAttribute('data-focus') || '').trim().split(/[\s,]+/).map(Number);
   const vb = (svg.dataset.viewBox || svg.getAttribute('viewBox') || '').trim().split(/[\s,]+/).map(Number);
@@ -317,6 +336,7 @@ function init() {
   const title = document.querySelector('.hero--place h1');
   if (title) title.toggleAttribute('data-long-title', title.textContent.trim().split(/\s+/).length >= 7);
   document.querySelectorAll('form.hero-book').forEach(bookingBar);
+  document.querySelectorAll('main > .book-ride').forEach(ride);
 
   document.querySelectorAll('h1[data-ly-letters]').forEach(letters);
   document.querySelectorAll('h1.ly-letters').forEach(lockLines);
