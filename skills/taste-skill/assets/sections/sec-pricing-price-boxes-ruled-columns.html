@@ -9,32 +9,30 @@
 <link rel="stylesheet" href="../motion/motion.css">
 <link rel="stylesheet" href="sections.css">
 <style data-section>
-/* sec-pricing-price-boxes-ruled-columns: the heading on the left, then three columns parted by two full-height dashed rules (the only lines). Each
-   column opens with a tinted box, 168px tall with an 8px radius: the offer's name at its top left, the price in the
-   display face at its lower left, the unit beside it. Under the box: three or four points with small square
-   bullets and a button. A third dashed rule runs under the columns, and under it one plain row closes the block: a
-   sentence with a price on the wrap's left edge and a button at its right. On a phone the columns stack and the
-   upright rules go. */
+/* sec-pricing-price-boxes-ruled-columns: the heading on the left, then three columns on the 12 (columns 1, 5 and 9),
+   parted by the gutter: no rules (the r13 review read the dashed column rules and the rule over the closing row as
+   lines that separate nothing, and the gate's section-air FAILs a rule across the container). Each column opens with
+   a tinted box, 168px tall with an 8px radius: the offer's name at its top left, the price in the display face at
+   its lower left (under the h2's size, as heading-scale asks of a figure), the unit beside it. Under the box: three
+   or four points with small square bullets, on the column's line, and a button. One plain row closes the block, by
+   air alone: a sentence with a price on the wrap's left edge and a button at its right. On a phone the columns stack. */
 [data-pattern="sec-pricing-price-boxes-ruled-columns"] {
   & h2 { max-width: 14ch; }
-  & .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  & .plan { display: flex; flex-direction: column; gap: var(--s-6); padding: 0 var(--s-5) var(--s-2); border-left: 1px dashed var(--line-strong); }
-  & .plan:first-child { padding-left: 0; border-left: 0; }
-  & .plan:last-child { padding-right: 0; }
+  & .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); }
+  & .plan { display: flex; flex-direction: column; gap: var(--s-6); padding-bottom: var(--s-2); }
   & .box { display: flex; flex-direction: column; justify-content: space-between; height: 168px; padding: var(--s-5); border-radius: 8px; background: var(--surface); }
   & .box p { display: flex; align-items: baseline; gap: var(--s-3); color: var(--muted); }
-  & .box b { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(40px, 4vw, 56px); line-height: .9; color: var(--ink); font-variant-numeric: lining-nums; }
-  & .pts { display: grid; gap: var(--s-3); list-style: none; margin-inline: 0; margin-bottom: 0; padding: 0 var(--s-2); }
+  & .box b { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: calc(var(--t-h2) * .78); line-height: .9; color: var(--ink); font-variant-numeric: lining-nums; }
+  & .pts { display: grid; gap: var(--s-3); list-style: none; margin-inline: 0; margin-bottom: 0; padding: 0; }
   & .pts li { display: grid; grid-template-columns: 6px minmax(0, 1fr); gap: var(--s-4); align-items: baseline; }
   & .pts li::before { content: ""; width: 6px; height: 6px; background: var(--ink); translate: 0 -2px; }
   & .plan .btn { margin-top: auto; justify-content: center; }
-  & .wide { display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); margin-top: var(--s-7); padding-top: var(--s-6); border-top: 1px dashed var(--line-strong); }
+  & .wide { display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); margin-top: var(--s-9); }
   & .wide p { max-width: 52ch; }
   & .wide b { font-weight: 500; }
 }
 @media (max-width: 899px) {
   [data-pattern="sec-pricing-price-boxes-ruled-columns"] .plans { grid-template-columns: minmax(0, 1fr); gap: var(--s-7); }
-  [data-pattern="sec-pricing-price-boxes-ruled-columns"] .plan, [data-pattern="sec-pricing-price-boxes-ruled-columns"] .plan:first-child, [data-pattern="sec-pricing-price-boxes-ruled-columns"] .plan:last-child { padding: 0; border: 0; }
   [data-pattern="sec-pricing-price-boxes-ruled-columns"] .box { height: 144px; }
   [data-pattern="sec-pricing-price-boxes-ruled-columns"] .wide { flex-direction: column; align-items: start; }
 }

@@ -1944,7 +1944,7 @@
    "reveal:stagger",
    "reveal:up"
   ],
-  "summary": "Three offers as columns parted by two dashed rules, each opened by a tinted box with its name at the top and its price at the foot, then square-bulleted points and a button; a third dashed rule runs under them to one plain row that holds a small first offer."
+  "summary": "Three offers as columns on the grid, parted by air, each opened by a tinted box with its name at the top and its price at the foot, then square-bulleted points and a button; one plain row under them, set apart by air, holds a small first offer."
  },
  {
   "id": "sec-pricing-plan-pair-plus-add-on",
