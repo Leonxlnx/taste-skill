@@ -197,6 +197,7 @@ main > .hero--inset-frame {
   .hero--inset-frame > .wrap > .hero-text { min-height: calc(var(--vh100, 100svh) - var(--nav) - var(--s-4) - var(--bar, 0px)); }
   .hero--inset-frame .hero__bg { object-position: var(--ly-pos-phone, var(--ly-pos, 50% 50%)); transform-origin: var(--ly-pos-phone, var(--ly-pos, 50% 50%)); scale: var(--ly-zoom-phone, 1); }   /* --ly-zoom-phone (1 to 1.3) crops the phone frame closer, away from a busy edge */
   .hero--inset-frame .hero__text { gap: var(--s-4); padding: var(--s-7) 20px var(--s-6); }
+  :root:root .hero.hero--inset-frame h1 { font-size: min(var(--lya-h1, var(--ly-h1-xl)), calc(var(--ly-scale, 1) * 36px)); }   /* two lines in the frame */
 }
 
 /* ---------------------------------------------------------------- hero--banner-stack

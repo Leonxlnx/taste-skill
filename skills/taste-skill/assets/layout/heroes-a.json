@@ -320,12 +320,12 @@
     "token": "--ly-h1-xl",
     "size": [
      80,
-     44
+     36
     ],
     "leading": 1.02,
     "lines": [
      2,
-     3
+     2
     ],
     "maxChars": 36,
     "maxCharsAt": {
@@ -353,7 +353,7 @@
    },
    "at390": {
     "hero": "844px tall. Content edges at x 24 and 366.",
-    "h1": "44px on 3 lines. Box 302 × 135px at x 44, y 104.",
+    "h1": "36px on 2 lines. Box 302 × 73px at x 44, y 104.",
     "lead": "18px on 2 lines, 302px wide.",
     "picture": "397 × 896px at x -3, y -68."
    },
