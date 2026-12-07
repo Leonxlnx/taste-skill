@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-careers-role-table-that-fades</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-careers-role-table-that-fades: a centred heading, then the first roles as a table of four columns on the page
+   grid, line to line: the title (the link), the team, the place, and an arrow. No rules: a row is 64px of space and its title
+   takes an underline under the pointer. The list is cut on purpose: its last row fades into the ground, and the pill under it
+   says how many roles there are in all. On a phone a row is the title over team and place. */
+[data-pattern="sec-careers-role-table-that-fades"] {
+  & .head { display: grid; justify-items: center; text-align: center; margin-bottom: var(--head-gap); }
+  & h2 { max-width: 16ch; }
+  & .roles { margin: 0; padding: 0; list-style: none; -webkit-mask-image: linear-gradient(#000 calc(100% - 96px), transparent); mask-image: linear-gradient(#000 calc(100% - 96px), transparent); }
+  & .roles a { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: stretch; min-height: 64px; padding: var(--s-3) 0; color: inherit; text-decoration: none; }
+  & .roles a:hover b { text-decoration-color: currentColor; }
+  & .roles a:focus-visible { outline: 2px solid var(--action); outline-offset: -2px; }
+  & .roles a > * { display: flex; align-items: center; }
+  & .roles b { grid-column: span 5; font-size: var(--t-card); font-weight: 500; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: .2em; transition: text-decoration-color var(--m-state) var(--m-ease); }
+  & .roles span { grid-column: span 3; color: var(--muted); }
+  & .roles i { font-style: normal; justify-content: end; transition: translate var(--m-state) var(--m-ease); }
+  & .roles a:hover i { translate: 3px 0; }
+  & .more { display: grid; justify-items: center; margin-top: var(--s-4); }
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-careers-role-table-that-fades"] .head { justify-items: start; text-align: left; }
+  [data-pattern="sec-careers-role-table-that-fades"] .roles a { grid-template-columns: minmax(0, 1fr) 24px; row-gap: 2px; padding: var(--s-4) 0; }
+  [data-pattern="sec-careers-role-table-that-fades"] .roles b { grid-column: 1; }
+  [data-pattern="sec-careers-role-table-that-fades"] .roles span { grid-column: 1; font-size: var(--t-small); }
+  [data-pattern="sec-careers-role-table-that-fades"] .roles i { grid-column: 2; grid-row: 1 / span 3; }
+  [data-pattern="sec-careers-role-table-that-fades"] .more { justify-items: stretch; }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="roles" data-pattern="sec-careers-role-table-that-fades" data-align="centre" class="brand-sw ground-base">
+  <div class="wrap">
+    <div class="head"><h2 data-reveal="lines">Come and build the close with us</h2></div>
+    <ul class="roles" data-reveal="stagger">
+      <li><a href="#roles"><b>Senior backend engineer</b><span>Ledger</span><span>Lisbon or remote</span><i aria-hidden="true">&rarr;</i></a></li>
+      <li><a href="#roles"><b>Product designer</b><span>Close workflow</span><span>Lisbon</span><i aria-hidden="true">&rarr;</i></a></li>
+      <li><a href="#roles"><b>Implementation lead</b><span>Customers</span><span>London</span><i aria-hidden="true">&rarr;</i></a></li>
+      <li><a href="#roles"><b>Staff data engineer</b><span>Reporting</span><span>Remote, EU</span><i aria-hidden="true">&rarr;</i></a></li>
+      <li><a href="#roles"><b>Account executive</b><span>Sales</span><span>London</span><i aria-hidden="true">&rarr;</i></a></li>
+      <li aria-hidden="true"><a href="#roles" tabindex="-1"><b>Support engineer</b><span>Customers</span><span>Lisbon</span><i aria-hidden="true">&rarr;</i></a></li>
+    </ul>
+    <p class="more" data-reveal="up"><a class="btn btn--secondary" href="#roles">See all 14 open roles</a></p>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

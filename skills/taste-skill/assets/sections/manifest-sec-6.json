@@ -423,5 +423,26 @@
    "reveal:stagger"
   ],
   "summary": "A centred heading and one line, then the roles as a loose three-column grid without boxes or rules: department, the title in the display face, the place."
+ },
+ {
+  "id": "sec-careers-role-table-that-fades",
+  "file": "assets/sections/sec-careers-role-table-that-fades.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "careers",
+  "needs": {
+   "roles": "5-7 with a title, a team and a place",
+   "words": "a heading, the count of all roles"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger",
+   "reveal:up",
+   "hover:title underline and arrow"
+  ],
+  "summary": "A centred heading over a rule-free table of roles (title, team, place, arrow) running line to line on the 12 columns; the last row fades into the ground and a button names the full count."
  }
 ]
