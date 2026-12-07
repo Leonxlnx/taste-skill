@@ -40,6 +40,27 @@
    "summary": "On the dark ground, centred: the name small, then every place the house has as one run of large light type, parted by dots and wrapping over two or three centred lines; each name is a link, and one not yet open carries a small word after it. Hovering one name dims the others. A row of links and the legal line sit under it."
   },
   {
+   "id": "footer-vertical-name",
+   "part": "footer",
+   "file": "assets/parts/footer-vertical-name.html",
+   "kinds": [
+    "place",
+    "product",
+    "service"
+   ],
+   "needs": {
+    "name": "one or two words, up to about 14 letters",
+    "links": "two or three groups of 3 to 5 links",
+    "legal": "the legal line and two legal links"
+   },
+   "motion": [
+    "reveal:clip",
+    "reveal:stagger",
+    "hover:underline"
+   ],
+   "summary": "The name stands on its side: set in the display face, turned 90 degrees, it runs the whole height of the footer along the left edge and reads from the bottom up. To its right, from the middle of the page, three groups of links, and under them the hours and the legal line. On a phone the name keeps its place at the left at half the size and the groups stack beside it."
+  },
+  {
    "id": "nav-action-block",
    "part": "nav",
    "file": "assets/parts/nav-action-block.html",

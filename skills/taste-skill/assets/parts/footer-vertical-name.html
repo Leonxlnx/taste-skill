@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>footer-vertical-name</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="../sections/sections.css">
+<style data-part>
+/* footer-vertical-name: a two-column band. Column one is as wide as the turned name is tall; the name is one line in
+   vertical writing, rotated so it reads upward, and stretches from the footer's top to its foot. Column two holds
+   the groups on the right half of the 12 columns and the legal row at the foot. */
+[data-part="footer-vertical-name"] {
+  padding-block: 96px var(--s-7); background: var(--bg); color: var(--ink);
+  & .vn { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); min-height: 520px; }
+  & .vn__name { grid-column: 1 / span 3; grid-row: 1 / span 2; justify-self: start; align-self: end; writing-mode: vertical-rl; transform: rotate(180deg); font: var(--display-weight) clamp(112px, 10.5vw, 160px)/.8 var(--font-display); letter-spacing: var(--display-tracking); white-space: nowrap; margin-left: -.06em; }
+  & .vn__groups { grid-column: 7 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); align-content: start; }
+  & .vn__groups h3 { font: 500 var(--t-small)/1.4 var(--font-text); color: var(--muted); margin-bottom: var(--s-3); }
+  & .vn__groups a { display: flex; align-items: center; width: fit-content; min-height: 40px; font-size: 18px; }
+  & .vn__groups a:is(:hover, :focus-visible), & .vn__legal a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+  & .vn__foot { grid-column: 7 / -1; align-self: end; display: grid; gap: var(--s-5); margin-top: var(--s-9); }
+  & .vn__hours span { display: block; }
+  & .vn__hours { font: var(--display-weight) 28px/1.2 var(--font-display); letter-spacing: var(--display-tracking); }
+  & .vn__legal { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s-6); font-size: var(--t-small); color: var(--muted); }
+  & .vn__legal p { margin-right: auto; }
+  & .vn__legal a { display: inline-flex; align-items: center; min-height: 44px; }
+}
+@media (max-width: 1023px) {
+  [data-part="footer-vertical-name"] {
+    & .vn__name { font-size: 104px; grid-column: 1 / span 3; }
+    & .vn__groups, & .vn__foot { grid-column: 4 / -1; }
+  }
+}
+@media (max-width: 639px) {
+  [data-part="footer-vertical-name"] {
+    padding-block: 64px var(--s-6);
+    & .vn { grid-template-columns: 72px minmax(0, 1fr); column-gap: var(--s-5); min-height: 0; }
+    & .vn__name { grid-column: 1; font-size: 72px; }
+    & .vn__groups { grid-column: 2; grid-template-columns: 1fr; row-gap: var(--s-6); }
+    & .vn__groups a { min-height: 44px; }
+    & .vn__foot { grid-column: 2; margin-top: var(--s-8); }
+    & .vn__hours { font-size: 22px; }
+    & .vn__legal p { flex-basis: 100%; margin-bottom: var(--s-2); }
+  }
+}
+</style>
+<style data-demo>
+/* the stand-in page around the part: not part of it */
+.demo-last { padding-block: var(--padt); background: var(--bg); color: var(--ink); }
+.demo-last h2 { max-width: 18ch; }
+.demo-last p { margin-top: var(--s-5); max-width: 56ch; color: var(--muted); }
+
+</style>
+</head>
+<body class="brand-studio ground-base">
+<main id="top">
+  <section class="demo-last ground-surface"><div class="wrap"><h2>The spring show opens on 6 March</h2><p>Eleven painters from the west coast, in all four rooms.</p></div></section>
+</main>
+<footer data-part="footer-vertical-name">
+  <div class="wrap vn">
+    <a class="vn__name" href="#top" data-reveal="clip">Galleri Nord</a>
+    <div class="vn__groups" data-reveal="stagger">
+      <div><h3>Now</h3><div><a href="#shows">Exhibitions</a></div><div><a href="#artists">Artists</a></div><div><a href="#events">Evenings</a></div></div>
+      <div><h3>Gallery</h3><div><a href="#about">About</a></div><div><a href="#rooms">The rooms</a></div><div><a href="#press">Press</a></div><div><a href="#contact">Contact</a></div></div>
+      <div><h3>Follow</h3><div><a href="#letter">Newsletter</a></div><div><a href="#instagram">Instagram</a></div><div><a href="#artsy">Artsy</a></div></div>
+    </div>
+    <div class="vn__foot">
+      <p class="vn__hours"><span>Open Wednesday to Sunday,</span> <span>11 to 17. Entry is free.</span></p>
+      <div class="vn__legal">
+        <p>© 2026 Galleri Nord, Bergen</p>
+        <a href="#privacy">Privacy</a>
+        <a href="#imprint">Imprint</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
