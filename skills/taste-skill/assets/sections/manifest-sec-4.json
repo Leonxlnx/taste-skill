@@ -344,5 +344,27 @@
       "reveal:up"
     ],
     "summary": "The heading and a line in the left five columns; in the right six five rows, each a plain label and one large figure in the display face whose left edge sits on one column line at half the block's width, so the figures read down like a ledger. No rules and no boxes: space between rows and the shared edge do the work."
+  },
+  {
+    "id": "sec-figures-percentages-beside-what-they-rest-on",
+    "file": "assets/sections/sec-figures-percentages-beside-what-they-rest-on.html",
+    "kinds": [
+      "software",
+      "tech",
+      "service"
+    ],
+    "form": "figures",
+    "needs": {
+      "figures": "3 percentages with a one-line label each",
+      "evidence": "5 short lines on how they were measured, the period and who checked",
+      "source": "one line on where the method is published",
+      "heading": "up to 6 words"
+    },
+    "motion": [
+      "reveal:count",
+      "reveal:lines",
+      "reveal:stagger"
+    ],
+    "summary": "A heading, then a split: three percentages one under another on the left, each with its label beside it on the baseline; on the right five columns a quiet filled panel saying what the numbers rest on, five short lines each with a tick from the kit's icon set, and the source under them. The panel is the point."
   }
 ]
