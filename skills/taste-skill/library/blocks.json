@@ -1,8 +1,8 @@
 {
  "note": "The small building blocks the skill ships, one line each, for an own idea (idea-check.mjs, library.mjs blocks). Written by scripts/blocks-index.mjs from the files themselves; never edit by hand, run it again after a section, attribute, part or example is added.",
- "count": 552,
+ "count": 562,
  "types": {
-  "section": 327,
+  "section": 337,
   "recipe": 42,
   "scene": 40,
   "moment": 18,
@@ -3232,6 +3232,305 @@
    ],
    "form": "testimonial",
    "needs": []
+  },
+  {
+   "id": "sec-product-tour-chapter-track-under-window",
+   "type": "section",
+   "does": "A tour played like a film with chapters: the h2 and one line over one app window across the wrap, and under it the window's chapter track, one segment per chapter as wide as...",
+   "keywords": [
+    "steps",
+    "toggle",
+    "loop",
+    "photo",
+    "ui",
+    "product",
+    "tour",
+    "chapter",
+    "track",
+    "window",
+    "played",
+    "film",
+    "line",
+    "across",
+    "wrap"
+   ],
+   "where": "assets/sections/sec-product-tour-chapter-track-under-window.html",
+   "fits": [
+    "software",
+    "tech",
+    "service"
+   ],
+   "form": "product-tour",
+   "needs": [
+    "ui"
+   ]
+  },
+  {
+   "id": "sec-product-tour-window-sidebar-as-tabs",
+   "type": "section",
+   "does": "The product tours itself: one app window on columns 1 to 9 whose own side bar is the control, its items real tabs that change the main pane.",
+   "keywords": [
+    "toggle",
+    "ui",
+    "product",
+    "tour",
+    "window",
+    "sidebar",
+    "tab",
+    "column",
+    "whose",
+    "control",
+    "item",
+    "change"
+   ],
+   "where": "assets/sections/sec-product-tour-window-sidebar-as-tabs.html",
+   "fits": [
+    "software",
+    "service",
+    "place"
+   ],
+   "form": "product-tour",
+   "needs": [
+    "ui"
+   ]
+  },
+  {
+   "id": "sec-product-tour-display-word-tabs",
+   "type": "section",
+   "does": "The tabs are the type: a plain h2 and one line, then the product's three parts as three display words of about 150px set across the wrap from edge to edge, the open one in full...",
+   "keywords": [
+    "toggle",
+    "ui",
+    "product",
+    "tour",
+    "display",
+    "word",
+    "tab",
+    "plain",
+    "line",
+    "across",
+    "wrap",
+    "edge"
+   ],
+   "where": "assets/sections/sec-product-tour-display-word-tabs.html",
+   "fits": [
+    "software",
+    "product",
+    "service"
+   ],
+   "form": "product-tour",
+   "needs": [
+    "ui"
+   ]
+  },
+  {
+   "id": "sec-product-tour-keys-as-tabs",
+   "type": "section",
+   "does": "A keyboard-first product toured by its keys: the h2 and one line on the left, four key caps with a word under each on the heading's foot line at the right.",
+   "keywords": [
+    "letters",
+    "toggle",
+    "ui",
+    "product",
+    "tour",
+    "key",
+    "tab",
+    "keyboard",
+    "toured",
+    "line",
+    "left",
+    "cap",
+    "word"
+   ],
+   "where": "assets/sections/sec-product-tour-keys-as-tabs.html",
+   "fits": [
+    "software",
+    "tech"
+   ],
+   "form": "product-tour",
+   "needs": [
+    "ui"
+   ]
+  },
+  {
+   "id": "sec-product-tour-phone-between-choices",
+   "type": "section",
+   "does": "An app toured on one phone: a centred h2, then two choices in columns 1 to 4 set toward the phone, one phone screen with a thin frame in columns 5 to 8, and two choices in...",
+   "keywords": [
+    "toggle",
+    "ui",
+    "product",
+    "tour",
+    "phone",
+    "choice",
+    "toured",
+    "centred",
+    "column",
+    "toward",
+    "screen",
+    "thin"
+   ],
+   "where": "assets/sections/sec-product-tour-phone-between-choices.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "product-tour",
+   "needs": [
+    "ui"
+   ]
+  },
+  {
+   "id": "sec-photo-story-one-photo-three-distances",
+   "type": "section",
+   "does": "One photograph read at three distances: the h2 and one line over a frame across the wrap that holds in the middle of the screen while the photograph closes in on one point in...",
+   "keywords": [
+    "sticky",
+    "scrub",
+    "compare",
+    "photo",
+    "ui",
+    "story",
+    "distance",
+    "photograph",
+    "read",
+    "line",
+    "frame",
+    "across",
+    "wrap",
+    "hold",
+    "middle"
+   ],
+   "where": "assets/sections/sec-photo-story-one-photo-three-distances.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "photo-story",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-photo-story-frames-by-the-hour",
+   "type": "section",
+   "does": "A morning told in four photographs read one at a time, like a roll on a light box: one large square frame in columns 1 to 7.",
+   "keywords": [
+    "mask",
+    "toggle",
+    "type",
+    "photo",
+    "story",
+    "frame",
+    "hour",
+    "morning",
+    "told",
+    "photograph",
+    "read",
+    "time",
+    "roll",
+    "light"
+   ],
+   "where": "assets/sections/sec-photo-story-frames-by-the-hour.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "photo-story",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-photo-story-word-and-photo-lines",
+   "type": "section",
+   "does": "Three words and six photographs set as three full lines from edge to edge: each line a word in the display face about 270px high on the left line and two photographs cut to the...",
+   "keywords": [
+    "mask",
+    "photo",
+    "story",
+    "word",
+    "line",
+    "photograph",
+    "full",
+    "edge",
+    "display",
+    "face",
+    "high",
+    "left"
+   ],
+   "where": "assets/sections/sec-photo-story-word-and-photo-lines.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "photo-story",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-photo-story-growing-frames-by-year",
+   "type": "section",
+   "does": "A history told as four photographs that grow with it: on one foot line across the wrap, each photograph larger than the one before (from two columns and about 240px high to...",
+   "keywords": [
+    "mask",
+    "scale",
+    "photo",
+    "story",
+    "growing",
+    "frame",
+    "year",
+    "history",
+    "told",
+    "photograph",
+    "grow",
+    "foot",
+    "line"
+   ],
+   "where": "assets/sections/sec-photo-story-growing-frames-by-year.html",
+   "fits": [
+    "product",
+    "service",
+    "place"
+   ],
+   "form": "photo-story",
+   "needs": [
+    "photos"
+   ]
+  },
+  {
+   "id": "sec-photo-story-one-view-three-windows",
+   "type": "section",
+   "does": "One wide photograph cut into three tall panels across the wrap, like the view through three windows of one room, the gutters cut out of the one picture.",
+   "keywords": [
+    "scrub",
+    "photo",
+    "ui",
+    "story",
+    "view",
+    "window",
+    "wide",
+    "photograph",
+    "tall",
+    "panel",
+    "across",
+    "wrap",
+    "room"
+   ],
+   "where": "assets/sections/sec-photo-story-one-view-three-windows.html",
+   "fits": [
+    "service",
+    "place"
+   ],
+   "form": "photo-story",
+   "needs": [
+    "photos"
+   ]
   },
   {
    "id": "sec-faq-vertical-tabs-photo-answer",
