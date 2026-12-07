@@ -457,5 +457,30 @@
    "hover:line"
   ],
   "summary": "The people and the door they work behind: the heading beside one line, the street address set large as the subhead, then four people on columns 1, 4, 7 and 10, each a small 3:4 photograph of their hands at work with the name, what they do and a link that books with that person beside it; two a row on a phone."
+ },
+ {
+  "id": "sec-about-claim-overlapping-photo-panel",
+  "file": "assets/sections/sec-about-claim-overlapping-photo-panel.html",
+  "kinds": [
+   "place",
+   "studio",
+   "product"
+  ],
+  "form": "about",
+  "needs": {
+   "claim": "one claim of 5-8 words that holds the whole about (two lines at about 88px)",
+   "photos": "1 wide photograph (2:1) whose top third is calm or dark enough for type",
+   "line": "one sentence of 10-16 words and one link",
+   "demoPhotos": [
+    "assets/photos/img/m62311875-1800.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "scroll:parallax",
+   "hover:line"
+  ],
+  "summary": "One claim laid over the top of one photograph on the dark ground: a centred two-line h2 at about 88px whose second line runs over the darkened top of a wrap-wide 2:1 photograph that drifts inside its frame; under it one sentence on the left line and a link on the right line; on a phone the claim sits above a 4:5 photograph."
  }
 ]
