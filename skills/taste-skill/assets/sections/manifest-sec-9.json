@@ -168,5 +168,33 @@
    "hover:zoom"
   ],
   "summary": "Three goods as three equal upright photographs that touch each other across the columns, each shot in its own light on its own ground; under each the name with its price on one line and one line of what it is; on a phone the three stack as squares with their words under."
+ },
+ {
+  "id": "sec-shop-category-bands-cards-hang-off-the-edge",
+  "file": "assets/sections/sec-shop-category-bands-cards-hang-off-the-edge.html",
+  "kinds": [
+   "product",
+   "place"
+  ],
+  "form": "shop",
+  "needs": {
+   "photos": "6, 1:1 (three a category)",
+   "categories": "2 or 3, each a name, a link with its count and 3 goods (name, price, one line)",
+   "lead": "none",
+   "demoPhotos": [
+    "assets/photos/img/m61664165-1200.webp",
+    "assets/photos/img/m61664789-1200.webp",
+    "assets/photos/img/m61660584-1200.webp",
+    "assets/photos/img/m64480682-1200.webp",
+    "assets/photos/img/m61663184-1200.webp",
+    "assets/photos/img/m106905779-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "hover:zoom"
+  ],
+  "summary": "The shop by category: each category a band in its own flat colour (accent, inverse) carrying only its name and the link to all of it, with a row of three paper cards (square photograph, name and price, one line) that starts in the band and hangs 140px past its lower edge onto the page; on a phone the cards are three short rows and the last hangs off."
  }
 ]
