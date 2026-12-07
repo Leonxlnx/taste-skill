@@ -30,6 +30,7 @@ body:has([data-part="nav-dock-bottom"]) { padding-bottom: 88px; }
   & .dock__fix > * { pointer-events: auto; }
   & .dock { display: flex; align-items: center; gap: var(--s-1); height: 56px; padding: 6px; border-radius: 999px; background: var(--bg); color: var(--ink); }
   & .dock__logo { display: inline-flex; margin-right: var(--s-2); border-radius: 50%; }
+  & .dock__name { display: none; }
   & .dock__badge { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font: 500 22px/1 var(--font-display); }
   & .dock__links { display: flex; }
   & .dock__links a { position: relative; display: inline-flex; align-items: center; height: 44px; padding: 0 var(--s-4); border-radius: 999px; font-size: 15px; font-weight: 500; white-space: nowrap; transition: background-color var(--m-out) var(--m-ease); }
@@ -61,6 +62,22 @@ body:has([data-part="nav-dock-bottom"]) { padding-bottom: 88px; }
     & .dock__panel p { margin-top: var(--s-4); color: var(--muted); font-size: var(--t-small); }
   }
 }
+/* the phone: a dock at the screen's foot lay over the running text of every section it passed (bar-covers, r13
+   kessler), so under 640px it rides at the top as the page's one bar: the name beside the round initial, the menu and
+   the action; the name row that scrolls away goes, and the sheet opens below the bar */
+@media (max-width: 639px) {
+  :root:has([data-part="nav-dock-bottom"]) { --nav: 72px; }
+  :root:has([data-part="nav-dock-bottom"]) body main > :is(.hero, .section--hero)[class] { --bar: 0px; }
+  body:has([data-part="nav-dock-bottom"]) { padding-bottom: 0; }
+  [data-part="nav-dock-bottom"] {
+    position: fixed; z-index: 50;   /* the header itself is the bar: the gate reads a header across the first screen's top */
+    & .dock__top { display: none; }
+    & .dock__fix { position: relative; inset: auto; padding: var(--s-2) var(--gut); }
+    & .dock__name { display: inline; margin-left: var(--s-2); font: 500 18px/1 var(--font-display); }
+    & .dock__logo { align-items: center; color: inherit; }
+    & .dock__panel { inset: calc(100% + var(--s-2)) 0 auto 0; }
+  }
+}
 /* no script: the sheet cannot open; the button goes and the page's footer carries the links */
 @media (scripting: none) { [data-part="nav-dock-bottom"] .dock__menu { display: none; } }
 </style>
@@ -79,7 +96,7 @@ body:has([data-part="nav-dock-bottom"]) { padding-bottom: 88px; }
 @media (max-width: 639px) { .demo-hero { padding-block: 120px 48px; } }
 /* the stand-in hero pads its foot for the dock as a kit hero does (--bar) */
 .demo-hero { padding-bottom: calc(96px + 88px); }
-@media (max-width: 639px) { .demo-hero { padding-bottom: calc(48px + 88px); } }
+@media (max-width: 639px) { .demo-hero { padding-bottom: 48px; } }
 
 </style>
 </head>
@@ -101,7 +118,7 @@ body:has([data-part="nav-dock-bottom"]) { padding-bottom: 88px; }
     <p>Roastery bar open Tuesday to Sunday, 8 to 17.</p>
   </div>
   <div class="dock ground-inverse">
-    <a class="dock__logo" href="#top" aria-label="Halde, to the top"><span class="dock__badge" aria-hidden="true">H</span></a>
+    <a class="dock__logo" href="#top" aria-label="Halde, to the top"><span class="dock__badge" aria-hidden="true">H</span><span class="dock__name" aria-hidden="true">Halde</span></a>
     <nav class="dock__links" aria-label="Main">
       <a href="#coffee">Coffee</a>
       <a href="#subscriptions">Subscriptions</a>
@@ -114,7 +131,7 @@ body:has([data-part="nav-dock-bottom"]) { padding-bottom: 88px; }
   </div>
 </header>
 <main id="top">
-  <section class="demo-hero"><div class="wrap"><h1>Coffee roasted on Fridays, posted on Mondays</h1><p>Six single-origin coffees from farms we visit, roasted in small batches in Leith.</p><a class="btn btn--primary" href="#coffee">See this week's coffees</a></div></section>
+  <section class="demo-hero"><div class="wrap"><h1>Roasted Fridays, posted Mondays</h1><p>Six single-origin coffees from farms we visit, roasted in small batches in Leith.</p><a class="btn btn--primary" href="#coffee">See this week's coffees</a></div></section>
   <section class="demo-next ground-surface" id="coffee"><div class="wrap"><h2>Six coffees, changed with the harvest</h2><p>Each bag names the farm, the lot and the day it left the drum.</p></div></section>
   <section class="demo-next" id="subscriptions"><div class="wrap"><h2>A bag every two weeks</h2><p>Pause or stop from your account whenever you like.</p></div></section>
   <section class="demo-next ground-surface" id="guides"><div class="wrap"><h2>Brew guides for five methods</h2><p>Ratios, grind and timing for filter, press, moka, espresso and cold brew.</p></div></section>

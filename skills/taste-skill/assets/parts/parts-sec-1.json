@@ -484,7 +484,7 @@
     "hover:fill",
     "menu:sheet-from-below"
    ],
-   "summary": "No bar at the top, only the name in the left corner and one quiet word in the right, both scrolling away with the page: the navigation is a dark pill docked at the bottom centre of the screen, with the round initial, three or four links, and the one action; the link of the section on view carries a short line. On a phone the dock spans the width and its menu opens upward as a rounded sheet."
+   "summary": "No bar at the top, only the name in the left corner and one quiet word in the right, both scrolling away with the page: the navigation is a dark pill docked at the bottom centre of the screen, with the round initial, three or four links, and the one action; the link of the section on view carries a short line. On a phone (under 640px) the dock rides at the top as the page's one bar, the name beside the initial, and its menu opens below it as a rounded sheet: at the foot it lay over the running text (bar-covers)."
   },
   {
    "id": "nav-edge-tab",
