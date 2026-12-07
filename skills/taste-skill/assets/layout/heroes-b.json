@@ -315,7 +315,7 @@
    "name": "Object stage under centred words",
    "from": "Hardware, product and device makers that centre the product's name, one line and two pills at the top and stand the product large beneath on a seamless ground, its base on the fold",
    "demo": "hero-object-stage.html",
-   "job": "The product's name as the h1 (60px, one line) with one line and two pills centred at the top, then the product itself large beneath on the page's ground: a cut-out or a render with its floor shadow, never boxed, about 70% of the width, its base on the fold.",
+   "job": "The product's name as the h1 (60px, one line) with one line and two pills centred at the top, then the product itself large beneath on the page's ground: a cut-out or a render with its floor shadow, never boxed, about two thirds of the width, its base 24px over the fold.",
    "types": {
     "product": 3,
     "gaming": 1,
@@ -342,14 +342,14 @@
    },
    "grid": {
     "words": "centred, the h1 at most 16em, the lead at most 40em (one or two lines), two pills 24px under it",
-    "object": "centred, at most 1000px wide (69% at 1440), from 32px under the pills to the fold; the image anchored at its foot so the base and shadow sit on the fold",
+    "object": "a picture box across the container (a wide picture reaches both container lines) from 32px under the pills to 24px over the fold (a picture that is not full bleed ends on the hero's content line); the render held whole in it (object-fit: contain, anchored at its foot), about 950px drawn at 1440",
     "below": "a phone keeps the order (name, line, pills, object at the wrap's width, centred in the space left); a tall tablet ends the hero at 56vw + 360px"
    },
    "at1440": {
     "hero": "900px tall. Content edges at x 80 and 1360.",
     "h1": "58px on 1 line (60 × the pairing's 0.96). Box 800 × 60px at x 320, y 136.",
     "lead": "20px on 2 lines. Box 800 × 60px at x 320, y 212.",
-    "object": "1000 × 564px centred, from y 372 to the fold."
+    "object": "box 1280 × 502px from y 374 to 876; the bike drawn about 844px wide (66% of the container), its base and shadow on the box's foot."
    },
    "at390": {
     "hero": "844px tall. Content edges at x 24 and 366.",

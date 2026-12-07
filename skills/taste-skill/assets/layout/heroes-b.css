@@ -197,22 +197,23 @@ main > .hero--prompt-centre > .wrap { flex: 1 1 auto; justify-content: center; }
 
 /* ------------------------------------------------------------ object-stage
    The product's name and one line centred at the top, two pills, and the product itself large beneath on the
-   page's ground (a cut-out or a render with its floor shadow, never boxed): 1000px wide at 1440 (69%), its base on
-   the fold. A phone gives it the width (92%) under the words. */
-main > .hero--object-stage { height: clamp(calc(var(--vh100, 100svh) * .72 + 2px), calc(56vw + 360px), var(--vh100, 100svh)); min-height: 640px; padding: calc(var(--nav) + var(--s-8)) 0 0; overflow: hidden; }
+   page's ground (a cut-out or a render with its floor shadow, never boxed): the picture's box spans the container
+   (a wide picture reaches both container lines, SR-6 T6) and holds the render whole (object-fit: contain, its base on
+   the box's foot), about 950px drawn at 1440; the box ends 24px over the fold (SR-1 T4: a picture that is not full
+   bleed ends on the hero's content line). A phone gives it the width under the words. */
+main > .hero--object-stage { height: clamp(calc(var(--vh100, 100svh) * .72 + 2px), calc(56vw + 360px), var(--vh100, 100svh)); min-height: 640px; padding: calc(var(--nav) + var(--s-8)) 0 var(--s-6); overflow: hidden; }
 .hero--object-stage > .wrap { height: 100%; }
 .hero--object-stage .hero__in { height: 100%; align-items: center; text-align: center; }
 :root .hero.hero--object-stage h1 { font-size: var(--hb-h1-stage); line-height: 1.04; width: auto; max-width: 16em; margin-inline: auto; letter-spacing: -0.025em; }
 .hero--object-stage .hero__lead { margin: var(--s-4) auto 0; max-width: 40em; }
 .hero--object-stage .btn-row { justify-content: center; margin-top: var(--s-5); }
-.hb-stage { position: relative; flex: 1 1 auto; min-height: 0; width: min(100%, 1000px); margin-top: var(--s-6); }
-.hb-stage > img { position: absolute; left: 50%; bottom: -2%; translate: -50% 0; width: 100%; height: auto; max-height: 100%; object-fit: contain; object-position: 50% 100%; }
-@media (max-width: 1023px) { .hb-stage { width: 100%; } }
+.hb-stage { position: relative; flex: 1 1 auto; min-height: 0; width: 100%; margin-top: var(--s-6); }
+.hb-stage > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
 @media (max-width: 639px) {
   main > .hero--object-stage { height: auto; min-height: var(--vh100, 100svh); padding-top: calc(var(--nav) + var(--s-7)); }
-  .hero--object-stage .hero__in { min-height: calc(var(--vh100, 100svh) - var(--nav) - var(--s-7)); }
+  .hero--object-stage .hero__in { min-height: calc(var(--vh100, 100svh) - var(--nav) - var(--s-7) - var(--s-6)); }
   .hb-stage { min-height: 220px; margin-top: var(--s-5); }
-  .hb-stage > img { top: 50%; bottom: auto; translate: -50% -50%; }
+  .hb-stage > img { object-position: 50% 50%; }
 }
 
 /* ------------------------------------------------------------ object-flank
