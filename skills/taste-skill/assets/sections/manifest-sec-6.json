@@ -497,5 +497,25 @@
    "sticky:the words stay beside the list from 1024"
   ],
   "summary": "The heading, dates and ticket button at the left, held in view; at the right the whole line-up as a dense two-column register: index in brackets, name, country code."
+ },
+ {
+  "id": "sec-events-names-as-a-paragraph",
+  "file": "assets/sections/sec-events-names-as-a-paragraph.html",
+  "kinds": [
+   "culture",
+   "service",
+   "software",
+   "place"
+  ],
+  "form": "events",
+  "needs": {
+   "names": "12-24 names",
+   "words": "a heading, a link"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up"
+  ],
+  "summary": "A heading and a link, then the speakers' names set as one running paragraph in a light display weight, parted by thin upright bars, ending in and many more."
  }
 ]
