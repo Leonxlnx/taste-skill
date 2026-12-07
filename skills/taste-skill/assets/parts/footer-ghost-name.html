@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>footer-ghost-name</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="../sections/sections.css">
+<style data-part>
+/* footer-ghost-name: the word is one SVG text stretched to the content width with textLength, so it meets both
+   edges at every width. Its fill is the ink at 7% over the ground (11% under the pointer). The SVG's box is 16%
+   shorter than the letters, so the footer's edge crops their feet. Never the only place the name appears. */
+[data-part="footer-ghost-name"] {
+  padding-top: 112px; background: var(--bg); color: var(--ink); overflow: clip;
+  & .gn { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  & .gn__say { grid-column: 1 / span 5; font: var(--display-weight) 28px/1.25 var(--font-display); letter-spacing: var(--display-tracking); max-width: 20ch; text-wrap: balance; }
+  & .gn__links { display: grid; justify-items: start; font-size: 15px; margin-top: -8px; }
+  & .gn__links--a { grid-column: 8 / span 2; }
+  & .gn__links--b { grid-column: 11 / -1; }
+  & .gn a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); }
+  & .gn a:is(:hover, :focus-visible) { color: var(--ink); text-decoration: underline; text-underline-offset: .25em; }
+  & .gn__legal { grid-column: 1 / -1; margin-top: 104px; font-size: var(--t-small); color: var(--muted); }
+  & .gn__word { grid-column: 1 / -1; margin-top: var(--s-5); display: block; }
+  & .gn__word svg { display: block; width: 100%; height: auto; overflow: visible; }
+  & .gn__word text { font: 800 200px/1 var(--font-display); fill: color-mix(in oklab, var(--ink) 7%, var(--bg)); transition: fill var(--m-sheet) var(--m-ease); }
+  & .gn__word:hover text { fill: color-mix(in oklab, var(--ink) 11%, var(--bg)); }
+}
+@media (max-width: 1023px) {
+  [data-part="footer-ghost-name"] {
+    padding-top: 72px;
+    & .gn__say { grid-column: 1 / -1; }
+    & .gn__links { margin-top: 48px; }
+    & .gn__links--a { grid-column: 1 / span 6; }
+    & .gn__links--b { grid-column: 7 / -1; }
+    & .gn__legal { margin-top: 56px; }
+  }
+}
+@media (max-width: 639px) {
+  [data-part="footer-ghost-name"] {
+    padding-top: 56px;
+    & .gn__say { font-size: 24px; }
+    & .gn__legal { margin-top: 40px; }
+    & .gn__word { margin-top: var(--s-4); }
+  }
+}
+@media (prefers-reduced-motion: reduce) { [data-part="footer-ghost-name"] .gn__word text { transition: none; } }
+</style>
+<style data-demo>
+/* the stand-in page around the part: not part of it */
+.demo-last { padding-block: var(--padt); background: var(--bg); color: var(--ink); }
+.demo-last h2 { max-width: 18ch; }
+.demo-last p { margin-top: var(--s-5); max-width: 56ch; color: var(--muted); }
+
+</style>
+</head>
+<body class="brand-sw ground-base">
+<main id="top">
+  <section class="demo-last"><div class="wrap"><h2>Close the month in four days</h2><p>Ledgerline reconciles every account overnight and shows what is left to sign off.</p></div></section>
+</main>
+<footer data-part="footer-ghost-name" class="ground-inverse">
+  <div class="wrap gn">
+    <p class="gn__say">Month-end close for finance teams of five to fifty.</p>
+    <nav class="gn__links gn__links--a" aria-label="Product" data-reveal="stagger">
+      <span><a href="#product">Product</a></span>
+      <span><a href="#pricing">Pricing</a></span>
+      <span><a href="#security">Security</a></span>
+      <span><a href="#changelog">Changelog</a></span>
+    </nav>
+    <nav class="gn__links gn__links--b" aria-label="Company" data-reveal="stagger">
+      <span><a href="#docs">Docs</a></span>
+      <span><a href="#customers">Customers</a></span>
+      <span><a href="#careers">Careers</a></span>
+      <span><a href="#privacy">Privacy</a></span>
+    </nav>
+    <p class="gn__legal">© 2026 Ledgerline GmbH, Hamburg</p>
+    <div class="gn__word" aria-hidden="true">
+      <svg viewBox="0 0 1000 126"><text x="0" y="148" textLength="1000" lengthAdjust="spacingAndGlyphs">Ledgerline</text></svg>
+    </div>
+  </div>
+</footer>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

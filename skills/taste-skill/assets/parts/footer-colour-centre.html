@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion data-temper="lively">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>footer-colour-centre</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="../sections/sections.css">
+<style data-part>
+/* footer-colour-centre: the footer takes the brand ground (class ground-brand on the footer). Three columns on the page
+   grid: links columns 1 to 3, the name and its line centred in columns 4 to 9, links columns 10 to 12 as a block
+   pushed to the right edge with its lines left-aligned. The legal row follows 88px lower. */
+[data-part="footer-colour-centre"] {
+  padding-block: 104px var(--s-5); background: var(--bg); color: var(--ink);
+  & .cf { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; }
+  & .cf__links { display: grid; font-size: 16px; font-weight: 500; }
+  & .cf__links--a { grid-column: 1 / span 3; grid-row: 1; justify-self: start; }
+  & .cf__links--b { grid-column: 10 / -1; grid-row: 1; justify-self: end; }
+  & .cf a { display: inline-flex; align-items: center; min-height: 44px; }
+  & .cf a:not(.cf__name):is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .25em; }
+  & .cf__mid { grid-column: 4 / span 6; grid-row: 1; text-align: center; display: grid; justify-items: center; }
+  & .cf__name { font: var(--display-weight) clamp(56px, 7.6vw, 112px)/1 var(--font-display); letter-spacing: var(--display-tracking); white-space: nowrap; }
+  & .cf__mid p { margin-top: var(--s-4); max-width: 30ch; font-size: var(--t-lead); text-wrap: balance; }
+  & .cf__legal { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s-6); margin-top: 88px; font-size: var(--t-small); }
+  & .cf__legal p { margin-right: auto; }
+}
+@media (max-width: 899px) {
+  [data-part="footer-colour-centre"] {
+    padding-top: 72px;
+    & .cf__mid { grid-column: 1 / -1; }
+    & .cf__links { grid-row: 2; margin-top: 48px; }
+    & .cf__links--a { grid-column: 1 / span 6; }
+    & .cf__links--b { grid-column: 7 / -1; justify-self: start; }
+    & .cf__legal { margin-top: 56px; }
+  }
+}
+@media (max-width: 639px) {
+  [data-part="footer-colour-centre"] {
+    padding-top: 56px;
+    & .cf__mid { text-align: left; justify-items: start; }
+    & .cf__legal { gap: 0 var(--s-5); margin-top: 40px; }
+    & .cf__legal p { flex-basis: 100%; min-height: 36px; display: flex; align-items: center; }
+  }
+}
+</style>
+<style data-demo>
+/* the stand-in page around the part: not part of it */
+.demo-last { padding-block: var(--padt); background: var(--bg); color: var(--ink); }
+.demo-last h2 { max-width: 18ch; }
+.demo-last p { margin-top: var(--s-5); max-width: 56ch; color: var(--muted); }
+
+</style>
+</head>
+<body class="brand-product ground-base">
+<main id="top">
+  <section class="demo-last"><div class="wrap"><h2>Twelve cans, on your step by Friday</h2><p>Order by Tuesday night. Skip a week or stop whenever you like.</p></div></section>
+</main>
+<footer data-part="footer-colour-centre" class="ground-brand">
+  <div class="wrap cf">
+      <div class="cf__mid" data-reveal="up">
+        <a class="cf__name" href="#top">Pip Soda</a>
+        <p>Fruit, bubbles and nothing you cannot say out loud.</p>
+      </div>
+      <nav class="cf__links cf__links--a" aria-label="Shop">
+        <span><a href="#flavours">Flavours</a></span>
+        <span><a href="#mixed-box">The mixed box</a></span>
+        <span><a href="#subscribe">Subscribe</a></span>
+        <span><a href="#stockists">Find a shop</a></span>
+      </nav>
+      <nav class="cf__links cf__links--b" aria-label="Company">
+        <span><a href="#story">Our story</a></span>
+        <span><a href="#ingredients">Ingredients</a></span>
+        <span><a href="#wholesale">Wholesale</a></span>
+        <span><a href="#contact">Say hello</a></span>
+      </nav>
+    <div class="cf__legal">
+    <p>© 2026 Pip Drinks Ltd, Bristol</p>
+    <a href="#instagram">Instagram</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#terms">Terms</a>
+    </div>
+  </div>
+</footer>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

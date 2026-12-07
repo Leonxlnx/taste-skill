@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>footer-services-list</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="../sections/sections.css">
+<style data-part>
+/* footer-services-list: a 12-column band. Small links columns 1 to 2, services columns 4 to 8, contact columns 10
+   to 12. A service row is 64px tall, the word at 32px in the display face and the arrow at the row's end; rows are
+   parted by their height alone. */
+[data-part="footer-services-list"] {
+  padding-block: 96px var(--s-5); background: var(--bg); color: var(--ink);
+  & .sl { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  & .sl__site { grid-column: 1 / span 2; grid-row: 1; display: grid; justify-items: start; font-size: 15px; margin-top: 10px; }
+  & .sl__name { font-weight: 600; }
+  & .sl__site a, & .sl__legal a, & .sl__contact a { display: inline-flex; align-items: center; min-height: 44px; }
+  & .sl__site a:not(.sl__name) { color: var(--muted); }
+  & :is(.sl__site, .sl__legal, .sl__contact) a:is(:hover, :focus-visible) { color: var(--ink); text-decoration: underline; text-underline-offset: .25em; }
+  & .sl__services { grid-column: 4 / span 5; grid-row: 1; display: grid; }
+  & .sl__services a { display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); min-height: 64px; font: var(--display-weight) 32px/1.15 var(--font-display); letter-spacing: var(--display-tracking); }
+  & .sl__services .arw { flex: none; width: 24px; height: 24px; color: var(--muted); transition: transform var(--m-state) var(--m-ease), color var(--m-state) var(--m-ease); }
+  & .sl__services a:is(:hover, :focus-visible) .arw { transform: translateX(8px); color: var(--ink); }
+  & .sl__contact { grid-column: 10 / -1; grid-row: 1; margin-top: 10px; font-size: 15px; line-height: 1.6; color: var(--muted); }
+  & .sl__contact a { color: var(--ink); font-weight: 500; }
+  & .sl__legal { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s-6); margin-top: 96px; font-size: var(--t-small); color: var(--muted); }
+  & .sl__legal p { margin-right: auto; }
+}
+@media (max-width: 1023px) {
+  [data-part="footer-services-list"] {
+    padding-top: 72px;
+    & .sl__services { grid-column: 1 / -1; grid-row: 1; }
+    & .sl__site { grid-column: 1 / span 6; grid-row: 2; margin-top: 56px; }
+    & .sl__contact { grid-column: 7 / -1; grid-row: 2; margin-top: 56px; }
+    & .sl__legal { margin-top: 64px; }
+  }
+}
+@media (max-width: 639px) {
+  [data-part="footer-services-list"] {
+    padding-top: 56px;
+    & .sl__services a { font-size: 28px; min-height: 60px; }
+    & .sl__site { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; column-gap: var(--s-5); margin-top: 40px; }
+    & .sl__site span:first-child { grid-column: 1 / -1; }
+    & .sl__contact { grid-column: 1 / -1; grid-row: 3; margin-top: var(--s-5); }
+    & .sl__legal { margin-top: 48px; gap: 0 var(--s-5); }
+    & .sl__legal p { flex-basis: 100%; min-height: 36px; display: flex; align-items: center; }
+  }
+}
+@media (prefers-reduced-motion: reduce) { [data-part="footer-services-list"] .sl__services .arw { transition: none; } }
+</style>
+<style data-demo>
+/* the stand-in page around the part: not part of it */
+.demo-last { padding-block: var(--padt); background: var(--bg); color: var(--ink); }
+.demo-last h2 { max-width: 18ch; }
+.demo-last p { margin-top: var(--s-5); max-width: 56ch; color: var(--muted); }
+
+</style>
+</head>
+<body class="brand-service ground-base">
+<main id="top">
+  <section class="demo-last ground-surface"><div class="wrap"><h2>A fixed fee, agreed before we start</h2><p>The first half hour costs nothing and commits you to nothing.</p></div></section>
+</main>
+<footer data-part="footer-services-list">
+  <div class="wrap sl">
+    <nav class="sl__services" aria-label="Services" data-reveal="stagger">
+      <div><a href="#wills"><span>Wills</span><svg class="arw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
+      <div><a href="#probate"><span>Probate</span><svg class="arw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
+      <div><a href="#power-of-attorney"><span>Power of attorney</span><svg class="arw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
+      <div><a href="#property"><span>Buying a home</span><svg class="arw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
+    </nav>
+    <nav class="sl__site" aria-label="Site">
+      <span><a class="sl__name" href="#top">Marlow &amp; Reed</a></span>
+      <span><a href="#people">People</a></span>
+      <span><a href="#fees">Fees</a></span>
+      <span><a href="#guides">Guides</a></span>
+      <span><a href="#complaints">Complaints</a></span>
+    </nav>
+    <div class="sl__contact">
+      <p>Solicitors in Norwich, by the market. Monday to Friday, nine to five.</p>
+      <a href="mailto:hello@marlowreed.co.uk">hello@marlowreed.co.uk</a>
+    </div>
+    <div class="sl__legal">
+      <p>© 2026 Marlow &amp; Reed LLP. Regulated by the Solicitors Regulation Authority.</p>
+      <a href="#privacy">Privacy</a>
+      <a href="#terms">Terms</a>
+    </div>
+  </div>
+</footer>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

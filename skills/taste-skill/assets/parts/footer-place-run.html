@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion data-type="place">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>footer-place-run</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="../sections/sections.css">
+<style data-part>
+/* footer-place-run: a centred band on the inverse ground. The run is one paragraph of links in the display face at
+   a size that keeps 8 to 12 names on two or three lines; a dot stands between two names (drawn on the link, so no
+   line starts with one that belongs to the name before it). */
+[data-part="footer-place-run"] {
+  padding-block: 112px var(--s-6); background: var(--bg); color: var(--ink); text-align: center;
+  & .pr__name { display: inline-flex; align-items: center; min-height: 44px; font: var(--display-weight) 24px/1 var(--font-display); letter-spacing: .01em; }
+  & .pr__run { margin: var(--s-8) auto 0; max-width: 1120px; font: 300 clamp(40px, 4.3vw, 62px)/1.28 var(--font-display); letter-spacing: var(--display-tracking); text-wrap: balance; }
+  & .pr__run span { white-space: nowrap; }
+  & .pr__run a { text-decoration: none; transition: opacity var(--m-state) var(--m-ease); }
+  & .pr__run span:not(:last-child)::after { content: "\00B7"; margin-inline: .32em; color: var(--accent); }
+  & .pr__run small { margin-left: .5em; font: 500 var(--t-small)/1 var(--font-text); letter-spacing: 0; color: var(--accent); vertical-align: .9em; }
+  & .pr__run:has(a:hover) a:not(:hover) { opacity: .45; }
+  & .pr__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--s-7); margin-top: 88px; font-size: 15px; font-weight: 500; }
+  & .pr__links a, & .pr__legal a { display: inline-flex; align-items: center; min-height: 44px; }
+  & :is(.pr__links, .pr__legal) a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .25em; }
+  & .pr__legal { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 var(--s-6); margin-top: var(--s-6); font-size: var(--t-small); color: var(--muted); }
+}
+@media (max-width: 639px) {
+  [data-part="footer-place-run"] {
+    padding-top: 72px; text-align: left;
+    & .pr__run { margin-top: var(--s-6); font-size: 36px; line-height: 1.24; text-wrap: wrap; }
+    & .pr__links { justify-content: flex-start; margin-top: 56px; gap: 0 var(--s-6); }
+    & .pr__legal { justify-content: flex-start; margin-top: var(--s-5); gap: 0 var(--s-5); }
+    & .pr__legal p { flex-basis: 100%; margin-bottom: var(--s-2); }
+  }
+}
+@media (prefers-reduced-motion: reduce) { [data-part="footer-place-run"] .pr__run a { transition: none; } }
+</style>
+<style data-demo>
+/* the stand-in page around the part: not part of it */
+.demo-last { padding-block: var(--padt); background: var(--bg); color: var(--ink); }
+.demo-last h2 { max-width: 18ch; }
+.demo-last p { margin-top: var(--s-5); max-width: 56ch; color: var(--muted); }
+
+</style>
+</head>
+<body class="brand-place ground-base">
+<main id="top">
+  <section class="demo-last"><div class="wrap"><h2>Three hours of heat, cold and quiet</h2><p>Sauna, plunge and a long rest by the water, from 390 kroner.</p></div></section>
+</main>
+<footer data-part="footer-place-run" class="ground-inverse">
+  <div class="wrap">
+    <a class="pr__name" href="#top">Varme Badehus</a>
+    <p class="pr__run" data-reveal="up">
+      <span><a href="#oslo">Oslo</a></span>
+      <span><a href="#bergen">Bergen</a></span>
+      <span><a href="#tromso">Tromsø</a></span>
+      <span><a href="#stavanger">Stavanger</a></span>
+      <span><a href="#aarhus">Aarhus</a></span>
+      <span><a href="#malmo">Malmö</a></span>
+      <span><a href="#gothenburg">Gothenburg</a></span>
+      <span><a href="#helsinki">Helsinki</a></span>
+      <span><a href="#reykjavik">Reykjavík</a><small>from May</small></span>
+    </p>
+    <div class="pr__links">
+      <a href="#book">Book a session</a>
+      <a href="#gift">Gift cards</a>
+      <a href="#members">Membership</a>
+      <a href="#work">Work with us</a>
+      <a href="#instagram">Instagram</a>
+    </div>
+    <div class="pr__legal">
+      <p>© 2026 Varme Badehus AS</p>
+      <a href="#privacy">Privacy</a>
+      <a href="#terms">House rules</a>
+    </div>
+  </div>
+</footer>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

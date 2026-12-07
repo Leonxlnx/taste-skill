@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion data-type="place">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>footer-photo-ground</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="../sections/sections.css">
+<style data-part>
+/* footer-photo-ground: the footer is one picture box. The photograph covers it; a fade in the inverse ground runs
+   from 88% at the foot to nothing at 70% of the height, so 15px text at the foot keeps its contrast. Content is a
+   12-column grid pinned to the foot: name and contact columns 1 to 6, the season lines columns 9 to 12, the link row under both. */
+[data-part="footer-photo-ground"] {
+  position: relative; isolation: isolate; display: grid; align-content: end; min-height: 640px; padding-block: 200px var(--s-5);
+  --bg: var(--p-inv-bg); --ink: var(--p-inv-ink); --muted: color-mix(in oklab, var(--p-inv-ink) 82%, transparent); --line-strong: color-mix(in oklab, var(--p-inv-ink) 44%, transparent); --action: var(--p-inv-ink); --action-ink: var(--p-inv-bg);
+  background: var(--bg); color: var(--ink);
+  & > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+  &::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, color-mix(in oklab, var(--p-inv-bg) 90%, transparent), color-mix(in oklab, var(--p-inv-bg) 62%, transparent) 38%, transparent 76%); }
+  & .pg { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; }
+  & .pg__place { grid-column: 1 / span 6; }
+  & .pg__name { display: inline-block; font: var(--display-weight) clamp(48px, 5.6vw, 80px)/1 var(--font-display); letter-spacing: var(--display-tracking); }
+  & .pg__where { margin-top: var(--s-5); font-style: normal; font-size: 15px; line-height: 1.6; }
+  & .pg__where a { display: inline-flex; align-items: center; min-height: 44px; margin-right: var(--s-5); font-weight: 500; }
+  & .pg a:not(.pg__name, .btn):is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .25em; }
+  & .pg__letter { grid-column: 9 / -1; font-size: 15px; line-height: 1.6; padding-bottom: 10px; }
+  & .pg__letter a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; text-decoration: underline; text-underline-offset: .25em; }
+  & .pg__foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s-6); margin-top: 56px; font-size: var(--t-small); }
+  & .pg__foot a { display: inline-flex; align-items: center; min-height: 44px; }
+  & .pg__foot p { margin-left: auto; color: var(--muted); }
+}
+@media (max-width: 1023px) {
+  [data-part="footer-photo-ground"] {
+    & .pg__place { grid-column: 1 / span 7; }
+    & .pg__letter { grid-column: 8 / -1; }
+  }
+}
+@media (max-width: 767px) {
+  [data-part="footer-photo-ground"] {
+    min-height: 0; padding-top: 260px;
+    &::after { background: linear-gradient(to top, color-mix(in oklab, var(--p-inv-bg) 94%, transparent) 46%, transparent 84%); }
+    & > img { object-position: 50% 0; height: 62%; }
+    & .pg__place, & .pg__letter { grid-column: 1 / -1; }
+    & .pg__letter { margin-top: var(--s-7, 40px); }
+    & .pg__letter { padding: 0; }
+    & .pg__foot { margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--s-5); }
+    & .pg__foot p { grid-column: 1 / -1; margin: var(--s-3) 0 0; }
+  }
+}
+</style>
+<style data-demo>
+/* the stand-in page around the part: not part of it */
+.demo-last { padding-block: var(--padt); background: var(--bg); color: var(--ink); }
+.demo-last h2 { max-width: 18ch; }
+.demo-last p { margin-top: var(--s-5); max-width: 56ch; color: var(--muted); }
+
+</style>
+</head>
+<body class="brand-place ground-base">
+<main id="top">
+  <section class="demo-last"><div class="wrap"><h2>Nine rooms on the water</h2><p>Open from May to October. The boat from Stryn leaves at ten and at four.</p></div></section>
+</main>
+<footer data-part="footer-photo-ground">
+  <img src="../photos/img/m62222857-2400.webp" alt="A weathered red barn on a lakeshore below snowy peaks" loading="lazy">
+  <div class="wrap pg">
+    <div class="pg__place" data-reveal="up">
+      <a class="pg__name" href="#top">Lovatn Gard</a>
+      <address class="pg__where">On the east shore of Lovatnet, Nordfjord<br><a href="mailto:stay@lovatngard.no">stay@lovatngard.no</a></address>
+    </div>
+    <div class="pg__letter" data-reveal="up">
+      <p>Open from 1 May to 12 October.<br>The boat from Stryn leaves at ten and at four.</p>
+      <a href="#getting-here">Getting here</a>
+    </div>
+    <div class="pg__foot">
+      <a href="#rooms">Rooms</a>
+      <a href="#table">The table</a>
+      <a href="#walks">Walks</a>
+      <a href="#vouchers">Vouchers</a>
+      <a href="#privacy">Privacy</a>
+      <p>© 2026 Lovatn Gard AS</p>
+    </div>
+  </div>
+</footer>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

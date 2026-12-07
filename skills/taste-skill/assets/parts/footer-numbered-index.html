@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>footer-numbered-index</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="../sections/sections.css">
+<style data-part>
+/* footer-numbered-index: a 12-column band. Left, columns 1 to 4: the name and where to find it. Right, columns 7 to 12:
+   an ordered list of at most six links at display size, each with its number in small figures. Rows are parted by
+   space, not rules. */
+[data-part="footer-numbered-index"] {
+  padding-block: 96px var(--s-6); background: var(--bg); color: var(--ink);
+  & .ni { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  & .ni__brand { grid-column: 1 / span 4; align-self: stretch; display: grid; align-content: space-between; gap: var(--s-8); }
+  & .ni__name { font: var(--display-weight) 32px/1 var(--font-display); letter-spacing: var(--display-tracking); width: fit-content; }
+  & .ni__brand p.ni__say { margin-top: var(--s-3); max-width: 28ch; color: var(--muted); }
+  & .ni__where { font-style: normal; font-size: var(--t-small); line-height: 1.6; color: var(--muted); }
+  & .ni__where a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 500; text-decoration: underline; text-underline-offset: .25em; text-decoration-color: var(--line-strong); }
+  & .ni__where a:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+  & .ni__nav { grid-column: 7 / -1; }
+  /* each link in its own div: one link a row is the layout, not a row that wrapped */
+  & .ni__list { counter-reset: ni; display: grid; }
+  & .ni__list a { counter-increment: ni; display: grid; grid-template-columns: 56px 1fr auto; align-items: baseline; min-height: 76px; padding-block: var(--s-2); font: var(--display-weight) clamp(40px, 3.6vw, 52px)/1.1 var(--font-display); letter-spacing: var(--display-tracking); transition: padding-left var(--m-state) var(--m-ease); }
+  & .ni__list a::before { content: counter(ni); font: 500 var(--t-small)/1 var(--font-text); letter-spacing: 0; color: var(--muted); font-variant-numeric: tabular-nums; }
+  & .ni__list .arw { width: 28px; height: 28px; align-self: center; opacity: 0; transform: translateX(-8px); transition: opacity var(--m-state) var(--m-ease), transform var(--m-state) var(--m-ease); }
+  & .ni__list a:is(:hover, :focus-visible) { padding-left: 12px; }
+  & .ni__list a:is(:hover, :focus-visible) .arw { opacity: 1; transform: none; }
+  & .ni__legal { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-6); margin-top: 96px; font-size: var(--t-small); color: var(--muted); }
+  & .ni__legal p { margin-right: auto; }
+  & .ni__legal a { display: inline-flex; align-items: center; min-height: 44px; }
+  & .ni__legal a:is(:hover, :focus-visible) { color: var(--ink); text-decoration: underline; text-underline-offset: .25em; }
+}
+@media (max-width: 1023px) {
+  [data-part="footer-numbered-index"] {
+    padding-top: 72px;
+    & .ni__brand { grid-column: 1 / -1; grid-row: 2; margin-top: 72px; grid-template-columns: 1fr 1fr; align-items: end; }
+    & .ni__nav { grid-column: 1 / -1; grid-row: 1; }
+    & .ni__legal { margin-top: 72px; }
+  }
+}
+@media (max-width: 639px) {
+  [data-part="footer-numbered-index"] {
+    padding-top: 56px;
+    & .ni__brand { grid-template-columns: 1fr; margin-top: 56px; gap: var(--s-6); }
+    & .ni__list a { grid-template-columns: 40px 1fr auto; min-height: 60px; font-size: 34px; }
+    & .ni__legal { margin-top: 56px; gap: 0 var(--s-5); }
+    & .ni__legal p { flex-basis: 100%; margin-bottom: var(--s-2); }
+  }
+}
+@media (prefers-reduced-motion: reduce) { [data-part="footer-numbered-index"] .ni__list a, [data-part="footer-numbered-index"] .ni__list .arw { transition: none; } }
+</style>
+<style data-demo>
+/* the stand-in page around the part: not part of it */
+.demo-last { padding-block: var(--padt); background: var(--bg); color: var(--ink); }
+.demo-last h2 { max-width: 18ch; }
+.demo-last p { margin-top: var(--s-5); max-width: 56ch; color: var(--muted); }
+
+</style>
+</head>
+<body class="brand-product ground-base">
+<main id="top">
+  <section class="demo-last ground-surface"><div class="wrap"><h2>Sharpened once, kept for life</h2><p>Every Ironside knife comes back to the forge for a free edge, as often as you like.</p></div></section>
+</main>
+<footer data-part="footer-numbered-index">
+  <div class="wrap ni">
+    <div class="ni__brand">
+      <div><a class="ni__name" href="#top">Ironside</a><p class="ni__say">Kitchen knives forged in Sheffield since 1978.</p></div>
+      <p class="ni__where">Garden Street, Sheffield<br>Open to visitors on Fridays, 10 to 4<br><a href="#contact">Write to the forge</a></p>
+    </div>
+    <nav aria-label="Site" class="ni__nav ni__list" data-reveal="stagger">
+      <div><a href="#knives"><span>Knives</span><svg class="arw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
+      <div><a href="#sharpening"><span>Sharpening</span><svg class="arw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
+      <div><a href="#forge"><span>The forge</span><svg class="arw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
+      <div><a href="#stockists"><span>Stockists</span><svg class="arw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
+      <div><a href="#journal"><span>Journal</span><svg class="arw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
+      <div><a href="#contact"><span>Contact</span><svg class="arw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
+    </nav>
+    <div class="ni__legal">
+      <p>© 2026 Ironside Forge Ltd, Sheffield</p>
+      <a href="#privacy">Privacy</a>
+      <a href="#terms">Terms</a>
+      <a href="#instagram">Instagram</a>
+    </div>
+  </div>
+</footer>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

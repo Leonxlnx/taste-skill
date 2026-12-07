@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nav-dock-bottom</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="../sections/sections.css">
+<style data-part>
+/* nav-dock-bottom: the navigation docked at the foot of the screen. A pill on the inverse ground, 56px tall, 16px from
+   the bottom edge and centred: the round initial, the links, the action. At the top only the name and one quiet
+   word, which scroll away with the page (data-over="dark" on the header sets them light over a photograph); --nav is
+   0 and the page ends with room for the dock. */
+:root:has([data-part="nav-dock-bottom"]) { --nav: 0px; }
+body:has([data-part="nav-dock-bottom"]) { padding-bottom: 88px; }
+[data-part="nav-dock-bottom"] {
+  & .dock__top { position: absolute; inset: 0 0 auto 0; z-index: 2; height: 72px; display: flex; align-items: center; justify-content: space-between; color: var(--p-ink); }
+  &[data-over="dark"] .dock__top { color: var(--p-inv-ink); }
+  & .dock__word { display: inline-flex; align-items: center; min-height: 44px; font: 500 24px/1 var(--font-display); letter-spacing: -.01em; }
+  & .dock__aside { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; }
+  & .dock__fix { position: fixed; inset: auto 0 var(--s-4) 0; z-index: 50; display: grid; justify-items: center; pointer-events: none; }
+  & .dock__fix > * { pointer-events: auto; }
+  & .dock { display: flex; align-items: center; gap: var(--s-1); height: 56px; padding: 6px; border-radius: 999px; background: var(--bg); color: var(--ink); }
+  & .dock__logo { display: inline-flex; margin-right: var(--s-2); border-radius: 50%; }
+  & .dock__badge { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font: 500 22px/1 var(--font-display); }
+  & .dock__links { display: flex; }
+  & .dock__links a { position: relative; display: inline-flex; align-items: center; height: 44px; padding: 0 var(--s-4); border-radius: 999px; font-size: 15px; font-weight: 500; white-space: nowrap; transition: background-color var(--m-out) var(--m-ease); }
+  & .dock__links a:hover { background: color-mix(in oklab, var(--ink) 12%, transparent); transition-duration: var(--m-in); }
+  & .dock__links a::after { content: ""; position: absolute; left: var(--s-4); right: var(--s-4); bottom: 8px; height: 2px; border-radius: 2px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform var(--m-state) var(--m-ease); }
+  & .dock__links a[aria-current]::after { transform: scaleX(1); }
+  & .dock__act { height: 44px; margin-left: var(--s-3); padding-inline: 20px; border-radius: 999px; font-size: 15px; }
+  & .dock__menu { display: none; height: 44px; padding: 0 var(--s-4); border: 0; border-radius: 999px; background: color-mix(in oklab, var(--ink) 12%, transparent); color: inherit; font: 500 15px/1 var(--font-text); cursor: pointer; }
+  & .dock__panel { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-part="nav-dock-bottom"] .dock { animation: dock-in 400ms var(--m-ease) 300ms both; }
+  @keyframes dock-in { from { opacity: 0; transform: translateY(16px); } }
+}
+@media (max-width: 1023px) {
+  [data-part="nav-dock-bottom"] {
+    & .dock__top { height: 60px; }
+    & .dock__fix { inset-inline: var(--s-2); inset-block-end: var(--s-2); justify-items: stretch; }
+    & .dock { position: relative; z-index: 1; }
+    & .dock__logo { margin-right: auto; }
+    & .dock__links { display: none; }
+    & .dock__menu { display: inline-flex; align-items: center; }
+    & .dock__act { margin-left: var(--s-1); }
+    /* the menu: a rounded sheet above the dock, the links in the display face */
+    & .dock__panel { position: absolute; inset: auto 0 calc(100% + var(--s-2)) 0; padding: var(--s-5) var(--s-6) var(--s-6); border-radius: 28px; background: var(--bg); color: var(--ink); }
+    & .dock__panel[data-open] { display: block; }
+    & .dock__panel nav { display: grid; }
+    & .dock__panel a { display: flex; align-items: center; min-height: 56px; font: var(--display-weight) 28px/1.1 var(--font-display); letter-spacing: var(--display-tracking); }
+    & .dock__panel p { margin-top: var(--s-4); color: var(--muted); font-size: var(--t-small); }
+  }
+}
+/* no script: the sheet cannot open; the button goes and the page's footer carries the links */
+@media (scripting: none) { [data-part="nav-dock-bottom"] .dock__menu { display: none; } }
+</style>
+<style data-demo>
+/* the stand-in page around the part: not part of it */
+.demo-hero { position: relative; isolation: isolate; min-height: 100vh; display: grid; align-content: end; padding-block: 200px 96px; background: var(--bg); color: var(--ink); }
+.demo-hero h1 { max-width: 20ch; }
+.demo-hero p { margin-top: var(--s-5); max-width: 44ch; font-size: var(--t-lead); color: var(--muted); }
+.demo-hero .btn { margin-top: var(--s-6); width: fit-content; }
+.demo-hero > img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
+.demo-hero--photo::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, color-mix(in oklab, var(--p-inv-bg) 72%, transparent), color-mix(in oklab, var(--p-inv-bg) 8%, transparent) 60%); }
+.demo-hero--photo p { color: var(--ink); }
+.demo-next { padding-block: var(--padt); background: var(--bg); color: var(--ink); }
+.demo-next h2 { max-width: 18ch; }
+.demo-next p { margin-top: var(--s-5); max-width: 56ch; color: var(--muted); }
+@media (max-width: 639px) { .demo-hero { padding-block: 120px 48px; } }
+
+</style>
+</head>
+<body class="brand-product ground-base">
+<header data-part="nav-dock-bottom" data-menu-from="below" data-menu-until="1024">
+  <div class="wrap dock__top" data-nav>
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="dock__word" href="#top">Halde</a>
+    <a class="dock__aside" href="#visit">Visit the bar</a>
+  </div>
+  <div class="dock__fix">
+  <div class="dock__panel ground-inverse" id="dock-panel" data-menu-panel>
+    <nav aria-label="Menu">
+      <a href="#coffee">Coffee</a>
+      <a href="#subscriptions">Subscriptions</a>
+      <a href="#guides">Brew guides</a>
+      <a href="#visit">Visit the bar</a>
+    </nav>
+    <p>Roastery bar open Tuesday to Sunday, 8 to 17.</p>
+  </div>
+  <div class="dock ground-inverse">
+    <a class="dock__logo" href="#top" aria-label="Halde, to the top"><span class="dock__badge" aria-hidden="true">H</span></a>
+    <nav class="dock__links" aria-label="Main">
+      <a href="#coffee">Coffee</a>
+      <a href="#subscriptions">Subscriptions</a>
+      <a href="#guides">Brew guides</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <button class="dock__menu" type="button" data-menu-button aria-expanded="false" aria-controls="dock-panel" aria-label="Menu" data-close-label="Close menu">Menu</button>
+    <a class="btn btn--primary dock__act" href="#coffee">Shop beans</a>
+  </div>
+  </div>
+</header>
+<main id="top">
+  <section class="demo-hero"><div class="wrap"><h1>Coffee roasted on Fridays, posted on Mondays</h1><p>Six single-origin coffees from farms we visit, roasted in small batches in Leith.</p><a class="btn btn--primary" href="#coffee">See this week's coffees</a></div></section>
+  <section class="demo-next ground-surface" id="coffee"><div class="wrap"><h2>Six coffees, changed with the harvest</h2><p>Each bag names the farm, the lot and the day it left the drum.</p></div></section>
+  <section class="demo-next" id="subscriptions"><div class="wrap"><h2>A bag every two weeks</h2><p>Pause or stop from your account whenever you like.</p></div></section>
+  <section class="demo-next ground-surface" id="guides"><div class="wrap"><h2>Brew guides for five methods</h2><p>Ratios, grind and timing for filter, press, moka, espresso and cold brew.</p></div></section>
+  <section class="demo-next" id="visit"><div class="wrap"><h2>The bar at the roastery</h2><p>Salamander Yard, Leith. Tuesday to Sunday, 8 to 17.</p></div></section>
+</main>
+<script data-part>
+/* the part's behaviour. The menu button opens its panel: aria-expanded, the focus kept inside, Escape and a tap on a
+   link close it, the page behind does not scroll. The scroll states are attributes on the header: data-scrolled once
+   the page has moved (or, with data-solid-after="#id", once that section has passed under the bar), data-hidden while
+   scrolling down on a header that carries data-hide-on-scroll. */
+(() => {
+  const root = document.querySelector('[data-part="nav-dock-bottom"]');
+  if (!root) return;
+  const btn = root.querySelector('[data-menu-button]'), panel = root.querySelector('[data-menu-panel]');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let open = false;
+  const setOpen = (on, focusBack = true) => {
+    if (!btn || !panel || on === open) return;
+    open = on;
+    btn.setAttribute('aria-expanded', String(on));
+    btn.setAttribute('aria-label', on ? btn.dataset.closeLabel || 'Close menu' : btn.dataset.openLabel || 'Menu');
+    root.toggleAttribute('data-menu-open', on);
+    document.documentElement.style.overflow = on ? 'hidden' : '';
+    const frames = [{ opacity: 0, transform: `translateY(${root.dataset.menuFrom === 'below' ? 12 : -12}px)` }, { opacity: 1, transform: 'none' }];
+    if (on) {
+      panel.setAttribute('data-open', '');
+      if (!still.matches) panel.animate(frames, { duration: 180, easing: 'cubic-bezier(.4,0,.2,1)' });
+      panel.querySelector('a[href], button, input')?.focus({ preventScroll: true });
+    } else {
+      const done = () => { if (!open) panel.removeAttribute('data-open'); };
+      if (still.matches) done(); else panel.animate(frames, { duration: 150, easing: 'cubic-bezier(.4,0,.2,1)', direction: 'reverse' }).finished.then(done, done);
+      if (focusBack) btn.focus({ preventScroll: true });
+    }
+  };
+  if (btn && panel) {
+    btn.dataset.openLabel = btn.getAttribute('aria-label') || 'Menu';
+    btn.addEventListener('click', () => setOpen(!open));
+    panel.addEventListener('click', e => { if (e.target.closest('a[href]')) setOpen(false, false); });
+    document.addEventListener('keydown', e => {
+      if (!open) return;
+      if (e.key === 'Escape') { e.preventDefault(); setOpen(false); return; }
+      if (e.key !== 'Tab') return;
+      const stops = [btn, ...panel.querySelectorAll('a[href], button:not([disabled]), input, select')].filter(el => el.offsetWidth);
+      const first = stops[0], last = stops.at(-1);
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+    const wide = root.dataset.menuUntil ? matchMedia(`(min-width: ${root.dataset.menuUntil}px)`) : null;
+    wide?.addEventListener('change', e => { if (e.matches) setOpen(false, false); });
+  }
+  const after = root.dataset.solidAfter ? document.querySelector(root.dataset.solidAfter) : null;
+  let last = scrollY, queued = false;
+  const read = () => {
+    queued = false;
+    const y = scrollY;
+    root.toggleAttribute('data-scrolled', after ? after.getBoundingClientRect().bottom <= root.offsetHeight : y > (Number(root.dataset.scrolledAt) || 8));
+    if (root.hasAttribute('data-hide-on-scroll')) {
+      if (y < 160 || y < last - 4 || open || root.contains(document.activeElement)) root.removeAttribute('data-hidden');
+      else if (y > last + 4) root.setAttribute('data-hidden', '');
+    }
+    last = y;
+  };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(read); } }, { passive: true });
+  addEventListener('resize', read);
+  read();
+})();
+/* the dock marks the link of the section on view */
+(() => {
+  const links = [...document.querySelectorAll('[data-part="nav-dock-bottom"] .dock__links a[href^="#"]')];
+  const byId = new Map(links.map(a => [a.hash.slice(1), a]));
+  const seen = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) for (const a of links) a.toggleAttribute('aria-current', a === byId.get(e.target.id)); else byId.get(e.target.id)?.removeAttribute('aria-current'); }, { rootMargin: '-45% 0px -45% 0px' });
+  for (const id of byId.keys()) { const s = document.getElementById(id); if (s) seen.observe(s); }
+})();
+</script>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

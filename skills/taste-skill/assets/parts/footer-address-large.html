@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>footer-address-large</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="../sections/sections.css">
+<style data-part>
+/* footer-address-large: a 12-column band at least 560px tall. Invitation columns 1 to 4 at the top; the address from
+   column 5 to the right edge, 104px lower, sized in vw so 18 characters fit their columns at every width; the foot
+   row is pushed to the bottom by the band's own height. No rules. */
+[data-part="footer-address-large"] {
+  padding-block: 112px var(--s-6); background: var(--bg); color: var(--ink);
+  & .al { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); min-height: 480px; grid-template-rows: auto 1fr auto; }
+  & .al__say { grid-column: 1 / span 4; font: 500 28px/1.25 var(--font-display); letter-spacing: var(--display-tracking); max-width: 24ch; text-wrap: balance; }
+  & .al__to { grid-column: 5 / -1; grid-row: 1 / span 2; margin-top: 104px; align-self: start; }
+  & .al__mail { display: inline-flex; align-items: center; min-height: 44px; padding-bottom: .12em; font: var(--display-weight) clamp(32px, 6.4vw, 92px)/1.1 var(--font-display); letter-spacing: var(--display-tracking); white-space: nowrap; background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size var(--m-sheet) var(--m-ease); }
+  & .al__mail:is(:hover, :focus-visible) { background-size: 100% 2px; }
+  & .al__note { margin-top: var(--s-5); color: var(--muted); max-width: 36ch; }
+  & .al__foot { grid-column: 1 / -1; grid-row: 3; display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s-6); margin-top: 96px; font-size: var(--t-small); color: var(--muted); }
+  & .al__foot a { display: inline-flex; align-items: center; min-height: 44px; }
+  & .al__foot a:is(:hover, :focus-visible) { color: var(--ink); text-decoration: underline; text-underline-offset: .25em; }
+  & .al__foot .al__name { color: var(--ink); font-weight: 600; margin-right: auto; }
+  & .al__foot p { margin-left: var(--s-6); }
+}
+@media (max-width: 1023px) {
+  [data-part="footer-address-large"] {
+    padding-top: 80px;
+    & .al { min-height: 0; grid-template-rows: none; }
+    & .al__say { grid-column: 1 / -1; font-size: 24px; }
+    & .al__to { grid-column: 1 / -1; grid-row: auto; margin-top: 72px; }
+    & .al__mail { font-size: clamp(32px, 8.4vw, 72px); }
+    & .al__foot { grid-row: auto; margin-top: 88px; }
+  }
+}
+@media (max-width: 639px) {
+  [data-part="footer-address-large"] {
+    padding-top: 64px;
+    & .al__to { margin-top: 56px; }
+    & .al__foot { margin-top: 64px; gap: 0 var(--s-5); }
+    & .al__foot .al__name { flex-basis: 100%; }
+    & .al__foot p { flex-basis: 100%; margin: var(--s-2) 0 0; min-height: 28px; }
+  }
+}
+@media (prefers-reduced-motion: reduce) { [data-part="footer-address-large"] .al__mail { transition: none; } }
+</style>
+<style data-demo>
+/* the stand-in page around the part: not part of it */
+.demo-last { padding-block: var(--padt); background: var(--bg); color: var(--ink); }
+.demo-last h2 { max-width: 18ch; }
+.demo-last p { margin-top: var(--s-5); max-width: 56ch; color: var(--muted); }
+
+</style>
+</head>
+<body class="brand-studio ground-base">
+<main id="top">
+  <section class="demo-last ground-surface"><div class="wrap"><h2>Four projects a year, start to finish</h2><p>Halden plans and builds timber houses on the west coast, one at a time.</p></div></section>
+</main>
+<footer data-part="footer-address-large">
+  <div class="wrap al">
+    <p class="al__say" data-reveal="lines">Tell us about the site and what you want to live in.</p>
+    <div class="al__to" data-reveal="up">
+      <a class="al__mail" href="mailto:studio@halden.co">studio@halden.co</a>
+      <p class="al__note">We answer within two working days. Bergen, by appointment.</p>
+    </div>
+    <div class="al__foot">
+      <a class="al__name" href="#top">Halden</a>
+      <a href="#work">Work</a>
+      <a href="#practice">Practice</a>
+      <a href="#instagram">Instagram</a>
+      <a href="#privacy">Privacy</a>
+      <p>© 2026 Halden Arkitekter AS</p>
+    </div>
+  </div>
+</footer>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
