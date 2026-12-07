@@ -39,6 +39,27 @@
     "hover:line"
    ],
    "summary": "The quietest close: the brand's mark, small, then one centred line at the heading's size made of two underlined links joined by the word or (one line at 1440), and one line of terms, all in one reading column. No button, no picture."
+  },
+  {
+   "id": "close-creed-card",
+   "part": "close",
+   "file": "assets/parts/close-creed-card.html",
+   "kinds": [
+    "product",
+    "studio"
+   ],
+   "needs": {
+    "lines": "5 or 6 short lines that begin with one verb, the last one the action",
+    "mark": "the maker's mark as a line drawing",
+    "terms": "one line",
+    "headline": "read out, not shown"
+   },
+   "motion": [
+    "reveal:stagger",
+    "reveal:up",
+    "hover:line"
+   ],
+   "summary": "A maker closes on what it holds to: one card in the brand colour, a reading column wide, the maker's mark at its head and six short lines that all begin with the same verb in the display face; the last line is the action itself, a link. One line of terms under the card."
   }
  ]
 }
