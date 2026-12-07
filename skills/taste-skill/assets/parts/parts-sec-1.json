@@ -486,6 +486,7 @@
   },
   {
    "id": "nav-edge-tab",
+   "held": "fix-24: its action is a tab fixed to the screen's right edge. Outside the header it FAILs container-edges T1-structure (an <a> outside the page's containers); inside it, T1-margins and T2 (a box from x 1396 to 1440, off the wrap). Held until the gate reads an edge tab as an action bar.",
    "part": "nav",
    "file": "assets/parts/nav-edge-tab.html",
    "kinds": [
