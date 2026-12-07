@@ -340,5 +340,30 @@
       "own:dot-travels-the-arc"
     ],
     "summary": "The opening hours as a day: one thin arc across the 12 columns from the opening time at its left foot to the closing time at its right, a solid accent dot on it where the day is now by the venue's clock; inside the arc the heading, today's hours in large light type and the live open-now line; under it the street, the week in two rows and the directions button. The dot travels to its place once; outside the hours it rests hollow at a foot."
+  },
+  {
+    "id": "sec-visit-map-drawn-streets-beside-facts",
+    "file": "assets/sections/sec-visit-map-drawn-streets-beside-facts.html",
+    "kinds": [
+      "place",
+      "product",
+      "service"
+    ],
+    "form": "visit-map",
+    "needs": {
+      "photos": 0,
+      "map": "a street map drawn in the section as one-colour SVG lines, never a tile",
+      "places": "1 to 4, each a street, a district and the hours",
+      "headline": true,
+      "action": 1
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:up",
+      "own:streets-draw-in",
+      "state:choose",
+      "hover:press"
+    ],
+    "summary": "A street map drawn in the section beside the facts: on the dark ground thin one-colour lines of streets, a park outline and the river fill the left seven columns, one accent pin with the place's name on it; at the right the heading, the places as radio tags and, for the chosen one, the street, the hours and the directions button. Choosing a tag moves the pin and swaps the facts without script; the streets draw in once."
   }
 ]

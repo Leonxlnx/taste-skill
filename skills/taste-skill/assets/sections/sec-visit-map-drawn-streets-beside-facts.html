@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-visit-map-drawn-streets-beside-facts</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-visit-map-drawn-streets-beside-facts: where the places are, as a map drawn in the section. On the dark ground a street map of
+   thin lines in one colour fills columns 1 to 7 (a drawn SVG of invented streets, never a map tile): two wide
+   streets, the small ones, a park outline and the river as one soft band. One pin with the place's name stands on
+   it. Columns 9 to 12 hold the heading, the places as radio tags, and for the chosen place the street, the hours
+   and the directions link. Choosing a tag moves the pin along the map and swaps the facts, no script. The streets
+   draw in once when the map arrives; with reduced motion or no script they are simply there. At 390 the map is a
+   4:3 picture between the tags and the facts. */
+[data-pattern="sec-visit-map-drawn-streets-beside-facts"] {
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-6) var(--gutter); align-items: center; }
+  & .map { grid-column: 1 / span 7; grid-row: 1 / span 2; position: relative; margin: 0; aspect-ratio: 9 / 7; overflow: hidden; border-radius: var(--r-lg); background: color-mix(in oklab, var(--ink) 5%, var(--bg)); color: color-mix(in oklab, var(--ink) 46%, var(--bg)); }
+  & .map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  & .map path { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1.2s var(--m-ease); }
+  & .map .wide { stroke-width: 5; }
+  & .map .water { stroke-width: 34; opacity: .32; stroke-linecap: butt; }
+  & .pin { position: absolute; left: var(--x, 38%); top: var(--y, 44%); display: flex; align-items: center; gap: var(--s-2); translate: -9px -50%; color: var(--ink); font-weight: 500; white-space: nowrap;
+    transition: left var(--m-in, 600ms) var(--m-ease), top var(--m-in, 600ms) var(--m-ease); }
+  & .pin::before { content: ""; width: 18px; height: 18px; border-radius: 999px; background: var(--accent); box-shadow: 0 0 0 5px color-mix(in oklab, var(--ink) 5%, var(--bg)); }
+  & .pin span { padding: 4px 10px; border-radius: var(--r-sm); background: var(--ink); color: var(--bg); font-size: var(--t-small); }
+  & .pin span + span { display: none; }
+  & .say { grid-column: 9 / -1; align-self: end; display: grid; gap: var(--s-6); }
+  & h2 { margin: 0; }
+  & .tags { display: flex; flex-wrap: wrap; gap: var(--s-2); border: 0; margin: 0; padding: 0; min-width: 0; }
+  & .tag { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; cursor: pointer; background: color-mix(in oklab, var(--ink) 10%, var(--bg));
+    transition: background-color var(--m-state) var(--m-ease), color var(--m-state) var(--m-ease); }
+  & .tag:hover { background: color-mix(in oklab, var(--ink) 18%, var(--bg)); }
+  & .tag:has(:checked) { background: var(--ink); color: var(--bg); }
+  & .tag input { appearance: none; -webkit-appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border: 0; border-radius: inherit; background: transparent; cursor: pointer; }
+  & .tag input:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; box-shadow: inset 0 0 0 3px var(--bg), inset 0 0 0 5px var(--ink); }
+  & .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  & .places { grid-column: 9 / -1; align-self: start; }
+  & .place { display: none; gap: var(--s-5); justify-items: start; }
+  & .place address { font-style: normal; font-size: var(--t-lead); }
+  & .place dl { display: grid; grid-template-columns: auto auto; gap: var(--s-2) var(--s-6); margin: 0; color: var(--muted); font-variant-numeric: tabular-nums; }
+  & .place dd { margin: 0; }
+}
+[data-pattern="sec-visit-map-drawn-streets-beside-facts"]:has(input[value="old-town"]:checked) { & .place.p1 { display: grid; } }
+[data-pattern="sec-visit-map-drawn-streets-beside-facts"]:has(input[value="riverside"]:checked) { --x: 66%; --y: 71%; & .place.p2 { display: grid; } & .pin span { display: none; } & .pin span:nth-of-type(2) { display: block; } }
+[data-pattern="sec-visit-map-drawn-streets-beside-facts"]:has(input[value="station"]:checked) { --x: 74%; --y: 22%; & .place.p3 { display: grid; } & .pin span { display: none; } & .pin span:nth-of-type(3) { display: block; } }
+html.m-live [data-pattern="sec-visit-map-drawn-streets-beside-facts"] .map.m-rv:not(.is-in) path { stroke-dashoffset: 1; }
+@media (prefers-reduced-motion: reduce) { [data-pattern="sec-visit-map-drawn-streets-beside-facts"] { & .map path, & .pin { transition: none; } } }
+@media (max-width: 1199px) {
+  [data-pattern="sec-visit-map-drawn-streets-beside-facts"] {
+    & .map { grid-column: 1 / span 6; aspect-ratio: 1; }
+    & .say, & .places { grid-column: 7 / -1; }
+  }
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-visit-map-drawn-streets-beside-facts"] {
+    & .say, & .places, & .map { grid-column: 1 / -1; grid-row: auto; }
+    & .say { order: 1; } & .map { order: 2; aspect-ratio: 4 / 3; } & .places { order: 3; }
+    & .directions { width: 100%; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-visit-map-drawn-streets-beside-facts" class="brand-place ground-inverse">
+  <div class="wrap"><div class="cols">
+    <figure class="map" data-reveal="up">
+      <svg viewBox="0 0 900 700" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Drawn street map with the river, a park and the three coffee bars">
+        <g transform="rotate(-11 450 350)">
+          <path class="water" pathLength="1" d="M-120 560 C 120 520, 260 640, 470 610 S 820 470, 1040 520"/>
+          <path class="wide" pathLength="1" d="M-120 300 H 1040"/>
+          <path class="wide" pathLength="1" d="M360 -140 V 840"/>
+          <path class="wide" pathLength="1" d="M-80 760 L 1000 -40"/>
+          <path pathLength="1" d="M-120 70 H 1040"/><path pathLength="1" d="M-120 150 H 360"/><path pathLength="1" d="M360 185 H 1040"/>
+          <path pathLength="1" d="M-120 225 H 720"/><path pathLength="1" d="M-120 385 H 610"/><path pathLength="1" d="M360 455 H 1040"/>
+          <path pathLength="1" d="M-120 470 H 250"/><path pathLength="1" d="M90 535 H 760"/><path pathLength="1" d="M520 690 H 1040"/>
+          <path pathLength="1" d="M60 -140 V 470"/><path pathLength="1" d="M150 70 V 840"/><path pathLength="1" d="M250 -140 V 535"/>
+          <path pathLength="1" d="M450 70 V 300"/><path pathLength="1" d="M520 185 V 840"/><path pathLength="1" d="M610 -140 V 535"/>
+          <path pathLength="1" d="M720 70 V 455"/><path pathLength="1" d="M810 185 V 840"/><path pathLength="1" d="M900 -140 V 455"/>
+          <path pathLength="1" d="M388 322 h 104 a 8 8 0 0 1 8 8 v 96 a 8 8 0 0 1 -8 8 h -104 a 8 8 0 0 1 -8 -8 v -96 a 8 8 0 0 1 8 -8 z"/>
+        </g>
+      </svg>
+      <p class="pin"><span>Old Town</span><span>Riverside</span><span>Station</span></p>
+    </figure>
+    <div class="say">
+      <h2 data-reveal="lines">Three bars, a walk apart</h2>
+      <fieldset class="tags" data-reveal="up">
+        <legend class="vh">Choose a bar</legend>
+        <label class="tag"><input type="radio" name="bar" value="old-town" checked>Old Town</label>
+        <label class="tag"><input type="radio" name="bar" value="riverside">Riverside</label>
+        <label class="tag"><input type="radio" name="bar" value="station">Station</label>
+      </fieldset>
+    </div>
+    <div class="places" data-reveal="up">
+      <div class="place p1"><address>Kirkegata, Old Town<br>on the corner by the clock tower</address><dl><dt>Monday to Friday</dt><dd>7:00–18:00</dd><dt>Saturday, Sunday</dt><dd>9:00–17:00</dd></dl><a class="btn btn--primary directions" href="#directions">Get directions</a></div>
+      <div class="place p2"><address>Elvebakken, Riverside<br>the boathouse below the footbridge</address><dl><dt>Monday to Friday</dt><dd>8:00–20:00</dd><dt>Saturday, Sunday</dt><dd>9:00–20:00</dd></dl><a class="btn btn--primary directions" href="#directions">Get directions</a></div>
+      <div class="place p3"><address>Jernbanetorget, Station<br>inside the north hall, by platform 1</address><dl><dt>Monday to Friday</dt><dd>6:00–19:00</dd><dt>Saturday, Sunday</dt><dd>8:00–16:00</dd></dl><a class="btn btn--primary directions" href="#directions">Get directions</a></div>
+    </div>
+  </div></div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
