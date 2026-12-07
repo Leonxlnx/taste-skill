@@ -26,7 +26,8 @@
 // copy is all stand-ins), is listed under "template stand-ins" and does not fail the run; every other FAIL of the
 // starter (its layout, its sections, its motion) does. A gallery of worked examples (own/index.html, gallery-own-*.html)
 // holds many pages' sections on one, so hairline-heavy's count of sections with ruled rows is listed as held there; its
-// lines on one screen still fail.
+// lines on one screen still fail. A hero demo (assets/layout/hero-*.html) models a hero over a stand-in page, so
+// motion-missing's section reveals and scroll moments are listed as held there; its hero entrance still fails.
 //
 // A checker that runs past nine minutes is stopped with its whole process tree (the checker and the Chrome it started), so no
 // Chrome is left behind; the page is listed as not checked.
@@ -96,6 +97,11 @@ const LIMIT = 9 * 60 * 1000;
 // the copy: its length says nothing about the heading a builder writes (the check reads the real one on their page)
 const HELD = new Set(['placeholder', 'links', 'assets', 'empty-visual', 'lang', 'heading-lines']);
 const GALLERY = /assets\/own\/(index|gallery-own-[a-z])\.html$/;
+// a hero demo models a hero: the one or two stand-in sections under it give the hero a page to sit on, not a page's
+// motion. motion-missing's two page-level parts (the section reveals, the scroll moments: what a whole page builds) are
+// listed as held there; its hero entrance, the button and card hovers and reduced motion still fail (2.5.4 fix-28)
+const HERO_DEMO = /^assets\/layout\/hero-[^/]+\.html$/;
+const PAGE_MOTION = /^the (section reveals|scroll moments)$/;
 
 const rows = [];
 for (const [i, page] of todo.entries()) {
@@ -134,6 +140,7 @@ for (const [i, page] of todo.entries()) {
       // sections with ruled rows (hairline-heavy) is theirs added up, not one page's; its lines a screen still count
       const gallery = GALLERY.test(name) && f.check === 'hairline-heavy' && /sections rule their rows/.test(f.msg || '');
       if (gallery) { (row.held[id + ' (gallery)'] = row.held[id + ' (gallery)'] || []).push(f.at); continue; }
+      if (HERO_DEMO.test(name) && f.check === 'motion-missing' && PAGE_MOTION.test(f.sel || '')) { (row.held[`${id} (hero demo: ${f.sel})`] ||= []).push(f.at); continue; }
       if (!own) (row.issues ||= []).push({at:f.at, id, where:f.sel, section:f.section, message:f.msg, fix:f.fix});
       const into = own ? row.held : row.fails;
       (into[id] = into[id] || []).push(f.at);
