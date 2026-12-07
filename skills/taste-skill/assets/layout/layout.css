@@ -600,8 +600,11 @@ main > .hero:is(.hero--peek, .hero--centred:has(.hero__window)) > .wrap > .hero-
   }
 }
 @media (max-width: 639px) {
+  /* the air under the nav is the smaller --hgap here (24px, not the phone's 74px clearance, which max() kept over it),
+     as on the short screen's centred hero: the window shows its 300px at every scale dealt (a large headline on three
+     lines included; layout-check.js peekNeed) */
   main > .hero:is(.hero--peek, .hero--centred:has(.hero__window)) {
-  max-height: none; --hgap: var(--s-5); }
+  max-height: none; --hgap: var(--s-5); --hero-clearance: var(--hgap); }
   .hero--peek .hero__art, .hero--peek .hero__media { margin-top: var(--s-4); }
   .hero--peek .hero__art > .ly-piece--main { min-height: calc(100% - 2 * var(--s-4)); }
 }

@@ -1250,7 +1250,7 @@ function measureCmd() {
   }
   if (opt('write')) {
     lib.fields = { ...lib.fields, warmth: 'its grade, measured from its pixels (photos.mjs measure): (mean red - mean blue) / 255; pick keeps the frames of a page within ' + GRADE_SPAN + ' of the first one, so one page holds one colour temperature', luma: 'its mean luminance, 0 to 1, measured with warmth (photos.mjs measure)' };
-    fs.writeFileSync(LIB_FILE, JSON.stringify(lib, null, 1) + '\n');
+    writeJson(LIB_FILE, lib);
   }
   console.log(`measured ${done} frames${failed ? `, ${failed} could not be read` : ''}${opt('write') ? ': written to photos.json' : ' (--write keeps them in photos.json)'}`);
 }

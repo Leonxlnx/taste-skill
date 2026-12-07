@@ -109,10 +109,14 @@ assert.ok(lint(NOTES(GOOD.replace('beat: outcome','beat: other').replace('Turn:'
 ok('copy-lint copy-story: FAIL without the block, for an unknown shape and an empty thread; WARN for a spine off the draft and a join by "also"; none for a whole block');
 assert.equal(readStory(GOOD).spine.length, 5);
 
+// a wide view shapes the centred hero's window when that hero is dealt, and never deals it (deal.mjs, deal-1 item 3):
+// the centred hero takes the wide variant and peeks; another hero takes no variant
 {
-  const {p,out} = plan(['--page','software','--sections','3','--story','work-path','--view','wide','--has','ui']);
-  assert.equal(p.sections,6); assert.equal(p.heroVariant,'wide'); assert.equal(p.heroPeek,true);
+  const {p,out} = plan(['--page','software','--sections','3','--story','work-path','--view','wide','--has','ui','--hero','centred']);
+  assert.equal(p.sections,6); assert.equal(p.hero,'centred'); assert.equal(p.heroVariant,'wide'); assert.equal(p.heroPeek,true);
   assert.match(out,/Raised --sections from 3 to 6/);
+  const other = plan(['--page','software','--sections','3','--story','work-path','--view','wide','--has','ui','--hero','split']).p;
+  assert.equal(other.hero,'split'); assert.equal(other.heroVariant,undefined);
 }
 // ---- the checker's story block, both ways
 {
