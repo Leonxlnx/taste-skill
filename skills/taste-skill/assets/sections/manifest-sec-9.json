@@ -322,5 +322,34 @@
    "hover:zoom"
   ],
   "summary": "Works for sale hung in one justified row, each at its own proportion and none cropped: every picture has the same height and the width its ratio gives it, an upright print narrow beside a wide one; under each the title, then size and price; the link to all works at the heading's right; on a phone the works stack at full width, each at its own ratio."
+ },
+ {
+  "id": "sec-journal-mosaic-title-on-picture",
+  "file": "assets/sections/sec-journal-mosaic-title-on-picture.html",
+  "kinds": [
+   "place",
+   "product",
+   "studio"
+  ],
+  "form": "journal",
+  "needs": {
+   "photos": "5, dark and quiet in their lower half, cropped 400px high (about 16:9 and 1:1)",
+   "stories": "5 notes: a date and a title of at most 7 words",
+   "lead": "none",
+   "demoPhotos": [
+    "assets/photos/img/m61843796-1200.webp",
+    "assets/photos/img/m61853786-1200.webp",
+    "assets/photos/img/m61902966-1200.webp",
+    "assets/photos/img/m61732695-1200.webp",
+    "assets/photos/img/m62052193-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "hover:zoom"
+  ],
+  "summary": "The journal as a tight mosaic: two rows of 400px-high photograph cards 12px apart, 7 and 5 columns then three equal ones, each with its date and its title in the display face at the lower left on a dark fade rising from the card's foot; the whole card is the link; on a phone the cards stack 280px high."
  }
 ]
