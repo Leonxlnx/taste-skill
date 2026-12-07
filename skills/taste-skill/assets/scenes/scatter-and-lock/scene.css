@@ -25,7 +25,8 @@
 
 [data-big-scene="scatter-and-lock"] { font-synthesis-weight: none; }
 
-[data-big-scene="scatter-and-lock"] {
+[data-big-scene="scatter-and-lock"],
+.sl-still[data-sc-still="scatter-and-lock"] {
   --sl-bg: color-mix(in srgb, var(--ink, #0e0e0c) 86%, var(--ground, #f1f1ee));
   --sl-ink: var(--ground, #f1f1ee);
   --sl-W: min(72vw, 120svh);
@@ -62,22 +63,27 @@
   margin: 6vh auto 0;
 }
 [data-big-scene="scatter-and-lock"] .sl-solid { position: absolute; inset: 0; transform-origin: 50% 50%; }
-[data-big-scene="scatter-and-lock"] .sl-art {
+[data-big-scene="scatter-and-lock"] .sl-art,
+.sl-still[data-sc-still="scatter-and-lock"] .sl-art {
   position: absolute;
   inset: 0;
   overflow: hidden;
   container-type: inline-size;
 }
-[data-big-scene="scatter-and-lock"] .sl-art picture { display: block; width: 100%; height: 100%; }
-[data-big-scene="scatter-and-lock"] .sl-img { display: block; width: 100%; height: 100%; object-fit: cover; }
-[data-big-scene="scatter-and-lock"] .sl-art::after {
+[data-big-scene="scatter-and-lock"] .sl-art picture,
+.sl-still[data-sc-still="scatter-and-lock"] .sl-art picture { display: block; width: 100%; height: 100%; }
+[data-big-scene="scatter-and-lock"] .sl-img,
+.sl-still[data-sc-still="scatter-and-lock"] .sl-img { display: block; width: 100%; height: 100%; object-fit: cover; }
+[data-big-scene="scatter-and-lock"] .sl-art::after,
+.sl-still[data-sc-still="scatter-and-lock"] .sl-art::after {
   content: '';
   position: absolute;
   inset: 0;
   background: var(--sl-scrim);
   pointer-events: none;
 }
-[data-big-scene="scatter-and-lock"] .sl-word {
+[data-big-scene="scatter-and-lock"] .sl-word,
+.sl-still[data-sc-still="scatter-and-lock"] .sl-word {
   position: absolute;
   left: var(--sl-word-x);
   top: var(--sl-word-y);
@@ -92,7 +98,8 @@
   white-space: nowrap;
   color: var(--sl-word-ink);
 }
-[data-big-scene="scatter-and-lock"] .sl-micro {
+[data-big-scene="scatter-and-lock"] .sl-micro,
+.sl-still[data-sc-still="scatter-and-lock"] .sl-micro {
   position: absolute;
   left: 4cqi;
   bottom: 4cqi;
@@ -215,7 +222,10 @@ html.sc-js [data-big-scene="scatter-and-lock"].is-live > .scene-stage { padding:
    While the scene runs, the still starts one screen up, under the stage, where the stage's last frame
    will be. When the stage releases, the script hides the stage (.sl-released); the still's sticky picture,
    the same frame, stays exactly where it was and the next section slides up over it. Without a live scene
-   (no script, reduced motion) there is no picture, only the next section. */
+   (no script, reduced motion) there is no picture, only the next section. The still stands outside the scene's
+   selectors, so the poster's own rules above name it too, and the script copies the scene's --sl-* values and the
+   word's type onto it: a page's own values reach the still, and the frame under the released stage is the same
+   frame (motion-audit-2: it was a small picture in the top-left corner, the word at text size, on no ground). */
 .scene[data-big-scene="scatter-and-lock"].is-live { z-index: 1; }
 .scene[data-big-scene="scatter-and-lock"].is-live + .sl-still { margin-top: -100svh; }
 .sl-still[data-sc-still="scatter-and-lock"] { position: relative; z-index: 0; }
