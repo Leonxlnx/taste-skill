@@ -254,5 +254,27 @@
       "reveal:stagger"
     ],
     "summary": "On the dark ground a heading, then three figures across the twelve columns, each crowned by a large thin line glyph from the kit's icon set that says which way it points (down for a saving, up for a gain, a tick for a promise kept); the figure just under the h2 size and one line of label under it."
+  },
+  {
+    "id": "sec-figures-heading-left-figures-as-rising-bars",
+    "file": "assets/sections/sec-figures-heading-left-figures-as-rising-bars.html",
+    "kinds": [
+      "software",
+      "tech",
+      "service"
+    ],
+    "form": "figures",
+    "needs": {
+      "figures": "one measure in 3 years (or quarters), real values; the bar heights are set from them (--v, the largest = 1)",
+      "heading": "up to 6 words",
+      "line": "one line on how it was counted"
+    },
+    "motion": [
+      "reveal:count",
+      "reveal:lines",
+      "reveal:up",
+      "scroll:scrub"
+    ],
+    "summary": "The heading and one line at the top of the left five columns; in the right six three filled bars that rise like a chart, one measure in three years, each bar's height true to its figure, the figure inside at its top and the year at its foot, the last bar in the ink. The bars grow from the baseline as the section arrives; on a phone they lie down as three rows."
   }
 ]
