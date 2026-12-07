@@ -266,27 +266,41 @@ if (want('close-row')) {
     fs.writeFileSync(path.join(dir, '.taste-skill/sections.txt'), rows(last));
     return planIn(dir, ['--section-plan', '.taste-skill/sections.txt', '--page', 'place', '--trade', 'cafe', '--carry', 'photos', '--story', 'day-with-it', '--seed', seed, ...extra]);
   };
+  // a close with a picture slot is the starter's close-split or close-photo or a kit close with a photograph (tpl-1's
+  // picture closes joined the deck in 2.5.4, so the id is whichever the deck deals; the slot is the point)
+  const { partsDeck, closeHasPicture } = await import(new URL('../skills/taste-skill/scripts/lib/parts.mjs', import.meta.url).href);
+  const deck = partsDeck();
+  const pictured = (id) => closeHasPicture(id, deck);
+  const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const fika = closeRun('the box of six buns with its price', ['--has', 'photo', '--action', 'order'], 'fika');
-  assert.equal(fika.p.close, 'close-split', 'an order page whose close row shows the box: a close with a picture slot');
+  assert.ok(pictured(fika.p.close), 'an order page whose close row shows the box: a close with a picture slot, not ' + fika.p.close);
   const sixth = fika.out.match(/^  section 6 .*$/m)[0];
-  assert.match(sixth, /the close, close-split: the subject in its picture slot · pair photo-product$/, sixth);
+  assert.match(sixth, new RegExp('the close, ' + esc(fika.p.close) + ': the subject in its picture slot · pair photo-product$'), sixth);
   assert.doesNotMatch(sixth, /pricing/, 'no layout pair on the close row');
   assert.deepEqual(fika.p.pairs.sections[5], ['photo-product']);   // a photographic page: the photograph twin, never the drawn bun
-  assert.match(fika.out, /^  close        close-split: a tinted panel .*section 6 is this close \(dealt for the close row: close-type has no picture/m);
-  assert.match(fika.out, /^  order .*delivery and return terms at the close as its facts$/m);
-  // a photograph the page does not have yet: still a photographic page, so no drawn stand-in, the photograph pair
+  assert.match(fika.out, new RegExp('^  close        ' + esc(fika.p.close) + ': .*section 6 is this close', 'm'));
+  assert.match(fika.out, new RegExp('^  order .*delivery and return terms at the close ' + (fika.p.close === 'close-split' ? 'as its facts' : 'in its \\.terms line') + '$', 'm'));
+  // a photograph the page does not have yet: still a photographic page, so no drawn stand-in, the photograph pair; this
+  // seed's deck close has none, so the close row deals it again and says why
   const stand = closeRun('a photograph of the box of buns', ['--has', 'logo', '--action', 'order'], 'stand');
-  assert.equal(stand.p.close, 'close-split');
+  assert.ok(pictured(stand.p.close), 'a close with a picture slot: ' + stand.p.close);
   assert.deepEqual(stand.p.pairs.sections[5], ['photo-product'], JSON.stringify(stand.p.pairs.sections[5]));
+  const swaps = [stand.out];
   for (let i = 0; i < 6; i++) {
     const shown = closeRun('the box of six buns with its price', ['--has', 'photo,pictures:3', '--action', 'visit'], 'shown-' + i);
-    assert.ok(['close-split', 'close-photo'].includes(shown.p.close), 'a close row with a subject: ' + shown.p.close);
+    assert.ok(pictured(shown.p.close), 'a close row with a subject: ' + shown.p.close);
+    assert.ok(shown.p.pairs.sections[5].length, 'a pictured close row has its drawing pair: ' + shown.p.close);
     const none = closeRun('nothing', ['--has', 'photo,pictures:3', '--action', 'visit'], 'none-' + i);
-    assert.ok(!['close-split', 'close-photo'].includes(none.p.close), 'a close row that shows nothing: ' + none.p.close);
+    assert.ok(!pictured(none.p.close), 'a close row that shows nothing: ' + none.p.close);
     assert.deepEqual(none.p.pairs.sections[5], [], 'no pair on a close row that shows nothing');
-    assert.match(none.out, new RegExp('^  section 6    shows  nothing · the close, ' + none.p.close + '$', 'm'));
+    assert.match(none.out, new RegExp('^  section 6    shows  nothing · the close, ' + esc(none.p.close) + '$', 'm'));
+    swaps.push(shown.out, none.out);
   }
-  ok('the close row and the close agree: a subject takes close-split or close-photo, nothing takes a close without a picture; one recipe, a drawing pair only');
+  // the swap itself is said, both ways, by whichever seeds the deck sends through it
+  const said = swaps.join('\n').match(/\(dealt for the close row: [^)]*\)/g) || [];
+  assert.ok(said.length, 'at least one run deals the close again for its close row');
+  for (const w of said) assert.match(w, /^\(dealt for the close row: \S+ (has no picture and the close row shows .+|needs a picture and the close row shows nothing)\)$/, w);
+  ok('the close row and the close agree: a subject takes a close with a picture slot (starter or kit) and its drawing pair, nothing takes a close without one; one recipe, a drawing pair only');
 }
 
 // ---------------------------------------------------------------- fix-15 item 2: the footer's initial tile

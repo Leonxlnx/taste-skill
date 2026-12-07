@@ -38,6 +38,13 @@ export function partsDeck(skill = SKILL_DIR) {
   }
   return Object.assign(out, { skipped });
 }
+// a close with a picture slot: the starter's split and photo closes and any deck entry that needs photographs (a kit
+// close with a photograph, tpl-1's picture closes); deck: partsDeck()
+export function closeHasPicture(id, deck) {
+  if (['close-split', 'close-photo'].includes(id)) return true;
+  const n = deck.find(e => e.id === id)?.needs || {};
+  return Number(n.pictures ?? n.photos) > 0;
+}
 // page: { kind, temper, pictures (how many of the client's photographs), carry (a Set or undefined), action, logo, street }
 export function partFits(e, page) {
   if (!e.kinds.includes(kindOf(page.kind))) return false;

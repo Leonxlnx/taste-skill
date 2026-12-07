@@ -70,7 +70,7 @@
 import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import fs from 'node:fs';
 import { dealRhythm } from './page-rhythm.mjs';
-import { partsDeck, partFits, dealPart } from './lib/parts.mjs';
+import { partsDeck, partFits, dealPart, closeHasPicture } from './lib/parts.mjs';
 import { mascotRequest } from './heading-copy.mjs';
 import { suppliedStreet } from './place-address.mjs';
 import path from 'node:path';
@@ -1166,7 +1166,7 @@ if (cmd === 'deal') {
   const closeShows = closeRow >= 0 && !/^nothing\.?$/i.test(shows[closeRow]);
   let closeWhy = '';
   // a close with a picture slot: the starter's split and photo closes and any deck entry that needs photographs
-  const pictured = id => ['close-split', 'close-photo'].includes(id) || Number(PART_DECK.find(e => e.id === id)?.needs?.pictures ?? PART_DECK.find(e => e.id === id)?.needs?.photos) > 0;
+  const pictured = id => closeHasPicture(id, PART_DECK);
   if (!keep && closeRow >= 0 && close !== 'close-form') {
     const fitsHere = e => e.part === 'close' && !e.composition && e.kinds.includes(page) && (!e.tempers || e.tempers.includes(temper));
     const swapTo = want => dealPart(PART_DECK.filter(e => fitsHere(e) && pictured(e.id) === want && (want || !Object.keys(e.needs || {}).length)), { rand: rng(seed + ':close-row'), recent: frameHistory.layout?.[page + ':close'] || [] });
@@ -1317,10 +1317,11 @@ if (cmd === 'deal') {
     : null;
   const viewPairsRaw = physical ? ['camera', 'callout'] : page === 'gaming' ? ['game-hero']
     : ['product-window', ...(/\b(app|phone|mobile|ios|android)\b/i.test(briefWords) || page === 'software' && trade === 'app' ? ['phone-app'] : [])];
-  // the close row's pairs: only a drawing guide for the picture in a close that has one, never a layout of its own
-  // (pricing, quote, proof, features, a split section): the close's recipe is the layout
+  // the close row's pairs: only a drawing guide for the picture in a close that has one (the starter's split and photo
+  // closes and a kit close with a photograph alike), never a layout of its own (pricing, quote, proof, features, a split
+  // section): the close's recipe is the layout
   const LAYOUT_PAIRS = ['pricing', 'quote', 'proof-row', 'feature-grid', 'icons', 'section', 'type-hero', 'data-picture'];
-  const sectionPairsRaw = shows ? shows.map((subject, i) => i === closeRow ? (closeShows && ['close-split', 'close-photo'].includes(close) ? drawPairs(subject, assets, LAYOUT_PAIRS) : []) : pairsFor(subject, rhythm.families[i], assets)) : null;
+  const sectionPairsRaw = shows ? shows.map((subject, i) => i === closeRow ? (closeShows && pictured(close) ? drawPairs(subject, assets, LAYOUT_PAIRS) : []) : pairsFor(subject, rhythm.families[i], assets)) : null;
   // one picture language a page: a drawn pair only on a drawn page (gaming, a mascot, supplied art or an illustrated
   // brand); a photographic page takes its photograph twin or none, and keeps the product window, the device in HTML,
   // the chart, the type-led and the layout pairs
