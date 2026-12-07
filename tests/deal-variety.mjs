@@ -129,7 +129,8 @@ for (const kind of kindsToRun) {
       assert(kitSections.find(m => m.id === p.big.id)?.big, kind + '/' + i + ': ' + p.big.id + ' is no big kit section');
       assert(p.patterns.sections.some(s => s.id === p.big.id && s.row === p.big.row && s.kit), kind + '/' + i + ': the big kit section is not among the dealt patterns');
     }
-    assert(new RegExp('^  big moment   the (scene|kit section) ' + p.big.id, 'm').test(printed), kind + '/' + i + ': no big moment line');
+    assert(new RegExp('^  big moment   ' + (p.big.kind === 'own' ? 'your own, on ' : 'the (scene|kit section) ' + p.big.id), 'm').test(printed), kind + '/' + i + ': no big moment line');
+    assert(new RegExp('^  big moment   .* · shows: ' + p.big.beat + '\\b', 'm').test(printed), kind + '/' + i + ': the big moment line does not say what it shows');
     // it stands in the middle: never the first content row of a longer page, never the close; a scene's row takes no
     // pattern and no move, and no big kit section stands beside a scene (r11 Moss, Fika, Kanto)
     const content = p.rhythm.sequence.map((f, j) => ({ id: 'section ' + (j + 1) + ' (' + f + ')', f })).filter((r, j) => j > 0 && r.f !== 'closing-action');
