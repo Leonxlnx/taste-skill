@@ -64,5 +64,26 @@
       "hover:line"
     ],
     "summary": "A heading with a link to every review, then nine reviews in three masonry columns of quiet filled cards of very different lengths, each over a round initial, the name and the role; the lengths make it read as real."
+  },
+  {
+    "id": "sec-testimonial-one-dark-card-among-light",
+    "file": "assets/sections/sec-testimonial-one-dark-card-among-light.html",
+    "kinds": [
+      "software",
+      "service",
+      "studio"
+    ],
+    "form": "testimonial",
+    "needs": {
+      "quotes": "4, 12-24 words, each with one measured result",
+      "names": "person and role",
+      "logos": "four customers' marks"
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:stagger",
+      "hover:lift"
+    ],
+    "summary": "Four quote cards in two rows of seven and five columns, then five and seven; the best-known customer's card is the dark ink with a larger quote, and in every quote the result is set in full ink so four results read before four quotes."
   }
 ]
