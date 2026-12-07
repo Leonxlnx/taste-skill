@@ -186,9 +186,10 @@ One recipe for every form (booking, enquiry, call request, newsletter); `starter
 - **Success only after a real send:** `data-sent` shows only once `data-endpoint` answered. A
   mailto stand-in shows no success line, and no page script writes "Thank you" on submit
   [form-send]. Never a modal.
-- **The button names the action:** the button is the main action word for word ("Request a
-  table"), the sent line names what was sent in the button's own words ("Your table request is in.
-  We reply within a day."), and a line under the form says when the reply comes.
+- **The button names the action:** with `data-endpoint` the button is the main action word for
+  word ("Request a table"), and the sent line names what was sent in the button's own words ("Your
+  table request is in. We reply within a day."). A mailto stand-in's button says the main action
+  by email ("Request a table by email"), with no sent line and no line under the form.
 
 ## Access
 
