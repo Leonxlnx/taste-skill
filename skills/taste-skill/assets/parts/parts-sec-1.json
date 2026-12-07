@@ -550,6 +550,7 @@
   },
   {
    "id": "nav-tall-header",
+   "held": "fix-24: a 208px masthead with the name and the links centred FAILs container-edges T1-margins (its content runs 475-965, not to the wrap edges) and the nav-logo line (only nav-split may centre its name) as dealt. Held until the gate reads a centred masthead or the part is rebuilt on the wrap lines.",
    "part": "nav",
    "file": "assets/parts/nav-tall-header.html",
    "kinds": [
