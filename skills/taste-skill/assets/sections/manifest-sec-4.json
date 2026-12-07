@@ -503,5 +503,25 @@
       "scroll:parallax"
     ],
     "summary": "No band of its own: the section's ground is one dark, calm photograph of the work running edge to edge, the heading at the wrap's upper left and, along the foot over a dark fade, five customer names in white lettering in one row from wrap edge to wrap edge. The proof sits on the picture, so the page loses a grey logo strip."
+  },
+  {
+    "id": "sec-logos-one-partner-wordmark-grows",
+    "file": "assets/sections/sec-logos-one-partner-wordmark-grows.html",
+    "kinds": [
+      "gaming",
+      "place",
+      "product"
+    ],
+    "form": "logos",
+    "needs": {
+      "partner": "one headline partner's wordmark as an SVG or image file",
+      "sentence": "one of 10-18 words on what the partnership is",
+      "link": 1
+    },
+    "motion": [
+      "reveal:up",
+      "scroll:scrub"
+    ],
+    "summary": "One partner alone on the dark ground: its wordmark from one wrap edge to the other, growing from .6 to full size as the section crosses the screen, and under it, centred, one sentence saying what the partnership is and a link. A single name given this much room says more than a row of twenty."
   }
 ]
