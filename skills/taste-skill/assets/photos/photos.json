@@ -4,6 +4,7 @@
   "subject": "what kind of picture it is, for placing it: bar (the bar at work: espresso, milk, a grinder, a tray, hands or backs only), roast (roasting and green beans), drink, breakfast, food, hands, detail (a room or table detail that belongs to no one), desk, street, road, landscape, building, texture, sky, plant, bike (a whole bicycle), part (a bicycle part), load (what a bike carries), room (a whole room of a home, a guest room, a café, a bar or a meeting room: dealt only to the interior trade and to a draft, as a stand-in), port (containers, cranes and quays)",
   "motif": "the main thing in it, so one deal never repeats it",
   "trades": "the trades it may be dealt to (see trades); a trade may list only (the subjects it deals: a bike shop only parts and loads) and ownLand (a hotel, a tour, a spa: land, roads, streets and skies are only ever the client's own: dealt only with --own-land and a --place whose name the source names)",
+  "tags": "the state a picture shows that its alt does not say (antique, vintage, dried, fresh, modern, handmade, the goods named exactly): pick never deals a frame a brief contradicts (fresh pasta and a jar of dried; modern stoneware and an antique piece) and ranks the rest by the brief's words they share (fix-31)",
   "lead": "strong, wide and landscape: may open a draft or the short page full-bleed, only with --draft-lead (a library frame never leads a finished page: PH-02)",
   "calm": "the quiet side where text may sit (none: keep text off it)",
   "focus": "where its subject sits (object-position, x y): fetch puts it on the <img>, so a phone's squarer crop keeps the subject",
@@ -16182,6 +16183,7 @@
   },
   {
    "id": "m62084632",
+   "tags": ["modern", "stoneware", "glazed"],
    "source": "commons",
    "alt": "Rows of green and blue ceramic vases on a shelf",
    "subject": "detail",
@@ -16563,6 +16565,7 @@
   },
   {
    "id": "m58901462",
+   "tags": ["antique", "vintage"],
    "source": "commons",
    "alt": "Old black sewing machine on a wooden table",
    "subject": "detail",
@@ -19020,6 +19023,7 @@
   },
   {
    "id": "m62125591",
+   "tags": ["fresh", "tagliatelle", "cooked"],
    "source": "commons",
    "alt": "Bowl of pasta on a wooden table with a glass behind",
    "subject": "food",
