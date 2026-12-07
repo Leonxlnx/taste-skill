@@ -442,7 +442,7 @@ main > .hero--keyart-lockup { padding: calc(var(--nav) + var(--s-6)) 0 var(--s-7
 .hero--keyart-lockup > .wrap > .hero-text { display: flex; flex-direction: column; align-items: center; justify-content: space-between; height: 100%; text-align: center; }
 .hero--keyart-lockup .hero__text, .hero--keyart-lockup .hero__stores { display: flex; flex-direction: column; align-items: center; gap: var(--s-5); width: 100%; }
 .hero--keyart-lockup .hero__text > *, .hero--keyart-lockup .hero__stores > * { margin: 0; }
-:root:root .hero.hero--keyart-lockup h1 { font-size: calc(var(--lya-h1, var(--lya-display)) * 1.25); line-height: .9; max-width: none; width: auto; text-transform: uppercase; letter-spacing: .02em; }
+:root:root .hero.hero.hero--keyart-lockup h1 { font-size: calc(var(--lya-h1, var(--lya-display)) * 1.25); line-height: .9; max-width: none; width: auto; text-transform: uppercase; letter-spacing: .02em; }
 .hero__lockup-over { display: block; font-size: .2em; line-height: 1; letter-spacing: .32em; padding-inline-start: .32em; margin-bottom: .1em; }
 :root:root .hero.hero--keyart-lockup p.hero__lead { font-size: var(--t-lead); line-height: 1.45; max-width: 48ch; color: #fff; text-wrap: balance; }
 .hero--keyart-lockup .btn-row { justify-content: center; }

@@ -899,8 +899,10 @@
     "product": 1
    },
    "needs": [
-    "art|film|setting",
-    "a title and a release date"
+    "art|film|setting"
+   ],
+   "carry": [
+    "words"
    ],
    "avoid": [],
    "h1": {
@@ -916,13 +918,11 @@
     ],
     "maxChars": 16,
     "maxCharsAt": {
-     "display": 16,
-     "large": 20
+     "display": 16
     }
    },
    "scales": [
-    "display",
-    "large"
+    "display"
    ],
    "aligns": [
     "centre"
