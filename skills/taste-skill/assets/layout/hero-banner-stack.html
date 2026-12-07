@@ -1,0 +1,112 @@
+<!doctype html>
+<!-- layout demo: hero-banner-stack (heroes-a.json "banner-stack"). A pile of offers on one screen: one wide banner (the h1, one line and a button on a colour field on its left half, a photograph on its right half), and two half banners under it, each a colour field with a title, a line and a link beside a small picture. type: product. fonts: lora. -->
+<html lang="en" data-type="product" data-radius="soft" data-ground="paper" data-buttons="block">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Faden & Leinen: wool and linen for knitters</title>
+<meta name="description" content="A shop for knitters: Shetland wool, linen sheets and cushions. Sent the next working day, free from €60.">
+<meta name="site-kind" content="other">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400..600&family=Nunito+Sans:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../ui/cards.css">
+<link rel="stylesheet" href="layout.css">
+<link rel="stylesheet" href="heroes-a.css">
+<style>
+:root {
+  --p-bg: #f4f1ea; --p-surface: #e7e0d2; --p-ink: #1f1c19; --p-muted: #48433d;
+  --p-accent: #b4532a; --p-accent-ink: #ffffff; --p-action: #1f1c19; --p-action-ink: #f4f1ea;
+  --p-inv-bg: #1f1c19; --p-inv-surface: color-mix(in oklab, #1f1c19 88%, white); --p-inv-ink: #f4f1ea; --p-inv-muted: #b9bcbe;
+  --p-inv-accent: #eea27c; --p-inv-accent-ink: #1f1c19; --p-inv-action: #f4f1ea; --p-inv-action-ink: #1f1c19;--font-display: "Lora", Georgia, serif; --font-text: "Nunito Sans", system-ui, sans-serif; --display-weight: 400; --display-tracking: -0.015em; --display-tracking-xl: -0.025em;
+}
+.rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="nav__logo" href="#top">Faden &amp; Leinen</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#wool">Wool</a></div>
+      <div class="nav__item"><a class="nav__link" href="#wool">Linen</a></div>
+      <div class="nav__item"><a class="nav__link" href="#wool">Evenings</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#wool">Shop the wool</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero hero--banner-stack" data-enter="fade" aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text">
+    <div class="hero__banners">
+      <div class="hero__banner hero__media">
+        <img src="../photos/img/m62097789-1800.webp" alt="An orange ball of yarn on striped bed linen" style="--ly-pos: 58% 60%; --ly-pos-phone: 60% 60%" fetchpriority="high" data-source="stand-in" data-subject="ball of wool">
+        <div class="hero__text" data-enter-copy>
+          <h1 id="hero-h">Winter wool from Shetland</h1>
+          <p class="hero__lead">Twelve new colours for knitters, €9.50 a ball.</p>
+          <div class="btn-row"><a class="btn btn--primary" href="#wool">Shop the wool</a></div>
+        </div>
+      </div>
+      <a class="hero__banner hero__banner--half" data-field="accent" href="#wool">
+        <span class="hero__banner-text"><strong>Washed linen sheets</strong><span>Four stripes, sets from €189.</span><em>See the sheets</em></span>
+        <img src="../photos/img/m62114600-1200.webp" alt="Striped white bedding with two old books and a sprig of flowers" loading="lazy" data-source="stand-in" data-subject="linen bedding">
+      </a>
+      <a class="hero__banner hero__banner--half" href="#wool">
+        <span class="hero__banner-text"><strong>Knitting evenings</strong><span>Thursdays at 19:00, six seats.</span><em>Reserve a seat</em></span>
+        <img src="../photos/img/m61820493-1200.webp" alt="Eucalyptus leaves on loose cream linen" loading="lazy" data-source="stand-in" data-subject="linen">
+      </a>
+    </div>
+    </div></div>
+  </section>
+
+<section class="section" id="wool" aria-labelledby="wool-h">
+    <div class="wrap grid grid--top">
+      <div class="span-6">
+        <div class="section-head">
+          <h2 id="wool-h">New on the shelves</h2>
+          <p>Sent the next working day, free from €60.</p>
+        </div>
+        <ul class="rows">
+          <li><span class="rows__name">Shetland lambswool, 50 g<small>Twelve colours, spun in Lerwick</small></span><span class="rows__value">€9.50</span></li>
+          <li><span class="rows__name">Linen sheet set<small>Washed twice, in four stripes</small></span><span class="rows__value">€189</span></li>
+          <li><span class="rows__name">Linen cushion cover<small>50 × 50 cm, with a horn button</small></span><span class="rows__value">€34</span></li>
+          <li><span class="rows__name">Knitting evening<small>Thursdays at 19:00, six seats</small></span><span class="rows__value">€15</span></li>
+        </ul>
+      </div>
+      <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: .8"><img src="../photos/img/m62280241-1200.webp" alt="Linen cushions on a dark leather sofa" loading="lazy" data-source="stand-in" data-subject="linen cushions"></figure>
+    </div>
+  </section>
+<section class="section closing" data-family="closing-action" id="shop" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head"><h2 id="close-h">Shop the winter wool</h2></div>
+      <a class="btn btn--primary btn--xl" href="#wool">Shop the wool</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer" aria-label="Footer"><div class="wrap">
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-5">
+          <a class="nav__logo" href="#top">Faden & Leinen</a>
+        </div>
+        <div class="span-3 start-7 footer__col"><h4>Shop</h4><ul><li><a href="#wool">Wool</a></li><li><a href="#wool">Linen</a></li></ul></div>
+        <div class="span-3 footer__col"><h4>Help</h4><ul><li><a href="mailto:hallo@fadenleinen.example">Write to us</a></li><li>Returns within 30 days</li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Faden & Leinen</span>
+        <details class="credits"><summary>Photographs by Philip Estrada, Annie Spratt, Jazmin Quaynor and Azrul Aziz (CC0)</summary><p>Yarn by Philip Estrada, bedding by Annie Spratt, eucalyptus on linen by Jazmin Quaynor, cushions by Azrul Aziz; all CC0 via Wikimedia Commons.</p></details>
+      </div>
+    </div>
+  </div>
+</footer>
+<script type="module" src="../system.js"></script>
+<script type="module" src="layout.js"></script>
+<script type="module" src="heroes-a.js"></script>
+</body>
+</html>

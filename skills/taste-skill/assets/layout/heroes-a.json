@@ -372,6 +372,76 @@
     "the words over the subject: move them to the plain part (data-calm)",
     "left-aligned words inside the frame: they leave the page's left line"
    ]
+  },
+  {
+   "id": "banner-stack",
+   "name": "Stack of offer banners",
+   "from": "Shops, kitchens and makers whose first screen is a pile of current offers: one wide photograph banner with its own headline and button, and smaller banners under it",
+   "demo": "hero-banner-stack.html",
+   "job": "A shop opens with what is on now. One wide banner on the container lines holds a photograph, the h1, one line and one button on the photograph's plain side; under it two half banners, each a flat colour field with a short title, one line and a link beside a small picture.",
+   "types": {
+    "product": 3,
+    "place": 1
+   },
+   "needs": [
+    "photo",
+    "offers"
+   ],
+   "avoid": [],
+   "h1": {
+    "token": "--ly-h1-xl",
+    "size": [
+     63,
+     44
+    ],
+    "leading": 1.02,
+    "lines": [
+     2,
+     2
+    ],
+    "maxChars": 26,
+    "maxCharsAt": {
+     "quiet": 26
+    }
+   },
+   "scales": [
+    "quiet"
+   ],
+   "aligns": [
+    "left"
+   ],
+   "grid": {
+    "lead": "span-12 (1280) from 16 under the header: a colour field on its left two fifths with the h1 (14% of the field wide per em, so it scales with the field), lead (30ch, one or two lines) and one button 48 inside its left edge, centred on its height; the photograph on the other three fifths",
+    "halves": "two banners of six columns each, 16 under the wide one and 16 above the fold, 176 to 224px tall: the words on 58% of the width, the picture on the rest",
+    "below": "on a phone the banners stack; the wide one puts its words on its own ground above the photograph, the half banners are 128px rows with a 112px picture"
+   },
+   "at1440": {
+    "hero": "900px tall. Content edges at x 80 and 1360.",
+    "h1": "63px on 2 lines. Box 448 × 128px at x 128, y 231.",
+    "lead": "20px on 2 lines, 360px wide.",
+    "picture": "1280 × 567px at x 80, y 88."
+   },
+   "at390": {
+    "hero": "844px tall. Content edges at x 24 and 366.",
+    "h1": "44px on 2 lines. Box 310 × 90px at x 40, y 330.",
+    "lead": "18px on 2 lines, 310px wide.",
+    "picture": "342 × 508px at x 24, y 64."
+   },
+   "moment": "none",
+   "moments": [],
+   "grounds": [
+    {
+     "id": "paper"
+    }
+   ],
+   "effects": [],
+   "mistakes": [
+    "three banners of equal weight and no lead offer",
+    "three text sizes in one banner",
+    "an offer that is out of season",
+    "more than two half banners",
+    "words over the product in the wide banner"
+   ]
   }
  ]
 }
