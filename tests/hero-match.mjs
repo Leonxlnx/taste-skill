@@ -10,6 +10,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+// the machine's recent deals (assets/layout/recent.mjs, on by default) stay out of this test's draws unless it names a file
+process.env.TASTE_SKILL_RECENT ||= 'off';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../skills/taste-skill');
 const { loadHeroes, heroMatch, expectedSig } = await import(pathToFileURL(path.join(root, 'scripts/lib/hero-sig.mjs')).href);

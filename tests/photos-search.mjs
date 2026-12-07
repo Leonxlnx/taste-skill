@@ -55,7 +55,7 @@ function search(pages, args) {
   fs.mkdirSync(path.join(dir, '.taste-skill'));
   fs.writeFileSync(path.join(dir, '.taste-skill', 'plan.json'), JSON.stringify({ trade: 'studio', brief: 'Site for Studio Vale, an interior design studio in Amsterdam run by two designers.' }));
   fs.writeFileSync(path.join(dir, 'pages.json'), JSON.stringify(pages));
-  const env = { ...process.env, STUB_PAGES: path.join(dir, 'pages.json'), STUB_LOG: path.join(dir, 'log.txt') }; delete env.TASTE_SKILL_RECENT;
+  const env = { ...process.env, STUB_PAGES: path.join(dir, 'pages.json'), STUB_LOG: path.join(dir, 'log.txt') }; env.TASTE_SKILL_RECENT = 'off';
   const r = spawnSync(process.execPath, ['--import', pathToFileURL(STUB).href, SCRIPT, 'search', ...args, '--out', dir], { encoding: 'utf8', env, timeout: 60000 });
   return { out: r.stdout + r.stderr, log: fs.existsSync(env.STUB_LOG) ? fs.readFileSync(env.STUB_LOG, 'utf8').trim().split('\n') : [], found: fs.existsSync(path.join(dir, '.taste-skill', 'found.json')) };
 }

@@ -8,6 +8,8 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { kitManifest as kitManifestAll } from '../skills/taste-skill/scripts/lib/kit-manifest.mjs';   // manifest.json and its manifest-*.json fragments
+// the machine's recent deals (assets/layout/recent.mjs, on by default) stay out of this test's draws unless it names a file
+process.env.TASTE_SKILL_RECENT ||= 'off';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../skills/taste-skill');
 const lib = f => path.join(root, 'library', f);
@@ -729,7 +731,11 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
   assert.ok(!/^  earlier /m.test(kept.out), 'a kept deal names an earlier plan');
   assert.equal(kept.p.signature, sig, 'plan.json does not record the signature copy.md holds');
   let prev = kept.p; const heroes = [prev.hero], bigs = [prev.big?.id];
+  // a new build armed after the earlier plan (gate.mjs --start writes build.json with its start): the earlier plan is
+  // another page's
+  const armNew = () => fs.writeFileSync(path.join(rd, '.taste-skill/build.json'), JSON.stringify({ page: 'index.html', start: new Date().toISOString(), by: 'gate.mjs --start' }));
   for (let i = 1; i <= 4; i++) {
+    armNew();
     // from the second repeat on, the folder's histories are gone: only plan.json remembers
     if (i > 1) for (const f of ['history.json', 'layout-history.json']) fs.rmSync(path.join(rd, '.taste-skill', f), { force: true });
     const { out, p } = planR('repeat-' + i, '--redeal');
@@ -746,8 +752,43 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
   fs.writeFileSync(path.join(rd, '.taste-skill/copy.md'), 'Signature: #price | one price set large beside the button that buys it\n');
   const fresh = planR('repeat-5', '--redeal');
   assert.match(fresh.out, /^  signature +from \.taste-skill\/copy\.md: #price/m);
+  // the gate closed the earlier build and no new one is armed: the earlier plan is still another page's
+  const closedAt = new Date().toISOString();
+  fs.rmSync(path.join(rd, '.taste-skill/build.json'), { force: true });
+  fs.writeFileSync(path.join(rd, '.taste-skill/gate.json'), JSON.stringify({ start: '2026-01-01T00:00:00.000Z', status: 'pass', round: 1, history: [{ at: closedAt, mode: 'manual', status: 'pass', round: 1 }] }));
+  const afterClose = planR('repeat-6', '--redeal');
+  assert.match(afterClose.out, /^  signature +copy\.md still holds the earlier plan's signature/m, 'a closed earlier build: the plan does not ask for a new signature');
   fs.rmSync(rd, { recursive: true, force: true });
   ok(`a repeated client: the plan names the earlier hero, signature and big moment and deals away from them, histories gone or not (heroes ${heroes.join(', ')}; big moments ${bigs.join(', ')}); the earlier signature in copy.md asks for a new one; a kept deal names none`);
+}
+// r13 Seamline, Halde: a re-deal inside the build that dealt the plan (gate.mjs --start armed before the plan, or no gate
+// at all) is the builder's own. Its hero and big moment sit out, its signature stays: no "earlier" line, no ask for a
+// new signature, the signature read from copy.md as this page's
+{
+  const od = fs.mkdtempSync(path.join(temp, 'own-redeal-'));
+  fs.mkdirSync(path.join(od, '.taste-skill'), { recursive: true });
+  const planO = (seed, ...extra) => { const r = spawnSync(process.execPath, [path.join(root, 'scripts/start.mjs'), 'plan', '--seed', seed, '--no-recent', '--page', 'software', '--trade', 'saas', '--has', 'ui', ...extra], { cwd: od, encoding: 'utf8', windowsHide: true, timeout: 90000 }); assert.equal(r.status, 0, r.stderr); return { out: r.stdout, p: JSON.parse(fs.readFileSync(path.join(od, '.taste-skill/plan.json'), 'utf8')) }; };
+  const sig = '#week | the week window lifts the waitlist card into the dashed gap as the page scrolls';
+  for (const armed of [true, false]) {
+    for (const f of ['build.json', 'gate.json', 'plan.json', 'history.json', 'layout-history.json']) fs.rmSync(path.join(od, '.taste-skill', f), { force: true });
+    if (armed) fs.writeFileSync(path.join(od, '.taste-skill/build.json'), JSON.stringify({ page: 'index.html', start: new Date().toISOString(), by: 'gate.mjs --start' }));
+    const first = planO('own-0');
+    fs.writeFileSync(path.join(od, '.taste-skill/copy.md'), 'Signature: ' + sig + '\n');
+    let prev = first.p;
+    for (let i = 1; i <= 2; i++) {
+      const { out, p } = planO('own-' + i, '--redeal');
+      const what = (armed ? 'an armed build' : 'no gate') + ', re-deal ' + i;
+      assert.ok(!/^  earlier /m.test(out), what + ': the build\'s own plan was named as an earlier page\'s');
+      assert.ok(!/still holds the earlier plan's signature/.test(out), what + ': the builder\'s own signature was asked to change');
+      assert.match(out, /^  signature +from \.taste-skill\/copy\.md: #week/m, what + ': the signature is not read as this page\'s');
+      assert.match(out, /^  redeal +this replaces this build's own plan .*The signature is your idea and stays/m, what + ': no redeal line');
+      assert.equal(p.signature, sig, what + ': plan.json does not keep the signature');
+      assert.ok(String(out.match(/^  redeal +(.*)$/m)?.[1] || '').includes('hero ' + prev.hero), what + ': the redeal line does not name the replaced hero');
+      prev = p;
+    }
+  }
+  fs.rmSync(od, { recursive: true, force: true });
+  ok('a re-deal inside the build (armed or no gate) keeps the builder\'s signature: no earlier-page line, no ask for a new one, read from copy.md as this page\'s');
 }
 // the section builders' fragments (assets/sections/manifest-sec-<n>.json, assets/parts/parts-sec-<n>.json) are read and
 // their forms dealt where the page's type fits: one fixture kit section per form a builder adds, each dealt on a row of

@@ -29,8 +29,10 @@
 /* the tab: outside the bar, so it stays when the bar leaves */
 [data-part="nav-edge-tab-tab"] {
   position: fixed; right: 0; top: 50%; z-index: 49; translate: 0 -50%; display: grid; place-items: center; width: 44px; padding: var(--s-5) 0; writing-mode: vertical-rl;
-  background: var(--action); color: var(--action-ink); border-radius: var(--r-btn) 0 0 var(--r-btn); font: 500 15px/1 var(--font-text); white-space: nowrap; transition: width var(--m-state) var(--m-ease);
-  &:hover { width: 50px; }
+  isolation: isolate; color: var(--action-ink); font: 500 15px/1 var(--font-text); white-space: nowrap;
+  /* the tab's ground grows 6px to the left on hover: a scale from the right edge, never a width (the text stays put) */
+  &::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--action); border-radius: var(--r-btn) 0 0 var(--r-btn); transform-origin: right; transition: scale var(--m-state) var(--m-ease); }
+  &:hover::before { scale: 1.14 1; }
 }
 @media (max-width: 1023px) {
   [data-part="nav-edge-tab"] {

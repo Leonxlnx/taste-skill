@@ -181,7 +181,8 @@ assert.throws(() => planned('software','--has','ui','--hero','nonsense'), error 
 assert.throws(() => cli('assets/layout/deal.mjs','--type','software','--hero','nonsense','--json'), error => error.status === 2 && /unknown --hero nonsense/.test(error.stderr));
 // the photograph hero (one of two a game with a setting is dealt since deal-1's even deal) owns its first screen
 assert.equal(planned('gaming','--has','setting','--hero','photo').effect,null);
-const richPlan = planned('software','--has','ui,views:2,steps,logos:6,questions,periods:2,pictures:2,compare,code,film','--seed','5');
+// (pictures:2 on a software page are the client's own photographs, named in the brief: fix-23)
+const richPlan = planned('software','--has','ui,views:2,steps,logos:6,questions,periods:2,pictures:2,compare,code,film','--seed','5','--brief','We supply our own photographs of the team at work.');
 const sparsePlan = planned('place','--has','views:1,logos:5,periods:1,pictures:1');
 for (const id of ['feature-tabs','step-rail','logo-row','accordion','price-toggle','snap-gallery','compare','copy-button','video-inview']) {
   assert(richPlan.parts.some(part => part.id === id && fs.existsSync(path.join(root,part.path))),id);
@@ -335,7 +336,7 @@ for (const page of ['software', 'tech', 'gaming', 'product', 'service', 'place']
         assert.equal(previous.lastIndexOf(id), Math.min(...eligible.map(h => previous.lastIndexOf(h.id))));
       } else assert(!previous.includes(id), key+' repeated an avoidable recent ID');
     }
-    assert.deepEqual(Object.keys(after).sort(),['heroes','palettes','types']);
+    assert.deepEqual(Object.keys(after).sort(),['bigs','closes','footers','heroes','navs','palettes','patterns','types']);
   }
   const state=fs.readFileSync(shared,'utf8');
   const crowded = path.join(dir,'constrained-recent.json');
@@ -424,4 +425,178 @@ for (const page of ['software', 'tech', 'gaming', 'product', 'service', 'place']
   assert.equal(types.find((x) => x.id === JSON.parse(fs.readFileSync(path.join(sub, '.taste-skill', 'plan.json'), 'utf8')).type).place, 'soft', 'a cafe with a split hero keeps its soft sans');
   assert.doesNotMatch(out, /faces with character only/);
   console.log('ok - ' + runs.length + ' type-led hero deals take a face with character, never a plain sans or a playful face (' + seen.join(', ') + '); a split hero keeps the trade\'s group');
+}
+// photographs in hand (fix-23, r13 Halde and Seamline): a product, tech or software page plans on photographs only when
+// the brief names the client's own; stand-ins count on a place or service page. Without them no hero, scene or carry
+// that needs a photograph is dealt, the PLAN says what it left out, and the deal stays varied
+{
+  const heroes = loadHeroes(path.join(root, 'assets/layout')).heroes;
+  const sc = readScenes();
+  const PHOTO = ['photo', 'film', 'setting'];
+  const heroNeedsPhoto = id => { const h = heroes.find(x => x.id === id); return !!h && (h.needs.some(n => n.split('|').every(k => PHOTO.includes(k))) || (h.carry || []).includes('photos')); };
+  const sceneNeedsPhoto = id => { const m = sc.find(x => x.id === id) || {}; const nd = m.needs || {}; return (nd.list || []).some(n => /^pictures:[1-9]/.test(n)) || !!nd.photo && !/^optional/i.test(String(nd.photo)); };
+  const halde = 'Website for Halde, handmade stoneware from our studio in Lisbon. Plates, bowls and cups thrown on the wheel and glazed in four colours. Customers should see the pieces and the glazes up close, buy from the collection, and restaurants should be able to ask for a quote.';
+  const plan = (seed, page, has, carry, brief) => {
+    const project = fs.mkdtempSync(path.join(dir, 'photos-'));
+    const out = execFileSync(process.execPath, [path.join(root, 'scripts/start.mjs'), 'plan', '--page', page, '--has', has, ...(carry ? ['--carry', carry] : []), '--sections', '6', '--seed', seed, '--no-recent', ...(brief ? ['--brief', brief] : [])], { cwd: project, encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, TASTE_SKILL_RECENT: 'off' } });
+    return { out, p: JSON.parse(fs.readFileSync(path.join(project, '.taste-skill/plan.json'), 'utf8')) };
+  };
+  const seen = { hero: new Set(), scene: new Set() };
+  for (let i = 0; i < 12; i++) {
+    const [page, has, carry] = [['product', 'photo,pictures:3,steps,form', 'list,photos,steps'], ['product', 'ground', ''], ['tech', 'object,photo', 'photos'], ['software', 'ui,photo', 'steps']][i % 4];
+    const { out, p } = plan('no-photo-' + i, page, has, carry, page === 'product' ? halde : 'Scheduling software for physiotherapy practices.');
+    assert(!heroNeedsPhoto(p.hero), page + '/' + i + ': the hero ' + p.hero + ' needs photographs the brief does not name');
+    if (p.scene) assert(!sceneNeedsPhoto(p.scene), page + '/' + i + ': the scene ' + p.scene + ' needs a photograph the brief does not name');
+    if (/photo/.test(has) || /photos/.test(carry) || page === 'product') {
+      if (/photo|photos/.test(has + ',' + carry)) assert.match(out, /^  photos +left out: .*(--has photo|--carry photos)/m, page + '/' + i + ': the PLAN does not say the photographs were left out');
+    }
+    if (page === 'product') { seen.hero.add(p.hero); if (p.scene) seen.scene.add(p.scene); }
+  }
+  assert(seen.hero.size >= 2 && seen.scene.size >= 2, 'the no-photo product deal is not varied: heroes ' + [...seen.hero] + ', scenes ' + [...seen.scene]);
+  // the client's own photographs named in the brief: photo heroes and scenes stay in the pool
+  const own = halde + ' We supply our own photographs of every piece and glaze.';
+  let photoHeroes = 0;
+  for (let i = 0; i < 8; i++) {
+    const { out, p } = plan('own-photo-' + i, 'product', 'photo,pictures:3', 'list,photos,steps', own);
+    assert(!/left out: .*--has photo/.test(out), 'the brief names the client\'s photographs and the plan left them out');
+    if (heroNeedsPhoto(p.hero)) photoHeroes++;
+  }
+  assert(photoHeroes >= 1, 'with the client\'s own photographs only ' + photoHeroes + ' of 8 product heroes use one');
+  // a place's stand-ins count without a brief that names photographs
+  for (let i = 0; i < 2; i++) { const { out } = plan('place-photo-' + i, 'place', 'photo', '', 'A small bakery on Henderson Street.'); assert(!/^  photos +left out/m.test(out), 'a place page lost its stand-in photographs'); }
+  console.log('ok - photographs in hand: no-photo product, tech and software deals give no photo hero or scene and say what was left out (product heroes ' + [...seen.hero].join(', ') + '; scenes ' + [...seen.scene].join(', ') + '); the client\'s own named in the brief keep them (' + photoHeroes + ' of 8 photo heroes); a place keeps its stand-ins');
+}
+// the machine's recent deals are on by default (fix-23 item H; r13: two of four pages took one hero, two took one
+// scene): two plans in two fresh folders with no setting see each other through <skill>/.taste-skill/recent.json and
+// are dealt another hero and another big moment; --no-recent writes nothing; the resolver names the skill's own file
+{
+  const { recentPath, DEFAULT_RECENT } = await import('../skills/taste-skill/assets/layout/recent.mjs');
+  assert.equal(recentPath([], {}), path.resolve(root, '.taste-skill/recent.json'), 'the default recent file is not the skill\'s own');
+  assert.equal(path.resolve(DEFAULT_RECENT), path.resolve(root, '.taste-skill/recent.json'));
+  assert.equal(recentPath(['--no-recent'], {}), null); assert.equal(recentPath([], { TASTE_SKILL_RECENT: 'off' }), null);
+  assert.equal(recentPath(['--recent', 'x.json'], { TASTE_SKILL_RECENT: 'y.json' }), path.resolve('x.json'), '--recent does not win');
+  const file = DEFAULT_RECENT, saved = fs.existsSync(file) ? fs.readFileSync(file) : null;
+  const env = { ...process.env }; delete env.TASTE_SKILL_RECENT;
+  const plan = (seed, ...extra) => {
+    const project = fs.mkdtempSync(path.join(dir, 'recent-default-'));
+    execFileSync(process.execPath, [path.join(root, 'scripts/start.mjs'), 'plan', '--page', 'software', '--has', 'ui', '--carry', 'steps', '--sections', '7', '--seed', seed, ...extra], { cwd: project, encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'], env });
+    return JSON.parse(fs.readFileSync(path.join(project, '.taste-skill/plan.json'), 'utf8'));
+  };
+  try {
+    fs.rmSync(file, { force: true });
+    const a = plan('recent-a'), b = plan('recent-b');
+    assert(fs.existsSync(file), 'a plan with no setting wrote no ' + file);
+    const state = JSON.parse(fs.readFileSync(file, 'utf8'));
+    for (const k of ['palettes', 'types', 'heroes', 'bigs', 'patterns', 'navs', 'footers', 'closes']) assert(Array.isArray(state[k]) && state[k].length, 'the recent file holds no ' + k);
+    assert(!JSON.stringify(state).includes('recent-default-'), 'the recent file holds a project path');
+    assert.notEqual(a.hero, b.hero, 'two plans a moment apart took one hero: ' + a.hero);
+    assert.notEqual(a.big?.id, b.big?.id, 'two plans a moment apart took one big moment: ' + a.big?.id);
+    for (const k of ['close', 'footer', 'nav']) assert.notEqual(a[k], b[k], 'two plans a moment apart took one ' + k + ': ' + a[k]);
+    const before = fs.readFileSync(file, 'utf8');
+    plan('recent-c', '--no-recent');
+    assert.equal(fs.readFileSync(file, 'utf8'), before, '--no-recent wrote the recent file');
+    console.log('ok - recent deals on by default in the skill\'s own .taste-skill/recent.json: two fresh folders took ' + a.hero + ' / ' + b.hero + ' and ' + a.big?.id + ' / ' + b.big?.id + '; --no-recent writes nothing; ids only');
+  } finally {
+    if (saved) fs.writeFileSync(file, saved); else fs.rmSync(file, { force: true });
+  }
+}
+// a gradient band on the close and a close with its own band of colour (a colour turn, the brand ground) are never
+// dealt together (fix-23 item F, r13 Seamline): over 30 software deals whose hero window sends the gradient to the
+// close, no plan holds both
+{
+  const { partsDeck } = await import('../skills/taste-skill/scripts/lib/parts.mjs');
+  const deck = partsDeck();
+  const owns = (id) => { const e = deck.find((x) => x.id === id); if (!e?.file) return false; const tag = (fs.readFileSync(path.join(root, e.file), 'utf8').match(new RegExp('<[a-z]+[^>]*data-(?:part|pattern)="' + id + '"[^>]*>')) || [''])[0]; return /data-scroll=["']?turn\b|\bground-brand\b/.test(tag); };
+  assert(owns('sec-close-cta-centred-heading-band-turns-colour') && owns('close-three-cells-on-colour-with-rules') && !owns('close-type'), 'the closes with their own band of colour are not read as such');
+  const project = fs.mkdtempSync(path.join(dir, 'close-gradient-'));
+  const seen = {};
+  for (let i = 0; i < 30; i++) {
+    execFileSync(process.execPath, [path.join(root, 'scripts/start.mjs'), 'plan', '--page', 'software', '--has', 'ui', '--carry', 'steps', '--sections', '7', '--seed', 'close-gradient-' + i, '--redeal', '--no-record'], { cwd: project, encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, TASTE_SKILL_RECENT: 'off' } });
+    const p = JSON.parse(fs.readFileSync(path.join(project, '.taste-skill/plan.json'), 'utf8'));
+    assert(!(p.gradient?.slot === 'close' && p.close && owns(p.close)), 'seed ' + i + ': the close ' + p.close + ' turns its own band to a colour and the gradient was dealt to the closing band');
+    if (p.close && owns(p.close)) seen[p.close] = (seen[p.close] || 0) + 1;
+  }
+  console.log('ok - a gradient band is never dealt beside a close with its own band of colour (those closes dealt with the gradient on the hero or none: ' + (Object.entries(seen).map(([k, n]) => k + ' ' + n).join(', ') || 'none in 30') + ')');
+}
+// one booking place a page (fix-23, r13 Osteria Lume: the nav's own booking fields and a riding bar on one page): a
+// dated place booking never takes a nav that carries its own booking form; a place with no dated booking still may
+{
+  const { partsDeck } = await import('../skills/taste-skill/scripts/lib/parts.mjs');
+  const formNavs = partsDeck().filter((e) => e.part === 'nav' && /\b(?:arrival|departure|guests|dates?|time|party)\b/i.test(String(e.needs?.form || ''))).map((e) => e.id);
+  assert(formNavs.includes('nav-booking-bar'), 'the booking nav is not read as one: ' + formNavs.join(', '));
+  const project = fs.mkdtempSync(path.join(dir, 'one-booking-'));
+  const navs = { booking: [], visit: [] };
+  for (let i = 0; i < 40; i++) {
+    const action = i % 2 ? 'visit' : 'booking';
+    execFileSync(process.execPath, [path.join(root, 'scripts/start.mjs'), 'plan', '--page', 'place', '--trade', 'restaurant', '--has', 'photo', '--action', action, ...(action === 'booking' ? ['--booking', 'table'] : []), '--sections', '6', '--seed', 'one-booking-' + i, '--redeal', '--no-record'], { cwd: project, encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, TASTE_SKILL_RECENT: 'off' } });
+    const p = JSON.parse(fs.readFileSync(path.join(project, '.taste-skill/plan.json'), 'utf8'));
+    navs[action].push(p.nav);
+    if (action === 'booking') assert(!formNavs.includes(p.nav), 'seed ' + i + ': a dated booking (bar at ' + p.bookPlace + ') was dealt the booking nav ' + p.nav);
+  }
+  console.log('ok - one booking place a page: 20 table bookings never took a nav with its own booking form (' + [...new Set(navs.booking)].join(', ') + ')');
+}
+// the split hero's product window across below the headline is dealt as a peek (fix-23 note 22, r13 Driftwatch: under
+// the headline, its lead and buttons it stood 387px tall at 1440x900, short of the 880 x 480 the plan asks for)
+{
+  const project = fs.mkdtempSync(path.join(dir, 'split-peek-'));
+  let across = 0;
+  for (let i = 0; i < 16; i++) {
+    const out = execFileSync(process.execPath, [path.join(root, 'scripts/start.mjs'), 'plan', '--page', 'software', '--has', 'ui', '--hero', 'split', '--sections', '6', '--seed', 'split-peek-' + i, '--redeal', '--no-record'], { cwd: project, encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, TASTE_SKILL_RECENT: 'off' } });
+    const p = JSON.parse(fs.readFileSync(path.join(project, '.taste-skill/plan.json'), 'utf8'));
+    if (p.headline !== 'across') continue;
+    across++;
+    assert.equal(p.heroPeek, true, 'seed ' + i + ': a split hero with its window across below the headline was dealt without the peek');
+    assert.match(out, /class hero--peek/, 'seed ' + i + ': the PLAN does not print the peek');
+  }
+  assert(across >= 4, 'too few split deals with the headline across: ' + across);
+  console.log('ok - a split hero whose window runs across below the headline is dealt as a peek (' + across + ' of 16), so the window can stand 480px tall');
+}
+// a quiet page shows one dark block at most (fix-23 note 20, r13 Driftwatch: a close on its own band of colour over
+// footer-dark): over 40 quiet tech deals no dark footer stands under a close on the brand or dark ground or one that
+// turns its band
+{
+  const { partsDeck } = await import('../skills/taste-skill/scripts/lib/parts.mjs');
+  const deck = partsDeck();
+  const tagOf = (id) => { const e = deck.find((x) => x.id === id); if (!e?.file) return ''; return (fs.readFileSync(path.join(root, e.file), 'utf8').match(new RegExp('<[a-z]+[^>]*data-(?:part|pattern)="' + id + '"[^>]*>')) || [''])[0]; };
+  const darkClose = (id) => /data-scroll=["']?turn\b|\bground-brand\b|\bground-inverse\b/.test(tagOf(id));
+  const project = fs.mkdtempSync(path.join(dir, 'one-dark-'));
+  let darkFooters = 0;
+  for (let i = 0; i < 40; i++) {
+    execFileSync(process.execPath, [path.join(root, 'scripts/start.mjs'), 'plan', '--page', 'tech', '--has', 'ui', '--sections', '7', '--seed', 'dk' + i, '--redeal', '--no-record'], { cwd: project, encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, TASTE_SKILL_RECENT: 'off' } });
+    const p = JSON.parse(fs.readFileSync(path.join(project, '.taste-skill/plan.json'), 'utf8'));
+    if (p.temper !== 'quiet' || !(p.footer === 'footer-dark' || /\bground-inverse\b/.test(tagOf(p.footer)))) continue;
+    darkFooters++;
+    assert(!darkClose(p.close), 'seed dk' + i + ': a quiet page with a dark footer was dealt the dark or coloured close ' + p.close);
+  }
+  assert(darkFooters >= 3, 'too few quiet deals with a dark footer: ' + darkFooters);
+  console.log('ok - one dark block on a quiet page: ' + darkFooters + ' of 40 quiet tech deals with a dark footer, none with a close on its own dark or coloured band');
+}
+// the builder's signature row is theirs (fix-23 note 25, r13 Kessler: the scene was dealt to the row copy.md's
+// Signature names, and the signature had to move): with a Signature line, the scene stands on another row
+{
+  const project = fs.mkdtempSync(path.join(dir, 'sig-row-'));
+  fs.mkdirSync(path.join(project, '.taste-skill'), { recursive: true });
+  fs.writeFileSync(path.join(project, '.taste-skill/sections.txt'), ['#hero | shows the week window | family hero', '#patients | shows the booking page on a phone | family split', '#waitlist | shows one day column in four states | family steps', '#week | shows the week per therapist and room in one window | family wide-product-view', '#data | shows what is kept about patients | family security', '#price | shows one price per therapist | family pricing', '#close | shows nothing | family closing-action'].join('\n'));
+  const deal = (seed) => { execFileSync(process.execPath, [path.join(root, 'scripts/start.mjs'), 'plan', '--page', 'software', '--has', 'ui', '--carry', 'steps', '--seed', seed, '--redeal', '--no-record'], { cwd: project, encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, TASTE_SKILL_RECENT: 'off' } }); return JSON.parse(fs.readFileSync(path.join(project, '.taste-skill/plan.json'), 'utf8')); };
+  const rowsBefore = {}, rowsAfter = {};
+  for (let i = 0; i < 10; i++) { const p = deal('sig-row-' + i); if (p.big?.kind === 'scene') rowsBefore[p.big.row] = (rowsBefore[p.big.row] || 0) + 1; }
+  const top = Object.entries(rowsBefore).sort((a, b) => b[1] - a[1])[0]?.[0] || '#week';
+  fs.writeFileSync(path.join(project, '.taste-skill/copy.md'), 'Signature: ' + top + ' | the one thing a visitor remembers on this row | built by hand\n');
+  for (let i = 0; i < 10; i++) { const p = deal('sig-row-' + i); if (p.big?.kind === 'scene') { rowsAfter[p.big.row] = (rowsAfter[p.big.row] || 0) + 1; assert.notEqual(p.big.row, top, 'seed ' + i + ': the scene was dealt to the signature row ' + top); } }
+  console.log('ok - the scene keeps off the signature row: without a Signature line the scenes stood on ' + JSON.stringify(rowsBefore) + '; with "Signature: ' + top + '" on ' + JSON.stringify(rowsAfter));
+}
+// one form a page (fix-23 note 24, r13 Kessler: --action contact dealt the split-form hero while --last-section form
+// ended the page on a second form): a page that ends on its own form is never dealt a hero that holds one; without it
+// the form hero stays in the pool
+{
+  const stats = (...extra) => execFileSync(process.execPath, [path.join(root, 'assets/layout/deal.mjs'), '--type', 'service', '--has', 'ground', '--action', 'contact', ...extra, '--stats', '200'], { cwd: dir, encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] }).match(/^fitting heroes: \d+ \((.*)\)$/m)[1].split(', ');
+  assert(stats().includes('split-form'), 'an enquiry page lost the form hero');
+  assert(!stats('--last-section', 'form').includes('split-form'), 'a page ending on its own form was dealt the form hero');
+  const project = fs.mkdtempSync(path.join(dir, 'one-form-'));
+  for (let i = 0; i < 12; i++) {
+    execFileSync(process.execPath, [path.join(root, 'scripts/start.mjs'), 'plan', '--page', 'service', '--has', 'ground', '--action', 'contact', '--last-section', 'form', '--sections', '6', '--seed', 'one-form-' + i, '--redeal', '--no-record'], { cwd: project, encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, TASTE_SKILL_RECENT: 'off' } });
+    const p = JSON.parse(fs.readFileSync(path.join(project, '.taste-skill/plan.json'), 'utf8'));
+    assert.notEqual(p.hero, 'split-form', 'seed ' + i + ': --last-section form and the form hero on one page');
+  }
+  console.log('ok - one form a page: --last-section form (or a dealt close-form) keeps the form hero out of the deal; an enquiry page without it keeps it');
 }

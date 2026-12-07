@@ -800,6 +800,9 @@ async function dealDrift(html, dot, kind, page, frame, source) {
         // the hero entrance is dealt from a deck and printed as dealt (lib/motion-deal.mjs): the page's data-enter is the
         // plan's, so no page falls back to the one stagger. A plan from before the deck keeps its old reading
         if (key === 'entrance') { if (motionDeal.entranceDrift(machine, frame.entrance)) record(key, machine.entrance, frame.entrance || 'still'); continue; }
+        // an expressive button family is dealt with its way out: the PLAN says "name its source, else take solid", so
+        // solid is the dealt buttons too (r13 Querfeld: ribbon dealt, solid built as the plan said, deal-drift FAILed)
+        if (key === 'buttons' && /^(push|bevel|ribbon|offset)$/.test(String(machine.buttons || '')) && frame.buttons === 'solid') continue;
         if (machine[key] && machine[key] !== frame[key]) record(key,machine[key],frame[key]);
       }
       // the heading reveal (and below it the curve and the hover) is dealt once a page and set on <html>

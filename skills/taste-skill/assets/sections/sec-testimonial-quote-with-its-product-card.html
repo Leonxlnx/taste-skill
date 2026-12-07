@@ -13,7 +13,7 @@
    name under it, then a thin arrow that runs from the name to a small card in the last three columns: the product the
    sentence is about, with its photograph, name, one line, the price and the one button. The card stands on the row's
    foot, so the arrow lands on it. Lines rise (data-reveal="lines"), the card's picture is drawn open
-   (data-reveal="clip"). Under 900px the card goes under the quote as a row: a small square picture, the words, the
+   (data-reveal="clip") and its words rise after it; the card itself stands (one level of reveal). Under 900px the card goes under the quote as a row: a small square picture, the words, the
    button. Use it once a page, for a sentence that names a thing a visitor can buy or book right there. */
 [data-pattern="sec-testimonial-quote-with-its-product-card"] {
   & .lay { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: end; }
@@ -54,10 +54,10 @@
       <p data-reveal="lines">I bought one bag for Sunday mornings. Now it is the only coffee we keep in the house.</p>
       <footer class="by" data-reveal="up"><span>Mette Aas, Trondheim</span></footer>
     </blockquote>
-    <article class="item" data-reveal="up">
+    <article class="item">
       <figure data-reveal="clip"><img src="../photos/img/m61713130-1200.webp" alt="Two hands holding a heap of roasted coffee beans" loading="lazy"></figure>
-      <div><h3>Kiambu AA</h3><p>Kenya, washed. Blackcurrant and brown sugar.</p></div>
-      <div class="buy"><b>€14.50, 250 g</b><a class="btn btn--primary" href="#bag">Add to bag</a></div>
+      <div data-reveal="up"><h3>Kiambu AA</h3><p>Kenya, washed. Blackcurrant and brown sugar.</p></div>
+      <div class="buy" data-reveal="up"><b>€14.50, 250 g</b><a class="btn btn--primary" href="#bag">Add to bag</a></div>
     </article>
   </div></div>
 </section>

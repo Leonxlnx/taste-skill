@@ -2148,7 +2148,8 @@ function measure(opt) {
   const allEls = [...body.querySelectorAll('*')].filter((e) => !SKIPTAG.test(TU(e)));
 
   // ---- header, action bar, navH, barH
-  let header = document.querySelector('header.nav');
+  // (a dealt kit nav part, header[data-part="nav-..."], is the page's header as copied: assets/parts, r13 Halde, Querfeld)
+  let header = document.querySelector('header.nav, header[data-part^="nav-"]');
   if (!header || !visible(header)) {
     header = null;
     for (const e of document.querySelectorAll('header, [role=banner]')) {
@@ -2178,7 +2179,10 @@ function measure(opt) {
   // ---- sections: the children of <main> (or of the body, one wrapper unwrapped), then the footers
   const main = document.querySelector('main');
   const okChild = (e) => !SKIPTAG.test(TU(e)) && visible(e) && e.getBoundingClientRect().height > 0;
-  const notChrome = (e) => e !== header && e !== actionbar && !(header && e.contains(header) && e.children.length < 2) && cs(e).position !== 'fixed' && !srOnly(e);
+  // (the kit's booking bar that rides under the nav, main > .book-ride: a bar like the action bar, no section: layout.css,
+  // the dealt book place ride; r13 Osteria Lume)
+  const rideBar = (e) => e.matches('main > .book-ride') && e.querySelector('.hero-book, .hero-book-link');
+  const notChrome = (e) => e !== header && e !== actionbar && !rideBar(e) && !(header && e.contains(header) && e.children.length < 2) && cs(e).position !== 'fixed' && !srOnly(e);
   const liftWrapper = el => el.matches('[data-moment="closing-lift"]') && el.children.length === 2 &&
     el.firstElementChild.matches('section.mo-cl__sheet') && el.lastElementChild.matches('section.mo-cl__under');
   let list;
@@ -2740,7 +2744,7 @@ function measure(opt) {
         footer.querySelector('.ts-gradient,.closing__cta h2,[data-family="closing-action"],form');
       if (closing) dOff.push(off(closing, null, 'Move the closing action and its ground to the last section of main. Keep the name, links and legal line in the footer.'));
     }
-    if (main) for (const c of main.children) if (okChild(c) && !liftWrapper(c) && TU(c) !== 'SECTION') dOff.push(off(c, null, `a <${c.tagName.toLowerCase()}> sits directly in <main>: every part of <main> is a <section>`));
+    if (main) for (const c of main.children) if (okChild(c) && !liftWrapper(c) && !rideBar(c) && TU(c) !== 'SECTION') dOff.push(off(c, null, `a <${c.tagName.toLowerCase()}> sits directly in <main>: every part of <main> is a <section>`));
     const effBg = (el) => { for (let e = el; e; e = e.parentElement) { const c = cs(e).backgroundColor; if (alpha(c) > 0.01) return c; } return 'rgb(255, 255, 255)'; };
     for (const s of S) {
       if (s.el.matches('section[data-own]')) continue;
@@ -2814,7 +2818,7 @@ function measure(opt) {
     for (const c of body.children) {
       if (SKIPTAG.test(TU(c)) || !visible(c)) continue;
       const r = c.getBoundingClientRect(); if (r.width * r.height === 0) continue;
-      if (!c.matches('header.nav, main, footer, nav.actionbar') && !(c.matches('header') && c.querySelector('h1') && !document.querySelector('main .hero'))) sOff.push(off(c, null, `One <${c.tagName.toLowerCase()}> sits outside the four allowed page containers, so move it into the header, main, footer or action bar.`));
+      if (!c.matches('header.nav, header[data-part^="nav-"], main, footer, nav.actionbar') && !(c.matches('header') && c.querySelector('h1') && !document.querySelector('main .hero'))) sOff.push(off(c, null, `One <${c.tagName.toLowerCase()}> sits outside the four allowed page containers, so move it into the header, main, footer or action bar.`));
     }
     for (const s of S) {
       // (an expressive page's crossing art is no layer of the section: references/expressive.md)
@@ -3928,6 +3932,7 @@ const checks = [
   { id: 'map-link', sev: 'FAIL', what: 'a directions link or map search with no street in it, or a search for a whole town' },
   { id: 'open-now', sev: 'FAIL', what: 'an open-now line read from hours marked data-assumed (FAIL), or from hours nothing marks as given (WARN)' },
   { id: 'assumed', sev: 'WARN', what: 'the prices, hours, dates and places marked data-assumed: listed for the report' },
+  { id: 'price-to-fill', sev: 'WARN', what: 'the prices the brief does not give, shown as the client’s to fill (data-price="to-fill"): listed once for the report' },
   { id: 'run-on', sev: 'FAIL', what: 'a heading whose second sentence (its grey run-on) follows the first with no full stop' },
   { id: 'form-fields', sev: 'FAIL', what: 'paste blocked in a field (FAIL); a field without its type, autocomplete or inputmode, a submit disabled at rest, no status line (WARN)' },
   { id: 'form-send', sev: 'FAIL', what: 'a thank-you line ready with nothing to send the form to (FAIL); a mailto: stand-in on .example (WARN)' },
@@ -3950,6 +3955,7 @@ const fixes = {
   'map-link': 'with a street from the brief, "Get directions" to its search; a district only: "See the area"; a town only: no map link',
   'open-now': 'take the hours from the brief; assumed hours carry data-assumed and no open-now line (copy.md)',
   'assumed': 'list each assumed fact in the report for the client to confirm, or take it from the brief',
+  'price-to-fill': 'list each price under Client must supply in the report; the client writes it in (never an invented figure, never "on request")',
   'run-on': 'end the heading\'s first sentence with a full stop before its grey second one ("Rooms and prices. Breakfast included.")',
   'form-fields': 'give each field its type, autocomplete and inputmode, never block paste or disable the button before a submit, and add the status line (references/system.md, Forms)',
   'form-send': 'send the form to the client\'s address (data-endpoint) and show the confirmation only after it answers; list a mailto stand-in in the report',
@@ -3963,6 +3969,7 @@ const summary = [
   '             FAIL; no description WARN), share-meta (og:*, twitter:card, icon, theme-color, WARN)',
   '  claims     action-repeat (one action 3+ times on a screen FAIL), map-link (no street, or a',
   '             whole town, FAIL), open-now (from data-assumed hours FAIL), assumed (each data-assumed fact listed, WARN),',
+  '             price-to-fill (the prices the client fills, data-price="to-fill", listed once, WARN),',
   '             run-on (a heading\'s grey sentence with no stop before it, FAIL)',
   '  forms      form-fields (paste blocked FAIL; type, autocomplete, inputmode, a pre-disabled button, no status line WARN),',
   '             form-send (a thank-you with nothing to send to FAIL; a mailto: on .example, the stand-in, WARN)',
@@ -4043,7 +4050,7 @@ const LIB = String.raw`
 // the page-wide reads, once at the first width
 function pageProbe() {
   /* LIB */
-  const out = { names: [], alts: [], labels: [], heads: [], tabidx: [], rings: [], lang: null, meta: {}, maps: [], openNow: [], assumed: [], runOn: [], forms: [] };
+  const out = { names: [], alts: [], labels: [], heads: [], tabidx: [], rings: [], lang: null, meta: {}, maps: [], openNow: [], assumed: [], toFill: [], runOn: [], forms: [] };
   // a11y-name
   const CTL = 'a[href], button, [role=button], [role=link], [role=tab], [role=switch], [role=checkbox], [role=radio], [role=menuitem], [role=option], summary, [tabindex]:not([tabindex^="-"])';
   for (const el of document.querySelectorAll(CTL)) {
@@ -4149,6 +4156,9 @@ function pageProbe() {
     if ((sample || record) && !el.closest('.terms,address,.hours') && !el.querySelector('form')) continue;
     out.assumed.push({ sel: sel(el), text: (squash(el.dataset.assumed) || squash(el.innerText || el.textContent) || caption || el.getAttribute('content') || sel(el)).slice(0,60), doc: el.getClientRects().length ? doc(el) : null });
   }
+  // prices the brief does not give, shown as the client's to fill (data-price="to-fill": the currency and a dash in the
+  // price's place; references/copy.md, Prices): listed once for the report, never read as an invented or a withheld price
+  for (const el of document.querySelectorAll('[data-price="to-fill"]')) if (!el.parentElement?.closest('[data-price="to-fill"]')) out.toFill.push({ sel: sel(el), text: squash(el.closest('li, tr, article, .card, [class*=item], [class*=row]')?.innerText || el.innerText || '').slice(0, 40), doc: el.getClientRects().length ? doc(el) : null });
   // run-on: a heading whose later part (a span in another colour or .muted) starts a new sentence with no stop before it
   for (const h of document.querySelectorAll('h1, h2, h3')) {
     if (drawn(h) || !shown(h)) continue;
@@ -4385,6 +4395,7 @@ async function run(ctx) {
       else if (!P.anyAssumed && P.hours) F.push(put({ check: 'open-now', sev: 'WARN', id: 0, sel: o.sel, text: o.text, msg: `"${o.text}" is read from the hours on the page: they must be the brief's; hours you assumed carry data-assumed and drop this line` }, o.doc));
     }
     if (P.assumed.length) F.push(put({ check: 'assumed', sev: 'WARN', id: 0, sel: P.assumed[0].sel, text: P.assumed[0].text, msg: `${P.assumed.length} fact${P.assumed.length > 1 ? 's' : ''} marked as assumed, for the report: ${P.assumed.slice(0, 10).map((a) => '"' + a.text + '"').join(', ')}${P.assumed.length > 10 ? ' and more' : ''}` }, P.assumed[0].doc));
+    if (P.toFill?.length) F.push(put({ check: 'price-to-fill', sev: 'WARN', id: 0, sel: P.toFill[0].sel, text: P.toFill[0].text, msg: `${P.toFill.length} price${P.toFill.length > 1 ? 's are' : ' is'} the client's to fill (data-price="to-fill"), for the report's Client must supply: ${P.toFill.slice(0, 8).map((a) => '"' + a.text + '"').join(', ')}${P.toFill.length > 8 ? ' and more' : ''}` }, P.toFill[0].doc));
     // run-on
     for (const x of P.runOn.slice(0, 4)) F.push(put({ check: 'run-on', sev: 'FAIL', id: 0, sel: x.sel, text: x.text, msg: `"${x.at}": the heading runs its first sentence into the grey second one with no stop` }, x.doc));
     // forms
@@ -5858,13 +5869,34 @@ function lib(itemContext) {
     }
   }
 
+  // the bars that stay on screen (a fixed nav, a riding booking bar, a stuck header): text under one at this stop is read
+  // where it is clear of them, and an element all under one waits for a later stop (r13 Seamline: the close heading was
+  // read under the fixed nav, 1.0:1)
+  function barRects(vh) {
+    const out = [];
+    for (const e of document.body.querySelectorAll('*')) {
+      const p = CS(e).position; if (p !== 'fixed' && p !== 'sticky') continue;
+      const q = e.getBoundingClientRect();
+      if (q.width < 40 || q.height < 16 || q.height > 0.5 * vh || q.bottom <= 0 || q.top >= vh) continue;
+      if (p === 'sticky' && q.top > 1 && q.bottom < vh - 1) continue;   // a sticky part not stuck to an edge is in the flow
+      const c = CS(e); if (c.visibility === 'hidden' || parseFloat(c.opacity) < 0.05) continue;
+      out.push({ e, q });
+    }
+    return out;
+  }
   function contrastCands(view, first, out, vw, vh) {
+    const bars = barRects(vh);
+    const underBar = (el, l) => bars.some(({ e, q }) => !e.contains(el) && !el.contains(e) && l.left < q.right && l.right > q.left && l.top < q.bottom && l.bottom > q.top);
     for (const [el, r] of view) {
-      if (!ownText(el) || !first(seen.contrast, el, r)) continue;
+      if (!ownText(el)) continue;
+      const ls0 = lines(el).filter((l) => l.top >= 0 && l.bottom <= vh && l.left >= 0 && l.right <= vw && l.width >= 4 && l.height >= 6);
+      const clear = ls0.filter((l) => !underBar(el, l));
+      if (ls0.length && !clear.length) continue;   // all under a bar here: read at a stop where it is clear
+      if (!first(seen.contrast, el, r)) continue;
       const c = CS(el); const fs = parseFloat(c.fontSize) || 16; if (fs < 9) continue;
       const col = rgba(c.color); if (col.a < 0.05) continue;
       if (c.webkitTextFillColor && rgba(c.webkitTextFillColor).a < 0.05) continue; // gradient-filled type
-      const ls = lines(el).filter((l) => l.top >= 0 && l.bottom <= vh && l.left >= 0 && l.right <= vw && l.width >= 4 && l.height >= 6).slice(0, 4);
+      const ls = clear.slice(0, 4);
       if (!ls.length) continue;
       let kind = null;
       for (const L of ls) { const u = under((L.left + L.right) / 2, (L.top + L.bottom) / 2, el); if (u.kind !== 'solid') { kind = u.kind; break; } }
@@ -7448,7 +7480,7 @@ function lib(itemContext) {
       // its lines on screen and its words (a paragraph set as a heading: copy-length)
       const hl = deepLines(h), tops = []; for (const l of hl) if (!tops.some((t) => Math.abs(t - l.top) < Math.max(4, l.height * 0.5))) tops.push(l.top);
       const item = isItem(h);
-      heads.push({ id: idOf(h), sel: sel(h), text: label(h), full: full(h), item, step: h.tagName === 'H3' && !!h.closest('[class*="steps"], [class*="chapters"], [data-moment="pinned-chapters"], [data-moment="photo-chapters"]'), alignmentExempt: !!h.closest('footer,.hero,.closing__cta,[class*="close--"]') || h.closest('section') === closingSection || (/center/.test(CS(h).textAlign) && !!h.closest('section[data-pattern]:is([data-align="centre" i], [data-align="center" i])')), level: +h.tagName[1], fs: Math.round(mx * 10) / 10, foot: !!h.closest('footer'), closeMoment: h.matches('h2[data-moment]') && !!h.closest('main > section:last-of-type'), card: inCard(h) || (item && !!h.closest('article,[role=option]')), doc: doc(h), centred: /center/.test(CS(h).textAlign), lines: tops.length, words: full(h).split(/\s+/).filter((w) => /[\p{L}\d]/u.test(w)).length, moment: (inMoment(h) && !h.matches('h2[data-moment]')) || inKitScene(h) || !!h.closest('main > section:last-of-type .close--type') });
+      heads.push({ id: idOf(h), sel: sel(h), text: label(h), full: full(h), item, step: h.tagName === 'H3' && !!h.closest('[class*="steps"], [class*="chapters"], [data-moment="pinned-chapters"], [data-moment="photo-chapters"]'), alignmentExempt: !!h.closest('footer,.hero,.closing__cta,[class*="close--"]') || h.closest('section') === closingSection || (/center/.test(CS(h).textAlign) && !!h.closest('section[data-pattern]:is([data-align="centre" i], [data-align="center" i])')), level: +h.tagName[1], fs: Math.round(mx * 10) / 10, foot: !!h.closest('footer'), closeMoment: h.matches('h2[data-moment]') && !!h.closest('main > section:last-of-type'), card: inCard(h) || (item && !!h.closest('article,[role=option]')), doc: doc(h), centred: /center/.test(CS(h).textAlign), lines: tops.length, words: full(h).split(/\s+/).filter((w) => /[\p{L}\d]/u.test(w)).length, moment: (inMoment(h) && !h.matches('h2[data-moment]')) || inKitScene(h) || !!h.closest('main > section:last-of-type .close--type') || !!h.closest('section[data-pattern][data-heading="giant"]') });
     }
     // text that is not a heading but is set as large as one (a figure or a price excepted)
     const big = [];
@@ -10632,12 +10664,14 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
     if (first) frame = await tab.eval(`(() => {
       const root = document.documentElement, style = getComputedStyle(root);
       const hero = document.querySelector('main .hero, [role=main] .hero');
-      const nav = document.querySelector(':is(header,nav,[role=banner],[role=navigation]).nav, :is(header,[role=banner]) .nav');
+      const nav = document.querySelector(':is(header,nav,[role=banner],[role=navigation]).nav, :is(header,[role=banner]) .nav, header[data-part^="nav-"]');
       const end = document.querySelector('footer,[role=contentinfo]');
       const footer = end?.matches('.footer,[class*="footer--"]') ? end : end?.querySelector('.footer,[class*="footer--"]') || end;
       const closing = document.querySelector('main > section:last-of-type');
       const close = closing?.matches('[class*="close--"]') ? closing : closing?.querySelector('[class*="close--"],.close__form');
-      const mark = nav?.querySelector('.nav__logo');
+      // the name in the nav: .nav__logo, or in a kit nav part (header[data-part], its own name class) the link that holds
+      // the dealt mark, else its first link (r13 Halde, Querfeld: a part's mark read as none)
+      const mark = nav?.querySelector('.nav__logo') || (nav?.matches('[data-part]') ? nav.querySelector('[data-mark]')?.closest('a') || nav.querySelector('a[href]:not(.skip-link)') : null);
       const variant = (el,prefix) => [...(el?.classList || [])].find(c => c.startsWith(prefix))?.slice(prefix.length);
       // a part of the deck that is no class of the kit's first forms (assets/parts, a kit close-cta section): its own mark
       // (data-part="<id>", a kit section's data-pattern) on the nav or footer anywhere, on the last section of main for a close
@@ -10682,8 +10716,9 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
     if (craft) later.push(...craft);
     if (PG) {
       // heading-scale: the h1 largest, every h2 one size, every h3 one size below the h2; display type inside a dealt
-      // moment's section (letters-assemble, liquid-type, a statement) or the kit's big scene (light-flood's statement) is
-      // set at its own size and not ranked
+      // moment's section (letters-assemble, liquid-type, a statement), the kit's big scene (light-flood's statement) or a
+      // kit section whose giant line is its h2 (section[data-pattern][data-heading="giant"]: the visit sign-off, r13 Osteria
+      // Lume) is set at its own size and not ranked
       const hs = PG.heads.filter((x) => (!x.foot || x.closeMoment) && !(x.moment && x.level > 1));
       const lv = (n) => hs.filter((x) => x.level === n);
       const h1 = lv(1), h2 = lv(2), h3 = lv(3).filter((x) => !x.card), h3all = lv(3);

@@ -10,9 +10,12 @@
 <link rel="stylesheet" href="../sections/sections.css">
 <style data-part>
 /* nav-action-block: a fixed bar, 72px tall. The name and the links sit on the page's left line; the action is a
-   block on the accent that runs to the right screen edge at the full bar height, so the bar is not on the .wrap. Clear over the hero, the page ground after it (data-scrolled). */
+   block in the page's action colour and button corners (one action, one look: same-action) at the full bar height
+   whose words and box end on the page's right line, its colour running on
+   to the right screen edge (a ::after, no box of its own: the gate's container edges hold). Clear over the hero, the
+   page ground after it (data-scrolled). */
 [data-part="nav-action-block"] {
-  position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--nav); display: flex; align-items: stretch; padding-left: max(var(--gut), (100% - var(--container)) / 2); color: var(--p-inv-ink); transition: background-color var(--m-state) var(--m-ease), color var(--m-state) var(--m-ease);
+  position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--nav); display: flex; align-items: stretch; padding-inline: max(var(--gut), (100% - var(--container)) / 2); overflow-x: clip; color: var(--p-inv-ink); transition: background-color var(--m-state) var(--m-ease), color var(--m-state) var(--m-ease);
   &::before { content: ""; position: absolute; inset: 0 0 -56px 0; z-index: -1; background: linear-gradient(to bottom, color-mix(in oklab, var(--p-inv-bg) 55%, transparent), transparent); pointer-events: none; transition: opacity var(--m-state) var(--m-ease); }
   &[data-scrolled], &[data-menu-open] { background: var(--bg); color: var(--ink); }
   &[data-scrolled]::before, &[data-menu-open]::before { opacity: 0; }
@@ -22,15 +25,16 @@
   & .ab__links a { position: relative; display: inline-flex; align-items: center; font-size: 15px; font-weight: 500; white-space: nowrap; }
   & .ab__links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 22px; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform var(--m-state) var(--m-ease); }
   & .ab__links a:is(:hover, :focus-visible)::after { transform: scaleX(1); }
-  & .ab__act { display: flex; align-items: center; justify-content: space-between; gap: var(--s-6); min-width: 216px; padding-inline: var(--s-5); background: var(--p-accent); color: var(--p-accent-ink); font-size: 16px; font-weight: 500; white-space: nowrap; }
+  & .ab__act { position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--s-6); min-width: 216px; padding-inline: var(--s-5); border-radius: var(--r-btn) 0 0 var(--r-btn); background: var(--action); color: var(--action-ink); font-size: 16px; font-weight: 500; white-space: nowrap; }
+  & .ab__act::after { content: ""; position: absolute; inset: 0 auto 0 100%; width: 50vw; background: var(--action); pointer-events: none; }
   & .ab__act svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--m-state) var(--m-ease); }
   & .ab__act:hover svg { transform: translateX(4px); }
-  & .ab__act:focus-visible { outline: 2px solid var(--p-accent-ink); outline-offset: -8px; box-shadow: inset 0 0 0 4px var(--p-ink); }
+  & .ab__act:focus-visible { outline: 2px solid var(--action-ink); outline-offset: -8px; box-shadow: inset 0 0 0 4px var(--p-ink); }
   & .ab__menu { display: none; }
 }
 @media (max-width: 1023px) {
   [data-part="nav-action-block"] {
-    padding-left: var(--gut);
+    padding-inline: var(--gut);
     & .ab__name { margin-right: auto; }
     & .ab__act { min-width: 0; gap: var(--s-3); padding-inline: var(--s-4); font-size: 15px; }
     & .ab__menu { display: grid; place-items: center; width: var(--nav); flex: none; padding: 0; border: 0; border-radius: 0; background: transparent; color: inherit; cursor: pointer; order: 2; }

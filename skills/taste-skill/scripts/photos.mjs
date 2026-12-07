@@ -46,10 +46,11 @@
   (1600), and keeps them in .taste-skill/found.json under --out, so fetch and credits treat them as library frames. With
   no words it runs the trade's own search words (TERMS below: yoga and studio interiors, bike workshop benches and whole
   bikes, hotel buildings and rooms, weddings, a game's setting...). Every result is a candidate: look at it full size.
-  Recent photographs: with TASTE_SKILL_RECENT=<file> set, pick and fetch keep the frames of every build in that one
-  small file, and pick and search put a frame another build used lately behind the fresh ones, so two cafes built in
-  two folders do not show the same frames. Unset (the default), nothing is written outside the project; --no-recent
-  leaves the file out for one run.
+  Recent photographs: pick and fetch keep the frame ids of every build on this machine in one small file, the skill's
+  own <skill>/.taste-skill/recent.json (the deal's recent ids live there too: assets/layout/recent.mjs), and pick and
+  search put a frame another build used lately behind the fresh ones, so two cafes built in two folders do not show
+  the same frames. TASTE_SKILL_RECENT=<file> or --recent <file> names another file; --no-recent leaves it out for one
+  run, TASTE_SKILL_RECENT=off for good. Only frame ids and the trade word are written.
   A bakery gets ovens, dough and loaves; a florist the stems and buds; a workshop only the frames of its own craft
   (--trade blacksmith, weaving, letterpress: a smithy is never a weaver's bench; a goldsmith, silversmith or locksmith
   has no trade here). A photograph marked moodOnly (its file names a business, or it is another's named room) is
@@ -84,6 +85,7 @@ import { fileURLToPath } from 'node:url';
 import { request } from './lib/net.mjs';
 import { ffmpeg, hasFfmpeg } from './lib/proc.mjs';
 import { writeFile, writeJson, copyFile, moveFile, ensureDir, makeTempDir } from './lib/files.mjs';
+import { recentPath } from '../assets/layout/recent.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 // a path printed in a command: absolute, forward slashes, quoted when it holds a space (the same in Git Bash, PowerShell and cmd)
@@ -112,9 +114,9 @@ function refuse(trade, why) {
 // ------------------------------------------------------------------ recent photographs, across builds
 // the frames every build that shares one file was dealt or fetched (shared with start.mjs, which keeps its palettes
 // there): a page in a new folder starts with an empty --history, so without it two builds of one trade show the same
-// frames. Opt-in: only a path named with --recent <file> or TASTE_SKILL_RECENT is read or written; by default nothing
-// leaves the project.
-const RECENT_FILE = (() => { const v = typeof opt('recent') === 'string' ? opt('recent') : process.env.TASTE_SKILL_RECENT; return !v || v === 'off' ? null : path.resolve(v); })();
+// frames. On by default in the skill's own state folder (recent.mjs recentPath: --recent <file>, TASTE_SKILL_RECENT,
+// else <skill>/.taste-skill/recent.json; off with --no-recent or TASTE_SKILL_RECENT=off)
+const RECENT_FILE = recentPath();
 function readRecent() {
   if (!RECENT_FILE || opt('no-recent')) return null;
   try { const r = JSON.parse(fs.readFileSync(RECENT_FILE, 'utf8')); return r && typeof r === 'object' && !Array.isArray(r) ? r : {}; } catch { return {}; }

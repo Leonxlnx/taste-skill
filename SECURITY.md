@@ -85,7 +85,8 @@ These appear in links, credits and namespaces; nothing is requested from them: `
 - **The project**: the page and its assets when you ask for them (`photos.mjs fetch`, `icons.mjs fetch`, `tools/share.mjs --icons`), and the skill's own state in `.taste-skill/` (`build.json`, `gate.json`, `gate-blocks.json`, the copy notes and plan, `history.json`, check reports and crops, `perf.json`).
 - **Outputs you name**: `--out`, `--json`, `--save`, `--tiles` paths.
 - **The OS temp folder** (or `$TASTE_SKILL_TMP`): browser profiles (removed after each run), the icon download cache (used only when it is the user's own folder), and reports of a check run on a URL.
-- **Nothing in your home folder** unless you ask: the history shared across projects is off by default and is written only to the file you name with `--recent <file>` or `TASTE_SKILL_RECENT=<file>`.
+- **The skill's own folder**: `.taste-skill/recent.json` inside the skill (where the installer's link points), the ids of the recent deals shared across projects on this machine (palette, pairing, hero, big moment, section patterns, photographs), so two builds do not start from the same deal; never a project's name, path or words. `--no-recent` leaves it out for one run, `TASTE_SKILL_RECENT=off` turns it off, `TASTE_SKILL_RECENT=<file>` or `--recent <file>` names another file. When it cannot be written the deal goes on without it.
+- **Nothing else in your home folder.**
 
 Every write goes through `skills/taste-skill/scripts/lib/files.mjs`, which never follows a symbolic link or junction: output folders are made one level at a time and a link on the way is refused, and a file is written to a new temporary file beside it and renamed over the name, so a link committed in a repository at `.taste-skill`, `report.json` or an output folder cannot make a script write outside it.
 

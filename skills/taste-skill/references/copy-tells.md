@@ -47,7 +47,7 @@ habit needs a positive move beside it, or the model reaches for the nearest subs
   "Street and district are on the way", "Hours are confirmed with the shop", "client to confirm". The
   page withholds what the visitor came for, or talks about the build. In the 2.5.3 test builds five
   pages said "Price on request", once as a heading. Fix: the brief's fact, else a plausible one marked
-  `data-assumed` and listed in the report; with no street, the district and "See the area" (`copy.md`,
+  `data-assumed` and listed in the report (a price: never assumed; the client's to fill, `data-price="to-fill"`, `copy.md`, Prices); with no street, the district and "See the area" (`copy.md`,
   What may be assumed).
 - **Shapes:** the -ing rider tacked onto a fact (", ensuring a smooth start") [copy-ing-rider]; the
   question answered at once ("The result? Three hours back.") and the colon reveal ("One thing changed:

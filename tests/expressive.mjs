@@ -24,7 +24,7 @@ for (const t of types.filter((x) => x.temper === 'expressive')) {
   assert.ok(['pixel', 'arcade', 'rounded', 'slab', 'condensed', 'hand', 'blackletter', 'mono-voice'].includes(t.class), t.id + ' class');
   assert.ok(Number.isInteger(t.display.fixedWeight), t.id + ' has its own weight');
   assert.ok(t.text && t.text.family && t.suits && t.avoid, t.id + ' names its text face, what it suits and what to avoid');
-  assert.ok(Object.values(t.kinds).some((n) => n > 0) && !t.kinds.place && !t.kinds.service, t.id + ' is dealt to games and brands only');
+  assert.ok((t.retired || Object.values(t.kinds).some((n) => n > 0)) && !t.kinds.place && !t.kinds.service, t.id + ' is dealt to games and brands only');
   if (t.display.s) assert.ok(t.display.s.includes(t.display.fixedWeight), t.id + ' loads its weight');
   if (t.display.w) assert.ok(t.display.w[0] <= t.display.fixedWeight && t.display.fixedWeight <= t.display.w[1], t.id + ' axis holds its weight');
 }

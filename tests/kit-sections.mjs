@@ -136,19 +136,85 @@ export function auditSection(id, html) {
 {
   const { spawnSync } = await import('node:child_process');
   const dir = fs.mkdtempSync(path.join(process.env.TASTE_SKILL_TMP || os.tmpdir(), 'kit-copied-'));
+  // the copies stand where a page keeps the kit (assets/sections, assets/parts), so their links to the kit's motion.css
+  // resolve as on a page
+  const into = path.join(dir, 'assets', 'sections'), intoParts = path.join(dir, 'assets', 'parts');
+  fs.mkdirSync(into, { recursive: true }); fs.mkdirSync(intoParts, { recursive: true });
   const src = path.join(SKILL, 'assets', 'sections');
   const names = fs.readdirSync(src).filter((n) => /^sec-.*\.html$/.test(n));
-  for (const n of names) fs.writeFileSync(path.join(dir, n), fs.readFileSync(path.join(src, n), 'utf8') + '\n<!-- copied into a page -->\n');
+  for (const n of names) fs.writeFileSync(path.join(into, n), fs.readFileSync(path.join(src, n), 'utf8') + '\n<!-- copied into a page -->\n');
   const menu = 'sec-menu-offer-serif-category-words-photo-cards.html';
   const old = fs.readFileSync(path.join(src, menu), 'utf8').replace('scale: .6; opacity: 0;', 'scale: 0;');
   assert.ok(old.includes('scale: 0;'), 'the menu section no longer holds the dot this test rewrites');
-  fs.writeFileSync(path.join(dir, 'old-menu.html'), old + '\n<!-- copied into a page -->\n');
-  const r = spawnSync(process.execPath, [path.join(SKILL, 'scripts/motion-lint.mjs'), ...names.map((n) => path.join(dir, n)), path.join(dir, 'old-menu.html'), '--json'], { encoding: 'utf8', windowsHide: true, timeout: 240000, maxBuffer: 64 * 1024 * 1024 });
-  const rep = JSON.parse(r.stdout.slice(r.stdout.indexOf('{')));
+  fs.writeFileSync(path.join(into, 'old-menu.html'), old + '\n<!-- copied into a page -->\n');
+  // (in batches: one command line holds about 32k characters on Windows)
+  const lint = (files) => { const out = { files: [] }; for (let i = 0; i < files.length; i += 60) { const r = spawnSync(process.execPath, [path.join(SKILL, 'scripts/motion-lint.mjs'), ...files.slice(i, i + 60), '--json'], { encoding: 'utf8', windowsHide: true, timeout: 240000, maxBuffer: 64 * 1024 * 1024 }); assert.ok(r.stdout, 'motion-lint did not run: ' + (r.error || r.stderr)); out.files.push(...JSON.parse(r.stdout.slice(r.stdout.indexOf('{'))).files); } return out; };
+  const rep = lint([...names, 'old-menu.html'].map((n) => path.join(into, n)));
   const zero = rep.files.filter((x) => x.findings.some((y) => y.id === 'motion-scale-zero')).map((x) => path.basename(x.file));
   assert.deepEqual(zero, ['old-menu.html'], 'kit sections that grow something from scale 0 once copied: ' + zero.join(', '));
+  // r13 Seamline, Osteria Lume (notes 4, 17): no kit section and no part (nav, footer, close) FAILs motion-lint once
+  // copied into a page
+  const failing = (files) => files.filter((x) => path.basename(x.file) !== 'old-menu.html' && x.findings.some((y) => y.sev === 'FAIL')).map((x) => path.basename(x.file) + ' ' + x.findings.filter((y) => y.sev === 'FAIL').map((y) => y.id).join(','));
+  assert.deepEqual(failing(rep.files), [], 'kit sections that FAIL motion-lint once copied: ' + failing(rep.files).join('; '));
+  const partsSrc = path.join(SKILL, 'assets', 'parts');
+  const parts = fs.readdirSync(partsSrc).filter((n) => /^(nav|footer|close)-.*\.html$/.test(n));
+  for (const n of parts) fs.writeFileSync(path.join(intoParts, n), fs.readFileSync(path.join(partsSrc, n), 'utf8') + '\n<!-- copied into a page -->\n');
+  const repParts = lint(parts.map((n) => path.join(intoParts, n)));
+  assert.deepEqual(failing(repParts.files), [], 'parts that FAIL motion-lint once copied: ' + failing(repParts.files).join('; '));
   fs.rmSync(dir, { recursive: true, force: true });
-  ok(names.length + ' kit sections copied into a page pass motion-scale-zero; the menu dot written from scale 0 FAILs it');
+  ok(names.length + ' kit sections and ' + parts.length + ' parts copied into a page pass motion-lint with no FAIL; the menu dot written from scale 0 FAILs motion-scale-zero');
+}
+// ---------------------------------------------------------------- a kit section's own heading alignment (no browser)
+// r13 Seamline (note 2): the plan said "heading on the left" for a kit section whose own style centres its heading, so
+// the builder's data-align="centre" FAILed pattern-align. A kit section whose style centres its h2 or its head block
+// says so on its <section> (data-align="centre"), and the plan deals it centred
+{
+  const { patternAlign } = await import('../skills/taste-skill/scripts/lib/pattern-check.mjs');
+  const off = [];
+  for (const m of kitManifestAll()) {
+    if (!m.id.startsWith('sec-')) continue;
+    let src = ''; try { src = fs.readFileSync(path.join(SKILL, m.file || ('assets/sections/' + m.id + '.html')), 'utf8'); } catch { continue; }
+    const style = (src.match(/<style data-section>([\s\S]*?)<\/style>/) || ['', ''])[1];
+    const centres = [...style.matchAll(/([^{};]+)\{([^{}]*)\}/g)].some((r) => /text-align:\s*center/.test(r[2]) && /(^|[\s.&>])(h2|\.head\b|\.section-head|[\w-]*head[\w-]*|\.wrap\b|__title|__heading)/.test(r[1]) && !/h3|h4|figcaption|button|\.btn|li\b|small|label|td|th\b|@media/.test(r[1]));
+    if (centres && patternAlign(m.id) !== 'centre') off.push(m.id);
+  }
+  assert.deepEqual(off, [], 'kit sections that centre their heading and are dealt with the page\'s alignment: ' + off.join(', '));
+  ok('a kit section whose style centres its heading carries data-align="centre" and is dealt centred (the r13 stepper)');
+}
+// r13 Osteria Lume (note 19): the booking bar that rides under the nav covered the scene's names. While a scene's stage
+// is held, scenes/lib.js sets <html data-sc-held> (and clears it at rest and out of range), and scenes.css lets the
+// riding bar step aside
+{
+  const lib = fs.readFileSync(path.join(SKILL, 'assets/scenes/lib.js'), 'utf8'), css = fs.readFileSync(path.join(SKILL, 'assets/scenes/scenes.css'), 'utf8');
+  assert.match(lib, /toggleAttribute\('data-sc-held', on\)/, 'lib.js no longer marks the held stage');
+  assert.match(lib, /const toRest = \(\) => \{\s*held\(false\);/, 'a scene at rest leaves the mark on');
+  assert.match(lib, /else held\(false\)/, 'a scene out of range leaves the mark on');
+  assert.match(css, /html\[data-sc-held\] main > \.book-ride \{ opacity: 0;[^}]*pointer-events: none;/, 'scenes.css does not move the riding bar aside');
+  ok('a held scene marks <html data-sc-held> and the riding booking bar steps aside (no bar over the scene\'s words)');
+}
+// r13 Kessler (note 26): the type-flip scene set capitals on a quiet page. scenes.css keeps every scene's words in the
+// page's own case unless the page is lively or loud; seven scenes still write capitals for those pages
+{
+  const css = fs.readFileSync(path.join(SKILL, 'assets/scenes/scenes.css'), 'utf8');
+  assert.match(css, /html:not\(\[data-temper="lively"\], \[data-temper="loud"\]\) \[data-big-scene\] \* \{ text-transform: none !important; \}/, 'scenes.css lets a scene set capitals on a quiet page');
+  ok('a scene sets no capitals on a quiet page (scenes.css): its words keep the page\'s case');
+}
+// r13 Osteria Lume (note 18): the visit sign-off's giant h2 (up to 240px) FAILed heading-scale against the h1. A kit
+// section whose h2 is its giant display line (a size that can pass 160px) says so, data-heading="giant" on its section,
+// and the gate sets that line at its own size
+{
+  const off = [];
+  for (const m of kitManifestAll()) {
+    if (!m.id.startsWith('sec-')) continue;
+    let src = ''; try { src = fs.readFileSync(path.join(SKILL, m.file || ('assets/sections/' + m.id + '.html')), 'utf8'); } catch { continue; }
+    const style = (src.match(/<style data-section>([\s\S]*?)<\/style>/) || ['', ''])[1];
+    const giant = [...style.matchAll(/(?:^|[\s&>])h2\s*\{[^}]*font-size:\s*clamp\([^,]+,[^,]+,\s*(\d+)px\)/g)].some((x) => Number(x[1]) >= 160);
+    const sec = (src.match(new RegExp('<section[^>]*data-pattern="' + m.id + '"[^>]*>')) || [''])[0];
+    if (giant && !/data-heading="giant"/.test(sec)) off.push(m.id);
+  }
+  assert.deepEqual(off, [], 'kit sections with a giant h2 and no data-heading="giant": ' + off.join(', '));
+  assert.ok(/data-heading=\\?"giant\\?"/.test(fs.readFileSync(path.join(SKILL, 'scripts/consistency.mjs'), 'utf8')), 'heading-scale no longer reads data-heading="giant"');
+  ok('a kit section whose h2 is a giant display line says data-heading="giant", and heading-scale sets it at its own size');
 }
 // ---------------------------------------------------------------- numbered cards and the kit's h3 (no browser)
 // r12 Pebble: three cards numbered 1, 2, 3 read as a stat strip (copy-stat-strip; only 01, 02 were step numbers), and

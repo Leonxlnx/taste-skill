@@ -13,7 +13,7 @@
    fourteen of them, scattered, hold a partner: a plain one-colour mark over its name. The six-by-three block in the
    middle has no squares: the heading, one line and the button stand there, centred. From 640 to 1099 the grid is
    eight across with the words in a row of their own between two pairs of rows; on a phone four across, nine
-   partners. */
+   partners. The heading arrives the page's way, the line and the button rise under it and the grid rises as one. */
 [data-pattern="sec-integrations-sparse-ghost-grid"] {
   & .field { display: grid; }
   & .field > * { grid-area: 1 / 1; }
@@ -55,13 +55,13 @@
     <symbol id="sig-quarter" viewBox="0 0 24 24"><path d="M3 21V3a18 18 0 0 1 18 18Z"/></symbol>
   </svg>
   <div class="wrap">
-    <div class="field" data-reveal="up">
+    <div class="field">
       <div class="mid">
-        <h2 data-reveal="lines">Works with what you run</h2>
-        <p>64 connections to banks, payroll and billing, kept by our own team.</p>
-        <a class="btn btn--secondary" href="#integrations">Browse connections</a>
+        <h2 data-reveal="heading">Works with what you run</h2>
+        <p data-reveal="up">64 connections to banks, payroll and billing, kept by our own team.</p>
+        <a class="btn btn--secondary" href="#integrations" data-reveal="up">Browse connections</a>
       </div>
-      <ul>
+      <ul data-reveal="up">
       <li class="cell p t" aria-hidden="true"></li>
       <li class="cell on p t"><svg aria-hidden="true"><use href="#sig-ring"/></svg><span>Norden Bank</span></li>
       <li class="cell t" aria-hidden="true"></li>
