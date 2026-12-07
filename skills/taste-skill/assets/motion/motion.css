@@ -263,20 +263,17 @@ html[data-curve="soft"] { --m-out-ease: cubic-bezier(.22, 1, .36, 1); }
 html[data-curve="ease"] { --m-out-ease: cubic-bezier(.25, .1, .25, 1); }
 
 /* the hero entrance (data-enter, one of the dealt deck): held before its first frame by the starter's m-enter mark and
-   released by motion.js (.is-entered). An entrance that moves the whole hero holds every child of it, so no booking
-   bar, form or second column stands alone on an empty hero; settle and aperture hold the picture only (the type
-   stands); still and off hold nothing. */
+   released by motion.js (.is-entered). Every entrance moves the picture and the words, so it holds every child of the
+   hero and no booking bar, form or second column stands alone on an empty hero; still and off hold nothing. */
 @media screen and (prefers-reduced-motion: no-preference) {
   html.m-enter:not(.m-enter-done, [data-motion="off"]) .hero:is([data-enter="fade"], [data-enter="rise"], [data-enter="words"], [data-enter="stagger"], [data-enter="product-at-work"],
-    html[data-temper="loud"] [data-enter="set-type"], html[data-temper="loud"] [data-enter="line-blocks"]):not(.is-entered, :focus-within) > *,
-  html.m-enter:not(.m-enter-done, [data-motion="off"]) .hero:is([data-enter="settle"], [data-enter="aperture"]):not(.is-entered)
-    :is([data-enter-media], .hero__bg, .hero__media, .hero__stage, .hero__art, .hero__window, .hero-visual, .ly-collage) { opacity: 0; }
+    [data-enter="settle"], [data-enter="aperture"], [data-enter="unveil"],
+    html[data-temper="loud"] [data-enter="set-type"], html[data-temper="loud"] [data-enter="line-blocks"]):not(.is-entered, :focus-within) > * { opacity: 0; }
   /* the script never came (a slow or failed load): the starter releases the mark and what was held fades in over
      200ms instead of cutting in */
   html.m-enter.m-enter-done:not([data-motion="off"]) .hero:is([data-enter="fade"], [data-enter="rise"], [data-enter="words"], [data-enter="stagger"], [data-enter="product-at-work"],
-    html[data-temper="loud"] [data-enter="set-type"], html[data-temper="loud"] [data-enter="line-blocks"]):not(.is-entered, :focus-within) > *,
-  html.m-enter.m-enter-done:not([data-motion="off"]) .hero:is([data-enter="settle"], [data-enter="aperture"]):not(.is-entered)
-    :is([data-enter-media], .hero__bg, .hero__media, .hero__stage, .hero__art, .hero__window, .hero-visual, .ly-collage) { animation: m-enter-late 200ms var(--m-soft-ease) both; }
+    [data-enter="settle"], [data-enter="aperture"], [data-enter="unveil"],
+    html[data-temper="loud"] [data-enter="set-type"], html[data-temper="loud"] [data-enter="line-blocks"]):not(.is-entered, :focus-within) > * { animation: m-enter-late 200ms var(--m-soft-ease) both; }
 }
 @keyframes m-enter-late { from { opacity: 0; } }
 /* headline lines rise out of a mask; the descenders keep their room. The words entrance splits without masks */

@@ -19,7 +19,8 @@ export const besideType = hero => !['photo', 'film', 'place', 'word', 'statement
  * The hero entrance of a page, drawn from assets/motion/meta.json (entrances) by weight.
  * deck: the entrances; fits(e): the entrance suits the page's kind, tone and temper; meets(need): the hero has what
  * one of its needs names; rand: a seeded generator; recent: the entrances of this project's last plans (the last two
- * are left out while four or more others remain); sceneHero: a scene is the hero, so its own load motion is the entrance.
+ * are left out while four or more others remain); sceneHero: a scene is the hero, so its own load motion is the entrance
+ * (the one place still is dealt). Every entrance drawn moves the picture or window and the words, 900 to 1200ms.
  */
 export function dealEntrance({ deck, fits, meets, rand, recent = [], sceneHero = false }) {
   const still = deck.find(e => e.default) || deck[0];
@@ -27,7 +28,9 @@ export function dealEntrance({ deck, fits, meets, rand, recent = [], sceneHero =
   let pool = deck.filter(e => (e.weight ?? 1) > 0 && !e.retired && fits(e) && (e.needs || []).every(meets));
   const fresh = pool.filter(e => !recent.slice(-2).includes(e.id));
   if (fresh.length >= 4) pool = fresh;
-  return pool.length ? draw(pool, rand) : still;
+  // still and fade weigh 0 (2.5.4 fix-25: r13's heroes were 0.5s fades and one stood still): a page with nothing else
+  // that fits rises, picture and words
+  return pool.length ? draw(pool, rand) : deck.find(e => e.id === 'rise') || still;
 }
 
 /** the plan's entrance line: the attribute as dealt, what a visitor sees, what the builder marks */

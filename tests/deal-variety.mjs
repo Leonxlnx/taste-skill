@@ -34,7 +34,7 @@ for (const id of ['edge-split','colour-half','intro-rail','shopfronts','name-foo
 }
 const keys = 'deal rhythm parts demo gradient tools seed actionColour footerWordmark headline version kind pageType trade temper temperWhy sections palette type hero heroPeek heroBook entrance motionDeal headingReveal curve hover reveals nav footer close buttons mark grounds density align pictures compositions own ideas sub moments rides thirds big scene effect story pairs patterns'.split(' ');
 const varied = 'palette type hero entrance nav footer close buttons mark grounds density align pictures compositions ideas sub moments scene effect'.split(' ');
-const ENTRANCES = ['still', 'fade', 'rise', 'words', 'settle', 'aperture', 'product-at-work', 'stagger', 'set-type', 'line-blocks'];
+const ENTRANCES = ['still', 'fade', 'rise', 'words', 'settle', 'aperture', 'unveil', 'product-at-work', 'stagger', 'set-type', 'line-blocks'];
 const entrances = {}, headingReveals = {}, curves = {}, hovers = {};
 const kindsToRun = opt('kind') ? [opt('kind')] : kinds;
 const hasByKind = { software: 'ui,logo', gaming: 'setting', tech: 'ui', product: 'object', service: 'photo', place: 'photo' };

@@ -40,7 +40,7 @@ for (let i = 0; i < args.length; i++) {
 if (!files.length) die('usage: motion-lint.mjs <page.html | folder | .css | .js> [more] [--kind <kind>] [--json] [--kit]');
 
 // the hero entrances the kit has (assets/motion/meta.json, entrances); "" and "off" are the default and the scene's hero
-const ENTRANCES = new Set(['', 'fade', 'rise', 'words', 'settle', 'set-type', 'focus', 'exposure', 'aperture', 'line-blocks', 'doors', 'product-at-work', 'still', 'off', 'stagger']);
+const ENTRANCES = new Set(['', 'fade', 'rise', 'words', 'settle', 'unveil', 'set-type', 'focus', 'exposure', 'aperture', 'line-blocks', 'doors', 'product-at-work', 'still', 'off', 'stagger']);
 
 const LAYOUT = /^(width|height|min-width|min-height|max-width|max-height|top|left|right|bottom|inset|inset-[a-z-]+|margin|margin-[a-z-]+|padding|padding-[a-z-]+|block-size|inline-size|font-size|line-height|border-width|grid-template-[a-z]+)$/;
 const clip = (s, n = 110) => { s = s.replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
@@ -313,7 +313,7 @@ const RULES = {
   'motion-scale-zero': ['FAIL', 'something grows from scale 0: nothing in the world appears from nothing', 'start at scale .9 to .96 with opacity 0, or let it fade'],
   'motion-layout': ['FAIL', 'a layout property animates (width, height, top, left, margin, padding): every frame reflows the page and the neighbours jump', 'move it with transform (translate, scale) or a clip-path, and fade with opacity'],
   'motion-no-reduced': ['FAIL', 'the page animates on its own but has no prefers-reduced-motion rule', 'add @media (prefers-reduced-motion: reduce) { ... } that shows the finished frame: animation: none, transition-property: opacity, color'],
-  'motion-enter-variant': ['FAIL', 'a hero data-enter value the kit does not have, ', 'use the entrance the plan dealt, one of assets/motion/meta.json (still, fade, rise, words, settle, aperture, product-at-work, stagger; set-type and line-blocks on loud pages)'],
+  'motion-enter-variant': ['FAIL', 'a hero data-enter value the kit does not have, ', 'use the entrance the plan dealt, one of assets/motion/meta.json (rise, words, settle, aperture, unveil, product-at-work, stagger; set-type and line-blocks on loud pages; still and fade on older pages)'],
   'motion-two-moves': ['FAIL', 'one element carries a data-reveal and a data-scroll: two moves on one thing (it rises while it drifts or zooms)', 'keep one: the data-scroll on the picture, the reveal on its frame or caption, never both on one element'],
   'motion-nested-reveal': ['FAIL', 'a data-reveal inside a block that itself reveals: the travels add up and the inner part waits on the outer', 'reveal the block or its parts, not both: drop the inner data-reveal, or move the outer one to the parts (data-reveal="stagger" on their parent)'],
   'motion-scroll-library': ['FAIL', 'a smooth-scroll library takes the scroll from the visitor', 'delete it: the page scrolls natively; a moment holds its section with position: sticky'],
