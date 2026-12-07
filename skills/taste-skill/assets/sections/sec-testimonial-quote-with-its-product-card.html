@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-testimonial-quote-with-its-product-card</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-testimonial-quote-with-its-product-card: one customer's sentence set at display size across the left eight columns, the
+   name under it, then a thin arrow that runs from the name to a small card in the last three columns: the product the
+   sentence is about, with its photograph, name, one line, the price and the one button. The card stands on the row's
+   foot, so the arrow lands on it. Lines rise (data-reveal="lines"), the card's picture is drawn open
+   (data-reveal="clip"). Under 900px the card goes under the quote as a row: a small square picture, the words, the
+   button. Use it once a page, for a sentence that names a thing a visitor can buy or book right there. */
+[data-pattern="sec-testimonial-quote-with-its-product-card"] {
+  & .lay { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: end; }
+  & blockquote { grid-column: 1 / span 8; margin: 0; }
+  & blockquote p { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(30px, 4vw, 58px); line-height: 1.1; text-wrap: balance; }
+  & .by { margin-top: var(--s-7); display: flex; align-items: center; gap: var(--s-5); color: var(--muted); }
+  & .by span { flex: none; }
+  & .by::after { content: ""; flex: 1; height: 13px; min-width: 48px; background: linear-gradient(var(--ink) 0 0) 0 50% / calc(100% - 1px) 1px no-repeat, conic-gradient(from 225deg at 100% 50%, var(--ink) 90deg, transparent 0) 100% 50% / 7px 13px no-repeat; }
+  & .item { grid-column: 10 / -1; display: grid; gap: var(--s-4); }
+  & .item figure { margin: 0; aspect-ratio: 1; border-radius: var(--r-md); overflow: clip; position: relative; }
+  & .item img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  & .item h3 { font-family: var(--font-text); font-size: 20px; }
+  & .item p { color: var(--muted); margin-top: var(--s-1); }
+  & .buy { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); }
+  & .buy b { font-weight: 500; font-variant-numeric: tabular-nums; }
+}
+@media (max-width: 1099px) { [data-pattern="sec-testimonial-quote-with-its-product-card"] { & blockquote { grid-column: 1 / span 8; } & .item { grid-column: 9 / -1; } } }
+@media (max-width: 899px) {
+  [data-pattern="sec-testimonial-quote-with-its-product-card"] {
+    & .lay { row-gap: var(--s-7); }
+    & blockquote, & .item { grid-column: 1 / -1; }
+    & .by { margin-top: var(--s-6); }
+    & .by::after { display: none; }
+    & .item { grid-template-columns: 112px minmax(0, 1fr); column-gap: var(--s-4); align-items: center; padding: var(--s-3); background: var(--surface); border-radius: var(--r-md); }
+    & .item figure { border-radius: var(--r-sm); }
+    & .buy { grid-column: 1 / -1; }
+  }
+}
+@media (max-width: 639px) { [data-pattern="sec-testimonial-quote-with-its-product-card"] { & .item { grid-template-columns: 96px minmax(0, 1fr); } & .buy .btn { flex: 1; max-width: 200px; } } }
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-testimonial-quote-with-its-product-card" class="brand-product ground-base">
+  <div class="wrap"><div class="lay">
+    <h2 class="sr-only">From a customer</h2>
+    <blockquote>
+      <p data-reveal="lines">I bought one bag for Sunday mornings. Now it is the only coffee we keep in the house.</p>
+      <footer class="by" data-reveal="up"><span>Mette Aas, Trondheim</span></footer>
+    </blockquote>
+    <article class="item" data-reveal="up">
+      <figure data-reveal="clip"><img src="../photos/img/m61713130-1200.webp" alt="Two hands holding a heap of roasted coffee beans" loading="lazy"></figure>
+      <div><h3>Kiambu AA</h3><p>Kenya, washed. Blackcurrant and brown sugar.</p></div>
+      <div class="buy"><b>€14.50, 250 g</b><a class="btn btn--primary" href="#bag">Add to bag</a></div>
+    </article>
+  </div></div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

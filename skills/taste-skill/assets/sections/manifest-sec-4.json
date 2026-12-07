@@ -134,5 +134,28 @@
       "state:crossfade"
     ],
     "summary": "One press sentence at display size, centred, over a row of five publication mastheads that are the tabs: the quoted one in full ink with a short bar under it, the rest stepped back; choosing one cross-fades the sentence in place. No script."
+  },
+  {
+    "id": "sec-testimonial-quote-with-its-product-card",
+    "file": "assets/sections/sec-testimonial-quote-with-its-product-card.html",
+    "kinds": [
+      "product"
+    ],
+    "form": "testimonial",
+    "needs": {
+      "quote": "one sentence of 10-20 words that names a thing on sale",
+      "name": true,
+      "product": "photo, name, one line, price, one button",
+      "demoPhotos": [
+        "assets/photos/img/m61713130-1200.webp"
+      ]
+    },
+    "motion": [
+      "reveal:lines",
+      "reveal:up",
+      "reveal:clip",
+      "hover:press"
+    ],
+    "summary": "One customer's sentence at display size across eight columns, a thin arrow from the name to a small card of the very product it is about, with its photograph, price and one buy button; on a phone the card becomes a row under the quote."
   }
 ]
