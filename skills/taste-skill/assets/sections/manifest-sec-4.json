@@ -113,5 +113,26 @@
       "scroll:pan"
     ],
     "summary": "A rail of tall photograph cards that starts on the wrap's left line and runs off the right edge, the next card always cut; each card is one guest's stay with a short sentence in white over a dark fade, at the foot or, where the picture is calm at the top, at the top. On a desktop with motion the page scroll pans it sideways (data-scroll=pan); elsewhere it scrolls by touch and snaps, two arrows step a card."
+  },
+  {
+    "id": "sec-testimonial-press-quote-mastheads-as-tabs",
+    "file": "assets/sections/sec-testimonial-press-quote-mastheads-as-tabs.html",
+    "kinds": [
+      "place",
+      "product",
+      "studio"
+    ],
+    "form": "testimonial",
+    "needs": {
+      "press": "3-5 publications, each with one sentence it printed and the issue",
+      "logos": "the publications' mastheads"
+    },
+    "motion": [
+      "reveal:up",
+      "reveal:stagger",
+      "click:tabs",
+      "state:crossfade"
+    ],
+    "summary": "One press sentence at display size, centred, over a row of five publication mastheads that are the tabs: the quoted one in full ink with a short bar under it, the rest stepped back; choosing one cross-fades the sentence in place. No script."
   }
 ]
