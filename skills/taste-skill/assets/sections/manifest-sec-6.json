@@ -652,5 +652,30 @@
    "sticky:each date stays beside its entry from 900"
   ],
   "summary": "Entries one under the other: the date large in the left margin, held beside its entry; a wide photograph, the title, a paragraph, the hours and a link at the right."
+ },
+ {
+  "id": "sec-events-photo-question-and-email",
+  "file": "assets/sections/sec-events-photo-question-and-email.html",
+  "kinds": [
+   "place",
+   "hospitality"
+  ],
+  "form": "events",
+  "needs": {
+   "photo": "one dark, wide photograph of the room, calm at the left",
+   "words": "a question and its answer as the heading, one paragraph, one line to write to",
+   "demoPhotos": [
+    {
+     "id": "m61638395",
+     "by": "Raphael Schaller",
+     "alt": "Lodge dining room with tall windows facing snowy mountains"
+    }
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up"
+  ],
+  "summary": "One dark photograph of the room edge to edge; at its lower left a question and its answer as the heading, one paragraph and the one action set large in the display face (the line to write to)."
  }
 ]
