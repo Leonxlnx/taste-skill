@@ -205,5 +205,25 @@
    "reveal:up"
   ],
   "summary": "Three columns named by when they happen in the display face, each over a small record on the surface fill and one line; no numbers, no arrows."
+ },
+ {
+  "id": "sec-steps-sticky-rolling-numeral",
+  "file": "assets/sections/sec-steps-sticky-rolling-numeral.html",
+  "kinds": [
+   "service",
+   "place",
+   "studio"
+  ],
+  "form": "steps",
+  "needs": {
+   "steps": "3 steps, a title, two lines and one fact each"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger",
+   "scroll:steps",
+   "scroll:sticky"
+  ],
+  "summary": "Three steps run down the left columns while one giant numeral stays in the middle of the screen on the right and rolls to each step's number as it passes; without motion and on a phone each step carries its own numeral."
  }
 ]
