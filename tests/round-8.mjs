@@ -205,10 +205,18 @@ if (want('dealt-layouts') && browser) {
   const rows = JSON.parse(r.stdout);
   const fold = rows.flatMap((row) => row.findings.filter((f) => /hero-fold|hero-screen/.test(f.rule)).map((f) => row.size + ' ' + f.rule + ': ' + f.detail));
   assert.deepEqual(fold, [], 'the peek hero with the headline across shows its window as dealt');
+  // fix-30: the split takes the quiet and the large scale; large sets the headline at 44px on three lines at 390, and
+  // the window still shows its 300px there (the peek hero's air under the nav is --hgap on a phone)
+  const large = path.join(TMP, 'dealt-layouts-large.html');
+  fs.writeFileSync(large, page.replace('hero--peek" data-headline="across"', 'hero--peek" data-headline="across" data-hero-scale="large"'));
+  const rl = await runCheck([path.join(SKILL, 'assets/layout/check.mjs'), '--url', large, '--profile', profile, '--sizes', '390x844', '--json', '--no-stress', '--still'], TMP, 300000);
+  assert.ok(!rl.timedOut && [0, 1].includes(rl.status), 'check.mjs ran: ' + (rl.error || rl.stderr));
+  const foldLarge = JSON.parse(rl.stdout).flatMap((row) => row.findings.filter((f) => /hero-fold|hero-screen/.test(f.rule)).map((f) => row.size + ' ' + f.detail));
+  assert.deepEqual(foldLarge, [], 'the peek hero at the large scale shows its window on a phone');
   const f = await consistency('dealt-layouts', fs.readFileSync(file, 'utf8'), ['--page', 'service']);
   const sr = f.filter((x) => ['hero-screen', 'one-section'].includes(x.check) && x.sev === 'FAIL');
   assert.deepEqual(sr.map((x) => x.check + ': ' + x.msg), [], 'the dealt peek hero and close--form pass SR-1 and SR-4');
-  ok('the kit\'s peek hero with the headline across and its close--form pass the gate as dealt (1440x900, 390)');
+  ok('the kit\'s peek hero with the headline across and its close--form pass the gate as dealt (1440x900, 390; the large headline at 390 too)');
 }
 
 // ---------------------------------------------------------------- 2: a phone as the product view
