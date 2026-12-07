@@ -13,11 +13,11 @@
    page, 112px tall, and sticks at -40px, so the utility row scrolls away and the main row stays. */
 :root:has([data-part="nav-two-rows"]) { --nav: 0px; }
 [data-part="nav-two-rows"] {
-  position: sticky; top: -40px; z-index: 50; background: var(--bg); color: var(--ink);
-  & .tr__util { height: 40px; background: var(--surface); font-size: var(--t-small); }
+  position: sticky; top: -40px; z-index: 50; height: auto; background: linear-gradient(var(--surface) 0 40px, var(--bg) 40px); color: var(--ink);
+  & .tr__util { height: 40px; font-size: 16px; }   /* its tint is the header's own ground (the first 40px of it), no box across the screen */
   & .tr__util .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); }
   & .tr__util p { color: var(--muted); }
-  & .tr__util a { font-weight: 600; font-variant-numeric: tabular-nums; }
+  & .tr__util a { font-weight: 500; font-variant-numeric: tabular-nums; }
   & .tr__util a:hover { text-decoration: underline; text-underline-offset: .2em; }
   & .tr__main { height: 72px; }
   & .tr { position: relative; height: 100%; display: flex; align-items: center; gap: var(--s-8); }
@@ -30,12 +30,13 @@
 @media (max-width: 1023px) {
   [data-part="nav-two-rows"] {
     top: 0;
+    background: var(--bg);
     & .tr__util { display: none; }
     & .tr__main { height: 64px; }
     & .tr { gap: var(--s-2); }
     & .nav__logo { margin-right: auto; }
     & .tr > .btn { display: none; }
-    & .tr__call { display: inline-flex; align-items: center; height: 44px; padding: 0 var(--s-4); border-radius: var(--r-btn); background: var(--action); color: var(--action-ink); font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    & .tr__call { display: inline-flex; align-items: center; height: 44px; padding: 0 var(--s-4); border-radius: var(--r-btn); background: var(--action); color: var(--action-ink); font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
     & .menu-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none; padding: 0; border: 1px solid var(--line-strong); border-radius: var(--r-btn); background: transparent; color: inherit; cursor: pointer; }
   & .menu-btn svg { width: 18px; height: 18px; overflow: visible; }
   & .menu-btn path { stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; transform-origin: 9px 9px; transition: transform var(--m-state) var(--m-ease); }
@@ -69,7 +70,7 @@
 </style>
 </head>
 <body class="brand-service ground-base">
-<header data-part="nav-two-rows" data-menu-until="1024">
+<header class="nav" data-part="nav-two-rows" data-menu-until="1024">
   <a class="skip-link" href="#top">Skip to content</a>
   <div class="tr__util"><div class="wrap"><p>Oslo, Bærum and Asker. Emergency call-outs day and night.</p><a href="tel:+4722000000">22 00 00 00</a></div></div>
   <div class="tr__main">
