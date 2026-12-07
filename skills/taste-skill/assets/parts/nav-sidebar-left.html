@@ -16,7 +16,7 @@
   body:has([data-part="nav-sidebar-left"]) { padding-left: 248px; }
 }
 [data-part="nav-sidebar-left"] {
-  position: fixed; inset: 0 auto 0 0; z-index: 50; width: 248px; display: flex; flex-direction: column; padding: var(--s-5) var(--s-4); background: var(--surface); color: var(--ink);
+  position: fixed; inset: 0 auto 0 0; z-index: 50; width: 248px; height: auto; display: flex; flex-direction: column; padding: var(--s-5) var(--s-4); background: var(--surface); color: var(--ink);
   & .skip-link { top: var(--s-7); left: var(--s-4); }
   & .side__top { display: flex; align-items: center; justify-content: space-between; padding: 0 var(--s-2) var(--s-6); }
   & .menu-btn { display: none; }
@@ -66,7 +66,7 @@
 </style>
 </head>
 <body class="brand-sw ground-base">
-<header data-part="nav-sidebar-left" data-menu-until="1024">
+<header class="nav" data-part="nav-sidebar-left" data-menu-until="1024">
   <a class="skip-link" href="#top">Skip to content</a>
   <div class="side__top">
     <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>Ledgerline</a>

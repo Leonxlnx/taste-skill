@@ -382,6 +382,7 @@
   },
   {
    "id": "nav-capsule",
+   "held": "fix-24: a 600px capsule centred at the top FAILs nav (the bar spans 420-1020 while the content spans 80-1360), container-edges T1-margins (424px margins) and the nav-logo line as dealt; the r13 review also read floating pills as covering text. Held until it is rebuilt on the wrap lines.",
    "part": "nav",
    "file": "assets/parts/nav-capsule.html",
    "kinds": [
@@ -528,6 +529,7 @@
   },
   {
    "id": "nav-sidebar-left",
+   "held": "fix-24: the finish gate reads a page as a top bar over sections centred on one wrap; a left sidebar FAILs nav (no bar across the top), container-edges T1-margins and T2 (the sections stand off-centre beside it) and the nav-logo line as dealt. Held until the gate has a sidebar frame.",
    "part": "nav",
    "file": "assets/parts/nav-sidebar-left.html",
    "kinds": [
