@@ -482,5 +482,30 @@
    "hover:line"
   ],
   "summary": "One claim laid over the top of one photograph on the dark ground: a centred two-line h2 at about 88px whose second line runs over the darkened top of a wrap-wide 2:1 photograph that drifts inside its frame; under it one sentence on the left line and a link on the right line; on a phone the claim sits above a 4:5 photograph."
+ },
+ {
+  "id": "sec-gallery-mosaic-one-tall-tile",
+  "file": "assets/sections/sec-gallery-mosaic-one-tall-tile.html",
+  "kinds": [
+   "place",
+   "studio",
+   "service"
+  ],
+  "form": "gallery",
+  "needs": {
+   "photos": "8 photographs in one light: 7 wide (16:10) and 1 that stands a tall crop",
+   "items": "8 names of 2-4 words, each with a date or place line",
+   "demoPhotos": [
+    "assets/photos/img/m61853786-1800.webp",
+    "assets/photos/img/m61732695-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger",
+   "hover:scale",
+   "hover:caption"
+  ],
+  "summary": "A wordless wall of eight photographs on the dark ground under a centred h2: three equal columns, seven 16:10 tiles and in the third column one tall tile as high as two rows; a tile's name and date rise in over a dark fade on hover or focus (always shown on touch); on a phone two columns of squares, then the tall tile at 4:5 and one wide tile."
  }
 ]
