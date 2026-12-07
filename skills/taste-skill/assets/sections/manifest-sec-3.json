@@ -358,5 +358,27 @@
    "state:crossfade"
   ],
   "summary": "A centred heading over one wide panel that holds a three-way switch and the product window, cut by the panel's foot; under the panel three short notes in a row, the one that belongs to the open tab in full ink."
+ },
+ {
+  "id": "sec-steps-stepper-over-api-panel",
+  "file": "assets/sections/sec-steps-stepper-over-api-panel.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "steps",
+  "needs": {
+   "lead": "12-16 words",
+   "steps": "4 steps, a name of 1-3 words and a note of 3-4 words each",
+   "code": "per step one request of 3-5 lines and its response of 3-5 lines"
+  },
+  "motion": [
+   "click:tabs",
+   "reveal:lines",
+   "reveal:up",
+   "state:crossfade"
+  ],
+  "summary": "A centred heading over a four-stop line whose stops are tabs; under it one dark panel in two halves shows the request of the chosen step and the response it returns."
  }
 ]

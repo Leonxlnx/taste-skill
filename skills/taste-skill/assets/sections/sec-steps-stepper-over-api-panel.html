@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-steps-stepper-over-api-panel</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-steps-stepper-over-api-panel: an API's steps, each with the call it takes. A centred h2 and one line; then a
+   horizontal stepper of four steps across columns 2 to 11 (a dot on one 2px line, the name and one short line under
+   it: done steps' dots in the ink, the open one in the accent with a ring, the ones to come hollow), and under it one
+   dark panel across the same columns split in two: the request on the left, the response on the right, real paths and
+   bodies in the code face, 13px. The steps are tabs (system.js: a click, the arrow keys); the panel swaps with a 180ms
+   fade. On a phone the stepper scrolls sideways with snap and the request sits over the response, the code scrolling
+   sideways inside its pane. For developer products with a real API only. */
+[data-pattern="sec-steps-stepper-over-api-panel"] {
+  & .head { max-width: 640px; margin: 0 auto var(--head-gap); text-align: center; }
+  & .head p { text-wrap: balance; margin-top: var(--s-5); color: var(--muted); font-size: var(--t-lead); }
+  & .body { width: 100%; }
+  & .stepper { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 0 var(--s-7); padding: 0; list-style: none; }
+  & .stepper [role="tab"] { position: relative; display: grid; justify-items: center; gap: var(--s-2); width: 100%; min-height: 44px; padding: 0 var(--s-3); border: 0; background: none; color: var(--ink); font: inherit; text-align: center; cursor: pointer; }
+  & .stepper [role="tab"]::before { content: ""; position: absolute; top: 9px; left: 0; right: 0; height: 2px; background: var(--line-strong); }
+  & .stepper li:first-child [role="tab"]::before { left: 50%; }
+  & .stepper li:last-child [role="tab"]::before { right: 50%; }
+  & .dot { position: relative; z-index: 1; width: 20px; height: 20px; margin-bottom: var(--s-3); border-radius: 50%; background: var(--bg); box-shadow: inset 0 0 0 2px var(--line-strong); transition: background-color var(--m-state) var(--m-ease), box-shadow var(--m-state) var(--m-ease); }
+  & .stepper li:has(~ li [aria-selected="true"]) .dot { background: var(--ink); box-shadow: none; }
+  & [aria-selected="true"] .dot { background: var(--accent); box-shadow: 0 0 0 6px color-mix(in oklab, var(--accent) 18%, transparent); }
+  & .stepper b { font-weight: 500; font-size: var(--t-body); }
+  & .stepper small { color: var(--muted); font-size: var(--t-small); }
+  & [role="tab"]:not([aria-selected="true"]) b { color: var(--muted); transition: color var(--m-out) var(--m-ease); }
+  & [role="tab"]:hover b { color: var(--ink); }
+  & .apipanel { display: grid; border-radius: var(--r-lg); background: var(--p-inv-bg); color: var(--p-inv-ink); overflow: clip; }
+  & .call { grid-area: 1 / 1; display: grid; grid-template-columns: 1fr 1fr; }
+  & .pane { display: grid; align-content: start; gap: var(--s-4); min-width: 0; padding: var(--s-6); }
+  & .pane + .pane { background: var(--p-inv-surface); }
+  & .pane header { display: flex; align-items: center; gap: var(--s-3); font-size: var(--t-small); color: var(--p-inv-muted); }
+  & .verb { padding: 2px 8px; border-radius: var(--r-sm); background: color-mix(in oklab, var(--p-inv-ink) 12%, transparent); color: var(--p-inv-ink); font-weight: 600; font-size: 12px; }
+  & .ok { color: var(--p-inv-accent); font-weight: 600; }
+  & pre { margin: 0; overflow-x: auto; font-size: 13px; line-height: 1.65; color: var(--p-inv-ink); }
+  & pre .key { color: var(--p-inv-muted); }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-steps-stepper-over-api-panel"] .body { width: 100%; }
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-steps-stepper-over-api-panel"] {
+    & .stepper { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(-1 * var(--gut)); padding-inline: var(--gut); }
+    & .stepper::-webkit-scrollbar { display: none; }
+    & .stepper li { flex: none; width: 46%; scroll-snap-align: start; }
+    & .call { grid-template-columns: minmax(0, 1fr); }
+    & .pane { padding: var(--s-5); }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-steps-stepper-over-api-panel" class="brand-service ground-surface">
+<div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">Four calls from sign-up to ledger</h2>
+      <p data-reveal="up">Ferrule opens business accounts inside your platform. This is the whole path.</p>
+    </div>
+    <div class="body" data-reveal="up">
+      <ol class="stepper" role="tablist" aria-label="Steps">
+        <li><button type="button" role="tab" id="fr-t1" aria-selected="false" aria-controls="fr-p1"><span class="dot"></span><b>Onboard</b><small>Check the business</small></button></li>
+        <li><button type="button" role="tab" id="fr-t2" aria-selected="true" aria-controls="fr-p2"><span class="dot"></span><b>Open an account</b><small>An IBAN in seconds</small></button></li>
+        <li><button type="button" role="tab" id="fr-t3" aria-selected="false" aria-controls="fr-p3"><span class="dot"></span><b>Move money</b><small>SEPA and instant</small></button></li>
+        <li><button type="button" role="tab" id="fr-t4" aria-selected="false" aria-controls="fr-p4"><span class="dot"></span><b>Reconcile</b><small>Matched every hour</small></button></li>
+      </ol>
+      <div class="apipanel m-tab-stack">
+        <div class="call" id="fr-p1" role="tabpanel" aria-labelledby="fr-t1" hidden>
+          <div class="pane"><header><span class="verb">POST</span>/v1/legal_entities</header><pre><code>{
+  <span class="key">"type":</span> "business",
+  <span class="key">"name":</span> "Riverline Health GmbH",
+  <span class="key">"country":</span> "DE",
+  <span class="key">"country":</span> "DE"
+}</code></pre></div>
+          <div class="pane"><header><span class="ok">201</span>Created</header><pre><code>{
+  <span class="key">"id":</span> "le_8f2c41d0",
+  <span class="key">"status":</span> "verifying",
+  <span class="key">"checks":</span> ["registry", "owners"]
+}</code></pre></div>
+        </div>
+        <div class="call" id="fr-p2" role="tabpanel" aria-labelledby="fr-t2">
+          <div class="pane"><header><span class="verb">POST</span>/v1/accounts</header><pre><code>{
+  <span class="key">"legal_entity":</span> "le_8f2c41d0",
+  <span class="key">"currency":</span> "EUR",
+  <span class="key">"name":</span> "Operating"
+}</code></pre></div>
+          <div class="pane"><header><span class="ok">201</span>Created</header><pre><code>{
+  <span class="key">"id":</span> "acc_31b9e7",
+  <span class="key">"iban":</span> "DE12 5001 0517 0648 4898 90",
+  <span class="key">"status":</span> "open"
+}</code></pre></div>
+        </div>
+        <div class="call" id="fr-p3" role="tabpanel" aria-labelledby="fr-t3" hidden>
+          <div class="pane"><header><span class="verb">POST</span>/v1/payments</header><pre><code>{
+  <span class="key">"from":</span> "acc_31b9e7",
+  <span class="key">"to":</span> "DE44 5001 0517 5407 3249 31",
+  <span class="key">"amount":</span> 184250,
+  <span class="key">"reference":</span> "INV-2093"
+}</code></pre></div>
+          <div class="pane"><header><span class="ok">202</span>Accepted</header><pre><code>{
+  <span class="key">"id":</span> "pay_77d0aa",
+  <span class="key">"status":</span> "pending",
+  <span class="key">"arrives":</span> "2026-03-13"
+}</code></pre></div>
+        </div>
+        <div class="call" id="fr-p4" role="tabpanel" aria-labelledby="fr-t4" hidden>
+          <div class="pane"><header><span class="verb">GET</span>/v1/reconciliations?account=acc_31b9e7</header><pre><code>{
+  <span class="key">"period":</span> "2026-03",
+  <span class="key">"lines":</span> 1287
+}</code></pre></div>
+          <div class="pane"><header><span class="ok">200</span>OK</header><pre><code>{
+  <span class="key">"matched":</span> 1284,
+  <span class="key">"open":</span> 3,
+  <span class="key">"last_run":</span> "2026-03-31T17:00:00Z"
+}</code></pre></div>
+        </div>
+      </div>
+    </div>
+</div>
+</section>
+</main>
+<script type="module" src="../system.js"></script>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
