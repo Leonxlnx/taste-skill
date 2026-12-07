@@ -60,6 +60,40 @@
     "hover:line"
    ],
    "summary": "A maker closes on what it holds to: one card in the brand colour, a reading column wide, the maker's mark at its head and six short lines that all begin with the same verb in the display face; the last line is the action itself, a link. One line of terms under the card."
+  },
+  {
+   "id": "close-wheel-of-work-behind-question",
+   "part": "close",
+   "file": "assets/parts/close-wheel-of-work-behind-question.html",
+   "kinds": [
+    "studio",
+    "service"
+   ],
+   "needs": {
+    "photos": 10,
+    "headline": "a short question",
+    "action": 1,
+    "line": "one line on the first step",
+    "demoPhotos": [
+     "assets/photos/img/m62125506-1200.webp",
+     "assets/photos/img/m61681665-1200.webp",
+     "assets/photos/img/m58833482-1200.webp",
+     "assets/photos/img/m61682828-1200.webp",
+     "assets/photos/img/m62050585-1200.webp",
+     "assets/photos/img/m61717891-1200.webp",
+     "assets/photos/img/m61879446-1200.webp",
+     "assets/photos/img/m61853899-1200.webp",
+     "assets/photos/img/m62122886-1200.webp",
+     "assets/photos/img/m61782491-1200.webp"
+    ]
+   },
+   "motion": [
+    "reveal:lines",
+    "reveal:up",
+    "scroll:scrub",
+    "hover:press"
+   ],
+   "summary": "A studio closes inside a ring of its finished work: the question, one line and the button centred, ten upright project photographs on an ellipse around them that turns one place as the close passes (still under reduced motion and without script). On a phone two photographs above the words and two under them, still."
   }
  ]
 }
