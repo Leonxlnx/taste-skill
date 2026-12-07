@@ -31,7 +31,7 @@
   & .glyph { position: absolute; right: var(--s-5); top: var(--s-5); width: 40px; height: 40px; color: var(--ink); }
   & .plan > p { color: var(--muted); min-height: 3.1em; max-width: 22ch; }
   & .price { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-1) var(--s-2); margin-top: var(--s-3); color: var(--muted); }
-  & .roll { display: grid; height: 1em; overflow: clip; font-family: var(--font-display); font-weight: var(--display-weight); font-size: 40px; line-height: 1; letter-spacing: -.03em; color: var(--ink); font-variant-numeric: tabular-nums; }
+  & .roll { display: grid; height: 1em; overflow: clip; font-family: var(--font-display); font-weight: var(--display-weight); font-size: calc(var(--t-h2) * .72); line-height: 1; letter-spacing: -.03em; color: var(--ink); font-variant-numeric: tabular-nums; }
   & .roll span { grid-area: 1 / 1; transition: translate 500ms var(--m-out-ease), visibility 500ms; }
   & .roll span + span { translate: 0 120%; visibility: hidden; }
   &:has(.switch input:checked) .roll span:first-child { translate: 0 -120%; visibility: hidden; }
