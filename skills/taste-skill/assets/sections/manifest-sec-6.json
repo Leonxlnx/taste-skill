@@ -95,5 +95,24 @@
    "reveal:stagger"
   ],
   "summary": "One row of four cells: a short heading, one line and a link in the first; three tall tiles after it, each one partner mark drawn large over its name and what moves between the two products."
+ },
+ {
+  "id": "sec-integrations-directory-cards-request-card",
+  "file": "assets/sections/sec-integrations-directory-cards-request-card.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "integrations",
+  "needs": {
+   "partners": "5-8 with a name, a maker and two lines each",
+   "words": "a heading; the last cell asks for a request"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger"
+  ],
+  "summary": "Directory cards (mark, name, maker, two lines, a notify chip on the ones not ready); the last cell is a quiet request-yours card."
  }
 ]
