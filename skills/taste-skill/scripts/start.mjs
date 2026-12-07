@@ -993,7 +993,7 @@ if (cmd === 'deal') {
   const sectionPlan = opt('section-plan', fs.existsSync(defaultSections) ? defaultSections : undefined);
   if (sectionPlan !== undefined && typeof sectionPlan !== 'string') throw new Error('--section-plan needs a text file with one line per section');
   const rows = sectionPlan === undefined ? [] : fs.readFileSync(sectionPlan,'utf8').trim().split(/\r?\n/).filter(row => row.trim());
-  if (!opt('sections')) sections = sectionPlan === undefined ? dealRhythm(page).sequence.length : rows.length;
+  if (!opt('sections')) sections = sectionPlan === undefined ? dealRhythm(page, [], [], { rand: rng(seed + ':rhythm') }).sequence.length : rows.length;
   const story = (keep && !newStory && lib('stories.json').find(s => s.id === keep.story)) || dealStory(frameHistory, { carry: [...carry], action, assets: [...assets], rand: rng(seed + ':story'), forced: forcedStory, mappedCount: rows.length });
   const minimum = story.beats.filter(b => b.required).length;
   if (sections < minimum) {
@@ -1009,7 +1009,11 @@ if (cmd === 'deal') {
     if (!expressive && shows.filter(subject => /^nothing[.]?$/i.test(subject)).length * 4 > sections) throw new Error('More than a quarter of the section plan shows nothing. Show the subject or merge a section.');
   }
   const physical = page === 'product' || trade === 'hardware' || ['hardware','device','technical-product'].includes(pageArg) || page === 'tech' && (assets.has('object') || /\b(?:hardware|camera|sensor|keyboard|device|headphones|drone)\b/i.test(briefWords));
-  const rhythm = dealRhythm(physical ? 'physical' : page, rows, shows);
+  // the order of sections is dealt: one of the kind's three or four, from the seed, away from this folder's last ones. A
+  // section plan written from the folder's earlier plan keeps that plan's order (the rows follow it) until --redeal
+  const rhythmKind = physical ? 'physical' : page;
+  const rhythmKept = keep?.rhythm?.id || (rows.length && !opt('redeal') && prior?.rhythm?.id) || null;
+  const rhythm = dealRhythm(rhythmKind, rows, shows, { id: rhythmKept, rand: rng(seed + ':rhythm'), recent: frameHistory.layout?.[rhythmKind + ':rhythm'] || [] });
   if (rhythm.families.includes(null)) throw new Error('Each section row needs | family <layout-family>.');
   if (rhythm.families.some((f,i,a) => f === 'split' && a[i-1] === f && a[i-2] === f)) throw new Error('Three consecutive splits. Choose another family for one subject.');
   const artPalette = expressive && (assets.has('art') || page === 'gaming');
@@ -1099,6 +1103,7 @@ if (cmd === 'deal') {
   }
   const h = readHistory(histFile);
   h.layout = frameHistory.layout;
+  if (!keep && h.layout && typeof h.layout === 'object') h.layout[rhythmKind + ':rhythm'] = [...(h.layout[rhythmKind + ':rhythm'] || []), rhythm.id].slice(-8);
   h.dealt = frameHistory.dealt;
   const deck = JSON.parse(fs.readFileSync(path.join(skill, 'assets/motion/meta.json'), 'utf8')).entrances;
   const picture = assets.has('art') || assets.has('photo') || assets.has('film') || assets.has('object') || ['place', 'split', 'photo', 'product', 'film'].includes(hero.id);
@@ -1321,7 +1326,7 @@ if (cmd === 'deal') {
   const line = (name, value) => console.log('  ' + name.padEnd(13) + value);
   if (artNote) line('art', artNote);
   line('kind', page + ' · page type ' + pageType + (trade ? ' · trade ' + trade : '') + ' · ' + sections + ' sections · ' + FIT[page].tones.join('/') + ' · ' + (techPage ? 'WebGL available' : 'no WebGL'));
-  line('rhythm', rhythm.usualSections + ' ± 2 sections when supported: ' + rhythm.sequence.map((family,i) => family + ' (' + rhythm.widths[i] + ')').join(' → '));
+  line('rhythm', rhythm.id + ' (one of the kind\'s ' + rhythm.of + ' orders, dealt): ' + rhythm.usualSections + ' ± 2 sections when supported: ' + rhythm.sequence.map((family,i) => family + ' (' + rhythm.widths[i] + ')').join(' → '));
   line('widths', rhythm.rules + (physical ? ' Set data-physical on html. Draw the object with illustrate or use the picture ladder. Give it five of twelve columns or more and 420px height. At 1440px start copy within 200px below navigation when the hero is shorter than the viewport.' : ''));
   if (rows.length) line('mapped', rhythm.mapped.map(({subject,family,width}) => subject + ' (' + family + ', ' + width + ')').join(' → '));
 

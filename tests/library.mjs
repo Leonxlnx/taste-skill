@@ -607,6 +607,57 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
   fs.rmSync(pd, { recursive: true, force: true });
   ok(`the nav, footer and close decks: fragments read, ${navs.length} navs dealt evenly (${Object.values(counts).join(', ')} of 300), never twice running; order closes ${[...orders].join(', ')}; booking forms ${[...bookings].join(', ')}; the PLAN prints each demo; one seed, one frame`);
 }
+// deal-2 item 2: each kind has three or four orders of sections (page-rhythm.mjs), one dealt from the plan's seed and
+// kept off the folder's last ones; every order opens with the hero and ends on the close, the wide product view stands
+// second in one order of a kind at most, every family names a form the deal knows, and layouts.md lists the same orders
+{
+  const { RHYTHMS, pickRhythm } = await import(pathToFileURL(path.join(root, 'scripts/page-rhythm.mjs')).href);
+  const { rowForms } = await import(pathToFileURL(path.join(root, 'scripts/library.mjs')).href);
+  const layouts = fs.readFileSync(path.join(root, 'references/layouts.md'), 'utf8');
+  let orders = 0, wideSecond = 0;
+  for (const [kind, set] of Object.entries(RHYTHMS)) {
+    const ids = Object.keys(set);
+    assert.ok(ids.length >= 3 && ids.length <= 4, kind + ' has ' + ids.length + ' orders (3 or 4)');
+    assert.equal(new Set(Object.values(set).map((o) => o.join(' '))).size, ids.length, kind + ': two orders are the same');
+    assert.equal(new Set(Object.values(set).map((o) => o.length)).size, 1, kind + ': its orders differ in length');
+    assert.ok(Object.values(set).filter((o) => o[1] === 'wide-product-view').length <= 1, kind + ': the wide product view second in more than one order');
+    for (const [id, o] of Object.entries(set)) {
+      orders++; if (o[1] === 'wide-product-view') wideSecond++;
+      assert.equal(o[0], 'hero', id); assert.equal(o[o.length - 1], 'closing-action', id);
+      assert.equal(new Set(o).size, o.length, id + ' repeats a family');
+      for (const f of o.slice(1, -1)) if (f !== 'split') assert.ok(rowForms({ family: f, text: f.replace(/-/g, ' ') }, { ui: true, pictures: true }).length, id + ': the family ' + f + ' names no form');
+      if (kind !== 'product') assert.ok(layouts.includes(o.join(' → ')), 'layouts.md does not list ' + id);
+    }
+    // dealt: every order comes up, never the same twice running
+    const counts = {}; let recent = [], twice = 0;
+    for (let i = 0; i < 200; i++) { const id = pickRhythm(kind, { rand: rng(kind + '-rhythm-' + i), recent }); counts[id] = (counts[id] || 0) + 1; if (recent[recent.length - 1] === id) twice++; recent = [...recent, id].slice(-8); }
+    assert.equal(Object.keys(counts).length, ids.length, kind + ': an order never dealt ' + JSON.stringify(counts));
+    assert.equal(twice, 0, kind + ': the same order twice in a row');
+    assert.ok(Math.max(...Object.values(counts)) <= 200 * 0.5, kind + ': one order takes more than half ' + JSON.stringify(counts));
+  }
+  assert.ok(wideSecond <= 2, 'the wide product view stands second in ' + wideSecond + ' of ' + orders + ' orders');
+  // the plan: one folder with its history, six software pages; the order is printed, kept in plan.json and moves on
+  const pd = fs.mkdtempSync(path.join(temp, 'rhythm-'));
+  const plan = (seed, ...extra) => { const r = spawnSync(process.execPath, [path.join(root, 'scripts/start.mjs'), 'plan', '--seed', seed, '--no-recent', '--redeal', '--page', 'software', '--trade', 'saas', '--has', 'ui', ...extra], { cwd: pd, encoding: 'utf8', windowsHide: true, timeout: 60000 }); assert.equal(r.status, 0, r.stderr); return { out: r.stdout, p: JSON.parse(fs.readFileSync(path.join(pd, '.taste-skill/plan.json'), 'utf8')) }; };
+  const seen = [];
+  for (let i = 0; i < 6; i++) {
+    const { out, p } = plan('rhythm-' + i);
+    assert.ok(RHYTHMS.software[p.rhythm.id], 'plan.json keeps no rhythm id: ' + JSON.stringify(p.rhythm.id));
+    assert.deepEqual(p.rhythm.sequence, RHYTHMS.software[p.rhythm.id]);
+    assert.match(out, new RegExp('^  rhythm +' + p.rhythm.id + ' \\(one of the kind.s 4 orders, dealt\\)', 'm'), 'the PLAN does not name the dealt order');
+    assert.notEqual(p.rhythm.id, seen[seen.length - 1], 'the same order on two pages running: ' + seen.join(', '));
+    seen.push(p.rhythm.id);
+  }
+  assert.ok(new Set(seen).size >= 3, 'six pages in one folder saw ' + [...new Set(seen)].join(', '));
+  // a section plan written from the dealt order keeps it
+  const last = seen[seen.length - 1];
+  fs.writeFileSync(path.join(pd, 'sections.txt'), RHYTHMS.software[last].map((f, i) => '#s' + i + ' | shows ' + (i === 0 || i === 8 ? 'the app window' : 'the ' + f.replace(/-/g, ' ')) + ' | family ' + f).join('\n'));
+  const r = spawnSync(process.execPath, [path.join(root, 'scripts/start.mjs'), 'plan', '--seed', 'rhythm-rows', '--no-recent', '--page', 'software', '--trade', 'saas', '--has', 'ui', '--section-plan', path.join(pd, 'sections.txt')], { cwd: pd, encoding: 'utf8', windowsHide: true, timeout: 60000 });
+  assert.equal(r.status, 0, r.stderr);
+  assert.equal(JSON.parse(fs.readFileSync(path.join(pd, '.taste-skill/plan.json'), 'utf8')).rhythm.id, last, 'a section plan written from the dealt order was dealt another order');
+  fs.rmSync(pd, { recursive: true, force: true });
+  ok(`rhythms: ${orders} orders over ${Object.keys(RHYTHMS).length} kinds (3 or 4 each), the wide product view second in ${wideSecond}; each dealt, never twice running; six software pages in one folder ran ${seen.join(', ')}; a section plan keeps its order`);
+}
 // one more section keeps the deal (r11 Pebble: re-running the plan with one more section dealt everything again); another
 // input still deals a new one
 {
