@@ -7478,7 +7478,7 @@ function lib(itemContext) {
       // its lines on screen and its words (a paragraph set as a heading: copy-length)
       const hl = deepLines(h), tops = []; for (const l of hl) if (!tops.some((t) => Math.abs(t - l.top) < Math.max(4, l.height * 0.5))) tops.push(l.top);
       const item = isItem(h);
-      heads.push({ id: idOf(h), sel: sel(h), text: label(h), full: full(h), item, step: h.tagName === 'H3' && !!h.closest('[class*="steps"], [class*="chapters"], [data-moment="pinned-chapters"], [data-moment="photo-chapters"]'), alignmentExempt: !!h.closest('footer,.hero,.closing__cta,[class*="close--"]') || h.closest('section') === closingSection || (/center/.test(CS(h).textAlign) && !!h.closest('section[data-pattern]:is([data-align="centre" i], [data-align="center" i])')), level: +h.tagName[1], fs: Math.round(mx * 10) / 10, foot: !!h.closest('footer'), closeMoment: h.matches('h2[data-moment]') && !!h.closest('main > section:last-of-type'), card: inCard(h) || (item && !!h.closest('article,[role=option]')), doc: doc(h), centred: /center/.test(CS(h).textAlign), lines: tops.length, words: full(h).split(/\s+/).filter((w) => /[\p{L}\d]/u.test(w)).length, moment: (inMoment(h) && !h.matches('h2[data-moment]')) || inKitScene(h) || !!h.closest('main > section:last-of-type .close--type') });
+      heads.push({ id: idOf(h), sel: sel(h), text: label(h), full: full(h), item, step: h.tagName === 'H3' && !!h.closest('[class*="steps"], [class*="chapters"], [data-moment="pinned-chapters"], [data-moment="photo-chapters"]'), alignmentExempt: !!h.closest('footer,.hero,.closing__cta,[class*="close--"]') || h.closest('section') === closingSection || (/center/.test(CS(h).textAlign) && !!h.closest('section[data-pattern]:is([data-align="centre" i], [data-align="center" i])')), level: +h.tagName[1], fs: Math.round(mx * 10) / 10, foot: !!h.closest('footer'), closeMoment: h.matches('h2[data-moment]') && !!h.closest('main > section:last-of-type'), card: inCard(h) || (item && !!h.closest('article,[role=option]')), doc: doc(h), centred: /center/.test(CS(h).textAlign), lines: tops.length, words: full(h).split(/\s+/).filter((w) => /[\p{L}\d]/u.test(w)).length, moment: (inMoment(h) && !h.matches('h2[data-moment]')) || inKitScene(h) || !!h.closest('main > section:last-of-type .close--type') || !!h.closest('section[data-pattern][data-heading="giant"]') });
     }
     // text that is not a heading but is set as large as one (a figure or a price excepted)
     const big = [];
@@ -10714,8 +10714,9 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
     if (craft) later.push(...craft);
     if (PG) {
       // heading-scale: the h1 largest, every h2 one size, every h3 one size below the h2; display type inside a dealt
-      // moment's section (letters-assemble, liquid-type, a statement) or the kit's big scene (light-flood's statement) is
-      // set at its own size and not ranked
+      // moment's section (letters-assemble, liquid-type, a statement), the kit's big scene (light-flood's statement) or a
+      // kit section whose giant line is its h2 (section[data-pattern][data-heading="giant"]: the visit sign-off, r13 Osteria
+      // Lume) is set at its own size and not ranked
       const hs = PG.heads.filter((x) => (!x.foot || x.closeMoment) && !(x.moment && x.level > 1));
       const lv = (n) => hs.filter((x) => x.level === n);
       const h1 = lv(1), h2 = lv(2), h3 = lv(3).filter((x) => !x.card), h3all = lv(3);

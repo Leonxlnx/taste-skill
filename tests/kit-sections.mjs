@@ -181,6 +181,23 @@ export function auditSection(id, html) {
   assert.deepEqual(off, [], 'kit sections that centre their heading and are dealt with the page\'s alignment: ' + off.join(', '));
   ok('a kit section whose style centres its heading carries data-align="centre" and is dealt centred (the r13 stepper)');
 }
+// r13 Osteria Lume (note 18): the visit sign-off's giant h2 (up to 240px) FAILed heading-scale against the h1. A kit
+// section whose h2 is its giant display line (a size that can pass 160px) says so, data-heading="giant" on its section,
+// and the gate sets that line at its own size
+{
+  const off = [];
+  for (const m of kitManifestAll()) {
+    if (!m.id.startsWith('sec-')) continue;
+    let src = ''; try { src = fs.readFileSync(path.join(SKILL, m.file || ('assets/sections/' + m.id + '.html')), 'utf8'); } catch { continue; }
+    const style = (src.match(/<style data-section>([\s\S]*?)<\/style>/) || ['', ''])[1];
+    const giant = [...style.matchAll(/(?:^|[\s&>])h2\s*\{[^}]*font-size:\s*clamp\([^,]+,[^,]+,\s*(\d+)px\)/g)].some((x) => Number(x[1]) >= 160);
+    const sec = (src.match(new RegExp('<section[^>]*data-pattern="' + m.id + '"[^>]*>')) || [''])[0];
+    if (giant && !/data-heading="giant"/.test(sec)) off.push(m.id);
+  }
+  assert.deepEqual(off, [], 'kit sections with a giant h2 and no data-heading="giant": ' + off.join(', '));
+  assert.ok(/data-heading=\\?"giant\\?"/.test(fs.readFileSync(path.join(SKILL, 'scripts/consistency.mjs'), 'utf8')), 'heading-scale no longer reads data-heading="giant"');
+  ok('a kit section whose h2 is a giant display line says data-heading="giant", and heading-scale sets it at its own size');
+}
 // ---------------------------------------------------------------- numbered cards and the kit's h3 (no browser)
 // r12 Pebble: three cards numbered 1, 2, 3 read as a stat strip (copy-stat-strip; only 01, 02 were step numbers), and
 // the 52px h3 of two kit sections stood over a lively page's 48px h2. A run of plain numbers counting up from 1 is step
