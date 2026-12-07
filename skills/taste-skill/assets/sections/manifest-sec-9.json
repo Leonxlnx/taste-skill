@@ -219,5 +219,28 @@
    "scroll:sticky"
   ],
   "summary": "A text journal: the heading and the archive link hold in columns 1-4 while the entries run in columns 6-12, each with its date small and muted in a 120px margin at its left, then the title, one or two lines and the topic as a plain word; 64px between entries, no rules; on a phone each date sits over its title."
+ },
+ {
+  "id": "sec-shop-product-alone-on-black",
+  "file": "assets/sections/sec-shop-product-alone-on-black.html",
+  "kinds": [
+   "product"
+  ],
+  "form": "shop",
+  "needs": {
+   "photos": "1, 2:1, the product shot on black or in a dark room",
+   "goods": "1: a heading of at most 6 words, one sentence, a price, the terms",
+   "ground": "inverse",
+   "lead": "none",
+   "demoPhotos": [
+    "assets/photos/img/m61715499-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:scale"
+  ],
+  "summary": "One product alone on the dark ground: a centred heading, one sentence and one button with its price and terms, then the product's photograph shot on black, as wide as the columns and 2:1, its sides, top and foot fading into the section's own dark through a mask (no frame, no glow); on a phone the photograph runs the full width as a 4:5 crop on the object."
  }
 ]
