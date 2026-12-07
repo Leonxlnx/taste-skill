@@ -986,30 +986,47 @@ function lintRead(R, isHtml) {
   const nf = isHtml ? findNotes(R.file) : R.file;
   const page = isHtml ? pageTargets(R.raw,R.file) : staticPageForNotes(R.file);
   if (page && isHtml) {
-    const temper = attrOf((R.raw.match(/<html\b([^>]*)>/i) || [])[1] || '', 'data-temper');
-    const counts = new Map();
-    const chapterNames = new Set();
-    for (const nav of page.nodes.filter(n => /(?:^|\s)(?:chapter-nav|contents-row)(?:\s|$)/.test(n.get('class') || ''))) {
-      for (const link of page.nodes.slice(nav.start,nav.end).filter(n => n.name==='a')) chapterNames.add(headKey(link.labelText));
-    }
+    // a label above a heading (SKILL.md, Never): a kicker class, a sticker or tag, a chapter-head, or a short line in
+    // capitals directly above an h1 to h6. No exception: a chapter is named by its h2, a game's world by its art.
     for (const node of page.nodes) {
-      const tagged = node.get('data-world-tag') !== null;
       const next = page.nodes[node.end];
-      const before = next && /^h[1-6]$/.test(next.name);
-      if (!tagged && !before) continue;
-      if (!tagged && page.nodes.slice(0,node.start).some(n => n.end>node.start && n.get('data-world-tag')!==null)) continue;
+      if (!next || !/^h[1-6]$/.test(next.name) || node.inHeading) continue;
       const children = page.nodes.slice(node.start,node.end);
-      if (!tagged && children.slice(1).some(n => n.get('data-world-tag')!==null || n.get('class')?.split(/\s+/).includes('chapter-head'))) continue;
-      const words = children.map(n => n.text).join(' ').trim();
-      const classes = (node.get('class') || '').split(/\s+/);
-      if (classes.includes('chapter-head') && chapterNames.has(headKey(words))) continue;
-      const named = classes.some(c => EYEBROW.test(c));
-      if (!tagged && !(before && (named || node.get('data-sticker')!==null || /^(?=.*[A-Z])[A-Z\d\s-]{2,36}$/.test(words)))) continue;
-      const section = page.nodes.slice(0,node.start).findLast(n => n.name==='section' && n.end>node.start);
-      const count = (counts.get(section) || 0)+1;
-      counts.set(section,count);
-      if (temper!=='loud' || !tagged || !before || !section || count>1 || node.get('data-sticker')===null || words.split(/\s+/).length>6)
-        add('FAIL','copy-eyebrows',[words],'A heading label needs one short world tag on a loud section.','Use data-world-tag on the game’s drawn sticker in its display face, or remove the label.');
+      if (children.slice(1).some(n => n.end === node.end && n.start > node.start && labelled(n))) continue;
+      if (!labelled(node)) continue;
+      const words = children.map(n => n.text).join(' ').replace(/\s+/g,' ').trim();
+      add('FAIL','copy-eyebrows',[words || node.name],'a label above a heading','drop it; if the page truly needs the words (a chapter a reader navigates), put them in the heading’s own line and type');
+    }
+    // copy-heading-label (WARN): any other short line (six words at most, no full stop) set directly above an h1 or h2,
+    // outside a figure, nav, footer, form or link: small or tracked, it reads as a kicker all the same. An announcement
+    // pill or badge (a link or not, up to twelve words) over the h1 or an h2 is told the same way
+    const NOT_TEXT = /^(?:a|button|img|svg|picture|video|canvas|iframe|nav|ul|ol|dl|form|input|select|textarea|label|figure|figcaption|table|blockquote|h[1-6])$/;
+    const BADGE = /^(?:pill|badge|announce\w*|news)$|[-_](?:pill|badge|announce\w*)$/;
+    const candidate = (n) => {
+      const next = page.nodes[n.end];
+      const badge = (n.get('class') || '').split(/\s+/).some(c => BADGE.test(c));
+      if (!next || !/^h[12]$/.test(next.name) || n.inHeading || (n.inLabel && !(badge && n.name === 'a')) || labelled(n)) return false;
+      if (!/^(?:p|span|div|small|strong|b|em|i|time|mark)$/.test(n.name) && !(badge && n.name === 'a')) return false;
+      if (page.nodes.slice(n.start + 1,n.end).some(x => NOT_TEXT.test(x.name) && !(badge && x.name === 'svg'))) return false;
+      if (page.nodes.slice(0,n.start).some(x => x.end > n.start && /^(?:figure|figcaption|nav|footer|form|button|a|label|dialog)$/.test(x.name))) return false;
+      const words = page.nodes.slice(n.start,n.end).map(x => x.text).join(' ').replace(/\s+/g,' ').trim();
+      if (badge) return /[\p{L}\p{N}]/u.test(words) && words.split(' ').length <= 12;
+      return /[\p{L}\p{N}]/u.test(words) && words.split(' ').length <= 6 && words.length <= 48 && !/[.!?…]$/.test(words);
+    };
+    for (const node of page.nodes) {
+      if (!candidate(node)) continue;
+      if (page.nodes.slice(0,node.start).some(x => x.end === node.end && (candidate(x) || labelled(x)))) continue;
+      const words = page.nodes.slice(node.start,node.end).map(x => x.text).join(' ').replace(/\s+/g,' ').trim();
+      add('WARN','copy-heading-label',[words],'a short line directly above a heading reads as a label','drop it, or move the words into the heading’s own line and type; never small caps or a tracked tiny line');
+    }
+    function labelled(n) {
+      const classes = (n.get('class') || '').split(/\s+/);
+      if (classes.some(c => EYEBROW.test(c) || c === 'chapter-head') || n.get('data-world-tag') !== null || n.get('data-sticker') !== null) return true;
+      const words = page.nodes.slice(n.start,n.end).map(x => x.text).join(' ').replace(/\s+/g,' ').trim();
+      // capitals drawn into an icon (a file type on a document glyph, a chip's logo) are the icon's, not a label
+      const stop = page.nodes[n.end]?.at ?? R.raw.length;
+      if (page.nodes.slice(0,n.start + 1).some(x => x.end === n.end && /<(?:svg|img|picture)\b/i.test(R.raw.slice(x.at,stop)))) return false;
+      return /^(?=.*[A-Z])[A-Z\d\s-]{2,36}$/.test(words);
     }
   }
   let brief = '', dealtShape = '';

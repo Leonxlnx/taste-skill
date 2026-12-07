@@ -5,7 +5,7 @@
 //   findBeside(file, name)     .taste-skill/<name> beside the page, one or two folders up, or the .taste-skill folder it sits in
 //   storyFindings(P, { plan, notes })  the WARNs spine-drift, label-run, thread-lost, close-unanswered, stripe-grounds and the
 //                              chapter-nav check (FAIL for a link that misses its id, WARN for labels, counts)
-//     P: { h1, lead, heroText, sections: [{ id, sel, h2, text, ground, chapter, chapterHead }], close: { h2, text } | null,
+//     P: { h1, lead, heroText, sections: [{ id, sel, h2, text, ground, chapter }], close: { h2, text } | null,
 //          navs: [{ kind: 'chapter-nav' | 'contents-row', sel, links: [{ href, text, ok }] }] }
 import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
 import fs from 'node:fs';
@@ -165,19 +165,25 @@ export function storyFindings(P, { plan = null, notes = null } = {}) {
     const unit = (s) => s.chapter || null;
     const inside = [];
     for (let i = 1; i < body.length; i++) if (unit(body[i]) && unit(body[i]) === unit(body[i - 1]) && body[i].ground !== body[i - 1].ground) inside.push(body[i]);
+    // a chapter begins where data-chapter changes or where a chapter-nav or contents-row link lands
+    const starts = new Set(navs.flatMap((n) => n.links.map((l) => String(l.href || '').replace(/^#/, ''))).filter(Boolean));
     let run = 1, best = 1;
-    for (let i = 1; i < body.length; i++) { const own = body[i].chapterHead && body[i - 1].chapterHead && body[i].chapterHead !== body[i - 1].chapterHead; run = body[i].ground !== body[i - 1].ground && !own ? run + 1 : 1; best = Math.max(best, run); }
+    for (let i = 1; i < body.length; i++) { const own = (body[i].chapter && body[i - 1].chapter && body[i].chapter !== body[i - 1].chapter) || starts.has(body[i].id); run = body[i].ground !== body[i - 1].ground && !own ? run + 1 : 1; best = Math.max(best, run); }
     if (inside.length) push('stripe-grounds', 'WARN', inside[0], `the ground changes inside the chapter "${inside[0].chapter}"`, 'keep one ground for each chapter or half; change it where the next one begins');
     else if (best >= 4) push('stripe-grounds', 'WARN', body[0], `on a ${shape || 'chaptered'} page the ground changes at every section, ${best} sections in a row: stripes, not chapters`, 'give each chapter run or half one ground (the plan\'s chapters grounds) and change it only where a chapter or half begins');
   }
   // chapter-nav: every link lands on its id (FAIL); the labels are the chapter names, four to six chapters (WARN)
-  const heads = (P.sections || []).map((s) => s.chapterHead).filter(Boolean);
+  // a chapter's name is its h2 (or the section's data-chapter): no label above the h2 names it (SKILL.md, Never).
+  // The labels are checked where the page names its chapters (data-chapter), as the chapter heads were before
+  const body2 = (P.sections || []).filter((s) => !s.hero);
+  const names = body2.some((s) => s.chapter) ? body2.flatMap((s) => [s.chapter, s.h2]).filter(Boolean) : [];
   for (const n of navs) {
     const bad = n.links.filter((l) => !l.ok);
     if (bad.length) push('chapter-nav', 'FAIL', { sel: n.sel }, `${bad.length} link${bad.length > 1 ? 's' : ''} of the ${n.kind} miss${bad.length > 1 ? '' : 'es'} ${bad.length > 1 ? 'their ids' : 'its id'}: ${bad.slice(0, 3).map((l) => `"${l.text}" -> ${l.href}`).join(', ')}`, 'point every link at the id of its chapter\'s section');
-    if (n.kind === 'chapter-nav' && (n.links.length > 6 || n.links.length < 4)) push('chapter-nav', 'WARN', { sel: n.sel }, `the chapter bar lists ${n.links.length} chapters: it is for four to six`, n.links.length < 4 ? 'with two or three chapters use a contents-row or chapter heads alone, no bar' : 'merge chapters: more than six is a second site nav');
+    if (n.kind === 'chapter-nav' && (n.links.length > 6 || n.links.length < 4)) push('chapter-nav', 'WARN', { sel: n.sel }, `the chapter bar lists ${n.links.length} chapters: it is for four to six`, n.links.length < 4 ? 'with two or three chapters use a contents-row or the h2s alone, no bar' : 'merge chapters: more than six is a second site nav');
     const strip = (s) => key(String(s).replace(/^\s*\d+\s*/, ''));
-    if (heads.length) { const odd = n.links.filter((l) => !heads.some((h) => strip(h) === strip(l.text))); if (odd.length) push('chapter-nav', 'WARN', { sel: n.sel }, `${odd.length} label${odd.length > 1 ? 's' : ''} of the ${n.kind} name${odd.length > 1 ? '' : 's'} no chapter head: ${odd.slice(0, 3).map((l) => `"${l.text}"`).join(', ')}`, 'one name per chapter: the link and the chapter-head above its h2 say the same words'); }
+    const said = (l) => { const t = strip(l.text); return !!t && names.some((h) => strip(h) === t || (' ' + strip(h) + ' ').includes(' ' + t + ' ')); };
+    if (names.length) { const odd = n.links.filter((l) => !said(l)); if (odd.length) push('chapter-nav', 'WARN', { sel: n.sel }, `${odd.length} label${odd.length > 1 ? 's' : ''} of the ${n.kind} name${odd.length > 1 ? '' : 's'} no chapter's h2: ${odd.slice(0, 3).map((l) => `"${l.text}"`).join(', ')}`, "one name per chapter: the link says the words of its chapter's h2 (or the section's data-chapter); nothing above the h2"); }
   }
   return F;
 }
@@ -194,8 +200,7 @@ export function storyProbe() {
   const ground = (el) => { const m = (el.className || '').toString().match(/\bground-(surface|inverse|brand)\b/); return m ? m[0] : bg(el); };
   const sections = [...main.querySelectorAll(':scope > section, :scope > .section')].map((s) => {
     const h2 = s.querySelector('h2');
-    const ch = s.querySelector('.chapter-head');
-    return { id: s.id || '', sel: sel(s), hero: s === hero, action: txt(s.querySelector('.btn--primary, [type="submit"], a.btn')), h2: h2 ? txt(h2) : '', text: txt(s).slice(0, 6000), ground: ground(s), chapter: s.getAttribute('data-chapter') || (ch ? txt(ch).replace(/^\d+\s*/, '') : ''), chapterHead: ch ? txt(ch) : '' };
+    return { id: s.id || '', sel: sel(s), hero: s === hero, action: txt(s.querySelector('.btn--primary, [type="submit"], a.btn')), h2: h2 ? txt(h2) : '', text: txt(s).slice(0, 6000), ground: ground(s), chapter: s.getAttribute('data-chapter') || '' };
   });
   const action = el => txt(el?.querySelector('.btn--primary,[type="submit"],a.btn'));
   const last = main.querySelector(':scope > section:last-of-type');

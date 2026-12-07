@@ -10,7 +10,6 @@
   <section class="sc ground-inverse" data-big-scene="letter-physics" aria-labelledby="lp-h">
     <div class="sc__stage">
       <div class="lp__bg" aria-hidden="true"><img src="…" alt="" width height></div>     optional: a dark photograph; it shows at the edges only, never under the words
-      <p class="lp__label">How we work</p>                                              optional, top left
       <h2 class="lp__a" id="lp-h">Darkness is a material.</h2>                          12-36 characters
       <p class="lp__b">One sentence that answers it, 16-60 characters.</p>
     </div>

@@ -48,10 +48,8 @@ paper`. No source, no move. One world runs through the page; the buy button and 
 - Turn a paragraph or a control, turn anything on hover or in 3D, or show more than two turned things on a screen.
 - A marquee of adjectives, a self-advancing carousel, scroll-jacking, a pinned section that only animates words;
   two drawing styles, or a stand-in photograph in a drawn world.
-- Monospace uppercase kickers, an invented violet gradient, glass panels, a banned face; a pixel face off its grid;
+- Monospace uppercase labels, any label above a heading, an invented violet gradient, glass panels, a banned face; a pixel face off its grid;
   invented awards, laurels, scores or press quotes.
-
-A loud game can place one short label above a heading, set in the display face and drawn as a tag from that world (`data-sticker="tag" data-world-tag`). Name the source in the plan. Quiet and lively pages leave it out.
 
 At every temper the hero enters as the plan dealt it (house rule 5); loud pages may be dealt set-type or line-blocks. Hover follows rule 5: colour and fill, a lift only where the plan deals `data-hovers="lift"`, never on a button; icons stay in place, and the small press is for activation.
 

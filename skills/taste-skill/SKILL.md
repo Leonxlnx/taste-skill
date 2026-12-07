@@ -400,7 +400,7 @@ Slop bans hold on every page; style limits follow the temper.
   shows the product.
 - A drawn look-alike of a real logo; invented reviews, quotes, customers or figures; an assumed
   fact that contradicts the brief; a fake success message.
-- Monospace uppercase labels, any label above a heading but two (a chapter's number and name on a `chapters` story, `story.md`; one world tag on a loud game, `expressive.md`), check-icon lists, a row of big
+- Monospace uppercase labels, any label above a heading (a need the page shows, such as chapters a reader navigates, goes in the heading's own type; `copy-tells.md`), check-icon lists, a row of big
   stat numbers as filler.
 - Violet or lavender the page invents (a real logo or the client's own art keeps its colours).
 - Reading text in a pixel, hand, blackletter or condensed face or in capitals; text on busy art

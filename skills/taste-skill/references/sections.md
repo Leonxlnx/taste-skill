@@ -197,7 +197,7 @@ In `street-large`, use the supplied street as the visit heading. With only a dis
   away from any screen that already shows one of its actions (`system.md`, Nav; `copy.md` rule 5), and out of the way
   while the visitor scrolls down: it comes back on the way up and at the page's end, so it never lies over the text.
 - **Notice line** (a florist's delivery cut-off, changed or holiday hours): one still 14px line with
-  a number above the h1 (`layout-v4.md`), repeated where the fact belongs; never rotating.
+  a number under the hero's action, never above the h1 (`layout-v4.md`), repeated where the fact belongs; never rotating.
 - **Splits** as dealt (7/5, 5/7, 6/6, mirrored once a page at most), top-aligned, the picture down to
   the section's foot; on a phone the text first.
 - **Phone:** the hours a ruled list (days left, times right on one line; system.css does it), at

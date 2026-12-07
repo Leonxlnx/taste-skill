@@ -16,7 +16,7 @@
 //
 //   <section class="scene ws" data-scene="wordmark-under-strain" aria-labelledby="ws-title" data-options='{}'>
 //     <div class="scene-stage">
-//       <div class="ws-top"><p>One sentence, 45+ characters, about the offer.</p><p>Porto, 18 May 2027</p></div>
+//       <div class="ws-top"><p>One sentence, 45+ characters, about the offer.</p></div>
 //       <h2 class="ws-word" id="ws-title">
 //         <span class="ws-sr">UPWARD</span>
 //         <span class="ws-stack" aria-hidden="true">

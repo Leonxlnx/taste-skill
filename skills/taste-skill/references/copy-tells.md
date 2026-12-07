@@ -110,6 +110,10 @@ These look like good copy, which is why they survive review.
   over each section's heading [copy-eyebrows]; "Most popular" on the middle plan and "No card required"
 under every button. Fix: shape from the reader's questions
   (`copy-voice.md` section 3).
+- **A label above a heading** [copy-eyebrows, copy-heading-label]: an eyebrow, a kicker, a chapter number, a tag,
+  any short small or tracked line set over an h1 or h2. Fix: none; the heading names its part alone. Only a need
+  the page itself shows (a list of chapters a reader navigates) earns the words, and then they sit in the
+  heading's own line and type ("Planning: the route"), never in small caps or a tracked tiny line.
 - **Response-time promises** [copy-response-time]. "Within two working days" on site after site. Fix:
   one, from the brief, worded the same wherever it repeats.
 - **"Since [year]"** [copy-since]: once, where it matters, from the brief.
