@@ -14,7 +14,6 @@ export default function (root, opts, lib) {
   const first = root.textContent.trim();
   const words = Array.isArray(opts.words) ? opts.words.map(w => String(w).trim()).filter(Boolean) : [];
   if (!words.includes(first)) words.unshift(first);
-  root.setAttribute('aria-label', first);
   root.textContent = '';
   root.classList.add('mo-wr');
   const cells = words.map((w, i) => {
@@ -25,6 +24,7 @@ export default function (root, opts, lib) {
     root.append(s);
     return s;
   });
+  lib.label(root, first);
   if (lib.reduced() || cells.length < 2) return {};
   const every = Math.max(1200, opts.every || 2200), cycles = opts.cycles ?? 3;
   let i = 0, timer = 0, visible = false, shown = 0;

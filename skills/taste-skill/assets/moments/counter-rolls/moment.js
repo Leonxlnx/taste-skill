@@ -22,7 +22,6 @@ export default function (root, opts, lib) {
   const dur = opts.duration || 1400, stagger = opts.stagger ?? 90;
   const built = nums.map(el => {
     const text = el.textContent.trim();
-    el.setAttribute('aria-label', text);
     el.classList.add('mo-cr');
     const frag = document.createDocumentFragment();
     const cols = [];
@@ -49,6 +48,7 @@ export default function (root, opts, lib) {
     }
     el.textContent = '';
     el.append(frag);
+    lib.label(el, text);
     return { el, cols };
   });
   const anims = [];
