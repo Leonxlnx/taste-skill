@@ -97,6 +97,14 @@ assert.equal(withMaterial('--long').picks.length, 1);
 assert.equal(withMaterial('--count', '3').picks.length, 2);
 assert.equal(withMaterial('--count', '1', '--sections', '9').picks.length, 1);
 assert(withMaterial('--contexts', '4').picks.every(p => !p.webgl));
+// the window parallax is the kit's data-scroll="parallax" again, dealt as a move on half the pages: as a moment it weighs
+// .3 (motion-audit-2: 30 of 40 dealt moments were window-parallax), so the other moments of a lively photo page come up
+{
+  const seen = {};
+  for (const page of ['place', 'service', 'product']) for (let i = 0; i < 12; i++) for (const p of JSON.parse(cli('scripts/moments.mjs', 'pick', '--page', page, '--temper', 'lively', '--carry', 'photos', '--json', '--seed', 'wp-' + page + '-' + i)).picks) seen[p.id] = (seen[p.id] || 0) + 1;
+  const total = Object.values(seen).reduce((a, b) => a + b, 0);
+  assert((seen['window-parallax'] || 0) / total <= 0.25 && Object.keys(seen).length >= 3, 'the window parallax still leads the moments of a lively photo page: ' + JSON.stringify(seen));
+}
 assert.deepEqual(JSON.parse(cli('scripts/effects.mjs', 'pick', '--page', 'product', '--tech-subject', '--palette', 'light', '--slots', 'hero', '--json')).picks, []);
 // the even deal (deal-1 item 1): "models aren't random", so whatever the deal leaves to taste comes out as the favourite.
 // In a new folder (no history, as every test page is built) each hero that fits the page takes a near-even share: no
