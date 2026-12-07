@@ -23,7 +23,7 @@ The 24-site comparison showed price lists padded with photographs, games without
 - Chrome is driven over `--remote-debugging-pipe`: no debugging port is opened, and each run's profile is removed (#202).
 - Every write refuses a symbolic link or junction at the file or on the way to it, and writes a new file renamed over the name (#207).
 - The Stop hook does nothing in a folder with no armed build, and never runs a `gate.mjs` that a project's `build.json` names; the hook looks in the skill's install places before a project copy (#199 review).
-- The history shared across projects (`recent.json`) is off unless `--recent <file>` or `TASTE_SKILL_RECENT` names it; nothing is written in the home folder by default.
+- The ids of recent deals are shared across projects in `<skill>/.taste-skill/recent.json` (ids only, never a project's name, path or words; `--no-recent` or `TASTE_SKILL_RECENT=off` turns it off, `--recent <file>` or `TASTE_SKILL_RECENT=<file>` names another file); nothing is written in the home folder.
 - `palettes.json` no longer names the two reference sites scanners flagged (#233). The README says what reaches the network, also during the Stop hook (#211). The photo 855 credit links to its page (#210).
 - `tests/security-static.mjs` checks all of this without a browser, in CI.
 - `scripts/inspect.mjs` serves its page and sheets, starts Chrome and writes its files through the same modules; `photos.mjs` lets ffmpeg write its WebP into a new temporary folder of its own (`files.mjs makeTempDir`).
