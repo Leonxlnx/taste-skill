@@ -760,5 +760,27 @@
    "reveal:up"
   ],
   "summary": "One wide frame split down the middle by a 2px line: on the left the work as it looks today, a small grey spreadsheet with a broken formula; on the right the same five items in the product as a clean list at reading size, one of them marked in the accent."
+ },
+ {
+  "id": "sec-product-view-two-phones-tinted-panel",
+  "file": "assets/sections/sec-product-view-two-phones-tinted-panel.html",
+  "kinds": [
+   "product",
+   "place",
+   "software"
+  ],
+  "form": "product-view",
+  "needs": {
+   "lead": "10-14 words",
+   "ui": "two phone screens of the app, few words each: a short list and a confirmation",
+   "action": "two buttons, one per store"
+  },
+  "motion": [
+   "hover:press",
+   "reveal:lines",
+   "reveal:stagger",
+   "reveal:up"
+  ],
+  "summary": "One tinted panel across the wrap: the heading, one line and two store buttons on its left; on its right two phone screens in a thin 1px frame without a bezel, one higher and behind, one lower and in front, both cut by the panel's foot."
  }
 ]

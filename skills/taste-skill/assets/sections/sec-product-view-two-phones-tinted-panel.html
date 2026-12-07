@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-product-view-two-phones-tinted-panel</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-product-view-two-phones-tinted-panel: the app, shown as two screens in one tinted panel. The panel spans the
+   wrap on the surface fill, 600px tall. Its left half holds the h2, one line and the two store buttons (plain
+   buttons, no badges). Its right half holds two phone screens with a thin 1px frame and no bezel: the first stands
+   higher and behind, the second lower and in front, both cut by the panel's foot. The screens are real UI with few
+   words: a short list with prices, and the order's confirmation with one accent. The panel rises, then the phones
+   one after the other. On a phone the words come first and one screen alone follows, cut by the panel's foot. */
+[data-pattern="sec-product-view-two-phones-tinted-panel"] {
+  & .panel { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); height: 600px; padding-inline: var(--s-9); border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+  & .text { grid-column: 1 / span 5; align-self: center; }
+  & h2 { text-wrap: balance; }
+  & .text p { margin-top: var(--s-5); max-width: 30ch; color: var(--muted); font-size: var(--t-lead); }
+  & .text .btn-row { margin-top: var(--s-7); }
+  & .phones { grid-column: 7 / -1; position: relative; }
+  & .phone { position: absolute; width: 272px; height: 580px; padding: var(--s-6) var(--s-5); border-radius: 36px; background: var(--bg); box-shadow: 0 0 0 1px var(--line-strong), 0 32px 56px -32px rgb(0 0 0 / .3); font-size: 14px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+  & .phone:nth-child(1) { left: 0; top: 72px; }
+  & .phone:nth-child(2) { right: 0; top: 168px; }
+  & .ptitle { font-size: 20px; font-weight: 600; letter-spacing: -.01em; }
+  & .psub { margin-top: 2px; color: var(--muted); }
+  & .loaves { display: grid; gap: var(--s-2); margin-top: var(--s-5); }
+  & .loaf { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--s-3); padding: var(--s-3) var(--s-4); border-radius: var(--r-md); background: var(--surface); }
+  & .loaf b { font-weight: 500; }
+  & .loaf span:last-child { grid-column: 1 / -1; color: var(--muted); font-size: 13px; }
+  & .loaf.on { background: var(--ink); color: var(--bg); }
+  & .loaf.on span:last-child { color: inherit; opacity: .7; }
+  & .ready { display: grid; gap: var(--s-1); margin-top: var(--s-6); padding: var(--s-5) var(--s-4); border-radius: var(--r-md); background: var(--accent); color: var(--accent-ink); }
+  & .ready b { font-size: 40px; line-height: 1; font-weight: 600; letter-spacing: -.02em; }
+  & .sumrow { display: flex; justify-content: space-between; margin-top: var(--s-4); }
+  & .sumrow + .sumrow { margin-top: var(--s-2); }
+  & .sumrow span:first-child { color: var(--muted); }
+}
+@media (max-width: 1099px) {
+  [data-pattern="sec-product-view-two-phones-tinted-panel"] .panel { padding-inline: var(--s-7); }
+  [data-pattern="sec-product-view-two-phones-tinted-panel"] .phone:nth-child(1) { display: none; }
+  [data-pattern="sec-product-view-two-phones-tinted-panel"] .phone:nth-child(2) { top: 72px; right: auto; left: 50%; translate: -50% 0; }
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-product-view-two-phones-tinted-panel"] {
+    & .panel { grid-template-columns: minmax(0, 1fr); height: auto; padding: var(--s-7) var(--s-5) 0; row-gap: var(--s-7); }
+    & :is(.text, .phones) { grid-column: 1; }
+    & .phones { height: 380px; }
+    & .phone:nth-child(2) { top: 0; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-product-view-two-phones-tinted-panel" class="brand-product ground-base">
+<div class="wrap">
+    <div class="panel" data-reveal="up">
+      <div class="text">
+        <h2 data-reveal="lines">Your loaf, set aside by seven</h2>
+        <p>Order tonight in the Kvart app and collect on your way to work.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#ios">Get it for iPhone</a><a class="btn btn--secondary" href="#android">For Android</a></div>
+      </div>
+      <div class="phones" data-reveal="stagger">
+        <div class="phone" role="img" aria-label="The Kvart app: tomorrow's bread, four loaves with prices, the rye chosen">
+          <p class="ptitle">Tomorrow</p><p class="psub">Baked from 04:00</p>
+          <div class="loaves">
+            <p class="loaf on"><b>Dark rye</b><span>&euro;6.50</span><span>900 g, sliced on request</span></p>
+            <p class="loaf"><b>Country loaf</b><span>&euro;5.80</span><span>Wheat and spelt</span></p>
+            <p class="loaf"><b>Seeded tin</b><span>&euro;6.20</span><span>Five seeds</span></p>
+            <p class="loaf"><b>Cardamom buns</b><span>&euro;3.20</span><span>Each</span></p>
+          </div>
+        </div>
+        <div class="phone" role="img" aria-label="The Kvart app: an order confirmed, ready at 07:00, one dark rye, 6 euros 50, paid">
+          <p class="ptitle">Set aside</p><p class="psub">Kvart, by the lakes</p>
+          <p class="ready"><span>Ready at</span><b>07:00</b></p>
+          <p class="sumrow"><span>Dark rye, sliced</span><span>&euro;6.50</span></p>
+          <p class="sumrow"><span>Paid with card</span><span>Thursday</span></p>
+        </div>
+      </div>
+    </div>
+</div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
