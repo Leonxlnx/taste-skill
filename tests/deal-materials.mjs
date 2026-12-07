@@ -148,7 +148,16 @@ assert.deepEqual(JSON.parse(cli('scripts/effects.mjs', 'pick', '--page', 'produc
   for (const temper of ['quiet', 'lively']) {
     evenOver('software with its UI (' + temper + ')', stats('--type', 'software', '--kind', 'software', '--has', 'ui', '--temper', temper), fitIds('software', ['ui']));
     evenOver('a service with photographs and a film (' + temper + ')', stats('--type', 'service', '--kind', 'service', '--has', 'photo,film', '--temper', temper), fitIds('service', ['photo', 'film']));
-    evenOver('a lively game with its setting (' + temper + ')', stats('--type', 'software', '--kind', 'gaming', '--has', 'setting', '--illustrate', '--temper', temper), fitIds('gaming', ['setting']));
+    // (a lively game draws its world: the drawing meets a need for art and the game opens on it, a template whose picture
+    // the art fills; its photo hero is the world drawn edge to edge and keeps a full share: fix-27)
+    const artLed = id => all.find(x => x.id === id).needs.some(n => n.split('|').some(k => k === 'art' || k === 'setting'));
+    const gameOut = stats('--type', 'software', '--kind', 'gaming', '--has', 'setting', '--illustrate', '--temper', temper);
+    if (temper === 'quiet') evenOver('a quiet game with its setting', gameOut, fitIds('gaming', ['setting']));
+    else {
+      const ids = fitIds('gaming', ['setting', 'art']).filter(artLed);
+      assert.deepEqual(fitting(gameOut), [...ids].sort(), 'a lively game with its setting: the fitting heroes are the art-led ones');
+      even('a lively game with its setting', shares(gameOut, 'heroes'), ids, oftenIds.filter(id => id !== 'photo'));
+    }
     // a place deals the place hero among every template that takes a place; its five forms are even when it is dealt
     evenOver('a place with photographs and a priced list (' + temper + ')', stats('--type', 'place', '--kind', 'place', '--has', 'photo', '--carry', 'list,photos', '--temper', temper), fitIds('place', ['photo'], ['list', 'photos']));
     even('the place forms (' + temper + ')', shares(stats('--type', 'place', '--kind', 'place', '--has', 'photo', '--hero', 'place', '--temper', temper), 'place forms'), ['band', 'bleed', 'split', 'name', 'foot'], ['bleed']);

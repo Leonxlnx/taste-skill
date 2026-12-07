@@ -91,7 +91,8 @@ function draw(list, weight, recent) {
   for (const x of pool) { r -= weight(x); if (r <= 0) return x; }
   return pool[pool.length - 1];
 }
-const needsMet = h => h.needs.every(n => n.split('|').some(k => has.has(k))) && !(h.avoid || []).some(k => has.has(k))
+// (a lively or loud game with no art in hand draws its world, drawnWorld below: the drawing meets a need for art)
+const needsMet = h => h.needs.every(n => n.split('|').some(k => has.has(k) || (k === 'art' && drawnWorld))) && !(h.avoid || []).some(k => has.has(k))
   && (h.carry || []).every(c => carry.has(c));
 // heroes.json moments and grounds are { id, only?, dark?, as? }: only "tech" is for software briefs
 // Tech is software, a game, or hardware passed as --kind tech. Every other page (product, service, place)
@@ -108,15 +109,25 @@ const wideView = opt('view') === 'wide' && has.has('ui') && !gaming && (type ===
 // a lively or loud game whose photo hero is dealt draws its world edge to edge (the world variant); it is one hero of
 // the game's pool, never forced
 const worldView = gaming && ['lively','loud'].includes(opt('temper')) && (has.has('art') || opt('illustrate'));
+// with no art in hand such a game draws its world (--illustrate, subskills/illustrate): the drawing fills a template
+// that takes art, so the game opens on its world like one whose art is in hand (fix-27)
+const drawnWorld = worldView && !has.has('art');
 // The heroes that fit this page, all at one weight. A type weight in heroes.json says only whether the hero suits the
 // type (above 0) or not; none is preferred. Nothing else forces a hero: a product without a photograph deals every
 // hero its material meets (a built view beside the words, a cut-out or drawing on the product stage), a game deals
 // its world among the others, and no group of heroes is preferred. A place with a photograph takes the place hero (its
 // five forms are its variety) among every other template that takes a place and whose material the brief holds; without
 // a photograph the type-led ones (the statement hero among them).
+// A game whose own art is in hand (--has art), or a lively or loud one that draws its world, opens on that art: the art
+// is the product. Its pool is the templates whose picture the art fills (a need that names art or setting) while one
+// fits; a type-led opening (a giant word, a number, a row of doors) would leave the game's art below the fold (fix-27;
+// tests/expressive.mjs). The photo hero among them draws the world edge to edge (the world variant).
+const artLed = h => h.needs.some(n => n.split('|').some(k => k === 'art' || k === 'setting'));
 function fitting() {
   // (a template its entry marks held, with the reason, stays out of the deal until it passes the gate on a page)
-  return heroes.filter(h => !h.held && (h.types[weightKey] || 0) > 0 && needsMet(h) && (h.id !== 'triptych' || separateSubjects));
+  const all = heroes.filter(h => !h.held && (h.types[weightKey] || 0) > 0 && needsMet(h) && (h.id !== 'triptych' || separateSubjects));
+  const led = gaming && (has.has('art') || drawnWorld) ? all.filter(artLed) : [];
+  return led.length ? led : all;
 }
 const even = () => 1;
 // The four forms the owner found on nearly every page (RULES.md of the 7 Dec run, the round 13 review): a small left
@@ -127,7 +138,10 @@ const even = () => 1;
 // (the reason); the place form and the bar places carry often here.
 const OFTEN = 0.2;
 const weighed = x => x.often ? OFTEN : 1;
-const OFTEN_IDS = heroes.filter(h => h.often).map(h => h.id);
+// (the photo hero of a lively or loud game is its world drawn edge to edge with the name lettered on a plate, the world
+// variant: not the card on a photograph, so it keeps a full share there)
+const heroWeight = h => h.id === 'photo' && worldView ? 1 : weighed(h);
+const OFTEN_IDS = heroes.filter(h => h.often && !(h.id === 'photo' && worldView)).map(h => h.id);
 // once one of the often heroes is among the recent ones, the others sit out with it while anything else fits: two
 // pages a week apart never open on a headline over a window and then a headline beside a boxed picture
 const withFamily = recent => recent.some(id => OFTEN_IDS.includes(id)) ? [...recent, ...OFTEN_IDS.filter(id => !recent.includes(id))] : recent;
@@ -143,7 +157,7 @@ function dealOnce(recentHeroes, projectHeroes = []) {
     const family = withFamily([...recentHeroes, ...projectHeroes]);
     const apart = ok.filter(h => !recentHeroes.includes(h.id) && !family.includes(h.id));
     const fresh = apart.length ? apart : ok.filter(h => !recentHeroes.includes(h.id));
-    hero = draw(fresh.length ? fresh : ok, weighed, fresh.length ? projectHeroes : recentHeroes);
+    hero = draw(fresh.length ? fresh : ok, heroWeight, fresh.length ? projectHeroes : recentHeroes);
   }
   return hero;
 }
@@ -198,7 +212,7 @@ if (opt('stats')) {
   const fit = fitting();
   console.log(`${n} pages of ${gaming ? 'a game' : 'type ' + type} with ${[...has].join(', ')}${carry.size ? ' carrying ' + [...carry].join(', ') : ''}:
 fitting heroes: ${fit.length} (${fit.map(h => h.id).join(', ')})
-dealt at ${OFTEN} of a share (often): ${fit.filter(h => h.often).map(h => h.id).join(', ') || 'none'}; place form bleed; booking bar places foot, section
+dealt at ${OFTEN} of a share (often): ${fit.filter(h => heroWeight(h) < 1).map(h => h.id).join(', ') || 'none'}; place form bleed; booking bar places foot, section
 heroes, a new folder each (no history): ${show(F)}
 heroes, in a row (away from the last 6): ${show(R)}${Object.keys(FF).length ? `
 place forms, a new folder each (of the ${F.place || 0} place heroes): ${show(FF, F.place)}
