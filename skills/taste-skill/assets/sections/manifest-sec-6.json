@@ -517,5 +517,26 @@
    "reveal:up"
   ],
   "summary": "A heading and a link, then the speakers' names set as one running paragraph in a light display weight, parted by thin upright bars, ending in and many more."
+ },
+ {
+  "id": "sec-events-three-column-table",
+  "file": "assets/sections/sec-events-three-column-table.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "events",
+  "needs": {
+   "events": "4-7 with a name, a note, a city and a date",
+   "words": "a heading, a calendar link"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "hover:name underline"
+  ],
+  "summary": "Heading and a calendar link over one rule; rows of three columns: the event with a grey note beside it, the city, the date at the right."
  }
 ]

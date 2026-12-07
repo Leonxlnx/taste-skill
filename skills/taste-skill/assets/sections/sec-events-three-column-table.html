@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-events-three-column-table</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-events-three-column-table: where to meet the company this season. The heading and a calendar link share the
+   first row; under one rule five rows of three columns: the event's name with what happens there beside it in the
+   quiet ink, the city, and the date at the right in tabular figures. No rule between rows; a row is 72px of space
+   and its name takes an underline under the pointer. On a phone a row is the date over the name, the note and the city. */
+[data-pattern="sec-events-three-column-table"] {
+  & .head { display: flex; justify-content: space-between; align-items: end; gap: var(--s-6); margin-bottom: var(--head-gap); }
+  & h2 { max-width: 14ch; }
+  & .meets { margin: 0; padding: var(--s-4) 0 0; list-style: none; border-top: 1px solid var(--line-strong); }
+  & .meets a { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: stretch; min-height: 72px; padding: var(--s-5) 0; color: inherit; text-decoration: none; }
+  & .meets a > * { align-content: center; }
+  & .meets a:hover b { text-decoration-color: currentColor; }
+  & .meets a:focus-visible { outline: 2px solid var(--action); outline-offset: -2px; }
+  & .what { grid-column: span 7; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-1) var(--s-4); }
+  & .what b { font-size: var(--t-h3); font-weight: 500; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: .2em; transition: text-decoration-color var(--m-state) var(--m-ease); }
+  & .city { grid-column: span 3; }
+  & .what span, & .city { color: var(--muted); }
+  & time { grid-column: span 2; text-align: end; font-variant-numeric: tabular-nums; font-weight: 500; }
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-events-three-column-table"] .meets a { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-1); min-height: 0; padding-block: var(--s-4); }
+  [data-pattern="sec-events-three-column-table"] .meets a > * { grid-column: 1; }
+  [data-pattern="sec-events-three-column-table"] time { text-align: start; order: -1; color: var(--muted); font-size: var(--t-small); }
+  [data-pattern="sec-events-three-column-table"] .what { display: grid; }
+  [data-pattern="sec-events-three-column-table"] .city { font-size: var(--t-small); }
+}
+@media (max-width: 639px) { [data-pattern="sec-events-three-column-table"] .head { display: grid; justify-content: start; gap: var(--s-5); } }
+</style>
+</head>
+<body>
+<main>
+<section id="meet-us" data-pattern="sec-events-three-column-table" class="brand-sw ground-base">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">Meet us this spring</h2>
+      <a class="link" href="#meet-us" data-reveal="up">Add all five to your calendar</a>
+    </div>
+    <ul class="meets" data-reveal="stagger">
+      <li><a href="#meet-us"><span class="what"><b>Finance Leaders Forum</b><span>Booth 14, live demos on the hour</span></span><span class="city">Amsterdam</span><time datetime="2027">4 Mar</time></a></li>
+      <li><a href="#meet-us"><span class="what"><b>Month-End Meetup</b><span>An evening with three controllers</span></span><span class="city">London</span><time datetime="2027">19 Mar</time></a></li>
+      <li><a href="#meet-us"><span class="what"><b>CloseConf</b><span>Talk: a three-day close, step by step</span></span><span class="city">Berlin</span><time datetime="2027">9 Apr</time></a></li>
+      <li><a href="#meet-us"><span class="what"><b>Ledgerline Summit</b><span>Our own day, free for customers</span></span><span class="city">Lisbon</span><time datetime="2027">21 May</time></a></li>
+      <li><a href="#meet-us"><span class="what"><b>Nordic CFO Days</b><span>Workshop on reconciliations</span></span><span class="city">Stockholm</span><time datetime="2027">3 Jun</time></a></li>
+    </ul>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
