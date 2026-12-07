@@ -535,5 +535,31 @@
    "hover:colour"
   ],
   "summary": "Three people in one tint: the h2 at the left with one line and a button at the right, then three tall photographs drawn in one duotone of the brand colour so they read as a set, each with the name and trade on a solid tag inside its lower left; hover or focus lifts the tint to full colour; on a phone the photographs stand one under the other at 5:4."
+ },
+ {
+  "id": "sec-team-two-founder-bios-under-photo",
+  "file": "assets/sections/sec-team-two-founder-bios-under-photo.html",
+  "kinds": [
+   "product",
+   "studio",
+   "service",
+   "place"
+  ],
+  "form": "team",
+  "needs": {
+   "people": "2 people: a name, a trade of 2-3 words and a bio of two short sentences (about 12 words) that says what the person does and did",
+   "photos": "1 wide photograph of the work (21:9) and 2 small square details, one per person",
+   "demoPhotos": [
+    "assets/photos/img/m61736420-1800.webp",
+    "assets/photos/img/m61735297-1200.webp",
+    "assets/photos/img/m61734816-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:clip",
+   "reveal:stagger"
+  ],
+  "summary": "A firm of two told in words: a centred two-line h2, one wide 21:9 photograph of the work on the wrap lines, and under it two bios on columns 1 and 7, each a 72px square photograph beside the name in the display face and the trade, then two short sentences; no cards, no rules; on a phone the photograph is 4:3 and the bios stand one under the other."
  }
 ]
