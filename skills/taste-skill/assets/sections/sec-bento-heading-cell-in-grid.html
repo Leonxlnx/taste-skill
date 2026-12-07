@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-bento-heading-cell-in-grid</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-bento-heading-cell-in-grid: the section's heading is a cell of its own bento, not a line above it. On the
+   page's twelve columns, 24px apart, two rows. Row one: the heading cell on columns 1 to 5 on the inverse ground
+   (its words set at the cell's foot: the h2, one line, one link, the dark above them left open like a poster),
+   two cells stacked on 6 to 8, and a tall cell on 9 to 12, all three one height. Row two: a cell on 1 to 7 and a
+   cell on 8 to 12. Each cell holds a title, one line and a small working piece of the product, whole and inside
+   the cell (never cut by its edge): a prep list, a dish with its allergens, the supplier orders, a week of covers,
+   the fridge log. Bars fill once on entry. At 1024 the heading cell takes the top row and the rest pair up; on a
+   phone the heading cell leads and the cells follow, each piece of product kept whole under its words. Fits a
+   software product with four or five distinct jobs. */
+[data-pattern="sec-bento-heading-cell-in-grid"] {
+  & .board { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-5); }
+  & .cell { --pad: var(--s-6); display: flex; flex-direction: column; min-width: 0; padding: var(--pad); border-radius: var(--r-lg); background: var(--surface); }
+  & .lead { grid-column: 1 / span 5; justify-content: flex-end; min-height: 560px; background: var(--p-inv-bg); color: var(--p-inv-ink); --muted: var(--p-inv-muted); --action: var(--p-inv-ink); }
+  & .lead h2 { max-width: 14ch; }
+  & .lead p { margin-top: var(--s-5); max-width: 26ch; font-size: var(--t-lead); line-height: 1.5; color: var(--muted); }
+  & .lead .more { margin-top: var(--s-6); align-self: start; padding-block: 10px; margin-bottom: -10px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  & .lead .more:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  & .stack { grid-column: 6 / span 3; display: grid; grid-template-rows: 1fr 1fr; gap: var(--s-5); min-width: 0; }
+  & .b { grid-column: 9 / span 4; }
+  & .d { grid-column: 1 / span 7; }
+  & .e { grid-column: 8 / span 5; }
+  & h3 { font-size: 20px; line-height: 1.25; font-weight: 500; }
+  & .w { margin-bottom: var(--s-5); }
+  & .w p { margin-top: var(--s-2); color: var(--muted); max-width: 30ch; }
+  & .ui { margin-top: auto; padding: var(--s-4); border-radius: var(--r-md); background: var(--bg); font-size: var(--t-small); line-height: 1.35; font-variant-numeric: tabular-nums; display: grid; gap: var(--s-3); }
+  & .dim { color: var(--muted); }
+  & .prep { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px var(--s-3); }
+  & .prep .bar { grid-column: 1 / -1; height: 4px; border-radius: 2px; background: color-mix(in oklab, var(--ink) 10%, transparent); overflow: clip; }
+  & .prep .bar i { display: block; height: 100%; width: var(--p); border-radius: inherit; background: var(--accent); transform-origin: left; transition: scale 900ms var(--ease-out, cubic-bezier(.2, .7, .2, 1)) 200ms; }
+  & .ord { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--s-3); padding: var(--s-3); border-radius: 8px; background: var(--surface); }
+  & .ord b { font-weight: 500; }
+  & .ord .st { justify-self: end; }
+  & .ord .st.on { color: var(--accent); font-weight: 500; }
+  & .send { display: flex; justify-content: space-between; align-items: center; padding-top: var(--s-2); }
+  & .send span:last-child { padding: 6px 12px; border-radius: 999px; background: var(--ink); color: var(--bg); font-weight: 500; }
+  & .dish b { display: block; font-weight: 500; }
+  & .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  & .tags span { padding: 4px 10px; border-radius: 999px; background: color-mix(in oklab, var(--accent) 14%, transparent); color: var(--ink); }
+  & .wk { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--s-3); align-items: end; height: 168px; }
+  & .wk div { display: grid; grid-template-rows: auto 1fr auto; justify-items: center; gap: 6px; height: 100%; }
+  & .wk .n { color: var(--muted); }
+  & .wk .col { align-self: end; width: 100%; height: var(--h); border-radius: 6px 6px 2px 2px; background: color-mix(in oklab, var(--ink) 14%, transparent); transform-origin: bottom; transition: scale 900ms var(--ease-out, cubic-bezier(.2, .7, .2, 1)) 200ms; }
+  & .wk .now .col { background: var(--accent); }
+  & .wk .now .n, & .wk .now .day { color: var(--ink); font-weight: 500; }
+  & .fr { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--s-3); }
+  & .fr i { width: 8px; height: 8px; border-radius: 50%; background: color-mix(in oklab, var(--ink) 30%, transparent); }
+  & .fr.warn i { background: var(--accent); }
+  & .fr.warn b { color: var(--accent); }
+  & .fr b { font-weight: 500; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.m-live [data-pattern="sec-bento-heading-cell-in-grid"] .board.m-rv:not(.is-in) .bar i { scale: 0 1; }
+  html.m-live [data-pattern="sec-bento-heading-cell-in-grid"] .board.m-rv:not(.is-in) .col { scale: 1 0; }
+}
+@media (max-width: 1199px) {
+  [data-pattern="sec-bento-heading-cell-in-grid"] .lead { grid-column: 1 / -1; min-height: 0; }
+  [data-pattern="sec-bento-heading-cell-in-grid"] .stack { grid-column: 1 / span 6; }
+  [data-pattern="sec-bento-heading-cell-in-grid"] .b { grid-column: 7 / span 6; }
+  [data-pattern="sec-bento-heading-cell-in-grid"] .d { grid-column: 1 / -1; }
+  [data-pattern="sec-bento-heading-cell-in-grid"] .e { grid-column: 1 / -1; }
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-bento-heading-cell-in-grid"] .board, [data-pattern="sec-bento-heading-cell-in-grid"] .stack { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: var(--s-4); }
+  [data-pattern="sec-bento-heading-cell-in-grid"] :is(.lead, .stack, .b, .d, .e) { grid-column: 1; }
+  [data-pattern="sec-bento-heading-cell-in-grid"] .cell { --pad: var(--s-5); }
+  [data-pattern="sec-bento-heading-cell-in-grid"] .wk { gap: 6px; height: 140px; }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-bento-heading-cell-in-grid" class="brand-sw ground-base">
+<div class="wrap">
+    <div class="board" data-reveal="stagger">
+      <div class="cell lead">
+        <h2 data-reveal="lines">One screen for every station</h2>
+        <p>Prep, orders, allergens and covers, shared by every cook on the shift.</p>
+        <a class="more" href="#demo">Book a kitchen demo</a>
+      </div>
+      <div class="stack">
+        <div class="cell a">
+          <div class="w"><h3>Prep that counts down</h3><p>Each list knows tonight's covers.</p></div>
+          <div class="ui" data-ui aria-label="Tonight's prep list, part done">
+            <div class="prep"><span>Shallots, brunoise</span><span class="dim">2 of 3 kg</span><span class="bar"><i style="--p: 66%"></i></span></div>
+            <div class="prep"><span>Veal stock</span><span class="dim">Done</span><span class="bar"><i style="--p: 100%"></i></span></div>
+            <div class="prep"><span>Pickled onions</span><span class="dim">1 of 4 jars</span><span class="bar"><i style="--p: 25%"></i></span></div>
+          </div>
+        </div>
+        <div class="cell c">
+          <div class="w"><h3>Allergens on every plate</h3><p>Change a recipe and the menu follows.</p></div>
+          <div class="ui dish" data-ui aria-label="A dish and its allergens">
+            <b>Hake, brown butter, capers</b>
+            <div class="tags"><span>Fish</span><span>Milk</span><span>Sulphites</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="cell b">
+        <div class="w"><h3>Orders to every supplier</h3><p>Built from what prep used, sent by six.</p></div>
+        <div class="ui" data-ui aria-label="Thursday's supplier orders">
+          <div class="ord"><b>Hallam Dairy</b><span class="st">Sent</span><span class="dim">14 items, Thu 06:00</span></div>
+          <div class="ord"><b>Fenwick Greens</b><span class="st on">Draft</span><span class="dim">22 items, Thu 07:30</span></div>
+          <div class="ord"><b>North Quay Fish</b><span class="st">Sent</span><span class="dim">6 items, Thu 05:00</span></div>
+          <div class="ord"><b>Bread Room</b><span class="st">Daily</span><span class="dim">4 items, every day 06:30</span></div>
+          <div class="send"><span class="dim">1 draft left</span><span>Send</span></div>
+        </div>
+      </div>
+      <div class="cell d">
+        <div class="w"><h3>Covers you can plan for</h3><p>Last year, this week's bookings and the forecast, in one bar a day.</p></div>
+        <div class="ui" data-ui aria-label="Covers forecast for the week, Friday the busiest at 148">
+          <div class="wk" aria-hidden="true">
+            <div><span class="n">62</span><span class="col" style="--h: 38%"></span><span class="day">Mon</span></div>
+            <div><span class="n">71</span><span class="col" style="--h: 44%"></span><span class="day">Tue</span></div>
+            <div><span class="n">88</span><span class="col" style="--h: 56%"></span><span class="day">Wed</span></div>
+            <div><span class="n">104</span><span class="col" style="--h: 66%"></span><span class="day">Thu</span></div>
+            <div class="now"><span class="n">148</span><span class="col" style="--h: 96%"></span><span class="day">Fri</span></div>
+            <div><span class="n">139</span><span class="col" style="--h: 90%"></span><span class="day">Sat</span></div>
+            <div><span class="n">96</span><span class="col" style="--h: 60%"></span><span class="day">Sun</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="cell e">
+        <div class="w"><h3>Fridge checks that log themselves</h3><p>Every four hours, ready for the inspector.</p></div>
+        <div class="ui" data-ui aria-label="Fridge temperatures at 14:00, the pastry fridge a little warm">
+          <div class="fr"><i></i><span>Walk-in</span><b>3.1 °C</b></div>
+          <div class="fr"><i></i><span>Fish drawer</span><b>1.4 °C</b></div>
+          <div class="fr warn"><i></i><span>Pastry fridge</span><b>5.6 °C</b></div>
+          <div class="fr"><i></i><span>Bar fridge</span><b>4.0 °C</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
