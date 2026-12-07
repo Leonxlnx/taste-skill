@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-product-view-window-cut-by-edge</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-product-view-window-cut-by-edge: the product runs off the page. Columns 1 to 4: the h2, two lines, one button and
+   a short customer quote with the name under it. From column 6 two product windows overlap and run past the right edge
+   of the screen, cut by it: a wide report window (one chart, one series, one accent bar) and, over its lower left, a
+   narrow answer window (a question and its answer with the query it came from). One radius, a 1px ring and a black
+   shadow on the front window only. The windows slide in 48px from the right as they arrive. On a phone the words come
+   first; the windows follow, still cut by the right edge. */
+main > section[data-pattern="sec-product-view-window-cut-by-edge"] { overflow-x: clip; }
+[data-pattern="sec-product-view-window-cut-by-edge"] {
+  --bleed: max(var(--gut), (100vw - var(--container)) / 2);
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; }
+  & .text { grid-column: 1 / span 4; }
+  & .text > p { margin-top: var(--s-5); max-width: 34ch; color: var(--muted); font-size: var(--t-lead); }
+  & .text .btn-row { margin-top: var(--s-7); }
+  & blockquote { margin: var(--s-9) 0 0; max-width: 34ch; }
+  & blockquote p { font-family: var(--font-display); font-size: 22px; line-height: 1.3; }
+  & blockquote footer { margin-top: var(--s-3); color: var(--muted); font-size: var(--t-small); }
+  & .win { grid-column: 6 / -1; position: relative; margin-right: calc(-1 * var(--bleed)); padding-bottom: 148px; }
+  & .w { border-radius: var(--r-md); background: var(--bg); box-shadow: 0 0 0 1px var(--line); overflow: clip; font-size: 13px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+  & .w header { display: flex; align-items: center; gap: var(--s-3); padding: var(--s-3) var(--s-5); box-shadow: 0 1px 0 var(--line); font-weight: 600; }
+  & .w header span { color: var(--muted); font-weight: 400; }
+  & .report { width: max(860px, 100%); }
+  & .report .in { display: grid; grid-template-columns: 180px 1fr; gap: var(--s-8); padding: var(--s-6) var(--s-5) var(--s-8); }
+  & .big { font-size: 28px; font-weight: 500; letter-spacing: -.02em; }
+  & .dim { color: var(--muted); }
+  & .bars { display: grid; grid-template-columns: repeat(8, 1fr); align-items: end; gap: var(--s-3); height: 200px; margin-top: var(--s-5); padding-bottom: 22px; position: relative; }
+  & .bars i { position: relative; height: var(--h); border-radius: 3px 3px 0 0; background: color-mix(in oklab, var(--ink) 18%, var(--bg)); }
+  & .bars i.on { background: var(--accent); }
+  & .bars i::after { content: attr(data-l); position: absolute; top: calc(100% + 6px); left: 50%; translate: -50% 0; font-style: normal; font-size: 12px; color: var(--muted); }
+  & .side { order: -1; display: grid; align-content: start; gap: var(--s-3); }
+  & .side p { display: flex; justify-content: space-between; padding: 6px 0; }
+  & .ask { position: absolute; left: -48px; bottom: 0; width: 360px; box-shadow: 0 0 0 1px var(--line), 0 24px 48px -24px rgb(0 0 0 / .35); }
+  & .ask .in { display: grid; gap: var(--s-3); padding: var(--s-5); }
+  & .q { justify-self: end; max-width: 85%; padding: var(--s-2) var(--s-4); border-radius: 14px 14px 4px 14px; background: var(--surface); }
+  & .src { color: var(--accent); font-weight: 500; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-product-view-window-cut-by-edge"] .text { grid-column: 1 / span 5; }
+  [data-pattern="sec-product-view-window-cut-by-edge"] .win { grid-column: 7 / -1; }
+  [data-pattern="sec-product-view-window-cut-by-edge"] .ask { left: -96px; width: 300px; }
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-product-view-window-cut-by-edge"] {
+    & .cols { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-8); }
+    & :is(.text, .win) { grid-column: 1; }
+    & blockquote { margin-top: var(--s-7); }
+    & .report { width: 640px; }
+    & .ask { left: 0; width: min(300px, 86%); }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-product-view-window-cut-by-edge" class="brand-product ground-surface">
+<div class="wrap"><div class="cols">
+    <div class="text">
+      <h2 data-reveal="lines">Ask the data, not the analyst</h2>
+      <p data-reveal="up">Tally answers questions from your own tables, with the query beside every number.</p>
+      <div class="btn-row" data-reveal="up"><a class="btn btn--primary" href="#demo">Book a demo</a></div>
+      <blockquote data-reveal="up"><p>&ldquo;We stopped waiting a week for a chart.&rdquo;</p><footer>Maja Lindholm, head of operations, Norrland Foods</footer></blockquote>
+    </div>
+    <div class="win" data-reveal="up" role="img" aria-label="A report of weekly orders with May highlighted, and an answer window saying the north grew most">
+      <div class="w report"><header>Weekly orders <span>&middot; all regions, 2026</span></header>
+        <div class="in"><div><p class="dim">Orders in May</p><p class="big">18,406</p>
+          <div class="bars"><i style="--h:42%" data-l="Jan"></i><i style="--h:48%" data-l="Feb"></i><i style="--h:55%" data-l="Mar"></i><i style="--h:61%" data-l="Apr"></i><i class="on" style="--h:78%" data-l="May"></i><i style="--h:0%" data-l="Jun"></i><i style="--h:0%" data-l="Jul"></i><i style="--h:0%" data-l="Aug"></i></div></div>
+          <div class="side"><p><span class="dim">North</span><span>+18%</span></p><p><span class="dim">West</span><span>+9%</span></p><p><span class="dim">South</span><span>+4%</span></p><p><span class="dim">East</span><span>&minus;2%</span></p></div></div></div>
+      <div class="w ask"><header>Ask Tally</header><div class="in"><p class="q">Which region grew most in May?</p><p>The north, up 18% on April. Three new stores opened there in the first week.</p><p class="src">From query 12, orders by store</p></div></div>
+    </div>
+  </div></div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

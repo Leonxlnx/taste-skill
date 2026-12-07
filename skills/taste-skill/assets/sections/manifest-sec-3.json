@@ -225,5 +225,27 @@
    "scroll:sticky"
   ],
   "summary": "Three steps run down the left columns while one giant numeral stays in the middle of the screen on the right and rolls to each step's number as it passes; without motion and on a phone each step carries its own numeral."
+ },
+ {
+  "id": "sec-product-view-window-cut-by-edge",
+  "file": "assets/sections/sec-product-view-window-cut-by-edge.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "product-view",
+  "needs": {
+   "lead": "10-14 words",
+   "ui": "one wide product window and one small panel over its lower left corner",
+   "quote": "one line of at most 8 words with a name and role",
+   "action": "one button"
+  },
+  "motion": [
+   "hover:press",
+   "reveal:lines",
+   "reveal:up"
+  ],
+  "summary": "The words and one short customer line in the left columns; the product window starts on column 6 and runs off the right edge of the screen, cut by it, with one small panel laid over its lower left corner."
  }
 ]
