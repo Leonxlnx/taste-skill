@@ -7,7 +7,7 @@
 */
 :root {
   --hb-h1-statement: calc(var(--ly-scale) * clamp(44px, 6.476vw + 18.74px, 112px));   /* 112 / 44: centred-statement */
-  --hb-h1-halves: calc(var(--ly-scale) * 84px);                                         /* 84, capped by its column: split-halves */
+  --hb-h1-halves: clamp(44px, calc(44px + (100vw - 390px) * 52 / 1050), 96px);          /* the dealt large size (layout.css), capped by its column: split-halves */
   --hb-h1-object: calc(var(--ly-scale) * clamp(40px, 3.048vw + 28.11px, 72px));        /* 72 / 40: object-then-words */
   --hb-h1-prompt: calc(var(--ly-scale) * clamp(38px, 2.857vw + 26.86px, 68px));        /* 68 / 38: prompt-centre */
   --hb-h1-stage: calc(var(--ly-scale) * clamp(36px, 2.286vw + 27.09px, 60px));         /* 60 / 36: object-stage */
@@ -76,7 +76,7 @@ main > .hero--split-halves > .edge-photo { top: var(--nav); height: auto; bottom
 .hb-halves__pic img { width: 100%; height: 100%; object-fit: cover; object-position: var(--ly-pos, 50% 50%); }
 main > .hero--split-halves > .wrap { height: 100%; }
 .hero--split-halves .hb-halves__in { container-type: inline-size; height: 100%; min-height: 0; padding-block: var(--s-7); justify-content: center; gap: 0; }
-:root .hero.hero--split-halves h1 { font-size: min(var(--hb-h1-halves), 16.5cqi); line-height: .98; width: auto; max-width: 9em; color: inherit; letter-spacing: -0.025em; text-wrap: balance; }
+:root:root .hero.hero.hero--split-halves h1 { font-size: min(var(--hb-h1-halves), 16.5cqi); line-height: .98; width: auto; max-width: 9em; color: inherit; letter-spacing: -0.025em; text-wrap: balance; }
 .hero--split-halves .hero__lead { max-width: 30ch; margin-top: var(--s-6); }
 .hero--split-halves .btn-row { margin-top: var(--s-7); }
 .hb-halves__hours { margin-top: var(--s-8) !important; font-size: var(--t-small); line-height: 1.6; color: var(--ink); }
@@ -91,12 +91,12 @@ main > .hero--split-halves > .wrap { height: 100%; }
   main > .hero--split-halves > .edge-photo { position: relative; inset: auto; top: auto; flex: none; width: 100%; height: 40svh; aspect-ratio: auto; }
   main > .hero--split-halves > .wrap { flex: 1 1 auto; height: auto; display: flex; }
   .hero--split-halves .hb-halves__in { width: 100%; margin: 0; padding-block: var(--s-8); }
-  :root .hero.hero--split-halves h1 { font-size: min(var(--hb-h1-halves), 13cqi); }
+  :root:root .hero.hero.hero--split-halves h1 { font-size: min(var(--hb-h1-halves), 13cqi); }
 }
 @media (max-width: 639px) {
   main > .hero--split-halves > .edge-photo { height: 32svh; }
   .hero--split-halves .hb-halves__in { padding-block: var(--s-6); }
-  :root .hero.hero--split-halves h1 { font-size: min(var(--hb-h1-halves), 16.5cqi); }
+  :root:root .hero.hero.hero--split-halves h1 { font-size: min(var(--hb-h1-halves), 16.5cqi); }
   .hero--split-halves .hero__lead { margin-top: var(--s-4); }
   .hero--split-halves .btn-row { margin-top: var(--s-5); }
   .hb-halves__hours { margin-top: var(--s-5) !important; }
@@ -259,10 +259,10 @@ main > .hero.hero--diptych > .hb-dip__pic.edge-photo:nth-of-type(2) { inset-inli
   padding-top: var(--s-8); --ink: #ffffff; --muted: #ffffff; color: #fff; }
 .hb-dip__label { grid-column: 1 / span 6; display: grid; justify-items: start; gap: var(--s-5); }
 .hb-dip__label + .hb-dip__label { grid-column: 8 / span 5; }
-:root .hero.hero--diptych h1, .hb-dip__title { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight, 400); font-size: min(var(--hb-h1-diptych), var(--hb-dip-cap));
+:root:root .hero.hero.hero--diptych h1, .hb-dip__title { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight, 400); font-size: min(var(--hb-h1-diptych), var(--hb-dip-cap));
   line-height: 1.04; letter-spacing: var(--display-tracking); width: auto; max-width: 9.6em; color: inherit; text-wrap: balance; }
 @media (min-width: 1280px), (max-width: 639px) {
-  :root .hero.hero--diptych h1, .hb-dip__title { font-size: max(calc(var(--t-h2) + 4px), min(var(--hb-h1-diptych), var(--hb-dip-cap))); }
+  :root:root .hero.hero.hero--diptych h1, .hb-dip__title { font-size: max(calc(var(--t-h2) + 4px), min(var(--hb-h1-diptych), var(--hb-dip-cap))); }
 }
 .hb-dip__go { position: static; display: inline-flex; align-items: center; margin: 0; height: var(--btn-h-sm); padding: 0 var(--s-4); border-radius: 999px; background: #fff; color: #16202a;
   font-size: var(--t-small); font-weight: 500; transition: background-color var(--dur) var(--ease); }

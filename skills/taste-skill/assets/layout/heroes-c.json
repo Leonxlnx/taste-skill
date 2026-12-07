@@ -34,7 +34,10 @@
      2,
      2
     ],
-    "maxChars": 22
+    "maxChars": 22,
+    "maxCharsAt": {
+     "display": 22
+    }
    },
    "grid": {
     "h1": "columns 1 to 12, left",
@@ -110,7 +113,10 @@
      2,
      2
     ],
-    "maxChars": 28
+    "maxChars": 28,
+    "maxCharsAt": {
+     "display": 28
+    }
    },
    "grid": {
     "h1": "line one from column 1, line two from column 6",
@@ -136,7 +142,6 @@
    "grounds": [],
    "effects": [],
    "scales": [
-    "large",
     "display"
    ],
    "aligns": [
@@ -181,7 +186,10 @@
      1,
      2
     ],
-    "maxChars": 12
+    "maxChars": 12,
+    "maxCharsAt": {
+     "display": 12
+    }
    },
    "grid": {
     "h1": "columns 1 to 12, one line",
@@ -252,9 +260,7 @@
     ],
     "maxChars": 22,
     "maxCharsAt": {
-     "display": 22,
-     "large": 22,
-     "quiet": 22
+     "display": 22
     }
    },
    "grid": {
@@ -324,9 +330,7 @@
     ],
     "maxChars": 9,
     "maxCharsAt": {
-     "display": 9,
-     "large": 9,
-     "quiet": 9
+     "display": 9
     }
    },
    "grid": {
@@ -397,9 +401,7 @@
     ],
     "maxChars": 12,
     "maxCharsAt": {
-     "display": 12,
-     "large": 12,
-     "quiet": 12
+     "display": 12
     }
    },
    "grid": {
@@ -428,8 +430,7 @@
    "grounds": [],
    "effects": [],
    "scales": [
-    "display",
-    "large"
+    "display"
    ],
    "aligns": [
     "centre"
@@ -478,9 +479,7 @@
     ],
     "maxChars": 5,
     "maxCharsAt": {
-     "display": 5,
-     "large": 5,
-     "quiet": 5
+     "display": 5
     }
    },
    "grid": {
@@ -636,9 +635,7 @@
     ],
     "maxChars": 14,
     "maxCharsAt": {
-     "display": 14,
-     "large": 14,
-     "quiet": 14
+     "display": 14
     }
    },
    "grid": {
@@ -713,9 +710,7 @@
     ],
     "maxChars": 16,
     "maxCharsAt": {
-     "display": 16,
-     "large": 16,
-     "quiet": 16
+     "display": 16
     }
    },
    "grid": {
@@ -742,8 +737,7 @@
    "grounds": [],
    "effects": [],
    "scales": [
-    "display",
-    "large"
+    "display"
    ],
    "aligns": [
     "centre"
@@ -790,9 +784,7 @@
     ],
     "maxChars": 10,
     "maxCharsAt": {
-     "display": 10,
-     "large": 10,
-     "quiet": 10
+     "display": 10
     }
    },
    "grid": {

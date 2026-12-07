@@ -9,7 +9,62 @@
     and on a place it stands finished.
   - .hero--marquee-name .hero__band: the name band moves with the scroll and turns back with it; on tech kinds it
     also drifts slowly by itself, with the pause button. At rest the name starts on the left line.
+  - fitted type: the giant heroes size the h1 from --hc-n (the characters of its longer line) and --hc-em (the
+    face's average character width in em). This measures the h1's lines in the page's own face and case and writes
+    both on the section and the h1, so any headline and pairing fit without numbers to guess; it measures again
+    when the words change. Without script the values written in the markup stand.
 */
+/* ---------------------------------------------------------------- fitted type */
+const FITTED = '.hero--giant-left-type, .hero--stepped-type, .hero--type-over-panel, .hero--wordmark-poster, .hero--wordmark-top, .hero--masthead, .hero--marquee-name, .hero--side-spine, .hero--number-led';
+// the h1's lines as written: split at <br>, the stepped hero's two spans, else one line (a name set as lettering)
+function linesOf(hero, h1) {
+  if (h1.querySelector('br')) {
+    const out = ['']; for (const n of h1.childNodes) { if (n.nodeName === 'BR') out.push(''); else out[out.length - 1] += n.textContent; }
+    return out.map(t => t.replace(/\s+/g, ' ').trim()).filter(Boolean);
+  }
+  if (hero.matches('.hero--stepped-type') && h1.children.length > 1) return [...h1.children].map(c => c.textContent.replace(/\s+/g, ' ').trim()).filter(Boolean);
+  return [h1.textContent.replace(/\s+/g, ' ').trim()];
+}
+function fit(hero) {
+  const h1 = hero.querySelector('h1');
+  if (!h1 || !h1.textContent.trim()) return;
+  const cs = getComputedStyle(h1), size = parseFloat(cs.fontSize) || 16;
+  // a probe outside the h1 (the h1's own words stay untouched) in the h1's face, size, tracking and case
+  const probe = document.createElement('span');
+  probe.setAttribute('aria-hidden', 'true');
+  probe.style.cssText = 'position:absolute;visibility:hidden;white-space:pre;left:0;top:0;pointer-events:none;';
+  for (const k of ['font-family', 'font-weight', 'font-style', 'font-stretch', 'font-size', 'letter-spacing', 'text-transform', 'font-variation-settings', 'font-feature-settings', 'font-variant-numeric', 'font-kerning', 'font-optical-sizing']) probe.style.setProperty(k, cs.getPropertyValue(k));
+  document.body.append(probe);
+  const width = text => { probe.textContent = text; return probe.getBoundingClientRect().width / size; };
+  const lines = linesOf(hero, h1);
+  const longest = lines.reduce((a, b) => (width(b) > width(a) ? b : a), lines[0] || '');
+  let em = width(longest);
+  // the figure's unit stands on its baseline at .45em (heroes-c.css .hero--number-led h1[data-unit]::after)
+  const unit = h1.getAttribute('data-unit');
+  if (hero.matches('.hero--number-led') && unit) em += .45 * width(unit) + .06;
+  const word = longest.split(' ').reduce((a, b) => (b.length > a.length ? b : a), '');
+  const emWord = word ? width(word) : 0;
+  probe.remove();
+  const n = Math.max(1, longest.length);
+  if (!(em > 0)) return;
+  for (const el of [hero, h1]) {
+    el.style.setProperty('--hc-n', String(n));
+    el.style.setProperty('--hc-em', (em / n).toFixed(4));
+    if (hero.matches('.hero--wordmark-poster') && word) el.style.setProperty('--hc-np', String(+(emWord / (em / n)).toFixed(2)));
+  }
+}
+function fitAll() { document.querySelectorAll(FITTED).forEach(fit); }
+fitAll();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
+// a headline that changes after load (an edit, a translation) is measured again
+document.querySelectorAll(FITTED).forEach(hero => {
+  const h1 = hero.querySelector('h1');
+  if (!h1) return;
+  let queued = false;
+  new MutationObserver(() => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; fit(hero); }); })
+    .observe(h1, { childList: true, characterData: true, subtree: true });
+});
+
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const other = () => { const m = document.querySelector('meta[name="site-kind"]'); return document.documentElement.dataset.type === 'place' || (!!m && m.content.trim().toLowerCase() === 'other'); };
 

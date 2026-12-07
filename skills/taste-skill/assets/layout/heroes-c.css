@@ -22,7 +22,7 @@ main > :is(.hero--giant-left-type, .hero--stepped-type, .hero--number-led, .hero
 main > .hero--giant-left-type { min-height: var(--vh100, 100svh); }
 .hero--giant-left-type { --hc-w: min(100vw - 2 * var(--gut), var(--container)); }
 .hero--giant-left-type .hero__in { justify-content: space-between; gap: var(--s-8); }
-:root:root .hero--giant-left-type h1 {
+:root:root .hero.hero.hero--giant-left-type h1 {
   font-size: clamp(44px, calc(var(--hc-w) / (var(--hc-n, 13) * var(--hc-em, .46))), min(230px, 25svh));
   line-height: .92; letter-spacing: -.035em; max-width: none; text-wrap: balance;
 }
@@ -38,7 +38,7 @@ main > .hero--giant-left-type { min-height: var(--vh100, 100svh); }
 @media (max-width: 639px) {
   main > .hero--giant-left-type { min-height: calc(var(--vh100, 100svh) * .72); }
   .hero--giant-left-type .hero__in { justify-content: flex-start; gap: var(--s-6); }
-  :root:root .hero--giant-left-type h1 { line-height: .96; letter-spacing: -.03em; }
+  :root:root .hero.hero.hero--giant-left-type h1 { line-height: .96; letter-spacing: -.03em; }
   .hero--giant-left-type .hero__foot { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-5); }
   .hero--giant-left-type .hero__foot > .btn-row { flex-direction: column; }
 }
@@ -56,7 +56,7 @@ main > .hero--giant-left-type { min-height: var(--vh100, 100svh); }
   --hc-step: calc((var(--hc-w) + var(--gutter)) * 5 / 12);     /* five of the twelve columns: line two starts on column 6 */
   --hc-size: clamp(40px, calc((var(--hc-w) - var(--hc-step)) / (var(--hc-n, 14) * var(--hc-em, .46))), min(150px, 17svh));
 }
-:root:root .hero--stepped-type h1 { font-size: var(--hc-size); line-height: 1; letter-spacing: -.03em; max-width: none; text-wrap: wrap; }
+:root:root .hero.hero.hero--stepped-type h1 { font-size: var(--hc-size); line-height: 1; letter-spacing: -.03em; max-width: none; text-wrap: wrap; }
 .hero--stepped-type h1 > span { display: block; }
 .hero--stepped-type h1 > span + span { padding-left: var(--hc-step); }
 .hero--stepped-type .hero__media { min-height: 0; margin: 0; }
@@ -108,7 +108,7 @@ main > .hero--wordmark-poster > .wrap > .hero-text { flex: 1 1 auto; }
   --hc-w: min(100vw - 2 * var(--gut), var(--container));
   --hc-size: clamp(64px, calc(var(--hc-w) / (var(--hc-n, 10) * var(--hc-em, .44))), min(480px, 46svh));
 }
-:root:root .hero--wordmark-poster h1 {
+:root:root .hero.hero.hero--wordmark-poster h1 {
   font-size: var(--hc-size); line-height: .86; letter-spacing: 0; max-width: none; white-space: nowrap; text-wrap: nowrap;
   text-box: trim-both cap alphabetic; margin: 0;
 }
@@ -151,7 +151,7 @@ main > .hero--wordmark-poster > .wrap > .hero-text { flex: 1 1 auto; }
   --hc-w: min(100vw - 2 * var(--gut), var(--container));
   --hc-size: clamp(48px, calc(var(--hc-w) * .66 / (var(--hc-n, 11) * var(--hc-em, .46))), min(240px, 24svh));
 }
-:root:root .hero--type-over-panel h1 { font-size: var(--hc-size); line-height: .9; letter-spacing: -.02em; max-width: none; white-space: nowrap; position: relative; z-index: 2; }
+:root:root .hero.hero.hero--type-over-panel h1 { font-size: var(--hc-size); line-height: .9; letter-spacing: -.02em; max-width: none; white-space: nowrap; position: relative; z-index: 2; }
 .hero--type-over-panel .hero__media { margin: 0; min-height: 0; z-index: 1; }
 .hero--type-over-panel .hero__foot { margin: 0; display: grid; gap: var(--s-5); justify-items: start; position: relative; z-index: 2; }
 @media (min-width: 640px) {
@@ -192,7 +192,7 @@ main > .hero--wordmark-top > .wrap > .hero-text { flex: 1 1 auto; }
   --hc-w: min(100vw - 2 * var(--gut), var(--container));
   --hc-size: clamp(56px, calc(var(--hc-w) / (var(--hc-n, 7) * var(--hc-em, .6))), min(300px, 30svh));
 }
-:root:root .hero--wordmark-top h1 {
+:root:root .hero.hero.hero--wordmark-top h1 {
   font-size: var(--hc-size); line-height: .9; letter-spacing: 0; max-width: none; white-space: nowrap; text-wrap: nowrap;
   text-box: trim-both cap alphabetic; margin: 0; display: flex; justify-content: space-between;
 }
@@ -242,7 +242,7 @@ main > .hero--masthead > .wrap > .hero-text { flex: 1 1 auto; }
 .hero--masthead .hero__mast > h1 { grid-column: 3 / span 8; }
 .hero--masthead .hero__note:first-child { grid-column: 1 / span 2; }
 .hero--masthead .hero__note:last-child { grid-column: 11 / -1; }   /* the right note starts on column 11, set left like the first */
-:root:root .hero--masthead h1 { font-size: var(--hc-size); line-height: .9; letter-spacing: -.01em; max-width: none; width: auto; white-space: nowrap; text-wrap: nowrap; text-align: center; text-box: trim-both cap alphabetic; margin: 0; }
+:root:root .hero.hero.hero--masthead h1 { font-size: var(--hc-size); line-height: .9; letter-spacing: -.01em; max-width: none; width: auto; white-space: nowrap; text-wrap: nowrap; text-align: center; text-box: trim-both cap alphabetic; margin: 0; }
 .hero--masthead .hero__note { font-size: var(--t-small); line-height: 1.45; color: var(--ink); margin: 0; }
 .hero--masthead .hero__nav { margin-top: var(--s-5); display: flex; justify-content: center; gap: var(--s-7); padding: var(--s-3) 0; border-block: 1px solid var(--ink); }
 .hero--masthead .hero__nav > a { font-size: var(--t-small); font-weight: 500; color: var(--ink); text-decoration: none; padding: var(--s-2) 0; }
@@ -291,7 +291,7 @@ main > .hero--number-led { min-height: var(--vh100, 100svh); }
   --hc-w: min(100vw - 2 * var(--gut), var(--container));
   --hc-size: clamp(120px, calc(var(--hc-w) * .56 / (var(--hc-n, 3.5) * var(--hc-em, .5))), min(460px, 48svh));
 }
-:root:root .hero--number-led h1 {
+:root:root .hero.hero.hero--number-led h1 {
   font-size: var(--hc-size); line-height: .8; letter-spacing: -.02em; max-width: none; width: auto; white-space: nowrap; text-wrap: nowrap;
   font-variant-numeric: tabular-nums lining-nums; text-box: trim-both cap alphabetic; margin: 0;
 }
@@ -397,7 +397,7 @@ main > .hero--marquee-name > .wrap > .hero__in { display: grid; grid-template-co
 .hero--marquee-name .hero__band { position: absolute; z-index: 1; left: 0; right: 0; bottom: 9svh; overflow: clip; }
 .hero--marquee-name .hero__run { display: flex; width: max-content; padding-left: var(--gut); will-change: transform; }
 .hero--marquee-name .hero__run > * { flex: none; }
-:root:root .hero--marquee-name h1, .hero--marquee-name .hero__run > span {
+:root:root .hero.hero.hero--marquee-name h1, .hero--marquee-name .hero__run > span {
   font: var(--display-weight, 500) var(--hc-size)/1.05 var(--font-display); letter-spacing: -.03em; white-space: nowrap; text-wrap: nowrap; width: auto; max-width: none; margin: 0; color: var(--ink);
 }
 .hero--marquee-name .hero__run > * + *::before { content: "\2014"; margin: 0 .22em; }   /* the dash between repeats; the h1 holds the name alone */
@@ -440,7 +440,7 @@ main > .hero--title-page { min-height: var(--vh100, 100svh); }
 .hero--title-page :is(.hero__corners, .hero__imprint) > p { margin: 0; text-align: left; }
 .hero--title-page :is(.hero__corners, .hero__imprint) > p:last-child { text-align: right; }
 .hero--title-page .hero__page { display: grid; justify-items: center; }
-:root:root .hero--title-page h1 { font-size: clamp(54px, max(9.4vw, 9svh), min(136px, 15svh)); line-height: .98; letter-spacing: -.025em; max-width: 100%; width: auto; margin: 0; text-wrap: balance; }
+:root:root .hero.hero.hero--title-page h1 { font-size: clamp(54px, max(9.4vw, 9svh), min(136px, 15svh)); line-height: .98; letter-spacing: -.025em; max-width: 100%; width: auto; margin: 0; text-wrap: balance; }
 .hero--title-page h1 > em { font-style: italic; }
 :root:root .hero--title-page .hero__page > .hero__lead { margin: var(--s-6) 0 0; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.35; color: var(--ink); max-width: 44ch; text-wrap: balance; }
 .hero--title-page { --hc-w: min(100vw - 2 * var(--gut), var(--container)); }
@@ -458,7 +458,7 @@ main > .hero--title-page { min-height: var(--vh100, 100svh); }
   .hero--title-page .hero__in { gap: var(--s-5); }
   .hero--title-page .hero__contents { margin-top: var(--s-6); width: 100%; }
   .hero--title-page .hero__contents a { min-height: 44px; padding-block: 9px; }
-  :root:root .hero--title-page h1 { font-size: 56px; }
+  :root:root .hero.hero.hero--title-page h1 { font-size: 56px; }
   .hero--title-page .hero__imprint { grid-template-columns: 1fr 1fr; row-gap: var(--s-4); }
   .hero--title-page .hero__imprint > p { grid-column: auto; }
   .hero--title-page .hero__imprint > .btn { grid-column: 1 / -1; grid-row: 2; width: 100%; justify-self: stretch; }
@@ -489,7 +489,7 @@ main > .hero--side-spine > .wrap > .hero__in { display: grid; grid-template-colu
 .hero--side-spine .hero__spine { grid-column: 1 / span 2; grid-row: 1; min-height: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); background: var(--accent); color: var(--accent-ink); border-radius: 0 0 var(--r-md) var(--r-md); overflow: clip; }
 .hero--side-spine .hero__spine > * { grid-area: 1 / 1; }
 .hero--side-spine .hero__note { align-self: start; position: relative; margin: var(--s-4) 0 0; text-align: center; white-space: nowrap; font-size: var(--t-small); font-weight: 600; line-height: 1.2; color: inherit; }
-:root:root .hero--side-spine h1 { writing-mode: vertical-rl; rotate: 180deg; align-self: end; justify-self: start; position: relative; font-size: var(--hc-size); line-height: var(--hc-spine); letter-spacing: 0; text-transform: uppercase; white-space: nowrap; text-wrap: nowrap; width: auto; max-width: none; margin: 0 0 var(--s-4); color: inherit; }
+:root:root .hero.hero.hero--side-spine h1 { writing-mode: vertical-rl; rotate: 180deg; align-self: end; justify-self: start; position: relative; font-size: var(--hc-size); line-height: var(--hc-spine); letter-spacing: 0; text-transform: uppercase; white-space: nowrap; text-wrap: nowrap; width: auto; max-width: none; margin: 0 0 var(--s-4); color: inherit; }
 .hero--side-spine .hero__offer { grid-column: 9 / -1; grid-row: 1; align-self: end; display: grid; gap: var(--s-3); justify-items: start; padding: var(--s-5); background: var(--ink); color: var(--bg); border-radius: var(--r-md); }
 .hero--side-spine .hero__story { margin: 0; font: var(--display-weight, 600) clamp(24px, 2.3vw, 34px)/1.05 var(--font-display); color: inherit; }
 :root:root .hero--side-spine .hero__offer > .hero__lead { margin: 0; font-size: var(--t-small); line-height: 1.45; color: inherit; max-width: 34ch; }
@@ -509,5 +509,5 @@ main > .hero--side-spine > .wrap > .hero__in { display: grid; grid-template-colu
   .hero--side-spine .hero__offer { border-radius: var(--r-md) var(--r-md) 0 0; align-self: stretch; }
   .hero--side-spine .hero__spine { flex: none; grid-template: auto / minmax(0, 1fr); padding: var(--s-3) var(--s-4); border-radius: 0 0 var(--r-md) var(--r-md); }
   .hero--side-spine .hero__note { text-align: left; margin: 0; }
-  :root:root .hero--side-spine h1 { writing-mode: horizontal-tb; rotate: none; line-height: .9; margin: 26px 0 0; }
+  :root:root .hero.hero.hero--side-spine h1 { writing-mode: horizontal-tb; rotate: none; line-height: .9; margin: 26px 0 0; }
 }

@@ -334,8 +334,7 @@
     "a picture that chases the pointer: it stands beside the row in use"
    ],
    "scales": [
-    "quiet",
-    "large"
+    "quiet"
    ],
    "aligns": [
     "left"
@@ -403,8 +402,7 @@
     "a badge narrower than half the container with nothing beside it (the screen reads empty): the ribbon carries it out to half"
    ],
    "scales": [
-    "quiet",
-    "large"
+    "quiet"
    ],
    "aligns": [
     "centre"
@@ -473,8 +471,7 @@
     "a cut-out on white for a product page: the product-shown rule asks the product to fill 60% of the stage, so use a scene photograph with a calm side"
    ],
    "scales": [
-    "quiet",
-    "large"
+    "quiet"
    ],
    "aligns": [
     "left"

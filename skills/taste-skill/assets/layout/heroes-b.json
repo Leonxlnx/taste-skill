@@ -32,7 +32,10 @@
      2,
      3
     ],
-    "maxChars": 36
+    "maxChars": 36,
+    "maxCharsAt": {
+     "large": 36
+    }
    },
    "grid": {
     "h1": "centred on the page axis, at most 9.6em wide (1075px at 1440: columns 2-11), text-wrap balance",
@@ -108,7 +111,10 @@
      2,
      2
     ],
-    "maxChars": 22
+    "maxChars": 22,
+    "maxCharsAt": {
+     "large": 22
+    }
    },
    "grid": {
     "markup": "section.hero.hero--split-halves.colour-half.ground-brand > .edge-photo (the photograph) + .wrap > .hero-text.edge-copy (the words): the kit's colour-half, which the gate's edge-picture and edge-words rules read",
@@ -572,8 +578,7 @@
     "proof points floating under a short left column: they stand on the panel's foot so neither column leaves a blank"
    ],
    "scales": [
-    "quiet",
-    "large"
+    "quiet"
    ],
    "aligns": [
     "left"
@@ -673,7 +678,11 @@
      2,
      2
     ],
-    "maxChars": 26
+    "maxChars": 26,
+    "maxCharsAt": {
+     "large": 26,
+     "display": 18
+    }
    },
    "grid": {
     "words": "centred in the one .hero-text, the middle of the screen: h1 96px on two lines at most 8em wide (tracking -.03em), one line of 20px at most 30em, one pill",
@@ -740,7 +749,10 @@
      1,
      1
     ],
-    "maxChars": 6
+    "maxChars": 6,
+    "maxCharsAt": {
+     "display": 6
+    }
    },
    "grid": {
     "word": "the h1, one line, white-space nowrap, weight 500 at the face's widest (font-stretch 125%), tracking -.04em, leading .8: size min(560px, 100cqi / the word's width in em), and heroes-b.js data-hb-fit=\"560\" sets it to the container's width exactly for any word; centred in the stage, 4% above its middle",
