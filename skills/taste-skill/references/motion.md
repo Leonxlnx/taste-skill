@@ -72,6 +72,7 @@ Load `assets/motion/motion.css` after the component styles and `motion.js` as a 
 How it holds:
 
 - Hidden and moved states exist only under `html.m-live`, which `motion.js` sets when motion runs. Without script, under reduced motion, in print and in the skill's headless shots (`shoot.mjs`, `inspect.mjs`, `consistency.mjs` run Chrome headless, which the runtime reads as a still) every part is in its finished place.
+- **Filming motion.** Headless Chrome reads as a still: `motion.js` turns the entrance, the reveals and the counts off when the user agent says HeadlessChrome, so the skill's stills and any plain headless capture show the finished hero, which is right for a still. To see or film the motion (a check, a frame strip, a video), set `<html data-motion="live">` on the copy you film, or give the tab a normal Chrome user agent (CDP `Emulation.setUserAgentOverride` with HeadlessChrome replaced by Chrome) and emulate `prefers-reduced-motion: no-preference`. The gate's `motion-missing` and `motion-big` do the second, so they read the dealt entrance, the reveals and the scene as a visitor sees them; the scenes run either way.
 - Scroll progress runs on a CSS view timeline where the browser has one, else on one light rAF loop. Reveals use one IntersectionObserver.
 - A block already on the first screen when the script runs stays as it was painted. Never fade content in from 0 with a scroll-driven animation: `words` stops at 20%.
 
