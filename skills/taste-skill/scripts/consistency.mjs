@@ -276,7 +276,7 @@
 //   visual     visual-empty also FAILs a picture that renders under 40px tall where its own ratio at its width would be
 //              120px or more (a .frame with no ratio and its photograph laid over it: 0px)
 //   added in 2.5.4 (the owner's rules, measured in their own tabs at the first width: scripts/rule-checks.mjs)
-//   rules      heading-lines (the h1 and section h2s on 2 lines at most at 1440, 1024 and 768, 3 at 390, counted from
+//   rules      heading-lines (the h1 on 2 lines at most at every width; section h2s 2 at 1440, 1024 and 768, 3 at 390, counted from
 //              their line boxes), too-much-text (running words: a section 60, a paragraph 40, a lead 22, the hero 32,
 //              the page 650, 800 on software; product UI, forms, tables, menus, price lists, [data-list], FAQ answers
 //              and the footer left out), cramped (section padding read from boxes, 104px at 1440 and 64 at 390 unless
@@ -325,6 +325,7 @@ import { areaInSource, suppliedStreet } from './place-address.mjs';
 import { storyProbe, storyFindings, findBeside } from './story-check.mjs';
 import { rulesMod, motionRuleMod } from './rule-checks.mjs';
 import { finishMod } from './finish-checks.mjs';
+import { pictureLangMod, phoneFitMod } from './picture-phone-checks.mjs';
 import { frameMatches } from './lib/parts.mjs';
 
 const motionAudit = readFileSync(new URL('../assets/layout/motion-audit.js', import.meta.url), 'utf8');
@@ -4500,6 +4501,7 @@ async function run(ctx) {
 // the checks kept as blocks of their own: each runs on the walked tab at every width it names (phase 'width') or opens
 // its own tab (phase 'pass'); --no-<id> skips one
 const MODULES = [visualMod, addressMod, rhythmMod, motionMod, areaMod, basicsMod, storyMod, choiceMod, rulesMod, motionRuleMod, finishMod];
+MODULES.push(pictureLangMod, phoneFitMod);   // round 13's pictures and phone (picture-phone-checks.mjs)
 
 const OUT = opt('out', null);
 // the page's own file when a local page is checked (the story block reads the plan and the copy notes beside it)
