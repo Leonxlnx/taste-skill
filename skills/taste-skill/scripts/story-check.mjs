@@ -173,8 +173,10 @@ export function storyFindings(P, { plan = null, notes = null } = {}) {
     else if (best >= 4) push('stripe-grounds', 'WARN', body[0], `on a ${shape || 'chaptered'} page the ground changes at every section, ${best} sections in a row: stripes, not chapters`, 'give each chapter run or half one ground (the plan\'s chapters grounds) and change it only where a chapter or half begins');
   }
   // chapter-nav: every link lands on its id (FAIL); the labels are the chapter names, four to six chapters (WARN)
-  // a chapter's name is its h2 (or the section's data-chapter): no label above the h2 names it (SKILL.md, Never)
-  const names = (P.sections || []).filter((s) => !s.hero).flatMap((s) => [s.chapter, s.h2]).filter(Boolean);
+  // a chapter's name is its h2 (or the section's data-chapter): no label above the h2 names it (SKILL.md, Never).
+  // The labels are checked where the page names its chapters (data-chapter), as the chapter heads were before
+  const body2 = (P.sections || []).filter((s) => !s.hero);
+  const names = body2.some((s) => s.chapter) ? body2.flatMap((s) => [s.chapter, s.h2]).filter(Boolean) : [];
   for (const n of navs) {
     const bad = n.links.filter((l) => !l.ok);
     if (bad.length) push('chapter-nav', 'FAIL', { sel: n.sel }, `${bad.length} link${bad.length > 1 ? 's' : ''} of the ${n.kind} miss${bad.length > 1 ? '' : 'es'} ${bad.length > 1 ? 'their ids' : 'its id'}: ${bad.slice(0, 3).map((l) => `"${l.text}" -> ${l.href}`).join(', ')}`, 'point every link at the id of its chapter\'s section');
