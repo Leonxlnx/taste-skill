@@ -497,11 +497,11 @@ main > .hero:where(:not(.hero--peek):not(:has(.hero-picks))):has(.hero__media,.h
 .hero-facts > div { display: grid; gap: var(--s-1); align-content: start; }
 .hero-facts dt { font-size: var(--t-small); color: var(--muted); }
 .hero-facts dd { margin: 0; font-weight: 500; }
-/* a notice line above the h1 (changed hours, a delivery cut-off): one line with a number, static,
-   starting on the left line like the h1 under it */
+/* a notice line under the hero's action, never above the h1 (changed hours, a delivery cut-off): one line with a
+   number, static, starting on the left line like the h1 */
 .hero-notice { font-size: var(--t-small); font-weight: 500; color: var(--ink); }
 .hero-notice b, .hero-notice strong { font-weight: 500; color: var(--accent); }
-.hero-copy > .hero-notice + h1 { margin-top: var(--s-5); }
+.hero-copy > .btn-row + .hero-notice { margin-top: var(--s-4); }
 
 /* a phone: open tiles from a row of three or four (rooms, goods, beans) go two-up, an odd last one
    across the row (stacked one under another they read as a long list of photographs) */
