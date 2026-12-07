@@ -1050,7 +1050,7 @@ if (cmd === 'deal') {
     for (const a of dropped) assets.delete(a);
     carry.delete('photos');
     if (dropped.length) has = [...assets].join(',');
-    if (dropped.length || carried) photoNote = 'left out: ' + [...dropped.map(a => '--has ' + a), ...(carried ? ['--carry photos'] : [])].join(', ') + '. A ' + page + ' page shows its own ' + (page === 'software' ? 'product' : 'goods') + ', which no stand-in photograph can, and the brief names no photographs of the client\'s own' + (briefWords ? '' : ' (no --brief)') + ': this deal gives heroes, scenes and sections that need none. Show the thing as you can make it (its UI, a drawing or a built view, type); to plan on photographs, say in --brief that the client supplies them.';
+    if (dropped.length || carried) photoNote = 'left out: ' + [...dropped.map(a => '--has ' + a), ...(carried ? ['--carry photos'] : [])].join(', ') + '. A ' + page + ' page shows its own ' + (page === 'software' ? 'product' : 'goods') + ', which no stand-in photograph can, and the brief names no photographs of the client\'s own' + (briefWords ? '' : ' (no --brief)') + ': this deal gives heroes, scenes and sections that need none. Show the thing as you can make it (its UI or a built view, type; stand-in photographs of the same kind of goods may carry sections, never the hero: references/photos.md); to plan on photographs, say in --brief that the client supplies them.';
   }
   const run = (file, args) => {
     const result = runNode(file, [...args, '--json'], { encoding: 'utf8' });
