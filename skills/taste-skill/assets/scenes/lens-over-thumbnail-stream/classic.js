@@ -60,8 +60,8 @@
 // layers.
 //
 // Options (data-options JSON; defaults in brackets):
-//   hold       screens the desktop stage is held for [clamp(0.62 x projects, 4, 7.5)], 2-10
-//   phoneHold  screens on a phone [clamp(0.55 x projects, 3.5, 6.5)], 2-10
+//   hold       screens the desktop stage is held for [clamp(0.55 x projects, 2.5, 3)], 2-3
+//   phoneHold  screens on a phone [clamp(0.5 x projects, 2.5, 3)], 2-3
 //   phone      'same' (a fixed centre lens and the strip does the travel) | 'rest' (the contact sheet) ['same']
 //   sweep      share of the width the line travels on desktop, 0-0.6 [0.5: from 0.25W to 0.75W]; 0 = fixed lens
 //   bloom      key picture height in bloom units, 4-10 [10]. A unit is 3.78% of the screen height (34px at
@@ -167,8 +167,9 @@
     if (!stage || N < 2) return Stage.scene(root, {}); // nothing to scrub: the contact sheet
 
     const o = {
-      hold: num(opts.hold, clamp(0.62 * N, 4, 7.5), 2, 10),
-      phoneHold: num(opts.phoneHold, clamp(0.55 * N, 3.5, 6.5), 2, 10),
+      // three screens at most, the one scene's house rule (references/scenes.md); the demo held 4.95
+      hold: num(opts.hold, clamp(0.55 * N, 2.5, 3), 2, 3),
+      phoneHold: num(opts.phoneHold, clamp(0.5 * N, 2.5, 3), 2, 3),
       sweep: num(opts.sweep, 0.5, 0, 0.6),
       bloom: num(opts.bloom, 10, 4, 10),
       phoneBloom: num(opts.phoneBloom, 9, 4, 10),

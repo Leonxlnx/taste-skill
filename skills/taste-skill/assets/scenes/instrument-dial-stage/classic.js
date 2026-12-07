@@ -490,20 +490,26 @@
     root.__idlTilt = true;
     const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
     let tx = 0; let ty = 0; let x = 0; let y = 0; let last = '';
-    window.addEventListener('pointermove', (e) => { tx = e.clientX / window.innerWidth - 0.5; ty = e.clientY / window.innerHeight - 0.5; }, { passive: true });
-    const els = D.its.map((i) => i.box).filter(Boolean);
-    gsap.ticker.add(() => {
+    // the lean runs on the ticker only while the pointer or the page moves and until it has settled: a listener left on
+    // the ticker kept GSAP's frame loop running at rest, 60 times a second, on the whole page (motion-audit-2 S7)
+    let ticking = false;
+    const step = () => {
       const on = live.tilt && !live.phone && fine.matches && root.classList.contains('is-live') && live.st && live.st.isActive;
       const gx = on ? tx : 0; const gy = on ? ty : 0;
       x += (gx - x) * 0.12; y += (gy - y) * 0.12;
-      if (!on && Math.abs(x) < 0.002 && Math.abs(y) < 0.002) {
-        x = 0; y = 0;
-        if (last) { last = ''; for (const e of els) e.style.transform = ''; }
-        return;
+      if (Math.abs(gx - x) < 0.002 && Math.abs(gy - y) < 0.002) {
+        x = gx; y = gy;
+        if (!on) { x = 0; y = 0; if (last) { last = ''; for (const e of els) e.style.transform = ''; } }
+        gsap.ticker.remove(step); ticking = false;
+        if (!on) return;
       }
       const t = `perspective(1200px) rotateX(${(-y * 10).toFixed(2)}deg) rotateY(${(x * 16).toFixed(2)}deg)`;
       if (t !== last) { last = t; for (const e of els) e.style.transform = t; }
-    });
+    };
+    const wake = () => { if (!ticking) { ticking = true; gsap.ticker.add(step); } };
+    window.addEventListener('pointermove', (e) => { tx = e.clientX / window.innerWidth - 0.5; ty = e.clientY / window.innerHeight - 0.5; wake(); }, { passive: true });
+    window.addEventListener('scroll', wake, { passive: true });
+    const els = D.its.map((i) => i.box).filter(Boolean);
   }
 
   window.Scenes = window.Scenes || {};
@@ -602,16 +608,18 @@
       // small name right of centre); the name grows to its full size as the picture stands up under
       // it, the bezel clicks round to the first item, the scale climbs to the first reading, and the
       // note and number roll in
-      tl.fromTo(dial, { deg: start }, { deg: 0, duration: 0.07, ease: 'expo.inOut', ...IRo }, 0.01);
-      if (its[0].word.vis) tl.fromTo(its[0].word.vis, { scale: o.grow }, { scale: 1, duration: 0.07, ease: 'power3.inOut', immediateRender: true }, 0);
-      tl.fromTo(plates[0], { p: () => (live.geo ? live.geo.p0 : 1) }, { p: 1, duration: 0.07, ease: 'power3.inOut', immediateRender: true }, 0);
-      enter(its[0], 0, 0.12);
-      if (its[0].code) tl.fromTo(its[0].code, { yPercent: RR }, { yPercent: 0, duration: 0.025, ease: 'power3.out', ...IR }, 0.05);
-      valueIn(its[0], 0.056);
-      tl.fromTo(D.labels[0], { yPercent: RR }, { yPercent: 0, duration: 0.02, ease: 'power3.out', ...IR }, 0.07);
-      tl.fromTo(D.secs[0], { opacity: 0 }, { opacity: 1, duration: 0.01, ...IR }, 0.075);
-      tl.fromTo(fill, { f: -0.05 }, { f: D.fr[0], duration: 0.055, ...IRo }, 0.05);
-      tl.fromTo(pinA[0], { a: 0 }, { a: 1, duration: 0.012, ease: 'power3.out', ...IRo }, 0.1);
+      // (over 0.15 of the hold from 0.03 on, on power2: grown over 0.07 on power3 from 0, the name and the dial took
+      // 75px in one 20px step of the wheel at the pin start, motion-audit-2 S3; nothing moves in the hold's first 3%)
+      tl.fromTo(dial, { deg: start }, { deg: 0, duration: 0.14, ease: 'power2.inOut', ...IRo }, 0.04);
+      if (its[0].word.vis) tl.fromTo(its[0].word.vis, { scale: o.grow }, { scale: 1, duration: 0.15, ease: 'power2.inOut', immediateRender: true }, 0.03);
+      tl.fromTo(plates[0], { p: () => (live.geo ? live.geo.p0 : 1) }, { p: 1, duration: 0.15, ease: 'power2.inOut', immediateRender: true }, 0.03);
+      enter(its[0], 0.03, 0.15);
+      if (its[0].code) tl.fromTo(its[0].code, { yPercent: RR }, { yPercent: 0, duration: 0.03, ease: 'power3.out', ...IR }, 0.12);
+      valueIn(its[0], 0.13);
+      tl.fromTo(D.labels[0], { yPercent: RR }, { yPercent: 0, duration: 0.03, ease: 'power3.out', ...IR }, 0.15);
+      tl.fromTo(D.secs[0], { opacity: 0 }, { opacity: 1, duration: 0.06, ...IR }, 0.13);
+      tl.fromTo(fill, { f: -0.05 }, { f: D.fr[0], duration: 0.07, ...IRo }, 0.1);
+      tl.fromTo(pinA[0], { a: 0 }, { a: 1, duration: 0.02, ease: 'power3.out', ...IRo }, 0.17);
 
       // BEATS: the last note and number roll out; then the next picture rises from below the stage in
       // front of the last one, which sinks back, and settles under the name (never on it).
@@ -662,7 +670,8 @@
       });
 
       // OUTRO: the lit scale turns to the accent
-      tl.fromTo(D.doneG, { opacity: 0 }, { opacity: 1, duration: 0.03, ...IR }, 0.94);
+      // (over 0.07, done by 0.95: nothing changes in the hold's last 3%)
+      tl.fromTo(D.doneG, { opacity: 0 }, { opacity: 1, duration: 0.07, ...IR }, 0.88);
 
       // the bezel moves in 360/notches steps, each one a short time-based click, in both directions
       const paintBz = () => { const gg = live.geo && live.geo.g; if (gg) D.bzRot.setAttribute('transform', `rotate(${live.bz.a.toFixed(3)} ${r2(gg.cx)} ${r2(gg.cy)})`); };

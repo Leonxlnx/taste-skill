@@ -1,13 +1,13 @@
 {
  "note": "The small building blocks the skill ships, one line each, for an own idea (idea-check.mjs, library.mjs blocks). Written by scripts/blocks-index.mjs from the files themselves; never edit by hand, run it again after a section, attribute, part or example is added.",
- "count": 340,
+ "count": 351,
  "types": {
   "section": 126,
   "recipe": 42,
   "scene": 40,
   "moment": 18,
   "part": 16,
-  "attribute": 28,
+  "attribute": 39,
   "own": 54,
   "tool": 16
  },
@@ -114,8 +114,7 @@
     "product",
     "drift",
     "depth",
-    "line",
-    "stagger",
+    "heading",
     "scroll"
    ],
    "where": "assets/sections/sec-centred-header-over-ui-card-collage.html",
@@ -293,7 +292,7 @@
     "ground",
     "turn",
     "brand",
-    "scroll"
+    "heading"
    ],
    "where": "assets/sections/sec-flat-screen-centred-display-line.html",
    "fits": [
@@ -384,7 +383,7 @@
     "screen",
     "dark",
     "photograph",
-    "step"
+    "heading"
    ],
    "where": "assets/sections/sec-greying-line-list-beside-sticky-picture-card.html",
    "fits": [
@@ -678,7 +677,7 @@
     "holding",
     "figure",
     "tall",
-    "line"
+    "heading"
    ],
    "where": "assets/sections/sec-stats-mixed-size-bento-big-numbers.html",
    "fits": [
@@ -1389,6 +1388,7 @@
     "full",
     "wide",
     "row",
+    "heading",
     "stagger"
    ],
    "where": "assets/sections/sec-faq-open-three-columns.html",
@@ -1646,7 +1646,6 @@
    "does": "Two places as two tall photographs side by side, each drawn open and drifting in its frame, with the area, street, hours and a directions link under it.",
    "keywords": [
     "scrub",
-    "mask",
     "parallax",
     "map",
     "compare",
@@ -7180,25 +7179,228 @@
    ]
   },
   {
+   "id": "attr:data-enter=still",
+   "type": "attribute",
+   "does": "No entrance: the first frame is the finished hero.",
+   "keywords": [
+    "still",
+    "hero",
+    "entrance",
+    "frame",
+    "finished"
+   ],
+   "where": "data-enter=\"still\" on the .hero",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:data-enter=fade",
+   "type": "attribute",
+   "does": "Every part of the hero fades in together, 500ms.",
+   "keywords": [
+    "reveal",
+    "fade",
+    "hero",
+    "together"
+   ],
+   "where": "data-enter=\"fade\" on the .hero",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:data-enter=rise",
+   "type": "attribute",
+   "does": "The picture fades in at once.",
+   "keywords": [
+    "reveal",
+    "photo",
+    "rise",
+    "hero",
+    "picture",
+    "fade",
+    "headline",
+    "block",
+    "apart"
+   ],
+   "where": "data-enter=\"rise\" on the .hero",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:data-enter=words",
+   "type": "attribute",
+   "does": "The picture fades in at once.",
+   "keywords": [
+    "words",
+    "reveal",
+    "photo",
+    "word",
+    "light",
+    "hero",
+    "picture",
+    "fade",
+    "headline",
+    "arrive",
+    "lead",
+    "action",
+    "follow"
+   ],
+   "where": "data-enter=\"words\" on the .hero",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:data-enter=settle",
+   "type": "attribute",
+   "does": "The type stands; the picture ([data-enter-media]) fades in as it settles from 1.06.",
+   "keywords": [
+    "reveal",
+    "photo",
+    "settle",
+    "hero",
+    "picture",
+    "stand",
+    "data",
+    "enter",
+    "media",
+    "fade"
+   ],
+   "where": "data-enter=\"settle\" on the .hero, picture beside the type",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:data-enter=aperture",
+   "type": "attribute",
+   "does": "The type stands; the picture opens from a rounded window in its middle.",
+   "keywords": [
+    "photo",
+    "ui",
+    "aperture",
+    "hero",
+    "picture",
+    "stand",
+    "open",
+    "rounded",
+    "window",
+    "middle"
+   ],
+   "where": "data-enter=\"aperture\" on the .hero, picture beside the type",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:data-enter=product-at-work",
+   "type": "attribute",
+   "does": "The window is there at once, the headline rises, and two to four parts marked data-enter-step inside the window land one after another.",
+   "keywords": [
+    "ui",
+    "product",
+    "work",
+    "hero",
+    "window",
+    "headline",
+    "rise",
+    "marked",
+    "data",
+    "enter",
+    "step"
+   ],
+   "where": "data-enter=\"product-at-work\" on a .hero with a product window",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
    "id": "attr:data-enter=stagger",
    "type": "attribute",
-   "does": "Headline lines rise one after another, then each block after the h1 in its column (lead, actions), then the picture ([data-enter-media]) fades in as it settles from 1.08.",
+   "does": "The picture fades in at once.",
    "keywords": [
+    "mask",
     "lines",
     "reveal",
+    "form",
     "photo",
     "stagger",
     "hero",
+    "picture",
+    "fade",
     "headline",
     "line",
     "rise",
+    "apart",
     "block",
-    "column",
-    "lead",
-    "action",
-    "picture"
+    "lead"
    ],
    "where": "data-enter=\"stagger\" on the .hero",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:data-reveal=heading",
+   "type": "attribute",
+   "does": "It arrives the way the page says once: <html data-heading-reveal=\"fade\"> (fades up 14px, the default), \"words\", \"blur\", \"lines\" or \"none\" (the heading stands.",
+   "keywords": [
+    "reveal",
+    "heading",
+    "arrive",
+    "say",
+    "html",
+    "data",
+    "fade",
+    "default",
+    "word",
+    "blur",
+    "line"
+   ],
+   "where": "data-reveal=\"heading\" on every section heading",
    "fits": [
     "software",
     "gaming",
@@ -7217,10 +7419,85 @@
     "lines",
     "line",
     "statement",
+    "heading",
+    "dealt",
     "rise",
     "apart"
    ],
-   "where": "data-reveal=\"lines\" on an h2 or a statement",
+   "where": "data-reveal=\"lines\" on a statement, or a heading on a page dealt line masks",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:data-reveal=words",
+   "type": "attribute",
+   "does": "Its words arrive one after the other, each fading up a third of its height.",
+   "keywords": [
+    "words",
+    "word",
+    "light",
+    "heading",
+    "statement",
+    "arrive",
+    "fading",
+    "third",
+    "height"
+   ],
+   "where": "data-reveal=\"words\" on a heading or statement",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:data-reveal=chars",
+   "type": "attribute",
+   "does": "Its letters arrive one after the other.",
+   "keywords": [
+    "letters",
+    "type",
+    "char",
+    "short",
+    "display",
+    "line",
+    "character",
+    "letter",
+    "arrive"
+   ],
+   "where": "data-reveal=\"chars\" on one short display line (60 characters at most)",
+   "fits": [
+    "software",
+    "gaming",
+    "tech",
+    "product",
+    "service",
+    "place"
+   ]
+  },
+  {
+   "id": "attr:data-reveal=blur",
+   "type": "attribute",
+   "does": "It sharpens into place from an 8px blur over 700ms.",
+   "keywords": [
+    "blur",
+    "heading",
+    "statement",
+    "sharpen",
+    "place",
+    "nothing",
+    "travel"
+   ],
+   "where": "data-reveal=\"blur\" on a heading or statement",
    "fits": [
     "software",
     "gaming",
@@ -7233,7 +7510,7 @@
   {
    "id": "attr:data-reveal=up",
    "type": "attribute",
-   "does": "It rises 24px as it fades in, 800ms.",
+   "does": "It rises 16px as it fades in, 800ms.",
    "keywords": [
     "reveal",
     "block",
@@ -7599,7 +7876,7 @@
   {
    "id": "attr:data-scroll=wipe",
    "type": "attribute",
-   "does": "The section opens over the page as a circle growing from its top edge (data-wipe=\"side\": an edge crossing from the left).",
+   "does": "The section opens over the page as a circle growing from its top edge (data-wipe=\"side\": an edge crossing from the left, data-wipe=\"up\": a straight edge rising from its foot).",
    "keywords": [
     "mask",
     "wipe",
@@ -7610,7 +7887,8 @@
     "edge",
     "data",
     "crossing",
-    "left"
+    "left",
+    "straight"
    ],
    "where": "data-scroll=\"wipe\" on a section on its own ground",
    "fits": [
@@ -7760,7 +8038,7 @@
   {
    "id": "attr:class-m-zoom",
    "type": "attribute",
-   "does": "The picture grows to 1.045 inside its frame on hover of the frame or its link.",
+   "does": "The picture grows to 1.045 inside its frame on hover of its link (the frame is an a, sits in one, or under a [data-hover] parent).",
    "keywords": [
     "scale",
     "hover",
@@ -7770,7 +8048,11 @@
     "frame",
     "grow",
     "inside",
-    "link"
+    "link",
+    "sit",
+    "data",
+    "parent",
+    "nowhere"
    ],
    "where": ".m-zoom on a picture frame",
    "fits": [
@@ -7806,12 +8088,15 @@
   {
    "id": "attr:data-hover=lift",
    "type": "attribute",
-   "does": "It lifts 4px on hover, as a linked .card does.",
+   "does": "It lifts 4px on hover.",
    "keywords": [
     "hover",
     "lift",
     "link",
     "linked",
+    "dealt",
+    "html",
+    "data",
     "button"
    ],
    "where": "data-hover=\"lift\" on a card that is no link",

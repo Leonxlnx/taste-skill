@@ -8,7 +8,7 @@
      micro-interactions of assets/motion (references/motion.md); keep it.
      lang: the language the page is written in, from the brief (or its market when the brief does not say): "de" for
      a German page, "en" for an English one; screen readers read in it and system.css hyphenates headings by it. -->
-<html lang="[en]" data-type="[software]" data-radius="soft" data-action="accent" data-ground="sand" data-buttons="solid" data-density="regular" data-motion>
+<html lang="[en]" data-type="[software]" data-radius="soft" data-action="accent" data-ground="sand" data-buttons="solid" data-density="regular" data-heading-reveal="fade" data-motion>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -58,9 +58,10 @@
 <!-- a diagram card (assets/diagrams, references/diagrams.md): its stylesheet here and mount.js after the
      other scripts; delete both lines when the page has no diagram -->
 <link rel="stylesheet" href="assets/diagrams/diagram.css">
-<!-- Set the entrance guard before paint. A dealt fade or rise starts the copy and media together.
-     Still heroes show at once. The 700ms fallback releases the guard if motion.js is late. -->
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<!-- Set the entrance guard before paint: the dealt entrance (data-enter on the hero) starts from an empty hero.
+     Still heroes show at once. If motion.js is late or fails, the guard is released just after the document is
+     parsed (1200ms at the latest) and the hero fades in over 200ms. -->
+<script>(d=>{d.classList.add('m-enter');const done=()=>d.classList.add('m-enter-done'),t=setTimeout(done,1200);addEventListener('DOMContentLoaded',()=>{clearTimeout(t);setTimeout(done,100)},{once:true})})(document.documentElement)</script>
 <!-- The screen height in px, read once: --vh100 for system.css and layout.css, and html.vh-800, vh-720 and vh-700 at
      that height or less in place of height queries. Chrome and Brave on iOS resize the page when their toolbar hides
      on a scroll, so svh, lvh and dvh change mid-scroll there. On a touch screen the height follows until the first
@@ -182,7 +183,7 @@
   <section class="section" id="features" aria-labelledby="features-h">
     <div class="wrap">
         <div class="section-head">
-          <h2 id="features-h" data-reveal="lines">[What it does.] <span class="muted">[One sentence that sums up the four.]</span></h2>
+          <h2 id="features-h" data-reveal="heading">[What it does.] <span class="muted">[One sentence that sums up the four.]</span></h2>
         </div>
         <div class="grid" data-reveal="stagger">
           <article class="card card--row card--open span-6">
@@ -335,7 +336,7 @@
          a reason or the risk taken away, never the button's words or the ask of the section above (copy.md). -->
     <div class="closing__cta close--type">
       <div class="section-head">
-        <h2 id="close-h" data-reveal="lines">[Something new: a fact or a reason, never the button]</h2>
+        <h2 id="close-h" data-reveal="heading">[Something new: a fact or a reason, never the button]</h2>
         <p data-reveal="up">[One line: the trial, the price or the reply time.]</p>
       </div>
       <a class="btn btn--primary btn--xl btn--wide" href="#[section id]" data-reveal="up">[Main action]</a>

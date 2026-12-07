@@ -31,8 +31,10 @@ const headings = ['letters-assemble', 'word-highlight', 'word-rotate', 'lines-ri
 for (const id of ['edge-split','colour-half','intro-rail','shopfronts','name-foot','story-line','menu-tabs','pantry-tiles','archive-prints','record-handoff','setup-by-environment','test-record','release-documents']) {
   assert.equal(seeds.filter(seed => seed.id === id).length, 1, 'missing or duplicate idea: ' + id);
 }
-const keys = 'deal rhythm parts demo gradient tools seed actionColour footerWordmark headline version kind pageType trade temper temperWhy sections palette type hero heroPeek heroBook entrance reveals nav footer close buttons mark grounds density align pictures compositions own ideas sub moments rides thirds big scene effect story pairs patterns'.split(' ');
+const keys = 'deal rhythm parts demo gradient tools seed actionColour footerWordmark headline version kind pageType trade temper temperWhy sections palette type hero heroPeek heroBook entrance motionDeal headingReveal curve hover reveals nav footer close buttons mark grounds density align pictures compositions own ideas sub moments rides thirds big scene effect story pairs patterns'.split(' ');
 const varied = 'palette type hero entrance nav footer close buttons mark grounds density align pictures compositions ideas sub moments scene effect'.split(' ');
+const ENTRANCES = ['still', 'fade', 'rise', 'words', 'settle', 'aperture', 'product-at-work', 'stagger', 'set-type', 'line-blocks'];
+const entrances = {}, headingReveals = {}, curves = {}, hovers = {};
 const kindsToRun = opt('kind') ? [opt('kind')] : kinds;
 const hasByKind = { software: 'ui,logo', gaming: 'setting', tech: 'ui', product: 'object', service: 'photo', place: 'photo' };
 const textNeeds = {
@@ -145,7 +147,21 @@ for (const kind of kindsToRun) {
     counts.big = counts.big || {}; counts.big[p.big.kind] = (counts.big[p.big.kind] || 0) + 1;
     // every page enters and reveals (quiet pages too) and deals from the library: up to 6 section patterns on content
     // rows (4 when the page has four content rows), two hero blueprints, a text split reveal and two scroll moves or more
-    assert(['fade','rise'].includes(p.entrance) || (p.entrance === 'still' && p.scene), kind + '/' + i + ' entrance ' + p.entrance);
+    // the entrance is dealt from the deck and printed as dealt (motion-fix item 1: 340 of 340 plans printed the stagger)
+    assert(ENTRANCES.includes(p.entrance), kind + '/' + i + ' entrance ' + p.entrance);
+    assert(new RegExp('^  entrance +data-enter="' + p.entrance + '" on the hero', 'm').test(printed), kind + '/' + i + ': the plan prints another entrance than the dealt ' + p.entrance);
+    assert.equal(p.motionDeal, 2);
+    entrances[p.entrance] = (entrances[p.entrance] || 0) + 1;
+    // one heading reveal a page, dealt and printed (motion-fix item 2: 340 of 340 plans printed data-reveal="lines" on every heading)
+    assert(['fade', 'words', 'blur', 'none', 'lines'].includes(p.headingReveal), kind + '/' + i + ' heading reveal ' + p.headingReveal);
+    assert(new RegExp('^  headings +data-heading-reveal="' + p.headingReveal + '" on <html>', 'm').test(printed), kind + '/' + i + ': the plan does not print the dealt heading reveal');
+    assert(!/data-reveal="lines" on (its h2|every heading)/.test(printed), kind + '/' + i + ': the plan still asks for line masks on every heading');
+    headingReveals[p.headingReveal] = (headingReveals[p.headingReveal] || 0) + 1;
+    assert(['out', 'soft', 'ease'].includes(p.curve) && new RegExp('^  curve +data-curve="' + p.curve + '" on <html>', 'm').test(printed), kind + '/' + i + ' curve ' + p.curve);
+    curves[p.curve] = (curves[p.curve] || 0) + 1;
+    // the hover is dealt: colour and fill, the card lift on about one page in five, no button lift printed (motion-fix item 4)
+    assert(['colour', 'lift'].includes(p.hover) && !/a button lifts 2px/.test(printed) && (p.hover === 'lift') === /^  hover layer +data-hovers="lift"/m.test(printed), kind + '/' + i + ' hover ' + p.hover);
+    hovers[p.hover] = (hovers[p.hover] || 0) + 1;
     assert.equal(p.reveals, 'rise');
     assert(!/^  moment +none/m.test(printed) && !/^  reveals +none/m.test(printed));
     assert(p.patterns.sections.length <= 6 && p.patterns.sections.every(s => s.form && s.row), kind + '/' + i + ' patterns ' + JSON.stringify(p.patterns.sections));
@@ -226,7 +242,12 @@ for (const kind of kindsToRun) {
     assert(!p.moments.length || p.moments.some(id => moments.find(m => m.id === id).phoneRuns));
     if (p.scene) {
       const s = load(path.join(root, 'assets/scenes', p.scene, 'meta.json'));
-      checkNeeds(s, carry, assets);
+      // a type scene dealt where nothing fits the material carries the page's own claim as its words (motion-fix item 5)
+      if (p.big?.words) {
+        assert(!(s.needs?.list || []).some(n => !/^(?:pictures:0|names:\d+)$/.test(n)), kind + '/' + i + ': ' + p.scene + ' took the claim as its words but needs material');
+        checkNeeds(s, [...carry, 'words'], assets);
+        assert(/carries the page's own main claim/.test(printed), kind + '/' + i + ': the scene line does not say the claim is its words');
+      } else checkNeeds(s, carry, assets);
       if (quiet) assert.equal(s.webgl || 0, 0);
       // a bold or WebGL scene only on a lively or loud page, or on tech and gaming
       if (p.temper === 'quiet' && !['tech', 'gaming'].includes(kind)) assert(s.intensity !== 'bold' && !s.webgl, kind + '/' + i + ': a quiet page was dealt the bold scene ' + p.scene);
@@ -318,6 +339,42 @@ if (!opt('kind') || opt('kind') === 'gaming') {
     }
   }
   console.log('ok - a link action (named or read from the armed primary) is never dealt a form; a form action keeps it');
+}
+// a page with nothing in --has or --carry (motion-audit-2: product and tech, 102 of 340 default deals) is dealt a scene,
+// a type scene on the page's own claim where nothing else fits; the two kit sections only when no scene fits at all
+if (kindsToRun.includes('product') || kindsToRun.includes('tech')) {
+  const bigs = { scene: 0, kit: 0, none: 0 }, ids = {};
+  for (const kind of ['product', 'tech']) for (let i = 0; i < 8; i++) {
+    const dir = path.join(run, 'bare-' + kind + '-' + i);
+    fs.mkdirSync(dir, { recursive: true });
+    const r = spawnSync(process.execPath, [path.join(root, 'scripts/start.mjs'), 'plan', '--page', kind, '--sections', String(6 + i % 3), '--seed', 'bare-' + kind + '-' + i], { cwd: dir, encoding: 'utf8', windowsHide: true, timeout: 60000 });
+    assert.equal(r.status, 0, 'bare ' + kind + '/' + i + ': ' + (r.error || r.stderr));
+    const p = load(path.join(dir, '.taste-skill/plan.json'));
+    bigs[p.big?.kind || 'none']++;
+    if (p.big?.kind === 'scene') ids[p.big.id] = (ids[p.big.id] || 0) + 1;
+  }
+  assert(bigs.kit <= 2 && bigs.none === 0, 'bare product and tech deals still fall back to the kit sections: ' + JSON.stringify(bigs));
+  assert(Object.keys(ids).length >= 3, 'bare deals spread over fewer than three scenes: ' + JSON.stringify(ids));
+  console.log('ok - a page with no --has or --carry is dealt a scene (' + JSON.stringify(bigs) + '): ' + Object.entries(ids).map(([k, n]) => k + ' ' + n).join(', '));
+}
+{
+  const total = Object.values(entrances).reduce((a, b) => a + b, 0), top = Math.max(...Object.values(entrances));
+  if (!opt('kind')) {
+    assert(Object.keys(entrances).length >= 6, 'fewer than six hero entrances dealt: ' + JSON.stringify(entrances));
+    assert(top / total <= 0.4, 'one hero entrance on more than 40% of the deals: ' + JSON.stringify(entrances));
+    assert((entrances.stagger || 0) / total <= 0.15, 'the line-mask stagger on more than 15% of the deals: ' + JSON.stringify(entrances));
+  }
+  const hTotal = Object.values(headingReveals).reduce((a, b) => a + b, 0);
+  if (!opt('kind')) {
+    assert(Object.keys(headingReveals).length >= 5, 'fewer than five heading reveals dealt: ' + JSON.stringify(headingReveals));
+    assert((headingReveals.lines || 0) / hTotal <= 0.25, 'line masks on more than a quarter of the pages: ' + JSON.stringify(headingReveals));
+  }
+  if (!opt('kind')) assert(Object.keys(curves).length === 3 && Math.max(...Object.values(curves)) / hTotal <= 0.5, 'the curve is not dealt over three: ' + JSON.stringify(curves));
+  if (!opt('kind')) assert((hovers.lift || 0) / hTotal <= 0.3 && hovers.lift > 0, 'the card lift is on more than 30% of the pages or on none: ' + JSON.stringify(hovers));
+  console.log('ok - the hover is dealt: ' + Object.entries(hovers).map(([k, n]) => k + ' ' + n).join(', '));
+  console.log('ok - one curve a page, dealt: ' + Object.entries(curves).map(([k, n]) => k + ' ' + n).join(', '));
+  console.log('ok - one heading reveal a page, dealt: ' + Object.entries(headingReveals).sort((a, b) => b[1] - a[1]).map(([k, n]) => k + ' ' + n).join(', '));
+  console.log('ok - the hero entrance is dealt and printed as dealt: ' + Object.entries(entrances).sort((a, b) => b[1] - a[1]).map(([k, n]) => k + ' ' + n).join(', '));
 }
 console.log('ok - no two pinned stages side by side: ' + pinPages + ' deals with a pinned stage, ' + pinPairs + ' with two or more, each with a plain section between');
 console.table(table);

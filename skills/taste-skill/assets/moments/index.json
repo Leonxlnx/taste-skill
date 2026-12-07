@@ -1,6 +1,6 @@
 {
  "version": 3,
- "generated": "2026-12-06T01:34:23.974Z",
+ "generated": "2026-12-07T02:20:52.114Z",
  "count": 18,
  "dealt": 6,
  "kinds": {
@@ -1204,7 +1204,7 @@
    "phone": "It runs on a phone with two thirds of the travel: the photograph still moves a little slower than the page in its frame.",
    "phoneRuns": true,
    "maxPerPage": 1,
-   "weight": 1,
+   "weight": 0.3,
    "needs": {
     "photo": true
    },

@@ -872,7 +872,7 @@ function keptMotion(kept) {
   const picks = (kept.moments || []).map((id, i) => { const m = deck.find(x => x.id === id) || { fits: [] };
     return { id, fits: m.fits || [], early: i === 0 && m.intensity !== 'quiet' && (m.fits || []).some(f => f !== 'closing'), text: m.text || null, phoneRuns: !!m.phoneRuns }; });
   const scene = kept.scene ? read('assets/scenes/' + kept.scene + '/meta.json') : null;
-  return { picks, rides: kept.rides || {}, scene: kept.scene || null, sceneFits: scene?.fits || [], thirds: kept.thirds || {}, sceneThird: kept.big?.third || null, fetch: kept.big?.fetch || 0, sceneHold: scene?.hold ?? null };
+  return { picks, rides: kept.rides || {}, scene: kept.scene || null, sceneFits: scene?.fits || [], thirds: kept.thirds || {}, sceneThird: kept.big?.third || null, fetch: kept.big?.fetch || 0, sceneHold: scene?.hold ?? null, ...(kept.big?.words ? { sceneWords: true } : {}) };
 }
 function dealFrame(h, artPalette = false) {
   let palette;
@@ -1131,17 +1131,24 @@ if (cmd === 'deal') {
   const picture = assets.has('art') || assets.has('photo') || assets.has('film') || assets.has('object') || ['place', 'split', 'photo', 'product', 'film'].includes(hero.id);
   const meets = need => /window|ui/i.test(need) ? hero.window && assets.has('ui')
     : /moving|scene/i.test(need) ? sceneHero || hero.id === 'film'
+    : /beside/i.test(need) ? picture && besideType(hero) && !['bleed', 'foot', 'name'].includes(form)
     : /70%|half/i.test(need) ? picture && (form || hero.id) !== 'split'
     : /photograph/i.test(need) ? assets.has('photo') : /picture/i.test(need) ? picture : true;
-  // every page enters (references/library.md: 98 of 179 company sites reveal their headings by line): the still
-  // hero is left for a scene that is the hero
-  const pool = deck.filter(e => e.id !== 'still' && (!e.tempers || e.tempers.includes(temper)) && fitsKind(e, page, { tone }) && e.needs.every(meets));
-  let ticket = rng(seed + ':entrance')() * pool.reduce((sum, e) => sum + (e.weight ?? 1), 0);
-  const still = deck.find(e => e.default);
-  const entrance = (keep && deck.find(e => e.id === keep.entrance)) || (sceneHero ? still : pool.find(e => (ticket -= e.weight ?? 1) < 0) || still);
+  // the entrance is dealt from the deck by weight (lib/motion-deal.mjs): the studied heroes stand, fade, rise, set
+  // their words or open their picture, and only 2 in 100 raise the headline from line masks
+  const { dealEntrance, entranceLine, besideType, MOTION_DEAL, dealHeadingReveal, headingLine, dealCurve, curveLine, dealHover, hoverLine } = await import('./lib/motion-deal.mjs');
+  const entrance = (keep && deck.find(e => e.id === keep.entrance)) || dealEntrance({ deck, sceneHero, recent: h.entrances || [], rand: rng(seed + ':entrance'),
+    fits: e => (!e.tempers || e.tempers.includes(temper)) && fitsKind(e, page, { tone }), meets });
   // every content section reveals as it enters, quiet pages too (the moves dealt from the library below)
   const reveals = keep ? keep.reveals : 'rise';
   if (!keep) h.entrances = [...(h.entrances || []), entrance.id].slice(-8);
+  // one heading reveal a page, dealt (lib/motion-deal.mjs); a kept plan from before it has none and keeps its line masks
+  const headingReveal = keep ? keep.headingReveal : dealHeadingReveal({ rand: rng(seed + ':heading-reveal'), recent: h.headingReveals || [] });
+  if (!keep) h.headingReveals = [...(h.headingReveals || []), headingReveal].slice(-8);
+  const curve = keep ? keep.curve : dealCurve({ rand: rng(seed + ':curve'), recent: h.curves || [] });
+  if (!keep) h.curves = [...(h.curves || []), curve].slice(-8);
+  const hover = keep ? keep.hover : dealHover({ rand: rng(seed + ':hover'), recent: h.hovers || [] });
+  if (!keep) h.hovers = [...(h.hovers || []), hover].slice(-8);
 
   const closeMoment = motion.picks.find(p => p.fits.length === 1 && p.fits[0] === 'closing');
   const closeTaken = ownFormClose ? 'the final form section' : sceneClose ? motion.scene : closeMoment?.id;
@@ -1220,7 +1227,7 @@ if (cmd === 'deal') {
   // (manifest "big"), on the row that suits it. Every page gets one, whatever its temper (r10: 0 scenes on 10 pages)
   let big = keep ? keep.big || null : null;
   if (!keep) {
-    if (motion.scene) big = { kind: 'scene', id: motion.scene, ...(sceneAt ? { row: sceneAt } : {}), ...(sceneAfter ? { after: sceneAfter } : {}), third: motion.sceneThird || 'middle', hold: Math.min(3, motion.sceneHold || 1), ...(motion.fetch ? { fetch: motion.fetch } : {}) };
+    if (motion.scene) big = { kind: 'scene', id: motion.scene, ...(sceneAt ? { row: sceneAt } : {}), ...(sceneAfter ? { after: sceneAfter } : {}), third: motion.sceneThird || 'middle', hold: Math.min(3, motion.sceneHold || 1), ...(motion.fetch ? { fetch: motion.fetch } : {}), ...(motion.sceneWords ? { words: 'claim' } : {}) };
     else {
       const k = dealBig({ kind: page, rows: contentRows, content: libContent, sections: library.sections, manifest: kitSections, rand: rng(seed + ':big'), recent: (h.patterns || []).slice(-24), pinned: library.pinned || [], exclude: earlier?.big && earlier.bigKind !== 'scene' ? [earlier.big] : [] });
       if (k) {
@@ -1340,7 +1347,7 @@ if (cmd === 'deal') {
     rhythm, ...(signatureOwn ? { signature: signatureOwn } : {}),
     actionColour, footerWordmark, headline, ...(requestedMascot ? {mascot: placements} : {}), ...(shows ? {shows} : {}),
     version: '2.5.4', kind: page, pageType, trade: trade || null, temper, temperWhy, sections, palette: artPalette ? "art" : palette.id, type: type.id,
-    hero: hero.id, ...(variant ? {heroVariant:variant} : {}), ...(form ? { heroForm: form } : {}), heroScale, ...(heroAlign ? { heroAlign } : {}), heroPeek: peek, heroBook: book, ...(book && bookPlace ? { bookPlace } : {}), entrance: entrance.id, reveals, nav: layout.nav, footer: layout.footer,
+    hero: hero.id, ...(variant ? {heroVariant:variant} : {}), ...(form ? { heroForm: form } : {}), heroScale, ...(heroAlign ? { heroAlign } : {}), heroPeek: peek, heroBook: book, ...(book && bookPlace ? { bookPlace } : {}), entrance: entrance.id, motionDeal: keep ? keep.motionDeal : MOTION_DEAL, ...(headingReveal ? { headingReveal } : {}), ...(curve ? { curve } : {}), ...(hover ? { hover } : {}), reveals, nav: layout.nav, footer: layout.footer,
     close, buttons: layout.buttons, mark: layout.mark, grounds: layout.grounds, density: layout.density,
     align: gradient?.slot === 'close' && layout.align !== 'left' ? 'centred heads on proof, left on the closing band' : layout.align, pictures: layout.pictures, compositions: comps, own: sections < 6 ? 1 : 2,
     ideas: ideas.map(s => s.id), sub: Object.keys(sub), moments: motion.picks.map(m => m.id), rides: motion.rides, thirds: motion.thirds || {}, big,
@@ -1401,10 +1408,9 @@ if (cmd === 'deal') {
   if (action === 'link') line('destination','Use a link button to the store, download or app page. With no address use a reserved URL such as https://store.brand.example/ and data-needs="store address". List it first under Client must supply. No form.');
   if (page === 'service') line('work', 'Use supplied project titles or caption the kinds of work. List every stand-in with its section first under Client must supply. Give process steps their deliverables and only durations from the brief.');
   if (order) line('order', 'put the configurator or order pad within the first three sections; give supplied delivery and return terms at the close' + (close === 'close-split' ? ' as its facts' : close ? ' in its .terms line' : ''));
-  const entranceDetail = entrance.markup.replace(/^data-enter(?:="[\w-]+")?\s*/, '').replace(/^\((.*)\)$/, '$1');
-  // a dealt quiet fade or rise is built as the contract's stagger (SKILL.md rule 5, references/motion.md); the gate accepts it
-  if (['fade','rise'].includes(entrance.id)) line('entrance', 'data-enter="stagger" on the hero: the headline rises by line, then the lead, the actions and the picture ([data-enter-media]); 600 to 900ms a part, 60 to 90ms apart, 16 to 32px, about 1.2s in all at most, never a bounce (references/motion.md)');
-  else line('entrance', 'data-enter="' + entrance.id + '" on the hero' + (entranceDetail && entrance.id !== 'rise' ? ' ' + entranceDetail : '') + '. ' + entrance.sees + ' (references/motion.md, Build the plan)');
+  line('entrance', keep && !keep.motionDeal && ['fade','rise'].includes(entrance.id) ? 'data-enter="stagger" on the hero, as this plan first printed it (references/motion.md)' : entranceLine(entrance));
+  if (headingReveal) line('headings', headingLine(headingReveal));
+  if (curve) line('curve', curveLine(curve));
   line('headline', headline + (split && headline === 'across' ? ': add data-headline="across" to stack the picture below the full-width copy.' : form === 'bleed' && headline === 'split' ? ': add data-headline="split" for a seven-column panel.' : split && headline === 'split' ? ': keep seven copy columns and five picture columns. Omit data-work-window from the side-by-side template.' : ''));
   line('action', actionColour + ': set data-action="' + actionColour + '" on html.');
   if (shows) shows.forEach((subject,i) => line('section ' + (i+1), 'shows  ' + subject + (i === closeRow ? ' · the close, ' + close + (closeShows ? ': the subject in its picture slot' : '') : '') + (sectionPairs[i].length ? ' · pair ' + sectionPairs[i].join(', ') : '')));
@@ -1443,7 +1449,7 @@ if (cmd === 'deal') {
   for (const s of ideas) line('ideas', s.id + ': ' + s.line);
   for (const [name, why] of Object.entries(sub)) line('sub', name + ': ' + why + '. ' + ref + '/subskills/' + name + '/SKILL.md');
   if (!techPage || assets.has('photo')) line('photos', "show the subject itself with client pictures, a built view or a matching photograph (references/photos.md)");
-  line('reveals', reveals === 'rise' ? 'rise · every content section reveals as it enters: data-reveal="lines" on its h2 (the lines rise from a mask), "stagger" on a list or grid and "up" on a block (the content follows 60 to 90ms apart), "clip" or "scale" on a picture frame (the kit sections in assets/sections carry them); 600 to 900ms on cubic-bezier(.16,1,.3,1), travel 16 to 32px, never a bounce. With reduced motion everything sits in place; with no script everything is visible (references/motion.md)'
+  line('reveals', reveals === 'rise' ? 'rise · every content section reveals as it enters: ' + (headingReveal ? 'data-reveal="heading" on its h2 (it arrives as the headings line says)' : 'data-reveal="lines" on its h2 (the lines rise from a mask)') + ', "stagger" on a list or grid and "up" on a block (the content follows 60 to 90ms apart), "clip" or "scale" on a picture frame (the kit sections in assets/sections carry them); 600 to 900ms on the page\'s curve, travel 16px, what arrives together at most 240ms apart, never a bounce; no reveal inside a block that itself reveals, none on an element that carries a data-scroll. With reduced motion everything sits in place; with no script everything is visible (references/motion.md)'
     : reveals === 'fade' ? 'fade · mark one section content block data-reveal="fade".' : 'none');
   // the library deal: section patterns on their rows and motion moves, each with its blueprint
   line('library', 'dealt from the studied sites (references/library.md). Build each pattern on its row with data-pattern="<id>" on the <section>: take its structure and numbers, never a site\'s words. To swap one, write "Pattern: <dealt id> -> <other id> | <why>" in .taste-skill/copy.md and build that one: another library pattern (node ' + ref + '/scripts/library.mjs search finds one) or a finished kit section of a form the row takes (' + ref + '/assets/sections/manifest.json); a dealt pattern neither built nor swapped FAILs pattern-missing at the gate.');
@@ -1479,6 +1485,7 @@ if (cmd === 'deal') {
   const rowShows = id => { const r = contentRows.find(x => x.id === id); return r?.shows ? ' (' + r.shows.split(' ').slice(0, 8).join(' ') + ')' : ''; };
   line('scene', motion.scene ? motion.scene + ' ' + (sceneHero ? 'as the hero' : sceneClose ? 'at the close' : sceneOn ? 'on ' + sceneOn + rowShows(sceneOn) + ', that section itself (no pattern or move is dealt there)' : 'in the matching content section') + ': ' + ref + '/assets/scenes/' + motion.scene + '/demo.html. Link scenes.css and ' + motion.scene + '/scene.css and load scenes.js.'
     + (big?.fetch ? ' Fetch ' + big.fetch + ' photographs for this scene (photos.mjs): the page\'s --has photo was counted as stand-ins.' : '')
+    + (big?.words ? ' Nothing in --has or --carry fits a picture or list scene, so this type scene carries the page\'s own main claim: its words are that claim, 3 to 6 words, never filler.' : '')
     + (big?.after ? ' The section after it, ' + big.after.row + ', stands on the inverse ground (' + (palette.bg && color.isDark(palette.bg) ? 'light on this dark page' : 'dark on this light page') + ', --p-inv-bg): the scene\'s column becomes that ground, so keep it there whatever the grounds line suggests.' : '') : 'none fits this page\'s material');
   // the peak of rule 5: one big moment a page, named here so nobody has to find it among the lines above
   line('big moment', !big ? 'none dealt: build one yourself, a held or scrubbed stage that changes at least half the screen over 1 to 3 screens of scroll (references/motion.md, The peak); the gate\'s motion-big measures it'
@@ -1502,7 +1509,7 @@ if (cmd === 'deal') {
   line('effect', effect || 'none this page');
   line('tools', tools + '. Use only what the section needs.');
 
-  line('hover layer', 'Hover motion on every button, linked card, link and picture: a button lifts 2px, a card 4px, a picture grows to 1.045 in its frame, a link draws its line; press .98 (references/motion.md, Hover)');
+  line('hover layer', hover ? hoverLine(hover) : 'Hover motion on every button, linked card, link and picture: a button lifts 2px, a card 4px, a picture grows to 1.045 in its frame, a link draws its line; press .98 (references/motion.md, Hover)');
   if (motion.picks.length) line('re-deal', 'to replace one moment, write "<id> (re-dealt for <the old id>)" on the plan comment\'s moments line.');
   line('then', 'record this plan in the comment at the top of <body>, build in index.html from starter.html, then run node ' + ref + '/scripts/gate.mjs index.html');
 } else if (cmd === 'types') {

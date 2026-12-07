@@ -304,6 +304,19 @@
       for (let n = tw && tw.nextNode(); n; n = tw.nextNode()) if (n.nodeValue.trim()) texts.push(n);
       for (const n of texts) { const s = document.createElement('span'); s.setAttribute('data-sl-text', n.nodeValue); n.replaceWith(s); }
     }
+    // The still stands outside the scene's selectors: it takes the scene's --sl-* values and the poster word's type, so
+    // a page's own values reach it and the frame under the released stage is the same frame (motion-audit-2: the still
+    // showed a small picture in the corner and the word at text size). Again at every refresh (a breakpoint, a turn).
+    const STILL_VARS = ['--sl-bg', '--sl-word-size', '--sl-word-x', '--sl-word-y', '--sl-word-ink', '--sl-scrim'];
+    const STILL_TYPE = ['font-family', 'font-weight', 'font-stretch', 'font-style', 'letter-spacing', 'text-transform', 'line-height', 'color'];
+    const matchStill = () => {
+      if (!still) return;
+      const cs = getComputedStyle(root);
+      for (const v of STILL_VARS) { const x = cs.getPropertyValue(v).trim(); if (x) still.style.setProperty(v, x); }
+      const w = art && art.querySelector('.sl-word'), sw = still.querySelector('.sl-still-pic .sl-word');
+      if (w && sw) { const ws = getComputedStyle(w); for (const k of STILL_TYPE) sw.style.setProperty(k, ws.getPropertyValue(k)); }
+    };
+    matchStill();
 
     // A portrait title that ends above the frame stays on screen until the hand-off (see the title's tween).
     const titleStays = tall && !explode && !!title && frame.offsetTop >= title.offsetTop + title.offsetHeight + 24;
@@ -858,7 +871,7 @@
     // timeline is set up again at once, and the blur and fade are painted again: a new deal may have given a
     // piece another place.
     const onRefresh = () => { if (explode) tl.invalidate(); };
-    const onRefreshed = () => warm();
+    const onRefreshed = () => { matchStill(); warm(); };
     ScrollTrigger.addEventListener('refreshInit', onRefresh);
     ScrollTrigger.addEventListener('refresh', onRefreshed);
 
