@@ -304,5 +304,33 @@
    "reveal:stagger"
   ],
   "summary": "A thin surface band: four promises side by side (delivery, returns, repair, payment), each a line icon beside two lines; the heading is for screen readers only."
+ },
+ {
+  "id": "sec-careers-full-photo-one-line",
+  "file": "assets/sections/sec-careers-full-photo-one-line.html",
+  "kinds": [
+   "studio",
+   "service",
+   "place",
+   "software"
+  ],
+  "form": "careers",
+  "needs": {
+   "photo": "one wide photograph of a bright workplace with a calm upper third",
+   "words": "the word careers, the count of open roles, one link",
+   "demoPhotos": [
+    {
+     "id": "m61684729",
+     "by": "Breather",
+     "alt": "Long tables and black chairs in a bright loft office"
+    }
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "enter:the photograph settles from 104% to 100%"
+  ],
+  "summary": "One photograph of the workplace, edge to edge and a screen tall; one line on the pale top of the frame (careers, and the count of open roles in the quiet ink) and one link."
  }
 ]
