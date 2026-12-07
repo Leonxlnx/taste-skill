@@ -363,13 +363,11 @@
     ],
     "maxChars": 36,
     "maxCharsAt": {
-     "quiet": 36,
-     "large": 30
+     "quiet": 36
     }
    },
    "scales": [
-    "quiet",
-    "large"
+    "quiet"
    ],
    "aligns": [
     "centre"
@@ -886,7 +884,15 @@
     "a name of more than ten letters at this size",
     "the name repeated large in the header beside it",
     "a mark with fills, gradients or a second colour: one stroke colour"
-   ]
+   ],
+   "sig": {
+    "text": "over",
+    "align": "centre",
+    "media": "behind",
+    "bleed": true,
+    "h1": "large",
+    "height": "screen"
+   }
   },
   {
    "id": "keyart-lockup",
@@ -960,7 +966,15 @@
     "a big word of more than eight letters at this size",
     "an abstract effect or a pattern instead of the game world",
     "two or three buttons in a row"
-   ]
+   ],
+   "sig": {
+    "text": "over",
+    "align": "centre",
+    "media": "behind",
+    "bleed": true,
+    "h1": "display",
+    "height": "screen"
+   }
   }
  ]
 }
