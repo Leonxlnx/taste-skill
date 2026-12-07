@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-integrations-three-install-cards</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-integrations-three-install-cards: a heading and one line, then three equal cards, one per way in: a line glyph, the name, one line and a
+   field holding the one command to run, with a working copy button. Under the cards one quiet row: what it runs on
+   (four partners, a plain one-colour mark and the name) and a link to the whole library. The command is the picture:
+   no code window, no syntax colours. For a developer tool whose integrations start in a terminal. */
+[data-pattern="sec-integrations-three-install-cards"] {
+  & .head { display: grid; gap: var(--s-5); margin-bottom: var(--head-gap); }
+  & .head p { color: var(--muted); font-size: var(--t-lead); max-width: 38ch; }
+  & h2 { max-width: 14ch; }
+  & .ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--card-gap); margin: 0 0 var(--s-7); padding: 0; list-style: none; }
+  & .ways > li { display: grid; grid-template-rows: auto auto 1fr auto; gap: var(--s-2); padding: var(--s-6); border-radius: var(--r-lg); background: var(--surface); min-height: 260px; }
+  & .ways .ic { width: 28px; height: 28px; margin-bottom: var(--s-5); fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  & .ways p { color: var(--muted); max-width: 30ch; }
+  & .cmd { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); margin-top: var(--s-6); padding: 0 var(--s-2) 0 var(--s-4); min-height: 52px; border-radius: var(--r-sm); background: var(--bg); }
+  & .cmd code { flex: 1 1 auto; min-width: 0; font-family: var(--font-mono); font-size: var(--t-small); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: none; padding: 0; }
+  & .cmd button { flex: none; min-height: 36px; min-width: 64px; padding: 0 var(--s-3); border: 0; border-radius: var(--r-sm); background: transparent; color: var(--muted); font: inherit; font-size: var(--t-small); font-weight: 500; cursor: pointer; transition: color var(--m-in, .2s) var(--ease-out, ease-out), background-color var(--m-in, .2s) var(--ease-out, ease-out); }
+  & .cmd button:hover { color: var(--ink); background: var(--surface); }
+  & .cmd button:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; color: var(--ink); }
+  & .on { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s-5); align-items: center; }
+  & .on > p { grid-column: span 2; color: var(--muted); }
+  & .on ul { display: contents; }
+  & .on li { grid-column: span 2; display: flex; align-items: center; gap: var(--s-3); white-space: nowrap; list-style: none; }
+  & .on svg { flex: none; width: 24px; height: 24px; fill: currentColor; }
+  & .on .link { grid-column: span 2; justify-self: start; }
+}
+@media (max-width: 1099px) {
+  [data-pattern="sec-integrations-three-install-cards"] .ways { grid-template-columns: minmax(0, 1fr); }
+  [data-pattern="sec-integrations-three-install-cards"] .ways > li { min-height: 0; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto; column-gap: var(--s-6); align-items: center; }
+  [data-pattern="sec-integrations-three-install-cards"] .ways h3, [data-pattern="sec-integrations-three-install-cards"] .ways p { grid-column: 1; }
+  [data-pattern="sec-integrations-three-install-cards"] .cmd { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; }
+  [data-pattern="sec-integrations-three-install-cards"] .ways .ic { grid-column: 1; margin-bottom: var(--s-3); }
+  [data-pattern="sec-integrations-three-install-cards"] .on { row-gap: var(--s-4); }
+  [data-pattern="sec-integrations-three-install-cards"] .on > p { grid-column: 1 / -1; }
+  [data-pattern="sec-integrations-three-install-cards"] .on li { grid-column: span 4; }
+  [data-pattern="sec-integrations-three-install-cards"] .on .link { grid-column: 1 / -1; margin-top: var(--s-3); }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-integrations-three-install-cards"] .ways > li { grid-template-columns: minmax(0, 1fr); padding: var(--card-pad); }
+  [data-pattern="sec-integrations-three-install-cards"] .cmd { grid-column: 1; grid-row: auto; margin-top: var(--s-4); padding-block: var(--s-2); }
+  [data-pattern="sec-integrations-three-install-cards"] .cmd code { white-space: normal; overflow-wrap: anywhere; }
+  [data-pattern="sec-integrations-three-install-cards"] .on li { grid-column: span 6; }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="install" data-pattern="sec-integrations-three-install-cards" class="brand-sw ground-base">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="s10-disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></symbol>
+    <symbol id="s10-ring" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 6a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"/></symbol>
+    <symbol id="s10-square" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/></symbol>
+    <symbol id="s10-tri" viewBox="0 0 24 24"><path d="M12 3 22 21H2Z"/></symbol>
+    <symbol id="s10-half" viewBox="0 0 24 24"><path d="M2 14a10 10 0 0 1 20 0Z"/><rect x="2" y="17" width="20" height="3" rx="1.5"/></symbol>
+    <symbol id="s10-bars" viewBox="0 0 24 24"><rect x="3" y="12" width="5" height="9" rx="1.5"/><rect x="9.5" y="7" width="5" height="14" rx="1.5"/><rect x="16" y="3" width="5" height="18" rx="1.5"/></symbol>
+    <symbol id="s10-diamond" viewBox="0 0 24 24"><path d="M12 2 22 12 12 22 2 12Z"/></symbol>
+    <symbol id="s10-quarter" viewBox="0 0 24 24"><path d="M3 21V3a18 18 0 0 1 18 18Z"/></symbol>
+    <symbol id="s10-pair" viewBox="0 0 24 24"><circle cx="8" cy="12" r="6"/><circle cx="17" cy="12" r="5"/></symbol>
+    <symbol id="s10-cross" viewBox="0 0 24 24"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7Z"/></symbol>
+    <symbol id="s10-arch" viewBox="0 0 24 24"><path d="M3 21v-9a9 9 0 0 1 18 0v9h-6v-9a3 3 0 0 0-6 0v9Z"/></symbol>
+    <symbol id="s10-steps" viewBox="0 0 24 24"><path d="M2 21v-6h6V9h6V3h8v18Z"/></symbol>
+  </svg>
+  <div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">One command, then it runs</h2>
+      <p data-reveal="up">Tern queues your background jobs. Pick the way in your stack already uses.</p>
+    </div>
+    <ul class="ways" data-reveal="stagger">
+      <li><svg class="ic ic-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><h3>Node</h3><p>Typed client and a worker that restarts itself.</p>
+        <div class="cmd"><code>npm install @tern/queue</code><button type="button" hidden aria-label="Copy the Node command">Copy</button></div></li>
+      <li><svg class="ic ic-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg><h3>Python</h3><p>Decorate a function and it becomes a job.</p>
+        <div class="cmd"><code>pip install tern-queue</code><button type="button" hidden aria-label="Copy the Python command">Copy</button></div></li>
+      <li><svg class="ic ic-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg><h3>Command line</h3><p>Start, pause and replay jobs from a terminal.</p>
+        <div class="cmd"><code>brew install tern</code><button type="button" hidden aria-label="Copy the command line command">Copy</button></div></li>
+    </ul>
+    <div class="on" data-reveal="up">
+      <p>Runs on</p>
+      <ul>
+        <li><svg aria-hidden="true"><use href="#s10-arch"/></svg>Northflare</li>
+        <li><svg aria-hidden="true"><use href="#s10-steps"/></svg>Stackyard</li>
+        <li><svg aria-hidden="true"><use href="#s10-pair"/></svg>Railhead</li>
+        <li><svg aria-hidden="true"><use href="#s10-diamond"/></svg>Kiteworks DB</li>
+      </ul>
+      <a class="link" href="#install">All 40 libraries</a>
+    </div>
+    <p class="sr-only" role="status" aria-live="polite"></p>
+  </div>
+</section>
+<script type="module">
+// the copy buttons show only where copying works; the button says so for two seconds
+const sec = document.querySelector('[data-pattern="sec-integrations-three-install-cards"]');
+if (sec && navigator.clipboard) for (const b of sec.querySelectorAll('.cmd button')) {
+  b.hidden = false;
+  b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.previousElementSibling.textContent); } catch { return; }
+    b.textContent = 'Copied'; sec.querySelector('[role="status"]').textContent = 'Copied';
+    setTimeout(() => { b.textContent = 'Copy'; sec.querySelector('[role="status"]').textContent = ''; }, 2000);
+  });
+}
+</script>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>

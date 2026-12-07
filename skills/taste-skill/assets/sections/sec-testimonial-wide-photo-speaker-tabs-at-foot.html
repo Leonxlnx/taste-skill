@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-testimonial-wide-photo-speaker-tabs-at-foot</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-testimonial-wide-photo-speaker-tabs-at-foot: one client's sentence at heading size, under it a wide photograph of that client's
+   finished job across the page, and along the photograph's foot three speakers side by side: a thin progress line,
+   the name and the job. The line of the speaker on show fills in seven seconds, then the next one takes over with a
+   cross-fade of sentence and photograph; choosing a speaker stops the turn. The speakers are radio inputs, so it
+   works with no script (no turn then), and reduced motion gets no turn and no fade. On a phone the photograph is
+   4:3 and the three speakers keep one row. For a studio or a service with a picture of each job. */
+[data-pattern="sec-testimonial-wide-photo-speaker-tabs-at-foot"] {
+  & .says { display: grid; margin: 0 0 var(--head-gap); }
+  & blockquote { grid-area: 1 / 1; margin: 0; max-width: 24ch; font-family: var(--font-display); font-size: var(--t-h2); line-height: 1.1; font-weight: var(--display-weight, 500); letter-spacing: var(--display-tracking); text-wrap: balance; opacity: 0; visibility: hidden; transition: opacity .5s var(--ease-out, ease-out), visibility 0s .5s; }
+  & .shots { display: grid; margin: 0; border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 21 / 9; }
+  & .shots img { grid-area: 1 / 1; width: 100%; height: 100%; object-fit: cover; object-position: 50% 72%; opacity: 0; transition: opacity .7s var(--ease-out, ease-out); }
+  &:has(#sec-testimonial-wide-photo-speaker-tabs-at-foot-a:checked) :is(blockquote, .shots img):nth-child(1), &:has(#sec-testimonial-wide-photo-speaker-tabs-at-foot-b:checked) :is(blockquote, .shots img):nth-child(2), &:has(#sec-testimonial-wide-photo-speaker-tabs-at-foot-c:checked) :is(blockquote, .shots img):nth-child(3) { opacity: 1; visibility: visible; transition-delay: 0s; }
+  & .who { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); margin: var(--s-5) 0 0; padding: 0; border: 0; min-width: 0; }
+  & .who label { position: relative; display: grid; align-content: start; gap: var(--s-1); padding: var(--s-4) 0 var(--s-2); cursor: pointer; color: var(--muted); transition: color var(--m-in, .2s) var(--ease-out, ease-out); }
+  & .who label:hover, & .who label:has(:checked) { color: var(--ink); }
+  & .who input { appearance: none; -webkit-appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border: 0; background: transparent; cursor: pointer; border-radius: var(--r-sm); }
+  & .who input:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+  & .who b { font-weight: 500; }
+  & .who span { font-size: var(--t-small); color: var(--muted); }
+  & .who i { position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--line-strong); overflow: hidden; }
+  & .who i::after { content: ""; position: absolute; inset: 0; background: var(--ink); transform: scaleX(0); transform-origin: left; }
+  & .who label:has(:checked) i::after { transform: scaleX(1); }
+  &.turns .who label:has(:checked) i::after { animation: sec-testimonial-wide-photo-speaker-tabs-at-foot-fill 7s linear both; }
+  &.turns:is(:hover, :focus-within) .who i::after { animation-play-state: paused; }
+}
+@keyframes sec-testimonial-wide-photo-speaker-tabs-at-foot-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern="sec-testimonial-wide-photo-speaker-tabs-at-foot"] blockquote, [data-pattern="sec-testimonial-wide-photo-speaker-tabs-at-foot"] .shots img { transition: none; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-testimonial-wide-photo-speaker-tabs-at-foot"] .shots { aspect-ratio: 4 / 3; }
+  [data-pattern="sec-testimonial-wide-photo-speaker-tabs-at-foot"] .who { gap: var(--s-3); }
+  [data-pattern="sec-testimonial-wide-photo-speaker-tabs-at-foot"] .who b { font-size: var(--t-small); }
+  [data-pattern="sec-testimonial-wide-photo-speaker-tabs-at-foot"] .who span { font-size: var(--t-label); }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="clients" data-pattern="sec-testimonial-wide-photo-speaker-tabs-at-foot" class="brand-studio ground-base">
+  <div class="wrap">
+    <h2 class="sr-only">What clients say</h2>
+    <div class="says" data-reveal="up" aria-live="polite">
+      <blockquote>“They kept every promise on the drawing, down to the last hinge.”</blockquote>
+      <blockquote>“The kitchen finally works the way we actually cook.”</blockquote>
+      <blockquote>“We moved back in a week early, and the budget held.”</blockquote>
+    </div>
+    <figure class="shots" data-reveal="clip">
+      <img src="../photos/img/m62125506-1200.webp" alt="A bright living room with a blue sofa, a herringbone floor and tall windows" width="1200" height="800" loading="lazy">
+      <img src="../photos/img/m62050585-1200.webp" alt="A white kitchen with black pendant lamps and two stools at the counter" width="1200" height="800" loading="lazy">
+      <img src="../photos/img/m61682828-1200.webp" alt="A white dining corner with a round table, black chairs and wall shelves" width="1200" height="800" loading="lazy">
+    </figure>
+    <fieldset class="who" data-reveal="up">
+      <legend class="sr-only">Client</legend>
+      <label><input type="radio" name="sec-testimonial-wide-photo-speaker-tabs-at-foot" id="sec-testimonial-wide-photo-speaker-tabs-at-foot-a" checked><i aria-hidden="true"></i><b>Ines Okafor</b><span>Flat, 2026</span></label>
+      <label><input type="radio" name="sec-testimonial-wide-photo-speaker-tabs-at-foot" id="sec-testimonial-wide-photo-speaker-tabs-at-foot-b"><i aria-hidden="true"></i><b>Priya Nair</b><span>Kitchen, 2026</span></label>
+      <label><input type="radio" name="sec-testimonial-wide-photo-speaker-tabs-at-foot" id="sec-testimonial-wide-photo-speaker-tabs-at-foot-c"><i aria-hidden="true"></i><b>Tom Varga</b><span>Terrace, 2025</span></label>
+    </fieldset>
+  </div>
+</section>
+<script type="module">
+// the turn: when the chosen speaker's line has filled, the next speaker is chosen; a choice by hand ends the turn
+const sec = document.querySelector('[data-pattern="sec-testimonial-wide-photo-speaker-tabs-at-foot"]');
+if (sec && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const radios = [...sec.querySelectorAll('.who input')];
+  sec.classList.add('turns');
+  sec.addEventListener('animationend', (e) => {
+    if (e.animationName !== 'sec-testimonial-wide-photo-speaker-tabs-at-foot-fill' || !sec.classList.contains('turns')) return;
+    const i = radios.findIndex(r => r.checked);
+    radios[(i + 1) % radios.length].checked = true;
+  });
+  for (const r of radios) r.addEventListener('click', () => { sec.classList.remove('turns'); sec.querySelector('.says').setAttribute('aria-live', 'polite'); });
+  sec.querySelector('.says').setAttribute('aria-live', 'off');
+}
+</script>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
