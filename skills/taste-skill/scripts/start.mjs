@@ -958,9 +958,21 @@ if (cmd === 'deal') {
   // a repeated client (2.5.4 deal-2 item 7): the plan of an earlier build in this folder, which this deal replaces. The
   // PLAN prints its hero, signature and big moment, and the deal stays away from them (the hero and the big moment sit
   // out while another fits, also when the folder's history no longer holds them)
-  const earlier = prior && !keep ? { at: String(prior.deal.at || ''), seed: prior.seed, hero: prior.hero || null, heroForm: prior.heroForm || null,
-    signature: typeof prior.signature === 'string' ? prior.signature : null, big: prior.big?.id || null, bigKind: prior.big?.kind || null,
-    built: fs.existsSync(path.join(dir, 'gate.json')) } : null;
+  // It is another page's only when it belongs to an earlier build: the build open now (build.json, armed by gate --start
+  // before the plan) started after it was dealt, or no build is open and the gate closed the one that ran on it. A
+  // re-deal inside the build that dealt it is the builder's own: its hero and big moment sit out, its signature stays
+  // the builder's (r13 Seamline, Halde: a re-deal read the build's own signature as an earlier page's and moved it)
+  const earlier = prior && !keep ? (() => {
+    const at = Date.parse(String(prior.deal.at || ''));
+    const dot = f => { try { const x = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8').replace(/^﻿/, '')); return x && typeof x === 'object' && !Array.isArray(x) ? x : null; } catch { return null; } };
+    const open = dot('build.json'), gs = dot('gate.json');
+    const ranAfter = !!gs && Number.isFinite(at) && (Array.isArray(gs.history) ? gs.history : []).some(r => r && r.mode !== 'reopen' && Date.parse(String(r.at)) > at);
+    const otherPage = Number.isFinite(at) && (open && typeof open.start === 'string' ? Date.parse(open.start) > at
+      : ranAfter && /^(pass|open|done)$/.test(String(gs.status || '')));
+    return { at: String(prior.deal.at || ''), seed: prior.seed, hero: prior.hero || null, heroForm: prior.heroForm || null,
+      signature: typeof prior.signature === 'string' ? prior.signature : null, big: prior.big?.id || null, bigKind: prior.big?.kind || null,
+      built: ranAfter, otherPage };
+  })() : null;
   const dealtAt = keep ? keep.deal.at : new Date().toISOString();
   const seed = keep ? String(keep.seed) : String(opt('seed', randomBytes(8).toString('hex')));
   const planName = path.relative('.', priorFile).split(path.sep).join('/') || priorFile;
@@ -1369,7 +1381,9 @@ if (cmd === 'deal') {
   const line = (name, value) => console.log('  ' + name.padEnd(13) + value);
   if (artNote) line('art', artNote);
   line('kind', page + ' · page type ' + pageType + (trade ? ' · trade ' + trade : '') + ' · ' + sections + ' sections · ' + FIT[page].tones.join('/') + ' · ' + (techPage ? 'WebGL available' : 'no WebGL'));
-  if (earlier) line('earlier', 'this folder held the plan of ' + earlier.at.slice(0, 16).replace('T', ' ') + ' (seed ' + earlier.seed + ')' + (earlier.built ? ', built (the gate ran on it)' : '') + ': hero ' + earlier.hero + (earlier.heroForm ? ' (' + earlier.heroForm + ')' : '') + ', signature ' + (earlier.signature ? '"' + earlier.signature.slice(0, 100) + '"' : 'not recorded') + ', big moment ' + (earlier.big || 'none') + '. This deal stays away from them: ' + (hero.id === earlier.hero && (form || null) === earlier.heroForm ? 'the hero is the same (the only one this material takes)' : 'hero ' + hero.id + (form ? ' (' + form + ')' : '')) + ', big moment ' + (big?.id || 'none') + (big?.id && big.id === earlier.big ? ' (the only one that fits)' : '') + '; write a signature of its own.');
+  const awayLine = earlier ? (hero.id === earlier.hero && (form || null) === earlier.heroForm ? 'the hero is the same (the only one this material takes)' : 'hero ' + hero.id + (form ? ' (' + form + ')' : '')) + ', big moment ' + (big?.id || 'none') + (big?.id && big.id === earlier.big ? ' (the only one that fits)' : '') : '';
+  if (earlier?.otherPage) line('earlier', 'this folder held the plan of ' + earlier.at.slice(0, 16).replace('T', ' ') + ' (seed ' + earlier.seed + ')' + (earlier.built ? ', built (the gate ran on it)' : '') + ': hero ' + earlier.hero + (earlier.heroForm ? ' (' + earlier.heroForm + ')' : '') + ', signature ' + (earlier.signature ? '"' + earlier.signature.slice(0, 100) + '"' : 'not recorded') + ', big moment ' + (earlier.big || 'none') + '. This deal stays away from them: ' + awayLine + '; write a signature of its own.');
+  else if (earlier) line('redeal', 'this replaces this build\'s own plan of ' + earlier.at.slice(0, 16).replace('T', ' ') + ' (seed ' + earlier.seed + '): hero ' + earlier.hero + (earlier.heroForm ? ' (' + earlier.heroForm + ')' : '') + ' and big moment ' + (earlier.big || 'none') + ' sit out, now ' + awayLine + '. The signature is your idea and stays: keep the Signature line in copy.md, on its section, and fit this deal around it.');
   line('rhythm', rhythm.id + ' (one of the kind\'s ' + rhythm.of + ' orders, dealt): ' + rhythm.usualSections + ' ± 2 sections when supported: ' + rhythm.sequence.map((family,i) => family + ' (' + rhythm.widths[i] + ')').join(' → '));
   line('widths', rhythm.rules + (physical ? ' Set data-physical on html. Draw the object with illustrate or use the picture ladder. Give it five of twelve columns or more and 420px height. At 1440px start copy within 200px below navigation when the hero is shorter than the viewport.' : ''));
   if (rows.length) line('mapped', rhythm.mapped.map(({subject,family,width}) => subject + ' (' + family + ', ' + width + ')').join(' → '));
@@ -1394,8 +1408,8 @@ if (cmd === 'deal') {
   // flag still shapes the centred hero's window when the deal gives that hero)
   // the signature move is written before the deal (SKILL.md step 3): the plan reads it back, or says it is missing
   // (r8: the order of steps let a builder write it after the deal, while the plan said "before the build")
-  // copy.md still holding the earlier plan's signature asks for a new one (item 7)
-  if (earlier?.signature && signatureOwn && signatureOwn === earlier.signature) line('signature', 'copy.md still holds the earlier plan\'s signature ("' + signatureOwn.slice(0, 100) + '"): write a new Signature line for this page, on another section and another move, before the build.');
+  // copy.md still holding an earlier page's signature asks for a new one (item 7); the build's own re-deal never does
+  if (earlier?.otherPage && earlier.signature && signatureOwn && signatureOwn === earlier.signature) line('signature', 'copy.md still holds the earlier plan\'s signature ("' + signatureOwn.slice(0, 100) + '"): write a new Signature line for this page, on another section and another move, before the build.');
   else line('signature', (signatureLine && !/<[^>]+>/.test(signatureLine) ? 'from .taste-skill/copy.md: ' + signatureLine.trim().slice(0, 140) + '. Build that section first.' : 'not written yet: SKILL.md step 3 asks for it before the deal. Write it now, before any section is built, as one line in .taste-skill/copy.md: Signature: #<section id> | <the one thing a visitor will remember, from the brief and your own idea, not from a list> | <how: the craft moves and tools it takes>.') + ' Mark that section data-signature. It may bend this frame (its own layout, ground, scale, or motion within references/motion.md) and is finished to the bar of its pair before anything else is polished.');
   line('copy first', '.taste-skill/copy.md from references/copy.md. Lint it with node ' + ref + '/scripts/copy-lint.mjs .taste-skill/copy.md');
   if (artPalette) line('palette','art, type ' + type.id + ': take the grounds, ink and action colour from the artwork (the game world you draw, or the client’s). Run node '+ref+'/scripts/start.mjs brand --page '+page+' --type '+type.id+' --temper '+temper+' --bg "<art ground>" --surface "<second ground>" --ink "<reading ink>" --accent "<action colour>"');
