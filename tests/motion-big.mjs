@@ -73,9 +73,11 @@ const { dealBig, MOVE_ATTRS } = await lib('library.mjs');
   // (a second print in the same folder keeps the deal, the big moment with it)
   const twice = (...args) => { const a = plan(...args), b = plan(...args); assert.deepEqual(b.p.big, a.p.big, 'a second print dealt another big moment'); return a; };
   const bare = twice('--page', 'gaming', '--has', '', '--carry', '', '--sections', '6', '--seed', 'bare');
-  assert.equal(bare.p.scene, null);
-  assert.deepEqual([bare.p.big.kind, bigKits.includes(bare.p.big.id)], ['kit', true], 'a page with no material: ' + JSON.stringify(bare.p.big));
-  assert.match(bare.out, /^  big moment   the kit section sec-/m);
+  // a page with no material is dealt a type scene on its own claim (motion-fix item 5); the kit section that holds its
+  // stage comes only where not even a type scene fits (dealBig, above)
+  assert.deepEqual([bare.p.big.kind, bare.p.big.id, bare.p.big.words], ['scene', bare.p.scene, 'claim'], 'a page with no material: ' + JSON.stringify(bare.p.big));
+  assert.match(bare.out, /^  big moment   the scene /m);
+  assert.match(bare.out, /carries the page's own main claim/);
   const quiet = twice('--page', 'place', '--has', 'photo', '--carry', 'words,photos', '--sections', '6', '--seed', 'quiet-place');
   assert.equal(quiet.p.temper, 'quiet');
   assert.deepEqual([quiet.p.big.kind, quiet.p.big.id], ['scene', quiet.p.scene], 'a quiet place page is dealt a scene');
@@ -87,7 +89,7 @@ const { dealBig, MOVE_ATTRS } = await lib('library.mjs');
     assert.ok(!/build every reveal and move/.test(out), 'the timing line still overrides dealt moves');
     assert.match(out, /^  timing       reveals take the kit timing .* A dealt move keeps its own range/m);
   }
-  ok('the deal: every kind gets a kit section that holds its stage when no scene fits, a scene marked big: false is never dealt, the plan names the big moment and the attribute of every move');
+  ok('the deal: every kind gets a type scene on its own claim, or a kit section that holds its stage, when no scene fits its material, a scene marked big: false is never dealt, the plan names the big moment and the attribute of every move');
 }
 
 // ---------------------------------------------------------------- fix-21 item 3: the hold rule and the scenes agree
