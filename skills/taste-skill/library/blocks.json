@@ -2425,8 +2425,9 @@
   {
    "id": "sec-pricing-price-boxes-ruled-columns",
    "type": "section",
-   "does": "Three offers as columns parted by two dashed rules, each opened by a tinted box with its name at the top and its price at the foot, then square-bulleted points and a button.",
+   "does": "Three offers as columns on the grid, parted by air, each opened by a tinted box with its name at the top and its price at the foot, then square-bulleted points and a button.",
    "keywords": [
+    "grid",
     "price",
     "pricing",
     "box",
@@ -2434,10 +2435,10 @@
     "column",
     "offer",
     "parted",
-    "dashed",
-    "rule",
     "opened",
-    "tinted"
+    "tinted",
+    "name",
+    "foot"
    ],
    "where": "assets/sections/sec-pricing-price-boxes-ruled-columns.html",
    "fits": [
