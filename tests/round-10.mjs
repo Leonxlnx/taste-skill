@@ -659,7 +659,19 @@ ${left('team', 'Four architects, one studio')}
   // and off its section's axis it is no centred heading
   const off = await run('align-off-axis', ATTR, bare.replace('margin-inline:auto', 'margin-left:200px'));
   assert.ok(off.lines.some((x) => /The h2 starts \d+px from the wrap edge/.test(x.msg)), 'a heading off its section\'s axis: ' + show(off.lines));
-  ok('a heading centred on the axis of a section[data-pattern][data-align="centre"] is a centred section heading (T3, heading-align); without the attribute, without a pattern or off the axis it is told as before');
+  // the other lines of a centred column (a kit close's terms under its centred button, a centred figure's open-now
+  // line): centred on the axis of a section whose own heading is centred there, they are no text off the left lines;
+  // without the attribute, or under a heading that stands on the left line, the centred line is a stray as before
+  const terms = '<p style="text-align:center;max-width:40ch;margin-inline:auto;margin-top:24px">Wednesday to Saturday from half past six.</p>';
+  const column = await run('align-column', ATTR, bare + '<p style="text-align:center;margin-top:24px"><a class="btn btn--primary" href="#visit">Reserve a table</a></p>' + terms);
+  assert.deepEqual(column.lines.map((x) => x.msg), [], 'a centred line under the centred heading of a data-align="centre" section: ' + show(column.lines));
+  const part = await run('align-column-part', ' data-part="close-single-button" data-align="centre"', '<h2 class="sr-only">Reserve a table</h2><p style="text-align:center"><a class="btn btn--primary" href="#visit">Reserve a table</a></p>' + terms);
+  assert.deepEqual(part.lines.map((x) => x.msg), [], 'a centred line in a centred deck part whose heading is only read out: ' + show(part.lines));
+  const columnBare = await run('align-column-bare', '', '<h2>We draw houses for a hundred years</h2>' + terms);
+  assert.ok(columnBare.lines.some((x) => /text block/.test(x.msg) || /starts \d+px from the wrap edge/.test(x.msg)), 'the same centred line in a section without data-align: ' + show(columnBare.lines));
+  const stray = await run('align-column-stray', ATTR, '<h2>We draw houses for a hundred years</h2><p>Two rooms, one kitchen, a garden.</p>' + terms);
+  assert.ok(stray.lines.some((x) => /text block/.test(x.msg) || /starts \d+px from the wrap edge/.test(x.msg)), 'a centred line under a left heading, beside left text: ' + show(stray.lines));
+  ok('a heading centred on the axis of a section[data-pattern][data-align="centre"] is a centred section heading (T3, heading-align); without the attribute, without a pattern or off the axis it is told as before; the other lines of that centred column pass with it, a stray centred line beside left text does not');
 }
 // ---------------------------------------------------------------- fix-19: every entrance staggers what follows the headline
 // r11 Moss: the loud set-type entrance moved the h1's words alone; the lead, the actions and the picture stood still.
