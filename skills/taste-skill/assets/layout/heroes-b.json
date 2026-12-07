@@ -234,7 +234,7 @@
    "name": "Centred prompt field",
    "from": "AI tools whose product starts from a typed request: a centred headline over the product's own input field, example chips under it, on a gradient or film ground; results cut by the fold",
    "demo": "hero-prompt-centre.html",
-   "job": "The product's own input is the hero's action: a centred h1 (68px, one or two lines), one line, then a real field 760px wide (what it reads at its left end, a send button at its right) with four example chips under it, on a ground panel inset 8px from the screen's edges. A strip of four answers it gave stands on the panel's foot, cut by it. Only for a product that really starts from a typed request.",
+   "job": "The product's own input is the hero's action: a centred h1 (68px, one or two lines), one line, then a real field half the container wide (the textarea is the box, named by the data source it reads at its left foot, an Ask button at its right foot) with four example chips under it, on a full-bleed gradient ground; a row of the databases it reads on the hero's foot. Only for a product that really starts from a typed request.",
    "types": {
     "software": 3,
     "gaming": 0,
@@ -262,24 +262,24 @@
     "maxChars": 40
    },
    "grid": {
-    "ground": "an SVG gradient panel (a layer, svg.hb-ground) inset 8px from the left, right and bottom edges, from under the bar, radius 24; a dark page, tech only",
+    "ground": "a full-bleed gradient as the section's own background (from the page's ground under the bar to a deep blue at the foot); a dark page, tech only. An inset panel as a layer FAILs the gate's container edges (a layer spans the screen)",
     "h1": "centred, at most 14em",
-    "field": "a form (role search) 760px wide, 48px under the lead: a textarea at 19px, the source it reads (an icon and 14px words) at its left foot, a 40px round send button at its right foot; radius 20",
-    "chips": "four example buttons centred 16px under the field; a click puts its words in the field (heroes-b.js data-hb-fill)",
-    "strip": "four answer tiles across the container on the panel's foot, 128px of them in view (cut by the panel), each a title and a small chart",
-    "below": "a tablet shows three tiles, a phone two and three chips; the field goes full width; a tall tablet ends the hero at 56vw + 360px"
+    "field": "a form (role search) half the container wide at 1200 up (a wider box must reach both container lines), the container below, 48px under the lead: a 136px textarea at 19px that is the box (radius 20, a 2px ring in the action colour on focus), named by aria-labelledby with the source line at its left foot (an icon and 14px words), an Ask button (a 40px pill with an arrow) at its right foot",
+    "chips": "four example buttons (one holds a number: the first screen needs a fact) centred 16px under the field, plain buttons in a group, no list; a click puts its words in the field (heroes-b.js data-hb-fill)",
+    "foot": "one centred line of the databases it reads ('Works with' and five names in the ink), in the section's bottom padding 32px over the hero's foot, as wide as its words",
+    "below": "the air is the section's padding: 24% of the screen above (with the bar) and under, 20% under on a screen under 800px tall; a landscape screen is filled, a portrait tablet ends the hero at 75% so the next section's heading and its answers rise into the fold; a phone shows three chips and three names"
    },
    "at1440": {
-    "hero": "900px tall: the panel 1424 × 820 at x 8, y 72.",
-    "h1": "68px on 1 line. Box 746 × 71px at x 347, y 225.",
-    "lead": "20px on 1 line. Box 594 × 30px at x 423, y 311.",
-    "field": "760 × 140px at x 340, y 389; the chips at y 545; the strip 1280 × 128 at x 80, y 764."
+    "hero": "900px tall, the gradient full bleed.",
+    "h1": "68px on 1 line. Box 746 × 71px at x 347, y 271.",
+    "lead": "20px on 1 line. Box 594 × 30px, centred.",
+    "field": "640 × 142px at x 400, y 437; the chips at y 596; the database row at y 848."
    },
    "at390": {
     "hero": "844px tall. Content edges at x 24 and 366.",
-    "h1": "38px on 2 lines. Box 342 × 79px at x 24, y 195.",
-    "lead": "18px on 2 lines. Box 342 × 54px at x 24, y 291.",
-    "field": "342px wide, the chips in two rows, two tiles on the panel's foot."
+    "h1": "38px on 2 lines. Box 342 × 79px at x 24, y 227.",
+    "lead": "18px on 2 lines, 342px wide.",
+    "field": "342px wide, three chips in two rows, three database names on the foot."
    },
    "moment": "the field's placeholder types the examples one after another (heroes-b.js data-hb-type: about 55ms a letter, a 2.2s hold, a quick clear) and stops for good on focus or input; the headline is still; reduced motion, no script and a screenshot show the first example as a plain placeholder",
    "moments": [],
@@ -301,7 +301,7 @@
     "a fake field that does nothing: the form posts or opens the product",
     "chips, headline, lead and a badge all stacked above the field",
     "a glow behind the field",
-    "readable paragraphs in the answer tiles: one title and a chart each"
+    "answer cards inside the hero cut by its frame, or captions under its drawings: the answers belong to the next section, rising into the fold"
    ],
    "scales": [
     "quiet"
