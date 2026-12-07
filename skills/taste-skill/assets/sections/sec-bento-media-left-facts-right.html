@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-bento-media-left-facts-right</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-bento-media-left-facts-right: one product, a tall photograph on the left and its facts as a bento on the
+   right. On the page's twelve columns: a card on 1 to 6 runs the section's full height, a photograph of the product
+   filling it to its edges above a quiet foot (the model, its price, the buy button and a second link); on 7 to 12
+   the heading and one line at the top, then a wide card built around one figure, then two cards side by side, each
+   one icon in one colour, a title and one line. No heading above the section: the heading opens the right column.
+   The pair is the kit's mirrored split (.grid.grid--mirror, the words first in the source).
+   Cards rise in turn; the photograph grows 4% under the pointer. On a phone the heading leads, the product card
+   follows with a 4:5 photograph, then the figure and the two small cards side by side. Fits a maker or a shop
+   selling one product with one number worth saying. */
+[data-pattern="sec-bento-media-left-facts-right"] {
+  & .split { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); }
+  & .split > .media { grid-row: 1; }
+  & .split > .facts { grid-row: 1; }
+  & .media { grid-column: 1 / span 6; display: flex; flex-direction: column; min-width: 0; border-radius: var(--r-lg); overflow: clip; background: var(--surface); }
+  & .media .ph { position: relative; flex: 1; min-height: 420px; }
+  & .media .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  & .buy { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-4); padding: var(--s-5) var(--s-6); }
+  & .buy b { display: block; font-weight: 500; font-size: 20px; line-height: 1.25; }
+  & .buy .dim { color: var(--muted); }
+  & .acts { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+  & .facts { grid-column: 7 / span 6; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--gutter); align-content: start; min-width: 0; }
+  & .head { grid-column: 1 / -1; display: grid; gap: var(--s-4); padding-bottom: var(--s-6); }
+  & h2 { max-width: 14ch; }
+  & .head p { font-size: var(--t-lead); line-height: 1.5; color: var(--muted); max-width: 36ch; }
+  & .cell { min-width: 0; display: flex; flex-direction: column; align-items: start; padding: var(--s-6); border-radius: var(--r-lg); background: var(--surface); }
+  & .fig { grid-column: 1 / -1; flex-direction: row; align-items: flex-end; justify-content: space-between; gap: var(--s-6); background: var(--p-inv-bg); color: var(--p-inv-ink); --muted: var(--p-inv-muted); }
+  & .fig b { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: var(--t-h2); line-height: 1; font-variant-numeric: lining-nums; }
+  & .fig p { max-width: 24ch; color: var(--muted); }
+  & .half { grid-column: span 3; }
+  & .half svg { width: 28px; height: 28px; margin-bottom: var(--s-6); }
+  & h3 { font-family: var(--font-text); font-size: 20px; line-height: 1.25; font-weight: 500; letter-spacing: 0; }
+  & .half p { margin-top: var(--s-2); color: var(--muted); }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-bento-media-left-facts-right"] .media { grid-column: 1 / span 5; }
+  [data-pattern="sec-bento-media-left-facts-right"] .facts { grid-column: 6 / span 7; }
+  [data-pattern="sec-bento-media-left-facts-right"] .half { grid-column: 1 / -1; }
+  [data-pattern="sec-bento-media-left-facts-right"] .fig { flex-direction: column; align-items: start; }
+  [data-pattern="sec-bento-media-left-facts-right"] .buy { padding: var(--s-5); }
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-bento-media-left-facts-right"] .split { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
+  [data-pattern="sec-bento-media-left-facts-right"] .facts { display: contents; }
+  [data-pattern="sec-bento-media-left-facts-right"] :is(.media, .head, .fig) { grid-column: 1; }
+  [data-pattern="sec-bento-media-left-facts-right"] .head { order: -1; padding-bottom: var(--s-4); }
+  [data-pattern="sec-bento-media-left-facts-right"] .split > .media { grid-row: auto; order: 0; }
+  [data-pattern="sec-bento-media-left-facts-right"] .fig { order: 1; }
+  [data-pattern="sec-bento-media-left-facts-right"] .pair { order: 2; }
+  [data-pattern="sec-bento-media-left-facts-right"] .media .ph { flex: none; min-height: 0; aspect-ratio: 4 / 5; }
+  [data-pattern="sec-bento-media-left-facts-right"] .cell { padding: var(--s-5); }
+  [data-pattern="sec-bento-media-left-facts-right"] .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); }
+  [data-pattern="sec-bento-media-left-facts-right"] .half { grid-column: auto; padding: var(--s-4); }
+  [data-pattern="sec-bento-media-left-facts-right"] .half svg { width: 24px; height: 24px; margin-bottom: var(--s-4); }
+  [data-pattern="sec-bento-media-left-facts-right"] .half h3 { font-size: 18px; }
+  [data-pattern="sec-bento-media-left-facts-right"] .half p { font-size: var(--t-small); line-height: 1.45; }
+}
+@media (min-width: 768px) {
+  [data-pattern="sec-bento-media-left-facts-right"] .pair { display: contents; }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-bento-media-left-facts-right" class="brand-product ground-base">
+<div class="wrap">
+    <div class="split grid grid--mirror" data-reveal="stagger">
+      <div class="facts">
+        <div class="head">
+          <h2 data-reveal="lines">A bike for the long way round</h2>
+          <p data-reveal="up">A steel touring frame, brazed by hand and built up to your size and your route.</p>
+        </div>
+        <div class="cell fig"><b>11.4 kg</b><p>The whole bike in size 56, with pedals, rack and mudguards.</p></div>
+        <div class="pair">
+          <div class="cell half"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Zm-6.8-2.8l2-2m-5-1l2-2m-5-1l2-2m7 11l2-2"/></svg><h3>Sized to you</h3><p>Seven frame sizes, and a fitting at the workshop.</p></div>
+          <div class="cell half"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></svg><h3>Serviced for life</h3><p>Bring it back once a year and we true the wheels.</p></div>
+        </div>
+      </div>
+      <div class="media m-zoom">
+        <div class="ph"><img src="../photos/img/m61736420-1200.webp" srcset="../photos/img/m61736420-1200.webp 1200w, ../photos/img/m61736420-1800.webp 1800w" sizes="(max-width: 767px) 140vw, 46vw" alt="Blue bicycle frame and spokes close up" loading="lazy"></div>
+        <div class="buy">
+          <div><b>Tourer 2, steel</b><span class="dim">From €2,450, frame and fork €980</span></div>
+          <div class="acts"><a class="btn btn--primary" href="#buy">Order one</a><a class="btn btn--secondary" href="#spec">Full spec</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
