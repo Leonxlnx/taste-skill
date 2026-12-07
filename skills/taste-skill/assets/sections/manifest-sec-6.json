@@ -477,5 +477,25 @@
    "hover:the photograph grows 2%"
   ],
   "summary": "On a surface ground: the heading over the left picture and one paragraph over the right one, then two photographs side by side, one per office, each with the city, the open roles there, two lines and a link."
+ },
+ {
+  "id": "sec-events-numbered-name-table",
+  "file": "assets/sections/sec-events-numbered-name-table.html",
+  "kinds": [
+   "place",
+   "culture",
+   "service"
+  ],
+  "form": "events",
+  "needs": {
+   "names": "16-30 with a country or a line each",
+   "words": "a heading, one line with dates and place, a button"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "sticky:the words stay beside the list from 1024"
+  ],
+  "summary": "The heading, dates and ticket button at the left, held in view; at the right the whole line-up as a dense two-column register: index in brackets, name, country code."
  }
 ]
