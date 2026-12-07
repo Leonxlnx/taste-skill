@@ -561,5 +561,31 @@
    "reveal:stagger"
   ],
   "summary": "A firm of two told in words: a centred two-line h2, one wide 21:9 photograph of the work on the wrap lines, and under it two bios on columns 1 and 7, each a 72px square photograph beside the name in the display face and the trade, then two short sentences; no cards, no rules; on a phone the photograph is 4:3 and the bios stand one under the other."
+ },
+ {
+  "id": "sec-team-wide-photo-person-tabs",
+  "file": "assets/sections/sec-team-wide-photo-person-tabs.html",
+  "kinds": [
+   "place",
+   "service",
+   "studio"
+  ],
+  "form": "team",
+  "needs": {
+   "people": "3 people: a name, their part of the place in one word and one sentence of 8-10 words on what they do there",
+   "photos": "3 wide photographs (2:1 crop), one per person: their corner of the place or their work, in one light",
+   "demoPhotos": [
+    "assets/photos/img/m62311875-1800.webp",
+    "assets/photos/img/m62125506-1800.webp",
+    "assets/photos/img/m61809166-1800.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:clip",
+   "reveal:stagger",
+   "own:tabs cross-fade the photograph (700ms, on click or arrow keys, never by itself)"
+  ],
+  "summary": "One wide photograph with the people as its tabs: the h2 on the left line, a 2:1 frame on the wrap lines, and under it three tabs across the width, each a 2px top line, the name in the display face, the person's part of the place and one sentence; choosing a tab cross-fades the frame to that person's photograph; on a phone the frame is 4:3 and the tabs stand one under the other."
  }
 ]
