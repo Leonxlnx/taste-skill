@@ -49,7 +49,8 @@ main > section.hero.hero--menu-board { height: var(--vh100, 100svh); }
 .hero--menu-board .mb-today { margin-top: var(--s-4); max-width: none; font-size: var(--t-body); color: var(--muted); }
 .hero--menu-board .mb-today b { font-weight: 500; color: var(--ink); }
 .mb-rows { list-style: none; margin: var(--s-7) 0 0; padding: 0; display: grid; gap: clamp(12px, .762vw + 9px, 20px); }
-.mb-rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-6); align-items: baseline; }
+.mb-rows > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-6); align-items: baseline; }
+.mb-rows dt, .mb-rows dd { margin: 0; }
 .mb-rows .mb-item { font: var(--display-weight) clamp(22px, 1.143vw + 17.5px, 34px)/1.15 var(--font-display); letter-spacing: -0.012em; }
 .mb-rows .mb-price { font-size: clamp(17px, .476vw + 15.1px, 22px); font-weight: 500; font-variant-numeric: tabular-nums; text-align: right; }
 .hero--menu-board .mb-act { margin-top: var(--s-7); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); }
