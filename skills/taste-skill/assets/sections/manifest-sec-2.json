@@ -168,5 +168,34 @@
    "hover:line"
   ],
   "summary": "A small place's questions as plain lines of large display type with no box, rule or icon, beside the heading and one small photograph of the room; the open question shows its answer while the others step back to the quiet ink. A strip with the hours, an address and a button closes it."
+ },
+ {
+  "id": "sec-faq-tall-photo-routes",
+  "file": "assets/sections/sec-faq-tall-photo-routes.html",
+  "kinds": [
+   "product",
+   "service",
+   "place"
+  ],
+  "form": "faq",
+  "needs": {
+   "photos": 3,
+   "routes": "3 ways to get help, each a name, a question, one line and a button",
+   "headline": true,
+   "demoPhotos": [
+    "assets/photos/img/m117663639-1200.webp",
+    "assets/photos/img/m61735297-1200.webp",
+    "assets/photos/img/m61737233-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "hover:expand",
+   "hover:zoom",
+   "hover:press"
+  ],
+  "summary": "Help as three tall photographs in one strip from line to line, each a way in (service, test ride, support): its name runs up the left edge in the display face, its question, one line and a button sit at the foot. A hovered or focused panel widens by a quarter."
  }
 ]
