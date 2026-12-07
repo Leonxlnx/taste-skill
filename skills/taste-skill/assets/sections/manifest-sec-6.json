@@ -710,5 +710,24 @@
    "hover:the photograph grows 2%"
   ],
   "summary": "The title in two lines in a narrow left column with one line under it; beside it two upright photographs, each with the happening's name, its date and an outlined button."
+ },
+ {
+  "id": "sec-careers-one-line-strip",
+  "file": "assets/sections/sec-careers-one-line-strip.html",
+  "kinds": [
+   "place",
+   "service",
+   "studio",
+   "shop",
+   "hospitality"
+  ],
+  "form": "careers",
+  "needs": {
+   "words": "the words we are hiring, the roles in one line, a place and start line, one button"
+  },
+  "motion": [
+   "reveal:up"
+  ],
+  "summary": "The section is itself a thin band on a surface ground, with three cells on the page grid: we are hiring in the display face, two short lines on the roles, an outlined button; the heading is for screen readers only."
  }
 ]
