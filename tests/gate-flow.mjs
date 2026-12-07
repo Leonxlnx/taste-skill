@@ -120,6 +120,24 @@ const has = (dir, f) => fs.existsSync(path.join(dir, '.taste-skill', f));
   check(result.last === 'GATE: PASS', 'a still page passes the gate without an entrance, reveal or moment',result.out);
 }
 
+// fix-31 (r14 Fieldnote, Kalkwand: GATE: ERROR when the TASTE_SKILL_TMP folder did not exist): every script that reads
+// it imports lib/files.mjs, which makes the folder; the gate run with a missing one reaches its verdict and leaves it made
+{
+  const readers = [];
+  const walk = d => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) { if (e.name !== 'node_modules') walk(f); } else if (/\.mjs$/.test(e.name) && /process\.env\.TASTE_SKILL_TMP/.test(fs.readFileSync(f, 'utf8'))) readers.push(f); } };
+  walk(path.join(SCRIPTS, '..'));
+  const without = readers.filter(f => !/files\.mjs/.test(fs.readFileSync(f, 'utf8')));
+  check(readers.length >= 5 && !without.length, readers.length + ' skill scripts read TASTE_SKILL_TMP and each imports lib/files.mjs, which makes the folder', without.join(', '));
+  const dir = project('none','Frame sizes','Frame');
+  fs.writeFileSync(path.join(dir,'.taste-skill','plan.json'),JSON.stringify({entrance:'still',reveals:'none',moments:[],scene:null}));
+  fs.writeFileSync(path.join(dir,'stub.json'),JSON.stringify({frame:{entrance:null}}));
+  const missing = path.join(TMP, 'not-made-yet', 'scratch');
+  gate(dir,['--start','index.html'],{ env: { TASTE_SKILL_TMP: missing } });
+  fs.rmSync(path.join(TMP, 'not-made-yet'), { recursive: true, force: true });
+  const result = gate(dir,[],{ env: { TASTE_SKILL_TMP: missing } });
+  check(result.last === 'GATE: PASS' && fs.existsSync(missing), 'a gate run whose TASTE_SKILL_TMP folder does not exist makes it and reaches its verdict (' + result.last + ')', result.out);
+}
+
 // ---------------------------------------------------------------- 1. Products lines that crashed the gate
 const LINES = [
   ['the keyboard (one model, three colours)', 'The keyboard in three colours', 'a desk lamp', 'keyboard'],

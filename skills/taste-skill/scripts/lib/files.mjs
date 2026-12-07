@@ -16,6 +16,11 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
+// $TASTE_SKILL_TMP names the scratch folder (Chrome profiles, temp files): made here, on the first import, when it does
+// not exist yet, so no script stops on a missing one (fix-31; r14: GATE: ERROR twice when the folder was not made first).
+// Every script that reads it imports this module (tests/gate-flow.mjs holds them to it).
+if (process.env.TASTE_SKILL_TMP) { try { fs.mkdirSync(path.resolve(process.env.TASTE_SKILL_TMP), { recursive: true }); } catch { /* a write there says why */ } }
+
 const WIN = process.platform === 'win32';
 const same = (a, b) => (WIN ? a.toLowerCase() === b.toLowerCase() : a === b);
 const realOf = (p) => { try { return fs.realpathSync.native(p); } catch { return null; } };
