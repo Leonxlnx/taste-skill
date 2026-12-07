@@ -276,5 +276,31 @@
       "scroll:scrub"
     ],
     "summary": "The heading and one line at the top of the left five columns; in the right six three filled bars that rise like a chart, one measure in three years, each bar's height true to its figure, the figure inside at its top and the year at its foot, the last bar in the ink. The bars grow from the baseline as the section arrives; on a phone they lie down as three rows."
+  },
+  {
+    "id": "sec-figures-in-about-split-with-photo",
+    "file": "assets/sections/sec-figures-in-about-split-with-photo.html",
+    "kinds": [
+      "studio",
+      "service"
+    ],
+    "form": "figures",
+    "needs": {
+      "figures": "4, modest and true, a label of two to six words each",
+      "heading": "up to 7 words",
+      "lead": "2 sentences on who works there",
+      "photos": 1,
+      "demoPhotos": [
+        "assets/photos/img/m61684729-1200.webp"
+      ]
+    },
+    "motion": [
+      "reveal:clip",
+      "reveal:count",
+      "reveal:lines",
+      "reveal:stagger",
+      "reveal:up"
+    ],
+    "summary": "An about block that carries its figures: a two-line heading in the left six columns and a short paragraph in the right five; under them four figures two by two on the left and a 4:3 photograph of the office on the right. For a small firm whose numbers are modest and true."
   }
 ]
