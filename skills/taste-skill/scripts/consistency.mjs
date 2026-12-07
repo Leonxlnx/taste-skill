@@ -284,6 +284,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve, dirname, basename, extname, relative, sep, isAbsolute } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { inflateSync } from 'node:zlib';
+import { resolveLocalTarget, localTargetUrl } from './lib/local-target.mjs';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const argv = process.argv.slice(2);
@@ -4564,15 +4565,17 @@ function listenFree(srv, from, to) {
     next();
   });
 }
-let url = target, server = null, outDir, serveRoot = null;
+let url = target, server = null, outDir, serveRoot = null, localPage = null;
 // the crops and report.json go to --out, else beside the page (a file) or to a temp folder (a URL): never into the
 // current directory
 const slug = (u) => String(u).replace(/^https?:\/\//i, '').replace(/[^\w.-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80) || 'page';
 if (/^https?:\/\//i.test(target)) outDir = resolve(OUT || join(tmpdir(), 'taste-skill-consistency', slug(target)));
 else {
-  let file = resolve(/^file:/i.test(target) ? fileURLToPath(target) : target); // (file:///home/x keeps its slash)
+  let file, suffix;
+  try { ({ file, suffix } = resolveLocalTarget(target)); } catch (e) { console.error(e.message); process.exit(2); }
   if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html');
   if (!existsSync(file)) { console.error('No such file: ' + file); process.exit(2); }
+  localPage = file + suffix;
   // serve from high enough that the page's ../ references resolve
   const ups = Math.max(0, ...[...readFileSync(file, 'utf8').matchAll(/(?:(?:src|href)\s*=\s*|\bfrom\s*|\bimport\s*\(?\s*|url\(\s*)["']?((?:\.\.\/)+)/g)].map((m) => m[1].length / 3));
   let root = dirname(file); for (let i = 0; i < ups; i++) root = dirname(root);
@@ -4589,7 +4592,7 @@ else {
   });
   // the default range is 5200-5299; a --port outside it gets that port and the next 9
   const port = await listenFree(server, PORT, PORT >= 5200 && PORT <= 5299 ? 5299 : PORT + 9);
-  url = `http://127.0.0.1:${port}/${relative(root, file).split(sep).map(encodeURIComponent).join('/')}`;
+  url = localTargetUrl(port, root, file, suffix);
   // index.html keeps .taste-skill/consistency; about.html gets .taste-skill/consistency-about, so it never wipes index's crops
   outDir = resolve(OUT || join(dirname(file), '.taste-skill', basename(file) === 'index.html' ? 'consistency' : 'consistency-' + slug(basename(file, extname(file)))));
 }
@@ -11348,7 +11351,7 @@ async function runSweep(cdp, helper, main) {
 
 // ---------------------------------------------------------------- run
 const chrome = await launch();
-const report = { page: server ? resolve(target) : url, url, at: new Date().toISOString(), out: outDir, widths: [] };
+const report = { page: server ? localPage : url, url, at: new Date().toISOString(), out: outDir, widths: [] };
 // --quick reads no scroll stepping and no reveal walk; what the walk itself sees is still told: an IntersectionObserver reveal
 // (scroll-reveal), a held section (pinned) and a CSS scroll timeline (scroll-linked)
 if (quick) report.notChecked = ['scroll-linked (stepping)', 'scroll-reveal (the reveal walk; IntersectionObserver reveals are read)', 'hover-spill', 'hidden-visual', 'loop-pause', 'forms', 'reduced-motion'];
