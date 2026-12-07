@@ -302,5 +302,25 @@
       "reveal:up"
     ],
     "summary": "An about block that carries its figures: a two-line heading in the left six columns and a short paragraph in the right five; under them four figures two by two on the left and a 4:3 photograph of the office on the right. For a small firm whose numbers are modest and true."
+  },
+  {
+    "id": "sec-figures-inside-one-sentence",
+    "file": "assets/sections/sec-figures-inside-one-sentence.html",
+    "kinds": [
+      "product",
+      "place",
+      "service"
+    ],
+    "form": "figures",
+    "needs": {
+      "sentence": "one of 12-20 words holding 2-4 figures with their units",
+      "source": "where the figures come from, one line",
+      "link": 1
+    },
+    "motion": [
+      "reveal:up",
+      "scroll:words"
+    ],
+    "summary": "One sentence at display size across the wrap with the figures standing inside it: the words in the secondary ink, each figure and its unit in full ink, so the eye lands on three numbers and the sentence joins them; one line naming the source and a link under it. The sentence lights up word by word as it rises. No boxes, no row of stats."
   }
 ]
