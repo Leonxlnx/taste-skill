@@ -955,6 +955,12 @@ if (cmd === 'deal') {
   // new row takes the page's grounds (r11 Pebble: one more section dealt everything again)
   const countOnly = changed.length > 0 && changed.every(k => k === 'sections');
   const keep = prior && !opt('redeal') && (!changed.length || countOnly) ? prior : null;
+  // a repeated client (2.5.4 deal-2 item 7): the plan of an earlier build in this folder, which this deal replaces. The
+  // PLAN prints its hero, signature and big moment, and the deal stays away from them (the hero and the big moment sit
+  // out while another fits, also when the folder's history no longer holds them)
+  const earlier = prior && !keep ? { at: String(prior.deal.at || ''), seed: prior.seed, hero: prior.hero || null, heroForm: prior.heroForm || null,
+    signature: typeof prior.signature === 'string' ? prior.signature : null, big: prior.big?.id || null, bigKind: prior.big?.kind || null,
+    built: fs.existsSync(path.join(dir, 'gate.json')) } : null;
   const dealtAt = keep ? keep.deal.at : new Date().toISOString();
   const seed = keep ? String(keep.seed) : String(opt('seed', randomBytes(8).toString('hex')));
   const planName = path.relative('.', priorFile).split(path.sep).join('/') || priorFile;
@@ -1029,6 +1035,17 @@ if (cmd === 'deal') {
     palette.bg = color.hex(opt('bg'));
     palette.accent = color.hex(opt('accent'));
   }
+  // the earlier plan's hero (and a place's form) sit out of this deal: written into the folder's layout history when it
+  // no longer holds them among the ones deal.mjs keeps off (the last 6 heroes, the last 2 place forms)
+  if (earlier?.hero && typeof opt('hero') !== 'string' && !opt('no-record')) {
+    const lf = path.join(dir, 'layout-history.json');
+    const lh = (() => { try { const x = JSON.parse(fs.readFileSync(lf, 'utf8')); return x && typeof x === 'object' && !Array.isArray(x) ? x : {}; } catch { return {}; } })();
+    const hs = Array.isArray(lh.heroes) ? lh.heroes : [], pf = Array.isArray(lh.placeForms) ? lh.placeForms : [];
+    let add = false;
+    if (earlier.hero !== 'place' && !hs.slice(-6).includes(earlier.hero)) { lh.heroes = [...hs, earlier.hero].slice(-20); add = true; }
+    if (earlier.heroForm && !pf.slice(-2).includes(earlier.heroForm)) { lh.placeForms = [...pf, earlier.heroForm].slice(-12); add = true; }
+    if (add) writeHistory(lf, lh, 1);
+  }
   const dealtHero = run(path.join(skill, 'assets/layout/deal.mjs'), [
     '--type', pageType, '--kind', page, '--has', has, '--temper', temper,
     '--subjects', String(opt('subjects', 1)), ...(opt('no-recent') ? ['--no-recent'] : []),
@@ -1083,10 +1100,12 @@ if (cmd === 'deal') {
   // to #work)
   const sceneRowOf = (mo, meta) => mo.sceneFits.includes('hero') || mo.sceneFits.includes('close') ? undefined
     : sceneRow({ rows: contentRows, content: libContent, roles: meta.roles || [], avoid: meta.avoidRows || [] });
-  let motion = keep ? keptMotion(keep) : dealMotion([]);
+  // (the earlier plan's scene sits out: item 7)
+  const earlierScene = earlier?.bigKind === 'scene' && earlier.big ? [earlier.big] : [];
+  let motion = keep ? keptMotion(keep) : dealMotion(earlierScene);
   for (const tried = []; !keep && motion.scene && contentRows.length && tried.length < 6 && sceneRowOf(motion, sceneMetaOf(motion.scene)) === null;) {
     tried.push(motion.scene);
-    motion = dealMotion(tried);
+    motion = dealMotion([...earlierScene, ...tried]);
   }
   const sceneHero = motion.sceneFits.includes('hero');
   const sceneClose = motion.sceneFits.includes('close');
@@ -1196,14 +1215,14 @@ if (cmd === 'deal') {
       sceneAfter = { row: nextRow, ground: 'ground-inverse' };
     }
   }
-  const library = keep?.patterns || dealLibrary({ kind: page, rows: sceneAt ? contentRows.filter(r => r.id !== sceneAt) : contentRows, content: libContent, temper, rand: rng(seed + ':library'), recent: (h.patterns || []).slice(-24), last: Array.isArray(h.patternsLast) ? h.patternsLast : [], manifest: kitSections, secondGround, scene: !!motion.scene, order: contentRows.map(r => r.id), sceneRow: sceneAt });
+  const library = keep?.patterns || dealLibrary({ kind: page, rows: sceneAt ? contentRows.filter(r => r.id !== sceneAt) : contentRows, content: libContent, temper, rand: rng(seed + ':library'), recent: (h.patterns || []).slice(-24), last: [...(Array.isArray(h.patternsLast) ? h.patternsLast : []), ...(earlier?.big && earlier.bigKind !== 'scene' ? [earlier.big] : [])], manifest: kitSections, secondGround, scene: !!motion.scene, order: contentRows.map(r => r.id), sceneRow: sceneAt });
   // the page's one big moment (SKILL.md rule 5, the peak): the dealt scene, else a kit section that holds its stage
   // (manifest "big"), on the row that suits it. Every page gets one, whatever its temper (r10: 0 scenes on 10 pages)
   let big = keep ? keep.big || null : null;
   if (!keep) {
     if (motion.scene) big = { kind: 'scene', id: motion.scene, ...(sceneAt ? { row: sceneAt } : {}), ...(sceneAfter ? { after: sceneAfter } : {}), third: motion.sceneThird || 'middle', hold: Math.min(3, motion.sceneHold || 1), ...(motion.fetch ? { fetch: motion.fetch } : {}) };
     else {
-      const k = dealBig({ kind: page, rows: contentRows, content: libContent, sections: library.sections, manifest: kitSections, rand: rng(seed + ':big'), recent: (h.patterns || []).slice(-24), pinned: library.pinned || [] });
+      const k = dealBig({ kind: page, rows: contentRows, content: libContent, sections: library.sections, manifest: kitSections, rand: rng(seed + ':big'), recent: (h.patterns || []).slice(-24), pinned: library.pinned || [], exclude: earlier?.big && earlier.bigKind !== 'scene' ? [earlier.big] : [] });
       if (k) {
         if (!k.already) {
           const at = library.sections.findIndex(s => s.row === k.row);
@@ -1314,8 +1333,11 @@ if (cmd === 'deal') {
   // the lit ground of a tech page (data-ground on <html>): dealt from the seed and kept in plan.json with the grounds, so a
   // second print and a --story run name the same one (r10 Moss, Harborline: it changed on every print)
   if (techPage && layout.grounds) layout.grounds.lit = layout.grounds.lit || ['sand', 'sky', 'sage'][Math.floor(rng(seed + ':lit')() * 3)];
+  // the signature move as copy.md holds it at this deal: recorded, so a later plan in this folder can name it (item 7)
+  const signatureLine = (() => { try { return (fs.readFileSync(path.join(dir, 'copy.md'), 'utf8').match(/^Signature:[ \t]*(#[^|\r\n]+\|[^\r\n]{10,})$/m) || [])[1] || ''; } catch { return ''; } })();
+  const signatureOwn = signatureLine && !/<[^>]+>/.test(signatureLine) ? signatureLine.trim() : '';
   const plan = {
-    rhythm,
+    rhythm, ...(signatureOwn ? { signature: signatureOwn } : {}),
     actionColour, footerWordmark, headline, ...(requestedMascot ? {mascot: placements} : {}), ...(shows ? {shows} : {}),
     version: '2.5.4', kind: page, pageType, trade: trade || null, temper, temperWhy, sections, palette: artPalette ? "art" : palette.id, type: type.id,
     hero: hero.id, ...(variant ? {heroVariant:variant} : {}), ...(form ? { heroForm: form } : {}), heroScale, ...(heroAlign ? { heroAlign } : {}), heroPeek: peek, heroBook: book, ...(book && bookPlace ? { bookPlace } : {}), entrance: entrance.id, reveals, nav: layout.nav, footer: layout.footer,
@@ -1336,6 +1358,7 @@ if (cmd === 'deal') {
   const line = (name, value) => console.log('  ' + name.padEnd(13) + value);
   if (artNote) line('art', artNote);
   line('kind', page + ' · page type ' + pageType + (trade ? ' · trade ' + trade : '') + ' · ' + sections + ' sections · ' + FIT[page].tones.join('/') + ' · ' + (techPage ? 'WebGL available' : 'no WebGL'));
+  if (earlier) line('earlier', 'this folder held the plan of ' + earlier.at.slice(0, 16).replace('T', ' ') + ' (seed ' + earlier.seed + ')' + (earlier.built ? ', built (the gate ran on it)' : '') + ': hero ' + earlier.hero + (earlier.heroForm ? ' (' + earlier.heroForm + ')' : '') + ', signature ' + (earlier.signature ? '"' + earlier.signature.slice(0, 100) + '"' : 'not recorded') + ', big moment ' + (earlier.big || 'none') + '. This deal stays away from them: ' + (hero.id === earlier.hero && (form || null) === earlier.heroForm ? 'the hero is the same (the only one this material takes)' : 'hero ' + hero.id + (form ? ' (' + form + ')' : '')) + ', big moment ' + (big?.id || 'none') + (big?.id && big.id === earlier.big ? ' (the only one that fits)' : '') + '; write a signature of its own.');
   line('rhythm', rhythm.id + ' (one of the kind\'s ' + rhythm.of + ' orders, dealt): ' + rhythm.usualSections + ' ± 2 sections when supported: ' + rhythm.sequence.map((family,i) => family + ' (' + rhythm.widths[i] + ')').join(' → '));
   line('widths', rhythm.rules + (physical ? ' Set data-physical on html. Draw the object with illustrate or use the picture ladder. Give it five of twelve columns or more and 420px height. At 1440px start copy within 200px below navigation when the hero is shorter than the viewport.' : ''));
   if (rows.length) line('mapped', rhythm.mapped.map(({subject,family,width}) => subject + ' (' + family + ', ' + width + ')').join(' → '));
@@ -1360,8 +1383,9 @@ if (cmd === 'deal') {
   // flag still shapes the centred hero's window when the deal gives that hero)
   // the signature move is written before the deal (SKILL.md step 3): the plan reads it back, or says it is missing
   // (r8: the order of steps let a builder write it after the deal, while the plan said "before the build")
-  const signatureLine = (() => { try { return (fs.readFileSync(path.join(dir, 'copy.md'), 'utf8').match(/^Signature:[ \t]*(#[^|\r\n]+\|[^\r\n]{10,})$/m) || [])[1] || ''; } catch { return ''; } })();
-  line('signature', (signatureLine && !/<[^>]+>/.test(signatureLine) ? 'from .taste-skill/copy.md: ' + signatureLine.trim().slice(0, 140) + '. Build that section first.' : 'not written yet: SKILL.md step 3 asks for it before the deal. Write it now, before any section is built, as one line in .taste-skill/copy.md: Signature: #<section id> | <the one thing a visitor will remember, from the brief and your own idea, not from a list> | <how: the craft moves and tools it takes>.') + ' Mark that section data-signature. It may bend this frame (its own layout, ground, scale, or motion within references/motion.md) and is finished to the bar of its pair before anything else is polished.');
+  // copy.md still holding the earlier plan's signature asks for a new one (item 7)
+  if (earlier?.signature && signatureOwn && signatureOwn === earlier.signature) line('signature', 'copy.md still holds the earlier plan\'s signature ("' + signatureOwn.slice(0, 100) + '"): write a new Signature line for this page, on another section and another move, before the build.');
+  else line('signature', (signatureLine && !/<[^>]+>/.test(signatureLine) ? 'from .taste-skill/copy.md: ' + signatureLine.trim().slice(0, 140) + '. Build that section first.' : 'not written yet: SKILL.md step 3 asks for it before the deal. Write it now, before any section is built, as one line in .taste-skill/copy.md: Signature: #<section id> | <the one thing a visitor will remember, from the brief and your own idea, not from a list> | <how: the craft moves and tools it takes>.') + ' Mark that section data-signature. It may bend this frame (its own layout, ground, scale, or motion within references/motion.md) and is finished to the bar of its pair before anything else is polished.');
   line('copy first', '.taste-skill/copy.md from references/copy.md. Lint it with node ' + ref + '/scripts/copy-lint.mjs .taste-skill/copy.md');
   if (artPalette) line('palette','art, type ' + type.id + ': take the grounds, ink and action colour from the artwork (the game world you draw, or the client’s). Run node '+ref+'/scripts/start.mjs brand --page '+page+' --type '+type.id+' --temper '+temper+' --bg "<art ground>" --surface "<second ground>" --ink "<reading ink>" --accent "<action colour>"');
   else line('palette', palette.id + ', type ' + type.id + ': node ' + ref + '/scripts/start.mjs css --page ' + page + ' --palette ' + palette.id + ' --type ' + type.id + ' --radius ' + (placePage ? 'sharp' : 'soft') + (expressive ? ' --temper ' + temper : '') + ' --action-colour ' + actionColour + ' --history ' + histFile.split(path.sep).join('/'));

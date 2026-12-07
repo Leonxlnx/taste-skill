@@ -710,6 +710,40 @@ ok('pattern-check: built or swapped passes; missing, empty, unbuilt swap and unk
   fs.rmSync(pd, { recursive: true, force: true });
   ok(`pricing by plan count: ${pricing.length} pricing kit sections each name their count; one price ${seen['software:1'].length} plan tables (a one-price section of a fragment always), two plans ${seen['software:2'].join(', ')}, three ${seen['software:3'].join(', ')}, no count ${seen['software:any'].length} sections; the row's words win; the PLAN prints the line of the count`);
 }
+// deal-2 item 7: a repeated client. A plan replacing an earlier plan in the same folder prints the earlier hero,
+// signature and big moment (plan.json records the signature copy.md held), and deals away from them, also when the
+// folder's histories are gone; copy.md still holding the earlier signature is asked for a new one; a kept deal prints none
+{
+  const rd = fs.mkdtempSync(path.join(temp, 'repeat-'));
+  const planR = (seed, ...extra) => { const r = spawnSync(process.execPath, [path.join(root, 'scripts/start.mjs'), 'plan', '--seed', seed, '--no-recent', '--page', 'software', '--trade', 'saas', '--has', 'ui', ...extra], { cwd: rd, encoding: 'utf8', windowsHide: true, timeout: 90000 }); assert.equal(r.status, 0, r.stderr); return { out: r.stdout, p: JSON.parse(fs.readFileSync(path.join(rd, '.taste-skill/plan.json'), 'utf8')) }; };
+  const first = planR('repeat-0');
+  assert.ok(!/^  earlier /m.test(first.out), 'a first plan in a fresh folder names an earlier one');
+  const sig = '#view | the board fills the screen as the week runs past';
+  fs.writeFileSync(path.join(rd, '.taste-skill/copy.md'), 'Signature: ' + sig + '\n');
+  const kept = planR('repeat-0');
+  assert.ok(!/^  earlier /m.test(kept.out), 'a kept deal names an earlier plan');
+  assert.equal(kept.p.signature, sig, 'plan.json does not record the signature copy.md holds');
+  let prev = kept.p; const heroes = [prev.hero], bigs = [prev.big?.id];
+  for (let i = 1; i <= 4; i++) {
+    // from the second repeat on, the folder's histories are gone: only plan.json remembers
+    if (i > 1) for (const f of ['history.json', 'layout-history.json']) fs.rmSync(path.join(rd, '.taste-skill', f), { force: true });
+    const { out, p } = planR('repeat-' + i, '--redeal');
+    const line = out.match(/^  earlier +(.*)$/m)?.[1] || '';
+    assert.ok(line.includes('hero ' + prev.hero), 'the earlier line does not name the earlier hero ' + prev.hero + ': ' + line);
+    assert.ok(line.includes('big moment ' + (prev.big?.id || 'none')), 'the earlier line does not name the earlier big moment: ' + line);
+    assert.ok(line.includes('"' + sig), 'the earlier line does not name the earlier signature: ' + line);
+    assert.notEqual(p.hero, prev.hero, 'repeat ' + i + ': the earlier hero ' + prev.hero + ' dealt again');
+    assert.notEqual(p.big?.id, prev.big?.id, 'repeat ' + i + ': the earlier big moment ' + prev.big?.id + ' dealt again');
+    assert.match(out, /^  signature +copy\.md still holds the earlier plan's signature/m, 'repeat ' + i + ': the plan does not ask for a new signature');
+    heroes.push(p.hero); bigs.push(p.big?.id); prev = p;
+  }
+  // a new signature in copy.md is taken as this page's
+  fs.writeFileSync(path.join(rd, '.taste-skill/copy.md'), 'Signature: #price | one price set large beside the button that buys it\n');
+  const fresh = planR('repeat-5', '--redeal');
+  assert.match(fresh.out, /^  signature +from \.taste-skill\/copy\.md: #price/m);
+  fs.rmSync(rd, { recursive: true, force: true });
+  ok(`a repeated client: the plan names the earlier hero, signature and big moment and deals away from them, histories gone or not (heroes ${heroes.join(', ')}; big moments ${bigs.join(', ')}); the earlier signature in copy.md asks for a new one; a kept deal names none`);
+}
 // one more section keeps the deal (r11 Pebble: re-running the plan with one more section dealt everything again); another
 // input still deals a new one
 {

@@ -394,7 +394,8 @@ export function sceneRow({ rows, content = {}, roles = [], avoid = [] }) {
 // row that is not bound to one kind of content (prices, questions, a form), in place of that row's pattern.
 // pinned: the rows that hold a pinned stage of the deal (dealLibrary's pinned); the big section stands on none beside
 // them, the row it takes excepted (its pattern gives way)
-export function dealBig({ kind, rows, content, sections = [], manifest = [], rand, recent = [], pinned = [] }) {
+// exclude: the big sections that sit out while another fits (the folder's earlier plan's: start.mjs, deal-2 item 7)
+export function dealBig({ kind, rows, content, sections = [], manifest = [], rand, recent = [], pinned = [], exclude = [] }) {
   const L = loadLibrary();
   const kitForm = m => m.form || KIT_FORMS[m.id] || L.byId.get(m.id)?.form || null;
   const kits = (Array.isArray(manifest) ? manifest : []).filter(m => m && m.id && m.big && kitFits(m, kind, content));
@@ -417,6 +418,7 @@ export function dealBig({ kind, rows, content, sections = [], manifest = [], ran
     if (row) pool.push([{ m, row, f }, (own ? 2 : 1) * (recent.includes(m.id) ? 0.3 : 1)]);
   }
   if (!pool.length) return null;
+  if (exclude.length && pool.some(([x]) => !exclude.includes(x.m.id))) pool.splice(0, pool.length, ...pool.filter(([x]) => !exclude.includes(x.m.id)));
   let t = rand() * pool.reduce((n, x) => n + x[1], 0), pick = pool[pool.length - 1][0];
   for (const x of pool) if ((t -= x[1]) <= 0) { pick = x[0]; break; }
   const { m, row, f } = pick;
