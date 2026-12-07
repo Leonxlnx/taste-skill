@@ -1,8 +1,8 @@
 {
  "note": "The small building blocks the skill ships, one line each, for an own idea (idea-check.mjs, library.mjs blocks). Written by scripts/blocks-index.mjs from the files themselves; never edit by hand, run it again after a section, attribute, part or example is added.",
- "count": 521,
+ "count": 520,
  "types": {
-  "section": 296,
+  "section": 295,
   "recipe": 42,
   "scene": 40,
   "moment": 18,
@@ -7921,35 +7921,6 @@
    ],
    "form": "menu-offer",
    "needs": []
-  },
-  {
-   "id": "sec-booking-band-bar-results-below",
-   "type": "section",
-   "does": "The search and its answer in one section, made to stand right under a hero: a short dark band with a one-line heading, the terms beside it and one joined light bar across the...",
-   "keywords": [
-    "form",
-    "grid",
-    "photo",
-    "price",
-    "booking",
-    "band",
-    "result",
-    "search",
-    "answer",
-    "stand",
-    "right",
-    "hero",
-    "short",
-    "dark"
-   ],
-   "where": "assets/sections/sec-booking-band-bar-results-below.html",
-   "fits": [
-    "place"
-   ],
-   "form": "booking",
-   "needs": [
-    "photos"
-   ]
   },
   {
    "id": "sec-booking-pass-radio-lists",
