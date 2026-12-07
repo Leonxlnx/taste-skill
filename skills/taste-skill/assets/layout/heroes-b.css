@@ -17,6 +17,7 @@
   --hb-h1-arc: calc(var(--ly-scale) * clamp(34px, 2.095vw + 25.83px, 56px));          /* 56 / 34: centred-tile-arc */
   --hb-h1-scatter: calc(var(--ly-scale) * clamp(42px, 5.143vw + 21.94px, 96px));      /* 96 / 42: centred-scatter */
   --hb-h1-giant: clamp(150px, 36vw, 560px);                                            /* 520 at 1440, 140 on a phone: giant-word-behind (the word fills the width; no pairing scale) */
+  --hb-h1-doors: calc(var(--ly-scale) * clamp(40px, 2.667vw + 29.6px, 68px));         /* 68 / 40: door-row */
 }
 
 /* The quiet-page rule in layout.css (:root:not([data-temper=lively|loud]) .hero h1) sets every hero headline to
@@ -468,4 +469,55 @@ main > .hero--giant-word-behind { height: var(--vh100, 100svh); min-height: 640p
   :root .hero.hero--giant-word-behind h1.hb-giant__word { margin-bottom: 12%; }
   .hb-giant__obj { grid-row: 1; }
   .hb-giant__buy { justify-content: space-between; }
+}
+
+/* ------------------------------------------------------------ door-row
+   A head row and a row of doors on the hero's foot. The head: the h1 on columns 1-7 (68px, two lines), and beside it
+   on columns 8-12, standing on the h1's last line, one line and two buttons. The foot: four doors across the
+   container, one per part of the offer, each a link: a small photograph (4:3, the kit radius), a 17px title with an
+   arrow that moves 4px on hover, and one 15px line in grey. No borders, no boxes, no shadow; the row is a [data-list]
+   (its words are not running text). Under 1280 the head stacks (the h1 across, the line and buttons under it on one
+   row); a portrait tablet keeps two doors a row; a phone makes them a list of 72px rows (the picture 72 x 56 at the
+   left), the head stacked over it. */
+main > .hero--door-row { height: var(--vh100, 100svh); min-height: 700px; padding: var(--nav) 0 0; }
+.hero--door-row > .wrap { height: 100%; }
+.hb-doors { height: 100%; display: flex; flex-direction: column; justify-content: space-between; padding-block: clamp(var(--s-7), 19vh, 192px) var(--s-6); gap: var(--s-8); }
+.hb-doors__head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; }
+:root .hero.hero--door-row h1 { grid-column: 1 / span 7; font-size: var(--hb-h1-doors); line-height: 1.04; width: auto; max-width: 11.5em; text-wrap: balance; }
+.hb-doors__side { grid-column: 8 / span 5; display: grid; gap: var(--s-5); padding-bottom: .35em; }
+.hero--door-row .hero__lead { margin: 0; max-width: 28em; }
+.hero--door-row .btn-row { margin: 0; }
+.hb-doors__row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); margin: 0; padding: 0; list-style: none; }
+.hb-door { display: grid; gap: var(--s-3); color: var(--ink); text-decoration: none; }
+.hb-door > img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: var(--ly-pos, 50% 50%); border-radius: var(--r-md); }
+.hb-door__text { display: grid; gap: 2px; }
+.hb-door__title { display: inline-flex; align-items: center; gap: var(--s-2); font-size: 17px; font-weight: 600; line-height: 1.35; }
+.hb-door__title svg { width: 16px; height: 16px; flex: none; transition: translate var(--dur) var(--ease); }
+.hb-door:hover .hb-door__title svg, .hb-door:focus-visible .hb-door__title svg { translate: 4px 0; }
+.hb-door:hover .hb-door__title { text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+.hb-door__line { font-size: 15px; line-height: 1.45; color: var(--muted); }
+@media (max-width: 1279px) {   /* the head stacks: the h1 across the container, the line and buttons under it */
+  .hb-doors { gap: var(--s-6); padding-top: var(--s-7); }
+  .hb-doors__head { row-gap: var(--s-5); }
+  :root .hero.hero--door-row h1, .hb-doors__side { grid-column: 1 / -1; }
+  :root .hero.hero--door-row h1 { max-width: 14em; }
+  .hb-doors__side { padding-bottom: 0; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; }
+  .hb-doors__side > .hero__lead { grid-column: 1 / span 6; }
+  .hb-doors__side > .btn-row { grid-column: 8 / span 5; }   /* the buttons on column 8, the page's split line */
+}
+@media (max-width: 1023px) {
+  main > .hero--door-row { height: auto; min-height: var(--vh100, 100svh); max-height: none; }   /* a 320 phone: the doors run on, never into the next section */
+  .hb-doors { min-height: calc(var(--vh100, 100svh) - var(--nav)); }
+  .hb-doors__side { grid-template-columns: 1fr; }
+  .hb-doors__side > :is(.hero__lead, .btn-row) { grid-column: 1; }
+  .hb-doors__row { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-6); }
+}
+@media (max-width: 639px) {
+  .hb-doors { padding-block: var(--s-6) var(--s-5); gap: var(--s-6); }
+  .hero--door-row .btn-row { flex-direction: column; align-items: stretch; }
+  .hb-doors__row { grid-template-columns: 1fr; gap: 0; }
+  .hb-door { grid-template-columns: 72px minmax(0, 1fr); align-items: center; column-gap: var(--s-4); min-height: 72px; padding-block: var(--s-2); }
+  .hb-door > img { width: 72px; height: 56px; aspect-ratio: auto; border-radius: var(--r-sm); }
+  .hb-door__title { font-size: 16px; }
+  .hb-door__line { font-size: 14px; }
 }

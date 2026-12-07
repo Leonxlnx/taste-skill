@@ -777,6 +777,69 @@
    "aligns": [
     "centre"
    ]
+  },
+  {
+   "id": "door-row",
+   "name": "A head row over a row of doors",
+   "from": "Software, developer tools, studios, game makers, finance and trades that put the headline and its buttons at the top and give the hero's foot to a row of three to six small doors, one for each part of the offer",
+   "demo": "hero-door-row.html",
+   "job": "The h1 (68px, two lines) on columns 1-7 with one line and two buttons beside it on columns 8-12, standing on its last line; on the hero's foot a row of four doors across the container, each a link: a small photograph or one-colour icon, a short title with an arrow and one line. No borders, no boxes.",
+   "types": {
+    "service": 3,
+    "software": 3,
+    "gaming": 2,
+    "product": 1,
+    "place": 1
+   },
+   "needs": [],
+   "avoid": [],
+   "h1": {
+    "token": "--hb-h1-doors",
+    "size": [
+     68,
+     40
+    ],
+    "leading": 1.04,
+    "lines": [
+     2,
+     3
+    ],
+    "maxChars": 40
+   },
+   "grid": {
+    "head": "a 12-column row: the h1 on columns 1-7 (68px, two lines, at most 11.5em), and on columns 8-12, standing on the h1's last line (align-items: end), one line of 20px and two buttons; under 1280 the head stacks (the h1 across, the line on columns 1-6 and the buttons from column 8)",
+    "doors": "a ul[data-list] of four links across the container on the hero's foot, a gutter apart: a 4:3 photograph with the kit radius, a 17px title in 600 with an arrow (4px on hover), one 15px line in grey; no border, box or shadow",
+    "rhythm": "the head from 19% of the screen down, the doors on the foot 24px above the fold (justify-content: space-between)",
+    "below": "a portrait tablet: two doors a row; a phone: four rows of at least 72px (the picture 72 x 56 at the left), the buttons stacked; the hero grows past a 320 phone instead of running into the next section"
+   },
+   "at1440": {
+    "hero": "900px tall.",
+    "h1": "72px on 2 lines (68 x the pairing's 1.06). Box 737 x 150px at x 80, y 243.",
+    "side": "the line (2 lines, 519 wide) and two 44px buttons from x 841, ending on the h1's last line.",
+    "doors": "four 302px doors from about y 580 to 865, pictures 302 x 226."
+   },
+   "at390": {
+    "hero": "844px tall.",
+    "h1": "42px on 3 lines. Box 342 x 132px at x 24, y 88.",
+    "actions": "the primary button full width, the second under it.",
+    "doors": "four rows of 72px from about y 560."
+   },
+   "moment": "the dealt entrance (rise: the head, then the row); a door's arrow moves 4px on hover",
+   "moments": [],
+   "grounds": [],
+   "effects": [],
+   "mistakes": [
+    "doors as boxed cards with borders and shadows",
+    "six doors of words only: a picture or an icon on each",
+    "doors that repeat the nav word for word: name the parts of the offer, each with its own line",
+    "more than one line under a door's title"
+   ],
+   "scales": [
+    "quiet"
+   ],
+   "aligns": [
+    "left"
+   ]
   }
  ]
 }
