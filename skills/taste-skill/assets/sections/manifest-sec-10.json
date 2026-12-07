@@ -275,5 +275,29 @@
    "scroll:sticky screen"
   ],
   "summary": "At the left four partners as rows that open one at a time; at the right from column eight the product's own connection screen in a thin frame, which stays in view and shows the open partner: a connected dot, three synced items with counts and the last sync."
+ },
+ {
+  "id": "sec-security-photo-tile-beside-seal-tile",
+  "file": "assets/sections/sec-security-photo-tile-beside-seal-tile.html",
+  "kinds": [
+   "place",
+   "food",
+   "hospitality",
+   "health"
+  ],
+  "form": "security",
+  "needs": {
+   "photos": 1,
+   "seals": "3, each a short mark (a grade, a word, a year), the body that gave it and two words",
+   "words": "a heading and two claims with one line each",
+   "demoPhotos": [
+    "assets/photos/img/m61664694-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger"
+  ],
+  "summary": "Two tiles of one size side by side, each with a short claim and one line under it: a surface panel holding three seals set in type (a ring with the grade, word or year, the body that gave it) and a photograph of the work."
  }
 ]

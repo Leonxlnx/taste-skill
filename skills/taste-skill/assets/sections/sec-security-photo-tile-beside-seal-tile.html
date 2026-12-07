@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-security-photo-tile-beside-seal-tile</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-security-photo-tile-beside-seal-tile: a heading, then two tiles of one size side by side, each with a short claim and one line
+   under it. The right tile is a photograph of the work; the left tile is a surface panel holding three seals set in
+   type: a ring with the mark given (a grade, a word, a year), the body that gave it and one line. What the house
+   does stands under a picture, what others certified stands under the seals. On a phone: photograph and its words,
+   then the seals in a row of three and their words. For a bakery, a kitchen, a school, a clinic: a place that is
+   inspected. */
+[data-pattern="sec-security-photo-tile-beside-seal-tile"] {
+  & h2 { max-width: 14ch; margin-bottom: var(--head-gap); }
+  & .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-5); row-gap: var(--s-5); grid-template-rows: auto auto; }
+  & .tile { display: grid; grid-template-rows: subgrid; grid-row: 1 / span 2; }
+  & .tile:first-child { grid-column: 2; }
+  & .tile:last-child { grid-column: 1; }
+  & figure { margin: 0; border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 3 / 2; }
+  & img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  & .words { display: grid; gap: var(--s-3); align-content: start; }
+  & h3 { font-family: var(--font-display); font-size: clamp(22px, 2.2vw, 30px); line-height: 1.15; font-weight: var(--display-weight, 500); letter-spacing: var(--display-tracking); }
+  & .words p { color: var(--muted); max-width: 40ch; }
+  & .seals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); align-items: center; margin: 0; padding: var(--s-6); list-style: none; border-radius: var(--r-lg); background: var(--surface); aspect-ratio: 3 / 2; }
+  & .seals li { display: grid; justify-items: center; gap: var(--s-4); text-align: center; }
+  & .seals b { display: grid; place-items: center; width: min(112px, 100%); aspect-ratio: 1; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--ink), inset 0 0 0 5px var(--surface), inset 0 0 0 6px var(--line-strong); font-family: var(--font-display); font-size: clamp(20px, 2.2vw, 30px); font-weight: var(--display-weight, 500); font-variant-numeric: tabular-nums; }
+  & .seals span { display: grid; font-weight: 500; }
+  & .seals small { color: var(--muted); font-size: var(--t-small); font-weight: 400; }
+}
+@media (max-width: 899px) {
+  [data-pattern="sec-security-photo-tile-beside-seal-tile"] .tiles { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  [data-pattern="sec-security-photo-tile-beside-seal-tile"] .tile { grid-template-rows: none; grid-row: auto; row-gap: var(--s-5); }
+  [data-pattern="sec-security-photo-tile-beside-seal-tile"] .tile:first-child, [data-pattern="sec-security-photo-tile-beside-seal-tile"] .tile:last-child { grid-column: 1; }
+  [data-pattern="sec-security-photo-tile-beside-seal-tile"] .tile + .tile { margin-top: var(--s-6); }
+  [data-pattern="sec-security-photo-tile-beside-seal-tile"] .seals { aspect-ratio: auto; padding: var(--s-6) var(--s-4); align-items: start; }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-security-photo-tile-beside-seal-tile"] .seals { gap: var(--s-3); padding: var(--s-5) var(--s-3); }
+  [data-pattern="sec-security-photo-tile-beside-seal-tile"] .seals span { font-size: var(--t-small); }
+  [data-pattern="sec-security-photo-tile-beside-seal-tile"] .seals small { font-size: var(--t-label); }
+}
+</style>
+</head>
+<body>
+<main>
+<section id="care" data-pattern="sec-security-photo-tile-beside-seal-tile" class="brand-place ground-base">
+  <div class="wrap">
+    <h2 data-reveal="lines">Baked the careful way</h2>
+    <div class="tiles" data-reveal="stagger">
+      <div class="tile">
+        <figure><img src="../photos/img/m61664694-1200.webp" alt="A baker's hands holding a round loaf in a linen cloth" width="1200" height="800" loading="lazy"></figure>
+        <div class="words">
+          <h3>Three things in every loaf</h3>
+          <p>Flour from two mills we visit, water and salt. The full list hangs by the till.</p>
+        </div>
+      </div>
+      <div class="tile">
+        <ul class="seals">
+          <li><b>5/5</b><span>Food hygiene<small>City, 2026</small></span></li>
+          <li><b>Bio</b><span>Organic flour<small>Since 2019</small></span></li>
+          <li><b>1987</b><span>Bakers' guild<small>Master's shop</small></span></li>
+        </ul>
+        <div class="words">
+          <h3>Inspected, and glad of it</h3>
+          <p>The city checks our kitchen unannounced. Each report is taped to the door.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
