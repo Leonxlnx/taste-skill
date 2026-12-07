@@ -584,3 +584,18 @@ for (const page of ['software', 'tech', 'gaming', 'product', 'service', 'place']
   for (let i = 0; i < 10; i++) { const p = deal('sig-row-' + i); if (p.big?.kind === 'scene') { rowsAfter[p.big.row] = (rowsAfter[p.big.row] || 0) + 1; assert.notEqual(p.big.row, top, 'seed ' + i + ': the scene was dealt to the signature row ' + top); } }
   console.log('ok - the scene keeps off the signature row: without a Signature line the scenes stood on ' + JSON.stringify(rowsBefore) + '; with "Signature: ' + top + '" on ' + JSON.stringify(rowsAfter));
 }
+// one form a page (fix-23 note 24, r13 Kessler: --action contact dealt the split-form hero while --last-section form
+// ended the page on a second form): a page that ends on its own form is never dealt a hero that holds one; without it
+// the form hero stays in the pool
+{
+  const stats = (...extra) => execFileSync(process.execPath, [path.join(root, 'assets/layout/deal.mjs'), '--type', 'service', '--has', 'ground', '--action', 'contact', ...extra, '--stats', '200'], { cwd: dir, encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] }).match(/^fitting heroes: \d+ \((.*)\)$/m)[1].split(', ');
+  assert(stats().includes('split-form'), 'an enquiry page lost the form hero');
+  assert(!stats('--last-section', 'form').includes('split-form'), 'a page ending on its own form was dealt the form hero');
+  const project = fs.mkdtempSync(path.join(dir, 'one-form-'));
+  for (let i = 0; i < 12; i++) {
+    execFileSync(process.execPath, [path.join(root, 'scripts/start.mjs'), 'plan', '--page', 'service', '--has', 'ground', '--action', 'contact', '--last-section', 'form', '--sections', '6', '--seed', 'one-form-' + i, '--redeal', '--no-record'], { cwd: project, encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, TASTE_SKILL_RECENT: 'off' } });
+    const p = JSON.parse(fs.readFileSync(path.join(project, '.taste-skill/plan.json'), 'utf8'));
+    assert.notEqual(p.hero, 'split-form', 'seed ' + i + ': --last-section form and the form hero on one page');
+  }
+  console.log('ok - one form a page: --last-section form (or a dealt close-form) keeps the form hero out of the deal; an enquiry page without it keeps it');
+}

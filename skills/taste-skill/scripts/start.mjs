@@ -1108,7 +1108,10 @@ if (cmd === 'deal') {
     // a kept deal names its hero and form: printed again, never dealt or recorded again
     ...(keep ? ['--hero', keep.hero, ...(keep.heroForm ? ['--form', keep.heroForm] : []), ...(keep.heroScale ? ['--scale', keep.heroScale] : []), ...(keep.heroAlign ? ['--align', keep.heroAlign] : []), ...(keep.heroBook ? ['--book-place', keep.bookPlace || 'foot'] : []), '--no-record'] : typeof opt('hero') === 'string' ? ['--hero', opt('hero')] : []),
     ...(opt('view') === 'wide' ? ['--view','wide'] : []), ...(page === 'gaming' && !assets.has('art') ? ['--illustrate'] : []), '--history', path.join(dir, 'layout-history.json'),
-    ...(action ? ['--action', action] : []), ...(bookingSubject ? ['--booking', bookingSubject] : []), ...(opt('no-record') && !keep ? ['--no-record'] : []),
+    ...(action ? ['--action', action] : []), ...(bookingSubject ? ['--booking', bookingSubject] : []),
+    // the page's one form: a last section of its own takes it, never also a form hero (r13 Kessler); a close-form dealt
+    // after a form hero gives way below
+    ...(!keep && opt('last-section') === 'form' ? ['--last-section', 'form'] : []), ...(opt('no-record') && !keep ? ['--no-record'] : []),
   ]);
   // the headline scale and alignment deal.mjs dealt within the template's (deal-1 item 3): printed, recorded, measured
   const { hero, form, book, bookPlace, peekLine, bookLine, scale: heroScale, align: heroAlign, scaleLine, alignLine, files: heroFiles = {} } = dealtHero;
@@ -1228,6 +1231,10 @@ if (cmd === 'deal') {
   const order = action === 'order';
   // the close is the deck's for every page, an order's too (2.5.4 deal-2: an order always took close-type)
   let close = keep ? keep.close ?? null : closeTaken ? null : layout.close;
+  // one form a page: a hero that holds the enquiry form (needs form: split-form) leaves the close its plain close
+  // (r13 Kessler: the form hero and a second form at the end)
+  const formHero = (hero.needs || []).some(n => String(n).split('|').includes('form'));
+  if (!keep && close === 'close-form' && formHero) close = 'close-type';
   // the close row of the section plan (its last row) and the dealt close agree: one close, one recipe. A close row that
   // shows a subject takes a close with a picture slot (close-split: the panel with the h2, the facts and the button,
   // beside it), one that shows nothing a close without one (close-type). (r9 Fika: an order page was dealt close-type
