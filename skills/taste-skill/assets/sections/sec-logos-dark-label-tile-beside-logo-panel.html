@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-logos-dark-label-tile-beside-logo-panel</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-logos-dark-label-tile-beside-logo-panel: the heading on the wrap's line, then one row of two panels, 24px apart, the same
+   height. Left, on five columns, a dark tile that says whose names these are: how many there are as one figure just
+   under the h2 size, one line on who they are, and a link at its foot. Right, on seven columns, a
+   quiet filled panel holding six customer names in their own lettering, three across and two down, each centred in
+   its cell, still. The tile is the label, so no caption floats over the logos. The two panels arrive in turn
+   (data-reveal="stagger"); a name steps to full ink under the pointer. Under 900px the tile stands above the panel;
+   under 640px the names are two across. The client's logo files go where the lettered names are. */
+[data-pattern="sec-logos-dark-label-tile-beside-logo-panel"] {
+  & .pair { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); }
+  & .tile-dark { grid-column: 1 / span 5; display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-8); min-height: 360px; padding: var(--s-7); border-radius: var(--r-lg); background: var(--ink); color: var(--bg); }
+  & .tile-dark p.count { margin: 0; color: inherit; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: calc(var(--t-h2) * .9); line-height: 1; font-variant-numeric: tabular-nums; }
+  & .tile-dark p:not(.count) { margin-top: var(--s-4); font-size: var(--t-lead); line-height: 1.45; color: color-mix(in oklab, var(--bg) 76%, var(--ink)); max-width: 26ch; }
+  & .tile-dark .m-line { color: inherit; align-self: flex-start; }
+  & .panel { grid-column: 6 / -1; display: grid; align-content: center; padding: var(--s-5); border-radius: var(--r-lg); background: var(--surface); }
+  & .names { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; margin: 0; padding: 0; }
+  & .names li { display: grid; place-items: center; min-height: 148px; font-size: 28px; line-height: 1; white-space: nowrap; color: color-mix(in oklab, var(--ink) 76%, var(--surface)); transition: color var(--m-out) var(--m-ease); }
+  & .names li:hover { color: var(--ink); }
+  & .w1 { font-family: "Fraunces", serif; font-weight: 600; letter-spacing: -.02em; }
+  & .w2 { font-family: "Archivo", sans-serif; font-weight: 800; font-stretch: 70%; text-transform: uppercase; letter-spacing: .02em; }
+  & .w3 { font-family: "Instrument Serif", serif; font-style: italic; font-size: 1.18em; }
+  & .w4 { font-family: "Inter Tight", sans-serif; font-weight: 600; letter-spacing: -.04em; }
+  & .w5 { font-family: "Figtree", sans-serif; font-weight: 400; letter-spacing: .16em; text-transform: uppercase; font-size: .74em; }
+  & .w6 { font-family: "Geist", sans-serif; font-weight: 500; letter-spacing: -.05em; }
+}
+@media (max-width: 1099px) { [data-pattern="sec-logos-dark-label-tile-beside-logo-panel"] { & .names li { font-size: 23px; } & .tile-dark { padding: var(--s-6); } } }
+@media (max-width: 899px) {
+  [data-pattern="sec-logos-dark-label-tile-beside-logo-panel"] { & .pair { gap: var(--s-3); } & .tile-dark, & .panel { grid-column: 1 / -1; } & .tile-dark { min-height: 0; gap: var(--s-7); } & .names li { min-height: 112px; font-size: 26px; } }
+}
+@media (max-width: 639px) { [data-pattern="sec-logos-dark-label-tile-beside-logo-panel"] { & .names { grid-template-columns: repeat(2, minmax(0, 1fr)); } & .panel { padding: var(--s-3); } & .names li { min-height: 88px; font-size: 21px; } & .tile-dark { padding: var(--s-5); } } }
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-logos-dark-label-tile-beside-logo-panel" class="brand-sw ground-base">
+  <div class="wrap">
+    <div class="section-head"><h2 data-reveal="lines">In good company</h2></div>
+    <div class="pair" data-reveal="stagger">
+      <div class="tile-dark">
+        <div><p class="count" data-reveal="count">1,400</p><p>finance teams close their books on Ledgerline, from one-person shops to groups of nine companies.</p></div>
+        <a class="m-line" href="#customers">Read their stories</a>
+      </div>
+      <div class="panel"><ul class="names" aria-label="Customers">
+        <li class="w1">Morrow &amp; Co</li><li class="w2">Nordvik</li><li class="w3">Lumen Dairy</li>
+        <li class="w4">Kestrel Print</li><li class="w5">Pinecrest</li><li class="w6">oakline</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
