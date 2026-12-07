@@ -269,5 +269,27 @@
    "state:swap"
   ],
   "summary": "A centred heading, a three-way switch and one app window on a quiet panel in which only the chosen part is lit while the rest is dimmed; one sentence under the window says what that part does."
+ },
+ {
+  "id": "sec-product-view-skeleton-one-real-part",
+  "file": "assets/sections/sec-product-view-skeleton-one-real-part.html",
+  "kinds": [
+   "software",
+   "tech",
+   "studio"
+  ],
+  "form": "product-view",
+  "needs": {
+   "lead": "about 25 words with two phrases in full ink",
+   "ui": "one real product part of a few lines, set on an outline of the screen around it",
+   "action": "one button"
+  },
+  "motion": [
+   "hover:press",
+   "reveal:clip",
+   "reveal:lines",
+   "reveal:up"
+  ],
+  "summary": "The words left with their key phrases in full ink; right a page drawn only as pale blocks on the surface fill, and on it one real part of the product in full detail, pinned to the block it belongs to."
  }
 ]

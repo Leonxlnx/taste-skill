@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-product-view-skeleton-one-real-part</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-product-view-skeleton-one-real-part: the feature drawn in full on a page drawn in outline. Columns 1 to 5: the h2,
+   a short paragraph whose key phrases are in full ink and the rest in the muted ink, and one button. Columns 7 to 12: a
+   pale wireframe of the customer's web page on the surface fill (blocks in two greys, no words at all) and on it the one
+   real part, a comment thread pinned to the page's button: names, times, two lines, a reply and a resolve control in
+   the UI face, its pin in the accent. The wireframe is drawn open first, the thread rises last. On a phone the words
+   come first and the picture follows; the thread keeps its full size and the wireframe is cropped around it. */
+[data-pattern="sec-product-view-skeleton-one-real-part"] {
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; }
+  & .text { grid-column: 1 / span 5; }
+  & .text > p { margin-top: var(--s-6); max-width: 36ch; font-size: var(--t-lead); color: var(--muted); }
+  & .text > p b { color: var(--ink); font-weight: inherit; }
+  & .text .btn-row { margin-top: var(--s-7); }
+  & .pic { grid-column: 7 / -1; position: relative; margin: 0; }
+  & .wire { display: grid; grid-template-columns: minmax(0, 1fr); align-content: space-between; gap: var(--s-5); aspect-ratio: 1 / 1.02; padding: var(--s-6); border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+  & .wire i { display: block; border-radius: var(--r-sm); background: color-mix(in oklab, var(--ink) 9%, var(--surface)); }
+  & .wire .bar { display: flex; justify-content: space-between; align-items: center; }
+  & .wire .bar i:first-child { width: 72px; height: 14px; }
+  & .wire .bar span { display: flex; gap: var(--s-4); }
+  & .wire .bar span i { width: 44px; height: 10px; }
+  & .wire .heroish { display: grid; gap: var(--s-3); padding-block: var(--s-6) var(--s-4); }
+  & .wire .heroish i:nth-child(1) { width: 78%; height: 28px; background: color-mix(in oklab, var(--ink) 14%, var(--surface)); }
+  & .wire .heroish i:nth-child(2) { width: 62%; height: 28px; background: color-mix(in oklab, var(--ink) 14%, var(--surface)); }
+  & .wire .heroish i:nth-child(3) { width: 54%; height: 10px; margin-top: var(--s-3); }
+  & .wire .heroish .target { width: 132px; height: 40px; margin-top: var(--s-4); border-radius: var(--r-sm); background: color-mix(in oklab, var(--ink) 22%, var(--surface)); box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); }
+  & .wire .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); }
+  & .wire .cards i { aspect-ratio: 4 / 3; }
+  & .thread { position: absolute; left: 34%; top: 48%; width: min(340px, 62%); display: grid; gap: var(--s-4); padding: var(--s-5); border-radius: var(--r-md); background: var(--bg);
+    box-shadow: 0 1px 2px rgb(0 0 0 / .08), 0 18px 40px -18px rgb(0 0 0 / .3); font-size: 13px; line-height: 1.45; }
+  & .thread::before { content: ""; position: absolute; left: -9px; top: 14px; width: 16px; height: 16px; border-radius: 50% 50% 50% 0; background: var(--accent); rotate: 45deg; }
+  & .who { display: flex; align-items: center; gap: var(--s-3); }
+  & .who b { font-weight: 600; }
+  & .who span { color: var(--muted); }
+  & .av { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--surface); font-size: 12px; font-weight: 600; flex: none; }
+  & .msg > p:last-child { margin-top: var(--s-2); padding-left: 40px; }
+  & .foot { display: flex; justify-content: space-between; align-items: center; gap: var(--s-3); padding-top: var(--s-3); box-shadow: 0 -1px 0 var(--line); }
+  & .foot span { color: var(--muted); }
+  & .foot .resolve { padding: 6px 12px; border-radius: var(--r-sm); background: var(--ink); color: var(--bg); font-weight: 500; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-product-view-skeleton-one-real-part"] .text { grid-column: 1 / span 6; }
+  [data-pattern="sec-product-view-skeleton-one-real-part"] .pic { grid-column: 7 / -1; }
+  [data-pattern="sec-product-view-skeleton-one-real-part"] .thread { left: 18%; width: 76%; }
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-product-view-skeleton-one-real-part"] .cols { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-8); }
+  [data-pattern="sec-product-view-skeleton-one-real-part"] :is(.text, .pic) { grid-column: 1; }
+  [data-pattern="sec-product-view-skeleton-one-real-part"] .wire { aspect-ratio: auto; height: 540px; padding: var(--s-5); }
+  [data-pattern="sec-product-view-skeleton-one-real-part"] .thread { left: 14%; top: 262px; width: 82%; }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-product-view-skeleton-one-real-part" class="brand-studio ground-base">
+<div class="wrap"><div class="cols">
+    <div class="text">
+      <h2 data-reveal="lines">Comments that stay on the button</h2>
+      <p data-reveal="up">With Margin your team <b>comments on the live page</b>, on the very element in question. <b>No screenshots, no tickets</b>, and every thread closes when the fix ships.</p>
+      <div class="btn-row" data-reveal="up"><a class="btn btn--primary" href="#start">Try it on your site</a></div>
+    </div>
+    <figure class="pic" role="img" aria-label="A web page drawn in outline with one real comment thread pinned to its main button">
+      <div class="wire" data-reveal="clip" aria-hidden="true">
+        <div class="bar"><i></i><span><i></i><i></i><i></i></span></div>
+        <div class="heroish"><i></i><i></i><i></i><i class="target"></i></div>
+        <div class="cards"><i></i><i></i><i></i></div>
+      </div>
+      <div class="thread" data-reveal="up">
+        <div class="msg"><p class="who"><span class="av">ID</span><b>Ines Duarte</b><span>2 min</span></p><p>Could this say &ldquo;Book a table&rdquo; instead of &ldquo;Submit&rdquo;?</p></div>
+        <div class="msg"><p class="who"><span class="av">TR</span><b>Tom&aacute;s Reis</b><span>now</span></p><p>Changed. It reads better now.</p></div>
+        <p class="foot"><span>Reply&hellip;</span><span class="resolve">Resolve</span></p>
+      </div>
+    </figure>
+  </div></div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
