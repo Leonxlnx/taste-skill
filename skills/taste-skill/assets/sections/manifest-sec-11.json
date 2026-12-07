@@ -43,5 +43,27 @@
    "state:crossfade"
   ],
   "summary": "The product tours itself: one app window on columns 1 to 9 whose own side bar is the control, its items real tabs that change the main pane; columns 10 to 12 list every part as a short note, the open one in full ink. On a phone the side bar becomes a row of icon tabs on the window's top edge."
+ },
+ {
+  "id": "sec-product-tour-display-word-tabs",
+  "file": "assets/sections/sec-product-tour-display-word-tabs.html",
+  "kinds": [
+   "software",
+   "product",
+   "studio"
+  ],
+  "form": "product-tour",
+  "needs": {
+   "lead": "10-14 words",
+   "list": "3 parts named by one short word each (4-6 letters), the verbs of the product",
+   "ui": "one wide app window with one view per word"
+  },
+  "motion": [
+   "click:tabs",
+   "reveal:lines",
+   "reveal:up",
+   "state:crossfade"
+  ],
+  "summary": "The tabs are the type: a plain h2 and one line, then the product's three parts as three display words of about 150px set across the wrap from edge to edge, the open one in full ink and the others at half; under them one wide app window shows the open part."
  }
 ]

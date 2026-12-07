@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-product-tour-display-word-tabs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-product-tour-display-word-tabs: the tabs are the type. A plain h2 and one line, then the three parts of the
+   product as three words in the display face, about 150px at 1440, set across the wrap from its left line to its right
+   line; the open word stands in full ink, the others at half of it. Under the words one wide app window shows the
+   open part. The words are system.js tabs (a click, the arrows, Home, End); the window's body swaps with a 180ms fade
+   and a word's ink changes over 180ms. Reduced motion and no script: the first part shown, the words still. On a phone
+   the words keep one row at about 52px and the window keeps its text at reading size. Once a page: the words are the
+   section's loud moment. */
+[data-pattern="sec-product-tour-display-word-tabs"] {
+  & .head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  & h2 { grid-column: 1 / span 6; text-wrap: balance; }
+  & .head p { grid-column: 8 / -1; color: var(--muted); font-size: var(--t-lead); }
+  & .words { display: flex; justify-content: space-between; align-items: baseline; margin: var(--s-8) 0 var(--s-7); }
+  & .words [role="tab"] { min-height: 44px; padding: 0; border: 0; background: none; color: color-mix(in oklab, var(--ink) 48%, var(--bg)); font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(52px, 10.5vw, 156px); line-height: .9; cursor: pointer; transition: color var(--m-state) var(--m-ease); }
+  & .words [role="tab"]:hover { color: color-mix(in oklab, var(--ink) 72%, var(--bg)); }
+  & .words [role="tab"][aria-selected="true"] { color: var(--ink); }
+  & .words [role="tab"]:focus-visible { outline: 2px solid var(--action); outline-offset: 6px; border-radius: 6px; }
+  & .ui { display: grid; grid-template-rows: auto 1fr; border-radius: var(--r-md); background: var(--surface); overflow: clip; font-size: 13px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+  & .ui .bar { display: flex; justify-content: space-between; align-items: center; min-height: 48px; padding: 0 var(--s-5); color: var(--muted); }
+  & .ui .bar b { color: var(--ink); font-weight: 600; }
+  & .ui .body { padding: 0 var(--s-5) var(--s-5); }
+  & .ui .page { display: grid; align-content: start; gap: var(--s-4); min-height: 320px; padding: var(--s-7) var(--s-8); border-radius: var(--r-sm); background: var(--bg); }
+  & .ui .doc { max-width: 560px; margin: 0 auto; display: grid; gap: var(--s-4); }
+  & .ui .doc .t { font-family: var(--font-display); font-size: 34px; line-height: 1.1; }
+  & .ui .doc p { font-size: 15px; color: var(--muted); }
+  & .ui .doc mark { background: color-mix(in oklab, var(--accent) 18%, var(--bg)); color: var(--ink); }
+  & .ui .caret { display: inline-block; width: 2px; height: 1.1em; margin-left: 2px; vertical-align: -3px; background: var(--accent); }
+  & .ui .tools { display: flex; gap: var(--s-2); }
+  & .ui .tools span { display: grid; place-items: center; min-width: 32px; height: 32px; padding: 0 var(--s-2); border-radius: 6px; background: var(--surface); color: var(--muted); }
+  & .ui .field { display: grid; grid-template-columns: 120px minmax(0, 1fr); align-items: center; gap: var(--s-4); min-height: 52px; padding: 0 var(--s-4); border-radius: var(--r-sm); background: var(--surface); }
+  & .ui .field span:first-child { color: var(--muted); }
+  & .ui .send { justify-self: end; display: grid; place-items: center; min-height: 40px; padding: 0 var(--s-5); border-radius: 8px; background: var(--accent); color: var(--accent-ink); }
+  & .ui .figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2); }
+  & .ui .fig { display: grid; gap: var(--s-1); padding: var(--s-4) var(--s-5); border-radius: var(--r-sm); background: var(--surface); }
+  & .ui .fig b { font-size: 28px; font-weight: 500; line-height: 1.1; }
+  & .ui .fig span { color: var(--muted); }
+  & .ui .reply { display: grid; grid-template-columns: 140px minmax(0, 1fr) auto; gap: var(--s-4); align-items: center; min-height: 48px; padding: 0 var(--s-4); }
+  & .ui .reply span:nth-child(2) { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+@media (max-width: 899px) {
+  [data-pattern="sec-product-tour-display-word-tabs"] {
+    & .head { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-4); }
+    & :is(h2, .head p) { grid-column: 1; }
+    & .words { margin: var(--s-7) 0 var(--s-6); }
+    & .ui .bar span { display: none; }
+    & .ui .body { padding: 0 var(--s-3) var(--s-3); }
+    & .ui .page { min-height: 0; padding: var(--s-5) var(--s-4); }
+    & .ui .doc .t { font-size: 26px; }
+    & .ui .field { grid-template-columns: 64px minmax(0, 1fr); }
+    & .ui .figs { grid-template-columns: minmax(0, 1fr); }
+    & .ui .fig { grid-template-columns: auto 1fr; align-items: baseline; gap: var(--s-3); }
+    & .ui .reply { grid-template-columns: minmax(0, 1fr) auto; }
+    & .ui .reply span:nth-child(2) { display: none; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-product-tour-display-word-tabs" class="brand-product ground-base">
+<div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">A newsletter from draft to reply</h2>
+      <p data-reveal="up">Letterbox keeps the writing, the list and the answers in one place.</p>
+    </div>
+    <div class="words" role="tablist" aria-label="Parts of Letterbox" data-reveal="up">
+      <button type="button" role="tab" id="lb-t1" aria-selected="true" aria-controls="lb-p1">Write</button>
+      <button type="button" role="tab" id="lb-t2" aria-selected="false" aria-controls="lb-p2">Send</button>
+      <button type="button" role="tab" id="lb-t3" aria-selected="false" aria-controls="lb-p3">Read</button>
+    </div>
+    <div class="ui" data-reveal="up">
+      <p class="bar"><b>Halde roastery letter</b><span>No. 41, draft saved 09:14</span></p>
+      <div class="body m-tab-stack">
+        <div class="page" id="lb-p1" role="tabpanel" aria-labelledby="lb-t1">
+          <div class="doc" role="img" aria-label="The draft of letter 41 in the editor, the cursor at the end of the tasting notes">
+            <div class="tools" aria-hidden="true"><span>H</span><span>B</span><span><i>I</i></span><span>Link</span><span>Photo</span></div>
+            <p class="t">The Huila lot is back</p>
+            <p>Forty bags landed on Monday, and the first roast went out this morning. <mark>Order before Friday</mark> and it ships with the December box.</p>
+            <p>In the cup: red apple, cane sugar and a little cocoa.<span class="caret"></span></p>
+          </div>
+        </div>
+        <div class="page" id="lb-p2" role="tabpanel" aria-labelledby="lb-t2" hidden>
+          <div class="doc" role="img" aria-label="Sending: to 2,381 readers, Tuesday 15 December at 7:30, ready to schedule">
+            <p class="field"><span>To</span><span>All readers, 2,418, without the 37 on pause</span></p>
+            <p class="field"><span>When</span><span>Tue 15 Dec, 07:30, each reader&rsquo;s own time</span></p>
+            <p class="field"><span>Subject</span><span>The Huila lot is back</span></p>
+            <p class="send">Schedule for 2,381</p>
+          </div>
+        </div>
+        <div class="page" id="lb-p3" role="tabpanel" aria-labelledby="lb-t3" hidden>
+          <div class="doc" role="img" aria-label="Letter 40 results: 61 percent opened, 13 percent clicked, 23 replies; the newest three listed">
+            <div class="figs"><p class="fig"><b>61.4%</b><span>Opened</span></p><p class="fig"><b>12.8%</b><span>Clicked</span></p><p class="fig"><b>23</b><span>Replies</span></p></div>
+            <p class="reply"><span>Ines Brandt</span><span>Is the Huila good as espresso?</span><span>08:02</span></p>
+            <p class="reply"><span>Tom Weller</span><span>Two bags for the office, please</span><span>07:51</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+</div>
+</section>
+</main>
+<script type="module" src="../system.js"></script>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
