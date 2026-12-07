@@ -171,5 +171,25 @@
    "reveal:stagger"
   ],
   "summary": "The claim at the left; at the right the certificates as filled rows: a round seal with a line icon, the standard, what it covers, and the document to ask for at the far right."
+ },
+ {
+  "id": "sec-security-terminal-prompt",
+  "file": "assets/sections/sec-security-terminal-prompt.html",
+  "kinds": [
+   "software",
+   "tech"
+  ],
+  "form": "security",
+  "needs": {
+   "prompt": "one real permission prompt of the product, three answers",
+   "words": "a heading, one line, three controls with a line each"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "enter:the terminal's lines arrive 80ms apart, once"
+  ],
+  "summary": "A deep section: a centred heading, one terminal in which the product asks before it acts, three short columns of controls under it."
  }
 ]
