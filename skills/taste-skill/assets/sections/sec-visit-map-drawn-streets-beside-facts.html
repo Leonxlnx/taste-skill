@@ -23,8 +23,10 @@
   & .map path { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1.2s var(--m-ease); }
   & .map .wide { stroke-width: 5; }
   & .map .water { stroke-width: 34; opacity: .32; stroke-linecap: butt; }
-  & .pin { position: absolute; left: var(--x, 38%); top: var(--y, 44%); display: flex; align-items: center; gap: var(--s-2); translate: -9px -50%; color: var(--ink); font-weight: 500; white-space: nowrap;
-    transition: left var(--m-in, 600ms) var(--m-ease), top var(--m-in, 600ms) var(--m-ease); }
+  /* the pin is a layer the map's size, moved by translate (its own size is the map's, so --x and --y are the map's
+     percentages): it travels without a layout property animating; the map clips the layer's far side */
+  & .pin { position: absolute; inset: 0; margin: -9px 0 0 -9px; display: flex; align-items: flex-start; gap: var(--s-2); translate: var(--x, 38%) var(--y, 44%); color: var(--ink); font-weight: 500; white-space: nowrap; pointer-events: none;
+    transition: translate var(--m-in, 600ms) var(--m-ease); }
   & .pin::before { content: ""; width: 18px; height: 18px; border-radius: 999px; background: var(--accent); box-shadow: 0 0 0 5px color-mix(in oklab, var(--ink) 5%, var(--bg)); }
   & .pin span { padding: 4px 10px; border-radius: var(--r-sm); background: var(--ink); color: var(--bg); font-size: var(--t-small); }
   & .pin span + span { display: none; }
