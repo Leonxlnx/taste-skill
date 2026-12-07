@@ -795,5 +795,23 @@
    "scroll:marquee (28px a second, stops under the pointer, wraps without motion)"
   ],
   "summary": "A centred heading, one line and a button; under them one row of line drawings of the trade's objects in a quiet tone that drifts sideways, cut by both screen edges."
+ },
+ {
+  "id": "sec-events-release-beside-notes",
+  "file": "assets/sections/sec-events-release-beside-notes.html",
+  "kinds": [
+   "software",
+   "tech"
+  ],
+  "form": "events",
+  "needs": {
+   "words": "a headline of what changed, a version and date line, a button, the upgrade command; 2-3 notes, each a one-word kind and one line"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger"
+  ],
+  "summary": "On a surface ground: the headline of what changed, the version and date, a button and the upgrade command at the left; three short notes (a kind and one line each) at the right."
  }
 ]
