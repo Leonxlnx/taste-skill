@@ -9,28 +9,30 @@
 <link rel="stylesheet" href="../motion/motion.css">
 <link rel="stylesheet" href="../sections/sections.css">
 <style data-part>
-/* nav-action-stays: nothing here has a bar or a ground. The row (name, links) is fixed and fades once the page has
-   moved 100px (data-scrolled); the pill and the round menu button sit in their own fixed corner and stay. Until then
-   the menu button is hidden at 1024 and up: the links are in the row. */
+/* nav-action-stays: header.nav (the name is the .nav__logo the gate reads the mark from), no ground at the top of the
+   page: the name, the links and the action at the right. Once the page has moved 100px (data-scrolled) the row takes
+   the page ground as one band across the screen, so nothing fixed floats over the text below it; the links fade out
+   and a round menu button takes their place beside the action, which stays (it brings the links back as a small
+   dropdown). Until then the menu button is hidden at 1024 and up: the links are in the row. The action is the page's
+   own primary button, in the look data-buttons gives every button. */
 [data-part="nav-action-stays"] {
-  position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--nav); color: var(--ink); pointer-events: none;
+  position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--nav); background: transparent; color: var(--ink); pointer-events: none; transition: background-color 200ms var(--m-ease);
+  &[data-scrolled] { background: var(--bg); pointer-events: auto; }
   & .as { position: relative; height: 100%; display: flex; align-items: center; gap: var(--s-8); }
   & .as > * { pointer-events: auto; }
-  & :is(.as__name, .as__row) { transition: opacity 200ms var(--m-ease), visibility 0s; }
-  &[data-scrolled] :is(.as__name, .as__row) { opacity: 0; visibility: hidden; transition: opacity 200ms var(--m-ease), visibility 0s linear 200ms; }
-  & .as__name { display: inline-flex; align-items: center; min-height: 44px; font: var(--display-weight) 28px/1 var(--font-display); letter-spacing: var(--display-tracking); }
+  & .as__row { transition: opacity 200ms var(--m-ease), visibility 0s; }
+  &[data-scrolled] .as__row { opacity: 0; visibility: hidden; transition: opacity 200ms var(--m-ease), visibility 0s linear 200ms; }
+  & .as__name { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; font: var(--display-weight) 28px/1 var(--font-display); letter-spacing: var(--display-tracking); white-space: nowrap; }
   & .as__row { display: flex; gap: var(--s-6); }
-  & .as__row a { position: relative; display: inline-flex; align-items: center; height: 44px; font-size: 15px; font-weight: 500; }
+  & .as__row a { position: relative; display: inline-flex; align-items: center; height: 44px; font-size: 15px; font-weight: 500; white-space: nowrap; }
   & .as__row a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 10px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform var(--m-state) var(--m-ease); }
   & .as__row a:is(:hover, :focus-visible)::after { transform: scaleX(1); }
   & .as__stay { position: relative; margin-left: auto; display: flex; align-items: center; gap: var(--s-2); }
-  & .as__stay .btn { border-radius: 999px; padding-inline: var(--s-5); }
-  & .menu-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none; padding: 0; border: 1px solid var(--line-strong); border-radius: var(--r-btn); background: transparent; color: inherit; cursor: pointer; }
+  & .menu-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none; padding: 0; border: 1px solid transparent; border-radius: 50%; background: var(--surface); color: inherit; cursor: pointer; transition: opacity 200ms var(--m-ease), visibility 0s; }
   & .menu-btn svg { width: 18px; height: 18px; overflow: visible; }
   & .menu-btn path { stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; transform-origin: 9px 9px; transition: transform var(--m-state) var(--m-ease); }
   & .menu-btn[aria-expanded="true"] path:first-child { transform: translateY(3.5px) rotate(45deg); }
   & .menu-btn[aria-expanded="true"] path:last-child { transform: translateY(-3.5px) rotate(-45deg); }
-  & .menu-btn { border-radius: 50%; border-color: transparent; background: var(--surface); transition: opacity 200ms var(--m-ease), visibility 0s; }
   & .as__stay .menu-btn { order: -1; }
   /* the dropdown: a small card under the corner, on the inverse ground */
   & .as__panel { position: absolute; top: calc(100% + var(--s-2)); right: 0; width: 280px; padding: var(--s-4) var(--s-5) var(--s-5); border-radius: var(--r-lg); background: var(--bg); color: var(--ink); }
@@ -48,15 +50,16 @@
     & .as__panel { width: min(320px, 100vw - 2 * var(--gut)); }
   }
 }
-/* a phone: a pill floating over running text would cut its lines, so the row is a plain bar there once the page moves */
-@media (max-width: 767px) {
-  [data-part="nav-action-stays"] { transition: background-color 200ms var(--m-ease); }
-  [data-part="nav-action-stays"][data-scrolled] { background: var(--bg); pointer-events: auto; }
-  [data-part="nav-action-stays"][data-scrolled] .as__name { opacity: 1; visibility: visible; }
+@media (max-width: 639px) {
+  [data-part="nav-action-stays"] {
+    & .as { gap: var(--s-3); }
+    & .as__name { font-size: 24px; }
+    & .as__stay { min-width: 0; }
+    & .as__stay .btn { min-width: 0; padding-inline: var(--s-3); white-space: normal; text-align: center; line-height: 1.15; }
+  }
 }
-@media (max-width: 639px) { [data-part="nav-action-stays"] .as__name { font-size: 24px; } [data-part="nav-action-stays"] .as__stay .btn { padding-inline: var(--s-4); } }
 /* no script: the row cannot fade and the dropdown cannot open, so the whole header scrolls away with the page */
-@media (scripting: none) { [data-part="nav-action-stays"] { position: absolute; } [data-part="nav-action-stays"] .menu-btn { display: none; } [data-part="nav-action-stays"] .as__stay { position: fixed; top: 14px; right: max(var(--gut), (100vw - var(--container)) / 2); } }
+@media (scripting: none) { [data-part="nav-action-stays"] { position: absolute; } [data-part="nav-action-stays"] .menu-btn { display: none; } }
 </style>
 <style data-demo>
 /* the stand-in page around the part: not part of it */
@@ -75,10 +78,10 @@
 </style>
 </head>
 <body class="brand-product ground-base">
-<header data-part="nav-action-stays" data-scrolled-at="100">
+<header class="nav" data-part="nav-action-stays" data-scrolled-at="100">
   <div class="wrap as">
     <a class="skip-link" href="#top">Skip to content</a>
-    <a class="as__name" href="#top">Brasa</a>
+    <a class="as__name nav__logo" href="#top">Brasa</a>
     <nav class="as__row" aria-label="Main">
       <a href="#menu">Menu</a>
       <a href="#wine">Wine</a>

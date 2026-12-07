@@ -354,7 +354,7 @@
     "menu:dropdown",
     "hover:underline"
    ],
-   "summary": "At the top of the page a plain row with no ground: the name, the links, the action as a pill at the right. After the first 100px the name and the links fade out and only the pill stays fixed at the top right, with a round menu button beside it that brings the links back as a small dropdown. On a phone the name stays too and the row takes the page ground once the page has moved, so nothing floats over the text."
+   "summary": "At the top of the page a plain row with no ground: the name, the links, the page's primary button at the right. After the first 100px the row takes the page ground as one band, the links fade out and the name and the action stay, with a round menu button beside the action that brings the links back as a small dropdown, so nothing fixed floats over the text."
   },
   {
    "id": "nav-booking-bar",
