@@ -110,5 +110,30 @@
    "state:crossfade"
   ],
   "summary": "An app toured on one phone: a centred h2, then two choices in columns 1 to 4 set toward the phone, one phone screen with a thin frame in columns 5 to 8, and two choices in columns 9 to 12; each choice is a tab that changes the screen, and nothing joins a choice to the phone. On a phone the screen comes first and the choices follow two by two."
+ },
+ {
+  "id": "sec-photo-story-one-photo-three-distances",
+  "file": "assets/sections/sec-photo-story-one-photo-three-distances.html",
+  "kinds": [
+   "place",
+   "service",
+   "product"
+  ],
+  "form": "photo-story",
+  "needs": {
+   "lead": "8-12 words",
+   "photos": "1 large wide photograph (2400px) with one clear point to close in on, calm at its upper left",
+   "list": "3 distances, each a figure with its unit and a line of 3-5 words",
+   "demoPhotos": [
+    "assets/photos/img/m50678590-2400.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "scroll:sticky",
+   "scroll:scrub"
+  ],
+  "summary": "One photograph read at three distances: the h2 and one line over a frame across the wrap that holds in the middle of the screen while the photograph closes in on one point in two moves, a large distance and a short line changing in its upper left at each hold. Still, on a phone and under reduced motion: the three crops of the same photograph side by side or one under another, each with its distance."
  }
 ]
