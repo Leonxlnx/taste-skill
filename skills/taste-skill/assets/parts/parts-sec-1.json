@@ -1,6 +1,27 @@
 {
  "parts": [
   {
+   "id": "footer-address-large",
+   "part": "footer",
+   "file": "assets/parts/footer-address-large.html",
+   "kinds": [
+    "service",
+    "product"
+   ],
+   "needs": {
+    "address": "one email address of at most 18 characters",
+    "invitation": "one sentence of at most 12 words",
+    "links": "3 to 5",
+    "legal": "the legal line"
+   },
+   "motion": [
+    "reveal:lines",
+    "reveal:up",
+    "hover:underline-draws"
+   ],
+   "summary": "A tall, mostly empty band. A two-line invitation in text size sits at the upper left; the email address stands at display size in the right half, a hundred pixels lower, and is the footer's one action: its underline draws from the left on hover. The few links and the legal line share one small row at the very foot. On a phone the address stays on one line at 30px under the invitation."
+  },
+  {
    "id": "footer-capsule",
    "part": "footer",
    "file": "assets/parts/footer-capsule.html",
