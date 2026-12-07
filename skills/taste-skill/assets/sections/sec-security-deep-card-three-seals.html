@@ -10,7 +10,8 @@
 <link rel="stylesheet" href="sections.css">
 <style data-section>
 /* sec-security-deep-card-three-seals: the heading, one paragraph and a link in the left five columns; in the right
-   six one deep card, 24px corners, that holds three seals side by side: each a large line icon in an outlined ring
+   six one deep card, 24px corners, that holds three seals side by side: each a large line icon on a tinted disc (no
+   outlined ring: a line around it separates nothing)
    over the standard and the year it was last renewed, and along the card's foot one line naming the auditor. The
    card is the section's one dark object on a light page. On a phone the card follows the words and the seals keep
    their row of three. */
@@ -22,11 +23,11 @@
   & .vault { grid-column: 7 / -1; border-radius: var(--r-lg); padding: var(--s-8) var(--s-7) var(--s-6); display: grid; gap: var(--s-8); }
   & .seals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); margin: 0; padding: 0; list-style: none; }
   & .seals li { display: grid; justify-items: center; text-align: center; gap: var(--s-1); }
-  & .ring { width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 1px var(--line-strong); margin-bottom: var(--s-5); }
+  & .ring { width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in oklab, currentColor 10%, transparent); margin-bottom: var(--s-5); }
   & .ring svg { width: 36px; height: 36px; stroke-width: 1.2; }
   & .seals b { font-weight: 500; }
-  & .seals span:not(.ring) { color: var(--muted); font-size: var(--t-small); }
-  & .vault > p { color: var(--muted); font-size: var(--t-small); text-align: center; }
+  & .seals span:not(.ring) { color: var(--muted); font-size: 16px; }
+  & .vault > p { color: var(--muted); font-size: 16px; text-align: center; }
 }
 @media (max-width: 1099px) {
   [data-pattern="sec-security-deep-card-three-seals"] .copy { grid-column: 1 / -1; margin-bottom: var(--head-gap); }
@@ -38,8 +39,6 @@
   [data-pattern="sec-security-deep-card-three-seals"] .seals { gap: var(--s-3); }
   [data-pattern="sec-security-deep-card-three-seals"] .ring { width: 72px; height: 72px; margin-bottom: var(--s-4); }
   [data-pattern="sec-security-deep-card-three-seals"] .ring svg { width: 28px; height: 28px; }
-  [data-pattern="sec-security-deep-card-three-seals"] .seals b { font-size: var(--t-small); }
-  [data-pattern="sec-security-deep-card-three-seals"] .seals span:not(.ring) { font-size: var(--t-label); }
 }
 </style>
 </head>
