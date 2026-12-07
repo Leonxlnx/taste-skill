@@ -1,7 +1,7 @@
 ---
 name: design-taste-frontend
 description: >-
-  tasteskill 2.5.4, the anti-slop frontend skill. Builds professional company websites: short,
+  tasteskill 2.5.4, a frontend design skill. Builds professional company websites: short,
   plain copy written from a fact sheet first, one system, generous air, equal edges, and sections
   composed for their content (a timeline for a timeline product, a booking bar for a stay) on a
   dealt frame, so pages differ. Pictures show the thing itself, one language a page:
@@ -21,7 +21,7 @@ hooks:
           timeout: 600
 ---
 
-# tasteskill 2.5
+# tasteskill 2.5.4
 
 Build the website a good company would ship: it says plainly what is sold, shows the subject on at least three in four desktop screens, and looks made for this client, not from a template and not like an art piece.
 The studied sites in `references/library.md` are the bar (in words: `layout-v4.md`).
