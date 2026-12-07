@@ -19,14 +19,14 @@
   & h2 { grid-column: 1 / span 8; grid-row: 1; max-width: 16ch; margin: 0; }
   & ol { grid-column: 1 / span 5; grid-row: 2; display: grid; gap: var(--s-6); margin: var(--head-gap) 0 0; padding: 0; list-style: none; counter-reset: pt; }
   & li { display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: var(--s-4); counter-increment: pt; }
-  & li::before { content: counter(pt); grid-row: 1 / span 2; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--ink); font-size: var(--t-small); font-weight: 600; font-variant-numeric: tabular-nums; transition: background-color var(--m-in, .2s) var(--ease-out, ease-out), color var(--m-in, .2s) var(--ease-out, ease-out); }
+  & li::before { content: counter(pt); grid-row: 1 / span 2; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--ink); font-size: var(--t-small); font-weight: 500; font-variant-numeric: tabular-nums; transition: background-color var(--m-in, .2s) var(--ease-out, ease-out), color var(--m-in, .2s) var(--ease-out, ease-out); }
   & li:hover::before { background: var(--ink); color: var(--bg); }
   & h3 { font-size: var(--t-h3); align-self: center; min-height: 32px; display: flex; align-items: center; }
   & li p { grid-column: 2; color: var(--muted); max-width: 34ch; }
   & figure { grid-column: 7 / -1; grid-row: 2; position: relative; margin: var(--head-gap) 0 0; }
   & .pt-n::before { content: attr(data-n); }
   & img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--r-lg); }
-  & .pt-n { position: absolute; left: var(--x); top: var(--y); translate: -50% -50%; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: var(--bg); box-shadow: 0 0 0 3px color-mix(in oklab, var(--bg) 70%, transparent); font-size: var(--t-small); font-weight: 600; font-variant-numeric: tabular-nums; transition: background-color var(--m-in, .2s) var(--ease-out, ease-out), color var(--m-in, .2s) var(--ease-out, ease-out), scale var(--m-in, .2s) var(--ease-out, ease-out); }
+  & .pt-n { position: absolute; left: var(--x); top: var(--y); translate: -50% -50%; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: var(--bg); box-shadow: 0 0 0 3px color-mix(in oklab, var(--bg) 70%, transparent); font-size: var(--t-small); font-weight: 500; font-variant-numeric: tabular-nums; transition: background-color var(--m-in, .2s) var(--ease-out, ease-out), color var(--m-in, .2s) var(--ease-out, ease-out), scale var(--m-in, .2s) var(--ease-out, ease-out); }
   &:has(li:nth-child(1):hover) .pt-n:nth-of-type(1), &:has(li:nth-child(2):hover) .pt-n:nth-of-type(2), &:has(li:nth-child(3):hover) .pt-n:nth-of-type(3), &:has(li:nth-child(4):hover) .pt-n:nth-of-type(4) { background: var(--accent); color: var(--accent-ink); scale: 1.15; }
 }
 @media (max-width: 1023px) {
