@@ -8841,7 +8841,7 @@
     "service",
     "place"
    ],
-   "form": "shop",
+   "form": "product-grid",
    "needs": [
     "photos"
    ]
@@ -8869,7 +8869,7 @@
     "product",
     "place"
    ],
-   "form": "shop",
+   "form": "product-grid",
    "needs": [
     "photos"
    ]
@@ -8925,7 +8925,7 @@
    "fits": [
     "product"
    ],
-   "form": "shop",
+   "form": "product-grid",
    "needs": [
     "photos"
    ]
@@ -8984,7 +8984,7 @@
     "product",
     "service"
    ],
-   "form": "shop",
+   "form": "product-grid",
    "needs": [
     "photos"
    ]
@@ -9013,7 +9013,7 @@
     "product",
     "service"
    ],
-   "form": "shop",
+   "form": "product-grid",
    "needs": [
     "photos"
    ]
@@ -9072,7 +9072,7 @@
     "product",
     "place"
    ],
-   "form": "shop",
+   "form": "product-grid",
    "needs": [
     "photos"
    ]
@@ -9101,7 +9101,7 @@
     "product",
     "service"
    ],
-   "form": "shop",
+   "form": "product-grid",
    "needs": [
     "photos"
    ]
@@ -9129,7 +9129,7 @@
     "product",
     "place"
    ],
-   "form": "shop",
+   "form": "product-grid",
    "needs": [
     "photos"
    ]
@@ -9186,7 +9186,7 @@
     "product",
     "service"
    ],
-   "form": "shop",
+   "form": "product-grid",
    "needs": [
     "photos"
    ]

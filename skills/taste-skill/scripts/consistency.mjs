@@ -2866,14 +2866,24 @@ function measure(opt) {
     // A dealt pattern whose own heading is centred carries data-align="centre" beside data-pattern on its <section>
     // (lib/pattern-check.mjs FAILs the attribute anywhere else): its heading, and the lead right under it, centred on that
     // section's axis is a centred section heading, in a .section-head--center block or not. In a section without the
-    // attribute a centred heading is measured as before.
+    // attribute a centred heading is measured as before. A deck part (data-part) that its own file centres counts
+    // the same way, and so does every other line of that centred column (see below).
     const ownCentred = (el, r) => {
       const sec = el.closest(OWN_CENTRE);
       if (!sec || cs(el).textAlign !== 'center') return false;
-      const prev = el.previousElementSibling;
-      if (!/^H[1-6]$/.test(TU(el)) && !(TU(el) === 'P' && prev && /^H[1-6]$/.test(TU(prev)))) return false;
       const c = C(secIdx(sec));
-      return Math.abs((r.l + r.r) / 2 - (c.l + c.r) / 2) <= 2;
+      const onAxis = (q) => Math.abs((q.l + q.r) / 2 - (c.l + c.r) / 2) <= 2;
+      if (!onAxis(r)) return false;
+      const prev = el.previousElementSibling;
+      if (/^H[1-6]$/.test(TU(el)) || (TU(el) === 'P' && prev && /^H[1-6]$/.test(TU(prev)))) return true;
+      // any other line of the centred column (the terms under a centred button, the open-now line of a centred figure):
+      // centred on the same axis as the section's own heading, which is centred there too or only read out (no box on
+      // the page). A centred line under a heading that stands on the left line is a stray, told as before.
+      const h = sec.querySelector('h1, h2, h3');
+      if (!h) return false;
+      const hr = rectOf(h);
+      if (hr.r - hr.l <= 2 || hr.b - hr.t <= 2) return true;
+      return cs(h).textAlign === 'center' && onAxis(hr);
     };
     // The dealt closing heading may be centred within its five tracks.
     const centredHeading = (el, r) => {
