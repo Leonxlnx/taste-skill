@@ -82,6 +82,26 @@
    "summary": "A narrow dark capsule, 600px wide, floating 16px under the top edge and centred: the menu button at its left, the wordmark in its middle, the bag with its count at its right. Nothing else. The menu opens as a card of the same width directly under it, with the shop's routes in two columns."
   },
   {
+   "id": "nav-corner-stack",
+   "part": "nav",
+   "file": "assets/parts/nav-corner-stack.html",
+   "kinds": [
+    "service",
+    "product",
+    "place"
+   ],
+   "needs": {
+    "links": "5 to 6",
+    "wordmark": true,
+    "hero": "its words start below the link column or right of it"
+   },
+   "motion": [
+    "hover:indent",
+    "menu:full-sheet"
+   ],
+   "summary": "No bar: the links stand one under another as a small column at the top left, the wordmark large in the opposite corner, both on the page ground and both scrolling away with the first screen. On a phone the wordmark and the word Menu, which opens a full sheet of large links."
+  },
+  {
    "id": "nav-corners",
    "part": "nav",
    "file": "assets/parts/nav-corners.html",
