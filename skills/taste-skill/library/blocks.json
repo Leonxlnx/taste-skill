@@ -13428,9 +13428,15 @@
    "does": "It rises 16px as it fades in, 800ms.",
    "keywords": [
     "reveal",
+    "photo",
+    "ui",
     "block",
     "rise",
-    "fade"
+    "fade",
+    "picture",
+    "product",
+    "window",
+    "instead"
    ],
    "where": "data-reveal=\"up\" on one block",
    "fits": [
@@ -13447,12 +13453,15 @@
    "type": "attribute",
    "does": "Its children rise one after another, 75ms apart.",
    "keywords": [
+    "reveal",
     "grid",
+    "photo",
     "stagger",
     "list",
     "children",
     "rise",
-    "apart"
+    "apart",
+    "picture"
    ],
    "where": "data-reveal=\"stagger\" on a list, grid or row",
    "fits": [

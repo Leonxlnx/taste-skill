@@ -745,6 +745,33 @@ function riseWords(el, delay, chars) {
 }
 let revealIO = null;
 const armed = new Set();
+// two sizes of reveal a page (2.5.4 fix-25: r13's six pages revealed everything with one 16px fade-up): text keeps its
+// small rise, and a picture or a product window takes the page's larger one, dealt by the plan as
+// <html data-picture-reveal="rise | clip">: rise, 40px as it settles from .97 and fades in; clip, uncovered from its
+// lower edge up (past its edges, so a shadow is never cut), the photograph inside settling from 1.06 where its frame
+// crops it. A picture is an img, video, canvas or drawn screen ([data-ui]), or a block one of them fills (55% of it)
+const PICTURE_REVEALS = ['rise', 'clip'];
+const area = el => { const r = el.getBoundingClientRect(); return r.width * r.height; };
+function isPicture(el) {
+  if (el.matches('img, video, picture, canvas, [data-ui]')) return true;
+  const a = area(el);
+  if (!a || el.getBoundingClientRect().height < 140) return false;
+  return [...el.querySelectorAll('img, video, canvas, [data-ui]')].some(p => area(p) >= a * .55);
+}
+function revealPicture(el, delay) {
+  const how = PICTURE_REVEALS.includes(html.dataset.pictureReveal) ? html.dataset.pictureReveal : 'rise';
+  if (how === 'clip' && getComputedStyle(el).clipPath === 'none') {
+    el.animate([{ clipPath: 'inset(100% -40px -40px -40px)' }, { clipPath: 'inset(-40px -40px -40px -40px)' }], { duration: 1000, delay, easing: OUT, fill: 'backwards' });
+    const pic = el.matches('img, video') ? null : el.querySelector('img, video');
+    const crops = pic && pic.parentElement && getComputedStyle(pic.parentElement).overflowX !== 'visible';
+    if (crops) pic.animate(settleFrames(pic, 1.06), { duration: 1200, delay, easing: OUT, fill: 'backwards' });
+    return;
+  }
+  const [x = '0px', y = '0px'] = own(el, 'translate').split(' ').filter(Boolean), b = parseFloat(own(el, 'scale')) || 1;
+  el.animate([{ opacity: 0, translate: `${x} calc(${y} + 40px)`, scale: String(b * .97) }, { opacity: 1, translate: `${x} ${y}`, scale: String(b) }],
+    { duration: 1000, delay, easing: OUT, fill: 'backwards' });
+}
+const riseOrPicture = (el, delay) => (isPicture(el) ? revealPicture(el, delay) : rise(el, delay));
 function play(el, delay) {
   const kind = kindOf(el);
   el.classList.add('is-in');
@@ -752,7 +779,7 @@ function play(el, delay) {
   if (kind === 'blur') { el.animate([{ opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)' }], { duration: 700, delay, easing: SOFT, fill: 'backwards' }); return delay + STAGGER; }
   if (kind === 'fade') { el.animate(RISE(14), { duration: 700, delay, easing: SOFT, fill: 'backwards' }); return delay + STAGGER; }
   if (kind === 'lines') return riseLines(el, delay).end + 120;
-  if (kind === 'stagger') { [...el.children].forEach((c, i) => rise(c, delay + Math.min(i * STAGGER, BATCH))); return delay + el.children.length * STAGGER; }
+  if (kind === 'stagger') { [...el.children].forEach((c, i) => riseOrPicture(c, delay + Math.min(i * STAGGER, BATCH))); return delay + el.children.length * STAGGER; }
   if (kind === 'scale') {
     const pic = el.querySelector('img, video, picture') || el;
     el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay, easing: SOFT, fill: 'backwards' });
@@ -768,7 +795,7 @@ function play(el, delay) {
     return delay + STAGGER;
   }
   if (kind === 'count') { el.__mCountRun?.run(delay); if (!el.hasAttribute('data-scroll')) rise(el, delay); return delay + STAGGER; }
-  rise(el, delay);
+  riseOrPicture(el, delay);
   return delay + STAGGER;
 }
 function revealAll() {

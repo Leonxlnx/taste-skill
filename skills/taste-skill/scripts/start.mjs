@@ -1221,6 +1221,10 @@ if (cmd === 'deal') {
   // one heading reveal a page, dealt (lib/motion-deal.mjs); a kept plan from before it has none and keeps its line masks
   const headingReveal = keep ? keep.headingReveal : dealHeadingReveal({ rand: rng(seed + ':heading-reveal'), recent: h.headingReveals || [] });
   if (!keep) h.headingReveals = [...(h.headingReveals || []), headingReveal].slice(-8);
+  // reveals in two sizes: the page's picture reveal, dealt (lib/motion-deal.mjs, 2.5.4 fix-25); a kept plan from before keeps none
+  const { dealPictureReveal, pictureLine } = await import('./lib/motion-deal.mjs');
+  const pictureReveal = keep ? keep.pictureReveal ?? null : dealPictureReveal({ rand: rng(seed + ':picture-reveal'), recent: h.pictureReveals || [] });
+  if (!keep) h.pictureReveals = [...(h.pictureReveals || []), pictureReveal].slice(-8);
   const curve = keep ? keep.curve : dealCurve({ rand: rng(seed + ':curve'), recent: h.curves || [] });
   if (!keep) h.curves = [...(h.curves || []), curve].slice(-8);
   const hover = keep ? keep.hover : dealHover({ rand: rng(seed + ':hover'), recent: h.hovers || [] });
@@ -1471,6 +1475,7 @@ if (cmd === 'deal') {
     // when and from what this deal was dealt: a later plan run with the same inputs keeps it, and the gate names it
     deal: { at: dealtAt, inputs },
   };
+  if (pictureReveal) plan.pictureReveal = pictureReveal;
   if (!opt('no-record')) writeHistory(histFile, h);
   writeHistory(path.join(dir, 'plan.json'), plan, 2);
 
@@ -1534,6 +1539,7 @@ if (cmd === 'deal') {
   if (order) line('order', 'put the configurator or order pad within the first three sections; give supplied delivery and return terms at the close' + (close === 'close-split' ? ' as its facts' : close ? ' in its .terms line' : ''));
   line('entrance', keep && !keep.motionDeal && ['fade','rise'].includes(entrance.id) ? 'data-enter="stagger" on the hero, as this plan first printed it (references/motion.md)' : entranceLine(entrance));
   if (headingReveal) line('headings', headingLine(headingReveal));
+  if (pictureReveal) line('reveal size', pictureLine(pictureReveal));
   if (curve) line('curve', curveLine(curve));
   line('headline', headline + (split && headline === 'across' ? ': add data-headline="across" to stack the picture below the full-width copy.' : form === 'bleed' && headline === 'split' ? ': add data-headline="split" for a seven-column panel.' : split && headline === 'split' ? ': keep seven copy columns and five picture columns. Omit data-work-window from the side-by-side template.' : ''));
   line('action', actionColour + ': set data-action="' + actionColour + '" on html.');

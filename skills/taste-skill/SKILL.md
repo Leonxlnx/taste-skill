@@ -55,7 +55,7 @@ These ten win over everything else in this skill.
      opens or is uncovered, a product window slides up into place, and the words rise, word by word or by line; 900 to 1200ms); every content section reveals on scroll (the headings the one way the plan dealt, the content
      staggers, pictures open by clip or scale); buttons, cards and links answer hover
      in colour and fill (cards lift only where the plan deals `data-hovers="lift"`; a button never lifts). Reveals take 600 to 900ms on the page's dealt curve (`data-curve`), stagger 60 to 90ms,
-     travel 16px, never a bounce, one move on one element; the hero entrance takes 900 to 1200ms. (Of
+     travel 16px for text while pictures and product windows take the page's larger reveal (the plan's `reveal size` line, `data-picture-reveal`: a 40px rise or a clip), never a bounce, one move on one element; the hero entrance takes 900 to 1200ms. (Of
      93 studied sites: reveals 800ms, 14px and 78ms apart at the median, the hero entrance 950ms.)
    - **The peak, once:** one big moment a page, quiet pages too: a held or scrubbed stage that
      changes at least half the screen over 1 to 3 screens of scroll, built from the dealt scene
