@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-comparison-column-rules-dark</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-comparison-column-rules-dark: four plans compared on the dark ground, held apart by vertical lines only. The
+   heading, then one table across the wrap: the row labels on the first third, four plan columns after it. The head
+   gives each plan its name in the display face at 28px, its price and its button (the kit's pair on a dark ground).
+   Each group of rows opens with its name at 20px; inside a group a 1px line stands between the plan columns, top to
+   bottom, and breaks for the next group's name, so the eye reads down a plan, never across a ruled grid. No row
+   lines; rows are parted by space. Checks are one glyph in the ink with a hidden word, a dash where a plan has none.
+   Under 768px a four-way switch (radio buttons) shows one plan beside the labels. No script. Fits software with
+   three to five plans and ten to twenty rows. */
+[data-pattern="sec-comparison-column-rules-dark"] {
+  & h2 { max-width: 16ch; }
+  & .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  & .tbl { margin-top: var(--head-gap); }
+  & table { width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
+  & col.lab { width: 32%; }
+  & thead th { padding: 0 var(--s-5) var(--s-7); text-align: left; vertical-align: top; font-weight: 400; }
+  & .nm { display: block; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: 28px; line-height: 1.1; }
+  & .pr { display: block; margin: var(--s-2) 0 var(--s-5); color: var(--muted); }
+  & thead .btn { min-width: 0; }
+  & tbody td { vertical-align: middle; }
+  & .yes svg { display: block; }
+  & tbody th { padding: 12px var(--s-5) 12px 0; text-align: left; font-weight: 400; color: var(--muted); }
+  & tbody td { padding: 12px var(--s-5); border-left: 1px solid var(--line-strong); }
+  & tr.grp th { padding: var(--s-7) 0 var(--s-4); font-size: 20px; font-weight: 500; color: var(--ink); }
+  & tbody:first-of-type tr.grp th { padding-top: 0; }
+  & tbody tr:last-child :is(th, td) { padding-bottom: var(--s-4); }
+  & .yes { display: inline-grid; color: var(--ink); }
+  & .no { color: var(--muted); }
+  & .pick { display: none; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-comparison-column-rules-dark"] col.lab { width: 28%; }
+  [data-pattern="sec-comparison-column-rules-dark"] .nm { font-size: 24px; }
+  [data-pattern="sec-comparison-column-rules-dark"] thead th, [data-pattern="sec-comparison-column-rules-dark"] tbody td { padding-inline: var(--s-4); }
+  [data-pattern="sec-comparison-column-rules-dark"] thead .btn { width: 100%; padding-inline: var(--s-3); }
+}
+@media (max-width: 767px) {
+  [data-pattern="sec-comparison-column-rules-dark"] .pick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin: 0 0 var(--s-6); padding: 4px; border: 0; border-radius: var(--r-md); background: var(--surface); }
+  [data-pattern="sec-comparison-column-rules-dark"] .pick legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  [data-pattern="sec-comparison-column-rules-dark"] .pick label { position: relative; display: grid; place-items: center; min-height: 44px; border-radius: var(--r-sm); font-size: var(--t-small); font-weight: 500; cursor: pointer; transition: background-color var(--m-state) var(--m-ease), color var(--m-state) var(--m-ease); }
+  [data-pattern="sec-comparison-column-rules-dark"] .pick input { position: absolute; inset: 0; appearance: none; background: none; border: 0; border-radius: inherit; margin: 0; cursor: pointer; }
+  [data-pattern="sec-comparison-column-rules-dark"] .pick input:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
+  [data-pattern="sec-comparison-column-rules-dark"] .pick label:has(input:checked) { background: var(--ink); color: var(--bg); }
+  [data-pattern="sec-comparison-column-rules-dark"] .pick label:has(input:checked) input:focus-visible { outline-color: var(--bg); }
+  [data-pattern="sec-comparison-column-rules-dark"] table { table-layout: auto; }
+  [data-pattern="sec-comparison-column-rules-dark"] colgroup { display: none; }
+  [data-pattern="sec-comparison-column-rules-dark"] tbody th { width: 55%; }
+  [data-pattern="sec-comparison-column-rules-dark"] thead th { padding-inline: var(--s-4) 0; }
+  [data-pattern="sec-comparison-column-rules-dark"] thead .btn { width: 100%; }
+  [data-pattern="sec-comparison-column-rules-dark"] table :is(th, td):nth-child(n+2):not([colspan]) { display: none; }
+  [data-pattern="sec-comparison-column-rules-dark"]:has(.pick label:nth-of-type(1) input:checked) table :is(th, td):nth-child(2):not([colspan]),
+  [data-pattern="sec-comparison-column-rules-dark"]:has(.pick label:nth-of-type(2) input:checked) table :is(th, td):nth-child(3):not([colspan]),
+  [data-pattern="sec-comparison-column-rules-dark"]:has(.pick label:nth-of-type(3) input:checked) table :is(th, td):nth-child(4):not([colspan]),
+  [data-pattern="sec-comparison-column-rules-dark"]:has(.pick label:nth-of-type(4) input:checked) table :is(th, td):nth-child(5):not([colspan]) { display: table-cell; }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-comparison-column-rules-dark" class="brand-sw ground-inverse">
+<div class="wrap">
+    <h2 data-reveal="lines">Every plan, line by line</h2>
+    <div class="tbl" data-reveal="up">
+      <fieldset class="pick"><legend>Plan to show</legend>
+        <label><input type="radio" name="cmp-rules-plan">Free</label>
+        <label><input type="radio" name="cmp-rules-plan" checked>Team</label>
+        <label><input type="radio" name="cmp-rules-plan">Business</label>
+        <label><input type="radio" name="cmp-rules-plan">Enterprise</label>
+      </fieldset>
+      <table>
+          <colgroup><col class="lab"><col><col><col><col></colgroup>
+          <thead><tr><td></td><th scope="col"><span class="nm">Free</span><span class="pr">€0</span><a class="btn btn--secondary" href="#free">Start free</a></th><th scope="col"><span class="nm">Team</span><span class="pr">€49 a month</span><a class="btn btn--primary" href="#team">Try Team</a></th><th scope="col"><span class="nm">Business</span><span class="pr">€190 a month</span><a class="btn btn--secondary" href="#business">Try Business</a></th><th scope="col"><span class="nm">Enterprise</span><span class="pr">From €900 a month</span><a class="btn btn--secondary" href="#talk">Talk to us</a></th></tr></thead>
+          <tbody>
+          <tr class="grp"><th scope="colgroup" colspan="5">Usage</th></tr>
+          <tr><th scope="row">Tracked events a month</th><td>10,000</td><td>1 million</td><td>10 million</td><td>Custom</td></tr>
+          <tr><th scope="row">Data kept</th><td>90 days</td><td>2 years</td><td>5 years</td><td>Custom</td></tr>
+          <tr><th scope="row">Dashboards</th><td>3</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td></tr>
+          </tbody>
+          <tbody>
+          <tr class="grp"><th scope="colgroup" colspan="5">Working together</th></tr>
+          <tr><th scope="row">Seats</th><td>1</td><td>10</td><td>50</td><td>Unlimited</td></tr>
+          <tr><th scope="row">Shared reports</th><td><span class="no" aria-label="Not included">–</span></td><td><span class="yes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></td><td><span class="yes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></td><td><span class="yes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></td></tr>
+          <tr><th scope="row">Comments and mentions</th><td><span class="no" aria-label="Not included">–</span></td><td><span class="yes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></td><td><span class="yes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></td><td><span class="yes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></td></tr>
+          </tbody>
+          <tbody>
+          <tr class="grp"><th scope="colgroup" colspan="5">Security</th></tr>
+          <tr><th scope="row">Single sign-on</th><td><span class="no" aria-label="Not included">–</span></td><td><span class="no" aria-label="Not included">–</span></td><td><span class="yes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></td><td><span class="yes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></td></tr>
+          <tr><th scope="row">Audit log</th><td><span class="no" aria-label="Not included">–</span></td><td><span class="no" aria-label="Not included">–</span></td><td><span class="yes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></td><td><span class="yes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></td></tr>
+          <tr><th scope="row">Data kept in the EU</th><td><span class="yes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></td><td><span class="yes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></td><td><span class="yes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></td><td><span class="yes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Included</span></span></td></tr>
+          </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
