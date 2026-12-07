@@ -26,7 +26,7 @@
 .rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); }
 .parts { position: relative; overflow: hidden; border-radius: var(--r-lg); height: 100%; min-height: 380px; }
 .parts img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-@media (max-width: 1023px) { .parts { margin-top: var(--s-7); } }
+@media (max-width: 1023px) { .parts { margin-top: var(--s-7); height: 380px; } }   /* a fixed height: 100% of a stretched one-column item plus the margin ran into the padding (cramped) */
 </style>
 </head>
 <body>
@@ -47,7 +47,7 @@
 
 <main id="top">
   <section class="hero hero--object-flank" data-enter="fade" aria-labelledby="hero-h">
-    <div class="wrap">
+    <div class="wrap"><div class="hero-text hero__in">
       <div class="hb-flank">
         <div class="hb-flank__obj" data-enter-media>
           <img src="img/render-desk-lamp-orange.webp" srcset="img/render-desk-lamp-orange-733.webp 733w, img/render-desk-lamp-orange.webp 1466w" sizes="(max-width: 639px) 100vw, 62vw" width="1466" height="1259" alt="The Pivot desk lamp in ember orange, on its oak base, its arm raised and the shade turned down" fetchpriority="high" decoding="async" data-source="illustration" data-subject="desk lamp">
@@ -60,13 +60,13 @@
           <a class="btn btn--primary" href="#made">Add to bag</a>
         </div>
       </div>
-    </div>
+    </div></div>
   </section>
 
   <section class="section" id="made" aria-labelledby="made-h">
     <div class="wrap grid">
       <div class="span-5">
-        <div class="section-head"><h2 id="made-h">Made to be taken apart. <span class="muted">Every part is sold on its own.</span></h2></div>
+        <div class="section-head"><h2 id="made-h">Made to be taken apart</h2></div>
         <ul class="rows">
           <li><span class="rows__name">Base<small>Solid oak, turned in Leipzig</small></span><span class="rows__value">€38</span></li>
           <li><span class="rows__name">Arm<small>Sprung steel, two joints</small></span><span class="rows__value">€74</span></li>
@@ -85,7 +85,7 @@
     <div class="grid">
       <div class="span-6 stack-5"><a class="nav__logo" href="#top">Werkstoff</a></div>
       <div class="span-3 start-7 footer__col"><h4>Lamps</h4><ul><li><a href="#made">Desk</a></li><li><a href="#made">Floor</a></li><li><a href="#made">Spare parts</a></li></ul></div>
-      <div class="span-3 footer__col"><h4>Workshop</h4><ul><li>Karl-Heine-Strasse 88, Leipzig</li><li><a href="#made">Repairs</a></li></ul></div>
+      <div class="span-3 footer__col"><h4>Workshop</h4><ul><li>Karl-Heine-Strasse, Leipzig</li><li><a href="#made">Repairs</a></li></ul></div>
     </div>
     <div class="footer__legal"><span>&copy; 2026 Werkstoff Leuchten</span><details class="credits"><summary>Photograph: via Wikimedia Commons (CC0)</summary><p>The workshop bench: a library frame, CC0, via Wikimedia Commons.</p></details></div>
   </div>

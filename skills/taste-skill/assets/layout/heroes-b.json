@@ -406,14 +406,14 @@
     "maxChars": 20
    },
    "grid": {
-    "object": "centred, behind the words, from 4% to 97% of the hero's height under the bar, at most 62vw (1000px) wide, contained and anchored at its foot",
+    "object": "behind the words in a picture box across the container (a wide picture reaches both container lines), from 4% to 97% of the hero's height under the bar; the render contained in it and anchored at its foot, so it is drawn by its height (about 57% of the width at 1440)",
     "name": "on the left line at mid height, at most 8.5em: the name on line one, the kind of thing in --muted on line two",
     "buy": "on the right line, the same mid line: the price (16px, its material or finish in 14px under it) and one 36px pill",
-    "below": "a tablet sets the name and the buy row on the hero's foot; a phone puts the object on top (the space left, at least 260px), the name under it and the price and pill on one row"
+    "below": "a tablet sets the name and the buy row on the hero's foot; a phone puts the object on top (the space left, at least 260px), the name under it and the price and pill on one row. The h1 is small, so every h2 on the page is 85% of it at most (heroes-b.css sets --t-h2 on a page with this hero: the gate FAILs an h2 as large as the h1)"
    },
    "at1440": {
     "hero": "900px tall. Content edges at x 80 and 1360.",
-    "object": "about 815 × 760px centred from y 105.",
+    "object": "box 1280 × 770px from y 105, the lamp drawn about 866px wide in its middle.",
     "h1": "47px on 2 lines (52 × the pairing's 0.9). Box 398 × 99px at x 80, y 436.",
     "buy": "the pill 102 × 36px ending at x 1360, y 468; the price left of it."
    },
@@ -431,7 +431,8 @@
     "a long name that wraps and breaks the line: two to four words",
     "name and price too small to read as a headline for an unknown brand",
     "a busy lifestyle photograph instead of a studio shot or render",
-    "words over the object's busiest part: the name and price stand where the object leaves air"
+    "words over the object's busiest part: the name and price stand where the object leaves air",
+    "section headings at the kit's 56px under a 47px name: keep every h2 under the h1"
    ],
    "scales": [
     "quiet"
