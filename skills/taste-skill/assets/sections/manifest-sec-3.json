@@ -600,5 +600,32 @@
    "state:crossfade"
   ],
   "summary": "Three folder tabs sit on the top edge of one tinted panel; the open tab takes the panel's fill and joins it. The panel holds a title, a sentence and one fact on its left and a small product view for that tab on its right."
+ },
+ {
+  "id": "sec-photo-story-sticky-chapter-index",
+  "file": "assets/sections/sec-photo-story-sticky-chapter-index.html",
+  "kinds": [
+   "place",
+   "product",
+   "studio"
+  ],
+  "form": "photo-story",
+  "needs": {
+   "chapters": "3 chapters: a title of two words and one or two short sentences",
+   "photos": "3 wide photographs, one per chapter",
+   "demoPhotos": [
+    "assets/photos/img/m62280658-1800.webp",
+    "assets/photos/img/m61716997-1800.webp",
+    "assets/photos/img/m61714241-1800.webp"
+   ]
+  },
+  "motion": [
+   "hover:shift",
+   "reveal:clip",
+   "reveal:lines",
+   "reveal:up",
+   "scroll:sticky"
+  ],
+  "summary": "The heading and a short list of chapter names stay in the left columns while three chapters pass on the right: each a title and a short paragraph side by side, then one large photograph at 3:2 with nothing on it or under it."
  }
 ]
