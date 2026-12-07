@@ -21,13 +21,30 @@
 //            product view is the product's own), mockup-words (FAIL: a phone screen over 70 words, a product window over 150; real screens hold about 45
 //            and 110),
 //            hero-empty-column (FAIL: a split hero at 1440 whose text column stands more than 160px blank above or below its
-//            words beside its picture; 200px a side when the stack is centred, its two blanks within 48px of each other)
+//            words beside its picture; 200px a side when the stack is centred, its two blanks within 48px of each other),
+//            words-beside-picture (WARN at 2, FAIL at 3 or more: the sections after the hero whose composition is the
+//            model's favourite, the words on one side and one picture or object (a photograph, a product window, a device,
+//            a drawing, a card that holds one) on the other, measured at 1440 whatever the section is: dealt, swapped in or
+//            own),
+//            swap-to-split (FAIL: a swap in .taste-skill/copy.md, "Pattern: <dealt> -> <other>", whose dealt pattern is
+//            no words-beside-picture split while the section built as <other> measures as one; the notes and plan.json are
+//            read beside the page file)
 // --no-finish skips the block.
 import './lib/help.mjs';   // first: --help prints the comment at the top and exits before anything runs
+import fs from 'node:fs';
+import path from 'node:path';
+import { readSwaps } from './lib/pattern-check.mjs';
 
 // the numbers, calibrated on the round 10 pages and the kit (research/dec06/out/fix-17.md)
 export const FINISH = { lineMin: 48, lineMax: 2, screenLines: 7, ruledSections: 2, ruledRows: 3, iconMin: 10, iconMax: 48, hues: 3, glowBlur: 24, glowReach: 16,
-  hug: 32, cardMinW: 60, cardMinH: 32, bezelPx: 8, bezelShare: 0.025, labels: 12, labelPx: 12, phoneWords: 70, windowWords: 150, smallLabels: 3, emptyColumn: 160, centred: 48, emptyCentred: 200 };
+  hug: 32, cardMinW: 60, cardMinH: 32, bezelPx: 8, bezelShare: 0.025, labels: 12, labelPx: 12, phoneWords: 70, windowWords: 150, smallLabels: 3, emptyColumn: 160, centred: 48, emptyCentred: 200,
+  besideWarn: 2, besideFail: 3, besideMinW: 200, besideMinH: 160, besideMinArea: 60000, besideColumn: 0.66, besideText: 0.62, besideOverlap: 0.4 };
+
+// a dealt pattern or kit section of the words-beside-picture family, read from its id (the dealt one is not built, so
+// its id is what there is): text, copy or words on one side and a picture, media, window, device, card or form on the
+// other, "beside", "side by side", or a split of text and media (swap-to-split)
+const SPLIT_ID = /\b(?:text|copy|words|info|heading|title|intro|steps?|quote|list)-(?:left|right)\b.*\b(?:media|photo|picture|image|video|window|device|app|card|form|map|object)\b|\b(?:media|photo|picture|image|video|window|device|app|card|form|map|object)s?-(?:left|right)\b|\bbeside\b|\bside-by-side\b|\bsplit-(?:text|copy|media|photo|line)\b|\b(?:text|copy)-(?:left|right)-(?:media|photo|picture|image|window|device|card|form)/;
+export const splitFamily = (id) => SPLIT_ID.test(String(id || '').toLowerCase());
 
 // ---------------------------------------------------------------- the in-page library (serialised: nothing from module scope)
 export function finishLib(N) {
@@ -380,8 +397,64 @@ export function finishLib(N) {
     return { sel: nameOf(hero), col: sel(col), pic: sel(pic.p), picH: Math.round(P.height), textH: Math.round(bottom - top), above, below, blank: Math.max(above, below) };
   }
 
-  window.__fl = { hairlines, icons, glows, devices, diagrams, mockups, heroColumn };
+  // ------------------------------------------------ the model's favourite: words on one side, one picture on the other
+  // every content section after the hero: its visuals (a photograph, a film, a canvas or an svg drawing, a product view or
+  // a device, a box painted with a picture), the outermost of each, 200 x 160 and 60,000 px² or more; its words (the
+  // text outside those visuals). A split when the visuals stand in one column (one visual, or several stacked, no wider
+  // than 66% of the section's content), the words in no more than 62% of it, every word on the same side of that column,
+  // the two side by side (12px of horizontal overlap at most) and level (they share 40% of the shorter one's height)
+  function beside() {
+    const hero = heroOf(), out = [];
+    const VIS = 'img, picture, video, canvas, svg, ' + MOCK + ', [style*="background-image"]';
+    for (const s of sections()) {
+      if (s === hero || s.matches('.hero, [class*="hero"]')) continue;
+      const S = s.getBoundingClientRect(); if (S.height < N.besideMinH) continue;
+      const vis = [];
+      for (const e of s.querySelectorAll(VIS)) {
+        if (!shown(e) || e.closest('[data-logo], .logo, .logos, [data-mark], .mark, .nav__logo, .footer__mark, button, a.btn, .btn') && !e.matches(MOCK)) continue;
+        if (e.localName === 'svg' && e.closest('img, picture, video, canvas')) continue;
+        const r = e.getBoundingClientRect();
+        if (r.width < N.besideMinW || r.height < N.besideMinH || r.width * r.height < N.besideMinArea) continue;
+        vis.push({ e, r });
+      }
+      const outer = vis.filter((v) => !vis.some((w) => w !== v && w.e.contains(v.e)));
+      if (!outer.length) continue;
+      const V = { left: Math.min(...outer.map((v) => v.r.left)), right: Math.max(...outer.map((v) => v.r.right)), top: Math.min(...outer.map((v) => v.r.top)), bottom: Math.max(...outer.map((v) => v.r.bottom)) };
+      // the section's content width: its widest child box (the wrap), else the section
+      let cw = 0; for (const c of s.querySelectorAll(':scope > *, :scope > * > *')) { const r = c.getBoundingClientRect(); if (r.width > cw && r.width <= S.width + 1) cw = r.width; }
+      cw = cw || S.width;
+      if (V.right - V.left > cw * N.besideColumn) continue;
+      const T = [], tw = document.createTreeWalker(s, NodeFilter.SHOW_TEXT), rg = document.createRange();
+      let words = 0;
+      for (let n = tw.nextNode(); n; n = tw.nextNode()) {
+        const p = n.parentElement; if (!p || !/[\p{L}\p{N}]/u.test(n.data) || !shown(p) || p.closest('.sr-only, .visually-hidden, svg') || outer.some((v) => v.e.contains(p))) continue;
+        rg.selectNodeContents(n);
+        for (const q of rg.getClientRects()) if (q.width > 1 && q.height > 4) T.push(q);
+        words += n.data.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+      }
+      if (!T.length || words < 4) continue;
+      const B = { left: Math.min(...T.map((q) => q.left)), right: Math.max(...T.map((q) => q.right)), top: Math.min(...T.map((q) => q.top)), bottom: Math.max(...T.map((q) => q.bottom)) };
+      if (B.right - B.left > cw * N.besideText) continue;
+      const left = T.every((q) => q.right <= V.left + 12), right = T.every((q) => q.left >= V.right - 12);
+      if (!left && !right) continue;
+      const vOver = Math.min(B.bottom, V.bottom) - Math.max(B.top, V.top);
+      if (vOver < N.besideOverlap * Math.min(B.bottom - B.top, V.bottom - V.top)) continue;
+      out.push({ sel: nameOf(s), pattern: s.getAttribute('data-pattern') || (s.querySelector('[data-pattern]') || {}).getAttribute?.('data-pattern') || null, own: s.hasAttribute('data-own'), words: left ? 'left' : 'right', visual: sel(outer[0].e) + (outer.length > 1 ? ' and ' + (outer.length - 1) + ' more' : ''), w: Math.round(V.right - V.left), h: Math.round(V.bottom - V.top) });
+    }
+    return out;
+  }
+
+  window.__fl = { hairlines, icons, glows, devices, diagrams, mockups, heroColumn, beside };
   return 1;
+}
+
+// the swaps of the page's build (.taste-skill/copy.md beside the page file), each with the row plan.json dealt it for
+export function pageSwaps(file) {
+  if (!file) return [];
+  const dot = path.join(path.dirname(file), '.taste-skill');
+  let plan = null; try { plan = JSON.parse(fs.readFileSync(path.join(dot, 'plan.json'), 'utf8')); } catch { /* no plan */ }
+  const dealt = Array.isArray(plan?.patterns?.sections) ? plan.patterns.sections : [];
+  return [...readSwaps(dot)].map(([from, w]) => ({ dealt: from, to: w.to, row: dealt.find((s) => s.id === from)?.row || null }));
 }
 
 // ---------------------------------------------------------------- the block consistency.mjs runs
@@ -399,7 +472,7 @@ const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
 // the measures as findings (also used by tests and the calibration notes)
 export function finishFindings(M, N = FINISH) {
-  const F = [], add = (check, sel, msg) => F.push({ check, sev: 'FAIL', id: 0, sel, text: '', msg });
+  const F = [], add = (check, sel, msg, sev = 'FAIL') => F.push({ check, sev, id: 0, sel, text: '', msg });
   if (M.hairlines) {
     const { screen, ruled } = M.hairlines;
     if (ruled.length > N.ruledSections) add('hairline-heavy', ruled.map((r) => r.sel).slice(0, 3).join(', '), `${ruled.length} sections rule their rows with 1px lines (${N.ruledSections} at most): ${ruled.slice(0, 4).map((r) => `${r.sel} (${r.rows} lines)`).join(', ')}`);
@@ -424,6 +497,17 @@ export function finishFindings(M, N = FINISH) {
   // one left at the top or the bottom leaves a blank half past 160px (r10 Oriel 278, Lumen 237)
   const centred = h && Math.abs(h.above - h.below) <= N.centred, cap = centred ? N.emptyCentred : N.emptyColumn;
   if (h && h.blank > cap) add('hero-empty-column', h.sel, `the hero's text column ${h.col} stands ${h.blank}px blank ${centred ? 'above and below its words' : h.below >= h.above ? 'under its last line' : 'above its first line'} beside ${h.pic} (${h.picH}px tall picture, ${h.textH}px of text; ${cap} at most${centred ? ' a side when centred' : ''})`);
+  // the model's favourite layout, capped: 2 sections of words beside one picture WARN, 3 or more FAIL (2.5.4 deal-2: 15 of
+  // the 30 swaps of r10 to r12 went to one, beside the dealt ones)
+  const B = M.beside || [];
+  if (B.length >= N.besideWarn) add('words-beside-picture', B.map((b) => b.sel.split(' ')[0]).slice(0, 4).join(', '), `${B.length} sections set words on one side and one picture on the other (${N.besideWarn - 1} at most, ${N.besideFail} or more FAIL): ${B.map((b) => `${b.sel}${b.pattern ? ' [' + b.pattern + ']' : b.own ? ' [own]' : ''} (words ${b.words}, ${b.visual} ${b.w}x${b.h})`).join('; ')}`, B.length >= N.besideFail ? 'FAIL' : 'WARN');
+  // a swap that turns a dealt layout of another family into that favourite (the swaps read from copy.md, the dealt ids
+  // from plan.json: M.swaps [{ dealt, to, row }])
+  for (const w of M.swaps || []) {
+    if (splitFamily(w.dealt)) continue;
+    const b = B.find((x) => x.pattern === w.to);
+    if (b) add('swap-to-split', b.sel, `the notes swap ${w.dealt}${w.row ? ' (dealt for ' + w.row + ')' : ''}, which is no words-beside-picture layout, for ${w.to}, and the section built as ${w.to} sets its words ${b.words} of one picture (${b.visual} ${b.w}x${b.h})`);
+  }
   return F;
 }
 
@@ -438,6 +522,8 @@ export const finishMod = {
     { id: 'diagram-dense', sev: 'FAIL', what: 'a chart or scale with more than 12 labels, or 3 labels or more under 12px (11 inside a product view)' },
     { id: 'mockup-words', sev: 'FAIL', what: 'a phone screen over 70 words or a product window over 150 (real screens: about 45 and 110)' },
     { id: 'hero-empty-column', sev: 'FAIL', what: 'a split hero whose text column stands more than 160px blank beside its picture at 1440' },
+    { id: 'words-beside-picture', sev: 'FAIL', what: 'sections after the hero with words on one side and one picture on the other: 2 WARN, 3 or more FAIL' },
+    { id: 'swap-to-split', sev: 'FAIL', what: 'a swap from a layout of another family to a section that measures as words beside one picture' },
   ],
   fixes: {
     'hairline-heavy': 'separate rows by space (16-24px) or a quiet fill on every second row, take the rule off the header at rest; keep one rule where it carries meaning (a table of many columns, one divider)',
@@ -448,6 +534,8 @@ export const finishMod = {
     'diagram-dense': 'show the one value the sentence is about: six labels at most, each 12px or larger; drop the scale\'s minor ticks',
     'mockup-words': 'cut the view to labels, names, numbers and dates, one sentence at most: about 45 words on a phone screen, 110 in a window',
     'hero-empty-column': 'centre the text stack against the picture (align-items: center), or make the picture as tall as the words',
+    'words-beside-picture': 'keep one section of words beside one picture, two at most: build the others as dealt, or in another composition (the picture full width under or over the words, a grid of several, type alone, a list, a band of colour)',
+    'swap-to-split': 'build the dealt pattern, or swap it for one of its own family (the same form, another composition): a swap never lands on words beside one picture when the deal gave something else',
   },
   summary: [
     '  finish     hairline-heavy (rows ruled by 1px lines in more than 2 sections, or more than 7 lines on one 1440x900 screen),',
@@ -455,7 +543,9 @@ export const finishMod = {
     '             (a coloured shadow or glow, blur 24px or more), device-satellites (cards over or within 32px of a device),',
     '             device-bezel (a phone frame thicker than 8px and 2.5% of its width), diagram-dense (a chart with more than 12',
     '             labels or 3 under 12px; 11 inside a product view), mockup-words (a phone screen over 70 words, a window',
-    '             over 150), hero-empty-column (a split hero\'s text column 160px blank beside its picture), each FAIL',
+    '             over 150), hero-empty-column (a split hero\'s text column 160px blank beside its picture), each FAIL;',
+    '             words-beside-picture (sections of words beside one picture after the hero: 2 WARN, 3 or more FAIL),',
+    '             swap-to-split (a swap from another family to a section that measures as words beside one picture, FAIL)',
   ].join('\n'),
   flags: [],
   when: (ctx) => ctx.first && ctx.width >= 1200,
@@ -469,6 +559,8 @@ export const finishMod = {
       for (const k of ['hairlines', 'icons', 'glows', 'devices', 'diagrams', 'mockups']) M[k] = await ctx.safe('finish ' + k, () => tab.eval(`window.__fl.${k}()`));
       await tab.eval('scrollTo(0, 0)');
       M.hero = await ctx.safe('finish hero', () => tab.eval('window.__fl.heroColumn()'));
+      M.beside = await ctx.safe('finish beside', () => tab.eval('window.__fl.beside()'));
+      M.swaps = pageSwaps(ctx.pageFile);
       return finishFindings(M);
     } finally { await tab.close(); }
   },
