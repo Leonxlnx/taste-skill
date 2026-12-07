@@ -198,3 +198,204 @@ main > .hero--inset-frame {
   .hero--inset-frame .hero__bg { object-position: var(--ly-pos-phone, var(--ly-pos, 50% 50%)); transform-origin: var(--ly-pos-phone, var(--ly-pos, 50% 50%)); scale: var(--ly-zoom-phone, 1); }   /* --ly-zoom-phone (1 to 1.3) crops the phone frame closer, away from a busy edge */
   .hero--inset-frame .hero__text { gap: var(--s-4); padding: var(--s-7) 20px var(--s-6); }
 }
+
+/* ---------------------------------------------------------------- hero--banner-stack
+   A shop's first screen as a pile of current offers, on the container lines: one wide banner (the h1,
+   one line and one button on a flat colour field on its left two fifths, the photograph on the other three)
+   and under it two half banners, each a flat colour field with its own short title, one line and a
+   link beside a small picture. 16px between the banners.
+   <section class="hero hero--banner-stack" data-enter="fade"><div class="wrap"><div class="hero-text">
+     <div class="hero__banners">
+       <div class="hero__banner hero__media"><img ..><div class="hero__text" data-enter-copy><h1>..</h1>
+         <p class="hero__lead">..</p><div class="btn-row"><a class="btn btn--primary">..</a></div></div></div>
+       <a class="hero__banner hero__banner--half" href=".."><span class="hero__banner-text"><strong>..</strong>
+         <span>..</span><em>..</em></span><img ..></a> x2
+     </div></div></div></section>
+   data-field="accent" or "inverse" on a banner sets its colour field. The wide banner's photograph is the
+   banner's whole box with its picture set into the right three fifths (padding), so the field is a box on the picture. */
+main > .hero--banner-stack { padding: calc(var(--nav) + var(--s-4)) 0 var(--s-5); }
+.hero--banner-stack > .wrap > .hero-text { height: 100%; }
+.hero__banners { height: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr) clamp(176px, 26%, 224px); gap: var(--s-4); }
+.hero__banner { position: relative; overflow: hidden; border-radius: var(--r-lg); min-height: 0; }
+.hero--banner-stack .hero__media { grid-column: 1 / -1; --field: var(--p-surface); --field-ink: var(--p-ink); --field-action: var(--p-action); --field-action-ink: var(--p-action-ink); }
+.hero--banner-stack .hero__media[data-field="accent"] { --field: var(--p-accent); --field-ink: var(--p-accent-ink); --field-action: var(--p-accent-ink); --field-action-ink: var(--p-accent); }
+.hero--banner-stack .hero__media[data-field="inverse"] { --field: var(--p-inv-bg); --field-ink: var(--p-inv-ink); --field-action: var(--p-inv-action); --field-action-ink: var(--p-inv-action-ink); }
+.hero--banner-stack .hero__media > img { position: absolute; inset: 0; box-sizing: border-box; width: 100%; height: 100%; max-width: none; padding-inline-start: 40%; object-fit: cover; object-position: var(--ly-pos, 50% 50%); border-radius: 0; }
+.hero--banner-stack .hero__text {
+  position: relative; box-sizing: border-box; width: 40%; height: 100%; container-type: inline-size;
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: var(--s-5); padding: var(--s-6) var(--s-4) var(--s-6) var(--s-7);
+  --bg: var(--field); --ink: var(--field-ink); --muted: var(--field-ink); --heading-ink: var(--field-ink); --action: var(--field-action); --action-ink: var(--field-action-ink);
+  background: var(--field); color: var(--field-ink);
+}
+.hero--banner-stack .hero__text > * { margin: 0; }
+:root:root .hero.hero--banner-stack h1 { font-size: min(var(--lya-h1, var(--ly-h1-xl)), 14cqi); line-height: 1.02; max-width: none; width: auto; text-wrap: balance; }
+:root:root .hero.hero--banner-stack p.hero__lead { font-size: var(--t-lead); line-height: 1.45; max-width: 30ch; color: var(--ink); text-wrap: balance; }
+.hero__banner--half { display: grid; grid-template-columns: minmax(0, 1fr) 42%; align-items: stretch; background: var(--p-surface); color: var(--p-ink); text-decoration: none; }
+.hero__banner--half[data-field="accent"] { background: var(--p-accent); color: var(--p-accent-ink); }
+.hero__banner--half[data-field="inverse"] { background: var(--p-inv-bg); color: var(--p-inv-ink); }
+.hero__banner-text { display: flex; flex-direction: column; justify-content: center; gap: var(--s-2); padding: var(--s-5) var(--s-5) var(--s-5) var(--s-7); }
+.hero__banner-text > strong { font: var(--display-weight, 400) clamp(22px, .762vw + 19.03px, 30px)/1.1 var(--font-display); letter-spacing: var(--display-tracking, -0.01em); }
+.hero__banner-text > span { font-size: var(--t-body); line-height: 1.4; }
+.hero__banner-text > em { font-style: normal; font-weight: 500; font-size: var(--t-body); margin-top: var(--s-2); text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+.hero__banner--half:hover .hero__banner-text > em { text-decoration-thickness: 2px; }
+.hero__banner--half > img { width: 100%; height: 100%; max-width: none; object-fit: cover; }
+@media (max-width: 1199px) {
+  .hero__banner-text > strong { font-size: 22px; }
+  .hero--banner-stack .hero__text { padding-inline-start: var(--s-5); }
+  .hero__banner-text { padding: var(--s-4) var(--s-4) var(--s-4) var(--s-5); }
+  .hero__banner--half { grid-template-columns: minmax(0, 1fr) 36%; }
+}
+@media (max-width: 899px) {
+  /* a tablet upright: the wide banner stacks, the photograph over the words */
+  .hero--banner-stack .hero__media { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+  .hero--banner-stack .hero__media > img { position: static; padding: 0; min-height: 0; }
+  .hero--banner-stack .hero__text { width: auto; height: auto; align-items: center; text-align: center; padding: var(--s-7) var(--s-5); }
+  :root:root .hero.hero--banner-stack h1 { font-size: var(--lya-h1, var(--ly-h1-xl)); max-width: 14ch; }
+  .hero--banner-stack .btn-row { justify-content: center; }
+}
+@media (max-width: 639px) {
+  main > .hero--banner-stack { padding: calc(var(--nav) + var(--s-2)) 0 calc(var(--s-4) + var(--bar, 0px)); }
+  .hero__banners { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) 120px 120px; gap: var(--s-2); }
+  .hero--banner-stack .hero__media { grid-template-rows: minmax(0, 1fr) auto; }
+  .hero--banner-stack .hero__media > img { object-position: var(--ly-pos-phone, var(--ly-pos, 50% 50%)); }
+  .hero--banner-stack .hero__text { padding: var(--s-5) var(--s-4); gap: var(--s-3); align-items: stretch; }
+  .hero--banner-stack .hero__text .btn { width: 100%; height: 52px; }
+  .hero__banner--half { grid-template-columns: minmax(0, 1fr) 104px; }
+  .hero__banner-text { padding: var(--s-4) var(--s-3) var(--s-4) var(--s-4); gap: 2px; }
+  .hero__banner-text > strong { font-size: 20px; }
+  .hero__banner-text > span { font-size: var(--t-small); }
+  .hero__banner-text > em { font-size: var(--t-small); margin-top: var(--s-1); }
+}
+@media (max-width: 639px) and (max-height: 739px) {
+  /* a short phone: the pile is taller than the screen, so the hero grows with it */
+  :root:root main > .hero.hero--banner-stack { height: auto; max-height: none; min-height: 0; }
+  .hero--banner-stack > .wrap, .hero--banner-stack > .wrap > .hero-text, .hero__banners { height: auto; }
+  .hero__banners { grid-template-rows: auto 120px 120px; }
+  .hero--banner-stack .hero__media { grid-template-rows: 200px auto; }
+}
+
+/* ---------------------------------------------------------------- hero--caption-bar
+   The picture fills the screen with nothing on it; one strip on the fold, on the page ground, holds
+   the headline on one line (two under 1100px) and the action at its right end, like the strip under
+   a film. On a phone the headline and a full-width button stand under the picture.
+   <section class="hero hero--caption-bar" data-enter="fade"><img class="hero__bg" ..>
+     <div class="wrap"><div class="hero-text"><div class="hero__bar" data-enter-copy>
+       <h1>..</h1><a class="btn btn--primary">..</a></div></div></div></section>
+   data-field="inverse" sets the strip in the dark ground. */
+main > .hero--caption-bar {
+  --bg: var(--p-bg); --ink: var(--p-ink); --muted: var(--p-muted); --heading-ink: var(--p-ink); --action: var(--p-action); --action-ink: var(--p-action-ink);
+  --accent: var(--p-accent); --line: color-mix(in oklab, var(--p-ink) 11%, transparent); --line-strong: color-mix(in oklab, var(--p-ink) 26%, transparent);
+  --strip: 136px; padding: 0; background: var(--p-bg); color: var(--p-ink);
+}
+main > .hero--caption-bar[data-field="inverse"] {
+  --bg: var(--p-inv-bg); --ink: var(--p-inv-ink); --muted: var(--p-inv-ink); --heading-ink: var(--p-inv-ink); --action: var(--p-inv-action); --action-ink: var(--p-inv-action-ink);
+  --accent: var(--p-inv-accent); background: var(--p-inv-bg); color: var(--p-inv-ink);
+}
+:root:root main > .hero.hero--caption-bar { display: flex; flex-direction: column; justify-content: flex-end; }
+.hero--caption-bar > .hero__bg { bottom: var(--strip); height: calc(100% - var(--strip)); }
+:root:root main > .hero.hero--caption-bar > .wrap { flex: none; height: var(--strip); }
+.hero--caption-bar > .wrap > .hero-text { height: 100%; }
+.hero__bar { height: 100%; display: flex; align-items: center; justify-content: space-between; column-gap: var(--s-7); }
+.hero__bar > * { margin: 0; }
+.hero__bar > .btn { flex: none; }
+:root:root .hero.hero--caption-bar h1 { font-size: var(--lya-h1, var(--ly-h1)); line-height: 1.04; max-width: none; width: auto; text-wrap: balance; color: var(--heading-ink); }
+@media (max-width: 1099px) {
+  /* two lines of headline */
+  main > .hero--caption-bar { --strip: 168px; }
+  .hero__bar { column-gap: var(--s-6); }
+}
+@media (max-width: 639px) {
+  /* the picture takes the room the words leave: two lines and a full-width button under it */
+  :root:root main > .hero.hero--caption-bar { --strip: 184px; padding: 0 0 calc(var(--s-5) + var(--bar, 0px)); }
+  .hero--caption-bar > .hero__bg { height: calc(100% - var(--nav) - var(--strip) - var(--s-5) - var(--bar, 0px)); bottom: auto; }
+  .hero__bar { flex-direction: column; align-items: stretch; justify-content: flex-end; row-gap: var(--s-5); }
+  .hero__bar > .btn { width: 100%; height: 52px; }
+}
+
+/* ---------------------------------------------------------------- hero--wordmark-foot
+   The name runs from line to line along the bottom edge (heroes-a.js fits it; --wm-chars is its letter
+   count, the size without script); a short statement and one button stand above it at the left
+   (data-calm="top": under the header instead, where the picture is plain).
+   <section class="hero hero--wordmark-foot" data-enter="fade"><img class="hero__bg" ..>
+     <div class="wrap"><div class="hero-text"><div class="hero__text" data-enter-copy>
+       <h1>..</h1><div class="btn-row"><a class="btn btn--primary">..</a></div></div>
+       <p class="hero__wordmark" aria-hidden="true" style="--wm-chars: 6">Name</p>
+     </div></div></section> */
+main > .hero--wordmark-foot { padding: var(--nav) 0 var(--s-5); }
+.hero--wordmark-foot > .wrap > .hero-text { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; overflow: clip; }
+.hero--wordmark-foot .hero__text { display: grid; gap: var(--s-5); justify-items: start; width: min(100%, 640px); margin-bottom: var(--s-7); }
+/* data-calm="top": the picture is plain at the top, so the statement stands under the header and the name alone on the foot */
+.hero--wordmark-foot[data-calm="top"] > .wrap > .hero-text { justify-content: space-between; padding-top: var(--s-7); }
+.hero--wordmark-foot[data-calm="top"] .hero__text { margin-bottom: 0; }
+.hero--wordmark-foot .hero__text > * { margin: 0; }
+:root:root .hero.hero--wordmark-foot h1 { font-size: var(--lya-h1, var(--ly-h1)); line-height: 1.06; text-wrap: balance; }
+.hero__wordmark {
+  margin: 0; white-space: nowrap; color: #fff; font-family: var(--font-display); font-weight: var(--display-weight, 400);
+  font-stretch: var(--display-stretch, 100%); letter-spacing: var(--wm-tracking, -0.02em); line-height: .8;
+  font-size: var(--wm-size, calc((100vw - 2 * var(--gut)) / (var(--wm-chars, 8) * var(--wm-ratio, .54))));
+  text-box: trim-both cap alphabetic; user-select: none;
+  padding-bottom: .12em;   /* the room under the baseline: the letters' descent stays inside the hero */
+}
+@media (max-width: 639px) {
+  main > .hero--wordmark-foot { padding-bottom: calc(var(--s-5) + var(--bar, 0px)); }
+  .hero--wordmark-foot .hero__text { margin-bottom: var(--s-6); gap: var(--s-4); }
+}
+
+/* ---------------------------------------------------------------- hero--bleed-left-stack
+   The picture fills the screen; headline, one or two lines of lead and one button stand as a
+   left-aligned stack on columns 1 to 6, at mid height, on the picture's plain side. The subject has
+   the other half to itself. On a phone the stack moves to the foot of the portrait crop.
+   <section class="hero hero--bleed-left-stack" data-enter="fade"><img class="hero__bg" ..>
+     <div class="wrap"><div class="hero-text"><div class="hero__text" data-enter-copy>
+       <h1>..</h1><p class="hero__lead">..</p><div class="btn-row"><a class="btn btn--primary">..</a></div>
+     </div></div></div></section> */
+main > .hero--bleed-left-stack { padding: var(--nav) 0 var(--s-8); }
+.hero--bleed-left-stack > .wrap > .hero-text { display: flex; flex-direction: column; justify-content: center; height: 100%; }
+.hero--bleed-left-stack .hero__text { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-5); width: min(100%, max(600px, calc((100% - 11 * var(--gutter)) / 12 * 6 + 5 * var(--gutter)))); }
+.hero--bleed-left-stack .hero__text > * { margin: 0; }
+:root:root .hero.hero--bleed-left-stack h1 { font-size: var(--lya-h1, var(--ly-h1-xl)); line-height: 1.02; max-width: none; width: auto; text-wrap: balance; }
+:root:root .hero.hero--bleed-left-stack p.hero__lead { font-size: var(--t-lead); line-height: 1.45; max-width: 40ch; color: #fff; text-wrap: pretty; }
+.hero--bleed-left-stack .btn-row { margin-top: var(--s-3); }
+@media (max-width: 899px) {
+  .hero--bleed-left-stack .hero__text { width: min(100%, 560px); }
+}
+@media (max-width: 639px) {
+  /* the stack on the foot of the portrait crop, the button as wide as the column */
+  main > .hero--bleed-left-stack { padding: var(--nav) 0 calc(var(--s-6) + var(--bar, 0px)); }
+  .hero--bleed-left-stack > .wrap > .hero-text { justify-content: flex-end; }
+  .hero--bleed-left-stack .hero__text { gap: var(--s-4); align-items: stretch; }
+  .hero--bleed-left-stack .btn-row { margin-top: var(--s-2); }
+  .hero--bleed-left-stack .hero__text .btn { width: 100%; height: 52px; }
+}
+
+/* ---------------------------------------------------------------- hero--bleed-doors
+   The picture carries two to four large word links and nothing else: the visitor picks a way in.
+   The words are the h1, one centred row on the plain band of the picture (data-calm top, centre,
+   bottom); one small line under them says what the business is, and one button for the main action.
+   On a phone the words stack, one door per line, on the left line.
+   <section class="hero hero--bleed-doors" data-calm="centre" data-enter="fade"><img class="hero__bg" ..>
+     <div class="wrap"><div class="hero-text"><div class="hero__text" data-enter-copy>
+       <h1 class="hero__doors"><a href="..">Word</a> <a href="..">Word</a> <a href="..">Word</a></h1>
+       <p class="hero__lead">..</p><div class="btn-row"><a class="btn btn--primary">..</a></div>
+     </div></div></div></section> */
+main > .hero--bleed-doors { padding: calc(var(--nav) + var(--s-7)) 0 var(--s-9); }
+.hero--bleed-doors > .wrap > .hero-text { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; }
+.hero--bleed-doors[data-calm="top"] > .wrap > .hero-text { justify-content: flex-start; }
+.hero--bleed-doors[data-calm="bottom"] > .wrap > .hero-text { justify-content: flex-end; }
+.hero--bleed-doors .hero__text { display: flex; flex-direction: column; align-items: center; gap: var(--s-6); width: 100%; text-align: center; }
+.hero--bleed-doors .hero__text > * { margin: 0; }
+:root:root .hero.hero--bleed-doors h1 { font-size: var(--lya-h1, var(--lya-large)); line-height: 1.05; max-width: none; width: auto; word-spacing: .6em; }
+.hero__doors > a { color: inherit; text-decoration: underline transparent; text-decoration-thickness: .04em; text-underline-offset: .14em; transition: text-decoration-color 200ms ease-out; }
+.hero__doors > a:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+.hero--bleed-doors .btn-row { justify-content: center; }
+:root:root .hero.hero--bleed-doors p.hero__lead { font-size: var(--t-lead); line-height: 1.45; max-width: 52ch; color: #fff; text-wrap: balance; }
+@media (max-width: 639px) {
+  /* one door per line on the left line, on the foot of the portrait crop */
+  main > .hero--bleed-doors { padding: var(--nav) 0 calc(var(--s-7) + var(--bar, 0px)); }
+  :root:root main > .hero.hero--bleed-doors > .wrap > .hero-text { align-items: stretch; justify-content: flex-end; }
+  .hero--bleed-doors .hero__text { align-items: flex-start; text-align: left; gap: var(--s-5); }
+  :root:root .hero.hero--bleed-doors h1 { font-size: calc(var(--lya-h1, var(--lya-large)) * 1.3); line-height: 1.08; word-spacing: normal; }
+  .hero__doors > a { display: block; width: fit-content; }
+  .hero--bleed-doors .hero__text .btn { width: 100%; height: 52px; }
+  .hero--bleed-doors .btn-row { align-self: stretch; }
+}
