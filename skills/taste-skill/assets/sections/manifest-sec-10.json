@@ -1,0 +1,23 @@
+[
+ {
+  "id": "sec-integrations-category-words-mark-rows",
+  "file": "assets/sections/sec-integrations-category-words-mark-rows.html",
+  "kinds": [
+   "software",
+   "tech",
+   "service"
+  ],
+  "form": "integrations",
+  "needs": {
+   "groups": "4-6 jobs, a count each",
+   "partners": "4 names with a mark per job",
+   "words": "a heading with the total, one line"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:stagger",
+   "hover:link"
+  ],
+  "summary": "A count heading, then one row per job: the job as a large word in the display face, four partners with a one-colour mark on the same columns down the section, and a quiet link with the job's count at the right. Nothing boxed, no rules."
+ }
+]
