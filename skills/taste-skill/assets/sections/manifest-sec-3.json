@@ -429,5 +429,32 @@
    "reveal:up"
   ],
   "summary": "The heading left and one line right; under them three upright photographs of the work, each starting at a different height, and under each a time and one sentence, so the process reads as three moments instead of three numbered columns."
+ },
+ {
+  "id": "sec-steps-pinned-photo-wipe",
+  "file": "assets/sections/sec-steps-pinned-photo-wipe.html",
+  "kinds": [
+   "place",
+   "service",
+   "product"
+  ],
+  "form": "steps",
+  "needs": {
+   "lead": "12-16 words",
+   "steps": "3 steps, a title of 3-5 words, one sentence and one line of facts each",
+   "photos": "3 strong wide photographs with calm ground or sky at the lower left",
+   "demoPhotos": [
+    "assets/photos/img/m61782104-1800.webp",
+    "assets/photos/img/m62197902-1800.webp",
+    "assets/photos/img/m62222857-1800.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "scroll:scrub",
+   "scroll:sticky"
+  ],
+  "summary": "The heading and one line, then a stage held for one screen a step: each step is one photograph edge to edge with its title, one sentence and one line of facts in white at the lower left, and each photograph wipes up over the last as the page scrolls."
  }
 ]
