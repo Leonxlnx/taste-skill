@@ -145,5 +145,33 @@
    "hover:line"
   ],
   "summary": "A giant two-line headline held in the middle of the screen (position: sticky, no script) while six photographs of mixed sizes scroll up past it and over it from both sides, then one wide photograph with a fact line and a link closes the section."
+ },
+ {
+  "id": "sec-about-sentence-with-photo-chips",
+  "file": "assets/sections/sec-about-sentence-with-photo-chips.html",
+  "kinds": [
+   "place",
+   "product",
+   "service"
+  ],
+  "form": "about",
+  "needs": {
+   "photos": "3 tight crops, each of a thing the passage names (a dish, a tool, a door)",
+   "heading": "4-6 words, the place or the trade",
+   "passage": "one or two sentences, 22 words at most, the three nouns with a picture each",
+   "button": 1,
+   "demoPhotos": [
+    "assets/photos/img/m62311875-1200.webp",
+    "assets/photos/img/m61664694-1200.webp",
+    "assets/photos/img/m64480682-1200.webp"
+   ]
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:scale",
+   "hover:press"
+  ],
+  "summary": "The story as one large centred passage with three small photographs set inline between its words, each right after the thing it shows, one line high; a short heading over it and one secondary button under."
  }
 ]
