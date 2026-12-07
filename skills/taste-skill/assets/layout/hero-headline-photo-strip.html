@@ -1,0 +1,117 @@
+<!doctype html>
+<!-- layout v4 demo: hero-headline-photo-strip (heroes-c.json "headline-photo-strip"). type: place. fonts: bricolage.  -->
+<html lang="en" data-type="place" data-radius="soft" data-buttons="solid">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="site-kind" content="other">
+<title>Bakkerij Vuur: wood-oven bread in Ghent</title>
+<meta name="description" content="Sourdough and rye from a wood-fired oven on Brabantdam in Ghent. Baked before six, sold until it is gone.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Figtree:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../ui/cards.css">
+<link rel="stylesheet" href="layout.css">
+<link rel="stylesheet" href="heroes-c.css">
+<style>
+:root {
+  --p-bg: #f7f3ea; --p-surface: #ece6d8; --p-ink: #221a12; --p-muted: #54493d; --p-accent: #a8431c; --p-accent-ink: #ffffff; --p-action: #221a12; --p-action-ink: #f7f3ea; --p-inv-bg: #221a12; --p-inv-surface: #2e241a; --p-inv-ink: #f7f3ea; --p-inv-muted: #bdb2a2; --p-inv-accent: #f0a078; --p-inv-accent-ink: #221a12; --p-inv-action: #f7f3ea; --p-inv-action-ink: #221a12;
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif; --font-text: "Figtree", system-ui, sans-serif;
+  --display-weight: 600; --display-tracking: -0.025em; --display-tracking-xl: -.025em; --ly-scale: 1;
+}
+.rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); }
+.rows .rows__value { font-variant-numeric: tabular-nums; }
+.quote-card { display: grid; gap: var(--s-5); align-content: center; padding: var(--s-7); border-radius: var(--r-lg); background: var(--surface); margin: 0; align-self: stretch; }
+.quote-card blockquote { font: var(--display-weight) var(--t-h3)/1.3 var(--font-display); letter-spacing: -0.012em; font-size: clamp(20px, 1.6vw, 26px); }
+.quote-card figcaption { font-size: var(--t-small); color: var(--muted); }
+@media (max-width: 1023px) { .quote-card { margin-top: var(--s-7); padding: var(--s-6); } }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>Bakkerij Vuur</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#bread">Bread</a></div>
+      <div class="nav__item"><a class="nav__link" href="#bread">The oven</a></div>
+      <div class="nav__item"><a class="nav__link" href="#bread">Find us</a></div>
+    </nav>
+    <div class="nav__actions">
+      
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero hero--headline-photo-strip" data-enter="still" aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text hero__in">
+      <div class="hero__top">
+        <h1 id="hero-h">Wood-oven bread,<br>baked before six.</h1>
+        <div class="btn-row"><a class="btn btn--primary" href="#close">Order for Saturday</a></div>
+      </div>
+      <div class="hero__strip">
+        <figure class="hero__media"><img src="../photos/img/m62311875-1200.webp" alt="Wood-fired oven with a fire burning inside, the cook working behind it" data-source="library-m62311875" data-subject="oven" style="--ly-pos: 38% 50%; --ly-pos-phone: 38% 50%"></figure>
+        <figure class="hero__media"><img src="../photos/img/m61664694-1200.webp" alt="Baker's hands holding a round loaf in a linen cloth" data-source="library-m61664694" data-subject="hands" style="--ly-pos: 20% 50%; --ly-pos-phone: 20% 50%"></figure>
+        <figure class="hero__media"><img src="../photos/img/m62280658-1200.webp" alt="Loaves resting on the wooden shelves of a bakery rack" data-source="library-m62280658" data-subject="food" style="--ly-pos: 30% 50%; --ly-pos-phone: 30% 50%"></figure>
+        <figure class="hero__media"><img src="../photos/img/m61664789-1200.webp" alt="Halved rye loaves on a floured board from above" data-source="library-m61664789" data-subject="food" style="--ly-pos: 50% 50%; --ly-pos-phone: 50% 50%"></figure>
+      </div>
+      <div class="hero__foot">
+        <dl class="hero__facts">
+          <div><dt>Shop</dt><dd>Brabantdam 41, Ghent</dd></div>
+          <div><dt>Open</dt><dd>Tue to Sat, from 7:00</dd></div>
+        </dl>
+        <p class="hero__lead">Sourdough and rye, fired with beech from the Flemish Ardennes. Most days the racks are empty by four.</p>
+      </div>
+    </div></div>
+  </section>
+
+<section class="section ground-surface" id="bread" aria-labelledby="bread-h">
+    <div class="wrap grid">
+      <div class="span-6">
+        <div class="section-head">
+          <h2 id="bread-h">On the racks this week</h2>
+          <p class="lead">Four breads every day, one more on Saturday.</p>
+        </div>
+        <ul class="rows">
+          <li><span class="rows__name">Country sourdough<small>Wheat and spelt, 36 hours</small></span><span class="rows__value">€6.20</span></li>
+          <li><span class="rows__name">Dark rye<small>Whole rye, caraway on request</small></span><span class="rows__value">€5.80</span></li>
+          <li><span class="rows__name">Seeded loaf<small>Linseed, sunflower, sesame</small></span><span class="rows__value">€6.60</span></li>
+          <li><span class="rows__name">Saturday brioche<small>Butter from Deinze</small></span><span class="rows__value">€7.40</span></li>
+        </ul>
+      </div>
+      <figure class="quote-card span-5 start-8">
+        <blockquote>“I cycle past two other bakers to get here. The rye lasts the whole week, if you let it.”</blockquote>
+        <figcaption>Hanne Claes, Ledeberg</figcaption>
+      </figure>
+    </div>
+  </section>
+<section class="section closing" data-family="closing-action" id="close" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head"><h2 id="close-h">Keep a loaf aside for Saturday</h2></div>
+      <a class="btn btn--primary btn--xl" href="#top">Order for Saturday</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer" aria-label="Footer"><div class="wrap">
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-5">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>Bakkerij Vuur</a>
+        </div>
+        <div class="span-3 start-7 footer__col"><h4>Find us</h4><ul><li>Brabantdam 41, Ghent</li><li>Tuesday to Saturday, from 7:00</li></ul></div>
+        <div class="span-3 footer__col"><h4>Bakkerij Vuur</h4><ul><li><a href="#bread">Bread</a></li><li><a href="#bread">The oven</a></li><li><a href="#close">Order</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Bakkerij Vuur BV</span>
+        <details class="credits"><summary>Photographs: Wikimedia Commons</summary><p>Oven, loaf in hands, bakery rack and rye loaves (CC0), via Wikimedia Commons.</p></details>
+      </div>
+    </div>
+  </div>
+</footer>
+<script type="module" src="../system.js"></script>
+<script type="module" src="layout.js"></script>
+</body>
+</html>

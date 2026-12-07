@@ -1,0 +1,106 @@
+<!doctype html>
+<!-- layout v4 demo: hero-stepped-type (heroes-c.json "stepped-type"). type: service. fonts: fraunces.  -->
+<html lang="en" data-type="service" data-radius="sharp" data-buttons="solid">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="site-kind" content="other">
+<title>Holt &amp; Daughters: oak furniture built by hand in Bristol</title>
+<meta name="description" content="A joinery in Bristol. Oak tables, benches and shelves built to order by four joiners, delivered in eight weeks.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..600,30&family=Figtree:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../ui/cards.css">
+<link rel="stylesheet" href="layout.css">
+<link rel="stylesheet" href="heroes-c.css">
+<style>
+:root {
+  --p-bg: #f4efe6; --p-surface: #e9e2d4; --p-ink: #1d1a16; --p-muted: #4b463e; --p-accent: #a4471c; --p-accent-ink: #ffffff; --p-action: #1d1a16; --p-action-ink: #f4efe6; --p-inv-bg: #1d1a16; --p-inv-surface: #29251f; --p-inv-ink: #f4efe6; --p-inv-muted: #b4ac9e; --p-inv-accent: #e58a57; --p-inv-accent-ink: #1d1a16; --p-inv-action: #f4efe6; --p-inv-action-ink: #1d1a16;
+  --font-display: "Fraunces", Georgia, serif; --font-text: "Figtree", system-ui, sans-serif;
+  --display-weight: 400; --display-tracking: -0.02em; --display-tracking-xl: -.02em; --display-axes: 'SOFT' 30, 'WONK' 0; --ly-scale: 1;
+}
+.rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); }
+.rows .rows__value { font-variant-numeric: tabular-nums; }
+.quote-card { display: grid; gap: var(--s-5); align-content: center; padding: var(--s-7); border-radius: var(--r-lg); background: var(--surface); margin: 0; align-self: stretch; }
+.quote-card blockquote { font: var(--display-weight) var(--t-h3)/1.3 var(--font-display); letter-spacing: -0.012em; font-size: clamp(20px, 1.6vw, 26px); }
+.quote-card figcaption { font-size: var(--t-small); color: var(--muted); }
+@media (max-width: 1023px) { .quote-card { margin-top: var(--s-7); padding: var(--s-6); } }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="nav__logo" href="#top">Holt &amp; Daughters</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#order">Furniture</a></div>
+      <div class="nav__item"><a class="nav__link" href="#order">Workshop</a></div>
+      <div class="nav__item"><a class="nav__link" href="#order">Prices</a></div>
+      <div class="nav__item"><a class="nav__link" href="#order">Journal</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#close">Visit us</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero hero--stepped-type" style="--hc-n: 14; --hc-em: .37" data-enter="still" aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text hero__in">
+      <h1 id="hero-h"><span>Oak furniture</span> <span>built by hand.</span></h1>
+      <p class="hero__lead">Tables, benches and shelves made to order by four joiners in Bristol.</p>
+      <div class="btn-row"><a class="btn btn--primary" href="#order">See the furniture</a><a class="btn btn--secondary" href="#close">Visit the workshop</a></div>
+      <dl class="hero__facts"><div><dt>Workshop</dt><dd>Feeder Road, Bristol</dd></div><div><dt>Made to order in</dt><dd>Eight weeks</dd></div></dl>
+      <figure class="hero__media"><img src="../photos/img/m61681452-1800.webp" alt="Hand plane resting on a board among curled wood shavings" data-source="library-m61681452" data-subject="detail" style="--ly-pos: 50% 62%" fetchpriority="high"></figure>
+    </div></div>
+  </section>
+
+<section class="section ground-surface" id="order" aria-labelledby="order-h">
+    <div class="wrap grid">
+      <div class="span-6">
+        <div class="section-head">
+          <h2 id="order-h">From order to delivery</h2>
+          <p class="lead">A dining table for eight takes about eight weeks.</p>
+        </div>
+        <ul class="rows">
+          <li><span class="rows__name">Drawing and price<small>After a visit or a call, fixed before we cut</small></span><span class="rows__value">1 week</span></li>
+          <li><span class="rows__name">Timber<small>English oak, air dried, picked board by board</small></span><span class="rows__value">2 weeks</span></li>
+          <li><span class="rows__name">Joinery and finish<small>Mortise and tenon, three coats of hard wax oil</small></span><span class="rows__value">4 weeks</span></li>
+          <li><span class="rows__name">Delivery<small>Carried in and levelled by the two who built it</small></span><span class="rows__value">1 day</span></li>
+        </ul>
+      </div>
+      <figure class="quote-card span-5 start-8">
+        <blockquote>“Our table arrived in week eight, as written. The drawer runs like it was poured.”</blockquote>
+        <figcaption>Margit Elson, Clifton</figcaption>
+      </figure>
+    </div>
+  </section>
+<section class="section closing" data-family="closing-action" id="close" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head"><h2 id="close-h">Visit the workshop</h2></div>
+      <a class="btn btn--primary btn--xl" href="#top">Book a visit</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer" aria-label="Footer"><div class="wrap">
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-5">
+          <a class="nav__logo" href="#top">Holt &amp; Daughters</a>
+        </div>
+        <div class="span-3 start-7 footer__col"><h4>Workshop</h4><ul><li>Feeder Road, Bristol</li><li>Monday to Friday, 8:00 to 17:00</li></ul></div>
+        <div class="span-3 footer__col"><h4>Furniture</h4><ul><li><a href="#order">Tables</a></li><li><a href="#order">Benches</a></li><li><a href="#order">Shelves</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Holt &amp; Daughters Ltd</span>
+        <details class="credits"><summary>Photograph: Wikimedia Commons</summary><p>Hand plane on a board (CC0), via Wikimedia Commons.</p></details>
+      </div>
+    </div>
+  </div>
+</footer>
+<script type="module" src="../system.js"></script>
+<script type="module" src="layout.js"></script>
+</body>
+</html>

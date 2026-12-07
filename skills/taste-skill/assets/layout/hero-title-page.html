@@ -1,0 +1,100 @@
+<!doctype html>
+<!-- layout v4 demo: hero-title-page (heroes-c.json "title-page"). type: place. fonts: fraunces.  -->
+<html lang="en" data-type="place" data-tone="dark" data-radius="sharp" data-buttons="solid">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="site-kind" content="other">
+<title>Halden Book Days: 12 to 14 June 2027</title>
+<meta name="description" content="Three days of readings, talks and printing by the harbour in Halden, Norway. Forty-two events, thirty-one authors, day passes from 1 March.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Instrument+Sans:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../ui/cards.css">
+<link rel="stylesheet" href="layout.css">
+<link rel="stylesheet" href="heroes-c.css">
+<style>
+:root {
+  --p-bg: #7b2417; --p-surface: #6b1e12; --p-ink: #f7ecd9; --p-muted: #e6cfb8; --p-accent: #f3c98b; --p-accent-ink: #3a0f08; --p-action: #f7ecd9; --p-action-ink: #5a170d; --p-inv-bg: #f7ecd9; --p-inv-surface: #eaddc6; --p-inv-ink: #3a0f08; --p-inv-muted: #6a3a2e; --p-inv-accent: #7b2417; --p-inv-accent-ink: #ffffff; --p-inv-action: #7b2417; --p-inv-action-ink: #f7ecd9;
+  --font-display: "Fraunces", Georgia, serif; --font-text: "Instrument Sans", system-ui, sans-serif;
+  --display-weight: 300; --display-tracking: -0.02em; --display-tracking-xl: -.025em; --ly-scale: 1; color-scheme: dark;
+}
+.rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); }
+.rows .rows__value { font-variant-numeric: tabular-nums; }
+.quote-card { display: grid; gap: var(--s-5); align-content: center; padding: var(--s-7); border-radius: var(--r-lg); background: var(--surface); margin: 0; align-self: stretch; }
+.quote-card blockquote { font: var(--display-weight) var(--t-h3)/1.3 var(--font-display); letter-spacing: -0.012em; font-size: clamp(20px, 1.6vw, 26px); }
+.quote-card figcaption { font-size: var(--t-small); color: var(--muted); }
+@media (max-width: 1023px) { .quote-card { margin-top: var(--s-7); padding: var(--s-6); } }
+</style>
+</head>
+<body>
+
+
+<main id="top">
+<section class="hero hero--title-page" data-statement data-enter="still" aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text hero__in">
+      <div class="hero__corners"><p>12 to 14 June 2027</p><p>Halden, Norway</p></div>
+      <div class="hero__page">
+        <h1 id="hero-h">Halden<br><em>Book Days</em></h1>
+        <p class="hero__lead">Three days of readings, talks and printing by the harbour.</p>
+        <nav class="hero__contents" aria-label="Main"><ol>
+          <li><a href="#programme"><span>Programme</span><i aria-hidden="true"></i><span>I</span></a></li>
+          <li><a href="#programme"><span>Authors</span><i aria-hidden="true"></i><span>II</span></a></li>
+          <li><a href="#programme"><span>Workshops</span><i aria-hidden="true"></i><span>III</span></a></li>
+          <li><a href="#close"><span>Passes</span><i aria-hidden="true"></i><span>IV</span></a></li>
+          <li><a href="#programme"><span>Getting here</span><i aria-hidden="true"></i><span>V</span></a></li>
+          <li><a href="#programme"><span>Where to stay</span><i aria-hidden="true"></i><span>VI</span></a></li>
+        </ol></nav>
+      </div>
+      <div class="hero__imprint"><p>Ninth year</p><a class="btn btn--primary" href="#close">Book a day pass</a><p>Passes from 1 March</p></div>
+    </div></div>
+  </section>
+
+<section class="section ground-surface" id="programme" aria-labelledby="programme-h">
+    <div class="wrap grid">
+      <div class="span-6">
+        <div class="section-head">
+          <h2 id="programme-h">Saturday at the harbour</h2>
+          <p class="lead">Every reading is in Norwegian or English, with the other on a screen.</p>
+        </div>
+        <ul class="rows">
+          <li><span class="rows__name">Morning reading<small>The old customs house, with coffee</small></span><span class="rows__value">10:00</span></li>
+          <li><span class="rows__name">Setting type by hand<small>Workshop for twelve, the print room</small></span><span class="rows__value">12:30</span></li>
+          <li><span class="rows__name">Translators at one table<small>Four languages, one short story</small></span><span class="rows__value">15:00</span></li>
+          <li><span class="rows__name">Night reading<small>On the quay, bring a coat</small></span><span class="rows__value">21:30</span></li>
+        </ul>
+      </div>
+      <figure class="quote-card span-5 start-8">
+        <blockquote>“I came for one author and stayed three days. The print room alone is worth the train.”</blockquote>
+        <figcaption>Ingrid Solheim, visitor since 2021</figcaption>
+      </figure>
+    </div>
+  </section>
+<section class="section closing" data-family="closing-action" id="close" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head"><h2 id="close-h">Come for a day, or all three</h2></div>
+      <a class="btn btn--primary btn--xl" href="#top">Book a day pass</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer" aria-label="Footer"><div class="wrap">
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-5">
+          <a class="nav__logo" href="#top">Halden Book Days</a>
+        </div>
+        <div class="span-3 start-7 footer__col"><h4>Festival</h4><ul><li><a href="#programme">Programme</a></li><li><a href="#programme">Authors</a></li><li><a href="#programme">Workshops</a></li></ul></div>
+        <div class="span-3 footer__col"><h4>Visit</h4><ul><li><a href="#close">Passes</a></li><li><a href="#programme">Getting here</a></li><li><a href="#programme">Where to stay</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Halden Book Days</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<script type="module" src="../system.js"></script>
+<script type="module" src="layout.js"></script>
+</body>
+</html>

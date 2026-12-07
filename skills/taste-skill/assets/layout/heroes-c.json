@@ -1,0 +1,837 @@
+{
+ "about": "Hero fragment of group c: the type-led and editorial heroes. Same fields as heroes.json (read its \"fields\"), plus scales (which of quiet, large and display the hero takes) and aligns (left, centre, right). CSS in heroes-c.css, motion in heroes-c.js.",
+ "heroes": [
+  {
+   "id": "giant-left-type",
+   "name": "Giant left headline that fills the width",
+   "from": "developer tools, studios and event pages whose headline is the picture: two lines of 110 to 230px type set left across the container, the lead and one button in a small row at the foot",
+   "demo": "hero-giant-left-type.html",
+   "job": "The headline is the picture. Two lines of very large type, set left, run nearly the whole container; the lead and the buttons share one small row at the foot. Set --hc-n on the h1 to the number of characters in its longer line and break the lines with one <br>: the size is fitted to the container from that count.",
+   "types": {
+    "software": 3,
+    "service": 2,
+    "gaming": 2,
+    "product": 1,
+    "place": 0
+   },
+   "needs": [
+    "ground"
+   ],
+   "avoid": [
+    "photo",
+    "film",
+    "ui",
+    "object"
+   ],
+   "h1": {
+    "token": "fitted: container / (--hc-n × .46em), at most 230px and 25svh",
+    "size": [
+     225,
+     68
+    ],
+    "leading": 0.92,
+    "lines": [
+     2,
+     2
+    ],
+    "maxChars": 22
+   },
+   "grid": {
+    "h1": "columns 1 to 12, left",
+    "lead": "columns 1 to 5 at the foot",
+    "buttons": "columns 7 to 12 at the foot, ending on the right line"
+   },
+   "at1440": {
+    "hero": "900px tall. Content edges at x 80 and 1360.",
+    "h1": "225px on 2 lines. Box 1280 × 414px at x 80, y 194; the longer line is 1,020px wide.",
+    "lead": "20px. Box 453 × 60px at x 80, y 776."
+   },
+   "at390": {
+    "hero": "608px tall. Content edges at x 24 and 366.",
+    "h1": "68px on 2 lines. Box 342 × 130px at x 24, y 130.",
+    "lead": "18px. Box 342 × 54px at x 24, y 292."
+   },
+   "moment": "none",
+   "moments": [],
+   "grounds": [
+    {
+     "id": "grain",
+     "only": "tech"
+    },
+    {
+     "id": "dots",
+     "only": "tech"
+    },
+    {
+     "id": "paper",
+     "only": "tech"
+    }
+   ],
+   "effects": [],
+   "scales": [
+    "display"
+   ],
+   "aligns": [
+    "left"
+   ],
+   "mistakes": [
+    "a headline over 22 characters: it will not hold two lines at this size",
+    "--hc-n left off or set too low, so a line breaks a third time",
+    "a neutral face at this size (it reads as a default): take a pairing with character",
+    "a photograph behind the letters",
+    "the lead and the button floating in the middle instead of standing on the foot line"
+   ]
+  },
+  {
+   "id": "stepped-type",
+   "name": "Stepped lines",
+   "from": "studios, trades and practices whose two headline lines start on different columns, with the lead, a rule or a small picture in the notch and a picture band under the block",
+   "demo": "hero-stepped-type.html",
+   "job": "Two lines of large type that step across the screen: line one starts on the left line, line two five columns in, on the page's split line. The lead stands in the notch, the picture under the block starts on the same step and the action stands in the column beside it. Set --hc-n on the section to the characters of the longer line; write each line in its own span.",
+   "types": {
+    "service": 3,
+    "place": 2,
+    "product": 2,
+    "software": 1,
+    "gaming": 0
+   },
+   "needs": [
+    "photo|art|film"
+   ],
+   "avoid": [],
+   "h1": {
+    "token": "fitted: (container − 5 columns) / (--hc-n × --hc-em), at most 150px and 17svh",
+    "size": [
+     142,
+     49
+    ],
+    "leading": 1,
+    "lines": [
+     2,
+     2
+    ],
+    "maxChars": 28
+   },
+   "grid": {
+    "h1": "line one from column 1, line two from column 6",
+    "lead": "columns 1 to 4, on line two's baseline",
+    "buttons": "columns 1 to 5, under the lead",
+    "facts": "columns 1 to 5 at the foot, two at most",
+    "picture": "columns 6 to 12, to the foot"
+   },
+   "at1440": {
+    "hero": "900px tall. Content edges at x 80 and 1360.",
+    "h1": "142px on 2 lines. Box 1280 × 284px at x 80, y 194; line two starts at x 623.",
+    "lead": "20px. Box 411 × 60px at x 80, y 397.",
+    "picture": "737 × 310px at x 623, y 526."
+   },
+   "at390": {
+    "hero": "844px tall. Content edges at x 24 and 366.",
+    "h1": "49px on 2 lines. Box 342 × 98px at x 24, y 130; line two steps in 28px behind a short rule.",
+    "lead": "18px. Box 342 × 54px at x 24, y 252.",
+    "picture": "342 × 359px at x 24, y 462."
+   },
+   "moment": "none",
+   "moments": [],
+   "grounds": [],
+   "effects": [],
+   "scales": [
+    "large",
+    "display"
+   ],
+   "aligns": [
+    "left"
+   ],
+   "mistakes": [
+    "a step that lands between column lines",
+    "the notch left empty: the lead, a rule or a small picture stands in it",
+    "more than two lines, or a headline that does not break into two phrases",
+    "a lead longer than three short lines in the notch",
+    "the picture starting on the left line instead of the step"
+   ]
+  },
+  {
+   "id": "wordmark-poster",
+   "name": "Poster: name on a colour field",
+   "from": "bars, bakeries, schools and festivals whose first screen is a poster: the name in 270 to 480px lettering across one flat colour, a second line that says what and where, and almost nothing else",
+   "demo": "hero-wordmark-poster.html",
+   "job": "The whole first screen is a poster. The name, in huge lettering, spans the container on one flat colour (ground-brand on the section and the header). A second line split left and right says what it is and where. A short note with one link stands at the lower left, one small picture card in the lower right corner. The header carries a mark and links, never the name a second time. A tall screen stacks the words of the name.",
+   "types": {
+    "place": 3,
+    "product": 2,
+    "service": 1,
+    "gaming": 1,
+    "software": 0
+   },
+   "needs": [
+    "ground"
+   ],
+   "avoid": [
+    "film",
+    "ui"
+   ],
+   "h1": {
+    "token": "fitted: container / (--hc-n × --hc-em), at most 480px and 46svh; the name, data-lettering",
+    "size": [
+     291,
+     155
+    ],
+    "leading": 0.86,
+    "lines": [
+     1,
+     2
+    ],
+    "maxChars": 12
+   },
+   "grid": {
+    "h1": "columns 1 to 12, one line",
+    "second line": "what it is from column 1, where it is ending on column 12, a quarter of the name's size",
+    "note": "columns 1 to 5 at the foot",
+    "card": "columns 10 to 12 at the foot, 4:3"
+   },
+   "at1440": {
+    "hero": "900px tall. Content edges at x 80 and 1360.",
+    "h1": "291px on 1 line. Box 1280 × 250px at x 80, y 96.",
+    "lead": "73px, split left and right. Box 1280 × 52px at x 80, y 381.",
+    "card": "302 × 227px at x 1058, y 609."
+   },
+   "at390": {
+    "hero": "844px tall. Content edges at x 24 and 366.",
+    "h1": "155px on 2 lines, one word each. Box 342 × 283px at x 24, y 72.",
+    "lead": "29px on 2 lines at x 24.",
+    "card": "342px wide, between the second line and the note."
+   },
+   "moment": "none",
+   "moments": [],
+   "grounds": [],
+   "effects": [],
+   "scales": [
+    "display"
+   ],
+   "aligns": [
+    "left"
+   ],
+   "mistakes": [
+    "a plain text face typed big: the name needs a face with character (a poster condensed, a slab, drawn lettering)",
+    "a name over 12 characters",
+    "two strong colours fighting: one field, one ink",
+    "no word about what the place sells: the second line says it",
+    "the name again as a logo in the header",
+    "a photograph behind the name"
+   ]
+  },
+  {
+   "id": "type-over-panel",
+   "name": "Giant type crossing a picture panel",
+   "from": "product makers, studios and trades whose two very large headline lines run over the edge of one picture panel on purpose, by about a third of the panel",
+   "demo": "hero-type-over-panel.html",
+   "job": "Type and picture overlap on purpose. One picture panel stands on columns 7 to 12; two headline lines, set left, run from the left line across the panel's left edge by a quarter to a third of its width. The lead and the buttons stand at the foot of the left columns. Set --hc-n on the section to the characters of the longer line and break the lines with one <br>. The picture has a calm, even area where the letters cross.",
+   "types": {
+    "product": 3,
+    "service": 2,
+    "place": 2,
+    "software": 0,
+    "gaming": 1
+   },
+   "needs": [
+    "photo|art"
+   ],
+   "avoid": [
+    "ui"
+   ],
+   "h1": {
+    "token": "fitted: 66% of the container / (--hc-n × --hc-em), at most 240px and 24svh",
+    "size": [
+     187,
+     76
+    ],
+    "leading": 0.9,
+    "lines": [
+     2,
+     2
+    ],
+    "maxChars": 22,
+    "maxCharsAt": {
+     "display": 22,
+     "large": 22,
+     "quiet": 22
+    }
+   },
+   "grid": {
+    "h1": "columns 1 to 8, over the panel's left edge, centred on the panel's height",
+    "picture": "columns 7 to 12, from under the header to the foot",
+    "lead and buttons": "columns 1 to 5 at the foot"
+   },
+   "at1440": {
+    "hero": "900px tall. Content edges at x 80 and 1360.",
+    "h1": "187px on 2 lines at x 80, y 282; the longer line ends near x 905, 173px into the panel.",
+    "lead": "20px on 2 lines, 481px wide, at the foot.",
+    "picture": "628 × 642px at x 732, y 194."
+   },
+   "at390": {
+    "hero": "844px tall. Content edges at x 24 and 366.",
+    "h1": "76px on 2 lines. Box 342 × 136px at x 24, y 130.",
+    "picture": "342 × 301px at x 24, y 290, whole, without the overlap.",
+    "lead": "18px on 3 lines under the picture, then the buttons."
+   },
+   "moment": "none",
+   "moments": [],
+   "grounds": [],
+   "effects": [],
+   "scales": [
+    "display"
+   ],
+   "aligns": [
+    "left"
+   ],
+   "mistakes": [
+    "letters crossing a face or a busy part of the picture",
+    "an overlap of a few pixels, which reads as an error: a quarter of the panel at least",
+    "type and picture in similar tones: the letters hold on both grounds in one colour",
+    "a scrim or a box behind the letters",
+    "three lines"
+   ]
+  },
+  {
+   "id": "wordmark-top",
+   "name": "Wordmark across the top",
+   "from": "studios, shops and practices whose name runs the full width at the top of the page in place of a logo, 120 to 270px tall, with the pictures starting directly under it",
+   "demo": "hero-wordmark-top.html",
+   "job": "The name is the first thing and spans the container at the top, letter by letter from the left line to the right line. Directly under it: one wide picture on columns 1 to 8, and in columns 9 to 12 the sentence that says what the business is, one link and a small second picture with its caption on the foot line. The name is the h1 (data-lettering, one span per letter, aria-label with the name); --hc-n is its character count. The header carries a mark and links, never the name a second time.",
+   "types": {
+    "service": 3,
+    "product": 2,
+    "place": 2,
+    "software": 0,
+    "gaming": 0
+   },
+   "needs": [
+    "photo|art|film"
+   ],
+   "avoid": [
+    "ui"
+   ],
+   "h1": {
+    "token": "fitted: container / (--hc-n × --hc-em), at most 300px and 30svh; the name, data-lettering",
+    "size": [
+     267,
+     71
+    ],
+    "leading": 0.9,
+    "lines": [
+     1,
+     1
+    ],
+    "maxChars": 9,
+    "maxCharsAt": {
+     "display": 9,
+     "large": 9,
+     "quiet": 9
+    }
+   },
+   "grid": {
+    "h1": "columns 1 to 12, one line, the letters spread from line to line",
+    "picture": "columns 1 to 8, from under the name to the foot",
+    "sentence and link": "columns 9 to 12, level with the picture's top",
+    "second picture": "columns 9 to 12, standing on the foot line with a caption"
+   },
+   "at1440": {
+    "hero": "900px tall. Content edges at x 80 and 1360.",
+    "h1": "267px on 1 line. Box 1280 × 240px at x 80, y 84.",
+    "picture": "845 × 512px at x 80, y 356.",
+    "lead": "23px on 3 lines, 377px wide, at x 949."
+   },
+   "at390": {
+    "hero": "844px tall. Content edges at x 24 and 366.",
+    "h1": "71px on 1 line. Box 342 × 64px at x 24, y 68.",
+    "lead": "20px on 3 lines, then the link.",
+    "picture": "342 × 499px at x 24, y 321, to the foot."
+   },
+   "moment": "none",
+   "moments": [],
+   "grounds": [],
+   "effects": [],
+   "scales": [
+    "display"
+   ],
+   "aligns": [
+    "left"
+   ],
+   "mistakes": [
+    "the name again as a logo in the header",
+    "a name over 9 characters: the letters get too small to be the first thing",
+    "a wordmark so tall the picture starts below the middle of the screen",
+    "nothing but the name on the first screen: the sentence beside the picture says what the business is",
+    "a neutral text face: the name needs a face with character"
+   ]
+  },
+  {
+   "id": "masthead",
+   "name": "Masthead",
+   "from": "valleys, festivals, museums, schools and makers with something new to say each day or season: a name band with a small note at each end, a rule, a row of nav words, then the lead picture and the lead story",
+   "demo": "hero-masthead.html",
+   "job": "The page opens like a publication. In place of a header bar stands a name band: the name centred at 110 to 180px, a two-line note at its left end (the date, the issue) and one at its right end (a fact of today), then a row of four to six plain nav words between two rules. Under it the lead picture runs across the container, and one row closes the screen: the lead story's headline, one sentence and a link. The name is the h1 (data-lettering); --hc-n is its character count. The page has no other header.",
+   "types": {
+    "place": 3,
+    "service": 1,
+    "product": 1,
+    "gaming": 1,
+    "software": 0
+   },
+   "needs": [
+    "photo|art"
+   ],
+   "avoid": [
+    "ui"
+   ],
+   "h1": {
+    "token": "fitted: 60% of the container / (--hc-n × --hc-em), at most 180px and 18svh; the name, data-lettering",
+    "size": [
+     162,
+     86
+    ],
+    "leading": 0.9,
+    "lines": [
+     1,
+     1
+    ],
+    "maxChars": 12,
+    "maxCharsAt": {
+     "display": 12,
+     "large": 12,
+     "quiet": 12
+    }
+   },
+   "grid": {
+    "h1": "columns 3 to 10, centred",
+    "notes": "columns 1 to 2 and 11 to 12, two lines each, on the name's baseline",
+    "nav words": "one centred row between two rules",
+    "picture": "columns 1 to 12",
+    "lead story": "headline columns 1 to 5, sentence columns 6 to 9, link ending on the right line"
+   },
+   "at1440": {
+    "hero": "900px tall, no header bar. Content edges at x 80 and 1360.",
+    "h1": "162px on 1 line, 598px wide, centred, cap top at y 32.",
+    "nav row": "between rules at y 161 and 224.",
+    "picture": "1280 × 522px at x 80, y 249.",
+    "lead story": "34px headline on 2 lines, a 16px sentence, one button, in a row from y 795."
+   },
+   "at390": {
+    "hero": "844px tall. Content edges at x 24 and 366.",
+    "h1": "86px on 1 line. Box 342 × 56px at x 24, y 24.",
+    "notes": "side by side under the name.",
+    "picture": "342px wide between the nav row and the story.",
+    "lead story": "headline, sentence and a full-width button."
+   },
+   "moment": "none",
+   "moments": [],
+   "grounds": [],
+   "effects": [],
+   "scales": [
+    "display",
+    "large"
+   ],
+   "aligns": [
+    "centre"
+   ],
+   "mistakes": [
+    "newspaper costume on a business with nothing to publish: the notes and the lead story are true and of today",
+    "more than two notes around the name",
+    "a header bar or a logo above the masthead",
+    "the band taller than 40% of the screen",
+    "the lead picture cropped to a sliver",
+    "rules anywhere but around the nav row"
+   ]
+  },
+  {
+   "id": "number-led",
+   "name": "A number as the picture",
+   "from": "developer tools, banks, trades and events that open on one figure set far larger than everything else (a rate, a speed, a count of years), with the sentence that explains it small beside it and a few bars for context",
+   "demo": "hero-number-led.html",
+   "job": "One true figure does the picture's job. Two to five characters at 200 to 460px stand on columns 1 to 7, the unit at 45% of the size on the same baseline (data-unit on the h1, the whole figure in its aria-label). Under it the sentence that explains the figure, then the buttons. On columns 8 to 12, standing on the figure's baseline, four to six labelled bars put it in context, ours in the accent, with the source in one small line under them. Set --hc-n on the section to the figure's character count (the unit counts as half) and --hc-em to the width of the face's digits.",
+   "types": {
+    "software": 3,
+    "service": 2,
+    "gaming": 1,
+    "product": 1,
+    "place": 0
+   },
+   "needs": [
+    "ground"
+   ],
+   "avoid": [
+    "photo",
+    "film",
+    "ui",
+    "object"
+   ],
+   "h1": {
+    "token": "fitted: 56% of the container / (--hc-n × --hc-em), at most 460px and 48svh; tabular figures",
+    "size": [
+     432,
+     180
+    ],
+    "leading": 0.8,
+    "lines": [
+     1,
+     1
+    ],
+    "maxChars": 5,
+    "maxCharsAt": {
+     "display": 5,
+     "large": 5,
+     "quiet": 5
+    }
+   },
+   "grid": {
+    "h1": "columns 1 to 7, the figure",
+    "bars": "columns 8 to 12, the last bar on the figure's baseline",
+    "sentence and buttons": "columns 1 to 6 under the figure",
+    "source": "columns 8 to 12 under the bars"
+   },
+   "at1440": {
+    "hero": "900px tall. Content edges at x 80 and 1360.",
+    "h1": "432px on 1 line, cap top at y 279, baseline at y 625; the figure with its unit is about 470px wide.",
+    "bars": "4 bars, 519px wide at x 841, 10px thick, 64px apart.",
+    "lead": "27px on 2 lines, 460px wide, then two buttons."
+   },
+   "at390": {
+    "hero": "840px tall. Content edges at x 24 and 366.",
+    "h1": "180px on 1 line at x 24, y 130.",
+    "bars": "full width under the figure.",
+    "lead": "20px on 2 lines, the buttons, then the source."
+   },
+   "moment": "heroes-c.js counts the figure up once from zero over 1.1 s (ease-out, tabular figures, the same decimals) while the bars grow from the left, then everything rests; tech kinds only. Without script, under reduced motion, on kind other and on a place the figure and the bars stand finished.",
+   "moments": [],
+   "grounds": [
+    {
+     "id": "grain",
+     "only": "tech"
+    },
+    {
+     "id": "paper",
+     "only": "tech"
+    }
+   ],
+   "effects": [],
+   "scales": [
+    "display"
+   ],
+   "aligns": [
+    "left"
+   ],
+   "mistakes": [
+    "an invented or vague number (\"10x\", \"99%\" of nothing)",
+    "a number without its unit and its source",
+    "three figures of the same size: that is a stats row, not a hero",
+    "a figure over five characters",
+    "bars without values, or more than six",
+    "a count-up that loops or runs longer than 1.5 s"
+   ]
+  },
+  {
+   "id": "headline-photo-strip",
+   "name": "Headline over a strip of photographs",
+   "from": "bakeries, barbers, workshops and practices that show the work in one row: a large two-line headline at the top left, then three to five photographs side by side, then the address and hours",
+   "demo": "hero-headline-photo-strip.html",
+   "job": "A large headline stands at the top left, its one button at the right end of the same row. Under it runs one row of four photographs, equal in height and three columns wide each, from the left line to the right line. Two facts (where, when) and one sentence close the screen under the strip. Each photograph shows one subject and they alternate close and wide; none carries a caption.",
+   "types": {
+    "place": 3,
+    "service": 3,
+    "product": 1,
+    "software": 0,
+    "gaming": 0
+   },
+   "needs": [
+    "photo"
+   ],
+   "avoid": [
+    "ui"
+   ],
+   "h1": {
+    "token": "own: clamp(38px, 38px + (100vw − 390px) × 46 / 1050, 84px); with data-hero-scale the kit's size",
+    "size": [
+     84,
+     38
+    ],
+    "leading": 1,
+    "lines": [
+     2,
+     2
+    ],
+    "maxChars": 34,
+    "maxCharsAt": {
+     "quiet": 40,
+     "large": 30
+    }
+   },
+   "grid": {
+    "h1": "columns 1 to 9",
+    "button": "columns 10 to 12, ending on the right line, on the headline's last baseline",
+    "strip": "four photographs of 3 columns each, to the foot",
+    "facts": "columns 1 to 6 under the strip",
+    "sentence": "columns 7 to 12 under the strip"
+   },
+   "at1440": {
+    "hero": "900px tall. Content edges at x 80 and 1360.",
+    "h1": "84px on 2 lines at x 80, y 104.",
+    "strip": "four photographs of 302 × 476px, 24px apart, from y 320.",
+    "facts": "14px, from y 830, with a 16px sentence on 2 lines beside them."
+   },
+   "at390": {
+    "hero": "844px tall. Content edges at x 24 and 366.",
+    "h1": "38px on 2 lines at x 24, y 80, then a full-width button.",
+    "strip": "two by two, each 165 × 241px, 12px apart.",
+    "facts": "side by side under the photographs."
+   },
+   "moment": "none",
+   "moments": [],
+   "grounds": [],
+   "effects": [],
+   "scales": [
+    "large",
+    "quiet"
+   ],
+   "aligns": [
+    "left"
+   ],
+   "mistakes": [
+    "three photographs of the same kind: alternate close and wide, hands and room",
+    "photographs of different heights without a rule",
+    "a caption on every photograph",
+    "fewer than three photographs (that is a split), or more than five",
+    "the strip as a slider on a phone: it stands two by two"
+   ]
+  },
+  {
+   "id": "marquee-name",
+   "name": "Name as a rolling band",
+   "from": "bars, studios, makers and one-person practices whose subject stands alone on a flat field while the name crosses the lower third of the screen as one endless line of 200px type",
+   "demo": "hero-marquee-name.html",
+   "job": "One subject stands in the middle of a flat field: a cut-out, or a photograph whose own ground is the page's colour (data-melt fades its edges into the field), six columns of the container grid wide, from under the header to the fold. The name crosses the lower third in front of it as one endless line of very large type, a dash between repeats. Two small texts stand at mid height: what and where at the left, one fact and one button at the right. The h1 is the first name in the band and the repeats are aria-hidden; --hc-n is the name's character count, so the whole name stands between the lines at rest.",
+   "types": {
+    "place": 2,
+    "service": 3,
+    "product": 2,
+    "gaming": 2,
+    "software": 0
+   },
+   "needs": [
+    "object|photo"
+   ],
+   "avoid": [
+    "ui",
+    "film"
+   ],
+   "h1": {
+    "token": "15vw (64 to 230px), and at most container / (--hc-n × --hc-em); the name, data-lettering",
+    "size": [
+     216,
+     84
+    ],
+    "leading": 1.05,
+    "lines": [
+     1,
+     1
+    ],
+    "maxChars": 14,
+    "maxCharsAt": {
+     "display": 14,
+     "large": 14,
+     "quiet": 14
+    }
+   },
+   "grid": {
+    "subject": "columns 4 to 9 of the container grid, from under the header to 24px above the fold",
+    "band": "edge to edge in front of the subject, its first name starting on the left line, 9% of the screen above the fold",
+    "what and where": "columns 1 to 3, a quarter of the screen under the header",
+    "fact and button": "columns 10 to 12 on the same line"
+   },
+   "at1440": {
+    "hero": "900px tall, one flat field. Content edges at x 80 and 1360.",
+    "h1": "216px on 1 line, 865px wide at x 80, y 592; the band repeats past the right edge.",
+    "subject": "628 × 780px at x 406, y 96.",
+    "texts": "22px at y 330, left on x 80 and right on x 1058; one 44px button under the fact."
+   },
+   "at390": {
+    "hero": "844px tall. Content edges at x 24 and 366.",
+    "h1": "84px on 1 line at x 24, y 655: the name fills the width and crosses the subject's lower third.",
+    "subject": "342 × 616px at x 24, y 204.",
+    "texts": "above the subject: what and where on one line, then the fact beside the button."
+   },
+   "moment": "heroes-c.js moves the band with the page, half a pixel for each pixel scrolled, so it turns back when the scroll does. On tech kinds it also drifts by itself at 60px a second with the kit's pause button; on kind other and on a place it never moves by itself. At rest, without script and under reduced motion the name starts on the left line and the band is still.",
+   "moments": [],
+   "grounds": [],
+   "effects": [],
+   "scales": [
+    "display"
+   ],
+   "aligns": [
+    "left"
+   ],
+   "mistakes": [
+    "a band of slogan words instead of the name",
+    "two bands",
+    "a band fast enough to distract: 60px a second at most",
+    "a photograph with a busy ground as the subject: cut it out, or match its ground to the field",
+    "letters crossing a face",
+    "no still state: the name rests on the left line"
+   ]
+  },
+  {
+   "id": "title-page",
+   "name": "Title page with a contents list",
+   "from": "festivals, schools, studios and small houses that set their first screen like the title page of a book: the name centred, one line under it, a short contents list with numerals, and small notes in the corners",
+   "demo": "hero-title-page.html",
+   "job": "The first screen is a title page on one colour. A small note stands in each top corner in place of a header (when, where). The name is centred on two lines at 96 to 136px, the second line in the face's italic; one line under it says what this is. Then a contents list of five to seven rows on columns 3 to 10: a word at the left, a dotted leader, a numeral at the right. The rows are the page's navigation and each links to its section. An imprint row closes the screen: a note at each end, the one button in the middle. No picture, no header bar, no logo.",
+   "types": {
+    "place": 2,
+    "service": 2,
+    "product": 1,
+    "gaming": 0,
+    "software": 0
+   },
+   "needs": [
+    "ground"
+   ],
+   "avoid": [
+    "photo",
+    "film",
+    "ui",
+    "object"
+   ],
+   "h1": {
+    "token": "clamp(54px, max(9.4vw, 9svh), min(136px, 15svh)), 56px on a phone; the name, the second line in italic",
+    "size": [
+     135,
+     56
+    ],
+    "leading": 0.98,
+    "lines": [
+     2,
+     2
+    ],
+    "maxChars": 16,
+    "maxCharsAt": {
+     "display": 16,
+     "large": 16,
+     "quiet": 16
+    }
+   },
+   "grid": {
+    "corner notes": "columns 1 to 6 and 7 to 12 at the top, set left and right",
+    "h1, line and contents": "centred on the container; the contents on columns 3 to 10",
+    "imprint": "a note on columns 1 to 4, the button centred on columns 5 to 8, a note on columns 9 to 12 set right"
+   },
+   "at1440": {
+    "hero": "900px tall, one colour, no header bar. Content edges at x 80 and 1360.",
+    "h1": "135px on 2 lines, centred, 474px wide at y 112.",
+    "line": "22px on 1 line under the name.",
+    "contents": "6 rows of 48px on columns 3 to 10 (845px), 20px words.",
+    "imprint": "a 44px button centred on the foot line, a 14px note at each end; corner notes at y 32."
+   },
+   "at390": {
+    "hero": "844px tall. Content edges at x 24 and 366.",
+    "h1": "56px on 2 lines, centred, at y 150.",
+    "line": "18px on 2 lines.",
+    "contents": "6 rows of 44px across the full width.",
+    "imprint": "the two notes side by side, the button full width under them."
+   },
+   "moment": "none of its own: a hovered or focused row moves its word 8px to the right over 300ms and its leader darkens. Still under reduced motion.",
+   "moments": [],
+   "grounds": [],
+   "effects": [],
+   "scales": [
+    "display",
+    "large"
+   ],
+   "aligns": [
+    "centre"
+   ],
+   "mistakes": [
+    "more than seven rows, or fewer than five",
+    "a header bar or a logo above the title page",
+    "rows that link nowhere: each row is a section of this page",
+    "a picture: the title page is type on one colour",
+    "a business that has to explain itself in a paragraph",
+    "capitals in a monospace face for the rows",
+    "numerals that mean nothing next to rows that are not in that order on the page"
+   ]
+  },
+  {
+   "id": "side-spine",
+   "name": "Vertical spine on one edge",
+   "from": "races, festivals, games and studios whose short name stands turned a quarter in a coloured column on one edge while one picture fills the screen, with a small offer box in the opposite lower corner",
+   "demo": "hero-side-spine.html",
+   "job": "One picture fills the screen from under the header to the fold, edge to edge. On the container's left line hangs a spine: a two-column panel in the accent colour, from the header to 24px above the fold, holding the name turned a quarter and running bottom to top (the h1, data-lettering, capitals in a bold condensed face) and one short note at its top. A small solid box stands in the lower right on the last four columns, its foot level with the spine's, and says what this is in three parts: one line at 24 to 34px, one line of facts, the button. --hc-n is the name's character count: the name's line box fills the spine's width and the name never runs longer than the spine is tall. On a phone the offer box and the spine, now a band with the name upright across the width, stack at the foot of the picture.",
+   "types": {
+    "gaming": 3,
+    "place": 2,
+    "service": 2,
+    "software": 1,
+    "product": 1
+   },
+   "needs": [
+    "photo|art|film"
+   ],
+   "avoid": [
+    "ui"
+   ],
+   "h1": {
+    "token": "fitted: the spine's width / --hc-box (1.2), at most (screen height - header - 120px) / (--hc-n × --hc-em); on a phone the band's width / (--hc-n × --hc-em); the name, data-lettering",
+    "size": [
+     161,
+     78
+    ],
+    "leading": 1.2,
+    "lines": [
+     1,
+     1
+    ],
+    "maxChars": 10,
+    "maxCharsAt": {
+     "display": 10,
+     "large": 10,
+     "quiet": 10
+    }
+   },
+   "grid": {
+    "picture": "edge to edge, from under the header to the fold (img.hero__bg, a layer)",
+    "spine": "columns 1 to 2 (1 to 3 up to 900px wide), from the header to 24px above the fold",
+    "offer box": "columns 9 to 12 (7 to 12 up to 900px wide), its foot on the spine's foot"
+   },
+   "at1440": {
+    "hero": "900px tall. Content edges at x 80 and 1360.",
+    "picture": "1440 × 828px from y 72.",
+    "spine": "193 × 804px at x 80, y 72, in the accent colour.",
+    "h1": "161px capitals turned a quarter, 628px long, standing 16px above the spine's foot.",
+    "offer box": "411 × 203px at x 949, y 673: a 33px line, a 14px line, a 44px button."
+   },
+   "at390": {
+    "hero": "844px tall. Content edges at x 24 and 366.",
+    "picture": "390 × 788px from y 56; about 400px of it stand clear above the box.",
+    "offer box": "342px wide, over the band.",
+    "h1": "78px capitals upright on 1 line in a 342px band at the foot, the note above it."
+   },
+   "moment": "none",
+   "moments": [],
+   "grounds": [],
+   "effects": [],
+   "scales": [
+    "display"
+   ],
+   "aligns": [
+    "left"
+   ],
+   "mistakes": [
+    "a name longer than ten characters, or two words",
+    "vertical type that has to be read to understand the page: the offer box says what this is",
+    "a spine and a second side column",
+    "the offer box with a shadow, or floating in the middle of the picture",
+    "a headline on the picture as well",
+    "the spine in a grey or the page's own colour: it is the one colour field",
+    "a picture whose subject stands behind the spine or the box"
+   ]
+  }
+ ]
+}
