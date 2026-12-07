@@ -849,13 +849,13 @@
    },
    "at1440": {
     "hero": "900px tall. Content edges at x 80 and 1360.",
-    "h1": "165px on 1 line. Box 422 × 249px at x 509, y 104.",
+    "h1": "165px on 1 line. Box 422 × 185px at x 509, y 104.",
     "lead": "20px on 1 line, 577px wide.",
     "picture": "1440 × 900px at x 0, y 0."
    },
    "at390": {
     "hero": "844px tall. Content edges at x 24 and 366.",
-    "h1": "58px on 1 line. Box 156 × 88px at x 117, y 104.",
+    "h1": "58px on 1 line. Box 156 × 64px at x 117, y 104.",
     "lead": "18px on 2 lines, 342px wide.",
     "picture": "390 × 788px at x 0, y 56."
    },
