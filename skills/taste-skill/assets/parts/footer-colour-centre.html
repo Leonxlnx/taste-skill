@@ -17,7 +17,7 @@
   & .cf { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; }
   & .cf__links { display: grid; font-size: 16px; font-weight: 500; }
   & .cf__links--a { grid-column: 1 / span 3; grid-row: 1; justify-self: start; }
-  & .cf__links--b { grid-column: 10 / -1; grid-row: 1; justify-self: end; }
+  & .cf__links--b { grid-column: 10 / -1; grid-row: 1; justify-items: end; text-align: end; }
   & .cf a { display: inline-flex; align-items: center; min-height: 44px; }
   & .cf a:not(.cf__name):is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .25em; }
   & .cf__mid { grid-column: 4 / span 6; grid-row: 1; text-align: center; display: grid; justify-items: center; }
