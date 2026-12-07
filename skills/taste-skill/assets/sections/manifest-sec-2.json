@@ -394,5 +394,28 @@
    "hover:press"
   ],
   "summary": "A maker's enquiry under one word as wide as the page: the word in the display face fitted from the wrap's left line to its right one, then the two lines on what to send on the left and a two-column form on the right (name and email, what it is for and the budget, the message, the button and its terms). For a quiet page where the word is the subject."
+ },
+ {
+  "id": "sec-contact-side-drawer-form",
+  "file": "assets/sections/sec-contact-side-drawer-form.html",
+  "kinds": [
+   "software",
+   "service",
+   "tech"
+  ],
+  "form": "contact",
+  "needs": {
+   "headline": true,
+   "line": "one line on what to send and who answers",
+   "form": "name, work email, a select, a message",
+   "reply": "the reply time"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "click:drawer",
+   "hover:press"
+  ],
+  "summary": "Contact for a page with no room for a form: a short band with the heading on the left and one line, the button and the reply time on the right; the button opens the form in a drawer from the right over the dimmed page (a modal dialog: focus inside, Escape and the dim close it, focus returns), the send button pinned to its foot; a sheet from the bottom on a phone; without script the form shows under the band."
  }
 ]
