@@ -197,6 +197,7 @@ main > .hero--inset-frame {
   .hero--inset-frame > .wrap > .hero-text { min-height: calc(var(--vh100, 100svh) - var(--nav) - var(--s-4) - var(--bar, 0px)); }
   .hero--inset-frame .hero__bg { object-position: var(--ly-pos-phone, var(--ly-pos, 50% 50%)); transform-origin: var(--ly-pos-phone, var(--ly-pos, 50% 50%)); scale: var(--ly-zoom-phone, 1); }   /* --ly-zoom-phone (1 to 1.3) crops the phone frame closer, away from a busy edge */
   .hero--inset-frame .hero__text { gap: var(--s-4); padding: var(--s-7) 20px var(--s-6); }
+  :root:root .hero.hero--inset-frame h1 { font-size: min(var(--lya-h1, var(--ly-h1-xl)), calc(var(--ly-scale, 1) * 36px)); }   /* two lines in the frame */
 }
 
 /* ---------------------------------------------------------------- hero--banner-stack
@@ -398,4 +399,57 @@ main > .hero--bleed-doors { padding: calc(var(--nav) + var(--s-7)) 0 var(--s-9);
   .hero__doors > a { display: block; width: fit-content; }
   .hero--bleed-doors .hero__text .btn { width: 100%; height: 52px; }
   .hero--bleed-doors .btn-row { align-self: stretch; }
+}
+
+/* ---------------------------------------------------------------- hero--bleed-emblem
+   The house stands on the picture as its emblem: the drawn mark, the name under it on one line (the
+   h1, in capitals), one small line that says what and where, and one button. All centred on the
+   picture, which is atmosphere, evenly dark (--ly-exposure), with no subject under the emblem.
+   <section class="hero hero--bleed-emblem" data-enter="fade"><img class="hero__bg" ..>
+     <div class="wrap"><div class="hero-text"><div class="hero__text" data-enter-copy>
+       <span class="hero__mark" aria-hidden="true"><svg viewBox="0 0 96 96">..</svg></span>
+       <h1>Name</h1><p class="hero__lead">..</p><div class="btn-row"><a class="btn btn--primary">..</a></div>
+     </div></div></div></section>
+   The mark is the client's logo as an inline svg in currentColor; without a drawn mark this is bleed-centre. */
+main > .hero--bleed-emblem { padding: var(--nav) 0 var(--s-8); }
+.hero--bleed-emblem > .wrap > .hero-text { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; }
+.hero--bleed-emblem .hero__text { display: flex; flex-direction: column; align-items: center; gap: var(--s-5); width: 100%; text-align: center; }
+.hero--bleed-emblem .hero__text > * { margin: 0; }
+.hero__mark { display: block; width: clamp(72px, 3.81vw + 57.1px, 112px); aspect-ratio: 1; color: #fff; margin-bottom: var(--s-3); }
+.hero__mark > svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+:root:root .hero.hero--bleed-emblem h1 { font-size: var(--lya-h1, var(--lya-large)); line-height: 1; max-width: none; width: auto; text-transform: uppercase; letter-spacing: .08em; padding-inline-start: .08em; white-space: nowrap; }
+:root:root .hero.hero--bleed-emblem p.hero__lead { font-size: var(--t-lead); line-height: 1.45; max-width: 46ch; color: #fff; text-wrap: balance; }
+.hero--bleed-emblem .btn-row { justify-content: center; margin-top: var(--s-3); }
+@media (max-width: 639px) {
+  main > .hero--bleed-emblem { padding: var(--nav) 0 calc(var(--s-7) + var(--bar, 0px)); }
+  .hero--bleed-emblem .hero__text { gap: var(--s-4); }
+}
+
+/* ---------------------------------------------------------------- hero--keyart-lockup
+   A game or a film opens on its key art with the title as a lockup: a small line over one huge word
+   (the h1), the release line under it, all centred in the upper, plainer part of the art; the button
+   and one line of platforms stand on the foot. The art is the client's key art (an <img class="hero__bg">)
+   or a drawing in the game's style (an inline <svg class="hero__bg" preserveAspectRatio="xMidYMid slice">).
+   <section class="hero hero--keyart-lockup" data-enter="fade"><svg class="hero__bg" role="img" aria-label="..">..</svg>
+     <div class="wrap"><div class="hero-text">
+       <div class="hero__text" data-enter-copy><h1><span class="hero__lockup-over">The last</span> Word</h1>
+         <p class="hero__lead">..</p></div>
+       <div class="hero__stores"><div class="btn-row"><a class="btn btn--primary">..</a></div>
+         <p class="hero__platforms">Steam &emsp;PlayStation&nbsp;5 &emsp;Nintendo&nbsp;Switch</p></div>
+     </div></div></section>
+   Consoles are named in type; never a row of store badges of different heights. */
+main > .hero--keyart-lockup { padding: calc(var(--nav) + var(--s-6)) 0 var(--s-7); }
+.hero--keyart-lockup > .wrap > .hero-text { display: flex; flex-direction: column; align-items: center; justify-content: space-between; height: 100%; text-align: center; }
+.hero--keyart-lockup .hero__text, .hero--keyart-lockup .hero__stores { display: flex; flex-direction: column; align-items: center; gap: var(--s-5); width: 100%; }
+.hero--keyart-lockup .hero__text > *, .hero--keyart-lockup .hero__stores > * { margin: 0; }
+:root:root .hero.hero--keyart-lockup h1 { font-size: calc(var(--lya-h1, var(--lya-display)) * 1.25); line-height: .9; max-width: none; width: auto; text-transform: uppercase; letter-spacing: .02em; }
+.hero__lockup-over { display: block; font-size: .2em; line-height: 1; letter-spacing: .32em; padding-inline-start: .32em; margin-bottom: .1em; }
+:root:root .hero.hero--keyart-lockup p.hero__lead { font-size: var(--t-lead); line-height: 1.45; max-width: 48ch; color: #fff; text-wrap: balance; }
+.hero--keyart-lockup .btn-row { justify-content: center; }
+.hero__platforms { font-size: var(--t-small); line-height: 1.4; font-weight: 500; color: #fff; }
+@media (max-width: 639px) {
+  main > .hero--keyart-lockup { padding: calc(var(--nav) + var(--s-7)) 0 calc(var(--s-6) + var(--bar, 0px)); }
+  .hero--keyart-lockup .hero__text, .hero--keyart-lockup .hero__stores { gap: var(--s-4); }
+  .hero--keyart-lockup .hero__stores .btn-row { align-self: stretch; }
+  .hero--keyart-lockup .hero__stores .btn { width: 100%; height: 52px; }
 }
