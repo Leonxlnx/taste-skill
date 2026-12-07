@@ -94,6 +94,30 @@
     "hover:press"
    ],
    "summary": "A studio closes inside a ring of its finished work: the question, one line and the button centred, ten upright project photographs on an ellipse around them that turns one place as the close passes (still under reduced motion and without script). On a phone two photographs above the words and two under them, still."
+  },
+  {
+   "id": "close-three-cells-on-colour-with-rules",
+   "part": "close",
+   "file": "assets/parts/close-three-cells-on-colour-with-rules.html",
+   "kinds": [
+    "software",
+    "service",
+    "product"
+   ],
+   "needs": {
+    "headline": true,
+    "line": "why now, one sentence",
+    "fact": "one figure",
+    "icon": "one line icon for the promise",
+    "action": 1,
+    "terms": "one line"
+   },
+   "motion": [
+    "reveal:lines",
+    "reveal:up",
+    "hover:press"
+   ],
+   "summary": "The close as one sentence in three parts on a band of the brand ground: the heading; a line icon, a line and one figure; the button and its terms, parted by two upright rules that run the band's height and standing on one foot line. Under 1280 the heading spans over the other two; on a phone the cells stack and the rules turn level."
   }
  ]
 }
