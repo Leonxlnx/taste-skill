@@ -140,6 +140,36 @@
     "hover:line"
    ],
    "summary": "For a developer tool whose first step is one command: the close on the brand ground, the heading and one line beside the command itself in a matte well with a copy button (Copied in place, told to a screen reader), a link to the docs and the licence under it. The command is the action; no other button."
+  },
+  {
+   "id": "close-headline-beside-three-photo-links",
+   "part": "close",
+   "file": "assets/parts/close-headline-beside-three-photo-links.html",
+   "kinds": [
+    "place",
+    "product"
+   ],
+   "needs": {
+    "photos": 3,
+    "headline": true,
+    "action": 1,
+    "terms": "one line",
+    "routes": "3 parts of the place, a name and a short fact each",
+    "demoPhotos": [
+     "assets/photos/img/m61806201-1200.webp",
+     "assets/photos/img/m61755721-1200.webp",
+     "assets/photos/img/m61759627-1200.webp"
+    ]
+   },
+   "motion": [
+    "reveal:lines",
+    "reveal:up",
+    "reveal:stagger",
+    "hover:zoom",
+    "hover:line",
+    "hover:press"
+   ],
+   "summary": "A place closes on its three reasons to come: the heading, the terms and the one button on four columns, level with three photograph links on the other eight (the rooms, the table, the sauna), each with its name and one fact. The photographs share one warm light. On a phone the links become rows with a small square photograph."
   }
  ]
 }

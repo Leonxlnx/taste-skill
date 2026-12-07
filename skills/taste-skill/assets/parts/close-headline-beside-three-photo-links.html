@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>close-headline-beside-three-photo-links</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="../sections/sections.css">
+<style>
+/* the demo only: a plain section before the close, standing in for the page's last content section */
+.demo-before .wrap.grid { align-items: center; row-gap: var(--s-7); }
+.demo-before .demo-text { grid-column: 1 / span 5; }
+.demo-before .demo-text p { margin-top: var(--s-4); max-width: 40ch; color: var(--muted); font-size: var(--t-lead); }
+.demo-before figure { grid-column: 7 / -1; margin: 0; aspect-ratio: 3 / 2; border-radius: var(--r-lg); overflow: hidden; }
+.demo-before figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 1023px) { .demo-before :is(.demo-text, figure) { grid-column: 1 / -1; } }
+</style>
+<style data-part>
+/* close-headline-beside-three-photo-links: a place with three reasons to come closes on all three. Columns 1 to 4:
+   the heading (two lines), one line of terms and the one button, the action. Columns 5 to 12: three photograph links
+   side by side, the room, the table, the sauna: a 4:5 photograph, under it its name with an arrow and one
+   short fact. The links are routes into the site; the button stays the close's one action. The photographs share one
+   light and one crop. The heading rises by line, the links in a stagger; a hovered link's photograph grows slowly
+   inside its frame and its name underlines. On a phone the heading block comes first and the links become three rows,
+   a small photograph beside its name, so the close stays one screen and a half tall. */
+[data-part="close-headline-beside-three-photo-links"] {
+  & .cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: end; }
+  & .ask { grid-column: 1 / span 4; display: grid; gap: var(--s-5); justify-items: start; align-self: start; align-content: start; }
+  & .ask h2 { max-width: 9ch; }
+  & .ask .terms { margin: 0; color: var(--muted); max-width: 34ch; }
+  & .ask .btn { margin-top: var(--s-4); }
+  & .side { grid-column: 5 / -1; min-width: 0; }
+  & .routes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); margin: 0; padding: 0; list-style: none; }
+  & .route { display: grid; gap: var(--s-4); color: inherit; text-decoration: none; }
+  & .route .ph { aspect-ratio: 4 / 5; border-radius: var(--r-md); overflow: hidden; }
+  & .route img { width: 100%; height: 100%; object-fit: cover; transition: scale 900ms var(--m-out-ease); }
+  & .route:hover img { scale: 1.04; }
+  & .route .name { display: inline-flex; align-items: center; gap: var(--s-2); font-weight: 500; font-size: var(--t-lead); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 5px; text-decoration-thickness: 1px; transition: text-decoration-color var(--m-out) var(--m-ease); }
+  & .route .name::after { content: "\2192"; transition: translate var(--m-out) var(--m-ease); }
+  & .route:hover .name { text-decoration-color: currentColor; }
+  & .route:hover .name::after { translate: 3px 0; }
+  & .route .fact { color: var(--muted); margin-top: calc(-1 * var(--s-3)); }
+}
+@media (max-width: 1023px) {
+  [data-part="close-headline-beside-three-photo-links"] {
+    & .cols { row-gap: var(--head-gap); }
+    & .ask { grid-column: 1 / -1; }
+    & .ask h2 { max-width: 14ch; }
+    & .side { grid-column: 1 / -1; }
+  }
+}
+@media (max-width: 639px) {
+  [data-part="close-headline-beside-three-photo-links"] {
+    & .ask .btn { width: 100%; }
+    & .ask { justify-items: stretch; }
+    & .routes { grid-template-columns: 1fr; gap: var(--s-4); }
+    & .route { grid-template-columns: 112px 1fr; grid-template-rows: auto auto; column-gap: var(--s-5); row-gap: var(--s-1); align-content: center; align-items: center; }
+    & .route .ph { grid-row: 1 / span 2; aspect-ratio: 1; }
+    & .route .name { align-self: end; }
+    & .route .fact { margin: 0; align-self: start; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-part="close-headline-beside-three-photo-links"] :is(.route img, .route .name, .route .name::after) { transition: none; }
+}
+</style>
+</head>
+<body>
+<main>
+<section class="demo-before brand-place ground-base">
+  <div class="wrap grid">
+    <div class="demo-text">
+      <h2 data-reveal="lines">Eleven rooms on the lake shore</h2>
+      <p data-reveal="up">A timber house from 1912, its dining room facing the water and a wood-fired sauna at the end of the jetty.</p>
+    </div>
+    <figure data-reveal="clip"><img src="../photos/img/m62126290-1200.webp" alt="A timber-lined living room with low sofas facing a wall of windows on the lake" width="1200" height="800" loading="lazy"></figure>
+  </div>
+</section>
+<section data-part="close-headline-beside-three-photo-links" class="brand-place ground-surface">
+  <div class="wrap">
+    <div class="cols">
+      <div class="ask">
+        <h2 data-reveal="lines">Come for a night</h2>
+        <p class="terms" data-reveal="up">From NOK 1,850 with breakfast. Free to cancel until two days before.</p>
+        <a class="btn btn--primary" href="#dates" data-reveal="up">Check dates</a>
+      </div>
+      <div class="side">
+      <ul class="routes" data-reveal="stagger">
+        <li><a class="route" href="#rooms"><span class="ph"><img src="../photos/img/m61806201-1200.webp" alt="A bed with a wooden headboard and white tulips on the bedside table" loading="lazy"></span><span class="name">The rooms</span><span class="fact">Eleven, all facing the water</span></a></li>
+        <li><a class="route" href="#dining"><span class="ph"><img src="../photos/img/m61755721-1200.webp" alt="A long table laid with glasses and napkins in the evening" loading="lazy"></span><span class="name">The dining room</span><span class="fact">Dinner at seven, one sitting</span></a></li>
+        <li><a class="route" href="#sauna"><span class="ph"><img src="../photos/img/m61759627-1200.webp" alt="A wooden bucket, brushes and a scoop on a slatted bench in the bath house" loading="lazy"></span><span class="name">The sauna</span><span class="fact">Booked by the hour, at the jetty</span></a></li>
+      </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+</body>
+</html>
