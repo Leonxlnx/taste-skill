@@ -653,6 +653,80 @@
     "this hero for every brief with a photograph: the deal offers the others first",
     "a second button"
    ]
+  },
+  {
+   "id": "bleed-doors",
+   "name": "Picture with two to four doors",
+   "from": "Restaurants, makers and studios whose first screen is a full-bleed picture carrying nothing but two to four large word links: the visitor picks a way in",
+   "demo": "hero-bleed-doors.html",
+   "job": "The picture fills the screen. Two to four word links, one word each, stand in one centred row at 96px (the h1); one small line under them says what the business is, and one button holds the main action.",
+   "types": {
+    "place": 3,
+    "service": 2,
+    "product": 1
+   },
+   "needs": [
+    "photo|art",
+    "two to four clear parts of the business"
+   ],
+   "avoid": [],
+   "h1": {
+    "token": "--lya-large",
+    "size": [
+     96,
+     52
+    ],
+    "leading": 1.05,
+    "lines": [
+     1,
+     3
+    ],
+    "maxChars": 22,
+    "maxCharsAt": {
+     "large": 22,
+     "quiet": 34
+    }
+   },
+   "scales": [
+    "large",
+    "quiet"
+   ],
+   "aligns": [
+    "centre"
+   ],
+   "grid": {
+    "picture": "full bleed from the top edge to the fold: a texture or a wide view with no single subject",
+    "doors": "one centred row, .8em between the words, on the plain band of the picture (data-calm top, centre or bottom); 32 under it one line of lead (52ch at most) and one button",
+    "below": "on a phone one door per line at 52px on the left line, on the foot of the portrait crop, the lead under them"
+   },
+   "at1440": {
+    "hero": "900px tall. Content edges at x 80 and 1360.",
+    "h1": "106px on 1 line. Box 772 × 111px at x 334, y 552.",
+    "lead": "20px on 1 line, 447px wide.",
+    "picture": "1440 × 900px at x 0, y 0."
+   },
+   "at390": {
+    "hero": "844px tall. Content edges at x 24 and 366.",
+    "h1": "57px on 3 lines. Box 143 × 185px at x 24, y 459.",
+    "lead": "18px on 2 lines, 342px wide.",
+    "picture": "390 × 788px at x 0, y 56."
+   },
+   "moment": "none: the photograph is the hero; a door underlines on hover and focus. the header is clear over the picture from 640px up and becomes the opaque bar when the hero has scrolled away (heroes-a.js; data-header=\"bar\" keeps the bar)",
+   "moments": [],
+   "grounds": [
+    {
+     "id": "photo"
+    }
+   ],
+   "effects": [],
+   "mistakes": [
+    "more than four doors",
+    "doors with vague names (Discover, Explore, More)",
+    "no line saying what the business is",
+    "a door of two or three words: the row breaks",
+    "a second button",
+    "a picture with one clear subject: the words cover it"
+   ]
   }
  ]
 }

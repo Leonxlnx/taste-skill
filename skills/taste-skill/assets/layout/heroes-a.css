@@ -367,3 +367,35 @@ main > .hero--bleed-left-stack { padding: var(--nav) 0 var(--s-8); }
   .hero--bleed-left-stack .btn-row { margin-top: var(--s-2); }
   .hero--bleed-left-stack .hero__text .btn { width: 100%; height: 52px; }
 }
+
+/* ---------------------------------------------------------------- hero--bleed-doors
+   The picture carries two to four large word links and nothing else: the visitor picks a way in.
+   The words are the h1, one centred row on the plain band of the picture (data-calm top, centre,
+   bottom); one small line under them says what the business is, and one button for the main action.
+   On a phone the words stack, one door per line, on the left line.
+   <section class="hero hero--bleed-doors" data-calm="centre" data-enter="fade"><img class="hero__bg" ..>
+     <div class="wrap"><div class="hero-text"><div class="hero__text" data-enter-copy>
+       <h1 class="hero__doors"><a href="..">Word</a> <a href="..">Word</a> <a href="..">Word</a></h1>
+       <p class="hero__lead">..</p><div class="btn-row"><a class="btn btn--primary">..</a></div>
+     </div></div></div></section> */
+main > .hero--bleed-doors { padding: calc(var(--nav) + var(--s-7)) 0 var(--s-9); }
+.hero--bleed-doors > .wrap > .hero-text { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; }
+.hero--bleed-doors[data-calm="top"] > .wrap > .hero-text { justify-content: flex-start; }
+.hero--bleed-doors[data-calm="bottom"] > .wrap > .hero-text { justify-content: flex-end; }
+.hero--bleed-doors .hero__text { display: flex; flex-direction: column; align-items: center; gap: var(--s-6); width: 100%; text-align: center; }
+.hero--bleed-doors .hero__text > * { margin: 0; }
+:root:root .hero.hero--bleed-doors h1 { font-size: var(--lya-h1, var(--lya-large)); line-height: 1.05; max-width: none; width: auto; word-spacing: .6em; }
+.hero__doors > a { color: inherit; text-decoration: underline transparent; text-decoration-thickness: .04em; text-underline-offset: .14em; transition: text-decoration-color 200ms ease-out; }
+.hero__doors > a:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+.hero--bleed-doors .btn-row { justify-content: center; }
+:root:root .hero.hero--bleed-doors p.hero__lead { font-size: var(--t-lead); line-height: 1.45; max-width: 52ch; color: #fff; text-wrap: balance; }
+@media (max-width: 639px) {
+  /* one door per line on the left line, on the foot of the portrait crop */
+  main > .hero--bleed-doors { padding: var(--nav) 0 calc(var(--s-7) + var(--bar, 0px)); }
+  :root:root main > .hero.hero--bleed-doors > .wrap > .hero-text { align-items: stretch; justify-content: flex-end; }
+  .hero--bleed-doors .hero__text { align-items: flex-start; text-align: left; gap: var(--s-5); }
+  :root:root .hero.hero--bleed-doors h1 { font-size: calc(var(--lya-h1, var(--lya-large)) * 1.3); line-height: 1.08; word-spacing: normal; }
+  .hero__doors > a { display: block; width: fit-content; }
+  .hero--bleed-doors .hero__text .btn { width: 100%; height: 52px; }
+  .hero--bleed-doors .btn-row { align-self: stretch; }
+}
