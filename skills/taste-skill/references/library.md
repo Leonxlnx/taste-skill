@@ -76,7 +76,7 @@ Gaming has six sites: read its row as a hint. `norms.json` also holds the headli
 
 Counts are of the 179 company sites (software, gaming, tech, product, service and place); the studios and editorial pieces lean the same way.
 
-1. **Headings reveal by line.** 98 of 179 split headings into lines that rise from a mask as they enter. Measured reveals run 600ms at the median (1,000 at p75) with a stagger of about 60ms, mostly on an expo or quart ease-out.
+1. **Headings split into lines.** 98 of 179 split some headings into lines that rise from a mask as they enter; line masks on every heading are rarer (14% of the studied sites, `motion.md`), and the plan deals the heading reveal. Measured reveals run 600ms at the median (1,000 at p75) with a stagger of about 60ms, mostly on an expo or quart ease-out.
 2. **The scroll does something.** 133 of 179 have at least one scroll-driven move and 78 have two or more: pinned sequences on 67, marquees on 51, scrubbed scenes on 46, parallax on 38, media that scales on 25, a colour turn on 18, a horizontal pan on 17.
 3. **Something stays while the page moves.** 89 of 179 pin a section: steps change beside a held picture, or cards pass over a held heading.
 4. **The hero has the first screen to itself.** 144 of 179 show only the hero on the first screen at 1440.

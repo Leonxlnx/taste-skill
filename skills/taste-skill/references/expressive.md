@@ -53,7 +53,7 @@ paper`. No source, no move. One world runs through the page; the buy button and 
 
 A loud game can place one short label above a heading, set in the display face and drawn as a tag from that world (`data-sticker="tag" data-world-tag`). Name the source in the plan. Quiet and lively pages leave it out.
 
-At every temper the hero enters with a stagger, the headline by line (house rule 5); loud pages may add set-type or line-blocks. At every temper buttons, cards, links and pictures answer hover with motion, icons stay in place, and the small press is for activation.
+At every temper the hero enters as the plan dealt it (house rule 5); loud pages may be dealt set-type or line-blocks. Hover follows rule 5: colour and fill, a lift only where the plan deals `data-hovers="lift"`, never on a button; icons stay in place, and the small press is for activation.
 
 ## A scene the player can try
 
