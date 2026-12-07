@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-action="accent" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-contact-five-fields-in-one-row</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400..600&family=Fraunces:opsz,wght@9..144,300..600&family=Geist:wght@400..600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..600&display=swap">
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../motion/motion.css">
+<link rel="stylesheet" href="sections.css">
+<style data-section>
+/* sec-contact-five-fields-in-one-row: a first-class sign-up that reads as one line of a register. On a tint: the
+   heading on columns 1 to 6 and one line on 8 to 12 level with its top; then the whole form as one row across the wrap:
+   first name (2 columns), email (3), which hall (3), which class (2) and a yes/no pair for a first visit (2), each
+   label above its field; under the row the terms on the left and the button on columns 10 to 12. The fields arrive
+   one after another. Two to a row at 768, one to a row on a phone. Never for a newsletter: five fields are for a
+   trial or a first visit only. */
+[data-pattern="sec-contact-five-fields-in-one-row"] {
+  & .head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: start; margin-bottom: var(--head-gap); }
+  & .head h2 { grid-column: 1 / span 6; }
+  & .head p { grid-column: 8 / -1; margin: 0; color: var(--muted); font-size: var(--t-lead); }
+  & .wrap > .form { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-6) var(--gutter); border: 0; background: none; padding: 0; align-items: start; }
+  & .form > .f2 { grid-column: span 2; }
+  & .form > .f3 { grid-column: span 3; }
+  & .form .field :is(input, select) { background: var(--surface); border: 1px solid transparent; transition: border-color var(--m-out) var(--m-ease); }
+  & .form .field :is(input, select):hover { border-color: var(--line-strong); }
+  & .form .field :is(input, select):focus { border-color: var(--ink); outline: none; }
+  & .form .field :is(input, select)[aria-invalid="true"] { border: 2px solid var(--error); }
+  & fieldset { margin: 0; padding: 0; border: 0; min-width: 0; display: grid; gap: var(--s-2); }
+  & legend { padding: 0; margin: 0; font-size: var(--t-small); font-weight: 500; }
+  & .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-2); margin-top: var(--s-2); }
+  & .pair label { position: relative; display: grid; place-items: center; height: 44px; border-radius: var(--r-btn); background: var(--surface); font-weight: 500; cursor: pointer; transition: background-color var(--m-out) var(--m-ease), color var(--m-out) var(--m-ease); }
+  & .pair input { position: absolute; inset: 0; appearance: none; margin: 0; border: 0; border-radius: inherit; background: none; cursor: pointer; }
+  & .pair input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  & .pair label { color: var(--muted); }
+  & .pair label:has(input:checked) { color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+  & .foot { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-3) var(--gutter); align-items: center; }
+  & .foot .terms { grid-column: 1 / span 7; margin: 0; color: var(--muted); }
+  & .foot .btn { grid-column: 10 / -1; width: 100%; }
+  & .foot .form__status { grid-column: 1 / -1; }
+  & .btn[aria-busy="true"] { opacity: .72; cursor: progress; }
+}
+@media (max-width: 1023px) {
+  [data-pattern="sec-contact-five-fields-in-one-row"] {
+    & .head { grid-template-columns: 1fr; gap: var(--s-4); }
+    & :is(.head h2, .head p) { grid-column: 1 / -1; }
+    & .form > :is(.f2, .f3) { grid-column: span 6; }
+    & .foot .terms { grid-column: 1 / span 8; }
+    & .foot .btn { grid-column: 9 / -1; }
+  }
+}
+@media (max-width: 639px) {
+  [data-pattern="sec-contact-five-fields-in-one-row"] {
+    & .wrap > .form, & .foot { grid-template-columns: 1fr; }
+    & .form > :is(.f2, .f3), & .foot > *, & .foot :is(.btn, .terms) { grid-column: 1 / -1; }
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<section data-pattern="sec-contact-five-fields-in-one-row" class="brand-service ground-surface">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-reveal="lines">Your first class is on us</h2>
+      <p data-reveal="up">Pick a hall and a class. A coach calls the day before to say hello.</p>
+    </div>
+    <form class="form" data-reveal="stagger" action="mailto:start@northhall.example" method="post" enctype="text/plain" data-endpoint="" data-sent="Your first class is booked. A coach calls the day before." novalidate>
+      <div class="field f2"><label for="ff-name">First name</label>
+        <input id="ff-name" name="name" type="text" autocomplete="given-name" required aria-describedby="ff-name-err">
+        <p class="field__error" id="ff-name-err" hidden>Write your first name.</p></div>
+      <div class="field f3"><label for="ff-email">Email</label>
+        <input id="ff-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="ff-email-err">
+        <p class="field__error" id="ff-email-err" hidden>Write an email address with an @.</p></div>
+      <div class="field f3"><label for="ff-hall">Hall</label>
+        <select id="ff-hall" name="hall"><option>Grünerløkka, Thorvald Meyers gate</option><option>Bjørvika, by the opera</option><option>Majorstuen, Kirkeveien</option></select></div>
+      <div class="field f2"><label for="ff-class">Class</label>
+        <select id="ff-class" name="class"><option>Boxing basics</option><option>Strength</option><option>Mobility</option></select></div>
+      <fieldset class="f2"><legend>First time here?</legend>
+        <div class="pair"><label><input type="radio" name="first" value="yes" checked>Yes</label><label><input type="radio" name="first" value="no">No</label></div></fieldset>
+      <div class="foot"><p class="terms">Opens your email with the booking filled in. No card, no contract.</p><button class="btn btn--primary" type="submit">Book my first class</button><p class="form__status" role="status" data-form-status></p></div>
+    </form>
+  </div>
+</section>
+</main>
+<script type="module" src="../motion/motion.js"></script>
+<script type="module">import { forms } from '../motion/parts/form-states/forms.js'; forms();</script>
+</body>
+</html>

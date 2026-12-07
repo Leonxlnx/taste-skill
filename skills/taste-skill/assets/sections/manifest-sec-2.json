@@ -313,5 +313,25 @@
    "hover:press"
   ],
   "summary": "A maker's letter sign-up set in its own workshop: one photograph with a calm middle fills the section under an even dark veil and drifts slower than the page; in the middle the heading, one line, one email field joined to its button and one line of terms."
+ },
+ {
+  "id": "sec-contact-five-fields-in-one-row",
+  "file": "assets/sections/sec-contact-five-fields-in-one-row.html",
+  "kinds": [
+   "service",
+   "place"
+  ],
+  "form": "contact",
+  "needs": {
+   "headline": true,
+   "form": "first name, email, location, class, first visit (yes or no)"
+  },
+  "motion": [
+   "reveal:lines",
+   "reveal:up",
+   "reveal:stagger",
+   "hover:press"
+  ],
+  "summary": "A first-visit sign-up that reads as one line of a register: on a tint, the heading and one line beside it, then five labelled fields in one row across the wrap (the last a yes or no pair), the terms and the button under it. For a trial or a first class, never a newsletter."
  }
 ]
