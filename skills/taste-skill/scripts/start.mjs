@@ -652,8 +652,9 @@ const action = actionArg !== undefined ? actionArg : linkLabel(inferredPrimary) 
 // the inputs of a plan run, as plan.json records them: every flag but the ones that name no part of the deal (the
 // history file, --no-record, --redeal), the seed only when given, and the action the run resolved. --story is no input
 // of the frame: a run that changes only the story keeps every other dealt part (r9 Fika: --story day-with-it dealt a new
-// palette and hero form too)
-const NOT_INPUTS = ['history', 'no-record', 'redeal', 'json', 'seed', 'story'];
+// palette and hero form too). --architecture and --picture are the same: each changes its own line (fix-32a; r15
+// Kalkwand: --architecture classic-stack dealt the whole plan again)
+const NOT_INPUTS = ['history', 'no-record', 'redeal', 'json', 'seed', 'story', 'architecture', 'picture'];
 function planInputs() {
   const out = {}, rest = args.slice(1);
   for (let i = 0; i < rest.length; i++) {
@@ -1153,7 +1154,7 @@ if (cmd === 'deal') {
   const photoOnPage = ['photo', 'film'].some(a => assets.has(a)) || heroStandIns.length > 0 || [...assets].some(a => /^(?:pictures|photos):[1-9]\d*$/.test(a));
   // (no photograph can open this page, the hero photo line below: no photograph idea for the hero)
   const pictureBase = { page, brief: briefWords, has: [...assets], sections, seed, photoPage: photoOnPage, noPhotoHero: !!leadNote, recent: keep ? [] : recentIds('pictures') };
-  const ideaForce = keep?.picture?.id || (typeof opt('picture') === 'string' ? opt('picture') : null);
+  const ideaForce = (typeof opt('picture') === 'string' ? opt('picture') : null) || keep?.picture?.id || null;
   const heroArgs = [
     '--type', pageType, '--kind', page, '--has', heroHas, '--carry', [...carry].join(','), '--temper', temper,
     '--subjects', String(opt('subjects', 1)), ...(opt('no-recent') ? ['--no-recent'] : []),
@@ -1625,12 +1626,16 @@ if (cmd === 'deal') {
   // zoom-through opens the hero's picture to the whole screen: only with the client's own wide photograph or film in hand
   // and a photograph idea on the hero (stand-ins are no strong wide photograph; r15 Osteria)
   const widePhoto = pictureDeal.pick.family === 'photo' && (assets.has('film') || assets.has('photo') && photosSupplied(briefWords));
-  const architecture = dealArchitecture({ page, story: story.id, sections, brief: briefWords, seed, turn: turn.kinds, big: big?.kind, calm: opt('architecture') === 'calm', force: typeof opt('architecture') === 'string' ? opt('architecture') : null, recent: keep ? [] : recentIds('architectures'), exclude: widePhoto ? [] : ['zoom-through'] });
+  const architecture = dealArchitecture({ page, story: story.id, sections, brief: briefWords, seed, turn: turn.kinds, big: big?.kind, calm: opt('architecture') === 'calm', force: typeof opt('architecture') === 'string' ? opt('architecture') : keep?.architecture || null, recent: keep ? [] : recentIds('architectures'), exclude: widePhoto ? [] : ['zoom-through'] });
   if (!keep && !opt('no-record')) recordIds({ architectures: architecture.pick.id });
   // an architecture that holds the screen is the page's one big moment (r15 Osteria zoom-through, Tracewell sticky-spine:
   // each printed beside a scene as "the one big moment"): the dealt scene or kit section goes (its row becomes a plain
   // section), the scene line prints none and the big moment line points to the architecture, on the turn
-  if (!keep && architecture.held) {
+  // (a kept plan with --architecture <id> takes that one: a held one takes the big moment here too, and a kept plan whose
+  // architecture held the stage gives it back to the turn when the flag takes a calm one)
+  const archFlag = keep && typeof opt('architecture') === 'string';
+  if (archFlag && !architecture.held && big?.kind === 'architecture') big = { kind: 'own', row: turn.row || null, hold: 2, beat: turn.beat, shows: turn.kinds[0] || '' };
+  if ((!keep || archFlag) && architecture.held) {
     if (big?.kind === 'kit') library.sections = library.sections.filter(s => s.id !== big.id);
     big = { kind: 'architecture', id: architecture.pick.id, row: turn.row || null, hold: 2, beat: turn.beat, shows: turn.kinds[0] || '' };
     motion.scene = null;

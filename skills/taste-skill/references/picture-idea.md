@@ -76,7 +76,7 @@ Rules that hold for every idea:
 - The deal keeps the machine's last one or two ideas behind the others (recent deals), and no idea takes more than
   about a third of the weight when three or more fit.
 
-`--picture <id or family>` takes another one; say why on plan line 3.
+`--picture <id or family>` takes another one (the rest of a kept plan stays as dealt); say why on plan line 3.
 
 ## The word budget
 

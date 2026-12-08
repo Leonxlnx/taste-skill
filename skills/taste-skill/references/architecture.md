@@ -16,7 +16,7 @@ The deal is random among the ones that fit the kind, the story shape, the number
 words in the brief, and fixed by the seed: two briefs that read alike can get different builds.
 Under six sections, or with nothing in the brief that speaks for one, the page stays the classic
 stack. `--architecture calm` keeps the dealt big moment as the one held stage; `--architecture <id>`
-takes one by name. Take another of the `also fit` line when the content suits it better, and say
+takes one by name. Either flag changes only this line: the rest of a kept plan stays as dealt. Take another of the `also fit` line when the content suits it better, and say
 why on plan line 3.
 
 ## What the studied pages do
