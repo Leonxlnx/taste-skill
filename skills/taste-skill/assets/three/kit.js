@@ -1,0 +1,426 @@
+/*
+  kit.js - the taste-skill Three.js runtime. One ES module; Three.js itself loads only when a piece comes near
+  the screen.
+
+  Markup (one 3D piece per page at most):
+    <link rel="stylesheet" href="assets/three/kit.css">
+    <div class="three" data-three="product-turn" data-three-opts='{"shape":"bottle"}'
+         data-three-poster="assets/three/product-turn/poster.webp">
+      ...HTML labels or text that sit over the picture...
+    </div>
+    <script type="module">import { mountAll } from './assets/three/kit.js'; mountAll();</script>
+
+  Three.js: the vendored r170 build in vendor/three.module.min.js (MIT, one file, about 170 KB gzipped), loaded
+  with a dynamic import relative to this file, so a page needs no import map and no network. A page that wants
+  another copy sets window.TASTE_THREE = { url: '...' } before mountAll.
+
+  What every piece gets for free:
+    - a lazy start: nothing loads until the host is within 300px of the screen;
+    - a pause when the host leaves the screen or the tab is hidden (no frames drawn);
+    - the device pixel ratio capped at 1.5 (config.maxDpr);
+    - a still poster (data-three-poster, an image) under the canvas before the first frame and when WebGL fails;
+      without a poster the host shows its CSS ground (kit.css) in the page's colours;
+    - prefers-reduced-motion: the poster and nothing else; with no poster, one still frame and no loop;
+    - the page palette: --three-bg, --three-surface, --three-ink, --three-muted, --three-accent, --three-accent-ink
+      win over --bg (or --ground), --surface, --ink, --muted, --accent, --accent-ink;
+    - scroll progress: ctx.p, 0..1 over the nearest [data-three-track] ancestor (a tall section with a sticky
+      stage: 0 when its top meets the top of the screen, 1 when its bottom meets the bottom), or else over the
+      host's own pass through the screen; eased, so a jump of the scroll glides.
+
+  A piece is <id>/piece.js:
+    export default {
+      id, params: { name: { default, min?, max?, options? } },
+      posterAt: 0.35,                         // the progress its still shows
+      async mount(ctx) { ...build the scene...; return { frame(t, dt), resize?(w, h), destroy?() } }
+    }
+  ctx: { THREE, el, renderer, canvas, scene, camera (the piece makes its own and sets ctx.camera), opts, palette,
+         p (eased progress), raw (the progress without easing), t, seed, rand(), kit helpers below }
+
+  Test and tool hooks: window.__threeKit lists every host with { id, state, frames }. ?three=fallback (or
+  window.TASTE_THREE = { fallback: true }) forces the poster path; ?three=still renders one frame at posterAt.
+  host.__three.snapshot(type, quality) renders the still and returns a data URL (scripts/three-poster.mjs).
+*/
+
+export const config = {
+  maxDpr: 1.5,
+  margin: '300px 0px',   // how near the screen a host starts loading
+  url: null,             // Three.js module URL; default vendor/three.module.min.js next to this file
+  fallback: false,       // true: every host keeps its poster (testing)
+  still: false,          // true: one frame at posterAt, no loop (posters)
+};
+
+const HAS_DOM = typeof window !== 'undefined' && typeof document !== 'undefined';
+const registry = [];
+if (HAS_DOM) {
+  window.__threeKit = registry;
+  const q = new URLSearchParams(location.search).get('three');
+  if (q === 'fallback') config.fallback = true;
+  if (q === 'still') config.still = true;
+  Object.assign(config, window.TASTE_THREE || {});
+}
+
+let threePromise = null;
+export function loadThree() {
+  if (!threePromise) {
+    const url = config.url || new URL('./vendor/three.module.min.js', import.meta.url).href;
+    threePromise = import(url);
+  }
+  return threePromise;
+}
+
+/* ------------------------------------------------------------------ small helpers */
+
+export const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+export const lerp = (a, b, t) => a + (b - a) * t;
+export const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+export const ease = {
+  inOut: (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2),
+  out: (t) => 1 - Math.pow(1 - t, 3),
+  in: (t) => t * t * t,
+};
+
+// seeded random, mulberry32
+export function rng(seed) {
+  let a = (typeof seed === 'number' ? seed : hash(String(seed))) >>> 0;
+  return () => {
+    a |= 0; a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+
+// 2D gradient noise (about -1..1) with a seeded permutation, and fbm / ridged sums of it
+export function noise2(seed = 1) {
+  const r = rng(seed), p = new Uint8Array(512), g = [];
+  const perm = Array.from({ length: 256 }, (_, i) => i);
+  for (let i = 255; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [perm[i], perm[j]] = [perm[j], perm[i]]; }
+  for (let i = 0; i < 512; i++) p[i] = perm[i & 255];
+  for (let i = 0; i < 256; i++) { const a = r() * Math.PI * 2; g.push([Math.cos(a), Math.sin(a)]); }
+  const f = (t) => t * t * t * (t * (t * 6 - 15) + 10);
+  const n = (x, y) => {
+    const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+    const X = xi & 255, Y = yi & 255;
+    const d = (ix, iy, dx, dy) => { const q = g[p[p[X + ix] + Y + iy]]; return q[0] * dx + q[1] * dy; };
+    const u = f(xf), v = f(yf);
+    const a = d(0, 0, xf, yf), b = d(1, 0, xf - 1, yf), c = d(0, 1, xf, yf - 1), e = d(1, 1, xf - 1, yf - 1);
+    return 1.41 * (a + (b - a) * u + (c - a) * v + (a - b - c + e) * u * v);
+  };
+  n.fbm = (x, y, oct = 5, lac = 2, gain = 0.5) => { let s = 0, amp = 1, fr = 1, norm = 0; for (let i = 0; i < oct; i++) { s += amp * n(x * fr, y * fr); norm += amp; amp *= gain; fr *= lac; } return s / norm; };
+  n.ridged = (x, y, oct = 5) => { let s = 0, amp = 0.5, fr = 1, w = 1; for (let i = 0; i < oct; i++) { let v = 1 - Math.abs(n(x * fr, y * fr)); v *= v * w; w = clamp(v * 1.6); s += v * amp; amp *= 0.5; fr *= 2.03; } return s; };
+  return n;
+}
+
+/* ------------------------------------------------------------------ palette */
+
+let probe = null;
+// any CSS colour (hex, rgb, hsl, oklch, a name) -> '#rrggbb', through one canvas pixel
+export function cssToHex(c, fallback = '#808080') {
+  if (!c) return fallback;
+  c = String(c).trim();
+  if (/^#[0-9a-f]{6}$/i.test(c)) return c.toLowerCase();
+  try {
+    if (!probe) { const cv = document.createElement('canvas'); cv.width = cv.height = 1; probe = cv.getContext('2d', { willReadFrequently: true }); }
+    probe.clearRect(0, 0, 1, 1); probe.fillStyle = '#000'; probe.fillStyle = c; probe.fillRect(0, 0, 1, 1);
+    const d = probe.getImageData(0, 0, 1, 1).data;
+    if (d[3] === 0) return fallback;
+    return '#' + [d[0], d[1], d[2]].map((v) => v.toString(16).padStart(2, '0')).join('');
+  } catch { return fallback; }
+}
+function groundOf(el) {
+  for (let n = el; n && n.nodeType === 1; n = n.parentElement) {
+    const b = getComputedStyle(n).backgroundColor;
+    if (b && b !== 'transparent' && !/rgba\([^)]*,\s*0\)$/.test(b)) return b;
+  }
+  return '#f4f3ef';
+}
+export function readPalette(el) {
+  const cs = getComputedStyle(el);
+  const v = (...names) => { for (const n of names) { const x = cs.getPropertyValue(n).trim(); if (x) return x; } return ''; };
+  const bg = cssToHex(v('--three-bg', '--bg', '--ground', '--paper') || groundOf(el));
+  const ink = cssToHex(v('--three-ink', '--ink', '--text', '--fg') || cs.color);
+  return {
+    bg,
+    surface: cssToHex(v('--three-surface', '--surface', '--card'), mixHex(bg, ink, 0.06)),
+    ink,
+    muted: cssToHex(v('--three-muted', '--muted'), mixHex(bg, ink, 0.55)),
+    accent: cssToHex(v('--three-accent', '--accent'), ink),
+    accentInk: cssToHex(v('--three-accent-ink', '--accent-ink'), bg),
+  };
+}
+const hexRgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+const rgbHex = (c) => '#' + c.map((v) => Math.round(clamp(v) * 255).toString(16).padStart(2, '0')).join('');
+export function mixHex(a, b, t) { const A = hexRgb(a), B = hexRgb(b); return rgbHex(A.map((v, i) => v + (B[i] - v) * t)); }
+export const luminance = (h) => { const [r, g, b] = hexRgb(h).map((v) => (v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4))); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+export const isDark = (h) => luminance(h) < 0.18;
+
+/* ------------------------------------------------------------------ shared scene parts */
+
+// A studio made of soft boxes, turned into a prefiltered environment map: reflections with real shape (a big key
+// box over the left shoulder, a strip on the right for the rim, a low bounce card) instead of a flat ambient light.
+// warmth -1..1 tints the key; ground is the page colour that the room's walls take, so reflections belong to the page.
+export function studioEnv(ctx, { ground = ctx.palette.bg, warmth = 0.15, key = 1, contrast = 1 } = {}) {
+  const { THREE, renderer } = ctx;
+  const room = new THREE.Scene();
+  const wall = new THREE.Color(ground).multiplyScalar(isDark(ground) ? 0.9 : 0.42);
+  const box = new THREE.Mesh(new THREE.BoxGeometry(20, 12, 20), new THREE.MeshBasicMaterial({ color: wall, side: THREE.BackSide }));
+  room.add(box);
+  const warm = new THREE.Color().setRGB(1, 1 - 0.08 * warmth, 1 - 0.2 * warmth);
+  const panel = (w, h, intensity, pos, look, tint = warm) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: tint.clone().multiplyScalar(intensity), side: THREE.DoubleSide }));
+    m.position.set(...pos); m.lookAt(...look); room.add(m);
+  };
+  panel(7, 5, 9 * key * contrast, [-6, 5, 3], [0, 0, 0]);                       // key, upper left front
+  panel(1.4, 9, 5 * contrast, [8.5, 1.5, -2], [0, 0, 0], new THREE.Color(1, 1, 1)); // rim strip, right back
+  panel(9, 2, 2.2, [0, 6, -7], [0, 0, 0], new THREE.Color(1, 1, 1));            // top back
+  panel(12, 3, 0.7, [0, -5.5, 2], [0, 0, 0], new THREE.Color(ground));          // bounce from the floor
+  const pm = new THREE.PMREMGenerator(renderer);
+  const tex = pm.fromScene(room, 0.035).texture;
+  pm.dispose();
+  room.traverse((o) => { if (o.isMesh) { o.geometry.dispose(); o.material.dispose(); } });
+  return tex;
+}
+
+// A contact shadow: a soft radial falloff on a plane under the object, drawn once on a 2D canvas. On a transparent
+// canvas it darkens the page's own ground. size in world units, squash < 1 for a long object lying down.
+export function contactShadow(ctx, { size = 2, opacity = 0.42, squash = 1, color } = {}) {
+  const { THREE } = ctx;
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const g = c.getContext('2d');
+  const grd = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+  // a tight dark core where the object touches, then a long soft tail
+  grd.addColorStop(0, 'rgba(0,0,0,1)'); grd.addColorStop(0.18, 'rgba(0,0,0,0.78)');
+  grd.addColorStop(0.42, 'rgba(0,0,0,0.3)'); grd.addColorStop(0.7, 'rgba(0,0,0,0.08)'); grd.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = grd; g.fillRect(0, 0, 256, 256);
+  const tex = new THREE.CanvasTexture(c);
+  const tint = new THREE.Color(color || mixHex(ctx.palette.bg, '#000000', isDark(ctx.palette.bg) ? 0.8 : 0.72));
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(size, size * squash), new THREE.MeshBasicMaterial({ map: tex, color: tint, transparent: true, opacity, depthWrite: false, toneMapped: false }));
+  m.rotation.x = -Math.PI / 2;
+  m.renderOrder = -1;
+  return m;
+}
+
+// text on a canvas, for a label printed on an object (a can's band, a jar's lid); returns a CanvasTexture
+export function labelTexture(ctx, { w = 1024, h = 512, ground, ink, lines = [], font, align = 'center', draw } = {}) {
+  const { THREE } = ctx;
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d');
+  g.fillStyle = ground; g.fillRect(0, 0, w, h);
+  g.fillStyle = ink; g.textAlign = align; g.textBaseline = 'middle';
+  for (const l of lines) { g.font = l.font || font; g.globalAlpha = l.alpha ?? 1; g.fillText(l.text, l.x ?? w / 2, l.y ?? h / 2); }
+  g.globalAlpha = 1;
+  if (draw) draw(g, w, h);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4;
+  return t;
+}
+
+// the page's display font, for type drawn on a canvas
+export function pageFont(el, weight) {
+  const cs = getComputedStyle(el);
+  const fam = cs.getPropertyValue('--font-display').trim() || cs.getPropertyValue('--display').trim() || cs.fontFamily;
+  const w = weight || cs.getPropertyValue('--display-weight').trim() || '600';
+  return { family: fam, weight: w };
+}
+
+// place HTML elements over 3D points: items [{ el, pos: Vector3 (world), show: 0..1 }]
+export function placeLabels(ctx, items) {
+  const { camera, el } = ctx;
+  const w = el.clientWidth, h = el.clientHeight;
+  const v = new ctx.THREE.Vector3();
+  for (const it of items) {
+    if (!it.el) continue;
+    v.copy(it.pos).project(camera);
+    const x = (v.x * 0.5 + 0.5) * w, y = (-v.y * 0.5 + 0.5) * h;
+    const on = v.z < 1 && x > -40 && x < w + 40 && y > -40 && y < h + 40;
+    it.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+    it.el.style.opacity = on ? String(clamp(it.show ?? 1)) : '0';
+  }
+}
+
+/* ------------------------------------------------------------------ mounting */
+
+function readOpts(el, params) {
+  let o = {};
+  try { o = JSON.parse(el.getAttribute('data-three-opts') || '{}'); } catch { console.warn('three: data-three-opts is not JSON', el); }
+  const out = {};
+  for (const [k, spec] of Object.entries(params || {})) {
+    let v = o[k];
+    if (v === undefined) {
+      const attr = el.getAttribute('data-three-' + k.replace(/[A-Z]/g, (m) => '-' + m.toLowerCase()));
+      if (attr != null) v = typeof spec.default === 'number' ? parseFloat(attr) : typeof spec.default === 'boolean' ? attr !== 'false' : attr;
+    }
+    if (v === undefined) v = spec.default;
+    if (typeof v === 'number' && spec.min != null) v = clamp(v, spec.min, spec.max);
+    if (spec.options && !spec.options.includes(v)) v = spec.default;
+    out[k] = v;
+  }
+  for (const k of Object.keys(o)) if (!(k in out)) out[k] = o[k];
+  return out;
+}
+
+function progressOf(el) {
+  const track = el.closest('[data-three-track]');
+  const vh = window.innerHeight || 1;
+  if (track) {
+    const r = track.getBoundingClientRect();
+    const run = Math.max(1, r.height - vh);
+    return clamp(-r.top / run);
+  }
+  const r = el.getBoundingClientRect();
+  return clamp((vh - r.top) / (vh + r.height));
+}
+
+function reducedMotion() { return HAS_DOM && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; }
+
+function setupPoster(el) {
+  el.classList.add('three');
+  const src = el.getAttribute('data-three-poster');
+  let img = el.querySelector(':scope > img.three-poster');
+  if (src && !img) {
+    img = document.createElement('img');
+    img.className = 'three-poster'; img.alt = ''; img.setAttribute('aria-hidden', 'true');
+    img.decoding = 'async'; img.src = src;
+    el.prepend(img);
+  }
+  return img;
+}
+
+export function mount(el, piece, options = {}) {
+  const rec = { el, id: piece.id, state: 'poster', frames: 0, error: null, info: null };
+  registry.push(rec);
+  setupPoster(el);
+  el.dataset.threeState = 'poster';
+  const set = (s) => { rec.state = s; el.dataset.threeState = s; };
+  const reduced = reducedMotion();
+  const hasPoster = !!el.getAttribute('data-three-poster');
+  if (config.fallback || !('WebGLRenderingContext' in window)) { set('fallback'); return rec; }
+  if (reduced && hasPoster && !config.still) { set('still'); return rec; }
+
+  let started = false, visible = false, running = false, raf = 0, api = null, ctx = null, last = 0, t0 = 0;
+  const stillOnly = config.still || reduced;
+
+  const io = new IntersectionObserver((ents) => {
+    for (const e of ents) {
+      visible = e.isIntersecting;
+      if (visible && !started) start();
+      else if (api) visible ? resume() : pause();
+    }
+  }, { rootMargin: config.margin });
+  // a second observer with no margin decides drawing: frames only while some of the host is on screen
+  const io2 = new IntersectionObserver((ents) => { for (const e of ents) { onScreen = e.isIntersecting; onScreen ? resume() : pause(); } });
+  let onScreen = false;
+  io.observe(el);
+
+  async function start() {
+    started = true; set('loading');
+    try {
+      const THREE = await loadThree();
+      const canvas = document.createElement('canvas');
+      canvas.className = 'three-canvas';
+      canvas.setAttribute('aria-hidden', 'true');
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance', preserveDrawingBuffer: false });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, config.maxDpr));
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.NeutralToneMapping;
+      renderer.toneMappingExposure = 1;
+      renderer.setClearColor(0x000000, 0);
+      el.insertBefore(canvas, el.querySelector(':scope > img.three-poster')?.nextSibling || el.firstChild);
+      const seedAttr = el.getAttribute('data-three-seed');
+      const seed = seedAttr != null ? parseInt(seedAttr, 10) || 1 : 7;
+      ctx = {
+        THREE, el, canvas, renderer, scene: new THREE.Scene(), camera: null,
+        opts: readOpts(el, piece.params), palette: readPalette(el), seed, rand: rng(seed),
+        p: 0, raw: 0, t: 0, still: stillOnly, w: 1, h: 1,
+        kit: { studioEnv, contactShadow, labelTexture, placeLabels, pageFont, noise2, rng, mixHex, isDark, clamp, lerp, smooth, ease },
+      };
+      ctx.raw = ctx.p = stillOnly ? (piece.posterAt ?? 0.35) : progressOf(el);
+      api = await piece.mount(ctx);
+      if (!ctx.camera) throw new Error('piece made no camera');
+      const ro = new ResizeObserver(() => resize());
+      ro.observe(el);
+      rec.ro = ro;
+      resize();
+      el.__three = {
+        pause, resume, ctx, rec,
+        snapshot(type = 'image/png', quality = 0.9, at) {
+          const p = at ?? (piece.posterAt ?? 0.35);
+          ctx.raw = ctx.p = p; ctx.t = piece.posterTime ?? 2;
+          api.frame(ctx.t, 0, true); renderer.render(ctx.scene, ctx.camera);
+          return canvas.toDataURL(type, quality);
+        },
+        destroy() { pause(); io.disconnect(); io2.disconnect(); ro.disconnect(); api.destroy?.(); renderer.dispose(); renderer.forceContextLoss(); canvas.remove(); set('poster'); },
+      };
+      canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); pause(); set('fallback'); });
+      t0 = performance.now();
+      draw(t0);       // first frame now, so the canvas replaces the poster without a blank beat
+      el.classList.add('three-live');
+      if (stillOnly) { set('still'); return; }
+      set('live');
+      io2.observe(el);
+      window.addEventListener('scroll', onScroll, { passive: true });
+      document.addEventListener('visibilitychange', () => (document.hidden ? pause() : onScreen && resume()));
+    } catch (err) {
+      rec.error = String(err && err.message || err);
+      console.warn('three: ' + piece.id + ' fell back to its poster: ' + rec.error);
+      set('fallback');
+      el.classList.remove('three-live');
+      el.querySelector(':scope > canvas.three-canvas')?.remove();
+    }
+  }
+
+  function resize() {
+    if (!ctx) return;
+    const w = Math.max(1, el.clientWidth), h = Math.max(1, el.clientHeight);
+    if (w === ctx.w && h === ctx.h) return;
+    ctx.w = w; ctx.h = h;
+    ctx.renderer.setSize(w, h, false);
+    ctx.camera.aspect = w / h; ctx.camera.updateProjectionMatrix();
+    api.resize?.(w, h);
+    if (!running) draw(performance.now());
+  }
+  function onScroll() { if (ctx) ctx.raw = progressOf(el); }
+  function draw(now) {
+    const dt = Math.min(0.05, last ? (now - last) / 1000 : 0);
+    last = now;
+    if (!stillOnly) {
+      ctx.raw = progressOf(el);
+      ctx.p += (ctx.raw - ctx.p) * (1 - Math.exp(-dt * 7));
+      if (Math.abs(ctx.raw - ctx.p) < 1e-4) ctx.p = ctx.raw;
+      ctx.t = (now - t0) / 1000;
+    }
+    api.frame(ctx.t, dt, stillOnly);
+    ctx.renderer.render(ctx.scene, ctx.camera);
+    rec.frames++;
+    rec.info = { calls: ctx.renderer.info.render.calls, triangles: ctx.renderer.info.render.triangles, textures: ctx.renderer.info.memory.textures, geometries: ctx.renderer.info.memory.geometries };
+  }
+  function loop(now) { if (!running) return; draw(now); raf = requestAnimationFrame(loop); }
+  function resume() { if (running || !api || stillOnly || !onScreen || document.hidden) return; running = true; last = 0; set('live'); raf = requestAnimationFrame(loop); }
+  function pause() { if (!running) { if (api && !stillOnly && rec.state === 'live') set('paused'); return; } running = false; cancelAnimationFrame(raf); set('paused'); }
+  return rec;
+}
+
+// mount every [data-three] host under root. A host names its piece by id; the piece module is loaded from
+// <id>/piece.js next to this file (or options.pieces[id], a module already imported).
+export async function mountAll(root = document, options = {}) {
+  const hosts = [...root.querySelectorAll('[data-three]')].filter((el) => !el.__threeMounted);
+  if (hosts.length > 1) console.warn('three: ' + hosts.length + ' 3D pieces on one page; the kit is made for one');
+  const out = [];
+  for (const el of hosts) {
+    el.__threeMounted = true;
+    const id = el.getAttribute('data-three');
+    try {
+      const mod = options.pieces?.[id] || (await import(new URL(`./${id}/piece.js`, import.meta.url).href)).default;
+      out.push(mount(el, mod, options));
+    } catch (err) {
+      console.warn('three: no piece ' + id + ': ' + (err && err.message));
+      el.classList.add('three'); el.dataset.threeState = 'fallback';
+      registry.push({ el, id, state: 'fallback', frames: 0, error: String(err) });
+    }
+  }
+  return out;
+}
+
+export default { mount, mountAll, config, loadThree, readPalette };

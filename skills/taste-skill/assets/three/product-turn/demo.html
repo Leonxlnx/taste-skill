@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oro Verde olive oil</title>
+<meta name="description" content="Cold pressed olive oil from one grove in Puglia, bottled the week it is pressed.">
+<link rel="stylesheet" href="../kit.css">
+<link rel="stylesheet" href="../_demo/demo.css">
+<style>
+  :root {
+    --bg: #e9ebe4; --surface: #f6f7f2; --ink: #1d2419; --muted: #4c5646; --accent: #6f7a1f; --accent-ink: #ffffff;
+    --font-display: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif; --font-text: 'Helvetica Neue', Arial, sans-serif;
+    --display-weight: 500; --pad: clamp(20px, 4vw, 64px);
+  }
+  .hero__text { grid-column: 1 / span 5; }
+  .hero .three { grid-column: 6 / span 7; height: min(86svh, 820px); }
+</style>
+</head>
+<body>
+<header class="bar"><b>Oro Verde</b><a href="#grove">The grove</a><a href="#press">Pressing</a><a class="btn" href="#order">Order</a></header>
+<main>
+  <section class="hero">
+    <div class="hero__text">
+      <h1>One grove, one pressing</h1>
+      <p>Cold pressed in Puglia and bottled the week the olives come in.</p>
+      <a class="btn" href="#order">Order the new oil</a>
+    </div>
+    <div class="three" data-three="product-turn" data-three-opts='{"shape":"bottle","label":"Oro Verde","turn":0.45}' data-three-poster="poster.webp"></div>
+  </section>
+  <section class="after" id="grove">
+    <h2>Four hundred trees on a slope above the sea</h2>
+    <p>The harvest starts in late October and ends when the last row is picked, about three weeks later.</p>
+  </section>
+</main>
+<script type="module">import { mountAll } from '../kit.js'; mountAll();</script>
+</body>
+</html>
