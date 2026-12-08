@@ -157,7 +157,7 @@
     const tick = () => {
       const y = scrollY, gap = to - y;
       if (Math.abs(gap) < 1) { scrollTo({ top: to, behavior: 'instant' }); raf = 0; to = null; return; }
-      scrollTo({ top: y + gap * .16, behavior: 'instant' });
+      scrollTo({ top: y + (Math.abs(gap) < 7 ? Math.sign(gap) : gap * .16), behavior: 'instant' });   // never a step under a pixel: it would stall
       raf = requestAnimationFrame(tick);
     };
     const own = (el, dy) => {   // a scroller between the pointer and the page that can still take this wheel
