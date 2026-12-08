@@ -38,6 +38,11 @@
         the CSS block of one treatment (assets/type/type.css) and whether it needs type.js
     node scripts/type.mjs list
         every treatment with its group, budget and the kinds it fits
+    node scripts/type.mjs check <page.html> [--root <dir>] [--json <file>] [--port 5760]
+        the page in a headless Chrome (served on 127.0.0.1, ports 5760-5769) at 1440, 390 and 320: show treatments
+        against the budget of two and each one's max, h1 and h2 in at most two lines at 1440 and 390, small caps the
+        face does not have (faked or not shown), a weight or italic the page asks for but never loads (the browser
+        fakes it), and anything that makes the page wider than 320. Exit 1 when something is to fix.
 
   Fonts come from Google Fonts as TrueType (fonts.googleapis.com, fonts.gstatic.com; SECURITY.md) or from --font.
 */
@@ -502,6 +507,123 @@ export function pick({ page = 'product', brief = '', story = '' } = {}) {
   return { page, shows: chosen.map(({ t, s }) => ({ id: t.id, name: t.name, score: +s.toFixed(1), where: t.where, says: t.says, when: t.when, never: t.never, js: t.js })), craft: craft.map((t) => ({ id: t.id, name: t.name, when: t.when })) };
 }
 
+// ---------------------------------------------------------------- check: the page in a headless Chrome
+// runs in the page: the type facts of one width
+const PROBE = async (W, shows, budget) => {
+  const out = { w: W, issues: [], used: {} };
+  const t0 = Date.now();
+  while (document.readyState !== 'complete' && Date.now() - t0 < 8000) await new Promise((r) => setTimeout(r, 100));
+  try { await document.fonts.ready; } catch { /* none */ }
+  await new Promise((r) => setTimeout(r, 300));
+  // a line-mask heading waiting below the fold is measured as the plain text it becomes
+  for (const el of document.querySelectorAll('.tt-lines.is-split')) { if (el.dataset.ttHtml) { el.innerHTML = el.dataset.ttHtml; el.classList.remove('is-split'); } }
+  const vis = (el) => { const r = el.getBoundingClientRect(), cs = getComputedStyle(el); return r.width > 2 && r.height > 2 && cs.visibility !== 'hidden' && cs.display !== 'none'; };
+  const name = (el) => (el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (el.classList.length ? '.' + [...el.classList].slice(0, 2).join('.') : '')) + ' "' + (el.textContent || el.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ').slice(0, 48) + '"';
+  // lines of a heading: its text boxes grouped by their vertical middles
+  const linesOf = (el) => {
+    const range = document.createRange(); range.selectNodeContents(el);
+    const rs = [...range.getClientRects()].filter((q) => q.width > 1 && q.height > 1).sort((p, q) => p.top - q.top);
+    const lines = [];
+    for (const q of rs) { const mid = (q.top + q.bottom) / 2; const ln = lines.find((l) => mid >= l.top && mid <= l.bottom); if (ln) { ln.top = Math.min(ln.top, q.top); ln.bottom = Math.max(ln.bottom, q.bottom); } else lines.push({ top: q.top, bottom: q.bottom }); }
+    return lines.length;
+  };
+  if (W !== 320) for (const h of document.querySelectorAll('h1, h2')) {
+    if (!vis(h) || h.closest('[aria-hidden="true"]')) continue;
+    const n = linesOf(h);
+    if (n > 2) out.issues.push({ kind: 'lines', at: W, what: `${name(h)} sets in ${n} lines at ${W} (at most two: fewer words, a wider measure or a smaller size)` });
+  }
+  // the show treatments on the page and the budget
+  for (const s of shows) { const n = document.querySelectorAll(s.sel).length; if (n) out.used[s.id] = n; }
+  const ids = Object.keys(out.used);
+  if (ids.length > budget) out.issues.push({ kind: 'budget', what: `${ids.length} show treatments (${ids.join(', ')}); a page carries ${budget}, the wordmark included` });
+  for (const s of shows) if (out.used[s.id] > s.max) out.issues.push({ kind: 'budget', what: `${s.id} ${out.used[s.id]} times; at most ${s.max} a page` });
+  // the faces: what is loaded (web fonts only; a system face is not judged)
+  const faces = [...document.fonts].map((f) => ({ fam: f.family.replace(/^["']|["']$/g, '').toLowerCase(), w: String(f.weight).split(/\s+/).map(Number), style: f.style }));
+  const famOf = (cs) => cs.fontFamily.split(',')[0].trim().replace(/^["']|["']$/g, '');
+  const probe = document.createElement('span');
+  probe.style.cssText = 'position:absolute;left:-9999px;top:0;white-space:nowrap;font-size:40px;font-synthesis:none';
+  probe.textContent = 'Hamburg Tue';
+  const smcpMemo = new Map();
+  const hasSmcp = (cs) => {
+    const key = cs.fontFamily + '|' + cs.fontWeight + '|' + cs.fontStyle;
+    if (smcpMemo.has(key)) return smcpMemo.get(key);
+    Object.assign(probe.style, { fontFamily: cs.fontFamily, fontWeight: cs.fontWeight, fontStyle: cs.fontStyle, fontVariantCaps: 'normal' });
+    const a = probe.getBoundingClientRect().width;
+    probe.style.fontVariantCaps = 'all-small-caps';
+    const b = probe.getBoundingClientRect().width;
+    const v = Math.abs(a - b) > 0.5; smcpMemo.set(key, v); return v;
+  };
+  const seen = new Set();
+  const els = [...document.body.querySelectorAll('*')].filter((el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())).slice(0, 4000);
+  document.body.appendChild(probe);
+  for (const el of els) {
+    if (!vis(el)) continue;
+    const cs = getComputedStyle(el), fam = famOf(cs), lf = fam.toLowerCase(), wt = +cs.fontWeight, ital = cs.fontStyle !== 'normal';
+    const caps = cs.fontVariantCaps !== 'normal' || /"(smcp|c2sc)"/.test(cs.fontFeatureSettings);
+    if (caps && !hasSmcp(cs)) {
+      const synth = (cs.fontSynthesisSmallCaps || (cs.fontSynthesis.includes('small-caps') ? 'auto' : 'none')) !== 'none' && cs.fontVariantCaps !== 'normal';
+      const k = 'caps|' + fam + (synth ? '1' : '0');
+      if (!seen.has(k)) { seen.add(k); out.issues.push({ kind: 'caps', what: synth ? `${name(el)}: small caps faked from shrunken capitals (${fam} has no smcp); set it in plain text` : `${name(el)}: small caps asked of ${fam}, which has none; it shows plain text` }); }
+    }
+    const mine = faces.filter((f) => f.fam === lf);
+    if (!mine.length) continue;
+    const okW = (f) => (f.w.length > 1 ? wt >= f.w[0] && wt <= f.w[1] : f.w[0] === wt);
+    const okS = (f) => (ital ? f.style !== 'normal' : f.style === 'normal');
+    if (!mine.some((f) => okW(f) && okS(f))) {
+      const k = 'face|' + lf + '|' + wt + '|' + ital;
+      if (seen.has(k)) continue; seen.add(k);
+      const ws = [...new Set(mine.filter(okS).flatMap((f) => f.w))].sort((p, q) => p - q);
+      const fakeW = wt >= 600 && (!ws.length || Math.max(...ws) < 600) && (cs.fontSynthesisWeight || 'auto') !== 'none';
+      const fakeI = ital && !mine.some(okS) && (cs.fontSynthesisStyle || 'auto') !== 'none';
+      const what = fakeI ? `italic of ${fam} not loaded: the browser slants the roman` : fakeW ? `${fam} ${wt} not loaded (has ${ws.join(', ') || 'none'}): the browser thickens a lighter weight` : `${fam} ${wt}${ital ? ' italic' : ''} not loaded (has ${ws.join(', ') || 'no such style'}): it shows another weight`;
+      out.issues.push({ kind: 'face', what: `${name(el)}: ${what}; load it or ask for a weight the face has` });
+    }
+  }
+  probe.remove();
+  // overflow: the page wider than the window, and the outermost things that stick out
+  if (W === 320) {
+    const sw = document.scrollingElement.scrollWidth;
+    if (sw > W + 1) {
+      const clipped = (el) => { for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) { const o = getComputedStyle(p).overflowX; if (o !== 'visible') return true; } return false; };
+      const wide = [...document.body.querySelectorAll('*')].filter((el) => { const r = el.getBoundingClientRect(); return r.right > W + 1 && r.width > 0 && !clipped(el) && (!el.parentElement || el.parentElement.getBoundingClientRect().right <= W + 1); }).slice(0, 4);
+      out.issues.push({ kind: 'overflow', at: 320, what: `the page is ${sw}px wide at 320: ${wide.map(name).join('; ') || 'nothing found that sticks out'}` });
+    }
+  }
+  return out;
+};
+
+// node scripts/type.mjs check <page.html> [--root <dir>] [--json <file>] [--port 5760]
+export async function checkPage(file, { root, port = 5760, widths = [1440, 390, 320] } = {}) {
+  const { startChrome, CPU_GL } = await import('./lib/browser.mjs');
+  const { serveFolder, pageRoot } = await import('./lib/serve.mjs');
+  const page = path.resolve(file);
+  if (!fs.existsSync(page)) throw new Error('no page at ' + page);
+  const idx = readIndex();
+  const shows = idx.treatments.filter((t) => t.counts).map((t) => ({ id: t.id, sel: t.sel, max: t.max }));
+  const srv = await serveFolder(pageRoot(page, root), { from: port, to: port + 9, page });
+  const b = startChrome({ args: [...CPU_GL, '--hide-scrollbars'] });
+  const res = { page, widths: {}, issues: [], used: {} };
+  try {
+    await b.ready;
+    const { targetId } = await b.call('Target.createTarget', { url: 'about:blank' });
+    const { sessionId } = await b.call('Target.attachToTarget', { targetId, flatten: true });
+    const S = (m, p, ms = 60000) => b.call(m, p, sessionId, ms);
+    await S('Page.enable'); await S('Runtime.enable');
+    for (const w of widths) {
+      await S('Emulation.setDeviceMetricsOverride', { width: w, height: w < 600 ? 844 : 900, deviceScaleFactor: 1, mobile: w < 600 });
+      await S('Page.navigate', { url: srv.url(page) });
+      await new Promise((r) => setTimeout(r, 600));
+      const r = await S('Runtime.evaluate', { expression: `(${PROBE.toString()})(${w}, ${JSON.stringify(shows)}, ${idx.budget})`, awaitPromise: true, returnByValue: true }, 90000);
+      if (r.exceptionDetails) throw new Error('check: ' + (r.exceptionDetails.exception?.description || r.exceptionDetails.text));
+      const v = r.result.value;
+      res.widths[w] = v.issues.length;
+      if (w === widths[0]) res.used = v.used;
+      for (const i of v.issues) if (!res.issues.some((x) => x.what === i.what)) res.issues.push(i);
+    }
+  } finally { await b.close(); await srv.close(); }
+  return res;
+}
+
 // ---------------------------------------------------------------- command line
 async function main(argv) {
   const a = parseArgs(argv);
@@ -516,7 +638,7 @@ async function main(argv) {
         for (const c of m.ranked) console.log(`  ${String(c.score).padEnd(4)} ${c.move.padEnd(5)} ${Object.entries(c.args).map(([k, v]) => `--${k} "${v}"`).join(' ')}  ${c.why}${c.held ? ` (held: ${c.held})` : ''}`);
         return;
       }
-      for (const k of ['track', 'join', 'alt', 'mark', 'dot', 'cut', 'cut-w']) if (m.args[k] != null && a[k] == null) a[k] = m.args[k];
+      for (const k of ['track', 'join', 'stack', 'alt', 'dip', 'mark', 'dot', 'cut', 'cut-w']) if (m.args[k] != null && a[k] == null) a[k] = m.args[k];
       console.error(`move: ${m.move}, ${m.why}`);
     }
     const r = wordmark(font, a);
@@ -548,11 +670,24 @@ async function main(argv) {
     if (a.out && a.out !== true) { writeFile(a.out, out); console.error('wrote ' + a.out); } else process.stdout.write(out);
     return;
   }
+  if (cmd === 'check') {
+    if (!a._[1]) throw new Error('give the page: type.mjs check <page.html>');
+    const port = +(a.port || 5760);
+    if (!(port >= 5760 && port <= 5769)) throw new Error('--port: 5760 to 5769');
+    const r = await checkPage(a._[1], { root: a.root && a.root !== true ? a.root : undefined, port });
+    if (a.json && a.json !== true) writeFile(a.json, JSON.stringify(r, null, 1) + '\n');
+    const used = Object.entries(r.used).map(([k, v]) => `${k}${v > 1 ? ' x' + v : ''}`).join(', ');
+    console.log(`type check: ${path.basename(r.page)}; show treatments: ${used || 'none'}`);
+    for (const i of r.issues) console.log(`  ${i.kind.padEnd(8)} ${i.what}`);
+    console.log(r.issues.length ? `${r.issues.length} to fix` : 'ok: treatments within the budget, headlines in two lines, faces as loaded, nothing wider than 320');
+    if (r.issues.length) process.exitCode = 1;
+    return;
+  }
   if (cmd === 'list') {
     for (const t of readIndex().treatments) console.log(`${t.id.padEnd(22)} ${t.group.padEnd(9)} ${t.counts ? 'counts' : 'free  '} max ${String(t.max).padEnd(3)} ${Object.entries(t.fits || {}).filter(([, v]) => v >= 2).map(([k]) => k).join(' ')}`);
     return;
   }
-  console.log('type.mjs wordmark | moves | features | treatments | make <id> | list   (--help)');
+  console.log('type.mjs wordmark | moves | features | treatments | make <id> | list | check <page.html>   (--help)');
 }
 
 const realOf = (p) => { try { return fs.realpathSync(p); } catch { return p; } };

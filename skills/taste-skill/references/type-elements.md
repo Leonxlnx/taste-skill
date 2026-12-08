@@ -7,7 +7,9 @@ one face, one weight, one colour, at one scale. So: one drawn wordmark, at most 
 
 Kit: `assets/type/type.css` (one block per treatment between `@tt <id>` and `@tt-end`), `assets/type/type.js` (the
 three that need script), `assets/type/index.json` (when each fits, how often, what it says, what it never does).
-Tool: `scripts/type.mjs` (`wordmark`, `features`, `treatments`, `make`, `list`; `--help`).
+Tool: `scripts/type.mjs` (`wordmark`, `moves`, `features`, `treatments`, `make`, `list`, `check`; `--help`).
+`node scripts/type.mjs check index.html` before the gate: treatments within the budget, h1 and h2 in two lines at
+1440 and 390, no faked small caps, bold or italic, nothing wider than 320.
 
 ## The drawn wordmark (first)
 

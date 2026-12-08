@@ -95,4 +95,30 @@ const ref = fs.readFileSync(path.join(skill, 'references', 'type-elements.md'), 
 ok(ref.includes('type.mjs wordmark') && !/—/.test(ref), 'type-elements.md explains the wordmark');
 ok(fs.readFileSync(path.join(skill, 'SKILL.md'), 'utf8').includes('type-elements.md'), 'SKILL.md points to it');
 ok(T.googleCss('Bricolage Grotesque', { weight: 800, opsz: 96 }).endsWith('family=Bricolage+Grotesque:opsz,wght@96,800'), 'Google Fonts axes in order');
-console.log(`type-elements: ${n} checks passed${face ? '' : ' (wordmark skipped)'}`);
+// 5. check: a page in headless Chrome (skipped without a browser or a system face)
+const { findBrowser } = await import(pathToFileURL(path.join(skill, 'scripts', 'lib', 'browser.mjs')).href);
+let checked = false;
+if (findBrowser() && face) {
+  const os = await import('node:os');
+  const tmp = fs.mkdtempSync(path.join(process.env.TASTE_SKILL_TMP || os.tmpdir(), 'type-check-'));
+  try {
+    fs.copyFileSync(face, path.join(tmp, 'f.ttf'));
+    fs.writeFileSync(path.join(tmp, 'index.html'), `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>@font-face{font-family:Probe;src:url(f.ttf);font-weight:400;font-style:normal}body{margin:0;padding:16px;font:17px/1.5 Probe}
+h1{font:400 64px/1.05 Probe;max-width:10ch}h2{font:400 32px/1.1 Probe}.wide{width:400px;height:10px}</style>
+<h1>Notes that show what repeats across every single call</h1><h2>Two lines at most</h2>
+<p>Text with <b>bold</b>, <em>italic</em> and <span style="font-variant-caps:all-small-caps">Small Caps</span>.</p>
+<p class="tt-two-tone">a</p><p class="tt-statement">b</p><div class="tt-figure">12</div><div class="wide"></div>`);
+    const r = await T.checkPage(path.join(tmp, 'index.html'), { root: tmp });
+    const kinds = r.issues.map((i) => i.kind);
+    ok(r.issues.some((i) => i.kind === 'lines' && /h1/.test(i.what) && i.at === 1440) && r.issues.some((i) => i.kind === 'lines' && i.at === 390) && !r.issues.some((i) => /h2/.test(i.what)), 'check: a headline in more than two lines at 1440 and 390, the short one passes');
+    ok(r.issues.some((i) => i.kind === 'budget' && /3 show treatments/.test(i.what)), 'check: three show treatments are over the budget');
+    ok(r.issues.some((i) => i.kind === 'face' && /Probe 700 not loaded/.test(i.what)) && r.issues.some((i) => i.kind === 'face' && /italic of Probe/.test(i.what)), 'check: faked bold and italic');
+    const smcp = readFont(fs.readFileSync(face)).features().gsub.includes('smcp');
+    ok(smcp ? !kinds.includes('caps') : r.issues.some((i) => i.kind === 'caps' && /faked/.test(i.what)), smcp ? 'check: the face has small caps, nothing to report' : 'check: faked small caps');
+    ok(r.issues.some((i) => i.kind === 'overflow' && /div\.wide|div ""/.test(i.what)), 'check: overflow at 320 names what sticks out');
+    ok(kinds.length === (smcp ? 6 : 7), 'check: nothing else reported (' + kinds.join(',') + ')');
+    checked = true;
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+}
+console.log(`type-elements: ${n} checks passed${face ? '' : ' (wordmark skipped)'}${checked ? '' : ' (check skipped: no browser)'}`);
