@@ -618,20 +618,21 @@ function mediaIn({ media, pic, win, under }, how = 'settle', from = 1.07) {
   const shaped = c.clipPath !== 'none' || c.maskImage && c.maskImage !== 'none' || c.webkitMaskImage && c.webkitMaskImage !== 'none';
   const inner = pic && pic !== media && !(win && !under) ? pic : null;
   if (how === 'open' && !shaped) {
-    heroAnim(media, [{ clipPath: 'inset(16% 20% round 20px)' }, { clipPath: 'inset(-48px round 0px)' }], { duration: 1000 });
-    heroAnim(inner || media, settleFrames(inner || media, 1.08), { duration: 1100 });
-    return 1100;
+    heroAnim(media, [{ clipPath: 'inset(16% 20% round 20px)' }, { clipPath: 'inset(-48px round 0px)' }], { duration: 900 });
+    heroAnim(inner || media, settleFrames(inner || media, 1.05), { duration: 1000 });
+    return 1000;
   }
   if (how === 'unveil' && !shaped) {
     heroAnim(media, [{ clipPath: 'inset(100% -48px -48px -48px)' }, { clipPath: 'inset(-48px -48px -48px -48px)' }], { duration: 1000 });
-    if (!win) heroAnim(inner || media, settleFrames(inner || media, 1.08), { duration: 1200 });
-    return 1200;
+    if (!win) heroAnim(inner || media, settleFrames(inner || media, 1.05), { duration: 1000 });
+    return 1000;
   }
   // a window slides up into place; one that lies under the headline (a full-bleed board) settles like a photograph
-  if (win && !under) { heroAnim(media, slideFrames(media, 72), { duration: 1100 }); return 1100; }
+  // 40px: the studied entrances rise 10 to 50px (26px at the median); a window further off reads as a slide-in
+  if (win && !under) { heroAnim(media, slideFrames(media, 40), { duration: 1000 }); return 1000; }
   heroAnim(media, FADE, { duration: 600, easing: SOFT });
-  heroAnim(inner || media, settleFrames(inner || media, from), { duration: how === 'settle' && from > 1.07 ? 1200 : 1100 });
-  return 1100;
+  heroAnim(inner || media, settleFrames(inner || media, from), { duration: 1000 });
+  return 1000;
 }
 // the headline's lines rise one after the other, 90ms apart, each fading up half its height (no mask: unveil)
 function lineRise(h1, split, delay) {
@@ -647,8 +648,9 @@ function enterHero(hero) {
   if (['set-type', 'line-blocks'].includes(variant) && html.dataset.temper !== 'loud') return;
   const P = heroParts(hero, h1);
   const { blocks } = P;
-  // the blocks after the headline, 60ms apart; the last one starts 380ms in at the latest, so all is over by 1.1s
-  const follow = (start, px = BLOCK_RISE) => blocks.forEach((b, i) => heroAnim(b, slideFrames(b, px), { duration: 700, delay: Math.min(start + i * 60, 380) }));
+  // the blocks after the headline, 60ms apart; the last one starts 300ms in at the latest, so all is in by 0.9s (the load
+  // sequence stays under a second: picture first, then the headline, then the rest in reading order)
+  const follow = (start, px = BLOCK_RISE) => blocks.forEach((b, i) => heroAnim(b, slideFrames(b, px), { duration: 600, delay: Math.min(start + i * 60, 300) }));
   P.boxes.forEach(b => heroAnim(b, FADE, { duration: 400, easing: SOFT }));
   if (variant === 'fade') {
     [h1, ...blocks].forEach(el => heroAnim(el, FADE, { duration: 600, easing: SOFT }));
@@ -656,19 +658,19 @@ function enterHero(hero) {
     return;
   }
   // the picture moves first, at 0ms; a headline on the picture waits until the picture is mostly there
-  const media = mediaIn(P, variant === 'aperture' ? 'open' : variant === 'unveil' ? 'unveil' : 'settle', variant === 'settle' ? 1.08 : 1.07);
+  const media = mediaIn(P, variant === 'aperture' ? 'open' : variant === 'unveil' ? 'unveil' : 'settle', variant === 'settle' ? 1.06 : 1.05);
   const after = media && (P.under || variant === 'settle') ? 160 : 0;
-  if (['rise', 'settle', 'aperture'].includes(variant) || wholeH1(h1)) { heroAnim(h1, slideFrames(h1, HERO_RISE), { duration: 900, delay: after }); follow(after + 80); return; }
+  if (['rise', 'settle', 'aperture'].includes(variant) || wholeH1(h1)) { heroAnim(h1, slideFrames(h1, HERO_RISE), { duration: 800, delay: after }); follow(after + 80); return; }
   if (variant === 'product-at-work') {
     // the window slides into place; its marked parts (two to four) land one after another once it stands: the product is live
-    heroAnim(h1, slideFrames(h1, HERO_RISE), { duration: 900 });
+    heroAnim(h1, slideFrames(h1, HERO_RISE), { duration: 800 });
     follow(80);
     const steps = [...hero.querySelectorAll('[data-enter-step]')].slice(0, 6);
     steps.forEach((s, i) => heroAnim(s, slideFrames(s, 10), { duration: 400, delay: 440 + i * Math.min(110, 330 / Math.max(1, steps.length - 1)) }));
     return;
   }
   const split = splitLines(h1, variant === 'words' || variant === 'unveil');
-  if (!split) { heroAnim(h1, slideFrames(h1, HERO_RISE), { duration: 900, delay: after }); follow(after + 80); return; }
+  if (!split) { heroAnim(h1, slideFrames(h1, HERO_RISE), { duration: 800, delay: after }); follow(after + 80); return; }
   let anims = [];
   let end = 0;
   if (variant === 'unveil') ({ anims, end } = lineRise(h1, split, P.under ? 200 : 100));
@@ -838,7 +840,7 @@ const nativeScroll = typeof CSS !== 'undefined' && CSS.supports?.('animation-tim
 const progressParts = new Set();
 let scrollFrame = 0;
 function rangeOf(el) {
-  const r = el.getBoundingClientRect(), vh = innerHeight, range = el.dataset.range || ({ pan: 'contain', sequence: 'contain', gap: 'enter', open: 'enter', wipe: 'enter' })[el.dataset.scroll] || 'cover';
+  const r = el.getBoundingClientRect(), vh = innerHeight, range = el.dataset.range || ({ pan: 'contain', sequence: 'contain', gap: 'enter', open: 'enter', wipe: 'enter', settle: 'enter', draw: 'enter' })[el.dataset.scroll] || 'cover';
   if (range === 'contain') return (0 - r.top) / Math.max(1, r.height - vh);
   if (range === 'enter') return (vh - r.top) / Math.max(1, (vh + r.height) / 2);
   if (range === 'exit') return ((vh - r.top) - (vh + r.height) / 2) / Math.max(1, (vh + r.height) / 2);
@@ -933,7 +935,10 @@ function marquee(part) {
   let sets = 1;
   while (track.scrollWidth < innerWidth * 1.2 && sets < 6) { items.forEach(n => { const c = n.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelectorAll('a, button').forEach(a => a.tabIndex = -1); track.append(c); }); sets++; }
   [...track.children].forEach(n => { const c = n.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelectorAll('a, button').forEach(a => a.tabIndex = -1); track.append(c); });
-  const speed = +part.dataset.speed || 48;   // px per second
+  // px a second: one loop of a band one screen wide takes about 25s (the studied marquees: 20 to 45s at the median 25s);
+  // display type (over 4vw) moves slower, 40s a screen. data-speed sets it by hand
+  const big = parseFloat(getComputedStyle(items[0] || track).fontSize) > innerWidth * .04;
+  const speed = +part.dataset.speed || Math.round(Math.min(80, Math.max(24, innerWidth / (big ? 40 : 25))));
   track.style.setProperty('--m-marquee', (track.scrollWidth / 2 / speed).toFixed(1) + 's');
   part.classList.add('m-marquee-on');
 }
@@ -999,6 +1004,47 @@ function indexList(part) {
   part.addEventListener('pointerleave', () => { part.classList.remove('is-pointing'); rows.forEach(r => r.classList.remove('is-active')); });
 }
 
+// m-roll: the label's words go in a clipping box with a copy under them (motion.css rolls them up on hover); the copy is
+// drawn from data-text with an empty alternative, so a screen reader reads the label once
+function rollLabels() {
+  document.querySelectorAll('.m-roll:not([data-m-roll])').forEach(el => {
+    el.dataset.mRoll = '1';
+    let host = el, text = [...el.childNodes].find(n => n.nodeType === 3 && n.textContent.trim());
+    if (!text) { host = [...el.children].find(c => !c.children.length && c.textContent.trim() && !/^(svg|img)$/i.test(c.localName)); text = host?.firstChild; }
+    if (!text || text.nodeType !== 3) return;
+    const [, lead, words, tail] = text.textContent.match(/^(\s*)([\s\S]*?)(\s*)$/);
+    const box = document.createElement('span'), inner = document.createElement('span');
+    box.className = 'm-roll__box'; inner.className = 'm-roll__in';
+    inner.textContent = words; inner.dataset.text = words;
+    box.append(inner);
+    text.replaceWith(...[lead, box, tail].filter(Boolean));
+  });
+}
+
+// data-cursor: the label follows the pointer inside its frame, easing a fifth of the way each frame (a fine pointer, motion on)
+function cursorLabels() {
+  if (!live() || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  document.querySelectorAll('[data-cursor]:not(.m-cursor-on)').forEach(frame => {
+    frame.classList.add('m-cursor-on');
+    const tag = document.createElement('span');
+    tag.className = 'm-cursor'; tag.setAttribute('aria-hidden', 'true'); tag.textContent = frame.dataset.cursor || 'View';
+    frame.append(tag);
+    let x = 0, y = 0, tx = 0, ty = 0, raf = 0;
+    const step = () => {
+      x += (tx - x) * .2; y += (ty - y) * .2;
+      tag.style.setProperty('--cx', x.toFixed(1) + 'px'); tag.style.setProperty('--cy', y.toFixed(1) + 'px');
+      raf = Math.abs(tx - x) + Math.abs(ty - y) > .5 ? requestAnimationFrame(step) : 0;
+    };
+    frame.addEventListener('pointermove', e => {
+      const r = frame.getBoundingClientRect();
+      tx = e.clientX - r.left + 14; ty = e.clientY - r.top + 14;
+      if (!frame.classList.contains('is-pointing')) { x = tx; y = ty; frame.classList.add('is-pointing'); }
+      if (!raf) raf = requestAnimationFrame(step);
+    });
+    frame.addEventListener('pointerleave', () => frame.classList.remove('is-pointing'));
+  });
+}
+
 function scrollParts() {
   document.querySelectorAll('[data-hover="index"]').forEach(p => { try { indexList(p); } catch (e) { console.warn('motion.js: index list', e); } });
   const parts = [...document.querySelectorAll('[data-scroll]')].filter(el => !el.__mSc);
@@ -1034,6 +1080,8 @@ function pageMotion() {
   }
   reveals2();
   scrollParts();
+  rollLabels();
+  cursorLabels();
 }
 reducedQ.addEventListener('change', () => { if (reduced()) { html.classList.remove('m-live', 'm-sdt'); revealAll(); document.querySelectorAll('[data-scroll="pan"]').forEach(panSize); document.querySelectorAll('.m-steps-on').forEach(p => p.classList.remove('m-steps-on')); document.querySelectorAll('.m-seq-on').forEach(p => p.classList.remove('m-seq-on')); } });
 addEventListener('beforeprint', revealAll);

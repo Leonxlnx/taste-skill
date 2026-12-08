@@ -72,8 +72,8 @@
       "id": "rise",
       "name": "Copy rise",
       "markup": "data-enter=\"rise\"",
-      "sees": "The picture settles from 1.07 as it fades in (a product window slides up 72px into place); the headline rises 28px and each block after it 20px, 60ms apart.",
-      "ms": 1100,
+      "sees": "The picture settles from 1.05 as it fades in (a product window slides up 40px into place); the headline rises 28px and each block after it 20px, 60ms apart.",
+      "ms": 1000,
       "needs": [],
       "tones": [
         "warm",
@@ -90,7 +90,7 @@
       "id": "words",
       "name": "Words one by one",
       "markup": "data-enter=\"words\"",
-      "sees": "The picture settles from 1.07 as it fades in (a product window slides up 72px into place); the headline arrives word by word, each fading up a third of its height; the lead and actions follow.",
+      "sees": "The picture settles from 1.05 as it fades in (a product window slides up 40px into place); the headline arrives word by word, each fading up a third of its height; the lead and actions follow.",
       "ms": 1100,
       "needs": [],
       "tones": [
@@ -108,8 +108,8 @@
       "id": "settle",
       "name": "Picture settles",
       "markup": "data-enter=\"settle\"",
-      "sees": "The picture settles from 1.08 as it fades in over 1200ms, the largest move; the headline rises 28px under it and the blocks after it follow.",
-      "ms": 1200,
+      "sees": "The picture settles from 1.06 as it fades in over 1000ms, the largest move; the headline rises 28px under it and the blocks after it follow.",
+      "ms": 1000,
       "needs": [
         "picture beside the type"
       ],
@@ -128,8 +128,8 @@
       "id": "aperture",
       "name": "Aperture",
       "markup": "data-enter=\"aperture\"",
-      "sees": "The picture opens from a rounded window in its middle out to its edges while it settles from 1.08; the headline and the blocks after it rise.",
-      "ms": 1100,
+      "sees": "The picture opens from a rounded window in its middle out to its edges while it settles from 1.05; the headline and the blocks after it rise.",
+      "ms": 1000,
       "needs": [
         "picture beside the type"
       ],
@@ -148,8 +148,8 @@
       "id": "unveil",
       "name": "Unveil",
       "markup": "data-enter=\"unveil\"",
-      "sees": "The picture is uncovered from its lower edge up while it settles from 1.08; the headline rises line by line, 90ms apart, then the lead and the actions.",
-      "ms": 1200,
+      "sees": "The picture is uncovered from its lower edge up while it settles from 1.05; the headline rises line by line, 90ms apart, then the lead and the actions.",
+      "ms": 1000,
       "needs": [
         "picture"
       ],
@@ -168,7 +168,7 @@
       "id": "product-at-work",
       "name": "Product at work",
       "markup": "data-enter=\"product-at-work\"",
-      "sees": "The window slides up 72px into place as the headline rises; then the marked parts of the window land one after another: the product shows it is live.",
+      "sees": "The window slides up 40px into place as the headline rises; then the marked parts of the window land one after another: the product shows it is live.",
       "build": "Mark two to four parts inside the hero window with data-enter-step (a row that lands, a figure, the selected item), in the order they should arrive.",
       "ms": 1150,
       "needs": [
