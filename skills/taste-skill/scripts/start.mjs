@@ -1142,6 +1142,7 @@ if (cmd === 'deal') {
   // dealt only from the templates that carry that idea large (scripts/lib/hero-carry.mjs). An idea no template carries
   // with this material is dealt again without it. A hero given by name or kept takes an idea it carries.
   const pi = await import('./picture-idea.mjs');
+  const { NAME_H1 } = await import('./lib/hero-carry.mjs');
   // the client's name: --name, a Name line or the heading of the copy notes, else the brief's "Website for <Name>"
   const clientName = typeof opt('name') === 'string' ? opt('name') : (() => {
     let notes = ''; try { notes = fs.readFileSync(path.join(dir, 'copy.md'), 'utf8'); } catch { /* no notes yet */ }
@@ -1498,7 +1499,7 @@ if (cmd === 'deal') {
   if (!keep && !['scene', 'effect'].includes(pictureFamily) && effect && page !== 'gaming') { gaveWay = gaveWay || 'the effect ' + effect; effect = null; }
   const wordsDeal = pi.wordBudget(sections);
   const scaleDeal = pi.dealScale({ page, brief: briefWords, seed, picture: pictureDeal });
-  const wordmarkDeal = pi.dealWordmark({ page, brief: briefWords, seed, face: type?.display?.family || '', weight: type?.display?.[page] || (type?.display?.w || [])[1] || 600, picture: pictureDeal, heroWordmark: /wordmark|masthead|title-page/.test(hero.id), footer: footerWordmark });
+  const wordmarkDeal = pi.dealWordmark({ page, brief: briefWords, seed, face: type?.display?.family || '', weight: type?.display?.[page] || (type?.display?.w || [])[1] || 600, picture: pictureDeal, heroWordmark: /wordmark|masthead|title-page/.test(hero.id) || NAME_H1.includes(hero.id), footer: footerWordmark });
   // the name large once: a footer wordmark only when the deal put the large one there
   if (wordmarkDeal.big !== 'footer') footerWordmark = false;
   const split = ['split','collage','triptych'].includes(hero.id);
@@ -1575,6 +1576,20 @@ if (cmd === 'deal') {
   };
   // the lit ground of a tech page (data-ground on <html>): dealt from the seed and kept in plan.json with the grounds, so a
   // second print and a --story run name the same one (r10 Moss, Harborline: it changed on every print)
+  // the name drawn large once a page (r15 Halde: close-word and the outline-name footer both drew it). A footer part
+  // whose design is the name large (its summary says so) is the page's large name; beside a hero that is the name it is
+  // dealt again among the footers on the same ground that keep the name small
+  const nameFooter = id => /\bname\b[^.]*\b(?:large|across the whole)/i.test(PART_DECK.find(e => e.id === id)?.summary || '');
+  const footerGroundOf = id => { if (FOOTER_GROUND[id]) return FOOTER_GROUND[id]; const e = PART_DECK.find(x => x.id === id); if (!e?.file) return null; try { const tag = (fs.readFileSync(path.join(skill, e.file), 'utf8').match(new RegExp('<[a-z]+[^>]*data-part="' + id + '"[^>]*>')) || [''])[0]; return (tag.match(/\bground-(?:inverse|brand|surface|lit)\b/) || [])[0] || null; } catch { return null; } };
+  const heroIsName = pictureDeal.pick.id === 'type wordmark' || NAME_H1.includes(hero.id) || wordmarkDeal.big === 'hero';
+  if (!keep && heroIsName && nameFooter(layout.footer)) {
+    const g = footerGroundOf(layout.footer);
+    // (the same ground first; else one on the page's own ground, which adds no ground and no dark block)
+    const fits = e => e.part === 'footer' && e.kinds.includes(page) && (!e.tempers || e.tempers.includes(temper)) && !nameFooter(e.id) && !Object.keys(e.needs || {}).length;
+    const same = PART_DECK.filter(e => fits(e) && footerGroundOf(e.id) === g);
+    const alt = dealPart(same.length ? same : PART_DECK.filter(e => fits(e) && !footerGroundOf(e.id)), { rand: rng(seed + ':footer-name'), recent: frameHistory.layout?.[page + ':footer'] || [] });
+    if (alt) { layout.footer = alt.id; const fl = h.layout?.[page + ':footer']; if (Array.isArray(fl) && fl.length) fl[fl.length - 1] = alt.id; }
+  }
   if (techPage && layout.grounds) layout.grounds.lit = layout.grounds.lit || ['sand', 'sky', 'sage'][Math.floor(rng(seed + ':lit')() * 3)];
   // a quiet page shows one dark block at most: a close on its own band of colour above a dark footer is two (r13
   // Driftwatch: the three-cell close on the brand ground over footer-dark); the close is dealt again among those that
@@ -1640,6 +1655,16 @@ if (cmd === 'deal') {
     big = { kind: 'architecture', id: architecture.pick.id, row: turn.row || null, hold: 2, beat: turn.beat, shows: turn.kinds[0] || '' };
     motion.scene = null;
   }
+  // where the name stands large, one place a page: the hero (its h1 or its picture idea is the name), else a footer part
+  // that draws it, else close-word's name line (a quiet page shows it with the footer's data-wordmark="large", system.css),
+  // else the footer's large wordmark; close-word leaves its name line out anywhere else
+  if (!keep) {
+    if (heroIsName) { wordmarkDeal.big = 'hero'; footerWordmark = false; }
+    else if (nameFooter(layout.footer)) { wordmarkDeal.big = 'footer'; footerWordmark = false; }
+    else if (close === 'close-word' && (expressive || footerWordmark)) wordmarkDeal.big = 'close';
+    else if (footerWordmark) wordmarkDeal.big = 'footer';
+  }
+  if (close === 'close-word' && wordmarkDeal.big !== 'close') CLOSE_RECIPE['close-word'] = 'the h2 and the button on one row, without the name line: the name is large once a page, and here that is ' + (wordmarkDeal.big === 'hero' ? 'the hero' : 'the footer') + ', so leave out .close__word; no picture (starter.html: template close-word)';
   // close-type is the h2, a line and the button on the page's own ground: no gradient there (r15 Fieldnote; read after
   // every close swap above)
   if (!keep && gradient?.slot === 'close' && close === 'close-type') { if (gradient.moving) effect = null; gradient = null; }
@@ -1691,7 +1716,7 @@ if (cmd === 'deal') {
   architectureLines(architecture, { turnRow: turn.row || '', big: big?.kind || '' }).forEach((l, i) => i ? console.log(pad + l.replace('<skill>', ref)) : line('architecture', l));
   // the picture idea and the study's numbers (references/picture-idea.md): one picture that carries the hero and comes back
   const piOpts = { name: clientName || '<client name>', face: wordmarkDeal.face, weight: wordmarkDeal.weight, page, brief: briefWords };
-  const studyL = pi.studyLines({ budget: wordsDeal, scale: scaleDeal, wordmark: wordmarkDeal, name: piOpts.name, page, brief: briefWords });
+  const studyL = pi.studyLines({ budget: wordsDeal, scale: scaleDeal, wordmark: wordmarkDeal, name: piOpts.name, page, brief: briefWords, heroName: NAME_H1.includes(hero.id) });
   for (const k of ['words', 'scale']) line(k, studyL[k].split('<skill>').join(ref));
   console.log(pad + 'minimum ' + minimum + ' sections; map every required beat to its section id.');
   story.beats.forEach((b, i) => console.log(pad + 'beat ' + (i + 1) + ' ' + (b.required ? 'required' : 'optional') + ' | beat: ' + b.id + ' | ' + b.show));

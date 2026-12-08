@@ -302,6 +302,29 @@ export function dealScale(o = {}) {
   return opts.find((x) => (u -= x.weight) < 0) || opts[opts.length - 1];
 }
 
+/* the weights a face has: library/type.json (w: a wght range, s: the static weights; neither: one weight), and the faces
+   the type kit offers that the library lacks, as Google Fonts serves them. Unknown: null */
+const KIT_FACES = { 'gloock': { list: [400] }, 'young serif': { list: [400] }, 'libre caslon display': { list: [400] }, 'bodoni moda': { range: [400, 900] } };
+export function faceWeights(family) {
+  const f = String(family || '').trim().toLowerCase();
+  if (!f) return null;
+  for (const e of readJson('library/type.json', [])) for (const part of [e.display, e.text]) {
+    if (!part || String(part.family || '').toLowerCase() !== f) continue;
+    if (Array.isArray(part.w) && part.w.length === 2) return { range: part.w };
+    if (Array.isArray(part.s) && part.s.length) return { list: part.s };
+    return { list: [part.tech || 400] };
+  }
+  return KIT_FACES[f] || null;
+}
+/* the weight the wordmark command asks for: the wanted one where the face has it, else its nearest (the heavier on a
+   tie); an unknown face gets 400, which every face has (r15 Halde: 600 asked of Instrument Serif, which has 400 only) */
+export function wordmarkWeight(family, want = 600) {
+  const fw = faceWeights(family);
+  if (!fw) return 400;
+  if (fw.range) return Math.min(fw.range[1], Math.max(fw.range[0], want));
+  return [...fw.list].sort((a, b) => Math.abs(a - want) - Math.abs(b - want) || b - a)[0];
+}
+
 /* the wordmark: one treatment for the client's name, in the header and large once */
 export function dealWordmark(o = {}) {
   const page = String(o.page || ''), brief = String(o.brief || '');
@@ -315,15 +338,15 @@ export function dealWordmark(o = {}) {
   // dealt, the close when a page-wide word holds the hero, else the hero or the close by the seed
   const id = o.picture?.pick?.id || '';
   const big = id === 'type wordmark' || o.heroWordmark ? 'hero' : o.footer ? 'footer' : id === 'type page-word' ? 'close' : rng((o.seed ?? 1) + ':wordmark')() < 0.5 ? 'hero' : 'close';
-  return { face: wmFace, over, quiet, big, weight: o.weight || 600 };
+  return { face: wmFace, over, quiet, big, weight: wordmarkWeight(wmFace, Number(o.weight) || 600) };
 }
 
-export function studyLines({ budget, scale, wordmark, name = '<client name>', page = '<kind>', brief = '' } = {}) {
+export function studyLines({ budget, scale, wordmark, name = '<client name>', page = '<kind>', brief = '', heroName = false } = {}) {
   const b = shortBrief(brief);
   return {
     words: 'about ' + budget.target + ' words in main over about ' + budget.screens + ' screens (' + budget.lo + ' to ' + budget.hi + '; 40 a screen, nav and footer not counted; the gate WARNs over ' + budget.warn + '). Cut sentences before sections: pictures carry what words would say.',
     scale: scale.line + '. Everywhere else the headings keep one size; this is the one place the page jumps.',
-    wordmark: (wordmark.quiet ? 'a quiet move (tracking, a pair, a join or a stack)' : 'one move the letters allow (a join, a stack, a dip, a drawn form or dot when the brief names it)') + ': node <skill>/scripts/type.mjs wordmark --name "' + name + '" --family "' + wordmark.face + '" --weight ' + wordmark.weight + ' --move auto --page ' + page + ' --brief "' + b + '" --out assets/wordmark.svg. In the header at nav size, and once large ' + (wordmark.big === 'footer' ? 'in the footer (data-wordmark="large", as the footer line says)' : 'on the ' + wordmark.big + ' (the full column width)') + '; nowhere else large.' + (wordmark.over ? ' (The dealt display face is on the type kit\'s overused list, so the name is drawn in ' + wordmark.face + '.)' : ''),
+    wordmark: (wordmark.quiet ? 'a quiet move (tracking, a pair, a join or a stack)' : 'one move the letters allow (a join, a stack, a dip, a drawn form or dot when the brief names it)') + ': node <skill>/scripts/type.mjs wordmark --name "' + name + '" --family "' + wordmark.face + '" --weight ' + wordmark.weight + ' --move auto --page ' + page + ' --brief "' + b + '" --out assets/wordmark.svg. ' + (heroName ? 'The hero\'s h1 is the name: drawn large there, once; the header carries the mark, the links and the action, never the name again (the template\'s rule); nowhere else large.' : 'In the header at nav size, and once large ' + (wordmark.big === 'footer' ? 'in the footer (as the footer line says)' : wordmark.big === 'close' ? 'on the close (as the close line says)' : 'on the ' + wordmark.big + ' (the full column width)') + '; nowhere else large.') + (wordmark.over ? ' (The dealt display face is on the type kit\'s overused list, so the name is drawn in ' + wordmark.face + '.)' : ''),
   };
 }
 
