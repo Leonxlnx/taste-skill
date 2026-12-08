@@ -97,7 +97,7 @@ export function architectureLines(deal, { turnRow = '', big = '' } = {}) {
       ? (deal.replaces ? 'This takes the place of the dealt big moment: leave the scene or pinned kit section of the big moment line out (its row becomes a plain section) and build this as the one big scroll experience of the page, showing the turn. Every other section is a plain stack.'
         : big === 'own' ? 'This is the page\'s big moment (your own, on the turn): nothing else on the page pins or holds the screen.' : 'This is the page\'s one big scroll experience: every other section is a plain stack, and no scene or pinned section is built beside it.')
       : 'It holds nothing: the dealt big moment stays the page\'s one held stage.');
-    out.push('build: <skill>/assets/architecture/' + a.file + ' (the skeleton), architecture.css and architecture.js beside it; rules in <skill>/references/architecture.md');
+    out.push('build: <skill>/assets/architecture/' + a.file + ' (the skeleton), architecture.css and architecture.js beside it; rules in <skill>/references/architecture.md. The skeleton shows the architecture only: replace everything marked data-ar-filler with the dealt hero and kit sections' + (a.holds ? ', and make the pinned picture a different picture at each step (camera, second state, parts), never one picture with a moving highlight' : '') + '.');
   }
   const rest = deal.pool.filter(p => p.id !== a.id).map(p => p.id);
   if (rest.length) out.push('also fit: ' + rest.join(', ') + ' (take one of these when the content suits it better, and say why on plan line 3)');
