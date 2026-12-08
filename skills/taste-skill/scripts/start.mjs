@@ -1113,7 +1113,9 @@ if (cmd === 'deal') {
   }
   let shows, reactionSection;
   if (sectionPlan !== undefined) {
-    shows = rows.map(row => row.match(/\bshows\s+([^|]+?)(?:\s*\||$)/i)?.[1].trim());
+    // (the field that begins with "shows", before a "shows" inside another field: r16 Tracewell's hero row "... as
+    // Tracewell shows it, the slow span marked | ... | shows the trace view" mapped its hero as "it, the slow span marked")
+    shows = rows.map(row => (row.match(/(?:^|\|)\s*shows\s+([^|]+?)\s*(?:\||$)/i) || row.match(/\bshows\s+([^|]+?)(?:\s*\||$)/i))?.[1].trim());
     if (rows.length !== sections || shows.some(subject => !subject)) throw new Error('Each of the '+sections+' section lines needs shows followed by its subject.');
     const reaction = rows.findIndex((row,i) => i > 0 && i < rows.length-1 && !/^nothing\.?$/i.test(shows[i]));
     if (reaction >= 0) reactionSection = rows[reaction].split('|')[0].trim() + ' showing ' + shows[reaction];
@@ -1171,7 +1173,10 @@ if (cmd === 'deal') {
   // photographs, so no 3D render or drawing of those goods is dealt beside them; r15 Halde)
   const photoOnPage = ['photo', 'film'].some(a => assets.has(a)) || heroStandIns.length > 0 || [...assets].some(a => /^(?:pictures|photos):[1-9]\d*$/.test(a));
   // (no photograph can open this page, the hero photo line below: no photograph idea for the hero)
-  const pictureBase = { page, brief: briefWords, has: [...assets], sections, seed, photoPage: photoOnPage, noPhotoHero: !!leadNote, artLed: page === 'gaming' && (assets.has('art') || ['lively', 'loud'].includes(temper)), recent: keep ? [] : recentIds('pictures') };
+  // (a software or tech hero row that shows a product view takes the screen idea and a window hero: fix-33a, r16 Fieldnote's
+  // mapped hero "the transcript window with tagged moments" was dealt a word over bars)
+  const mappedView = ['software', 'tech'].includes(page) && !!shows?.[0] && /\b(?:window|screens?|views?|dashboard|app|editor|inbox|interface|ui|workspace|transcript|trace|timeline|terminal|console|side ?bar|diff|board)\b/i.test(shows[0]);
+  const pictureBase = { page, brief: briefWords, has: [...assets], sections, seed, photoPage: photoOnPage, noPhotoHero: !!leadNote, physical, mappedView, artLed: page === 'gaming' && (assets.has('art') || ['lively', 'loud'].includes(temper)), recent: keep ? [] : recentIds('pictures') };
   const ideaForce = (typeof opt('picture') === 'string' ? opt('picture') : null) || keep?.picture?.id || null;
   const heroArgs = [
     '--type', pageType, '--kind', page, '--has', heroHas, '--carry', [...carry].join(','), '--temper', temper,

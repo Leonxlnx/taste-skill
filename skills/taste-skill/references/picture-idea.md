@@ -22,12 +22,12 @@ brief and what is in hand, and seeded: two similar briefs can get different idea
 
 | Family | What it is | Dealt when | Made with |
 |---|---|---|---|
-| photo | the client's photograph full bleed, plain or treated (duotone, halftone, dither), or beside a felt surface (paper, limewash) | photographs are in hand, or the page carries stand-ins anyway | the photograph; `scripts/ground.mjs make <treatment> --src` |
-| ground | a ground of role picture: window, leaves, sky, topo, mark, terrazzo, metal; flow, bars, dots on tech pages | the brief names its material; never a surface alone, never a cut ground | `scripts/ground.mjs make <id>` (references/grounds.md) |
+| photo | the client's photograph full bleed, plain or treated (duotone, halftone, dither), or beside a felt surface (paper, limewash) | photographs are in hand, or the page carries stand-ins anyway; a treatment or surface only when the brief names its words (grounds index) | the photograph; `scripts/ground.mjs make <treatment> --src` |
+| ground | a ground of role picture: window, leaves, sky, topo, mark, terrazzo, metal; flow, bars, dots on tech pages | the brief names its material (the shaders too: bars for speed, launches or deploys, flow for data or sound that moves, dots for counting or monitoring); never a surface alone, never a cut ground | `scripts/ground.mjs make <id>` (references/grounds.md) |
 | three | a Three.js piece: product-turn, terrain-flyover, exploded-assembly | only the subjects its index names; one a page; never beside photographs of the same subject (stand-ins count) | `assets/three/kit.js`, `scripts/three-poster.mjs` (references/three.md) |
 | drawn | a drawn valley scene or a map (town, district); shore and street are not dealt as a hero (at full size they still read as stock) | the brief names the place; never on a page with photographs or supplied art | `tools/draw.mjs make scene|map` (references/drawing.md) |
 | type | the drawn wordmark at page width, or one page-wide word | the hero is type-led (one of the templates below); never on a physical product page (its hero shows the product) | `scripts/type.mjs wordmark`, `type.mjs make edge-word` (references/type-elements.md) |
-| screen | the product's own screen at full bleed (the grounds kit's `screen`) | software, and tech with a product UI; always when the dealt hero shows the product window | `scripts/ground.mjs make screen` (references/grounds.md) |
+| screen | the product's own screen at full bleed (the grounds kit's `screen`) | always, before any other idea, for software and tech (not a device) with the product UI in hand (`--has ui`, a software page's default) or a hero row that shows a product view; another idea only when the brief says no screenshots, or with `--picture` | `scripts/ground.mjs make screen` (references/grounds.md) |
 
 ## One hero, one story
 
@@ -53,7 +53,8 @@ lines agree:
   without it (a physical product's hero shows the product, so its idea is a photograph or the 3D piece). A hero whose h1
   is the client's name is dealt only when the name fits its character limit.
 - A hero that shows the product's own window (the UI in hand) takes the screen idea; any other idea takes no window,
-  no peek and no product-window pair. The hero's pair follows the idea: none for a ground, a 3D piece or a scene.
+  no peek and no product-window pair. A section plan whose hero row shows a product view (a window, a screen, a view,
+  the dashboard, the transcript, the trace) on a software or tech page gets the screen and a window hero. The hero's pair follows the idea: none for a ground, a 3D piece or a scene.
 - A gradient, moving field or effect dealt for the hero gives way to the picture idea (the plan says so). A gradient
   dealt for the close stays, and the idea comes back in the middle instead.
 - The name is large once: on the hero when the hero template or the picture idea is the name, in the footer when the

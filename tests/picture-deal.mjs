@@ -40,9 +40,15 @@ const ids = (o) => pi.pictureCandidates(o).map((c) => c.id);
   assert(!all.some((c) => c.id === 'ground paper' || c.id === 'ground limewash'), 'a surface never carries a hero alone');
   assert(all.some((c) => c.id === 'photo beside limewash' || c.id === 'photo beside paper'), 'a surface stands beside the photograph');
   assert(!ids({ page: 'place', brief: 'cafe with glaze and perforated metal' }).some((id) => /glaze|perforated/.test(id)), 'cut grounds are never dealt');
-  assert(!ids({ page: 'software', brief: 'api client', accent: '#e8562a' }).includes('ground flow'), 'flow never on a warm accent');
-  assert(ids({ page: 'software', brief: 'api client', accent: '#2f6fd6' }).includes('ground flow'), 'flow on a cool accent');
+  assert(!ids({ page: 'software', brief: 'api client that streams realtime data', accent: '#e8562a' }).includes('ground flow'), 'flow never on a warm accent');
+  assert(ids({ page: 'software', brief: 'api client that streams realtime data', accent: '#2f6fd6' }).includes('ground flow'), 'flow on a cool accent');
   assert(!ids({ page: 'software', brief: 'api client for teams' }).includes('ground dots'), 'dots only when the brief counts or monitors');
+  // (fix-33a, r16 Fieldnote: every cued idea only on its cue; bars only for speed, launches or deploys)
+  const fieldnote = 'Website for Fieldnote, a notes app for UX researchers. You record or upload interviews, it transcribes them, you tag moments, and it shows which tags come up across all your sessions. Mac app and web, 12 euros a month, teams 10 euros per seat.';
+  assert(!ids({ page: 'software', brief: fieldnote, has: 'ui' }).some((id) => /ground (bars|flow|dots)/.test(id)), 'a notes app names no speed, stream or count: no shader ground: ' + ids({ page: 'software', brief: fieldnote, has: 'ui' }));
+  assert(ids({ page: 'software', brief: 'cli that deploys preview builds for every commit' }).includes('ground bars'), 'bars on deploys');
+  assert(!ids({ page: 'product', brief: 'a quiet desk fan in three colours, aluminium body', has: 'photo' }).includes('photo duotone'), 'duotone only on its cue (two tones hide the colours a product is sold in)');
+  assert(ids({ page: 'product', brief: 'handmade stoneware, glazed in four colours', has: 'photo' }).includes('photo duotone'), 'duotone on its cue');
   assert(ids({ page: 'software', brief: 'monitoring that counts failed jobs' }).includes('ground dots'), 'dots when the brief monitors');
   assert(!ids({ page: 'place', brief: 'night bar' }).some((id) => /ground (flow|bars|dots)/.test(id)), 'WebGL grounds only on tech pages');
   assert(!ids({ page: 'place', brief: 'garden terrace cafe', dark: true }).includes('ground leaves'), 'a light-only ground never on a dark hero');
@@ -72,16 +78,19 @@ const ids = (o) => pi.pictureCandidates(o).map((c) => c.id);
   ok('moments by page size, seeded, word budget 280 (260 to 340, WARN past 350) for seven screens, the wordmark avoids overused faces, the cap holds');
 }
 
-// ---------------------------------------------------------------- the spread: 40 seeded deals in each of eight kinds
+// ---------------------------------------------------------------- the spread: 40 seeded deals in each of nine kinds
 const CASES = [
-  { k: 'restaurant', page: 'place', has: 'photo', story: 'day-with-it', briefs: ['osteria with fresh pasta and natural wine on a harbour street', 'neighbourhood bistro, seasonal menu, wine bar, open kitchen', 'ramen bar with twelve seats on a market corner', 'seafood restaurant at the harbour with oysters and a terrace'] },
+  { k: 'restaurant', page: 'place', has: 'photo', story: 'day-with-it', minIdeas: 3, limit: 0.4, briefs: ['osteria with fresh pasta and natural wine on a harbour street', 'neighbourhood bistro, seasonal menu, wine bar, open kitchen', 'ramen bar with twelve seats on a market corner', 'seafood restaurant at the harbour with oysters and a terrace'] },
   { k: 'guesthouse', page: 'place', has: '', story: 'day-with-it', briefs: ['guesthouse on the dyke by the tidal flats, eleven rooms', 'mountain hut on the trail with rooms and breakfast', 'small hotel in the old town with a garden courtyard', 'summer house to rent by the lake with a sauna'] },
   { k: 'ceramics', page: 'product', has: '', story: 'chapters', briefs: ['stoneware ceramics studio, glazed bowls and vases', 'handmade pottery, plates and cups in four glazes', 'porcelain tableware made in a small studio', 'ceramic vases thrown on the wheel, ash glaze'] },
   { k: 'drinks', page: 'product', has: '', story: 'claim-proofs', briefs: ['olive oil from one grove in a glass bottle', 'craft soda in cans, ginger and lemon', 'small batch gin distilled by the coast', 'honey in jars from mountain meadows'] },
-  { k: 'devtool', page: 'software', has: 'ui', story: 'problem-turn', briefs: ['devtool for code review that shows what changed before you merge', 'cli that deploys preview builds for every commit', 'monitoring for background jobs, counts failures and retries', 'api client for teams, requests and environments in one place'] },
+  { k: 'devtool', page: 'software', has: 'ui', story: 'problem-turn', screen: true, briefs: ['devtool for code review that shows what changed before you merge', 'cli that deploys preview builds for every commit', 'monitoring for background jobs, counts failures and retries', 'api client for teams, requests and environments in one place'] },
   { k: 'hardware', page: 'tech', has: '', story: 'claim-proofs', briefs: ['repairable bluetooth speaker with modular parts inside', 'air quality sensor for classrooms that counts particles', 'a field recorder device with replaceable battery', 'smart lamp hardware with open firmware'] },
   { k: 'studio', page: 'service', has: '', story: 'work-path', briefs: ['architecture studio for houses and interiors', 'brand design studio, identities and editorial work', 'landscape architects for gardens and courtyards', 'photography studio for food and interiors'] },
-  { k: 'game', page: 'gaming', has: '', story: 'chapters', briefs: ['cozy island farming game with a seasons map', 'pixel roguelike in a sunken city', 'puzzle game about a lighthouse keeper', 'racing game on mountain passes'] },
+  // (a page with photographs takes its treatments on their cue; a game no longer takes the flow shader on no word, so
+  // its own drawn world leads at up to 45%: fix-33a)
+  { k: 'culture', page: 'service', has: 'photo', story: 'chapters', minIdeas: 3, briefs: ['a music festival by the river with three stages', 'a record label and print shop for zines', 'a small theatre with a museum of its posters', 'a foundation that publishes a yearly report on schools'] },
+  { k: 'game', page: 'gaming', has: '', story: 'chapters', limit: 0.45, briefs: ['cozy island farming game with a seasons map', 'pixel roguelike in a sunken city', 'puzzle game about a lighthouse keeper', 'racing game on mountain passes'] },
 ];
 const N = 40, LIMIT = 0.35, seen = new Set(), report = [];
 for (const c of CASES) {
@@ -102,10 +111,12 @@ for (const c of CASES) {
   }
   const top = (o) => Object.entries(o).sort((x, y) => y[1] - x[1]);
   const [pTop, pN] = top(pic)[0], [gTop, gN] = top(gr)[0] || ['none', 0];
-  assert(pN / N <= LIMIT, `${c.k}: the picture idea ${pTop} takes ${pN} of ${N} deals (35% at most): ${JSON.stringify(pic)}`);
+  // (software with its product UI: the screen every time, the variety is in the window heroes; fix-33a, r16 Fieldnote)
+  if (c.screen) { assert.deepEqual(Object.keys(pic), ['screen'], `${c.k}: software with its UI in hand deals the screen every time: ${JSON.stringify(pic)}`); report.push(`${c.k} screen ${pN}/${N} (the UI in hand), architecture ${top(arch).map(([k, v]) => k + ' ' + v).join(' ')}`); continue; }
+  assert(pN / N <= (c.limit || LIMIT), `${c.k}: the picture idea ${pTop} takes ${pN} of ${N} deals (35% at most): ${JSON.stringify(pic)}`);
   assert(gN / N <= LIMIT, `${c.k}: the ground ${gTop} takes ${gN} of ${N} deals (35% at most): ${JSON.stringify(gr)}`);
   if (open >= 10) { const [aTop, aN] = top(archOpen)[0]; assert(aN / open <= 0.5, `${c.k}: the architecture ${aTop} takes ${aN} of the ${open} deals where three or more fit: ${JSON.stringify(archOpen)}`); }
-  assert(Object.keys(pic).length >= 4, `${c.k}: only ${Object.keys(pic).length} picture ideas over ${N} deals`);
+  assert(Object.keys(pic).length >= (c.minIdeas || 4), `${c.k}: only ${Object.keys(pic).length} picture ideas over ${N} deals`);
   report.push(`${c.k} ${pTop} ${pN}/${N}, ground ${gTop} ${gN}, architecture ${top(arch).map(([k, v]) => k + ' ' + v).join(' ')}`);
 }
 for (const must of ['photo', 'ground', 'three', 'drawn', 'type', 'screen', 'drawn scene valley', 'photo duotone', 'three product-turn', 'three terrain-flyover', 'three exploded-assembly', 'type wordmark', 'type page-word'])
