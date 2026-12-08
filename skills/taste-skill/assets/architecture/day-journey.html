@@ -26,8 +26,8 @@
   </div>
 </header>
 <main id="top">
-  <!-- HERO: the dealt hero (assets/layout/hero-<id>.html) goes here; this split stands in for it -->
-  <section class="hero hero--split" aria-labelledby="hero-h">
+  <!-- FILLER, not part of the architecture: the dealt hero (assets/layout/hero-<id>.html) replaces this stand-in -->
+  <section class="hero hero--split" data-ar-filler aria-labelledby="hero-h">
     <div class="wrap">
       <div class="hero-text grid hero-split">
         <div class="hero-copy span-7">
@@ -51,16 +51,10 @@
     <section class="ar-hour" data-ar-step="2" aria-labelledby="hour-2-h"><div class="wrap"><div class="ar-hour__text"><h2 id="hour-2-h"><span class="ar-hour__time">[12:00]</span> [The middle of the day]</h2><p>[One or two sentences with a fact.]</p></div><figure class="ar-plate">[picture: that hour]</figure></div></section>
     <section class="ar-hour" data-ar-step="3" data-wide aria-labelledby="hour-3-h"><div class="wrap"><div class="ar-hour__text"><h2 id="hour-3-h"><span class="ar-hour__time">[17:00]</span> [How the day ends]</h2><p>[One or two sentences with a fact.]</p></div><figure class="ar-plate">[picture: that hour]</figure></div></section>
   </div>
-  <!-- a calm section: The way there and the hours. The rest of the page stays a plain stack; one scroll experience per page -->
-  <section class="section" id="visit" aria-labelledby="visit-h">
-    <div class="wrap">
-      <div class="section-head"><h2 id="visit-h">[The way there and the hours]</h2><p>[One sentence with a fact.]</p></div>
-      <div class="grid">
-        <div class="span-4"><p class="ar-fact">[Fact]</p><p>[What the fact means, in a line.]</p></div>
-        <div class="span-4"><p class="ar-fact">[Fact]</p><p>[What the fact means, in a line.]</p></div>
-        <div class="span-4"><p class="ar-fact">[Fact]</p><p>[What the fact means, in a line.]</p></div>
-      </div>
-    </div>
+  <!-- FILLER, not part of the architecture: The way there and the hours. Replace this whole section with the kit section the PLAN
+       deals for this beat (assets/sections/sec-*.html), at the kit's own scale. Nothing with data-ar-filler ships. -->
+  <section class="section" id="visit" data-ar-filler aria-labelledby="visit-h">
+    <div class="wrap"><div class="section-head"><h2 id="visit-h">[The way there and the hours]</h2><p>[The dealt kit section stands here.]</p></div></div>
   </section>
 </main>
 <!-- the close brings the hero's thread back, changed (references/story.md, step 5) -->

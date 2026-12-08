@@ -2,7 +2,7 @@
 <!-- architecture: built-in-steps (references/architecture.md). The product is made before the visitor: one drawing stays in view and each section adds the part it speaks of, moving with the scroll.
      Every [bracket] is replaced before the page ships. Without scripts, on a narrow screen and with reduced motion this
      page is a plain stack in the same order; architecture.js adds html.ar-on and only then does anything pin or travel. -->
-<html lang="[en]" data-type="[software | product | place | service]" data-radius="soft" data-buttons="solid" data-architecture="built-in-steps">
+<html lang="[en]" data-type="[software | product | place | service]" data-radius="soft" data-buttons="solid" data-architecture="built-in-steps" data-ar-smooth>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -26,8 +26,8 @@
   </div>
 </header>
 <main id="top">
-  <!-- HERO: the dealt hero (assets/layout/hero-<id>.html) goes here; this split stands in for it -->
-  <section class="hero hero--split" aria-labelledby="hero-h">
+  <!-- FILLER, not part of the architecture: the dealt hero (assets/layout/hero-<id>.html) replaces this stand-in -->
+  <section class="hero hero--split" data-ar-filler aria-labelledby="hero-h">
     <div class="wrap">
       <div class="hero-text grid hero-split">
         <div class="hero-copy span-7">
@@ -64,16 +64,10 @@
       </div>
     </div>
   </section>
-  <!-- a calm section: The terms: delivery, trial, guarantee. The rest of the page stays a plain stack; one scroll experience per page -->
-  <section class="section" id="terms" aria-labelledby="terms-h">
-    <div class="wrap">
-      <div class="section-head"><h2 id="terms-h">[The terms: delivery, trial, guarantee]</h2><p>[One sentence with a fact.]</p></div>
-      <div class="grid">
-        <div class="span-4"><p class="ar-fact">[Fact]</p><p>[What the fact means, in a line.]</p></div>
-        <div class="span-4"><p class="ar-fact">[Fact]</p><p>[What the fact means, in a line.]</p></div>
-        <div class="span-4"><p class="ar-fact">[Fact]</p><p>[What the fact means, in a line.]</p></div>
-      </div>
-    </div>
+  <!-- FILLER, not part of the architecture: The terms: delivery, trial, guarantee. Replace this whole section with the kit section the PLAN
+       deals for this beat (assets/sections/sec-*.html), at the kit's own scale. Nothing with data-ar-filler ships. -->
+  <section class="section" id="terms" data-ar-filler aria-labelledby="terms-h">
+    <div class="wrap"><div class="section-head"><h2 id="terms-h">[The terms: delivery, trial, guarantee]</h2><p>[The dealt kit section stands here.]</p></div></div>
   </section>
 </main>
 <!-- the close brings the hero's thread back, changed (references/story.md, step 5) -->

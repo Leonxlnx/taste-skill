@@ -22,13 +22,17 @@
 }
 
 /* ---- shared pieces ---- */
-.ar-plate { position: relative; overflow: clip; border-radius: var(--r-lg); background: var(--surface); aspect-ratio: 4 / 3; margin: 0; display: grid; place-items: center; color: var(--muted); font-size: var(--t-small); text-align: center; }
+.ar-plate { position: relative; overflow: clip; border-radius: var(--r-lg); background: var(--surface); aspect-ratio: 4 / 3; margin: 0; display: grid; place-items: center; color: var(--muted); font-size: var(--t-body); text-align: center; }
 .ar-plate > :is(img, video, svg, picture) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .ar-plate > picture > img { width: 100%; height: 100%; object-fit: cover; }
+/* a stand-in hero takes the hero's own height, not the plate's ratio */
+.hero-split > .ar-plate { aspect-ratio: auto; min-width: 0; }
 .ar-step { display: grid; gap: var(--s-4); align-content: start; }
 .ar-step :is(h2, h3) { max-width: 18ch; }
 .ar-step h3 { font-size: var(--t-h2); line-height: 1.08; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); }
-.ar-step p { max-width: 44ch; }
+.ar-step p { max-width: 44ch; font-size: var(--t-body); }
+/* a step stands alone on its screen: its sentence is set at the lead size, never under the body size */
+.ar-on .ar-step p, .ar-on .ar-zoom__next p, .ar-on .ar-hour__text p, .ar-on .ar-chapter__text p { font-size: var(--t-lead); line-height: 1.5; }
 .ar-fact { font-size: var(--t-stat); font-family: var(--font-display); line-height: 1.1; font-variant-numeric: tabular-nums; }
 /* the stack: every state shown, in order. architecture.js moves a state that is its own picture into its step */
 .ar-stage { display: grid; gap: var(--s-5); }
@@ -74,6 +78,18 @@
 .ar-on .ar-spine .ar-stage__frame > [data-ar-state] { position: absolute; inset: 0; aspect-ratio: auto; opacity: 0; transition: opacity 400ms var(--ar-ease); }
 .ar-on .ar-spine .ar-stage__frame > [data-ar-state].is-on { opacity: 1; }
 .ar-stage__frame { display: grid; gap: var(--s-5); }
+/* the camera: the stage's one drawing or picture sits in .ar-cam and each step names where the camera stands,
+   data-ar-view="<x> <y> <zoom>" (the point of the drawing, in percent, that comes to the middle, and how close).
+   The visitor is taken into the part the step speaks of; a state on top (data-ar-state) swaps the picture for a
+   second one. In the stack the camera is off and the drawing shows whole. */
+.ar-cam { display: block; }
+.ar-cam > svg, .ar-cam > img { display: block; width: 100%; height: auto; }
+.ar-on :is(.ar-spine, .ar-build) .ar-stage__frame:has(> .ar-cam) { overflow: clip; border-radius: var(--r-lg); }
+.ar-on :is(.ar-spine, .ar-build) .ar-stage__frame > .ar-cam { position: absolute; inset: 0; transform-origin: 0 0; --z: var(--ar-cz, 1);
+  transform: translate(clamp((1 - var(--z)) * 100%, 50% - var(--z) * var(--ar-cx, 50) * 1%, 0%), clamp((1 - var(--z)) * 100%, 50% - var(--z) * var(--ar-cy, 50) * 1%, 0%)) scale(var(--z));
+  transition: transform 900ms var(--ar-ease); }
+.ar-on .ar-stage__frame > .ar-cam > :is(svg, img) { width: 100%; height: 100%; object-fit: cover; }
+.ar-on .ar-stage__frame > [data-ar-state]:not(.is-on) { pointer-events: none; }
 /* a step the screen is not at steps back a little, so the eye stays with the one that matches the picture */
 .ar-on :is(.ar-spine, .ar-build) .ar-step { transition: opacity 300ms var(--ar-ease); }
 .ar-on :is(.ar-spine, .ar-build) .ar-step:not(.is-on) { opacity: .38; }
@@ -132,6 +148,10 @@ svg .ar-part { transform-box: fill-box; }
 .ar-on .ar-zoom__copy { position: absolute; left: max(var(--gut), (100vw - var(--container)) / 2); width: min(42vw, 560px); margin: 0; top: 50%; translate: 0 calc(-50% + var(--ar-top) / 2 - var(--ar-p) * 120px); opacity: clamp(0, 1 - var(--ar-p) * 7, 1); }
 .ar-on .ar-zoom[data-ar-at="1"] .ar-zoom__copy { visibility: hidden; }
 .ar-on .ar-zoom__next { position: absolute; left: max(var(--gut), (100vw - var(--container)) / 2); bottom: 9vh; width: min(100% - 2 * var(--gut), 640px); margin: 0; padding: 0; color: #fff; --heading-ink: #fff; opacity: clamp(0, (var(--ar-p) - .62) / .2, 1); translate: 0 calc(clamp(0, 1 - (var(--ar-p) - .62) / .2, 1) * 32px); }
+
+/* the words stand on the darkened picture: the kit reads its secondary ink from --bg */
+.ar-on .ar-zoom__next { --bg: #141414; --muted: #ececec; }
+.ar-on .ar-zoom__next p { color: #fff; }
 
 /* =====================================================================================================
    6  snap-chapters: each chapter is one full screen; the page settles on a chapter when the scroll stops near it
@@ -207,7 +227,7 @@ html.ar-on:has(.ar-snap) { scroll-snap-type: y proximity; }
 .ar-read__body h1 { max-width: 14ch; margin-bottom: var(--s-4); }
 .ar-read__body h2 { margin-top: var(--s-8); max-width: 18ch; scroll-margin-top: calc(var(--ar-top) + 24px); }
 .ar-read__body > .ar-plate { margin-block: var(--s-5); }
-.ar-note { font-size: 15px; line-height: 1.5; color: var(--muted); padding-left: var(--s-4); border-left: 3px solid var(--accent); }
+.ar-note { font-size: var(--t-body); line-height: 1.5; color: var(--muted); padding-left: var(--s-4); border-left: 3px solid var(--accent); }
 .ar-note strong { color: var(--ink); font-weight: 600; display: block; }
 .ar-read__sign { display: grid; gap: var(--s-1); margin-top: var(--s-5); }
 @media (min-width: 1100px) {
@@ -236,7 +256,7 @@ html.ar-on:has(.ar-snap) { scroll-snap-type: y proximity; }
   background: var(--ar-day-now); }
 .ar-on .ar-day__bar::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 44px; background: var(--ar-day-now); }
 .ar-on .ar-day__bar { display: block; position: sticky; top: var(--ar-top); z-index: 4; height: 0; }
-.ar-on .ar-day__bar > div { position: relative; width: min(100% - 2 * var(--gut), var(--container)); margin-inline: auto; height: 44px; display: flex; justify-content: space-between; align-items: center; font-size: var(--t-small); font-variant-numeric: tabular-nums; color: var(--muted); }
+.ar-on .ar-day__bar > div { position: relative; width: min(100% - 2 * var(--gut), var(--container)); margin-inline: auto; height: 44px; display: flex; justify-content: space-between; align-items: center; font-size: var(--t-body); font-variant-numeric: tabular-nums; color: var(--muted); }
 .ar-on .ar-day__hand { position: absolute; left: calc(var(--ar-p) * 100%); bottom: 0; translate: -50% 0; background: var(--ink); color: var(--bg); padding: 4px 10px; border-radius: 99px; font-weight: 600; white-space: nowrap; top: 50%; bottom: auto; translate: -50% -50%; }
 .ar-on .ar-hour { padding-block: calc(var(--ar-vh) * .14); }
 .ar-on .ar-hour:first-of-type { padding-top: calc(var(--ar-vh) * .2); }

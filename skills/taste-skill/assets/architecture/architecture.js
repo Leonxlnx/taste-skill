@@ -1,11 +1,13 @@
 /* taste-skill architecture.js - the runtime of assets/architecture (references/architecture.md).
 
-   It never scrolls for the visitor, never listens to the wheel or the keys and never touches the history. It reads
-   where the page is and writes three things:
+   It never listens to the keys and never touches the history; the page scrolls natively and the script reads where
+   it is. The one exception is opt-in: <html data-ar-smooth> eases the mouse wheel (see the end of the file). It
+   writes:
      html.ar-on                 768px and wider, no reduced motion: architecture.css pins, travels and snaps only then
      --ar-p on [data-ar-track]  0 to 1 while the track crosses the screen (only where CSS scroll timelines are missing,
                                 or with html[data-ar-js]); --ar-x and data-ar-at on tracks with steps
      .is-on / .was-on           on the step, state or stop the screen is at, and the ones before it
+     --ar-cx --ar-cy --ar-cz    where the stage's camera (.ar-cam) stands, from the step's data-ar-view="x y zoom"
    In the stack (narrow, reduced motion) a state that is its own picture is moved into its step, so each step reads
    with its picture; data-ar-at is "all" and every part of a layered drawing is in.
 
@@ -19,7 +21,7 @@
     el, kind: el.getAttribute('data-ar-track') || '',
     steps: [...el.querySelectorAll('[data-ar-step]')],
     states: [...el.querySelectorAll('[data-ar-state]')],
-    homes: new Map(),
+    homes: new Map(), cam: !!el.querySelector('.ar-cam'),
   }));
   let on = null, queued = false;
 
@@ -31,6 +33,10 @@
     for (const s of t.states) s.classList.toggle('is-on', +s.getAttribute('data-ar-state') === i);
     const count = t.el.querySelector('[data-ar-count]');
     if (count) count.textContent = (i + 1) + ' / ' + (t.kind === 'sideways' ? t.panels.length : t.steps.length);
+    if (t.cam) {
+      const v = ((t.steps.find((s) => +s.getAttribute('data-ar-step') === i) || t.el).getAttribute('data-ar-view') || '50 50 1').trim().split(/\s+/);
+      ['--ar-cx', '--ar-cy', '--ar-cz'].forEach((k, n) => t.el.style.setProperty(k, v[n] || (n < 2 ? '50' : '1')));
+    }
     for (const a of t.el.querySelectorAll('[data-ar-link]')) a.setAttribute('aria-current', String(+a.getAttribute('data-ar-link') === i));
   };
 
@@ -138,6 +144,38 @@
       const rows = [...t.el.querySelectorAll('[data-ar-row]')];
       for (const a of rows) for (const ev of ['pointerenter', 'focus']) a.addEventListener(ev, () => { t.at = null; setAt(t, +a.getAttribute('data-ar-row')); });
     }
+  }
+
+  /* ---- smooth wheel, opt-in with <html data-ar-smooth>: the wheel's distance is the browser's own, only spread over
+     a few frames, so a scroll-linked scene moves evenly under a notched mouse wheel. Off with reduced motion, on
+     touch and coarse pointers, on a page with snap chapters, inside any scroller of its own, and with Ctrl (zoom).
+     Keys, the scrollbar, find, anchors and touch stay the browser's: any of them ends a running ease. ---- */
+  if (d.hasAttribute('data-ar-smooth') && !document.querySelector('.ar-snap')) {
+    const fine = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+    let to = null, raf = 0;
+    const stop = () => { to = null; if (raf) cancelAnimationFrame(raf); raf = 0; };
+    const tick = () => {
+      const y = scrollY, gap = to - y;
+      if (Math.abs(gap) < 1) { scrollTo({ top: to, behavior: 'instant' }); raf = 0; to = null; return; }
+      scrollTo({ top: y + gap * .16, behavior: 'instant' });
+      raf = requestAnimationFrame(tick);
+    };
+    const own = (el, dy) => {   // a scroller between the pointer and the page that can still take this wheel
+      for (; el && el !== document.body && el !== d; el = el.parentElement) {
+        if (el.scrollHeight <= el.clientHeight + 1) continue;
+        const o = getComputedStyle(el).overflowY;
+        if ((o === 'auto' || o === 'scroll') && (dy < 0 ? el.scrollTop > 0 : el.scrollTop + el.clientHeight < el.scrollHeight - 1)) return true;
+      }
+      return false;
+    };
+    addEventListener('wheel', (e) => {
+      if (!fine.matches || e.ctrlKey || e.defaultPrevented || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY) || own(e.target, e.deltaY)) return;
+      e.preventDefault();
+      const dy = e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1);
+      to = clamp((to == null ? scrollY : to) + dy, 0, d.scrollHeight - innerHeight);
+      if (!raf) raf = requestAnimationFrame(tick);
+    }, { passive: false });
+    for (const ev of ['keydown', 'pointerdown', 'touchstart', 'hashchange']) addEventListener(ev, stop, { passive: true });
   }
 
   mq.addEventListener('change', mode);

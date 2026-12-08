@@ -2,7 +2,7 @@
 <!-- architecture: zoom-through (references/architecture.md). The hero shows its picture through a window; scrolling opens the window to the whole screen and the next section begins inside the picture.
      Every [bracket] is replaced before the page ships. Without scripts, on a narrow screen and with reduced motion this
      page is a plain stack in the same order; architecture.js adds html.ar-on and only then does anything pin or travel. -->
-<html lang="[en]" data-type="[software | product | place | service]" data-radius="soft" data-buttons="solid" data-architecture="zoom-through">
+<html lang="[en]" data-type="[software | product | place | service]" data-radius="soft" data-buttons="solid" data-architecture="zoom-through" data-ar-smooth>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -45,27 +45,15 @@
       </div>
     </div>
   </section>
-  <!-- a calm section: What there is, in an order that argues. The rest of the page stays a plain stack; one scroll experience per page -->
-  <section class="section" id="rooms" aria-labelledby="rooms-h">
-    <div class="wrap">
-      <div class="section-head"><h2 id="rooms-h">[What there is, in an order that argues]</h2><p>[One sentence with a fact.]</p></div>
-      <div class="grid">
-        <div class="span-4"><p class="ar-fact">[Fact]</p><p>[What the fact means, in a line.]</p></div>
-        <div class="span-4"><p class="ar-fact">[Fact]</p><p>[What the fact means, in a line.]</p></div>
-        <div class="span-4"><p class="ar-fact">[Fact]</p><p>[What the fact means, in a line.]</p></div>
-      </div>
-    </div>
+  <!-- FILLER, not part of the architecture: What there is, in an order that argues. Replace this whole section with the kit section the PLAN
+       deals for this beat (assets/sections/sec-*.html), at the kit's own scale. Nothing with data-ar-filler ships. -->
+  <section class="section" id="rooms" data-ar-filler aria-labelledby="rooms-h">
+    <div class="wrap"><div class="section-head"><h2 id="rooms-h">[What there is, in an order that argues]</h2><p>[The dealt kit section stands here.]</p></div></div>
   </section>
-  <!-- a calm section: The practical part: way, hours, price. The rest of the page stays a plain stack; one scroll experience per page -->
-  <section class="section" id="practical" aria-labelledby="practical-h">
-    <div class="wrap">
-      <div class="section-head"><h2 id="practical-h">[The practical part: way, hours, price]</h2><p>[One sentence with a fact.]</p></div>
-      <div class="grid">
-        <div class="span-4"><p class="ar-fact">[Fact]</p><p>[What the fact means, in a line.]</p></div>
-        <div class="span-4"><p class="ar-fact">[Fact]</p><p>[What the fact means, in a line.]</p></div>
-        <div class="span-4"><p class="ar-fact">[Fact]</p><p>[What the fact means, in a line.]</p></div>
-      </div>
-    </div>
+  <!-- FILLER, not part of the architecture: The practical part: way, hours, price. Replace this whole section with the kit section the PLAN
+       deals for this beat (assets/sections/sec-*.html), at the kit's own scale. Nothing with data-ar-filler ships. -->
+  <section class="section" id="practical" data-ar-filler aria-labelledby="practical-h">
+    <div class="wrap"><div class="section-head"><h2 id="practical-h">[The practical part: way, hours, price]</h2><p>[The dealt kit section stands here.]</p></div></div>
   </section>
 </main>
 <!-- the close brings the hero's thread back, changed (references/story.md, step 5) -->

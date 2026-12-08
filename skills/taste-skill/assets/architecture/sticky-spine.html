@@ -2,7 +2,7 @@
 <!-- architecture: sticky-spine (references/architecture.md). The middle of the page is one spine: the thread stays in view on one side and takes a new state with every section that scrolls past beside it.
      Every [bracket] is replaced before the page ships. Without scripts, on a narrow screen and with reduced motion this
      page is a plain stack in the same order; architecture.js adds html.ar-on and only then does anything pin or travel. -->
-<html lang="[en]" data-type="[software | product | place | service]" data-radius="soft" data-buttons="solid" data-architecture="sticky-spine">
+<html lang="[en]" data-type="[software | product | place | service]" data-radius="soft" data-buttons="solid" data-architecture="sticky-spine" data-ar-smooth>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -26,8 +26,8 @@
   </div>
 </header>
 <main id="top">
-  <!-- HERO: the dealt hero (assets/layout/hero-<id>.html) goes here; this split stands in for it -->
-  <section class="hero hero--split" aria-labelledby="hero-h">
+  <!-- FILLER, not part of the architecture: the dealt hero (assets/layout/hero-<id>.html) replaces this stand-in -->
+  <section class="hero hero--split" data-ar-filler aria-labelledby="hero-h">
     <div class="wrap">
       <div class="hero-text grid hero-split">
         <div class="hero-copy span-7">
@@ -40,38 +40,35 @@
     </div>
   </section>
 
-  <!-- THE SPINE: three to five sections of the story, each a step. The stage holds the thread once: either one
-       drawing whose parts carry class="ar-part" style="--i:<step>" (they come in at their step) and class="ar-only"
-       data-at="<step>" (shown at that step only), or one picture per step as <figure data-ar-state="<step>"> inside
-       .ar-stage__frame. data-side="left" puts the stage on the left. -->
+  <!-- THE SPINE: three to five sections of the story, each a step. The stage holds the thread once, and it must
+       change more than a highlight from step to step. Three means, use at least two of them:
+       1 the camera: the drawing sits in .ar-cam and each step's data-ar-view="<x> <y> <zoom>" takes the visitor into
+         the part it speaks of (the point, in percent of the drawing, that comes to the middle; 1 is the whole);
+       2 a second state: <figure data-ar-state="<step>"> on top swaps the drawing for another picture at that step
+         (the result, the same thing from another side);
+       3 parts: class="ar-part" style="--i:<step>" comes in at its step and stays; class="ar-only" data-at="<step>"
+         shows at that step only. Draw the detail the close view needs: what is a dot from far is a label up close.
+       data-side="left" puts the stage on the left. -->
   <section class="ar-spine" id="story" data-own="sticky-spine" data-ar-track data-ar-steps>
     <div class="wrap">
       <div class="ar-stage">
         <div class="ar-stage__frame">
-          <figure class="ar-plate" data-ar-state="0">[picture: the thread in its first state]</figure>
-          <figure class="ar-plate" data-ar-state="1">[picture: the thread in its second state]</figure>
-          <figure class="ar-plate" data-ar-state="2">[picture: the thread in its third state]</figure>
-          <figure class="ar-plate" data-ar-state="3">[picture: the thread in its last state]</figure>
+          <div class="ar-cam ar-plate">[drawing: the thread whole, with the detail each close view needs]</div>
+          <figure class="ar-plate" data-ar-state="3">[picture: the result, a second picture that takes the drawing's place]</figure>
         </div>
       </div>
       <div class="ar-spine__steps">
-        <article class="ar-step" data-ar-step="0" id="[beat id]"><h2>[Beat one, a heading that says what happens]</h2><p>[One or two sentences with a fact.]</p></article>
-        <article class="ar-step" data-ar-step="1" id="[beat id]"><h2>[Beat two, joined to the one before by so, but or then]</h2><p>[One or two sentences with a fact.]</p></article>
-        <article class="ar-step" data-ar-step="2" id="[beat id]"><h2>[Beat three]</h2><p>[One or two sentences with a fact.]</p></article>
+        <article class="ar-step" data-ar-step="0" data-ar-view="50 50 1" id="[beat id]"><h2>[Beat one, a heading that says what happens]</h2><p>[One or two sentences with a fact.]</p></article>
+        <article class="ar-step" data-ar-step="1" data-ar-view="35 40 1.8" id="[beat id]"><h2>[Beat two, joined to the one before by so, but or then]</h2><p>[One or two sentences with a fact.]</p></article>
+        <article class="ar-step" data-ar-step="2" data-ar-view="70 55 3" id="[beat id]"><h2>[Beat three]</h2><p>[One or two sentences with a fact.]</p></article>
         <article class="ar-step" data-ar-step="3" id="[beat id]"><h2>[Beat four, the outcome]</h2><p>[One or two sentences with a fact.]</p><p><a class="btn btn--secondary" href="#close">[A next step]</a></p></article>
       </div>
     </div>
   </section>
-  <!-- a calm section: The price and what it includes. The rest of the page stays a plain stack; one scroll experience per page -->
-  <section class="section" id="price" aria-labelledby="price-h">
-    <div class="wrap">
-      <div class="section-head"><h2 id="price-h">[The price and what it includes]</h2><p>[One sentence with a fact.]</p></div>
-      <div class="grid">
-        <div class="span-4"><p class="ar-fact">[Fact]</p><p>[What the fact means, in a line.]</p></div>
-        <div class="span-4"><p class="ar-fact">[Fact]</p><p>[What the fact means, in a line.]</p></div>
-        <div class="span-4"><p class="ar-fact">[Fact]</p><p>[What the fact means, in a line.]</p></div>
-      </div>
-    </div>
+  <!-- FILLER, not part of the architecture: The price and what it includes. Replace this whole section with the kit section the PLAN
+       deals for this beat (assets/sections/sec-*.html), at the kit's own scale. Nothing with data-ar-filler ships. -->
+  <section class="section" id="price" data-ar-filler aria-labelledby="price-h">
+    <div class="wrap"><div class="section-head"><h2 id="price-h">[The price and what it includes]</h2><p>[The dealt kit section stands here.]</p></div></div>
   </section>
 </main>
 <!-- the close brings the hero's thread back, changed (references/story.md, step 5) -->
