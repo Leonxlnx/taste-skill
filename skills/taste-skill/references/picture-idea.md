@@ -81,7 +81,7 @@ the type kit's overused list is replaced for the wordmark by one of its listed a
 
 | Check | When | Where |
 |---|---|---|
-| picture-cover | FAIL: a place, product, service or portfolio page under a picture for less than 35% of the first screen at 1440. WARN: the same share over all screens under 35%. Utility and docs pages are not read | `scripts/study-checks.mjs` |
+| picture-cover | FAIL: a place, product, service or portfolio page under a picture for less than 45% of the first screen at 1440 (a dealt type idea's drawn word, the wordmark or the page-wide word, counts as picture). WARN: the share over all screens under 35%. Utility and docs pages are not read | `scripts/study-checks.mjs` |
 | word-budget | the words over the plan's budget by more than 25% (plan.json `words`; without a plan, the page's sections) | `scripts/study-checks.mjs` |
 | scale-flat | the largest text of every section after the hero within 1.5x of the others, and no full-bleed picture among them | `scripts/study-checks.mjs` |
 | scroll-many | an architecture that holds the screen or a pinned 3D track beside another held stage | `scripts/lib/study-measure.mjs` |
@@ -90,5 +90,5 @@ A picture is an img, picture, video, canvas, iframe, an svg of 200 x 200 or more
 a grounds-kit ground of role picture that paints across its box, a 3D host and a product window. Text boxes, cards,
 flat colour and surfaces (paper, limewash, any repeating texture tile) are not: a photograph beside a paper ground counts
 its own box only.
-Each WARN asks for the reason in the report when the page keeps it. A first screen that stays type-led on purpose (a
-type idea the plan dealt) waives the picture-cover FAIL in `.taste-skill/waivers.json` with that reason.
+Each WARN asks for the reason in the report when the page keeps it. A first screen that stays type-led without a dealt type
+idea waives the picture-cover FAIL in `.taste-skill/waivers.json` with its reason.

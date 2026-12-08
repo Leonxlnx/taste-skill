@@ -58,7 +58,7 @@
   photo-product (WARN): a heading names a product of the fact sheet (copy.md Products, else What it is) and its
   section's photographs (alt, data-subject) show none of it.
   scroll-many (WARN, lib/study-measure.mjs): an architecture that holds the screen or a pinned three piece beside another
-  held stage. picture-cover (FAIL under 35% of the first screen on place, product, service and portfolio pages, WARN
+  held stage. picture-cover (FAIL under 45% of the first screen on place, product, service and portfolio pages, WARN
   over the page), word-budget, scale-flat (WARN) (study-checks.mjs in the checker's tab: the study's measures).
   big-beat, big-many (WARN, lib/story-motion.mjs): the plan's big moment names no beat of the story; the page holds more
   than one big moment (two scenes, a scene and a big kit section).

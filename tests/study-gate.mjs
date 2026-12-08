@@ -66,6 +66,17 @@ fs.writeFileSync(path.join(dir, 'beside.html'), page(`<section class="hero groun
   + `<section class="short"><h2>Order</h2><p>${words(20)}</p></section>`));
 fs.writeFileSync(path.join(dir, 'duotone.html'), page(`<section class="hero ground" data-ground="duotone" style="background-image:${field};background-size:100% 100%;background-repeat:no-repeat;color:#fff"><h1>Glazed in clay</h1><p>${words(14)}</p></section>`
   + `<section class="short"><h2>Order</h2><p>${words(20)}</p></section>`));
+// the new line (45%): a boxed photo over 40% of the first screen FAILs
+fs.writeFileSync(path.join(dir, 'forty.html'), page(`<section class="hero" style="display:flex;gap:48px;align-items:center;padding-top:40px"><div><h1>Glazed in clay</h1><p>${words(10)}</p></div>${pic(780, 680)}</section><section class="short"><h2>Order</h2><p>${words(20)}</p></section>`));
+// a type idea dealt (plan.json picture family type): the drawn wordmark's own box counts; the same hero without the plan's
+// type idea does not count it
+const mark = `<h1 class="tt-wordmark" aria-label="Halde"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 640" width="1300" height="640" role="img" aria-label="Halde" class="tt-wordmark-svg"><path fill="currentColor" d="M0 0h180v640h-180zM260 0h180v640h-180zM520 0h180v640h-180zM780 0h180v640h-180zM1040 0h180v640h-180z"/></svg></h1>`;
+const typeled = page(`<section class="hero" style="padding-top:80px">${mark}<p>${words(10)}</p></section><section class="short"><h2>Order</h2><p>${words(20)}</p></section>`);
+for (const [d, fam] of [['typeled', 'type'], ['typeless', 'photo']]) {
+  fs.mkdirSync(path.join(dir, d, '.taste-skill'), { recursive: true });
+  fs.writeFileSync(path.join(dir, d, 'index.html'), typeled);
+  fs.writeFileSync(path.join(dir, d, '.taste-skill', 'plan.json'), JSON.stringify({ picture: { id: fam === 'type' ? 'type wordmark' : 'photo', family: fam } }));
+}
 // a full-bleed first screen over a page of text: the fold passes, the page-wide share WARNs
 fs.writeFileSync(path.join(dir, 'foldonly.html'), page(`<section class="hero bleed" style="position:relative">${pic(1440, 900, 'width:100%;height:100vh;object-fit:cover')}<h1 style="position:absolute;left:80px;bottom:120px;color:#fff">Glazed in clay</h1></section>`
   + [1, 2, 3, 4, 5].map((i) => `<section class="short"><h2>Part ${i}</h2><p>${words(12)}</p></section>`).join('') + `<section><h2>Order</h2><p>${words(20)}</p></section>`));
@@ -99,7 +110,7 @@ try {
   assert.deepEqual(errors, [], 'the module ran without a thrown check: ' + errors.join(' | '));
   assert.deepEqual(checks(F1), ['picture-cover', 'scale-flat', 'word-budget'], 'the flat page is told all three: ' + JSON.stringify(F1.map((f) => f.msg)));
   const pc = F1.find((f) => f.check === 'picture-cover');
-  assert(pc.sev === 'FAIL' && pc.sel === '(the first screen)' && /first screen wants 35%/.test(pc.msg) && /waives the FAIL with its reason/.test(pc.fix), 'a boxed photo on a pale first screen FAILs picture-cover, waivable with a reason: ' + JSON.stringify(pc));
+  assert(pc.sev === 'FAIL' && pc.sel === '(the first screen)' && /first screen wants 45%/.test(pc.msg) && /waives the FAIL with its reason/.test(pc.fix), 'a boxed photo on a pale first screen FAILs picture-cover, waivable with a reason: ' + JSON.stringify(pc));
   assert(F1.filter((f) => f.check !== 'picture-cover').every((f) => f.sev === 'WARN' && /say[s]? why in the report/.test(f.fix)), 'word-budget and scale-flat are WARNs that ask for the reason in the report');
   assert.notEqual(studyMod.quick, false, 'the block runs under --quick: the gate calls the checker with --quick');
   const cover = F1.find((f) => f.check === 'picture-cover').msg;
@@ -116,10 +127,16 @@ try {
   const FB = await run('beside.html'), FD = await run('duotone.html');
   assert(foldOf(FB) >= 20 && foldOf(FB) < 35 && FB.some((f) => f.check === 'picture-cover' && f.sev === 'FAIL'), 'a photo beside a paper ground: only the photograph\'s box counts, so the fold FAILs: ' + JSON.stringify(FB.map((f) => f.msg)));
   assert(!FD.some((f) => f.check === 'picture-cover' && f.sev === 'FAIL'), 'a full-bleed duotone ground counts whole: ' + JSON.stringify(FD.map((f) => f.msg)));
+  const F40 = await run('forty.html');
+  assert(foldOf(F40) >= 35 && foldOf(F40) < 45 && F40.some((f) => f.check === 'picture-cover' && f.sev === 'FAIL'), 'a boxed photo over about 40% of the first screen FAILs at the 45% line: ' + JSON.stringify(F40.map((f) => f.msg)));
+  const FT = await run('typeled/index.html'), FN = await run('typeless/index.html');
+  assert(!FT.some((f) => f.check === 'picture-cover' && f.sev === 'FAIL'), 'the dealt type idea: the drawn wordmark\'s box counts, the type-led hero passes: ' + JSON.stringify(FT.map((f) => f.msg)));
+  assert(FN.some((f) => f.check === 'picture-cover' && f.sev === 'FAIL'), 'the same hero with a photo idea dealt: the wordmark is no picture, it FAILs: ' + JSON.stringify(FN.map((f) => f.msg)));
+  ok(`picture-cover at 45%: a boxed photo at ${foldOf(F40)}% FAILs; a dealt type idea's wordmark counts (pass), the same hero without it FAILs (${foldOf(FN)}%)`);
   ok(`picture-cover: a photo beside paper counts the photograph alone (${foldOf(FB)}% of the fold, FAIL); a painted duotone ground counts whole (pass)`);
   const F7 = await run('flat.html', 'portfolio');
   assert(F7.some((f) => f.check === 'picture-cover' && f.sev === 'FAIL'), 'a portfolio page is read too');
-  ok('picture-cover: the first screen under 35% FAILs (place, product, service, portfolio); a full fold over a text page WARNs the page share');
+  ok('picture-cover: the first screen under 45% FAILs (place, product, service, portfolio); a full fold over a text page WARNs the page share');
   const F3 = await run('flat.html', 'software');
   assert(!checks(F3).includes('picture-cover'), 'picture-cover reads place, product, service and portfolio pages only');
   const F4 = await run('privacy.html');

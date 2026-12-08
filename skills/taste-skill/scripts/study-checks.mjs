@@ -3,8 +3,9 @@
 // list and runs it in a tab it opens itself (phase 'pass', at the first width), at 1440 x 900.
 //
 //   study   picture-cover (place, product, service and portfolio pages; utility and docs pages not read): the share
-//           of the first screen at 1440 under a picture under 35% FAILs (a waiver with its reason, like the others);
-//           the share over all screens under 35% WARNs. A picture is an img, picture,
+//           of the first screen at 1440 under a picture under 45% FAILs (a waiver with its reason, like the others);
+//           the share over all screens under 35% WARNs. When plan.json's picture idea is a type idea (family type:
+//           the drawn wordmark or a page-wide word), the drawn word's own box counts as picture. A picture is an img, picture,
 //           video, canvas, iframe, an svg of 200 x 200 or more (not in the nav, footer or a button), anything with a
 //           background-image url that is no repeating tile, a grounds-kit ground of role picture that paints across its box (a
 //           surface such as paper or limewash never counts: in a photo-beside hero only the photograph's box does), a Three.js host
@@ -26,7 +27,7 @@ const SKILL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const pictureGrounds = () => { try { return JSON.parse(fs.readFileSync(path.join(SKILL, 'assets', 'grounds', 'index.json'), 'utf8')).grounds.filter((g) => g.role === 'picture').map((g) => g.id); } catch { return []; } };
 
 // ---------------------------------------------------------------- the in-page library (serialised: nothing from module scope)
-export function studyLib(grounds) {
+export function studyLib(grounds, typeIdea = false) {
   if (window.__st) return 1;
   const SECTION = 'main > section, main > [role="region"], main > article, main > .section';
   const WINDOW = '[data-ui], .app-frame, [data-app], [data-window], .device, [data-device]';
@@ -56,6 +57,8 @@ export function studyLib(grounds) {
     // hero on paper only the photograph's own box counts. (data-ground on <html> is system.css's page tone)
     for (const el of document.querySelectorAll('[data-ground]')) if (el !== document.documentElement && el !== document.body && grounds.includes(el.getAttribute('data-ground')) && paints(el)) add(el);
     for (const el of document.querySelectorAll('[data-three], ' + WINDOW)) add(el);
+    // the dealt type idea's drawn word (the type kit's wordmark svg, the page-wide edge word) is that page's picture
+    if (typeIdea) for (const el of document.querySelectorAll('.tt-wordmark svg, svg.tt-wordmark-svg, [data-wordmark] svg, .tt-edge')) add(el);
     let n = 0;
     for (const el of document.body.querySelectorAll('div, section, figure, a, span, header, li, article, main')) {
       if (++n > 8000) break;
@@ -130,23 +133,30 @@ export function studyLib(grounds) {
   return 1;
 }
 
+const FOLD_MIN = 0.45;
+// the plan's picture idea (plan.json picture: { id, family }), from the page's folder or the one above
+const planPicture = (pageFile) => {
+  if (!pageFile) return {};
+  for (const dir of [path.dirname(pageFile), path.dirname(path.dirname(pageFile))]) { try { const p = JSON.parse(fs.readFileSync(path.join(dir, '.taste-skill', 'plan.json'), 'utf8')); if (p && p.picture) return p.picture; } catch { /* none here */ } }
+  return {};
+};
 const UTILITY = /^(privacy( policy| notice)?|datenschutz(erkl(ä|ae)rung)?|terms( of (use|service|sale)| and conditions)?|agb|imprint|impressum|legal( notice)?|credits|cookies?( policy)?|docs?|documentation|changelog|api( reference)?|status|404|not found)$/i;
 
 export const studyMod = {
   id: 'study', phase: 'pass',
   checks: [
-    { id: 'picture-cover', sev: 'FAIL', what: 'a place, product, service or portfolio page under a picture for less than 35% of the first screen at 1440 (FAIL) or of all screens (WARN); the studied pages: 100% and 81%' },
+    { id: 'picture-cover', sev: 'FAIL', what: 'a place, product, service or portfolio page under a picture for less than 45% of the first screen at 1440 (FAIL) or 35% of all screens (WARN); the studied pages: 100% and 81%' },
     { id: 'word-budget', sev: 'WARN', what: 'more words outside the nav and footer than the plan\'s budget plus 25% (about 40 a screen)' },
     { id: 'scale-flat', sev: 'WARN', what: 'every section after the hero at one scale: the largest text of each within 1.5x of the others, and no full-bleed picture among them' },
   ],
   fixes: {
-    'picture-cover': 'let the plan\'s picture idea fill the hero and come back full bleed once or twice (references/picture-idea.md); a framed photo on a pale ground is not a picture moment. A first screen that stays type-led waives the FAIL with its reason (a type idea the plan dealt); a page that keeps the page-wide WARN says why in the report',
+    'picture-cover': 'let the plan\'s picture idea fill the hero and come back full bleed once or twice (references/picture-idea.md); a framed photo on a pale ground is not a picture moment. The drawn word of a dealt type idea counts as picture; a first screen that stays type-led without one waives the FAIL with its reason; a page that keeps the page-wide WARN says why in the report',
     'word-budget': 'cut sentences before sections until the page sits near the plan\'s words line; a picture says what a paragraph would. A page that keeps it says why in the report',
     'scale-flat': 'build the plan\'s scale line: one page-wide word or full-bleed picture straight after a small text spread. A page that keeps one scale says why in the report',
   },
   summary: [
-    '  study      picture-cover (a place, product, service or portfolio page under a picture for less than 35% of the',
-    '             fold: FAIL; of all screens: WARN), word-budget (words over the plan\'s budget by more than 25%), scale-flat (every section',
+    '  study      picture-cover (a place, product, service or portfolio page under a picture for less than 45% of the',
+    '             fold: FAIL; 35% of all screens: WARN; a dealt type idea\'s drawn word counts), word-budget (words over the plan\'s budget by more than 25%), scale-flat (every section',
     '             after the hero at one scale), each WARN',
   ].join('\n'),
   flags: [],
@@ -159,15 +169,16 @@ export const studyMod = {
     try {
       await tab.goto(ctx.url);
       await ctx.safe('study settle', async () => { if (ctx.waitReady) await ctx.waitReady(tab); await tab.eval('(async () => { try { await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 3000))]); } catch {} document.documentElement.style.scrollBehavior = "auto"; await new Promise((r) => setTimeout(r, 600)); return 1; })()', 30000); });
-      await tab.eval('(' + studyLib.toString() + ')(' + JSON.stringify(pictureGrounds()) + ')');
+      await tab.eval('(' + studyLib.toString() + ')(' + JSON.stringify(pictureGrounds()) + ', ' + JSON.stringify(planPicture(ctx.pageFile).family === 'type') + ')');
       const h1 = String((await ctx.safe('study h1', () => tab.eval('(document.querySelector("h1") || {}).textContent || ""'))) || '').trim();
       if (UTILITY.test(h1)) return F;
       if (['place', 'product', 'service', 'portfolio'].includes(ctx.type)) {
         const C = await ctx.safe('picture-cover', () => tab.eval('window.__st.cover()', 90000));
-        // the first screen carries the page: under 35% there FAILs; the share over the page stays a WARN
-        const fold = C && C.fold < 0.35;
+        // the first screen carries the page: under 45% there FAILs (the studied pages' median is 81%: a big name beside
+        // a boxed photo does not pass); the share over the page stays a WARN under 35%
+        const fold = C && C.fold < FOLD_MIN;
         if (C && (fold || C.mean < 0.35)) F.push({ check: 'picture-cover', sev: fold ? 'FAIL' : 'WARN', id: 0, sel: fold ? '(the first screen)' : '(the page)', text: '',
-          msg: `pictures cover ${Math.round(C.fold * 100)}% of the first screen and ${Math.round(C.mean * 100)}% over ${C.per.length} screens (${C.pictures} pictures; ${fold ? 'the first screen wants 35% or more' : 'the page wants 35% or more'}; the studied pages: 100% at the fold, 81% over the page)`,
+          msg: `pictures cover ${Math.round(C.fold * 100)}% of the first screen and ${Math.round(C.mean * 100)}% over ${C.per.length} screens (${C.pictures} pictures; ${fold ? 'the first screen wants 45% or more' : 'the page wants 35% or more'}; the studied pages: 100% at the fold, 81% over the page)`,
           fix: studyMod.fixes['picture-cover'] });
       }
       const Wd = await ctx.safe('word-budget', () => tab.eval('window.__st.words()'));
