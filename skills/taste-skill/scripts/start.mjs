@@ -101,6 +101,17 @@ const violetFree = p => !paletteColours(p).some(isViolet);
 const paletteOk = p => color.chroma(p.bg) < 0.045 && violetFree(p) && !p.tags.includes('flat-loud');
 
 const palettes = lib('palettes.json').filter(paletteOk);
+// never beige (SKILL.md, Never; r15 Osteria: a cream ground under an ochre accent read as beige): a light ground in the
+// warm band (OKLCH hue 60 to 100) with colour in it, or a cream ground under an ochre, mustard or brown accent. The deal
+// leaves such a palette out; the library keeps it (fix-32a)
+const warmBand = (c, min) => { if (!c) return false; const [L, C, h] = color.lch(c); return L >= 0.78 && C >= min && h >= 60 && h <= 100; };
+const earthAccent = c => { const [, C, h] = color.lch(c); return h >= 45 && h <= 110 && C < 0.17; };
+const beigePalette = p => warmBand(p.bg, 0.015) || (warmBand(p.bg, 0.008) && earthAccent(p.accent));
+// a calm trade on a quiet page (an architect, a lawyer, a clinic, a hotel) takes no loud accent: magenta or pink at
+// OKLCH chroma 0.2 or more, or a bright neon (r15 Atelier Ronne: magenta on an architecture practice)
+const loudAccent = c => { const [L, C, h] = color.lch(c); return C >= 0.2 && (h >= 320 || h <= 15 || (L >= 0.75 && h >= 110 && h <= 200)); };
+const CALM_WORDS = /architect|interior|consult|estate agent|letting|property|insurance|recruit|notary|\blaw\b|legal|solicitor|attorney|accountan|tax advis|clinic|dental|dentist|physio|medical|therap|doctor|funeral|hotel|guest ?house|wellness|yoga|\bspa\b|retreat|\bbank\b/i;
+const calmTrade = () => ['law', 'clinic', 'hotel', 'wellness'].includes(trade) || CALM_WORDS.test(String(opt('trade') || '')) || (['agency', 'studio'].includes(trade) && CALM_WORDS.test(String(opt('brief') || '')));
 
 // the history file is shared with moments.mjs and others: keep their keys, make sure ours exist
 function readHistory(file) {
@@ -931,6 +942,9 @@ function dealFrame(h, artPalette = false, heroFace = null) {
     if (opt('dark')) pals = pals.filter(p => color.isDark(p.bg));
     if (opt('light')) pals = pals.filter(p => !color.isDark(p.bg));
     if (placePage) pals = pals.filter(placeGround);   // a place's ground: light and quiet (backgrounds.md, --g-main)
+    // never beige; no loud accent for a calm trade on a quiet page (fix-32a; each only while palettes are left)
+    { const nb = pals.filter(p => !beigePalette(p)); if (nb.length) pals = nb; }
+    if (!expressive && calmTrade()) { const nl = pals.filter(p => !loudAccent(p.accent)); if (nl.length) pals = nl; }
     // the palettes made for the trade first, away from this folder's last ones and (with TASTE_SKILL_RECENT) the trade's
     // last six in the shared file; topped up from the rest of the kind only when fewer than three are made for it
     if (!expressive && !placePage) pals = pals.filter(p => !['moss-sand','green-mat-chocolate','warm-paper-walnut','flour-terracotta','limewash-ochre','clay-pine'].includes(p.id));
