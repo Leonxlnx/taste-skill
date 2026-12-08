@@ -328,6 +328,7 @@ Before the first page, in full: `compose.md`, `sections.md`, `layout-v4.md`, `sy
 | Copy, voice, registers, hero forms, tells | `copy.md`, `copy-voice.md`, `copy-registers.md`, `copy-moves.md`, `copy-tells.md` | `scripts/copy-lint.mjs` |
 | Pictures and stand-ins | `photos.md` | `scripts/photos.mjs` |
 | Finishing a drawn or built visual, the close look | `craft.md`, `craft-checklist.json` | `assets/craft`, `scripts/inspect.mjs` |
+| A drawn picture larger than an icon: a scene, a map, a pattern from the mark, an object | `drawing.md` | `tools/draw.mjs list`, `scripts/svg-quality.mjs` |
 | A product view: a phone screen or an app window | `mockups.md` | `assets/craft/pairs/phone-app.html`, `tools/device.mjs` |
 | Generated materials and placement | `tools.md` | `tools/lab.html` |
 | Content-led motion parts | `interactions.md` | `assets/motion/parts` |
