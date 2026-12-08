@@ -68,7 +68,7 @@ function readPage(filename) {
   return palette;
 }
 
-function readPalette(options) {
+export function readPalette(options) {
   if ([options.from, options.colours, options.palette].filter(Boolean).length > 1)
     throw Error('Choose one palette source.');
   if (options.from) return readPage(options.from);
