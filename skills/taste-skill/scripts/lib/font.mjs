@@ -196,6 +196,53 @@ export function readFont(buf) {
     features: () => ({ gsub: features(T.GSUB), gpos: features(T.GPOS) }) };
 }
 
+// contours as closed polylines (each quadratic split in `steps`), for measuring ink
+export function flatten(cs, steps = 8) {
+  const out = [];
+  for (const c of cs) {
+    if (c.length < 2) continue;
+    let s = c.findIndex((q) => q.on), pts;
+    if (s < 0) { const m = { x: (c[0].x + c[1].x) / 2, y: (c[0].y + c[1].y) / 2, on: true }; pts = [m, ...c.slice(1), c[0]]; }
+    else pts = [...c.slice(s), ...c.slice(0, s)];
+    const poly = [{ x: pts[0].x, y: pts[0].y }];
+    let from = pts[0], ctrl = null;
+    const quad = (p0, p1, p2) => { for (let i = 1; i <= steps; i++) { const t = i / steps, u = 1 - t; poly.push({ x: u * u * p0.x + 2 * u * t * p1.x + t * t * p2.x, y: u * u * p0.y + 2 * u * t * p1.y + t * t * p2.y }); } };
+    for (let i = 1; i <= pts.length; i++) {
+      const q = i === pts.length ? pts[0] : pts[i];
+      if (q.on) { if (ctrl) quad(from, ctrl, q); else poly.push({ x: q.x, y: q.y }); from = q; ctrl = null; }
+      else if (ctrl) { const m = { x: (ctrl.x + q.x) / 2, y: (ctrl.y + q.y) / 2 }; quad(from, ctrl, m); from = m; ctrl = q; }
+      else ctrl = q;
+    }
+    out.push(poly);
+  }
+  return out;
+}
+// the ink along one line: [[from, to], ...] sorted, nonzero winding (overlapping contours of variable fonts count once).
+// axis 'y': the horizontal line at y = v (x intervals); axis 'x': the vertical line at x = v (y intervals)
+export function inkRuns(polys, v, axis = 'y') {
+  const hits = [];
+  for (const p of polys) {
+    for (let i = 0; i < p.length; i++) {
+      const a = p[i], b = p[(i + 1) % p.length];
+      const [a1, a2, b1, b2] = axis === 'y' ? [a.y, a.x, b.y, b.x] : [a.x, a.y, b.x, b.y];
+      if (a1 === b1 || (v < Math.min(a1, b1)) || (v >= Math.max(a1, b1))) continue;
+      hits.push({ at: a2 + (v - a1) / (b1 - a1) * (b2 - a2), w: b1 > a1 ? 1 : -1 });
+    }
+  }
+  hits.sort((p, q) => p.at - q.at);
+  const runs = [];
+  let wind = 0, start = 0;
+  for (const h of hits) {
+    const was = wind; wind += h.w;
+    if (!was && wind) start = h.at;
+    else if (was && !wind && h.at > start) {
+      const last = runs[runs.length - 1];
+      if (last && start - last[1] < 1e-6) last[1] = h.at; else runs.push([start, h.at]);
+    }
+  }
+  return runs;
+}
+
 // contours (font units, y up) placed at (ox, base) with y flipped, as SVG path data; quadratic splines with implied points
 export function toPath(cs, ox = 0, base = 0, k = 1) {
   const X = (x) => +(ox + x * k).toFixed(1), Y = (y) => +(base - y * k).toFixed(1);

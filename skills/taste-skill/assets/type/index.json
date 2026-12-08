@@ -2,6 +2,45 @@
  "version": 1,
  "about": "Text treatments, fewer and used big (the drawn wordmark first) (references/type-elements.md). counts: true is a show treatment, at most two of them on a page; the craft ones are free. max is the most uses on one page. css: the block in type.css; js: needs type.js. moment: the moment in assets/moments that does the same move (never both on one page).",
  "budget": 2,
+ "overused": {
+  "why": "set again and again on our test pages and on template sites, so a page set in them reads as made by a generator",
+  "faces": [
+   "Inter",
+   "Poppins",
+   "Montserrat",
+   "Space Grotesk",
+   "Playfair Display",
+   "DM Sans",
+   "Manrope",
+   "Outfit",
+   "Figtree",
+   "Nunito Sans",
+   "Nunito",
+   "Onest",
+   "Fredoka",
+   "Schibsted Grotesk",
+   "Albert Sans",
+   "Fraunces",
+   "Lato",
+   "Open Sans",
+   "Roboto",
+   "Raleway",
+   "Lora",
+   "Jost"
+  ],
+  "instead": [
+   "Bricolage Grotesque",
+   "Familjen Grotesk",
+   "Instrument Serif",
+   "Gloock",
+   "Young Serif",
+   "Newsreader",
+   "Archivo",
+   "Hanken Grotesk",
+   "Libre Caslon Display",
+   "Bodoni Moda"
+  ]
+ },
  "treatments": [
   {
    "id": "wordmark",
@@ -48,9 +87,9 @@
     "two-part-promise"
    ],
    "says": "The name as the client's own drawing: set from the page's face, then made its own by one move that comes from the client (the glaze line of a potter, the lamp of an osteria, the postmark of a post office).",
-   "when": "Every page that has a name of 3 to 16 letters: once, page-wide, as the hero's name or at the close after a small text spread. type.mjs wordmark makes it; one move only (a join, an alternate, a drawn form, a dot form or a cut).",
-   "never": "Two moves on one name; a form that does not come from the client; a drawn form in a colour other than the ink or the accent; the name as plain text in the default face at 400 (reads as a placeholder); with picture-in-letters on the same name.",
-   "make": "node scripts/type.mjs wordmark --name \"<name>\" --family \"<display face>\" --weight <w> --out assets/wordmark.svg"
+   "when": "Every page that has a name of 3 to 16 letters: once, page-wide, as the hero's name or at the close after a small text spread. type.mjs wordmark --move auto makes it; one move only (a join, a lockup, an alternate, a dip, a drawn form, a dot form or a cut), chosen from the brief and spread so the dot of an i stays rare.",
+   "never": "Two moves on one name; a form that does not come from the client; a cut that leaves a letter hard to read (the tool refuses it); a drawn form in a colour other than the ink or the accent; a face from the overused list unless the brief names it; the name as plain text in the default face at 400 (reads as a placeholder); with picture-in-letters on the same name.",
+   "make": "node scripts/type.mjs wordmark --name \"<name>\" --family \"<display face>\" --weight <w> --move auto --brief \"<words>\" --page <kind> --out assets/wordmark.svg"
   },
   {
    "id": "accent-word",

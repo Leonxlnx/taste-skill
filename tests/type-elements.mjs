@@ -55,12 +55,37 @@ else {
   ok(dot.marks === 1 && dot.svg.includes('var(--wm-mark,currentColor)'), 'the dot of the i becomes a form in --wm-mark');
   const mark = T.wordmark(font, { name: 'Lime Hill', mark: 'e=ring' });
   ok(mark.marks === 1 && /A[\d.]+ [\d.]+ 0 1 0/.test(mark.svg), 'a letter becomes a ring');
-  const cut = T.wordmark(font, { name: 'Lime Hill', cut: 'all@0.4' });
-  ok(cut.svg.includes('<mask id="wm-cut-lime-hill"') && cut.svg.includes('mask="url(#wm-cut-lime-hill)"'), 'a cut is a mask');
+  ok(mark.width === plain.width && mark.height === plain.height, 'a replaced letter keeps its box: the same width (sidebearings) and height');
+  const stamp = T.wordmark(font, { name: 'Post', mark: 'o=stamp' });
+  ok((stamp.svg.match(/A[\d.]+ [\d.]+ 0 1 [01]/g) || []).length === 8 && stamp.width === T.wordmark(font, { name: 'Post' }).width, 'a stamp is two rings in the own box of the letter');
+  // a cut keeps every letter legible: through e's terminal or a's closing bowl it is refused
+  assert.throws(() => T.wordmark(font, { name: 'Lime Hill', cut: 'all@0.4' }), /hard to read; legible heights/); n++;
+  assert.throws(() => T.wordmark(font, { name: 'Lime Hill', cut: 'all@1.2' }), /hard to read/); n++;
+  const cut = T.wordmark(font, { name: 'Lime Hill', cut: 'L@0.5' });
+  ok(cut.svg.includes('<mask id="wm-cut-lime-hill"') && cut.svg.includes('mask="url(#wm-cut-lime-hill)"') && cut.cut === 0.5, 'a cut through a stem is a mask');
+  const stem = T.stemOf(font), aGlyph = { ch: 'a', cs: font.contours(font.glyphOf(97)) };
+  ok(T.cutTrouble(font, [aGlyph], font.xHeight * 0.16, font.upm * 0.03, stem).length === 1, 'a cut at the foot of the a, where its bowl closes, is trouble');
+  const dip = T.wordmark(font, { name: 'Halde', dip: '0.34' });
+  ok(dip.svg.includes('clipPath id="wm-halde-lo"') && dip.svg.includes('var(--wm-mark,currentColor)') && dip.dip === 0.34 && !dip.svg.includes('<mask'), 'a dip is the lower part in the second ink, nothing removed');
+  const st = T.wordmark(font, { name: 'Haus am Deich', stack: 'auto' });
+  ok(st.lines.join('|') === 'Haus am|Deich' && st.scales[1] === 1 && st.scales[0] < 0.5 && (st.svg.match(/<svg /g) || []).length === 3, 'a lockup: the key word across the width, the rest small above it');
+  ok(st.width === T.wordmark(font, { name: 'Deich' }).width, 'the lockup is as wide as its key word');
+  // the move: spread, quiet for serious clients, the dot of an i rarely
+  const pm = (name, brief, page) => T.pickMove(font, { name, brief, page, weight: 700 });
+  ok(pm('Lime Hill', 'a lamp shop', 'place').move !== 'dot' && !T.dotTurn('Lime Hill'), 'the dot of an i is held when another move fits and it is not the turn of the name');
+  ok(pm('Osteria Lume', 'pasta', 'place').move === 'dot', 'the dot of an i when the name itself says lamp (Lume)');
+  ok(!['dot', 'mark'].includes(pm('Lime Post', 'tax advisers, stamp, lamp', 'service').move) && pm('Lime Post', 'tax advisers', 'service').serious, 'a serious client gets a quiet move');
+  ok(pm('Tidewater Post', 'parcels', 'place').args.mark === 'o=stamp', 'a post office gets its postmark o');
+  ok(pm('Haus am Deich', 'guesthouse', 'place').move === 'stack' && pm('Lime Hill', '', 'place').move !== 'stack', 'a lockup for a name with a joining word, not for two equal words');
+  ok(pm('Kiln Glaze', 'pots glazed and dipped', 'product').move === 'dip', 'a glaze gives the dip');
+  const names = ['Kalkwand', 'Osteria Lume', 'Halde', 'Haus am Deich', 'Saltmarsh Postal', 'Fieldnote', 'Lime Hill', 'Nordlicht', 'Bellwether', 'Kiln', 'Ostra', 'Mill Road'];
+  ok(names.filter(T.dotTurn).length <= names.length / 3, 'the dot turn comes about one name in four');
   assert.throws(() => T.wordmark(font, { name: 'Lime', mark: 'z=disc' }), /not in the name/); n++;
   assert.throws(() => T.wordmark(font, { name: 'Lime', mark: 'L=star' }), /no form/); n++;
   ok(T.findTarget([...'Halde Hall'], 'H#2') === 6, 'targets count occurrences');
 }
+ok(/Fraunces is on the overused list/.test(T.overused('Fraunces', 'a guesthouse')) && T.overused('Fraunces', 'the client asks for Fraunces') === null && T.overused('Gloock', '') === null, 'the wordmark refuses an overused face unless the brief names it');
+ok(ix.overused.faces.includes('Inter') && ix.overused.instead.length >= 6, 'overused faces listed with faces to use instead');
 
 // 4. the reference and its pointers
 const ref = fs.readFileSync(path.join(skill, 'references', 'type-elements.md'), 'utf8');

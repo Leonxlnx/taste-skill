@@ -16,16 +16,28 @@ reads the face as TrueType (Google Fonts or `--font file.ttf`) and writes the na
 face, then one move of your own. The SVG's viewBox is the ink, so at `width: 100%` the name meets both column edges
 with no script; the paths are `currentColor`, a drawn form is `var(--wm-mark)` (the ink or the accent).
 
-One move, and it must come from the client:
+One move, and it must come from the client. `--move auto` (or `type.mjs moves`, which lists them ranked) chooses it
+from the name, the face, the page kind and the brief:
 
 | Move | Flag | Reads as |
 |---|---|---|
-| Tracking for the size | `--track -0.03`, `--pair "Ka:-0.02"` | a name set by hand; display sizes want -0.01 to -0.04 em |
-| A drawn ligature | `--join "nd"` | two letters that touch; a round letter meeting a stem joins well, two stems fuse into a blot |
+| Tracking for the size | `--track -0.03`, `--pair "Ka:-0.02"` | always: a name set by hand; display sizes want -0.01 to -0.04 em |
+| A drawn ligature | `--join "nd"` | two letters that touch; `moves` only offers a round side meeting a stem (two stems fuse into a blot) |
+| A lockup | `--stack "Haus am|Deich"` | the key word across the width, the rest at 0.3 of its size above it; for three words or a joining word |
 | The face's own alternate | `--alt "a=ss01"`, `--feat ss01` | `features` lists them; Google's served files often lack the stylistic sets, a foundry `.ttf` has them |
-| A letter replaced by a form | `--mark "o=ring"` (disc, ring, half, drop, leaf, wave) | the postmark of a post office, the plate of a kitchen |
-| The dot of an i or j | `--dot "i=disc"` (disc, ring, half, drop, leaf, square) | the lamp of an osteria, the sun over a dyke, the leaf of a field |
-| A cut | `--cut "all@0.34" --cut-w 0.03` | the line where a pot was dipped in glaze, a horizon, a fold |
+| A dip | `--dip 0.34` | the letters below the line in the second ink: a glaze over raw clay, a water line; nothing is removed |
+| A letter replaced by a form | `--mark "o=stamp"` (disc, ring, stamp, half, drop, leaf, wave) | the form fills the letter's own box and keeps its stroke weight, so the spacing holds |
+| The dot of an i or j | `--dot "i=disc"` (disc, ring, half, drop, leaf, square) | the lamp of an osteria; the commonest wordmark cliche, so see below |
+| A cut | `--cut "all@auto"`, `--cut "l@0.5"` | a band masked out; refused where it would make a letter hard to read |
+
+How `moves` spreads them: a serious client (law, tax, clinic, software, data; pages of kind software or tech) gets a
+quiet move only (tracking, a join, a lockup, an alternate, a cut). A drawn form or a dip needs a word of the brief or the
+name (post, glaze, lamp). The dot of an i goes to about one name in four (a fixed draw from the name) or to a name that
+says the form itself (Lume: a lamp); otherwise another move wins. A cut is tested letter by letter: within 0.6 stem of
+the band no bowl may close and no arch leave its stem, within 0.35 stem no stroke may end, and the band may cross no
+bar; a cut of the whole name stays inside the x-height. Bold faces and names with e, s or a rarely pass: take a dip.
+The faces our pages overuse (Inter, Poppins, Montserrat, Fraunces, Figtree and more: `assets/type/index.json`
+`overused`) are refused for a wordmark unless the brief names the face.
 
 Place it once: the hero's name at full column width, or a page-wide word at the close after a small text spread
 (the scale change is the point). Markup: `<h1 class="tt-wordmark"><svg role="img" aria-label="Name">...</svg></h1>`.
