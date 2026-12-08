@@ -1,0 +1,94 @@
+<!doctype html>
+<!-- architecture: pinned-chapter (references/architecture.md). A classic stack; the turn alone is pinned: one full picture holds the screen while three or four captions pass over it and change it.
+     Every [bracket] is replaced before the page ships. Without scripts, on a narrow screen and with reduced motion this
+     page is a plain stack in the same order; architecture.js adds html.ar-on and only then does anything pin or travel. -->
+<html lang="[en]" data-type="[software | product | place | service]" data-radius="soft" data-buttons="solid" data-architecture="pinned-chapter">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[Name]: [what it is] for [who or where]</title>
+<meta name="description" content="[One sentence: what it is, for whom or where, the main benefit.]">
+<!-- the block start.mjs css prints goes here (fonts, system.css, the :root palette); then the architecture's sheet -->
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../layout/layout.css">
+<link rel="stylesheet" href="architecture.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top">[Name]</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#[section id]">[Destination]</a></div>
+      <div class="nav__item"><a class="nav__link" href="#[section id]">[Destination]</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="#close">[Main action]</a></div>
+  </div>
+</header>
+<main id="top">
+  <!-- HERO: the dealt hero (assets/layout/hero-<id>.html) goes here; this split stands in for it -->
+  <section class="hero hero--split" aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero-text grid hero-split">
+        <div class="hero-copy span-7">
+          <h1 id="hero-h">[The hero line]</h1>
+          <p class="t-lead">[What is sold and for whom, plainly; then one hard fact.]</p>
+          <div class="btn-row"><a class="btn btn--primary" href="#close">[Main action]</a></div>
+        </div>
+        <figure class="hero-visual ar-plate span-5 start-8">[picture: the thread, as the visitor first meets it]</figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE PINNED CHAPTER: the story's turn. Each state is one picture of the same thing (the same crop, the same
+       window) in the state its caption speaks of. The captions are real text in the flow; the picture behind them
+       changes when a caption reaches the middle of the screen. Three or four steps, never more. -->
+  <section class="ar-pinned" id="turn" data-ar-track data-ar-steps aria-labelledby="turn-h">
+    <div class="ar-stage">
+      <figure class="ar-plate" data-ar-state="0">[picture: the thing before]</figure>
+      <figure class="ar-plate" data-ar-state="1">[picture: the same thing, the change under way]</figure>
+      <figure class="ar-plate" data-ar-state="2">[picture: the same thing after]</figure>
+    </div>
+    <div class="ar-pinned__steps">
+      <article class="ar-step" data-ar-step="0"><div class="ar-step__card"><h2 id="turn-h">[The turn's heading]</h2><p>[What the visitor sees now, one sentence.]</p></div></article>
+      <article class="ar-step" data-ar-step="1"><div class="ar-step__card"><h3>[What changes]</h3><p>[One sentence with a fact.]</p></div></article>
+      <article class="ar-step" data-ar-step="2"><div class="ar-step__card"><h3>[What it is now]</h3><p>[One sentence with the result.]</p></div></article>
+    </div>
+  </section>
+  <!-- a calm section: The proof, at one scale. The rest of the page stays a plain stack; one scroll experience per page -->
+  <section class="section" id="proof" aria-labelledby="proof-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="proof-h">[The proof, at one scale]</h2><p>[One sentence with a fact.]</p></div>
+      <div class="grid">
+        <div class="span-4"><p class="ar-fact">[Fact]</p><p>[What the fact means, in a line.]</p></div>
+        <div class="span-4"><p class="ar-fact">[Fact]</p><p>[What the fact means, in a line.]</p></div>
+        <div class="span-4"><p class="ar-fact">[Fact]</p><p>[What the fact means, in a line.]</p></div>
+      </div>
+    </div>
+  </section>
+  <!-- a calm section: The price and what it includes. The rest of the page stays a plain stack; one scroll experience per page -->
+  <section class="section" id="price" aria-labelledby="price-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="price-h">[The price and what it includes]</h2><p>[One sentence with a fact.]</p></div>
+      <div class="grid">
+        <div class="span-4"><p class="ar-fact">[Fact]</p><p>[What the fact means, in a line.]</p></div>
+        <div class="span-4"><p class="ar-fact">[Fact]</p><p>[What the fact means, in a line.]</p></div>
+        <div class="span-4"><p class="ar-fact">[Fact]</p><p>[What the fact means, in a line.]</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+<!-- the close brings the hero's thread back, changed (references/story.md, step 5) -->
+<footer class="closing" id="close" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta">
+      <div class="section-head"><h2 id="close-h">[The close: the hero's thread, with the fact the page earned]</h2></div>
+      <a class="btn btn--primary" href="[the action's destination]">[Main action]</a>
+    </div>
+    <p class="muted">&copy; 2026 [Company]</p>
+  </div>
+</footer>
+<script type="module" src="../system.js"></script>
+<script defer src="architecture.js"></script>
+</body>
+</html>

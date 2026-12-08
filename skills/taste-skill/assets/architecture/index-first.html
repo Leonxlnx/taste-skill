@@ -1,0 +1,84 @@
+<!doctype html>
+<!-- architecture: index-first (references/architecture.md). The page opens on the list itself (the work, the products, the releases) set large; each row leads to its detail further down the same page.
+     Every [bracket] is replaced before the page ships. Without scripts, on a narrow screen and with reduced motion this
+     page is a plain stack in the same order; architecture.js adds html.ar-on and only then does anything pin or travel. -->
+<html lang="[en]" data-type="[software | product | place | service]" data-radius="soft" data-buttons="solid" data-architecture="index-first">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[Name]: [what it is] for [who or where]</title>
+<meta name="description" content="[One sentence: what it is, for whom or where, the main benefit.]">
+<!-- the block start.mjs css prints goes here (fonts, system.css, the :root palette); then the architecture's sheet -->
+<link rel="stylesheet" href="../system.css">
+<link rel="stylesheet" href="../layout/layout.css">
+<link rel="stylesheet" href="architecture.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top">[Name]</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#[section id]">[Destination]</a></div>
+      <div class="nav__item"><a class="nav__link" href="#[section id]">[Destination]</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="#close">[Main action]</a></div>
+  </div>
+</header>
+<main id="top">
+
+  <!-- THE INDEX: the hero is the list, three to eight rows, in an order that argues. The h1 is small and says who and
+       what; the rows are the large type. A row links to its detail below. At 1024px and wider the picture beside
+       the list follows the row under the pointer or the focus. No picture of the owner is needed: the list is the hero. -->
+  <section class="ar-index" data-own="index-first" data-ar-track="index" aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="ar-index__intro">
+        <h1 id="hero-h">[Who this is and what they do, in one line]</h1>
+        <div class="btn-row"><a class="btn btn--primary" href="#close">[Main action]</a></div>
+      </div>
+      <ol class="ar-index__list">
+        <li><a href="#item-0" data-ar-row="0"><span class="ar-index__name">[Item one]</span><span class="ar-index__fact">[Kind, year]</span></a></li>
+        <li><a href="#item-1" data-ar-row="1"><span class="ar-index__name">[Item two]</span><span class="ar-index__fact">[Kind, year]</span></a></li>
+        <li><a href="#item-2" data-ar-row="2"><span class="ar-index__name">[Item three]</span><span class="ar-index__fact">[Kind, year]</span></a></li>
+        <li><a href="#item-3" data-ar-row="3"><span class="ar-index__name">[Item four]</span><span class="ar-index__fact">[Kind, year]</span></a></li>
+      </ol>
+      <div class="ar-index__preview" aria-hidden="true">
+        <figure class="ar-plate" data-ar-state="0">[picture: item one]</figure>
+        <figure class="ar-plate" data-ar-state="1">[picture: item two]</figure>
+        <figure class="ar-plate" data-ar-state="2">[picture: item three]</figure>
+        <figure class="ar-plate" data-ar-state="3">[picture: item four]</figure>
+      </div>
+    </div>
+  </section>
+  <!-- THE DETAILS: one section per row, the same scaffold, each with its own fact. Open the strongest in full; the
+       others may be shorter. Each ends with a link to the next. -->
+  <section class="ar-detail" data-own="index-detail" id="item-0" aria-labelledby="item-0-h"><div class="wrap"><div class="ar-detail__head"><h2 id="item-0-h">[Item one: what it was]</h2><div><p>[The task and the result, two sentences.]</p><ul class="ar-detail__facts"><li>[Fact]</li><li>[Fact]</li></ul></div></div><div class="ar-detail__pics"><figure class="ar-plate">[picture: item one, whole]</figure><figure class="ar-plate">[picture: item one, a detail]</figure></div><a class="ar-detail__next" href="#item-1">[Next: item two]</a></div></section>
+  <section class="ar-detail" data-own="index-detail" id="item-1" aria-labelledby="item-1-h"><div class="wrap"><div class="ar-detail__head"><h2 id="item-1-h">[Item two: what it was]</h2><div><p>[The task and the result, two sentences.]</p><ul class="ar-detail__facts"><li>[Fact]</li><li>[Fact]</li></ul></div></div><div class="ar-detail__pics"><figure class="ar-plate">[picture: item two, a detail]</figure><figure class="ar-plate">[picture: item two, whole]</figure></div><a class="ar-detail__next" href="#item-2">[Next: item three]</a></div></section>
+  <section class="ar-detail" data-own="index-detail" id="item-2" aria-labelledby="item-2-h"><div class="wrap"><div class="ar-detail__head"><h2 id="item-2-h">[Item three: what it was]</h2><div><p>[The task and the result, two sentences.]</p><ul class="ar-detail__facts"><li>[Fact]</li><li>[Fact]</li></ul></div></div><div class="ar-detail__pics"><figure class="ar-plate">[picture: item three, whole]</figure><figure class="ar-plate">[picture: item three, a detail]</figure></div><a class="ar-detail__next" href="#item-3">[Next: item four]</a></div></section>
+  <section class="ar-detail" data-own="index-detail" id="item-3" aria-labelledby="item-3-h"><div class="wrap"><div class="ar-detail__head"><h2 id="item-3-h">[Item four: what it was]</h2><div><p>[The task and the result, two sentences.]</p><ul class="ar-detail__facts"><li>[Fact]</li><li>[Fact]</li></ul></div></div><div class="ar-detail__pics"><figure class="ar-plate">[picture: item four, a detail]</figure><figure class="ar-plate">[picture: item four, whole]</figure></div><a class="ar-detail__next" href="#how">[Next: how the work goes]</a></div></section>
+  <!-- a calm section: How the work goes. The rest of the page stays a plain stack; one scroll experience per page -->
+  <section class="section" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="how-h">[How the work goes]</h2><p>[One sentence with a fact.]</p></div>
+      <div class="grid">
+        <div class="span-4"><p class="ar-fact">[Fact]</p><p>[What the fact means, in a line.]</p></div>
+        <div class="span-4"><p class="ar-fact">[Fact]</p><p>[What the fact means, in a line.]</p></div>
+        <div class="span-4"><p class="ar-fact">[Fact]</p><p>[What the fact means, in a line.]</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+<!-- the close brings the hero's thread back, changed (references/story.md, step 5) -->
+<footer class="closing" id="close" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta">
+      <div class="section-head"><h2 id="close-h">[The close: the hero's thread, with the fact the page earned]</h2></div>
+      <a class="btn btn--primary" href="[the action's destination]">[Main action]</a>
+    </div>
+    <p class="muted">&copy; 2026 [Company]</p>
+  </div>
+</footer>
+<script type="module" src="../system.js"></script>
+<script defer src="architecture.js"></script>
+</body>
+</html>
