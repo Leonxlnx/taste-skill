@@ -218,7 +218,7 @@ export function wordmark(font, a) {
     maskAttr = ` mask="url(#${id})"`;
   }
   const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(name)}" class="tt-wordmark-svg">`
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(name)}" class="tt-wordmark-svg">`
     + (mask ? `<defs>${mask}</defs>` : '')
     + `<g${maskAttr}><path fill="currentColor" d="${d}"/>`
     + markD.map((md) => `<path style="fill:var(--wm-mark,currentColor)" fill-rule="evenodd" d="${md}"/>`).join('')
