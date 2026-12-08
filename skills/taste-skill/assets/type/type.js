@@ -1,6 +1,6 @@
 // taste-skill assets/type/type.js - the few text treatments that need script (references/type-elements.md):
-// count-once [data-tt-count], line-mask .tt-lines, word-swap .tt-swap[data-words], draw-mark .tt-hl/.tt-strike,
-// fit-wordmark .tt-fit, index-list .tt-index[data-follow], marquee-words .tt-marquee.
+// line-mask .tt-lines, draw-mark .tt-hl/.tt-strike, the wordmark's live-text fallback .tt-fit,
+// index-list .tt-index[data-follow]. The drawn wordmark (an SVG from type.mjs) needs no script.
 // Every one starts from the finished text in the markup and returns to it; under prefers-reduced-motion nothing moves.
 // Load it once, deferred: <script src="assets/type/type.js" defer></script>
 (() => {
@@ -15,40 +15,6 @@
     els.forEach((el) => io.observe(el));
   };
   const all = (sel) => [...document.querySelectorAll(sel)];
-
-  // count-once: the written value is the end; the count starts at data-tt-from (default 0) and runs once
-  const counters = all('[data-tt-count]');
-  if (!still()) {
-    counters.forEach((el) => {
-      const text = el.textContent.trim();
-      const m = text.match(/-?[\d.,\s ]*\d/);
-      if (!m) return;
-      const raw = m[0];
-      const dec = (raw.match(/[.,](\d+)$/) && !/[.,]\d{3}$/.test(raw)) ? raw.match(/[.,](\d+)$/)[1].length : 0;
-      const sep = (raw.match(/\d([.,\s ])\d{3}(?!\d)/) || [])[1] || '';
-      const point = dec ? raw[raw.length - dec - 1] : '.';
-      const value = parseFloat(raw.replace(new RegExp('[' + (sep ? sep.replace(/\s/, '\\s') : '') + '\\u202f]', 'g'), '').replace(',', '.'));
-      const from = parseFloat(el.dataset.ttFrom || '0');
-      const fmt = (n) => {
-        let s = n.toFixed(dec);
-        let [i, f] = s.split('.');
-        if (sep) i = i.replace(/\B(?=(\d{3})+(?!\d))/g, sep);
-        return text.replace(raw, f ? i + point + f : i);
-      };
-      el.dataset.ttEnd = text;
-      el.textContent = fmt(from);
-      el._tt = () => {
-        const ms = +(el.dataset.ttMs || 1400), t0 = performance.now();
-        const step = (t) => {
-          const k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3);
-          el.textContent = k < 1 ? fmt(from + (value - from) * e) : el.dataset.ttEnd;
-          if (k < 1) requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
-      };
-    });
-    once(counters.filter((el) => el._tt), (el) => el._tt(), 0.6);
-  }
 
   // line-mask: split the heading into its rendered lines, slide each up through its mask once, then give it back
   const splitLines = (el) => {
@@ -105,34 +71,12 @@
     (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(go);
   }
 
-  // word-swap: two or three alternatives, turned once, resting on the first
-  all('.tt-swap[data-words]').forEach((el) => {
-    const words = el.dataset.words.split('|').map((w) => w.trim()).filter(Boolean).slice(0, 3);
-    if (words.length < 2) return;
-    const sr = document.createElement('span'); sr.className = 'tt-sr'; sr.textContent = words.join(', ');
-    el.textContent = '';
-    const spans = words.map((w, i) => { const s = document.createElement('span'); s.textContent = w; s.setAttribute('aria-hidden', 'true'); if (i) s.dataset.off = ''; el.appendChild(s); return s; });
-    el.after(sr);
-    if (still()) return;
-    once([el], () => {
-      let i = 0;
-      const turn = () => {
-        const cur = spans[i], next = spans[(i + 1) % spans.length];
-        cur.dataset.gone = ''; delete next.dataset.off; delete next.dataset.gone;
-        setTimeout(() => { delete cur.dataset.gone; cur.dataset.off = ''; }, 600);
-        i = (i + 1) % spans.length;
-        if (i !== 0) setTimeout(turn, +(el.dataset.ttMs || 1800));
-      };
-      setTimeout(turn, +(el.dataset.ttMs || 1800));
-    }, 0.6);
-  });
-
   // draw-mark: the stroke is drawn once in view
   const marks = all('.tt-hl, .tt-strike');
   if (still()) marks.forEach((el) => el.classList.add('is-drawn'));
   else once(marks, (el) => el.classList.add('is-drawn'), 0.8);
 
-  // fit-wordmark: the name fills its box on one line
+  // wordmark fallback (.tt-fit): the name fills its box on one line
   const fits = all('.tt-fit');
   const fit = (el) => {
     const inner = el.firstElementChild || el;
@@ -167,10 +111,4 @@
     });
   });
 
-  // marquee-words: a second, hidden copy for the loop; paused off screen
-  all('.tt-marquee').forEach((m) => {
-    const tracks = m.querySelectorAll('.tt-marquee__track');
-    if (tracks.length === 1) { const c = tracks[0].cloneNode(true); c.setAttribute('aria-hidden', 'true'); m.appendChild(c); }
-    if ('IntersectionObserver' in window) new IntersectionObserver((es) => es.forEach((e) => m.classList.toggle('is-off', !e.isIntersecting))).observe(m);
-  });
 })();

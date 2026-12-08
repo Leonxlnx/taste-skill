@@ -1,244 +1,748 @@
 {
  "version": 1,
- "about": "Text treatments (references/type-elements.md). counts: true is a show treatment, at most two of them on a page; the craft ones are free. max is the most uses on one page. css: the block in type.css; js: needs type.js. moment: the moment in assets/moments that does the same move (never both on one page).",
+ "about": "Text treatments, fewer and used big (the drawn wordmark first) (references/type-elements.md). counts: true is a show treatment, at most two of them on a page; the craft ones are free. max is the most uses on one page. css: the block in type.css; js: needs type.js. moment: the moment in assets/moments that does the same move (never both on one page).",
  "budget": 2,
  "treatments": [
   {
-   "id": "accent-word", "name": "Accent face in the headline", "group": "headline", "counts": true, "max": 2, "js": false,
-   "sel": ".tt-accent", "where": ["hero", "section", "close"],
-   "fits": { "product": 3, "service": 3, "place": 3, "software": 2, "tech": 1, "gaming": 1 },
-   "cues": ["hand", "craft", "made", "material", "clay", "wood", "wine", "pasta", "bread", "stay", "studio", "slow", "warm"],
-   "stories": ["two-part-promise", "claim-proofs", "letter"],
+   "id": "wordmark",
+   "name": "Drawn wordmark",
+   "group": "name",
+   "counts": true,
+   "max": 1,
+   "js": false,
+   "weight": 1.5,
+   "sel": ".tt-wordmark, .tt-fit",
+   "where": [
+    "hero",
+    "close"
+   ],
+   "fits": {
+    "place": 3,
+    "product": 3,
+    "service": 3,
+    "gaming": 2,
+    "software": 2,
+    "tech": 2
+   },
+   "cues": [
+    "brand",
+    "studio",
+    "house",
+    "hall",
+    "label",
+    "festival",
+    "edition",
+    "shop",
+    "bakery",
+    "osteria",
+    "hotel",
+    "farm",
+    "press",
+    "post"
+   ],
+   "stories": [
+    "catalogue-argued",
+    "letter",
+    "chapters",
+    "day-with-it",
+    "two-part-promise"
+   ],
+   "says": "The name as the client's own drawing: set from the page's face, then made its own by one move that comes from the client (the glaze line of a potter, the lamp of an osteria, the postmark of a post office).",
+   "when": "Every page that has a name of 3 to 16 letters: once, page-wide, as the hero's name or at the close after a small text spread. type.mjs wordmark makes it; one move only (a join, an alternate, a drawn form, a dot form or a cut).",
+   "never": "Two moves on one name; a form that does not come from the client; a drawn form in a colour other than the ink or the accent; the name as plain text in the default face at 400 (reads as a placeholder); with picture-in-letters on the same name.",
+   "make": "node scripts/type.mjs wordmark --name \"<name>\" --family \"<display face>\" --weight <w> --out assets/wordmark.svg"
+  },
+  {
+   "id": "accent-word",
+   "name": "Accent face in the headline",
+   "group": "headline",
+   "counts": true,
+   "max": 2,
+   "js": false,
+   "sel": ".tt-accent",
+   "where": [
+    "hero",
+    "section",
+    "close"
+   ],
+   "fits": {
+    "product": 3,
+    "service": 3,
+    "place": 3,
+    "software": 2,
+    "tech": 1,
+    "gaming": 1
+   },
+   "cues": [
+    "hand",
+    "craft",
+    "made",
+    "material",
+    "clay",
+    "wood",
+    "wine",
+    "pasta",
+    "bread",
+    "stay",
+    "studio",
+    "slow",
+    "warm"
+   ],
+   "stories": [
+    "two-part-promise",
+    "claim-proofs",
+    "letter"
+   ],
    "says": "The one word that holds the promise, the material or the feeling, in the voice of the maker.",
    "when": "A grotesk display face with a serif accent in the pairing (type.json accent). One word or two, never the brand name, at most on the hero and the close.",
    "never": "Two accent words in one heading; an accent face that is a second grotesk; an italic the face does not have (faked oblique).",
    "needs": "type.json accent face loaded with its italic"
   },
   {
-   "id": "two-tone", "name": "Headline in two inks", "group": "headline", "counts": true, "max": 3, "js": false,
-   "sel": ".tt-two-tone", "where": ["hero", "section"],
-   "fits": { "software": 3, "tech": 3, "product": 2, "service": 2, "place": 1, "gaming": 1 },
-   "cues": ["fast", "simple", "one", "every", "instead", "without", "replace"],
-   "stories": ["two-part-promise", "problem-turn", "claim-proofs"],
+   "id": "two-tone",
+   "name": "Headline in two inks",
+   "group": "headline",
+   "counts": true,
+   "max": 3,
+   "js": false,
+   "sel": ".tt-two-tone",
+   "where": [
+    "hero",
+    "section"
+   ],
+   "fits": {
+    "software": 3,
+    "tech": 3,
+    "product": 2,
+    "service": 2,
+    "place": 1,
+    "gaming": 1
+   },
+   "cues": [
+    "fast",
+    "simple",
+    "one",
+    "every",
+    "instead",
+    "without",
+    "replace"
+   ],
+   "stories": [
+    "two-part-promise",
+    "problem-turn",
+    "claim-proofs"
+   ],
    "says": "The claim, then the plain consequence: the reader gets both halves in one look.",
    "when": "A heading that is two short sentences and still fits two lines. Up to three section headings on one page.",
    "never": "A muted half that is too light to read (it keeps 4.5:1); three tones; a muted half longer than the claim."
   },
   {
-   "id": "inline-picture", "name": "Picture in the line", "group": "headline", "counts": true, "max": 1, "js": false,
-   "sel": ".tt-inpic", "where": ["hero", "section"],
-   "fits": { "place": 3, "product": 3, "service": 2, "gaming": 1, "software": 1, "tech": 1 },
-   "cues": ["pasta", "bread", "coffee", "wine", "flower", "room", "dish", "glaze", "shoe", "bike", "plant", "menu", "shop"],
-   "stories": ["catalogue-argued", "day-with-it", "letter"],
+   "id": "inline-picture",
+   "name": "Picture in the line",
+   "group": "headline",
+   "counts": true,
+   "max": 1,
+   "js": false,
+   "sel": ".tt-inpic",
+   "where": [
+    "hero",
+    "section"
+   ],
+   "fits": {
+    "place": 3,
+    "product": 3,
+    "service": 2,
+    "gaming": 1,
+    "software": 1,
+    "tech": 1
+   },
+   "cues": [
+    "pasta",
+    "bread",
+    "coffee",
+    "wine",
+    "flower",
+    "room",
+    "dish",
+    "glaze",
+    "shoe",
+    "bike",
+    "plant",
+    "menu",
+    "shop"
+   ],
+   "stories": [
+    "catalogue-argued",
+    "day-with-it",
+    "letter"
+   ],
    "says": "Shows the thing the line names, so the headline is also the first picture.",
    "when": "A real photograph of the product, dish or place is in the page's pictures. Placed after the word it shows.",
    "never": "A stock picture; a picture that carries meaning the words do not (alt stays empty); more than one in a heading; on a page of drawn illustrations.",
    "needs": "a real photograph of the named thing"
   },
   {
-   "id": "inline-mark", "name": "Icon in the line", "group": "headline", "counts": true, "max": 1, "js": false,
-   "sel": ".tt-inmark", "where": ["hero", "section"],
-   "fits": { "software": 3, "tech": 2, "service": 2, "gaming": 2, "product": 1, "place": 1 },
-   "cues": ["tag", "note", "calendar", "mail", "post", "letter", "sync", "file", "key", "lock"],
-   "stories": ["work-path", "claim-proofs"],
+   "id": "inline-mark",
+   "name": "Icon in the line",
+   "group": "headline",
+   "counts": true,
+   "max": 1,
+   "js": false,
+   "sel": ".tt-inmark",
+   "where": [
+    "hero",
+    "section"
+   ],
+   "fits": {
+    "software": 3,
+    "tech": 2,
+    "service": 2,
+    "gaming": 2,
+    "product": 1,
+    "place": 1
+   },
+   "cues": [
+    "tag",
+    "note",
+    "calendar",
+    "mail",
+    "post",
+    "letter",
+    "sync",
+    "file",
+    "key",
+    "lock"
+   ],
+   "stories": [
+    "work-path",
+    "claim-proofs"
+   ],
    "says": "The product's own object (a tag, a letter, a key) standing in the sentence.",
    "when": "The page uses one icon set; the mark is from it, one colour, in the heading ink.",
    "never": "Emoji; a coloured or gradient mark; a mark that repeats a word right beside it; more than one in a heading."
   },
   {
-   "id": "hollow-word", "name": "Outlined word", "group": "headline", "counts": true, "max": 1, "js": false,
-   "sel": ".tt-hollow", "where": ["hero", "close"],
-   "fits": { "gaming": 3, "product": 2, "tech": 1, "software": 1, "service": 1, "place": 1 },
-   "cues": ["night", "neon", "sport", "race", "edition", "season", "drop", "loud", "bold"],
-   "stories": ["sequel", "chapters"],
-   "says": "A word that is there and not there: the old version, the empty slot, the night.",
-   "when": "64px and up, display weight 500 or more, one word, on a calm ground. Lively and loud tempers first.",
-   "never": "A whole heading outlined; under 64px; on a picture; reading text."
-  },
-  {
-   "id": "picture-in-letters", "name": "Picture inside the letters", "group": "headline", "counts": true, "max": 1, "js": false,
-   "sel": ".tt-inletters", "where": ["hero", "close"],
-   "fits": { "place": 3, "product": 2, "gaming": 2, "service": 1, "tech": 1, "software": 0 },
-   "cues": ["sea", "coast", "mountain", "wall", "stone", "forest", "field", "climb", "surf", "ski", "garden", "lake"],
-   "stories": ["day-with-it", "chapters"],
+   "id": "picture-in-letters",
+   "name": "Picture inside the letters",
+   "group": "headline",
+   "counts": true,
+   "max": 1,
+   "js": false,
+   "sel": ".tt-inletters",
+   "where": [
+    "hero",
+    "close"
+   ],
+   "fits": {
+    "place": 2,
+    "product": 2,
+    "gaming": 2,
+    "service": 1,
+    "tech": 1,
+    "software": 0
+   },
+   "cues": [
+    "sea",
+    "coast",
+    "mountain",
+    "wall",
+    "stone",
+    "forest",
+    "field",
+    "climb",
+    "surf",
+    "ski",
+    "garden",
+    "lake"
+   ],
+   "stories": [
+    "day-with-it",
+    "chapters"
+   ],
    "says": "The place or the material is what the name is made of.",
    "when": "A short name or word (4 to 10 letters) at 120px and up in a weight of 700 or more the face has, with a photograph whose texture reads at that size.",
-   "never": "Long headings; thin weights; a picture of people or faces cut by letters; a second picture of the same photo right beside it."
+   "never": "Long headings; thin weights; a picture of people or faces cut by letters; a second picture of the same photo right beside it. Never with a drawn wordmark on the same page."
   },
   {
-   "id": "figure-unit", "name": "Big figure, small unit", "group": "figure", "counts": true, "max": 3, "js": false,
-   "sel": ".tt-figure", "where": ["section", "hero"],
-   "fits": { "tech": 3, "software": 3, "product": 3, "service": 2, "place": 2, "gaming": 1 },
-   "cues": ["\\d", "hours", "minutes", "days", "km", "metres", "kg", "percent", "years", "faster", "battery", "price"],
-   "stories": ["claim-proofs", "sequel", "day-with-it"],
+   "id": "figure-unit",
+   "name": "Big figure, small unit",
+   "group": "figure",
+   "counts": true,
+   "max": 3,
+   "js": false,
+   "sel": ".tt-figure",
+   "where": [
+    "section",
+    "hero"
+   ],
+   "fits": {
+    "tech": 3,
+    "software": 3,
+    "product": 3,
+    "service": 2,
+    "place": 2,
+    "gaming": 1
+   },
+   "cues": [
+    "\\d",
+    "hours",
+    "minutes",
+    "days",
+    "km",
+    "metres",
+    "kg",
+    "percent",
+    "years",
+    "faster",
+    "battery",
+    "price"
+   ],
+   "stories": [
+    "claim-proofs",
+    "sequel",
+    "day-with-it"
+   ],
    "says": "One true number that makes the case, with what it means in a line under it.",
    "when": "The brief has a real figure (a time, a size, a count, a price). One to three figures in a row at most.",
    "never": "Invented figures, scores or ratings; a row of four or more stats; 01/02/03 counters."
   },
   {
-   "id": "count-once", "name": "Figure counts once", "group": "motion", "counts": true, "max": 2, "js": true,
-   "sel": "[data-tt-count]", "where": ["section"], "moment": "counter-rolls",
-   "fits": { "tech": 2, "software": 2, "product": 2, "service": 1, "place": 1, "gaming": 1 },
-   "cues": ["\\d", "faster", "saves", "grew", "battery", "range"],
-   "stories": ["claim-proofs", "sequel"],
-   "says": "The figure arriving at its value: growth, speed, distance.",
-   "when": "On a figure-unit that is a quantity (not a time, a year or a price). Runs once.",
-   "never": "On prices, years or times of day; on more than two figures; together with counter-rolls."
-  },
-  {
-   "id": "side-notes", "name": "Side notes", "group": "reading", "counts": false, "max": 1, "js": false,
-   "sel": ".tt-notes", "where": ["reading"],
-   "fits": { "service": 3, "place": 2, "product": 2, "software": 2, "tech": 2, "gaming": 1 },
-   "cues": ["story", "history", "method", "process", "about", "journal", "letter", "how we"],
-   "stories": ["letter", "work-path"],
+   "id": "side-notes",
+   "name": "Side notes",
+   "group": "reading",
+   "counts": false,
+   "max": 1,
+   "js": false,
+   "sel": ".tt-notes",
+   "where": [
+    "reading"
+   ],
+   "fits": {
+    "service": 3,
+    "place": 2,
+    "product": 2,
+    "software": 2,
+    "tech": 2,
+    "gaming": 1
+   },
+   "cues": [
+    "story",
+    "history",
+    "method",
+    "process",
+    "about",
+    "journal",
+    "letter",
+    "how we"
+   ],
+   "stories": [
+    "letter",
+    "work-path"
+   ],
    "says": "The detail behind a sentence (a source, a name, a measure) without breaking the reading.",
    "when": "A reading section of two to four paragraphs. Two or three notes.",
    "never": "Notes that repeat the paragraph; notes on a hero; more than four."
   },
   {
-   "id": "pull-quote", "name": "Pull quote", "group": "reading", "counts": true, "max": 1, "js": false,
-   "sel": ".tt-pull", "where": ["section"],
-   "fits": { "service": 3, "place": 3, "product": 2, "software": 2, "tech": 1, "gaming": 1 },
-   "cues": ["review", "guest", "client", "customer", "chef", "maker", "founder", "said"],
-   "stories": ["letter", "claim-proofs", "reader-rise"],
+   "id": "pull-quote",
+   "name": "Pull quote",
+   "group": "reading",
+   "counts": true,
+   "max": 1,
+   "js": false,
+   "sel": ".tt-pull",
+   "where": [
+    "section"
+   ],
+   "fits": {
+    "service": 3,
+    "place": 3,
+    "product": 2,
+    "software": 2,
+    "tech": 1,
+    "gaming": 1
+   },
+   "cues": [
+    "review",
+    "guest",
+    "client",
+    "customer",
+    "chef",
+    "maker",
+    "founder",
+    "said"
+   ],
+   "stories": [
+    "letter",
+    "claim-proofs",
+    "reader-rise"
+   ],
    "says": "One person's sentence, large enough to be a section of its own.",
    "when": "A real quote supplied in the brief, one or two sentences, with a name.",
    "never": "Invented quotes or press lines; a quote under a row of logos; stars or scores."
   },
   {
-   "id": "drop-cap", "name": "Drop cap", "group": "reading", "counts": false, "max": 1, "js": false,
-   "sel": ".tt-dropcap", "where": ["reading"],
-   "fits": { "service": 2, "place": 3, "product": 2, "software": 0, "tech": 0, "gaming": 1 },
-   "cues": ["story", "history", "letter", "since", "family", "journal"],
-   "stories": ["letter"],
+   "id": "drop-cap",
+   "name": "Drop cap",
+   "group": "reading",
+   "counts": false,
+   "max": 1,
+   "js": false,
+   "sel": ".tt-dropcap",
+   "where": [
+    "reading"
+   ],
+   "fits": {
+    "service": 2,
+    "place": 3,
+    "product": 2,
+    "software": 0,
+    "tech": 0,
+    "gaming": 1
+   },
+   "cues": [
+    "story",
+    "history",
+    "letter",
+    "since",
+    "family",
+    "journal"
+   ],
+   "stories": [
+    "letter"
+   ],
    "says": "The start of a text meant to be read, like the first page of a chapter.",
    "when": "The first paragraph of a reading section of three or more paragraphs, with a serif or a display face of character.",
    "never": "On a short paragraph; on a product feature; twice on a page."
   },
   {
-   "id": "index-list", "name": "Index list with pictures", "group": "list", "counts": true, "max": 1, "js": true,
-   "sel": ".tt-index", "where": ["section"],
-   "fits": { "service": 3, "place": 3, "product": 3, "gaming": 1, "software": 1, "tech": 1 },
-   "cues": ["projects", "work", "rooms", "collection", "range", "stores", "locations", "menu", "courses", "residences", "portfolio"],
-   "stories": ["catalogue-argued", "chapters"],
+   "id": "index-list",
+   "name": "Index list with pictures",
+   "group": "list",
+   "counts": true,
+   "max": 1,
+   "js": true,
+   "sel": ".tt-index",
+   "where": [
+    "section"
+   ],
+   "fits": {
+    "service": 3,
+    "place": 3,
+    "product": 3,
+    "gaming": 1,
+    "software": 1,
+    "tech": 1
+   },
+   "cues": [
+    "projects",
+    "work",
+    "rooms",
+    "collection",
+    "range",
+    "stores",
+    "locations",
+    "menu",
+    "courses",
+    "residences",
+    "portfolio"
+   ],
+   "stories": [
+    "catalogue-argued",
+    "chapters"
+   ],
    "says": "The range as a list of names, each opening onto its picture.",
    "when": "Four to nine items that each have a name and a real picture.",
    "never": "Items without pictures; more than nine rows; hairlines between the rows; a pointer-only way to see a picture."
   },
   {
-   "id": "marquee-words", "name": "Row of big words", "group": "motion", "counts": true, "max": 1, "js": true,
-   "sel": ".tt-marquee", "where": ["section", "close"], "moment": "marquee-row",
-   "fits": { "place": 2, "product": 2, "gaming": 2, "service": 1, "software": 0, "tech": 0 },
-   "cues": ["menu", "dishes", "stops", "cities", "islands", "flavours", "routes", "artists", "line-up"],
-   "stories": ["catalogue-argued", "day-with-it"],
-   "says": "The client's own nouns passing by: the menu, the stops, the line-up.",
-   "when": "Six or more short nouns from the brief. One row, slow (40 to 60 s a loop).",
-   "never": "Adjectives or slogans; two rows; a marquee as the hero; together with marquee-row."
-  },
-  {
-   "id": "line-mask", "name": "Heading set line by line", "group": "motion", "counts": true, "max": 2, "js": true,
-   "sel": ".tt-lines", "where": ["section", "close"], "moment": "lines-rise",
-   "fits": { "service": 2, "product": 2, "software": 2, "tech": 2, "place": 1, "gaming": 1 },
-   "cues": ["statement", "manifesto", "belief", "why"],
-   "stories": ["reader-rise", "work-path", "letter"],
+   "id": "line-mask",
+   "name": "Heading set line by line",
+   "group": "motion",
+   "counts": true,
+   "max": 1,
+   "js": true,
+   "sel": ".tt-lines",
+   "where": [
+    "section",
+    "close"
+   ],
+   "moment": "lines-rise",
+   "fits": {
+    "service": 2,
+    "product": 2,
+    "software": 2,
+    "tech": 2,
+    "place": 1,
+    "gaming": 1
+   },
+   "cues": [
+    "statement",
+    "manifesto",
+    "belief",
+    "why"
+   ],
+   "stories": [
+    "reader-rise",
+    "work-path",
+    "letter"
+   ],
    "says": "A statement read at the pace it was written.",
    "when": "A section heading of two lines below the fold, the first time it scrolls in.",
    "never": "The hero on load (the most repeated entrance of our test pages); every heading; together with lines-rise or headline-arrives."
   },
   {
-   "id": "word-swap", "name": "One word in turn", "group": "motion", "counts": true, "max": 1, "js": true,
-   "sel": ".tt-swap", "where": ["hero", "section"], "moment": "word-rotate",
-   "fits": { "software": 2, "service": 2, "product": 1, "tech": 1, "place": 1, "gaming": 1 },
-   "cues": ["for teams", "for anyone", "every", "any", "whoever", "whether"],
-   "stories": ["question-first", "two-part-promise"],
-   "says": "Who or what the product serves, named exactly: three true answers, not a slogan.",
-   "when": "Two or three real alternatives of similar length. It turns once and rests on the first.",
-   "never": "Adjectives; an endless loop; the main action's words; together with word-rotate."
-  },
-  {
-   "id": "draw-mark", "name": "Highlight or strike, drawn", "group": "motion", "counts": true, "max": 2, "js": true,
-   "sel": ".tt-hl, .tt-strike", "where": ["hero", "section"], "moment": "word-highlight",
-   "fits": { "software": 3, "service": 2, "tech": 2, "product": 2, "place": 1, "gaming": 1 },
-   "cues": ["instead", "no more", "without", "replace", "stop", "old", "manual", "spreadsheet", "highlight", "mark", "tag", "notes"],
-   "stories": ["problem-turn", "sequel", "claim-proofs"],
+   "id": "draw-mark",
+   "name": "Highlight or strike, drawn",
+   "group": "motion",
+   "counts": true,
+   "max": 1,
+   "js": true,
+   "sel": ".tt-hl, .tt-strike",
+   "where": [
+    "hero",
+    "section"
+   ],
+   "moment": "word-highlight",
+   "fits": {
+    "software": 3,
+    "service": 2,
+    "tech": 2,
+    "product": 2,
+    "place": 1,
+    "gaming": 1
+   },
+   "cues": [
+    "instead",
+    "no more",
+    "without",
+    "replace",
+    "stop",
+    "old",
+    "manual",
+    "spreadsheet",
+    "highlight",
+    "mark",
+    "tag",
+    "notes"
+   ],
+   "stories": [
+    "problem-turn",
+    "sequel",
+    "claim-proofs"
+   ],
    "says": "The old way struck through, or the word the product marks, marked.",
-   "when": "A strike pairs with its replacement in the same line; a highlight covers two words at most.",
+   "when": "A strike pairs with its replacement in the same line; a highlight covers two words at most. Once a page.",
    "never": "Several highlighted phrases; a strike with nothing after it; together with word-highlight."
   },
   {
-   "id": "fit-wordmark", "name": "Name across the width", "group": "headline", "counts": true, "max": 1, "js": true,
-   "sel": ".tt-fit", "where": ["hero", "close"],
-   "fits": { "place": 3, "product": 3, "gaming": 2, "service": 2, "tech": 1, "software": 1 },
-   "cues": ["brand", "studio", "house", "hall", "label", "festival", "edition"],
-   "stories": ["catalogue-argued", "letter", "chapters"],
-   "says": "The name as the picture, like a sign over the door or a masthead.",
-   "when": "A name of 4 to 14 letters in a face with character (serif, wide or condensed); the hero's or the close's one big element.",
-   "never": "A long name; a sentence; a plain grotesk at 400 (reads as a default); with picture-in-letters on the same name."
-  },
-  {
-   "id": "statement-text", "name": "Statement paragraph", "group": "reading", "counts": true, "max": 1, "js": false,
-   "sel": ".tt-statement", "where": ["section"], "moment": "word-highlight",
-   "fits": { "service": 3, "software": 2, "product": 2, "tech": 2, "place": 2, "gaming": 1 },
-   "cues": ["mission", "belief", "why", "promise", "about"],
-   "stories": ["reader-rise", "letter", "two-part-promise"],
+   "id": "statement-text",
+   "name": "Statement paragraph",
+   "group": "reading",
+   "counts": true,
+   "max": 1,
+   "js": false,
+   "sel": ".tt-statement",
+   "where": [
+    "section"
+   ],
+   "moment": "word-highlight",
+   "fits": {
+    "service": 3,
+    "software": 2,
+    "product": 2,
+    "tech": 2,
+    "place": 2,
+    "gaming": 1
+   },
+   "cues": [
+    "mission",
+    "belief",
+    "why",
+    "promise",
+    "about"
+   ],
+   "stories": [
+    "reader-rise",
+    "letter",
+    "two-part-promise"
+   ],
    "says": "What the client believes, in three sentences, with the words that carry it in full ink.",
    "when": "40 to 70 words, one section of its own, three to six words in ink.",
    "never": "A whole page of it; more than a third in ink; together with word-highlight."
   },
   {
-   "id": "edge-word", "name": "Word along the edge", "group": "headline", "counts": true, "max": 1, "js": false,
-   "sel": ".tt-edge", "where": ["section"],
-   "fits": { "place": 3, "product": 2, "service": 1, "gaming": 1, "tech": 0, "software": 0 },
-   "cues": ["season", "collection", "edition", "summer", "winter", "coast", "north", "south"],
-   "stories": ["chapters", "catalogue-argued"],
+   "id": "edge-word",
+   "name": "Word along the edge",
+   "group": "headline",
+   "counts": true,
+   "max": 1,
+   "js": false,
+   "sel": ".tt-edge",
+   "where": [
+    "section"
+   ],
+   "fits": {
+    "place": 3,
+    "product": 2,
+    "service": 1,
+    "gaming": 1,
+    "tech": 0,
+    "software": 0
+   },
+   "cues": [
+    "season",
+    "collection",
+    "edition",
+    "summer",
+    "winter",
+    "coast",
+    "north",
+    "south"
+   ],
+   "stories": [
+    "chapters",
+    "catalogue-argued"
+   ],
    "says": "The place or the season, named along the picture it belongs to.",
    "when": "One word beside a tall photograph, reading upward. It lies down on phones.",
    "never": "A sentence; a label above a heading; two turned words on a screen."
   },
   {
-   "id": "magazine-caption", "name": "Magazine caption", "group": "craft", "counts": false, "max": 6, "js": false,
-   "sel": ".tt-caption", "where": ["caption"],
-   "fits": { "place": 3, "product": 3, "service": 3, "gaming": 1, "software": 1, "tech": 2 },
-   "cues": [], "stories": [],
+   "id": "magazine-caption",
+   "name": "Magazine caption",
+   "group": "craft",
+   "counts": false,
+   "max": 6,
+   "js": false,
+   "sel": ".tt-caption",
+   "where": [
+    "caption"
+   ],
+   "fits": {
+    "place": 3,
+    "product": 3,
+    "service": 3,
+    "gaming": 1,
+    "software": 1,
+    "tech": 2
+   },
+   "cues": [],
+   "stories": [],
    "says": "Who, where and what in a picture, like a magazine names it.",
    "when": "Under or beside a photograph: a run-in title in ink, one line in the muted ink.",
    "never": "Captions on every picture; a caption that repeats the heading; more than two lines."
   },
   {
-   "id": "small-caps", "name": "Small caps from the face", "group": "craft", "counts": false, "max": 6, "js": false,
-   "sel": ".tt-smcp", "where": ["reading", "caption"],
-   "fits": { "place": 2, "service": 2, "product": 1, "software": 0, "tech": 0, "gaming": 0 },
-   "cues": [], "stories": [],
+   "id": "small-caps",
+   "name": "Small caps from the face",
+   "group": "craft",
+   "counts": false,
+   "max": 6,
+   "js": false,
+   "sel": ".tt-smcp",
+   "where": [
+    "reading",
+    "caption"
+   ],
+   "fits": {
+    "place": 2,
+    "service": 2,
+    "product": 1,
+    "software": 0,
+    "tech": 0,
+    "gaming": 0
+   },
+   "cues": [],
+   "stories": [],
    "says": "Abbreviations, a name or a credit that sit level with the reading text.",
    "when": "Only a face with real small caps (type.json smcp: true). Short runs: a credit, an abbreviation.",
    "never": "Faked small caps (shrunken capitals); labels above headings; whole lines."
   },
   {
-   "id": "tabular-figures", "name": "Tabular figures", "group": "craft", "counts": false, "max": 99, "js": false,
-   "sel": ".tt-tnum, .tt-table", "where": ["table", "section"],
-   "fits": { "software": 3, "tech": 3, "service": 3, "place": 3, "product": 3, "gaming": 2 },
-   "cues": [], "stories": [],
+   "id": "tabular-figures",
+   "name": "Tabular figures",
+   "group": "craft",
+   "counts": false,
+   "max": 99,
+   "js": false,
+   "sel": ".tt-tnum, .tt-table",
+   "where": [
+    "table",
+    "section"
+   ],
+   "fits": {
+    "software": 3,
+    "tech": 3,
+    "service": 3,
+    "place": 3,
+    "product": 3,
+    "gaming": 2
+   },
+   "cues": [],
+   "stories": [],
    "says": "Prices, times and sizes that line up and can be compared.",
    "when": "Every price list, timetable, spec table and figure row.",
    "never": "Proportional figures in a column; hairlines on every row."
   },
   {
-   "id": "hanging-punctuation", "name": "Hanging punctuation", "group": "craft", "counts": false, "max": 99, "js": false,
-   "sel": ".tt-hang, .tt-hang-list", "where": ["reading", "section"],
-   "fits": { "software": 2, "tech": 2, "service": 2, "place": 2, "product": 2, "gaming": 1 },
-   "cues": [], "stories": [],
+   "id": "hanging-punctuation",
+   "name": "Hanging punctuation",
+   "group": "craft",
+   "counts": false,
+   "max": 99,
+   "js": false,
+   "sel": ".tt-hang, .tt-hang-list",
+   "where": [
+    "reading",
+    "section"
+   ],
+   "fits": {
+    "software": 2,
+    "tech": 2,
+    "service": 2,
+    "place": 2,
+    "product": 2,
+    "gaming": 1
+   },
+   "cues": [],
+   "stories": [],
    "says": "Nothing; it keeps the text edge straight.",
    "when": "Quotes that open a paragraph, bullet lists in reading text.",
    "never": "Hanging into the page edge on a phone (the padding holds it)."
   },
   {
-   "id": "optical-display", "name": "Optical size and tracking", "group": "craft", "counts": false, "max": 99, "js": false,
-   "sel": ".tt-optical", "where": ["hero", "section"],
-   "fits": { "software": 2, "tech": 2, "service": 2, "place": 2, "product": 2, "gaming": 1 },
-   "cues": [], "stories": [],
+   "id": "optical-display",
+   "name": "Optical size and tracking",
+   "group": "craft",
+   "counts": false,
+   "max": 99,
+   "js": false,
+   "sel": ".tt-optical",
+   "where": [
+    "hero",
+    "section"
+   ],
+   "fits": {
+    "software": 2,
+    "tech": 2,
+    "service": 2,
+    "place": 2,
+    "product": 2,
+    "gaming": 1
+   },
+   "cues": [],
+   "stories": [],
    "says": "Nothing; display sizes look drawn for their size.",
    "when": "A face with an opsz axis (Newsreader, Literata, Fraunces, Bodoni Moda, Imbue, Bricolage Grotesque) or stylistic sets.",
    "never": "Text-size optical cuts at 120px; tracking tighter than -0.045em."
   }
- ]
+ ],
+ "cut": {
+  "word-swap": "a word that turns among alternatives is a gimmick a studio would not ship on a calm page; the moment word-rotate stays for the rare page that needs it",
+  "marquee-words": "a moving row of words on a calm page; the moment marquee-row covers the loud pages",
+  "hollow-word": "an outlined word reads as a 2018 trend; one wordmark with one move says more",
+  "count-once": "a counting figure duplicates the moment counter-rolls; a figure set big and still (figure-unit) carries the point",
+  "fit-wordmark": "folded into wordmark as its live-text fallback (.tt-fit)"
+ }
 }

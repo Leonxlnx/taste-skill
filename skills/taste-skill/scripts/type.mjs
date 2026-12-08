@@ -248,11 +248,13 @@ export function pick({ page = 'product', brief = '', story = '' } = {}) {
     return s;
   };
   const shows = idx.treatments.filter((t) => t.counts).map((t) => ({ t, s: score(t) })).filter((x) => x.s > 2).sort((x, y) => y.s - x.s);
-  const chosen = [];
+  // the drawn wordmark leads wherever it fits: almost every studied page owns one graphic thing no font gives
+  const chosen = shows.filter((x) => x.t.id === 'wordmark' && ((x.t.fits && x.t.fits[page]) || 0) >= 2).slice(0, 1);
   for (const x of shows) {
+    if (chosen.some((c) => c.t.id === x.t.id)) continue;
     if (chosen.length >= idx.budget) break;
     if (chosen.some((c) => c.t.group === x.t.group || (c.t.moment && c.t.moment === x.t.moment))) continue;
-    if (chosen.length && x.s < chosen[0].s - 1.5) break;
+    if (chosen.length && x.s < Math.max(...chosen.map((c) => c.s)) - 1.5) break;
     chosen.push(x);
   }
   const craft = idx.treatments.filter((t) => !t.counts && ((t.fits && t.fits[page]) || 0) >= 2).slice(0, 3);

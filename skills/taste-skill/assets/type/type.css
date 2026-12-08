@@ -1,9 +1,23 @@
 /* taste-skill assets/type/type.css - text treatments (references/type-elements.md).
-   One or two "show" treatments a page (index.json "counts": true); the craft ones (captions, small caps, tabular
+   One or two "show" treatments a page, the drawn wordmark first (index.json "counts": true); the craft ones (captions, small caps, tabular
    figures, hanging punctuation, optical sizes) go wherever they fit. Every block reads the page's own tokens
    (--font-display, --font-text, --p-ink, --p-muted, --p-accent, --p-surface) and keeps a still, readable state
    without script and under prefers-reduced-motion. `scripts/type.mjs make <id>` copies one block with its markup.
    Each block sits between its "@tt <id>" and "@tt-end" comments. */
+
+/* @tt wordmark */
+/* the client's name drawn as outlines by `type.mjs wordmark` (joins, an alternate, a drawn form, a cut): the page's
+   one graphic thing no font gives. The SVG's viewBox is the ink, so at width:100% the name meets both column edges.
+   As the hero's name or as a page-wide word at the close, after a small text spread. The live-text fallback .tt-fit
+   (type.js fits it on one line) is for a name that must stay selectable text. */
+.tt-wordmark { margin: 0; line-height: 0; color: var(--tt-wordmark-ink, var(--heading-ink, var(--p-ink))); }
+.tt-wordmark > svg { display: block; width: 100%; height: auto; max-height: var(--tt-wordmark-max, none); }
+.tt-fit { display: block; width: 100%; white-space: nowrap; overflow: hidden; margin: 0;
+  font-family: var(--font-display); font-weight: var(--display-weight, 400);
+  font-size: var(--tt-fit-start, clamp(64px, 15vw, 280px)); line-height: var(--tt-fit-leading, 0.86);
+  letter-spacing: var(--tt-fit-tracking, -0.035em); padding-bottom: 0.06em; }
+.tt-fit > span { display: inline-block; }
+/* @tt-end */
 
 /* @tt accent-word */
 /* one word or a short phrase of a grotesk headline set in the pairing's accent face (a serif italic). The accent
@@ -46,17 +60,6 @@
 .tt-inmark > svg { display: block; width: 100%; height: 100%; }
 /* @tt-end */
 
-/* @tt hollow-word */
-/* one word drawn as an outline (64px and up, a display weight of 500 or more); the outline is the heading ink */
-.tt-hollow {
-  color: transparent;
-  -webkit-text-stroke: var(--tt-hollow-stroke, max(1.5px, 0.016em)) var(--tt-hollow-ink, var(--heading-ink, var(--p-ink, #111)));
-  paint-order: stroke fill;
-}
-@supports not (-webkit-text-stroke: 1px) { .tt-hollow { color: inherit; } }
-@media (forced-colors: active) { .tt-hollow { color: CanvasText; -webkit-text-stroke: 0; } }
-/* @tt-end */
-
 /* @tt picture-in-letters */
 /* a photograph seen through the letters of a big word (120px and up, a weight of 700 or more the face has);
    the word stays real text, the ink is the fallback */
@@ -91,12 +94,6 @@
 .tt-figure--base .tt-figure__unit { margin-top: 0; }
 .tt-figure__says { display: block; margin-top: var(--s-3, 16px); max-width: 26ch;
   font-family: var(--font-text); font-size: var(--t-lead, 18px); line-height: 1.45; color: var(--p-muted); }
-/* @tt-end */
-
-/* @tt count-once */
-/* the figure counts to its value once as it enters (type.js, [data-tt-count]); the value is written in the markup,
-   so without script or with reduced motion the final figure stands */
-[data-tt-count] { font-variant-numeric: lining-nums tabular-nums; }
 /* @tt-end */
 
 /* @tt side-notes */
@@ -170,25 +167,6 @@
 @media (prefers-reduced-motion: reduce) { .tt-index__pic { transition: none; } }
 /* @tt-end */
 
-/* @tt marquee-words */
-/* one slow row of the client's own nouns (the menu, the places, the products), never adjectives. It pauses on hover,
-   on focus and off screen; with reduced motion it stands as a wrapped line */
-.tt-marquee { overflow: hidden; display: flex; width: 100%; white-space: nowrap;
-  font-family: var(--font-display); font-weight: var(--display-weight, 400);
-  font-size: var(--tt-marquee-size, clamp(40px, 7vw, 120px)); line-height: 1.1; letter-spacing: -0.02em; }
-.tt-marquee__track { display: flex; flex: none; gap: var(--tt-marquee-gap, 0.5em); padding-right: var(--tt-marquee-gap, 0.5em);
-  animation: tt-marquee var(--tt-marquee-time, 48s) linear infinite; }
-.tt-marquee__track > * { flex: none; }
-.tt-marquee__sep { color: var(--tt-marquee-sep, var(--p-accent, currentColor)); }
-.tt-marquee:hover .tt-marquee__track, .tt-marquee:focus-within .tt-marquee__track, .tt-marquee.is-off .tt-marquee__track { animation-play-state: paused; }
-@keyframes tt-marquee { to { transform: translateX(-100%); } }
-@media (prefers-reduced-motion: reduce) {
-  .tt-marquee { white-space: normal; flex-wrap: wrap; }
-  .tt-marquee__track { animation: none; flex-wrap: wrap; flex: 1 1 100%; }
-  .tt-marquee__track[aria-hidden="true"] { display: none; }
-}
-/* @tt-end */
-
 /* @tt line-mask */
 /* a section heading set line by line through a mask the first time it scrolls into view (type.js splits the lines,
    then gives the heading back as plain text). Never the hero on load: masked lines rising on load are the most
@@ -197,16 +175,6 @@
 .tt-line__in { display: block; translate: 0 106%; transition: translate 0.9s cubic-bezier(0.2, 0.7, 0.1, 1); transition-delay: calc(var(--i, 0) * 90ms); }
 .tt-lines.is-in .tt-line__in { translate: 0 0; }
 @media (prefers-reduced-motion: reduce) { .tt-line__in { translate: none; transition: none; } }
-/* @tt-end */
-
-/* @tt word-swap */
-/* one word of a headline turns through two or three true alternatives once, then rests on the first; the width is
-   kept so the line never jumps (type.js). Screen readers read the sentence with every alternative */
-.tt-swap { display: inline-grid; vertical-align: bottom; overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; }
-.tt-swap > span { grid-area: 1 / 1; transition: translate 0.55s cubic-bezier(0.2, 0.7, 0.1, 1), opacity 0.4s ease; }
-.tt-swap > span[data-off] { translate: 0 100%; opacity: 0; }
-.tt-swap > span[data-gone] { translate: 0 -100%; opacity: 0; }
-.tt-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* @tt-end */
 
 /* @tt draw-mark */
@@ -222,16 +190,6 @@
 .tt-js .tt-strike:not(.is-drawn) { background-size: 0% var(--tt-strike-weight, max(2px, 0.06em)); }
 @media (prefers-reduced-motion: reduce) { .tt-hl, .tt-strike { transition: none; } }
 @media (forced-colors: active) { .tt-hl { background: none; text-decoration: underline; } .tt-strike { background: none; text-decoration: line-through; } }
-/* @tt-end */
-
-/* @tt fit-wordmark */
-/* the client's name set so it fills the width of its box on one line (type.js measures it once fonts are in and
-   again on resize; the clamp is the size before that and without script) */
-.tt-fit { display: block; width: 100%; white-space: nowrap; overflow: hidden; margin: 0;
-  font-family: var(--font-display); font-weight: var(--display-weight, 400);
-  font-size: var(--tt-fit-start, clamp(64px, 15vw, 280px)); line-height: var(--tt-fit-leading, 0.86);
-  letter-spacing: var(--tt-fit-tracking, -0.035em); padding-bottom: 0.06em; }
-.tt-fit > span { display: inline-block; }
 /* @tt-end */
 
 /* @tt statement-text */
