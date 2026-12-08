@@ -139,11 +139,12 @@ try {
   await sleep(450);
   assert.equal(await ev(`getComputedStyle(document.querySelector('.m-fill'), '::before').transform`), 'matrix(1, 0, 0, 1, 0, 0)', 'the fill has wiped up');
   // the cursor label: over its frame it shows and follows the pointer; it is hidden from screen readers
-  const cbox = await ev(`(async () => { const a = document.querySelector('[data-cursor]'); a.scrollIntoView({ block: 'center' }); await new Promise(r => setTimeout(r, 150)); const r = a.getBoundingClientRect(); return { x: r.left + 60, y: r.top + 80 }; })()`);
+  const cbox = await ev(`(async () => { const a = document.querySelector('[data-cursor]'); a.scrollIntoView({ block: 'center', behavior: 'instant' }); await new Promise(r => setTimeout(r, 1400)); const r = a.getBoundingClientRect(); const x = r.left + 60, y = r.top + 80; return { x, y, under: a.contains(document.elementFromPoint(x, y)) }; })()`);
   await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: cbox.x, y: cbox.y });
   await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: cbox.x + 40, y: cbox.y + 20 });
   await sleep(400);
   const tag = await ev(`(() => { const t = document.querySelector('[data-cursor] > .m-cursor'); return t && { o: +getComputedStyle(t).opacity, hidden: t.getAttribute('aria-hidden'), text: t.textContent, x: parseFloat(t.style.getPropertyValue('--cx')) }; })()`);
+  assert.ok(cbox.under, 'the frame is under the pointer');
   assert.ok(tag && tag.o > 0.9 && tag.hidden === 'true' && tag.text === 'Open', 'the cursor label shows over its frame, hidden from screen readers');
   assert.ok(Math.abs(tag.x - 114) < 4, `and follows the pointer (${tag.x})`);
   assert.deepEqual(errors, [], 'no console error with motion');
