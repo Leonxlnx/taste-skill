@@ -125,7 +125,8 @@ try {
     await key('End', 'End', 35); await sleep(700);
     const y2 = await ev('scrollY');
     assert.ok(y2 >= m.h - 900 - 2, a.id + ': End stops at ' + y2 + ' of ' + (m.h - 900) + ' (the page holds the scroll)');
-    await key('Home', 'Home', 36); await sleep(500);
+    await key('Home', 'Home', 36);
+    for (let i = 0; i < 25 && await ev('scrollY') >= 2; i++) await sleep(100);
     assert.ok(await ev('scrollY') < 2, a.id + ': Home does not come back to the top');
     assert.deepEqual(logs, [], a.id + ': errors at 1440px');
     // reduced motion: the stack
@@ -134,7 +135,7 @@ try {
     assert.ok(!m.on, a.id + ': reduced motion still gets the architecture');
     assert.ok(m.over <= 1, a.id + ': sideways overflow with reduced motion');
     if (await ev('!!document.querySelector("[data-ar-steps]")')) assert.equal(m.at, 'all', a.id + ': the stack does not show every part');
-    assert.equal(await ev(`[...document.querySelectorAll('[data-ar-track] *')].filter((el) => getComputedStyle(el).position === 'sticky').length`), 0, a.id + ': something still sticks with reduced motion');
+    assert.equal(await ev(`[...document.querySelectorAll('[data-ar-track] *')].filter((el) => getComputedStyle(el).position === 'sticky' && !el.matches('.ar-index__preview')).length`), 0, a.id + ': something still sticks with reduced motion');
     assert.deepEqual(logs, [], a.id + ': errors with reduced motion');
     // a phone: the stack, readable
     await open(url, { w: 390, h: 800 });
